@@ -8,10 +8,10 @@ import { flatLesson, partIdsOf } from '../../core/micro.js';
 
 // The one list of subjects. ALL_SUBJECTS: every subject the app knows (storage, sync, titles, content checks),
 // in storage order. SUBJECT_BAR: the subjects on screen, in the order of the subject bar, the start screen and
-// the welcome and tour lists. World knowledge opens by adding 'world' here; the start
-// screen's pictures (core/scenes.js) must be there first, which tests/worldsubject.test.js checks.
+// the welcome and tour lists. A new subject opens by adding it here; the start screen's pictures (core/scenes.js)
+// must be there first, which tests/worldsubject.test.js checks.
 export const ALL_SUBJECTS = ['eng', 'pm', 'speak', 'perf', 'world'];
-export const SUBJECT_BAR = ['speak', 'eng', 'pm', 'perf'];
+export const SUBJECT_BAR = ['speak', 'eng', 'pm', 'perf', 'world'];
 // Subjects whose title is also kept in courses.<subject>.title: an app from before the subject cleans them out of
 // state.titles, but carries the course record through a sync.
 export const TITLE_IN_COURSE = ['perf', 'world'];
@@ -483,8 +483,9 @@ export const MODULES = [
     lessons: ['pm.itproject.requirements', 'pm.itproject.mvp', 'pm.itproject.fitgap', 'pm.itproject.scopegov', 'pm.itproject.saas', 'pm.itproject.selection', 'pm.itproject.tco', 'pm.itproject.contract', 'pm.itproject.rollout', 'pm.itproject.migration', 'pm.itproject.cutover', 'pm.itproject.hypercare', 'pm.itproject.uat', 'pm.itproject.defects', 'pm.itproject.roles', 'pm.itproject.change'],
     questions: { 'pm.itproject.requirements': 6, 'pm.itproject.mvp': 7, 'pm.itproject.fitgap': 6, 'pm.itproject.scopegov': 7, 'pm.itproject.saas': 7, 'pm.itproject.selection': 6, 'pm.itproject.tco': 6, 'pm.itproject.contract': 6, 'pm.itproject.rollout': 6, 'pm.itproject.migration': 7, 'pm.itproject.cutover': 6, 'pm.itproject.hypercare': 6, 'pm.itproject.uat': 6, 'pm.itproject.defects': 6, 'pm.itproject.roles': 6, 'pm.itproject.change': 6 },
     parts: { 'pm.itproject.requirements': ['what', 'process', 'testable', 'needs', 'pitfalls'], 'pm.itproject.mvp': ['buckets', 'wont', 'term', 'whole'], 'pm.itproject.fitgap': ['gap', 'custom', 'standard', 'legit', 'lean'], 'pm.itproject.scopegov': ['triangle', 'reserve', 'matrix', 'inflation', 'legal'], 'pm.itproject.saas': ['ways', 'parties', 'money', 'plant', 'who'], 'pm.itproject.selection': ['steps', 'matrix', 'demo', 'reference', 'pitfalls'], 'pm.itproject.tco': ['tco', 'hours', 'curves', 'estimates', 'experts'], 'pm.itproject.contract': ['types', 'milestones', 'exit', 'gdpr', 'watch'], 'pm.itproject.rollout': ['phases', 'golive', 'bang', 'mes', 'timing'], 'pm.itproject.migration': ['data', 'cleanse', 'etl', 'sign', 'late'], 'pm.itproject.cutover': ['plan', 'gono', 'ponr', 'clock'], 'pm.itproject.hypercare': ['team', 'rhythm', 'exit', 'pitfalls'], 'pm.itproject.uat': ['levels', 'keyusers', 'scripts', 'signoff', 'pitfalls'], 'pm.itproject.defects': ['record', 'triage', 'retest', 'exit'], 'pm.itproject.roles': ['role', 'auth', 'trainer', 'env', 'pitfalls'], 'pm.itproject.change': ['usage', 'shadow', 'workaround', 'phaseout', 'experts'] } },
-  // Speaking: the five modules of the design (2026-12-10-speaking-modules). speak.words and speak.voice are
-  // written; the other modules are `coming`: listed on the map, with comingTopics for what is still to be written.
+  // Speaking: the five modules of the design (2026-12-10-speaking-modules). A module still `coming` is listed on the map,
+  // with comingTopics for what is still to be written. The entries and files of speak.structure, speak.talk and
+  // speak.pressure come from scripts/speakwire.mjs once open: change the drafts, run it.
   { id: 'speak.words', subject: 'speak', track: 'core', level: 1, spokenCheck: true, title: { en: 'What you say', nl: 'Wat je zegt' }, blurb: { en: 'Word choice and framing for assertiveness: short and clear, firm without being hard, no weakening words, disagreeing and giving feedback.', nl: 'Woordkeuze en formulering voor assertiviteit: kort en helder, stevig zonder hard te zijn, geen verzwakkende woorden, oneens zijn en feedback geven.' },
     topics: [
       { id: 'short', title: { en: 'Short and clear', nl: 'Kort en helder' }, levels: ['speak.words.core', 'speak.words.trim', 'speak.words.leaveout', 'speak.words.nuance'] },
@@ -507,30 +508,36 @@ export const MODULES = [
     lessons: ['speak.voice.pace', 'speak.voice.pause', 'speak.voice.chunk', 'speak.voice.silence', 'speak.voice.pitch', 'speak.voice.stress', 'speak.voice.endings', 'speak.voice.melody', 'speak.voice.breath', 'speak.voice.breathpoints', 'speak.voice.calm', 'speak.voice.voiceday', 'speak.voice.volume', 'speak.voice.finish', 'speak.voice.room', 'speak.voice.presence'],
     questions: { 'speak.voice.pace': 5, 'speak.voice.pause': 5, 'speak.voice.chunk': 5, 'speak.voice.silence': 5, 'speak.voice.pitch': 5, 'speak.voice.stress': 5, 'speak.voice.endings': 5, 'speak.voice.melody': 5, 'speak.voice.breath': 6, 'speak.voice.breathpoints': 6, 'speak.voice.calm': 6, 'speak.voice.voiceday': 6, 'speak.voice.volume': 6, 'speak.voice.finish': 6, 'speak.voice.room': 6, 'speak.voice.presence': 6 },
     parts: { 'speak.voice.pace': ['words', 'nerves', 'pause', 'measure', 'listen'], 'speak.voice.pause': ['swap', 'keypoint', 'read', 'free', 'compare'], 'speak.voice.chunk': ['groups', 'vary', 'wait', 'standup', 'example'], 'speak.voice.silence': ['silence', 'online', 'profile', 'answer', 'announce'], 'speak.voice.pitch': ['melody', 'comfort', 'flat', 'siren', 'listen'], 'speak.voice.stress': ['meaning', 'how', 'twice', 'bold', 'compare'], 'speak.voice.endings': ['fall', 'rise', 'five', 'standup', 'request'], 'speak.voice.melody': ['nerves', 'weight', 'dutch', 'two', 'profile'], 'speak.voice.breath': ['machine', 'lowhigh', 'hold', 'warmup', 'listen'], 'speak.voice.breathpoints': ['groups', 'places', 'long', 'daily', 'listen'], 'speak.voice.calm': ['stress', 'exhale', 'reset', 'before'], 'speak.voice.voiceday': ['load', 'signs', 'floor', 'compare', 'kaizen'], 'speak.voice.volume': ['loud', 'hum', 'jaw', 'distance', 'listen'], 'speak.voice.finish': ['fade', 'over', 'twisters', 'strong', 'listen'], 'speak.voice.room': ['noise', 'hall', 'call', 'twice', 'toolbox'], 'speak.voice.presence': ['together', 'third', 'profile', 'kickoff', 'plan'] } },
-  { id: 'speak.structure', subject: 'speak', track: 'use', level: 2, coming: true, title: { en: 'Structures', nl: 'Structuren' }, blurb: { en: 'Answer first, explain simply, tell a story with a point and give a short talk: the structures behind a clear spoken message.', nl: 'Antwoord eerst, eenvoudig uitleggen, een verhaal met een punt en een korte presentatie: de structuren achter een helder gesproken boodschap.' },
-    comingTopics: [
-      { id: 'answer', title: { en: 'Answer first', nl: 'Antwoord eerst' } },
-      { id: 'explain', title: { en: 'Explaining', nl: 'Uitleggen' } },
-      { id: 'story', title: { en: 'Stories with a point', nl: 'Verhalen met een punt' } },
-      { id: 'present', title: { en: 'A short talk', nl: 'Een korte presentatie' } },
+  { id: 'speak.structure', subject: 'speak', track: 'use', level: 2, spokenCheck: true, title: { en: 'Structures', nl: 'Structuren' }, blurb: { en: 'Answer first, explain simply, tell a story with a point and give a short talk: the structures behind a clear spoken message.', nl: 'Antwoord eerst, eenvoudig uitleggen, een verhaal met een punt en een korte presentatie: de structuren achter een helder gesproken boodschap.' },
+    topics: [
+      { id: 'answer', title: { en: 'Answer first', nl: 'Antwoord eerst' }, levels: ['speak.structure.first', 'speak.structure.prep', 'speak.structure.pick', 'speak.structure.mt'] },
+      { id: 'explain', title: { en: 'Explaining', nl: 'Uitleggen' }, levels: ['speak.structure.picture', 'speak.structure.floor', 'speak.structure.check', 'speak.structure.tradeoff'] },
+      { id: 'story', title: { en: 'Stories with a point', nl: 'Verhalen met een punt' }, levels: ['speak.structure.turn', 'speak.structure.star', 'speak.structure.detail', 'speak.structure.move'] },
+      { id: 'present', title: { en: 'A short talk', nl: 'Een korte presentatie' }, levels: ['speak.structure.shape', 'speak.structure.bridge', 'speak.structure.pitch', 'speak.structure.cut'] },
     ],
-    topics: [], lessons: [], questions: {} },
-  { id: 'speak.talk', subject: 'speak', track: 'use', level: 2, coming: true, title: { en: 'Conversation and listening', nl: 'Gesprek en luisteren' }, blurb: { en: 'Listen actively, ask on, make contact and keep tension in a conversation useful.', nl: 'Actief luisteren, doorvragen, contact maken en spanning in een gesprek bruikbaar houden.' },
-    comingTopics: [
-      { id: 'listen', title: { en: 'Active listening', nl: 'Actief luisteren' } },
-      { id: 'ask', title: { en: 'Asking on', nl: 'Doorvragen' } },
-      { id: 'contact', title: { en: 'Making contact', nl: 'Contact maken' } },
-      { id: 'tension', title: { en: 'Tension in a conversation', nl: 'Spanning in een gesprek' } },
+    lessons: ['speak.structure.first', 'speak.structure.prep', 'speak.structure.pick', 'speak.structure.mt', 'speak.structure.picture', 'speak.structure.floor', 'speak.structure.check', 'speak.structure.tradeoff', 'speak.structure.turn', 'speak.structure.star', 'speak.structure.detail', 'speak.structure.move', 'speak.structure.shape', 'speak.structure.bridge', 'speak.structure.pitch', 'speak.structure.cut'],
+    questions: { 'speak.structure.first': 5, 'speak.structure.prep': 5, 'speak.structure.pick': 6, 'speak.structure.mt': 6, 'speak.structure.picture': 5, 'speak.structure.floor': 5, 'speak.structure.check': 6, 'speak.structure.tradeoff': 7, 'speak.structure.turn': 5, 'speak.structure.star': 6, 'speak.structure.detail': 6, 'speak.structure.move': 5, 'speak.structure.shape': 5, 'speak.structure.bridge': 5, 'speak.structure.pitch': 5, 'speak.structure.cut': 6 },
+    parts: { 'speak.structure.first': ['sentence', 'behind', 'unknown', 'say'], 'speak.structure.prep': ['steps', 'proof', 'round', 'thirty'], 'speak.structure.pick': ['four', 'news', 'same', 'round'], 'speak.structure.mt': ['build', 'order', 'round', 'drop', 'reply'], 'speak.structure.picture': ['known', 'term', 'curse', 'say'], 'speak.structure.floor': ['where', 'today', 'length', 'say'], 'speak.structure.check': ['ask', 'depth', 'breaks', 'apply', 'reply'], 'speak.structure.tradeoff': ['measures', 'fair', 'advice', 'round', 'take'], 'speak.structure.turn': ['turn', 'point', 'start', 'say'], 'speak.structure.star': ['steps', 'i', 'result', 'say'], 'speak.structure.detail': ['choose', 'cut', 'figure', 'first', 'again'], 'speak.structure.move': ['whose', 'group', 'ask', 'say', 'repair'], 'speak.structure.shape': ['open', 'three', 'close', 'read'], 'speak.structure.bridge': ['sentence', 'why', 'round', 'say'], 'speak.structure.pitch': ['problem', 'benefit', 'step', 'objection', 'say'], 'speak.structure.cut': ['stays', 'say', 'slot', 'long', 'short'] } },
+  { id: 'speak.talk', subject: 'speak', track: 'use', level: 2, spokenCheck: true, title: { en: 'Conversation and listening', nl: 'Gesprek en luisteren' }, blurb: { en: 'Listen actively, ask on, make contact and keep tension in a conversation useful.', nl: 'Actief luisteren, doorvragen, contact maken en spanning in een gesprek bruikbaar houden.' },
+    topics: [
+      { id: 'listen', title: { en: 'Active listening', nl: 'Actief luisteren' }, levels: ['speak.talk.summary', 'speak.talk.feeling', 'speak.talk.worry', 'speak.talk.room'] },
+      { id: 'ask', title: { en: 'Asking on', nl: 'Doorvragen' }, levels: ['speak.talk.open', 'speak.talk.hook', 'speak.talk.funnel', 'speak.talk.upward'] },
+      { id: 'contact', title: { en: 'Making contact', nl: 'Contact maken' }, levels: ['speak.talk.opener', 'speak.talk.exit', 'speak.talk.floor', 'speak.talk.business'] },
+      { id: 'tension', title: { en: 'Tension in a conversation', nl: 'Spanning in een gesprek' }, levels: ['speak.talk.yesand', 'speak.talk.build', 'speak.talk.cool', 'speak.talk.steer'] },
     ],
-    topics: [], lessons: [], questions: {} },
-  { id: 'speak.pressure', subject: 'speak', track: 'pressure', level: 3, coming: true, title: { en: 'Under pressure', nl: 'Onder druk' }, blurb: { en: 'Nerves and calm, thinking fast, interruptions and hard questions, and defending your point.', nl: 'Zenuwen en kalmte, snel denken, onderbrekingen en lastige vragen, en je standpunt verdedigen.' },
-    comingTopics: [
-      { id: 'nerves', title: { en: 'Nerves and calm', nl: 'Zenuwen en kalmte' } },
-      { id: 'quick', title: { en: 'Thinking fast', nl: 'Snel denken' } },
-      { id: 'hard', title: { en: 'Interruptions and hard questions', nl: 'Onderbrekingen en lastige vragen' } },
-      { id: 'defend', title: { en: 'Defending your point', nl: 'Je standpunt verdedigen' } },
+    lessons: ['speak.talk.summary', 'speak.talk.feeling', 'speak.talk.worry', 'speak.talk.room', 'speak.talk.open', 'speak.talk.hook', 'speak.talk.funnel', 'speak.talk.upward', 'speak.talk.opener', 'speak.talk.exit', 'speak.talk.floor', 'speak.talk.business', 'speak.talk.yesand', 'speak.talk.build', 'speak.talk.cool', 'speak.talk.steer'],
+    questions: { 'speak.talk.summary': 6, 'speak.talk.feeling': 6, 'speak.talk.worry': 6, 'speak.talk.room': 6, 'speak.talk.open': 6, 'speak.talk.hook': 6, 'speak.talk.funnel': 6, 'speak.talk.upward': 6, 'speak.talk.opener': 6, 'speak.talk.exit': 6, 'speak.talk.floor': 7, 'speak.talk.business': 6, 'speak.talk.yesand': 6, 'speak.talk.build': 6, 'speak.talk.cool': 6, 'speak.talk.steer': 6 },
+    parts: { 'speak.talk.summary': ['wait', 'back', 'wrong', 'round', 'reply'], 'speak.talk.feeling': ['two', 'name', 'size', 'sense', 'reply'], 'speak.talk.worry': ['mood', 'choose', 'under', 'leave', 'reply'], 'speak.talk.room': ['who', 'unsaid', 'invite', 'bridge', 'reply'], 'speak.talk.open': ['closed', 'make', 'fake', 'one', 'say'], 'speak.talk.hook': ['list', 'word', 'which', 'round', 'reply'], 'speak.talk.funnel': ['broad', 'precise', 'aim', 'start', 'round', 'coach'], 'speak.talk.upward': ['reason', 'place', 'quiet', 'noanswer', 'reply'], 'speak.talk.opener': ['greeting', 'see', 'detail', 'short', 'round'], 'speak.talk.exit': ['offer', 'take', 'stop', 'round', 'say'], 'speak.talk.floor': ['place', 'hands', 'curious', 'same', 'round', 'say'], 'speak.talk.business': ['signal', 'open', 'nottoday', 'tactic', 'reply'], 'speak.talk.yesand': ['but', 'and', 'mean', 'round', 'say'], 'speak.talk.build': ['useful', 'add', 'problem', 'honest', 'reply'], 'speak.talk.cool': ['slow', 'name', 'aim', 'break', 'stop', 'reply'], 'speak.talk.steer': ['weigh', 'honour', 'park', 'question', 'round', 'reply'] } },
+  { id: 'speak.pressure', subject: 'speak', track: 'pressure', level: 3, spokenCheck: true, title: { en: 'Under pressure', nl: 'Onder druk' }, blurb: { en: 'Nerves and calm, thinking fast, interruptions and hard questions, and defending your point.', nl: 'Zenuwen en kalmte, snel denken, onderbrekingen en lastige vragen, en je standpunt verdedigen.' },
+    topics: [
+      { id: 'nerves', title: { en: 'Nerves and calm', nl: 'Zenuwen en kalmte' }, levels: ['speak.pressure.visible', 'speak.pressure.start', 'speak.pressure.blank', 'speak.pressure.longday'] },
+      { id: 'quick', title: { en: 'Thinking fast', nl: 'Snel denken' }, levels: ['speak.pressure.choice', 'speak.pressure.holding', 'speak.pressure.hanger', 'speak.pressure.impromptu'] },
+      { id: 'hard', title: { en: 'Interruptions and hard questions', nl: 'Onderbrekingen en lastige vragen' }, levels: ['speak.pressure.abc', 'speak.pressure.floor', 'speak.pressure.loaded', 'speak.pressure.dontknow'] },
+      { id: 'defend', title: { en: 'Defending your point', nl: 'Je standpunt verdedigen' }, levels: ['speak.pressure.claim', 'speak.pressure.both', 'speak.pressure.concede', 'speak.pressure.yield'] },
     ],
-    topics: [], lessons: [], questions: {} },
+    lessons: ['speak.pressure.visible', 'speak.pressure.start', 'speak.pressure.blank', 'speak.pressure.longday', 'speak.pressure.choice', 'speak.pressure.holding', 'speak.pressure.hanger', 'speak.pressure.impromptu', 'speak.pressure.abc', 'speak.pressure.floor', 'speak.pressure.loaded', 'speak.pressure.dontknow', 'speak.pressure.claim', 'speak.pressure.both', 'speak.pressure.concede', 'speak.pressure.yield'],
+    questions: { 'speak.pressure.visible': 5, 'speak.pressure.start': 6, 'speak.pressure.blank': 6, 'speak.pressure.longday': 6, 'speak.pressure.choice': 5, 'speak.pressure.holding': 5, 'speak.pressure.hanger': 6, 'speak.pressure.impromptu': 5, 'speak.pressure.abc': 5, 'speak.pressure.floor': 6, 'speak.pressure.loaded': 6, 'speak.pressure.dontknow': 5, 'speak.pressure.claim': 5, 'speak.pressure.both': 6, 'speak.pressure.concede': 6, 'speak.pressure.yield': 7 },
+    parts: { 'speak.pressure.visible': ['inside', 'wait', 'them', 'excuse', 'say'], 'speak.pressure.start': ['sentence', 'stand', 'wobble', 'round', 'say'], 'speak.pressure.blank': ['back', 'core', 'open', 'choose', 'reply'], 'speak.pressure.longday': ['weigh', 'fixed', 'close', 'repair', 'switch', 'three'], 'speak.pressure.choice': ['choose', 'reason', 'enough', 'round'], 'speak.pressure.holding': ['silence', 'core', 'praise', 'theirs', 'reply'], 'speak.pressure.hanger': ['word', 'two', 'leave', 'round', 'again'], 'speak.pressure.impromptu': ['yours', 'person', 'wish', 'stop', 'say'], 'speak.pressure.abc': ['hear', 'answer', 'check', 'round'], 'speak.pressure.floor': ['finish', 'give', 'back', 'third', 'round', 'reply'], 'speak.pressure.loaded': ['spot', 'fair', 'dodge', 'round', 'reply'], 'speak.pressure.dontknow': ['split', 'row', 'trust', 'promise', 'reply'], 'speak.pressure.claim': ['three', 'proof', 'listener', 'say'], 'speak.pressure.both': ['nod', 'strong', 'weak', 'round'], 'speak.pressure.concede': ['which', 'grant', 'answer', 'keep', 'reply'], 'speak.pressure.yield': ['before', 'public', 'bend', 'truth', 'reply'] } },
   // Prestaties (perf wiring plan, F2): all eight modules from the first release; a module is `coming` until its
   // lessons are wired in. With four lessons per coming topic the subject counts 116 lessons from the start.
   { id: 'perf.goals', subject: 'perf', track: 'direction', level: 1, coming: true, title: { en: 'Goals and targets', nl: 'Doelen en targets' }, blurb: { en: 'Set goals people reach, turn them into team goals and work with OGSM, OKR and 4DX, with an honest view of what these methods deliver.', nl: 'Doelen stellen die mensen halen, ze vertalen naar teamdoelen en werken met OGSM, OKR en 4DX, met een eerlijk oordeel over wat die methoden opleveren.' },
@@ -596,16 +603,18 @@ export const MODULES = [
       { id: 'hold', title: { en: 'Agreements and holding people to them', nl: 'Afspraken en aanspreken' } },
     ],
     topics: [], lessons: [], questions: {} },
-  // World knowledge (design 2026-12-18): six modules, all still to come. The topics and the place of history
-  // are a proposal (design 2026-12-23) that Merijn has not approved yet.
-  { id: 'world.how', subject: 'world', track: 'planet', level: 1, coming: true, title: { en: 'How things work', nl: 'Hoe dingen werken' }, blurb: { en: 'Fire, weather, the body and chips: how the things around you work and how to judge a claim about them.', nl: 'Vuur, weer, het lichaam en chips: hoe de dingen om je heen werken en hoe je een bewering erover beoordeelt.' },
-    comingTopics: [
-      { id: 'fire', title: { en: 'Fire and energy', nl: 'Vuur en energie' } },
-      { id: 'weather', title: { en: 'Weather', nl: 'Weer' } },
-      { id: 'body', title: { en: 'The body', nl: 'Het lichaam' } },
-      { id: 'chips', title: { en: 'Chips, the internet and AI', nl: 'Chips, internet en AI' } },
+  // World knowledge (design 2026-12-18): six modules. How things work and Money are written, four are still to come.
+  // The topics and the place of history are a proposal (design 2026-12-23) that Merijn has not approved yet.
+  { id: 'world.how', subject: 'world', track: 'planet', level: 1, checkBy: '2027-06-25', title: { en: 'How things work', nl: 'Hoe dingen werken' }, blurb: { en: 'Fire, weather, the body and chips: how the things around you work and how to judge a claim about them.', nl: 'Vuur, weer, het lichaam en chips: hoe de dingen om je heen werken en hoe je een bewering erover beoordeelt.' },
+    topics: [
+      { id: 'fire', title: { en: 'Fire and energy', nl: 'Vuur en energie' }, levels: ['world.how.burn', 'world.how.convert', 'world.how.density', 'world.how.heatclaim'] },
+      { id: 'weather', title: { en: 'Weather', nl: 'Weer' }, levels: ['world.how.sky', 'world.how.forecast', 'world.how.chaos', 'world.how.climate'] },
+      { id: 'body', title: { en: 'The body', nl: 'Het lichaam' }, levels: ['world.how.body', 'world.how.recover', 'world.how.germs', 'world.how.claims'] },
+      { id: 'chips', title: { en: 'Chips, the internet and AI', nl: 'Chips, internet en AI' }, levels: ['world.how.web', 'world.how.gps', 'world.how.chips', 'world.how.ai'] },
     ],
-    topics: [], lessons: [], questions: {} },
+    lessons: ['world.how.burn', 'world.how.convert', 'world.how.density', 'world.how.heatclaim', 'world.how.sky', 'world.how.forecast', 'world.how.chaos', 'world.how.climate', 'world.how.body', 'world.how.recover', 'world.how.germs', 'world.how.claims', 'world.how.web', 'world.how.gps', 'world.how.chips', 'world.how.ai'],
+    questions: { 'world.how.burn': 6, 'world.how.convert': 6, 'world.how.density': 5, 'world.how.heatclaim': 6, 'world.how.sky': 5, 'world.how.forecast': 6, 'world.how.chaos': 6, 'world.how.climate': 6, 'world.how.body': 8, 'world.how.recover': 8, 'world.how.germs': 7, 'world.how.claims': 7, 'world.how.web': 6, 'world.how.gps': 6, 'world.how.chips': 6, 'world.how.ai': 6 },
+    parts: { 'world.how.burn': ['triangle', 'water', 'pan', 'leave', 'outside'], 'world.how.convert': ['forms', 'loss', 'chain', 'power', 'pump'], 'world.how.density': ['two', 'liquid', 'hydrogen', 'fit', 'battery'], 'world.how.heatclaim': ['yield', 'ladder', 'whole', 'toogood', 'sides'], 'world.how.sky': ['pressure', 'rise', 'front', 'place', 'thunder'], 'world.how.forecast': ['chance', 'codes', 'area', 'radar', 'road'], 'world.how.chaos': ['chaos', 'ensemble', 'plume', 'vary', 'decide'], 'world.how.climate': ['climate', 'known', 'worlds', 'read', 'not'], 'world.how.body': ['lungs', 'heart', 'gut', 'immune', 'together', 'alarm', 'stroke', 'allergy'], 'world.how.recover': ['fuel', 'sleep', 'night', 'dip', 'stress', 'match', 'head', 'headcare'], 'world.how.germs': ['kinds', 'drugs', 'vaccine', 'safety', 'herd', 'resist'], 'world.how.claims': ['risk', 'designs', 'cause', 'chance', 'size', 'whole'], 'world.how.web': ['route', 'address', 'packets', 'slow'], 'world.how.gps': ['listen', 'distance', 'blocked', 'helpers', 'masts'], 'world.how.chips': ['layers', 'light', 'firms', 'shortage', 'export'], 'world.how.ai': ['predict', 'invent', 'data', 'check', 'footprint', 'when'] } },
   { id: 'world.earth', subject: 'world', track: 'planet', level: 1, coming: true, title: { en: 'Earth and map', nl: 'Aarde en kaart' }, blurb: { en: 'The map, the climate, resources and people: where things are and why that matters.', nl: 'De kaart, het klimaat, grondstoffen en mensen: waar dingen liggen en waarom dat uitmaakt.' },
     comingTopics: [
       { id: 'map', title: { en: 'The map', nl: 'De kaart' } },
@@ -785,6 +794,11 @@ export const isSplit = (meta, lessonId) => partIdsOf(meta, lessonId) !== null;
 export async function loadPictures(moduleId, attempt = 0) {
   const mod = await import(`./pictures/${moduleId}.js${attempt ? `?retry=${attempt}` : ''}`);
   return mod.default;
+}
+
+// The model cards of a module, { [cardId]: { shape, name, draw, parts, ... } }: loaded only for a lesson that has one.
+export async function loadModels(moduleId) {
+  return (await import(`./models/${moduleId}.js`)).default;
 }
 
 export async function loadOpeners(subject, attempt = 0) {

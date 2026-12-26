@@ -12,17 +12,18 @@ import { pickableModules, addEvent } from '../src/core/realweek.js';
 
 const SPEAK = ['speak.words', 'speak.voice', 'speak.structure', 'speak.talk', 'speak.pressure'];
 
-test('speak is a course subject with five modules in three tracks, two open', () => {
+test('speak is a course subject with five modules in three tracks', () => {
   assert.ok(SUBJECTS.includes('speak'));
   assert.deepEqual(TRACKS.speak, ['core', 'use', 'pressure']);
   const own = MODULES.filter((m) => m.subject === 'speak');
   assert.deepEqual(own.map((m) => m.id), SPEAK);
-  assert.deepEqual(own.filter((m) => !isComing(m)).map((m) => m.id), ['speak.words', 'speak.voice']);
+  assert.deepEqual(own.filter((m) => !isComing(m)).map((m) => m.id), ['speak.words', 'speak.voice', 'speak.structure', 'speak.talk', 'speak.pressure']);
   assert.deepEqual(own.map((m) => [m.id, m.track, m.level]), [['speak.words', 'core', 1], ['speak.voice', 'core', 1], ['speak.structure', 'use', 2], ['speak.talk', 'use', 2], ['speak.pressure', 'pressure', 3]]);
   assert.deepEqual(metaOf('speak.voice').topics.map((t) => t.id), ['pace', 'pitch', 'breath', 'clarity']);
   assert.equal((metaOf('speak.voice').comingTopics || []).length, 0, 'all four voice topics are written, so none is listed as coming');
   assert.equal(lessonTotal(metaOf('speak.voice')), 16);
   assert.equal(lessonTotal(metaOf('speak.words')), 16);
+  for (const m of own) assert.equal(lessonTotal(m), 16, m.id);
 });
 
 test('a field and a map hold the five modules', () => {
@@ -64,9 +65,8 @@ test('a module shows the higher of its course medal and its old group medal', ()
 test('the speaking home has no drill-group fold; its drills hang under "Alle oefeningen"', () => {
   const items = SPEAK_BANDS.flatMap((b) => b.items);
   assert.ok(!items.includes('groups'));
-  assert.ok(items.includes('modules'));
+  assert.ok(!items.includes('modules') && !items.includes('next'), 'the modules are cards and the next round a strip, above the bands');
   assert.ok(items.includes('allDrills'));
-  assert.equal(SPEAK_BANDS[0].items[0], 'next');
 });
 
 // ---- review ----
@@ -94,9 +94,9 @@ test('review: the done-card plan draft of a Speaking lesson survives a reload', 
 });
 
 test('review: the real-week topic picker never offers a module still to come', () => {
-  assert.deepEqual(pickableModules('speak').map((m) => m.id), ['speak.words', 'speak.voice']);
+  assert.deepEqual(pickableModules('speak').map((m) => m.id), MODULES.filter((m) => m.subject === 'speak' && !isComing(m)).map((m) => m.id));
   assert.ok(pickableModules('eng').length > 5);
-  const ev = addEvent([], { type: 'teamtalk', date: '2026-12-11', text: 'MT', topics: ['speak.structure', 'speak.voice'] }, 'e1');
+  const ev = addEvent([], { type: 'teamtalk', date: '2026-12-11', text: 'MT', topics: ['perf.goals', 'speak.voice'] }, 'e1');
   assert.deepEqual(ev[0].topics, ['speak.voice'], 'a coming module is not kept as an event topic');
 });
 
@@ -108,8 +108,8 @@ installFakeDom();
 const { renderModule } = await import('../src/ui/modulescreen.js');
 
 test('comingTopicsOf: the topics still to be written, in the language, none for a module without any', () => {
-  assert.deepEqual(comingTopicsOf(metaOf('speak.structure'), 'nl').map((x) => x.title).slice(0, 2), ['Antwoord eerst', 'Uitleggen']);
-  assert.equal(comingTopicsOf(metaOf('speak.structure'), 'en')[0].title, 'Answer first');
+  assert.deepEqual(comingTopicsOf(metaOf('perf.goals'), 'nl').map((x) => x.title), metaOf('perf.goals').comingTopics.map((x) => x.title.nl));
+  assert.equal(comingTopicsOf(metaOf('perf.goals'), 'en')[0].title, metaOf('perf.goals').comingTopics[0].title.en);
   assert.deepEqual(comingTopicsOf(metaOf('speak.voice'), 'nl'), [], 'all voice topics are written');
   assert.deepEqual(comingTopicsOf(metaOf('pm.intake'), 'nl'), []);
 });
@@ -124,16 +124,16 @@ test('the speak.voice module screen: the four topics, then "Oefeningen" with its
   const root = document.createElement('div');
   renderModule(app, { subject: 'speak', moduleId: 'speak.voice' }, root);
   assert.equal(root.querySelector('.topics-coming'), null, 'every voice topic is written, so no coming list');
-  const titles = [...root.querySelectorAll('.topic-title')].map((e) => e.textContent.trim());
+  const titles = [...root.querySelectorAll('.ch-name')].map((e) => e.textContent.trim());
   for (const name of ['Tempo en de pauze', 'Toonhoogte en melodie', 'Adem, steun en warming-up', 'Volume, klank en articulatie']) assert.ok(titles.some((x) => x.includes(name)), `topic ${name} is listed`);
   const sec = root.querySelector('.module-drills');
   assert.ok(sec, 'the drills section');
-  assert.match(sec.querySelector('h3').textContent, /^Oefeningen$/);
+  assert.match(sec.querySelector('h2').textContent, /^Oefeningen$/);
   const tiles = sec.querySelectorAll('button.drill');
   assert.deepEqual([...tiles].map((b) => b.className.match(/drill-(\w+)/)[1]), ['minute', 'pause']);
   tiles[1].click();
   assert.deepEqual(calls.at(-1), ['drill', 'pause']);
-  const kids = [...root.querySelector('main').children].map((c) => c.className);
+  const kids = [...root.querySelector('.module-book').children].map((c) => c.className);
   const at = (cls) => kids.findIndex((c) => c.includes(cls));
   assert.ok(at('topics ') >= 0 || at('topics') >= 0);
   assert.ok(at('module-drills') > at('topics'), 'the drills sit below the topics');

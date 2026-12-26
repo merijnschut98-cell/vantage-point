@@ -11,7 +11,7 @@ export default {
       },
       "kind": "gap",
       "q": "Fill in the missing word.",
-      "text": "In Lean, ___ is work that takes time or money and adds nothing the customer pays for.",
+      "text": 'A pallet goes to the warehouse, back to the packing hall and then to the lorry. The customer gains nothing from those trips and would not pay for them. In Lean such work is called ___.',
       "accept": [
         "waste",
         "muda"
@@ -23,7 +23,7 @@ export default {
         "scope",
         "baseline"
       ],
-      "why": "Waste, in Lean called muda, is work that takes time or money and adds nothing the customer pays for. Lead time and throughput are measures of flow, not kinds of waste."
+      "why": 'The Japanese word is muda. Ask at every step: would the customer pay for this separately? That is how you find work that takes time or money and gives him nothing. Lead time and throughput are measures, not a kind of work.'
     },
     {
       "id": "b2",
@@ -67,7 +67,7 @@ export default {
       "options": [
         "The responsibilities of the departments as the procedure describes them",
         "How it really runs, with the waits and rework the procedure leaves out",
-        "The improvements the team will choose in the Improve phase",
+        "The improvements the team will choose in the Improve phase, and their order",
         "The average lead time of the process over the last year"
       ],
       "answer": "How it really runs, with the waits and rework the procedure leaves out",
@@ -100,14 +100,14 @@ export default {
         "quote": "one lane per person or department, a box per step and arrows for the hand-offs"
       },
       "kind": "order",
-      "q": "Put the steps of building a process map with times in the right order.",
+      "q": "You want to map a process, with the times for each step. Put the steps in the right order.",
       "items": [
-        "Walk one real item from the first to the last step",
-        "Draw the swimlane map on paper with the people who do the work",
-        "Add process time, waiting time and %C&A under each box",
-        "Add up the lead time and the process time"
+        "Follow one real request yourself, from the first to the last step",
+        "Draw what you saw together with the people who do the work: one box per step",
+        "Put the work time and the waiting time under each box you drew",
+        "Add those times up to the total work time and the total lead time"
       ],
-      "why": "You walk first, then draw the map with the people who do the work, then add the data under each box. The totals come last, because they are sums of those numbers."
+      "why": "You first follow the work yourself, then draw the map with the people who do it, then put the figures under each box. The totals come last, because they are sums of those figures."
     },
     {
       id: 'b6',
@@ -115,10 +115,10 @@ export default {
       level: 2,
       source: { lesson: 'pm.measure.map', quote: 'The number of hand-offs, because each hand-off is a chance to wait or to lose something.' },
       kind: 'all',
-      q: 'Colleagues have stuck notes on the ‘intake’ box of the process map. Which do you keep under it as data? Tick all that apply.',
+      q: 'You are drawing a map of how a request moves. Colleagues stick notes on the ‘intake’ step. Which do you put under that box as measured data? Tick all that apply.',
       options: ['“Someone works on one request here for about twenty minutes”', '“Lies for two days on average until the planner picks it up”', '“The file passes to someone else three times here”', '“Seven out of ten reach the next step in usable shape”', '“The work instruction says this should be done within a day”', '“Sanne takes the longest over this of everyone”'],
       answers: ['“Someone works on one request here for about twenty minutes”', '“Lies for two days on average until the planner picks it up”', '“The file passes to someone else three times here”', '“Seven out of ten reach the next step in usable shape”'],
-      why: 'Under each box go process time, waiting time, the hand-offs and the %C&A. A target time shows how it should run, and a name turns the map into a verdict on a person.',
+      why: 'Under a step go work time, waiting time, how often something passes to someone else and how much is right first time. What the work instruction allows is not a measurement, and a name turns the map into a verdict on a person.',
     },
     {
       "id": "b7",
@@ -129,16 +129,16 @@ export default {
         "quote": "Pick the lightest map that answers the question of the charter: a VSM costs days, a swimlane map hours."
       },
       "kind": "best",
-      "q": "The steering group meets in three days and wants to see, for one request family, who does what, where work crosses a border and the times per step. Which map is the best choice?",
+      "q": "In three days the steering group wants to see, for one kind of request, who does what, where the work passes from one to another and how long each step takes. Which map is the best choice?",
       "options": [
-        "A SIPOC of the whole process, because it fits on one page",
-        "A swimlane map with times from timed items, drawn with the people who do the work",
-        "A value stream map with the flow of information, because it shows the most",
-        "A list of the steps per request family from the procedure, with the target times"
+        "A SIPOC: the whole process from supplier to customer on one page",
+        "A swimlane map: one lane per department with its steps, and the measured time per step",
+        "A value stream map: the steps, the times and also how information moves through systems",
+        "A list of the steps from the procedure, with the target time per step"
       ],
-      "answer": "A swimlane map with times from timed items, drawn with the people who do the work",
-      "close": "A value stream map with the flow of information, because it shows the most",
-      "why": "A swimlane map answers the question in hours, not days. The value stream map is close and wins when the flow of information between systems is part of the problem and there is time for days of mapping."
+      "answer": "A swimlane map: one lane per department with its steps, and the measured time per step",
+      "close": "A value stream map: the steps, the times and also how information moves through systems",
+      "why": "A swimlane map shows who does what and where the work changes lanes, and takes hours to make. A SIPOC shows no times, and a procedure says how it should go. A value stream map takes days; it wins when you have those and the information between systems is part of the problem."
     },
     {
       "id": "b8",
@@ -148,16 +148,16 @@ export default {
         "lesson": "pm.measure.vsm",
         "quote": "Take the family where customers wait the most: volume times lead time."
       },
-      "q": "Four request families share one team. In which family do customers wait the most in total?",
+      "q": "A team handles four types of request. The customer waits from making the request until the answer arrives. For which type do the customers together wait the most days per year?",
       "options": [
-        "Family E: 40 a year, 150 working days each",
-        "Family F: 1,500 a year, 4 working days each",
-        "Family G: 90 a year, 70 working days each",
-        "Family D: 520 a year, 14 working days each"
+        "Type E: 40 requests a year, which take 150 working days each",
+        "Type F: 1,500 requests a year, which take 4 working days each",
+        "Type G: 90 requests a year, which take 70 working days each",
+        "Type D: 520 requests a year, which take 14 working days each"
       ],
-      "answer": "Family D: 520 a year, 14 working days each",
-      "hint": "Total waiting is volume times lead time.",
-      "why": "D: 520 × 14 = 7,280 request-days. E: 40 × 150 = 6,000. F: 1,500 × 4 = 6,000. G: 90 × 70 = 6,300. Neither the longest lead time nor the largest volume decides it."
+      "answer": "Type D: 520 requests a year, which take 14 working days each",
+      "hint": "For each type, multiply the number of requests by the days per request.",
+      "why": "For each type, multiply the number of requests by the days. D: 520 × 14 = 7,280. G: 90 × 70 = 6,300. E: 40 × 150 = 6,000. F: 1,500 × 4 = 6,000. If you look only at the longest wait (E) or the largest number (F), you pick the wrong one."
     },
     {
       "id": "b9",
@@ -167,15 +167,15 @@ export default {
         "lesson": "pm.measure.exposes",
         "quote": "Ask each owner: “Who works this step and has seen this map?” and “Whose number is this waiting time?” Corrections you accept make the map stronger."
       },
-      "q": "The design manager says your map is unfair and that their lane is not slow, but they show no data. Which response keeps the map strongest?",
+      "q": "Your process map shows that work waits a long time at the design department. The manager there calls the map unfair: his people are not slow. He brings no figures. What do you do, so that the map stays strong?",
       "options": [
-        "Take the waiting out of their lane until Analyse has found the cause",
-        "Show the map to the sponsor first, because the sponsor decides",
-        "Accept the corrections they can show with data, and keep the rest",
-        "Rename their lane to shared, so that nobody is singled out"
+        "Leave out the waiting at design until the analysis has found the cause",
+        "Show the map to the sponsor first, because the sponsor makes the call",
+        "Change what he can show with figures, and keep the rest",
+        "Label his department ‘shared’ on the map, so that nobody stands out"
       ],
-      "answer": "Accept the corrections they can show with data, and keep the rest",
-      "why": "A correction that can be shown with data makes the map stronger and gives them a say. Taking the wait out hides it, going to the sponsor first removes their say and renaming only hides who waits."
+      "answer": "Change what he can show with figures, and keep the rest",
+      "why": "A correction backed by figures makes the map stronger and gives the manager a say. Leaving out the wait hides the problem, going to the sponsor first removes his say and another label hides who is waiting."
     },
     {
       "id": "b10",
@@ -186,21 +186,21 @@ export default {
         "quote": "Use the map as the tollgate agreement of Measure: sponsor and lane owners sign that this is how the process runs now."
       },
       "kind": "all",
-      "q": "What goes on the page that sponsor and lane owners sign at the Measure tollgate? Tick all that apply.",
+      "q": "After measuring, the sponsor and the department heads sign one page: with it they agree that this is how the process runs now. What is on that page? Tick all that apply.",
       "options": [
         "The map of the current process",
         "What the map leaves out",
-        "The signatures of sponsor and lane owners",
+        "The signatures of the sponsor and the department heads",
         "The improvements the team will make",
-        "A ranking of the lanes by waiting time",
+        "A ranking of the departments by waiting time",
         "The solution the sponsor prefers"
       ],
       "answers": [
         "The map of the current process",
         "What the map leaves out",
-        "The signatures of sponsor and lane owners"
+        "The signatures of the sponsor and the department heads"
       ],
-      "why": "The signature is agreement on the starting point: the map, what it leaves out and who signed. Improvements belong to Analyse and Improve, and a ranking of lanes turns the map into blame."
+      "why": "The signature means everyone agrees on the starting point: the map, what it leaves out and who signed. Improvements come in later phases, and a ranking of departments turns the map into a question of blame."
     },
     {
       "id": "b11",
@@ -212,7 +212,7 @@ export default {
       },
       "kind": "gap",
       "q": "Fill in the missing word.",
-      "text": "The ___ is the current value of the project metric, measured before you change anything.",
+      "text": "A quote now takes 12 working days on average. You measure that before you change anything, so you can compare with it later. Those 12 days are your ___.",
       "accept": [
         "baseline"
       ],
@@ -223,37 +223,17 @@ export default {
         "charter",
         "scope"
       ],
-      "why": "The baseline is the current value of the project metric, measured before any change. The target is where the charter wants it to go."
+      "why": "The baseline is the value from before the change. Without it you cannot show later what your project has delivered. The target is where you want to get to, for example 8 days."
     },
     {
-      "id": "b12",
-      "topic": "baseline",
-      "level": 1,
-      "source": {
-        "lesson": "pm.measure.baseline",
-        "quote": "Make it exact with an operational definition: what counts, how it is measured, when and from which source."
-      },
-      "kind": "match",
-      "q": "Match each term to what it means.",
-      "pairs": [
-        [
-          "Project metric",
-          "The one measure in the goal of the charter"
-        ],
-        [
-          "Baseline",
-          "The current value, measured before any change"
-        ],
-        [
-          "Operational definition",
-          "What counts, how, when and from which source"
-        ],
-        [
-          "Measuring period",
-          "The stretch of time that shows the normal swing"
-        ]
-      ],
-      "why": "The project metric is what the goal is about and the baseline is its value today. The definition makes it repeatable and the measuring period makes it representative."
+      id: 'b12',
+      topic: 'baseline',
+      level: 1,
+      source: { lesson: 'pm.measure.baseline', quote: 'measure old and new side by side for a few weeks, so you can link the two lines' },
+      q: 'Halfway through your project a new system arrives that records the start of a request differently. Your baseline was measured with the old one. What do you do?',
+      options: ['Measure old and new side by side for a few weeks, to link the two', 'Throw away the baseline and start counting again with the new system', 'Carry on with the new system and count the difference as improvement', 'Stop measuring until everyone is used to the new system'],
+      answer: 'Measure old and new side by side for a few weeks, to link the two',
+      why: 'Measuring old and new side by side shows how much difference the other definition makes and keeps your baseline usable. Otherwise another way of counting looks like an improvement.',
     },
     {
       "id": "b13",
@@ -263,15 +243,15 @@ export default {
         "lesson": "pm.measure.baseline",
         "quote": "A baseline is measured the way you will measure afterwards, over a period long enough to show the normal swing, not one good or bad week."
       },
-      "q": "Define set the goal of a shorter quote lead time. How must the baseline be measured?",
+      "q": "Your project has to get quotes out faster. Before you change anything, you record how long it takes now (the baseline). How do you measure that?",
       "options": [
-        "With the most precise instrument available, whatever is used later",
-        "As the process owner’s estimate, agreed in the kick-off",
-        "Over the best week, so that the goal looks reachable",
-        "The same way as you will measure after the change"
+        "As precisely as you possibly can, even if you measure differently later on",
+        "By asking the process owner for an estimate at the start of the project",
+        "Over the fastest week, so that the goal of the project looks reachable",
+        "The same way as you will measure it later, after the change"
       ],
-      "answer": "The same way as you will measure after the change",
-      "why": "The result is the difference between before and after, so both must be measured the same way. An estimate or a chosen week cannot be repeated, and a better instrument only helps if it is used at the end too."
+      "answer": "The same way as you will measure it later, after the change",
+      "why": "Your result is the difference between before and after, so both must be measured the same way. An estimate or a chosen week cannot be repeated, and a better measurement only helps if you also use it at the end."
     },
     {
       "id": "b14",
@@ -311,15 +291,15 @@ export default {
         "lesson": "pm.measure.plan",
         "quote": "20 working days with about 10 requests a day give 200 records, enough to split by two or three factors, not by ten."
       },
-      "q": "A plan runs for 20 working days at 9 requests a day, spread evenly over 3 request types. Analyse wants to compare the types and also split each type by 4 regions. What do you tell the sponsor?",
+      "q": "You record requests for 20 working days: 9 a day, spread evenly over 3 types. Afterwards you want to compare the types and also look at each type by 4 regions. What do you tell the sponsor?",
       "options": [
-        "180 records is enough to split by any number of factors at once",
+        "180 requests is enough to split by as many features as you like",
         "60 per type is too few to compare the three types with one another",
-        "Collect one type, so that the 180 records can be compared directly",
-        "About 60 per type is enough to compare; 15 per region is thin"
+        "Look at one type, so that the 180 requests can be compared properly",
+        "60 per type is enough to compare, but 15 per region is too few"
       ],
-      "answer": "About 60 per type is enough to compare; 15 per region is thin",
-      "why": "9 × 20 = 180 records, so about 60 per type: enough to compare the types. Split again by 4 regions, each group holds about 15, too few to read much from. Extend the period or split by fewer factors."
+      "answer": "60 per type is enough to compare, but 15 per region is too few",
+      "why": "9 × 20 = 180 requests, so 60 per type: enough to compare the types. Split each type by 4 regions as well, and each group holds 15. A few chance outliers then decide what you see. Measure for longer, or split by fewer things."
     },
     {
       "id": "b16",
@@ -428,7 +408,7 @@ export default {
         "quote": "Put the number, the source and who measures it next to each measure."
       },
       "kind": "all",
-      "q": "What belongs next to each measure in the list of acceptance criteria of a delivery project that sponsor and process owner sign? Tick all that apply.",
+      "q": "You are switching to a new system that must work at least as well as the old one. Sponsor and process owner sign in advance which measures they will check. What do you put next to each measure, so they can repeat the measurement later? Select all that apply.",
       "options": [
         "The number of the current state",
         "The source and the definition it was measured with",
@@ -441,7 +421,7 @@ export default {
         "The source and the definition it was measured with",
         "Who measures it after the cut-over"
       ],
-      "why": "A criterion is today’s level with a source, a definition and a measurer, so that it can be repeated after the cut-over. A better target value is an improvement goal and a saving is the business case, not an acceptance criterion."
+      "why": "Next to each measure goes how it is now, where that number comes from and how it was counted, and who will measure it later. Then you can repeat the measurement after the switch. A better target is an improvement goal, a saving belongs in the business case."
     },
     {
       "id": "b42",
@@ -451,7 +431,7 @@ export default {
         "lesson": "pm.measure.delivery",
         "quote": "If something cannot be measured, say so at the tollgate: the project is then judged later on an agreed estimate, not on a number that never existed."
       },
-      "q": "The old process has no time stamp for “done”, so the lead time cannot be measured before the cut-over. What do you say at the Measure tollgate?",
+      "q": "A new system must be at least as fast as the old way of working. That old way does not record when work is done, so you cannot measure how long it takes now. What do you say at the tollgate, the decision moment after measuring?",
       "options": [
         "That the project is later judged on a signed, agreed estimate",
         "That Measure has failed and the project must go back to Define to revisit the order",
@@ -459,7 +439,7 @@ export default {
         "That the criterion lapses, because what cannot be measured need not be demonstrated either"
       ],
       "answer": "That the project is later judged on a signed, agreed estimate",
-      "why": "You say at the tollgate that the level cannot be measured, with an estimate that sponsor and process owner sign, so the delivery can later be tested against something. Going back to Define does not supply the missing stamp, the first month of the new system measures the new, and a lapsed criterion leaves “at least as good” empty."
+      "why": "Say honestly at the decision moment that it cannot be measured, with an estimate that sponsor and process owner sign. Then there is something to test against later. Measuring the new system says nothing about the old, and without a criterion “at least as good” means nothing."
     },
     {
       "id": "b43",
@@ -488,16 +468,16 @@ export default {
         "quote": "Use system data when its definition matches yours and ten items you checked agree with it."
       },
       "kind": "best",
-      "q": "The ERP holds 18 months of quote data, but “quote sent” is booked when the quote is archived, often two days late. Collecting by hand costs three weeks of a planner’s time. What is the best approach for the data plan?",
+      "q": "The company system holds, for 18 months, when each quote was sent. But this is only entered when the quote is archived, often two days later. Recording it afresh would cost a planner three weeks of work. What is the best way to get figures?",
       "options": [
-        "Collect fresh data by hand for four weeks, because then the definition is yours",
-        "Use the ERP data as it is, and mention the booking delay in the baseline report for the sponsor",
-        "Check ten items, find the booking delay and use the system data with that delay noted",
-        "Use the ERP data and subtract two days from the system dates"
+        "Record new figures by hand for four weeks, using your own definition",
+        "Use the system figures as they are and mention the delay in the report to the sponsor",
+        "Check ten quotes for late entry, and use the system figures with that delay applied",
+        "Use the system figures and subtract two days from the dates in the system"
       ],
-      "answer": "Check ten items, find the booking delay and use the system data with that delay noted",
-      "close": "Collect fresh data by hand for four weeks, because then the definition is yours",
-      "why": "Ten checked items cost little and show whether the delay is stable, which keeps 18 months of data usable. Fresh collection is close and wins when the ten items show a delay that varies from zero to a week. Subtracting two days assumes a delay nobody has checked."
+      "answer": "Check ten quotes for late entry, and use the system figures with that delay applied",
+      "close": "Record new figures by hand for four weeks, using your own definition",
+      "why": "Checking ten quotes costs little and shows whether the delay is about the same each time. Then 18 months of figures stay usable. Recording by hand wins when the delay varies a lot. Just subtracting two days assumes something nobody has checked."
     },
     {
       "id": "b45",
@@ -507,15 +487,15 @@ export default {
         "lesson": "pm.measure.people",
         "quote": "Mark one-off weeks with their reason and decide with the process owner: leave them out with a note, show with and without, or measure longer."
       },
-      "q": "Your run chart of 20 weekly points shows an even level, except week 7: a storm stopped field work for four days and lead time was three times higher. The process owner wants week 7 left out, the sponsor wants it kept, and the baseline is signed next week. What do you record?",
+      "q": 'You measure lead time for 20 weeks, as the starting point of your project. In week 7 it was three times higher because of a storm. The process owner wants to leave that week out, the sponsor does not. What do you record?',
       "options": [
-        "Leave week 7 out, because the process owner knows the work best",
-        "Keep week 7, because the sponsor pays for the baseline and does not want to lose data",
-        "Mark week 7 as a one-off with its reason and put both versions in the signed note",
-        "Replace week 7 with the average of weeks 6 and 8, so that both get a smooth number"
+        'The measurement without week 7, because the process owner knows the work best',
+        'The measurement with week 7, because the sponsor pays for it and wants to see it',
+        'Both versions of the measurement, explaining why week 7 is an exception',
+        'Week 7 as the average of weeks 6 and 8, so that both get a smooth number'
       ],
-      "answer": "Mark week 7 as a one-off with its reason and put both versions in the signed note",
-      "why": "With both versions in the signed note nobody can say at the end that the baseline was smoothed, and the decision stays visible. Leaving it out or keeping it lets one party win, and smoothing hides a fact."
+      "answer": 'Both versions of the measurement, explaining why week 7 is an exception',
+      "why": 'With both versions everyone can see what the storm does to the figure, and nobody can say later that you made the starting point look better. If you pick one version, one of the two wins and the dispute stays. Filling in an average is making up a number.'
     },
     {
       id: 'b21',
@@ -618,7 +598,7 @@ export default {
         "That 5% of the planners’ time is lost on rework"
       ],
       "answer": "That work happens in 5% of the time and the rest is waiting",
-      "why": "PCE is process time divided by lead time, so 5% means work happens in only 5% of the time. The first option describes the rolled yield and the others are not what PCE measures."
+      "why": "Process cycle efficiency (PCE) is the time someone really works on a request, divided by the whole lead time. At 5%, a request that takes 20 days is worked on for just 1 day. So most of the gain lies in less waiting, not in working faster."
     },
     {
       "id": "b27",
@@ -629,13 +609,13 @@ export default {
         "quote": "A balancing measure is what could get worse because of the change, such as the share of quotes revised after sending."
       },
       "kind": "all",
-      "q": "Which of these are balancing measures for a project that shortens the wait for a callback from the service desk? Tick all that apply.",
+      "q": "Your project wants the service desk to call customers back sooner. You also want to check that the change does not make something else worse. Which figures do you watch for that? Tick all that apply.",
       "options": [
         "The share of customers who have to call again about the same problem",
         "The overtime hours of the service agents",
         "The share of customer complaints about the advice given",
         "The share of callbacks made within 4 working hours",
-        "The % of calls logged with a complete customer number",
+        "The share of customers who ask for a call through the website",
         "The number of callback requests received per day"
       ],
       "answers": [
@@ -643,7 +623,7 @@ export default {
         "The overtime hours of the service agents",
         "The share of customer complaints about the advice given"
       ],
-      "why": "A balancing measure watches what could get worse: repeat calls, overtime and complaints about the advice. The share within 4 hours is the outcome measure, the complete customer number is a process measure and the number of callback requests per day is volume."
+      "why": "People in a hurry may give poorer advice or have to work longer. You see that in customers calling again, complaints and overtime; such figures are called balancing measures. The share within 4 hours is the goal itself. How many customers ask for a call, and by which route, does not get worse because you call back sooner."
     },
     {
       "id": "b28",
@@ -653,15 +633,15 @@ export default {
         "lesson": "pm.measure.metrics",
         "quote": "With 20 quotes sorted from low to high, the 85th percentile is the 17th value (0.85 × 20 = 17, the nearest-rank method)."
       },
-      "q": "The sponsor wants to promise a quote time that 85% of orders meet. In the baseline of 60 order lead times, sorted from low to high, the 85th percentile by nearest rank is the 51st value: 14 working days. No two lead times are equal. What can you tell the sponsor?",
+      "q": "The sponsor wants to promise customers a quote time that is met in 85% of cases. You sort 60 measured quote times from short to long, no two are equal. The 85th percentile is the 51st: 14 working days. What can you tell the sponsor?",
       "options": [
-        "51 of the 60 orders took longer than 14 working days",
-        "85% of the orders took 14 working days to the day",
-        "The average lead time of the 60 orders is 14 working days",
-        "9 of the 60 orders, 15%, took longer than 14 working days"
+        "51 of the 60 quotes took longer than 14 working days",
+        "85% of the quotes took 14 working days to the day",
+        "The average quote time of the 60 is 14 working days",
+        "9 of the 60 quotes, 15%, took longer than 14 working days"
       ],
-      "answer": "9 of the 60 orders, 15%, took longer than 14 working days",
-      "why": "The 51st value is the last one within 14 days, so 60 − 51 = 9 orders take longer: the 15% the 85th percentile leaves out. A percentile says nothing about the average or about one exact value."
+      "answer": "9 of the 60 quotes, 15%, took longer than 14 working days",
+      "why": "After the 51st there are 9 more quotes, since 60 minus 51 is 9. Those are the 15% that took longer than 14 working days. A percentile says nothing about the average or about one exact duration."
     },
     {
       "id": "b29",
@@ -671,15 +651,15 @@ export default {
         "lesson": "pm.measure.money",
         "quote": "At constant throughput Little’s law says that cutting the lead time cuts the work in progress by the same share, and the stock you no longer hold is cash freed once."
       },
-      "q": "An invoice team finishes 40 invoices a day, and every open invoice ties up 150 euro of unpaid cash. A project cuts the lead time from 10 to 7 days at the same output. Which claim do you agree with the controller?",
+      "q": "An invoice team finishes 40 invoices a day, and every invoice still open ties up 150 euro. A project cuts the lead time from 10 to 7 days, with the same number of invoices a day. Which gain do you agree with the controller?",
       "options": [
-        "18,000 euro of cash freed once, from 120 fewer open invoices",
-        "18,000 euro saved per year, from 120 fewer open invoices",
-        "60,000 euro freed once, because the 400 open invoices get paid",
-        "6,000 euro freed once: 40 invoices a day at 150 euro apiece"
+        "18,000 euro that is freed once, because 120 fewer invoices are open",
+        "18,000 euro of savings per year, because 120 fewer invoices are open",
+        "60,000 euro that is freed once, because the 400 open invoices get paid",
+        "6,000 euro that is freed once: 40 invoices a day at 150 euro apiece"
       ],
-      "answer": "18,000 euro of cash freed once, from 120 fewer open invoices",
-      "why": "Open work is output × lead time: 400 invoices before, 280 after, so 120 fewer at 150 euro is 18,000 euro. That cash is released once; the yearly effect is only the cost of capital on it."
+      "answer": "18,000 euro that is freed once, because 120 fewer invoices are open",
+      "why": "First 40 × 10 = 400 invoices are open, later 40 × 7 = 280. Those 120 fewer are worth 18,000 euro, and that money is freed once. Per year you only gain what that money would otherwise cost in interest."
     },
     {
       "id": "b30",
@@ -689,15 +669,15 @@ export default {
         "lesson": "pm.measure.money",
         "quote": "Questions for finance and sponsor: “Which of these effects will you accept as a saving?”, “At what rate do you value tied-up capital?”, “Who signs the value of the stock?” and “Which department’s KPI could this number hurt?” Write the answers on the tollgate page next to the baseline, signed by the controller."
       },
-      "q": "The sponsor wants to claim the reduction of stock as a saving in the business case. Which question to the controller comes first, before the baseline is frozen?",
+      "q": "Your project will leave less stock lying around, and the sponsor wants to claim that as a saving. What do you ask the controller first, before you fix the baseline for good?",
       "options": [
-        "How many extra planners the project may hire next quarter",
+        "How many extra planners the project may hire to meet the lead time",
         "Whether the project may keep the savings in its own budget",
         "Whether the promise to the customer can be extended by one day",
-        "Which effects count as a saving, and at what rate capital is valued"
+        "What you count as a saving, and what less stock is worth per year"
       ],
-      "answer": "Which effects count as a saving, and at what rate capital is valued",
-      "why": "The controller decides what counts as a saving and at what rate tied-up capital is valued, so you agree that before the baseline is frozen. The other questions come later or belong to others."
+      "answer": "What you count as a saving, and what less stock is worth per year",
+      "why": "The controller decides what counts as a saving and what money tied up in stock is worth. Agree that before the baseline is fixed, or the amount gets disputed later. The other questions come later or are for others."
     },
     {
       id: 'b31',
@@ -706,10 +686,10 @@ export default {
       source: { lesson: 'pm.measure.trust', quote: 'Data can lie because of how and when people book; before you build on data, follow ten records back to what really happened.' },
       kind: 'gap',
       q: 'Fill in the missing word.',
-      text: 'A manager wants to have the waiting times in the system cleaned for a week first. You suggest taking ten ___ out of it and asking the case handlers how it really went.',
+      text: 'The waiting times in the system do not seem right. A colleague wants to spend a week cleaning them up. You first take out ten ___: ten requests as they were recorded. You then ask how those really went.',
       accept: ['records', 'items'],
       choices: ['records', 'suppliers', 'planners', 'systems', 'averages'],
-      why: 'You take ten records from the data and trace them to the people or documents. That tells you more than a week of cleaning data.',
+      why: 'A record is everything a system has stored about one case. Ask the people who did the work about ten of them, and you see what goes wrong and how often. Only then do you know whether cleaning up helps, and what to repair.',
     },
     {
       "id": "b32",
@@ -720,26 +700,26 @@ export default {
         "quote": "Typical ways data go wrong: manual bookings made later or in bulk; a status set at the end of the day or week instead of when the work was done; a definition that changed with a new system or a new manager; missing records, such as work done outside the system; a reason code chosen because it is first in the list."
       },
       "kind": "match",
-      "q": "Match each way data go wrong to the sign you would see.",
+      "q": "You check whether the figures from a system are right. Each kind of careless recording leaves its own trace. Which trace belongs to which cause?",
       "pairs": [
         [
-          "Manual booking in bulk",
-          "Dozens of requests get “sent” at 17:00 on one Friday"
+          "Someone ticks everything off in one go at the end of the week",
+          "Dozens of requests are marked as sent on Friday at 17:00"
         ],
         [
-          "A definition that changed with a new system",
+          "The new system starts counting at a different moment from the old one",
           "The numbers jump on the day of the switch"
         ],
         [
-          "Work done outside the system",
-          "Finished items that have no record"
+          "Colleagues do work outside the system",
+          "Work is finished, but the system holds nothing about it"
         ],
         [
-          "A reason code that is first in the list",
-          "One code on far more records than a check by hand supports"
+          "People keep choosing the top reason in the list",
+          "One reason turns up far more often than in a check by hand"
         ]
       ],
-      "why": "Each way leaves its own trace: identical times, a jump at a switch, missing records and a code that dominates without a reason. A trace-back finds them."
+      "why": "Whoever ticks everything off together gives it all the same time. If a system counts differently, the figure jumps while the work stayed the same. What nobody enters is missing. And whoever keeps choosing the top reason makes it look too big. Ask about a few cases and you see which error it is."
     },
     {
       "id": "b33",
@@ -749,15 +729,15 @@ export default {
         "lesson": "pm.measure.trust",
         "quote": "If they all lean one way, such as a close date set too late, correct for it or take another field."
       },
-      "q": "You traced ten records and found that every error lies in the same direction: the close date is set too late. What do you do?",
+      "q": "You take ten requests from the system and ask when they were really finished. For all ten, the end date in the system is a few days too late. You want to use these figures to measure the lead time. What do you do?",
       "options": [
-        "Correct for the shift, or use a field that holds the real date",
-        "Note the errors as random and carry on with the system data as they are",
-        "Delete the ten records and use the rest of the data as it is",
-        "Report the system average and add a footnote about the dates"
+        "Take the shift out, or use a field that holds the real date",
+        "Note the errors as chance and keep using the dates in the system",
+        "Leave out the ten requests and use the rest as it is in the system",
+        "Report the average from the system, with a footnote about the dates"
       ],
-      "answer": "Correct for the shift, or use a field that holds the real date",
-      "why": "Errors that all lean one way are not random, so you correct for them or take another field. Noting them as random, deleting the sample or a footnote leaves the baseline too good."
+      "answer": "Take the shift out, or use a field that holds the real date",
+      "why": "All ten are off in the same direction, so the rest probably are too. That is not chance but a fixed error, and you can correct for it. If you leave out the ten or add a footnote, you still measure too long a lead time for the other requests."
     },
     {
       "id": "b34",
@@ -788,14 +768,14 @@ export default {
         "quote": "Sharpen the definition with an example per code and a rule for border cases, drop codes nobody uses and add “other” with a note."
       },
       "kind": "order",
-      "q": "Put the steps of checking whether people use the same codes in the right order.",
+      "q": 'Planners give every late request a code for the cause. You want to know whether they use the codes in the same way. Put the steps in order.',
       "items": [
-        "Let two or three people classify the same 20 items without talking",
+        "Let two or three people classify the same 20 requests without talking",
         "Count how often they give the same code",
-        "Look at the items where they differ and sharpen the definitions",
-        "Test again with new items"
+        "Look at the requests where they differ and sharpen the descriptions",
+        "Test again with new requests"
       ],
-      "why": "First the classification, then the count, then the items where they differ and the sharper definitions. The new test with new items shows whether it helped."
+      "why": 'You can only count once each has given codes separately. The count points out the requests where they differ, and those show which description is vague. Whether the sharper description helps, you test with new requests, because they already know the old ones.'
     },
     {
       "id": "b36",
@@ -805,15 +785,15 @@ export default {
         "lesson": "pm.measure.agree",
         "quote": "If two people give different codes to the same item, the data say more about the people than about the process."
       },
-      "q": "Two planners give different delay codes to the same request in 8 of 20 cases. Why does that matter for the analysis?",
+      "q": "Two planners each choose a code for the reason why a request is late, without consulting each other. For 8 of the same 20 requests they choose a different code. You want to use those codes to find the biggest cause. What is the problem?",
       "options": [
-        "The codes say more about who chose them than about the process",
-        "The planners need more time per request to choose a code carefully",
-        "Twenty requests are too few to say anything about delays here",
-        "The codes are fine overall; the 8 differing requests just need a second look"
+        "The code depends on who chooses it, so it says little about the cause",
+        "The planners need more time per request to choose a code",
+        "Twenty requests are too few to say anything about delays",
+        "The 8 differences are single errors, so they should check those together"
       ],
-      "answer": "The codes say more about who chose them than about the process",
-      "why": "If two people code the same item differently, the data describe the people rather than the process. A pareto on those codes would send you after the wrong cause. Rechecking the 8 leaves the unclear codes in place for every next request."
+      "answer": "The code depends on who chooses it, so it says little about the cause",
+      "why": "If one person gives the same request a different code from the other, you are counting people’s choices, not causes. You may then tackle the wrong thing. Checking just those 8 does not help: the codes are just as unclear for the next request."
     },
     {
       "id": "b37",
@@ -824,16 +804,16 @@ export default {
         "quote": "With 40 quotes and 75% within, the true share could be anywhere from about 62% to 88%."
       },
       "kind": "best",
-      "q": "The baseline of 40 quotes shows 34 within 10 working days, the process is stable and the target is 95% within 10 days. What is the best statement for the board?",
+      "q": 'Of 40 quotes, 34 were ready within 10 working days. The goal is 95%. The board wants to know how things stand, and how certain that figure is. What is the best statement?',
       "options": [
-        "Most quotes are on time, so the process is capable and little is left to improve",
-        "The Cpk is 1.0, which means the process meets the requirement on the nearer limit",
-        "About 85% within 10 days against the target of 95%, give or take some points with 40 quotes",
-        "About 85% within 10 days against the target of 95%, shown with its sigma level as a translation"
+        '“Most quotes are on time, so there is not much left to gain”',
+        '“The process capability (Cpk) is 1.0, so the process meets the requirement”',
+        '“About 85% are on time, but with 40 quotes it could also be 70% or 93%”',
+        '“85% are on time, which converts to a sigma level of just over 2.5”'
       ],
-      "answer": "About 85% within 10 days against the target of 95%, give or take some points with 40 quotes",
-      "close": "About 85% within 10 days against the target of 95%, shown with its sigma level as a translation",
-      "why": "The percentage can be acted on and the uncertainty of 40 quotes is part of the message. The sigma translation is close and wins when the board only reads sigma levels, but the uncertainty should still be said."
+      "answer": '“About 85% are on time, but with 40 quotes it could also be 70% or 93%”',
+      "close": '“85% are on time, which converts to a sigma level of just over 2.5”',
+      "why": 'The board also asked how certain it is. From just 40 quotes you do not know the true share exactly: it can be some 15 points lower or 8 points higher. Even then the goal of 95% is not met. The sigma level is handy if they want to compare with a plant, but it says nothing about that certainty.'
     },
     {
       "id": "b38",
@@ -843,7 +823,7 @@ export default {
         "lesson": "pm.measure.capability",
         "quote": "If 30 of 40 quotes are within, that is 75%, so 25% are defects: 250,000 per million."
       },
-      "q": "A baseline of 250 claim decisions shows 40,000 defects per million opportunities against the requirement of a decision within 5 working days. What does this baseline tell you?",
+      "q": "You look at 250 claim decisions. Each decision must be made within 5 working days. The report says 40,000 defects per million opportunities (DPMO). Each decision is one opportunity, and a late decision is a defect. What does that mean for these 250?",
       "options": [
         "40 of the 250 decisions were late, which is 16%",
         "4% of the decisions were late: 10 of the 250",
@@ -861,15 +841,15 @@ export default {
         "lesson": "pm.measure.challenge",
         "quote": "Weigh what a wrong decision costs against the cost of the study."
       },
-      "q": "You lead Measure for a project that will invest 300,000 euro on the basis of a small difference in one gauge reading. The study costs two days of line time. What decides whether it is worth doing?",
+      "q": "Your project wants to invest 300,000 euro because a gauge shows a small difference. Checking whether the gauge can measure that difference reliably costs two days of the production line. What makes that check worth doing?",
       "options": [
-        "The gauge was last calibrated more than twelve months ago, so it is overdue",
-        "The study is needed once the data come from a supplier outside the company",
-        "The sponsor asks for a thorough approach before agreeing to the investment",
-        "A wrong decision costs far more than the study, and the difference is small"
+        "The gauge has not been calibrated for more than twelve months, so it is overdue",
+        "The figures come from a supplier outside the company, not from your own people",
+        "The sponsor asks for a thorough approach before he agrees to the investment",
+        "A wrong decision costs far more than the check, and the difference is small"
       ],
-      "answer": "A wrong decision costs far more than the study, and the difference is small",
-      "why": "You weigh the cost of a wrong decision against the cost of the study: a large investment on a small difference pays for the study. Calibration, the source and the sponsor’s wish do not answer that."
+      "answer": "A wrong decision costs far more than the check, and the difference is small",
+      "why": "You weigh what a wrong decision costs against what the check costs. With a large investment on a small difference, the check soon pays for itself. A late calibration, the source or the sponsor’s wish do not answer that."
     },
     {
       "id": "b40",
@@ -880,7 +860,7 @@ export default {
         "quote": "Keep an audit trail so that the final claim survives: where each number came from, who checked it, which version and what was corrected."
       },
       "kind": "all",
-      "q": "What goes into an audit trail for a baseline number? Tick all that apply.",
+      "q": "Someone may later doubt a number from your baseline. So you keep an audit trail for it: a trace that lets someone else check the number. What goes into it? Select all that apply.",
       "options": [
         "Where the number came from",
         "Who checked it",

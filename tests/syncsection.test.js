@@ -1,4 +1,4 @@
-// The sync card in Settings: email, then a 6-digit code typed on this device
+// The sync card in Settings: email, then a numeric code typed on this device
 // (F1). Sending a code never confirms an address; only a verified code does.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
@@ -87,7 +87,7 @@ test('the code field is one a phone can fill from the message', () => {
   assert.equal(code.getAttribute('inputmode'), 'numeric');
   assert.equal(code.getAttribute('autocomplete'), 'one-time-code');
   assert.equal(code.getAttribute('type'), 'text');
-  assert.equal(code.getAttribute('maxlength'), '7');
+  assert.equal(code.getAttribute('maxlength'), '20');
   assert.equal(code.getAttribute('pattern'), '[0-9 ]*');
   assert.equal(code.getAttribute('aria-label'), en.syncCodeLabel);
   assert.ok(card.textContent.includes(en.syncCodeSent('me@example.com')));

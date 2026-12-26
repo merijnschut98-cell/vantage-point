@@ -1,7 +1,8 @@
 // Films and figures are srcdoc frames, which inherit the page's Content Security Policy: a script runs only when
-// the policy in index.html lists its hash (scripts/csp.mjs writes that list). The service worker refreshes
-// index.html and a frame page one at a time, so a device can hold a list and a page that are out of step. Such a
-// page is not put in a frame, where it would show blank. Runs in the page and in Node; no import.
+// the policy in index.html lists its hash (scripts/csp.mjs writes that list). A device normally holds
+// index.html and every frame page from one version (sw.js). They can be out of step in a window that was open while
+// another version took over. Such a page is not put in a frame, where it would show blank. Runs in the page and in
+// Node; no import.
 
 // Comments and raw text elements are matched too, so that a '<script' inside them is not read as a tag.
 const OPEN = /<!--[\s\S]*?(?:-->|$)|<(script|style|textarea|title)(?=[\s/>])((?:"[^"]*"|'[^']*'|[^>"'])*)>/gi;
@@ -44,8 +45,8 @@ export async function frameAllowed(html, doc = globalThis.document) {
   return (await hashesOf(html)).every((hash) => listed.has(`'${hash}'`));
 }
 
-// `html` when it may run; else the page is fetched once more (by then the worker's background refresh has stored
-// the new one). Null: still not on the list, so it must not go in a frame.
+// `html` when it may run; else the page is fetched once more (a second look, in case the first answer came from
+// the network). Null: still not on the list, so it must not go in a frame.
 export async function allowedPage(html, again, wait = (ms) => new Promise((r) => setTimeout(r, ms))) {
   if (await frameAllowed(html)) return html;
   await wait(1500);

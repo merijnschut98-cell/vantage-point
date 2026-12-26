@@ -47,9 +47,9 @@ import { dirname, join } from 'node:path';
 import { fileURLToPath, pathToFileURL } from 'node:url';
 import { defineFilm, auditReport, resolveFilm, allLessons } from '../_kit/build-film.mjs';
 import { beatStarts } from '../_kit/timeline.mjs';
+import { anatomySkill } from '../../scripts/anatomy-skill.mjs';
 
-const SKILL = process.env.ANATOMY_SKILL
-  ?? '/root/.claude/skills/synced/59baa0b0-2d6e-4f06-b18f-f0d55a7a3cd1_1e0d6f08-7fe3-4a9a-a188-69ec2a55ed01/anatomy';
+const SKILL = anatomySkill();
 const k = await import(pathToFileURL(join(SKILL, 'kit/iso-kit.mjs')).href);
 const G = await import(pathToFileURL(join(SKILL, 'kit/lathe.mjs')).href);
 const A = await import(pathToFileURL(join(SKILL, 'kit/audit.mjs')).href);
@@ -80,8 +80,9 @@ const HERE = dirname(fileURLToPath(import.meta.url));
 //   reverse (people clear, earths and screens off, locks off, then switching
 //   in, by the plan); said "in omgekeerde volgorde" as a rule of thumb.
 // - A voltage detector is proved on a known live source (or a proving unit)
-//   just before and, by good practice, also after the test; the film says
-//   "vlak ervoor", as the lesson does.
+//   just before AND after the test, because a detector that dies during the
+//   test also shows "no voltage"; scene 5 shows and says both, as the lesson
+//   does (asserted below, in both languages).
 // - Spiking (aanschieten): a remote tool drives a spike through the cable to
 //   prove it dead before it is cut; "bijvoorbeeld", as the lesson says.
 // The five rules are said word for word as in eng.gridops and in the films
@@ -127,6 +128,10 @@ const LIST = { nl: listOf(RULES.nl), en: listOf(RULES.en).replace(', en ', ', an
   assert(st.includes('aardgarnituren') && st.includes('een spanningzoeker die niet gecontroleerd is'), 'site and faults');
   const sx = s.example.text;
   assert(sx.includes('netstation 8 en 9') && sx.includes('in beide stations (regel 1)') && sx.includes('alle drie de aders') && sx.includes('aan beide kanten (regel 4)'), 'the cable example');
+  // rule 3: the detector is proved before and after the test, in both languages
+  const se = lessons.en.get(SG);
+  assert(st.includes('vlak ervoor en erna op een bekende spanningsbron is getest') && sx.includes('die hij vooraf en achteraf test (regel 3)'), 'detector proved before and after (nl)');
+  assert(se.teach.join('\n').includes('proven on a live source before and after') && se.example.text.includes('proving the tester on a live source before and after (rule 3)'), 'detector proved before and after (en)');
   assert(sx.includes('Pas dan geeft de WV de kabel vrij voor de moffenploeg') && sx.includes('(spiking)'), 'the release and spiking');
   const n = lessons.nl.get(NN);
   assert(n.teach.join('\n').includes('Arbobesluit') && n.teach.join('\n').includes('een explosie van gloeiend hete lucht'), 'Arbobesluit, arc flash');
@@ -451,7 +456,7 @@ const hud = [
   g('rl', g('rlBase', '') + ['iv', 'wv', 'vp', 'vop', 'lay'].map((c, i) => cue(c, g(`rl${i}`, ''))).join('') + cue('appt', g('rlAp', ''))),
   g('pl', g('plBase', '') + cue('plan', g('plIn', '')) + g('plTxt', '')),
   g('rg', g('rgBase', '') + g('rgIn', '') + cue('feed', g('rgFeed', '')) + cue('lock', g('rgLock', '')) + cue('earth', g('rgEarth', '')) + cue('shield', g('rgShield', '')) + cue('flash', g('rgFlash', '')) + cue('wvok', g('rgOk', '')) + cue('trench', g('rgTr', ''))),
-  g('ts', g('tsBase', '') + cue('tester', g('tsT', '')) + cue('cores', g('tsC', '')) + g('tsTxt', '')),
+  g('ts', g('tsBase', '') + cue('tester', g('tsT', '')) + cue('cores', g('tsC', '')) + cue('again', g('tsA', '')) + g('tsTxt', '')),
   g('si', g('siBase', '') + cue('site', g('siA', '')) + cue('faults', g('siB', ''))),
   g('cp', g('cpBase', '') + cue('log', g('cpLog', '')) + cue('slot', g('cpSlot', '')) + cue('cap', g('cpIn', '')) + g('cpFix', '')),
   g('lk', g('lkBase', '') + g('lkIn', '')),
@@ -509,7 +514,7 @@ const compact = (html) => html.replace(/ d="([MLZ\d.\s-]+)"/g, (m, d) => {
 const svg = compact(`<svg class="iso-svg fp-svg" viewBox="0 0 ${W} ${H}" role="img" aria-label="">${g('world', world)}${g('hud', hud)}</svg>`);
 
 // ---------------------------------------------------------------- the film
-const DUR = [30, 46, 34, 26, 24, 30, 32, 44, 32];
+const DUR = [30, 46, 34, 26, 31, 30, 32, 44, 32];
 const B = (nl, en, more = {}) => ({ nl, en, ...more });
 const spec = {
   id: 'eng.switchgear.fiverules',
@@ -558,6 +563,7 @@ const spec = {
         B('Regel 3, spanningsloosheid vaststellen: uitgeschakeld is nog niet bewezen spanningsloos.', 'Rule 3, verify absence of voltage: switched off is not yet proven dead.', { cues: [] }),
         B('Eerst de spanningzoeker testen op een bekende bron onder spanning.', 'First prove the voltage detector on a known live source.', { cues: ['tester'] }),
         B('Dan in beide stations meten: alle drie de aders spanningsloos.', 'Then test in both stations: all three cores dead.', { cues: ['cores'] }),
+        B('Daarna weer op dezelfde bron testen: doet hij het dan niet meer, dan telt je meting niet.', 'Then prove it on the same source again: if it no longer works, your reading does not count.', { cues: ['again'] }),
         B('Dat vangt een verkeerd veld, terugvoeding en achtergebleven spanning. Meet altijd zelf.', 'It catches a wrong panel, a back-feed and leftover voltage. Always test yourself.', { cues: [] }),
       ],
     },
@@ -687,6 +693,8 @@ const SAY = [
       'First he proves his voltage detector, just before, on a known live source.'),
     B('Dan meet hij in beide stations dat alle drie de aders spanningsloos zijn.',
       'Then he tests in both stations that all three cores are dead.'),
+    B('Daarna test hij hem weer op dezelfde bron, want een kapotte zoeker wijst ook geen spanning aan. Doet hij het dan niet meer, dan telt je meting niet.',
+      'After that he proves it on the same source again, because a broken detector shows no voltage too. If it no longer works, your reading does not count.'),
     B('Dat vangt een verkeerd veld, terugvoeding en geïnduceerde of achtergebleven spanning. Meet altijd zelf.',
       'That catches a wrong panel, a back-feed, and induced or leftover voltage. Always test yourself.'),
   ],

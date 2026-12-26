@@ -128,8 +128,10 @@ export function cutWindows(samples, sampleRate, windows = []) {
 // read: where the phone read a line (both in seconds of the cut recording). delays: per turn the seconds
 // from the line (or from the end of the reading) to his first sound, null when no answer was heard. A
 // silence that runs into the next turn is waiting for his turn, not a pause of his, so it is not counted.
-export function replyTake(a, marks, read = []) {
+// cutIn: a line came through his sentence; if he simply talked on, he waited 0 seconds.
+export function replyTake(a, marks, read = [], cutIn = false) {
   const delays = marks.map((m, i) => {
+    if (cutIn && i === 1 && a.segments.some(([from, to]) => from < m - 0.1 && to > m + 0.3)) return 0;
     const next = i + 1 < marks.length ? marks[i + 1] : Infinity;
     const first = a.segments.find(([from]) => from >= m - 0.1 && from < next);
     if (!first) return null;

@@ -121,91 +121,91 @@ export default {
           "answer": "About 87%: the share of stops with a reason"
         },
         {
-          "q": "A cycle time of −3 seconds turns up in the data. Which dimension does a simple range rule check here?",
+          "q": "The data of a machine show a cycle time of −3 seconds. That is impossible, and a simple rule (“a cycle time is greater than zero”) picks it out. Which demand on good data does this value fail?",
           "options": [
-            "Timeliness",
-            "Uniqueness",
-            "Completeness",
-            "Validity"
+            "Timeliness: the value is there at the moment you need it",
+            "Uniqueness: the same event is in there just once",
+            "Completeness: a value has been filled in where it should be",
+            "Validity: the value fits within the agreed limits"
           ],
-          "answer": "Validity",
-          "why": "A negative cycle time falls outside the allowed range, so it is invalid; a rule catches it without anyone looking."
+          "answer": "Validity: the value fits within the agreed limits",
+          "why": "There is a number, so the field is not empty. But the number cannot exist, and a rule sees that without anyone looking. Beware: 30 seconds also passes the rule, even if it was really 40. So valid is not yet accurate."
         },
         {
           hint: 'Take a typed-in stop of 45 minutes. What can a rule on the screen check about it, and what not?',
-          "q": "Why is accuracy the hardest dimension to check?",
+          "q": "You want to know whether the data in a list of machine stops are good. A computer finds empty fields and duplicate rows easily. Whether a stop reason that was filled in is really true is much harder. Why?",
           "options": [
-            "A wrong value can look valid; only reality shows it",
-            "Accuracy rules can only be written by the supplier",
-            "Accuracy only matters for financial data, not plant data",
-            "You need a full year of data before you can measure it"
+            "A wrong reason looks just the same as a right one",
+            "Rules for stop reasons must be written by the software supplier",
+            "The computer cannot compare text, though it can compare numbers",
+            "You first need a full year of stops to compare with"
           ],
-          "answer": "A wrong value can look valid; only reality shows it",
-          "why": "A wrong stop reason passes every format rule. You only find it by comparing with what happened, for example by watching the line."
+          "answer": "A wrong reason looks just the same as a right one",
+          "why": "If it says “breakdown” while the material had run out, the field is filled and the reason exists in the list. No rule raises an alarm. You notice only when you compare with what really happened, for example by watching a shift. This is called accuracy."
         },
         {
-          "q": "The MES shows 9,800 good parts for an order, ERP shows 9,500. Which dimension is at stake first?",
+          "q": "An order is closed and fully booked. The production system (MES) shows 9,800 good parts, the business system (ERP) 9,500. Neither has missing fields or duplicate rows. Which problem with the data do you see here?",
           "options": [
-            "Consistency",
-            "Uniqueness",
-            "Completeness",
-            "Timeliness"
+            "Consistency: two systems say different things about the same fact",
+            "Uniqueness: one event has been recorded more than once",
+            "Completeness: in some of the rows something was not filled in",
+            "Timeliness: one system gets the figures later than the other"
           ],
-          "answer": "Consistency",
-          "why": "The same fact disagrees between two systems. That may be an error, or two different counting rules."
+          "answer": "Consistency: two systems say different things about the same fact",
+          "why": "You do not know yet which number is wrong, only that they contradict each other. Sometimes it is a fault in the interface, sometimes they count differently, with or without rejects for example. Arriving later does not explain it here, because the order is already closed."
         },
         {
-          "q": "A plant uses the same stop log for a monthly Pareto chart and for a live screen at the line. Which statements are true? Select all that apply.",
+          "q": "A plant uses the same stop log for a monthly Pareto chart and for a live screen at the line. Which statements about the quality of those data are true? Select all that apply.",
           "kind": "all",
           "options": [
             "The log can be good enough for the monthly chart and too poor for the live screen",
             "Data quality is the same whatever the data are used for",
-            "The six dimensions give you words to name what falls short",
+            "The six dimensions of data quality give you words for what falls short",
             "A good score on one dimension proves the data fit any use",
             "Quality is judged against the job the data must do"
           ],
           "answers": [
             "The log can be good enough for the monthly chart and too poor for the live screen",
-            "The six dimensions give you words to name what falls short",
+            "The six dimensions of data quality give you words for what falls short",
             "Quality is judged against the job the data must do"
           ],
           "why": "Quality means fit for the use, so one log can pass for a monthly chart and fail for a live screen. The six dimensions name what exactly falls short, and one good dimension says nothing about the others."
         },
         {
-          "q": "A colleague says “the stop data are bad”. What is the most useful next step?",
+          "q": "A list of machine stops has rows without a reason, duplicate rows and odd times. A colleague says: “Those data are bad.” What is the most useful next step?",
           "options": [
             "Replace the stop data by a fresh export and carry on",
             "Delete the records that look odd and carry on as before",
-            "Measure the share of records that pass a rule, per dimension",
+            "For each kind of error, count what share of the rows is good",
             "Wait until accuracy has been checked for the stops one by one"
           ],
-          "answer": "Measure the share of records that pass a rule, per dimension",
-          "why": "“Bad” is a feeling. A pass rate per dimension shows which problem it is and gives you something to improve; deleting records hides the cause."
+          "answer": "For each kind of error, count what share of the rows is good",
+          "why": "“Bad” does not say what to repair. If 98% of the times turn out fine but 30% lack a reason, you know where to start. And next month you see whether it is improving. Throwing out odd rows hides exactly where things go wrong."
         }
       ],
       "practice": [
         {
-          "q": "Match each dimension to the question it asks.",
+          "q": "You check whether the stop records of a line can be trusted. You do that on four points. Which question goes with each point?",
           "kind": "match",
           "pairs": [
             [
               "Completeness",
-              "Are all required values there?"
+              "Is everything filled in for each stop?"
             ],
             [
               "Uniqueness",
-              "Is each real event recorded only once?"
+              "Is each stop in there just once?"
             ],
             [
               "Timeliness",
-              "Are the data there when the decision is made?"
+              "Are the data there in time for the morning meeting?"
             ],
             [
               "Consistency",
-              "Do two systems agree about the same fact?"
+              "Do two systems say the same about the same stop?"
             ]
           ],
-          "why": "Each dimension asks its own question. Accuracy and validity are the other two: does the value match what happened, and does it fit the agreed format?"
+          "why": "Data can be good on one point and not on another. A list without empty fields can still contain double stops, or arrive after the meeting. That is why you ask the questions separately. There are two more: is the value right, and is it in the agreed form?"
         }
       ],
       "situation": {
@@ -260,7 +260,7 @@ export default {
             "The machines miss most of the long breakdowns of the month"
           ],
           "answer": "The machines show far more stop time, mostly in short stops",
-          "why": "People log long stops and forget the many short ones; machines record every stop to the second."
+          "why": "Nobody writes down a stop of forty seconds: by the time you have a pen, the line is running again. The machine does see it, and all the others like it. Together they often add up to hours. Long breakdowns usually are on paper, because they stand out."
         }
       ],
       "parts": [
@@ -343,7 +343,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "A client retrofitted stack-light sensors on twelve old presses. After two weeks the data show 61% availability; the manual logs for the same period say 84%. The production manager says the sensors are wrong.\n\nStep 1: stand at one press for a shift with a stopwatch and compare your log with the data, stop by stop. Step 2: you find that yellow counts as “stopped”, while on these presses yellow means waiting for material or for the operator. That is still lost time, but a different loss from a breakdown, so it gets its own category. Step 3: add up the short stops the manual log missed. Step 4: share both numbers with the explanation, then a Pareto chart of stop lengths and causes, biggest first."
+            "text": "A client retrofitted stack-light sensors on twelve old presses. After two weeks the data show 61% availability; the manual logs for the same period say 84%. The production manager says the sensors are wrong.\n\nStep 1: time one press for a shift with a stopwatch and compare with the data, stop by stop. Step 2: yellow counts as “stopped”, but on these presses it means waiting for material or for the operator. That is still lost time, but a different loss from a breakdown, so it gets its own category. Step 3: add up the short stops the manual log missed. Step 4: share both numbers with the explanation, then a Pareto chart of stop lengths and causes, biggest first."
           },
           "ask": [
             "r3"
@@ -353,20 +353,20 @@ export default {
       "said": "What engineers say: “The manual log shows the long stops. The PLC shows the hundreds of two-minute stops nobody writes down.”",
       "recall": [
         {
-          "q": "A plant records its stops automatically and asks the operator for a reason only above a set length. The weekly total shows far more stop time than the chart of stops by reason. A manager says the system is losing data. What is your reply?",
+          "q": "A system measures how long a machine stands still at every stop. Only after five minutes does it ask the operator for the reason. This week the machine stood still for 20 hours, but just 12 of them have a reason. A manager suspects a measuring error. What do you say?",
           "options": [
-            "Agreed: the sensors failed to pick up the stops with no reason",
-            "Agreed: a stop that gets no reason also loses its length",
-            "Not so: the short stops are counted but are not given a reason",
-            "Not so: the total counts a number of the longer stops a second time"
+            "You are right: the sensors missed the stops without a reason",
+            "You are right: a stop without a reason also loses its length",
+            "Not so: short stops do count, but they get no reason",
+            "Not so: the total counts some of the long stops twice"
           ],
-          "answer": "Not so: the short stops are counted but are not given a reason",
+          "answer": "Not so: short stops do count, but they get no reason",
           "hint": "Which stops can appear in one figure and not in the other?",
-          "why": "The machine records every stop and its length, so the total holds them all. The reason is a human field, asked here only above the set length. Shorter stops are in the total but have no reason, so the chart by reason shows less."
+          "why": "The machine records every stop and its length itself, so the total holds them all. A person fills in the reason, and is asked only after five minutes. Many short stops together are then hours without a reason. Nothing is lost, you just do not know yet why the machine stops briefly so often."
         },
         {
           hint: 'Bare numbers arrive from a machine you do not know. What would you want arranged before another system works with them?',
-          "q": "What does OPC UA add compared with a plain list of values?",
+          "q": "Machines can pass their data to other systems through the OPC UA standard. What does it add compared with a plain list of values?",
           "options": [
             "A higher sampling rate than other industrial protocols",
             "A built-in historian that stores the values for years",
@@ -378,26 +378,26 @@ export default {
         },
         {
           hint: 'Picture a wheel on film: with too few frames it seems to stand still. How many samples per wave do you need?',
-          "q": "You want to see vibration up to 1 kHz on a gearbox. What sampling rate do you need?",
+          "q": "A gearbox vibrates, and you want to measure vibrations that go back and forth up to 1,000 times per second. A sensor looks a fixed number of times per second. How often must it look at least to see such a vibration properly?",
           "options": [
-            "About 1 sample per second",
-            "At least 2 kHz, in practice about 2.56 kHz",
-            "The same as the signal: 1 kHz",
-            "About 100 samples per second, so 100 Hz, is enough"
+            "Once per second, because a gearbox changes slowly",
+            "Over 2,000 times per second, so more than twice as fast",
+            "Just as often: 1,000 times per second",
+            "About 100 times per second, because an average will do"
           ],
-          "answer": "At least 2 kHz, in practice about 2.56 kHz",
-          "why": "You must sample at more than twice the highest frequency; analysers use a factor of 2.56."
+          "answer": "Over 2,000 times per second, so more than twice as fast",
+          "why": "You must see at least the top and the bottom of each vibration, so more than two readings each time. If you measure just as fast as the vibration, you keep hitting the same point and the gearbox seems to stand still. In practice people take a bit extra: about 2,560 times per second."
         },
         {
-          "q": "A part counter jumps from 65,535 to 0 in the data. What is the most likely cause?",
+          "q": "A machine counts its products. The data first show 65,535 and a second later 0, while the machine simply keeps running. What is the most likely cause?",
           "options": [
-            "A crash of the machine’s controller, which clears its memory",
-            "A network error that sends the counter value empty",
-            "A counter rollover the cleaning step must handle",
-            "A shift change that resets the counter"
+            "The controller failed and lost its memory",
+            "The network passed on an empty value",
+            "The counter was full and started again",
+            "The counter was set to zero at the shift change"
           ],
-          "answer": "A counter rollover the cleaning step must handle",
-          "why": "65,535 is the maximum of a 16-bit counter; it rolls over to 0 and the data must stitch it together."
+          "answer": "The counter was full and started again",
+          "why": "Think of a car’s mileage counter that jumps back to 00,000 after 99,999. This counter cannot go beyond 65,535, the largest number that fits in 16 bits. If your report blindly takes the difference, 65,535 parts seem to have vanished. Make it recognise the jump and count on."
         },
         {
           "q": "A client wants stop data from an old press that has no data port. Which statements about retrofitting it are true? Select all that apply.",
@@ -418,23 +418,23 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each signal to the way it is best captured.",
+          "q": "You connect a machine to get data out of it. How often do you record each signal?",
           "kind": "match",
           "pairs": [
             [
-              "Machine state: running or stopped",
-              "As an event, the moment it changes"
+              "Whether the machine runs or stands still",
+              "At the moment it changes"
             ],
             [
-              "Temperature of an oven",
-              "A value every few seconds"
+              "The temperature of an oven",
+              "One value every few seconds"
             ],
             [
-              "Vibration of a gearbox",
-              "Thousands of samples per second"
+              "The vibration of a gearbox",
+              "Thousands of times per second"
             ]
           ],
-          "why": "A state is best caught the moment it changes. A slow temperature needs a look every few seconds. Vibration moves so fast that you need more than twice its highest frequency."
+          "why": "An oven warms up slowly, so measuring more often mostly fills your disks. Vibration goes back and forth hundreds of times a second; measure too little and you miss it. And running or standing still changes only now and then: there you want the exact moment."
         }
       ],
       "situation": {
@@ -477,7 +477,7 @@ export default {
       "title": "Master data, MES and the OEE trap",
       "pre": [
         {
-          "q": "Operators register stops by hand on an MES terminal. Which stops go missing most often?",
+          "q": "When a machine stops, the operator types in how long and why, on a screen of the production system (MES). Which stops go missing there most often?",
           "options": [
             "Long stops that need maintenance",
             "Planned stops for changeovers between products",
@@ -581,7 +581,7 @@ export default {
       "said": "What engineers say: “Half our downtime is booked as ‘other’. The MES knows the line stopped; it just doesn’t know why.”",
       "recall": [
         {
-          "q": "An MES shows the performance rate of line 3 as part of its OEE figure. Which two things does that performance rate set against each other?",
+          "q": "The production system (MES) shows the performance rate of line 3 as part of its OEE figure. Which two things does that performance rate set against each other?",
           "why": "Performance is about speed: actual output against the ideal. Run time against planned time is availability, and good against total parts is quality.",
           "options": [
             "The hours the line ran against the hours it was planned",
@@ -592,18 +592,18 @@ export default {
           "answer": "Real output against what the ideal cycle time allows"
         },
         {
-          "q": "A supplier reports that one lot of raw material was bad. Why does tight traceability help in the recall?",
+          "q": "A supplier reports that one lot of raw material was bad. Your plant has recorded for each product which lot is in it. You have to call products back. What does that record give you?",
           "options": [
-            "You find out faster what went wrong at the supplier",
-            "It limits the recall to the lots with bad material",
-            "It lets you skip notifying the customers and authorities",
-            "It moves the liability for the recall to the supplier"
+            "You know sooner what went wrong at the supplier",
+            "You call back just what holds the bad material",
+            "You need not warn the customers and authorities",
+            "The supplier becomes liable for the whole recall"
           ],
-          "answer": "It limits the recall to the lots with bad material",
-          "why": "Knowing exactly which lots used which material keeps the recall small and specific."
+          "answer": "You call back just what holds the bad material",
+          "why": "Without those data you must call back everything that might contain the bad material, sometimes weeks of production. Now you call back just the boxes that really hold it. You still have to warn the customers who got them. This is called traceability."
         },
         {
-          "q": "In the MES, 35% of downtime is booked as “other”. What is the most likely problem?",
+          "q": "At each stop an operator picks a reason from a list in the production system (MES). For 35% of downtime it says “other”. What is the most likely problem?",
           "options": [
             "Operators are deliberately hiding their stops",
             "The machines send the wrong states to the MES system",
@@ -611,22 +611,22 @@ export default {
             "The MES supplier limits the number of downtime reasons in the list"
           ],
           "answer": "The reason list does not fit what really happens",
-          "why": "When people cannot find their reason quickly, they pick “other”; fix the list together with operators."
+          "why": "If “waiting for pallets” is not in the list, you pick “other” and get back to work. A very long list has the same effect. Join a shift, write down what really happens and change the list together with the operators. Only then do you see where the time goes."
         },
         {
           hint: 'The standard must show what the machine can really do. Where do you get that: from wishes, averages or something else?',
-          "q": "Where should the ideal cycle time in the MES come from?",
+          "q": "The production system (MES) works out whether a machine runs too slowly. It compares the real time per part with an ideal time, which you have to fill in. Where do you get that ideal time?",
           "options": [
-            "The nameplate or best demonstrated machine rate",
-            "The standard cycle time used in the cost price",
-            "The average cycle time measured over last year",
-            "The planner’s cycle time, agreed with the line leader"
+            "From the nameplate, or the best speed the machine has proven",
+            "From the cost price, because finance already works with that time",
+            "From last year’s average, because that was really measured",
+            "From the planner, who agreed it with the line leader"
           ],
-          "answer": "The nameplate or best demonstrated machine rate",
-          "why": "Any slower ideal hides speed loss inside a flattering performance rate."
+          "answer": "From the nameplate, or the best speed the machine has proven",
+          "why": "You want to see how much speed you lose compared with what the machine can do. An average or an agreed time already has the slow running built in. The line then neatly scores 100% and the loss stays out of sight."
         },
         {
-          "q": "Which of these are jobs of an MES? Select all that apply.",
+          "q": "A production system (MES) sits between the plan in the office and the machines on the floor. Which jobs belong to it? Select all that apply.",
           "kind": "all",
           "options": [
             "Releasing orders to lines in a set sequence",
@@ -643,20 +643,20 @@ export default {
           "why": "The MES sits between plan and machine: orders, material, quality, downtime. Choosing which customer orders to accept and at what price belongs to the ERP, and the control logic runs in the PLC."
         },
         {
-          "q": "A planner finds one wrong cycle time in the master data of a product. Why can that single value be so costly for the plant?",
+          "q": "The production system holds, per product, how long making one part should take. A planner discovers that this time is wrong for one product. Why can one such value cost a lot of money?",
           "options": [
-            "It stops the MES from releasing the orders to the lines",
-            "It makes the next shift start its orders in the wrong sequence",
-            "Every report that uses it repeats the error for years",
-            "It forces the MES to reload the master data from scratch"
+            "It keeps the orders from going to the lines",
+            "It makes the next shift start with the wrong order",
+            "Calculations keep using it, sometimes for years",
+            "It makes the system load its fixed data again"
           ],
-          "answer": "Every report that uses it repeats the error for years",
-          "why": "Master data are reused by every report and every order, so one wrong cycle time shows up everywhere until the source is corrected."
+          "answer": "Calculations keep using it, sometimes for years",
+          "why": "The plan is calculated with it, so is the cost price, and the speed of the line is compared with it. They are all off, and nobody sees why. Such fixed data are called master data. Correct them in that one place, and what is calculated afterwards is right."
         }
       ],
       "practice": [
         {
-          "q": "Match each term to its meaning.",
+          "q": "These terms belong to a production system (MES). What does each mean?",
           "kind": "match",
           "pairs": [
             [
@@ -676,7 +676,7 @@ export default {
               "The link between material lots and finished lots"
             ]
           ],
-          "why": "Dispatching sends the orders out, master data is the fixed reference, a reason code explains a stop, and genealogy links lots both ways."
+          "why": "Suppose a customer complains about a box. The genealogy shows which batch of raw material went into it. The reason code tells whether the line stopped then, and why. Dispatching shows which order was running. And the master data say how fast that order should have gone."
         }
       ],
       "situation": {
@@ -719,7 +719,7 @@ export default {
       "title": "Managing data quality: rules, root causes and ISO 8000",
       "pre": [
         {
-          "q": "A plant’s analysts spend two days every month correcting MES data in Excel before the monthly report. What is the main weakness of this approach?",
+          "q": "The production system (MES) of a plant delivers wrong data every month. Analysts correct them in Excel, for two days, before the monthly report. What is the main weakness of this approach?",
           "options": [
             "Excel cannot handle the data volumes that an MES produces",
             "The analysts are not allowed to change data from the MES",
@@ -727,7 +727,7 @@ export default {
             "The same errors return because nothing changes at the source"
           ],
           "answer": "The same errors return because nothing changes at the source",
-          "why": "Correcting downstream hides the cause. The errors are made again next month, and every new report needs the same corrections."
+          "why": "The correction sits in that one Excel file. In the production system things keep going wrong, for example because a choice in the list is unclear. Next month the same errors are back, and every other report has them too. So find out where the error arises."
         }
       ],
       "parts": [
@@ -823,27 +823,27 @@ export default {
       "said": "What the data engineer says: “I can clean it in the report every night. Or someone can fix the reason list once.”",
       "recall": [
         {
-          "q": "A report needs three fields per stop, and three independent checks each pass most records. What do you expect for the records that pass all three?",
-          "why": "The shares multiply: 0.96 × 0.94 × 0.90 is about 0.81, below even the 90% of the weakest check. Independent checks do not back each other up.",
+          "q": "For a report, each stop must pass three checks: on time, reason and machine. Each check rejects a few stops, and mostly different ones from the check before. How many stops get through all three?",
           "options": [
-            "About the average of the three pass rates",
-            "More than a single check, because the checks support one another",
-            "The same share as the weakest single check",
-            "Fewer than the weakest single check lets through"
+            "About the average of the three",
+            "More than a single check lets through",
+            "As many as the strictest check lets through",
+            "Fewer than the strictest check lets through"
           ],
-          "answer": "Fewer than the weakest single check lets through"
+          "answer": "Fewer than the strictest check lets through",
+          "why": "Each check takes out a few more. If they let through 96%, 94% and 90%, then 0.96 × 0.94 × 0.90 is left: about 81%. That is less than the 90% of the weakest. Three shares that look good one by one still give a report with gaps."
         },
         {
           hint: 'He looks at a figure in the report and hesitates. What would he want to know about the data behind it?',
-          "q": "A manager doubts whether he can trust a Power BI report. What does the data quality scorecard show him?",
+          "q": "A manager doubts whether he can trust a Power BI report. Next to it is a data quality scorecard. What does he see on it?",
           "options": [
-            "Pass rates of the quality rules, next to the report",
+            "What share of the records passes each check rule",
             "The number of support tickets raised about the MES this month",
             "A list of the Power BI reports and who has opened them",
             "How often the report was refreshed in the past month"
           ],
-          "answer": "Pass rates of the quality rules, next to the report",
-          "why": "Users see how far to trust a report, and owners see which rule needs work."
+          "answer": "What share of the records passes each check rule",
+          "why": "If it says that only 82% of the stops have a reason, the manager knows to be careful with the chart of stop reasons, while total downtime may well be right. How often a report is refreshed or opened says nothing about whether the figures are right."
         },
         {
           "q": "Why does cleaning bad data in the report, rather than at the source, fall short in the long run?",
@@ -854,7 +854,7 @@ export default {
             "Cleaned data always load more slowly than the raw data"
           ],
           "answer": "The cause stays, and each new report must repeat it",
-          "why": "The bad records keep being made, and every report needs its own copy of the fix."
+          "why": "If you repair a wrong number in the report, it is still wrong in the source. Tomorrow another one arrives, and a colleague with a different report sees the old error. So find out where the number is entered wrongly, and fix it there once."
         },
         {
           "q": "A temperature sensor freezes and keeps sending 72.0 °C, which is inside the valid range. Which check catches it?",
@@ -865,21 +865,21 @@ export default {
             "A uniqueness check: is no row recorded twice?"
           ],
           "answer": "A freshness check: has the value changed lately?",
-          "why": "A frozen value is valid and in range; only a check on change over time spots it."
+          "why": "72.0 °C is a neat value: a number, within the limits, and not a duplicate. So one reading tells you nothing. Only when you look at time does it stand out: a real temperature always moves a little. If it stays exactly the same for an hour, the sensor is suspect."
         },
         {
-          "q": "A supplier of master data says its records follow ISO 8000. What does that mostly give the plant?",
+          "q": "You buy a file with data about parts: name, size, material. The supplier says it follows ISO 8000, a standard for the quality of data. What does the plant mainly gain from that?",
           "options": [
-            "A promise that the records in the plant contain no errors",
-            "A legal duty to certify the plant data once a year",
-            "A shared way to describe and swap records like materials",
-            "Automatic cleaning of the data inside the reporting tool"
+            "The promise that there are no more errors in the file",
+            "A certificate that the plant needs by law",
+            "Data in a fixed form that its own system can read in",
+            "A program that repairs wrong data in reports"
           ],
-          "answer": "A shared way to describe and swap records like materials",
-          "why": "ISO 8000’s master-data parts set how records are described and exchanged so another system can read them. It does not remove errors by itself, and few plants certify."
+          "answer": "Data in a fixed form that its own system can read in",
+          "why": "If one party writes “stainless steel” and another “SS 304”, a system does not see that they are the same. The standard lays down how you describe and exchange such things. Whether the size that was filled in is right, you still have to check yourself."
         },
         {
-          "q": "Which of these make a data quality scorecard useful rather than decoration? Select all that apply.",
+          "q": "A scorecard shows how good a plant’s data are. What makes sure people really get something out of it? Select all that apply.",
           "kind": "all",
           "options": [
             "It is looked at once a year during the audit",
@@ -895,18 +895,18 @@ export default {
             "It shows pass rates per rule, per line and per week",
             "It tells readers how far to trust the report"
           ],
-          "why": "A scorecard works when readers see it with the report, the numbers are split enough to point at a cause, and a named owner acts. A yearly look comes too late to steer."
+          "why": "The reader of a report wants to know: can I trust this? That is why the scorecard sits next to it. If you see the score per rule, line and week, you also know where it goes wrong. And without an owner nothing happens with a bad score. Looking once a year comes too late to steer."
         }
       ],
       "practice": [
         {
-          "q": "A report shows a number that looks wrong. Put these steps in order, from first to last.",
+          "q": "A report shows a number that looks wrong. Put the steps to improve it in order.",
           "kind": "order",
           "items": [
-            "Measure the pass rate of a rule on the records",
-            "Find out why the bad records are made",
-            "Fix the cause at the source",
-            "Watch the pass rate rise"
+            "Measure what share of the records passes a check rule",
+            "Find out how the records that fail came to be that way",
+            "Remove that cause where the records are made",
+            "See that more records now pass the rule"
           ],
           "why": "You measure first, so you know the size of the problem. Then you look for the cause, fix it where the records are made, and check that the pass rate goes up."
         }
@@ -1052,57 +1052,57 @@ export default {
       "said": "What the plant manager says: “I don’t need forty numbers. I need to know which line needs me today.”",
       "recall": [
         {
-          "q": "A plant dashboard shows the tile “OEE 71%”. The manager asks whether that is good. What do you need next to the number to answer him?",
-          "why": "A number is good or bad only against a goal, and the trend shows whether it is getting better. Size and colour add nothing to the meaning.",
+          "q": "OEE is the share of the time in which a machine makes good products. A dashboard shows in large figures: “OEE 71%”. The manager asks whether that is good. What do you need next to the number to answer?",
+          "why": "71% is fine if it was 60% last month and the target is 70%. It is poor if it used to be 85%. So without a target and a trend you can say nothing. Other plants often make other products, so their figure says little about this machine.",
           "options": [
             "A target and the trend of the last weeks",
-            "A larger tile in a brighter colour",
+            "A larger number in a brighter colour",
             "The OEE figures of the other plants in the group",
             "A gauge with a needle in place of the number"
           ],
           "answer": "A target and the trend of the last weeks"
         },
         {
-          "q": "Which is a leading indicator for scrap?",
+          "q": "You see scrap when the products are already bad. You are looking for a number that warns you earlier: a leading indicator. Which number is that?",
           "options": [
-            "Last month’s scrap cost in euros, for the plant",
+            "The cost of last month’s scrap",
             "The number of customer complaints this quarter",
-            "The share of changeovers done to the standard",
-            "The scrap rate of last week, per line and shift"
+            "The share of changeovers done as agreed",
+            "The percentage of bad products last week"
           ],
-          "answer": "The share of changeovers done to the standard",
-          "why": "Poor changeovers cause scrap later, so this number moves before the scrap does. The others report results after the fact."
+          "answer": "The share of changeovers done as agreed",
+          "why": "If a machine is changed over carelessly, it makes more bad products afterwards. So if this share drops, you know scrap is coming and can still step in. The other three measure what has already happened: handy for looking back, too late for prevention."
         },
         {
           hint: 'Add up all the ink on the chart in your head and see which share tells you something. How do you raise that share?',
-          "q": "What does raising the data-ink ratio of a chart mean?",
+          "q": "A colleague wants to raise the “data-ink ratio” of a busy chart: more of the ink should really tell you something. What does he do?",
           "options": [
-            "Adding more series so more data fit on one chart",
-            "Printing the chart in darker colours for more contrast",
-            "Making the chart bigger so the numbers are easier to read",
-            "Removing ink that shows no data, such as 3D effects"
+            "Add more series, so that there are more figures in it",
+            "Print the chart darker, so that the contrast is stronger",
+            "Make the chart bigger, so that you read the numbers better",
+            "Remove decoration, such as shadows and 3D edges"
           ],
-          "answer": "Removing ink that shows no data, such as 3D effects",
-          "why": "Tufte’s idea: the more of the ink shows data, the easier the chart is to read."
+          "answer": "Remove decoration, such as shadows and 3D edges",
+          "why": "The idea comes from Edward Tufte: ink that shows no data distracts. A 3D edge or a shadow even makes a bar harder to read. Take away what you can do without, and the difference stands out by itself. More series or bigger letters do not solve that."
         },
         {
           hint: 'Think of the dashboard in a car. How long do you look at it while driving, and why?',
-          "q": "According to Few, what is a dashboard mainly for?",
+          "q": "Stephen Few, a well-known writer on dashboard design, says what a dashboard is mainly for. What is it?",
           "options": [
             "Exploring data in depth to find new causes of losses",
             "Replacing the daily meeting on the shop floor",
             "Storing the plant’s KPIs so they can be found again later",
-            "Monitoring the key numbers at a glance"
+            "Monitoring the most important numbers at a glance"
           ],
-          "answer": "Monitoring the key numbers at a glance",
-          "why": "Few separates monitoring, which is what a dashboard is for, from analysis, which belongs in reports."
+          "answer": "Monitoring the most important numbers at a glance",
+          "why": "Think of the dashboard in a car: one glance and you know whether all is well. If you want to know why something goes wrong, you need more time and more detail. According to Few that belongs in a separate report, because on one crowded screen you find neither quickly."
         },
         {
-          "q": "Which of these questions belong before you build a dashboard? Select all that apply.",
+          "q": "You are going to build a dashboard. Which questions do you ask before that? Select all that apply.",
           "kind": "all",
           "options": [
             "Who looks at it, and in which meeting?",
-            "Which data are easiest to pull from the MES?",
+            "Which data are easiest to pull from the machines?",
             "What will they decide with it?",
             "How many gauges can fit on one screen?",
             "Which numbers support that decision?"
@@ -1112,12 +1112,12 @@ export default {
             "What will they decide with it?",
             "Which numbers support that decision?"
           ],
-          "why": "A dashboard serves a decision: who, in which meeting, which numbers. What is easy to pull and how many gauges fit are the wrong starting points."
+          "why": "Start with the people: who is in the meeting and what do they have to decide there? Then you know which numbers are needed. If you start with the data that happen to be easy to get, you end up with a full screen nobody decides anything with. How many gauges fit says nothing about its use either."
         }
       ],
       "practice": [
         {
-          "q": "Match each term to its meaning.",
+          "q": "You are making a dashboard and hear these four terms. What does each one mean?",
           "kind": "match",
           "pairs": [
             [
@@ -1137,7 +1137,7 @@ export default {
               "Decoration that adds no information"
             ]
           ],
-          "why": "A KPI shows progress to a goal. A lagging indicator reports the result; a leading one moves earlier. Chartjunk is ink that carries no data."
+          "why": "The difference is when you know. You can no longer change last week’s scrap: lagging. Poorly done changeovers you see before the scrap comes: leading, so you can still step in. And decoration in a chart, chartjunk, only makes that harder to see."
         }
       ],
       "situation": {
@@ -1242,7 +1242,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "You build a weekly OEE page for two lines. Line 1 had 100 planned hours and 70 hours of fully productive time; line 2 had 20 planned hours and 18 fully productive hours.\n\nStep 1, per line: line 1 = 70 ÷ 100 = 70%; line 2 = 18 ÷ 20 = 90%. Step 2, the wrong total: averaging the percentages gives (70 + 90) ÷ 2 = 80%. Step 3, the right total: divide the sums, (70 + 18) ÷ (100 + 20) = 88 ÷ 120 ≈ 73%. Step 4: write OEE as a DAX measure that divides summed fully productive time by summed planned time, so every filter, from one shift to the whole plant, gives the right number."
+            "text": "You build a weekly OEE page for two lines. Line 1 had 100 planned hours and 70 hours of fully productive time; line 2 had 20 planned hours and 18 fully productive hours.\n\nStep 1, per line: line 1 = 70 ÷ 100 = 70%; line 2 = 18 ÷ 20 = 90%. Step 2, the wrong total: averaging the percentages gives (70 + 90) ÷ 2 = 80%. Step 3, the right total: divide the sums, (70 + 18) ÷ (100 + 20) = 88 ÷ 120 ≈ 73%. Step 4: write OEE as a DAX measure that divides summed fully productive time by summed planned time, so every filter, from shift to plant, gives the right number."
           },
           "ask": [
             "r0",
@@ -1298,69 +1298,69 @@ export default {
         },
         {
           hint: 'Think about the moment each of the two gets its value. Does your click in the report come before that or after it?',
-          "q": "What is the difference between a measure and a calculated column in Power BI?",
+          "q": "In Power BI you can calculate in two ways: with a measure or with a calculated column. In the report you click “line 3”. What does each of the two do then?",
           "options": [
-            "A measure follows the filter; a column is fixed per row",
-            "A measure is stored on disk; a column is calculated on screen",
-            "A measure is for text; a column is for numbers",
-            "A measure needs a Premium licence; a column works with Pro"
+            "The measure recalculates for line 3; the column keeps its values from loading",
+            "The column recalculates for line 3; the measure keeps its value from loading",
+            "They both recalculate, but a measure handles text and a column numbers",
+            "They both stay the same until the report is refreshed the next morning"
           ],
-          "answer": "A measure follows the filter; a column is fixed per row",
-          "why": "A measure is calculated for whatever you filter on; a calculated column is fixed per row when the data load."
+          "answer": "The measure recalculates for line 3; the column keeps its values from loading",
+          "why": "A column is worked out per row when the data come in, and is then fixed. A measure calculates only when you choose something. That is why you make OEE a measure: for each line, day or month you click, the percentage has to be calculated again."
         },
         {
-          "q": "A Pro workspace refreshes at 06:00. At 15:00 the production manager calls the report “live”. What do you say to the manager?",
+          "q": "A Power BI report is refreshed every day at 06:00. At 15:00 the production manager calls it “live”. What do you say to him?",
           "options": [
-            "It is live, because Power BI streams the data",
-            "It shows yesterday, because Pro refreshes once a day",
-            "It is live for the lines with a gateway",
-            "It shows the 06:00 state, the last refresh"
+            "It is live, because Power BI keeps watching",
+            "It shows the state of yesterday",
+            "It is live for lines with their own connection",
+            "It shows the state at 06:00"
           ],
-          "answer": "It shows the 06:00 state, the last refresh",
-          "why": "A scheduled refresh copies the data at set times; between refreshes the report does not change."
+          "answer": "It shows the state at 06:00",
+          "why": "At 06:00 a copy of the figures was made. What happened on the floor after that is not in it, not even when you reopen the report. For a meeting about yesterday that is fine. For steering in the afternoon you need a screen that refreshes more often."
         },
         {
-          "q": "Which part of Power BI fetches and shapes the data before they reach the model?",
+          "q": "You bring an Excel list into Power BI. It has empty rows and the dates are in the wrong format. You want to fix that before you start calculating. In which part do you do that?",
           "options": [
-            "DAX",
-            "The report canvas",
-            "Power Query",
-            "The data gateway"
+            "In DAX, where you write formulas",
+            "In the report, where you make charts",
+            "In Power Query, where you edit data",
+            "In the gateway, which passes data on"
           ],
-          "answer": "Power Query",
-          "why": "Power Query connects, cleans and merges; DAX calculates in the model; the gateway only passes data through."
+          "answer": "In Power Query, where you edit data",
+          "why": "Power Query remembers each step you take, such as removing empty rows. At the next refresh it does so again by itself. DAX comes afterwards: it calculates with data that are already in and tidy. The gateway only carries data from the company network to the cloud."
         },
         {
-          "q": "Which statements describe a good semantic model for a performance report? Select all that apply.",
+          "q": "A Power BI report on performance takes its figures from tables. You can set those up well or badly. Which statements describe a good set-up? Select all that apply.",
           "kind": "all",
           "options": [
-            "A fact table of events such as stops or produced parts",
-            "A messy model is harmless as long as the visuals look neat",
-            "Dimension tables for machine, product, date and shift",
-            "One huge flat table that repeats the machine data on the rows",
-            "The visuals matter more than the model underneath"
+            "One table holds the events, such as stops and parts made",
+            "Messy tables are harmless as long as the charts look neat",
+            "Separate tables describe the machines, products, dates and shifts",
+            "One big table repeats the data of machine and product on the rows",
+            "The charts matter more than the tables underneath"
           ],
           "answers": [
-            "A fact table of events such as stops or produced parts",
-            "Dimension tables for machine, product, date and shift"
+            "One table holds the events, such as stops and parts made",
+            "Separate tables describe the machines, products, dates and shifts"
           ],
-          "why": "A star schema has a fact table of events and dimension tables around it. A messy model makes visuals slow and numbers suspect, whatever the visuals look like."
+          "why": "This is called a star schema: the events in the middle (fact table), the descriptions around them (dimension tables). The name of machine 3 then sits in one place. In one big table it appears thousands of times, and spelling errors creep in. A messy model gives wrong figures in a pretty chart too."
         },
         {
-          "q": "Five analysts each built their own OEE model, and the plant manager sees different OEE figures in different reports. What fixes this best?",
+          "q": "Five analysts each calculated the OEE (how well a machine is used) in their own way. Now the plant manager sees five different figures in five reports. What solves this best?",
           "options": [
-            "A rule that analysts may not build reports any more",
-            "A calculated column that averages the daily percentages",
-            "One certified semantic model that the reports share",
-            "A longer refresh schedule for the existing reports"
+            "A rule that analysts may no longer make reports of their own",
+            "An extra report with the average of the five figures",
+            "One checked calculation that the five reports share",
+            "A fixed moment at which the five reports refresh together"
           ],
-          "answer": "One certified semantic model that the reports share",
-          "why": "Different figures come from different definitions. One shared model keeps one definition of OEE, at the price of some speed in building new reports."
+          "answer": "One checked calculation that the five reports share",
+          "why": "The figures differ because the formulas differ, not because there are five reports. If the calculation sits in one place (a shared semantic model), they show the same by themselves. The drawback: a new report takes a bit more discussion. An average of five formulas means nothing."
         }
       ],
       "practice": [
         {
-          "q": "Match each Power BI part to its job.",
+          "q": "You build a report in Power BI. It has four parts that each do something different. What does each do?",
           "kind": "match",
           "pairs": [
             [
@@ -1373,14 +1373,14 @@ export default {
             ],
             [
               "Report",
-              "The pages of visuals on top"
+              "Shows the charts and tables to the reader"
             ],
             [
               "Scheduled refresh",
               "Copies new data in at set times"
             ]
           ],
-          "why": "Power Query prepares the data, the semantic model organises and calculates, the report shows, and the refresh brings new data in."
+          "why": "The data pass through step by step. Power Query fetches and tidies them. The model decides how tables relate and how OEE is calculated. The report shows it. Without a new refresh, everything stays as it was last time, even if the report is open."
         }
       ],
       "situation": {
@@ -1435,7 +1435,7 @@ export default {
             "A line screen: plan versus actual for this hour"
           ],
           "answer": "A line screen: plan versus actual for this hour",
-          "why": "He needs to know now, in the shift, so he can still act. The other displays come too late and show too much."
+          "why": "He wants to know now whether he is behind, so he can still add someone or have a fault fixed. Two numbers are enough for that: how many should there have been this hour, and how many are there? A weekly or monthly report only comes when the shift is over."
         }
       ],
       "parts": [
@@ -1542,7 +1542,7 @@ export default {
           "answer": "The plan spread over the productive hours, breaks left out"
         },
         {
-          "q": "A team designs a tier-1 screen that will hang at the line. Which overview belongs on it?",
+          "q": "A screen will hang at a line for the short meeting of the operators and their team leader (tier 1). They want to be able to correct course during the shift. What belongs on that screen?",
           "options": [
             "A monthly Pareto of losses for the whole plant",
             "OEE trends per week for the past half year",
@@ -1550,7 +1550,7 @@ export default {
             "A drill-down from plant level to the individual machines"
           ],
           "answer": "Plan versus actual for this hour, and the gap",
-          "why": "Tier 1 acts within the shift, so it needs this hour, not trends or the whole plant."
+          "why": "If the line is 40 parts behind this hour, the team can still do something now: ask for help or fetch material. A trend over half a year or the losses of the whole plant are useful too, but for management, which decides over weeks."
         },
         {
           "q": "Why should a status screen not rely on red and green alone?",
@@ -1561,18 +1561,18 @@ export default {
             "Screens cannot show red and green at once"
           ],
           "answer": "Many men cannot tell red from green well",
-          "why": "Roughly 1 in 12 men has a red-green colour vision deficiency; add a symbol or text."
+          "why": "About 1 in 12 men has trouble telling red from green. To them “good” and “bad” look the same on such a screen. So add a word or a sign, such as a tick or a cross. Then everyone can read it."
         },
         {
           "q": "Above the line hangs a lamp with which an operator shows that help is needed. Which tool is that?",
           "options": [
             "A performance board that shows the plan per shift",
             "A Pareto: the biggest causes of loss in a row",
-            "An andon: a signal to call for help",
+            "An andon, with a cord or button at the workplace",
             "A short meeting at the line when the shift starts"
           ],
-          "answer": "An andon: a signal to call for help",
-          "why": "An andon, often a light or a sound, calls for help at once when there is a problem."
+          "answer": "An andon, with a cord or button at the workplace",
+          "why": "Andon is Japanese for lantern. The operator pulls a cord or presses a button, the lamp comes on and someone comes to help. That way the operator does not have to leave the spot and a problem does not wait. A board or a Pareto only shows how things are going, it calls nobody."
         },
         {
           "q": "A plant manager wants to hang the new Power BI report, with eight filters, above line 3 for the operators. What is the main problem?",
@@ -1586,26 +1586,26 @@ export default {
           "why": "A management report answers where the structural losses are. The line needs to know whether it is on plan now, and nobody can click filters from the floor."
         },
         {
-          "q": "Which statements about automatic screens and hand-written boards are true? Select all that apply.",
+          "q": "A line can show its hourly figures on an automatic screen, or the operators write them on a board themselves. Which statements about the two are true? Select all that apply.",
           "kind": "all",
           "options": [
-            "A screen stays up to date without anyone writing",
-            "A screen can replace the andon call itself",
+            "An automatic screen updates itself, with nobody writing on it",
+            "With a screen on the wall, operators no longer need to call for help",
             "Writing by hand makes the team think about the hour",
             "OEE is a good number for a screen the team must act on this hour",
             "Many plants automate the count and keep the reasons by hand"
           ],
           "answers": [
-            "A screen stays up to date without anyone writing",
+            "An automatic screen updates itself, with nobody writing on it",
             "Writing by hand makes the team think about the hour",
             "Many plants automate the count and keep the reasons by hand"
           ],
-          "why": "Screens are current and boards make the team own the number, so plants combine them. A screen shows andon calls but must not replace the call, and the team cannot change OEE within the hour."
+          "why": "A screen is always current, but it is easy to look past. If you write down a low number yourself, you wonder what caused it. That is why many plants combine them. Calling for help remains a human job. And OEE sums up many causes: within an hour a team can do little with it."
         }
       ],
       "practice": [
         {
-          "q": "Match each meeting to the view it needs.",
+          "q": "A plant meets every day at three levels: at the line, per department and for the whole plant. What period should the figures at each meeting cover?",
           "kind": "match",
           "pairs": [
             [
@@ -1672,7 +1672,7 @@ export default {
             "The number of breakdowns in the plant drops sharply"
           ],
           "answer": "People filter them into a folder and stop reading",
-          "why": "Too many alerts teach people to ignore them, including the one that matters."
+          "why": "Three hundred a week is about sixty per working day. For most of them nobody has to do anything, so the team learns that you can skip them. Then you also miss the one that does matter. Fewer alerts, each with a clear action, helps more than adding another colour."
         }
       ],
       "parts": [
@@ -1778,15 +1778,15 @@ export default {
           "answer": "Nobody can read that many per shift, so the important one drowns"
         },
         {
-          "q": "A system sends a message to the maintenance team. When is that an alert that really calls for action?",
+          "q": "A system can send the maintenance team an alert: a message that interrupts people in their work. When is that justified?",
           "options": [
-            "It goes to as many people on the list as possible at once",
-            "It is marked red and sounds loud on the line screen",
-            "It shows a KPI compared with its target",
-            "Someone can and must do something about it now"
+            "When as many people as possible get it at once",
+            "When the message is red and sounds loud",
+            "When it shows a KPI next to its target",
+            "When someone can and must act on it now"
           ],
-          "answer": "Someone can and must do something about it now",
-          "why": "An alert nobody can act on is information; it belongs on a dashboard."
+          "answer": "When someone can and must act on it now",
+          "why": "Ask of each message: what does someone have to do now? If there is no answer, it is information and belongs on a dashboard, where you look when it suits you. Red or loud does not make a message more important, and more recipients makes everyone think someone else will pick it up."
         },
         {
           "q": "The team is setting the threshold for a new alert. Where should that value usually come from?",
@@ -1797,18 +1797,18 @@ export default {
             "The value the supplier advises in the manual"
           ],
           "answer": "The process’s own normal variation",
-          "why": "Normal variation shows when something has really changed; a target only says where you want to be."
+          "why": "A process always moves a little. If you put the threshold inside that movement, the alert goes off all day. If you put it just outside, an alert means something really is different. A target says where you want to go, not what is normal today."
         },
         {
-          "q": "A team acted on 12 of the 240 alerts it got last month. What does that say?",
+          "q": "A system sent a team 240 warnings last month. For 12 of them the team did something; for the rest nothing was the matter. What does that say?",
           "options": [
-            "Most alerts are noise and need pruning",
-            "The team is lazy and needs more training",
-            "The thresholds are fine; the team is busy",
-            "There were 228 problems nobody solved"
+            "Most of the warnings are unnecessary",
+            "The team needs to be trained better",
+            "The limits of the warnings are right",
+            "There were 228 problems left unsolved"
           ],
-          "answer": "Most alerts are noise and need pruning",
-          "why": "An alert precision of 5% means 95% of the alerts led to nothing: prune and retune them."
+          "answer": "Most of the warnings are unnecessary",
+          "why": "Just 5% of the warnings were useful. The other 228 took attention and brought nothing. That teaches a team to stop looking, even at the one that matters. So remove useless rules and set the rest more strictly."
         },
         {
           "q": "Which of these keep an alert system useful? Select all that apply.",
@@ -1825,20 +1825,20 @@ export default {
             "Escalate to the next level if the owner does not respond in time",
             "Review the alerts monthly and remove those nobody acted on"
           ],
-          "why": "Grouping cuts noise, escalation makes sure someone responds, and a monthly review prunes the rules. A list of recipients means nobody owns it, and unchecked new rules multiply."
+          "why": "One failure can give ten alerts; grouped, that is one. If the owner does not respond, it goes to the next person, so it does not lie around. And every month you clear out what nobody used. A mailing list looks safe, but then everyone thinks someone else is doing it."
         }
       ],
       "practice": [
         {
-          "q": "A plant has 85 alert rules and nobody reads them. Put these steps in order, from first to last.",
+          "q": "A system automatically sends alerts when one of 85 rules is broken. There are so many that nobody reads them any more. Put the steps to solve this in order.",
           "kind": "order",
           "items": [
-            "List each rule with how often it fired and how often someone acted",
-            "Turn the rules nobody acts on into dashboard items",
-            "Give the rest one owner and a threshold based on normal variation",
-            "Measure the alert precision every month"
+            "Count per rule how often it fired and how often someone did something",
+            "Switch off as alerts the rules that hardly anyone ever acted on",
+            "Give the rules that remain an owner and a better limit",
+            "Check every month how many of those alerts led to action"
           ],
-          "why": "First find out what is really used. Then move what nobody acts on to a dashboard, tune the rest with an owner and a sound threshold, and keep measuring the precision."
+          "why": "Without a count you do not know which rules are useless, so you would be cutting on instinct. Finding an owner for a rule that will disappear anyway is wasted work, so you cut first. And only when the rest has been tuned does it make sense to measure whether the alerts help now."
         }
       ],
       "situation": {
@@ -1881,15 +1881,15 @@ export default {
       "title": "Where the data come from",
       "pre": [
         {
-          "q": "In a typical plant, which system turns an ERP production order into jobs per line and tracks the actual quantities made, shift by shift?",
+          "q": "The plan says: make 5,000 parts for Friday. One system divides that over the lines and tracks per shift how many are done. Which system is that?",
           "options": [
-            "MES",
-            "The PLC",
-            "SCADA",
-            "ERP"
+            "The MES, which runs the work on the floor",
+            "The PLC, which makes one machine move",
+            "SCADA, on which you see machines running",
+            "The ERP, which keeps orders and stock"
           ],
-          "answer": "MES",
-          "why": "MES sits between ERP planning and the machines: it dispatches orders to lines and records what was actually made."
+          "answer": "The MES, which runs the work on the floor",
+          "why": "The order itself comes from the ERP, which deals with orders, stock and money. The MES runs the work on the floor: which line, which sequence, how many done. SCADA shows how the machines are running, and the PLC moves them; those two know nothing of the plan."
         }
       ],
       "parts": [
@@ -1973,7 +1973,7 @@ export default {
           ],
           "example": {
             "kind": "worked",
-            "text": "A metal-products client wants a live OEE dashboard for its six press lines. IT proposes pulling production quantities from SAP every night, because “SAP is our single source of truth”.\n\nStep 1, where is the number born? Stroke counts and machine states live in the PLCs; SAP gets a quantity when an order closes, often two or three days later, and no stops at all. Step 2: so SAP cannot show availability within a shift. Step 3: read states and counts from the PLCs through SCADA or the historian if one exists, or through an edge gateway. Step 4: add order and product from MES or ERP as context. Step 5: involve the controls engineer and OT security before anything connects."
+            "text": "A metal-products client wants a live OEE dashboard for its six press lines. IT proposes pulling production quantities from SAP every night, because “SAP is our single source of truth”.\n\nStep 1, where is the number born? Stroke counts and machine states live in the PLCs; SAP gets a quantity when an order closes, often two or three days later, and no stops at all. Step 2: so SAP cannot show availability within a shift. Step 3: read states and counts from the PLCs through SCADA, the historian if any, or an edge gateway. Step 4: add order and product from MES or ERP as context. Step 5: involve the controls engineer and OT security before anything connects."
           },
           "ask": [
             "r3"
@@ -1983,29 +1983,29 @@ export default {
       "said": "What engineers say: “The PLC knows the count. SAP knows what we booked. Those aren’t the same number.”",
       "recall": [
         {
-          "q": "The PLC counted 10,400 cycles last week; ERP shows 10,000 parts booked. A manager asks which number is wrong. What do you say?",
+          "q": "The controller of a machine (PLC) counted 10,400 movements last week. The business system (ERP) shows 10,000 parts booked. A manager asks which number is wrong. What do you say?",
           "options": [
-            "The PLC: a machine counter cannot be trusted next to an ERP booking",
-            "The ERP, because the PLC sits closest to the machine, so its count is right",
-            "Neither: they count different things, so agree which counts for which KPI",
-            "Both: two systems that measure the same week should agree"
+            "The PLC: a counter on a machine cannot be trusted next to a booking",
+            "The ERP: the PLC sits closest to the machine, so it is right",
+            "Neither: they count different things, so agree what you use for what",
+            "Both: two systems that measure the same week should be equal"
           ],
-          "answer": "Neither: they count different things, so agree which counts for which KPI",
-          "why": "The PLC counts cycles, the MES good and bad parts, the ERP what was booked. Each is right for its own purpose, so the question is which one counts for which KPI."
+          "answer": "Neither: they count different things, so agree what you use for what",
+          "why": "The machine counts each movement, even if a bad part comes out or nothing at all. The business system holds the parts that were booked, usually the good ones. So both can be right. For speed you use the first number, for stock the second."
         },
         {
-          "q": "Where are time-stamped process values, such as temperatures every second, usually stored?",
+          "q": "An oven measures its temperature every second. A year from now you still want to see how hot it was at a certain moment. Where are such readings usually kept?",
           "options": [
-            "In a historian fed by SCADA",
-            "In the ERP system",
-            "In the PLC itself, where the values stay stored",
-            "In the MES order record"
+            "In a historian, a database for series of readings",
+            "In the ERP, with the stock and the costs",
+            "In the PLC, the controller of the oven itself",
+            "In the MES, with the readings of the order"
           ],
-          "answer": "In a historian fed by SCADA",
-          "why": "A historian is built to store large volumes of time-series data from the control layer."
+          "answer": "In a historian, a database for series of readings",
+          "why": "One temperature per second is already more than 86,000 values a day. A historian is made to store such series compactly and look them up fast. The PLC has too little memory for that, and the MES and ERP keep data per order, not per second."
         },
         {
-          "q": "Why does OT patch its systems far less often than IT?",
+          "q": "The control systems of machines (OT) get updates far less often than office computers (IT). Why?",
           "options": [
             "OT systems cannot be hacked from outside the plant",
             "Vendors publish no security patches for OT systems",
@@ -2013,34 +2013,34 @@ export default {
             "A reboot can stop a line or put safety at risk"
           ],
           "answer": "A reboot can stop a line or put safety at risk",
-          "why": "OT puts availability and safety first, so every change is planned and tested."
+          "why": "An office PC restarts quickly over lunch. If the computer of an oven does that, the line stops or for a moment nothing controls the process. So you test each update first and wait for a planned stop. Patches do exist, then; they just come later."
         },
         {
-          "q": "A data project wants to read signals directly from a machine’s PLC. Who must be involved first?",
+          "q": "A data project wants to read signals directly from a machine’s controller (PLC). Who must you involve first?",
           "options": [
             "The office IT helpdesk, which manages laptops and e-mail",
-            "The controls engineer or OEM, and OT security",
+            "The controls engineer or machine builder, and OT security",
             "The ERP key user, who has the machines set up in the system",
             "The supplier of the data platform, who knows the signals"
           ],
-          "answer": "The controls engineer or OEM, and OT security",
-          "why": "They own the PLC and the network; a careless connection can load the PLC or open a security hole."
+          "answer": "The controls engineer or machine builder, and OT security",
+          "why": "A PLC is busy with the machine. If you ask it for too much data or too often, it can slow down. And each new connection is a possible way in for an attacker. The control engineer knows what the PLC can take, OT security how to connect it safely. The platform supplier comes after that."
         },
         {
           "q": "A manager wants a screen that shows this hour’s output of line 2. Which source can deliver that in time?",
           "options": [
-            "The ERP, because it holds the official production numbers",
-            "The MES or the PLC, which update during the shift",
-            "The ERP, which books the quantities when the order closes",
-            "The monthly report, because controlling has checked it"
+            "The business system (ERP), which holds the official figures",
+            "The production system (MES), which counts along during the shift",
+            "The business system (ERP), which books quantities when the order closes",
+            "The monthly report, which finance has checked"
           ],
-          "answer": "The MES or the PLC, which update during the shift",
+          "answer": "The production system (MES), which counts along during the shift",
           "why": "Time scales grow upwards: the PLC and MES work in seconds to shifts, the ERP in days. A live screen cannot come from a system that is updated afterwards."
         }
       ],
       "practice": [
         {
-          "q": "Match each system to its main job.",
+          "q": "In a plant, four kinds of system work on top of each other, from the machine to the office. What does each do?",
           "kind": "match",
           "pairs": [
             [
@@ -2060,17 +2060,17 @@ export default {
               "Decides what to make and when, and holds stock and costs"
             ]
           ],
-          "why": "The PLC sits at the machine, SCADA oversees several machines, the MES runs the orders on the floor, and the ERP plans the business."
+          "why": "The higher in the list, the further from the machine and the slower the decision. The PLC reacts in milliseconds. On SCADA someone watches. The MES runs the shift. The ERP looks at customers, stock and money. That also tells you in which system to look for a figure."
         },
         {
-          "q": "Put these numbers in order, from the one that is available first to the one that arrives last.",
+          "q": "A line makes products for a customer order. Three systems show how many were made, but not equally fast. Put them in order: which number is there first, which one last?",
           "kind": "order",
           "items": [
-            "The PLC counts a cycle",
-            "The MES shows the output of the shift",
-            "The ERP shows the quantity booked on the closed order"
+            "The controller of the machine (PLC) counts one movement",
+            "The production system (MES) shows what the shift has made so far",
+            "The business system (ERP) shows the order that is closed and booked"
           ],
-          "why": "Time scales grow upwards: milliseconds in the PLC, minutes to shifts in the MES, days to weeks in the ERP."
+          "why": "The counting starts at the machine: each movement counts at once. The MES collects those counts and shows during or after the shift what was made. The ERP gets a number only when the order is booked. So if you want to know something this hour, do not look in the ERP."
         }
       ],
       "situation": {
@@ -2117,14 +2117,14 @@ export default {
       "title": "From source to report: the data platform",
       "pre": [
         {
-          "q": "A plant manager says the Power BI report is “live”. The MES exports once a night and Power BI refreshes at 06:00. What does the report really show at 14:00?",
+          "q": "The production system passes on its data once a night. The report fetches them at 06:00. A plant manager calls the report “live”. Up to when do the figures run that he sees at 14:00?",
           "options": [
-            "The data in the report as of a few minutes ago",
-            "The data up to last night’s export",
-            "The data that came in since the 06:00 refresh",
-            "The data of the previous whole week"
+            "Up to a few minutes ago",
+            "Up to when they were passed on last night",
+            "Up to 06:00, when the report fetched them",
+            "Up to the end of last week"
           ],
-          "answer": "The data up to last night’s export",
+          "answer": "Up to when they were passed on last night",
           "why": "Data are only as fresh as the export at the start of the chain: a nightly export means last night’s state, whatever time the report refreshes."
         }
       ],
@@ -2218,19 +2218,19 @@ export default {
       "said": "What the data engineer says: “Raw first, then transform. If the definition of scrap changes, I can rebuild the history from the raw layer.”",
       "recall": [
         {
-          "q": "The MES exports at 23:00, the platform loads at 01:00 and Power BI refreshes at 05:00. At a 10:00 meeting, which statement about the report is right?",
-          "why": "The data stop at the export. Later steps copy and refresh them but add no newer data, so the report is as old as the 23:00 export.",
+          "q": "At 23:00 the production system sends its data to a database. At 01:00 they are processed, at 05:00 the report fetches them. How old are the newest data at a meeting at 10:00?",
           "options": [
-            "The newest data come from the 05:00 refresh, 5 hours old",
-            "The newest data come from the 23:00 export, 11 hours old",
-            "The newest data come from the 01:00 load, 9 hours old",
-            "The data are live, because the refresh ran this morning"
+            "5 hours, because the report was refreshed at 05:00",
+            "11 hours, because they were sent at 23:00",
+            "9 hours, because they were processed at 01:00",
+            "Nearly live, because the report was refreshed this morning"
           ],
-          "answer": "The newest data come from the 23:00 export, 11 hours old"
+          "answer": "11 hours, because they were sent at 23:00",
+          "why": "What happened after 23:00 was never sent. The steps after that just copy what was already there. So the report being refreshed this morning does not make the figures any fresher. If you want to see the night shift, the sending must happen later or more often."
         },
         {
           hint: 'Watch the order of the letters. In each of the two, what has already happened to the data at the moment they are stored?',
-          "q": "What is the main advantage of ELT over ETL?",
+          "q": "Data reach a platform by ETL or ELT: extract (E), transform (T) and load (L), in the order of the letters. What is the main advantage of ELT?",
           "options": [
             "It needs no storage, because data stay in the source",
             "It stores less data than ETL, so it is cheaper",
@@ -2241,59 +2241,59 @@ export default {
           "why": "Loading raw data first keeps the original, so a changed definition can be applied to the whole history."
         },
         {
-          "q": "Which store suits raw sensor files, images and exports of any kind, kept cheaply?",
+          "q": "A plant wants to keep camera images, sound recordings and raw sensor files cheaply. Nobody knows yet what they will be needed for. Which storage suits that?",
           "options": [
-            "A data warehouse",
-            "An MES",
-            "A data lake",
-            "A Power BI report"
+            "A data warehouse, with cleaned tables for reports",
+            "The MES, with the data of orders and stops",
+            "A data lake, in which files stay as they are",
+            "A Power BI report, with charts for managers"
           ],
-          "answer": "A data lake",
-          "why": "A data lake keeps raw files of any type cheaply and structures them only when read."
+          "answer": "A data lake, in which files stay as they are",
+          "why": "In a data lake you drop any kind of file without reshaping it first; you do that when you use it. For a data warehouse you must know beforehand which tables you want, and an image does not fit in a table. The drawback: without agreements a data lake becomes a junk room."
         },
         {
-          "q": "What does data lineage tell you?",
+          "q": "A report shows a number you do not trust. Your data platform keeps “data lineage”. What can you look up in it?",
           "options": [
-            "Where a number came from and what was done to it",
-            "Who is allowed to see which report in Power BI",
-            "How long the data platform takes to refresh",
-            "How many rows the tables in the data warehouse hold"
+            "Where it came from and how it was worked out",
+            "Who is allowed to see which report",
+            "How long a refresh of the platform takes",
+            "How many rows there are in the tables"
           ],
-          "answer": "Where a number came from and what was done to it",
-          "why": "Lineage traces a number from source to screen, so you can find where it went wrong."
+          "answer": "Where it came from and how it was worked out",
+          "why": "If a report shows an odd number, you want to go back to the start. Lineage shows each step: which machine it came from, which system cleaned it and which formula was applied. That way you find the step where it went wrong without having to search everywhere."
         },
         {
-          "q": "Put the layers of a data platform in the order the data pass through them.",
+          "q": "A data platform brings machine data into a report. Put the layers in the order the data pass through them.",
           "kind": "order",
           "items": [
             "Sources such as the PLC, historian, MES and ERP",
-            "Ingestion that copies the data in",
-            "Storage",
-            "Transformation that cleans and combines",
-            "The semantic model that Power BI reads"
+            "Ingestion that copies the data in unchanged",
+            "Storage of that unchanged copy",
+            "Transformation that cleans and combines the stored data",
+            "The semantic model that hands the cleaned result to Power BI"
           ],
-          "why": "Data start at the sources, are copied in, stored, cleaned and combined, and only then read by the semantic model that feeds the report."
+          "why": "You first keep an untouched copy and only then clean up. If a calculation turns out wrong, you start again from that copy without bothering the machines. The model for Power BI comes last, so that each report uses the same clean figures."
         }
       ],
       "practice": [
         {
-          "q": "Match each store to what it holds.",
+          "q": "A plant can store its data in three ways. What do you find in each kind of storage?",
           "kind": "match",
           "pairs": [
             [
               "Data warehouse",
-              "Structured, cleaned tables built for reporting"
+              "Neat tables, cleaned and ready for reports"
             ],
             [
               "Data lake",
-              "Raw files of any kind, kept cheaply"
+              "Files of any kind, kept as they came in"
             ],
             [
               "Lakehouse",
-              "Lake storage with table formats that add warehouse features"
+              "Raw files, with neat tables on top, in one system"
             ]
           ],
-          "why": "A warehouse holds structured tables, a lake raw files, and a lakehouse combines the two with table formats such as Delta Lake or Apache Iceberg."
+          "why": "In a warehouse everything lies sorted; into a lake everything flows as it is. For reports you want the first, for experiments with raw data the second. A lakehouse does both, so you do not have to keep two copies up to date."
         }
       ],
       "situation": {
@@ -2340,15 +2340,15 @@ export default {
       "title": "Data ownership and data contracts",
       "pre": [
         {
-          "q": "After an MES update, a field was renamed and the OEE report showed zero for three days. Nobody felt responsible. What was missing?",
+          "q": "In an update of the production system, a field got a different name. The report that read that field therefore showed zero for three days. Nobody felt responsible. What was missing?",
           "options": [
-            "An agreement on the interface and its owner",
-            "A faster refresh of the OEE report",
-            "A second MES running alongside as a backup for the OEE report",
-            "More filters and drill-downs on the OEE report itself"
+            "Someone who manages the interface and reports changes",
+            "A faster refresh of the report",
+            "A second production system running along as a spare",
+            "More filters and drill-downs in the report"
           ],
-          "answer": "An agreement on the interface and its owner",
-          "why": "Without an owner and agreed rules for changes, any update can silently break the reports that depend on it."
+          "answer": "Someone who manages the interface and reports changes",
+          "why": "The report was looking for a field that no longer existed. Whoever did the update did not know that someone used it. So agree who looks after the interface and that a change is announced beforehand. A faster refresh would just have shown a zero more often."
         }
       ],
       "parts": [
@@ -2444,7 +2444,7 @@ export default {
       "said": "What the IT manager says: “We run the database. What a stop reason means is for production to decide.”",
       "recall": [
         {
-          "q": "A data contract promises that the nightly MES feed arrives by 05:00 on at least 98% of nights. It was late 4 times in 90 nights. What does that tell the report owners?",
+          "q": "A data contract (an agreement about a dataset) promises that the nightly data from the production system arrive by 05:00 on at least 98% of nights. They were late 4 times in 90 nights. What does that mean for the report owners?",
           "why": "On time on 86 of 90 nights is about 95.6%, below the promised 98%. The contract exists so that a miss like this leads to action and is visible to the users.",
           "options": [
             "The promise holds, because most nights were on time",
@@ -2455,15 +2455,15 @@ export default {
           "answer": "The promise was missed, so the producer must act and tell the users"
         },
         {
-          "q": "Which role does the daily work on definitions, rules and fixing errors?",
+          "q": "A plant divides the work around its data over roles. Someone has to correct wrong stop reasons every day and keep up the explanation of each field. Which role does that belong to?",
           "options": [
-            "The data owner",
-            "The data custodian",
-            "The data steward",
-            "The report user"
+            "The data owner, a manager who decides what the field means",
+            "The data custodian, who keeps the servers and databases running",
+            "The data steward, who looks after the data in practice",
+            "The report user, who discusses the figures in the meeting"
           ],
-          "answer": "The data steward",
-          "why": "The owner is accountable, the custodian runs the systems, the steward does the daily care."
+          "answer": "The data steward, who looks after the data in practice",
+          "why": "The steward works with the data daily and so is the first to see what goes wrong. If a real choice comes up, such as “does a break count as downtime?”, the owner decides. The custodian makes sure the database works, but does not know whether a stop reason is right."
         },
         {
           hint: 'Think of everything that can go wrong between producer and user. What do you want agreed beforehand?',
@@ -2475,51 +2475,51 @@ export default {
             "The servers on which the data are stored"
           ],
           "answer": "Fields, meaning, freshness and how changes are announced",
-          "why": "It is the written specification of an interface, so changes no longer break reports silently."
+          "why": "The maker often does not know who uses the data. Rename a field, and somewhere a report drops to zero. The contract says what users may expect and how far ahead a change is announced. Where the data are stored or what a licence costs does not help against that."
         },
         {
-          "q": "Stop data show which operator logged each stop. A manager wants to rank operators on it. What should happen first?",
+          "q": "A plant’s stop log shows which operator entered each stop. A manager wants to rank operators on it. What should happen first?",
           "options": [
             "Nothing; the data already exist in the MES",
             "Ask IT to give the manager read access to the MES",
             "Publish the ranking to motivate the teams",
-            "Check the GDPR, ask the works council"
+            "Check privacy law (GDPR) and involve the works council"
           ],
-          "answer": "Check the GDPR, ask the works council",
+          "answer": "Check privacy law (GDPR) and involve the works council",
           "why": "Monitoring staff with personal data needs a lawful basis, and in the Netherlands the consent of the works council."
         },
         {
-          "q": "A consultant wants to introduce data mesh in the plant. Which statements about data mesh are true? Select all that apply.",
+          "q": "A consultant proposes data mesh: each department looks after its own data and offers them to others, instead of one central data team. Which statements about it are true? Select all that apply.",
           "kind": "all",
           "options": [
-            "Domains publish their data as products with an owner",
-            "It puts the data of the plant under one central team",
-            "The useful principle is that the people who create data also own its quality for others",
-            "It suits a one-site plant without any adaptation",
-            "It can be too heavy for a single plant"
+            "Production supplies stop data to others and has an owner for them",
+            "One central team becomes owner of the data of the whole plant",
+            "Whoever creates the data also makes sure others can trust them",
+            "A plant with one site can introduce it without adaptation",
+            "For one plant it can ask for too much organisation"
           ],
           "answers": [
-            "Domains publish their data as products with an owner",
-            "The useful principle is that the people who create data also own its quality for others",
-            "It can be too heavy for a single plant"
+            "Production supplies stop data to others and has an owner for them",
+            "Whoever creates the data also makes sure others can trust them",
+            "For one plant it can ask for too much organisation"
           ],
-          "why": "Data mesh spreads ownership over the domains that create the data. It is the opposite of one central team, and the full idea can be too heavy for one plant; the principle is what travels."
+          "why": "The department that creates data knows them best and can repair errors fastest. You can use that idea anywhere. The full model needs people, agreements and technology in each department: that pays off sooner in a large group than in a single plant."
         },
         {
-          "q": "After an MES update a stop category was added, and the finance report now books those stops as planned time. Production and finance blame each other. Who should decide what the category means?",
+          "q": "A new kind of stop has been added in the production system. Finance counts it as planned time, production as a loss. Who should decide what the new kind means?",
           "options": [
-            "IT, because it runs the servers and the database behind the MES",
-            "The MES supplier, because it added the new category in its update",
-            "The data owner for downtime, in production, with the steward",
-            "The finance department, because it sees the money"
+            "IT, which looks after the servers and the database",
+            "The supplier, which added the new kind",
+            "The production manager who is in charge of the stop data",
+            "The finance department, which sees what it costs"
           ],
-          "answer": "The data owner for downtime, in production, with the steward",
-          "why": "The business decides what a data item means and IT runs the systems. A named owner, with changes announced first, stops the two reports from drifting apart."
+          "answer": "The production manager who is in charge of the stop data",
+          "why": "Production uses the data daily and knows what happens on the line. That is why someone there owns the stop data. That person decides, after talking to finance, and then everyone calculates the same way. IT keeps the system running, but does not decide on the meaning."
         }
       ],
       "practice": [
         {
-          "q": "Match each role or term to what it does.",
+          "q": "You meet these roles and terms in looking after data. What does each do?",
           "kind": "match",
           "pairs": [
             [
@@ -2539,7 +2539,7 @@ export default {
               "Gives rights by role, not by person"
             ]
           ],
-          "why": "The owner is accountable, the steward does the daily care, the custodian runs the systems, and role-based access ties rights to the job."
+          "why": "Suppose a stop reason is unclear. The steward notices and makes a proposal. The owner decides what the reason means. The custodian changes the system. Because rights belong to the role, a new steward gets the right access at once, without setting up everything per person."
         }
       ],
       "situation": {
@@ -2594,7 +2594,7 @@ export default {
             "Ongoing costs: integration, licences, support, time"
           ],
           "answer": "Ongoing costs: integration, licences, support, time",
-          "why": "Hardware is visible and cheap; the recurring costs and the effort to keep data and people engaged are not."
+          "why": "You buy a sensor once and it is on the quote. But after that you pay every year for licences, for someone who keeps the connections working and for the time of people who work with the numbers. None of that is on a quote. So ask: what does this cost in year three?"
         }
       ],
       "parts": [
@@ -2700,15 +2700,15 @@ export default {
           "answer": "It returns yearly, so over several years it can exceed the hardware"
         },
         {
-          "q": "A project frees 300 hours a year on a machine that is not the bottleneck and has spare capacity. What is the money benefit?",
+          "q": "A project saves 300 running hours a year on a machine that already has hours to spare. The machine does not hold up the line. The business case must say what that brings in money. What do you count?",
           "options": [
-            "300 hours multiplied by the whole line’s margin per hour",
-            "Only real savings, like overtime, or extra sales",
-            "Nothing at all, because hours are never money",
-            "300 hours × the machine’s purchase price per hour"
+            "300 hours times the profit the whole line makes per hour",
+            "Only costs that really go away, or parts you sell extra",
+            "Nothing, because hours simply cannot be expressed in money",
+            "300 hours times what the machine cost per hour to buy"
           ],
-          "answer": "Only real savings, like overtime, or extra sales",
-          "why": "Freed capacity on a non-bottleneck is not money until a cost goes away or a sale is added."
+          "answer": "Only costs that really go away, or parts you sell extra",
+          "why": "The line does not make a single part more, because another machine sets the pace. Wage costs stay the same too, unless overtime falls away, for example. Only when a bill really gets lower or you sell more is it money. On the machine that sets the pace it would have been different."
         },
         {
           "q": "After three months management must decide whether a pilot is scaled up. What makes the pilot usable for that?",
@@ -2719,21 +2719,21 @@ export default {
             "Using a separate test network that won’t be used later"
           ],
           "answer": "A baseline and success criteria agreed up front",
-          "why": "Without a baseline and agreed criteria, every pilot can be called a success and nothing gets decided."
+          "why": "Say downtime is 8% after three months. Is that good? You only know if you have the figure from before the pilot and agreed beforehand what drop is enough. Otherwise anyone can call the result a success, and nobody decides. The easiest machine says little about the others."
         },
         {
-          "q": "A machine-data project wants to get data from the PLCs into the cloud. Which OT security approach is sound?",
+          "q": "A project wants to send data from the machine controllers (PLCs) to the cloud. Nobody outside must be able to reach the machines because of it. How do you make that connection?",
           "options": [
-            "Segment the network and send data out through a DMZ",
-            "Give the PLCs a 4G router for remote access",
-            "Put PLCs on the office network so IT can manage them",
-            "Turn off PLC passwords to simplify integration"
+            "Through an in-between network that passes the data on, with a firewall on both sides",
+            "Through a separate 4G router for the controllers (PLCs), apart from the office network",
+            "Through the office network, with the controllers on it for IT to manage",
+            "Directly, without passwords on the controllers so that connecting is easy"
           ],
-          "answer": "Segment the network and send data out through a DMZ",
-          "why": "Zones and a DMZ keep control systems apart from the office network and the internet."
+          "answer": "Through an in-between network that passes the data on, with a firewall on both sides",
+          "why": "The machines put their data in the in-between network (a DMZ) and the cloud collects them there. So there is no direct route from the internet to a controller. A 4G router creates just such a route, and on the office network one infected laptop can already reach the machines."
         },
         {
-          "q": "Which of these help a rollout of machine data succeed on the floor? Select all that apply.",
+          "q": "A plant is going to work with machine data on the floor. What helps to make that succeed? Select all that apply.",
           "kind": "all",
           "options": [
             "Operators see less paperwork or fewer arguments about the numbers",
@@ -2747,12 +2747,12 @@ export default {
             "A daily meeting that uses the data",
             "Someone can say who will act differently on Monday, and in which meeting"
           ],
-          "why": "People adopt data that help them, in a meeting that uses them. Blaming people and connecting everything before there is a result both push the floor away."
+          "why": "Operators join in if it gives them something, such as less writing. And data only do something if there is a meeting where someone takes a decision on them. If you use them to see who made mistakes, nobody fills in anything honestly any more. If you connect everything first, the floor sees no result for months."
         }
       ],
       "practice": [
         {
-          "q": "Match each term to its meaning.",
+          "q": "On a machine data project you hear these terms. What does each mean?",
           "kind": "match",
           "pairs": [
             [
@@ -2772,7 +2772,7 @@ export default {
               "A buffer zone between the plant and office networks"
             ]
           ],
-          "why": "A baseline lets you see what changed, pilot purgatory is what a pilot built for show ends up in, and segmentation and the DMZ keep the plant network apart."
+          "why": "Without a baseline you cannot prove afterwards that a pilot brought anything. Then nobody decides, and it stays a trial for ever: pilot purgatory. If you do scale up, more connections to machines are added. Separate parts of the network with a DMZ in between keep that safe."
         }
       ],
       "situation": {
@@ -2933,29 +2933,29 @@ export default {
         },
         {
           hint: 'Compare practising with an answer book with sorting a heap into piles yourself. What is the model given in each case?',
-          "q": "What is the difference between supervised and unsupervised learning?",
+          "q": "A computer can learn from data in two ways: supervised and unsupervised. A team has 5,000 photos of products. What decides which of the two it can use?",
           "options": [
-            "Supervised uses labels; unsupervised has none",
-            "Supervised runs in the cloud; unsupervised on site",
-            "Supervised needs a person watching it all the time",
-            "Supervised is for images; unsupervised for numbers"
+            "Whether each photo comes with the right answer",
+            "Whether the learning is done in the cloud or in the plant",
+            "Whether someone can keep watching during the learning",
+            "Whether they are photos or numbers from a sensor"
           ],
-          "answer": "Supervised uses labels; unsupervised has none",
-          "why": "Supervised learning learns from examples with the answer attached; unsupervised finds structure without answers."
+          "answer": "Whether each photo comes with the right answer",
+          "why": "If each photo is marked “good” or “scratch”, the model learns to copy those answers: supervised. Without such labels it can only group photos that look alike; you still have to decide what a group means. So the word is not about a person keeping watch."
         },
         {
-          "q": "A model scores 98% on its training data and 70% on new data. What is the most likely problem?",
+          "q": "A model learned from old photos which products are faulty. On those old photos it gets 98% right, on new photos only 70%. What is probably going on?",
           "options": [
-            "The new data were loaded too late into the model",
-            "The model is far too simple for the task at hand",
-            "Overfitting: it learned the noise as well",
-            "The test set was larger than needed"
+            "The new photos were loaded into the model too late",
+            "The model is too simple to recognise faults",
+            "The model memorised the old photos, details and all",
+            "The model was given more new photos than it needed"
           ],
-          "answer": "Overfitting: it learned the noise as well",
-          "why": "A big gap between seen and unseen data is the classic sign of overfitting."
+          "answer": "The model memorised the old photos, details and all",
+          "why": "The model may have learned, for example, that faulty products were always on a dark photo. On new photos such a coincidence does not hold. This is called overfitting. A model that is too simple would score badly on the old photos too. So look mainly at the score on data the model never saw."
         },
         {
-          "q": "Under the EU AI Act, which plant use is most likely high-risk?",
+          "q": "The EU AI Act sets strict demands for AI that can have major consequences for people (“high-risk”). Which use in a plant most likely falls under that?",
           "options": [
             "Predicting scrap from machine settings",
             "AI ranking operators on performance",
@@ -2963,7 +2963,7 @@ export default {
             "Forecasting the plant’s energy use for next week"
           ],
           "answer": "AI ranking operators on performance",
-          "why": "AI used to evaluate or monitor workers is listed as high-risk; process and machine uses mostly are not."
+          "why": "A low place in such a ranking can cost someone a bonus or a job. That is why AI that evaluates or monitors workers is on the high-risk list. The other three are about machines and energy: an error there costs money, but does not touch anyone’s career."
         },
         {
           "q": "Which of these are machine learning rather than a fixed rule? Select all that apply.",
@@ -2980,12 +2980,12 @@ export default {
             "A model learns from labelled images which parts are scratched",
             "A model learns from past failures which sensor patterns come before them"
           ],
-          "why": "Machine learning finds a pattern from examples. A rule that a person wrote, such as a limit, is not learned."
+          "why": "Ask yourself who thought of the limit. If a person said “over 10.05 mm is wrong”, the computer only carries out a rule. If it gets thousands of examples and finds the difference by itself, it is machine learning. That is handy when you cannot write the rule down yourself, as with scratches."
         }
       ],
       "practice": [
         {
-          "q": "Match each term to its meaning.",
+          "q": "A computer has to learn to recognise broken products in photos. A data scientist uses these four terms along the way. What does each term mean?",
           "kind": "match",
           "pairs": [
             [
@@ -3005,7 +3005,7 @@ export default {
               "Learning the training data by heart, noise included"
             ]
           ],
-          "why": "Machine learning finds patterns from examples, a label is the answer attached to one, a test set is held apart for an honest score, and overfitting is learning the noise."
+          "why": "The terms belong together. The model learns from examples, and the label tells it what the right answer was. With the test set you see whether it has really learned something: if it scores far worse there than on the examples, it only memorised them. That is overfitting."
         }
       ],
       "situation": {
@@ -3154,31 +3154,31 @@ export default {
       "said": "What the maintenance engineer says: “An anomaly tells me it’s different. It doesn’t tell me it’s broken. Someone still has to go and look.”",
       "recall": [
         {
-          "q": "A model watches the fans in a plant. This quarter each alert it raised turned out to be a real fault, yet several fans broke down without any warning. How do you judge it?",
+          "q": "A model warns when a fan is about to fail. This quarter each warning was right, but several fans failed without the model saying anything. How do you judge the model?",
           "options": [
-            "Its precision is good, so its detection rate must be too",
-            "Its precision is good, but its detection rate falls short",
-            "Its detection rate is good, but its precision falls short",
-            "Its precision and its detection rate both fall short"
+            "Good: if the warnings are right, it also finds most of the failures",
+            "Half good: you can believe a warning, but it misses failures",
+            "Half good: it finds the failures, but gives false alarms too often",
+            "Poor: the warnings are not right and it misses failures too"
           ],
-          "answer": "Its precision is good, but its detection rate falls short",
+          "answer": "Half good: you can believe a warning, but it misses failures",
           "hint": "Look separately at what the model reported and at what broke down.",
-          "why": "Precision looks at the alerts: they were real, so it is good. The detection rate looks at the real faults: several were not flagged, so it falls short. A model can be right each time it speaks and still stay silent too often."
+          "why": "You look at two things. Is a warning right? That is called precision, and it is good. And what share of the real failures does it find? That is the detection rate, and it is too low. A model that hardly ever says anything is easily right. So ask a supplier for both."
         },
         {
           hint: 'Think of a night guard who has never seen a burglary. How can he still notice that something is off?',
-          "q": "Why does anomaly detection suit plants where failures are rare?",
+          "q": "A model can learn when a machine behaves differently from usual. That is called anomaly detection. Why does it suit a plant where hardly anything ever breaks down?",
           "options": [
-            "It needs a large set of past failures to learn from",
-            "It learns what normal looks like, not failures",
-            "It gives the cause of the failure too, so the technician knows what to do",
-            "It works once the machine has a digital twin"
+            "It learns from a large collection of old failures",
+            "It learns from the many hours when all went well",
+            "It gives the cause of the failure as well",
+            "It works once there is a digital copy of the machine"
           ],
-          "answer": "It learns what normal looks like, not failures",
-          "why": "Normal data are plentiful; failure data are not. Anomaly detection only needs the first."
+          "answer": "It learns from the many hours when all went well",
+          "why": "A model that must recognise failures needs many failures to learn from. There are none here. Ordinary running hours there are plenty of. The model learns from those and warns when something differs. The drawback: it does not say what is failing, so a technician still has to go and look."
         },
         {
-          "q": "A model flags a bearing fault three days ahead. The spare bearing takes two weeks to arrive. What does that tell you?",
+          "q": "A model sees bearing damage coming: in three days the bearing will fail. A new bearing takes two weeks to arrive. What is the problem here?",
           "options": [
             "The model is perfect and needs no change",
             "The bearing fault must be repaired right now",
@@ -3186,51 +3186,51 @@ export default {
             "It warns too late to plan the repair"
           ],
           "answer": "It warns too late to plan the repair",
-          "why": "Warning time must exceed the time to get parts and plan the job; otherwise keep a spare or warn earlier."
+          "why": "The model may well be right, but it is of little use to you: in three days the new bearing will be nowhere near. The warning has to come earlier than the delivery time plus the time to plan the job. If that cannot be done, keep a spare bearing in stock. Then three days is enough."
         },
         {
-          "q": "Which maintenance strategy acts when vibration passes a set limit?",
+          "q": "A sensor measures the vibration of a bearing. If it goes over a set limit, the technician schedules a new bearing. What kind of maintenance is this?",
           "options": [
             "Condition-based maintenance",
-            "Preventive maintenance at fixed intervals",
-            "Reactive maintenance after a breakdown",
-            "Run-to-failure maintenance"
+            "Maintenance at fixed times",
+            "Maintenance after a failure",
+            "Running the bearing until it breaks"
           ],
           "answer": "Condition-based maintenance",
-          "why": "Condition-based maintenance acts on a measured condition, such as vibration over a limit."
+          "why": "Nothing has broken yet, so it is not maintenance after a failure. The calendar plays no part either: the reading says it is time. That way you do not replace a bearing too early, and usually not too late, as long as the limit is well chosen."
         },
         {
-          "q": "Which statements about predicting remaining useful life are true? Select all that apply.",
+          "q": "A model predicts how long a machine will last before it fails. Which statements are true? Select all that apply.",
           "kind": "all",
           "options": [
-            "It is supervised: it needs many failures with the data leading up to them",
-            "It works from data of normal running alone, like anomaly detection",
+            "The model needs many failures, with the data leading up to them",
+            "Data of normal running are enough for the model to learn from",
             "Few plants have enough failure data for one type of asset",
             "It works well on assets that are repaired long before they fail",
             "Fleets of similar assets can give enough failure data"
           ],
           "answers": [
-            "It is supervised: it needs many failures with the data leading up to them",
+            "The model needs many failures, with the data leading up to them",
             "Few plants have enough failure data for one type of asset",
             "Fleets of similar assets can give enough failure data"
           ],
-          "why": "Predicting the time to failure is a supervised task that needs failures with their lead-up. Repairing early removes exactly those examples, which is why fleets of similar assets help."
+          "why": "To learn how long something will still last, the model must often have seen how it failed. One plant usually has too few examples of that, certainly if everything is repaired in time. Many similar machines together give more. Looking for deviations (anomaly detection) does work with normal data alone."
         },
         {
-          "q": "A plant fits vibration sensors and an anomaly alert on twelve gearboxes, but nobody decides who checks an alert or how fast. What is the most likely result?",
+          "q": "A plant fits vibration sensors to twelve gearboxes. If one vibrates differently from usual, a message goes out. Nobody has agreed who looks at that message. What is most likely to happen?",
           "options": [
-            "The gearboxes need fewer repairs because they are measured",
-            "Alerts arrive and nobody acts on them in time",
-            "The model learns by itself who should check an alert",
-            "The sensors replace the rounds of the technicians"
+            "The gearboxes last longer, because they are measured",
+            "The messages come in, but something is done too late",
+            "The system learns by itself who should get the message",
+            "The sensors take over the rounds of the technicians"
           ],
-          "answer": "Alerts arrive and nobody acts on them in time",
-          "why": "A warning only pays when someone checks and has enough time to plan the repair. Sensors alone change nothing, which is why the plan to act comes first."
+          "answer": "The messages come in, but something is done too late",
+          "why": "Everyone thinks someone else is looking. The gearbox then fails after all, with the message unread in a mailbox. A sensor repairs nothing: someone has to go and look, order a part and plan the repair. Agree that before you fit the sensors."
         }
       ],
       "practice": [
         {
-          "q": "Match each maintenance strategy to when it acts.",
+          "q": "You can maintain a machine in four ways. The difference is the moment at which you step in. When is that for each?",
           "kind": "match",
           "pairs": [
             [
@@ -3250,7 +3250,7 @@ export default {
               "When data and models forecast a failure"
             ]
           ],
-          "why": "The strategies differ in what triggers the work: a breakdown, the calendar, a measured limit or a forecast."
+          "why": "The further down the list, the earlier you know something, but also the more you have to measure. For a lamp, waiting until it breaks is fine. For an expensive machine you want a limit on vibration, for example. Predicting needs many earlier failures to learn from."
         }
       ],
       "situation": {
@@ -3414,7 +3414,7 @@ export default {
         },
         {
           hint: 'Fixed rules work when you can write down exactly what is good and bad. For which task can you?',
-          "q": "A plant wants to automate an inspection task. Which task suits rule-based vision better than AI?",
+          "q": "A camera can inspect products with fixed rules, or with AI that learns from example images. Which task suits fixed rules better?",
           "options": [
             "Checking that a bore diameter is within tolerance",
             "Spotting irregular scratches on brushed steel",
@@ -3425,36 +3425,36 @@ export default {
           "why": "Measurable features with clear limits are what fixed rules do precisely and explainably."
         },
         {
-          "q": "A supplier quotes 99% accuracy for his inspection system. Why is that a weak measure?",
+          "q": "About one in every 100 of your products is faulty. A supplier says proudly that his inspection camera “judges 99% of the products correctly”. Why does that number say little?",
           "options": [
-            "It is hard to calculate without special software",
-            "It ignores wrongly rejected parts and counts missed defects",
-            "It counts the rejected parts, not the approved ones",
-            "With rare defects, passing everything scores high"
+            "It cannot be checked without special software",
+            "It does not count wrongly rejected products as errors",
+            "It is about the rejected products, not the good ones",
+            "A camera that passes every product also scores 99%"
           ],
-          "answer": "With rare defects, passing everything scores high",
-          "why": "With low defect rates, accuracy hides how many defects escape; you need escape and false-reject rates separately."
+          "answer": "A camera that passes every product also scores 99%",
+          "why": "If the camera passes everything, it is right about 99 out of 100 and still misses the only fault. So ask for two numbers: how many faulty products slip through, and how many good products does it throw away?"
         },
         {
           hint: 'You want it on the real line but do not trust it yet. What do those two wishes ask of the setup?',
-          "q": "A supplier proposes running the vision system in shadow mode on the line first. What happens to its verdicts?",
+          "q": "A supplier wants to run its camera inspection in “shadow mode” on the line first. What does the system do in that period?",
           "options": [
-            "It is tested at night, when the line runs slowly",
+            "It runs as a test at night, when the line runs slowly",
             "It judges real parts, but nobody acts on the result",
             "It judges photos of old parts on a separate test computer",
             "It judges the parts that inspectors have already rejected"
           ],
           "answer": "It judges real parts, but nobody acts on the result",
-          "why": "Shadow mode compares the system with the existing inspection on real production without risking escapes."
+          "why": "The inspectors still decide as always, and the system only writes down what it would do. That way you see on real products where it differs, without a fault going to the customer. Old photos are easier, but lack the light, the dust and the speed of the line."
         },
         {
-          "q": "Which of these are limits of a vision system? Select all that apply.",
+          "q": "A vision system inspects products with a camera. Which of these are limits of it? Select all that apply.",
           "kind": "all",
           "options": [
             "It cannot see the hidden face of a part",
             "A better algorithm makes up for unstable lighting",
             "A flaw smaller than the resolution may be missed",
-            "Inner defects show up if the algorithm is good enough",
+            "Inner defects become visible if the algorithm is good enough",
             "Poor lighting can ruin a project more than the software"
           ],
           "answers": [
@@ -3479,12 +3479,12 @@ export default {
             "Inspectors who disagree on borderline parts",
             "A new supplier whose material looks unlike the training images"
           ],
-          "why": "The model can only copy what it was shown: too few images, inconsistent labels and unfamiliar material all weaken it. Varied training images and agreed labels help."
+          "why": "The model copies what it has seen. If it saw a defect only five times, it recognises it badly. If one inspector calls a scratch good and another calls it bad, it learns both. And it does not know new material. Photos with a lot of variation in light, and agreements about the limit, make it better."
         }
       ],
       "practice": [
         {
-          "q": "Match each term to its meaning.",
+          "q": "With camera inspection you hear these terms. What does each mean?",
           "kind": "match",
           "pairs": [
             [
@@ -3504,7 +3504,7 @@ export default {
               "Judging real production without anyone acting on the result"
             ]
           ],
-          "why": "A false reject costs money, an escape costs the customer, labelling teaches the model, and shadow mode tests it safely on real parts."
+          "why": "The two errors cost different things: throwing away a good part costs material, letting a bad part through costs a complaint. Set the camera stricter and you get less of one and more of the other. How good it is depends on the labelling; whether you dare trust it, you see in shadow mode."
         }
       ],
       "situation": {
@@ -3559,7 +3559,7 @@ export default {
             "Nothing useful, because breakdowns are random"
           ],
           "answer": "Lower, because one machine’s stops halt the other",
-          "why": "Averages hide interaction: without a buffer, machines starve and block each other."
+          "why": "If machine 1 fails, machine 2 gets nothing. If machine 2 fails, machine 1 cannot get rid of its parts. So the line runs only when both work: roughly 0.9 × 0.9, about 81% of the time. Some space between them to store parts absorbs a share of that."
         }
       ],
       "parts": [
@@ -3668,41 +3668,41 @@ export default {
         },
         {
           hint: 'A spreadsheet works with averages. When does reality behave very differently from the average?',
-          "q": "When does a discrete-event simulation add most over a spreadsheet?",
+          "q": "You want to know how much a new line will make. A spreadsheet works with averages. A simulation acts out the line, part by part, with breakdowns and queues. When is that simulation most worth its extra work?",
           "options": [
-            "When the line has one machine running at a fixed rate",
-            "When the board needs a convincing picture of the new line",
-            "When breakdowns, buffers and other variation drive output",
-            "When there are no data about the current line"
+            "When the line consists of one machine with a fixed speed",
+            "When the board wants to see a nice picture of the line",
+            "When machines wait for each other and often stop briefly",
+            "When there are no data yet on speed and breakdowns"
           ],
-          "answer": "When breakdowns, buffers and other variation drive output",
-          "why": "Spreadsheets use averages; DES captures blocking, starving and queues caused by variability."
+          "answer": "When machines wait for each other and often stop briefly",
+          "why": "If machine 2 stops, the space before it fills up and machine 1 has to stop too. Such a chain reaction disappears in an average, so the spreadsheet promises too much. With one machine at a fixed speed the spreadsheet is fine. Without data a simulation has nothing to act out either."
         },
         {
-          "q": "How do you know a simulation model can be trusted for a new scenario?",
+          "q": "A team has rebuilt your line in a simulation. It wants to use it to predict what an extra machine will bring. How do you first check whether you can trust the model?",
           "options": [
-            "Fed with today’s data, it matches today’s output",
-            "It has a detailed 3D animation of the machines",
-            "It was built in a well-known simulation package",
-            "The supplier has already used it at other plants"
+            "You let it act out the current line and compare with real production",
+            "You see whether the 3D animation resembles the machines on the line",
+            "You check whether it was built in a well-known simulation package",
+            "You ask whether the supplier has already used it at other plants"
           ],
-          "answer": "Fed with today’s data, it matches today’s output",
-          "why": "Validation against current reality, within a few percent, is the basis for trusting what-if scenarios."
+          "answer": "You let it act out the current line and compare with real production",
+          "why": "For the current line you already know the outcome. If the model gets there within a few percent, you may ask it something new. If it is far off, its prediction about the extra machine is worthless too, however real the animation looks."
         },
         {
           hint: 'Virtual means without the real thing yet. What has to be tested at commissioning?',
-          "q": "A line builder uses virtual commissioning for the new line. What does the team do before the machines are there?",
+          "q": "A new line is still being built, but the control program is already finished. The builder uses virtual commissioning. What does he do then?",
           "options": [
-            "Have the customer sign off the handover of the new line remotely, by video",
-            "Simulate the energy use of the new line",
-            "Train operators with VR glasses on the new machines",
-            "Test the PLC code on a simulated machine"
+            "Have the customer sign for the line by video",
+            "Work out beforehand how much power the line will use",
+            "Let operators practise the control program with VR glasses",
+            "Try out the program on an imitated version of the line"
           ],
-          "answer": "Test the PLC code on a simulated machine",
-          "why": "It finds logic errors before the real machine is ready and shortens start-up on site."
+          "answer": "Try out the program on an imitated version of the line",
+          "why": "The program first controls a line that exists only in the computer. If it forgets to close a valve, for example, you notice on the screen and not through a crash in the hall. Start-up in the plant goes faster because of it, but testing on the real line is still needed."
         },
         {
-          "q": "Which statements about replications and reporting a simulation result are true? Select all that apply.",
+          "q": "You run a simulation of a line; each repeat is called a replication. Which statements about repeating and reporting the result are true? Select all that apply.",
           "kind": "all",
           "options": [
             "One run with random breakdowns gives one possible outcome",
@@ -3719,40 +3719,40 @@ export default {
           "why": "Each run is one possible outcome, so many replications are needed and the range is what you report. A management team that hears one number treats it as a promise, not as an estimate."
         },
         {
-          "q": "A client wants a 3D model of the whole plant, updated live, but nobody can name a decision it would change. What do you say?",
+          "q": "A client wants a 3D model of his plant that moves along live. You ask what he will decide with it. Nobody knows. What do you advise?",
           "options": [
-            "Build it at once, since a live model pays back by itself",
-            "Name the decision it will change; without one it is a toy",
-            "Build the 3D animation first and look for decisions later",
-            "Wait until the sensors for a live feed are available"
+            "Build it at once, because a live model pays back",
+            "First settle which choice it will improve",
+            "First make the 3D picture and then see",
+            "Wait until there are enough sensors in the plant"
           ],
-          "answer": "Name the decision it will change; without one it is a toy",
-          "why": "A model that changes no decision costs time and gives nothing back. A live twin also takes months and upkeep, so the decision must come first."
+          "answer": "First settle which choice it will improve",
+          "why": "Such a model takes months of work and then upkeep. If you know it must help choose where an extra machine goes, for example, you build just that part, and often something simpler is enough. Without a decision everyone looks at it once and then no more."
         }
       ],
       "practice": [
         {
-          "q": "Match each kind of digital twin to what it is.",
+          "q": "A digital twin is a copy of a machine or plant in the computer. Suppliers use that name for four very different things. What do you get with each?",
           "kind": "match",
           "pairs": [
             [
               "3D CAD model",
-              "The engineering design on screen"
+              "A drawing that shows what something looks like"
             ],
             [
               "Virtual commissioning",
-              "Testing PLC code on a simulated machine before the real one exists"
+              "An imitated machine to test the controls on beforehand"
             ],
             [
               "Discrete-event simulation",
-              "A model of material flow with breakdowns and buffers"
+              "Production acted out, with breakdowns and stocks"
             ],
             [
               "Live twin",
-              "A model fed with real-time data from the plant"
+              "A model that keeps getting new readings from the plant"
             ]
           ],
-          "why": "The name covers different things: a design, a test of control code, a flow model with variation, and a model fed live. Always ask which one is meant."
+          "why": "Suppliers call all of these a “digital twin”. So ask what it does. A CAD model only shows what something looks like. With a simulated machine you find errors in the control code. A simulation of the flow predicts the output. Only a live twin knows how things stand at this moment."
         }
       ],
       "situation": {

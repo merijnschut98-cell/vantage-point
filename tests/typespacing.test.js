@@ -6,8 +6,8 @@ import fs from 'node:fs';
 // 4 px grid, uppercase mono labels kept for eyebrows and data only.
 const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8').replace(/\/\*[\s\S]*?\*\//g, '');
 const rules = [...css.matchAll(/([^{}]+)\{([^{}]*)\}/g)].map((m) => ({ sel: m[1].trim(), body: m[2] }));
-// SVG text (the map, the radar, the picture figures) has its own legibility rules.
-const svgSel = /\.subject-map|\.radar-label|\.pic-|\.ch-|::cue/;
+// SVG text (the map, the radar, the picture figures, the model drawings) has its own legibility rules.
+const svgSel = /\.subject-map|\.radar-label|\.pic-|\.ch-|\.mc-(?:t|s|big)\b|::cue/;
 const decls = (prop) => rules.filter((r) => !svgSel.test(r.sel))
   .flatMap((r) => [...r.body.matchAll(new RegExp(`(?:^|[;\\s])${prop}\\s*:\\s*([^;]+)`, 'g'))].map((m) => ({ sel: r.sel, value: m[1].trim() })));
 
@@ -46,8 +46,8 @@ test('spacing is on the 4 px grid', () => {
 });
 
 test('uppercase mono is for eyebrows and data, not for section headings or stage tabs', () => {
-  // Section headings, fold titles (the zone and track folds, the Speaking folds), stage tabs and the module field line.
-  const plain = ['.band-title', '.track-head .card-title', '.speak-fold > .fold-head .card-title', '.step', '.module-field'];
+  // Section headings, fold titles (the Speaking folds), stage tabs and the module field line.
+  const plain = ['.band-title', '.speak-fold > .fold-head .card-title', '.step', '.module-field'];
   const has = (r, sel) => r.sel.split(',').map((x) => x.trim()).includes(sel);
   for (const sel of plain) {
     const own = rules.filter((r) => has(r, sel));
@@ -58,7 +58,7 @@ test('uppercase mono is for eyebrows and data, not for section headings or stage
     assert.deepEqual(upper.map((r) => r.sel), [], sel);
   }
   // The fold titles override the uppercase eyebrow of .card-title: text-transform none, Fraunces.
-  for (const sel of ['.track-head .card-title', '.speak-fold > .fold-head .card-title']) {
+  for (const sel of ['.speak-fold > .fold-head .card-title']) {
     const r = rules.find((x) => has(x, sel));
     assert.match(r.body, /text-transform:\s*none/, sel);
     assert.match(r.body, /font-family:\s*var\(--font-display\)/, sel);

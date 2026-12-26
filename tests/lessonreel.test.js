@@ -658,11 +658,9 @@ test('deck: no word buttons on a card: two arrows named for a screen reader; the
   const { app } = fakeApp(); const root = await open(app);
   cur(root).querySelector('.opt').click(); key('PageDown');
   const row = cur(root).querySelector('.reel-row');
-  const folds = row.querySelector('.row-folds'); // CARD_ROOM B: the why and "Snap ik niet" stand between the arrows
-  const inFolds = (b) => !!folds && [...folds.querySelectorAll('button')].includes(b);
-  for (const b of [...row.querySelectorAll('button')]) { assert.ok(inFolds(b) || b.classList.contains('btn-quiet')); assert.ok(!b.classList.contains('btn-chunky')); }
+  for (const b of [...row.querySelectorAll('button')]) { assert.ok(b.classList.contains('btn-quiet')); assert.ok(!b.classList.contains('btn-chunky')); }
   assert.equal(root.querySelectorAll('.reel-card .reel-row .btn-chunky').length, 0);
-  assert.equal(row.textContent, folds ? folds.textContent : '', 'no word on the arrows');
+  assert.equal(row.textContent, '', 'no word on the arrows');
   assert.equal(row.querySelector('.reel-next').getAttribute('aria-label'), 'Volgende kaart');
   assert.equal(row.querySelector('.reel-prev').getAttribute('aria-label'), 'Vorige kaart');
   const last = await finishLast(fakeApp(withParts(done('push', 'kwh', 'phases'))).app);
@@ -1144,4 +1142,63 @@ test('deck: a swipe that starts on the header turns the card, once; leaving the 
   root.querySelector('header .icon-btn').click(); // back to the trail
   touch(root, 300, 200, title);
   assert.equal(root.querySelector('.reel'), null);
+});
+
+// ---- A long example on two cards (split:) ----
+const splitMod = (extra = {}) => normaliseModule(sampleModule('nl', (l) => {
+  l.parts[3].example = { kind: 'worked', text: 'Een gezin kookt om zes uur. Dan piekt het net.', split: 'Dan piekt', ...extra };
+}));
+test('split example: two cards in a row, then the question; the first holds only its half', async () => {
+  const root = await open(fakeApp(withParts(done('push', 'kwh', 'phases')), splitMod()).app);
+  const first = cur(root);
+  const i = at(root);
+  assert.equal(first.querySelector('.teach-text').textContent, 'Een gezin kookt om zes uur.');
+  assert.ok(!first.textContent.includes(lessonNl.said));
+  key('PageDown');
+  assert.equal(at(root), i + 1);
+  assert.equal(cur(root).querySelector('.teach-text').textContent, 'Dan piekt het net.');
+  assert.ok(cur(root).textContent.includes(lessonNl.said), 'the second closes the lesson');
+  key('PageDown');
+  assert.ok(cur(root).querySelector('.fc-front .quiz-q'));
+});
+test('split faded example: the first card turns freely, the second asks and locks', async () => {
+  const root = await open(fakeApp(withParts(done('push', 'kwh', 'phases')), splitMod({ kind: 'faded', ask: 'Wat vraag je?', reveal: 'Vraag naar de piek.' })).app);
+  const i = at(root);
+  assert.equal(cur(root).querySelector('textarea'), null);
+  key('PageDown');
+  assert.equal(at(root), i + 1);
+  assert.ok(cur(root).querySelector('textarea.fc-grow'));
+  key('PageDown');
+  assert.equal(at(root), i + 1, 'locked');
+  still(() => cur(root).querySelector('.fc-turn').click());
+  assert.ok(cur(root).querySelector('.fc-open-back').textContent.includes('Vraag naar de piek.'));
+});
+test('split example: a swipe back goes to the first half; a micro lesson done before the split resumes and replays without a lock', async () => {
+  const faded = splitMod({ kind: 'faded', ask: 'Wat vraag je?', reveal: 'Vraag naar de piek.' });
+  const root = await open(fakeApp(withParts(done('push', 'kwh', 'phases')), faded).app);
+  const i = at(root);
+  key('PageDown');
+  key('PageUp');
+  assert.equal(at(root), i);
+  assert.equal(cur(root).querySelector('.teach-text').textContent, 'Een gezin kookt om zes uur.');
+  // passed when the example was still one card: the record knows micro lessons, not cards
+  const old = await open(fakeApp(withParts(done('push', 'kwh', 'phases', 'peak'), { read: 200, passed: 200 }), faded).app);
+  old.querySelectorAll('.part-bar li')[3].querySelector('button').click();
+  assert.equal(at(old), i);
+  key('PageDown');
+  assert.equal(at(old), i + 1);
+  key('PageDown');
+  assert.equal(at(old), i + 2, 'the faded half does not lock a micro lesson that is done');
+});
+test('split example: its pictures stand on the second card, once', async () => {
+  const withPicture = splitMod();
+  withPicture.lessons[0] = { ...withPicture.lessons[0], pictures: [{ id: 'pm.approach.families.map', alt: 'A table of method families.', after: 'example' }] };
+  const root = document.createElement('div');
+  stops.push(renderLesson(fakeApp(withParts(done('push', 'kwh', 'phases')), withPicture).app, params('pm.approach'), root));
+  for (let i = 0; i < 20 && !root.querySelector('.trail-go'); i++) await tick();
+  root.querySelector('.trail-go').click();
+  assert.equal(cur(root).querySelector('.teach-text').textContent, 'Een gezin kookt om zes uur.');
+  assert.equal(cur(root).querySelectorAll('.picture').length, 0);
+  key('PageDown');
+  assert.equal(cur(root).querySelectorAll('.picture').length, 1);
 });

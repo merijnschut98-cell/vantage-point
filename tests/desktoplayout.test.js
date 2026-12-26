@@ -24,7 +24,9 @@ test('phone layout is untouched: the column stays 560 px and the navbar stays fu
 test('desktop layout: 1080 px column, readable 720 px reading screens, columns where cards are independent', () => {
   assert.match(desktop, /\.app \{ max-width: 1080px; \}/);
   assert.match(desktop, /\.screen \{[^}]*max-width: 720px/);
-  assert.match(desktop, /\.screen\.course-home \{ display: grid; grid-template-columns: minmax\(0, 6fr\) minmax\(0, 5fr\)/);
+  // Subject page (24 Dec): the strip on top, the cards in one row of four, or three and two.
+  assert.match(desktop, /\.theme-grid \{ grid-template-columns: repeat\(4, minmax\(0, 1fr\)\)/);
+  assert.match(desktop, /\.theme-grid\[data-count="5"\] \{ grid-template-columns: repeat\(6, minmax\(0, 1fr\)\)/);
   assert.match(desktop, /\.screen\.speak-home \.bands \{ display: block; column-count: 2/);
   assert.match(desktop, /\.screen\.tour \{ display: grid; grid-template-columns: repeat\(3/);
   assert.match(desktop, /\.screen\.start > \.start-hero \{[^}]*height: clamp/);

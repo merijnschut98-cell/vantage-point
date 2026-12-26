@@ -1,7 +1,6 @@
-// Deck home (plan 2026-12-21, Task 4): the next lesson as a fanned stack, the shelf of stacks with reviews due,
-// and the streak flame. Every picture comes from sceneFor, so a missing painting never breaks the card.
-import { h, enableOnFail } from './dom.js';
-import { ring, flame } from './motion.js';
+// Lesson paintings, the reviews per module and the streak flame. Every picture comes from sceneFor, so a missing painting never breaks the card.
+import { h } from './dom.js';
+import { flame } from './motion.js';
 import { sceneFor, FALLBACK_SCENE } from '../core/scenes.js';
 import { reelOn } from '../core/reel.js';
 import { MODULES } from '../content/courses/index.js';
@@ -10,32 +9,7 @@ import { levelsDone, reviewsLeftToday } from '../core/course.js';
 import { seededRng } from '../core/lesson.js';
 import { isStreakAlive } from '../core/progress.js';
 
-export const SHELF_MAX = 3;
-
-// `minutes` is an estimate (the caller uses two minutes per micro lesson left); nothing measures it.
-// The fanned stack: two back sheets and the top card with the scene, place line, title, ring and next step.
-export function stackCard(app, { moduleId, lessonId, title, place = '', done = 0, total = 0, minutes = 0, onOpen }) {
-  const t = app.t;
-  const fraction = total ? done / total : 0;
-  return h('section', { class: 'deck-stack today-card course-today', 'data-reason': 'lesson', 'data-module': moduleId, 'data-lesson': lessonId },
-    h('p', { class: 'deck-today-label' }, t('deckToday')),
-    h('div', { class: 'stack-fan' },
-      h('span', { class: 'stack-back stack-back-1', 'aria-hidden': 'true' }),
-      h('span', { class: 'stack-back stack-back-2', 'aria-hidden': 'true' }),
-      h('button', {
-        type: 'button', class: 'stack-top today-go',
-        onclick: (e) => { const btn = e.currentTarget; btn.disabled = true; enableOnFail(btn, onOpen ? onOpen() : null); },
-      },
-      sceneImg('stack-scene', moduleId, lessonId),
-      h('span', { class: 'stack-body' },
-        h('span', { class: 'stack-text' },
-          place ? h('span', { class: 'stack-place' }, place) : null,
-          h('span', { class: 'stack-title' }, title),
-          h('span', { class: 'stack-next muted small' }, t('deckNext', done + 1, minutes))),
-        ring(fraction, { size: 48, label: `${done}/${total}` })))));
-}
-
-// A lesson's painting (the stack, the start screen): the lesson's, else the module's, else the mountain;
+// A lesson's painting (the start screen, the strips and next cards): the lesson's, else the module's, else the mountain;
 // when all fail the image goes (alt is empty).
 export function sceneImg(cls, moduleId, lessonId, attrs = {}) {
   const chain = [...new Set([sceneFor(moduleId, lessonId), sceneFor(moduleId), FALLBACK_SCENE])];
@@ -45,26 +19,7 @@ export function sceneImg(cls, moduleId, lessonId, attrs = {}) {
   return img;
 }
 
-// Small stacks with rings, one per module with reviews due: at most three, then a "more" line. Null with none.
-export function shelf(app, items) {
-  const list = (items || []).filter(Boolean);
-  if (!list.length) return null;
-  const t = app.t;
-  const shown = list.slice(0, SHELF_MAX);
-  return h('section', { class: 'deck-shelf' },
-    h('h2', { class: 'deck-shelf-title' }, t('deckShelf')),
-    h('p', { class: 'muted small deck-shelf-due' }, t('deckShelfDue', list.length)),
-    h('div', { class: 'shelf-row' }, shown.map((it) => h('button', {
-      type: 'button', class: 'shelf-stack', 'data-module': it.moduleId, 'aria-label': t('deckShelfLabel', it.title, it.due),
-      onclick: (e) => { const btn = e.currentTarget; btn.disabled = true; enableOnFail(btn, it.onOpen ? it.onOpen() : null); },
-    },
-    h('span', { class: 'shelf-sheet', 'aria-hidden': 'true' }),
-    ring(it.fraction || 0, { size: 40, label: String(it.due) }),
-    h('span', { class: 'shelf-name' }, it.title)))),
-    list.length > SHELF_MAX ? h('p', { class: 'muted small shelf-more' }, t('deckShelfMore', list.length - SHELF_MAX)) : null);
-}
-
-// The shelf's items for a subject: each reel module with reviews due, from the review table and the index alone.
+// Each reel module with reviews due (the back of a subject card offers them), from the review table and the index alone.
 // Opening one starts a review session of that module alone, within the daily limit. `due` is the subject's due list, computed once per render.
 export function shelfItems(app, subject, due = dueCourseQuestions(app.state.courseReviews || {}, app.today(), subject, app.lang)) {
   const counts = new Map();
@@ -83,7 +38,7 @@ export function shelfItems(app, subject, due = dueCourseQuestions(app.state.cour
 const moduleIdOf = (lessonId) => String(lessonId || '').split('.').slice(0, 2).join('.');
 const seedOf = (s) => [...s].reduce((a, c) => (a * 31 + c.charCodeAt(0)) >>> 0, 7);
 // The review session of one module: the subject's rules (ten at most, three lapsed, the daily limit) on its reviews.
-function moduleSession(app, subject, moduleId) {
+export function moduleSession(app, subject, moduleId) {
   const own = Object.fromEntries(Object.entries(app.state.courseReviews || {}).filter(([, r]) => r && moduleIdOf(r.lesson) === moduleId));
   return dueSession(own, app.today(), subject, app.lang, seededRng(seedOf(`${app.today()}|${moduleId}`)), { left: reviewsLeftToday(app.state, subject, app.today()) });
 }

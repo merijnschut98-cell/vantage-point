@@ -9,7 +9,8 @@ installFakeDom();
 const { MODULES, isComing } = await import('../src/content/courses/index.js');
 const { mapFor } = await import('../src/content/courses/maps/index.js');
 const { mapSvg, subjectMap } = await import('../src/ui/subjectmap.js');
-const { courseHome, mapProgress, zoneGroups } = await import('../src/ui/coursehome.js');
+const { courseHome } = await import('../src/ui/subjectpage.js');
+const { mapProgress } = await import('./fixtures/mapprogress.js');
 const { defaultState } = await import('../src/core/storage.js');
 const { translator } = await import('../src/i18n.js');
 const { nextLesson, courseTodayPick } = await import('../src/core/course.js');
@@ -23,7 +24,7 @@ const TODAY = '2026-12-23';
 // perf.data as it will be once wired: live, with two lessons.
 const LIVE = ['perf.data.collect.basis', 'perf.data.trust.basis'];
 const oneLive = MODULES.map((m) => (m.id === 'perf.data' ? { ...m, coming: false, comingTopics: undefined, topics: undefined, lessons: LIVE, questions: {} } : m));
-const progressFor = (modules = MODULES, lang = 'nl') => mapProgress(defaultState(), 'perf', perf, translator(lang), modules);
+const progressFor = (modules = MODULES, lang = 'nl') => mapProgress(defaultState(), 'perf', perf, lang, modules);
 const groups = (svg) => [...svg.matchAll(/<g class="map-place[^"]*"[^>]*>/g)].map((m) => m[0]);
 const appOf = (state, went = []) => ({ state, lang: 'nl', t: translator('nl'), today: () => TODAY, go: (...a) => went.push(a), setState() {}, openModule: async () => ({ lessons: [] }) });
 
@@ -37,7 +38,7 @@ test('the other maps are drawn byte for byte as before, in the film and in the a
     const [s, lang, l] = key.split(' ');
     const layout = l === 'null' ? null : l;
     assert.equal(sha(mapSvg(mapFor(s), { lang, layout })), plain, `${key} plain`);
-    assert.equal(sha(mapSvg(mapFor(s), { lang, layout, interactive: true, progress: mapProgress(defaultState(), s, mapFor(s), translator(lang)) })), app, `${key} app`);
+    assert.equal(sha(mapSvg(mapFor(s), { lang, layout, interactive: true, progress: mapProgress(defaultState(), s, mapFor(s), lang) })), app, `${key} app`);
   }
   // The film drawing (not interactive) never changes, not even for a map with coming modules.
   assert.equal(sha(mapSvg(mapFor('speak'), { lang: 'nl' })), 'e88d4445e27e03e8');
@@ -93,24 +94,22 @@ test('the zones count live modules only; a zone with none has no count', () => {
   for (const id of COMING.map((m) => m.id)) assert.deepEqual(progressFor().places[id], { done: 0, total: 0, label: 'komt nog', soon: true });
 });
 
-test('the course home lists a coming module as a plain block with its topics, never a button or a fold', () => {
+test('the subject page shows a coming module muted on its card back, with its topics, never a button', () => {
+  globalThis.window.matchMedia = (q) => ({ matches: /reduce/.test(q) }); // a card turns at once
   const el = courseHome(appOf(defaultState()), 'perf');
-  const rows = Array.from(el.querySelectorAll('.module-coming'));
-  assert.equal(rows.length, 7);
-  for (const [i, row] of rows.entries()) {
-    assert.equal(row.tagName, 'DIV');
-    assert.equal(row.querySelectorAll('button').length + row.querySelectorAll('details').length + row.querySelectorAll('[tabindex]').length, 0);
-    assert.match(row.textContent, /Komt eraan/);
-    const meta = zoneGroups('perf', perf).flatMap((g) => g.modules).filter(isComing)[i];
-    assert.equal(row.querySelectorAll('.coming-row').length, meta.comingTopics.length);
-    assert.ok(row.textContent.includes(meta.blurb.nl));
+  let soon = 0;
+  for (const card of [...el.querySelectorAll('.theme-card')]) {
+    if (el.querySelector('.theme-turn')) el.querySelector('.theme-turn').click();
+    card.click();
+    for (const row of [...el.querySelectorAll('.theme-row.is-soon')]) {
+      soon += 1;
+      assert.equal(row.tagName, 'DIV');
+      assert.match(row.textContent, /Komt nog/);
+      assert.equal(row.querySelectorAll('.pbar').length, 0, 'no empty bar');
+    }
+    assert.doesNotMatch(el.querySelector('.theme-back').textContent, /0\/0/);
   }
-  const list = el.querySelector('.all-modules').textContent;
-  assert.doesNotMatch(list, /0\/0/);
-  for (const row of rows) assert.equal(row.querySelectorAll('.pbar').length, 0, 'no empty bar');
-  assert.match(el.querySelector('.map-hint').textContent, /^Tik op een open plek om te beginnen\./);
-  // A subject without coming modules says what it said.
-  assert.match(courseHome(appOf(defaultState()), 'eng').querySelector('.map-hint').textContent, /^Tik op een plek om de module te openen\./);
+  assert.equal(soon, 7);
 });
 
 test('no step ever leads into a coming module', () => {
@@ -136,15 +135,15 @@ test('no step ever leads into a coming module', () => {
 });
 
 // F5. A node test cannot see pixels: e2e/look.mjs measures the tabs. Pinned here: the parts they are made of.
-test('the subject bar holds four tabs in two pairs, each with an icon and a label, the chosen one pressed', async () => {
+test('the subject bar holds five tabs in two pairs, each with an icon and a label, the chosen one pressed', async () => {
   const { subjectBar } = await import('../src/ui/subjectbar.js');
   const bar = subjectBar({ t: translator('nl'), subject: 'perf', setSubject() {} });
   const pairs = Array.from(bar.querySelectorAll('.subject-pair'));
-  assert.deepEqual(pairs.map((p) => p.querySelectorAll('.subject-tab').length), [2, 2]);
+  assert.deepEqual(pairs.map((p) => p.querySelectorAll('.subject-tab').length), [2, 3]);
   const tabs = Array.from(bar.querySelectorAll('.subject-tab'));
-  assert.deepEqual(tabs.map((x) => x.textContent), ['Spreken', 'Engineering', 'Projecten', 'Prestaties']);
+  assert.deepEqual(tabs.map((x) => x.textContent), ['Spreken', 'Engineering', 'Projecten', 'Prestaties', 'Wereldkennis']);
   for (const tab of tabs) assert.ok(tab.querySelector('span'));
-  assert.deepEqual(tabs.map((x) => x.getAttribute('aria-pressed')), ['false', 'false', 'false', 'true']);
+  assert.deepEqual(tabs.map((x) => x.getAttribute('aria-pressed')), ['false', 'false', 'false', 'true', 'false']);
 });
 
 test('every zone of the Prestaties map has a colour, on the map and on the tour', () => {

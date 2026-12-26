@@ -84,19 +84,20 @@ test('situation: close returns to the module; retry keeps the origin; without fr
   assert.deepEqual(b.calls, [['home', undefined], ['situation', plain]]);
 });
 
-test('module screen: continue, every path stop, the topic test stop and the level tests pass from: module', () => {
+test('module screen: every lesson, the topic tests and the level tests pass from: module', () => {
   const meta = MODULES.find((m) => m.id === 'pm.intake');
   const base = defaultState();
   const lessons = Object.fromEntries(meta.lessons.map((id) => [id, { passed: 1 }]));
   const { app, calls } = fakeApp({ state: { ...base, courses: { ...base.courses, pm: { ...base.courses.pm, lessons, medals: { 'pm.intake': { tier: 'bronze', ts: 1 } } } } } });
   const root = document.createElement('div');
   renderModule(app, { subject: 'pm', moduleId: meta.id }, root);
-  root.querySelector('.module-continue')?.click();
-  const opened = [...root.querySelectorAll('.topics button')].filter((b) => !b.classList.contains('path-info'));
-  assert.ok(opened.length > 0, 'at least one path stop');
+  root.querySelector('.module-next').click();
+  const opened = [...root.querySelectorAll('.ls-row')];
+  assert.equal(opened.length, 16);
   for (const b of opened) b.click();
-  const tests = [...root.querySelectorAll('.test-chip')].filter((b) => b.tagName === 'BUTTON');
+  const tests = [...root.querySelectorAll('.level-tests button.test-chip')];
   assert.equal(tests.length, 4, 'the four level tests are open once every lesson is passed');
+  root.querySelector('.topic-tests button.test-chip').click();
   tests.at(-1).click();
   assert.ok(calls.length >= 3);
   for (const [screen, params] of calls) {
@@ -109,7 +110,7 @@ test('module screen: continue, every path stop, the topic test stop and the leve
   assert.equal(root.querySelector('.check-btn'), null, 'no module check entry: the final test replaced it');
 });
 
-test('module screen: one filled button while the look back shows; Verder is quiet, and filled again after Later', () => {
+test('module page: the look back has the one filled button and shows once; the next lesson is a card, not a button block', () => {
   const meta = MODULES.find((m) => m.id === 'eng.flow');
   const state = defaultState();
   state.courses.eng.lessons = Object.fromEntries(meta.topics.map((x) => [x.levels[0], { passed: 1 }]));
@@ -117,14 +118,10 @@ test('module screen: one filled button while the look back shows; Verder is quie
   const draw = () => { const root = document.createElement('div'); renderModule(app, { subject: 'eng', moduleId: 'eng.flow' }, root); return root; };
   const filled = (root) => [...root.querySelectorAll('.btn-primary')];
   const root = draw();
-  const cont = root.querySelector('.module-continue');
   assert.deepEqual(filled(root), [root.querySelector('.look-back-open')]);
-  assert.ok(cont.classList.contains('btn-quiet'));
   root.querySelector('.look-back-later').click();
   assert.equal(root.querySelector('.look-back'), null);
-  assert.deepEqual(filled(root), [cont]);
-  assert.ok(!cont.classList.contains('btn-quiet'));
-  // the sheet shows once: the next visit has the filled Verder at once
-  const again = draw();
-  assert.deepEqual(filled(again), [again.querySelector('.module-continue')]);
+  assert.deepEqual(filled(root), []);
+  assert.ok(root.querySelector('button.module-next'));
+  assert.equal(draw().querySelector('.look-back'), null);
 });

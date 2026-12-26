@@ -9,7 +9,7 @@ const pages = read('pages.yml');
 const ci = read('ci.yml');
 const smoke = read('smoke.yml');
 const sweeps = read('sweeps.yml');
-const GATE = ['npm test', 'node src/content/courses/validate.js', 'node e2e/micro.mjs', 'node e2e/look.mjs', 'node e2e/account.mjs', 'node e2e/sync.mjs', 'node e2e/framed.mjs', 'node e2e/csp.mjs', 'node e2e/chart.mjs'];
+const GATE = ['npm test', 'node src/content/courses/validate.js', 'node e2e/micro.mjs', 'node e2e/look.mjs', 'node e2e/account.mjs', 'node e2e/sync.mjs', 'node e2e/framed.mjs', 'node e2e/csp.mjs', 'node e2e/swupdate.mjs', 'node e2e/chart.mjs'];
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // the text of one top-level job: from "  name:" to the next two-space key or the end
@@ -75,6 +75,17 @@ test('there is no second way to deploy, and the site still gets every folder', (
 test('the deploy still starts from the same branches and nothing else', () => {
   const on = pages.slice(pages.indexOf('on:'), pages.indexOf('permissions:'));
   assert.equal(on.trim(), 'on:\n  push:\n    branches: [main, claude/improvisation-practice-game-voon91]\n  workflow_dispatch:');
+});
+
+// The list of shell files is made from the files that are uploaded, and read back, before the upload.
+test('the deploy lists and verifies the shell files before it uploads them', () => {
+  const build = job(pages, 'build');
+  const at = (s) => build.indexOf(s);
+  assert.ok(at('cp -r index.html') > 0);
+  assert.ok(at('node scripts/shell.mjs _site') > at('cp -r index.html'), 'the list is built after the files are collected');
+  assert.ok(at('node scripts/shell.mjs --verify _site') > at('node scripts/shell.mjs _site'), 'and then verified');
+  assert.ok(at('actions/upload-pages-artifact') > at('node scripts/shell.mjs --verify _site'), 'before the upload');
+  assert.ok(!fs.existsSync('shell.json'), 'shell.json is never committed');
 });
 
 test('the smoke test runs its app steps on every push, the sweeps when a film or figure changes; neither can publish', () => {

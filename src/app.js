@@ -1,7 +1,7 @@
 // App shell: state, persistence, navigation.
 import './core/frameguard.js';
 import { legacyRoute } from './core/moduleexit.js';
-import { load, save, KEY, needsWelcome, importBackup, parseBackup } from './core/storage.js';
+import { load, save, KEY, needsWelcome, importBackup, parseBackup, exportText } from './core/storage.js';
 import { dayKey, reconcileStreak } from './core/progress.js';
 import { buildLesson, makePrompt } from './core/lesson.js';
 import { translator } from './i18n.js';
@@ -31,6 +31,7 @@ import { needsWeeklyReset, weekFocus, chooseFocus } from './core/weekly.js';
 import { ownedDrills, maintenanceDrill } from './core/mastery.js';
 import { loadModule } from './content/courses/index.js';
 import { commitPlanDraft, newPlanId, withEnglish } from './core/course.js';
+import { recoverRound } from './core/round.js';
 import { backfillFlair, afterSync } from './core/flair.js';
 import { createCloud } from './core/cloud.js';
 import { createSyncer, createAccounts, ownerOf, handsOf, handedOf, authReturn } from './core/syncer.js';
@@ -111,6 +112,10 @@ function writeMeta(state) {
 
 const root = document.getElementById('app');
 let cleanup = null;
+
+// Screens on which a new version may reload the page: home, and the list of "Wereld nu" (not an item being read), so
+// that a withdrawn item does not stay on a phone that is left there.
+const restful = (screen, params) => screen === 'home' || (screen === 'now' && !params.itemId);
 
 export const app = {
   state: load(storage),
@@ -232,6 +237,7 @@ export const app = {
       syncer: this.syncer,
       sync: () => this.startSync(),
       recordings: recordings(),
+      settle: (s) => recoverRound(s, this.today()),
       askWhose: (q) => askWhose(this, q),
       confirmAccount: (email) => confirmAccount(this, email),
       say: (key) => this.toast(this.t(key)),
@@ -269,7 +275,7 @@ export const app = {
     }
   },
   exportJson() {
-    return storage.getItem(KEY) || JSON.stringify(this.state);
+    return exportText(this.state, storage.getItem(KEY));
   },
   // Replaces progress with a backup file's contents; the old value is kept under KEY:backup.
   importJson(text) {
@@ -287,7 +293,7 @@ export const app = {
     // The new moment is in the first write: another tab must never see the backup as older than its own state.
     const res = importBackup(storage, text, (backup) => restoreState(before, backup), Math.max(Date.now(), handedOf(before) + 1));
     if (res.ok) {
-      this.write(load(storage));
+      this.write(recoverRound(load(storage), this.today())); // a round that waited when the backup was made
       this.accounts.boot();
       document.documentElement.lang = this.lang;
       this.applyTheme();
@@ -390,7 +396,7 @@ export const app = {
     if (this.accounts.closing || this.stale) return;
     [screen, params] = legacyRoute(screen, params); // an old 'check' link lands on the module screen
     [screen, params] = routeLeave(this, root.dataset.screen, screen, params); // a lesson's drill goes back to its lesson
-    if (this.updateReady && screen === 'home') {
+    if (this.update && this.update.state.ready && restful(screen, params)) {
       // Let the screen being left save first (a lesson's plan), then load the new version.
       if (cleanup) { try { cleanup(); } catch { /* ignore */ } }
       cleanup = null;
@@ -412,11 +418,15 @@ export const app = {
       try { cleanup(); } catch { /* ignore */ }
     }
     cleanup = null;
+    this.land = null; // { el, top }: where the new screen puts its element, when it returns to a place (the module page)
     if (screen === 'home') stayHome(this);
+    if (screen === 'home') this.modulePlace = null;
     if (!inRound(screen)) this.lessonRound = null; // after the cleanup: the feedback screen saves on its way out
     if (window.speechSynthesis) window.speechSynthesis.cancel();
     root.replaceChildren();
     root.dataset.screen = screen;
+    this.atRest = restful(screen, params);
+    if (this.atRest && this.update) this.update.offer();
     let result;
     try {
       result = SCREENS[screen](app, params, root);
@@ -436,7 +446,7 @@ export const app = {
       heading.setAttribute('tabindex', '-1');
       try { heading.focus({ preventScroll: true }); } catch { /* old browsers */ }
     }
-    window.scrollTo(0, keepScroll ? scrollY : 0);
+    window.scrollTo(0, keepScroll ? scrollY : this.land ? this.land.el.getBoundingClientRect().top + window.scrollY - this.land.top : 0);
   },
 };
 
@@ -485,6 +495,9 @@ document.documentElement.lang = app.lang;
 app.applyTheme();
 // A plan typed on a lesson-done card when the app was closed: keep it as the plan.
 if ((app.state.ui || {}).planDraft) app.setState(commitPlanDraft(app.state, app.today(), newPlanId()));
+// The app was closed on the cards after a take: that round is counted now, on its own day. Before the streak freezes
+// look at the missed days (reconcileNow below).
+{ const next = recoverRound(app.state); if (next !== app.state) app.setState(next); }
 // First v16 start: medals and titles for what he already did, quietly, once (Q7).
 // Ken's name medal for earlier work is checked on every start (backfillFlair returns the same state when nothing changes).
 { const back = backfillFlair(app.state, Date.now()).state; if (back !== app.state) app.setState(back); }
@@ -496,20 +509,27 @@ window.addEventListener('beforeinstallprompt', (e) => {
 });
 
 // Updates: the installed app can stay open for days, so look for a new
-// version whenever it comes to the foreground. A new version takes over at
-// once, but the page reloads only on the home screen, never mid-lesson.
+// version whenever it comes to the foreground. A new version installs in the
+// background and waits. It takes over while the home screen or the news list shows,
+// and the page then reloads: never mid-lesson (src/core/swupdate.js).
 if (swContainer() && location.protocol !== 'file:') {
-  const hadController = !!navigator.serviceWorker.controller;
-  navigator.serviceWorker.register('./sw.js').then((reg) => { app.swReg = reg; }).catch((err) => { app.swError = err && err.name; });
-  navigator.serviceWorker.addEventListener('controllerchange', () => {
-    if (!hadController || app.updateReady) return; // first install: nothing old to replace
-    app.updateReady = true;
-    if (root.dataset.screen === 'home') location.reload();
-  });
+  // Not a static import: the worker before this design puts this file in its old cache, where swupdate.js is missing
+  // until the new worker is whole. The app would then not start offline. Without it a new version comes at a next start.
+  import('./core/swupdate.js').then(({ updater }) => {
+    app.update = updater({
+      container: navigator.serviceWorker,
+      atHome: () => app.atRest,
+      reload: () => location.reload(),
+      visible: () => document.visibilityState === 'visible',
+      every: (fn, ms) => setInterval(fn, ms),
+    });
+  }).catch(() => {})
+    .then(() => navigator.serviceWorker.register('./sw.js').then((reg) => { app.swReg = reg; if (app.update) app.update.start(reg); }).catch((err) => { app.swError = err && err.name; }));
 }
 
 // Cover missed days with streak freezes: at boot and whenever the installed
 // app comes back to the foreground (Android keeps it alive across days).
+app.reconcile = () => { reconcileNow(); };
 function reconcileNow() {
   const r = reconcileStreak(app.state, app.today());
   app.broke = app.broke || r.broke;
@@ -594,3 +614,5 @@ document.addEventListener('visibilitychange', () => {
 }
 watchBack(app, root);
 window.__app = app; // handy for debugging on device
+// Last line: the app started. Without this mark src/core/swrescue.js takes a repaired version (tests hold it last).
+root.dataset.started = '1';

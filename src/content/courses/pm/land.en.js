@@ -16,7 +16,7 @@ export default {
             'The number of people who attended the session',
           ],
           answer: 'How people do the task on the job a week later',
-          why: 'What people do on the job counts. Satisfaction, a test straight after the session and attendance say little about it.',
+          why: 'Training is there to change how the work is done. You only see that when people do the task themselves again, without a trainer beside them. A test shows that they know it, a smiley that it was a nice day.',
         },
       ],
       parts: [
@@ -39,6 +39,7 @@ export default {
         },
         {
           id: 'twi',
+          model: { id: 'pm.land.training.twi', after: 0 },
           title: 'Learning a skill by doing',
           teach: [
             'The method comes from TWI, Training Within Industry, an American programme from 1940 that had to produce experienced workers fast during the war. Its Job Instruction method teaches a task in four steps: prepare the learner, show and explain, let them try while you correct, and check later how it goes.\n\nIts motto: if the worker has not learned, the instructor has not taught. Toyota adopted the method in the 1950s.',
@@ -73,6 +74,7 @@ export default {
         },
         {
           id: 'check',
+          model: { id: 'pm.land.training.check', after: 1 },
           title: 'Check that it sticks',
           teach: [
             'A week after the training you look at how people do the task without help. Not to judge them, but to see whether the instruction or the training needs to be better. If eight of twelve operators skip the same step, it is the instruction or the training, not the people.',
@@ -104,7 +106,7 @@ export default {
             'On the job: show, do together, let them do it, check',
           ],
           answer: 'On the job: show, do together, let them do it, check',
-          why: 'A skill needs practice on the real equipment, with feedback. The classroom is good for the why, not for the doing.',
+          why: 'You learn a changeover with your hands. The operator first sees it, then does it himself, and you correct him at once if it goes wrong. From slides or an email he knows how it is done, but he can’t do it yet.',
         },
         {
           q: 'A week after the training you watch the changeover: eight of the twelve operators skip the same step. What does that point to most?',
@@ -145,7 +147,7 @@ export default {
           q: 'You teach a new operator a task with the four steps of Job Instruction. Put the steps in the right order.',
           kind: 'order',
           items: ['Prepare the learner', 'Show and explain', 'Let the learner try while you correct', 'Check later how it goes'],
-          why: 'You start with preparing and showing, the learner then practises under your correction, and only last do you look back to see whether it sticks.',
+          why: 'Someone who does not know what they will learn and why does not watch well when you demonstrate. They can try it once they have seen it, and you must still be there to correct mistakes. Later you notice whether it also goes well without you.',
         },
         {
           q: 'After a training you want to know whether it worked. Match each question to the Kirkpatrick level it checks.',
@@ -156,7 +158,7 @@ export default {
             ['Do they do it at work a week later?', 'Behaviour'],
             ['Are there fewer faults in the end product?', 'Results'],
           ],
-          why: 'Reaction is the smiley, learning is what they know, behaviour is what they do at work and results is what the work yields as a result.',
+          why: 'An enjoyable session does not mean people learned something, and someone who can explain it may still not do it. So you also look at the workplace and at the faults. That shows where it gets stuck: do people not know it, or do they know it and not do it?',
         },
       ],
       situation: {
@@ -223,12 +225,6 @@ export default {
             'Think of an orchestra. Every musician plays the same piece at the same tempo and in the same order. Only then do you hear at once when someone drifts out of time.',
             'Think of the building plan of a house. Without the contractor’s pace, the order of the jobs and the materials on site, it is a nice picture and not a plan.',
           ],
-          pictures: [
-            {
-              id: 'pm.land.standardwork.elements',
-              alt: 'Tree of standardised work with the three elements: takt time, work sequence and standard work-in-process.',
-            },
-          ],
           ask: ['r1'],
         },
         {
@@ -267,6 +263,7 @@ export default {
         },
         {
           id: 'wip',
+          model: { id: 'pm.land.standardwork.wip', after: 0 },
           title: 'The work in process',
           teach: [
             'The standard work-in-process is the smallest number of pieces that must be in the process to keep working smoothly. That is one in each machine, plus the pieces that first have to cool, dry or cure. If there is much more, the stock hides problems. If there is less, someone waits.',
@@ -279,7 +276,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At a food factory you move the soup packing line to standardised work. The takt: 27,000 seconds per shift / 600 tubs = 45 seconds per tub.\n\nStep 1: with the team leader you measure ten rounds at station 3, walking included. Nine take 42 to 45 seconds, most of them 42; one takes 58 because the film roll was empty. You note 42 seconds, the lowest time that keeps coming back, and put the film roll on the problem list.\nStep 2: the work sequence. Halfway the operator walks off to fetch film; the film rack moves within reach and the order is fixed: pick up tub, check weight, lay film, seal, slide onto the cooling track.\nStep 3: the standard work-in-process. A sealed tub of hot soup cools for 90 seconds before station 4 labels it: 90 / 45 = 2 tubs on the cooling track, plus 1 in the sealer, so 3.\nStep 4: one sheet per station with sequence, time and work in process. The team leader checks it every hour.',
+            text: 'At a food factory you move the soup packing line to standardised work. The takt: 27,000 seconds per shift / 600 tubs = 45 seconds per tub.\n\nStep 1: with the team leader you measure ten rounds at station 3, walking included. Nine take 42 to 45 seconds, most of them 42; one takes 58 because the film roll was empty. You note 42 seconds, the lowest time that keeps coming back, and put the film roll on the problem list.\nStep 2: the work sequence. Halfway the operator walks off to fetch film; the film rack moves within reach and the order is fixed: pick up tub, check weight, lay film, seal, slide onto the cooling track.\nStep 3 on the soup packing line, takt 45 seconds per tub: the standard work-in-process. A sealed tub of hot soup cools for 90 seconds before station 4 labels it: 90 / 45 = 2 tubs on the cooling track, plus 1 in the sealer, so 3.\nStep 4: one sheet per station with sequence, time and work in process. The team leader checks it every hour.',
+            split: 'Step 3',
           },
           ask: ['r0', 'c1'],
         },
@@ -287,7 +285,7 @@ export default {
       said: 'What you hear in projects: “Standardised work? Then we become robots. Everyone has their own way, and it works fine.”',
       recall: [
         {
-          q: 'After injection moulding, each part must cool for 200 seconds before the next step can handle it. Takt is 40 seconds, and one part is always in the mould. How many parts make up the standard work-in-process for this step, cooling rack and mould together?',
+          q: 'A machine moulds parts: one comes out every 40 seconds, and one is always being made in the machine. A part must then cool for 200 seconds before anyone may pick it up. How many parts are under way at this step at once?',
           options: [
             '4 parts',
             '5 parts',
@@ -295,20 +293,20 @@ export default {
             '7 parts',
           ],
           answer: '6 parts',
-          hint: 'Picture the station at one moment: where can an unfinished part be, and how many fit in each place?',
-          why: '200 / 40 = 5 parts cooling, plus 1 in the mould = 6 parts. Fewer and the next step waits; more only hides problems.',
+          hint: 'Picture the step at one moment: how many parts are cooling, and where is there one more?',
+          why: 'In 200 seconds 200 ÷ 40 = 5 are added, so 5 are cooling. With the one in the machine that makes 6. This is called the standard work-in-process: with fewer the next step has to wait, with more there is work lying around for nothing.',
         },
         {
-          q: 'A sheet at the station gives the steps in order, but no pace or stock rule yet. Which three elements belong together in standardised work, according to the Lean Enterprise Institute?',
-          hint: 'The question says what the sheet has and what it lacks. Start from those three things.',
+          q: 'A sheet at a workstation says in which order you do the steps. The team leader also wants to see from it whether the team keeps up with the customers, and whether too much half-finished work is lying around. Which two things must be added?',
+          hint: 'The team leader has two questions. For each, look for something to compare with.',
           options: [
-            'Takt time, work sequence and standard work-in-process',
-            'Cycle time, work instruction and standard work-in-process',
-            'Takt time, work sequence and key points per step',
-            'Cycle time, work sequence and a skills matrix',
+            'The pace the customer asks for, and the smallest number of pieces under way',
+            'The time an operator needs at the moment, and an instruction with photos',
+            'The pace the customer asks for, and the points to watch in the steps',
+            'The time an operator needs at the moment, and who masters which work',
           ],
-          answer: 'Takt time, work sequence and standard work-in-process',
-          why: 'The customer’s pace, the sequence and the minimum work-in-process together make the standard. Key points belong to the work instruction; cycle time is what you measure, not an element.',
+          answer: 'The pace the customer asks for, and the smallest number of pieces under way',
+          why: 'You see whether it goes fast enough once you know what the customer asks for: the takt time. And you see too much once you know how many should be there. With the order these are the three parts of standardised work. Points to watch belong in the work instruction.',
         },
         {
           q: 'The team leader asks whether the sheet with key points you wrote for new employees is the same as standardised work. What do you answer?',
@@ -333,15 +331,15 @@ export default {
           why: 'An improvement is better than something; without a recorded starting point you cannot compare. The standard is the starting point for kaizen, not a brake on it and not a ranking of people.',
         },
         {
-          q: 'An operator steadily does one round at their station in about 50 seconds. The takt is 45 seconds. What does that tell you?',
+          q: 'Customers ask for a product every 45 seconds. An operator takes about 50 seconds per product time after time, although they work neatly to the sheet. What do you do?',
           options: [
-            'They work too slowly and must learn to work faster',
-            'The takt must go up to 50 seconds, because that is what they manage',
-            'The station does not meet demand, so the work or the sequence must change',
-            'Nothing is wrong, because the cycle time is simply what they do in practice',
+            'Ask the operator to work a bit faster from now on',
+            'Set the pace at 50 seconds, as that is what they manage',
+            'Arrange the work there differently, so 45 seconds works',
+            'Change nothing, because 50 seconds is close enough to 45',
           ],
-          answer: 'The station does not meet demand, so the work or the sequence must change',
-          why: 'The takt comes from the customer and is fixed. If the cycle time is longer, that is down to how the work is set up, not to the operator’s pace.',
+          answer: 'Arrange the work there differently, so 45 seconds works',
+          why: 'They already work as they should, so working harder helps for a day at most. The customer decides those 45 seconds, not you. Perhaps part of the work can go to a colleague, or they can walk less. Five seconds seems little, but over 500 products it is more than 40 minutes.',
         },
       ],
       practice: [
@@ -354,18 +352,18 @@ export default {
             ['The fixed order of the steps, walking included', 'Work sequence'],
             ['The smallest number of pieces that must be in the process', 'Standard work-in-process'],
           ],
-          why: 'Takt comes from the customer, cycle time you measure on the floor, the work sequence fixes the steps and the work-in-process counts the pieces on the way.',
+          why: 'Takt time comes from the customer, cycle time you measure on the floor. If a round takes longer than the takt time, you fall behind demand. With a fixed order all shifts work the same way. If there are too few pieces in the process, somebody stands waiting.',
         },
         {
-          q: 'You make standardised work for one station on a packing line. Put the steps in the right order.',
+          q: 'For one station on a packing line you record the best way of working you know today (standardised work). Put the steps in the right order.',
           kind: 'order',
           items: [
             'Measure ten rounds on the floor and note the lowest time that keeps coming back',
-            'Fix the work sequence, walking included',
-            'Determine the standard work-in-process',
+            'Use those measurements to fix the work sequence, walking included',
+            'Count how many pieces must at least be in progress with that sequence',
             'Put sequence, time and work in process on one sheet at the station',
           ],
-          why: 'First you measure what the work really costs, then you fix the order and count the pieces on the way, and only then do you put it all on the sheet at the station.',
+          why: 'First you measure what the work really takes, then you fix the sequence and count the pieces that must be in progress with it (standard work-in-process), and only then do you put it all on the sheet at the station.',
         },
       ],
       situation: {
@@ -402,15 +400,15 @@ export default {
       title: 'The skills matrix and cross-training',
       pre: [
         {
-          q: 'In a cell a skills matrix hangs with last year’s date, although two people have left since. What does that most likely say?',
+          q: 'A team has an overview on the wall of who can do which work. The date on it is last year’s, and two people who have already left are still on it. What does that probably mean?',
           options: [
-            'That the skills are stable and one update a year is enough',
-            'That the team leader does use the matrix, but forgot the date',
-            'That the team leader does not plan staffing and training with the matrix',
-            'That HR keeps a more current version that the team leader works with',
+            'That the team learns little new, so that one update a year is enough',
+            'That the team leader does work with it, but forgot the date',
+            'That the team leader makes the schedule without looking at it',
+            'That HR has a newer version that the team works with',
           ],
-          answer: 'That the team leader does not plan staffing and training with the matrix',
-          why: 'A matrix that is used daily changes often, certainly after people leave. An old date usually points to a wall decoration; a version in HR that nobody on the floor sees steers nothing.',
+          answer: 'That the team leader makes the schedule without looking at it',
+          why: 'If they used it for the schedule, they would have run into those two names long ago. Forgetting a date is possible, but not two colleagues who have left. Such an overview is called a skills matrix. It helps when you use it to decide who stands where and who must learn something.',
         },
       ],
       parts: [
@@ -433,6 +431,7 @@ export default {
         },
         {
           id: 'iluo',
+          model: { id: 'pm.land.skills.iluo', after: 0 },
           title: 'Four levels: ILUO',
           teach: [
             'Many plants use ILUO, a scale from Japanese industry with four letters. I: in training, only under supervision. L: does it alone to the standard. U: also meets the standard time and solves normal problems. O: can teach it to others.',
@@ -445,12 +444,6 @@ export default {
           simpler: [
             'Think of driving lessons. First you drive with an instructor beside you. Then you drive alone, later also in traffic and when something breaks. Only at the very end can you teach someone else to drive.',
             'Think of a swimming diploma. It does not say how many hours you spent in the pool, but what you can do. An instructor watches whether you really do it.',
-          ],
-          pictures: [
-            {
-              id: 'pm.land.skills.iluo',
-              alt: 'The four ILUO levels in order: in training, works alone, meets the standard time and solves problems, can teach others.',
-            },
           ],
           ask: ['r0', 'c0'],
         },
@@ -498,18 +491,18 @@ export default {
       said: 'What you hear in projects: “Only Kees can run station 4. When Kees is on holiday, we just don’t schedule that order.”',
       recall: [
         {
-          q: 'Station 4 has one operator at O and two at L. You want to train a fourth operator with Job Instruction. Who gives the training?',
+          q: 'A board shows how well each operator knows a machine, with four letters: from I (still in training) through L and U to O, the highest. A new colleague has to learn the machine. Who do you ask to teach them?',
           options: [
-            'An operator at U, who meets the standard time and solves the ordinary problems',
-            'An operator at L, who is close to the learner and knows how it feels',
-            'The team leader, because they are responsible for staffing the cell',
-            'The operator at O, because that level can teach the task to others',
+            'An operator at U: they work at pace and solve ordinary problems themselves',
+            'An operator at L: they manage alone and still know what learning was like',
+            'The team leader: they decide who stands at which machine',
+            'The operator at O: they have shown that they can teach it to someone else',
           ],
-          answer: 'The operator at O, because that level can teach the task to others',
-          why: 'Only someone at O trains with Job Instruction. U meets the standard time but is not yet a trainer; the team leader does not have to master the task themselves.',
+          answer: 'The operator at O: they have shown that they can teach it to someone else',
+          why: 'Being good at something is different from explaining it. Someone at U does much by feel and soon skips a step when demonstrating. It is at O that someone’s ability to pass on the work has been checked. The team leader may not even know the machine.',
         },
         {
-          q: 'A line has 9 stations. Under the rule of three you want three people at L or higher per station. There are now 17 such qualifications, and no station has more than three. How many more qualifications must you train?',
+          q: 'A line has 9 stations. The rule of three says that three people must be able to do each station on their own. There are now 17 such qualifications, and no station has more than three. How many more qualifications must you train?',
           options: [
             '1 qualification',
             '10 qualifications',
@@ -532,7 +525,7 @@ export default {
           why: 'A matrix is a steering tool for today and next week. A league table for operators is exactly how it becomes an appraisal tool, and you do not want that.',
         },
         {
-          q: 'At every changeover the team leader puts Kees, the only one at O, on the hardest station 4. Quality there is good. What is the risk in the long run?',
+          q: 'Station 4 is the hardest in the cell. At every changeover the team leader puts Kees there, the only one who masters this station. Quality is fine. What is the risk in the long run?',
           options: [
             'That the other operators feel passed over and leave the shift',
             'That Kees is left with too little time to train because of the hard work',
@@ -540,12 +533,12 @@ export default {
             'That quality at station 4 drops because Kees works too much overtime',
           ],
           answer: 'That nobody else learns the station and the cell depends on Kees',
-          why: 'Short-term certainty builds a dependency that stops the cell on sickness or departure. Hurt colleagues and overtime are possible side effects, but not the structural risk the lesson names.',
+          why: 'Short-term certainty builds a dependency that stops the cell when Kees is ill or leaves. Hurt colleagues and overtime can happen too, but they are not the main risk.',
         },
       ],
       practice: [
         {
-          q: 'You explain the ILUO scale to an operator. Match each description to the letter.',
+          q: 'The ILUO scale uses four letters to show how well someone masters a task. Match each description to the letter.',
           kind: 'match',
           pairs: [
             ['Works only under supervision', 'I'],
@@ -553,24 +546,24 @@ export default {
             ['Also meets the standard time and solves normal problems', 'U'],
             ['Can teach it to others', 'O'],
           ],
-          why: 'I is still in training, L can do it alone, U also meets time and problems and only O can have others learn it.',
+          why: 'Between L and U lie the pace and the solving of problems. Between U and O lies the explaining: someone can work fast and well and still not be able to teach it to another. So the board shows you who can train a new colleague.',
         },
         {
-          q: 'At station 4 only one operator can do the work alone: Kees, the only one at O. He is on holiday and you want this never to happen again. Select all the right measures.',
+          q: 'A cell keeps a board showing who can do which station (the skills matrix). Only Kees can do station 4 on his own, and he is on holiday. You want this never to happen again. What helps? Select all that apply.',
           kind: 'all',
           options: [
-            'Kees has two other operators trained with Job Instruction',
+            'Kees teaches two other operators the work step by step',
             'The team leader puts Kees on station 4 daily from now on',
-            'The training timetable names who, which station and which week',
-            'The matrix goes back to being kept in the HR system, away from the floor',
-            'The team leader checks the matrix weekly at the team board',
+            'There is a timetable showing who learns which station in which week',
+            'The matrix moves to the HR system, away from the shop floor',
+            'The team leader reviews the matrix weekly at the team board',
           ],
           answers: [
-            'Kees has two other operators trained with Job Instruction',
-            'The training timetable names who, which station and which week',
-            'The team leader checks the matrix weekly at the team board',
+            'Kees teaches two other operators the work step by step',
+            'There is a timetable showing who learns which station in which week',
+            'The team leader reviews the matrix weekly at the team board',
           ],
-          why: 'Kees trains others to a timetable and the team leader keeps the matrix fresh. Putting Kees on the station daily keeps the dependency in place, and a matrix in HR shows nobody on the floor anything.',
+          why: 'Kees trains others to a timetable and the team leader keeps the matrix up to date. Putting Kees on the station daily keeps the dependency in place, and a matrix in HR shows nobody on the floor anything.',
         },
       ],
       situation: {
@@ -613,7 +606,7 @@ export default {
       title: 'Keeping the standard alive',
       pre: [
         {
-          q: 'An operator has found a faster way to set up a mould and already does it that way in their own shift. What is the best reaction?',
+          q: 'An instruction sheet says how all shifts set up a mould. An operator has found a faster way and already does it that way in their own shift. What is the best reaction?',
           options: [
             'The shift lead asks them to go back to the sheet until management decides',
             'Test it with a measurement, adapt the sheet if it works and train the shifts',
@@ -627,6 +620,7 @@ export default {
       parts: [
         {
           id: 'two',
+          model: { id: 'pm.land.sdca.two', after: 1 },
           title: 'Maintaining and improving',
           teach: [
             'A project used PDCA to bring a press brake’s changeover time from 40 to 30 minutes. Three months later it is back at 38 minutes, because shifts fall back on their own way. Masaaki Imai, who made kaizen known in the West, therefore splits a manager’s work into two tasks: maintenance (making sure the current standard is followed) and improvement (raising the standard).',
@@ -686,16 +680,16 @@ export default {
       said: 'What you hear in projects: “The standard is the standard. You don’t just go changing it.”',
       recall: [
         {
-          q: 'A project brought the changeover time from 40 to 30 minutes with PDCA. Three months later it is back at 38, because shifts fall back on their own way. Which step was skipped after the improvement?',
+          q: 'A project made changing over a machine shorter: from 40 to 30 minutes. Three months later it takes 38 minutes again, because shifts use their old way. What was forgotten after the project?',
           hint: 'Look at those three months: what was there for the shifts to fall back on?',
           options: [
-            'PDCA once more, now with a sharper target for the changeover time',
-            'A new baseline and a new project plan for the line',
-            'SDCA: record the new standard and check that it is followed',
-            'An improvement team with its own coordinator for the coming months',
+            'Holding one more improvement round, with a sharper goal than 30 minutes',
+            'Measuring again and making a new project plan for the machine',
+            'Recording the new way and checking whether the shifts work like that',
+            'Appointing an improvement team with a coordinator for the months after',
           ],
-          answer: 'SDCA: record the new standard and check that it is followed',
-          why: 'After PDCA comes SDCA: record, do and check, otherwise the gain slips away. Another PDCA improves further, but does not hold the first gain.',
+          answer: 'Recording the new way and checking whether the shifts work like that',
+          why: 'If it is not written down how it should be done, people do it as they were used to, and nobody notices. One more improvement round slips back just as fast. Improving is called PDCA, holding on is called SDCA: record, work that way, check and adjust.',
         },
         {
           q: 'An operator proposes a faster clamping order. The team leader refuses with “the standard is the standard”. Which Lean thought are they missing?',
@@ -706,7 +700,7 @@ export default {
             'That a standard is meant for new employees in their first month on the floor',
           ],
           answer: 'That the standard is the best known method of today and may change after a test',
-          why: 'A standard records the current best way, precisely so you can see when something is better. The first option is what the team leader thinks; free adaptation per shift is the opposite extreme.',
+          why: 'A standard records the current best way, precisely so you can see when something is better. The team leader treats the standard as a law; free adaptation per shift is the opposite extreme.',
         },
         {
           q: 'At a metal company a better clamping order was approved after a week-long trial and the sheet was changed. Which step do projects most often forget afterwards?',
@@ -717,7 +711,7 @@ export default {
             'Train the shifts and take the old version off the floor',
           ],
           answer: 'Train the shifts and take the old version off the floor',
-          why: 'Without training and without removing the old sheet, two ways will hang side by side. Thanking, checking and reporting are good, but the floor falls apart without the fourth.',
+          why: 'Without training and without removing the old sheet, two ways will hang side by side. Thanking, checking and reporting are good, but without this step the floor falls apart.',
         },
         {
           q: 'On a line with thirty operators no improvement proposals have come in for half a year, while the standard is three years old. What is the most likely explanation?',
@@ -744,15 +738,15 @@ export default {
           why: 'SDCA keeps the standard upright and PDCA improves it. Kaizen is the improving itself, and the best known method is what the standard is today.',
         },
         {
-          q: 'An operator has devised a better order. Put the steps of the change route in the right order.',
+          q: 'An operator thinks of a handier order for their work. How do you make sure it is tested well and then becomes the new way on all shifts? Put the steps in the right order.',
           kind: 'order',
           items: [
-            'The operator proposes the new order',
-            'The team leader tests it for a few days on one shift and measures',
-            'The process owner approves and the sheet gets a new version number',
-            'All shifts are trained and the old version leaves the floor',
+            'The operator puts the idea to the team leader',
+            'One shift tries out the idea for a few days and measures the time',
+            'The process owner looks at the measurements and approves a new work sheet',
+            'The shifts learn the new sheet, and the old one is taken away',
           ],
-          why: 'First a proposal, then a test with measurement, then approval and a new sheet, and only afterwards training of all shifts and removing the old sheet.',
+          why: 'Without a measurement the process owner does not know whether the idea is really better. Without an approved sheet there is nothing to teach the shifts. And if the old sheet stays up, two shifts will soon be working differently.',
         },
       ],
       situation: {
@@ -824,6 +818,7 @@ export default {
         },
         {
           id: 'models',
+          model: { id: 'pm.land.change.models', after: 0 },
           title: 'Two views of change',
           teach: [
             'Two models you will keep meeting. Kotter’s eight steps (John Kotter, Leading Change, 1996) are for the organisation: create urgency, form a group to pull it, make the picture clear, communicate it, remove obstacles, win quick visible successes (quick wins), keep going, and anchor it in how things work. ADKAR, from the firm Prosci (Jeff Hiatt), looks at one person instead: what they go through to really work differently.',
@@ -838,6 +833,7 @@ export default {
         },
         {
           id: 'adkar',
+          model: { id: 'pm.land.change.adkar', after: 0 },
           title: 'ADKAR: where is someone stuck?',
           teach: [
             'ADKAR describes what one person goes through: Awareness (I know it changes), Desire (I want to), Knowledge (I know how), Ability (I can do it in practice) and Reinforcement (it keeps being rewarded). An operator who knows the new process and wants it, but cannot yet do it fast enough on a busy shift, is stuck at Ability.',
@@ -850,12 +846,6 @@ export default {
           simpler: [
             'Think of someone starting to exercise. First they must know they need to move, then feel like it, then know how, then really be able, and afterwards keep it up. They can get stuck on any step.',
             'Think of a doctor who first asks where it hurts before any medicine. The same complaint, “I do not use it”, has different causes and so different treatments.',
-          ],
-          pictures: [
-            {
-              id: 'pm.land.change.adkar',
-              alt: 'The five ADKAR steps of one person, each with what that person says: Awareness, Desire, Knowledge, Ability, Reinforcement.',
-            },
           ],
           ask: ['r0', 'c0'],
         },
@@ -884,15 +874,15 @@ export default {
       said: 'What you hear in projects: “They all got the training. They just don’t want to change.”',
       recall: [
         {
-          q: 'Operators know the new process and want it too, but on a busy shift they cannot do it fast enough yet, so they fall back on the old way. Where are they stuck in ADKAR?',
+          q: 'Operators have had an explanation of a new way of working and think it is better. On quiet days it goes well. When it is busy, they still use the old way. What is the problem here?',
           options: [
-            'Awareness: they do not yet know the change is coming',
-            'Desire: they do not really want to use the new way',
-            'Ability: they cannot yet do it reliably in practice',
-            'Knowledge: they do not know how the new process works',
+            'They have not heard that the way of working has changed',
+            'They do not see why the new way of working is needed',
+            'They have not had enough practice in the new way of working',
+            'They do not know which steps belong to the new way of working',
           ],
-          answer: 'Ability: they cannot yet do it reliably in practice',
-          why: 'They know it and want it, but cannot yet do it reliably in practice: they need practice and support on the job. Awareness, Desire and Knowledge are already ruled out in the question.',
+          answer: 'They have not had enough practice in the new way of working',
+          why: 'On quiet days it works, so they know the steps. They lack the practice to do it fast as well. One more explanation does not help then, someone beside them on a busy day does. In the ADKAR model this is called Ability: being able to, after knowing and wanting.',
         },
         {
           q: 'You want operators to really use a new terminal beside the line. What drives adoption most?',
@@ -906,15 +896,15 @@ export default {
           why: 'If the new way costs the operator more effort, no campaign saves it. A good message about the why helps, but counts for less than the ease of the work itself.',
         },
         {
-          q: 'At go-live of a new planning board the old Excel list stays reachable. From the point of view of adoption, why do you argue for removing it?',
+          q: 'From now on the team plans on a new board. The old Excel list is still on the computer. You are afraid that in a month the board will no longer be used. Why do you remove the list for that reason?',
           options: [
-            'To make clear that those who do not cooperate will be called to account',
-            'Because Kotter’s eight steps prescribe this at that moment',
-            'Because keeping two lists up to date costs the planners double the work',
-            'So that people under pressure cannot fall back on the old way',
+            'Then it is clear at once who does not want to work with the new board',
+            'Then you follow the eight steps for change that Kotter described',
+            'Then the planners no longer have to update two overviews',
+            'Then nobody can go back to what they were used to on a busy day',
           ],
-          answer: 'So that people under pressure cannot fall back on the old way',
-          why: 'Under pressure people reach for what they know, if it is still there. Saving the planners work is a by-product, not a reason for adoption.',
+          answer: 'Then nobody can go back to what they were used to on a busy day',
+          why: 'Someone in a hurry takes what they know. If one planner does that, the board is no longer right and the others drop out too. Less double work is a nice extra, but it does not stop anyone who opens the list on a busy day after all.',
         },
         {
           kind: 'best',
@@ -938,39 +928,39 @@ export default {
             'Kotter is about resistance and ADKAR about communication',
           ],
           answer: 'Kotter has eight steps for the organisation, ADKAR five steps one person goes through',
-          why: 'Kotter looks at the organisation as a whole, ADKAR at what one person goes through. The other options swap the numbers or the audience.',
+          why: 'With Kotter you plan the change for a whole organisation: who leads it and when you show the first results. With ADKAR you look at where one person gets stuck: do they know why, do they want it and can they do it? So you can use them side by side.',
         },
       ],
       practice: [
         {
-          q: 'Operators do not use a new process. Match each ADKAR diagnosis to what you do.',
+          q: 'Operators are not using a new process, and there can be different reasons. Match each reason to what you then do.',
           kind: 'match',
           pairs: [
-            ['They are not aware of the change', 'Let their direct boss tell them'],
+            ['They do not yet know that things will change', 'Let their direct boss bring the news'],
             ['They do not feel like it', 'Find out what they lose'],
             ['They do not know how it works', 'Explain it'],
             ['They cannot yet do it in practice', 'Practise at the workplace'],
           ],
-          why: 'Each ADKAR step has its own fix: hearing it from the boss, understanding the loss, explanation and practice at the workplace.',
+          why: 'Each reason needs its own fix: hearing the news from the boss, understanding the loss, explanation and practice at the workplace. The ADKAR model calls these steps awareness, desire, knowledge and ability.',
         },
         {
-          q: 'A new terminal is only half used. Which actions help adoption? Select all the right answers.',
+          q: 'Operators have to enter downtime on a new screen, thirty metres away. They are trained and know how it works, but half still take the paper form. What helps to get everyone to use the screen? Select all that apply.',
           kind: 'all',
           options: [
-            'Move the terminal closer to the line',
-            'At shift start the shift leader shows what happens with the entries',
-            'Hang posters with an explanation of the terminal',
-            'Remove the paper form as soon as the terminal is live',
-            'Send a reminder email explaining the training',
-            'Ask a few operators what makes it hard',
+            'Move the screen closer to the line',
+            'The shift leader shows what happens with their data',
+            'Hang posters that explain the screen',
+            'Take away the paper form',
+            'Send an email with the training explanation',
+            'Ask a few operators what makes the screen hard to use',
           ],
           answers: [
-            'Move the terminal closer to the line',
-            'At shift start the shift leader shows what happens with the entries',
-            'Remove the paper form as soon as the terminal is live',
-            'Ask a few operators what makes it hard',
+            'Move the screen closer to the line',
+            'The shift leader shows what happens with their data',
+            'Take away the paper form',
+            'Ask a few operators what makes the screen hard to use',
           ],
-          why: 'Making it easier, showing that something happens with it, removing the fallback and collecting the cause from the operators themselves help. Posters and a reminder email do not change the effort.',
+          why: 'They already know how to do it, so more explanation on posters or in an email changes nothing. People switch when the new way takes less effort, when something happens with their data and when the old way is gone. What is still in the way, the operators can tell you themselves.',
         },
       ],
       situation: {
@@ -1120,15 +1110,15 @@ export default {
           why: 'Denying or passing on a real loss destroys trust; naming it and explaining why you still think it is right keeps it intact. A promise about earning more later is a claim you cannot keep.',
         },
         {
-          q: 'Henk folds his arms and says the board is for office people. Which question best brings out what his resistance is about?',
+          q: 'You have put up a board in a workshop on which the team plans its work. Fitter Henk folds his arms: “That is for office people.” You want to know what really bothers him. What do you ask?',
           options: [
-            '“What would have to be right for this to work for you?”',
-            '“Why do you have trouble with this when the rest agree?”',
-            '“Do you understand the reason for the change, or shall I explain it again?”',
-            '“What has the planner told you about how the board should work?”',
+            '“What would have to be different for it to be of use to you?”',
+            '“Why are you being difficult, when the rest think it is a good idea?”',
+            '“Do you see why we work with this board, or shall I explain it again?”',
+            '“What did the planner tell you about how the board works?”',
           ],
-          answer: '“What would have to be right for this to work for you?”',
-          why: 'That question invites conditions and concerns instead of defence. The other questions put him in a corner or assume he does not get it.',
+          answer: '“What would have to be different for it to be of use to you?”',
+          why: 'Henk can answer this with something concrete, such as “under a machine I have no time to write”. You can work with that. If you ask why he is being difficult, he will defend himself. And explaining assumes that he does not understand.',
         },
       ],
       practice: [
@@ -1140,24 +1130,24 @@ export default {
             ['Everyone nods in the meeting, but nobody fills in the board', 'Passive resistance'],
             ['A planner quietly keeps the old spreadsheet going', 'Hidden resistance'],
           ],
-          why: 'Objecting out loud is open, agreeing without acting is passive and keeping the old way alive without saying so is hidden.',
+          why: 'Open resistance is the quickest to work with: you know what someone thinks and can talk about it. With the other two it looks as if people agree. Passive is doing nothing, hidden is quietly keeping to the old way. You notice that once you go and look at the work.',
         },
         {
-          q: 'A setter really loses their Saturday overtime pay because of the new planning board and is angry. Select all the good reactions.',
+          q: 'A setter really loses their Saturday overtime pay because of the new planning board and is angry. You want to keep their trust. What do you do? Select all that apply.',
           kind: 'all',
           options: [
             'Say it is true and why you still think it is right',
             'Describe them to management as a troublemaker',
-            'Offer a coffee, one-on-one, and ask about earlier changes',
-            'Promise they will earn the same in the long run',
+            'Ask them in private how earlier changes turned out for them',
+            'Promise that the overtime pay will come back in time',
             'Involve them in designing the board rules',
           ],
           answers: [
             'Say it is true and why you still think it is right',
-            'Offer a coffee, one-on-one, and ask about earlier changes',
+            'Ask them in private how earlier changes turned out for them',
             'Involve them in designing the board rules',
           ],
-          why: 'Being honest, listening and letting them help design keeps trust intact. A label sticks and a promise about later cannot be kept.',
+          why: 'Being honest, listening and letting them help design keeps trust intact. Perhaps they lost something in an earlier change too, and you only hear that if you ask. A label sticks and a promise about later cannot be kept.',
         },
       ],
       situation: {
@@ -1302,31 +1292,31 @@ export default {
             'Let them decide for themselves what to say; they know their planners better',
           ],
           answer: 'Answer their own questions and give three key messages and expected questions',
-          why: 'They can only explain what they understand and support themselves. A thick plan or a steering group visit gives background, but no words for Monday.',
+          why: 'On Monday the planners won’t ask about the project plan, but whether they have to work longer. If the team leader knows the answer to that, he stands firm. If you let him make something up, every shift hears a different story.',
         },
         {
-          q: 'Three weeks after the cascade you want to know whether the message reached the planners. How do you check?',
+          q: 'Three weeks ago planners heard about a new rule from their team leaders. You want to know whether the message reached the planners. How do you check?',
           options: [
             'Count how many planners opened or forwarded the email with the message',
             'Ask the team leaders whether they passed the message on',
-            'Assume the message landed as long as no questions come in',
+            'Assume the message landed as long as no complaints come in',
             'Ask a few planners what they remembered and understood of it',
           ],
           answer: 'Ask a few planners what they remembered and understood of it',
-          why: 'What people understood counts, not what you sent. Asking the team leaders shows whether the cascade continues, but not whether the message was understood.',
+          why: 'What people understood counts, not what you sent. Asking the team leaders shows whether the news was passed on, but not whether it was understood.',
         },
       ],
       practice: [
         {
-          q: 'You set up the cascade for the new release rule. Put the steps in the right order.',
+          q: 'From next month a job only enters the weekly plan once people, materials and permits are confirmed. You arrange how the planners hear about this rule. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'The head of planning tells the team leaders, with an FAQ',
+            'The head of planning explains the rule to the team leaders, with questions and answers',
             'Each team leader tells their planners in their own team meeting',
-            'The check is on the board at every planning meeting',
-            'You ask a few planners what they understood',
+            'The new rule goes up on the board at every planning meeting',
+            'After a few of those meetings you ask planners what they have understood',
           ],
-          why: 'First the managers, so they can answer questions, then their teams, then the check in the work, and last you ask what arrived.',
+          why: 'First the managers, so they can answer questions, then their teams, then the rule in the daily work, and last you ask what arrived.',
         },
         {
           q: 'You make the one-page communication plan for a group. Which questions do you answer per group? Select all the right answers.',
@@ -1381,15 +1371,15 @@ export default {
       title: 'Handing over to the line',
       pre: [
         {
-          q: 'When is a handover to the line organisation really done?',
+          q: 'Your project delivers a new way of working. A team leader becomes its owner and carries on without you. When is that handover really done?',
           options: [
             'When the final presentation to the steering group and the plant manager has been given',
-            'When the documentation and the KPI sheet have been sent to the owner',
+            'When the documentation and the figures have been sent to the owner',
             'When the sponsor has signed the final report and the last invoice is paid',
-            'When the owner ran it alone for a few cycles and solved a problem on their own',
+            'When the owner has run it alone for a few weeks and solved a problem',
           ],
-          answer: 'When the owner ran it alone for a few cycles and solved a problem on their own',
-          why: 'Ownership is proved by doing, not by documents, presentations or signatures.',
+          answer: 'When the owner has run it alone for a few weeks and solved a problem',
+          why: 'As long as you help, you do not know whether it also runs without you. That shows once something goes wrong and the owner solves it. A presentation, a document or a signature shows that you gave something, not that the other person can work with it.',
         },
       ],
       parts: [
@@ -1508,16 +1498,16 @@ export default {
       ],
       practice: [
         {
-          q: 'You write the handover checklist for the process owner. Which items belong on it? Select all the right answers.',
+          q: 'Your project is ending and someone from the line becomes owner of the new process. You make a list of what they must be able to do before you leave. What belongs on it? Select all that apply.',
           kind: 'all',
           options: [
-            'Reading the KPI and knowing what is normal',
+            'Reading the key figure (KPI) and knowing what is normal',
             'Giving the final presentation to the steering group',
             'Running the review meeting',
             'Putting a folder of documents together',
             'Knowing whom to call for the rare problems',
           ],
-          answers: ['Reading the KPI and knowing what is normal', 'Running the review meeting', 'Knowing whom to call for the rare problems'],
+          answers: ['Reading the key figure (KPI) and knowing what is normal', 'Running the review meeting', 'Knowing whom to call for the rare problems'],
           why: 'The checklist is what the owner must be able to do without you: read the KPI, run the meeting and know whom to call. A presentation and an archive are your work, not theirs.',
         },
         {
@@ -1565,7 +1555,7 @@ export default {
       title: 'Sustaining results',
       pre: [
         {
-          q: 'A project raised on-time delivery from 72% to 90%. According to the rule of thumb, when does the result most often slip?',
+          q: 'A project raised the share of orders delivered on time from 72% to 90%. Such a gain often slips again later. According to a rule of thumb from practice, when does that happen most often?',
           options: [
             'In the first week after the project goes live, when it is still new',
             'After about a year, at the yearly audit of the system',
@@ -1579,6 +1569,7 @@ export default {
       parts: [
         {
           id: 'dip',
+          model: { id: 'pm.land.sustain.dip', after: 1 },
           title: 'The three-month dip',
           teach: [
             'A project brought on-time delivery from 72% to 90%. At the follow-up after three months it is 81%. Expect the three-month dip: results often slide a few months after the project ends. It is a practitioner rule of thumb, not a law.',
@@ -1648,15 +1639,15 @@ export default {
           why: 'Gain was 20 points; 12 points lost; 12 / 20 = 60%.',
         },
         {
-          q: 'At the handover the client proposes: “just call us if it goes wrong”. Why do you prefer to agree a trigger up front for coming back?',
+          q: 'You are handing over your project and the client says: “Just call if it goes wrong.” You would rather agree now at which figure you come back, for example three weeks below 85%. Why?',
           options: [
-            'So that the owner does not have to watch the KPI themselves',
-            'Because a trigger guarantees that the result stays above the agreed level',
-            'So that coming back is a plan and not a sign of failure',
-            'So that you can step back in before the owner has noticed the dip',
+            'So that the owner does not have to keep an eye on the figure themselves',
+            'Because such an agreement guarantees that the result stays above the wanted level',
+            'So that coming back is simply planned and does not feel like failure',
+            'So that you can step back in before the owner has noticed the drop',
           ],
-          answer: 'So that coming back is a plan and not a sign of failure',
-          why: 'An agreed trigger, such as three weeks under 85%, makes coming back normal and on time. “Just call” leaves the owner unsure when they may call. A trigger replaces neither the owner’s own KPI review nor guarantees a result.',
+          answer: 'So that coming back is simply planned and does not feel like failure',
+          why: 'A limit agreed up front (a trigger) makes coming back normal and on time. “Just call” leaves the owner unsure when they may call. The agreement does not replace their own check of the figure and guarantees no result.',
         },
         {
           q: 'At the follow-up after three months on-time delivery has slid from 90% to 81%. What do you do?',
@@ -1678,15 +1669,15 @@ export default {
             'Short weekly checks by the supervisor and a monthly KPI review',
           ],
           answer: 'Short weekly checks by the supervisor and a monthly KPI review',
-          why: 'Often a little attention catches drift before it becomes a habit. One big audit a year comes too late; a report or poster keeps nothing moving.',
+          why: 'If the manager asks about it every week, he notices when someone goes back to the old way, and then it is still small. A yearly audit only sees it after months. A report or poster asks nobody anything.',
         },
       ],
       practice: [
         {
-          q: 'A department uses the layered process audit. Match each layer to how often it checks.',
+          q: 'In a layered process audit three levels of managers check whether work is done as agreed. Match each level to how often it checks.',
           kind: 'match',
           pairs: [['Team leaders', 'Daily'], ['Managers', 'Weekly'], ['The plant manager', 'Monthly']],
-          why: 'Lower layers check often, higher layers less often: team leaders daily, managers weekly and the plant manager monthly.',
+          why: 'A team leader is close to the work and can put a fault right the same day. A manager sees every week whether the team leaders really check. The plant manager looks along once a month, so that people notice it matters there too.',
         },
         {
           q: 'At the follow-up the KPI has slipped since the project. Which reactions of yours fit? Select all the right answers.',
@@ -1797,7 +1788,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At a packaging company you hand over the new stop registration to department supervisor Petra. Together you put her leader standard work on one card.\n\nDaily: 7:30 start-of-shift meeting at the board of lines 1 and 2 (15 minutes); 8:00 gemba walk along both lines, with three fixed questions (30 minutes); 13:00 check that the morning’s actions have been picked up.\nWeekly: Monday the top three stops with maintenance, Thursday follow one operator through a changeover.\n\nThe first two weeks you walk along; after that she walks alone and on Friday you go through her card with her: what worked, what got squeezed, and why. In week 3 she doesn’t drop Thursday but moves it; that is exactly the discipline you want to see.',
+            text: 'At a packaging company you hand over the new stop registration to department supervisor Petra. Together you put her leader standard work on one card.\n\nDaily: 7:30 start-of-shift meeting at the board of lines 1 and 2 (15 minutes); 8:00 gemba walk along both lines, with three fixed questions (30 minutes); 13:00 check that the morning’s actions have been picked up.\nWeekly: Monday the top three stops with maintenance, Thursday follow one operator through a changeover.\n\nYou walk along for two weeks; then she walks alone and on Friday you review her card together: what worked, what got squeezed, and why. In week 3 she moves Thursday rather than dropping it: exactly the discipline you want to see.',
           },
           ask: ['r2', 'r3', 'c1'],
         },
@@ -1805,7 +1796,7 @@ export default {
       said: 'What you hear in projects: “I don’t have time to walk rounds. I’m in meetings all day.”',
       recall: [
         {
-          q: 'A supervisor works a 480-minute shift. Take the rough split quoted from Mann for this layer. Of that, 30 minutes go to the start-of-shift meeting and 60 minutes to the gemba walk. How many minutes of standard work are left for the other fixed checks?',
+          q: 'By a rule of thumb, half of a department manager’s shift goes to fixed checks and meetings. The shift lasts 480 minutes. That half already holds a start-of-day meeting of 30 minutes and a round of 60. How many minutes are left for other fixed checks?',
           options: [
             '150 min',
             '195 min',
@@ -1813,11 +1804,11 @@ export default {
             '294 min',
           ],
           answer: '150 min',
-          hint: 'Start with what the guide figure for this layer says about a whole shift.',
-          why: '50% of 480 = 240 minutes; 240 − 30 − 60 = 150 minutes.',
+          hint: 'First work out how many minutes half of the shift is.',
+          why: 'Half of 480 is 240, and 240 − 30 − 60 = 150 minutes. If you forget to take half, there seems to be much more time. The other half stays free for what goes wrong that day. The rule of thumb comes from David Mann.',
         },
         {
-          q: 'A factory has boards, short daily meetings and a leader standard work card, but after two busy months it falls apart. Which element of Mann is missing most?',
+          q: 'A factory has boards, short daily meetings and a fixed checklist for managers. After two busy months it still falls apart. What is missing most, according to David Mann, who described this approach?',
           options: [
             'Visual controls: more boards and markings on the lines',
             'Leadership discipline: keeping it up, also in busy weeks',
@@ -1828,18 +1819,18 @@ export default {
           why: 'Boards and meetings only work as long as leaders keep using them; without that the rest falls over. More boards or a dashboard do not fix a lack of persistence.',
         },
         {
-          q: 'Petra, a department leader, sees on her gemba walk that the checklist at station 3 is not used. What does she do?',
+          q: 'Petra leads a department. On her daily round past the machines she sees that nobody at station 3 fills in the checklist. She wants the team to solve this itself. What does she do?',
           options: [
-            'She notes which operator skips the checklist and discusses it with the team leader',
-            'She fixes it on the spot by filling in the checklist for the operator',
-            'She asks about the standard and puts an action with owner and date on the board',
-            'She notes it for her report and discusses the figures later in the office',
+            'She writes down who skips the checklist and gives the team leader the names',
+            'She fills in the checklist herself this time, so that it is done in any case',
+            'She asks what gets in the way, and the team puts an action with a name on the board',
+            'She makes a note and discusses it with the team leader later',
           ],
-          answer: 'She asks about the standard and puts an action with owner and date on the board',
-          why: 'Looking and asking helps the team see problems themselves; an action with an owner makes sure something happens. Noting the operator or fixing it herself works against ownership.',
+          answer: 'She asks what gets in the way, and the team puts an action with a name on the board',
+          why: 'Perhaps the checklist is in an awkward place or takes too long. You hear that by asking. With a name next to the action something will happen as well. If you write down who does something wrong, people hide mistakes from you. And filling it in solves it for one day.',
         },
         {
-          q: 'Team leader Kees fills in his leader standard work of fifteen items in one go every Friday. What do you do?',
+          q: 'Team leader Kees has a card with fifteen fixed things he has to check every day or week. Every Friday he ticks them all off in one go. What do you do?',
           hint: 'Think of what happens to the fixed round when all it produces is ticked boxes.',
           options: [
             'Cut it back together to three or four items that he really does daily',
@@ -1853,7 +1844,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You explain Mann’s four elements to a supervisor. Match each description to the element.',
+          q: 'David Mann describes four parts that keep a Lean way of managing standing. Match each description to the name of the part.',
           kind: 'match',
           pairs: [
             ['A fixed list of what a leader checks daily and weekly', 'Leader standard work'],
@@ -1861,10 +1852,10 @@ export default {
             ['Short meetings in which actions are agreed and followed up', 'Daily accountability'],
             ['Leaders keeping it up, also in busy weeks', 'Leadership discipline'],
           ],
-          why: 'The list is leader standard work, the boards are visual controls, the short meetings are daily accountability and keeping it up is discipline.',
+          why: 'On the boards you see where work is behind, and in the short meeting you agree who does something about it. The fixed list makes sure that a leader really goes and looks. Without discipline that falls away in a busy week, and the rest sinks with it.',
         },
         {
-          q: 'A supervisor walks the gemba walk along the line. What belongs to it? Select all the right answers.',
+          q: 'A department manager walks along the line to see for themselves how the work is going (in Lean called a gemba walk). What belongs to it? Select all that apply.',
           kind: 'all',
           options: [
             'Walking a fixed route and looking at the process',
@@ -1918,15 +1909,15 @@ export default {
       title: 'Tiered meetings and escalation',
       pre: [
         {
-          q: 'The same material problem has been on the start-of-shift board for three weeks. What does that say about the meeting system?',
+          q: 'The same material problem has been on the board of the short team meeting at the start of the shift for three weeks. What does that say about how the meetings in the plant work?',
           options: [
             'That the team does not take the problem seriously enough to solve it',
-            'That the start-of-shift is too short to discuss such a problem properly',
+            'That the team meeting is too short to discuss such a problem properly',
             'That the board must be redesigned for material problems',
-            'That what the team cannot solve itself does not go up the tiers',
+            'That what the team cannot solve itself does not go to a higher level',
           ],
-          answer: 'That what the team cannot solve itself does not go up the tiers',
-          why: 'A start-of-shift meeting is for what the team can do itself; the rest must go up a level quickly, with an answer coming back. Three weeks of the same problem means that step is missing.',
+          answer: 'That what the team cannot solve itself does not go to a higher level',
+          why: 'The team meeting is for what the team can do itself; the rest must go up a level quickly, with an answer coming back. Three weeks of the same problem means that step is missing.',
         },
       ],
       parts: [
@@ -1945,11 +1936,11 @@ export default {
             'Think of a postal worker who sees a broken letterbox. They report it to their team leader, who raises it with the council. So the problem quickly reaches whoever can fit a new letterbox.',
             'Think of your car’s dashboard. Nothing lights up as long as everything is fine. Only when a lamp comes on do you look. A dashboard that makes everything blink all the time is useless.',
           ],
-          pictures: [{ id: 'pm.land.tiered.tiers', alt: 'The three tiers of tiered meetings from bottom to top, with who sits in each.' }],
           ask: ['r0', 'r1', 'c0'],
         },
         {
           id: 'escalate',
+          model: { id: 'pm.land.tiered.escalate', after: 0 },
           title: 'Up, and back down',
           teach: [
             'The heart of the system is the escalation rule: an agreement on when a problem goes up a level. For example: anything the team cannot solve itself within 24 hours, or that needs another department, goes to tier 2 the same morning.\n\nJust as important is the way back: the answer must be on the team board the next day. Otherwise the team learns that raising things is pointless.',
@@ -1989,7 +1980,7 @@ export default {
       said: 'What you hear in projects: “I’ve raised it three times at the morning meeting. Nothing ever happens with it.”',
       recall: [
         {
-          q: 'A cable plant arranges the morning with three tiers. In which order do the meetings run and why?',
+          q: 'A cable plant holds three short meetings every morning, for the team on the floor, for the team leaders and for management. In which order do you plan them, and why?',
           options: [
             'From the bottom up: team, team leaders, management, so problems go up the same morning',
             'From the top down: management, team leaders, team, so the day’s targets cascade down to the floor',
@@ -2000,27 +1991,27 @@ export default {
           why: 'Problems arise on the floor; from the bottom up they reach whoever has the means the same morning. Top-down passes targets down, but leaves problems lying.',
         },
         {
-          q: 'A start-of-shift meeting takes 25 minutes because the team reads out every KPI on the board, the green ones too. Why do you discuss only the red boxes?',
+          q: 'A start-of-shift meeting takes 25 minutes because the team reads out every figure on the board, the green ones too. Why do you discuss only the red boxes?',
           options: [
             'Because otherwise the team focuses too much on successes',
             'Because management already sees the green figures in the report',
-            'Because green boxes are discussed in tier 2 instead',
+            'Because green boxes have their turn in the next meeting',
             'Because the meeting must stay short and be about deviations',
           ],
           answer: 'Because the meeting must stay short and be about deviations',
-          why: 'Green is on plan; attention belongs to what deviates. That keeps the start-of-shift short, a steering moment and not a reporting round.',
+          why: 'Green is going to plan, so nobody has to do anything about it now. With red the team has to decide something today. If you read out the whole board, the time is up before you get to the problems.',
         },
         {
-          q: 'The team reports a material problem, but there is no agreement on when something must go up. What makes an escalation rule complete?',
+          q: 'A team reports a problem with material. There is no agreement on when such a problem goes to a higher manager. You make a rule for that. What must certainly be in it?',
           hint: 'Picture a team member at the line with a shortage. What does that person need from the rule?',
           options: [
-            'A list of the managers per tier and their deputies in case of absence',
-            'When it goes up, and that the answer is on the team board the next day',
-            'A maximum on the number of problems the team may report to tier 2 per week',
+            'Which manager is on duty when, and who stands in for them',
+            'When it goes up, and that the answer comes back on the team board',
+            'A maximum on the number of problems the team may report per week',
             'Written approval from the department leader for a report going up',
           ],
-          answer: 'When it goes up, and that the answer is on the team board the next day',
-          why: 'Without a way back the team learns that reporting is pointless. A number list or an approval step arranges the route, but not the answer.',
+          answer: 'When it goes up, and that the answer comes back on the team board',
+          why: 'If the team hears nothing back, it thinks reporting is pointless and stops. A roster says who it goes to, but not when something must go up or what happens after that. Approval or a maximum makes reporting harder instead.',
         },
         {
           kind: 'best',
@@ -2038,22 +2029,22 @@ export default {
       ],
       practice: [
         {
-          q: 'You explain the three tiers of tiered meetings. Match each tier to who sits in it.',
+          q: 'In many plants the day starts with short meetings on three levels, called tier 1, 2 and 3. Where needed, problems move from one level to the next. Match each level to who attends.',
           kind: 'match',
           pairs: [
             ['Tier 1', 'The team at its board at the start of the shift'],
             ['Tier 2', 'The team leaders with their supervisor'],
             ['Tier 3', 'The supervisors with the plant manager'],
           ],
-          why: 'The ladder runs from bottom to top: first the team, then the team leaders with their supervisor, and then the supervisors with the plant manager.',
+          why: 'Each level can solve something that the one before cannot. A team can clean a machine, a department leader can swap people and a plant manager can free up money. That is why the next level includes someone who may decide more.',
         },
         {
-          q: 'Copper wire from a new supplier breaks more often and the team cannot contact the supplier itself. Put the steps in the right order.',
+          q: 'Copper wire from a new supplier breaks more often, and the team cannot contact the supplier itself. The plant holds short morning meetings on three levels. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'The team leader marks it red on the board and reports it in tier 1',
-            'The team leader raises it in tier 2 with the supervisor',
-            'The supervisor takes it to tier 3 with the plant manager, who gives purchasing an action',
+            'The team leader marks it red on the team board and discusses it with the team',
+            'The team leader raises it with the department manager',
+            'The department manager takes it to the plant manager, who gives purchasing an action',
             'The answer is on the team board the next morning',
           ],
           why: 'The problem goes up step by step until someone has the means for it, and the answer goes back to the team, otherwise the team learns that raising things is pointless.',
@@ -2098,7 +2089,7 @@ export default {
       title: 'Audits that actually catch something',
       pre: [
         {
-          q: 'The layered process audits on a line have scored 100% green for four months, while scrap, measured the same way as before, rises. What is the most likely explanation?',
+          q: 'On a line, team leaders and managers take turns checking with a short list of questions whether work is done as agreed (a process audit). The audits have been 100% green for four months, but scrap, measured the same way as before, is rising. What is the most likely explanation?',
           options: [
             'The line has had bad luck with a poor batch of raw material',
             'The audits are fine, but the problem sits with a line upstream',
@@ -2112,6 +2103,7 @@ export default {
       parts: [
         {
           id: 'design',
+          model: { id: 'pm.land.audits.design', after: 0 },
           title: 'A good audit question',
           teach: [
             'The layered process audit is a fixed round of short checks by several layers of management, to see whether the process still runs as agreed. The car industry set it down in CQI-8, a guideline from the AIAG, the American car industry body. CQI-8 leaves frequency and questions to the company itself, based on risk. Lower layers audit often and in detail, higher layers less often and more broadly: for example team leaders daily, supervisors weekly and the plant manager monthly.',
@@ -2194,26 +2186,26 @@ export default {
           why: '4 × 21 = 84; 3 × 4 = 12; 1 × 2 = 2; 84 + 12 + 2 = 98 audits.',
         },
         {
-          q: 'During a layered audit the plant manager sees an operator skip a key step. What does the plant manager do first?',
+          q: 'A plant manager does a short check on the shop floor. They see an operator skip a step that matters for quality. The part is already waiting to go to the customer. What do they do first?',
           options: [
-            'Note it and pass it to the department leader at the end of the day',
-            'Plan a repeat training for the shift in the following week',
-            'Fix it on the spot: set the part aside and show the right way',
-            'Put the deviation on the action board with an owner and a date',
+            'Write it down and report it to the department leader at the end of the day',
+            'Give the shift new training on the steps that matter for quality',
+            'Set the part aside and show the operator how it should be done',
+            'Put the step on the action board, with a name and a date',
           ],
-          answer: 'Fix it on the spot: set the part aside and show the right way',
-          why: 'First remove the risk and show how it is done, then note it and see whether it happens more often. The action board is for what cannot be done on the spot.',
+          answer: 'Set the part aside and show the operator how it should be done',
+          why: 'If you do something else first, a faulty part may go to the customer, and more may be made. Once that danger is gone, you write it down and see whether it happens more often. The action board is for what you cannot solve on the spot.',
         },
         {
-          q: 'A quality manager shows six months of audit results. Which signal in it points most strongly to audit fatigue?',
+          q: 'In a factory, managers do short checks at the machines daily. You look at the results of six months. What shows you that they are probably just ticking lists?',
           options: [
-            'A completion rate of nearly 100% and months without findings',
-            'A few missed audits during the summer holidays and Christmas',
-            'An audit that finds a new deviation at an important key point',
-            'A higher layer that comes along on an audit on the floor for the first time',
+            'Nearly all checks were done, and nothing was found for months',
+            'During the summer holidays and around Christmas a few checks were missed',
+            'Last week someone found an error that had not been seen before',
+            'The plant manager joined a check for the first time this month',
           ],
-          answer: 'A completion rate of nearly 100% and months without findings',
-          why: 'Every process deviates sometimes; never finding anything usually means nobody is really looking. Missed audits in holidays, a new finding and a higher layer joining are part of a living system.',
+          answer: 'Nearly all checks were done, and nothing was found for months',
+          why: 'In a factory something always goes differently from what was meant. If nobody finds anything, nobody is really looking, or nobody dares to write it down. That is called audit fatigue. A missed check in the holidays is normal, and finding a new error is a good sign.',
         },
       ],
       practice: [
@@ -2226,7 +2218,7 @@ export default {
             ['A question about a key point, answerable yes or no by looking', 'Audit question'],
             ['Audits that have become a ritual that nobody acts on', 'Audit fatigue'],
           ],
-          why: 'Fixing on the spot removes the risk, the completion rate counts the audits done, the audit question is about a key point and audit fatigue is the audit as a ritual.',
+          why: 'You put a fault right at once, or the next part goes wrong too. The completion rate shows whether planned audits really happen. A question you answer by looking gives two people the same answer. If nothing is done with the outcome, people end up filling in the list without looking.',
         },
         {
           q: 'The audits on the welding line are green, but complaints rise. Put the steps to set the audit up again in the right order.',
@@ -2237,7 +2229,7 @@ export default {
             'Rotate: a fixed core of five questions plus changing ones',
             'Have the plant manager walk along and report the findings too',
           ],
-          why: 'First you work out what causes the complaints, then you turn that into questions to look at, then you keep them fresh, and last you make the outcome visible and have a higher layer look along.',
+          why: 'Questions that have nothing to do with the complaints stay green while customers are unhappy. So you start with the complaints. You can vary once you have good questions. And if you report what was found, the plant manager sees that people are really looking.',
         },
       ],
       situation: {
@@ -2278,15 +2270,15 @@ export default {
       title: 'Benefits: from delivered to delivering',
       pre: [
         {
-          q: 'Your project has delivered a new changeover process: standardised work, a changeover cart and trained operators. Is the benefit realised with that?',
+          q: 'Your project had to make changing over a machine faster. It has delivered a new way of working, a cart with tools and trained operators. Has the project now achieved what it was for?',
           options: [
-            'No, the benefit is the measurable gain, such as shorter changeover times',
+            'No, not until changeovers also take measurably less time',
             'Yes, because the whole scope has been delivered and signed',
             'Yes, as soon as the operators do the new process right once',
             'No, not until the controller has seen the saving in the books',
           ],
-          answer: 'No, the benefit is the measurable gain, such as shorter changeover times',
-          why: 'What you deliver is a means. The benefit is the measurable improvement the organisation gets from it afterwards; the controller only comes in at the money, and that is a next question.',
+          answer: 'No, not until changeovers also take measurably less time',
+          why: 'What you deliver is a means. The gain it was all about (the benefit) is the measurable improvement the organisation gets from it afterwards, here shorter changeovers. The controller only comes in at the money, and that is the next question.',
         },
       ],
       parts: [
@@ -2305,11 +2297,11 @@ export default {
             'Think of new running shoes you get as a present. The present alone doesn’t make you fitter. Only when you go running every week do you notice a difference. The shoes are what you got, the running is what you do differently.',
             'Think of a canteen that puts a new, healthier range in the fridge. It is there, but as long as nobody takes it, nothing changes. Only when people buy it does anything change, and the sales the canteen counts are the measurable result.',
           ],
-          pictures: [{ id: 'pm.land.benefits.chain', alt: 'Chain from output via outcome to benefit, with an example at each step.' }],
           ask: ['r1', 'c0'],
         },
         {
           id: 'owner',
+          model: { id: 'pm.land.benefits.owner', after: 0 },
           title: 'Baseline and owner',
           teach: [
             'Every benefit needs a baseline, the level before the project, and an agreed way and moment of measuring. Without a starting point every claim is an opinion. Benefits usually come after go-live and grow slowly: a new changeover method is still awkward in week one; only after a few months do you see the full gain.',
@@ -2362,18 +2354,18 @@ export default {
           why: '5% − 3% = 2 percentage points; 2% of 3,000,000 = 60,000 pieces; 60,000 × €0.40 = €24,000 a year.',
         },
         {
-          q: 'A changeover project delivers a cart, a training and a new standard and achieves a saving of € 30,000 a year. Which of these is the outcome, and not an output or benefit?',
+          q: 'A project had to make changing over a machine faster. You want to know whether the operators have really started working differently because of the project. What shows you that?',
           options: [
-            'The new changeover cart the project built for line 2 and handed over',
-            'A saving of € 30,000 a year on scrapped material, as the controller sees it',
-            'The training that the operators took last month in the classroom',
-            'That the operators do every changeover to the new standard',
+            'There is a new cart with tools ready at the machine',
+            'The controller counts a saving of € 30,000 a year',
+            'The whole team took a training course last month',
+            'The operators follow the new steps at each changeover',
           ],
-          answer: 'That the operators do every changeover to the new standard',
-          why: 'An outcome is changed behaviour. The cart and the training are output; the saving is the benefit.',
+          answer: 'The operators follow the new steps at each changeover',
+          why: 'A cart and a training course are what the project delivered: that is the output. People can receive those and still carry on in the old way. That they work differently is the outcome. After that comes the benefit, the money, but that can have another cause too.',
         },
         {
-          q: 'The project delivers in March, but the benefit only comes in over the months after. Who should be the benefit owner?',
+          q: 'Your project ends in March, but the gain it should bring (the benefit) only comes in the months after. Who should be the owner of that gain?',
           options: [
             'The consultant who led the project and knows the figures best',
             'The sponsor or manager in the line who steers the process',
@@ -2397,25 +2389,25 @@ export default {
       ],
       practice: [
         {
-          q: 'A project for a new planning is finished. Match each example to its step in the chain.',
+          q: 'A project for a new way of planning is finished. Match each example to the right name: output, outcome or benefit.',
           kind: 'match',
           pairs: [
             ['A planning board and a training for the planners', 'Output'],
             ['The planners work from the board every day', 'Outcome'],
             ['Two percentage points fewer late deliveries', 'Benefit'],
           ],
-          why: 'What the project delivers is output, the changed way of working is the outcome, and the measurable improvement that follows is the benefit.',
+          why: 'A board on the wall changes nothing yet. Fewer deliveries can be late once the planners work with it. So after a project, do not just ask whether the board is there, but also whether it is used and what that brought.',
         },
         {
-          q: 'You want a benefit to stick. Put the steps in the right order.',
+          q: 'After your project you want to be able to show that the gain is still there months later. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'Record the baseline with a fixed definition',
-            'Agree the measurement moment and the benefit owner',
+            'Record where things stand now (the baseline), with a fixed definition',
+            'Agree who will steer against that baseline and when you measure again',
             'Measure after three and after six months against the baseline',
-            'Have the benefit owner report the difference to the sponsor',
+            'Have the person steering it report the difference to the sponsor',
           ],
-          why: 'First the starting point and the agreements, then the measurement, and only then the difference. Without a baseline or an owner there is nothing to compare or steer.',
+          why: 'First the starting point, then the agreements on who steers and when you measure, then the measurement and only then the difference. Without a baseline or an owner there is nothing to compare or steer.',
         },
       ],
       situation: {
@@ -2574,10 +2566,10 @@ export default {
             'So that the controller can include the saving in their own budget',
           ],
           answer: 'So that the figure is credible when someone in the steering group probes',
-          why: 'A figure that the finance side has approved survives critical questions; a figure from your own spreadsheet becomes a discussion about assumptions.',
+          why: 'If someone asks where the amount comes from, the controller can say that it is right. If it is only in your own spreadsheet, the whole meeting is about your assumptions.',
         },
         {
-          q: 'A kaizen frees two operators and the controller wants to make the saving hard. What fits Lean?',
+          q: 'Thanks to an improvement (a kaizen) two operators are no longer needed on a line. The controller wants the saving to become real money. What do you do with the two if you work the Lean way?',
           options: [
             'Dismiss them, because then the saving is hard straight away',
             'Deploy them on growth, open vacancies or an improvement team',
@@ -2597,20 +2589,20 @@ export default {
             ['A machine you don’t have to buy', 'Cost avoidance'],
             ['Hours on a machine that come free but earn nothing yet', 'Freed capacity'],
           ],
-          why: 'What disappears from the costs is hard, what you don’t have to spend is cost avoidance, and what comes free but is not used is freed capacity.',
+          why: 'Ask yourself whether less money will really go out than now. With less overtime it will, and you see that in the books. A machine you do not buy does not lower today’s costs. Free hours bring something in once you do extra work with them.',
         },
         {
-          q: 'A project reduces scrap and overtime, cancels a rented warehouse and frees an hour of machine time a day. Which items are hard savings? Select all the right answers.',
+          q: 'Your project has produced five things. The controller counts something as a hard saving when the company spends less money on it than last year. Which ones count? Select all that apply.',
           kind: 'all',
           options: [
-            'Less material thrown away through less scrap',
-            'An extra hour of machine time a day',
-            'Less overtime paid',
-            'The second press that no longer needs to be bought',
-            'The cancelled rent of the extra warehouse',
+            'Less material is thrown away',
+            'A machine has an hour to spare per day',
+            'Less overtime is paid',
+            'A second press, which was planned, is no longer needed',
+            'The rent of an extra warehouse has been cancelled',
           ],
-          answers: ['Less material thrown away through less scrap', 'Less overtime paid', 'The cancelled rent of the extra warehouse'],
-          why: 'Less material, less overtime and a cancelled rent really fall in the costs. Freed machine time and a press you don’t have to buy are soft savings.',
+          answers: ['Less material is thrown away', 'Less overtime is paid', 'The rent of an extra warehouse has been cancelled'],
+          why: 'Material, overtime and rent were on last year’s bill and are lower now. The second press had not been paid for yet, so spending does not fall because of it. And an hour of machine time turns into money when you make and sell something with it.',
         },
       ],
       situation: {
@@ -2651,7 +2643,7 @@ export default {
       title: 'Reflecting: hansei and the after-action review',
       pre: [
         {
-          q: 'The project nearly reached its goal and the client is satisfied. The sponsor wants to close without a review. What still belongs to it according to hansei?',
+          q: 'Your project nearly reached its goal and the client is satisfied. The sponsor wants to close without looking back. What should still be done in a good closure?',
           hint: 'Ask what each option leaves the team with for its next project.',
           options: [
             'Nothing more, because reflecting is for projects that failed',
@@ -2660,12 +2652,13 @@ export default {
             'A satisfaction survey with the client to prove the success',
           ],
           answer: 'Honestly looking at what could have been better, even if it went well',
-          why: 'Hansei is reflection on your own shortcomings, especially after a success. A party or satisfaction survey celebrates or proves, but teaches nothing.',
+          why: 'In Japan this is called hansei: looking honestly at your own shortcomings, also after a success. A party or a satisfaction survey celebrates or proves something, but you learn nothing from it.',
         },
       ],
       parts: [
         {
           id: 'aar',
+          model: { id: 'pm.land.hansei.aar', after: 1 },
           title: 'Four questions afterwards',
           teach: [
             'A project nearly reaches its goal and the client is satisfied. Still, looking at what could have been better is hansei, Japanese for reflection. It is honestly looking at what you yourself could have done better, even when it went well. In The Toyota Way (2004) Jeffrey Liker describes it as a core of a learning organisation, next to kaizen. At Toyota it is often said that “no problem” is itself a problem.',
@@ -2679,7 +2672,6 @@ export default {
             'Think of a rowing crew that wins a race but still looks back at the times afterwards. Even in a won race things went wrong that the opponent can still use. Whoever does not look, does not notice.',
             'Think of a captain who goes through the logbook after a crossing. What was the route, what was actually sailed, why does it not match, and what do we do differently next trip? Most of the time goes to that last one.',
           ],
-          pictures: [{ id: 'pm.land.hansei.review', alt: 'The four questions of an after-action review, in order.' }],
           ask: ['r0', 'c0'],
         },
         {
@@ -2727,7 +2719,7 @@ export default {
           ],
           example: {
             kind: 'faded',
-            text: 'At a grid operator you close the readiness check project in the North region: a checklist with which planners check beforehand whether a job can really go ahead. Target: the share of cancelled jobs from 20% to 8%. Result: 10%. The client is happy. Two things went differently from plan: the work preparers only came on board after they were allowed to revise the checklist themselves, which cost six weeks; and in the summer it slipped back for a while because the stand-in planners hadn’t been trained.\n\nYou run a one-hour after-action review with the planning team leader, two work preparers and the sponsor.',
+            text: 'At a grid operator you close the readiness check project in the North region: a checklist planners use to check beforehand whether a job can really go ahead. Target: the share of cancelled jobs from 20% to 8%. Result: 10%. The client is happy. Two things deviated from plan: the work preparers only came on board after they were allowed to revise the checklist themselves, which cost six weeks; and it slipped back in summer because stand-in planners were untrained.\n\nYou run a one-hour after-action review with the planning team leader, two work preparers and the sponsor.',
             ask: 'Go through the four questions: what would you expect to hear for each, and which learning points do you take away?',
             reveal: 'What was supposed to happen: 8% cancelled jobs, with the check in use by week 6. What actually happened: 10%, and the check only settled into the work by week 12. Why: the work preparers were involved too late, and stand-ins weren’t in the training plan.\n\nWhat differently, half the hour: on the next project the people who do the work co-design the checklist from week 1; and stand-ins and holiday staff are in the training timetable by default. Each learning point gets an owner: the first you, the second the planning team leader. And you start yourself: “I should have gone to the work preparers sooner.”',
           },
@@ -2737,10 +2729,10 @@ export default {
       said: 'What you hear in projects: “We nearly hit the target, everyone’s happy. Why would we still review it?”',
       recall: [
         {
-          q: 'In an after-action review someone says: “It was because the replacements were not trained.” Which question of the review does that remark belong to?',
+          q: 'A trial has failed and you look back together, with four questions on the board. Someone says: “The replacements were not trained.” Under which question do you write that?',
           options: ['What was supposed to happen?', 'What actually happened?', 'What do we keep and what do we do differently?', 'Why was there a difference?'],
           answer: 'Why was there a difference?',
-          why: 'First the plan, then reality, then why they differ, and finally what you do differently. The remark explains a difference; the improvement belongs to the fourth question.',
+          why: 'The remark names a cause. Under “what actually happened” goes what you saw, such as 18 orders instead of 30. If you keep those two apart, you go on looking for causes longer. What you do about it, such as training replacements, comes with the last question.',
         },
         {
           q: 'After a project the review produces four proposals. Which learning point is the most usable?',
@@ -2754,7 +2746,7 @@ export default {
           why: 'Concrete, doable and with an owner. The other three are true, but too vague to change anything in the standard, the checklist or the timetable.',
         },
         {
-          q: 'You are writing the project’s A3 report and are at the reflection on what worked and what did not. In which boxes do you put it?',
+          q: 'You sum up your project on one A3 sheet with boxes, from the problem through the cause to what happens next. Where on that sheet do you write down what did and did not work?',
           options: [
             'At the top, with the description of the problem and the goal',
             'In the middle, with the analysis of the cause and the whys',
@@ -2765,15 +2757,15 @@ export default {
           why: 'Reflection belongs to the Check and Act of PDCA: what worked, what did not, and what it means for next time. On a separate sheet it comes loose from the story.',
         },
         {
-          q: 'After a two-hour line stop the team leader wants to hold an after-action review. When and with whom does the team get the most out of it?',
+          q: 'A production line stood still for two hours. The team leader wants to learn from what happened in a short talk. When and with whom do they learn the most?',
           options: [
-            'Once a year, in one big review with the departments together',
-            'Straight after the line stop, with the people who were there',
-            'At the end of the project, led by the consultant',
-            'As soon as the monthly report after the line stop shows a red KPI figure',
+            'Once a year, with the departments together, so that you see patterns',
+            'The same day, with the people who were there when the line stopped',
+            'At the end of the project, with the consultant leading the talk',
+            'When the monthly report is there, with the figures of the stop',
           ],
-          answer: 'Straight after the line stop, with the people who were there',
-          why: 'Memory is still fresh and whoever was there knows what really happened. Short reviews after an event make reflection a habit of the line.',
+          answer: 'The same day, with the people who were there when the line stopped',
+          why: 'After a few weeks nobody remembers who saw what and in which order. Those who were there still know it today. Figures in a report say how long the line stood still, not why. Such a talk is called an after-action review.',
         },
       ],
       practice: [
@@ -2786,7 +2778,7 @@ export default {
             ['The cart wasn’t ready, so we looked for material', 'Why was there a difference?'],
             ['From now on the cart is on the checklist', 'What do we keep and what do we do differently?'],
           ],
-          why: 'The four questions run from plan to reality, to the reason for the difference, and finally to what you change.',
+          why: 'First you put the plan next to what happened: 30 against 70 minutes. Then you know which difference you have to explain. The cart was not ready, so from now on it goes on the checklist. If you start with the reason straight away, people talk about different things.',
         },
         {
           q: 'After a line stop the team leader wants to learn. Put the steps of a short review in the right order.',
@@ -2797,7 +2789,7 @@ export default {
             'Look together for why there was a difference',
             'Put a learning point with an owner into the standard',
           ],
-          why: 'First the people who were there, then the gap between plan and reality, then the cause, and only then the improvement that goes into the standard.',
+          why: 'Without the people who were there you do not know what really happened. If you look for causes before the difference is clear, people each talk about something else. And a lesson without a cause probably solves the wrong thing.',
         },
       ],
       situation: {
@@ -2850,6 +2842,7 @@ export default {
       parts: [
         {
           id: 'copy',
+          model: { id: 'pm.land.yokoten.copy', after: 1 },
           title: 'Copy and improve',
           teach: [
             'Line 1 has a changeover method that works. How do you get it to lines 2, 3 and 4? Yokoten is a Japanese word the Lean Enterprise Institute describes as spreading ideas and improvements horizontally across a company. Horizontally means: from line to line and site to site, between peers, not only from the top down. At Toyota it mainly means teams going to look at each other.',
@@ -2906,19 +2899,19 @@ export default {
       said: 'What you hear in projects: “It works in North. Just send that checklist to the other regions and we’re done.”',
       recall: [
         {
-          q: 'Region South wants to take over the readiness check from North. The planner says: “Then we simply send their sheet.” What do Lean people mean by “copy and improve”?',
+          q: 'In region North they use a checklist before every job to see that everything is ready. Region South wants that too. The planner says: “Then we simply send their sheet.” What do Lean people mean by “copy and improve”?',
           hint: 'Ask how North came to that sheet in the first place.',
           options: [
             'Take over North’s checklist as it is, so the regions share one way of working',
             'Take over the thinking behind it and adapt the checklist to your own jobs',
-            'Improve the checklist on the model line first and then send it to South',
+            'Improve the checklist in North first and send it to South after that',
             'Take North as the norm and hold South to account if the figures lag',
           ],
           answer: 'Take over the thinking behind it and adapt the checklist to your own jobs',
-          why: 'Each line is different; whoever understands the why can adapt the solution well. Improving the model line first is sensible, but it is not what “copy and improve” means.',
+          why: 'Every region is different; whoever understands the why can adapt the solution well. Improving it in North first is sensible, but that is not what “copy and improve” means.',
         },
         {
-          q: 'The director wants to roll out from line 1 next quarter, which has had green figures for two weeks. When is line 1 ready as a model line?',
+          q: 'The director wants to bring the new way of working on line 1 to other lines next quarter. Line 1 has had good figures for two weeks. When can line 1 serve as the example for the rest?',
           hint: 'Others will copy what line 1 does. What would you regret having copied?',
           options: [
             'Once the first good weeks are over and the figures stay green',
@@ -2931,19 +2924,19 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Region East wants to join the readiness check but has no local owner. What is the best approach?',
+          q: 'Region East also wants to check before every job that everything is ready, as an example region already does. In East there is nobody yet who will own this. What is the best approach?',
           options: [
             'First arrange an owner; until then the roll-out waits there',
             'Start anyway; the owner will appear by themselves once it works',
-            'Make the team leader of the model line owner for the time being',
+            'Make the team leader of the example region owner for the time being',
             'Let the project team run it there until someone is found',
           ],
           answer: 'First arrange an owner; until then the roll-out waits there',
-          close: 'Make the team leader of the model line owner for the time being',
-          why: 'Without a local owner it falls over as soon as the project team leaves. The team leader of the model line (runner-up) wins when that is explicitly temporary, with an end date and a named local successor; otherwise they stay on loan.',
+          close: 'Make the team leader of the example region owner for the time being',
+          why: 'Without a local owner it falls over as soon as the project team leaves. The team leader of the example region is second best: that only works if it is explicitly temporary, with an end date and a named successor in East.',
         },
         {
-          q: 'The director proposes asking a central department to collect the improvements. According to the Lean Enterprise Institute, what is the core of yokoten?',
+          q: 'You want other lines to learn from a good improvement. The director proposes having a central department collect them all. Lean calls taking over improvements yokoten. What is its core according to the Lean Enterprise Institute?',
           hint: 'For each option, ask who ends up doing their work differently.',
           options: [
             'A central department that approves and prescribes improvements',
@@ -2957,25 +2950,25 @@ export default {
       ],
       practice: [
         {
-          q: 'You explain yokoten to a director. Match each description to the term.',
+          q: 'You explain to a director how to take an improvement from one line to another. Match each description to the term.',
           kind: 'match',
           pairs: [
             ['Taking over the thinking behind a solution and adapting it to your own line', 'Copy and improve'],
             ['A line where the new way runs stably, as an example', 'Model line'],
             ['A local owner, a baseline and time for training', 'Roll-out readiness'],
           ],
-          why: 'Copy and improve is about the thinking, the model line is the stable example, and roll-out readiness says whether a line is ready to join.',
+          why: 'If you take over a solution without knowing why it works, it often does not fit, because no two lines are the same. On a model line people can go and look and ask questions. And without an owner or time for training a new line soon slips back, so you check that beforehand.',
         },
         {
-          q: 'The check runs stably on line 1. Put the steps to bring it to a next line in the right order.',
+          q: 'On line 1 they use a short checklist before every job to see that everything is ready, and it has worked well for months. You now want to introduce it on a second line. Put the steps in the right order.',
           kind: 'order',
           items: [
             'Check whether the new line is ready: owner, baseline, known differences and time',
-            'Have the team leader spend a few days on the model line',
+            'Have the team leader of the new line spend a few days on line 1',
             'Let the line adapt the solution to its own machines and products',
-            'Learn from this wave and plan the next one',
+            'Learn from this roll-out and then plan the next line',
           ],
-          why: 'First readiness, then seeing it on the model line, then adapting it to their own line, and only after that the next wave.',
+          why: 'If the new line lacks an owner or time, going along on line 1 is a waste of effort. Someone who has seen the work there understands why it is done like that and can adapt it well. And once it runs, you know what to do differently on the next line.',
         },
       ],
       situation: {

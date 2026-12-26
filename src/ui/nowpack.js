@@ -3,13 +3,12 @@
 import { h, rowCard } from './dom.js';
 import { ico } from './icons.js';
 import { reelPager } from './reelpager.js';
-import { roomClass } from '../core/reel.js';
 import { swipeSeen, markSwipeSeen } from './guide.js';
 import { helpBlock } from './lesson.js';
 import { MODULES, isComing } from '../content/courses/index.js';
 import { nowSite } from '../content/courses/nowsources.js';
 import { blockVersion } from '../core/unclear.js';
-import { NOW_SOURCE, openNow, visibleItems, packAge, isOld, readItems, applyNowItem, withdrawnRead } from '../core/now.js';
+import { NOW_SOURCE, openNow, livePacks, visibleItems, packAge, isOld, readItems, applyNowItem, withdrawnRead } from '../core/now.js';
 
 const source = (app) => app.nowSource || NOW_SOURCE;
 const open = (app, wanted) => openNow(source(app), app.state, app.today(), wanted);
@@ -31,16 +30,23 @@ const oldLine = (app, packs, pack) => {
 
 const sentence = (s) => s.charAt(0).toUpperCase() + s.slice(1);
 
-// The card on the subject home. Empty until the index is there; `ready` resolves when it is filled.
+// The card on the subject home; `ready` resolves when it is filled. With nothing live to read it stays empty and is
+// not drawn (.now-home:empty).
 export function nowCard(app) {
   const t = app.t;
-  // Its place is kept while the pack is on its way: the next step below it does not jump under his thumb.
-  const box = h('div', { class: 'now-home loading' });
-  box.ready = open(app).then(({ pack, failed }) => {
+  const box = h('div', { class: 'now-home' });
+  const src = source(app);
+  // With a live pack its place is kept while it loads: the next step below it does not jump under his thumb.
+  const index = async () => {
+    const list = await src.index();
+    if (livePacks(list, app.today()).length) box.classList.add('loading');
+    return list;
+  };
+  box.ready = openNow({ ...src, index }, app.state, app.today()).then(({ pack, failed }) => {
     box.classList.remove('loading');
     if (failed) return;
     const items = visibleItems(pack, app.today());
-    if (!items.length) { box.append(h('p', { class: 'muted small now-soon' }, `${t('nowTitle')}: ${t('nowSoon')}`)); return; }
+    if (!items.length) return;
     const done = items.filter((i) => readItems(app.state, pack.id).has(i.id)).length;
     const old = isOld(pack, app.today());
     const meta = join(done ? t('nowProgress', done, items.length) : old ? null : t('nowNew'), t('nowCard', items.length, fmt(app, pack.expires)), old ? age(app, pack) : null);
@@ -103,7 +109,7 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
   }
 
   function deck(packs, pack, items, at) {
-    main.className = `screen lesson reel-on now-screen ${roomClass()}`.trim();
+    main.className = 'screen lesson reel-on now-screen room';
     main.setAttribute('data-step', '1'); // back goes to the list first
     // The pager of the lesson cards, with their one-time hint of the swipe.
     pager = reelPager(app, {
@@ -114,7 +120,7 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
     pager.go(at, { instant: true });
     main.append(h('p', { class: 'now-age muted small' }, ageLine(app, pack)), ...[oldLine(app, packs, pack)].filter(Boolean), pager.el);
     if (typeof pager.el.getBoundingClientRect === 'function' && main.style && typeof main.style.setProperty === 'function') {
-      main.style.setProperty('--reel-offset', `${Math.round(pager.el.getBoundingClientRect().top + (window.scrollY || 0) + (roomClass() ? 0 : 16))}px`);
+      main.style.setProperty('--reel-offset', `${Math.round(pager.el.getBoundingClientRect().top + (window.scrollY || 0))}px`);
     }
   }
 

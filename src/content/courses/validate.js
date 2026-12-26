@@ -6,6 +6,7 @@ import { KINDS, kindOf, gapKey } from '../../core/questionkinds.js';
 import { KINDS as PICTURE_KINDS, pictureLabels } from '../../ui/picture.js';
 import { checkChart, chartWords, checkChartQuestion, hasChart } from '../../core/chart.js';
 import { flatLesson } from '../../core/micro.js';
+import { splitExample, EXAMPLE_WORDS } from '../../core/reel.js';
 import { DRILLS } from '../../core/progress.js';
 import { drillPrompt } from '../../core/lessondrill.js';
 import promptsEn from '../prompts.en.js';
@@ -101,6 +102,24 @@ function checkPushback(p, at, errs) {
   if (!Array.isArray(p.rubric) || p.rubric.length !== 3 || !p.rubric.every(str)) errs.push(`${at}: pushback rubric needs exactly 3 lines`);
 }
 
+// A long example on two cards: `split` = the first words of the second, standing once in the text after its start.
+function checkSplit(ex, at, errs) {
+  const halves = splitExample(ex);
+  if (halves.length !== 2) { errs.push(`${at}: example split must be words that stand once in the example text, after its start`); return; }
+  if (!/[.!?][”"’')]*$/.test(halves[0])) errs.push(`${at}: the first card of the example must end with a whole sentence`);
+  halves.forEach((half, k) => {
+    const n = words(half) + (k === 1 && ex.kind === 'faded' ? words(ex.ask || '') : 0);
+    if (n > EXAMPLE_WORDS) errs.push(`${at}: the ${k ? 'second' : 'first'} card of the example has ${n} words (max ${EXAMPLE_WORDS})`);
+  });
+}
+
+// en and nl split the same example, and only one that is too long for one card in at least one of them.
+function checkSplitParity(a, b, errs) {
+  const [x, y] = [a, b].map((l) => flatLesson(l).example || {});
+  if (('split' in x) !== ('split' in y)) { errs.push(`${a.id}: example split in one language only`); return; }
+  if ('split' in x && [x, y].every((ex) => words(ex.text || '') + words(ex.ask || '') <= EXAMPLE_WORDS)) errs.push(`${a.id}: example split is not needed, the example fits one card (max ${EXAMPLE_WORDS} words)`);
+}
+
 // tier: the lesson's level, from its place in a topic, else the module level.
 export function checkLesson(l, meta, lang, errs, tier = meta.level) {
   const at = `${lang} ${l.id}`;
@@ -126,6 +145,7 @@ export function checkLesson(l, meta, lang, errs, tier = meta.level) {
   if (ex.kind === 'worked' && tier >= 3) errs.push(`${at}: level 3–4 uses a faded example`);
   if (!str(ex.text)) errs.push(`${at}: example text missing`);
   if (ex.kind === 'faded' && !(str(ex.ask) && str(ex.reveal))) errs.push(`${at}: faded example needs ask and reveal`);
+  if ('split' in ex) checkSplit(ex, at, errs);
   if (!str(l.said)) errs.push(`${at}: said missing`);
   // the kernzin (17 Nov): optional during the rollout (tests/gist.test.js), one sentence of at most 25 words
   if ('gist' in l && !(str(l.gist) && words(l.gist) <= 25 && /[.!?]$/.test(l.gist.trim()))) errs.push(`${at}: gist must be one sentence of at most 25 words`);
@@ -258,25 +278,35 @@ function checkKindMix(l, at, errs) {
 export const VOICE_KINDS = ['read', 'hold', 'glide', 'free', 'shadow', 'reply'];
 export const VOICE_LINES = [1, 3];
 export const VOICE_LINE_CHARS = 160;
+// reply and free: the few facts he needs while he talks stay on screen, also after his first answer.
+export const VOICE_TEXT_WORDS = 40;
 export const VOICE_MEASURES = ['pauses', 'pace', 'phrases', 'pitch', 'volume', 'endings', 'phonation'];
-export const VOICE_CHECKS = ['calmPace', 'pauseAtMarks', 'pauseAtKey', 'fewFillers', 'wholePhrases', 'slowKey', 'twoCounts', 'clearEnd', 'heardBack', 'steadyTone', 'keyWord', 'fallEnd', 'lowerSlower', 'moreMelody', 'easyBreath', 'breathAtPauses', 'calmStart', 'frontHum', 'clearWords', 'strongEnd', 'carries', 'fitsRoom', 'together', 'coreFirst', 'thenQuiet', 'noShrink', 'heldLine', 'oneRequest'];
+export const VOICE_CHECKS = ['calmPace', 'pauseAtMarks', 'pauseAtKey', 'fewFillers', 'wholePhrases', 'slowKey', 'twoCounts', 'clearEnd', 'heardBack', 'steadyTone', 'keyWord', 'fallEnd', 'lowerSlower', 'moreMelody', 'easyBreath', 'breathAtPauses', 'calmStart', 'frontHum', 'clearWords', 'strongEnd', 'carries', 'fitsRoom', 'together', 'coreFirst', 'thenQuiet', 'noShrink', 'heldLine', 'oneRequest', 'endPoint', 'decisionSaid', 'calmerThanFelt', 'cameBack', 'namedAssumption', 'knowThink', 'gaveBack', 'noFix', 'oneOpen', 'hisWord'];
+// reply: seconds of his first answer after which the second line comes by itself.
+export const VOICE_CUT_IN = [5, 30];
 export const VOICE_COMPARE = ['previous', 'baseline', 'none'];
 export const VOICE_SECONDS = [5, 120];
 
+const shortPlain = (x) => str(x) && words(x) <= VOICE_TEXT_WORDS && !/[<>|\n]|\*\*/.test(x);
 export function checkVoice(v, w, errs, { maxChecks = 3 } = {}) {
   if (!v || typeof v !== 'object' || Array.isArray(v)) { errs.push(`${w}: voice must be an object`); return; }
   if (!VOICE_KINDS.includes(v.kind)) errs.push(`${w}: voice kind must be one of ${VOICE_KINDS.join(', ')}`);
   if ((v.kind === 'read' || v.kind === 'shadow') && !str(v.text)) errs.push(`${w}: a ${v.kind} voice part needs text`);
-  if (v.kind !== 'read' && v.kind !== 'shadow' && 'text' in v) errs.push(`${w}: only read and shadow take text`);
+  if ('text' in v && (v.kind === 'reply' || v.kind === 'free')) {
+    if (!shortPlain(v.text)) errs.push(`${w}: the text of a ${v.kind} voice part is plain text of at most ${VOICE_TEXT_WORDS} words`);
+  } else if ('text' in v && v.kind !== 'read' && v.kind !== 'shadow') errs.push(`${w}: only read, shadow, reply and free take text`);
   if (v.kind === 'reply') {
     const l = v.lines;
     if (!Array.isArray(l) || l.length < VOICE_LINES[0] || l.length > VOICE_LINES[1] || !l.every((x) => str(x) && x.length <= VOICE_LINE_CHARS && !/[<>|\n]|\*\*/.test(x))) errs.push(`${w}: a reply voice part needs ${VOICE_LINES[0]} to ${VOICE_LINES[1]} lines of plain text, at most ${VOICE_LINE_CHARS} characters each`);
-  } else if ('lines' in v) errs.push(`${w}: only reply takes lines`);
+    if ('earFirst' in v && v.earFirst !== true) errs.push(`${w}: voice earFirst must be true`);
+    if ('after' in v && !shortPlain(v.after)) errs.push(`${w}: voice after is plain text of at most ${VOICE_TEXT_WORDS} words`);
+    if ('cutIn' in v && !(Number.isInteger(v.cutIn) && v.cutIn >= VOICE_CUT_IN[0] && v.cutIn <= VOICE_CUT_IN[1] && v.cutIn < v.seconds && Array.isArray(l) && l.length > 1)) errs.push(`${w}: voice cutIn is a whole number of seconds from ${VOICE_CUT_IN[0]} to ${VOICE_CUT_IN[1]}, less than the take, in a reply with a second line`);
+  } else for (const k of ['lines', 'earFirst', 'cutIn', 'after']) if (k in v) errs.push(`${w}: only reply takes ${k}`);
   if (!(Number.isInteger(v.seconds) && v.seconds >= VOICE_SECONDS[0] && v.seconds <= VOICE_SECONDS[1])) errs.push(`${w}: voice seconds must be a whole number from ${VOICE_SECONDS[0]} to ${VOICE_SECONDS[1]}`);
   if (!Array.isArray(v.measure) || !v.measure.length || !v.measure.every((m) => VOICE_MEASURES.includes(m)) || !distinct(v.measure)) errs.push(`${w}: voice measure must list known measures (${VOICE_MEASURES.join(', ')})`);
   if (!Array.isArray(v.check) || !v.check.length || v.check.length > maxChecks || !v.check.every((c) => VOICE_CHECKS.includes(c)) || !distinct(v.check)) errs.push(`${w}: voice check must list 1 to ${maxChecks} known self-check items (${VOICE_CHECKS.join(', ')})`);
   if ('compare' in v && !VOICE_COMPARE.includes(v.compare)) errs.push(`${w}: voice compare must be one of ${VOICE_COMPARE.join(', ')}`);
-  for (const k of Object.keys(v)) if (!['kind', 'text', 'lines', 'seconds', 'measure', 'check', 'compare', 'baseline'].includes(k)) errs.push(`${w}: unknown voice field ${k}`);
+  for (const k of Object.keys(v)) if (!['kind', 'text', 'lines', 'earFirst', 'cutIn', 'after', 'seconds', 'measure', 'check', 'compare', 'baseline'].includes(k)) errs.push(`${w}: unknown voice field ${k}`);
   if ('baseline' in v && v.baseline !== true) errs.push(`${w}: voice baseline must be true`);
 }
 
@@ -301,10 +331,10 @@ export function checkVoiceModule(en, nl, meta) {
     const a = ((en && en.lessons) || []).find((l) => l && l.id === id);
     const b = ((nl && nl.lessons) || []).find((l) => l && l.id === id);
     if (!a || !b || !Array.isArray(a.parts) || !Array.isArray(b.parts)) continue;
-    const shape = (l) => JSON.stringify(l.parts.map((p) => (p.voice ? [p.voice.kind, p.voice.seconds, p.voice.measure, p.voice.check, p.voice.compare || null, !!p.voice.baseline] : null)));
-    if (shape(a) !== shape(b)) errs.push(`${id}: voice parts differ between en and nl (kind, seconds, measure, check, compare and baseline must match)`);
-    const drills = (l) => JSON.stringify(l.parts.map((p) => (p.drill ? [p.drill.id, p.drill.promptId] : null)));
-    if (drills(a) !== drills(b)) errs.push(`${id}: drill parts differ between en and nl (the part, the drill id and the promptId must match)`);
+    const shape = (l) => JSON.stringify(l.parts.map((p) => (p.voice ? [p.voice.kind, p.voice.seconds, p.voice.measure, p.voice.check, p.voice.compare || null, !!p.voice.baseline, 'text' in p.voice, !!p.voice.earFirst, p.voice.cutIn || null, 'after' in p.voice] : null)));
+    if (shape(a) !== shape(b)) errs.push(`${id}: voice parts differ between en and nl (kind, seconds, measure, check, compare, baseline, earFirst, cutIn, and having a text or an after must match)`);
+    const drills = (l) => JSON.stringify(l.parts.map((p) => (p.drill ? [p.drill.id, p.drill.promptId, p.drill.frameKnown === true] : null)));
+    if (drills(a) !== drills(b)) errs.push(`${id}: drill parts differ between en and nl (the part, the drill id, the promptId and frameKnown must match)`);
   }
   return errs;
 }
@@ -322,6 +352,7 @@ export function checkSetPiece(en, nl, meta) {
     checkVoice(p.voice, at, errs, { maxChecks: 4 });
     const v = p.voice || {};
     if (v.kind !== 'free' || (v.compare && v.compare !== 'none') || 'baseline' in v) errs.push(`${at}: the voice block is free, compares with nothing and is no baseline`);
+    if ('text' in v) errs.push(`${at}: the voice block has no text; the task says it`);
     if (Array.isArray(v.check) && v.check.length < 2) errs.push(`${at}: needs 2 to 4 self-check items`);
   }
   const a = en && en.setPiece;
@@ -337,8 +368,9 @@ export function checkDrill(p, w, errs) {
   if ('voice' in p) errs.push(`${w}: a part has a voice or a drill, not both`);
   if (p.film) errs.push(`${w}: a film part cannot start a drill`);
   if (!d || typeof d !== 'object' || Array.isArray(d)) { errs.push(`${w}: drill must be an object { id, promptId }`); return; }
-  for (const k of Object.keys(d)) if (k !== 'id' && k !== 'promptId') errs.push(`${w}: unknown drill field ${k}`);
+  for (const k of Object.keys(d)) if (k !== 'id' && k !== 'promptId' && k !== 'frameKnown') errs.push(`${w}: unknown drill field ${k}`);
   if (!DRILLS.includes(d.id)) { errs.push(`${w}: drill id must be one of ${DRILLS.join(', ')}`); return; }
+  if ('frameKnown' in d && (d.frameKnown !== true || d.id !== 'frame')) errs.push(`${w}: frameKnown is true, and only on the frame drill`);
   const missing = [['en', promptsEn], ['nl', promptsNl]].filter(([, content]) => !drillPrompt(d, content)).map(([lang]) => lang);
   if (missing.length) errs.push(`${w}: drill prompt ${JSON.stringify(d.promptId)} cannot be rebuilt in ${missing.join(', ')}`);
 }
@@ -861,6 +893,7 @@ export function validateModule(en, nl, meta, opts = {}) {
     const a = ((en && en.lessons) || []).find((l) => l.id === id);
     const b = ((nl && nl.lessons) || []).find((l) => l.id === id);
     if (!a || !b) continue;
+    checkSplitParity(a, b, errs);
     if ((a.recall || []).length !== (b.recall || []).length) errs.push(`${id}: recall counts differ between en and nl`);
     if ((a.pre || []).length !== (b.pre || []).length) errs.push(`${id}: pre counts differ between en and nl`);
     if ((a.practice || []).length !== (b.practice || []).length) errs.push(`${id}: practice counts differ between en and nl`);
@@ -1064,6 +1097,10 @@ export async function runAll() {
   const whyPending = JSON.parse(fs.readFileSync(new URL(WHY_FILE, root), 'utf8')).lessons;
   const whyFound = new Map(); // split lessons without their full why
   report('fields', checkFields(FIELDS, MODULES));
+  const { allModels, checkModuleModels } = await import('./validatemodels.js');
+  const models = await allModels(fs);
+  const cardIds = new Set(Object.values(models).flatMap(Object.keys));
+  report('model files', Object.keys(models).filter((id) => !MODULES.some((m) => m.id === id && !m.coming)).map((id) => `models/${id}.js: no such open module`));
   for (const subject of ALL_SUBJECTS) {
     const map = mapFor(subject);
     if (!map) continue;
@@ -1077,6 +1114,7 @@ export async function runAll() {
     const raw = async (lang) => (await import(`./${m.subject}/${m.id.split('.')[1]}.${lang}.js`)).default;
     const errs = [...checkIntro(m), ...checkComing(m), ...checkRetiring(m), ...validateModule(await raw('en'), await raw('nl'), m, { whyPending })]; // validateModule includes checkTopics
     errs.push(...checkModulePictures(en, nl, fs.existsSync(new URL(`src/content/courses/pictures/${m.id}.js`, root)) ? await loadPictures(m.id) : null, m.id)); // v18 G1
+    errs.push(...checkModuleModels(en, nl, models[m.id] || null, m.id, cardIds)); // the model cards
     for (const lang of [en, nl]) {
       for (const l of lang.lessons.filter((x) => x.figure)) {
         if (!fs.existsSync(new URL(`src/content/courses/figures/${l.figure}.html`, root))) errs.push(`${l.id}: figure ${l.figure} missing`);

@@ -4,7 +4,7 @@
 import { h, DRILL_ICON } from './dom.js';
 import { ico } from './icons.js';
 import { MODULES } from '../content/courses/index.js';
-import { drillPrompt, lessonDrill, cleanVisit, setVisit, lessonTarget, resumeTarget } from '../core/lessondrill.js';
+import { drillPrompt, howKey, lessonDrill, cleanVisit, setVisit, lessonTarget, resumeTarget } from '../core/lessondrill.js';
 
 const IN_ROUND = ['round', 'feedback'];
 export const inRound = (screen) => IN_ROUND.includes(screen);
@@ -32,12 +32,6 @@ export function startSayItDrill(app, lesson) {
   app.lessonRound = { subject: 'speak', lessonId: lesson.id, back: false };
   app.go('round', { prompt: found.prompt, modifier: null });
   return true;
-}
-
-// The round is saved: the part is done, however the round is left after this.
-export function drillRoundSaved(app) {
-  const v = cleanVisit(app.state.ui && app.state.ui.drillVisit);
-  if (v && app.lessonRound && app.lessonRound.back && v.lessonId === app.lessonRound.lessonId) app.setState(setVisit(app.state, { ...v, done: true }));
 }
 
 // Where a lesson round goes when it ends or is left: the lesson it came from, else home.
@@ -74,7 +68,7 @@ export function drillCard(app, { drill, ready, onStart, onSaid }) {
   return h('section', { class: 'card drill-part' },
     prompt ? [
       h('h3', { class: 'drill-title' }, ico(DRILL_ICON[drill.id]), ' ', t(`drill_${drill.id}`)),
-      h('p', {}, t(`how_${drill.id}`)),
+      h('p', {}, t(howKey(prompt))),
       h('p', { class: 'muted small' }, t('drillSpeechNote')),
     ] : h('p', { class: 'note' }, t('drillGone')),
     ready ? h('p', { class: 'drill-done', role: 'status' }, ico('circle-check'), ' ', t('drillDone')) : null,

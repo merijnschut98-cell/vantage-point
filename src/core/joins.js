@@ -1,7 +1,7 @@
 // The join rules for synced state, in a leaf module: it imports only ./micro.js, so storage.js, sync.js
 // and the perf fold can all use it without an import cycle. Pure.
 import { cleanParts, mergeAgain } from './micro.js';
-import { isStamp } from './known.js';
+import { isStamp, MARKS } from './known.js';
 
 export const isObject = (v) => v !== null && typeof v === 'object' && !Array.isArray(v);
 export const isDay = (v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v);
@@ -11,6 +11,18 @@ export const obj = (v) => (isObj(v) ? v : {});
 // The 4-week programme as stored and synced, for load() and for a row from another device: its readers split
 // `start` as a date and look the baseline prompt up by id.
 export const validProgramme = (p) => isObj(p) && isDay(p.start) && isObj(p.baseline) && typeof p.baseline.promptId === 'string';
+
+// An object with its own `toString` or `valueOf` (plain JSON can) throws as soon as it is compared, sorted or
+// made a number, which would stop every start and every sync. It becomes null. The state and its direct fields are
+// only read by name (a map such as days may hold any key), so this starts one level below them. A real state never
+// has such a key and comes through as it was.
+export function defuse(v, depth = 0) {
+  if (v === null || typeof v !== 'object') return v;
+  if (depth > 40) return null; // no real state is this deep
+  if (depth > 1 && (Object.hasOwn(v, 'toString') || Object.hasOwn(v, 'valueOf'))) return null;
+  if (Array.isArray(v)) return v.map((x) => defuse(x, depth + 1));
+  return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, defuse(x, depth + 1)]));
+}
 
 export const UNSAFE_KEYS = new Set(['__proto__', 'constructor', 'prototype']);
 export function perKey(a, b, pick) {
@@ -40,9 +52,9 @@ export function mergeLesson(x, y) {
   const b = obj(y);
   const out = { ...b, ...a };
   for (const k of ['read', 'passed', 'perfect']) { const v = minDefined(a[k], b[k]); if (v != null) out[k] = v; }
-  // "Dit ken ik al": the mark and its undo only ever go up (known.js).
+  // "Dit ken ik al": the mark, its undo and the mark of its XP only ever go up (known.js).
   const stamp = (v) => (isStamp(v) ? v : null);
-  for (const k of ['known', 'unknown']) {
+  for (const k of MARKS) {
     const v = maxDefined(stamp(a[k]), stamp(b[k]));
     if (v != null) out[k] = v; else delete out[k];
   }

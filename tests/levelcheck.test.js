@@ -3,13 +3,17 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { MODULES, topicsOf, loadModule } from '../src/content/courses/index.js';
 import {
-  checkOpen, triedToday, eligible, eligibleCount, composeCheck, checkPassed, applyCheck, canUndo, undoCheck, standsAlone, CHECK_SIZE, CHECK_MIN, STORY_QUESTIONS,
+  checkOpen, triedToday, eligible, eligibleCount, composeCheck, checkPassed, applyCheck, canUndo, undoCheck, standsAlone, CHECK_SIZE, CHECK_MIN, CHECK_XP, STORY_QUESTIONS, runOf, resumeCheck, keepAnswer, xpGiven,
 } from '../src/core/levelcheck.js';
-import { isKnown, isDone, showsKnown, cleanLevelChecks, mergeLevelChecks } from '../src/core/known.js';
+import { isKnown, isDone, byCheck, cleanLevelChecks, mergeLevelChecks, cleanRuns } from '../src/core/known.js';
 import { applyLesson, applyPart, nextLesson, levelsDone, topicRows, resumeLesson, markOpened, recallQuestions, levelState } from '../src/core/course.js';
-import { levelTests, levelTestId } from '../src/core/testrules.js';
+import { levelTests, levelTestId, topicTestId } from '../src/core/testrules.js';
 import { newLookBacks } from '../src/core/lookback.js';
-import { medalFor, awardFlair } from '../src/core/flair.js';
+import { homeNotices } from '../src/core/today.js';
+import { isStreakAlive, dayKey } from '../src/core/progress.js';
+import { courseTodayPick, courseSummary, lastWorkedIn, moduleMastery, prepQuestions } from '../src/core/course.js';
+import { noteLevelReached, levelUpPending } from '../src/ui/levelup.js';
+import { medalFor, awardFlair, backfillFlair, storedMedal, storedTitle } from '../src/core/flair.js';
 import { defaultState, load, save } from '../src/core/storage.js';
 import { mergeStates, syncable } from '../src/core/sync.js';
 import { mergeLesson } from '../src/core/joins.js';
@@ -79,7 +83,7 @@ test('pass at seven of eight, fail at six; with five at most one wrong; fewer th
   assert.equal(run(defaultState(), 1, 2).passed, false);
 });
 
-test('pass: the lessons are marked, not passed; no XP, no perfect, no medal, no title; one round for the streak', () => {
+test('pass: the lessons are finished, his own records stay empty; 30 XP reach the daily goal; one round for the streak', () => {
   const s = defaultState();
   const res = run(s, 1, 0);
   for (const id of ids(1)) {
@@ -89,12 +93,15 @@ test('pass: the lessons are marked, not passed; no XP, no perfect, no medal, no 
     assert.equal('perfect' in rec, false);
     assert.equal(isDone(rec), true);
   }
-  assert.equal(res.state.xp, s.xp);
-  assert.deepEqual(res.state.xpDays, s.xpDays);
+  assert.equal(CHECK_XP, 30);
+  assert.equal(res.xp, 30);
+  assert.equal(res.goalReached, true);
+  assert.equal(res.state.xp, s.xp + 30);
+  assert.deepEqual(res.state.xpDays, { [TODAY]: 30 });
   assert.equal(res.state.days[TODAY], 1);
   assert.equal(res.state.streak.lastDay, TODAY);
   assert.equal(medalFor(res.state, meta), null);
-  assert.deepEqual(awardFlair(res.state, NOW).titles, []);
+  assert.deepEqual(res.titles, [{ subject: 'eng', rank: 1 }], 'the first title of the subject, as after a first lesson');
   assert.equal(res.state.courses.eng.sessions.filter((x) => x.kind === 'lesson').length, 0);
 });
 
@@ -116,7 +123,7 @@ test('the next level opens: Werkkennis check, the next lesson, the topic rows, t
   for (const row of topicRows(res.state, meta, 'nl')) {
     assert.equal(row.levels.length, 2);
     assert.equal(row.levels[0].state, 'passed');
-    assert.equal(row.levels[0].known, true);
+    assert.equal('known' in row.levels[0], false, 'no other look');
   }
   assert.equal(levelTests(res.state, meta)[0].open, true);
   assert.equal(levelTests(res.state, meta)[1].open, false);
@@ -140,6 +147,8 @@ test('not passed: nothing changes but the attempt; a new one tomorrow', () => {
   const s = defaultState();
   const res = run(s, 1, 2);
   assert.deepEqual(res.state.courses.eng.lessons, s.courses.eng.lessons);
+  assert.equal(res.xp, 0);
+  assert.equal(res.state.xp, 0);
   assert.equal(res.missed.length > 0, true);
   assert.equal(triedToday(res.state, meta, 1, TODAY), true);
   assert.equal(triedToday(res.state, meta, 1, TOMORROW), false);
@@ -147,13 +156,13 @@ test('not passed: nothing changes but the attempt; a new one tomorrow', () => {
   assert.equal(run(res.state, 1, 0, TOMORROW, NOW + 86400000).passed, true);
 });
 
-test('doing a known lesson later gives its XP once and takes the label away', () => {
+test('doing a lesson later that the check finished gives its XP once and makes it his own', () => {
   const known = run(defaultState(), 1, 0).state;
   const id = ids(1)[0];
-  assert.equal(showsKnown(recOf(known, id)), true);
+  assert.equal(byCheck(recOf(known, id)), true);
   const done = applyLesson(known, { subject: 'eng', lessonId: id, firstTry: { [`${id}#r0`]: true }, lang: 'nl' }, TOMORROW, NOW + 86400000);
   assert.equal(done.xp, 20);
-  assert.equal(showsKnown(recOf(done.state, id)), false);
+  assert.equal(byCheck(recOf(done.state, id)), false);
   assert.equal(recOf(done.state, id).passed, NOW + 86400000);
   const again = applyLesson(done.state, { subject: 'eng', lessonId: id, firstTry: {}, lang: 'nl' }, TOMORROW, NOW + 90000000);
   assert.equal(again.xp, 0);
@@ -172,14 +181,16 @@ test('a known split lesson done part by part earns its XP and bonus', () => {
   assert.ok(recOf(s, id).passed);
 });
 
-test('resume: a lesson started before it was marked does not drag him back; one opened after does', () => {
+test('a lesson the check finished never drags him back, opened before or after it, like one he did', () => {
   const id = ids(1)[0];
   const opened = markOpened(defaultState(), 'eng', id, NOW - 5);
   assert.equal(resumeLesson(opened, 'eng').lessonId, id);
   const res = run(opened, 1, 0);
   assert.equal(resumeLesson(res.state, 'eng'), null);
   assert.equal(nextLesson(res.state, meta), ids(2)[0]);
-  assert.equal(resumeLesson(markOpened(res.state, 'eng', id, NOW + 10), 'eng').lessonId, id);
+  const after = markOpened(res.state, 'eng', id, NOW + 10);
+  assert.equal(resumeLesson(after, 'eng'), null);
+  assert.equal(nextLesson(after, meta), ids(2)[0]);
 });
 
 test('undo: while nothing is built on it, and then the lessons are open again', () => {
@@ -234,7 +245,7 @@ test('merge in both orders: the mark arrives, the undo wins over it, own work wi
     for (const m of [mergeStates(x, syncable(own)), mergeStates(own, syncable(x))]) {
       assert.equal(lessonsOf(m)[id].passed, NOW - 100);
       assert.equal(lessonsOf(m)[id].perfect, NOW - 100);
-      assert.equal(showsKnown(lessonsOf(m)[id]), false);
+      assert.equal(byCheck(lessonsOf(m)[id]), false);
     }
   }
 });
@@ -274,12 +285,12 @@ test('damaged records and attempts are dropped on load and on merge', () => {
   assert.deepEqual(mergeLevelChecks(x, y), mergeLevelChecks(y, x));
 });
 
-test('every open topic module keeps at least twelve eligible questions at Basis and Werkkennis, from every topic', async () => {
+test('every open topic module keeps at least twelve eligible questions at every level, from every topic', async () => {
   const seen = new Set();
   for (const m of MODULES.filter((x) => topicsOf(x) && !x.coming && !x.retiring)) {
     for (const lang of ['nl', 'en']) {
       const content = await loadModule(m.subject, m.id, lang);
-      for (const level of [1, 2]) {
+      for (const level of [1, 2, 3, 4]) {
         assert.ok(eligibleCount(defaultState(), m, level, content) >= 12, `${m.id} ${lang} ${level}`);
         const topics = eligible(defaultState(), m, level, content);
         assert.equal(topics.length, topicsOf(m).filter((t) => t.levels[level - 1]).length, `${m.id} ${lang} ${level}: a topic without a question`);
@@ -303,13 +314,13 @@ test('the list of questions that lean on a lesson: its own story, exercise, app 
   for (const id of ['pm.land.resistance#r0', 'pm.scaled.why#r4', 'pm.scaled.options#r3']) assert.equal(standsAlone({ id, q: 'Any text' }), true, id);
 });
 
-test('a known lesson never shows as owned, however well its questions sit in review', () => {
+test('a lesson the check finished is owned when its questions are, like any other', () => {
   const s = run(defaultState(), 1, 0).state;
   const id = ids(1)[0];
   const n = meta.questions[id];
   const courseReviews = Object.fromEntries(Array.from({ length: n }, (_, i) => [`nl|${id}#r${i}`, { box: 9, due: TOMORROW, lesson: id }]));
-  assert.equal(levelState({ ...s, courseReviews }, 'eng', id, n, 'nl'), 'passed');
-  assert.equal(levelState({ ...withLessons(s, { [id]: { ...recOf(s, id), passed: 9 } }), courseReviews }, 'eng', id, n, 'nl'), 'owned');
+  assert.equal(levelState({ ...s, courseReviews }, 'eng', id, n, 'nl'), 'owned');
+  assert.equal(levelState(s, 'eng', id, n, 'nl'), 'passed');
 });
 
 test('a stamp far in the future is no stamp: it cannot lock a lesson as known or as undone', () => {
@@ -381,4 +392,210 @@ test('the recommended module, the next lesson of the subject and the head of the
   const every = withLessons(defaultState(), Object.fromEntries(meta.lessons.map((id) => [id, { known: NOW }])));
   assert.equal(recommendedModule(every, 'eng', all), null);
   assert.equal(nextCourseLesson(every, 'eng', all), null);
+});
+
+// ---- 24 December: XP once, all four levels, left halfway, finished is finished ----
+const DAY3 = '2026-12-25';
+const day = 86400000;
+const allDone = (upTo, how = { known: NOW }) => withLessons(defaultState(), Object.fromEntries([1, 2, 3, 4].filter((l) => l <= upTo).flatMap((l) => ids(l)).map((id) => [id, { ...how }])));
+
+test('the 30 XP come once per level: undone and passed again gives none, on either device and after an older version', () => {
+  const first = run(defaultState(), 1, 0);
+  const u = undoCheck(first.state, meta, 1, NOW + 1000);
+  assert.equal(xpGiven(u, meta, 1), true);
+  assert.equal(xpGiven(u, meta, 2), false);
+  const again = run(u, 1, 0, TOMORROW, NOW + day);
+  assert.equal(again.passed, true);
+  assert.equal(again.xp, 0);
+  assert.equal(again.state.xp, 30);
+  // the laptop still has the level open and merges in either order
+  const laptop = defaultState();
+  for (const m of [mergeStates(laptop, syncable(u)), mergeStates(u, syncable(laptop))]) {
+    assert.equal(m.xp, 30);
+    assert.equal(run(m, 1, 0, TOMORROW, NOW + day).xp, 0);
+  }
+  // through the older app, which knows neither the mark nor levels 3 and 4
+  const old = oldReload(oldMerge(oldReload(defaultState()), oldSyncable(u)));
+  for (const m of [mergeStates(defaultState(), oldSyncable(old)), reload(old), mergeStates(reload(old), syncable(defaultState()))]) assert.equal(run(m, 1, 0, TOMORROW, NOW + day).xp, 0);
+  // passed on both devices before they met: the total is not doubled, and the marks agree
+  const other = run(defaultState(), 1, 1, TODAY, NOW + 5).state;
+  const a = mergeStates(first.state, syncable(other));
+  const b = mergeStates(other, syncable(first.state));
+  assert.equal(a.xp, 30);
+  assert.equal(b.xp, 30);
+  assert.equal(a.xpDays[TODAY], 30);
+  assert.deepEqual(a.courses.eng.lessons, b.courses.eng.lessons);
+  // Werkkennis is its own 30
+  assert.equal(run(first.state, 2, 0).xp, 30);
+});
+
+test('a damaged XP mark is dropped on load and merge', () => {
+  for (const v of ['x', -1, 1e300, null, {}]) {
+    const bad = withLessons(defaultState(), { [ids(1)[0]]: { knownXp: v } });
+    for (const s of [reload(bad), mergeStates(defaultState(), bad)]) assert.equal(run(s, 1, 0).xp, 30, String(v));
+  }
+});
+
+test('all four levels, each once the one below is finished in every topic, done or by the check', () => {
+  let s = defaultState();
+  for (const level of [1, 2, 3, 4]) {
+    for (const other of [1, 2, 3, 4]) assert.equal(checkOpen(s, meta, other), other === level, `${level}: ${other}`);
+    const res = run(s, level, 0, TODAY, NOW + level);
+    assert.equal(res.passed, true);
+    assert.equal(res.questions.length, CHECK_SIZE);
+    assert.ok(res.questions.every((q) => ids(level).includes(q.lessonId)));
+    s = reload(res.state);
+    assert.equal(triedToday(s, meta, level, TODAY), true, 'the attempt is kept');
+    assert.deepEqual([1, 2, 3, 4].map((l) => canUndo(s, meta, l)), [1, 2, 3, 4].map((l) => l === level), 'only the highest can be taken back');
+  }
+  assert.equal(s.xp, 120);
+  assert.equal(nextLesson(s, meta), null);
+  assert.equal(levelsDone(s, meta).done, meta.lessons.length);
+  assert.equal(moduleMastery(s, meta, 'nl'), 'practise');
+  assert.equal(checkOpen(allDone(2, { passed: 5 }), meta, 3), true);
+  // a topic test stands on all four levels
+  const tested = { ...s, courses: { ...s.courses, eng: { ...s.courses.eng, tests: { [topicTestId(meta.id, topicsOf(meta)[0].id)]: { best: 50, last: 50, attempts: 1, lastDay: TODAY, byTopic: {}, items: [] } } } } };
+  assert.equal(canUndo(tested, meta, 4), false);
+});
+
+test('the attempts of levels 3 and 4 pass the cleaning, another number does not', () => {
+  const at = { day: TODAY, n: 1, items: [] };
+  assert.deepEqual(Object.keys(cleanLevelChecks({ 'eng.flow/3': at, 'eng.flow/4': at, 'eng.flow/5': at, 'eng.flow/0': at, 'eng.flow/33': at })), ['eng.flow/3', 'eng.flow/4']);
+});
+
+test('the module finished by the check: bronze and its title at that moment, silver and gold still ask his own work', () => {
+  const res = run(allDone(3), 4, 0);
+  assert.deepEqual(res.medals.map((m) => [m.moduleId, m.tier]), [['eng.flow', 'bronze']]);
+  const best = { best: 100, last: 100, attempts: 1, lastDay: TODAY, byTopic: {}, items: [] };
+  const tested = { ...res.state, courses: { ...res.state.courses, eng: { ...res.state.courses.eng, tests: { [levelTestId(meta.id, 4)]: best } } } };
+  assert.equal(medalFor(tested, meta), 'bronze');
+  assert.equal(medalFor(withLessons(tested, Object.fromEntries(ids(1).concat(ids(2), ids(3)).map((id) => [id, { passed: 5, perfect: 5 }]))), meta), 'gold');
+  // the level-up moment waits, once
+  const up = noteLevelReached(allDone(3), res.state, meta);
+  assert.equal(levelUpPending(up, meta.id), true);
+  assert.equal(noteLevelReached(defaultState(), run(defaultState(), 1, 0).state, meta).ui.levelUpPending, undefined);
+  // taken back: the medal and the title stay (nothing earned is taken away) and are not given a second time
+  const u = undoCheck(res.state, meta, 4, NOW + 5);
+  assert.equal(storedMedal(u, 'eng', meta.id), 'bronze');
+  assert.equal(storedTitle(u, 'eng'), storedTitle(res.state, 'eng'));
+  const again = run(u, 4, 0, TOMORROW, NOW + day);
+  assert.deepEqual([again.medals, again.titles, again.xp], [[], [], 0]);
+});
+
+test('lessons he marked before today: what they give now is stored at the next start and told once, in one line', () => {
+  const s = { ...allDone(4), ui: { flairBackfilled: true } };
+  const r = backfillFlair(s, NOW + day);
+  assert.equal(storedMedal(r.state, 'eng', meta.id), 'bronze');
+  assert.equal(r.state.ui.flairNote.medals, 1);
+  assert.equal(r.state.xp, s.xp);
+  assert.deepEqual(r.state.courses.eng.lessons, s.courses.eng.lessons);
+  const next = backfillFlair(r.state, NOW + 2 * day);
+  assert.equal(next.state, r.state);
+  // only a title: the line still comes, without "0 medals"
+  const basis = backfillFlair({ ...allDone(1), ui: { flairBackfilled: true } }, NOW).state;
+  assert.deepEqual(basis.ui.flairNote, { medals: 0, subject: 'eng', rank: 1, known: true });
+  assert.equal(homeNotices(basis, TODAY, { onStart: true }).note.rank, 1);
+  // nobody else is touched
+  const plain = { ...defaultState(), ui: { flairBackfilled: true } };
+  assert.equal(backfillFlair(plain, NOW).state, plain);
+});
+
+test('left halfway: the first answer is the attempt of the day, and it goes on where it was, also after a reload', () => {
+  const realDay = dayKey(new Date()); // load() drops the runs of another day
+  const s = defaultState();
+  const questions = composeCheck(s, meta, 1, mod);
+  let now = keepAnswer(s, { meta, level: 1, questions, results: { [questions[0].id]: true } }, realDay);
+  now = keepAnswer(now, { meta, level: 1, questions, results: { [questions[0].id]: true, [questions[1].id]: false } }, realDay);
+  assert.equal(now.courses.eng.levelChecks['eng.flow/1'].n, 1);
+  assert.equal(now.xp, 0);
+  assert.deepEqual(now.days, {});
+  for (const x of [now, reload(now)]) {
+    const r = runOf(x, meta, 1, realDay);
+    assert.deepEqual(r.given, { [questions[0].id]: true, [questions[1].id]: false });
+    assert.deepEqual(resumeCheck(r, meta, 1, mod), questions, 'the same questions, their options in the same order');
+    assert.equal(triedToday(x, meta, 1, realDay), true);
+    assert.ok(eligible(x, meta, 1, mod).length);
+  }
+  // finished: scored on all eight, the run is gone, still one attempt
+  const res = applyCheck(now, { subject: 'eng', meta, level: 1, questions, results: answers(questions, 1), lang: 'nl', day: realDay }, realDay, NOW);
+  assert.equal(res.passed, true);
+  assert.equal('knownRuns' in res.state.ui, false);
+  assert.equal(res.state.courses.eng.levelChecks['eng.flow/1'].n, 1);
+  assert.equal(applyCheck(res.state, { subject: 'eng', meta, level: 2, questions, results: {}, lang: 'nl' }, realDay, NOW).passed, false);
+  // the run never leaves the device, the attempt does
+  assert.equal('ui' in syncable(now), false);
+  const laptop = mergeStates(defaultState(), syncable(now));
+  assert.equal(runOf(laptop, meta, 1, realDay), null);
+  assert.equal(triedToday(laptop, meta, 1, realDay), true);
+});
+
+test('an unfinished check of yesterday is over: it was that day\'s attempt, and today asks other questions', () => {
+  const s = defaultState();
+  const questions = composeCheck(s, meta, 1, mod);
+  const left = keepAnswer(s, { meta, level: 1, questions, results: { [questions[0].id]: true } }, TODAY);
+  assert.equal(runOf(left, meta, 1, TOMORROW), null);
+  assert.equal(triedToday(left, meta, 1, TOMORROW), false);
+  const asked = new Set(questions.map((q) => q.id));
+  const fresh = composeCheck(left, meta, 1, mod);
+  assert.ok(fresh.every((q) => !asked.has(q.id)));
+  const next = keepAnswer(left, { meta, level: 1, questions: fresh, results: { [fresh[0].id]: true } }, TOMORROW);
+  assert.equal(next.courses.eng.levelChecks['eng.flow/1'].n, 2);
+  assert.equal('knownRuns' in reload(left).ui, false, 'cleared on load');
+  // begun before midnight and still on screen after it: he may finish it
+  const res = applyCheck(left, { subject: 'eng', meta, level: 1, questions, results: answers(questions), lang: 'nl', day: TODAY }, TOMORROW, NOW + day);
+  assert.equal(res.passed, true);
+  assert.equal(res.state.days[TOMORROW], 1);
+});
+
+test('a stored run is untrusted: only ids of our shape, booleans, and never a full or an empty one', () => {
+  const id = `${ids(1)[0]}#r0`;
+  const id2 = `${ids(1)[0]}#r1`;
+  const good = { day: TODAY, n: 0, items: [id, id2], given: { [id]: true } };
+  assert.deepEqual(cleanRuns({ 'eng.flow/1': { ...good, extra: '<b>' } }), { 'eng.flow/1': good });
+  const bad = [null, 'x', { ...good, day: 'soon' }, { ...good, n: 1e9 }, { ...good, items: ['<img>', id] }, { ...good, items: [id, id] }, { ...good, items: 'abc' },
+    { ...good, given: {} }, { ...good, given: { [id]: 'yes' } }, { ...good, given: { [id]: true, [id2]: false } }, { ...good, items: Array.from({ length: 9 }, (_, i) => `a#r${i}`) }];
+  for (const r of bad) assert.deepEqual(cleanRuns({ 'eng.flow/1': r }), {}, JSON.stringify(r));
+  assert.deepEqual(cleanRuns(JSON.parse(`{"__proto__":${JSON.stringify(good)},"<x>/1":${JSON.stringify(good)}}`)), {});
+  assert.deepEqual(cleanRuns([good]), {});
+});
+
+test('a finished check alone keeps the streak and marks the day, passed or not, everywhere and after a sync', () => {
+  for (const wrong of [0, 4]) {
+    const before = { ...defaultState(), streak: { count: 5, lastDay: '2026-12-22' }, days: { '2026-12-22': 1 } };
+    const s = run(before, 1, wrong).state;
+    const other = { ...defaultState(), streak: { count: 5, lastDay: '2026-12-22' }, days: { '2026-12-22': 1 } };
+    for (const x of [s, reload(s), mergeStates(other, syncable(s)), mergeStates(s, syncable(other))]) {
+      assert.deepEqual([x.streak.count, x.streak.lastDay], [6, TODAY]);
+      assert.equal(isStreakAlive(x.streak, TOMORROW), true);
+      assert.equal(x.days[TODAY], 1);
+      assert.equal(lastWorkedIn(x, 'eng'), NOW);
+      assert.equal(courseSummary(x, 'eng', 'nl', TODAY).strip.at(-1), 1, 'the bar of today on the progress screen');
+    }
+  }
+});
+
+test('what counts lessons counts these: today\'s step, the refresh before an event', () => {
+  const only = [meta];
+  const done = allDone(4);
+  assert.equal(courseTodayPick(done, 'eng', 'nl', TODAY, only, []).reason, 'test');
+  const tested = { ...done, courses: { ...done.courses, eng: { ...done.courses.eng, tests: { [levelTestId(meta.id, 1)]: { best: 50, last: 50, attempts: 1, lastDay: TODAY, byTopic: {}, items: [] } } } } };
+  const pick = courseTodayPick(tested, 'eng', 'nl', TODAY, only, []);
+  assert.equal(pick.reason, 'situation', 'every lesson is finished: practice is next, not nothing');
+  assert.equal(moduleMastery(done, meta, 'nl'), 'practise');
+  // before an event only the questions he has met: the others may lean on a text he never read
+  assert.deepEqual(prepQuestions(done, { topics: [meta.id] }, 'nl', TODAY, 5, only), []);
+  const s = run(defaultState(), 1, 0);
+  const asked = new Set(s.questions.map((q) => q.id));
+  const prep = prepQuestions(s.state, { topics: [meta.id] }, 'nl', TODAY, 5, only);
+  assert.equal(prep.length, 5);
+  assert.ok(prep.every((id) => asked.has(id)));
+});
+
+test('a question rewritten to stand on its own is off the list and can be asked', async () => {
+  const data = MODULES.find((m) => m.id === 'perf.data');
+  for (const lang of ['nl', 'en']) {
+    const content = await loadModule(data.subject, data.id, lang);
+    const q = recallQuestions(content.lessons.find((l) => l.id === 'perf.data.blindspot')).find((x) => x.id === 'perf.data.blindspot#r4');
+    assert.ok(standsAlone(q), lang);
+  }
 });

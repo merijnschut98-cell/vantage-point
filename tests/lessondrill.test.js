@@ -278,13 +278,16 @@ test('left with the back button on the feedback screen, the finished round is sa
   assert.equal(app.state.ui.drillVisit.done, true);
 });
 
-test('an ordinary round left the same way is saved by nothing but Next, as before', () => {
+test('an ordinary round left the same way counts too, once: its cards are read after it is over', () => {
   const { app } = roundApp();
   app.lessonRound = null;
   const { root, cleanup } = feedback(app);
   assert.ok(byText(root, t('next')));
+  assert.equal(app.state.history.length, 0, 'not before he leaves');
   cleanup();
-  assert.equal(app.state.history.length, 0);
+  cleanup();
+  assert.equal(app.state.history.length, 1);
+  assert.equal(app.state.ui.drillVisit.done, false, 'no part of a lesson');
 });
 
 test('too short to score: the way on is back to the lesson, and the part is not done', () => {

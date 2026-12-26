@@ -1,19 +1,19 @@
-// How many words a learner reads at once on the cards of a split lesson: each read card, each example
+// How many words a learner reads at once on the cards of a split lesson: each read card, each example card
 // (front, and the back of a faded one) and each explanation after an answer. Every open module, nl and en.
 // Usage: node scripts/cardwords.mjs [--over] [--top 40] [--json]
 import { MODULES, loadModule, isComing } from '../src/content/courses/index.js';
-import { reelCards } from '../src/core/reel.js';
+import { reelCards, isLastRead, EXAMPLE_WORDS } from '../src/core/reel.js';
 import { filmIsMain } from '../src/core/course.js';
 import { pathToFileURL } from 'node:url';
 
 export const LANGS = ['nl', 'en'];
 // The most words of one text (this is the one place): a read card (teach), an example, the answer of a faded
 // example (reveal) and an explanation (why).
-export const LIMITS = { teach: 90, example: 120, reveal: 120, why: 60 };
+export const LIMITS = { teach: 90, example: EXAMPLE_WORDS, reveal: 120, why: 60 };
 export const words = (s) => (String(s || '').match(/\S+/g) || []).length;
 
-// Not measured: world knowledge (not open yet) and speak.structure.
-export const openModules = () => MODULES.filter((m) => !isComing(m) && m.subject !== 'world' && m.id !== 'speak.structure');
+// Not measured: speak.structure.
+export const openModules = () => MODULES.filter((m) => !isComing(m) && m.id !== 'speak.structure');
 
 // The texts of one lesson. key is stable per text: <lessonId>/<partId>/teach<k>[.piece] | example | reveal,
 // and <lessonId>#<r|p|c><n> for an explanation. words: the text itself; card: with what is on the same face.
@@ -22,7 +22,7 @@ export function textsOf(lesson) {
   const parts = lesson.parts || [];
   // A lesson whose film is the main way shows the film instead of its text and example, so those are not read.
   const cards = reelCards(lesson, { filmMain: filmIsMain(lesson) });
-  const extras = (i) => (cards[i + 1] && cards[i + 1].kind === 'quiz' && cards[i].part === parts.length - 1 ? words(lesson.said) : 0);
+  const extras = (i) => (isLastRead(cards, i) && cards[i].part === parts.length - 1 ? words(lesson.said) : 0);
   cards.forEach((c, i) => {
     if (c.kind === 'teach') {
       const gist = c.part === 0 && c.k === 0 && c.piece === 0 ? words(lesson.gist) : 0;
@@ -30,9 +30,10 @@ export function textsOf(lesson) {
       out.push({ key, kind: 'teach', part: c.part, index: i, words: words(c.text), card: words(c.text) + gist + extras(i) });
     } else if (c.kind === 'example') {
       const ex = parts[c.part].example;
-      const front = words(ex.text) + words(ex.ask);
-      out.push({ key: `${lesson.id}/${parts[c.part].id}/example`, kind: 'example', part: c.part, index: i, words: front, card: front + (c.faded ? 0 : extras(i)) });
-      if (ex.reveal) out.push({ key: `${lesson.id}/${parts[c.part].id}/reveal`, kind: 'reveal', part: c.part, index: i, words: words(ex.reveal), card: words(ex.reveal) + extras(i) });
+      const last = !c.pieces || c.piece === c.pieces - 1; // a split example: the ask and the answer are the second card's
+      const front = words(c.pieces ? c.text : ex.text) + (last ? words(ex.ask) : 0);
+      out.push({ key: `${lesson.id}/${parts[c.part].id}/example${c.pieces ? `.${c.piece}` : ''}`, kind: 'example', part: c.part, index: i, words: front, card: front + (c.faded ? 0 : extras(i)) });
+      if (ex.reveal && last) out.push({ key: `${lesson.id}/${parts[c.part].id}/reveal`, kind: 'reveal', part: c.part, index: i, words: words(ex.reveal), card: words(ex.reveal) + extras(i) });
     }
   });
   for (const [list, tag] of [['pre', 'p'], ['recall', 'r'], ['practice', 'c']]) {

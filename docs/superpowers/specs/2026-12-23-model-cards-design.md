@@ -65,7 +65,7 @@ Chosen on four things: he meets the model at clients often, the drawing carries 
 | 2 | Stakeholder map | `pm.intake.stakeholders`, 2/5 map | Two by two | picture | moves to the card |
 | 3 | KPI tree | `perf.kpis.drivers`, 3/3 read | Tree | picture | moves to the card |
 | 4 | Fishbone (Ishikawa) | `eng.improve.fishbone`, 1/4 bones | Fishbone | - | new card |
-| 5 | OEE and the six big losses | `eng.flow.oee`, 2/5 three | Bars | - | new card |
+| 5 | OEE and the six big losses | `eng.flow.oee`, 3/5 six | Bars | - | new card |
 | 6 | SIPOC | `pm.intake.sipoc`, 1/5 whatis | Sheet, table | - | new card |
 | 7 | DMAIC | `pm.approach.route`, 1/5 phases | Steps, stairs, chain | - | new card |
 | 8 | Hierarchy of controls | `eng.safety.risk`, 2/5 strategy | Pyramid, iceberg | - | new card |
@@ -335,6 +335,8 @@ Until he answers, the plan follows A in all three.
 7. **The backs fit at 740 px high, but only just** for the longest one. Smaller screens and large phone text will scroll inside the card, which works, but then the turn sign scrolls away with the title. A tap still turns it.
 8. **The strategy proposal** counts 21 cards of its own and waits for this design. Its ids and this data format must be the same; the first strategy card is a good test.
 9. **Without a button in words, the hint has to do the work.** A learner who swipes past the first model card without a tap sees "Tik om te draaien" again on the next one, until he has turned one. The turn sign is small on purpose; on the phone Merijn can judge if it is still noticed.
+10. **"Yes, and" and Viola Spolin.** The link is disputed: Gary Schwartz, who worked with her, says he never heard her propose it and that she would have been against it (https://en.wikipedia.org/wiki/Yes,_and..., opened 24 December 2026). A card does not name her as its maker.
+11. **The question funnel** is said to be "often credited to Kahn and Cannell". That is not confirmed: the pages opened on 24 December 2026 cite them (1968) only on the order of interview topics (https://files.library.nung.edu.ua/chytalnya/6688/files/basic-html/page61.html), and Nielsen Norman Group names no originator for the funnel (https://www.nngroup.com/articles/the-funnel-technique-in-qualitative-user-research/, opened the same day). A card names no maker until a source that says it has been opened.
 
 
 ## Appendix A. The review table
@@ -357,11 +359,11 @@ How to read it: "Micro lesson 2/4 cycle" is the second of four, with its id. "Pi
 | `eng.drawings.gdt` | 1/4 frame | Feature control frame | The frame cut open: symbol, value, datums | ASME Y14.5, ISO 1101 | yes | - | new card |
 | `eng.drawings.sis` | 1/5 layers | Layers of protection | Onion of control, alarm, trip, relief | CCPS | yes | - | new card |
 | `eng.drawings.pid_control` | 1/5 p | PID: now, past, coming | Own: one error line; P looks at now, I at the area behind, D at the slope ahead | our own | own | - | new card |
-| `eng.flow.takt` | 3/5 cycle | Takt, cycle and lead time | Own: three rulers on one product: the customer's beat, the station's beat, the whole way | our own | own | - | new card |
+| `eng.flow.takt` | 4/5 lead | Takt, cycle and lead time | Own: three rulers on one product: the customer's beat, the station's beat, the whole way | our own | own | - | new card |
 | `eng.flow.balance` | 5/5 yamazumi | Yamazumi chart | Stacked bars per operator under the takt line | Toyota practice | yes | - | new card |
 | `eng.flow.toc` | 1/5 steps | Five focusing steps | Five steps in a ring, back to the first | Goldratt | yes | - | new card |
 | `eng.flow.toc` | 3/5 subordinate | Drum, buffer, rope | Drum at the narrow step, buffer before it, rope to the start | Goldratt | yes | - | new card |
-| `eng.flow.oee` | 2/5 three | OEE and the six big losses | Time shrinks three times; back: two losses at each step | Nakajima | yes | - | new card |
+| `eng.flow.oee` | 3/5 six | OEE and the six big losses | Time shrinks three times; back: two losses at each step | Nakajima | yes | - | new card |
 | `eng.flow.changeover` | 3/5 smed | SMED | Three bars: mixed, split, external work outside the stop | Shingo | yes | - | new card |
 | `eng.flow.batch` | 2/5 eoq | EOQ | Falling setup cost, rising holding cost, lowest sum | Harris, 1913 | yes | - | new card |
 | `eng.flow.wheel` | 2/5 wheel | Product wheel | A pie of products; one round is the EPEI | process industry practice | first | - | new card |
@@ -373,8 +375,8 @@ How to read it: "Micro lesson 2/4 cycle" is the second of four, with its id. "Pi
 | `eng.gridbasics.balance` | 1/5 frequency | Supply, demand and 50 Hz | A balance with the frequency as its pointer | grid operators | yes | - | new card |
 | `eng.improve.whys` | 1/4 chain | 5 whys | Steps down to the root; therefore back up | Ohno, Toyota | yes | - | new card |
 | `eng.improve.fishbone` | 1/4 bones | Fishbone (Ishikawa) | Head is the problem, six bones | Ishikawa, 1960s | yes | - | new card |
-| `eng.improve.isisnot` | 1/5 lines | Is / is-not | Four rows, two columns, the gap between them | Kepner and Tregoe | first | - | new card |
-| `eng.improve.breakdown` | 1/4 tbp | Problem breakdown funnel | Big vague cloud to one point of cause; eight steps on the back | Toyota Business Practices | first | - | new card |
+| `eng.improve.isisnot` | 2/5 distinction | Is / is-not | Four rows, is, is not and the distinction between them; one row filled in | Kepner and Tregoe | first | - | new card |
+| `eng.improve.breakdown` | 2/4 gap | Problem breakdown funnel | Large, vague problem to the point of cause, 5 whys below it to the root cause | Liker, The Toyota Way | first | - | new card |
 | `eng.improve.pdca` | 1/4 cycle | PDCA | Wheel of four with the prediction between P and C | Shewhart and Deming | yes | - | new card |
 | `eng.improve.a3` | 1/4 sheet | A3 report | The sheet with its boxes, left and right | Toyota | yes | - | new card |
 | `eng.improve.vsm` | 2/5 symbols | Value stream map | Boxes, stock triangles and the time ladder below | Rother and Shook | yes | - | new card |
@@ -563,7 +565,7 @@ How to read it: "Micro lesson 2/4 cycle" is the second of four, with its id. "Pi
 | `pm.close.report` | 2/4 pyramid | Pyramid principle | Answer on top, three reasons, facts below | Minto, 1985 | yes | picture | moves to the card |
 | `pm.devops.fourkeys` | 4/5 together | DORA four keys | Two dials speed, two dials calm; tree goes, table stays | Forsgren, Humble and Kim | first | picture | moves to the card |
 | `pm.formats.workshop` | 3/5 arc | Diverge and converge | Diamond: open, wide, narrow, close | Kaner | yes | picture | moves to the card |
-| `pm.intake.stakeholders` | 2/5 map | Stakeholder map | Influence against interest; the grid moves to the card | Mendelow, 1991 | yes | picture | moves to the card |
+| `pm.intake.stakeholders` | 2/5 map | Stakeholder map | Influence against interest; the grid moves to the card | Mendelow, 1981 (often cited as 1991) | yes | picture | moves to the card |
 | `pm.land.standardwork` | 1/4 what | Three parts of standard work | Takt, sequence, stock; the tree moves to the card | Ohno, Toyota | yes | picture | moves to the card |
 | `pm.land.skills` | 2/4 iluo | Skills matrix with ILUO | Names, jobs, four strokes; the flow becomes the back | Lean practice | first | picture | moves to the card |
 | `pm.land.change` | 3/4 adkar | ADKAR | Five doors; find the shut one | Hiatt, Prosci | yes | picture | moves to the card |
@@ -670,7 +672,7 @@ How to read it: "Micro lesson 2/4 cycle" is the second of four, with its id. "Pi
 | `eng.drawings.sis` | 2/5 sif | Safety function chain | Sensor, logic, final element | IEC 61511 | yes | - | new card |
 | `eng.drawings.sis` | 3/5 ce | Cause and effect matrix | Rows of causes, columns of actions, crosses | process industry | first | - | new card |
 | `eng.drawings.tuning` | 1/5 bump | Bump test | Step in, S-shaped answer: dead time, gain, time constant | Ziegler and Nichols era | yes | - | new card |
-| `eng.flow.precedence` | 1/5 diagram | Precedence diagram | Circles with task times and arrows | assembly line balancing | first | - | new card |
+| `eng.flow.precedence` | 1/5 diagram | Precedence diagram | Boxes with task times and arrows | assembly line balancing | first | - | new card |
 | `eng.flow.teep` | 3/5 teep | TEEP | OEE bar inside the whole calendar | TPM practice | yes | - | new card |
 | `eng.flow.wheel` | 3/5 matrix | Changeover matrix | From-to grid with minutes | scheduling practice | first | - | new card |
 | `eng.fluids.flow` | 4/5 laminar | Laminar and turbulent | Layers sliding against swirling flow | Reynolds, 1883 | yes | - | new card |
@@ -689,7 +691,7 @@ How to read it: "Micro lesson 2/4 cycle" is the second of four, with its id. "Pi
 | `eng.gridplanning.criteria` | 1/5 checks | Four design checks | Own: four gates on one cable | our own | own | - | new card |
 | `eng.gridplanning.investment` | 5/5 noregret | No-regret step | Own: three futures as roads with one shared first stretch | our own | own | - | new card |
 | `eng.gridplanning.deferral` | 1/5 value | Value of deferral | Own: flex cost rises until it crosses the yearly gain | our own | own | - | new card |
-| `eng.improve.8d` | 1/4 steps | 8D | D0 to D8 with containment as a bandage | Ford | yes | - | new card |
+| `eng.improve.8d` | 1/4 steps | 8D | D0 to D8, containment as a dashed, temporary box beside D3 to D6 | Ford | yes | - | new card |
 | `eng.improve.kaizen` | 2/5 shape | Kaizen event week | Weeks before, five days, weeks after | Lean practice | yes | - | new card |
 | `eng.improve.system` | 1/5 rules | Four rules of the Toyota system | Four small scenes: work, link, path, improve | Spear and Bowen, 1999 | first | - | new card |
 | `eng.industry40.dimensions` | 2/5 complete | Six data quality dimensions | Six gauges on one record | DAMA UK, 2013 | yes | - | new card |

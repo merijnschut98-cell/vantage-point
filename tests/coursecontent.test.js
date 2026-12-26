@@ -156,3 +156,12 @@ test('content: every term is tappable in its own lesson’s teach text (en and n
   }
   assert.deepEqual(missing, []);
 });
+
+// The Dutch term is "Correctief onderhoud" with the EN 13306 meaning; the module itself teaches that "reactive" is not the same.
+test('eng.maintenance: the first term is the same concept in both languages', async () => {
+  const first = async (lang) => (await loadModule('eng', 'eng.maintenance', lang)).lessons.find((l) => l.id === 'eng.maintenance.strategies').terms[0];
+  assert.equal((await first('nl')).term, 'Correctief onderhoud');
+  const en = await first('en');
+  assert.equal(en.term, 'Corrective maintenance');
+  assert.match(en.def, /EN 13306/);
+});

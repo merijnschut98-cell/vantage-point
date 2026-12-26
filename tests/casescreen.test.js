@@ -200,3 +200,96 @@ test('the answers he asked for stand on the next card once, and in the dossier f
   next(root);
   assert.equal(top(root).querySelectorAll('.case-dossier .case-answer').length, 2);
 });
+
+// The block of a subject with several cases: short, whatever is open.
+const finish = (state, subject, metas) => {
+  state.courses[subject].lessons = Object.fromEntries(metas.flatMap((m) => MODULES.find((x) => x.id === m.anchor).lessons).map((id) => [id, { passed: 1 }]));
+  return state;
+};
+const shown = (block) => [...block.children].filter((x) => x.classList.contains('case-row')).map((x) => x.getAttribute('data-case'));
+const folded = (block) => [...block.querySelector('.case-more').querySelectorAll('.case-row')].map((x) => x.getAttribute('data-case'));
+const run = (n, p) => ({ s: 1, v: 1, n, p });
+for (const subject of ['eng', 'pm']) test(`the case list of ${subject} stays short: none, one and all open`, () => {
+  const all = CASES.filter((c) => c.subject === subject);
+  const app = mkApp(defaultState());
+  let block = caseBlock(app, subject);
+  assert.equal(shown(block).length, 1, 'none open: one line says how a case opens');
+  assert.equal(block.querySelectorAll('button').length, 0);
+  assert.equal(folded(block).length, all.length - 1);
+  assert.equal(block.querySelector('.case-more summary').textContent, `Nog ${all.length - 1} casussen`);
+
+  app.state = finish(defaultState(), subject, [all[2]]);
+  block = caseBlock(app, subject);
+  assert.deepEqual(shown(block), [all[2].id], 'one open: only that one');
+  assert.equal(block.querySelectorAll('button').length, 1);
+
+  app.state = finish(defaultState(), subject, all);
+  block = caseBlock(app, subject);
+  assert.deepEqual(shown(block), all.slice(0, 3).map((c) => c.id), 'all open: three');
+  assert.deepEqual(folded(block), all.slice(3).map((c) => c.id));
+
+  // started comes first, played goes to the back
+  app.state.courses[subject].cases = { [all[0].id]: { plays: 1, done: run(1, 'a') }, [all[4].id]: { plays: 0, progress: run(1, 'a') } };
+  block = caseBlock(app, subject);
+  assert.deepEqual(shown(block), [all[4].id, all[1].id, all[2].id]);
+  assert.equal(folded(block).at(-1), all[0].id);
+  assert.equal(shown(block).length + folded(block).length, all.length, 'no case is lost');
+});
+
+test('none open: the line shown is the case he is closest to', () => {
+  const app = mkApp(defaultState());
+  const near = CASES.filter((c) => c.subject === 'eng')[3];
+  app.state.courses.eng.lessons = { [MODULES.find((m) => m.id === near.anchor).lessons[0]]: { passed: 1 } };
+  assert.deepEqual(shown(caseBlock(app, 'eng')), [near.id]);
+});
+
+// Every case on the screen, in both languages: the strongest and the weakest way through, stored after every step.
+for (const m of CASES) for (const lang of ['nl', 'en']) test(`${m.id} (${lang}) is played on the screen, and survives a damaged record`, async () => {
+  const file = await loadCase(m.id, lang);
+  const start = (cases) => {
+    const state = finish(defaultState(), m.subject, [m]);
+    if (cases) state.courses[m.subject].cases = { [m.id]: cases };
+    return { ...mkApp(state), t: translator(lang), lang };
+  };
+  const show = async (app) => { const root = document.createElement('div'); const stop = renderCase(app, { caseId: m.id }, root); await tick(); return { root, stop }; };
+  for (const tier of ['best', 'harm']) {
+    const app = start();
+    let { root, stop } = await show(app);
+    next(root);
+    next(root);
+    for (const [i, s] of file.steps.entries()) {
+      const text = top(root).textContent;
+      for (const o of s.options) assert.ok(!text.includes(o.why), 'no reason before the end');
+      for (const o of [...s.options].sort((a, b) => (b.tier === tier) - (a.tier === tier)).slice(0, s.pick || 1)) [...top(root).querySelectorAll('.case-opt')].find((b) => b.textContent.startsWith(o.text)).click();
+      next(root);
+      if (i === file.steps.length - 1) break;
+      assert.equal(recordOf(app.state, m).progress.p.split('.').length, i + 1, 'stored per step');
+      stop();
+      app.state = JSON.parse(JSON.stringify(app.state)); // closed and opened again after every step
+      ({ root, stop } = await show(app));
+      assert.ok(top(root).textContent.includes(file.steps[i + 1].q));
+    }
+    const rec = recordOf(app.state, m);
+    assert.deepEqual([rec.plays, app.state.xp], [1, tier === 'best' ? 40 : 30]);
+    let cards = 1;
+    while (top(root).querySelector('.reel-next')) { next(root); cards += 1; }
+    assert.equal(cards, file.steps.length + 5, 'later, outcome, a card per step, and three to close');
+    assert.ok(top(root).querySelector('.case-again'));
+    stop();
+  }
+  const evil = '<img src=x onerror=alert(1)>';
+  const n = file.steps.length;
+  for (const bad of [evil, 7, [], { plays: evil, progress: evil, done: evil }, { plays: 0, progress: run(1, evil) }, { plays: 0, progress: run(1, 'z.zz.z') },
+    { plays: 1, first: evil, firstDay: evil, done: run(1, 'a') }, { plays: 0, progress: { ...run(1, 'a'), s: evil } }, { plays: 0, progress: run(1, Array(n).fill('z').join('.')) }]) {
+    const app = start(bad);
+    const { root, stop } = await show(app);
+    assert.ok(top(root).textContent.length > 50, JSON.stringify(bad));
+    assert.ok(!root.textContent.includes('onerror') && !root.querySelector('img'));
+    stop();
+  }
+});
+
+test('the case screen and the block never set HTML', async () => {
+  const { readFileSync } = await import('node:fs');
+  for (const f of ['casescreen.js', 'caseblock.js', 'caseloader.js']) assert.doesNotMatch(readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8'), /innerHTML|outerHTML|insertAdjacentHTML|trustedSvg/, f);
+});

@@ -1,0 +1,377 @@
+// The model cards in the lessons (design 2026-12-23): a card with the picture of a model that a tap turns around.
+import { test, afterEach } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { installFakeDom } from './fixtures/fakedom.js';
+import { defaultState, load } from '../src/core/storage.js';
+import { translator } from '../src/i18n.js';
+import { MODULES, loadModule, loadModels } from '../src/content/courses/index.js';
+import { reelCards, firstCardOf, gated, isLastRead, onlyModels } from '../src/core/reel.js';
+import { flatLesson } from '../src/core/micro.js';
+import { filmIsMain } from '../src/core/course.js';
+import { allModels, checkModelData, checkModuleModels } from '../src/content/courses/validatemodels.js';
+import { drawing } from '../src/ui/modelshapes.js';
+
+installFakeDom();
+const { renderLesson } = await import('../src/ui/lesson.js');
+const { trailModel } = await import('../src/ui/lessontrail.js');
+const { FLIP_MS } = await import('../src/ui/flashcard.js');
+
+const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.six', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon', 'pm.approach.families.example', 'pm.approach.tailor.size', 'pm.land.training.twi', 'pm.land.training.check', 'pm.land.sdca.two', 'pm.land.change.models', 'pm.land.sustain.dip', 'pm.land.standardwork.wip', 'pm.land.skills.iluo', 'pm.land.change.adkar', 'pm.land.tiered.escalate', 'pm.land.benefits.owner', 'pm.land.audits.design', 'pm.land.yokoten.copy', 'pm.land.hansei.aar', 'pm.lead.power.sources', 'pm.lead.persuade.seven', 'pm.lead.influence.map', 'pm.lead.coalition.rings', 'pm.lead.feedback.sbi', 'pm.lead.candor.quadrants', 'pm.lead.difficult.three', 'pm.lead.triggers.three', 'pm.lead.listen.pies', 'pm.lead.kata.shape', 'pm.lead.kata.roles', 'pm.lead.situational.styles', 'pm.lead.situational.grow', 'pm.lead.stages.five', 'pm.lead.teams.pyramid', 'pm.lead.safety.zones', 'pm.measure.flowbasics.times', 'pm.measure.little.law', 'pm.measure.metrics.balancing', 'pm.measure.metrics.percentile', 'pm.analyse.funnel.funnel', 'pm.analyse.constraint.kingman', 'pm.analyse.valueadd.classes', 'pm.measure.walk.eight', 'pm.measure.map.lanes', 'pm.measure.plan.table', 'pm.analyse.pareto.vital', 'pm.analyse.traps.third', 'pm.analyse.evidence.scatter', 'pm.analyse.choose.matrix', 'world.how.burn.triangle', 'world.how.convert.chain', 'world.how.heatclaim.ladder', 'world.how.sky.front', 'world.how.forecast.codes', 'world.how.chaos.plume', 'world.how.climate.worlds', 'world.how.body.circuit', 'world.how.claims.ladder', 'world.how.claims.risk', 'world.how.web.route', 'world.how.gps.distances', 'world.how.chips.chain', 'world.how.ai.nextword', 'world.how.ai.questions', 'eng.improve.whys.chain', 'eng.improve.isisnot.distinction', 'eng.improve.breakdown.gap', 'eng.improve.system.rules', 'eng.flow.toc.steps', 'eng.flow.toc.subordinate', 'eng.flow.batch.eoq', 'eng.flow.wheel.wheel', 'eng.flow.wheel.matrix', 'eng.flow.precedence.diagram', 'eng.flow.takt.lead', 'eng.flow.balance.yamazumi', 'eng.improve.a3.sheet', 'eng.improve.8d.steps', 'eng.improve.kaizen.shape', 'eng.flow.teep.teep', 'eng.quality.sigma.rty', 'eng.quality.fmea.levers', 'eng.quality.controlplan.plan'];
+const kinds = (cards, part) => cards.filter((c) => c.part === part).map((c) => c.kind).join(' ');
+const card = (after) => ({ id: 'x.y.z.a', after });
+const lessonOf = (part) => flatLesson({ id: 'x.y.z', said: 'Said.', parts: [{ id: 'a', title: 'A', ask: [], ...part }] });
+
+test('a model card stands after its block, after the example or after the film, before the questions', () => {
+  const teach = ['One.', 'Two.'];
+  const example = { kind: 'worked', text: 'Ex.' };
+  assert.equal(kinds(reelCards(lessonOf({ teach, model: card(0) })), 0), 'teach model teach quiz');
+  assert.equal(kinds(reelCards(lessonOf({ teach, example, model: card(1) })), 0), 'teach teach model example quiz');
+  assert.equal(kinds(reelCards(lessonOf({ teach, example, model: card('example') })), 0), 'teach teach example model quiz');
+  assert.equal(kinds(reelCards(lessonOf({ teach, film: true, model: card(1) }), { filmMain: true }), 0), 'film model quiz');
+  const long = Array.from({ length: 12 }, () => 'Ten words stand in this sentence to make it long.').join(' ');
+  assert.equal(kinds(reelCards(lessonOf({ teach: [long], model: card(0) })), 0), 'teach teach model quiz', 'after the last piece of a split text');
+});
+
+test('a model card asks nothing, and the text card before it stays the last read card', () => {
+  const cards = reelCards(lessonOf({ teach: ['One.', 'Two.'], model: card(1) }));
+  assert.deepEqual(cards.map((c, i) => isLastRead(cards, i)), [false, true, false, false, false, false]);
+  assert.equal(cards[2].kind, 'model');
+  assert.equal(gated(cards[2]), false);
+});
+
+test('a card that cannot be shown leaves the lesson as it was without it', () => {
+  const l = lessonOf({ teach: ['One.'], model: card(0) });
+  assert.equal(onlyModels(l, () => true), l);
+  assert.equal(kinds(reelCards(onlyModels(l, () => false)), 0), 'teach quiz');
+  assert.ok(l.parts[0].model, 'the lesson itself is not touched');
+});
+
+test('the cards are each in one lesson, nl and en; every other lesson has the cards it had', async () => {
+  for (const lang of ['nl', 'en']) {
+    const found = [];
+    for (const m of MODULES.filter((x) => !x.coming)) {
+      for (const lesson of (await loadModule(m.subject, m.id, lang)).lessons) {
+        const filmMain = filmIsMain(lesson);
+        const cards = reelCards(lesson, { filmMain });
+        const mine = cards.filter((c) => c.kind === 'model');
+        found.push(...mine.map((c) => c.id));
+        assert.deepEqual(cards.filter((c) => c.kind !== 'model'), reelCards(onlyModels(lesson, () => false), { filmMain }), lesson.id);
+        // half way: whatever is done, he comes back at the first card of the next micro lesson, never on a model card
+        const parts = lesson.parts || [];
+        if (mine.length) for (let k = 0; k <= parts.length; k += 1) {
+          const rec = { opened: 1, parts: Object.fromEntries(parts.slice(0, k).map((p) => [p.id, { ts: 1, ok: true }])), ...(k === parts.length ? { passed: 1 } : {}) };
+          const state = { courses: { [m.subject]: { lessons: { [lesson.id]: rec } } } };
+          const trail = trailModel(state, m, lesson, { filmMain });
+          assert.equal(trail.start, k && k < parts.length ? firstCardOf(cards, k) : 0);
+          assert.notEqual(cards[trail.start].kind, 'model');
+          assert.equal(trail.stops.filter((s) => s.state === 'done').length, k, 'nothing finished becomes unfinished');
+        }
+      }
+    }
+    assert.deepEqual(found.sort(), [...LIVE].sort());
+  }
+});
+
+test('every card file is in the shell, and draws only safe attributes', async () => {
+  const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
+  for (const f of ['src/ui/modelcard.js', 'src/ui/modelshapes.js', 'src/ui/modeldraw.js', 'src/ui/modelscenes.js', 'src/ui/modelcharts.js', 'src/ui/modellean.js', 'src/ui/modelworld.js']) assert.ok(sw.includes(`'${f}'`), f);
+  for (const [mod, cards] of Object.entries(await allModels(fs))) {
+    assert.ok(sw.includes(`'src/content/courses/models/${mod}.js'`), mod);
+    for (const [id, m] of Object.entries(cards)) for (const lang of ['nl', 'en']) {
+      const walk = (n) => { assert.ok(/^(g|path|line|polygon|rect|circle|ellipse|text)$/.test(n.tag), n.tag); assert.ok(!Object.keys(n.attrs).some((k) => k === 'style' || k === 'href' || k.startsWith('on')), id); (n.kids || []).forEach(walk); };
+      drawing(m, lang)[0].forEach(walk);
+    }
+  }
+});
+
+test('the lesson screen loads the card code only when a lesson has a card', () => {
+  const src = fs.readFileSync(new URL('../src/ui/lesson.js', import.meta.url), 'utf8');
+  assert.doesNotMatch(src, /^import[^;]*modelcard\.js/m);
+  assert.match(src, /import\('\.\/modelcard\.js'\)/);
+});
+
+// ---- the checker
+const L = (nl, en = nl) => ({ nl, en });
+const good = () => ({
+  shape: 'loop', name: L('Kring', 'Ring'), by: L('Naar X', 'After X'), source: 'https://example.org/x', alt: L('Kring van drie.', 'Ring of three.'),
+  draw: { steps: [L('een', 'one'), L('twee', 'two'), L('drie', 'three'), L('vier', 'four')] },
+  parts: [[L('Een', 'One'), L('Eerst dit.', 'This first.')], [L('Twee', 'Two'), L('Dan dit.', 'Then this.')], [L('Drie', 'Three'), L('En dit.', 'And this.')]],
+  work: L('Probeer het.', 'Try it.'),
+});
+const errsOf = (change) => { const m = good(); change(m); const errs = []; checkModelData(m, 'card', errs); return errs.join('\n'); };
+const words = (n) => Array.from({ length: n }, () => 'woord').join(' ');
+
+test('the checker: a broken card stops the push', () => {
+  assert.equal(errsOf(() => {}), '');
+  assert.match(errsOf((m) => { m.shape = 'spiral'; }), /shape must be one of/);
+  assert.match(errsOf((m) => { m.name.en = ''; }), /both languages: name/);
+  assert.match(errsOf((m) => { delete m.draw.steps[1].nl; }), /both languages: label/);
+  assert.match(errsOf((m) => { delete m.parts[2][1].en; }), /both languages: part 2/);
+  assert.match(errsOf((m) => { delete m.work; }), /both languages: work/);
+  assert.match(errsOf((m) => { delete m.by; }), /no maker/);
+  assert.equal(errsOf((m) => { delete m.by; delete m.source; m.own = true; }), '');
+  assert.match(errsOf((m) => { delete m.source; }), /without a source/);
+  assert.match(errsOf((m) => { m.parts.pop(); }), /2 parts/);
+  assert.match(errsOf((m) => { m.parts[0][1] = L(words(19)); }), /19 words \(max 18\)/);
+  assert.match(errsOf((m) => { m.work = L(words(36)); }), /36 words \(max 35\)/);
+  assert.match(errsOf((m) => { m.alt = L(words(31)); }), /31 words \(max 30\)/);
+  assert.match(errsOf((m) => { m.shape = 'curve'; m.draw = { x: L('x'), y: L('y'), line: [[0, 0], [100, 100]], zones: Array.from({ length: 9 }, (_, i) => ({ to: (i + 1) * 11, label: L(`s${i}`) })) }; }), /11 labels/);
+  assert.match(errsOf((m) => { m.draw.steps.pop(); }), /steps: exactly 4/);
+  assert.match(errsOf((m) => { delete m.draw; }), /does not fit/);
+  assert.match(errsOf((m) => { m.draw.steps[1] = L('verantwoordelijkheidsgevoel'); }), /"verantwoordelijkheidsgevoel" does not fit in the drawing/);
+  assert.match(errsOf((m) => { m.shape = 'curve'; m.draw = { x: L('x'), y: L('y'), line: [[0, 0], [100, 100]], zones: [{ to: 10, label: L('aanlooptijd') }, { to: 20, label: L('gewoon') }] }; }), /"aanlooptijd" stands over "gewoon"/);
+  assert.match(errsOf((m) => { m.draw = { stepz: m.draw.steps }; }), /does not fit/);
+  assert.match(errsOf((m) => { m.draw.link = { from: 0, label: L('band') }; }), /does not fit/);
+  assert.match(errsOf((m) => { m.draw.title = L('kop', 'head'); }), /"kop" is not drawn/);
+});
+
+test('the checker: a card and its lesson belong together', () => {
+  const file = (model, extra = {}) => ({ lessons: [{ id: 'm.n.a', teach: [], parts: [{ id: 'p', teach: ['Een, twee, drie, vier. One, two, three, four.'], ...(model ? { model } : {}), ...extra }] }] });
+  const at = { id: 'm.n.a.p', after: 0 };
+  const run = (nl, en = nl, models = { 'm.n.a.p': good() }) => checkModuleModels(en, nl, models, 'm.n').join('\n');
+  assert.equal(run(file(at)), '');
+  assert.match(run(file(at), file(null)), /differ between en and nl/);
+  assert.match(run(file(at), file({ ...at, after: 'example' }, { example: { text: 'x' } })), /differ between en and nl/);
+  assert.match(run(file({ ...at, id: 'm.n.b' })), /m\.n\.b is not in models\/m\.n\.js/);
+  assert.match(run(file({ ...at, after: 1 })), /model\.after/);
+  assert.match(run(file(null)), /no lesson shows it/);
+  assert.match(run(file(at, { seeModel: ['m.n.zz'] })), /seeModel m\.n\.zz does not exist/);
+  const two = file(at); two.lessons.push({ ...two.lessons[0], id: 'm.n.b' });
+  assert.match(run(two), /2 micro lessons own it/);
+  const other = good(); other.draw.steps[0] = L('vijf', 'five');
+  assert.match(run(file(at), file(at), { 'm.n.a.p': other }), /"vijf" occurs neither/);
+});
+
+test('the cards in the app pass', async () => {
+  const models = await allModels(fs);
+  const known = new Set(Object.values(models).flatMap(Object.keys));
+  for (const m of MODULES.filter((x) => models[x.id])) assert.deepEqual(checkModuleModels(await loadModule(m.subject, m.id, 'en'), await loadModule(m.subject, m.id, 'nl'), models[m.id], m.id, known), []);
+});
+
+// ---- what a drawing has to get right
+const live = async (id) => (await allModels(fs))[id.split('.').slice(0, 2).join('.')][id];
+const drawn = (m, lang = 'nl') => drawing(m, lang)[0];
+const ofClass = (nodes, c, tag) => nodes.filter((n) => (n.attrs.class || '').split(' ').includes(c) && (!tag || n.tag === tag));
+const texts = (nodes) => nodes.map((n) => n.text).filter(Boolean);
+
+test('strip: the work is on the scale of the bar, twice: in its place and pushed together', async () => {
+  const m = await live('pm.measure.flowbasics.times');
+  const [bar] = ofClass(drawn(m), 'mc-cell', 'rect');
+  const wide = ofClass(drawn(m), 'mc-head', 'rect').reduce((n, r) => n + r.attrs.width, 0);
+  assert.equal(m.draw.pieces.length, 4);
+  assert.ok(Math.abs(wide / 2 / bar.attrs.width - 8 / 160) < 0.001);
+});
+
+test('pipe: as many blocks as weeks', async () => {
+  const m = await live('pm.measure.little.law');
+  assert.equal(ofClass(drawn(m), 'mc-cell', 'rect').length, 4 + 2);
+  for (const p of m.draw.pipes) assert.equal(parseInt(p.time.nl, 10), p.open / m.draw.rate);
+});
+
+test('curve: the points of the queue are on utilisation / (1 - utilisation)', async () => {
+  for (const { x, y, tick, value } of (await live('pm.analyse.constraint.kingman')).draw.marks) {
+    const u = parseInt(tick, 10);
+    assert.equal(Math.round((u / (100 - u)) * 100) / 100, Number(value));
+    assert.deepEqual([x, y], [(u - 50) * 2, value * 5]);
+  }
+});
+
+test('tiles: the eight wastes in the order of the lesson, only the last one marked as added later', async () => {
+  const m = await live('pm.measure.walk.eight');
+  assert.equal(m.draw.tiles.length, 8);
+  assert.deepEqual(m.draw.tiles.map((t) => !!t.later), [false, false, false, false, false, false, false, true]);
+  for (const lang of ['nl', 'en']) {
+    const text = (await loadModule('pm', 'pm.measure', lang)).lessons.find((l) => l.id === 'pm.measure.walk').parts.find((p) => p.id === 'eight').teach[1].toLowerCase();
+    const at = m.draw.tiles.map((t) => text.indexOf(t.label[lang]));
+    assert.ok(at.every((n, i) => n >= 0 && (!i || n > at[i - 1])), `${lang} ${at}`);
+    assert.equal(texts(drawn(m, lang)).length, 9);
+  }
+  assert.equal(ofClass(drawn(m), 'mc-arc').length, 0, 'no arrows');
+});
+
+test('lanes: every crossing is marked where the lanes meet, and a step in the same lane is refused', async () => {
+  const m = await live('pm.measure.map.lanes');
+  const marks = ofClass(drawn(m), 'mc-warn');
+  assert.equal(marks.length, m.draw.steps.length - 1 + 1, 'one per arrow, and one in the legend');
+  const borders = ofClass(drawn(m), 'mc-lane').map((r) => r.attrs.y - 1.5);
+  marks.slice(0, -1).forEach((c) => assert.ok(borders.includes(c.attrs.cy), String(c.attrs.cy)));
+  const errs = [];
+  checkModelData({ ...m, draw: { ...m.draw, steps: m.draw.steps.map((s) => ({ ...s, lane: 0 })) } }, 'card', errs);
+  assert.match(errs.join(), /same lane/);
+});
+
+test('pareto: high to low, the line ends at 100 percent and starts on top of the first bar', async () => {
+  const m = await live('pm.analyse.pareto.vital');
+  const nodes = drawn(m);
+  const bars = [...ofClass(nodes, 'mc-cell-on', 'rect'), ...ofClass(nodes, 'mc-cell', 'rect')];
+  assert.equal(m.draw.bars.reduce((a, b) => a + b, 0), 200);
+  assert.equal(ofClass(nodes, 'mc-cell-on', 'rect').length, m.draw.few);
+  assert.equal(bars.length, 7);
+  bars.forEach((b, i) => assert.ok(!i || b.attrs.height <= bars[i - 1].attrs.height));
+  const dots = ofClass(nodes, 'mc-run-dot');
+  assert.ok(Math.abs(dots[0].attrs.cy - bars[0].attrs.y) < 0.2);
+  assert.deepEqual(texts(nodes).filter((t) => t.endsWith('%')), ['34%', '61%', '76%', '87%', '93%', '97%', '100%']);
+});
+
+test('fork: two arrows from the top, and the line between the two has no arrow', async () => {
+  const nodes = drawn(await live('pm.analyse.traps.third'));
+  assert.equal(nodes.filter((n) => n.tag === 'polygon').length, 2);
+  assert.equal(ofClass(nodes, 'mc-dash').length, 1);
+});
+
+test('scatter: one cloud leans, the other has no direction, and drawing twice gives the same', async () => {
+  const m = await live('pm.analyse.evidence.scatter');
+  const r = ({ dots }) => {
+    const mean = (k) => dots.reduce((n, d) => n + d[k], 0) / dots.length;
+    const [a, b] = [mean(0), mean(1)];
+    const s = (f) => dots.reduce((n, d) => n + f(d), 0);
+    return s((d) => (d[0] - a) * (d[1] - b)) / Math.sqrt(s((d) => (d[0] - a) ** 2) * s((d) => (d[1] - b) ** 2));
+  };
+  assert.ok(r(m.draw.panels[0]) > 0.95);
+  assert.ok(Math.abs(r(m.draw.panels[1])) < 0.1);
+  assert.deepEqual(drawn(m), drawn(m));
+});
+
+test('sheet: the totals are score times weight, added up, and the two highest stand out', async () => {
+  const m = await live('pm.analyse.choose.matrix');
+  const shown = texts(drawn(m));
+  for (const t of ['× 10 = 90', '× 5 = 15', '105', '95', '25']) assert.ok(shown.includes(t), t);
+  assert.equal(ofClass(drawn(m), 'mc-cell-on', 'rect').length, 2);
+  const plan = await live('pm.measure.plan.table');
+  assert.equal(plan.draw.rows.length, 5);
+});
+
+test('data that would draw something false is refused with a clear message', async () => {
+  const wrong = async (id, change, message) => {
+    const m = await live(id);
+    const errs = [];
+    checkModelData({ ...m, draw: { ...m.draw, ...change(m.draw) } }, 'card', errs);
+    assert.match(errs.join(), message, id);
+  };
+  await wrong('pm.analyse.pareto.vital', () => ({ bars: [54, 68, 30, 22, 12, 8, 6] }), /from high to low/);
+  await wrong('pm.analyse.pareto.vital', () => ({ few: 7 }), /few/);
+  await wrong('pm.measure.map.lanes', (d) => ({ steps: [...d.steps.slice(0, 4), { ...d.steps[4], lane: 4 }] }), /lane that is not there/);
+  await wrong('pm.measure.walk.eight', (d) => ({ tiles: d.tiles.map((t) => ({ ...t, sign: 'boat' })) }), /no sign boat/);
+  await wrong('pm.measure.little.law', (d) => ({ pipes: [{ ...d.pipes[0], open: 100 }, d.pipes[1]] }), /whole blocks/);
+  await wrong('pm.measure.flowbasics.times', () => ({ pieces: [{ at: 159, size: 2 }] }), /leave the bar/);
+  await wrong('pm.analyse.evidence.scatter', (d) => ({ panels: [{ ...d.panels[0], dots: [[8, 120]] }, d.panels[1]] }), /outside 0 to 100/);
+  await wrong('pm.analyse.choose.matrix', (d) => ({ rows: [{ cells: d.rows[0].cells.slice(0, 2) }] }), /cells/);
+});
+
+test('a model card has no perspective of its own: Chrome painted the back askew after the turn', () => {
+  assert.match(fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8'), /\n\.fc\.mc \{[^}]*perspective: none;/);
+});
+
+test('the drawing files stay small', () => {
+  for (const f of ['modelshapes', 'modelscenes', 'modelcharts', 'modellean', 'modelworld']) assert.ok(fs.statSync(new URL(`../src/ui/${f}.js`, import.meta.url)).size <= 25 * 1024, f);
+});
+
+// ---- in the lesson
+const stops = [];
+afterEach(() => { while (stops.length) stops.pop()(); });
+const tick = (ms = 0) => new Promise((r) => setTimeout(r, ms));
+const media = async (re, fn) => { const mm = window.matchMedia; window.matchMedia = (q) => ({ matches: re.test(q) }); try { return await fn(); } finally { window.matchMedia = mm; } };
+const cur = (root) => [...root.querySelectorAll('.reel-card')].find((c) => c.getAttribute('aria-hidden') == null);
+async function open({ state = defaultState(), lang = 'nl', extra = {} } = {}) {
+  const mod = await loadModule('eng', 'eng.maintenance', lang);
+  const app = { t: translator(lang), lang, state, navSeq: 1, today: () => '2026-12-24', go() {}, setSubject() {}, setState(s) { this.state = s; }, openModuleTerms: async () => mod, startSayIt() {}, ...extra };
+  const root = document.createElement('div');
+  stops.push(renderLesson(app, { subject: 'eng', moduleId: 'eng.maintenance', lessonId: 'eng.maintenance.failure' }, root));
+  for (let i = 0; i < 50 && !root.querySelector('.trail-go'); i++) await tick(5);
+  root.querySelector('.trail-go').click();
+  return { app, root };
+}
+// The lesson has parts done: straight to a card by the arrow buttons.
+const seen = () => { const s = defaultState(); s.courses.eng.lessons = { 'eng.maintenance.failure': { opened: 1, parts: { bathtub: { ts: 1, ok: true } } } }; return s; };
+const toModel = (root) => { for (let i = 0; i < 9 && !cur(root).classList.contains('model-card'); i++) { const b = cur(root).querySelector('.reel-prev'); assert.ok(b); b.click(); } return cur(root); };
+
+test('a tap turns the card and turns it back; the arrows, a double tap and nothing else do that', () => media(/reduce/, async () => {
+  const { root } = await open({ state: seen() });
+  const c = toModel(root);
+  assert.ok(c.querySelector('.mc-front'));
+  assert.equal(c.querySelector('.mc-svg').getAttribute('role'), 'img');
+  assert.ok(c.querySelector('.mc-svg').getAttribute('aria-label').startsWith('Lijn in de vorm'));
+  assert.equal(c.querySelector('.reel-next').hidden, false, 'never locked');
+  assert.equal(c.querySelector('.mc-turn').getAttribute('aria-label'), 'Draai om: wat betekent het?');
+  assert.equal(c.querySelector('.fc-title').textContent, 'Badkuipkromme: de tekening');
+  c.click();
+  assert.ok(c.querySelector('.mc-back'));
+  assert.equal(c.querySelector('.mc-front'), null, 'the side that is not showing is not in the page');
+  assert.ok(c.textContent.includes('Op je werk'));
+  assert.equal(c.querySelector('.fc-title').textContent, 'Badkuipkromme: wat het betekent');
+  assert.equal(c.querySelector('.mc-turn').getAttribute('aria-label'), 'Terug naar de tekening');
+  c.click();
+  assert.ok(c.querySelector('.mc-back'), 'a quick second tap does not turn it back');
+  await tick(2 * FLIP_MS + 20);
+  c.dispatch('click', { target: c.querySelector('.reel-prev') });
+  assert.ok(c.querySelector('.mc-back'), 'an arrow does not turn');
+  c.querySelector('.mc-turn').click();
+  assert.ok(c.querySelector('.mc-front'));
+}));
+
+test('with motion the front goes out first, and a second tap during the turn does nothing', async () => {
+  const { root } = await open({ state: seen() });
+  const c = toModel(root);
+  c.click();
+  await tick(10);
+  assert.ok(c.querySelector('.mc-front').classList.contains('fc-out'));
+  c.click();
+  await tick(FLIP_MS + 60);
+  assert.ok(c.querySelector('.mc-back').classList.contains('fc-in'));
+});
+
+test('one hint at a time: tap first, the swipe after the first turn, and never again on this phone', () => media(/reduce|coarse/, async () => {
+  const { root, app } = await open({ state: seen() });
+  const c = toModel(root);
+  const tip = c.querySelector('.mc-tip');
+  assert.equal(tip.hidden, false);
+  assert.equal(tip.textContent, 'Tik om te draaien');
+  assert.equal(root.querySelector('.swipe-tip').hidden, true);
+  c.click();
+  assert.equal(app.state.ui.turnSeen, true);
+  assert.equal(tip.hidden, true);
+  assert.equal(root.querySelector('.swipe-tip').hidden, false);
+  const again = await open({ state: { ...app.state, courses: seen().courses } });
+  assert.equal(toModel(again.root).querySelector('.mc-tip').hidden, true);
+}));
+
+test('without the card file the lesson runs as before', async () => {
+  const counts = [];
+  for (const extra of [{}, { loadModels: async () => { throw new Error('offline'); } }, { loadModels: async () => ({ 'eng.maintenance.failure.bathtub': { shape: 'later' } }) }, { loadModels: async () => ({ 'eng.maintenance.failure.bathtub': { shape: 'curve', draw: { later: 1 } } }) }]) {
+    const { root } = await open({ state: seen(), extra });
+    counts.push([...root.querySelectorAll('.reel-card')].length);
+    stops.pop()();
+  }
+  assert.equal(counts[1], counts[0] - 1);
+  assert.equal(counts[2], counts[0] - 1, 'a drawing this version does not know');
+  assert.equal(counts[3], counts[0] - 1, 'data this version cannot draw');
+});
+
+test('only the value true of the hint mark survives in storage', () => {
+  const from = (turnSeen) => load({ getItem: () => JSON.stringify({ ...defaultState(), ui: { turnSeen } }), setItem() {} }).ui;
+  assert.equal(from(true).turnSeen, true);
+  assert.equal('turnSeen' in from('<b>'), false);
+});
+
+// World knowledge is about home and leisure as much as work, so its cards call the example an example.
+test('the example on the back is headed "At work", and "Example" in World knowledge', async () => {
+  const { modelCard } = await import('../src/ui/modelcard.js');
+  const heading = async (subject, lang, moduleId) => {
+    const [model] = Object.values(await loadModels(moduleId));
+    const surface = document.createElement('div');
+    surface.append(modelCard({ t: translator(lang), lang }, model, { surface, subject }));
+    surface.querySelector('.mc-turn').click();
+    for (let i = 0; i < 50 && !surface.querySelector('.mc-back'); i++) await tick(20);
+    return surface.querySelector('.mc-work-title').textContent;
+  };
+  assert.equal(await heading('world', 'nl', 'world.how'), 'Voorbeeld');
+  assert.equal(await heading('world', 'en', 'world.how'), 'Example');
+  assert.equal(await heading('eng', 'nl', 'eng.maintenance'), 'Op je werk');
+  assert.equal(await heading('speak', 'en', 'speak.words'), 'At work');
+  assert.match(fs.readFileSync(new URL('../src/ui/lesson.js', import.meta.url), 'utf8'), /modelCard\(app, models\.cards\[c\.id\], \{ surface: el, subject,/, 'the lesson tells the card its subject');
+});
+
+test('loadModels gives the cards of a module', async () => {
+  assert.deepEqual(Object.keys(await loadModels('speak.words')), ['speak.words.tone.build']);
+});

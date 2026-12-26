@@ -7,7 +7,7 @@ export default {
       title: 'Het werk opdelen',
       pre: [
         {
-          q: 'Je begint de opdeling van een project met je team. Welke vraag levert de beste startlijst voor de WBS op?',
+          q: 'Je begint met je team een boom te tekenen van al het werk in je project: een werkverdeling (WBS). Je wilt eerst een lijst voor de bovenste takken. Welke vraag stel je?',
           options: [
             '“Welke taken moeten we de komende week uitvoeren?”',
             '“Hoeveel uur kan iedereen per week aan het werk besteden?”',
@@ -75,7 +75,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Bij een netbeheerder worden klussen aan het middenspanningsnet (de leidingen tussen het hoofdnet en de wijk) vaak in de laatste week voor de datum afgezegd, door klanten of planners. Het doel: de afzeggingen in zes maanden van 18% naar onder de 8%. Met twee planners en een teamleider zet je vier resultaten op de muur: (1) een nulmeting van afzeggingen per oorzaak, (2) een gereedheidscheck op vergunning, materiaal en ploeg, afgestemd met planning en het bedrijfsvoeringscentrum (de meldkamer die het net op afstand bedient), (3) een pilot van zes weken in één regio, (4) overdracht aan alle regionale planners.\n\nOnder (1) hangen werkpakketten: “3 maanden afzeggingen uit het planningssysteem halen” (16 uur, de data-analist), “indelen per oorzaak met twee planners” (12 uur), “bespreken met de planningsmanager” (4 uur: onder de 8, maar de 8–80-regel is een vuistregel; je kunt het ook bij het indelen voegen). Onder (3) voegt iemand “schakelmonteurs briefen” toe, de monteurs die het net veilig uit- en inschakelen. Die was je vergeten.',
+            text: 'Bij een netbeheerder worden klussen aan het middenspanningsnet (de leidingen tussen het hoofdnet en de wijk) vaak in de laatste week voor de datum afgezegd, door klanten of planners. Het doel: de afzeggingen in zes maanden van 18% naar onder de 8%. Met twee planners en een teamleider zet je vier resultaten op de muur: (1) een nulmeting van afzeggingen per oorzaak, (2) een gereedheidscheck op vergunning, materiaal en ploeg, afgestemd met planning en het bedrijfsvoeringscentrum (de meldkamer die het net op afstand bedient), (3) een pilot van zes weken in één regio, (4) overdracht aan alle regionale planners.\n\nOnder resultaat (1), de nulmeting van afzeggingen, hangen werkpakketten: “3 maanden afzeggingen uit het planningssysteem halen” (16 uur, de data-analist), “indelen per oorzaak met twee planners” (12 uur), “bespreken met de planningsmanager” (4 uur: onder de 8, maar de 8–80-regel is een vuistregel; je kunt het ook bij het indelen voegen). Onder (3), de pilot, voegt iemand “schakelmonteurs briefen” toe, de monteurs die het net veilig uit- en inschakelen. Die was je vergeten.',
+            split: 'Onder resultaat (1)',
           },
           ask: [
             'r1',
@@ -124,7 +125,7 @@ export default {
       said: 'Wat je hoort in projecten: “Moet er echt een hele opdeling komen? We weten toch wat er moet gebeuren.”',
       recall: [
         {
-          q: 'Een voedselfabriek wil de ongeplande stilstand op de afvullijnen verlagen. Welke regel in de WBS is een resultaat in plaats van een activiteit?',
+          q: 'Een voedselfabriek wil minder onverwachte stilstand van de afvullijnen. Je maakt een boom van het werk (WBS) en wilt bovenin resultaten, geen activiteiten. Welke regel is een resultaat?',
           options: [
             'Een overzicht van stilstand per lijn',
             'De afvullijnen een week lang observeren',
@@ -135,7 +136,7 @@ export default {
           why: 'Een overzicht kun je aanwijzen en controleren. Observeren, bespreken en meedenken zijn werk om er te komen; ze worden pas een resultaat als je opschrijft wat ze opleveren.',
         },
         {
-          q: 'In je WBS staat het werkpakket “Storingsdata analyseren”: één analist, geschat op 200 uur. Wat doe je volgens de 8–80-regel?',
+          q: 'In de werkverdeling van je project staat een pakket “Storingsdata analyseren”: één analist, 200 uur. Een vuistregel zegt dat een pakket 8 tot 80 uur werk is. Wat doe je?',
           options: [
             'Het laten staan: één analist kan het pakket afmaken',
             'Er een tweede analist bij zetten en de uren verdelen',
@@ -143,11 +144,11 @@ export default {
             'Het samenvoegen met het pakket “Oorzaken bespreken”',
           ],
           answer: 'Het opknippen in minstens drie kleinere pakketten',
-          why: 'Boven ongeveer 80 uur verbergt een pakket verrassingen en kun je de voortgang niet volgen; 200 uur wordt dus minstens drie pakketten (200 / 80 = 2,5), elk met een eigen “klaar als”. Een tweede analist verandert dat niet: het blijft één pakket van 200 uur werk. Samenvoegen maakt het nog groter.',
+          why: 'Bij 200 uur hoor je na vijf weken pas dat het tegenzit. Knip je het op, dan zie je elke week of twee iets afkomen: 200 gedeeld door 80 is 2,5, dus minstens drie stukken. Met een tweede analist blijft het één groot blok.',
         },
         {
           kind: 'best',
-          q: 'Je maakt de opdeling met je team in plaats van alleen. Wat is daarvan de beste reden?',
+          q: 'Je deelt het werk van je project op in pakketten, samen met je team in plaats van alleen. Wat is daarvan de beste reden?',
           options: [
             'De opdeling is sneller klaar, want het team schrijft de pakketten uit',
             'Het team schat de uren zelf, dus de schattingen worden realistischer',
@@ -156,7 +157,7 @@ export default {
           ],
           answer: 'Mensen voelen zich eraan gebonden en zien werk dat jij vergat',
           close: 'Het team schat de uren zelf, dus de schattingen worden realistischer',
-          why: 'Betrokkenheid en volledigheid: mensen voeren uit wat ze zelf hebben helpen opdelen, en zij zien pakketten als toegang tot data of het trainen van de nachtploeg. Realistischer schatten is ook waar, maar hoort bij het schatten zelf; het zou de beste reden zijn als de opdeling al lag en je het team om uren vroeg.',
+          why: 'Wie zelf meedacht, voelt zich verantwoordelijk. En een monteur weet dat de nachtploeg ook training nodig heeft, iets wat jij misschien vergat. Beter schatten is ook winst. Dat is de beste reden als de opdeling al klaar is en je alleen nog om uren vraagt.',
         },
         {
           kind: 'best',
@@ -169,39 +170,39 @@ export default {
           ],
           answer: '“Eens, we beginnen deze week. Eerst één uur om te zien waar we ja tegen zeggen.”',
           close: '“Prima, begin met wat je het zekerst weet; de opdeling maken we later.”',
-          why: 'Je gaat mee in zijn drang om te doen en je krijgt toch het overzicht, voor één uur. Beginnen met wat hij het zekerst weet is ook verdedigbaar en wint als het werk klein en omkeerbaar is, maar dan stel je uit waar het team ja tegen zegt.',
+          why: 'Hij wil aan de slag, en dat mag. Het ene uur voorkomt dat jullie volgende maand iets groots tegenkomen. Meteen beginnen met wat hij zeker weet is beter bij klein werk dat je zo weer terugdraait. Bij een heel project wil je eerst het geheel zien.',
         },
         {
           kind: 'all',
-          q: 'Een project moet de afzeggingen van klussen verlagen. Welke regels in de WBS zijn een resultaat (deliverable)? Kies alle juiste antwoorden.',
+          q: 'Je project moet zorgen dat klussen minder vaak worden afgezegd. Je maakt een lijst van resultaten: dingen die er straks zijn en die je kunt controleren. Welke regels horen daarop? Kies alle juiste antwoorden.',
           options: [
             'Afzeggingen bespreken met de planners',
-            'Een nulmeting van afzeggingen per oorzaak',
+            'Een overzicht van het aantal afzeggingen nu, per oorzaak',
             'Gegevens uit het planningssysteem halen',
-            'Een pilot van zes weken in één regio',
-            'Een gereedheidscheck waar de planners mee akkoord zijn',
+            'Een afgeronde pilot van zes weken in één regio',
+            'Een checklist voor elke klus, waar de planners mee akkoord zijn',
           ],
           answers: [
-            'Een nulmeting van afzeggingen per oorzaak',
-            'Een pilot van zes weken in één regio',
-            'Een gereedheidscheck waar de planners mee akkoord zijn',
+            'Een overzicht van het aantal afzeggingen nu, per oorzaak',
+            'Een afgeronde pilot van zes weken in één regio',
+            'Een checklist voor elke klus, waar de planners mee akkoord zijn',
           ],
-          why: 'Een resultaat is iets wat er aan het eind is en wat je kunt controleren: een nulmeting, een pilot, een check. Bespreken en gegevens ophalen zijn werk om er te komen, geen resultaat.',
+          why: 'Een overzicht, een afgeronde pilot en een checklist kun je laten zien. Bespreken en gegevens ophalen is werk dat je daarvoor doet. Zet je dat op de lijst, dan kun je druk zijn geweest zonder dat er iets ligt.',
         },
         {
-          q: 'Je WBS is klaar. Een teamlid zegt: “De toestemming van de ondernemingsraad moet ook geregeld worden, maar die staat nergens.” Wat zegt de 100%-regel hierover?',
+          q: 'Je hebt al het werk van je project in een boom gezet. Een teamlid zegt: “De toestemming van de ondernemingsraad moet ook geregeld worden, maar die staat nergens.” De 100%-regel zegt dat de boom al het werk dekt. Wat doe je?',
           hint: 'Vraag je af waar de 100 in de regel op slaat: 100% waarvan?',
           options: [
-            'Die toestemming hoort in de planning in plaats van in de boom, want de boom toont resultaten',
-            'Die toestemming hoort als werkpakket onder een resultaat in de boom, anders doet niemand het',
-            'De boom is nog goed: 100% betekent dat de pakketten ongeveer even groot zijn',
-            'Die toestemming blijft buiten de boom, want de ondernemingsraad hoort niet bij het project',
+            'Die toestemming in de planning zetten in plaats van in de boom, want de boom toont resultaten',
+            'Die toestemming als werk onder een resultaat in de boom zetten, anders doet niemand het',
+            'De boom zo laten: 100% betekent dat de pakketten ongeveer even groot zijn',
+            'Die toestemming buiten de boom houden, want de ondernemingsraad hoort niet bij het project',
           ],
-          answer: 'Die toestemming hoort als werkpakket onder een resultaat in de boom, anders doet niemand het',
+          answer: 'Die toestemming als werk onder een resultaat in de boom zetten, anders doet niemand het',
           why: 'De takken moeten samen al het werk dekken. Wat gebeuren moet en niet in de boom staat, heeft geen eigenaar en geen uren. De planning komt pas na de boom.',
         },
         {
-          q: 'Zet de stappen van een opdeling in de goede volgorde.',
+          q: 'Je wilt al het werk van een project in een boom zetten, zodat niets wordt vergeten. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
             'Schrijf op wat er aan het eind is: de resultaten',
@@ -209,7 +210,7 @@ export default {
             'Deel elk resultaat op in werkpakketten',
             'Geef elk pakket een eigenaar en een “klaar als”',
           ],
-          why: 'Je begint bij wat er straks is, hangt dat in een boom, deelt elk resultaat op in pakketten en geeft elk pakket pas dan een eigenaar en een check.',
+          why: 'In de boom zie je of er een resultaat ontbreekt; daarna heeft opdelen pas zin. Een heel resultaat is te groot voor één eigenaar en één controle. Een werkpakket is klein genoeg, dus daar zet je de naam bij.',
         },
       ],
       situation: {
@@ -264,7 +265,7 @@ export default {
       title: 'Scope vastleggen: wat wel en wat niet',
       pre: [
         {
-          q: 'Je project moet de doorlooptijd van de CNC-afdeling verkorten. Welke regel op de scope-A4 is goed geformuleerd?',
+          q: 'Op één A4 zet je de grenzen van je project. Het project moet de doorlooptijd van de CNC-afdeling verkorten. Welke regel op dat blad is goed geformuleerd?',
           options: [
             '“Doel: de doorlooptijd van de afdeling flink verbeteren”',
             '“Buiten scope: de lakstraat, het magazijn en nieuwe machines”',
@@ -389,81 +390,81 @@ export default {
             '“De weekplanning staat vrijdag 12.00 uur vast, drie weken achter elkaar gebruikt”',
           ],
           answer: '“De weekplanning staat vrijdag 12.00 uur vast, drie weken achter elkaar gebruikt”',
-          why: 'Een acceptatiecriterium moet je kunnen checken: een tijdstip en een aantal weken. “Duidelijk en werkbaar” is een mening, de Lean-principes zijn een werkwijze en “zo snel mogelijk” is geen criterium.',
+          why: 'Vrijdag om 12.00 uur kijk je of de planning vaststaat: ja of nee. Doe je dat drie weken, dan is het klaar. Of iets “duidelijk” is, vindt iedereen anders, en over “zo snel mogelijk” kun je blijven praten.',
         },
         {
           kind: 'best',
-          q: 'In week 5 vraagt de directeur: “En de lakstraat?” Op je scope-A4 staat daar niets over. Welke regel op de A4 had de vraag het beste voorkomen?',
+          q: 'Op één A4 staat waar je aan werkt: de doorlooptijd van de CNC-afdeling verkorten. In week 5 vraagt de directeur wanneer je aan de lakstraat begint. Dat was nooit de bedoeling. Welke regel op het A4 had deze vraag het beste voorkomen?',
           options: [
-            'Een scherper doel, met de afdeling en een getal',
+            'Een scherper doel, met een getal en een datum',
             'Een uitsluiting: wat het project niet doet',
             'Een acceptatiecriterium met een datum',
             'Een aanname over de beschikbare tijd',
           ],
           answer: 'Een uitsluiting: wat het project niet doet',
-          close: 'Een scherper doel, met de afdeling en een getal',
-          why: 'Een uitsluiting zet de verwachting vooraf vast: de vraag heeft dan al een antwoord op papier. Een scherper doel helpt ook en zou winnen als de verwarring over het doel zelf ging (wat “doorlooptijd” meet), maar het zegt niet wat je uitsluit; de directeur moet het zelf afleiden.',
+          close: 'Een scherper doel, met een getal en een datum',
+          why: 'Had er gestaan dat de lakstraat niet meedoet, dan had de directeur dat bij de start gelezen. Een scherper doel is het beste als mensen niet weten wat je precies wilt bereiken. Maar dan moet hij nog zelf bedenken wat er allemaal buiten valt.',
         },
         {
-          q: 'De sponsor heeft de scope-A4 van je verbeterproject getekend volgens de middenweg: een deel ligt vast, een deel blijft open. Halverwege heeft het team veel geleerd. Welke wijziging mag het doorvoeren zonder terug te gaan naar de sponsor?',
+          q: 'Je sponsor tekende voor een doel (hooguit 5% van de orders te laat) en voor wat niet bij het project hoort. Hoe je daar komt, bleef open. Halverwege weet het team veel meer. Welke wijziging mag het zelf doorvoeren?',
           options: [
-            'De geplande software inruilen voor een andere ploegoverdracht, want die werkt beter',
+            'In plaats van de geplande software de ploegoverdracht anders inrichten: dat werkt beter',
             'Het doel aanscherpen van 5% naar 3% te laat, want de eerste cijfers vallen erg mee',
             'Het magazijn bij het project nemen, want daar blijkt het meeste oponthoud te beginnen',
             'Gemiddeld aantal dagen te laat gaan meten, want daaraan zie je de vooruitgang beter',
           ],
-          answer: 'De geplande software inruilen voor een andere ploegoverdracht, want die werkt beter',
-          why: 'De middenweg legt het doel en wat buiten scope valt vast, de oplossing niet. Een strenger doel, een andere maat of het magazijn erbij veranderen wat getekend is, hoe verstandig ze ook klinken.',
+          answer: 'In plaats van de geplande software de ploegoverdracht anders inrichten: dat werkt beter',
+          why: 'De sponsor tekende voor het doel en de grenzen, niet voor de software. Daarbinnen mag het team een betere weg kiezen. Een strenger doel, een andere maat of het magazijn erbij veranderen de afspraak zelf, dus daar beslist de sponsor over.',
         },
         {
-          q: 'De planner zegt: “De MES-data klopt vanaf januari, daar reken ik op.” Wat doe je ermee op de A4?',
+          q: 'De planner zegt: “De gegevens uit het productiesysteem kloppen vanaf januari, daar reken ik op.” Niemand heeft dat nagekeken. Op één A4 schrijf je waar je project van uitgaat en waar het ophoudt. Hoe zet je dit erop?',
           options: [
-            'Opnemen als deliverable en in de WBS een eigenaar geven',
-            'Opschrijven als randvoorwaarde, want de datakwaliteit is door het project niet te veranderen',
+            'Opschrijven als resultaat dat het project oplevert, met een eigenaar erbij',
+            'Opschrijven als randvoorwaarde, want het project kan de datakwaliteit niet veranderen',
             'Opschrijven als acceptatiecriterium, zodat de sponsor ervoor tekent',
-            'Opschrijven als aanname en de belangrijkste op de risicolijst zetten',
+            'Opschrijven als aanname, en het risico dat het niet klopt op de risicolijst zetten',
           ],
-          answer: 'Opschrijven als aanname en de belangrijkste op de risicolijst zetten',
-          why: 'Het is nog niet bewezen, dus een aanname; klopt hij niet, dan is het een risico dat al is uitgekomen. Een randvoorwaarde staat vast (budget, einddatum); datakwaliteit staat dat niet.',
+          answer: 'Opschrijven als aanname, en het risico dat het niet klopt op de risicolijst zetten',
+          why: 'Een aanname is iets waar je op rekent zonder dat het bewezen is. Schrijf je het op, dan weet iedereen dat het nog moet worden nagekeken. Een randvoorwaarde staat al vast, zoals het budget. Of deze gegevens kloppen, weet niemand.',
         },
         {
-          q: 'Welke van deze zijn randvoorwaarden: grenzen die al vaststaan? Kies alle juiste antwoorden.',
+          q: 'Je zet op een rij waar je project mee te maken heeft. Randvoorwaarden zijn grenzen die al vaststaan. Aannames zijn dingen waar je op rekent, maar die nog mis kunnen gaan. Welke zijn randvoorwaarden? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Het budget dat de directie heeft vrijgegeven',
             'De data klopt vanaf januari',
             'De zomerstop van de fabriek',
-            'De ploegleiders hebben 4 uur per week',
+            'De ploegleiders kunnen straks 4 uur per week vrijmaken',
             'De leverancier levert op tijd',
           ],
           answers: [
             'Het budget dat de directie heeft vrijgegeven',
             'De zomerstop van de fabriek',
           ],
-          why: 'Budget en zomerstop liggen vast, ook al vindt het project dat lastig. Dat de data klopt, de ploegleiders tijd hebben en de leverancier op tijd levert, is nog niet bewezen: dat zijn aannames.',
+          why: 'Het budget is vrijgegeven en de zomerstop staat in de kalender: daar moet je omheen plannen. De data, de ploegleiders en de leverancier kunnen nog tegenvallen. Die schrijf je op als aanname, zodat iemand ze controleert.',
         },
         {
-          q: 'Koppel elke regel aan het onderdeel van de scope-A4 waar hij op hoort.',
+          q: 'Op één A4 zet je de grenzen van je project: wat je niet doet, wat vaststaat, wat je aanneemt en wanneer het goed is. Waar hoort elke regel?',
           kind: 'match',
           pairs: [
             [
-              'De lakstraat doen we niet',
+              'De lakstraat pakken we niet aan',
               'Buiten scope',
             ],
             [
-              'De planner heeft één dag per week',
+              'We rekenen erop dat de planner één dag per week vrijmaakt',
               'Aanname',
             ],
             [
-              'Gemiddeld hooguit 8 werkdagen, vier weken achter elkaar',
+              'Orders zijn in gemiddeld hooguit 8 werkdagen klaar, vier weken achter elkaar',
               'Acceptatiecriterium',
             ],
             [
-              'De zomerstop begint in week 29',
+              'De zomerstop van de fabriek begint in week 29',
               'Randvoorwaarde',
             ],
           ],
-          why: 'Wat het project niet doet is een uitsluiting, wat nog niet bewezen is een aanname, wat je kunt controleren een acceptatiecriterium en wat vaststaat een randvoorwaarde.',
+          why: 'Over de lakstraat kan later niemand verbaasd zijn. Dat de planner tijd heeft, moet nog blijken. Aan de 8 werkdagen zie je straks of het project geslaagd is. En aan de zomerstop kun je niets veranderen, dus daar plan je omheen.',
         },
         {
           q: 'Een directeur hoort “we verkorten de doorlooptijd” en denkt aan de hele fabriek. Jij bedoelt één afdeling. Wat is de beste manier om dat verschil te vinden voordat het project start?',
@@ -529,7 +530,7 @@ export default {
       title: 'Productgericht plannen (PRINCE2)',
       pre: [
         {
-          q: 'Je bent projectleider bij een netbeheerder die PRINCE2 gebruikt. Je team begint met een weekplanning van taken, maar de stuurgroep vraagt wat het project oplevert. Waar begint productgericht plannen?',
+          q: 'Je leidt een project bij een netbeheerder. Je team begint met een weekplanning van taken, maar de stuurgroep vraagt wat het project oplevert. Je kiest ervoor eerst vanuit de producten te plannen. Waar begin je?',
           options: [
             'Bij de taken van het team, gegroepeerd per week',
             'Bij het budget dat de stuurgroep voor het project vrijgeeft',
@@ -537,7 +538,7 @@ export default {
             'Bij de beschikbaarheid van het team in de komende weken',
           ],
           answer: 'Bij het eindproduct en de acceptatie door de klant',
-          why: 'Productgericht plannen begint bij het eindproduct: wat het is en wanneer de klant het accepteert. Taken, budget en bezetting komen daarna.',
+          why: 'Weet je wanneer de klant het eindproduct goedkeurt, dan weet je ook welk werk ervoor nodig is. Begin je bij taken, budget of mensen, dan plan je werk zonder te weten of de klant er iets aan heeft.',
         },
       ],
       parts: [
@@ -648,39 +649,39 @@ export default {
       said: 'Wat je hoort in projecten: “Een productbeschrijving voor een training? Die training geven we gewoon, toch?”',
       recall: [
         {
-          q: 'Zet de vier stappen van productgericht plannen in de goede volgorde.',
+          q: 'Volgens PRINCE2 plan je een project vanuit wat er opgeleverd moet worden, niet vanuit de taken. Zet de vier stappen in de goede volgorde.',
           kind: 'order',
           items: [
             'Beschrijf het eindproduct en wanneer de klant het accepteert',
             'Teken de boom van alle producten',
-            'Schrijf per belangrijk product een productbeschrijving',
-            'Teken het productstroomschema met de volgorde',
+            'Schrijf bij de belangrijkste producten uit die boom een productbeschrijving',
+            'Teken in welke volgorde de producten op elkaar volgen',
           ],
           why: 'Eerst weet je wat het eindproduct is, dan welke producten erbij horen, dan wat elk product moet kunnen. Pas als je alle producten kent, kun je ze in een volgorde zetten.',
         },
         {
-          q: 'De pilot hangt af van een sjabloon voor schakelplannen dat het bedrijfsvoeringscentrum zelf maakt. Hoe zet je dat in het productstroomschema en de planning?',
+          q: 'Voor de proef van je project is een nieuw invulformulier nodig. Een andere afdeling maakt dat, niet jouw team. Je houdt een lijst bij van alles wat het project nodig heeft, met een planning. Hoe zet je het formulier daarin?',
           options: [
-            'Niet apart: het zit al in de productbeschrijving van de pilot',
-            'Als werkpakket van het team, met uren en een eigenaar uit het team',
-            'Als managementproduct van de stuurgroep, met een besluitdatum',
-            'Als extern product, met een eigenaar bij de meldkamer en een datum',
+            'Niet apart, want het staat al in de beschrijving van de proef',
+            'Als werk van je team, met uren en een eigenaar uit het team',
+            'Als document van de stuurgroep, met een besluitdatum',
+            'Als iets van buiten, met een naam daar en een uiterste datum',
           ],
-          answer: 'Als extern product, met een eigenaar bij de meldkamer en een datum',
-          why: 'Het project maakt het sjabloon niet zelf, dus het is een extern product: een ovaal met een eigenaar buiten het team en de uiterste datum waarop je het nodig hebt. Als werkpakket suggereer je dat je het in de hand hebt.',
+          answer: 'Als iets van buiten, met een naam daar en een uiterste datum',
+          why: 'Jij hebt het maken niet in de hand, maar je proef wacht er wel op. Met een naam weet je wie je moet bellen, en met een datum weet die afdeling wanneer het echt nodig is. Zet je het bij je eigen team, dan bewaakt niemand het.',
         },
         {
           kind: 'best',
-          q: 'Je schrijft de productbeschrijving van “getrainde werkvoorbereiders”. Waar steek je het beste extra tijd in?',
+          q: 'Een van de resultaten van je project is “getrainde werkvoorbereiders”. Je beschrijft vooraf op één blad wat dat product is. Waar steek je het beste extra tijd in?',
           options: [
             'Het doel van het product: waarom we hen trainen',
             'De samenstelling: uit welke onderdelen de training bestaat',
             'Wie de training geeft en wat dat kost',
-            'De kwaliteitscriteria: wat de teamleider controleert',
+            'Waaraan de teamleider kan zien dat het goed genoeg is',
           ],
-          answer: 'De kwaliteitscriteria: wat de teamleider controleert',
+          answer: 'Waaraan de teamleider kan zien dat het goed genoeg is',
           close: 'Het doel van het product: waarom we hen trainen',
-          why: 'Een groot deel van een productbeschrijving gaat over kwaliteit: zonder criterium weet niemand wanneer het af is, en de vraag “wie zegt dat dit goed is, en waaraan ziet hij dat?” beantwoord je hier. Het doel is ook nuttig en wint als niemand weet waarom het product er moet komen; bij getrainde werkvoorbereiders is het doel duidelijk, het controleerbare eindpunt niet.',
+          why: 'Zonder controle weet niemand wanneer de training af is. Schrijf op wie dat beoordeelt en waaraan hij kijkt. Het doel beschrijven is de beste tweede: kies dat als niemand meer weet waarom de training nodig is.',
         },
         {
           q: 'De pilot van een nieuwe inpakmethode kan niet starten zonder een testrapport van een extern lab. Je team heeft dat rapport eerst nodig om de inpakmachine in te stellen. Het lab vraagt wanneer je het nodig hebt. Wat antwoord je?',
@@ -691,10 +692,10 @@ export default {
             'De eerste dag die jullie lukt, want een vroeg rapport geeft ons de meeste ruimte',
           ],
           answer: 'De dag waarop het team de machine gaat instellen, want dat werk kan niet zonder',
-          why: 'Voor iets van buiten noem je de datum waarop je het uiterlijk nodig hebt: als het eerste werk begint dat erop wacht. De pilotdatum is te laat voor het instellen, en de datum van het lab of “zo vroeg mogelijk” zeggen niets over wanneer je het nodig hebt.',
+          why: 'Op die dag staat je team bij de machine en kan het niet verder zonder het rapport. Komt het pas bij de start van de pilot, dan is de machine nog niet ingesteld. Zeg je “zo vroeg mogelijk”, dan weet het lab niet wat echt nodig is.',
         },
         {
-          q: 'Een team schrijft op wat het project maakt. Welke regel is een product in productgericht plannen?',
+          q: 'Je team schrijft op wat het project oplevert. Een product is iets dat er straks is en dat iemand kan beoordelen. Welke regel is een product?',
           options: [
             'De werkvoorbereiders trainen',
             'Wekelijks overleggen met de stuurgroep',
@@ -705,28 +706,28 @@ export default {
           why: 'Een product is iets wat er straks is en wat iemand kan beoordelen. Trainen, overleggen en de pilot draaien zijn activiteiten, werk om tot een product te komen.',
         },
         {
-          q: 'Welke van deze horen in de productboom van het project? Kies alle juiste antwoorden.',
+          q: 'Je tekent een boom van alle producten die je project moet maken, ook de documenten en besluiten om het project te sturen. Welke regels horen erin? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Een goedgekeurde meetmethode',
             'De pilot draaien met de werkvoorbereiders',
-            'Het uitrolbesluit van de stuurgroep',
+            'Het besluit van de stuurgroep over de uitrol',
             'Getrainde werkvoorbereiders',
             'Het projectplan',
           ],
           answers: [
             'Een goedgekeurde meetmethode',
-            'Het uitrolbesluit van de stuurgroep',
+            'Het besluit van de stuurgroep over de uitrol',
             'Getrainde werkvoorbereiders',
             'Het projectplan',
           ],
-          why: 'Een meetmethode en getrainde werkvoorbereiders zijn producten, het besluit en het plan zijn managementproducten: ze moeten ook gemaakt worden. De pilot draaien is een activiteit, geen product.',
+          why: 'Vraag bij elke regel: kun je het straks laten zien? Een methode, getrainde mensen, een besluit en een plan wel. “De pilot draaien” is iets wat je doet. Het product daarvan is bijvoorbeeld een verslag met de uitkomst.',
         },
         {
-          q: 'Je team werkt aan vijf producten. Voor welk product schrijf je in een klein verbeterproject de volledige productbeschrijving?',
+          q: 'Je verbeterproject levert vier dingen op. Een volledige beschrijving met eisen per product kost tijd. Voor welk product doe je dat in elk geval?',
           options: [
             'Het nieuwe sjabloon voor schakelplannen, dat de meldkamer moet goedkeuren',
-            'De agenda van het overleg met het team',
+            'De agenda van het wekelijkse overleg met het team over de voortgang',
             'De lijst met uren van het team',
             'Een notitie met de uitkomst van de nulmeting',
           ],
@@ -905,18 +906,18 @@ export default {
       said: 'Wat je hoort in projecten: “Ik wil nu al weten wat er in maand acht gebeurt. Tot op de week.”',
       recall: [
         {
-          q: 'Je tolerantie op de einddatum is één week en je projectbuffer is op. Je voorspelt dat de einddatum door een leveranciersvertraging drie weken later wordt. Wat doe je volgens PRINCE2 als eerste?',
+          q: 'Met de stuurgroep is afgesproken dat de einddatum hooguit een week mag schuiven. Je ziet nu aankomen dat hij door een late leverancier drie weken opschuift. Je reserve in de planning is op. Wat doe je eerst?',
           options: [
-            'Je meldt het pas als de tolerantie echt is overschreden, zodat je geen vals alarm geeft',
-            'Je meldt de voorspelde overschrijding nu als uitzondering aan de stuurgroep',
-            'Je past de basislijn aan en laat de sponsor het achteraf weten',
+            'Je meldt het pas als de week voorbij is, zodat je geen vals alarm geeft',
+            'Je meldt nu al aan de stuurgroep dat de afgesproken marge niet gaat lukken',
+            'Je past de planning aan en laat de sponsor het achteraf weten',
             'Je vraagt het team de drie weken in te halen met overwerk',
           ],
-          answer: 'Je meldt de voorspelde overschrijding nu als uitzondering aan de stuurgroep',
-          why: 'Voorspel je dat een tolerantie overschreden wordt, dan meld je dat meteen als uitzondering, niet pas als het gebeurd is. Zelf de basislijn aanpassen kan niet buiten je marge; inhalen met overwerk is een oplossing die je de stuurgroep kunt voorleggen, geen vervanging van de melding.',
+          answer: 'Je meldt nu al aan de stuurgroep dat de afgesproken marge niet gaat lukken',
+          why: 'Zie je aankomen dat je buiten de afgesproken marge komt, dan meld je dat meteen, zodat de stuurgroep nog kan kiezen. Zelf de planning aanpassen mag niet. Overwerk is een optie om voor te leggen, geen vervanging van de melding.',
         },
         {
-          q: 'Een wijzigingsverzoek geeft 9 weken extra werk op het kritieke pad. De projectbuffer is 4 weken. De stuurgroep zegt ja en verder verschuift niets. Hoeveel schuift de einddatum op?',
+          q: 'De stuurgroep keurt een wijziging goed: 9 weken extra werk aan taken die de einddatum bepalen. Achteraan je planning staat 4 weken reservetijd, de projectbuffer. Die mag je er helemaal voor gebruiken. Hoeveel schuift de einddatum op?',
           options: [
             '4 weken',
             '5 weken',
@@ -924,22 +925,22 @@ export default {
             '13 weken',
           ],
           answer: '5 weken',
-          why: 'Extra werk op het kritieke pad schuift de einddatum, min de buffer die er nog is: 9 − 4 = 5 weken.',
+          why: 'De eerste 4 weken vangt de reservetijd op. De andere 9 − 4 = 5 weken komen bij de einddatum. Vertel er ook bij dat de reserve nu op is: elke volgende tegenvaller op deze taken schuift het eind verder op.',
           hint: 'Wat vangt de buffer op, en wat blijft er over?',
         },
         {
-          q: 'In week 8 werk je het planningspakket “uitrol naar lijn 4” uit tot werkpakketten met eigenaar en schatting. Een manager zegt: “Dit is een scopewijziging, dus naar de stuurgroep.” Wat is je antwoord?',
+          q: 'In je goedgekeurde planning staat een grof blok “uitrol naar lijn 4”, met doel en budget. In week 8 werk je dat uit in taken. Een manager zegt: “Dat is een wijziging, dus naar de stuurgroep.” Wat zeg je?',
           options: [
-            'Eens: nieuwe taken in de planning zijn een wijziging van de basislijn',
-            'Nee, planningspakketten staan buiten de basislijn en mogen vrij veranderen',
-            'Eens, want het uitwerken van een pakket vraagt een impactanalyse',
+            'Eens: nieuwe taken betekenen dat de afspraak met de stuurgroep is veranderd',
+            'Nee, grove blokken vallen buiten de goedgekeurde planning en zijn vrij',
+            'Eens, want taken toevoegen vraagt eerst een schatting van de gevolgen',
             'Nee: de inhoud was al afgesproken, alleen het detail komt erbij',
           ],
           answer: 'Nee: de inhoud was al afgesproken, alleen het detail komt erbij',
-          why: 'Een planningspakket had al doel, omvang en budget; het uitwerken van de taken verandert de scope niet. Planningspakketten staan wél in de basislijn, dus “vrij veranderen” klopt ook niet.',
+          why: 'De stuurgroep zei al ja tegen het doel en het geld voor lijn 4. Nu schrijf je alleen op wie wat doet. Wordt het duurder of groter dan afgesproken, dan ga je wel terug. Je mag dus niet alles zelf veranderen.',
         },
         {
-          q: 'Een wijziging voegt twee weken werk toe aan een taak buiten het kritieke pad, met drie weken totale speling. Dezelfde taak start bovendien een week later door een late leverancier. Wat gebeurt er met de einddatum?',
+          q: 'Een taak in je planning heeft drie weken speling: zoveel kan hij uitlopen voordat het project later klaar is. Een wijziging geeft de taak twee weken extra werk. Ook start hij een week later, door een late leverancier. Wat gebeurt er met de einddatum?',
           options: [
             'Hij schuift 3 weken op: twee weken werk en een week vertraging',
             'Hij schuift 2 weken op: de late start valt weg tegen de speling',
@@ -947,21 +948,21 @@ export default {
             'Hij schuift 1 week op: de speling dekt twee van de drie weken',
           ],
           answer: 'Hij blijft gelijk: de speling dekt beide, en is daarna op',
-          why: 'De speling is 3 weken en er gaat 2 + 1 = 3 weken in: de einddatum blijft gelijk, maar de taak heeft nu geen speling meer en een volgende tegenvaller schuift het eind wel.',
+          why: 'Twee weken extra werk en een week later beginnen is samen drie weken. Dat past precies. De taak heeft nu geen ruimte meer over: loopt hij nog een dag uit, dan schuift het eind wel. Houd hem dus goed in de gaten.',
         },
         {
           q: 'Een sponsor wil in week 6 een extra onderdeel erbij. Je team zegt: “Dat zat er toch al in?” Wat helpt je het meest om dit te beslechten?',
           options: [
-            'De ondertekende scopebasislijn van week 2, waar het onderdeel niet in staat',
+            'De getekende afspraak uit week 2 over wat het project oplevert',
             'De voortgangsrapportage van de afgelopen weken, met het geplande werk',
             'De risicolijst, want daar staan de wijzigingen die kunnen komen',
             'Het gesprek met de sponsor, want hij weet het beste wat hij bedoelde',
           ],
-          answer: 'De ondertekende scopebasislijn van week 2, waar het onderdeel niet in staat',
-          why: 'De basislijn is de goedgekeurde versie met een datum. Daarmee zie je of iets echt extra is. Een rapportage of gesprek geeft vooral herinneringen, en die verschillen.',
+          answer: 'De getekende afspraak uit week 2 over wat het project oplevert',
+          why: 'Op papier zie je of het onderdeel is afgesproken. Zo’n getekende versie met een datum heet een scopebasislijn. In een gesprek vertelt iedereen wat hij zich herinnert, en dat is niet altijd hetzelfde.',
         },
         {
-          q: 'Koppel elke situatie aan wat je doet.',
+          q: 'Met de stuurgroep heb je een tolerantie afgesproken: zoveel mag de einddatum schuiven zonder dat je het haar vraagt. Koppel elke situatie aan wat je doet.',
           kind: 'match',
           pairs: [
             [
@@ -977,28 +978,28 @@ export default {
               'Je stuurt zelf bij en houdt de stuurgroep op de hoogte',
             ],
             [
-              'Je werkt de taken van een planningspakket uit',
+              'Je werkt een goedgekeurd blok uit de planning uit in taken',
               'Dat is geen scopewijziging: alleen het detail komt erbij',
             ],
           ],
-          why: 'Binnen de marge stuur je zelf bij; verwacht je dat je erbuiten komt, dan meld je het meteen. Wijzigt de inhoud, dan beslist de stuurgroep. Het detail van een pakket was al afgesproken.',
+          why: 'Binnen de afgesproken ruimte beslis je zelf. Verwacht je dat je eroverheen gaat, dan wil de stuurgroep dat nu horen, zolang ze nog kan kiezen. Over een andere inhoud beslist zij ook. Alleen details invullen verandert niets aan de afspraak.',
         },
         {
-          q: 'Een teamlid legt de stuurgroep rolling wave planning uit. Welke uitspraken passen daarbij? Kies alle juiste antwoorden.',
+          q: 'Bij je project plan je alleen de komende weken in detail en de rest grof. Een teamlid legt dit aan de stuurgroep uit. Welke uitspraken passen daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De komende weken zijn werkpakketten met eigenaar en schatting',
             'De taken tot het eind staan op dag één vast',
             'Verder weg staan grove blokken met doel, omvang en budget',
-            'De stuurgroep krijgt een einddatum aan het eind',
-            'Bij een faseovergang werk je de volgende golf uit',
+            'De stuurgroep krijgt een einddatum als het werk klaar is',
+            'Aan het begin van een nieuwe fase werk je die uit',
           ],
           answers: [
             'De komende weken zijn werkpakketten met eigenaar en schatting',
             'Verder weg staan grove blokken met doel, omvang en budget',
-            'Bij een faseovergang werk je de volgende golf uit',
+            'Aan het begin van een nieuwe fase werk je die uit',
           ],
-          why: 'Rolling wave detailleert alleen wat dichtbij is en werkt de rest uit zodra je er dichterbij komt. Alles vooraf vastleggen is het tegenovergestelde, en een globale einddatum blijft wel bestaan.',
+          why: 'Over de komende weken weet je genoeg om taken te plannen. Over later weet je nog te weinig, dus daar werk je met blokken. Dat heet rolling wave. De stuurgroep krijgt wel meteen een einddatum; die wordt gaandeweg nauwkeuriger.',
         },
       ],
       situation: {
@@ -1054,7 +1055,7 @@ export default {
       title: 'Kritiek pad en de planning op één A4',
       pre: [
         {
-          q: 'Een taak buiten het kritieke pad heeft drie weken speling en loopt een week uit. Wat betekent dat voor de einddatum?',
+          q: 'Een taak in je planning loopt een week uit. Tussen het eind van deze taak en het werk dat erop wacht zat drie weken ruimte: de speling. Wat betekent dat voor de einddatum van het project?',
           options: [
             'Hij schuift een week op, want het project is zo laat als zijn laatste taak',
             'Hij schuift drie weken op, want de speling vervalt zodra een taak uitloopt',
@@ -1062,7 +1063,7 @@ export default {
             'Hij blijft gelijk: de uitloop past binnen de speling van die taak',
           ],
           answer: 'Hij blijft gelijk: de uitloop past binnen de speling van die taak',
-          why: 'Speling is precies de ruimte om uit te lopen zonder dat het eind verschuift. Pas als de uitloop groter is dan de speling, schuift de einddatum.',
+          why: 'Van de drie weken ruimte is er nu één op. Het werk dat erna komt, kan nog gewoon op tijd beginnen. Pas als deze taak meer dan drie weken uitloopt, moet het volgende werk wachten.',
         },
       ],
       parts: [
@@ -1179,18 +1180,18 @@ export default {
             '“Analysefase van het project”',
           ],
           answer: '“Go/no-go voor de uitrol besloten”',
-          why: 'Een mijlpaal is een moment met een besluit of zichtbaar resultaat. Een overleg, een lopende pilot en een fase duren; je kunt ze niet op één dag afvinken.',
+          why: 'Op één dag kun je zeggen: het besluit is genomen, ja of nee. “De pilot loopt” kan weken waar zijn, en een overleg is er elke week. Daaraan zie je niet of je op schema ligt.',
         },
         {
-          q: 'Je moet het project twee weken eerder afronden. De planning toont twee ketens: één kritiek en één met drie weken speling. Waar zoek je eerst winst?',
+          q: 'Je project moet twee weken eerder klaar zijn. In de planning lopen twee ketens van taken naast elkaar. De ene is de langste. De andere kan drie weken uitlopen zonder dat het eind verschuift. Waar zoek je eerst winst?',
           options: [
-            'In de kritieke keten, want die bepaalt de einddatum',
-            'In de keten met speling, want daar kost winst het minst',
+            'In de langste keten, want die bepaalt de einddatum',
+            'In de keten met ruimte, want daar kost winst het minst',
             'In de goedkoopste taken, ongeacht de keten',
             'In de keten met de langste taak, want die heeft de meeste rek',
           ],
-          answer: 'In de kritieke keten, want die bepaalt de einddatum',
-          why: 'Alleen de kritieke keten bepaalt de einddatum: tijd winnen in de keten met speling verandert het eind niet. De goedkoopste taak helpt alleen als hij op het kritieke pad ligt, en een lange taak buiten het kritieke pad inkorten wint ook niets.',
+          answer: 'In de langste keten, want die bepaalt de einddatum',
+          why: 'Het project is klaar als de langste keten klaar is. Maak je de andere korter, dan staat die alleen langer te wachten. Ook een goedkope of lange taak helpt alleen als hij in de langste keten zit.',
         },
         {
           q: 'Je wilt bij een klant de afhankelijkheden van een project achterhalen. Welke vraag aan elke eigenaar werkt het best?',
@@ -1201,7 +1202,7 @@ export default {
             '“Wie in het team kan jouw taken van je overnemen?”',
           ],
           answer: '“Wat heb je van iemand anders nodig voordat je kunt beginnen?”',
-          why: 'Een afhankelijkheid is wat je van een ander nodig hebt om te kunnen beginnen. De andere vragen gaan over duur, voortgang en bezetting; die helpen bij andere delen van de planning.',
+          why: 'Dan zegt iemand bijvoorbeeld: “Ik wacht op de tekening van Ontwerp.” Dat is precies de afhankelijkheid die in de planning moet. Hoe lang iets duurt of wie het kan overnemen, vraag je daarna.',
         },
         {
           q: 'Je maakt een Gantt-chart voor de klant. Wat zet je erop? Kies alle juiste antwoorden.',
@@ -1219,10 +1220,10 @@ export default {
             'De weken als kolommen',
             'Balken voor het werk',
           ],
-          why: 'Een Gantt-chart toont tijd van links naar rechts: rijen met een eigenaar, weken, balken en ruitjes voor mijlpalen. Budget en kans horen op andere lijsten, anders raakt de A4 vol.',
+          why: 'De klant wil in één blik zien wat er wanneer klaar is en wie dat doet. Zet je er ook geld en risico’s bij, dan ziet hij door de cijfers de planning niet meer. Die horen in de begroting en de risicolijst.',
         },
         {
-          q: 'Koppel elke situatie aan wat er met de einddatum gebeurt.',
+          q: 'In een planning schuiven taken soms uit. Het kritieke pad is de langste keten van taken, speling is hoeveel een taak kan uitlopen zonder gevolg. Koppel elke situatie aan het gevolg.',
           kind: 'match',
           pairs: [
             [
@@ -1238,7 +1239,7 @@ export default {
               'Allebei zijn ze kritiek',
             ],
             [
-              'Je maakt de kritieke keten te kort',
+              'Je maakt de langste keten korter dan de op een na langste',
               'Een andere keten wordt kritiek',
             ],
           ],
@@ -1365,7 +1366,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Bij een netbeheerder leid je een project om een gereedheidscheck (controle dat vergunningen, materiaal en ploeg geregeld zijn) in te voeren voordat klussen in de weekplanning komen. Niemand weet precies welke checks ertoe doen.\n\nPlanning voor de stuurgroep: nulmeting klaar week 4, pilot live week 8, go/no-go voor uitrol (het besluit om door te gaan of te stoppen) week 16. Daarbinnen: rondes van twee weken.\n\nRonde 1: een papieren checklist met vijf checks, gebruikt door twee planners. Review: “check 4 kost te veel tijd en valt nooit af”, dus die gaat eruit. Ronde 2: de schakelplancheck erbij waar het bedrijfsvoeringscentrum (de meldkamer die het net op afstand bedient) om vroeg.\n\nIn week 8 is de checklist op 60 echte klussen getest, en de planners hebben hem mee vormgegeven, dus ze verdedigen hem.',
+            text: 'Bij een netbeheerder leid je een project om een gereedheidscheck (controle dat vergunningen, materiaal en ploeg geregeld zijn) in te voeren voordat klussen in de weekplanning komen. Niemand weet precies welke checks ertoe doen.\n\nPlanning voor de stuurgroep: nulmeting klaar week 4, pilot live week 8, go/no-go voor uitrol (het besluit om door te gaan of te stoppen) week 16. Daarbinnen: rondes van twee weken.\n\nRonde 1 van de gereedheidscheck: een papieren checklist met vijf checks, gebruikt door twee planners. Review: “check 4 kost te veel tijd en valt nooit af”, dus die gaat eruit. Ronde 2: de schakelplancheck erbij waar het bedrijfsvoeringscentrum (de meldkamer die het net op afstand bedient) om vroeg.\n\nIn week 8 is de checklist op 60 echte klussen getest, en de planners hebben hem mee vormgegeven, dus ze verdedigen hem.',
+            split: 'Ronde 1 van de',
           },
           ask: [
             'r2',
@@ -1433,7 +1435,7 @@ export default {
             'Een afgetekende fase met vaste eisen',
           ],
           answer: 'Iets werkends waar gebruikers op reageren',
-          why: 'Een ronde eindigt met iets werkends waar gebruikers op reageren; dat levert de feedback waarop je bijstuurt. Rapporten en afgetekende fases horen bij een andere werkwijze.',
+          why: 'Een ploegleider die het dashboard zelf gebruikt, ziet meteen dat een cijfer mist. Dat hoor je dan na twee weken en niet na een half jaar. Een rapport of een planning kan hij niet uitproberen.',
         },
         {
           q: 'De directie van een fabriek wil een volledig plan met datums voor een verbeterproject van vier maanden. Jij wilt in rondes werken omdat de oplossing nog open is. Wat is de beste reactie?',
@@ -1457,7 +1459,7 @@ export default {
           ],
           answer: '“Hoe zeker zijn we van hoe de oplossing eruitziet?”',
           close: '“Wat verwacht de sponsor van de aanpak?”',
-          why: 'De zekerheid over de oplossing bepaalt of vooraf plannen werkt of dat je moet leren in rondes. De verwachting van de sponsor bepaalt hoe je rapporteert (mijlpalen), maar niet of fases of rondes werken; die vraag wint als de keuze al vastligt en het nog gaat om hoe je de aanpak verkoopt.',
+          why: 'Weet je al wat er moet komen, dan kun je het vooraf plannen. Weet je dat nog niet, dan leer je het in rondes. Wat de sponsor verwacht, is de betere vraag als de aanpak al vaststaat en je wilt weten hoe je hem op de hoogte houdt.',
         },
         {
           q: 'Een collega beschrijft wat een pilot is. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
@@ -1473,30 +1475,30 @@ export default {
             'Het heeft een einddatum',
             'Het heeft een weg terug als het niet werkt',
           ],
-          why: 'Een pilot is klein, afgebakend en heeft een einddatum en een weg terug. Een uitrol zonder weg terug is geen proef meer.',
+          why: 'Je wilt leren zonder dat het hele bedrijf er last van heeft. Daarom houd je het klein, spreek je af wanneer het stopt en kun je terug. Kan dat niet meer, dan ben je al aan het invoeren.',
         },
         {
-          q: 'Koppel elke situatie aan de werkwijze die het best past.',
+          q: 'Je kiest per project hoe je gaat werken. Koppel elk project aan de werkwijze die er het best bij past.',
           kind: 'match',
           pairs: [
             [
-              'Een MS-station vervangen volgens een vast ontwerp',
-              'Waterval',
+              'Een middenspanningsstation vervangen volgens een vast ontwerp',
+              'Waterval: eerst alles ontwerpen, dan pas bouwen',
             ],
             [
               'Een dashboard voor ploegleiders waarvan de cijfers nog onbekend zijn',
-              'Agile in korte rondes',
+              'Agile: korte rondes, en na elke ronde bijsturen',
             ],
             [
               'Een vaste einddatum voor de stuurgroep en een open oplossing',
-              'Hybride',
+              'Hybride: vaste mijlpalen, met korte rondes ertussen',
             ],
             [
               'Eerst proberen op één lijn, met een weg terug',
-              'Pilot',
+              'Pilot: een kleine proef op één plek',
             ],
           ],
-          why: 'Vaste en voorspelbare dingen passen bij waterval, een open oplossing bij rondes. Hybride combineert een vaste datum met rondes, een pilot is een kleine proef met een uitweg.',
+          why: 'Ligt het ontwerp vast, dan kun je alles vooraf plannen. Weet je nog niet wat er moet komen, dan leer je dat in rondes. Is de datum vast en de oplossing open, dan heb je beide nodig. En wil je terug kunnen, begin dan klein.',
         },
       ],
       situation: {
@@ -1674,7 +1676,7 @@ export default {
       said: 'Wat je hoort in projecten: “Volgens MS Project hebben we nog twee weken speling. Welke taak eigenlijk?”',
       recall: [
         {
-          q: 'In een netwerk gaat A (3 weken) vooraf aan B (9 weken) en C (4 weken). D (6 weken) begint pas als B en C klaar zijn. Wat is de totale speling van C?',
+          q: 'Taak A duurt 3 weken. Daarna starten B (9 weken) en C (4 weken) tegelijk. D (6 weken) begint pas als B en C allebei klaar zijn. Hoeveel weken kan C uitlopen zonder dat het project later klaar is, dus hoeveel speling heeft C?',
           options: [
             '5 weken',
             '8 weken',
@@ -1682,45 +1684,45 @@ export default {
             '13 weken',
           ],
           answer: '5 weken',
-          why: 'A-B-D duurt 3 + 9 + 6 = 18 weken, A-C-D 3 + 4 + 6 = 13 weken. C mag dus 18 − 13 = 5 weken uitlopen zonder dat het eind schuift.',
+          why: 'D wacht op B, en die duurt 9 weken. C is al na 4 weken klaar en kan dus 9 − 4 = 5 weken uitlopen. A en D duren voor beide even lang, dus die maken geen verschil.',
           hint: 'Hoeveel ruimte heeft de keten via C vergeleken met de langste?',
         },
         {
-          q: 'Je rekent het netwerk door en ziet dat activiteit F totale speling 0 heeft. De planner wil F toch een week later starten omdat de teamleider op vakantie is. Wat betekent dat voor het project?',
+          q: 'Speling is hoeveel een taak kan uitlopen voordat het hele project later klaar is. In je planning heeft taak F een speling van 0. De planner wil F een week later starten, omdat de teamleider vakantie heeft. Wat betekent dat voor het project?',
           hint: 'Stel dat F een week later klaar is. Volg de keten tot het einde: wat gebeurt daar?',
           options: [
             'De einddatum blijft gelijk: speling 0 betekent dat F onafhankelijk is',
             'De einddatum blijft gelijk, tenzij F ook langer duurt dan gepland',
             'De einddatum schuift een week op, tenzij je elders een week wint',
-            'Het blijft bij F; de opvolgers van F worden er niet door geraakt',
+            'Het blijft bij F; de taken na F worden er niet door geraakt',
           ],
           answer: 'De einddatum schuift een week op, tenzij je elders een week wint',
-          why: 'Totale speling 0 betekent dat F op het kritieke pad ligt: een week later starten schuift het eind een week, tenzij je die week elders terugwint. Later starten is genoeg: met speling 0 schuift elk later begin het eind, ook als F zelf niet langer duurt.',
+          why: 'Speling 0 betekent dat er geen dag ruimte is: de volgende taak wacht op F, en zo door tot het eind. Begint F een week later, dan is alles een week later. Dat voorkom je alleen door een andere taak in die rij korter te maken.',
         },
         {
-          q: 'Twee taken achter elkaar in dezelfde keten delen samen 3 weken totale speling. De eerste taak loopt twee weken uit. De eigenaar van de tweede taak denkt nog drie weken speling te hebben. Wat zeg je?',
+          q: 'Twee taken na elkaar mogen samen 3 weken uitlopen voordat het project later klaar is: hun speling. De eerste taak loopt twee weken uit. De eigenaar van de tweede denkt dat hij nog drie weken speling heeft. Wat zeg je?',
           options: [
             'Hij heeft gelijk: speling is een eigenschap van de taak zelf',
-            'Hij heeft geen speling meer: de eerste taak heeft de keten kritiek gemaakt',
+            'Hij heeft geen speling meer: de eerste taak heeft die opgebruikt',
             'De einddatum schuift twee weken, want de tweede taak start nu te laat',
             'Hij heeft nog maar één week: de speling deelt hij met de eerste taak',
           ],
           answer: 'Hij heeft nog maar één week: de speling deelt hij met de eerste taak',
-          why: 'Totale speling wordt gedeeld door de keten: de eerste taak gebruikte 2 van de 3 weken, dus voor de tweede blijft er 1 over. Het eind schuift nog niet; kritiek wordt de keten pas als de drie weken op zijn.',
+          why: 'De drie weken zijn voor de twee taken samen. De eerste gebruikte er twee, dus er is er nog één over. De einddatum schuift nu nog niet, maar wel als de tweede taak meer dan een week uitloopt. Zeg het hem dus op tijd.',
         },
         {
-          q: 'Een planner laat een netwerk uit MS Project zien met een kritiek pad van 14 weken. Jij vermoedt dat het pad niet klopt. Wat controleer je eerst?',
+          q: 'Een planner liet MS Project berekenen welke taken de einddatum bepalen: samen 14 weken. Het programma rekent met de koppelingen en datums die hij zelf invoerde. Jij vertrouwt de uitkomst niet. Wat controleer je eerst?',
           options: [
-            'Of de taken ongeveer even lang zijn, zodat het pad redelijk is',
-            'Of er taken zonder voorganger of opvolger en vaste datums in zitten',
-            'Of de duur van de taken met driepuntsschattingen is bepaald',
-            'Of de taken met de minste speling een eigenaar hebben',
+            'Of de taken ongeveer even lang zijn, zodat de 14 weken redelijk zijn',
+            'Of er losse taken zijn, met niets ervoor of erna, en datums die vastgezet zijn',
+            'Of de duur van de taken met een beste en slechtste geval is geschat',
+            'Of de taken met de minste ruimte een eigenaar hebben',
           ],
-          answer: 'Of er taken zonder voorganger of opvolger en vaste datums in zitten',
-          why: 'De software rekent het pad uit; jouw werk is de logica controleren. Taken zonder voorganger of opvolger en vaste datums die de logica overschrijven geven een kritiek pad dat er mooi uitziet maar niet klopt. Driepuntsschattingen en eigenaren maken de planning beter, maar een fout in de logica blijft dan staan.',
+          answer: 'Of er losse taken zijn, met niets ervoor of erna, en datums die vastgezet zijn',
+          why: 'Hangt een taak nergens aan vast, dan ziet het programma niet dat ander werk erop wacht. Zet iemand een datum vast, dan schuift die taak niet mee als het werk ervoor uitloopt. In beide gevallen klopt de uitkomst niet, hoe goed de rest ook geschat is.',
         },
         {
-          q: 'Koppel elke relatie tussen twee activiteiten aan wat ze betekent.',
+          q: 'In een planning hangt taak B af van taak A. Dat kan op vier manieren. Koppel elke manier aan wat die betekent.',
           kind: 'match',
           pairs: [
             [
@@ -1740,24 +1742,24 @@ export default {
               'Tussen A en B moet eerst tijd verstrijken, zoals beton dat uithardt',
             ],
           ],
-          why: 'Einde-begin is de gewone volgorde. Bij begin-begin lopen twee taken samen op, bij einde-einde kan de tweede niet eerder af. Een wachttijd is tijd waarin niemand werkt, zoals bij uitharden.',
+          why: 'De meeste taken volgen na elkaar: eerst A af, dan B. Soms kan B al meelopen, of moeten ze samen eindigen. Kies je de verkeerde manier, dan klopt de einddatum niet. En vergeet je dat beton moet uitharden, dan staat iedereen te wachten.',
         },
         {
-          q: 'In een netwerk heeft activiteit C een totale speling van 3 weken. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'In een planning heeft taak C een speling van 3 weken: zoveel ruimte is er voordat het project later klaar is. Het kritieke pad is de langste keten van taken. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'C mag 3 weken uitlopen zonder dat de einddatum schuift',
             'C ligt op het kritieke pad',
             'De laatste start van C ligt 3 weken na de vroegste start',
-            'Activiteiten met totale speling 0 liggen op het kritieke pad, C niet',
+            'Taken met een speling van 0 liggen op het kritieke pad, C niet',
             'De vroegste start van C is gelijk aan de laatste start',
           ],
           answers: [
             'C mag 3 weken uitlopen zonder dat de einddatum schuift',
             'De laatste start van C ligt 3 weken na de vroegste start',
-            'Activiteiten met totale speling 0 liggen op het kritieke pad, C niet',
+            'Taken met een speling van 0 liggen op het kritieke pad, C niet',
           ],
-          why: 'Totale speling is laatste start min vroegste start, dus 3 weken ruimte voordat het eind schuift. Alleen speling 0 betekent kritiek; C heeft ruimte, dus ligt er niet op en start niet op één moment.',
+          why: 'C kan vandaag beginnen of drie weken later, zonder gevolg voor het eind. Dat is het verschil tussen de vroegste en de laatste start. Taken op de langste keten hebben die ruimte niet: hun speling is 0. Daar hoort C dus niet bij.',
         },
         {
           q: 'Activiteit E heeft twee voorgangers: F is op zijn vroegst na 6 weken klaar en G na 8 weken. E duurt 3 weken. Wanneer is E op zijn vroegst klaar?',
@@ -1823,9 +1825,9 @@ export default {
       title: 'Versnellen en de planning bewaken',
       pre: [
         {
-          q: 'Je haalt twee weken door de training van de operators te laten overlappen met de laatste aanpassingen aan de machine. Wat betaal je daarvoor vooral?',
+          q: 'Je wilt twee weken winnen door de training van de operators te laten beginnen terwijl de machine nog wordt aangepast. Wat betaal je daar vooral voor?',
           options: [
-            'Extra geld voor overwerk en extra monteurs',
+            'Extra geld voor overwerk en extra monteurs aan de machine',
             'Risico op dubbel werk als de machine nog verandert',
             'Een langer kritiek pad, omdat twee taken tegelijk lopen',
             'Niets: de volgorde verandert, de inhoud niet',
@@ -1924,7 +1926,7 @@ export default {
       said: 'Wat je hoort in projecten: “Zet er gewoon twee man extra op, dan zijn we zo klaar.”',
       recall: [
         {
-          q: 'Het kritieke pad van je voorbereiding is 20 weken, de zomerstop begint over 17. Welke van deze maatregelen is fast-tracking en geen crashing?',
+          q: 'Je bouwt een nieuwe productielijn. De voorbereiding duurt 20 weken, maar over 17 weken begint de zomerstop. Je kunt taken deels tegelijk doen (fast-tracking) of extra mensen en geld inzetten (crashing). Welke maatregel is fast-tracking?',
           options: [
             'De transportband bestellen vóór de laatste tekeningrevisie',
             'Een extra trainer inzetten bij de operators van de nieuwe lijn',
@@ -1935,7 +1937,7 @@ export default {
           why: 'Fast-tracking is activiteiten deels tegelijk doen: bestellen terwijl de tekening nog wijzigt. Een trainer, extra monteurs en overwerk zijn crashing: ze kosten vooral geld.',
         },
         {
-          q: 'Het kritieke pad moet 1 week korter, en elke optie kun je alleen in zijn geheel nemen. X, op het kritieke pad: 3 weken korter voor € 15.000. Y, op het kritieke pad: 1 week voor € 6.000. Z, niet op het pad: 1 week voor € 2.000. Wat betaal je minstens om het einde een week te vervroegen?',
+          q: 'Je project moet 1 week korter. Elke optie neem je helemaal of niet: X maakt een taak op de langste keten 3 weken korter voor € 15.000. Y een andere taak daarop 1 week voor € 6.000. Z een taak daarbuiten 1 week voor € 2.000. Wat betaal je minstens?',
           options: [
             '€ 2.000',
             '€ 5.000',
@@ -1943,32 +1945,32 @@ export default {
             '€ 8.000',
           ],
           answer: '€ 6.000',
-          why: 'Z ligt niet op het kritieke pad en levert dus niets op voor de einddatum. Y wint 1 week voor € 6.000. X kost € 5.000 per week, maar is alleen in zijn geheel te koop, voor € 15.000.',
+          why: 'Z ligt niet op de langste keten en verschuift het einde dus niet. Y wint de week voor € 6.000. X lijkt per week goedkoper (€ 5.000), maar kun je alleen helemaal kopen, voor € 15.000.',
           hint: 'Welke opties verschuiven de einddatum eigenlijk?',
         },
         {
-          q: 'Een softwareproject loopt twee maanden achter. De manager wil vier ontwikkelaars toevoegen om de datum te halen. Wat voorspelt de wet van Brooks?',
+          q: 'Een softwareproject loopt twee maanden achter. De manager wil vier ontwikkelaars toevoegen om de datum te halen. Zij kennen het project nog niet. Wat is het meest waarschijnlijke gevolg?',
           hint: 'Bedenk wat er gebeurt in de eerste weken nadat de vier binnenkomen.',
           options: [
             'Een kleiner effect dan verwacht, want de nieuwe mensen werken parallel',
             'Hetzelfde tempo, want de inwerktijd valt weg tegen hun extra uren',
-            'Mogelijk een latere oplevering door inwerken en afstemmen',
+            'Een latere oplevering, door het inwerken en het extra overleg',
             'Een snellere oplevering, als ze aan het kritieke pad werken',
           ],
-          answer: 'Mogelijk een latere oplevering door inwerken en afstemmen',
-          why: 'Brooks: mensen toevoegen aan een achterlopend softwareproject maakt het later, door inwerken en afstemmen. Dat ze parallel werken of op het kritieke pad zitten, haalt dat effect niet weg.',
+          answer: 'Een latere oplevering, door het inwerken en het extra overleg',
+          why: 'De ervaren mensen moeten de nieuwe inwerken en komen zelf minder aan het werk toe. En met meer mensen is er meer af te stemmen. Dat heet de wet van Brooks: mensen toevoegen aan een laat softwareproject maakt het later.',
         },
         {
-          q: 'In de mijlpaaltrendanalyse stijgt de verwachte datum van “pilot live” vier rapportages achter elkaar met een week, terwijl het team elke week “groen” meldt. Wat betekent dat?',
+          q: 'Bij elke rapportage noteer je wanneer de pilot naar verwachting start. Die datum is nu vier keer achter elkaar een week opgeschoven. Toch meldt het team elke keer “groen”. Wat betekent dat?',
           hint: 'Vraag je af wat vier rapporten op rij zeggen dat één rapport niet kan.',
           options: [
-            'Normaal: de datum beweegt mee met kleine, verwachte afwijkingen in het werk',
-            'De basisplanning past zich aan, zodat de trend op de grafiek vlak blijft',
+            'Normaal: de datum beweegt mee met kleine afwijkingen die bij het werk horen',
+            'Een rustig beeld: de planning past zich aan, dus de pilot ligt nog op schema',
             'Geen probleem zolang de einddatum van de basisplanning haalbaar blijft',
-            'Een vroeg alarm: de mijlpaal schuift structureel, ook al meldt niemand rood',
+            'Een vroeg alarm: de pilot schuift steeds verder, ook al meldt niemand rood',
           ],
-          answer: 'Een vroeg alarm: de mijlpaal schuift structureel, ook al meldt niemand rood',
-          why: 'Een lijn die steeds stijgt is een vroeg alarm, ook als niemand “rood” meldt. De basisplanning verschuif je niet bij elke tegenvaller; je laat het verschil zien en bespreekt de oorzaak. Wachten tot de einddatum in gevaar is, verspilt juist de tijd die het alarm je geeft.',
+          answer: 'Een vroeg alarm: de pilot schuift steeds verder, ook al meldt niemand rood',
+          why: 'Eén keer een week later kan toeval zijn. Vier keer op rij heeft een oorzaak, en die is nog niet weg. Bespreek die nu, want straks is de vertraging te groot om nog in te halen. Zo’n lijst van verwachte datums heet een mijlpaaltrendanalyse.',
         },
         {
           q: 'Een sponsor wil een vaste datum én de volledige scope én het oorspronkelijke budget, terwijl de planning drie weken te lang is. Wat is de beste reactie?',
@@ -1982,32 +1984,32 @@ export default {
           why: 'Tijd, scope en budget hangen aan elkaar: twee kun je vasthouden, de derde moet bewegen. Overwerk en extra mensen kopen tijd voor geld of risico, maar lossen de keuze niet op.',
         },
         {
-          q: 'Je wilt een week winnen met crashing. Waar let je op? Kies alle juiste antwoorden.',
+          q: 'Je wilt een week winnen door ergens extra mensen of geld in te zetten. Waar let je op? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Dat de activiteit op het kritieke pad ligt',
             'Dat je de goedkoopste week pakt, ook buiten het kritieke pad',
             'Dat je de activiteit kiest die per gewonnen week het minst kost',
             'Dat extra mensen op een achterlopend kenniswerkproject het direct sneller maken',
-            'Of een parallelle keten door de winst kritiek wordt',
+            'Of een andere keten van taken daardoor de langste wordt',
           ],
           answers: [
             'Dat de activiteit op het kritieke pad ligt',
             'Dat je de activiteit kiest die per gewonnen week het minst kost',
-            'Of een parallelle keten door de winst kritiek wordt',
+            'Of een andere keten van taken daardoor de langste wordt',
           ],
-          why: 'Alleen winst op het kritieke pad schuift het eind, en daar kies je de goedkoopste week; let op een tweede keten die kritiek wordt. Goedkoop buiten het pad levert niets op, en mensen toevoegen kan juist vertragen.',
+          why: 'Alleen winst op de langste keten brengt het einde dichterbij, en daar kies je de goedkoopste week. Kijk of een andere keten dan de langste wordt. Meer mensen op kenniswerk dat achterloopt kan juist vertragen.',
         },
         {
-          q: 'Koppel elke maatregel aan de knop waar hij bij hoort.',
+          q: 'Je project dreigt te laat klaar te zijn. Drie van deze maatregelen maken het korter, en met één volg je of het de goede kant op gaat. Koppel elke maatregel aan zijn naam.',
           kind: 'match',
           pairs: [
             [
-              'Twee extra monteurs op het kritieke pad zetten',
+              'Twee extra monteurs zetten op de taken die de einddatum bepalen',
               'Crashing',
             ],
             [
-              'De band bestellen voordat de tekening definitief is',
+              'De transportband bestellen voordat de tekening definitief is',
               'Fast-tracking',
             ],
             [
@@ -2015,11 +2017,11 @@ export default {
               'Scope verkleinen',
             ],
             [
-              'Elke rapportage de verwachte datum van een mijlpaal uitzetten',
+              'Bij elke rapportage de verwachte datum van een mijlpaal bijhouden',
               'Trendanalyse',
             ],
           ],
-          why: 'Extra mensen of geld op het kritieke pad is crashing. Overlappen voordat de input vastligt is fast-tracking. Scope verkleinen is de derde knop, en de trend meet of je er al goed aan zit.',
+          why: 'Crashing kost geld. Fast-tracking kost risico: verandert de tekening nog, dan heb je de verkeerde transportband besteld. Minder doen kost een deel van het resultaat. Aan de trend zie je of de ingreep genoeg was.',
         },
       ],
       situation: {
@@ -2142,7 +2144,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Je plant een data-analyse van storingen bij een verpakkingsbedrijf. De onderhoudsengineer zegt: “Drie dagen.” Je vraagt naar het beste en slechtste geval.\n\nBest: 2 dagen, als de export werkt. Slechtst: 10 dagen, want het onderhoudssysteem is gemigreerd (alle data is naar een nieuw systeem overgezet) en de oude data is misschien rommelig.\n\nDriepunts: (2 + 4 × 3 + 10) / 6 = 4 dagen werk. Hij kan er naast zijn gewone werk één dag per week aan besteden, dus de doorlooptijd is ongeveer 4 weken, geen 3 dagen. Je zet “data-analyse: 2 tot 10 weken, waarschijnlijk zo’n 4” in de planning en vertelt de sponsor, de manager die het project betaalt, dat je na de eerste export weet aan welke kant het uitkomt.',
+            text: 'Je plant een data-analyse van storingen bij een verpakkingsbedrijf. De onderhoudsengineer zegt: “Drie dagen.” Je vraagt naar het beste en slechtste geval.\n\nBest: 2 dagen, als de export werkt. Slechtst: 10 dagen, want het onderhoudssysteem is gemigreerd (alle data is naar een nieuw systeem overgezet) en de oude data is misschien rommelig.\n\nDe driepuntsschatting voor de data-analyse: (2 + 4 × 3 + 10) / 6 = 4 dagen werk. De engineer kan er naast zijn gewone werk één dag per week aan besteden, dus de doorlooptijd is ongeveer 4 weken, geen 3 dagen. Je zet “data-analyse: 2 tot 10 weken, waarschijnlijk zo’n 4” in de planning en vertelt de sponsor, de manager die het project betaalt, dat je na de eerste export weet aan welke kant het uitkomt.',
+            split: 'De driepuntsschatting',
           },
           ask: [
             'r1',
@@ -2194,7 +2197,7 @@ export default {
       said: 'Wat je hoort in projecten: “Dat is hooguit twee dagen werk. Doe ik volgende week wel even.”',
       recall: [
         {
-          q: 'Je schat het opschonen van leveranciersgegevens met drie punten: optimistisch 5 dagen, meest waarschijnlijk 8, pessimistisch 23. Wat is het PERT-gemiddelde?',
+          q: 'Je schat het opschonen van leveranciersgegevens: op zijn best 5 dagen, waarschijnlijk 8, op zijn slechtst 23. In het PERT-gemiddelde telt het waarschijnlijke geval vier keer mee en de andere twee één keer. Op hoeveel dagen kom je?',
           options: [
             '6 dagen',
             '8 dagen',
@@ -2202,7 +2205,7 @@ export default {
             '12 dagen',
           ],
           answer: '10 dagen',
-          why: '(5 + 4 × 8 + 23) / 6 = 60 / 6 = 10 dagen: meer dan de “meest waarschijnlijke” 8, omdat er veel meer mis kan gaan dan meezitten.',
+          why: '(5 + 4 × 8 + 23) / 6 = 60 / 6 = 10 dagen. Dat is meer dan de waarschijnlijke 8, omdat het veel meer kan tegenvallen (15 dagen) dan meevallen (3 dagen).',
           hint: 'Het meest waarschijnlijke getal telt zwaarder dan de andere twee.',
         },
         {
@@ -2226,7 +2229,7 @@ export default {
             'Een buffer aan het eind telt niet mee in de doorlooptijd',
           ],
           answer: 'Reserve in een taak wordt meestal opgemaakt, ook als het eerder kon',
-          why: 'Verborgen reserve verdwijnt in het werk (wet van Parkinson, studentensyndroom). Eén zichtbare buffer kun je volgen en opgebruiken waar het nodig is. Die buffer telt wel mee in de doorlooptijd; hij is zichtbaar in plaats van verstopt.',
+          why: 'Wie extra tijd heeft, begint vaak later of blijft er langer aan werken. Dan is die tijd op, ook als er niets tegenzat. Een buffer aan het eind ziet iedereen, en je gebruikt hem waar het echt nodig is. Hij telt wel gewoon mee in de doorlooptijd.',
         },
         {
           q: 'De sponsor vraagt op dag één hoe lang de data-analyse duurt. Je weet nog niet hoe goed de data is. Wat is het beste antwoord?',
@@ -2237,7 +2240,7 @@ export default {
             '“Ongeveer zes weken, zoals bij het vorige project”',
           ],
           answer: '“Vier tot acht weken; na de datacheck in week 2 weet ik meer”',
-          why: 'Een bandbreedte plus het moment waarop je hem kleiner maakt is eerlijk en bruikbaar. Eén getal wekt schijnzekerheid, “ik weet het niet” geeft de sponsor niets, en het vorige project is geen schatting van dit werk.',
+          why: 'Je bent eerlijk over wat je nog niet weet, en hij weet wanneer hij meer hoort. Zeg je “vier weken”, dan onthoudt hij dat als belofte. En “ik weet het niet” helpt hem niet, want hij moet ook plannen.',
         },
         {
           q: 'Studenten dachten hun scriptie in 34 dagen af te hebben; gemiddeld duurde het 56. Wat verklaart dat het best?',
@@ -2248,10 +2251,10 @@ export default {
             'Hun begeleider gaf hen te weinig tijd en aandacht',
           ],
           answer: 'Ze gingen uit van het beste geval en vergaten het wachten en hun gewone werk',
-          why: 'Dit is de planning fallacy: je ziet het werk soepel lopen en vergeet wachten en andere taken. Het geldt ook voor ervaren mensen; het gaat om hoe je schat, niet om wie schat.',
+          why: 'Iedereen ziet zichzelf al doorwerken. Aan de week dat je op een antwoord wacht of ziek bent, denk je niet. Ervaren mensen doen dat ook. Dit heet de planning fallacy. Kijk dus hoe lang het de vorige keer echt duurde.',
         },
         {
-          q: 'Koppel elke situatie aan wat je ermee doet.',
+          q: 'Je maakt van uren werk een planning in weken. Koppel elke situatie aan wat je ermee doet.',
           kind: 'match',
           pairs: [
             [
@@ -2271,10 +2274,10 @@ export default {
               'Je vraagt naar het beste geval en wat het kan verlengen',
             ],
           ],
-          why: 'Inspanning deel je door de uren per week om de doorlooptijd te krijgen; vakanties vallen onder de doorlooptijd. En bij “twee weken” vraag je door naar de bandbreedte.',
+          why: 'Zestien uur werk klinkt als twee dagen, maar met 4 uur per week duurt het vier weken. Reken dus met de tijd die iemand echt heeft. En “twee weken” kan werk zijn of wachten: vraag altijd door.',
         },
         {
-          q: 'Een teamlid bespreekt buffers met jou. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'In een planning zet je reservetijd, een buffer. Dat kan in de taken zelf of zichtbaar aan het eind. Een teamlid vraagt jou hoe dat werkt. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Reserve die in de taken zit, wordt meestal opgemaakt',
@@ -2288,23 +2291,23 @@ export default {
             'Eén zichtbare buffer aan het eind kun je volgen',
             'Een buffer die na een kwart van het project half op is, is een vroeg signaal',
           ],
-          why: 'Verborgen reserve verdwijnt in het werk, een zichtbare buffer kun je volgen, en een buffer die te snel opraakt waarschuwt vroeg. Een buffer telt wel mee in de doorlooptijd.',
+          why: 'Wie extra tijd in zijn taak heeft, gebruikt die meestal ook. Een buffer aan het eind ziet iedereen kleiner worden. Gaat dat sneller dan het werk vordert, dan weet je vroeg dat er iets mis is. De buffer is wel gewoon tijd: hij telt mee in de duur.',
         },
         {
-          q: 'De sponsor vraagt hoe lang een taak duurt. Zet in de goede volgorde wat je doet.',
+          q: 'De sponsor vraagt hoe lang een taak duurt. Een collega doet het werk. Zet in de goede volgorde wat je doet om hem een eerlijk antwoord te geven.',
           kind: 'order',
           items: [
-            'Vraag de eigenaar naar het beste en het slechtste geval',
-            'Reken het gemiddelde met de drie punten uit',
-            'Vraag hoeveel uur per week hij echt kan besteden en reken om naar kalenderweken',
+            'Vraag de eigenaar naar het beste, waarschijnlijke en slechtste geval',
+            'Reken uit die drie gevallen het gemiddelde uit',
+            'Vraag zijn uren per week en reken het gemiddelde om naar kalenderweken',
             'Noem een bandbreedte, plus wanneer je hem kleiner maakt',
           ],
-          why: 'Eerst de drie punten, dan het gemiddelde in uren, dan de omrekening naar kalenderweken, en pas dan noem je de bandbreedte aan de sponsor.',
+          why: 'Zonder de drie gevallen heb je niets om te middelen. Dat gemiddelde is werktijd, en je collega werkt niet de hele week aan deze taak. Daarom reken je het om. Dan kun je de sponsor in weken antwoorden, en eerlijk zeggen hoe onzeker het nog is.',
         },
       ],
       practice: [
         {
-          q: 'Je schat een taak met drie punten: optimistisch 3 dagen, meest waarschijnlijk 4, pessimistisch 11. Wat is het PERT-gemiddelde in dagen?',
+          q: 'Je schat een taak: op zijn best 3 dagen, waarschijnlijk 4, op zijn slechtst 11. Wat is het PERT-gemiddelde, waarin het waarschijnlijke geval vier keer meetelt?',
           options: [
             '4 dagen',
             '5 dagen',
@@ -2312,7 +2315,7 @@ export default {
             '7 dagen',
           ],
           answer: '5 dagen',
-          why: '(3 + 4 × 4 + 11) / 6 = 30 / 6 = 5 dagen. Meer dan de meest waarschijnlijke 4, omdat het pessimistische geval verder weg ligt.',
+          why: '(3 + 4 × 4 + 11) / 6 = 30 / 6 = 5 dagen. Je deelt door 6, omdat je zes getallen hebt opgeteld. De taak kan veel meer tegenvallen dan meevallen, en daarom kom je hoger uit dan 4.',
         },
         {
           q: 'Een analist moet 30 uur werk doen en heeft 10 uur per week voor het project. Hoeveel weken doorlooptijd, zonder vakanties?',
@@ -2481,7 +2484,7 @@ export default {
       said: 'Wat je hoort in projecten: “Dat hebben we vorig jaar ook gedaan, dat was in zes weken klaar.” Was het dat echt?',
       recall: [
         {
-          q: 'De norm voor een nieuwe werkwijze is 6 uur coaching per werkplek. Er zijn 20 werkplekken en een coach werkt 8 uur per dag. Hoeveel coachingsdagen schat je parametrisch?',
+          q: 'Uit eerdere projecten weet je dat een nieuwe werkwijze ongeveer 6 uur coaching per werkplek vraagt. Er zijn nu 20 werkplekken, en een coach werkt 8 uur per dag. Hoeveel coachingsdagen schat je?',
           options: [
             '5 dagen',
             '15 dagen',
@@ -2489,11 +2492,11 @@ export default {
             '120 dagen',
           ],
           answer: '15 dagen',
-          why: 'Parametrisch is een normgetal maal een aantal: 6 × 20 = 120 uur. Bij 8 uur per dag zijn dat 15 coachingsdagen.',
+          why: '6 uur × 20 werkplekken = 120 uur. Gedeeld door 8 uur per dag is dat 15 dagen. Rekenen met een vast getal per stuk heet parametrisch schatten. Het werkt goed als de werkplekken op elkaar lijken.',
           hint: 'Let op de eenheid van de norm en de eenheid die gevraagd wordt.',
         },
         {
-          q: 'Je team schat bottom-up een uitrol op 120 dagen. Een eerdere, vergelijkbare uitrol kostte 170 dagen. Wat is de meest waarschijnlijke oorzaak van het verschil?',
+          q: 'Je team schat elk werkpakket van een uitrol apart en telt alles op (bottom-up): 120 dagen. Een eerdere, vergelijkbare uitrol kostte 170 dagen. Wat is de meest waarschijnlijke oorzaak van het verschil?',
           options: [
             'De teamleden kennen hun eigen werk nog onvoldoende om het goed te schatten',
             'Bottom-up schatten blijkt bij grotere projecten te optimistisch uit te pakken',
@@ -2501,21 +2504,21 @@ export default {
             'De som mist het wachten tussen pakketten en iedereen schatte het beste geval',
           ],
           answer: 'De som mist het wachten tussen pakketten en iedereen schatte het beste geval',
-          why: 'Bottom-up mist vaak het wachten tussen pakketten, en iedereen schat het beste geval. Daarom leg je er een tweede methode naast, zoals analoog, en bespreek je het verschil.',
+          why: 'Tussen twee pakketten ligt werk vaak te wachten, en dat hoort bij geen enkel pakket. En wie één klus schat, denkt aan hoe het gaat als alles meezit. Daarom leg je de som naast een project dat echt is uitgevoerd.',
         },
         {
-          q: 'Een expert schat een ombouw op 10 weken. Je vindt acht vergelijkbare, afgeronde ombouwen: die liepen gemiddeld 40% uit. Wat doe je volgens het buitenperspectief?',
+          q: 'Een ervaren collega schat een ombouw op 10 weken. Je vindt acht vergelijkbare, afgeronde ombouwen: die liepen gemiddeld 40% uit. Wat doe je?',
           options: [
-            'Je vraagt hem om een driepuntsschatting en neemt het PERT-gemiddelde',
+            'Je vraagt hem naar het beste, waarschijnlijke en slechtste geval en middelt die',
             'Je laat hem zijn eigen plan stap voor stap opnieuw uitwerken en toelichten',
             'Je vraagt een externe consultant om een eigen, onafhankelijke schatting te maken',
-            'Je zet zijn schatting in de spreiding van die projecten en plant met uitloop',
+            'Je kijkt hoeveel die projecten uitliepen en rekent hier ook op uitloop',
           ],
-          answer: 'Je zet zijn schatting in de spreiding van die projecten en plant met uitloop',
-          why: 'Het buitenperspectief kijkt hoe vergelijkbare projecten echt verliepen: je plaatst de schatting in de referentieklasse. Zijn plan stap voor stap uitwerken is juist het binnenperspectief, en een driepuntsschatting van hem blijft ook zijn eigen plan.',
+          answer: 'Je kijkt hoeveel die projecten uitliepen en rekent hier ook op uitloop',
+          why: 'In zijn eigen plan ziet hij niet wat er onverwacht tegenzit. In acht echte projecten zit dat er wel in. Met 40% uitloop kom je op ongeveer 14 weken. Laat je hem opnieuw rekenen, dan kijkt hij weer naar hetzelfde plan.',
         },
         {
-          q: 'Een eerdere uitrol over 8 clusters kostte in werkelijkheid 20 dagen (gepland was 15). Hoeveel dagen schat je analoog voor 12 vergelijkbare clusters, als het werk evenredig groeit?',
+          q: 'Een eerdere uitrol over 8 clusters was gepland op 15 dagen en duurde er in werkelijkheid 20. Nu komt er een uitrol over 12 vergelijkbare clusters. Hoeveel dagen schat je op basis van die eerdere uitrol, als het werk evenredig groeit?',
           options: [
             '22,5 dagen',
             '30 dagen',
@@ -2523,27 +2526,27 @@ export default {
             '40 dagen',
           ],
           answer: '30 dagen',
-          why: 'Analoog gebruik je wat het echt kostte: 20 / 8 = 2,5 dag per cluster, dus 12 × 2,5 = 30 dagen. Het geplande getal (15) is niet de maatstaf.',
+          why: 'Je kijkt naar wat het echt kostte: 20 / 8 = 2,5 dag per cluster, dus 12 × 2,5 = 30 dagen. Met de geplande 15 dagen neem je de fout van de vorige keer mee. Schatten vanuit een eerder project heet analoog schatten.',
         },
         {
-          q: 'Welke fouten zitten vaak in een bottom-up schatting? Kies alle juiste antwoorden.',
+          q: 'Een team schat elk werkpakket apart en telt alles op (bottom-up). Wat kan er door die manier van werken misgaan? Het hoeft niet allemaal tegelijk voor te komen. Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Iedereen stopt stilletjes reserve in zijn eigen pakket',
-            'De schatting is te grof omdat hij snel klaar is',
-            'Het wachten tussen pakketten wordt vergeten',
-            'Pakketten zonder eigenaar worden niet geschat',
-            'Iedereen schat het beste geval',
+            'Sommigen stoppen stilletjes extra tijd in hun eigen pakket',
+            'De schatting is te grof, omdat hij snel klaar is',
+            'Het wachten tussen de pakketten wordt vergeten',
+            'De schatting leunt op één eerder, vergelijkbaar project',
+            'Sommigen rekenen alsof alles meezit',
           ],
           answers: [
-            'Iedereen stopt stilletjes reserve in zijn eigen pakket',
-            'Het wachten tussen pakketten wordt vergeten',
-            'Iedereen schat het beste geval',
+            'Sommigen stoppen stilletjes extra tijd in hun eigen pakket',
+            'Het wachten tussen de pakketten wordt vergeten',
+            'Sommigen rekenen alsof alles meezit',
           ],
-          why: 'Bottom-up is traag en nauwkeurig, niet grof. Het gaat mis door verborgen reserve per pakket, door het beste geval en door het vergeten van het wachten tussen pakketten.',
+          why: 'Ieder kijkt alleen naar zijn eigen pakket. Het wachten ertussen ziet dan niemand. Sommigen rekenen zich rijk, anderen stoppen er stilletjes extra tijd in. Snel gaat het niet, want je schat elk pakket. Op één eerder project leunen hoort bij een andere methode.',
         },
         {
-          q: 'Zet de stappen van de referentieklasse-methode in de goede volgorde.',
+          q: 'Je wilt je eigen schatting toetsen aan hoe eerdere, vergelijkbare projecten echt verliepen. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
             'Kies een groep vergelijkbare afgeronde projecten',
@@ -2551,18 +2554,18 @@ export default {
             'Zet je eigen schatting in die verdeling',
             'Plan met de uitloop die daarbij past',
           ],
-          why: 'Eerst bepaal je met welke projecten je vergelijkt, dan hoeveel die uitliepen, dan plaats je je eigen schatting daarin en pas daarna plan je met de uitloop.',
+          why: 'Eerst heb je projecten nodig om mee te vergelijken. Aan hun uitloop zie je wat normaal is. Pas dan weet je of jouw schatting te mooi is, en hoeveel extra tijd je moet inplannen.',
         },
         {
-          q: 'Je team schat bottom-up 60 dagen voor een uitrol. De laatste drie vergelijkbare uitrollen kostten 85, 90 en 95 dagen. Wat is de beste volgende stap?',
+          q: 'Je team schat elk werkpakket van een uitrol apart en telt alles op: 60 dagen. De laatste drie vergelijkbare uitrollen kostten 85, 90 en 95 dagen. Wat is de beste volgende stap?',
           options: [
-            'De bottom-up schatting houden, want het team kent dit project het best',
+            'De schatting van 60 dagen houden, want het team kent dit project het best',
             'Het verschil bespreken en zoeken welk werk of welk wachten in de som ontbreekt',
-            'De bottom-up schatting wegen met het gemiddelde van de drie eerdere uitrollen',
+            'Het gemiddelde nemen van de 60 dagen en de drie eerdere uitrollen',
             'De schatting verhogen naar 90 dagen en niet verder zoeken',
           ],
           answer: 'Het verschil bespreken en zoeken welk werk of welk wachten in de som ontbreekt',
-          why: 'Het verschil wijst op een blinde vlek van de som: vaak een vergeten pakket of het wachten tussen pakketten. Gewoon bijtellen of middelen zoekt de oorzaak niet.',
+          why: 'Drie projecten op rij duurden veel langer, dus er ontbreekt waarschijnlijk iets in de som. Vind je het, dan kun je het inplannen of voorkomen. Neem je alleen een hoger getal, dan weet je nog steeds niet waar die extra dagen zitten.',
         },
       ],
       situation: {
@@ -2617,7 +2620,7 @@ export default {
       title: 'Onzekerheid optellen: spreiding en zekerheid',
       pre: [
         {
-          q: 'Een activiteit heeft een optimistische schatting (O) van 3, een meest waarschijnlijke (M) van 5 en een pessimistische (P) van 15 dagen. Wat is de standaarddeviatie volgens PERT, (P − O) / 6?',
+          q: 'Een taak duurt op zijn best 3 dagen, waarschijnlijk 5 en op zijn slechtst 15. Je wilt weten hoe ver de duur kan schommelen: de standaarddeviatie. Volgens de PERT-methode is dat het slechtste min het beste geval, gedeeld door 6. Hoeveel dagen is dat?',
           options: [
             '1,7 dagen',
             '4 dagen',
@@ -2625,7 +2628,7 @@ export default {
             '2 dagen',
           ],
           answer: '2 dagen',
-          why: '(15 − 3) / 6 = 2 dagen. De meest waarschijnlijke waarde doet niet mee, en delen door 3 of 2 is niet de PERT-afspraak.',
+          why: '(15 − 3) / 6 = 2 dagen. De 5 dagen gebruik je hier niet: het gaat om de afstand tussen het beste en het slechtste geval. Hoe groter die afstand, hoe onzekerder de taak.',
         },
       ],
       parts: [
@@ -2722,7 +2725,7 @@ export default {
       said: 'Wat je hoort in projecten: “Achttien weken. Hoe zeker? Nou ja, gewoon, achttien weken.”',
       recall: [
         {
-          q: 'Een activiteit heeft O = 6, M = 9 en P = 24 dagen. Wat is de standaarddeviatie volgens PERT, (P − O) / 6?',
+          q: 'Een taak duurt op zijn best 6 dagen, waarschijnlijk 9 en op zijn slechtst 24. De standaarddeviatie zegt hoe ver de duur kan schommelen. Volgens PERT is dat (P − O) / 6, met P het slechtste en O het beste geval. Hoeveel dagen is dat?',
           options: [
             '6 dagen',
             '18 dagen',
@@ -2730,10 +2733,10 @@ export default {
             '3 dagen',
           ],
           answer: '3 dagen',
-          why: '(24 − 6) / 6 = 18 / 6 = 3 dagen. Het gemiddelde M speelt in deze formule geen rol.',
+          why: '(24 − 6) / 6 = 18 / 6 = 3 dagen. De waarschijnlijke 9 dagen doen niet mee. Je zegt dus iets over de onzekerheid van de taak, niet over hoe lang hij gemiddeld duurt.',
         },
         {
-          q: 'Twee onafhankelijke activiteiten op het kritieke pad hebben een standaarddeviatie van 6 en 8 dagen. Wat is de standaarddeviatie van de twee samen?',
+          q: 'Twee taken na elkaar bepalen de einddatum, en ze hebben verder niets met elkaar te maken. De duur van de ene schommelt met 6 dagen, die van de andere met 8 (de standaarddeviatie). Met hoeveel dagen schommelen ze samen?',
           options: [
             '7 dagen',
             '10 dagen',
@@ -2741,19 +2744,19 @@ export default {
             '100 dagen',
           ],
           answer: '10 dagen',
-          why: 'Je telt varianties op: 6² + 8² = 36 + 64 = 100, en de wortel is 10 dagen. Optellen van de spreidingen (14) zou te veel zijn.',
+          why: 'Soms valt de ene tegen en de andere mee, dus samen schommelen ze minder dan 6 + 8 = 14 dagen. Je telt de kwadraten op, 36 + 64 = 100, en neemt daar de wortel van: 10 dagen.',
           hint: 'De spreidingen zelf kun je niet zomaar optellen.',
         },
         {
-          q: 'Een collega telt de standaarddeviaties van drie kritieke activiteiten op (2 + 2 + 2 = 6 dagen) en noemt dat de spreiding van het pad. Wat is er mis met die rekensom?',
+          q: 'Drie taken na elkaar schommelen ieder met 2 dagen (de standaarddeviatie). Ze hebben niets met elkaar te maken. Een collega telt op: het geheel schommelt met 6 dagen. Wat is er mis met die rekensom?',
           options: [
-            'Bij onafhankelijke activiteiten tel je varianties op; dat geeft ongeveer 3,5 dagen',
+            'Tegenvallers en meevallers heffen elkaar deels op: je komt op ongeveer 3,5 dagen',
             'Niets: de spreidingen van een keten tel je gewoon op, net als de duren zelf',
             'Hij moet de spreidingen met elkaar vermenigvuldigen in plaats van ze bij elkaar op te tellen',
             'Hij moet eerst van iedere standaarddeviatie de wortel nemen en dan optellen',
           ],
-          answer: 'Bij onafhankelijke activiteiten tel je varianties op; dat geeft ongeveer 3,5 dagen',
-          why: 'Niet alles zit tegelijk tegen: varianties tel je op (4 + 4 + 4 = 12) en de wortel is ongeveer 3,5. Dit geldt alleen als de activiteiten onafhankelijk zijn.',
+          answer: 'Tegenvallers en meevallers heffen elkaar deels op: je komt op ongeveer 3,5 dagen',
+          why: 'Het is niet waarschijnlijk dat alle drie de taken tegelijk tegenvallen. Daarom tel je de kwadraten op, 4 + 4 + 4 = 12, en neem je de wortel: ongeveer 3,5 dagen. Dit klopt niet als ze dezelfde oorzaak delen, zoals één leverancier.',
         },
         {
           q: 'Een planning noemt voor het project een P80-datum van 21 weken. Welke uitleg klopt?',
@@ -2764,21 +2767,21 @@ export default {
             'In ongeveer 80% van de gevallen is het project na die datum nog niet klaar',
           ],
           answer: 'In ongeveer 80% van de gevallen is het project uiterlijk dan klaar',
-          why: 'P80 is de datum die je in ongeveer 80% van de gevallen haalt. Een P50-datum mis je net zo vaak als je hem haalt.',
+          why: 'Doe je zo’n project vijf keer, dan ben je vier keer op tijd en één keer te laat. Die ene keer hoort erbij, dus zeg dat ook tegen de sponsor. Het gaat over de kans op die datum, niet over hoeveel werk er af is.',
         },
         {
-          q: 'Waarom deel je het verschil tussen P en O door 6 om de standaarddeviatie te krijgen?',
+          q: 'Van een taak schat je het beste en het slechtste geval. Het verschil deel je door 6, en dat noem je de spreiding. Een collega vindt dat heel precies klinken. Waar komt die 6 vandaan?',
           options: [
-            'Het totaal van drie schattingen is zes keer de standaarddeviatie',
-            'Zes is het gemiddeld aantal activiteiten op een kritiek pad',
-            'Zo krijg je het verschil tussen P en M',
-            'Het is een afspraak uit PERT, gebaseerd op een aangenomen verdeling, geen meting',
+            'De drie schattingen samen zijn zes keer zo groot als de spreiding',
+            'Zes is het gemiddeld aantal taken dat de einddatum van een project bepaalt',
+            'Zo krijg je het verschil tussen het slechtste en het waarschijnlijke geval',
+            'Het is een afspraak uit de PERT-methode, die op een aanname rust',
           ],
-          answer: 'Het is een afspraak uit PERT, gebaseerd op een aangenomen verdeling, geen meting',
-          why: 'De zes komt uit een aanname over de vorm van de verdeling. Daarom is de uitkomst een richtlijn, geen gemeten waarde.',
+          answer: 'Het is een afspraak uit de PERT-methode, die op een aanname rust',
+          why: 'De bedenkers van PERT namen aan hoe uitkomsten meestal rond het midden liggen. Daar hoort delen door 6 bij. De uitkomst helpt je om taken te vergelijken, maar reken er niet op de dag nauwkeurig op.',
         },
         {
-          q: 'Koppel elke term aan de goede uitleg.',
+          q: 'Niemand weet precies wanneer je project klaar is. Met deze vier begrippen zeg je hoe onzeker dat is. Koppel elk begrip aan de uitleg.',
           kind: 'match',
           pairs: [
             [
@@ -2798,35 +2801,35 @@ export default {
               'De standaarddeviatie in het kwadraat',
             ],
           ],
-          why: 'P50 en P80 zijn kansen op halen van een datum; standaarddeviatie en variantie zijn maten voor spreiding, de tweede is het kwadraat van de eerste.',
+          why: 'P50 en P80 horen bij een datum: hoe hoger het getal, hoe groter de kans dat je hem haalt. De andere twee zeggen hoe ver de duur kan schommelen. De variantie gebruik je om te rekenen, de standaarddeviatie kun je in dagen vertellen.',
         },
         {
-          q: 'Drie activiteiten op een pad zijn afhankelijk van dezelfde leverancier. Wat is waar? Kies alle juiste antwoorden.',
+          q: 'Drie taken na elkaar wachten op dezelfde leverancier. Een collega berekent hoeveel het geheel kan uitlopen, maar doet alsof de taken niets met elkaar te maken hebben. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'De activiteiten heffen elkaars tegenvallers vanzelf op',
-            'De echte spreiding is groter dan de optelsom van varianties zegt',
-            'Een tegenvaller bij de leverancier raakt de activiteiten tegelijk',
-            'Een monte-carlosimulatie met losse duren lost dit op',
-            'Varianties optellen geeft een te rooskleurig beeld',
+            'Een tegenvaller bij de ene taak wordt vanzelf goedgemaakt door de andere',
+            'Het geheel kan meer uitlopen dan zijn berekening zegt',
+            'Een tegenvaller bij de leverancier raakt de drie taken tegelijk',
+            'Een computersimulatie waarin de taken ook los van elkaar staan, lost dit op',
+            'Zijn berekening geeft een te rooskleurig beeld',
           ],
           answers: [
-            'De echte spreiding is groter dan de optelsom van varianties zegt',
-            'Een tegenvaller bij de leverancier raakt de activiteiten tegelijk',
-            'Varianties optellen geeft een te rooskleurig beeld',
+            'Het geheel kan meer uitlopen dan zijn berekening zegt',
+            'Een tegenvaller bij de leverancier raakt de drie taken tegelijk',
+            'Zijn berekening geeft een te rooskleurig beeld',
           ],
-          why: 'Een gedeelde oorzaak laat activiteiten samen uitlopen, dus er valt niets tegen elkaar weg. Optellen van varianties onderschat dan de uitloop, en losse duren in een simulatie herstellen dat niet.',
+          why: 'Bij losse taken valt de ene tegen en de andere mee, en dat scheelt. Hier heeft één late leverancier gevolgen voor alle drie. De tegenvallers komen dus samen. Een simulatie die dat niet weet, maakt dezelfde fout.',
         },
         {
-          q: 'Een collega noemt voor een verbeterproject van vier maanden alleen een datum, zonder kans. Wat doe je het best?',
+          q: 'Een collega zegt over een verbeterproject van vier maanden: “Klaar op 1 juli.” Hoe zeker dat is, zegt hij niet. Wat doe je het best?',
           options: [
-            'Vragen welke kans hij die datum geeft en een P80 laten noemen',
+            'Vragen hoe zeker hij is en een datum vragen die 80% kans heeft',
             'Eisen dat er eerst een volledige simulatie komt',
             'De datum accepteren, want een kans is bij kleine projecten overbodig',
             'De datum met twee weken verlengen zonder toelichting',
           ],
-          answer: 'Vragen welke kans hij die datum geeft en een P80 laten noemen',
-          why: 'Een datum zonder kans zegt weinig; bij een klein project volstaat een driepuntsschatting met P80 en is een simulatie overdreven.',
+          answer: 'Vragen hoe zeker hij is en een datum vragen die 80% kans heeft',
+          why: 'Bij 1 juli denkt de een “zeker” en de ander “als alles meezit”. Vraag je naar het beste, het gewone en het slechtste geval, dan hoor je dat verschil. Voor vier maanden werk is een simulatie te veel moeite.',
         },
       ],
       situation: {
@@ -2881,7 +2884,7 @@ export default {
       title: 'Kritieke keten en buffers beheren',
       pre: [
         {
-          q: 'Vier taken in een keten hebben elk twee weken verborgen reserve, maar blijken in de praktijk niet eerder klaar dan gepland. Wat is volgens Goldratt de meest waarschijnlijke verklaring?',
+          q: 'In vier taken na elkaar zit bij iedereen stilletjes twee weken extra tijd. Toch is geen enkele taak eerder klaar dan gepland. Wat is volgens Goldratt, bedenker van de kritieke keten, de meest waarschijnlijke verklaring?',
           options: [
             'Mensen maken de ruimte op, bijvoorbeeld door pas laat te beginnen',
             'De reserves zijn te klein om de uitloop in de taken op te vangen',
@@ -2889,7 +2892,7 @@ export default {
             'De taken liepen tegelijk uit door één gedeelde oorzaak',
           ],
           answer: 'Mensen maken de ruimte op, bijvoorbeeld door pas laat te beginnen',
-          why: 'Verborgen reserve wordt opgemaakt: de wet van Parkinson en het studentensyndroom. Daarom haal je de reserve uit de taken en zet je hem als één buffer aan het eind. Een gedeelde oorzaak verklaart samen uitlopen, niet dat geen enkele taak eerder klaar is.',
+          why: 'Wie weet dat hij ruim in de tijd zit, begint later of blijft er langer aan werken. Als er dan iets tegenzit, is de extra tijd al op. Daarom haal je die ruimte uit de taken en zet je haar bij elkaar aan het eind, waar iedereen haar ziet.',
         },
       ],
       parts: [
@@ -2994,7 +2997,7 @@ export default {
       said: 'Wat je hoort in projecten: “We hebben overal een beetje marge ingebouwd, dus het komt wel goed.”',
       recall: [
         {
-          q: 'Met ieders eigen reserve was een keten geschat op 50 weken. Op duren die je ongeveer de helft van de keren haalt, tellen de taken op tot 34 weken. De projectbuffer is de helft van de weggehaalde tijd. Hoe lang zijn keten en buffer samen?',
+          q: 'Vier taken na elkaar stonden gepland op 50 weken, omdat iedereen marge inbouwde. Zonder marge zijn het 34 weken. Je zet de helft van de weggehaalde tijd als één buffer achteraan. Hoeveel weken plan je dan in totaal?',
           options: [
             '8 weken',
             '34 weken',
@@ -3002,81 +3005,81 @@ export default {
             '50 weken',
           ],
           answer: '42 weken',
-          why: 'Weggehaald: 50 − 34 = 16 weken; de buffer is de helft daarvan, 8 weken. Keten plus buffer: 34 + 8 = 42 weken.',
+          why: 'Er ging 50 − 34 = 16 weken uit de taken. De helft, 8 weken, komt als buffer achteraan: 34 + 8 = 42 weken.',
           hint: 'Bereken eerst hoeveel tijd uit de taken is gehaald.',
         },
         {
-          q: 'In je kritieke keten komt na taak 3 een zijketen binnen: een levering van de leverancier van 5 weken. Waar plaats je buffer, zodat de kritieke keten niet hoeft te wachten?',
+          q: 'In de langste keten van je project komt na taak 3 een zijtak binnen: een levering van 5 weken. Je wilt dat vertraging daarvan de keten niet ophoudt. Waar zet je reservetijd?',
           options: [
-            'Aan het einde van het hele project, bij de projectbuffer',
-            'Aan het eind van de zijketen, waar die in de kritieke keten uitkomt',
-            'In de leveranciersopdracht zelf, als extra marge op de vijf weken levertijd',
+            'Achter het hele project, bij de reserve die je daar al hebt',
+            'Aan het eind van de zijtak, waar die in de keten uitkomt',
+            'In de bestelling zelf, als extra marge op de vijf weken levertijd',
             'In taak 4, als extra duur voor de taak die op de levering wacht',
           ],
-          answer: 'Aan het eind van de zijketen, waar die in de kritieke keten uitkomt',
-          why: 'Een aanvoerbuffer staat waar de zijketen in de kritieke keten uitkomt en vangt vertraging van de levering op. Extra marge in de opdracht is juist de verborgen reserve die je wilt vermijden, en extra duur in taak 4 ook, dan zelfs in de kritieke keten.',
+          answer: 'Aan het eind van de zijtak, waar die in de keten uitkomt',
+          why: 'Reservetijd waar de zijtak de keten raakt, vangt een late levering op. Extra marge in de bestelling of in taak 4 is verborgen reserve die ongemerkt opgaat, en in taak 4 zit die zelfs in de langste keten.',
         },
         {
-          q: 'Op de koortsgrafiek is 30% van de kritieke keten af en 60% van de projectbuffer op. De teamleider zegt: “Buffers raken nu eenmaal op.” Wat is je reactie?',
+          q: 'In je project is de reserve aan het eind al voor 60% op, terwijl pas 30% van het werk in de langste keten klaar is. De teamleider zegt: “Reserve is er om op te maken.” Wat is je reactie?',
           options: [
-            'Hij heeft gelijk: bufferverbruik is normaal tijdens de uitvoering',
-            'De buffer was te groot ingeschat en kan omlaag',
-            'Je vult de buffer aan uit de managementreserve en gaat door',
-            'De buffer raakt sneller op dan het werk vordert: nu ingrijpen',
+            'Hij heeft gelijk: reserve gebruiken is heel normaal tijdens de uitvoering',
+            'De reserve was te ruim ingeschat en kan nu gerust omlaag',
+            'Je vult haar aan uit het geld voor onvoorziene zaken en gaat door',
+            'De reserve gaat sneller op dan het werk vordert: nu ingrijpen',
           ],
-          answer: 'De buffer raakt sneller op dan het werk vordert: nu ingrijpen',
-          why: 'Een buffer die sneller opraakt dan het werk vordert is het signaal. Bufferverbruik is normaal, maar 60% op bij 30% af betekent dat je nu moet ingrijpen, niet pas als de buffer leeg is. De managementreserve beheert de sponsor, niet jij, en aanvullen lost de oorzaak niet op.',
+          answer: 'De reserve gaat sneller op dan het werk vordert: nu ingrijpen',
+          why: 'Gebruik van reserve is normaal, maar 60% op bij 30% werk betekent dat ze niet tot het eind reikt. Wachten tot ze leeg is, is te laat. Het geld voor onvoorziene zaken is van de sponsor, en aanvullen lost de oorzaak niet op.',
         },
         {
-          q: 'Twee taken staan inhoudelijk los van elkaar, maar hebben allebei de enige senior werkvoorbereider nodig. In het kritieke pad staan ze parallel. Hoe behandelt de kritieke keten ze?',
+          q: 'Twee taken hebben inhoudelijk niets met elkaar te maken en staan in de planning naast elkaar. Ze hebben wel allebei dezelfde ene specialist nodig. Hoe reken je die taken als je ook op mensen let?',
           options: [
-            'Als parallelle taken, zoals het kritieke pad ze toont',
-            'Als externe taken, met een aanvoerbuffer waar ze de keten in komen',
-            'In dezelfde keten, want één specialist kan niet beide tegelijk',
-            'Als twee ketens, met een eigen projectbuffer per keten',
+            'Als taken naast elkaar, zoals de planning ze nu toont',
+            'Als werk van buiten, met reservetijd waar ze de keten raken',
+            'Na elkaar in dezelfde keten, want hij kan er maar één tegelijk doen',
+            'Als twee losse ketens, met voor iedere keten een eigen reserve aan het eind',
           ],
-          answer: 'In dezelfde keten, want één specialist kan niet beide tegelijk',
-          why: 'De kritieke keten houdt rekening met gedeelde mensen en machines: taken die dezelfde specialist nodig hebben, horen in dezelfde keten, ook als ze inhoudelijk los staan.',
+          answer: 'Na elkaar in dezelfde keten, want hij kan er maar één tegelijk doen',
+          why: 'Een planning die alleen naar de inhoud kijkt, mist dat één persoon niet twee dingen tegelijk kan. Daarom horen taken die hem nodig hebben in dezelfde keten. Dat is de kritieke keten.',
         },
         {
-          q: 'Een collega zegt: “De kritieke keten is gewoon het kritieke pad onder een andere naam.” Wat is hier het best tegenin te brengen?',
+          q: 'Het kritieke pad is de langste rij taken die op elkaar wachten. Een collega zegt: “De kritieke keten is gewoon een andere naam daarvoor.” Wat is het beste weerwoord?',
           hint: 'Waarom kan een planning die op papier klopt toch uitlopen, ook als niemand te laat begint?',
           options: [
-            'De keten houdt ook rekening met gedeelde mensen en machines, en werkt met één gedeelde buffer',
-            'De keten bevat de taken die inhoudelijk van elkaar afhankelijk zijn',
-            'De keten laat de buffers weg en rekent met de pessimistische schatting',
+            'De keten let ook op gedeelde mensen en machines, met één gedeelde buffer',
+            'De keten telt de taken waarvan de inhoud van elkaar afhangt',
+            'De keten laat reservetijd weg en rekent met het slechtste geval',
             'De keten is korter omdat ze de snelle taken telt',
           ],
-          answer: 'De keten houdt ook rekening met gedeelde mensen en machines, en werkt met één gedeelde buffer',
-          why: 'Het pad kijkt naar afhankelijkheden tussen taken; de keten voegt de beperking toe dat een specialist of machine maar één ding tegelijk kan, en bundelt de reserve.',
+          answer: 'De keten let ook op gedeelde mensen en machines, met één gedeelde buffer',
+          why: 'Twee taken kunnen inhoudelijk los van elkaar staan en toch op dezelfde specialist wachten. Het kritieke pad ziet dat niet, de kritieke keten wel. Ook zet je bij de keten de reservetijd bij elkaar, als één buffer aan het eind.',
         },
         {
-          q: 'Welke uitspraken over de kritieke keten kloppen volgens Goldratt? Kies alle juiste antwoorden.',
+          q: 'Een rij taken bepaalt wanneer je project klaar is. Je haalt de verborgen reserve uit die taken en zet haar als één buffer achteraan: de methode van de kritieke keten. Wat hoort daar nog meer bij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Taken zonder eigen reserve worden op een duur geschat die je ongeveer half de keren haalt',
+            'Taken worden geschat op een duur die je ongeveer half de keren haalt',
             'Taken krijgen voortaan een strakke einddatum waarop ze worden beoordeeld',
-            'Een zijketen krijgt een aanvoerbuffer waar ze in de keten uitkomt',
-            'Mensen geven werk direct door als het klaar is',
+            'Waar ander werk in de rij uitkomt, zet je ook een kleine buffer',
+            'Mensen geven werk direct door als het klaar is, ook als dat eerder is',
             'De projectbuffer wordt per taak verdeeld zodat iedereen marge heeft',
           ],
           answers: [
-            'Taken zonder eigen reserve worden op een duur geschat die je ongeveer half de keren haalt',
-            'Een zijketen krijgt een aanvoerbuffer waar ze in de keten uitkomt',
-            'Mensen geven werk direct door als het klaar is',
+            'Taken worden geschat op een duur die je ongeveer half de keren haalt',
+            'Waar ander werk in de rij uitkomt, zet je ook een kleine buffer',
+            'Mensen geven werk direct door als het klaar is, ook als dat eerder is',
           ],
-          why: 'De taken worden krap geschat, de zijketen krijgt een aanvoerbuffer en het werk gaat direct door. Beoordelen op een eigen taakdatum en de buffer per taak verdelen zijn juist wat de methode wegneemt.',
+          why: 'Zonder verborgen reserve loopt een taak vaker uit, en dat mag: daar is de buffer voor. Reken je mensen af op hun eigen datum, dan stoppen ze er weer extra tijd in. En een taak die eerder klaar is, helpt alleen als de volgende meteen begint.',
         },
         {
-          q: 'Zet de stappen om een kritieke keten met buffers op te zetten in de goede volgorde.',
+          q: 'Een rij taken bepaalt wanneer je project klaar is. Ieder heeft stilletjes extra tijd in zijn taak gezet. Jij wilt die tijd samenbrengen op een paar zichtbare plekken. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
-            'Schat elke taak op een duur die je half de keren haalt',
-            'Tel de weggehaalde reserve bij elkaar',
-            'Zet een projectbuffer aan het eind van de keten',
-            'Plaats aanvoerbuffers waar zijketens binnenkomen',
+            'Schat elke taak opnieuw, op een duur die je half de keren haalt',
+            'Tel op hoeveel tijd er zo uit de taken komt',
+            'Zet een deel van die tijd als projectbuffer aan het eind van de rij',
+            'Zet daarna ook reservetijd waar ander werk in de rij uitkomt',
           ],
-          why: 'Eerst haal je de reserve uit de taken, dan bundel je haar tot een projectbuffer aan het eind, en daarna bescherm je de plekken waar zijketens binnenkomen.',
+          why: 'Eerst moet de verborgen tijd uit de taken, anders reken je haar dubbel. Dan weet je hoeveel je te verdelen hebt. De buffer aan het eind beschermt de einddatum. De kleinere buffers zorgen dat een late zijtaak de rij niet ophoudt.',
         },
       ],
       situation: {
@@ -3131,7 +3134,7 @@ export default {
       title: 'Een risicolijst die gebruikt wordt',
       pre: [
         {
-          q: 'Je start een project en wilt vroeg risico’s vinden. Een collega stelt een pre-mortem voor. Wat doe je in zo’n sessie?',
+          q: 'Je start een project en wilt vroeg risico’s vinden. Een collega stelt een premortem voor. Wat doe je in zo’n sessie?',
           hint: 'Vergelijk met een post-mortem en vraag wat er anders moet als je haar aan het begin houdt.',
           options: [
             'Je kijkt met het team terug op wat er in het vorige project misging',
@@ -3140,7 +3143,7 @@ export default {
             'Je laat het team stemmen welke risico’s het grootst zijn',
           ],
           answer: 'Je stelt je voor dat het project is mislukt en schrijft op waarom',
-          why: 'Bij een pre-mortem neem je aan dat het project al mislukt is en schrijf je op waarom; dat maakt het veilig om zaken te noemen die mensen anders niet zeggen. Terugkijken op een vorig project is een evaluatie.',
+          why: 'Vraag je “wat kan er misgaan?”, dan is het vaak stil. Zeg je “het is mislukt, hoe kwam dat?”, dan durven mensen hun twijfel te noemen: dat was de opdracht. Terugkijken op een vorig project is nuttig, maar dat is een evaluatie.',
         },
       ],
       parts: [
@@ -3199,9 +3202,9 @@ export default {
         },
         {
           id: 'premortem',
-          title: 'De pre-mortem',
+          title: 'De premortem',
           teach: [
-            'De pre-mortem, beschreven door Gary Klein in 2007: “Stel, het is over zes maanden en dit project is mislukt. Schrijf alleen op waarom.” Haal daarna per ronde één reden per persoon op.',
+            'De premortem, beschreven door Gary Klein in 2007: “Stel, het is over zes maanden en dit project is mislukt. Schrijf alleen op waarom.” Haal daarna per ronde één reden per persoon op.',
             'Omdat het mislukken als feit wordt voorgesteld, noemen mensen dingen die ze anders niet zeggen: de sponsor vertrekt misschien, de nachtploeg accepteert het niet, de IT-aanpassing heeft geen budget. Klein haalt Mitchell, Russo en Pennington (1989) aan: volgens hem vergroot deze “prospective hindsight” (terugkijken vanuit een bedachte toekomst) het vermogen om de juiste redenen te noemen met 30%.',
           ],
           why: [
@@ -3214,7 +3217,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Bij de kick-off van een stilstandproject bij een bakkerij doe je een pre-mortem van 20 minuten met zes mensen. Redenen die boven komen: “onderhoud had nooit tijd door de zomerpiek” (drie mensen), “operators stopten na twee weken met stops registreren”, “de nieuwe manager blies het af”. De belangrijkste maak je tot regels in de risicolijst.\n\nZomerpiek: kans hoog, impact hoog, eigenaar de onderhoudsmanager, actie: analyse voor juni plannen en per monteur 4 uur per week reserveren. Registreren: eigenaar de ploegleider, actie: registreren met één tik op de lijnterminal (het scherm bij de lijn) voor week 3. Elke stuurgroep begint met de top vijf van de lijst.',
+            text: 'Bij de kick-off van een stilstandproject bij een bakkerij doe je een premortem van 20 minuten met zes mensen. Redenen die boven komen: “onderhoud had nooit tijd door de zomerpiek” (drie mensen), “operators stopten na twee weken met stops registreren”, “de nieuwe manager blies het af”. De belangrijkste maak je tot regels in de risicolijst.\n\nZomerpiek: kans hoog, impact hoog, eigenaar de onderhoudsmanager, actie: analyse voor juni plannen en per monteur 4 uur per week reserveren. Registreren: eigenaar de ploegleider, actie: registreren met één tik op de lijnterminal (het scherm bij de lijn) voor week 3. Elke stuurgroep begint met de top vijf van de lijst.',
           },
           ask: [
             'r3',
@@ -3243,7 +3246,7 @@ export default {
       said: 'Wat je hoort in projecten: “De risicolijst? Staat ergens in de projectmap, denk ik.”',
       recall: [
         {
-          q: 'Welke regel in een risicolijst is bruikbaar?',
+          q: 'Uit een risicolijst moet je kunnen lezen wat er mis kan gaan, wie erop let en wat hij doet. Welke regel is zo bruikbaar?',
           options: [
             '“Datakwaliteit is mogelijk een probleem; eigenaar: het team; actie: de data blijven monitoren”',
             '“Onderhoudsdata van voor 2023 misschien onbruikbaar; eigenaar: Pieter; testexport in week 1”',
@@ -3251,7 +3254,7 @@ export default {
             '“IT-risico’s: middel, impact 3, kans 4, score 12; eigenaar volgt”',
           ],
           answer: '“Onderhoudsdata van voor 2023 misschien onbruikbaar; eigenaar: Pieter; testexport in week 1”',
-          why: 'Een bruikbare regel noemt een concrete gebeurtenis, een eigenaar met naam en een actie met datum. “Het team” of “de afdeling” is geen eigenaar, “monitoren” en “communiceren” zijn geen beheersmaatregel, en een score zonder gebeurtenis zegt niets.',
+          why: 'Pieter weet wat hij in week 1 moet doen, en daarna weten jullie of de data deugt. Bij “het team” denkt iedereen dat een ander het doet. En “monitoren” of “communiceren” zegt niet wat er morgen gebeurt.',
         },
         {
           q: 'Je risicolijst is na de kick-off niet meer bekeken. Wat is de beste manier om hem levend te houden?',
@@ -3262,21 +3265,21 @@ export default {
             'De top vijf in de stuurgroep bespreken, met de eigenaren aan het woord',
           ],
           answer: 'De top vijf in de stuurgroep bespreken, met de eigenaren aan het woord',
-          why: 'Een lijst blijft leven als hij een vast moment heeft: de top vijf in de stuurgroep, met de eigenaar die vertelt wat er sindsdien gebeurd is. Een kwartaalronde of een mail is te ver weg, en een volledige lijst bij de start veroudert.',
+          why: 'Moet een eigenaar elke keer vertellen wat hij deed, dan doet hij ook iets. En met vijf risico’s is dat in tien minuten klaar. Een lijst in de mail leest bijna niemand, en na drie maanden is er al van alles veranderd.',
         },
         {
           q: 'Een risico op je lijst: de plantmanager gelooft eigenlijk niet in het project. De plantmanager leest de lijst mee. Wat doe je?',
           options: [
             'Je zet het letterlijk in de lijst, want een risicolijst moet eerlijk zijn',
             'Je laat het weg uit de lijst en let er zelf op',
-            'Je zet het als thema in de lijst en bespreekt het echte punt één op één',
+            'Je zet het neutraal in de lijst en bespreekt het echte punt één op één',
             'Je vertelt het de sponsor, zodat hij de plantmanager zelf overtuigt',
           ],
-          answer: 'Je zet het als thema in de lijst en bespreekt het echte punt één op één',
-          why: 'Formuleer het als thema (“sponsorschap en zichtbare steun”) en bespreek het echte punt één op één met wie er iets aan kan doen. Letterlijk opschrijven kost je zijn steun; weglaten maakt het risico onzichtbaar. De sponsor laten overtuigen kan deel zijn van dat gesprek, maar dan staat het risico nergens.',
+          answer: 'Je zet het neutraal in de lijst en bespreekt het echte punt één op één',
+          why: 'Leest hij “plantmanager gelooft er niet in”, dan ben je hem kwijt. Schrijf bijvoorbeeld “steun van het management”, en vraag hem zelf wat hem tegenhoudt. Laat je het weg, dan let niemand erop.',
         },
         {
-          q: 'Bij een pre-mortem zeg je: “Stel, het is over zes maanden en dit project is mislukt. Schrijf op waarom.” Waarom levert dat meer op dan vragen wat er mis kan gaan?',
+          q: 'Bij een premortem zeg je: “Stel, het is over zes maanden en dit project is mislukt. Schrijf op waarom.” Waarom levert dat meer op dan vragen wat er mis kan gaan?',
           options: [
             'Als het mislukken een feit is, noemen mensen wat ze anders verzwijgen',
             'Terugkijken gaat sneller, dus de lijst is in twintig minuten klaar',
@@ -3284,7 +3287,7 @@ export default {
             'Mensen noemen dan vooral risico’s die in het vorige project uitkwamen',
           ],
           answer: 'Als het mislukken een feit is, noemen mensen wat ze anders verzwijgen',
-          why: 'Omdat het mislukken als feit wordt voorgesteld, noemen mensen dingen die ze anders niet zeggen, zoals een sponsor die misschien vertrekt; volgens Klein noemen ze zo 30% meer juiste redenen. Snelheid is bijzaak, kans en impact scoor je daarna, en een pre-mortem kijkt vooruit naar dit project, niet terug naar het vorige.',
+          why: 'Omdat het mislukken als feit wordt voorgesteld, noemen mensen dingen die ze anders niet zeggen, zoals een sponsor die misschien vertrekt; volgens Klein noemen ze zo 30% meer juiste redenen. Snelheid is bijzaak, kans en impact scoor je daarna, en een premortem kijkt vooruit naar dit project, niet terug naar het vorige.',
         },
         {
           q: 'Het risico: de machinedata van voor 2023 is misschien onbruikbaar. Welke acties zijn goede beheersmaatregelen? Kies alle juiste antwoorden.',
@@ -3301,10 +3304,10 @@ export default {
             'Een tweede bron vastleggen, zoals de logboeken van de ploegleiders',
             'Een terugvalplan met handmatig noteren voor de eerste twee weken',
           ],
-          why: 'Een beheersmaatregel doet nu iets om het risico kleiner te maken: testen, een tweede bron, een terugval. “Monitoren” en “communiceren” veranderen niets aan de kans of de schade.',
+          why: 'Na de testexport weet je of de data klopt, en met een tweede bron of briefjes kun je altijd verder. Blijf je alleen kijken of erover praten, dan is de data in week 5 nog even slecht.',
         },
         {
-          q: 'Koppel elke term aan de goede uitleg.',
+          q: 'Je team praat elke week over wat er in het project mis kan gaan. Daarbij vallen deze vier woorden. Koppel elk woord aan de uitleg.',
           kind: 'match',
           pairs: [
             [
@@ -3320,30 +3323,30 @@ export default {
               'Een risico dat is uitgekomen en nu speelt',
             ],
             [
-              'Pre-mortem',
+              'Premortem',
               'Je stelt je voor dat het project is mislukt en schrijft op waarom',
             ],
           ],
-          why: 'De eigenaar is een persoon, de beheersmaatregel een actie nu, een issue is een uitgekomen risico en de pre-mortem is een sessie met terugkijken vanuit een bedachte mislukking.',
+          why: 'Een risico zonder eigenaar en maatregel is alleen een zorg op papier. Komt het uit, dan heet het een issue en moet je het nu oplossen. Met een premortem vind je risico’s die mensen anders niet hardop zeggen.',
         },
         {
-          q: 'Risico A scoort 12 (kans 3, impact 4), risico B scoort 10 (kans 2, impact 5). Hoe ga je met dat verschil om?',
+          q: 'Je geeft elk risico een score: de kans keer het gevolg, allebei geschat van 1 tot 5. Risico A krijgt 3 × 4 = 12 en risico B 2 × 5 = 10. Wat doe je met dat verschil?',
           options: [
-            'Je ziet de score als sorteerhulp en bespreekt beide, want 12 is niet echt erger dan 10',
+            'De score gebruiken om te sorteren, en beide risico’s bespreken',
             'Risico B valt af, want de score is lager en dus is het risico kleiner',
             'Je rekent de scores om naar een percentage voordat je ze bespreekt',
             'Je geeft risico A een eigenaar en laat risico B zonder eigenaar staan',
           ],
-          answer: 'Je ziet de score als sorteerhulp en bespreekt beide, want 12 is niet echt erger dan 10',
-          why: 'Kans en impact zijn schattingen, dus twee punten verschil is ruis. Beide horen een eigenaar en een actie te krijgen.',
+          answer: 'De score gebruiken om te sorteren, en beide risico’s bespreken',
+          why: 'De cijfers zijn schattingen. Had iemand bij B de kans een punt hoger ingeschat, dan stond B met 15 bovenaan. Gebruik de score dus om te zien wat je eerst bespreekt, en geef beide een eigenaar en een actie.',
         },
       ],
       situation: {
         scene: 'Je zit bij de kick-off van een project bij een netbeheerder om de werkvoorbereiding (vergunningen, materiaal en ploegen klaarzetten voor een klus) te versnellen. De sfeer is beleefd. Niemand noemt zorgen, maar vorige week hoorde je van een planner dat “dit al twee keer eerder geprobeerd is”.',
         ask: 'Hoe krijg je de echte risico’s boven tafel?',
-        model: 'Ik zou een korte pre-mortem doen: “Stel, het is over een jaar en dit project is mislukt, net als de vorige twee. Schrijf alleen op waarom.” Daarna per ronde één reden per persoon ophalen. Ook zou ik open vragen: “Wat gebeurde er met de eerdere pogingen?” en de belangrijkste redenen omzetten in risico’s met een eigenaar en een actie.',
+        model: 'Ik zou een korte premortem doen: “Stel, het is over een jaar en dit project is mislukt, net als de vorige twee. Schrijf alleen op waarom.” Daarna per ronde één reden per persoon ophalen. Ook zou ik open vragen: “Wat gebeurde er met de eerdere pogingen?” en de belangrijkste redenen omzetten in risico’s met een eigenaar en een actie.',
         rubric: [
-          'Gebruikt een pre-mortem of iets vergelijkbaars om risico’s veilig te laten benoemen',
+          'Gebruikt een premortem of iets vergelijkbaars om risico’s veilig te laten benoemen',
           'Vraagt open naar de eerdere pogingen',
           'Zet redenen om in risico’s met een eigenaar en een actie',
         ],
@@ -3360,7 +3363,7 @@ export default {
           ],
         },
       },
-      sayIt: 'Leg een teamleider bij de klant in 60 seconden uit hoe een pre-mortem werkt en waarom het helpt.',
+      sayIt: 'Leg een teamleider bij de klant in 60 seconden uit hoe een premortem werkt en waarom het helpt.',
       terms: [
         {
           term: 'Risicolijst',
@@ -3375,7 +3378,7 @@ export default {
           def: 'Een actie die je nu neemt om een risico kleiner of minder schadelijk te maken.',
         },
         {
-          term: 'Pre-mortem',
+          term: 'Premortem',
           def: 'Je voorstellen dat het project mislukt is en opschrijven waarom, om risico’s vroeg te vinden.',
         },
         {
@@ -3390,7 +3393,7 @@ export default {
       title: 'Rollen en de sponsor',
       pre: [
         {
-          q: 'Je start een verbeterproject bij een klant. Welke afspraak blijft bij zulke projecten het vaakst vaag?',
+          q: 'Je begint een verbeterproject bij een klant en maakt afspraken over wie wat doet. Welke afspraak blijft bij zulke projecten het vaakst vaag?',
           options: [
             'Wat de sponsor concreet gaat doen',
             'Wie het werk voor de klant uitvoert',
@@ -3501,18 +3504,18 @@ export default {
       said: 'Wat je hoort in projecten: “De sponsor? Formeel is dat de plantmanager, maar die heb ik sinds de kick-off niet meer gezien.”',
       recall: [
         {
-          q: 'In je RACI staan bij het resultaat “capaciteitsmodel” twee namen onder A: de planner en de ploegleider. Wat is het probleem, en wat doe je?',
+          q: 'In je overzicht van rollen staan bij het resultaat “capaciteitsmodel” twee mensen als eindverantwoordelijke: de planner en de ploegleider. Wat is het probleem en wat doe je?',
           options: [
             'Geen probleem: twee eigenaren zorgen voor een back-up',
-            'Niemand is echt eigenaar; vraag wie beslist en kies één A',
-            'Te veel A’s: zet zelf de ploegleider op C en laat de planner A',
-            'De A’s moeten naar R: eigenaarschap hoort bij wie het werk doet',
+            'Niemand is echt eigenaar; vraag wie beslist en schrijf één naam op',
+            'Te veel: zet de ploegleider zelf op “meedenken” en laat de planner staan',
+            'Schrap beiden: eindverantwoordelijk is degene die het werk uitvoert',
           ],
-          answer: 'Niemand is echt eigenaar; vraag wie beslist en kies één A',
-          why: 'Twee namen onder A betekent dat niemand eigenaar is: bij een meningsverschil beslist niemand. Eén A per resultaat, bij voorkeur van de klant, en bij onenigheid de sponsor. Zelf een A kiezen lijkt snel, maar dan beslis jij wat de klant moet beslissen.',
+          answer: 'Niemand is echt eigenaar; vraag wie beslist en schrijf één naam op',
+          why: 'Zijn de twee het oneens, dan kan niemand de knoop doorhakken. Er hoort één naam te staan, liefst van iemand bij de klant. Komen ze er niet uit, dan beslist de sponsor. Kies je zelf, dan beslis jij iets wat van de klant is.',
         },
         {
-          q: 'In je RACI ben jij, de consultant, accountable voor het nieuwe planningsproces. Wat is daar het risico van?',
+          q: 'Als consultant sta jij in het rollenoverzicht als eindverantwoordelijke voor het nieuwe planningsproces van de klant. Wat is daar het grootste risico van?',
           options: [
             'Het resultaat wordt duurder, want de klant betaalt jouw uren langer',
             'Het resultaat komt trager, want jij beslist over de scope',
@@ -3520,34 +3523,34 @@ export default {
             'De stuurgroep kan jouw resultaat dan niet meer goedkeuren',
           ],
           answer: 'Zodra jij weg bent, is er niemand die het proces draait en bewaakt',
-          why: 'Een klant moet accountable zijn omdat hij het moet draaien als jij weg bent. Anders heb je een project waar de klant naar kijkt in plaats van dat hij het doet. Langer betalen kan meespelen, maar het echte risico is dat het proces na jouw vertrek stilvalt.',
+          why: 'De klant moet het straks zelf draaien, dus iemand daar moet er nu al over beslissen. Ben jij de eigenaar, dan leert niemand dat. Langer betalen is ook vervelend, maar een proces dat stilvalt als jij weggaat, is erger.',
         },
         {
-          q: 'Bij het opstellen van de RACI blijken twee managers allebei te denken dat zij over het ploegenrooster beslissen. Wat doe je?',
+          q: 'Je schrijft met de klant op wie over welk onderwerp beslist. Twee managers blijken allebei te denken dat zij over het ploegenrooster gaan. Wat doe je?',
           options: [
             'Zelf beslissen, als neutrale partij met het overzicht van het project',
-            'De manager met de hoogste rang als A noteren en de ander als C',
-            'Beide als A laten staan en het laten uitkristalliseren in de praktijk',
-            'Vragen wie beslist bij onenigheid, en anders naar de sponsor',
+            'De manager met de hoogste rang opschrijven en de ander laten meedenken',
+            'Beiden opschrijven en in de praktijk laten blijken wie het wordt',
+            'Hen vragen wie bij onenigheid beslist, en anders de sponsor laten kiezen',
           ],
-          answer: 'Vragen wie beslist bij onenigheid, en anders naar de sponsor',
-          why: 'Los het niet zelf op: vraag wie beslist als ze het oneens zijn, en laat het naar de sponsor gaan als ze er niet uitkomen. Liever in week 2 ontdekken dan in week 12.',
+          answer: 'Hen vragen wie bij onenigheid beslist, en anders de sponsor laten kiezen',
+          why: 'Wie over het rooster gaat, is een keuze van de klant en niet van jou. Laat je het open, dan botsen ze zodra het rooster echt verandert. Nu kost het één gesprek, later houdt het je project op.',
         },
         {
           kind: 'best',
-          q: 'Je wilt de rol van de sponsor expliciet maken. Wat is de beste manier?',
+          q: 'Je sponsor heeft ja gezegd tegen het project, maar niet tegen wat hij zelf gaat doen. Je wilt zijn rol duidelijk maken. Wat is de beste manier?',
           options: [
             'Met hem opschrijven wat hij doet, zoals binnen een week beslissen over scope',
             'Hem uitnodigen voor de overleggen, zodat hij op de hoogte blijft van de voortgang',
-            'De taken van een sponsor uit de methode overnemen en hem dat laten lezen',
+            'De taken van een sponsor uit een handboek overnemen en hem laten lezen',
             'Het team laten opschrijven wat de sponsor moet doen en dat aan hem voorleggen',
           ],
           answer: 'Met hem opschrijven wat hij doet, zoals binnen een week beslissen over scope',
           close: 'Het team laten opschrijven wat de sponsor moet doen en dat aan hem voorleggen',
-          why: 'Concrete taken met een termijn, samen met hem opgeschreven: dan is de rol controleerbaar en heeft hij er zelf ja tegen gezegd. Het team laten opschrijven wat het verwacht is ook goed en wint als je hem pas over weken spreekt, maar zonder zijn eigen toezegging blijft het een wens. Een rol uit de methode laten lezen is algemeen en vraagt hem niets toe te zeggen.',
+          why: 'Samen opgeschreven, met een termijn, is de rol te controleren en heeft hij er zelf ja op gezegd. Je team laten opschrijven wat het verwacht is de beste tweede: kies dat als je hem pas over weken spreekt, maar het blijft een wens tot hij toezegt.',
         },
         {
-          q: 'Welke uitspraken over een RACI kloppen? Kies alle juiste antwoorden.',
+          q: 'In een RACI-overzicht zet je per resultaat wie het werk doet (R), wie eindverantwoordelijk is (A), wie vooraf meedenkt (C) en wie het hoort (I). Welke uitspraken kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Wie onder R staat, beslist ook over het resultaat',
@@ -3561,10 +3564,10 @@ export default {
             'Wie onder C staat, geeft vooraf input in een gesprek',
             'Wie onder I staat, hoort het achteraf',
           ],
-          why: 'A is precies één eigenaar, C denkt vooraf mee en I hoort het achteraf. R doet het werk, maar de beslissing over het resultaat ligt bij A.',
+          why: 'Eén naam onder A betekent dat er altijd iemand is die kiest. Wie het werk doet, mag dat dus niet vanzelf. Vraag je iemand vooraf om raad, dan staat hij onder C. Vertel je het hem daarna, dan onder I.',
         },
         {
-          q: 'Koppel elke letter aan wat die persoon doet.',
+          q: 'In het rollenoverzicht van een project (RACI) krijgt elke persoon per resultaat een letter. Koppel elke letter aan wat die persoon doet.',
           kind: 'match',
           pairs: [
             [
@@ -3584,18 +3587,18 @@ export default {
               'Hoort het achteraf',
             ],
           ],
-          why: 'R staat voor Responsible, A voor Accountable, C voor Consulted en I voor Informed.',
+          why: 'De letters komen uit het Engels: Responsible, Accountable, Consulted en Informed. Let vooral op de A. Dat is één persoon die mag beslissen dat het af is. Staan er twee, dan wacht iedereen op de ander.',
         },
         {
-          q: 'In je RACI staan bij een resultaat negen mensen onder C. Wat is het waarschijnlijke gevolg?',
+          q: 'In je overzicht van rollen staan bij één resultaat negen mensen die vooraf mogen meedenken. Wat is het waarschijnlijke gevolg?',
           options: [
             'Elke keuze wacht op een rondje meningen, dus besluiten worden traag',
-            'Niemand is eigenaar van het resultaat, want C’s tellen als A',
+            'Niemand is eigenaar van het resultaat, want negen meedenkers tellen als eigenaar',
             'De sponsor moet het resultaat voortaan zelf maken',
             'Het resultaat wordt sneller af, omdat meer mensen meedenken',
           ],
           answer: 'Elke keuze wacht op een rondje meningen, dus besluiten worden traag',
-          why: 'C’s geven vooraf input in een gesprek. Met negen C’s moet je eerst negen mensen horen voordat je kunt beslissen.',
+          why: 'Met negen meedenkers moet je eerst negen mensen horen voordat je kunt beslissen. Houd het aantal klein en laat de rest achteraf weten wat er is besloten.',
         },
       ],
       situation: {
@@ -3662,7 +3665,7 @@ export default {
             'Zoveel als het project in die week nodig heeft',
           ],
           answer: 'Wat hij echt vrij heeft: vaak 4 tot 8 uur',
-          why: 'Beschikbaarheid is zelden 40 uur: na overleg, storingen en gewoon werk blijven vaak 4 tot 8 uur over. Vraag het hem en plan met dat getal.',
+          why: 'Zijn ploeg gaat voor als er een storing is, wat er ook in de afspraak staat. Plan je 40 uur, dan loop je na een week al achter. Vraag hem dus hoeveel uur hij vorige week echt overhad.',
         },
       ],
       parts: [
@@ -3782,18 +3785,18 @@ export default {
           hint: 'Bereken eerst wat er echt overblijft voor het project.',
         },
         {
-          q: 'Het histogram toont dat de engineer in week 4 twaalf uur te veel heeft. De einddatum mag niet schuiven, en de overbelaste taak heeft 2 weken speling. Welke aanpak kies je?',
+          q: 'Volgens je planning heeft de engineer in week 4 twaalf uur meer werk dan tijd. De einddatum mag niet schuiven. De taak die te veel is, kan twee weken later zonder gevolgen. Wat doe je?',
           options: [
-            'Resource leveling: de taak verschuiven tot niemand overbelast is, ook al schuift het eind',
-            'Een extra engineer toevoegen en de taak onderling verdelen',
-            'Resource smoothing: de taak binnen zijn speling naar week 5 en 6 schuiven',
-            'Met de engineer zelf overwerk in week 4 afspreken',
+            'Taken verschuiven tot niemand te veel heeft, ook als het eind later komt',
+            'Een tweede engineer toevoegen en de taak samen laten verdelen',
+            'De taak binnen die twee weken naar week 5 en 6 schuiven',
+            'Met de engineer zelf afspreken dat hij in week 4 overwerkt',
           ],
-          answer: 'Resource smoothing: de taak binnen zijn speling naar week 5 en 6 schuiven',
-          why: 'Smoothing schuift binnen de speling, dus de pieken vlakken af zonder dat de einddatum verandert. Leveling mag het eind laten schuiven, en dat is hier uitgesloten; extra mensen kosten geld en inwerktijd. Overwerk met de engineer zelf afspreken gaat langs zijn lijnmanager heen en lost de piek in de planning niet op.',
+          answer: 'De taak binnen die twee weken naar week 5 en 6 schuiven',
+          why: 'De taak heeft ruimte, dus schuiven haalt de piek weg zonder dat de einddatum verandert. Verschuiven tot het eind later komt mag hier niet, een extra engineer kost geld en inwerktijd, en overwerk afspreken gaat langs zijn manager heen.',
         },
         {
-          q: 'Een engineer van 40 uur per week werkt aan twee projecten. Met Weinbergs vuistregel van zo’n 20% verlies door schakelen: hoeveel uur per week blijft er voor echt werk?',
+          q: 'Een engineer werkt 40 uur per week, verdeeld over twee projecten. Volgens een vuistregel van Weinberg gaat ongeveer 20% van zijn tijd op aan het schakelen daartussen. Hoeveel uur blijft er per week in totaal over voor het werk zelf?',
           options: [
             '32 uur',
             '20 uur',
@@ -3801,7 +3804,7 @@ export default {
             '16 uur',
           ],
           answer: '32 uur',
-          why: '20% van 40 uur gaat aan schakelen: 40 − 8 = 32 uur. Daarna moet je dat nog over twee projecten verdelen.',
+          why: '20% van 40 uur is 8 uur, dus er blijft 40 − 8 = 32 uur over voor twee projecten samen. Dat is hooguit 16 uur per project, en geen 20. Na elke wissel moet hij er weer even in komen, en dat zie je in geen enkele planning terug.',
         },
         {
           q: 'Je hebt een schaarse PLC-programmeur zes weken nodig en hij zegt direct ja. Met wie maak je de echte afspraak over zijn tijd?',
@@ -3812,27 +3815,27 @@ export default {
             'Met zijn lijnmanager, die beslist wat er blijft liggen',
           ],
           answer: 'Met zijn lijnmanager, die beslist wat er blijft liggen',
-          why: 'De medewerker zegt makkelijk ja; de lijnmanager bepaalt wat er in die weken blijft liggen. Zonder zijn akkoord is de afspraak niets waard.',
+          why: 'Hij wil graag helpen, maar zijn manager geeft hem ook ander werk. Zegt die manager zes weken lang “eerst dit”, dan sta jij stil. Spreek dus met hem af wat er zolang niet gebeurt.',
         },
         {
-          q: 'Welke uitspraken over resource leveling en smoothing kloppen? Kies alle juiste antwoorden.',
+          q: 'Iemand heeft te veel taken in dezelfde week. Je kunt taken schuiven binnen hun speling (smoothing), of schuiven tot niemand te veel heeft (leveling). Welke uitspraken kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Smoothing verschuift taken binnen hun speling',
-            'Leveling laat het kritieke pad zoals het is',
+            'Leveling laat de langste keten van taken zoals die is',
             'Leveling kan de einddatum later maken',
-            'Een taak die op dezelfde engineer wacht, kan kritiek worden',
-            'Smoothing lost een overbelasting zonder speling meestal op',
+            'Door leveling kan een taak die op dezelfde engineer wacht, de einddatum gaan bepalen',
+            'Smoothing lost een piek op, ook als de taken geen speling hebben',
           ],
           answers: [
             'Smoothing verschuift taken binnen hun speling',
             'Leveling kan de einddatum later maken',
-            'Een taak die op dezelfde engineer wacht, kan kritiek worden',
+            'Door leveling kan een taak die op dezelfde engineer wacht, de einddatum gaan bepalen',
           ],
-          why: 'Smoothing blijft binnen de speling; leveling schuift tot niemand overbelast is en kan zo de einddatum en het kritieke pad veranderen. Zonder speling lost smoothing niets op.',
+          why: 'Smoothing blijft binnen de speling, dus de einddatum blijft staan. Leveling schuift verder als dat nodig is. Wacht een taak daardoor lang op dezelfde persoon, dan wacht soms het hele project mee. En zonder speling kan smoothing niets verschuiven.',
         },
         {
-          q: 'Koppel elke term aan de goede uitleg.',
+          q: 'Je controleert of niemand in je project te veel werk heeft in dezelfde week. Daarbij hoor je vier begrippen. Koppel elk begrip aan de uitleg.',
           kind: 'match',
           pairs: [
             [
@@ -3852,7 +3855,7 @@ export default {
               'Taken verschuiven tot niemand overbelast is, ook als het eind later komt',
             ],
           ],
-          why: 'Het histogram toont de belasting, overbelasting is het tekort aan uren, beschikbaarheid is wat er echt over is, en leveling is de oplossing door te schuiven.',
+          why: 'In het staafdiagram zie je per week of iemands werk boven zijn beschikbare uren uitkomt. Is dat zo, dan is hij overbelast. Je kunt taken dan verschuiven, maar daardoor kan het project later klaar zijn.',
         },
         {
           q: 'Je planning klopt qua afhankelijkheden, maar de uitvoering loopt toch vast. Wat is de meest waarschijnlijke oorzaak?',
@@ -3926,7 +3929,7 @@ export default {
             '€ 25.000',
           ],
           answer: '€ 10.000',
-          why: 'Verwachte waarde is kans maal impact: 0,25 × 40.000 = € 10.000. Je raakt dat bedrag niet echt kwijt; het is een maat om risico’s te vergelijken en een reserve te bepalen.',
+          why: 'Een kwart van € 40.000 is € 10.000. Dat betaal je nooit echt: het gaat goed, of het kost € 40.000. Maar met zo’n bedrag kun je risico’s vergelijken en bedenken hoeveel geld je opzij legt.',
         },
       ],
       parts: [
@@ -4035,7 +4038,7 @@ export default {
       said: 'Wat je hoort in projecten: “De risico’s hebben we in kaart, alles staat op oranje.” Wat kost oranje?',
       recall: [
         {
-          q: 'Er is 15% kans dat een vergunning te laat komt; dan kost dat € 80.000 extra. Wat is de verwachte waarde van dit risico?',
+          q: 'Er is 15% kans dat een vergunning te laat komt, en dat kost dan € 80.000 extra. Je wilt hiervoor de verwachte waarde opzijzetten: de kans keer de schade. Hoeveel is dat?',
           options: [
             '€ 1.200',
             '€ 12.000',
@@ -4043,7 +4046,7 @@ export default {
             '€ 80.000',
           ],
           answer: '€ 12.000',
-          why: 'Kans maal impact: 0,15 × 80.000 = € 12.000.',
+          why: '0,15 × 80.000 = € 12.000. Met dat bedrag alleen kun je de schade niet betalen als het echt misgaat. Maar heb je meer van zulke risico’s, dan komen ze meestal niet allemaal uit, en dan is de som ongeveer genoeg.',
           hint: 'Het bedrag telt maar mee voor zover het risico waarschijnlijk is.',
         },
         {
@@ -4055,10 +4058,10 @@ export default {
             'Het risico met de hoogste score op de lijst, ongeacht wie eraan kan werken',
           ],
           answer: 'De toegang die pas na een bestuursbesluit van de klant komt, waar jij niets aan kunt doen',
-          why: 'Escaleren is voor een risico buiten je bevoegdheid, waar alleen de sponsor of het programma iets aan kan doen. De andere risico’s kun je zelf beheersen; een hoge score alleen is geen reden om te escaleren.',
+          why: 'Alleen het bestuur kan die toegang geven, en de sponsor kan daar bellen. Bij de leverancier en het teamlid kun je zelf iets regelen. Breng je hem ook die, dan ziet hij niet meer waar je hem echt voor nodig hebt.',
         },
         {
-          q: 'Je accepteert drie risico’s: 30% kans op € 20.000 extra kosten, 10% kans op € 25.000 en 50% kans op € 5.000. Hoe groot maak je de risicoreserve volgens de verwachte waarden?',
+          q: 'Je accepteert drie risico’s: 30% kans op € 20.000 extra kosten, 10% kans op € 25.000 en 50% kans op € 5.000. Voor elk risico leg je de kans keer het bedrag opzij, de verwachte waarde. Hoe groot wordt je risicoreserve?',
           options: [
             '€ 11.000',
             '€ 50.000',
@@ -4066,21 +4069,21 @@ export default {
             '€ 25.000',
           ],
           answer: '€ 11.000',
-          why: '0,3 × 20.000 = 6.000; 0,1 × 25.000 = 2.500; 0,5 × 5.000 = 2.500; samen € 11.000. De bedragen zonder kans bij elkaar tellen (50.000) overdrijft de reserve.',
+          why: '0,3 × 20.000 = 6.000, 0,1 × 25.000 = 2.500 en 0,5 × 5.000 = 2.500. Samen is dat € 11.000. Leg je alle bedragen helemaal opzij (€ 50.000), dan doe je alsof alle drie de risico’s zeker uitkomen.',
         },
         {
-          q: 'De sponsor vraagt: “Kan ik de risicoreserve van het project gebruiken voor onverwachte kosten die we nu niet kennen?” Wat zeg je?',
+          q: 'Je project heeft een risicoreserve, en de sponsor houdt zelf een managementreserve achter de hand. Hij vraagt: “Kan ik jullie risicoreserve ook gebruiken voor kosten waar nu nog niemand aan denkt?” Wat zeg je?',
           options: [
             'Ja: de risicoreserve is één pot voor het hele project, of het risico nu bekend is of niet',
             'Ja, mits je het gebruik van de reserve achteraf goed vastlegt',
             'Nee: de risicoreserve is voor onbekende risico’s, de managementreserve voor bekende',
-            'Nee: die dekt bekende risico’s; het onvoorziene is de managementreserve van de sponsor',
+            'Nee: die dekt risico’s die we kennen; de rest gaat uit de managementreserve',
           ],
-          answer: 'Nee: die dekt bekende risico’s; het onvoorziene is de managementreserve van de sponsor',
-          why: 'De risicoreserve is voor bekende, geaccepteerde risico’s en hoort bij het project; het onvoorziene valt onder de managementreserve, die de sponsor beheert. Houd ze apart, anders weet niemand meer waar de marge voor was.',
+          answer: 'Nee: die dekt risico’s die we kennen; de rest gaat uit de managementreserve',
+          why: 'De risicoreserve is berekend op de risico’s die op je lijst staan. Betaal je er iets anders van, dan is het geld op als een van die risico’s uitkomt. Voor wat niemand zag aankomen, heeft de sponsor zijn eigen reserve.',
         },
         {
-          q: 'Koppel elke respons aan de situatie waarin die past.',
+          q: 'Er zijn verschillende manieren om met een risico om te gaan. Koppel elke manier aan het voorbeeld dat erbij past.',
           kind: 'match',
           pairs: [
             [
@@ -4089,38 +4092,38 @@ export default {
             ],
             [
               'Overdragen',
-              'Een boeteclausule in het contract met de leverancier',
+              'Je spreekt met de leverancier een boete af als hij te laat levert',
             ],
             [
               'Verminderen',
-              'Twee operators van de nachtploeg meedenken in het ontwerp',
+              'Je laat operators meedenken, zodat ze het ontwerp minder snel afwijzen',
             ],
             [
               'Escaleren',
-              'De toegang hangt van een bestuursbesluit van de klant af',
+              'Alleen de directie van de klant kan toegang geven; je vraagt de sponsor om hulp',
             ],
           ],
-          why: 'Vermijden haalt het risico uit het plan, overdragen legt het via een contract bij een ander, verminderen maakt het kleiner en escaleren is voor wat alleen de sponsor of het programma kan oplossen.',
+          why: 'Kun je om het risico heen plannen, dan is het weg. Met een boete betaalt een ander een deel van de schade. Meedenken maakt de kans op weerstand kleiner. En kun jij er zelf niets aan doen, dan leg je het bij iemand die dat wel kan.',
         },
         {
-          q: 'Welke uitspraken over de risicoreserve van een project kloppen? Kies alle juiste antwoorden.',
+          q: 'Voor tegenvallers zijn er twee potten geld: de risicoreserve van het project en de managementreserve van de sponsor. Welke uitspraken over die twee kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De risicoreserve is voor bekende risico’s die je accepteert',
-            'De managementreserve staat onder het beheer van de projectleider',
-            'Je bepaalt de reserve door verwachte waarden op te tellen',
-            'De risicoreserve is een deel van het project',
-            'De reserve voor onbekende risico’s en die voor bekende zet je in één pot',
+            'De managementreserve beheer je als projectleider zelf',
+            'De risicoreserve is de som van kans keer bedrag voor elk risico',
+            'De risicoreserve hoort bij het budget van het project',
+            'Geld voor bekende en onbekende risico’s zet je in één pot',
           ],
           answers: [
             'De risicoreserve is voor bekende risico’s die je accepteert',
-            'Je bepaalt de reserve door verwachte waarden op te tellen',
-            'De risicoreserve is een deel van het project',
+            'De risicoreserve is de som van kans keer bedrag voor elk risico',
+            'De risicoreserve hoort bij het budget van het project',
           ],
-          why: 'De risicoreserve is voor bekende, geaccepteerde risico’s, volgt uit de som van de verwachte waarden en hoort bij het project. De managementreserve beheert de sponsor, en de twee houd je apart.',
+          why: 'Een bekend risico kun je inschatten, dus daar kun je een bedrag voor opnemen in je projectbudget. Voor wat niemand zag aankomen kan dat niet; daar houdt de sponsor apart geld voor. In één pot weet niemand meer waar het geld voor was.',
         },
         {
-          q: 'In de risicosessie noemt iemand dat de leverancier misschien een week eerder levert. Wat is de beste reactie?',
+          q: 'Je bespreekt met je team wat er onzeker is in het project. Iemand zegt: “Misschien levert de leverancier wel een week eerder.” Daar zou je project veel aan hebben. Wat is de beste reactie?',
           options: [
             'Het bespreken zodra de leverancier daadwerkelijk eerder levert',
             'Het voorlopig negeren, want de leverancier heeft geen datum bevestigd',
@@ -4128,18 +4131,18 @@ export default {
             'Het als positief risico opschrijven en vragen hoe je die kans groter maakt',
           ],
           answer: 'Het als positief risico opschrijven en vragen hoe je die kans groter maakt',
-          why: 'Een positief risico is een onzekerheid die het project kan helpen. Je geeft het een respons, zoals benutten of vergroten, in plaats van het te laten gebeuren.',
+          why: 'Iets onzekers kan ook gunstig uitpakken. Schrijf je het op, dan kun je er iets voor doen: de leverancier bellen, of zorgen dat je team een week eerder klaarstaat. Wacht je af, dan komt de levering en kan niemand ermee beginnen.',
         },
         {
-          q: 'Voor een groot project vraagt de sponsor om op elk risico een nauwkeurige EMV. Wat is een werkbare middenweg?',
+          q: 'Je sponsor vraagt bij elk risico op de lijst een precies bedrag: de kans keer de schade. De kansen zijn vaak een gok. Wat is een werkbare middenweg?',
           options: [
-            'Alleen de top vijf in geld uitdrukken en de rest kwalitatief houden',
+            'Alleen de vijf grootste in geld uitdrukken en de rest laag, midden of hoog noemen',
             'Alle risico’s tot op de euro uitrekenen, anders is de lijst niet bruikbaar',
             'Geen enkel risico in geld uitdrukken, want de kansen zijn gissingen',
             'Elk risico met een score onder de 10 uit de lijst schrappen',
           ],
-          answer: 'Alleen de top vijf in geld uitdrukken en de rest kwalitatief houden',
-          why: 'Kansen en impacts zijn vaak gissingen, dus een precieze EMV wekt schijnzekerheid. Rekenen waar het geld echt uitmaakt, houdt het werk beperkt en het beeld eerlijk.',
+          answer: 'Alleen de vijf grootste in geld uitdrukken en de rest laag, midden of hoog noemen',
+          why: 'Een gok keer een gok wordt niet preciezer door er euro’s van te maken. Bij de vijf grootste risico’s is het de moeite om goed naar het bedrag te kijken. Bij de rest is “laag” of “hoog” genoeg om te weten wat je ermee doet.',
         },
       ],
       situation: {

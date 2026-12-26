@@ -4,11 +4,16 @@
 import { DRILLS } from './progress.js';
 import { challengePrompt, isRebuildableId } from './share.js';
 
-// drill: { id, promptId } from a part. The prompt, or null when this app cannot rebuild it.
+// drill: { id, promptId, frameKnown? } from a part. The prompt, or null when this app cannot rebuild it.
+// frameKnown: the lesson has just taught this frame, so the round shows it at once instead of asking which one fits.
 export function drillPrompt(drill, content) {
   if (!drill || !DRILLS.includes(drill.id) || !isRebuildableId(drill.promptId) || !content) return null;
-  return challengePrompt({ drill: drill.id, promptId: drill.promptId }, content);
+  const prompt = challengePrompt({ drill: drill.id, promptId: drill.promptId }, content);
+  return prompt && prompt.drill === 'frame' && drill.frameKnown === true ? { ...prompt, extra: { ...prompt.extra, frameKnown: true } } : prompt;
 }
+
+// The i18n key of what the drill asks: without the line about choosing a structure when the lesson has given it.
+export const howKey = (prompt) => (prompt.extra && prompt.extra.frameKnown ? 'how_frameKnown' : `how_${prompt.drill}`);
 
 // The drill of a lesson: its first drill part whose prompt can be rebuilt, or null.
 export function lessonDrill(lesson, content) {

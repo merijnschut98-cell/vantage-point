@@ -65,7 +65,7 @@ export default {
       lintOk: "select-all: the wrong options are deliberately everyday reasons outside the lesson words",
     }),
     q('b6', 'collect', 2, 'routine', "If you can do nothing about it, say so too.", {
-      q: "A stop sheet mostly shows “material late” from one supplier. The crew cannot do anything about it, so the team leader wants to leave it out of the day start. What do you advise?",
+      q: "A stop sheet mostly shows “material late” from one supplier. The crew cannot do anything about it, so the team leader does not want to discuss it. What do you advise?",
       options: [
         "Discuss the reasons the crew can change by itself and skip the other ones",
         "Take the reason off the sheet, to make more room for the others",
@@ -88,7 +88,7 @@ export default {
     }),
     q('b8', 'collect', 3, 'method', "You need everything when each case asks for action, such as a safety incident, or when a customer or the law requires it.", {
       kind: "all",
-      q: "A laboratory does not want to record everything. For which questions is a sample enough? Choose all that apply.",
+      q: "A laboratory has no time to write everything down. For which questions is it enough to look at a part now and then? Choose all that apply.",
       options: [
         "Roughly how often does a request arrive incomplete?",
         "Which tubes were booked to the wrong patient?",
@@ -116,27 +116,27 @@ export default {
     }),
     q('b10', 'collect', 4, 'burden', "Do it long enough: for a quarterly report one month says nothing.", {
       kind: "best",
-      q: "With the owner’s agreement a monthly overview is no longer sent to six managers. After two weeks nobody has asked for it. What is the best thing to do now?",
+      q: "Six managers used to get an overview every month. To test whether anyone misses it, you stop sending it, with the owner’s agreement. After two weeks nobody has asked for it. What is best now?",
       options: [
-        "Stop the overview and also end the recording that lies underneath",
-        "Wait longer: for a monthly figure two quiet weeks say little",
-        "Ask the six managers when they last used it, and what for",
+        "Stop for good, and no longer keep the figures underneath",
+        "Wait longer: they may be using it just once a month",
+        "Ask the six managers when they last used it",
         "Send it again, since silence does not prove that nobody reads it",
       ],
-      answer: "Wait longer: for a monthly figure two quiet weeks say little",
-      close: "Ask the six managers when they last used it, and what for",
-      why: "The trial has to last long enough to include a moment of use; two weeks may fall entirely between two meetings. Asking about the last use helps too, but does not finish the trial.",
+      answer: "Wait longer: they may be using it just once a month",
+      close: "Ask the six managers when they last used it",
+      why: "A manager who uses the overview just in the monthly meeting cannot miss it yet after two weeks. So wait until there has been such a meeting. Asking is defensible if you must decide fast, but then you hear what people remember, not whether they really miss it.",
     }),
     q('b11', 'collect', 4, 'burden', "Stopping is a decision for the process owner, not for whoever is fed up with it.", {
-      q: "A technician thinks a second sign-off sheet is nonsense and takes it out of all the vans. It turns out nobody requires it. What still went wrong?",
+      q: "After each job technicians fill in two checklists. One technician thinks the second is nonsense and takes it out of all the vans. No law or customer turns out to require it. What still went wrong?",
       options: [
-        "A sheet that has been brought in has to stay until the next external audit",
+        "A list that has been brought in stays until the next check from outside",
         "The technicians should first have voted on it together before it disappeared",
-        "There is no requirement, so nothing went wrong and the sheet can go",
-        "Stopping is for the process owner, who records it with a date to look back",
+        "Nobody requires the list, so nothing went wrong and it can go",
+        "Whoever is in charge of this work should have decided, and noted why",
       ],
-      answer: "Stopping is for the process owner, who records it with a date to look back",
-      why: "Even a sheet nobody requires does not stop because someone is fed up with it. The process owner decides, writes down what stops and why, and looks back later.",
+      answer: "Whoever is in charge of this work should have decided, and noted why",
+      why: "The technician sees just his own job. Someone else may use the list, for example to look into warranty claims. Whoever is in charge of the whole work can check that. With the reason and a date on paper you can see later whether anything is missed.",
     }),
     // ---- trust ----
     q('b12', 'trust', 1, 'error', "Against bias, more does not help.", {
@@ -169,7 +169,7 @@ export default {
       why: "A look this small gives you the direction, not a sharp percentage. The direction does count: stops are missing. A factor pretends you know the size too.",
     }),
     q('b15', 'trust', 2, 'twoway', "If a number turns out wrong, tell your own project lead and agree who reports it to the person who looks after the number.", {
-      q: "During a floor check you find three complaints that never reached the system. You have the rights to enter them. What do you do?",
+      q: "You are an adviser at a factory and count complaints on the floor. Three of them are not in the system. You can enter them yourself, but someone at the factory looks after that figure. What do you do?",
       options: [
         "You enter them yourself with today’s date, so that the count is complete again",
         "You tell your project lead and agree who informs whoever keeps the number",
@@ -177,7 +177,7 @@ export default {
         "You keep them on a list of your own and add them in your next report",
       ],
       answer: "You tell your project lead and agree who informs whoever keeps the number",
-      why: "A check shows what is missing; changing it is not your job, even if you technically can. Through your project lead it reaches whoever looks after the number, without blaming the person who enters it.",
+      why: "If you enter them yourself, the figure changes without its keeper knowing why, and the cause remains. If they do hear about it, they can find out why the complaints were missing. Your project lead knows who can best tell them, without anyone getting the blame.",
     }),
     q('b16', 'trust', 2, 'twoway', "Pick different moments each time, a night shift or a busy day too.", {
       q: "A stores team checked its bookings twice, both times on a quiet Tuesday morning. Everything was there. What do you suggest?",
@@ -191,7 +191,7 @@ export default {
       why: "A check holds for the moment you looked. Bookings get forgotten when it is busy and at changeovers; more lines from a quiet morning will not show that.",
     }),
     q('b17', 'trust', 3, 'goodenough', "A good caveat says three things: what may be wrong, which way the number leans and what that means for the decision.", {
-      q: "It is known that not every complaint gets booked. The board shows 46 complaints a week; above 40 there will be action. What do you write next to it?",
+      q: "A board shows 46 complaints a week. Above 40 there will be action. Everyone knows that some complaints are not written down. What do you put next to the figure?",
       options: [
         "“The count is incomplete: hold the action until the counting is right.”",
         "“The count may be off: the true value could also lie below 40.”",
@@ -199,7 +199,7 @@ export default {
         "“Do not use this count: while complaints are missing it says nothing.”",
       ],
       answer: "“The true count is higher: this changes nothing about the action.”",
-      why: "The error goes one way: if anything there are more than 46. So the limit of 40 has certainly been passed, and fixing the count can run alongside the action.",
+      why: "Complaints are missing, there are none too many. So the true number is at least 46, and the limit of 40 has certainly been passed. You can act at once. Improving the counting can happen alongside, nobody has to wait for it.",
     }),
     q('b18', 'trust', 3, 'goodenough', "Draw 20 lines by lot, not the top ones.", {
       q: "A colleague wants to know whether the addresses in the customer file are right. He asks 30 customers who happened to phone in that day. All 30 are right. What is the weak spot?",
@@ -214,14 +214,14 @@ export default {
     }),
     q('b19', 'trust', 3, 'goodenough', "A number need not be perfect, but it must be good enough for what you do with it.", {
       kind: "order",
-      q: "You have doubts about a figure that a decision will rest on come Monday. Put the steps in a sensible order.",
+      q: "On Monday a team will decide on the basis of a figure. You think something is missing from the figure. In which order do you handle that?",
       items: [
-        "Find out what is missing and which way that pulls the figure",
-        "Set the possible error next to the limit of the decision",
-        "Propose: use it, add a caveat, repair it first or stop showing it",
-        "Let whoever looks after the number decide what goes on the board",
+        "Find out what is missing, and whether that makes the figure too high or too low",
+        "See whether the decision changes if you count that error in",
+        "Propose what to do with the figure: use it, add a note, or repair it first",
+        "Let the person who looks after the figure decide what the team gets to see",
       ],
-      why: "First you need to know which way the error goes, and only then whether it can turn the decision. Your proposal follows from that; whoever looks after the number decides.",
+      why: "If you do not know whether the figure is too high or too low, you cannot see whether the decision tips. If it does not tip, a short note is enough; if it does, the figure must be repaired first. The person who looks after it can choose once your proposal is there.",
     }),
     q('b20', 'trust', 4, 'ratings', "If a score changes, the work may be different, or the scorer may be.", {
       chart: "perf.data.test.assessors",
@@ -272,7 +272,7 @@ export default {
         ["Extract","The file with only the falls"],
         ["Report","The sheet with the number per week"],
       ],
-      why: "The source is where the data were first recorded, the extract is a copy of a selection, and the report is the calculated view that people read.",
+      why: "The source is where something is first recorded. The extract is a copy of a part of it. In the report someone has already calculated with it. So if the number per week is wrong, you search back: was it counted wrongly, selected wrongly, or not typed in at all?",
     }),
     q('b23', 'source', 1, 'path', "On the board 89.5% is rounded to 90%.", {
       q: "The board in a control room shows “100% answered in time”. The report says 99.6%. What is going on?",
@@ -298,18 +298,18 @@ export default {
     }),
     q('b25', 'source', 2, 'extract', "Edges: what are the first and last date, and do they fit your period?", {
       kind: "match",
-      q: "You are checking an extract of trips up to 30 June. Match each find with the check it belongs to.",
+      q: "You have received a file with all trips up to 30 June. Before you calculate with it, you check it. Which question brings each error to light?",
       pairs: [
-        ["The last trip in the file is dated 19 June","Edges"],
-        ["14 trips have no driver","Empty"],
-        ["Trip number 5512 sits on two lines","Double"],
-        ["A trip arrived before it left","Impossible"],
+        ["The last trip in the file is dated 19 June","Does the file run on to the last day?"],
+        ["14 trips have no driver","Has each box been filled in?"],
+        ["Trip number 5512 sits on two lines","Is anything in there twice?"],
+        ["A trip arrived before it left","Can this really have happened?"],
       ],
-      why: "Edges tell whether the period is right, empty whether a field is filled in, double whether one event counts twice and impossible whether the value can exist.",
+      why: "Each error makes your result wrong in a different way. If days are missing, you count too few trips. If a trip is in there twice, you count too many. Without a driver you cannot look per person. And a trip that arrives before it leaves spoils the average duration.",
     }),
     q('b26', 'source', 2, 'extract', "Keep the file the way you got it, with the date and your request, and change nothing in it.", {
       kind: "best",
-      q: "In your extract 6 of the 80 repairs have no minutes. A colleague proposes filling in the average of the others. What is best?",
+      q: "You want to know how long a repair takes on average. For 6 of last week’s 80 repairs the time was not filled in. A colleague wants to put the average of the other 74 there. What is best?",
       options: [
         "Fill in the average, so that the count comes back to 80 repairs",
         "Ask those who did the work, and state how many you could not use",
@@ -318,31 +318,31 @@ export default {
       ],
       answer: "Ask those who did the work, and state how many you could not use",
       close: "Leave the six out of the average and put next to it that there are six",
-      why: "Filling it in yourself turns a gap into an invented value. Asking may produce the real minutes. Leaving them out and saying so is honest, but passes up that chance.",
+      why: "Filling it in yourself turns a gap into an invented value. With six records you can still ask, and that may produce the real minutes. Leaving them out and saying so is honest, and best when nobody remembers any more.",
     }),
     q('b27', 'source', 3, 'reconcile', "Before you match, check four things: do both lists use the same definition, period, filter and refresh time (when the data were last fetched)?", {
-      q: "Sales counts 120 orders in May, dispatch 135. Sales counts by order date, dispatch by date of shipping. What do you do first?",
+      q: "Sales counts 120 orders in May, the warehouse 135. Sales counts an order on the day the customer orders, the warehouse on the day it leaves. You want to know whether something goes wrong. What do you do first?",
       options: [
-        "Agree that sales is the leading source, as the order starts there",
-        "Look up the 15 extra orders at dispatch and take them out of the count",
-        "Set both lists to the same date and period, and then match them",
-        "Report the average of the two counts and add a footnote to it",
+        "Agree that the figure from sales holds, as the order starts there",
+        "Look up the 15 extra orders in the warehouse and take them out of the count",
+        "Count by the same day in both lists, and then compare order by order",
+        "Report the average of the two counts with a short explanation",
       ],
-      answer: "Set both lists to the same date and period, and then match them",
-      why: "While the lists count by different dates, you are comparing two different things. Matching only makes sense once date and period are the same. And 15 is only the net gap: orders may be missing from either list.",
+      answer: "Count by the same day in both lists, and then compare order by order",
+      why: "An order of 30 April that leaves in May counts in the warehouse alone. So the difference may be quite normal. If you count both by order day, you see what is really missing. Mind you: 15 is the difference, orders may be missing from both lists.",
     }),
     q('b28', 'source', 3, 'reconcile', "The field goes into the system, the list becomes official with an owner, or it stops because nobody decides anything with it.", {
       kind: "match",
-      q: "Three people keep a list of their own next to the system. Match what you find with what you propose.",
+      q: "Three colleagues keep a small list of their own next to the company system. What do you propose for each list?",
       pairs: [
-        ["The reason for delay; the system has an unused field for it","Into the system from now on"],
-        ["Agreements per customer that fit nowhere else and guide daily work","An official list with an owner"],
-        ["The colour of each van, which nobody decides anything with","Stop keeping it"],
+        ["Why something was late. The system has a box for that, but nobody uses it","Put it in the system from now on"],
+        ["Agreements per customer. They do not fit in the system, but are needed daily","Keep the list, and have one person look after it"],
+        ["The colour of each van. Nobody decides anything with it","Stop keeping it"],
       ],
-      why: "A private list often points to something the system lacks. If it fits in the system, put it there; if not and it steers the work, the list gets an owner; if nobody decides anything with it, it can go.",
+      why: "A private list gets lost when that colleague is ill. If it can go in the system, everyone sees it. If not and it is needed, someone must make sure it is right. And something nobody uses just costs time.",
     }),
     q('b29', 'source', 3, 'reconcile', "A case with a safety risk you do look into, however small the gap is.", {
-      q: "Each month two lists differ by a few reports; the cause is known and a limit is agreed. This time one of them is a smell of gas, well within the limit. What do you do?",
+      q: "A grid operator counts fault reports in two lists. They differ by a few reports each month, and up to ten everyone is fine with that. Now one list lacks a report of a smell of gas. What do you do?",
       options: [
         "Note the cause with the number and leave it at that",
         "At the weekly meeting, ask the supervisor to lower the limit",
@@ -370,15 +370,15 @@ export default {
       why: "Agree until when, who and who hears of it, with a second pair of eyes. After that moment correcting remains possible, with a reason and a message.",
     }),
     q('b31', 'source', 4, 'corrections', "Add that this protects him: if someone has doubts, he can show what happened.", {
-      q: "A team leader hears that from now on a second person will check his changes to the figures. “So you do not trust me.” What do you say?",
+      q: "A team leader is judged on a figure that he can change himself. From now on a second person checks his changes. “So you do not trust me”, he says. What do you answer?",
       options: [
-        "“If someone asks later why the figure changed, you will not stand alone.”",
-        "“It applies until everyone trusts the figure again, then it can go.”",
+        "“If someone asks later whether you made it look better, that colleague can say it was right.”",
+        "“It is just for a while: once the trust is back, we will drop that second check again.”",
         "“It is a formality: whatever you change, the other simply approves.”",
         "“I do trust you, so in your case we can simply skip that second check.”",
       ],
-      answer: "“If someone asks later why the figure changed, you will not stand alone.”",
-      why: "Someone judged on a figure who can change it alone stands weak at the first doubt. A second pair of eyes and a visible trace are his evidence. Skipping the check is meant kindly, but takes that support away.",
+      answer: "“If someone asks later whether you made it look better, that colleague can say it was right.”",
+      why: "Whoever can change their own figure is suspected sooner or later, even if they are honest. A second person who has seen it then protects him. Skipping the check or making it a formality is meant kindly, but then he no longer has that protection.",
     }),
     // ---- shape ----
     q('b32', 'shape', 1, 'average', "If they lie close, look as well: with two groups both are 20, and nobody was there.", {
@@ -403,7 +403,7 @@ export default {
     q('b34', 'shape', 1, 'average', "The median is the middle value when you put all cases in order; with an even number it sits halfway between the two middle ones.", {
       kind: "gap",
       q: "Pick the number that fits.",
-      text: "Five repairs took 4, 9, 30, 5 and 2 days. The median is ___ days.",
+      text: "A technician reports five repairs: 4, 9, 30, 5 and 2 days. One long one pulls the average up. So you give the median: ___ days.",
       accept: ["5"],
       choices: ["5","10","16","30"],
       why: "First put them in order: 2, 4, 5, 9, 30. The middle one is 5. Without sorting you end up at 30. 10 is the average and 16 lies halfway between the shortest and the longest.",
@@ -418,7 +418,7 @@ export default {
     q('b36', 'shape', 2, 'summary', "An order that has been open for 38 days is late, even though it has not been delivered.", {
       kind: "all",
       chart: "perf.data.test.open",
-      q: "The promise is 15 days. The chart shows the delivered orders. Five are still open: 4, 9, 18, 22 and 30 days so far. What must be added? Choose all that apply.",
+      q: "A company promises delivery within 15 days. The chart shows just the orders already delivered. Five orders are still running, and have now waited 4, 9, 18, 22 and 30 days. What do you add for a fair picture? Choose all that apply.",
       options: [
         "The open orders as open circles, at their days so far",
         "The open orders as filled dots, counted as delivered today",
@@ -441,30 +441,30 @@ export default {
         "“No: nine out of ten patients waited longer than 18 days.”",
       ],
       answer: "“Not everyone: one in ten waited longer, how long we do not know.”",
-      why: "A percentile is a limit that a set share stays within: 90 percent within 18 days. So one in ten waited longer, and this figure does not say how long.",
+      why: "The 90th percentile is the limit that 90 out of 100 patients stay within. The other 10 waited longer than 18 days. That can be 19 days or three months; this figure does not tell. So also ask for the longest waiting time.",
     }),
     q('b38', 'shape', 3, 'mix', "So when a number drops, ask: has the work stayed the same?", {
       chart: "perf.data.test.kinds",
-      q: "Each month had 60 home and 40 business connections. The total on time fell from 82 to 76 percent. The manager says: “More business work, so it is the mix.” What do you say?",
+      q: "In May and in June a crew made 60 connections for homes and 40 for businesses. The share finished on time fell from 82 to 76 percent. The manager says: “We did more businesses, that is why.” What do you say?",
       options: [
-        "“Right, business work is late more often and so pulls the total down.”",
+        "“Right, work for businesses is late more often and so pulls the total down.”",
         "“Both kinds got worse, so the whole crew has slipped back.”",
         "“You cannot tell until you average the two percentages for May and June.”",
-        "“The mix stayed the same; the business connections themselves got worse.”",
+        "“There were just as many; at the businesses themselves things went less well.”",
       ],
-      answer: "“The mix stayed the same; the business connections themselves got worse.”",
-      why: "The counts per kind were the same in both months, so the mix explains nothing. Homes stayed at 90 percent; business fell from 70 to 55.",
+      answer: "“There were just as many; at the businesses themselves things went less well.”",
+      why: "Both months had 60 homes and 40 businesses, so no business work was added. The chart shows where it does lie: homes stayed at 90 percent, businesses fell from 70 to 55. So find out what went wrong at the businesses in June.",
     }),
     q('b39', 'shape', 3, 'mix', "The total alone works if the mix is steady.", {
-      q: "For years a bakery’s orders have been 7 in 10 bread and 3 in 10 pastry. The owner wants a single “on time” figure on the board. What do you say?",
+      q: "For years a bakery’s orders have been 7 in 10 bread and 3 in 10 pastry. Pastry is late more often. The owner wants a single figure on the board for how many orders are on time. What do you say?",
       options: [
-        "“That cannot be done, a total hides what happens inside the groups, however steady.”",
-        "“Fine while the mix stays steady; do keep an eye on the counts.”",
-        "“Then take the average of the bread figure and the pastry figure.”",
-        "“Then show the bread figure, since that is by far the largest group.”",
+        "“That cannot be done, one figure hides how bread and pastry do on their own.”",
+        "“Fine while that split stays the same; do keep an eye on the counts.”",
+        "“Then take the average of the figure for bread and that for pastry.”",
+        "“Then show the figure for bread, since that is by far the largest group.”",
       ],
-      answer: "“Fine while the mix stays steady; do keep an eye on the counts.”",
-      why: "The total on its own will do while the mix is steady; if it shifts, the groups and counts have to join it. An average of two percentages weighs pastry as heavily as bread.",
+      answer: "“Fine while that split stays the same; do keep an eye on the counts.”",
+      why: "If there is suddenly much more pastry, the figure drops without anyone working worse. While the split stays the same that cannot happen, and one figure is fair. The average of two percentages counts pastry as heavily as bread, although there is far less of it.",
     }),
     q('b40', 'shape', 3, 'mix', "Do not drop the counts per group: without them the reader cannot see the shift.", {
       chart: "perf.data.test.branches",
@@ -476,11 +476,11 @@ export default {
         "“Take the average of the two kinds as the total for a branch.”",
       ],
       answer: "“More the other way round: per kind South does better, despite its total.”",
-      why: "South is higher for both kinds. Its total can still be lower if South has far more urgent work, which is late more often. So ask for the counts per kind. Averaging pretends that both kinds are equally large.",
+      why: "South is higher for planned work and for urgent work. Yet its total is lower. That can happen if South does far more urgent work, because urgent work is late more often everywhere. So ask how much of each kind there was. The average of the two kinds pretends they occur equally often.",
     }),
     q('b41', 'shape', 4, 'blindspot', "Show both summaries for a while, on the same cases.", {
       chart: "perf.data.test.switch",
-      q: "This board switched once from the average to the median, but nobody wrote down when. You recalculated the average for each month. Where does the break belong on the board?",
+      q: "A board first showed the average and later the median, the middle value. Nobody wrote down when that changed. You calculated the average for each month. Where do you draw a line on the board for the switch?",
       options: [
         "On the board, between May and June",
         "On the board, between July and August",
@@ -488,11 +488,11 @@ export default {
         "On the board, between June and July",
       ],
       answer: "On the board, between July and August",
-      why: "Up to July the lines coincide: the board shows the average. From August the board is lower, so that is where the median starts. The fall in June shows in both lines: it does not come from the calculation.",
+      why: "Up to and including July the board equals your average. From August it differs, so that is where they started calculating in another way. In June both lines fall equally: then the work really got faster. Without a line August looks like such an improvement too.",
     }),
     q('b42', 'shape', 4, 'blindspot', "Look at the worst three, not only at the percentage.", {
       kind: "all",
-      q: "A grid operator puts the worst cases under its monthly figure. Which ones belong there? Choose all that apply.",
+      q: "A grid operator shows an average each month. That does not show who was hit hardest, so a list of the worst cases is added. Which ones belong on that list? Choose all that apply.",
       options: [
         "A school that had to stay closed for a full day because of a fault",
         "A fault fixed 10 minutes after the target time",

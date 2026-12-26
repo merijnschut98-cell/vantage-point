@@ -1,9 +1,9 @@
 // Pictures of the Close module (v18 G2, in the pm.close pass). Plain data, drawn by
 // src/ui/picture.js; every label is { nl, en } and occurs in the text of the lesson
-// that shows it (tests/picture.test.js). Eight static structures: a table of the run chart
+// that shows it (tests/picture.test.js). Seven static structures: a table of the run chart
 // rules, a flow of the difference-in-differences steps, a table of retention rules, a
 // tree of what to do with an open risk, a flow of the five retrospective phases, a table
-// of a sign-off page, the pyramid of a closing report and the NPS table. The film
+// of a sign-off page and the NPS table. The film
 // of pm.close.results stays as it is; nothing is replaced.
 const L = (en, nl) => ({ en, nl });
 
@@ -73,17 +73,6 @@ export default {
       { label: L('decide what to do', 'besluiten wat je gaat doen'), note: L('20', '20') },
       { label: L('close the retrospective', 'afsluiten'), note: L('10', '10') },
     ],
-  },
-
-  // pm.close.report: the pyramid principle
-  'pm.close.report.pyramid': {
-    kind: 'tree',
-    root: {
-      label: L('the main message', 'de hoofdboodschap'),
-      children: [
-        { label: L('about three supporting points', 'een stuk of drie onderbouwende punten'), children: [{ label: L('the evidence', 'het bewijs') }] },
-      ],
-    },
   },
 
   // pm.close.evaluation: the three groups of the Net Promoter Score

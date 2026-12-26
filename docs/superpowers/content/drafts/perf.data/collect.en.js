@@ -91,7 +91,7 @@ export default {
           options: ['Ask the warehouse chief on Friday which customers phoned him most often that week', 'From now on count per customer per week how many orders are late', 'Keep the daily total and add which customer missed the most that day', 'Record a line for each late order, with customer, date and order number'],
           answer: 'Record a line for each late order, with customer, date and order number',
           close: 'From now on count per customer per week how many orders are late',
-          why: 'From orders you can add up per customer, per week and per whatever you want to know later. A weekly count per customer only answers today’s question.',
+          why: 'From orders you can add up per customer, per week and per whatever you want to know later. A weekly count per customer answers today’s question, and is enough if you are sure no other question will follow. The next question, for example on which day it goes wrong, it cannot answer.',
         },
         {
           q: 'A workshop notes for each repair what was broken and whether it was ready on time (yes or no). What can you no longer see later?',
@@ -103,27 +103,27 @@ export default {
           q: 'A complaints list shows the type of complaint, the date and the department. An engineer wants to look closer at five complaints about the same pump. What is missing?',
           options: ['A total per type of complaint at the foot of the list, per month', 'A complaint number and the serial number of the pump concerned', 'The exact time, down to the minute, at which the complaints came in', 'The name of the employee who entered the complaint'],
           answer: 'A complaint number and the serial number of the pump concerned',
-          why: 'Without an identifier you cannot find the complaint or the pump again. A total or a time of day does not help with that.',
+          why: 'Without an identifier you cannot find the complaint or the pump again. A total or a time of day does not help with that. “There was something with a pump” is a story for the coffee machine, not yet a case.',
         },
       ],
       practice: [
         {
           kind: 'all',
-          q: 'A grid operator reports that 80% of faults were fixed within four hours. Which questions can you not answer with that percentage alone? Select all that apply.',
+          q: 'All a grid operator reports is: “80% of faults were fixed within four hours.” You do not have the list of faults. Which questions are still open? Select all that apply.',
           options: ['Which faults took longer than four hours?', 'What percentage was fixed within four hours?', 'What percentage took longer than four hours?', 'Where were the faults that took too long?', 'Does it hold up if a colleague recounts it?'],
           answers: ['Which faults took longer than four hours?', 'Where were the faults that took too long?', 'Does it hold up if a colleague recounts it?'],
           why: 'Which, where and recounting need the single records. Within or over four hours already follows from the percentage itself.',
         },
         {
           kind: 'match',
-          q: 'Match each question to what one record must then be.',
+          q: 'You are going to measure something with a list that has one line per event or item. What that line stands for depends on your question. Match each question to the right line.',
           pairs: [
             ['How often does the press stop?', 'One stop'],
             ['How often does a customer have to call again?', 'One call'],
-            ['Which deliveries were late?', 'One order line'],
+            ['Which deliveries were late?', 'One order line: one item on an order'],
             ['How fast is a fault fixed?', 'One fault'],
           ],
-          why: 'The record is the thing you want to count or measure. Another question about the same work may need another record.',
+          why: 'Each line is the thing you count. If you want to know how often the press stops, every stop gets its own line. On one order, one item can be on time and another late, which is why you count deliveries per order line.',
         },
         {
           kind: 'all',
@@ -265,7 +265,7 @@ export default {
           q: 'A maintenance manager wants to follow waiting time for parts and has a new form ready. What do you do before he hands it out?',
           options: ['You have the quality department check the layout of the form', 'You check what work orders and the stores system already keep on this', 'You ask the technicians whether they find the new form useful and clear', 'You agree with him beforehand which target the waiting time has to reach'],
           answer: 'You check what work orders and the stores system already keep on this',
-          why: 'Request and issue may already be stored with a time stamp. Then the form needs to ask far less, or nothing.',
+          why: 'The system may already record when a part was requested and when it was handed out. The time in between is the waiting time. Then the technicians have far less to fill in, or nothing.',
         },
         {
           q: 'An engineer wants to add the field “oil temperature” to the stop sheet, “because it might be useful one day”. What is your reaction?',
@@ -280,10 +280,10 @@ export default {
           why: 'A reason that everything fits under will end up on top and say nothing. Split it into reasons someone can get to work on.',
         },
         {
-          q: 'During the trial shift the operator only fills in the sheet at handover, from memory. What do you take from that?',
-          options: ['The moment or place of filling in does not work; change that, then try again', 'The operator is not cooperating; ask the shift leader to speak to him about it', 'That is fine, as long as the sheet is full by the end of the shift', 'The sheet is too hard; replace it with an automatic system'],
-          answer: 'The moment or place of filling in does not work; change that, then try again',
-          why: 'That is what the trial shift is for. From memory, short stops are forgotten and minutes are rounded.',
+          q: 'A crew tries out a new downtime sheet for one shift. The operator only fills it in at handover, from memory. What do you change before the other crews start using it?',
+          options: ['The moment or place of filling in; then you try it out again', 'The attitude of the operator; the shift leader talks to him', 'Nothing, as long as the sheet is full by the end of the shift', 'The way of measuring; an automatic system replaces the sheet'],
+          answer: 'The moment or place of filling in; then you try it out again',
+          why: 'Filling it in from memory at the end means short stops are forgotten and minutes get rounded. Often that is not unwillingness: the sheet was too far away or there was no time. So first change where or when he fills it in. That is what a trial shift is for.',
         },
         {
           kind: 'best',
@@ -291,7 +291,7 @@ export default {
           options: ['Remind the crew at the start of the day for a few weeks that filling in is compulsory', 'Make filling in part of the yearly performance review of the operators', 'Show what happened with the earlier lines and tackle one reason together', 'Put the crews in a ranking by the number of lines filled in'],
           answer: 'Show what happened with the earlier lines and tackle one reason together',
           close: 'Remind the crew at the start of the day for a few weeks that filling in is compulsory',
-          why: 'A reminder works briefly. People keep filling in when they notice their lines change something; pressure or a ranking mostly gets boxes filled, not reliable lines.',
+          why: 'The sheet has been getting emptier for a month. People keep filling in when they notice their lines change something. A reminder works briefly, and is enough if the crew forgot once. Pressure or a ranking mostly gets boxes filled, not reliable lines.',
         },
       ],
       practice: [
@@ -304,21 +304,21 @@ export default {
         },
         {
           kind: 'all',
-          q: 'After the first week many lines say “other”. What do you do? Select all that apply.',
+          q: 'For a week now, operators have picked a reason from a list each time the machine stops, adding a note if needed. Very often they pick “other”. What do you do? Select all that apply.',
           options: ['Take “other” off the list', 'Read the explanations on those lines', 'Add a separate reason per explanation', 'Turn what keeps coming back into a reason of its own', 'Ask the crew which reason they missed'],
           answers: ['Read the explanations on those lines', 'Turn what keeps coming back into a reason of its own', 'Ask the crew which reason they missed'],
           why: 'The explanations and the crew tell you what the list is missing. Without “other”, or with a reason per explanation, you can no longer count.',
         },
         {
           kind: 'match',
-          q: 'Match each signal from the first weeks to what you then do.',
+          q: 'For a few weeks, operators have been writing down on paper why the machine stops. It is not going well. Match each problem to what you do about it.',
           pairs: [
             ['Operators hesitate between two reasons', 'Make the reasons sharper'],
             ['Lines only appear at handover', 'Change the moment or place'],
             ['The sheet gets emptier', 'Show what happens with it'],
             ['Nobody uses one of the fields', 'Drop the field'],
           ],
-          why: 'Each signal points to a different cause: the list, the moment, the use or a field that is not needed.',
+          why: 'Look for the cause of each problem. People hesitate when two reasons look alike. They fill it in late when the sheet is not at hand at the moment itself. A sheet gets emptier when nobody notices that anything is done with it. And a field nobody uses only costs time.',
         },
       ],
       situation: {
@@ -359,7 +359,7 @@ export default {
           q: 'You want to know what a maintenance technician most often has to wait for. The system does not record it. What is a sensible first step?',
           options: ['Have technicians tally briefly, for a few weeks, what they wait for', 'Have technicians record their whole working day and waiting time by the minute from now on', 'Wait until the system has been changed and can track this itself', 'Have the planner estimate the causes and put those on the board'],
           answer: 'Have technicians tally briefly, for a few weeks, what they wait for',
-          why: 'A short, bounded collection gives an answer without a lasting burden. The rest takes long, costs too much or is a guess.',
+          why: 'After a few weeks of tallying you see which cause comes up most, and then it stops again. Tracking every minute is far more work, waiting for a new system takes long and an estimate by the planner is a guess.',
         },
       ],
       parts: [
@@ -436,17 +436,17 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'A planner wants to know each week how many orders leave later than confirmed. Both dates are in the ERP and the shipping team is busy. What is the best proposal?',
-          options: ['Have the shipping clerks add the late orders to a tally sheet', 'Take both dates from the ERP and make a weekly overview from them', 'Put scanners at the loading door, so departure is measured automatically', 'Ask the team leader on Friday how many orders he thinks were late'],
-          answer: 'Take both dates from the ERP and make a weekly overview from them',
+          q: 'A planner wants to know each week how many orders leave later than promised. The promised date and the actual departure date are both in the order system. The shipping team is busy. What is the best proposal?',
+          options: ['Have the shipping team keep a tally of the late orders', 'Take both dates from the system and make a weekly overview', 'Put scanners at the loading door, so departure is measured automatically', 'Ask the team leader on Friday how many orders he thinks were late'],
+          answer: 'Take both dates from the system and make a weekly overview',
           close: 'Put scanners at the loading door, so departure is measured automatically',
-          why: 'The data are already there and cost shipping nothing. Scanners can come later, if the booked date turns out to be wrong.',
+          why: 'The data are already there, so nobody has to write down anything extra. Scanners are only worth it if the departure date in the system often turns out to be wrong.',
         },
         {
           q: 'A grid operator wants to know how often technicians are missing a part during a visit. Noting every visit is too much. Which sample gives the best picture?',
           options: ['The visits of the two technicians who usually record the most neatly', 'The visits that fall on a Monday, because planning is quietest then', 'The visits that a technician himself thinks are worth the effort of noting', 'Every seventh visit in the planning, across all technicians and weekdays'],
           answer: 'Every seventh visit in the planning, across all technicians and weekdays',
-          why: 'That way every visit has a chance. The other three select by technician, day or own judgement, and that colours the outcome.',
+          why: 'That way all technicians and all days count, so the sample looks like the real work. If you pick the neat technicians or the quiet Monday, fewer parts may be missing than normal. The number then looks better than it is.',
         },
         {
           q: 'A team wants to know whether a new clamp shortens a swap time of about 90 seconds. They now note whole minutes. What do you say?',
@@ -455,7 +455,7 @@ export default {
           why: 'The expected gain is smaller than a minute. Noting only long swaps gives a skewed picture, and hundredths add nothing.',
         },
         {
-          q: 'A grid operator starts a search into leaking couplings and will also keep counting repeat visits per week. Which agreement fits?',
+          q: 'A grid operator wants to find out, once, why couplings leak. He will also keep counting, week after week, how often a technician has to go back. Which agreement fits these two?',
           options: ['Both get a review date, so that you keep them both as long as possible', 'Both get an end date after four weeks, so nothing lingers', 'The search gets an end date, the weekly number gets a date for a review', 'The search runs until the leaking stops, the weekly number gets an end date'],
           answer: 'The search gets an end date, the weekly number gets a date for a review',
           why: 'A one-off question ends once it is answered. A lasting number you look at again at an agreed moment.',
@@ -464,31 +464,31 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Match each way of collecting to its weak spot.',
+          q: 'There are three ways to keep track of when and why a machine stops. Match each way to its weak spot.',
           pairs: [
             ['From a system', 'Only knows what was booked'],
             ['Automatic measuring', 'Sees that something stops, not why'],
             ['By hand', 'Gets forgotten when busy'],
           ],
-          why: 'Each way has its own blind spot. That is why you sometimes combine two.',
+          why: 'A system only knows what someone has entered. A counter on the machine sees that it stops, but not why. A person often does know, but does not always write it down when it is busy. That is why you sometimes combine two.',
         },
         {
           kind: 'all',
-          q: 'For which questions are minutes rounded to five good enough? Select all that apply.',
+          q: 'In a warehouse and on a production line, staff round every duration to five minutes. Which questions can you answer well enough with times that rough? Select all that apply.',
           options: ['Did changing a roll go from seven to five minutes?', 'Which of our three loading doors has by far the most waiting time?', 'Is our downtime mostly breakdowns or waiting for material?', 'How often does the belt stop for less than a minute?'],
           answers: ['Which of our three loading doors has by far the most waiting time?', 'Is our downtime mostly breakdowns or waiting for material?'],
           why: 'Large differences survive rounding. A difference of two minutes and stops under a minute disappear in it.',
         },
         {
           kind: 'match',
-          q: 'Match each situation to the fitting choice.',
+          q: 'You are choosing how to collect data: record everything, take a sample, pull it from the system, or collect for a while until an end date. Which way fits which situation?',
           pairs: [
             ['Every leak must be followed up the same day', 'Record everything'],
             ['Knowing roughly where the waiting time is', 'Take a sample'],
             ['Departure dates that are already booked', 'Pull from the system'],
             ['A one-off search for a cause', 'Agree an end date'],
           ],
-          why: 'The choice follows from the purpose: act per case, get a picture, reuse or search for a while.',
+          why: 'If you have to act on every leak, none may be missing. For a rough picture a part is enough. What is already booked does not need writing down again. And a search is over once you know the cause, so you agree an end.',
         },
       ],
       situation: {
@@ -526,7 +526,7 @@ export default {
       title: 'When recording becomes a burden',
       pre: [
         {
-          q: 'A workshop has eleven forms, and one rarely disappears. What is the most common explanation?',
+          q: 'A workshop uses eleven forms. Now and then a form is added, but an old one is hardly ever abolished. What is usually the reason?',
           options: ['Laws and customers simply make most of those forms compulsory', 'Technicians like to record at length what they have done that day', 'Adding is easy and nobody has been appointed to remove them', 'Paper is cheap, so a form costs the company nothing'],
           answer: 'Adding is easy and nobody has been appointed to remove them',
           why: 'A new field feels careful; removing one feels like a risk and is rarely anyone’s task. Some may be compulsory, but rarely all.',
@@ -623,11 +623,9 @@ export default {
           why: 'That is a concrete use with a moment. Importance, an old compliment and faithful filling in do not say anyone does something with it.',
         },
         {
-          kind: 'best',
           q: 'Technicians note their travel time per job. The figures are suspiciously alike. One says: “Before you know it we get blamed for it.” What is the best thing to do?',
           options: ['Find out who sees the times and why, and then discuss that with them', 'Promise that nobody will ever be taken to task over these figures', 'Explain that the times are for the company and that they need not worry', 'Take the travel time from the vans’ gps from now on, so nobody can steer it'],
           answer: 'Find out who sees the times and why, and then discuss that with them',
-          close: 'Promise that nobody will ever be taken to task over these figures',
           why: 'An honest answer takes the worry seriously. A broad promise is often one you cannot keep. And with gps the technicians no longer fill in the travel time themselves but are tracked, which needs the works council first.',
         },
         {
@@ -643,24 +641,24 @@ export default {
           q: 'You estimate how much working time an inspection form costs. Which items do you count? Select all that apply.',
           options: ['How many minutes filling it in takes', 'How often it is filled in per week', 'How long the form has existed', 'How many people fill it in', 'How neat the layout of the form is'],
           answers: ['How many minutes filling it in takes', 'How often it is filled in per week', 'How many people fill it in'],
-          why: 'Time per go, how often and by how many people together give the burden. Age and layout say nothing about it.',
+          why: 'Four minutes, ten times a week, by five people: that is more than three hours. How old a form is, or how neat it looks, costs nobody any time.',
         },
         {
           kind: 'match',
-          q: 'Match each situation to a fitting, honest response.',
+          q: 'You ask technicians to write something down for every job from now on. They are worried. Match each situation to a fitting, honest response.',
           pairs: [
             ['A technician asks who sees his lines', 'Name who has access'],
             ['He asks why you want to know this', 'Name the question it answers'],
             ['He asks whether it goes into his review', 'Commit only to what you can keep'],
-            ['The record tracks individuals', 'Check works council and privacy first'],
+            ['Your list tracks what each person does', 'Check works council and privacy first'],
           ],
-          why: 'Each worry asks for a concrete answer. General reassurance takes nothing away.',
+          why: '“Don’t worry” does not help someone who asks a real question. Answer what he asks, and promise nothing about his review that someone else can undo later. If your list follows one person, it holds personal data. Then first check what is allowed.',
         },
         {
           kind: 'order',
-          q: 'Put the steps for clearing out forms in the right order.',
-          items: ['Map what gets filled in and how often', 'Find out per form who uses or requires it', 'Let the process owner decide what stops', 'Remove it and look back on the agreed date'],
-          why: 'Without an overview you do not know what you are talking about, without use and requirement nobody can decide responsibly, and only after the decision do you remove anything.',
+          q: 'In a workshop technicians fill in more and more forms, and nobody knows what for any more. You want to drop some of them. Put the steps in the right order.',
+          items: ['List all the forms and how often they are filled in', 'Find out for each form on that list who uses or requires it', 'Let the manager in charge decide from that what stops', 'Remove what stops and look back on the agreed date'],
+          why: 'Without a list you overlook forms. If you do not know who uses or requires a form, you may drop something the customer demands. That is why the decision comes after that. Looking back shows whether anyone misses the form.',
         },
       ],
       situation: {

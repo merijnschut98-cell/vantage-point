@@ -17,11 +17,11 @@ export function sameAccount(a, b) {
   return x !== '' && x === b.trim().toLowerCase();
 }
 
-// The six digits of a typed sign-in code (spaces allowed), or null.
+// A typed sign-in code (spaces allowed), or null. Its length is a setting of the project (Supabase: 6 to 10 digits).
 export function cleanCode(v) {
   if (typeof v !== 'string') return null;
   const d = v.replace(/\s+/g, '');
-  return /^\d{6}$/.test(d) ? d : null;
+  return /^\d{6,10}$/.test(d) ? d : null;
 }
 
 // The updated_at of the row a write returned, or null.
@@ -124,7 +124,7 @@ export function createCloud({ load = (attempt) => import(`${SDK_URL}${attempt ? 
       const addr = String(email || '').trim().toLowerCase();
       if (!EMAIL_RE.test(addr)) return { ok: false, error: 'email' };
       const c = await get();
-      // The mail carries a 6-digit code; no link target is named.
+      // The mail carries a code of digits; no link target is named.
       const { error } = await c.auth.signInWithOtp({ email: addr, options: { shouldCreateUser: true } });
       if (!error) return { ok: true };
       // The mail service allows only a few login emails per hour.

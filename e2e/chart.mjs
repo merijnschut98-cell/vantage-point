@@ -77,6 +77,7 @@ async function measure(lang) {
   main.append(back);
   backBox.querySelector('.opt').click();
   for (let i = 0; i < 50 && !back.querySelector('.fc-back'); i += 1) await new Promise((r) => setTimeout(r, 100));
+  await Promise.all(back.getAnimations({ subtree: true }).map((x) => x.finished.catch(() => {}))); // the turn is over
   for (const d of main.querySelectorAll('#review details, #back details')) d.open = true;
   for (const id of ['review', 'back']) if (!main.querySelector(`#${id} details[open] svg`)) return [`${id}: no chart in the fold`];
 

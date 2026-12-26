@@ -1,15 +1,17 @@
 // The look on phone sizes (look plan Task 7): 390x844 and 320x640, light and dark. Opens the start screen, a course home
-// (with the standing panel), the Prestaties home with its subject tabs, a lesson part, the lesson end and a module screen with the look-back card, from seeded
+// (its theme cards), the Prestaties home with its subject tabs, a lesson part, the lesson end and a module screen with the look-back card, from seeded
 // localStorage state, and asserts: no horizontal scroll; .bubble and img.guide inside the viewport; at most one .bubble
 // visible per screen; the summit dot inside the hero on the lesson end; the guide images loaded. One screenshot per screen
 // in e2e/out-look/. Prints "ok ..." / "FAIL ..." per check; exits non-zero on any FAIL.
-// Then one deck card of every kind (film, figure, chart, voice, order question, long example) at 360 and 412 px.
+// Then one deck card of every kind (film, figure, chart, model card, voice, order question, long example) at 360 and 412 px.
 // Then two checks in nl and en: the smallest text in a lesson picture at 320 px is at least 11 CSS px as shown (one lesson
 // of every kind of picture: the kit kinds, the chart and the figure page), and the end screen opens at the top.
 // Run: node e2e/look.mjs [outDir]
 import { startServer } from './serve.mjs';
+import { cardStill } from './still.mjs';
 import { loadModule, metaOf, partsOf } from '../src/content/courses/index.js';
 import { KINDS } from '../src/ui/picture.js';
+import { splitExample } from '../src/core/reel.js';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
 import fs from 'node:fs';
@@ -147,15 +149,23 @@ const choiceIdx = (page) => page.evaluate(async ([moduleId, lessonId]) => {
 
 const SCREENS = [
   { name: 'start', setup: async (page) => { await seed(page, stateOf({ subject: 'start' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.screen.start').waitFor(); } },
-  { name: 'course', setup: async (page) => { await seed(page, stateOf({ basis: true })); await page.evaluate(() => window.__app.go('home')); await page.locator('.standing').waitFor(); } },
+  { name: 'course', setup: async (page) => { await seed(page, stateOf({ basis: true })); await page.evaluate(() => window.__app.go('home')); await page.locator('.subject-page .theme-grid').waitFor(); } },
   {
-    // Prestaties: one module open (perf.data) among seven still to come; and the four subject tabs, at every phone width and with larger text.
+    // Prestaties: one module open (perf.data) among seven still to come; and the five subject tabs, at every phone width and with larger text.
     name: 'course-perf',
     desktop: true,
-    setup: async (page) => { await seed(page, stateOf({ subject: 'perf' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.map-place').first().waitFor(); },
+    setup: async (page) => { await seed(page, stateOf({ subject: 'perf' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.course-perf .theme-grid').waitFor(); },
     extra: async (page, check) => {
-      check((await page.locator('.map-place.coming[role="img"]').count()) === 7 && (await page.locator('.map-place[role="button"], .map-place[tabindex]').count()) === 1
-        && (await page.locator('.map-place[role="button"][data-module="perf.data"]').count()) === 1, 'the seven coming places are pictures, not buttons; perf.data is the one button');
+      let soon = 0; let open = 0;
+      for (let i = 0; i < await page.locator('.theme-card').count(); i++) {
+        await page.locator('.theme-card').nth(i).click();
+        await page.locator('.theme-back').waitFor(); // half a turn later
+        soon += await page.locator('div.theme-row.is-soon').count();
+        open += await page.locator('button.theme-row').count();
+        await page.locator('.theme-turn').click();
+        await page.locator('.theme-grid').waitFor();
+      }
+      check(soon === 7 && open === 1, `the seven coming modules are rows without a button, perf.data is the one button (${soon}, ${open})`);
       const size = page.viewportSize();
       const widths = size.width < 560 ? (size.width === 390 ? [320, 360, 384, 390, 430] : [320]) : [size.width];
       // Android's font size 1.3 scales the pixel text sizes, so the tokens are scaled here.
@@ -178,6 +188,27 @@ const SCREENS = [
       await page.setViewportSize(size);
       await page.evaluate(() => { document.documentElement.removeAttribute('style'); window.__app.setState({ ...window.__app.state, settings: { ...window.__app.state.settings, lang: 'nl' } }); window.__app.go('home'); });
       await page.waitForTimeout(400);
+    },
+  },
+  {
+    // Wereldkennis as it opened: How things work and Money are open among four still to come, and nothing of "Wereld nu" without a live pack.
+    name: 'course-world',
+    desktop: true,
+    setup: async (page) => { await seed(page, stateOf({ subject: 'world' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.course-world .theme-grid').waitFor(); },
+    extra: async (page, check) => {
+      const now = await page.locator('.now-home').evaluate((e) => ({ kids: e.childNodes.length, high: e.getBoundingClientRect().height }));
+      check(now.kids === 0 && now.high === 0, `"Wereld nu" takes a place without a pack (${JSON.stringify(now)})`);
+      let soon = 0; const open = [];
+      for (let i = 0; i < await page.locator('.theme-card').count(); i++) {
+        await page.locator('.theme-card').nth(i).click();
+        await page.locator('.theme-back').waitFor();
+        soon += await page.locator('div.theme-row.is-soon').count();
+        open.push(...await page.locator('button.theme-row').evaluateAll((els) => els.map((e) => e.dataset.module)));
+        await page.locator('.theme-turn').click();
+        await page.locator('.theme-grid').waitFor();
+        await page.waitForFunction(() => !document.querySelector('.theme-stage.is-turning'));
+      }
+      check(soon === 4 && open.join() === 'world.how,world.money', `the two written modules are buttons, the four to come are rows (${soon}, ${open})`);
     },
   },
   { name: 'lesson-part', setup: async (page) => { await seed(page, stateOf({ parts: ['drop'] })); await page.evaluate(([m, l]) => window.__app.go('lesson', { subject: 'eng', moduleId: m, lessonId: l }), [MODULE, LESSON]); await page.locator('.trail-go').click(); await page.locator('.teach-card').waitFor(); } },
@@ -251,6 +282,17 @@ const SCREENS = [
       check(v === 1, `one way on, the quiet arrow (${v})`);
     },
   },
+  {
+    // The practice test of a module: its first question.
+    name: 'practice-test',
+    setup: async (page) => {
+      await seed(page, stateOf({ basis: true }));
+      await page.evaluate(([m]) => window.__app.go('test', { subject: 'eng', moduleId: m, testId: `${m}/level/1` }), [MODULE]);
+      await page.locator('.test-intro .reel-next:visible').click();
+      await page.locator('.deck-top .quiz-q').waitFor();
+    },
+  },
+  { name: 'account', setup: async (page) => { await seed(page, stateOf({ subject: 'start' })); await page.evaluate(() => window.__app.go('settings')); await page.locator('.version-now', { hasText: /\w/ }).waitFor(); } },
   { name: 'module-lookback', setup: async (page) => { await seed(page, stateOf({ basis: true })); await page.evaluate(([m]) => window.__app.go('module', { subject: 'eng', moduleId: m }), [MODULE]); await page.locator('.look-back').waitFor(); } },
   {
     name: 'badges',
@@ -298,6 +340,50 @@ const SCREENS = [
   },
 ];
 
+// Text against the colour it stands on (WCAG AA: 4.5, large text 3). Text in a drawing, over a painting or a gradient,
+// on a disabled control or out of sight is not measured.
+const contrastFaults = () => {
+  const canvas = document.createElement('canvas');
+  canvas.width = canvas.height = 1;
+  const g = canvas.getContext('2d', { willReadFrequently: true });
+  const rgba = (colour) => { g.clearRect(0, 0, 1, 1); g.fillStyle = colour; g.fillRect(0, 0, 1, 1); const d = g.getImageData(0, 0, 1, 1).data; return [d[0], d[1], d[2], d[3] / 255]; };
+  const over = (top, under) => [0, 1, 2].map((i) => top[i] * top[3] + under[i] * (1 - top[3]));
+  const lum = (c) => c.slice(0, 3).map((v) => (v / 255 <= 0.04045 ? v / 255 / 12.92 : (((v / 255) + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const out = new Set();
+  const walker = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  for (let n = walker.nextNode(); n; n = walker.nextNode()) {
+    const el = n.parentElement;
+    if (!/[\p{L}\p{N}]/u.test(n.nodeValue) || !el || el instanceof SVGElement || el.closest('.sr, .reel-card[aria-hidden], .deck-peek, .start-hero, :disabled, [aria-disabled="true"], script, style')) continue;
+    if (!el.checkVisibility({ visibilityProperty: true, opacityProperty: true })) continue;
+    const range = document.createRange();
+    range.selectNodeContents(n);
+    const r = range.getBoundingClientRect();
+    if (r.width <= 1 || r.height <= 1 || r.right <= 0 || r.left >= window.innerWidth) continue;
+    const layers = [];
+    let opacity = 1;
+    let painted = false;
+    for (let a = el; a; a = a.parentElement) {
+      const s = getComputedStyle(a);
+      opacity *= parseFloat(s.opacity);
+      if (layers.length && layers[layers.length - 1][3] === 1) continue;
+      if (s.backgroundImage !== 'none') painted = true;
+      const bg = rgba(s.backgroundColor);
+      if (bg[3] > 0) layers.push(bg);
+    }
+    if (painted) continue;
+    const bg = layers.reverse().reduce((under, top) => over(top, under), [255, 255, 255]);
+    const style = getComputedStyle(el);
+    const ink = rgba(style.color);
+    const fg = over([ink[0], ink[1], ink[2], ink[3] * opacity], bg);
+    const [hi, lo] = [lum(fg), lum(bg)].sort((a, b) => b - a);
+    const ratio = (hi + 0.05) / (lo + 0.05);
+    const px = parseFloat(style.fontSize);
+    const need = px >= 24 || (px >= 18.66 && Number(style.fontWeight) >= 700) ? 3 : 4.5;
+    if (ratio < need - 0.05) out.add(`${ratio.toFixed(2)} < ${need}: ${el.tagName.toLowerCase()}.${String(el.getAttribute('class') || '').split(' ')[0]} "${n.nodeValue.trim().slice(0, 30)}"`);
+  }
+  return [...out];
+};
+
 async function run(browser, server, out, size, scheme, screen) {
   const tag = `${screen.name} ${size.w}x${size.h} ${scheme}`;
   const errors = [];
@@ -309,6 +395,7 @@ async function run(browser, server, out, size, scheme, screen) {
     await page.goto(server.base);
     await page.waitForFunction(() => window.__app);
     await screen.setup(page);
+    await cardStill(page);
     await page.waitForTimeout(600);
     await page.evaluate(() => Promise.all([...document.images].map((i) => i.complete ? 0 : new Promise((r) => { i.onload = i.onerror = r; }))));
     const m = await page.evaluate((w) => {
@@ -326,6 +413,8 @@ async function run(browser, server, out, size, scheme, screen) {
     check(m.guides.every((g) => g.l >= 0 && g.r <= size.w), `a guide picture crosses the screen edge ${JSON.stringify(m.guides)}`);
     check(m.bubbles.length <= 1, `${m.bubbles.length} bubbles visible, at most one`);
     check(m.guides.every((g) => g.loaded), 'a guide picture did not load');
+    const faint = await page.evaluate(contrastFaults);
+    check(!faint.length, `low contrast: ${faint.join('; ')}`);
     if (screen.extra) await screen.extra(page, check);
     await page.screenshot({ path: `${out}/${screen.name}-${size.w}-${scheme}.png`, fullPage: true });
   } catch (e) {
@@ -414,6 +503,7 @@ async function pictureCheck(page, { subject, moduleId, lessonId, kinds }, lang, 
   for (const i of [...ids.keys()].slice(1).concat(0)) {
     await page.locator('.part-bar li').nth(i).locator('button').click();
     for (let step = 0; step < 30; step++) {
+      await cardStill(page); // a card comes up from scale .9: measured in that moment, 11.8 px is 10.6
       for (const p of await pictureTexts(page)) seen.set(p.label, p);
       if (kinds.includes('figure') && !figure) {
         const wrap = page.locator('.lesson .figure-wrap:not(.film-box)');
@@ -487,6 +577,7 @@ async function reelEndCheck(page, lang, check) {
     await page.waitForTimeout(80);
   }
   await page.waitForTimeout(600);
+  await cardStill(page);
   check(scrolled > 0, 'no card of the last part was long enough to scroll');
   const at = await page.evaluate(() => {
     const c = document.querySelector('.reel-card.reel-done:not([aria-hidden])');
@@ -501,9 +592,11 @@ const DECK_CARDS = [
   { name: 'film', subject: 'eng', moduleId: 'eng.quality', lessonId: 'eng.quality.variation', part: 4, card: '.film-card', has: '.film-stage' },
   { name: 'figure', subject: 'eng', moduleId: 'eng.quality', lessonId: 'eng.quality.capability', part: 5, card: '.example-card', has: '.figure-wrap' },
   { name: 'chart', subject: 'perf', moduleId: 'perf.data', lessonId: 'perf.data.summary', part: 1, card: '.teach-card', has: '.chart-svg' },
+  { name: 'model', subject: 'pm', moduleId: 'pm.intake', lessonId: 'pm.intake.stakeholders', part: 1, card: '.model-card', has: '.mc-svg', turns: true },
+  { name: 'model-world', subject: 'world', moduleId: 'world.how', lessonId: 'world.how.body', part: 1, card: '.model-card', has: '.mc-svg', turns: true },
   { name: 'voice', subject: 'speak', moduleId: 'speak.voice', lessonId: 'speak.voice.pace', part: 3, card: '.voice-card', has: '.voice-part' },
   { name: 'order', subject: 'pm', moduleId: 'pm.run', lessonId: 'pm.run.scope', part: 2, card: '.quiz-pane', has: '.kind-order' },
-  { name: 'long-example', subject: 'pm', moduleId: 'pm.consult', lessonId: 'pm.consult.proposal', part: 3, card: '.example-card', has: '.example-card' },
+  { name: 'long-example', subject: 'pm', moduleId: 'pm.consult', lessonId: 'pm.consult.proposal', part: 3, card: '.example-card', has: '.example-card', split: true }, // on two cards: both are looked at
 ];
 
 async function deckCheck(page, c, check, shot) {
@@ -512,7 +605,77 @@ async function deckCheck(page, c, check, shot) {
   const found = () => page.evaluate(([card, has]) => { const el = document.querySelector('.reel-card:not([aria-hidden])'); return !!el && el.matches(card) && (el.matches(has) || !!el.querySelector(has)) && !el.querySelector('.fc-back'); }, [c.card, c.has]);
   for (let i = 0; i < 40 && !await found(); i++) { await playOne(page, 'nl', c); await page.waitForTimeout(80); }
   if (!await found()) return check(false, `no ${c.name} card found`);
-  await page.waitForTimeout(900); // the card settles, a figure page draws
+  if (c.turns) return modelCheck(page, check, shot);
+  if (!c.split) return cardCheck(page, check, shot);
+  const { example } = (await loadModule(c.subject, c.moduleId, 'nl')).lessons.find((l) => l.id === c.lessonId);
+  const halves = splitExample(example);
+  check(halves.length === 2, `${c.lessonId} has no split example any more: pick another lesson`);
+  const plain = (s) => s.replace(/\s+/g, '');
+  for (const [k, half] of halves.entries()) {
+    const text = await page.locator('.reel-card:not([aria-hidden]) .teach-text').evaluateAll((els) => els.map((e) => { const c = e.cloneNode(true); c.querySelectorAll('.term-en').forEach((x) => x.remove()); return c.textContent; }).join('')); // without the English word the app adds after a term
+    check(plain(text) === plain(half), `card ${k + 1} of the example does not hold its half of the text: "${text.slice(0, 60)}"`);
+    await cardCheck(page, (ok, msg) => check(ok, `card ${k + 1}: ${msg}`), k ? shot.replace('.png', '-2.png') : shot);
+    if (k < halves.length - 1) await page.locator('.reel-card:not([aria-hidden]) .reel-next').click();
+  }
+}
+
+// A model card: a drag never turns it, a tap does, the back needs no scrolling and stays when he comes back to it.
+// Then every drawing of every model card in both languages, on this card: no small, clipped or overlapping label.
+async function modelCheck(page, check, shot) {
+  const side = () => page.evaluate(() => { const f = document.querySelector('.reel-card:not([aria-hidden]) .mc-face'); return f ? (f.classList.contains('mc-back') ? 'back' : 'front') : 'other'; });
+  const swipe = async (dx) => { const b = await page.locator('.reel').boundingBox(); const [x, y] = [b.x + b.width / 2, b.y + b.height / 2]; await page.mouse.move(x, y); await page.mouse.down(); await page.mouse.move(x + dx, y, { steps: 6 }); await page.mouse.up(); await page.waitForTimeout(700); };
+  await cardCheck(page, check, shot);
+  check(await page.locator('.reel-card:not([aria-hidden]) .mc-tip').isVisible(), 'no "Tik om te draaien"');
+  const cut = await page.evaluate(() => { // text twice as large, as on a phone with large letters
+    const root = document.documentElement; const tip = document.querySelector('.reel-card:not([aria-hidden]) .mc-tip');
+    for (const [k, v] of [['xs', 12], ['sm', 14]]) root.style.setProperty(`--text-${k}`, `${v * 2}px`);
+    const over = tip.scrollWidth - tip.clientWidth; root.style.removeProperty('--text-xs'); root.style.removeProperty('--text-sm');
+    return over;
+  });
+  check(cut <= 0, `with text 200% the hint is cut off by ${cut}px`);
+  await swipe(-30);
+  check(await side() === 'front', 'a short drag turned the card or the page');
+  await page.locator('.reel-card:not([aria-hidden]) .mc-pic').click();
+  await page.waitForTimeout(600);
+  check(await side() === 'back', 'a tap does not turn the card');
+  check(await page.evaluate(() => document.activeElement.classList.contains('mc-title')), 'after the turn the title has no focus');
+  check(await page.locator('.mc-tip:visible').count() === 0, 'the hint stays after the first turn');
+  await cardCheck(page, check, shot.replace('.png', '-back.png'));
+  const over = await page.evaluate(() => { const c = document.querySelector('.reel-card:not([aria-hidden])'); return c.scrollHeight - c.clientHeight; });
+  check(page.viewportSize().width < 400 || over <= 1, `the back scrolls ${over}px`);
+  await swipe(-160);
+  check(await side() === 'other', 'a swipe on the back does not go to the next card');
+  await swipe(160);
+  check(await side() === 'back', 'swiped back, the card does not stand as he left it');
+  await page.locator('.reel-card:not([aria-hidden]) .mc-turn').focus();
+  await page.keyboard.press('Enter');
+  await page.waitForTimeout(600);
+  check(await side() === 'front', 'Enter on the turn sign does not turn it back');
+  const files = fs.readdirSync(new URL('../src/content/courses/models/', import.meta.url)).map((f) => f.replace('.js', ''));
+  const bad = await page.evaluate(async (mods) => {
+    const { modelSvg } = await import('/src/ui/modelshapes.js');
+    const pic = document.querySelector('.reel-card:not([aria-hidden]) .mc-pic');
+    const out = [];
+    for (const mod of mods) for (const [id, m] of Object.entries((await import(`/src/content/courses/models/${mod}.js`)).default)) for (const lang of ['nl', 'en']) {
+      const svg = modelSvg(m, lang);
+      pic.replaceChildren(svg);
+      const s = svg.getBoundingClientRect();
+      const ts = [...svg.querySelectorAll('text')].map((n) => ({ t: n.textContent, r: n.getBoundingClientRect(), px: parseFloat(getComputedStyle(n).fontSize) * n.getScreenCTM().a }));
+      ts.forEach((a, i) => {
+        if (a.px < 11.95) out.push(`${id} ${lang}: "${a.t}" is ${a.px.toFixed(1)}px`);
+        if (a.r.left < s.left - 1 || a.r.right > s.right + 1 || a.r.top < s.top - 1 || a.r.bottom > s.bottom + 1) out.push(`${id} ${lang}: "${a.t}" is cut off`);
+        for (const b of ts.slice(i + 1)) if (Math.min(a.r.right, b.r.right) - Math.max(a.r.left, b.r.left) > 1 && Math.min(a.r.bottom, b.r.bottom) - Math.max(a.r.top, b.r.top) > 4) out.push(`${id} ${lang}: "${a.t}" over "${b.t}"`);
+      });
+    }
+    return out;
+  }, files);
+  check(!bad.length, bad.join('; '));
+}
+
+// The card on screen: nothing on it sticks out sideways.
+async function cardCheck(page, check, shot) {
+  await page.waitForTimeout(900); // a figure page draws
+  await cardStill(page);
   const bad = await page.evaluate(() => {
     const card = document.querySelector('.reel-card:not([aria-hidden])');
     const box = card.getBoundingClientRect();
@@ -622,7 +785,128 @@ async function settingsCheck(page, lang, check) {
   check(!bad.length, bad.join('; '));
 }
 
+// All text at k times its size, as Android's font size does: every element's own size, so pixel, rem and token sizes grow alike.
+const scaleText = (page, k) => page.evaluate((k) => {
+  const all = [...document.querySelectorAll('body, body *')];
+  const sizes = all.map((e) => parseFloat(getComputedStyle(e).fontSize));
+  all.forEach((e, i) => e.style.setProperty('font-size', `${sizes[i] * k}px`, 'important'));
+}, k);
+
+// The header of a subject home with all it can hold (a title, a long streak, freezes): nothing sticks out.
+async function headerCheck(page, lang, check) {
+  for (const rank of [1, 3]) {
+    await seed(page, { onboarded: true, ui: { subject: 'speak' }, settings: { lang }, streak: { count: 128, lastDay: new Date().toISOString().slice(0, 10) }, freezes: 2, titles: { speak: { rank, ts: 1 } } });
+    for (const k of [1, 1.3]) for (const w of [320, 360, 412]) {
+      await page.setViewportSize({ width: w, height: 740 });
+      await page.evaluate(() => window.__app.go('home')); // drawn afresh: no scaled sizes are left over
+      await page.locator('header.top .title-tag').waitFor();
+      if (k !== 1) await scaleText(page, k);
+      const over = await page.evaluate(async () => {
+        await document.fonts.ready;
+        const top = document.querySelector('header.top');
+        const right = Math.max(...[...top.querySelectorAll('*')].map((e) => e.getBoundingClientRect().right));
+        return Math.round(Math.max(right - (document.documentElement.clientWidth - 16), document.documentElement.scrollWidth - document.documentElement.clientWidth, top.scrollWidth - top.clientWidth));
+      });
+      check(over <= 0, `the header is ${over} px too wide at ${w} px, text ${k}, title ${rank}`);
+    }
+  }
+}
+
+// The one button of a lesson's introduction (the trail, the level opener) is on the screen without a scroll, on a
+// 360x740 phone, also for the longest trail and with large text.
+async function beginCheck(page, lang, check) {
+  await page.setViewportSize({ width: 360, height: 740 });
+  const onScreen = async (sel, what) => {
+    for (const k of [1, 1.3]) {
+      if (k !== 1) await scaleText(page, k);
+      const r = await page.locator(sel).evaluate((b) => { const q = b.getBoundingClientRect(); const hit = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return { top: Math.round(q.top), bottom: Math.round(q.bottom), own: !!hit && b.contains(hit) }; });
+      check(r.top >= 0 && r.bottom <= 740 && r.own, `the button of ${what} is not on the screen, text ${k} (${JSON.stringify(r)})`);
+    }
+  };
+  for (const [moduleId, lessonId] of [['eng.maintenance', 'eng.maintenance.pmreview'], ['world.money', 'world.money.burden'], ['eng.lines', 'eng.lines.risk']]) {
+    const { subject } = metaOf(moduleId);
+    await seed(page, { onboarded: true, ui: { subject }, settings: { lang } });
+    await page.evaluate((p) => window.__app.go('lesson', p), { subject, moduleId, lessonId });
+    await page.locator('.trail-go, .opener-begin').first().waitFor();
+    if (await page.locator('.opener-begin').count()) {
+      await onScreen('.opener-begin', `the opener of ${lessonId}`);
+      await page.locator('.opener-begin').click();
+    }
+    await page.locator('.trail-go').waitFor();
+    await onScreen('.trail-go', `the trail of ${lessonId}`);
+  }
+}
+
+// The subject pages, front and every turned card, at 320, 360 and 412 px, plain and with large text: nothing sticks out,
+// no title is cut, every control is 44 px high, and a turned card is not wider than the grid was.
+async function subjectCheck(page, lang, check) {
+  const look = (what) => page.evaluate((w) => {
+    const out = [];
+    const W = innerWidth;
+    if (document.documentElement.scrollWidth > W) out.push(`${w}: sideways scroll ${document.documentElement.scrollWidth - W}`);
+    const main = document.querySelector('.subject-page');
+    for (const e of main.querySelectorAll('h1, h2, .theme-name, .theme-row-name, .strip-title, .strip-kicker, .theme-count, .theme-coming')) {
+      const r = e.getBoundingClientRect();
+      if (r.width && (r.left < 0 || r.right > W + 0.5 || e.scrollWidth > e.clientWidth + 1 && getComputedStyle(e).display !== 'inline')) out.push(`${w}: "${e.textContent.slice(0, 30)}" is cut`);
+    }
+    for (const b of main.querySelectorAll('.theme-stage button, .subject-next button, .subject-quiet button')) {
+      const r = b.getBoundingClientRect();
+      if (r.height && r.height < 43.5) out.push(`${w}: ${b.className} is ${Math.round(r.height)} px high`);
+    }
+    return [...new Set(out)];
+  }, what);
+  for (const subject of ['eng', 'pm', 'perf', 'world', 'speak']) {
+    await seed(page, { onboarded: true, ui: { subject }, settings: { lang } });
+    for (const k of [1, 1.3]) for (const w of [320, 360, 412]) {
+      await page.setViewportSize({ width: w, height: 740 });
+      await page.evaluate(() => { window.__app.subjectView = null; window.__app.go('home'); });
+      if (!(await page.locator('.subject-page').count())) { check(false, `${subject}: no subject page`); continue; }
+      if (k !== 1) await scaleText(page, k);
+      const at = `${subject} ${w} px text ${k}`;
+      for (const b of await look(at)) check(false, b);
+      if (subject === 'speak') continue;
+      for (let i = 0; i < await page.locator('.theme-card').count(); i++) {
+        await page.locator('.theme-card').nth(i).click();
+        await page.locator('.theme-back').waitFor();
+        if (k !== 1) await page.evaluate((x) => { for (const e of document.querySelectorAll('.theme-back *')) e.dataset.fs = parseFloat(getComputedStyle(e).fontSize) * x; for (const e of document.querySelectorAll('.theme-back *')) e.style.setProperty('font-size', `${e.dataset.fs}px`, 'important'); }, k);
+        await page.waitForFunction(() => !document.querySelector('.theme-stage.is-turning'));
+        for (const b of await look(`${at}, card ${i + 1} turned`)) check(false, b);
+        await page.locator('.theme-turn').click();
+        await page.locator('.theme-grid').waitFor();
+        await page.waitForFunction(() => !document.querySelector('.theme-stage.is-turning'));
+      }
+    }
+  }
+}
+
+// The names of the subjects with text twice as large: whole on the subject page and on the start screen.
+async function bigNameCheck(page, lang, check) {
+  for (const subject of ['eng', 'pm', 'perf', 'world', 'speak']) for (const start of [false, true]) {
+    const id = { eng: 'eng.flow.takt', pm: 'pm.plan.wbs', perf: 'perf.data.record', world: 'world.money.money' }[subject];
+    if (start && !id) continue;
+    await seed(page, { onboarded: true, ui: { subject: start ? 'start' : subject }, settings: { lang }, courses: id ? { [subject]: { lessons: { [id]: { opened: 5 } } } } : {} });
+    await page.setViewportSize({ width: 360, height: 740 });
+    await page.evaluate(() => { for (const [k, v] of [['xs', 12], ['sm', 14], ['base', 16], ['md', 18], ['lg', 22], ['xl', 28], ['2xl', 36], ['3xl', 48]]) document.documentElement.style.setProperty(`--text-${k}`, `${v * 2}px`); window.__app.go('home'); });
+    const name = page.locator(start ? '.start-subject' : '.subject-head h1');
+    await name.waitFor();
+    const got = await name.evaluate(async (e) => {
+      await document.fonts.ready;
+      const range = document.createRange(); range.selectNodeContents(e);
+      const text = [...range.getClientRects()];
+      return { right: Math.max(...text.map((r) => r.right)), wide: document.documentElement.scrollWidth, hyphens: getComputedStyle(e).hyphens };
+    });
+    const at = `${subject} on the ${start ? 'start screen' : 'subject page'}, text 2`;
+    check(got.right <= 344.5 && (subject !== 'world' || got.wide <= 360), `${at}: the name runs to ${Math.round(got.right)} px, the page is ${got.wide} px wide`);
+    check(got.hyphens === 'auto', `${at}: a name that does not fit is cut without a hyphen`);
+  }
+  await page.evaluate(() => document.documentElement.removeAttribute('style'));
+}
+
 const PHONE_CHECKS = [
+  { name: 'subject names at 200%', run: bigNameCheck },
+  { name: 'subject pages fit, front and back', run: subjectCheck },
+  { name: 'begin button on screen', run: beginCheck },
+  { name: 'subject header fits', run: headerCheck },
   { name: 'settings text 150%', run: settingsCheck },
   ...PICTURE_LESSONS.map((l) => ({ name: `picture-text ${l.lessonId} (${l.kinds.join(', ')})`, run: (page, lang, check) => pictureCheck(page, l, lang, check) })),
   { name: 'end-at-top pm.land.savings (step by step)', run: endCheck, deckOnly: [MODULE] }, // that flow is what a module switched off gets
@@ -659,26 +943,29 @@ fs.mkdirSync(out, { recursive: true });
 const server = await startServer();
 const browser = await playwright.chromium.launch();
 const all = [];
+// LOOK_ONLY=<regex> runs only the screens, checks and deck cards whose name matches, while working on one of them.
+const only = process.env.LOOK_ONLY ? new RegExp(process.env.LOOK_ONLY) : null;
+const wanted = (name) => !only || only.test(name);
 const DESKTOP = { w: 1280, h: 800 };
 let seenScreens = 0;
-for (const size of [...SIZES, DESKTOP]) for (const scheme of SCHEMES) for (const screen of SCREENS.filter((s) => size !== DESKTOP || s.desktop)) {
+for (const size of [...SIZES, DESKTOP]) for (const scheme of SCHEMES) for (const screen of SCREENS.filter((s) => (size !== DESKTOP || s.desktop) && wanted(s.name))) {
   const r = await run(browser, server, out, size, scheme, screen);
   seenScreens += 1;
   console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
   all.push(...r.errors);
 }
 // Every kind of picture the app has is measured: a new kind needs a lesson in PICTURE_LESSONS.
-if (seenScreens < SCREENS.length * SIZES.length * SCHEMES.length) all.push(`only ${seenScreens} screens were looked at`);
+if (!only && seenScreens < SCREENS.length * SIZES.length * SCHEMES.length) all.push(`only ${seenScreens} screens were looked at`);
 const unmeasured = [...KINDS, 'chart', 'figure'].filter((k) => !PICTURE_LESSONS.some((l) => l.kinds.includes(k)));
 if (unmeasured.length) all.push(`no lesson measures the picture kind(s): ${unmeasured.join(', ')}`);
-for (const lang of ['nl', 'en']) for (const one of PHONE_CHECKS) {
+for (const lang of ['nl', 'en']) for (const one of PHONE_CHECKS.filter((c) => wanted(c.name))) {
   const r = await phoneCheck(browser, server, lang, one);
   console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
   all.push(...r.errors);
 }
 server.deckOnly(null);
 // The deck's cards, all at once: each is its own context and takes a few seconds.
-for (const r of await Promise.all(DECK_CARDS.flatMap((c) => [{ w: 360, h: 740, scheme: 'light' }, { w: 412, h: 820, scheme: 'dark' }].map((v) => runDeck(browser, server, out, c, v))))) {
+for (const r of await Promise.all(DECK_CARDS.filter((c) => wanted(`deck ${c.name}`)).flatMap((c) => [{ w: 360, h: 740, scheme: 'light' }, { w: 412, h: 820, scheme: 'dark' }].map((v) => runDeck(browser, server, out, c, v))))) {
   console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
   all.push(...r.errors);
 }

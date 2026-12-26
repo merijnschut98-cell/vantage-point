@@ -9,6 +9,8 @@
 // picks, and prints it, so parallel runs in several worktrees never collide.
 // E2E_PORT=nnnn forces a port. The server closes on exit, failure and SIGINT;
 // the script never kills a process it did not start.
+import { toCard, seeCard, goOn, rate } from './deck.mjs';
+import { cardStill } from './still.mjs';
 import { startServer } from './serve.mjs';
 import { microSections } from './micro.mjs';
 import { createRequire } from 'node:module';
@@ -238,8 +240,8 @@ async function playRound() {
   await page.getByRole('button', { name: 'Klaar' }).click();
   await page.locator('.stats').first().waitFor();
   // The round counts once it is rated and closed.
-  await page.locator('.rate-btn').nth(3).click();
-  await page.getByRole('button', { name: /Volgende|Afronden/ }).click();
+  await rate(page, 4);
+  await goOn(page);
   await page.waitForFunction((k) => (JSON.parse(localStorage.getItem(k)).history || []).length === 1, KEY);
   await page.goto(BASE);
 }
@@ -285,7 +287,7 @@ const step = async (name, fn) => {
         const st = JSON.parse(localStorage.getItem(k) || '{}');
         const app = window.__app;
         return JSON.stringify({ url: location.pathname + location.search, ready: document.readyState, loaded: app ? undefined : performance.getEntriesByType('resource').filter((e) => /\.js/.test(e.name)).map((e) => `${e.name.split('/').pop()}:${e.responseStatus}:${e.decodedBodySize}`).filter((e) => !/:200:[1-9]/.test(e)).slice(0, 20), files: performance.getEntriesByType('resource').length, screen: (document.getElementById('app') || { dataset: {} }).dataset.screen,
-          weekly: st.weekly, weeklyInApp: app && app.state.weekly, updateReady: app && app.updateReady, controlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
+          weekly: st.weekly, weeklyInApp: app && app.state.weekly, updateReady: app && app.update && app.update.state.ready, controlled: !!(navigator.serviceWorker && navigator.serviceWorker.controller),
           rounds: (st.history || []).slice(0, 12).map((r) => `${r.drill} ${new Date(r.ts).toISOString().slice(0, 16)}`), events: (st.events || []).length, text: document.body.innerText.replace(/\s+/g, ' ').slice(0, 300) });
       }, KEY).catch((err) => err.message.split('\n')[0]);
       console.log('SEEN', await Promise.race([seenThere, new Promise((r) => { setTimeout(() => r('the page does not answer'), 5000); })]));
@@ -295,12 +297,27 @@ const step = async (name, fn) => {
     opening = before ? { state: before } : { fresh: false };
   }
 };
-// The next step opens its own track (breadth-first by level), so a module row in
-// another track may sit in a closed fold: open it, then tap the row.
-const clickModuleRow = async (p, text) => {
-  await p.evaluate((t) => { const r = [...document.querySelectorAll('.module-row')].find((e) => e.textContent.includes(t)); const d = r && r.closest('details.track'); if (d) d.open = true; }, text);
-  await p.locator('.module-row', { hasText: text }).click();
+// The subject page is cards (24 Dec): a module's row lies on the back of its theme's card. Turn that card when the
+// row is not there yet. Takes a module title or a module id.
+const turnTo = async (p, key) => {
+  await p.locator('.subject-page').waitFor();
+  const hit = await p.evaluate(async (k) => {
+    const [{ MODULES }, { themesOf }] = await Promise.all([import('/src/content/courses/index.js'), import('/src/ui/subjectpage.js')]);
+    const a = window.__app;
+    const own = MODULES.filter((m) => m.subject === a.subject);
+    const m = own.find((x) => x.id === k) || own.find((x) => (x.title[a.lang] || x.title.en) === k) || own.find((x) => (x.title[a.lang] || x.title.en).includes(k));
+    const theme = m && themesOf(a.subject).find((x) => x.modules.some((y) => y.id === m.id));
+    return theme && { id: m.id, theme: theme.id };
+  }, key);
+  if (!hit) throw new Error(`no module ${key} on this subject`);
+  if (!(await p.locator(`.theme-row[data-module="${hit.id}"]`).count())) {
+    if (await p.locator('.theme-turn').count()) await p.locator('.theme-turn').click();
+    await p.locator(`.theme-card[data-theme-id="${hit.theme}"]`).click();
+    await p.locator(`.theme-row[data-module="${hit.id}"]`).waitFor(); // the card turns first
+  }
+  return p.locator(`.theme-row[data-module="${hit.id}"]`);
 };
+const clickModuleRow = async (p, key) => (await turnTo(p, key)).click();
 const shot = async (n) => {
   const text = await page.evaluate(() => document.body.innerText);
   // No word boundary on the right: "nullnull" must be caught too.
@@ -310,8 +327,8 @@ const shot = async (n) => {
 
 group('start', { fresh: true });
 await step('first run: three short screens (subjects, a day, start or look around), then the start screen', async () => {
-  await page.getByRole('heading', { name: 'Vier vakken, één app' }).waitFor({ timeout: 5000 });
-  for (const s of ['Spreken', 'Engineering', 'Projecten', 'Prestaties']) await page.locator('.welcome-list li', { hasText: s }).waitFor();
+  await page.getByRole('heading', { name: 'Vijf vakken, één app' }).waitFor({ timeout: 5000 });
+  for (const s of ['Spreken', 'Engineering', 'Projecten', 'Prestaties', 'Wereldkennis']) await page.locator('.welcome-list li', { hasText: s }).waitFor();
   await shot('00-welcome');
   await page.getByRole('button', { name: 'Volgende' }).click();
   await page.getByRole('heading', { name: 'Je volgende les staat klaar' }).waitFor();
@@ -327,9 +344,28 @@ await step('first run: three short screens (subjects, a day, start or look aroun
 await step('home renders', async () => { await openPage(); await page.locator('.btn-hero').waitFor(); await shot('01-home'); });
 
 // Exactly one filled button in view on a screen (the one next thing).
+const SPEAK_TALL = 2.6; // screens of 390x844 with every drill group closed (as before the module cards, 24 Dec)
 const onePrimary = async (pg, where) => {
   const n = await pg.locator('.btn-primary:visible').count();
   if (n !== 1) throw new Error(`${where}: ${n} visible .btn-primary, expected 1`);
+};
+
+// The module page (24 Dec): the next lesson is a card, so nothing is filled there (the look back sheet has its own button).
+const noPrimary = async (pg, where) => {
+  const n = await pg.locator('.btn-primary:visible').count();
+  if (n) throw new Error(`${where}: ${n} visible .btn-primary, expected none`);
+};
+// Opens the chapter of a topic (0-based) when it is shut, and waits until its rows can be tapped.
+const openChapter = async (ms, i = 0) => {
+  const ch = ms.locator('.topic-row').nth(i);
+  await ch.waitFor();
+  if (await ch.locator('.ch-head').getAttribute('aria-expanded') !== 'true') await ch.locator('.ch-head').click();
+  await ch.locator('.ls-row').first().waitFor();
+  return ch;
+};
+const openAbout = async (ms) => {
+  const head = ms.locator('.module-about .ch-head');
+  if (await head.getAttribute('aria-expanded') !== 'true') await head.click();
 };
 
 group('start screen');
@@ -347,7 +383,7 @@ await step('start screen: the next lesson on its painting, one button, the subje
   // ui.subject absent: the app opens on the start screen.
   await p5.locator('.start-tile').nth(3).waitFor({ timeout: 5000 });
   const subjects = await p5.locator('.start-tile').allInnerTexts();
-  if (subjects.map((x) => x.trim()).join('|') !== 'Spreken|Engineering|Projecten|Prestaties') throw new Error(`subjects: ${subjects}`);
+  if (subjects.map((x) => x.trim()).join('|') !== 'Spreken|Engineering|Projecten|Prestaties|Wereldkennis') throw new Error(`subjects: ${subjects}`);
   // A new visitor: today's speaking drill, in the hall; the tour is offered and Ken says hello.
   await p5.locator('.start-next[data-kind="drill"] .start-subject', { hasText: 'Spreken' }).waitFor();
   await p5.locator('.start-art-speak[src="brand/scenes/speak.webp"]').waitFor();
@@ -362,12 +398,12 @@ await step('start screen: the next lesson on its painting, one button, the subje
   await p5.waitForFunction(() => /\S/.test(document.querySelector('.start-lesson').textContent));
   if ((await card.locator('.start-go').innerText()).trim() !== 'Begin') throw new Error('a lesson not started says Begin');
   await onePrimary(p5, 'start with a next lesson');
-  // Nothing scrolls, on the owner's size and the narrow ones; the pictures are at least 64 px.
+  // Nothing scrolls, also not the five subjects sideways, on the owner's size and the narrow ones; the pictures are at least 64 px.
   for (const [w, h] of [[360, 800], [412, 890], [430, 932]]) {
     await p5.setViewportSize({ width: w, height: h });
     const fit = await p5.evaluate(() => ({ wide: document.documentElement.scrollWidth > window.innerWidth, tall: document.documentElement.scrollHeight > window.innerHeight + 1,
-      small: [...document.querySelectorAll('.start-tile img')].some((i) => i.getBoundingClientRect().width < 64), low: [...document.querySelectorAll('.start-tile, .start-go')].some((b) => b.getBoundingClientRect().height < 44) }));
-    if (fit.wide || fit.tall || fit.small || fit.low) throw new Error(`start at ${w}x${h}: ${JSON.stringify(fit)}`);
+      cut: ((n) => n.scrollWidth > n.clientWidth)(document.querySelector('.start-subjects')), small: [...document.querySelectorAll('.start-tile img')].some((i) => i.getBoundingClientRect().width < 64), low: [...document.querySelectorAll('.start-tile, .start-go')].some((b) => b.getBoundingClientRect().height < 44) }));
+    if (fit.wide || fit.tall || fit.cut || fit.small || fit.low) throw new Error(`start at ${w}x${h}: ${JSON.stringify(fit)}`);
   }
   await p5.setViewportSize({ width: 390, height: 844 });
   // The button opens the lesson itself; back from it comes home.
@@ -391,7 +427,7 @@ await step('start screen: the next lesson on its painting, one button, the subje
   await p5.waitForFunction(() => (JSON.parse(localStorage.getItem('spraakwater:v1')).ui.drillGroups || []).includes('basics'), null, { timeout: 3000 });
   for (const g of ['Basis', 'Structuur', 'Gesprek en luisteren', 'Onder druk']) await p5.locator('.group-name', { hasText: g }).waitFor();
   await p5.locator('.group-basics .drill-minute').waitFor();
-  await onePrimary(p5, 'speaking home with a drill group open');
+  await noPrimary(p5, 'speaking home with a drill group open');
   await shot5('82-more-practice');
   await p5.reload();
   await p5.locator('details.practice-fold[open] details.group-basics[open]').waitFor();
@@ -454,10 +490,11 @@ await step('speaking home: one next round on top, quests and practice collapsed,
   const snap = async (n) => { await pg.screenshot({ path: `${out}/${n}.png`, fullPage: true, animations: 'disabled' }); };
   await pg.goto(BASE);
   await pg.locator('.today-card .today-go').waitFor();
-  // The next round is the first card and the only filled button.
-  const first = await pg.evaluate(() => document.querySelector('.speak-home .band .card, .speak-home .band .btn').className);
-  if (!/today-card/.test(first)) throw new Error(`first card is not the next round: ${first}`);
-  await onePrimary(pg, 'speaking home, folds closed');
+  // The next round is the strip on top, above the module cards and the bands.
+  const top = await pg.evaluate(() => [...document.querySelector('.speak-home').children].map((e) => e.className));
+  const at = (re) => top.findIndex((c) => re.test(c));
+  if (!(at(/today-card/) >= 0 && at(/today-card/) < at(/theme-stage/) && at(/today-card/) < at(/^bands/))) throw new Error(`the next round is not on top: ${top.join(' | ')}`);
+  await noPrimary(pg, 'speaking home, folds closed');
   if (await pg.locator('details.speak-fold[open]').count()) throw new Error('quests and practice should start closed');
   // Closed, each fold says what is inside in one line.
   const q = (await pg.locator('details.quest-card > summary').innerText()).replace(/\s+/g, ' ');
@@ -491,7 +528,7 @@ await step('speaking home: one next round on top, quests and practice collapsed,
   await pg.keyboard.press('Enter');
   await pg.locator('.quest-card .quest').first().waitFor({ state: 'visible' });
   await pg.waitForFunction(() => (JSON.parse(localStorage.getItem('spraakwater:v1')).ui.speakOpen || []).includes('quests'), null, { timeout: 3000 });
-  await onePrimary(pg, 'speaking home, quests open');
+  await noPrimary(pg, 'speaking home, quests open');
   await pg.reload();
   await pg.locator('details.quest-card[open]').waitFor();
   if (await pg.locator('details.practice-fold[open]').count()) throw new Error('practice should still be closed');
@@ -502,7 +539,7 @@ await step('speaking home: one next round on top, quests and practice collapsed,
   await pg.locator('details.practice-fold[open]').waitFor();
   const ui = await pg.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).ui.speakOpen);
   if (ui.join() !== 'quests,practice') throw new Error(`speakOpen: ${ui}`);
-  await onePrimary(pg, 'speaking home, quests and practice open');
+  await noPrimary(pg, 'speaking home, quests and practice open');
   const wide = await pg.evaluate(() => document.documentElement.scrollWidth > window.innerWidth);
   if (wide) throw new Error('horizontal scroll with the folds open');
   await snap('speak-home-open');
@@ -526,13 +563,13 @@ await step('one filled button per screen: speaking home, course home, every less
   // Later steps expect untouched course progress: put it back afterwards.
   const saved = await page.evaluate(() => localStorage.getItem('spraakwater:v1'));
   await page.locator('.btn-hero').waitFor();
-  await onePrimary(page, 'speaking home');
+  await noPrimary(page, 'speaking home'); // cards and the strip: nothing filled (24 Dec)
   await page.locator('.subject-tab', { hasText: 'Engineering' }).click();
   await page.locator('.course-today .today-go').waitFor();
-  await onePrimary(page, 'course home');
+  await noPrimary(page, 'course home');
   await page.evaluate(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.flow' }));
-  await page.locator('.module-screen .module-continue').waitFor();
-  await onePrimary(page, 'module screen');
+  await page.locator('.module-screen .module-next').waitFor();
+  await noPrimary(page, 'module screen');
   await page.evaluate(() => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.flow', lessonId: 'eng.flow.oee' }));
   await page.locator('.pre-card').waitFor();
   // The bar: one segment per micro lesson, the first one current, none done yet.
@@ -553,8 +590,11 @@ await step('one filled button per screen: speaking home, course home, every less
   await page.locator('.screen.due .quiz-card').waitFor();
   await questionPrimary(page, 'due', '.screen.due .quiz-card');
   await answerQ(page, oee.recall[0], { wrong: true, scope: '.screen.due .quiz-card' });
-  await page.locator('.screen.due .quiz-review').waitFor();
-  await onePrimary(page, 'due review');
+  if (await page.locator('.screen.due .fc-back').count()) throw new Error('a wrong answer turned the card');
+  await answerQ(page, oee.recall[0], { scope: '.screen.due .quiz-card' });
+  await dueNext(page);
+  await page.locator('.due-done.deck-top').waitFor();
+  if (await page.locator('.btn-primary:visible').count()) throw new Error('due: a filled button where a swipe does it');
   await page.evaluate((v) => localStorage.setItem('spraakwater:v1', v), saved);
   await page.goto(BASE);
   await page.locator('.btn-hero').waitFor();
@@ -563,94 +603,87 @@ await step('one filled button per screen: speaking home, course home, every less
 await step('subject bar switches to Engineering and Projects and back; speaking home unchanged', async () => {
   await page.locator('.subject-bar .subject-tab[aria-pressed="true"]', { hasText: 'Spreken' }).waitFor();
   await page.locator('.subject-tab', { hasText: 'Engineering' }).click();
-  await page.locator('.course-home .track').first().waitFor();
-  await page.locator('.course-today .today-go', { hasText: 'Verder met Takt' }).waitFor();
+  await page.locator('.course-eng .theme-grid').waitFor();
+  await page.locator('.course-today[data-lesson^="eng.flow.takt"] .today-go').waitFor();
   await shot('60-course-home');
-  await clickModuleRow(page, 'Capaciteit en flow'); // the tracks stay closed under the map
+  await clickModuleRow(page, 'Capaciteit en flow');
   await page.locator('.module-screen .topic-row').nth(3).waitFor();
   await shot('60b-module-open');
   await page.locator('.module-screen .lesson-back').click();
-  await page.locator('.course-home .track').first().waitFor();
+  // Back on the card he left from, still turned over.
+  await page.locator('.course-eng .theme-row[data-module="eng.flow"]').waitFor();
   await page.locator('.subject-tab', { hasText: 'Projecten' }).click();
-  await page.locator('.course-pm .track').first().waitFor();
+  await page.locator('.course-pm .theme-grid').waitFor();
   await page.reload();
   await page.locator('.course-pm').waitFor();
   await page.locator('.subject-tab', { hasText: 'Spreken' }).click();
   await page.locator('.btn-hero').waitFor();
 });
 
-await step('Projects home: the map is the first thing; tapping Planning opens its module screen; the field film entry is there; Engineering has its map too', async () => {
+await step('Projects home: the themes are cards that turn over to their modules; Planning opens its module screen; the field film entry is there; Engineering has its cards too', async () => {
   await page.locator('.subject-tab', { hasText: 'Projecten' }).click();
-  await page.locator('.course-pm .map-card .subject-map').waitFor();
-  // "Your next step" is the first block, directly below the Andon; the map the second (12 Dec)
-  const order = await page.evaluate(() => [...document.querySelector('.course-pm').children].map((e) => e.className.split(' ')[1] || e.className).slice(0, 3));
-  if (!/course-today/.test(await page.locator('.course-pm > :nth-child(3)').getAttribute('class'))) throw new Error(`next step is not first: ${order}`);
-  if (!/map-card/.test(await page.locator('.course-pm > :nth-child(4)').getAttribute('class'))) throw new Error(`the map is not second: ${order}`);
-  // every place is a button, 44 px at 390, the next module marked, tracks closed, no sideways scroll
-  const places = await page.locator('.course-pm .map-place').evaluateAll((gs) => gs.map((g) => {
-    const r = g.querySelector('.map-hit').getBoundingClientRect();
-    return { role: g.getAttribute('role'), tab: g.getAttribute('tabindex'), label: g.getAttribute('aria-label'), w: r.width, h: r.height };
-  }));
-  // one place per Projects module of the index (18 since pm.approach and pm.formats, 15 Nov)
-  const pmModules = await page.evaluate(async () => (await import('/src/content/courses/index.js')).MODULES.filter((m) => m.subject === 'pm').length);
-  if (places.length !== pmModules) throw new Error(`${places.length} places, ${pmModules} modules`);
-  const bad = places.filter((p) => p.role !== 'button' || p.tab !== '0' || !p.label || p.w < 43.5 || p.h < 43.5);
-  if (bad.length) throw new Error(`places not buttons of 44 px: ${JSON.stringify(bad.slice(0, 2))}`);
-  if (await page.locator('.course-pm .map-place.is-next').count() !== 1) throw new Error('the next module is not marked once');
-  if (await page.locator('.course-pm details.track[open]').count() !== 0) throw new Error('a track is open on a subject with a map');
+  await page.locator('.course-pm .theme-grid').waitFor();
+  const kids = () => page.evaluate(() => [...document.querySelector('.subject-page').children].map((e) => e.classList[0]));
+  if ((await kids()).slice(0, 3).join() !== 'subject-head,course-today,theme-stage') throw new Error(`order: ${await kids()}`);
+  // one card per theme, each a button of 44 px at 390, no sideways scroll, no field film list
+  const cards = await page.locator('.course-pm button.theme-card').evaluateAll((bs) => bs.map((b) => { const r = b.getBoundingClientRect(); return { w: r.width, h: r.height }; }));
+  if (cards.length !== 4 || cards.some((c) => c.w < 43.5 || c.h < 43.5)) throw new Error(`theme cards: ${JSON.stringify(cards)}`);
   if (await page.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) throw new Error('sideways scroll');
-  // the fields are listed once (the cards below); the list of field films is gone from the home
   if (await page.locator('.course-pm .field-film').count()) throw new Error('the home still lists field films');
-  await shot('map-home-pm');
+  await shot('cards-home-pm');
+  // every Projects module of the index lies on one of the backs, and the next one is marked once
+  const pmModules = await page.evaluate(async () => (await import('/src/content/courses/index.js')).MODULES.filter((m) => m.subject === 'pm').length);
+  let rows = 0; let next = 0;
+  for (let i = 0; i < cards.length; i++) {
+    await page.locator('.course-pm .theme-card').nth(i).click();
+    await page.locator('.course-pm .theme-back').waitFor();
+    rows += await page.locator('.course-pm .theme-row').count();
+    next += await page.locator('.course-pm .theme-row.is-next').count();
+    await page.locator('.course-pm .theme-turn').click();
+    await page.locator('.course-pm .theme-grid').waitFor();
+  }
+  if (rows !== pmModules) throw new Error(`${rows} rows, ${pmModules} modules`);
+  if (next !== 1) throw new Error(`the next module is marked ${next} times`);
   // the field film lives inside the field: on the module screen of its modules, under the field name.
-  await page.locator('.course-pm .map-place[data-module="pm.plan"]').click();
-  await page.locator('.module-screen .module-head .field-film .film-btn').waitFor();
-  if (await page.locator('.module-screen .module-head .field-film .film-btn').count() !== 1) throw new Error('not exactly one field film button on the module screen');
-  await page.locator('.module-screen .module-head .field-film .film-btn').click();
-  await page.locator('.module-head .field-film .film-step[data-mode="video"] video.film-video').waitFor();
-  if (await page.locator('.module-head .field-film iframe.film-frame').count()) throw new Error('the field film opened the HTML film, not the video');
-  if (await page.locator('.btn-primary:visible').count() !== 1) throw new Error('more than one filled button with the field film open');
-  await page.locator('.module-head .field-film .film-btn').click();
-  if (await page.locator('.module-head .field-film .film-step').count()) throw new Error('the field film did not close');
+  await clickModuleRow(page, 'pm.plan');
+  await openAbout(page.locator('.module-screen'));
+  await page.locator('.module-screen .module-about .field-film .film-btn').waitFor();
+  if (await page.locator('.module-screen .module-about .field-film .film-btn').count() !== 1) throw new Error('not exactly one field film button on the module screen');
+  await page.locator('.module-screen .module-about .field-film .film-btn').click();
+  await page.locator('.module-about .field-film .film-step[data-mode="video"] video.film-video').waitFor();
+  if (await page.locator('.module-about .field-film iframe.film-frame').count()) throw new Error('the field film opened the HTML film, not the video');
+  await noPrimary(page, 'module screen with the field film open');
+  await page.locator('.module-about .field-film .film-btn').click();
+  if (await page.locator('.module-about .field-film .film-step').count()) throw new Error('the field film did not close');
   await page.locator('.module-screen .lesson-back').click();
-  await page.locator('.course-pm .map-card').waitFor();
+  await page.locator('.course-pm .theme-row[data-module="pm.plan"]').waitFor();
   // dark
   await page.evaluate(() => window.__app.updateSettings({ theme: 'dark' }));
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
-  await shot('map-home-pm-dark');
+  await shot('cards-home-pm-dark');
   await page.evaluate(() => window.__app.updateSettings({ theme: 'auto' }));
   await page.waitForFunction(() => !document.documentElement.dataset.theme);
-  // keyboard: Enter on a focused place opens its module; a tap on Planning does too
-  await page.locator('.course-pm .map-place[data-module="pm.run"]').focus();
+  // keyboard: Turn back, then Enter on a card turns it and Enter on a row opens the module
+  await page.locator('.course-pm .theme-turn').focus();
+  await page.keyboard.press('Enter');
+  await page.locator('.course-pm .theme-grid').waitFor();
+  await page.locator('.course-pm .theme-card').first().focus();
+  await page.keyboard.press('Enter');
+  await page.locator('.course-pm .theme-row').first().focus();
   await page.keyboard.press('Enter');
   await page.locator('.module-screen').waitFor();
   await page.locator('.module-screen .lesson-back').click();
-  await page.locator('.course-pm .map-card').waitFor();
-  await page.locator('.course-pm .map-place[data-module="pm.plan"]').click();
-  await page.locator('.module-screen').waitFor();
-  await page.locator('.module-screen', { hasText: 'Plannen' }).waitFor();
-  await page.locator('.module-screen .lesson-back').click();
-  await page.locator('.course-pm .map-card').waitFor();
-  // Engineering (Task 13): the map first, 26 buttons, four zones, a field film entry per field that has one, the tracks closed; Enter and a tap open the module
   await page.locator('.subject-tab', { hasText: 'Engineering' }).click();
-  await page.locator('.course-eng .map-card .subject-map').waitFor();
+  await page.locator('.course-eng .theme-grid').waitFor();
   if (await page.locator('.course-eng .field-film').count()) throw new Error('Engineering home still lists field films');
-  if (!/course-today/.test(await page.locator('.course-eng > :nth-child(3)').getAttribute('class'))) throw new Error('Engineering: the next step is not first');
-  if (!/map-card/.test(await page.locator('.course-eng > :nth-child(4)').getAttribute('class'))) throw new Error('Engineering: the map is not second');
-  if (await page.locator('.course-eng .map-place[role="button"]').count() !== 26) throw new Error('Engineering: not 26 places');
-  if (await page.locator('.course-eng .map-zone').count() !== 5) throw new Error('Engineering: not 5 zones');
-  if (await page.locator('.course-eng .map-place.is-next').count() !== 1) throw new Error('Engineering: the next place is not marked once');
-  if (await page.locator('.course-eng details.track[open]').count() !== 0) throw new Error('Engineering: the tracks should be closed under a map');
-  await page.locator('.course-eng .map-place[data-module="eng.machining"]').focus();
-  await page.keyboard.press('Enter');
-  await page.locator('.module-screen').waitFor();
+  if ((await kids()).slice(0, 3).join() !== 'subject-head,course-today,theme-stage') throw new Error(`Engineering order: ${await kids()}`);
+  if (await page.locator('.course-eng button.theme-card').count() !== 5) throw new Error('Engineering: not 5 theme cards');
+  await clickModuleRow(page, 'eng.machining');
   await page.locator('.module-screen', { hasText: 'Verspanen' }).waitFor();
   await page.locator('.module-screen .lesson-back').click();
-  await page.locator('.course-eng .map-card').waitFor();
-  await page.locator('.course-eng .map-place[data-module="eng.flow"]').click();
+  await clickModuleRow(page, 'eng.flow');
   await page.locator('.module-screen', { hasText: 'Capaciteit en flow' }).waitFor();
   await page.locator('.module-screen .lesson-back').click();
-  await page.locator('.course-eng .map-card').waitFor();
   await page.locator('.subject-tab', { hasText: 'Spreken' }).click();
   await page.locator('.btn-hero').waitFor();
 });
@@ -674,12 +707,13 @@ await step('offline (video and page not cached): Projects home field film falls 
   let dropped = [];
   // The lifecycle field film entry, by its title (other fields have films too).
   // (the field film is on the module screen now, 12 Dec: Planning is in the lifecycle field)
-  const life = () => page.locator('.module-screen .module-head .field-film');
+  const life = () => page.locator('.module-screen .module-about .field-film');
   // Opens the field film and waits for the mode it should fall back to (the
   // step shows "video" first, until the video fails); returns the mode it has.
   const openField = async (want) => {
     await page.locator('.subject-tab', { hasText: 'Projecten' }).click();
-    await page.locator('.course-pm .map-place[data-module="pm.plan"]').click();
+    await clickModuleRow(page, 'pm.plan');
+    await openAbout(page.locator('.module-screen'));
     await life().locator('.film-btn').waitFor({ timeout: 4000 });
     await life().locator('.film-btn').click();
     await life().locator(`.film-step[data-mode="${want}"]`).waitFor({ timeout: 5000 }).catch(() => {});
@@ -789,6 +823,11 @@ async function questionPrimary(pg, where, scope = '.quiz-card') {
   const plain = await pg.locator(`${scope} .opt`).count() && !(await pg.locator(`${scope} [class*="kind-"]:not(.quiz-kind)`).count());
   if (!plain) await onePrimary(pg, where);
   else if (await pg.locator('.btn-primary:visible').count()) throw new Error(`${where}: filled button next to the options`);
+}
+// Ophalen: the right answer turns the card; the small arrow goes on.
+async function dueNext(pg) {
+  await pg.locator('.screen.due .deck-top .fc-back').waitFor();
+  await pg.locator('.screen.due .deck-top .reel-next').click();
 }
 // The guess at the start: the first option, or 1. Returns the guesses as the app keeps them.
 async function playPre(pg, lesson, { onScreen = async () => {} } = {}) {
@@ -948,14 +987,13 @@ await step('where you left off: a lesson left before the end comes back on top o
   const saved = await page.evaluate(() => localStorage.getItem('spraakwater:v1'));
   await page.locator('.subject-tab', { hasText: 'Engineering' }).click();
   await page.locator('.course-today .today-go').waitFor();
-  // The card names the topic of the lesson: a fresh course starts with takt, in Capaciteit en flow. The lesson
-  // left open is in another module: inside the suggested module the next lesson would be it anyway.
-  await page.locator('.course-today .today-go', { hasText: 'Verder met Takt' }).waitFor();
+  // A fresh course starts with takt, in Capaciteit en flow. The lesson left open is in another module: inside the
+  // suggested module the next lesson would be it anyway.
+  await page.locator('.course-today[data-lesson^="eng.flow.takt"]').waitFor();
   await page.evaluate(() => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.machining', lessonId: 'eng.machining.processes' }));
   await page.locator('.pre-card').waitFor();
   await page.locator('.round-top .icon-btn').first().click();
-  await page.locator('.course-today .today-go', { hasText: 'Verder met Draaien' }).waitFor();
-  await page.locator('.course-today .guide-say', { hasText: 'microlessen in deze les' }).waitFor();
+  await page.locator('.course-today[data-lesson="eng.machining.processes"] .strip-kicker', { hasText: 'Verspanen' }).waitFor();
   await page.evaluate((s) => localStorage.setItem('spraakwater:v1', s), saved);
   await page.reload();
   await page.locator('.subject-tab', { hasText: 'Spreken' }).click();
@@ -982,7 +1020,7 @@ await step('a full lesson: guess, read, example, quiz with one miss, review, pas
   const scheduled = Object.keys(st.courseReviews).sort().join();
   if (scheduled !== lesson.recall.map((_, i) => `nl|eng.flow.takt#r${i}`).sort().join()) throw new Error(`scheduled: ${scheduled}`);
   await page.locator('.lesson-done .btn', { hasText: 'Terug naar de cursus' }).click();
-  await page.locator('.course-today .today-go', { hasText: 'Verder met Bottleneck' }).waitFor();
+  await page.locator('.course-today[data-lesson^="eng.flow.bottleneck"] .today-go').waitFor();
   await page.locator('.subject-tab', { hasText: 'Spreken' }).click();
   await page.locator('.btn-hero').waitFor();
 });
@@ -1004,9 +1042,9 @@ await step('due session: 4 due questions, answered, XP and boxes move', async ()
     const q = lesson.recall.find((x) => x.q === text);
     if ('number' in q) { await page.locator('.quiz-card .quiz-num').fill(String(q.number)); await page.locator('.quiz-card .btn-primary').click(); }
     else await page.locator('.quiz-card .opt', { hasText: q.answer }).first().click();
+    await dueNext(page);
   }
-  await page.locator('.quiz-review .btn-primary').click();
-  await page.locator('.due-done').waitFor();
+  await page.locator('.due-done.deck-top').waitFor();
   await shot('62-due-done');
   const st = await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));
   if (![0, 1, 2, 3].every((i) => st.courseReviews[`nl|eng.flow.takt#r${i}`].box === 3)) throw new Error('boxes did not move to 3');
@@ -1473,10 +1511,10 @@ await step('lesson: 3 rounds', async () => {
     }
     await page.getByRole('button', { name: 'Klaar' }).click();
     await page.locator('.stats').first().waitFor();
-    await page.locator('.coach-card .scores').waitFor({ timeout: 5000 });
-    await page.locator('.rate-btn').nth(3).click();
+    await seeCard(page, '.coach-card .scores', { timeout: 5000 });
+    await rate(page, 4);
     if (i === 0) await shot('04-feedback');
-    await page.getByRole('button', { name: /Volgende|Afronden/ }).click();
+    await goOn(page);
   }
   await page.getByRole('heading', { name: 'Les voltooid' }).waitFor(); // the live region says it too
   await shot('05-done');
@@ -1499,6 +1537,37 @@ await step('state persisted after reload', async () => {
   const dup = st.history.find((h) => /(\bUm so I think\b.*){2}/.test(h.transcript));
   if (dup) throw new Error(`duplicated transcript in ${dup.drill} (${dup.durationS}s): ${dup.transcript}`);
   await shot('06-home-after');
+});
+
+await step('the app closed on a card after a take, and a second tab: the round counts once, with its rating', async () => {
+  const c = await browser.newContext({ viewport: { width: 360, height: 740 }, serviceWorkers: 'block' });
+  await c.addInitScript(() => { try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'speak', recordAsked: true, swipeSeen: true }, settings: { lang: 'nl', mode: 'type' } })); } catch { /* a frame */ } });
+  const start = async () => { const p = await c.newPage(); await p.goto(BASE); await p.locator('#app[data-started]').waitFor(); return p; };
+  const p = await start();
+  const take = () => p.evaluate(async () => {
+    const { drillPrompt } = await import('./src/core/lessondrill.js');
+    window.__app.session = null;
+    window.__app.go('feedback', { prompt: drillPrompt({ id: 'real', promptId: 'work:w01' }, window.__app.content), transcript: 'ik denk dat het plan goed is en we beginnen morgen met de eerste stap', durationS: 30, targetS: 60, mode: 'type', audio: null });
+  });
+  const stored = (q) => q.evaluate(() => { const s = JSON.parse(localStorage.getItem('spraakwater:v1')); return [s.history.length, s.history[0]?.rating ?? null, s.xp, !!s.ui.pendingRound].join(); });
+  const is = async (q, want, where) => { const got = await stored(q); if (got !== want) throw new Error(`${where}: ${got}, not ${want}`); };
+  await take();
+  await rate(p, 4);
+  await is(p, '0,,0,true', 'on the card');
+  await p.reload();
+  await p.locator('#app[data-started]').waitFor();
+  const [n, rating, xp] = (await stored(p)).split(',');
+  if (n !== '1' || rating !== '4' || !(Number(xp) > 0)) throw new Error(`after the start: ${await stored(p)}`);
+  await p.reload();
+  await p.locator('#app[data-started]').waitFor();
+  await is(p, `1,4,${xp},false`, 'after a second start');
+  await take();
+  const q = await start(); // this one counts the waiting round
+  if (!(await stored(q)).startsWith('2,')) throw new Error(`second tab: ${await stored(q)}`);
+  await rate(p, 2);
+  await goOn(p);
+  if (!(await stored(p)).startsWith('2,2,') || (await stored(p)).endsWith('true')) throw new Error(`first tab after it: ${await stored(p)}`);
+  await c.close();
 });
 
 await step('mic denied falls back to typing', async () => {
@@ -1556,7 +1625,7 @@ await step('live conversation: 4 turns then feedback with dialogue', async () =>
   await page.locator('.chat-controls .btn-primary', { hasText: 'Afronden' }).waitFor({ timeout: 15000 });
   await shot('11-convo-end');
   await page.locator('.chat-controls .btn-primary', { hasText: 'Afronden' }).click();
-  await page.locator('.coach-card .scores').waitFor({ timeout: 5000 });
+  await seeCard(page, '.coach-card .scores', { timeout: 5000 });
   const req = await page.evaluate(() => window.__coachReq);
   if (!/Them: /.test(req.messages[0].content) || !/Him: /.test(req.messages[0].content)) throw new Error('dialogue missing in coach request');
   const n = await page.evaluate(() => window.__partnerReqs);
@@ -1577,7 +1646,7 @@ await step('story chain shows a twist and passes it to the coach', async () => {
   await page.locator('.twist:not([hidden])').waitFor({ timeout: 12000 });
   await shot('12-story');
   await page.getByRole('button', { name: 'Klaar' }).click();
-  await page.locator('.coach-card .scores').waitFor({ timeout: 5000 });
+  await seeCard(page, '.coach-card .scores', { timeout: 5000 });
   const req = await page.evaluate(() => window.__coachReq);
   if (!/Twists that appeared, in order: (?!\(none\))/.test(req.messages[0].content)) throw new Error('twists missing in coach request');
 });
@@ -1592,7 +1661,7 @@ await step('pause drill shows live counters and pause stats', async () => {
   await page.waitForTimeout(1000); // let the fake mic finish its sentence (under 5 words = too short)
   await shot('13-pause');
   await page.getByRole('button', { name: 'Klaar' }).click();
-  await page.locator('.stats.two').waitFor({ timeout: 5000 });
+  await seeCard(page, '.stats.two', { timeout: 5000 });
   await shot('14-pause-feedback');
 });
 
@@ -1640,7 +1709,7 @@ await step('finish while recording keeps the last answer', async () => {
   await mic.waitFor({ timeout: 15000 });
   await mic.click(); await page.waitForTimeout(1100);
   await page.locator('.chat-controls .btn-ghost', { hasText: 'Afronden' }).click();
-  await page.locator('.coach-card .scores').waitFor({ timeout: 8000 });
+  await seeCard(page, '.coach-card .scores', { timeout: 8000 });
   const req = await page.evaluate(() => window.__coachReq);
   const hims = (req.messages[0].content.match(/^Him: /gm) || []).length;
   if (hims !== 2) throw new Error(`expected 2 user turns, got ${hims}`);
@@ -1665,9 +1734,9 @@ await step('say it again shows a before/after comparison', async () => {
     await page.waitForTimeout(1300);
     await page.getByRole('button', { name: 'Klaar' }).click();
     await page.locator('.stats').first().waitFor();
-    if (i === 0) await page.locator('main > .btn-ghost', { hasText: 'Zeg het nog eens' }).click();
+    if (i === 0) await (await toCard(page, '.say-again')).click();
   }
-  await page.locator('.compare-card').waitFor({ timeout: 3000 });
+  await seeCard(page, '.compare-card', { timeout: 3000 });
   await shot('17-compare');
 });
 
@@ -1681,7 +1750,7 @@ await step('coach checks recognition: misheard pairs show, and the transcript ca
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
   const card = page.locator('.coach-card');
-  await card.locator('.scores').waitFor({ timeout: 5000 });
+  await seeCard(page, '.coach-card .scores', { timeout: 5000 });
   // Card shots: the sticky header would cover the top of a tall card.
   await page.addStyleTag({ content: '.coach-shot header.top { visibility: hidden; }' });
   await page.evaluate(() => document.body.classList.add('coach-shot'));
@@ -1705,7 +1774,7 @@ await step('coach checks recognition: misheard pairs show, and the transcript ca
   const req = await page.evaluate(() => window.__coachReq);
   if (!req.messages[0].content.includes('over de brug en de rivier')) throw new Error('corrected text not sent');
   if (!/corrected the transcript by hand/.test(req.messages[0].content)) throw new Error('coach not told about the correction');
-  if (!(await page.locator('.transcript').innerText()).includes('over de brug en de rivier')) throw new Error('transcript on screen not updated');
+  if (!(await page.locator('.transcript').textContent()).includes('over de brug en de rivier')) throw new Error('transcript on screen not updated');
   if (await card.locator('.misheard').count()) throw new Error('empty misheard list still shows a block');
   // Dark theme: the same card with misheard items and the open editor.
   await page.evaluate(() => { window.__misheard = [{ heard: 'river', likely: 'rivier' }, { heard: 'like a', likely: 'echt een' }]; window.__app.updateSettings({ theme: 'dark' }); });
@@ -1761,7 +1830,7 @@ await step('daily quests: cold start completes a quest with a toast', async () =
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
   await page.locator('.stats').first().waitFor();
-  await page.getByRole('button', { name: /Volgende|Afronden/ }).click();
+  await goOn(page);
   await page.locator('.toast', { hasText: 'Opdracht' }).waitFor({ timeout: 3000 });
   await page.locator('.quest.done').first().waitFor({ timeout: 3000 });
 });
@@ -1811,7 +1880,7 @@ await step('personal best card on a real-length round', async () => {
   await page.locator('textarea').fill(Array.from({ length: 40 }, (_, i) => `woord${i}`).join(' '));
   await page.waitForTimeout(5500);
   await page.getByRole('button', { name: 'Klaar' }).click();
-  await page.locator('.pb-card').waitFor({ timeout: 3000 });
+  await seeCard(page, '.pb-card', { timeout: 3000 });
   await shot('21-pb');
 });
 
@@ -1827,6 +1896,7 @@ await step('make it harder adds a modifier with a feedback note', async () => {
   if (await ready.isVisible().catch(() => false)) await ready.click();
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
+  await seeCard(page, '.modifier-card', { timeout: 3000 });
   await page.locator('.note', { hasText: '+5 XP' }).waitFor({ timeout: 3000 });
 });
 
@@ -1840,13 +1910,13 @@ await step('boss card shows on a Friday', async () => {
   await p2.clock.setFixedTime(new Date(2026, 9, 30, 10, 0));
   await p2.goto(BASE);
   await p2.locator('.boss-card').waitFor({ timeout: 5000 });
-  // The next round stays the only filled button: the boss card is outlined like the lesson card, in both themes.
-  await onePrimary(p2, 'speaking home with the boss card');
+  // Nothing is filled: the boss card has the card colour of the next round's strip, in both themes.
+  await noPrimary(p2, 'speaking home with the boss card');
   for (const theme of ['light', 'dark']) {
     await p2.evaluate((th) => window.__app.updateSettings({ theme: th }), theme);
     await p2.locator('.boss-card').waitFor();
     // Colours ease between themes: compare once they have settled.
-    const bg = () => p2.evaluate(() => [getComputedStyle(document.querySelector('.boss-card')).backgroundColor, getComputedStyle(document.querySelector('.today-card')).backgroundColor]);
+    const bg = () => p2.evaluate(() => [getComputedStyle(document.querySelector('.boss-card')).backgroundColor, getComputedStyle(document.querySelector('.today-card .today-go')).backgroundColor]);
     let [boss, card] = await bg();
     for (let i = 0; i < 20 && boss !== card; i++) { await p2.waitForTimeout(100); [boss, card] = await bg(); }
     if (boss !== card) throw new Error(`${theme}: boss card is filled (${boss}), expected the card colour ${card}`);
@@ -1904,7 +1974,7 @@ await step('4-week programme: start plays the baseline, Today shows the week, st
   const prog = await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).programme);
   if (!prog || !prog.baseline || !prog.baseline.promptId) throw new Error('baseline not stored');
   await page.goto(BASE);
-  await page.locator('.today-label', { hasText: 'Week 1 van 4' }).waitFor();
+  await page.locator('.today-card .strip-kicker', { hasText: 'Week 1 van 4' }).waitFor();
   await page.locator('.programme-card', { hasText: 'helderheid en structuur' }).scrollIntoViewIfNeeded();
   await shot('25c-programme-on');
   await page.getByRole('button', { name: 'Stop het programma' }).click();
@@ -1954,7 +2024,7 @@ await step('dark theme: home, course home and a lesson', async () => {
   await page.locator('.btn-hero').waitFor();
   await shot('70-dark-home');
   await page.locator('.subject-tab', { hasText: 'Engineering' }).click();
-  await page.locator('.course-home .track').first().waitFor();
+  await page.locator('.subject-page .theme-grid').waitFor();
   await shot('71-dark-course');
   await page.evaluate(() => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.flow', lessonId: 'eng.flow.oee' }));
   await page.locator('.pre-card').waitFor();
@@ -2021,6 +2091,7 @@ await step('challenge link opens the same prompt and offers a reply', async () =
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
   await page.locator('.stats').first().waitFor();
+  await toCard(page, '.challenge-btn');
   await page.getByRole('button', { name: /Antwoord met jouw resultaat/ }).click();
   await page.locator('.toast').first().waitFor({ timeout: 3000 });
   await shot('31-challenge-reply');
@@ -2061,8 +2132,9 @@ await step('spaced re-attempt: due prompt on home, compared with last time', asy
   await page.locator('.phase-label.go').waitFor({ timeout: 20000 });
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
+  await seeCard(page, '.compare-card');
   await page.locator('.compare-card', { hasText: 'Vorige keer' }).waitFor();
-  await page.locator('.compare-card').scrollIntoViewIfNeeded();
+  await toCard(page, '.compare-card');
   await shot('34-review-compare');
 });
 
@@ -2131,8 +2203,7 @@ await step('follow-up drill speaks a line and checks question + detail', async (
   await page.locator('.phase-label.go').waitFor({ timeout: 20000 });
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
-  await page.locator('.followup-card').waitFor();
-  await page.locator('.followup-card').scrollIntoViewIfNeeded();
+  await seeCard(page, '.followup-card');
   await shot('39-followup');
 });
 
@@ -2178,11 +2249,10 @@ await step('pace over time and one fix carried to the next round', async () => {
   await open();
   await page.getByRole('button', { name: 'Start' }).click();
   await page.locator('.stats').first().waitFor({ timeout: 40000 });
-  await page.locator('.pace-card .pace-bar').nth(1).waitFor();
-  await page.locator('.fix-options button').first().click();
-  await page.locator('.pace-card').scrollIntoViewIfNeeded();
+  await seeCard(page, '.pace-card .pace-bar');
   await shot('42-pace');
-  await page.locator('.fix-card').scrollIntoViewIfNeeded();
+  await (await toCard(page, '.fix-options')).locator('button').first().click();
+  await page.locator('.fix-card .fc-back').waitFor();
   await shot('43-fix');
   await open();
   await page.locator('.intro-card .fix-chip').waitFor();
@@ -2205,6 +2275,7 @@ await step('too-short retry keeps the modifier and the chosen fix', async () => 
   });
   await page.getByRole('button', { name: 'Start' }).click();
   await page.getByRole('button', { name: 'Klaar' }).click();
+  await page.waitForTimeout(600); // it takes no tap in its first half second (a late tap on Done)
   await page.getByRole('button', { name: 'Opnieuw', exact: true }).click();
   await page.locator('.intro-card .fix-chip').waitFor();
   await page.locator('.intro-card .modifier-chip').waitFor();
@@ -2235,7 +2306,7 @@ await step('a fresh install opened from a challenge gets the welcome afterwards'
   await p3.waitForTimeout(1300);
   await p3.getByRole('button', { name: 'Klaar' }).click();
   await p3.locator('.stats').first().waitFor();
-  await p3.getByRole('button', { name: /Volgende|Afronden/ }).click();
+  await goOn(p3);
   await p3.locator('.screen.welcome').waitFor();
   await c3.close();
 });
@@ -2348,12 +2419,11 @@ await step('voice variety card after a spoken round (optional toggle)', async ()
   });
   await page.getByRole('button', { name: 'Start' }).click();
   await page.locator('.stats').first().waitFor({ timeout: 40000 });
-  await page.locator('.voice-card').waitFor({ timeout: 3000 });
+  await seeCard(page, '.voice-card', { timeout: 3000 });
   await page.locator('.voice-card', { hasText: 'Levendige stem' }).waitFor({ timeout: 1000 });
   await page.locator('.voice-card', { hasText: 'zakte aan het eind weg' }).waitFor({ timeout: 1000 });
   const m = await page.evaluate(() => window.__meter);
   if (m.gum !== 1 || m.stopped !== 1 || m.closed !== 1) throw new Error(`meter not cleaned up: ${JSON.stringify(m)}`);
-  await page.locator('.voice-card').scrollIntoViewIfNeeded();
   await shot('45b-voice');
   await page.evaluate(() => window.__app.updateSettings({ voiceStats: false }));
   const off = await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).settings.voiceStats);
@@ -2477,6 +2547,7 @@ await step('mic clash: recognition hears nothing while recording, so recording g
   // 3. Retry: the same prompt, recognition works, no recorder this time.
   const starts = await page.evaluate(() => window.__mr.starts);
   await page.evaluate(() => { window.__speechMode = 'ok'; });
+  await page.waitForTimeout(600); // it takes no tap in its first half second (a late tap on Done)
   await page.getByRole('button', { name: 'Opnieuw' }).click();
   const body = await page.evaluate(() => window.__clashPrompt.body);
   await page.locator('.intro-card').waitFor();
@@ -2673,9 +2744,8 @@ await step('under pressure: interruption, then a checklist on the reply', async 
   await page.getByRole('button', { name: 'Start' }).click();
   await page.locator('.cue-text.interrupt').waitFor({ timeout: 20000 });
   await shot('48-pressure');
-  await page.locator('.pressure-card').waitFor({ timeout: 30000 });
+  await seeCard(page, '.pressure-card', { timeout: 30000 });
   if ((await page.locator('.pressure-card p').count()) < 4) throw new Error('checklist missing');
-  await page.locator('.pressure-card').scrollIntoViewIfNeeded();
   await shot('49-pressure-feedback');
 });
 
@@ -2696,7 +2766,8 @@ await step('shadow the stronger version, then say it in your own words', async (
   await page.getByRole('button', { name: 'Start' }).click();
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
-  // First his own fix, then the stronger version opens.
+  // First his own fix, then the card turns to the stronger version.
+  await seeCard(page, '.self-q');
   await page.locator('.self-q input').fill('begin met mijn punt');
   await shot('51-self-fix');
   await page.getByRole('button', { name: 'Toon de sterkere versie' }).click();
@@ -2710,7 +2781,7 @@ await step('shadow the stronger version, then say it in your own words', async (
   if (await page.locator('.shadow-model').isVisible()) throw new Error('model should be hidden while he repeats it');
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
-  await page.locator('.shadow-card').waitFor();
+  await seeCard(page, '.shadow-card');
   if (await page.locator('.coach-card').count()) throw new Error('shadow rounds should not call the coach');
   await shot('50-shadow');
   await page.getByRole('button', { name: /Nu in je eigen woorden/ }).click();
@@ -2720,6 +2791,7 @@ await step('shadow the stronger version, then say it in your own words', async (
   await page.locator('.phase-label.go').waitFor({ timeout: 20000 });
   await page.waitForTimeout(1300);
   await page.getByRole('button', { name: 'Klaar' }).click();
+  await seeCard(page, '.compare-card');
   await page.locator('.compare-card', { hasText: 'Vorige → nu' }).waitFor();
 });
 
@@ -3018,32 +3090,37 @@ await step('use it this week: plan at lesson end, check back two days later', as
   await p.locator('.start-next').waitFor();
   if (await p.locator('.start-next', { hasText: 'Je wilde dit gebruiken' }).count()) throw new Error('the start screen shows the follow-up');
   await p.locator('.start-tile-eng').click();
-  await p.locator('.course-eng .course-today[data-reason="apply"]', { hasText: 'Je wilde dit gebruiken' }).waitFor();
+  await p.locator('.course-eng .course-today[data-reason="apply"] .strip-kicker', { hasText: 'Je wilde dit gebruiken' }).waitFor();
   await p.locator('.course-eng .today-go').click();
-  await p.locator('.screen.apply .plan-text', { hasText: 'Als de planner' }).waitFor();
-  if (await p.locator('.btn-primary:visible').count()) throw new Error('apply: filled button next to the choices');
+  await p.locator('.screen.apply .deck-top .plan-text', { hasText: 'Als de planner' }).waitFor();
+  await noPrimary(p, 'apply: three taps, nothing filled');
   await shotP('91-apply');
   await dark('91-apply-dark', async () => {
     await p.evaluate(() => { const s = window.__app.state; window.__app.go('apply', { subject: 'eng', planId: s.courses.eng.plans[0].id }); });
     await p.locator('.screen.apply .plan-text').waitFor();
   });
+  const stored = () => p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).courses.eng.plans[0]);
   // Leaving the check-back without an answer counts as "ask me later", so it can't come back daily.
-  const asked = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).courses.eng.plans[0].asked || 0);
-  if (asked < 1) throw new Error('leaving the check-back unanswered did not count as asked');
-  await p.locator('.screen.apply .opt', { hasText: 'Deels' }).click();
-  await p.locator('.screen.apply .opt[aria-pressed="true"]', { hasText: 'Deels' }).waitFor();
-  await onePrimary(p, 'apply after the choice');
+  if (((await stored()).asked || 0) < 1) throw new Error('leaving the check-back unanswered did not count as asked');
+  // The tap is the answer (a double tap is one answer) and the card turns; nothing on the front waits for a button.
+  await p.locator('.screen.apply .deck-top .opt', { hasText: 'Deels' }).dblclick();
+  if ((await stored()).outcome.used !== 'partly') throw new Error(`not stored at the tap: ${JSON.stringify(await stored())}`);
+  await p.locator('.screen.apply .deck-top .fc-back .fc-title', { hasText: 'Je koos: Deels' }).waitFor();
   await p.locator('.apply-note').fill('Gevraagd, bleek bruto tijd.');
-  await p.locator('.apply-save').click();
-  await p.locator('.screen.apply .quiz-card').waitFor();
-  await questionPrimary(p, 'apply quiz', '.screen.apply .quiz-card');
-  await answerRight(p, lesson, '.screen.apply .quiz-card');
-  await p.locator('.screen.apply .quiz-review').waitFor();
-  await onePrimary(p, 'apply review');
-  await p.locator('.screen.apply .quiz-review .btn-primary').click();
-  await p.locator('.apply-done').waitFor();
-  await onePrimary(p, 'apply done');
-  await p.locator('.screen.apply .btn-primary').click();
+  await noPrimary(p, 'apply after the choice');
+  await p.locator('.screen.apply .deck-top .reel-next').click();
+  await p.locator('.screen.apply .deck-top .quiz-card').waitFor();
+  if ((await stored()).outcome.note !== 'Gevraagd, bleek bruto tijd.') throw new Error('the line is not stored when he moves on');
+  await noPrimary(p, 'apply question');
+  await answerRight(p, lesson, '.screen.apply .deck-top .quiz-card');
+  await p.locator('.screen.apply .deck-top .fc-back').waitFor();
+  await p.locator('.screen.apply .deck-top .reel-next').click();
+  await p.locator('.screen.apply .deck-top.apply-done').waitFor();
+  await noPrimary(p, 'apply done');
+  await shotP('91-apply-done');
+  // The phone's back button leaves as the cross does.
+  await p.goBack();
+  await p.locator('.course-home').waitFor();
   st = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));
   const plan = st.courses.eng.plans[0];
   if (!plan.outcome || plan.outcome.used !== 'partly' || plan.outcome.note !== 'Gevraagd, bleek bruto tijd.') throw new Error(`outcome: ${JSON.stringify(plan.outcome)}`);
@@ -3091,7 +3168,7 @@ await step('before the meeting: event with a topic offers a refresh', async () =
   await p.locator('.course-today .today-go').click();
   await p.locator('.screen.due .quiz-card').waitFor();
   // The prep set is up to five questions (every recall question of the lesson counts, not just the four seeded ones).
-  for (let i = 0; i < 5 && !(await p.locator('.screen.due .quiz-review').count()); i++) {
+  for (let i = 0; i < 5 && !(await p.locator('.due-done').count()); i++) {
     await p.locator('.screen.due .quiz-card').waitFor();
     // The prep set draws from every recall question of the lesson, so it holds the new kinds (select all,
     // match pairs, ...) too: those have options AND a Controleer button by design (v18 F1). Only a plain
@@ -3100,14 +3177,13 @@ await step('before the meeting: event with a topic offers a refresh', async () =
     if (!(await p.locator('.screen.due .opt').count()) || kind) await onePrimary(p, 'prep due screen');
     else if (await p.locator('.btn-primary:visible').count()) throw new Error('prep: filled button next to the options');
     await answerRight(p, lesson, '.screen.due .quiz-card');
+    await dueNext(p);
   }
-  await p.locator('.screen.due .quiz-review .btn-primary').click();
-  await p.locator('.due-done').waitFor();
-  await onePrimary(p, 'prep done');
+  await p.locator('.due-done.deck-top').waitFor();
   const st = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));
   if (JSON.stringify(st.courses.eng.prepped) !== JSON.stringify([st.events[0].id])) throw new Error(`prepped: ${JSON.stringify(st.courses.eng.prepped)}`);
   if (Object.values(st.days).reduce((a, b) => a + b, 0) !== 1) throw new Error('a prep session counts once');
-  await p.locator('.due-done ~ .btn-primary').click();
+  await p.locator('.due-done .due-back').click();
   await p.locator('.course-today').waitFor();
   if ((await p.locator('.course-today').innerText()).includes('Voor Netcongestie')) throw new Error('Today still offers the refresh');
   await c.close();
@@ -3181,66 +3257,66 @@ await step('layout: each home at 390 px in light and dark, one primary, bands, t
   // The weekend boss card (Fri-Sun, one per week) adds about 100 px, so the Spreken height is measured with this week's
   // boss round done (the same on every weekday) and, separately, with the card showing when the day allows it.
   const { c, p, shotP, dark } = await v9Context({ ui: { subject: 'start' }, history: [{ drill: 'boss', ts: Date.now() }] });
-  const ready = { start: '.start-next', speak: '.band-today .today-go', eng: '.course-eng .track', pm: '.course-pm .track' };
+  const ready = { start: '.start-next', speak: '.today-card .today-go', eng: '.course-eng .theme-grid', pm: '.course-pm .theme-grid' };
   for (const sub of ['start', 'speak', 'eng', 'pm']) {
     const redraw = async () => { await p.evaluate((x) => window.__app.setSubject(x), sub); await p.locator(ready[sub]).first().waitFor(); };
     await redraw();
-    await onePrimary(p, `${sub} home`);
+    const filled = sub === 'start' ? onePrimary : noPrimary; // a subject page is cards: nothing filled
+    await filled(p, `${sub} home`);
     const wide = await p.evaluate(() => document.documentElement.scrollWidth > 390);
     if (wide) throw new Error(`${sub} home scrolls sideways at 390 px`);
     await shotP(`98-home-${sub}`);
     await dark(`98-home-${sub}-dark`, redraw);
-    await onePrimary(p, `${sub} home (dark)`);
+    await filled(p, `${sub} home (dark)`);
   }
-  // Spreken with every group closed: at most about 2.5 screens.
+  // Spreken with every group closed: the strip, the five module cards and the bands.
   await p.evaluate(() => window.__app.setSubject('speak'));
-  await p.locator('.band-today .today-go').waitFor();
+  await p.locator('.today-card .today-go').waitFor();
   if (await p.locator('details.drill-group[open]').count()) throw new Error('groups open by default');
   const tall = await p.evaluate(() => document.documentElement.scrollHeight / window.innerHeight);
-  if (tall > 2.6) throw new Error(`Spreken home is ${tall.toFixed(2)} screens tall`);
+  if (tall > SPEAK_TALL) throw new Error(`Spreken home is ${tall.toFixed(2)} screens tall`);
   // Fri-Sun with the boss card still open: that one extra card may add at most 0.2 screen.
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('spraakwater:v1')); s.history = []; localStorage.setItem('spraakwater:v1', JSON.stringify(s)); });
   await p.reload();
-  await p.locator('.band-today .today-go').waitFor();
+  await p.locator('.today-card .today-go').waitFor();
   const tallBoss = await p.evaluate(() => document.documentElement.scrollHeight / window.innerHeight);
-  if (tallBoss > 2.8) throw new Error(`Spreken home with the boss card is ${tallBoss.toFixed(2)} screens tall`);
+  if (tallBoss > SPEAK_TALL + 0.2) throw new Error(`Spreken home with the boss card is ${tallBoss.toFixed(2)} screens tall`);
   await p.evaluate(() => { const s = JSON.parse(localStorage.getItem('spraakwater:v1')); s.history = [{ drill: 'boss', ts: Date.now() }]; localStorage.setItem('spraakwater:v1', JSON.stringify(s)); });
   await p.reload();
-  await p.locator('.band-today .today-go').waitFor();
-  // The next round is on top, then the lesson; the quests fold comes last in Vandaag. Terugluisteren is in the last band.
+  await p.locator('.today-card .today-go').waitFor();
+  // The next round is on top, then the module cards; the quests fold comes last in Vandaag. Terugluisteren is in the last band.
+  const top = await p.evaluate(() => [...document.querySelector('.speak-home').children].map((e) => e.className));
+  const at = (re) => top.findIndex((c) => re.test(c));
+  if (!(at(/today-card/) < at(/theme-stage/) && at(/theme-stage/) < at(/^bands/))) throw new Error(`Spreken order: ${top.join(' | ')}`);
   const order = await p.locator('.band-today > *').evaluateAll((els) => els.map((e) => e.className));
-  if (!order[1].includes('today-card') || !order[2].includes('btn-hero') || !order[order.length - 1].includes('quest-card')) throw new Error(`Vandaag order: ${order.join(' | ')}`);
+  if (!order[order.length - 1].includes('quest-card')) throw new Error(`Vandaag order: ${order.join(' | ')}`);
   await p.locator('.band-real .lb-entry').waitFor();
-  // Course homes: exactly one track open, the one with the next step; Begrippen and the real week in one row.
-  await p.evaluate(() => window.__app.setSubject('eng'));
-  await p.locator('.course-eng .track').first().waitFor();
-  // Engineering has a map now, like Projecten. UI phase 5 (F6): under the map one closed row, "Alle modules als lijst",
-  // not a fold per zone; open, it lists the map's zones in the map's order, each with its field's modules.
-  if (await p.locator('.course-eng details.track[open]').count() !== 0) throw new Error('expected no open track under the map');
-  const zoneList = async (subject) => {
+  // Course homes: one card per zone of the map, in the order of the fields; turned, it lists that field's modules.
+  const themeCards = async (subject) => {
+    await p.evaluate((x) => window.__app.setSubject(x), subject);
+    await p.locator(`.course-${subject} .theme-grid`).waitFor();
     const want = await p.evaluate(async (s) => { const [{ mapFor }, { FIELDS }] = await Promise.all([import('/src/content/courses/maps/index.js'), import('/src/content/courses/index.js')]);
-      return mapFor(s).zones.map((z) => ({ name: z.label.nl, n: FIELDS.find((f) => f.id === z.field).modules.length })); }, subject);
-    if (await p.locator(`.course-${subject} details.track`).count() !== 1 || await p.locator(`.course-${subject} details.track-zone`).count()) throw new Error(`${subject}: expected one list row under the map, no zone folds`);
-    const row = p.locator(`.course-${subject} details.all-modules`);
-    if (!/^Alle modules als lijst$/.test((await row.locator('summary h2').innerText()).trim())) throw new Error(`${subject}: list row title ${await row.locator('summary h2').innerText()}`);
-    const got = await row.locator('.zone-list').evaluateAll((ss) => ss.map((z) => ({ name: z.querySelector('.topic-title').textContent, n: z.querySelectorAll('.module-row').length })));
-    if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${subject} zone list ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
+      const zones = mapFor(s).zones.map((z) => z.field);
+      return FIELDS.filter((f) => zones.includes(f.id)).map((f) => ({ id: f.id, n: f.modules.length })); }, subject);
+    const got = [];
+    for (let i = 0; i < want.length; i++) {
+      const card = p.locator(`.course-${subject} .theme-card`).nth(i);
+      const id = await card.getAttribute('data-theme-id');
+      await card.click();
+      await p.locator(`.course-${subject} .theme-back`).waitFor();
+      got.push({ id, n: await p.locator(`.course-${subject} .theme-row`).count() });
+      await p.locator(`.course-${subject} .theme-turn`).click();
+      await p.locator(`.course-${subject} .theme-grid`).waitFor();
+    }
+    if (JSON.stringify(got) !== JSON.stringify(want)) throw new Error(`${subject} cards ${JSON.stringify(got)}, expected ${JSON.stringify(want)}`);
   };
-  await zoneList('eng');
-  await p.locator('.course-eng details.all-modules > summary').click();
-  await p.locator('.course-eng details.all-modules[open] .module-row', { hasText: 'Capaciteit en flow' }).waitFor();
-  await p.locator('.quick-row .glossary-entry').waitFor();
-  if (await p.locator('.quick-row .rw-entry').count()) throw new Error('My real week is still in the quick row');
-  const tiers = await p.locator('.course-eng details.track[open] .module-meta .tier').allInnerTexts();
-  if (!tiers.length || tiers.some((x) => !/^(INSTAP|VERDIEPING|SPECIALIST)$/i.test(x.trim()))) throw new Error(`module tiers: ${[...new Set(tiers)]}`);
-  if (await p.locator('.course-eng .module-meta', { hasText: /Werkkennis|Gevorderd/i }).count()) throw new Error('a module label uses a topic level name');
-  // Projecten: the map's zones too, a collapsed one opens on tap.
-  await p.evaluate(() => window.__app.setSubject('pm'));
-  await p.locator('.course-pm .track').first().waitFor();
-  await zoneList('pm');
-  await p.locator('.course-pm details.all-modules > summary').click();
-  await p.locator('.course-pm details.all-modules[open] .zone-list').last().locator('.module-row').first().waitFor();
-  await shotP('98-home-pm-agile-open');
+  await themeCards('eng');
+  await p.locator('.subject-quiet .glossary-entry').waitFor();
+  if (await p.locator('.subject-page .rw-entry').count()) throw new Error('My real week is still on the subject page');
+  await themeCards('pm');
+  await p.locator('.course-pm .theme-card').last().click();
+  await p.locator('.course-pm .theme-back').waitFor();
+  await shotP('98-home-pm-card-turned');
   await c.close();
 });
 
@@ -3263,7 +3339,7 @@ await step('polish: the real week from Settings only; welcome text; settings ord
     await p.evaluate((x) => window.__app.setSubject(x), sub);
     await p.locator(`.course-${sub} .glossary-entry`).waitFor();
     if (await p.locator(`.course-${sub} .rw-entry`).count()) throw new Error(`My real week is still on the ${sub} home`);
-    await onePrimary(p, `course home ${sub}`);
+    await noPrimary(p, `course home ${sub}`);
   }
   await shotP('97-course-quick-row');
   // Settings: sync above the coach and the key.
@@ -3467,64 +3543,48 @@ const openTopicModule = async (p) => {
     await clickModuleRow(p, 'Verspanen');
   }
   const mod = p.locator('.module-screen');
-  await mod.locator('.path-stop').first().waitFor();
+  await openChapter(mod);
   return mod;
 };
 
 group('path map');
 await step('topics: the path map in a module (fixture)', async () => {
   const { c, p, shotP } = await topicContext(topicSeed());
-  // The row on the course home keeps its progress line; the topics are on the module screen.
-  await p.locator('.course-home').waitFor();
-  if (!(await p.locator('.module-row', { hasText: 'Verspanen' }).locator('.module-meta', { hasText: '2/4 niveaus' }).count())) throw new Error('no levels count in the module row');
-  // v17 Task 12: the title is one line and the English name sits small under it, not inline.
-  const rowGeo = await p.evaluate(() => [...document.querySelectorAll('.module-row')].map((r) => {
-    const t = r.querySelector('.module-title').getBoundingClientRect();
-    const e = r.querySelector('.module-en-line');
-    const eb = e && e.getBoundingClientRect();
-    const tEl = r.querySelector('.module-title');
-    return { clipped: tEl.scrollWidth > tEl.clientWidth, h: t.height, lh: parseFloat(getComputedStyle(r.querySelector('.module-title')).lineHeight) || 24, under: eb ? eb.top >= t.bottom - 1 : null, enH: eb ? eb.height : 0, hasInline: !!r.querySelector('.module-en') };
-  }));
-  if (!rowGeo.length) throw new Error('no module rows');
-  for (const g of rowGeo) {
-    if (g.clipped) throw new Error(`a module title is cut off with an ellipsis at 390 px: ${JSON.stringify(g)}`);
-    if (g.h > g.lh * 1.6) throw new Error(`a module title wraps: ${JSON.stringify(g)}`);
-    if (g.under === false || g.hasInline) throw new Error(`English name not under the title: ${JSON.stringify(g)}`);
-  }
+  // The row on the card's back keeps the module's progress; the topics are on the module screen.
+  const row = await turnTo(p, 'eng.machining');
+  const counted = await p.evaluate(() => window.__app.t('subjectCountSr', 2, 4));
+  if (!(await row.locator('.sr', { hasText: counted }).count())) throw new Error('no count of passed lessons in the module row');
+  // No title is cut off at 390 px.
+  const cut = await p.locator('.theme-row-name').evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent));
+  if (cut.length) throw new Error(`module titles cut off: ${cut.join(', ')}`);
   if (await p.evaluate(() => document.documentElement.scrollWidth > window.innerWidth)) throw new Error('module rows scroll sideways');
   if (await p.locator('.course-home .topic-row').count()) throw new Error('the course home still unfolds topics');
   const mod = await openTopicModule(p);
   await lookBackLater(p);
-  const chips = mod.locator('.topic-row').first().locator('.path-stop');
-  // v16: a level shows once the one before it is passed; Expert is hidden until Gevorderd is.
-  if (await chips.count() !== 3) throw new Error(`expected 3 visible stops, got ${await chips.count()}`);
-  const cls = await chips.evaluateAll((els) => els.map((e) => e.className));
-  if (!cls[0].includes('s-passed') || !cls[1].includes('s-owned') || !cls[2].includes('s-next')) throw new Error(`stop states: ${cls.join(' | ')}`);
-  // (An untouched topic showing only its first level is covered by tests/pathmap.test.js; this fixture has one topic.)
-  if (!(await chips.nth(0).locator('.ico-check').count()) || !(await chips.nth(1).locator('.ico-check-check').count())) throw new Error('stop state icons missing');
-  if ((await mod.locator('.topic-row').first().locator('.path-next').innerText()).trim() !== 'Volgende') throw new Error('next stop not labelled Volgende');
-  if (await chips.nth(1).getAttribute('aria-label') !== 'Draaien, Werkkennis: beheerst') throw new Error(`aria: ${await chips.nth(1).getAttribute('aria-label')}`);
-  if (await mod.locator('.path-stop.btn-primary').count()) throw new Error('a stop is a primary button');
-  // The hidden level: a faint dashed stub that says what it counts (+1 niveau, UI phase 5), no name, not focusable.
-  const stub = mod.locator('.topic-row').first().locator('.path-stub');
-  if ((await stub.innerText()).trim() !== '+1 niveau') throw new Error(`stub: ${await stub.innerText()}`);
-  if (await stub.evaluate((e) => e.tabIndex >= 0)) throw new Error('the stub is focusable');
-  if (!(await mod.locator('.topic-count', { hasText: '2/4' }).count())) throw new Error('no topic count');
-  if (!(await mod.locator('.module-continue', { hasText: 'Verder: Draaien · Gevorderd' }).count())) throw new Error('continue does not name the level');
+  const chips = mod.locator('.topic-row').first().locator('.ls-row');
+  // All four lessons by title (24 Dec), also the one that is not open yet.
+  if (await chips.count() !== 4) throw new Error(`expected 4 lessons, got ${await chips.count()}`);
+  const cls = await chips.evaluateAll((els) => els.map((e) => /ls-(done|next|open|later)/.exec(e.className)[1]).join());
+  if (cls !== 'done,done,next,later') throw new Error(`lesson states: ${cls}`);
+  if (!(await chips.nth(0).locator('.ico-check').count()) || !(await chips.nth(1).locator('.ico-check-check').count())) throw new Error('state icons missing');
+  await p.waitForFunction(() => document.querySelector('.ls-title').textContent);
+  if ((await chips.nth(2).locator('.ls-sub').innerText()).trim() !== 'Gevorderd · volgende') throw new Error(`next lesson: ${await chips.nth(2).locator('.ls-sub').innerText()}`);
+  await chips.nth(3).click();
+  const nextTitle = (await chips.nth(2).locator('.ls-title').innerText()).trim();
+  if ((await chips.nth(3).locator('.ls-sub').innerText()).trim() !== `Eerst komt: ${nextTitle}`) throw new Error('a later lesson does not say which one comes first');
+  if (!(await p.locator('.module-screen').count())) throw new Error('a later lesson opened');
+  if (await mod.locator('.topic-row').first().locator('.ch-bars i.on').count() !== 2) throw new Error('the bars do not show two finished lessons');
+  if ((await mod.locator('.module-done > span').first().innerText()).trim() !== '2 van 4') throw new Error('no count in the head');
+  if ((await mod.locator('.next-title').innerText()).trim() !== nextTitle || !/Draaien · Gevorderd/.test(await mod.locator('.next-line').innerText())) throw new Error('the card does not name the next lesson and its level');
   if (!(await mod.locator('.path-end .medal-none').count())) throw new Error('no empty medal ring at the module end');
-  await onePrimary(p, 'module screen (the continue button is the one filled button)');
-  // Every stop is a 44 px target and nothing on the path overflows the card at 390 px.
-  const small = await mod.locator('.path-stop').evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().width < 44 || e.getBoundingClientRect().height < 44).length);
-  if (small) throw new Error(`${small} stops under 44 px`);
-  const over = await mod.locator('.path').evaluateAll((els) => els.filter((e) => e.scrollWidth > e.clientWidth + 1).length);
-  if (over) throw new Error('a path overflows');
-  // A one-word label is never broken inside the word.
-  const broken = await mod.locator('.path-label').evaluateAll((els) => els.filter((e) => {
-    if (/\s/.test(e.textContent.trim())) return false;
-    const r = document.createRange(); r.selectNodeContents(e);
-    return r.getClientRects().length > 1;
-  }).map((e) => e.textContent));
-  if (broken.length) throw new Error(`stop label broken mid-word: ${broken.join(', ')}`);
+  await noPrimary(p, 'module screen');
+  const small = await mod.locator('button:visible').evaluateAll((els) => els.filter((e) => e.getBoundingClientRect().width < 44 || e.getBoundingClientRect().height < 44).map((e) => e.className));
+  if (small.length) throw new Error(`under 44 px: ${small}`);
+  if (await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) throw new Error('the module page scrolls sideways');
+  // A shut chapter is out of reach of the keyboard and the screen reader.
+  await mod.locator('.topic-row .ch-head').first().click();
+  if (!(await mod.locator('.topic-row .ch-panel').first().evaluate((e) => e.inert))) throw new Error('a shut chapter is not inert');
+  await openChapter(mod);
   await mod.scrollIntoViewIfNeeded();
   await shotP('110-topic-chips');
   await mod.screenshot({ path: `${out}/111-topic-chips-390.png`, animations: 'disabled' });
@@ -3548,7 +3608,7 @@ await step('topics: the path map in a module (fixture)', async () => {
 // modules) before the next lesson. The two steps below turn the offer off to check the lesson pick.
 await step('topics: finishing a level offers its practice test as the next step (fixture)', async () => {
   const { c, p } = await topicContext(topicSeed());
-  await p.locator('.course-today[data-reason="test"] .guide-say', { hasText: 'Net open: toets wat je weet' }).waitFor();
+  await p.locator('.course-today[data-reason="test"] .strip-kicker', { hasText: 'Net open: toets wat je weet' }).waitFor();
   await c.close();
 });
 
@@ -3557,7 +3617,7 @@ await step('topics: where you are (fixture)', async () => {
   const { c, p, shotP } = await topicContext(testedTodaySeed(topicSeed(), 'eng'));
   const mod = await openTopicModule(p);
   // Chip 3 is Gevorderd: eng.machining.tools in the fixture.
-  await mod.locator('.topic-row').first().locator('.path-stop').nth(2).click();
+  await (await openChapter(mod)).locator('.ls-row').nth(2).click();
   await p.locator('.lesson-place', { hasText: 'Draaien · Gevorderd' }).waitFor();
   await shotP('112-lesson-place');
   await playLesson(p, 'eng', 'machining', 'eng.machining.tools');
@@ -3571,10 +3631,10 @@ await step('topics: where you are (fixture)', async () => {
   await p.emulateMedia({ colorScheme: 'light' });
   await p.getByRole('button', { name: 'Terug naar de cursus' }).click();
   // v17 Task 6b: a lesson opened from the module screen returns to it; the course home is one tap away.
-  await p.locator('.module-screen .module-continue').waitFor();
+  await p.locator('.module-screen .module-next').waitFor();
   await p.locator('.module-screen .lesson-back').click();
-  await p.locator('.course-today .today-go', { hasText: 'Verder met Takt en lijnbalans' }).waitFor();
-  await onePrimary(p, 'course home after a topic lesson');
+  await p.locator('.course-today[data-lesson^="eng.flow.takt"] .today-go').waitFor();
+  await noPrimary(p, 'course home after a topic lesson');
   await shotP('114-today-topic');
   await p.getByRole('button', { name: 'Overzicht' }).click();
   await p.locator('.start-next[data-subject="eng"][data-lesson^="eng.flow."] .start-module', { hasText: 'Module Capaciteit en flow' }).waitFor();
@@ -3588,8 +3648,8 @@ group('return');
 await step('module return: a lesson opened from the module screen ends on the module screen (fixture)', async () => {
   const { c, p, shotP } = await topicContext(topicSeed());
   const mod = await openTopicModule(p);
-  if (!(await mod.locator('.topic-count', { hasText: '2/4' }).count())) throw new Error('start: expected 2/4');
-  await mod.locator('.topic-row').first().locator('.path-stop').nth(2).click();
+  if (!(await mod.locator('.module-done', { hasText: '2 van 4' }).count())) throw new Error('start: expected 2 of 4');
+  await (await openChapter(mod)).locator('.ls-row').nth(2).click();
   await p.locator('.lesson-place', { hasText: 'Draaien · Gevorderd' }).waitFor();
   await playLesson(p, 'eng', 'machining', 'eng.machining.tools');
   await onePrimary(p, 'lesson done (module origin)');
@@ -3607,16 +3667,18 @@ await step('module return: a lesson opened from the module screen ends on the mo
   await p.locator('.sit-result').waitFor();
   await onePrimary(p, 'situation result (module origin)');
   await p.locator('.situation > .btn-primary').click();
-  await p.locator('.module-screen .topic-count', { hasText: '4/4' }).waitFor();
+  await p.locator('.module-screen .module-done', { hasText: '4 van 4' }).waitFor();
   await lookBackLater(p);
-  // Every level passed: no next lesson, so no continue button (and no filled button) on the module screen.
-  if (await p.locator('.module-screen .btn-primary').count() > 1) throw new Error('more than one primary on the module screen');
+  // Every level passed: the card says so.
+  await p.locator('.module-next .next-label', { hasText: 'Module klaar' }).waitFor();
+  await noPrimary(p, 'finished module');
+  await openChapter(p.locator('.module-screen'));
   await shotP('115-module-after-lesson');
   // A lesson opened from a path stop and closed with x lands on the module screen too.
-  await p.locator('.module-screen .topic-row').first().locator('.path-stop').first().click();
+  await (await openChapter(p.locator('.module-screen'))).locator('.ls-row').first().click();
   await p.locator('.lesson .pre-card, .lesson .teach-card, .lesson .film-card').first().waitFor();
   await p.locator('.round-top .icon-btn').first().click();
-  await p.locator('.module-screen .path-stop').first().waitFor();
+  await p.locator('.module-screen .topic-row').first().waitFor();
   await c.close();
 });
 
@@ -3638,16 +3700,18 @@ await step('breadth-first: the last Basis lesson of Intake leads to Measure\'s f
   // Approach and tools (first on the road) has its four Basis lessons passed too, so Intake is next.
   const lessons = Object.fromEntries(['pm.approach.route', 'pm.approach.families', 'pm.approach.toolfamilies', 'pm.approach.systems', 'pm.intake.ask', 'pm.intake.stakeholders', 'pm.intake.done'].map((id, i) => [id, { read: 1000 + i, passed: 1000 + i }]));
   const { c, p, shotP } = await topicContext(testedTodaySeed({ courses: { pm: { lessons, sessions: [] } }, ui: { subject: 'pm', andonIntro: true } }, 'pm'));
-  await p.locator('.course-pm .course-today .today-go', { hasText: 'Verder met Businesscase en voorstel' }).waitFor();
-  if (await p.locator('.course-pm .map-place.is-next[data-module="pm.intake"]').count() !== 1) throw new Error('the map does not mark Intake');
+  await p.locator('.course-pm .course-today[data-lesson="pm.intake.value"] .today-go').waitFor();
+  await turnTo(p, 'pm.intake');
+  if (await p.locator('.course-pm .theme-row.is-next[data-module="pm.intake"]').count() !== 1) throw new Error('the card does not mark Intake');
   await p.locator('.course-today .today-go').click();
   await playLesson(p, 'pm', 'intake', 'pm.intake.value');
   const next = p.locator('.lesson-done .btn-primary');
   if ((await next.innerText()).trim() !== 'Volgende les: Meten · Het huidige proces zien · Basis') throw new Error(`next: ${await next.innerText()}`);
   await shotP('116-breadth-next-module');
   await p.getByRole('button', { name: 'Terug naar de cursus' }).click();
-  await p.locator('.course-pm .course-today .today-go', { hasText: 'Verder met Het huidige proces zien' }).waitFor();
-  if (await p.locator('.course-pm .map-place.is-next[data-module="pm.measure"]').count() !== 1) throw new Error('the map does not mark Meten');
+  await p.locator('.course-pm .course-today[data-module="pm.measure"] .today-go').waitFor();
+  await turnTo(p, 'pm.measure');
+  if (await p.locator('.course-pm .theme-row.is-next[data-module="pm.measure"]').count() !== 1) throw new Error('the card does not mark Meten');
   await c.close();
 });
 
@@ -3683,21 +3747,20 @@ await step('module screen: open Verspanen from the Engineering list, the intro b
   await ms.waitFor();
   if ((await ms.locator('h1').innerText()).trim() !== 'Verspanen') throw new Error(`title: ${await ms.locator('h1').innerText()}`);
   if ((await ms.locator('.module-en-line').innerText()).trim() !== 'Machining') throw new Error('no English name under the Dutch title');
-  if (!/^dingen maken$/i.test((await ms.locator('.module-field').innerText()).trim())) throw new Error('an Engineering module shows its field (Dingen maken)');
-  if ((await ms.locator('.module-intro-title').innerText()).trim() !== 'Begin hier: het grote plaatje') throw new Error('intro heading');
-  const video = ms.locator('.module-intro video.film-video');
-  await video.waitFor({ timeout: 8000 });
-  // Order: title, intro block, continue, topics (UI phase 5, F8: the next step right under the intro).
-  const tops = await ms.evaluate((el) => ['.module-screen-title', '.module-intro', '.module-continue', '.topics'].map((q) => el.querySelector(q).getBoundingClientRect().top));
+  // Order: title, the next lesson, "About this module" (its film is not seen yet), the chapters.
+  const tops = await ms.evaluate((el) => ['.module-screen-title', '.module-next', '.module-about', '.topics'].map((q) => el.querySelector(q).getBoundingClientRect().top));
   if (!(tops[0] < tops[1] && tops[1] < tops[2] && tops[2] < tops[3])) throw new Error(`order: ${tops}`);
-  // The look back is up (every Basis lesson passed): its button is the one filled one; Later gives that back to Verder.
+  if (await ms.locator('.module-intro').count()) throw new Error('the film loads before he asks');
+  // The look back is up (every Basis lesson passed): its button is the one filled one.
   await onePrimary(p, 'module screen with the look back');
   if (!(await ms.locator('.look-back-open.btn-primary').count())) throw new Error('the look back does not hold the filled button');
   await ms.locator('.look-back-later').click();
-  await onePrimary(p, 'module screen after Later');
-  const cont = ms.locator('.btn-primary.module-continue');
-  if ((await cont.innerText()).trim() !== 'Verder: Draaien · Gevorderd') throw new Error(`continue: ${await cont.innerText()}`);
-  if ((await cont.boundingBox()).height < 44) throw new Error('continue under 44 px');
+  await openAbout(ms);
+  await ms.locator('.module-field').waitFor(); // the row unfolds first
+  if (!/^dingen maken$/i.test((await ms.locator('.module-field').innerText()).trim())) throw new Error('an Engineering module shows its field (Dingen maken)');
+  const video = ms.locator('.module-intro video.film-video');
+  await video.waitFor({ timeout: 8000 });
+  await noPrimary(p, 'module screen after Later');
   const over = await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth);
   if (over) throw new Error('module screen scrolls sideways');
   // The intro counts as seen only when the video ends.
@@ -3708,7 +3771,11 @@ await step('module screen: open Verspanen from the Engineering list, the intro b
   await shotP('ms-module-nl');
   await p.evaluate(() => window.__app.updateSettings({ theme: 'dark' }));
   await p.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
+  // Next time the row stands below the chapters, and the film is still there.
+  await p.evaluate(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.machining' }));
+  await openAbout(ms);
   await ms.locator('.module-intro video').waitFor();
+  if (!(await ms.evaluate((el) => el.querySelector('.module-about').getBoundingClientRect().top > el.querySelector('.topics').getBoundingClientRect().top))) throw new Error('a seen introduction is still above the chapters');
   await shotP('ms-module-dark');
   await p.evaluate(() => window.__app.updateSettings({ theme: 'light' }));
   // An unknown module goes to the course home.
@@ -3720,7 +3787,7 @@ await step('module screen: open Verspanen from the Engineering list, the intro b
   await ms.locator('.lesson-back').click();
   await p.locator('.course-home').waitFor();
   await clickModuleRow(p, 'Verspanen');
-  await ms.locator('.module-continue').click();
+  await ms.locator('.module-next').click();
   await p.locator('.lesson-place', { hasText: 'Draaien · Gevorderd' }).waitFor();
   await c.close();
 
@@ -3730,18 +3797,14 @@ await step('module screen: open Verspanen from the Engineering list, the intro b
   await q.evaluate(() => window.__app.go('module', { subject: 'pm', moduleId: 'pm.perform' }));
   const pm = q.locator('.module-screen');
   await pm.waitFor();
+  await openAbout(pm);
   if (!(await pm.locator('.module-field', { hasText: 'Mensen en invloed' }).count())) throw new Error('no field label');
-  // Film cleanup (10 Dec): no film, but the text introduction with its start line. UI phase 5 (F8): the first paragraph
-  // shows, the rest and the start line sit behind "Lees meer", which opens them.
+  // Film cleanup (10 Dec): no film, but the text introduction with its start line, whole.
   if (await pm.locator('.film-step, .module-intro video').count()) throw new Error('a module without an intro shows a film');
-  const start = pm.locator('.module-intro-text .module-intro-start');
-  await start.waitFor({ state: 'attached', timeout: 5000 });
-  if (await start.isVisible()) throw new Error('the start line shows before "Lees meer"');
-  await pm.locator('.module-intro-text .intro-more > summary', { hasText: 'Lees meer' }).click();
-  await start.waitFor();
+  await pm.locator('.module-intro-text .module-intro-start').waitFor();
   if (!(await pm.locator('.module-intro-text').innerText()).trim()) throw new Error('no blurb');
   if (!(await pm.locator('.topic-row').count())) throw new Error('no topics');
-  await onePrimary(q, 'module screen without an intro');
+  await noPrimary(q, 'module screen without an intro');
   await other.shotP('ms-module-nointro-nl');
   await q.evaluate(() => window.__app.updateSettings({ theme: 'dark' }));
   await q.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
@@ -3751,7 +3814,7 @@ await step('module screen: open Verspanen from the Engineering list, the intro b
 // v17 Task 19: the level opener before the first lesson at Werkkennis, Gevorderd or Expert of a topic,
 // once; a slow load starts the lesson instead; a level passed before counts as seen; the module screen reads it again.
 group('openers');
-await step('level openers: the card before the first lesson at a level, once; info button on the module screen reads it again', async () => {
+await step('level openers: the card before the first lesson at a level, once; "What you learn here" on the module page reads it again', async () => {
   const seed = { courses: { eng: { lessons: { 'eng.machining.processes': { read: 1000, passed: 1000 } }, sessions: [] } } };
   const { c, p, shotP } = await topicContext(seed);
   const seenLevels = () => p.evaluate(() => (JSON.parse(localStorage.getItem('spraakwater:v1')).courses.eng.seenLevels || []));
@@ -3762,7 +3825,7 @@ await step('level openers: the card before the first lesson at a level, once; in
   const mod = await openTopicModule(p);
   const row = mod.locator('.topic-row').first();
   const slowStart = Date.now();
-  await row.locator('.path-stop').nth(1).click();
+  await row.locator('.ls-row').nth(1).click();
   await p.locator('.lesson .part-bar').waitFor({ timeout: 4500 });
   if (await p.locator('.opener-card').count()) throw new Error('slow load: the card shows');
   await p.waitForTimeout(Math.max(0, 5600 - (Date.now() - slowStart)));
@@ -3771,14 +3834,8 @@ await step('level openers: the card before the first lesson at a level, once; in
   await c.unroute('**/openers.eng.js*');
   await p.locator('.round-top .icon-btn').click();
   await p.locator('.module-screen').waitFor();
-  // Level 1 has no info button; level 2 has one named "Wat verandert op Werkkennis (<topic>)".
-  if (await row.locator('.path-info').count() !== 1) throw new Error(`info buttons: ${await row.locator('.path-info').count()}`);
-  const info = row.locator('.path-info');
-  if (!(await info.getAttribute('aria-label')).startsWith('Wat verandert op Werkkennis (')) throw new Error(`info name: ${await info.getAttribute('aria-label')}`);
-  const ib = await info.boundingBox();
-  if (ib.width < 44 || ib.height < 44) throw new Error(`info target ${ib.width}x${ib.height}`);
   // Opening a lesson at level 2 the first time: the opener card first, Andon says it.
-  await row.locator('.path-stop').nth(1).click();
+  await row.locator('.ls-row').nth(1).click();
   const card = p.locator('.opener-card');
   await card.waitFor();
   if (await p.locator('.lesson .part-bar').count()) throw new Error('the lesson started before the opener');
@@ -3801,12 +3858,12 @@ await step('level openers: the card before the first lesson at a level, once; in
   await p.locator('.round-top .icon-btn').click();
   await p.locator('.module-screen').waitFor();
   if ((await seenLevels()).length) throw new Error('marked seen by leaving');
-  await p.locator('.module-screen .topic-row').first().locator('.path-stop').nth(1).click();
+  await (await openChapter(p.locator('.module-screen'))).locator('.ls-row').nth(1).click();
   await p.locator('.opener-card').waitFor();
   // Dark and English.
   await p.evaluate(() => { window.__app.updateSettings({ theme: 'dark', lang: 'en' }); window.__app.go('module', { subject: 'eng', moduleId: 'eng.machining' }); });
   await p.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
-  await p.locator('.module-screen .topic-row').first().locator('.path-stop').nth(1).click();
+  await (await openChapter(p.locator('.module-screen'))).locator('.ls-row').nth(1).click();
   await p.locator('.opener-title', { hasText: 'What changes at Working knowledge' }).waitFor();
   if ((await p.locator('.opener-card .guide-say').innerText()).trim() !== await text('en', 2)) throw new Error('English opener text differs from the data');
   if ((await p.locator('.opener-begin').innerText()).trim() !== 'Start') throw new Error('English begin label (en: Start)');
@@ -3815,7 +3872,7 @@ await step('level openers: the card before the first lesson at a level, once; in
   // Guide off: the card stays, without Andon.
   await p.evaluate(() => window.__app.updateSettings({ guide: false }));
   await p.evaluate(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.machining' }));
-  await p.locator('.module-screen .topic-row').first().locator('.path-stop').nth(1).click();
+  await (await openChapter(p.locator('.module-screen'))).locator('.ls-row').nth(1).click();
   await p.locator('.opener-card').waitFor();
   if (await p.locator('.opener-card .guide, .opener-card .guide-name').count()) throw new Error('Andon shows with the guide off');
   if ((await p.locator('.opener-card .opener-text').innerText()).trim() !== await text('nl', 2)) throw new Error('guide off: text');
@@ -3823,7 +3880,7 @@ await step('level openers: the card before the first lesson at a level, once; in
   await p.evaluate(() => window.__app.updateSettings({ guide: true }));
   // Begin: marked seen, the first step starts.
   await p.evaluate(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.machining' }));
-  await p.locator('.module-screen .topic-row').first().locator('.path-stop').nth(1).click();
+  await (await openChapter(p.locator('.module-screen'))).locator('.ls-row').nth(1).click();
   await p.locator('.opener-begin').click();
   await p.locator('.lesson .part-bar').waitFor();
   if (await p.locator('.opener-card').count()) throw new Error('the card stays after Begin');
@@ -3831,44 +3888,37 @@ await step('level openers: the card before the first lesson at a level, once; in
   if (JSON.stringify(after) !== JSON.stringify(['eng.machining/turning#2'])) throw new Error(`seenLevels: ${JSON.stringify(after)}`);
   // Second time: no card, straight to the lesson.
   await p.evaluate(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.machining' }));
-  await p.locator('.module-screen .topic-row').first().locator('.path-stop').nth(1).click();
+  await (await openChapter(p.locator('.module-screen'))).locator('.ls-row').nth(1).click();
   await p.locator('.lesson .part-bar').waitFor();
   if (await p.locator('.opener-card').count()) throw new Error('the card shows a second time');
-  // The module screen's info button reads it again, without touching what is seen.
+  // "What you learn here" in the open chapter reads the texts of levels 2 to 4 again, without touching what is seen.
   await p.evaluate(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.machining' }));
   const ms = p.locator('.module-screen');
-  await ms.waitFor();
-  const btn = ms.locator('.topic-row').first().locator('.path-info');
+  const btn = (await openChapter(ms)).locator('.learn-btn');
   await btn.click();
-  const inline = ms.locator('.opener-inline');
-  await inline.waitFor();
-  if ((await inline.locator('.opener-text').innerText()).trim() !== await text('nl', 2)) throw new Error('inline text');
+  const box = ms.locator('.topic-row').first().locator('.learn-text');
+  await box.waitFor();
+  const told = (await box.locator('p').allInnerTexts()).map((x) => x.trim());
+  for (const n of [2, 3, 4]) if (told[n - 2] !== await text('nl', n)) throw new Error(`what you learn here, level ${n}`);
   if ((await btn.getAttribute('aria-expanded')) !== 'true') throw new Error('aria-expanded not set');
-  if (await ms.locator('.guide').count() > 1) throw new Error('more than one Andon on the module screen');
-  if (!(await p.evaluate(() => document.activeElement && document.activeElement.classList.contains('opener-title')))) throw new Error('focus did not move to the opener');
-  if ((await inline.locator('.opener-close').boundingBox()).height < 44) throw new Error('close under 44 px');
-  if (await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) throw new Error('module screen with opener scrolls sideways');
-  await p.setViewportSize({ width: 320, height: 700 });
-  if (await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) throw new Error('module screen with opener scrolls sideways at 320');
+  for (const w of [390, 320]) {
+    await p.setViewportSize({ width: w, height: 844 });
+    if (await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) throw new Error(`module page with the texts scrolls sideways at ${w}`);
+  }
   await p.setViewportSize({ width: 390, height: 844 });
-  if (JSON.stringify(await seenLevels()) !== JSON.stringify(['eng.machining/turning#2'])) throw new Error('the info button changed what is seen');
+  if (JSON.stringify(await seenLevels()) !== JSON.stringify(['eng.machining/turning#2'])) throw new Error('reading them changed what is seen');
   await shotP('opener-module-info-nl');
-  await inline.locator('.opener-close').click();
-  if (await ms.locator('.opener-inline').count()) throw new Error('close did not put the card away');
-  if (!(await p.evaluate(() => document.activeElement && document.activeElement.classList.contains('path-info')))) throw new Error('focus did not return to the info button');
   await btn.click();
-  await inline.waitFor();
-  await btn.click(); // the same button again closes it
-  if (await ms.locator('.opener-inline').count()) throw new Error('second tap did not close the card');
+  if (await box.isVisible()) throw new Error('second tap did not fold the texts away');
   // A level 1 lesson never shows an opener.
-  await ms.locator('.topic-row').first().locator('.path-stop').first().click();
+  await (await openChapter(ms)).locator('.ls-row').first().click();
   await p.locator('.lesson .part-bar').waitFor();
   if (await p.locator('.opener-card').count()) throw new Error('an opener at level 1');
   await c.close();
   // A learner who passed Werkkennis before the openers existed has been at that level: no card.
   const old = await topicContext({ courses: { eng: { lessons: { 'eng.machining.processes': { read: 1000, passed: 1000 }, 'eng.machining.cutting': { read: 2000, passed: 2000 } }, sessions: [] } } });
   const oms = await openTopicModule(old.p);
-  await oms.locator('.topic-row').first().locator('.path-stop').nth(1).click();
+  await (await openChapter(oms)).locator('.ls-row').nth(1).click();
   await old.p.locator('.lesson .part-bar').waitFor();
   if (await old.p.locator('.opener-card').count()) throw new Error('an opener on a level passed before');
   await old.c.close();
@@ -3904,20 +3954,14 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
     await p.evaluate(() => window.__app.updateSettings({ theme: 'light' }));
     await p.waitForFunction(() => document.documentElement.dataset.theme === 'light');
   };
-  // On a course home Ken is in the card with the next step (14 Dec): one wolf, one bubble, and the button names the step.
-  const inCard = async (where, main) => {
-    const card = p.locator(`${main} .course-today`);
-    if (await p.locator(`${main} .guide`).count() !== 1 || await card.locator('img.guide').count() !== 1) throw new Error(`${where}: not one Ken, in the card with the next step`);
-    if (await card.locator('.bubble').count() !== 1 || !(await card.locator('.guide-say').innerText()).trim()) throw new Error(`${where}: not one bubble with a line`);
-    const h = await card.locator('.guide').evaluate((e) => e.getBoundingClientRect().height);
-    if (Math.abs(h - 72) > 1) throw new Error(`${where}: Ken ${h}px, expected 72`);
-    if (await card.locator('.guide-says button, .guide-says a').count()) throw new Error(`${where}: Ken is interactive`);
-    if (await p.locator(`${main} .guide-greeting`).count()) throw new Error(`${where}: a second greeting`);
-    if (/hieronder/.test(await card.locator('.guide-say').innerText())) throw new Error(`${where}: Ken points below`);
+  // A subject page is cards and the strip (24 Dec, design D): no Ken on it.
+  const noKen = async (where, main) => {
+    if (await p.locator(`${main} .guide, ${main} .guide-says, ${main} .guide-greeting`).count()) throw new Error(`${where}: Ken on a subject page`);
+    if (!(await p.locator(`${main} .course-today .strip-title`).innerText()).trim()) throw new Error(`${where}: the next step has no title`);
     if (await sideways()) throw new Error(`${where}: sideways scroll`);
   };
-  await inCard('Engineering home', '.course-eng');
-  await onePrimary(p, 'Engineering home with Ken');
+  await noKen('Engineering home', '.course-eng');
+  await noPrimary(p, 'Engineering home');
   await both('andon-eng');
   // Speaking home: above the first band; the one filled button stays.
   await p.locator('.subject-tab', { hasText: 'Spreken' }).click();
@@ -3928,30 +3972,21 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
   await p.locator('.speak-home .guide-greeting .goal-line').waitFor();
   if (await p.locator('.speak-home .guide-say, .speak-home [data-line="intro"]').count()) throw new Error('speaking home: a bubble or an introduction');
   await p.evaluate(() => { const a = window.__app; a.setState({ ...a.state, xpDays: {} }); a.go('home'); });
-  await onePrimary(p, 'speaking home with Andon');
+  await noPrimary(p, 'speaking home with Andon');
   await both('andon-home');
-  // Projects home: Ken in "Your next step", which comes right under the standing and above the map.
+  // Projects home: no Ken either; with the daily goal half done the XP left is a small line at the bottom.
   await p.locator('.subject-tab', { hasText: 'Projecten' }).click();
-  await p.locator('.course-pm .map-card').waitFor();
-  await inCard('Projects home', '.course-pm');
-  if (!/course-today/.test(await p.locator('.course-pm > :nth-child(3)').getAttribute('class'))) throw new Error('the next step is not the first block under the standing');
+  await p.locator('.course-pm .theme-grid').waitFor();
+  await noKen('Projects home', '.course-pm');
   await both('andon-pm');
-  // One Ken and one guide line per screen: with the daily goal half done the XP left is a
-  // small line of its own at the bottom, not something he says.
   const guidesOn = (main) => p.evaluate((m) => {
     const el = document.querySelector(m);
     return { andons: el.querySelectorAll('.guide').length, lines: el.querySelectorAll('.guide-say, .guide-line').length };
   }, main);
   await p.evaluate(() => { const a = window.__app; a.setState({ ...a.state, xpDays: { ...a.state.xpDays, [a.today()]: 5 } }); a.go('home'); });
   await p.locator('.course-pm > .goal-line').waitFor();
-  const half = await guidesOn('.course-pm');
-  if (half.andons !== 1 || half.lines !== 1) throw new Error(`Projects home with the goal half done: ${JSON.stringify(half)}`);
   if ((await p.locator('.course-pm > .goal-line').innerText()).trim() !== 'Nog 25 XP tot je dagdoel.') throw new Error('the goal line (XP left)');
-  await inCard('Projects home with the goal half done', '.course-pm');
-  if (/XP/.test(await p.locator('.course-pm .course-today .guide-say').innerText())) throw new Error('Ken still carries the XP left');
-  // The button names the step; the map marks one place.
-  if (!/^Verder met \S/.test((await p.locator('.course-pm .today-go').innerText()).trim())) throw new Error('the button does not name the step');
-  if (await p.locator('.course-pm .map-place.is-next').count() !== 1) throw new Error('the map does not mark the next step');
+  await noKen('Projects home with the goal half done', '.course-pm');
   // Start screen: a new visitor gets his introduction, small, under the subjects; not the next day.
   await p.evaluate(() => { const a = window.__app; const { andonIntro, ...ui } = a.state.ui || {}; a.setState({ ...a.state, ui }); a.setSubject('start'); });
   await p.locator('.home.start .start-go').waitFor();
@@ -3968,7 +4003,7 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
   await p.locator('.home.start .start-go').waitFor();
   if (await p.locator('.home.start .guide').count()) throw new Error('Ken introduces himself twice');
   await p.evaluate(() => window.__app.setSubject('pm'));
-  await p.locator('.course-pm .map-card').waitFor();
+  await p.locator('.course-pm .theme-grid').waitFor();
 
   // Module screen with an intro: Andon beside the heading, idle, one line.
   await p.locator('.subject-tab', { hasText: 'Engineering' }).click();
@@ -3983,25 +4018,20 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
   }
   await clickModuleRow(p, 'Verspanen');
   await ms.waitFor();
+  await openAbout(ms);
   const gi = ms.locator('.guide-intro');
   if (await gi.count() !== 1) throw new Error('no Andon at the intro');
   const gh = await gi.locator('.guide').evaluate((e) => e.getBoundingClientRect().height);
   if (Math.abs(gh - 72) > 1) throw new Error(`Andon at the intro is ${gh}px, expected 72`);
   if ((await gi.locator('.guide-say').innerText()).trim() !== 'Eerst het grote plaatje, dan de details.') throw new Error('intro line');
-  if (await gi.locator('.module-intro-title').count() !== 1) throw new Error('the heading is not beside Andon');
-  const sideBySide = await gi.evaluate((e) => {
-    const a = e.querySelector('.guide').getBoundingClientRect();
-    const t = e.querySelector('.module-intro-title').getBoundingClientRect();
-    return a.right <= t.left + 1 && t.top < a.bottom && t.bottom > a.top;
-  });
-  if (!sideBySide) throw new Error('Andon is not beside the heading');
   if (await gi.locator('button, a').count()) throw new Error('Andon at the intro is interactive');
   await ms.locator('video.film-video').waitFor({ timeout: 8000 });
-  await both('andon-module'); // the theme change redraws the screen: mark the video after it
+  await both('andon-module'); // the theme change redraws the screen: open the row and mark the video after it
+  await openAbout(ms);
   await ms.locator('video.film-video').waitFor({ timeout: 8000 });
   await p.evaluate(() => { document.querySelector('.module-screen video.film-video').dataset.keep = '1'; });
   const before = await ms.evaluate((el) => ({ topics: el.querySelector('.topics').getBoundingClientRect().top, intro: el.querySelector('.module-intro').getBoundingClientRect().height }));
-  await onePrimary(p, 'module screen with Andon');
+  await noPrimary(p, 'module screen with Andon');
   if (await sideways()) throw new Error('module screen scrolls sideways with Andon');
   // The video ends: his top light comes on in place, the line goes, nothing moves, the video is not re-rendered.
   await ms.locator('video.film-video').evaluate((v) => v.dispatchEvent(new Event('ended')));
@@ -4013,51 +4043,44 @@ await step('Andon: greets on the home screens, presents the intro on a module sc
   await both('andon-module-seen');
   // A reload: seen from the start, lit, no line.
   await p.reload();
-  await p.locator('.module-screen .guide-intro').waitFor({ timeout: 8000 }).catch(async () => {
-    // a reload may land on the course home; open the module again
-    await clickModuleRow(p, 'Verspanen');
-    await p.locator('.module-screen .guide-intro').waitFor({ timeout: 8000 });
-  });
+  await clickModuleRow(p, 'Verspanen'); // a reload lands on the course home
+  await openAbout(ms);
+  await p.locator('.module-screen .guide-intro').waitFor({ timeout: 8000 });
   if (await p.locator('.module-screen .guide-intro .guide-say').count()) throw new Error('a seen intro shows a line');
 
   // A module without an intro: no Andon.
   await p.evaluate(() => window.__app.go('module', { subject: 'pm', moduleId: 'pm.perform' }));
+  await openAbout(ms);
   await p.locator('.module-screen .module-intro-text').waitFor();
   if (await p.locator('.module-screen .guide, .module-screen .guide-intro').count()) throw new Error('Andon on a module without an intro');
 
   // The guide off: nothing where he stood, and no gap.
   await p.evaluate(() => window.__app.updateSettings({ guide: false }));
   await p.evaluate(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.machining' }));
-  await ms.waitFor();
+  await openAbout(ms);
+  await ms.locator('.module-intro').waitFor();
   if (await ms.locator('.guide, .guide-intro, .guide-say').count()) throw new Error('Andon at the intro with the guide off');
-  const gap = await ms.evaluate((el) => {
-    const head = el.querySelector('.module-head').getBoundingClientRect().bottom;
-    const intro = el.querySelector('.module-intro');
-    const title = intro.querySelector('.module-intro-title').getBoundingClientRect().top;
-    return { fromHead: intro.getBoundingClientRect().top - head, titleOffset: title - intro.getBoundingClientRect().top };
-  });
-  if (gap.fromHead > 20 || gap.titleOffset > 2) throw new Error(`a gap where Andon stood on the module screen: ${JSON.stringify(gap)}`);
-  if (await ms.locator('.module-intro > .module-intro-title').count() !== 1) throw new Error('the heading is not directly in the intro block with the guide off');
-  await onePrimary(p, 'module screen, guide off');
+  // the film step is the first thing in the block: no gap where he stood
+  if (!(await ms.evaluate((el) => el.querySelector('.module-intro').firstElementChild.classList.contains('film-step')))) throw new Error('something is left where Andon stood');
+  await noPrimary(p, 'module screen, guide off');
   await p.evaluate(() => window.__app.go('home'));
   await p.locator('.course-eng').waitFor();
   const off = await p.evaluate(() => {
     const m = document.querySelector('.course-eng');
     const card = m.querySelector('.course-today');
     const prev = card.previousElementSibling;
-    return { n: m.querySelectorAll('.guide, .guide-says, .guide-greeting').length, why: (card.querySelector('.today-why') || {}).textContent, gap: card.getBoundingClientRect().top - prev.getBoundingClientRect().bottom, second: [...m.children].filter((e) => !e.classList.contains('sr')).indexOf(card) };
+    return { n: m.querySelectorAll('.guide, .guide-says, .guide-greeting').length, why: (card.querySelector('.strip-kicker') || {}).textContent, gap: card.getBoundingClientRect().top - prev.getBoundingClientRect().bottom, second: [...m.children].filter((e) => !e.classList.contains('sr')).indexOf(card) };
   });
   if (off.n) throw new Error('Ken on the Engineering home with the guide off');
   if (!off.why) throw new Error('the reason for the next step is gone with the guide off');
-  if (off.second !== 1) throw new Error(`the next step is not right under the standing with the guide off: ${off.second}`);
+  if (off.second !== 1) throw new Error(`the next step is not right under the head with the guide off: ${off.second}`);
   if (off.gap > 40) throw new Error(`a gap of ${off.gap}px above the next step with the guide off`);
   await p.locator('.subject-tab', { hasText: 'Spreken' }).click();
   await p.locator('.speak-home').waitFor();
   if (await p.locator('.speak-home .guide, .speak-home .guide-greeting').count()) throw new Error('Andon on the speaking home with the guide off');
   await p.locator('.subject-tab', { hasText: 'Projecten' }).click();
-  await p.locator('.course-pm .map-card').waitFor();
+  await p.locator('.course-pm .theme-grid').waitFor();
   if (await p.locator('.course-pm .guide, .course-pm .guide-greeting').count()) throw new Error('Andon on the Projects home with the guide off');
-  if (!/course-today/.test(await p.locator('.course-pm > :nth-child(3)').getAttribute('class'))) throw new Error('the next step is not first with the guide off');
   await both('andon-home-off');
   await c.close();
 });
@@ -4322,7 +4345,7 @@ await step('listen back: ask once, rounds kept, Terugluisteren plays at 1.25x, c
       }
     };
   });
-  const round = async (rate) => {
+  const round = async (stars) => {
     await page.evaluate(async () => {
       const { makePrompt } = await import('./src/core/lesson.js');
       const { default: nl } = await import('./src/content/prompts.nl.js');
@@ -4334,22 +4357,22 @@ await step('listen back: ask once, rounds kept, Terugluisteren plays at 1.25x, c
     await page.waitForTimeout(1300);
     await page.getByRole('button', { name: 'Klaar' }).click();
     await page.locator('.stats').first().waitFor({ timeout: 8000 });
-    if (rate) await page.locator('.rate-btn').nth(rate - 1).click();
+    if (stars) await rate(page, stars);
   };
   // 1. Recording is off: the feedback asks once, with the Android caveat.
   await round(4);
+  await seeCard(page, '.record-ask', { timeout: 3000 });
   await page.locator('.record-ask', { hasText: 'Android' }).waitFor({ timeout: 3000 });
-  await page.locator('.record-ask').scrollIntoViewIfNeeded();
   await shot('80-listen-ask');
   await page.getByRole('button', { name: 'Ja, opnemen' }).click();
   await page.locator('.record-ask', { hasText: 'Opnemen staat aan' }).waitFor();
-  await page.getByRole('button', { name: 'Volgende' }).click();
+  await goOn(page);
   // 2. Two recorded rounds on the same prompt; no second question.
   for (const r of [4, 4]) {
     await round(r);
     if (await page.locator('.record-ask').count()) throw new Error('asked twice');
     await page.locator('audio').waitFor({ state: 'attached', timeout: 3000 });
-    await page.getByRole('button', { name: 'Volgende' }).click();
+    await goOn(page);
     await page.locator('.btn-hero').waitFor();
   }
   const mr = await page.evaluate(() => window.__mr);
@@ -4467,15 +4490,14 @@ await step('flair: start ring and title, path map with the bronze seal, an old c
   await p.locator('.start-tile-eng').click();
   await p.locator('.course-home').waitFor();
   if (!(await p.locator('.top .title-tag', { hasText: 'Leerling' }).count())) throw new Error('no title on the Engineering home');
-  await p.locator('details.all-modules > summary').click(); // the list row stays closed under the map
-  const row = p.locator('.module-row', { hasText: 'Capaciteit en flow' });
+  const row = await turnTo(p, 'eng.flow');
   await row.locator('.medal-bronze', { hasText: 'Brons' }).waitFor();
   await shotP('flair-02-course-home-390');
   await row.click();
   const mod = p.locator('.module-screen');
   await mod.locator('.path-end .medal-bronze').waitFor();
-  if (!(await mod.locator('.topic-row').first().locator('.path-flag').count())) throw new Error('a finished topic has no flag');
-  if (await mod.locator('.path-stub').count()) throw new Error('a finished module shows a stub');
+  if (await mod.locator('.topic-row').first().locator('.ch-bars i.on').count() !== 4) throw new Error('a finished topic has not four full bars');
+  await mod.locator('.module-next .next-label', { hasText: 'Module klaar' }).waitFor();
   // v18 T2 replaced the check button on the module screen by the level tests (the Expert test is the final
   // test): the button is gone, the check screen stays reachable for old links and records.
   if (await mod.locator('.check-btn').count()) throw new Error('the module screen still has the check button (replaced by the level tests)');
@@ -4496,7 +4518,7 @@ await step('flair: start ring and title, path map with the bronze seal, an old c
   await p.evaluate(() => window.__app.go('check', {}));
   await p.locator('main').first().waitFor();
   if (await p.evaluate(() => document.getElementById('app').dataset.screen) !== 'home') throw new Error('an old check route without a module did not land on home');
-  // Andon in a review: a miss lights the middle ochre, with one line.
+  // Ken on the back of a card in a review.
   await p.evaluate(() => window.__app.go('due', { subject: 'eng', questionIds: ['eng.flow.takt#r0', 'eng.flow.takt#r1'] }));
   const dueQs = await p.evaluate(async () => {
     const mod = await window.__app.openModule('eng', 'eng.flow');
@@ -4504,12 +4526,12 @@ await step('flair: start ring and title, path map with the bronze seal, an old c
     return [l.recall[0], l.recall[1]];
   });
   for (const [i, q] of dueQs.entries()) {
-    await p.locator('.quiz-card .quiz-progress', { hasText: `${i + 1}/2` }).waitFor();
-    if ('number' in q) { await p.locator('.quiz-card .quiz-num').fill(String(i === 0 ? q.number + 1000 : q.number).replace('.', ',')); await p.locator('.quiz-card .btn-primary').click(); }
-    else await optExact(p, '.quiz-card', i === 0 ? q.options.find((o) => o !== q.answer) : q.answer).click();
+    await p.locator('.quiz-card .fc-count', { hasText: `Vraag ${i + 1} van 2` }).waitFor();
+    if (i === 0) await answerQ(p, q, { wrong: true });
+    await answerQ(p, q);
+    if (i === 0) await dueNext(p);
   }
-  await p.locator('.quiz-review img.guide').waitFor();
-  if (await p.locator('.quiz-review .bubble').count() !== 1) throw new Error('Ken says one line on a miss');
+  await p.locator('.fc-back img.guide').waitFor();
   await shotP('flair-05-andon-review-390');
   await dark(true);
   await shotP('flair-05-andon-review-390-dark');
@@ -4526,7 +4548,10 @@ await step('flair: start ring and title, path map with the bronze seal, an old c
 // Gives some answer (right or wrong) to the visible question, whatever its kind: choice, number, select all, fill in
 // the word, order, match. The tests draw from the bank, which holds every kind.
 async function answerAnyKind(p) {
-  const card = p.locator('.quiz-card');
+  await p.waitForTimeout(200); // the moment the tap shows
+  await cardStill(p); // the last card may still be on its way out
+  if (await p.locator('.hand-in.deck-top').count()) return; // that was the last question
+  const card = p.locator('.deck-top .quiz-card');
   if (await card.locator('.quiz-num').count()) { await card.locator('.quiz-num').fill('1'); await card.locator('.quiz-actions .btn-primary').click(); return; }
   if (await card.locator('.kind-all').count()) { await card.locator('.opt-tick').first().click(); await card.locator('.quiz-check').click(); return; }
   if (await card.locator('.kind-gap').count()) {
@@ -4552,9 +4577,9 @@ async function answerAnyKind(p) {
 }
 
 // v18 T2: practice tests. Every pm.plan lesson passed: the module screen shows the topic test stops and the four
-// level tests; a Basis level test is one pass (no hint, no back), scores, stores its record, and the screen shows the score.
+// level tests; a Basis level test has no hints and tells nothing before he hands in, scores, stores its record, and the screen shows the score.
 group('tests');
-await step('practice tests: module screen rows, one pass without hints, score and record, the screen shows the result', async () => {
+await step('practice tests: module screen rows, no hints, handed in, score and record, the screen shows the result', async () => {
   const ids = await (async () => { const c = await browser.newContext(); const pg = await c.newPage(); await pg.goto(BASE); const r = await pg.evaluate(async () => (await import('./src/content/courses/index.js')).MODULES.find((m) => m.id === 'pm.plan').lessons); await c.close(); return r; })();
   const lessons = Object.fromEntries(ids.map((id) => [id, { passed: 1, read: 1 }]));
   // One XP short of the daily goal, so passing the test is the big moment (the goal reached).
@@ -4562,21 +4587,23 @@ await step('practice tests: module screen rows, one pass without hints, score an
   await p.evaluate(() => window.__app.go('module', { subject: 'pm', moduleId: 'pm.plan' }));
   const ms = p.locator('.module-screen');
   await ms.waitFor();
-  if ((await ms.locator('.path-test').count()) !== 4) throw new Error('a topic test stop under every flag');
-  if ((await ms.locator('button.test-chip').count()) !== 4) throw new Error('four level tests open');
+  if ((await ms.locator('.topic-tests button.test-chip').count()) !== 4) throw new Error('a topic test for every finished topic');
+  if ((await ms.locator('.level-tests button.test-chip').count()) !== 4) throw new Error('four level tests open');
   await shotP('tests-module-nl');
   await ms.locator('button.test-chip').first().click();
-  await p.locator('.test-start').waitFor();
+  await p.locator('.test-intro .reel-next:visible').waitFor();
   await shotP('tests-intro-nl');
-  await p.locator('.test-start').click();
-  await p.locator('.quiz-card').waitFor();
-  if (await p.locator('.quiz-hint-btn, .quiz-back').count()) throw new Error('a test has no hint and no back');
-  for (let i = 0; i < 40 && !(await p.locator('.quiz-review').count()); i++) await answerAnyKind(p);
-  await p.locator('.quiz-review').waitFor();
-  // the score is stored once the last question is answered, before Finish (closing on the review loses nothing)
-  if (!(await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).courses.pm.tests['pm.plan/level/1']))) throw new Error('no record on the review card');
-  await p.locator('.quiz-review .btn-primary').click();
-  await p.locator('.test-done').waitFor();
+  await p.locator('.test-intro .reel-next').click();
+  await p.locator('.deck-top .quiz-card').waitFor();
+  if (await p.locator('.quiz-hint-btn').count()) throw new Error('a test has no hint');
+  for (let i = 0; i < 40 && !(await p.locator('.hand-in.deck-top').count()); i++) await answerAnyKind(p);
+  await p.locator('.hand-in.deck-top').waitFor();
+  // nothing counts before he hands in
+  if (await p.evaluate(() => (JSON.parse(localStorage.getItem('spraakwater:v1')).courses.pm.tests || {})['pm.plan/level/1'])) throw new Error('a record before he handed in');
+  await cardStill(p);
+  await p.locator('.test-hand').click();
+  await p.locator('.test-done.deck-top').waitFor();
+  await cardStill(p);
   await shotP('tests-done-nl');
   // UI phase 3: the score leads and Andon follows the result (random answers usually miss: a miss lights the middle
   // segment, ochre, and celebrates nothing; a pass celebrates). The goal is one quiet line with the small ring.
@@ -4587,7 +4614,7 @@ await step('practice tests: module screen rows, one pass without hints, score an
   if ((await p.locator('.test-done .celebrate-big').count()) > (passed ? 1 : 0)) throw new Error('a big moment on a missed test, or more than one');
   if (await p.locator('.test-done .celebrate-goal').count()) throw new Error('the goal is a big moment');
   if (!(await p.locator('.test-done .result-count .sr', { hasText: '%' }).count())) throw new Error('the score has no text after the heading');
-  if (!(await p.locator('.test-done > .result-goal:last-child').count())) throw new Error('the goal line is not under the topic bars');
+  if (!(await p.locator('.test-done > .test-bars ~ .result-goal').count())) throw new Error('the goal line is not under the topic bars');
   if (passed) {
     if (!(await p.locator('.test-done img.guide[src$="back.webp"]').count())) throw new Error('Ken does not look out on a pass');
   } else if (!(await p.locator('.test-done img.guide[src$="sit.webp"]').count())) throw new Error('Ken does not show the miss');
@@ -4606,7 +4633,7 @@ await step('practice tests: module screen rows, one pass without hints, score an
   const saved = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));
   const rec = saved.courses.pm.tests['pm.plan/level/1'];
   if (!rec || rec.attempts !== 1 || rec.items.length < 4 || rec.items.some((id) => /#b\d+$/.test(id) && (saved.courseReviews || {})[`nl|${id}`])) throw new Error(`test record: ${JSON.stringify(rec)}`);
-  await p.locator('.test-done ~ .btn:last-child').click();
+  await p.locator('.test-done .test-back').click();
   await ms.waitFor();
   if (!(await ms.locator('.test-chip').first().innerText()).includes(`${rec.best}%`)) throw new Error('the level test chip shows the score');
   await c.close();
@@ -4622,7 +4649,7 @@ await step('extra test: button with a key, generated set, Klopt niet, cache, lis
   const open = (p) => p.evaluate(() => window.__app.go('test', { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/topic/breakdown' }));
   const bare = await topicContext(seed({}));
   await open(bare.p);
-  await bare.p.locator('.test-start').waitFor();
+  await bare.p.locator('.test-intro .reel-next:visible').waitFor();
   if (await bare.p.locator('.test-extra').count()) throw new Error('no key: no extra test button');
   await bare.c.close();
   const { c, p, shotP } = await topicContext(seed({ apiKey: 'sk-test' }), { setup: (cx) => cx.route('**/src/vendor/anthropic.js*', (route) => route.fulfill({ contentType: 'application/javascript', body: FAKE_SDK })) });
@@ -4631,29 +4658,25 @@ await step('extra test: button with a key, generated set, Klopt niet, cache, lis
   await p.locator('.test-extra-btn').waitFor();
   await shotP('tests-extra-intro-nl');
   await p.locator('.test-extra-btn').click();
-  await p.locator('.quiz-card').waitFor();
+  await p.locator('.deck-top .quiz-card').waitFor();
   const gen = await p.evaluate(() => JSON.stringify(window.__genReq));
   if (/sk-test/.test(gen) || !gen.includes('pm.plan.wbs')) throw new Error('the request holds the lesson text and no key');
   if ((await p.evaluate(() => window.__coachOpts.apiKey)) !== 'sk-test') throw new Error('the key reaches the SDK');
-  if (await p.locator('.quiz-hint-btn, .quiz-back').count()) throw new Error('an extra test has no hint and no back');
+  if (await p.locator('.quiz-hint-btn').count()) throw new Error('an extra test has no hint');
   // flag every generated question: each is left out and listed
-  for (let i = 0; i < 12 && !(await p.locator('.quiz-review').count()); i++) await p.locator('.quiz-flag').first().click();
-  await p.locator('.quiz-review').waitFor();
-  await shotP('tests-extra-review-nl');
-  // flagged questions are not misses: the review head says "all right", not "review your misses"
-  const head = await p.locator('.quiz-review .card-title').innerText();
-  if (head.trim().toLowerCase() !== (await p.evaluate(() => window.__app.t('quizClean'))).trim().toLowerCase()) throw new Error(`review head counts flagged questions as misses: ${head}`);
-  // the result is applied at the last answer, like the bank tests: closing on the review card loses nothing
-  const early = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).courses.pm.sessions.filter((x) => x.kind === 'extratest').length);
-  if (early !== 1) throw new Error(`the extra test is logged at the last answer, not at Finish (sessions: ${early})`);
-  await p.locator('.quiz-review .btn-primary').click();
-  await p.locator('.test-extra-done').waitFor();
+  for (let i = 0; i < 12 && !(await p.locator('.hand-in.deck-top').count()); i++) { await cardStill(p); await p.locator('.deck-top .quiz-flag').click(); await p.waitForTimeout(50); }
+  await p.locator('.hand-in.deck-top').waitFor();
+  await cardStill(p);
+  await p.locator('.test-hand').click();
+  await p.locator('.test-extra-done.deck-top').waitFor();
+  await cardStill(p);
+  await shotP('tests-extra-done-nl');
   const done = await p.locator('.test-extra-done').innerText();
   if (!/6 gemeld/.test(done)) throw new Error(`done screen: ${done}`);
   const st = await p.evaluate(() => ({ sets: JSON.parse(localStorage.getItem('vp:testgen:v1')), flags: JSON.parse(localStorage.getItem('vp:testgen:flags:v1')), app: JSON.parse(localStorage.getItem('spraakwater:v1')) }));
   if (Object.values(st.sets)[0].length !== 1 || st.flags.length !== 6) throw new Error('cache and flag list');
   if (JSON.stringify([st.sets, st.flags]).includes('sk-test')) throw new Error('the key is in the cache');
-  if (st.app.courses.pm.sessions.filter((x) => x.kind === 'extratest').length !== 1) throw new Error('Finish logs no second session');
+  if (st.app.courses.pm.sessions.filter((x) => x.kind === 'extratest').length !== 1) throw new Error('one session per extra test');
   if (Object.keys(st.app.courseReviews || {}).some((k) => /#g\d+$/.test(k))) throw new Error('generated questions in the reviews');
   await p.evaluate(() => window.__app.go('settings'));
   await p.locator('.flag-item').first().waitFor();

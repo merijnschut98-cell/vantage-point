@@ -22,6 +22,7 @@ export default {
         {
           id: 'sources',
           title: 'Vijf machtsbronnen',
+          model: { id: 'pm.lead.power.sources', after: 0 },
           teach: [
             'Macht is, gewoon gezegd, het vermogen om anderen iets te laten doen. De psychologen John French en Bertram Raven (1959) beschreven vijf machtsbronnen (sources of power); Raven voegde er later een zesde aan toe.\n\nPositiemacht (position power) hoort bij een rol: legitieme macht (het recht om te besluiten), beloningsmacht (bonussen, lof, fijne diensten) en dwangmacht (sancties). Persoonlijke macht komt uit jezelf: deskundigheidsmacht (expert power: wat je weet) en referentiemacht (referent power: mensen respecteren je en willen met je werken). De zesde is informatiemacht: feiten hebben die anderen nodig hebben.',
           ],
@@ -98,7 +99,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Bij een maker van metalen onderdelen heeft je project nodig dat het planningsteam vier weken lang met de hand omsteltijden bijhoudt: hoe lang een machine stilstaat terwijl hij naar een ander product omschakelt. De teamleider planning, Erik, zegt: “Daar hebben we geen tijd voor.” Je hebt niks over hem te zeggen.\n\nWelke macht kun je gebruiken? Positiemacht valt af: je zou de sponsor kunnen vragen het op te dragen, maar dan krijg je meegaandheid en slordige data. Informatiemacht: je hebt de stilstandcijfers van vorige maand, waar Erik al om vraagt. Deskundigheidsmacht: je kunt laten zien dat drie omstellingen de helft van de stilstand veroorzaken.\n\nWat je doet: je brengt Erik de cijfers, laat hem de drie omstellingen zien en vraagt: “Als we vier weken alleen deze drie bijhouden, is dat te doen?” Een kleiner verzoek, zijn eigen probleem, en data die hij waardeert.',
+            text: 'Bij een maker van metalen onderdelen heeft je project nodig dat het planningsteam vier weken lang met de hand omsteltijden bijhoudt: hoe lang een machine stilstaat terwijl hij naar een ander product omschakelt. De teamleider planning, Erik, zegt: “Daar hebben we geen tijd voor.” Je hebt niks over hem te zeggen.\n\nWelke macht kun je gebruiken? Positiemacht valt af: je zou de sponsor kunnen vragen het op te dragen, maar dan krijg je meegaandheid en slordige data. Informatiemacht: je hebt de stilstandcijfers van vorige maand, waar Erik al om vraagt. Deskundigheidsmacht: je kunt laten zien dat drie omstellingen de helft van de stilstand veroorzaken.\n\nWat je doet bij Erik, de teamleider planning: je brengt hem de stilstandcijfers, laat hem de drie omstellingen zien die de helft van de stilstand veroorzaken, en vraagt: “Als we vier weken alleen deze drie bijhouden, is dat te doen?” Een kleiner verzoek, zijn eigen probleem, en data die hij waardeert.',
+            split: 'Wat je doet bij Erik',
           },
           ask: [
             'r2',
@@ -109,37 +111,37 @@ export default {
       said: 'Wat je hoort in projecten: “Je kunt ze niet dwingen, dus geef ze een reden om het te willen.”',
       recall: [
         {
-          q: 'Welke hiervan is een bron van persoonlijke macht, en geen positiemacht?',
+          q: 'Sommige macht hoort bij je functie en ben je kwijt als je een andere baan krijgt. Andere macht hoort bij jou als persoon en neem je mee. Welke macht hoort bij jou als persoon?',
           options: [
-            'Beloningsmacht: bonussen of fijne diensten uitdelen',
-            'Legitieme macht: het formele recht om te besluiten waar anderen aan werken',
-            'Dwangmacht: sancties kunnen opleggen',
-            'Referentiemacht: mensen respecteren je en willen met je werken',
+            'Je mag bonussen of fijne diensten uitdelen',
+            'Je mag beslissen waar anderen aan werken',
+            'Je mag iemand een waarschuwing geven',
+            'Mensen respecteren je en werken graag met je',
           ],
-          answer: 'Referentiemacht: mensen respecteren je en willen met je werken',
-          why: 'Belonings-, legitieme en dwangmacht horen bij een rol. Referentiemacht komt uit hoe je werkt en met mensen omgaat.',
+          answer: 'Mensen respecteren je en werken graag met je',
+          why: 'Uitdelen, beslissen en waarschuwen mag je door je functie; je opvolger mag het ook. Respect heb je zelf verdiend met hoe je werkt en met mensen omgaat. Dat heet referentiemacht, en je kunt eraan bouwen zonder dat je de baas bent.',
         },
         {
-          q: 'Een ploegleider doet precies wat je vroeg en niets meer, en een probleem dat hij makkelijk had kunnen oplossen blijft liggen. Wat heb je gekregen?',
+          q: 'Je vraagt een ploegleider om een nieuwe lijst in te vullen. Hij vult hem in, en meer niet. Dat er elke dag een kolom ontbreekt, merkt hij wel, maar hij zegt het niet. Wat zegt dat over zijn steun?',
           options: [
-            'Commitment, omdat hij deed wat er met hem was afgesproken',
-            'Meegaandheid: doen wat gevraagd is, met zo min mogelijk moeite',
-            'Weerstand, omdat hij je verzoek het liefst had afgewezen',
-            'Referentiemacht, omdat hij jou als persoon volgt',
+            'Hij staat er echt achter, want hij doet wat jullie hebben afgesproken',
+            'Hij doet wat moet, maar het project is niet van hem geworden',
+            'Hij is tegen het project en probeert het op deze manier te stoppen',
+            'Hij doet het voor jou, omdat hij jou als persoon hoog heeft zitten',
           ],
-          answer: 'Meegaandheid: doen wat gevraagd is, met zo min mogelijk moeite',
-          why: 'Bij commitment had hij ook opgelost waar niemand om vroeg. Het minimum doen is meegaandheid.',
+          answer: 'Hij doet wat moet, maar het project is niet van hem geworden',
+          why: 'Wie ergens achter staat, wil dat het lukt en had je over die kolom verteld. Hij werkt je niet tegen, want de lijst is ingevuld. Dit heet meegaandheid. Vraag hem wat hij zelf aan de lijst zou willen hebben.',
         },
         {
-          q: 'Waarom maakt het je zwakker als je te vaak het gezag van de sponsor leent?',
+          q: 'Bij elk verzoek zeg je tegen de ploegleiders: “De directeur wil dit.” In het begin werkt dat goed. Waarom kun je het toch beter niet te vaak doen?',
           options: [
-            'Het slijt bij elk gebruik, en je wordt een boodschapper',
-            'Sponsors hebben op de werkvloer geen formeel gezag, dus het werkt niet',
-            'Het project wordt duurder omdat elk verzoek een extra overleg kost',
-            'Je raakt je eigen deskundigheidsmacht kwijt zodra je positiemacht gebruikt',
+            'Mensen gaan je zien als doorgeefluik en luisteren niet meer naar jou',
+            'De directeur heeft op de werkvloer officieel niets te zeggen',
+            'Het project wordt duurder, omdat de directeur bij de overleggen moet zijn',
+            'Je vergeet je eigen vakkennis als je zo vaak de directeur noemt',
           ],
-          answer: 'Het slijt bij elk gebruik, en je wordt een boodschapper',
-          why: 'Geleende positiemacht raakt op, en mensen leren op de sponsor te wachten in plaats van naar jou te luisteren.',
+          answer: 'Mensen gaan je zien als doorgeefluik en luisteren niet meer naar jou',
+          why: 'Ze doen het voor de directeur en niet voor jou. Is hij er even niet, dan gebeurt er niets, en bij een vraag lopen ze langs je heen naar hem. Leg liever uit wat het hun oplevert, en bewaar zijn naam voor als het echt nodig is.',
         },
         {
           q: 'Je bent teamcaptain. Wat geeft je de meest blijvende invloed op je team?',
@@ -150,47 +152,46 @@ export default {
             'Bepalen wie de leuke klussen krijgt, als beloning',
           ],
           answer: 'Wat je weet en hoe je met mensen omgaat: persoonlijke macht',
-          why: 'De titel van captain draagt weinig positiemacht. Persoonlijke macht blijft werken als de titel dat niet doet.',
+          why: 'Een captain is geen echte baas, dus de titel dwingt weinig af. Klussen verdelen of mensen melden werkt zolang je dat mag. Weet je veel en ga je goed met mensen om, dan luisteren ze ook nog als je geen captain meer bent.',
         },
         {
           kind: 'all',
-          q: 'Wat is waar voor een junior consultant in een klantteam? Kies alle juiste antwoorden.',
+          q: 'Je bent een jonge consultant in een team van de klant. Je sponsor is de directeur. Welke uitspraken over jouw invloed kloppen? Kies alle juiste antwoorden.',
           options: [
-            'Je titel geeft je legitieme macht over de mensen in het klantteam',
-            'Een stakeholder rapporteert niet aan jou',
-            'Informatiemacht komt uit het recht om te besluiten',
-            'Het gezag van je sponsor slijt als je het gebruikt',
-            'Een mail van de sponsor levert je commitment op in plaats van meegaandheid',
+            'Door je functie mag je de mensen in het team opdrachten geven',
+            'De mensen in het team hoeven niet te doen wat jij zegt',
+            'Weten wat er speelt geeft je het recht om te besluiten',
+            'Noem je steeds de directeur, dan helpt dat elke keer minder',
+            'Als de directeur het team mailt, doet iedereen het graag',
           ],
           answers: [
-            'Een stakeholder rapporteert niet aan jou',
-            'Het gezag van je sponsor slijt als je het gebruikt',
+            'De mensen in het team hoeven niet te doen wat jij zegt',
+            'Noem je steeds de directeur, dan helpt dat elke keer minder',
           ],
-          why: 'Je hebt geen positiemacht en het geleende gezag raakt op. Informatiemacht komt uit feiten die een ander nodig heeft, en een opdracht via de sponsor levert meegaandheid op, geen commitment.',
+          why: 'Je bent niet hun baas, dus je moet mensen meekrijgen. Dreigen met de directeur werkt misschien één keer; daarna gaan mensen je ontlopen. Na een mail van hem doen ze wat moet, maar niet omdat ze het zelf willen.',
         },
         {
           kind: 'match',
-          q: 'Koppel elk gedrag aan de macht die het opbouwt.',
+          q: 'Ook zonder hoge functie kun je invloed opbouwen: met wat je kunt, met wie je bent en met wat je weet. Koppel elk gedrag aan de soort macht die ervan groeit.',
           pairs: [
             [
               'Je legt een methode zo uit dat iedereen hem snapt',
-              'Deskundigheidsmacht',
+              'Deskundigheidsmacht: mensen zien dat je je vak kent',
             ],
             [
               'Je houdt je woord, ook bij kleine toezeggingen',
-              'Referentiemacht',
+              'Referentiemacht: mensen vertrouwen je als persoon',
             ],
             [
               'Je weet als eerste wat de klant volgende maand wil bestellen',
-              'Informatiemacht',
+              'Informatiemacht: jij hebt nieuws dat anderen nodig hebben',
             ],
           ],
-          why: 'Kunde die anderen kunnen zien is deskundigheid, een woord dat je houdt bouwt referentie en feiten die een ander nodig heeft geven informatiemacht.',
+          why: 'Kun je iets goed uitleggen, dan komen mensen met vakvragen naar je toe. Doe je wat je belooft, dan willen ze met je werken. En weet jij eerder dan de planner wat de klant wil, dan heeft hij jou nodig.',
         },
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Een ploegleider die niet aan jou rapporteert vindt je meting overbodig. Wat is de beste manier om zijn commitment te krijgen?',
           options: [
             'Zijn eigen storingen in je meting laten zien en hem vragen mee te kijken',
@@ -199,8 +200,7 @@ export default {
             'Hem uitgebreid prijzen om zijn werk en het onderwerp daarna een tijd laten rusten',
           ],
           answer: 'Zijn eigen storingen in je meting laten zien en hem vragen mee te kijken',
-          close: 'De sponsor vragen om de meting verplicht te stellen voor de hele ploeg, zodat niemand eronderuit kan',
-          why: 'Zijn eigen cijfers en zijn eigen vraag geven commitment. Via de sponsor krijg je hooguit meegaandheid en leen je gezag dat opraakt.',
+          why: 'Ziet hij zijn eigen storingen in je cijfers, dan helpt de meting hem ook. Wie zelf meekijkt, wil weten wat eruit komt. Moet het van de sponsor of de directeur, dan doet hij wat moet en stopt hij zodra niemand meer kijkt.',
         },
       ],
       situation: {
@@ -259,7 +259,7 @@ export default {
       title: 'Overtuigen, eerlijk gebruikt',
       pre: [
         {
-          q: 'Je wilt dat ploegleiders een nieuw bord voor de start van de dienst gaan gebruiken. Welke zin gebruikt sociaal bewijs?',
+          q: 'Je wilt dat ploegleiders een nieuw bord gebruiken. Mensen doen eerder iets als anderen zoals zij het ook doen: dat heet sociaal bewijs. Welke zin maakt daar gebruik van?',
           options: [
             '“De plantmanager heeft dit bord vanaf maandag verplicht gesteld voor de hele fabriek.”',
             '“Ploeg B en C gebruiken het al een maand en dragen nu in de helft van de tijd over.”',
@@ -267,13 +267,14 @@ export default {
             '“Ik heb vorige maand je overdracht van de nachtploeg geregeld, dus doe me nu een plezier en gebruik dit bord.”',
           ],
           answer: '“Ploeg B en C gebruiken het al een maand en dragen nu in de helft van de tijd over.”',
-          why: 'Sociaal bewijs: mensen volgen wat vergelijkbare anderen doen. De andere zinnen leunen op gezag, schaarste en wederkerigheid.',
+          why: 'Ploeg B en C doen hetzelfde werk, dus wat bij hen lukt, kan hier ook lukken. De andere zinnen werken anders. Verplicht stellen is dwang, “maar drie borden” maakt het bord schaars, en de zin over de nachtploeg vraagt iets terug voor een gunst.',
         },
       ],
       parts: [
         {
           id: 'seven',
           title: 'Zeven principes',
+          model: { id: 'pm.lead.persuade.seven', after: 0 },
           teach: [
             'Robert Cialdini beschreef in Influence (1984) zes principes die mensen ja laten zeggen: wederkerigheid (reciprocity), commitment en consistentie, sociaal bewijs (social proof), gezag (authority), sympathie (liking) en schaarste (scarcity). In Pre-Suasion (2016) voegde hij een zevende toe, eenheid (unity): het gevoel van “wij”, van bij dezelfde groep horen.\n\nWederkerigheid is de sterke neiging om terug te geven wat je krijgt. Commitment en consistentie: wie iets in het openbaar heeft gezegd, handelt er meestal naar. Vraag een toezegging dus in het teamoverleg, waar anderen meeluisteren.',
           ],
@@ -350,7 +351,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Bij een voedingsmiddelenfabriek wil je dat de nachtploeg een nieuwe checklist voor de overdracht probeert. De ploegleider van de nacht, Mo, is niet overtuigd: “Weer een formulier.”\n\nWelk principe past? Niet gezag: de nachtploeg is gewend aan regels van dagmensen en zet zich daartegen af. Sociaal bewijs van collega’s: de late ploeg gebruikte de checklist drie weken en ging van vijf naar twee opstartproblemen per week. Eenheid: “we willen allemaal minder telefoontjes om drie uur ’s nachts.”\n\nWat je doet: je vraagt de ploegleider van de late dienst Mo bij de overdracht van 22.00 uur door de checklist te loodsen, laat de telling van voor en na zien, en vraagt Mo het twee weken te proberen en aan te passen wat niet past. Waar, van collega tot collega, en zijn keuze.',
+            text: 'Bij een voedingsmiddelenfabriek wil je dat de nachtploeg een nieuwe checklist voor de overdracht probeert. De ploegleider van de nacht, Mo, is niet overtuigd: “Weer een formulier.”\n\nWelk principe past? Niet gezag: de nachtploeg is gewend aan regels van dagmensen en zet zich daartegen af. Sociaal bewijs van collega’s: de late ploeg gebruikte de checklist drie weken en ging van vijf naar twee opstartproblemen per week. Eenheid: “we willen allemaal minder telefoontjes om drie uur ’s nachts.”\n\nWat je doet om Mo mee te krijgen: je vraagt de ploegleider van de late dienst Mo bij de overdracht van 22.00 uur door de nieuwe checklist te loodsen, laat de opstartproblemen van de late ploeg van voor en na zien, en vraagt Mo het twee weken te proberen en aan te passen wat niet past. Waar, van collega tot collega, en zijn keuze.',
+            split: 'Wat je doet om Mo',
           },
           ask: [
             'r5',
@@ -361,40 +363,40 @@ export default {
       said: 'Wat je hoort in projecten: “Als het op lijn 2 werkt, laat me dan lijn 2 zien.”',
       recall: [
         {
-          q: 'Welk principe voegde Cialdini in 2016 toe aan de oorspronkelijke zes?',
+          q: 'Cialdini beschreef eerst zes principes waarmee je mensen overtuigt. In 2016 kwam er een zevende bij: mensen helpen eerder iemand die bij hun eigen groep hoort. Welke zin maakt daar gebruik van?',
           options: [
-            'Schaarste: wat zeldzaam is lijkt meer waard',
-            'Wederkerigheid: we geven terug wat we krijgen',
-            'Sympathie: we zijn het makkelijker eens met mensen die we aardig vinden',
-            'Eenheid: een gedeeld gevoel van “wij”',
+            '“Er zijn nog maar twee plekken vrij in de proef.”',
+            '“Ik heb jou vorige week ook geholpen.”',
+            '“Je weet dat ik je een fijne collega vind.”',
+            '“Wij van de nachtploeg lossen dit samen op.”',
           ],
-          answer: 'Eenheid: een gedeeld gevoel van “wij”',
-          why: 'Eenheid kwam met Pre-Suasion (2016); de andere drie stonden al in Influence (1984).',
+          answer: '“Wij van de nachtploeg lossen dit samen op.”',
+          why: '“Wij van de nachtploeg” zegt: we horen bij elkaar. Cialdini noemt dat eenheid. Het is meer dan iemand aardig vinden. Gebruik het alleen als je echt bij de groep hoort, want anders prikken mensen erdoorheen.',
         },
         {
-          q: 'Waarom zie je de principes van Cialdini als neigingen en niet als knoppen die altijd werken?',
+          q: 'Cialdini beschreef wat mensen helpt overtuigen, zoals zeggen dat anderen het ook doen. Een collega denkt dat dit bij iedereen werkt. Wat is het beste antwoord?',
           options: [
-            'Omdat ze in de praktijk vooral bij verkoop en reclame werken, en weinig bij samenwerking in fabrieken',
-            'Omdat bekende onderzoeken soms zwak of niet repliceerden, en het effect per situatie verschilt',
-            'Omdat Cialdini in 2016 erkende dat de eerste zes principes niet meer opgaan',
-            'Omdat ze niet meer werken zodra mensen ervan gehoord hebben, en de meeste managers kennen ze al',
+            'Het werkt vooral bij verkoop en reclame, en in een fabriek merk je er bijna niets van',
+            'Het werkt soms: bij nieuw onderzoek was het effect vaak kleiner, en het verschilt per situatie',
+            'Het werkt niet meer, want Cialdini heeft zijn eerste zes principes in 2016 ingetrokken',
+            'Het werkt niet meer, want de meeste managers kennen het nu en trappen er niet meer in',
           ],
-          answer: 'Omdat bekende onderzoeken soms zwak of niet repliceerden, en het effect per situatie verschilt',
-          why: 'Het handdoekenonderzoek is het klassieke voorbeeld: een mislukte replicatie, daarna een klein effect in een meta-analyse.',
+          answer: 'Het werkt soms: bij nieuw onderzoek was het effect vaak kleiner, en het verschilt per situatie',
+          why: 'Een bekend voorbeeld is een kaartje in een hotel: “de meeste gasten gebruiken hun handdoek vaker”. Dat hielp in het eerste onderzoek, maar bij een herhaling elders niet. Gebruik zo’n principe dus als een goede kans en niet als een knop.',
         },
         {
-          q: '“Het hele MT is al akkoord,” zeg je, maar twee van hen zijn het nog niet gevraagd. Wat is dit?',
+          q: 'Je wilt dat een manager akkoord gaat. Je zegt: “De rest van het managementteam is al akkoord.” Maar twee van hen heb je nog niets gevraagd. Hoe noem je dit?',
           options: [
-            'Sociaal bewijs, eerlijk gebruikt, omdat de meesten akkoord zijn',
-            'Eenheid, omdat het naar het team als geheel verwijst',
-            'Manipulatie: vals sociaal bewijs',
-            'Gezag, omdat het naar managers verwijst',
+            'Eerlijk overtuigen, want de meesten zijn echt akkoord',
+            'Teamgevoel gebruiken, want je noemt het hele team',
+            'Manipuleren, want hij beslist op iets wat niet waar is',
+            'Gezag gebruiken, want je beroept je op andere managers',
           ],
-          answer: 'Manipulatie: vals sociaal bewijs',
-          why: 'Het is niet waar, en ze zouden niet instemmen als ze het wisten. Dat is de grens.',
+          answer: 'Manipuleren, want hij beslist op iets wat niet waar is',
+          why: 'Zeggen dat anderen akkoord zijn, mag als het klopt. Hier klopt het niet, en als hij dat wist, zou hij misschien anders kiezen. Praat hij straks met een van die twee, dan gelooft hij je ook de volgende keer niet meer.',
         },
         {
-          q: 'Welke toets scheidt overtuigen van manipulatie?',
+          q: 'Je wilt iemand overtuigen zonder hem te manipuleren. Welke vraag stel je jezelf om dat te controleren?',
           hint: 'Probeer elke toets op een boodschap die werkt maar mensen beetneemt. Welke vangt dat?',
           options: [
             'Is het waar, en zou hij instemmen als hij wist wat je deed?',
@@ -403,11 +405,11 @@ export default {
             'Gebruik je een van de zeven principes van Cialdini, in plaats van een eigen truc?',
           ],
           answer: 'Is het waar, en zou hij instemmen als hij wist wat je deed?',
-          why: 'Snelheid, eerder succes of een erkend principe maken een tactiek niet eerlijk; waarheid en openheid wel.',
+          why: 'Zou hij boos zijn als hij wist wat je deed, dan klopt er iets niet. Een truc kan snel een ja opleveren of vaker gewerkt hebben, en toch niet eerlijk zijn. Ook een principe van Cialdini kun je met een leugen gebruiken.',
         },
         {
           kind: 'match',
-          q: 'Koppel elk principe aan wat het zegt.',
+          q: 'Cialdini beschreef principes waardoor mensen zich laten overtuigen. Koppel elk principe aan wat het zegt.',
           pairs: [
             [
               'Sociaal bewijs',
@@ -430,25 +432,24 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Je wilt dat een planningsteam een nieuw weekformulier probeert. Welke zinnen zijn eerlijk overtuigen? Kies alle juiste antwoorden.',
+          q: 'Je wilt dat een planningsteam een nieuw weekformulier probeert. Je mag ze overtuigen, maar alleen met dingen die waar zijn. Wat mag je zeggen? Kies alle juiste antwoorden.',
           options: [
-            'De andere teams hebben al ja gezegd en jullie staan achter (terwijl dat niet zo is)',
-            'Het team van regio Noord werkt er al een tijd mee; hun planner vertelt graag hoe het ging',
-            'Je moet vandaag meedoen, want morgen is de proef vol (terwijl er geen grens is)',
-            'Zo werken veel Lean-organisaties, en hier is onze eigen meting erbij',
-            'Wij als team willen allemaal minder gedoe met dit weekformulier',
+            '“De andere teams doen al mee”, terwijl je die nog niet hebt gevraagd',
+            '“De planner van regio Noord werkt er al mee, bel hem gerust”, en dat klopt',
+            '“Vul het formulier vandaag in, morgen is de proef vol”, terwijl er plek genoeg is',
+            '“Hier zijn de cijfers van onze eigen proef”, en die laat je zien',
+            '“Jullie wilden minder invulwerk, dit scheelt een uur”, en dat is gemeten',
           ],
           answers: [
-            'Het team van regio Noord werkt er al een tijd mee; hun planner vertelt graag hoe het ging',
-            'Zo werken veel Lean-organisaties, en hier is onze eigen meting erbij',
-            'Wij als team willen allemaal minder gedoe met dit weekformulier',
+            '“De planner van regio Noord werkt er al mee, bel hem gerust”, en dat klopt',
+            '“Hier zijn de cijfers van onze eigen proef”, en die laat je zien',
+            '“Jullie wilden minder invulwerk, dit scheelt een uur”, en dat is gemeten',
           ],
-          why: 'Echt sociaal bewijs dat de ander kan navragen, gezag met data en een gedeeld doel zijn waar. Een verzonnen akkoord en een nepdeadline houden geen stand als de ander ze doorziet.',
+          why: 'De planner bellen, de cijfers bekijken en het uur natellen: dat kan het team allemaal zelf doen. Een verzonnen einddatum en verzonnen ja’s komen vroeg of laat uit. Daarna geloven ze je ook niet meer als je wel gelijk hebt.',
         },
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Een onderhoudsmonteur twijfelt of hij de nieuwe storingskaart wil gebruiken. Wat is de beste manier om hem eerlijk te overtuigen?',
           options: [
             'Hem laten praten met een monteur van een andere lijn die de kaart al gebruikt',
@@ -457,7 +458,6 @@ export default {
             'Hem het ene compliment na het andere geven tot hij uiteindelijk ja zegt op de kaart',
           ],
           answer: 'Hem laten praten met een monteur van een andere lijn die de kaart al gebruikt',
-          close: 'Hem laten horen dat de directeur wil dat monteurs de kaart gebruiken',
           why: 'Een vakgenoot die het echt gebruikt is waar en na te vragen. Het gezag van de directeur geeft meegaandheid, schaarste zonder grond en complimenten om een ja zijn manipulatie.',
         },
       ],
@@ -581,6 +581,7 @@ export default {
         {
           id: 'map',
           title: 'Eerst in kaart brengen',
+          model: { id: 'pm.lead.influence.map', after: 0 },
           teach: [
             'Eerst in kaart brengen, dan bewegen. Een stakeholderkaart zet iedereen op twee assen: invloed op je project, van laag naar hoog, en houding, van tegen tot voor. Tien tot vijftien namen is normaal voor één project.\n\nWin eerst degene met veel invloed die nog neutraal is en naar wie anderen luisteren: vaak een gerespecteerde ploegleider, niet de hoogste in rang. Houd je sponsor, de senior manager die het project liet starten en erachter staat, achter de hand: elke keer dat je hem inzet, kost dat goodwill.',
           ],
@@ -621,27 +622,27 @@ export default {
       said: 'Wat je hoort in projecten: “Als Ans zegt dat het werkt, gaat de rest van de afdeling wel mee.”',
       recall: [
         {
-          q: 'Je wilt twee uur van een planner die niet voor je werkt. Wat is bij invloed zonder macht je “valuta”?',
+          q: 'Je hebt twee uur nodig van een planner die niet voor je werkt. Waarmee krijg je hem het best zover?',
           hint: 'Vraag bij elke optie waarom een planner met een volle week ja zou zeggen.',
           options: [
             'Het formele recht om hem iets te vragen, via je rol in het project',
-            'Iets wat hij waardeert en wat jij kunt bieden',
+            'Iets wat hij waardeert en wat jij kunt bieden, zoals hulp',
             'Het projectbudget dat je aan zijn afdeling kunt toewijzen',
             'De steun van je sponsor, die je inroept als je vastzit',
           ],
-          answer: 'Iets wat hij waardeert en wat jij kunt bieden',
-          why: 'Hulp, informatie, zichtbaarheid of tijdwinst: je ruilt wat hij waardeert voor wat jij nodig hebt.',
+          answer: 'Iets wat hij waardeert en wat jij kunt bieden, zoals hulp',
+          why: 'Je ruilt: hij geeft tijd en jij geeft iets terug, zoals hulp, informatie of minder werk later. Dat heet je valuta. Zo levert het hem ook iets op. De steun van je sponsor is beter als jullie er samen niet uitkomen, want die voelt al snel als dwang.',
         },
         {
-          q: 'Je wilt een verandering doorvoeren en hebt niet genoeg tijd voor iedereen. Wie probeer je meestal als eerste te winnen?',
+          q: 'Een ziekenhuis gaat operaties anders inplannen. Jij moet mensen meekrijgen, en hebt vandaag tijd voor één gesprek. Met wie praat je?',
           options: [
-            'De hoogste in rang in de kamer, omdat de rest van het team zijn voorbeeld volgt',
-            'De luidste criticus, omdat de rest meegaat als hij draait',
-            'Degene met veel invloed die nog neutraal is en naar wie anderen luisteren',
-            'De mensen die al voor zijn, omdat dat de snelste winst is',
+            'De directeur, die de meeste invloed heeft en het plan bedacht',
+            'De chirurg, die in het overleg fel tegen het plan was',
+            'De verpleegkundige die twijfelt, en naar wie collega’s luisteren',
+            'De nieuwe planner, die het plan meteen goed vond',
           ],
-          answer: 'Degene met veel invloed die nog neutraal is en naar wie anderen luisteren',
-          why: 'Die is nog te bewegen en neemt anderen mee; voorstanders heb je al en luide critici draaien zelden als eerste.',
+          answer: 'De verpleegkundige die twijfelt, en naar wie collega’s luisteren',
+          why: 'Zij heeft nog geen kant gekozen, dus een goed gesprek kan haar winnen. Daarna gaan haar collega’s makkelijker mee. De directeur en de planner heb je al. De chirurg heeft ook invloed, maar wie zo fel tegen is, draait meestal niet als eerste.',
         },
         {
           q: 'Waarom praat je vóór een groepsoverleg één-op-één met de belangrijkste mensen?',
@@ -652,7 +653,7 @@ export default {
             'Mensen veranderen zelden in het openbaar van standpunt, en niemand wil voor collega’s overvallen worden',
           ],
           answer: 'Mensen veranderen zelden in het openbaar van standpunt, en niemand wil voor collega’s overvallen worden',
-          why: 'Eén-op-één kunnen ze vragen stellen en meedenken; in een groep gaan ze verdedigen.',
+          why: 'Zegt iemand in de groep dat hij tegen is, dan komt hij daar moeilijk van terug. Met z’n tweeën kan hij zijn twijfel noemen, en kun jij je plan nog aanpassen. Je doet het dus niet om iemand voor het blok te zetten.',
         },
         {
           q: 'Je bent de jongste in de kamer. Wat bouwt het snelst geloofwaardigheid op?',
@@ -664,7 +665,7 @@ export default {
             'Het eens zijn met de hoogste in rang, zodat hij je steunt',
           ],
           answer: 'Kloppende cijfers en doen wat je zei, wanneer je het zei',
-          why: 'Senioren beoordelen je op betrouwbaarheid en precisie, en dat krijg je niet door leeftijd maar door werk.',
+          why: 'Klopt je getal en ligt het er op de dag die je noemde, dan vertrouwen ze je de volgende keer ook. Moeilijke termen of bekende klanten zeggen nog niet dat ze op jou kunnen rekenen.',
         },
         {
           kind: 'all',
@@ -685,11 +686,11 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke valuta aan een voorbeeld van wat je een stakeholder kunt bieden.',
+          q: 'Je hebt een planner nodig die niet voor jou werkt. Hij helpt je eerder als jij ook iets voor hem doet. Dat kan op vier manieren. Koppel elke manier aan een voorbeeld.',
           pairs: [
             [
               'Hulp',
-              'Je neemt de weekrapportage van een planner over',
+              'Je helpt een planner die vastloopt in zijn planbestand',
             ],
             [
               'Informatie',
@@ -701,15 +702,14 @@ export default {
             ],
             [
               'Tijdwinst',
-              'Je zet de data klaar die een planner anders met de hand verzamelt',
+              'Je schrapt een dubbele invoer, zodat een planner elke week twee uur overhoudt',
             ],
           ],
-          why: 'Valuta is alles wat de ander waardeert en wat jij kunt geven: werk uit handen nemen, nieuws vooraf, erkenning bij de directie en tijd besparen.',
+          why: 'Iedereen vindt iets anders waardevol. De een wil van vervelend werk af, de ander wil dat de directie ziet wat hij doet. Vraag dus eerst waar hij mee zit, en kies dan wat je aanbiedt.',
         },
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Je wilt dat een planner een voorstel in het groepsoverleg steunt, maar die twijfelt nog. Wat is de beste voorbereiding?',
           options: [
             'Vooraf onder vier ogen vragen wat ja zeggen oplevert en je voorstel daarop afstemmen',
@@ -718,7 +718,6 @@ export default {
             'Het voorstel vooraf per mail rondsturen met een vraag om eventuele tegenwerpingen',
           ],
           answer: 'Vooraf onder vier ogen vragen wat ja zeggen oplevert en je voorstel daarop afstemmen',
-          close: 'De sponsor vragen het voorstel in het overleg te steunen, zodat de planner de steun ziet',
           why: 'Alleen kan de planner twijfels uiten en meedenken, in de groep gaat de planner zich verdedigen. Gezag van de sponsor geeft hooguit meegaandheid en leent krediet.',
         },
       ],
@@ -778,7 +777,7 @@ export default {
             'De mening van de grootste klant, omdat die de verandering uiteindelijk betaalt',
           ],
           answer: 'Het informele netwerk: bij wie mensen om advies gaan, en wie ze vertrouwen',
-          why: 'Formeel gezag keurt goed; het informele netwerk bepaalt of mensen echt meegaan.',
+          why: 'De plantmanager kan ja zeggen, terwijl iedereen eerst bij een ervaren monteur vraagt wat die ervan vindt. Weet je wie dat is, dan praat je ook met hem. Dat staat niet in een organogram.',
         },
       ],
       parts: [
@@ -801,6 +800,7 @@ export default {
         {
           id: 'rings',
           title: 'Een coalitie in ringen',
+          model: { id: 'pm.lead.coalition.rings', after: 0 },
           teach: [
             'Een coalitie is een groep mensen die samen achter de verandering staan, zodat die niet aan jou of aan één sponsor hangt. Bouw hem in ringen: eerst twee of drie gerespecteerde mensen die het plan mee vormgeven, dan hun netwerken.\n\nJohn Kotter noemt de versie aan de top een leidende coalitie (guiding coalition). Hier gaat het om het mensenwerk: wie doet mee, in welke volgorde, en wat levert het elk op.',
           ],
@@ -874,16 +874,16 @@ export default {
       said: 'Wat je hoort in projecten: “Officieel beslist hij. In de praktijk gebeurt er niks zonder Gerda.”',
       recall: [
         {
-          q: 'Je wilt weten wie bij een verandering echt gewicht in de schaal legt. Wat laat het adviesnetwerk je zien?',
+          q: 'Je wilt weten naar wie mensen in een fabriek echt luisteren. Je vraagt iedereen: “Bij wie vraag jij raad als je vastloopt in je werk?” Van de antwoorden maak je een tekening. Wat zie je daarop?',
           hint: 'Bedenk wat je mensen zou moeten vragen om dit netwerk te kunnen tekenen.',
           options: [
-            'Wie volgens het organogram formeel aan wie rapporteert',
-            'Bij wie mensen echt aankloppen voor hulp bij hun werk',
-            'Welke managers in de stuurgroep zitten',
-            'Welke afdelingen het meeste budget en de meeste mensen hebben',
+            'Wie de baas is van wie, volgens de officiële afspraken',
+            'Welke mensen veel invloed hebben, ook zonder hoge functie',
+            'Welke managers er in de stuurgroep van het project zitten',
+            'Welke afdelingen het meeste geld en de meeste mensen hebben',
           ],
-          answer: 'Bij wie mensen echt aankloppen voor hulp bij hun werk',
-          why: 'Krackhardt en Hanson onderscheidden het adviesnetwerk en het vertrouwensnetwerk van het formele organogram.',
+          answer: 'Welke mensen veel invloed hebben, ook zonder hoge functie',
+          why: 'Noemen tien mensen dezelfde planner, dan telt zijn mening voor die tien. Is hij tegen je plan, dan merk je dat overal. In het organogram zie je dat niet, want daar is hij gewoon een planner. Zo’n tekening heet een adviesnetwerk.',
         },
         {
           q: 'Een manager met de macht om je project te stoppen heeft ertegen besloten. Welke zet werkt meestal averechts?',
@@ -894,44 +894,44 @@ export default {
             'Achter zijn rug naar zijn baas stappen zonder het hem te zeggen',
           ],
           answer: 'Achter zijn rug naar zijn baas stappen zonder het hem te zeggen',
-          why: 'Het bevestigt zijn slechtste beeld van het project en maakt van een blokkeerder een vijand.',
+          why: 'Zijn baas belt hem toch, en dan hoort hij dat je hem bent gepasseerd. Daarna werkt hij je tegen, ook op punten waar jullie het eens waren. Naar zijn baas gaan kan wel, als je het hem vooraf zegt.',
         },
         {
-          q: 'Waarom bouw je een coalitie in plaats van te leunen op één sterke sponsor?',
+          q: 'Een directeur steunt jouw verandering volledig. Toch zoek je ook drie andere gerespecteerde mensen die er openlijk voor zijn. Waarom?',
           hint: 'Stel je het project over een jaar voor. Wat kan er eromheen anders zijn?',
           options: [
-            'Zodat de verandering niet hangt aan één persoon die kan vertrekken of afhaken',
-            'Omdat sponsors een project meestal niet in hun eentje mogen steunen',
-            'Omdat meerdere sponsors de kosten over afdelingen kunnen spreiden',
-            'Zodat je de gesprekken met critici kunt overslaan',
+            'Dan gaat de verandering door als de directeur vertrekt of afhaakt',
+            'Een directeur mag een verandering meestal niet in zijn eentje steunen',
+            'Met meer steun kun je de kosten over meer afdelingen verdelen',
+            'Met meer steun hoef je niet meer met critici te praten',
           ],
-          answer: 'Zodat de verandering niet hangt aan één persoon die kan vertrekken of afhaken',
-          why: 'Sponsors wisselen van baan en prioriteit; een coalitie houdt de verandering levend.',
+          answer: 'Dan gaat de verandering door als de directeur vertrekt of afhaakt',
+          why: 'Een directeur kan een andere baan krijgen of andere dingen belangrijker gaan vinden. Staat hij alleen, dan stopt je verandering op die dag. Met drie anderen erbij blijft er iemand die het verdedigt.',
         },
         {
-          q: 'Je sponsor lijkt minder betrokken. Welk teken wijst erop dat hij wegzakt?',
+          q: 'Je sponsor is de directeur die jouw project steunt. Je bent bang dat hij het project minder belangrijk gaat vinden. Welk signaal wijst daar het sterkst op?',
           options: [
             'Hij stelt in de stuurgroep ineens veel lastigere vragen over de cijfers',
             'Hij wil de data voortaan vóór het overleg zien',
-            'Afgezegde één-op-ééns en stuurgroepen die naar een plaatsvervanger gaan',
+            'Hij zegt jullie gesprekken af en stuurt een ander naar de stuurgroep',
             'Hij vraagt je het project aan de directie te presenteren',
           ],
-          answer: 'Afgezegde één-op-ééns en stuurgroepen die naar een plaatsvervanger gaan',
-          why: 'Lastige vragen tonen interesse. Zijn tijd kwijtraken laat zien dat het project op zijn lijst zakt.',
+          answer: 'Hij zegt jullie gesprekken af en stuurt een ander naar de stuurgroep',
+          why: 'Waar iemand zijn tijd aan geeft, vindt hij belangrijk. Zegt hij steeds af, dan gaat iets anders voor. Lastige vragen, vooraf cijfers willen zien en jou bij de directie laten presenteren kosten hem juist tijd: hij is er nog mee bezig.',
         },
         {
           kind: 'order',
-          q: 'Zet in de goede volgorde hoe je een coalitie opbouwt.',
+          q: 'Je wilt een grote verandering doorvoeren en zoekt mensen die er openlijk voor zijn. Je kent de organisatie nog niet goed. Zet de stappen in volgorde.',
           items: [
-            'Uitzoeken bij wie mensen voor advies en vertrouwen aankloppen',
-            'Twee of drie gerespecteerde mensen het plan laten vormgeven',
-            'Hun netwerken erbij halen',
+            'Uitzoeken naar wie collega’s luisteren',
+            'Twee of drie van hen laten meedenken over het plan',
+            'Hen vragen ook hun eigen collega’s erbij te halen',
           ],
-          why: 'Je moet eerst zien wie echt gewicht heeft, dan win je een paar van hen als kern, en pas daarna groeit de kring naar hun netwerken.',
+          why: 'Naar wie mensen luisteren, zie je niet in het organogram, dus dat vraag je eerst na. Wie heeft meegedacht, vindt het ook zijn eigen plan. Daarom kan hij het daarna veel beter aan zijn collega’s vertellen dan jij.',
         },
         {
           kind: 'match',
-          q: 'Koppel elk onderdeel van politieke vaardigheid aan een voorbeeld.',
+          q: 'Om in een organisatie iets voor elkaar te krijgen, heb je volgens onderzoeker Gerald Ferris vier vaardigheden nodig. Koppel elke vaardigheid aan een voorbeeld.',
           pairs: [
             [
               'Mensen lezen',
@@ -950,12 +950,11 @@ export default {
               'Wat je zegt komt over als gemeend en niet als een truc',
             ],
           ],
-          why: 'Ferris noemt vier delen: de situatie lezen, banden bouwen, iemand bewegen en geloofwaardig zijn.',
+          why: 'Eerst zie je wat er bij iemand speelt. Omdat je mensen al kent, kun je hem ook bereiken. Je vraag past bij wat hij zelf wil, dus luistert hij. En hij moet je geloven, want anders voelt al het andere als een truc.',
         },
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Je sponsor zegt voor de derde keer een afspraak af en laat de stuurgroep door een plaatsvervanger doen. Wat is de beste volgende stap?',
           options: [
             'Vragen of dit project nog in zijn top drie staat en dan nieuwe afspraken maken',
@@ -964,7 +963,6 @@ export default {
             'De plaatsvervanger vragen de rol van sponsor over te nemen in het project',
           ],
           answer: 'Vragen of dit project nog in zijn top drie staat en dan nieuwe afspraken maken',
-          close: 'De sponsor meteen vervangen door een tweede senior steunpilaar',
           why: 'Eerst weten of de aandacht echt weg is, en dan afspraken maken. Een tweede steunpilaar is goed als aanvulling, maar de sponsor meteen vervangen slaat die vraag over en raakt de relatie die je nog nodig hebt.',
         },
       ],
@@ -1024,6 +1022,7 @@ export default {
       title: 'Feedback die aankomt',
       pre: [
         {
+          lintOk: 'Meteen en waar de groep bij is, is de gewone fout: de les zegt snel, maar onder vier ogen; alleen de woorden verschillen.',
           q: 'Een senior manager van de klant zat tijdens je workshop steeds op zijn telefoon, en het team zag het. Wanneer geef je het best feedback?',
           options: [
             'Meteen, waar de groep bij is, nu het nog vers is',
@@ -1039,6 +1038,7 @@ export default {
         {
           id: 'sbi',
           title: 'Situatie, gedrag, impact',
+          model: { id: 'pm.lead.feedback.sbi', after: 0 },
           teach: [
             'SBI is een opbouw voor feedback van het Center for Creative Leadership: Situatie, Gedrag (Behaviour), Impact.\n\nSituatie: wanneer en waar. Gedrag: waarneembaar gedrag, dus wat een camera had opgenomen, zonder interpretatie. Impact: het effect op jou, het team of het resultaat.\n\nDaarna een vraag. “In de workshop van gisteren (S) zat je het grootste deel van het tweede uur op je telefoon (G). Twee operators zeiden daarna niks meer, omdat ze dachten dat het al besloten was (I). Wat speelde er?”',
           ],
@@ -1115,7 +1115,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'De werksessie van vanochtend bij een voedingsmiddelenbedrijf. De operationeel directeur, 55 en je sponsor, beantwoordde elke vraag die jij aan zijn teamleiders stelde. Na de vierde keer zwegen de teamleiders. Zij moeten eigenaar van de acties worden. Na de lunch spreek je de directeur even.\n\nStap 1, toestemming en zijn doel: “Mag ik iets delen van vanochtend? Het gaat erover dat de teamleiders hier eigenaar van worden, daar vroeg je me om.”\n\nStap 2, SBI. S: “Toen ik de teamleiders vroeg naar de omstellingsdata (changeover data),” G: “beantwoordde jij de eerste vier vragen zelf.” I: “Daarna zeiden Peter en Sandra niks meer, en ik heb hun commitment op de acties nodig.”\n\nStap 3, vraag en zwijg: “Hoe zag jij het?” Hij is het ermee eens, dus je biedt aan: “Zullen zij de volgende keer eerst antwoorden en jij daarna aanvullen?”',
+            text: 'De werksessie van vanochtend bij een voedingsmiddelenbedrijf. De operationeel directeur, 55 en je sponsor, beantwoordde elke vraag die jij aan zijn teamleiders stelde. Na de vierde keer zwegen de teamleiders. Zij moeten eigenaar van de acties worden. Na de lunch spreek je de directeur even.\n\nStap 1, toestemming en zijn doel: “Mag ik iets delen van vanochtend? Het gaat erover dat de teamleiders hier eigenaar van worden, daar vroeg je me om.”\n\nStap 2, de directeur vindt het goed. Je geeft feedback met SBI (situatie, gedrag, impact) op de vragen die hij voor zijn teamleiders beantwoordde. S: “Toen ik de teamleiders vroeg naar de omstellingsdata (changeover data),” G: “beantwoordde jij de eerste vier vragen zelf.” I: “Daarna zeiden de teamleiders Peter en Sandra niks meer, en ik heb hun commitment op de acties nodig.”\n\nStap 3, vraag en zwijg: “Hoe zag jij het?” Hij is het ermee eens, dus je biedt aan: “Zullen zij de volgende keer eerst antwoorden en jij daarna aanvullen?”',
+            split: 'Stap 2',
           },
           ask: [
             'r5',
@@ -1126,7 +1127,7 @@ export default {
       said: 'Wat je hoort in projecten: “Mag ik iets delen wat me vanochtend opviel? Het is klein, maar het doet ertoe voor de uitrol.”',
       recall: [
         {
-          q: 'Welke hiervan is gedrag in SBI-termen?',
+          q: 'Je geeft een collega feedback na een sessie. Je wilt iets noemen wat je echt gezien hebt, en geen oordeel over hem. Welke zin doet dat?',
           options: [
             'Je was niet geïnteresseerd in wat de operators zeiden',
             'Je bent te dominant als je een sessie leidt',
@@ -1134,10 +1135,10 @@ export default {
             'Je hebt geen respect voor het team of hun tijd',
           ],
           answer: 'Je keek tijdens de sessie vier keer op je telefoon',
-          why: 'Gedrag is waarneembaar; de rest zijn interpretaties waar mensen zich tegen verdedigen.',
+          why: 'Vier keer op een telefoon kijken had iedereen kunnen zien en tellen. Daar kan hij niet over twisten. Dat hij niet geïnteresseerd was of geen respect heeft, denk jij erbij. Daar gaat hij zich tegen verdedigen.',
         },
         {
-          q: 'Wat doe je direct nadat je de SBI hebt gegeven?',
+          q: 'Je geeft een collega feedback met SBI. Je noemt de situatie, zijn gedrag en wat dat teweegbracht. Wat doe je direct daarna?',
           options: [
             'Vragen hoe hij het zag, en luisteren',
             'Je oplossing geven, zodat hij weet wat hij moet veranderen',
@@ -1145,7 +1146,7 @@ export default {
             'De twee andere punten noemen die je opvielen, nu je toch bezig bent',
           ],
           answer: 'Vragen hoe hij het zag, en luisteren',
-          why: 'Zijn kant kan het beeld veranderen, en zo wordt een oordeel een gesprek.',
+          why: 'Misschien was er iets wat jij niet wist, zoals een telefoontje vlak ervoor. Dat hoor je alleen als je het vraagt. Geef je meteen een oplossing, dan los je misschien het verkeerde op.',
         },
         {
           q: 'Wat is de eerste stap als je feedback geeft aan een senior klant?',
@@ -1156,7 +1157,7 @@ export default {
             'Het op papier zetten, zodat het vastligt',
           ],
           answer: 'Toestemming vragen om een observatie te delen',
-          why: 'Door toestemming kiest de senior zelf om te luisteren, en dat haalt de verdediging eraf.',
+          why: 'Vraag bijvoorbeeld: “Mag ik iets delen wat me opviel?” Zegt hij ja, dan luistert hij ook. Drie complimenten vooraf maken hem juist wantrouwig, en een mail met je manager erbij voelt als een klacht.',
         },
         {
           q: 'Een senior manager gaat tegen je feedback in: “Zo ging het niet.” Wat doe je?',
@@ -1167,15 +1168,15 @@ export default {
             'Vragen wat hij zag, en naar zijn versie luisteren',
           ],
           answer: 'Vragen wat hij zag, en naar zijn versie luisteren',
-          why: 'De feiten opnieuw bevechten maakt er een wedstrijd van; zijn kijk kan je informatie geven die je miste.',
+          why: 'Herhaal je de feiten harder, dan wordt het een wedstrijd en die win je niet. Vraag je wat hij zag, dan hoor je misschien iets nieuws. Daarna kun je jouw waarneming er rustig naast leggen.',
         },
         {
           kind: 'match',
-          q: 'Koppel elke situatie aan de conclusie.',
+          q: 'Je wilt dat je feedback en complimenten aan een collega iets opleveren. Koppel elk moment of compliment aan wat erbij past.',
           pairs: [
             [
               'Vlak voordat de ander moet presenteren',
-              'Wachten tot jullie allebei rustig zijn',
+              'Nu niet: wacht tot jullie allebei rustig zijn',
             ],
             [
               'Een dag of twee na het voorval, onder vier ogen',
@@ -1190,17 +1191,17 @@ export default {
               'Bouwt krediet op voor een lastiger boodschap',
             ],
           ],
-          why: 'Feedback landt als beide kanten rustig zijn en het voorval vers is. Een compliment bouwt alleen op als het zegt wat de ander moet herhalen.',
+          why: 'Vlak voor een presentatie zit de ander vol spanning en komt je boodschap niet aan. Een dag later is er rust en weten jullie nog wat er gebeurde. En van een compliment leert iemand pas iets als hij weet wat hij goed deed.',
         },
         {
           kind: 'order',
-          q: 'Zet in de goede volgorde hoe je feedback ontvangt.',
+          q: 'Een collega zegt na je presentatie: “Je verhaal was niet zo duidelijk.” Je wilt er iets van leren en hem niet afschrikken. Zet in volgorde wat je doet.',
           items: [
-            'Bedank de gever',
-            'Vraag om een voorbeeld',
-            'Kom later terug met wat je ermee gedaan hebt',
+            'Hem bedanken dat hij het zegt',
+            'Vragen op welk moment hij het kwijtraakte',
+            'Later vertellen wat je hebt veranderd',
           ],
-          why: 'Eerst bedanken houdt de verdediging buiten. Een voorbeeld maakt het concreet, en terugkomen laat zien dat vragen loont.',
+          why: 'Met een bedankje ga je niet in de verdediging en durft hij verder te praten. Door je vraag wordt “niet zo duidelijk” iets wat je kunt verbeteren. Hoort hij later dat je er iets mee deed, dan zegt hij het de volgende keer weer.',
         },
       ],
       practice: [
@@ -1215,7 +1216,7 @@ export default {
           ],
           answer: 'Wat moet ik de volgende sessie anders doen?',
           close: 'Wat ging er volgens jou goed en wat minder goed?',
-          why: 'Een tip voor de volgende keer is concreet en veilig te geven. Naar een oordeel vragen of naar goed en slecht nodigt uit tot beleefd antwoorden.',
+          why: 'Eerlijk zijn over een ander is lastig. Een tip voor de volgende keer hoeft geen oordeel te zijn, dus die krijg je makkelijker, en je kunt er meteen iets mee. Vragen wat goed en minder goed ging, past bij iemand die je goed kent en vrijuit praat; anders krijg je vaak een beleefd antwoord.',
         },
       ],
       situation: {
@@ -1270,15 +1271,15 @@ export default {
       title: 'Geven om en uitdagen: Radical Candor',
       pre: [
         {
-          q: 'De analyse van een teamgenoot bevat een basisfout. Je mag hem graag, dus je zegt “ziet er goed uit” en verbetert het stilletjes zelf. Wat is dit in de termen van Kim Scott?',
+          q: 'Er zit een fout in de analyse van een teamgenoot die je graag mag. Je zegt “ziet er goed uit” en verbetert de fout stilletjes zelf. Hoe noemt Kim Scott dit?',
           options: [
-            'Radical Candor, omdat je de relatie beschermde',
-            'Botte agressie, omdat je achter zijn rug om ging',
-            'Ruïneuze empathie: betrokken zonder uit te dagen',
-            'Manipulatieve onoprechtheid, omdat je beleefd was',
+            'Radical Candor: je geeft om hem en zegt eerlijk wat er fout is',
+            'Botte agressie: je zegt hard wat er fout is en geeft niet om hem',
+            'Ruïneuze empathie: je geeft om hem, maar zegt niet wat er fout is',
+            'Manipulatieve onoprechtheid: je geeft niet om hem en zegt ook niets',
           ],
-          answer: 'Ruïneuze empathie: betrokken zonder uit te dagen',
-          why: 'Het voelt aardig, maar hij maakt dezelfde fout opnieuw, misschien waar de klant bij is.',
+          answer: 'Ruïneuze empathie: je geeft om hem, maar zegt niet wat er fout is',
+          why: 'Je wilt hem niet kwetsen, en dat is aardig bedoeld. Maar hij weet nu niet dat er een fout in zat en maakt hem de volgende keer weer, misschien waar de klant bij is. Ruïneus betekent dan ook: het maakt meer kapot dan het goeddoet.',
         },
       ],
       parts: [
@@ -1301,6 +1302,7 @@ export default {
         {
           id: 'quadrants',
           title: 'De vier vakken',
+          model: { id: 'pm.lead.candor.quadrants', after: 0 },
           teach: [
             'De andere drie vakken. Botte agressie (obnoxious aggression): uitdagen zonder betrokkenheid, het brute “dit is waardeloos”. Ruïneuze empathie (ruinous empathy): betrokken zonder uit te dagen, zodat iemand nooit hoort wat hem tegenhoudt. Manipulatieve onoprechtheid (manipulative insincerity): geen van beide, zoals iemand in zijn gezicht prijzen en achter zijn rug bekritiseren.\n\nScott zegt dat de meeste mensen falen door ruïneuze empathie, niet door agressie. Junioren die aardig gevonden willen worden, en nieuwe teamcaptains, hebben er extra last van.',
           ],
@@ -1362,7 +1364,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Je bent captain van je eigen consultancyteam. Sanne, een collega, stuurt klantrapporten vol typefouten. Je mag haar graag, zegt al weken niks en verbetert ze stilletjes. Dat is ruïneuze empathie.\n\nWat je doet: eerst vraag je zelf om kritiek in jullie wekelijkse één-op-één: “Wat kan ik beter doen als captain?” Je luistert en bedankt haar.\n\nDan de uitdaging, met je betrokkenheid hardop gezegd: “Ik wil dat je rapporten de waardering krijgen die je analyse verdient. In de laatste drie rapporten (S) stonden steeds vijf tot tien typefouten (G); de plantmanager zei er iets over tegen mij (I). Wat zou helpen?”\n\nZij stelt voor dat iemand anders elk rapport leest voordat het de deur uitgaat. Jullie spreken af een maand elkaars rapporten na te lezen.',
+            text: 'Je bent captain van je eigen consultancyteam. Sanne, een collega, stuurt klantrapporten vol typefouten. Je mag haar graag, zegt al weken niks en verbetert ze stilletjes. Dat is ruïneuze empathie.\n\nEerst vraag je zelf om kritiek in jullie wekelijkse één-op-één: “Wat kan ik beter doen als captain?” Je luistert en bedankt haar.\n\nDan de uitdaging, met je betrokkenheid hardop gezegd: “Ik wil dat je rapporten de waardering krijgen die je analyse verdient. In de laatste drie rapporten (S) stonden steeds vijf tot tien typefouten (G); de plantmanager zei er iets over tegen mij (I). Wat zou helpen?”\n\nZij stelt voor dat iemand anders elk rapport vóór verzending leest. Jullie spreken af een maand elkaars rapporten na te lezen.',
           },
           ask: [
             'r6',
@@ -1373,53 +1375,53 @@ export default {
       said: 'Wat je hoort in projecten: “Waarom heeft niemand me dit drie maanden geleden verteld?”',
       recall: [
         {
-          q: 'Wat zijn de twee assen van Radical Candor?',
+          q: 'Een leidinggevende wil goede feedback geven. Volgens Kim Scott moet je daarvoor twee dingen tegelijk doen. Samen noemt ze dat Radical Candor. Welke twee zijn dat?',
           hint: 'Een as is iets waar je meer of minder van kunt hebben. Welke twee maken of breken feedback?',
           options: [
-            'Hoe snel en hoe vaak je feedback geeft',
-            'Persoonlijk betrokken zijn en direct uitdagen',
-            'In het openbaar prijzen en onder vier ogen bekritiseren',
-            'Openheid over jezelf en nieuwsgierigheid naar de ander',
+            'Snel feedback geven en dat zo vaak mogelijk doen',
+            'Om de ander geven en eerlijk zeggen wat beter kan',
+            'Prijzen waar anderen bij zijn en kritiek geven onder vier ogen',
+            'Open zijn over jezelf en nieuwsgierig zijn naar de ander',
           ],
-          answer: 'Persoonlijk betrokken zijn en direct uitdagen',
-          why: 'Radical Candor is persoonlijk betrokken zijn en direct uitdagen, allebei hoog; de andere opties zijn geen assen van het model.',
+          answer: 'Om de ander geven en eerlijk zeggen wat beter kan',
+          why: 'Alleen aardig zijn helpt niet, want dan hoort de ander niet wat er fout gaat. Alleen eerlijk zijn voelt als een aanval. Weet de ander dat je het goed met hem meent, dan kan hij ook iets lastigs van je aannemen.',
         },
         {
-          q: 'Iemand in zijn gezicht prijzen en tegen anderen over hem klagen is…',
+          q: 'Een teamleider zegt tegen een medewerker: “Goed werk!” Daarna klaagt hij bij anderen dat het werk slecht was. Hoe noemt Kim Scott dit gedrag?',
           options: [
-            'Botte agressie, omdat de kritiek hard is',
-            'Ruïneuze empathie, omdat je zijn gevoelens in zijn gezicht spaart',
-            'Radical Candor, zolang de kritiek klopt',
-            'Manipulatieve onoprechtheid: betrokkenheid noch uitdaging',
+            'Botte agressie: hij is wel eerlijk, maar hij geeft niet om de ander',
+            'Ruïneuze empathie: hij geeft om de ander, maar hij is niet eerlijk',
+            'Radical Candor: hij geeft om de ander en hij is ook eerlijk tegen hem',
+            'Manipulatieve onoprechtheid: hij is niet eerlijk en geeft niet om hem',
           ],
-          answer: 'Manipulatieve onoprechtheid: betrokkenheid noch uitdaging',
-          why: 'Je daagt hem niet direct uit, en achter zijn rug praten is geen betrokkenheid.',
+          answer: 'Manipulatieve onoprechtheid: hij is niet eerlijk en geeft niet om hem',
+          why: 'Tegen de medewerker is hij niet eerlijk. En wie om iemand geeft, klaagt niet achter zijn rug. Het compliment is dus vooral makkelijk voor hemzelf. Hoort de medewerker het later, dan gelooft hij geen compliment meer.',
         },
         {
-          q: 'Je bent net leidinggevende en wilt een cultuur van eerlijke feedback bouwen. Wat doe je volgens Scott als eerste?',
+          q: 'Je bent net leidinggevende. Je wilt dat mensen in je team elkaar eerlijk zeggen wat beter kan, maar niemand doet dat nog. Waar begin je volgens Kim Scott mee?',
           options: [
-            'Om kritiek op jezelf vragen',
-            'Kritiek geven zolang het nog vers is',
-            'Lof geven, om krediet op te bouwen',
-            'Een kort beoordelingsgesprek inplannen met het hele team',
+            'Vragen wat jij zelf beter kunt doen',
+            'Iemand meteen zeggen wat beter kan',
+            'Iemand prijzen om wat goed ging',
+            'Het team uitleggen hoe feedback werkt',
           ],
-          answer: 'Om kritiek op jezelf vragen',
-          why: 'Zo laat je zien dat je kunt hebben wat je straks gaat geven.',
+          answer: 'Vragen wat jij zelf beter kunt doen',
+          why: 'Jij bent de baas, dus voor hen is het spannend. Vraag je er zelf om en word je niet boos, dan zien ze dat het veilig is. Geef je eerst zelf kritiek, dan leren ze vooral dat ze moeten oppassen.',
         },
         {
-          q: 'Wat is een terechte kanttekening bij Radical Candor?',
+          q: 'Radical Candor van Kim Scott betekent: om iemand geven en hem toch eerlijk zeggen wat er fout is. Je wilt dit in een training gebruiken. Welke waarschuwing is terecht?',
           options: [
-            'Googles eigen onderzoek naar zijn teams liet zien dat het vertrouwen verlaagt',
-            'Het is bedacht voor Amerikaanse start-ups en werkt niet meer zodra een bedrijf groter wordt',
-            'Het rust op ervaring, niet op onderzoek, en wordt misbruikt als vrijbrief om hard te zijn',
-            'Het verbiedt lof in het openbaar, wat goede presteerders demotiveert',
+            'Onderzoek van Google naar zijn teams liet zien dat mensen elkaar er minder door vertrouwen',
+            'Het is bedacht voor Amerikaanse start-ups en werkt niet meer als een bedrijf groter wordt',
+            'Het komt uit eigen ervaring, niet uit onderzoek, en mensen gebruiken het om bot te doen',
+            'Het verbiedt om iemand te prijzen waar anderen bij zijn, en dat maakt goede mensen onzeker',
           ],
-          answer: 'Het rust op ervaring, niet op onderzoek, en wordt misbruikt als vrijbrief om hard te zijn',
-          why: 'Scott baseerde het op ervaring, en waarschuwt zelf tegen de lezing “radical zonder care”.',
+          answer: 'Het komt uit eigen ervaring, niet uit onderzoek, en mensen gebruiken het om bot te doen',
+          why: 'Scott schreef op wat ze zelf als manager had gezien, en dat is geen bewijs. En sommige mensen onthouden alleen “zeg het eerlijk”. Dan vergeten ze het deel over om iemand geven, en blijft er botheid over.',
         },
         {
           kind: 'all',
-          q: 'Wat past bij hoe Kim Scott lof en kritiek geeft? Kies alle juiste antwoorden.',
+          q: 'Een teamlid maakte een sterk rapport met twee slordige fouten. Je volgt de aanpak van Kim Scott, die schreef over eerlijke feedback. Welke regels passen daarbij? Kies alle juiste antwoorden.',
           options: [
             'Kritiek geef je voor de hele groep, zodat iedereen ervan leert',
             'Kritiek geef je onder vier ogen',
@@ -1434,52 +1436,52 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elk vak van het model aan wat erin ontbreekt.',
+          q: 'De presentatie van een collega duurde veel te lang. Vier mensen reageren. Kim Scott let op twee dingen: geef je om de ander, en durf je eerlijk te zijn? Welke reactie hoort bij elke naam?',
           pairs: [
             [
               'Botte agressie',
-              'Persoonlijke betrokkenheid',
+              'Zegt waar iedereen bij is dat het saai was en loopt weg',
             ],
             [
               'Ruïneuze empathie',
-              'Direct uitdagen',
+              'Vindt hem zielig en zegt daarom alleen dat het goed ging',
             ],
             [
               'Manipulatieve onoprechtheid',
-              'Betrokkenheid én uitdagen',
+              'Prijst hem om zelf aardig te lijken en lacht er later om met anderen',
             ],
             [
               'Radical Candor',
-              'Niets: allebei zijn er',
+              'Zegt hem apart dat het te lang was en helpt met inkorten',
             ],
           ],
-          why: 'Botte agressie daagt uit zonder betrokkenheid, ruïneuze empathie is betrokken zonder uit te dagen, en manipulatieve onoprechtheid heeft geen van beide.',
+          why: 'Wie het bot zegt en wegloopt, is eerlijk maar geeft niet om hem. Wie hem spaart, geeft om hem maar is niet eerlijk: zo houdt hij de volgende keer weer een te lang verhaal. Wie prijst en later lacht, doet geen van beide. Alleen wie het hem apart zegt en helpt, doet het allebei.',
         },
         {
-          q: 'Wat is de toets of je Radical Candor gaf?',
+          q: 'Radical Candor van Kim Scott betekent: eerlijk zeggen wat er fout ging, terwijl de ander merkt dat je om hem geeft. Je hebt een collega zo feedback gegeven. Hoe weet je of het gelukt is?',
           options: [
-            'Of de ander het kon horen en ermee aan de slag kon',
-            'Hoe direct je de fout noemde',
-            'Of je de ander eerst had geprezen',
-            'Of de rest van het team het eerlijk vond',
+            'De collega begrijpt het en kan er iets mee doen',
+            'Je hebt de fout zo direct mogelijk benoemd',
+            'Je hebt eerst iets aardigs over zijn werk gezegd',
+            'De rest van het team vond het eerlijk van je',
           ],
-          answer: 'Of de ander het kon horen en ermee aan de slag kon',
-          why: 'Direct zijn is geen doel op zich. Het gaat erom of de kritiek aankomt en bruikbaar is, en daarvoor moet de ander merken dat je aan zijn kant staat.',
+          answer: 'De collega begrijpt het en kan er iets mee doen',
+          why: 'Je doet het om de ander te helpen, dus telt wat er bij hem aankomt. Je kunt heel direct zijn en toch niets bereiken, omdat hij alleen hoort dat je boos bent. Vraag hem dus wat hij ervan meeneemt.',
         },
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Een collega levert een rapport met een duidelijke rekenfout op de samenvattingspagina. Wat is de beste manier om het te zeggen?',
+          kind: 'best',
           options: [
-            'Je belangstelling noemen, de fout concreet aanwijzen en vragen wat zou helpen',
+            'Zeggen dat je hem wilt helpen, de fout precies aanwijzen en vragen wat hij nodig heeft',
             'De fout stilletjes verbeteren, zodat de collega zich niet druk hoeft te maken',
             'Zeggen dat het rapport slordig is en dat het zo niet kan',
             'De fout concreet aanwijzen, maar zonder te zeggen dat je het goed met de collega voorhebt',
           ],
-          answer: 'Je belangstelling noemen, de fout concreet aanwijzen en vragen wat zou helpen',
+          answer: 'Zeggen dat je hem wilt helpen, de fout precies aanwijzen en vragen wat hij nodig heeft',
           close: 'De fout concreet aanwijzen, maar zonder te zeggen dat je het goed met de collega voorhebt',
-          why: 'Betrokkenheid en een concrete aanwijzing samen zijn Radical Candor. Alleen de fout noemen mist de betrokkenheid, zwijgen mist de uitdaging, en “slordig” is een etiket.',
+          why: 'Een fout op de samenvattingspagina is pijnlijk. Zeg je erbij dat je het goed bedoelt, dan kan de collega het horen en er iets mee doen: dat is Radical Candor. Alleen de fout aanwijzen is genoeg als de collega al weet dat je aan zijn kant staat. Zwijgen helpt niet, en “slordig” is een etiket.',
         },
       ],
       situation: {
@@ -1534,7 +1536,7 @@ export default {
       title: 'Moeilijke gesprekken',
       pre: [
         {
-          q: 'Welk deel van een moeilijk gesprek bereiden de meeste mensen het minst voor, en hebben ze daarna het meest spijt van?',
+          q: 'Je hebt nog tien minuten om een moeilijk gesprek met een collega voor te bereiden. Wat bepaalt sterk hoe de rest van het gesprek loopt, terwijl mensen het vaak ter plekke verzinnen?',
           options: [
             'De feiten',
             'De openingszin',
@@ -1542,13 +1544,14 @@ export default {
             'De vergaderruimte',
           ],
           answer: 'De openingszin',
-          why: 'Mensen bereiden argumenten voor en improviseren dan de start, en die zet de toon voor alles erna.',
+          why: 'Klinkt je begin als een verwijt, dan verdedigt de ander zich en luistert hij niet meer. Schrijf je eerste zin dus vooraf op. De feiten heb je ook nodig, maar die helpen pas als de ander luistert.',
         },
       ],
       parts: [
         {
           id: 'three',
           title: 'Drie gesprekken in één',
+          model: { id: 'pm.lead.difficult.three', after: 0 },
           teach: [
             'Elk moeilijk gesprek is drie gesprekken tegelijk (Stone, Patton en Heen, Difficult Conversations, 1999).\n\nHet gesprek over wat er gebeurde: de feiten, wie gelijk heeft. Het gevoelsgesprek: boosheid, schaamte, gekwetstheid. Het identiteitsgesprek: wat zegt dit over mij? Ben ik competent? Word ik serieus genomen?\n\nOnder druk praat het identiteitsgesprek het hardst, zeker als je de jongste in de kamer bent. Je merkt het aan jezelf als de drang om gelijk te krijgen.',
           ],
@@ -1638,7 +1641,7 @@ export default {
       said: 'Wat je hoort in projecten: “Ik wil het even over maandag hebben. Volgens mij zien we het niet hetzelfde, en ik wil horen hoe jij ernaar kijkt.”',
       recall: [
         {
-          q: 'Een gesprek loopt vast omdat jij steeds in de verdediging schiet. Welk van de drie gesprekken speelt dan meestal?',
+          q: 'Stone en Heen zien in elk lastig gesprek drie gesprekken door elkaar lopen. Jij schiet steeds in de verdediging. Welk gesprek speelt dan vooral?',
           options: [
             'Het gesprek over wat er gebeurde: wie gelijk heeft over de feiten',
             'Het agendagesprek: wat er eerst besproken wordt',
@@ -1649,26 +1652,26 @@ export default {
           why: 'Als je competentie op het spel lijkt te staan, ga je verdedigen in plaats van luisteren.',
         },
         {
-          q: 'Je wilt een conflict over de planning openen zonder dat de ander zich aangevallen voelt. Hoe werkt een opening met het “derde verhaal”?',
+          q: 'Jij en een collega zijn het oneens over de planning. Je wilt het gesprek beginnen zonder dat hij zich aangevallen voelt. Stone en Heen raden aan te openen met het “derde verhaal”. Wat doe je dan?',
           options: [
-            'De situatie beschrijven zoals een neutrale buitenstaander dat zou doen',
-            'Een verhaal vertellen over een vorige klant met hetzelfde probleem',
-            'Beginnen met je eigen kijk, zodat die vanaf het begin voor iedereen helder is',
-            'Een derde citeren die het met je eens is, als steun',
+            'Vertellen wat iemand zou zien die geen partij kiest',
+            'Vertellen hoe een eerdere klant zo’n gesprek heeft opgelost',
+            'Vertellen hoe jij het ziet, zodat dat meteen duidelijk is',
+            'Vertellen dat een andere collega het met jou eens is',
           ],
-          answer: 'De situatie beschrijven zoals een neutrale buitenstaander dat zou doen',
-          why: 'Het benoemt het verschil zonder schuld, zodat jullie er allebei vanuit kunnen gaan.',
+          answer: 'Vertellen wat iemand zou zien die geen partij kiest',
+          why: 'Je zegt bijvoorbeeld: “We plannen dit allebei anders, en ik wil snappen waarom.” Daar kan hij ja op zeggen, want niemand krijgt de schuld. Begin je met jouw kant, dan gaat hij de zijne verdedigen.',
         },
         {
-          q: 'Iemands opmerking heeft je project geschaad. Waar praat je over, en waar vraag je naar?',
+          q: 'Een collega zei in de stuurgroep dat jouw cijfers niet klopten. Daardoor ligt je project stil. Je gaat met hem praten en wilt geen ruzie. Wat is de beste opening?',
           options: [
-            'Je benoemt zijn bedoeling, je vraagt naar de feiten',
-            'Je praat over jouw impact, je vraagt naar zijn bedoeling',
-            'Je praat over allebei, zodat er niks onbesproken blijft tussen jullie',
-            'Je praat over geen van beide en vraagt nergens naar, om de vrede te bewaren',
+            '“Je wilde mij zwartmaken. Klopten mijn cijfers dan niet?”',
+            '“Door je opmerking ligt mijn project stil. Wat wilde je bereiken?”',
+            '“Je wilde mij zwartmaken, en nu ligt mijn project stil.”',
+            '“Laten we het er maar niet meer over hebben, het is nu eenmaal gebeurd.”',
           ],
-          answer: 'Je praat over jouw impact, je vraagt naar zijn bedoeling',
-          why: 'De impact op jou ken je; zijn bedoeling ken je niet, dus die vraag je.',
+          answer: '“Door je opmerking ligt mijn project stil. Wat wilde je bereiken?”',
+          why: 'Wat zijn opmerking met jou deed, weet je zeker, dus dat mag je zeggen. Waarom hij het zei, weet je niet, dus dat vraag je. Vul je zijn bedoeling zelf in, dan gaat het gesprek daarover. Misschien wilde hij alleen een fout voorkomen.',
         },
         {
           q: 'Het gesprek met je klant over zijn ploegleider was lastig maar open. Hoe sluit je het goed af?',
@@ -1679,15 +1682,15 @@ export default {
             'Door te benadrukken hoe waardevol het gesprek was en hem te bedanken',
           ],
           answer: 'Met een concrete afspraak die je hardop zegt: wie doet wat wanneer',
-          why: 'Zonder uitgesproken afspraak gaan jullie allebei weg met een andere versie van wat er besloten is.',
+          why: 'Zeg je niets hardop, dan denkt hij misschien dat jij het gesprek met de ploegleider voert, en jij dat hij het doet. “Jij praat donderdag met hem, ik bel je vrijdag” laat daar geen twijfel over.',
         },
         {
           kind: 'all',
-          q: 'Welke zinnen gaan over je eigen bijdrage en niet over schuld? Kies alle juiste antwoorden.',
+          q: 'Een klus met een collega liep mis. Je bespreekt het en begint met je eigen bijdrage: wat jij zelf deed of liet liggen. Welke zinnen passen daarbij? Kies alle juiste antwoorden.',
           options: [
             'Jij draagt de schuld dat de data te laat kwam',
             'Ik heb niet gezegd wanneer ik de data nodig had',
-            'Door jouw opmerking liep het project vertraging op',
+            'Jij had voor deze klus de data eerder moeten sturen',
             'Ik reageerde pas in het gesprek toen het al fout liep',
             'Het is jouw schuld dat dit misging',
           ],
@@ -1695,11 +1698,11 @@ export default {
             'Ik heb niet gezegd wanneer ik de data nodig had',
             'Ik reageerde pas in het gesprek toen het al fout liep',
           ],
-          why: 'Bijdrage gaat over wat je zelf deed of liet liggen. Zinnen over wat de ander deed of zou moeten doen zijn schuld, en brengen de ander in de verdediging.',
+          why: 'Vertel je eerst wat jij zelf had kunnen doen, dan durft de ander ook te zeggen wat er bij hem misging. Zinnen over wat de ander fout deed, geven hem de schuld. Dan gaat hij zich verdedigen en leren jullie weinig.',
         },
         {
           kind: 'order',
-          q: 'Zet de afsluiting van het gesprek in de goede volgorde.',
+          q: 'Je had een lastig gesprek met een collega en wilt het goed afronden. Zet de stappen in de juiste volgorde.',
           items: [
             'Spreek af wie wat wanneer doet',
             'Spreek af hoe je het controleert',
@@ -1720,7 +1723,7 @@ export default {
           ],
           answer: '“Je klinkt gefrustreerd. Wat speelt er?”',
           close: '“Ik snap dat het druk is, maar ik heb de data echt nodig.”',
-          why: 'Een zichtbare emotie benoem je, zodat de ander zich gehoord voelt. Meteen je eigen punt maken laat de frustratie liggen, en doen alsof je niets hoorde ook.',
+          why: 'De zucht zegt dat er iets speelt, en je weet nog niet wat. Benoem je dat, dan voelt de planner zich gehoord en hoor je de reden. Begrip tonen en je vraag herhalen is goed als je al weet dat het alleen drukte is; nu vul je het zelf in en blijft de rest liggen.',
         },
       ],
       situation: {
@@ -1783,13 +1786,14 @@ export default {
             'Het accepteren en beloven dat je het volgende keer beter doet',
           ],
           answer: 'Uitzoeken wat hij zag: wat “chaotisch” voor hem betekent',
-          why: 'Etiketten zijn vaag. Eerst begrijpen; wat je ermee doet, beslis je daarna.',
+          why: '“Chaotisch” kan van alles betekenen: te veel onderwerpen, of een zaal die door elkaar praatte. Zolang je dat niet weet, kun je het niet tegenspreken en ook niet verbeteren. Daarna kun je nog steeds zeggen dat je het anders ziet.',
         },
       ],
       parts: [
         {
           id: 'three',
           title: 'Drie triggers',
+          model: { id: 'pm.lead.triggers.three', after: 0 },
           teach: [
             'Douglas Stone en Sheila Heen, twee van de auteurs van Difficult Conversations, schreven Thanks for the Feedback (2014) over de kant van de ontvanger. Hun stelling: de ontvanger, niet de gever, bepaalt of feedback tot verandering leidt.\n\nZe noemen drie triggers die het blokkeren. De waarheidstrigger (truth trigger): “dat klopt niet”. De relatietrigger (relationship trigger): “wie ben jij om mij dat te vertellen?” De identiteitstrigger (identity trigger): “dit betekent dat ik slecht ben in mijn werk”. Elk ervan laat je discussiëren in plaats van leren.',
           ],
@@ -1879,26 +1883,26 @@ export default {
       said: 'Wat je hoort in projecten: “Dank je. Heb je een voorbeeld, zodat ik weet wat ik moet veranderen?”',
       recall: [
         {
-          q: 'Je krijgt feedback en denkt: “Wie is hij om mij dat te vertellen? Hij staat nooit op de vloer.” Welke trigger is dit?',
+          q: 'Een manager geeft je feedback en je denkt: “Wie is hij om mij dat te vertellen? Hij staat nooit op de vloer.” Stone en Heen noemen drie redenen waarom mensen feedback afwijzen. Welke past hier?',
           options: [
-            'De waarheidstrigger',
-            'De identiteitstrigger',
-            'De relatietrigger',
-            'De beoordelingstrigger',
+            'Het gaat om de inhoud: je vindt dat het niet klopt',
+            'Het gaat om jezelf: je voelt je als mens onderuitgehaald',
+            'Het gaat om de gever: je neemt het van hem niet aan',
+            'Het gaat om het moment: je was er niet klaar voor',
           ],
-          answer: 'De relatietrigger',
-          why: 'Je reageert op wie het zegt, niet op wat er gezegd wordt.',
+          answer: 'Het gaat om de gever: je neemt het van hem niet aan',
+          why: 'Je denkt niet na over wat hij zei, alleen over wie het zei. Dat noemen Stone en Heen de relatietrigger. Vraag jezelf af: had ik hier iets aan gehad als een goede collega het zei? Dan kun je de inhoud apart bekijken.',
         },
         {
-          q: 'Een collega zegt dat je rapporten te laat zijn. Je antwoordt dat de zijne nog later zijn. Wat gebeurt er volgens Stone en Heen?',
+          q: 'Een collega zegt: “Je rapporten zijn steeds te laat.” Jij antwoordt: “De jouwe zijn nog later.” Wat gaat er mis in dit gesprek?',
           options: [
-            'Spoorwisselen: de feedback wordt beantwoord met een klacht, zodat geen van beide wordt opgelost',
-            'Een mismatch: hij gaf een beoordeling terwijl jij coaching wilde',
-            'Een blinde vlek: je ziet niet hoe je werk overkomt',
-            'Terugspiegelen: je herhaalt zijn punt om te laten zien dat je luistert',
+            'Er liggen nu twee klachten op tafel, en geen van beide wordt besproken',
+            'De collega geeft een oordeel, terwijl jij om een tip had gevraagd',
+            'De collega ziet niet hoe zijn eigen werk op andere mensen overkomt',
+            'Je herhaalt wat de collega zegt, en daardoor voelt hij zich niet serieus genomen',
           ],
-          answer: 'Spoorwisselen: de feedback wordt beantwoord met een klacht, zodat geen van beide wordt opgelost',
-          why: 'Allebei kunnen ze terecht zijn; neem ze één voor één.',
+          answer: 'Er liggen nu twee klachten op tafel, en geen van beide wordt besproken',
+          why: 'Misschien heb je gelijk over zijn rapporten. Maar nu praat hij over jouw rapporten en jij over de zijne. Stone en Heen noemen dat spoorwisselen. Bespreek eerst die van jou, en zeg dat je het daarna ook over de zijne wilt hebben.',
         },
         {
           q: 'Je wilde weten hoe je het volgende project beter aanpakt, maar kwam terug met een cijfer. Wat is volgens Stone en Heen het probleem?',
@@ -1909,59 +1913,58 @@ export default {
             'Een mismatch: jij wilde coaching en hij gaf een beoordeling',
           ],
           answer: 'Een mismatch: jij wilde coaching en hij gaf een beoordeling',
-          why: 'Benoem vooraf welke soort feedback je wilt; dat voorkomt het.',
+          why: 'Een cijfer zegt hoe je het deed, maar niet wat je de volgende keer anders kunt doen. De gever wist niet dat je dat wilde weten. Zeg het dus vooraf: “Ik zoek geen cijfer, maar één tip voor het volgende project.”',
         },
         {
-          q: 'Als je feedback hebt begrepen, wat mag je er dan mee doen?',
+          q: 'Je manager vindt dat je in overleggen meer moet zeggen. Je hebt doorgevraagd en begrijpt wat hij bedoelt, maar je bent het er maar half mee eens. Wat kun je dan het best doen?',
           options: [
-            'Accepteren, anders kom je defensief over bij degene die het geeft',
-            'Proberen, een deel proberen, of het met dank afwijzen',
-            'Je manager laten beslissen',
-            'Het pas serieus nemen als het schriftelijk is bevestigd',
+            'Het helemaal overnemen, want anders lijk je niet open te staan voor kritiek',
+            'Het deel proberen dat je nuttig vindt, en zeggen wat je niet overneemt',
+            'Een andere manager laten beslissen of hij gelijk heeft met zijn kritiek',
+            'Er pas iets mee doen als hij het ook op papier heeft gezet',
           ],
-          answer: 'Proberen, een deel proberen, of het met dank afwijzen',
-          why: 'Begrijpen komt eerst; daarna is de keuze aan jou.',
+          answer: 'Het deel proberen dat je nuttig vindt, en zeggen wat je niet overneemt',
+          why: 'Goed luisteren betekent niet dat je alles moet doen wat een ander zegt. Je begrijpt het nu, dus je kunt zelf kiezen. Vertel wel wat je kiest en waarom, anders denkt hij dat je niet geluisterd hebt.',
         },
         {
           kind: 'all',
-          q: 'Een collega noemt je analyse “te theoretisch”. Wat helpt tegen de waarheidstrigger? Kies alle juiste antwoorden.',
+          q: 'Een collega noemt je analyse “te theoretisch” en je denkt meteen: dat klopt niet (de waarheidstrigger). Wat helpt dan? Kies alle juiste antwoorden.',
           options: [
             'Vragen wat de collega zag waardoor het zo overkwam',
             'Het etiket meteen weerleggen met je voorbereiding',
             'Vragen hoe het er volgens de collega anders uit had gezien',
             'Het etiket accepteren en beloven de analyse minder theoretisch te maken',
-            'Vragen wat je doet waarmee je jezelf in de weg zit',
+            'Vragen wat de collega bij jou ziet en jij zelf niet',
           ],
           answers: [
             'Vragen wat de collega zag waardoor het zo overkwam',
             'Vragen hoe het er volgens de collega anders uit had gezien',
-            'Vragen wat je doet waarmee je jezelf in de weg zit',
+            'Vragen wat de collega bij jou ziet en jij zelf niet',
           ],
-          why: 'Je wilt weten waar het etiket vandaan komt en waar het heen moet, en wat je blinde vlek is. Meteen weerleggen of het zomaar accepteren laat de waarneming eronder liggen.',
+          why: 'Vraag waar het etiket vandaan komt en waar het heen moet. Misschien ziet je collega iets wat jij zelf niet ziet (je blinde vlek). Meteen weerleggen of zomaar accepteren laat de waarneming eronder liggen.',
         },
         {
           kind: 'match',
-          q: 'Koppel elke soort feedback aan wat ze zegt.',
+          q: 'Feedback kan drie dingen doen: je bedanken, je beter maken of je beoordelen. Weet je welke je krijgt, dan begrijp je hem beter. Koppel elke soort aan een zin die erbij past.',
           pairs: [
             [
               'Waardering',
-              '“Ik zie je, dank je”',
+              '“Fijn dat je gisteren bent gebleven, dank je”',
             ],
             [
               'Coaching',
-              '“Zo kun je het beter doen”',
+              '“Begin de volgende keer met je conclusie”',
             ],
             [
               'Beoordeling',
-              '“Hier sta je”',
+              '“Je haalt dit jaar een 7 van de 10”',
             ],
           ],
-          why: 'Waardering laat zien dat je gezien wordt, coaching wijst een betere weg en beoordeling zegt waar je staat.',
+          why: 'Met een bedankje laat iemand zien dat hij je inzet ziet. Een tip geeft je iets om de volgende keer te doen. Een cijfer zegt hoe je ervoor staat. Wil je een tip en krijg je een cijfer, vraag dan apart om die tip.',
         },
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Na een beoordelingsgesprek wil je weten wat je concreet kunt verbeteren. Wat is de beste volgende stap?',
           options: [
             'Op een andere dag om het coachingsdeel vragen: wat zou je volgende keer anders doen?',
@@ -1970,7 +1973,6 @@ export default {
             'Wachten tot de volgende beoordeling en dan kijken of het vanzelf beter is gegaan',
           ],
           answer: 'Op een andere dag om het coachingsdeel vragen: wat zou je volgende keer anders doen?',
-          close: 'Direct vragen of het cijfer omhoog kan als je de punten oppakt',
           why: 'Een beoordeling overstemt de coaching, dus vraag op een andere dag om de tips. Het cijfer bespreken of afwachten laat je vraag onbeantwoord.',
         },
       ],
@@ -2034,7 +2036,7 @@ export default {
             'Zeggen dat je zijn zorg begrijpt en meteen een oplossing voorstellen',
           ],
           answer: '“Uren die jullie niet hebben. Waar gaan ze nu in zitten?”',
-          why: 'Eerst terugspiegelen, dan vragen: dat haalt de hitte eraf en je hoort het echte probleem voordat je antwoordt.',
+          why: 'Je herhaalt zijn eigen woorden, dus hij merkt dat je luistert. Met je vraag hoor je waar het knelt. Leg je meteen uit dat de uren kloppen, of kom je met een oplossing, dan antwoord je op iets wat je nog niet kent.',
         },
       ],
       parts: [
@@ -2057,6 +2059,7 @@ export default {
         {
           id: 'pies',
           title: 'PIES: parafraseren en doorvragen',
+          model: { id: 'pm.lead.listen.pies', after: 0 },
           teach: [
             'Parafraseren: zeg de inhoud in je eigen woorden. Inquiry: vraag één laag dieper door. Experience: deel je eigen ervaring alleen als het de ander helpt. Silence: laat stilte werken.\n\nOnder druk schiet je meteen in verdedigen of oplossen. De regel: eerst reflecteren of parafraseren, dan vragen, dan pas antwoorden. Reflecteren: “Dat klinkt frustrerend.” Parafraseren: “Dus die formulieren kostten meer tijd dan de verandering opleverde.” Wie het project aanvalt, heeft er meestal een zorg onder: werkdruk, schuld, controle kwijtraken.',
           ],
@@ -2117,7 +2120,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Teamoverleg bij een netbeheerder (grid operator). Je hebt net het plan laten zien. Een senior werkvoorbereider (work preparer), die per klus tekeningen, vergunningen en materiaal klaarzet, zegt hardop: “Zo’n project hebben we drie jaar geleden ook gedaan. Er veranderde niks, we kregen alleen meer formulieren.” Het wordt stil en iedereen kijkt naar jou.\n\nMood: gespannen, dus je gaat er niet defensief tegenin. Reflecteren: “Dus je hebt dit eerder meegemaakt, en het leverde je vooral meer werk op.” Stilte: je wacht vijf seconden.\n\nOpen vraag: “Wat gebeurde er toen? Waardoor eindigde het in formulieren?” Parafraseren van zijn antwoord: “Dus het probleem was dat de werkvoorbereiders niet gevraagd werden, en de formulieren kwamen van het hoofdkantoor.”\n\nEmpathie: “Ik snap dat je sceptisch bent.” Dan spreek je iets af: “Ik wil graag dat je me zegt als je ziet dat dit dezelfde kant op gaat. Wil je donderdag samen met mij naar de check kijken?”',
+            text: 'Teamoverleg bij een netbeheerder (grid operator). Je hebt net het plan laten zien. Een senior werkvoorbereider (work preparer), die per klus tekeningen, vergunningen en materiaal klaarzet, zegt hardop: “Zo’n project hebben we drie jaar geleden ook gedaan. Er veranderde niks, we kregen alleen meer formulieren.” Het wordt stil en iedereen kijkt naar jou.\n\nJe antwoordt de sceptische werkvoorbereider. Mood: gespannen, dus je gaat er niet defensief tegenin. Reflecteren: “Dus je hebt dit eerder meegemaakt, en het leverde je vooral meer werk op.” Stilte: je wacht vijf seconden.\n\nOpen vraag: “Wat gebeurde er toen? Waardoor eindigde het in formulieren?” Parafraseren van zijn antwoord: “Dus het probleem was dat de werkvoorbereiders niet gevraagd werden, en de formulieren kwamen van het hoofdkantoor.”\n\nEmpathie: “Ik snap dat je sceptisch bent.” Dan spreek je iets af: “Ik wil graag dat je me zegt als je ziet dat dit dezelfde kant op gaat. Wil je donderdag samen met mij naar de check kijken?”',
+            split: 'Je antwoordt',
           },
           ask: [
             'r3',
@@ -2128,57 +2132,57 @@ export default {
       said: 'Wat je hoort in projecten: “Dat hebben we al eens geprobeerd.” En het antwoord dat werkt: “Wat gebeurde er toen?”',
       recall: [
         {
-          q: 'Wat is het verschil tussen reflecteren en parafraseren?',
+          q: 'Een planner zegt: “Weer een nieuw formulier! Ik kom al niet aan mijn werk toe.” Je kunt teruggeven wat hij voelt (reflecteren) of wat hij zegt (parafraseren). Welke zin geeft terug wat hij voelt?',
           hint: 'Een collega zegt boos dat het plan mislukt is. Op welke verschillende dingen kun je reageren?',
           options: [
-            'Reflecteren is voor de inhoud, parafraseren voor het gevoel',
-            'Reflecteren is een vraag, parafraseren een stelling',
-            'Reflecteren doe je na het gesprek, parafraseren tijdens het gesprek',
-            'Reflecteren geeft het gevoel terug, parafraseren de inhoud',
+            '“Je hebt dus te weinig tijd voor je planning.”',
+            '“Er is dus weer een formulier bij gekomen.”',
+            '“Wat zou je met dat formulier willen doen?”',
+            '“Zo te horen ben je het behoorlijk zat.”',
           ],
-          answer: 'Reflecteren geeft het gevoel terug, parafraseren de inhoud',
-          why: '“Dat klinkt frustrerend” is reflecteren; “dus de formulieren kostten meer dan ze opleverden” is parafraseren.',
+          answer: '“Zo te horen ben je het behoorlijk zat.”',
+          why: 'Dat hij het zat is, zei hij niet letterlijk; je hoort het aan hoe hij praat. Benoem je dat, dan voelt hij zich begrepen en wordt hij rustiger. Daarna kun je teruggeven wat hij zei, om te controleren of je het goed hebt.',
         },
         {
-          q: 'Waarom vermijd je “waarom”-vragen als de emoties hoog zitten?',
+          q: 'Een collega is boos en vertelt wat er misging. Je vraagt door, maar je vermijdt vragen die met “waarom” beginnen. Wat is er mis met zulke vragen?',
           options: [
             'Ze zijn te vaag; mensen weten niet wat je wilt horen',
-            'Ze klinken als een verwijt',
+            'Ze klinken als een verwijt, ook als je dat niet bedoelt',
             'Het zijn gesloten vragen met ja of nee als antwoord',
             'Ze leiden af van waar het gesprek over gaat',
           ],
-          answer: 'Ze klinken als een verwijt',
-          why: '“Waarom deed je…” lokt een verdediging uit; “wat maakte dat je…” lokt een uitleg uit.',
+          answer: 'Ze klinken als een verwijt, ook als je dat niet bedoelt',
+          why: '“Waarom deed je dat?” klinkt alsof hij fout zat, en dan gaat hij zich verdedigen. Vraag liever: “Wat maakte dat je dat deed?” Dat is dezelfde vraag, maar dan vertelt hij gewoon wat er speelde.',
         },
         {
-          q: 'Hoe lang moet je na een vraag stil kunnen blijven?',
+          q: 'Je stelt in een overleg een moeilijke vraag en het blijft stil. Mensen denken nog na. Hoe lang wacht je voordat je zelf weer iets zegt?',
           options: [
-            'Minstens drie seconden; onder druk tel je tot vijf',
-            'Ongeveer één seconde, zodat het overleg lekker blijft doorlopen',
-            'Geen seconde; vul het gat voordat het ongemakkelijk wordt',
-            'Tot iemand anders de stilte vult, dan weet je dat het antwoord klaar is',
+            'Minstens drie seconden, ook al voelt dat lang',
+            'Ongeveer één seconde, zodat het tempo erin blijft',
+            'Niet: je geeft zelf een voorbeeld van een antwoord',
+            'Heel kort: je stelt de vraag nog eens in andere woorden',
           ],
-          answer: 'Minstens drie seconden; onder druk tel je tot vijf',
-          why: 'Rowe zag dat drie seconden of meer langere, betere antwoorden gaf; het doordachte antwoord komt vaak na het eerste snelle.',
+          answer: 'Minstens drie seconden, ook al voelt dat lang',
+          why: 'Onderzoeker Mary Budd Rowe zag in de klas dat mensen na drie seconden stilte langere en betere antwoorden geven. Praat je er eerder doorheen, dan stoppen ze met nadenken. Tel in jezelf rustig tot vijf, dan houd je het vol.',
         },
         {
-          q: 'Hoe gebruik je je eigen ervaring zonder het gesprek over te nemen?',
+          q: 'Een klant vertelt over een mislukte invoering. Jij hebt vorig jaar precies zoiets meegemaakt. Je wilt dat hij merkt dat je het kent, maar hij moet aan het woord blijven. Wat doe je?',
           options: [
-            'Het hele verhaal vertellen, zodat ze zien dat je het kent',
-            'Het niet noemen, want het gaat om hen',
-            'Eén zin, en dan een vraag die het teruggeeft',
-            'Het bewaren voor het eind van het overleg',
+            'Je verhaal helemaal vertellen, zodat hij merkt dat je het echt kent',
+            'Er niets over zeggen, want het gesprek gaat over hem',
+            'Het in één zin noemen en dan vragen hoe het bij hem ging',
+            'Wachten tot de klant klaar is met zijn verhaal en dan het jouwe vertellen',
           ],
-          answer: 'Eén zin, en dan een vraag die het teruggeeft',
-          why: 'Ervaring werkt als brug naar hun verhaal, niet als vervanging ervan.',
+          answer: 'Het in één zin noemen en dan vragen hoe het bij hem ging',
+          why: 'Eén zin is genoeg om te laten merken dat je weet hoe het is. Daarna gaat het weer over hem. Vertel je alles, dan luistert hij naar jou en hoor je niet wat er bij hem anders was. En dat heb je juist nodig.',
         },
         {
           kind: 'match',
-          q: 'Koppel elke letter van MORE aan wat je doet.',
+          q: 'MORE is een ezelsbruggetje voor goed luisteren in een gesprek. Koppel elk onderdeel aan wat je doet.',
           pairs: [
             [
               'Mood',
-              'De sfeer in de kamer lezen voor de inhoud',
+              'Peilen hoe mensen erbij zitten voordat je over de inhoud begint',
             ],
             [
               'Open vragen',
@@ -2186,24 +2190,24 @@ export default {
             ],
             [
               'Reflecteren',
-              'Het gevoel teruggeven',
+              'Zeggen welk gevoel je bij de ander hoort',
             ],
             [
               'Empathie',
               'Laten zien dat je snapt waarom het ertoe doet',
             ],
           ],
-          why: 'Elke letter is een eigen zet in het gesprek: sfeer lezen, het verhaal openen, het gevoel teruggeven en laten merken dat het ertoe doet.',
+          why: 'Weet je hoe iemand erbij zit, dan begin je niet op het verkeerde moment. Met een open vraag krijg je zijn verhaal. Noem je zijn gevoel en merkt hij dat je snapt waarom het telt, dan vertelt hij verder.',
         },
         {
           kind: 'order',
-          q: 'Zet in volgorde wat je doet als iemand je onder druk aanvalt.',
+          q: 'In een overleg zegt een manager boos: “Jullie project kost ons alleen maar tijd.” Je wilt dat het gesprek open blijft. Zet in volgorde wat je doet.',
           items: [
-            'Reflecteer of parafraseer wat je hoorde',
-            'Stel een open vraag',
-            'Geef pas dan je eigen antwoord',
+            'In je eigen woorden teruggeven wat je hoorde',
+            'Een open vraag stellen over wat hij zei',
+            'Je eigen antwoord geven',
           ],
-          why: 'Verdedigen of oplossen sluit de ander af. Eerst teruggeven, dan vragen en pas dan antwoorden houdt het gesprek open.',
+          why: 'Merkt hij dat je hem gehoord hebt, dan zakt de boosheid en wil hij meer vertellen. Door je vraag hoor je wat er echt speelt. Pas dan kun je iets zeggen wat daarop past. Begin je met je antwoord, dan luistert hij nog niet.',
         },
       ],
       practice: [
@@ -2218,7 +2222,7 @@ export default {
           ],
           answer: '“Dat klinkt frustrerend: je mensen hebben het al druk.”',
           close: '“Wat zou het werkbaar maken voor je mensen?”',
-          why: 'Eerst het gevoel teruggeven laat de boosheid zakken, zodat een vraag daarna wordt gehoord. Een vraag zonder reflectie kan als weerwoord klinken, en uitleg of verdediging sluit de ander af.',
+          why: 'Hij is boos, en een boos iemand hoort een vraag al snel als weerwoord. Geef daarom eerst het gevoel terug. Vragen wat het werkbaar zou maken is een heel goede vraag, en de beste zodra de boosheid gezakt is. Uitleg of verdediging sluit hem af.',
         },
       ],
       situation: {
@@ -2273,21 +2277,22 @@ export default {
       title: 'Coachen met Toyota Kata',
       pre: [
         {
-          q: 'Wie bepaalt bij coachen met Toyota Kata het volgende experiment van de leerling?',
+          q: 'Bij Toyota Kata leert iemand zijn eigen werk verbeteren met kleine experimenten. Een coach begeleidt hem en wil dat hij zelf leert nadenken. Wie kiest dan het volgende experiment?',
           options: [
-            'De leerling, terwijl de coach de vragen stelt',
-            'De coach, die het proces beter kent dan de leerling',
+            'De leerling zelf, terwijl de coach vragen stelt',
+            'De coach, want die heeft de meeste ervaring',
             'De plantmanager, omdat die het doel voor de fabriek stelt',
             'Het team, door te stemmen over de lijst met obstakels',
           ],
-          answer: 'De leerling, terwijl de coach de vragen stelt',
-          why: 'De leerling is eigenaar van het denken over het proces; de coach is eigenaar van de voortgang van de leerling.',
+          answer: 'De leerling zelf, terwijl de coach vragen stelt',
+          why: 'Zelf een stap kiezen, voorspellen wat er gebeurt en dan kijken: zo leer je het. Kiest de coach, dan voert de leerling alleen uit. De coach helpt met vragen, bijvoorbeeld wat hij verwacht en waarom.',
         },
       ],
       parts: [
         {
           id: 'shape',
           title: 'Een kata en vier stappen',
+          model: { id: 'pm.lead.kata.shape', after: 0 },
           teach: [
             'Toyota Kata is een manier om verbeteren een dagelijkse gewoonte te maken, beschreven door Mike Rother in Toyota Kata (2009) op basis van zijn onderzoek naar hoe managers bij Toyota mensen ontwikkelen. Een kata is een kleine routine die je oefent tot hij automatisch gaat, zoals in vechtsporten.\n\nDe verbeterkata (improvement kata) heeft vier stappen: begrijp de richting of uitdaging (challenge); breng de huidige toestand in beeld; stel de volgende doeltoestand; experimenteer ernaartoe, stap voor stap. De coachingskata (coaching kata) is hoe een coach iemand dat leert.',
           ],
@@ -2338,6 +2343,7 @@ export default {
         {
           id: 'roles',
           title: 'Terugblik en rollen',
+          model: { id: 'pm.lead.kata.roles', after: 0 },
           teach: [
             'Tussen vraag 2 en 3 laat de coach de leerling terugkijken op de vorige stap: wat was je plan, wat verwachtte je, wat gebeurde er echt, wat heb je geleerd?\n\nRollen. De leerling is eigenaar van het proces en het denken. De coach is eigenaar van de voortgang van de leerling, vraagt, en deelt geen antwoorden uit. Zit de leerling vast, dan stelt de coach een kleinere vraag of stelt voor te gaan kijken. De formulering van de vragen verschilt per bron een beetje; de opbouw is hetzelfde.',
           ],
@@ -2365,7 +2371,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Bij een verpakkingsfabriek is teamleider Fatima je leerling. Uitdaging: omstellen op de vouwlijn in minder dan 20 minuten. Doeltoestand voor de 15e: onder de 35 minuten, met de stansmessen (dies) klaar voordat de lijn stopt.\n\nDe cyclus van dinsdag, bij haar bord. Doeltoestand? “Onder de 35 op de 15e.” Huidige toestand? “Gisteren 48, eergisteren 51.” Terugblik: haar vorige stap was een karretje voor de stansmessen. Ze verwachtte 10 minuten winst en kreeg er 6, omdat het karretje nog bij de andere lijn stond. Geleerd: het karretje heeft een vaste plek nodig.\n\nObstakel nu? “De plek van het karretje.” Volgende stap? “Een plek naast de lijn markeren; ik verwacht nog 4 minuten.” Wanneer kijken we? “Bij de omstelling van morgen 10.00 uur.” Jij vroeg; zij besliste.',
+            text: 'Bij een verpakkingsfabriek is teamleider Fatima je leerling. Uitdaging: omstellen op de vouwlijn in minder dan 20 minuten. Doeltoestand voor de 15e: onder de 35 minuten, met de stansmessen (dies) klaar voordat de lijn stopt.\n\nDe cyclus van dinsdag over het omstellen, met Fatima bij haar bord. Doeltoestand? “Onder de 35 op de 15e.” Huidige toestand? “Gisteren 48, eergisteren 51.” Terugblik: haar vorige stap was een karretje voor de stansmessen. Ze verwachtte 10 minuten winst en kreeg er 6, omdat het karretje nog bij de andere lijn stond. Geleerd: het karretje heeft een vaste plek nodig.\n\nObstakel nu? “De plek van het karretje.” Volgende stap? “Een plek naast de lijn markeren; ik verwacht nog 4 minuten.” Wanneer kijken we? “Bij de omstelling van morgen 10.00 uur.” Jij vroeg; zij besliste.',
+            split: 'De cyclus van dinsdag',
           },
           ask: [
             'r2',
@@ -2376,7 +2383,7 @@ export default {
       said: 'Wat je hoort in projecten: “Wat verwachtte je, en wat gebeurde er echt?”',
       recall: [
         {
-          q: 'Wat is een doeltoestand?',
+          q: 'Bij Toyota Kata werk je met kleine experimenten naar een doeltoestand toe. Wat is een doeltoestand?',
           hint: 'Vergelijk met een doel: wat kun je met eigen ogen zien als je er bent?',
           options: [
             'De uitdaging voor de lange termijn die de directie voor de fabriek voor drie jaar stelt',
@@ -2385,32 +2392,33 @@ export default {
             'Het resultaat van het laatste experiment, vergeleken met wat je verwachtte',
           ],
           answer: 'Hoe het proces moet werken op een datum die niet ver weg ligt, concreet beschreven',
-          why: 'Het is de volgende stap richting de uitdaging, dichtbij genoeg om ernaartoe te experimenteren.',
+          why: 'Een doel voor over drie jaar is te ver weg om er morgen iets voor te proberen. De doeltoestand is een stap ernaartoe die je met kleine proeven kunt halen. Omdat hij concreet is, zie je ook of je er bent.',
         },
         {
-          q: 'Wat is de vierde coachingsvraag?',
+          q: 'Een coach helpt een leerling een werkplek te verbeteren met vijf vaste vragen. Ze hebben het doel, de situatie van nu en de obstakels al besproken. Welke vraag komt nu?',
           options: [
-            'Wat is de huidige toestand?',
-            'Welke obstakels houden je volgens jou tegen om de doeltoestand te bereiken?',
-            'Wanneer kunnen we gaan kijken wat we hebben geleerd?',
+            'Hoe gaat het er nu op de werkplek aan toe?',
+            'Wat houdt je tegen om je doel te halen?',
+            'Wanneer kunnen we kijken wat je hebt geleerd?',
             'Wat is je volgende stap, en wat verwacht je?',
           ],
           answer: 'Wat is je volgende stap, en wat verwacht je?',
-          why: 'Doeltoestand, huidige toestand, obstakels, volgende stap met een voorspelling, dan wanneer we gaan kijken.',
+          why: 'Hij weet nu wat hem tegenhoudt, dus kan hij kiezen wat hij gaat proberen. Pas als die stap bekend is, kun je afspreken wanneer jullie gaan kijken. Dat hij zegt wat hij verwacht, is belangrijk: daar vergelijk je de uitkomst mee.',
         },
         {
-          q: 'De leerling zegt dat het karretje 6 minuten scheelde, niet de 10 die ze verwachtte. Wat vraag je dan?',
+          q: 'Je coacht een medewerkster die leert verbeteren. Haar proef met een karretje scheelde bij het omstellen 6 minuten, niet de 10 die ze verwachtte. Wat vraag je dan?',
           options: [
             'Wat heb je van het verschil geleerd?',
-            'Waarom had je de plek van het karretje niet beter gepland?',
+            'Hoe halen we die andere 4 minuten er alsnog uit?',
             'Zal ik zeggen wat ik zou doen?',
             'Zullen we het karretje laten vallen en iets anders proberen?',
           ],
           answer: 'Wat heb je van het verschil geleerd?',
-          why: 'Het verschil tussen verwacht en werkelijk is waar het leren zit.',
+          why: 'Het verschil tussen verwacht en werkelijk is waar het leren zit. De ontbrekende minuten zijn pas aan de beurt bij de volgende stap.',
         },
         {
-          q: 'Waar is de coach bij Toyota Kata eigenaar van?',
+          lintOk: 'Een coach die de obstakellijst beheert is een geloofwaardig misverstand: volgens de les is het proces van de leerling.',
+          q: 'Bij Toyota Kata begeleidt een coach iemand die leert zijn eigen proces te verbeteren. Waarvoor is de coach verantwoordelijk?',
           options: [
             'Het proces en de resultaten, want daarvoor wordt hij afgerekend',
             'De keuze van het volgende experiment, zodat er geen tijd verloren gaat',
@@ -2418,11 +2426,11 @@ export default {
             'De obstakellijst en de volgorde waarin die wordt aangepakt',
           ],
           answer: 'De voortgang van de leerling, door te vragen in plaats van te vertellen',
-          why: 'De leerling is eigenaar van het proces en het denken; de coach ontwikkelt de leerling.',
+          why: 'De coach is er om iemand te leren verbeteren, niet om het proces zelf te verbeteren. Kiest hij het experiment of het obstakel, dan gaat het vandaag misschien sneller. Maar de leerling kan het morgen nog steeds niet alleen.',
         },
         {
           kind: 'all',
-          q: 'Wat past bij een kata? Kies alle juiste antwoorden.',
+          q: 'Toyota gebruikt voor verbeteren een “kata”, een woord uit de vechtsport. Wat past bij zo’n kata? Kies alle juiste antwoorden.',
           options: [
             'Een kleine routine die je oefent tot ze vanzelf gaat',
             'Een project met een begin en een eind',
@@ -2437,7 +2445,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elk begrip aan een voorbeeld.',
+          q: 'Een teamleider wil met kleine stappen sneller leren omstellen. Koppel elk begrip aan een voorbeeld.',
           pairs: [
             [
               'Huidige toestand',
@@ -2449,14 +2457,14 @@ export default {
             ],
             [
               'Experiment',
-              'Een kleine plan-do-check-act-stap met een verwachting',
+              '“Morgen hangen we het gereedschap bij de machine. We verwachten 45 minuten.”',
             ],
           ],
-          why: 'De huidige toestand is een meting, een obstakel staat tussen nu en het doel, en een experiment is een kleine stap met een voorspelling.',
+          why: 'Met de meting weet je waar je nu staat. Het obstakel is wat je tegenhoudt. In het experiment doe je daar iets kleins aan, en je zegt vooraf wat je verwacht. Komt dat niet uit, dan heb je juist iets geleerd.',
         },
         {
           kind: 'all',
-          q: 'Welke vragen horen bij de vijf coachingsvragen? Kies alle juiste antwoorden.',
+          q: 'Bij Toyota Kata leert een coach een medewerker verbeteren met vijf vaste vragen. Welke horen daarbij? Kies alle juiste antwoorden.',
           options: [
             'Wie heeft de huidige storing veroorzaakt?',
             'Wat is de huidige toestand?',
@@ -2484,7 +2492,7 @@ export default {
           ],
           answer: 'Terugvragen wat de teamleider verwachtte, wat er gebeurde en wat het leerde',
           close: 'Meteen doorgaan en vragen welk obstakel de teamleider nu aanpakt',
-          why: 'Het verschil tussen verwachting en uitkomst is de les. Direct een nieuw obstakel kiezen slaat die over, en een voorstel of oordeel van de coach neemt het denken over.',
+          why: 'De teamleider zegt dat de stap niets opleverde. Maar het verschil tussen wat hij verwachtte en wat er gebeurde ís de les, en die is nog niet besproken. Vragen naar het volgende obstakel is de goede vraag zodra die les op tafel ligt. Zelf een stap voorstellen neemt het denken over.',
         },
       ],
       situation: {
@@ -2551,7 +2559,7 @@ export default {
             'Vragen wat er geleerd is, want een onverwacht resultaat is informatie',
           ],
           answer: 'Vragen wat er geleerd is, want een onverwacht resultaat is informatie',
-          why: 'Een experiment dat je verrast, leert je meer dan een dat bevestigt wat je al dacht.',
+          why: 'Hij verwachtte dat het sneller zou gaan, en dat klopte niet. Daar zit de les: wat gebeurde er precies? Neem je het over of kies je iets makkelijkers, dan komt hij daar nooit achter.',
         },
       ],
       parts: [
@@ -2648,26 +2656,26 @@ export default {
       said: 'Wat je hoort in projecten: “Wat verwacht je? Schrijf het getal op voordat je het probeert.”',
       recall: [
         {
-          q: 'Welke kolom van het experimentenlogboek doet er het meest toe voor het leren?',
+          q: 'Je leert een proces verbeteren met kleine experimenten. Van elk experiment vul je een regel in op een formulier. Van welk gegeven leer je het meest als het experiment klaar is?',
           options: [
-            'De datum van het experiment, zodat je het tempo ziet',
-            'Wat je verwacht dat er gebeurt, opgeschreven vóór de stap',
-            'Wie het experiment uitvoerde, zodat je weet wie je kunt vragen',
-            'Wat het experiment kostte aan uren en materiaal',
+            'De datum, zodat je ziet hoeveel experimenten je per week doet',
+            'Wat je vooraf verwachtte, zodat je dat met de uitkomst vergelijkt',
+            'Wie het deed, zodat je weet aan wie je iets kunt vragen',
+            'Wat het experiment kostte, zodat je weet of het de moeite waard was',
           ],
-          answer: 'Wat je verwacht dat er gebeurt, opgeschreven vóór de stap',
-          why: 'Zonder voorspelling kun je verwacht en werkelijk niet vergelijken, en valt er niks te leren.',
+          answer: 'Wat je vooraf verwachtte, zodat je dat met de uitkomst vergelijkt',
+          why: 'Verwachtte je 10 minuten winst en werden het er 6, dan is er iets wat je nog niet wist. Dat verschil ga je onderzoeken. Heb je niets opgeschreven, dan denk je achteraf al snel dat je het wel had verwacht.',
         },
         {
-          q: 'Een leerling heeft in twee weken één experiment gedaan. Wat is het meest waarschijnlijke probleem?',
+          q: 'Een teamleider leert met een coach verbeteren door kleine experimenten te doen. In twee weken deed hij er maar één. Wat is het meest waarschijnlijke probleem?',
           options: [
-            'De leerling is te traag en moet vervangen worden',
+            'De teamleider is te traag en moet vervangen worden',
             'De doeltoestand is te makkelijk',
-            'De stappen zijn te groot',
+            'De stappen die hij zet zijn te groot',
             'De coach stelt te veel vragen',
           ],
-          answer: 'De stappen zijn te groot',
-          why: 'Kleine stappen net over de kennisgrens maken meerdere experimenten per week mogelijk.',
+          answer: 'De stappen die hij zet zijn te groot',
+          why: 'Een grote stap kost veel voorbereiding, dus komt er weinig van. Bij een kleine stap weet hij morgen al of het werkt. Dan doet hij er een paar per week en leert hij sneller.',
         },
         {
           q: 'In een fabriek wil je dat de coaches zelf ook beter worden. Wat doet een tweede coach daarvoor?',
@@ -2679,26 +2687,26 @@ export default {
             'Rapporteert de resultaten van de leerlingen maandelijks aan de stuurgroep',
           ],
           answer: 'Kijkt mee met de coachingscyclus en coacht daarna de coach, onder vier ogen',
-          why: 'Zo bouwt een fabriek zijn eigen coaches op.',
+          why: 'Een coach merkt zelf vaak niet dat hij de oplossing voorzegt. Iemand die meekijkt, ziet dat wel. Dat bespreek je daarna met zijn tweeën, want waar de leerling bij is, voelt het als kritiek. Zo leert de coach het ook echt.',
         },
         {
-          q: '“Heb je erover nagedacht het rek te verplaatsen?” Waarom is dit een coachfout?',
+          q: 'Je coacht een collega die zelf wil leren zijn werkplek te verbeteren. Je vraagt: “Heb je erover nagedacht het rek te verplaatsen?” Waarom is dat geen goede coachvraag?',
           options: [
-            'Hij is te lang om in een korte cyclus te stellen',
-            'Het gaat over de gevoelens van de leerling, niet over het proces',
-            'Hij noemt de doeltoestand niet',
-            'Het is een antwoord vermomd als vraag',
+            'De vraag is te lang voor een kort gesprek',
+            'De vraag gaat over zijn gevoel, niet over zijn werk',
+            'De vraag noemt niet welk doel hij wil halen',
+            'De vraag zegt hem eigenlijk al wat hij moet doen',
           ],
-          answer: 'Het is een antwoord vermomd als vraag',
-          why: 'De leerling hoort de oplossing van de coach en stopt met zelf nadenken.',
+          answer: 'De vraag zegt hem eigenlijk al wat hij moet doen',
+          why: 'Hij hoort: het rek moet weg. Dan verplaatst hij het rek, en leert hij niet om zelf een oplossing te zoeken. Vraag liever: “Wat houdt je tegen?” Dan moet hij zelf kijken, en misschien is het rek het probleem niet.',
         },
         {
           kind: 'match',
-          q: 'Koppel elk onderdeel van het storyboard aan wat erin staat.',
+          q: 'Wie met Toyota Kata leert verbeteren, houdt een paar vaste dingen bij. Koppel elk onderdeel aan wat erin staat.',
           pairs: [
             [
               'Storyboard',
-              'Eén bord per leerling met uitdaging, toestanden en lijsten',
+              'Eén bord per leerling met het doel, waar hij nu staat en de losse formulieren',
             ],
             [
               'Obstakellijst',
@@ -2713,41 +2721,41 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Zet in volgorde hoe je als consultant stapsgewijs uitstapt.',
+          q: 'Je begeleidde als consultant een teamleider bij dagelijks verbeteren en wilt dat het doorgaat als je weg bent. Zet in volgorde hoe je stapsgewijs uitstapt.',
           items: [
             'Coach de teamleider zelf',
-            'Word tweede coach van de manager van de teamleider',
+            'Leer de manager van de teamleider coachen en kijk daarbij mee',
             'Stap uit en laat de fabriek het zelf doen',
           ],
           why: 'Eerst leer je de teamleider de gewoonte, dan leer je de manager coachen. Daarna blijft de gewoonte bestaan zonder jou.',
         },
         {
           kind: 'mc',
-          q: 'Een beginner krijgt een starterkata met een vast format voor het experimentenlogboek. Waarom volgt die het eerst strikt?',
+          q: 'Iemand die voor het eerst zelf verbeterexperimenten bijhoudt, krijgt daarvoor een vast formulier (een starterkata). Waarom houdt hij zich daar eerst precies aan?',
           hint: 'Bedenk wat een beginner nog niet kan beoordelen.',
           options: [
-            'De kern wordt geoefend voordat er wordt aangepast',
-            'Strikt volgen voorkomt dat de leerling afwijkt',
+            'Hij snapt de stappen dan voordat hij ze verandert',
+            'Strikt volgen voorkomt dat de beginner afwijkt',
             'Het logboek wordt dan sneller ingevuld',
             'De coach hoeft dan geen vragen meer te stellen',
           ],
-          answer: 'De kern wordt geoefend voordat er wordt aangepast',
-          why: 'Wie de vaste vorm eerst oefent, begrijpt wat het doet. Daardoor kan er later gericht worden aangepast.',
+          answer: 'Hij snapt de stappen dan voordat hij ze verandert',
+          why: 'Wie een stap overslaat zonder te weten waar die voor is, mist misschien net het belangrijkste. Heeft hij het een tijd precies zo gedaan, dan weet hij wat hij kan aanpassen en wat niet.',
         },
       ],
       practice: [
         {
           kind: 'best',
-          q: 'Op een storyboard staat als obstakel “meer motivatie”. Wat is de beste vraag van de coach?',
+          q: 'Een teamleider wil zijn proces verbeteren. Op zijn lijst met obstakels schrijft hij: “meer motivatie”. Daar kun je zo niets mee proberen. Jij coacht hem. Wat is de beste vraag?',
           options: [
-            '“Wat zouden we zien als dat beter was?”',
-            '“Heb je overwogen de teamleiders te belonen?”',
-            '“Welk obstakel is volgens jou het grootste?”',
-            '“Laat dit staan en kies een ander obstakel.”',
+            '“Wat zou je zien als dat beter was?”',
+            '“Kun je mensen een beloning geven?”',
+            '“Welk obstakel vind jij het grootst?”',
+            '“Zullen we een ander obstakel kiezen?”',
           ],
-          answer: '“Wat zouden we zien als dat beter was?”',
-          close: '“Welk obstakel is volgens jou het grootste?”',
-          why: 'Een obstakel moet iets waarneembaars zijn om te kunnen testen. Een voorstel is een antwoord vermomd als vraag, en het grootste kiezen hoeft niet het goede obstakel op te leveren.',
+          answer: '“Wat zou je zien als dat beter was?”',
+          close: '“Welk obstakel vind jij het grootst?”',
+          why: 'Nu moet hij iets noemen wat je kunt zien, zoals “dan staat iedereen om zeven uur klaar”. Daar kun je iets voor proberen. Vragen naar het grootste obstakel is het best als alles op de lijst al zo duidelijk is. Met een beloning geef jij de oplossing.',
         },
       ],
       situation: {
@@ -2806,6 +2814,7 @@ export default {
       title: 'Coachen, instrueren of delegeren',
       pre: [
         {
+          lintOk: 'De vijf coachingsvragen komen uit een eerdere les; ze op een beginner loslaten is de verleiding die deze vraag test.',
           q: 'Een nieuwe operator heeft nog nooit een omstelling gedaan. Is coachen met vragen nu de beste aanpak?',
           options: [
             'Ja: vragen stellen werkt beter dan vertellen',
@@ -2814,13 +2823,14 @@ export default {
             'Nee: zonder ervaring heeft hij eerst duidelijke instructie nodig',
           ],
           answer: 'Nee: zonder ervaring heeft hij eerst duidelijke instructie nodig',
-          why: 'Vragen helpen mensen denken met wat ze al weten. Zonder ervaring komt duidelijke instructie eerst.',
+          why: 'Op “wat zou jij nu doen?” heeft hij nog geen antwoord. Doe het voor en leg uit waarom. Kan hij het een keer zelf, dan worden vragen nuttig. Hem laten uitzoeken bij een machine kan ook gevaarlijk zijn.',
         },
       ],
       parts: [
         {
           id: 'styles',
           title: 'Vier stijlen',
+          model: { id: 'pm.lead.situational.styles', after: 0 },
           teach: [
             'Coachen is niet altijd de juiste stijl. Situationeel leiderschap (Situational Leadership), van Paul Hersey en Ken Blanchard (eind jaren zestig), zegt dat je stijl moet passen bij het ontwikkelniveau (development level) van de persoon voor deze taak: hoe bekwaam en hoe gemotiveerd hij is.\n\nVier stijlen: instrueren (directing: duidelijke opdrachten, dicht op de opvolging), coachen (nog steeds sturen, maar uitleggen en vragen), steunen (supporting: helpen besluiten, minder sturing) en delegeren (het overdragen). Blanchards latere versie, SLII, loopt van “enthousiaste beginner” tot “zelfstandige presteerder”.',
           ],
@@ -2854,6 +2864,7 @@ export default {
         {
           id: 'grow',
           title: 'GROW voor losse vragen',
+          model: { id: 'pm.lead.situational.grow', after: 0 },
           teach: [
             'GROW, bekend gemaakt door John Whitmore in Coaching for Performance (1992), is een algemeen coachingsgesprek: Goal (wat wil je?), Reality (wat gebeurt er nu?), Options (wat zou je kunnen doen?), Will of way forward (wat ga je doen, en wanneer?).\n\nGROW past bij losse vragen, zoals een collega die vastzit op een klantkwestie; Toyota Kata past bij dagelijks oefenen op één proces. Beide rusten op dezelfde gewoonte: de ander doet het denkwerk.',
           ],
@@ -2910,37 +2921,37 @@ export default {
       said: 'Wat je hoort in projecten: “Wil je het antwoord, of zal ik je een paar vragen stellen?”',
       recall: [
         {
-          q: 'Je moet een leiderschapsstijl kiezen voor een medewerker bij een nieuwe taak. Wat bepaalt dat volgens situationeel leiderschap?',
+          q: 'Volgens situationeel leiderschap geef je de een veel uitleg en laat je de ander meer vrij. Een ervaren monteur krijgt een taak die hij nog nooit heeft gedaan. Waar kijk je naar om te kiezen?',
           options: [
-            'De rang en het aantal dienstjaren van de persoon',
-            'Hoe lang je de persoon al kent en met hem werkt',
-            'De bekwaamheid en motivatie van de persoon voor deze specifieke taak',
-            'Hoe dicht de deadline is en hoeveel er voor het project op het spel staat',
+            'Hoeveel jaar hij al monteur is en welke functie hij heeft',
+            'Hoe lang je de monteur al kent en hoe jullie samenwerken',
+            'Of hij deze taak al kan en of hij er ook zin in heeft',
+            'Hoe dichtbij de deadline van de taak is en wat er op het spel staat',
           ],
-          answer: 'De bekwaamheid en motivatie van de persoon voor deze specifieke taak',
-          why: 'Het ontwikkelniveau geldt per taak, dus dezelfde persoon kan verschillende stijlen nodig hebben.',
+          answer: 'Of hij deze taak al kan en of hij er ook zin in heeft',
+          why: 'Hij is ervaren, maar niet in deze taak. Hij kan hier dus evenveel uitleg nodig hebben als een beginner, en bij zijn gewone werk geen. Kijk daarom per taak opnieuw, en niet naar de persoon als geheel.',
         },
         {
-          q: 'Je gebruikt situationeel leiderschap in een training. Wat is eerlijk te zeggen over de onderbouwing in onderzoek?',
+          q: 'Situationeel leiderschap zegt: pas je stijl aan op hoe goed iemand een taak kan en hoe graag hij wil. In een training vraagt iemand of dat bewezen is. Wat is het eerlijke antwoord?',
           options: [
-            'De kernvoorspellingen zijn in veel goed onderzoek bevestigd',
-            'De onderbouwing is dun; toetsen vonden weinig steun voor de kernvoorspellingen',
-            'Het werkt in kleine teams, maar niet in grotere organisaties',
-            'Het werkt bij ervaren medewerkers, maar niet bij nieuwe',
+            'Ja, veel goed onderzoek laat zien dat het klopt',
+            'Nauwelijks: onderzoek vond er weinig steun voor',
+            'Voor een taak in een klein team wel, maar niet in een groot bedrijf',
+            'Voor ervaren mensen wel, maar niet voor nieuwe mensen',
           ],
-          answer: 'De onderbouwing is dun; toetsen vonden weinig steun voor de kernvoorspellingen',
-          why: 'Thompson en Vecchio (2009) vonden weinig steun, behalve dat meer structuur nieuwe medewerkers hielp.',
+          answer: 'Nauwelijks: onderzoek vond er weinig steun voor',
+          why: 'Onderzoekers keken of mensen beter werken als de stijl past zoals het model zegt. Dat zagen ze nauwelijks. Alleen nieuwe mensen hadden duidelijk iets aan meer uitleg. Gebruik het model dus om over na te denken, niet als vaste regel.',
         },
         {
-          q: 'Welke stap komt in GROW vlak voordat je besluit wat je gaat doen?',
+          q: 'Je coacht een collega met de vier stappen van GROW. Hij wil over een maand zijn eigen overleg leiden. Nu neemt zijn baas het elke week over, altijd bij de planning. Welke vraag stel je als volgende?',
           options: [
-            'Options',
-            'Goal',
-            'Reality',
-            'Will',
+            '“Wat zou je allemaal kunnen doen om dat te veranderen?”',
+            '“Wat wil je over een maand bereikt hebben?”',
+            '“Op welk moment neemt je baas het van je over?”',
+            '“Wat ga je in je overleg doen, en wanneer begin je?”',
           ],
-          answer: 'Options',
-          why: 'Goal, Reality, Options, dan Will: wat ga je doen, en wanneer.',
+          answer: '“Wat zou je allemaal kunnen doen om dat te veranderen?”',
+          why: 'Zijn doel (Goal) en hoe het nu gaat (Reality) weet je al. Dan komen de mogelijkheden (Options): laat hem er drie of vier noemen. Vraag je meteen wat hij gaat doen (Will), dan kiest hij vaak het eerste wat hem te binnen schiet.',
         },
         {
           q: 'Een operator staat op het punt een machine te herstarten met de beschermkap open. Welke stijl gebruik je?',
@@ -2951,11 +2962,11 @@ export default {
             'Instrueren: hem nu stoppen, later coachen',
           ],
           answer: 'Instrueren: hem nu stoppen, later coachen',
-          why: 'Als veiligheid op het spel staat, stuur je eerst; het leergesprek komt erna.',
+          why: 'Met de kap open kan hij gewond raken, dus nu zeg je gewoon: stop. Vragen stellen kost tijd die er niet is. Staat de machine veilig, dan bespreek je samen hoe het kwam.',
         },
         {
           kind: 'match',
-          q: 'Koppel elke stijl aan wat je dan doet.',
+          q: 'Situationeel leiderschap kent vier manieren om iemand bij een taak te begeleiden. Koppel elke stijl aan wat je dan doet.',
           pairs: [
             [
               'Instrueren',
@@ -2978,18 +2989,18 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Wat past bij coachen van een senior klant of van collega’s? Kies alle juiste antwoorden.',
+          q: 'Je wilt een senior klant of een collega helpen door coachende vragen te stellen. Je bent niet zijn baas. Wat past daarbij? Kies alle juiste antwoorden.',
           options: [
-            'Vragen stellen alsof je een toets afneemt',
-            'Toestemming vragen voordat je met vragen begint',
-            'Aannemen dat collega’s moeten luisteren omdat je captain bent',
-            'Aanbieden om te coachen in plaats van het op te leggen',
+            'Vragen stellen waarvan je het goede antwoord al weet',
+            'Eerst vragen of hij het goed vindt dat je met hem meedenkt',
+            'Ervan uitgaan dat hij meedoet, omdat jij het project leidt',
+            'Het aanbieden en het laten rusten als hij niet wil',
           ],
           answers: [
-            'Toestemming vragen voordat je met vragen begint',
-            'Aanbieden om te coachen in plaats van het op te leggen',
+            'Eerst vragen of hij het goed vindt dat je met hem meedenkt',
+            'Het aanbieden en het laten rusten als hij niet wil',
           ],
-          why: 'Zonder gezag werkt coachen alleen als de ander ermee instemt. Een toetsende toon of een aangenomen gezag roept verzet op.',
+          why: 'Hij heeft er niet om gevraagd, dus begint het met zijn ja. Dan denkt hij mee in plaats van zich te verdedigen. Weet je het antwoord al, dan voelt je vraag als een overhoring. Zeg het in dat geval gewoon.',
         },
       ],
       practice: [
@@ -3004,7 +3015,7 @@ export default {
           ],
           answer: 'Steunen: samen nadenken en het besluit bij de planner laten',
           close: 'Coachen: eerst uitleggen waarom, dan vragen stellen',
-          why: 'De kunde is er, alleen het zelfvertrouwen wankelt, dus helpen besluiten past. Instrueren vertelt wat de planner al weet, en delegeren laat de twijfel zonder steun.',
+          why: 'De planner kan het werk, alleen het zelfvertrouwen wankelt. Samen nadenken en het besluit bij hem laten, geeft dat terug. Coachen met uitleg is de beste stijl als iemand ook de kunde nog mist; hier vertel je wat hij al weet. Delegeren laat hem met de twijfel alleen.',
         },
       ],
       situation: {
@@ -3059,7 +3070,7 @@ export default {
       title: 'Jezelf leiden',
       pre: [
         {
-          q: 'Vlak voor een grote presentatie bonkt je hart. Welke aanpak werkte beter in de eerste experimenten hierover?',
+          q: 'Vlak voor een grote presentatie bonkt je hart. In experimenten uit 2014 deden mensen het beter met een van deze aanpakken. Welke?',
           options: [
             'Tegen jezelf zeggen dat je rustig moet worden',
             'Minder voorbereiden zodat je niet gaat malen',
@@ -3151,7 +3162,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Je presenteerde de eerste resultaten aan het MT (managementteam) van een productiebedrijf. Na twee minuten viel de financieel directeur in: “Deze cijfers kloppen niet met de onze.” Je raakte de draad kwijt, raffelde de rest af en was te vroeg klaar. Nu zit je achter je bureau en speel je het steeds opnieuw af.\n\nStap 1, de feiten: zijn getal en het jouwe verschillen, waarschijnlijk door een andere periode of definitie. Je checkt het: zijn cijfer gaat over de hele fabriek, het jouwe over één lijn.\n\nStap 2, jouw aandeel: je noemde bron en definities niet aan het begin, en je nam geen pauze toen hij inviel.\n\nStap 3, vandaag in actie. Je mailt hem: “Je had een terecht punt over de cijfers. Wij gebruiken het stilstandlogboek van de lijn over maart; ik wil ze graag in een kwartier met de jouwe gelijktrekken, vóór het volgende MT.” Je vraagt je manager hoe het overkwam, en noteert de zin voor de volgende keer: “Goed punt. Welk cijfer heb jij?”',
+            text: 'Je presenteerde de eerste resultaten aan het MT (managementteam) van een productiebedrijf. Na twee minuten viel de financieel directeur in: “Deze cijfers kloppen niet met de onze.” Je raakte de draad kwijt, raffelde de rest af en was te vroeg klaar. Nu zit je achter je bureau en speel je het steeds opnieuw af.\n\nStap 1, de feiten: het getal van de financieel directeur en het jouwe verschillen, waarschijnlijk door een andere periode of definitie. Je checkt het: zijn cijfer gaat over de hele fabriek, het jouwe over één lijn.\n\nStap 2, jouw aandeel: je noemde bron en definities niet aan het begin, en je nam geen pauze toen hij inviel.\n\nStap 3, vandaag in actie. Je mailt hem: “Je had een terecht punt over de cijfers. Wij gebruiken het stilstandlogboek van de lijn over maart; ik wil ze graag in een kwartier met de jouwe gelijktrekken, vóór het volgende MT.” Je vraagt je manager hoe het overkwam, en noteert de zin voor de volgende keer: “Goed punt. Welk cijfer heb jij?”',
+            split: 'Stap 1',
           },
           ask: [
             'r3',
@@ -3164,13 +3176,13 @@ export default {
         {
           q: 'Welke opening klinkt het zelfverzekerdst in een overleg met senioren?',
           options: [
-            '“Sorry, misschien een domme vraag, maar…”',
+            '“Mag ik misschien even iets vragen over de cijfers?”',
             '“Ik ben maar de consultant, maar…”',
             '“Ik heb één vraag over de cijfers:”',
-            '“Misschien zit ik ernaast, maar wellicht…”',
+            '“Ik wil jullie niet ophouden, maar nog één ding over de cijfers:”',
           ],
           answer: '“Ik heb één vraag over de cijfers:”',
-          why: 'Excuses en voorbehouden maken je kleiner voordat je iets gezegd hebt.',
+          why: 'Excuses en voorbehouden maken je kleiner voordat je iets gezegd hebt. Ook een beleefd “mag ik misschien” of “ik wil jullie niet ophouden” doet dat.',
         },
         {
           q: 'Een senior manager vraagt iets wat je niet weet. Wat is het beste antwoord?',
@@ -3181,7 +3193,7 @@ export default {
             'Hem doorverwijzen naar je manager, die meer weet',
           ],
           answer: '“Dat weet ik nog niet. Ik kom er donderdag bij je op terug.”',
-          why: 'Het is eerlijk en er zit een toezegging aan; bluffen valt vroeg of laat door de mand.',
+          why: 'Je geeft toe dat je het niet weet, en hij weet wanneer hij het wel hoort. Kom je donderdag echt terug, dan vertrouwt hij je juist meer. Een gok die fout blijkt, onthoudt hij veel langer.',
         },
         {
           q: 'Je moet zo presenteren en voelt je zenuwen opkomen. Welk ademritme kan je hartslag helpen kalmeren?',
@@ -3195,15 +3207,15 @@ export default {
           why: 'Een lange uitademing kan het kalmerende deel van je zenuwstelsel aanzetten, en binnen een minuut of twee kan je hartslag dalen.',
         },
         {
-          q: 'Wat doe je als eerste na een overleg dat slecht ging?',
+          q: 'Een overleg ging slecht en je blijft erover malen. Je wilt ervan leren. Wat doe je als eerste?',
           options: [
             'De feiten opschrijven, jouw aandeel, en wat je anders zou doen',
-            'Meteen de ander bellen om het uit te praten, nog voordat je zelf rustig bent',
-            'Iedereen uitleggen waarom het eigenlijk niet aan jou lag',
+            'De ander meteen bellen om het uit te praten',
+            'Het laten rusten en er volgende week op terugkomen',
             'Een lange mail sturen waarin je het overleg samenvat en je punten herhaalt',
           ],
           answer: 'De feiten opschrijven, jouw aandeel, en wat je anders zou doen',
-          why: 'Feiten stoppen het malen in je hoofd en geven je een concrete volgende stap.',
+          why: 'Feiten stoppen het malen in je hoofd en geven je een concrete volgende stap, zoals een kort bericht. Bel je meteen, dan praat je vanuit de emotie; na een week ligt het verhaal al vast.',
         },
         {
           kind: 'all',
@@ -3226,18 +3238,18 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elk begrip aan wat het betekent.',
+          q: 'Een jonge collega vraagt je wat het impostersyndroom is. Koppel elk onderdeel aan de zin die erbij hoort.',
           pairs: [
             [
               'Impostersyndroom',
               'Je voelt je een bedrieger, ook al presteer je goed',
             ],
             [
-              'Het medicijn',
+              'Wat ertegen helpt',
               'Handelen op bewijs in plaats van wachten op zelfvertrouwen',
             ],
             [
-              'Waar het veel voorkomt',
+              'Bij wie het veel voorkomt',
               'Bij mensen die hoog presteren en bij starters',
             ],
           ],
@@ -3245,18 +3257,17 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Zet de drie delen van een assertieve uitspraak in de goede volgorde.',
+          q: 'Een collega levert zijn cijfers voor de derde keer te laat. Je wilt er rustig en duidelijk iets van zeggen, in drie zinnen. Zet ze in de goede volgorde.',
           items: [
-            'Wat je ziet',
-            'Wat je denkt',
-            'Wat je voorstelt',
+            '“Dit is de derde keer dat de cijfers later komen.”',
+            '“Ik denk dat we zo de stuurgroep niet halen.”',
+            '“Zullen we de inleverdag naar dinsdag verzetten?”',
           ],
-          why: 'Eerst het feit, dan je mening en dan wat je wilt. Zo kan de ander het feit niet wegwuiven en kan hij of zij op je voorstel reageren.',
+          why: 'Met een feit kan hij het niet oneens zijn, dus daar begin je mee. Dan snapt hij waarom je je zorgen maakt. En als laatste komt je voorstel, want daar kan hij ja of nee op zeggen. Zo eindigt het niet als een verwijt.',
         },
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Een senior zegt in het overleg dat je voorstel te vroeg komt, en jij vindt van niet. Wat is de beste reactie?',
           options: [
             'Het punt erkennen, zeggen wat de data laat zien en vragen hoe de senior ernaar kijkt',
@@ -3265,7 +3276,6 @@ export default {
             'Vragen of een collega met meer ervaring de rest wil presenteren',
           ],
           answer: 'Het punt erkennen, zeggen wat de data laat zien en vragen hoe de senior ernaar kijkt',
-          close: 'De data nog eens uitgebreid toelichten tot de senior overtuigd is',
           why: 'Erkennen en vragen houdt het gesprek rustig en laat jouw feiten staan. Alleen herhalen voelt als tegenspreken, en inbinden of doorschuiven geeft je positie weg.',
         },
       ],
@@ -3321,21 +3331,23 @@ export default {
       title: 'Hoe teams zich ontwikkelen',
       pre: [
         {
-          q: 'Een nieuw projectteam is twee weken beleefd geweest; nu discussiëren mensen over hoe je stilstand meet. Wat betekent dit waarschijnlijk?',
+          lintOk: 'Denken dat onenigheid betekent dat de consultant de grip kwijt is, is de echte zorg van een beginner; de les noemt het een normale fase.',
+          q: 'Een nieuw projectteam was twee weken heel beleefd. Nu zijn mensen het oneens over hoe je stilstand meet. Wat is er waarschijnlijk aan de hand?',
           options: [
-            'Misschien een overgang van forming naar storming, en dat is normaal',
-            'Het team faalt en heeft nieuwe leden nodig',
-            'De consultant heeft de grip op de overleggen verloren en moet ingrijpen',
-            'Het team presteert al en test elkaar voor de zekerheid',
+            'Dit is gewoon: mensen durven nu te zeggen wat ze echt vinden',
+            'Het team is te vroeg begonnen en moet elkaar eerst leren kennen',
+            'De projectleider heeft de overleggen niet meer in de hand',
+            'De mensen passen niet bij elkaar, en dat zie je nu pas',
           ],
-          answer: 'Misschien een overgang van forming naar storming, en dat is normaal',
-          why: 'Na een beleefde start is onenigheid over de aanpak een gewone volgende fase, en die kan gezond zijn.',
+          answer: 'Dit is gewoon: mensen durven nu te zeggen wat ze echt vinden',
+          why: 'In het begin is iedereen voorzichtig. Na een paar weken wordt het eerlijker, en dan botst het soms. Dat gaat hier over het werk, dus het helpt juist: straks meten jullie stilstand allemaal op dezelfde manier.',
         },
       ],
       parts: [
         {
           id: 'five',
           title: 'De vijf fasen van Tuckman',
+          model: { id: 'pm.lead.stages.five', after: 0 },
           teach: [
             'Bruce Tuckman bekeek in 1965 onderzoek naar kleine groepen en stelde vier fasen voor: forming, storming, norming, performing. In 1977 voegde hij er met Mary Ann Jensen een vijfde aan toe: adjourning.\n\nForming: beleefd, onzeker, kijken naar de leider. Storming: onenigheid over doelen, rollen en aanpak. Norming: het team spreekt af hoe het werkt. Performing: het team doet het werk, grotendeels zelfstandig. Adjourning: het team stopt, en mensen hebben een goede afsluiting nodig.',
           ],
@@ -3412,7 +3424,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Bij een kunststofverwerker start je een team van zes mensen om afval op de spuitgietlijn te verminderen, voor 10 weken.\n\nWeek 1, forming: je zet het doel neer (afval van 6% naar 4%), de rollen, en één regel: elke actie krijgt een eigenaar en een datum. Week 3, storming: kwaliteit en productie discussiëren of afval een meetprobleem of een procesprobleem is. Je zet beide kijken op het bord en spreekt een test af: 50 onderdelen op beide manieren meten.\n\nWeek 5, het midden: een review halverwege, zoals Gersick aanraadt; het team schrapt één actie en voegt een matrijscheck toe. Week 7 komt er een nieuwe planner bij: je legt het doel en de regel opnieuw uit. Week 10, adjourning: een korte terugblik en een bedankje bij naam.',
+            text: 'Bij een kunststofverwerker start je een team van zes mensen om afval op de spuitgietlijn te verminderen, voor 10 weken.\n\nWeek 1, forming: je zet het doel neer (afval van 6% naar 4%), de rollen, en één regel: elke actie krijgt een eigenaar en een datum. Week 3, storming: kwaliteit en productie discussiëren of afval een meetprobleem of een procesprobleem is. Je zet beide kijken op het bord en spreekt een test af: 50 onderdelen op beide manieren meten.\n\nWeek 5 van het spuitgietproject, het midden: een review halverwege, zoals Gersick aanraadt; het team schrapt één actie en voegt een matrijscheck toe. Week 7 komt er een nieuwe planner bij: je legt het doel en de regel opnieuw uit. Week 10, adjourning: een korte terugblik en een bedankje bij naam.',
+            split: 'Week 5 van het spuitgietproject',
           },
           ask: [
             'r3',
@@ -3423,18 +3436,18 @@ export default {
       said: 'Wat je hoort in projecten: “Week drie, en ineens heeft iedereen een mening. Mooi, nu komen we ergens.”',
       recall: [
         {
-          q: 'In welke fase komt onenigheid over doelen en aanpak naar boven?',
+          q: 'Een nieuw team was eerst beleefd. Nu zijn mensen het openlijk oneens over het doel en de aanpak. Tuckman gaf elke fase van een team een Engelse naam. Welke hoort hierbij?',
           options: [
-            'Forming',
-            'Norming',
-            'Storming',
-            'Adjourning',
+            'Forming: elkaar leren kennen',
+            'Norming: afspraken maken',
+            'Storming: zeggen wat je dwarszit',
+            'Adjourning: afscheid nemen',
           ],
-          answer: 'Storming',
-          why: 'Na de beleefde start testen mensen doelen, rollen en aanpak.',
+          answer: 'Storming: zeggen wat je dwarszit',
+          why: 'In het begin houden mensen zich in. Kennen ze elkaar beter, dan durven ze te zeggen waar ze het niet mee eens zijn. Dat hoort erbij. Praat het uit, want uit die onenigheid komen de afspraken waarmee het team verder kan.',
         },
         {
-          q: 'Een team start in week 14 en moet in week 38 opleveren. Je wilt een bewuste review op het moment waarop projectteams volgens Gersick klaar zijn om te veranderen. Welke week kies je?',
+          q: 'Gersick zag dat projectteams vaak halverwege hun tijd wakker worden: ze zien de einddatum en willen het dan anders gaan doen. Jouw team loopt van week 14 tot week 38. In welke week plan je een moment om de aanpak te herzien?',
           options: [
             'Week 19',
             'Week 24',
@@ -3442,34 +3455,34 @@ export default {
             'Week 33',
           ],
           answer: 'Week 26',
-          why: 'Van week 14 tot week 38 is 24 weken. De helft is 12, en 14 + 12 = 26. Gersick zag dat projectteams met een deadline rond het midden van hun tijd van koers veranderden.',
+          why: 'Van week 14 tot week 38 is 24 weken. De helft is 12, dus 14 + 12 = week 26. In week 19 voelt het einde nog ver weg en verandert er weinig. In week 33 is er te weinig tijd over om het nog anders te doen.',
           hint: 'Tel de eigen tijd van het team, van de eerste week tot de deadline.',
         },
         {
-          q: 'Wat is terechte kritiek op het model van Tuckman?',
+          q: 'Bruce Tuckman beschreef in 1965 hoe groepen zich ontwikkelen: eerst beleefd, dan onenigheid, dan afspraken en dan goed samenwerken. Je wilt dit bij een projectteam gebruiken. Waar moet je voor oppassen?',
           options: [
-            'Het rust vooral op therapie-, trainings- en laboratoriumgroepen, niet op werkteams',
-            'Het is bedacht door een consultant en niet in onderzoek getoetst',
-            'Het gaat over hoe een team begint, maar zegt niets over presteren',
-            'Het is gebaseerd op sportteams, dus het mist deadlines en budgetten',
+            'Hij keek vooral naar therapie- en trainingsgroepen, en weinig naar teams op het werk',
+            'Hij was consultant en heeft zijn idee nergens op gebaseerd, ook niet op onderzoek',
+            'Hij beschrijft hoe een team begint, en niet hoe het daarna goed gaat samenwerken',
+            'Hij vergat dat een team ook stopt, en heeft dat later niet meer toegevoegd',
           ],
-          answer: 'Het rust vooral op therapie-, trainings- en laboratoriumgroepen, niet op werkteams',
-          why: 'Tuckman zei dat zelf; de projectteams van Gersick lieten een ander patroon zien.',
+          answer: 'Hij keek vooral naar therapie- en trainingsgroepen, en weinig naar teams op het werk',
+          why: 'In een therapiegroep is er geen einddatum en geen product. Een projectteam heeft die wel en kan zich dus anders ontwikkelen. Tuckman zei zelf dat zijn bronnen niet voor alle groepen gelden. Gebruik de fases als hulp om te kijken, niet als planning.',
         },
         {
-          q: 'Er komt een nieuw lid bij een team dat goed draait. Wat gebeurt er vaak?',
+          q: 'Een team werkt al maanden goed samen. Dan komt er een nieuwe collega bij. Volgens Tuckman verandert een team als de groep verandert. Wat kun je het best verwachten en doen?',
           options: [
-            'Niks: een team in performing neemt de nieuwe persoon gewoon op, zonder verandering',
-            'Het team gaat meteen door naar adjourning',
-            'Het team zakt terug naar storming en blijft daar hangen',
-            'Het zakt een stukje terug naar forming, dus je legt doel en regels opnieuw uit',
+            'Er verandert niets: een goed team neemt een nieuwe collega vanzelf op',
+            'Het team valt uit elkaar, dus je neemt afscheid en begint opnieuw',
+            'Er komt een lange ruzie, dus je houdt de nieuwe collega eerst apart',
+            'Iedereen moet weer even wennen, dus je bespreekt doel en afspraken opnieuw',
           ],
-          answer: 'Het zakt een stukje terug naar forming, dus je legt doel en regels opnieuw uit',
-          why: 'Een nieuwe persoon verandert de groep, en de werkafspraken moeten opnieuw gedeeld worden.',
+          answer: 'Iedereen moet weer even wennen, dus je bespreekt doel en afspraken opnieuw',
+          why: 'De nieuwe collega kent de afspraken niet die voor de rest vanzelf spreken. En de anderen weten nog niet wat ze aan hem hebben. Door het doel en de afspraken samen door te nemen, is dat snel voorbij.',
         },
         {
           kind: 'match',
-          q: 'Koppel elke fase aan wat er dan gebeurt.',
+          q: 'Volgens Tuckman doorloopt een team een paar fases. Koppel elke fase aan wat er dan gebeurt.',
           pairs: [
             [
               'Forming',
@@ -3488,18 +3501,18 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Wat doe je als leider in de storming-fase? Kies alle juiste antwoorden.',
+          q: 'In je nieuwe team botsen mensen over hoe het werk moet. Dat hoort bij een nieuw team, maar je wilt er wel beter uitkomen. Wat doe je als leider? Kies alle juiste antwoorden.',
           options: [
-            'Het gladstrijken zodat het rustig blijft',
-            'De onenigheid het overleg in halen',
-            'De ruzie vermijden door het onderwerp te laten vallen',
-            'De discussie bij het werk houden',
+            'Zeggen dat het team het in grote lijnen eens is en doorgaan',
+            'In het overleg vragen waarover ze het precies oneens zijn',
+            'Het werk een tijdje niet meer bespreken tot het weer rustig is',
+            'Ingrijpen als het over personen gaat in plaats van over het werk',
           ],
           answers: [
-            'De onenigheid het overleg in halen',
-            'De discussie bij het werk houden',
+            'In het overleg vragen waarover ze het precies oneens zijn',
+            'Ingrijpen als het over personen gaat in plaats van over het werk',
           ],
-          why: 'Onenigheid die je smoort, gaat ondergronds verder. Open en bij het werk gehouden kan ze het team verder helpen.',
+          why: 'Praat je er niet over, dan gaat het verder bij de koffieautomaat en hoor jij het niet meer. In het overleg kun je kiezen hoe het werk moet. Gaat het over personen, dan raken mensen gekwetst en wordt er niets besloten.',
         },
       ],
       practice: [
@@ -3514,7 +3527,7 @@ export default {
           ],
           answer: 'De botsing openlijk bespreken en bij het werk houden',
           close: 'De botsing onder vier ogen laten oplossen, buiten het overleg',
-          why: 'Een botsing over doelen en rollen hoort bij het werk van het team, dus hij moet zichtbaar worden. Buiten het overleg, schrappen of het aan de sponsor overlaten laat hem ondergronds doorgaan.',
+          why: 'De botsing gaat over wie wat besluit, en dat raakt het hele team. Bespreek je het openlijk, dan weet iedereen daarna waar hij aan toe is. Onder vier ogen is de beste weg als het iets persoonlijks tussen die twee is. Het onderwerp schrappen laat de botsing ondergronds doorgaan.',
         },
       ],
       situation: {
@@ -3573,21 +3586,22 @@ export default {
       title: 'Teamdynamiek',
       pre: [
         {
-          q: 'Een projectteam is het in overleggen nooit oneens, maar besluiten worden niet uitgevoerd. Wat is de meest waarschijnlijke oorzaak?',
+          q: 'In de overleggen van een projectteam is iedereen het altijd eens. Toch worden besluiten daarna niet uitgevoerd. Wat is de meest waarschijnlijke oorzaak?',
           options: [
-            'Kunstmatige harmonie: de onenigheid gaat ondergronds',
-            'Te veel conflict: mensen zijn uitgeput van het ruziën',
-            'Slechte notulen: niemand weet wat er besloten is',
-            'Te veel overleggen: er blijft geen tijd over voor de acties',
+            'Mensen houden hun twijfels voor zich en doen daarna hun eigen zin',
+            'Mensen hebben zoveel geruzied dat ze te moe zijn voor het werk',
+            'De notulen zijn slecht, dus niemand weet nog wat er besloten is',
+            'Er zijn zoveel overleggen dat er geen tijd is voor de acties',
           ],
-          answer: 'Kunstmatige harmonie: de onenigheid gaat ondergronds',
-          why: 'Als mensen hun twijfels niet uitspreken, committeren ze zich ook niet, en het besluit sterft na het overleg stilletjes.',
+          answer: 'Mensen houden hun twijfels voor zich en doen daarna hun eigen zin',
+          why: 'Een groep die het altijd eens is, bestaat bijna niet. Waarschijnlijk zeggen mensen hun twijfel niet hardop, maar voeren ze het besluit ook niet uit. Vraag dus in het overleg: “Wat zou hier mis kunnen gaan?”',
         },
       ],
       parts: [
         {
           id: 'pyramid',
           title: 'De piramide van Lencioni',
+          model: { id: 'pm.lead.teams.pyramid', after: 0 },
           teach: [
             'Een veelgebruikt model komt uit The Five Dysfunctions of a Team (2002) van Patrick Lencioni. Vertrouwen maakt gezond conflict mogelijk; conflict maakt echt commitment mogelijk; commitment maakt aanspreken en resultaat mogelijk.\n\nVertrouwen betekent hier: “ik weet het niet” of “dat deed ik fout” kunnen zeggen zonder dat je ervoor betaalt. Commitment betekent achter een besluit gaan staan, ook als je ertegen was. Aanspreken (accountability) betekent dat teamleden elkaar op afspraken aanspreken, in plaats van dat aan de baas over te laten.',
           ],
@@ -3638,10 +3652,10 @@ export default {
           id: 'outsider',
           title: 'Onenigheid veilig maken',
           teach: [
-            'Als buitenstaander ben je niet de baas, maar je bepaalt mee het overleg. Maak onenigheid veilig: “Wat zou hier misgaan?” “Wie ziet het anders?” Doe een rondje en laat de stilste mensen eerst praten.\n\nEen pre-mortem helpt: “Het is drie maanden later en dit is mislukt. Hoe kan dat?” Gary Klein, die de methode bedacht, noemt (2007) een onderzoek van Mitchell, Russo en Pennington (1989) waarin mensen zo’n 30% beter de oorzaken vonden als ze zich voorstelden dat het al mislukt was. Pas daarna het plan aan op de oorzaken.',
+            'Als buitenstaander ben je niet de baas, maar je bepaalt mee het overleg. Maak onenigheid veilig: “Wat zou hier misgaan?” “Wie ziet het anders?” Doe een rondje en laat de stilste mensen eerst praten.\n\nEen premortem helpt: “Het is drie maanden later en dit is mislukt. Hoe kan dat?” Gary Klein, die de methode bedacht, noemt (2007) een onderzoek van Mitchell, Russo en Pennington (1989) waarin mensen zo’n 30% meer oorzaken bedachten als ze zich voorstelden dat het al gebeurd was. Pas daarna het plan aan op de oorzaken.',
           ],
           why: [
-            'Je hebt als buitenstaander geen gezag, maar je bepaalt hoe het overleg loopt. Stille mensen laten beginnen voorkomt dat zij zich aan de luidere stemmen aanpassen. Een pre-mortem maakt kritiek veilig omdat het om een denkbeeldige mislukking gaat.',
+            'Je hebt als buitenstaander geen gezag, maar je bepaalt hoe het overleg loopt. Stille mensen laten beginnen voorkomt dat zij zich aan de luidere stemmen aanpassen. Een premortem maakt kritiek veilig omdat het om een denkbeeldige mislukking gaat.',
           ],
           simpler: [
             'Denk aan een voorzitter van een verenigingsvergadering die vraagt: “Wie ziet het anders?” en het woord geeft aan wie nog niets zei. Zo hoort de zaal ook de stille stemmen, niet alleen de luide.',
@@ -3668,7 +3682,7 @@ export default {
             kind: 'faded',
             text: 'Een projectteam bij een machinebouwer: de teamleider onderhoud, de teamleider productie, twee operators, een planner en een kwaliteitsengineer. De overleggen zijn gezellig en er worden acties afgesproken, maar 60% is bij het volgende overleg niet gedaan.\n\nDe operators zeggen bijna nooit iets. Na afloop klaagt de teamleider productie bij jou over onderhoud.',
             ask: 'Wat zou jij nu doen?',
-            reveal: 'Dit is kunstmatige harmonie zonder commitment, met daaronder weinig vertrouwen tussen productie en onderhoud.\n\nVolgend overleg: doe een rondje dat begint bij de operators, en houd een pre-mortem op de belangrijkste actie. Sluit elke actie af met een eigenaar en een datum, en vraag iedereen bij naam of hij ermee kan leven.\n\nPraat daarna één-op-één met de teamleider productie: “Je hebt me dit nu drie keer verteld. Ben je bereid het hem zelf te zeggen, met mij erbij?” Blijkt het een dieper conflict tussen de twee leidinggevenden, breng het dan bij de sponsor.',
+            reveal: 'Dit is kunstmatige harmonie zonder commitment, met daaronder weinig vertrouwen tussen productie en onderhoud.\n\nVolgend overleg: doe een rondje dat begint bij de operators, en houd een premortem op de belangrijkste actie. Sluit elke actie af met een eigenaar en een datum, en vraag iedereen bij naam of hij ermee kan leven.\n\nPraat daarna één-op-één met de teamleider productie: “Je hebt me dit nu drie keer verteld. Ben je bereid het hem zelf te zeggen, met mij erbij?” Blijkt het een dieper conflict tussen de twee leidinggevenden, breng het dan bij de sponsor.',
           },
           ask: [
             'r7',
@@ -3679,15 +3693,15 @@ export default {
       said: 'Wat je hoort in projecten: “Dinsdag knikte iedereen. Donderdag wist niemand meer dat we het hadden afgesproken.”',
       recall: [
         {
-          q: 'Wat komt in het model van Lencioni eerst: de basis waar de rest op bouwt?',
+          q: 'In een team mist iedereen afspraken, maar niemand zegt er iets van. Vraag je hoe het gaat, dan hoor je alleen “prima”. Lencioni tekent wat een team nodig heeft als een piramide. Waar begin je volgens hem?',
           options: [
-            'Aanspreken',
-            'Vertrouwen',
-            'Commitment',
-            'Resultaat',
+            'Teamleden laten zeggen wie zijn afspraak niet nakwam',
+            'Ieder laten vertellen waar hij hulp bij nodig heeft',
+            'Het team hardop ja laten zeggen tegen het plan',
+            'De resultaten van het team aan de muur hangen',
           ],
-          answer: 'Vertrouwen',
-          why: 'Zonder vertrouwen geen open conflict, en zonder conflict geen echt commitment.',
+          answer: 'Ieder laten vertellen waar hij hulp bij nodig heeft',
+          why: 'Onderaan de piramide ligt vertrouwen, en “alles prima” laat zien dat het ontbreekt. Durf je te zeggen dat iets je niet lukt, dan durf je daarna ook te botsen, ja of nee te zeggen en elkaar aan te spreken. Begin je hogerop, dan knikt iedereen en verandert er niets.',
         },
         {
           q: 'Je team lijkt akkoord, maar er gebeurt weinig. Wat is een teken van ontbrekend commitment?',
@@ -3698,10 +3712,10 @@ export default {
             'Een lange agenda die vaak niet af komt',
           ],
           answer: 'Acties zonder eigenaar en besluiten die de week erna weer opengaan',
-          why: 'Mensen stonden er niet echt achter, dus het besluit blijft niet hangen.',
+          why: 'Wie echt achter een besluit staat, neemt een actie op zich en begint er volgende week niet opnieuw over. Felle discussie en kritische vragen zijn juist nuttig: dan ligt het bezwaar op tafel voordat jullie kiezen.',
         },
         {
-          q: 'Hoe krijg je als buitenstaander de stille teamleden aan het praten?',
+          q: 'Je leidt als buitenstaander een overleg en twee mensen zeggen niets. Je wilt hun mening nog in dit overleg horen. Wat doe je?',
           options: [
             'Wachten tot ze zelf iets zeggen, zodat niemand zich gepusht voelt',
             'Hun manager vragen ze te zeggen dat ze moeten praten',
@@ -3709,10 +3723,10 @@ export default {
             'Een rondje doen en de stilsten eerst laten praten',
           ],
           answer: 'Een rondje doen en de stilsten eerst laten praten',
-          why: 'Als de senioren al gesproken hebben, gaan anderen meestal mee; eerst mogen geeft ze ruimte.',
+          why: 'Hebben de ervaren mensen al iets gezegd, dan knikt de rest vaak mee. Mag een stille collega als eerste, dan hoor je wat hij zelf vindt. Iedereen komt aan de beurt, dus niemand voelt zich aangewezen.',
         },
         {
-          q: 'Voor de start van een groot verbeterproject wil je weten wat het team dwarszit. Wat doet een pre-mortem?',
+          q: 'Voor de start van een groot verbeterproject wil je weten wat het team dwarszit. Wat doet een premortem?',
           options: [
             'Twijfels boven tafel halen door je voor te stellen dat het plan al mislukt is',
             'Een project evalueren nadat het is afgerond, om te zien wat er misging en waarom',
@@ -3720,15 +3734,15 @@ export default {
             'Vooraf de schuld verdelen, zodat niemand er later onderuit kan',
           ],
           answer: 'Twijfels boven tafel halen door je voor te stellen dat het plan al mislukt is',
-          why: 'Zorgen uitspreken wordt de opdracht, dus niemand lijkt negatief als hij ze noemt.',
+          why: 'Zegt iemand “dit gaat mis”, dan lijkt hij een zeurpiet. Vraag je iedereen waarom het project is mislukt, dan is dat juist de opdracht. Zo hoor je de zorgen nu je er nog iets aan kunt doen.',
         },
         {
           kind: 'match',
-          q: 'Koppel elk onderdeel van het model aan wat het inhoudt.',
+          q: 'Patrick Lencioni beschreef wat een team nodig heeft om goed samen te werken. Koppel elk onderdeel aan wat het inhoudt.',
           pairs: [
             [
               'Vertrouwen',
-              'Een fout kunnen toegeven zonder ervoor te betalen',
+              'Een fout kunnen toegeven zonder dat iemand het tegen je gebruikt',
             ],
             [
               'Commitment',
@@ -3739,26 +3753,26 @@ export default {
               'Teamleden spreken elkaar aan op afspraken',
             ],
           ],
-          why: 'Elke laag heeft een eigen kern: veilig kunnen zeggen, achter het besluit staan en elkaar op afspraken houden.',
+          why: 'Wie een fout durft toe te geven, durft ook te zeggen dat hij het ergens niet mee eens is. Is dat gezegd, dan kan hij achter het besluit staan. En dan is het ook normaal om elkaar aan de afspraak te houden.',
         },
         {
           kind: 'all',
-          q: 'Welke uitspraken over Lencioni en Edmondson kloppen? Kies alle juiste antwoorden.',
+          q: 'Je zoekt voor een training iets over samenwerken dat goed is onderzocht. Je twijfelt tussen Patrick Lencioni, met zijn piramide van vijf teamproblemen, en Amy Edmondson, over durven spreken in een team. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
           options: [
-            'Project Aristotle was wetenschappelijk getoetst onderzoek',
+            'Het onderzoek van Google naar zijn eigen teams was door andere onderzoekers getoetst',
             'De piramide van Lencioni is een managementfabel met weinig hard onderzoek',
-            'Lencioni is de bron van psychologische veiligheid',
+            'Lencioni maakte het begrip psychologische veiligheid bekend',
             'Er is meer onderzoek naar het werk van Edmondson',
           ],
           answers: [
             'De piramide van Lencioni is een managementfabel met weinig hard onderzoek',
             'Er is meer onderzoek naar het werk van Edmondson',
           ],
-          why: 'Lencioni geeft een kaart voor het gesprek, Edmondson heeft het onderzoek. Project Aristotle was intern en niet getoetst.',
+          why: 'Lencioni schreef een verzonnen verhaal over een directieteam. Dat is handig om over te praten, maar geen bewijs. Edmondson onderzocht echte teams en maakte psychologische veiligheid bekend. Google keek in Project Aristotle naar zijn eigen teams, zonder dat andere onderzoekers het toetsten.',
         },
         {
           kind: 'order',
-          q: 'Zet een pre-mortem in de goede volgorde.',
+          q: 'Je team knikt bij het plan, maar je vermoedt stille twijfels. Je doet een premortem, een oefening voordat het project begint. Zet de stappen op volgorde.',
           items: [
             'Stel je voor dat het project over maanden mislukt is',
             'Vraag iedereen waarom het mislukte',
@@ -3768,19 +3782,19 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Hoe zet je commitment vast na een besluit? Kies alle juiste antwoorden.',
+          q: 'Je team neemt een besluit in een overleg. Je wilt dat iedereen er echt achter staat en het ook uitvoert. Wat doe je? Kies alle juiste antwoorden.',
           options: [
             'Een besluit afsluiten met wie, wat en wanneer',
-            'Stilte opvatten als ja',
-            'De stille mensen bij naam vragen of ze ermee kunnen leven',
+            'Doorgaan als niemand iets zegt, want dan is iedereen het eens',
+            'De mensen die stil waren bij naam vragen of ze hiermee kunnen werken',
             'De besluiten dezelfde dag rondsturen',
           ],
           answers: [
             'Een besluit afsluiten met wie, wat en wanneer',
-            'De stille mensen bij naam vragen of ze ermee kunnen leven',
+            'De mensen die stil waren bij naam vragen of ze hiermee kunnen werken',
             'De besluiten dezelfde dag rondsturen',
           ],
-          why: 'Hardop vastleggen en de stille mensen vragen maken het ja zichtbaar. Stilte kan twijfel zijn en bindt niemand.',
+          why: 'Wie stil is, kan nog twijfelen, en die twijfel hoor je liever nu dan over drie weken. Met een naam en een datum weet iedereen wie begint. En staat het dezelfde dag op papier, dan onthoudt niemand een ander besluit.',
         },
       ],
       practice: [
@@ -3795,7 +3809,7 @@ export default {
           ],
           answer: 'Samenvatten met eigenaar en datum, en de operators bij naam vragen of ze ermee kunnen leven',
           close: 'Het besluit samenvatten met eigenaar en datum en vragen of er nog bezwaren zijn',
-          why: 'Stilte is geen ja, dus je vraagt de stille mensen bij naam. Een algemene vraag naar bezwaren laat de stilte staan, en stilte opvatten als ja of alleen mailen laat twijfel onzichtbaar.',
+          why: 'De operators hebben niets gezegd, en stilte is geen ja. Vraag je ze bij naam, dan krijg je een antwoord. Een algemene vraag naar bezwaren is genoeg in een groep waar iedereen al heeft meegepraat; hier blijft het waarschijnlijk weer stil.',
         },
       ],
       situation: {
@@ -3839,7 +3853,7 @@ export default {
           def: 'Een team dat openlijke onenigheid vermijdt, zodat het conflict naar de gang verhuist (Lencioni).',
         },
         {
-          term: 'Pre-mortem',
+          term: 'Premortem',
           def: 'Je voorstellen dat het plan mislukt is en vragen waarom, voordat je begint (Klein).',
         },
       ],
@@ -3850,21 +3864,22 @@ export default {
       title: 'Psychologische veiligheid opbouwen',
       pre: [
         {
-          q: 'Een team heeft veeleisende doelen, maar niemand geeft fouten toe en problemen worden verstopt tot ze ontploffen. In welke zone zit het, in de termen van Edmondson?',
+          q: 'Een team moet elke week hoge doelen halen. Niemand geeft fouten toe, en problemen hoor je pas als ze groot zijn. Edmondson noemt vier soorten teams. Welke soort is dit?',
           options: [
-            'De leerzone',
-            'De comfortzone',
-            'De angstzone',
-            'De apathiezone',
+            'De leerzone: er wordt veel gevraagd en mensen durven te praten',
+            'De comfortzone: er wordt weinig gevraagd en mensen durven te praten',
+            'De angstzone: er wordt veel gevraagd en mensen durven niet te praten',
+            'De apathiezone: er wordt weinig gevraagd en mensen durven niet te praten',
           ],
-          answer: 'De angstzone',
-          why: 'Hoge normen met weinig veiligheid: mensen werken hard maar zwijgen over wat misgaat.',
+          answer: 'De angstzone: er wordt veel gevraagd en mensen durven niet te praten',
+          why: 'De doelen zijn hoog, dus er wordt veel gevraagd. Fouten blijven verborgen, dus mensen durven niet te praten. De doelen verlagen hoeft niet: zorg dat iemand die een fout meldt, een bedankje krijgt en geen straf.',
         },
       ],
       parts: [
         {
           id: 'zones',
           title: 'Veiligheid en normen',
+          model: { id: 'pm.lead.safety.zones', after: 0 },
           teach: [
             'Psychologische veiligheid, zoals Amy Edmondson het bedoelt, is niet aardig doen. Het is het vertrouwen dat je een vraag, een fout of een zorg kunt uitspreken zonder gestraft of vernederd te worden. In The Fearless Organization (2018) zet ze het naast normen (standards): hoe veeleisend de doelen zijn.\n\nWeinig veiligheid, lage normen: de apathiezone (apathy zone). Veel veiligheid, lage normen: de comfortzone (comfort zone). Weinig veiligheid, hoge normen: de angstzone (anxiety zone). Allebei hoog: de leerzone (learning zone), waar mensen hun grenzen opzoeken en zeggen wat ze zien.',
           ],
@@ -3955,7 +3970,7 @@ export default {
       said: 'Wat je hoort in projecten: “Hier meldt niemand iets. Of we zijn perfect, of mensen zijn bang.”',
       recall: [
         {
-          q: 'Op Edmondsons schaal van 1 tot 7 scoort een operator drie negatief geformuleerde stellingen met 3, 5 en 2. Welk gemiddelde krijgt de operator op deze drie, als je ze verwerkt zoals Edmondsons vragenlijst bedoeld is?',
+          q: 'Een vragenlijst van Edmondson meet of mensen durven spreken: hoe hoger de score, hoe veiliger het team. Een operator geeft drie negatieve stellingen, zoals “fouten worden je hier nagedragen”, een 3, 5 en 2. De schaal loopt van 1 (oneens) tot 7 (eens). Wat is zijn gemiddelde score?',
           options: [
             '3,33',
             '3,67',
@@ -3963,7 +3978,7 @@ export default {
             '5,33',
           ],
           answer: '4,67',
-          why: 'Omgedraaid: 8 − 3 = 5, 8 − 5 = 3, 8 − 2 = 6. Samen 14, gedeeld door 3 is ongeveer 4,67.',
+          why: 'Bij een negatieve stelling betekent een hoog cijfer juist onveilig. Daarom draai je het om: een 7 wordt een 1, dus je rekent 8 min het cijfer. Dat geeft 5, 3 en 6. Samen 14, gedeeld door 3 is ongeveer 4,67. Vergeet je het omdraaien, dan kom je op 3,33.',
           hint: 'Kijk eerst wat een hoge score op deze stellingen betekent, en tel dan pas op.',
         },
         {
@@ -3975,7 +3990,7 @@ export default {
             '“Dat is een bekend probleem; het staat al op de lijst.”',
           ],
           answer: '“Dank dat je het zegt. Wat zie je?”',
-          why: 'Waardering plus een echte vraag leert het team dat je mond opendoen loont.',
+          why: 'Hij merkt dat het goed was om iets te zeggen, en de rest ziet dat ook. Vraag je waarom hij het nu pas zegt, dan houdt iedereen de volgende keer zijn mond. “Dat is al bekend” maakt de melding overbodig.',
         },
         {
           q: 'Een team heeft een prettige sfeer, maar niemand wordt echt uitgedaagd. Wat gebeurt er waarschijnlijk?',
@@ -3986,7 +4001,7 @@ export default {
             'Mensen doen het minimale en niemand zegt iets',
           ],
           answer: 'Overleggen zijn prettig, maar er wordt weinig geleerd of verbeterd',
-          why: 'Veilig maar niet uitdagend is de comfortzone: prettig, maar zonder groei. De leerzone vraagt ook hoge normen.',
+          why: 'Mensen voelen zich veilig, dus ze durven best iets te zeggen. Maar niemand vraagt om beter, dus is er ook geen reden voor. Edmondson noemt dat de comfortzone. Leg de lat hoger en houd de sfeer zo; dan gaan ze leren.',
         },
         {
           q: 'Een manager zegt dat psychologische veiligheid betekent dat niemand meer ergens op wordt aangesproken. Klopt dat?',
@@ -3997,40 +4012,40 @@ export default {
             'Nee: eerlijke fouten zijn veilig, bewust een regel overtreden niet',
           ],
           answer: 'Nee: eerlijke fouten zijn veilig, bewust een regel overtreden niet',
-          why: 'Een duidelijke grens tussen eerlijke fouten en verwijtbaar gedrag maakt mensen veiliger, niet minder aanspreekbaar.',
+          why: 'Wie per ongeluk iets fout doet en dat meldt, krijgt geen straf. Wie expres zonder valbeveiliging werkt, spreek je daar wel op aan. Is dat verschil duidelijk, dan durven mensen hun fouten juist te noemen.',
         },
         {
           kind: 'match',
-          q: 'Koppel elke zone aan wat erbij hoort.',
+          q: 'Edmondson kijkt in een team naar twee dingen: durven mensen te zeggen wat ze denken, en wordt er veel van hen gevraagd? In welke zone zit elk team?',
           pairs: [
             [
-              'Weinig veiligheid, lage normen',
+              'Een magazijn zonder doelen: wie een idee heeft, houdt het voor zich',
               'Apathiezone',
             ],
             [
-              'Weinig veiligheid, hoge normen',
+              'Een verkoopteam met een zwaar doel: wie achterloopt, zegt dat pas als het te laat is',
               'Angstzone',
             ],
             [
-              'Veel veiligheid, hoge normen',
+              'Een keuken met strenge eisen: de jongste kok zegt dat een gerecht niet goed is',
               'Leerzone',
             ],
           ],
-          why: 'De zones volgen uit de combinatie van veiligheid en normen. Alleen bij allebei hoog zoeken mensen hun grenzen op.',
+          why: 'In het magazijn durft niemand iets te zeggen en wordt er weinig gevraagd. In het verkoopteam ligt de lat hoog, maar verbergen mensen hun problemen uit angst. In de keuken ligt de lat ook hoog, en zelfs de jongste durft te praten. Daar leert het team van wat misgaat.',
         },
         {
           kind: 'order',
-          q: 'Zet de drie delen van Edmondsons gereedschapskist in de goede volgorde.',
+          q: 'Je team praat weinig over wat er misgaat. Volgens Edmondson doet een leider drie dingen om dat te veranderen, vóór, tijdens en na het moment dat iemand iets zegt. Zet ze in volgorde.',
           items: [
-            'Schets het kader',
-            'Nodig uit tot meedoen',
-            'Reageer productief',
+            'Uitleggen waarom je het moet horen als er iets misgaat',
+            'Mensen vragen wat zij zien en wat zij denken',
+            'Bedanken en iets doen met wat iemand vertelt',
           ],
-          why: 'Het kader maakt inbreng nodig, de uitnodiging haalt haar op en de reactie bepaalt of mensen het weer doen.',
+          why: 'Mensen moeten eerst weten dat je slecht nieuws nodig hebt. Dan helpt een echte vraag om te beginnen. En hoe je reageert, bepaalt of iemand het nog eens doet: word je boos, dan was dit de laatste keer.',
         },
         {
           kind: 'all',
-          q: 'Wat kun je als buitenstaander of teamcaptain doen? Kies alle juiste antwoorden.',
+          q: 'Je wilt dat mensen in een team durven zeggen wat misgaat, maar je bent niet hun baas. Je bent bijvoorbeeld consultant of aanvoerder. Wat kun je doen? Kies alle juiste antwoorden.',
           options: [
             'Zelf als eerste zeggen dat je iets fout deed',
             'Aankondigen dat dit een veilige ruimte is',
@@ -4046,7 +4061,6 @@ export default {
       ],
       practice: [
         {
-          kind: 'best',
           q: 'Een nieuwe medewerker meldt in het overleg een fout van zichzelf. Wat is de beste reactie van de teamleider?',
           options: [
             '“Dank dat je dit meldt. Wat zag je?” en daarna samen kijken wat er te verbeteren valt',
@@ -4055,7 +4069,6 @@ export default {
             'De medewerker doorverwijzen naar de personeelsafdeling, zodat die het afhandelt',
           ],
           answer: '“Dank dat je dit meldt. Wat zag je?” en daarna samen kijken wat er te verbeteren valt',
-          close: 'Eerst zeggen dat het niet erg is en dan de fout met de medewerker bespreken',
           why: 'Bedanken en vragen maakt melden de moeite waard en levert informatie op. Het bagatelliseren geeft geen informatie, en straffen of doorgeven leert het team te zwijgen.',
         },
       ],

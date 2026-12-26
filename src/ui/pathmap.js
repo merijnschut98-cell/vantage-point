@@ -1,12 +1,12 @@
-// The learning path as a map (v16 flair): per topic, its levels are stops on
-// a short line. Which levels show comes from the course engine's topicRows
-// (a level appears once the one before it is passed); this file only draws
-// it. After the open stop, a faint dashed stub says how many levels are
-// still to come (no names); a finished topic ends in a flag.
+// The module as a book (Merijn, 24 Dec, design D): per topic a numbered chapter with four small bars, one open at a
+// time, and in it a row per lesson. What is finished, next, started or still closed comes from the course engine and
+// the index; the lesson titles sit in the module's content and are filled in when that has loaded.
 import { h } from './dom.js';
 import { ico } from './icons.js';
-import { topicRows, nextLesson, partsDone } from '../core/course.js';
-import { topicsOf, partsOf } from '../content/courses/index.js';
+import { levelState, levelVisible, nextLesson, partsDone, newQuestions, openerText } from '../core/course.js';
+import { isDone } from '../core/known.js';
+import { topicsOf, partsOf, loadOpeners } from '../content/courses/index.js';
+import { FROM_MODULE } from '../core/moduleexit.js';
 
 // Micro lessons: a level not passed with some, but not all, of its parts done is partial, { done, total }.
 // From the index and the state alone. A passed, untouched or unsplit level has none.
@@ -17,93 +17,133 @@ function partial(state, meta, lv) {
   return done > 0 && done < ids.length ? { partial: { done, total: ids.length } } : {};
 }
 
-// Per topic: the visible stops (passed, owned, todo; one of them the next
-// step of the module), how many levels are still hidden, and whether done.
+// Per topic its four lessons: { lessonId, level, state (todo, passed, owned), next, open, partial }. open: a tap goes to
+// the lesson; a level opens once the one before it is finished. One lesson of the module is next.
 export function pathModel(state, meta, lang) {
-  const rows = topicRows(state, meta, lang) || [];
-  const topics = topicsOf(meta) || [];
+  const lessons = (((state.courses || {})[meta.subject]) || {}).lessons || {};
   const next = nextLesson(state, meta);
+  const finished = (id) => isDone(lessons[id]);
   return {
     next,
-    topics: rows.map((row, i) => {
-      const total = topics[i].levels.length;
-      return {
-        id: row.id,
-        title: row.title,
-        passed: row.passed,
-        total,
-        stops: row.levels.map((lv) => ({ ...lv, next: lv.lessonId === next, ...partial(state, meta, lv) })),
-        hidden: total - row.levels.length,
-        done: row.passed === total,
-      };
+    topics: (topicsOf(meta) || []).map((topic) => {
+      const list = topic.levels.map((lessonId, i) => {
+        const lv = { lessonId, level: i + 1, state: levelState(state, meta.subject, lessonId, (meta.questions || {})[lessonId] || 0, lang) };
+        return { ...lv, next: lessonId === next, open: lessonId === next || levelVisible(topic.levels, i, finished), ...partial(state, meta, lv) };
+      });
+      const passed = list.filter((l) => l.state !== 'todo').length;
+      return { id: topic.id, title: topic.title, passed, total: list.length, lessons: list, done: passed === list.length };
     }),
   };
 }
 
-const STOP_ICON = { passed: 'check', owned: 'check-check' };
+export const openLesson = (app, meta, lessonId) => app.go('lesson', { subject: meta.subject, moduleId: meta.id, lessonId, from: FROM_MODULE });
 
-// The thin ring around a partial stop: the share of its micro lessons done.
-function partArc({ done, total }) {
-  const off = Math.round((100 - (done / total) * 100) * 100) / 100;
-  return h('span', {
-    class: 'part-arc', 'aria-hidden': 'true',
-    trustedSvg: `<svg viewBox="0 0 44 44" focusable="false"><circle class="arc-track" cx="22" cy="22" r="19" /><circle class="arc-fill" cx="22" cy="22" r="19" pathLength="100" stroke-dasharray="100" stroke-dashoffset="${off}" transform="rotate(-90 22 22)" /></svg>`,
-  });
+// The titles of a module's lessons, or null when its content does not load.
+export const lessonsOf = (app, meta) => Promise.resolve().then(() => app.openModule(meta.subject, meta.id)).then((mod) => new Map(mod.lessons.map((l) => [l.id, l]))).catch(() => null);
+
+// A header that folds a panel open and shut; a shut panel is inert. `onToggle(open)` runs after each change.
+export function fold({ cls, id, head, body, level = 'h2', open = false, onToggle = null }) {
+  const panel = h('div', { class: 'ch-panel', id }, h('div', { class: 'ch-inner' }, body));
+  const btn = h('button', { type: 'button', class: 'ch-head', 'aria-controls': id }, head);
+  const el = h('section', { class: `chapter ${cls}` }, h(level, { class: 'ch-h' }, btn), panel);
+  const set = (on) => {
+    el.classList.toggle('is-open', on);
+    btn.setAttribute('aria-expanded', String(on));
+    if (on) panel.removeAttribute('inert'); else panel.setAttribute('inert', '');
+  };
+  set(open);
+  btn.addEventListener('click', () => { const on = btn.getAttribute('aria-expanded') !== 'true'; set(on); if (onToggle) onToggle(on); });
+  return { el, btn, set };
 }
 
-// One topic's path: stop buttons joined by lines; the stub or the flag at the end.
-// test (v18 T2): { pct, passed, onOpen } puts the topic test's stop under the flag of a finished topic.
-export function topicPath(t, topicTitle, topic, go, onInfo = null, test = null) {
-  const cells = [];
-  topic.stops.forEach((s, i) => {
-    if (i > 0) cells.push(h('span', { class: `path-line${topic.stops[i - 1].state !== 'todo' && s.state !== 'todo' ? ' on' : ''}`, 'aria-hidden': 'true' }));
-    const label = t(`level_${s.level}`);
-    const aria0 = t('chipLabel', topicTitle, label, t(s.known ? 'chipState_known' : `chipState_${s.state}`));
-    const aria = s.partial ? `${aria0}, ${t('partsDone', s.partial.done, s.partial.total)}` : aria0;
-    cells.push(h('span', { class: 'path-cell' },
-      h('button', {
-        class: `path-stop s-${s.state}${s.known ? ' s-known' : ''}${s.next ? ' s-next' : ''}${s.partial ? ' s-partial' : ''}`,
-        'aria-label': s.next ? `${aria} (${t('chipNext')})` : aria,
-        onclick: () => go(s.lessonId),
-      }, s.partial ? partArc(s.partial) : null, STOP_ICON[s.state] ? ico(STOP_ICON[s.state]) : null),
-      h('span', { class: 'path-label' }, label),
-      // "Dit ken ik al": finished by the level check, not by doing it.
-      s.known ? h('span', { class: 'path-known', 'aria-hidden': 'true' }, t('knownLabel')) : null,
-      s.partial ? h('span', { class: 'path-partial mono', 'aria-hidden': 'true' }, `${s.partial.done}/${s.partial.total}`) : null,
-      s.next ? h('span', { class: 'path-next' }, t('chipNext')) : null,
-      // v17 Task 19: read what changes at this level again (levels 2 to 4 only).
-      onInfo && s.level >= 2 ? h('button', {
-        type: 'button', class: 'path-info', 'aria-label': `${t('openerChanges', label)} (${topicTitle})`, 'aria-expanded': 'false',
-        'data-level': String(s.level), onclick: (e) => onInfo(s.level, e.currentTarget),
-      }, ico('info')) : null));
-  });
-  if (topic.hidden > 0) {
-    cells.push(h('span', { class: 'path-line path-line-more', 'aria-hidden': 'true' }));
-    cells.push(h('span', { class: 'path-stub mono', role: 'img', 'aria-label': t('pathMore', topic.hidden) }, t('pathMoreShort', topic.hidden)));
-  } else if (topic.done) {
-    cells.push(h('span', { class: 'path-line on', 'aria-hidden': 'true' }));
-    const flag = h('span', { class: 'path-flag', role: 'img', 'aria-label': t('pathTopicDone') }, ico('flag'), ico('check'));
-    cells.push(test ? h('span', { class: 'path-end-cell' }, flag, testStop(t, topicTitle, test)) : flag);
-  }
-  return h('div', { class: 'path' }, cells);
+// A chapter above that shuts can pull this one off the screen: bring its header back once the fold has moved.
+function keepInView(el) {
+  if (typeof el.scrollIntoView !== 'function') return;
+  setTimeout(() => { if (el.getBoundingClientRect().top < 0) el.scrollIntoView({ block: 'start' }); }, 380);
 }
 
-// The topic test's stop, under the flag: a small button with its score once tried.
-function testStop(t, topicTitle, test) {
-  // test.coming: the module has no bank yet, so the stop says "coming" (muted) and may still open the coming screen.
-  if (test.coming) {
-    return h('button', {
-      type: 'button',
-      class: 'path-test coming',
-      'aria-label': t('testChipAria', t('testTopicName', topicTitle), t('testChipComing')),
-      onclick: test.onOpen,
-    }, ico('notebook-pen'), h('span', { class: 'path-test-label' }, t('testStopComing')));
-  }
-  const state = test.passed ? t('testStatePassed') : test.pct != null ? t('testStateTried') : t('testStateNew');
-  return h('button', {
-    type: 'button',
-    class: `path-test${test.passed ? ' passed' : ''}`,
-    'aria-label': t('testChipAria', t('testTopicName', topicTitle), test.pct != null ? `${state}, ${test.pct}%` : state),
-    onclick: test.onOpen,
-  }, ico('notebook-pen'), h('span', { class: 'path-test-label' }, test.pct != null ? `${test.pct}%` : t('testStopLabel')));
+const nameOf = (app, topic) => topic.title[app.lang] || topic.title.en;
+
+// One lesson. The line under the title says the level and what is going on; for a lesson that is not open yet a tap
+// says there which one comes first.
+function lessonRow(app, meta, topic, lv) {
+  const t = app.t;
+  const level = t(`level_${lv.level}`);
+  const kind = lv.state !== 'todo' ? 'done' : lv.next ? 'next' : lv.open ? 'open' : 'later';
+  const title = h('span', { class: 'ls-title' });
+  const sub = h('span', { class: 'ls-sub' });
+  const spoken = h('span', { class: 'sr' }, `${t(kind === 'later' ? 'chipState_later' : `chipState_${lv.state}`)}. `);
+  const line = [level, kind === 'next' ? h('span', { class: 'ls-now' }, t('chipNext').toLowerCase()) : null,
+    lv.partial ? h('span', {}, h('span', { 'aria-hidden': 'true' }, `${lv.partial.done}/${lv.partial.total}`), h('span', { class: 'sr' }, t('partsDone', lv.partial.done, lv.partial.total))) : null].filter(Boolean);
+  const say = (bits) => sub.replaceChildren(...bits.flatMap((b, i) => (i ? [' · ', b] : [b])));
+  say(line);
+  const row = {
+    lv, title, first: null,
+    grown: (n) => say([...line, h('span', { class: 'ls-grown' }, t('grownNew', n))]),
+    say,
+    reset: () => { if (kind === 'later') say(line); },
+  };
+  row.el = h('button', {
+    type: 'button', class: `ls-row ls-${kind}${lv.partial ? ' ls-started' : ''}`, 'data-lesson': lv.lessonId,
+    onclick: () => { if (kind === 'later') row.closed(); else openLesson(app, meta, lv.lessonId); },
+  },
+  h('span', { class: 'ls-mark', 'aria-hidden': 'true' }, kind === 'done' ? ico(lv.state === 'owned' ? 'check-check' : 'check') : null),
+  h('span', { class: 'ls-text' }, title, spoken, sub));
+  return row;
+}
+
+// "What you learn here": what each level adds in this topic. The texts load at the first tap.
+function learnHere(app, meta, topic) {
+  const t = app.t;
+  const id = `learn-${topic.id}`;
+  const box = h('div', { class: 'learn-text', id, hidden: true });
+  const btn = h('button', { type: 'button', class: 'btn btn-quiet small learn-btn', 'aria-expanded': 'false', 'aria-controls': id }, t('learnHere'));
+  const show = (on) => { box.hidden = !on; btn.setAttribute('aria-expanded', String(on)); };
+  btn.addEventListener('click', () => {
+    if (btn.getAttribute('aria-expanded') === 'true') { show(false); return; }
+    if (box.childElementCount) { show(true); return; }
+    loadOpeners(meta.subject).then((openers) => {
+      const texts = [2, 3, 4].map((level) => [level, openerText(openers, `${meta.id}/${topic.id}`, level, app.lang)]).filter(([, x]) => x);
+      if (!texts.length) { btn.remove(); return; }
+      box.replaceChildren(...texts.flatMap(([level, text]) => [h('h3', {}, t('openerChanges', t(`level_${level}`))), h('p', {}, text)]));
+      show(true);
+    }, () => { if (typeof app.toast === 'function') app.toast(t('loadError')); });
+  });
+  return [btn, box];
+}
+
+// The chapters. The one with the next lesson is open, or the one he left open (`left`: its topic id, null when all were
+// shut); opening another shuts it. `loaded`: lessonsOf's promise.
+export function chapters(app, meta, model = pathModel(app.state, meta, app.lang), loaded = lessonsOf(app, meta), left = undefined) {
+  const t = app.t;
+  const all = [];
+  const rows = [];
+  const status = h('p', { class: 'sr', role: 'status' }); // says it too: a change inside a button is not read out
+  const el = h('div', { class: 'topics chapters' }, model.topics.map((topic, i) => {
+    const list = topic.lessons.map((lv) => lessonRow(app, meta, topic, lv));
+    rows.push(...list);
+    const first = list.find((r) => r.lv.state === 'todo');
+    for (const r of list) {
+      r.first = () => t('lessonFirst', first.title.textContent || t(`level_${first.lv.level}`));
+      r.closed = () => { rows.forEach((x) => x.reset()); r.say([r.first()]); status.textContent = r.first(); };
+    }
+    const f = fold({
+      cls: 'topic-row', id: `chapter-${topic.id}`, open: left === undefined ? topic.lessons.some((lv) => lv.next) : topic.id === left,
+      head: [h('span', { class: 'ch-n', 'aria-hidden': 'true' }, String(i + 1)), h('span', { class: 'ch-name' }, nameOf(app, topic)),
+        h('span', { class: 'ch-bars' }, topic.lessons.map((lv) => h('i', { class: lv.state !== 'todo' ? 'on' : '' })), h('span', { class: 'sr' }, t('chapterDone', topic.passed, topic.total)))],
+      body: [list.map((r) => r.el), learnHere(app, meta, topic)],
+      onToggle: (on) => { if (!on) return; for (const x of all) if (x !== f) x.set(false); keepInView(f.el); },
+    });
+    all.push(f);
+    return f.el;
+  }), status);
+  loaded.then((lessons) => {
+    for (const r of rows) {
+      const lesson = lessons && lessons.get(r.lv.lessonId);
+      r.title.textContent = lesson ? lesson.title : t(`level_${r.lv.level}`);
+      const n = lesson ? newQuestions(app.state, meta.subject, lesson) : 0;
+      if (n) r.grown(n);
+    }
+  });
+  return el;
 }

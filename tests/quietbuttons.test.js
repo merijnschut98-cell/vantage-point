@@ -68,7 +68,6 @@ test('no dashed borders on locked test chips; a locked item is not a button', ()
 
 test('glosses are upright, not italic', () => {
   assert.doesNotMatch(rule('.term-en'), /italic/);
-  assert.doesNotMatch(rule('.module-row .module-en-line'), /italic/);
 });
 
 test('progress bars scale, they do not animate width', () => {
@@ -78,7 +77,7 @@ test('progress bars scale, they do not animate width', () => {
 });
 
 test('icons: one fixed size, heading or muted colour; petrol only on the next step', () => {
-  for (const sel of ['.start-subject .ico', '.row-icon', '.row-chev', '.due-card .hero-title .ico', '.today-what .ico']) {
+  for (const sel of ['.start-subject .ico', '.row-icon', '.row-chev', '.today-what .ico']) {
     const r = rule(sel);
     assert.doesNotMatch(r, /accent-dark/, sel);
   }

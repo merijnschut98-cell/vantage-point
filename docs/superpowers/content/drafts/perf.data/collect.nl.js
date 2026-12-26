@@ -91,7 +91,7 @@ export default {
           options: ['Vraag de magazijnchef op vrijdag welke klanten hij die week het vaakst aan de lijn had', 'Tel voortaan per klant per week hoeveel orders er te laat zijn', 'Houd het dagtotaal en zet erbij welke klant die dag het meest miste', 'Leg per te late order een regel vast, met klant, datum en ordernummer'],
           answer: 'Leg per te late order een regel vast, met klant, datum en ordernummer',
           close: 'Tel voortaan per klant per week hoeveel orders er te laat zijn',
-          why: 'Per order kun je optellen per klant, per week en per wat je later nog wilt weten. Een weektelling per klant beantwoordt alleen de vraag van vandaag.',
+          why: 'Per order kun je optellen per klant, per week en per wat je later nog wilt weten. Een weektelling per klant beantwoordt de vraag van vandaag, en is genoeg als je zeker weet dat er geen andere vraag bij komt. De volgende vraag, bijvoorbeeld welke dag het misgaat, kun je er niet mee beantwoorden.',
         },
         {
           q: 'Een werkplaats noteert per reparatie wat er stuk was en of het op tijd klaar was (ja of nee). Wat kun je daarmee later niet meer zien?',
@@ -103,27 +103,27 @@ export default {
           q: 'Op een klachtenlijst staan het soort klacht, de datum en de afdeling. Een engineer wil vijf klachten over dezelfde pomp nader bekijken. Wat ontbreekt?',
           options: ['Een totaal per soort klacht onder aan de lijst, per maand geteld', 'Een klachtnummer en het serienummer van de pomp in kwestie', 'Het tijdstip tot op de minuut waarop de klachten binnenkwamen', 'De naam van de medewerker die de klacht heeft ingevoerd'],
           answer: 'Een klachtnummer en het serienummer van de pomp in kwestie',
-          why: 'Zonder kenmerk vind je de klacht en de pomp niet terug. Een totaal of een tijdstip helpt daar niet bij.',
+          why: 'Zonder kenmerk vind je de klacht en de pomp niet terug. Een totaal of een tijdstip helpt daar niet bij. “Er was iets met een pomp” is een verhaal voor bij de koffie, nog geen geval.',
         },
       ],
       practice: [
         {
           kind: 'all',
-          q: 'Een netbeheerder meldt dat 80% van de storingen binnen vier uur is verholpen. Welke vragen kun je niet beantwoorden met alleen dat percentage? Kies alle juiste antwoorden.',
+          q: 'Een netbeheerder meldt alleen: “80% van de storingen is binnen vier uur verholpen.” De lijst met storingen heb je niet. Welke vragen blijven dan open? Kies alle juiste antwoorden.',
           options: ['Welke storingen duurden langer dan vier uur?', 'Hoeveel procent is binnen vier uur verholpen?', 'Hoeveel procent duurde langer dan vier uur?', 'Waar zaten de storingen die te lang duurden?', 'Klopt het als een collega het natelt?'],
           answers: ['Welke storingen duurden langer dan vier uur?', 'Waar zaten de storingen die te lang duurden?', 'Klopt het als een collega het natelt?'],
           why: 'Voor welke, waar en natellen heb je de losse regels nodig. Binnen of buiten vier uur volgt al uit het percentage zelf.',
         },
         {
           kind: 'match',
-          q: 'Koppel elke vraag aan wat één regel dan moet zijn.',
+          q: 'Je gaat iets meten en maakt een lijst met per gebeurtenis of ding één regel. Wat die regel is, hangt af van de vraag die je wilt beantwoorden. Koppel elke vraag aan de juiste regel.',
           pairs: [
             ['Hoe vaak staat de pers stil?', 'Eén stilstand'],
             ['Hoe vaak moet een klant opnieuw bellen?', 'Eén telefoontje'],
-            ['Welke leveringen waren te laat?', 'Eén orderregel'],
+            ['Welke leveringen waren te laat?', 'Eén orderregel: één artikel op een bestelling'],
             ['Hoe snel is een storing verholpen?', 'Eén storing'],
           ],
-          why: 'De regel is het ding dat je wilt tellen of meten. Een andere vraag over hetzelfde werk kan een andere regel vragen.',
+          why: 'Elke regel is het ding dat je telt. Wil je weten hoe vaak de pers stilstaat, dan krijgt elke stilstand een eigen regel. Van één bestelling kan het ene artikel op tijd zijn en het andere te laat; daarom tel je leveringen per orderregel.',
         },
         {
           kind: 'all',
@@ -265,7 +265,7 @@ export default {
           q: 'Een onderhoudsmanager wil de wachttijd op onderdelen volgen en heeft een nieuw invulblad klaarliggen. Wat doe je voor hij het uitdeelt?',
           options: ['Je laat de kwaliteitsafdeling de opmaak van het blad nakijken', 'Je gaat na wat werkorders en magazijnsysteem hierover al bijhouden', 'Je vraagt de monteurs of ze het nieuwe blad nuttig en duidelijk vinden', 'Je spreekt met hem af welke streefwaarde de wachttijd moet halen'],
           answer: 'Je gaat na wat werkorders en magazijnsysteem hierover al bijhouden',
-          why: 'Misschien staan aanvraag en uitgifte al met een tijdstempel vast. Dan hoeft het blad veel minder te vragen, of niets.',
+          why: 'Misschien legt het systeem al vast wanneer een onderdeel is aangevraagd en wanneer het is meegegeven. Het verschil daartussen is de wachttijd. Dan hoeven de monteurs veel minder in te vullen, of niets.',
         },
         {
           q: 'Een engineer wil op het stilstandblad het veld “olietemperatuur” erbij, “want dat kan ooit handig zijn”. Wat is je reactie?',
@@ -280,10 +280,10 @@ export default {
           why: 'Een reden waar alles onder past, staat straks bovenaan en zegt niets. Splits hem in redenen waar iemand mee aan de slag kan.',
         },
         {
-          q: 'Tijdens de proefdienst vult de operator het blad pas bij de overdracht in, uit zijn hoofd. Wat haal je daaruit?',
-          options: ['Het moment of de plek van invullen werkt niet; pas dat aan en probeer opnieuw', 'De operator werkt niet mee; vraag de ploegleider hem daar eens op aan te spreken', 'Het is goed zo, zolang het blad aan het einde van de dienst maar vol is', 'Het blad is te moeilijk; vervang het door een automatisch systeem'],
-          answer: 'Het moment of de plek van invullen werkt niet; pas dat aan en probeer opnieuw',
-          why: 'Daar is de proefdienst voor. Wie uit zijn hoofd invult, vergeet korte stilstanden en rondt minuten af.',
+          q: 'Een ploeg probeert één dienst lang een nieuw invulblad voor stilstand uit. De operator vult het pas bij de overdracht in, uit zijn hoofd. Wat verander je voordat de andere ploegen ermee beginnen?',
+          options: ['Het moment of de plek van invullen; daarna probeer je het opnieuw', 'De houding van de operator; de ploegleider spreekt hem daarop aan', 'Niets, zolang het blad aan het einde van de dienst maar vol is', 'De manier van meten; een automatisch systeem vervangt het blad'],
+          answer: 'Het moment of de plek van invullen; daarna probeer je het opnieuw',
+          why: 'Wie aan het eind uit zijn hoofd invult, vergeet korte stops en rondt minuten af. Vaak is dat geen onwil: het blad lag te ver weg of er was even geen tijd. Verander dus eerst waar of wanneer hij invult. Daar is zo’n proefdienst voor.',
         },
         {
           kind: 'best',
@@ -291,7 +291,7 @@ export default {
           options: ['Herinner de ploeg een paar weken lang bij de dagstart dat invullen verplicht is', 'Maak het invullen onderdeel van de jaarlijkse beoordeling van de operators', 'Laat zien wat er met de vorige regels is gebeurd en pak samen één reden aan', 'Zet de ploegen op een ranglijst naar het aantal ingevulde regels'],
           answer: 'Laat zien wat er met de vorige regels is gebeurd en pak samen één reden aan',
           close: 'Herinner de ploeg een paar weken lang bij de dagstart dat invullen verplicht is',
-          why: 'Een herinnering werkt even. Mensen blijven invullen als ze merken dat hun regels iets veranderen; druk of een ranglijst levert vooral ingevulde vakjes op, geen betrouwbare regels.',
+          why: 'Het blad wordt al een maand leger. Mensen blijven invullen als ze merken dat hun regels iets veranderen. Een herinnering werkt even, en is genoeg als de ploeg het een keer vergat. Druk of een ranglijst levert vooral ingevulde vakjes op, geen betrouwbare regels.',
         },
       ],
       practice: [
@@ -304,21 +304,21 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Na de eerste week staat bij veel regels “anders”. Wat doe je? Kies alle juiste antwoorden.',
+          q: 'Operators noteren sinds een week bij elke stilstand van de machine een reden uit een lijst, met zo nodig een toelichting. Heel vaak kiezen ze “anders”. Wat doe je? Kies alle juiste antwoorden.',
           options: ['“Anders” van de lijst halen', 'De toelichtingen bij die regels lezen', 'Per toelichting een aparte reden toevoegen', 'Van wat vaak terugkomt een eigen reden maken', 'De ploeg vragen welke reden ze misten'],
           answers: ['De toelichtingen bij die regels lezen', 'Van wat vaak terugkomt een eigen reden maken', 'De ploeg vragen welke reden ze misten'],
           why: 'De toelichtingen en de ploeg zeggen wat de lijst mist. Zonder “anders” of met een reden per toelichting kun je niet meer tellen.',
         },
         {
           kind: 'match',
-          q: 'Koppel elk signaal uit de eerste weken aan wat je dan doet.',
+          q: 'Operators houden sinds een paar weken op papier bij waarom de machine stilstaat. Je ziet dat het niet goed loopt. Koppel elk probleem aan wat je dan doet.',
           pairs: [
             ['Operators twijfelen tussen twee redenen', 'De redenen scherper maken'],
             ['Regels komen pas bij de overdracht', 'Moment of plek veranderen'],
             ['Het blad wordt steeds leger', 'Laten zien wat ermee gebeurt'],
             ['Niemand gebruikt een van de velden', 'Het veld schrappen'],
           ],
-          why: 'Elk signaal wijst naar een andere oorzaak: de lijst, het moment, het nut of een overbodig veld.',
+          why: 'Zoek bij elk probleem de oorzaak. Twijfel ontstaat als twee redenen op elkaar lijken. Laat invullen ontstaat als het blad op het moment zelf niet bij de hand is. Een blad wordt leger als niemand merkt dat er iets mee gebeurt. En een veld dat niemand gebruikt, kost alleen tijd.',
         },
       ],
       situation: {
@@ -359,7 +359,7 @@ export default {
           q: 'Je wilt weten waarop een onderhoudsmonteur het vaakst moet wachten. Het systeem legt dat niet vast. Wat is een verstandige eerste stap?',
           options: ['Monteurs een paar weken lang bij elke wachttijd kort de oorzaak laten turven', 'Monteurs voortaan hun werkdag en wachttijd per minuut laten bijhouden', 'Wachten tot het systeem is aangepast en dit zelf kan bijhouden', 'De planner laten schatten waarop monteurs wachten en dat op het bord zetten'],
           answer: 'Monteurs een paar weken lang bij elke wachttijd kort de oorzaak laten turven',
-          why: 'Een korte, afgebakende verzameling geeft antwoord zonder blijvende last. De rest duurt lang, kost te veel of is een gok.',
+          why: 'Na een paar weken turven zie je welke oorzaak het vaakst voorkomt, en dan stopt het weer. Elke minuut bijhouden kost veel meer werk, wachten op een nieuw systeem duurt lang en een schatting van de planner is een gok.',
         },
       ],
       parts: [
@@ -436,17 +436,17 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'Een planner wil per week weten hoeveel orders later vertrekken dan bevestigd. Beide datums staan in het ERP en de expeditie heeft het druk. Wat is het beste voorstel?',
-          options: ['Laat de expediteurs de te late orders op een turflijst bijschrijven', 'Haal beide datums uit het ERP en maak daarvan een overzicht per week', 'Plaats scanners bij de laaddeur, zodat het vertrek automatisch wordt gemeten', 'Vraag de teamleider op vrijdag hoeveel orders er volgens hem te laat waren'],
-          answer: 'Haal beide datums uit het ERP en maak daarvan een overzicht per week',
+          q: 'Een planner wil per week weten hoeveel orders later vertrekken dan beloofd. De beloofde datum en de echte vertrekdatum staan allebei in het ordersysteem. De mensen van de verzending hebben het druk. Wat is het beste voorstel?',
+          options: ['Laat de mensen van de verzending de te late orders turven', 'Haal beide datums uit het systeem en maak een overzicht per week', 'Plaats scanners bij de laaddeur, zodat het vertrek automatisch wordt gemeten', 'Vraag de teamleider op vrijdag hoeveel orders er volgens hem te laat waren'],
+          answer: 'Haal beide datums uit het systeem en maak een overzicht per week',
           close: 'Plaats scanners bij de laaddeur, zodat het vertrek automatisch wordt gemeten',
-          why: 'De gegevens zijn er al en kosten de expeditie niets. Scanners kunnen later, als de geboekte datum niet blijkt te kloppen.',
+          why: 'De gegevens zijn er al, dus niemand hoeft iets extra’s op te schrijven. Scanners zijn pas de moeite waard als blijkt dat de vertrekdatum in het systeem vaak niet klopt.',
         },
         {
           q: 'Een netbeheerder wil weten hoe vaak monteurs bij een bezoek een onderdeel missen. Elk bezoek noteren is te veel. Welke steekproef geeft het beste beeld?',
           options: ['De bezoeken van de twee monteurs die meestal het netst registreren', 'De bezoeken op maandag, want dan is de planning meestal het rustigst', 'De bezoeken waarvan een monteur zelf vindt dat noteren de moeite is', 'Elk zevende bezoek uit de planning, van alle monteurs en weekdagen'],
           answer: 'Elk zevende bezoek uit de planning, van alle monteurs en weekdagen',
-          why: 'Zo heeft elk bezoek een kans. De andere drie kiezen op monteur, dag of eigen oordeel, en dat kleurt de uitkomst.',
+          why: 'Zo tellen alle monteurs en alle dagen mee, dus de steekproef lijkt op het echte werk. Kies je de nette monteurs of de rustige maandag, dan missen er misschien minder onderdelen dan normaal. Het cijfer lijkt dan beter dan het is.',
         },
         {
           q: 'Een team wil weten of een nieuwe klem de wisseltijd van ongeveer 90 seconden verkort. Nu noteren ze hele minuten. Wat zeg je?',
@@ -455,7 +455,7 @@ export default {
           why: 'De verwachte winst is kleiner dan een minuut. Alleen lange wissels noteren geeft een scheef beeld, en honderdsten voegen niets toe.',
         },
         {
-          q: 'Een netbeheerder start een uitzoekactie naar lekkende koppelingen en gaat daarnaast blijvend herhaalbezoeken per week tellen. Welke afspraak past?',
+          q: 'Een netbeheerder zoekt een keer uit waarom koppelingen lekken. Daarnaast gaat hij blijvend per week tellen hoe vaak een monteur moet terugkomen. Welke afspraak over die twee past?',
           options: ['Beide een herzieningsdatum, zodat je ze allebei zo lang mogelijk houdt', 'Beide een einddatum na vier weken, dan blijft er niets onnodig liggen', 'De uitzoekactie krijgt een einddatum, het weekcijfer een datum om te herzien', 'De uitzoekactie loopt tot het lekken stopt, het weekcijfer krijgt een einddatum'],
           answer: 'De uitzoekactie krijgt een einddatum, het weekcijfer een datum om te herzien',
           why: 'Een eenmalige vraag houdt op als ze beantwoord is. Een blijvend cijfer bekijk je op een afgesproken moment opnieuw.',
@@ -464,31 +464,31 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Koppel elke manier van verzamelen aan zijn zwakke plek.',
+          q: 'Je kunt op drie manieren bijhouden wanneer en waarom een machine stilstaat. Koppel elke manier aan haar zwakke plek.',
           pairs: [
             ['Uit een systeem', 'Weet alleen wat er geboekt is'],
             ['Automatisch meten', 'Ziet dat iets stopt, niet waarom'],
             ['Met de hand', 'Wordt bij drukte vergeten'],
           ],
-          why: 'Elke manier heeft een eigen blinde vlek. Daarom combineer je er soms twee.',
+          why: 'Een systeem kent alleen wat iemand heeft ingevoerd. Een teller op de machine ziet dat die stopt, maar niet waarom. Een mens weet dat vaak wel, maar schrijft het bij drukte niet altijd op. Daarom combineer je er soms twee.',
         },
         {
           kind: 'all',
-          q: 'Bij welke vragen zijn minuten afgerond op vijf goed genoeg? Kies alle juiste antwoorden.',
+          q: 'In een magazijn en op een lijn noteert het personeel elke duur afgerond op vijf minuten. Welke vragen kun je met zulke ruwe tijden goed genoeg beantwoorden? Kies alle juiste antwoorden.',
           options: ['Is het wisselen van een rol van zeven naar vijf minuten gegaan?', 'Welke van onze drie laaddeuren heeft verreweg de meeste wachttijd?', 'Is onze stilstand vooral storing of wachten op materiaal?', 'Hoe vaak stopt de band korter dan een minuut?'],
           answers: ['Welke van onze drie laaddeuren heeft verreweg de meeste wachttijd?', 'Is onze stilstand vooral storing of wachten op materiaal?'],
           why: 'Grote verschillen overleven het afronden. Een verschil van twee minuten en stops van onder een minuut verdwijnen erin.',
         },
         {
           kind: 'match',
-          q: 'Koppel elke situatie aan de passende keuze.',
+          q: 'Je kiest hoe je gegevens verzamelt: alles vastleggen, een steekproef, uit het systeem halen, of tijdelijk verzamelen tot een einddatum. Welke manier past bij welke situatie?',
           pairs: [
             ['Elke lekkage moet dezelfde dag worden opgevolgd', 'Alles vastleggen'],
             ['Ongeveer weten waar de wachttijd zit', 'Een steekproef nemen'],
             ['Vertrekdatums die al geboekt worden', 'Uit het systeem halen'],
             ['Een eenmalige zoektocht naar een oorzaak', 'Een einddatum afspreken'],
           ],
-          why: 'De keuze volgt uit het doel: per geval handelen, een beeld krijgen, hergebruiken of tijdelijk zoeken.',
+          why: 'Moet je bij elke lekkage iets doen, dan mag er geen ontbreken. Voor een globaal beeld is een deel genoeg. Wat al geboekt wordt, hoeft niemand nog eens op te schrijven. En een zoektocht is klaar als je de oorzaak kent, dus spreek je een einde af.',
         },
       ],
       situation: {
@@ -526,7 +526,7 @@ export default {
       title: 'Als registreren een last wordt',
       pre: [
         {
-          q: 'In een werkplaats liggen elf formulieren, en er verdwijnt er zelden één. Wat is de gewoonste verklaring?',
+          q: 'Een werkplaats gebruikt elf formulieren. Af en toe komt er een formulier bij, maar er wordt bijna nooit een oud formulier afgeschaft. Wat is meestal de reden?',
           options: ['Wetten en klanten stellen de meeste ervan gewoon verplicht', 'Monteurs leggen graag uitgebreid vast wat ze die dag hebben gedaan', 'Toevoegen is makkelijk en niemand is aangewezen om te schrappen', 'Papier is goedkoop, dus een formulier kost het bedrijf niets'],
           answer: 'Toevoegen is makkelijk en niemand is aangewezen om te schrappen',
           why: 'Een nieuw veld voelt zorgvuldig; weghalen voelt als risico en is zelden iemands taak. Een deel kan verplicht zijn, maar zelden alles.',
@@ -623,11 +623,9 @@ export default {
           why: 'Dat is een concreet gebruik met een moment. Belang, een oud compliment en trouw invullen zeggen niet dat iemand er iets mee doet.',
         },
         {
-          kind: 'best',
           q: 'Monteurs noteren per klus hun reistijd. De cijfers zijn verdacht gelijk. Een monteur zegt: “Straks worden we hierop afgerekend.” Wat is het beste dat je kunt doen?',
           options: ['Uitzoeken wie de tijden ziet en waarvoor, en dat daarna met hen bespreken', 'Beloven dat niemand ooit op deze cijfers zal worden aangesproken', 'Uitleggen dat de tijden voor het bedrijf zijn en dat ze zich geen zorgen hoeven te maken', 'De reistijd voortaan uit de gps van de busjes halen, dan kan niemand sturen'],
           answer: 'Uitzoeken wie de tijden ziet en waarvoor, en dat daarna met hen bespreken',
-          close: 'Beloven dat niemand ooit op deze cijfers zal worden aangesproken',
           why: 'Een eerlijk antwoord neemt de zorg serieus. Een ruime belofte kun je vaak niet waarmaken. En met gps vullen de monteurs de reistijd niet meer zelf in, maar worden ze gevolgd. Dat moet eerst langs de ondernemingsraad.',
         },
         {
@@ -643,24 +641,24 @@ export default {
           q: 'Je schat wat een inspectieformulier aan werktijd kost. Wat tel je mee? Kies alle juiste antwoorden.',
           options: ['Hoeveel minuten het per keer kost', 'Hoe vaak het per week wordt ingevuld', 'Hoe lang het formulier al bestaat', 'Hoeveel mensen het invullen', 'Hoe netjes het formulier is opgemaakt'],
           answers: ['Hoeveel minuten het per keer kost', 'Hoe vaak het per week wordt ingevuld', 'Hoeveel mensen het invullen'],
-          why: 'Tijd per keer, hoe vaak en door hoeveel mensen geven samen de last. Leeftijd en opmaak zeggen daar niets over.',
+          why: 'Vier minuten, tien keer per week, door vijf mensen: dat is ruim drie uur. Hoe oud een formulier is of hoe netjes het eruitziet, kost niemand tijd.',
         },
         {
           kind: 'match',
-          q: 'Koppel elke situatie aan een passende, eerlijke reactie.',
+          q: 'Je vraagt monteurs om voortaan per klus iets te noteren. Ze maken zich zorgen. Koppel elke situatie aan een passende, eerlijke reactie.',
           pairs: [
             ['Een monteur vraagt wie zijn regels ziet', 'Noem wie er toegang heeft'],
             ['Hij vraagt waarom je dit wilt weten', 'Noem de vraag die je ermee beantwoordt'],
             ['Hij vraagt of het in zijn beoordeling komt', 'Zeg alleen toe wat je kunt waarmaken'],
-            ['De registratie volgt personen', 'Eerst ondernemingsraad en privacyregels nagaan'],
+            ['Je lijst houdt per persoon bij wat iemand doet', 'Eerst ondernemingsraad en privacyregels nagaan'],
           ],
-          why: 'Elke zorg vraagt een concreet antwoord. Algemene geruststelling neemt niets weg.',
+          why: '“Maak je geen zorgen” helpt niemand die een echte vraag stelt. Geef antwoord op wat hij vraagt, en beloof over zijn beoordeling niets wat een ander later kan terugdraaien. Volgt je lijst één persoon, dan gaat het om persoonsgegevens. Ga dan eerst na wat mag.',
         },
         {
           kind: 'order',
-          q: 'Zet de stappen om formulieren op te ruimen in de juiste volgorde.',
-          items: ['Breng in kaart wat er wordt ingevuld en hoe vaak', 'Zoek per formulier uit wie het gebruikt of eist', 'Laat de proceseigenaar besluiten wat stopt', 'Haal het weg en kijk op de afgesproken datum terug'],
-          why: 'Zonder overzicht weet je niet waarover het gaat, zonder gebruik en eis kan niemand verantwoord besluiten, en pas na het besluit haal je iets weg.',
+          q: 'In een werkplaats vullen monteurs steeds meer formulieren in, en niemand weet nog waarvoor. Je wilt een deel laten vervallen. Zet de stappen in de goede volgorde.',
+          items: ['Maak een lijst van alle formulieren en hoe vaak ze worden ingevuld', 'Zoek van elk formulier op die lijst uit wie het gebruikt of eist', 'Laat de verantwoordelijke manager op grond daarvan besluiten wat stopt', 'Haal weg wat stopt en kijk op de afgesproken datum terug'],
+          why: 'Zonder lijst zie je formulieren over het hoofd. Weet je niet wie een formulier gebruikt of eist, dan schrap je misschien iets wat van de klant moet. Daarom komt het besluit pas daarna. Terugkijken laat zien of iemand het formulier mist.',
         },
       ],
       situation: {

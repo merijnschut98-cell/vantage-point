@@ -10,10 +10,12 @@
 // a finger drags sideways the top card follows it (transform only); on release it leaves or springs back.
 // Every class rests at its end state, so reduced motion needs no timer and nothing waits on an event.
 // beforeNext(i) may take a forward gesture or key (the answer sheet: it acts as the sheet's button).
+// beforePrev(i) the same for a gesture or key back (a card run: the question before this one).
 // The deck's arrows are small: the gesture is the main way on. surface: the element around the reel where a finger may
 // start a swipe too (the lesson's header). tip: { text, due(), done() }, the one-time hint of the gesture: the card
 // moves a little and one line shows, on the first card that can turn, until his first swipe.
 import { h } from './dom.js';
+import { MOVE_MS } from './motion.js';
 
 export const SWIPE_PX = 48; // the distance of a swipe
 export const FLICK_PX = 16; // a quick flick pages from this distance
@@ -47,10 +49,12 @@ function typing(doc, e) {
   return false;
 }
 
+// Where a card is at this moment, also halfway a move ('' where there is no layout, or while it turns).
+const placeNow = (c) => (typeof getComputedStyle !== 'function' || c.classList.contains('card-turn-out') || c.classList.contains('card-turn-in') ? '' : getComputedStyle(c).transform || '');
 // Restart a CSS animation class: off, a reflow, on again.
 const restart = (c, cls) => { c.classList.remove(cls); void c.offsetWidth; c.classList.add(cls); };
 
-// The roomy card (CARD_ROOM): the lines about where he is go into the header, under the title. A title or
+// The header of a lesson card: the lines about where he is go into the header, under the title. A title or
 // place too long for its line ends in an ellipsis: a tap on it shows all of it, another tap folds it. A screen reader
 // always reads the whole text. onSize runs when the header's height changes (a title that unfolds, a status bar inset
 // that comes late), so the card is measured again. Returns the way back.
@@ -79,7 +83,8 @@ export function showPanel(panel) {
   if (by) card.scrollTop += by;
 }
 
-export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip, surface = null, tip = null } = {}) {
+// lockText(i): what the hint of a locked card says, when it is not an open question.
+export function reelPager(app, { onLeave, onEnter, beforeNext, beforePrev, axis = 'y', skip, surface = null, tip = null, lockText = null } = {}) {
   const t = app.t;
   const reduced = reducedMotion();
   const sideways = axis === 'x';
@@ -89,6 +94,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip,
   let dead = false;
   let blockTimer = null;
   let lastWheel = 0;
+  const leaving = new Map(); // card -> when it went off: it is seen going to the end, also when he swipes on at once
   let start = null; // { x, y, time, edgeUp, edgeDown, lock: null | 'x' | 'y' }
   let eatUntil = 0; // a sideways mouse drag ends in a click on what is under it: that click (right after) is not a tap
 
@@ -113,15 +119,19 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip,
   // The stack: the top card, the one under it, the cards gone off to the left and the ones still to come.
   // move: { from, dir, flung } for an animated change, null for a jump or the first draw.
   const stack = (move) => {
+    const moved = move && !reduced ? cards[move.dir > 0 ? move.from : cur] : null; // it goes on from where it is, also halfway
+    if (moved && moved.style.setProperty) moved.style.setProperty('--from', placeNow(moved) || (move.dir > 0 ? 'none' : 'translateX(-125%) rotate(-8deg)'));
+    if (move && move.dir > 0) leaving.set(cards[move.from], now());
     let under = cur + 1; // the next card skip() does not pass over waits under the top one
     while (under < cards.length && skip && skip(under)) under += 1;
     cards.forEach((c, i) => {
       for (const k of ['deck-top', 'deck-under', 'deck-later', 'deck-gone']) c.classList.remove(k);
-      if (i !== cur) { c.classList.remove('card-rise'); c.classList.remove('deck-back'); }
+      if (i !== cur) for (const k of ['card-rise', 'deck-back', 'card-turn-out', 'card-turn-in']) c.classList.remove(k);
       if (i < cur) {
         c.classList.add('card-off');
-        if (!move || i !== move.from) c.classList.add('deck-gone'); // only the card that just left is seen leaving
+        if (!leaving.has(c) || now() - leaving.get(c) >= MOVE_MS) c.classList.add('deck-gone'); // only a card that just left is seen leaving
       } else {
+        leaving.delete(c);
         c.classList.remove('card-off');
         c.classList.remove('deck-flung');
         c.classList.add(i === cur ? 'deck-top' : i === under ? 'deck-under' : 'deck-later');
@@ -140,6 +150,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip,
   };
 
   const apply = (instant, move = null) => {
+    if (instant) leaving.clear();
     if (sideways) stack(instant ? null : move);
     else {
       if (instant && !reduced) el.classList.add('reel-instant');
@@ -176,7 +187,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip,
   function block() {
     unblock();
     cards[cur].classList.add('reel-blocked');
-    hint.textContent = t('reelAnswerFirst');
+    hint.textContent = (lockText && lockText(cur)) || t('reelAnswerFirst');
     blockTimer = setTimeout(unblock, BLOCK_MS);
   }
 
@@ -209,7 +220,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip,
     if (locked.has(cur)) { block(); return; }
     go(to, { flung });
   }
-  const page = (dir, flung = false) => (dir > 0 ? forward(flung) : prev());
+  const page = (dir, flung = false) => (dir > 0 ? forward(flung) : !(!dead && beforePrev && beforePrev(cur)) && prev());
 
   // ---- gestures
   const topCard = () => cards[cur];
@@ -242,6 +253,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip,
     if (!s || dead || !sideways) return;
     const dx = x - s.x;
     const dy = y - s.y;
+    const decided = !!s.lock;
     if (!s.lock && Math.max(Math.abs(dx), Math.abs(dy)) >= FOLLOW_PX) s.lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
     if (s.lock !== 'x') return;
     const sel = selection();
@@ -253,9 +265,14 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, axis = 'y', skip,
     const c = topCard();
     if (!c) return;
     const stuck = dx < 0 ? (locked.has(cur) || cur >= cards.length - 1) : cur <= 0;
-    const d = Math.round(stuck ? dx / 3 : dx);
+    if (!decided) {
+      // His finger takes the card over from a move or a turn that still runs, from where the card is now.
+      s.at = Math.round(typeof DOMMatrixReadOnly === 'function' ? new DOMMatrixReadOnly(placeNow(c)).m41 : 0);
+      for (const k of ['card-rise', 'deck-back', 'card-turn-out', 'card-turn-in']) c.classList.remove(k);
+    }
+    const d = (s.at || 0) + Math.round(stuck ? dx / 3 : dx);
     c.classList.add('deck-drag');
-    c.style.transform = d ? `translateX(${d}px) rotate(${Math.round(d / 2) / 10}deg)` : '';
+    c.style.transform = d ? `translateX(${d}px) rotate(${Math.round(d / 3) / 10}deg)` : '';
   };
   const finish = (x, y) => {
     const s = start;

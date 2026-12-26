@@ -5479,6 +5479,455 @@
       "depend",
       "jobs",
       "weigh"
+    ],
+    "speak.structure.first": [
+      "sentence",
+      "behind",
+      "unknown",
+      "say"
+    ],
+    "speak.structure.prep": [
+      "steps",
+      "proof",
+      "round",
+      "thirty"
+    ],
+    "speak.structure.pick": [
+      "four",
+      "news",
+      "same",
+      "round"
+    ],
+    "speak.structure.mt": [
+      "build",
+      "order",
+      "round",
+      "drop",
+      "reply"
+    ],
+    "speak.structure.picture": [
+      "known",
+      "term",
+      "curse",
+      "say"
+    ],
+    "speak.structure.floor": [
+      "where",
+      "today",
+      "length",
+      "say"
+    ],
+    "speak.structure.check": [
+      "ask",
+      "depth",
+      "breaks",
+      "apply",
+      "reply"
+    ],
+    "speak.structure.tradeoff": [
+      "measures",
+      "fair",
+      "advice",
+      "round",
+      "take"
+    ],
+    "speak.structure.turn": [
+      "turn",
+      "point",
+      "start",
+      "say"
+    ],
+    "speak.structure.star": [
+      "steps",
+      "i",
+      "result",
+      "say"
+    ],
+    "speak.structure.detail": [
+      "choose",
+      "cut",
+      "figure",
+      "first",
+      "again"
+    ],
+    "speak.structure.move": [
+      "whose",
+      "group",
+      "ask",
+      "say",
+      "repair"
+    ],
+    "speak.structure.shape": [
+      "open",
+      "three",
+      "close",
+      "read"
+    ],
+    "speak.structure.bridge": [
+      "sentence",
+      "why",
+      "round",
+      "say"
+    ],
+    "speak.structure.pitch": [
+      "problem",
+      "benefit",
+      "step",
+      "objection",
+      "say"
+    ],
+    "speak.structure.cut": [
+      "stays",
+      "say",
+      "slot",
+      "long",
+      "short"
+    ],
+    "speak.pressure.visible": [
+      "inside",
+      "wait",
+      "them",
+      "excuse",
+      "say"
+    ],
+    "speak.pressure.start": [
+      "sentence",
+      "stand",
+      "wobble",
+      "round",
+      "say"
+    ],
+    "speak.pressure.blank": [
+      "back",
+      "core",
+      "open",
+      "choose",
+      "reply"
+    ],
+    "speak.pressure.longday": [
+      "weigh",
+      "fixed",
+      "close",
+      "repair",
+      "switch",
+      "three"
+    ],
+    "speak.pressure.choice": [
+      "choose",
+      "reason",
+      "enough",
+      "round"
+    ],
+    "speak.pressure.holding": [
+      "silence",
+      "core",
+      "praise",
+      "theirs",
+      "reply"
+    ],
+    "speak.pressure.hanger": [
+      "word",
+      "two",
+      "leave",
+      "round",
+      "again"
+    ],
+    "speak.pressure.impromptu": [
+      "yours",
+      "person",
+      "wish",
+      "stop",
+      "say"
+    ],
+    "speak.pressure.abc": [
+      "hear",
+      "answer",
+      "check",
+      "round"
+    ],
+    "speak.pressure.floor": [
+      "finish",
+      "give",
+      "back",
+      "third",
+      "round",
+      "reply"
+    ],
+    "speak.pressure.loaded": [
+      "spot",
+      "fair",
+      "dodge",
+      "round",
+      "reply"
+    ],
+    "speak.pressure.dontknow": [
+      "split",
+      "row",
+      "trust",
+      "promise",
+      "reply"
+    ],
+    "speak.pressure.claim": [
+      "three",
+      "proof",
+      "listener",
+      "say"
+    ],
+    "speak.pressure.both": [
+      "nod",
+      "strong",
+      "weak",
+      "round"
+    ],
+    "speak.pressure.concede": [
+      "which",
+      "grant",
+      "answer",
+      "keep",
+      "reply"
+    ],
+    "speak.pressure.yield": [
+      "before",
+      "public",
+      "bend",
+      "truth",
+      "reply"
+    ],
+    "speak.talk.summary": [
+      "wait",
+      "back",
+      "wrong",
+      "round",
+      "reply"
+    ],
+    "speak.talk.feeling": [
+      "two",
+      "name",
+      "size",
+      "sense",
+      "reply"
+    ],
+    "speak.talk.worry": [
+      "mood",
+      "choose",
+      "under",
+      "leave",
+      "reply"
+    ],
+    "speak.talk.room": [
+      "who",
+      "unsaid",
+      "invite",
+      "bridge",
+      "reply"
+    ],
+    "speak.talk.open": [
+      "closed",
+      "make",
+      "fake",
+      "one",
+      "say"
+    ],
+    "speak.talk.hook": [
+      "list",
+      "word",
+      "which",
+      "round",
+      "reply"
+    ],
+    "speak.talk.funnel": [
+      "broad",
+      "precise",
+      "aim",
+      "start",
+      "round",
+      "coach"
+    ],
+    "speak.talk.upward": [
+      "reason",
+      "place",
+      "quiet",
+      "noanswer",
+      "reply"
+    ],
+    "speak.talk.opener": [
+      "greeting",
+      "see",
+      "detail",
+      "short",
+      "round"
+    ],
+    "speak.talk.exit": [
+      "offer",
+      "take",
+      "stop",
+      "round",
+      "say"
+    ],
+    "speak.talk.floor": [
+      "place",
+      "hands",
+      "curious",
+      "same",
+      "round",
+      "say"
+    ],
+    "speak.talk.business": [
+      "signal",
+      "open",
+      "nottoday",
+      "tactic",
+      "reply"
+    ],
+    "speak.talk.yesand": [
+      "but",
+      "and",
+      "mean",
+      "round",
+      "say"
+    ],
+    "speak.talk.build": [
+      "useful",
+      "add",
+      "problem",
+      "honest",
+      "reply"
+    ],
+    "speak.talk.cool": [
+      "slow",
+      "name",
+      "aim",
+      "break",
+      "stop",
+      "reply"
+    ],
+    "speak.talk.steer": [
+      "weigh",
+      "honour",
+      "park",
+      "question",
+      "round",
+      "reply"
+    ],
+    "world.how.burn": [
+      "triangle",
+      "water",
+      "pan",
+      "leave",
+      "outside"
+    ],
+    "world.how.convert": [
+      "forms",
+      "loss",
+      "chain",
+      "power",
+      "pump"
+    ],
+    "world.how.density": [
+      "two",
+      "liquid",
+      "hydrogen",
+      "fit",
+      "battery"
+    ],
+    "world.how.heatclaim": [
+      "yield",
+      "ladder",
+      "whole",
+      "toogood",
+      "sides"
+    ],
+    "world.how.sky": [
+      "pressure",
+      "rise",
+      "front",
+      "place",
+      "thunder"
+    ],
+    "world.how.forecast": [
+      "chance",
+      "codes",
+      "area",
+      "radar",
+      "road"
+    ],
+    "world.how.chaos": [
+      "chaos",
+      "ensemble",
+      "plume",
+      "vary",
+      "decide"
+    ],
+    "world.how.climate": [
+      "climate",
+      "known",
+      "worlds",
+      "read",
+      "not"
+    ],
+    "world.how.body": [
+      "lungs",
+      "heart",
+      "gut",
+      "immune",
+      "together",
+      "alarm",
+      "stroke",
+      "allergy"
+    ],
+    "world.how.recover": [
+      "fuel",
+      "sleep",
+      "night",
+      "dip",
+      "stress",
+      "match",
+      "head",
+      "headcare"
+    ],
+    "world.how.germs": [
+      "kinds",
+      "drugs",
+      "vaccine",
+      "safety",
+      "herd",
+      "resist"
+    ],
+    "world.how.claims": [
+      "risk",
+      "designs",
+      "cause",
+      "chance",
+      "size",
+      "whole"
+    ],
+    "world.how.web": [
+      "route",
+      "address",
+      "packets",
+      "slow"
+    ],
+    "world.how.gps": [
+      "listen",
+      "distance",
+      "blocked",
+      "helpers",
+      "masts"
+    ],
+    "world.how.chips": [
+      "layers",
+      "light",
+      "firms",
+      "shortage",
+      "export"
+    ],
+    "world.how.ai": [
+      "predict",
+      "invent",
+      "data",
+      "check",
+      "footprint",
+      "when"
     ]
   }
 }

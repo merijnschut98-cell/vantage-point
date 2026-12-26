@@ -3,12 +3,13 @@
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { guide } from './guide.js';
-import { reducedMotion } from './motion.js';
+import { reducedMotion, MOVE_MS } from './motion.js';
 
 export const CONFIRM_MS = 150;
-export const FLIP_MS = 225;
+export const FLIP_MS = 360; // half a turn: the front goes out, then the back comes in
 
 let titleSeq = 0;
+const turns = new WeakMap(); // deck card -> its latest turn: an older turn's timers leave the marks of a newer one alone
 
 const later = (fn, ms) => {
   const id = setTimeout(fn, ms);
@@ -40,10 +41,78 @@ export function flipTo(host, back, { confirm = true, onShown = null } = {}) {
   };
   if (reducedMotion()) { finish('fc-fade'); return; }
   const front = host.children[0];
+  // In the deck the whole card turns, not only what is on it. Once it has left the top it turns no more.
+  const card = typeof host.closest === 'function' ? host.closest('.reel-card') : null;
+  const me = {};
+  const mark = (cls) => {
+    if (!card || turns.get(card) !== me) return;
+    card.classList.remove('card-turn-out');
+    card.classList.remove('card-turn-in');
+    if (!cls || card.classList.contains('card-off') || card.classList.contains('deck-drag')) return; // gone, or under his finger
+    // how it came up is over: that animation would win from the turn, or start again after it
+    card.classList.remove('card-rise');
+    card.classList.remove('deck-back');
+    card.classList.add(cls);
+  };
   later(() => {
     if (front) front.classList.add('fc-out');
-    later(() => finish('fc-in'), FLIP_MS);
+    if (card) turns.set(card, me);
+    mark('card-turn-out');
+    later(() => {
+      finish('fc-in');
+      mark('card-turn-in');
+      if (card) later(() => { back.classList.remove('fc-in'); mark(''); }, FLIP_MS); // together, or the face would turn once more on its own
+    }, FLIP_MS);
   }, confirm ? CONFIRM_MS : 0);
+}
+
+// The next question comes on the same card of the deck, and has to look like the next card all the same: a copy of the
+// card slides off with what was on it, from where the finger let go, and the card comes up from under it. Call it before
+// the host gets its new face; false when there is no deck. The copy is a picture only: nobody can reach or hear it.
+export function slideOff(host) {
+  const made = copyCard(host);
+  if (!made) return false;
+  const { card, copy, at } = made;
+  copy.classList.add('card-off');
+  copy.style.setProperty('--from', at);
+  card.after(copy);
+  copy.scrollTop = card.scrollTop;
+  void card.offsetWidth;
+  card.classList.add('card-rise');
+  later(() => copy.remove(), MOVE_MS);
+  return true;
+}
+
+// The same for the way back: the card before comes in from the left over a copy of the one on screen, which sinks back
+// into the stack from where the finger let go. Call it before the host gets its face back; false when there is no deck.
+export function slideBack(host) {
+  const made = copyCard(host);
+  if (!made) return false;
+  const { card, copy, at } = made;
+  copy.classList.add('deck-under');
+  copy.style.transform = at;
+  card.after(copy);
+  copy.scrollTop = card.scrollTop;
+  if (card.style.removeProperty) card.style.removeProperty('--from'); // from the side, not from where another move began
+  void copy.offsetWidth;
+  card.classList.add('deck-back');
+  copy.style.transform = '';
+  later(() => copy.remove(), MOVE_MS);
+  return true;
+}
+
+// A dead picture of the host's deck card, and where the card is now. The card itself is ready for its next move.
+function copyCard(host) {
+  const card = typeof host.closest === 'function' ? host.closest('.reel-card') : null;
+  if (!card || reducedMotion() || typeof card.cloneNode !== 'function' || typeof getComputedStyle !== 'function') return null;
+  const at = card.classList.contains('card-turn-in') ? 'none' : getComputedStyle(card).transform; // still turning: from its place, not on its side
+  const copy = card.cloneNode(true);
+  copy.setAttribute('inert', '');
+  copy.setAttribute('aria-hidden', 'true');
+  copy.classList.remove('deck-top');
+  for (const k of ['card-rise', 'deck-back', 'card-turn-out', 'card-turn-in']) { copy.classList.remove(k); card.classList.remove(k); }
+  copy.classList.add('card-copy');
+  return { card, copy, at };
 }
 
 // Restart the buzz; under reduced motion only clear it (the brick outline and label carry the wrong try).
@@ -67,7 +136,7 @@ export function markWrongOption(t, btn) {
 export function backFace(app, { result, count = '', chip = '', heading, question = '', answer = null, why = '', note = '', ken = true }) {
   titleSeq += 1;
   const id = `fc-title-${titleSeq}`;
-  const wolf = ken ? guide(app.state, { mood: result === 'first' ? 'cheer' : 'idle', size: 72 }) : null;
+  const wolf = ken ? guide(app.state, { mood: result === 'first' ? 'cheer' : result === 'wrong' ? 'wrong' : 'idle', size: 72 }) : null;
   const t = app.t;
   return h('div', { class: 'fc-face fc-back', role: 'group', 'data-result': result, 'aria-labelledby': id },
     h('p', { class: 'fc-count' }, h('span', {}, count), chip ? h('span', { class: 'fc-xp' }, chip) : null),

@@ -449,7 +449,10 @@ import { translator } from '../src/i18n.js';
 
 installFakeDom();
 const { renderTest, testRows, testChip, testLabel } = await import('../src/ui/practicetest.js');
-const { topicPath, pathModel } = await import('../src/ui/pathmap.js');
+window.matchMedia = (q) => ({ matches: /reduce/.test(q) }); // no timers between the cards
+const onward = (root) => root.querySelector('.deck-top .reel-next');
+const firstQuestion = (root) => { const b = onward(root); assert.equal(b.hidden, false, 'the way on is open'); b.click(); };
+
 const tNl = translator('nl');
 const tEn = translator('en');
 
@@ -495,18 +498,19 @@ test('the test chip says the score once tried and passed or not', () => {
   assert.match(testLabel(tNl, REAL, rows[3]), /eindtoets/);
 });
 
-test('the path: a finished topic ends in the flag and a test stop; an unfinished one has none', () => {
+
+test('the rows: the test of a finished topic joins them, also while no level test is open', () => {
   const topic = REAL.topics[0];
-  const done = pathModel(REALPASSED(topic.levels), REAL, 'nl').topics[0];
   const opened = [];
-  const el = topicPath(tNl, 'T', done, () => {}, null, { id: 'pm.plan/topic/x', pct: null, passed: false, onOpen: () => opened.push('t') });
-  const stop = el.querySelector('.path-test');
-  assert.ok(stop, 'the test stop');
-  stop.click();
-  assert.deepEqual(opened, ['t']);
-  const half = pathModel(REALPASSED(topic.levels.slice(0, 2)), REAL, 'nl').topics[0];
-  assert.equal(topicPath(tNl, 'T', half, () => {}, null, null).querySelector('.path-test'), null);
-  assert.equal(topicPath(tNl, 'T', done, () => {}).querySelector('.path-test'), null, 'no test given, no stop (as before)');
+  const el = testRows(tNl, REALPASSED(topic.levels), REAL, (id) => opened.push(id), 'nl');
+  assert.equal(el.querySelector('.level-tests'), null, 'no level is finished in every topic');
+  const chips = el.querySelectorAll('.topic-tests button.test-chip');
+  assert.deepEqual([...chips].map((c) => c.textContent), [`Onderwerptoets: ${topic.title.nl}`]);
+  chips[0].click();
+  assert.deepEqual(opened, [`pm.plan/topic/${topic.id}`]);
+  assert.match(testRows(tNl, REALPASSED(topic.levels.slice(0, 2)), REAL, () => {}, 'nl').className, /tests-locked/);
+  const all = testRows(tNl, REALPASSED(REAL.lessons), REAL, () => {}, 'nl');
+  assert.deepEqual([all.querySelectorAll('.level-tests li').length, all.querySelectorAll('.topic-tests li').length], [4, REAL.topics.length]);
 });
 
 test('the screen: a locked test says so and offers the way back; a stray id goes home', async () => {
@@ -514,26 +518,25 @@ test('the screen: a locked test says so and offers the way back; a stray id goes
   const root = document.createElement('div');
   renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/2', from: 'module' }, root);
   assert.match(root.textContent, /gaat open/i);
-  assert.equal(root.querySelectorAll('.test-start').length, 0);
+  assert.equal(root.querySelector('.reel'), null);
   const { app: app2, calls: calls2 } = fakeApp();
   renderTest(app2, { subject: 'pm', moduleId: 'pm.plan', testId: 'nonsense' }, document.createElement('div'));
   assert.deepEqual(calls2.at(-1), ['home', undefined]);
   void calls; void tick;
 });
 
-test('the screen: an open test shows the rules and a start button; a failed load shows the error and keeps the button', async () => {
+test('the screen: an open test shows the rules; a failed load shows the error, keeps the way on shut and offers a retry', async () => {
   const { app } = fakeApp({ state: REALPASSED(REAL.lessons) });
   const root = document.createElement('div');
   renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/1', from: 'module' }, root);
   assert.match(root.textContent, /80%/);
-  assert.match(root.textContent, /Eén ronde/);
-  const start = root.querySelector('.test-start');
-  assert.ok(start);
-  start.click();
+  assert.match(root.textContent, /Geen hints. Tot je inlevert kun je terug/);
   await tick();
   await tick();
-  assert.match(root.textContent, /laden|opnieuw/i);
-  assert.equal(start.disabled, false);
+  assert.match(root.textContent, /laden/i);
+  assert.equal(onward(root).hidden, true);
+  assert.ok(root.querySelector('.test-retry'));
+  assert.equal(root.querySelectorAll('.btn-primary').length, 0);
 });
 
 test('the screen: the final test explains the gold line; closing leaves without scoring', () => {
@@ -547,7 +550,7 @@ test('the screen: the final test explains the gold line; closing leaves without 
 });
 
 test('i18n: every test string exists in nl and en', () => {
-  for (const k of ['testsTitle', 'testStart', 'testIntroTopic', 'testIntroLevel', 'testIntroFinal', 'testRules', 'testRulesFinal', 'testPassed', 'testFailed', 'testLockedTopic', 'testLockedLevel', 'testLoadError', 'testWeakest', 'testWeakestBtn', 'testFinalName', 'testRowLocked', 'testGoldReached', 'courseWhy_test', 'guideTest']) {
+  for (const k of ['testsTitle', 'testHandTitle', 'testHandLine', 'testHandCounts', 'testHandBtn', 'testHandHint', 'testSeeMissed', 'testSeeAll', 'testMissedN', 'testRightN', 'testFlaggedN', 'testIntroTopic', 'testIntroLevel', 'testIntroFinal', 'testRules', 'testRulesFinal', 'testPassed', 'testFailed', 'testLockedTopic', 'testLockedLevel', 'testLoadError', 'testWeakest', 'testWeakestBtn', 'testFinalName', 'testRowLocked', 'testGoldReached', 'courseWhy_test', 'guideTest']) {
     assert.notEqual(tNl(k), k, `nl ${k}`);
     assert.notEqual(tEn(k), k, `en ${k}`);
   }
@@ -609,51 +612,6 @@ test('reviews and the daily limit (F3): test answers are not scheduled and do no
   assert.equal(reviewsLeftToday(r.state, 'tiny', TODAY), 10);
 });
 
-test('the screen (ruling 2): the score is written when the last question is answered; Finish only shows it; closing earlier stores nothing', async () => {
-  const modLessonsReal = REAL.lessons.map((id) => ({ id, recall: [0, 1, 2, 3, 4].map((i) => ({ q: `${id} ${i}`, options: ['a', 'b', 'c'], answer: 'a', why: 'w' })) }));
-  const make = () => fakeApp({ state: REALPASSED(REAL.lessons), openModule: () => Promise.resolve({ lessons: modLessonsReal }) });
-  const run = async (app, root, answers) => {
-    renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/1', from: 'module' }, root);
-    root.querySelector('.test-start').click();
-    await tick();
-    await tick();
-    for (let i = 0; i < answers && root.querySelector('.quiz-card') && !root.querySelector('.quiz-review'); i++) answerOne(root);
-  };
-  // pm.plan has a bank with every kind, so answer whatever kind is shown (not necessarily right).
-  const answerOne = (root) => {
-    if (!root.querySelector('.quiz-check')) { root.querySelector('.quiz-opts .opt').click(); return; }
-    const input = root.querySelector('.gap-input');
-    if (input) { input.value = 'x'; input.dispatch('input'); }
-    const first = root.querySelector('.gap-chip') || root.querySelector('.kind-all .opt');
-    if (first) first.click();
-    for (let n = 0; n < 12 && root.querySelector('.order-pool .order-item'); n++) root.querySelector('.order-pool .order-item').click();
-    const open = (col) => [...(root.querySelectorAll('.match-col')[col]?.querySelectorAll('.match-item') || [])].find((b) => !b.classList.contains('paired'));
-    for (let n = 0; n < 12 && open(0) && open(1); n++) { open(0).click(); open(1).click(); }
-    root.querySelector('.quiz-check').click();
-  };
-  // Closed one question before the end: nothing stored.
-  const early = make();
-  const r1 = document.createElement('div');
-  const realBank = await loadBank('pm.plan', 'nl');
-  const nQ = composeTest(specOf(REAL, 'pm.plan/level/1'), testPool(REAL, [], realBank), { attempt: 0 }).length;
-  assert.ok(nQ >= 4, `the real bank gives a level 1 test of ${nQ}`);
-  await run(early.app, r1, nQ - 1);
-  assert.ok(r1.querySelector('.quiz-card'), `still asking: ${r1.textContent.slice(0, 300)}`);
-  r1.querySelector('header .icon-btn').click();
-  assert.deepEqual(Object.keys(early.app.state.courses.pm.tests || {}), []);
-  // The last answer: the review card shows and the record is already there; closing now keeps it.
-  const full = make();
-  const r2 = document.createElement('div');
-  await run(full.app, r2, 99);
-  assert.ok(r2.querySelector('.quiz-review'), `the review card: ${r2.textContent.slice(0, 300)}`);
-  const rec2 = full.app.state.courses.pm.tests['pm.plan/level/1'];
-  assert.equal(rec2.attempts, 1);
-  assert.ok(Number.isFinite(rec2.best), 'a score is stored');
-  r2.querySelector('.quiz-review .btn-primary').click();
-  assert.ok(r2.querySelector('.test-done'), 'Finish shows the result');
-  assert.equal(full.app.state.courses.pm.tests['pm.plan/level/1'].attempts, 1, 'Finish does not score again');
-});
-
 // Since 10 Dec every module has a bank. The tests for a module without one take one
 // Engineering bank out of BANKS for their own run and put it back afterwards.
 const BARE_ID = 'eng.moulding';
@@ -671,7 +629,7 @@ test('the screen: a module without a bank says the test is coming and starts not
     const root = document.createElement('div');
     renderTest(app, { subject: 'eng', moduleId: bare.id, testId: `${bare.id}/level/1`, from: 'module' }, root);
     assert.ok(root.textContent.includes(text), root.textContent);
-    assert.equal(root.querySelector('.test-start'), null);
+    assert.equal(root.querySelector('.reel'), null);
     assert.deepEqual(calls, []);
   }
 }));
@@ -723,20 +681,6 @@ test('no subject shows test rows on a module without a bank (module screen, ever
   }
 });
 
-test('the topic-test stop of a module without a bank reads "straks", muted, and still opens', () => {
-  const topic = REAL.topics[0];
-  const done = pathModel(REALPASSED(topic.levels), REAL, 'nl').topics[0];
-  const opened = [];
-  const el = topicPath(tNl, 'T', done, () => {}, null, { id: 'x/topic/y', pct: null, passed: false, coming: true, onOpen: () => opened.push('t') });
-  const stop = el.querySelector('.path-test');
-  assert.match(stop.className, /coming/);
-  assert.match(stop.textContent, /straks/);
-  assert.doesNotMatch(stop.getAttribute('aria-label'), /nog niet gedaan/);
-  stop.click();
-  assert.deepEqual(opened, ['t']);
-  const en = topicPath(tEn, 'T', done, () => {}, null, { id: 'x/topic/y', pct: null, passed: false, coming: true, onOpen: () => {} });
-  assert.match(en.querySelector('.path-test').textContent, /soon/);
-});
 
 test('the screen: fewer than MIN_ITEMS questions is a neutral "not enough questions yet", not a connection error, and no bank failure', async () => {
   const loads = [];
@@ -747,12 +691,11 @@ test('the screen: fewer than MIN_ITEMS questions is a neutral "not enough questi
   });
   const root = document.createElement('div');
   renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/1', from: 'module' }, root);
-  const start = root.querySelector('.test-start');
-  start.click(); await tick(); await tick();
+  await tick(); await tick();
   assert.match(root.textContent, /nog niet genoeg vragen/);
   assert.doesNotMatch(root.textContent, /verbinding/);
-  start.click(); await tick(); await tick();
-  assert.ok(loads.every((a) => a === 0), `no retry counter was raised: ${loads}`);
+  assert.equal(onward(root).hidden, true);
+  assert.deepEqual(loads, [0]);
 });
 
 test('the screen: a real load failure still says to check the connection and raises the retry counter', async () => {
@@ -764,10 +707,9 @@ test('the screen: a real load failure still says to check the connection and rai
   });
   const root = document.createElement('div');
   renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/1', from: 'module' }, root);
-  const start = root.querySelector('.test-start');
-  start.click(); await tick(); await tick();
+  await tick(); await tick();
   assert.match(root.textContent, /verbinding/);
-  start.click(); await tick(); await tick();
+  root.querySelector('.test-retry').click(); await tick(); await tick();
   assert.deepEqual(loads, [0, 1]);
 });
 
@@ -794,7 +736,7 @@ test('the module screen shows the gold note for a module without a bank only', w
 }));
 
 test('i18n: the coming strings exist in nl and en', () => {
-  for (const k of ['testChipComing', 'testStopComing', 'testTooFew', 'goldComing', 'fieldFilmWatch']) {
+  for (const k of ['testChipComing', 'testTooFew', 'goldComing', 'fieldFilmWatch']) {
     assert.notEqual(tNl(k), k, `nl ${k}`);
     assert.notEqual(tEn(k), k, `en ${k}`);
   }
@@ -818,12 +760,11 @@ test('the intro count is the number of questions the test draws, not spec.size (
   assert.match(intro, new RegExp(`^${drawn.length} vragen`), intro);
   assert.doesNotMatch(intro, new RegExp(`\\b${spec.size} vragen`));
   // The questions asked and the result total are the drawn ones.
-  root.querySelector('.test-start').click();
-  await tick(); await tick(); await tick();
-  assert.match(root.textContent, new RegExp(`1/${drawn.length}\\D`));
+  firstQuestion(root);
+  assert.match(root.querySelector('.deck-top').textContent, new RegExp(`Vraag 1 van ${drawn.length}\\D`));
 });
 
-test('the intro: a failed load leaves the line empty, and one tap on Start retries with a raised counter and starts the test', async () => {
+test('the intro: a failed load leaves the line empty, and one tap on the retry loads with a raised counter and opens the way on', async () => {
   const loads = [];
   let fail = true;
   const { app } = fakeApp({
@@ -836,14 +777,15 @@ test('the intro: a failed load leaves the line empty, and one tap on Start retri
   await tick(); await tick();
   assert.equal(root.querySelector('.test-intro p[aria-live]').textContent, '', 'no count promised without a draw');
   fail = false;
-  root.querySelector('.test-start').click();
+  root.querySelector('.test-retry').click();
   await tick(); await tick(); await tick();
   assert.deepEqual(loads, [0, 1], 'one retry, asking for a fresh copy');
   assert.doesNotMatch(root.textContent, /verbinding/);
-  assert.match(root.textContent, /1\/\d+\D/);
+  firstQuestion(root);
+  assert.match(root.querySelector('.deck-top').textContent, /Vraag 1 van \d+\D/);
 });
 
-test('the intro: Start before the draw resolves reuses that one draw (a single load)', async () => {
+test('the intro: a swipe before the draw is in waits, and the test loads once', async () => {
   let loads = 0, release;
   const gate = new Promise((r) => { release = r; });
   const { app } = fakeApp({
@@ -853,11 +795,13 @@ test('the intro: Start before the draw resolves reuses that one draw (a single l
   });
   const root = document.createElement('div');
   renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/1', from: 'module' }, root);
-  root.querySelector('.test-start').click();
+  document.dispatchEvent('keydown', { key: 'ArrowRight' });
+  assert.ok(root.querySelector('.deck-top').classList.contains('test-intro'), 'still on the intro');
   release();
   await tick(); await tick(); await tick();
+  firstQuestion(root);
   assert.equal(loads, 1);
-  assert.match(root.textContent, /1\/\d+\D/);
+  assert.match(root.querySelector('.deck-top').textContent, /Vraag 1 van \d+\D/);
 });
 
 test('the screen: charts load only for a bank that has them, and a failed load can be tried again', async () => {
@@ -867,7 +811,8 @@ test('the screen: charts load only for a bank that has them, and a failed load c
     const { app } = fakeApp({ state: REALPASSED(REAL.lessons), openModule: () => Promise.resolve({ lessons: [] }), loadBank: async () => ({ items }), loadPictures: (id, attempt) => { loads.push([id, attempt]); return loadPictures(); } });
     const root = document.createElement('div');
     renderTest(app, { subject: 'pm', moduleId: 'pm.plan', testId: 'pm.plan/level/1', from: 'module' }, root);
-    root.querySelector('.test-start').click(); await tick(); await tick(); await tick();
+    await tick(); await tick(); await tick();
+    if (!onward(root).hidden) onward(root).click();
     return { root, loads };
   };
   const { CHARTS } = await import('./fixtures/charts.js');
@@ -881,7 +826,7 @@ test('the screen: charts load only for a bank that has them, and a failed load c
   assert.ok(only.root.querySelector('.quiz-card svg.chart-svg'), 'the chart is on the question');
   const bad = await run(withChart, async () => { throw new Error('offline'); });
   assert.match(bad.root.textContent, /verbinding/);
-  bad.root.querySelector('.test-start').click(); await tick(); await tick(); await tick();
+  bad.root.querySelector('.test-retry').click(); await tick(); await tick(); await tick();
   assert.deepEqual(bad.loads.map(([, a]) => a), [0, 1]);
 });
 

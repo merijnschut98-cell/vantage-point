@@ -6,7 +6,6 @@
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { reelPager, roomHeader } from './reelpager.js';
-import { roomClass } from '../core/reel.js';
 import { swipeSeen, markSwipeSeen } from './guide.js';
 import { CASES, loadCase } from '../content/cases/index.js';
 import { metaOf, moduleOf } from '../content/courses/index.js';
@@ -16,7 +15,7 @@ import {
 } from '../core/cases.js';
 import { recordOf } from '../core/caserecord.js';
 import { saveRun, finishCase } from '../core/caseplay.js';
-import { isKnown } from '../core/known.js';
+import { isDone as lessonFinished } from '../core/known.js';
 import { badgeName } from '../core/badges.js';
 import { exitTarget } from '../core/moduleexit.js';
 import { caseState } from './caseblock.js';
@@ -29,7 +28,7 @@ const attempts = {};
 const lessonOpened = (app, lessonId) => {
   const meta = metaOf(moduleOf(lessonId));
   const rec = meta && ((app.state.courses || {})[meta.subject] || {}).lessons?.[lessonId];
-  return !!rec && !!(rec.opened || rec.read || rec.passed || rec.parts || isKnown(rec));
+  return !!rec && !!(rec.opened || rec.read || rec.parts || lessonFinished(rec));
 };
 
 export function renderCase(app, params, root) {
@@ -300,12 +299,12 @@ export function renderCase(app, params, root) {
     function measure() {
       if (!pager || typeof pager.el.getBoundingClientRect !== 'function' || !main.style || typeof main.style.setProperty !== 'function') return;
       const top = pager.el.getBoundingClientRect().top + (window.scrollY || 0);
-      main.style.setProperty('--reel-offset', `${Math.round(top + (roomClass() ? 0 : 16))}px`);
+      main.style.setProperty('--reel-offset', `${Math.round(top)}px`);
     }
-    main.className = `screen lesson case-screen reel-on ${roomClass()}`.trim();
+    main.className = 'screen lesson case-screen reel-on room';
     window.scrollTo(0, 0);
-    const headBack = roomClass() ? roomHeader(header, title, [place], measure) : null;
-    main.replaceChildren(...(headBack ? [] : [place]), pager.el);
+    const headBack = roomHeader(header, title, [place], measure);
+    main.replaceChildren(pager.el);
     pager.go(at, { instant: true });
     build(at);
     if (kinds[at] !== 'step') pager.lock(at, false); // the first card asks for the one-time swipe hint
@@ -314,7 +313,7 @@ export function renderCase(app, params, root) {
     if (typeof els[at].focus === 'function') els[at].focus({ preventScroll: true });
     const canListen = typeof window.addEventListener === 'function';
     if (canListen) window.addEventListener('resize', measure);
-    stop = () => { pager.destroy(); if (headBack) headBack(); if (canListen) window.removeEventListener('resize', measure); };
+    stop = () => { pager.destroy(); headBack(); if (canListen) window.removeEventListener('resize', measure); };
   }
 
   loadCase(meta.id, lang, attempts[`${lang}|${meta.id}`] || 0).then((c) => {

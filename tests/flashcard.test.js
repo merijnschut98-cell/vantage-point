@@ -9,7 +9,8 @@ const tNl = translator('nl');
 const fakeApp = () => ({ t: tNl, lang: 'nl', state: defaultState(), navSeq: 1, today: () => '2026-12-21', go() {}, setState(s) { this.state = s; } });
 const app = fakeApp;
 const { h } = await import('../src/ui/dom.js');
-const { flipTo, buzz, selectAll, markWrongOption, backFace, autoGrow, CONFIRM_MS, FLIP_MS } = await import('../src/ui/flashcard.js');
+const { flipTo, slideOff, slideBack, buzz, selectAll, markWrongOption, backFace, autoGrow, CONFIRM_MS, FLIP_MS } = await import('../src/ui/flashcard.js');
+const { MOVE_MS } = await import('../src/ui/motion.js');
 const setReduce = (on) => { globalThis.window.matchMedia = (q) => ({ matches: on && /reduce/.test(q) }); };
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 
@@ -22,6 +23,86 @@ test('flipTo, normal motion: the front turns out, then the back replaces it and 
   await sleep(CONFIRM_MS + FLIP_MS + 40);
   assert.equal(host.children.length, 1); assert.equal(host.children[0], back);
   assert.ok(back.classList.contains('fc-in')); assert.equal(shown, 1);
+});
+test('flipTo in the deck: the whole card turns, and is unmarked at the end; a card that left the top turns no more', async () => {
+  setReduce(false);
+  const mk = () => { const host = h('div', { class: 'fc' }, h('div', { class: 'fc-face' })); return { host, card: h('div', { class: 'reel-card' }, host) }; };
+  const a = mk(); const b = mk();
+  flipTo(a.host, h('div', { class: 'fc-face' }), { confirm: false });
+  flipTo(b.host, h('div', { class: 'fc-face' }), { confirm: false });
+  await sleep(40);
+  assert.ok(a.card.classList.contains('card-turn-out'));
+  b.card.classList.add('card-off');
+  await sleep(FLIP_MS);
+  assert.ok(a.card.classList.contains('card-turn-in') && !a.card.classList.contains('card-turn-out'));
+  assert.ok(!b.card.classList.contains('card-turn-in') && !b.card.classList.contains('card-turn-out'));
+  await sleep(FLIP_MS + 40);
+  assert.ok(!a.card.classList.contains('card-turn-in'));
+  assert.ok(!a.host.children[0].classList.contains('fc-in'), 'the face does not turn once more on its own');
+});
+test('flipTo in the deck: a turn ends how the card came up, a second turn keeps its marks, a card under the finger is not marked', async () => {
+  setReduce(false);
+  const mk = (cls) => { const host = h('div', { class: 'fc' }, h('div', { class: 'fc-face' })); return { host, card: h('div', { class: `reel-card ${cls}` }, host) }; };
+  const a = mk('card-rise deck-back'); const b = mk('');
+  flipTo(a.host, h('div', { class: 'fc-face' }), { confirm: false });
+  flipTo(b.host, h('div', { class: 'fc-face' }), { confirm: false });
+  await sleep(40);
+  assert.ok(!a.card.classList.contains('card-rise') && !a.card.classList.contains('deck-back'), 'they would win from the turn, or play again after it');
+  b.card.classList.remove('card-turn-out'); b.card.classList.add('deck-drag'); // the pager takes the card over
+  await sleep(FLIP_MS + 40); // the back is in: turned again at once
+  assert.ok(!b.card.classList.contains('card-turn-in'));
+  flipTo(a.host, h('div', { class: 'fc-face' }), { confirm: false });
+  await sleep(FLIP_MS - 40);
+  assert.ok(a.card.classList.contains('card-turn-out'), 'the end of the first turn leaves the second alone');
+  await sleep(2 * FLIP_MS + 80);
+  assert.ok(!/card-turn/.test(a.card.getAttribute('class') || a.card.className));
+});
+test('slideOff: a dead copy of the card goes off and the card comes up; nothing without a deck or with less motion', async () => {
+  setReduce(false);
+  const had = globalThis.getComputedStyle;
+  globalThis.getComputedStyle = () => ({ transform: 'matrix(1, 0, 0, 1, -90, 0)' });
+  try {
+    const host = h('div', { class: 'fc' }); const card = h('section', { class: 'reel-card deck-top deck-back' }, host);
+    const box = h('div', {}, card);
+    let from = '';
+    const copy = h('section', { class: 'reel-card deck-top deck-back' });
+    copy.style.setProperty = (k, v) => { if (k === '--from') from = v; };
+    card.cloneNode = () => copy;
+    card.after = (n) => box.append(n);
+    assert.equal(slideOff(host), true);
+    assert.equal(copy.getAttribute('aria-hidden'), 'true'); assert.equal(copy.getAttribute('inert'), '');
+    assert.ok(copy.classList.contains('card-off') && !copy.classList.contains('deck-top') && !copy.classList.contains('deck-back'));
+    assert.equal(from, 'matrix(1, 0, 0, 1, -90, 0)', 'from where the finger let go');
+    assert.ok(card.classList.contains('card-rise') && card.classList.contains('deck-top'));
+    await sleep(MOVE_MS + 40);
+    assert.equal(box.children.length, 1, 'the copy is gone');
+    assert.equal(slideOff(h('div', { class: 'fc' })), false);
+    setReduce(true);
+    assert.equal(slideOff(host), false);
+  } finally { globalThis.getComputedStyle = had; setReduce(false); }
+});
+test('slideBack: the card comes back from the side over a dead copy of the one he leaves', async () => {
+  setReduce(false);
+  const had = globalThis.getComputedStyle;
+  globalThis.getComputedStyle = () => ({ transform: 'matrix(1, 0, 0, 1, 90, 0)' });
+  try {
+    const host = h('div', { class: 'fc' }); const card = h('section', { class: 'reel-card deck-top card-rise' }, host);
+    const box = h('div', {}, card);
+    const gone = []; card.style.removeProperty = (k) => gone.push(k);
+    const copy = h('section', { class: 'reel-card deck-top card-rise' });
+    const places = []; Object.defineProperty(copy.style, 'transform', { set: (v) => places.push(v) });
+    card.cloneNode = () => copy;
+    card.after = (n) => box.append(n);
+    assert.equal(slideBack(host), true);
+    assert.ok(copy.classList.contains('deck-under') && copy.classList.contains('card-copy') && !copy.classList.contains('deck-top'));
+    assert.equal(copy.getAttribute('aria-hidden'), 'true'); assert.equal(copy.getAttribute('inert'), '');
+    assert.deepEqual(places, ['matrix(1, 0, 0, 1, 90, 0)', ''], 'it sinks back from where the finger let go');
+    assert.ok(card.classList.contains('deck-back') && !card.classList.contains('card-rise'));
+    assert.deepEqual(gone, ['--from'], 'from the side, not from an older move');
+    await sleep(MOVE_MS + 40);
+    assert.equal(box.children.length, 1, 'the copy is gone');
+    assert.equal(slideBack(h('div', { class: 'fc' })), false);
+  } finally { globalThis.getComputedStyle = had; }
 });
 test('flipTo, reduced motion: the back is there at once with the fade, and no timer was set', () => {
   setReduce(true);

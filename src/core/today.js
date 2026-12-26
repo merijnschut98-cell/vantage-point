@@ -70,27 +70,31 @@ export const MORE_GROUPS = [
   { id: 'plan', items: ['quests', 'programme'] },
 ];
 
+// A round, or anything finished in its lessons: a lesson, a test, a level check (sessions, so the other device's too).
 const practisedToday = (state, subject, today) => (subject === 'speak'
-  ? (state.history || []).some((e) => dayKey(new Date(e.ts)) === today)
-  : ((((state.courses || {})[subject]) || {}).sessions || []).some((x) => x.day === today));
+  && (state.history || []).some((e) => dayKey(new Date(e.ts)) === today))
+  || ((((state.courses || {})[subject]) || {}).sessions || []).some((x) => x.day === today);
 
 // The one next step of the start screen (design B, 23 Dec): { kind: 'lesson', subject, moduleId, lessonId,
 // part?, started }, { kind: 'drill', subject: 'speak', drill, reason, prompt, event? } or { kind: 'done' }.
 // Which subject: the one he worked in last, as long as it has a next lesson; else today's suggestion (the
 // first subject not practised today that has one, else the first that has one). A course subject's next step
 // is its next lesson, never a recall round or a test. Speaking's is the lesson he left, else today's drill;
-// with every lesson passed and speaking done today there is nothing left to push.
+// with every lesson passed and speaking done today there is nothing left to push; with one new subject left, its
+// first lesson is next.
 export function startNext(state, today, content, lang, now = Date.now(), modules = MODULES) {
   const subjects = SUBJECTS.filter((s) => isShown(s, modules));
   const lessons = Object.fromEntries(subjects.filter((s) => s !== 'speak').map((s) => [s, nextLessonPick(state, s, lang, today, modules)]));
   const spoken = resumeLesson(state, 'speak', modules);
   const speakLesson = spoken ? nextLessonPick(state, 'speak', lang, today, modules) : null;
-  const allPassed = Object.values(lessons).every((x) => !x) && !nextCourseLesson(state, 'speak', modules);
-  const drill = !speakLesson && !(allPassed && practisedToday(state, 'speak', today));
-  const has = (s) => (s === 'speak' ? !!speakLesson || drill : !!lessons[s]);
-  const open = subjects.filter(has);
   const spokeAt = Math.max(0, ...(state.history || []).map((e) => Number(e.ts) || 0));
   const worked = (s) => Math.max(lastWorkedIn(state, s, modules), s === 'speak' ? spokeAt : 0);
+  // Every lesson passed, or all but those of one subject he never opened (a subject that has just come).
+  const left = Object.keys(lessons).filter((s) => lessons[s]);
+  const finished = !nextCourseLesson(state, 'speak', modules) && (!left.length || (left.length === 1 && !worked(left[0])));
+  const drill = !speakLesson && !(finished && practisedToday(state, 'speak', today));
+  const has = (s) => (s === 'speak' ? !!speakLesson || drill : !!lessons[s]);
+  const open = subjects.filter(has);
   const last = subjects.filter((s) => worked(s) > 0).sort((a, b) => worked(b) - worked(a))[0];
   const subject = has(last) ? last : open.find((s) => !practisedToday(state, s, today)) || open[0];
   if (!subject) return { kind: 'done' };
@@ -115,7 +119,8 @@ export const neverWorked = (state) => !(state.history || []).length && !checkedA
 export function homeNotices(state, today, { broke = false, onStart = false } = {}) {
   const ui = state.ui || {};
   const showBreak = !!broke && ui.seenBreak !== today && (state.streak || {}).count > 0;
-  const note = onStart && ui.flairNote && ui.flairNote.medals > 0 ? ui.flairNote : null;
+  const owed = ui.flairNote;
+  const note = onStart && owed && (owed.medals > 0 || (owed.known === true && owed.rank > 0)) ? owed : null;
   // A line that would say "0 medals" is dropped for good, not kept for a later open.
   const empty = onStart && !!ui.flairNote && !note;
   // Ken's medal stored by the backfill for earlier work: told once, on the next open of the start screen.

@@ -73,7 +73,7 @@ export default {
       said: 'Something you often hear from a manager: “Give me the point first. If I want more, I’ll ask.”',
       recall: [
         {
-          q: 'A team leader asks you about the trial with the new board. What is the best opening sentence?',
+          q: 'Operators now write on a new board which machine is playing up. The team leader, who has to get that fixed, asks you how the trial with the board is going. What is the best opening sentence?',
           kind: 'best',
           options: [
             'About the board: it has been up for a week or two now',
@@ -83,7 +83,7 @@ export default {
           ],
           answer: 'The board works: faults now reach you the same day',
           close: 'The board works well and most people seem happy with it',
-          why: '“The board works: faults reach you the same day” says what is true and what he will notice. “Works well, people are happy” is a verdict with no consequence for him; it would fit if he had asked about the mood.',
+          why: 'He hears at once that it works and what he will notice: he knows about faults sooner. “Works well” and “people are happy” don’t say what changes for him. That answer would be better if he had only asked about the mood.',
           hint: 'For each sentence, check what the team leader can do with it tomorrow.',
         },
         {
@@ -100,11 +100,11 @@ export default {
             'The stop will not fit into one weekend, so an order moves',
             'The complaints come mostly from one department',
           ],
-          why: '“Will not fit into one weekend” and “mostly from one department” can be true or false and invite a next step. The other three only say what it is about.',
+          why: '“Will not fit into one weekend” and “mostly from one department” can be true or false, and you can act on them. The other three only say what it is about. The listener still doesn’t know what you want to say about it.',
           hint: 'Try saying “oh, so...” after each one. Does it work?',
         },
         {
-          q: 'You are reporting that the delivery is a week late. Which ending makes it a core sentence for the man who runs packing?',
+          q: 'You walk over to the team lead of the packing department. You have one sentence: “The delivery is a week late, …” How do you finish it, so that it is of use to him?',
           options: [
             'because the delivery got held up at the supplier',
             'and I have already phoned purchasing about it three times',
@@ -116,15 +116,15 @@ export default {
           hint: 'Think about his Monday morning, not your Friday afternoon.',
         },
         {
-          q: 'Someone asks about your project out of the blue. Put the steps to your core sentence in order.',
+          q: 'Someone suddenly asks how your project is going. You want to answer with one good sentence. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'Pick what is true right now',
+            'Pick what is going on in your project now',
             'Work out what the other person will notice',
-            'Say both in one sentence',
-            'Stop and let them ask',
+            'Say the point and its effect in one sentence',
+            'Stop talking and wait for a question',
           ],
-          why: 'This is what Youssef did: his point first, then what it meant for her, then the one sentence, and then he waited for her question.',
+          why: 'First you pick your point, then you work out what the other person will notice. Together that makes one sentence. Then you stop, so they can ask what they still want to know.',
           hint: 'What needs to be in your head before you open your mouth?',
         },
         {
@@ -144,14 +144,14 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each topic to the core sentence that goes with it.',
+          q: 'You report on three topics in the weekly meeting. Which sentence goes with which topic?',
           kind: 'match',
           pairs: [
             ['Scrap at the press', 'The first parts after a changeover are often bad, so check those separately'],
             ['Night shift training', 'Two people cannot start the machine yet, so put someone extra on'],
             ['New software', 'The link is not working yet, so you will get orders on paper too'],
           ],
-          why: 'Each core sentence says what is going on and, after “so”, what the listener should do about it.',
+          why: 'A topic alone leaves the listener guessing. Each sentence here says what is going on and, after “so”, what he should do about it: check the parts, plan in someone extra or watch the paper orders.',
           hint: 'For each sentence, first read just the part before the comma.',
         },
       ],
@@ -261,7 +261,7 @@ export default {
       said: 'What colleagues say after a tight update: “Now I know what you want from me.”',
       recall: [
         {
-          q: 'Your core sentence at the stand-up is: “The new labels are staying on at line 1.” You have time for one more point. What is the best choice?',
+          q: 'At the packing stand-up you have said: “The new labels are staying on at line 1.” You have time for one more sentence. You want your colleagues to do something with it today. Which sentence is the best?',
           kind: 'best',
           options: [
             '“The supplier had to come out three times for it.”',
@@ -275,7 +275,7 @@ export default {
           hint: 'After each point, what does someone in the circle do differently?',
         },
         {
-          q: 'Match each sentence to what it is.',
+          q: 'You want to shorten your stand-up update and hear these sentences in your recording. What kind of sentence is each one?',
           kind: 'match',
           pairs: [
             ['“Yeah, um, I just wanted to say something about...”', 'Warm-up'],
@@ -299,19 +299,19 @@ export default {
           hint: 'What will he have to justify himself afterwards?',
         },
         {
-          q: 'Your update takes a minute and tomorrow you get half of that. Put your preparation in order.',
+          q: 'Your update takes a minute now, but tomorrow you get just half of that. You are preparing. Put the steps in the right order.',
           kind: 'order',
           items: [
             'Cut the words that tell the listener nothing new',
-            'Still too long? Drop your weakest point',
-            'Record what is left',
+            'Is it still too much? Drop your weakest point',
+            'Record what is left after all the cutting',
             'Listen back for anything the listener now misses',
           ],
-          why: 'First goes what costs the listener nothing, and only then content. You hear whether you cut too much in the recording.',
+          why: 'First goes what costs the listener nothing, and only then content. You hear whether you cut too much in the recording. Cutting takes time. More than 350 years ago Blaise Pascal wrote that he had only made a letter so long because he had no time to make it shorter. So cut before the stand-up, not during it.',
           hint: 'Which step has to wait until another is finished?',
         },
         {
-          q: 'Forty of your sixty seconds in, you have given your core sentence and three points. What do you do?',
+          q: 'You have a minute for your update at the stand-up. After forty seconds you have given your main message and three points. What do you do?',
           options: [
             'Stop there, and leave the others some room to ask',
             'Add a fourth point that has just occurred to you',
@@ -323,19 +323,19 @@ export default {
           hint: 'Who gains from the twenty seconds that are left?',
         },
         {
-          q: 'You are turning a one-minute update into a half-minute one. What fits? Choose all that apply.',
+          q: 'At the stand-up you had a minute for your update, and from tomorrow you get half a minute. What do you do to shorten it well? Choose all that apply.',
           kind: 'all',
           options: [
             'You open straight with your point',
             'You talk at a faster pace than before',
             'You leave out your weakest point',
-            'You keep your detective work for whoever asks',
+            'You tell how you found it out when someone asks',
             'You drop your request for help as well',
           ],
           answers: [
             'You open straight with your point',
             'You leave out your weakest point',
-            'You keep your detective work for whoever asks',
+            'You tell how you found it out when someone asks',
           ],
           why: 'You shorten by choosing: warm-up, detective work and weakest point go. Speaking faster leaves the amount as it was, and without your request you do not get what you need.',
           hint: 'For each choice, ask: is there less material, or just less time?',
@@ -366,15 +366,15 @@ export default {
       title: 'What do you leave out?',
       pre: [
         {
-          q: 'You tell a buyer and an operator about the same packaging fault. What do you think differs between the two accounts?',
+          q: 'A batch of boxes tears during packing. You tell the buyer, who can take it up with the supplier, and the operator, who fills the boxes. What differs between your two accounts?',
           options: [
             'Nothing: give both the full story, so neither person misses out',
-            'Which parts you pick, because they act on it differently',
+            'Which facts you pick, because each has to act on it differently',
             'What happened, so that it sounds right to both of them',
             'Just the length, since the operator has less time',
           ],
-          answer: 'Which parts you pick, because they act on it differently',
-          why: 'The facts stay the same but the choice changes: the buyer has to act towards the supplier, the operator at the line.',
+          answer: 'Which facts you pick, because each has to act on it differently',
+          why: 'There is one truth, but not each fact is useful to both. The buyer wants to know which delivery the boxes came from, the operator which boxes to put aside.',
           hint: 'Think about what each of them does after you have finished.',
         },
       ],
@@ -458,7 +458,7 @@ export default {
           ],
           answer: 'How many boxes were faulty, from which delivery, and what you need from him',
           close: 'The steps behind your figures, so that he can check them himself',
-          why: 'He is deciding about the supplier: the count, the delivery and your request give him that. He can ask for the investigation; “bad” alone gives him nothing to take to the supplier.',
+          why: 'He is deciding about the supplier: the count, the delivery and your request give him that. The steps behind your figures are right if he doubts the count; here they eat up your two minutes. “Bad” alone gives him nothing to take to the supplier.',
           hint: 'What does he have in hand when he picks up the phone?',
         },
         {
@@ -470,21 +470,21 @@ export default {
             'Your proposal once more without reasons, so you are not pushing',
           ],
           answer: 'The two strong ones, because he will look at their quality',
-          why: 'He has to work with the machine, so he weighs each reason. Weak ones then add little and give him something to shoot at. In the experiment a longer list mainly helped with people the subject did not affect.',
+          why: 'He will have to work with the machine, so he looks at your reasons critically. A weak one is easy for him to knock down, and then the conversation is about that. A long list helps more with someone the subject hardly affects.',
           hint: 'How much is at stake for this man?',
         },
         {
           q: 'You are keeping your report to the team leader as short as you can. What stays in regardless? Choose all that apply.',
           kind: 'all',
           options: [
-            'That someone can get hurt: a safety interlock is bypassed',
+            'That someone can get hurt: a safety guard is switched off',
             'How long you searched before you had your figures',
             'That you need a choice from him today',
             'That your figure rests on a single shift',
             'Which colleagues helped you with the readings',
           ],
           answers: [
-            'That someone can get hurt: a safety interlock is bypassed',
+            'That someone can get hurt: a safety guard is switched off',
             'That you need a choice from him today',
             'That your figure rests on a single shift',
           ],
@@ -492,19 +492,18 @@ export default {
           hint: 'What would the team leader blame you for if it had been missing?',
         },
         {
-          q: 'A new labelling method is causing errors. Match each listener to what you lead with.',
+          q: 'Since today, packs on one line have been getting the wrong labels. You tell three people. What do you start with for each of them?',
           kind: 'match',
           pairs: [
-            ['The operator on the line', 'Which roll to check before you start'],
+            ['The operator on the line', 'Which roll of labels to check before you start'],
             ['The quality manager', 'How many mislabelled packs may have left the building'],
             ['The planner', 'How many hours the line will be down today'],
           ],
-          why: 'Each hears first what belongs to their own next move.',
+          why: 'Each first hears what they need for their next step. The operator has to pick the right roll, the quality manager has to stop the wrong packs, and the planner has to make up for the lost hours.',
           hint: 'For each person, ask what they will do first.',
         },
         {
           q: 'On the walk you saw three things: a messy bench, a lot of stock between two machines and a loose cable across a walkway. You are briefing the plant manager. What is the best order?',
-          kind: 'best',
           options: [
             'The three in the order of your route, so that he can retrace it',
             'The stock first, because it costs the most money',
@@ -512,20 +511,19 @@ export default {
             'The cable first and by itself, then the other two with what you know',
           ],
           answer: 'The cable first and by itself, then the other two with what you know',
-          close: 'The three in the order of your route, so that he can retrace it',
           why: 'Someone can get hurt on a cable across a walkway, so it goes first and alone, and the floor supervisor hears of it at once. The route helps him walk, not decide.',
           hint: 'Suppose he is called away after your first sentence.',
         },
         {
-          q: 'You are making a new version of the same report for a second listener. Put your steps in order.',
+          q: 'You have told a team lead about a problem. Soon you will tell a buyer. You practise that first with a recording on your phone. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'Ask what this person has to do',
-            'Pick the facts that help with that',
-            'Record those facts, in words they know',
-            'Listen back for danger, decision and doubt',
+            'Ask yourself what the buyer has to do',
+            'Pick the facts he needs for that',
+            'Record those facts, in words he knows',
+            'Listen back: did you leave out a danger or a doubt?',
           ],
-          why: 'Listener first, then the choice, then saying it. The check comes last, because only then can you hear what is missing.',
+          why: 'What the buyer has to do decides which facts you pick. Only when you have recorded them can you listen back for anything important that is missing.',
           hint: 'Which step needs the outcome of another step?',
         },
       ],
@@ -557,7 +555,7 @@ export default {
       title: 'Brief about something difficult',
       pre: [
         {
-          q: 'A manager asks whether the change succeeded. Partly it did, partly not. What do you think is most likely to come back to bite you?',
+          q: 'A manager asks whether the change you brought in has succeeded. You know that it partly has and partly has not. Which answer can do you the most harm later?',
           options: [
             'An answer that opens with a caveat and so sounds vague',
             'Saying that you do not yet have a good picture',
@@ -648,7 +646,7 @@ export default {
           hint: 'After each answer, what does the sponsor believe about the whole?',
         },
         {
-          q: 'In the corridor the sponsor asks whether the new roster works. It does on days. About nights you heard one complaint, which you have not looked into yet. What is the best sentence?',
+          q: 'In the corridor the sponsor asks whether the new roster works. It does on days. About nights you heard one complaint, which you have not looked into yet. You want to be honest without causing alarm. What is the best sentence?',
           kind: 'best',
           options: [
             '“It is heading the right way; the day shift is really happy with it.”',
@@ -662,7 +660,7 @@ export default {
           hint: 'What do you know for certain, and what will the sponsor wonder after your sentence?',
         },
         {
-          q: 'A team leader asks how the trial is going. You say: “Well, though there is still an issue on the evening shift.” What do you add to be brief and still open? Choose all that apply.',
+          q: 'A team leader asks how the trial is going. You say: “Fine, although there is still an issue on the evening shift.” What do you add to be brief and still open? Choose all that apply.',
           kind: 'all',
           options: [
             'Who on the evening shift brought it up',
@@ -687,7 +685,7 @@ export default {
           hint: 'What does the third time tell you about how your answer landed?',
         },
         {
-          q: 'In a meeting you briefly report a half-successful result. A team member told you in confidence that he wants to transfer. What fits? Choose all that apply.',
+          q: 'Your trial has half succeeded and you report the result briefly in the team meeting. A team member who took part told you in confidence that he wants to move to another department. What fits your report? Choose all that apply.',
           kind: 'all',
           options: [
             'Say that part of it does not work yet',
@@ -705,7 +703,7 @@ export default {
           hint: 'What belongs to the work, and what belongs to him?',
         },
         {
-          q: 'The evening shift now has an extra hour of work a day. You hear yourself on playback: “Partly. It’s faster, and evenings still need to get used to it a bit, but that’ll be fine.” What do you change?',
+          q: 'Your new way of working gives the evening shift an extra hour of work a day. You practise answering whether it succeeded and hear on playback: “Partly. It’s faster, and evenings still need to get used to it a bit, but that’ll be fine.” What do you change?',
           options: [
             'Name that hour, and take out “that’ll be fine”',
             'Leave out the evening shift, since you said “partly”',

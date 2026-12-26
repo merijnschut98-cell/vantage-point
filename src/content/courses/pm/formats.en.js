@@ -110,7 +110,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A six-month project (24 weeks) at a manufacturer: improving work preparation on an assembly line. The meeting calendar by month.\n\nMonth 1: kick-off in week 1 (60 minutes, output: goal, roles, first steps), a workshop on the current situation in week 3 (3 hours, output: a map), from week 1 a 30-minute weekly every week and a sponsor check-in every two weeks.\nMonths 2 and 3: first steering group in week 8, demo of the pilot in week 10.\nMonths 4 and 5: steering group in week 16, second demo in week 18, a workshop on the handover to operations in week 19.\nMonth 6: retrospective in week 23, final steering group in week 24.\nEvery line has an output; the weekly and the sponsor check-in run throughout.',
+            text: 'A six-month project (24 weeks) at a manufacturer: improving work preparation on an assembly line. The meeting calendar by month.\n\nMonth 1: kick-off in week 1 (60 minutes, output: goal, roles, first steps), a workshop on the current situation in week 3 (3 hours, output: a map), from week 1 a 30-minute weekly every week and a sponsor check-in every two weeks.\nMonths 2 and 3: first steering group in week 8, demo of the pilot in week 10.\nThe rest of the six-month calendar. Months 4 and 5: steering group in week 16, second demo in week 18, a workshop on the handover to operations in week 19.\nMonth 6: retrospective in week 23, final steering group in week 24.\nEvery line has an output; the weekly and the sponsor check-in run throughout.',
+            split: 'The rest of the six-month',
           },
           ask: [
             'r3',
@@ -130,7 +131,7 @@ export default {
             'The team shares the week’s progress with the team leader',
           ],
           answer: 'The group makes something together that is visible afterwards',
-          why: 'A workshop produces something the group made itself, such as a list or a map. Taking decisions and sharing progress is what a meeting does; the length says nothing.',
+          why: 'Afterwards there is something that wasn’t there before, for example a new weekly plan that the planners made together. If only the sponsor decides, or everyone reports how things are going, it is a meeting, however long it takes.',
         },
         {
           q: 'The team has a working prototype of the new planning tool. Which meeting format do you use to show it to the planners who will work with it?',
@@ -152,7 +153,7 @@ export default {
             'A tester in the team is stuck until a colleague has finished her part',
           ],
           answer: 'A second department asks to have its own process included in the new tool',
-          why: 'The team solves its own problems: a small delay, a technical disagreement, work waiting on a colleague. Letting another department in changes the scope, and that decision belongs to the sponsor.',
+          why: 'If another department joins, the project costs more time and money. That is for the sponsor to decide, not you. The team can solve the other three problems itself. If you bring those too, the steering group never gets to the real decision.',
         },
         {
           q: 'After four weeks you still cannot point to a decision, list or agreement that the weekly meeting produced. What do you do?',
@@ -163,7 +164,7 @@ export default {
             'Leave the meeting because it is already in the team’s diaries',
           ],
           answer: 'Cancel the meeting or replace it by a written update',
-          why: 'A meeting without a visible output is a candidate to cancel or replace by a message. Shortening keeps the cost without adding anything.',
+          why: 'If it produces nothing in four weeks, probably nobody will miss it. If people only want to know how things are going, a message is enough. Half an hour without a result is still half an hour of everyone’s time.',
         },
         {
           q: 'Match each meeting with what it is for.',
@@ -186,10 +187,10 @@ export default {
               'Looking at the way of working',
             ],
           ],
-          why: 'Each format has one job: the kick-off starts, the stand-up coordinates daily, the steering group decides and the retrospective looks at the way of working.',
+          why: 'Each meeting answers a different question: what are we going to do, what do you do today, is this allowed, and how do we work together? If you put it all in one meeting, the daily work wins and the way of working never comes up.',
         },
         {
-          q: 'Which traits belong to a workshop? Select all that apply.',
+          q: 'You want to put the new planning process on paper with a team, so you plan a workshop. What does a good workshop look like? Select all that apply.',
           kind: 'all',
           options: [
             'It is mostly about reporting progress to the sponsor',
@@ -203,7 +204,7 @@ export default {
             'It produces a result you can photograph',
             'It takes about two to three hours',
           ],
-          why: 'One goal, a visible result and two to three hours are the traits. Reporting progress and decisions by the sponsor belong to a meeting.',
+          why: 'In a workshop people make something together, such as a map, a list or a plan. That works with one goal and enough time, and at the end you can take a photo of it. If it is about progress, or the sponsor decides for the group, it is an ordinary meeting.',
         },
       ],
       practice: [
@@ -216,7 +217,7 @@ export default {
             'A kick-off with the whole team',
           ],
           answer: 'A stand-up at the board',
-          why: 'A short daily check is the stand-up’s job. The weekly and the steering group are too rare and too heavy for this.',
+          why: 'You stand at the board, so you see at once who does what, and it stays short. Whoever is stuck today gets help today. With a weekly meeting he would wait days for that, and the sponsor doesn’t have to be there.',
         },
       ],
       situation: {
@@ -381,38 +382,38 @@ export default {
           why: 'The pre-read takes over the explanation, so the kick-off has time for agreements. The sponsor still opens, and the report with agreements still goes out within 24 hours.',
         },
         {
-          q: 'The end of your 60-minute kick-off is in sight. Which five things must now be settled?',
-          hint: 'Count for each list how many of its items the people in the room can settle themselves.',
+          q: 'You hold the first meeting of your project, the kick-off. You have an hour, and tomorrow the team must be able to get to work. What must be agreed at the end of that hour?',
+          hint: 'For each list, look at what the people in the room can agree themselves in an hour.',
           options: [
-            'A goal sentence, the roles, the meeting rhythm, working agreements and the first three actions',
-            'The project plan, the schedule, the budget, the risk list and the first report',
-            'The scope, the milestones, the steering group members, the budget split and the communication plan',
+            'The goal in one sentence, who does what, when you meet, how you work together and the first three actions',
+            'The project plan, the schedule, the budget, the list of risks and what goes into the first report',
+            'The limits of the project, the milestones, the steering group members, the budget and the communication',
             'The goal, the costs, the quality requirements, the schedule and a final report for the sponsor',
           ],
-          answer: 'A goal sentence, the roles, the meeting rhythm, working agreements and the first three actions',
-          why: 'These five turn a gathering into a start: everyone knows the goal, role, rhythm, rules and what happens tomorrow. Planning and budgeting are work for after the kick-off.',
+          answer: 'The goal in one sentence, who does what, when you meet, how you work together and the first three actions',
+          why: 'With these five, people know what they do tomorrow and with whom. You do not make a budget or a schedule with the whole group in an hour. You do that work afterwards, and budget and steering group are up to the sponsor.',
         },
         {
-          q: 'You have sent a good one-page pre-read. Which of these still needs time in the kick-off itself?',
+          q: 'Two days before your project starts, you sent one page with the goal, the scope, who is coming and why, and the agenda. In the kick-off you use the time for what you still have to agree together. What belongs there?',
           options: [
             'Going through the order in which the agenda blocks come',
             'Going through why people on the list were invited',
             'Going through who covers when a team member falls sick',
-            'Going through how the goal sentence on the page was drafted',
+            'Going through what falls outside the project on the page',
           ],
           answer: 'Going through who covers when a team member falls sick',
-          why: 'The goal, the scope, the invitees and the agenda can be read in advance. Who covers for whom is a working agreement: it only exists once the people in the room agree on it.',
+          why: 'The goal, the scope, who is coming and why, and the agenda can be read in advance. Who covers for whom is a working agreement: it only exists once the people in the room agree on it.',
         },
         {
-          q: 'You have held a stakeholder kick-off for the sponsor and the main stakeholders. When do you also hold a team kick-off afterwards?',
+          q: 'The sponsor and the heads of department have met for the start of your project. They support the goal. When do you also need a separate start meeting with your team?',
           options: [
-            'When the scope was not yet approved by the stakeholders at the first kick-off',
-            'When the stakeholders had not yet received a pre-read before that first kick-off',
-            'When the sponsor could not say at the first kick-off why the project exists',
-            'When the people who do the work still have to agree roles and working agreements',
+            'When the heads of department do not agree yet on what belongs to the project',
+            'When the heads of department had not received anything to read beforehand',
+            'When the sponsor could not explain well why the project exists',
+            'When the people doing the work still have to agree who does what and how',
           ],
-          answer: 'When the people who do the work still have to agree roles and working agreements',
-          why: 'The stakeholders settle the why and give support; the team still has to agree how it works. A missing pre-read or a scope that still needs approval is settled with the stakeholders, not by a team kick-off.',
+          answer: 'When the people doing the work still have to agree who does what and how',
+          why: 'Heads of department decide whether the project happens, but not how the work is divided. The people doing the work have to arrange that themselves. If the heads do not agree yet or the reason is unclear, you go back to them. Your team cannot solve that.',
         },
         {
           q: 'Match each kick-off block with the question it answers.',
@@ -435,25 +436,25 @@ export default {
               'What happens tomorrow?',
             ],
           ],
-          why: 'Each block has one question: the sponsor gives the why, you the goal and scope, the roles say who does what and the first steps what happens tomorrow.',
+          why: 'People first want to know why they are starting this. It sounds strongest from the sponsor, who wanted the project. You tell them what is part of it and what is not. Then each person learns their task. Without first steps the group goes home and nothing happens tomorrow.',
         },
         {
-          q: 'You are closing your kick-off. Which things do you fix and send round within 24 hours? Select all that apply.',
+          q: 'The first meeting of your project is over. Within 24 hours you send round what you agreed together. What is in it? Select all that apply.',
           kind: 'all',
           options: [
-            'The goal sentence',
+            'The goal of the project, in one sentence',
             'The full budget of the project',
-            'The working agreements',
-            'The first three actions with owner and date',
-            'The meeting rhythm',
+            'The agreements about how you work together',
+            'The first three actions, with a name and a date',
+            'How often and when you meet',
           ],
           answers: [
-            'The goal sentence',
-            'The working agreements',
-            'The first three actions with owner and date',
-            'The meeting rhythm',
+            'The goal of the project, in one sentence',
+            'The agreements about how you work together',
+            'The first three actions, with a name and a date',
+            'How often and when you meet',
           ],
-          why: 'The goal sentence, the roles, the rhythm, the working agreements and the first actions are fixed. A full budget does not belong in a one-hour kick-off.',
+          why: 'People can still correct what you send round quickly, while they remember it. In a week each of them remembers it differently. The group did not make a full budget in an hour, so that is not part of what you agreed together.',
         },
       ],
       practice: [
@@ -466,7 +467,7 @@ export default {
             'Send a one-page pre-read two days ahead',
           ],
           answer: 'Send a one-page pre-read two days ahead',
-          why: 'A pre-read takes over the explanation, so the room has time for agreements. Lengthening or repeating costs more room time.',
+          why: 'Everyone can read alone beforehand, but not make agreements. If everyone has read that one page, you can start the kick-off with the questions and the roles straight away. Do ask at the start whether anything on the page was unclear.',
         },
       ],
       situation: {
@@ -645,10 +646,10 @@ export default {
             'Reporting: no progress goes to the sponsor',
           ],
           answer: 'Learning: nothing looks back at the result or the way of working',
-          why: 'Deciding runs through the steering group and sponsor check-in, coordinating through the stand-up and weekly. Learning (demo, retrospective) is missing. Reporting is not one of the three tasks.',
+          why: 'A demo shows whether people like the result, a retrospective whether you can work together better. Without those two you repeat the same mistakes. Decisions and progress go through the steering group and the sponsor check-ins. You align the daily work in the stand-up and the weekly.',
         },
         {
-          q: 'In a hybrid weekly, five people sit together in the room and one colleague joins remotely. What is the rule from this lesson?',
+          q: 'In a weekly meeting five people sit together in a room and one colleague joins online. You want everyone to take part on an equal footing. What do you do?',
           options: [
             'The person on the remote link speaks first when an agenda point is opened',
             'The room uses one camera and one microphone, so the colleague follows the conversation',
@@ -656,7 +657,7 @@ export default {
             'The remote colleague gets the decisions afterwards and can then respond',
           ],
           answer: 'The people in the room also join on a screen of their own',
-          why: 'If one person is remote, everyone joins on a screen of their own. Then nobody is second-rate; a room microphone does not remove that difference.',
+          why: 'Then everyone is equally large on screen and equally easy to hear. With one camera the colleague sees a table with five backs and misses what people say quietly to each other. Letting him speak first helps, but after that he drops out again.',
         },
         {
           q: 'You list what four meetings produce. The status round ends with everyone knowing which task is theirs. The planning huddle ends with names written next to this week’s jobs. The project review ends with the sponsor’s choice between options. The week review ends with a change to how the team works. Which two do you merge?',
@@ -680,10 +681,10 @@ export default {
           ],
           answer: 'A meeting in the room, where you see tone and reactions directly',
           close: 'A hybrid meeting where everyone sits at home on a screen of their own',
-          why: 'For a conflict you prefer the room: you see tone and reaction. A screen is enough for coordination, and asynchronous works for information and simple choices, not for a conflict.',
+          why: 'The conversation is already heated, so tone and faces count. In the room you see at once when someone shuts down and you can step in; on a screen you easily miss that. A meeting on screen is the best choice when the two cannot get together. Writing works for information and simple choices, not for a conflict.',
         },
         {
-          q: 'Match each meeting with what it does in the system.',
+          q: 'A project has regular meetings. Match each meeting with what it does for the project.',
           kind: 'match',
           pairs: [
             [
@@ -703,25 +704,25 @@ export default {
               'A short update and early bad news',
             ],
           ],
-          why: 'The steering group decides, the stand-up coordinates daily, the demo learns from the result and the sponsor check-in keeps the sponsor up to date.',
+          why: 'If you mix up these purposes, things go wrong. A steering group that just gets updates takes no decision. And if your sponsor first hears a setback in the steering group, they are surprised in front of everyone.',
         },
         {
-          q: 'For which messages does an asynchronous update with a 48-hour reply time fit? Select all that apply.',
+          q: 'Your team has little time to get together. So you put some things in a message, and people answer within 48 hours, when it suits them. What does that work well for? Select all that apply.',
           kind: 'all',
           options: [
-            'Sharing information that is not urgent',
-            'A sharp conflict between two team leaders',
-            'A conversation where tone and reaction matter',
+            'News about the project that is not urgent',
+            'A sharp quarrel between two team leaders',
+            'A talk with someone who gets bad news',
             'A simple choice between two options',
           ],
           answers: [
-            'Sharing information that is not urgent',
+            'News about the project that is not urgent',
             'A simple choice between two options',
           ],
-          why: 'Information and simple choices can be read and answered in your own time. A conflict needs tone and immediate reaction, which text loses.',
+          why: 'You can read and answer news and a simple choice when it suits you. That is called an asynchronous meeting. With a quarrel or bad news you need to see someone’s face and react at once. In a message the other person soon reads something you did not mean.',
         },
         {
-          q: 'The sponsor of your project keeps cancelling the steering group. According to the lesson, what is the best approach?',
+          q: 'Your sponsor keeps cancelling the steering group, the meeting where they take decisions about your project. What is the best approach?',
           options: [
             'A fixed quarter of an hour plus a written update and a decision list',
             'Abolish the steering group, since the sponsor does not show up anyway',
@@ -729,10 +730,10 @@ export default {
             'Let a deputy decide, without involving the sponsor in the decision',
           ],
           answer: 'A fixed quarter of an hour plus a written update and a decision list',
-          why: 'A shorter fixed slot with an update fits their diary and keeps decisions pinned. Abolishing or postponing leaves decisions waiting, and a deputy lacks the mandate.',
+          why: 'A quarter of an hour often still fits in a full diary. If he reads beforehand how things stand, he only has to choose. If you postpone, the team waits for his decision. And a deputy often may not decide on money or planning.',
         },
         {
-          q: 'A project team switches between tasks every day but only coordinates monthly. What is the problem according to the rule of thumb for cadence?',
+          q: 'A project team switches tasks every day, but discusses who does what only once a month. Why does that not work?',
           hint: 'Compare how fast the work shifts with how often the team talks about it.',
           options: [
             'Decisions belong daily, so the steering group should meet more often than it does',
@@ -741,12 +742,12 @@ export default {
             'Coordination goes stale fast and fits a daily or weekly rhythm',
           ],
           answer: 'Coordination goes stale fast and fits a daily or weekly rhythm',
-          why: 'The work shifts every day, so a monthly coordination always lags behind. Decisions and learning have their own, slower rhythm.',
+          why: 'What you agree on the first of the month is no longer true on the third. Then two people do the same thing, or nobody does it. A quarter of an hour a day is enough. Decisions and improvements you can discuss less often.',
         },
       ],
       practice: [
         {
-          q: 'A night crew can never attend the day crew’s weekly. What fits best?',
+          q: 'A night crew can never attend the day crew’s weekly meeting. You want both crews to know what is going on and to be able to respond. What fits best?',
           options: [
             'A short stand-up at the handover and a written update',
             'Move the weekly to the night, for the day crew as well',
@@ -754,7 +755,7 @@ export default {
             'Report the decisions to the night crew after the fact',
           ],
           answer: 'A short stand-up at the handover and a written update',
-          why: 'The system adapts to who cannot attend: a short check at the handover and something on paper. The rest excludes the night crew or burdens the day crew.',
+          why: 'At the handover both crews are there anyway, so they can talk to each other for a moment. The rest they can read. If the night crew only hears a decision afterwards, it can no longer say anything about it.',
         },
       ],
       situation: {
@@ -917,7 +918,7 @@ export default {
       said: 'What you hear in projects: “This meeting has existed for years. Nobody remembers why, but you cannot get out.”',
       recall: [
         {
-          q: 'The sponsor wants to keep the invitation list of the rhythm meeting small and leaves out two department heads. What is the risk of that choice, according to this lesson?',
+          q: 'You set up a regular meeting where decisions are taken. The sponsor wants to keep the invitation list small and leaves out two department heads. What is the risk?',
           options: [
             'The meeting becomes too short and so produces fewer decisions',
             'The two heads can block the decision later, because they were not there',
@@ -931,18 +932,18 @@ export default {
           q: 'Before the steering group you talk separately with three key people about your proposal. How do you prevent this from looking like backroom politics?',
           options: [
             'You limit the talks to the sponsor, so nobody gets a head start',
-            'After the steering group you share a report of the pre-wiring with the members',
-            'You drop the pre-wiring and bring the proposal to the room unprepared',
+            'After the steering group you share a report of those talks with the members',
+            'You drop those talks and first present the proposal in the room',
             'You say openly that you speak to key people separately and why',
           ],
           answer: 'You say openly that you speak to key people separately and why',
           why: 'Being open about pre-wiring removes the backroom look. A report afterwards comes too late, and starting only in the room brings the surprise that reopens the decision later.',
         },
         {
-          q: 'Four weekly meetings are proposed. Which one adds the most meeting load?',
+          q: 'You do not want meetings to keep people from their work. Four weekly meetings are proposed. Which one weighs most heavily on the people in it?',
           options: [
             'Two hours with six trainees who are still waiting for their first real task',
-            'One hour with eight staff whose week is quiet until the new system arrives',
+            'One hour for eight staff with little to do until the new system arrives',
             'One hour with the two planners that replaces their older one-hour meeting',
             'One hour with the only two planners, who are behind on next week’s schedule',
           ],
@@ -951,7 +952,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'You coach the owner of the weekly at the client, who took over the chair after three times. Now the meeting stalls on a conflict between him and a colleague. What is the best response?',
+          q: 'At a client, a team lead now owns the weekly meeting: after three times he took over the chair from you, and you coach him. Now the meeting is stuck on a row between him and a colleague. What is the best response?',
           options: [
             'You let the owner chair and coach him afterwards, so the rhythm stays with the client',
             'You stop the meeting and plan a separate talk; this week’s rhythm lapses',
@@ -963,44 +964,44 @@ export default {
           why: 'A party cannot chair neutrally, so in a conflict where the owner is a party you hold it for a moment. Letting the owner chair and coaching him afterwards would win once he is not a party, but here he is in the middle of the conflict; bringing in the sponsor makes the conflict bigger.',
         },
         {
-          q: 'Match each situation with what you do about it.',
+          q: 'You lead a project with many meetings. Match each situation to what you can best do.',
           kind: 'match',
           pairs: [
             [
-              'An important decision is on next week’s steering group',
-              'You talk openly with the key people beforehand',
+              'Next week the steering group decides on something sensitive',
+              'You talk beforehand to those with much influence on it, and say so openly',
             ],
             [
-              'A meeting seems to lead nowhere',
-              'You ask the five meeting-audit questions',
+              'After a meeting nobody knows what it was good for',
+              'You check what it produces, who attends and whether it can stop',
             ],
             [
-              'The weekly has run well twice without you',
-              'You hand the chair to an owner',
+              'The weekly meeting went well twice without you',
+              'You let someone from the team lead it from now on',
             ],
             [
-              'The owner is in the middle of the conflict',
-              'You take the chair back temporarily',
+              'The chair is having a quarrel with a participant',
+              'You lead the meeting yourself for a while',
             ],
           ],
-          why: 'Pre-wiring belongs to an upcoming decision, the audit to an unclear output, handover to a stable rhythm and taking it back to a chair who is a party.',
+          why: 'People who are surprised in the room say no sooner. A meeting without use costs hours each week. If it runs without you, your hands are free. And someone who takes sides cannot lead a quarrel fairly: the other person does not trust them.',
         },
         {
-          q: 'Which questions belong to a meeting audit of a client’s management team? Select all that apply.',
+          q: 'A management team complains about too many meetings. You find out what all those meetings cost and what the team would miss if some of them went. Which questions help with that? Select all that apply.',
           kind: 'all',
           options: [
-            'Which room is big enough for the meeting?',
-            'Who sits in without a role?',
-            'What happens if the meeting stops for four weeks?',
-            'Who spoke the longest in the last meeting?',
+            'How happy is the team with the person in the chair?',
+            'Who attends without contributing anything?',
+            'What goes wrong if the meeting stops for four weeks?',
+            'Who talked the longest in the last meeting?',
             'How many hours a week does the team spend in meetings?',
           ],
           answers: [
-            'Who sits in without a role?',
-            'What happens if the meeting stops for four weeks?',
+            'Who attends without contributing anything?',
+            'What goes wrong if the meeting stops for four weeks?',
             'How many hours a week does the team spend in meetings?',
           ],
-          why: 'The audit looks at hours, output, roles, owner and what happens without the meeting. The room and speaking time say nothing about usefulness.',
+          why: 'Such a study is called a meeting audit. The hours show what the meetings cost, and someone who attends without a role can use that time better. If a meeting stops for four weeks and nobody misses anything, it can go. A good chair or a long talker does not tell you whether the meeting is needed.',
         },
       ],
       practice: [
@@ -1013,7 +1014,7 @@ export default {
             'Whether the room is big enough for this meeting',
           ],
           answer: 'Which existing meeting this replaces',
-          why: 'Every extra meeting costs scarce time, so the first question is what comes off. Day, minutes and room are practicalities.',
+          why: 'An hour a week with six people costs six hours, week after week. If the sponsor says nothing can go, you ask what this meeting gives that the others don’t. You arrange day, room and chair only once that is clear.',
         },
       ],
       situation: {
@@ -1072,7 +1073,7 @@ export default {
             'Which of the twelve will chair the session',
           ],
           answer: 'What must exist at the end and who can make it',
-          why: 'A session starts from the output and the people who can make it. Length, format and chair follow from that; whoever starts with the format chooses without knowing what for.',
+          why: 'If there has to be a new weekly plan, you need the planners. If there has to be a list of causes, you need the people from the floor too. Only when you know that can you choose a format, a chair and a time.',
         },
       ],
       parts: [
@@ -1175,7 +1176,7 @@ export default {
       said: 'What you hear in projects: “We will hold a session. What exactly, we will see then.”',
       recall: [
         {
-          q: 'Which four questions do you use to design a session, in order?',
+          q: 'You are going to prepare a workshop and have to settle four things. In which order do you do that?',
           options: [
             'Agenda, participants, purpose and output',
             'Participants, agenda, output and purpose',
@@ -1183,7 +1184,7 @@ export default {
             'Date, room, participants and agenda',
           ],
           answer: 'Purpose, output, participants and agenda',
-          why: 'Purpose and output first: they decide who must be there and what belongs on the agenda. The same four in another order make you choose formats without knowing what for.',
+          why: 'First you know why you are coming together and what has to be there at the end. Then you see who can make that, and only after that how to divide the afternoon. If you invite people first, the wrong group may be sitting there.',
         },
         {
           q: 'In a workshop on the planners’ weekly routine the team leader is the one who will use the output and decide about it. What role does he have in the session?',
@@ -1219,7 +1220,7 @@ export default {
           why: 'Collecting widely without judging is diverging; it widens the supply. Only afterwards come ordering and choosing (converging), and closing with owners and dates.',
         },
         {
-          q: 'Match each part of the arc with what happens then.',
+          q: 'A workshop has four parts, from start to finish. Match each part to what happens then.',
           kind: 'match',
           pairs: [
             [
@@ -1239,10 +1240,10 @@ export default {
               'Who does what by when',
             ],
           ],
-          why: 'The arc runs from opening through wide collecting and choosing to agreements. Each part has its own job.',
+          why: 'First you make sure everyone knows why they are there, then you collect widely, then you choose and finally you agree who does what. Each part has its own job.',
         },
         {
-          q: 'Which three traits belong to a workshop? Select all that apply.',
+          q: 'A colleague calls his weekly meeting a “workshop”. Which three things must be true before it really is one? Select all that apply.',
           kind: 'all',
           options: [
             'It is about sharing the week’s progress',
@@ -1256,7 +1257,7 @@ export default {
             'It brings in the people who hold the knowledge',
             'It has one clear purpose',
           ],
-          why: 'A visible output, the people with the knowledge and one purpose are the three traits. Sharing progress and an agenda for the next time belong to a meeting.',
+          why: 'The people who know the work finish something together. Without them you have to guess, and with two goals often neither gets done. You can share progress in a short meeting or a message. You do not need a workshop for that.',
         },
       ],
       practice: [
@@ -1269,7 +1270,7 @@ export default {
             'Start with the agenda, that is the most practical',
           ],
           answer: 'Start with the purpose and the output; the agenda follows from them',
-          why: 'Purpose and output decide who is needed and what belongs on the agenda. Starting with the agenda picks formats without knowing what for.',
+          why: 'A nice format produces nothing if you don’t know what has to be there at the end. If you do know, the rest follows: who has to be there, and in which steps you get there.',
         },
       ],
       situation: {
@@ -1332,7 +1333,7 @@ export default {
             'The planners, because they carry out most of the steps',
           ],
           answer: 'One person per role who does the work in the process',
-          why: 'One per role covers the whole process, including the handovers, without the group becoming too big. Managers or just the planners miss roles; inviting everyone makes the group too big for one wall.',
+          why: 'Whoever does the work knows how it really goes. With one person per role you miss no step, and the group still fits in front of the wall. Managers often only know how it should go. If you let everyone come, half of them just stand and watch.',
         },
       ],
       parts: [
@@ -1436,15 +1437,15 @@ export default {
       said: 'What you hear in projects: “It never goes like that in practice. This is how it is in the procedure.”',
       recall: [
         {
-          q: 'On your session’s brown paper there are 24 steps in swim lanes. Where do you mark extra, because the loss is often there?',
+          q: 'A group has put its work on a large sheet of paper with sticky notes, with a separate lane per department. There are 24 steps. Where do you look extra carefully, because work often gets stuck there without anyone writing it down?',
           options: [
-            'At the first and the last step of the process',
-            'At handovers between swim lanes and at waiting times',
-            'At the steps that take longest to carry out',
-            'At steps with the most problems marked on pink notes',
+            'At the steps at the beginning and the end of the process',
+            'Where work goes to another lane, and where it is left lying',
+            'At the steps that someone spends the longest time on',
+            'At the steps where the group has already stuck problems',
           ],
-          answer: 'At handovers between swim lanes and at waiting times',
-          why: 'At handovers and waiting times the work sits or information gets lost. The longest step is often work that is needed; you already note the pink problem notes separately.',
+          answer: 'Where work goes to another lane, and where it is left lying',
+          why: 'Between two departments each thinks it is the other’s turn, and then the work stands still. Because nobody does anything there, the group forgets to write it down. A long step may simply be needed, and you can already see the problems that were stuck on.',
         },
         {
           q: 'Your three-hour brown paper session is ending and the as-is hangs on the wall. What do you do last, still in the session itself?',
@@ -1456,10 +1457,10 @@ export default {
             'Hand the rolled-up map to the team leader, as the owner of the whole process',
           ],
           answer: 'Walk through the map from left to right together once more and photograph it',
-          why: 'Validating with the group prevents the map from being contested by one person later. You redraw it the next day, and the to-be follows in a second session.',
+          why: 'While everyone is there, someone can say: “This step is wrong.” Tomorrow you would have to call everyone again for that. With the photo you can redraw the map neatly later. How it can be better is for the next session.',
         },
         {
-          q: 'While the group sticks its steps, a technician says: “That one often goes wrong, because the form is unclear.” How does this go on the paper?',
+          q: 'A group puts its work process on a large sheet on the wall, one note per step. A technician says: “This step often goes wrong, the form is unclear.” How do you put that on the paper?',
           options: [
             'A note in the step colour, added as the next step in the lane',
             'A note in the problem colour, put in a list at the end of the paper',
@@ -1470,18 +1471,18 @@ export default {
           why: 'Steps get one colour, problems and questions another. Beside its step the problem stays visible and the process itself stays readable. In a separate list the link with the step is lost; on top of it the step disappears.',
         },
         {
-          q: 'You are planning a brown paper session for work preparation. The process has seven roles. About how many people do you invite?',
+          q: 'You want to draw on the wall with a group how a request moves through the company. Seven different jobs work on it. How many people do you invite?',
           options: [
-            'Three or four, the team leaders of the departments',
-            'Fifteen to twenty, so the fringe departments also join in',
-            'Two, the planner and the team leader, for a quick first map',
-            'Six to twelve, with one person per role',
+            'Three or four: the team leaders, because they know the whole',
+            'Fifteen to twenty: also the departments that are involved from the side',
+            'Two: a planner and a team leader, so there is a first drawing quickly',
+            'Six to twelve: from each job someone who does the work themselves',
           ],
-          answer: 'Six to twelve, with one person per role',
-          why: 'Six to twelve fits around one wall and covers the roles in the process. With three or four you miss roles; with fifteen or more the group falls apart.',
+          answer: 'Six to twelve: from each job someone who does the work themselves',
+          why: 'If you miss a job, that part of the drawing is missing too. Team leaders often know how it should go, not how it goes. With more than twelve the group no longer fits around the wall, and some stand at the back talking.',
         },
         {
-          q: 'Match each brown-paper term with what it means.',
+          q: 'A group draws its work process on a large sheet of paper on the wall (brown paper). Match each word you use there with what it means.',
           kind: 'match',
           pairs: [
             [
@@ -1501,10 +1502,10 @@ export default {
               'How the process really runs now',
             ],
           ],
-          why: 'The swim lane separates the roles, a handover is the border between two roles, a waiting time is standstill and the as-is is reality.',
+          why: 'With a row per role you see at once where work passes from one to the other. That is often where it gets stuck, so you write the waiting time next to it. If you draw how it should go instead of how it goes now, that waiting disappears from view.',
         },
         {
-          q: 'Which statements about a brown-paper session are right? Select all that apply.',
+          q: 'In a brown paper session a group draws its own work process on a large sheet on the wall. Which statements about it are right? Select all that apply.',
           kind: 'all',
           options: [
             'You draw how it goes now first, the desired situation follows later',
@@ -1518,31 +1519,31 @@ export default {
             'There is no fixed standard for this way of working',
             'The group draws the process from left to right',
           ],
-          why: 'The current situation first, no fixed standard and left to right are right. The group sticks the steps itself; you guard the process.',
+          why: 'If you first draw how it goes now, the group sees for itself where it falters. If you start with the ideal, you skip that. From left to right you follow the work through time. The group sticks the steps itself, because that way people correct each other. There is no official standard, so you may adapt the approach.',
         },
         {
-          q: 'During a brown-paper session everyone draws a different starting step, and the map runs on into the process before. What should you have done beforehand?',
+          q: 'A group sticks the steps of a request on the wall. One starts at the customer’s email, another not until the order. After an hour there is work from Sales as well. What should you have done beforehand?',
           options: [
-            'Fixed the start and the end of the process',
-            'Ordered more sticky notes in different colours',
-            'Asked a second facilitator to watch the pace',
-            'Had the desired situation drawn first',
+            'Agree with which step the drawing starts and where it stops',
+            'Buy sticky notes in more colours, with a colour per department',
+            'Ask a second facilitator to keep an eye on the time',
+            'Have the group draw how they think it should go',
           ],
-          answer: 'Fixed the start and the end of the process',
-          why: 'Without fixed boundaries everyone follows their own boundary. You fix the start and the end beforehand, for example with SIPOC.',
+          answer: 'Agree with which step the drawing starts and where it stops',
+          why: 'People choose their own limit if you do not give one, and then the drawing keeps growing. Colours, a facilitator or an ideal picture change nothing about that. A SIPOC helps beforehand: a short overview from suppliers to customer, with a first and a last step.',
         },
       ],
       practice: [
         {
-          q: 'A participant wants to stick the ideal situation on the wall straight away, because the current one is not good anyway. What do you say?',
+          q: 'A group sticks on the wall how their work runs. A participant says: “It does not work well like this. Let’s stick up how we want it right away.” What do you say?',
           options: [
-            'Go ahead, then the group can start on it right away instead of waiting around',
-            'We draw both at the same time on two walls to save time',
-            'First how it really goes now; the desired situation follows in a second session',
-            'We skip the current situation, it is known well enough',
+            '“Good idea, then the group can get to work on that today already.”',
+            '“We put them side by side, on two walls. That saves us a lot of time.”',
+            '“First how it really goes now. How it should become is for another time.”',
+            '“Fine, because between us we more or less know how it goes here now.”',
           ],
-          answer: 'First how it really goes now; the desired situation follows in a second session',
-          why: 'Only when the current situation hangs on the wall do you see what there is to improve. Both at once or skipping builds on a process nobody knows completely.',
+          answer: '“First how it really goes now. How it should become is for another time.”',
+          why: 'Often people know just their own part, and the whole surprises the group. Then you see what has to improve. If you draw the ideal straight away, you may solve a problem that is not there, while the real problem remains.',
         },
       ],
       situation: {
@@ -1601,8 +1602,8 @@ export default {
       title: 'Design choices for a session',
       pre: [
         {
-          q: 'A process is carried out by 18 people at three sites, two hours’ travel apart. The sponsor wants one brown paper session in one room. What is the biggest problem?',
-          hint: 'Set the numbers in the question against what you know about a brown paper session.',
+          q: 'A process is carried out by 18 people at three sites, two hours’ travel apart. The sponsor wants them to draw it together in one room on a large sheet on the wall. What is the biggest problem?',
+          hint: 'Set the numbers in the question against what a group can do at one wall.',
           options: [
             'The three to five metres of paper is too short for three sites',
             'One wall holds six to twelve people and the group must travel for it',
@@ -1713,13 +1714,13 @@ export default {
         {
           q: 'Ten colleagues work in three countries and can only meet online. What is the best way to map their work process?',
           options: [
-            'On a digital board with swim lanes, in blocks of at most 90 minutes',
-            'Brown paper at one site, with the others through a camera in the room',
+            'On a digital board, in online blocks of at most 90 minutes',
+            'On paper in one room, with the online colleagues watching by camera',
             'With a questionnaire per department, after which you draw the process map yourself',
             'With ten separate interviews, after which you draw up one process map',
           ],
-          answer: 'On a digital board with swim lanes, in blocks of at most 90 minutes',
-          why: 'Brown paper needs a wall and a group in one space; online you use a digital board. A camera in the room makes the others second-rate, and questionnaires or interviews do not let the group see it itself.',
+          answer: 'On a digital board, in online blocks of at most 90 minutes',
+          why: 'On a digital board everyone can place and move steps themselves, whatever country they are in. You keep it short, because attention fades sooner online. With a camera the others mostly look on. If you draw the map yourself, the group does not discover together where things go wrong.',
         },
         {
           q: 'You asked participants to write down their own process steps beforehand. How do you plan the start of the session?',
@@ -1730,7 +1731,7 @@ export default {
             'Treat the notes people brought along as the complete list, and start ordering',
           ],
           answer: 'Keep a short writing slot, so people who come without notes can still join in',
-          why: 'Not everyone does pre-work, so the plan must not depend on it. A short writing moment gives those without notes an equal start and costs the prepared little.',
+          why: 'There is always someone who didn’t get round to it. If everyone writes for a few minutes first, he has something to put up too, and the others can add to their notes. If you start at once, you miss his steps.',
         },
         {
           q: 'In the brown paper session a planner and a work preparer describe the same step differently and neither gives way. What do you do?',
@@ -1744,44 +1745,44 @@ export default {
           why: 'Making both versions visible shows where the difference lies, without anyone losing face. If you pick a winner yourself, you decide on content you do not know.',
         },
         {
-          q: 'You are considering a brown paper for a group. When does that format not fit? Select all that apply.',
+          q: 'You want a group to stick on a large sheet on the wall, together and with sticky notes, how their work runs. In which situations is something else the better choice? Select all that apply.',
           kind: 'all',
           options: [
-            'The sponsor wants to open the session',
-            'Far more people are coming than fit around a wall',
-            'The process has just five steps',
-            'The process has seven roles',
-            'The group works remotely and meets online',
+            'The sponsor wants to open the session with a short talk',
+            'Thirty people are coming to one wall',
+            'The work consists of five simple steps that the group already knows',
+            'Seven different jobs take part in the work',
+            'The group is at home and meets online',
           ],
           answers: [
-            'Far more people are coming than fit around a wall',
-            'The process has just five steps',
-            'The group works remotely and meets online',
+            'Thirty people are coming to one wall',
+            'The work consists of five simple steps that the group already knows',
+            'The group is at home and meets online',
           ],
-          why: 'Too many people, a very short process and a group that works online do not fit a brown paper. A sponsor who opens or seven roles are no objection.',
+          why: 'With thirty people, half of them cannot reach the wall. You write down five known steps yourself in ten minutes, so a session is a waste of time. And people at home cannot stick anything up: a digital board exists for that.',
         },
         {
-          q: 'Match each situation with the choice you make as designer.',
+          q: 'You are preparing a workshop and run into something. Match each situation to the change that helps.',
           kind: 'match',
           pairs: [
             [
               'A group of fourteen people',
-              'Subgroups or two sessions',
+              'Let them work in small groups',
             ],
             [
               'A session that would last six hours',
-              'Two short sessions',
+              'Spread the programme over two days',
             ],
             [
               'Participants in three countries',
-              'An online session on a digital board',
+              'Work online, on a digital board',
             ],
             [
               'You are also the expert',
-              'Let someone else facilitate',
+              'Ask someone else to lead the session',
             ],
           ],
-          why: 'Each situation has a trade-off: split groups that are too big, divide sessions that are too long, take scattered participants online and let someone else facilitate when you are the expert.',
+          why: 'In a group of fourteen some say nothing, and after a few hours the attention is gone. If you know a lot about the subject yourself, you soon start giving answers. Then it is better to take part than to lead the session.',
         },
       ],
       practice: [
@@ -1794,7 +1795,7 @@ export default {
             'Split it into blocks of at most 90 minutes with someone to run the tool',
           ],
           answer: 'Split it into blocks of at most 90 minutes with someone to run the tool',
-          why: 'Online you work in blocks of at most 90 minutes, with someone operating the tool. One long block or doing everything yourself lets attention drop.',
+          why: 'Nobody can look at a screen for four hours. If someone else takes care of the buttons, you can listen to the group. If you do everything yourself, you miss who drops out.',
         },
       ],
       situation: {
@@ -1853,7 +1854,7 @@ export default {
             'You ask what is really open and what the session produces',
           ],
           answer: 'You ask what is really open and what the session produces',
-          why: 'Without knowing what is open you cannot tell whether there is anything to facilitate. If everything is fixed, you call it a presentation; saying no is possible, but only after that question.',
+          why: 'Perhaps the plan is fixed, but the group may still choose how to introduce it. Then a session is useful. If everything really is fixed, call it a presentation. If you say yes at once, the group feels fooled.',
         },
       ],
       parts: [
@@ -1972,7 +1973,7 @@ export default {
             'You let the group vote and name your preference first, so it is open',
           ],
           answer: 'You say you have a preference, or hand the session over to someone else',
-          why: 'You break neutrality with a note of your own, a leading question or the order of speakers. If you have a stake, say so aloud or hand the session over.',
+          why: 'You break neutrality with a note of your own, a leading question or the order of speakers. If you have a stake, say so aloud or hand the session over. A facilitator’s sticky note soon gets read as the answer sheet.',
         },
         {
           kind: 'best',
@@ -1988,22 +1989,22 @@ export default {
           why: 'If you are part of the problem and the tension is high, an outsider is safer for everyone. Facilitating yourself with roles named aloud can work at lower tension, but not here.',
         },
         {
-          q: 'You want to hold your own practice as a facilitator against a professional framework, even when nobody observes your session. What do you use for that, according to this lesson?',
+          q: 'You often lead workshops. You want to know what you are already good at and what you still have to learn, also when nobody is watching. What do you use for that?',
           options: [
-            'The contract with the sponsor, which sets down what the session must produce',
-            'Edmondson’s research on psychological safety in teams',
-            'The roles of a workshop: facilitator, outcome owner and scribe',
-            'The six competency areas of the IAF, as a checklist for your own practice',
+            'The agreements with the sponsor about what a session must produce',
+            'Edmondson’s research on how safe people feel in a team',
+            'The division of a session into facilitator, owner and scribe',
+            'A professional association’s list of what a facilitator must be able to do',
           ],
-          answer: 'The six competency areas of the IAF, as a checklist for your own practice',
-          why: 'The IAF is the professional association of facilitators and its six competency areas are meant as a checklist for your own practice. The contract governs the session itself, Edmondson is about teams and the roles about who does what in one session; none of the three tests your own craft.',
+          answer: 'A professional association’s list of what a facilitator must be able to do',
+          why: 'The IAF, the professional association of facilitators, describes six areas a facilitator must be good at. You can check yourself against those. The agreements with the sponsor say whether one session worked, not what you can get better at.',
         },
         {
-          q: 'Match each situation with what you do as a facilitator.',
+          q: 'You are going to lead a group and see in advance something that could become awkward. Match each situation to what you do.',
           kind: 'match',
           pairs: [
             [
-              'Everything is already fixed',
+              'The outcome is already fixed',
               'You call it a presentation',
             ],
             [
@@ -2015,31 +2016,31 @@ export default {
               'You bring in an outside facilitator',
             ],
             [
-              'The map quickly points at people',
+              'What you draw quickly shows who makes mistakes',
               'You agree rules for safety',
             ],
           ],
-          why: 'Each situation has its own answer: fixed outcomes are a presentation, a stake is declared, being part of the problem needs an outsider and vulnerability needs rules.',
+          why: 'If the outcome is fixed, asking for ideas is a pretence, so be honest about it. A preference you hide is often noticed anyway. If you are part of the problem yourself, people dare to say less. And if it shows who makes mistakes, they will talk once that is safe.',
         },
         {
-          q: 'You agree the contract for a session with the sponsor. What do you fix? Select all that apply.',
+          q: 'You are going to lead a session for a sponsor. Beforehand the two of you make a few agreements, so that the group knows where it stands. What do you agree? Select all that apply.',
           kind: 'all',
           options: [
-            'What is fixed and what is open',
+            'What is already fixed and what the group can still help shape',
             'Which sticky notes the group uses',
             'What happens to the output',
             'Who decides',
-            'How many people the sponsor invites to the session',
+            'What time the break starts and how long it lasts',
           ],
           answers: [
-            'What is fixed and what is open',
+            'What is already fixed and what the group can still help shape',
             'What happens to the output',
             'Who decides',
           ],
-          why: 'The contract fixes what is fixed and what is open, what happens to the output and who decides. Sticky notes and numbers invited are execution.',
+          why: 'If a group thinks along about something that has already been decided, people feel they are not taken seriously. So it must be clear beforehand what is still open, who decides and what happens to the ideas. This is sometimes called the contract for a session. The sticky notes and the break you arrange yourself.',
         },
         {
-          q: 'You are going to describe a process with a team where mistakes quickly stick to names. What do you agree beforehand?',
+          q: 'You are going to draw with a team how their work runs. In this team people quickly get blamed for mistakes. What do you agree beforehand?',
           options: [
             'Participants name their own mistakes aloud in the group, with their name attached',
             'The manager decides afterwards who did which step wrong',
@@ -2047,7 +2048,7 @@ export default {
             'It is about the process, not names, and it is clear beforehand who sees the paper',
           ],
           answer: 'It is about the process, not names, and it is clear beforehand who sees the paper',
-          why: 'You build psychological safety with rules: process instead of people, no names in the output and agreements beforehand on who sees the paper. The other options make it less safe.',
+          why: 'If people know that no names will be on it and who will see the paper, they dare to draw how it really goes. If it hangs in the open, or the manager looks for someone to blame later, they simply leave out the mistakes.',
         },
       ],
       practice: [
@@ -2060,7 +2061,7 @@ export default {
             'You make the session longer than the agenda allows',
           ],
           answer: 'You steer the answer, because the group follows the leader instead of its own idea',
-          why: 'A question with your preference in it gives the answer away. Staying neutral means leading the process without steering the answer.',
+          why: 'Anyone who doubts B now keeps quiet: you lead the session and you seem to know already. Better to ask: “What do you see in A, B and C?” If you really have a strong opinion, let someone else lead the session.',
         },
       ],
       situation: {
@@ -2198,7 +2199,7 @@ export default {
       said: 'What you hear in projects: “Let’s brainstorm, just shout something out.”',
       recall: [
         {
-          q: 'An open round yields fewer ideas than eight people working apart. What explains most of that according to Diehl and Stroebe?',
+          q: 'Eight people writing ideas on their own come up with more than the same eight speaking in turn. What explains most of that, according to research by Diehl and Stroebe?',
           options: [
             'Fear of judgement: people hold ideas back for fear of criticism',
             'Free riding: some leave the thinking to others',
@@ -2209,7 +2210,7 @@ export default {
           why: 'In an open round one person talks at a time; whoever waits forgets or drops the idea. Fear of judgement and free riding played a smaller role.',
         },
         {
-          q: 'Osborn gave two principles for collecting ideas that this lesson keeps. Which two are they?',
+          q: 'Alex Osborn, who invented brainstorming, gave two principles for collecting ideas. Which two are they?',
           options: [
             'Defer judgment and aim for many ideas',
             'Judge ideas at once and drop the weakest immediately',
@@ -2217,7 +2218,7 @@ export default {
             'Discuss one idea at a time and let the group respond before the next',
           ],
           answer: 'Defer judgment and aim for many ideas',
-          why: 'Deferring judgment and aiming for many ideas keep the collecting phase open. Judging at once closes it. The four rules you sometimes see are worded differently, so stick to these two.',
+          why: 'Deferring judgment and aiming for many ideas keep the collecting phase open. Judging at once closes it. The four rules you sometimes see are worded differently, so stick to these two. Osborn came from advertising: he is the O in the agency BBDO, where ideas were the product.',
         },
         {
           q: 'Thirty notes from silent writing hang on the wall. A manager proposes writing four headings first and sorting the notes under them. What is the main drawback?',
@@ -2239,33 +2240,33 @@ export default {
             'No, because a group produces worse decisions than one experienced person',
           ],
           answer: 'No: the answer is obvious and the decision is theirs',
-          why: 'A group method costs time; if the answer is known and the decision belongs to one person, that person simply decides. The lesson does not say that groups decide worse.',
+          why: 'A session costs the whole team’s time, and there is little to find out here. The manager picks a day and briefly explains why. A group does make sense when you need the knowledge of more people. So groups do not decide worse: they are simply not needed here.',
         },
         {
-          q: 'Match each term with what it means.',
+          q: 'A group collects ideas to lose fewer parcels. Match each term to what you then see happening in the room.',
           kind: 'match',
           pairs: [
             [
               'Production blocking',
-              'Whoever waits for a turn loses their idea',
+              'Someone waits for their turn and has forgotten their idea by then',
             ],
             [
               'Silent writing',
-              'Everyone writes ideas on sticky notes at the same time, without talking',
+              'It is quiet for five minutes and people fill in their own notes',
             ],
             [
               'Affinity grouping',
-              'Grouping similar ideas and naming the group',
+              'Three notes about address labels end up under one heading',
             ],
             [
               'Deferring judgment',
-              'Judging ideas only when collecting is done',
+              'You may say “too expensive” once all ideas are up',
             ],
           ],
-          why: 'Each term describes a step in collecting: what slows it down, what solves it and how you order the result.',
+          why: 'If one person talks at a time, ideas get lost. That is why you let people write first. You save criticism for later, because after one “too expensive” others keep their idea to themselves. Then you sort, so that you do not vote on the same thing three times.',
         },
         {
-          q: 'When is a group method worth the time? Select all that apply.',
+          q: 'You can answer a question yourself, or bring a group together to think up ideas. When is such a group worth the time? Select all that apply.',
           kind: 'all',
           options: [
             'The owner already knows the answer',
@@ -2279,7 +2280,7 @@ export default {
             'People have to carry the result themselves afterwards',
             'The decision is not yet taken and the outcome is open',
           ],
-          why: 'A group pays off with much knowledge, support and an open outcome. If the answer is known, or the question simple or urgent, one person decides.',
+          why: 'A group costs many hours. You earn them back if you need the knowledge of more people, or if they have to work with the result later. If the answer is known or the question is urgent, one person can decide. And if the decision is already fixed, you ask for ideas for nothing.',
         },
       ],
       practice: [
@@ -2292,7 +2293,7 @@ export default {
             'Discuss the idea with the manager before the next one comes up',
           ],
           answer: 'Ask the manager to keep the judgment until choosing, and keep collecting',
-          why: 'Judging while collecting cuts off ideas before they are worked out. The judgment belongs to choosing, so you keep collecting first.',
+          why: 'After three times “that will never work here”, nobody says anything any more. Sometimes a crazy idea leads to a good one. His experience is useful, but only when you choose. So promise him that his turn will come then.',
         },
       ],
       situation: {
@@ -2355,7 +2356,7 @@ export default {
             'An agenda of an hour, because an online session usually overruns',
           ],
           answer: 'One question, a frame with boxes and the check that everyone can edit',
-          why: 'A prepared frame with one question keeps the pace and lets the group start at once; the day before, you test that everyone can edit. Your own ideas and a long introduction steer the group.',
+          why: 'Half an hour is short. If the question is already there and the board works for everyone, the group can start writing at once. If you talk for ten minutes or show your own ideas, less of their own is left.',
         },
       ],
       parts: [
@@ -2443,8 +2444,8 @@ export default {
       said: 'What you hear in projects: “After the session we had a nice board, but nobody did anything with it.”',
       recall: [
         {
-          q: 'During the five minutes of silent writing the private mode is on. What does that prevent?',
-          hint: 'Private mode only changes who sees what, and when. Check each option against that.',
+          q: 'In an online session everyone writes ideas on a digital board for five minutes, but meanwhile nobody sees each other’s notes. What does that prevent?',
+          hint: 'Hiding only changes who sees what, and when. Check each option against that.',
           options: [
             'That a participant accidentally deletes the notes of someone else on the board',
             'That a first visible idea steers the ideas of the others',
@@ -2455,7 +2456,7 @@ export default {
           why: 'Without private mode a first visible idea gets copied or steers the others. The mode is not about rank, but about the order of thinking.',
         },
         {
-          q: 'To save time, a facilitator runs the voting round straight after reading, before any clustering. What goes wrong?',
+          q: 'A group has written ideas on notes. To save time the facilitator has them vote with dots at once, before notes about the same idea have been put together. What goes wrong?',
           options: [
             'Quiet people have had no turn yet, so dots go to whoever spoke the most',
             'Dots split over near-identical notes, so a popular idea can miss the top three',
@@ -2488,7 +2489,7 @@ export default {
           why: '1-2-4-All lets people think alone and in small groups before the whole group talks, in about twelve minutes. The open round brings back production blocking; a vote does not collect ideas.',
         },
         {
-          q: 'Match each part of the online board with what it does.',
+          q: 'You guide a remote group with an online board full of sticky notes. What does each function of such a board do?',
           kind: 'match',
           pairs: [
             [
@@ -2508,19 +2509,19 @@ export default {
               'Gives each step its own place on the board',
             ],
           ],
-          why: 'Each part handles something different: the time, who sees what, the counting and the place of each step.',
+          why: 'A digital board replaces what you do in a room with your voice and hands. Private mode matters most: if people already see each other’s ideas, they copy them. Find the buttons beforehand, because during the session you have no time to look.',
         },
         {
-          q: 'Put the steps of the session in the right order, after the welcome.',
+          q: 'You lead a session to collect ideas and pick the best three. Everyone has been welcomed. Put the steps that follow in the right order.',
           kind: 'order',
           items: [
             'Silent writing',
-            'Reading',
+            'Reading each other’s notes',
             'Clustering',
             'Voting round',
             'The top three get an owner and a date',
           ],
-          why: 'First come the ideas, then ordering, then choosing and last the agreements.',
+          why: 'You can read each other’s notes once they are up, and group similar ideas once you know them. If you vote before grouping, the votes are spread over duplicate notes. And you look for an owner once you know what was chosen.',
         },
       ],
       practice: [
@@ -2533,7 +2534,7 @@ export default {
             'Have their rights adjusted and test again with them',
           ],
           answer: 'Have their rights adjusted and test again with them',
-          why: 'Whoever cannot edit finds out only when the timer is running and then loses their writing time. Testing beforehand prevents that.',
+          why: 'Now you still have a day to fix it. If he only watches, the others don’t see his ideas and can’t build on them. You invited him because you need him.',
         },
       ],
       situation: {
@@ -2596,7 +2597,7 @@ export default {
             'The idea with the most dots, otherwise voting would not have been needed',
           ],
           answer: 'The decision owner, by the decision rule that was agreed beforehand',
-          why: 'The right to decide lies with an owner; the group advises or decides only if the owner said so beforehand. Dots show a preference, not a decision, and the facilitator does not decide on content.',
+          why: 'Dots show what the group likes or thinks is good. Perhaps the owner knows there is no money for it, or that it isn’t allowed. So say before the voting: “This is advice, she decides.” Then nobody is disappointed afterwards.',
         },
       ],
       parts: [
@@ -2689,12 +2690,12 @@ export default {
           q: 'A team of seven chooses between two rosters. One colleague says: “I would not choose it, but I have no objection that hinders the work.” Does that count as agreement under consent?',
           options: [
             'No: under consent everyone must name the proposal as their first choice',
-            'Yes: consent asks for no reasoned objection, not enthusiasm',
+            'Yes: consent asks for no reasoned objection, it does not ask for enthusiasm',
             'No: under consent two thirds of those present must support the proposal',
             'Yes, but then the owner decides alone, because consent is an advice process',
           ],
-          answer: 'Yes: consent asks for no reasoned objection, not enthusiasm',
-          why: 'Consent asks that nobody has a reasoned objection, which is less than consensus (everyone can live with it) and different from a majority or an advice process.',
+          answer: 'Yes: consent asks for no reasoned objection, it does not ask for enthusiasm',
+          why: 'Under consent the question is not “do you think this is best?” but “do you have an objection that harms the work?”. This colleague does not, so you can go ahead. That saves a long talk about taste. Voting or letting the owner decide are other ways.',
         },
         {
           q: 'Nine planners choose between three layouts under an agreed majority rule. A gets 4 votes, B gets 3 and C gets 2. What follows?',
@@ -2716,7 +2717,7 @@ export default {
             'What is fixed, what is open and who decides on the introduction',
           ],
           answer: 'What is fixed, what is open and who decides on the introduction',
-          why: 'That way the group knows where its input counts, and that keeps the trust. Calling everything open or staying silent about the decision produces consultation theatre; minutes alone give no influence.',
+          why: 'If someone says: “Can’t we just stay?”, the answer is no, and he would rather hear that now. On the introduction he can say something that counts. If you pretend that everything is still possible, he won’t believe you next time.',
         },
         {
           kind: 'best',
@@ -2729,33 +2730,33 @@ export default {
           ],
           answer: 'An advice process: you ask the four departments for advice and decide yourself',
           close: 'Consensus: the decision waits until the four departments back it',
-          why: 'Hard to reverse and with many people involved, it needs real input, and you are the owner: an advice process in which you listen and then decide yourself. Consensus is the slowest and is kept for decisions where everyone’s support is truly needed; here the director decides, so an advice process fits better. A majority or a quick question is too light.',
+          why: 'Hard to reverse and involving many people, it needs real input, and you are the owner: an advice process in which you listen and then decide yourself. Consensus is the slowest, kept for decisions that truly need everyone’s support; here the director decides, so an advice process fits better. A majority or a quick question is too light.',
         },
         {
-          q: 'Match each situation with the decision rule that fits.',
+          q: 'A team has to take different decisions. Match each situation to a way of deciding that fits.',
           kind: 'match',
           pairs: [
             [
-              'Small and reversible',
-              'The owner decides after a quick question',
+              'Small, and reversible tomorrow',
+              'The owner asks around briefly and settles it',
             ],
             [
-              'Larger, but still reversible',
-              'Consent or a majority',
+              'Larger, but still reversible after a trial',
+              'You try it, unless someone has an objection that harms the work',
             ],
             [
-              'Hard to reverse and many people affected',
-              'Consent from those affected, or an advice process',
+              'Hard to reverse, and it affects many people',
+              'The owner first asks those involved for advice and then decides',
             ],
             [
-              'Support is truly needed',
-              'Consensus',
+              'It fails if even one team member does not take part',
+              'You keep talking until everyone can live with it',
             ],
           ],
-          why: 'The heavier and harder to reverse the decision, the more input the rule asks for.',
+          why: 'A small decision is not worth a long meeting. If you can go back after a trial, it is enough that nobody has a serious objection: consent. If you cannot go back, you first want to hear what you are overlooking: an advice process. Talking until everyone supports it, consensus, takes the most time.',
         },
         {
-          q: 'Which measures help when a dominant voice steers the room? Select all that apply.',
+          q: 'In a meeting one colleague talks a lot and loudly, and the rest go along with him. What helps to hear the others too? Select all that apply.',
           kind: 'all',
           options: [
             'Let people write silently first',
@@ -2769,7 +2770,7 @@ export default {
             'Let the highest in rank speak last',
             'Invite quiet people by name',
           ],
-          why: 'Silent writing, the highest in rank last and inviting quiet people remove the steering. A show of hands lets people follow others.',
+          why: 'If people first write silently, their own idea is on paper before they hear the loud voice. If the highest in rank speaks first, others often follow. The same happens with a show of hands: people first look at what the rest do.',
         },
       ],
       practice: [
@@ -2961,18 +2962,18 @@ export default {
           why: 'Consultation theatre is asking for opinions while the outcome is fixed: the pre-session plan comes out and the input is not visible. With an honest mandate and closing the loop the advice would have been visible.',
         },
         {
-          q: 'You invite 20 employees to a session on a new roster, of which management will use the outcome as advice. What do you put about the mandate in the invitation?',
+          q: 'You invite 20 employees to think along about a new roster. Management reads what comes out and then takes the decision itself. What do you write about that in the invitation?',
           options: [
-            'That the outcome is advice to management, who then decide on it',
-            'That the group takes the decision together, so people feel heard',
-            'That the invitation goes to the whole department and the session has an agenda',
-            'That the outcome is information, so management promises nothing',
+            'That they give advice, and that management then settles it',
+            'That they decide together, so that they feel taken seriously',
+            'That the subject is the roster, and that an agenda will follow',
+            'That they will be updated, so that management need not promise anything',
           ],
-          answer: 'That the outcome is advice to management, who then decide on it',
-          why: 'The mandate says beforehand what the group may decide, advise on or only hear, here: advice to X. Calling it a group decision while management decides is exactly what makes consultation theatre; information only says too little, because management will use the outcome as advice.',
+          answer: 'That they give advice, and that management then settles it',
+          why: 'People who know they are giving advice are not angry when management chooses something else. If you promise that the group decides, they feel cheated later. If you call it an update, nobody thinks along. This is called the mandate of the session.',
         },
         {
-          q: 'Two weeks after the session the director has adopted 12 of the 30 ideas. What is best for the director to do, according to this lesson, to keep the trust?',
+          q: 'After a session with staff the director adopts 12 of the 30 ideas. They want people to think along again next time. What can they best do?',
           options: [
             'Circulate the list of adopted ideas; the rest is not relevant',
             'Hold a new session to discuss the rejected ideas again',
@@ -2994,53 +2995,53 @@ export default {
           why: 'This question tests whether the session really influences a decision; you can only choose the decision rule once you know who decides. Attendance and earlier ideas are execution.',
         },
         {
-          q: 'Match each mandate with what the group may then do.',
+          q: 'Three invitations to a session say what the group may do. Match each kind of session to the sentence that fits in the invitation.',
           kind: 'match',
           pairs: [
             [
               'Information',
-              'The group hears what has been decided',
+              '“The roster is fixed. We explain what will change.”',
             ],
             [
               'Advice to X',
-              'The group advises, X decides',
+              '“Say what you think. Then management chooses.”',
             ],
             [
               'Decision by the group',
-              'The group decides itself',
+              '“You choose together, and we introduce that roster.”',
             ],
           ],
-          why: 'The mandate runs from hearing through advising to deciding. It says who decides.',
+          why: 'People mind it less that something is fixed than that they thought along for nothing. So say honestly beforehand how much say they have. Then they also know whether it makes sense to bring ideas.',
         },
         {
-          q: 'Beforehand, which steps do you take with the decision owner? Select all that apply.',
+          q: 'A group is going to work out ideas in a session, and one manager decides what happens with them. What do you do with that manager beforehand? Select all that apply.',
           kind: 'all',
           options: [
             'Agree what happens to the output',
             'Have them agree to the outcome in advance',
             'Ask them to attend the opening',
-            'Have them state the mandate themselves in the room',
+            'Have the manager say in the room what the group may decide',
             'Tell the room on their behalf what they will decide',
           ],
           answers: [
             'Agree what happens to the output',
             'Ask them to attend the opening',
-            'Have them state the mandate themselves in the room',
+            'Have the manager say in the room what the group may decide',
           ],
-          why: 'Agreements beforehand and saying it in the room make the mandate real. Having the outcome approved in advance is exactly consultation theatre.',
+          why: 'When it is settled in advance what happens with the output and the manager says it, the group knows where it stands. Having the outcome approved beforehand is pretending that people have a say.',
         },
       ],
       practice: [
         {
-          q: 'The owner has decided to adopt none of the ideas and does not want to report that, to avoid trouble. What do you advise?',
+          q: 'Employees spent an afternoon thinking up ideas. The manager uses none of them, and would rather not say so: it just causes trouble. What do you advise?',
           options: [
-            'Stay silent about the output until someone asks, then there is no unrest',
-            'Thank the participants and say the session was valuable',
-            'Report it anyway, with an explanation; not adopting is allowed if you explain it',
-            'Hold a new session to ask the same question again',
+            'Keep it quiet until someone asks what was done with them',
+            'Thank the participants and say that their ideas were valuable',
+            'Tell them, and explain why the ideas are not being used',
+            'Hold one more afternoon to come up with other ideas',
           ],
-          answer: 'Report it anyway, with an explanation; not adopting is allowed if you explain it',
-          why: 'Not adopting is allowed, if explained. Without an explanation the input stays unanswered and people fill in the reason themselves.',
+          answer: 'Tell them, and explain why the ideas are not being used',
+          why: 'A manager does not have to use ideas, but people want to know why not. If they hear nothing, they think up a reason themselves, and it is seldom a kind one. Next time they will not come. Thanks without an explanation soon feels like an excuse.',
         },
       ],
       situation: {
@@ -3099,7 +3100,7 @@ export default {
             'Let the department manager present his bottlenecks in the meeting room',
           ],
           answer: 'Walk the floor, watch the work closely and ask questions there',
-          why: 'Reports and meetings show what people say; the floor shows what happens. A meeting with the employees gives insight, but second-hand.',
+          why: 'People won’t tell you that they spend ten minutes every morning looking for a cart, because to them it is normal. If you walk along, you see it. A meeting is a good start, but there you only hear what someone had already noticed.',
         },
       ],
       parts: [
@@ -3128,7 +3129,7 @@ export default {
           title: 'Conversations and the demo',
           teach: [
             'The interview round: conversations with people at different levels. Eight to ten conversations of 45 minutes; output: themes and quotes.',
-            'The demo: showing the working result to its users, where they use it; 30 to 60 minutes; output: a list of reactions.',
+            'The demo: showing the working result to its users, where they use it; 30 to 45 minutes; output: a list of reactions.',
           ],
           why: [
             'In a separate conversation someone says things they would swallow in a group. By speaking to different levels you see where one person’s picture differs from another’s.',
@@ -3210,7 +3211,7 @@ export default {
             'At the start, to learn what is going on',
           ],
           answer: 'At the start, to learn what is going on',
-          why: 'An interview round belongs at the start: you learn what is going on before you build or improve anything. You collect reactions to a result with a demo.',
+          why: 'If you only hear at the end what bothers people, you may have solved the wrong thing. If you want to know what they think of a result, you let them try it out: that is a demo.',
         },
         {
           q: 'A four-day kaizen event is over. What may the sponsor expect to exist now?',
@@ -3221,17 +3222,17 @@ export default {
             'An improvement plan for the next quarter, which the team still carries out',
           ],
           answer: 'A changed area and a follow-up list of actions',
-          why: 'An event changes an area and leaves actions for after the event. A report or plan is the result of a meeting, not of an event.',
+          why: 'The team puts things in a different place straight away and tries that out. So after four days the sponsor can walk up and see it. What isn’t finished yet is on a list with a name and a date.',
         },
         {
-          q: 'The new planning board is ready in a pilot cell. Where do you first show it to the operators?',
+          q: 'A new planning board for the operators is ready for testing. You want to know whether it fits their work. Where do you show it to them first?',
           options: [
-            'At the place where the users use the result',
+            'On the shop floor, where they will be using the board',
             'In the meeting room at the office, with a projector and slides',
             'In the canteen at lunch, with a presentation of the planning board',
             'With the sponsor in the department, before the operators see it',
           ],
-          answer: 'At the place where the users use the result',
+          answer: 'On the shop floor, where they will be using the board',
           why: 'On the spot you see at once whether it works for the people who use it. At the office or in the canteen people react to a picture, not to the board.',
         },
         {
@@ -3255,10 +3256,10 @@ export default {
               'A team changes one area for a few days',
             ],
           ],
-          why: 'Each format runs its own way: looking, talking, trying out or changing with a team.',
+          why: 'If you choose the wrong form, you miss what you are looking for. In a conversation you do not see how the work runs, and from watching you do not hear what bothers people. Change something once you know both.',
         },
         {
-          q: 'Which things belong to a kaizen event? Select all that apply.',
+          q: 'A plant manager hears that a kaizen event is coming and asks what he will see. What belongs to it? Select all that apply.',
           kind: 'all',
           options: [
             'A team improves one area for a few days',
@@ -3272,27 +3273,27 @@ export default {
             'It produces a changed area',
             'It produces a follow-up list',
           ],
-          why: 'An event is a team improving one area for a few days, with a changed area and a follow-up list as output. Separate conversations are an interview round, showing a result is a demo.',
+          why: 'A team works on one part of the shop floor for a few days. After that the part looks different, and a list says what still has to be done. Separate conversations are an interview round. If you show something to users, that is a demo.',
         },
       ],
       practice: [
         {
-          q: 'A colleague says: “The figures in the report are clear, a gemba walk adds nothing.” What do you answer?',
-          hint: 'Trace a figure back: who writes down what, and when, before it lands in a report?',
+          q: 'According to the report a line has few breakdowns. You want to go and look anyway. A colleague says: “That adds nothing, the figures are clear.” What do you answer?',
+          hint: 'Trace a figure back: who notes what, and when, before it is in a report?',
           options: [
-            'You are right, a report is more accurate than looking',
-            'Figures show what is reported; on the floor you see what really happens',
-            'A gemba walk is for leaders; a project lead does not join',
-            'Figures and a gemba walk show the same, so it makes no difference',
+            '“You are right, a report is more accurate than looking yourself.”',
+            '“The report shows what people write down. I want to see what they forget.”',
+            '“A round like that is more for the director, so I will ask them to go.”',
+            '“It gives the same picture, but the people there appreciate it.”',
           ],
-          answer: 'Figures show what is reported; on the floor you see what really happens',
-          why: 'Reports show what people report, the floor shows what happens. As project lead you join a gemba walk before you do anything.',
+          answer: '“The report shows what people write down. I want to see what they forget.”',
+          why: 'If an operator fixes a breakdown in two minutes, they often do not write it down. The report then matches the notes, but not reality. Going to look where the work happens is called a gemba walk. A project manager does that too.',
         },
       ],
       situation: {
         scene: 'You start a project at a manufacturer. The manager says: “I will arrange a room for a kick-off and a workshop. You have no business on the floor, they are working hard there.”',
         ask: 'What do you say?',
-        model: '“Those two meetings are good. May I also walk along for an hour with the shift leader, without asking or changing anything? Then I know what really happens and I make the workshop better. I will come outside peak times and tell the operators that I am learning, not judging.”',
+        model: '“Those two meetings are good. May I also walk along for an hour with the shift leader, without changing anything? Then I know what really happens and I make the workshop better. I will come outside peak times and tell the operators that I am learning, not judging.”',
         rubric: [
           'Acknowledges the planned meetings',
           'Asks for a small, concrete time on the floor',
@@ -3345,7 +3346,7 @@ export default {
             'People who volunteer, because they talk most freely',
           ],
           answer: 'A spread across levels and roles, with two names you add yourself',
-          why: 'A spread across levels and roles prevents you from hearing one side of the story; you add two names of your own to the sponsor’s list.',
+          why: 'A planner sees other problems than a team leader, and a newcomer sees others than someone who has worked there for twenty years. The manager may mainly name people who agree with him. That is why you pick two yourself as well.',
         },
       ],
       parts: [
@@ -3462,7 +3463,7 @@ export default {
             'You group them into about five themes, count how many people named each and pick a quote',
           ],
           answer: 'You group them into about five themes, count how many people named each and pick a quote',
-          why: 'Theming is grouping, counting and picking one quote per theme: this turns separate conversations into an ordering with counts. Choosing yourself or counting words leaves out the counts or misses the themes.',
+          why: '“Seven out of nine mention the late changes” tells a sponsor much more than 54 separate notes. With a quote he hears how it feels. If you choose yourself what is important, you report your own opinion.',
         },
         {
           q: 'You promised quotes without names. A buyer gives you a strong one; she begins: “As the only buyer on this site, I…”. What do you do with it?',
@@ -3476,32 +3477,32 @@ export default {
           why: 'Leaving out a name is not enough when the words themselves show who spoke. Cut the part that identifies her, or ask her permission to use it, and leave the rest in her own words.',
         },
         {
-          q: 'In the one-hour playback session a manager proposes to solve the three main themes right away. What do you do?',
+          q: 'You talked to twelve colleagues about their work. Now you show the whole group in an hour what you heard. A manager wants to solve the three biggest problems right away. What do you do?',
           options: [
-            'You go along with the proposal, because the group is together and the momentum is there',
-            'You note the idea and first ask what the group recognises and misses',
-            'You ask the manager to send the proposal to the sponsor in writing',
-            'You first let the group vote on the themes it finds most important',
+            'Go along with the proposal, because the group is together now anyway',
+            'Write the idea down, and first ask what the group recognises and misses',
+            'Ask the manager to send the proposal to the sponsor on paper',
+            'Let the group vote on which problem should be dealt with first',
           ],
-          answer: 'You note the idea and first ask what the group recognises and misses',
-          why: 'First recognise, then solve: in the playback session you show themes, counts and quotes and ask what the group recognises or misses, without solutions. Voting is already choosing.',
+          answer: 'Write the idea down, and first ask what the group recognises and misses',
+          why: 'Twelve conversations give a picture, but you may have misunderstood something. If it is wrong, you solve something that is not there. Voting is already choosing. Such a meeting is called a playback session. You start on solutions after it.',
         },
         {
-          q: 'Whom do you choose for an interview round? Select all that apply.',
+          q: 'You want to know why orders in the warehouse are finished late, and are going to talk to a few people. To whom? Select all that apply.',
           kind: 'all',
           options: [
-            'Operators on the floor',
-            'A team lead and a manager',
-            'A list from the sponsor, topped up with names you add yourself',
-            'Someone from the process before or after',
-            'Twenty people from the same level, because that is faster',
+            'Order pickers who do the work themselves',
+            'A team leader and a manager',
+            'The people the sponsor names, and you leave it at that',
+            'Someone from Sales, where the orders come from',
+            'Twenty order pickers from the same shift, because that is quick',
           ],
           answers: [
-            'Operators on the floor',
-            'A team lead and a manager',
-            'Someone from the process before or after',
+            'Order pickers who do the work themselves',
+            'A team leader and a manager',
+            'Someone from Sales, where the orders come from',
           ],
-          why: 'You choose across levels and roles, including someone from the process before or after, and you add names to the sponsor’s list yourself.',
+          why: 'People each see a different part: the order picker the searching, the manager the figures, Sales the late changes. Twenty people from one shift mostly tell you the same thing twenty times. The sponsor’s names are a good start, but they may pick people who agree with them.',
         },
         {
           q: 'Which question fits best in an interview guide of open questions?',
@@ -3512,26 +3513,26 @@ export default {
             'Are you satisfied with the planning?',
           ],
           answer: 'What do you run into in your work?',
-          why: 'An open question lets the other person tell. The other three steer towards yes or no, or towards your own solution.',
+          why: 'Nobody can answer this with yes or no, so he starts telling. He may name something you never thought of. The other three questions already contain the topic or your own solution.',
         },
         {
-          q: 'Match what you present in the playback session with what it shows.',
+          q: 'You talked to twelve people about late orders and show the group what you heard. Match each part of your story to an example.',
           kind: 'match',
           pairs: [
             [
               'Themes',
-              'What the conversations were about',
+              '“It was mostly about searching and about late changes.”',
             ],
             [
               'Counts',
-              'How many people named it',
+              '“Nine of the twelve brought up the searching.”',
             ],
             [
               'Quotes',
-              'What people said in their own words',
+              '“I walk more than I pack,” said an order picker.',
             ],
           ],
-          why: 'Themes, counts and quotes together show what it was about, how often and how people put it themselves.',
+          why: 'If you just tell what it was about, nobody knows whether it was one complaint or nine. The number makes that clear. And a colleague’s own words stick better than your summary. Do take out anything that shows who it was.',
         },
       ],
       practice: [
@@ -3544,7 +3545,7 @@ export default {
             'You move on to the next question from the guide',
           ],
           answer: 'You ask what the planner runs into now and what they notice of it',
-          why: 'You listen and ask follow-up questions, without discussing solutions yourself. It is about what the planner sees, not about the solution.',
+          why: '“Replace it” is his solution, and you don’t know yet what for. Ask, for example: “When did it bother you last week?” If you agree or argue with him, you talk about your opinion and don’t hear his problem.',
         },
       ],
       situation: {
@@ -3700,16 +3701,16 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Nobody agrees on what really happens on line 3 to make the scrap rise; everyone has an opinion. Which format is the best first choice?',
+          q: 'On line 3 more and more products get damaged. Everyone has an opinion about the cause, but nobody has seen what goes wrong there. What is the best first step?',
           options: [
-            'A gemba walk at line 3, on both shifts',
-            'An interview round among the operators and shift leaders',
-            'A four-day kaizen event on line 3',
-            'A demo of a possible solution at the line',
+            'Walk along the line with both shifts and watch carefully',
+            'Interview the operators and shift leaders one by one',
+            'Make improvements on line 3 with a team for four days',
+            'Show a possible solution at the line and ask for reactions',
           ],
-          answer: 'A gemba walk at line 3, on both shifts',
-          close: 'An interview round among the operators and shift leaders',
-          why: 'The question is what happens, not what people think: look on the floor first, on both shifts. An interview round wins when the question is what people think or miss; here it can follow. An event or demo is too early while the area is not understood.',
+          answer: 'Walk along the line with both shifts and watch carefully',
+          close: 'Interview the operators and shift leaders one by one',
+          why: 'You have enough opinions, so go and look: that is called a gemba walk. Interviewing is better when you want to know what people think or miss. Here it can help well afterwards. You can improve or show a solution once you know what goes wrong.',
         },
         {
           q: 'The new board is used by a day, evening and night shift. You have planned one 30-minute demo in the morning. What do you do?',
@@ -3720,21 +3721,21 @@ export default {
             'You repeat the demo with each shift, for example at the shift change',
           ],
           answer: 'You repeat the demo with each shift, for example at the shift change',
-          why: 'Each shift uses the result, so each shift must be able to react; once is not enough and the night shift counts. Passing it on or a recording gives no reaction from the user themselves.',
+          why: 'At night there may be less light or nobody from planning around. You only notice that if the night shift tries the board itself. In a video nobody can touch anything, and what the day shift passes on is its own opinion.',
         },
         {
-          q: 'A manager wants the demo at the board approved by the sponsor, “like the review in the Scrum Guide”. Which principle of the Scrum Guide does this lesson take over?',
+          q: 'A manager wants the sponsor to approve the work at the demo of the planning board, “like the review in Scrum”. What does the official Scrum Guide say about such a review?',
           options: [
             'That a review is a gate in which the sponsor releases the result',
-            'That a review is a working session and not a gate to release value',
+            'That it is a working session, not a gate the work must pass',
             'That a review applies to software and not on the floor',
             'That a review must take place in a fixed room with the stakeholders present',
           ],
-          answer: 'That a review is a working session and not a gate to release value',
-          why: 'The Scrum Guide (2020) calls the review a working session and not a gate to release value; we take that principle over here, as a principle and not as a rule.',
+          answer: 'That it is a working session, not a gate the work must pass',
+          why: 'The 2020 Scrum Guide wants people to look at the work together and discuss what should happen next. If the sponsor has to approve first, the work stands still until the demo. A planning board is not Scrum, but the idea helps here too: gather reactions and carry on.',
         },
         {
-          q: 'Match each question with what this lesson says it asks of the participants.',
+          q: 'At the end of a demo you ask the users a question. Match each question to what you are asking of them with it.',
           kind: 'match',
           pairs: [
             [
@@ -3743,17 +3744,17 @@ export default {
             ],
             [
               'Is this good?',
-              'Approval: a yes or a no',
+              'Just a yes or no, which teaches you little',
             ],
             [
               'Can we introduce this?',
-              'Approval: a decision that falls elsewhere',
+              'A decision to roll out, which is taken elsewhere',
             ],
           ],
-          why: 'Feedback asks what can be better. Approval asks for a yes or no, and that decision falls with the sponsor or at a gate.',
+          why: '“What would stop you” shows what can be better. “Is this good?” only gets a yes or no. Whether it is rolled out is for the sponsor or a gate to decide, not the demo.',
         },
         {
-          q: 'Match each question from the lesson with the format that fits that question.',
+          q: 'You want to find out or improve something on the work floor. Match each question to the format that fits it.',
           kind: 'match',
           pairs: [
             [
@@ -3773,10 +3774,10 @@ export default {
               'Kaizen event',
             ],
           ],
-          why: 'The format follows the question: looking, asking, showing or improving with a team.',
+          why: 'What happens you see with your own eyes: a gemba walk. What someone misses they have to tell you: an interview. Whether something works, the user notices by trying it: a demo. And improving together takes days: a kaizen event.',
         },
         {
-          q: 'Beforehand, which steps do you take for a demo on the floor? Select all that apply.',
+          q: 'You are going to let users on the shop floor try something new: a demo. What do you arrange beforehand? Select all that apply.',
           kind: 'all',
           options: [
             'Agree with the supervisor which protective equipment is required',
@@ -3790,7 +3791,7 @@ export default {
             'Tell the works council if the demo changes the measurement of people',
             'Let a local leader help at a remote site',
           ],
-          why: 'Safety, the works council and a local leader are part of the preparation. One demo leaves a shift out, and even a short visit needs safety agreements.',
+          why: 'Even someone who visits for ten minutes can have an accident. The works council must be able to respond if people are measured differently. And at another site it helps to have someone who knows the people. The night shift gets its own demo.',
         },
       ],
       practice: [
@@ -3799,11 +3800,11 @@ export default {
           options: [
             'Fine, a signature shows that the result has been accepted',
             'That is possible if the users sign the reactions too',
-            'The demo asks for feedback; approval is a decision that falls elsewhere',
+            'The demo asks for feedback; approval is decided somewhere else',
             'A signature is not needed because a demo produces no result',
           ],
-          answer: 'The demo asks for feedback; approval is a decision that falls elsewhere',
-          why: 'A demo produces a list of reactions. Approval is a decision that falls with the sponsor or at a gate, not in the demo.',
+          answer: 'The demo asks for feedback; approval is decided somewhere else',
+          why: 'If someone has to sign, he no longer mentions small problems, while those are what you want to hear. The users say what can be better. Whether it is introduced like this is then up to the sponsor.',
         },
       ],
       situation: {
@@ -3854,15 +3855,15 @@ export default {
       title: 'Commissioning a kaizen event',
       pre: [
         {
-          q: 'A production manager says: “Let’s do a kaizen week on line 2 next month.” The delivery for that week is already covered by stock. What do you ask first?',
+          q: 'A production manager wants a team to spend a whole week improving line 2 next month. The products for that week are already in stock. What do you need to know first, because otherwise the week will come to nothing afterwards?',
           options: [
-            'Which improvement the team must achieve and how large the saving should be',
-            'Who facilitates the event and whether that person is already booked',
-            'Which space the team gets and how the event is set up',
-            'Who frees up the people and who takes over the actions afterwards',
+            'How much money the improvement must save at the end of the week',
+            'Who will guide the week and whether that person has time then',
+            'In which room the team works and what the days look like',
+            'Who frees up the people, and who finishes the loose ends after it',
           ],
-          answer: 'Who frees up the people and who takes over the actions afterwards',
-          why: 'An event stands or falls with freeing people up and taking over: without an owner afterwards the improvements stay on the shelf. Target, facilitator and room are the execution of that.',
+          answer: 'Who frees up the people, and who finishes the loose ends after it',
+          why: 'After a week something is always unfinished. Without someone to take that over, the line is back to the old way within a month. And if nobody frees up the people, they walk off halfway through. You arrange a goal, a facilitator and a room after that.',
         },
       ],
       parts: [
@@ -3977,21 +3978,21 @@ export default {
             'Ask for a daily progress report, so management stays informed of the week',
           ],
           answer: 'Open the event, protect the week and decide as much as possible at the close-out',
-          why: 'The sponsor gives the mandate: opens, protects the week and decides at the close-out report-out. Without that role the close-out becomes an explanation without consequences; leading it personally or checking daily breaks the team’s room.',
+          why: 'If he opens the week, everyone knows it matters and nobody pulls people out. If he says yes or no on the last day, the team can carry on at once. If he leads the event himself, the team waits for his ideas.',
         },
         {
-          q: 'A manager wants an event in a department that reorganises in two months, and nobody wants to take on the follow-up. What do you do?',
+          q: 'A manager wants a team to spend a week improving the department. In two months the department will be split up, and nobody wants to finish the open points after that week. What do you propose?',
           options: [
-            'Let the event go ahead and arrange the follow-up on the last day',
-            'Postpone the event a quarter and then hold it with the same set-up',
-            'Say no and offer daily kaizen or a smaller event',
-            'Hold the event with an external facilitator who keeps track of the follow-up',
+            'Let the week go ahead, and look for someone for the open points on the last day',
+            'Postpone the week for three months and then hold it with the same plan',
+            'Do not hold the week, but make small improvements during normal work',
+            'Have the week led by someone from outside, who keeps track of the open points',
           ],
-          answer: 'Say no and offer daily kaizen or a smaller event',
-          why: 'Without an owner afterwards or in an area that is about to change, the follow-up list stays on the shelf. Then you say no to the event and choose daily kaizen or a smaller event; a facilitator is not an owner.',
+          answer: 'Do not hold the week, but make small improvements during normal work',
+          why: 'In two months the department will look different, so a large improvement is then thrown away. Small improvements bring something at once. Someone from outside can keep track of the points, but not direct the people who must finish them. After the split the old plan no longer fits.',
         },
         {
-          q: 'Two directors walk a gemba walk through the factory on Monday. The shift leader says the floor suddenly looked spotless and nobody said anything. What should the walk have agreed?',
+          q: 'On Monday two directors walked round the work floor to see how the work goes (gemba walk). The shift leader says: “Everything was suddenly spotless and nobody said anything.” What should have been agreed beforehand?',
           options: [
             'That the directors give instructions on the spot, so the walk produces something',
             'That the walk is for learning, with questions instead of judgements',
@@ -4002,23 +4003,23 @@ export default {
           why: 'A directors’ gemba walk quickly becomes an inspection tour in which people tidy up and fall silent. Agree: the walk is for learning, walk with the line leader, ask questions instead of judging and give no instructions on the spot except for safety.',
         },
         {
-          q: 'Match each role in a kaizen event with what that person does around the event.',
+          q: 'A team spends four days improving a production line. Match each person and moment to what is needed from them then.',
           kind: 'match',
           pairs: [
             [
-              'Owner of the area',
-              'Frees up the people',
+              'The head of the line, beforehand',
+              'Makes sure the team members have no other work on those days',
             ],
             [
-              'Sponsor at the opening',
-              'Opens the event and protects the week',
+              'The sponsor, on the first morning',
+              'Says why this matters and that the team must be left in peace',
             ],
             [
-              'Sponsor at the close-out',
-              'Hears the proposals and decides as much as possible on the spot',
+              'The sponsor, on the last afternoon',
+              'Hears the proposals and says yes or no at once where possible',
             ],
           ],
-          why: 'The owner frees up, the sponsor opens and protects, and the sponsor decides at the close-out. That gives the team room and mandate.',
+          why: 'If team members are called away in between, nothing gets finished. If the sponsor says it matters, nobody dares to disturb them. And if the team gets no answer at the end, the proposals stay on a list and the work was for nothing.',
         },
         {
           q: 'Which things belong to a good follow-up list after a kaizen event? Select all that apply.',
@@ -4035,12 +4036,12 @@ export default {
             'One person owns the list afterwards',
             'For the first 30 days the team meets briefly once a week',
           ],
-          why: 'An owner and a date per action, one owner of the list and a fixed weekly moment keep the list alive. A yearly evaluation comes too late.',
+          why: 'After the event everyone goes back to their normal work, and then the rest is soon left undone. If one person asks every week how it is going, it does get done. By the end of the year nobody remembers what it was about.',
         },
       ],
       practice: [
         {
-          q: 'A department wants to hold an event for a failure that occurs twice a year. What do you say about that?',
+          q: 'A department wants a team to spend a week tackling a failure (kaizen event). The failure happens twice a year. What do you say about that?',
           options: [
             'Fine, an event of one week also solves rare failures',
             'Do it, but plan it in the week in which the failure usually occurs',
@@ -4048,7 +4049,7 @@ export default {
             'An event fits badly: this problem needs measurements over months',
           ],
           answer: 'An event fits badly: this problem needs measurements over months',
-          why: 'An event only sees what happens in a few days. A rare failure needs measurements over months, so you choose another approach.',
+          why: 'The failure will probably not occur that week, and then there is nothing to see. So write down for a few months what happens around the machine. A kaizen event fits problems you see every day.',
         },
       ],
       situation: {

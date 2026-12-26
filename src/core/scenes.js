@@ -94,16 +94,31 @@ export const SCENES = Object.freeze({
   'eng.reliability.functions': 'brand/scenes/eng.reliability.functions.webp',
   'eng.reliability.rcm': 'brand/scenes/eng.reliability.rcm.webp',
   'eng.reliability.program': 'brand/scenes/eng.reliability.program.webp',
+  'eng.reliability.assetmgmt': 'brand/scenes/eng.reliability.assetmgmt.webp',
+  'eng.reliability.mtbf': 'brand/scenes/eng.reliability.mtbf.webp',
+  'eng.reliability.availability': 'brand/scenes/eng.reliability.availability.webp',
+  'eng.reliability.spares': 'brand/scenes/eng.reliability.spares.webp',
+  'eng.reliability.lcc': 'brand/scenes/eng.reliability.lcc.webp',
+  'perf.data.record': 'brand/scenes/perf.data.record.webp',
+  'perf.data.routine': 'brand/scenes/perf.data.routine.webp',
+  'perf.data.method': 'brand/scenes/perf.data.method.webp',
+  'perf.data.burden': 'brand/scenes/perf.data.burden.webp',
+  'perf.data.error': 'brand/scenes/perf.data.error.webp',
+  'perf.data.twoway': 'brand/scenes/perf.data.twoway.webp',
+  'perf.data.goodenough': 'brand/scenes/perf.data.goodenough.webp',
+  'perf.data.ratings': 'brand/scenes/perf.data.ratings.webp',
 });
 
 export const FALLBACK_SCENE = 'brand/mountain.webp';
 
-// The round pictures of the start screen (192 px crops, made from the paintings). A subject to come (World knowledge) adds one line here.
+// The round pictures of the start screen (192 px crops, made from the paintings). World knowledge has no painting
+// yet: its circle is a crop of the mountain until brand/subjects/world.webp is replaced (briefs/world-paintings.md).
 export const SUBJECT_PICTURES = Object.freeze({
   speak: 'brand/subjects/speak.webp',
   eng: 'brand/subjects/eng.webp',
   pm: 'brand/subjects/pm.webp',
   perf: 'brand/subjects/perf.webp',
+  world: 'brand/subjects/world.webp',
 });
 
 // A subject's own painting, for its modules without one (before the mountain). Spreken: the village hall,
@@ -113,6 +128,7 @@ export const SUBJECT_SCENES = Object.freeze({
   eng: 'brand/scenes/eng.flow.takt.webp',
   pm: 'brand/scenes/pm.webp',
   perf: 'brand/scenes/perf.webp',
+  world: FALLBACK_SCENE,
 });
 
 export function sceneFor(moduleId, lessonId, scenes = SCENES) {

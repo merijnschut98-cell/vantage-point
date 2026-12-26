@@ -321,7 +321,7 @@ export function keepAside(store, state, at) {
 
 // What else of a person is in localStorage. `all` (erase everything): also copies set aside and the login.
 export function removeLeftovers(store, all) {
-  const mine = (k) => k === `${KEY}:backup` || k === 'vp-flame-grew' || k.startsWith('spraakwater:corrupt:') || k.startsWith('vp:testgen:')
+  const mine = (k) => k === `${KEY}:backup` || k === 'vp-flame-grew' || k.startsWith('spraakwater:corrupt:') || k.startsWith('vp:testgen:') || k === 'vp:test:kept'
     || (all && (k.startsWith(KEPT) || k.startsWith('sb-')));
   for (const k of keysOf(store).filter(mine)) drop(store, k);
 }
@@ -329,8 +329,9 @@ export function removeLeftovers(store, all) {
 // What happens when an account signs in, out, or meets someone else's progress.
 // write(state): keep it in memory and on the device, without queueing a sync; false when it could not be stored.
 // askWhose and confirmAccount: the two sheets. sync(): start a sync. say(key): a toast. restart(): load the page again.
+// settle(state): the state with the round that still waits on the cards after a take counted (core/round.js).
 // Between the write in startOver and the restart `closing` is true: the screens still hold the previous person's data.
-export function createAccounts({ store, getState, write, cloud, syncer, sync, recordings, askWhose, confirmAccount, say = () => {}, restart = () => {}, now = Date.now, wait = (ms) => new Promise((r) => { setTimeout(r, ms); }) }) {
+export function createAccounts({ store, getState, write, cloud, syncer, sync, recordings, settle = (s) => s, askWhose, confirmAccount, say = () => {}, restart = () => {}, now = Date.now, wait = (ms) => new Promise((r) => { setTimeout(r, ms); }) }) {
   let closing = false;
   let asking = null;
   // Later than every earlier change of hands, also when the clock was set back.
@@ -361,16 +362,22 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
   }
 
   // After the write in startOver, and at the next start when the app closed before it was done.
-  async function tidy() {
+  // atOnce: nothing of the next person is there yet, so every recording goes, also one made while the clock was ahead.
+  // A page that slept in between may wake up beside a tab in which the next person has been busy: it leaves both the
+  // state and the recordings alone, and the start that follows does the rest by the time.
+  async function tidy(atOnce = false) {
     const mark = getState().settings.leftovers;
     if (!mark || !Number.isFinite(mark.at)) return;
+    const slept = () => atOnce && Math.abs(now() - mark.at) > 10000;
+    if (slept()) return;
     removeLeftovers(store, mark.all === true);
     if (mark.all) set({ leftovers: { at: mark.at } });
     if (recordings.available) {
-      const list = await recordings.list();
-      const old = list.filter((r) => r.ts < mark.at);
+      const list = await recordings.read();
+      if (slept() || (!list && !atOnce)) return; // done at the next start
+      const old = atOnce ? [] : list.filter((r) => r.ts < mark.at);
       let done = true;
-      if (old.length === list.length) done = await recordings.clear();
+      if (atOnce || old.length === list.length) done = await recordings.clear();
       else for (const r of old) done = (await recordings.remove(r.id)) && done;
       if (!done) return; // tried again at the next start
     }
@@ -389,7 +396,7 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
       return false;
     }
     if (email === '' && login) await Promise.race([cloud.signOut(), wait(3000)]);
-    await Promise.race([tidy(), wait(3000)]);
+    await Promise.race([tidy(true), wait(3000)]);
     restart();
     return true;
   }
@@ -407,8 +414,9 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
   async function decide(email, verified) {
     const from = ownerOf(getState());
     let answer = verified ? 'yes' : null;
-    if (from !== '' && hasProgress(getState())) {
-      answer = await askWhose({ email, owner: from === UNKNOWN ? '' : from, stored: isStored(getState()) });
+    const here = settle(getState());
+    if (from !== '' && hasProgress(here)) {
+      answer = await askWhose({ email, owner: from === UNKNOWN ? '' : from, stored: isStored(here) });
     } else if (!verified) answer = (await confirmAccount(email)) ? 'yes' : 'no';
     if (answer === 'yes') answer = from === '' || from === UNKNOWN ? 'add' : 'fresh';
     if (answer !== 'add' && answer !== 'fresh') {
@@ -417,12 +425,13 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
       return 'no';
     }
     // Read again: the state may have moved while the question was open.
-    const s = getState();
+    const before = getState();
+    const s = settle(getState());
     const known = from !== '' && from !== UNKNOWN;
     // Nothing has changed then, and the other account does not stay signed in on top of it.
     const giveUp = async () => { await off(); say('whoseFailed'); return 'failed'; };
     if (hasProgress(s) && !isStored(s) && (answer === 'fresh' || known) && !keepAside(store, s, now())) return giveUp();
-    const ok = answer === 'fresh' ? await startOver(email) : claim(email, true) || (write(s), false);
+    const ok = answer === 'fresh' ? await startOver(email) : claim(email, true) || (write(before), false);
     if (!ok) return giveUp();
     if (answer === 'add') await sync();
     return answer;

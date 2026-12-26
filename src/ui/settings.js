@@ -273,6 +273,7 @@ export function renderSettings(app, _params, root) {
             class: 'btn btn-danger small',
             onclick: () => { if (window.confirm(t('resetConfirm', app.accounts.kept().map((k) => k.owner), app.accounts.unsaved()))) app.accounts.erase(); },
           }, t('resetData'))),
+        h('p', { class: 'muted small' }, t('exportNoKey')),
         importArea),
       // Inside main, whose bottom padding keeps it above the fixed nav bar.
       versionLine),

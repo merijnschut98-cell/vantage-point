@@ -1,169 +1,169 @@
 WEBVTT
 
 1
-00:00:00.835 --> 00:00:04.968
+00:00:00.834 --> 00:00:04.980
 Dit is een lasrobotcel, een afgeschermde ruimte waarin een robot last.
 
 2
-00:00:05.931 --> 00:00:10.099
+00:00:05.955 --> 00:00:10.041
 Het hart is een robotarm met zes assen, met een MAG-toorts op de pols.
 
 3
-00:00:11.101 --> 00:00:13.818
+00:00:11.033 --> 00:00:13.785
 Erachter staan de stroombron en het draadaanvoerapparaat.
 
 4
-00:00:14.508 --> 00:00:17.457
+00:00:14.481 --> 00:00:17.430
 De stroombron levert de lasstroom en het draadaanvoerapparaat
 
 5
-00:00:17.515 --> 00:00:19.767
+00:00:17.465 --> 00:00:19.822
 duwt de draad van een haspel of vat naar de toorts.
 
 6
-00:00:20.741 --> 00:00:22.088
+00:00:20.795 --> 00:00:22.142
 De robot volgt een programma.
 
 7
-00:00:22.751 --> 00:00:23.875
+00:00:22.791 --> 00:00:23.913
 Dat is een reeks punten,
 
 8
-00:00:24.142 --> 00:00:27.312
+00:00:24.169 --> 00:00:27.489
 met per las de instellingen zoals draadsnelheid en lassnelheid.
 
 9
-00:00:28.597 --> 00:00:30.176
+00:00:28.771 --> 00:00:30.338
 Het werkstuk zit in een lasmal (welding fixture),
 
 10
-00:00:30.466 --> 00:00:34.471
+00:00:30.629 --> 00:00:34.704
 een opspanmal met aanslagen en klemmen die alle delen op de juiste plek houdt.
 
 11
-00:00:35.453 --> 00:00:39.052
+00:00:35.676 --> 00:00:39.135
 De mal staat vaak op een positioner, een draai- of kanteltafel.
 
 12
-00:00:39.700 --> 00:00:43.067
+00:00:39.800 --> 00:00:43.213
 Die draait het werkstuk zo dat de robot zoveel mogelijk vlak kan lassen,
 
 13
-00:00:43.404 --> 00:00:45.331
+00:00:43.538 --> 00:00:45.372
 de makkelijkste en snelste positie.
 
 14
-00:00:46.300 --> 00:00:49.644
+00:00:46.349 --> 00:00:49.774
 Veel cellen hebben twee stations, een draaitafel met twee kanten.
 
 15
-00:00:50.317 --> 00:00:53.823
+00:00:50.472 --> 00:00:54.106
 De operator laadt de ene kant terwijl de robot op de andere last.
 
 16
-00:00:54.823 --> 00:00:57.052
+00:00:55.103 --> 00:00:57.297
 Neem een cel die frames last voor bedbodems.
 
 17
-00:00:57.729 --> 00:01:02.489
+00:00:57.977 --> 00:01:02.865
 De robot last 6 minuten per frame, de operator heeft 4 minuten nodig om te laden,
 
 18
-00:01:02.721 --> 00:01:05.194
+00:01:03.086 --> 00:01:05.489
 en het draaien van de tafel kost 0,3 minuut.
 
 19
-00:01:06.197 --> 00:01:08.496
+00:01:06.490 --> 00:01:08.800
 Met één station wacht de robot tijdens het laden.
 
 20
-00:01:09.151 --> 00:01:12.321
+00:01:09.450 --> 00:01:12.608
 Dat is 10 minuten per frame, dus 6 frames per uur.
 
 21
-00:01:13.255 --> 00:01:16.367
+00:01:13.550 --> 00:01:16.615
 Met twee stations laadt de operator terwijl de robot last.
 
 22
-00:01:17.056 --> 00:01:21.038
+00:01:17.303 --> 00:01:21.355
 Dat is 6,3 minuten per frame, en 9,5 frames per uur.
 
 23
-00:01:21.994 --> 00:01:25.566
+00:01:22.306 --> 00:01:25.812
 Dat is zo’n 59 procent meer output met dezelfde robot.
 
 24
-00:01:26.323 --> 00:01:27.960
+00:01:26.555 --> 00:01:28.192
 Duurt het laden langer dan het lassen,
 
 25
-00:01:28.204 --> 00:01:31.545
+00:01:28.436 --> 00:01:31.821
 dan wacht de robot op de operator en helpt een tweede station niet meer.
 
 26
-00:01:32.780 --> 00:01:34.777
+00:01:33.052 --> 00:01:35.026
 Naast de robot staat een toortsreiniging (torch cleaning station).
 
 27
-00:01:35.484 --> 00:01:38.363
+00:01:35.726 --> 00:01:38.501
 Daar laat de robot de spatten uit het gasmondstuk ruimen,
 
 28
-00:01:38.723 --> 00:01:41.382
+00:01:38.849 --> 00:01:41.589
 anti-spat erop spuiten en de draad op lengte knippen.
 
 29
-00:01:42.046 --> 00:01:45.703
+00:01:42.261 --> 00:01:45.965
 Zonder die reiniging raakt de gasstroom verstoord en krijg je porositeit,
 
 30
-00:01:45.935 --> 00:01:47.270
+00:01:46.174 --> 00:01:47.556
 gasbelletjes in de las.
 
 31
-00:01:48.261 --> 00:01:50.037
+00:01:48.537 --> 00:01:50.348
 Lassen geeft rook en fel uv-licht.
 
 32
-00:01:50.715 --> 00:01:53.908
+00:01:51.028 --> 00:01:54.174
 Afzuiging (fume extraction) boven de cel of aan de toorts haalt de lasrook weg,
 
 33
-00:01:54.256 --> 00:01:56.845
+00:01:54.557 --> 00:01:57.146
 en lasgordijnen of dichte panelen houden het licht binnen.
 
 34
-00:01:57.805 --> 00:01:58.769
+00:01:58.102 --> 00:01:59.054
 Dan de veiligheid.
 
 35
-00:01:59.464 --> 00:02:03.063
+00:01:59.728 --> 00:02:03.281
 Een hek rond de cel, en deuren met een schakelaar die de robot stopt.
 
 36
-00:02:03.756 --> 00:02:05.544
+00:02:03.968 --> 00:02:05.744
 Bij het laadstation staat een lichtscherm (light curtain),
 
 37
-00:02:05.753 --> 00:02:07.796
+00:02:05.965 --> 00:02:08.043
 een gordijn van onzichtbare lichtstralen.
 
 38
-00:02:08.485 --> 00:02:11.527
+00:02:08.699 --> 00:02:11.728
 Breekt iemand een straal, dan stopt de beweging aan die kant.
 
 39
-00:02:12.539 --> 00:02:14.048
+00:02:12.737 --> 00:02:14.316
 Een consultant meet hier drie dingen.
 
 40
-00:02:14.742 --> 00:02:16.913
+00:02:14.994 --> 00:02:17.167
 Hoeveel van de cyclustijd brandt de boog echt?
 
 41
-00:02:17.626 --> 00:02:18.735
+00:02:17.868 --> 00:02:18.985
 Hoe lang laadt de operator?
 
 42
-00:02:19.468 --> 00:02:22.150
+00:02:19.725 --> 00:02:22.315
 En wacht de robot op de mens, of de mens op de robot?

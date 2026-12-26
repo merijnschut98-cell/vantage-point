@@ -19,9 +19,33 @@ Lessons from the last passes. Every rewritten slot must avoid each of these; che
 - Lengthening a distractor to rebalance a key must not produce filler Dutch ("samen met elkaar", "een langere verlenging"). Rewrite the option instead.
 - CORRECTION (22 Dec): lesson mc options are NOT shuffled on a learner's first run; flashquiz.js:172 shows them in authored order (only the 'again' series reorders). So the key's POSITION matters: spread keys over positions 1-4 across a module, never mostly first. Check with scratchpad/keypos.mjs.
 
+## Clear in one reading (Merijn, 24 December: "zo vaag dat je er amper van leert")
+
+A question also comes back without its lesson: in "Dit ken ik al", in "Ophalen" and in later reviews. Then he sees this one card and nothing else. A question is clear when someone who has not just read the lesson understands it in one reading:
+
+1. **The scene is on the card.** Who am I, what is going on, what is the problem? One or two sentences. Nothing from the lesson's story: no team names, no "the theory", "the list", "the map", "family A".
+2. **The last sentence asks one thing,** and says what to give: a cause, a next step, a sentence to say, a share. Not "How do you record that?" but "What do you write down in your investigation?".
+3. **Whole sentences, as you would say them to a colleague.** No notes with a colon or semicolon, no figures in a row without saying what they count.
+4. **No word or abbreviation that only the lesson explains,** unless the question is about that word. Then say in a few words what it is for.
+5. **It is clear what every "it", "he" and "that" points to.**
+6. **Options say what someone does, says or sees,** with the reason; a label ("Likely", "As a theory") is not enough.
+7. **The feedback teaches the point on its own:** why this is so, and what it helps you do. Also for someone who sees only this card.
+8. **Clear is not long:** about 45 words at most in the question. Take out every detail that does not change the answer.
+9. **Clear is not easy:** the scene does not give the answer. After rewriting, read question and options again: does one option repeat the question?
+10. **Everything in the scene has a job, and the right answer follows from it.** Someone who knows the subject but not this lesson can say in one sentence why the answer is right. If you have to fill in the link yourself, it is missing on the card.
+
+Before and after (Dutch, because the reading is done in Dutch):
+
+- Easy sentences, still not clear (two readers let it through, Merijn did not). Before: "Je project staat op groen, maar je werkt ’s avonds door. Welk teken wijst het sterkst op scope creep?", answer "Nieuwe mensen aan tafel en een doelzin die verschuift". After: "Volgens de planning loopt je project op schema, maar je komt elke week uren tekort. Je vermoedt scope creep: er komt ongemerkt werk bij dat niemand heeft afgesproken. Wat wijst daar het sterkst op?", answer "Er schuiven nieuwe mensen aan met wensen, en het doel wordt ruimer".
+- Before: "De theorie is: ontwerp is onderbezet, dus de wachttijd groeit met de rij. Wat zou je zien als dit niet waar is?" After: "Je denkt dat aanvragen lang blijven liggen omdat de ontwerpafdeling te weinig mensen heeft. Als dat klopt, wachten aanvragen langer als er meer tegelijk liggen. Je kijkt het na in de cijfers. Wat zou laten zien dat je ongelijk hebt?" The right option was "De wachttijd voor ontwerp verandert niet met het aantal openstaande aanvragen in de rij" and is now "Aanvragen wachten even lang, of er nu veel liggen of weinig".
+- Before: "In de vergadering zegt het hoofd planning: 'In twintig jaar is het altijd de formulieren geweest.' Hoe noteer je dat?" After: "Je onderzoekt waarom aanvragen te laat zijn. Het hoofd planning weet het zeker: 'Al twintig jaar ligt het aan slecht ingevulde formulieren.' Cijfers heeft hij niet. Wat schrijf je op in je onderzoek?" The right option was "Als theorie met een toets erbij, tot data laten zien dat het klopt" and is now "Dat de formulieren de oorzaak kunnen zijn, en hoe je dat gaat nakijken".
+- Before: "Zet de lagen van de trechter op volgorde, van boven naar beneden." After: "Je zoekt de oorzaak van een probleem: van een lange lijst ideeën naar één oplossing. Zet de stappen in de goede volgorde."
+
+How to check it (a cold reading) and how to repair a module: `docs/superpowers/content/briefs/clear-questions.md`.
+
 ## Card length (24 December)
 
-At most 90 words on a read card, 120 in an example and in its answer, 60 in an explanation, in nl and en. `node scripts/cardwords.mjs --over` lists the long ones; `npm test` fails on a new one. Over the limit: cut what teaches nothing or make a second card; never turn sentences into notes. When a listed text comes within the limit, remove its line from `tests/fixtures/long-cards-pending.json`; never add one.
+At most 90 words on a read card, 120 in an example and in its answer, 60 in an explanation, in nl and en. `node scripts/cardwords.mjs --over` lists the long ones; `npm test` fails on a new one. Over the limit: cut what teaches nothing or make a second card (an example: `split:` with the first words of card 2, in nl and en; card 1 ends with a whole sentence, card 2 names what it is about and reads on its own); never turn sentences into notes. When a listed text comes within the limit, remove its line from `tests/fixtures/long-cards-pending.json`; never add one.
 
 ## Added 22 Dec: lessons from the reviews of the first performance topics
 1. Say each spoken line aloud as that person. Rewrite lines that describe the conversation instead of taking part in it.
@@ -94,3 +118,7 @@ A model, framework or format that a lesson introduces gets its known picture, re
 - A disputed or often misread model says so on the back, in one line.
 - No picture twice: if the read card already draws the model, that drawing moves to the card.
 - No card on purpose? Say why in `noModel`. The checker only warns.
+
+## When a wrong option is too weak (24 Dec, from the check of 94 Projecten questions)
+
+Read only the question and the option, not the lesson. An option is weak when it contradicts the question, gives itself away ("nog voordat je zelf rustig bent"), is about something else, or nobody would say it aloud in a meeting. One weak option in four is fine; two means a rewrite. "People really do this" is no reason for a `lintOk`: say why someone would think it answers this question (a `lintOk` switches off every lint rule for that question). Good wrong options are a neighbouring idea from the same lesson, the right step at the wrong moment, or the right thing for the wrong reason. Then try to defend the option to an expert: if you can, change it or add the missing fact to the question. The writer of an option does not judge it; a fresh reader does.
