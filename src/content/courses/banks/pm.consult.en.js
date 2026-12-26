@@ -507,10 +507,10 @@ export default {
         'The story without names: nobody will recognise them',
         'You keep quiet on a former client; the work did not fit',
         'The whole story: you\'re gone and the facts hold',
-        'Tell it off the record, if he promises not to publish'
+        'Just say: “ask them, I had my reasons”'
       ],
       answer: 'You keep quiet on a former client; the work did not fit',
-      why: 'Confidentiality does not end when you leave. Without names readers often guess who it is, and \'off the record\' protects nothing once said. Short and neutral keeps you and the client safe.'
+      why: 'Confidentiality does not end when you leave. Without names readers often guess who it is, and \'off the record\' protects nothing once said. A meaningful hint damages them too. Short and neutral keeps you and the client safe.'
     },
     {
       id: 'b30',

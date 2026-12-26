@@ -504,10 +504,10 @@ export default {
         'Vertellen zonder namen: de klant blijft onherkenbaar',
         'Over een oud-klant zwijg je; de opdracht paste niet',
         'Het hele verhaal: je bent weg en de feiten kloppen',
-        'Vertellen off the record, als hij belooft het niet te publiceren'
+        'Alleen zeggen: “vraag het hen, ik had mijn redenen”'
       ],
       answer: 'Over een oud-klant zwijg je; de opdracht paste niet',
-      why: 'Vertrouwelijkheid stopt niet als je weg bent. Ook zonder namen raden lezers vaak wie het is, en ‘off the record’ beschermt niets zodra je het zei. Kort en neutraal houdt jou en de klant veilig.'
+      why: 'Vertrouwelijkheid stopt niet als je weg bent. Ook zonder namen raden lezers vaak wie het is, en ‘off the record’ beschermt niets zodra je het zei. Ook een veelzeggende hint schaadt hen. Kort en neutraal houdt jou en de klant veilig.'
     },
     {
       id: 'b30',
