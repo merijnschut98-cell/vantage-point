@@ -123,7 +123,7 @@ export default {
           q: 'In de koperdraad van een transformator gaat energie verloren als warmte. Vandaag levert hij half zoveel stroom als hij aankan. Hoeveel gaat er in het koper verloren, vergeleken met vol gebruik?',
           options: ['Evenveel', 'De helft', 'Een kwart', 'Twee keer zoveel'],
           answer: 'Een kwart',
-          why: 'Het verlies in het koper groeit met de stroom maal zichzelf. De helft maal de helft is een kwart. Andersom werkt het ook: bij twee keer zoveel stroom is het verlies vier keer zo groot. Daarom wordt een drukke transformator zo snel heet.',
+          why: 'Het verlies in het koper (het belastingverlies) groeit met de stroom maal zichzelf. De helft maal de helft is een kwart. Andersom werkt het ook: bij twee keer zoveel stroom is het verlies vier keer zo groot. Daarom wordt een drukke transformator zo snel heet.',
         },
         {
           q: 'Op het gegevensblad van een transformator staan vier woorden. Wat betekenen ze?',
@@ -137,7 +137,7 @@ export default {
           why: '“Nullast” betekent dat niemand stroom gebruikt; toch blijft de ijzeren kern dan energie kosten. “Belasting” is het verbruik van klanten: hoe drukker, hoe meer warmte in het koper. Dyn5 is een code die moet kloppen als je twee transformatoren met elkaar verbindt.',
         },
         {
-          q: 'In een huisje langs de straat maakt een transformator van 10.000 volt 400 volt voor de huizen. Wat klopt er over hem? Kies alle juiste antwoorden.',
+          q: 'In een netstation (transformatorhuisje) langs de straat maakt een transformator van 10.000 volt 400 volt voor de huizen. Wat klopt er over hem? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Aan de kant van 400 volt loopt veel meer stroom', 'Er komt bijna evenveel vermogen uit als erin gaat', '’s Nachts, zonder verbruik, verliest hij geen energie', 'Zijn kern is van massief koper, niet van ijzer', 'Hij bromt zachtjes, ook als er niets mis is'],
           answers: ['Aan de kant van 400 volt loopt veel meer stroom', 'Er komt bijna evenveel vermogen uit als erin gaat', 'Hij bromt zachtjes, ook als er niets mis is'],
@@ -146,10 +146,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Aan het eind van een lange straat is de spanning op winteravonden te laag. De transformator kan een stand hoger, maar moet daarvoor even uit. Wat doe je eerst?',
+          q: 'Aan het eind van een lange straat is de spanning op winteravonden te laag. De transformator kan een stand hoger (met de aftakschakelaar), maar moet daarvoor even uit. Wat doe je eerst?',
           options: ['Meten hoe laag het wordt, en dan de stap plannen en klanten waarschuwen', 'Vandaag nog een stand hoger zetten: het is zo gebeurd', 'Een grotere transformator plaatsen, want die geeft een hogere spanning', 'De klanten vragen om op winteravonden minder stroom te gebruiken'],
           answer: 'Meten hoe laag het wordt, en dan de stap plannen en klanten waarschuwen',
-          why: 'Een stand hoger geldt ook in de zomer, als zonnepanelen de spanning al omhoog duwen. Zonder meting ruil je misschien het ene probleem voor het andere. En omdat de transformator uit moet, zit het hele huisje even zonder stroom. Dat kondig je aan.',
+          why: 'Een stand hoger geldt ook in de zomer, als zonnepanelen de spanning al omhoog duwen. Zonder meting ruil je misschien het ene probleem voor het andere. En omdat de transformator uit moet, zitten al zijn klanten even zonder stroom. Dat kondig je aan.',
         },
       ],
       situation: {
@@ -269,7 +269,7 @@ export default {
       said: 'Wat engineers zeggen: “Zet er een 630 in, Dyn5, vier procent. Het LS-rek neemt zes kabels.”',
       recall: [
         {
-          q: 'Een huisje langs de straat krijgt een transformator met 2,5 keer zoveel vermogen. De spanning naar de huizen blijft 400 volt. Wat betekent dat voor de kabels en zekeringen naar de huizen?',
+          q: 'Een netstation (transformatorhuisje) langs de straat krijgt een transformator met 2,5 keer zoveel vermogen. De spanning naar de huizen blijft 400 volt. Wat betekent dat voor de kabels en zekeringen naar de huizen?',
           options: ['Er kan 2,5 keer meer stroom lopen, dus controleer of ze dat aankunnen', 'Niets, want die kabels hangen af van de kant met 10.000 volt', 'De spanning wordt 2,5 keer hoger, dus ze hebben dikkere isolatie nodig', 'Er loopt minder stroom, want het vermogen wordt over meer kabels verdeeld'],
           answer: 'Er kan 2,5 keer meer stroom lopen, dus controleer of ze dat aankunnen',
           hint: 'De spanning blijft 400 V. Vraag je af wat er dan anders moet zijn om meer vermogen door te laten.',
@@ -279,7 +279,7 @@ export default {
           q: 'Een transformator wordt vervangen door een grotere van hetzelfde soort. Vlak erachter ontstaat kortsluiting. Hoeveel stroom loopt er dan, vergeleken met de oude transformator?',
           options: ['Evenveel, want de spanning blijft 400 volt', 'Minder, want een grotere heeft meer weerstand', 'Evenveel, want beide zijn van hetzelfde soort', 'Meer, want een grotere kan ook meer stroom leveren'],
           answer: 'Meer, want een grotere kan ook meer stroom leveren',
-          why: 'Hoe groter de transformator, hoe meer stroom hij bij kortsluiting door de fout jaagt. Van 400 naar 630 kVA is dat ruim anderhalf keer zoveel. Controleer dus of de zekeringen en schakelaars die hogere stroom kunnen afbreken.',
+          why: 'Hoe groter de transformator, hoe meer stroom hij bij kortsluiting door de fout jaagt, als de uk (kortsluitspanning) gelijk is. Van 400 naar 630 kVA is dat ruim anderhalf keer zoveel. Controleer dus of de zekeringen en schakelaars die hogere stroom kunnen afbreken.',
         },
         {
           q: 'Op een transformator voor een woonwijk staat “Dyn5”. Dat is een code voor hoe hij binnenin is aangesloten. De letter n staat voor “nul”. Wat betekent die n voor de huizen?',
@@ -291,25 +291,25 @@ export default {
           q: 'Een planner bepaalt hoe groot de transformator voor een nieuwe wijk moet zijn. Hij telt niet op wat ieder huis hoogstens mag gebruiken. Waarom niet?',
           options: ['Een huis gebruikt ook op de drukste avond minder dan 1 kVA', 'Wat een huis mag gebruiken, staat te hoog in de wet', 'Een transformator kan dagenlang het dubbele leveren', 'De huizen gebruiken niet op hetzelfde moment veel stroom'],
           answer: 'De huizen gebruiken niet op hetzelfde moment veel stroom',
-          why: 'Als jij kookt, staat de buurman misschien net onder de douche en laadt niemand een auto. Op het drukste moment gebruikt de wijk dus veel minder dan alle maxima bij elkaar. Reken je met de som, dan koop je een veel te grote transformator.',
+          why: 'Als jij kookt, staat de buurman misschien net onder de douche en laadt niemand een auto. Op het drukste moment gebruikt de wijk dus veel minder dan alle maxima bij elkaar. Dat heet gelijktijdigheid. Reken je met de som, dan koop je een veel te grote transformator.',
         },
         {
-          q: 'In een transformatorhuisje langs de straat zitten vier onderdelen. Wat doet elk onderdeel?',
+          q: 'In een netstation (transformatorhuisje) langs de straat zitten vier onderdelen. Wat doet elk onderdeel?',
           kind: 'match',
           pairs: [
-            ['Schakelkast (RMU)', 'Schakelt de kabels van 10.000 volt aan en uit'],
+            ['Schakelinstallatie (RMU)', 'Schakelt de kabels van 10.000 volt aan en uit'],
             ['Transformator', 'Maakt van 10.000 volt 400 volt'],
             ['Rek met zekeringen (LS-rek)', 'Beveiligt de kabels naar de huizen, elk apart'],
             ['Luchtroosters', 'Laten de warmte naar buiten'],
           ],
-          why: 'De stroom volgt deze weg: binnen via de schakelkast, door de transformator, en via het rek naar de straten. Heeft één straat kortsluiting, dan valt zo die ene zekering uit en blijft de rest aan. De roosters zijn nodig omdat een transformator warm wordt.',
+          why: 'De stroom volgt deze weg: binnen via de schakelinstallatie, door de transformator, en via het rek naar de straten. Heeft één straat kortsluiting, dan valt zo die ene zekering uit en blijft de rest aan. De roosters zijn nodig omdat een transformator warm wordt.',
         },
         {
-          q: 'Je loopt langs een transformatorhuisje in een woonwijk. Wat wijst erop dat er iets niet in orde is? Kies alle juiste antwoorden.',
+          q: 'Je loopt langs een netstation (transformatorhuisje) in een woonwijk. Wat wijst erop dat er iets niet in orde is? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De transformator bromt dag en nacht zacht en gelijkmatig', 'De luchtroosters zijn dichtgezet', 'Op koude avonden slaan er zekeringen door', 'Het transformatorhuisje is grijs, met luchtroosters in de deur'],
+          options: ['De transformator bromt dag en nacht zacht en gelijkmatig', 'De luchtroosters zijn dichtgezet', 'Op koude avonden slaan er zekeringen door', 'Het is een grijs gebouwtje met luchtroosters in de deur'],
           answers: ['De luchtroosters zijn dichtgezet', 'Op koude avonden slaan er zekeringen door'],
-          why: 'Zonder lucht kan de transformator zijn warmte niet kwijt en slijt hij sneller. Zekeringen die op koude avonden doorslaan, betekenen dat de straat meer stroom vraagt dan het huisje aankan. Brommen hoort erbij: dat doet het magneetveld.',
+          why: 'Zonder lucht kan de transformator zijn warmte niet kwijt en slijt hij sneller. Zekeringen die op koude avonden doorslaan, betekenen dat de straat meer stroom vraagt dan het station aankan. Brommen hoort erbij: dat doet het magneetveld.',
         },
       ],
       practice: [
@@ -352,7 +352,7 @@ export default {
           q: 'Een transformator staat dag en nacht aan, maar levert meestal een kwart van wat hij aankan. Waar gaat over een heel jaar de meeste energie verloren?',
           options: ['In de schakelaar die de spanning van de transformator bijstelt', 'In de ijzeren kern van de transformator', 'In de ventilatoren die de transformator koelen', 'In het koper van de transformator'],
           answer: 'In de ijzeren kern van de transformator',
-          why: 'De kern kost dag en nacht evenveel. Het koper kost vooral energie als het druk is: bij een kwart van de stroom nog maar een zestiende van het verlies op vol vermogen. In een rustige straat loont het dus om een zuinige kern te kopen.',
+          why: 'De kern kost dag en nacht evenveel (nullastverlies). Het koper kost vooral energie als het druk is (belastingverlies): bij een kwart van de stroom nog maar een zestiende van het verlies op vol vermogen. In een rustige straat loont het dus om een zuinige kern te kopen.',
         },
       ],
       parts: [
@@ -449,7 +449,7 @@ export default {
           q: 'In een straat komen veel warmtepompen. Door de transformator loopt nu twee keer zoveel stroom. Hij verliest energie in zijn ijzeren kern en in zijn koperdraad. Wat gebeurt er met die verliezen?',
           options: ['De kern blijft gelijk, het koper verliest vier keer zoveel', 'Kern en koper verliezen allebei twee keer zoveel', 'De kern verliest twee keer zoveel, het koper blijft gelijk', 'Kern en koper blijven gelijk, hij wordt wat warmer'],
           answer: 'De kern blijft gelijk, het koper verliest vier keer zoveel',
-          why: 'De kern werkt door de spanning, en die verandert niet. In het koper groeit het verlies met de stroom maal zichzelf: twee keer twee is vier. Die warmte moet weg, en daarom is een drukkere straat zwaar voor een transformator.',
+          why: 'De kern werkt door de spanning, en die verandert niet: dat is het nullastverlies. In het koper groeit het belastingverlies met de stroom maal zichzelf: twee keer twee is vier. Die warmte moet weg, en daarom is een drukkere straat zwaar voor een transformator.',
         },
         {
           lintOk: 'Ook een bedrag per kW en ook over de levensduur te rekenen; het gaat om verlies, niet om onderhoud.',
@@ -481,7 +481,7 @@ export default {
           kind: 'all',
           options: ['Toch kiezen op de laagste aankoopprijs', 'Het verlies van de kern rekenen over een heel jaar', 'Rekenen met een energieprijs van jaren geleden', 'Nagaan of de winnaar ook wint als energie duurder wordt', 'Verlies in het koper even zwaar tellen als in de kern'],
           answers: ['Toch kiezen op de laagste aankoopprijs', 'Rekenen met een energieprijs van jaren geleden', 'Verlies in het koper even zwaar tellen als in de kern'],
-          why: 'De kern verliest elk uur energie, het koper vooral in de drukke uren. Tel je ze even zwaar, dan lijkt het koper te duur. Een oude prijs maakt verlies juist te goedkoop. En wie op aankoopprijs kiest, betaalt het verschil later tientallen jaren lang.',
+          why: 'De kern verliest elk uur energie (nullastverlies), het koper vooral in de drukke uren (belastingverlies). Tel je ze even zwaar, dan lijkt het koper te duur. Een oude prijs maakt verlies juist te goedkoop. En wie op aankoopprijs kiest, betaalt het verschil later tientallen jaren lang.',
         },
       ],
       practice: [
@@ -610,7 +610,7 @@ export default {
           why: 'Hoe drukker de straat en hoe langer of dunner de kabel, hoe meer er onderweg verloren gaat. Daar kun je dus op twee manieren iets aan doen: minder stroom tegelijk door de kabel, of een dikkere of kortere kabel.',
         },
         {
-          q: 'In een straat vol zonnepanelen is de spanning ’s zomers te hoog. Een monteur zet de transformator een stand lager. Die stand blijft het hele jaar zo staan. Wat is het risico?',
+          q: 'In een straat vol zonnepanelen is de spanning ’s zomers te hoog. Een monteur zet de aftakschakelaar van de transformator een stand lager. Die stand blijft het hele jaar zo staan. Wat is het risico?',
           options: ['Op zonnige middagen wordt de spanning nog hoger', 'Op winteravonden wordt de spanning aan het eind te laag', 'De transformator verliest zonder verbruik meer energie', 'De spanning in de drie fasen raakt uit de pas'],
           answer: 'Op winteravonden wordt de spanning aan het eind te laag',
           why: '’s Winters is het omgekeerd: warmtepompen en lampen trekken stroom, en de spanning zakt richting het eind van de straat. Begin je dan een stand lager, dan kan ze onder de grens van 207 volt komen. Kijk dus naar zomer én winter.',
@@ -632,7 +632,7 @@ export default {
           kind: 'match',
           pairs: [
             ['Een dikkere kabel', 'Geeft de stroom minder weerstand op dezelfde afstand'],
-            ['Een extra transformatorhuisje dichterbij', 'Maakt de afstand korter die de stroom moet afleggen'],
+            ['Een extra netstation dichterbij', 'Maakt de afstand korter die de stroom moet afleggen'],
             ['Een transformator die zichzelf bijstelt', 'Zet de spanning voor alle straten tegelijk hoger of lager'],
             ['Zonnepanelen die bijsturen (Q(U)-regeling)', 'Drukt de spanning een beetje als die te hoog wordt'],
           ],
@@ -646,7 +646,7 @@ export default {
           why: '’s Winters loopt de stroom de straat in en gaat er onderweg spanning verloren. ’s Zomers loopt hij eruit en stijgt ze juist. De spanning mag 10% afwijken. Om ruimte te hebben voor het verlies onderweg begint een transformator iets hoger, op zo’n 240 volt.',
         },
         {
-          q: 'In een straat schakelen zonnepanelen zichzelf uit, omdat de spanning te hoog is. Een monteur wil de transformator een stand lager zetten, voor het hele jaar. Wat moet je eerst meten?',
+          q: 'In een straat schakelen zonnepanelen zichzelf uit, omdat de spanning te hoog is. Een monteur wil de transformator een stand (aftakking) lager zetten, voor het hele jaar. Wat moet je eerst meten?',
           options: ['De spanning aan het eind van de straat, een heel jaar lang', 'De spanning bij de transformator, op één zonnige middag', 'Het vermogen van de zonnepanelen in de straat', 'Het stroomverbruik van de straat in een jaar'],
           answer: 'De spanning aan het eind van de straat, een heel jaar lang',
           why: 'De nieuwe stand geldt ook op winteravonden, als de spanning juist laag is. Je wilt dus het hoogste én het laagste punt van het jaar weten, op de plek waar het het ergst is: het eind van de straat. Meet daar elke fase apart, want ze kunnen verschillen.',
@@ -656,7 +656,7 @@ export default {
         {
           q: 'In een lange straat vol zonnepanelen wordt de spanning te hoog. Een dikkere kabel is duur. Een collega wil de zonnepanelen zelf laten bijsturen met blindvermogen (Q(U)-regeling). Wat is de beste reactie?',
           kind: 'best',
-          options: ['Dat helpt in een straat maar een beetje: reken eerst uit of het genoeg is', 'Doe het meteen, en kijk na één zomer of het genoeg hielp', 'Doe het niet, want zonnepanelen mogen in een straat niet bijsturen', 'Zet liever de transformator twee standen lager'],
+          options: ['Dat helpt in een straat maar een beetje: reken eerst uit of het genoeg is', 'Doe het meteen, en kijk na één zomer of het genoeg hielp', 'Doe het niet, want zonnepanelen mogen in een straat niet bijsturen', 'Zet liever de transformator twee standen (aftakkingen) lager'],
           answer: 'Dat helpt in een straat maar een beetje: reken eerst uit of het genoeg is',
           close: 'Doe het meteen, en kijk na één zomer of het genoeg hielp',
           why: 'Een straatkabel heeft vooral weerstand, en daar doet blindvermogen weinig mee. In deze lange, volle straat is het misschien te weinig, dus reken eerst. Meteen proberen is goed als de spanning maar net te hoog wordt. Twee standen lager geeft ’s winters te weinig spanning.',
@@ -781,13 +781,13 @@ export default {
           options: ['Klopt: het papier ligt in de olie, dus het is even warm', 'Klopt: op een koele dag blijft het koper zo koel als de buitenkant', 'Klopt niet: het koper is heter dan de olie, en daar zit het papier', 'Klopt niet: het papier slijt door trillen, ook in koele olie'],
           answer: 'Klopt niet: het koper is heter dan de olie, en daar zit het papier',
           hint: 'Bedenk waar het papier zit en wat de meter meet.',
-          why: 'De warmte ontstaat in het koper en gaat pas daarna naar de olie. Vlak bij het koper is het dus het heetst, en precies daar zit het papier. De thermometer in de olie ziet dat niet. Vraag dus hoe heet het heetste punt is.',
+          why: 'De warmte ontstaat in het koper en gaat pas daarna naar de olie. Vlak bij het koper is het dus het heetst, en precies daar zit het papier. De thermometer in de olie ziet dat niet. Vraag dus hoe heet het heetste punt is, de hotspot.',
         },
         {
-          q: 'In een transformator springt een grote vonk over. Door de hitte ontstaat er gas in de olie. Een laborant kan dat meten. Welk gas verraadt zo’n vonk?',
+          q: 'In een transformator slaat stroom over: een vlamboog (een vonk die blijft staan). Door de hitte ontstaat er gas in de olie. Een laborant kan dat meten. Welk gas verraadt zo’n vlamboog?',
           options: ['Kooldioxide', 'Zuurstof', 'Stikstof', 'Acetyleen'],
           answer: 'Acetyleen',
-          why: 'Acetyleen ontstaat pas bij extreme hitte, zoals in een grote vonk. Zo weet je dat er binnenin iets mis is zonder de transformator open te maken. De andere drie gassen zitten ook in gewone lucht en zeggen dus niets over vonken.',
+          why: 'Acetyleen ontstaat pas bij extreme hitte, zoals in een vlamboog. Zo weet je dat er binnenin iets mis is zonder de transformator open te maken. De andere drie gassen zitten ook in gewone lucht en zeggen dus niets over een vlamboog.',
         },
         {
           q: 'Een transformator levert 20% meer dan waarvoor hij gebouwd is. Eén uur is dat meestal niet erg, weken achter elkaar wel. Waarom?',
@@ -804,7 +804,7 @@ export default {
         {
           q: 'Een transformator staat al dertig jaar in dezelfde straat. Hij wordt nu vaker en langer warm dan vroeger. Waardoor kan dat komen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De olie en het staal erin warmen langzaam op', 'De huizen kregen een warmtepomp, die op koude avonden draait', 'Er liggen zonnepanelen die op zonnige middagen veel terugleveren', 'Er laden ’s avonds elektrische auto’s in de straat', 'Er is een grotere transformator in het huisje gezet'],
+          options: ['De olie en het staal erin warmen langzaam op', 'De huizen kregen een warmtepomp, die op koude avonden draait', 'Er liggen zonnepanelen die op zonnige middagen veel terugleveren', 'Er laden ’s avonds elektrische auto’s in de straat', 'Er is een grotere transformator in het netstation gezet'],
           answers: ['De huizen kregen een warmtepomp, die op koude avonden draait', 'Er liggen zonnepanelen die op zonnige middagen veel terugleveren', 'Er laden ’s avonds elektrische auto’s in de straat'],
           why: 'Alles wat extra stroom door de transformator stuurt, maakt hem warmer, ook als die stroom de andere kant op gaat, zoals bij zonnepanelen. Dat olie en staal traag opwarmen helpt juist. En een grotere transformator heeft het rustiger en blijft koeler.',
         },
@@ -858,7 +858,7 @@ export default {
           q: 'Op een transformator staat hoeveel hij kan leveren: zijn vermogen. Op een koude avond levert hij twee uur lang 20% meer, de rest van de dag veel minder. Mag dat?',
           options: ['Ja, als hij binnenin niet te heet wordt', 'Nee, boven het vermogen mag niet, ook niet kort', 'Ja, zolang de olie maar vers is', 'Ja, als hij jonger is dan tien jaar'],
           answer: 'Ja, als hij binnenin niet te heet wordt',
-          why: 'Een transformator gaat stuk van hitte, niet van een getal op een plaatje. Op een koude avond raakt hij zijn warmte goed kwijt, en in twee uur warmt hij maar half op. De internationale richtlijn staat dit toe, zolang je de temperatuur in de gaten houdt.',
+          why: 'Een transformator gaat stuk van hitte, niet van een getal op een typeplaat. Op een koude avond raakt hij zijn warmte goed kwijt, en in twee uur warmt hij maar half op. De internationale richtlijn staat dit toe, zolang je de temperatuur in de gaten houdt.',
         },
       ],
       parts: [
@@ -951,7 +951,7 @@ export default {
           options: ['Voor niets: blijft hij binnenin koel, dan mag de rest', 'Voor zijn leeftijd, en hoe vaak zijn spanning is bijgesteld', 'Voor hoeveel stroom er loopt, en hoe heet de olie wordt', 'Voor de temperatuur buiten, en hoe vochtig de lucht is'],
           answer: 'Voor hoeveel stroom er loopt, en hoe heet de olie wordt',
           hint: 'De heetste plek kun je moeilijk meten. Wat kun je makkelijker in de gaten houden?',
-          why: 'De heetste plek zie je niet, maar de stroom en de olie kun je meten. Voor een dagelijkse piek is de grens 1,5 keer de normale stroom en 105 graden voor de olie bovenin. In een noodgeval mag het even hoger.',
+          why: 'De heetste plek (de hotspot) zie je niet, maar de stroom en de olie kun je meten. Voor een dagelijkse piek is de grens 1,5 keer de normale stroom en 105 graden voor de olie bovenin. In een noodgeval mag het even hoger.',
         },
         {
           lintOk: 'Zonnepanelen leveren gelijkstroom, dus dit klinkt technisch; de omvormer maakt er wisselstroom van.',
@@ -963,8 +963,8 @@ export default {
         {
           lintOk: 'Een regelschakelaar die vastloopt door hitte is een geloofwaardige schade; de les noemt gasbellen in de isolatie.',
           q: 'Door een storing krijgt een transformator veel te veel te verwerken. Binnenin wordt het heter dan 140 °C. Waarom is dat gevaarlijk, ook als het maar kort duurt?',
-          options: ['De olie wordt dik en stroomt niet meer rond', 'De schakelaar die de spanning bijstelt, loopt vast', 'De ijzeren kern verliest voorgoed meer energie', 'Er komen gasbellen, en daar slaat een vonk doorheen'],
-          answer: 'Er komen gasbellen, en daar slaat een vonk doorheen',
+          options: ['De olie wordt dik en stroomt niet meer rond', 'De schakelaar die de spanning bijstelt, loopt vast', 'De ijzeren kern verliest voorgoed meer energie', 'Er komen gasbellen, en daar slaat de stroom doorheen'],
+          answer: 'Er komen gasbellen, en daar slaat de stroom doorheen',
           why: 'In het papier zit altijd wat vocht. Bij die hitte wordt het gas, en een gasbel houdt spanning veel slechter tegen dan olie. Er kan dus meteen kortsluiting ontstaan. Dat is iets anders dan slijtage, want die gaat langzaam.',
         },
         {
@@ -973,10 +973,10 @@ export default {
           pairs: [
             ['98 °C binnenin', 'Hiervoor is hij gebouwd, dag en nacht'],
             ['120 °C binnenin', 'De grens voor een dagelijkse piek van een paar uur'],
-            ['1,8 keer de normale stroom', 'Het hoogste wat in een noodgeval mag'],
+            ['1,8 keer de normale stroom', 'De grens in een noodgeval dat langer duurt'],
             ['140 °C binnenin', 'Direct gevaar: er kunnen gasbellen in de olie komen'],
           ],
-          why: 'Zie het als een toerenteller: tot 98 graden is het groene deel. Tot 120 mag, maar het kost levensduur. In een noodgeval, als een buurstation uitvalt, mag er tijdelijk meer stroom door. Bij 140 kan er meteen kortsluiting komen.',
+          why: 'Zie het als een toerenteller: tot 98 graden op de heetste plek (de hotspot) is het groene deel. Tot 120 mag, maar het kost levensduur. In een noodgeval, als een buurstation uitvalt, mag er tijdelijk meer stroom door. Bij 140 kan er meteen kortsluiting komen.',
         },
         {
           q: 'Op een transformator staat 400 kVA. Wat klopt er over dat getal? Kies alle juiste antwoorden.',
@@ -986,8 +986,8 @@ export default {
           why: 'Het getal gaat uit van een vaste belasting bij een normale buitentemperatuur. In het echt is het soms kouder en soms warmer. Bij vorst kan hij dus meer, in een hittegolf minder. Er te lang boven kost levensduur, maar hij knapt niet ineens.',
         },
         {
-          q: 'Een netbeheerder wil berekenen hoe heet een transformator binnenin wordt. Er zit geen thermometer op de heetste plek. Welke gegevens heeft hij nodig?',
-          options: ['Hoeveel stroom hij elk kwartier levert, en hoe warm de lucht is', 'Wat hij heeft gekost, en in welk jaar hij is gebouwd', 'Hoeveel klanten erop zitten, en hoe groot hun zekeringen zijn', 'Hoe hij binnenin is aangesloten, en wat er op zijn plaatje staat'],
+          q: 'Een netbeheerder wil berekenen hoe heet een transformator binnenin wordt. Er zit geen thermometer op de heetste plek (de hotspot). Welke gegevens heeft hij nodig?',
+          options: ['Hoeveel stroom hij elk kwartier levert, en hoe warm de lucht is', 'Wat hij heeft gekost, en in welk jaar hij is gebouwd', 'Hoeveel klanten erop zitten, en hoe groot hun zekeringen zijn', 'Hoe hij binnenin is aangesloten, en wat er op zijn typeplaat staat'],
           answer: 'Hoeveel stroom hij elk kwartier levert, en hoe warm de lucht is',
           why: 'De stroom maakt de warmte, en de buitenlucht bepaalt hoe goed die weg kan. Per kwartier, want een korte piek warmt de olie nauwelijks op en een lange wel. Meet je ook de olie, dan wordt de berekening nauwkeuriger.',
         },
@@ -1027,10 +1027,10 @@ export default {
       title: 'De olie lezen: DGA en papiertests',
       pre: [
         {
-          q: 'Gas in de olie verraadt wat er in een transformator misgaat. Een lab ziet het gas van oververhitting stijgen, en ook iets meer gas van verhit papier. Gas van grote vonken is er nauwelijks. Wat is er waarschijnlijk aan de hand?',
-          options: ['Er slaan grote vonken over in een schakelaar', 'Er zit vocht in de olie, en dat geeft kleine vonkjes', 'Er is niets mis: gas in de olie hoort er gewoon bij', 'Er wordt iets te heet, en het papier wordt mee verhit'],
+          q: 'Gas in de olie verraadt wat er in een transformator misgaat. Een lab ziet het gas van oververhitting stijgen, en ook iets meer gas van verhit papier. Gas van een vlamboog (een vonk die blijft staan) is er nauwelijks. Wat is er waarschijnlijk aan de hand?',
+          options: ['Er staat een vlamboog in een schakelaar', 'Er zit vocht in de olie, en dat geeft partiële ontladingen', 'Er is niets mis: gas in de olie hoort er gewoon bij', 'Er wordt iets te heet, en het papier wordt mee verhit'],
           answer: 'Er wordt iets te heet, en het papier wordt mee verhit',
-          why: 'Eén gas zegt weinig, de combinatie vertelt het verhaal. Etheen wijst op hitte, koolmonoxide op warm papier, en acetyleen op vonken. Dat laatste is er bijna niet. Zoek dus naar een hete plek, zoals een slecht contact, en meet snel opnieuw.',
+          why: 'Eén gas zegt weinig, de combinatie vertelt het verhaal. Etheen wijst op hitte, koolmonoxide op warm papier, en acetyleen op een vlamboog. Dat laatste is er bijna niet. Zoek dus naar een hete plek, zoals een slecht contact, en meet snel opnieuw. Partiële ontladingen zijn kleine vonkjes in de isolatie.',
         },
       ],
       parts: [
@@ -1114,23 +1114,23 @@ export default {
       said: 'Wat engineers zeggen: “Het is T3 in de driehoek: heet metaal, geen vlamboog. Etheen zeventig procent omhoog in zes maanden, dus we bemonsteren nu maandelijks.”',
       recall: [
         {
-          q: 'In de olie van een transformator zitten drie gassen. Bijna alles is methaan, dat bij matige hitte ontstaat. Er is weinig etheen (van grote hitte) en bijna geen acetyleen (van grote vonken). Wat is er binnenin mis?',
-          options: ['Er springen kleine vonkjes over in de transformator', 'Er slaan grote vonken over tussen de draden', 'Er wordt iets te warm, maar onder de 300 °C', 'Er wordt iets gloeiend heet, boven de 700 °C'],
+          q: 'In de olie van een transformator zitten drie gassen. Bijna alles is methaan, dat bij matige hitte ontstaat. Er is weinig etheen (van grote hitte) en bijna geen acetyleen (van een vlamboog, een vonk die blijft staan). Wat is er binnenin mis?',
+          options: ['Er springen kleine vonkjes over (partiële ontladingen)', 'Er staat een vlamboog tussen de draden', 'Er wordt iets te warm, maar onder de 300 °C', 'Er wordt iets gloeiend heet, boven de 700 °C'],
           answer: 'Er wordt iets te warm, maar onder de 300 °C',
           why: 'Je kijkt welk gas het grootste deel is. Hier is dat het gas van matige hitte, dus zoek je een plek die te warm wordt. Bij 700 graden zou etheen de meeste zijn. De methode met deze drie gassen heet de Duvaldriehoek.',
         },
         {
-          q: 'Acetyleen in de olie van een transformator wijst op vonken. In twee maanden steeg het van 2 naar 8. Het alarm gaat pas bij een hogere waarde af. Wat doe je?',
+          q: 'Acetyleen in de olie van een transformator wijst op een vlamboog of zware vonken. In twee maanden steeg het van 2 naar 8 ppm (deeltjes per miljoen). Het alarm gaat pas bij een hogere waarde af. Wat doe je?',
           options: ['Actie ondernemen, want vier keer zoveel in twee maanden is snel', 'Wachten tot het alarm afgaat, want 8 is nog een lage waarde', 'Het monster weggooien, want zo snel kan een gas niet stijgen', 'Het papier laten nakijken, want acetyleen komt uit oud papier'],
           answer: 'Actie ondernemen, want vier keer zoveel in twee maanden is snel',
           hint: 'Eén meting is een foto, twee metingen zijn een film. Wat zie je in deze film?',
-          why: 'Een waarde kan laag zijn en toch slecht nieuws. Blijft het gas al jaren op 2, dan is er niets aan de hand. Springt het in twee maanden naar 8, dan vonkt er nu iets. Laat dus snel opnieuw meten en zoek de oorzaak.',
+          why: 'Een waarde kan laag zijn en toch slecht nieuws. Blijft het gas al jaren op 2 ppm, dan is er niets aan de hand. Springt het in twee maanden naar 8, dan vonkt er nu iets. Laat dus snel opnieuw meten en zoek de oorzaak.',
         },
         {
           q: 'Een transformator is 35 jaar oud. De eigenaar wil weten hoe lang hij nog meekan. Een lab zoekt in de olie naar furanen. Wat verraden die stoffen?',
-          options: ['Hoe ver het papier om het koper is afgebroken', 'Of er nu vonken overslaan in de transformator', 'Hoeveel water de olie nog kan opnemen', 'Bij welke temperatuur de olie in brand vliegt'],
+          options: ['Hoe ver het papier om het koper is afgebroken', 'Of er nu een vlamboog in de transformator staat', 'Hoeveel water de olie nog kan opnemen', 'Bij welke temperatuur de olie in brand vliegt'],
           answer: 'Hoe ver het papier om het koper is afgebroken',
-          why: 'Het papier bepaalt hoe oud een transformator kan worden, maar je kunt er niet bij zonder hem open te maken. Furanen ontstaan als papier uit elkaar valt, en ze komen in de olie terecht. Zo lees je de staat van het papier uit een flesje olie.',
+          why: 'Het papier bepaalt hoe oud een transformator kan worden, maar je kunt er niet bij zonder hem open te maken. Furanen ontstaan als papier uit elkaar valt, en ze komen in de olie terecht. Zo lees je de staat van het papier uit een flesje olie. Een vlamboog verraadt een ander stofje: acetyleen.',
         },
         {
           q: 'Een netbeheerder laat de olie van een transformator elk jaar onderzoeken op gassen die op een fout kunnen wijzen. Waarom zegt een stijging tussen twee monsters vaak meer dan één hoge waarde?',
@@ -1142,12 +1142,12 @@ export default {
           q: 'Gaat er in een transformator iets mis, dan ontstaat er gas in de olie. Welk gas er zit, zegt wat er misgaat. Wat hoort bij wat?',
           kind: 'match',
           pairs: [
-            ['Waterstof', 'Kleine vonkjes in de isolatie'],
+            ['Waterstof', 'Kleine vonkjes in de isolatie (partiële ontladingen)'],
             ['Methaan en ethaan', 'Er wordt iets een beetje te warm'],
             ['Etheen', 'Er wordt iets veel te heet'],
             ['Koolmonoxide en kooldioxide', 'Er wordt papier verhit'],
           ],
-          why: 'Hoe heter het wordt, hoe zwaarder de olie uit elkaar valt: eerst methaan en ethaan, daarna etheen. In papier zit zuurstof en koolstof, dus daar komen koolmonoxide en kooldioxide uit. Een vijfde gas, acetyleen, hoort bij grote vonken.',
+          why: 'Hoe heter het wordt, hoe zwaarder de olie uit elkaar valt: eerst methaan en ethaan, daarna etheen. In papier zit zuurstof en koolstof, dus daar komen koolmonoxide en kooldioxide uit. Een vijfde gas, acetyleen, hoort bij een vlamboog, een vonk die blijft staan.',
         },
         {
           q: 'In de olie van een transformator zit meer gas dan vorig jaar. Dat kan op een fout wijzen. Zet de stappen op een verstandige volgorde.',
@@ -1163,10 +1163,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Een transformator is 40 jaar oud. Het gas in de olie is normaal. Een andere test geeft het papier om het koper een 250. Nieuw papier heeft meer dan 1.000, bij 200 is het op. Wat concludeer je?',
+          q: 'Een transformator is 40 jaar oud. Het gas in de olie is normaal. Een andere test geeft het papier om het koper een DP-waarde van 250. Nieuw papier heeft meer dan 1.000, bij 200 is het op. Wat concludeer je?',
           options: ['Gewoon blijven meten: zonder extra gas is er niets aan de hand', 'Het papier is bijna op: plan een nieuwe, en belast hem licht', 'Vertrouw op het gas: een test van het papier zegt weinig', 'De olie drogen: dan wordt het papier vanzelf weer sterk'],
           answer: 'Het papier is bijna op: plan een nieuwe, en belast hem licht',
-          why: 'Gas verraadt een fout die nu bezig is, zoals een vonk. Versleten papier geeft vaak geen alarm, maar een stevige kortsluiting overleeft hij dan misschien niet. Papier wordt niet meer sterk. Een nieuwe laat lang op zich wachten, dus begin op tijd.',
+          why: 'Gas verraadt een fout die nu bezig is, zoals een vlamboog. Versleten papier geeft vaak geen alarm, maar een stevige kortsluiting overleeft hij dan misschien niet. Papier wordt niet meer sterk. Een nieuwe laat lang op zich wachten, dus begin op tijd. DP (polymerisatiegraad) zegt hoe lang de vezels nog zijn.',
         },
       ],
       situation: {
@@ -1311,7 +1311,7 @@ export default {
           kind: 'match',
           pairs: [
             ['Health index', 'Een cijfer voor hoe slecht een transformator eraan toe is'],
-            ['CNAIM', 'Een Britse methode om zo’n cijfer uit te rekenen'],
+            ['CNAIM', 'Een Britse rekenmethode voor de staat en het risico van netonderdelen'],
             ['NTA 8120', 'Nederlandse afspraken over hoe je een stroomnet beheert'],
             ['Nestor', 'Een lijst van storingen bij de Nederlandse netbeheerders'],
           ],
@@ -1367,7 +1367,7 @@ export default {
       pre: [
         {
           q: 'Onder de straten liggen kilometers stroomkabel. Soms gaat er een stuk zonder dat iemand erin graaft. Waar zit de fout dan meestal?',
-          options: ['Midden in een stuk kabel', 'In de koperen draad van de kabel', 'Waar twee stukken kabel aan elkaar zitten', 'Waar de kabel het transformatorhuisje in gaat'],
+          options: ['Midden in een stuk kabel', 'In de koperen draad van de kabel', 'Waar twee stukken kabel aan elkaar zitten', 'Waar de kabel het netstation in gaat'],
           answer: 'Waar twee stukken kabel aan elkaar zitten',
           why: 'Een kabel komt uit de fabriek, maar zo’n verbinding maakt een monteur met de hand, in een kuil langs de weg. Een beetje vocht, een klein foutje of zakkende grond, en hij gaat jaren later stuk. Vaktaal voor zo’n verbinding is een mof.',
         },
@@ -1451,11 +1451,11 @@ export default {
       said: 'Wat engineers zeggen: “Daar gaat het van GPLK naar XLPE, dus je hebt een overgangsmof nodig. Zorg dat iemand die bevoegd is hem maakt.”',
       recall: [
         {
-          q: 'Voor een lange route komen er drie haspels met stroomkabel. In de grond moet het één kabel worden, van station naar station. Wat moeten de monteurs maken?',
-          options: ['Eén verbinding, bij de eerste haspel, en verder niets', 'Drie verbindingen, en niets aan de uiteinden', 'Geen verbindingen, want het blijft één lang stuk', 'Twee verbindingen, en een aansluiting aan beide uiteinden'],
-          answer: 'Twee verbindingen, en een aansluiting aan beide uiteinden',
+          q: 'Voor een lange route komen er drie haspels met stroomkabel. In de grond moet het één kabel worden, van station naar station. Een mof verbindt twee stukken. Wat moeten de monteurs maken?',
+          options: ['Eén mof, bij de eerste haspel, en verder niets', 'Drie moffen, en niets aan de uiteinden', 'Geen moffen, want het blijft één lang stuk', 'Twee moffen, en een eindsluiting aan beide kanten'],
+          answer: 'Twee moffen, en een eindsluiting aan beide kanten',
           hint: 'Teken drie streepjes achter elkaar en tel de plekken ertussen.',
-          why: 'Drie stukken achter elkaar hebben twee naden, net als drie treinwagons twee koppelingen. En aan beide uiteinden moet de kabel op een kast worden aangesloten. Minder en langere stukken betekent dus minder zwakke plekken.',
+          why: 'Drie stukken achter elkaar hebben twee naden, net als drie treinwagons twee koppelingen. En aan beide uiteinden moet de kabel op een kast worden aangesloten, met een eindsluiting. Minder en langere stukken betekent dus minder zwakke plekken.',
         },
         {
           q: 'Monteurs graven een stroomkabel van 50 jaar oud op. Om de koperdraden zit papier met olie, en daaromheen een laag lood. Waar is dat lood voor?',
@@ -1492,21 +1492,21 @@ export default {
         {
           q: 'Een stroomkabel in de grond is stukgegaan. Welke van deze dingen kunnen de oorzaak zijn? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Iemand raakte de kabel bij het graven', 'Een verbinding werd met haast gemaakt, in een natte kuil', 'Bij het maken van een verbinding stond er een tentje over de kuil', 'Er liep lang te veel stroom door, waardoor hij heet werd', 'Vocht drong in de kunststof van een oudere kabel'],
-          answers: ['Iemand raakte de kabel bij het graven', 'Een verbinding werd met haast gemaakt, in een natte kuil', 'Er liep lang te veel stroom door, waardoor hij heet werd', 'Vocht drong in de kunststof van een oudere kabel'],
+          options: ['Iemand raakte de kabel bij het graven', 'Een mof (kabelverbinding) werd met haast gemaakt, in een natte kuil', 'Bij het maken van een mof stond er een tentje over de kuil', 'Er liep lang te veel stroom door, waardoor hij heet werd', 'Vocht drong in de kunststof van een oudere kabel'],
+          answers: ['Iemand raakte de kabel bij het graven', 'Een mof (kabelverbinding) werd met haast gemaakt, in een natte kuil', 'Er liep lang te veel stroom door, waardoor hij heet werd', 'Vocht drong in de kunststof van een oudere kabel'],
           why: 'Vocht en hitte zijn de grote vijanden van isolatie: ze tasten haar langzaam aan, tot de spanning erdoorheen slaat. Een tentje houdt de kuil juist droog. Graafschade is anders: die merk je vaak meteen.',
         },
         {
-          q: 'Monteurs maken verbindingen tussen stroomkabels met de hand, buiten in een kuil. Eentje is na drie jaar al stukgegaan. Je wilt voorkomen dat het vaker gebeurt. Wat vraag je?',
-          options: ['Wie maakte hem, hoe was het weer, en leggen we dat vast?', 'Welke leverancier maakte de kabel, en wat kostte die?', 'Hoeveel klanten zaten zonder stroom, en hoe lang?', 'Hoe oud was de kabel aan beide kanten van de verbinding?'],
+          q: 'Monteurs maken moffen (verbindingen tussen stroomkabels) met de hand, buiten in een kuil. Eentje is na drie jaar al stukgegaan. Je wilt voorkomen dat het vaker gebeurt. Wat vraag je?',
+          options: ['Wie maakte hem, hoe was het weer, en leggen we dat vast?', 'Welke leverancier maakte de kabel, en wat kostte die?', 'Hoeveel klanten zaten zonder stroom, en hoe lang?', 'Hoe oud was de kabel aan beide kanten van de mof?'],
           answer: 'Wie maakte hem, hoe was het weer, en leggen we dat vast?',
-          why: 'Zo’n verbinding hoort tientallen jaren mee te gaan, dus er ging waarschijnlijk iets mis bij het maken. Weet je wie, waar en met welk weer, dan kun je andere verbindingen uit die week opzoeken. Staat het nergens, dan leer je er niets van.',
+          why: 'Een mof hoort tientallen jaren mee te gaan, dus er ging waarschijnlijk iets mis bij het maken. Weet je wie, waar en met welk weer, dan kun je andere moffen uit die week opzoeken. Staat het nergens, dan leer je er niets van.',
         },
       ],
       practice: [
         {
-          q: 'Een monteur maakt in de regen een verbinding tussen twee stroomkabels. Hij wil het afmaken, want morgen moet zijn ploeg ergens anders zijn. Wat zeg je?',
-          options: ['Ga door, maar test de verbinding daarna extra lang', 'Stop, zet er een tent over en maak de kuil eerst droog', 'Ga door: zodra de hoes om de verbinding zit, is die waterdicht', 'Laat een andere monteur het in de regen afmaken'],
+          q: 'Een monteur maakt in de regen een mof (verbinding) tussen twee stroomkabels. Hij wil het afmaken, want morgen moet zijn ploeg ergens anders zijn. Wat zeg je?',
+          options: ['Ga door, maar test de mof daarna extra lang', 'Stop, zet er een tent over en maak de kuil eerst droog', 'Ga door: zodra de hoes om de mof zit, is die waterdicht', 'Laat een andere monteur het in de regen afmaken'],
           answer: 'Stop, zet er een tent over en maak de kuil eerst droog',
           why: 'Water dat nu meekomt, zit straks ín de hoes en kan er niet meer uit. Een test vandaag ziet dat meestal niet, en over een paar jaar gaat het stuk. Dan moet de straat weer open. Een dag vertraging is goedkoper.',
         },
@@ -1539,7 +1539,7 @@ export default {
         {
           lintOk: 'Aggregaten zijn wat mensen bij een grote storing zien staan; omschakelen brengt de meesten eerder terug.',
           q: 'Een stroomkabel gaat stuk en 2.000 klanten zitten in het donker. De meesten kunnen ook stroom krijgen vanaf een andere kant. Wat helpt hen het snelst?',
-          options: ['Omschakelen naar die andere kant', 'De kapotte plek in de kabel repareren', 'Aggregaten neerzetten in hun straten', 'De kapotte plek zoeken, en daarna omschakelen'],
+          options: ['Omschakelen naar die andere kant', 'De kapotte plek in de kabel repareren', 'Aggregaten neerzetten in hun straten', 'Eerst uitgraven waar de kabel precies stuk is, dan omschakelen'],
           answer: 'Omschakelen naar die andere kant',
           why: 'Omschakelen is een kwestie van een paar schakelaars: dat kost minuten tot een paar uur. Zoeken, graven en repareren duurt veel langer. Je hoeft ook niet te weten waar de kabel precies stuk is, als je maar weet in welk stuk.',
         },
@@ -1623,8 +1623,8 @@ export default {
       said: 'Wat engineers zeggen: “De klanten zijn terug, het defecte stuk is vrijgeschakeld. Morgen gaan we stoten en maken we hem.”',
       recall: [
         {
-          q: 'Een monteur stuurt een puls door een kapotte kabel. Bij de breuk kaatst die terug. Hij weet hoe snel de puls gaat en na hoeveel tijd de echo komt. Waarom deelt hij zijn uitkomst door twee?',
-          options: ['De puls gaat door verbindingen maar half zo snel', 'De puls is door de kabel heen én terug gegaan', 'De echo komt van het andere eind van de kabel', 'De puls gaat op de terugweg twee keer zo snel'],
+          q: 'Een monteur stuurt met een reflectiemeter een puls door een kapotte kabel. Bij de breuk kaatst die terug. Hij weet hoe snel de puls gaat en na hoeveel tijd de echo komt. Waarom deelt hij zijn uitkomst door twee?',
+          options: ['De puls gaat door moffen maar half zo snel', 'De puls is door de kabel heen én terug gegaan', 'De echo komt van het andere eind van de kabel', 'De puls gaat op de terugweg twee keer zo snel'],
           answer: 'De puls is door de kabel heen én terug gegaan',
           hint: 'Bedenk welke weg de puls heeft afgelegd als de echo aankomt.',
           why: 'Net als bij je echo tegen een bergwand: je stem gaat erheen en komt terug, dus de wand is half zo ver als de tijd doet denken. Vergeet je dat, dan graaf je twee keer zo ver weg als nodig.',
@@ -1653,12 +1653,12 @@ export default {
           kind: 'order',
           items: [
             'De beveiliging schakelt de kabel uit, en de controlekamer ziet dat',
-            'Monteurs zoeken tussen welke twee transformatorhuisjes de fout zit',
+            'Monteurs zoeken tussen welke twee netstations de fout zit',
             'Ze maken dat stuk los, en de rest krijgt weer stroom',
             'Met meetapparatuur vinden ze de precieze plek',
             'Ze graven, halen het kapotte stuk eruit en zetten er nieuwe kabel in',
           ],
-          why: 'De klanten gaan voor de kabel. Weet je tussen welke twee huisjes het zit, dan kun je de rest al aanzetten. Pas daarna neem je de tijd om de plek te zoeken en te graven. Andersom zou iedereen uren langer in het donker zitten.',
+          why: 'De klanten gaan voor de kabel. Weet je tussen welke twee netstations (transformatorhuisjes) het zit, dan kun je de rest al aanzetten. Pas daarna neem je de tijd om de plek te zoeken en te graven. Andersom zou iedereen uren langer in het donker zitten.',
         },
         {
           q: 'Een stroomkabel is kapot en monteurs gaan zoeken. Wat doet elk apparaat?',
@@ -1672,11 +1672,11 @@ export default {
           why: 'Ze werken van grof naar fijn. De schakelaar maakt het veilig, de verklikkers wijzen het stuk aan, de reflectiemeter geeft een afstand en de microfoon de plek om te graven. Voor die laatste moet een ander apparaat de fout laten knallen.',
         },
         {
-          q: 'Een stroomkabel loopt in een ring langs de transformatorhuisjes van een wijk. Op één punt staat de ring altijd open, zodat elke helft van één kant stroom krijgt. Wat heb je daaraan bij een storing?',
+          q: 'Een stroomkabel loopt in een ring langs de netstations (transformatorhuisjes) van een wijk. Op één punt, het openpunt, staat de ring altijd open, zodat elke helft van één kant stroom krijgt. Wat heb je daaraan bij een storing?',
           hint: 'Zie de ring als een lus die op één plek open staat. Wanneer zou het helpen die opening te verplaatsen?',
-          options: ['Je ziet aan het open punt waar in de kabel de fout zit', 'Er kan door de andere helft twee keer zoveel stroom', 'Je sluit het, en de stroom komt dan van de andere kant', 'De klanten krijgen zolang een hogere spanning'],
+          options: ['Je ziet aan het openpunt waar in de kabel de fout zit', 'Er kan door de andere helft twee keer zoveel stroom', 'Je sluit het, en de stroom komt dan van de andere kant', 'De klanten krijgen zolang een hogere spanning'],
           answer: 'Je sluit het, en de stroom komt dan van de andere kant',
-          why: 'Dankzij de opening valt bij een storing maar één helft uit. Eerst maken monteurs het kapotte stuk los. Dan sluiten ze het open punt, en de stroom komt van de andere kant bij het deel dat nog goed is. Repareren kan daarna.',
+          why: 'Dankzij de opening valt bij een storing maar één helft uit. Eerst maken monteurs het kapotte stuk los. Dan sluiten ze het openpunt, en de stroom komt van de andere kant bij het deel dat nog goed is. Repareren kan daarna.',
         },
       ],
       practice: [
@@ -1716,7 +1716,7 @@ export default {
           q: 'Een netbeheerder wil weten welke oude stroomkabels bijna stukgaan, zonder ze op te graven. Wat geeft de beste aanwijzing?',
           options: ['Boven de grond langs de kabels lopen en kijken', 'In de administratie opzoeken hoe oud de kabels zijn', 'Meten hoe goed het koper de stroom geleidt', 'Meten of er kleine vonkjes in de isolatie springen'],
           answer: 'Meten of er kleine vonkjes in de isolatie springen',
-          why: 'Een kabel gaat meestal stuk doordat de isolatie het begeeft, niet het koper. Lang voordat ze doorslaat, springen er al vonkjes in zwakke plekken. Het is het kraken van ijs voordat het breekt. Leeftijd zegt weinig: sommige oude kabels zijn nog prima.',
+          why: 'Een kabel gaat meestal stuk doordat de isolatie het begeeft, niet het koper. Lang voordat ze doorslaat, springen er al vonkjes in zwakke plekken: partiële ontladingen (PD). Het is het kraken van ijs voordat het breekt. Leeftijd zegt weinig: sommige oude kabels zijn nog prima.',
         },
       ],
       parts: [
@@ -1800,7 +1800,7 @@ export default {
       said: 'Wat engineers zeggen: “De monitor zet de PD op 660 meter. Op 650 zit een mof uit 2008. Dat is onze kandidaat; die halen we eruit voordat hij gaat.”',
       recall: [
         {
-          q: 'Aan beide uiteinden van een stroomkabel hangt een sensor die vonkjes in de isolatie hoort. Een vonkje komt bij eind A eerder aan dan bij eind B. Waar in de kabel zit het?',
+          q: 'Aan beide uiteinden van een stroomkabel hangt een sensor die kleine vonkjes in de isolatie hoort (partiële ontladingen). Een vonkje komt bij eind A eerder aan dan bij eind B. Waar in de kabel zit het?',
           options: ['Dichter bij B, want daar komt het als laatste aan', 'Dichter bij A, want daar hoeft het minder ver', 'In het midden, want het verschil is een meetfout', 'Nergens, want zulke pulsen komen van een schakelaar'],
           answer: 'Dichter bij A, want daar hoeft het minder ver',
           why: 'Een vonkje stuurt een puls naar beide kanten, even snel. Wie hem het eerst hoort, zit er het dichtst bij. Uit het tijdverschil rekent het systeem uit hoeveel meter het is. Zo weet een ploeg waar ze moet graven voordat de kabel uitvalt.',
@@ -1810,60 +1810,60 @@ export default {
           options: ['De toezichthouder heeft die 100 kilometer voorgeschreven', 'Een haspel met kabel is meestal 100 kilometer lang', 'Zo kun je een lang en een kort net eerlijk vergelijken', 'Zo weet je bij welk station een storing hoort'],
           answer: 'Zo kun je een lang en een kort net eerlijk vergelijken',
           hint: 'Tien storingen: is dat veel? Wat moet je dan nog weten?',
-          why: '90 storingen is veel in een klein net en weinig in een groot net. Per 100 kilometer kun je ze naast elkaar leggen. Doe je dat ook per soort kabel en verbinding, dan zie je welke soort vaker stukgaat dan de rest.',
+          why: '90 storingen is veel in een klein net en weinig in een groot net. Per 100 kilometer kun je ze naast elkaar leggen. Doe je dat ook per soort kabel en mof, dan zie je welke soort vaker stukgaat dan de rest.',
         },
         {
           q: 'Een ploeg meet hoeveel energie er in de isolatie van een oude kabel weglekt, over de hele lengte samen. Dat is veel meer dan normaal. Waar wijst dat op?',
           hint: 'Vergelijk een oude regenjas die overal een beetje doorlaat met een jas met één gaatje.',
-          options: ['Er zit één slechte verbinding op een bekende plek', 'De isolatie is over grote stukken nat', 'Het uiteinde van de kabel zit slecht vast op de kast', 'Er gaat te veel energie door het koper'],
+          options: ['Er zit één slechte mof in de kabel', 'De isolatie is over grote stukken nat', 'Het uiteinde van de kabel zit slecht vast op de kast', 'Er gaat te veel energie door het koper'],
           answer: 'De isolatie is over grote stukken nat',
           why: 'Goede isolatie lekt bijna niets. De meting geeft één getal voor de hele kabel, dus één slechte plek valt daarin weg. Een hoog getal betekent dat het overal een beetje mis is. De meting heet tan delta. Losse plekken zoek je op een andere manier.',
         },
         {
           lintOk: 'Verwart de twee kabelsoorten: de test werkt ook op papier, het bezwaar is de extra belasting.',
           q: 'Een netbeheerder wil een oude stroomkabel testen door er meer spanning op te zetten dan normaal. Een collega is tegen. Wat is zijn beste argument?',
-          options: ['De test kan een zwakke verbinding slopen die nu nog werkt', 'De test droogt de kabel, zodat hij beter lijkt dan hij is', 'De test werkt bij kunststof, maar niet bij papier met olie', 'De test duurt langer dan de reparatie van een storing'],
-          answer: 'De test kan een zwakke verbinding slopen die nu nog werkt',
-          why: 'Extra spanning is extra zwaar voor de isolatie. Een plek die nog jaren had kunnen meegaan, kan het nu begeven. Voorstanders draaien het om: dan liever tijdens een test, met een ploeg erbij, dan op een avond met klanten in het donker.',
+          options: ['De test kan een zwakke mof slopen die nu nog werkt', 'De test droogt de kabel, zodat hij beter lijkt dan hij is', 'De test werkt bij kunststof, maar niet bij papier met olie', 'De test duurt langer dan de reparatie van een storing'],
+          answer: 'De test kan een zwakke mof slopen die nu nog werkt',
+          why: 'Extra spanning is extra zwaar voor de isolatie. Een mof (kabelverbinding) die nog jaren had kunnen meegaan, kan het nu begeven. Voorstanders draaien het om: dan liever tijdens een test, met een ploeg erbij, dan op een avond met klanten in het donker.',
         },
         {
           q: 'Je wilt weten hoe goed een oude stroomkabel nog is. Er zijn vier soorten metingen. Wat doet elke meting?',
           kind: 'match',
           pairs: [
-            ['Vonkjes meten (PD-test)', 'Wijst losse zwakke plekken aan'],
+            ['Partiële ontladingen meten (PD-test)', 'Wijst losse zwakke plekken aan'],
             ['Tan delta', 'Geeft één oordeel over de isolatie van de hele kabel'],
             ['VLF-test', 'Zet spanning op een lange kabel met een klein apparaat'],
             ['Online meten', 'Luistert terwijl de kabel gewoon stroom levert'],
           ],
-          why: 'Kies wat past bij je vraag. Wil je weten wáár je moet graven, meet dan vonkjes. Wil je weten of de hele kabel weg moet, dan past tan delta. Voor de meeste tests moet de kabel uit; online meten kan zonder dat iemand stroom mist.',
+          why: 'Kies wat past bij je vraag. Wil je weten wáár je moet graven, meet dan partiële ontladingen (kleine vonkjes). Wil je weten of de hele kabel weg moet, dan past tan delta. Voor de meeste tests moet de kabel uit; online meten kan zonder dat iemand stroom mist.',
         },
         {
           q: 'Een stroomkabel is uitgeschakeld en geaard. Een meetploeg gaat hem testen met hoge spanning. Zet de stappen op volgorde.',
           kind: 'order',
           items: [
             'Vraag toestemming aan wie de leiding heeft over de installatie',
-            'Maak de kabel los van de schakelkast',
+            'Maak de kabel los van de schakelinstallatie',
             'Meld de controlekamer dat er zo testspanning op de kabel komt',
-            'Zet vanuit de meetwagen de testspanning erop',
+            'Haal de aarding van de kabel en zet de testspanning erop',
             'Lees af hoe goed de isolatie nog is',
           ],
-          why: 'Zonder toestemming begint er niets. De melding komt vlak voor de spanning, als er niemand meer bij de uiteinden van de kabel is. Na de test houdt een kabel nog lading vast. Hij wordt eerst ontladen en weer geaard voordat iemand hem aanraakt.',
+          why: 'Zonder toestemming begint er niets. De melding komt vlak voor de spanning. De aarding gaat er pas af als er niemand meer bij de uiteinden van de kabel is. Na de test houdt een kabel nog lading vast: hij wordt eerst ontladen en weer geaard voordat iemand hem aanraakt.',
         },
         {
-          q: 'Kleine vonkjes in een oude stroomkabel zijn een vroeg teken van schade. Een netbeheerder meet ze. Wat is een fout die daarbij vaak wordt gemaakt?',
-          options: ['Eén keer meten en de uitslag opbergen', 'Meten terwijl de kabel stroom levert', 'Na een waarschuwing graven om te kijken', 'Een slecht soort verbinding overal vervangen'],
+          q: 'Kleine vonkjes in een oude stroomkabel (partiële ontladingen) zijn een vroeg teken van schade. Een netbeheerder meet ze. Wat is een fout die daarbij vaak wordt gemaakt?',
+          options: ['Eén keer meten en de uitslag opbergen', 'Meten terwijl de kabel stroom levert', 'Na een waarschuwing graven om te kijken', 'Een slecht soort mof overal vervangen'],
           answer: 'Eén keer meten en de uitslag opbergen',
           why: 'Eén meting zegt alleen hoe het vandaag is. Meet je vaker, dan zie je of het erger wordt en hoe snel, en dan kun je op tijd ingrijpen. Graven na een waarschuwing is juist goed: zo leer je welke waarschuwingen kloppen.',
         },
       ],
       practice: [
         {
-          q: 'Eén soort verbindingsstuk uit 2005 tot 2009 gaat drie keer zo vaak stuk als andere. Er liggen er nog veel in de grond, tussen stroomkabels. Wat is de beste aanpak?',
+          q: 'Eén soort mof (kabelverbinding) uit 2005 tot 2009 gaat drie keer zo vaak stuk als andere. Er liggen er nog veel in de grond. Wat is de beste aanpak?',
           kind: 'best',
-          options: ['Zo’n verbindingsstuk vervangen zodra het stukgaat', 'Uitzoeken waar ze liggen, en ze volgens plan vervangen', 'De kabels uit die jaren vervangen, de oudste eerst', 'Wachten tot er in het hele net meer storingen komen'],
+          options: ['Zo’n mof vervangen zodra hij stukgaat', 'Uitzoeken waar ze liggen, en ze volgens plan vervangen', 'De kabels uit die jaren vervangen, de oudste eerst', 'Wachten tot er in het hele net meer storingen komen'],
           answer: 'Uitzoeken waar ze liggen, en ze volgens plan vervangen',
-          close: 'Zo’n verbindingsstuk vervangen zodra het stukgaat',
-          why: 'Je weet al dat er meer stukgaan. Met een plan kies je zelf wanneer, en doe je de plekken met veel klanten eerst. Wachten kost elke keer een storing en een spoedklus. Vervangen als het stukgaat is goed bij een soort die niet vaker stukgaat dan andere.',
+          close: 'Zo’n mof vervangen zodra hij stukgaat',
+          why: 'Je weet al dat er meer stukgaan. Met een plan kies je zelf wanneer, en doe je de plekken met veel klanten eerst. Wachten kost elke keer een storing en een spoedklus. Vervangen als hij stukgaat is goed bij een soort die niet vaker stukgaat dan andere.',
         },
       ],
       situation: {
@@ -1978,7 +1978,7 @@ export default {
       recall: [
         {
           q: 'Een stroomkabel mag niet te heet worden. Hoe beter hij zijn warmte aan de grond kwijt kan, hoe meer stroom hij aankan. Wat helpt hem daarbij?',
-          options: ['Dat een stuk dieper in de grond ligt', 'Dat er een warmteleiding naast ligt', 'Dat de grond eromheen is uitgedroogd', 'Dat de grond eromheen vochtig is'],
+          options: ['Dat hij dieper in de grond ligt', 'Dat er een warmteleiding naast ligt', 'Dat de grond eromheen is uitgedroogd', 'Dat de grond eromheen vochtig is'],
           answer: 'Dat de grond eromheen vochtig is',
           why: 'Vochtige grond voert warmte veel beter af dan droog zand. De andere drie maken het juist erger: een warme buurman, een dikkere laag grond erboven, of droge grond die als een deken werkt.',
         },
@@ -2000,9 +2000,9 @@ export default {
           lintOk: 'Meten en beveiligen worden vaak verward: DTS meet de temperatuur en schakelt zelf niets.',
           q: 'Naast een drukke stroomkabel legt een netbeheerder een glasvezel die meter voor meter de temperatuur meet. Waarom is één thermometer niet genoeg?',
           hint: 'Eén plek bepaalt wat de hele kabel aankan. Hoe vind je die?',
-          options: ['Je weet vooraf niet waar de kabel het heetst wordt', 'Eén thermometer hoort geen vonkjes in de isolatie', 'Eén thermometer kan de kabel niet zelf uitschakelen', 'Eén thermometer is geen reserve als de kabel stukgaat'],
+          options: ['Je weet vooraf niet waar de kabel het heetst wordt', 'Eén thermometer hoort geen partiële ontladingen', 'Eén thermometer kan de kabel niet zelf uitschakelen', 'Eén thermometer is geen reserve als de kabel stukgaat'],
           answer: 'Je weet vooraf niet waar de kabel het heetst wordt',
-          why: 'De heetste plek bepaalt hoeveel stroom er door de hele kabel mag. Die plek kan een droog stuk zand zijn, of een kruising met een andere kabel. Meet je op de verkeerde plek, dan denk je dat alles goed is. Zo’n meetsysteem heet DTS.',
+          why: 'De heetste plek (de hotspot) bepaalt hoeveel stroom er door de hele kabel mag. Die plek kan een droog stuk zand zijn, of een kruising met een andere kabel. Meet je op de verkeerde plek, dan denk je dat alles goed is. Zo’n meetsysteem heet DTS.',
         },
         {
           q: 'Je wilt weten hoeveel stroom er door een kabel in de grond mag. Wat betekent elk van deze dingen daarvoor?',
@@ -2167,7 +2167,7 @@ export default {
           why: 'Zoveel vermogen op 400 volt geeft een enorme stroom, en daarvoor zijn de kabels in de straat te dun. Op 10.000 volt is de stroom 25 keer kleiner. De fabriek maakt er op haar eigen terrein weer 400 volt van.',
         },
         {
-          q: 'Bedrijven wachten maanden op een stroomaansluiting, terwijl het graven maar een paar dagen duurt. Wat maakt het wachten meestal het meest korter?',
+          q: 'Bedrijven wachten maanden op een stroomaansluiting, terwijl het graven maar een paar dagen duurt. Wat verkort het wachten meestal het meest?',
           options: ['Vergunningen al aanvragen terwijl er nog getekend wordt', 'Meer ploegen aannemen die graven en kabels leggen', 'Een dikkere kabel leggen dan er nodig is', 'De bedrijven om een latere datum vragen'],
           answer: 'Vergunningen al aanvragen terwijl er nog getekend wordt',
           why: 'De meeste tijd zit in wachten, en vaak is dat op een vergunning. Doe je twee dingen tegelijk in plaats van na elkaar, dan win je weken. Meer ploegen helpen pas als er werk klaarligt. En een latere datum afspreken maakt niets sneller.',
@@ -2230,8 +2230,8 @@ export default {
       title: 'Standaardisatie',
       pre: [
         {
-          q: 'Een netbeheerder liet elk transformatorhuisje apart ontwerpen. Nu kiest hij uit een paar vaste types. Wat levert hem dat meestal het meeste op?',
-          options: ['Hij kan sneller tekenen, inkopen en bouwen', 'Een huisje past beter bij de plek waar het komt', 'Er zijn minder klanten die een huisje nodig hebben', 'De transformatoren blijven koeler en gaan langer mee'],
+          q: 'Een netbeheerder liet elk netstation (transformatorhuisje) apart ontwerpen. Nu kiest hij uit een paar vaste types. Wat levert hem dat meestal het meeste op?',
+          options: ['Hij kan sneller tekenen, inkopen en bouwen', 'Een station past beter bij de plek waar het komt', 'Er zijn minder klanten die een station nodig hebben', 'De transformatoren blijven koeler en gaan langer mee'],
           answer: 'Hij kan sneller tekenen, inkopen en bouwen',
           why: 'Het denkwerk is één keer gedaan. De fabriek kan een hele serie maken, en de ploeg weet na een paar keer precies wat ze moet doen. Bij de plek past zo’n vast type juist iets minder goed. Dat is de prijs die je betaalt.',
         },
@@ -2315,15 +2315,15 @@ export default {
       said: 'Wat engineers zeggen: “Zet er gewoon een standaard 630 neer. Bouwt sneller, en over vijf jaar heb je hem toch nodig.”',
       recall: [
         {
-          q: 'Een nieuw bedrijventerrein krijgt een standaard transformatorhuisje. Het is groter dan nu nodig is, maar de bedrijven willen van gas en diesel af. “Zonde van het geld”, zegt een collega. Wat antwoord je?',
-          options: ['Klopt: het goedkoopste huisje per plek is samen ook het goedkoopst', 'Klopt: ruimte die nu leegstaat, verdien je later niet meer terug', 'Klopt niet: je bespaart tekenwerk, en die ruimte raakt misschien nog vol', 'Klopt niet: een grotere transformator verliest zonder klanten minder energie'],
+          q: 'Een nieuw bedrijventerrein krijgt een standaard netstation (transformatorhuisje). Het is groter dan nu nodig is, maar de bedrijven willen van gas en diesel af. “Zonde van het geld”, zegt een collega. Wat antwoord je?',
+          options: ['Klopt: het goedkoopste station per plek is samen ook het goedkoopst', 'Klopt: ruimte die nu leegstaat, verdien je later niet meer terug', 'Klopt niet: je bespaart tekenwerk, en die ruimte raakt misschien nog vol', 'Klopt niet: een grotere transformator verliest zonder klanten minder energie'],
           answer: 'Klopt niet: je bespaart tekenwerk, en die ruimte raakt misschien nog vol',
           hint: 'Bedenk waar het werk aan een stationsontwerp in gaat zitten.',
-          why: 'Eén keer tekenen en vaak herhalen scheelt bij elk volgend huisje. Dat weegt meestal op tegen wat extra ruimte op één plek. En gaan de bedrijven elektrisch rijden en verwarmen, dan is een klein huisje zo weer te klein.',
+          why: 'Eén keer tekenen en vaak herhalen scheelt bij elk volgend station. Dat weegt meestal op tegen wat extra ruimte op één plek. En gaan de bedrijven elektrisch rijden en verwarmen, dan is een klein station zo weer te klein.',
         },
         {
-          q: 'Een netbeheerder bouwt overal hetzelfde transformatorhuisje, in plaats van elk huisje apart te ontwerpen. Dat gaat sneller. Wat is het grootste nadeel?',
-          options: ['Het onderhoud wordt er duurder door', 'Op sommige plekken is het groter dan nodig', 'Er zijn meer ontwerpuren per huisje nodig', 'Een huisje kan minder klanten van stroom voorzien'],
+          q: 'Een netbeheerder bouwt overal hetzelfde netstation (transformatorhuisje), in plaats van elk station apart te ontwerpen. Dat gaat sneller. Wat is het grootste nadeel?',
+          options: ['Het onderhoud wordt er duurder door', 'Op sommige plekken is het groter dan nodig', 'Er zijn meer ontwerpuren per station nodig', 'Een station kan minder klanten van stroom voorzien'],
           answer: 'Op sommige plekken is het groter dan nodig',
           why: 'Eén maat past nooit overal precies. In een rustige straat betaal je dus voor ruimte die niemand gebruikt. Meestal is dat het waard, omdat je tekenwerk en tijd bespaart. Onderhoud wordt juist makkelijker: overal dezelfde onderdelen.',
         },
@@ -2340,10 +2340,10 @@ export default {
           why: 'Elke uitzondering lijkt op zichzelf redelijk, maar vraagt een eigen ontwerp en eigen onderdelen. Moet je een afwijking aanvragen met een reden, dan blijft het bij de gevallen waar het echt niet anders kan.',
         },
         {
-          q: 'Een netbeheerder gaat overal dezelfde transformatorhuisjes bouwen. In het plan staan vier woorden. Wat betekenen ze?',
+          q: 'Een netbeheerder gaat overal dezelfde netstations (transformatorhuisjes) bouwen. In het plan staan vier woorden. Wat betekenen ze?',
           kind: 'match',
           pairs: [
-            ['Prefab huisje', 'Komt kant-en-klaar uit de fabriek'],
+            ['Prefab station', 'Komt kant-en-klaar uit de fabriek'],
             ['Raamovereenkomst', 'Een contract voor jaren, met vaste eisen en prijzen'],
             ['Serieproductie', 'Steeds hetzelfde maken, in grote aantallen'],
             ['Uitzonderingsproces', 'Zo vraag je aan om van de standaard af te wijken'],
@@ -2366,7 +2366,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Een projectleider moet een transformatorhuisje kwijt op een heel krappe plek in de binnenstad. Het standaardtype past er slecht. Hij vraagt om een kleiner model. Wat doe je?',
+          q: 'Een projectleider moet een netstation (transformatorhuisje) kwijt op een heel krappe plek in de binnenstad. Het standaardtype past er slecht. Hij vraagt om een kleiner model. Wat doe je?',
           options: ['Goedkeuren: in een binnenstad geldt de standaard niet', 'Weigeren: van een standaard wijk je niet af', 'Hem een uitzondering laten aanvragen, met de reden erbij', 'De monteurs ter plekke zelf iets laten bedenken'],
           answer: 'Hem een uitzondering laten aanvragen, met de reden erbij',
           why: 'Soms kan het echt niet anders, en dan is een uitzondering goed. Maar leg vast waarom. Zie je na een jaar dat tien binnensteden hetzelfde vroegen, dan hoort er misschien een klein standaardtype bij. Zonder die aanvragen merk je dat nooit.',
@@ -2485,8 +2485,8 @@ export default {
       recall: [
         {
           q: 'Een netbeheerder gebruikt elke week evenveel transformatoren. De fabriek levert voortaan pas na 52 weken in plaats van na 30. Hoeveel transformatoren moet hij in bestelling hebben staan?',
-          options: ['Minder, want met meer tijd kan de fabriek beter plannen', 'Evenveel, want hij gebruikt er per week niet meer', 'Meer, in dezelfde verhouding als de langere wachttijd', 'Veel meer: twee keer zo lang is vier keer zoveel'],
-          answer: 'Meer, in dezelfde verhouding als de langere wachttijd',
+          options: ['Minder, want met meer tijd kan de fabriek beter plannen', 'Evenveel, want hij gebruikt er per week niet meer', 'Meer, in dezelfde verhouding als de langere levertijd', 'Veel meer: twee keer zo lang is vier keer zoveel'],
+          answer: 'Meer, in dezelfde verhouding als de langere levertijd',
           hint: 'Denk aan vrachtwagens onderweg: je hebt er per week evenveel nodig, maar elke wagen rijdt langer.',
           why: 'Gebruik je er 10 per week, dan moeten er bij 30 weken 300 onderweg zijn, en bij 52 weken 520. Doe je dat niet, dan sta je straks een paar maanden zonder. Je moet dus nu al bestellen voor klussen van volgend jaar.',
         },
@@ -2536,7 +2536,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Zonder transformatoren kan een netbeheerder geen klanten aansluiten. Eén fabriek is 8% goedkoper dan de rest en kan alles leveren. De wachttijd is ruim een jaar. Wat is de beste keuze?',
+          q: 'Zonder transformatoren kan een netbeheerder geen klanten aansluiten. Eén fabriek is 8% goedkoper dan de rest en kan alles leveren. De levertijd is ruim een jaar. Wat is de beste keuze?',
           kind: 'best',
           options: ['Bij meer fabrieken kopen, ook als dat iets duurder is', 'De goedkoopste nemen, met een hoge boete bij te laat leveren', 'De goedkoopste fabriek nemen, want 8% scheelt miljoenen', 'De fabrieken opnieuw laten bieden, tot de prijzen dichter bij elkaar liggen'],
           answer: 'Bij meer fabrieken kopen, ook als dat iets duurder is',
@@ -2569,10 +2569,10 @@ export default {
       title: 'De vervangingsgolf en de uitbreiding',
       pre: [
         {
-          q: 'Veel transformatorhuisjes in Nederland zijn in de jaren zestig en zeventig gebouwd. Waarom maakt dat het plannen nu zo lastig?',
+          q: 'Veel netstations (transformatorhuisjes) in Nederland zijn in de jaren zestig en zeventig gebouwd. Waarom maakt dat het plannen nu zo lastig?',
           options: ['Hun vergunningen lopen in dezelfde jaren af', 'Ze zijn in dezelfde jaren aan vervanging toe', 'Er zit geen olie in hun transformatoren', 'Ze zijn gebouwd voor een andere spanning'],
           answer: 'Ze zijn in dezelfde jaren aan vervanging toe',
-          why: 'Eén oud huisje vervangen is geen probleem, duizenden tegelijk wel. En dat komt boven op het werk voor warmtepompen, laadpalen en nieuwe wijken, met dezelfde monteurs. Daarom begint een netbeheerder liever te vroeg dan te laat.',
+          why: 'Eén oud station vervangen is geen probleem, duizenden tegelijk wel. En dat komt boven op het werk voor warmtepompen, laadpalen en nieuwe wijken, met dezelfde monteurs. Daarom begint een netbeheerder liever te vroeg dan te laat.',
         },
       ],
       parts: [
@@ -2656,8 +2656,8 @@ export default {
       said: 'Wat engineers zeggen: “Vervang dat station uit 1972 niet één op één. De straat moet over drie jaar verzwaard worden; zet er nu die 630 in.”',
       recall: [
         {
-          q: 'Een netbeheerder heeft duizenden transformatorhuisjes. Verreweg de meeste komen uit de jaren zestig en zeventig. Een manager wil elk jaar evenveel huisjes vervangen. Waarom is dat waarschijnlijk niet genoeg?',
-          options: ['De wet eist dat een huisje na 50 jaar vervangen is', 'Huisjes uit die tijd zijn sterker en gaan langer mee dan andere', 'Er komen jaren waarin er veel tegelijk versleten zijn', 'Nieuwe huisjes slijten sneller, dus het zijn er dan te weinig'],
+          q: 'Een netbeheerder heeft duizenden netstations (transformatorhuisjes). Verreweg de meeste komen uit de jaren zestig en zeventig. Een manager wil elk jaar evenveel stations vervangen. Waarom is dat waarschijnlijk niet genoeg?',
+          options: ['De wet eist dat een station na 50 jaar vervangen is', 'Stations uit die tijd zijn sterker en gaan langer mee dan andere', 'Er komen jaren waarin er veel tegelijk versleten zijn', 'Nieuwe stations slijten sneller, dus het zijn er dan te weinig'],
           answer: 'Er komen jaren waarin er veel tegelijk versleten zijn',
           hint: 'Kijk naar hoeveel assets er per jaar geplaatst zijn.',
           why: 'Elk jaar evenveel werkt als er ook elk jaar evenveel gebouwd zijn. Maar toen werden er in korte tijd heel veel neergezet. Die zijn straks ook in korte tijd op. Je moet dus nu al vaart maken, voordat de drukte begint.',
@@ -2669,11 +2669,11 @@ export default {
           why: 'Met geld koop je nog geen ervaren monteur, en een vergunning kost tijd. Ook kan een kabel alleen uit op momenten dat klanten het kunnen missen. Daarom helpt alles wat mensen tijd bespaart, zoals vaste ontwerpen en klussen samen doen.',
         },
         {
-          q: 'Een netbeheerder vervangt oude transformatorhuisjes. Bij elke klus gaat de straat open en de stroom eraf. Door welke aanpak hoeft dat het minst vaak?',
+          q: 'Een netbeheerder vervangt oude netstations (transformatorhuisjes). Bij elke klus gaat de straat open en de stroom eraf. Door welke aanpak hoeft dat het minst vaak?',
           hint: 'Wanneer ligt een straat toch al open?',
-          options: ['Transformatoren met tien tegelijk bestellen', 'Het huisje meenemen als er toch een dikkere kabel komt', 'Huisjes van dezelfde leeftijd in één jaar vervangen', 'De klanten verdelen over huisjes in een andere straat'],
-          answer: 'Het huisje meenemen als er toch een dikkere kabel komt',
-          why: 'Eén keer graven, één keer geen stroom, één vergunning. De buurt heeft één keer last en de ploeg hoeft niet terug te komen. Vaktaal hiervoor is bundelen. Huisjes van dezelfde leeftijd staan juist door de hele stad, dus dat scheelt geen straat.',
+          options: ['Transformatoren met tien tegelijk bestellen', 'Het station meenemen als er toch een dikkere kabel komt', 'Stations van dezelfde leeftijd in één jaar vervangen', 'De klanten verdelen over stations in een andere straat'],
+          answer: 'Het station meenemen als er toch een dikkere kabel komt',
+          why: 'Eén keer graven, één keer geen stroom, één vergunning. De buurt heeft één keer last en de ploeg hoeft niet terug te komen. Vaktaal hiervoor is bundelen. Stations van dezelfde leeftijd staan juist door de hele stad, dus dat scheelt geen straat.',
         },
         {
           q: 'Er komt een transformator in de kelder van een flat. De netbeheerder vult hem met plantaardige olie, niet met gewone minerale olie. Waarom?',
@@ -2683,12 +2683,12 @@ export default {
           why: 'Boven een kelder wonen mensen, dus telt brand het zwaarst. Plantaardige olie brandt pas boven 300 °C. En komt er toch een lek, dan is de schade voor de grond kleiner. Ze is wel duurder. In vaktaal heet ze natuurlijke ester.',
         },
         {
-          q: 'Een netbeheerder moet in korte tijd veel transformatorhuisjes bouwen, met te weinig mensen. Waarmee helpt elke maatregel het meest?',
+          q: 'Een netbeheerder moet in korte tijd veel netstations (transformatorhuisjes) bouwen, met te weinig mensen. Waarmee helpt elke maatregel het meest?',
           kind: 'match',
           pairs: [
-            ['Eén vast type huisje kiezen', 'Minder tekenwerk per klus'],
+            ['Eén vast type station kiezen', 'Minder tekenwerk per klus'],
             ['Een contract voor jaren sluiten', 'De fabriek weet hoeveel ze moet maken'],
-            ['Huisjes kant-en-klaar laten maken', 'Minder werk op straat'],
+            ['Stations kant-en-klaar laten maken', 'Minder werk op straat'],
             ['Zelf monteurs opleiden', 'Meer ploegen aan het werk'],
           ],
           why: 'Geen van de vier is genoeg: neem je er één knelpunt weg, dan wacht je op het volgende. Snel tekenen helpt niet als de fabriek niet levert, en levering helpt niet als er geen ploeg is.',
@@ -2698,7 +2698,7 @@ export default {
           kind: 'all',
           options: ['Snel bouwen met nieuwe ploegen kan later storingen geven', 'Klussen samen doen maakt vergunningen overbodig', 'Dat veel stations tegelijk oud worden, lost zichzelf op', 'Wacht hij te lang, dan kan het net vol raken', 'Door vaste ontwerpen hoef je monteurs niet op te leiden'],
           answers: ['Snel bouwen met nieuwe ploegen kan later storingen geven', 'Wacht hij te lang, dan kan het net vol raken'],
-          why: 'Een verbinding die een onervaren ploeg haastig maakt, kan na een paar jaar stukgaan. Maar wachten is ook niet veilig: bouwen duurt jaren, dus wie te laat begint, moet klanten weigeren. Samen klussen doen scheelt graafwerk, geen toestemming.',
+          why: 'Een mof (kabelverbinding) die een onervaren ploeg haastig maakt, kan na een paar jaar stukgaan. Maar wachten is ook niet veilig: bouwen duurt jaren, dus wie te laat begint, moet klanten weigeren. Samen klussen doen scheelt graafwerk, geen toestemming.',
         },
       ],
       practice: [
