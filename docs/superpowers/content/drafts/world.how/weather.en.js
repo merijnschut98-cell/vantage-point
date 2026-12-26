@@ -92,8 +92,8 @@ export default {
         {
           q: 'You are repairing a roof under a sheet. After hours of drizzle it is dry and milder. On the weather map the warm front has passed, but the cold front has not. A colleague wants to take the sheet away. What do you say?',
           hint: 'Which air are you in now, and what does the front still to come do to it?',
-          options: ['Take it off, after a warm front it stays dry for days', 'Leave it on, the cold front will bring heavier showers', 'Take it off, the cold front brings dry air instead', 'Leave it on, soon it will drizzle for hours again'],
-          answer: 'Leave it on, the cold front will bring heavier showers',
+          options: ['Take it off, after a warm front it stays dry for days', 'Leave it on, the cold front will bring heavy showers', 'Take it off, the cold front brings dry air instead', 'Leave it on, soon it will drizzle for hours again'],
+          answer: 'Leave it on, the cold front will bring heavy showers',
           why: 'You are now in the warm air between the two fronts. The cold front pushes that air up steeply, and that usually gives heavy showers. The hours of drizzle belonged to the warm front, and that has passed. Once it clears after the showers, the sheet can go.',
         },
         {

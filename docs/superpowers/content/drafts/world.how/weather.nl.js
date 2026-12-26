@@ -92,8 +92,8 @@ export default {
         {
           q: 'Je repareert een dak, en een zeil houdt de regen tegen. Na uren motregen is het droog en zachter. Op de weerkaart is het warmtefront voorbij, maar het koufront nog niet. Een collega wil het zeil weghalen. Wat zeg je?',
           hint: 'In welke lucht zit je nu, en wat doet het front dat nog komt daarmee?',
-          options: ['Haal maar weg, na een warmtefront blijft het dagen droog', 'Laat liggen, het koufront brengt nog fellere buien', 'Haal maar weg, het koufront brengt juist droge lucht', 'Laat liggen, straks motregent het weer urenlang'],
-          answer: 'Laat liggen, het koufront brengt nog fellere buien',
+          options: ['Haal maar weg, na een warmtefront blijft het dagen droog', 'Laat liggen, het koufront brengt straks felle buien', 'Haal maar weg, het koufront brengt juist droge lucht', 'Laat liggen, straks motregent het weer urenlang'],
+          answer: 'Laat liggen, het koufront brengt straks felle buien',
           why: 'Je zit nu in de warme lucht tussen de twee fronten. Het koufront duwt die lucht steil omhoog, en dat geeft meestal felle buien. De urenlange motregen hoorde bij het warmtefront, en dat is voorbij. Klaart het na de buien op, dan kan het zeil weg.',
         },
         {
