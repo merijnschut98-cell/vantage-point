@@ -4,7 +4,7 @@
 2. In the micro lesson, in nl and en: `model: { id, after }`, `after` the number of the teach block (from 0) or `'example'`. Take the block after which everything on both sides of the card has been explained; a model explained over two blocks or two micro lessons comes after the last.
 3. Labels are the lesson's own words, the words its questions use too, in both languages. Read the lesson's questions before you name a part.
 4. The example on the back stands on its own: no "the plant" or "step 3" from a card he has not read yet.
-5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
+5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
 6. Limits: 10 labels, 3 to 5 parts of 18 words, example 35, description 30. Aim lower: at 360 px the back should need little scrolling.
 7. `by` with a `source` you opened, or `own: true`. A disputed maker or a much misread model: say so on the card.
 8. `seeModel` passes the checker but shows nothing yet; do not use it until the line "Model: ..." is built.
@@ -12,3 +12,24 @@
 10. Read the questions of that micro lesson next to the back: an example with the same case or the same objects as a question gives the answer. Use another case.
 11. The example obeys the lesson's own rule (only someone at O teaches, so the example lets nobody at U teach).
 12. Look at each card yourself, front and back, 360 px, light and dark: the checker cannot see whether the picture explains the model.
+
+## Data of the shapes in `modellean.js`
+
+`L` is a pair `{ nl, en }`; a number or a plain string is the same in both languages. Every shape refuses wrong data with a message that names the field. Copy the card in the last column.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `loop` with 5 | Numbered ring, first step on top | `steps` (5 L, a word of at most 11 letters) | `eng.flow.toc.steps` |
+| `clocks` | Ticks on one scale, one long bar below | `unit`; `clocks` [{ `name` L, `who` L, `every` }]; `whole` { `name`, `value`, `wait` }; `note` L | `eng.flow.takt.lead` |
+| `piles` | Yamazumi: heights, takt line, part above takt and room worked out | `unit`; `takt`; `piles` (4 lists of times, bottom up; one total above takt, one below); `line`, `over`, `room`, `task`, `station` L | `eng.flow.balance.yamazumi` |
+| `rope` | Drum, buffer, rope | `neck`, `drum`, `buffer`, `rope`, `release` L | `eng.flow.toc.subordinate` |
+| `costs` | fall / x, rise * x and their sum; lowest point worked out, must lie between 15 and 70 on an axis of 100 | `fall`, `rise`; `x`, `y`, `falling`, `rising`, `total`, `best` L | `eng.flow.batch.eoq` |
+| `wheel` | Slices clockwise from the top, a dark wedge per changeover | `slices` [{ `name` text, `run`, `change`, `slow` }], all runs and changes together 100; `round`, `time` L; `legend` (3 L: every turn, slow, changeover) | `eng.flow.wheel.wheel` |
+| `fromto` | 3 by 3 table, row to column, shortest round worked out | `names` (3 L); `minutes` (3 rows of 3, `null` from a name to itself); `long` (from this number on in colour); `from`, `to`, `round` L | `eng.flow.wheel.matrix` |
+| `network` | Boxes 1 to n with a time, arrows left to right | `unit`; `tasks` [{ `time`, `at` [column 0 to 3, row 0 to 2], `after` [task numbers from 1] }]; `task`, `time`, `before` L | `eng.flow.precedence.diagram` |
+| `scenes` | Small numbered scenes, two by two | `panels` [{ `scene` work, link, path or teach; `label` L; `note` L or left out }] | `eng.improve.system.rules` |
+| `contrast` | Is / is not / distinction, 4 rows | `columns` (3 L); `rows` (4 of { `label` L, `cells` 3 L or left out }): fill in one row, more goes over 10 labels | `eng.improve.isisnot.distinction` |
+| `a3` | Landscape sheet in two halves, boxes numbered in reading order | `halves` (2 of { `head` L, `boxes` [{ `label` L, `sketch` words, bars, goal, bones, gantt or trend, `part` }] }), the parts of a half together 100 | `eng.improve.a3.sheet` |
+| `timeline` | Three zones, the middle one in numbered days, one bar a line | `zones` (3 of { `label` L, `slots` }); `bars` [{ `from`, `to` in slots, `label` L }] | `eng.improve.kaizen.shape` |
+| `ladder` | Steps down, a dashed temporary box beside some | `steps` (at most 9 of { `mark` text, `label` L }); `aside` { `from`, `to` in steps from 0, `label` L } | `eng.improve.8d.steps` |
+| `sieve` | Funnel to the point of cause, 5 whys below | `wide`, `steps` (2 L), `place`, `whys`, `root` L | `eng.improve.breakdown.gap` |
