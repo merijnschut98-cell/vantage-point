@@ -78,10 +78,10 @@ export default {
         lesson: 'eng.fluids.friction',
         quote: 'Wandruwheid (roughness) is de hoogte van de oneffenheden op de binnenwand.'
       },
-      q: 'Twee rvs-leidingen hebben van binnen ruwe lassen. Door de ene stroomt snel water vol wervels, door de andere dikke siroop, rustig in lagen. Waar kosten de lassen de meeste druk?',
-      options: ['Bij de siroop: die blijft aan de lassen hangen', 'Bij het water: wervels botsen op de ruwe wand', 'Bij beide evenveel: de lassen zijn even ruw', 'Bij geen van beide: de druk komt verderop terug'],
+      q: 'Een fabriek kan één oude, ruwe leiding vervangen door een gladde van dezelfde maat. Leiding A voert snel koelwater vol wervels, leiding B dikke shampoo, rustig in lagen. Waar daalt het drukverlies het meest?',
+      options: ['Bij de shampoo: die blijft aan ruwe wanden hangen', 'Bij het water: wervels botsen op de ruwe wand', 'Bij beide evenveel: de wanden worden even glad', 'Bij geen van beide: de maat blijft immers gelijk'],
       answer: 'Bij het water: wervels botsen op de ruwe wand',
-      why: 'Snel water wervelt tot aan de wand, dus elke oneffenheid geeft extra wrijving. Hetzelfde debiet vraagt dan meer druk. Siroop die in lagen stroomt, glijdt met een heel traag laagje langs de wand; daar maakt ruwheid bijna niets uit. Druk die door wrijving verloren gaat, komt niet terug.',
+      why: 'Snel water wervelt tot aan de wand, dus elke oneffenheid geeft extra wrijving. Een gladde wand haalt die weg. Shampoo die in lagen stroomt, glijdt met een heel traag laagje langs de wand; daar maakt ruwheid bijna niets uit. De maat telt zwaar mee, maar die blijft hier gelijk.',
       hint: 'Hoe snel beweegt elke vloeistof vlak langs de wand?'
     },
     {
@@ -254,14 +254,14 @@ export default {
       options: [
         'Een koelpomp in een gesloten kring, meestal half nodig',
         'Een ketelpomp die dag en nacht evenveel debiet levert',
-        'Een koelpomp die het hele jaar door een klep wordt afgeknepen',
+        'Een koelpomp met een klep die het hele jaar half dicht staat',
         'Een brandweerpomp die 20 uur per jaar draait',
         'Een ventilator die ’s nachts half zoveel hoeft te geven',
         'Een pomp naar een tank op 50 meter hoogte'
       ],
       answers: [
         'Een koelpomp in een gesloten kring, meestal half nodig',
-        'Een koelpomp die het hele jaar door een klep wordt afgeknepen',
+        'Een koelpomp met een klep die het hele jaar half dicht staat',
         'Een ventilator die ’s nachts half zoveel hoeft te geven'
       ],
       why: 'De twee koelpompen en de ventilator geven vaak meer dan nodig is; dat overschot haal je weg. De ketelpomp heeft geen overschot. De brandweerpomp draait te weinig uren om een regelaar terug te verdienen. De pomp naar de hoge tank moet vooral hoogte halen, en dat lukt niet als hij langzaam draait.'
@@ -292,10 +292,10 @@ export default {
         lesson: 'eng.fluids.cavitation',
         quote: 'Boven het ontwerpdebiet draaien verhoogt NPSHr.'
       },
-      q: 'Een pomp maakt soms een knetterend geluid, alsof er grind in zit. De productie wil 30% meer water door dezelfde pomp. Wat laat je het eerst nakijken?',
+      q: 'Sinds de lente levert een pomp 30% meer water dan daarvoor. Nu zitten er diepe putjes in de waaier van de pomp, terwijl het water schoon is. Wat laat je het eerst nakijken?',
       options: ['Of de leiding ná de pomp wijd genoeg is', 'Of de motor genoeg vermogen over heeft', 'Of de lagers van de pomp versleten zijn', 'Of de druk aan de inlaat hoog genoeg is'],
       answer: 'Of de druk aan de inlaat hoog genoeg is',
-      why: 'Het geluid komt van dampbellen die in de pomp dichtklappen (cavitatie): de druk aan de inlaat is te krap. Bij meer debiet heeft de pomp meer inlaatdruk nodig, terwijl de zuigleiding minder overhoudt. De bellen beschadigen dan de waaier. De motor, de leiding erna en de lagers kijk je daarna na.'
+      why: 'Bij meer debiet heeft de pomp meer inlaatdruk nodig, terwijl de zuigleiding minder overhoudt. Zakt de druk te ver, dan ontstaan er dampbellen die in de pomp dichtklappen (cavitatie). Dat slaat putjes in de waaier. Een zwakke motor, een krappe leiding erna of versleten lagers maken zulke putjes niet.'
     },
     {
       id: 'b18',
@@ -347,10 +347,10 @@ export default {
       q: 'Een pompenhuis verspilt stroom. Eerst haal je de verspilling uit het systeem, daarna pas je de pompen aan. In welke volgorde doe je dit?',
       items: [
         'De open omloop sluiten, waardoor water voor niets rondgaat',
-        'Het filter schoonmaken waar het nuttige water door moet',
+        'Het filter schoonmaken waar het overgebleven water door moet',
         'Bij deze lage weerstand meten welke waaiers te groot zijn, en ze verkleinen',
         'Op de pomp met de passende waaier een regelaar zetten',
-        'De versleten ringen vervangen van de pomp die blijft'
+        'Nameten hoeveel stroom het pompenhuis nu minder gebruikt'
       ],
       why: 'Eerst stopt het water dat niets doet, dan gaat de weerstand omlaag. Pas daarna weet je hoeveel de pomp echt moet leveren en welke waaier past. De regelaar volgt daarna de wisselende vraag. Begin je met een regelaar terwijl het filter vol zit, dan bespaar je minder dan beloofd.'
     },
@@ -505,7 +505,7 @@ export default {
         quote: 'Stopt de ene, dan moet de andere nog steeds op stoom of koelwater kunnen draaien.'
       },
       q: 'Een warmtewisselaar geeft 160 van de 200 kW die een product nodig heeft. Een kleine stoomverwarmer doet de rest. De productie draait dag en nacht, maar de wisselaar moet soms uit voor reiniging. Wat adviseer je?',
-      options: ['De verwarmer vervangen door een van 200 kW', 'Hem vervangen door een van 160 kW, gelijk aan de wisselaar', 'Niets veranderen, en in het weekend reinigen', 'Niets veranderen, en de wisselaar heter water geven'],
+      options: ['De verwarmer vervangen door een van 200 kW', 'De verwarmer vervangen door een van 160 kW', 'Niets veranderen, en in het weekend reinigen', 'Niets veranderen, en de wisselaar heter water geven'],
       answer: 'De verwarmer vervangen door een van 200 kW',
       why: 'Staat de wisselaar uit, dan moet de verwarmer alles alleen doen: 200 kW. Met 160 kW kom je 40 kW tekort, want de oude verwarmer is dan vervangen. In het weekend draait de productie ook. Heter water helpt niet als de wisselaar uit staat. Leg ook een leiding om de wisselaar heen.'
     },
@@ -634,10 +634,10 @@ export default {
         lesson: 'eng.fluids.steamloss',
         quote: 'Nederlandse fabrieken wegen nu ook e-boilers en warmtepompen af tegen gas; de gas- en stroomprijs beslissen.'
       },
-      q: 'Een elektrische ketel haalt 99% rendement, een gasketel 88%. Per kWh kost stroom meestal veel meer dan gas. Bij welk gebruik is de elektrische ketel toch de voordeligste?',
+      q: 'Een fabriek heeft twee stoomketels: een elektrische met 99% rendement en een gasketel met 88%. Toch stookt ze bijna altijd op gas. Wanneer is de elektrische ketel wel de voordeligste?',
       options: ['Dag en nacht: dan telt 99% rendement het zwaarst', 'Op uren dat stroom heel goedkoop is', 'In de winter: dan is er de meeste stoom nodig', 'Bij lage druk: dan is het water minder heet'],
       answer: 'Op uren dat stroom heel goedkoop is',
-      why: 'Rendement zegt hoeveel energie je kwijtraakt, niet wat die energie kost. Zolang stroom veel duurder is, maakt 11 procentpunt minder verlies dat niet goed. Dag en nacht draaien maakt het verschil juist groter. Op uren met heel goedkope stroom draait het om. Daarom is het vaak slim de gasketel ernaast te houden.'
+      why: 'Rendement zegt hoeveel energie je kwijtraakt, niet wat die energie kost. Per kWh kost stroom meestal veel meer dan gas, en 11 procentpunt minder verlies maakt dat niet goed. Dag en nacht draaien maakt het verschil juist groter. Op uren met heel goedkope stroom draait het om. Daarom is het vaak slim de gasketel ernaast te houden.'
     },
     {
       id: 'b38',

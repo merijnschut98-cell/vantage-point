@@ -78,10 +78,10 @@ export default {
         lesson: 'eng.fluids.friction',
         quote: 'Roughness is the height of the bumps on the inside wall.'
       },
-      q: 'Two stainless steel pipes have rough welds on the inside. Fast water full of eddies flows through one, thick syrup through the other, calmly in layers. Where do the welds cost the most pressure?',
-      options: ['The syrup pipe: it sticks to the welds', 'The water pipe: eddies hit the rough wall', 'Both the same: the welds are equally rough', 'Neither: the pressure comes back later on'],
+      q: 'A plant can replace one old, rough pipe with a smooth one of the same size. Pipe A carries fast cooling water full of eddies, pipe B thick shampoo, calmly in layers. Where does the pressure loss fall most?',
+      options: ['The shampoo pipe: it sticks to rough walls', 'The water pipe: eddies hit the rough wall', 'Both the same: the walls get equally smooth', 'Neither: the size of the pipe stays the same'],
       answer: 'The water pipe: eddies hit the rough wall',
-      why: 'Fast water swirls right up to the wall, so any unevenness gives extra friction. The same flow then needs more pressure. Syrup that flows in layers slides past the wall in a very slow layer; there roughness makes almost no difference. Pressure lost to friction does not come back.',
+      why: 'Fast water swirls right up to the wall, so any unevenness gives extra friction. A smooth wall takes that away. Shampoo that flows in layers slides past the wall in a very slow layer; there roughness makes almost no difference. The size counts heavily, but it stays the same here.',
       hint: 'How fast does each liquid move right beside the wall?'
     },
     {
@@ -254,14 +254,14 @@ export default {
       options: [
         'A cooling pump in a closed loop, mostly half needed',
         'A boiler pump that delivers the same day and night',
-        'A cooling pump that a valve throttles all year',
+        'A cooling pump with a valve that is half closed all year',
         'A fire pump that runs 20 hours a year',
         'A fan that has to give half as much at night',
         'A pump to a tank 50 metres up'
       ],
       answers: [
         'A cooling pump in a closed loop, mostly half needed',
-        'A cooling pump that a valve throttles all year',
+        'A cooling pump with a valve that is half closed all year',
         'A fan that has to give half as much at night'
       ],
       why: 'The two cooling pumps and the fan often give more than is needed; you remove that surplus. The boiler pump has no surplus. The fire pump runs too few hours to earn back a drive. The pump to the high tank mainly has to reach the height, and that fails when it runs slowly.'
@@ -292,10 +292,10 @@ export default {
         lesson: 'eng.fluids.cavitation',
         quote: 'Running above design flow raises NPSHr.'
       },
-      q: 'A pump sometimes makes a crackling noise, as if there were gravel in it. Production wants 30% more water through the same pump. What do you have checked first?',
+      q: 'Since spring a pump has been delivering 30% more water than before. Now there are deep pits in the impeller of the pump, although the water is clean. What do you have checked first?',
       options: ['Whether the pipe after the pump is wide enough', 'Whether the motor has enough power to spare', 'Whether the bearings of the pump are worn', 'Whether the pressure at the inlet is high enough'],
       answer: 'Whether the pressure at the inlet is high enough',
-      why: 'The noise comes from vapour bubbles that collapse in the pump (cavitation): the inlet pressure is too tight. With more flow the pump needs more inlet pressure, while the suction pipe leaves less of it. The bubbles then damage the impeller. The motor, the pipe after it and the bearings you check next.'
+      why: 'With more flow the pump needs more inlet pressure, while the suction pipe leaves less of it. If the pressure drops too far, vapour bubbles form and collapse in the pump (cavitation). That knocks pits in the impeller. A weak motor, a tight pipe after it or worn bearings do not make such pits.'
     },
     {
       id: 'b18',
@@ -347,10 +347,10 @@ export default {
       q: 'A pump house wastes electricity. First you take the waste out of the system, then you adapt the pumps. In which order do you do this?',
       items: [
         'Close the open bypass that sends water round for nothing',
-        'Clean the filter that the useful water has to pass',
+        'Clean the filter that the remaining water has to pass',
         'At this low resistance, measure which impellers are too large, and trim them',
         'Put a drive on the pump with the fitting impeller',
-        'Replace the worn rings of the pump that stays'
+        'Measure how much less electricity the pump house now uses'
       ],
       why: 'First the water that does nothing stops, then the resistance goes down. Only after that do you know how much the pump really has to deliver and which impeller fits. The drive then follows the varying demand. If you start with a drive while the filter is full, you save less than promised.'
     },
@@ -505,7 +505,7 @@ export default {
         quote: 'When one stops, the other must still run on steam or cooling water.'
       },
       q: 'A heat exchanger gives 160 of the 200 kW a product needs. A small steam heater does the rest. Production runs day and night, but the exchanger sometimes has to be off for cleaning. What do you advise?',
-      options: ['Replace the heater with one of 200 kW', 'Replace it with one of 160 kW, equal to the exchanger', 'Change nothing, and clean at the weekend', 'Change nothing, and give the exchanger hotter water'],
+      options: ['Replace the heater with one of 200 kW', 'Replace the heater with one of 160 kW', 'Change nothing, and clean at the weekend', 'Change nothing, and give the exchanger hotter water'],
       answer: 'Replace the heater with one of 200 kW',
       why: 'With the exchanger off, the heater has to do it all alone: 200 kW. With 160 kW you are 40 kW short, because the old heater has then been replaced. At the weekend production runs too. Hotter water does not help when the exchanger is off. Also lay a pipe around the exchanger.'
     },
@@ -634,10 +634,10 @@ export default {
         lesson: 'eng.fluids.steamloss',
         quote: 'Dutch plants now also weigh e-boilers and heat pumps against gas; the gas and power prices decide.'
       },
-      q: 'An electric boiler reaches 99% efficiency, a gas boiler 88%. Per kWh, electricity usually costs far more than gas. In which use is the electric boiler still the cheapest?',
+      q: 'A plant has two steam boilers: an electric one with 99% efficiency and a gas boiler with 88%. Yet it nearly always runs on gas. When is the electric boiler the cheapest after all?',
       options: ['Day and night: then 99% efficiency counts most', 'In hours when power is very cheap', 'In winter: then the most steam is needed', 'At low pressure: then the water is less hot'],
       answer: 'In hours when power is very cheap',
-      why: 'Efficiency says how much energy you lose, not what that energy costs. As long as electricity is far dearer, 11 points less loss does not make up for it. Running day and night only widens the gap. In hours with very cheap power it turns round. That is why it often makes sense to keep the gas boiler beside it.'
+      why: 'Efficiency says how much energy you lose, not what that energy costs. Per kWh, electricity usually costs far more than gas, and 11 points less loss does not make up for it. Running day and night only widens the gap. In hours with very cheap power it turns round. So it often pays to keep the gas boiler too.'
     },
     {
       id: 'b38',
