@@ -783,13 +783,13 @@ export default {
         {
           q: 'De verwachte eindkosten van een fase liggen net boven de grens die de stuurgroep heeft afgesproken. De projectleider wil een getal in de berekening wat “bijstellen”, zodat ze er net onder vallen. Wat zeg je?',
           options: [
-            'Dat kan, zolang je de aanpassing in het rapport onderbouwt met een extra zinnetje',
-            'Meld de prognose met oorzaak, opties en advies; die grens is er om op tijd te kunnen bijsturen',
-            'Wacht tot de uitgaven de grens echt raken, dan is er geen discussie meer over de prognose',
-            'Laat de stuurgroep zelf het getal kiezen dat zij het meest aannemelijk vindt',
+            'Dat kan, als je erbij schrijft waarom je dat getal hebt aangepast',
+            'Meld het bedrag zoals het nu is, met je advies erbij',
+            'Vraag eerst een collega of de berekening niet te streng is',
+            'Wacht een maand, want de kosten kunnen nog meevallen',
           ],
-          answer: 'Meld de prognose met oorzaak, opties en advies; die grens is er om op tijd te kunnen bijsturen',
-          why: 'De grens is afgesproken zodat de stuurgroep het hoort zolang er nog iets te kiezen valt. Pas je het getal aan tot het past, dan hoort ze het pas als het geld al op is.',
+          answer: 'Meld het bedrag zoals het nu is, met je advies erbij',
+          why: 'De grens is afgesproken zodat de stuurgroep het hoort zolang er nog iets te kiezen valt. Wachten of het getal aanpassen kost haar die keuze, ook met uitleg erbij. Laten narekenen mag, maar je zoekt nu iemand die het lager maakt.',
         },
       ],
       situation: {
@@ -1432,9 +1432,9 @@ export default {
         },
         {
           q: 'Een magazijnproject heeft de helft van het budget opgebruikt en de verwachte besparing is gehalveerd. Welke vraag stel je de sponsor onder vier ogen?',
-          options: ['“Zouden we dit project vandaag starten, met wat we nu weten?”', '“Hoeveel hebben we al uitgegeven ten opzichte van de begroting?”', '“Kunnen we het project nog redden door het team uit te breiden?”', '“Wie heeft dit project bedacht en wie moet het afmaken?”'],
+          options: ['“Zouden we dit project vandaag starten, met wat we nu weten?”', '“Hoeveel hebben we al uitgegeven ten opzichte van de begroting?”', '“Kunnen we het project nog redden door het team uit te breiden?”', '“Waar kan het project besparen, zodat het geld toch genoeg is?”'],
           answer: '“Zouden we dit project vandaag starten, met wat we nu weten?”',
-          why: 'Die vraag kijkt alleen naar de toekomst, zonder het gewicht van eerdere keuzes. De uitgaven of het team uitbreiden houden de focus op het verleden of op doorgaan.',
+          why: 'Die vraag kijkt alleen naar de toekomst, zonder het gewicht van eerdere keuzes. Wie vraagt hoeveel er al op is, kijkt terug. Wie vraagt naar extra mensen of besparen, gaat er al van uit dat jullie doorgaan.',
         },
       ],
       practice: [
@@ -2823,9 +2823,9 @@ export default {
         },
         {
           q: 'Fabriek en leverancier houden elk hun eigen lijst met problemen bij, een issuelog. In het projectoverleg noemen ze voor dezelfde levering een andere datum. Wat verandert er met één gezamenlijke log?',
-          options: ['De leverancier lost voortaan ook de issues op die bij de fabriek liggen', 'De fabriek bepaalt voortaan de prioriteit van de issues van de leverancier', 'Het contract verplicht dat de log gedeeld wordt, dus conflicten verdwijnen', 'Beide partijen gaan uit van dezelfde feiten en praten over oplossingen'],
-          answer: 'Beide partijen gaan uit van dezelfde feiten en praten over oplossingen',
-          why: 'Met twee lijsten gaat het overleg over de vraag welke datum klopt. Met één lijst is dat duidelijk en kun je praten over de oplossing. Wie een probleem oplost en wat er in het contract staat, verandert er niet door.',
+          options: ['De leverancier levert sneller, want hij ziet de problemen eerder', 'De fabriek kan beter bewijzen wie er te laat was', 'Er is minder overleg nodig, want de problemen staan op papier', 'Jullie gaan uit van één datum en praten over de oplossing'],
+          answer: 'Jullie gaan uit van één datum en praten over de oplossing',
+          why: 'Met twee lijsten gaat het overleg over de vraag welke datum klopt. Met één lijst is dat duidelijk en kun je praten over de oplossing. Een schuldige aanwijzen kan ook, maar daar komt de levering niet eerder door. En overleg blijft nodig: een lijst lost niets op.',
         },
       ],
       practice: [

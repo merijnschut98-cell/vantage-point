@@ -608,13 +608,13 @@ export default {
         {
           q: 'An instruction sheet says how all shifts set up a mould. An operator has found a faster way and already does it that way in their own shift. What is the best reaction?',
           options: [
-            'The shift lead asks them to go back to the sheet until management decides',
-            'Test it with a measurement, adapt the sheet if it works and train the shifts',
-            'Leave it, because shifts may keep their own best way of working',
-            'Send the proposal to engineering for a study of a few months',
+            'Have them go back to the sheet, as it applies to the other shifts too',
+            'Test and measure it together, and adapt the sheet if it works',
+            'Leave it in their shift, as long as the product dimensions are right',
+            'Send the proposal to engineering for a thorough study',
           ],
-          answer: 'Test it with a measurement, adapt the sheet if it works and train the shifts',
-          why: 'A standard is the current best way. A better way should become the new standard for everyone after a test; a small improvement stays close to the floor, not in a long study.',
+          answer: 'Test and measure it together, and adapt the sheet if it works',
+          why: 'A standard is the best way you know now. If something works better, it becomes the standard for every shift after a test. Going back to the sheet throws the improvement away, and leaving it in one shift gives two ways. A long study is for big changes.',
         },
       ],
       parts: [
@@ -694,13 +694,13 @@ export default {
         {
           q: 'An operator proposes a faster clamping order. The team leader refuses with “the standard is the standard”. Which Lean thought are they missing?',
           options: [
-            'That a standard is a law and changing it is a matter for engineering or quality',
-            'That the standard is the best known method of today and may change after a test',
-            'That shifts may adapt the standard at their own discretion and pace',
-            'That a standard is meant for new employees in their first month on the floor',
+            'That a shift may adapt the standard if that seems faster',
+            'That a standard makes way for something better after a good test',
+            'That a standard applies once the shifts have agreed to it',
+            'That the team leader writes the standard, and not engineering',
           ],
-          answer: 'That the standard is the best known method of today and may change after a test',
-          why: 'A standard records the current best way, precisely so you can see when something is better. The team leader treats the standard as a law; free adaptation per shift is the opposite extreme.',
+          answer: 'That a standard makes way for something better after a good test',
+          why: 'A standard is the best way of today, precisely so you can see when something is better. The team leader treats it as a law. Adapting it yourself without a test is the opposite extreme: soon every shift has its own way.',
         },
         {
           q: 'At a metal company a better clamping order was approved after a week-long trial and the sheet was changed. Which step do projects most often forget afterwards?',
@@ -714,15 +714,15 @@ export default {
           why: 'Without training and without removing the old sheet, two ways will hang side by side. Thanking, checking and reporting are good, but without this step the floor falls apart.',
         },
         {
-          q: 'On a line with thirty operators no improvement proposals have come in for half a year, while the standard is three years old. What is the most likely explanation?',
+          q: 'A standard on the line is three years old. In the past half year thirty operators sent in no proposal at all to improve it. Nine older proposals still hang on the ideas board, without an answer. What is the most likely explanation?',
           options: [
-            'Nobody feels ownership of the standard, or proposals sit too long',
-            'The standard has become so good that there is nothing left to improve',
-            'The operators are satisfied with their work and have no complaints',
-            'The ideas are so small that nobody bothers to write them down',
+            'People have stopped proposing, because nothing is done with it',
+            'After three years the standard is so good that improving is hard',
+            'The operators are too busy to think about the way they work',
+            'The operators do not know the standard well enough to see things',
           ],
-          answer: 'Nobody feels ownership of the standard, or proposals sit too long',
-          why: 'Every process can be better; silence usually points to a system that discourages proposals. “So good there is nothing to improve” is the comfortable explanation, not the likely one.',
+          answer: 'People have stopped proposing, because nothing is done with it',
+          why: 'The nine cards show that there were ideas, and that nobody responded. Then it stops by itself. “So good that improving is hard” is the pleasant explanation, but every process can be better. So first answer what is hanging there.',
         },
       ],
       practice: [
@@ -2915,7 +2915,7 @@ export default {
           hint: 'Others will copy what line 1 does. What would you regret having copied?',
           options: [
             'Once the first good weeks are over and the figures stay green',
-            'When management has seen the results in a presentation',
+            'As soon as team leaders of the other lines ask for it',
             'When the standardised work is written down and signed by the team leaders',
             'When it has run stably for months without the consultant stepping in',
           ],

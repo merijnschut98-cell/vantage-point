@@ -693,13 +693,13 @@ export default {
         {
           "q": "Je klant is een groot energiebedrijf en jouw kleine bureau heeft het werk nodig. Wat geeft je meestal de meeste ruimte?",
           "options": [
-            "Hun eerste voorwaarden snel accepteren om goede wil te tonen en snel te starten",
-            "Laten doorschemeren dat je andere aanbiedingen hebt, ook als dat niet zo is",
-            "Ze eerlijk vertellen hoe hard jouw bureau dit contract nu nodig heeft",
-            "Weten wat jij brengt dat anderen niet kunnen, en wat mislukken hen kost"
+            "Snel akkoord gaan met hun voorwaarden, zodat je binnen bent",
+            "Een lagere prijs dan de grote bureaus, want daar let inkoop op",
+            "Zeggen dat je team vrij is en morgen kan beginnen",
+            "Weten wat jij kunt dat een ander bureau hun niet kan bieden"
           ],
-          "answer": "Weten wat jij brengt dat anderen niet kunnen, en wat mislukken hen kost",
-          "why": "Macht hangt af van hoe hard elke kant de deal nodig heeft. De grote klant heeft ook een probleem op te lossen; wat jou onderscheidt, maakt je moeilijk te vervangen."
+          "answer": "Weten wat jij kunt dat een ander bureau hun niet kan bieden",
+          "why": "Macht hangt af van hoe hard elke kant de deal nodig heeft. Ook de grote klant heeft een probleem, en als jij iets bijzonders kunt, ben je moeilijk te vervangen. Snel ja zeggen, een lage prijs en een lege agenda vertellen hem juist dat jij de klus hard nodig hebt."
         }
       ],
       "parts": [
@@ -786,24 +786,24 @@ export default {
           "q": "Een klant zegt: “Jullie zijn 15% duurder dan de concurrent.” Je wilt antwoorden met je waardepropositie. Wat leg je dan uit?",
           "hint": "Hoor de opmerking vanaf zijn kant. Wat vraagt hij je eigenlijk?",
           "options": [
-            "Wat jij biedt dat hij niet makkelijk elders krijgt, in zijn eigen termen",
-            "De laagste prijs waarvoor je bureau het werk nog goed kan leveren",
-            "Een overzicht van de diensten die je bureau aan andere klanten levert",
-            "De korting die je helemaal aan het eind geeft om de deal rond te krijgen"
+            "Wat hij van jou krijgt en van de ander niet",
+            "Hoeveel uren erin zitten en wat een uur kost",
+            "Voor welke bekende klanten je eerder werkte",
+            "Hoeveel korting je geeft als hij deze week tekent"
           ],
-          "answer": "Wat jij biedt dat hij niet makkelijk elders krijgt, in zijn eigen termen",
-          "why": "De klant vergelijkt nu alleen de prijs. Laat je zien wat hij kwijt is als hij wisselt, bijvoorbeeld dat jij zijn lijn al kent, dan vergelijkt hij meer. Met een korting geef je toe dat je te duur was."
+          "answer": "Wat hij van jou krijgt en van de ander niet",
+          "why": "De klant vergelijkt nu alleen de prijs. Laat je zien dat jij bijvoorbeeld zijn lijn al kent, dan vergelijkt hij meer. Met uren blijft het over de prijs gaan. Bekende klanten zeggen niet wat híj eraan heeft, en met korting geef je toe dat je te duur was."
         },
         {
           "q": "Je weet dat de klant volgende week een voorstel aan zijn directie moet laten zien. Hoe gebruik je dat op een eerlijke manier om sterker te staan?",
           "options": [
-            "Een concurrerend aanbod noemen dat je niet echt hebt",
-            "Laten doorschemeren dat je anders zelf naar zijn directie stapt",
-            "De klant laten denken dat zijn directie je voorstel al heeft goedgekeurd",
+            "Nu een hogere prijs vragen, want hij kan niet meer vergelijken",
+            "Zeggen dat andere klanten ook wachten, zodat hij snel tekent",
+            "Hem vragen de datum te verzetten, zodat jij beter kunt voorbereiden",
             "Zorgen dat je voorstel klaarligt net voordat hij het nodig heeft"
           ],
           "answer": "Zorgen dat je voorstel klaarligt net voordat hij het nodig heeft",
-          "why": "Juist dan is je voorstel hem veel waard, en je helpt hem op tijd verder. Dat hij haast heeft, is echt. Een aanbod verzinnen of doen alsof de directie al akkoord is, is liegen. En dreigen met zijn directie kost je de relatie, ook als hij toegeeft."
+          "why": "Juist dan is je voorstel hem veel waard, en je helpt hem op tijd verder. Zijn haast is echt. Vraag je daarom meer geld, dan voelt hij zich gepakt, en je ziet hem nog vaker. Klanten verzinnen is liegen, en met een andere datum is zijn haast voorbij."
         },
         {
           "q": "Je staat in een onderhandeling zwakker dan de klant. Welke zet laat dat zien en levert je niets op?",
@@ -830,13 +830,13 @@ export default {
         {
           "q": "Je praat met een inkoper over een klus. Voor dezelfde dagen heb je al een bevestigd aanbod van een andere klant. Hij vraagt of je nog ander werk hebt. Wat doe je het best?",
           "options": [
-            "Het verzwijgen: wat je alternatief is, gaat de klant niets aan",
+            "Zeggen dat je daar in dit gesprek liever niets over vertelt",
             "Het rustig noemen, als informatie en niet als dreigement",
-            "Het groter voorstellen dan het is, zodat het indruk maakt",
-            "Het pas noemen als de klant al heeft getekend"
+            "Het noemen, en de klant tot vanavond de tijd geven",
+            "Het noemen, en meteen een hoger dagtarief vragen"
           ],
           "answer": "Het rustig noemen, als informatie en niet als dreigement",
-          "why": "Hij weet dan dat je ook iets anders kunt doen, en dat maakt je sterker. Zeg je niets, dan denkt hij misschien dat je deze klus hard nodig hebt. Overdrijf je en komt dat uit, dan gelooft hij je volgende getal ook niet meer."
+          "why": "Hij weet dan dat je ook iets anders kunt doen, en dat maakt je sterker. Zeg je er niets over, dan denkt hij misschien dat je deze klus hard nodig hebt. Zet je er een deadline of hoger tarief bij, dan wordt het een dreigement en gaat hij terugduwen."
         }
       ],
       "practice": [
@@ -1724,13 +1724,13 @@ export default {
           "q": "De klant verhoogt midden in het gesprek ineens zijn eis en je voelt je boos worden. Je collega zei vooraf: “Ga dan naar het balkon.” Wat doe je dan?",
           "hint": "Bedenk wat boosheid met je volgende zin doet.",
           "options": [
-            "Je neemt in gedachten afstand, zodat je niet impulsief reageert",
-            "Je tilt het gesprek meteen naar een hoger niveau in de organisatie",
-            "Je geeft meteen toe aan de nieuwe eis, zodat de spanning wegvalt",
-            "Je zegt openlijk dat je boos wordt, zodat de ander terugkrabbelt"
+            "Je kijkt in gedachten even van een afstand naar het gesprek",
+            "Je vraagt of zijn leidinggevende bij het gesprek kan komen",
+            "Je legt nog eens rustig uit waarom jouw voorstel eerlijk is",
+            "Je zegt dat je boos wordt, zodat hij weet waar je grens ligt"
           ],
-          "answer": "Je neemt in gedachten afstand, zodat je niet impulsief reageert",
-          "why": "Boos zeg je sneller iets waar je spijt van krijgt. Kijk je even van een afstand, alsof je op een balkon staat, dan zie je wat hij probeert en kun je kiezen wat je doet. Meteen toegeven lost de spanning op, maar kost je geld. Het beeld is van William Ury."
+          "answer": "Je kijkt in gedachten even van een afstand naar het gesprek",
+          "why": "Boos zeg je sneller iets waar je spijt van krijgt. Kijk je even van een afstand, alsof je op een balkon staat, dan zie je wat hij probeert en kun je kiezen wat je doet. Uitleggen is ook een reactie, en die komt nu uit boosheid. Het beeld is van William Ury."
         },
         {
           "q": "Chris Voss raadt vragen aan waardoor de ander gaat meedenken over jouw probleem. Hij noemt dat gekalibreerde vragen. Welke van deze vragen doet dat?",
@@ -2503,13 +2503,13 @@ export default {
         {
           "q": "Halverwege een project tegen vaste prijs zie je een overschrijding van 8 dagen aankomen, omdat de data van de klant drie weken te laat kwam. Wat is het best?",
           "options": [
-            "De dagen stil opvangen, om de relatie met de klant te beschermen",
-            "Het nu aankaarten, met de feiten en opties, voordat het gebeurt",
-            "Wachten op de eindfactuur en de extra dagen daar bijzetten",
-            "Het team sneller laten werken en in plaats daarvan het eindrapport inkorten"
+            "De dagen zelf opvangen, en er bij het volgende project iets voor vragen",
+            "Er nu over beginnen, met de feiten en een paar keuzes",
+            "Wachten tot de 8 dagen gemaakt zijn, en ze dan factureren",
+            "Eerst een maand kijken hoeveel dagen het team kan inhalen"
           ],
-          "answer": "Het nu aankaarten, met de feiten en opties, voordat het gebeurt",
-          "why": "Vroeg zijn er nog opties. Op de eindfactuur wordt het een conflict; stil opvangen leert de klant dat late data niets kost."
+          "answer": "Er nu over beginnen, met de feiten en een paar keuzes",
+          "why": "Vroeg zijn er nog keuzes: minder doen, later klaar zijn of bijbetalen. Op de factuur wordt het ruzie. Kijken of je het inhaalt klinkt netjes, maar kost een maand waarin de klant kon kiezen. Vang je het zelf op, dan leert hij dat late data niets kost."
         }
       ],
       "parts": [
@@ -2595,13 +2595,13 @@ export default {
         {
           "q": "Halverwege het project blijkt dat de data van de klant niet komt, een aanname uit je voorstel. Wanneer heropen je de deal het best?",
           "options": [
-            "Zodra je het ziet, zolang er nog opties zijn",
-            "Aan het eind van het project, als de hele overschrijding bekend is",
-            "Zodra je de omvang van de overschrijding goed kunt onderbouwen",
-            "Pas als de klant er zelf over begint"
+            "Nu meteen, ook al weet je nog niet hoeveel het wordt",
+            "In het maandoverleg met de klant, met een nieuw plan",
+            "Zodra je kunt laten zien hoeveel dagen het kost",
+            "Zodra de eerste extra dagen echt zijn gemaakt"
           ],
-          "answer": "Zodra je het ziet, zolang er nog opties zijn",
-          "why": "Vroeg is er ruimte om te kiezen. Laat blijft alleen de rekening over om over te twisten."
+          "answer": "Nu meteen, ook al weet je nog niet hoeveel het wordt",
+          "why": "Nu kan de klant nog kiezen: de data alsnog regelen, minder laten doen of meer betalen. Eerst rekenen lijkt zorgvuldig, maar elke week die je wacht, valt er een keuze weg. Het bedrag kan later volgen, want de aanname klopt nu al niet meer."
         },
         {
           "q": "Een project loopt uit en de klant wil weten wie het heeft veroorzaakt. Waarom scheid je de oorzaak van de oplossing?",
@@ -3437,13 +3437,13 @@ export default {
         {
           "q": "Een directeur bij de klant zet je in een overleg onder druk om ter plekke in te stemmen met een wijziging die buiten jouw mandaat valt. Wat is het best?",
           "options": [
-            "Zeggen dat je op een vast moment antwoordt, na overleg met wie erover gaat",
-            "Instemmen, zodat het overleg doorgaat, en de details achteraf rechtzetten",
-            "Stevig weigeren en hem duidelijk maken dat het onderwerp nu voorgoed gesloten is",
-            "Hem een definitief besluit beloven vóór het eind van dit overleg"
+            "Zeggen wanneer je antwoord geeft, na overleg met wie erover gaat",
+            "Ja zeggen, onder voorbehoud dat je baas het goed vindt",
+            "Nee zeggen, en uitleggen waarom het niet in het contract past",
+            "Zeggen dat jij hier niet over gaat, en verdergaan met de agenda"
           ],
-          "answer": "Zeggen dat je op een vast moment antwoordt, na overleg met wie erover gaat",
-          "why": "Druk werkt door tijd te laten krimpen. Een tijdstip noemen geeft die tijd terug, zonder een ja die je niet kunt waarmaken of een nee die de deur dichtgooit."
+          "answer": "Zeggen wanneer je antwoord geeft, na overleg met wie erover gaat",
+          "why": "Met een tijdstip haal je de druk eraf en weet hij waar hij aan toe is. Een ja onder voorbehoud hoort de zaal als een ja, en dat kun je misschien niet waarmaken. Zeg je alleen dat jij er niet over gaat, dan staat hij morgen weer bij je."
         }
       ],
       "parts": [
@@ -3532,7 +3532,7 @@ export default {
             "Je herhaalt je sterkste argument iedere keer iets harder",
             "Je schrijft ieder bezwaar op zodat je het later kunt beantwoorden",
             "Je herhaalt rustig dezelfde korte zin in plaats van nieuwe argumenten",
-            "Je herhaalt de visie van de ander woord voor woord uit respect"
+            "Je vraagt hem telkens waarom die korting zo belangrijk is"
           ],
           "answer": "Je herhaalt rustig dezelfde korte zin in plaats van nieuwe argumenten",
           "why": "Bijvoorbeeld: “Ik snap het, en de prijs blijft zoals hij is.” Kom je met een nieuw argument, dan heeft de klant weer iets om tegenin te gaan. Word je steeds harder, dan wordt het ruzie."
@@ -3552,13 +3552,13 @@ export default {
         {
           "q": "Een manager bij de klant zei tegen zijn team dat jouw voorstel er niet komt. Nu vindt hij het toch goed, maar hij durft niet terug te krabbelen. Hoe bouw je een “gouden brug” voor hem?",
           "options": [
-            "Door zijn team een bonus te beloven als hij snel en stil instemt",
-            "Door twee losse deals te koppelen die op dezelfde dag rondkomen",
-            "Door een collega van een andere afdeling te laten beslissen",
-            "Door hem een reden te geven om ja te zeggen zonder gezichtsverlies"
+            "Door je voorstel nog eens aan zijn hele team uit te leggen",
+            "Door zijn directeur te vragen het besluit te nemen",
+            "Door hem een paar weken te geven om aan je voorstel te wennen",
+            "Door één punt aan te passen, zodat hij kan zeggen: “nu klopt het”"
           ],
-          "answer": "Door hem een reden te geven om ja te zeggen zonder gezichtsverlies",
-          "why": "Pas bijvoorbeeld één punt aan, zodat hij kan zeggen: “Nu is het wel goed.” Dan verandert hij van mening zonder dat zijn team denkt dat hij verloor. Het beeld is van William Ury. Een bonus of een scheidsrechter neemt die schaamte niet weg."
+          "answer": "Door één punt aan te passen, zodat hij kan zeggen: “nu klopt het”",
+          "why": "Hij kan dan van mening veranderen zonder dat zijn team denkt dat hij verloor. Leg jij het aan zijn team uit, of beslist zijn directeur, dan lijkt hij juist de verliezer. Met alleen tijd heeft hij nog steeds geen reden om terug te komen op zijn nee. Het beeld is van William Ury."
         },
         {
           "q": "Je wilt iets over een manager aan zijn baas voorleggen. Normaal zeg je dat eerst tegen hemzelf. In welk geval mag je dat overslaan?",

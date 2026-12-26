@@ -783,13 +783,13 @@ export default {
         {
           q: 'The expected final cost of a stage is just above the limit agreed by the steering group. The project manager wants to “adjust” a number in the calculation so that it falls just below. What do you say?',
           options: [
-            'That is fine, as long as you back the adjustment in the report with an extra sentence',
-            'Report the forecast with cause, options and advice; the limit is there so you can still steer in time',
-            'Wait until the spending really reaches the limit, then there is no discussion about the forecast',
-            'Let the steering group pick the number it finds most plausible',
+            'That is fine, if you write down why you changed that number',
+            'Report the amount as it is now, with your advice',
+            'First ask a colleague whether the calculation is too strict',
+            'Wait a month, as the costs may still turn out lower',
           ],
-          answer: 'Report the forecast with cause, options and advice; the limit is there so you can still steer in time',
-          why: 'The limit was agreed so that the steering group hears about it while there is still something to choose. If you adjust the number until it fits, they hear about it once the money is gone.',
+          answer: 'Report the amount as it is now, with your advice',
+          why: 'The limit was agreed so that the steering group hears about it while there is still something to choose. Waiting or adjusting the number costs them that choice, even with an explanation. A second check is allowed, but now you are looking for someone to make it lower.',
         },
       ],
       situation: {
@@ -1432,9 +1432,9 @@ export default {
         },
         {
           q: 'A warehouse project has used half the budget and the expected saving has halved. Which question do you ask the sponsor in private?',
-          options: ['“Would we start this project today, knowing what we know now?”', '“How much of the budget have we already spent?”', '“Could we still save the project by expanding the team?”', '“Who thought of this project and who has to finish it?”'],
+          options: ['“Would we start this project today, knowing what we know now?”', '“How much of the budget have we already spent?”', '“Could we still save the project by expanding the team?”', '“Where can the project save, so that the money will still do?”'],
           answer: '“Would we start this project today, knowing what we know now?”',
-          why: 'That question looks only at the future, without the weight of earlier choices. The spending or expanding the team keep the focus on the past or on carrying on.',
+          why: 'That question looks only at the future, without the weight of earlier choices. If you ask how much has been spent, you look back. If you ask about extra people or saving, you already assume that you will carry on.',
         },
       ],
       practice: [
@@ -2823,9 +2823,9 @@ export default {
         },
         {
           q: 'Plant and supplier each keep their own list of problems, an issue log. In the project meeting they give different dates for the same delivery. What changes with one joint log?',
-          options: ['The supplier also solves the issues that lie with the plant from now on', 'The plant sets the priority of the supplier’s issues from now on', 'The contract requires the log to be shared, so conflicts disappear', 'Both parties start from the same facts and talk about solutions'],
-          answer: 'Both parties start from the same facts and talk about solutions',
-          why: 'With two lists the meeting is about which date is right. With one list that is clear and you can talk about the solution. Who solves a problem and what the contract says do not change.',
+          options: ['The supplier delivers faster, as they see the problems sooner', 'The plant can better prove who was late', 'Fewer meetings are needed, as the problems are on paper', 'You start from one date and talk about the solution'],
+          answer: 'You start from one date and talk about the solution',
+          why: 'With two lists the meeting is about which date is right. With one list that is clear and you can talk about the solution. You can also point out who was at fault, but that does not bring the delivery any sooner. And meetings are still needed: a list solves nothing.',
         },
       ],
       practice: [

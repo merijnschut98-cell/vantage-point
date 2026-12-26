@@ -1401,27 +1401,27 @@ export default {
       said: 'Wat je hoort in projecten: “Ik hoef geen praatje. Ik wil een plan.”',
       recall: [
         {
-          q: 'Schein raadt aan om een klant vanaf het eerste contact als mens te benaderen, en ook iets van jezelf te laten zien. Waarom?',
+          q: 'Schein raadt aan om een klant vanaf het eerste contact als mens te benaderen, en ook iets van jezelf te laten zien. Wat is volgens hem de grootste winst?',
           options: [
             'Klanten vertellen je dan eerder wat er echt speelt',
-            'De klant betaalt dan voor de relatie in plaats van voor het werk',
-            'Dan wordt de klant sneller afhankelijk van jouw oordeel',
-            'Dan kun je de diagnose helemaal overslaan',
+            'De klant kiest dan eerder voor jouw bureau',
+            'De klant neemt je advies dan sneller over',
+            'Je merkt dan sneller of de klant bij je past',
           ],
           answer: 'Klanten vertellen je dan eerder wat er echt speelt',
-          why: 'Wie je kent, vertel je meer dan een vreemde. Artsen zien dat ook: pas met de hand op de deurklink noemt een patiënt wat hem echt dwarszit. Hoor je het echte probleem eerder, dan los je niet het verkeerde op.',
+          why: 'Wie je kent, vertel je meer dan een vreemde. Artsen zien dat ook: pas met de hand op de deurklink noemt een patiënt wat hem echt dwarszit. Dat hij je sneller kiest of volgt, is mooi meegenomen. Maar zonder het echte probleem los je het verkeerde op.',
         },
         {
-          q: 'Bij een klant hangen de problemen zo door elkaar dat je vooraf geen heel plan kunt maken. Wat is dan een goede volgende zet?',
+          q: 'Bij een klant hangen de problemen zo door elkaar dat je niet kunt voorspellen wat een verandering doet. Wat is dan een goede volgende zet?',
           hint: 'Vraag bij elke optie wat er gebeurt als je eerste inschatting niet klopt.',
           options: [
-            'Een volledig veranderplan, aangepast aan het budget van de klant',
-            'Een plotselinge wissel van adviseur halverwege',
-            'Je slides aanpassen aan de huisstijl van de klant',
-            'Een kleine stap samen, waarvan je samen het effect bekijkt',
+            'Een volledig plan, met extra ruimte voor tegenvallers',
+            'Eerst langer onderzoeken, tot je de verbanden kent',
+            'De aanpak die bij een vergelijkbare klant goed werkte',
+            'Samen iets kleins veranderen en kijken wat er gebeurt',
           ],
-          answer: 'Een kleine stap samen, waarvan je samen het effect bekijkt',
-          why: 'Verander je één ding, dan zie je hoe de rest reageert, en dan weet je pas wat verstandig is om daarna te doen. Een volledig plan is dan al na een maand achterhaald. Schein noemt zo’n kleine stap een adaptieve stap.',
+          answer: 'Samen iets kleins veranderen en kijken wat er gebeurt',
+          why: 'Verander je één ding, dan zie je hoe de rest reageert, en dan weet je pas wat verstandig is om daarna te doen. Langer onderzoeken klinkt grondig, maar intussen verschuift de situatie. Schein noemt zo’n kleine stap een adaptieve stap.',
         },
         {
           q: 'Sommige problemen zijn een puzzel, andere een warboel. Je klant noemt het zijne “ingewikkeld”. Waaraan zie je dat het een warboel is?',
@@ -2053,9 +2053,9 @@ export default {
       pre: [
         {
           q: 'In een opdracht gaat niet alles zoals je wilt. In welk geval is stoppen met de opdracht de juiste stap?',
-          options: ['Als je je naam moet zetten onder cijfers die niet kloppen', 'Als de sponsor het oneens is met een van je bevindingen', 'Als er een interessantere opdracht voorbijkomt', 'Als het project een week achterloopt op schema'],
+          options: ['Als je je naam moet zetten onder cijfers die niet kloppen', 'Als de sponsor je belangrijkste advies niet overneemt', 'Als je een fout in je eigen eerdere cijfers vindt', 'Als de klant het onderzoek halverwege kleiner maakt'],
           answer: 'Als je je naam moet zetten onder cijfers die niet kloppen',
-          why: 'Een meningsverschil of een week vertraging los je op door te praten of anders te plannen. Met je naam onder foute cijfers nemen anderen besluiten op iets waarvan jij weet dat het niet waar is. Wil de klant ze ook na een gesprek niet aanpassen, dan stop je.',
+          why: 'De klant mag je advies naast zich neerleggen of het werk kleiner maken, en een eigen fout herstel je. Met je naam onder foute cijfers nemen anderen besluiten op iets waarvan jij weet dat het niet waar is. Wil de klant ze ook na een gesprek niet aanpassen, dan stop je.',
           hint: 'Verdeel de situaties in wat je kunt bespreken en oplossen, en wat niet.',
         },
       ],
@@ -2141,9 +2141,9 @@ export default {
       recall: [
         {
           q: 'Je overweegt een opdracht te beëindigen omdat de klant je advies blijft negeren. Wat komt er meestal eerst, voordat je terugtreedt?',
-          options: ['Een publieke verklaring met je redenen voor het vertrek', 'Een formele klacht bij de Ooa over de klant', 'Meteen stoppen met het werk, zonder waarschuwing vooraf', 'Het eerst onder vier ogen inbrengen, dan op papier'],
-          answer: 'Het eerst onder vier ogen inbrengen, dan op papier',
-          why: 'Misschien weet de klant niet hoe ernstig jij het vindt. Zeg je het rustig onder vier ogen, dan kan hij nog iets veranderen. Op papier staat daarna wat je hebt gezegd. Stop je zonder waarschuwing, dan had het probleem misschien opgelost kunnen worden.',
+          options: ['De opdracht opzeggen, met de afgesproken opzegtermijn', 'Het voorleggen aan de baas van de sponsor', 'Het werk vast rustig afbouwen, zodat de klant eraan went', 'Er onder vier ogen over praten, en het daarna opschrijven'],
+          answer: 'Er onder vier ogen over praten, en het daarna opschrijven',
+          why: 'Misschien weet de klant niet hoe ernstig jij het vindt. Zeg je het onder vier ogen, dan kan hij nog iets veranderen, en op papier staat daarna wat je zei. Netjes opzeggen komt pas daarna. Ga je eerst naar zijn baas, dan passeer je hem.',
         },
         {
           q: 'Een klant beweert dat je je in Nederland niet zomaar organisatieadviseur mag noemen. Is dat een beschermde titel?',
@@ -2160,18 +2160,18 @@ export default {
           q: 'Je besluit een opdracht halverwege te beëindigen. Wat beschermt de klant op dat moment het meest?',
           options: [
             'Je analyse bewaren tot de klant een nieuwe adviseur heeft gevonden',
-            'Het gedane werk overdragen, zodat niets verloren gaat',
-            'Een brief waarin je uitlegt wat de klant fout deed',
-            'Het rapport onder je eigen naam afmaken',
+            'Je analyses, bestanden en afspraken nu overdragen',
+            'Een brief waarin je uitlegt waarom je stopt',
+            'Het deel van de opdracht waar je aan werkt nog gratis afmaken',
           ],
-          answer: 'Het gedane werk overdragen, zodat niets verloren gaat',
-          why: 'De mensen bij de klant moeten verder zonder jou. Krijgen ze je analyses, bestanden en afspraken, dan hoeft een ander niet opnieuw te beginnen. Houd je iets achter tot er een opvolger is, dan ligt het werk stil. Een brief over wat fout ging, helpt hen nu niet.',
+          answer: 'Je analyses, bestanden en afspraken nu overdragen',
+          why: 'De mensen bij de klant moeten verder zonder jou. Krijgen ze wat je hebt, dan hoeft een ander niet opnieuw te beginnen. Houd je iets achter tot er een opvolger is, dan ligt het werk stil. Eén af onderdeel helpt weinig als de rest nog op jouw laptop staat.',
         },
         {
-          q: 'Een klant claimt na afloop €200.000 schade door een fout in je analyse. Wat doet een aansprakelijkheidsbeperking in je algemene voorwaarden?',
-          options: ['Het begrenst wat de klant van je kan claimen', 'Het begrenst het aantal dagen dat je mag factureren', 'Het legt vast hoeveel de klant je maximaal betaalt', 'Het geldt ook voor schade door grove nalatigheid van jou'],
-          answer: 'Het begrenst wat de klant van je kan claimen',
-          why: 'Zonder zo’n grens kan één fout je meer kosten dan je in jaren verdient. In de voorwaarden staat bijvoorbeeld dat je hooguit het bedrag van de opdracht vergoedt. Bij grove nalatigheid beschermt dat je meestal niet, dus zorgvuldig werken blijft nodig.',
+          q: 'Een klant wil €200.000 van je, omdat er een fout in je analyse zat. In je algemene voorwaarden staat een aansprakelijkheidsbeperking. Wat betekent die meestal voor jou?',
+          options: ['Je betaalt hooguit een bedrag dat vooraf vaststaat', 'Je betaalt niets, want de klant keurde je werk goed', 'Je mag de fout herstellen in plaats van te betalen', 'Je verzekering betaalt, ook bij grove nalatigheid'],
+          answer: 'Je betaalt hooguit een bedrag dat vooraf vaststaat',
+          why: 'Zonder zo’n grens kan één fout je meer kosten dan je in jaren verdient. Vaak staat er dat je hooguit het bedrag van de opdracht vergoedt. Helemaal vrij ben je dus niet. Bij grove nalatigheid beschermt de grens je meestal niet, dus zorgvuldig werken blijft nodig.',
         },
         {
           q: 'Je denkt erover om midden in een opdracht te stoppen. Welke redenen zijn daar goed genoeg voor? Kies alle juiste antwoorden.',

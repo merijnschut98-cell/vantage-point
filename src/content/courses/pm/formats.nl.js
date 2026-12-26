@@ -2042,26 +2042,26 @@ export default {
         {
           q: 'Je gaat met een team tekenen hoe hun werk loopt. In dit team krijgen mensen snel de schuld van fouten. Wat spreek je vooraf af?',
           options: [
-            'Deelnemers noemen hun eigen fouten hardop in de groep, met hun naam erbij',
-            'De manager bepaalt achteraf wie welke stap fout deed',
-            'Het papier blijft na afloop in de zaal hangen, zodat anderen het kunnen lezen',
-            'Het gaat over het proces, niet over namen, en vooraf staat vast wie het papier ziet',
+            'We tekenen eerst hoe het zou moeten, en dan hoe het gaat',
+            'De manager zit erbij, zodat hij het van het team zelf hoort',
+            'Bij een fout schrijven we de afdeling op, en niet de persoon',
+            'Er komen geen namen op het papier, en we spreken af wie het ziet',
           ],
-          answer: 'Het gaat over het proces, niet over namen, en vooraf staat vast wie het papier ziet',
-          why: 'Weten mensen dat er geen namen op komen en wie het papier ziet, dan durven ze te tekenen hoe het echt gaat. Hangt het open in de zaal of zoekt de manager later een schuldige, dan laten ze de fouten gewoon weg.',
+          answer: 'Er komen geen namen op het papier, en we spreken af wie het ziet',
+          why: 'Weten mensen dat er geen namen op komen en wie het papier ziet, dan durven ze te tekenen hoe het echt gaat. Een afdeling opschrijven wijst nog steeds een schuldige aan. Zit de manager erbij, of begin je met hoe het hoort, dan tekenen ze het mooier dan het is.',
         },
       ],
       practice: [
         {
           q: 'Je zegt midden in een sessie: “Ik denk dat optie B het sterkst is, wat vinden jullie?” Wat gaat hier mis?',
           options: [
-            'Je vraagt te weinig mensen om hun mening over optie B',
-            'Je stuurt het antwoord, want de groep volgt de leider in plaats van het eigen idee',
-            'Je geeft de groep te weinig tijd om over optie B na te denken en te kiezen',
-            'Je maakt de sessie langer dan de agenda toestaat',
+            'Je stelt een gesloten vraag, dus je krijgt een ja of een nee',
+            'Mensen gaan je napraten, want jij leidt de sessie',
+            'Je vergelijkt de drie opties niet op dezelfde punten',
+            'Je vraagt om een besluit terwijl er nog ideeën komen',
           ],
-          answer: 'Je stuurt het antwoord, want de groep volgt de leider in plaats van het eigen idee',
-          why: 'Wie twijfelt aan B, houdt nu zijn mond: jij leidt de sessie en jij weet het blijkbaar al. Vraag liever: “Wat zien jullie bij A, B en C?” Heb je echt een sterke mening, laat dan iemand anders de sessie leiden.',
+          answer: 'Mensen gaan je napraten, want jij leidt de sessie',
+          why: 'Wie twijfelt aan B, houdt nu zijn mond: jij leidt de sessie en jij weet het blijkbaar al. Je vraag is wel open, maar het antwoord staat ervoor. Vraag liever: “Wat zien jullie bij A, B en C?” Heb je echt een sterke mening, laat dan iemand anders de sessie leiden.',
         },
       ],
       situation: {
@@ -2975,13 +2975,13 @@ export default {
         {
           q: 'Na een sessie met medewerkers neemt de directeur 12 van de 30 ideeën over. Hij wil dat mensen de volgende keer weer meedenken. Wat kan hij het best doen?',
           options: [
-            'Hij stuurt de lijst met overgenomen ideeën rond, de rest is niet relevant',
-            'Hij houdt een nieuwe sessie om de afgewezen ideeën opnieuw te bespreken',
-            'Hij bedankt de deelnemers voor hun tijd en zegt dat de sessie waardevol was',
-            'Hij laat de deelnemers weten wat is overgenomen, wat niet en waarom',
+            'De lijst met de 12 gekozen ideeën rondsturen, met een planning',
+            'De andere 18 ideeën bewaren voor een volgende sessie',
+            'De bedenkers van de 12 ideeën in het zonnetje zetten',
+            'Vertellen welke ideeën hij wel en niet gebruikt, en waarom',
           ],
-          answer: 'Hij laat de deelnemers weten wat is overgenomen, wat niet en waarom',
-          why: 'Terugkoppeling laat zien dat de inbreng telde, ook als niet alles is overgenomen; niet overnemen mag, mits uitgelegd. Alleen de lijst of een bedankje laat de afgewezen ideeën zonder antwoord.',
+          answer: 'Vertellen welke ideeën hij wel en niet gebruikt, en waarom',
+          why: 'De bedenkers van de andere 18 ideeën willen weten wat ermee gebeurde. Niet overnemen mag, als je het uitlegt. Een lijst met de 12 lijkt genoeg, maar dan hoort meer dan de helft van de ideeën geen antwoord. De volgende keer houden die mensen hun mond.',
         },
         {
           q: 'Een collega vraagt je een “meedenksessie” te leiden over een nieuwe indeling van het magazijn. Welke vraag stel je als eerste, voordat je de uitnodiging schrijft?',
@@ -3035,13 +3035,13 @@ export default {
         {
           q: 'Medewerkers hebben een middag lang ideeën bedacht voor hun manager. Na goed nadenken gebruikt hij er geen een. Hij vraagt jou hoe hij dit het best kan afsluiten. Wat raad je hem aan?',
           options: [
-            'Er pas over beginnen als iemand ernaar vraagt',
+            'Zeggen dat hij de ideeën bewaart voor later',
             'Een bedankje sturen en de ideeën waardevol noemen',
             'Vertellen dat hij niets overneemt, en waarom',
             'Eén klein idee toch uitvoeren, dan is er iets te melden',
           ],
           answer: 'Vertellen dat hij niets overneemt, en waarom',
-          why: 'Een manager hoeft ideeën niet over te nemen, maar mensen willen weten waarom niet. Horen ze niets, dan bedenken ze zelf een reden, en die is zelden aardig. Een bedankje zonder uitleg voelt al snel als een smoes. Eén klein idee uitvoeren voor de vorm ook, want de grote vraag blijft open.',
+          why: 'Een manager hoeft ideeën niet over te nemen, maar mensen willen weten waarom niet. Zegt hij dat hij ze bewaart, dan wachten ze op iets wat niet komt. Een bedankje zonder uitleg voelt al snel als een smoes. Eén klein idee voor de vorm ook, want de grote vraag blijft open.',
         },
       ],
       situation: {
@@ -3972,13 +3972,13 @@ export default {
         {
           q: 'De sponsor van een kaizen-event van vier dagen vraagt wat hij zelf moet doen. Wat zeg je?',
           options: [
-            'Het event openen, de week beschermen en bij de afsluiting zo veel mogelijk meteen besluiten',
-            'Het event zelf leiden, zodat zijn gezag het team snelheid geeft',
-            'Er helemaal buiten blijven en na afloop het verslag lezen, om het team vrij te laten werken',
-            'Iedere ochtend een voortgangsrapport vragen, zodat de directie op de hoogte blijft',
+            'De week openen, mensen vrijhouden en op de laatste dag beslissen',
+            'De week zelf leiden, zodat het team ziet dat het belangrijk is',
+            'Weg blijven tot het verslag er is, zodat het team vrij kan denken',
+            '’s Middags langskomen en zeggen welke ideeën van het team goed zijn',
           ],
-          answer: 'Het event openen, de week beschermen en bij de afsluiting zo veel mogelijk meteen besluiten',
-          why: 'Opent hij de week, dan weet iedereen dat het belangrijk is en haalt niemand mensen weg. Zegt hij op de laatste dag ja of nee, dan kan het team meteen door. Leidt hij het event zelf, dan wacht het team op zijn ideeën.',
+          answer: 'De week openen, mensen vrijhouden en op de laatste dag beslissen',
+          why: 'Opent hij de week, dan weet iedereen dat het belangrijk is en haalt niemand mensen weg. Zegt hij op de laatste dag ja of nee, dan kan het team meteen door. Leidt hij de week of keurt hij elke middag ideeën, dan wacht het team op zijn mening.',
         },
         {
           q: 'Een manager wil dat een team een week lang zijn afdeling verbetert. Over twee maanden wordt de afdeling opgesplitst, en niemand wil na die week de open punten afmaken. Wat stel je voor?',
@@ -3995,11 +3995,11 @@ export default {
           q: 'Twee directeuren liepen maandag een ronde over de werkvloer om te zien hoe het werk gaat (gembawalk). De ploegleider zegt: “Alles was ineens brandschoon en niemand vertelde iets.” Wat had vooraf afgesproken moeten worden?',
           options: [
             'Dat de directeuren ter plekke opdrachten geven, zodat de ronde iets oplevert',
-            'Dat de ronde om te leren is, met vragen in plaats van oordelen',
-            'Dat de vloer vooraf wordt opgeruimd, zodat het bezoek niet afleidt',
-            'Dat de ronde beperkt blijft tot de lijnleiders om de rest niet te storen',
+            'Dat ze komen om te leren: wel vragen, geen oordeel',
+            'Dat de ploegleider de vloer rustig mag voorbereiden',
+            'Dat er één directeur komt, zodat het minder druk is',
           ],
-          answer: 'Dat de ronde om te leren is, met vragen in plaats van oordelen',
+          answer: 'Dat ze komen om te leren: wel vragen, geen oordeel',
           why: 'Een gembawalk van directeuren wordt snel een inspectieronde waarbij mensen opruimen en zwijgen. Afspraken: de ronde is om te leren, loop mee met de lijnleider, stel vragen in plaats van oordelen en geef ter plekke geen opdrachten behalve bij veiligheid.',
         },
         {

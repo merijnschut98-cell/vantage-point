@@ -953,15 +953,15 @@ export default {
           "why": "Netto per maand: 5.500 − 1.000 = 4.500 euro. 36.000 / 4.500 = 8 maanden. 6,5 deelt door de bruto opbrengst, 5,5 telt de blijvende kosten erbij op en 36 deelt door de blijvende kosten."
         },
         {
-          "q": "Na acht weken vraagt de sponsor een jaarbedrag. De fabriek draait 46 weken per jaar en die acht weken vielen in een rustige zomer. Wat is de beste manier om het effect om te rekenen?",
+          "q": "Je mat acht weken lang hoeveel euro een verbetering per week bespaart. Het was een rustige zomer. De fabriek draait 46 weken per jaar. De sponsor vraagt het bedrag per jaar. Wat is de beste berekening?",
           "options": [
-            "De mediaan van de beste vier weken maal 46, want die tonen wat de lijn echt aankan als het goed loopt",
-            "De mediaan van alle acht weken maal 46, met een correctie voor het rustige seizoen",
-            "Het gemiddelde van de acht weken maal 52, want zo krijg je een heel jaar",
-            "De mediaan van alle acht weken maal 46, zonder iets over het seizoen te zeggen"
+            "De mediaan van de beste vier weken maal 46, want die tonen wat kan",
+            "De mediaan van de acht weken maal 46, gecorrigeerd voor de drukte",
+            "Het gemiddelde van de acht weken maal 52, want dat is een heel jaar",
+            "De mediaan van de acht weken maal 46, want zo lang draait de fabriek"
           ],
-          "answer": "De mediaan van alle acht weken maal 46, met een correctie voor het rustige seizoen",
-          "why": "De mediaan van alle weken is eerlijk, 46 is het echte aantal draaiweken en de correctie haalt het zomerseizoen uit het bedrag. Zwijgen over het seizoen rekent de rustige zomerweken ongecorrigeerd door, dus dan klopt het jaarbedrag niet."
+          "answer": "De mediaan van de acht weken maal 46, gecorrigeerd voor de drukte",
+          "why": "De mediaan, de middelste week, schuift niet mee met één uitschieter, en 46 is het echte aantal draaiweken. Maar een rustige zomer lijkt niet op de rest van het jaar. Zonder correctie reken je die rust door naar de drukke maanden, en dan klopt het bedrag niet."
         },
         {
           "q": "De controller vraagt hoe zeker je jaarbedrag is. Het effect is gemeten op ongeveer 60.000 euro, maar het hangt af van het drukke najaar en de aanloop. Hoe presenteer je het?",
@@ -1853,13 +1853,13 @@ export default {
         {
           "q": "Bij de afsluiting van een lijnverhuizing staat er nog een open risico: de schoonmaakvalidatie na een allergenenwissel, de check dat er geen sporen van bijvoorbeeld noten achterblijven, is nog niet herhaald op de nieuwe plek. Wat doe je ermee?",
           "options": [
-            "Afsluiten met het project, want het risico hoort bij de verhuizing en die is klaar",
-            "In het eindrapport noemen, zodat de sponsor ervan weet als hij het leest",
-            "Overdragen aan het risicoregister van de lijn, met een eigenaar en een datum",
+            "Afsluiten met het project, want het lijnteam weet dat de check nog moet",
+            "In het eindrapport zetten, met een advies aan de sponsor",
+            "Op de risicolijst van de lijn zetten, met een eigenaar en een datum",
             "Het project openhouden tot de validatie op de nieuwe plek is herhaald"
           ],
-          "answer": "Overdragen aan het risicoregister van de lijn, met een eigenaar en een datum",
-          "why": "Een risico verdwijnt niet als het project stopt. In het register van de lijn heeft het een eigenaar die er na jou nog is."
+          "answer": "Op de risicolijst van de lijn zetten, met een eigenaar en een datum",
+          "why": "Een risico verdwijnt niet als het project stopt. Op de lijst van de lijn heeft het een eigenaar die er na jou nog is. Een advies in een eindrapport heeft geen eigenaar, en “het team weet het” is na een maand vergeten. Openhouden hoeft niet: de lijn kan de check zelf doen."
         }
       ],
       "parts": [
@@ -2958,15 +2958,15 @@ export default {
           "why": "Bij het opstarten kun je nog iets anders doen met wat een ander leerde: een andere planning, een extra controle. Gaat het al mis of is het project klaar, dan komt dezelfde les te laat. PRINCE2 maakt er daarom een vaste stap van bij de start."
         },
         {
-          "q": "Een bureau met een kennisbank van 300 lessen wil een duurder zoeksysteem kopen, omdat niemand erin zoekt. Wat is de kern van het probleem?",
+          "q": "Een bureau heeft een kennisbank met 300 lessen uit oude projecten. Iedere collega kent hem, maar bijna niemand zoekt erin. Het bureau wil nu een beter zoeksysteem kopen. Wat is waarschijnlijk de kern van het probleem?",
           "options": [
-            "Het zoeksysteem is niet goed genoeg, dus een betere en snellere zoekfunctie lost het op",
-            "De lessen zijn vaag, worden niet bijgehouden en niemand zoekt er onder tijdsdruk in",
-            "De lessen zijn vertrouwelijk en mogen niet buiten het project worden gedeeld",
-            "Senioren schrijven erin, dus de lessen van junioren komen er niet in"
+            "Het zoeken gaat te traag, dus mensen haken onderweg af",
+            "Onder tijdsdruk zoekt niemand, en de lessen zijn vaag",
+            "De lessen staan op projectnaam en niet op onderwerp",
+            "Er staan te weinig lessen in om iets bruikbaars te vinden"
           ],
-          "answer": "De lessen zijn vaag, worden niet bijgehouden en niemand zoekt er onder tijdsdruk in",
-          "why": "Een les moet naar het werk komen, niet andersom. Inbouwen in sjablonen werkt beter dan opzoeken, ook met een betere zoekfunctie."
+          "answer": "Onder tijdsdruk zoekt niemand, en de lessen zijn vaag",
+          "why": "Mensen beginnen niet eens met zoeken, dus sneller zoeken of een betere indeling helpt weinig. Een les moet naar het werk komen. Zet haar daarom in het sjabloon of de checklist die mensen toch al gebruiken."
         },
         {
           "q": "Na een bouwproject heeft je team achttien lessen op post-its. Het bureau heeft een startsjabloon, een afsluitchecklist en een maandelijkse kennissessie. Wat is de beste aanpak?",
@@ -3912,15 +3912,15 @@ export default {
       "said": "Wat je hoort in projecten: “Kun je niet gewoon nog een paar maanden blijven? Dan weten we zeker dat het goed gaat.”",
       "recall": [
         {
-          "q": "Je leidt al zes weken het dagelijkse stopoverleg bij een klant. Welk signaal wijst erop dat het werk afhankelijk is van jou als adviseur?",
+          "q": "Zes weken geleden zette je bij een klant een dagelijks overleg op over storingen. Je begeleidt het nog. Welk signaal laat zien dat het van jou afhangt?",
           "options": [
-            "De klant stelt kritische vragen over de dagelijkse planning en je aanpak",
-            "Het dagelijkse overleg valt uit als jij er een dag niet bent",
-            "De klant wil een eindrapport met de analyses erbij",
-            "De sponsor wil drie maanden na de afsluiting een follow-up"
+            "De teamleider leidt het overleg anders dan jij het deed",
+            "Op jouw vrije dag is het overleg niet doorgegaan",
+            "De teamleider vraagt je na het overleg om tips",
+            "De sponsor wil je over drie maanden terugzien"
           ],
-          "answer": "Het dagelijkse overleg valt uit als jij er een dag niet bent",
-          "why": "Als het werk alleen loopt met jou erbij, is het vermogen niet bij de klant terechtgekomen. Kritische vragen, een rapport en een follow-up zijn gewoon goed klantgedrag."
+          "answer": "Op jouw vrije dag is het overleg niet doorgegaan",
+          "why": "Het werk loopt pas zonder jou als het ook doorgaat op een dag dat jij er niet bent. Een eigen manier van leiden is juist een goed teken: de teamleider maakt het van zichzelf. Tips vragen en later terugkijken horen bij een gewone overdracht."
         },
         {
           "q": "Je adviseert een vervolgproject dat jouw bureau zou uitvoeren. Hoe ga je om met het belangenconflict?",

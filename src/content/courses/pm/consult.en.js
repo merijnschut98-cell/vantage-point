@@ -1376,22 +1376,22 @@ export default {
       said: 'What you hear in projects: “I don’t need a chat. I need a plan.”',
       recall: [
         {
-          q: 'Schein advises treating a client as a person from the first contact, and showing something of yourself too. Why?',
+          q: 'Schein advises treating a client as a person from the first contact, and showing something of yourself too. What is the biggest gain, according to him?',
           options: [
             'Clients then tell you sooner what is really going on',
-            'The client then pays for the relationship rather than for the work',
-            'The client then becomes dependent on your judgement sooner',
-            'It lets you skip the diagnosis phase altogether',
+            'The client then chooses your firm sooner',
+            'The client then takes your advice more quickly',
+            'You then notice sooner whether the client suits you',
           ],
           answer: 'Clients then tell you sooner what is really going on',
-          why: 'You tell someone you know more than a stranger. Doctors see this too: only with a hand on the doorknob does a patient name what is really bothering him. If you hear the real problem earlier, you don’t solve the wrong one.',
+          why: 'You tell someone you know more than a stranger. Doctors see this too: only with a hand on the doorknob does a patient name what is really bothering him. That he chooses or follows you sooner is a bonus. But without the real problem you solve the wrong one.',
         },
         {
-          q: 'At a client the problems are so tangled that you cannot make a full plan in advance. What is a good next move then?',
+          q: 'At a client the problems are so tangled that you cannot predict what a change will do. What is a good next move then?',
           hint: 'For each option, ask what happens if your first guess turns out wrong.',
-          options: ['A full change plan adapted to the client’s budget', 'A sudden change of consultant halfway through the work', 'Adapting your slides to the client’s own house style', 'A small joint step whose effect you watch together'],
-          answer: 'A small joint step whose effect you watch together',
-          why: 'If you change one thing, you see how the rest reacts, and only then do you know what is wise to do next. A full plan would be out of date within a month. Schein calls such a small step an adaptive move.',
+          options: ['A full plan, with extra room for setbacks', 'Study it longer first, until you know the links', 'The approach that worked well at a similar client', 'Change something small together and see what happens'],
+          answer: 'Change something small together and see what happens',
+          why: 'If you change one thing, you see how the rest reacts, and only then do you know what is wise to do next. Studying longer sounds thorough, but meanwhile the situation shifts. Schein calls such a small step an adaptive move.',
         },
         {
           q: 'Some problems are puzzles, others are messes. Your client calls his “complicated”. How can you tell that it is a mess?',
@@ -1994,9 +1994,9 @@ export default {
       pre: [
         {
           q: 'In an assignment not everything goes the way you want. In which case is stopping the assignment the right step?',
-          options: ['When you must sign off figures that are wrong', 'When the sponsor disagrees with a finding', 'When a more interesting assignment comes along', 'When the project falls one week behind plan'],
+          options: ['When you must sign off figures that are wrong', 'When the sponsor does not follow your main advice', 'When you find an error in your own earlier figures', 'When the client makes the study smaller halfway'],
           answer: 'When you must sign off figures that are wrong',
-          why: 'A difference of opinion or a week’s delay you solve by talking or planning differently. With your name under false figures, others decide on something you know is not true. If the client will not correct them even after a talk, you stop.',
+          why: 'The client may set your advice aside or make the work smaller, and an error of your own you repair. With your name under false figures, others decide on something you know is not true. If the client will not correct them even after a talk, you stop.',
           hint: 'Sort the situations into what you can talk about and solve, and what you cannot.',
         },
       ],
@@ -2082,9 +2082,9 @@ export default {
       recall: [
         {
           q: 'You are considering ending an assignment because the client keeps ignoring your advice. What usually comes first, before you withdraw?',
-          options: ['A public statement explaining your reasons for leaving', 'A formal complaint to the Ooa about the client', 'Stopping the work at once, without warning them first', 'Raising it in private first, then in writing'],
-          answer: 'Raising it in private first, then in writing',
-          why: 'The client may not know how serious you think it is. If you say it calmly in private, he can still change something. After that it is on paper what you said. If you stop without warning, the problem might have been solved after all.',
+          options: ['Giving notice, with the agreed notice period', 'Putting it to the sponsor’s boss', 'Winding the work down quietly, so the client gets used to it', 'Talking about it in private, and then writing it down'],
+          answer: 'Talking about it in private, and then writing it down',
+          why: 'The client may not know how serious you think it is. If you say it in private, he can still change something, and after that it is on paper what you said. Giving proper notice comes later. If you go to his boss first, you go over his head.',
         },
         {
           q: 'A client claims that in the Netherlands you can’t simply call yourself a management consultant. Is it a protected title?',
@@ -2096,18 +2096,18 @@ export default {
           q: 'You decide to end an assignment halfway. What protects the client most at that moment?',
           options: [
             'Keeping your analysis until the client has found a new adviser',
-            'Handing over the work done, so nothing is lost',
-            'A letter explaining what the client did wrong',
-            'Finishing the report under your own name',
+            'Handing over your analyses, files and agreements now',
+            'A letter in which you explain why you are stopping',
+            'Finishing the part of the assignment you are working on for free',
           ],
-          answer: 'Handing over the work done, so nothing is lost',
-          why: 'The people at the client have to go on without you. If they get your analyses, files and agreements, someone else doesn’t have to start again. If you hold something back until there is a successor, the work stops. A letter about what went wrong doesn’t help them now.',
+          answer: 'Handing over your analyses, files and agreements now',
+          why: 'The people at the client have to go on without you. If they get what you have, someone else doesn’t have to start again. If you hold something back until there is a successor, the work stops. One finished part helps little if the rest is still on your laptop.',
         },
         {
-          q: 'After the work, a client claims €200,000 in damage because of an error in your analysis. What does a liability cap in your general terms do?',
-          options: ['It limits what the client can claim from you', 'It caps the number of days you may bill the client', 'It sets the most the client must ever pay you', 'It also applies to damage caused by your gross negligence'],
-          answer: 'It limits what the client can claim from you',
-          why: 'Without such a limit, one mistake can cost you more than you earn in years. The terms say, for example, that you pay back at most the amount of the assignment. With gross negligence that usually doesn’t protect you, so careful work is still needed.',
+          q: 'A client wants €200,000 from you, because there was an error in your analysis. Your general terms contain a liability cap. What does that usually mean for you?',
+          options: ['You pay at most an amount that was set beforehand', 'You pay nothing, since the client approved your work', 'You may repair the error instead of paying for it', 'Your insurance pays, even with gross negligence'],
+          answer: 'You pay at most an amount that was set beforehand',
+          why: 'Without such a limit, one mistake can cost you more than you earn in years. The terms often say that you pay back at most the amount of the assignment. So you are not off the hook. With gross negligence the cap usually doesn’t protect you, so careful work is still needed.',
         },
         {
           q: 'You are thinking about stopping in the middle of an assignment. Which reasons are good enough for that? Select all that apply.',

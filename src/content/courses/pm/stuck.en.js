@@ -739,13 +739,13 @@ export default {
         {
           "q": "A sponsor asks you to review a colleague’s stuck project. What makes such a review most credible?",
           "options": [
-            "That you have known the project manager well for years",
-            "That the review is finished within one day",
-            "That you limit yourself to reading the documents",
-            "That you are independent and use several sources"
+            "That you know the project, because you worked on it before",
+            "That the project manager may tell what went wrong",
+            "That you recalculate the schedule and figures in detail",
+            "That you gain nothing from the outcome and talk to many people"
           ],
-          "answer": "That you are independent and use several sources",
-          "why": "With no stake in the outcome and more than one source, your verdict is hard to dismiss."
+          "answer": "That you gain nothing from the outcome and talk to many people",
+          "why": "If you have no stake in the outcome and hear the same from several sides, your verdict is hard to dismiss. Having worked on it gives knowledge, but then you also judge your own work. Recalculating is useful, but it is just one source."
         }
       ],
       "parts": [
@@ -3883,24 +3883,24 @@ export default {
           "q": "The project has stalled and you are writing a recovery plan. What goes into a good recovery plan?",
           "hint": "Think about what a team that has lost faith would still believe.",
           "options": [
-            "A new vision for the next two years",
-            "A list of what went wrong",
-            "A few weeks of work with weekly milestones",
+            "A complete new schedule up to the end",
+            "An analysis of what went wrong in the project",
+            "A few weeks of work, with something to finish weekly",
             "A new end date with the same approach as before"
           ],
-          "answer": "A few weeks of work with weekly milestones",
-          "why": "A stuck team can’t look far ahead. With a few weeks and something to finish each week, you soon see whether things are moving again. Only a new date with the same approach gets stuck again."
+          "answer": "A few weeks of work, with something to finish weekly",
+          "why": "A stuck team can’t look far ahead. With a few weeks and something to finish each week, you soon see whether things are moving again. A complete schedule is out of date within a month. And an analysis tells what was, but not yet what has to happen on Monday."
         },
         {
           "q": "With MoSCoW you sort wishes into must, should, could and not now. A sponsor marks every wish “must have”. What does that say about the plan?",
           "options": [
-            "That more budget is needed",
-            "That the team is ambitious",
-            "That the project is well prepared",
-            "That no choice has been made"
+            "That the budget is too small for this project",
+            "That the team must steer more tightly on the date",
+            "That the requirements were worked out well",
+            "That nothing can be dropped when things go wrong"
           ],
-          "answer": "That no choice has been made",
-          "why": "MoSCoW only works if a large part is not a must; that is the room for setbacks."
+          "answer": "That nothing can be dropped when things go wrong",
+          "why": "The list is meant for choosing. If everything is a must, there is nothing to drop at the first setback, and the date moves. The usual advice is to give at most 60% of the time to such work. Whether the budget is too small you know once choices have been made."
         },
         {
           "lintOk": "Slipping in a small wish is the usual temptation during recovery; the lesson puts it on a list for later.",

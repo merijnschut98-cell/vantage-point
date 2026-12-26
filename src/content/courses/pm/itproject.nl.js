@@ -3591,13 +3591,13 @@ export default {
         {
           q: 'Acht weken na de start van een nieuw planningssysteem houden de planners ook nog hun eigen Excel-lijst bij. Wat doe je als eerste?',
           options: [
-            'De lijst verbieden en het bestand laten blokkeren door IT',
-            'Afwachten, want de planners wennen vanzelf aan het systeem',
+            'Een einddatum voor de lijst afspreken met de planners',
+            'De planners een extra training in het systeem geven',
             'Het systeem automatisch gegevens naar hun Excel laten sturen',
             'Vragen wat de lijst hun geeft dat het systeem niet geeft',
           ],
           answer: 'Vragen wat de lijst hun geeft dat het systeem niet geeft',
-          why: 'Niemand doet dubbel werk voor zijn plezier. Meestal mist er iets, zoals een overzicht van de hele week. Verbied je de lijst, dan houden ze hem stiekem bij en weet jij nog niets. Los eerst op wat er mist, dan kan de lijst weg.',
+          why: 'Niemand doet dubbel werk voor zijn plezier. Meestal mist er iets, zoals een overzicht van de hele week. Een training of einddatum lost dat niet op: ze houden de lijst bij en jij weet nog niets. Los eerst op wat er mist, dan kan de lijst weg.',
         },
       ],
       parts: [
@@ -3729,13 +3729,13 @@ export default {
         {
           q: 'Een bedrijf werkt met een nieuw systeem, maar een deel van de mensen gebruikt het oude nog. Wat is de beste aanpak?',
           options: [
-            'Het oude systeem meteen afsluiten, wat hun reden ook is',
-            'Vragen waarom, dat oplossen, en dan een einddatum afspreken',
-            'De ploegleiders tot het nieuwe systeem verplichten; de rest volgt wel',
+            'Een einddatum afspreken en die ruim van tevoren vertellen',
+            'De reden zoeken en oplossen, en dan een einddatum afspreken',
+            'De ploegleiders vragen om het goede voorbeeld te geven',
             'Een verplichte cursus geven en dan het oude systeem afsluiten',
           ],
-          answer: 'Vragen waarom, dat oplossen, en dan een einddatum afspreken',
-          why: 'Vaak is er een echte reden: een scherm dat traag is, of een functie die mist. Los je die op, dan is de einddatum eerlijk. Sluit je het oude meteen af, dan komt er een Excel-lijst voor in de plaats. Zonder datum blijft een deel hangen.',
+          answer: 'De reden zoeken en oplossen, en dan een einddatum afspreken',
+          why: 'Vaak is er een echte reden: een scherm dat traag is, of een functie die mist. Kondig je alleen een datum aan, dan komt er een Excel-lijst voor in de plaats. Een cursus helpt pas als ze het niet snappen. Zonder datum blijft een deel hangen.',
         },
         {
           kind: 'all',

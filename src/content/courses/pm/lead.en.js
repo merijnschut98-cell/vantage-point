@@ -1917,13 +1917,13 @@ export default {
         {
           q: 'Your manager thinks you should say more in meetings. You asked some more questions and understand what they mean, but you only half agree. What can you best do then?',
           options: [
-            'Take it over completely, or you will not seem open to criticism',
-            'Try the part you find useful, and say what you are not taking over',
-            'Have another manager decide whether the criticism is right',
-            'Do something with it once they have also put it on paper',
+            'Do it fully for a month, and then see whether it works',
+            'Try what you find useful, and say what you will not do',
+            'Explain again why you are quiet, until they understand',
+            'Thank them, and come back to it when they ask about it',
           ],
-          answer: 'Try the part you find useful, and say what you are not taking over',
-          why: 'Listening well does not mean you have to do whatever someone says. You understand it now, so you can choose yourself. Do tell them what you choose and why, or they will think you did not listen.',
+          answer: 'Try what you find useful, and say what you will not do',
+          why: 'Listening well does not mean you have to do whatever someone says. You understand it now, so you can choose yourself. Do tell them what you choose and why. If you just say thank you, they will soon think you did not listen.',
         },
         {
           kind: 'all',
@@ -1966,13 +1966,13 @@ export default {
         {
           q: 'After an evaluation talk you want to know what you can concretely improve. What is the best next step?',
           options: [
-            'Ask on another day for the coaching part: what would you do differently next time?',
-            'Ask straight away whether the grade can go up if you take on the points',
-            'Go over the evaluation again to check in which places you were right',
-            'Wait for the next evaluation and see whether it turns out better by itself',
+            'Ask on another day what you could do differently next time',
+            'Ask straight away why your rating is not one step higher',
+            'Reread the report at home and choose yourself what to improve',
+            'Ask a colleague whether they find the evaluation fair',
           ],
-          answer: 'Ask on another day for the coaching part: what would you do differently next time?',
-          why: 'An evaluation drowns out the coaching, so ask for the tips on another day. Discussing the grade or waiting leaves your question unanswered.',
+          answer: 'Ask on another day what you could do differently next time',
+          why: 'As long as you are busy with the verdict, you do not take in tips well. On another day you do. If you ask about the rating at once, the talk is about that. And the evaluation says how you did, but usually not how to do better: the person who saw you work knows that.',
         },
       ],
       situation: {
@@ -2816,13 +2816,13 @@ export default {
         {
           q: 'A new operator has never done a changeover. Is coaching with questions the best approach right now?',
           options: [
-            'Yes: asking works better than telling',
-            'Yes, but then with the five coaching questions',
-            'No: let them work it out themselves and check afterwards',
-            'No: with no experience yet, they first need clear instruction',
+            'Yes: they remember more from questions than from being told',
+            'Yes, as long as you keep the questions small and simple',
+            'No: let them watch for a day, and they will pick it up',
+            'No: first show it yourself, and say why at each step',
           ],
-          answer: 'No: with no experience yet, they first need clear instruction',
-          why: 'To “what would you do now?” he has no answer yet. Show him and explain why. Once he has managed it himself, questions become useful. Letting him find out at a machine can be dangerous too.',
+          answer: 'No: first show it yourself, and say why at each step',
+          why: 'They have no answer to a small question yet either, because they have never done this. Just watching shows what you do, but not why, and at a machine that can be dangerous. Once they can do it themselves, questions become useful.',
         },
       ],
       parts: [
@@ -3986,13 +3986,13 @@ export default {
           lintOk: 'A reply people really give; it closes the subject instead of thanking and asking, which the card teaches.',
           q: 'Someone raises a problem in your meeting. Which response best builds psychological safety?',
           options: [
-            '“Why didn’t you raise this earlier?”',
-            '“Thanks for raising it. What do you see?”',
+            '“Do you have a solution for this problem as well?”',
+            '“Thanks for raising it. What do you see happening?”',
             '“Let’s take this offline after the meeting.”',
-            '“That is a known issue; it’s already on the list.”',
+            '“Right, that is on the list for this month already.”',
           ],
-          answer: '“Thanks for raising it. What do you see?”',
-          why: 'He notices that it was good to speak up, and the others see that too. If you ask why he only says it now, everyone keeps quiet next time. “We already know that” makes the report pointless.',
+          answer: '“Thanks for raising it. What do you see happening?”',
+          why: 'He notices that it was good to speak up, and the others see that too. If you ask for a solution, someone without one keeps quiet next time. “That is on the list already” makes the report pointless.',
         },
         {
           q: 'A team has a pleasant atmosphere, but nobody is really stretched. What is most likely to happen?',
@@ -4065,13 +4065,13 @@ export default {
         {
           q: 'A new employee reports one of their own mistakes in the meeting. What is the best reaction from the team leader?',
           options: [
-            '“Thanks for reporting this. What did you see?” and then look together at what can improve',
-            'Say first that it is no big deal, then discuss the mistake with the person',
-            'Make clear that such a mistake must not happen again in this team',
-            'Pass the incident on to the HR department for follow-up',
+            '“Good that you say so. How could it happen, do you think?”',
+            '“No problem, it is not that bad. Let us move on.”',
+            '“Good that you say so. Pay more attention next time.”',
+            '“Thanks. We will discuss that together later, not here.”',
           ],
-          answer: '“Thanks for reporting this. What did you see?” and then look together at what can improve',
-          why: 'Thanking and asking makes reporting worth the effort and yields information. Playing it down yields no information, and punishing or passing it on teaches the team to stay silent.',
+          answer: '“Good that you say so. How could it happen, do you think?”',
+          why: 'Thanking and asking on yields information: perhaps the form was unclear. “It is not that bad” sounds kind, but nobody learns anything. “Pay more attention” puts it on the person, and taking them aside sounds like punishment to the rest.',
         },
       ],
       situation: {

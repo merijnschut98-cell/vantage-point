@@ -3588,13 +3588,13 @@ export default {
         {
           q: 'Eight weeks after the start of a new planning system the planners still keep their own Excel list as well. What do you do first?',
           options: [
-            'Ban the list and have IT block the file',
-            'Wait, because the planners will get used to the system',
+            'Agree an end date for the list with the planners',
+            'Give the planners an extra training in the system',
             'Have the system send data to their Excel automatically',
             'Ask what the list gives them that the system does not',
           ],
           answer: 'Ask what the list gives them that the system does not',
-          why: 'Nobody does double work for fun. Usually something is missing, such as an overview of the whole week. If you ban the list, they keep it secretly and you still know nothing. First solve what is missing, and then the list can go.',
+          why: 'Nobody does double work for fun. Usually something is missing, such as an overview of the whole week. A training or an end date does not solve that: they keep the list and you still know nothing. First solve what is missing, and then the list can go.',
         },
       ],
       parts: [
@@ -3726,13 +3726,13 @@ export default {
         {
           q: 'A company works with a new system, but some of the people still use the old one. What is the best approach?',
           options: [
-            'Close the old system at once, whatever their reason is',
-            'Ask why, solve that, and then agree an end date',
-            'Oblige the team leaders, and the rest will then follow',
+            'Agree an end date and announce it well in advance',
+            'Find and solve the reason, and then agree an end date',
+            'Ask the team leaders to set a good example',
             'Give a compulsory course and then close the old system',
           ],
-          answer: 'Ask why, solve that, and then agree an end date',
-          why: 'Often there is a real reason: a screen that is slow, or a function that is missing. If you solve that, the end date is fair. If you close the old one at once, an Excel list takes its place. Without a date some people stay behind.',
+          answer: 'Find and solve the reason, and then agree an end date',
+          why: 'Often there is a real reason: a screen that is slow, or a function that is missing. If you just announce a date, an Excel list takes its place. A course helps only if they do not understand it. Without a date some people stay behind.',
         },
         {
           kind: 'all',

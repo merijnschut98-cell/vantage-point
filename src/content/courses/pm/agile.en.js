@@ -824,13 +824,13 @@ export default {
         {
           q: 'A team works in rounds of two weeks, with a board and a short meeting every morning. After each round management sees slides. In December they are proud: the plan of January is still just the same. What does that tell you?',
           options: [
-            'The team works agile in form, but adjusts nothing',
-            'The team planned well, because the plan held for a year',
+            'The team learns nothing new, or does nothing with it',
+            'The team worked out the wishes thoroughly in January',
             'The rounds are too long to change anything in time',
-            'The team lacks slides for the users, besides management',
+            'The team is experienced and so needs little adjusting',
           ],
-          answer: 'The team works agile in form, but adjusts nothing',
-          why: 'You work agile in order to learn and then change the plan. A plan that stays the same for a year almost certainly means here that nobody heard anything new: slides do not show a working product. Shorter rounds or more slides do not help with that. This is called agile theatre.',
+          answer: 'The team learns nothing new, or does nothing with it',
+          why: 'You work in short rounds in order to learn and then change the plan. Good preparation and experience help, but in a year you almost certainly hear something new. That does not happen here: management sees slides, not a working product. This is called agile theatre.',
         },
         {
           q: 'A manufacturer develops new machines with a stage-gate process. Now they will contain software too, which a team builds in short rounds. Management keeps its own process. How does a stage-gate process work?',

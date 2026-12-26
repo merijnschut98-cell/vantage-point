@@ -829,13 +829,13 @@ export default {
         {
           q: 'A team has its software built and tested automatically. Since this morning that fails: the light is red. There is also new work waiting. What does the team do by common agreement?',
           options: [
-            'First repair the fault, and then start on new work',
-            'Carry on with new work, and repair the fault on Friday',
-            'Switch off the test that fails, so that new work can go on',
-            'Leave the fault as long as users are not bothered by it',
+            'First repair the fault together, and then add new work',
+            'Build on, and free up one colleague to look for the fault',
+            'Switch off the failing test for now, so that new work can go on',
+            'Do add new work, but do not put it live yet',
           ],
-          answer: 'First repair the fault, and then start on new work',
-          why: 'As long as it is red, you do not notice a second fault: red stays red. If you build on, you will have to sort out ten changes instead of one. Just like a line that stops when someone pulls the andon cord.',
+          answer: 'First repair the fault together, and then add new work',
+          why: 'As long as it is red, you do not notice a second fault: red stays red. If one colleague searches while the rest builds on, he will have to sort out ten changes instead of one. It is just like a line that stops when someone pulls the andon cord.',
         },
         {
           q: 'A pharmaceutical factory must be able to prove at an inspection that its software was tested before it was put into use. How does it help to automate the testing?',
@@ -1782,19 +1782,19 @@ export default {
         {
           q: 'DORA, a study of software teams, measures how fast and stable a team delivers new versions. You want your team to get better at it. What do you work on?',
           options: [
-            'The figure: a higher target, with a bonus for the team',
+            'The target, for example 10% faster per quarter',
             'The way of working, for example automating the tests',
-            'The people: hire developers with more diplomas',
-            'The measurement: report more often how fast the team delivers',
+            'The staffing, for example one more tester',
+            'The meeting, for example discussing the figures more often',
           ],
           answer: 'The way of working, for example automating the tests',
-          why: 'You cannot improve a figure directly, any more than your weight on the scales. You can improve the habits behind it: automating tests, delivering small pieces. DORA calls such practices capabilities. The figure then shows whether it helps.',
+          why: 'You cannot improve a figure directly, any more than your weight on the scales. You can improve the habits behind it: automating tests, delivering small pieces. DORA calls such practices capabilities. An extra tester still works by hand, and a target or a meeting does not change the work.',
         },
         {
           q: 'A team has been automating its tests for three months. It now delivers new versions less often than before. Management wants to stop. What is your best answer?',
           hint: 'Three months is just one point on a line. Ask what each option says about the months after it.',
           options: [
-            '“Stopping is right: what does not help after three months will not help later.”',
+            '“Let us pause until the old pace is back, and then go on.”',
             '“Delivery will not get faster, but we get quality in return.”',
             '“A dip is normal: the learning takes time now and pays off later.”',
             '“We are measuring wrong, because automating tests makes a team faster.”',
@@ -2726,13 +2726,13 @@ export default {
         {
           q: 'In 2012 trading firm Knight Capital updated eight computers, but forgot one. An old switch in the software was given a new meaning. In 45 minutes the firm lost hundreds of millions of dollars. What went wrong?',
           options: [
-            'A hacker got into the computers through a leak in the software',
-            'The network failed, so that orders were sent twice',
-            'The database filled up, so that the computers stopped trading',
-            'The switch turned on old code on the forgotten computer',
+            'A hacker got into the computers through the switch',
+            'The network failed, so orders were sent out twice',
+            'The updated computers filled up and stopped trading',
+            'One computer still read the switch the previous way',
           ],
-          answer: 'The switch turned on old code on the forgotten computer',
-          why: 'On the forgotten computer the switch still had its old meaning, and it started trading by itself. Two lessons: remove old code instead of reusing a switch, and check whether the computers have the same version.',
+          answer: 'One computer still read the switch the previous way',
+          why: 'On the forgotten computer the switch turned on old code, and that started trading by itself. It took no network failure. Two lessons: remove old code instead of reusing a switch, and check whether the computers have the same version.',
         },
         {
           q: 'On Saturday a factory gets a new system. If it goes wrong, the team has to go back to the old one. It makes a plan for that beforehand. What must certainly be in it?',

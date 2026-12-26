@@ -1918,13 +1918,13 @@ export default {
         {
           q: 'Je manager vindt dat je in overleggen meer moet zeggen. Je hebt doorgevraagd en begrijpt wat hij bedoelt, maar je bent het er maar half mee eens. Wat kun je dan het best doen?',
           options: [
-            'Het helemaal overnemen, want anders lijk je niet open te staan voor kritiek',
-            'Het deel proberen dat je nuttig vindt, en zeggen wat je niet overneemt',
-            'Een andere manager laten beslissen of hij gelijk heeft met zijn kritiek',
-            'Er pas iets mee doen als hij het ook op papier heeft gezet',
+            'Het een maand helemaal zo doen, en dan kijken of het werkt',
+            'Proberen wat je nuttig vindt, en zeggen wat je niet doet',
+            'Nog eens uitleggen waarom je stil bent, tot hij je begrijpt',
+            'Je manager bedanken, en er pas op terugkomen als hij ernaar vraagt',
           ],
-          answer: 'Het deel proberen dat je nuttig vindt, en zeggen wat je niet overneemt',
-          why: 'Goed luisteren betekent niet dat je alles moet doen wat een ander zegt. Je begrijpt het nu, dus je kunt zelf kiezen. Vertel wel wat je kiest en waarom, anders denkt hij dat je niet geluisterd hebt.',
+          answer: 'Proberen wat je nuttig vindt, en zeggen wat je niet doet',
+          why: 'Goed luisteren betekent niet dat je alles moet doen wat een ander zegt. Je begrijpt het nu, dus je kunt zelf kiezen. Vertel wel wat je kiest en waarom. Zeg je alleen dank je, dan denkt hij straks dat je niet geluisterd hebt.',
         },
         {
           kind: 'all',
@@ -1967,13 +1967,13 @@ export default {
         {
           q: 'Na een beoordelingsgesprek wil je weten wat je concreet kunt verbeteren. Wat is de beste volgende stap?',
           options: [
-            'Op een andere dag om het coachingsdeel vragen: wat zou je volgende keer anders doen?',
-            'Direct vragen of het cijfer omhoog kan als je de punten oppakt',
-            'De beoordeling nog eens helemaal doornemen om te zien waar je gelijk had',
-            'Wachten tot de volgende beoordeling en dan kijken of het vanzelf beter is gegaan',
+            'Op een andere dag vragen wat je de volgende keer anders kunt doen',
+            'Meteen vragen waarom je beoordeling niet een stap hoger is',
+            'Het verslag thuis nalezen en zelf kiezen wat je gaat verbeteren',
+            'Een collega vragen of hij de beoordeling terecht vindt',
           ],
-          answer: 'Op een andere dag om het coachingsdeel vragen: wat zou je volgende keer anders doen?',
-          why: 'Een beoordeling overstemt de coaching, dus vraag op een andere dag om de tips. Het cijfer bespreken of afwachten laat je vraag onbeantwoord.',
+          answer: 'Op een andere dag vragen wat je de volgende keer anders kunt doen',
+          why: 'Zolang je met het oordeel bezig bent, hoor je tips niet goed. Op een andere dag wel. Vraag je meteen naar het cijfer, dan gaat het gesprek daarover. En in de beoordeling staat hoe je het deed, maar meestal niet hoe het beter kan: dat weet degene die je zag werken.',
         },
       ],
       situation: {
@@ -2817,13 +2817,13 @@ export default {
           lintOk: 'De vijf coachingsvragen komen uit een eerdere les; ze op een beginner loslaten is de verleiding die deze vraag test.',
           q: 'Een nieuwe operator heeft nog nooit een omstelling gedaan. Is coachen met vragen nu de beste aanpak?',
           options: [
-            'Ja: vragen stellen werkt beter dan vertellen',
-            'Ja, maar dan wel met de vijf coachingsvragen',
-            'Nee: laat hem zelf uitzoeken hoe het moet en controleer achteraf',
-            'Nee: zonder ervaring heeft hij eerst duidelijke instructie nodig',
+            'Ja: van vragen onthoudt hij meer dan van uitleg',
+            'Ja, als je de vragen maar klein en eenvoudig houdt',
+            'Nee: laat hem een dag meekijken, dan pikt hij het vanzelf op',
+            'Nee: doe het eerst voor, en vertel bij elke stap waarom',
           ],
-          answer: 'Nee: zonder ervaring heeft hij eerst duidelijke instructie nodig',
-          why: 'Op “wat zou jij nu doen?” heeft hij nog geen antwoord. Doe het voor en leg uit waarom. Kan hij het een keer zelf, dan worden vragen nuttig. Hem laten uitzoeken bij een machine kan ook gevaarlijk zijn.',
+          answer: 'Nee: doe het eerst voor, en vertel bij elke stap waarom',
+          why: 'Ook op een kleine vraag heeft hij nog geen antwoord, want hij deed dit nooit. Alleen meekijken laat zien wat je doet, maar niet waarom, en bij een machine kan dat gevaarlijk zijn. Kan hij het een keer zelf, dan worden vragen nuttig.',
         },
       ],
       parts: [
@@ -3984,13 +3984,13 @@ export default {
         {
           q: 'Iemand kaart in je overleg een probleem aan. Welke reactie bouwt het meest aan psychologische veiligheid?',
           options: [
-            '“Waarom zeg je dit nu pas?”',
-            '“Dank dat je het zegt. Wat zie je?”',
+            '“Heb je voor dit probleem ook al een oplossing?”',
+            '“Dank dat je het zegt. Wat zie je gebeuren?”',
             '“Laten we dit na het overleg apart bespreken.”',
-            '“Dat is een bekend probleem; het staat al op de lijst.”',
+            '“Klopt, dat staat al op de lijst voor deze maand.”',
           ],
-          answer: '“Dank dat je het zegt. Wat zie je?”',
-          why: 'Hij merkt dat het goed was om iets te zeggen, en de rest ziet dat ook. Vraag je waarom hij het nu pas zegt, dan houdt iedereen de volgende keer zijn mond. “Dat is al bekend” maakt de melding overbodig.',
+          answer: '“Dank dat je het zegt. Wat zie je gebeuren?”',
+          why: 'Hij merkt dat het goed was om iets te zeggen, en de rest ziet dat ook. Vraag je om een oplossing, dan houdt iemand zonder oplossing de volgende keer zijn mond. “Dat staat al op de lijst” maakt de melding overbodig.',
         },
         {
           q: 'Een team heeft een prettige sfeer, maar niemand wordt echt uitgedaagd. Wat gebeurt er waarschijnlijk?',
@@ -4063,13 +4063,13 @@ export default {
         {
           q: 'Een nieuwe medewerker meldt in het overleg een fout van zichzelf. Wat is de beste reactie van de teamleider?',
           options: [
-            '“Dank dat je dit meldt. Wat zag je?” en daarna samen kijken wat er te verbeteren valt',
-            'Eerst zeggen dat het niet erg is en dan de fout met de medewerker bespreken',
-            'Laten merken dat zo’n fout in dit team niet nog eens mag gebeuren',
-            'De medewerker doorverwijzen naar de personeelsafdeling, zodat die het afhandelt',
+            '“Goed dat je het zegt. Hoe kon het gebeuren, denk je?”',
+            '“Geen probleem, zo erg is het niet. We gaan door.”',
+            '“Goed dat je het zegt. Let er de volgende keer beter op.”',
+            '“Dank je. Dat bespreken we straks samen, en niet hier.”',
           ],
-          answer: '“Dank dat je dit meldt. Wat zag je?” en daarna samen kijken wat er te verbeteren valt',
-          why: 'Bedanken en vragen maakt melden de moeite waard en levert informatie op. Het bagatelliseren geeft geen informatie, en straffen of doorgeven leert het team te zwijgen.',
+          answer: '“Goed dat je het zegt. Hoe kon het gebeuren, denk je?”',
+          why: 'Bedanken en doorvragen levert informatie op: misschien was het formulier onduidelijk. “Zo erg is het niet” klinkt aardig, maar niemand leert iets. “Let beter op” legt het bij de persoon, en apart nemen klinkt voor de rest als straf.',
         },
       ],
       situation: {

@@ -741,13 +741,13 @@ export default {
         {
           "q": "Een sponsor vraagt je een vastgelopen project van een collega door te lichten. Wat maakt zo’n review het meest geloofwaardig?",
           "options": [
-            "Dat je de projectleider al lang goed kent",
-            "Dat de review binnen één dag klaar is",
-            "Dat je je beperkt tot het lezen van de documenten",
-            "Dat je onafhankelijk bent en meerdere bronnen gebruikt"
+            "Dat je het project kent, omdat je er eerder aan meewerkte",
+            "Dat de projectleider zelf mag vertellen wat er misging",
+            "Dat je de planning en de cijfers tot in detail narekent",
+            "Dat de uitkomst je niets oplevert en je veel mensen spreekt"
           ],
-          "answer": "Dat je onafhankelijk bent en meerdere bronnen gebruikt",
-          "why": "Zonder belang bij de uitkomst en met meer dan één bron is je oordeel moeilijk weg te zetten."
+          "answer": "Dat de uitkomst je niets oplevert en je veel mensen spreekt",
+          "why": "Heb je geen belang bij de uitkomst en hoor je hetzelfde van meer kanten, dan is je oordeel moeilijk weg te zetten. Eerder meewerken geeft kennis, maar dan beoordeel je ook je eigen werk. Cijfers narekenen is nuttig, maar het is maar één bron."
         }
       ],
       "parts": [
@@ -3888,24 +3888,24 @@ export default {
           "q": "Het project is vastgelopen en je schrijft een herstelplan. Wat staat er in een goed herstelplan?",
           "hint": "Bedenk wat een team dat het geloof kwijt is nog wel gelooft.",
           "options": [
-            "Een nieuwe visie voor de komende twee jaar",
-            "Een lijst met wat er misging",
-            "Een paar weken werk met wekelijkse mijlpalen",
+            "Een complete nieuwe planning tot aan het eind",
+            "Een analyse van wat er misging in het project",
+            "Een paar weken werk, met elke week iets wat af moet",
             "Een nieuwe einddatum met dezelfde aanpak als eerst"
           ],
-          "answer": "Een paar weken werk met wekelijkse mijlpalen",
-          "why": "Een vastgelopen team kan niet ver vooruitkijken. Met een paar weken en elke week iets wat af moet, zie je snel of het weer loopt. Alleen een nieuwe datum met dezelfde aanpak loopt opnieuw vast."
+          "answer": "Een paar weken werk, met elke week iets wat af moet",
+          "why": "Een vastgelopen team kan niet ver vooruitkijken. Met een paar weken en elke week iets wat af moet, zie je snel of het weer loopt. Een complete planning is na een maand alweer oud. En een analyse vertelt wat er was, maar nog niet wat er maandag moet gebeuren."
         },
         {
           "q": "Met MoSCoW sorteer je wensen in moet, zou moeten, zou kunnen en nu niet. Een sponsor zet bij elke wens “must have” (moet). Wat zegt dat over de planning?",
           "options": [
-            "Dat er meer budget nodig is",
-            "Dat het team ambitieus is",
-            "Dat het project goed is voorbereid",
-            "Dat er niet gekozen is"
+            "Dat het budget te klein is voor dit project",
+            "Dat het team strakker op de datum moet sturen",
+            "Dat de eisen vooraf goed zijn uitgezocht",
+            "Dat er niets kan vervallen als het tegenzit"
           ],
-          "answer": "Dat er niet gekozen is",
-          "why": "MoSCoW werkt alleen als een groot deel geen must is; dat is de ruimte voor tegenvallers."
+          "answer": "Dat er niets kan vervallen als het tegenzit",
+          "why": "De lijst is bedoeld om te kiezen. Staat alles op moet, dan is er bij de eerste tegenvaller niets om te laten vallen, en schuift de datum. Vaak raden ze aan om hooguit 60% van de tijd aan zulk werk te geven. Of het budget te klein is, weet je pas als er gekozen is."
         },
         {
           "lintOk": "Een kleine wens er even bij nemen is de gewone verleiding tijdens herstel; de les zet hem op een lijst voor later.",

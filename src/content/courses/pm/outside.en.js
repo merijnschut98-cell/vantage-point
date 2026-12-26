@@ -876,13 +876,13 @@ export default {
         {
           "q": "You make a table of who does what in your project, a RACI. For each task you also enter who is Accountable: who answers for it turning out right. How many people do you put there for one task?",
           "options": [
-            "One, so you know whom to call",
+            "One, even if five people work on it",
             "Two: the person doing it and his manager",
-            "As many as are needed",
-            "No one; the group does it together"
+            "Two: someone from the client and one of yours",
+            "As many as there are working on the task"
           ],
-          "answer": "One, so you know whom to call",
-          "why": "With two names, each thinks the other is watching, and when there is a problem they point at each other. With one name you know whom to call. More people may do the work: they get a different letter in the table, the R."
+          "answer": "One, even if five people work on it",
+          "why": "With two names, each thinks the other is watching, and when there is a problem they point at each other. So client and supplier together does not work either. With one name you know whom to call. Those who do the task get a different letter in the table, the R."
         },
         {
           "q": "You lead a project for a client. A supplier says: “Leave the risks to us.” What is the biggest danger if you do that?",
@@ -2916,24 +2916,24 @@ export default {
         {
           "q": "You spot one red flag in a project, for example a demo that keeps being postponed. What is the right response?",
           "options": [
-            "Escalate it to the sponsor straight away, before it grows",
-            "Start looking for a replacement supplier",
-            "Wait until you have seen three",
-            "Ask specific questions and ask for evidence"
+            "Report it to the sponsor, before it gets bigger",
+            "Note it, and pay extra attention at the next demo",
+            "Fix a new date for the demo in the contract",
+            "Ask what does not work yet, and whether you can see it"
           ],
-          "answer": "Ask specific questions and ask for evidence",
-          "why": "Perhaps the demo was postponed because someone was ill. You hear that if you ask what doesn’t work yet and whether you can see it. If you go straight to the sponsor, you start a fight over what may be nothing. If you wait for two more signals, you may be too late."
+          "answer": "Ask what does not work yet, and whether you can see it",
+          "why": "Perhaps someone was ill. You hear that if you ask what does not work yet. If you go straight to the sponsor, you start a fight over what may be nothing. If you wait for the next demo, you may be too late. And a new date does not say what is going on."
         },
         {
-          "q": "You cannot judge the technical work. Which of these can still warn you that a project is in trouble?",
+          "q": "You cannot judge the technical work in your project. What then tells you most about how the project is really doing?",
           "options": [
-            "The total number of hours the team has booked",
-            "How people talk and report, such as always saying “almost done”",
-            "How detailed the technical drawings look at a glance",
-            "How many meetings the team holds each week"
+            "Whether the team made its planned hours this month",
+            "Whether someone says it is almost done week after week",
+            "Whether the technical drawings look neat",
+            "Whether the status on the weekly report is still green"
           ],
-          "answer": "How people talk and report, such as always saying “almost done”",
-          "why": "If someone says for three weeks that it is almost finished, he is probably stuck, and you can hear that without technical knowledge. A neat drawing or many hours say nothing about whether it works. Then ask: what exactly is not finished yet, and what can I see already?"
+          "answer": "Whether someone says it is almost done week after week",
+          "why": "If someone says for three weeks that it is almost finished, he is probably stuck. Hours and neat drawings do not say whether it works, and the team fills in the green itself. Then ask: what exactly is not finished yet, and what can I see already?"
         }
       ],
       "practice": [
@@ -3883,15 +3883,15 @@ export default {
       "said": "What you hear in projects: “You’ll pick it up as you go.” Faster if you plan it.",
       "recall": [
         {
-          "q": "You learn a new field in three steps of 30 days: first the words, then how the system works, and then contributing yourself. It is day 45 of a project about the power grid. Which activity fits best now?",
+          "q": "You have worked on a project about the power grid for six weeks. You know the jargon by now. How the parts affect each other you do not see yet. Which activity teaches you most now?",
           "options": [
-            "Building your list of the ten core words",
-            "Reading the contract and the tender carefully for the first time",
+            "Growing your word list from ten to fifty technical terms",
+            "Reading the contract and the tender from start to finish",
             "Presenting the top three technical risks to the board",
-            "Drawing how the system connects and having an expert correct it"
+            "Drawing the grid yourself and having an expert mark the errors"
           ],
-          "answer": "Drawing how the system connects and having an expert correct it",
-          "why": "You know the words by now, so you can try to draw how the parts connect. Where the expert corrects something you were wrong, and that is the fastest way to learn it. If you present risks to the board now, you cannot yet answer their questions."
+          "answer": "Drawing the grid yourself and having an expert mark the errors",
+          "why": "You know the words by now, so you can try to draw how the parts connect. Where the expert corrects something you were wrong, and that is the fastest way to learn it. More words do not show that connection. If you present risks now, you cannot yet answer the questions."
         },
         {
           "q": "You build a glossary in a new field. What should a glossary entry contain?",
@@ -3930,13 +3930,13 @@ export default {
         {
           "q": "You start on a project in a field you don’t know. Your boss asks for a 30-60-90 plan, named after your first 30, 60 and 90 days. What use is it to you?",
           "options": [
-            "After three months you are a recognised expert in the field",
-            "You choose beforehand what you learn and do in each period",
-            "You show the sponsor how many hours you spend on learning",
-            "You let the experts decide what you need to know"
+            "You can help decide on the technology after 30 days",
+            "You choose beforehand what you learn in each period",
+            "Your boss can see whether you learn fast enough",
+            "You need not ask the experts anything after a month"
           ],
-          "answer": "You choose beforehand what you learn and do in each period",
-          "why": "There is too much to learn, so you have to choose. First the most important words and people, more later. That way you can soon follow the work. You won’t become an expert in three months, and you don’t need to: that is what the experts are for."
+          "answer": "You choose beforehand what you learn in each period",
+          "why": "There is too much to learn, so you have to choose. First the most important words and people, more later. That way you can soon follow the work. Your boss sees the plan too, but that is not your gain. You won’t become an expert in three months: you keep asking questions."
         }
       ],
       "practice": [

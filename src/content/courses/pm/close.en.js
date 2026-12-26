@@ -953,15 +953,15 @@ export default {
           "why": "Net per month: 5,500 − 1,000 = 4,500 euro. 36,000 / 4,500 = 8 months. 6.5 divides by the gross benefit, 5.5 adds the ongoing cost to it and 36 divides by the ongoing cost."
         },
         {
-          "q": "After eight weeks the sponsor asks for a yearly amount. The plant runs 46 weeks a year and those eight weeks fell in a quiet summer. What is the best way to convert the effect?",
+          "q": "For eight weeks you measured how many euros an improvement saves per week. It was a quiet summer. The plant runs 46 weeks a year. The sponsor asks for the amount per year. What is the best calculation?",
           "options": [
-            "The median of the best four weeks times 46, because they show what the line can do",
-            "The median of all eight weeks times 46, with a correction for the quiet season",
-            "The average of the eight weeks times 52, because that gives you a whole year",
-            "The median of all eight weeks times 46, without saying anything about the season"
+            "The median of the best four weeks times 46, as they show what is possible",
+            "The median of the eight weeks times 46, corrected for how busy it is",
+            "The average of the eight weeks times 52, as that is a whole year",
+            "The median of the eight weeks times 46, as the plant runs that long"
           ],
-          "answer": "The median of all eight weeks times 46, with a correction for the quiet season",
-          "why": "The median of all weeks is honest, 46 is the real number of running weeks and the correction takes the summer season out of the amount. Saying nothing about the season stretches the quiet summer weeks without correction, so the yearly amount is off."
+          "answer": "The median of the eight weeks times 46, corrected for how busy it is",
+          "why": "The median, the middle week, does not shift with one outlier, and 46 is the real number of running weeks. But a quiet summer is not like the rest of the year. Without a correction you carry that quiet over into the busy months, and the amount is off."
         },
         {
           "q": "The controller asks how sure your yearly amount is. The effect is measured at about 60,000 euro, but it depends on the busy autumn and the ramp-up. How do you present it?",
@@ -1853,13 +1853,13 @@ export default {
         {
           "q": "At the close of a line move one risk is still open: the cleaning validation after an allergen changeover, the check that no traces of, say, nuts remain, has not been repeated at the new location. What do you do with it?",
           "options": [
-            "Close it with the project, because the risk belongs to the move and the move is done",
-            "Mention it in the final report, so the sponsor knows if they read it",
-            "Hand it to the line’s risk register, with an owner and a date",
+            "Close it with the project, as the line team knows the check is still due",
+            "Put it in the final report, with advice to the sponsor",
+            "Put it on the line’s risk list, with an owner and a date",
             "Keep the project open until the validation at the new location has been repeated"
           ],
-          "answer": "Hand it to the line’s risk register, with an owner and a date",
-          "why": "A risk does not disappear when the project stops. In the line’s register it has an owner who is still there after you."
+          "answer": "Put it on the line’s risk list, with an owner and a date",
+          "why": "A risk does not disappear when the project stops. On the line’s list it has an owner who is still there after you. Advice in a final report has no owner, and “the team knows” is forgotten in a month. You need not keep the project open: the line can do the check itself."
         }
       ],
       "parts": [
@@ -2958,15 +2958,15 @@ export default {
           "why": "While starting up you can still act on what someone else learned: a different schedule, an extra check. Once things go wrong or the project is over, the same lesson comes too late. That is why PRINCE2 makes it a fixed step at the start."
         },
         {
-          "q": "A firm with a knowledge base of 300 lessons wants to buy a more expensive search system because nobody looks in it. What is the core of the problem?",
+          "q": "A firm has a knowledge base with 300 lessons from old projects. Its people know it, but hardly anyone searches it. The firm now wants to buy a better search system. What is probably the core of the problem?",
           "options": [
-            "The search system is not good enough, so a better and faster search function solves it",
-            "The lessons are vague, not maintained and nobody searches them under time pressure",
-            "The lessons are confidential and may not be shared outside the project",
-            "Seniors write in it, so the lessons of juniors do not get in"
+            "Searching is too slow, so people give up halfway",
+            "Under time pressure nobody searches, and the lessons are vague",
+            "The lessons are filed by project name and not by topic",
+            "There are too few lessons in it to find something useful"
           ],
-          "answer": "The lessons are vague, not maintained and nobody searches them under time pressure",
-          "why": "A lesson has to come to the work, not the other way round. Building it into templates works better than looking it up, even with a better search function."
+          "answer": "Under time pressure nobody searches, and the lessons are vague",
+          "why": "People do not even start searching, so a faster search or a better order helps little. A lesson has to come to the work. So put it in the template or checklist that people use anyway."
         },
         {
           "q": "After a construction project your team has eighteen lessons on post-its. The firm has a start template, a closing checklist and a monthly knowledge session. What is the best approach?",
@@ -3912,15 +3912,15 @@ export default {
       "said": "What you hear on projects: “Can’t you just stay a few more months? Then we know for sure it’s going well.”",
       "recall": [
         {
-          "q": "You have been leading the daily stop meeting at a client for six weeks. Which sign points to the work depending on you as the adviser?",
+          "q": "Six weeks ago you set up a daily meeting about breakdowns at a client. You still support it. Which sign shows that it depends on you?",
           "options": [
-            "The client asks critical questions about the daily planning and your approach",
-            "The daily meeting falls over when you are not there for a day",
-            "The client wants a final report with the analyses attached",
-            "The sponsor wants a follow-up three months after closing"
+            "The team leader runs the meeting differently from you",
+            "On your day off the meeting did not take place",
+            "The team leader asks you for tips after the meeting",
+            "The sponsor wants to see you again in three months"
           ],
-          "answer": "The daily meeting falls over when you are not there for a day",
-          "why": "If the work only runs with you there, the capability has not landed at the client. Critical questions, a report and a follow-up are just normal client behaviour."
+          "answer": "On your day off the meeting did not take place",
+          "why": "The work runs without you once it also goes on when you are not there. Running it their own way is in fact a good sign: the team leader is making it their own. Asking for tips and looking back later belong to a normal handover."
         },
         {
           "q": "You advise a follow-on project that your firm would deliver. How do you handle the conflict of interest?",

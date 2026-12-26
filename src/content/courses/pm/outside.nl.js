@@ -879,13 +879,13 @@ export default {
           "lintOk": "Twee of zoveel als nodig zijn de echte misverstanden over de A in RACI.",
           "q": "Je maakt een tabel met wie wat doet in je project, een RACI. Per taak zet je er ook in wie Accountable is: wie ervoor instaat dat het goed komt. Hoeveel mensen zet je daar bij één taak neer?",
           "options": [
-            "Eén, zodat je weet wie je belt",
-            "Twee: de uitvoerder en zijn manager",
-            "Zoveel als er nodig zijn",
-            "Niemand; de groep doet het samen"
+            "Eén, ook als er vijf mensen aan werken",
+            "Twee: wie het uitvoert en zijn manager",
+            "Twee: iemand van de klant en iemand van jou",
+            "Zoveel als er aan de taak meewerken"
           ],
-          "answer": "Eén, zodat je weet wie je belt",
-          "why": "Staan er twee namen, dan denkt ieder dat de ander oplet, en bij een probleem wijzen ze naar elkaar. Met één naam weet je wie je belt. Uitvoeren mogen er wel meer mensen doen: die krijgen in de tabel een andere letter, de R."
+          "answer": "Eén, ook als er vijf mensen aan werken",
+          "why": "Staan er twee namen, dan denkt ieder dat de ander oplet, en bij een probleem wijzen ze naar elkaar. Ook klant en leverancier samen werkt dus niet. Met één naam weet je wie je belt. Wie de taak uitvoert, krijgt in de tabel een andere letter, de R."
         },
         {
           "lintOk": "Verlies van garantie is een geloofwaardige zakelijke zorg bij risico’s bij de leverancier; de les wijst op verschil in doelen.",
@@ -2920,24 +2920,24 @@ export default {
         {
           "q": "Je ziet in een project één rode vlag, bijvoorbeeld een demo die steeds wordt uitgesteld. Wat is de juiste reactie?",
           "options": [
-            "Het meteen naar de sponsor escaleren, voordat het groeit",
-            "Alvast naar een andere leverancier zoeken",
-            "Afwachten tot je er drie hebt gezien",
-            "Gerichte vragen stellen en om bewijs vragen"
+            "Het melden bij de sponsor, voordat het groter wordt",
+            "Het noteren, en bij de volgende demo extra goed opletten",
+            "Een nieuwe datum voor de demo vastleggen in het contract",
+            "Vragen wat er nog niet werkt, en vragen of je dat mag zien"
           ],
-          "answer": "Gerichte vragen stellen en om bewijs vragen",
-          "why": "Misschien is de demo uitgesteld omdat iemand ziek was. Dat hoor je als je vraagt wat er nog niet werkt en of je het mag zien. Ga je meteen naar de sponsor, dan maak je ruzie over iets wat niets hoeft te zijn. Wacht je op nog twee signalen, dan ben je misschien te laat."
+          "answer": "Vragen wat er nog niet werkt, en vragen of je dat mag zien",
+          "why": "Misschien was iemand ziek. Dat hoor je als je vraagt wat er nog niet werkt. Ga je meteen naar de sponsor, dan maak je ruzie over iets wat niets hoeft te zijn. Wacht je op de volgende demo, dan ben je misschien te laat. En een nieuwe datum zegt nog niet wat er speelt."
         },
         {
-          "q": "Je kunt het technische werk niet beoordelen. Wat kan je toch waarschuwen dat een project in de problemen zit?",
+          "q": "Je kunt het technische werk in je project niet beoordelen. Wat zegt je dan het meest over hoe het project er echt voor staat?",
           "options": [
-            "Het totale aantal uren dat het team heeft geboekt",
-            "Hoe mensen praten en rapporteren, bijvoorbeeld steeds “bijna klaar” zeggen",
-            "Hoe gedetailleerd de technische tekeningen er op het eerste gezicht uitzien",
-            "Hoeveel overleggen het team per week houdt"
+            "Of het team zijn geplande uren deze maand heeft gemaakt",
+            "Of iemand week na week meldt dat het bijna klaar is",
+            "Of de technische tekeningen er verzorgd uitzien",
+            "Of de status op het weekrapport nog groen is"
           ],
-          "answer": "Hoe mensen praten en rapporteren, bijvoorbeeld steeds “bijna klaar” zeggen",
-          "why": "Zegt iemand drie weken lang dat het bijna klaar is, dan zit hij waarschijnlijk vast, en dat hoor je ook zonder technische kennis. Een nette tekening of veel uren zeggen niets over of het werkt. Vraag dan: wat is er precies nog niet af, en wat kan ik al zien?"
+          "answer": "Of iemand week na week meldt dat het bijna klaar is",
+          "why": "Zegt iemand drie weken lang dat het bijna klaar is, dan zit hij waarschijnlijk vast. Uren en nette tekeningen zeggen niet of het werkt, en groen vult het team zelf in. Vraag dan: wat is er precies nog niet af, en wat kan ik al zien?"
         }
       ],
       "practice": [
@@ -3886,15 +3886,15 @@ export default {
       "said": "Wat je hoort in projecten: “Dat pik je onderweg wel op.” Sneller als je het plant.",
       "recall": [
         {
-          "q": "Je leert een nieuw vak in drie stappen van 30 dagen: eerst de woorden, dan hoe het systeem werkt, en dan zelf meedenken. Het is dag 45 van een project over het stroomnet. Welke activiteit past nu het best?",
+          "q": "Je werkt zes weken aan een project over het stroomnet. De vaktaal ken je nu. Hoe de delen op elkaar werken, zie je nog niet. Van welke activiteit leer je nu het meest?",
           "options": [
-            "Je lijst van de tien kernwoorden opbouwen",
-            "Het contract en de aanbesteding voor het eerst lezen",
-            "De drie grootste technische risico’s met onderbouwing aan de directie presenteren",
-            "Tekenen hoe het systeem samenhangt en het door een expert laten verbeteren"
+            "Je woordenlijst uitbreiden van tien naar vijftig vaktermen",
+            "Het contract en de aanbesteding van begin tot eind lezen",
+            "De drie grootste technische risico’s aan de directie presenteren",
+            "Zelf het net uittekenen en een expert de fouten laten aanwijzen"
           ],
-          "answer": "Tekenen hoe het systeem samenhangt en het door een expert laten verbeteren",
-          "why": "Je kent de woorden nu, dus je kunt proberen te tekenen hoe de delen samenhangen. Waar de expert iets verbetert, zat je fout, en dat leer je zo het snelst. Presenteer je nu al risico’s aan de directie, dan kun je hun vragen nog niet beantwoorden."
+          "answer": "Zelf het net uittekenen en een expert de fouten laten aanwijzen",
+          "why": "Je kent de woorden nu, dus je kunt proberen te tekenen hoe de delen samenhangen. Waar de expert iets verbetert, zat je fout, en dat leer je zo het snelst. Nog meer woorden laten dat verband niet zien. Presenteer je nu al risico’s, dan kun je de vragen nog niet beantwoorden."
         },
         {
           "q": "Je bouwt een begrippenlijst op in een nieuw vakgebied. Wat hoort er in een regel van je lijst?",
@@ -3933,13 +3933,13 @@ export default {
         {
           "q": "Je begint aan een project in een vak dat je niet kent. Je baas vraagt om een 30-60-90-plan, genoemd naar je eerste 30, 60 en 90 dagen. Wat heb je daar zelf aan?",
           "options": [
-            "Je bent na drie maanden een erkend expert in het vak",
-            "Je kiest vooraf wat je in iedere periode leert en doet",
-            "Je laat de sponsor zien hoeveel uur je aan leren besteedt",
-            "Je laat de experts bepalen wat jij moet weten"
+            "Je kunt na 30 dagen over de techniek meebeslissen",
+            "Je kiest vooraf wat je in iedere periode leert",
+            "Je baas kan zien of je snel genoeg leert",
+            "Je hoeft de experts na een maand niets meer te vragen"
           ],
-          "answer": "Je kiest vooraf wat je in iedere periode leert en doet",
-          "why": "Er is te veel om te leren, dus je moet kiezen. Eerst de belangrijkste woorden en mensen, later meer. Zo kun je het werk snel volgen. Expert word je in drie maanden niet, en dat hoeft ook niet: daar zijn de experts voor."
+          "answer": "Je kiest vooraf wat je in iedere periode leert",
+          "why": "Er is te veel om te leren, dus je moet kiezen. Eerst de belangrijkste woorden en mensen, later meer. Zo kun je het werk snel volgen. Je baas ziet het plan ook, maar dat is niet jouw winst. Expert word je in drie maanden niet: vragen blijf je stellen."
         }
       ],
       "practice": [

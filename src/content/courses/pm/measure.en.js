@@ -1922,8 +1922,8 @@ export default {
       pre: [
         {
           q: 'A supplier’s dashboard says that it delivers 98% on time. You check 20 deliveries: 15 arrived on the day you had asked for. What do you do first?',
-          options: ['Tell the sponsor that the supplier’s figure is not true', 'Use your 75%, because it is your own data', 'Ask how the supplier defines on time, and compare the definitions on the same 20 deliveries', 'Ask the supplier for a larger sample of deliveries, to settle the difference between the two figures'],
-          answer: 'Ask how the supplier defines on time, and compare the definitions on the same 20 deliveries',
+          options: ['Report to the sponsor that the supplier’s figure is wrong', 'Go on with your 75%, because you checked that yourself', 'Ask when he calls a delivery on time, and compare that', 'Count a much larger number of deliveries together'],
+          answer: 'Ask when he calls a delivery on time, and compare that',
           why: 'Perhaps he counts the date he later confirmed himself, and you the date you asked for. Then you both counted correctly. If you say at once that he is lying, he stops talking. Counting more deliveries doesn’t change that difference.',
         },
       ],

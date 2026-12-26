@@ -2042,26 +2042,26 @@ export default {
         {
           q: 'You are going to draw with a team how their work runs. In this team people quickly get blamed for mistakes. What do you agree beforehand?',
           options: [
-            'Participants name their own mistakes aloud in the group, with their name attached',
-            'The manager decides afterwards who did which step wrong',
-            'The paper stays on the wall afterwards, so that others who pass can read it',
-            'It is about the process, not names, and it is clear beforehand who sees the paper',
+            'We first draw how it should be, and then how it goes',
+            'The manager sits in, so as to hear it from the team',
+            'With a mistake we write down the department, not people’s names',
+            'No names go on the paper, and we agree who will see it',
           ],
-          answer: 'It is about the process, not names, and it is clear beforehand who sees the paper',
-          why: 'If people know that no names will be on it and who will see the paper, they dare to draw how it really goes. If it hangs in the open, or the manager looks for someone to blame later, they simply leave out the mistakes.',
+          answer: 'No names go on the paper, and we agree who will see it',
+          why: 'If people know that no names will be on it and who will see the paper, they dare to draw how it really goes. Writing down a department still points at someone. If the manager sits in, or you start with how it should be, they draw it nicer than it is.',
         },
       ],
       practice: [
         {
           q: 'In the middle of a session you say: “I think option B is the strongest, what do you think?” What goes wrong here?',
           options: [
-            'You ask too few people for their opinion on option B',
-            'You steer the answer, because the group follows the leader instead of its own idea',
-            'You give the group too little time to think about option B and to choose',
-            'You make the session longer than the agenda allows',
+            'You ask a closed question, so you get a yes or a no',
+            'People will echo you, because you lead the session',
+            'You do not compare the three options on the same points',
+            'You ask the group for a decision while ideas are still coming',
           ],
-          answer: 'You steer the answer, because the group follows the leader instead of its own idea',
-          why: 'Anyone who doubts B now keeps quiet: you lead the session and you seem to know already. Better to ask: “What do you see in A, B and C?” If you really have a strong opinion, let someone else lead the session.',
+          answer: 'People will echo you, because you lead the session',
+          why: 'Anyone who doubts B now keeps quiet: you lead the session and you seem to know already. Your question is open, but the answer comes before it. Better to ask: “What do you see in A, B and C?” If you really have a strong opinion, let someone else lead the session.',
         },
       ],
       situation: {
@@ -2975,13 +2975,13 @@ export default {
         {
           q: 'After a session with staff the director adopts 12 of the 30 ideas. They want people to think along again next time. What can they best do?',
           options: [
-            'Circulate the list of adopted ideas; the rest is not relevant',
-            'Hold a new session to discuss the rejected ideas again',
-            'Thank the participants for their time and say the session was valuable',
-            'Tell the participants what was adopted, what was not and why',
+            'Circulate the list of the 12 chosen ideas, with a schedule',
+            'Keep the other 18 ideas for a next session',
+            'Put the people behind the 12 ideas in the spotlight',
+            'Tell which ideas they will and will not use, and why',
           ],
-          answer: 'Tell the participants what was adopted, what was not and why',
-          why: 'Closing the loop shows the input counted, even if not everything was adopted; not adopting is allowed, provided it is explained. The list or a thank-you alone leaves the rejected ideas without an answer.',
+          answer: 'Tell which ideas they will and will not use, and why',
+          why: 'The people behind the other 18 ideas want to know what happened to them. Not adopting is allowed, if you explain it. A list of the 12 seems enough, but then more than half of the ideas get no answer. Next time those people keep quiet.',
         },
         {
           q: 'A colleague asks you to lead a “think-along session” on a new layout of the warehouse. Which question do you ask first, before you write the invitation?',
@@ -3035,13 +3035,13 @@ export default {
         {
           q: 'Employees spent an afternoon thinking up ideas for their manager. After careful thought he uses none of them. He asks you what is the best way to round this off. What do you advise?',
           options: [
-            'Bring it up when someone asks about it',
+            'Say that he is keeping the ideas for later',
             'Send a thank-you and call the ideas valuable',
             'Tell them he is taking none over, and why',
             'Carry out one small idea after all, so there is some news',
           ],
           answer: 'Tell them he is taking none over, and why',
-          why: 'A manager does not have to use ideas, but people want to know why not. If they hear nothing, they think up a reason themselves, and it is seldom a kind one. Thanks without an explanation soon feels like an excuse. So does one small idea for show, because the big question stays open.',
+          why: 'A manager does not have to use ideas, but people want to know why not. If he says he is keeping them, they wait for something that will not come. Thanks without an explanation soon feels like an excuse. So does one small idea for show, because the big question stays open.',
         },
       ],
       situation: {
@@ -3972,13 +3972,13 @@ export default {
         {
           q: 'The sponsor of a four-day kaizen event asks what the sponsor has to do personally. What do you say?',
           options: [
-            'Open the event, protect the week and decide as much as possible at the close-out',
-            'Lead the event personally, so the sponsor’s authority gives the whole team more speed',
-            'Stay out of it and read the report afterwards, to leave the team free to work',
-            'Ask for a daily progress report, so management stays informed of the week',
+            'Open the week, keep people free and decide on the last day',
+            'Lead the week in person, so the team sees that it matters',
+            'Stay away until the report is there, so the team can think freely',
+            'Drop by in the afternoons and tell the team which ideas are good',
           ],
-          answer: 'Open the event, protect the week and decide as much as possible at the close-out',
-          why: 'If he opens the week, everyone knows it matters and nobody pulls people out. If he says yes or no on the last day, the team can carry on at once. If he leads the event himself, the team waits for his ideas.',
+          answer: 'Open the week, keep people free and decide on the last day',
+          why: 'If he opens the week, everyone knows it matters and nobody pulls people out. If he says yes or no on the last day, the team can carry on at once. If he leads the week or judges ideas in the afternoons, the team waits for his opinion.',
         },
         {
           q: 'A manager wants a team to spend a week improving the department. In two months the department will be split up, and nobody wants to finish the open points after that week. What do you propose?',
@@ -3995,11 +3995,11 @@ export default {
           q: 'On Monday two directors walked round the work floor to see how the work goes (gemba walk). The shift leader says: “Everything was suddenly spotless and nobody said anything.” What should have been agreed beforehand?',
           options: [
             'That the directors give instructions on the spot, so the walk produces something',
-            'That the walk is for learning, with questions instead of judgements',
-            'That the floor is tidied beforehand, so the visit does not distract',
-            'That the walk is limited to the line leaders so as not to disturb the rest',
+            'That they come to learn: questions, but no judgement',
+            'That the shift leader gets time to prepare the floor',
+            'That one director comes, so that it is less crowded',
           ],
-          answer: 'That the walk is for learning, with questions instead of judgements',
+          answer: 'That they come to learn: questions, but no judgement',
           why: 'A directors’ gemba walk quickly becomes an inspection tour in which people tidy up and fall silent. Agree: the walk is for learning, walk with the line leader, ask questions instead of judging and give no instructions on the spot except for safety.',
         },
         {

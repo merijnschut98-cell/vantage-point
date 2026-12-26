@@ -1975,13 +1975,13 @@ export default {
         {
           q: 'A sponsor wants a fixed date and the full scope and the original budget, while the schedule is three weeks too long. What is the best response?',
           options: [
-            'You ask which of the three matters least, because holding all three is not possible',
-            'You promise all three and have the team work overtime until it is done',
-            'You move the baseline three weeks and report that later',
-            'You ask for extra people and promise that it will then work',
+            'You ask which of the three may move, as all three do not fit',
+            'You have the team work overtime and see after a month',
+            'You choose a later date yourself, as quality comes first',
+            'You ask money for extra people, so that the date stands',
           ],
-          answer: 'You ask which of the three matters least, because holding all three is not possible',
-          why: 'Time, scope and budget are tied together: you can hold two, the third has to move. Overtime and extra people buy time for money or risk, but do not settle the choice.',
+          answer: 'You ask which of the three may move, as all three do not fit',
+          why: 'Time, scope and budget are tied together: you can hold two, the third has to move. Which one it is, the sponsor chooses and not you. Extra people cost money, so then the budget moves. Trying for a month just makes the choice later.',
         },
         {
           q: 'You want to gain a week by putting extra people or money somewhere. What do you watch for? Select all that apply.',

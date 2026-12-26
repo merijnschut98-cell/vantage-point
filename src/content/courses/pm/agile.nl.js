@@ -824,13 +824,13 @@ export default {
         {
           q: 'Een team werkt in rondes van twee weken, met een bord en elke ochtend een kort overleg. Na elke ronde ziet de directie slides. In december is ze trots: het plan van januari staat er nog precies zo. Wat zegt dat?',
           options: [
-            'Het team werkt agile in vorm, maar stuurt nergens op bij',
-            'Het team plande goed, want het plan bleef een jaar kloppen',
+            'Het team leert niets van de rondes, of doet er niets mee',
+            'Het team zocht de wensen in januari grondig uit',
             'De rondes zijn te lang om op tijd iets te veranderen',
-            'Het team mist slides voor de gebruikers, naast de directie',
+            'Het team is ervaren en hoeft daarom weinig bij te sturen',
           ],
-          answer: 'Het team werkt agile in vorm, maar stuurt nergens op bij',
-          why: 'Agile werk je om te leren en dan het plan te veranderen. Een plan dat een jaar gelijk blijft, betekent hier bijna zeker dat niemand iets nieuws hoorde: slides laten geen werkend product zien. Kortere rondes of meer slides helpen daar niet bij. Dit heet agile theater.',
+          answer: 'Het team leert niets van de rondes, of doet er niets mee',
+          why: 'Je werkt in korte rondes om te leren en dan het plan te veranderen. Goed uitzoeken en ervaring helpen, maar in een jaar hoor je bijna zeker iets nieuws. Dat gebeurt hier niet: de directie ziet slides, geen werkend product. Dit heet agile theater.',
         },
         {
           q: 'Een fabrikant ontwikkelt nieuwe machines volgens een stage-gate-proces. Er komt nu ook software in, die een team in korte rondes bouwt. De directie houdt haar eigen proces. Hoe werkt een stage-gate-proces?',

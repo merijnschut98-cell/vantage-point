@@ -1052,9 +1052,9 @@ export default {
       pre: [
         {
           q: 'De lijst van een fabriek telt 22 lopende projecten. Zeven bewegen al zes maanden niet, maar niemand heeft ze gestopt. Wat kosten ze?',
-          options: ['Aandacht en tijd, en ze verbergen hoe vol het portfolio is', 'Niks, want er werkt op dit moment niemand meer aan', 'Het budget dat er eerder al aan is uitgegeven', 'Ze besparen geld, want ze staan officieel in de wacht'],
-          answer: 'Aandacht en tijd, en ze verbergen hoe vol het portfolio is',
-          why: 'Stilstaande projecten kosten nog steeds overlegtijd, rapportage en aandacht, en laten de lijst lijken op werk dat gaat gebeuren.',
+          options: ['Overlegtijd en aandacht, want ze staan nog steeds op de agenda', 'Bijna niets: niemand werkt eraan, dus de mensen zijn vrij', 'Vooral het geld dat er al in zit, want dat is nu verloren', 'Vooral de baten die later komen, want ze kunnen zo weer starten'],
+          answer: 'Overlegtijd en aandacht, want ze staan nog steeds op de agenda',
+          why: 'Stilstaande projecten vragen nog steeds een regel in elk rapport en tijd in elk overleg. Ze laten de lijst ook voller lijken dan het werk is. Het geld dat al is uitgegeven, krijg je niet terug, ook niet door ze op de lijst te laten staan.',
         },
       ],
       parts: [

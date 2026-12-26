@@ -1050,9 +1050,9 @@ export default {
       pre: [
         {
           q: 'A plant’s list has 22 open projects. Seven have not moved in six months, but nobody stopped them. What are they costing?',
-          options: ['Attention and time, and they hide how full the portfolio is', 'Nothing, because nobody is actually working on them now', 'The budget that was already spent on them before', 'They save money, because they are officially on hold'],
-          answer: 'Attention and time, and they hide how full the portfolio is',
-          why: 'Stalled projects still take meeting time, reporting and people’s attention, and make the list look like work that will happen.',
+          options: ['Meeting time and attention, as they are still on the agenda', 'Hardly anything: nobody works on them, so people are free', 'Mainly the money already put in, as that is now lost', 'Mainly the later benefits, as the projects can restart any time'],
+          answer: 'Meeting time and attention, as they are still on the agenda',
+          why: 'Stalled projects still take a line in the reports and time in the meetings. They also make the list look fuller than the work is. The money that was already spent does not come back, and keeping them on the list does not change that.',
         },
       ],
       parts: [

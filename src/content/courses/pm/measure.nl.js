@@ -1922,8 +1922,8 @@ export default {
       pre: [
         {
           q: 'Een leverancier zegt op zijn dashboard dat hij 98% op tijd levert. Jij controleert 20 leveringen: 15 kwamen op de dag die jij had gevraagd. Wat doe je eerst?',
-          options: ['De sponsor vertellen dat het cijfer van de leverancier niet waar is', 'Jouw 75% gebruiken, want het zijn je eigen data', 'Vragen hoe de leverancier op tijd definieert en de definities vergelijken op dezelfde 20 leveringen', 'De leverancier om een grotere steekproef leveringen vragen om het verschil tussen de twee cijfers te beslechten'],
-          answer: 'Vragen hoe de leverancier op tijd definieert en de definities vergelijken op dezelfde 20 leveringen',
+          options: ['De sponsor melden dat het cijfer van de leverancier niet klopt', 'Met jouw 75% verdergaan, want die heb je zelf gecontroleerd', 'Vragen wanneer hij een levering op tijd noemt, en dat vergelijken', 'Samen een veel groter aantal leveringen tellen'],
+          answer: 'Vragen wanneer hij een levering op tijd noemt, en dat vergelijken',
           why: 'Misschien telt hij de datum die hij later zelf heeft bevestigd, en jij de datum die je vroeg. Dan hebben jullie allebei goed geteld. Zeg je meteen dat hij liegt, dan praat hij niet meer. Meer leveringen tellen verandert niets aan dat verschil.',
         },
       ],

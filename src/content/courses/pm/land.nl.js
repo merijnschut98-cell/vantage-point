@@ -614,13 +614,13 @@ export default {
         {
           q: 'Op een instructieblad staat hoe alle ploegen een mal instellen. Een operator heeft een snellere manier gevonden en doet het in zijn eigen ploeg al zo. Wat is de beste reactie?',
           options: [
-            'De ploegleider vraagt hem terug te gaan naar het blad tot het management beslist',
-            'Testen met een meting, bij succes het blad aanpassen en de ploegen trainen',
-            'Het zo laten, want ploegen mogen hun eigen beste manier van werken houden',
-            'Het voorstel naar engineering sturen voor een studie van enkele maanden',
+            'Hem terug laten gaan naar het blad, want dat geldt voor iedere ploeg',
+            'Het samen testen en meten, en het blad aanpassen als het werkt',
+            'Het in zijn ploeg zo laten, zolang de maten van het product kloppen',
+            'Het voorstel naar engineering sturen voor een grondige studie',
           ],
-          answer: 'Testen met een meting, bij succes het blad aanpassen en de ploegen trainen',
-          why: 'Een standaard is de huidige beste manier. Een betere manier hoort na een test de nieuwe standaard voor iedereen te worden; een kleine verbetering houd je dicht bij de vloer, niet in een lange studie.',
+          answer: 'Het samen testen en meten, en het blad aanpassen als het werkt',
+          why: 'Een standaard is de beste manier die je nu kent. Werkt iets beter, dan wordt dat na een test de standaard voor iedere ploeg. Terug naar het blad gooit de verbetering weg, en in één ploeg laten geeft twee manieren. Een lange studie is voor grote wijzigingen.',
         },
       ],
       parts: [
@@ -700,13 +700,13 @@ export default {
         {
           q: 'Een operator stelt een snellere klemvolgorde voor. De teamleider weigert met “de standaard is de standaard”. Welke gedachte uit Lean mist hij?',
           options: [
-            'Dat een standaard een wet is en wijzigen een zaak van engineering of kwaliteit is',
-            'Dat de standaard de beste bekende methode van nu is en na een test mag veranderen',
-            'Dat ploegen de standaard naar eigen inzicht en tempo mogen aanpassen',
-            'Dat een standaard bedoeld is voor nieuwe medewerkers in hun eerste maand op de vloer',
+            'Dat een ploeg de standaard mag aanpassen als dat sneller lijkt',
+            'Dat een standaard na een geslaagde test plaatsmaakt voor iets beters',
+            'Dat een standaard pas geldt als de ploegen ermee instemmen',
+            'Dat de teamleider de standaard schrijft, en niet engineering',
           ],
-          answer: 'Dat de standaard de beste bekende methode van nu is en na een test mag veranderen',
-          why: 'Een standaard legt de huidige beste manier vast, juist zodat je kunt zien wanneer iets beter is. De teamleider ziet de standaard als wet; vrij aanpassen per ploeg is het andere uiterste.',
+          answer: 'Dat een standaard na een geslaagde test plaatsmaakt voor iets beters',
+          why: 'Een standaard is de beste manier van nu, juist zodat je kunt zien wanneer iets beter is. De teamleider ziet hem als wet. Zelf aanpassen zonder test is het andere uiterste: dan heeft straks elke ploeg een eigen manier.',
         },
         {
           q: 'Bij een metaalbedrijf is een betere klemvolgorde na een weekproef goedgekeurd en het blad aangepast. Welke stap vergeten projecten daarna het vaakst?',
@@ -720,15 +720,15 @@ export default {
           why: 'Zonder training en zonder het oude blad weg te halen hangen er straks twee manieren naast elkaar. Bedanken, narekenen en melden zijn goed, maar zonder die stap valt het werk op de vloer om.',
         },
         {
-          q: 'Op een lijn met dertig operators komen al een halfjaar geen verbetervoorstellen meer binnen, terwijl de standaard drie jaar oud is. Wat is de meest waarschijnlijke verklaring?',
+          q: 'Een standaard op de lijn is drie jaar oud. Het afgelopen halfjaar kwam er van dertig operators geen enkel voorstel om hem te verbeteren. Op het ideeënbord hangen nog negen oudere voorstellen, zonder antwoord. Wat is de meest waarschijnlijke verklaring?',
           options: [
-            'Niemand voelt zich eigenaar van de standaard, of voorstellen blijven te lang liggen',
-            'De standaard is na drie jaar gebruik inmiddels zo goed dat er niets meer te verbeteren valt',
-            'De operators zijn tevreden met hun werk en hebben geen klachten',
-            'De voorstellen zijn zo klein dat niemand ze nog opschrijft',
+            'Mensen zijn gestopt met voorstellen, want er gebeurt niets mee',
+            'De standaard is na drie jaar zo goed dat verbeteren lastig wordt',
+            'De operators hebben het te druk om over het werk na te denken',
+            'De operators kennen de standaard niet goed genoeg om iets te zien',
           ],
-          answer: 'Niemand voelt zich eigenaar van de standaard, of voorstellen blijven te lang liggen',
-          why: 'Elk proces kan beter; stilte wijst meestal op een systeem dat voorstellen ontmoedigt. “Zo goed dat er niets te verbeteren valt” is de comfortabele verklaring, niet de waarschijnlijke.',
+          answer: 'Mensen zijn gestopt met voorstellen, want er gebeurt niets mee',
+          why: 'De negen kaartjes laten zien dat er wel ideeën waren, en dat niemand erop reageerde. Dan houdt het vanzelf op. “Zo goed dat verbeteren lastig wordt” is de prettige verklaring, maar elk proces kan beter. Geef dus eerst antwoord op wat er hangt.',
         },
       ],
       practice: [
@@ -2935,7 +2935,7 @@ export default {
           hint: 'Anderen gaan kopiëren wat lijn 1 doet. Wat zou je liever niet gekopieerd zien?',
           options: [
             'Zodra de eerste goede weken voorbij zijn en de cijfers groen blijven',
-            'Als de directie de resultaten in een presentatie heeft gezien',
+            'Zodra teamleiders van de andere lijnen er zelf om vragen',
             'Als het standaardwerk is opgeschreven en door de teamleiders getekend',
             'Als het maanden stabiel draait zonder dat de consultant bijspringt',
           ],

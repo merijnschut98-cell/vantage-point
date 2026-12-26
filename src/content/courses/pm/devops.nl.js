@@ -829,13 +829,13 @@ export default {
         {
           q: 'Een team laat zijn software automatisch bouwen en testen. Sinds vanochtend mislukt dat: het lampje staat op rood. Er ligt ook nieuw werk klaar. Wat doet het team volgens de gangbare afspraak?',
           options: [
-            'Eerst de fout herstellen, en daarna aan nieuw werk beginnen',
-            'Doorgaan met nieuw werk, en de fout vrijdag herstellen',
-            'De test die mislukt uitzetten, zodat nieuw werk door kan',
-            'De fout laten staan zolang gebruikers er geen last van hebben',
+            'Eerst samen de fout herstellen, en dan pas nieuw werk toevoegen',
+            'Doorbouwen, en één collega vrijmaken om de fout te zoeken',
+            'De mislukte test even uitzetten, zodat het nieuwe werk door kan',
+            'Nieuw werk wel toevoegen, maar nog niet live zetten',
           ],
-          answer: 'Eerst de fout herstellen, en daarna aan nieuw werk beginnen',
-          why: 'Zolang het rood is, merk je een tweede fout niet op: rood blijft rood. Bouw je door, dan moet je straks tien wijzigingen uitzoeken in plaats van één. Net als een lijn die stopt als iemand aan het andonkoord trekt.',
+          answer: 'Eerst samen de fout herstellen, en dan pas nieuw werk toevoegen',
+          why: 'Zolang het rood is, merk je een tweede fout niet op: rood blijft rood. Zoekt één collega terwijl de rest doorbouwt, dan moet hij straks tien wijzigingen uitzoeken in plaats van één. Het is net als een lijn die stopt als iemand aan het andonkoord trekt.',
         },
         {
           q: 'Een medicijnfabriek moet bij een controle kunnen bewijzen dat haar software getest is voordat die in gebruik ging. Hoe helpt het om het testen te automatiseren?',
@@ -1782,19 +1782,19 @@ export default {
         {
           q: 'DORA, een onderzoek onder softwareteams, meet hoe snel en stabiel een team nieuwe versies levert. Je wilt dat je team daar beter in wordt. Waar ga je aan werken?',
           options: [
-            'Aan het cijfer: een hoger doel, met een bonus voor het team',
+            'Aan het doel, bijvoorbeeld 10% sneller per kwartaal',
             'Aan de werkwijze, bijvoorbeeld het testen automatiseren',
-            'Aan de mensen: ontwikkelaars met meer diploma’s aannemen',
-            'Aan de meting: vaker rapporteren hoe snel het team levert',
+            'Aan de bezetting, bijvoorbeeld een extra tester erbij',
+            'Aan het overleg, bijvoorbeeld de cijfers vaker bespreken',
           ],
           answer: 'Aan de werkwijze, bijvoorbeeld het testen automatiseren',
-          why: 'Een cijfer kun je niet rechtstreeks verbeteren, net zomin als je gewicht op de weegschaal. Wel de gewoontes erachter: testen automatiseren, kleine stukjes leveren. DORA noemt zulke werkwijzen capabilities. Het cijfer laat daarna zien of het helpt.',
+          why: 'Een cijfer kun je niet rechtstreeks verbeteren, net zomin als je gewicht op de weegschaal. Wel de gewoontes erachter: testen automatiseren, kleine stukjes leveren. DORA noemt zulke werkwijzen capabilities. Een extra tester werkt nog steeds met de hand, en een doel of overleg verandert het werk niet.',
         },
         {
           q: 'Een team is drie maanden bezig om zijn tests te automatiseren. Het levert nu juist minder vaak nieuwe versies dan ervoor. De directie wil stoppen. Wat is je beste antwoord?',
           hint: 'Drie maanden is maar één punt op een lijn. Vraag wat elke optie zegt over de maanden daarna.',
           options: [
-            '“Stoppen is goed, want wat na drie maanden niet helpt, helpt niet meer.”',
+            '“Laten we pauzeren tot het oude tempo terug is, en dan verder.”',
             '“Het leveren wordt niet sneller, maar we krijgen er kwaliteit voor.”',
             '“Een dip is normaal: het leren kost nu tijd en levert later op.”',
             '“We meten verkeerd, want tests automatiseren maakt een team sneller.”',
@@ -2726,13 +2726,13 @@ export default {
         {
           q: 'In 2012 werkte handelsfirma Knight Capital acht computers bij, maar vergat er één. Een oude schakelaar in de software kreeg een nieuwe betekenis. In drie kwartier verloor de firma honderden miljoenen dollars. Wat ging er mis?',
           options: [
-            'Een hacker kwam via een lek in de software de computers in',
-            'Het netwerk viel uit, waardoor orders dubbel verstuurd werden',
-            'De database raakte vol, waardoor de computers stopten met handelen',
-            'De schakelaar zette op de vergeten computer oude code aan',
+            'Een hacker kwam via de schakelaar de computers in',
+            'Het netwerk viel uit, dus orders gingen dubbel de deur uit',
+            'De bijgewerkte computers raakten vol en stopten',
+            'Eén computer las de schakelaar nog op de vorige manier',
           ],
-          answer: 'De schakelaar zette op de vergeten computer oude code aan',
-          why: 'Op de vergeten computer betekende de schakelaar nog het oude, en die begon uit zichzelf te handelen. Twee lessen: haal oude code weg in plaats van een schakelaar te hergebruiken, en controleer of iedere computer dezelfde versie heeft.',
+          answer: 'Eén computer las de schakelaar nog op de vorige manier',
+          why: 'Op de vergeten computer zette de schakelaar oude code aan, en die begon uit zichzelf te handelen. Een storing in het netwerk was er niet voor nodig. Twee lessen: haal oude code weg in plaats van een schakelaar te hergebruiken, en controleer of iedere computer dezelfde versie heeft.',
         },
         {
           q: 'Zaterdag krijgt een fabriek een nieuw systeem. Gaat het mis, dan moet het team terug naar het oude. Daar maakt het vooraf een plan voor. Wat moet er zeker in staan?',
