@@ -610,9 +610,9 @@ export default {
       pre: [
         {
           q: 'A plant has 12 improvement projects and capacity for about 6. Nobody says no. What usually happens?',
-          options: ['The 6 best projects get done', 'All 12 move slowly and few finish', 'People work harder and finish 10', 'The sponsor quietly stops the weakest ones'],
+          options: ['The 6 best projects get done', 'All 12 move slowly and few finish', '9 get finished, because people work a bit harder', 'The 6 smallest are finished, the big ones are left'],
           answer: 'All 12 move slowly and few finish',
-          why: 'If nobody chooses, everything starts and each project gets a little time. The people who are needed everywhere run from one to the other. They do not automatically pick the best six, and working harder does not turn six places into twelve.',
+          why: 'If nobody chooses, everything starts and each project gets a little time. The people who are needed everywhere run from one to the other. They do not automatically pick the best six or the smallest, and working harder does not turn six places into twelve.',
         },
       ],
       parts: [
@@ -686,9 +686,9 @@ export default {
         },
         {
           q: 'The CEO wants a new project started now. How do you say no at portfolio level?',
-          options: ['“No, we don’t have the capacity for it this year, sorry about that.”', '“We’ll try to squeeze it in next to the other projects.”', '“Yes, if the team is willing to work some weekends for it.”', '“We can start it; then project B slips three months. Your choice?”'],
-          answer: '“We can start it; then project B slips three months. Your choice?”',
-          why: 'The CEO now sees what his new project costs: something else finishes later. That is his choice to make. If you just say there is no room, he looks for a way round. If you say yes and squeeze it in, everything overruns and nobody chose that.',
+          options: ['“No, the capacity for this year is already divided over the projects.”', '“We can, we will do it next to the projects already running.”', '“We can, if we hire a few people from outside for it.”', '“We can; then project B slips three months. Which do you choose?”'],
+          answer: '“We can; then project B slips three months. Which do you choose?”',
+          why: 'The CEO now sees what the new project costs: something else finishes later. That is the CEO’s choice to make. If you just say there is no room, the CEO looks for a way round. People from outside take time to train, from the same colleagues who are already busy.',
         },
         {
           lintOk: 'Budgets spread too thin is what a colleague would say first; the lesson says scarce people are the limit and switching eats time.',
@@ -1290,8 +1290,8 @@ export default {
         },
         {
           q: 'One steering group member never commits to anything, not even to proposals they like. What is the most likely reason?',
-          options: ['They are not interested', 'The papers arrive too late and are too unclear', 'They quietly disagree with the project goal', 'They lack a mandate from their own boss'],
-          answer: 'They lack a mandate from their own boss',
+          options: ['They have not read the papers and do not dare to say so', 'They want to see first what the other members think', 'They doubt whether the project will reach its goal', 'Their own boss does not allow them to commit'],
+          answer: 'Their own boss does not allow them to commit',
           why: 'He likes the proposal, so that is not the reason. Probably his boss does not allow him to commit to anything, and he does not want to say so aloud. Agree with that boss what he may decide, or ask for someone who can.',
         },
       ],
@@ -1505,7 +1505,7 @@ export default {
       pre: [
         {
           q: 'You have 20 minutes on the management team (MT) agenda. When do you say which decision you need?',
-          options: ['At the end, after the evidence, so the conclusion follows logically', 'When someone asks, so as not to steer', 'In the first minute, before you show the evidence', 'In the middle, once you have shown the core of the evidence'],
+          options: ['At the end, after the evidence, so the conclusion follows logically', 'During the questions, so you first notice what they think', 'In the first minute, before you show the evidence', 'In the middle, once you have shown the core of the evidence'],
           answer: 'In the first minute, before you show the evidence',
           why: 'If the MT knows what it is about, it listens with that question in mind and asks better questions. If you save the decision for the end, people guess what you want, and time sometimes runs out before you ask.',
         },
@@ -1583,9 +1583,9 @@ export default {
         },
         {
           q: 'Next week the board decides on your proposal. This week you already discuss it with two board members, each separately. Why do you do that?',
-          options: ['Then you no longer have to present it in the meeting itself', 'Then you have their signature and the proposal is approved', 'Then your paper can be much shorter and needs to say less', 'Then you hear their objections now, and not in the meeting'],
-          answer: 'Then you hear their objections now, and not in the meeting',
-          why: 'If a board member hears something unpleasant for the first time in the meeting, he starts defending himself. Beforehand he dares to voice his objection and you can still adapt your proposal. So you do not ask for a signature, but for an honest conversation.',
+          options: ['Then they know the content, and the meeting is shorter', 'Then they promise you their vote, and the decision is certain', 'Then the board members notice you take them seriously', 'Then you hear their objections while you can still adapt'],
+          answer: 'Then you hear their objections while you can still adapt',
+          why: 'If a board member hears something unpleasant for the first time in the meeting, he starts defending himself. Beforehand he simply says his objection, and you can still improve your proposal. So you do not ask for his vote, but for an honest conversation. A shorter meeting is a bonus.',
         },
         {
           q: 'You ask the board for money for your project. A board member says: “Is this really the priority right now?” You know he would rather have a new ERP system. What do you say?',

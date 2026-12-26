@@ -240,13 +240,13 @@ export default {
         {
           q: 'Een softwareteam werkt al drie maanden elk weekend door om een datum te halen. Wat zegt een van de agile principes daarover?',
           options: [
-            'Prima, zolang de datum gehaald wordt',
-            'Overwerk hoort bij agile als een sprint in gevaar komt',
-            'De klant bepaalt de werktijden',
-            'Het team moet een tempo houden dat het onbeperkt kan volhouden',
+            'Een datum die het team belooft, moet het ook halen',
+            'Overwerk mag, zolang het team daar zelf voor kiest',
+            'Na een drukke tijd hoort het team extra vrij te krijgen',
+            'Het team moet zijn tempo steeds kunnen volhouden',
           ],
-          answer: 'Het team moet een tempo houden dat het onbeperkt kan volhouden',
-          why: 'Na drie maanden zonder weekend maken mensen fouten, en die kosten later weer tijd. Sommigen vertrekken. Eén keer doorwerken kan, maar niet als gewoonte. Een duurzaam tempo is het achtste van de twaalf principes.',
+          answer: 'Het team moet zijn tempo steeds kunnen volhouden',
+          why: 'Na drie maanden zonder weekend maken mensen fouten, en die kosten later weer tijd. Sommigen vertrekken. Eén keer doorwerken kan, maar niet als gewoonte, ook niet als het team het zelf wil. Een duurzaam tempo is het achtste van de twaalf principes.',
         },
       ],
       parts: [
@@ -365,12 +365,12 @@ export default {
           q: 'Een softwareteam plant zijn werk in rondes van twee weken, sprints. Het krijgt dat werk alleen af met overwerk op vrijdagavond. Wat is de logischste maatregel?',
           options: [
             'Minder werk per sprint inplannen, zodat het tempo vol te houden is',
-            'De overwerkavond vast inroosteren zodat het structureel wordt',
-            'Het team strenger controleren op werkuren',
-            'Een extra overleg plannen om de voortgang te volgen',
+            'De rondes een week langer maken, zodat er meer in past',
+            'Het overwerk eerlijk over het team verdelen',
+            'Halverwege de sprint bespreken wie er achterloopt',
           ],
           answer: 'Minder werk per sprint inplannen, zodat het tempo vol te houden is',
-          why: 'Lukt het steeds alleen met overwerk, dan zit er te veel werk in de ronde. Aan inzet ligt het niet. Agile werken vraagt om een duurzaam tempo (principe 8): plannen op wat het team echt kan.',
+          why: 'Lukt het steeds alleen met overwerk, dan zit er te veel werk in de ronde. In een langere ronde komt er ook meer werk, dus dat helpt niet. Verdelen maakt het eerlijker, maar het blijft te veel. Agile werken vraagt om een duurzaam tempo (principe 8).',
         },
         {
           kind: 'all',
@@ -1060,12 +1060,12 @@ export default {
         {
           q: 'In een Scrum Team kiest de Product Owner wat er eerst gebouwd wordt. De Scrum Master let op of het team goed kan werken. Een bedrijf wil dat één persoon beide doet. Wat is het grootste risico?',
           options: [
-            'Het bedrijf betaalt twee salarissen voor één baan',
+            'Het team weet niet meer bij wie het moet zijn met een vraag',
             'Het is volgens de Scrum Guide verboden om dat te doen',
-            'Niemand remt nog af als die persoon te veel van het team vraagt',
-            'Die persoon moet dan naar twee keer zoveel vergaderingen',
+            'Niemand remt nog af als die persoon te veel vraagt',
+            'De persoon moet naar meer overleggen dan er tijd voor is',
           ],
-          answer: 'Niemand remt nog af als die persoon te veel van het team vraagt',
+          answer: 'Niemand remt nog af als die persoon te veel vraagt',
           why: 'Wie veel wil laten bouwen, zet het team snel onder druk. De Scrum Master is er om dan te zeggen dat het te veel wordt. Bij één persoon valt die tegenspraak weg, en meestal wint het bouwen. Verboden is het niet volgens de Scrum Guide.',
         },
         {
@@ -2216,12 +2216,12 @@ export default {
           q: 'Je team wil een checklist waar een wens aan moet voldoen voordat jullie hem gaan bouwen (een Definition of Ready). Een collega zegt dat Scrum dat verplicht. Klopt dat volgens de Scrum Guide?',
           options: [
             'Nee, veel teams gebruiken er een, maar het is eigen keus',
-            'Ja, hij hoort bij de vaste lijsten die een team bijhoudt',
+            'Nee, de Scrum Guide raadt zo’n lijst een team juist af',
             'Ja, zonder die lijst mag een team geen ronde plannen',
             'Ja, het team loopt hem door in het dagelijkse overleg',
           ],
           answer: 'Nee, veel teams gebruiken er een, maar het is eigen keus',
-          why: 'De Scrum Guide zegt alleen dat een wens klein genoeg moet zijn om in één ronde af te krijgen. Een checklist kan helpen om vage wensen tegen te houden. Maar jullie bedenken hem zelf, dus jullie mogen hem ook aanpassen of weggooien.',
+          why: 'De Scrum Guide noemt zo’n checklist niet: hij verplicht hem niet en verbiedt hem ook niet. Er staat alleen dat een wens klein genoeg moet zijn voor één ronde. Een checklist kan helpen om vage wensen tegen te houden. Jullie bedenken hem zelf, dus je mag hem ook aanpassen of weggooien.',
         },
         {
           lintOk: 'De manager die het budget draagt laat schatten is in bedrijven gewoon; de Guide legt het bij de Developers.',
@@ -2447,7 +2447,7 @@ export default {
           hint: 'Vraag je af wat zo’n groot verschil zegt over hoe elk van de twee het werk ziet.',
           options: [
             'Je neemt het gemiddelde van de getallen, dus 8, en gaat door',
-            'De Product Owner beslist',
+            'Je laat de Product Owner kiezen, want die kent de wens',
             'De hoogste schatting wint, want dan zit je aan de veilige kant',
             'Die twee leggen uit waarom, en dan schatten jullie opnieuw',
           ],
@@ -3170,7 +3170,7 @@ export default {
           options: [
             'Een nieuwe klus van de lijst pakken om bezig te blijven',
             'De WIP-limiet voor ontwerpen met één verhogen',
-            'Aan je bureau wachten tot er weer plek is bij controle',
+            'Je ontwerp nog eens nakijken tot er plek is bij controle',
             'Helpen met controle, zodat daar een klus afkomt',
           ],
           answer: 'Helpen met controle, zodat daar een klus afkomt',

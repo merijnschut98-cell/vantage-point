@@ -257,13 +257,13 @@ export default {
         {
           "q": "In een overleg gebruiken de engineers een woord dat je niet kent: “selectiviteit”. Wat is meestal de beste zet?",
           "options": [
-            "Meeknikken en het na het overleg opzoeken, zodat je ze niet ophoudt",
-            "Ze vragen de term na het overleg schriftelijk toe te lichten",
-            "Vragen: “Wat betekent selectiviteit hier, en waarom is dat belangrijk voor ons?”",
-            "Een algemene vraag over de planning stellen, zodat niet opvalt dat je het kwijt bent"
+            "Het woord noteren, en het na het overleg opzoeken",
+            "Je collega naast je zachtjes vragen wat het betekent",
+            "Vragen: “Wat betekent dat hier, en waarom is het belangrijk?”",
+            "Na het overleg een van de engineers om uitleg vragen"
           ],
-          "answer": "Vragen: “Wat betekent selectiviteit hier, en waarom is dat belangrijk voor ons?”",
-          "why": "Een korte, echte vraag kost tien seconden; meeknikken betekent dat je mist waar de volgende twintig minuten over gaan. (Selectiviteit: bij een storing schakelt alleen de beveiliging het dichtst bij de storing af, zodat de rest van de fabriek stroom houdt.)"
+          "answer": "Vragen: “Wat betekent dat hier, en waarom is het belangrijk?”",
+          "why": "Je vraag kost tien seconden. Zoek je het later op, dan mis je waar de volgende twintig minuten over gaan. Fluister je, dan missen jullie het samen. (Selectiviteit: bij een storing schakelt alleen de beveiliging het dichtst bij de storing af, zodat de rest van de fabriek stroom houdt.)"
         }
       ],
       "parts": [
@@ -381,13 +381,13 @@ export default {
         {
           "q": "In een overleg over een nieuwe machine snap je een technische keuze niet. Je wilt ernaar vragen zonder dom te lijken. Hoe doe je dat?",
           "options": [
-            "Het als grap vragen, zodat niemand het te serieus neemt",
-            "Het achteraf mailen, zodat niemand in de kamer ziet dat je het niet weet",
-            "Zeggen waarom je het vraagt, en vragen wat het betekent voor datum of kosten",
-            "De jongste in de kamer vragen of die het voor je wil doen"
+            "Eerst zeggen dat je geen techneut bent, en dan je vraag stellen",
+            "Je vraag na afloop mailen aan de engineer die de keuze maakte",
+            "Zeggen waarom je het vraagt, en wat je ermee wilt",
+            "Vragen of iemand het hele ontwerp nog eens wil uitleggen"
           ],
-          "answer": "Zeggen waarom je het vraagt, en vragen wat het betekent voor datum of kosten",
-          "why": "Zeg bijvoorbeeld: “Ik wil het risico snappen. Wat betekent dit voor de datum?” Dan hoort de groep dat je aan het project denkt, en dat is jouw rol. Mail je het later, dan is het besluit misschien al genomen zonder dat jij het begreep."
+          "answer": "Zeggen waarom je het vraagt, en wat je ermee wilt",
+          "why": "Zeg bijvoorbeeld: “Ik wil het risico snappen. Wat betekent dit voor de datum?” Dan hoort de groep dat je aan het project denkt. Zeg je eerst dat je geen techneut bent, dan maak je jezelf klein. En mail je het later, dan is het besluit misschien al genomen."
         },
         {
           "q": "Een projectleider kent het vak van zijn experts niet en zegt vaak: “Ik ben hier maar een leek.” Dat klinkt bescheiden. Waaraan merk je dat hij het gebruikt om er zich makkelijk van af te maken?",
@@ -403,13 +403,13 @@ export default {
         {
           "q": "In je eerste week laat een engineer de plattegrond van de fabriek zien. Je ziet dat twee gebouwen met een heel lange kabelroute zijn verbonden en je vraagt je af waarom. Wat doet een beginnersgeest?",
           "options": [
-            "Aannemen dat de experts een goede reden hebben en zwijgen",
-            "Aannemen dat het een fout is en het risico bij de sponsor melden",
-            "Hardop vragen waarom, ook al klinkt de vraag basaal",
-            "Wachten tot je het later stilletjes kunt opzoeken"
+            "Aannemen dat de engineers er een goede reden voor hebben",
+            "Het bij de risico’s zetten, want een lange kabel is kwetsbaar",
+            "Vragen waarom, hoe simpel die vraag ook klinkt",
+            "Het opschrijven, en later in de tekeningen opzoeken"
           ],
-          "answer": "Hardop vragen waarom, ook al klinkt de vraag basaal",
-          "why": "Insiders merken niet meer op wat ze vanzelfsprekend vinden, dus een basisvraag die hardop wordt gesteld maakt de reden zichtbaar."
+          "answer": "Vragen waarom, hoe simpel die vraag ook klinkt",
+          "why": "Wie er al jaren werkt, ziet zo’n kabelroute niet meer. Jouw vraag haalt de reden boven tafel, of laat zien dat niemand hem nog weet. Misschien is er een goede reden, maar die ken je pas als je het vraagt. En in een tekening staat wel hoe het loopt, maar niet waarom."
         }
       ],
       "practice": [
@@ -657,13 +657,13 @@ export default {
         {
           "q": "Een teamlid vertelt je dat iets vertraging heeft. Je wilt dat mensen je slecht nieuws blijven brengen, omdat ze zich veilig bij je voelen. Wat doe je?",
           "options": [
-            "Eerst vragen wie er schuld heeft aan de vertraging",
-            "Bedanken voor het melden en vragen hoe je kunt helpen",
-            "Zeggen dat ze de volgende keer met oplossingen moeten komen",
-            "Zeggen dat je teleurgesteld bent dat het slechte nieuws zo laat komt"
+            "Eerst met haar uitzoeken bij wie de vertraging ontstond",
+            "Haar bedanken, en vragen waarmee je kunt helpen",
+            "Vragen of ze de volgende keer ook een oplossing meebrengt",
+            "Zeggen dat het niet erg is, en zelf de planning aanpassen"
           ],
-          "answer": "Bedanken voor het melden en vragen hoe je kunt helpen",
-          "why": "Ze heeft iets vervelends verteld en er kwam geen straf, dus de volgende keer komt ze weer. Vraag je eerst naar de schuldige, of eis je meteen oplossingen, dan wacht ze een volgende keer tot het echt niet meer anders kan."
+          "answer": "Haar bedanken, en vragen waarmee je kunt helpen",
+          "why": "Ze bracht slecht nieuws en kreeg hulp, dus de volgende keer komt ze weer. Zoek je eerst wie het deed, of vraag je om een oplossing, dan wacht ze langer. “Niet erg” is aardig, maar misschien is het wel erg, en dan mist zij jouw hulp."
         }
       ],
       "practice": [
@@ -1384,13 +1384,13 @@ export default {
         {
           "q": "Je team doet alsof het project al mislukt is en bedenkt waardoor. Zo vind je meer redenen dan met gewoon vooruitkijken: zo’n 30% in een onderzoek uit 1989. Nu hangen er 25 briefjes. Wat doe je ermee?",
           "options": [
-            "De hele stapel in het plan zetten: hoe meer, hoe beter",
+            "Voor de hele stapel briefjes een maatregel in het plan zetten",
             "De ernstigste kiezen en afspreken wie daar wat aan doet",
-            "Ze weggooien, want de sessie was vooral goed voor de sfeer",
-            "Ze bewaren voor de evaluatie aan het eind van het project"
+            "De redenen kiezen die het vaakst op een briefje staan",
+            "De briefjes bewaren, en halverwege kijken welke er uitkomen"
           ],
           "answer": "De ernstigste kiezen en afspreken wie daar wat aan doet",
-          "why": "Veel briefjes maken het project nog niet veiliger: de onderzoekers telden hoeveel redenen mensen noemden, niet hoe goed die waren. Kies dus wat echt pijn zou doen en geef dat een eigenaar. Bewaar je alles voor het eind, dan is het te laat om er iets aan te doen."
+          "why": "Kies wat echt pijn zou doen en geef dat een eigenaar. Een reden die vaak genoemd is, hoeft niet de ergste te zijn. Doe je bij 25 briefjes iets, dan krijgt niets genoeg aandacht. En kijk je halverwege pas, dan is het voor sommige te laat."
         },
         {
           "q": "Wat is het sterkste bewijs dat een scanner aan de lijn werkt?",
@@ -1678,10 +1678,10 @@ export default {
             "Het als beste geval zien en vragen wat het zou rekken",
             "Het accepteren, want de leverancier kent het werk",
             "Het afronden op vijf weken en het daarbij laten",
-            "De leverancier vragen het volgend overleg te herhalen"
+            "De leverancier vragen de vier weken op papier te bevestigen"
           ],
           "answer": "Het als beste geval zien en vragen wat het zou rekken",
-          "why": "Er gaat bijna altijd wel iets mis: iemand is ziek, of een test mislukt. Vraag dus wat het langer kan maken en hoeveel weken dat scheelt. Maak je er zelf vijf weken van, dan is dat ook maar een gok."
+          "why": "Er gaat bijna altijd wel iets mis: iemand is ziek, of een test mislukt. Vraag dus wat het langer kan maken en hoeveel weken dat scheelt. Vijf weken is ook maar een gok. En vier weken op papier blijven vier weken als er niets misgaat."
         }
       ],
       "practice": [
@@ -2132,13 +2132,13 @@ export default {
         {
           "q": "Een expert doet werk dat jij inhoudelijk niet kunt beoordelen. Wat controleer je dan wel?",
           "options": [
-            "Het cv van de expert en de referenties van zijn vorige drie projecten",
-            "Niets meer; bij een goede expert is vertrouwen genoeg",
+            "Of hij dit werk eerder goed heeft gedaan bij een ander project",
+            "Of hij op schema loopt en genoeg uren heeft voor het werk",
             "De resultaten, en dat een tweede bevoegde persoon ze controleerde",
-            "Het werk zelf, stap voor stap, voor zover je het kunt volgen"
+            "De stappen van zijn werk, voor zover je die kunt volgen"
           ],
           "answer": "De resultaten, en dat een tweede bevoegde persoon ze controleerde",
-          "why": "Of een berekening klopt, kun je niet zien. Wel of de machine doet wat was afgesproken, en of een andere vakman het werk heeft nagekeken. Vraag dus wie dat was en wanneer. Een mooi cv zegt iets over vroeger, niet over dit werk."
+          "why": "Of een berekening klopt, kun je niet zien. Wel of de machine doet wat was afgesproken, en of een andere vakman het werk heeft nagekeken. Vraag dus wie dat was en wanneer. Een goed vorig project zegt iets over toen, en op schema lopen zegt niet dat het klopt."
         },
         {
           "q": "Een expert heeft de besturing van een machine geschreven. Jij vraagt om het vier-ogenprincipe. Wat moet er dan gebeuren?",
@@ -3418,11 +3418,11 @@ export default {
           "options": [
             "Beginnen met een excuus, zodat mensen zich niet gepasseerd voelen",
             "Het rustig en duidelijk zeggen, zonder “sorry” of “misschien”",
-            "Het een beetje vaag houden, zodat je later nog kunt bijsturen",
+            "Eerst de nadelen noemen, zodat ze zien dat je eerlijk bent",
             "De expert het laten aankondigen, want hem geloven ze eerder"
           ],
           "answer": "Het rustig en duidelijk zeggen, zonder “sorry” of “misschien”",
-          "why": "Mensen horen aan je toon of het besluit vaststaat. Zeg je sorry of misschien, dan denken ze dat er nog over te praten valt en begint de discussie opnieuw. Vragen beantwoorden kan natuurlijk wel. Twijfel je zelf nog, los dat dan op voordat je het aankondigt."
+          "why": "Mensen horen aan je toon of het besluit vaststaat. Begin je met sorry of met de nadelen, dan denken ze dat er nog over te praten valt en begint de discussie opnieuw. Vragen beantwoorden kan daarna wel. Twijfel je zelf nog, los dat dan op voordat je het aankondigt."
         },
         {
           "q": "Een team stelt een keuze tussen twee tools al drie weekoverleggen uit. De keuze is later tegen lage kosten terug te draaien. Welke vraag helpt het meest?",
@@ -3685,11 +3685,11 @@ export default {
           "options": [
             "Eén technisch rapport voor de hele groep, zodat de feiten gelijk blijven",
             "Dezelfde feiten voor elke groep, in de eigen termen",
-            "De directeur, die het aan de rest doorgeeft",
-            "Elke groep de feiten waar ze toevallig naar vraagt"
+            "Eerst aan de directeur, die het daarna aan de rest vertelt",
+            "Elke groep een eigen deel, zodat niemand onnodig schrikt"
           ],
           "answer": "Dezelfde feiten voor elke groep, in de eigen termen",
-          "why": "De directeur wil de nieuwe datum en de kosten horen, een operator wat er op zijn dienst verandert. Het verhaal is hetzelfde, alleen de woorden zijn anders. In één technisch rapport moet ieder zelf zoeken wat voor hem telt."
+          "why": "De directeur wil de nieuwe datum en de kosten horen, een operator wat er op zijn dienst verandert. Het verhaal is hetzelfde, alleen de woorden zijn anders. Krijgt elke groep een ander deel, dan gaan ze vergelijken en vertrouwen ze je niet meer."
         }
       ],
       "practice": [

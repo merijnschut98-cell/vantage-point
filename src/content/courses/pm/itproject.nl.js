@@ -1164,13 +1164,13 @@ export default {
         {
           q: 'Een bedrijf voert een nieuw pakket in, met een leverancier en een adviesbureau. Twee weken na de start zegt het bureau: “Mensen trainen? Dat doen wij niet.” De leverancier zegt hetzelfde. Hoe had het bedrijf dit kunnen voorkomen?',
           options: [
-            'Door te kiezen voor het bureau met de mooiste presentatie',
-            'Door het contract met de leverancier langer te maken',
+            'Door een bureau te kiezen dat dit pakket al vaker invoerde',
+            'Door één partij te kiezen die software en advies levert',
             'Door vooraf samen per taak vast te leggen wie die doet',
-            'Door het bureau per uur te betalen in plaats van een vast bedrag',
+            'Door in het contract een vaste datum voor de start te zetten',
           ],
           answer: 'Door vooraf samen per taak vast te leggen wie die doet',
-          why: 'Ieder dacht dat een ander het deed. Met een tabel met een rij per taak zie je een leeg vakje voordat er getekend is. Een andere prijsafspraak of een langer contract verandert niets aan wie wat doet.',
+          why: 'Ieder dacht dat een ander het deed. Met een tabel met een rij per taak zie je een leeg vakje voordat er getekend is. Een ervaren bureau of één partij helpt misschien, maar ook dan kan niemand de training op zich hebben genomen.',
         },
       ],
       situation: {
@@ -3121,9 +3121,9 @@ export default {
           q: 'Medewerkers testen een nieuw systeem en schrijven 23 problemen op. Bij 6 daarvan blijkt het systeem precies te doen wat is afgesproken. Hoe kan het dat die toch op de lijst staan?',
           options: [
             'De testgegevens klopten niet, of iemand kende het scherm niet',
-            'Het adviesbureau probeert die 6 fouten te verbergen',
-            'Die 6 problemen verdwijnen vanzelf na de start',
-            'Het zijn fouten in het pakket die de leverancier niet wil oplossen',
+            'De testers hebben één fout zes keer opgeschreven',
+            'Het systeem is na de test nog een keer aangepast',
+            'Het zijn fouten die de leverancier niet wil oplossen',
           ],
           answer: 'De testgegevens klopten niet, of iemand kende het scherm niet',
           why: 'Voor de tester voelt het als een fout, maar de oplossing is anders: gegevens verbeteren, iets uitleggen of een wens opschrijven. Loop de lijst daarom dagelijks samen door. Dan werkt de bouwer aan de 17 echte fouten.',

@@ -1051,13 +1051,13 @@ export default {
         {
           q: 'A shift lead keeps not freeing up operators for the workshops. What is your first step?',
           options: [
-            'Ask the sponsor to correct him and free up his shift',
-            'Hold the workshops with operators from other shifts',
-            'Ask him what it would need to look like to work for his shift',
-            'Send his shift an extra invitation with the sponsor’s name on it',
+            'Ask the sponsor to explain the importance to him',
+            'Hold the workshops with operators from another shift',
+            'Ask him when and how it would suit his shift',
+            'Show him the benefits of the project once more',
           ],
-          answer: 'Ask him what it would need to look like to work for his shift',
-          why: 'There is often a reason: too few people, or a busy week. If you ask about it, you can look together for something that does fit. The sponsor comes in when you really cannot work it out, and then you tell the shift leader first.',
+          answer: 'Ask him when and how it would suit his shift',
+          why: 'There is often a reason: too few people, or a busy week. If you ask about it, you can look together for something that does fit. Explaining benefits does not help if he is simply short of people. The sponsor comes in when you really cannot work it out, and then you tell him first.',
         },
         {
           q: 'You list the people who have influence on your project. It now holds only names from the org chart. You are still missing who may cause delay later. Which question to your client gets you those names fastest?',
@@ -2279,15 +2279,15 @@ export default {
       title: 'Drawing boundaries with SIPOC',
       pre: [
         {
-          q: 'A team has been arguing for an hour about where “the order process” starts. What helps most?',
+          q: 'A team has been talking for an hour about “the order process”. One means from the client’s phone call, the other from planning. What helps most?',
           options: [
-            'Agree the start and end, who supplies it and who gets the result',
-            'First map the processes of the whole company in detail',
-            'Let the sponsor decide where it starts without consultation',
-            'Park the topic until the pilot shows where it really sits',
+            'Agree together on the first and the last step',
+            'Draw the steps of both versions in detail',
+            'Ask the sponsor which of the two versions is right',
+            'Start the pilot and settle the boundary later',
           ],
-          answer: 'Agree the start and end, who supplies it and who gets the result',
-          why: 'One starts at the client who calls, the other at the planning. Then they are talking about two different things. If you agree on start and end, you also know who supplies something and who waits for the result. A SIPOC is a handy sheet for that.',
+          answer: 'Agree together on the first and the last step',
+          why: 'Now they are talking about two different processes. Once the first and last step are fixed, you also know who supplies something and who waits for the result. Drawing can come after that, for one version. If the sponsor chooses alone, the team still disagrees. A SIPOC is a handy sheet for this.',
         },
       ],
       parts: [
@@ -3338,12 +3338,12 @@ export default {
         {
           q: 'The sponsor wants to improve all production lines in three months, but has no planner free. You think it will not work like this. Which answer helps him most?',
           options: [
-            'All lines in three months without a planner is not feasible. Let us talk about it again later on.',
+            '“All lines in three months without a planner is not feasible. Let us talk about it again later on.”',
             '“Our method needs a planner. Without a planner we do not start, that is simply how we work here.”',
             '“We will do our best, but we cannot promise it. We will see after three months how far we are.”',
-            'You want all lines better fast. Without a planner you only get a report. Shall we do line 2 in six weeks?',
+            '“You want all lines better fast. Without a planner you only get a report. Shall we do line 2 in six weeks?”',
           ],
-          answer: 'You want all lines better fast. Without a planner you only get a report. Shall we do line 2 in six weeks?',
+          answer: '“You want all lines better fast. Without a planner you only get a report. Shall we do line 2 in six weeks?”',
           why: 'This answer starts with his goal, names the risk and offers something that can be done. He can say yes to that. Just “that is not possible”, your method as an excuse or a vague promise give him nothing to decide on.',
         },
         {

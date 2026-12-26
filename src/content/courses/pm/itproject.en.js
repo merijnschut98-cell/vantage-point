@@ -1161,13 +1161,13 @@ export default {
         {
           q: 'A company introduces a new package, with a supplier and a consultancy. Two weeks after the start the consultancy says: “Train people? We do not do that.” The supplier says the same. How could the company have prevented this?',
           options: [
-            'By choosing the consultancy with the finest presentation',
-            'By making the contract with the supplier longer',
+            'By choosing a consultancy that introduced this package before',
+            'By choosing one party that supplies software and advice',
             'By recording together beforehand, per task, who does it',
-            'By paying the consultancy per hour instead of a fixed amount',
+            'By putting a fixed start date in the contract',
           ],
           answer: 'By recording together beforehand, per task, who does it',
-          why: 'Each thought another was doing it. With a table with a row per task you see an empty box before anything is signed. A different price agreement or a longer contract changes nothing about who does what.',
+          why: 'Each thought another was doing it. With a table with a row per task you see an empty box before anything is signed. An experienced consultancy or one party may help, but then too nobody may have taken on the training.',
         },
       ],
       situation: {
@@ -3118,9 +3118,9 @@ export default {
           q: 'Employees test a new system and write down 23 problems. With 6 of them the system turns out to do just what was agreed. How can it be that those are on the list all the same?',
           options: [
             'The test data was wrong, or someone did not know the screen yet',
-            'The consultancy is trying to hide those 6 faults',
-            'Those 6 problems disappear by themselves after the start',
-            'They are faults in the package that the supplier will not solve',
+            'The testers wrote down one fault six times',
+            'The system was changed once more after the test',
+            'They are faults that the supplier does not want to solve',
           ],
           answer: 'The test data was wrong, or someone did not know the screen yet',
           why: 'To the tester it feels like a fault, but the solution is different: correcting data, explaining something or recording a wish. So go through the list together daily. Then the builder works on the 17 real faults.',

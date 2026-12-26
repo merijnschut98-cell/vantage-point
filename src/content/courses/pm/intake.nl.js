@@ -1046,13 +1046,13 @@ export default {
         {
           q: 'Een ploegleider maakt steeds geen operators vrij voor de workshops. Wat is je eerste stap?',
           options: [
-            'De sponsor vragen hem terecht te wijzen en zijn ploeg vrij te maken',
-            'De workshops houden met operators van andere ploegen',
-            'Hem vragen hoe het eruit moet zien om voor zijn ploeg te werken',
-            'Zijn ploeg een extra uitnodiging sturen met de naam van de sponsor erop',
+            'De sponsor vragen of die het belang aan hem wil uitleggen',
+            'De workshops houden met operators van een andere ploeg',
+            'Hem vragen wanneer en hoe het voor zijn ploeg wel past',
+            'Hem de voordelen van het project nog eens laten zien',
           ],
-          answer: 'Hem vragen hoe het eruit moet zien om voor zijn ploeg te werken',
-          why: 'Vaak is er een reden: te weinig mensen, of net een drukke week. Vraag je daarnaar, dan kun je samen iets zoeken wat wel past. De sponsor komt pas in beeld als jullie er echt niet uitkomen, en dan vertel je de ploegleider dat eerst.',
+          answer: 'Hem vragen wanneer en hoe het voor zijn ploeg wel past',
+          why: 'Vaak is er een reden: te weinig mensen, of net een drukke week. Vraag je daarnaar, dan kun je samen iets zoeken wat wel past. Voordelen uitleggen helpt niet als hij gewoon mensen tekortkomt. De sponsor komt pas in beeld als jullie er echt niet uitkomen, en dan vertel je hem dat eerst.',
         },
         {
           q: 'Je maakt een lijst van mensen met invloed op je project. Er staan nu alleen namen uit het organogram op. Je mist nog wie straks voor vertraging kan zorgen. Welke vraag aan je klant levert die namen het snelst op?',
@@ -2276,15 +2276,15 @@ export default {
       title: 'Grenzen trekken met SIPOC',
       pre: [
         {
-          q: 'Een team discussieert al een uur over waar “het orderproces” begint. Wat helpt het meest?',
+          q: 'Een team praat al een uur over “het orderproces”. De een bedoelt vanaf het telefoontje van de klant, de ander vanaf de planning. Wat helpt het meest?',
           options: [
-            'Begin en eind afspreken, met wie erin levert en wie het resultaat krijgt',
-            'Eerst de processen van het hele bedrijf in detail in kaart brengen',
-            'De sponsor zonder overleg laten beslissen waar het begint',
-            'Het onderwerp parkeren tot de pilot laat zien waar het ligt',
+            'Samen de eerste en de laatste stap vastleggen',
+            'De stappen van beide versies in detail uittekenen',
+            'De sponsor vragen welke van de twee versies klopt',
+            'Met de pilot beginnen en de grens later bepalen',
           ],
-          answer: 'Begin en eind afspreken, met wie erin levert en wie het resultaat krijgt',
-          why: 'De een begint bij de klant die belt, de ander bij de planning. Dan praten ze over twee verschillende dingen. Spreek je begin en eind af, dan weet je ook wie iets aanlevert en wie op het resultaat wacht. Een SIPOC is daar een handig blad voor.',
+          answer: 'Samen de eerste en de laatste stap vastleggen',
+          why: 'Nu praten ze over twee verschillende processen. Liggen de eerste en laatste stap vast, dan weet je ook wie iets aanlevert en wie op het resultaat wacht. Uittekenen kan daarna, voor één versie. Kiest de sponsor alleen, dan blijft het team het oneens. Een SIPOC is hier een handig blad voor.',
         },
       ],
       parts: [

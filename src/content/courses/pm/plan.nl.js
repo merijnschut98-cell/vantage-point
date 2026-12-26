@@ -3594,8 +3594,8 @@ export default {
           options: [
             'Elke keuze wacht op een rondje meningen, dus besluiten worden traag',
             'Niemand is eigenaar van het resultaat, want negen meedenkers tellen als eigenaar',
-            'De sponsor moet het resultaat voortaan zelf maken',
-            'Het resultaat wordt sneller af, omdat meer mensen meedenken',
+            'De sponsor krijgt negen adviezen en moet daar zelf uit kiezen',
+            'Het resultaat wordt beter, dus de goedkeuring gaat sneller',
           ],
           answer: 'Elke keuze wacht op een rondje meningen, dus besluiten worden traag',
           why: 'Met negen meedenkers moet je eerst negen mensen horen voordat je kunt beslissen. Houd het aantal klein en laat de rest achteraf weten wat er is besloten.',

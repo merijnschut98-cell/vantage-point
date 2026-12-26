@@ -1642,9 +1642,9 @@ export default {
       pre: [
         {
           q: 'Drie planners geven dezelfde 20 aanvragen een vertragingsreden. Ze zijn het eens over 12. Wat doe je?',
-          options: ['De meerderheidscode per aanvraag gebruiken en doorgaan met de analyse op die codes', 'De planners die afwijken vervangen door anderen', 'Vijf codes toevoegen, zodat iedereen een passende vindt', 'De definities van de redencodes aanscherpen waar ze verschillen, en opnieuw testen'],
+          options: ['Per aanvraag de reden nemen die de meesten kozen, en doorgaan', 'De planner met de meeste ervaring de andere 8 laten beslissen', 'Vijf codes toevoegen, zodat iedereen een passende vindt', 'De definities van de redencodes aanscherpen waar ze verschillen, en opnieuw testen'],
           answer: 'De definities van de redencodes aanscherpen waar ze verschillen, en opnieuw testen',
-          why: 'Bij 8 van de 20 kiezen ze iets anders, dus “te laat door de klant” betekent niet voor iedereen hetzelfde. Zoek samen uit waar jullie verschillen, en probeer het nog een keer. Met nog meer codes wordt kiezen alleen lastiger.',
+          why: 'Bij 8 van de 20 kiezen ze iets anders, dus “te laat door de klant” betekent niet voor iedereen hetzelfde. De meerderheid volgen of één planner laten beslissen verbergt dat, en bij de volgende aanvragen begint het opnieuw. Met nog meer codes wordt kiezen alleen lastiger.',
         },
       ],
       parts: [

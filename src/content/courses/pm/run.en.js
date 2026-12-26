@@ -2469,15 +2469,15 @@ export default {
         },
         {
           q: 'In month four someone asks: “Who actually decided that?” Why do you keep a decision log?',
-          options: ['To show in an audit that the project complied with the rules', 'To stop closed discussions from being reopened later', 'To record who gets the blame if a decision turns out badly', 'To make the minutes of the meeting unnecessary'],
+          options: ['To show in an audit that the project complied with the rules', 'To stop closed discussions from being reopened later', 'To see which decisions still have to be carried out', 'So that you no longer have to write minutes of the meeting'],
           answer: 'To stop closed discussions from being reopened later',
-          why: 'You can show what was decided, by whom and why, and which options were rejected. It is not a blame register and does not replace the minutes. By month four, everyone fondly remembers the version they wanted themselves.',
+          why: 'You can show what was decided, by whom and why, and which options were rejected. By month four, people fondly remember the version they wanted themselves. What still has to be done is on the action list. And in an audit the log is handy, but that is not why you keep it.',
         },
         {
           q: 'Two department heads cannot agree on the order of the lines and the decision is stuck. You are going to escalate. What do you do?',
-          options: ['Go to one department head’s boss and ask them to straighten out their employee', 'Let both department heads go to their own line manager', 'Wait for the next steering group and put it under any other business', 'Tell them you take the decision to the sponsor, with options and advice'],
+          options: ['Go to the sponsor with the head you think is right', 'Let both department heads go to their own line manager', 'Put it on the agenda of next month’s steering group', 'Tell them you take the decision to the sponsor, with options and advice'],
           answer: 'Tell them you take the decision to the sponsor, with options and advice',
-          why: 'Escalate the decision, not the person: you put the open decision higher up, after informing those involved. Going to someone’s boss turns it into a complaint.',
+          why: 'You take the open decision higher up, not the people. If you bring one head along, you have taken sides. If they go to their own bosses, there will soon be four people who disagree. And waiting a month costs a month.',
         },
         {
           q: 'In a decision note you write: “If there is no decision on the 15th, we carry on with option A.” What is this for?',

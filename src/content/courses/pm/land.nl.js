@@ -111,13 +111,13 @@ export default {
         {
           q: 'Een week na de training kijk je bij de omstelling: acht van de twaalf operators slaan dezelfde stap over. Waar wijst dat het meest op?',
           options: [
-            'Dat ze tijdens de sessie niet goed hebben opgelet',
+            'Dat acht operators tijdens de training niet goed opletten',
             'Dat de instructie of de training beter moet',
-            'Dat ze de training stilletjes tegenwerken',
-            'Dat de training voor nog meer mensen herhaald moet worden',
+            'Dat de operators die stap niet nodig vinden',
+            'Dat acht operators de training nog eens moeten volgen',
           ],
           answer: 'Dat de instructie of de training beter moet',
-          why: 'Een fout die veel mensen delen wijst naar het systeem: de instructie of de training. Onoplettendheid of verzet verklaart geen patroon van acht van twaalf. Op het hockeyveld ook: rennen bij het druk zetten acht spelers de verkeerde kant op, dan zet je geen acht man op de bank. Je legt het drukzetten opnieuw uit.',
+          why: 'Een fout die veel mensen delen, wijst naar de instructie of de training. Geef je dezelfde training nog eens, dan slaan ze de stap weer over. Op het hockeyveld ook: rennen bij het druk zetten acht spelers de verkeerde kant op, dan zet je geen acht man op de bank. Je legt het drukzetten opnieuw uit.',
         },
         {
           q: 'De nieuwe omstelchecklist gaat over zes weken live. Wanneer geef je de training aan de operators?',
@@ -1009,12 +1009,12 @@ export default {
           q: 'Je voert bij een klant een nieuwe planning in. Vier teamleiders zien er weinig in, en ieder laat dat anders merken. Met wie kun je het makkelijkst verder?',
           options: [
             'Hij zegt ja in het overleg en doet daarna niets',
-            'Hij houdt stiekem zijn oude spreadsheet bij',
-            'Hij knikt in het overleg en stelt geen vragen',
+            'Hij houdt naast de nieuwe planning zijn oude spreadsheet bij',
+            'Hij knikt, en zegt dat hij verder geen vragen heeft',
             'Hij zegt hardop waarom het volgens hem niet werkt',
           ],
           answer: 'Hij zegt hardop waarom het volgens hem niet werkt',
-          why: 'Open weerstand vertelt je wat er mis is. Passieve en verborgen weerstand moet je eerst vinden, en stille instemming verbergt problemen tot de livegang.',
+          why: 'Hij vertelt je wat er mis is, dus daar kun je vandaag al iets mee. Dat voelt lastiger dan iemand die knikt, maar bij de andere drie moet je eerst ontdekken dat er iets speelt. Vaak merk je dat pas als de planning al draait.',
         },
       ],
       parts: [
@@ -1083,15 +1083,15 @@ export default {
       said: 'Wat je hoort in projecten: “Precies dit hebben we in 2019 ook geprobeerd. Toen werkte het ook niet.”',
       recall: [
         {
-          q: 'Iedereen zegt ja tegen het nieuwe planbord. Een maand later is het bord leeg, drie mensen zeiden “te druk” en twee sessies zijn gemist. Welke vorm van weerstand is dit?',
+          q: 'In het overleg had niemand bezwaar tegen het nieuwe planbord. Een maand later is het bord leeg, drie mensen zeiden “te druk” en twee sessies zijn gemist. Welke vorm van weerstand is dit?',
           options: [
-            'Open weerstand: bezwaren worden hardop en met argumenten gezegd',
-            'Verborgen weerstand: de oude manier blijft stiekem in leven',
-            'Passieve weerstand: ja zeggen in het overleg en dan niets doen',
-            'Geen weerstand: mensen zijn gewoon druk met hun eigen werk',
+            'Open: mensen zeggen hardop wat ze erop tegen hebben',
+            'Verborgen: mensen werken ongemerkt door met het oude bord',
+            'Passief: mensen stemmen in en doen daarna niets',
+            'Geen: mensen hebben het deze maand gewoon te druk',
           ],
-          answer: 'Passieve weerstand: ja zeggen in het overleg en dan niets doen',
-          why: 'Instemmen in de zaal en daarna niet handelen is de typische passieve vorm. “Te druk” en gemiste sessies horen erbij; “gewoon druk” is juist hoe passieve weerstand zich voordoet.',
+          answer: 'Passief: mensen stemmen in en doen daarna niets',
+          why: 'Niemand zei nee, maar er gebeurt ook niets. “Te druk” en gemiste sessies horen daarbij. Het kan echt druk zijn, maar een maand lang een leeg bord is meer dan drukte. Bij verborgen weerstand zou je merken dat de oude manier nog leeft. Vraag dus wat hen tegenhoudt.',
         },
         {
           q: 'Henk, de meest ervaren insteller, noemt het planbord hardop onzin. Je team stelt voor hem buiten het ontwerp te houden. Waarom haal je hem er juist bij?',
@@ -1119,12 +1119,12 @@ export default {
           q: 'Je hebt in een werkplaats een bord opgehangen waarop het team zijn werk plant. Monteur Henk slaat zijn armen over elkaar: “Dat is voor kantoormensen.” Je wilt weten wat hem echt dwarszit. Wat vraag je?',
           options: [
             '“Wat zou er anders moeten zijn, zodat jij er iets aan hebt?”',
-            '“Waarom doe jij moeilijk, terwijl de rest het wel een goed idee vindt?”',
+            '“Wat vind je van het idee om ons werk samen te plannen?”',
             '“Is je duidelijk waarom we dit doen, of zal ik het nog eens uitleggen?”',
             '“Wat heeft de planner jou verteld over hoe het bord werkt?”',
           ],
           answer: '“Wat zou er anders moeten zijn, zodat jij er iets aan hebt?”',
-          why: 'Hierop kan Henk iets concreets zeggen, zoals “ik heb onder een machine geen tijd om te schrijven”. Daar kun je wat mee. Vraag je waarom hij moeilijk doet, dan gaat hij zich verdedigen. En uitleggen gaat ervan uit dat hij het niet snapt.',
+          why: 'Hierop kan Henk iets concreets zeggen, zoals “ik heb onder een machine geen tijd om te schrijven”. Daar kun je wat mee. Vraag je naar het idee, dan zegt hij weer dat het voor kantoormensen is. En uitleggen gaat ervan uit dat hij het niet snapt.',
         },
       ],
       practice: [
@@ -1275,15 +1275,15 @@ export default {
           why: 'Leidinggevenden horen het voor hun teams, zodat ze vragen kunnen beantwoorden in plaats van verrast te worden. Iedereen tegelijk wint als het nieuws binnen uren toch uitlekt; dan stuur je de leidinggevenden een uur eerder dezelfde ochtend.',
         },
         {
-          q: 'Op vrijdag hoor je dat planners in Zwolle al zeggen dat de weekplanning wordt afgeschaft. Het besluit is nog niet volledig. Wat doe je?',
+          q: 'Op vrijdag hoor je dat planners in Zwolle al zeggen dat de weekplanning wordt afgeschaft. Een deel van het besluit staat vast, de rest nog niet. Wat doe je?',
           options: [
-            'Dezelfde dag melden wat vaststaat, wat nog niet en wanneer wel',
-            'Wachten tot het besluit helemaal rond is en dan in één bericht melden',
-            'Het gerucht stellig ontkennen tot de stuurgroep een besluit heeft genomen',
-            'Het gerucht met rust laten; zonder aandacht gaat het vanzelf liggen',
+            'Vandaag zeggen wat vaststaat, wat nog niet en wanneer wel',
+            'Wachten tot de rest ook vaststaat en het dan in één keer goed uitleggen',
+            'Zeggen dat er nog niets besloten is, en vragen om geduld',
+            'Uitzoeken waar het gerucht vandaan komt, en met die persoon praten',
           ],
-          answer: 'Dezelfde dag melden wat vaststaat, wat nog niet en wanneer wel',
-          why: 'Stilte laat het gerucht het verhaal bepalen; gedeeltelijke eerlijkheid wint het daarvan. Stellig ontkennen is riskant als het besluit later anders uitvalt.',
+          answer: 'Vandaag zeggen wat vaststaat, wat nog niet en wanneer wel',
+          why: 'Zolang jij niets zegt, vertelt het gerucht het verhaal. Eén goede uitleg later klinkt netter, maar intussen gaan mensen van het ergste uit. “Nog niets besloten” klopt niet, en dat onthouden ze. Wie begon, maakt niet uit: de planners willen weten wat waar is.',
         },
         {
           q: 'Zes teamleiders moeten maandag hun planners vertellen over de nieuwe vrijgaveregel. Hoe rust je hen het best toe?',
@@ -1301,11 +1301,11 @@ export default {
           options: [
             'Tellen hoeveel planners de mail met de boodschap hebben geopend of doorgestuurd',
             'De teamleiders vragen of ze de boodschap hebben doorgegeven',
-            'Aannemen dat het goed zit zolang er geen klachten binnenkomen',
+            'Kijken hoeveel vragen en klachten er in die weken zijn binnengekomen',
             'Een paar planners vragen wat ze ervan hebben onthouden en begrepen',
           ],
           answer: 'Een paar planners vragen wat ze ervan hebben onthouden en begrepen',
-          why: 'Wat mensen begrepen hebben telt, niet wat jij verstuurd hebt. Vragen aan de teamleiders toont of het nieuws is doorgegeven, maar niet of het begrepen is.',
+          why: 'Het gaat erom wat mensen begrepen hebben, niet om wat jij verstuurd hebt. De teamleiders weten of ze het hebben verteld, maar niet of het is begrepen. En weinig vragen kan ook betekenen dat het niemand is opgevallen.',
         },
       ],
       practice: [
@@ -1850,12 +1850,12 @@ export default {
           hint: 'Denk aan wat er met de vaste ronde gebeurt als die alleen nog vakjes oplevert.',
           options: [
             'Samen terugbrengen tot drie of vier punten die hij echt dagelijks doet',
-            'Hem vragen de kaart maandag in te vullen voor de hele week vooruit',
+            'Hem vragen de kaart voortaan bij jou in te leveren',
             'Een digitale app invoeren die de tijdstippen van de checks vastlegt',
-            'Het accepteren, zolang de kaart aan het eind van de week compleet en getekend is',
+            'Hem nog eens uitleggen waarom de vijftien punten nodig zijn',
           ],
           answer: 'Samen terugbrengen tot drie of vier punten die hij echt dagelijks doet',
-          why: 'Een lijst die niet bij zijn werkdag past wordt papierwerk; drie punten die echt gebeuren zijn beter dan vijftien op papier. Een app legt het gedrag vast zonder het te veranderen.',
+          why: 'Vijftien punten passen niet in zijn werkdag, dus wordt de kaart papierwerk. Drie die echt gebeuren zijn beter dan vijftien op papier. Een app of elke ochtend inleveren laat zien dat hij het niet doet, maar dat weet je al. En uitleg geeft hem niet meer tijd.',
         },
       ],
       practice: [
@@ -2592,10 +2592,10 @@ export default {
             'Ze ontslaan, want dan is de besparing meteen hard',
             'Ze inzetten op groei, open vacatures of een verbeterteam',
             'Ze op hun plek laten, zodat de lijn een reserve aan operators heeft',
-            'Ze als operators bij een uitzendbureau onderbrengen tot er weer werk is',
+            'Ze over de andere ploegen verdelen, als extra handen',
           ],
           answer: 'Ze inzetten op groei, open vacatures of een verbeterteam',
-          why: 'Wie door verbeteren zijn baan verliest, stopt met verbeteren. Het geld komt dan via groei of natuurlijk verloop, niet via ontslag.',
+          why: 'Wie door verbeteren zijn baan verliest, stopt met verbeteren. Op een vacature of bij groei verdien je hun loon wel terug, want daar had je anders iemand voor aangenomen. Als reserve of extra handen kosten ze nog steeds hetzelfde, en komt er geen geld uit.',
         },
       ],
       practice: [

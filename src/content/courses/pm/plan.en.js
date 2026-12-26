@@ -3594,8 +3594,8 @@ export default {
           options: [
             'Every choice waits for a round of opinions, so decisions become slow',
             'Nobody owns the result, because nine people who are consulted count as owners',
-            'The sponsor now has to make the result themselves',
-            'The result is finished sooner, because more people think along',
+            'The sponsor gets nine pieces of advice and has to choose from them',
+            'The result gets better, so the approval goes faster',
           ],
           answer: 'Every choice waits for a round of opinions, so decisions become slow',
           why: 'With nine to consult you must hear nine people before you can decide. Keep the number small and let the others hear afterwards what was decided.',

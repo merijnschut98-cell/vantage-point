@@ -3519,15 +3519,15 @@ export default {
           why: 'Within a department people consult each other, so there the pieces fit. Between departments people make assumptions about the other, and those are often wrong. If you want a system in one piece, put the people together who have to make it together.',
         },
         {
-          q: 'A client wants to organise its teams as in a 2012 article about Spotify, with the same names and groups. In 2020 former employee Jeremiah Lee wrote how it really went there. Which lesson do you pass on to the client?',
+          q: 'A client wants to organise its teams as in a 2012 article about Spotify, with the same names and groups. In 2020 former employee Jeremiah Lee wrote how it really went there. Which lesson do you draw from that for the client?',
           options: [
-            'Teams of eight people are too small to deliver anything',
-            'Craft groups work better if nobody is in charge of them',
-            'It was more a wish at the time than daily practice',
-            'Voluntary groups succeed once you make them compulsory',
+            'It worked well there, but it is outdated by now',
+            'It worked well there, as the teams started together',
+            'There too it was more a wish than the daily practice',
+            'It worked well there, but the names were confusing',
           ],
-          answer: 'It was more a wish at the time than daily practice',
-          why: 'According to Lee, Spotify itself never quite worked that way, and the authors called their piece a snapshot. So copying the names does not bring you the result. Better ask the client which problem they have, and look for something that fits.',
+          answer: 'There too it was more a wish than the daily practice',
+          why: 'According to Lee, Spotify itself never quite worked that way, and the authors called their piece a snapshot. So it is not a good example that later went out of date. Better ask the client which problem they have, and look for something that fits.',
         },
         {
           q: 'When planning, ten teams put up a board showing who has to wait for whom. A colleague says: “Now that we can see it, we need not do anything about it.” What is the strongest answer?',

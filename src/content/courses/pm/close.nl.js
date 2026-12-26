@@ -696,13 +696,13 @@ export default {
         {
           "q": "De storingen op een lijn stegen van 12 naar 15 per maand, maar de lijn draaide ook veel meer uren. Hoe maak je de vergelijking eerlijk?",
           "options": [
-            "De storingen per maand blijven tellen, want een storing is een storing",
+            "De storingen per maand tellen, maar over een langere periode",
             "Storingen per 100 draaiuren uitrekenen, in de nulmeting en erna",
-            "Kijken naar de maand met de meeste storingen als maatstaf",
-            "De draaiuren buiten de vergelijking laten, zodat de storingen op zichzelf staan"
+            "De twee maanden met de meeste storingen met elkaar vergelijken",
+            "De maanden met extra draaiuren uit de vergelijking laten"
           ],
           "answer": "Storingen per 100 draaiuren uitrekenen, in de nulmeting en erna",
-          "why": "Meer draaiuren geeft meer kans op een storing, ook als het proces beter werd. Per 100 draaiuren vergelijk je de kans per uur in plaats van het totaal."
+          "why": "Meer draaiuren geeft meer kans op een storing, ook als het proces beter werd. Per 100 draaiuren vergelijk je de kans per uur in plaats van het totaal. Langer tellen helpt niet, want die extra uren tellen dan nog steeds mee. En laat je de drukke maanden weg, dan gooi je je metingen weg."
         }
       ],
       "practice": [
@@ -2734,15 +2734,15 @@ export default {
           "why": "Deze vier vragen gaan over de ervaring zelf. In de andere rijtjes zit al een vraag over veranderen, en dan slaat het gesprek over naar oplossingen. De vier heten samen de 4L, naar het Engels: liked, learned, lacked, longed for."
         },
         {
-          "q": "Verkoop en planning wantrouwen elkaar en jij leidt de terugblik. Wat doe je bij het verzamelen van gegevens?",
+          "q": "Verkoop en planning wantrouwen elkaar en jij leidt de terugblik. Hoe verzamel je wat er in het project gebeurde?",
           "options": [
-            "Eerst anoniem laten schrijven en de briefjes gemengd ophangen",
-            "Iedere afdeling apart laten presenteren, zodat de ander het hoort",
-            "De teamleider de situatie laten samenvatten voor de groep",
-            "Het verzamelen overslaan en direct stippenstemmen laten doen"
+            "Anoniem laten opschrijven, en de briefjes door elkaar hangen",
+            "Per afdeling laten opschrijven, en de lijsten naast elkaar hangen",
+            "De twee afdelingshoofden vooraf samen één lijst laten maken",
+            "Een rondje doen, waarin ieder om de beurt iets noemt"
           ],
-          "answer": "Eerst anoniem laten schrijven en de briefjes gemengd ophangen",
-          "why": "Anoniem schrijven haalt de echte meningen op en gemengd ophangen maakt er één beeld van in plaats van twee kampen."
+          "answer": "Anoniem laten opschrijven, en de briefjes door elkaar hangen",
+          "why": "Zonder naam durven mensen op te schrijven wat ze echt vonden, en door elkaar gehangen is het één verhaal. Twee lijsten naast elkaar lijken eerlijk, maar dan zie je weer twee kampen. In een rondje zegt niemand iets lastigs over de ander, en een lijst van de bazen mist de rest."
         }
       ],
       "practice": [
@@ -3208,15 +3208,15 @@ export default {
           "why": "Als het advies jou niets oplevert, hoeft de klant niet te twijfelen aan de reden. En omdat het komt uit wat je bij hem zag, kan hij het nagaan. Een vervolgproject kan nodig zijn, maar noem dan ook wat hij zelf kan doen."
         },
         {
-          "q": "Een directeur vraagt in de eindpresentatie een detail dat je niet weet. Wat doe je?",
+          "q": "Je geeft in je eentje de eindpresentatie. Een directeur vraagt naar een getal dat je niet weet en dat ook niet in je stukken staat. Wat doe je?",
           "options": [
-            "Je beste gok als feit brengen, zodat je geloofwaardig blijft in de zaal",
-            "Zeggen dat het in de bijlage staat en doorgaan met je verhaal",
-            "Zeggen dat het wel meevalt en het detail voor de rest van de presentatie laten rusten",
-            "Zeggen dat je het niet zeker weet en het de volgende dag stuurt"
+            "Een getal schatten, en erbij zeggen dat het een schatting is",
+            "Zeggen dat het in de bijlage staat, en doorgaan met je verhaal",
+            "Een getal noemen uit een vergelijkbaar project",
+            "Zeggen dat je het nakijkt, en het de volgende dag sturen"
           ],
-          "answer": "Zeggen dat je het niet zeker weet en het de volgende dag stuurt",
-          "why": "Blijkt je gok later fout, dan twijfelt de directeur ook aan de rest van je cijfers. Zeg je eerlijk dat je het nakijkt en stuur je het morgen echt, dan ziet hij dat hij op je antwoorden kan bouwen."
+          "answer": "Zeggen dat je het nakijkt, en het de volgende dag sturen",
+          "why": "Zeg je dat je het nakijkt en stuur je het morgen echt, dan ziet hij dat hij op je antwoorden kan bouwen. Een schatting lijkt behulpzaam, maar in een eindpresentatie wordt die al snel als cijfer opgeschreven. Klopt hij niet, dan twijfelt hij ook aan de rest."
         },
         {
           "q": "Je vertelt de afsluiting aan het management als verhaal. Welke opbouw past?",
@@ -3418,13 +3418,13 @@ export default {
         {
           "q": "Het project is afgesloten en je wilt op een natuurlijke manier in contact blijven met de klant. Wat doe je?",
           "options": [
-            "Om de paar weken contact opnemen met een korte verkoopmail over de diensten van je bureau",
-            "Maandelijks bellen om te vragen of er nieuw werk is waarbij je kunt helpen",
-            "Wachten tot de klant je zelf belt, zodat je niet opdringerig overkomt",
-            "De afgesproken follow-ups doen, plus af en toe iets nuttigs dat bij hun probleem past"
+            "Per kwartaal de nieuwsbrief van je bureau sturen",
+            "Iedere maand bellen of er nieuw werk is",
+            "Wachten tot de klant belt, want die heeft je nummer",
+            "Af en toe iets sturen dat past bij hun probleem"
           ],
-          "answer": "De afgesproken follow-ups doen, plus af en toe iets nuttigs dat bij hun probleem past",
-          "why": "Stuur je bijvoorbeeld een artikel over precies het probleem dat ze noemden, dan zijn ze blij dat je belt. Een verkoopmail of elke maand vragen om werk wordt al snel vervelend. En als je wacht, vergeten ze je."
+          "answer": "Af en toe iets sturen dat past bij hun probleem",
+          "why": "Stuur je een artikel over het probleem dat ze noemden, dan zijn ze blij dat je iets laat horen. Doe daarnaast wat je bij de afsluiting beloofde. Een nieuwsbrief gaat over jou, en elke maand vragen om werk wordt vervelend. En als je wacht, vergeten ze je."
         },
         {
           "q": "Je sluit een project af en wilt weten waar het volgende project waarschijnlijk begint. Waar zoek je?",
@@ -3440,13 +3440,13 @@ export default {
         {
           "q": "Na de afsluiting weet je niet of de klant een volgende uitdaging heeft. Wat doe je?",
           "options": [
-            "Aannemen dat de klant geen volgende uitdaging heeft en het contact laten rusten",
-            "Een standaardofferte sturen over een volgend project, zodat de klant kan reageren",
+            "Het contact laten rusten tot de klant iets van zich laat horen",
+            "Een idee voor een volgend project sturen, met een prijs erbij",
             "Gewoon vragen: “Wat staat er volgend jaar op je bord?”, en luisteren",
-            "Je manager vragen de klant te bellen met een voorstel voor je bureau"
+            "Je manager vragen om te bellen, want die kent de directie"
           ],
           "answer": "Gewoon vragen: “Wat staat er volgend jaar op je bord?”, en luisteren",
-          "why": "Je weet nog niet wat er speelt, dus je kunt ook nog niets passends aanbieden. Met een open vraag vertelt de klant het zelf. Een offerte op de gok voelt als verkopen, en als je zwijgt hoor je het nooit."
+          "why": "Je weet nog niet wat er speelt, dus je kunt ook nog niets passends aanbieden. Met een open vraag vertelt de klant het zelf. Een idee met een prijs is een gok en voelt als verkopen. En jij kent de klant uit het project, je manager niet."
         }
       ],
       "practice": [
@@ -3685,13 +3685,13 @@ export default {
         {
           "q": "Je wilt het project als klantcase op de website zetten, met de naam van de klant. Wat regel je?",
           "options": [
-            "Niets: het resultaat is van het bureau, dus de klant hoeft niet te tekenen",
-            "Een mondeling akkoord van de projectleider bij de klant, vastgelegd in een gespreksnotitie",
-            "De naam weglaten; dan is er geen toestemming meer nodig",
+            "Akkoord van je eigen manager, want het resultaat is van het bureau",
+            "Een mondeling ja van de projectleider bij de klant, in je verslag gezet",
+            "Een mail aan de klant met de link, zodra de tekst online staat",
             "Schriftelijke toestemming, en de klant keurt de tekst goed"
           ],
           "answer": "Schriftelijke toestemming, en de klant keurt de tekst goed",
-          "why": "Klantgegevens en resultaten zijn vaak vertrouwelijk. Schriftelijke toestemming en een goedgekeurde tekst voorkomen problemen."
+          "why": "Klantgegevens en resultaten zijn vaak vertrouwelijk, ook als je bureau het werk deed. Een mondeling ja lijkt genoeg, maar later weet niemand meer waar het over ging. En staat de tekst al online, dan is het te laat om iets te schrappen."
         },
         {
           "q": "De sponsor vraagt waar de klantevaluatie eigenlijk over gaat. Wat antwoord je?",

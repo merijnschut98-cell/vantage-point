@@ -2469,15 +2469,15 @@ export default {
         },
         {
           q: 'In maand vier vraagt iemand: “Wie heeft dat eigenlijk besloten?” Waarom houd je een besluitenlijst bij?',
-          options: ['Om bij een audit te laten zien dat het project aan de regels voldeed', 'Om te voorkomen dat afgesloten discussies later weer opengaan', 'Om vast te leggen wie de schuld krijgt als een besluit verkeerd uitpakt', 'Om het verslag van het overleg overbodig te maken'],
+          options: ['Om bij een audit te laten zien dat het project aan de regels voldeed', 'Om te voorkomen dat afgesloten discussies later weer opengaan', 'Om te zien welke besluiten nog uitgevoerd moeten worden', 'Zodat je geen verslag van het overleg meer hoeft te maken'],
           answer: 'Om te voorkomen dat afgesloten discussies later weer opengaan',
-          why: 'Je kunt laten zien wat er besloten is, door wie en waarom, en welke opties afvielen. Het is geen schuldregister en geen vervanging van het verslag. In maand vier herinnert iedereen zich graag de versie die hij zelf wilde.',
+          why: 'Je kunt laten zien wat er besloten is, door wie en waarom, en welke opties afvielen. In maand vier herinnert ieder zich graag de versie die hij zelf wilde. Wat er nog moet gebeuren, staat op de actielijst. En bij een audit is de lijst handig, maar daar maak je hem niet voor.',
         },
         {
           q: 'Twee afdelingshoofden komen er niet uit over de volgorde van de lijnen en het besluit loopt vast. Jij gaat escaleren. Wat doe je?',
-          options: ['Naar de baas van één afdelingshoofd gaan en hem vragen zijn medewerker bij te sturen', 'Beide afdelingshoofden zelf naar hun leidinggevende laten gaan', 'Wachten tot de volgende stuurgroep en het onder de rondvraag zetten', 'Hen laten weten dat je het besluit met opties en een advies naar de sponsor brengt'],
+          options: ['Met het hoofd dat volgens jou gelijk heeft naar de sponsor gaan', 'Beide afdelingshoofden zelf naar hun leidinggevende laten gaan', 'Het op de agenda van de stuurgroep van volgende maand zetten', 'Hen laten weten dat je het besluit met opties en een advies naar de sponsor brengt'],
           answer: 'Hen laten weten dat je het besluit met opties en een advies naar de sponsor brengt',
-          why: 'Escaleer het besluit, niet de persoon: je legt het open besluit hoger neer, nadat je de betrokkenen hebt ingelicht. Naar iemands baas gaan maakt er een klacht van.',
+          why: 'Je legt het open besluit hoger neer, niet de personen. Neem je één hoofd mee, dan heb je partij gekozen. Gaan ze ieder naar hun eigen baas, dan zijn er straks vier mensen die het oneens zijn. En een maand wachten kost een maand.',
         },
         {
           q: 'Je zet in een besluitnotitie: “Als er op de 15e geen besluit is, gaan we door met optie A.” Waarvoor dient dit?',

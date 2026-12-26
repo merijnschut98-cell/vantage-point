@@ -2507,13 +2507,13 @@ export default {
         {
           q: 'Big websites first give a new version to 5% of their visitors and then watch for faults. A factory with 40 users wants to do the same. Why does that work badly there?',
           options: [
-            'Such an approach works with phones, not with computers in a factory',
-            'With 40 users there is no money for a new version',
-            'The factory can use just one version of the program at a time',
+            'In a factory you notice a fault after a few weeks',
+            'The other 38 people then have to wait too long for the version',
+            'A factory can no longer roll back a new version',
             'Two people use the program too little to find faults',
           ],
           answer: 'Two people use the program too little to find faults',
-          why: '5% of 40 is two people. If it stays quiet for an hour, you still know nothing: perhaps those two were doing something else. Better take one whole line or shift. Then the ordinary work comes by and you still keep the damage small.',
+          why: '5% of 40 is two people. If it stays quiet for an hour, you still know nothing: perhaps those two were doing something else. That the rest wait a while is the whole idea. Better take one whole line or shift. Then the ordinary work comes by and you still keep the damage small.',
         },
         {
           kind: 'match',

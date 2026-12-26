@@ -696,13 +696,13 @@ export default {
         {
           "q": "Breakdowns on a line rose from 12 to 15 a month, but the line also ran many more hours. How do you make the comparison fair?",
           "options": [
-            "Keep counting breakdowns per month, because a breakdown is a breakdown",
-            "Calculate breakdowns per 100 running hours, in the baseline and after",
-            "Take the month with the most breakdowns as the yardstick",
-            "Leave the running hours out of the comparison, so the breakdowns stand on their own"
+            "Count breakdowns per month, but over a longer period",
+            "Count breakdowns per 100 running hours, before and after",
+            "Compare the two months with the most breakdowns",
+            "Leave the months with extra running hours out of it"
           ],
-          "answer": "Calculate breakdowns per 100 running hours, in the baseline and after",
-          "why": "More running hours give more chances for a breakdown, even if the process got better. Per 100 running hours you compare the chance per hour rather than the total."
+          "answer": "Count breakdowns per 100 running hours, before and after",
+          "why": "More running hours give more chances for a breakdown, even if the process got better. Per 100 running hours you compare the chance per hour rather than the total. Counting longer does not help, because those extra hours still weigh in. And if you leave out the busy months, you throw your measurements away."
         }
       ],
       "practice": [
@@ -2734,15 +2734,15 @@ export default {
           "why": "These four questions are about the experience itself. The other sets already contain a question about changing things, and then the talk jumps to solutions. Together the four are called the 4Ls: liked, learned, lacked, longed for."
         },
         {
-          "q": "Sales and planning distrust each other and you lead the retrospective. What do you do when gathering data?",
+          "q": "Sales and planning distrust each other and you lead the retrospective. How do you gather what happened in the project?",
           "options": [
-            "Have people write anonymously first and hang the notes mixed together",
-            "Have the departments present separately, so the other hears it",
-            "Have the team leader summarise the situation for the group",
-            "Skip the gathering and go straight to dot voting"
+            "Have it written down anonymously, and hang the notes mixed",
+            "Have it written down per department, and hang the lists side by side",
+            "Have the two department heads make one list together beforehand",
+            "Go round the table, with people naming something in turn"
           ],
-          "answer": "Have people write anonymously first and hang the notes mixed together",
-          "why": "Anonymous writing collects the real views and hanging them mixed makes one picture instead of two camps."
+          "answer": "Have it written down anonymously, and hang the notes mixed",
+          "why": "Without a name people dare to write what they really thought, and hung up mixed it is one story. Two lists side by side seem fair, but then you see two camps again. In a round nobody says anything difficult about the other side, and a list by the bosses misses the rest."
         }
       ],
       "practice": [
@@ -3208,15 +3208,15 @@ export default {
           "why": "If the advice earns you nothing, the client has no reason to doubt your motive. And because it comes from what you saw on site, they can check it. A follow-on project may be needed, but then also say what they can do themselves."
         },
         {
-          "q": "A director asks a detail in the closing presentation that you don’t know. What do you do?",
+          "q": "You are giving the closing presentation on your own. A director asks for a number that you do not know and that is not in your documents either. What do you do?",
           "options": [
-            "Bring your best guess as a fact, so you stay credible in the room",
-            "Say it is in the appendix and carry on with your story",
-            "Say it is probably fine and let the detail rest for the remainder of the presentation",
-            "Say you are not sure and send it the next day"
+            "Estimate the number, and add that it is an estimate",
+            "Say that it is in the appendix, and carry on with your story",
+            "Name a number from a comparable project",
+            "Say that you will check, and send it the next day"
           ],
-          "answer": "Say you are not sure and send it the next day",
-          "why": "If your guess turns out wrong later, the director will doubt the rest of your figures too. If you say honestly that you will check and really send it tomorrow, they see that they can rely on your answers."
+          "answer": "Say that you will check, and send it the next day",
+          "why": "If you say that you will check and really send it tomorrow, they see that they can rely on your answers. An estimate seems helpful, but in a closing presentation it is soon written down as a figure. If it is wrong, they doubt the rest too."
         },
         {
           "q": "You tell the closing to the management as a story. Which structure fits?",
@@ -3418,13 +3418,13 @@ export default {
         {
           "q": "The project is closed and you want to stay in touch with the client in a natural way. What do you do?",
           "options": [
-            "Send a short sales e-mail about your firm’s services a few times a month, to stay visible",
-            "Phone monthly to ask whether there is new work coming up that you can help with",
-            "Wait until the client calls you themselves, so you do not seem pushy or needy",
-            "Do the agreed follow-ups, plus now and then something useful for their problem"
+            "Send your firm’s newsletter once a quarter",
+            "Call once a month to ask whether there is new work",
+            "Wait until the client calls, as they have your number",
+            "Send something now and then that fits their problem"
           ],
-          "answer": "Do the agreed follow-ups, plus now and then something useful for their problem",
-          "why": "If you send, for example, an article about exactly the problem they mentioned, they are glad to hear from you. A sales mail or a monthly request for work soon gets annoying. And if you wait, they forget you."
+          "answer": "Send something now and then that fits their problem",
+          "why": "If you send an article about the problem they mentioned, they are glad to hear from you. Also do what you promised at the closing. A newsletter is about you, and asking for work each month gets annoying. And if you wait, they forget you."
         },
         {
           "q": "You close a project and want to know where the next project probably starts. Where do you look?",
@@ -3440,13 +3440,13 @@ export default {
         {
           "q": "After closing you don’t know whether the client has a next challenge. What do you do?",
           "options": [
-            "Assume the client has no next challenge and let the contact rest",
-            "Send a standard quote for a next project, so the client can respond",
+            "Let the contact rest until the client gets in touch",
+            "Send an idea for a next project, with a price",
             "Simply ask: “What is on your plate next year?”, and listen",
-            "Ask your manager to phone the client with a proposal for your firm"
+            "Ask your manager to call, as they know the management"
           ],
           "answer": "Simply ask: “What is on your plate next year?”, and listen",
-          "why": "You do not know yet what is going on, so you cannot offer anything that fits either. With an open question the client tells you. A quote on a guess feels like selling, and if you stay silent you will never hear."
+          "why": "You do not know yet what is going on, so you cannot offer anything that fits either. With an open question the client tells you. An idea with a price is a guess and feels like selling. And you know the client from the project, your manager does not."
         }
       ],
       "practice": [
@@ -3685,13 +3685,13 @@ export default {
         {
           "q": "You want to put the project on the website as a client case, with the client’s name. What do you arrange?",
           "options": [
-            "Nothing: the result belongs to the firm, so the client does not need to sign",
-            "A verbal agreement from the project manager at the client, recorded in a conversation note",
-            "Leave the name out; then no permission is needed any more",
+            "Approval from your own manager, as the result belongs to the firm",
+            "A spoken yes from the client’s project manager, put in your notes",
+            "An email to the client with the link, once the text is online",
             "Written permission, and the client approves the text"
           ],
           "answer": "Written permission, and the client approves the text",
-          "why": "Client data and results are often confidential. Written permission and an approved text prevent problems."
+          "why": "Client data and results are often confidential, even if your firm did the work. A spoken yes seems enough, but later nobody remembers what it was about. And once the text is online, it is too late to take something out."
         },
         {
           "q": "The sponsor asks what the client evaluation is actually about. What do you answer?",

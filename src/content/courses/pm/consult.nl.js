@@ -281,20 +281,20 @@ export default {
         },
         {
           q: 'Bij een waardegebaseerde prijs hangt je beloning af van wat je werk de klant oplevert, niet van je dagen. Wanneer past zo’n prijs goed?',
-          options: ['Als de scope nog vaag is en waarschijnlijk later gaat veranderen', 'Als je zelf geen risico wilt dragen', 'Als de klant klein is en een krap budget heeft', 'Als je de opbrengst kunt meten en er zelf veel invloed op hebt'],
+          options: ['Als de scope nog vaag is en waarschijnlijk later gaat veranderen', 'Als je meer ervaring hebt dan je dagtarief laat zien', 'Als de klant weinig budget heeft en veel verwacht', 'Als je de opbrengst kunt meten en er zelf veel invloed op hebt'],
           answer: 'Als je de opbrengst kunt meten en er zelf veel invloed op hebt',
           why: 'Kun je de opbrengst niet meten, dan krijg je ruzie over het bedrag. Heb je er weinig invloed op, dan krijg je misschien niets voor goed werk. Is de opdracht nog vaag, dan weten jullie ook niet welke opbrengst je moet afspreken.',
         },
         {
           q: 'Halverwege een project vraagt de klant om “nog één analyse”. Die hoort niet bij wat jullie hebben afgesproken. Wat is de beste reactie?',
           options: [
-            'Gratis doen: “Natuurlijk, dat passen we wel ergens in, dan ben je tevreden.”',
-            'Zeggen: “Dat kost drie dagen extra. Betaal je bij, of laten we iets weg?”',
-            'Weigeren: “Scope is scope. We spraken de lijst af, en dit staat er niet op.”',
-            'Het stilletjes doen en de dagen zonder iets te zeggen op de eindfactuur zetten',
+            'Doen zonder kosten, en erbij zeggen dat het eenmalig is',
+            'Zeggen dat het drie dagen kost, en de klant laten kiezen',
+            'Zeggen dat het niet kan, want het staat niet in de afspraak',
+            'Doen, en de drie dagen later op de eindfactuur uitleggen',
           ],
-          answer: 'Zeggen: “Dat kost drie dagen extra. Betaal je bij, of laten we iets weg?”',
-          why: 'Je weigert niet, je zegt wat het kost en de klant kiest. Doe je het gratis, dan volgt er snel nog een vraag. Zet je de dagen stil op de factuur, dan voelt de klant zich terecht verrast.',
+          answer: 'Zeggen dat het drie dagen kost, en de klant laten kiezen',
+          why: 'Vraag bijvoorbeeld: “Betaal je bij, of laten we iets weg?” Je weigert niet en geeft niets weg. Doe je het “eenmalig” gratis, dan volgt er snel nog een vraag. En hoort de klant de prijs pas op de factuur, dan voelt hij zich terecht verrast.',
         },
         {
           q: 'Een klant vraagt korting, en je wilt die wel geven. Hij moet daarna nog steeds geloven dat je eerste prijs klopte. Wat vraag je ervoor terug?',
@@ -1024,9 +1024,9 @@ export default {
       recall: [
         {
           q: 'Een klant wil dat je alleen uitvoert wat hij heeft bedacht, en hij houdt zelf de regie. Wat is het grootste risico als je die rol aanneemt?',
-          options: ['Je neemt de beslissingen van de klant over', 'De klant moet te veel tegelijk leren', 'Je wordt extra capaciteit met weinig invloed', 'Het werk wordt te duur voor de klant'],
+          options: ['Je krijgt de schuld als zijn plan te veel geld kost', 'Je leert de organisatie van de klant niet goed kennen', 'Je wordt extra capaciteit met weinig invloed', 'Je hebt geen werk meer zodra de klant zijn plan heeft'],
           answer: 'Je wordt extra capaciteit met weinig invloed',
-          why: 'Dit heet de rol van extra handen. De klant houdt de regie en gebruikt je tijd; je advies weegt weinig.',
+          why: 'Dit heet de rol van extra handen. De klant houdt de regie en gebruikt je tijd. Zie je dat zijn plan niet klopt, dan weegt je advies weinig. De organisatie leer je zo juist wel kennen. Soms past deze rol, maar kies hem dan bewust.',
         },
         {
           q: 'Edgar Schein, die over helpen schreef, raadt aan in een eerste gesprek vooral te vragen en nog niet te vertellen wat de klant moet doen. Waarom?',
@@ -1241,15 +1241,15 @@ export default {
           why: 'Wie echt met een vraag zit, kan na een goed antwoord verder. Bij weerstand is het bezwaar niet de reden, dus na ieder antwoord komt er een nieuw. Aan volume zie je het niet: weerstand kan heel vriendelijk en stil zijn.',
         },
         {
-          q: 'De sponsor vraagt voor de vierde keer om dezelfde data. Welke zin benoemt de weerstand in neutrale taal, zonder verwijt?',
+          q: 'De sponsor vraagt voor de vierde keer om dezelfde data. Je denkt dat er iets anders speelt. Welke zin benoemt wat er gebeurt, zonder verwijt?',
           options: [
-            '“Je bent defensief omdat het over je eigen overleg gaat.”',
-            '“Met alle respect, de data is glashelder en dat weet je.”',
+            '“Volgens mij wil je niet horen wat de data zegt.”',
+            '“Zal ik de data nog één keer rustig met je doorlopen?”',
             '“We gaan steeds terug naar de data. Zit je iets dwars?”',
-            '“Als je deze bevinding niet accepteert, mislukt het hele project.”',
+            '“Je vraagt dit voor de vierde keer. Vertrouw je mij niet?”',
           ],
           answer: '“We gaan steeds terug naar de data. Zit je iets dwars?”',
-          why: 'Je zegt alleen wat er steeds gebeurt, en vraagt wat er speelt. Daar kan hij op antwoorden zonder zich te verdedigen. Noem je hem defensief of zeg je dat hij het toch weet, dan gaat het gesprek over hem en niet meer over wat hem dwarszit.',
+          why: 'Je zegt alleen wat er steeds gebeurt, en vraagt wat er speelt. Daar kan hij rustig op antwoorden. Nog eens doorlopen is vriendelijk, maar dan blijft het onder tafel. Vul je zelf in wat hij denkt of voelt, dan gaat hij zich verdedigen.',
         },
         {
           q: 'Je legt een nieuwe werkwijze uit. Vier collega’s reageren. Bij wie is de kans het grootst dat je denkt dat het goed zit, terwijl er straks niets verandert?',
@@ -1600,9 +1600,9 @@ export default {
       recall: [
         {
           q: 'Je gaat een klant misschien een leverancier aanraden, en je hebt zelf een band met dat bedrijf. Wanneer vertel je dat aan de klant?',
-          options: ['Schriftelijk, vóór je adviseert', 'Pas als de klant ernaar vraagt', 'Nadat het advies is overgenomen', 'Niet, als het advies toch klopt'],
-          answer: 'Schriftelijk, vóór je adviseert',
-          why: 'Weet de klant het vooraf, dan kan hij je advies wegen of een tweede mening vragen. Ontdekt hij het later, dan vraagt hij zich af wat je nog meer verzweeg, ook als je advies goed was.',
+          options: ['Voordat je advies geeft, en op papier', 'Zodra de klant voor die leverancier kiest', 'In het gesprek waarin je het advies toelicht', 'Als je er geld aan verdient, en anders niet'],
+          answer: 'Voordat je advies geeft, en op papier',
+          why: 'Weet de klant het vooraf, dan kan hij je advies wegen of een tweede mening vragen. Vertel je het pas bij de toelichting, dan ligt je advies er al. En ook zonder geld kan een band je advies kleuren. Ontdekt hij het later, dan vraagt hij zich af wat je nog meer verzweeg.',
         },
         {
           q: 'Je hebt slecht nieuws over de voortgang voor de sponsor van de klant. Waar zeg je het als eerste?',
@@ -2337,10 +2337,10 @@ export default {
           why: 'Een verbetering zakt vaak weg als niemand er meer naar kijkt, en daar help je hem het eerst mee. In zo’n gesprek vertelt hij vaak vanzelf wat er nu speelt. Begin je zelf over een nieuw project, dan voelt je belletje als verkopen.',
         },
         {
-          q: 'Je enige contact bij een klant is de sponsor. Wat is het risico?',
-          options: ['Geen risico; de sponsor is toch degene die beslist', 'Het project wordt duurder omdat zij het druk heeft', 'De klant raakt uitgekeken op hetzelfde gezicht', 'De klantrelatie stopt als zij vertrekt of wisselt'],
-          answer: 'De klantrelatie stopt als zij vertrekt of wisselt',
-          why: 'Krijgt ze een andere baan, dan kent niemand daar jou of je werk, en begin je weer bij nul. Zorg dus dat je ook haar baas en de mensen op de werkvloer kent, en dat zij zien wat het project oplevert.',
+          q: 'Je enige contact bij een klant is de sponsor. Wat is het grootste risico voor de relatie met die klant?',
+          options: ['Zij vertelt je vooral wat goed gaat in het project', 'Zij wil korting, omdat jullie elkaar goed kennen', 'Zij heeft te weinig tijd om je vragen te beantwoorden', 'Zij krijgt een andere baan, en niemand anders kent je'],
+          answer: 'Zij krijgt een andere baan, en niemand anders kent je',
+          why: 'Vertrekt ze, dan begin je weer bij nul. Dat ze het druk heeft of een te mooi beeld geeft is lastig, maar daar kun je met haar over praten. Zorg dus dat je ook haar baas en de mensen op de werkvloer kent, en dat zij zien wat het project oplevert.',
         },
         {
           q: 'Aan het eind van een project wil je de klant wijzen op een “aangrenzend probleem”. Wat voor probleem is dat?',
@@ -2748,10 +2748,10 @@ export default {
           why: 'Je wilt weten of het je praktijk helpt, en werk komt van klanten. Wie uit zichzelf over je artikel begint, is al met je in gesprek. Uitnodigingen om te spreken tonen dat vakgenoten je kennen; dat is de beste maat als je vooral bekendheid in je vak zoekt.',
         },
         {
-          q: 'Je hebt drie projecten afgerond en schrijft er een artikel over. Wat kun je daarin eerlijk beweren?',
-          options: ['Hoe prestatiemanagement bij bedrijven in het algemeen werkt', 'Wat er bij je volgende projecten waarschijnlijk zal gebeuren', 'Wat je in die projecten zag, en waar dat misschien niet geldt', 'Dat je methode bij andere bedrijven net zo goed zal werken'],
-          answer: 'Wat je in die projecten zag, en waar dat misschien niet geldt',
-          why: 'Drie projecten laten zien wat daar gebeurde, niet hoe het overal gaat. Zeg er dus bij wat bijzonder was, bijvoorbeeld dat het kleine fabrieken waren. Beloof je meer, dan hoeft een lezer maar één ander voorbeeld te kennen en hij gelooft de rest ook niet meer.',
+          q: 'Je hebt drie projecten bij kleine fabrieken afgerond en schrijft er een artikel over. Wat kun je daarin eerlijk beweren?',
+          options: ['Dat je aanpak goed werkt bij kleine fabrieken', 'Dat bedrijven met jouw aanpak vaker hun doel halen', 'Wat je daar zag, en waar het misschien niet geldt', 'Wat een fabriek die zo begint, kan verwachten'],
+          answer: 'Wat je daar zag, en waar het misschien niet geldt',
+          why: 'Drie projecten laten zien wat daar gebeurde, niet hoe het bij kleine fabrieken in het algemeen gaat. Zeg er dus bij wat bijzonder was aan die drie. Beloof je meer, dan hoeft een lezer maar één ander voorbeeld te kennen en hij gelooft de rest ook niet meer.',
         },
         {
           q: 'Je zoekt een openingszin voor een artikel. Je wilt een standpunt waar klanten het mee oneens kunnen zijn. Welke zinnen zijn geschikt? Kies alle juiste antwoorden.',

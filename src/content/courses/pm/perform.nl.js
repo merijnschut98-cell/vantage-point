@@ -546,9 +546,9 @@ export default {
         },
         {
           q: 'De plantmanager bespreekt de jaardoelen heen en weer met de afdelingen. Eén afdeling zegt dat een doel met de huidige mensen niet te halen is. Wat is de beste reactie?',
-          options: ['Het doel houden: dit overleg is er om de afdeling te informeren', 'Het doel stilletjes verlagen zodat de afdeling gemotiveerd blijft', 'Het afdelingshoofd bij de plantmanager melden wegens weerstand', 'Als informatie behandelen: middelen vinden of het doel open bijstellen'],
-          answer: 'Als informatie behandelen: middelen vinden of het doel open bijstellen',
-          why: 'Dit heen-en-weer (catchball) is er precies om dit boven tafel te krijgen. Of de middelen veranderen, of het doel, zichtbaar.',
+          options: ['Het doel houden, want het hoort bij het doel van de fabriek', 'Het tekort verdelen over de andere afdelingen', 'De afdeling het eerst een kwartaal laten proberen', 'Samen kijken: meer middelen, of toch een ander doel'],
+          answer: 'Samen kijken: meer middelen, of toch een ander doel',
+          why: 'Dit heen-en-weer (catchball) is er om dit nu te horen, en niet in december. Er verandert dus iets: de middelen of het doel, en iedereen ziet dat. Eerst een kwartaal proberen klinkt redelijk, maar de afdeling heeft al gezegd dat het met deze mensen niet lukt.',
         },
         {
           q: 'Een fabriek heeft vijftien doorbraakdoelen voor volgend jaar. Wat is het meest waarschijnlijke gevolg?',
@@ -710,9 +710,9 @@ export default {
         },
         {
           q: 'Een teamleider schuift een gemist doel helemaal af op iets buiten de invloed van zijn team. Wat is de beste reactie?',
-          options: ['Het accepteren en snel doorgaan naar het volgende cijfer op het bord', 'Zeggen dat het als een smoes klinkt en vragen of hij beter zijn best doet', 'Het deel van buiten accepteren, en vragen welk deel het team kon beïnvloeden', 'Escaleren naar zijn leidinggevende, die kan beoordelen of het klopt'],
+          options: ['Het accepteren, want hij kan er zelf niets aan doen', 'Vragen of het team de volgende keer harder kan werken', 'Het deel van buiten accepteren, en vragen welk deel het team kon beïnvloeden', 'Samen een lager doel afspreken voor de komende weken'],
           answer: 'Het deel van buiten accepteren, en vragen welk deel het team kon beïnvloeden',
-          why: 'Kwam het materiaal echt te laat, dan is het oneerlijk om dat weg te wuiven. Maar misschien had het team het eerder kunnen melden. Daarover praat je dan, want dat kunnen ze de volgende keer zelf anders doen.',
+          why: 'Kwam het materiaal echt te laat, dan is het oneerlijk om dat weg te wuiven. Maar misschien had het team het eerder kunnen melden. Daarover praat je dan, want dat kunnen ze zelf anders doen. Accepteer je alles of verlaag je het doel, dan gebeurt het volgende week weer.',
         },
         {
           q: 'Vorige week stonden er 40 klussen gepland en startten er 30 op de geplande dag. Van de 10 klussen die dat niet deden, werden er 4 opgehouden door het weer en 6 door ontbrekend materiaal. Welk deel van de gemiste klussen kwam door ontbrekend materiaal, in %?',

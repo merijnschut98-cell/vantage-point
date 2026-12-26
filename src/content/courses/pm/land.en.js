@@ -111,13 +111,13 @@ export default {
         {
           q: 'A week after the training you watch the changeover: eight of the twelve operators skip the same step. What does that point to most?',
           options: [
-            'That they did not pay attention during the session',
+            'That eight operators were not paying attention in the training',
             'That the instruction or the training must improve',
-            'That they are quietly resisting the training itself',
-            'That the training must be repeated for more people',
+            'That the operators do not think the step is needed',
+            'That eight operators must follow the training again',
           ],
           answer: 'That the instruction or the training must improve',
-          why: 'A mistake that many people share points to the system: the instruction or the training. Inattention or resistance does not explain a pattern of eight in twelve. The same on the hockey pitch: if eight players run the wrong way in the press, you do not bench eight people. You explain the press again.',
+          why: 'A mistake that many people share points to the instruction or the training. If you give the same training again, they skip the step again. The same on the hockey pitch: if eight players run the wrong way in the press, you do not bench eight people. You explain the press again.',
         },
         {
           q: 'The new changeover checklist goes live in six weeks. When do you train the operators?',
@@ -1003,12 +1003,12 @@ export default {
           q: 'You introduce a new planning at a client. Four team leaders see little in it, and each shows it in a different way. With whom can you move on most easily?',
           options: [
             'He says yes in the meeting and then does nothing',
-            'He quietly keeps his old spreadsheet going',
-            'He nods in the meeting and asks no questions',
+            'He keeps his old spreadsheet going next to the new planning',
+            'He nods, and says that he has no other questions',
             'He says out loud why he thinks it will not work',
           ],
           answer: 'He says out loud why he thinks it will not work',
-          why: 'Open resistance tells you what is wrong. Passive and hidden resistance you must find first, and quiet agreement hides problems until go-live.',
+          why: 'He tells you what is wrong, so you can do something with it today. That feels harder than someone who nods, but with the other three you first have to discover that something is going on. Often you notice that once the planning is already running.',
         },
       ],
       parts: [
@@ -1077,15 +1077,15 @@ export default {
       said: 'What you hear in projects: “We tried exactly this in 2019. It didn’t work then either.”',
       recall: [
         {
-          q: 'Everyone says yes to the new planning board. A month later the board is empty, three people said “too busy” and two sessions were missed. Which form of resistance is this?',
+          q: 'In the meeting nobody objected to the new planning board. A month later the board is empty, three people said “too busy” and two sessions were missed. Which form of resistance is this?',
           options: [
-            'Open resistance: objections are said out loud with arguments',
-            'Hidden resistance: the old way is quietly kept alive',
-            'Passive resistance: yes in the meeting and then nothing',
-            'No resistance: people are simply busy with their own work',
+            'Open: people say aloud what they have against it',
+            'Hidden: people quietly carry on with the old board',
+            'Passive: people agree and then do nothing',
+            'No resistance: people are too busy this month to use the board',
           ],
-          answer: 'Passive resistance: yes in the meeting and then nothing',
-          why: 'Agreeing in the room and then not acting is the typical passive form. “Too busy” and missed sessions go with it; “simply busy” is exactly how passive resistance presents itself.',
+          answer: 'Passive: people agree and then do nothing',
+          why: 'Nobody said no, but nothing happens either. “Too busy” and missed sessions go with that. It may really be busy, but an empty board for a whole month is more than that. With hidden resistance you would notice that the old way is still alive. So ask what is holding them back.',
         },
         {
           q: 'Henk, the most experienced setter, says out loud that the planning board is nonsense. Your team proposes keeping him out of the design. Why do you bring him in instead?',
@@ -1113,12 +1113,12 @@ export default {
           q: 'You have put up a board in a workshop on which the team plans its work. Fitter Henk folds his arms: “That is for office people.” You want to know what really bothers him. What do you ask?',
           options: [
             '“What would have to be different for it to be of use to you?”',
-            '“Why are you being difficult, when the rest think it is a good idea?”',
+            '“What do you think of the idea of planning our work together?”',
             '“Do you see why we work with this board, or shall I explain it again?”',
             '“What did the planner tell you about how the board works?”',
           ],
           answer: '“What would have to be different for it to be of use to you?”',
-          why: 'Henk can answer this with something concrete, such as “under a machine I have no time to write”. You can work with that. If you ask why he is being difficult, he will defend himself. And explaining assumes that he does not understand.',
+          why: 'Henk can answer this with something concrete, such as “under a machine I have no time to write”. You can work with that. If you ask about the idea, he says again that it is for office people. And explaining assumes that he does not understand.',
         },
       ],
       practice: [
@@ -1273,15 +1273,15 @@ export default {
           why: 'Managers hear it before their teams, so they can answer questions instead of being surprised. Everyone at once wins if the news leaks within hours anyway; then you brief the managers an hour earlier the same morning.',
         },
         {
-          q: 'On Friday you hear that planners in Zwolle are already saying the weekly planning will be abolished. The decision is not complete yet. What do you do?',
+          q: 'On Friday you hear that planners in Zwolle are already saying the weekly planning will be abolished. Part of the decision is settled, the rest is not. What do you do?',
           options: [
-            'Report the same day what is settled, what is not and when it will be',
-            'Wait until the decision is final and then announce it in one message',
-            'Firmly deny the rumour until the steering group has decided',
-            'Leave the rumour alone; without attention it will die down by itself',
+            'Say today what is settled, what is not and when it will be',
+            'Wait until the rest is settled too and then explain it properly once',
+            'Say that nothing has been decided yet, and ask for patience',
+            'Find out where the rumour comes from, and talk to that person',
           ],
-          answer: 'Report the same day what is settled, what is not and when it will be',
-          why: 'Silence lets the rumour set the story; partial honesty beats it. Firmly denying is risky if the decision later turns out differently.',
+          answer: 'Say today what is settled, what is not and when it will be',
+          why: 'As long as you say nothing, the rumour tells the story. One good explanation later sounds neater, but meanwhile people assume the worst. “Nothing has been decided” is not true, and they will remember that. Who started it does not matter: the planners want to know what is true.',
         },
         {
           q: 'Six team leaders must tell their planners about the new release rule on Monday. How do you best equip them?',
@@ -1299,11 +1299,11 @@ export default {
           options: [
             'Count how many planners opened or forwarded the email with the message',
             'Ask the team leaders whether they passed the message on',
-            'Assume the message landed as long as no complaints come in',
+            'See how many questions and complaints came in during those weeks',
             'Ask a few planners what they remembered and understood of it',
           ],
           answer: 'Ask a few planners what they remembered and understood of it',
-          why: 'What people understood counts, not what you sent. Asking the team leaders shows whether the news was passed on, but not whether it was understood.',
+          why: 'What people understood counts, not what you sent. The team leaders know whether they told it, but not whether it was understood. And few questions can also mean that nobody noticed it.',
         },
       ],
       practice: [
@@ -1834,12 +1834,12 @@ export default {
           hint: 'Think of what happens to the fixed round when all it produces is ticked boxes.',
           options: [
             'Cut it back together to three or four items that he really does daily',
-            'Ask him to fill in the card on Monday for the whole week ahead',
+            'Ask him to hand the card in to you from now on',
             'Introduce a digital app that records the times of the checks',
-            'Accept it, as long as the card is complete at the end of the week and signed',
+            'Explain to him again why the fifteen items are needed',
           ],
           answer: 'Cut it back together to three or four items that he really does daily',
-          why: 'A list that does not fit his working day becomes paperwork; three items that really happen beat fifteen on paper. An app records the behaviour without changing it.',
+          why: 'Fifteen items do not fit in his working day, so the card becomes paperwork. Three that really happen beat fifteen on paper. An app or handing it in every morning shows that he does not do it, but you know that already. And an explanation does not give him more time.',
         },
       ],
       practice: [
@@ -2574,10 +2574,10 @@ export default {
             'Dismiss them, because then the saving is hard straight away',
             'Deploy them on growth, open vacancies or an improvement team',
             'Leave them where they are, so the line has a reserve of operators',
-            'Move them to a temp agency until there is work again',
+            'Spread them over the other shifts, as extra hands',
           ],
           answer: 'Deploy them on growth, open vacancies or an improvement team',
-          why: 'Whoever loses their job through improving stops improving. The money then comes through growth or natural turnover, not through dismissal.',
+          why: 'Whoever loses their job through improving stops improving. In a vacancy or with growth you do earn back their wages, because you would otherwise have hired someone for that. As a reserve or extra hands they still cost the same, and no money comes out of it.',
         },
       ],
       practice: [

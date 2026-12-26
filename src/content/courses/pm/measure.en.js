@@ -1642,9 +1642,9 @@ export default {
       pre: [
         {
           q: 'Three planners assign a delay reason to the same 20 requests. They agree on 12. What do you do?',
-          options: ['Use the majority code for the requests and continue with the analysis on those codes', 'Replace the planners who disagree with the others', 'Add five more codes, so that everybody finds a fit', 'Sharpen the definitions of the reason codes where they differ, and test again'],
+          options: ['Take the reason most of them chose per request, and go on', 'Let the planner with the most experience decide the other 8', 'Add five more codes, so that everybody finds a fit', 'Sharpen the definitions of the reason codes where they differ, and test again'],
           answer: 'Sharpen the definitions of the reason codes where they differ, and test again',
-          why: 'For 8 of the 20 they choose something different, so “late because of the client” doesn’t mean the same to everyone. Work out together where you differ, and try again. More codes only make choosing harder.',
+          why: 'For 8 of the 20 they choose something different, so “late because of the client” doesn’t mean the same to everyone. Following the majority or letting one planner decide hides that, and with the next requests it starts again. More codes only make choosing harder.',
         },
       ],
       parts: [

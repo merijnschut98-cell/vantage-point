@@ -112,15 +112,15 @@ export default {
           why: 'Aan het eind van Define weet iedereen welk probleem je oplost, en dat staat in een projectopdracht. De meting komt in Measure, de geteste oplossing in Improve en het bewezen resultaat in Control.',
         },
         {
-          q: 'Een sponsor wil morgen een planning zien, maar iedereen noemt een ander probleem. Waarom spreek je eerst het probleem af?',
+          q: 'Een sponsor wil morgen een planning zien. Op de afdeling noemt ieder een ander probleem dat het project moet oplossen. Wat doe je eerst?',
           options: [
-            'Een planning kost in het begin te veel tijd en de data ontbreken nog',
-            'Je plant dan mogelijk het verkeerde en merkt dat pas laat',
-            'De sponsor kan na een planning de scope niet meer wijzigen',
-            'Een planning wordt pas goedgekeurd als de eerste fase klaar is',
+            'Een ruwe planning maken en die later bijstellen',
+            'Met de sponsor één probleem kiezen om op te lossen',
+            'Per genoemd probleem een korte planning maken',
+            'Een week uitstel vragen om de planning uit te werken',
           ],
-          answer: 'Je plant dan mogelijk het verkeerde en merkt dat pas laat',
-          why: 'Een plan is zo goed als het probleem waarop het is gebouwd. Stel dat je een jaar aan nieuwe software plant, terwijl het werk vastloopt op vergunningen: dan merk je pas na maanden dat er niets sneller gaat. Een paar gesprekken vooraf voorkomen dat.',
+          answer: 'Met de sponsor één probleem kiezen om op te lossen',
+          why: 'Een plan is zo goed als het probleem waarop het is gebouwd. Stel dat je een jaar aan nieuwe software plant, terwijl het werk vastloopt op vergunningen: dan merk je pas na maanden dat er niets sneller gaat. Een ruwe planning voelt snel, maar je weet dan nog niet waarvoor.',
         },
         {
           q: 'Een netbeheerder verhuist zijn controlekamer. Je lost geen probleem op: de verhuizing moet gewoon goed gaan. Wat er op dag één moet werken, heb je al op een lijst staan. Nu komt de analysefase. Waar kijk je dan vooral naar?',
@@ -2583,15 +2583,15 @@ export default {
           why: 'Het systeem dat telt, is dat waar het cijfer wordt ingevoerd, door iemand die daarvoor verantwoordelijk is, tot een vast afsluitmoment. De andere systemen tonen vaak een kopie. Prijs, koppelingen en gebruik zijn nuttig om te weten, maar beslissen dit niet.',
         },
         {
-          q: 'Voor een project van zes maanden zette je een takenbord op. Het team werkt er graag mee en wil het houden. Over twee weken vertrek je. Wat regel je vóór die tijd als eerste?',
+          q: 'Bij een klant zette je een takenbord op. Het team werkte er graag mee en het abonnement loopt nog. Drie maanden na je vertrek staan er alleen oude kaarten op. Wat is de meest waarschijnlijke oorzaak?',
           options: [
-            'Iemand bij de klant die het bord bijhoudt en betaalt',
-            'Een handleiding, zodat het team het bord zelf kan aanpassen',
-            'Een extra training, zodat het hele team het bord goed kent',
-            'Een abonnement voor een jaar, betaald uit het projectgeld',
+            'Niemand kreeg de taak om het bord bij te houden',
+            'Het team kreeg te weinig training om het bord te gebruiken',
+            'Het bord had te weinig functies voor het dagelijkse werk',
+            'Het team vond een ander soort bord toch prettiger',
           ],
-          answer: 'Iemand bij de klant die het bord bijhoudt en betaalt',
-          why: 'Zonder eigenaar raakt een bord na je vertrek snel verouderd, ook als het team er graag mee werkt. Een handleiding of training zegt niet wie er iets mee moet doen. En een betaald jaar schuift de vraag alleen vooruit: wie betaalt daarna?',
+          answer: 'Niemand kreeg de taak om het bord bij te houden',
+          why: 'Een bord heeft iemand nodig die het bijhoudt. Dat het team er graag mee werkte, regelt dat niet: ieder dacht dat een ander het deed. Een training helpt pas als iemand zich verantwoordelijk voelt. Spreek dus voor je vertrek af wie het bord beheert, en ook wie het betaalt.',
         },
         {
           q: 'Een teamlid stelt voor een AI-assistent in het projectbord de wekelijkse status te laten samenvatten. Veel kaarten zijn maanden niet bijgewerkt. Wat is het verstandigste gebruik?',
@@ -3068,13 +3068,13 @@ export default {
         {
           q: 'Je wilt volgende week een wijziging doorvoeren in een systeem dat de klant dagelijks gebruikt. Wat doe je?',
           options: [
-            'De wijziging in het weekend doorvoeren als niemand aan het werk is',
-            'Het team vragen of ze er last van hebben en daarna beginnen',
+            'De wijziging in het weekend doen, als bijna niemand werkt',
+            'Het team vragen of dinsdag uitkomt, en dan beginnen',
             'De wijziging aanmelden op de wijzigingskalender en een vrij tijdslot afspreken',
-            'De wijziging eerst doorvoeren en pas melden als er een storing komt',
+            'De gebruikers een dag van tevoren mailen, en dan beginnen',
           ],
           answer: 'De wijziging aanmelden op de wijzigingskalender en een vrij tijdslot afspreken',
-          why: 'De kalender zorgt dat niet twee wijzigingen tegelijk de productie raken. Jij plant om hun tijdsloten heen en meldt via hun proces, ook buiten werktijd.',
+          why: 'Op de kalender staan ook de wijzigingen van anderen. Zo gebeuren er niet twee tegelijk. Dat kan ook in het weekend, dus dan meld je het net zo goed. Het team en de gebruikers weten wel of het hun uitkomt, maar niet wat een ander die dag verandert.',
         },
         {
           kind: 'match',

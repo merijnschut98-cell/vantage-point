@@ -257,13 +257,13 @@ export default {
         {
           "q": "In a meeting the engineers use a word you don’t know: “selectivity”. What is usually the best move?",
           "options": [
-            "Nod along and look it up after the meeting, so you don’t slow them down",
-            "Ask them to send a written explanation of the term after the meeting",
-            "Ask: “What does selectivity mean here, and why does it matter for us?”",
-            "Ask a general question about the plan so it isn’t obvious you’re lost"
+            "Note the word, and look it up after the meeting",
+            "Quietly ask the colleague next to you what it means",
+            "Ask: “What does that mean here, and why does it matter?”",
+            "Ask one of the engineers to explain it after the meeting"
           ],
-          "answer": "Ask: “What does selectivity mean here, and why does it matter for us?”",
-          "why": "A short, genuine question costs ten seconds; nodding along means you miss what the next twenty minutes are about. (Selectivity: in a fault, only the protection nearest to it switches off, so the rest of the factory keeps its power.)"
+          "answer": "Ask: “What does that mean here, and why does it matter?”",
+          "why": "Your question costs ten seconds. If you look it up later, you miss what the next twenty minutes are about. If you whisper, you both miss it. (Selectivity: in a fault, only the protection nearest to it switches off, so the rest of the factory keeps its power.)"
         }
       ],
       "parts": [
@@ -381,13 +381,13 @@ export default {
         {
           "q": "In a meeting about a new machine you do not understand a technical choice. You want to ask about it without looking clueless. How do you do that?",
           "options": [
-            "Ask it as a joke, so nobody takes it too seriously",
-            "Ask it by email afterwards, so nobody in the room sees you don’t know",
-            "Say why you ask, and ask what it means for the date or the costs",
-            "Ask the most junior person in the room to ask it for you"
+            "First say that you are no engineer, and then ask your question",
+            "Email your question afterwards to the engineer who made the choice",
+            "Say why you are asking, and what you need it for",
+            "Ask whether someone can explain the whole design again"
           ],
-          "answer": "Say why you ask, and ask what it means for the date or the costs",
-          "why": "Say, for example: “I want to understand the risk. What does this mean for the date?” The group then hears that you are thinking about the project, and that is your role. If you email later, the decision may already be made without you understanding it."
+          "answer": "Say why you are asking, and what you need it for",
+          "why": "Say, for example: “I want to understand the risk. What does this mean for the date?” The group then hears that you are thinking about the project. If you first say you are no engineer, you make yourself small. And if you email later, the decision may already be made."
         },
         {
           "q": "A project leader doesn’t know his experts’ field and often says: “I’m just a layman here.” That sounds humble. How can you tell he is using it as an easy way out?",
@@ -403,13 +403,13 @@ export default {
         {
           "q": "In your first week an engineer shows the plant layout. You notice that two buildings are linked by a very long cable run, and you wonder why. What does a beginner’s mind do?",
           "options": [
-            "Assume the experts have a good reason and stay quiet",
-            "Assume it is a mistake and report the risk to the sponsor",
-            "Ask why out loud, even if the question sounds basic",
-            "Look it up quietly afterwards instead of asking a question"
+            "Assume that the engineers have a good reason for it",
+            "Put it with the risks, as a long cable is vulnerable",
+            "Ask why, however simple that question sounds",
+            "Write it down, and look it up in the drawings later"
           ],
-          "answer": "Ask why out loud, even if the question sounds basic",
-          "why": "Insiders stop seeing what they take for granted, so a basic question asked out loud makes the reason visible."
+          "answer": "Ask why, however simple that question sounds",
+          "why": "People who have worked there for years no longer notice such a cable run. Your question brings the reason to light, or shows that nobody remembers it. There may be a good reason, but you know it once you ask. And a drawing shows how it runs, but not why."
         }
       ],
       "practice": [
@@ -656,13 +656,13 @@ export default {
         {
           "q": "A team member tells you something is delayed. You want people to keep bringing you bad news because they feel safe with you. What do you do?",
           "options": [
-            "Ask first who is to blame for the delay",
-            "Thank them for telling you and ask how you can help",
-            "Tell them to come back with solutions next time",
-            "Say you are disappointed that the bad news came so late"
+            "First find out with her where the delay started and with whom",
+            "Thank her, and ask what you can help with",
+            "Ask her to bring a solution as well next time",
+            "Say it does not matter, and adjust the plan yourself"
           ],
-          "answer": "Thank them for telling you and ask how you can help",
-          "why": "She told you something unpleasant and was not punished, so next time she will come again. If you first ask who is to blame, or demand solutions at once, she will wait next time until there is no other way."
+          "answer": "Thank her, and ask what you can help with",
+          "why": "She brought bad news and got help, so next time she will come again. If you first look for who did it, or ask for a solution, she waits longer. “It does not matter” is kind, but perhaps it does, and then she misses your help."
         }
       ],
       "practice": [
@@ -1380,13 +1380,13 @@ export default {
         {
           "q": "Your team pretends the project has already failed and thinks of the causes. This gives you more reasons than simply looking ahead: about 30% in a 1989 study. Now there are 25 notes on the wall. What do you do with them?",
           "options": [
-            "Put the whole pile in the plan: the more, the better",
+            "Put a measure in the plan for the whole pile",
             "Pick the most serious ones and agree who does what about them",
-            "Throw them away, as the session was mainly good for the mood",
-            "Keep them for the review at the end of the project"
+            "Pick the reasons that appear on the notes most often",
+            "Keep them, and check halfway which ones come true"
           ],
           "answer": "Pick the most serious ones and agree who does what about them",
-          "why": "Many notes don’t make the project safer yet: the researchers counted how many reasons people gave, not how good those were. So choose what would really hurt and give it an owner. If you keep it all for the end, it is too late to do anything about it."
+          "why": "Choose what would really hurt and give it an owner. A reason that is named often need not be the worst. If you do something about 25 notes, nothing gets enough attention. And if you wait until halfway, it is too late for some."
         },
         {
           "q": "Which is the strongest evidence that a scanner works on the line?",
@@ -1672,10 +1672,10 @@ export default {
             "Treat it as the best case and ask what would stretch it",
             "Accept it, since the supplier knows the work",
             "Round it up to five weeks and leave it at that",
-            "Ask the supplier to repeat it at the next meeting"
+            "Ask the supplier to confirm the four weeks on paper"
           ],
           "answer": "Treat it as the best case and ask what would stretch it",
-          "why": "Something almost always goes wrong: someone is ill, or a test fails. So ask what could make it longer and by how many weeks. If you make it five weeks yourself, that is just a guess too."
+          "why": "Something almost always goes wrong: someone is ill, or a test fails. So ask what could make it longer and by how many weeks. Five weeks is just a guess too. And four weeks on paper are still four weeks if nothing goes wrong."
         }
       ],
       "practice": [
@@ -2126,13 +2126,13 @@ export default {
         {
           "q": "An expert does work whose content you cannot judge. What do you check instead?",
           "options": [
-            "The expert’s CV and the references from his last three projects",
-            "Nothing more; trust is enough with a good expert",
+            "Whether he did this work well before on another project",
+            "Whether he is on schedule and has enough hours for the work",
             "The results, and that a qualified second person checked them",
-            "The work itself, step by step, as far as you can follow it"
+            "The steps of his work, as far as you can follow them"
           ],
           "answer": "The results, and that a qualified second person checked them",
-          "why": "You can’t see whether a calculation is right. You can see whether the machine does what was agreed, and whether another professional has checked the work. So ask who that was and when. A nice CV says something about the past, not about this work."
+          "why": "You can’t see whether a calculation is right. You can see whether the machine does what was agreed, and whether another professional has checked the work. So ask who that was and when. A good earlier project says something about then, and being on schedule does not mean it is right."
         },
         {
           "q": "An expert has written the control software of a machine. You ask for the four-eyes principle. What has to happen then?",
@@ -3414,11 +3414,11 @@ export default {
           "options": [
             "Start with an apology, so people do not feel passed over",
             "Say it calmly and clearly, without “sorry” or “perhaps”",
-            "Keep it a little vague, so you can still change course later",
+            "Name the drawbacks first, so they see that you are honest",
             "Let the expert announce it, because they believe him sooner"
           ],
           "answer": "Say it calmly and clearly, without “sorry” or “perhaps”",
-          "why": "People hear from your tone whether the decision stands. If you say sorry or perhaps, they think it is still open and the discussion starts again. Answering questions is fine, of course. If you still have doubts yourself, settle them before you announce it."
+          "why": "People hear from your tone whether the decision stands. If you start with sorry or with the drawbacks, they think it is still open and the discussion starts again. You can answer questions after that. If you still have doubts yourself, settle them before you announce it."
         },
         {
           "q": "A team has postponed a choice between two tools for three weekly meetings. The choice can be undone later at little cost. Which question helps most?",
@@ -3682,11 +3682,11 @@ export default {
           "options": [
             "One technical report for the whole group, so the facts stay identical",
             "The same facts for each group, in its own terms",
-            "The director, who will pass it on to the others",
-            "Each group the facts it happens to ask about"
+            "First to the director, who then tells the others",
+            "A different part for each group, so nobody worries needlessly"
           ],
           "answer": "The same facts for each group, in its own terms",
-          "why": "The director wants to hear the new date and the costs, an operator what changes on his shift. The story is the same, only the words differ. In one technical report each has to search for what matters to him."
+          "why": "The director wants to hear the new date and the costs, an operator what changes on his shift. The story is the same, only the words differ. If each group gets a different part, they start comparing and no longer trust you."
         }
       ],
       "practice": [

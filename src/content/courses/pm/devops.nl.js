@@ -2507,13 +2507,13 @@ export default {
         {
           q: 'Grote websites geven een nieuwe versie eerst aan 5% van hun bezoekers en letten dan op fouten. Een fabriek met 40 gebruikers wil dat ook. Waarom werkt dat daar slecht?',
           options: [
-            'Zo’n aanpak werkt bij telefoons, niet bij computers in een fabriek',
-            'Met 40 gebruikers is er geen geld voor een nieuwe versie',
-            'De fabriek kan maar één versie van het programma tegelijk gebruiken',
+            'In een fabriek merk je een fout pas na een paar weken',
+            'De andere 38 mensen moeten dan te lang op de versie wachten',
+            'Een fabriek kan een nieuwe versie niet meer terugdraaien',
             'Twee mensen gebruiken het programma te weinig om fouten te vinden',
           ],
           answer: 'Twee mensen gebruiken het programma te weinig om fouten te vinden',
-          why: '5% van 40 is twee mensen. Blijft het een uur stil, dan weet je nog niets: misschien deden die twee net iets anders. Neem liever één hele lijn of ploeg. Dan komt het gewone werk voorbij en houd je de schade toch klein.',
+          why: '5% van 40 is twee mensen. Blijft het een uur stil, dan weet je nog niets: misschien deden die twee net iets anders. Dat de rest even wacht, is juist de bedoeling. Neem liever één hele lijn of ploeg. Dan komt het gewone werk voorbij en houd je de schade toch klein.',
         },
         {
           kind: 'match',
