@@ -18,7 +18,7 @@ export default {
     },
     parts: [
       [L('Telefoon', 'Phone'), L('Je tikt op een link; je telefoon stuurt een verzoek.', 'You tap a link; your phone sends a request.')],
-      [L('Mast of wifi', 'Mast or wifi'), L('Vangt het signaal van je telefoon op. Dit stuk is draadloos.', 'Picks up the signal from your phone. This stretch is wireless.')],
+      [L('Mast of wifi', 'Mast or wifi'), L('Dit stuk is draadloos: een antenne vangt je signaal op.', 'This stretch is wireless: an antenna picks up your signal.')],
       [L('Kabels', 'Cables'), L('Meestal de langste weg, via je aanbieder.', 'Usually the longest way, via your provider.')],
       [L('Server', 'Server'), L('Bewaart de site en stuurt de pagina terug.', 'Stores the site and sends the page back.')],
     ],
