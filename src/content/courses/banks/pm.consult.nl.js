@@ -177,7 +177,7 @@ export default {
       level: 1,
       source: { lesson: 'pm.consult.trust', quote: 'Of je doet wat je zegt, op het moment dat je het zei.' },
       kind: 'match',
-      q: 'Na je eerste maand geeft een klant je vier opmerkingen. Elke opmerking laat zien waarom ze je meer of minder vertrouwt. Welke reden hoort erbij?',
+      q: 'Na je eerste maand geeft een klant je vier opmerkingen. Waarom vertrouwt ze je meer, of juist minder?',
       pairs: [
         [ '“Ik kreeg je notities ’s avonds, zoals je had gezegd.”', 'Betrouwbaarheid: je houdt je aan je woord' ],
         [ '“Onze controller vroeg flink door, en je had goede antwoorden.”', 'Geloofwaardigheid: je kent je vak' ],
@@ -680,13 +680,13 @@ export default {
       source: { lesson: 'pm.consult.scale', quote: 'Het deel van je omzet dat van je grootste klant komt.' },
       q: 'Je werkt voor jezelf. Van je €210.000 omzet komt €84.000 van je grootste klant en €60.000 van de tweede. Een vuistregel zegt: hooguit een derde van je omzet bij één klant. Wat doe je?',
       options: [
-        'Het zo laten, want geen klant betaalt meer dan de helft',
-        'Bij beide klanten minder werken, want samen zijn ze 69%',
+        'Het zo laten, want beide klanten blijven onder die grens',
+        'Bij beide klanten minder werken, want ze zitten er allebei boven',
         'Je prijs bij de grootste klant verhogen, nu hij je nodig heeft',
-        'Werk bij anderen zoeken, want je grootste klant is 40%'
+        'Werk bij anderen zoeken, want één klant zit er ruim boven'
       ],
-      answer: 'Werk bij anderen zoeken, want je grootste klant is 40%',
-      why: '€84.000 van €210.000 is 40%, dus meer dan een derde. Valt die klant weg, dan mis je bijna de helft van je inkomen. Dan durf je hem ook minder goed tegen te spreken. De tweede klant blijft onder een derde. Een hogere prijs maakt je juist nog afhankelijker.'
+      answer: 'Werk bij anderen zoeken, want één klant zit er ruim boven',
+      why: 'Een derde van €210.000 is €70.000. De tweede klant blijft daar met €60.000 onder, je grootste klant zit er met €84.000 boven. Valt die weg, dan mis je 40% van je omzet, en je durft hem ook minder goed tegen te spreken. Een hogere prijs maakt je juist nog afhankelijker.'
     },
     {
       id: 'b41',

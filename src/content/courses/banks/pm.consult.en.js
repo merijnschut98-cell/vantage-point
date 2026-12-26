@@ -135,7 +135,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.bid', quote: 'The chance of a risk times the extra days it would cost.' },
       kind: 'mc',
-      q: 'You offer two fixed-price jobs. Job 1 has a 30% chance of running 12 days over. Job 2 has a 25% chance of 8 days, a 50% chance of 3 and a 10% chance of 15. Which job needs more extra days on average?',
+      q: 'You offer two fixed-price jobs. Job 1 has a 30% chance of running 12 days over. Job 2 has a 25% chance of 8 extra days, a 50% chance of 3 and a 10% chance of 15. For which job do you count on more extra days on average?',
       options: [
         'For job 1, by 3.6 days',
         'For job 2, by 14 days',
@@ -183,7 +183,7 @@ export default {
       level: 1,
       source: { lesson: 'pm.consult.trust', quote: 'Whether you do what you say, when you said it.' },
       kind: 'match',
-      q: 'After your first month a client gives you four remarks. Each remark shows why she trusts you more or less. Which reason goes with it?',
+      q: 'After your first month a client gives you four remarks. Why does she trust you more, or less?',
       pairs: [
         [ '“I got your notes in the evening, as you had said.”', 'Reliability: you keep your word' ],
         [ '“Our controller asked tough questions, and you had good answers.”', 'Credibility: you know your trade' ],
@@ -245,7 +245,7 @@ export default {
       ],
       answer: 'Fixing the fault yourself and explaining afterwards what you did',
       close: 'Building a solution together with the branch managers and the IT team',
-      why: 'There is no time and only you know the system. Then fixing it yourself is fastest, and with your explanation the chain can do it next time. Building together wins if you have weeks, because then they learn more. The IT manager does not know the cause, so his list does not help you.'
+      why: 'It is urgent and only you know the system. Then fixing it yourself is fastest, and with your explanation the chain can do it next time. Building together wins if you have weeks, because then they learn more. The IT manager does not know the cause, so his list does not help you.'
     },
     {
       id: 'b15',
@@ -303,7 +303,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.consult.humble', quote: 'A changing problem with many causes and no single fix (Schein).' },
       kind: 'all',
-      q: 'Five clients ask you a question. Sometimes you can look up the answer. Sometimes the problem keeps shifting, and a small trial teaches you more. For which questions do you start with a trial? Select all that apply.',
+      q: 'Sometimes you can work out the answer. Sometimes the problem keeps shifting, and a small trial teaches you more. For which client questions do you start with a trial? Select all that apply.',
       options: [
         '“This machine gets too hot in the afternoon. What is the cause?”',
         '“How do we merge two customer service teams? The goal is not settled yet.”',
@@ -531,16 +531,16 @@ export default {
       level: 1,
       source: { lesson: 'pm.consult.account', quote: 'A problem close to the one you solved, which you saw while doing the work.' },
       kind: 'all',
-      q: 'You are shortening the changeover time in a dairy plant. You notice that the stock figures of the cold store are wrong too, but that is not part of your assignment. How do you raise it politely? Select all that apply.',
+      q: 'You are shortening the changeover time in a dairy plant. You notice that the stock figures of the cold store are wrong too, but that is not your assignment. How do you raise it politely? Select all that apply.',
       options: [
-        'Mention it briefly at the close and ask if they want to discuss it',
+        'Mention it briefly at the close and ask if they want to talk',
         'Suggest halfway that your assignment is extended',
         'Write a short paragraph in the final report, with what you saw',
         'Repeat it in the weekly meeting until there is a project',
         'Work it out in the evenings and give the result as a present'
       ],
       answers: [
-        'Mention it briefly at the close and ask if they want to discuss it',
+        'Mention it briefly at the close and ask if they want to talk',
         'Write a short paragraph in the final report, with what you saw'
       ],
       why: 'The client benefits if you report it. Do that once, when the current work is finished, and let him choose. If you ask for more work halfway through or keep bringing it up, it looks like selling. A present costs you evenings nobody asked for.'
@@ -611,7 +611,7 @@ export default {
       level: 3,
       source: { lesson: 'pm.consult.thought', quote: 'A claim about a problem that people could disagree with.' },
       kind: 'all',
-      q: 'You write articles so that clients see how you think. That works best with a point of view: something a reader can also disagree with. Which titles are a point of view? Select all that apply.',
+      q: 'You write articles so that clients see how you think. A point of view works best: something a reader can also disagree with. Which titles are a point of view? Select all that apply.',
       lintOk: 'a title that sounds like an opinion and that nobody can disagree with, which is the mistake the lesson warns about',
       options: [
         '“Waiting times drop faster if the ward plans the discharge itself”',
@@ -689,13 +689,13 @@ export default {
       source: { lesson: 'pm.consult.scale', quote: 'The share of your revenue that comes from your biggest client.' },
       q: 'You work for yourself. Of your €210,000 in sales, €84,000 comes from your biggest client and €60,000 from the second. A rule of thumb says: at most a third of your sales from one client. What do you do?',
       options: [
-        'Leave it, because no client pays more than half',
-        'Work less for both clients, because together they are 69%',
+        'Leave it, because both clients stay below that limit',
+        'Work less for both clients, because they are both above it',
         'Raise your price for the biggest client, now that he needs you',
-        'Look for work elsewhere, because your biggest client is 40%'
+        'Look for work elsewhere, because one client is well above it'
       ],
-      answer: 'Look for work elsewhere, because your biggest client is 40%',
-      why: '€84,000 out of €210,000 is 40%, so more than a third. If that client leaves, you lose almost half your income. That also makes it harder to contradict him. The second client stays below a third. A higher price makes you even more dependent.'
+      answer: 'Look for work elsewhere, because one client is well above it',
+      why: 'A third of €210,000 is €70,000. The second client stays below that with €60,000, your biggest client is above it with €84,000. If that client leaves, you lose 40% of your sales, and it is also harder to contradict him. A higher price makes you even more dependent.'
     },
     {
       id: 'b41',
