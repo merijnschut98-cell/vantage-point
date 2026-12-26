@@ -81,11 +81,13 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
   let side = 'front';
   let face = h('div', { class: 'fc-face fc-front' }); // the side that is, or is about to be, on the card
   const host = h('div', { class: 'fc' }, face);
-  // A reply card keeps one live region, so a screen reader hears each new line as it appears; the others say
-  // once that a take runs. Neither turns with the card.
-  const live = h('p', { class: reply ? 'sr-only reply-live' : 'sr-only voice-live', 'aria-live': 'polite' });
-  root.append(host, live);
-  let redo = false; // he said it aloud and turned the card back: the front again, done as he was
+  root.append(host);
+  // A reply card keeps one live region, so a screen reader hears each new line as it appears. It does not turn with
+  // the card. The others have none: that a take runs is heard from the focus, which goes to Stop; more words would go
+  // into the microphone.
+  const live = h('p', { class: 'sr-only reply-live', 'aria-live': 'polite' });
+  if (reply) root.append(live);
+  let redo = false; // he said it aloud and turned the card back: the front stays, also during a take, done as he was
   let swapped = 0; // when the buttons last changed places without a tap on them: the card turned, or a take ended
   let freshAt = 0; // when the line on screen came
   let turn = 0; // the line on screen
@@ -214,11 +216,18 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
     release();
     restart();
     notice = t('voiceStopped');
+    swapped = Date.now(); // Record is back where Stop was
     draw();
   }
   const onHidden = () => { if (document.visibilityState === 'hidden') interrupt(); };
   document.addEventListener('visibilitychange', onHidden);
-  const dropUrl = () => { if (url) { URL.revokeObjectURL(url); url = null; } };
+  // The take is gone: also from the player, which would play on under the next card and keep the sound in memory.
+  const dropUrl = () => {
+    if (!url) return;
+    for (const a of root.querySelectorAll('audio')) { try { a.pause(); a.removeAttribute('src'); a.load(); } catch { /* no player */ } }
+    URL.revokeObjectURL(url);
+    url = null;
+  };
   const cleanup = () => { disposed = true; stopVoice(); speaking = false; document.removeEventListener('visibilitychange', onHidden); release(); dropUrl(); };
   const changed = () => { if (disposed) return; draw(); onChange(isDone()); };
   // Nothing came of the take: the card does not turn, it buzzes, and the front says why.
@@ -266,7 +275,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
       } else { notice = t('voiceTooShort'); restart(); refuse(); }
     } catch {
       if (disposed) return;
-      analysis = null; tier = 'self'; notice = t('voiceDecodeFail');
+      analysis = null; tier = 'self'; notice = t('voiceDecodeFail'); swapped = Date.now();
     } finally {
       busy = false;
       if (ctx) { try { Promise.resolve(ctx.close()).catch(() => {}); } catch { /* closed */ } }
@@ -274,11 +283,13 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
     changed();
   }
 
+  // "I said it" comes where Record was: a claim, so not for the second tap of a double tap.
+  const noMic = () => { tier = 'self'; notice = t('voiceNoMic'); swapped = Date.now(); changed(); };
+
   async function record() {
     if (busy || disposed) return;
     busy = true;
     notice = '';
-    redo = false;
     const mine = epoch;
     let s;
     try {
@@ -286,7 +297,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
       s = await navigator.mediaDevices.getUserMedia({ audio: { echoCancellation: false, noiseSuppression: false, autoGainControl: false } });
     } catch {
       if (mine !== epoch) return;
-      busy = false; tier = 'self'; notice = t('voiceNoMic'); changed(); return;
+      busy = false; noMic(); return;
     }
     if (disposed || mine !== epoch) { stopTracks(s); return; }
     if (document.visibilityState === 'hidden') { stopTracks(s); busy = false; draw(); return; }
@@ -318,12 +329,11 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
       };
       rec.start();
     } catch {
-      release(); busy = false; tier = 'self'; notice = t('voiceNoMic'); changed(); return;
+      release(); busy = false; noMic(); return;
     }
     recStart = Date.now();
     movedAt = recStart;
     recording = true;
-    if (!reply) live.textContent = t('roundRuns');
     stayAwake(mine);
     if (voiceOn) mutedFrom = 0;
     if (byEar() && heard !== 0 && peek !== 0) hear(true); // he starts without having heard the line
@@ -382,12 +392,13 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
   }
 
   // "I said it out loud": a quiet text (a tap by mistake is a claim), it turns the card to a back without a take.
-  const saidButton = (f) => h('button', { type: 'button', class: 'btn btn-quiet voice-said', 'data-f': f, onclick: () => { said = true; redo = false; changed(); } }, t('voiceSaidIt'));
+  const saidButton = (f) => h('button', { type: 'button', class: 'btn btn-quiet voice-said', 'data-f': f, onclick: () => { said = true; redo = false; swapped = Date.now(); changed(); } }, t('voiceSaidIt'));
 
   function again() {
+    if (speaking) { stopVoice(); settle(sayNo); } // the phone still read a line
     if (!analysis) { redo = true; restart(); draw(); return; } // said aloud: nothing is taken back
     analysis = null;
-    if (reply) { if (speaking) { stopVoice(); settle(sayNo); } restart(); said = false; }
+    if (reply) { restart(); said = false; }
     if (piece) { said = false; for (const id of Object.keys(answers)) delete answers[id]; }
     redo = true;
     dropUrl();
@@ -453,7 +464,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
       if (reply && v.after) kids.push(h('div', { class: 'voice-notes voice-after' }, h('p', { class: 'reply-who' }, t('replyAfter')), h('p', { lang: app.lang }, v.after)));
       kids.push(h('div', { class: 'voice-checks' }, h('h3', { class: 'small' }, t('voiceCheckTitle')), v.check.map(chooseBox)));
     }
-    kids.push(h('button', { type: 'button', class: 'btn btn-quiet small voice-again', 'data-f': 'again', onclick: again }, t('voiceAgain')), privacy());
+    kids.push(h('button', { type: 'button', class: 'btn btn-quiet small voice-again', 'data-f': 'again', onclick: again }, t(analysis ? 'voiceAgain' : 'voiceSayAgain')), privacy());
     return kids;
   }
 
@@ -470,7 +481,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
     if (disposed) return;
     // On the deck a swipe off the card ends the part: while a take runs, a finger on it is not a swipe.
     if (recording) root.setAttribute('data-no-swipe', '');
-    else { root.removeAttribute('data-no-swipe'); if (!reply) live.textContent = ''; }
+    else root.removeAttribute('data-no-swipe');
     const next = analysis || spoken() ? 'back' : 'front';
     const active = document.activeElement;
     const at = active && active !== root && inside(active) ? active.getAttribute('data-f') : null;

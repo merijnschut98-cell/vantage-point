@@ -196,6 +196,25 @@ test('a whole exchange: one recording, the read line muted and cut out, delays s
   vp.cleanup();
 });
 
+test('said aloud, the last line read out on the back, and "say it again": the voice stops and the first line is not taken for heard', async () => {
+  reset();
+  env.deny = true;
+  const vp = mk(mkApp(), LINES.slice(0, 2));
+  btn(vp, t('replyStart')).click();
+  await wait(TAPS);
+  btn(vp, t('replyNext')).click();
+  await wait(TAPS);
+  btn(vp, t('voiceSaidIt')).click();
+  btn(vp, t('replyHear')).click();
+  assert.equal(env.speaking, true);
+  btn(vp, t('voiceSayAgain')).click();
+  assert.equal(env.speaking, false);
+  await wait(ECHO_TAIL_MS + 100);
+  assert.deepEqual(shown(vp), [LINES[0]]);
+  assert.equal(btn(vp, t('replyHear')).getAttribute('aria-disabled'), null);
+  vp.cleanup();
+});
+
 test('"Done" while the phone is still reading stops the voice', async () => {
   reset();
   env.samples = quiet(3);

@@ -7,7 +7,7 @@ import { translator } from '../src/i18n.js';
 import { defaultState } from '../src/core/storage.js';
 import nl from '../src/content/prompts.nl.js';
 
-installFakeDom();
+const { FakeElement } = installFakeDom();
 const SR = 16000;
 function speech(seconds = 5) {
   const x = new Float32Array(SR * seconds);
@@ -126,15 +126,74 @@ test('the second tap of a double tap on Record does not stop the take; a key pre
   w.vp.cleanup();
 });
 
-test('while the take runs the card cannot be swiped and says once that it records', async () => {
+test('while the take runs the card cannot be swiped; nothing is read out into the microphone but the button that has the focus', async () => {
   const w = world();
+  const old = FakeElement.prototype.focus;
+  FakeElement.prototype.focus = function focus() { document.activeElement = this; };
+  w.btn(t('voiceRecord')).focus();
   await w.press(t('voiceRecord'));
+  FakeElement.prototype.focus = old;
   assert.equal(w.vp.el.getAttribute('data-no-swipe'), '');
-  assert.equal(w.vp.el.querySelector('.voice-live').textContent, t('roundRuns'));
+  assert.equal(document.activeElement, w.btn(t('voiceStop')), 'a screen reader hears "Stop": the take runs');
+  document.activeElement = null;
+  assert.equal(w.vp.el.querySelectorAll('[aria-live]').length, 0);
   await w.press(t('voiceStop'), 40);
   assert.equal(w.vp.el.getAttribute('data-no-swipe'), null);
-  assert.equal(w.vp.el.querySelector('.voice-live').textContent, '');
   w.vp.cleanup();
+});
+
+test('too quiet, said aloud, recorded again: the front stays on the card, with Stop, while the take runs', async () => {
+  const w = world();
+  env.samples = speech(5).map((v, i) => (i < SR * 2 ? v : 0));
+  await take(w);
+  await wait(TURN);
+  await w.press(t('voiceSaidIt'), 40);
+  assert.ok(tap(w.vp.el), 'the self-check came where "I said it" was');
+  await w.press(t('voiceAgain'), TURN);
+  await w.press(t('voiceRecord'), TURN);
+  assert.ok(!w.isBack(), 'he can still see what he says');
+  assert.ok(w.btn(t('voiceStop')), 'and he can stop the microphone');
+  env.samples = speech();
+  await w.press(t('voiceStop'), 40);
+  await wait(TURN);
+  assert.ok(w.isBack());
+  assert.ok(w.face().querySelector('.take-strip'));
+  assert.equal(w.app.state.voiceLog.length, 2);
+  w.vp.cleanup();
+});
+
+test('listening back stops at once when he turns the card back or leaves it', async () => {
+  for (const leave of [(w) => w.btn(t('voiceAgain')).click(), (w) => w.vp.cleanup()]) {
+    const w = world();
+    await take(w);
+    await wait(TURN);
+    const audio = w.face().querySelector('.voice-audio');
+    const did = [];
+    audio.pause = () => did.push('pause');
+    audio.load = () => did.push('load');
+    leave(w);
+    assert.deepEqual(did, ['pause', 'load'], 'the sound is off');
+    assert.equal(audio.getAttribute('src'), null, 'and the element no longer holds the take');
+    w.vp.cleanup();
+  }
+});
+
+test('a refused or a taken microphone changes the button under his thumb: the second tap of a double tap is not for the new one', async () => {
+  const w = world();
+  env.deny = true;
+  await w.press(t('voiceRecord'));
+  assert.ok(tap(w.vp.el, 2), '"I said it" is a claim');
+  await wait(520);
+  assert.ok(!tap(w.vp.el, 1));
+  w.vp.cleanup();
+  const v = world();
+  await v.press(t('voiceRecord'));
+  document.visibilityState = 'hidden';
+  document.dispatchEvent('visibilitychange');
+  document.visibilityState = 'visible';
+  assert.ok(v.btn(t('voiceRecord')), 'the take is thrown away');
+  assert.ok(tap(v.vp.el), 'a tap on Stop does not open the microphone again');
+  v.vp.cleanup();
 });
 
 test('no microphone: a quiet "I said it" turns to a back without a strip; "again" turns it to the front and nothing is taken back', async () => {
@@ -146,10 +205,11 @@ test('no microphone: a quiet "I said it" turns to a back without a strip; "again
   await w.press(t('voiceSaidIt'), TURN);
   assert.ok(w.isBack());
   assert.equal(w.face().querySelector('.fc-title').textContent, t('voiceBackSaid'));
+  assert.equal(w.btn(t('voiceAgain')), undefined, 'nothing was recorded, so nothing is recorded again');
   assert.equal(w.face().querySelector('.take-strip'), null);
   w.btn(t('voiceYes')).click();
   assert.equal(w.vp.isDone(), true);
-  await w.press(t('voiceAgain'), TURN);
+  await w.press(t('voiceSayAgain'), TURN);
   assert.ok(!w.isBack());
   assert.equal(w.vp.isDone(), true, 'the lock stays as it was');
   await w.press(t('voiceSaidIt'), TURN);
@@ -168,7 +228,7 @@ test('a reply without a microphone: line by line, turn, again from the first lin
   await w.press(t('voiceSaidIt'), TURN);
   assert.ok(w.isBack());
   assert.equal(w.face().querySelectorAll('.reply-line').length, 2, 'the whole exchange');
-  await w.press(t('voiceAgain'), TURN);
+  await w.press(t('voiceSayAgain'), TURN);
   assert.ok(!w.isBack());
   assert.equal(w.face().querySelectorAll('.reply-line').length, 1);
   await w.press(t('replyNext'), 40);

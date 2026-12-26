@@ -1280,6 +1280,8 @@ const replySection = (width, { scheme = 'light', reduced = false, big = false, d
     await look('before the start', 'start');
     if (denied) {
       await btn('Start en antwoord').click();
+      await btn('Volgende zin').waitFor();
+      await page.waitForTimeout(600); // the button came where Start was: no tap at once
       await btn('Volgende zin').click();
       await btn('Volgende zin').click();
       check(await page.locator('.reply-text').count() === 3, 'without a microphone all lines can be read');
