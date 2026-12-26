@@ -703,7 +703,7 @@ export default {
       said: 'Wat engineers zeggen: “Bèta 2,3 op vijf storingen? Laat me eerst het interval zien, dan pas een vervanginterval.”',
       recall: [
         {
-          q: 'Je zet uit bij welke leeftijd welk deel van de onderdelen kapot is. Op Weibull-papier wordt dat een rechte lijn. Bèta zegt hoe dicht de storingen rond één leeftijd zitten, èta is een leeftijd waarop de meeste kapot zijn. Waar lees je ze af?',
+          q: 'Je zet per leeftijd uit welk deel van de onderdelen kapot is. Op Weibull-papier wordt dat een rechte lijn. Bèta zegt hoe dicht storingen bijeen zitten, èta is een leeftijd waarop de meeste kapot zijn. Waar lees je ze af?',
           options: [
             'Bèta bij 63,2% kapot, èta aan hoe steil de lijn loopt',
             'Bèta aan hoe steil de lijn loopt, èta bij 63,2% kapot',
@@ -1556,7 +1556,7 @@ export default {
           why: 'De ingreep levert niet het hele risico op, maar alleen het deel dat verdwijnt. En risico telt per jaar, terwijl je de prijs in één keer betaalt. Smeer die dus uit over de jaren dat de ingreep werkt. Is het verdwenen risico hoger, dan loont het.',
         },
         {
-          q: 'Een veiligheidsrisico ligt boven de grens van het bedrijf. Een maatregel kost €60.000 per jaar en haalt voor €45.000 per jaar aan risico weg. Het bedrijf volgt het ALARP-principe voor veiligheid. Wat betekent dat hier?',
+          q: 'Een veiligheidsrisico ligt net onder de grens van het bedrijf. Een maatregel kost €60.000 per jaar en haalt voor €45.000 per jaar aan risico weg. Het bedrijf volgt het ALARP-principe voor veiligheid. Wat betekent dat hier?',
           hint: 'De L staat voor low en de P voor practicable. Wanneer mag een bedrijf stoppen met verder verlagen?',
           options: [
             'Niet doen, want de maatregel kost meer dan hij oplevert',
@@ -1565,7 +1565,7 @@ export default {
             'Wel doen, want de kosten zijn niet buiten verhouding',
           ],
           answer: 'Wel doen, want de kosten zijn niet buiten verhouding',
-          why: 'Bij veiligheid stop je niet zodra een maatregel meer kost dan hij oplevert, maar pas als de kosten grof onevenredig zijn. Dat is hier niet zo, en laten liggen betekent dat mensen gevaar blijven lopen. Bij een gewone investering zou je dit niet doen. Nul risico vraagt ALARP niet.',
+          why: 'Ook onder de grens ga je bij veiligheid door, tot de kosten grof onevenredig zijn. Dat is hier niet zo, en laten liggen betekent dat mensen gevaar blijven lopen. Een gewone investering zou je zo niet doen. Boven de grens moet het risico hoe dan ook omlaag. Nul risico vraagt ALARP niet.',
         },
         {
           q: 'Van een transformator heb je de olietests en de leeftijd. Daaruit heb je de kans geschat dat hij volgend jaar uitvalt. Nu wil je het risico weten, om te bepalen of hij voorgaat. Wat zoek je nog uit?',
@@ -2389,9 +2389,9 @@ export default {
           q: 'De directie van een netbeheerder wil minder uitval. Het team voor pompen en het team voor kabels hebben elk een eigen plan, maar niemand kan zeggen hoeveel elk plan aan dat doel bijdraagt. Welk document mist er?',
           hint: 'Wat staat er nu tussen het doel van de directie en het werk van de teams?',
           options: [
-            'Een register met de staat en de uitval van de assets',
-            'Een berekening van de levensduurkosten per vervanging',
-            'Een certificaat dat het beheer aan de norm voldoet',
+            'Een register dat per asset de staat en de uitval bijhoudt',
+            'Een berekening die per vervanging de levensduurkosten optelt',
+            'Een norm die per soort asset het onderhoud voorschrijft',
             'Een plan dat het doel vertaalt naar keuzes per soort asset',
           ],
           answer: 'Een plan dat het doel vertaalt naar keuzes per soort asset',

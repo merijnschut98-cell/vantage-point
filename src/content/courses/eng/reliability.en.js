@@ -698,7 +698,7 @@ export default {
       said: 'What engineers say: “Beta 2.3 on five failures? Show me the interval before you show me a replacement interval.”',
       recall: [
         {
-          q: 'You plot at which age which share of the parts has failed. On Weibull paper that becomes a straight line. Beta tells how closely the failures sit around one age, eta is an age at which most have failed. Where do you read them off?',
+          q: 'You plot per age what share of the parts has failed. Weibull paper makes this straight. Beta tells how close together the failures sit, eta is an age at which most have failed. Where do you read them off?',
           options: [
             'Beta at 63.2% failed, eta from how steep the line is',
             'Beta from how steep the line is, eta at 63.2% failed',
@@ -1551,7 +1551,7 @@ export default {
           why: 'The intervention does not bring in the whole risk, just the part that disappears. And risk counts per year, while you pay the price at once. So spread that price over the years the intervention works. If the risk removed is higher, it pays off.',
         },
         {
-          q: 'A safety risk is above the company\'s limit. A measure costs €60,000 a year and removes €45,000 a year in risk. The company follows the ALARP principle for safety. What does that mean here?',
+          q: 'A safety risk is just below the company\'s limit. A measure costs €60,000 a year and removes €45,000 a year in risk. The company follows the ALARP principle for safety. What does that mean here?',
           hint: 'The L stands for low and the P for practicable. When may a company stop lowering it further?',
           options: [
             'Do not do it, because the measure costs more than it brings',
@@ -1560,10 +1560,10 @@ export default {
             'Do it, because the costs are not out of proportion',
           ],
           answer: 'Do it, because the costs are not out of proportion',
-          why: 'With safety you do not stop as soon as a measure costs more than it brings, but only when the costs are grossly disproportionate. That is not so here, and leaving it means that people stay in danger. For an ordinary investment you would not do this. ALARP does not ask for zero risk.',
+          why: 'With safety you carry on below the limit too, until the costs are grossly disproportionate. That is not so here, and leaving it means that people stay in danger. An ordinary investment you would not make like this. Above the limit the risk has to come down in any case. ALARP does not ask for zero risk.',
         },
         {
-          q: 'For a transformer you have the oil tests and its age. From those you estimated the chance that it fails next year. Now you want to know the risk, to decide whether it goes first. What do you still find out?',
+          q: 'For a transformer you have the oil tests and its age. From those you estimated the chance that it fails next year. Now you want the risk, to decide whether it goes first. What do you still find out?',
           hint: 'Risk has two parts. About which part do oil and age say nothing?',
           options: [
             'How fast the oil got worse since the previous oil test',
@@ -2380,9 +2380,9 @@ export default {
           q: 'The management of a grid operator wants fewer outages. The team for pumps and the team for cables each have their own plan, but nobody can say how much each plan contributes to that goal. Which document is missing?',
           hint: 'What stands between the goal of management and the work of the teams now?',
           options: [
-            'A register with the condition and outages of the assets',
-            'A calculation of the life cycle cost per replacement',
-            'A certificate that the management meets the standard',
+            'A register that tracks condition and outages per asset',
+            'A calculation that adds up life cycle cost per replacement',
+            'A standard that prescribes maintenance per kind of asset',
             'A plan that turns the goal into choices per kind of asset',
           ],
           answer: 'A plan that turns the goal into choices per kind of asset',
@@ -3259,7 +3259,7 @@ export default {
           why: 'Such a line can make up the lost hour later. Then you lose no sales and may just pay overtime. Even with the right number of downtime hours the sum is then wrong. So first check the figure that decides the result.',
         },
         {
-          q: 'You get the costs over the life of two pumps. For pump A, purchase and maintenance over five years are added up; for pump B, purchase, maintenance and power over ten years. Pump B looks much more expensive. What do you do?',
+          q: 'You get the costs over the life of two pumps. Pump A counts purchase and maintenance over five years; pump B purchase, maintenance and power over ten years. Pump B looks much more expensive. What do you do?',
           hint: 'For each pump, list what has been counted.',
           options: [
             'Recalculate both over the same years and with the same items',

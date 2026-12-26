@@ -626,15 +626,15 @@ export default {
       "title": "Where the pyramid creaks: cloud, edge and IIoT",
       "pre": [
         {
-          "q": "A supplier wants to put all plant software in its cloud, including the system that starts orders. The internet line failed twice last year, for half a day. Security and price have already been discussed. Which question do you ask first now?",
+          "q": "A supplier wants to put all plant software in its cloud, including the system that starts orders. The internet line failed twice last year, for half a day. Security and price are settled. Which question do you ask first now?",
           "options": [
-            "Which of our old systems does the platform replace?",
-            "How often per hour are the reports refreshed?",
-            "How long does the switch take per production line?",
+            "Which tasks does the supplier take over from us?",
+            "Which tasks move to the cloud first?",
+            "Which tasks get a fixed contact person?",
             "Which tasks carry on if the internet fails?"
           ],
           "answer": "Which tasks carry on if the internet fails?",
-          "why": "If starting orders depends on the internet, the line stops at every failure. That risk is real here, so that answer decides whether the design is sound. Which systems disappear and how long the switch takes, you ask afterwards: those questions only count once the design works."
+          "why": "If starting orders depends on the internet, the line stops at every failure. That risk is real here, so that answer decides whether the design is sound. Who does what and what moves first, you ask afterwards: that only counts once the design works."
         }
       ],
       "parts": [
@@ -2355,7 +2355,7 @@ export default {
       "title": "Unified namespace: promise and limits",
       "pre": [
         {
-          "q": "Eight systems in a plant are linked to each other separately. A supplier offers one central hub: “Then all the links disappear.” Orders from the business system (ERP) must not get lost or arrive twice. What is true about this promise?",
+          "q": "Eight systems in a plant are linked separately. A supplier offers one central hub: “Then all the links disappear.” Orders from the business system (ERP) must not get lost or arrive twice. What is true about this promise?",
           "options": [
             "It is right, because the systems will read from the hub",
             "It is wrong, because the hub is added to the old links",
@@ -2479,24 +2479,24 @@ export default {
         {
           "q": "All systems in a plant send their data to one central place. After half a year hardly anybody uses that place: the planner finds three speeds for line 3 and does not know which is right. What is mainly missing?",
           "options": [
-            "An archive that also stores the old data",
+            "Agreements on how long the data are kept",
             "Agreements on names, units and who sends what",
-            "A faster server that can handle more data",
-            "A dashboard that shows the values clearly"
+            "Agreements on who may look at the data",
+            "Agreements on how often the data are refreshed"
           ],
           "answer": "Agreements on names, units and who sends what",
-          "why": "The technology works: the data arrive. But nobody agreed which system sends the speed, under which name and in which unit, and nobody watches over that. This is called data governance, and in practice it is the hard part. A dashboard would neatly put the same three speeds side by side."
+          "why": "The technology works: the data arrive. But nobody agreed which system sends the speed, under which name and in which unit, and nobody watches over that. This is called data governance, and in practice it is the hard part. Refreshing more often gives the same three speeds, just newer."
         },
         {
-          "q": "A manager wants all plant data in one central place, a unified namespace. There are quotes from three suppliers. When you ask what he will use it for, he says: “We will see about that later.” What do you start with?",
+          "q": "A manager wants all plant data in one central place, a unified namespace. There are quotes from three suppliers. Ask what he will use it for, and he says: “We will see about that later.” What do you start with?",
           "options": [
-            "With a trial to choose the fastest server for the data",
+            "With one supplier and a trial of three months",
             "With one problem and the systems it involves",
-            "With a list of the data that already exist",
-            "With agreements on the names of the data"
+            "With one production line and the data it already has",
+            "With one list of names for the data"
           ],
           "answer": "With one problem and the systems it involves",
-          "why": "“Everything in one place” is never finished. “The planner sees within a minute that line 3 has stopped” can be ticked off. Agreements on names are badly needed, but make them for those first few systems. If you make them for everything at once, you are busy for months without anyone benefiting."
+          "why": "“Everything in one place” is never finished. “The planner sees within a minute that line 3 has stopped” can be ticked off. A trial or one line is nicely small too, but without a question you do not know which data count and when it has worked. Agreements on names you make for those first few systems."
         }
       ],
       "practice": [
@@ -3252,12 +3252,12 @@ export default {
         {
           "q": "A group with three plants wonders whether the computers and controllers on the floor belong under IT or under engineering. At two other companies it went wrong in both models: nobody knew who decided on updates. What do you advise?",
           "options": [
-            "Choose IT, because then one security policy applies",
-            "Choose engineering, because it knows production best",
-            "Choose per plant, because the plants have their own people",
-            "First lay down who decides what, whichever model it is"
+            "First bring the controllers under IT, with one policy",
+            "First bring the controllers under engineering, close to the work",
+            "First try both models for a year, in two plants",
+            "First lay down who takes which decision, as on updates"
           ],
-          "answer": "First lay down who decides what, whichever model it is",
+          "answer": "First lay down who takes which decision, as on updates",
           "why": "The advantages of IT and of engineering are both real, and professionals truly differ about the best model. But at the other companies the model was not the problem. What you need everywhere is agreement on who decides, which standards apply and who holds the budget."
         }
       ],
@@ -3348,7 +3348,7 @@ export default {
           "why": "OT under IT gives one network and security policy. The risk is that the people deciding have too little feel for production."
         },
         {
-          "q": "There is a security hole in the controls of your plant. Closing it costs a day of downtime. The hole can stop production, but nobody can get hurt by it. According to the standard IEC 62443, who decides whether you wait another month?",
+          "q": "The controls of your plant have a security hole. Closing it costs a day of downtime. The hole can stop production, but cannot hurt anybody. According to the standard IEC 62443, who decides whether you wait another month?",
           "options": [
             "The manufacturer, because the hole is in its product",
             "The integrator, because it built the system in the plant",
@@ -3385,9 +3385,9 @@ export default {
           "q": "A steering group agreed that every controller (PLC) in the plant has a recent backup of its program. Half a year later the group wants to see whether that is happening. Which figure do you ask for?",
           "options": [
             "The percentage of PLCs with a backup from this month",
-            "The number of backups made in this half year",
+            "The number of backups that were made this month",
             "The percentage of technicians who had the instruction",
-            "The number of PLCs for which the software was bought"
+            "The percentage of PLCs with the software for backups"
           ],
           "answer": "The percentage of PLCs with a backup from this month",
           "why": "The agreement is about every PLC, so you want to know what share meets it. A large number of backups can come from the same few PLCs over and over. Instruction and software are needed to start, but show activity and not the result. It is the PLC without a backup that gives you long downtime after a failure."

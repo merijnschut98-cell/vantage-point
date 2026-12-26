@@ -465,9 +465,9 @@ export default {
       pre: [
         {
           q: 'In het onderhoudsplan staat: “Tandwielkast inspecteren, maandelijks.” De ene monteur kijkt naar de olie, de andere luistert naar de lagers, en allebei schrijven ze “goed” op. Welke verandering helpt het meest?',
-          options: ['De taak vaker plannen, zodat allebei de manieren aan bod komen', 'De taak aan één vaste monteur geven, die de kast goed leert kennen', 'De taak aan de operators geven, die de machine dagelijks horen', 'In de taak zetten wat je meet en bij welke waarde je ingrijpt'],
+          options: ['In de taak zetten hoe vaak en hoe lang je de kast inspecteert', 'In de taak zetten welke vaste monteur de kast voortaan doet', 'In de taak zetten welke onderdelen je langsloopt en afvinkt', 'In de taak zetten wat je meet en bij welke waarde je ingrijpt'],
           answer: 'In de taak zetten wat je meet en bij welke waarde je ingrijpt',
-          why: 'Nu bepaalt iedere monteur zelf wat “inspecteren” is, en niemand kan zien of “goed” klopt. Zet erin welk defect je zoekt, wat je meet en welke grens geldt. Eén vaste monteur geeft wel hetzelfde beeld, maar ook hij heeft geen grens, en bij ziekte begint het opnieuw.',
+          why: 'Nu bepaalt iedere monteur zelf wat “inspecteren” is, en niemand kan zien of “goed” klopt. Zet erin welk defect je zoekt, wat je meet en welke grens geldt. Een lijst met onderdelen lijkt erop, maar dan vinkt iedereen nog naar eigen oordeel af. Ook een vaste monteur heeft zonder grens alleen zijn gevoel.',
         },
       ],
       parts: [
@@ -569,7 +569,7 @@ export default {
         },
         {
           lintOk: 'De winst meteen incasseren is wat een directie vaak vraagt; het laat niet zien of er een verkeerde taak is geschrapt.',
-          q: 'Je schrapte negentig preventieve taken waar geen enkel defect bij hoorde, en legde per taak de reden vast. De wettelijke keuringen bleven staan. De manager vreest dat er toch een verkeerde tussen zit. Wat stel je voor?',
+          q: 'Je schrapte negentig preventieve taken waar geen defect bij hoorde, en legde per taak de reden vast. Een extra storing op die machines is te overzien. De manager vreest dat er toch een verkeerde tussen zit. Wat stel je voor?',
           options: [
             'De storingen op die machines een paar maanden volgen',
             'De taken voorlopig half zo vaak laten uitvoeren',
@@ -577,7 +577,7 @@ export default {
             'De taken in de ronde van de operators onderbrengen',
           ],
           answer: 'De storingen op die machines een paar maanden volgen',
-          why: 'Zit er een verkeerde tussen, dan zie je dat aan de storingen, en met de vastgelegde reden zet je de taak zo terug. Half zo vaak doen klinkt voorzichtig, maar een taak zonder defect vindt ook dan niets. De bouwer kent jouw storingen niet en beschermt ook zichzelf.',
+          why: 'Zit er een verkeerde tussen, dan zie je dat aan de storingen, en met de vastgelegde reden zet je de taak zo terug. Dat kan hier, want een extra storing is te overzien; bij gevaar voor mensen wacht je niet af. Half zo vaak doen klinkt voorzichtig, maar een taak zonder defect vindt ook dan niets.',
         },
       ],
       practice: [
@@ -1176,12 +1176,12 @@ export default {
         },
         {
           q: 'Een fabriek begon vorig jaar op alle lijnen tegelijk met TPM, een programma voor beter machineonderhoud. Overal liepen de teams op dezelfde fouten vast. Nu begint de manager op één lijn met veel verlies. Wat is de belangrijkste reden?',
-          options: ['Daar ziet de directie het snelst resultaat van het geld', 'Daar wennen de operators aan de audits die bij TPM horen', 'Daar kosten de teams minder uren dan bij de vorige start', 'Daar leren de teams wat werkt, voordat de rest volgt'],
+          options: ['Daar is de meeste winst te halen, en die betaalt de rest', 'Daar went de leiding aan de audits, voordat de rest volgt', 'Daar is tijd voor training, voordat de rest volgt', 'Daar leren de teams wat werkt, voordat de rest volgt'],
           answer: 'Daar leren de teams wat werkt, voordat de rest volgt',
-          why: 'Vorig jaar maakte elke lijn dezelfde fouten opnieuw. Op één zogeheten modellijn maak je ze één keer en neemt de rest over wat werkt. Snel resultaat en minder uren zijn prettig, maar lossen dat probleem niet op als je daarna alsnog overal tegelijk begint.',
+          why: 'Vorig jaar maakte elke lijn dezelfde fouten opnieuw. Op één zogeheten modellijn maak je ze één keer en neemt de rest over wat werkt. Er is daar ook winst te halen, maar geld was vorig jaar niet het probleem: de teams liepen vast op fouten die ze niet van elkaar konden leren.',
         },
         {
-          q: 'Operators hangen labels aan gebreken die ze vinden. In maand één waren dat er tachtig, waarvan onderhoud er tien verhielp. Deze maand zijn het er vijftien, terwijl jij op je ronde nog veel gebreken zonder label ziet. Wat is waarschijnlijk aan de hand?',
+          q: 'Operators hangen labels aan gebreken die ze vinden. In maand één waren dat er tachtig, waarvan onderhoud er tien verhielp. Nu zijn het er vijftien, terwijl jij nog veel gebreken zonder label ziet. Wat is waarschijnlijk aan de hand?',
           options: ['De operators hebben de meeste gebreken intussen gevonden', 'De operators verhelpen de meeste gebreken voortaan zelf', 'De operators geloven niet meer dat melden iets oplevert', 'De operators herkennen een gebrek nog niet goed genoeg'],
           answer: 'De operators geloven niet meer dat melden iets oplevert',
           why: 'In maand één vonden ze er tachtig, dus herkennen kunnen ze het. Maar zeventig bleven er liggen, en dan heeft melden weinig zin. Minder labels zou goed nieuws zijn als ook de gebreken verdwenen, en die zie je nog. Regel dus eerst uren bij onderhoud om de labels weg te werken.',
@@ -1783,7 +1783,7 @@ export default {
       said: 'Wat een shutdownmanager zegt: “De bevriezing was in maart. Bij de stop hadden we tweehonderd klussen waar niemand onderdelen voor had geregeld.”',
       recall: [
         {
-          q: 'De klussenlijst voor een geplande stilstand is dicht. Toch komen er nog klussen binnen, en een paar daarvan zijn echt nodig. De reserve-uren zijn bedoeld voor schade die pas bij het openen van machines blijkt. Wat doe je met de late klussen?',
+          q: 'De klussenlijst voor een geplande stilstand is dicht. Toch komen er nog klussen binnen, waarvan een paar echt nodig. De reserve-uren zijn bedoeld voor schade die pas bij het openen van machines blijkt. Wat doe je met de late klussen?',
           hint: 'De lijst is dicht, maar een klus kan toch echt nodig zijn. Hoe laat je die toe zonder dat alles erin glipt?',
           options: ['Ze uit de reserve-uren betalen zolang die er nog zijn', 'Ze per stuk laten beoordelen en ondertekenen als wijziging', 'Ze toelaten als ze minder dan een halve dag werk kosten', 'Ze doorschuiven naar de volgende geplande stilstand'],
           answer: 'Ze per stuk laten beoordelen en ondertekenen als wijziging',

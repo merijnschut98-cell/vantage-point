@@ -458,9 +458,9 @@ export default {
       pre: [
         {
           q: 'The maintenance plan says: “Inspect gearbox, monthly.” One technician looks at the oil, the other listens to the bearings, and both write down “good”. Which change helps the most?',
-          options: ['Planning the task more often, so that both ways get their turn', 'Giving the task to one fixed technician, who gets to know the box', 'Giving the task to the operators, who hear the machine daily', 'Stating in the task what to measure and at which value to act'],
+          options: ['Stating in the task how often and how long to inspect it', 'Stating in the task which fixed technician does the box', 'Stating in the task which parts to go past and tick off', 'Stating in the task what to measure and at which value to act'],
           answer: 'Stating in the task what to measure and at which value to act',
-          why: 'Now each technician decides for himself what “inspect” means, and nobody can see whether “good” is right. State which defect you look for, what you measure and which limit applies. One fixed technician does give a consistent picture, but he has no limit either, and when he is ill it starts all over.',
+          why: 'Now each technician decides for himself what “inspect” means, and nobody can see whether “good” is right. State which defect you look for, what you measure and which limit applies. A list of parts looks similar, but then everyone still ticks off on his own judgement. Without a limit, a fixed technician has just his feeling too.',
         },
       ],
       parts: [
@@ -548,7 +548,7 @@ export default {
           why: 'The law requires the inspection of a hoisting crane, so there is nothing to choose. For the other three you may ask: has this job ever found or prevented anything? If not, it can go or be done less often.',
         },
         {
-          q: 'Finding out per machine how it can fail (RCM) is thorough, but slow. Going through the existing task list is faster, but misses defects that never had a task. There are hours for one thorough study. Where do you use them?',
+          q: 'Finding out how each machine can fail (RCM) is thorough, but slow. Going through the existing task list is faster, but misses defects without a task. You have hours for one thorough study. Where do you use them?',
           options: ['On the machines with the longest task list in the plan', 'On the machines with the oldest task list in the plan', 'On the new line, for which no tasks are written yet', 'On the line where operators report the most small stops'],
           answer: 'On the new line, for which no tasks are written yet',
           why: 'Without a task list there is nothing to go through, so there you have to start with functions and defects. A long or old list is quicker to go through task by task. RCM also pays for the few machines where failure hurts most, but many small stops do not prove that yet.',
@@ -562,7 +562,7 @@ export default {
           why: 'A good task names what to measure, where, and the value at which you have to act. Then everyone does the same. “At 500-hour intervals” says when to look, but not how much wear is too much. “If needed” and “oddities” mean something different to every technician.',
         },
         {
-          q: 'You removed ninety preventive tasks that had no defect behind them, and recorded the reason per task. The legally required inspections stayed. The manager fears that a wrong one is among them. What do you propose?',
+          q: 'You removed ninety preventive tasks that had no defect behind them, and recorded the reason per task. One extra failure on those machines is manageable. The manager fears that a wrong one is among them. What do you propose?',
           options: [
             'Tracking the failures on those machines for a few months',
             'Having the tasks done half as often for the time being',
@@ -570,7 +570,7 @@ export default {
             'Moving the tasks into the round of the operators',
           ],
           answer: 'Tracking the failures on those machines for a few months',
-          why: 'If a wrong one is among them, you see it in the failures, and with the recorded reason you can put the task straight back. Half as often sounds careful, but a task without a defect finds nothing then either. The builder does not know your failures and also protects itself.',
+          why: 'If a wrong one is among them, you see it in the failures, and with the recorded reason you can put the task straight back. That works here, because an extra failure is manageable; where people are in danger you do not wait. Half as often sounds careful, but a task without a defect finds nothing then either.',
         },
       ],
       practice: [
@@ -1130,7 +1130,7 @@ export default {
       said: 'What a plant manager says: “We had eight pillar boards and nobody could tell me which loss had gone down.”',
       recall: [
         {
-          q: 'A line loses 28 percent of its time. The improvement team does not know yet where to start and draws a loss tree: a diagram that splits the total further and further. What does the team know when the tree is finished?',
+          q: 'A line loses 28 percent of its time. The improvement team does not know where to start and draws a loss tree: a diagram that splits the total further and further. What does the finished tree tell the team?',
           hint: 'A tree starts at the total and keeps branching. What do you hold at the end of a branch?',
           options: ['What causes the biggest loss', 'Which action removes the most loss', 'Which kind of loss costs the most hours', 'How much loss is normal for such a line'],
           answer: 'Which kind of loss costs the most hours',
@@ -1138,7 +1138,7 @@ export default {
         },
         {
           q: 'TPM, an approach to better machine care, first had six losses, all of them machine losses. Later there were sixteen, because a plant loses in more places. Which loss was not yet on the short list?',
-          options: ['A line that runs slowly at first after a changeover', 'Operators who search and wait for an hour per shift', 'A filling machine that keeps stopping for half a minute', 'An oven that makes rejected parts during start-up'],
+          options: ['A line that runs slowly at first after a changeover', 'Operators who search and wait for an hour per shift', 'A machine that keeps stopping for half a minute', 'A machine that makes rejected parts during start-up'],
           answer: 'Operators who search and wait for an hour per shift',
           why: 'The first six are about time and pieces that a machine loses: breakdowns, changeovers, short stops, running too slowly and rejects. Searching and waiting lose people\'s hours, even when all machines are running. The long list also counts resources such as energy, material and tools.',
         },
@@ -1161,13 +1161,13 @@ export default {
           why: 'In a messy, dirty hall a leak or a loose bolt does not stand out. In a tidy place it does. That is why 5S is often drawn as the floor under the programme. That programme is called TPM and the eight teams are called pillars.',
         },
         {
-          q: 'Last year a plant started TPM, a programme for better machine care, on all lines at once. Everywhere the teams got stuck on the same mistakes. Now the manager starts on one line with a lot of loss. What is the main reason?',
-          options: ['Management sees results for its money there the soonest', 'The operators there get used to the audits of the machine care', 'The teams cost fewer hours there than at the last start', 'The teams learn there what works, before the rest follows'],
+          q: 'Last year a plant started TPM, a programme for better machine care, on all lines at once. All teams got stuck on the same mistakes. Now the manager starts on one line with much loss. What is his main reason?',
+          options: ['This line has the most to gain, and that pays for the rest', 'Management gets used to the audits there, before the rest follows', 'There is time for training there, before the rest follows', 'The teams learn there what works, before the rest follows'],
           answer: 'The teams learn there what works, before the rest follows',
-          why: 'Last year each line made the same mistakes anew. On one so-called model line you make them once and the rest takes over what works. Quick results and fewer hours are pleasant, but do not solve that problem if you then start everywhere at once after all.',
+          why: 'Last year each line made the same mistakes anew. On one so-called model line you make them once and the rest takes over what works. There is a gain to be had there too, but money was not the problem last year: the teams got stuck on mistakes they could not learn from each other.',
         },
         {
-          q: 'Operators hang tags on the defects they find. In month one there were eighty, of which maintenance fixed ten. This month there are fifteen, while on your round you still see many defects without a tag. What is probably going on?',
+          q: 'Operators hang tags on the defects they find. In month one there were eighty, of which maintenance fixed ten. This month there are fifteen, while you still see many defects without a tag. What is probably going on?',
           options: ['The operators have found most of the defects by now', 'The operators now fix most of the defects themselves', 'The operators no longer believe that reporting helps', 'The operators do not recognise a defect well enough yet'],
           answer: 'The operators no longer believe that reporting helps',
           why: 'In month one they found eighty, so they can recognise them. But seventy were left, and then reporting makes little sense. Fewer tags would be good news if the defects were gone too, and you still see them. So first arrange hours in maintenance to clear the tags.',
@@ -1764,14 +1764,14 @@ export default {
       said: 'What a shutdown manager says: “The freeze was in March. By the stop we had two hundred jobs nobody had planned parts for.”',
       recall: [
         {
-          q: 'The job list for a planned shutdown is closed. Still, more jobs come in, and a few of them are really needed. The reserve hours are meant for damage that only shows when machines are opened. What do you do with the late jobs?',
+          q: 'The job list for a planned shutdown is closed. Still, more jobs come in, a few of them really needed. The reserve hours are for damage that shows once machines are opened. What do you do with the late jobs?',
           hint: 'The list is closed, yet a job may really be needed. How do you let it in without everything slipping through?',
           options: ['Pay for them from the reserve hours as long as there are any', 'Have them judged one by one and signed off as a change', 'Let them in if they take less than half a day of work', 'Move them along to the next planned shutdown'],
           answer: 'Have them judged one by one and signed off as a change',
           why: 'One by one you weigh whether the job really has to be done now, and whether parts, permits and people can still be arranged. Letting small jobs in unseen seems innocent, but that is just how the list grows. If the reserve is used up, you have nothing left when a machine turns out to be broken inside.',
         },
         {
-          q: 'In a planned shutdown two chains of jobs run side by side. Chain A takes six days with four technicians, chain B four days with thirty technicians. In chain B a job runs a day late. What happens to the restart?',
+          q: 'In a planned shutdown two chains of jobs run side by side. Chain A takes six days with four technicians, chain B four days with thirty technicians. In B a job runs a day late. What happens to the restart?',
           options: ['It moves by a day, because the delay simply carries through', 'It moves by a day, because most of the work is in chain B', 'It stays put, because thirty people can catch up a day', 'It stays put, because chain A still takes longer'],
           answer: 'It stays put, because chain A still takes longer',
           why: 'The longest chain, the critical path, sets the end date. Chain B has two days of slack, so nothing moves even without catching up. If chain A had been a day late, the restart would have moved, even though just four people work there.',

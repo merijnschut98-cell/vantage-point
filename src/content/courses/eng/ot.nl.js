@@ -629,13 +629,13 @@ export default {
         {
           "q": "Een leverancier wil alle fabriekssoftware in zijn cloud zetten, ook het systeem dat orders start. De internetlijn viel vorig jaar twee keer een halve dag uit. Beveiliging en prijs zijn al besproken. Welke vraag stel je nu het eerst?",
           "options": [
-            "Welke van onze oude systemen vervangt het platform?",
-            "Hoe vaak per uur worden de rapporten ververst?",
-            "Hoe lang duurt de overstap per productielijn?",
+            "Welke taken neemt de leverancier van ons over?",
+            "Welke taken gaan het eerst over naar de cloud?",
+            "Welke taken krijgen een vaste contactpersoon?",
             "Welke taken gaan door als internet wegvalt?"
           ],
           "answer": "Welke taken gaan door als internet wegvalt?",
-          "why": "Hangt het starten van orders aan internet, dan staat de lijn bij elke storing stil. Dat risico is hier echt, dus dat antwoord bepaalt of het ontwerp deugt. Welke systemen vervallen en hoe lang de overstap duurt, vraag je daarna: die vragen tellen pas als het ontwerp werkt."
+          "why": "Hangt het starten van orders aan internet, dan staat de lijn bij elke storing stil. Dat risico is hier echt, dus dat antwoord bepaalt of het ontwerp deugt. Wie wat doet en wat het eerst overgaat, vraag je daarna: dat telt pas als het ontwerp werkt."
         }
       ],
       "parts": [
@@ -2481,24 +2481,24 @@ export default {
         {
           "q": "Alle systemen van een fabriek sturen hun gegevens naar één centrale plek. Na een half jaar gebruikt bijna niemand die plek: de planner vindt drie snelheden voor lijn 3 en weet niet welke klopt. Wat ontbreekt er vooral?",
           "options": [
-            "Een archief dat ook de oude gegevens bewaart",
+            "Afspraken over hoelang de gegevens bewaard blijven",
             "Afspraken over namen, eenheden en wie wat stuurt",
-            "Een snellere server die meer gegevens aankan",
-            "Een dashboard dat de waarden overzichtelijk toont"
+            "Afspraken over wie de gegevens mag bekijken",
+            "Afspraken over hoe vaak de gegevens worden ververst"
           ],
           "answer": "Afspraken over namen, eenheden en wie wat stuurt",
-          "why": "De techniek werkt: de gegevens komen aan. Maar niemand sprak af welk systeem de snelheid stuurt, onder welke naam en in welke eenheid, en niemand bewaakt dat. Dat heet datagovernance, en in de praktijk is dat het moeilijke deel. Een dashboard zou dezelfde drie snelheden netjes naast elkaar zetten."
+          "why": "De techniek werkt: de gegevens komen aan. Maar niemand sprak af welk systeem de snelheid stuurt, onder welke naam en in welke eenheid, en niemand bewaakt dat. Dat heet datagovernance, en in de praktijk is dat het moeilijke deel. Vaker verversen geeft dezelfde drie snelheden, alleen nieuwer."
         },
         {
           "q": "Een manager wil alle fabrieksgegevens op één centrale plek, een unified namespace. Er liggen offertes van drie leveranciers. Als je vraagt waarvoor hij het gaat gebruiken, zegt hij: “Dat zien we dan wel.” Waarmee begin je?",
           "options": [
-            "Met een proef om de snelste server voor de gegevens te kiezen",
+            "Met één leverancier en een proef van drie maanden",
             "Met één probleem en de systemen die daarbij horen",
-            "Met een lijst van de gegevens die er al zijn",
-            "Met afspraken over de namen van de gegevens"
+            "Met één productielijn en de gegevens die er al zijn",
+            "Met één lijst van namen voor de gegevens"
           ],
           "answer": "Met één probleem en de systemen die daarbij horen",
-          "why": "“Alles op één plek” is nooit af. “De planner ziet binnen een minuut dat lijn 3 stilstaat” is wel af te vinken. Afspraken over namen zijn hard nodig, maar maak ze voor die eerste paar systemen. Wie ze voor alles tegelijk maakt, is maanden bezig zonder dat iemand er iets aan heeft."
+          "why": "“Alles op één plek” is nooit af. “De planner ziet binnen een minuut dat lijn 3 stilstaat” is wel af te vinken. Een proef of één lijn is ook lekker klein, maar zonder vraag weet je niet welke gegevens tellen en wanneer het gelukt is. Afspraken over namen maak je voor die eerste paar systemen."
         }
       ],
       "practice": [
@@ -3257,12 +3257,12 @@ export default {
         {
           "q": "Een groep met drie fabrieken twijfelt of de computers en besturingen op de vloer onder IT of onder engineering horen. Bij twee andere bedrijven ging het in beide modellen mis: niemand wist wie over updates besliste. Wat adviseer je?",
           "options": [
-            "Kies IT, want dan geldt er één beleid voor beveiliging",
-            "Kies engineering, want die kent de productie het best",
-            "Kies per fabriek, want de fabrieken hebben eigen mensen",
-            "Leg eerst vast wie wat beslist, welk model het ook wordt"
+            "Eerst de besturingen onder IT brengen, met één beleid",
+            "Eerst de besturingen onder engineering brengen, dicht bij het werk",
+            "Eerst beide modellen een jaar proberen, in twee fabrieken",
+            "Eerst vastleggen wie welk besluit neemt, zoals over updates"
           ],
-          "answer": "Leg eerst vast wie wat beslist, welk model het ook wordt",
+          "answer": "Eerst vastleggen wie welk besluit neemt, zoals over updates",
           "why": "De voordelen van IT en van engineering kloppen allebei, en vakmensen verschillen echt van mening over het beste model. Maar bij de andere bedrijven lag het niet aan het model. Overal nodig zijn afspraken over wie beslist, welke standaarden gelden en wie het budget heeft."
         }
       ],
@@ -3390,9 +3390,9 @@ export default {
           "q": "Een stuurgroep sprak af dat elke besturing (PLC) in de fabriek een recente reservekopie van haar programma heeft. Een half jaar later wil de groep zien of dat gebeurt. Welk cijfer vraag je op?",
           "options": [
             "Het percentage PLC’s met een kopie van deze maand",
-            "Het aantal kopieën dat dit half jaar is gemaakt",
+            "Het aantal kopieën dat er deze maand is gemaakt",
             "Het percentage technici dat de instructie heeft gehad",
-            "Het aantal PLC’s waarvoor de software is gekocht"
+            "Het percentage PLC’s met de software voor kopieën"
           ],
           "answer": "Het percentage PLC’s met een kopie van deze maand",
           "why": "De afspraak gaat over elke PLC, dus je wilt weten welk deel eraan voldoet. Een groot aantal kopieën kan van steeds dezelfde paar PLC’s komen. Instructie en software zijn nodig om te beginnen, maar tonen activiteit en niet het resultaat. Juist de PLC zonder kopie bezorgt je na een storing lange stilstand."
