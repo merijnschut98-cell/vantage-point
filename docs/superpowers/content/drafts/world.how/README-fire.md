@@ -1,6 +1,6 @@
 # world.how, topic "Vuur en energie" (draft)
 
-Status: reviewed and repaired 2026-12-25; the checks are named under "Checks". Not wired into the app, no question bank yet (comes after all four topics).
+Status: reviewed and repaired 2026-12-25; the checks are named under "Checks". Not wired into the app, question bank in `bank.nl.js`, `bank.en.js` and `bank.blueprint.js` (reviewed 2026-12-26).
 
 Files: `fire.nl.js`, `fire.en.js`, `fire.openers.js`, `models.js`.
 
@@ -31,8 +31,8 @@ Household use 2,430 kWh and 1,040 m3 gas (Milieucentraal, page read 2026-12-25; 
 | Barbecue not on a balcony; coals glow up again with oxygen; no flammable liquid to light it | burn | https://www.brandweer.nl/onderwerpen/barbecueen/ |
 | Cannot get out: balcony or room on the street side, cloth against the gap under the door, call for help; the same booklet names the lid before the knob | burn | https://www.brandweer.nl/wp-content/uploads/2021/06/brandveilig-wonen-2020-los.pdf |
 | Fire in an electrical appliance: never water, better an extinguisher | burn | https://www.brandweer.nl/onderwerpen/het-juiste-blusmiddel/ |
-| Burn: cool 10 to 20 minutes with lukewarm running water, clothes and jewellery off, nothing on it, call after cooling; GP above half a hand or blisters on face, hands, feet; 112 above ten hands, short of breath, drowsy | burn | https://www.thuisarts.nl/brandwonden/ik-heb-me-verbrand |
-| After cooling, blisters or an open wound may be covered with cling film or a clean cloth (both pages name both; opened 2026-12-26). Thuisarts also names greasy gauze, the Rode Kruis sterile dressing | burn | https://www.thuisarts.nl/brandwonden/ik-heb-me-verbrand and https://www.rodekruis.nl/ehbo/brandwond |
+| Burn: cool 10 to 20 minutes with lukewarm running water, clothes and jewellery off, nothing on it, call after cooling; GP above half a hand or blisters on face, hands, feet or near a joint (read again 2026-12-26); 112 above ten hands, short of breath, drowsy | burn | https://www.thuisarts.nl/brandwonden/ik-heb-me-verbrand |
+| After cooling, cover blisters or an open wound with cling film or a clean cloth (both pages name both; opened 2026-12-26). Thuisarts also names greasy gauze, the Rode Kruis sterile dressing | burn | https://www.thuisarts.nl/brandwonden/ik-heb-me-verbrand and https://www.rodekruis.nl/ehbo/brandwond |
 | Clothing melted onto the skin stays; cut around it (opened 2026-12-26) | burn | https://www.rodekruis.nl/ehbo/brandwond |
 | Cannot get out: a room with a window or balcony, call 112 (opened 2026-12-26) | burn | https://www.brandweer.nl/onderwerpen/studenten/ |
 | Fire triangle: fuel, oxygen, temperature | burn | https://nipv.nl/wp-content/uploads/2023/03/20230123-NIPV-Handboek-Gebouwbrandbestrijding.pdf |
@@ -54,6 +54,8 @@ Household use 2,430 kWh and 1,040 m3 gas (Milieucentraal, page read 2026-12-25; 
 | Heat pump: purchase, insulation, radiators | heatclaim | https://www.milieucentraal.nl/energie-besparen/duurzaam-verwarmen-en-koelen/volledige-warmtepomp/ |
 | Heat pump and the power grid | heatclaim | https://zoek.officielebekendmakingen.nl/ah-1274311.pdf (answers of the cabinet to Parliament) |
 | Studies of nuclear costs differ through their assumptions; little CO2 over the whole chain; steady; expensive; long build; waste | heatclaim | https://www.milieucentraal.nl/klimaat-en-aarde/energiebronnen/kernenergie/ |
+
+Burn, when to call the GP: Thuisarts (text of 2 March 2026) says above half a hand, or a blister on the face, hands, feet, near a joint or on the genitals. The Rode Kruis says for any partly or fully burned skin, so for any blister, and already while cooling. The lesson follows Thuisarts, the page of the GPs themselves; the bank (b1, b3) tells people to call in both of its cases.
 
 Not opened: brandwondenstichting.nl (HTTP 403) and iea.org (HTTP 403).
 
@@ -79,7 +81,9 @@ Fridge with the door open (convert r4): own reasoning from the heat pump card an
 
 ## Checks
 
-There is no script for drafts. Used in the review, with a made-up index entry for one topic: `validateModule`, `selectAllOrderFindings`, `checkOpeners` (validate.js), `checkModuleModels` (validatemodels.js of next-814), `lintModule` (questionlint.js), `textsOf` with `LIMITS` (cardwords.mjs), key length and key position. Only expected finding: "needs 2-8 topics", because the other three topics are not written yet.
+There is no script for drafts. Used in the review, with a made-up index entry for one topic: `validateModule`, `selectAllOrderFindings`, `checkOpeners` (validate.js), `checkModuleModels` (validatemodels.js of next-814), `lintModule` (questionlint.js), `textsOf` with `LIMITS` (cardwords.mjs), key length and key position. Only expected finding: "needs 2-8 topics" when one topic is checked alone; with all four there is none.
+
+`lintModule` needs the flat lessons (`lessons.map(flatLesson)`, from `src/core/micro.js`), as `loadModule` gives them. On the raw files it does not see the text inside `parts` and reports false `offtopic` findings: 13 (nl) and 12 (en) on this topic, 39 and 32 on all four. Flat: none.
 
 ## Paintings (not sent yet; style "Lesson paintings" in briefs/gemini-image-kit.md)
 
