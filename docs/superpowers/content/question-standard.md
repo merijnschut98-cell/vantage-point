@@ -72,8 +72,10 @@ Measured with a cheap reader (haiku) that knows neither the course nor the key, 
 | Random sample, Engineering / Projects / Speaking / World | 66 / 66 / 55 / 60% | 25 / 36 / 25 / 18% |
 | Level 4, the weakest questions of Engineering B, Speaking and World: old | 96% | 69% |
 | The same questions after one writer and one fresh reader | 71% | 35% |
+| Level 4, the weakest questions of Projects: old | 92% | 65% |
+| The same questions after one writer and one fresh reader | 60% | 19% |
 
-So a repair halves the certain picks, and a second round on the same questions gains little. Rules from this:
+So a repair at least halves the certain picks, and a second round on the same questions gains little. Rules from this:
 
 - A new module: run `node scripts/guess-sheet.mjs make` on its lesson questions before its last review, have a haiku reader fill in the sheets, and give the ids that were picked surely and rightly to the writer. Aim: at most one in four sure and right.
 - An existing module: only the questions that two readers picked rightly, one of them surely. Leave pure knowledge (a law, a name, a year) alone.

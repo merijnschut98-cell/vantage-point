@@ -1465,3 +1465,26 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-26 | Cold sample 5 (200 random questions) | opus | - | - | - | 189 clear, but this reader is milder: same reader gives sample 4 95% too, so no measurable gain since then; 23 give themselves away |
 | 2026-12-26 | Practice-test bank of world.earth (48 questions) | opus | - | - | - | written; fresh reader running |
 | 2026-12-26 | Review of the compact lesson card | opus | - | - | - | one middle fault (card slid under the header), four small, repaired; ready |
+| 2026-12-26 | World: Earth and map built into the app | sonnet | - | - | - | 16 lessons in; six opening lines reworded for the tests; no bank or drawings yet |
+| 2026-12-26 | Fresh reading of the world.earth practice test | opus | - | - | - | 45 of 48 clear, but 36 right from the options alone; 19 repaired |
+| 2026-12-26 | Projects: 160 lesson questions with better wrong options | opus | - | - | - | 1,944 read from the options alone: 1,125 sure picks, 97 percent right; 900+ left |
+| 2026-12-26 | Weak spots of sample 5 in the other subjects | opus | - | - | - | 171 questions changed; one wrong rule (grid quotation in 10 working days) corrected; fresh reader running |
+| 2026-12-26 | Blind options-only test of 160 Projects questions | opus | - | - | - | surely right without the question: old 94 percent, new 72; 55 rewritten again, nine second good answers removed; standard for wrong options written |
+| 2026-12-26 | Guessing test, options only, all 1,188 untouched level 4 questions, twice | haiku | 4 agents, 8 to 9 each | 2 min each | 696k | 62 percent right; 426 guessed right by both with one sure = repair list |
+| 2026-12-26 | Fresh reading of the 171 repaired questions in the other subjects | opus | - | - | - | 166 clear, 5 hesitant; 55 repaired; Nexus card and grid rule checked at the source |
+| 2026-12-26 | Fresh check of the 55 Projects questions rewritten last | opus | - | - | - | 51 clear, 4 hesitant; 19 repaired, eight possible second good answers removed |
+| 2026-12-26 | Eighteen model cards for negotiating and outside your field | sonnet | 138 | 3 h 47 min (mostly waiting) | 147k | built, opus review running |
+| 2026-12-26 | Level 4 questions of Speaking and World with better wrong options | opus | - | - | - | 47 of 47 changed; fresh reader running |
+| 2026-12-26 | Thirteen model cards for the map and climate of Earth | sonnet | - | - | - | built; review together with the other eighteen |
+| 2026-12-26 | Level 4 Engineering questions, part B, with better wrong options | opus | - | - | - | 116 of 117 changed; fresh reader running |
+| 2026-12-26 | Level 4 Engineering questions, part A, with better wrong options | opus | 42 | 24 min | 226k | 118 of 118 changed; fresh reader running |
+| 2026-12-26 | Fresh reading of the 47 Speaking and World questions at level 4 | opus | - | - | - | 42 clear, 5 hesitant; blind 27 of 47 sure and right; 24 repaired, two lesson gaps closed |
+| 2026-12-26 | Fresh reading of the 118 Engineering questions at level 4, part A | opus | - | - | - | 113 clear, 5 hesitant; one wrong safety key (work near live parts) corrected; 33 repaired; 64 still sure and right without the question |
+| 2026-12-26 | Fresh reading of the 116 Engineering questions at level 4, part B | opus | 72 | 14 min | 192k | 114 clear; blind 43 of 116 sure and right; ransom, ICH Q13 and tank protection checked at the source |
+| 2026-12-26 | Level 4 Projects questions with better wrong options | opus | - | - | - | 144 of 144 changed, 12 became best-answer questions; fresh reader running |
+| 2026-12-26 | Guessing test old against new, level 4 of Engineering B, Speaking, World | haiku | 2 x 2 | 1 min each | 215k | sure and right: old 69 percent, new 35; right: 96 against 71 |
+| 2026-12-26 | Guessing test of the lesson questions of world.earth | haiku | 2 | 1 min | - | see given-away list for the final review |
+| 2026-12-26 | Lesson on work near live parts corrected at the source, eight questions reread | opus | - | - | - | screen or distance, not both; four doubts for a skilled electrician noted |
+| 2026-12-26 | Fresh reading of the 144 Projects questions at level 4 | opus | - | - | - | 143 clear; blind 57 of 144 sure and right; 74 changed, 45 shortened |
+| 2026-12-26 | Review of the eighteen model cards for negotiating and outside your field | opus | 68 | 49 min | 329k | all backs rewritten, drawings repaired; its clean-up emptied the integrator's scratchpad, rebuilt from the log; common.md now forbids rm with a star |
+| 2026-12-26 | Guessing test old against new, level 4 Projects | haiku | 2 x 2 | 1 min each | 210k | sure and right: old 65 percent, new 19; right: 92 against 60 |
