@@ -299,3 +299,4 @@ Only where he really has to choose. In plain Dutch, as they will be asked.
 23. A take that comes to nothing (too short, half an exchange) does not turn the card: it buzzes and the front says why.
 24. Test files that drive a voice or drill card set `matchMedia` to reduced motion, else the back is there 510 ms later.
 25. `tests/voicestored.test.js` holds what a part stores and when it is done; step 9 should keep it green unchanged.
+26. On the deck, `.fc` inside the voice or drill card has no `perspective` (else Chrome paints icons and the take strip askew after the turn). The deck rules are `.reel-card ...`; step 9's deck needs the same if its card has another class. Browser steps wait for `.fc-back` and then 600 ms before they tap on it.
