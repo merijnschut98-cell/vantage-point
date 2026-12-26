@@ -2242,6 +2242,7 @@ await step('too-short retry keeps the modifier and the chosen fix', async () => 
   });
   await page.getByRole('button', { name: 'Start' }).click();
   await page.getByRole('button', { name: 'Klaar' }).click();
+  await page.waitForTimeout(600); // it takes no tap in its first half second (a late tap on Done)
   await page.getByRole('button', { name: 'Opnieuw', exact: true }).click();
   await page.locator('.intro-card .fix-chip').waitFor();
   await page.locator('.intro-card .modifier-chip').waitFor();
@@ -2514,6 +2515,7 @@ await step('mic clash: recognition hears nothing while recording, so recording g
   // 3. Retry: the same prompt, recognition works, no recorder this time.
   const starts = await page.evaluate(() => window.__mr.starts);
   await page.evaluate(() => { window.__speechMode = 'ok'; });
+  await page.waitForTimeout(600); // it takes no tap in its first half second (a late tap on Done)
   await page.getByRole('button', { name: 'Opnieuw' }).click();
   const body = await page.evaluate(() => window.__clashPrompt.body);
   await page.locator('.intro-card').waitFor();
