@@ -53,3 +53,22 @@ Ids, topic, level, kind, number of items, place of the right answer, no lesson q
 2. Checks per bank: `node src/content/courses/validate.js`, `node scripts/lintquestions.js --list`, `node --test tests/bank.test.js` (stricter on the length of the right option than the validator). Short options often miss a word from the lesson (`offtopic`): reuse one word from the question. After sharpening the wrong options the right one can become the longest again: count that once more. In English, `each` and `further` count as absolute words too.
 3. `npm test` once at the end. One commit per bank.
 4. A fresh reader who did not write them reads the questions without key before merge.
+
+## Not too short either (26 December, second group)
+
+Five Projects banks came back at 45 to 49 words per card, and part of them read like telegrams: "12 uur data-specialist in drie rondes; na elke ronde verwerk je eerst zijn antwoorden. Nu krijg je alleen snippers van tien minuten. Wat is het beste verzoek?" That is vague again. So:
+
+- Whole sentences with a subject and a verb, as you would tell it to a colleague. No telegram style, no colon in place of a verb, no semicolon to glue two facts.
+- Say who "hij" is, what he wants and what you want to reach.
+- 55 to 75 words per card is the target, not a ceiling to stay far under. Most of what goes out is a superfluous number or half an option, never the sentence that makes the scene clear.
+- Options are phrases someone could say or do ("Vraag om drie vaste dagdelen, één per week"), not headlines ("Drie vaste dagdelen").
+- No theory word (Cynefin, BATNA) that the question needs and does not explain.
+
+## From the fresh reading of the first five banks (96% clear, thinking 2.6)
+
+- Order: each step follows from the one before. "Roughly in this order" in the lesson is not enough.
+- Gap: all choices fit the sentence grammatically (de/het).
+- Best-answer between waiting and checking: put a time in the scene that decides it.
+- No "hem" or "it" when the question has two things.
+- Read for a double meaning: "het hele jaar door een klep".
+- A mechanism in the feedback ("want ...") comes from the lesson or a source, not from general knowledge.
