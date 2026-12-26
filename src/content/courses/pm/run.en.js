@@ -1005,10 +1005,10 @@ export default {
       title: 'Controlling changes',
       pre: [
         {
-          q: 'The project manager may approve changes up to two days alone; above five days in total the sponsor decides. In a month they approve four changes of two days each. What do you watch?',
-          options: ['Nothing, because their authority of two days was not exceeded', 'The end date: the sponsor has to decide when that moves', 'The change log, whether the four changes were recorded with number and date', 'The total: eight days is above the sponsor’s limit'],
-          answer: 'The total: eight days is above the sponsor’s limit',
-          why: 'Small changes add up. What falls within the authority separately may together need a decision from the sponsor.',
+          q: 'A project manager may approve changes of up to two days of work alone. If more than five days are added to a project, the sponsor decides. This month he approved four changes of two days. Was that allowed?',
+          options: ['Yes, because no change took more than two days', 'Yes, as long as the end date of the project stays put', 'No, because four changes in a month is too many', 'No, because together they cost the project eight days'],
+          answer: 'No, because together they cost the project eight days',
+          why: 'In fact he should have gone to the sponsor at the third: by then the counter stood at six. Small changes look innocent, but they add up. So you look at each change and at the total. A list of all changes shows that counter.',
         },
       ],
       parts: [

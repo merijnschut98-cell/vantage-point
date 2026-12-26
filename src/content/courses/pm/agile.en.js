@@ -2086,15 +2086,15 @@ export default {
       title: 'Refinement: getting the backlog ready',
       pre: [
         {
-          q: 'A software team works in two-week rounds. One wish from the factory is so big that the team would need eight weeks to build it. What is the best thing for the team to do with it?',
+          q: 'A factory wants to report breakdowns, divide them over technicians and see a report of them. A software team will build that in eight weeks, in rounds of two weeks. What does the team best start with?',
           options: [
-            'Leave it as it is and set aside four rounds for it',
-            'Have the most experienced programmer build it',
-            'Split it up: first the database, then the rules, then the screen',
-            'Cut it into small pieces that the factory can each use already',
+            'With a complete design, so that it fits together later',
+            'With the database, because the rest builds on that',
+            'With the screens, so that the factory sees what it will be',
+            'With reporting a breakdown, so that it fully works',
           ],
-          answer: 'Cut it into small pieces that the factory can each use already',
-          why: 'With small pieces that already work the factory can try something after two weeks, and the team hears in time what has to change. A database alone is no use to anyone. And if you leave the wish whole, there is nothing to see for eight weeks.',
+          answer: 'With reporting a breakdown, so that it fully works',
+          why: 'After two weeks the factory can then already report breakdowns, and the team hears in time what has to change. With a database or a screen that does nothing, the factory cannot do anything. A piece that works from screen to database is a slice of the cake instead of a layer.',
         },
       ],
       parts: [

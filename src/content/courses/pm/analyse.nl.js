@@ -362,16 +362,16 @@ export default {
           "why": "Stippen meten wat mensen denken en wie invloed heeft in de zaal. Of het idee klopt, weet je pas als je het met data toetst."
         },
         {
-          "q": "Een partij van 40 offertes ging met een verkeerd tarief de deur uit en klanten bellen boos. De grondoorzaak is nog onduidelijk. Wat doe je eerst?",
+          "q": "Vandaag ontdek je dat 40 offertes met een verkeerd tarief de deur uit zijn. Er heeft nog geen klant gebeld. Wat doe je eerst?",
           "hint": "Stel je bij elke optie morgenochtend voor. Welke ellende is er dan nog?",
           "options": [
-            "Een visgraatsessie houden, zodat de oplossing in één keer goed is",
-            "De 40 offertes terughalen, de klanten bellen en daarna de oorzaak zoeken",
-            "Het verkeerde tarief aanpassen in de tarieftabel en een maand meten of de klachten dalen",
-            "Eerst de mogelijke oorzaken punten geven en de beste drie toetsen"
+            "Met het team uitzoeken waardoor het tarief verkeerd was",
+            "De 40 klanten bellen en hun offerte weer intrekken",
+            "Het tarief in het systeem verbeteren voor straks",
+            "Wachten tot een klant belt, en die dan een nieuwe sturen"
           ],
-          "answer": "De 40 offertes terughalen, de klanten bellen en daarna de oorzaak zoeken",
-          "why": "Er zijn nu klanten met een verkeerde prijs, en elke dag wordt dat erger. Haal dus eerst de offertes terug. Dat heet indammen. Waardoor het kwam, zoek je daarna rustig uit, anders gebeurt het volgende maand weer."
+          "answer": "De 40 klanten bellen en hun offerte weer intrekken",
+          "why": "Morgen kan een klant op zo’n verkeerde prijs ja zeggen, en dan zit je eraan vast. Haal ze dus eerst terug. Dat heet indammen. Het systeem verbeteren moet ook, maar daarmee zijn deze 40 nog niet weg. Waardoor het kwam, zoek je daarna rustig uit."
         },
         {
           "q": "Je hebt drie weken om de oorzaak van een probleem te vinden. Je team gaf 12 mogelijke oorzaken punten: 105, 95, 60, 45, 30 en de rest minder dan 20. Welke ga je met data toetsen?",
@@ -1148,15 +1148,15 @@ export default {
       "title": "Een pareto maken en uitsplitsen",
       "pre": [
         {
-          "q": "In een lijst van 200 te late aanvragen schreven collega’s de reden in hun eigen woorden op. Jij wilt een grafiek met een staaf per soort reden. Wat doe je eerst?",
+          "q": "In een lijst met 200 te late aanvragen staat per aanvraag de reden, zoals “tekening mist”, “geen tekening bij” of “klant niet bereikt”. Je wilt een grafiek met de grootste redenen. Wat doe je eerst?",
           "options": [
-            "De lijst op tekst sorteren en de tekst die het vaakst voorkomt als eerste staaf nemen",
-            "Een lijst met soorten redenen vastleggen en elke aanvraag bij één soort indelen",
-            "Per opgeschreven reden een percentage uitrekenen en die percentages optellen",
-            "De aanvragen per regio verdelen en kijken welke regio het slechtst scoort"
+            "Tellen welke tekst er letterlijk het vaakst staat",
+            "Een paar soorten redenen kiezen, en elke aanvraag indelen",
+            "Elke tekst een eigen staaf geven, van hoog naar laag",
+            "Per regio tellen hoeveel aanvragen te laat waren"
           ],
-          "answer": "Een lijst met soorten redenen vastleggen en elke aanvraag bij één soort indelen",
-          "why": "“Tekening mist” en “geen tekening bij aanvraag” zijn dezelfde reden, maar een computer telt ze als twee. Pas als elke aanvraag bij één soort hoort, kun je tellen en sorteren. Per regio kijken is een goede volgende stap."
+          "answer": "Een paar soorten redenen kiezen, en elke aanvraag indelen",
+          "why": "“Tekening mist” en “geen tekening bij” zijn dezelfde reden, maar als tekst zijn het er twee. Tel je letterlijk, dan lijkt de grootste reden klein. Pas als elke aanvraag bij één soort hoort, kun je tellen en sorteren. Per regio kijken is een goede volgende stap."
         }
       ],
       "parts": [
@@ -2040,15 +2040,15 @@ export default {
       "title": "Eenvoudig bewijs",
       "pre": [
         {
-          "q": "Je vermoedt dat aanvragen op papier vaker te laat zijn dan online aanvragen. Van elke aanvraag van het laatste kwartaal weet je of hij op papier of online kwam, en of hij te laat was. Hoe toets je je vermoeden het eenvoudigst?",
+          "q": "Je vermoedt dat aanvragen op papier vaker te laat zijn dan online aanvragen. Er komen veel meer aanvragen online binnen dan op papier. Hoe toets je je vermoeden het eenvoudigst?",
           "options": [
-            "De beste week met de slechtste week vergelijken",
-            "Uitrekenen hoeveel aanvragen er gemiddeld per week te laat waren",
-            "In een lijngrafiek zetten hoeveel aanvragen er per week te laat waren",
-            "Van papier en online uitrekenen welk deel te laat was"
+            "Nagaan of er in drukke weken meer aanvragen te laat zijn",
+            "De laatste tien te late aanvragen een voor een nalezen",
+            "Tellen hoeveel papieren en online aanvragen er te laat waren",
+            "Voor papier en voor online uitrekenen welk deel te laat was"
           ],
-          "answer": "Van papier en online uitrekenen welk deel te laat was",
-          "why": "Je vermoeden gaat over twee groepen, dus vergelijk je die twee groepen. De andere drie gooien papier en online op één hoop: ze laten zien hoeveel er te laat is, of wanneer, maar niet of papier slechter is."
+          "answer": "Voor papier en voor online uitrekenen welk deel te laat was",
+          "why": "Stel: 40 van de 180 online aanvragen zijn te laat, en 30 van de 60 op papier. Tel je alleen, dan lijkt online slechter. Als deel is het 22% tegen 50%, en dan is papier duidelijk slechter. Waarom dat zo is, zoek je daarna uit."
         }
       ],
       "parts": [
@@ -2154,26 +2154,26 @@ export default {
           "hint": "Vraag je af bij welke groep het aandeel hoort."
         },
         {
-          "q": "In een grafiek is elke stip een week. Naar rechts: hoeveel aanvragen er bij ontwerp liggen, van 20 tot 65. Omhoog: hoe lang ze wachten, van 1,5 tot 6,4 dagen. De stippen lopen schuin omhoog, dicht langs een lijn. Wat zie je hier?",
+          "q": "In een grafiek is elke stip een week. Naar rechts: hoeveel aanvragen er bij ontwerp liggen. Omhoog: hoe lang ze wachten. De stippen lopen schuin omhoog, dicht langs een lijn. Wat weet je nu?",
           "options": [
-            "Een zwak verband: de stippen liggen te ver uit elkaar om er iets aan te zien",
-            "Een sterk verband: hoe meer aanvragen er liggen, hoe langer ze wachten",
-            "Een sterk verband: hoe meer aanvragen er liggen, hoe korter ze wachten",
-            "Geen verband: bij evenveel aanvragen wisselt de wachttijd van week tot week"
+            "De drukte bij ontwerp is de oorzaak van het wachten",
+            "In weken met meer aanvragen is het wachten langer",
+            "Het wachten wordt met de week langer",
+            "Het wachten schommelt, los van het aantal aanvragen"
           ],
-          "answer": "Een sterk verband: hoe meer aanvragen er liggen, hoe langer ze wachten",
-          "why": "Stippen die samen omhoog lopen, betekenen dat beide stijgen. Liggen ze dicht langs een lijn, dan is het verband sterk. Een brede wolk is een zwak verband. Waardoor het komt, zegt de grafiek niet."
+          "answer": "In weken met meer aanvragen is het wachten langer",
+          "why": "De stippen laten zien dat het samen opgaat, en dicht langs een lijn betekent: sterk. Of de drukte de oorzaak is, zegt de grafiek niet; misschien waren er in die weken ook zieken. En naar rechts staat het aantal aanvragen, niet de tijd."
         },
         {
-          "q": "Normaal zijn er 8 aanvragen per week te laat: de mediaan, het middelste getal. Na een verbetering zijn het er 6, 5, 7, 8, 5, 6 en 4. De regel is: zes weken op rij onder de mediaan is een echte verandering. Een week precies op de mediaan telt niet mee. Hoe lees je deze zeven weken?",
+          "q": "Normaal zijn er 8 aanvragen per week te laat; dat is de mediaan. Na een verbetering zijn het er 6, 5, 7, 8, 5, 6 en 4. Zes op rij onder de mediaan wijst op echte verandering. Is die er?",
           "options": [
-            "Nee: de week met 8 onderbreekt de reeks, dus er blijven hooguit drie weken op rij over",
-            "Nee: zeven weken is te kort, je hebt er minstens tien nodig",
-            "Nog niet: de getallen moeten minstens twee onder de 8 liggen",
-            "Ja: de week met 8 sla je over, en dan zitten er zes weken op rij onder de mediaan"
+            "Nee, want de week met 8 breekt de reeks",
+            "Nee, want de week met 7 zit te dicht bij 8",
+            "Ja, want het gemiddelde ligt nu onder de 8",
+            "Ja, want de week met 8 telt gewoon niet mee"
           ],
-          "answer": "Ja: de week met 8 sla je over, en dan zitten er zes weken op rij onder de mediaan",
-          "why": "Je slaat de 8 over en houdt 6, 5, 7, 5, 6 en 4 over: zes op rij. Dat gebeurt zelden door toeval, dus er is waarschijnlijk echt iets veranderd. Hoe ver een week onder de mediaan ligt, telt bij deze regel niet mee."
+          "answer": "Ja, want de week met 8 telt gewoon niet mee",
+          "why": "Een week precies op de mediaan kiest geen kant: je slaat hem over, en de reeks loopt door. Dan houd je 6, 5, 7, 5, 6 en 4 over: zes op rij. Dat gebeurt zelden door toeval. Een lager gemiddelde kan ook door één goede week komen."
         },
         {
           "q": "Je telde twaalf weken lang hoeveel aanvragen er te laat waren: 9, 7, 8, 10, 6, 8, 9, 7, 11, 8, 9 en 7. Wat is de mediaan, dus het middelste getal als je ze op volgorde zet?",

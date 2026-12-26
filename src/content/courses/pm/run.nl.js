@@ -1005,10 +1005,10 @@ export default {
       title: 'Wijzigingen beheersen',
       pre: [
         {
-          q: 'De projectleider mag wijzigingen tot twee dagen zelf goedkeuren; boven vijf dagen in totaal beslist de sponsor. In een maand keurt hij vier wijzigingen van twee dagen goed. Waar let je op?',
-          options: ['Op niets, want zijn mandaat van twee dagen is niet overschreden', 'Op de einddatum: pas als die verschuift is een besluit van de sponsor nodig', 'Op de wijzigingslog, of de vier wijzigingen met nummer en datum zijn opgeschreven', 'Op het totaal: acht dagen ligt boven de grens van de sponsor'],
-          answer: 'Op het totaal: acht dagen ligt boven de grens van de sponsor',
-          why: 'Kleine wijzigingen tellen op. Wat afzonderlijk binnen het mandaat valt, kan samen een besluit van de sponsor vragen.',
+          q: 'Een projectleider mag wijzigingen tot twee dagen werk zelf goedkeuren. Komt er bij een project meer dan vijf dagen bij, dan beslist de sponsor. Deze maand keurde hij vier wijzigingen van twee dagen goed. Mocht dat?',
+          options: ['Ja, want geen wijziging kostte meer dan twee dagen', 'Ja, zolang de einddatum van het project niet verschuift', 'Nee, want vier wijzigingen in een maand is te veel', 'Nee, want samen kosten ze het project acht dagen'],
+          answer: 'Nee, want samen kosten ze het project acht dagen',
+          why: 'Eigenlijk had hij bij de derde al naar de sponsor gemoeten: toen stond de teller op zes. Kleine wijzigingen lijken onschuldig, maar tellen op. Daarom kijk je per wijziging én naar het totaal. Een lijst met alle wijzigingen laat die teller zien.',
         },
       ],
       parts: [

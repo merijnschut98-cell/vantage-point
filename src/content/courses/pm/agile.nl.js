@@ -2088,15 +2088,15 @@ export default {
       pre: [
         {
           lintOk: 'Knippen in database, logica en scherm is precies de horizontale fout die de les noemt.',
-          q: 'Een softwareteam werkt in rondes van twee weken. Eén wens van de fabriek is zo groot dat het team er acht weken aan zou bouwen. Wat doet het team er het best mee?',
+          q: 'Een fabriek wil storingen kunnen melden, ze verdelen over monteurs en er een rapport van zien. Een softwareteam bouwt daar acht weken aan, in rondes van twee weken. Waarmee begint het team het best?',
           options: [
-            'Hem zo laten en er vier rondes voor uittrekken',
-            'Hem door de meest ervaren programmeur laten bouwen',
-            'Hem opdelen: eerst de database, dan de regels, dan het scherm',
-            'Hem knippen in kleine stukken die de fabriek elk al kan gebruiken',
+            'Met een volledig ontwerp, zodat het straks in elkaar past',
+            'Met de database, want daar bouwt de rest op voort',
+            'Met de schermen, zodat de fabriek ziet hoe het wordt',
+            'Met het melden van een storing, zodat dat echt werkt',
           ],
-          answer: 'Hem knippen in kleine stukken die de fabriek elk al kan gebruiken',
-          why: 'Met kleine stukken die al werken kan de fabriek na twee weken iets proberen, en het team hoort op tijd wat anders moet. Met alleen een database kan niemand iets. En laat je de wens heel, dan is er acht weken lang niets te zien.',
+          answer: 'Met het melden van een storing, zodat dat echt werkt',
+          why: 'Na twee weken kan de fabriek dan al storingen melden, en het team hoort op tijd wat anders moet. Op een database of een scherm zonder werking kan de fabriek niets doen. Zo’n stuk dat van scherm tot database werkt, is een plakje van de taart in plaats van een laag.',
         },
       ],
       parts: [

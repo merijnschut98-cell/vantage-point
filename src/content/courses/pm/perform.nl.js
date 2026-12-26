@@ -792,10 +792,10 @@ export default {
           why: 'Echte resultaten liggen verspreid: soms ruim boven de grens, soms eronder. Halen opvallend veel mensen hem maar net, dan schuiven ze misschien werk naar de volgende week of ronden ze naar boven af. Een bewijs is het niet, dus kijk eerst hoe er geteld wordt.',
         },
         {
-          q: 'Een team werkt slim om een KPI heen: het cijfer is mooi, maar het echte werk wordt er slechter van. Welke reactie pakt de oorzaak aan?',
-          options: ['Het team schriftelijk waarschuwen dat dit voortaan wordt bestraft', 'Het cijfer aanpassen, en ook meten wat er nu slechter van wordt', 'Een tweede bonus geven voor wie het cijfer eerlijk doorgeeft', 'Voorlopig stoppen met dit cijfer, tot het team zich gedraagt'],
-          answer: 'Het cijfer aanpassen, en ook meten wat er nu slechter van wordt',
-          why: 'Mensen doen wat het cijfer beloont, dus moet het cijfer beter. In Hanoi kreeg je in 1902 geld per rattenstaart, en al snel liepen er ratten zonder staart rond. Met straf wordt het alleen beter verstopt, en zonder cijfer weet je niets meer.',
+          q: 'Monteurs krijgen een bonus per afgeronde klus. Het aantal klussen stijgt, maar de lastige klussen blijven steeds langer liggen. Wat pakt de oorzaak aan?',
+          options: ['De monteurs aanspreken op de klussen die blijven liggen', 'Een lastige klus zwaarder laten tellen dan een makkelijke', 'De bonus verhogen, zodat er meer klussen worden gedaan', 'De planner de lastige klussen bovenaan de lijst laten zetten'],
+          answer: 'Een lastige klus zwaarder laten tellen dan een makkelijke',
+          why: 'De monteurs doen precies wat de bonus beloont. Aanspreken of een lijst helpt even, maar elke makkelijke klus blijft meer geld waard. In Hanoi kreeg je in 1902 geld per rattenstaart, en al snel liepen er ratten zonder staart rond. Verander dus wat je telt, en houd bij wat blijft liggen.',
         },
         {
           q: 'Voordat er een bonus aan de hersteltijd hing, kwamen 6 van elke 100 verholpen storingen binnen 30 dagen op hetzelfde adres terug. Na de bonus waren dat er 14 van elke 100. Met hoeveel procentpunt steeg dit terugkeerpercentage?',
@@ -1127,10 +1127,10 @@ export default {
           why: 'Eén dure aansluiting zegt nog niets; over een maand zie je of de kosten echt stijgen. Een storing van vannacht of een ploeg die morgen ontbreekt, moet je vandaag weten. Na een maand kun je daar niets meer aan doen.',
         },
         {
-          q: 'In een wekelijks overleg over de cijfers maakt het team steeds nieuwe afspraken, maar bijna niemand voert ze uit. Waar begin je het volgende overleg mee?',
-          options: ['De afspraken van de vorige keer', 'De nieuwe cijfers van deze week', 'Het nieuws van de directie', 'Een rondje hoe het gaat'],
-          answer: 'De afspraken van de vorige keer',
-          why: 'Weten mensen dat je er als eerste naar vraagt, dan doen ze het vaker. En je hoort of een afspraak heeft geholpen, voordat je naar de nieuwe cijfers kijkt. Begin je met die cijfers, dan is de tijd vaak op en maak je weer nieuwe afspraken.',
+          q: 'Een team bespreekt elke week de cijfers en bedenkt nieuwe acties. Na twee maanden staan er dertig acties op de lijst, en zijn de cijfers nog hetzelfde. Waar begin je het volgende overleg mee?',
+          options: ['Met de acties van de vorige keer: zijn ze gedaan?', 'Met de nieuwe cijfers: zijn ze beter dan vorige week?', 'Met het slechtste cijfer: waardoor komt dat?', 'Met een rondje: wie heeft een idee voor een nieuwe actie?'],
+          answer: 'Met de acties van de vorige keer: zijn ze gedaan?',
+          why: 'Dertig acties en geen verandering: waarschijnlijk worden ze niet uitgevoerd. Weten mensen dat je er als eerste naar vraagt, dan doen ze het vaker. Begin je met de cijfers, dan bedenkt het team er weer een paar acties bij en is de tijd op.',
         },
         {
           q: 'Een team houdt elke werkdag een overleg van 15 minuten, 5 dagen per week. Alle 8 teamleden zijn bij elk overleg aanwezig. Hoeveel manuren per week kost het overleg?',

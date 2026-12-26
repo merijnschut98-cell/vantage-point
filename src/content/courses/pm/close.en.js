@@ -390,15 +390,15 @@ export default {
           "why": "A shift is six or more points in a row on one side of the median. Five falling points are a trend, one striking point is an outlier and a lower average can be noise."
         },
         {
-          "q": "A chart shows downtime per week, with a line at the old middle value. Six or more points in a row on one side suggest a real change. You see five weeks below it, one week exactly on the line and two more below. What do you conclude?",
+          "q": "A chart shows downtime per week, with a line at the old middle value. After your improvement five weeks lie below the line, then one exactly on it, and then two more below. What do you conclude?",
           "options": [
-            "There is nothing to see: the point on the line breaks the run, so you start counting again",
-            "It is too early: you need at least ten points below the line before you can say anything",
-            "There is a downward trend, because the points are low and they stay low as well",
-            "Something has really changed: you skip the point on the line, so it is seven in a row"
+            "Nothing yet, because the run stops after five weeks",
+            "Nothing yet, because you need ten weeks below the line",
+            "A downward trend, because the weeks stay low",
+            "A real change, because there are seven in a row"
           ],
-          "answer": "Something has really changed: you skip the point on the line, so it is seven in a row",
-          "why": "A point exactly on the line picks no side. It does not count and it does not break the run either. Five and two make seven, more than six. Such a run is called a shift. A trend is different: each point is then lower than the one before."
+          "answer": "A real change, because there are seven in a row",
+          "why": "The week on the line picks no side: you skip it, so five and two make seven in a row. From six on, chance is unlikely. Such a run is called a shift. In a trend each point is lower than the one before, and you don’t see that here."
         },
         {
           "q": "Three months after your project you look at weekly downtime in a chart. For the last five weeks each point has been slightly higher than the one before. All points are still below the middle value from before the project (the median). What do you do?",

@@ -1105,15 +1105,15 @@ export default {
           why: 'Critici zien vaak echte fouten, en een overtuigde criticus heeft geloofwaardigheid die jij mist. Dat hij zich gehoord voelt is een bijeffect, niet het doel; een label “dwarsligger” blijft plakken en sluit de deur.',
         },
         {
-          q: 'Henk raakt door het planbord echt zijn zaterdagse overwerkgeld kwijt. Hij vraagt in het overleg of dat klopt. Wat zeg je?',
+          q: 'Door het nieuwe planbord raakt Henk zijn overwerkgeld op zaterdag kwijt. Jij weet dat al. In het overleg vraagt hij waar iedereen bij is of het klopt. Wat zeg je?',
           options: [
-            'Dat dit nog niet vaststaat en dat je het eerst rustig met de planner wilt bekijken',
-            'Dat het een besluit van de planner is en hij het daar moet aankaarten',
-            'Dat hij door meer orders op de lange termijn toch evenveel verdient',
-            'Dat het klopt, dat het voor hem een echt verlies is en waarom het toch goed is',
+            '“Ik weet het nog niet zeker. Ik zoek het voor je uit.”',
+            '“Dat is een besluit van de planner. Vraag het aan hem.”',
+            '“Klopt, maar met meer orders verdien je het later terug.”',
+            '“Klopt, en dat is zuur. Ik leg uit waarom we het doen.”',
           ],
-          answer: 'Dat het klopt, dat het voor hem een echt verlies is en waarom het toch goed is',
-          why: 'Een echt verlies ontkennen of doorschuiven sloopt vertrouwen; het benoemen en uitleggen waarom je het toch goed vindt houdt het heel. Een belofte over later verdienen is een stelling die je niet kunt waarmaken.',
+          answer: '“Klopt, en dat is zuur. Ik leg uit waarom we het doen.”',
+          why: 'Je noemt zijn verlies en zegt eerlijk waarom je het toch goed vindt. Tijd rekken voelt vriendelijk, maar als later blijkt dat je het wist, gelooft hij je niet meer. En dat hij het later terugverdient, kun je niet beloven.',
         },
         {
           q: 'Je hebt in een werkplaats een bord opgehangen waarop het team zijn werk plant. Monteur Henk slaat zijn armen over elkaar: “Dat is voor kantoormensen.” Je wilt weten wat hem echt dwarszit. Wat vraag je?',
@@ -1743,15 +1743,15 @@ export default {
       title: 'Leiderstandaardwerk en de gembawalk',
       pre: [
         {
-          q: 'Een afdelingsleider loopt elke ochtend een vaste ronde over de vloer. Waar is die ronde in Lean voor bedoeld?',
+          q: 'Een afdelingsleider loopt elke ochtend een vaste ronde over de vloer. Vandaag ziet hij een operator die anders werkt dan afgesproken. Wat doet hij het best?',
           options: [
-            'Nagaan welke operators hun werk niet goed doen en dat noteren',
-            'Zichtbaar zijn op de vloer, zodat de mensen weten dat de baas oplet',
-            'De cijfers van gisteren bij het bord ophalen voor zijn eigen rapport',
-            'Zien of het werk volgens de standaard loopt en helpen waar het knelt',
+            'De operator vragen weer volgens de afspraak te werken',
+            'Het noteren voor een later gesprek met de operator',
+            'Doorlopen, want de operator kent het werk zelf het best',
+            'Vragen wat er in de weg zit om de afspraak te volgen',
           ],
-          answer: 'Zien of het werk volgens de standaard loopt en helpen waar het knelt',
-          why: 'De ronde gaat over het proces, niet over het betrappen van mensen. Wat afwijkt, is een signaal om te helpen; zichtbaarheid of cijfers ophalen is hooguit een bijvangst.',
+          answer: 'Vragen wat er in de weg zit om de afspraak te volgen',
+          why: 'Misschien mist er gereedschap, of klopt de afspraak zelf niet. Dat hoor je alleen als je het vraagt. Zeg je dat hij het anders moet doen, dan doet hij dat tot jij weg bent. De ronde is er om het werk te helpen, niet om mensen te betrappen.',
         },
       ],
       parts: [
@@ -1824,15 +1824,15 @@ export default {
           why: 'De helft van 480 is 240, en 240 − 30 − 60 = 150 minuten. Vergeet je de helft te nemen, dan lijkt er veel meer tijd te zijn. De andere helft blijft vrij voor wat er die dag misgaat. De vuistregel komt van David Mann.',
         },
         {
-          q: 'Een fabriek heeft borden, korte dagelijkse overleggen en een vaste checklijst voor leidinggevenden. Na twee drukke maanden valt het toch uit elkaar. Wat ontbreekt het meest, volgens David Mann die deze aanpak beschreef?',
+          q: 'Een fabriek heeft borden, korte overleggen en een vaste ronde voor leidinggevenden. In mei loopt dat goed. In juni is er veel spoed en vallen rondes uit. In juli gebruikt niemand de borden nog. Wat had het meest geholpen?',
           options: [
-            'Visuele sturing: meer borden en markeringen op de lijnen',
-            'Leiderschapsdiscipline: het volhouden, ook in drukke weken',
-            'Dagelijkse verantwoording: langere overleggen met meer deelnemers',
-            'Een digitaal dashboard met cijfers die de lagen in realtime zien',
+            'Grotere borden, zodat je problemen sneller ziet',
+            'Een korte ronde blijven lopen, ook in de weken met spoed',
+            'Langere overleggen, zodat ook andere ploegen meedoen',
+            'Een digitaal scherm, zodat je geen ronde meer hoeft te lopen',
           ],
-          answer: 'Leiderschapsdiscipline: het volhouden, ook in drukke weken',
-          why: 'Borden en overleggen werken alleen zolang leidinggevenden ze blijven gebruiken; zonder dat laatste valt de rest om. Meer borden of een dashboard lossen een gebrek aan volharding niet op.',
+          answer: 'Een korte ronde blijven lopen, ook in de weken met spoed',
+          why: 'Een bord werkt zolang er elke dag iemand naar vraagt. Stoppen leidinggevenden daarmee, dan ziet de ploeg dat het blijkbaar niet belangrijk is. David Mann, die deze aanpak beschreef, noemt dat volhouden leiderschapsdiscipline. Betere borden of een scherm lossen dat niet op.',
         },
         {
           q: 'Petra leidt een afdeling. Op haar dagelijkse ronde langs de machines ziet ze dat niemand bij station 3 de checklist invult. Ze wil dat het team dit zelf oplost. Wat doet ze?',

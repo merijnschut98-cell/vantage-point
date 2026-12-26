@@ -390,15 +390,15 @@ export default {
           "why": "Een verschuiving is zes of meer punten op rij aan één kant van de mediaan. Vijf dalende punten zijn een trend, één opvallend punt is een uitschieter en een lager gemiddelde kan ruis zijn."
         },
         {
-          "q": "Een grafiek toont de stilstand per week, met een lijn op de middelste waarde van vroeger. Zes of meer punten op rij aan één kant wijzen op een echte verandering. Jij ziet vijf weken eronder, één week precies op de lijn en weer twee eronder. Wat concludeer je?",
+          "q": "Een grafiek toont de stilstand per week, met een lijn op de oude middelste waarde. Na je verbetering liggen er vijf weken onder de lijn, dan één er precies op, en dan weer twee eronder. Wat concludeer je?",
           "options": [
-            "Er is niets te zien: het punt op de lijn breekt de reeks, dus je begint opnieuw te tellen",
-            "Het is te vroeg: je hebt minstens tien punten onder de lijn nodig om iets te zeggen",
-            "Er is een dalende trend, want de punten liggen laag en ze blijven ook laag",
-            "Er is echt iets veranderd: het punt op de lijn sla je over, dus het zijn er zeven op rij"
+            "Nog niets, want de reeks stopt al na vijf weken",
+            "Nog niets, want je hebt tien weken onder de lijn nodig",
+            "Een dalende trend, want de weken blijven laag",
+            "Een echte verandering, want er zijn er zeven op rij"
           ],
-          "answer": "Er is echt iets veranderd: het punt op de lijn sla je over, dus het zijn er zeven op rij",
-          "why": "Een punt precies op de lijn kiest geen kant. Het telt niet mee en breekt de reeks ook niet. Vijf en twee zijn samen zeven, meer dan zes. Zo’n reeks heet een verschuiving. Een trend is iets anders: dan ligt elk punt lager dan het vorige."
+          "answer": "Een echte verandering, want er zijn er zeven op rij",
+          "why": "De week op de lijn kiest geen kant: je slaat hem over, dus vijf en twee zijn zeven op rij. Vanaf zes is toeval onwaarschijnlijk. Zo’n reeks heet een verschuiving. Bij een trend ligt elk punt lager dan het vorige, en dat zie je hier niet."
         },
         {
           "q": "Drie maanden na je project bekijk je de stilstand per week in een grafiek. De laatste vijf weken ligt elk punt iets hoger dan het vorige. Alle punten liggen nog onder de middelste waarde van vóór het project (de mediaan). Wat doe je?",

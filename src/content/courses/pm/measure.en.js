@@ -144,10 +144,10 @@ export default {
       title: 'A process map with times',
       pre: [
         {
-          q: 'In a seven-step process every step takes under two hours of work, yet a request needs nine working days from start to end. What does a map with times per step show you first?',
-          options: ['Which employee is the slowest at their step', 'That the steps should be done in parallel to cut the waiting', 'That most of the nine days is waiting between steps', 'Which step needs the most people'],
-          answer: 'That most of the nine days is waiting between steps',
-          why: 'If each step takes under two hours, seven steps cannot make nine days of work. The rest is waiting between steps. Who is slow or which step has most people says nothing about that.',
+          q: 'A request passes seven people. Each works on it for less than two hours. Still it takes nine working days before the customer has an answer. Where is the most time to be gained?',
+          options: ['At the step that takes the most work', 'With the people who work most slowly', 'Between the steps, where the request lies', 'At the steps that are being done twice'],
+          answer: 'Between the steps, where the request lies',
+          why: 'Seven times two hours is less than two working days. The other seven days the request lies waiting somewhere. Working faster or dropping a check mostly touches those first two days. On a map with work time and waiting time per step you see that at once.',
         },
       ],
       parts: [
