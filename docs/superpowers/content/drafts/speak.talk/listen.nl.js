@@ -522,16 +522,16 @@ export default {
           why: 'Zijn armen zitten altijd zo, dus daar valt niets aan af te lezen. De grapjes zijn wél anders. Wat het betekent, weet je nog niet: boos op jou is maar één van de mogelijkheden. Daarom vraag je het.',
         },
         {
-          q: 'Je vertelt een teamleider over je plan voor een gedeelde planning. Hij pakt een pen. “Wie houdt die straks bij?” Het is zijn eerste vraag. Je weet het antwoord. Verder klinkt hij gewoon nieuwsgierig. Wat zeg je?',
+          q: 'Je vertelt een teamleider over je plan voor een gedeelde planning. Hij pakt een pen en vraagt: “Wie houdt die straks bij?” Dat gaat de planner doen. Wat zeg je?',
           hint: 'Wat hoor je hier, behalve een vraag?',
           options: [
             '“De planner. Hij loopt hem elke vrijdag na.”',
-            '“Je bent bang dat het op jouw bordje komt.”',
-            '“Goede vraag. Wat maakt dat je dat vraagt?”',
-            '“Daar komen we nog op. Eerst het idee zelf.”',
+            '“Ben je bang dat jij het straks moet doen?”',
+            '“Goede vraag. Wat is je zorg bij zo’n planning?”',
+            '“Daar kom ik zo op. Eerst nog even de planning.”',
           ],
           answer: '“De planner. Hij loopt hem elke vrijdag na.”',
-          why: 'Hij wil iets weten en pakt er een pen bij. Geef hem het antwoord. Ernaar vragen waaróm hij het vraagt klinkt belangstellend, maar zo wordt een gewone vraag een onderzoek. Komt er daarna steeds iets nieuws, dan kan dat altijd nog.',
+          why: 'Hij wil iets weten en pakt er een pen bij: geef hem het antwoord. Vragen naar zijn zorg klinkt belangstellend, maar zo wordt een gewone vraag een onderzoek. Komt er na elk antwoord een nieuw bezwaar, dan zit er waarschijnlijk wel iets onder en kun je het alsnog vragen.',
         },
         {
           q: 'Een teamleider vindt je proef een goed idee. Toch schuift hij de start voor de derde keer op: eerst een vakantie, toen een audit, nu de verhuizing van een kast. Jullie zitten met z’n tweeën. Welke zin brengt je het verst?',

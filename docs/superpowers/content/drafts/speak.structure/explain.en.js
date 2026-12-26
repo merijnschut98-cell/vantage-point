@@ -266,16 +266,16 @@ export default {
           why: 'He wants to know what he has to do himself, and now he can start with the next bag. The aim comes when he asks why. “Keep a close eye” sounds like a task too, but then he doesn’t know what to write down.',
         },
         {
-          q: 'From Monday the orders come in a day earlier. Wouter works on the line and will not notice anything. He has already heard that something is changing, and asks what he should do. What do you tell him?',
+          q: 'From Monday the planner gets the orders a day earlier. On the line the work stays the same. Wouter, who works there, has heard something and asks: “Will I have to do anything differently?” What do you say?',
           hint: 'After your sentence, what does he want to know: do I have to do anything?',
           options: [
-            '“This will touch the whole chain, so keep a bit of an eye on the planning.”',
-            '“Nothing changes for you. The planner gets the orders a day earlier.”',
-            '“From Monday the orders come in a day earlier. Just so you know.”',
-            '“Not much changes for you for now. You’ll hear if that’s different.”',
+            '“No, but do keep an eye on the orders in the next few weeks.”',
+            '“No, your work stays the same. The planner gets the orders earlier.”',
+            '“From Monday the orders come in a day earlier, just so you know.”',
+            '“No, not for now. You’ll hear from me if that changes later on.”',
           ],
-          answer: '“Nothing changes for you. The planner gets the orders a day earlier.”',
-          why: 'Now he knows he can carry on as usual. Give him just the news about the orders, and he has to work out what it means for him. And with “not much for now” he is waiting for something that isn’t coming.',
+          answer: '“No, your work stays the same. The planner gets the orders earlier.”',
+          why: 'Now he knows he can carry on as usual, and what does change. Give him just the news about the orders, and he has to work out what it means for him. And with “not for now” he is waiting for something that isn’t coming.',
         },
         {
           q: 'You want to film an operator while he switches his machine to another product. In one minute you explain what a changeover is and what is going to happen. Which sentences do you keep? Select all that apply.',

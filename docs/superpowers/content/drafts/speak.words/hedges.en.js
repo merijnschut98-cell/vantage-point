@@ -227,11 +227,11 @@ export default {
           why: 'A detour becomes a plain verb, asking questions is no mistake and gets thanks, the trailing tail becomes silence, and a real mistake keeps its sorry.',
         },
         {
-          q: 'You want to say: “Maybe we could just kind of sort the moulds by size?” Which sentence drops the softeners and keeps your idea?',
+          q: 'You think: “Maybe we could just kind of sort the moulds by size?” But then nobody will listen. What is the strongest way to say it in the meeting?',
           hint: 'Say the team agrees. Does everyone know what is going to happen?',
-          options: ['The moulds are a mess and that has to change.', 'I suggest we sort the moulds by size.', 'Could we do something about the moulds?', 'I’d like to talk about the moulds, if I may.'],
-          answer: 'I suggest we sort the moulds by size.',
-          why: 'Your idea stays whole, with a plain verb. “That has to change” sounds firm but does not say what you want; the other two go vague or ask permission first.',
+          options: ['The moulds are a mess and that really has to change.', 'I suggest that from now on we sort the moulds by size.', 'Could we perhaps sort the moulds by size some time?', 'I think something has to be done about the moulds now.'],
+          answer: 'I suggest that from now on we sort the moulds by size.',
+          why: 'Your idea stays whole, without maybe or kind of. “That really has to change” and “something has to be done” sound firmer, but then nobody knows what you want. Say what you suggest, and stop.',
         },
         {
           q: 'You are practising to stop weakening your sentences. In your first recording you say “maybe” five times. In the second you say “maybe” once and “I guess” four times. What does that say about your progress?',
@@ -350,11 +350,11 @@ export default {
           why: 'Those three say something true: you do not know, you want input, or you keep the talk open. So “I think” is not wrong in itself. You do know whether you measured it, and the sorry adds nothing.',
         },
         {
-          q: 'Your team lead needs to know today whether the pilot works. Lead time fell, but you have only measured for four days. You don’t want to talk nonsense, or hold anything back. What do you say?',
+          q: 'Today your team lead has to tell management whether your pilot works. Lead time has fallen, but you have only been measuring for four days. What do you say?',
           hint: 'Which parts of what you know are solid, and which are not?',
-          options: ['I think it’s maybe sort of working a bit, right?', 'It works, lead time is down and it will stay down.', 'I can’t say anything until the pilot is finished.', 'The time fell; after four days I can’t tell if it holds.'],
-          answer: 'The time fell; after four days I can’t tell if it holds.',
-          why: 'The fact stands firm and the hedge sits on what is open. Waiting for the end holds back four days of information your lead can use now.',
+          options: ['I think it’s maybe sort of working a bit, but it is early.', 'The pilot works: lead time has already fallen in four days.', 'I won’t know until the pilot is finished, then I’ll report back.', 'Lead time fell; after four days I can’t tell if that holds.'],
+          answer: 'Lead time fell; after four days I can’t tell if that holds.',
+          why: 'Your lead hears what is solid and what is still open, and can take that to management. “The pilot works” names a real figure, but turns it into a result too soon. Waiting for the end holds back four days of information that is needed now.',
         },
         {
           q: 'You have an idea for your department. You can put it firmly (“We are going to do it this way”) or openly (“What do you think?”). When is there most reason to be firm?',

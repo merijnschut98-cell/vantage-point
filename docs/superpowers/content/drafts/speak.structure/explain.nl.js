@@ -266,16 +266,16 @@ export default {
           why: 'Hij wil weten wat hij zelf moet doen, en nu kan hij bij de volgende zak beginnen. Het doel vertel je als hij vraagt waarom. “Let er goed op” klinkt ook als een taak, maar dan weet hij niet wat hij moet opschrijven.',
         },
         {
-          q: 'De planning verandert vanaf maandag: de orders komen een dag eerder binnen. Wouter staat aan de lijn en merkt er niets van. Hij heeft al gehoord dat er iets verandert, en vraagt wat hij moet doen. Wat zeg je tegen hem?',
+          q: 'Vanaf maandag krijgt de planner de orders een dag eerder. Aan de lijn blijft het werk hetzelfde. Wouter, die daar werkt, heeft iets gehoord en vraagt: “Moet ik straks iets anders doen?” Wat zeg je?',
           hint: 'Wat wil hij na jouw zin weten: moet ik iets doen?',
           options: [
-            '“Dit raakt straks de hele keten, dus houd de planning een beetje in de gaten.”',
-            '“Voor jou verandert er niets. De planner krijgt de orders een dag eerder.”',
-            '“Vanaf maandag komen de orders een dag eerder binnen. Dan weet je dat alvast.”',
-            '“Voor jou verandert er voorlopig weinig. Je hoort het als dat anders wordt.”',
+            '“Nee, maar houd de orders de komende weken wel een beetje in de gaten.”',
+            '“Nee, voor jou blijft alles gelijk. De planner krijgt de orders eerder.”',
+            '“Vanaf maandag komen de orders een dag eerder binnen, dan weet je dat.”',
+            '“Nee, voorlopig niet. Je hoort het van mij als dat straks verandert.”',
           ],
-          answer: '“Voor jou verandert er niets. De planner krijgt de orders een dag eerder.”',
-          why: 'Nu weet hij dat hij gewoon kan doorwerken. Vertel je alleen het nieuws over de orders, dan moet hij zelf bedenken wat dat voor hem betekent. En met “voorlopig weinig” wacht hij op iets wat niet komt.',
+          answer: '“Nee, voor jou blijft alles gelijk. De planner krijgt de orders eerder.”',
+          why: 'Nu weet hij dat hij gewoon kan doorwerken, en wat er dan wel verandert. Vertel je alleen het nieuws over de orders, dan moet hij zelf bedenken wat dat voor hem betekent. En met “voorlopig niet” wacht hij op iets wat niet komt.',
         },
         {
           q: 'Je wilt een operator filmen terwijl hij zijn machine ombouwt voor een ander product. In een minuut leg je uit wat omstellen is en wat er gaat gebeuren. Welke zinnen houd je? Kies alle juiste antwoorden.',

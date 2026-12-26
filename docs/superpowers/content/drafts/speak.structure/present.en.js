@@ -135,16 +135,16 @@ export default {
           why: 'First what they will get, then the point, then room for questions and last your request. That way the sentence that sticks is yours.',
         },
         {
-          q: 'You practise a talk for fitters. From Monday you want them to do something differently. In your recording you hear, after point three: “Yeah, er, so that’s that. Questions?” How do you end the second time?',
+          q: 'You practise a talk for fitters about a new checklist. In your recording you hear, after point three: “Yeah, er, so that’s that. Questions?” How do you best end the second time?',
           hint: 'What will the fitters walk out with?',
           options: [
-            'On your request: who does what, and from when',
-            'On your three points, summed up in one line',
-            'On their questions, because then nothing is left open',
-            'On a thank you, because after three points they want to go',
+            'On your request: use the list from Monday on',
+            'On your three points, briefly summed up in one line',
+            'On their questions, because then it is well discussed',
+            'On a thank you to the fitters, for their attention',
           ],
-          answer: 'On your request: who does what, and from when',
-          why: 'What they hear last is what they take with them. So that should be your request. A summary helps them remember, but doesn’t say what they do on Monday. Take questions just before your close, or they remember those questions and not your request.',
+          answer: 'On your request: use the list from Monday on',
+          why: 'What they hear last is what they take with them. A summary helps them remember, but doesn’t say what they have to do on Monday. Take questions just before your close, or they remember that last question and not your request.',
         },
       ],
       practice: [
@@ -449,18 +449,18 @@ export default {
       said: 'What you hear after a good pitch: “Okay, and what do you need from me?” If you already said it, you hear: “Go ahead.”',
       recall: [
         {
-          q: 'You want to try a digital job sheet at a grid company. You are talking to the head of admin, who gets the hours in late every month. Which first sentence is best?',
+          q: 'You want to try a digital job sheet at a grid operator. You are talking to the head of admin. Her month-end often runs late. Which first sentence is best?',
           kind: 'best',
           hint: 'Who is in front of you, and what bothers her?',
           options: [
-            '“You wait every month for the hours from the fitters.”',
+            '“You spend each month waiting for the last few hours.”',
             '“The fitters find that paper job sheet very awkward.”',
             '“I’d like to run a trial with a digital job sheet.”',
-            '“Planning hears far too late which jobs are done.”',
+            '“A digital job sheet saves the company a lot of paper.”',
           ],
-          answer: '“You wait every month for the hours from the fitters.”',
+          answer: '“You spend each month waiting for the last few hours.”',
           close: '“The fitters find that paper job sheet very awkward.”',
-          why: 'She is stuck with the late hours, so that is what she listens to. The fitters’ trouble is a good first sentence for their team leader, and the late jobs for the planner. Ask for the trial once she has recognised her problem.',
+          why: 'She is stuck with that month-end, so that is what she listens to. The fitters’ trouble is a good first sentence for their team leader. Less paper sounds nice, but it doesn’t keep her awake at night. Ask for the trial once she has recognised her problem.',
         },
         {
           q: 'Tom runs the packing department. You suggest sorting the boxes on his rack by size. Which sentence names a benefit for him?',

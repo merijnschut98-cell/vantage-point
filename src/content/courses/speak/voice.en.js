@@ -671,10 +671,10 @@ export default {
       title: 'What pitch is',
       pre: [
         {
-          q: 'Two colleagues read out the same update. Anna keeps her voice at one height. Bram goes up at an important figure and down at the end of a sentence. Whom do you remember best?',
-          options: ['Both equally well: it is about the figure, not the voice', 'Anna: a voice at one height is calmer to hear', 'Both equally badly: what someone reads out does not stick', 'Bram: you hear from his voice what matters'],
-          answer: 'Bram: you hear from his voice what matters',
-          why: 'With Bram the important figure stands out, so that is what you hold on to. Anna sounds calm, but with her every word sounds equally important: you have to work out for yourself what counts, and then your mind wanders sooner.',
+          q: 'Two colleagues read out the same update. Anna reads calmly, and her voice stays at one height. Bram goes up at the figure and down at the end of a sentence. From whom do you remember the figure best?',
+          options: ['From both equally, because they read out the same text', 'From Anna, because a calm voice distracts you less', 'Little from either, because reading out does not stick', 'From Bram, because with him the figure stands out'],
+          answer: 'From Bram, because with him the figure stands out',
+          why: 'Because his voice moves there, that is the moment you tune in. Anna sounds pleasantly calm, but with her every word sounds equally important: you have to work out for yourself what counts, and then your mind wanders sooner. The text is the same, but what you hear of it is not.',
         },
       ],
       parts: [

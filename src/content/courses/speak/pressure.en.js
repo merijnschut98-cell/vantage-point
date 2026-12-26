@@ -365,16 +365,16 @@ export default {
      "why": "First your hands empty and your feet still. You breathe out before you look at someone, because your sentence comes right after that. If you look at her first and then calmly breathe out, she’ll wonder if something is wrong."
     },
     {
-     "q": "You meant to say: “By four o’clock the new roster is on the wall.” It came out as: “By four o’clock we have… it hangs…” You want everyone to hear it, and to simply carry on. What do you say now?",
+     "q": "Your first sentence was meant to be: “By four o’clock the new roster is on the wall.” It came out as: “By four o’clock we have… it hangs…” They are all looking at you. What do you say now?",
      "hint": "Which sentence are they actually waiting for?",
      "options": [
       "“Sorry, let me start again. I’m still warming up.”",
-      "“What I mean is: today is about the new roster.”",
+      "“So, the roster. It’s new, and it will be up soon.”",
       "“By four o’clock the new roster is on the wall.”",
       "“Anyway, I’m sure you know what I mean.”"
      ],
      "answer": "“By four o’clock the new roster is on the wall.”",
-     "why": "A short silence, and then the whole sentence. That’s all they need. “Sorry, let me start again” is polite, but then your second start is about what went wrong. And “today is about the new roster” turns your good sentence into a subject."
+     "why": "A short silence, and then the whole sentence. That’s all they need. Saying sorry is polite, but then your second start is about what went wrong. With “it will be up soon” you carry on, but nobody has properly heard four o’clock."
     },
     {
      "q": "You’re two sentences into your opening. Someone comes in and drags a chair across the floor. No one can hear you any more. You want the whole group to hear your opening. What do you do?",
@@ -581,16 +581,16 @@ export default {
      "why": "You make the same point again, and thick paint leads you to what the crew does next. Asking for questions buys you time. If no one speaks, you’re in the same place, except that everyone is now waiting for you."
     },
     {
-     "q": "The chair says: “One more minute, then we’ll choose.” You’ve lost everything, your last point as well. All you know is what you came to ask for: a one-month trial with new paint. What do you say?",
+     "q": "You are asking management for a one-month trial with new paint. Halfway through you lose your thread completely. The chair says: “One more minute, then we’ll choose.” What do you say?",
      "hint": "Suppose this is your last sentence. What must they have heard?",
      "options": [
-      "“One moment, let me look up what I had on the trial.”",
-      "“What matters is this: I want to trial the new paint for a month.”",
-      "“Let me briefly remind you why we started on the paint.”",
-      "“My time is nearly up. I’ll send you the rest in an email.”"
+      "“One moment, let me just look up where I was.”",
+      "“What matters is this: I want to trial this paint for a month.”",
+      "“Briefly how it began: the old paint kept coming off.”",
+      "“Then I’ll leave it here. I’ll email you the rest today.”"
      ],
-     "answer": "“What matters is this: I want to trial the new paint for a month.”",
-     "why": "Now they can choose, even if they missed part of your story. “One moment, let me look up” is fine when there is time. Here your last minute goes on turning pages, and they still don’t know what you’re asking."
+     "answer": "“What matters is this: I want to trial this paint for a month.”",
+     "why": "Now they can choose, even if they missed part of your story. Looking up where you were is fine when there is time, but here your last minute goes on turning pages. And with the start of the story they still don’t know what you are asking."
     },
     {
      "q": "In a furniture factory some of the cupboards go through the paint shop twice. The finance director asks how many that is per week. This morning you knew. It’s in the folder in front of you. She is taking notes and needs it now. What do you say?",
@@ -625,16 +625,16 @@ export default {
      "why": "If you still have your last sentence, that’s the shortest way back. If time is nearly up, the core goes first. And once everyone can see it, one ordinary sentence is calmer than pretending."
     },
     {
-     "q": "You lost your thread and went straight to your main point. The steering group is about to say yes. Then you remember what you skipped: your plan stops the paint shop for two days. There is one minute left. What do you say?",
+     "q": "The steering group is about to say yes to your plan. Then you remember what you skipped: it stops the paint shop for two days. There is one minute left. What do you say?",
      "hint": "What exactly are they saying yes to now?",
      "options": [
-      "“Great. What it means for the paint shop, I’ll email you today.”",
-      "“Before you choose, let me take you through the plan once more.”",
-      "“There’s a small detail for the paint shop, but we’ll sort that out.”",
+      "“Great. I’ll email you today what it means for the paint shop.”",
+      "“Before you choose, let me take you through the whole plan once more.”",
+      "“It does have some effects on the paint shop, but I’ll sort that out.”",
       "“I left one thing out: the paint shop will be down for two days.”"
      ],
      "answer": "“I left one thing out: the paint shop will be down for two days.”",
-     "why": "They hear it before they say yes, in one sentence. Email it afterwards, and they said yes to something they didn’t know. “A small detail” also says there is something, but leaves them guessing what."
+     "why": "They hear it before they say yes, in one sentence. Email it afterwards, and they said yes to something they didn’t know. “Some effects” sounds honest, but leaves them guessing how big it is, and if they find out later, you have lost their trust."
     },
     {
      "q": "Coffee came in, and you’ve lost your place. The chair asks: “Where were you?” You remember talking about dust from the saw room. You had not finished yet. What do you say?",
@@ -1800,16 +1800,16 @@ export default {
      "why": "They are drifting, so the wish now, not later. Talking louder holds nobody. “Nearly done” promises an end you don’t give."
     },
     {
-     "q": "At a leaving do you say something about a colleague. You end with: “I wish you a boss who listens as well as you do.” Then you add: “Well, that’s all I wanted to say.” Why is that a pity?",
-     "hint": "What was the last sentence they were meant to keep?",
+     "q": "At a leaving do you close your speech with: “I wish you a boss who listens as well as you do.” It goes quiet, and people look at you. What do you do?",
+     "hint": "Which sentence do you want them to remember?",
      "options": [
-      "It sounds too formal for drinks",
-      "Now you no longer end on your wish",
-      "It makes your speech longer than a minute",
-      "It really ought to be a question"
+      "You add: “Well, I just wanted to say that.”",
+      "You raise your glass and say nothing more",
+      "You give one more example of how well he listens",
+      "You ask who else would like to say something"
      ],
-     "answer": "Now you no longer end on your wish",
-     "why": "What you say last is what stays. That was a fine wish for him, and now it is a little sentence about yourself. So stop after the wish and raise your glass."
+     "answer": "You raise your glass and say nothing more",
+     "why": "What you say last is what stays, and this was a fine wish. The silence means that it lands. If you fill it, you end on something smaller: a little sentence about yourself, or an example that really belonged before the wish."
     }
    ],
    "practice": [
@@ -1975,18 +1975,18 @@ export default {
      "why": "He can say what is still there. “Clear, then? Good” answers itself, and “Do you see what I mean” puts the problem with him. More explaining may miss: you don’t know what bothers him."
     },
     {
-     "q": "Carla cuts in: “Four days? Last month you said three.” The three was about one quiet week, the four about the whole month. You only want to go on once you know she gets it. What is the best answer?",
+     "q": "Carla cuts in: “Four days? Last month you said three.” The three was about one quiet week, the four about the whole month. She is frowning at you. What is the best answer?",
      "kind": "best",
      "hint": "After your answer, what do you still not know about her?",
      "options": [
       "“No, I said roughly three back then. That is a different thing.”",
       "“I see. I’ll send you the figures for both weeks afterwards.”",
-      "“Right. That was a quiet week then, the month is at four.”",
+      "“Right. That was a quiet week then, the month comes to four.”",
       "“Right, three was a quiet week. The month is four. Does that help?”"
      ],
      "answer": "“Right, three was a quiet week. The month is four. Does that help?”",
-     "close": "“Right. That was a quiet week then, the month is at four.”",
-     "why": "You say where the difference comes from, and hear at once whether she gets it now. Without that question the answer is good too, if you can see her nodding. If you can’t, she may still have doubts while you are already moving on."
+     "close": "“Right. That was a quiet week then, the month comes to four.”",
+     "why": "You say where the difference comes from, and hear at once whether she gets it now. Without that question the answer is good too, if you can see her nodding. But now she is frowning, and she may still have doubts while you are already moving on."
     },
     {
      "q": "You propose a second checking table for returns. Carla cuts in: “Isn’t a second table like that rather expensive?” It costs two hours a day and saves two days of waiting. Put your response in the right order.",
@@ -2473,40 +2473,40 @@ export default {
      "why": "He is told he is right about Tuesday, and hears that the cause is still open. Only measuring again is tidy, and enough if you know of no other cause. But you know about the lift, and without that line “it was the route” stays standing. That it was the lift, you don’t know either."
     },
     {
-     "q": "Marit, head of logistics, asks in front of everyone: “How many jobs will this little joke cost?” No jobs are going; it is about trolleys that wait. What do you answer?",
+     "q": "You want trolleys in the warehouse to wait less long. The people stay. Marit, head of logistics, asks in front of everyone: “How many jobs will this little joke cost?” What do you answer?",
      "hint": "What does the group want to know after your sentence?",
      "options": [
-      "“None. It’s about trolleys that wait, the people stay.”",
-      "“That is an assumption that isn’t right. It isn’t meant like that.”",
-      "“Good that you say it. Let’s look at those trolleys first.”",
+      "“None. We are tackling the waiting, and everyone stays.”",
+      "“That’s not the point. We are tackling trolleys that wait.”",
+      "“Don’t worry about jobs. It isn’t meant like that.”",
       "“Who told you that there would be any jobs going?”"
      ],
-     "answer": "“None. It’s about trolleys that wait, the people stay.”",
-     "why": "A number, and what it is about instead. “That is an assumption that isn’t right” corrects something without saying how many jobs. Starting on the trolleys or asking who said so leaves the question lying."
+     "answer": "“None. We are tackling the waiting, and everyone stays.”",
+     "why": "She asks how many, so start with the number. “That’s not the point” is true, but the group hears you dodging the question. Reassuring without a number makes people uneasy, and with a question back Marit gets an interrogation."
     },
     {
-     "q": "The finance director asks sharply: “Why did your trial cost more than planned?” It really did cost more, because of hiring extra trolleys. What do you say?",
+     "q": "Your trial became more expensive, because you had to hire extra trolleys. The finance director asks sharply: “Why did that trial cost more than planned?” What do you say?",
      "hint": "Is what the question assumes true or not?",
      "options": [
-      "“That it cost more is an assumption. Let’s check that first.”",
-      "“It’s not so bad when you see what the trial will bring.”",
-      "“Fair point. I’ll gladly come back to it next week.”",
+      "“More than planned? That depends on what you count.”",
+      "“True, but the trial will soon pay for itself.”",
+      "“True. I’ll look into it and come back to you next week.”",
       "“Because we hired extra trolleys. I had not counted those.”"
      ],
      "answer": "“Because we hired extra trolleys. I had not counted those.”",
-     "why": "The tone is sharp, but the question is right: the trial did cost more and you know why. So you just say it. Call it an assumption, and you deny something that is true. And nobody asked what the trial will bring."
+     "why": "The tone is sharp, but the question is right, and you know the answer. So you just say it. “Will pay for itself” may be true, but the question was why. If you say you’ll look into it while you know, people wonder what you are hiding."
     },
     {
-     "q": "A team lead asks: “That board of yours has flopped already, hasn’t it?” Two of the three shifts use it, the night shift doesn’t. You want to be honest about what goes wrong, and about what works. What do you say?",
+     "q": "Your new planning board has been up for a month. The day and evening shifts use it, the night shift doesn’t. A team lead asks: “That board has flopped already, hasn’t it?” What do you say?",
      "hint": "Which part of “flopped” can you confirm?",
      "options": [
-      "“It hasn’t flopped. I don’t know where you got that from.”",
-      "“On nights it isn’t working, true. Two shifts do use it.”",
-      "“The board is a good idea. It just needs a bit more time.”",
-      "“I hear that a lot about the board. Shall we talk after the shift?”"
+      "“It hasn’t flopped. Two of the three shifts are using it.”",
+      "“On nights it isn’t working, true. The other shifts do use it.”",
+      "“It takes time. The night shift will start using it on its own.”",
+      "“Well, the board isn’t working. We may be better off stopping.”"
      ],
-     "answer": "“On nights it isn’t working, true. Two shifts do use it.”",
-     "why": "First what is right, then a fact puts the picture straight. “It hasn’t flopped” repeats his word and grants nothing. “A bit more time” walks around the night shift."
+     "answer": "“On nights it isn’t working, true. The other shifts do use it.”",
+     "why": "You grant what is right, and then put the picture straight with a fact. “Two of the three” is a fact too, but you leave out the night shift, and he already knows about that. Then he believes the rest less as well. Stopping grants more than is true."
     },
     {
      "q": "Ronald asks for his team: “You’re 28, aren’t you? What do you know about flowers?” You have come to measure how long the trolleys wait. You want them to work with you later. What do you answer?",
@@ -2972,16 +2972,16 @@ export default {
      "why": "It is about his man and his evening, and it really happened. The amount may well be right, and it is good evidence for whoever looks after costs. Arjan looks after his crew."
     },
     {
-     "q": "You want the stand-up at seven, because the engineers would then leave before the traffic. You have not measured how long they sit in it now. Arjan asks for evidence. What do you say?",
+     "q": "You want the stand-up at seven, so that the engineers leave before the traffic. You have not counted yet how long they sit in it now. Arjan asks: “How much time does that save, then?” What do you say?",
      "hint": "What do you have, and what don’t you have? Say no more than that.",
      "options": [
-      "“I haven’t measured it. I’ll count next week and come back.”",
-      "“Anyone who has ever driven off from here at eight knows that.”",
-      "“It easily saves half an hour per engineer per day.”",
+      "“I don’t know yet. I’ll count it next week and come back.”",
+      "“A lot. Anyone who has ever left here at eight knows that.”",
+      "“Count on half an hour per engineer, day after day.”",
       "“It’s about the traffic: whoever leaves later sits in it longer.”"
      ],
-     "answer": "“I haven’t measured it. I’ll count next week and come back.”",
-     "why": "You have a reason and no evidence yet, and you say so. You made the half hour up: if someone checks it, you lose your reason as well. “Whoever leaves later sits in it longer” is your reason once more."
+     "answer": "“I don’t know yet. I’ll count it next week and come back.”",
+     "why": "You have a reason and no evidence yet, and you say so. That half hour sounds strong, but you made it up: if someone checks it, Arjan stops believing your reason as well. “Whoever leaves later sits in it longer” is your reason once more."
     }
    ],
    "practice": [
@@ -3144,16 +3144,16 @@ export default {
      "why": "If it is true, nobody is free for your returns in the morning and the plan cannot work like this. The draught is a real nuisance, but you solve it by moving the table. If there are people to spare in the morning, the draught is the first thing to fix."
     },
     {
-     "q": "You want a fixed place for tape and boxes; the packers choose it themselves. Your evidence: on Tuesday, in a quiet hour, you saw one packer search fourteen times. Where is your weak spot?",
-     "hint": "Suppose Ruben says: “Come and have a look at four o’clock.”",
+     "q": "You want the packers to have a fixed place for tape and boxes, because searching costs time. On Tuesday between ten and eleven you watched Ruben, and he searched fourteen times. Where is your story weakest?",
+     "hint": "Suppose a packer says: “Come and have a look at four o’clock.”",
      "options": [
-      "In your claim: you don’t say who is going to choose the places",
-      "In your reason: that searching costs time still needs proving",
+      "In your proposal: a fixed place doesn’t help against searching",
+      "In your reason: it isn’t certain that searching costs time",
       "In your number: you can’t count searching without a stopwatch",
-      "In your evidence: you don’t know about others, or a busy hour"
+      "In your evidence: you saw just one packer, and just one hour"
      ],
-     "answer": "In your evidence: you don’t know about others, or a busy hour",
-     "why": "One packer in a quiet hour is little to change a whole hall on. Who chooses the places is in your proposal. And you can count searching perfectly well with tally marks."
+     "answer": "In your evidence: you saw just one packer, and just one hour",
+     "why": "Perhaps others search less, or it is very different at four o’clock. Someone is going to say that, so before the meeting also watch someone else, and at a busy moment. Everyone believes that searching costs time. And you can count fourteen times perfectly well with tally marks."
     },
     {
      "q": "You counted how often packers search for tape, but only in a quiet hour. Tomorrow you use that to propose a fixed place for the tape. What can you do today to make a stronger case? Select all that apply.",
@@ -3361,16 +3361,16 @@ export default {
      "why": "Ten minutes later is true but no problem, so you simply admit it. That everything gets eaten isn’t so: you saw the full trays. The medicine round can’t move, but your plan can. And about older patients you know nothing yet, so you find out."
     },
     {
-     "q": "You counted on one hospital ward how many lunches come back. From Monday you want to try something new there for two weeks. Sander, the team lead, says: “You counted on one of the four wards.” That is so. What do you say?",
+     "q": "On one hospital ward you counted how many lunches come back. You want to try something new there for two weeks. Sander, the team lead, says: “You counted on just one of the four wards.” What do you say?",
      "hint": "Does his point change anything about what you are asking for now?",
      "options": [
-      "“I’m sure a trial would show the same on the other wards.”",
-      "“True. Then I’ll count for a month on the other three first.”",
-      "“I did count properly, though: seven days on that ward, weekend included.”",
-      "“True. That’s why I’m starting small, two weeks on that one.”"
+      "“True, but on the other three it surely goes the same way.”",
+      "“True. Then I’ll count on the other three for a month first.”",
+      "“True, but I did count there for a full week.”",
+      "“True. That’s why I’m trying it on that one first.”"
      ],
-     "answer": "“True. That’s why I’m starting small, two weeks on that one.”",
-     "why": "He is right, and you are also asking for just that one ward. You don’t know how things are on the other three, so don’t claim it. Counting there for a month first sounds careful, but it puts your trial on hold. It is needed once you want to bring it in everywhere."
+     "answer": "“True. That’s why I’m trying it on that one first.”",
+     "why": "He is right, and your trial can take it: you ask nothing of the other three. So don’t claim how things are there either. Counting for a month first sounds careful, but it puts your trial on hold. It is needed once you want to bring it in everywhere."
     },
     {
      "q": "Your proposal means the hospital kitchen has to work differently. Yvonne, who runs it, says: “Then I have to rearrange the whole cold store.” That is true. Which sentences really say she is right? Choose all the correct answers.",
@@ -3428,16 +3428,16 @@ export default {
    ],
    "practice": [
     {
-     "q": "Patients will soon choose their lunch on a tablet. Yvonne from the kitchen says: “Last year we let them choose too, and it failed.” You know why: they chose on paper, and the slips got lost. Which sentence shows that her objection no longer holds?",
+     "q": "Patients will soon choose their lunch on a tablet. Last year they chose on paper, and the slips got lost. Yvonne from the kitchen says: “Letting them choose already failed last year.” What do you say?",
      "hint": "Which sentence says why it can go differently now?",
      "options": [
-      "“Back then the slips got lost. Now the choice is on a tablet.”",
-      "“Last year is last year, surely we’ve moved on since then.”",
-      "“I understand you’re wary of letting patients choose again.”",
-      "“Plenty of other hospitals do it this way and it works there.”"
+      "“Back then the slips got lost. On a tablet they can’t.”",
+      "“True, but now we have tablets, so it will go better.”",
+      "“I understand that after last year you’re not keen on it.”",
+      "“Other hospitals do it this way too, and it works there.”"
      ],
-     "answer": "“Back then the slips got lost. Now the choice is on a tablet.”",
-     "why": "You name the cause back then and what is different now. “We’ve moved on” doesn’t say how. Showing understanding is kind, but the objection still stands. Other hospitals may never have had your paper slips."
+     "answer": "“Back then the slips got lost. On a tablet they can’t.”",
+     "why": "You name what went wrong back then, and why it can’t happen now. “We have tablets” comes close, but doesn’t say what a tablet solves. Showing understanding is kind, but the objection still stands. And other hospitals are not her kitchen."
     }
    ],
    "situation": {

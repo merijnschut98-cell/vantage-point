@@ -522,16 +522,16 @@ export default {
           why: 'His arms are always like that, so there is nothing to read there. The jokes are different. What it means, you do not know yet: angry with you is just one of the possibilities. That is why you ask.',
         },
         {
-          q: 'You tell a team leader about your plan for a shared schedule. He takes a pen. “Who is going to keep it up to date?” It is his first question. You know the answer. Otherwise he just sounds curious. What do you say?',
+          q: 'You tell a team leader about your plan for a shared schedule. He takes a pen and asks: “Who is going to keep it up to date?” The planner will do that. What do you say?',
           hint: 'What do you hear here, apart from a question?',
           options: [
             '“The planner. He goes through it every Friday.”',
-            '“You’re afraid that it will land on your plate.”',
-            '“Good question. What is it that makes you ask?”',
-            '“We’ll come to that later. First the idea itself.”',
+            '“Are you afraid that it will end up with you?”',
+            '“Good question. What worries you about a schedule?”',
+            '“I’ll come to that. First more on the schedule itself.”',
           ],
           answer: '“The planner. He goes through it every Friday.”',
-          why: 'He wants to know something and takes a pen for it. Give him the answer. Asking what makes him ask sounds interested, but it turns an ordinary question into an investigation. If something new keeps coming after that, you can still do it.',
+          why: 'He wants to know something and takes a pen for it: give him the answer. Asking about his worry sounds interested, but it turns an ordinary question into an investigation. If a new objection follows each answer, there probably is something underneath, and you can still ask.',
         },
         {
           q: 'A team leader thinks your trial is a good idea. Yet he puts off the start for the third time: first a holiday, then an audit, now moving a cupboard. It is just the two of you. Which sentence gets you furthest?',
