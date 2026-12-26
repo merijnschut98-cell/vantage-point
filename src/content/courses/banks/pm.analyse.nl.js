@@ -1,790 +1,431 @@
 // Testbank pm.analyse (Nederlands): vaste vragen voor de onderwerp- en niveautoetsen. Ids b1, b2, ... worden nooit hergebruikt; een vervallen item gaat naar retired.
 export default {
-  "items": [
+  items: [
     {
-      id: 'b1',
-      topic: 'cause',
+      id: "b1",
+      topic: "cause",
       level: 1,
-      source: { lesson: 'pm.analyse.funnel', quote: 'Een grondoorzaak is de diepste oorzaak waar je nog iets aan kunt doen.' },
-      kind: 'gap',
-      q: 'Vul het ontbrekende woord in.',
-      text: 'Orders gaan te laat weg doordat de scanner uitvalt: de accu is leeg, omdat er bij de inpaktafel geen lader hangt. Dieper komt het team niet, en een lader ophangen kunnen ze zelf regelen. De ontbrekende lader is de ___.',
-      accept: ['grondoorzaak'],
-      choices: ['grondoorzaak', 'tegenmaatregel', 'symptoom', 'hypothese', 'nulmeting'],
-      why: 'De diepste oorzaak waar je iets aan kunt doen is de grondoorzaak. Een tegenmaatregel is de actie ertegen en hoort bij Improve, een symptoom is wat je ziet.',
+      source: { lesson: "pm.analyse.funnel", quote: "Een grondoorzaak is de diepste oorzaak waar je nog iets aan kunt doen." },
+      kind: "gap",
+      q: "Vul het ontbrekende woord in.",
+      text: "Orders gaan te laat weg, omdat de scanner uitvalt. De accu is leeg, want bij de inpaktafel hangt geen lader. Een lader ophangen kan het team zelf. Dat er geen lader hangt, is dus de ___.",
+      accept: ["grondoorzaak"],
+      choices: ["grondoorzaak", "tegenmaatregel", "klacht", "hypothese", "nulmeting"],
+      why: "De grondoorzaak is de diepste oorzaak waar je nog iets aan kunt doen. Je kunt de lege accu steeds verwisselen, maar dan valt de scanner morgen weer uit. De lader ophangen is de tegenmaatregel. Een klacht is wat de klant merkt.",
     },
     {
-      "id": "b2",
-      "topic": "cause",
-      "level": 1,
-      "source": {
-        "lesson": "pm.analyse.funnel",
-        "quote": "Onderin de aangetoonde oorzaken: daarvan heb je laten zien dat het effect de oorzaak volgt."
-      },
-      "kind": "match",
-      "q": "Bij het zoeken naar oorzaken ga je van veel ideeën naar een paar bewezen oorzaken, en dan naar een actie. Koppel elke stap aan wat hij inhoudt.",
-      "pairs": [
-        [
-          "Mogelijke oorzaken",
-          "Alles wat het team kan bedenken, zonder data"
-        ],
-        [
-          "Waarschijnlijke oorzaak",
-          "Blijft staan omdat de data uit Measure ernaar wijzen"
-        ],
-        [
-          "Aangetoonde oorzaken",
-          "Het effect volgt de oorzaak, laten de data zien"
-        ],
-        [
-          "Tegenmaatregel",
-          "De actie tegen de oorzaak, in Improve"
-        ]
-      ],
-      "why": "Een idee van het team kan kloppen, maar dat weet je nog niet. Wijzen de cijfers ernaar, dan is de oorzaak waarschijnlijk. Pas als het probleem meebeweegt met de oorzaak, is hij aangetoond. Een actie bedenk je daarna; doe je dat eerder, dan los je misschien het verkeerde op."
+      id: "b2",
+      topic: "cause",
+      level: 1,
+      source: { lesson: "pm.analyse.funnel", quote: "Onderin de aangetoonde oorzaken: daarvan heb je laten zien dat het effect de oorzaak volgt." },
+      kind: "match",
+      q: "Je zoekt met een team waarom aanvragen te laat zijn. Vier zinnen uit je verslag gaan over het tekort aan ontwerpers. Hoe ver is jullie idee bij elke zin?",
+      pairs: [["“Iemand noemde het in de sessie”", "Mogelijk: een idee zonder cijfers"], ["“Bij Ontwerp wacht het werk het langst”", "Waarschijnlijk: de cijfers wijzen ernaar"], ["“Met een extra ontwerper zakte het wachten, zonder hem steeg het weer”", "Aangetoond: het probleem beweegt mee"], ["“We nemen er twee mensen bij”", "Een tegenmaatregel: dit doe je eraan"]],
+      why: "Het kost geld als je een stap overslaat. Na de tweede zin lijkt het logisch om mensen aan te nemen, maar het wachten kan ook door iets anders komen. Pas als het probleem meebeweegt met de oorzaak, weet je dat extra mensen helpen.",
     },
     {
-      "id": "b3",
-      "topic": "cause",
-      "level": 1,
-      "source": {
-        "lesson": "pm.analyse.funnel",
-        "quote": "Het probleem staat in de kop van een vis, de mogelijke oorzaken staan op graten, per categorie."
-      },
-      "q": 'Een team heeft twintig mogelijke oorzaken van afkeur op geeltjes staan. Het wil ze ordenen onder kopjes als mens, machine en materiaal. Welk hulpmiddel past daarbij?',
-      "options": [
-        'De SIPOC met leveranciers, proces en klanten',
-        'Het paretodiagram met een optellijn voor de oorzaken',
-        'Het visgraatdiagram, ook wel Ishikawa-diagram',
-        'De 5 keer waarom, als keten van vragen'
-      ],
-      "answer": 'Het visgraatdiagram, ook wel Ishikawa-diagram',
-      "why": 'Het probleem staat in de kop van de vis, de mogelijke oorzaken per kopje op de graten. Zo zie je ook welk kopje nog leeg is. Een pareto telt hoe vaak iets voorkomt, een SIPOC laat zien waar een proces begint en eindigt, en met 5 keer waarom volg je één oorzaak.'
+      id: "b3",
+      topic: "cause",
+      level: 1,
+      source: { lesson: "pm.analyse.funnel", quote: "Het probleem staat in de kop van een vis, de mogelijke oorzaken staan op graten, per categorie." },
+      q: "Je team heeft twintig mogelijke oorzaken van afkeur op geeltjes geschreven, kriskras door elkaar. Je wilt ze ordenen, en zien of jullie iets vergeten zijn. Wat teken je op het bord?",
+      options: ["Een SIPOC: het team, van leverancier tot klant", "Een pareto: de oorzaken van groot naar klein", "Een visgraat: een kop met groepen eronder", "Een keten: vijf keer waarom achter elkaar"],
+      answer: "Een visgraat: een kop met groepen eronder",
+      why: "Bij de kop staat het probleem, op de graten staan de oorzaken per groep: mens, machine, methode, materiaal. Is een graat nog leeg, dan weet je waar je moet doorvragen. Een pareto kan pas als je geteld hebt, en vijf keer waarom volgt maar één spoor.",
     },
     {
-      "id": "b4",
-      "topic": "cause",
-      "level": 2,
-      "source": {
-        "lesson": "pm.analyse.choose",
-        "quote": "Vermenigvuldig score en gewicht, en tel op per kandidaat."
-      },
-      "q": "Je geeft twee mogelijke oorzaken van late leveringen punten voor hoe sterk ze twee doelen raken: leverbetrouwbaarheid (gewicht 6) en kosten van herwerk (gewicht 2). “Late ophaling” krijgt 7 en 2 punten, “fout adres” 4 en 9. Welke oorzaak staat bovenaan?",
-      "options": [
-        "Fout adres: 13 punten tegen 9 voor late ophaling",
-        "Late ophaling: 46 punten tegen 42 voor fout adres",
-        "Fout adres: 62 punten tegen 26 voor late ophaling",
-        "Geen van beide: met het gewicht erbij zijn de totalen gelijk"
-      ],
-      "answer": "Late ophaling: 46 punten tegen 42 voor fout adres",
-      "why": "Vermenigvuldig elke score met zijn gewicht en tel op: late ophaling 7 × 6 + 2 × 2 = 46, fout adres 4 × 6 + 9 × 2 = 42. De kale scores optellen (13 tegen 9) of de gewichten omdraaien keert de volgorde om."
-    },
-    {
-      id: 'b5',
-      topic: 'cause',
+      id: "b4",
+      topic: "cause",
       level: 2,
-      source: { lesson: 'pm.analyse.choose', quote: 'De matrix kiest wat je toetst, ze bewijst nooit een oorzaak.' },
-      q: 'Een oorzaak staat bovenaan in je oorzaak-gevolgmatrix. In de data komt ze bij te late en bij tijdige orders even vaak voor. Wat doe je?',
-      options: ['Haar toch aanpakken, omdat het team haar de hoogste score gaf', 'Haar als niet aangetoond noteren en de volgende van de lijst toetsen', 'De scores bijstellen tot ze bij de data passen en de totalen opnieuw uitrekenen', 'Langer blijven meten totdat er tussen de twee groepen wel een verschil te zien is'],
-      answer: 'Haar als niet aangetoond noteren en de volgende van de lijst toetsen',
-      why: 'De matrix ordent meningen en kiest wat je toetst; ze bewijst niets. Komt de oorzaak bij te late en tijdige orders even vaak voor, dan verklaart ze het verschil niet. Scores bijschaven of doormeten tot het klopt, is naar het antwoord toe werken.',
+      source: { lesson: "pm.analyse.choose", quote: "Vermenigvuldig score en gewicht, en tel op per kandidaat." },
+      q: "Je team geeft twee oorzaken punten. Op tijd leveren telt 6 keer, kosten tellen 2 keer. “Late ophaling” krijgt 7 punten voor op tijd en 2 voor kosten, “fout adres” 4 en 9. Welke onderzoek je eerst?",
+      options: ["Fout adres, met 13 punten tegen 9", "Late ophaling, met 46 punten tegen 42", "Fout adres, met 62 punten tegen 26", "Allebei, want ze krijgen evenveel punten"],
+      answer: "Late ophaling, met 46 punten tegen 42",
+      why: "Late ophaling is 7 × 6 + 2 × 2 = 46, fout adres is 4 × 6 + 9 × 2 = 42. Tel je de punten kaal op, dan wint fout adres. Door het gewicht telt mee wat de klant belangrijk vindt. Het verschil is klein, dus houd fout adres op je lijst.",
     },
     {
-      "id": "b6",
-      "topic": "cause",
-      "level": 2,
-      "source": {
-        "lesson": "pm.analyse.choose",
-        "quote": "Is de oorzaak duidelijk en de oplossing goedkoop en omkeerbaar, dan doe je een snelle fix (quick fix) en meet je of het werkt."
-      },
-      "q": "Een kwartaaloverzicht gaat naar de klant met een verkeerde datumkolom. Niemand heeft er schade van, de oorzaak is bekend en de fix is een kleine, omkeerbare wijziging in het sjabloon. Wat kies je?",
-      "options": [
-        "Een onderzoek naar de oorzaak met een visgraat, om herhaling uit te sluiten",
-        "Een tijdsbox van drie weken instellen voor een gedegen analyse",
-        "De verstuurde overzichten terughalen en opnieuw versturen als indamming",
-        "Het sjabloon meteen aanpassen en meten of de fout wegblijft"
-      ],
-      "answer": "Het sjabloon meteen aanpassen en meten of de fout wegblijft",
-      "why": "Een duidelijke oorzaak met een goedkope, omkeerbare fix is een snelle fix: doen en meten. Een groot onderzoek of terughalen is hier meer dan de zaak vraagt."
+      id: "b5",
+      topic: "cause",
+      level: 2,
+      source: { lesson: "pm.analyse.choose", quote: "De matrix kiest wat je toetst, ze bewijst nooit een oorzaak." },
+      q: "Je team gaf “oude formulieren” de meeste punten als oorzaak van late orders. Jij kijkt in de cijfers. Bij orders die op tijd waren, werd het oude formulier even vaak gebruikt. Wat doe je?",
+      options: ["Toch het oude formulier aanpakken, want het team kent het werk", "Het formulier laten rusten en de volgende oorzaak nagaan", "De punten aanpassen, zodat het formulier lager uitkomt", "Langer meten, tot je wel een verschil vindt"],
+      answer: "Het formulier laten rusten en de volgende oorzaak nagaan",
+      why: "Het formulier verklaart niet waarom de ene order laat is en de andere niet. Punten zijn meningen: ze zeggen waar je begint met zoeken, niet wat waar is. Blijf je meten tot het uitkomt, dan zoek je een bewijs bij je antwoord. Zet erbij waarom het afviel.",
     },
     {
-      id: 'b7',
-      topic: 'cause',
+      id: "b6",
+      topic: "cause",
+      level: 2,
+      source: { lesson: "pm.analyse.choose", quote: "Is de oorzaak duidelijk en de oplossing goedkoop en omkeerbaar, dan doe je een snelle fix (quick fix) en meet je of het werkt." },
+      q: "In een overzicht voor de klant staat een verkeerde datum. Niemand heeft er last van gehad. Je weet dat het aan het sjabloon ligt, en dat pas je in vijf minuten aan. Wat doe je?",
+      options: ["Met het team een visgraat maken, zodat het niet terugkomt", "Drie weken uittrekken om goed uit te zoeken hoe het kwam", "De oude overzichten terughalen en nieuwe versturen", "Het sjabloon aanpassen en volgende keer kijken of het klopt"],
+      answer: "Het sjabloon aanpassen en volgende keer kijken of het klopt",
+      why: "De oorzaak is duidelijk en de oplossing is goedkoop en makkelijk terug te draaien. Dan is onderzoek zonde van de tijd. Terughalen past bij fouten waar een klant schade van heeft, zoals een verkeerde factuur. Kijk wel of de fout echt wegblijft.",
+    },
+    {
+      id: "b7",
+      topic: "cause",
       level: 3,
-      source: { lesson: 'pm.analyse.delivery', quote: 'ontwerp je iets heel nieuws, dan past DMADV' },
-      kind: 'best',
-      q: 'Een netbeheerder wil een dienst opzetten die nog niet bestaat: klanten verkopen hun eigen stroom terug. Een collega wil dit aanpakken met DMAIC: meten hoe het nu gaat, de oorzaak zoeken en dat verbeteren. Wat is het beste voorstel?',
-      options: ['Een ontwerpaanpak kiezen: bepalen wat klanten nodig hebben, ontwerpen en dan testen', 'DMAIC houden, met een lichte analyse van wat er bij de nieuwe dienst mis kan gaan', 'DMAIC houden, en eerst goed uitzoeken waar nu de meeste tijd verloren gaat', 'Meteen gaan bouwen, en van de eerste klanten horen wat er nog anders moet'],
-      answer: 'Een ontwerpaanpak kiezen: bepalen wat klanten nodig hebben, ontwerpen en dan testen',
-      close: 'DMAIC houden, met een lichte analyse van wat er bij de nieuwe dienst mis kan gaan',
-      why: 'DMAIC begint met meten hoe het nu gaat, en hier is nog niets om te meten. Een ontwerpaanpak, zoals DMADV of een stage-gate, begint bij wat de klant nodig heeft. DMAIC met een lichte analyse wint als je iets invoert wat al bestaat, zoals een gekocht systeem.',
+      source: { lesson: "pm.analyse.delivery", quote: "ontwerp je iets heel nieuws, dan past DMADV" },
+      kind: "best",
+      q: "Een netbeheerder wil een nieuwe dienst beginnen: klanten verkopen hun stroom aan elkaar. Dat bestaat nog niet. Je collega wil eerst meten hoe het nu gaat, en dan verbeteren. Wat is het beste voorstel?",
+      options: ["Eerst vragen wat klanten willen, dan ontwerpen en testen", "Zijn aanpak volgen, en kijken wat er bij de dienst mis kan gaan", "Zijn aanpak volgen, en goed zoeken waar de tijd blijft", "Meteen bouwen, en van de eerste klanten horen wat er mist"],
+      answer: "Eerst vragen wat klanten willen, dan ontwerpen en testen",
+      close: "Zijn aanpak volgen, en kijken wat er bij de dienst mis kan gaan",
+      why: "Er is nog niets om te meten, dus zijn aanpak (DMAIC) mist zijn begin. Voor iets nieuws begin je bij wat de klant nodig heeft, zoals in DMADV. Zijn aanpak met een blik op de risico’s wint als je iets invoert wat al bestaat, zoals gekochte software.",
     },
     {
-      "id": "b8",
-      "topic": "cause",
-      "level": 3,
-      "source": {
-        "lesson": "pm.analyse.delivery",
-        "quote": "Bij fit-gap leg je de nieuwe oplossing naast de eisen en het huidige proces uit Measure."
-      },
-      "kind": "all",
-      "q": "Een ziekenhuisapotheek krijgt over drie maanden een nieuw bestelsysteem. Je project heeft vaste fasen: eerst analyseren, dan de invoering voorbereiden, na de start bewaken. Welke klussen doe je al tijdens het analyseren? Kies alle juiste antwoorden.",
-      "options": [
-        "Nagaan wat het kost als de koppeling met de groothandel te laat klaar is, en wie daarop let",
-        "Uittekenen wat af moet zijn voordat de eerste bestelling door het nieuwe systeem kan",
-        "Per eis van de apothekers kijken of het systeem die aankan zoals het geleverd wordt",
-        "Per uur uitschrijven wie op de overstapdag welke handeling in het systeem doet",
-        "Na de livegang testen of de koppeling met de groothandel werkt, en dat rapporteren"
-      ],
-      "answers": [
-        "Nagaan wat het kost als de koppeling met de groothandel te laat klaar is, en wie daarop let",
-        "Uittekenen wat af moet zijn voordat de eerste bestelling door het nieuwe systeem kan",
-        "Per eis van de apothekers kijken of het systeem die aankan zoals het geleverd wordt"
-      ],
-      "why": "Tijdens het analyseren zoek je uit wat de invoering kan tegenhouden: risico’s met iemand die erop let, wat van wat afhangt en welke eisen het systeem niet aankan. Het uurschema van de overstapdag hoort bij het voorbereiden, testen na de start bij het bewaken."
+      id: "b8",
+      topic: "cause",
+      level: 3,
+      source: { lesson: "pm.analyse.delivery", quote: "Bij fit-gap leg je de nieuwe oplossing naast de eisen en het huidige proces uit Measure." },
+      kind: "all",
+      q: "Een apotheek krijgt over drie maanden een nieuw bestelsysteem. Je wilt nu al weten wat de start kan tegenhouden. Wat zoek je deze week uit? Kies alle juiste antwoorden.",
+      options: ["Wat er gebeurt als de koppeling te laat klaar is", "Wat af moet zijn voor de eerste bestelling", "Welke verplichte stappen het systeem nog niet kan doen", "Wie op de dag van de start welke knop indrukt", "Of de koppeling na de start goed blijft werken"],
+      answers: ["Wat er gebeurt als de koppeling te laat klaar is", "Wat af moet zijn voor de eerste bestelling", "Welke verplichte stappen het systeem nog niet kan doen"],
+      why: "Risico’s, wat op wat wacht en wat niet past: dat bepaalt of de startdatum haalbaar is. Je hebt nog tijd om er iets aan te doen. Het draaiboek voor de dag zelf maak je vlak voor de start, want nu verandert er nog te veel.",
     },
     {
-      "id": "b9",
-      "topic": "cause",
-      "level": 4,
-      "source": {
-        "lesson": "pm.analyse.outside",
-        "quote": "het antwoord hangt af van wie vraagt, de keten stopt waar de vrager iets kan doen"
-      },
-      "q": "Twee teams zoeken apart met 5 keer waarom naar de oorzaak van dezelfde klacht. Het ene komt uit bij een formulier, het andere bij de planning. Wat is de meest waarschijnlijke verklaring?",
-      "options": [
-        "Elke keten volgt wie er vraagt en wat die zelf kan veranderen",
-        "Eén team vroeg te weinig door, want pas na vijf keer klopt het antwoord",
-        "Een klacht heeft één grondoorzaak, dus een van de twee zit fout",
-        "De teams hadden hun eerste vraag in andere woorden moeten stellen"
-      ],
-      "answer": "Elke keten volgt wie er vraagt en wat die zelf kan veranderen",
-      "why": "Bij 5 keer waarom hangt de uitkomst af van wie vraagt, stopt de keten waar die iets kan doen en blijven oorzaken die samenwerken buiten beeld. Beide kunnen dus meespelen. Toets ze met data."
-    },
-    {
-      "id": "b10",
-      "topic": "cause",
-      "level": 4,
-      "source": {
-        "lesson": "pm.analyse.outside",
-        "quote": "Ga eerst met het bewijs naar de eigenaar, onder vier ogen, met de vraag: “van wie is dit getal?”."
-      },
-      "kind": "best",
-      "q": "Je hebt aangetoond dat een probleem komt door een regel van een andere afdeling. De manager daarvan is een collega van je sponsor en weet nog van niets. Wat is de beste eerste stap?",
-      "options": [
-        "De oorzaak in je rapport zetten en de stuurgroep erover laten beslissen",
-        "De sponsor vragen om die manager aan te spreken, want zij heeft gezag",
-        "Die manager apart het bewijs laten zien en vragen wie over dit cijfer gaat",
-        "De oorzaak uit je rapport weglaten, want die regel valt buiten je eigen project"
-      ],
-      "answer": "Die manager apart het bewijs laten zien en vragen wie over dit cijfer gaat",
-      "close": "De sponsor vragen om die manager aan te spreken, want zij heeft gezag",
-      "why": "Hoort de manager het als eerste, dan kan hij fouten in je cijfers aanwijzen en zelf met een oplossing komen. In een rapport of vergadering voelt hij zich aangevallen. Via de sponsor wint als hij al eerder heeft geweigerd, of als het zonder haar gezag niet lukt."
-    },
-    {
-      "id": "b11",
-      "topic": "pareto",
-      "level": 1,
-      "source": {
-        "lesson": "pm.analyse.pareto",
-        "quote": "De lijn eindigt altijd op 100%."
-      },
-      "kind": "gap",
-      "q": "Vul het ontbrekende getal in.",
-      "text": 'Een grafiek heeft per soort klacht een staaf, van vaak naar zelden. Een lijn erboven telt de aandelen op: eerst 45%, dan 70%, dan 85%. Boven de laatste staaf staat die lijn op ___ procent.',
-      "accept": [
-        "100",
-        "honderd"
-      ],
-      "choices": [
-        "100",
-        "80",
-        "50",
-        "20"
-      ],
-      "why": 'Alle soorten klachten samen zijn het hele probleem, dus de lijn eindigt op 100. Zo’n grafiek heet een pareto. De 80 en 20 komen uit een vuistregel over scheve verdelingen, niet uit het einde van de lijn.'
-    },
-    {
-      "id": "b12",
-      "topic": "pareto",
-      "level": 1,
-      "source": {
-        "lesson": "pm.analyse.pareto",
-        "quote": "Juran noemde de weinige categorieën die het meeste verlies veroorzaken “de vitale weinigen” (the vital few) en de rest de triviale velen."
-      },
-      "kind": "match",
-      "q": "Een pareto zet soorten fouten als staven van groot naar klein, met een lijn die ze optelt. Koppel elk begrip dat hierbij hoort aan wat het betekent.",
-      "pairs": [
-        [
-          "Vitale weinigen",
-          "De weinige categorieën die het meeste verlies maken"
-        ],
-        [
-          "80/20-regel",
-          "Een vuistregel over scheve verdelingen, geen wet"
-        ],
-        [
-          "Knik in de lijn",
-          "Het punt waarna elke volgende staaf weinig toevoegt"
-        ],
-        [
-          "Vlak diagram",
-          "Geen enkele soort springt eruit"
-        ]
-      ],
-      "why": "De vitale weinigen zijn de paar soorten met het meeste verlies. 80/20 is een vuistregel. Na de knik loont een extra staaf weinig. Is het diagram vlak, dan valt er geen soort uit te kiezen."
-    },
-    {
-      "id": "b13",
-      "topic": "pareto",
-      "level": 1,
-      "variant": "pm.analyse.pareto#r0",
-      "source": {
-        "lesson": "pm.analyse.pareto",
-        "quote": "Hier staat de lijn na twee staven op 61% en na drie op 76%, daarna voegt een staaf minder dan 12 procentpunt toe."
-      },
-      "kind": "mc",
-      "q": "Een pareto van 50 klachten heeft staven van 16, 12, 11, 6, 3 en 2. Waar staat de cumulatieve lijn bij de derde staaf, in procenten?",
-      "options": [
-        "22%",
-        "56%",
-        "78%",
-        "90%"
-      ],
-      "answer": "78%",
-      "why": "16 + 12 + 11 = 39, en 39 ÷ 50 = 78%. 22% is de derde staaf alleen, bij 56% stop je na de tweede staaf en bij 90% tel je de vierde mee."
-    },
-    {
-      "id": "b14",
-      "topic": "pareto",
-      "level": 2,
-      "source": {
-        "lesson": "pm.analyse.split",
-        "quote": "Leg eerst de categorieën vast: elk record hoort bij precies één, ze overlappen niet en “overig” blijft klein."
-      },
-      "kind": "order",
-      "q": "Je maakt een pareto: een staafdiagram dat laat zien welke soort fout het vaakst voorkomt. Zet de stappen in de goede volgorde.",
-      "items": [
-        "De soorten fouten vastleggen, zodat elke fout bij precies één soort hoort",
-        "Tellen hoe vaak elke soort voorkomt, door te turven of uit het systeem",
-        "De staven sorteren van groot naar klein, met ‘overig’ achteraan",
-        "Van links naar rechts het opgetelde percentage van alle fouten berekenen",
-        "De grootste staaf verder uitsplitsen, bijvoorbeeld per ploeg of regio"
-      ],
-      "why": "Zonder vaste soorten valt er niets te tellen. Je sorteert voordat je percentages optelt, en uitsplitsen komt als laatste: dat doe je op de grootste staaf."
-    },
-    {
-      "id": "b15",
-      "topic": "pareto",
-      "level": 2,
-      "source": {
-        "lesson": "pm.analyse.split",
-        "quote": "Stratificeren is de gegevens opdelen naar een factor, om te zien of het probleem zich ophoopt in één groep."
-      },
-      "q": "Je splitst dezelfde 50 retouren op vier manieren uit. Welke groep zit het verst boven haar aandeel in de orders?",
-      "options": [
-        "Regio Zuid: 20 van de retouren, 10% van de orders",
-        "Nachtdienst: 35 van de retouren, 60% van de orders",
-        "Webwinkel: 40 van de retouren, 80% van de orders",
-        "Export: 15 van de retouren, 25% van de orders"
-      ],
-      "answer": "Regio Zuid: 20 van de retouren, 10% van de orders",
-      "hint": "Reken de retouren eerst om naar een aandeel van 50.",
-      "why": "Zuid heeft 20 / 50 = 40% van de retouren uit 10% van de orders. De nachtdienst 70% uit 60%, de webwinkel 80% uit 80% en export 30% uit 25%. Een concentratie meet je tegen het aandeel van de groep, niet aan het aantal."
-    },
-    {
-      "id": "b16",
-      "topic": "pareto",
-      "level": 2,
-      "source": {
-        "lesson": "pm.analyse.split",
-        "quote": "Laat een tweede persoon tien records indelen om te controleren dat jullie het eens zijn."
-      },
-      "q": "Je bouwde zes categorieën voor een pareto uit een steekproef van 30 records met vrije tekst. Een tweede persoon deelt tien records in en zet er vier in een andere categorie dan jij. Wat doe je nu?",
-      "options": [
-        "Toch tellen: tien records zijn te weinig om de categorieën te beoordelen",
-        "De keuzes van de tweede persoon nemen, want een frisse blik is objectiever",
-        "De vier betwiste records in een staaf “overig” zetten en doorgaan",
-        "De definities scherper maken waar jullie verschillen, en opnieuw toetsen"
-      ],
-      "answer": "De definities scherper maken waar jullie verschillen, en opnieuw toetsen",
-      "why": "Vier van de tien verschillend betekent dat de categorieën nog niet helder genoeg zijn om te tellen. Maak de definities scherper waar jullie verschillen en toets opnieuw op nieuwe records. Nu tellen, het oordeel van één persoon nemen of de onenigheid in “overig” verstoppen geeft een onbetrouwbare pareto."
-    },
-    {
-      "id": "b17",
-      "topic": "pareto",
-      "level": 3,
-      "source": {
-        "lesson": "pm.analyse.weighted",
-        "quote": "Een gewogen pareto vermenigvuldigt het aantal met het gemiddelde gewicht per geval, in dagen of euro’s."
-      },
-      "kind": "best",
-      "q": "De sponsor wil dat het team minder uren kwijt is aan herwerk. Een pareto op aantal fouten zet “verkeerd tarief” bovenaan, een pareto op verloren uren “ontbrekende locatiegegevens”. Wat is de beste keuze?",
-      "options": [
-        "De pareto op aantal gebruiken, want aantallen zijn objectiever dan uren",
-        "De pareto op uren gebruiken, want het doel telt uren",
-        "Beide staven aanpakken, want ze staan allebei bovenaan",
-        "Een derde pareto op kosten maken en daarop beslissen"
-      ],
-      "answer": "De pareto op uren gebruiken, want het doel telt uren",
-      "close": "De pareto op aantal gebruiken, want aantallen zijn objectiever dan uren",
-      "why": "Het doel telt uren, dus je weegt met uren. Op aantal is het naaste alternatief en wint als het doel het aantal fouten of klachten telt; beide aanpakken verspreidt de inzet en een derde pareto beantwoordt een andere vraag."
-    },
-    {
-      "id": "b18",
-      "topic": "pareto",
-      "level": 3,
-      "source": {
-        "lesson": "pm.analyse.weighted",
-        "quote": "Is de “overig”-staaf groter dan 10%, dan verbergt hij categorieën: lees de records, benoem wat terugkomt en tel opnieuw."
-      },
-      "kind": "all",
-      "q": "Een collega laat een pareto zien: een staafdiagram van welke oorzaken het vaakst voorkomen. Bij welke signalen vertrouw je die grafiek niet meteen? Kies alle juiste antwoorden.",
-      "options": [
-        "De staaf ‘overig’ is 25% van het totaal",
-        "Halverwege de periode zijn de soorten oorzaken veranderd",
-        "Er staat geen bron of periode bij",
-        "De eerste staaf is veel groter dan de rest",
-        "De staven staan op volgorde van groot naar klein"
-      ],
-      "answers": [
-        "De staaf ‘overig’ is 25% van het totaal",
-        "Halverwege de periode zijn de soorten oorzaken veranderd",
-        "Er staat geen bron of periode bij"
-      ],
-      "why": "In een grote staaf ‘overig’ kan een belangrijke oorzaak verstopt zitten. Veranderen de soorten halverwege, dan tel je verschillende dingen bij elkaar op. En zonder bron of periode kan niemand het nagaan. Een grote eerste staaf en de volgorde van groot naar klein horen juist bij een pareto."
-    },
-    {
-      "id": "b19",
-      "topic": "pareto",
-      "level": 4,
-      "source": {
-        "lesson": "pm.analyse.rescope",
-        "quote": "Toets het doel aan de pareto."
-      },
-      "q": "Je wilt het herstelwerk van 60 naar 30 uur per week brengen. De grootste oorzaak kost 22% van die uren, de op één na grootste 14%. Wat betekent dit als je die twee aanpakt?",
-      "options": [
-        "Je haalt het doel: de twee samen zijn meer dan de helft van wat je wilt besparen",
-        "Je haalt het doel, mits beide oorzaken binnen de afgesproken tijd helemaal weg zijn",
-        "Dat kun je pas zeggen nadat beide oorzaken zijn weggenomen en opnieuw gemeten",
-        "Er blijft zo’n 38 uur over, meer dan 30: pak meer oorzaken aan of stel het doel bij"
-      ],
-      "answer": "Er blijft zo’n 38 uur over, meer dan 30: pak meer oorzaken aan of stel het doel bij",
-      "why": "22% en 14% is samen 36% van 60 uur, ongeveer 22 uur. Ook als beide oorzaken helemaal weg zijn, blijft er dus zo’n 38 uur over. Meld dat voordat je gaat verbeteren, dan kan er nog worden bijgestuurd."
-    },
-    {
-      id: 'b20',
-      topic: 'pareto',
+      id: "b9",
+      topic: "cause",
       level: 4,
-      source: { lesson: 'pm.analyse.rescope', quote: 'wijst op het systeem: het proces als geheel, niet op een fout op één plek.' },
-      q: 'Je project moet een verlies halveren. Je analyse vindt zes oorzaken, die elk 14 tot 20% van dat verlies geven. Geen enkele springt eruit. Wat adviseer je de sponsor?',
-      options: ['Zes losse verbeterplannen maken, zodat ieder team aan een eigen oorzaak kan werken', 'De twee grootste oorzaken aanpakken, want samen geven die 40% van het verlies', 'De telling weggooien en opnieuw meten, want er hoort een grootste oorzaak te zijn', 'Het hele proces opnieuw ontwerpen, en anders het doel kleiner maken of stoppen'],
-      answer: 'Het hele proces opnieuw ontwerpen, en anders het doel kleiner maken of stoppen',
-      why: 'Zijn zes oorzaken bijna even groot, dan zit het probleem in het proces als geheel. Met de twee grootste haal je hooguit 40%, dus geen helft. Zes losse plannen kosten veel en repareren elk een klein stukje. Lukt een nieuw ontwerp niet, dan is een kleiner doel of stoppen eerlijker.',
-      variant: 'pm.analyse.rescope#r2',
+      source: { lesson: "pm.analyse.outside", quote: "het antwoord hangt af van wie vraagt, de keten stopt waar de vrager iets kan doen" },
+      q: "Twee teams vragen vijf keer waarom bij dezelfde klacht. Het kantoor komt uit bij een slecht formulier, de planning bij te weinig mensen. Ze maken er ruzie over. Wat zeg je?",
+      options: ["“Jullie kunnen allebei gelijk hebben, dus we rekenen beide na.”", "“Eén klacht heeft één oorzaak, dus een van jullie zit fout.”", "“Jullie moeten nog dieper vragen, dan kom je op hetzelfde uit.”", "“We nemen het formulier, want dat is het makkelijkst op te lossen.”"],
+      answer: "“Jullie kunnen allebei gelijk hebben, dus we rekenen beide na.”",
+      why: "Bij vijf keer waarom hangt het antwoord af van wie er vraagt: ieder stopt bij iets wat hij kent. Vaak werken er meer oorzaken samen, en die mis je met één keten. Het formulier is misschien makkelijk, maar je weet nog niet hoeveel het uitmaakt.",
     },
     {
-      "id": "b21",
-      "topic": "verify",
-      "level": 1,
-      "source": {
-        "lesson": "pm.analyse.hypothesis",
-        "quote": "In DMAIC is zo’n oorzaak in Analyse een hypothese: een uitspraak die je kunt toetsen, geen uitkomst."
-      },
-      "kind": "gap",
-      "q": "Vul het ontbrekende woord in.",
-      "text": 'De ploegleider weet het zeker: de afkeur komt door de nieuwe lijm. Niemand heeft het nagemeten. Behandel zijn idee daarom als een ___, die je toetst voordat je iets verandert.',
-      "accept": [
-        "hypothese"
-      ],
-      "choices": [
-        "hypothese",
-        "feit",
-        "grondoorzaak",
-        "tegenmaatregel",
-        "conclusie"
-      ],
-      "why": 'Een hypothese is een idee dat je kunt toetsen, bijvoorbeeld door de afkeur met oude en nieuwe lijm te vergelijken. Pas als de cijfers het steunen, noem je het een oorzaak. Een verhaal dat goed klinkt, is nog geen feit.'
+      id: "b10",
+      topic: "cause",
+      level: 4,
+      source: { lesson: "pm.analyse.outside", quote: "Ga eerst met het bewijs naar de eigenaar, onder vier ogen, met de vraag: “van wie is dit getal?”." },
+      kind: "best",
+      q: "Je cijfers laten zien dat aanvragen blijven liggen door een regel van een andere afdeling. De manager daar weet nog van niets. Volgende week is de stuurgroep. Wat is de beste eerste stap?",
+      options: ["Het in je rapport zetten, dan kan de stuurgroep beslissen", "Je sponsor vragen om er met hem over te praten", "Hem apart je cijfers laten zien en vragen of ze kloppen", "Het weglaten, want zijn afdeling hoort niet bij je project"],
+      answer: "Hem apart je cijfers laten zien en vragen of ze kloppen",
+      close: "Je sponsor vragen om er met hem over te praten",
+      why: "Zo kan hij fouten aanwijzen, uitleggen waarom de regel er is en zelf iets voorstellen. Hoort hij het in de stuurgroep, dan gaat hij zich verdedigen. Je sponsor laten praten wint als hij eerder al heeft geweigerd. Vertel het haar wel vóór de vergadering.",
     },
     {
-      "id": "b22",
-      "topic": "verify",
-      "level": 1,
-      "source": {
-        "lesson": "pm.analyse.hypothesis",
-        "quote": "“Ontwerp heeft meer mensen nodig” is een oplossing. “Mensen geven er niet om” is een oordeel."
-      },
-      "kind": "match",
-      "q": "Je onderzoekt klachten over verkeerde leveringen uit een magazijn. In een overleg hoor je vier uitspraken. Wat voor uitspraak is elk?",
-      "pairs": [
-        [
-          "“We moeten er een orderpicker bij aannemen”",
-          "Een oplossing"
-        ],
-        [
-          "“Die nachtploeg interesseert het gewoon niet”",
-          "Een oordeel over mensen"
-        ],
-        [
-          "“Er komen te veel pakketten retour”",
-          "Een vaststelling zonder oorzaak"
-        ],
-        [
-          "“Spoedorders gaan vaker fout dan gewone orders”",
-          "Een toetsbare hypothese"
-        ]
-      ],
-      "why": "Of spoedorders vaker fout gaan, kun je met cijfers nagaan: het klopt of het klopt niet. Een extra orderpicker is al een oplossing, terwijl je de oorzaak nog niet weet. Dat iemand het niets kan schelen, is een oordeel waar je niets mee kunt meten. En te veel retouren is het probleem zelf, nog geen verklaring."
+      id: "b11",
+      topic: "pareto",
+      level: 1,
+      source: { lesson: "pm.analyse.pareto", quote: "De lijn eindigt altijd op 100%." },
+      kind: "gap",
+      q: "Vul het ontbrekende getal in.",
+      text: "Een grafiek laat per soort klacht een staaf zien, van vaak naar zelden. Een lijn erboven telt de aandelen op: eerst 45%, dan 70%, dan 85%. Bij de laatste staaf staat de lijn op ___ procent.",
+      accept: ["100"],
+      choices: ["100", "80", "50", "20"],
+      why: "Bij de laatste staaf heb je de klachten allemaal gehad, dus dan ben je bij 100. Komt een grafiek ergens anders uit, dan is er iets vergeten. Zo’n grafiek heet een pareto. Die 80 en 20 ken je van een vuistregel, en die staat los van waar de lijn eindigt.",
     },
     {
-      "id": "b23",
-      "topic": "verify",
-      "level": 1,
-      "source": {
-        "lesson": "pm.analyse.hypothesis",
-        "quote": "een theorie die driemaal in een vergadering wordt herhaald, begint op een feit te lijken."
-      },
-      "q": "Een collega zegt voor de derde keer in de vergadering dat de formulieren de oorzaak zijn. Wat is het gevaar?",
-      "options": [
-        "Dat de theorie door herhaling op een feit gaat lijken terwijl niemand haar heeft getoetst",
-        "Dat de collega geen gelijk heeft en het team het formulier dus moet laten vallen",
-        "Dat de data uit Measure door herhaling verouderen",
-        "Dat de vergadering te lang duurt en de planning uitloopt"
-      ],
-      "answer": "Dat de theorie door herhaling op een feit gaat lijken terwijl niemand haar heeft getoetst",
-      "why": "Herhaling maakt een theorie niet waar maar wel overtuigend. De collega kan gelijk hebben; het gevaar is dat het niet is getoetst."
+      id: "b12",
+      topic: "pareto",
+      level: 1,
+      source: { lesson: "pm.analyse.pareto", quote: "Juran noemde de weinige categorieën die het meeste verlies veroorzaken “de vitale weinigen” (the vital few) en de rest de triviale velen." },
+      kind: "match",
+      q: "Je laat een team een pareto zien: staven met soorten fouten, van groot naar klein, en een lijn die ze optelt. Er vallen vier opmerkingen. Wat antwoord je?",
+      pairs: [["“Drie staven zijn samen driekwart van de fouten”", "Begin daar: dat zijn de vitale weinigen"], ["“Het moet toch 80 om 20 zijn?”", "Nee, dat is een vuistregel en geen wet"], ["“Na de vierde staaf loopt de lijn bijna plat”", "Daar stop je met kiezen: dat is de knik"], ["“Alle staven zijn even hoog”", "Dan zit het in het hele proces"]],
+      why: "Je kiest dus op wat je ziet, niet op een vast percentage. De vitale weinigen verschillen per grafiek: soms zijn het er twee, soms vijf. Na de knik kost een extra staaf aanpakken veel moeite en levert het weinig op.",
     },
     {
-      "id": "b24",
-      "topic": "verify",
-      "level": 2,
-      "source": {
-        "lesson": "pm.analyse.evidence",
-        "quote": "Zet het aandeel te late aanvragen per groep naast elkaar, met dezelfde definitie van “te laat”."
-      },
-      "q": "De dagploeg handelde 300 orders af met 30 fouten. De nachtploeg handelde 80 orders af met 12 fouten. Wat laat de vergelijking zien?",
-      "options": [
-        "Nacht 15% tegen dag 10%: 5 punten hoger per order",
-        "Dag is slechter: 30 fouten tegen 12 voor de nachtploeg",
-        "De ploegen zijn gelijk: beide maken bij een deel van hun orders fouten",
-        "Nacht 12% tegen dag 30%: de nacht maakt minder fouten"
-      ],
-      "answer": "Nacht 15% tegen dag 10%: 5 punten hoger per order",
-      "why": "Vergelijk percentages, geen aantallen: dag 30 ÷ 300 = 10%, nacht 12 ÷ 80 = 15%. Per afgehandelde order maakt de nachtploeg meer fouten, al is het aantal lager omdat die minder orders afhandelt."
+      id: "b13",
+      topic: "pareto",
+      level: 1,
+      variant: "pm.analyse.pareto#r0",
+      source: { lesson: "pm.analyse.pareto", quote: "Hier staat de lijn na twee staven op 61% en na drie op 76%, daarna voegt een staaf minder dan 12 procentpunt toe." },
+      kind: "mc",
+      q: "Een pareto van 50 klachten heeft zes staven: 16, 12, 11, 6, 3 en 2. De teamleider wil de eerste drie soorten aanpakken. Hij vraagt welk deel van de klachten hij daarmee raakt. Wat zeg je?",
+      options: ["22%", "56%", "78%", "90%"],
+      answer: "78%",
+      why: "16 + 12 + 11 is 39, en 39 van de 50 is 78%. Met de vierde soort erbij wordt het 90%, dus daar win je nog maar 12 procentpunt mee. Drie is hier een goede keuze. Aanpakken is nog niet oplossen: hij raakt 78%, maar ze zijn niet meteen weg.",
     },
     {
-      "id": "b25",
-      "topic": "verify",
-      "level": 2,
-      "source": {
-        "lesson": "pm.analyse.evidence",
-        "quote": "De mediaan is het middelste getal als je ze op volgorde zet."
-      },
-      "kind": "order",
-      "q": "Je wilt laten zien of een nieuwe werkwijze de wachttijd echt verandert. Twaalf weken lang heb je gemeten hoe het nu gaat. Zet de volgende stappen in de goede volgorde.",
-      "items": [
-        "De middelste waarde (mediaan) van die twaalf weken bepalen",
-        "De nieuwe werkwijze invoeren",
-        "De wachttijd van de weken daarna in een lijngrafiek (run chart) zetten",
-        "Kijken of zes of meer weken op rij aan één kant van de mediaan liggen"
-      ],
-      "why": "De mediaan leg je vast voordat er iets verandert. Kies je hem achteraf, dan kun je de uitkomst mooier maken dan hij is. Eén goede week kan toeval zijn; zes weken op rij aan dezelfde kant is dat zelden. Pas dan mag je van een verschil spreken."
+      id: "b14",
+      topic: "pareto",
+      level: 2,
+      source: { lesson: "pm.analyse.split", quote: "Leg eerst de categorieën vast: elk record hoort bij precies één, ze overlappen niet en “overig” blijft klein." },
+      kind: "order",
+      q: "Je krijgt 200 fouten, elk in eigen woorden opgeschreven. Je wilt weten welke soort het vaakst voorkomt, en waar die vooral zit. Zet je stappen in de goede volgorde.",
+      items: ["Dertig fouten lezen en daar soorten van maken", "De 200 fouten over die soorten verdelen en tellen", "De soorten van groot naar klein in een grafiek zetten", "De grootste soort uitsplitsen, bijvoorbeeld per ploeg", "Bij de ploeg die eruit springt gaan kijken waarom"],
+      why: "Zonder vaste soorten kun je niet tellen. Splits je te vroeg uit, dan besteed je tijd aan een soort die er nauwelijks toe doet. En de grafiek zegt waar je moet zoeken, maar niet waarom het daar misgaat. Daarvoor ga je kijken.",
     },
     {
-      "id": "b26",
-      "topic": "verify",
-      "level": 2,
-      "source": {
-        "lesson": "pm.analyse.evidence",
-        "quote": "Stijgt de wolk van linksonder naar rechtsboven en ligt ze dicht rond een lijn, dan is er een sterk positief verband"
-      },
-      "q": "Een spreidingsdiagram van 15 diensten zet de overuren af tegen het aantal fouten. De stippen stijgen van linksonder naar rechtsboven, maar in een brede wolk. Wat lees je?",
-      "options": [
-        "Een sterk positief verband",
-        "Geen verband",
-        "Een zwak positief verband",
-        "Een sterk negatief verband"
-      ],
-      "answer": "Een zwak positief verband",
-      "why": "Stijgend is positief en een brede wolk is zwak. Sterk zou dicht rond een lijn betekenen, negatief dalend en geen verband een vlakke wolk."
+      id: "b15",
+      topic: "pareto",
+      level: 2,
+      source: { lesson: "pm.analyse.split", quote: "Stratificeren is de gegevens opdelen naar een factor, om te zien of het probleem zich ophoopt in één groep." },
+      q: "Je onderzoekt 50 retouren uit vier regio’s. Bij één regio komt er veel vaker iets terug dan je van haar aantal orders verwacht. Welke is dat?",
+      options: ["Regio Zuid: 13 retouren, 10% van de orders", "Regio West: 22 retouren, 50% van de orders", "Regio Oost: 10 retouren, 25% van de orders", "Regio Noord: 5 retouren, 15% van de orders"],
+      answer: "Regio Zuid: 13 retouren, 10% van de orders",
+      hint: "Welk deel van de 50 retouren heeft een groep, en past dat bij haar deel van de orders?",
+      why: "Zuid heeft 13 van de 50 retouren, dus 26%, met maar 10% van de orders. West heeft er de meeste, maar levert ook de helft van de orders. Kijk dus niet naar het grootste aantal. Dat Zuid opvalt, zegt nog niet waarom.",
     },
     {
-      "id": "b27",
-      "topic": "verify",
-      "level": 3,
-      "source": {
-        "lesson": "pm.analyse.traps",
-        "quote": "De sterkste toets is de oorzaak aan en uit zetten, met een voorspelling vooraf."
-      },
-      "kind": "best",
-      "q": "Een nieuw intakeformulier ging drie weken aan, één week uit en weer aan, met de voorspelling dat de retouren zouden dalen. De retouren gingen van 20% naar 12%, terug naar 19% in de week zonder en weer naar 11%, bij gelijk volume. Het formulier is goedkoop te veranderen. Wat is de beste conclusie?",
-      "options": [
-        "Enig bewijs: herhaal het aan en uit zetten nog een keer voordat je iets besluit",
-        "Goed bewijs: de retouren volgden de schakelaar bij gelijk volume; maak het standaard",
-        "Geen bewijs: de planners is niet gevraagd of het formulier hen helpt",
-        "Nog geen bewijs: drie weken is te kort, verzamel eerst een jaar data voordat je besluit"
-      ],
-      "answer": "Goed bewijs: de retouren volgden de schakelaar bij gelijk volume; maak het standaard",
-      "close": "Enig bewijs: herhaal het aan en uit zetten nog een keer voordat je iets besluit",
-      "why": "Het effect volgde de schakelaar twee keer, zoals voorspeld, bij gelijk volume: dat is de sterkste eenvoudige toets. Herhalen is het naaste alternatief en wint als het besluit duur of moeilijk terug te draaien is; een goedkoop formulier kan standaard worden terwijl je blijft meten. Meningen of een jaar passieve data voegen weinig toe."
+      id: "b16",
+      topic: "pareto",
+      level: 2,
+      source: { lesson: "pm.analyse.split", quote: "Laat een tweede persoon tien records indelen om te controleren dat jullie het eens zijn." },
+      q: "Je verdeelt klachten over zes soorten die je zelf bedacht. Voor de zekerheid laat je een collega er tien doen. Bij vier kiest zij een andere soort dan jij. Wat doe je?",
+      options: ["Doorgaan met tellen, want tien klachten zijn er te weinig", "Haar soorten overnemen, want zij kijkt fris naar de klachten", "Die vier klachten bij ‘overig’ zetten en doorgaan", "Samen de soorten duidelijker omschrijven en opnieuw testen"],
+      answer: "Samen de soorten duidelijker omschrijven en opnieuw testen",
+      why: "Verschil bij vier van de tien betekent dat je soorten vaag zijn. Dan hangt de telling af van wie telt. Haar keuzes overnemen lost dat niet op, want een derde kiest weer anders. Zet je lastige gevallen bij ‘overig’, dan verstop je het probleem.",
     },
     {
-      "id": "b28",
-      "topic": "verify",
-      "level": 3,
-      "source": {
-        "lesson": "pm.analyse.traps",
-        "quote": "Niet per se: een derde factor, de drukte, kan beide laten stijgen."
-      },
-      "q": "Het aantal klachten en het aantal aanvragen stijgen samen. Een collega zegt dat meer aanvragen dus meer klachten veroorzaken. Welke vraag helpt het meest?",
-      "options": [
-        "Is de steekproef groot genoeg om een p-waarde te berekenen?",
-        "Wat zou beide kunnen laten stijgen, zoals seizoen of een campagne?",
-        "Welke afdeling heeft de gegevens over de aanvragen aangeleverd?",
-        "Is de grafiek in kleur gemaakt, voor de leesbaarheid?"
-      ],
-      "answer": "Wat zou beide kunnen laten stijgen, zoals seizoen of een campagne?",
-      "why": "De vraag naar een derde factor onthult schijnverbanden. Een p-waarde en de afdeling zijn bijzaken, en kleur doet niets aan het verband."
+      id: "b17",
+      topic: "pareto",
+      level: 3,
+      source: { lesson: "pm.analyse.weighted", quote: "Een gewogen pareto vermenigvuldigt het aantal met het gemiddelde gewicht per geval, in dagen of euro’s." },
+      kind: "best",
+      q: "De sponsor wil dat het team minder uren kwijt is aan herstelwerk. “Verkeerd tarief” komt 40 keer per maand voor en kost steeds 10 minuten. “Adres ontbreekt” komt 12 keer voor en kost steeds een uur. Wat kun je het beste eerst aanpakken?",
+      options: ["Het tarief, want dat komt het vaakst voor", "Het adres, want dat kost de meeste uren", "Allebei tegelijk, want samen kosten ze de meeste tijd", "Nog niets, want je weet niet wat het in geld kost"],
+      answer: "Het adres, want dat kost de meeste uren",
+      close: "Het tarief, want dat komt het vaakst voor",
+      why: "Het doel is uren, dus tel je uren: het adres kost er 12 per maand, het tarief nog geen 7 (400 minuten). Het tarief wint als de sponsor minder fouten of klachten wil. Pak je alles tegelijk aan, dan verdeel je de aandacht van een klein team.",
     },
     {
-      "id": "b29",
-      "topic": "verify",
-      "level": 4,
-      "source": {
-        "lesson": "pm.analyse.tollgate",
-        "quote": "Bij de fasepoort van Analyse past de bewijslast bij de kosten van het besluit; je toont onzekerheid eerlijk en vraagt de sponsor vijf besluiten."
-      },
-      "q": "Je wilt tien weken testen met twee tijdelijke planners (€ 24.300), vóór de sponsor beslist over drie vaste planners: € 285.000 per jaar en moeilijk terug te draaien. De sponsor wil de proef schrappen om geld te besparen. Wat antwoord je?",
-      "options": [
-        "Schrappen: € 24.300 is veel geld voor een verbeterproject van deze omvang",
-        "Alsnog doen als je analyse tot nu toe bijna geen cijfers blijkt te hebben",
-        "Doen: voor minder dan een tiende van één jaar toets je een blijvende keuze",
-        "Schrappen: een proef verandert zelden iets als de sponsor al wil aannemen"
-      ],
-      "answer": "Doen: voor minder dan een tiende van één jaar toets je een blijvende keuze",
-      "why": "Hoe duurder en moeilijker terug te draaien een besluit is, hoe meer bewijs het waard is. € 24.300 is minder dan een tiende van één jaar vaste planners. De proef is dus een goedkope verzekering, ook als je analyse al die kant op wijst."
+      id: "b18",
+      topic: "pareto",
+      level: 3,
+      source: { lesson: "pm.analyse.weighted", quote: "Is de “overig”-staaf groter dan 10%, dan verbergt hij categorieën: lees de records, benoem wat terugkomt en tel opnieuw." },
+      kind: "all",
+      q: "Een collega wil morgen aan de directie laten zien welke oorzaak het vaakst voorkomt. Ze laat jou haar staafgrafiek zien. Wat moet ze eerst uitzoeken of aanvullen? Kies alle juiste antwoorden.",
+      options: ["‘Overig’ is een kwart van het totaal", "Halverwege kwam er een nieuw formulier, met andere oorzaken", "Er staat niet bij over welke maanden het gaat", "De eerste staaf is drie keer zo hoog als de tweede", "De laatste staven zijn bijna niet te zien"],
+      answers: ["‘Overig’ is een kwart van het totaal", "Halverwege kwam er een nieuw formulier, met andere oorzaken", "Er staat niet bij over welke maanden het gaat"],
+      why: "In een grote ‘overig’ kan de echte grootste oorzaak zitten. Met een nieuw formulier tel je twee dingen door elkaar. En zonder periode kan niemand het nagaan. Een hoge eerste staaf en lage laatste staven zijn juist mooi: dan weet je waar je begint.",
     },
     {
-      "id": "b30",
-      "topic": "verify",
-      "level": 4,
-      "source": {
-        "lesson": "pm.analyse.tollgate",
-        "quote": "Zeg wat je weet (gemeten, met bron), hoe zeker je bent, wat je niet weet en wat je van mening zou doen veranderen."
-      },
-      "q": "Een proef met een nieuw intakeformulier liep in één regio, en de retouren daalden daar in alle zes weken. De sponsor beslist nu of het formulier overal wordt ingevoerd. Welke zin in je verslag is het best?",
-      "options": [
-        "“Het nieuwe intakeformulier verlaagt de retouren in de hele afdeling.”",
-        "“Het formulier is bewezen effectief, want alle zes weken verbeterden.”",
-        "“Er is een eerste, kleine aanwijzing dat het formulier helpt, maar er is meer onderzoek nodig.”",
-        "“In één regio daalden de retouren in alle zes weken; de andere regio’s hebben we nog niet getest.”"
-      ],
-      "answer": "“In één regio daalden de retouren in alle zes weken; de andere regio’s hebben we nog niet getest.”",
-      "why": "Deze zin zegt wat je zag, waar je het zag en wat je nog niet weet. Daarmee kan de sponsor kiezen, bijvoorbeeld voor een tweede regio. “In de hele afdeling” en “bewezen effectief” beloven meer dan één regio kan laten zien. En “een kleine aanwijzing” verzwijgt juist hoe duidelijk het in die regio was."
+      id: "b19",
+      topic: "pareto",
+      level: 4,
+      source: { lesson: "pm.analyse.rescope", quote: "Toets het doel aan de pareto." },
+      q: "Je hebt beloofd het herstelwerk te halveren, van 60 naar 30 uur per week. De twee grootste oorzaken kosten samen 36% van die uren. Het team wil alleen die twee aanpakken. Wat zeg je tegen de sponsor?",
+      options: ["Dat we het doel halen, want dit zijn de twee grootste", "Dat we het doel halen, als ze allebei helemaal weg zijn", "Dat we het pas weten als deze oorzaken zijn opgelost", "Dat we het doel zo missen, en dat er iets bij moet"],
+      answer: "Dat we het doel zo missen, en dat er iets bij moet",
+      why: "36% van 60 is zo’n 22 uur. Ook als beide helemaal weg zijn, houd je 38 uur over. Er moet dus een oorzaak bij, of een ander doel. Zeg het nu: straks lijkt het of het team gefaald heeft, terwijl het plan nooit kon lukken.",
     },
     {
-      "id": "b31",
-      "topic": "flow",
-      "level": 1,
-      "source": {
-        "lesson": "pm.analyse.valueadd",
-        "quote": "Noodzakelijk maar niet waarde toevoegend: de klant zou niet betalen, maar het is vereist, door wet, veiligheid of contract."
-      },
-      "kind": "gap",
-      "q": "Vul het ontbrekende woord in.",
-      "text": 'Een fabriek moet van de wet elk kwartaal haar uitstoot meten. De klant zou daar niet apart voor betalen. Die stap voegt voor hem geen waarde toe, maar is wel ___.',
-      "accept": [
-        "noodzakelijk"
-      ],
-      "choices": [
-        "noodzakelijk",
-        "verspild",
-        "optioneel",
-        "overbodig",
-        "extern"
-      ],
-      "why": 'Wat de wet vraagt, kun je niet schrappen, ook al betaalt de klant er niet voor. Je kunt het wel eenvoudiger of sneller doen. Overbodig wordt de stap pas als de eis wegvalt.'
+      id: "b20",
+      topic: "pareto",
+      level: 4,
+      source: { lesson: "pm.analyse.rescope", quote: "wijst op het systeem: het proces als geheel, niet op een fout op één plek." },
+      q: "Je moet een verlies halveren. Je vindt zes oorzaken, die elk 14 tot 20% van het verlies geven. Geen enkele springt eruit. Wat stel je de sponsor voor?",
+      options: ["Zes teams vormen, met ieder een deel van het verlies", "De twee grootste oorzaken van het verlies het eerst aanpakken", "Opnieuw tellen, tot er wel een grote oorzaak uitkomt", "Het proces anders inrichten, of een kleiner doel kiezen"],
+      answer: "Het proces anders inrichten, of een kleiner doel kiezen",
+      why: "Met de twee grootste haal je hooguit 40%, dus de helft lukt niet. Zijn de oorzaken bijna even groot, dan zit het in het proces als geheel. Zes teams kosten veel en lossen elk een stukje op. Je telling is goed, ze zegt alleen iets anders dan je hoopte.",
+      variant: "pm.analyse.rescope#r2",
     },
     {
-      "id": "b32",
-      "topic": "flow",
-      "level": 1,
-      "source": {
-        "lesson": "pm.analyse.valueadd",
-        "quote": "Een controle die bestaat omdat er fouten zijn, is verspilling die je pas kunt schrappen als de oorzaak van de fouten weg is; tot dan blijft ze staan."
-      },
-      "kind": "match",
-      "q": "Je bekijkt de stappen van een nieuwe stroomaansluiting bij een netbeheerder. Koppel elke stap aan de soort werk waar hij bij hoort.",
-      "pairs": [
-        [
-          "Dezelfde gegevens opnieuw typen",
-          "Verspilling"
-        ],
-        [
-          "Een wettelijke veiligheidscontrole",
-          "Noodzakelijk maar niet waarde toevoegend"
-        ],
-        [
-          "Een aansluiting ontwerpen waarvoor de klant betaalt",
-          "Waarde toevoegend"
-        ]
-      ],
-      "why": "De gegevens zijn er al, dus ze opnieuw typen levert niemand iets op. De klant vraagt niet om de veiligheidscontrole, maar de wet wel, dus die kun je niet schrappen. Voor het ontwerp van zijn aansluiting komt en betaalt de klant."
+      id: "b21",
+      topic: "verify",
+      level: 1,
+      source: { lesson: "pm.analyse.hypothesis", quote: "In DMAIC is zo’n oorzaak in Analyse een hypothese: een uitspraak die je kunt toetsen, geen uitkomst." },
+      kind: "gap",
+      q: "Vul het ontbrekende woord in.",
+      text: "De ploegleider weet het zeker: er is meer afkeur door de nieuwe lijm. Niemand heeft het nagemeten, maar je kunt het wel uitzoeken. In je verslag noem je zijn uitleg daarom een ___.",
+      accept: ["hypothese"],
+      choices: ["hypothese", "grondoorzaak", "diagnose", "tegenmaatregel", "symptoom"],
+      why: "Een hypothese is een idee dat je kunt toetsen: is er meer afkeur bij de nieuwe lijm dan bij de oude? Pas als dat klopt, mag je het een grondoorzaak noemen. Ga je meteen terug naar de oude lijm, dan weet je nooit of het daaraan lag.",
     },
     {
-      "id": "b33",
-      "topic": "flow",
-      "level": 1,
-      "source": {
-        "lesson": "pm.analyse.valueadd",
-        "quote": "En noodzakelijk is niet voor altijd: vraag of de eis van de eigenaar kan veranderen."
-      },
-      "kind": "mc",
-      "q": "Een planner maakt elke maand in twee uur een rapport dat in een oud klantcontract staat. Daarom noemt het team het noodzakelijk. Niemand weet of de klant het leest. Wat doe je?",
-      "options": [
-        "Vraag de klant of die het leest, en stop als er binnen een maand geen antwoord komt",
-        "Lever het voorlopig nog, en vraag de klant of het contract op dit punt anders kan",
-        "Blijf het leveren en laat het contract met rust zolang het nog loopt",
-        "Vraag de klant of die het leest, en zo ja, tel het dan als waarde toevoegend"
-      ],
-      "answer": "Lever het voorlopig nog, en vraag de klant of het contract op dit punt anders kan",
-      "why": "Noodzakelijk is niet voor altijd: de eis is van de klant, en die wil hem misschien aanpassen. Tot dan lever je het, want het contract geldt. Dat de klant het leest, maakt het nog geen werk waarvoor die wil betalen."
+      id: "b22",
+      topic: "verify",
+      level: 1,
+      source: { lesson: "pm.analyse.hypothesis", quote: "“Ontwerp heeft meer mensen nodig” is een oplossing. “Mensen geven er niet om” is een oordeel." },
+      kind: "match",
+      q: "Een magazijn levert te vaak iets verkeerds. In het overleg over de oorzaak hoor je vier uitspraken. Wat doe je met elke uitspraak?",
+      pairs: [["“Er moet een orderpicker bij”", "Bewaren: dit is al een oplossing"], ["“Die nachtploeg kan het niets schelen”", "Ombuigen: wat maakt het daar lastig?"], ["“We sturen te vaak het verkeerde op”", "Doorvragen: dit is het probleem zelf"], ["“Spoedorders gaan vaker fout”", "Natellen: dit kan kloppen of niet"]],
+      why: "Alleen de uitspraak over spoedorders kun je met cijfers nagaan. Dat heet een hypothese. Een oordeel over mensen kun je niet meten, en het maakt dat ze niets meer vertellen. Een oplossing is welkom, maar pas als je de oorzaak kent.",
     },
     {
-      "id": "b34",
-      "topic": "flow",
-      "level": 2,
-      "source": {
-        "lesson": "pm.analyse.waiting",
-        "quote": "Komen aanvragen gelijkmatig binnen en pakt ontwerp ze eens per week op, dan wacht een aanvraag gemiddeld de helft van vijf werkdagen: 2,5 dagen, 20 uur."
-      },
-      "q": "Een koerier haalt pakketten om de 3 uur op bij een depot en de pakketten komen gelijkmatig binnen. Wat gebeurt er met de gemiddelde wachttijd op de ophaling als de koerier om de 90 minuten komt?",
-      "options": [
-        "Die halveert, van 90 naar 45 minuten",
-        "Die blijft 90 minuten: de pakketten komen nog even snel binnen",
-        "Die daalt met 90 minuten, tot helemaal geen wachttijd",
-        "Die verdubbelt, omdat de koerier twee keer zo vaak komt"
-      ],
-      "answer": "Die halveert, van 90 naar 45 minuten",
-      "why": "Bij gelijkmatige aankomst wacht een pakket gemiddeld de helft van de tussentijd: de helft van 180 minuten is 90, de helft van 90 is 45. Halveer je de tussentijd, dan halveer je het wachten op de batch."
+      id: "b23",
+      topic: "verify",
+      level: 1,
+      source: { lesson: "pm.analyse.hypothesis", quote: "een theorie die driemaal in een vergadering wordt herhaald, begint op een feit te lijken." },
+      q: "Een collega zegt voor de derde keer dat de formulieren de oorzaak zijn. Niemand heeft het nagekeken, maar iedereen begint te knikken. Wat doe je?",
+      options: ["Het als idee noteren, en afspreken hoe we het nagaan", "Hem vragen erover op te houden, want hij heeft geen bewijs", "Het formulier aanpassen, want het team is het nu eens", "Stemmen over welke oorzaak het team het waarschijnlijkst vindt"],
+      answer: "Het als idee noteren, en afspreken hoe we het nagaan",
+      why: "Wat je drie keer hoort, begint op een feit te lijken. Hij kan gelijk hebben, dus gooi zijn idee niet weg, maar zet erbij dat het nog niet is nagekeken. Stemmen laat zien wat populair is en niet wat waar is.",
     },
     {
-      "id": "b35",
-      "topic": "flow",
-      "level": 2,
-      "source": {
-        "lesson": "pm.analyse.waiting",
-        "quote": "Zet de wachttijden per stap op een rij en rangschik ze van groot naar klein"
-      },
-      "kind": "order",
-      "q": "Aanvragen doen er lang over en je wilt weten waar ze stilliggen en waarom. Zet de stappen in de goede volgorde.",
-      "items": [
-        "Een kaart van het proces maken met per stap de werktijd en de wachttijd",
-        "De stappen rangschikken van langste naar kortste wachttijd",
-        "Bij de langste wachttijd nagaan of werk wordt opgespaard of dat er mensen tekort zijn",
-        "Een maatregel kiezen tegen de grootste oorzaak"
-      ],
-      "why": "Op de kaart zie je waar gewacht wordt, door te rangschikken zie je welk wachten het grootst is, en daar zoek je de oorzaak. Pas dan kies je een maatregel."
+      id: "b24",
+      topic: "verify",
+      level: 2,
+      source: { lesson: "pm.analyse.evidence", quote: "Zet het aandeel te late aanvragen per groep naast elkaar, met dezelfde definitie van “te laat”." },
+      q: "De dagploeg deed 300 orders, met 30 fouten. De nachtploeg deed 80 orders, met 12 fouten. De chef zegt: “Zie je wel, overdag gaat het slechter.” Wat antwoord je?",
+      options: ["“’s Nachts gaat 15% fout en overdag 10%, dus het is andersom.”", "“Klopt, want de dagploeg maakt ruim twee keer zo veel fouten.”", "“Het is gelijk, want beide ploegen maken fouten.”", "“Klopt, want overdag gaat 30% fout en ’s nachts 12%.”"],
+      answer: "“’s Nachts gaat 15% fout en overdag 10%, dus het is andersom.”",
+      why: "Deel de fouten door de orders van de ploeg zelf: 12 van de 80 is 15%, 30 van de 300 is 10%. Overdag zijn er meer fouten omdat er meer orders zijn. Waarom het ’s nachts vaker misgaat, weet je nu nog niet. Misschien krijgt die ploeg de lastige orders.",
     },
     {
-      "id": "b36",
-      "topic": "flow",
-      "level": 2,
-      "source": {
-        "lesson": "pm.analyse.waiting",
-        "quote": "Werk wacht om twee redenen: het komt sneller aan dan het vertrekt, of het wordt vastgehouden tot een batch vol is."
-      },
-      "q": "Werk dat klaar is bij stap 1 komt gemiddeld pas na 2,5 dagen aan bij stap 2, ook in weken dat stap 2 niets te doen heeft. Wat is de waarschijnlijkste oorzaak?",
-      "options": [
-        "Stap 2 heeft te weinig mensen, waardoor het werk daar in een rij komt te staan",
-        "De mensen van stap 2 doen lang over het werk dat ze van stap 1 krijgen",
-        "Het werk wordt opgespaard en samen doorgegeven, bijvoorbeeld eens per week",
-        "De wachttijd is aan het begin van het project slordig gemeten"
-      ],
-      "answer": "Het werk wordt opgespaard en samen doorgegeven, bijvoorbeeld eens per week",
-      "why": "Als stap 2 niets te doen heeft en het werk toch wacht, ligt het niet aan te weinig mensen daar. Dan houdt iets het werk tegen, vaak opsparen tot er een stapel is (een batch)."
+      id: "b25",
+      topic: "verify",
+      level: 2,
+      source: { lesson: "pm.analyse.evidence", quote: "De mediaan is het middelste getal als je ze op volgorde zet." },
+      kind: "order",
+      q: "Je hebt twaalf weken gemeten hoelang klanten wachten. Nu ga je iets veranderen, en je wilt eerlijk laten zien of het helpt. Zet je stappen in de goede volgorde.",
+      items: ["De middelste waarde van die twaalf weken als lijn tekenen", "De nieuwe manier van werken invoeren", "Elke week daarna de wachttijd als punt in die grafiek zetten", "Kijken of er zes punten op rij onder de lijn liggen"],
+      why: "Teken je de lijn pas achteraf, dan kun je haar leggen waar het je uitkomt. Eén goede week kan geluk zijn, maar zes op rij onder de middelste waarde (de mediaan) is dat zelden. Zo’n grafiek heet een run chart.",
     },
     {
-      "id": "b37",
-      "topic": "flow",
-      "level": 3,
-      "source": {
-        "lesson": "pm.analyse.constraint",
-        "quote": "Die eerste factor is 1 bij 50%, 4 bij 80%, 9 bij 90% en 19 bij 95%."
-      },
-      "q": "Een planningsmanager zegt: “Onze mensen zijn 85% van de tijd bezet, dus de wachtrij kan het probleem niet zijn.” De wachttijd groeit met de factor bezetting ÷ (1 − bezetting). Wat antwoord je?",
-      "options": [
-        "Bij 85% is de factor 0,85, dus het werk wacht korter dan het bewerkt wordt",
-        "Bij 85% is de factor zo’n 5,7, tegen 1 bij 50%: de wachtrij is lang",
-        "De factor telt pas boven 100%, als er meer binnenkomt dan je aankunt",
-        "Bij 85% is de factor 15, want je hebt 15% speling, dus de rij is kort"
-      ],
-      "answer": "Bij 85% is de factor zo’n 5,7, tegen 1 bij 50%: de wachtrij is lang",
-      "why": "0,85 gedeeld door 0,15 is ongeveer 5,7, terwijl de factor bij 50% bezetting 1 is. Werk wacht bij 85% dus al vele malen langer. 15% speling is daarom geen reden om de wachtrij uit te sluiten."
+      id: "b26",
+      topic: "verify",
+      level: 2,
+      source: { lesson: "pm.analyse.evidence", quote: "Stijgt de wolk van linksonder naar rechtsboven en ligt ze dicht rond een lijn, dan is er een sterk positief verband" },
+      q: "In een grafiek is elke stip een dienst: hoeveel overuren er waren, en hoeveel fouten. De stippen gaan omhoog, maar liggen ver uit elkaar. De chef vraagt of overuren fouten geven. Wat zeg je?",
+      options: ["“Ja, dit laat zien dat overuren de oorzaak zijn.”", "“Nee, de stippen liggen te ver uit elkaar.”", "“Misschien: ze gaan samen op, maar niet sterk.”", "“Nee, bij meer overuren zijn er minder fouten.”"],
+      answer: "“Misschien: ze gaan samen op, maar niet sterk.”",
+      why: "De stippen stijgen, dus bij meer overuren zijn er vaak meer fouten. Een brede wolk betekent dat het verband zwak is: er speelt meer mee. En ook een sterk verband is nog geen bewijs. Misschien geeft drukte allebei.",
     },
     {
-      "id": "b38",
-      "topic": "flow",
-      "level": 3,
-      "source": {
-        "lesson": "pm.analyse.constraint",
-        "quote": "Hem verhogen, met de vijf focusstappen van Goldratt: vind hem, benut hem, richt de rest erop in, vergroot hem, begin opnieuw."
-      },
-      "kind": "all",
-      "q": "Eén medewerker controleert alle aanvragen, en bij hem hoopt het werk zich op: hij is de bottleneck. Welke maatregelen zorgen dat er meer werk door deze controle gaat? Kies alle juiste antwoorden.",
-      "options": [
-        "Zorgen dat hij minder aanvragen twee keer hoeft na te kijken",
-        "Zijn tijd beschermen tegen overleg en klusjes ernaast",
-        "Standaardaanvragen via een korte, snelle route laten gaan",
-        "Een collega laten bijspringen bij deze controle",
-        "De aanvragen sneller naar hem toe sturen",
-        "De stap ná de controle sneller laten werken"
-      ],
-      "answers": [
-        "Zorgen dat hij minder aanvragen twee keer hoeft na te kijken",
-        "Zijn tijd beschermen tegen overleg en klusjes ernaast",
-        "Standaardaanvragen via een korte, snelle route laten gaan",
-        "Een collega laten bijspringen bij deze controle"
-      ],
-      "why": "Minder dubbel werk, beschermde tijd, een snelle route voor standaardaanvragen en extra handen vergroten wat de controle aflevert. Sneller aanleveren maakt alleen de stapel groter, en de stap erna krijgt er niet meer werk door."
+      id: "b27",
+      topic: "verify",
+      level: 3,
+      source: { lesson: "pm.analyse.traps", quote: "De sterkste toets is de oorzaak aan en uit zetten, met een voorspelling vooraf." },
+      kind: "best",
+      q: "Met een nieuw formulier zakken de retouren van 20% naar 12%. Je haalt het een week weg: 19%. Je zet het terug: 11%. Dat had je voorspeld, en het aantal orders bleef gelijk. Wat is het beste advies?",
+      options: ["Nog een keer weghalen en terugzetten, voor de zekerheid", "Invoeren, en de retouren daarna blijven volgen", "Wachten: na een jaar retouren tellen weet je het echt", "Eerst de planners vragen of het formulier helpt"],
+      answer: "Invoeren, en de retouren daarna blijven volgen",
+      close: "Nog een keer weghalen en terugzetten, voor de zekerheid",
+      why: "De retouren volgden het formulier twee keer, precies zoals je voorspelde. Dat is sterk bewijs, en een formulier draai je zo weer terug. Nog een keer testen wint als het besluit duur is of niet meer terug kan. Een mening voegt hier weinig toe.",
     },
     {
-      "id": "b39",
-      "topic": "flow",
-      "level": 4,
-      "source": {
-        "lesson": "pm.analyse.future",
-        "quote": "Werk de businesscase bij vóór Improve begint."
-      },
-      "kind": "best",
-      "q": "Je analyse is af en over twee weken beslist de sponsor of het project doorgaat naar verbeteren. Het team wil nu al een proef starten met een snellere overdracht. De sponsor weet daar niets van. Wat is de beste volgende stap?",
-      "options": [
-        "De businesscase bijwerken met wat je vond, en de proef na dat besluit starten",
-        "De proef nu starten, want hij kost weinig en is makkelijk terug te draaien",
-        "Eerst de ideeën van het team uitwerken in een tekening van het nieuwe proces",
-        "Wachten tot de stuurgroep over de proef besluit, en tot dan niets aan de overdracht doen"
-      ],
-      "answer": "De businesscase bijwerken met wat je vond, en de proef na dat besluit starten",
-      "close": "De proef nu starten, want hij kost weinig en is makkelijk terug te draaien",
-      "why": "Eerst de businesscase bijwerken, dan beslist de sponsor op de nieuwe feiten, en het kost maar twee weken. Nu starten wint als de sponsor al akkoord is, want de proef is goedkoop en terug te draaien. Een nieuwe tekening of afwachten brengt het besluit niet dichterbij."
+      id: "b28",
+      topic: "verify",
+      level: 3,
+      source: { lesson: "pm.analyse.traps", quote: "Niet per se: een derde factor, de drukte, kan beide laten stijgen." },
+      q: "In drukke maanden komen er meer aanvragen en ook meer klachten. Een collega zegt: “Zie je, aanvragen veroorzaken klachten. We moeten er minder aannemen.” Wat vraag je hem eerst?",
+      options: ["“Hebben we wel genoeg maanden om dit te kunnen zeggen?”", "“Kan er iets zijn waardoor ze allebei stijgen?”", "“Welke afdeling telt de klachten en de aanvragen?”", "“Hoeveel aanvragen kunnen we dan nog aan?”"],
+      answer: "“Kan er iets zijn waardoor ze allebei stijgen?”",
+      why: "Twee dingen die samen stijgen, hoeven elkaar niet te veroorzaken. In december zijn er misschien veel invallers: die maken fouten, en het is dan ook druk. Dan helpt het niet om werk te weigeren. Meer maanden meten laat hetzelfde verband zien, maar geen oorzaak.",
     },
     {
-      "id": "b40",
-      "topic": "flow",
-      "level": 4,
-      "source": {
-        "lesson": "pm.analyse.future",
-        "quote": "Ruimte kost geld en koopt doorlooptijd."
-      },
-      "q": "Een afdeling is 90% van de tijd bezet, en werk wacht er gemiddeld 6 dagen. De wachttijd groeit mee met een factor: die is 9 bij een bezetting van 90% en 3 bij 75%. Wat verwacht je bij 75%, voor hetzelfde werk?",
-      "options": [
-        "Zo’n 5 dagen: de bezetting daalt een zesde, het wachten dus ook",
-        "6 dagen: onder 100% bezetting hangt het wachten er niet van af",
-        "Zo’n 3 dagen: het wachten halveert als de bezetting 15 punten daalt",
-        "Zo’n 2 dagen: de factor daalt tot een derde, met meer lege uren"
-      ],
-      "answer": "Zo’n 2 dagen: de factor daalt tot een derde, met meer lege uren",
-      "why": "Van 9 naar 3 is een derde, dus ook van het wachten blijft een derde over: 6 ÷ 3 = 2 dagen. Daar staat iets tegenover: mensen hebben vaker even niets te doen. Leg de sponsor dus beide voor, het kortere wachten en de prijs van die lege uren."
-    }
-  ]
+      id: "b29",
+      topic: "verify",
+      level: 4,
+      source: { lesson: "pm.analyse.tollgate", quote: "Bij de fasepoort van Analyse past de bewijslast bij de kosten van het besluit; je toont onzekerheid eerlijk en vraagt de sponsor vijf besluiten." },
+      q: "De sponsor wil drie planners aannemen, voor € 285.000 per jaar. Jij wilt het eerst tien weken proberen met tijdelijke mensen, voor € 24.300. Hij vindt dat zonde van het geld. Wat is je sterkste argument?",
+      options: ["“Voor een project van deze omvang is dat een klein bedrag.”", "“Mijn analyse heeft nog bijna geen cijfers, dus we moeten wel.”", "“Voor minder dan een tiende weten we of het echt helpt.”", "“Tijdelijke mensen kunnen we daarna meteen in dienst nemen.”"],
+      answer: "“Voor minder dan een tiende weten we of het echt helpt.”",
+      why: "Vaste mensen neem je niet zomaar terug, dus een fout is duur. Hoe duurder een fout, hoe meer bewijs je vooraf wilt. Komt het effect er niet, dan ben je € 24.300 kwijt in plaats van elk jaar € 285.000. Bij een goedkoop formulier zou je dit niet doen.",
+    },
+    {
+      id: "b30",
+      topic: "verify",
+      level: 4,
+      source: { lesson: "pm.analyse.tollgate", quote: "Zeg wat je weet (gemeten, met bron), hoe zeker je bent, wat je niet weet en wat je van mening zou doen veranderen." },
+      q: "Een nieuw formulier is zes weken getest in één regio. Er kwam elke week minder terug dan daarvoor. De sponsor beslist morgen of tien regio’s het krijgen. Welke zin zet je in je verslag?",
+      options: ["“Het formulier zorgt in de tien regio’s voor minder retouren.”", "“Het is bewezen: het formulier hielp zes weken op rij.”", "“Het formulier lijkt een beetje te helpen, maar we weten het niet.”", "“In één regio hielp het zes weken op rij, de rest is ongetest.”"],
+      answer: "“In één regio hielp het zes weken op rij, de rest is ongetest.”",
+      why: "De sponsor leest wat je zag, waar, en wat je nog niet weet. Dan kan ze kiezen: overal invoeren, of eerst een tweede regio. “Bewezen” belooft te veel. “Een beetje” is te bescheiden, want zes weken op rij is een duidelijk resultaat.",
+    },
+    {
+      id: "b31",
+      topic: "flow",
+      level: 1,
+      source: { lesson: "pm.analyse.valueadd", quote: "Noodzakelijk maar niet waarde toevoegend: de klant zou niet betalen, maar het is vereist, door wet, veiligheid of contract." },
+      kind: "gap",
+      q: "Vul het ontbrekende woord in.",
+      text: "Je verdeelt het werk van een fabriek in drie soorten. De uitstoot meten moet van de wet, maar de klant zou er niet voor betalen. Je zet die stap bij het werk dat ___ is.",
+      accept: ["noodzakelijk"],
+      choices: ["noodzakelijk", "verspild", "optioneel", "overbodig", "waardevol"],
+      why: "De andere twee soorten zijn werk waar de klant voor betaalt en verspilling. Noodzakelijk werk kun je niet schrappen, maar vaak wel sneller doen. Vraag ook af en toe of de eis nog geldt: regels en contracten veranderen.",
+    },
+    {
+      id: "b32",
+      topic: "flow",
+      level: 1,
+      source: { lesson: "pm.analyse.valueadd", quote: "Een controle die bestaat omdat er fouten zijn, is verspilling die je pas kunt schrappen als de oorzaak van de fouten weg is; tot dan blijft ze staan." },
+      kind: "match",
+      q: "Een netbeheerder wil nieuwe klanten sneller aansluiten. Je loopt drie stappen langs en vraagt je bij elke stap af: wat doen we hiermee? Wat kies je per stap?",
+      pairs: [["Gegevens overtypen die al in een ander systeem staan", "Weghalen: dit is verspilling"], ["Een veiligheidscontrole die van de wet moet", "Houden, maar zo licht als het mag"], ["Tekenen hoe de aansluiting van de klant wordt", "Goed blijven doen: hier betaalt hij voor"]],
+      why: "Begin met weghalen, want daar mist niemand iets aan. De controle is noodzakelijk, ook al vraagt de klant er niet om. Let op met controles die er zijn omdat er fouten worden gemaakt: die kunnen pas weg als de fouten weg zijn.",
+    },
+    {
+      id: "b33",
+      topic: "flow",
+      level: 1,
+      source: { lesson: "pm.analyse.valueadd", quote: "En noodzakelijk is niet voor altijd: vraag of de eis van de eigenaar kan veranderen." },
+      kind: "mc",
+      q: "Een planner maakt elke maand een rapport, omdat het in een oud contract met een klant staat. Niemand weet of de klant het nog leest. Het kost twee uur per keer. Wat doe je?",
+      options: ["Stoppen met het rapport, en kijken of de klant ernaar vraagt", "Doorgaan, en de klant vragen of het uit het contract mag", "Doorgaan, want wat in het contract staat, moet", "Stoppen, want de klant betaalt er niet apart voor"],
+      answer: "Doorgaan, en de klant vragen of het uit het contract mag",
+      why: "Het contract geldt, dus nu stoppen kan je de klant kosten. Maar zo’n eis is niet voor eeuwig, en de klant is misschien blij dat het weg kan. Stil stoppen lijkt een handige test, tot iemand het rapport mist bij een controle.",
+    },
+    {
+      id: "b34",
+      topic: "flow",
+      level: 2,
+      source: { lesson: "pm.analyse.waiting", quote: "Komen aanvragen gelijkmatig binnen en pakt ontwerp ze eens per week op, dan wacht een aanvraag gemiddeld de helft van vijf werkdagen: 2,5 dagen, 20 uur." },
+      q: "De koerier komt om de 3 uur pakketten halen. Ze komen verspreid over de dag binnen, en wachten gemiddeld 90 minuten. Je laat hem voortaan om de 90 minuten komen. Hoelang wacht een pakket dan gemiddeld?",
+      options: ["45 minuten", "90 minuten", "0 minuten", "180 minuten"],
+      answer: "45 minuten",
+      why: "Een pakket dat net te laat is, wacht de volle 90 minuten, een pakket dat net op tijd is bijna niets. Gemiddeld is dat de helft: 45. Op kantoor werkt het ook zo: geef je werk elke dag door in plaats van elke week, dan ligt het veel korter.",
+    },
+    {
+      id: "b35",
+      topic: "flow",
+      level: 2,
+      source: { lesson: "pm.analyse.waiting", quote: "Zet de wachttijden per stap op een rij en rangschik ze van groot naar klein" },
+      kind: "order",
+      q: "Aanvragen duren lang, en je hebt al een kaart met per stap de werktijd en de wachttijd. Je wilt het langste wachten korter maken. Zet je stappen in de goede volgorde.",
+      items: ["De stappen op volgorde van wachttijd zetten", "Bij de langste gaan kijken waarom het werk er ligt", "Een oplossing kiezen die bij die reden past", "Na een paar weken de wachttijd opnieuw meten"],
+      why: "Kijk pas bij één stap als je weet dat het de grootste is. Werk ligt stil omdat er te weinig mensen zijn, of omdat het wordt opgespaard. Voor het eerste heb je mensen nodig, voor het tweede alleen een afspraak. Kies je te vroeg, dan betaal je te veel.",
+    },
+    {
+      id: "b36",
+      topic: "flow",
+      level: 2,
+      source: { lesson: "pm.analyse.waiting", quote: "Werk wacht om twee redenen: het komt sneller aan dan het vertrekt, of het wordt vastgehouden tot een batch vol is." },
+      q: "Afdeling A geeft werk door aan afdeling B. Dat duurt gemiddeld 2,5 dagen, ook in weken dat B niets te doen heeft. De manager wil bij B iemand aannemen. Wat zoek je eerst uit?",
+      options: ["Hoeveel werk B per week precies aankan", "Of de mensen van B langzamer werken dan die van A", "Of A het werk opspaart en alles in één keer doorgeeft", "Of de 2,5 dagen wel goed zijn gemeten"],
+      answer: "Of A het werk opspaart en alles in één keer doorgeeft",
+      why: "B heeft soms niets te doen en toch ligt het werk stil. Dan komt het wachten niet door te weinig mensen bij B. Geeft A het eens per week door, dan ligt het gemiddeld een halve week. Dagelijks doorgeven kost een afspraak en geen salaris.",
+    },
+    {
+      id: "b37",
+      topic: "flow",
+      level: 3,
+      source: { lesson: "pm.analyse.constraint", quote: "Die eerste factor is 1 bij 50%, 4 bij 80%, 9 bij 90% en 19 bij 95%." },
+      q: "Een manager zegt: “Mijn mensen zijn 85% van de tijd bezig, dus er is ruimte genoeg.” Toch ligt er steeds een rij werk. Hoelang werk wacht, hangt af van drukte gedeeld door ruimte: hier 85 : 15. Wat vertel je hem?",
+      options: ["“Er is nog 15% ruimte, dus de rij verdwijnt vanzelf.”", "“Werk wacht nu bijna zes keer zo lang als bij 50% drukte.”", "“Pas boven de 90% drukte ontstaat er een rij.”", "“Er is nog 15% ruimte, dus het ligt aan het tempo.”"],
+      answer: "“Werk wacht nu bijna zes keer zo lang als bij 50% drukte.”",
+      why: "Bij 50% drukte is het 50 : 50 = 1, bij 85% is het 85 : 15, bijna 6. Er ontstaat al ver vóór de 100% een rij, omdat werk in golven komt. Een beetje lege tijd is geen luxe, maar nodig om een golf op te vangen.",
+    },
+    {
+      id: "b38",
+      topic: "flow",
+      level: 3,
+      source: { lesson: "pm.analyse.constraint", quote: "Hem verhogen, met de vijf focusstappen van Goldratt: vind hem, benut hem, richt de rest erop in, vergroot hem, begin opnieuw." },
+      kind: "all",
+      q: "Alle aanvragen moeten langs Karim, die ze controleert. Bij hem ligt een grote stapel. Je wilt dat er meer aanvragen per week door zijn controle komen. Wat helpt? Kies alle juiste antwoorden.",
+      options: ["Zorgen dat aanvragen compleet zijn als hij ze krijgt", "Hem uit overleggen halen waar hij niet nodig is", "Simpele aanvragen zonder zijn controle doorlaten", "Een collega leren om ook te controleren", "Aanvragen sneller naar hem doorsturen", "De collega’s na hem sneller laten werken"],
+      answers: ["Zorgen dat aanvragen compleet zijn als hij ze krijgt", "Hem uit overleggen halen waar hij niet nodig is", "Simpele aanvragen zonder zijn controle doorlaten", "Een collega leren om ook te controleren"],
+      why: "Karim is de bottleneck: het hele proces gaat zo snel als hij. Alles wat zijn tijd spaart of vergroot, helpt. Stuur je hem sneller werk, dan groeit alleen zijn stapel. En wie na hem komt, wacht op hem, dus sneller werken levert daar niets op.",
+    },
+    {
+      id: "b39",
+      topic: "flow",
+      level: 4,
+      source: { lesson: "pm.analyse.future", quote: "Werk de businesscase bij vóór Improve begint." },
+      kind: "best",
+      q: "Je analyse is klaar. Over twee weken beslist de sponsor of het project doorgaat. Je team wil nu al een kleine proef doen, en de sponsor weet dat nog niet. Wat is de beste volgende stap?",
+      options: ["De kosten en baten bijwerken, met de proef als voorstel", "De proef nu doen, want hij is goedkoop en zo weer gestopt", "Het nieuwe proces tekenen, zodat het team vooruit kan", "Twee weken wachten, want de sponsor is nu aan zet"],
+      answer: "De kosten en baten bijwerken, met de proef als voorstel",
+      close: "De proef nu doen, want hij is goedkoop en zo weer gestopt",
+      why: "De sponsor beslist dan op wat je nu weet, en niet op de cijfers van de start. Het kost maar twee weken. De proef nu doen wint als de sponsor er al ja op heeft gezegd. Alleen wachten is zonde: zonder nieuwe cijfers kan ze niet goed kiezen.",
+    },
+    {
+      id: "b40",
+      topic: "flow",
+      level: 4,
+      source: { lesson: "pm.analyse.future", quote: "Ruimte kost geld en koopt doorlooptijd." },
+      q: "Een afdeling is 90% van de tijd bezet, en werk wacht er 6 dagen. Bij 75% wordt dat drie keer zo kort, maar dan hebben mensen vaker niets te doen. Wat leg je de sponsor voor?",
+      options: ["De 90% houden, want mensen die niets te doen hebben, kosten geld", "De 75% kiezen, want korter wachten is hoe dan ook beter", "De 75% kiezen, en de lege uren met ander werk vullen", "Beide: 2 dagen wachten, en wat de lege uren kosten"],
+      answer: "Beide: 2 dagen wachten, en wat de lege uren kosten",
+      why: "Kortere wachttijd koop je met lege uren, en of dat het waard is, beslist de sponsor. Vul je ze met ander werk, dan is de afdeling weer 90% bezet en is de rij terug. Dat lijkt slim, en daarom gaat het vaak mis.",
+    },
+  ],
 };

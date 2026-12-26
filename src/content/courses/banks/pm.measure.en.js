@@ -2,878 +2,483 @@
 export default {
   items: [
     {
-      "id": "b1",
-      "topic": "current",
-      "level": 1,
-      "source": {
-        "lesson": "pm.measure.walk",
-        "quote": "Look through the lens of waste, in Lean the word muda: work that takes time or money and adds nothing the customer pays for."
-      },
-      "kind": "gap",
-      "q": "Fill in the missing word.",
-      "text": 'A pallet goes to the warehouse, back to the packing hall and then to the lorry. The customer gains nothing from those trips and would not pay for them. In Lean such work is called ___.',
-      "accept": [
-        "waste",
-        "muda"
-      ],
-      "choices": [
-        "waste",
-        "lead time",
-        "throughput",
-        "scope",
-        "baseline"
-      ],
-      "why": 'The Japanese word is muda. Ask at every step: would the customer pay for this separately? That is how you find work that takes time or money and gives him nothing. Lead time and throughput are measures, not a kind of work.'
+      id: "b1",
+      topic: "current",
+      level: 1,
+      source: { lesson: "pm.measure.walk", quote: "Look through the lens of waste, in Lean the word muda: work that takes time or money and adds nothing the customer pays for." },
+      kind: "gap",
+      q: "Fill in the missing word.",
+      text: "A full pallet goes to the warehouse, then back to the packing hall and only then to the truck. The customer gains nothing from those trips and does not want to pay for them. In Lean such work is called ___.",
+      accept: ["waste"],
+      choices: ["waste", "work in progress", "rework", "processing time", "stock"],
+      why: "Ask at a step: would the customer pay for this separately? That is how you find work that costs time or money and brings him nothing. The Japanese word is muda. Not all of that work can go: a legal check has to stay.",
     },
     {
-      "id": "b2",
-      "topic": "current",
-      "level": 1,
-      "source": {
-        "lesson": "pm.measure.walk",
-        "quote": "a file passed between five people (transport), a pile of open requests (inventory), searching for a document (motion)"
-      },
-      "kind": "match",
-      "q": "Match each office example to the waste it shows.",
-      "pairs": [
-        [
-          "A file passed between five people",
-          "Transport"
-        ],
-        [
-          "A pile of open requests",
-          "Inventory"
-        ],
-        [
-          "A request lying in an inbox",
-          "Waiting"
-        ],
-        [
-          "A form sent back for a missing field",
-          "Defects"
-        ]
-      ],
-      "why": "Moving a file around is transport, a pile of open requests is inventory, a request lying still is waiting and a form that comes back is a defect."
+      id: "b2",
+      topic: "current",
+      level: 1,
+      source: { lesson: "pm.measure.walk", quote: "a file passed between five people (transport), a pile of open requests (inventory), searching for a document (motion)" },
+      kind: "match",
+      q: "You follow a request through an office and see four things go wrong. Which kind of waste is it?",
+      pairs: [["The file goes past five desks", "Transport: the work is carried around"], ["Next to the desk is a pile of sixty files", "Inventory: there is too much open work"], ["The request lies in an inbox for two days", "Waiting: nothing happens to it"], ["The form comes back, because a field is missing", "Defects: the work has to be redone"]],
+      why: "In an office you see waste less quickly than in a factory, because there are no crates. A name helps the team to talk about it. Do say what is in the way and not who does it: people work the way the work is set up.",
     },
     {
-      "id": "b3",
-      "topic": "current",
-      "level": 1,
-      "source": {
-        "lesson": "pm.measure.walk",
-        "quote": "Procedures show the process as it should run; the walk shows how it runs."
-      },
-      "q": "A colleague says the written procedure is enough to know how a request is handled. What does walking one real item show that the procedure does not?",
-      "options": [
-        "The responsibilities of the departments as the procedure describes them",
-        "How it really runs, with the waits and rework the procedure leaves out",
-        "The improvements the team will choose in the Improve phase, and their order",
-        "The average lead time of the process over the last year"
-      ],
-      "answer": "How it really runs, with the waits and rework the procedure leaves out",
-      "why": "A procedure shows how the process should run, the walk shows how it runs. The improvements come in Improve, and a yearly average says nothing about the waits behind it."
+      id: "b3",
+      topic: "current",
+      level: 1,
+      source: { lesson: "pm.measure.walk", quote: "Procedures show the process as it should run; the walk shows how it runs." },
+      q: "You want to follow one real request, from desk to desk. A colleague thinks that is a waste of your time: “It is all in the procedure.” What is your best argument?",
+      options: ["“The procedure does not say who is responsible for which step.”", "“I want to see where it gets stuck and what has to be redone.”", "“Then I know at once what we must change in the procedure.”", "“Then I know how long a request takes on average.”"],
+      answer: "“I want to see where it gets stuck and what has to be redone.”",
+      why: "A procedure says how things should go. If you walk along, you see how they really go. One request does not give you an average, for that you need many more. And you change things once you know the cause.",
     },
     {
-      "id": "b4",
-      "topic": "current",
-      "level": 2,
-      "source": {
-        "lesson": "pm.measure.map",
-        "quote": "Lead time is the elapsed time from start to end, waiting included."
-      },
-      "q": "A claim passes four steps with process times of 10, 25, 5 and 20 minutes. It waits 30, 90 and 55 minutes between the steps. Which statement about its lead time is right?",
-      "options": [
-        "Lead time 235 minutes, of which 175 are work and 60 waiting",
-        "Lead time 235 minutes, of which 60 are work and 175 waiting",
-        "Lead time 60 minutes, because waiting is not part of the claim",
-        "Lead time 175 minutes, because the steps overlap with the waits"
-      ],
-      "answer": "Lead time 235 minutes, of which 60 are work and 175 waiting",
-      "why": "Lead time runs from start to end, waiting included: 60 minutes of work (10 + 25 + 5 + 20) plus 175 minutes of waiting (30 + 90 + 55) is 235 minutes. Only a quarter of it is work, which is typical."
-    },
-    {
-      "id": "b5",
-      "topic": "current",
-      "level": 2,
-      "source": {
-        "lesson": "pm.measure.map",
-        "quote": "one lane per person or department, a box per step and arrows for the hand-offs"
-      },
-      "kind": "order",
-      "q": "You want to map a process, with the times for each step. Put the steps in the right order.",
-      "items": [
-        "Follow one real request yourself, from the first to the last step",
-        "Draw what you saw together with the people who do the work: one box per step",
-        "Put the work time and the waiting time under each box you drew",
-        "Add those times up to the total work time and the total lead time"
-      ],
-      "why": "You first follow the work yourself, then draw the map with the people who do it, then put the figures under each box. The totals come last, because they are sums of those figures."
-    },
-    {
-      id: 'b6',
-      topic: 'current',
+      id: "b4",
+      topic: "current",
       level: 2,
-      source: { lesson: 'pm.measure.map', quote: 'The number of hand-offs, because each hand-off is a chance to wait or to lose something.' },
-      kind: 'all',
-      q: 'You are drawing a map of how a request moves. Colleagues stick notes on the ‘intake’ step. Which do you put under that box as measured data? Tick all that apply.',
-      options: ['“Someone works on one request here for about twenty minutes”', '“Lies for two days on average until the planner picks it up”', '“The file passes to someone else three times here”', '“Seven out of ten reach the next step in usable shape”', '“The work instruction says this should be done within a day”', '“Sanne takes the longest over this of everyone”'],
-      answers: ['“Someone works on one request here for about twenty minutes”', '“Lies for two days on average until the planner picks it up”', '“The file passes to someone else three times here”', '“Seven out of ten reach the next step in usable shape”'],
-      why: 'Under a step go work time, waiting time, how often something passes to someone else and how much is right first time. What the work instruction allows is not a measurement, and a name turns the map into a verdict on a person.',
+      source: { lesson: "pm.measure.map", quote: "Lead time is the elapsed time from start to end, waiting included." },
+      q: "A claim goes through four steps: 10, 25, 5 and 20 minutes of work. Between the steps it lies still for 30, 90 and 55 minutes. The customer complains that it takes long. What do you tell your team?",
+      options: ["It takes 235 minutes, and most of that is work", "It takes 235 minutes, and most of that is waiting", "It takes 60 minutes, because lying still does not count", "It takes 175 minutes, because the work is in the waiting"],
+      answer: "It takes 235 minutes, and most of that is waiting",
+      why: "The work is 60 minutes in total, the waiting 175. The customer notices both, so the lead time is 235 minutes. If you want to make it faster, start with the waiting: even if everyone works twice as fast, you gain just half an hour.",
     },
     {
-      "id": "b7",
-      "topic": "current",
-      "level": 3,
-      "source": {
-        "lesson": "pm.measure.vsm",
-        "quote": "Pick the lightest map that answers the question of the charter: a VSM costs days, a swimlane map hours."
-      },
-      "kind": "best",
-      "q": "In three days the steering group wants to see, for one kind of request, who does what, where the work passes from one to another and how long each step takes. Which map is the best choice?",
-      "options": [
-        "A SIPOC: the whole process from supplier to customer on one page",
-        "A swimlane map: one lane per department with its steps, and the measured time per step",
-        "A value stream map: the steps, the times and also how information moves through systems",
-        "A list of the steps from the procedure, with the target time per step"
-      ],
-      "answer": "A swimlane map: one lane per department with its steps, and the measured time per step",
-      "close": "A value stream map: the steps, the times and also how information moves through systems",
-      "why": "A swimlane map shows who does what and where the work changes lanes, and takes hours to make. A SIPOC shows no times, and a procedure says how it should go. A value stream map takes days; it wins when you have those and the information between systems is part of the problem."
+      id: "b5",
+      topic: "current",
+      level: 2,
+      source: { lesson: "pm.measure.map", quote: "one lane per person or department, a box per step and arrows for the hand-offs" },
+      kind: "order",
+      q: "You want to show on a map where a request loses time. You do not know the process yet. Put your steps in the right order.",
+      items: ["Walk along with one real request, from start to end", "Draw a box per step with the people who do the work", "Put the working time and the waiting time below those boxes", "Add up the times and see where most time goes"],
+      why: "If you draw without walking along, you draw the procedure. The times come once the boxes are there, otherwise you do not know where they belong. Take them from real requests: a time from memory is usually too good.",
     },
     {
-      "id": "b8",
-      "topic": "current",
-      "level": 3,
-      "source": {
-        "lesson": "pm.measure.vsm",
-        "quote": "Take the family where customers wait the most: volume times lead time."
-      },
-      "q": "A team handles four types of request. The customer waits from making the request until the answer arrives. For which type do the customers together wait the most days per year?",
-      "options": [
-        "Type E: 40 requests a year, which take 150 working days each",
-        "Type F: 1,500 requests a year, which take 4 working days each",
-        "Type G: 90 requests a year, which take 70 working days each",
-        "Type D: 520 requests a year, which take 14 working days each"
-      ],
-      "answer": "Type D: 520 requests a year, which take 14 working days each",
-      "hint": "For each type, multiply the number of requests by the days per request.",
-      "why": "For each type, multiply the number of requests by the days. D: 520 × 14 = 7,280. G: 90 × 70 = 6,300. E: 40 × 150 = 6,000. F: 1,500 × 4 = 6,000. If you look only at the longest wait (E) or the largest number (F), you pick the wrong one."
+      id: "b6",
+      topic: "current",
+      level: 2,
+      source: { lesson: "pm.measure.map", quote: "The number of hand-offs, because each hand-off is a chance to wait or to lose something." },
+      kind: "all",
+      q: "With colleagues you draw how a request goes through the company. At the step ‘intake’ they stick notes with what they know. Which do you put below that step as a measurement? Select all that apply.",
+      options: ["“We work on it for about twenty minutes.”", "“It waits for two days on average.”", "“The file goes to someone else three times.”", "“Seven out of ten are right first time.”", "“By the rules a request should be done within a day.”", "“Sanne takes longer over it than the rest.”"],
+      answers: ["“We work on it for about twenty minutes.”", "“It waits for two days on average.”", "“The file goes to someone else three times.”", "“Seven out of ten are right first time.”"],
+      why: "Working time, waiting time, handovers and the share that is right first time: with those you see where time is lost. A rule says how it should be, so that is not a measurement. And with a name added, the talk is about Sanne and not about the work.",
     },
     {
-      "id": "b9",
-      "topic": "current",
-      "level": 4,
-      "source": {
-        "lesson": "pm.measure.exposes",
-        "quote": "Ask each owner: “Who works this step and has seen this map?” and “Whose number is this waiting time?” Corrections you accept make the map stronger."
-      },
-      "q": "Your process map shows that work waits a long time at the design department. The manager there calls the map unfair: his people are not slow. He brings no figures. What do you do, so that the map stays strong?",
-      "options": [
-        "Leave out the waiting at design until the analysis has found the cause",
-        "Show the map to the sponsor first, because the sponsor makes the call",
-        "Change what he can show with figures, and keep the rest",
-        "Label his department ‘shared’ on the map, so that nobody stands out"
-      ],
-      "answer": "Change what he can show with figures, and keep the rest",
-      "why": "A correction backed by figures makes the map stronger and gives the manager a say. Leaving out the wait hides the problem, going to the sponsor first removes his say and another label hides who is waiting."
+      id: "b7",
+      topic: "current",
+      level: 3,
+      source: { lesson: "pm.measure.vsm", quote: "Pick the lightest map that answers the question of the charter: a VSM costs days, a swimlane map hours." },
+      kind: "best",
+      q: "In three days the steering committee wants to see who does what to a request, where the work passes from one to another, and how long each step takes. Which map is it best to make?",
+      options: ["A SIPOC: the process on one page, from supplier to customer", "A swimlane: a lane per department, with the time per step", "A value stream map: also how information runs through the systems", "A list of steps from the procedure, with the target time per step"],
+      answer: "A swimlane: a lane per department, with the time per step",
+      close: "A value stream map: also how information runs through the systems",
+      why: "The swimlane answers the three questions and is ready in a few hours. A value stream map takes days, and nobody asked about the systems. That one wins if information gets stuck between systems and you have more time. A SIPOC shows no times.",
     },
     {
-      "id": "b10",
-      "topic": "current",
-      "level": 4,
-      "source": {
-        "lesson": "pm.measure.exposes",
-        "quote": "Use the map as the tollgate agreement of Measure: sponsor and lane owners sign that this is how the process runs now."
-      },
-      "kind": "all",
-      "q": "After measuring, the sponsor and the department heads sign one page: with it they agree that this is how the process runs now. What is on that page? Tick all that apply.",
-      "options": [
-        "The map of the current process",
-        "What the map leaves out",
-        "The signatures of the sponsor and the department heads",
-        "The improvements the team will make",
-        "A ranking of the departments by waiting time",
-        "The solution the sponsor prefers"
-      ],
-      "answers": [
-        "The map of the current process",
-        "What the map leaves out",
-        "The signatures of the sponsor and the department heads"
-      ],
-      "why": "The signature means everyone agrees on the starting point: the map, what it leaves out and who signed. Improvements come in later phases, and a ranking of departments turns the map into a question of blame."
+      id: "b8",
+      topic: "current",
+      level: 3,
+      source: { lesson: "pm.measure.vsm", quote: "Take the family where customers wait the most: volume times lead time." },
+      q: "A team handles four kinds of requests. You may improve one, and you choose the kind that all customers together wait for the most days. Which kind is that?",
+      options: ["40 requests per year, of 150 days each", "1,500 requests per year, of 4 days each", "90 requests per year, of 70 days each", "520 requests per year, of 14 days each"],
+      answer: "520 requests per year, of 14 days each",
+      hint: "Do not look just at the number or just at the days.",
+      why: "Take the number times the days: 520 × 14 = 7,280. The others come to 6,300 or 6,000. The longest wait and the largest number both draw attention, but it is about the two together. That is also how you can explain your choice to the other managers.",
     },
     {
-      "id": "b11",
-      "topic": "baseline",
-      "level": 1,
-      "source": {
-        "lesson": "pm.measure.baseline",
-        "quote": "Measure finds out what today’s value really is: the baseline, the current value of the project metric, measured before you change anything."
-      },
-      "kind": "gap",
-      "q": "Fill in the missing word.",
-      "text": "A quote now takes 12 working days on average. You measure that before you change anything, so you can compare with it later. Those 12 days are your ___.",
-      "accept": [
-        "baseline"
-      ],
-      "choices": [
-        "baseline",
-        "target",
-        "median",
-        "charter",
-        "scope"
-      ],
-      "why": "The baseline is the value from before the change. Without it you cannot show later what your project has delivered. The target is where you want to get to, for example 8 days."
+      id: "b9",
+      topic: "current",
+      level: 4,
+      source: { lesson: "pm.measure.exposes", quote: "Ask each owner: “Who works this step and has seen this map?” and “Whose number is this waiting time?” Corrections you accept make the map stronger." },
+      q: "Your process map shows that work waits a long time at the Design department. The manager there finds that unfair: “My people are not slow.” He has no figures with him. What do you do with the map?",
+      options: ["Remove the waiting time until we know the cause", "Show the map to the sponsor now, who decides", "Ask him for his figures, and change nothing until then", "Divide the waiting time over Design and the next department"],
+      answer: "Ask him for his figures, and change nothing until then",
+      why: "If a number is wrong, you want to know, and his correction makes the map stronger. Without figures you turn a measurement into an opinion. Do not go past him to the sponsor. Explain too that the work waits, and that this says nothing about his people.",
     },
     {
-      id: 'b12',
-      topic: 'baseline',
+      id: "b10",
+      topic: "current",
+      level: 4,
+      source: { lesson: "pm.measure.exposes", quote: "Use the map as the tollgate agreement of Measure: sponsor and lane owners sign that this is how the process runs now." },
+      kind: "all",
+      q: "You have on one page how the process runs now. The sponsor and the department heads sign, so that nobody says later: “It was not like that.” What must be on it? Select all that apply.",
+      options: ["The map, with the measured times", "What you have left out", "Their names and signatures", "The improvements you are going to make", "Which department is the slowest", "The solution the sponsor wants"],
+      answers: ["The map, with the measured times", "What you have left out", "Their names and signatures"],
+      why: "They sign for the starting point, not for a solution. If improvements are on it, the talk is about those and nobody signs. What you left out, you honestly add. A list of slow departments turns it into a question of blame.",
+    },
+    {
+      id: "b11",
+      topic: "baseline",
       level: 1,
-      source: { lesson: 'pm.measure.baseline', quote: 'measure old and new side by side for a few weeks, so you can link the two lines' },
-      q: 'Halfway through your project a new system arrives that records the start of a request differently. Your baseline was measured with the old one. What do you do?',
-      options: ['Measure old and new side by side for a few weeks, to link the two', 'Throw away the baseline and start counting again with the new system', 'Carry on with the new system and count the difference as improvement', 'Stop measuring until everyone is used to the new system'],
-      answer: 'Measure old and new side by side for a few weeks, to link the two',
-      why: 'Measuring old and new side by side shows how much difference the other definition makes and keeps your baseline usable. Otherwise another way of counting looks like an improvement.',
+      source: { lesson: "pm.measure.baseline", quote: "Measure finds out what today’s value really is: the baseline, the current value of the project metric, measured before you change anything." },
+      kind: "gap",
+      q: "Fill in the missing number.",
+      text: "The sponsor thinks a quotation takes 9 days, and he wants to get to 8. You measure for twelve weeks: it is 12. Then a new form comes in, and it becomes 10. So your baseline is ___ days.",
+      accept: ["12", "twelve"],
+      choices: ["12", "9", "8", "10"],
+      why: "The baseline is what you measure before you change anything: 12 days. With the sponsor’s 9 the new form looks like a step back, while it gained 2 days. The 8 is the target value: that is where he wants to go. So measure first, even if the team is in a hurry.",
     },
     {
-      "id": "b13",
-      "topic": "baseline",
-      "level": 1,
-      "source": {
-        "lesson": "pm.measure.baseline",
-        "quote": "A baseline is measured the way you will measure afterwards, over a period long enough to show the normal swing, not one good or bad week."
-      },
-      "q": "Your project has to get quotes out faster. Before you change anything, you record how long it takes now (the baseline). How do you measure that?",
-      "options": [
-        "As precisely as you possibly can, even if you measure differently later on",
-        "By asking the process owner for an estimate at the start of the project",
-        "Over the fastest week, so that the goal of the project looks reachable",
-        "The same way as you will measure it later, after the change"
-      ],
-      "answer": "The same way as you will measure it later, after the change",
-      "why": "Your result is the difference between before and after, so both must be measured the same way. An estimate or a chosen week cannot be repeated, and a better measurement only helps if you also use it at the end."
-    },
-    {
-      "id": "b14",
-      "topic": "baseline",
-      "level": 2,
-      "source": {
-        "lesson": "pm.measure.plan",
-        "quote": "The columns: what exactly, with its definition; source; who collects it; how long and how many; and how it is recorded, on a check sheet by hand or as an extract."
-      },
-      "kind": "match",
-      "q": "Match each column of the data collection plan to what it holds.",
-      "pairs": [
-        [
-          "What exactly",
-          "The definition of the measure"
-        ],
-        [
-          "Source",
-          "The system or form the data come from"
-        ],
-        [
-          "Who collects it",
-          "The person who records it"
-        ],
-        [
-          "How recorded",
-          "A check sheet by hand or an extract from a system"
-        ]
-      ],
-      "why": "One row per measure, with its definition, its source, the collector and the way of recording. A plan that leaves one column out leaves collectors to guess."
-    },
-    {
-      "id": "b15",
-      "topic": "baseline",
-      "level": 2,
-      "source": {
-        "lesson": "pm.measure.plan",
-        "quote": "20 working days with about 10 requests a day give 200 records, enough to split by two or three factors, not by ten."
-      },
-      "q": "You record requests for 20 working days: 9 a day, spread evenly over 3 types. Afterwards you want to compare the types and also look at each type by 4 regions. What do you tell the sponsor?",
-      "options": [
-        "180 requests is enough to split by as many features as you like",
-        "60 per type is too few to compare the three types with one another",
-        "Look at one type, so that the 180 requests can be compared properly",
-        "60 per type is enough to compare, but 15 per region is too few"
-      ],
-      "answer": "60 per type is enough to compare, but 15 per region is too few",
-      "why": "9 × 20 = 180 requests, so 60 per type: enough to compare the types. Split each type by 4 regions as well, and each group holds 15. A few chance outliers then decide what you see. Measure for longer, or split by fewer things."
-    },
-    {
-      "id": "b16",
-      "topic": "baseline",
-      "level": 2,
-      "source": {
-        "lesson": "pm.measure.plan",
-        "quote": "Run it for a day or two with the person who will collect."
-      },
-      "kind": "order",
-      "q": "Put the steps before a four-week baseline starts in the right order.",
-      "items": [
-        "Write the plan on one page with a definition per measure",
-        "Run it for a day or two with the person who will collect",
-        "Fix the definition or the sheet where it does not work",
-        "Start the four weeks of collection"
-      ],
-      "why": "You write the plan, test it on real items, repair what fails and only then start. Four weeks of data cannot be redone if the sheet was unclear."
-    },
-    {
-      "id": "b17",
-      "topic": "baseline",
-      "level": 4,
-      "source": {
-        "lesson": "pm.measure.people",
-        "quote": "A drift, a jump or a one-off week, such as an outage, a holiday or a storm, makes it two baselines instead of one."
-      },
-      "kind": "best",
-      "q": "Your run chart of 24 weekly lead times shows a median of 8 days in weeks 1 to 12 and 5 days in weeks 13 to 24. A new quote template started in week 13 and the sponsor wants the baseline signed next week. What is the best way to set the baseline?",
-      "options": [
-        "Treat it as two baselines, and use the weeks since the change as the current state",
-        "Average the 24 weeks into one baseline of 6.5 days, so that both periods are in it",
-        "Use the first 12 weeks, because the project goal was set on those weeks",
-        "Measure four more weeks first, to see whether the level of 5 days holds"
-      ],
-      "answer": "Treat it as two baselines, and use the weeks since the change as the current state",
-      "close": "Measure four more weeks first, to see whether the level of 5 days holds",
-      "why": "A jump makes two baselines, and the template explains it, so the current state is the weeks since. Measuring four more weeks is close and wins when you cannot tell whether the template or something else caused the jump."
-    },
-    {
-      "id": "b18",
-      "topic": "baseline",
-      "level": 2,
-      "source": {
-        "lesson": "pm.measure.plan",
-        "quote": "Many practitioners want at least 20 events in the baseline; it is a rule of thumb, not a law."
-      },
-      "q": "A defect occurs in about 1 of 250 items. You want at least 20 defects in the baseline, and the line makes 1,000 items a day. Which collection period do you plan?",
-      "options": [
-        "About 5 working days: 5,000 items give about 20 defects",
-        "One working day: 1,000 items is a large enough sample to judge",
-        "Half a working day: 20 defects need 500 items",
-        "About 20 working days: one defect per working day"
-      ],
-      "answer": "About 5 working days: 5,000 items give about 20 defects",
-      "why": "At 1 in 250, 20 defects need about 20 × 250 = 5,000 items, and at 1,000 a day that is 5 working days. One day gives only about 4 defects; rare events need far more items than common ones."
-    },
-    {
-      "id": "b19",
-      "topic": "baseline",
-      "level": 4,
-      "source": {
-        "lesson": "pm.measure.people",
-        "quote": "A one-page note with the definition, period, source, known issues and the signatures of sponsor and process owner protects the project and the people."
-      },
-      "kind": "all",
-      "q": "Which belong on the one-page baseline note that sponsor and process owner sign? Tick all that apply.",
-      "options": [
-        "The definition of the metric",
-        "Known issues and one-off weeks",
-        "The signatures of sponsor and process owner",
-        "A ranking of the planners by speed",
-        "The changes the team will make first"
-      ],
-      "answers": [
-        "The definition of the metric",
-        "Known issues and one-off weeks",
-        "The signatures of sponsor and process owner"
-      ],
-      "why": "The note holds the definition, the period, the source, the known issues and the signatures. It protects people, so a ranking of planners does not belong on it, and changes come after the baseline."
-    },
-    {
-      "id": "b20",
-      "topic": "baseline",
-      "level": 4,
-      "source": {
-        "lesson": "pm.measure.people",
-        "quote": "People change what they do when they know they are observed: the observer effect, known from the Hawthorne studies."
-      },
-      "q": "The sponsor wants to use two observed weeks, in which the team closed 17% more requests than its system average, as the baseline. What is the strongest objection?",
-      "options": [
-        "The observer did not know the work well enough to time the steps correctly",
-        "People worked differently while watched, so the weeks overstate normal",
-        "Two weeks is shorter than a measuring period needs to be to show the normal swing",
-        "The stopwatch readings would first have to be checked against the system"
-      ],
-      "answer": "People worked differently while watched, so the weeks overstate normal",
-      "why": "A watched week is often better than normal, so the later gain would look smaller or be disputed. The other points are weaker: the observer and the stopwatch can be fixed, and the length is not why these weeks are too good."
-    },
-    {
-      "id": "b41",
-      "topic": "baseline",
-      "level": 3,
-      "source": {
-        "lesson": "pm.measure.delivery",
-        "quote": "Put the number, the source and who measures it next to each measure."
-      },
-      "kind": "all",
-      "q": "You are switching to a new system that must work at least as well as the old one. Sponsor and process owner sign in advance which measures they will check. What do you put next to each measure, so they can repeat the measurement later? Select all that apply.",
-      "options": [
-        "The number of the current state",
-        "The source and the definition it was measured with",
-        "Who measures it after the cut-over",
-        "A target value that is better than now",
-        "The expected saving of the new system"
-      ],
-      "answers": [
-        "The number of the current state",
-        "The source and the definition it was measured with",
-        "Who measures it after the cut-over"
-      ],
-      "why": "Next to each measure goes how it is now, where that number comes from and how it was counted, and who will measure it later. Then you can repeat the measurement after the switch. A better target is an improvement goal, a saving belongs in the business case."
-    },
-    {
-      "id": "b42",
-      "topic": "baseline",
-      "level": 3,
-      "source": {
-        "lesson": "pm.measure.delivery",
-        "quote": "If something cannot be measured, say so at the tollgate: the project is then judged later on an agreed estimate, not on a number that never existed."
-      },
-      "q": "A new system must be at least as fast as the old way of working. That old way does not record when work is done, so you cannot measure how long it takes now. What do you say at the tollgate, the decision moment after measuring?",
-      "options": [
-        "That the project is later judged on a signed, agreed estimate",
-        "That Measure has failed and the project must go back to Define to revisit the order",
-        "That the first month of the new system becomes the baseline, so that there is a number anyway",
-        "That the criterion lapses, because what cannot be measured need not be demonstrated either"
-      ],
-      "answer": "That the project is later judged on a signed, agreed estimate",
-      "why": "Say honestly at the decision moment that it cannot be measured, with an estimate that sponsor and process owner sign. Then there is something to test against later. Measuring the new system says nothing about the old, and without a criterion “at least as good” means nothing."
-    },
-    {
-      "id": "b43",
-      "topic": "baseline",
-      "level": 3,
-      "source": {
-        "lesson": "pm.measure.delivery",
-        "quote": "If after the move 150 are open at the same throughput, the lead time is 5 weeks, and so worse."
-      },
-      "q": "The claims desk has 60 open claims and closes 20 a week. After the cut-over to a new system it still has 60 open, but closes only 15 a week. The acceptance criterion says the lead time may not get longer. What do you conclude?",
-      "options": [
-        "The lead time stays 3 weeks, because the open work did not grow",
-        "Lead time goes from 3 to 4 weeks, so the criterion is missed",
-        "The lead time falls, because fewer claims are closed per week",
-        "Nothing yet: lead time changes when the open work changes, not before"
-      ],
-      "answer": "Lead time goes from 3 to 4 weeks, so the criterion is missed",
-      "why": "By Little’s law lead time is open work divided by throughput: 60 ÷ 20 = 3 weeks before and 60 ÷ 15 = 4 weeks after. The pile stayed the same, but it drains more slowly, so the cut-over fails the criterion."
-    },
-    {
-      "id": "b44",
-      "topic": "baseline",
-      "level": 2,
-      "source": {
-        "lesson": "pm.measure.plan",
-        "quote": "Use system data when its definition matches yours and ten items you checked agree with it."
-      },
-      "kind": "best",
-      "q": "The company system holds, for 18 months, when each quote was sent. But this is only entered when the quote is archived, often two days later. Recording it afresh would cost a planner three weeks of work. What is the best way to get figures?",
-      "options": [
-        "Record new figures by hand for four weeks, using your own definition",
-        "Use the system figures as they are and mention the delay in the report to the sponsor",
-        "Check ten quotes for late entry, and use the system figures with that delay applied",
-        "Use the system figures and subtract two days from the dates in the system"
-      ],
-      "answer": "Check ten quotes for late entry, and use the system figures with that delay applied",
-      "close": "Record new figures by hand for four weeks, using your own definition",
-      "why": "Checking ten quotes costs little and shows whether the delay is about the same each time. Then 18 months of figures stay usable. Recording by hand wins when the delay varies a lot. Just subtracting two days assumes something nobody has checked."
-    },
-    {
-      "id": "b45",
-      "topic": "baseline",
-      "level": 4,
-      "source": {
-        "lesson": "pm.measure.people",
-        "quote": "Mark one-off weeks with their reason and decide with the process owner: leave them out with a note, show with and without, or measure longer."
-      },
-      "q": 'You measure lead time for 20 weeks, as the starting point of your project. In week 7 it was three times higher because of a storm. The process owner wants to leave that week out, the sponsor does not. What do you record?',
-      "options": [
-        'The measurement without week 7, because the process owner knows the work best',
-        'The measurement with week 7, because the sponsor pays for it and wants to see it',
-        'Both versions of the measurement, explaining why week 7 is an exception',
-        'Week 7 as the average of weeks 6 and 8, so that both get a smooth number'
-      ],
-      "answer": 'Both versions of the measurement, explaining why week 7 is an exception',
-      "why": 'With both versions everyone can see what the storm does to the figure, and nobody can say later that you made the starting point look better. If you pick one version, one of the two wins and the dispute stays. Filling in an average is making up a number.'
-    },
-    {
-      id: 'b21',
-      topic: 'flow',
+      id: "b12",
+      topic: "baseline",
       level: 1,
-      source: { lesson: 'pm.measure.flowbasics', quote: 'Throughput is the number of items finished per period, such as 30 requests a week.' },
-      kind: 'gap',
-      q: 'Fill in the missing word.',
-      text: 'Two teams spend the same time on each request, but one delivers forty a week and the other twenty-five. They differ in ___.',
-      accept: ['throughput'],
-      choices: ['throughput', 'lead time', 'work in progress', 'takt time', 'process time'],
-      why: 'Throughput is what is finished per period. Work in progress is what is started and not yet finished, and lead time is how long an item takes.',
+      source: { lesson: "pm.measure.baseline", quote: "measure old and new side by side for a few weeks, so you can link the two lines" },
+      q: "You have measured how long a request takes now. Halfway through your project there is a new system, which starts counting a day later. What do you do to be able to compare fairly?",
+      options: ["Measure in both systems at once for a few weeks", "Throw away your old measurement and start again", "Go on measuring in the new system, that is the most accurate", "Wait until people are used to the new system"],
+      answer: "Measure in both systems at once for a few weeks",
+      why: "If you measure side by side, you see how much the difference in counting matters, and your old measurement stays usable. If you just go on, each request suddenly seems a day faster. That is not an improvement, and a critical controller will see it.",
     },
     {
-      id: 'b22',
-      topic: 'flow',
+      id: "b13",
+      topic: "baseline",
       level: 1,
-      source: { lesson: 'pm.measure.flowbasics', quote: 'Lead time is the elapsed time from the moment an item enters until it leaves.' },
-      kind: 'match',
-      q: 'You listen in at a mortgage department. Match each remark to the flow measure in it.',
-      pairs: [
-        ['“Applied on 2 May, answer sent on 30 May”', 'Lead time'],
-        ['“On a file like that I am really working for three quarters of an hour”', 'Process time'],
-        ['“This morning 64 of them are started but not finished”', 'Work in progress'],
-        ['“Six out of every ten I can pass straight on, without chasing anything”', 'First pass yield'],
-      ],
-      why: 'Lead time runs from entering to leaving, waiting included; process time is only the real work. Work in progress counts the pile, and first pass yield counts how much is done right the first time.',
+      source: { lesson: "pm.measure.baseline", quote: "A baseline is measured the way you will measure afterwards, over a period long enough to show the normal swing, not one good or bad week." },
+      q: "You are going to get quotations out faster. First you record how long it takes now, so that you can show the difference later. What do you find most important in that measurement?",
+      options: ["That you measure as precisely as you can, even if it differs later", "That the boss of the process estimates the figure himself", "That you choose a quiet week, without breakdowns", "That you can measure again in the same way later"],
+      answer: "That you can measure again in the same way later",
+      why: "Your result is the difference between before and after. That is right if you measure the same thing twice, over enough weeks to include good and bad days. Very precise measuring is nice, but it does not help if you do it differently at the end.",
     },
     {
-      "id": "b23",
-      "topic": "flow",
-      "level": 1,
-      "variant": "pm.measure.flowbasics#r2",
-      "source": {
-        "lesson": "pm.measure.flowbasics",
-        "quote": "If 90 of 100 requests pass the check at once, the FPY of that step is 90%."
-      },
-      "kind": "mc",
-      "q": "Of 200 parcels at a packing desk, 146 leave right at once, 30 are corrected at the desk and sent on, and 24 come back from the courier and leave on their second go. What is the first pass yield of packing?",
-      "options": [
-        "27%",
-        "58%",
-        "73%",
-        "88%"
-      ],
-      "answer": "73%",
-      "why": "Only the 146 that are right at once count: 146 ÷ 200 = 73%. 27% is the share that needed rework, 58% subtracts the corrected ones a second time and 88% counts them as right first time."
+      id: "b14",
+      topic: "baseline",
+      level: 2,
+      source: { lesson: "pm.measure.plan", quote: "The columns: what exactly, with its definition; source; who collects it; how long and how many; and how it is recorded, on a check sheet by hand or as an extract." },
+      kind: "match",
+      q: "Three colleagues are going to keep track for you of how long quotations take. You put on one page how they do that. What goes wrong if you forget a column?",
+      pairs: [["What exactly", "Each counts from a different moment"], ["Where it comes from", "One uses the system, the other his mailbox"], ["Who does it", "Each thinks a colleague is keeping track"], ["How long", "One stops after a week, the other goes on"]],
+      why: "This is called a data collection plan. The first column is the most important: “from the complete request until the quotation is sent” gives another number than “from the first email”. Try out the plan for a day, and you notice what is still unclear.",
     },
     {
-      "id": "b24",
-      "topic": "flow",
-      "level": 2,
-      "variant": "pm.measure.little#r0",
-      "source": {
-        "lesson": "pm.measure.little",
-        "quote": "With 120 open requests and 30 finished per week, the lead time is 120 ÷ 30 = 4 weeks."
-      },
-      "kind": "mc",
-      "q": "A team has 100 open requests of type A and finishes 4 of type A a week. It also has 80 of type B open and finishes 16 of type B a week. By Little’s law, how long does a type A request take on average?",
-      "options": [
-        "5 weeks",
-        "9 weeks",
-        "25 weeks",
-        "45 weeks"
-      ],
-      "answer": "25 weeks",
-      "why": "Open and finished must count the same items: 100 ÷ 4 = 25 weeks. 5 weeks is type B, 9 weeks mixes both types (180 ÷ 20) and 45 weeks divides all open requests by the type A rate."
+      id: "b15",
+      topic: "baseline",
+      level: 2,
+      source: { lesson: "pm.measure.plan", quote: "20 working days with about 10 requests a day give 200 records, enough to split by two or three factors, not by ten." },
+      q: "You keep track of requests for 20 working days, 9 per day. There are three kinds, the same number of each. The sponsor wants to compare the kinds, and then each kind per region as well, four in total. What do you tell him?",
+      options: ["Both are possible: 180 requests are plenty", "Neither is possible: 60 per kind is already too few", "The regions are possible, comparing the kinds is not", "The kinds are possible, per region you have too few"],
+      answer: "The kinds are possible, per region you have too few",
+      why: "You have 180 requests, so 60 per kind. If you divide those over four regions as well, there are 15 per group. A few odd cases then decide the picture. If he still wants to know, measure longer.",
     },
     {
-      "id": "b25",
-      "topic": "flow",
-      "level": 2,
-      "source": {
-        "lesson": "pm.measure.little",
-        "quote": "Steps of 95%, 90% and 98% give 0.95 × 0.90 × 0.98 = 0.838, so 83.8%: about 16 in 100 items need rework somewhere."
-      },
-      "q": "A team leader reports: “Our three steps pass 96%, 92% and 90% of their items first time, so about 93% of the items go through without any rework.” What do you reply?",
-      "options": [
-        "That is right: the rolled yield is the average of the steps",
-        "Take the lowest step: 90% go through all three right first time",
-        "That is the average; multiplied, only about 80% get through clean",
-        "Take the highest step: 96% go through, since every item passes it"
-      ],
-      "answer": "That is the average; multiplied, only about 80% get through clean",
-      "why": "Rolled throughput yield multiplies the first pass yields: 0.96 × 0.92 × 0.90 ≈ 0.79, so about 80%. Averaging hides that an item must pass every step; about 1 item in 5 needs rework somewhere."
+      id: "b16",
+      topic: "baseline",
+      level: 2,
+      source: { lesson: "pm.measure.plan", quote: "Run it for a day or two with the person who will collect." },
+      kind: "order",
+      q: "A colleague is going to keep track for four weeks of how long quotations take. You want the figures to be right from day one. Put the steps in the right order.",
+      items: ["Write on one page what you measure and how you count", "Let your colleague try out that plan for two days", "Improve the explanation where it went wrong in that trial", "Start the four weeks of measuring"],
+      why: "You can try what is on paper, and improve once you see where it goes wrong. If you start at once, you notice after four weeks that you were counting different things. You do not get those weeks back, and a trial costs two days.",
     },
     {
-      "id": "b26",
-      "topic": "flow",
-      "level": 2,
-      "source": {
-        "lesson": "pm.measure.little",
-        "quote": "Process cycle efficiency (PCE) is process time ÷ lead time."
-      },
-      "q": "A request type has a process cycle efficiency of 5%. What does the sponsor learn from that?",
-      "options": [
-        "That 5% of the items go through the steps right the first time",
-        "That the team finishes 5% of its open requests per week",
-        "That work happens in 5% of the time and the rest is waiting",
-        "That 5% of the planners’ time is lost on rework"
-      ],
-      "answer": "That work happens in 5% of the time and the rest is waiting",
-      "why": "Process cycle efficiency (PCE) is the time someone really works on a request, divided by the whole lead time. At 5%, a request that takes 20 days is worked on for just 1 day. So most of the gain lies in less waiting, not in working faster."
+      id: "b17",
+      topic: "baseline",
+      level: 4,
+      source: { lesson: "pm.measure.people", quote: "A drift, a jump or a one-off week, such as an outage, a holiday or a storm, makes it two baselines instead of one." },
+      kind: "best",
+      q: "For twelve weeks a quotation took 8 days. Then a new template came in, separate from your project. Since then, eight weeks now, it has been 5 days. The sponsor wants to sign for the starting point. What is it best to write down?",
+      options: ["5 days, because that is how it runs now, with a note", "6.5 days, the middle of 5 and 8 days", "8 days, because that is how it went most weeks", "Nothing yet: first measure for four more weeks"],
+      answer: "5 days, because that is how it runs now, with a note",
+      close: "Nothing yet: first measure for four more weeks",
+      why: "The template explains the jump, so there are two periods with a number of their own. It was never at 6.5. If you take 8, you claim the gain of the template. Eight equal weeks are enough. Measuring longer wins if the template has just come in.",
     },
     {
-      "id": "b27",
-      "topic": "flow",
-      "level": 3,
-      "source": {
-        "lesson": "pm.measure.metrics",
-        "quote": "A balancing measure is what could get worse because of the change, such as the share of quotes revised after sending."
-      },
-      "kind": "all",
-      "q": "Your project wants the service desk to call customers back sooner. You also want to check that the change does not make something else worse. Which figures do you watch for that? Tick all that apply.",
-      "options": [
-        "The share of customers who have to call again about the same problem",
-        "The overtime hours of the service agents",
-        "The share of customer complaints about the advice given",
-        "The share of callbacks made within 4 working hours",
-        "The share of customers who ask for a call through the website",
-        "The number of callback requests received per day"
-      ],
-      "answers": [
-        "The share of customers who have to call again about the same problem",
-        "The overtime hours of the service agents",
-        "The share of customer complaints about the advice given"
-      ],
-      "why": "People in a hurry may give poorer advice or have to work longer. You see that in customers calling again, complaints and overtime; such figures are called balancing measures. The share within 4 hours is the goal itself. How many customers ask for a call, and by which route, does not get worse because you call back sooner."
+      id: "b18",
+      topic: "baseline",
+      level: 2,
+      source: { lesson: "pm.measure.plan", quote: "Many practitioners want at least 20 events in the baseline; it is a rule of thumb, not a law." },
+      q: "About 1 in 250 bottles gets a crooked label. The line fills 1,000 a day. You want to see at least 20 crooked labels before you say anything about it. How long do you measure?",
+      options: ["About 5 working days", "One working day", "Half a working day", "About 20 working days"],
+      answer: "About 5 working days",
+      why: "In a day you see about 4, because 1,000 divided by 250 is 4. So for 20 you need 5 days. A thousand bottles sounds like a lot, but with something rare you count the misses and not the bottles. That 20 is a rule of thumb, not a law.",
     },
     {
-      "id": "b28",
-      "topic": "flow",
-      "level": 3,
-      "source": {
-        "lesson": "pm.measure.metrics",
-        "quote": "With 20 quotes sorted from low to high, the 85th percentile is the 17th value (0.85 × 20 = 17, the nearest-rank method)."
-      },
-      "q": "The sponsor wants to promise customers a quote time that is met in 85% of cases. You sort 60 measured quote times from short to long, no two are equal. The 85th percentile is the 51st: 14 working days. What can you tell the sponsor?",
-      "options": [
-        "51 of the 60 quotes took longer than 14 working days",
-        "85% of the quotes took 14 working days to the day",
-        "The average quote time of the 60 is 14 working days",
-        "9 of the 60 quotes, 15%, took longer than 14 working days"
-      ],
-      "answer": "9 of the 60 quotes, 15%, took longer than 14 working days",
-      "why": "After the 51st there are 9 more quotes, since 60 minus 51 is 9. Those are the 15% that took longer than 14 working days. A percentile says nothing about the average or about one exact duration."
+      id: "b19",
+      topic: "baseline",
+      level: 4,
+      source: { lesson: "pm.measure.people", quote: "A one-page note with the definition, period, source, known issues and the signatures of sponsor and process owner protects the project and the people." },
+      kind: "all",
+      q: "You have measured how long quotations take now. In six months nobody should be able to doubt that number. So you have the sponsor sign one page. What do you put with the number? Select all that apply.",
+      options: ["From which moment you counted, and until which moment", "That there was a breakdown in week 3", "That the boss of the process agrees with it too", "Which planner was the fastest", "What you are going to change first"],
+      answers: ["From which moment you counted, and until which moment", "That there was a breakdown in week 3", "That the boss of the process agrees with it too"],
+      why: "How you counted, what was unusual and who agrees: with that anyone can check it later. Names of fast and slow planners make people afraid of the next measurement. What you are going to change comes once you know the cause.",
     },
     {
-      "id": "b29",
-      "topic": "flow",
-      "level": 4,
-      "source": {
-        "lesson": "pm.measure.money",
-        "quote": "At constant throughput Little’s law says that cutting the lead time cuts the work in progress by the same share, and the stock you no longer hold is cash freed once."
-      },
-      "q": "An invoice team finishes 40 invoices a day, and every invoice still open ties up 150 euro. A project cuts the lead time from 10 to 7 days, with the same number of invoices a day. Which gain do you agree with the controller?",
-      "options": [
-        "18,000 euro that is freed once, because 120 fewer invoices are open",
-        "18,000 euro of savings per year, because 120 fewer invoices are open",
-        "60,000 euro that is freed once, because the 400 open invoices get paid",
-        "6,000 euro that is freed once: 40 invoices a day at 150 euro apiece"
-      ],
-      "answer": "18,000 euro that is freed once, because 120 fewer invoices are open",
-      "why": "First 40 × 10 = 400 invoices are open, later 40 × 7 = 280. Those 120 fewer are worth 18,000 euro, and that money is freed once. Per year you only gain what that money would otherwise cost in interest."
+      id: "b20",
+      topic: "baseline",
+      level: 4,
+      source: { lesson: "pm.measure.people", quote: "People change what they do when they know they are observed: the observer effect, known from the Hawthorne studies." },
+      q: "For two weeks someone with a stopwatch stood next to the planners. In those weeks they finished 17% more than normal. The sponsor wants to use these weeks as the starting point for your project. What is your strongest objection?",
+      options: ["The person with the stopwatch does not know the work well enough", "People who are watched often work differently from normal", "Two weeks is too short to say anything about the planners", "A stopwatch measures something else than the system"],
+      answer: "People who are watched often work differently from normal",
+      why: "The starting point is then too high, and your later gain seems smaller than it is. That is the observation effect. Two weeks is short too, but that does not explain why it went so well just now. Rather take the figures from the system from before that.",
     },
     {
-      "id": "b30",
-      "topic": "flow",
-      "level": 4,
-      "source": {
-        "lesson": "pm.measure.money",
-        "quote": "Questions for finance and sponsor: “Which of these effects will you accept as a saving?”, “At what rate do you value tied-up capital?”, “Who signs the value of the stock?” and “Which department’s KPI could this number hurt?” Write the answers on the tollgate page next to the baseline, signed by the controller."
-      },
-      "q": "Your project will leave less stock lying around, and the sponsor wants to claim that as a saving. What do you ask the controller first, before you fix the baseline for good?",
-      "options": [
-        "How many extra planners the project may hire to meet the lead time",
-        "Whether the project may keep the savings in its own budget",
-        "Whether the promise to the customer can be extended by one day",
-        "What you count as a saving, and what less stock is worth per year"
-      ],
-      "answer": "What you count as a saving, and what less stock is worth per year",
-      "why": "The controller decides what counts as a saving and what money tied up in stock is worth. Agree that before the baseline is fixed, or the amount gets disputed later. The other questions come later or are for others."
+      id: "b41",
+      topic: "baseline",
+      level: 3,
+      source: { lesson: "pm.measure.delivery", quote: "Put the number, the source and who measures it next to each measure." },
+      kind: "all",
+      q: "A client is switching to a new system for requests. It must not get worse than now, and you want to be able to check that later. What do you record before the switch? Select all that apply.",
+      options: ["That a request takes 20 days now", "How you count the time of a request, and from which source", "Who measures it again after the switch", "That a request may take 15 days later on", "How much money the new system saves"],
+      answers: ["That a request takes 20 days now", "How you count the time of a request, and from which source", "Who measures it again after the switch"],
+      why: "After the switch the old system is gone, and you can no longer measure this. Not worse than now is the agreement, so 15 days is a different project. The saving belongs in the proposal for the system, but with that you do not check the speed.",
     },
     {
-      id: 'b31',
-      topic: 'trust',
+      id: "b42",
+      topic: "baseline",
+      level: 3,
+      source: { lesson: "pm.measure.delivery", quote: "If something cannot be measured, say so at the tollgate: the project is then judged later on an agreed estimate, not on a number that never existed." },
+      q: "A new system must be at least as fast as the old way of working. But nobody has ever tracked how long it takes now, and measuring is no longer possible. What do you propose to the sponsor?",
+      options: ["Put an estimate on paper together, and have it signed", "Go back to the start, and write the assignment again", "Take the first month in the new system as the starting point", "Scrap the demand that the new system must be as fast"],
+      answer: "Put an estimate on paper together, and have it signed",
+      why: "A signed estimate is not perfect, but later there is something to compare with. Say honestly that it is an estimate. The first month in the new system says nothing about the old way. If you scrap the requirement, nobody notices when it gets slower.",
+    },
+    {
+      id: "b43",
+      topic: "baseline",
+      level: 3,
+      source: { lesson: "pm.measure.delivery", quote: "If after the move 150 are open at the same throughput, the lead time is 5 weeks, and so worse." },
+      q: "A claims team had 60 claims open and closed 20 per week. Since the new system there are still 60 open, but it closes 15 per week. The agreement was: a claim must not take longer. What do you report?",
+      options: ["It worked: there are no more claims open than before", "It did not work: a claim now takes 4 weeks, it was 3", "It worked: a claim now takes 3 weeks, it was 4", "It is too early to say: the pile has stayed the same size"],
+      answer: "It did not work: a claim now takes 4 weeks, it was 3",
+      why: "Divide the pile by the pace: 60 ÷ 20 was 3 weeks, 60 ÷ 15 is 4 weeks. That is called Little’s law. The pile looks the same, so on the shop floor nobody notices. But whoever joins at the back waits a week longer.",
+    },
+    {
+      id: "b44",
+      topic: "baseline",
+      level: 2,
+      source: { lesson: "pm.measure.plan", quote: "Use system data when its definition matches yours and ten items you checked agree with it." },
+      kind: "best",
+      q: "You want to know how long a quotation takes. The system shows for 18 months when each quotation was sent, but that date is often filled in late. Measuring again takes a planner three weeks. What is it best to do first?",
+      options: ["Measure yourself anyway, then you know the date is right", "Use the dates and mention the error in your report", "Check for ten quotations how far the date is off", "Use the dates and take two days off them"],
+      answer: "Check for ten quotations how far the date is off",
+      close: "Measure yourself anyway, then you know the date is right",
+      why: "Checking ten quotations in the mailbox takes an afternoon. If the deviation is about the same each time, you can correct it and have 18 months of figures. Measuring yourself wins if the deviation goes in all directions. Just taking two days off is a gamble.",
+    },
+    {
+      id: "b45",
+      topic: "baseline",
+      level: 4,
+      source: { lesson: "pm.measure.people", quote: "Mark one-off weeks with their reason and decide with the process owner: leave them out with a note, show with and without, or measure longer." },
+      q: "You have measured for 20 weeks how long the work takes. In week 7 it took three times as long because of a storm. The boss of the process wants to leave that week out, the sponsor wants to keep it in. What do you do?",
+      options: ["Leave it out, because he knows the process best", "Keep it in, because the sponsor decides on the project", "Show both figures, with the storm as the explanation", "Fill in the average of the other weeks for week 7"],
+      answer: "Show both figures, with the storm as the explanation",
+      why: "This way everyone sees what difference the storm makes, and nobody can say later that you made the figure prettier. If you choose one side, the other keeps doubting. Filling in an average seems neat, but then there is a number that was never measured.",
+    },
+    {
+      id: "b21",
+      topic: "flow",
       level: 1,
-      source: { lesson: 'pm.measure.trust', quote: 'Data can lie because of how and when people book; before you build on data, follow ten records back to what really happened.' },
-      kind: 'gap',
-      q: 'Fill in the missing word.',
-      text: 'The waiting times in the system do not seem right. A colleague wants to spend a week cleaning them up. You first take out ten ___: ten requests as they were recorded. You then ask how those really went.',
-      accept: ['records', 'items'],
-      choices: ['records', 'suppliers', 'planners', 'systems', 'averages'],
-      why: 'A record is everything a system has stored about one case. Ask the people who did the work about ten of them, and you see what goes wrong and how often. Only then do you know whether cleaning up helps, and what to repair.',
+      source: { lesson: "pm.measure.flowbasics", quote: "Throughput is the number of items finished per period, such as 30 requests a week." },
+      kind: "gap",
+      q: "Fill in the missing word.",
+      text: "Team A and team B both take ten days for a request. Yet team A delivers forty per week, and team B twenty-five. So team A has a higher ___.",
+      accept: ["throughput"],
+      choices: ["throughput", "lead time", "waiting time", "takt time", "processing time"],
+      why: "Throughput is how much gets finished per week. How long one request takes is the lead time, and that is the same here. You need both: with the throughput alone you do not see that a customer waits ten days.",
     },
     {
-      "id": "b32",
-      "topic": "trust",
-      "level": 1,
-      "source": {
-        "lesson": "pm.measure.trust",
-        "quote": "Typical ways data go wrong: manual bookings made later or in bulk; a status set at the end of the day or week instead of when the work was done; a definition that changed with a new system or a new manager; missing records, such as work done outside the system; a reason code chosen because it is first in the list."
-      },
-      "kind": "match",
-      "q": "You check whether the figures from a system are right. Each kind of careless recording leaves its own trace. Which trace belongs to which cause?",
-      "pairs": [
-        [
-          "Someone ticks everything off in one go at the end of the week",
-          "Dozens of requests are marked as sent on Friday at 17:00"
-        ],
-        [
-          "The new system starts counting at a different moment from the old one",
-          "The numbers jump on the day of the switch"
-        ],
-        [
-          "Colleagues do work outside the system",
-          "Work is finished, but the system holds nothing about it"
-        ],
-        [
-          "People keep choosing the top reason in the list",
-          "One reason turns up far more often than in a check by hand"
-        ]
-      ],
-      "why": "Whoever ticks everything off together gives it all the same time. If a system counts differently, the figure jumps while the work stayed the same. What nobody enters is missing. And whoever keeps choosing the top reason makes it look too big. Ask about a few cases and you see which error it is."
+      id: "b22",
+      topic: "flow",
+      level: 1,
+      source: { lesson: "pm.measure.flowbasics", quote: "Lead time is the elapsed time from the moment an item enters until it leaves." },
+      kind: "match",
+      q: "You listen in at a department that arranges mortgages. Four colleagues talk about their work. What can you get from each sentence?",
+      pairs: [["“Applied for on 2 May, answered on 30 May”", "Lead time: how long the customer waits"], ["“I work on such a file for three quarters of an hour”", "Processing time: how long someone works on it"], ["“There are 64 here that we have started”", "Work in progress: how much is not finished yet"], ["“Six out of ten are right at once”", "First pass yield: how much need not be redone"]],
+      why: "Put the first two side by side: four weeks of waiting for three quarters of an hour of work. Nearly all the gain is there. The pile of 64 explains part of that waiting, and the four in ten that come back another part.",
     },
     {
-      "id": "b33",
-      "topic": "trust",
-      "level": 1,
-      "source": {
-        "lesson": "pm.measure.trust",
-        "quote": "If they all lean one way, such as a close date set too late, correct for it or take another field."
-      },
-      "q": "You take ten requests from the system and ask when they were really finished. For all ten, the end date in the system is a few days too late. You want to use these figures to measure the lead time. What do you do?",
-      "options": [
-        "Take the shift out, or use a field that holds the real date",
-        "Note the errors as chance and keep using the dates in the system",
-        "Leave out the ten requests and use the rest as it is in the system",
-        "Report the average from the system, with a footnote about the dates"
-      ],
-      "answer": "Take the shift out, or use a field that holds the real date",
-      "why": "All ten are off in the same direction, so the rest probably are too. That is not chance but a fixed error, and you can correct for it. If you leave out the ten or add a footnote, you still measure too long a lead time for the other requests."
+      id: "b23",
+      topic: "flow",
+      level: 1,
+      variant: "pm.measure.flowbasics#r2",
+      source: { lesson: "pm.measure.flowbasics", quote: "If 90 of 100 requests pass the check at once, the FPY of that step is 90%." },
+      kind: "mc",
+      q: "A packing desk ships 200 parcels. 146 are right at once, 30 are corrected at the desk and 24 come back from the courier. You want to know how many go right first time (first pass yield). What do you write down?",
+      options: ["27%", "58%", "73%", "88%"],
+      answer: "73%",
+      why: "146 out of 200 is 73%. If you include the 30 corrected ones, you get 88%. That sounds better, but then you do not see that the desk does a lot of work twice. That hidden work is what you want to make visible with this measure.",
     },
     {
-      "id": "b34",
-      "topic": "trust",
-      "level": 2,
-      "variant": "pm.measure.agree#r1",
-      "source": {
-        "lesson": "pm.measure.agree",
-        "quote": "Count the agreement: 17 of 20 the same is 85%."
-      },
-      "kind": "mc",
-      "q": "Two inspectors grade photos of damaged parcels as minor or major. At first they give the same grade to 31 of 50 photos. After sharpening the definitions they agree on 44 of 50 new photos. By how many percentage points did the agreement rise?",
-      "options": [
-        "13 percentage points",
-        "26 percentage points",
-        "42 percentage points",
-        "88 percentage points"
-      ],
-      "answer": "26 percentage points",
-      "why": "31 ÷ 50 = 62% and 44 ÷ 50 = 88%, a rise of 26 percentage points. 13 counts the extra photos, 42 is the relative increase and 88 is the new level, not the rise."
+      id: "b24",
+      topic: "flow",
+      level: 2,
+      variant: "pm.measure.little#r0",
+      source: { lesson: "pm.measure.little", quote: "With 120 open requests and 30 finished per week, the lead time is 120 ÷ 30 = 4 weeks." },
+      kind: "mc",
+      q: "A team has 100 requests of kind A open and finishes 4 per week. Of kind B there are 80 open, and 16 of those are finished per week. How long does a request of kind A take on average?",
+      options: ["5 weeks", "9 weeks", "25 weeks", "45 weeks"],
+      answer: "25 weeks",
+      why: "Divide the pile of A by the pace of A: 100 ÷ 4 = 25 weeks. If you take both kinds together, you get 9 weeks. That sounds nice, but it is right for neither customer. This sum is called Little’s law.",
     },
     {
-      "id": "b35",
-      "topic": "trust",
-      "level": 2,
-      "source": {
-        "lesson": "pm.measure.agree",
-        "quote": "Sharpen the definition with an example per code and a rule for border cases, drop codes nobody uses and add “other” with a note."
-      },
-      "kind": "order",
-      "q": 'Planners give every late request a code for the cause. You want to know whether they use the codes in the same way. Put the steps in order.',
-      "items": [
-        "Let two or three people classify the same 20 requests without talking",
-        "Count how often they give the same code",
-        "Look at the requests where they differ and sharpen the descriptions",
-        "Test again with new requests"
-      ],
-      "why": 'You can only count once each has given codes separately. The count points out the requests where they differ, and those show which description is vague. Whether the sharper description helps, you test with new requests, because they already know the old ones.'
+      id: "b25",
+      topic: "flow",
+      level: 2,
+      source: { lesson: "pm.measure.little", quote: "Steps of 95%, 90% and 98% give 0.95 × 0.90 × 0.98 = 0.838, so 83.8%: about 16 in 100 items need rework somewhere." },
+      q: "A request goes through three steps. In those, 96%, 92% and 90% go right first time. The team leader says: “So about 93% get through without repair.” What do you answer?",
+      options: ["“Right, because that is the average of the three.”", "“It is 90%, because the worst of the three steps decides.”", "“It is about 80%, because each step loses some.”", "“It is 96%, because the first step weighs most.”"],
+      answer: "“It is about 80%, because each step loses some.”",
+      why: "Of 100 requests 96 are still right after the first step, 88 after the second and about 79 after the third. So one in five has to be redone somewhere. With an average you do not see that, and the process looks better than it is.",
     },
     {
-      "id": "b36",
-      "topic": "trust",
-      "level": 2,
-      "source": {
-        "lesson": "pm.measure.agree",
-        "quote": "If two people give different codes to the same item, the data say more about the people than about the process."
-      },
-      "q": "Two planners each choose a code for the reason why a request is late, without consulting each other. For 8 of the same 20 requests they choose a different code. You want to use those codes to find the biggest cause. What is the problem?",
-      "options": [
-        "The code depends on who chooses it, so it says little about the cause",
-        "The planners need more time per request to choose a code",
-        "Twenty requests are too few to say anything about delays",
-        "The 8 differences are single errors, so they should check those together"
-      ],
-      "answer": "The code depends on who chooses it, so it says little about the cause",
-      "why": "If one person gives the same request a different code from the other, you are counting people’s choices, not causes. You may then tackle the wrong thing. Checking just those 8 does not help: the codes are just as unclear for the next request."
+      id: "b26",
+      topic: "flow",
+      level: 2,
+      source: { lesson: "pm.measure.little", quote: "Process cycle efficiency (PCE) is process time ÷ lead time." },
+      q: "A request takes 20 days, and it is really worked on for 1 day of that: 5%. The sponsor wants it to go faster. What do you advise him to tackle first?",
+      options: ["The errors, because 95% of the requests take long through repairs", "The crowding, because too many requests come in", "The waiting, because such a request mostly lies still", "The pace, because the people work too slowly"],
+      answer: "The waiting, because such a request mostly lies still",
+      why: "If people work twice as fast, you gain half a day. If you remove one wait, you may gain three. That 5% is called the process efficiency. It says nothing about errors: a request that goes right each time can lie still for long too.",
     },
     {
-      "id": "b37",
-      "topic": "trust",
-      "level": 3,
-      "source": {
-        "lesson": "pm.measure.capability",
-        "quote": "With 40 quotes and 75% within, the true share could be anywhere from about 62% to 88%."
-      },
-      "kind": "best",
-      "q": 'Of 40 quotes, 34 were ready within 10 working days. The goal is 95%. The board wants to know how things stand, and how certain that figure is. What is the best statement?',
-      "options": [
-        '“Most quotes are on time, so there is not much left to gain”',
-        '“The process capability (Cpk) is 1.0, so the process meets the requirement”',
-        '“About 85% are on time, but with 40 quotes it could also be 70% or 93%”',
-        '“85% are on time, which converts to a sigma level of just over 2.5”'
-      ],
-      "answer": '“About 85% are on time, but with 40 quotes it could also be 70% or 93%”',
-      "close": '“85% are on time, which converts to a sigma level of just over 2.5”',
-      "why": 'The board also asked how certain it is. From just 40 quotes you do not know the true share exactly: it can be some 15 points lower or 8 points higher. Even then the goal of 95% is not met. The sigma level is handy if they want to compare with a plant, but it says nothing about that certainty.'
+      id: "b27",
+      topic: "flow",
+      level: 3,
+      source: { lesson: "pm.measure.metrics", quote: "A balancing measure is what could get worse because of the change, such as the share of quotes revised after sending." },
+      kind: "all",
+      q: "Your project makes a service desk call customers back faster. You fear that something else will get worse because of the haste. Which figures do you track for that? Select all that apply.",
+      options: ["How many customers call again about the same thing", "How many hours of overtime the staff work", "How many complaints there are about the advice", "How many customers are called back within four hours", "How many customers ask for help through the website", "How many customers call per day"],
+      answers: ["How many customers call again about the same thing", "How many hours of overtime the staff work", "How many complaints there are about the advice"],
+      why: "Such figures are called counter measures: they show what your improvement costs elsewhere. Calling back within four hours is your goal itself, so you do not see the damage there. Choose one or two and measure them before the change too.",
     },
     {
-      "id": "b38",
-      "topic": "trust",
-      "level": 3,
-      "source": {
-        "lesson": "pm.measure.capability",
-        "quote": "If 30 of 40 quotes are within, that is 75%, so 25% are defects: 250,000 per million."
-      },
-      "q": "You look at 250 claim decisions. Each decision must be made within 5 working days. The report says 40,000 defects per million opportunities (DPMO). Each decision is one opportunity, and a late decision is a defect. What does that mean for these 250?",
-      "options": [
-        "40 of the 250 decisions were late, which is 16%",
-        "4% of the decisions were late: 10 of the 250",
-        "0.4% of the decisions were late: 1 of the 250",
-        "96% of the decisions were late against the rule"
-      ],
-      "answer": "4% of the decisions were late: 10 of the 250",
-      "why": "40,000 per million is 4%, and 4% of 250 is 10 late decisions. DPMO is the share that misses the requirement, scaled to a million; the other 96% were on time."
+      id: "b28",
+      topic: "flow",
+      level: 3,
+      source: { lesson: "pm.measure.metrics", quote: "With 20 quotes sorted from low to high, the 85th percentile is the 17th value (0.85 × 20 = 17, the nearest-rank method)." },
+      q: "The sponsor wants to put in the brochure: “Your quotation within 14 working days.” You sort 60 old quotations from fast to slow. Number 51 took 14 days, the quotations after it took longer. What do you tell the sponsor?",
+      options: ["“That works, as such a quotation takes 14 days on average.”", "“That works, as 51 of the 60 were right on time.”", "“That rarely works, as 51 of the 60 took longer.”", "“That often works, but 9 of the 60 customers wait longer.”"],
+      answer: "“That often works, but 9 of the 60 customers wait longer.”",
+      why: "There are 51 within 14 days: 85%. That is called the 85th percentile. The other 9 customers get a promise you do not keep. So the sponsor has to choose: promise a longer period, or first tackle the slow quotations.",
     },
     {
-      "id": "b39",
-      "topic": "trust",
-      "level": 4,
-      "source": {
-        "lesson": "pm.measure.challenge",
-        "quote": "Weigh what a wrong decision costs against the cost of the study."
-      },
-      "q": "Your project wants to invest 300,000 euro because a gauge shows a small difference. Checking whether the gauge can measure that difference reliably costs two days of the production line. What makes that check worth doing?",
-      "options": [
-        "The gauge has not been calibrated for more than twelve months, so it is overdue",
-        "The figures come from a supplier outside the company, not from your own people",
-        "The sponsor asks for a thorough approach before he agrees to the investment",
-        "A wrong decision costs far more than the check, and the difference is small"
-      ],
-      "answer": "A wrong decision costs far more than the check, and the difference is small",
-      "why": "You weigh what a wrong decision costs against what the check costs. With a large investment on a small difference, the check soon pays for itself. A late calibration, the source or the sponsor’s wish do not answer that."
+      id: "b29",
+      topic: "flow",
+      level: 4,
+      source: { lesson: "pm.measure.money", quote: "At constant throughput Little’s law says that cutting the lead time cuts the work in progress by the same share, and the stock you no longer hold is cash freed once." },
+      q: "A team completes 40 invoices a day. Each open invoice ties up €150. Because of your project an invoice takes 7 days instead of 10. What do you agree with the controller as the benefit?",
+      options: ["€18,000, which is released once", "€18,000, which you save per year", "€60,000, which is released once", "€6,000, which is released once"],
+      answer: "€18,000, which is released once",
+      why: "First there were 400 invoices open, now 280. Those 120 fewer are €18,000, and you get that money back once. If you call it a saving per year, the controller will take it out. Per year you gain just the interest on that amount.",
     },
     {
-      "id": "b40",
-      "topic": "trust",
-      "level": 4,
-      "source": {
-        "lesson": "pm.measure.challenge",
-        "quote": "Keep an audit trail so that the final claim survives: where each number came from, who checked it, which version and what was corrected."
-      },
-      "kind": "all",
-      "q": "Someone may later doubt a number from your baseline. So you keep an audit trail for it: a trace that lets someone else check the number. What goes into it? Select all that apply.",
-      "options": [
-        "Where the number came from",
-        "Who checked it",
-        "What was corrected",
-        "A ranking of the people who made the numbers",
-        "The solutions the project will test"
-      ],
-      "answers": [
-        "Where the number came from",
-        "Who checked it",
-        "What was corrected"
-      ],
-      "why": "The trail shows where each number came from, who checked it, which version it is and what was corrected, so a sceptic can follow it. People rankings and solutions are not part of it."
-    }
+      id: "b30",
+      topic: "flow",
+      level: 4,
+      source: { lesson: "pm.measure.money", quote: "Questions for finance and sponsor: “Which of these effects will you accept as a saving?”, “At what rate do you value tied-up capital?”, “Who signs the value of the stock?” and “Which department’s KPI could this number hurt?” Write the answers on the tollgate page next to the baseline, signed by the controller." },
+      q: "Because of your project there will be less stock. The sponsor wants to call that a saving in the final report. What do you ask the controller now, to avoid a quarrel later?",
+      options: ["“How much more stock can we take away?”", "“May the project keep the money that is released?”", "“Can you work out the amount of the saving for us afterwards?”", "“Does this count as a saving, and how do you work it out?”"],
+      answer: "“Does this count as a saving, and how do you work it out?”",
+      why: "The controller decides which effect is called money and which rate goes with it. If you agree that now, the end is about the result and not about the definition. Having him calculate afterwards seems neat, but by then the sponsor has already promised something.",
+    },
+    {
+      id: "b31",
+      topic: "trust",
+      level: 1,
+      source: { lesson: "pm.measure.trust", quote: "Data can lie because of how and when people book; before you build on data, follow ten records back to what really happened." },
+      kind: "gap",
+      q: "Fill in the missing word.",
+      text: "The waiting times in the system do not seem right. You pick ten requests and ask the planners how it really went. The whole of what the system has stored about one such request is called a ___.",
+      accept: ["record"],
+      choices: ["record", "field", "sample", "chart", "baseline"],
+      why: "A record is the whole of one request, a field is one item in it, such as the date. The ten together are your sample. Tracing them back takes an afternoon. You then see what goes wrong, and whether it is in the same direction each time.",
+    },
+    {
+      id: "b32",
+      topic: "trust",
+      level: 1,
+      source: { lesson: "pm.measure.trust", quote: "Typical ways data go wrong: manual bookings made later or in bulk; a status set at the end of the day or week instead of when the work was done; a definition that changed with a new system or a new manager; missing records, such as work done outside the system; a reason code chosen because it is first in the list." },
+      kind: "match",
+      q: "You get figures from a system and you do not trust them. Four things strike you. What has probably happened?",
+      pairs: [["Dozens of requests were completed on Friday at 5 p.m.", "Someone ticks it all off at the end of the week"], ["On 1 March the lead time suddenly jumps up", "A new system counts from another moment"], ["There is finished work that is not in the system", "Colleagues arrange things outside the system"], ["Half of the delays have the same reason", "People choose what is at the top of the list"]],
+      why: "Usually nobody is lying: people book what is handy. So look at such patterns first before you look for a cause. Check a few cases with whoever did the work. Maybe that one reason really is the biggest, and then you know that too.",
+    },
+    {
+      id: "b33",
+      topic: "trust",
+      level: 1,
+      source: { lesson: "pm.measure.trust", quote: "If they all lean one way, such as a close date set too late, correct for it or take another field." },
+      q: "For ten quotations you look up when they were really sent. In the system all ten have a date that is two or three days too late. You want to measure the lead time with the system. What do you do?",
+      options: ["Take the date of the sent email, for all quotations", "Keep the date from the system, because a few days is chance", "Take those ten out, and go on with the rest", "Keep the system date, and round the average"],
+      answer: "Take the date of the sent email, for all quotations",
+      why: "All ten are too late, so that is not chance: the rest will be no different. Take a source that is right, or take the deviation off. If you throw the ten away, you keep the very quotations you have not checked.",
+    },
+    {
+      id: "b34",
+      topic: "trust",
+      level: 2,
+      variant: "pm.measure.agree#r1",
+      source: { lesson: "pm.measure.agree", quote: "Count the agreement: 17 of 20 the same is 85%." },
+      kind: "mc",
+      q: "Two inspectors call the damage on 50 photos light or heavy. For 31 photos they say the same. You make the rules clearer. For 50 new photos they agree 44 times. How many percentage points better is that?",
+      options: ["13 percentage points", "26 percentage points", "42 percentage points", "88 percentage points"],
+      answer: "26 percentage points",
+      why: "It went from 62% to 88%, so 26 percentage points. Often you want at least 90% before you build on such judgements, so they are nearly there. There are just two choices here, and then half agree even when they guess. So that 88% is a little too good.",
+    },
+    {
+      id: "b35",
+      topic: "trust",
+      level: 2,
+      source: { lesson: "pm.measure.agree", quote: "Sharpen the definition with an example per code and a rule for border cases, drop codes nobody uses and add “other” with a note." },
+      kind: "order",
+      q: "Planners give each late request a code for the reason. You suspect that they use those codes differently. How do you find that out and solve it? Put the steps in the right order.",
+      items: ["Let two planners code the same 20 requests separately", "Count how often they chose the same code", "Look together at where they differ, and describe those codes better", "Test the new description on 20 other requests"],
+      why: "If they consult beforehand, you do not see the difference. The count shows whether there is a problem, and the differences show which codes look alike. Test with new requests, because they already know the answers to the old ones.",
+    },
+    {
+      id: "b36",
+      topic: "trust",
+      level: 2,
+      source: { lesson: "pm.measure.agree", quote: "If two people give different codes to the same item, the data say more about the people than about the process." },
+      q: "Two planners separately give 20 late requests a code for the reason. For 8 of them they choose something different. You wanted to use those codes to find the biggest cause. What do you do now?",
+      options: ["First make the codes clearer, and count after that", "Have more requests coded, then the difference disappears", "Use the 12 on which they agree", "Have the 8 checked together, and then go on counting"],
+      answer: "First make the codes clearer, and count after that",
+      why: "Now the code depends on who chooses it. More requests do not make that better: then you have more figures with the same error. If you check just the 8, it goes wrong again with the next request. And the 12 are probably the easy cases.",
+    },
+    {
+      id: "b37",
+      topic: "trust",
+      level: 3,
+      source: { lesson: "pm.measure.capability", quote: "With 40 quotes and 75% within, the true share could be anywhere from about 62% to 88%." },
+      kind: "best",
+      q: "Of 40 quotations 34 were on time. The goal is 95%. Management asks how it is going, and how certain you are of that. What is the best answer?",
+      options: ["“Most are on time, so we are close to the goal.”", "“We are at 85%, and that stays so if we do nothing.”", "“Around 85%, but it could also be 70% or 93%.”", "“85%, and in sigmas that is just over 2.5.”"],
+      answer: "“Around 85%, but it could also be 70% or 93%.”",
+      close: "“85%, and in sigmas that is just over 2.5.”",
+      why: "With just 40 quotations the real figure can be quite a bit lower or higher. Even then you do not reach 95%, so the decision does not change. The sigmas win if they want to compare you with a factory that calculates that way. That number says nothing about certainty.",
+    },
+    {
+      id: "b38",
+      topic: "trust",
+      level: 3,
+      source: { lesson: "pm.measure.capability", quote: "If 30 of 40 quotes are within, that is 75%, so 25% are defects: 250,000 per million." },
+      q: "A report says that a claims team makes 40,000 errors per million decisions (DPMO). An error here means: the decision comes too late. The team leader is shocked. His team took 250 decisions. How many were late?",
+      options: ["40 decisions", "10 decisions", "1 decision", "240 decisions"],
+      answer: "10 decisions",
+      why: "40,000 per million is 4%, and 4% of 250 is 10. The other 240 were on time. Such a number per million is handy for comparing processes, but it soon sounds like a disaster. So tell the team leader “10 of the 250”.",
+    },
+    {
+      id: "b39",
+      topic: "trust",
+      level: 4,
+      source: { lesson: "pm.measure.challenge", quote: "Weigh what a wrong decision costs against the cost of the study." },
+      q: "A company wants to spend €300,000, because a meter shows a small difference between two machines. Checking whether the meter measures well enough costs two days of production. The director thinks that is a waste. What is your strongest argument?",
+      options: ["“The meter has not been checked for a year.”", "“Such a check is part of a good approach.”", "“The meter comes from a supplier, not from us.”", "“If the meter is off, we lose €300,000.”"],
+      answer: "“If the meter is off, we lose €300,000.”",
+      why: "You put the cost of a wrong decision next to the cost of the check. The difference is small, so a small error of the meter can already explain it. If it is a big difference that you can easily reverse, you skip the check.",
+    },
+    {
+      id: "b40",
+      topic: "trust",
+      level: 4,
+      source: { lesson: "pm.measure.challenge", quote: "Keep an audit trail so that the final claim survives: where each number came from, who checked it, which version and what was corrected." },
+      kind: "all",
+      q: "In six months a critical controller asks how you got a number in your report. By then you no longer know it by heart. What do you write next to that number now? Select all that apply.",
+      options: ["Which system it comes from", "Who checked it", "Which wrong dates you corrected", "Who in the team had the best number", "Which solution you want to test with it"],
+      answers: ["Which system it comes from", "Who checked it", "Which wrong dates you corrected"],
+      why: "With the source, the check and the corrections someone else can work out the number again. Such a trace is called an audit trail. Do not hide the corrections: if the controller finds them himself, he no longer trusts the rest either.",
+    },
   ],
 };
