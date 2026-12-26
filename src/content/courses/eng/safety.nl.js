@@ -583,11 +583,11 @@ export default {
           why: 'In Flixborough (1974) bezweek zo’n tijdelijke leiding, en kwamen 28 mensen om. “Het is maar voor even” voelt klein, dus de controle schiet erbij in. Spreek daarom vooraf een toets, een einddatum en een eigenaar af.',
         },
         {
-          q: 'Een lijn is verbouwd en gaat morgen weer draaien. Voor de veiligheid waren vooraf een paar punten afgesproken, zoals een nieuw hek. Nu volgt de opstartcontrole. Wat houdt die in?',
+          q: 'Een lijn is verbouwd en gaat morgen weer draaien. Voor de veiligheid waren vooraf een paar punten afgesproken, zoals een nieuw hek en een extra noodstop. Nu volgt de opstartcontrole. Wat doe je daarbij?',
           hint: 'Kijk naar de naam: vlak voor de start. Wat kun je juist dan nog zelf zien, op de plek?',
-          options: ['Je gaat na of het budget voor de verbouwing is goedgekeurd', 'Je brengt het team bij elkaar om het project te starten', 'Je laat de lijn een dag draaien zonder mensen erbij', 'Je loopt langs de lijn en ziet na of die punten klaar zijn'],
-          answer: 'Je loopt langs de lijn en ziet na of die punten klaar zijn',
-          why: 'Op papier is een punt snel afgevinkt. Vlak voor de start kun je zelf zien of het hek er echt staat. Ontbreekt er iets, dan is er nog niemand in gevaar geweest. Een proefdag komt pas daarna.',
+          options: ['Je vraagt het projectteam of de punten zijn afgevinkt', 'Je vraagt de leverancier om een verklaring dat de lijn veilig is', 'Je laat de lijn een uur proefdraaien en kijkt of het misgaat', 'Je loopt langs de lijn en kijkt zelf of alles er is en werkt'],
+          answer: 'Je loopt langs de lijn en kijkt zelf of alles er is en werkt',
+          why: 'Op papier is een punt snel afgevinkt. Bij de lijn zie je of het hek er staat en of de noodstop werkt. Ontbreekt er iets, dan start de lijn niet. Eerst proefdraaien is gevaarlijk: je merkt dan pas dat er een hek mist als er iemand bij kan. Een verklaring van de leverancier gaat niet over jullie eigen punten.',
         },
         {
           lintOk: 'The permit signature is a barrier that is on paper, the near miss of the question.', q: 'Een fabriek wil met minder mensen en minder papier werken. Bij welke verandering verdwijnt er veiligheid zonder dat iemand het in een document kan terugzien?',
@@ -724,11 +724,11 @@ export default {
           why: 'Een noodstop is bedoeld om snel te stoppen, niet om veilig te werken. Een collega die van niets weet, zet de machine zo weer aan. En een zware stempel kan nog zakken. Daarom gaat de energie eraf, hangt je eigen slot erop en controleer je of er niets meer beweegt.',
         },
         {
-          q: 'De stroom van een pers is eraf en er hangt een slot op de schakelaar. Wat moet je nog blokkeren of drukloos maken voordat je erin werkt?',
-          hint: 'De stroom is eraf en vergrendeld. Wat kan er dan nog uit zichzelf gaan bewegen?',
-          options: ['Het paneel, want dat onthoudt hoe snel de pers stond', 'De stoter, die door oliedruk omhoog blijft', 'De startknop, want die zit niet achter het slot', 'De noodstop, want die kan vanzelf terugveren'],
-          answer: 'De stoter, die door oliedruk omhoog blijft',
-          why: 'In de stoter zit nog energie, ook zonder stroom. Valt de oliedruk weg of schuift er een klep, dan komt hij omlaag. Zet er een steunblok onder en laat de druk eraf. Knoppen en paneel doen niets meer zolang de stroom eraf is.',
+          q: 'Je moet in een hydraulische pers werken. De stroom is eraf en er hangt een slot op de schakelaar. Wat kan je dan nog verwonden?',
+          hint: 'De elektriciteit is weg. Welke andere energie zit er nog in een pers?',
+          options: ['De besturing van de pers, die de laatste slag nog afmaakt', 'De stoter, die nog boven in de pers hangt', 'De startknop, die een collega per ongeluk indrukt', 'De noodstop, die vanzelf terugveert'],
+          answer: 'De stoter, die nog boven in de pers hangt',
+          why: 'De stoter blijft door oliedruk omhoog, ook zonder stroom. Valt de druk weg of schuift er een klep, dan komt hij omlaag. Zet er een steunblok onder en laat de druk eraf voordat je erin werkt. De knoppen en de besturing doen niets meer zolang de stroom eraf en vergrendeld is.',
         },
         {
           q: 'Je hebt de energie gescheiden, vergrendeld en gelabeld, en de opgeslagen energie ontladen. Wat is de volgende stap?',

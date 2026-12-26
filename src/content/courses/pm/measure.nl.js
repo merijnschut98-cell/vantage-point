@@ -1327,10 +1327,10 @@ export default {
       said: 'Wat je hoort in projecten: “Het gemiddelde is negen dagen. Dat is binnen de belofte, dus wat is het probleem?”',
       recall: [
         {
-          q: 'Je kiest de hoofdmaat voor het offerteproject. De klanteis is “een offerte binnen 10 werkdagen”. Welke maat past het best?',
-          options: ['De gemiddelde doorlooptijd van de offertes', 'Het aantal offertes dat per week wordt verstuurd', 'De gemiddelde bewerkingstijd van de planners per offerte', 'Het aandeel offertes dat binnen 10 werkdagen is verstuurd'],
-          answer: 'Het aandeel offertes dat binnen 10 werkdagen is verstuurd',
-          why: 'De klant wil zijn offerte binnen 10 dagen, dus je telt hoe vaak dat lukt. Is het gemiddelde 9 dagen, dan kunnen er nog steeds klanten zijn die 20 dagen wachten. Aantallen en werktijd zeggen niets over dat wachten.',
+          q: 'Klanten willen hun offerte binnen 10 werkdagen. Gemiddeld duurt het er nu 9. Toch komen er klachten. Welke hoofdmaat kies je voor je project?',
+          options: ['De gemiddelde doorlooptijd, met 8 dagen als doel', 'Het aantal offertes dat per week wordt verstuurd', 'De tijd die planners per offerte echt aan het werk zijn', 'Het aandeel offertes dat op tijd wordt verstuurd'],
+          answer: 'Het aandeel offertes dat op tijd wordt verstuurd',
+          why: 'De klant wil zijn offerte binnen 10 dagen, dus je telt hoe vaak dat lukt. Een gemiddelde van 9 dagen, of van 8, kan nog steeds klanten verbergen die 20 dagen wachten. Aantallen en werktijd zeggen niets over dat wachten.',
         },
         {
           q: 'Je hebt van 120 offertes gemeten hoe lang ze duurden, en zet die tijden van kort naar lang op een rij. Je zoekt de tijd waarbinnen 85% klaar was. Op welke plaats in de rij staat die?',
@@ -1591,10 +1591,10 @@ export default {
           why: 'Drie van de tien is ver van 70%, en een code die bovenaan staat is een bekende gewoonte. Tien items bewijzen een percentage niet precies, maar zijn genoeg om eraan te twijfelen. De code splitsen verandert niets aan de gewoonte om de bovenste te kiezen.',
         },
         {
-          q: 'In een systeem vinken medewerkers aan wanneer een offerte is verstuurd. Je vermoedt dat ze dat niet meteen doen, maar een hele stapel tegelijk. Wat in de gegevens wijst daar het sterkst op?',
-          options: ['Offertes duren deze maand gemiddeld iets langer dan de maand ervoor', 'Tientallen aanvragen krijgen de status “verstuurd” om 17:00 op dezelfde vrijdag', 'De meeste aanvragen worden op een werkdag verstuurd', 'De doorlooptijden van de offertes lopen erg uiteen, van twee tot wel twintig dagen'],
-          answer: 'Tientallen aanvragen krijgen de status “verstuurd” om 17:00 op dezelfde vrijdag',
-          why: 'Veel records met dezelfde datum en tijd wijzen op een bulkboeking, niet op werk dat allemaal tegelijk klaar was. De andere patronen zijn normaal voor elk proces.',
+          q: 'In een systeem vinken medewerkers aan wanneer een offerte is verstuurd. Jij wilt met die datums de doorlooptijd meten. Welk patroon maakt je het meest wantrouwig?',
+          options: ['Offertes duren deze maand gemiddeld langer dan de vorige maand', 'Op vrijdag om 17:00 krijgen er tientallen de status “verstuurd”', 'In het weekend krijgt bijna geen offerte de status “verstuurd”', 'De ene offerte duurt twee dagen, de andere twintig'],
+          answer: 'Op vrijdag om 17:00 krijgen er tientallen de status “verstuurd”',
+          why: 'Tientallen offertes zijn niet op dezelfde minuut klaar. Waarschijnlijk vinkt iemand aan het eind van de week een hele stapel aan, en dan klopt de datum niet. De andere patronen kunnen gewoon waar zijn: werk duurt soms langer, en in het weekend is er bijna niemand.',
         },
       ],
       practice: [

@@ -550,10 +550,10 @@ export default {
         },
         {
           lintOk: 'Een vaste jaarlijkse wissel klinkt als iets dat je laat staan; de les zet zo’n vervanging bij een doorlichting juist ter discussie.',
-          q: 'Een fabriek ruimt haar lijst met preventieve taken op. Welke taak blijft erin staan, ook als ze al jaren niets vindt?',
-          options: ['De wettelijke keuring van de kraan', 'Een slijtagecheck uit de handleiding', 'Een jaarlijkse wissel van een ventilator', 'Een inspectie die na een storing is toegevoegd'],
-          answer: 'De wettelijke keuring van de kraan',
-          why: 'De wet verplicht deze keuring, dus daar heb je niets over te kiezen. Bij de andere drie mag je vragen: heeft deze taak ooit iets gevonden of voorkomen? Zo niet, dan kan ze weg of minder vaak.',
+          q: 'Een fabriek ruimt haar lijst met preventieve taken op. Deze vier taken vonden de laatste jaren niets. Welke blijft er toch op staan?',
+          options: ['De jaarlijkse keuring van de hijskraan', 'De maandelijkse slijtagecheck uit de handleiding', 'De jaarlijkse wissel van een ventilator', 'De inspectie die na een grote storing is bedacht'],
+          answer: 'De jaarlijkse keuring van de hijskraan',
+          why: 'De wet verplicht de keuring van een hijskraan, dus daar heb je niets over te kiezen. Bij de andere drie mag je vragen: heeft deze taak ooit iets gevonden of voorkomen? Zo niet, dan kan ze weg of minder vaak.',
         },
         {
           q: 'Per machine uitzoeken hoe ze kan falen en welke taak daarbij past (RCM) kost veel tijd. De lijst met bestaande taken nalopen gaat sneller. Wanneer is de grondige methode haar prijs waard?',
@@ -1005,10 +1005,10 @@ export default {
           why: 'Als schoonmaken nog even lang duurde, waren de bronnen er nog. Een grote daling betekent dat afschermingen, afdichtingen en spaanschermen hun werk doen.',
         },
         {
-          q: 'Operators hebben hun machine van boven tot onder schoongemaakt. Een week later is ze op dezelfde plekken weer vies. Bij sommige plekken kunnen ze nauwelijks komen. Wat is de beste volgende stap?',
-          options: ['De bron van het vuil wegnemen en plekken bereikbaar maken', 'De machine nog een keer van boven tot onder schoonmaken', 'Een cursus volgen over de hydrauliek van de machine', 'Een rooster maken voor wie wanneer schoonmaakt'],
-          answer: 'De bron van het vuil wegnemen en plekken bereikbaar maken',
-          why: 'Zolang het lek of het stof blijft komen, dweil je met de kraan open. Een rooster is nuttig als er minder te poetsen valt, en komt daarna. In autonoom onderhoud, waarbij operators zelf voor hun machine zorgen, is dit stap 2.',
+          q: 'Operators hebben hun machine van boven tot onder schoongemaakt. Een week later is ze op dezelfde plekken weer vies. Wat is de beste volgende stap?',
+          options: ['Uitzoeken waar het vuil vandaan komt, en dat verhelpen', 'Een rooster maken, zodat de machine wekelijks schoon is', 'Een norm voor schoon afspreken, en daarop controleren', 'Een schoonmaakploeg inhuren, zodat de operators kunnen draaien'],
+          answer: 'Uitzoeken waar het vuil vandaan komt, en dat verhelpen',
+          why: 'Zolang het lek of het stof blijft komen, dweil je met de kraan open. Een rooster of een norm is nuttig als er minder te poetsen valt, en komt daarna. In autonoom onderhoud, waarbij operators zelf voor hun machine zorgen, is dit stap 2.',
         },
         {
           q: 'Operators leren in stappen om zelf voor hun machine te zorgen. Een team wil door naar de volgende stap. Hoe beslis je of het daar klaar voor is?',
@@ -1148,9 +1148,9 @@ export default {
         {
           q: 'Een verbeterteam vraagt om een verliesboom van de lijn: een schema dat het totale verlies steeds verder uitsplitst. Wat krijgt het team daarmee in handen?',
           hint: 'Een boom begint bij het totaal en vertakt steeds verder. Wat heb je in handen aan het eind van een tak?',
-          options: ['Een lijst met vergaderingen die de pijler moet houden', 'Een trainingscursus voor het pijlerteam', 'Een specifiek verlies met uren of euro’s erop', 'Een budget voor de nieuwe apparatuur van de pijler'],
-          answer: 'Een specifiek verlies met uren of euro’s erop',
-          why: 'Een verliesboom splitst het totale verlies uit naar lijn, machine en soort verlies. Zo krijgt een pijler een verlies met uren of euro’s erop om op te richten.',
+          options: ['De oorzaak van het grootste verlies op de lijn', 'Een plan met acties om het verlies weg te nemen', 'Een afgebakend verlies, met uren of euro’s erop', 'Een vergelijking van de lijn met andere lijnen'],
+          answer: 'Een afgebakend verlies, met uren of euro’s erop',
+          why: 'Een verliesboom splitst het totale verlies uit naar lijn, machine en soort verlies. Zo krijgt het team een verlies met uren of euro’s erop om op te richten. Waardoor dat verlies ontstaat, zegt de boom nog niet: dat zoekt het team daarna uit.',
         },
         {
           q: 'TPM kent zes grote verliezen aan machines, zoals storingen en omstellen. Het Japanse instituut JIPM maakte er later zestien van. Waar gaan de extra verliezen over?',
@@ -1638,9 +1638,9 @@ export default {
           why: 'De monteur kan niet verder en de machine staat langer stil, of iemand betaalt extra voor spoed. Daarom meet een magazijn de servicegraad: hoe vaak een gevraagd deel direct van het schap komt.',
         },
         {
-          q: 'Onderdelen verlaten het magazijn zonder dat ze in het systeem worden afgeboekt. Wat gebeurt er met de bestelling?',
-          options: ['De bestelling gaat te vroeg uit en het schap loopt over', 'Het systeem telt de delen nog mee, dus er komt geen bestelling', 'De magazijnchef krijgt een waarschuwing over de boeking', 'Cyclisch tellen wordt overbodig voor het magazijn'],
-          answer: 'Het systeem telt de delen nog mee, dus er komt geen bestelling',
+          q: 'Het systeem van een magazijn bestelt filters bij zodra er nog vijf liggen. Monteurs pakken er ’s nachts geregeld een paar, zonder dat te boeken. Wat gaat er mis?',
+          options: ['Het systeem bestelt te vroeg, en het schap loopt over', 'Het schap raakt leeg, terwijl het systeem niets bestelt', 'Het systeem houdt de volgende uitgifte van filters tegen', 'Het systeem bestelt dubbel om het verschil aan te vullen'],
+          answer: 'Het schap raakt leeg, terwijl het systeem niets bestelt',
           why: 'Het systeem bestelt op basis van wat het denkt dat er ligt. Niet-geboekte delen geven een verschil tussen systeem en schap, en het schap is leeg als het erop aankomt.',
         },
         {
@@ -2454,10 +2454,10 @@ export default {
           why: 'De motoren kosten nog evenveel, maar staan in een ander potje. Wie alleen het budget ziet, denkt dat onderhoud goedkoper is geworden. Vraag dus hoe er wordt geboekt voordat je fabrieken vergelijkt. Een investering heet capex, dagelijkse kosten heten opex.',
         },
         {
-          q: 'Om geld te besparen slaat een fabriek een jaar lang het preventief onderhoud over. Wat gebeurt daarna meestal?',
-          options: ['De onderhoudskosten blijven de komende jaren laag', 'Volgend jaar komen storingen, duurder dan de besparing', 'De kosten van onbetrouwbaarheid dalen meteen', 'De vervangingswaarde van de fabriek daalt'],
-          answer: 'Volgend jaar komen storingen, duurder dan de besparing',
-          why: 'De slijtage gaat door, ook als niemand kijkt. Later komen de storingen, met gemiste marge, spoedonderdelen, overwerk en afkeur bovenop de reparatie. De lage kosten van dit jaar zijn dus vooral kosten die je doorschuift.',
+          q: 'Een fabriek sloeg een jaar lang het preventief onderhoud over. Er waren dat jaar niet meer storingen dan anders. De directeur wil zo doorgaan: “Het was weggegooid geld.” Wat antwoord je?',
+          options: ['“Prima, en komen er meer storingen, dan beginnen we weer.”', '“Wacht even: slijtage geeft vaak pas later storingen.”', '“Dan zijn de storingen van dit jaar niet goed geteld.”', '“Prima, de machines konden blijkbaar met minder toe.”'],
+          answer: '“Wacht even: slijtage geeft vaak pas later storingen.”',
+          why: 'De slijtage gaat door, ook als niemand kijkt. Eén rustig jaar bewijst dus weinig. Begin je pas weer als de storingen komen, dan is de slijtage er al. Dan betaal je de reparatie, met gemiste marge, spoedonderdelen, overwerk en afkeur erbij. De besparing van nu schuif je dus vooral door.',
         },
       ],
       practice: [

@@ -796,13 +796,13 @@ export default {
           hint: 'Ask two things of every account: who needs it, and can you see afterwards who used it?',
           "q": "A plant finds 40 admin accounts, while only 6 people really do admin work. What is the cleanest fix?",
           "options": [
-            "Give each of the six one admin account for admin work only, and remove admin rights from all others",
-            "Let the six share one admin account, so there is only one account left to manage and to keep track of",
-            "Rename the admin accounts, so attackers cannot tell which ones they are",
-            "Give the 40 admin accounts a longer password and leave them in place"
+            "Give each of the six a separate account for admin work, remove the rest",
+            "Let the six share one admin account together, and remove the rest",
+            "Give the six admin rights on their normal account, and remove the rest",
+            "Leave the 40 accounts, with a longer password and another name"
           ],
-          "answer": "Give each of the six one admin account for admin work only, and remove admin rights from all others",
-          "why": "Admin rights belong on a few separate accounts used only for admin work. Longer passwords or renaming leave the same 40 doors open."
+          "answer": "Give each of the six a separate account for admin work, remove the rest",
+          "why": "That way someone uses admin rights only for admin work, and you can see afterwards who did what. With a shared account you cannot. And with admin rights on the normal account, one click on a bad email gives an attacker everything at once."
         },
         {
           "q": "An operator retires after twenty years. When do you close the account and who makes sure it happens?",
@@ -3087,15 +3087,15 @@ export default {
           "why": "With paper orders and practised people a line still makes part of its normal output. Without a fallback all of it is lost for the whole outage."
         },
         {
-          "q": "Management wants to test who decides what and who calls whom in an incident, without putting production at risk. Which exercise fits?",
+          "q": "A plant has a plan for when it gets hacked. Management wants to check that people know what they must then decide and whom to call. Production keeps running. Which exercise fits?",
           "options": [
-            "A training in which operators learn how the crisis team carries out the incident plan",
-            "Having an outside firm carry out a real attack",
-            "A restore exercise in which the backups are brought back on a test server",
-            "A tabletop exercise: talking a scenario through at a table without touching systems"
+            "Having the departments read the plan and sign it off",
+            "Having an outside firm try to break in",
+            "Restoring the backups on a test server, apart from the plant",
+            "Talking an invented attack through with the crisis team"
           ],
-          "answer": "A tabletop exercise: talking a scenario through at a table without touching systems",
-          "why": "Such an exercise shows where the plan falters, who does not know what and which decisions are hard, with no risk to production."
+          "answer": "Talking an invented attack through with the crisis team",
+          "why": "This is called a tabletop exercise. While talking you notice where the plan falters and which decision nobody dares to take, with no risk to production. Someone who has read the plan has not worked with it yet. Breaking in and restoring backups test the technology, not the people."
         },
         {
           "q": "Aluminium company Norsk Hydro was hit by ransomware in 2019. What does its approach teach about dealing with customers and press during an incident?",

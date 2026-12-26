@@ -111,15 +111,15 @@ export default {
       said: 'Wat je hoort in projecten: “Je kunt ze niet dwingen, dus geef ze een reden om het te willen.”',
       recall: [
         {
-          q: 'Sommige macht hoort bij je functie en ben je kwijt als je een andere baan krijgt. Andere macht hoort bij jou als persoon en neem je mee. Welke macht hoort bij jou als persoon?',
+          q: 'Als teamleider krijg je op vier manieren dingen van mensen gedaan. Straks werk je als adviseur met dezelfde mensen, maar je bent hun baas niet meer. Welke manier houd je?',
           options: [
-            'Je mag bonussen of fijne diensten uitdelen',
-            'Je mag beslissen waar anderen aan werken',
-            'Je mag iemand een waarschuwing geven',
-            'Mensen respecteren je en werken graag met je',
+            'Wie goed werkt, krijgt van jou de fijne diensten',
+            'Jij bepaalt wie van je mensen welke klus krijgt',
+            'Wie afspraken niet nakomt, krijgt van jou een waarschuwing',
+            'Mensen helpen je graag, omdat jij hen ook altijd hielp',
           ],
-          answer: 'Mensen respecteren je en werken graag met je',
-          why: 'Uitdelen, beslissen en waarschuwen mag je door je functie; je opvolger mag het ook. Respect heb je zelf verdiend met hoe je werkt en met mensen omgaat. Dat heet referentiemacht, en je kunt eraan bouwen zonder dat je de baas bent.',
+          answer: 'Mensen helpen je graag, omdat jij hen ook altijd hielp',
+          why: 'Diensten verdelen, klussen toewijzen en waarschuwen hoort bij de functie: dat doet straks je opvolger. Wat mensen voor je doen omdat ze je waarderen, heb je zelf verdiend. Dat heet referentiemacht, en je kunt eraan bouwen zonder dat je de baas bent.',
         },
         {
           q: 'Je vraagt een ploegleider om een nieuwe lijst in te vullen. Hij vult hem in, en meer niet. Dat er elke dag een kolom ontbreekt, merkt hij wel, maar hij zegt het niet. Wat zegt dat over zijn steun?',

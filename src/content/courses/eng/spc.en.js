@@ -658,15 +658,15 @@ export default {
       "title": "Type-1 studies, destructive tests and the %GRR debate",
       "pre": [
         {
-          "q": "A tensile test (pulling a sample until it breaks) destroys the part. Can you run a classic gauge R&R, where each operator measures the same part three times?",
+          "q": "You want to know whether three operators measure the same. Normally all three measure the same part a few times (a gauge R&R). Now it is a tensile test, and that breaks the part. How do you go about it?",
           "options": [
-            "No: you need a nested study on near-identical samples",
-            "Yes, as long as the samples are numbered",
-            "Yes, if one and the same operator runs the tests",
-            "No: destructive tests need no measurement study"
+            "Give each operator samples of their own that are nearly alike",
+            "Have the three operators test the same sample together",
+            "Have one fixed operator do the tensile tests from now on",
+            "Skip the check: here the machine measures, not the operator"
           ],
-          "answer": "No: you need a nested study on near-identical samples",
-          "why": "A broken sample cannot be measured again, so each operator tests their own set of samples taken to be alike."
+          "answer": "Give each operator samples of their own that are nearly alike",
+          "why": "You cannot measure a broken sample again. So each operator gets samples of their own, for instance from the same batch, that you treat as identical. That is called a nested study. With one fixed operator you still do not know whether the three differ, and in a tensile test too one person can clamp differently from another."
         }
       ],
       "parts": [
@@ -1445,15 +1445,15 @@ export default {
           "why": "The low reading takes some off the 1.2. The floor of zero is on purpose: otherwise the chart saves up low readings, and notices a later rise only when that credit is used up. For values that are too low the chart keeps a second sum."
         },
         {
-          "q": "An EWMA chart plots a running average in which a factor sets how heavily the newest reading counts. You lower that factor from 0.2 to 0.05. What happens?",
+          "q": "An EWMA chart plots a running average. A factor sets how heavily the newest reading counts. You lower that factor from 0.2 to 0.05. Then one very high reading comes in. What does the line do, compared with before?",
           "options": [
-            "Each new reading counts more, and old readings fade sooner",
-            "Each reading counts the same, as in a plain average of all readings",
-            "The chart stops using earlier readings and plots single points",
-            "Each new reading counts less, and old readings stay in longer"
+            "It jumps up more, and drops back faster after that",
+            "It jumps along to that reading, and then stays there",
+            "It stays flat, because single readings no longer count",
+            "It goes up less, and drops back more slowly after that"
           ],
-          "answer": "Each new reading counts less, and old readings stay in longer",
-          "why": "At 0.05 the newest reading counts for 5% and everything before it for 95%. The line gets calmer and shows a small, lasting shift better. The price: it reacts more slowly to a big jump."
+          "answer": "It goes up less, and drops back more slowly after that",
+          "why": "The high reading now counts for 5% instead of 20%. So the line gets calmer, but remembers the past for longer. That way you see a small, lasting shift better. The price: it reacts more slowly to a big jump."
         },
         {
           "q": "An ordinary control chart looks at each point on its own. A CUSUM or EWMA chart also remembers the points before it. When is such a chart with a memory clearly better?",
@@ -2591,12 +2591,12 @@ export default {
           "why": "In 30 parts the tool hardly wears, so they are very alike and the figure looks good. Over 500 parts the size shifts much further. So measure parts from just after one change to just before the next."
         },
         {
-          "q": "A customer writes in the contract: “Cpk at least 1.33”. That figure says how comfortably the process fits within the requirements, and comes from measuring a number of parts. What else must it state?",
+          "q": "A customer writes in the contract: “Cpk at least 1.33”. That figure says how comfortably the process fits within the requirements. The supplier may prove it himself. What else must certainly be in there?",
           "options": [
-            "Which software has to work out the figure for the process",
-            "The price per part at which the process may meet the requirements",
+            "That the figure must rise from year to year",
+            "What percentage of bad parts belongs to a Cpk of 1.33",
             "How many parts, over what period, and what if it is missed",
-            "Whether the readings are kept on paper or in software"
+            "That the supplier’s director signs the report"
           ],
           "answer": "How many parts, over what period, and what if it is missed",
           "why": "A supplier who measures 30 parts on his best morning almost certainly reaches the 1.33. So record how many parts he measures, over what period, and what happens if he misses it. Otherwise you get a fine figure that says nothing about your deliveries."
@@ -3486,12 +3486,12 @@ export default {
         {
           "q": "Software can watch control charts and sound an alarm by eight different rules. A plant switches on all the rules, for every dimension of every part. What is the biggest risk?",
           "options": [
-            "So many alarms that people stop reacting",
+            "After a while people stop reacting to the software",
             "The rules widen the limits so far that shifts stay unseen",
-            "Operators measure parts less accurately",
-            "The data cannot be shown to the customer"
+            "The rules contradict one another, so no alarm sounds",
+            "Operators adjust the machine before a rule reacts"
           ],
-          "answer": "So many alarms that people stop reacting",
+          "answer": "After a while people stop reacting to the software",
           "why": "Every rule gives a false alarm now and then. With eight rules on hundreds of dimensions, something comes in all day where nothing is wrong. After a week nobody looks any more, not even when something really is wrong. The limits themselves do not change."
         },
         {

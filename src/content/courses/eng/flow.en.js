@@ -1176,10 +1176,10 @@ export default {
       title: 'What an hour on the bottleneck is worth',
       pre: [
         {
-          q: 'The slowest machine in a plant is completely full. Product A brings in €50 per part and needs 5 minutes there. Product B brings in €30 and needs 2 minutes. Which product earns the most per minute on that machine?',
-          options: ['A, because €50 is more than €30', 'They earn the same per minute', 'B, because it brings in more per minute', 'That depends on the cost price'],
-          answer: 'B, because it brings in more per minute',
-          why: 'A: €50 / 5 = €10 per minute. B: €30 / 2 = €15 per minute. The minutes on this machine, the bottleneck, have run out. So you want as much money as possible per minute, not per part.',
+          q: 'The slowest machine in a plant is completely full. Product A brings in €50 per part and needs 5 minutes there. Product B brings in €30 and needs 2 minutes. You can sell more of both than you make. Which product goes first?',
+          options: ['A, because one part of A brings in €20 more', 'A, because the machine has to make fewer parts of it', 'B, because in an hour you earn more with it', 'You need the cost price per part to know that'],
+          answer: 'B, because in an hour you earn more with it',
+          why: 'A: €50 / 5 = €10 per minute. B: €30 / 2 = €15 per minute. The minutes on this machine, the bottleneck, have run out. One part of A brings in more, but in the same time you could have made more than two of B.',
         },
       ],
       parts: [
@@ -1762,9 +1762,9 @@ export default {
           why: 'Bad parts, speed and changeovers are already in the usual score. The second also counts the 100 or more hours a week when nobody works. Useful before you buy a new machine: perhaps an extra shift is enough.',
         },
         {
-          q: 'A machine gets a score for how much good output it makes in its planned time: the OEE. From now on a plant no longer counts changeovers as planned time. Nothing about the work itself changes. What is the effect?',
-          options: ['The machine makes more good parts per week', 'Nothing: changing over is not a loss for the machine', 'The score rises, but changeover loss is out of sight', 'The machine is changed over less often'],
-          answer: 'The score rises, but changeover loss is out of sight',
+          q: 'The OEE says how much good output a machine makes in its planned time. From now on a plant no longer counts changeovers as planned time. The OEE jumps from 62 to 74 percent. What do you tell the proud manager?',
+          options: ['“Nice. Measure for another month to see whether it lasts.”', '“Fair enough: during a changeover the machine makes nothing.”', '“No extra part comes out, and changeover loss is now hidden.”', '“That cannot be: this should make the OEE go down.”'],
+          answer: '“No extra part comes out, and changeover loss is now hidden.”',
           why: 'Not one more part comes out. You divide by less time, so the figure gets higher. If someone changes the machine over faster, that no longer shows either. A pretty figure then hides exactly where there is something to gain.',
         },
         {

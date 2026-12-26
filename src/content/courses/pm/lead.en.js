@@ -111,15 +111,15 @@ export default {
       said: 'What you hear in projects: “You can’t make them, so give them a reason to want it.”',
       recall: [
         {
-          q: 'Some power belongs to your position, and you lose it when you change jobs. Other power belongs to you as a person and comes with you. Which power belongs to you as a person?',
+          q: 'As a team leader you get people to do things in four ways. Soon you will work with the same people as an adviser, but you will no longer be their boss. Which way do you keep?',
           options: [
-            'You may hand out bonuses or good shifts',
-            'You may decide what others work on',
-            'You may give someone a warning',
-            'People respect you and like working with you',
+            'People who work well get the good shifts from you',
+            'You decide who works on which job',
+            'People who break agreements get a warning from you',
+            'People like to help you, because you always helped them',
           ],
-          answer: 'People respect you and like working with you',
-          why: 'You may hand out, decide and warn because of your position; your successor may too. Respect you earned yourself with how you work and treat people. That is called referent power, and you can build it without being the boss.',
+          answer: 'People like to help you, because you always helped them',
+          why: 'Sharing out shifts, assigning jobs and giving warnings belong to the position: your successor will do that. What people do for you because they value you, you earned yourself. That is called referent power, and you can build it without being the boss.',
         },
         {
           q: 'You ask a shift lead to fill in a new list. They fill it in, and no more. They notice that a column is missing every day, but do not say so. What does that tell you about their support?',

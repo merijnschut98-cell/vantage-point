@@ -1365,15 +1365,15 @@ export default {
       "title": "Pareto on what counts",
       "pre": [
         {
-          "q": "You count why requests are late. “Incomplete data” occurs most often. But the sponsor wants to know what costs the most days. What do you do?",
+          "q": "Requests are late for two reasons. Incomplete data: 40 times, with an average delay of 1 day. Waiting for a permit: 10 times, with an average of 9 days. The sponsor wants clients to wait less. What do you tackle first?",
           "options": [
-            "Make a second chart: each reason multiplied by the average number of days lost",
-            "Tackle the incomplete data, because that reason occurs most often",
-            "Leave the chart as it is, because counts are objective and days are often estimated",
-            "Merge all reasons into one bar, so that it is about the total"
+            "The permit, because that is where most time is lost in total",
+            "The data, because that is where it goes wrong most often",
+            "The data, because that is what troubles the most clients",
+            "A bit of both, because together they explain the delay"
           ],
-          "answer": "Make a second chart: each reason multiplied by the average number of days lost",
-          "why": "How often something happens and how many days it costs are two questions. A rare reason can cost the most days. That is why you count in the unit the sponsor cares about: number of times multiplied by days each time."
+          "answer": "The permit, because that is where most time is lost in total",
+          "why": "Count in the unit the sponsor cares about: number of times multiplied by days each time. The permit costs 90 days, the data 40. So a reason that occurs less often can still cost the most days."
         }
       ],
       "parts": [

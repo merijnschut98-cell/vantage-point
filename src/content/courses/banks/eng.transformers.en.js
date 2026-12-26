@@ -92,9 +92,9 @@ export default {
       level: 4,
       source: { lesson: 'eng.transformers.voltage', quote: 'When winter drop and summer rise are both large, one fixed setting may no longer fit: lower it for summer and the winter evening falls below 207 V.' },
       q: 'A transformer feeds two streets. In one the voltage is too high on sunny afternoons. In the other it is too low on winter evenings. Laying new cables is not possible in the coming years. What helps both streets?',
-      options: ['Setting it one step lower, summer and winter', 'Setting it one step higher, summer and winter', 'A transformer that adjusts its own step', 'More solar panels on the roofs in both streets'],
-      answer: 'A transformer that adjusts its own step',
-      why: 'A fixed step applies to both streets and to the whole year. Lower helps the sunny street, but makes the winter evening worse, and higher does the opposite. The problems come at different moments, so a transformer that moves along by itself solves both. Solar panels deliver nothing on a winter evening.',
+      options: ['Setting it one step lower, summer and winter', 'Setting it one step higher, summer and winter', 'A transformer that can change its step', 'A larger transformer, with more power'],
+      answer: 'A transformer that can change its step',
+      why: 'A fixed step applies to both streets and to the whole year. Lower helps the sunny street, but makes the winter evening worse, and higher does the opposite. The problems come at different moments, so the step has to be able to change along. A larger transformer too stays on one fixed step all year.',
     },
     {
       id: 'b10',

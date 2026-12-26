@@ -194,7 +194,7 @@ export default {
       level: 3,
       source: { lesson: "pm.scaled.epics", quote: "Reviewing, Analyzing and Ready have a WIP limit, so the portfolio does not analyse more than it can carry out." },
       kind: "all",
-      q: "A company follows ideas on a board. It goes wrong before the building starts: people look at and study too many ideas at once, and approved ideas pile up. For which ideas does a maximum help against that? Select all that apply.",
+      q: "A company puts ideas on a board and lets teams build the best ones. The building goes well. But people look at and study too many ideas at once, and approved ideas pile up. For which ideas does a maximum help against that? Select all that apply.",
       options: ["Ideas that have just come in and take nobody’s time yet", "Ideas that people take a first look at", "Ideas whose costs and benefits somebody is working out", "Approved ideas that are waiting for a team", "Ideas that teams are building now", "Ideas that have been built and completed already"],
       answers: ["Ideas that people take a first look at", "Ideas whose costs and benefits somebody is working out", "Approved ideas that are waiting for a team"],
       why: "A maximum helps where ideas take time or pile up. People then finish something first before they start on a next idea. At the entrance you do not need it: writing down an idea costs nothing, and you do not want to scare anybody off. The building itself is not the problem here.",

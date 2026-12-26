@@ -542,10 +542,10 @@ export default {
         },
         {
           lintOk: 'A fixed yearly swap sounds like something to leave alone; the lesson puts such a replacement up for review.',
-          q: 'A plant is cleaning up its list of preventive jobs. Which job stays on it even if it has found nothing for years?',
-          options: ['The statutory crane inspection', 'A wear check from the manual', 'A yearly swap of a cooling fan', 'An inspection added after a breakdown'],
-          answer: 'The statutory crane inspection',
-          why: 'The law requires this inspection, so there is nothing to choose. For the other three you may ask: has this job ever found or prevented anything? If not, it can go or be done less often.',
+          q: 'A plant is cleaning up its list of preventive jobs. These four jobs have found nothing in recent years. Which one stays on the list all the same?',
+          options: ['The yearly inspection of the hoisting crane', 'The monthly wear check from the manual', 'The yearly swap of a cooling fan', 'The inspection thought up after a major breakdown'],
+          answer: 'The yearly inspection of the hoisting crane',
+          why: 'The law requires the inspection of a hoisting crane, so there is nothing to choose. For the other three you may ask: has this job ever found or prevented anything? If not, it can go or be done less often.',
         },
         {
           q: 'Working out for a machine how it can fail and which task fits (RCM) takes a lot of time. Going through the existing task list is faster. When is the thorough method worth its price?',
@@ -989,10 +989,10 @@ export default {
           why: 'If cleaning still took as long, the sources would still be there. A big drop means guards, seals and shields are doing their job.',
         },
         {
-          q: 'Operators have cleaned their machine from top to bottom. A week later it is dirty again in the same places. Some of those they can hardly reach. What is the best next step?',
-          options: ['Remove the source of the dirt and make places reachable', 'Clean the machine from top to bottom once more', 'Take a course on the hydraulics of the machine', 'Make a rota of who cleans when'],
-          answer: 'Remove the source of the dirt and make places reachable',
-          why: 'As long as the leak or the dust keeps coming, you are mopping with the tap running. A rota is useful once there is less to clean, and comes after this. In autonomous maintenance, where operators care for their own machine, this is step 2.',
+          q: 'Operators have cleaned their machine from top to bottom. A week later it is dirty again in the same places. What is the best next step?',
+          options: ['Find out where the dirt comes from, and put that right', 'Make a rota, so that the machine is clean weekly', 'Agree on a standard for clean, and check against it', 'Hire a cleaning crew, so that the operators can run it'],
+          answer: 'Find out where the dirt comes from, and put that right',
+          why: 'As long as the leak or the dust keeps coming, you are mopping with the tap running. A rota or a standard is useful once there is less to clean, and comes after this. In autonomous maintenance, where operators care for their own machine, this is step 2.',
         },
         {
           q: 'Operators learn in steps to care for their own machine. A team wants to move on to the next step. How do you decide whether it is ready?',
@@ -1132,9 +1132,9 @@ export default {
         {
           q: 'An improvement team asks for a loss tree of its line: a diagram that splits the total loss further and further. What does that give the team?',
           hint: 'A tree starts at the total and keeps branching. What do you hold at the end of a branch?',
-          options: ['A list of meetings the pillar must hold', 'A training course for the pillar team', 'A specific loss with hours or euros on it', 'A budget for the pillar’s new equipment'],
-          answer: 'A specific loss with hours or euros on it',
-          why: 'A loss tree breaks the total loss down by line, machine and loss type. That gives a pillar a loss with hours or euros on it, so it has something to aim at.',
+          options: ['The cause of the biggest loss on the line', 'A plan with actions to take the loss away', 'A well-defined loss, with hours or euros on it', 'A comparison of the line with other lines'],
+          answer: 'A well-defined loss, with hours or euros on it',
+          why: 'A loss tree breaks the total loss down by line, machine and loss type. That gives the team a loss with hours or euros on it to aim at. What causes that loss, the tree does not say yet: the team finds that out next.',
         },
         {
           q: 'TPM knows six big machine losses, such as breakdowns and changeovers. The Japanese institute JIPM later made them sixteen. What are the extra losses about?',
@@ -1617,9 +1617,9 @@ export default {
           why: 'The technician cannot go on and the machine stands still longer, or someone pays extra for a rush. That is why a store measures its service level: how often a requested part comes straight from the shelf.',
         },
         {
-          q: 'Parts leave the store without being booked out in the system. What happens to the reorder?',
-          options: ['The reorder fires too early and the shelf overflows', 'The system still counts the parts, so no reorder is placed', 'The store manager receives a warning about the booking', 'Cycle counting becomes unnecessary for the store'],
-          answer: 'The system still counts the parts, so no reorder is placed',
+          q: 'A store’s system reorders filters as soon as five are left. At night technicians often take a few, without booking that. What goes wrong?',
+          options: ['The system orders too early, and the shelf overflows', 'The shelf runs empty, while the system orders nothing', 'The system blocks the next issue of filters', 'The system orders double to make up the difference'],
+          answer: 'The shelf runs empty, while the system orders nothing',
           why: 'The system orders from what it believes is on the shelf. Unbooked parts leave a gap between the system and the shelf, and the shelf runs empty when it matters.',
         },
         {
@@ -2431,10 +2431,10 @@ export default {
           why: 'The motors still cost as much, but sit in another pot. Anyone who sees just the budget thinks maintenance has become cheaper. So ask how things are booked before you compare plants. An investment is called capex, day-to-day costs opex.',
         },
         {
-          q: 'To save money, a plant skips its preventive maintenance for a whole year. What usually happens next?',
-          options: ['Maintenance cost stays low over the next years', 'Breakdowns come next year and cost more than saved', 'The cost of unreliability drops straight away', 'The replacement asset value of the plant falls'],
-          answer: 'Breakdowns come next year and cost more than saved',
-          why: 'Wear goes on, even when nobody looks. Later the breakdowns come, with lost margin, rush parts, overtime and scrap on top of the repair. So this year’s low costs are mostly costs you push ahead of you.',
+          q: 'A plant skipped its preventive maintenance for a whole year. That year there were no more breakdowns than usual. The director wants to go on like this: “It was wasted money.” What do you answer?',
+          options: ['“Fine, and if breakdowns go up, we start again.”', '“Wait: wear often gives breakdowns only later.”', '“Then this year’s breakdowns were not counted properly.”', '“Fine, the machines could clearly do with less.”'],
+          answer: '“Wait: wear often gives breakdowns only later.”',
+          why: 'Wear goes on, even when nobody looks. So one quiet year proves little. If you start again once the breakdowns come, the wear is already there. Then you pay for the repair, with lost margin, rush parts, overtime and scrap on top. So today’s saving is mostly a cost you push ahead of you.',
         },
       ],
       practice: [

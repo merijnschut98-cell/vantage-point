@@ -711,13 +711,13 @@ export default {
         {
           q: 'A substation has a peak of 32 MW and a limit of 30 MW. What do you want to know first, before saying it is full?',
           options: [
-            'How many MWh the station carries in a year',
-            'How old the transformers in the station are',
-            'How many hours, and how many MW, it is over',
-            'How many customers are connected to the station',
+            'How many customers will join',
+            'Whether the peak came in summer',
+            'How often and how long it was over',
+            'How many MWh it carries in a year',
           ],
-          answer: 'How many hours, and how many MW, it is over',
-          why: 'A peak alone says little: twenty hours slightly over is very different from every winter evening far over.',
+          answer: 'How often and how long it was over',
+          why: 'One peak says little. If the station is just over the limit for twenty hours a year, you may absorb that by shifting. If it is over for hours every winter evening, more is needed. New customers say something about later, not about now. And the MWh per year also count all the quiet hours.',
         },
       ],
       parts: [
@@ -816,15 +816,15 @@ export default {
       said: 'What engineers say: “Take that fault week out and it’s still seventy hours over the limit.”',
       recall: [
         {
-          q: 'A planner names only the peak of a station. You also ask how many quarter-hours it was above its limit. What does that number add?',
+          q: 'Two stations both have a limit of 30 MW. This year station A peaked at 35 MW and was over its limit for 8 quarter-hours. Station B peaked at 32 MW and was over for 900 quarter-hours. Which station has the bigger problem?',
           options: [
-            'It says how old the transformers of the station are',
-            'It says how long the station exceeds its limit a year',
-            'It says which customers cause the peak of the station',
-            'It says what the station cost to build',
+            'A, because its peak went furthest over the limit',
+            'B, because it is too busy for much longer',
+            'Equally big, because both went over the limit',
+            'You need the number of customers to tell',
           ],
-          answer: 'It says how long the station exceeds its limit a year',
-          why: 'The peak says how high; the count of quarter-hours says how long. Together they show whether the station is full for a few hours or on every winter evening.',
+          answer: 'B, because it is too busy for much longer',
+          why: 'The peak says how high; the count of quarter-hours says how long. A was too full for two hours, and you may absorb that with some shifting. B is too full for over two hundred hours, as on busy winter evenings, and that takes much more.',
         },
         {
           q: 'A station is over its limit for 100 hours a year, by 2 MW on average. You want customers to use less in those hours. How much energy is that, compared with what the station passes on in a year?',
@@ -2169,22 +2169,22 @@ export default {
       said: 'What engineers say: “They contracted twelve hundred kilowatts and never go above six hundred. That capacity could help someone on the waiting list.”',
       recall: [
         {
-          q: 'The cable to a factory can take 1,500 kW. Under its contract with the grid operator it may use 900 kW. With a new production line that becomes 1,200 kW in all. What does the factory have to arrange?',
+          q: 'The cable to a factory can take 1,500 kW. The agreement with the grid operator is 900 kW. A new line brings the use to 1,200 kW. The director says: “That fits, so we can order.” What do you say?',
           options: [
-            'A higher power in the contract with the grid operator',
-            'A thicker cable from the street to the factory',
-            'An extra contract with its energy supplier for those 300 kW',
-            'A lower power price, so that 1,200 kW stays affordable',
+            '“Not yet: the grid operator must first grant 1,200 kW.”',
+            '“Not yet: a thicker cable has to come first.”',
+            '“Fine, as soon as the energy supplier delivers 300 kW more.”',
+            '“Fine, because we stay 300 kW below the limit.”',
           ],
-          answer: 'A higher power in the contract with the grid operator',
+          answer: '“Not yet: the grid operator must first grant 1,200 kW.”',
           why: 'The cable is thick enough, but the right to use 1,200 kW is missing. That right is called the contracted transport capacity (CTC) and you arrange it with the grid operator. Do that before you buy the line: if the grid is full, you go on a waiting list. The supplier has no say over that.',
         },
         {
-          q: 'A bakery with a small connection and a factory with a large one both have one morning when everything is on at once. Who pays the grid operator more that month because of it?',
+          q: 'A bakery has a small power connection and a factory a large one. At both, everything is on at once one morning. Who gets a higher bill from the grid operator that month because of it?',
           options: [
             'The bakery: a small customer pays for its highest peak',
             'The factory: a large customer pays for its busiest quarter-hour',
-            'Both equally more, because you pay the grid operator per kWh',
+            'Both equally, because the grid operator charges per kWh',
             'Neither: the energy supplier pays for peaks',
           ],
           answer: 'The factory: a large customer pays for its busiest quarter-hour',
@@ -2220,17 +2220,17 @@ export default {
           why: 'The conversation is about the profile: the peak plus the new line comes to about 630 kW, so a small step up is enough. Asking for 1,100 kW to be safe lengthens the waiting list, and waiting or not applying only loses time.',
         },
         {
-          q: 'A factory pays the grid operator for its busiest quarter-hour of the month. Last month that was far higher than normal: on one morning all machines started at once. What is the best step?',
+          q: 'A factory pays the grid operator for its busiest quarter-hour of the month. Last month that was far higher than normal: the crew started up the factory after a weekend off. What is the best step?',
           kind: 'best',
           options: [
-            'Switch the machines on one after another, with pauses in between',
-            'Ask for more power in the contract, so that such a morning fits',
+            'Agree in which order the machines are switched on',
+            'Ask for more power in the contract, so that it fits',
             'Ask the grid operator to drop that one quarter-hour',
             'Look for a supplier that charges less for peaks',
           ],
-          answer: 'Switch the machines on one after another, with pauses in between',
-          close: 'Ask for more power in the contract, so that such a morning fits',
-          why: 'The peak came because everything started at once. Switching on one after another costs nothing and keeps it from happening again. More power in the contract costs money every year; that fits only if such peaks belong to normal work. You pay for the peak to the grid operator, so another supplier does not help.',
+          answer: 'Agree in which order the machines are switched on',
+          close: 'Ask for more power in the contract, so that it fits',
+          why: 'The peak came because the machines started at the same time. Switching on one after another costs nothing and keeps it from happening again. More power in the contract costs money every year; that fits only if such peaks belong to normal work. You pay for the peak to the grid operator, so another supplier does not help.',
         },
       ],
       practice: [
@@ -2398,13 +2398,13 @@ export default {
         {
           q: 'A household asks why its grid tariff rises while it does not use more electricity. What is the main reason?',
           options: [
-            'Operators invest far more, and customers pay that back through tariffs over decades',
-            'The ACM raised the return to reward efficient work',
-            'Operators buy more energy from suppliers and pass the price on',
-            'Shareholders asked for a higher dividend',
+            'Many cables and stations are being added, and customers pay for them',
+            'Customers are leaving, and the rest pay their share together',
+            'Electricity got dearer, and the grid operator passes that on',
+            'More electricity is wasted, and customers pay for that loss',
           ],
-          answer: 'Operators invest far more, and customers pay that back through tariffs over decades',
-          why: 'Operators are investing more than ever for the energy transition, and that money is paid back through the grid tariffs over decades. It is not about the supplier’s energy price or a dividend.',
+          answer: 'Many cables and stations are being added, and customers pay for them',
+          why: 'Operators are investing more than ever for the energy transition, and that money comes back through the grid tariffs over decades. The price of the electricity itself you pay to your supplier: that is another part of your costs.',
         },
         {
           q: 'One grid operator works at far higher cost than the others. From 2027 an operator gets its actual costs paid, provided they are sensible. What can the regulator, the ACM, do about this expensive operator?',
@@ -3010,15 +3010,15 @@ export default {
       said: 'What engineers say: “Together they ask 3 MW and there is 2 MW. As a hub, all three still fit.”',
       recall: [
         {
-          q: 'A food company is in the queue for a bigger connection. Its 1,000 kW peak comes from a few mornings when all machines start at once. Which measure fits that peak best?',
+          q: 'A food company is on the waiting list for a bigger connection. Its highest peak, 1,000 kW, falls on Monday morning, when the factory starts up. The rest of the week it stays below 700 kW. What is the company’s best move now?',
           options: [
-            'Asking the operator for a larger connection and waiting in the queue',
-            'A control system on its own site that staggers the machine start-up',
-            'Replacing the main fuse of the connection by a higher one',
-            'Switching to a supplier with a cheaper tariff for peak hours',
+            'Wait, because without a bigger connection that peak stays',
+            'Let the machines start one by one on Monday',
+            'Have the main fuse replaced by a heavier one',
+            'Start the factory on Sunday evening from now on',
           ],
-          answer: 'A control system on its own site that staggers the machine start-up',
-          why: 'A peak from everything starting at once is lowered by control behind the meter, without changing anything on the grid. A larger connection means waiting, a fuse is not grid capacity, and a supplier’s tariff does not change the load on the grid.',
+          answer: 'Let the machines start one by one on Monday',
+          why: 'Starting one after another cuts off the highest peak, without changing anything on the grid. That is called peak shaving. Starting everything at once on Sunday evening gives the same 1,000 kW, just on another day. A heavier fuse gives no right to more power, and waiting solves nothing now.',
         },
         {
           q: 'Three companies on one estate are considering a group transport agreement with the operator. Which statements about it are true? Select all that apply.',
@@ -3218,15 +3218,15 @@ export default {
           why: 'On sunny afternoons generation can exceed use, power flows the wrong way, up towards the high-voltage grid, and solar parks in thin rural grids hit the limit. Annual use has stayed flat since 2015, and heat pumps peak on cold evenings, not on sunny afternoons.',
         },
         {
-          q: 'A neighbourhood switches to heat pumps, and the operator hopes to manage the peak by shifting load for a few hours. Why is that less likely to be enough on a cold winter evening?',
+          q: 'A neighbourhood switches to heat pumps. The grid operator wants to lower the peak by letting them run a few hours later. Why does that help less than hoped on a cold winter evening?',
           options: [
-            'Heat pumps run mostly on sunny afternoons, when the grid is already quiet',
-            'Heat pumps feed power back into the grid in the evening, which adds to the peak',
-            'A long cold evening gives a peak of many hours, which load cannot simply move out of',
-            'A heat pump draws power for a few minutes a day, so there is little to move',
+            'Heat pumps run mainly by day',
+            'Heat pumps feed power back in the evening',
+            'A few hours later it is still just as busy',
+            'A heat pump cannot be switched on later',
           ],
-          answer: 'A long cold evening gives a peak of many hours, which load cannot simply move out of',
-          why: 'A two-hour peak can be absorbed with some shifting; a peak that lasts the whole cold evening leaves little time to shift load into.',
+          answer: 'A few hours later it is still just as busy',
+          why: 'A two-hour peak can be absorbed by shifting. But on a cold evening the homes need heat for hours, so the peak lasts the whole evening. Then there is no quiet hour to shift the use into.',
         },
         {
           q: 'A developer plans 800 homes but has not said when building starts. What is the main risk of reinforcing the grid there already now?',

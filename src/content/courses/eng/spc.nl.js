@@ -658,15 +658,15 @@ export default {
       "title": "Type-1-studie, destructief meten en de discussie over %GRR",
       "pre": [
         {
-          "q": "Een trekproef (een proefstuk trekken tot het breekt) vernietigt het onderdeel. Kun je een klassieke gauge R&R doen, waarbij elke operator hetzelfde onderdeel drie keer meet?",
+          "q": "Je wilt weten of drie operators hetzelfde meten. Normaal meten ze alle drie een paar keer hetzelfde onderdeel (een gauge R&R). Nu gaat het om een trekproef, en die trekt het onderdeel kapot. Hoe pak je het dan aan?",
           "options": [
-            "Nee: je hebt een geneste studie op bijna gelijke proefstukken nodig",
-            "Ja, zolang de proefstukken genummerd zijn",
-            "Ja, als één en dezelfde operator de proeven zelf uitvoert",
-            "Nee: destructieve proeven hebben helemaal geen meetstudie nodig"
+            "Geef elke operator eigen proefstukken die bijna gelijk zijn",
+            "Laat de drie operators samen hetzelfde proefstuk testen",
+            "Laat voortaan één vaste operator de trekproeven doen",
+            "Sla de controle over: hier meet de machine, niet de operator"
           ],
-          "answer": "Nee: je hebt een geneste studie op bijna gelijke proefstukken nodig",
-          "why": "Een gebroken proefstuk kun je niet nog eens meten, dus test elke operator een eigen set proefstukken die als gelijk wordt beschouwd."
+          "answer": "Geef elke operator eigen proefstukken die bijna gelijk zijn",
+          "why": "Een gebroken proefstuk kun je niet nog eens meten. Daarom krijgt elke operator eigen stukken, bijvoorbeeld uit dezelfde partij, die je als gelijk beschouwt. Dat heet een geneste studie. Met één vaste operator weet je nog steeds niet of de drie verschillen, en ook bij een trekproef kan de een anders inspannen dan de ander."
         }
       ],
       "parts": [
@@ -1445,15 +1445,15 @@ export default {
           "why": "De lage meting trekt een stuk van de 1,2 af. De bodem van nul is bewust: anders spaart de kaart lage metingen op, en merkt ze een latere stijging pas als dat tegoed op is. Voor te lage waarden houdt de kaart een tweede som bij."
         },
         {
-          "q": "Een EWMA-kaart zet een lopend gemiddelde uit waarin een factor bepaalt hoe zwaar de nieuwste meting telt. Je verlaagt die factor van 0,2 naar 0,05. Wat gebeurt er?",
+          "q": "Een EWMA-kaart zet een lopend gemiddelde uit. Een factor bepaalt hoe zwaar de nieuwste meting telt. Je verlaagt die factor van 0,2 naar 0,05. Dan komt er één erg hoge meting. Wat doet de lijn, vergeleken met vroeger?",
           "options": [
-            "Elke nieuwe meting telt zwaarder en oude metingen vervagen sneller",
-            "Elke meting telt even zwaar, zoals in een gewoon gemiddelde van alle metingen",
-            "De kaart gebruikt eerdere metingen niet meer en zet losse punten uit",
-            "Elke nieuwe meting telt minder en oude metingen blijven langer meetellen"
+            "Ze springt verder omhoog, en zakt daarna sneller terug",
+            "Ze springt mee naar die meting, en blijft daar dan staan",
+            "Ze blijft vlak, want losse metingen tellen niet meer mee",
+            "Ze gaat minder omhoog, en zakt daarna trager terug"
           ],
-          "answer": "Elke nieuwe meting telt minder en oude metingen blijven langer meetellen",
-          "why": "Bij 0,05 telt de nieuwste meting voor 5% en al het eerdere voor 95%. De lijn wordt rustiger en laat een kleine, blijvende verschuiving beter zien. De prijs: op een grote sprong reageert ze trager."
+          "answer": "Ze gaat minder omhoog, en zakt daarna trager terug",
+          "why": "De hoge meting telt nu voor 5% mee in plaats van 20%. De lijn wordt dus rustiger, maar onthoudt langer wat er geweest is. Zo zie je een kleine, blijvende verschuiving beter. De prijs: op een grote sprong reageert ze trager."
         },
         {
           "q": "Een gewone regelkaart bekijkt elk punt apart. Een CUSUM- of EWMA-kaart onthoudt ook de punten ervoor. Wanneer is zo’n kaart met geheugen duidelijk beter?",
@@ -2591,12 +2591,12 @@ export default {
           "why": "In 30 stuks slijt het gereedschap nauwelijks, dus lijken ze sterk op elkaar en komt er een mooi cijfer uit. Over 500 stuks schuift de maat veel verder. Meet daarom stuks van vlak na een wissel tot vlak voor de volgende."
         },
         {
-          "q": "Een klant zet in het contract: “Cpk minstens 1,33”. Dat cijfer zegt hoe ruim het proces binnen de eisen past, en komt uit een meting van een aantal stuks. Wat moet er nog bij staan?",
+          "q": "Een klant zet in het contract: “Cpk minstens 1,33”. Dat cijfer zegt hoe ruim het proces binnen de eisen past. De leverancier mag het zelf aantonen. Wat moet er zeker nog bij staan?",
           "options": [
-            "Welke software het cijfer voor het proces moet uitrekenen",
-            "De prijs per stuk waarbij het proces aan de eisen mag voldoen",
+            "Dat het cijfer van jaar tot jaar moet stijgen",
+            "Hoeveel procent foute stuks er bij een Cpk van 1,33 hoort",
             "Hoeveel stuks, over welke periode, en wat als het niet lukt",
-            "Of de metingen op papier of in software worden bijgehouden"
+            "Dat de directeur van de leverancier het rapport tekent"
           ],
           "answer": "Hoeveel stuks, over welke periode, en wat als het niet lukt",
           "why": "Een leverancier die 30 stuks op zijn beste ochtend meet, haalt de 1,33 bijna zeker. Leg dus vast hoeveel stuks hij meet, over welke periode, en wat er gebeurt als hij het niet haalt. Anders krijg je een mooi cijfer dat niets zegt over je leveringen."
@@ -3486,12 +3486,12 @@ export default {
         {
           "q": "Software kan regelkaarten bewaken en alarm slaan volgens acht verschillende regels. Een fabriek zet alle regels aan, voor elke maat van elk onderdeel. Wat is het grootste risico?",
           "options": [
-            "Zoveel alarm dat mensen niet meer reageren",
+            "Mensen reageren na een tijd niet meer op de software",
             "De regels maken de grenzen te breed om een verschuiving te zien",
-            "Operators meten de onderdelen minder nauwkeurig",
-            "De data kan niet aan de klant worden getoond"
+            "De regels spreken elkaar tegen, zodat het alarm uitblijft",
+            "Operators stellen de machine bij voordat de regel iets ziet"
           ],
-          "answer": "Zoveel alarm dat mensen niet meer reageren",
+          "answer": "Mensen reageren na een tijd niet meer op de software",
           "why": "Elke regel slaat af en toe loos alarm. Met acht regels op honderden maten komt er de hele dag iets binnen waar niets aan de hand is. Na een week kijkt niemand meer, ook niet als er echt iets mis is. De grenzen zelf veranderen niet."
         },
         {

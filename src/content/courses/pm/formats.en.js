@@ -3236,24 +3236,24 @@ export default {
           why: 'On the spot you see at once whether it works for the people who use it. At the office or in the canteen people react to a picture, not to the board.',
         },
         {
-          q: 'Match each format outside the meeting room with how it runs.',
+          q: 'In your project you have four goals for which a meeting does not work. Which format fits which goal?',
           kind: 'match',
           pairs: [
             [
               'Gemba walk',
-              'You look and ask on the spot, before you change anything',
+              'See how the work really goes, before you change anything',
             ],
             [
               'Interview round',
-              'You talk to people from different levels separately',
+              'Hear what people from different levels think, separately',
             ],
             [
               'Demo',
-              'Users try out the working result',
+              'Let users try what already works',
             ],
             [
               'Kaizen event',
-              'A team changes one area for a few days',
+              'Improve one area with a team in a few days',
             ],
           ],
           why: 'If you choose the wrong form, you miss what you are looking for. In a conversation you do not see how the work runs, and from watching you do not hear what bothers people. Change something once you know both.',

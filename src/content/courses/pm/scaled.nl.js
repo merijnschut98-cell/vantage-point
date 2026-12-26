@@ -1542,25 +1542,25 @@ export default {
       said: 'Wat je hoort in een portfolio-overleg: “Het heet nu een epic, maar het is nog steeds ons oude project met een nieuw label.”',
       recall: [
         {
-          q: 'Je test een nieuwe website eerst in het klein. Vooraf schreef je op: is minstens 60% van de klanten bereid hun aanvraag online te volgen, dan bouwen we verder. Het wordt 62%. Wat is het beste advies aan de directie?',
+          q: 'Je test een nieuwe website eerst in het klein. Vooraf spraken jullie af: wil minstens 60% van de klanten hun aanvraag online volgen, dan bouwen we verder. Het wordt 62%. De directeur vindt dat krap. Wat adviseer je?',
           options: [
-            'Nog een keer in het klein testen, want 62% is maar net genoeg',
-            'Stoppen, want bijna vier op de tien klanten doen het niet',
-            'Verder bouwen, want de afgesproken grens is gehaald',
-            'De grens op 62% zetten, zodat de proef net geslaagd is',
+            'Nog een keer in het klein testen, want 62% kan toeval zijn',
+            'Stoppen, want bijna vier op de tien klanten willen het niet',
+            'Verder bouwen, want 60% vonden we vooraf genoeg',
+            'Pas verder bouwen als 70% van de klanten het wil',
           ],
-          answer: 'Verder bouwen, want de afgesproken grens is gehaald',
+          answer: 'Verder bouwen, want 60% vonden we vooraf genoeg',
           why: 'Je sprak vooraf af wat genoeg was, en dat is gehaald. Nog een proef kost tijd en verandert het besluit niet. De grens achteraf verschuiven maakt hem waardeloos: dan komt er altijd een getal uit dat je goed uitkomt.',
         },
         {
-          q: 'Een bedrijf zoekt van negen grote plannen tegelijk uit wat ze kosten en opleveren. Per jaar kan het er maar drie uitvoeren. Mensen klagen dat het uitzoeken eindeloos duurt. Welke maatregel helpt het best?',
+          q: 'Een bedrijf zoekt van negen grote plannen uit wat ze kosten en opleveren. Per jaar kan het er drie uitvoeren. Mensen klagen dat het uitzoeken eindeloos duurt. Welke maatregel helpt het best?',
           options: [
             'Meer mensen inhuren om de negen plannen sneller uit te zoeken',
             'Nieuwe plannen laten liggen tot de jaarlijkse ronde over geld',
             'Een tweede bord maken waarop de kleine plannen staan',
-            'Hooguit een paar plannen tegelijk uitzoeken en dan pas een nieuw',
+            'Hooguit drie plannen onder handen nemen, de rest wacht',
           ],
-          answer: 'Hooguit een paar plannen tegelijk uitzoeken en dan pas een nieuw',
+          answer: 'Hooguit drie plannen onder handen nemen, de rest wacht',
           why: 'Zes van de negen plannen blijven toch liggen, en tegen die tijd kloppen de cijfers niet meer. Met minder tegelijk is elk plan sneller uitgezocht en verspil je minder werk. Meer mensen erop zetten maakt de stapel uitgezochte plannen alleen hoger.',
         },
         {
@@ -1803,12 +1803,12 @@ export default {
           q: 'Een directeur wil al het geld van dit halfjaar uitgeven aan het product van nu. Nieuwe ideeën komen “als we tijd over hebben”. Welke afspraak over het geld voorkomt dat er nooit iets nieuws komt?',
           options: [
             'Een vast deel van het geld gaat naar ideeën voor later',
-            'Een vast deel van de tijd gaat naar technisch onderhoud',
-            'Grote plannen gaan eerst langs de directie voor een besluit',
-            'De zakelijke leiding komt naar planningen en demo’s',
+            'Een nieuw idee krijgt geld zodra de directie het goed vindt',
+            'Nieuwe ideeën krijgen voorrang zodra ze goed zijn uitgewerkt',
+            'De directie bekijkt eens per kwartaal de nieuwe ideeën',
           ],
           answer: 'Een vast deel van het geld gaat naar ideeën voor later',
-          why: 'Tijd over is er bijna nooit, dus zonder vast deel komt er niets nieuws en haalt een ander je in. SAFe noemt dit investeringshorizons: geld voor wat nieuw is, wat nu loopt en wat stopt. De andere afspraken zeggen niets over nu of later.',
+          why: 'Een nieuw idee verliest het steeds van het product van nu, want dat brengt vandaag geld op. Vaker kijken of beter uitwerken helpt dan weinig: het geld is al weg. Een vast deel kan niemand opsnoepen. SAFe noemt dit investeringshorizons: geld voor wat nieuw is, wat nu loopt en wat stopt.',
         },
         {
           q: 'Acht teams besteden al een halfjaar 85% van hun tijd aan nieuwe functies en maar 5% aan de technische basis eronder. Meetgegevens komen steeds vaker verkeerd binnen. Welke aanpassing pakt de oorzaak het best aan?',
@@ -2423,15 +2423,15 @@ export default {
       title: 'Hardware en software laten samenkomen',
       pre: [
         {
-          q: 'De software van de besturing van een elektriciteitsstation verandert elke twee weken. Het eerste station staat er pas over vijf maanden. Hoe test je tot die tijd of de besturing echt werkt?',
+          q: 'Je bouwt de besturing van een elektriciteitsstation: een kastje met software die elke twee weken verandert. Het eerste station staat er pas over vijf maanden. Hoe test je tot die tijd of de besturing echt werkt?',
           options: [
-            'Wachten tot het station er staat, want eerder testen heeft geen zin',
+            'Nog niet testen, en dat later in één keer op het echte station doen',
             'Het kastje aansluiten op een computer die het station nabootst',
             'Een collega de code van de besturing laten nalezen op fouten',
             'De software proberen op een station van een andere netbeheerder',
           ],
           answer: 'Het kastje aansluiten op een computer die het station nabootst',
-          why: 'Het kastje merkt geen verschil: het krijgt dezelfde signalen als in een echt station. Zo vind je om de twee weken fouten, in plaats van alle tegelijk na vijf maanden. De code lezen helpt, maar dan zie je haar niet draaien.',
+          why: 'Het kastje krijgt dezelfde signalen als in een echt station. Zo vind je om de twee weken fouten, in plaats van alle tegelijk na vijf maanden. Nieuwe software proberen op een station dat in bedrijf is, is gevaarlijk en kan klanten zonder stroom zetten. De code lezen helpt, maar dan zie je haar niet draaien.',
         },
       ],
       parts: [
@@ -2674,15 +2674,15 @@ export default {
       title: 'Een hybride aanpak inrichten en besturen',
       pre: [
         {
-          q: 'Een netbeheerder besluit vandaag of hij 200 nieuwe stations bestelt. De directie loopt een lijst van 36 documenten na, en die zijn er allemaal. Over de proeven van de laatste maanden vraagt niemand iets. Wat ontbreekt het meest bij dit besluit?',
+          q: 'Een netbeheerder besluit vandaag of hij 200 nieuwe stations bestelt. De directie loopt een lijst van 36 documenten na. Ze zijn er allemaal, met de juiste handtekeningen. “Dan kunnen we bestellen”, zegt de directeur. Wat vraag je eerst nog?',
           options: [
-            'Een tweede besluit, zodat de directie vaker kan kiezen',
-            'Meer documenten, zodat de directie niets over het hoofd ziet',
-            'Wat uit de proeven bleek, en wat er dus nog mis kan gaan',
-            'Een handtekening van de leverancier onder het ontwerp',
+            'Of er nog documenten zijn die niet op de lijst staan',
+            'Of dit wel de nieuwste versies van de documenten zijn',
+            'Of er al een station is getest, en wat daar misging',
+            'Of de leverancier de 200 stations tegelijk kan leveren',
           ],
-          answer: 'Wat uit de proeven bleek, en wat er dus nog mis kan gaan',
-          why: 'Alle papieren kunnen kloppen terwijl het station in een proef uitviel. Na de bestelling is zo’n fout tweehonderd keer te herstellen. Daarom moet de directie nu horen wat er getest is. Nog een handtekening of nog meer papier vertelt dat niet.',
+          answer: 'Of er al een station is getest, en wat daar misging',
+          why: 'De papieren kunnen kloppen terwijl het station in een proef uitviel. Na de bestelling moet je zo’n fout tweehonderd keer herstellen. Daarom moet de directie nu horen wat er getest is. Nog meer papier, of een nieuwere versie, vertelt dat niet.',
         },
       ],
       parts: [
@@ -3388,12 +3388,12 @@ export default {
           q: 'Acht teams bouwen samen één product. Eén team maakt alle koppelingen met andere systemen. Bijna elke klantwens moet daarlangs en wacht daar. Wat pakt de oorzaak aan?',
           options: [
             'Wekelijks een extra overleg tussen de teams en dat ene team',
-            'Een extra begeleider die bijhoudt welke wensen er wachten',
-            'De teams leren om de koppelingen die ze nodig hebben zelf te maken',
+            'Meer mensen in dat ene team zetten, zodat het sneller gaat',
+            'De andere teams hun koppelingen zelf leren maken',
             'Een groter bord waarop de wachtende wensen te zien zijn',
           ],
-          answer: 'De teams leren om de koppelingen die ze nodig hebben zelf te maken',
-          why: 'Teams wachten omdat ze iets niet zelf mogen of kunnen maken. Neem je dat weg, dan is er niets meer om over te overleggen. Een bord of extra overleg regelt het wachten alleen beter. Het kost wel tijd: de teams moeten het leren.',
+          answer: 'De andere teams hun koppelingen zelf leren maken',
+          why: 'Teams wachten omdat ze iets niet zelf mogen of kunnen maken. Neem je dat weg, dan is er niets meer om op te wachten. Een groter team verkort de rij, maar de rij blijft. Leren kost wel tijd.',
         },
       ],
       parts: [
@@ -3724,14 +3724,14 @@ export default {
       said: 'Wat je hoort van een senior ontwikkelaar: “We hebben SAFe, dus we zijn agile. Staat in het jaarverslag.”',
       recall: [
         {
-          q: 'Een opleidingsbureau verkoopt trainingen in SAFe, een aanpak om veel teams samen te laten plannen. Hetzelfde bureau adviseert een klant of SAFe bij hem goed werkt. Welke kritiek past hier het best?',
+          q: 'Een klant twijfelt of SAFe, een aanpak om veel teams samen te laten plannen, bij hem past. Hij vraagt het aan het bureau dat zijn mensen de SAFe-trainingen zou geven. Dat zegt: ja. Wat is het beste bezwaar tegen dat advies?',
           options: [
             'SAFe is zwaar, met veel extra functies boven de teams',
-            'Wie SAFe verkoopt, oordeelt hier ook of SAFe werkt',
+            'Het bureau verdient er zelf aan als het ja zegt',
             'Een plan voor tien weken wordt al snel een vaste belofte',
             'De directie legt SAFe op, terwijl teams zelf moeten kiezen',
           ],
-          answer: 'Wie SAFe verkoopt, oordeelt hier ook of SAFe werkt',
+          answer: 'Het bureau verdient er zelf aan als het ja zegt',
           why: 'Zegt het bureau “het werkt niet”, dan verkoopt het geen trainingen meer. Het kan toch gelijk hebben, maar laat iemand anders meekijken. De andere drie zijn ook bekende kritiek op SAFe, maar gaan niet over wie er oordeelt.',
         },
         {

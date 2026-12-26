@@ -1044,10 +1044,10 @@ export default {
           why: 'De nieuwe volgorde is misschien slimmer voor deze ploeg, maar anderen hebben hun week al ingericht: klanten kregen een brief, en de monteur die de stroom eraf haalt staat op een vaste tijd klaar. Bewaar het goede idee voor de week erna.',
         },
         {
-          q: 'Een aangekondigde geplande onderbreking voor kleine aansluitingen schuift door spoedwerk een week op. Waarom is dat extra duur?',
-          options: ['De netbeheerder krijgt per adres een boete van de toezichthouder ACM', 'Klanten krijgen daardoor volgens de wet automatisch een storingsvergoeding', 'De veiligheidsregels voor het schakelwerk moeten opnieuw worden doorlopen', 'Klanten moeten opnieuw bericht krijgen, en het vertrouwen daalt'],
-          answer: 'Klanten moeten opnieuw bericht krijgen, en het vertrouwen daalt',
-          why: 'Een nieuwe aankondiging, opnieuw minstens 3 werkdagen vooraf voor kleinverbruikers, en klanten die hun dag al hadden aangepast.',
+          q: 'Een netbeheerder zet een paar straten een ochtend zonder stroom voor gepland werk, en heeft dat op tijd aangekondigd. Door een spoedklus schuift het werk een week op. Wat kost dat uitstel extra?',
+          options: ['Een boete van toezichthouder ACM voor het uitstel van het werk', 'Een storingsvergoeding die bewoners volgens de wet krijgen', 'Loon voor monteurs die die ochtend niets te doen hebben', 'Een tweede brief, en bewoners die je minder vertrouwen'],
+          answer: 'Een tweede brief, en bewoners die je minder vertrouwen',
+          why: 'Bewoners moeten minstens 3 werkdagen vooraf opnieuw bericht krijgen. En wie zijn dag er al op had ingericht, gelooft de volgende aankondiging minder snel. De monteurs zitten niet stil, want zij doen de spoedklus. Een vergoeding krijg je bij een storing, niet bij gepland werk.',
         },
         {
           q: 'Storingen blazen bijna elke week geplande klussen op en de aangekondigde onderbrekingen schuiven mee. Wat helpt het meest?',

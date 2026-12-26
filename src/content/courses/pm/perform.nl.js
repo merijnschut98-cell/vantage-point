@@ -885,9 +885,9 @@ export default {
           why: 'Hij zoekt uit hoe het werk loopt, en niemand heeft er last van als het cijfer slecht is. Dan blijven mensen eerlijk. Hangt er een bonus, een ranglijst of een gesprek aan, dan gaan ze het cijfer mooier maken. Austin noemt het eerste informatief meten.',
         },
         {
-          q: 'Een bedrijf geeft teams een bonus op hun cijfers. Bij welk cijfer doe je dat beter niet, omdat mensen dan minder gaan melden?',
-          options: ['Gemaakte stuks per dienst door het team', 'Bijna-ongevallen gemeld door de teams', 'Energiekosten per ton product van het team', 'Orderregels op tijd verzonden door het team'],
-          answer: 'Bijna-ongevallen gemeld door de teams',
+          q: 'Een bedrijf geeft teams een bonus op hun cijfers. Bij welk cijfer is dat het gevaarlijkst?',
+          options: ['Het aantal stuks dat een team per dienst maakt', 'Het aantal bijna-ongevallen in een team', 'De energiekosten van een team per ton product', 'Het deel van de orders dat een team op tijd verzendt'],
+          answer: 'Het aantal bijna-ongevallen in een team',
           why: 'Een bijna-ongeval zie je alleen als iemand het vertelt. Kost dat het team een bonus, dan zwijgt iedereen, en hoor je er pas van als er echt iemand gewond raakt. De andere drie cijfers komen uit metingen en niet uit wat iemand meldt.',
         },
       ],
@@ -1040,10 +1040,10 @@ export default {
           why: '60 − 10 = 50 werkminuten; 50 / 2 = 25 stuks.',
         },
         {
-          q: 'Op het bord van een ploeg staan de letters SQDC. Eerst komt wat mensen kan verwonden, dan twee onderwerpen die de klant merkt, en als laatste het geld. Waar staan de letters voor?',
-          options: ['Speed, quantity, downtime, cost: snelheid, aantal, stilstand, kosten', 'Safety, quantity, demand, cost: veiligheid, aantal, vraag, kosten', 'Safety, quality, delivery, cost: veiligheid, kwaliteit, levering, kosten', 'Schedule, quality, delivery, customers: planning, kwaliteit, levering, klanten'],
+          q: 'Op het bord van een ploeg staan de letters SQDC: vier onderwerpen die ze elke dag langsloopt, het belangrijkste eerst. Waar staan de letters voor?',
+          options: ['Speed, quality, delivery, cost: snelheid, kwaliteit, levering, kosten', 'Safety, quantity, delivery, cost: veiligheid, aantal, levering, kosten', 'Safety, quality, delivery, cost: veiligheid, kwaliteit, levering, kosten', 'Safety, quality, downtime, cost: veiligheid, kwaliteit, stilstand, kosten'],
           answer: 'Safety, quality, delivery, cost: veiligheid, kwaliteit, levering, kosten',
-          why: 'Safety gaat voor, want een order is nooit een ongeluk waard. Daarna komt of het product goed is en of het op tijd is, en dan pas de kosten. Zo ziet een ploeg meteen wat voorgaat als er te weinig tijd is.',
+          why: 'Safety gaat voor, want een order is nooit een ongeluk waard. Daarna komt wat de klant merkt: is het product goed, en is het op tijd? Aantallen en stilstand vallen onder levering. De kosten komen als laatste. Zo ziet een ploeg meteen wat voorgaat als er te weinig tijd is.',
         },
         {
           q: 'Op het bord van een team waren deze maand acht dagen rood: het doel is toen niet gehaald. Het vakje “oorzaak en actie” bleef leeg. De teamleider wil het doel nu verlagen. Wat raad je hem als eerste aan?',

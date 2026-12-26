@@ -346,10 +346,10 @@ export default {
       title: 'Tempo afwisselen',
       pre: [
         {
-          q: 'In je update zit context, een besluit dat je nodig hebt en een vraag aan het team. Zonder dat besluit ligt het werk morgen stil. Welk deel zeg je het langzaamst?',
-          options: ['Overal in hetzelfde rustige tempo', 'De context van wat er gebeurd is', 'De vraag die je aan het team stelt', 'Het besluit dat je nodig hebt'],
-          answer: 'Het besluit dat je nodig hebt',
-          why: 'Dat besluit heb je vandaag van ze nodig, dus dat moet iedereen goed horen. Zeg je het trager dan de rest, dan valt het op. De context mag vlotter, want die helpt alleen om het besluit te begrijpen.',
+          q: 'In je update zit wat er gebeurd is, een besluit dat de groep vandaag moet nemen en een vraag over de planning van volgende week. Wat zeg je het langzaamst?',
+          options: ['Niets: overal hetzelfde rustige tempo', 'Wat er gebeurd is, want dat is nieuw voor ze', 'De vraag, want daar moeten ze over nadenken', 'Het besluit, want dat heb je vandaag nodig'],
+          answer: 'Het besluit, want dat heb je vandaag nodig',
+          why: 'Mist iemand het besluit, dan kan de groep vandaag niet kiezen. Zeg je het trager dan de rest, dan valt het op. De vraag gaat pas over volgende week. Wat er gebeurd is mag vlotter, want dat helpt alleen om het besluit te begrijpen.',
         },
       ],
       parts: [
@@ -937,10 +937,10 @@ export default {
       said: 'Wat collega’s zeggen: “Als jij een woord iets rekt, weet ik dat het erom gaat.”',
       recall: [
         {
-          q: 'Je zegt: “Ik stuur het rapport morgen.” Je wilt dat de luisteraar hoort dat het niet vandaag is. Op welk woord leg je de klemtoon?',
+          q: 'Je baas wil het rapport vanmiddag in zijn vergadering gebruiken. Dat lukt niet. Je zegt: “Ik stuur het rapport morgen.” Op welk woord leg je de klemtoon, zodat hij dat meteen hoort?',
           options: ['Morgen', 'Ik', 'Stuur', 'Rapport'],
           answer: 'Morgen',
-          why: 'De klemtoon hoort op het woord dat antwoord geeft op wat de luisteraar wil weten. Hier is dat het moment.',
+          why: 'De klemtoon hoort op het woord dat anders is dan hij verwacht. Hij rekent op vanmiddag, dus “morgen” is het nieuws. Leg je hem op “rapport”, dan hoort hij dat er nog iets anders is dat je niet stuurt.',
         },
         {
           q: 'Je praat met vijf mensen in een stille kamer. Wat is de beste manier om een kernwoord te laten opvallen?',

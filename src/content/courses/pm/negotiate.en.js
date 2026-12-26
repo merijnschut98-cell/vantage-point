@@ -1485,15 +1485,15 @@ export default {
       "said": "What you hear in projects: “Here are two ways we could do this. Which fits you better?”",
       "recall": [
         {
-          "q": "A quick start matters a lot to you, the fee to the client. How do you trade rather than simply give in?",
+          "q": "You mainly want to start soon, the client mainly wants a lower fee. He asks for a 5% discount. What do you say?",
           "options": [
-            "You give something on the fee and ask for a faster start in return",
-            "You give way on both issues first and then ask what you get in return",
-            "You make your next concession smaller than the last, so the end comes into sight",
-            "You agree the fee now and leave the start date open for later"
+            "“That works, if we then start on 1 March.”",
+            "“Fine, 5% off. Can we start soon?”",
+            "“3% discount is fine, and that is my last offer.”",
+            "“The fee is fixed, but we can discuss the start.”"
           ],
-          "answer": "You give something on the fee and ask for a faster start in return",
-          "why": "You get the quick start and he gets the lower fee: each of you wins on what matters most. If you give in on everything first and only then ask, he no longer has to do anything."
+          "answer": "“That works, if we then start on 1 March.”",
+          "why": "You get the quick start and he gets the lower fee: each of you wins on what matters most. If you give the discount away first and only then ask, he no longer has to do anything."
         },
         {
           "q": "You want to learn what the client values most without asking him directly. What can you best do?",

@@ -137,9 +137,9 @@ export default {
       level: 1,
       source: { lesson: "eng.quality.variation", quote: "slijtage van het gereedschap geeft een helling, twee machines door elkaar geven twee bulten" },
       q: "Dertig assen zijn gemeten in de volgorde waarin ze gemaakt zijn. De maat loopt langzaam op en springt terug na elke gereedschapswissel. In het histogram zie je alleen één brede bult. Hoe maak je de spreiding kleiner?",
-      options: ["Het gereedschap eerder wisselen", "Een preciezere draaibank kopen", "De assen op maat in twee groepen sorteren", "De machine tussen de assen door bijstellen"],
+      options: ["Het gereedschap eerder wisselen", "Een preciezere draaibank kopen", "De assen op maat in twee groepen sorteren", "De machine warm laten draaien vóór de eerste as"],
       answer: "Het gereedschap eerder wisselen",
-      why: "Oplopen en terugspringen bij nieuw gereedschap: dat is slijtage. Wissel je eerder, dan loopt de maat minder ver op. Het histogram laat de volgorde weg en verbergt dit, dus lijkt de machine onnauwkeurig. Sorteren laat de spreiding bestaan, en na elke as bijstellen reageert ook op toeval, en dat maakt het erger.",
+      why: "De maat loopt op en springt terug bij nieuw gereedschap: dat is slijtage. Wissel je eerder, dan loopt de maat minder ver op. Het histogram laat de volgorde weg, dus lijkt de machine onnauwkeurig. Sorteren laat de spreiding bestaan. Warmdraaien helpt bij een koude start, maar hier komt de sprong bij elke wissel.",
     },
     {
       id: "b14",

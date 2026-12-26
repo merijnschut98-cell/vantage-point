@@ -2906,15 +2906,15 @@ export default {
           "why": "Elke boodschap loopt door jouw filter, dus niemand hoort de ander rechtstreeks en elk beeld wordt gekleurd."
         },
         {
-          "q": "Twee afdelingshoofden waren het oneens en je legde de keuze op één A4 voor aan hun baas. Een van hen voelt zich nu verraden. Wat is de meest waarschijnlijke oorzaak?",
+          "q": "Twee afdelingshoofden waren het oneens. Jij zette beide opties eerlijk op één A4 en besprak dat met hun baas. Toch is een van de twee nu boos op jou. Wat ging er waarschijnlijk mis?",
           "options": [
-            "Je ging naar de baas zonder dat zij het A4 kenden",
-            "Je hebt de keuze eerlijk met cijfers onderbouwd",
-            "Je gaf je advies apart onder de opties",
-            "De baas stond boven beide afdelingen van het bedrijf"
+            "Je liet hun het A4 niet eerst zelf lezen",
+            "Je zette je eigen advies niet op het A4",
+            "Je onderbouwde de opties met cijfers",
+            "Je ging niet eerst voor een compromis"
           ],
-          "answer": "Je ging naar de baas zonder dat zij het A4 kenden",
-          "why": "Wat iemand niet heeft gezien en goedgekeurd, voelt als achter de rug om. Samen escaleren voorkomt dat."
+          "answer": "Je liet hun het A4 niet eerst zelf lezen",
+          "why": "Wat iemand niet heeft gezien en goedgekeurd, voelt als achter de rug om, ook als het eerlijk is. Laat dus beiden het A4 lezen en ga er samen mee naar de baas. Een eigen advies erbij had dat niet opgelost. Het mag wel, zolang het los van de opties staat."
         }
       ],
       "practice": [
@@ -3656,15 +3656,15 @@ export default {
           "why": "Zo hoef je geen moeilijk gesprek te voeren, en daarom gebeurt het vaak. Maar ondertussen gaan de tijd en het geld op. Zeg je het nu, dan kan de sponsor nog kiezen tussen kleiner maken, hulp geven of stoppen."
         },
         {
-          "q": "Het statusrapport van je project staat al weken op groen, maar het doel schuift steeds verder weg. Wat is dit?",
+          "q": "Het statusrapport van je project staat al weken op groen. Intussen is de opleverdatum drie keer opgeschoven. Wat doe je eerst?",
           "options": [
-            "Een teken dat het project goed op koers ligt",
-            "Een watermeloen: groen van buiten, rood van binnen",
-            "Een vertraging in de statusrapportage van het project",
-            "Een tijdelijke dip in het project die vanzelf herstelt"
+            "De nieuwe datum als plan nemen, dan klopt groen weer",
+            "Uitzoeken waarom de datum schuift, en dat eerlijk melden",
+            "De kleur op rood zetten, zodat iedereen het probleem ziet",
+            "De datum ruimer kiezen, zodat hij niet nog eens schuift"
           ],
-          "answer": "Een watermeloen: groen van buiten, rood van binnen",
-          "why": "De kleur meet niet wat er werkelijk gebeurt. Blijft hij groen terwijl het doel wegglijdt, dan verbergt hij het probleem."
+          "answer": "Uitzoeken waarom de datum schuift, en dat eerlijk melden",
+          "why": "Blijft het rapport groen terwijl het doel wegglijdt, dan heb je een watermeloen: groen van buiten, rood van binnen. Rood is eerlijker, maar zonder oorzaak weet niemand wat er moet gebeuren. En een nieuwe of ruimere datum verandert het rapport, niet het probleem."
         },
         {
           "q": "Je project haalt zijn doel niet meer. Je moet de sponsor vertellen dat het anders moet, maar je schaamt je en stelt het gesprek uit. Wat is het sterkste argument om het nu te voeren?",

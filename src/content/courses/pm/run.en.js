@@ -2563,10 +2563,10 @@ export default {
       title: 'Escalating in tiers: tier meetings and obeya',
       pre: [
         {
-          q: 'In a plant there is a short meeting per level every day: first the shifts, then the department heads, then the directors. A shift leader has a problem they cannot solve themselves. What is supposed to happen?',
-          options: ['They wait for the monthly meeting, where it is discussed with the rest', 'They look for a solution themselves and report it when it is done', 'They take it to the level above them within the time that was agreed', 'They email the director, who can solve it faster than the tiers in between'],
-          answer: 'They take it to the level above them within the time that was agreed',
-          why: 'This is called tiered meetings. Because each level meets daily, a problem reaches someone who can solve it within a few days. Until the monthly meeting it would lie still for weeks. If they email the director, the department heads know nothing about it.',
+          q: 'In a plant, first the shifts meet every day, then the department heads and then the directors. A shift leader has not been able to solve a problem with a machine for two days. What is supposed to happen now?',
+          options: ['They keep it in the shift, which knows the machine best', 'They first work out the cause and report it after that', 'They bring it to the meeting of the department heads today', 'They call the directors about it, who can decide the fastest'],
+          answer: 'They bring it to the meeting of the department heads today',
+          why: 'This is called tiered meetings. Because each level meets daily, a problem reaches someone who can solve it within a few days. If they first work everything out themselves, it lies still for longer. If they call the directors, the department heads know nothing about it.',
         },
       ],
       parts: [
@@ -2653,10 +2653,10 @@ export default {
           why: 'People who never hear anything back think reporting is pointless and do not do it next time. Then the problems the steering group could have solved are left too. So a no with a reason is better than silence.',
         },
         {
-          q: 'A grid operator has the boards of three workstreams spread over three rooms and escalations take weeks. Which space solves that best?',
-          options: ['An extra stand-up of fifteen minutes, per workstream', 'A shared archive in which the programme’s decisions are kept', 'A second steering group for each workstream, with a sponsor of its own', 'An obeya: one room where all the programme’s boards hang together'],
-          answer: 'An obeya: one room where all the programme’s boards hang together',
-          why: 'An obeya, “big room”, shows everything in one place, so problems surface quickly. Extra meetings or archives do not make problems visible.',
+          q: 'In a grid operator’s programme three workstreams know little about each other. A problem that affects all three takes weeks to reach the right person. What helps most?',
+          options: ['An extra stand-up of fifteen minutes within the workstreams', 'A digital archive that holds the programme’s decisions', 'A separate steering group and sponsor per workstream', 'An obeya, with the boards of the three side by side'],
+          answer: 'An obeya, with the boards of the three side by side',
+          why: 'An obeya (“big room”) puts the boards of the three workstreams next to each other. If a problem affects all three, that stands out at once. An extra stand-up stays within one workstream, and you only search an archive once you know something is wrong.',
         },
       ],
       practice: [

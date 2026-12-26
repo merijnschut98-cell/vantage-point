@@ -3557,16 +3557,16 @@ export default {
           "why": "Paid Extended Security Updates run to October 2028, so they cover the PC until the machine goes. Shielding limits the damage if something gets through anyway. An upgrade the machine software doesn’t support can stop the line."
         },
         {
-          "q": "An MES update starts on Saturday, the lines restart on Monday at 06:00. Restoring and checking the old version takes hours. How do you determine the last moment to decide on a rollback?",
+          "q": "An MES update starts on Saturday. On Monday at 06:00 the lines must run again. Restoring the old version takes 4 hours, checking it afterwards 2 hours. Until when can you still decide to go back (rollback)?",
           "options": [
-            "Count back from Monday 06:00, minus the time for restoring and checking",
-            "Count from the start of the update and decide after half the time",
-            "Decide as soon as the first complaint from an operator comes in",
-            "Wait until Monday 06:00 and then see whether the lines can start"
+            "Until Monday 00:00",
+            "Until Monday 02:00",
+            "Until Monday 04:00",
+            "Until Monday 06:00"
           ],
-          "answer": "Count back from Monday 06:00, minus the time for restoring and checking",
+          "answer": "Until Monday 00:00",
           "hint": "After choosing to go back, what work still has to be done, and by when must the lines run?",
-          "why": "A rollback must be done before the lines start. So you count back from Monday 06:00, minus the time that restoring and checking take."
+          "why": "Count back from Monday 06:00: 2 hours of checking and 4 hours of restoring, 6 hours together. That brings you to 00:00, in the night from Sunday to Monday. If you wait until 02:00 you forget the checking and start with a version nobody knows is working."
         },
         {
           "q": "Software is often set up in four separate environments: development, test, acceptance and production (together DTAP). Which statements about them are true? Select all that apply.",

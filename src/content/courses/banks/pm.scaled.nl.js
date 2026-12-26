@@ -194,7 +194,7 @@ export default {
       level: 3,
       source: { lesson: "pm.scaled.epics", quote: "Op Reviewing, Analyzing en Ready staat een WIP-limiet, zodat het portfolio niet meer analyseert dan het kan uitvoeren." },
       kind: "all",
-      q: "Een bedrijf volgt ideeën op een bord. Vóór het bouwen gaat het mis: mensen bekijken en onderzoeken te veel ideeën tegelijk, en goedgekeurde ideeën stapelen zich op. Voor welke ideeën helpt een maximum daartegen? Kies alle juiste antwoorden.",
+      q: "Een bedrijf zet ideeën op een bord en laat teams de beste bouwen. Het bouwen loopt goed. Maar mensen bekijken en onderzoeken te veel ideeën tegelijk, en goedgekeurde ideeën stapelen zich op. Voor welke ideeën helpt een maximum tegen die drukte? Kies alle juiste antwoorden.",
       options: ["Ideeën die net binnenkomen en nog niemand tijd kosten", "Ideeën waar mensen een eerste blik op werpen", "Ideeën waarvan iemand kosten en opbrengst uitzoekt", "Goedgekeurde ideeën die op een team wachten", "Ideeën die teams nu aan het bouwen zijn", "Ideeën die al gebouwd en afgerond zijn"],
       answers: ["Ideeën waar mensen een eerste blik op werpen", "Ideeën waarvan iemand kosten en opbrengst uitzoekt", "Goedgekeurde ideeën die op een team wachten"],
       why: "Een maximum helpt waar ideeën tijd kosten of zich opstapelen. Mensen maken dan eerst iets af voor ze aan een volgend idee beginnen. Bij de ingang heb je het niet nodig: een idee opschrijven kost niets, en je wilt niemand afschrikken. Bij het bouwen zelf zit het probleem hier niet.",

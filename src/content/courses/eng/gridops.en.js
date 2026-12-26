@@ -1044,10 +1044,10 @@ export default {
           why: 'The new order may be smarter for this crew, but others have already arranged their week: customers got a letter, and the technician who takes the power off is ready at a fixed time. Save the good idea for the week after.',
         },
         {
-          q: 'An announced planned interruption for small connections moves a week because of break-in work. Why is that extra costly?',
-          options: ['The operator gets a fine from the regulator ACM per address', 'Customers then automatically get outage compensation under the law', 'The safety rules for the switching work must be done again', 'Customers must be notified again, and trust drops'],
-          answer: 'Customers must be notified again, and trust drops',
-          why: 'A new notice, again at least 3 working days ahead for small consumers, and customers who had already adjusted their day.',
+          q: 'A grid operator cuts the power in a few streets for one morning of planned work, and announced it in time. A rush job moves the work by a week. What does that delay cost extra?',
+          options: ['A fine from the regulator ACM for the delay of the work', 'Outage compensation that residents get by law', 'Wages for technicians with nothing to do that morning', 'A second letter, and residents who trust you less'],
+          answer: 'A second letter, and residents who trust you less',
+          why: 'Residents must be told again at least 3 working days ahead. And people who had arranged their day around it will be slower to believe the next notice. The technicians are not idle, because they do the rush job. Compensation is for an outage, not for planned work.',
         },
         {
           q: 'Faults blow up planned jobs almost every week and the announced interruptions move with them. What helps most?',

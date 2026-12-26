@@ -1086,10 +1086,10 @@ export default {
           why: 'Een storing kan uren duren. Al die tijd gebruiken de relais (meetkastjes) en de verbinding op afstand een beetje stroom. Komt er aan het eind een kortsluiting, dan moet er nog genoeg over zijn om vermogensschakelaars te openen. Een wijk voeden kan zo’n batterij niet.',
         },
         {
-          q: 'Een onderstation heeft twee transformatoren, elk met een eigen helft van de wijk. Tussen de helften zit een schakelaar: de railkoppeling. Die staat nu dicht. Wat gebeurt er als één transformator uitvalt?',
-          options: ['Allebei de helften vallen uit, want de railkoppeling geeft de fout door', 'Zijn helft valt uit, want de transformatoren werken los van elkaar', 'De andere transformator voedt dan ook zijn helft van de wijk', 'De batterij van het station neemt het werk over'],
+          q: 'Een onderstation heeft twee transformatoren, elk voor een eigen helft van de wijk. Tussen de helften zit een schakelaar: de railkoppeling. Die staat nu dicht, dus de helften zijn met elkaar verbonden. Wat gebeurt er als één transformator uitvalt?',
+          options: ['Allebei de helften vallen uit, want de railkoppeling geeft de fout door', 'De ene helft valt uit, want de andere transformator heeft een eigen helft', 'De andere transformator voedt dan ook zijn helft van de wijk', 'De batterij van het station neemt het werk over'],
           answer: 'De andere transformator voedt dan ook zijn helft van de wijk',
-          why: 'Met de railkoppeling dicht hangen beide transformatoren aan elkaar. Valt er één uit, dan gaat de ander door. De prijs: bij een kortsluiting leveren ze ook allebei stroom, dus die wordt zwaarder.',
+          why: 'Door de dichte railkoppeling zitten de twee helften aan elkaar vast. Valt er één transformator uit, dan gaat de ander door, als hij genoeg vermogen heeft. Staat de koppeling open, dan valt die helft wel uit. De prijs van dicht: bij een kortsluiting leveren ze allebei stroom, dus die wordt zwaarder.',
         },
         {
           lintOk: 'De koeling van de transformator lijkt ook vitaal bij een storing; zij draait op de gewone voeding, niet op de batterij.',
@@ -1824,10 +1824,10 @@ export default {
       title: 'Beveiliging in een net vol zonneparken',
       pre: [
         {
-          q: 'Een stroomkabel loopt van het onderstation naar een dorp. De beveiliging gaat ervan uit dat stroom één kant op loopt: naar het dorp. Nu komt er bij het dorp een groot zonnepark. Wat kan er misgaan?',
-          options: ['Niets: het park is een klant en gebruikt gewoon stroom', 'De stroom wordt groter, dus de beveiliging schakelt sneller uit', 'Er loopt ook stroom terug, en daar is de beveiliging niet op gebouwd', 'De spanning wordt lager, dus de beveiliging valt uit'],
-          answer: 'Er loopt ook stroom terug, en daar is de beveiliging niet op gebouwd',
-          why: 'Op een zonnige dag levert het park meer dan het dorp gebruikt. De stroom loopt dan naar het onderstation. De beveiliging kan een kortsluiting dan missen, of de kabel uitzetten terwijl er niets mis is.',
+          q: 'Een stroomkabel loopt van het onderstation naar een dorp en is al jaren beveiligd tegen kortsluiting. Nu komt er bij het dorp een groot zonnepark. Waarom moet iemand die beveiliging opnieuw bekijken?',
+          options: ['Het park is een grote klant, dus de kabel raakt te vol', 'Het park maakt de stroom groter, dus de beveiliging is te traag', 'De stroom kan nu ook van het dorp naar het onderstation lopen', 'De spanning wordt lager, dus de beveiliging valt uit'],
+          answer: 'De stroom kan nu ook van het dorp naar het onderstation lopen',
+          why: 'Op een zonnige dag levert het park meer dan het dorp gebruikt. De stroom loopt dan terug, en daar is de beveiliging niet op gebouwd. Ze kan een kortsluiting dan missen, of de kabel uitzetten terwijl er niets mis is.',
         },
       ],
       parts: [
@@ -2467,10 +2467,10 @@ export default {
       pre: [
         {
           lintOk: 'De leverancier is de partij die een klant kent van de rekening; de verantwoordelijkheid ligt bij de eigenaar.',
-          q: 'Een fabriek krijgt stroom van 10.000 volt. Achter de aansluiting staat een eigen ruimte met schakelinstallaties (schakelkasten) en een transformator, die de fabriek heeft gekocht. Wie moet zorgen dat die ruimte veilig is?',
+          q: 'Een fabriek krijgt stroom van 10.000 volt. Achter de aansluiting is een ruimte met schakelinstallaties (schakelkasten) en een transformator. Wie moet zorgen dat die ruimte veilig is?',
           options: ['De fabriek zelf: die wijst een verantwoordelijke aan', 'De netbeheerder, want de ruimte zit vast aan zijn net', 'De installateur die de ruimte ooit heeft gebouwd', 'Het energiebedrijf dat de stroom levert'],
           answer: 'De fabriek zelf: die wijst een verantwoordelijke aan',
-          why: 'Wat achter de aansluiting staat, is van de fabriek, net als de meterkast bij jou thuis. Heeft de fabriek zelf geen kennis van zulke spanning, dan huurt ze iemand in. Verantwoordelijk blijft ze zelf. Die persoon heet de installatieverantwoordelijke (IV).',
+          why: 'Wat achter de aansluiting staat, is van de fabriek, net als de groepenkast bij jou thuis van jou is. Heeft de fabriek zelf geen kennis van zulke spanning, dan huurt ze iemand in. Verantwoordelijk blijft ze zelf. Die persoon heet de installatieverantwoordelijke (IV).',
         },
       ],
       parts: [
@@ -2592,9 +2592,9 @@ export default {
           why: 'De grens bepaalt wie iets moet repareren. De snelle hoofdbeveiliging zorgt dat een fout in de fabriek binnen de fabriek blijft. De laatste is de maatlat bij een keuring.',
         },
         {
-          q: 'Een fabriek heeft al twintig jaar dezelfde eigen beveiliging. Intussen is het stroomnet eromheen veranderd, en de instellingen kloppen niet meer. De netbeheerder heeft dat gemeld. Wie moet de instellingen aanpassen?',
-          options: ['De netbeheerder, want hij heeft het net veranderd', 'De fabriek, want de beveiliging is van haar', 'De installateur, want hij heeft hem ingesteld', 'De toezichthouder, want die controleert de instellingen'],
-          answer: 'De fabriek, want de beveiliging is van haar',
+          q: 'In de hoogspanningsruimte van een fabriek zit al twintig jaar dezelfde beveiliging. Het stroomnet eromheen is veranderd, en de instellingen kloppen niet meer. De netbeheerder heeft dat gemeld. Wie moet ze laten aanpassen?',
+          options: ['De netbeheerder, want hij heeft het net veranderd', 'De fabriek, want de ruimte achter de aansluiting is van haar', 'De installateur, want hij heeft de beveiliging ingesteld', 'De toezichthouder, want die controleert de instellingen'],
+          answer: 'De fabriek, want de ruimte achter de aansluiting is van haar',
           why: 'De netbeheerder moet het laten weten, maar mag niet zomaar aan andermans installatie komen. Doet de fabriek niets, dan kan een fout in de fabriek ook de buren zonder stroom zetten.',
         },
       ],

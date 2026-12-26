@@ -1607,16 +1607,16 @@ export default {
      "why": "De begintijd en wie de kar vult zijn feiten: handig voor jou, maar hij hoeft er niet bij na te denken. “Wat vind je ervan om eerder te starten” klinkt open, en jouw antwoord zit er al in."
     },
     {
-     "q": "Je leidinggevende vraagt: “Hoeveel kilo vis ging er vandaag doorheen?” Je weet het niet, Stefan wel. Welke vraag aan Stefan past?",
+     "q": "Je leert Stefan om zelf na te denken, en stelt hem dus vaak open vragen. Nu belt je leidinggevende: hoeveel vis ging er vandaag doorheen? Hij wacht aan de lijn, en Stefan weet het. Wat vraag je Stefan?",
      "hint": "Wil je dat hij leert, of wil je een getal?",
      "options": [
-      "“Wat denk je dat er vandaag beter kan met de vis?”",
-      "“Hoeveel kilo vis is er vandaag gebruikt?”",
-      "“Hoe kijk jij tegen het visverbruik van vandaag aan?”",
-      "“Wat maakt de vis vandaag zo lastig voor je?”"
+      "“Waar kun je opzoeken hoeveel vis er doorheen ging?”",
+      "“Hoeveel kilo vis hebben jullie vandaag gebruikt?”",
+      "“Vertel eens, hoe ging het vandaag met de vis?”",
+      "“Ging er vandaag meer vis doorheen dan normaal?”"
      ],
-     "answer": "“Hoeveel kilo vis is er vandaag gebruikt?”",
-     "why": "Je wilt een feit, en dat weet hij. Een denkvraag kost hier tijd en klinkt als een toets. “Wat kan er beter” vraagt naar iets wat je leidinggevende niet vroeg."
+     "answer": "“Hoeveel kilo vis hebben jullie vandaag gebruikt?”",
+     "why": "Je wilt een getal, en dat weet hij. Een denkvraag kost hier tijd en klinkt als een toets. Vraag je of het meer was dan normaal, dan krijg je ja of nee en heb je nog geen getal. Laat hem een andere keer zelf zoeken, als er niemand aan de lijn wacht."
     },
     {
      "q": "Een collega komt binnenrennen: “Er ligt ammoniak op de vloer bij de koelcel!” Wat doe je als eerste?",

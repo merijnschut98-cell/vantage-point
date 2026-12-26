@@ -4017,10 +4017,10 @@ export default {
       pre: [
         {
           lintOk: 'Twee metalen in hetzelfde water: denken dat ze gelijk opgaan is het misverstand dat deze vraag test.',
-          q: 'Twee metalen die elkaar in water raken, werken als een batterij. Het minst edele metaal lost dan langzaam op. Aluminium is minder edel dan staal. Wat gebeurt er als ze samen nat worden?',
+          q: 'Twee metalen die elkaar in water raken, werken als een batterij. Een aluminium plaat zit met stalen bouten vast en wordt vaak nat. Aluminium is minder edel dan staal. Wat gebeurt er?',
           options: ['Het staal wordt sneller aangetast', 'Het aluminium wordt sneller aangetast', 'Allebei worden ze even snel aangetast', 'Ze worden langzamer aangetast dan los'],
           answer: 'Het aluminium wordt sneller aangetast',
-          why: 'Het aluminium geeft deeltjes af en beschermt zo het staal. Dat heet galvanische corrosie. Voorkom het door de metalen te scheiden met lijm of een laagje, of door de verbinding droog te houden.',
+          why: 'Het minst edele metaal lost langzaam op. Het aluminium geeft deeltjes af en beschermt zo het staal. Dat heet galvanische corrosie. Voorkom het door de metalen te scheiden met lijm of een laagje, of door de verbinding droog te houden.',
         },
       ],
       parts: [

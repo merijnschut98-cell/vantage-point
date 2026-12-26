@@ -602,10 +602,10 @@ export default {
           why: '2K moulds two plastics into one part in one press, here hard and soft. Plastic around a metal pin is overmoulding, and glass fibre is already in the granule.',
         },
         {
-          q: 'A factory moulds medical parts in a clean room. Oil leaks are not allowed there, and the parts must all be alike. Why does an all-electric press fit better there than a hydraulic one?',
-          options: ['The press is cheaper to buy and to install', 'The motors use no oil and repeat each movement', 'The press holds the mould shut with more force', 'The mould needs no cooling water on such a press'],
+          q: 'A factory moulds medical parts in a clean room. It chooses an all-electric press there and not a hydraulic one. What is the best reason for that?',
+          options: ['The press is cheaper to buy and to install', 'The motors use no oil and repeat each movement', 'The press holds the mould shut with more force', 'The press uses less power and makes less noise'],
           answer: 'The motors use no oil and repeat each movement',
-          why: 'A hydraulic press moves with oil under pressure, and that can leak. An electric press has a motor for each movement that stops in the same place every time. It is more expensive to buy, and cooling water is still needed.',
+          why: 'A hydraulic press moves with oil under pressure, and that can leak. You do not want that in a clean room. An electric press also stops in the same place every time. Less power and noise is true too, but that is pleasant in any plant. It is more expensive to buy.',
         },
         {
           q: 'The energy payback of an electric press is 3.7 years at 6,000 running hours a year. What happens if the press only runs 3,000 hours a year?',
@@ -2600,11 +2600,11 @@ export default {
           why: 'A defect can also stay away by chance, for example because of a drier batch of granules. If figures show you what caused it, you know what to keep an eye on. An extra check only catches the defect; it does not prevent it.',
         },
         {
-          q: 'The results of a designed experiment (DOE) on the settings of a press give the “main effect” of the holding time. What does that number say?',
+          q: 'In a designed experiment (DOE) you test a short and a long holding time on a press: how long it keeps pressing. You measure how much the product shrinks. The results give the “main effect” of the holding time. What does that number say?',
           hint: 'An effect is something you notice in the result. What does a process engineer want to know before touching the holding time?',
-          options: ['Which setting was changed first', 'Whether it works together with another setting of the press', 'How much the result moves between its low and high value', 'How many runs the setting needs'],
-          answer: 'How much the result moves between its low and high value',
-          why: 'The main effect is the average result at high minus the average at low. Whether one setting depends on another is something else: an interaction.',
+          options: ['How much the product shrinks at the best holding time', 'Whether the holding time works together with another setting', 'How much the shrinkage differs on average between short and long', 'Which part of the shrinkage comes from the holding time'],
+          answer: 'How much the shrinkage differs on average between short and long',
+          why: 'The main effect is the average shrinkage at a long holding time minus the average at a short one. If the difference is large, it pays to adjust the holding time. Whether the effect depends on another setting is something else: an interaction.',
         },
       ],
       practice: [
@@ -3936,9 +3936,9 @@ export default {
         {
           q: 'A customer wants a new plastic product moulded. Before any steel is bought for the mould, the moulder and the customer look at the drawing of the product together. What do they want to achieve?',
           hint: 'Read the letters: design for manufacturing. Why do it before the steel and not after?',
-          options: ['That the right press is kept free for the customer', 'That the shape becomes one that moulds well', 'That the press has been set for the first trial', 'That the customer approves the first parts already'],
-          answer: 'That the shape becomes one that moulds well',
-          why: 'A wall that is too thick or an edge without a taper takes minutes to change on the drawing. If the mistake is in the steel, it costs weeks. This talk is called a DFM review: design for manufacturing.',
+          options: ['That the customer signs and changes nothing later', 'That they see now what is difficult to make', 'That the price per product is fixed at once', 'That the mould will match the drawing'],
+          answer: 'That they see now what is difficult to make',
+          why: 'A wall that is too thick or an edge without a taper takes minutes to change on the drawing. If the mistake is in the steel, it costs weeks. A mould that neatly fits a difficult drawing does not solve that. This talk is called a DFM review: design for manufacturing.',
         },
         {
           q: 'A mould maker lets plastic flow into a designed mould on the computer, before any steel is cut. What does he find out this way?',

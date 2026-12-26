@@ -2099,10 +2099,10 @@ export default {
       title: 'Baten volgen over het hele portfolio',
       pre: [
         {
-          q: 'Drie projecten in één fabriek claimen elk dezelfde besparing van € 200k op overwerk. Wat is het meest waarschijnlijke probleem?',
-          options: ['Dubbeltelling: dezelfde besparing wordt vaker geclaimd', 'De besparing is te klein om überhaupt te volgen', 'De projecten hadden samen één project moeten zijn', 'Overwerk is in een fabriek niet betrouwbaar te meten'],
-          answer: 'Dubbeltelling: dezelfde besparing wordt vaker geclaimd',
-          why: 'Het overwerk kan maar één keer dalen. Zeggen drie projecten elk dat zij het deden, dan lijkt het € 600k, terwijl er € 200k is bespaard. Rekent de directie op dat hogere bedrag, dan komt ze geld tekort. Spreek dus af welk project welk deel mag tellen.',
+          q: 'Drie projecten in één fabriek melden elk een besparing van € 200k op overwerk. De directie rekent op € 600k. In de boeken is het overwerk € 200k lager dan vorig jaar. Wat is het meest waarschijnlijk?',
+          options: ['De drie projecten tellen hetzelfde overwerk mee', 'De besparing is er wel, maar nog niet geboekt', 'Twee van de drie projecten hebben hun besparing verzonnen', 'Het overwerk is in de boeken te grof gemeten'],
+          answer: 'De drie projecten tellen hetzelfde overwerk mee',
+          why: 'Het overwerk kan maar één keer dalen. Elk team ziet dezelfde daling van € 200k en noemt die zijn eigen werk. Zo lijkt het € 600k, zonder dat iemand iets verzint. Dat heet dubbeltelling. Spreek dus af welk project welk deel mag tellen.',
         },
       ],
       parts: [
@@ -2319,10 +2319,10 @@ export default {
         },
         {
           lintOk: 'Speelt met het woord referentie: referentieklanten van de leverancier zijn iets anders dan een referentieklasse.',
-          q: 'Je schat hoelang een nieuw project gaat duren. Mensen zijn over hun eigen plan vaak te optimistisch. Waar kijk je naar voor een eerlijker schatting?',
-          options: ['Naar het plan van dit project, taak voor taak uitgewerkt', 'Naar het oordeel van de engineer met de meeste ervaring', 'Naar hoelang vergelijkbare projecten echt hebben geduurd', 'Naar de tevreden klanten die de leverancier noemt'],
-          answer: 'Naar hoelang vergelijkbare projecten echt hebben geduurd',
-          why: 'Daar zitten de tegenvallers al in, en die vergeet je in je eigen plan. Dit heet een referentieklasseprognose. Onderzoeker Daniel Kahneman dacht met zijn team in 18 tot 30 maanden een lesboek in concept af te hebben. Het duurde zo’n 8 jaar, en vergelijkbare teams hadden ook 7 tot 10 jaar extra nodig.',
+          q: 'Je moet vandaag schatten hoelang een nieuw project gaat duren. Je kunt één ding goed bekijken. Wat geeft de eerlijkste schatting?',
+          options: ['Het plan van dit project, taak voor taak uitgewerkt', 'Het oordeel van de engineer met de meeste ervaring', 'De echte duur van projecten die hierop lijken', 'De projecten van klanten die de leverancier noemt'],
+          answer: 'De echte duur van projecten die hierop lijken',
+          why: 'In de echte duur zitten de tegenvallers al, en die vergeet je in je eigen plan, hoe precies ook. Dit heet een referentieklasseprognose. Onderzoeker Daniel Kahneman dacht met zijn team in 18 tot 30 maanden een lesboek in concept af te hebben. Het duurde zo’n 8 jaar.',
         },
         {
           q: 'Een case belooft € 640k per jaar uit verpakkingsautomatisering. Je laatste vergelijkbare projecten beloofden samen € 2,0 miljoen en leverden € 1,5 miljoen. Met welke jaarbaat moet de case rekenen?',

@@ -153,12 +153,12 @@ export default {
           why: "A shorter changeover means less changeover time at the same rate, shared over the same batch, so less cost per part.",
         },
         {
-          q: "Which of these lines does the bottom-up cost price of a part contain? Select all that apply.",
+          q: "You work out what it costs to make and deliver a part. You add up the costs one by one. Which items belong in your sum? Select all that apply.",
           kind: "all",
           options: [
             "The price the customer says they will pay",
             "Material, including the offcuts",
-            "The profit the plant made last year",
+            "The profit you want to make on the part",
             "Machine time at the machine hour rate",
             "Outside coating by a subcontractor",
             "Packaging and transport",
@@ -169,7 +169,7 @@ export default {
             "Outside coating by a subcontractor",
             "Packaging and transport",
           ],
-          why: "The cost price adds what the part really uses: material with offcuts, machine time at its rate and outside work. The customer’s price and last year’s profit are not costs of this part.",
+          why: "The cost price adds up what the part really uses: material with offcuts, machine time, outside work, and packaging and transport too. Profit is not a cost: it is added when you turn the cost price into a selling price. What the customer wants to pay says nothing about what the part costs.",
         },
         {
           q: "You work out what a part costs, to see whether you want the order. Put the steps in the right order.",
@@ -1375,15 +1375,15 @@ export default {
       title: "From cost price to quote: floors and target costing",
       pre: [
         {
-          q: "A customer would pay far more for a part than it costs you to make, because it saves their line a lot of money. Which starting point for a price is that?",
+          q: "A part costs you €40 to make. Others ask €60 for something similar. For this customer it prevents €5,000 of downtime a year. You want to ask €150. Which sentence explains that price best?",
           options: [
-            "Cost-plus: the cost price with a mark-up on top",
-            "Market: what customers pay for similar parts",
-            "Value: what the part is worth to the customer",
-            "Floor: the lowest price that still makes sense",
+            "“It costs us €40 to make, and our mark-up comes on top.”",
+            "“Parts that look like it easily cost €60.”",
+            "“It saves you €5,000 of downtime every year.”",
+            "“Below this price we no longer earn anything on it.”",
           ],
-          answer: "Value: what the part is worth to the customer",
-          why: "Value is the starting point that looks at what the part does for the customer, not at what it costs or what others charge.",
+          answer: "“It saves you €5,000 of downtime every year.”",
+          why: "Next to €5,000 of downtime, €150 is little. That is called pricing from value. If you start from your costs (cost-plus) or from the price of others (market), the customer asks at once why you are so expensive. And above €40 you already earn something, so €150 is not a floor.",
         },
       ],
       parts: [
@@ -3325,15 +3325,15 @@ export default {
           why: "That puts 4,000 times €30, so €120,000 of rent, into the stock instead of into this year’s costs. The profit looks better, while not one extra euro came in. Counting this way is called absorption costing.",
         },
         {
-          q: "A value stream is the chain of steps for a product family. It ships more units a week at the same cost. What happens to the average cost per unit?",
+          q: "The steps for a product family, together a value stream, cost €180,000 a week. 4,500 units are shipped, so €40 each. Now the same people can make 5,000, but customers still order 4,500. What happens to the average cost per unit?",
           options: [
-            "It stays the same, as the costs of the stream did not change",
-            "It rises, as shipping more needs more people",
-            "It cannot be known without a standard cost price",
-            "It falls, as the same costs are spread over more units",
+            "It falls to €36, as the line can now make more",
+            "It rises, as the extra capacity costs money too",
+            "It falls, as long as the extra units go into stock",
+            "It stays €40, as no more units are shipped",
           ],
-          answer: "It falls, as the same costs are spread over more units",
-          why: "Average cost per unit = value stream costs divided by units shipped. With the same costs, more units shipped means a lower average, for example €40 falling to €36 when 4,500 becomes 5,000 units a week at €180,000.",
+          answer: "It stays €40, as no more units are shipped",
+          why: "Average cost per unit is the cost of the value stream divided by the units shipped. Both stay the same, so it stays €40. It falls to €36 once 5,000 are shipped. Making units for stock does not help: those are not shipped.",
         },
         {
           q: "In many factories part of the rent counts in the value of the stock. That rent only lowers the profit when the units are sold. Why does a Lean accountant criticise this?",
@@ -3527,15 +3527,15 @@ export default {
       said: "What engineers say: “Scrap rate times actual volume times today’s price. Purchasing keeps the aluminium price, sales keeps the volume, we keep the rate.”",
       recall: [
         {
-          q: "Energy use per part fell from 0.80 to 0.65 kWh. This year’s actual volume is 400,000 parts and the contract price is €0.20 per kWh. How do you value the yearly energy saving?",
+          q: "Energy use fell from 0.80 to 0.65 kWh per part. Last year the plant made 500,000 parts and paid €0.25 per kWh. This year it is 400,000 parts and €0.20. How do you work out the yearly saving?",
           options: [
-            "The kWh saved per part, times last year’s volume, times the old price",
-            "Last year’s total energy bill minus this year’s total energy bill",
-            "The kWh saved per part, times the budgeted volume, times the cheapest price",
-            "The kWh saved per part, times actual volume, times today’s price",
+            "0.15 kWh, times the volume and power price of last year",
+            "Last year’s energy bill minus this year’s bill",
+            "0.15 kWh, times the average volume of the two years",
+            "0.15 kWh, times this year’s parts and price",
           ],
-          answer: "The kWh saved per part, times actual volume, times today’s price",
-          why: "The change in rate, 0.15 kWh a part, times actual volume and today’s price gives about €12,000 a year. Last year’s bill also contains volume and price effects.",
+          answer: "0.15 kWh, times this year’s parts and price",
+          why: "0.15 kWh per part, times 400,000 parts and €0.20, gives about €12,000 a year. The difference between the two bills is much larger, but that is also because fewer parts were made and power became cheaper.",
         },
         {
           q: "Project A claims €40,000 a year, including €15,000 of Saturday overtime that stopped. Project B claims €25,000, including the same €15,000. How do you handle the claims when you add them up?",

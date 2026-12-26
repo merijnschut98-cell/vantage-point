@@ -1327,10 +1327,10 @@ export default {
       said: 'What you hear on projects: “The average is nine days. That is within the promise, so what is the problem?”',
       recall: [
         {
-          q: 'You choose the primary metric for the quote project. The customer requirement is “a quote within 10 working days”. Which metric fits best?',
-          options: ['The average lead time of the quotes', 'The number of quotes sent per week', 'The planners’ average process time per quote', 'The share of quotes sent within 10 working days'],
-          answer: 'The share of quotes sent within 10 working days',
-          why: 'The client wants the quote within 10 days, so you count how often that works. If the average is 9 days, there can still be clients who wait 20 days. Numbers and working time say nothing about that waiting.',
+          q: 'Clients want their quote within 10 working days. On average it now takes 9. Still there are complaints. Which primary metric do you choose for your project?',
+          options: ['The average lead time, with 8 days as the target', 'The number of quotes that is sent per week', 'The time planners really work on a quote', 'The share of quotes that is sent on time'],
+          answer: 'The share of quotes that is sent on time',
+          why: 'The client wants the quote within 10 days, so you count how often that works. An average of 9 days, or of 8, can still hide clients who wait 20 days. Numbers and working time say nothing about that waiting.',
         },
         {
           q: 'You measured how long 120 quotes took, and put those times in a row from short to long. You are looking for the time within which 85% was finished. At which place in the row is it?',
@@ -1591,10 +1591,10 @@ export default {
           why: 'Three of ten is far from 70%, and a first-in-list code is a known habit. Ten items cannot prove a percentage exactly, but they are enough to doubt it. Splitting the code does not touch the habit of picking the top entry.',
         },
         {
-          q: 'In a system, staff tick off when a quote has been sent. You suspect that they do not do this at once, but a whole pile at a time. What in the data points to that most strongly?',
-          options: ['Quotes take slightly longer on average this month than the month before', 'Dozens of requests get the status “sent” at 17:00 on the same Friday', 'Most requests are sent on a weekday', 'The lead times of the quotes vary widely, from two up to twenty days'],
-          answer: 'Dozens of requests get the status “sent” at 17:00 on the same Friday',
-          why: 'Many records with the same date and time point to a bulk booking, not to work that finished all at once. The other patterns are normal for any process.',
+          q: 'In a system, staff tick off when a quote has been sent. You want to use those dates to measure the lead time. Which pattern makes you most suspicious?',
+          options: ['Quotes take longer on average this month than last month', 'On Friday at 17:00 dozens of them get the status “sent”', 'At the weekend hardly any quote gets the status “sent”', 'One quote takes two days, another takes twenty'],
+          answer: 'On Friday at 17:00 dozens of them get the status “sent”',
+          why: 'Dozens of quotes are not finished in the same minute. Someone probably ticks off a whole pile at the end of the week, and then the date is wrong. The other patterns may simply be true: work sometimes takes longer, and at the weekend there is hardly anyone.',
         },
       ],
       practice: [

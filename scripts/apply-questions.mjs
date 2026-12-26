@@ -46,14 +46,19 @@ const quoted = (s) => [JSON.stringify(s), `'${s.replace(/\\/g, '\\\\').replace(/
 const write = (s, quote) => (quote === '"' ? JSON.stringify(s) : quoted(s)[quote === "'" ? 1 : 2]);
 
 // The question's own piece of the file: from its first text to its last, inside its lesson.
-function edit(src, lessonId, q, swaps) {
+export function edit(src, lessonId, q, swaps) {
   const find = (s, from) => { const hits = quoted(s).map((x) => src.indexOf(x, from)).filter((i) => i >= 0); return hits.length ? Math.min(...hits) : -1; };
   const lesson = src.search(new RegExp(`["']?id["']?: ?["']${lessonId.replace(/\./g, '\\.')}["']`));
   if (lesson < 0) throw new Error('lesson not found');
   const start = find(q.q, lesson);
   if (start < 0) throw new Error('question not found');
-  const texts = [q.why, q.answer, q.hint, q.close].filter((x) => typeof x === 'string');
-  const end = Math.max(...texts.map((t) => find(t, start) + t.length + 40));
+  const texts = [q.why, q.answer, q.hint, q.close, ...(q.options || [])].filter((x) => typeof x === 'string');
+  let end = Math.max(...texts.map((t) => find(t, start) + t.length + 40));
+  // The answer (or close) can stand once more right after the options, as the last text of the question.
+  for (const t of [q.answer, q.close]) if (typeof t === 'string') { const again = find(t, end - 60); if (again >= 0 && again < end + 40) end = Math.max(end, again + t.length + 2); }
+  // Never into the next question: it may share a short option with this one.
+  const next = src.slice(start + 1).search(/[{,\s]["']?q["']?: ?["'`]/);
+  if (next >= 0) end = Math.min(end, start + 1 + next);
   let piece = src.slice(start, end);
   for (const [old, now] of swaps) {
     const form = quoted(old).find((x) => piece.includes(x));

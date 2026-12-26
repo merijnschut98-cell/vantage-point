@@ -2541,15 +2541,15 @@ export default {
           why: 'Werk buiten je vak doe je minder goed en kost meer tijd. Wie alleen gelijk wil krijgen, doet niets met je advies. En als de prijs alleen zonder tegenvallers klopt, betaal je straks zelf bij. Een bekende naam staat mooi, maar zegt niets over de opdracht.',
         },
         {
-          q: 'Je werkt alleen en hebt dit jaar al 60 dagen werk afgesproken. Nu biedt een ingenieursbureau je voor dit jaar nog 100 dagen als onderaannemer. Waarom is dat een probleem?',
+          q: 'Je werkt alleen, als adviseur. Voor dit jaar heb je al 60 betaalde dagen afgesproken. Nu biedt een ingenieursbureau je er nog 100, als onderaannemer. Waar loop je waarschijnlijk op vast?',
           options: [
-            'Een onderaanneming is bij wet niet toegestaan',
-            'Je zou voor een groot bureau werken in plaats van voor een klein bureau',
-            'Samen zijn het 160 dagen, meer dan de 120 tot 140 die je kunt declareren',
-            'Dagen als onderaannemer kun je niet factureren',
+            'Op de wet: een onderaannemer mag geen eigen klanten hebben',
+            'Op je geld: een onderaannemer krijgt pas aan het eind betaald',
+            'Op de rest van je werk: ook klanten zoeken kost dagen',
+            'Op de kalender: 160 werkdagen passen niet in één jaar',
           ],
-          answer: 'Samen zijn het 160 dagen, meer dan de 120 tot 140 die je kunt declareren',
-          why: 'Je hebt ook dagen nodig om klanten te zoeken, je administratie te doen en bij te leren. Met 160 betaalde dagen schuift dat allemaal naar je avonden, en volgend jaar heb je geen nieuwe klant. Vraag dus of het ook met minder dagen kan.',
+          answer: 'Op de rest van je werk: ook klanten zoeken kost dagen',
+          why: 'Er passen wel 160 werkdagen in een jaar, maar als zelfstandige kun je er vaak 120 tot 140 in rekening brengen. De rest gaat op aan klanten zoeken, administratie en bijleren. Dat schuift nu naar je avonden, en volgend jaar heb je geen nieuwe klant. Vraag dus of het ook met minder dagen kan.',
         },
       ],
       practice: [
@@ -2825,10 +2825,10 @@ export default {
       title: 'Verder dan jezelf: hefboom en de regels voor zelfstandigen',
       pre: [
         {
-          q: 'David Maister verdeelt advieswerk in soorten. Een klant koopt van jou een bekende analyse, die je bij andere klanten al vaak op dezelfde manier hebt gedaan. Welke soort werk is dat?',
-          options: ['Denkwerk: je zoekt een antwoord op iets nieuws', 'Ervaringswerk: je beoordeelt een lastig geval', 'Procedurewerk: je volgt stappen die al vastliggen', 'Vrijwilligerswerk: je helpt zonder rekening'],
-          answer: 'Procedurewerk: je volgt stappen die al vastliggen',
-          why: 'De stappen staan al vast, dus de klant betaalt voor snel en netjes uitvoeren, niet voor nieuwe ideeën. Meer bureaus kunnen dit, en dat drukt de prijs. Bij ervaringswerk betaalt hij juist voor je oordeel in een lastig geval, en dat is hier niet nodig.',
+          q: 'David Maister verdeelt advieswerk naar wat de klant koopt. Jij maakte al twintig keer dezelfde voorraadanalyse. Met jouw checklist kan een junior hem nu ook. Een nieuwe klant bestelt er een. Welke soort werk is dat?',
+          options: ['Denkwerk: de klant koopt een nieuw idee', 'Ervaringswerk: de klant koopt jouw oordeel', 'Procedurewerk: de klant koopt snelle uitvoering', 'Maatwerk: de klant koopt een eigen oplossing'],
+          answer: 'Procedurewerk: de klant koopt snelle uitvoering',
+          why: 'Jij hebt veel ervaring, maar die is hier niet nodig: een junior kan het ook. De klant betaalt dus voor snel en netjes uitvoeren. Meer bureaus kunnen dit, en dat drukt de prijs. Bij ervaringswerk betaalt hij voor je oordeel in een lastig geval. Maatwerk is geen soort van Maister.',
         },
       ],
       parts: [

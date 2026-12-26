@@ -3236,24 +3236,24 @@ export default {
           why: 'Op de plek zie je meteen of het werkt voor de mensen die het gebruiken. Op kantoor of in de kantine reageren mensen op een plaatje, niet op het bord.',
         },
         {
-          q: 'Koppel elke werkvorm buiten de vergaderzaal aan hoe die verloopt.',
+          q: 'In je project heb je vier doelen waarvoor een vergadering niet werkt. Welke werkvorm past bij welk doel?',
           kind: 'match',
           pairs: [
             [
               'Gembawalk',
-              'Je kijkt en vraagt ter plekke, voordat je iets verandert',
+              'Zien hoe het werk echt gaat, voordat je iets verandert',
             ],
             [
               'Interviewronde',
-              'Je spreekt mensen uit verschillende lagen apart',
+              'Horen wat mensen uit verschillende lagen vinden, los van elkaar',
             ],
             [
               'Demo',
-              'Gebruikers proberen het werkende resultaat uit',
+              'Gebruikers laten proberen wat er al werkt',
             ],
             [
               'Kaizen-event',
-              'Een team verandert een paar dagen één gebied',
+              'Met een team in een paar dagen één gebied verbeteren',
             ],
           ],
           why: 'Kies je de verkeerde vorm, dan mis je wat je zoekt. In een gesprek zie je niet hoe het werk loopt, en van kijken hoor je niet wat mensen dwarszit. Verander pas iets als je beide kent.',

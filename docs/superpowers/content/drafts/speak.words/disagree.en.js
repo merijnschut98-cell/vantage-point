@@ -589,13 +589,13 @@ export default {
           q: 'You have to tell team leader Ilse that her new lifting table arrives six weeks late. She has to change her planning because of it. How do you open?',
           hint: 'After which sentence does she know what changes for her?',
           options: [
-            '“We have been very busy with this over the past weeks.”',
+            '“I have some less good news about your table. Got a minute?”',
             '“How do you yourself see the schedule at this point?”',
-            '“There are some challenges I want to take you through.”',
+            '“Things aren’t going so well at your table’s supplier now.”',
             '“Your lifting table is late: 12 April instead of 1 March.”',
           ],
           answer: '“Your lifting table is late: 12 April instead of 1 March.”',
-          why: 'She knows at once what changes. After any of the other openings she still has to guess whether it is good or bad.',
+          why: 'She knows at once what changes. After any other opening she still has to guess what it means for her planning.',
         },
       ],
       parts: [

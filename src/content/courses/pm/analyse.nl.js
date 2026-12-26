@@ -1365,15 +1365,15 @@ export default {
       "title": "Pareto op wat telt",
       "pre": [
         {
-          "q": "Je telt waarom aanvragen te laat zijn. “Onvolledige gegevens” komt het vaakst voor. Maar de sponsor wil weten waardoor de meeste dagen verloren gaan. Wat doe je?",
+          "q": "Aanvragen zijn te laat om twee redenen. Onvolledige gegevens: 40 keer, met gemiddeld 1 dag vertraging. Wachten op een vergunning: 10 keer, met gemiddeld 9 dagen. De sponsor wil dat klanten korter wachten. Wat pak je het eerst aan?",
           "options": [
-            "Een tweede grafiek maken: elke reden maal het gemiddelde aantal verloren dagen",
-            "De onvolledige gegevens aanpakken, want die reden komt het vaakst voor",
-            "De grafiek laten zoals hij is, want aantallen zijn objectief en dagen zijn vaak geschat",
-            "Alle redenen samenvoegen tot één staaf, zodat het over het totaal gaat"
+            "De vergunning, want daar gaat samen de meeste tijd verloren",
+            "De gegevens, want daar gaat het veruit het vaakst mis",
+            "De gegevens, want daar hebben de meeste klanten last van",
+            "Allebei een beetje, want samen verklaren ze de vertraging"
           ],
-          "answer": "Een tweede grafiek maken: elke reden maal het gemiddelde aantal verloren dagen",
-          "why": "Hoe vaak iets voorkomt en hoeveel dagen het kost zijn twee vragen. Een zeldzame reden kan de meeste dagen kosten. Daarom reken je in de eenheid die de sponsor belangrijk vindt: aantal maal dagen per keer."
+          "answer": "De vergunning, want daar gaat samen de meeste tijd verloren",
+          "why": "Reken in de eenheid die de sponsor belangrijk vindt: aantal maal dagen per keer. De vergunning kost 90 dagen, de gegevens 40. Een reden die minder vaak voorkomt, kan dus toch de meeste dagen kosten."
         }
       ],
       "parts": [

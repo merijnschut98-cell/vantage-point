@@ -885,9 +885,9 @@ export default {
           why: 'He finds out how the work runs, and nobody suffers when the number is bad. Then people stay honest. If a bonus, a ranking or a talk depends on it, they start making the number look better. Austin calls the first informational measurement.',
         },
         {
-          q: 'A company gives teams a bonus on their numbers. With which number is it better not to do that, because people would then report less?',
-          options: ['Parts produced per shift by the team', 'Near misses reported by the teams', 'Energy cost per tonne of product for the team', 'Order lines shipped on time'],
-          answer: 'Near misses reported by the teams',
+          q: 'A company gives teams a bonus on their numbers. With which number is that the most dangerous?',
+          options: ['The number of parts a team makes per shift', 'The number of near misses in a team', 'The energy cost of a team per tonne of product', 'The share of orders a team ships on time'],
+          answer: 'The number of near misses in a team',
           why: 'You only see a near miss if someone tells you. If that costs the team a bonus, everyone keeps quiet, and you only hear of it when someone really gets hurt. The other three numbers come from measurements, not from what someone reports.',
         },
       ],
@@ -1040,10 +1040,10 @@ export default {
           why: '60 − 10 = 50 working minutes; 50 / 2 = 25 parts.',
         },
         {
-          q: 'A crew’s board carries the letters SQDC. First comes what can injure people, then two topics the customer notices, and finally the money. What do the letters stand for?',
-          options: ['Speed, quantity, downtime, cost', 'Safety, quantity, demand, cost', 'Safety, quality, delivery, cost', 'Schedule, quality, delivery, customers'],
+          q: 'A crew’s board carries the letters SQDC: four topics it goes through every day, the most important one first. What do the letters stand for?',
+          options: ['Speed, quality, delivery, cost', 'Safety, quantity, delivery, cost', 'Safety, quality, delivery, cost', 'Safety, quality, downtime, cost'],
           answer: 'Safety, quality, delivery, cost',
-          why: 'Safety comes first, because no order is worth an accident. Then comes whether the product is good and whether it is on time, and after that the cost. So a crew sees at once what takes priority when there is too little time.',
+          why: 'Safety comes first, because no order is worth an accident. Then comes what the customer notices: is the product good, and is it on time? Quantities and downtime fall under delivery. Cost comes last. So a crew sees at once what takes priority when there is too little time.',
         },
         {
           q: 'On a team’s board eight days were red this month: the target was missed then. The box “cause and action” stayed empty. The team leader now wants to lower the target. What do you advise him first?',

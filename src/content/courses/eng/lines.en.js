@@ -1223,9 +1223,9 @@ export default {
         {
           hint: 'Suppose the cobot does run into someone. What decides whether that person gets hurt?',
           q: 'A cobot works next to people without a fence. What usually limits its speed?',
-          options: ['The force and pressure it may exert on a person in a crash', 'The length of the cable between the robot and the cell', 'The speed of the conveyor that brings the parts', 'The size of the camera lens that hangs above the belt'],
-          answer: 'The force and pressure it may exert on a person in a crash',
-          why: 'Contact is allowed only below limits per body region, and that usually means moving slowly.',
+          options: ['How hard it may hit a person in a collision', 'How fast its camera recognises a person next to it', 'How heavy the product in its gripper may be', 'How fast the people next to it can work'],
+          answer: 'How hard it may hit a person in a collision',
+          why: 'Without a fence the cobot can always hit someone. For each body region there is a limit to how hard that may be. The faster the arm, the harder the blow, so it usually moves slowly. A camera or a light product does not take that limit away.',
         },
       ],
       parts: [
@@ -1312,10 +1312,10 @@ export default {
       said: 'What engineers say: “A cobot is a robot with a speed limit. If you need the takt, scan the zone or fence it.”',
       recall: [
         {
-          q: 'A cobot works next to people and may therefore only move slowly. The line needs a product every 30 seconds. Which time do you use to check whether the cobot can do that?',
-          options: ['The time the robot arm needs at full speed according to its datasheet', 'The time for one whole product at low speed, gripping and waiting included', 'The time an operator needs to walk over to the cobot', 'The time the slowest other machine in the line needs'],
-          answer: 'The time for one whole product at low speed, gripping and waiting included',
-          why: 'The datasheet gives a speed that is not allowed here. And moving is only a part: gripping, placing and waiting also fill the 30 seconds. If you forget that, you buy a cobot that holds up the line.',
+          q: 'A cobot is going to work next to people. The line needs a product every 30 seconds. The salesman says: “By the datasheet the arm makes that move in 12 seconds, so easily in time.” What do you ask him?',
+          options: ['Whether those 12 seconds still hold after a year of use', 'How long one whole product takes at the speed next to people', 'Whether the arm can move a bit faster on busy days', 'How long the slowest other machine in the line needs'],
+          answer: 'How long one whole product takes at the speed next to people',
+          why: 'The datasheet gives the full speed, and that is not allowed next to people. And moving is only a part: gripping, placing and waiting also fill the 30 seconds. If you forget that, you buy a cobot that holds up the line.',
         },
         {
           q: 'A cobot can work safely next to people in several ways. In which way does it slow down as someone comes closer?',
@@ -2778,15 +2778,15 @@ export default {
       said: 'What planners say: “We freeze the sequence four hours out; after that, nobody touches it.” Freezing means the order can no longer change, so suppliers can deliver in it.',
       recall: [
         {
-          q: 'A line has to make 200 of A, 100 of B and 100 of C a day, in a short pattern that repeats. What must that pattern keep?',
-          options: ['The A production of the morning hours', 'The takt of the station separately, per variant over the day', 'The ratio of the mix, in a pattern such as A B A C', 'Equal numbers of A, B and C'],
-          answer: 'The ratio of the mix, in a pattern such as A B A C',
-          why: 'The ratio is 2 : 1 : 1, so a short pattern such as A B A C keeps the mix and is repeated all day.',
+          q: 'A line has to make 200 of A, 100 of B and 100 of C a day. All day it builds in a short pattern that repeats. Which pattern fits?',
+          options: ['A A A B C, and then again', 'A B C, and then again', 'A B A C, and then again', 'A A B B C C, and then again'],
+          answer: 'A B A C, and then again',
+          why: 'The ratio is 2 : 1 : 1. In A B A C, A appears twice and B and C once, so the mix is right all day. With A B C you make equal numbers of each, and then you fall short of A.',
         },
         {
-          q: 'A line fixes its build order some time ahead (a frozen sequence). Which part of the process does that protect?',
-          options: ['The takt of the line in the order of the stations and operators', 'The robot programs of the stations', 'The quality checks at the line', 'The supply: suppliers delivering in build order'],
-          answer: 'The supply: suppliers delivering in build order',
+          q: 'A line fixes its build order five days ahead (a frozen sequence). Sales still wants to slip in a rush order tomorrow. Where does it go wrong first?',
+          options: ['With the operators: they do not know the rush order yet', 'With the robots: their program is fixed for five days', 'With the quality checks: they follow the build order', 'With the suppliers: their trucks are already loaded'],
+          answer: 'With the suppliers: their trucks are already loaded',
           why: 'A supplier loads his truck in the order the line builds. If you change the order when he is already on the way, the wrong part lies on top at the line and the right one is missing.',
         },
         {

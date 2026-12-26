@@ -796,13 +796,13 @@ export default {
           hint: 'Stel bij elk account twee vragen: wie heeft het nodig, en zie je achteraf wie het gebruikt heeft?',
           "q": "Een fabriek vindt 40 beheerdersaccounts, terwijl maar 6 mensen echt beheerwerk doen. Wat is de nette oplossing?",
           "options": [
-            "Elk van de zes één apart beheerdersaccount geven voor beheerwerk, en alle andere beheerrechten weghalen",
-            "De zes samen één gedeeld beheerdersaccount laten gebruiken, dan is er maar één account te beheren en te volgen",
-            "De beheerdersaccounts een andere naam geven, zodat aanvallers ze niet herkennen",
-            "De 40 beheerdersaccounts een langer wachtwoord geven en laten staan"
+            "Elk van de zes een apart account voor beheerwerk geven, en de rest weghalen",
+            "De zes samen één beheerdersaccount laten delen, en de rest weghalen",
+            "De zes beheerrechten geven op hun gewone account, en de rest weghalen",
+            "De 40 accounts laten staan, met een langer wachtwoord en een andere naam"
           ],
-          "answer": "Elk van de zes één apart beheerdersaccount geven voor beheerwerk, en alle andere beheerrechten weghalen",
-          "why": "Beheerrechten horen op een paar aparte accounts die alleen voor beheerwerk worden gebruikt. Langere wachtwoorden of een andere naam laten dezelfde 40 deuren open."
+          "answer": "Elk van de zes een apart account voor beheerwerk geven, en de rest weghalen",
+          "why": "Zo gebruikt iemand zijn beheerrechten alleen voor beheerwerk, en zie je achteraf wie wat deed. Bij een gedeeld account zie je dat niet. En met beheerrechten op het gewone account geeft één klik op een foute mail een aanvaller meteen alles."
         },
         {
           "q": "Een operator gaat na twintig jaar met pensioen. Wanneer sluit je het account af en wie zorgt daarvoor?",
@@ -3087,15 +3087,15 @@ export default {
           "why": "Met papieren orders en geoefende mensen maakt een lijn nog een deel van de normale productie. Zonder noodprocedure gaat alles verloren voor de hele uitval."
         },
         {
-          "q": "De directie wil testen wie bij een incident wat beslist en wie wie belt, zonder dat de productie risico loopt. Welke oefening past daarbij?",
+          "q": "Een fabriek heeft een plan voor als ze gehackt wordt. De directie wil nagaan of iedereen weet wat hij dan moet beslissen en wie hij moet bellen. De productie draait door. Welke oefening past daarbij?",
           "options": [
-            "Een training waarin operators leren hoe het crisisteam het incidentplan uitvoert",
-            "Een echte aanval laten uitvoeren door een extern bedrijf",
-            "Een hersteloefening waarbij de back-ups op een testserver worden teruggezet",
-            "Een tabletopoefening: een scenario aan tafel doorpraten zonder systemen te raken"
+            "De afdelingen het plan laten lezen en laten aftekenen",
+            "Een extern bedrijf laten proberen om binnen te komen",
+            "De back-ups terugzetten op een testserver, los van de fabriek",
+            "Met het crisisteam aan tafel een verzonnen aanval doorspreken"
           ],
-          "answer": "Een tabletopoefening: een scenario aan tafel doorpraten zonder systemen te raken",
-          "why": "Zo’n oefening laat zien waar het plan hapert, wie wat niet weet en welke beslissingen lastig zijn, zonder risico voor de productie."
+          "answer": "Met het crisisteam aan tafel een verzonnen aanval doorspreken",
+          "why": "Dit heet een tabletopoefening. Al pratend merk je waar het plan hapert en welke beslissing niemand durft te nemen, zonder risico voor de productie. Wie het plan heeft gelezen, heeft er nog niet mee gewerkt. Inbreken en back-ups terugzetten testen de techniek, niet de mensen."
         },
         {
           "q": "Aluminiumbedrijf Norsk Hydro kreeg in 2019 ransomware. Wat leert zijn aanpak over de omgang met klanten en pers tijdens een incident?",

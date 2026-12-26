@@ -2831,15 +2831,15 @@ export default {
           why: "The customer set the requirement and uses the product. Only they know what can go wrong with a deviating part. So the company’s own team (the MRB) may propose using the parts, but where safety is concerned it does not decide. The permission is itself called a deviation.",
         },
         {
-          q: "The red cage, the locked area for suspect parts, has been full for weeks with parts waiting for a decision. What is the best question to ask?",
+          q: "The red cage, the locked area for suspect parts, has been full for weeks. Which question to the department gets it empty the fastest?",
           options: [
-            "Who put the parts into the cage on the shop floor",
-            "How old the oldest part is, and who decides by when",
-            "Whether the cage could be made bigger for these parts",
-            "Which colour of label would be the best one to use",
+            "“Which fault sends most of the parts here?”",
+            "“Who decides on the oldest part, and on what day?”",
+            "“Can the cage be bigger, so there is room again?”",
+            "“Who put these parts here, and why?”",
           ],
-          answer: "How old the oldest part is, and who decides by when",
-          why: "Waiting parts cost money and space, and their information goes stale. A deadline and an owner make a decision enforceable.",
+          answer: "“Who decides on the oldest part, and on what day?”",
+          why: "Parts stay there because nobody takes a decision. A name and a date force one, before people have forgotten which machine they came from. Looking for the cause is good for later: fewer parts will come in, but these are still there.",
         },
         {
           q: "An operator measures a part that is not good. He does not know since when things have been going wrong. In what order does he deal with it?",

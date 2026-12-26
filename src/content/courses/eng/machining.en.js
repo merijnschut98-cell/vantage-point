@@ -1147,7 +1147,7 @@ export default {
       recall: [
         {
           q: 'A metal housing has holes on all sides. Now someone has to clamp it in the machine four different ways. On a five-axis machine that takes just one clamping. What is the biggest gain?',
-          options: ['The cutter can work at a higher cutting speed', 'Less time lost, and the holes line up better', 'The clamping needs a cheaper clamp', 'The machine can do with a smaller spindle'],
+          options: ['The cutter can cut faster, because it reaches better', 'Less time lost, and the holes line up better', 'The cutter wears less, because it makes one long cut', 'The machine can do with a smaller spindle'],
           answer: 'Less time lost, and the holes line up better',
           why: 'Clamping again takes time: loosening, cleaning, fixing and aligning. And afterwards the part never lies quite the same, so holes on different sides shift against each other. With one clamping, both disappear.',
         },
@@ -1165,9 +1165,9 @@ export default {
           why: 'Curved free-form shapes need a cutter that keeps changing its angle. Angled holes and a flat, sloping wall each have one fixed angle, so they are fine with 3+2.',
         },
         {
-          q: 'A machine drills holes on two sides of a part. If nobody takes the part loose in between, the distance between those sides is more accurate. How come?',
-          options: ['The machine then cuts faster', 'The tool then stays sharper', 'The coolant then reaches both sides better', 'Clamping again gives a small shift'],
-          answer: 'Clamping again gives a small shift',
+          q: 'A part gets holes on two sides. Today the machine drills one side, tomorrow the other, with the same program. The distance between the sides is slightly off. What is the most likely cause?',
+          options: ['The machine drills the second side with a blunt drill', 'The coolant reaches the second side less well', 'The program drifted a little overnight', 'The part sits slightly differently the second time'],
+          answer: 'The part sits slightly differently the second time',
           why: 'If you clamp a part again, it never lies quite as it did before. One side is then slightly shifted against the other. If the part stays put, the machine works on both sides from the same point.',
         },
         {
@@ -2271,10 +2271,10 @@ export default {
           why: 'A cutter that has been reground is a little thinner. The setter then types in the new radius and the machine shifts the path. Without this compensation someone would have to make the whole program again.',
         },
         {
-          q: 'A machine has to know how long each tool is. A separate device measures that length and sends it to the machine itself. Why does that give fewer crashes?',
-          options: ['It makes the cutting edge of the tool sharper', 'It makes the machine move more calmly', 'Nobody can mistype the length any more', 'It takes the right tool from the magazine'],
-          answer: 'Nobody can mistype the length any more',
-          why: 'If someone types 80 instead of 180 mm, the machine thinks the tool is shorter than it is. It goes too deep and crashes. If a device measures and sends the length, that error cannot arise.',
+          q: 'A machine crashed. An operator had mistyped the length of a tool: 80 instead of 180 mm. Which measure prevents this best?',
+          options: ['Have a second operator check the length that was typed', 'Let the machine move slowly at first after a change', 'Have a device measure the length and send it', 'Teach the operators again how to type in a length'],
+          answer: 'Have a device measure the length and send it',
+          why: 'With 80 mm the machine thinks the tool is shorter than it is, so it goes too deep. If a device measures and sends the length, nobody types any more and that error cannot arise. A second pair of eyes helps, but also misses something at times.',
         },
         {
           q: 'In the middle of a batch a new tool goes into the machine. If the length that was entered is wrong, it can go down too deep. Which step catches that before the first cut?',
@@ -3048,10 +3048,10 @@ export default {
           why: 'Faster cutting saves time on the machine. But the edge is blunt sooner, so you buy more of them and stop more often to change. At first the time saved wins, later those costs win. In between lies the cheapest speed.',
         },
         {
-          q: 'Cutting faster saves machine time, but then you must change the cutting edge more often. A shop makes changing much shorter. Why can it now cut faster too?',
-          options: ['Because the coolant works better after a short change', 'Because changing more often now costs less money', 'Because the spindle gets more power after a change', 'Because the edge stays harder after a short change'],
-          answer: 'Because changing more often now costs less money',
-          why: 'During a change the expensive machine stands still. If that takes less time, changing more often hurts less and you gain more from cutting faster. The cheapest speed, the economic cutting speed, is then higher.',
+          q: 'A shop cuts at the cheapest speed. Then changing a worn cutting edge becomes much shorter: 1 minute instead of 5. What should it do with the cutting speed now?',
+          options: ['Keep it the same, because the edge wears just as fast', 'Raise it, because swapping more often now costs much less', 'Lower it, because then the edge needs even fewer changes', 'Raise it, because a new edge now stays sharp for longer'],
+          answer: 'Raise it, because swapping more often now costs much less',
+          why: 'Cutting faster saves machine time, but the edge wears faster. During a change the expensive machine stands still. If that takes less time, changing more often hurts less and the cheapest speed, the economic cutting speed, is higher. The wear itself does not change.',
         },
         {
           q: 'An expensive carbide cutter replaces a cheap one. The economic tool life is how long you should best use an edge for the lowest cost. What happens to it?',
@@ -3575,9 +3575,9 @@ export default {
           why: 'Many digits on the display say nothing about how well you measure. You press harder one time than another, or hold it slightly tilted. A gauge R&R, a test of the whole measuring system, shows how big those differences are.',
         },
         {
-          q: 'The sizes of a part vary, and a department wants to improve the process. For years nobody has tested whether the measuring itself is reliable. What is the wisest first step?',
-          options: ['Adjust the process at once to the measured deviation', 'Buy a more expensive measuring machine for this size', 'Test first how good the measuring itself is', 'Let other operators do the measuring work'],
-          answer: 'Test first how good the measuring itself is',
+          q: 'The sizes of a part vary, and a department wants to improve the process. It has measured with the same device for years, and nobody ever complained about that. What is the wisest first step?',
+          options: ['Adjust the process to the average of the readings', 'Buy a more expensive measuring machine for this size', 'Find out how much of the difference comes from measuring', 'Measure more parts per hour, so that you see things sooner'],
+          answer: 'Find out how much of the difference comes from measuring',
           why: 'Perhaps it is not the parts that differ, but the readings. Then you adjust a good process and make it worse. Let a few people measure the same parts a few times: that is a gauge R&R, and it is quickly done.',
         },
         {

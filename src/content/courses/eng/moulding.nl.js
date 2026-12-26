@@ -602,10 +602,10 @@ export default {
           why: '2K spuit twee kunststoffen tot één product op één pers, hier hard en zacht. Kunststof om een metalen pen is omspuiten, en glasvezel zit al in de korrel.',
         },
         {
-          q: 'Een fabriek spuit medische producten in een schone ruimte. Olielekkage mag daar niet, en elk product moet gelijk zijn. Waarom past een volelektrische pers daar beter dan een hydraulische?',
-          options: ['De pers is goedkoper om te kopen en te plaatsen', 'De motoren werken zonder olie en bewegen steeds gelijk', 'De pers houdt de matrijs met meer kracht dicht', 'De matrijs heeft op zo’n pers geen koelwater nodig'],
+          q: 'Een fabriek spuit medische producten in een schone ruimte. Ze kiest daar een volelektrische pers en geen hydraulische. Wat is daarvoor de beste reden?',
+          options: ['De pers is goedkoper om te kopen en te plaatsen', 'De motoren werken zonder olie en bewegen steeds gelijk', 'De pers houdt de matrijs met meer kracht dicht', 'De pers gebruikt minder stroom en maakt minder lawaai'],
           answer: 'De motoren werken zonder olie en bewegen steeds gelijk',
-          why: 'Een hydraulische pers beweegt met olie onder druk, en die kan lekken. Een elektrische pers heeft per beweging een motor die elke keer op dezelfde plek stopt. In aanschaf is hij juist duurder, en koelwater blijft nodig.',
+          why: 'Een hydraulische pers beweegt met olie onder druk, en die kan lekken. Dat wil je niet in een schone ruimte. Een elektrische pers stopt ook elke keer op dezelfde plek. Minder stroom en lawaai klopt ook, maar dat is in iedere fabriek prettig. In aanschaf is hij juist duurder.',
         },
         {
           q: 'De terugverdientijd op energie van een elektrische pers is 3,7 jaar bij 6.000 draaiuren per jaar. Wat gebeurt er als de pers maar 3.000 uur per jaar draait?',
@@ -2601,11 +2601,11 @@ export default {
           why: 'Een fout kan ook toevallig wegblijven, bijvoorbeeld door een drogere partij korrels. Weet je met cijfers waardoor hij ontstond, dan weet je wat je in de gaten moet houden. Een extra controle vangt de fout alleen op, maar voorkomt hem niet.',
         },
         {
-          q: 'In de uitslag van een proefopzet (DOE) over de instellingen van een pers staat het “hoofdeffect” van de nadruktijd. Wat zegt dat getal?',
+          q: 'In een proefopzet (DOE) test je op een pers een korte en een lange nadruktijd: hoelang de pers blijft nadrukken. Je meet hoeveel het product krimpt. In de uitslag staat het “hoofdeffect” van de nadruktijd. Wat zegt dat getal?',
           hint: 'Een effect is iets wat je aan het resultaat merkt. Wat wil een procesengineer weten voordat hij aan de nadruktijd draait?',
-          options: ['Welke instelling als eerste is veranderd', 'Of de instelling samenwerkt met een andere instelling van de pers', 'Hoeveel het resultaat opschuift tussen de lage en de hoge waarde', 'Hoeveel runs de instelling nodig heeft'],
-          answer: 'Hoeveel het resultaat opschuift tussen de lage en de hoge waarde',
-          why: 'Het hoofdeffect is het gemiddelde resultaat bij hoog min het gemiddelde bij laag. Of een instelling van een andere afhangt, is iets anders: een interactie.',
+          options: ['Hoeveel het product krimpt bij de beste nadruktijd', 'Of de nadruktijd samenwerkt met een andere instelling', 'Hoeveel de krimp gemiddeld verschilt tussen kort en lang', 'Welk deel van de krimp door de nadruktijd komt'],
+          answer: 'Hoeveel de krimp gemiddeld verschilt tussen kort en lang',
+          why: 'Het hoofdeffect is de gemiddelde krimp bij een lange nadruktijd min het gemiddelde bij een korte. Is het verschil groot, dan loont het om aan de nadruktijd te draaien. Of het effect van een andere instelling afhangt, is iets anders: een interactie.',
         },
       ],
       practice: [
@@ -3937,9 +3937,9 @@ export default {
         {
           q: 'Een klant wil een nieuw kunststof product laten spuiten. Voordat er staal voor de matrijs wordt gekocht, bekijkt de spuitgieter samen met de klant de tekening van het product. Wat willen ze daarmee bereiken?',
           hint: 'Lees de letters: design for manufacturing. Waarom doe je dat vóór het staal en niet erna?',
-          options: ['Dat de juiste pers voor de klant wordt vrijgehouden', 'Dat de vorm zo wordt dat hij goed te spuiten is', 'Dat de pers voor de eerste proef al is ingesteld', 'Dat de klant de eerste producten al goedkeurt'],
-          answer: 'Dat de vorm zo wordt dat hij goed te spuiten is',
-          why: 'Een te dikke wand of een rand zonder schuinte verander je op de tekening in een paar minuten. Zit de fout in het staal, dan kost hij weken. Dit gesprek heet een DFM-review: design for manufacturing, ontwerpen om goed te kunnen maken.',
+          options: ['Dat de klant tekent en later niets meer wijzigt', 'Dat ze nu al zien wat lastig te maken is', 'Dat de prijs per product meteen vaststaat', 'Dat de matrijs straks goed bij de tekening past'],
+          answer: 'Dat ze nu al zien wat lastig te maken is',
+          why: 'Een te dikke wand of een rand zonder schuinte verander je op de tekening in een paar minuten. Zit de fout in het staal, dan kost hij weken. Een matrijs die netjes bij een lastige tekening past, lost dat niet op. Dit gesprek heet een DFM-review: design for manufacturing, ontwerpen om goed te kunnen maken.',
         },
         {
           q: 'Een matrijzenmaker laat op de computer kunststof in een ontworpen matrijs stromen, voordat er staal wordt bewerkt. Wat komt hij zo te weten?',

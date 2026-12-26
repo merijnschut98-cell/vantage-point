@@ -92,9 +92,9 @@ export default {
       level: 4,
       source: { lesson: 'eng.transformers.voltage', quote: 'Als de daling in de winter en de stijging in de zomer allebei groot zijn, past één vaste stand soms niet meer: zet je hem lager voor de zomer, dan zakt de winteravond onder 207 V.' },
       q: 'Een transformator voedt twee straten. In de ene is de spanning op zonnige middagen te hoog. In de andere is ze op winteravonden te laag. Nieuwe kabels leggen kan de komende jaren niet. Wat helpt beide straten?',
-      options: ['Hem het hele jaar een stand lager zetten', 'Hem het hele jaar een stand hoger zetten', 'Een transformator die zijn stand zelf aanpast', 'In beide straten meer zonnepanelen op de daken'],
-      answer: 'Een transformator die zijn stand zelf aanpast',
-      why: 'Een vaste stand geldt voor beide straten en voor het hele jaar. Lager helpt de zonnige straat, maar maakt de winteravond nog slechter, en hoger doet het omgekeerde. De problemen komen op andere momenten, dus een transformator die zelf meebeweegt lost ze allebei op. Zonnepanelen leveren op een winteravond niets.',
+      options: ['Hem het hele jaar een stand lager zetten', 'Hem het hele jaar een stand hoger zetten', 'Een transformator die zijn stand kan wisselen', 'Een grotere transformator, met meer vermogen'],
+      answer: 'Een transformator die zijn stand kan wisselen',
+      why: 'Een vaste stand geldt voor beide straten en voor het hele jaar. Lager helpt de zonnige straat, maar maakt de winteravond nog slechter, en hoger doet het omgekeerde. De problemen komen op andere momenten, dus moet de stand mee kunnen veranderen. Ook een grotere transformator staat het hele jaar op één vaste stand.',
     },
     {
       id: 'b10',

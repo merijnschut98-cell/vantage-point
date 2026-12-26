@@ -2455,10 +2455,10 @@ export default {
           why: 'De stroomprijs is landelijk. Die kan laag zijn omdat het op zee hard waait, terwijl het net hier al vol zit. Dan gaat deze batterij juist laden en komt er drukte bij. De andere drie letten op wat er hier op de kabel gebeurt.',
         },
         {
-          q: 'Het net is vol, maar een batterij-eigenaar mag toch aansluiten. In het contract staat dat hij 85% van de uren in het jaar zeker stroom krijgt. Wat geeft hij op?',
-          options: ['Het leveren van stroom, tot het contract afloopt', 'De zekerheid in de andere 15% van de uren', 'Een deel van zijn vermogen, het hele jaar door', 'De vrijheid om zijn stroom op de markt te verkopen'],
-          answer: 'De zekerheid in de andere 15% van de uren',
-          why: 'In die 15% mag de netbeheerder zeggen: nu even niet. Dat gaat om uren, niet om een kleinere batterij. In ruil hoeft de eigenaar niet jaren op een plek te wachten, en kan hij in alle andere uren gewoon handelen.',
+          q: 'Het net is vol, maar een batterij-eigenaar mag toch aansluiten. In het contract staat dat hij 85% van de uren in het jaar zeker stroom mag afnemen en leveren. Wat merkt hij daarvan?',
+          options: ['Hij mag hooguit 85% van zijn vermogen gebruiken', 'Hij krijgt soms te horen dat hij de volgende dag niet mag', 'Hij mag in de winter niet, want dan is het net het drukst', 'Hij moet stoppen zodra zijn uren voor dat jaar op zijn'],
+          answer: 'Hij krijgt soms te horen dat hij de volgende dag niet mag',
+          why: 'De 85% gaat over uren, niet over vermogen. In de andere 15%, tot zo’n 1.300 uur per jaar, mag de netbeheerder hem beperken als het net druk is, minstens een dag vooraf aangekondigd. Een hele winter past daar niet in: dat is een kwart van het jaar. In ruil wacht de eigenaar geen jaren op een plek.',
         },
         {
           q: 'Een netbeheerder kijkt wanneer een batterij een vol stroomnet echt helpt. In welke gevallen is dat zo? Kies alle juiste antwoorden.',

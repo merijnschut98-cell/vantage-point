@@ -1319,15 +1319,15 @@ export default {
       title: 'Less variation, closer to the limit',
       pre: [
         {
-          q: 'A dryer’s product may contain at most 4.0% moisture. Better control halves the spread of the moisture. Where does the money come from?',
+          q: 'Powder from a dryer may contain at most 4.0% moisture. The plant aims for 3.4% and so always stays below that limit. Better control halves the spread of the moisture. How does it earn money from that?',
           options: [
-            'From the lower energy use of the new control system',
-            'From fewer operators needed to keep an eye on the dryer',
-            'From less wear on the dryer, its fans and its burners over the years',
-            'From aiming closer to 4.0%, so more water sells as product',
+            'Less powder is rejected, because it is too wet less often',
+            'The powder gets drier, and dry powder earns more',
+            'The dryer wears less, because it has less to control',
+            'It can aim closer to the limit and sells more water along',
           ],
-          answer: 'From aiming closer to 4.0%, so more water sells as product',
-          why: 'With less spread you can aim closer to the limit without breaking it. The extra moisture is sold at the price of powder.',
+          answer: 'It can aim closer to the limit and sells more water along',
+          why: 'With less spread you can aim higher, at 3.7% for example, without breaking the limit. The extra moisture is sold at the price of powder. Less rejection brings nothing here: the powder was not too wet to begin with.',
         },
       ],
       parts: [
@@ -2946,15 +2946,15 @@ export default {
           why: 'Two reactors take turns. If a batch takes 6 hours, together they deliver one every 3 hours. If the filler needs 4 hours, the filler is the bottleneck, even though one reactor looks slower.',
         },
         {
-          q: 'A plant compares two options that give a different number of extra tonnes per year for a different amount of money. Which figure do you put side by side first?',
-          why: 'One option costs more but also brings more, so the price alone says nothing. Divide by the extra tonnes and you see what each tonne costs. After that you still check whether customers really want to buy those extra tonnes.',
+          q: 'A plant can make more in two ways. Option A costs €300,000 and gives 1,000 extra tonnes a year. Option B costs €500,000 and gives 2,500 extra tonnes. Everything can be sold. Which looks like the best buy at first sight?',
+          why: 'Divide the amount by the extra tonnes: A costs €300 per tonne, B €200. A looks cheap, but you also get much less for it. After that you still check whether customers really want to buy those extra tonnes.',
           options: [
-            'The total investment of the most expensive option',
-            'The number of extra operators an option needs',
-            'The investment divided by the extra tonnes per year',
-            'The depreciation period of the whole investment',
+            'A, because that investment is the smallest',
+            'A, because that investment is earned back soonest',
+            'B, because each unit of output costs less there',
+            'B, because a dearer investment lasts longer',
           ],
-          answer: 'The investment divided by the extra tonnes per year',
+          answer: 'B, because each unit of output costs less there',
         },
         {
           q: 'A manager wants to promise a customer how much the plant can make per month. Which figure is the safest for that?',

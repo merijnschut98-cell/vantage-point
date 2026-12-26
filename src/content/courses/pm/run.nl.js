@@ -2563,10 +2563,10 @@ export default {
       title: 'Escaleren in lagen: tier-overleg en obeya',
       pre: [
         {
-          q: 'In een fabriek is er elke dag een kort overleg per laag: eerst de ploegen, dan de afdelingshoofden, dan de directie. Een ploegleider heeft een probleem dat hij niet zelf kan oplossen. Wat is dan de bedoeling?',
-          options: ['Hij wacht tot het overleg van de maand, waar het met de rest besproken wordt', 'Hij zoekt zelf een oplossing en meldt het pas als die klaar is', 'Hij brengt het binnen de afgesproken tijd naar de laag erboven', 'Hij mailt de directeur, die het sneller kan oplossen dan de lagen daartussen'],
-          answer: 'Hij brengt het binnen de afgesproken tijd naar de laag erboven',
-          why: 'Dit heet tier-overleg. Omdat elke laag dagelijks overlegt, is een probleem binnen een paar dagen bij iemand die het kan oplossen. Tot het maandoverleg ligt het weken stil. Mailt hij de directeur, dan weten de afdelingshoofden van niets.',
+          q: 'In een fabriek overleggen elke dag eerst de ploegen, dan de afdelingshoofden en dan de directie. Een ploegleider krijgt een probleem met een machine al twee dagen niet opgelost. Wat is nu de bedoeling?',
+          options: ['Hij houdt het bij zijn ploeg, want die kent de machine het best', 'Hij zoekt eerst de oorzaak uit en meldt het daarna', 'Hij brengt het vandaag in bij het overleg van de afdelingshoofden', 'Hij belt de directie over het probleem, want die beslist het snelst'],
+          answer: 'Hij brengt het vandaag in bij het overleg van de afdelingshoofden',
+          why: 'Dit heet tier-overleg. Omdat elke laag dagelijks overlegt, is een probleem binnen een paar dagen bij iemand die het kan oplossen. Zoekt hij eerst alles zelf uit, dan ligt het langer stil. Belt hij de directie, dan weten de afdelingshoofden van niets.',
         },
       ],
       parts: [
@@ -2653,10 +2653,10 @@ export default {
           why: 'Wie nooit iets terughoort, denkt dat melden geen zin heeft en doet het de volgende keer niet meer. Dan blijven ook de problemen liggen die de stuurgroep wel had kunnen oplossen. Een nee met een reden is dus beter dan stilte.',
         },
         {
-          q: 'Een netbeheerder heeft de borden van drie werkstromen verspreid over drie kamers en escalaties duren weken. Welke ruimte lost dat het best op?',
-          options: ['Een extra stand-up van vijftien minuten voor de werkstromen', 'Een gezamenlijk archief waarin de besluiten van het hele programma staan', 'Een tweede stuurgroep per werkstroom, met een eigen sponsor', 'Een obeya: één ruimte waar alle borden van het programma samen hangen'],
-          answer: 'Een obeya: één ruimte waar alle borden van het programma samen hangen',
-          why: 'Een obeya, “grote kamer”, laat alles op één plek zien, zodat problemen snel boven komen. Extra overleggen of archieven maken problemen niet zichtbaar.',
+          q: 'Bij een programma van een netbeheerder weten drie werkstromen weinig van elkaar. Een probleem dat ze alle drie raakt, ligt pas na weken bij de juiste persoon. Wat helpt het meest?',
+          options: ['Een extra stand-up van een kwartier binnen de werkstromen', 'Een digitaal archief met de besluiten van het programma', 'Een aparte stuurgroep en sponsor per werkstroom', 'Een obeya, met de borden van de drie bij elkaar'],
+          answer: 'Een obeya, met de borden van de drie bij elkaar',
+          why: 'Een obeya (“grote kamer”) hangt de borden van de drie werkstromen naast elkaar. Raakt een probleem ze alle drie, dan valt dat meteen op. Een extra stand-up blijft binnen één werkstroom, en in een archief zoek je pas als je al weet dat er iets is.',
         },
       ],
       practice: [

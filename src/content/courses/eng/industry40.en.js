@@ -3702,31 +3702,31 @@ export default {
           "why": "The program first controls a line that exists only in the computer. If it forgets to close a valve, for example, you notice on the screen and not through a crash in the hall. Start-up in the plant goes faster because of it, but testing on the real line is still needed."
         },
         {
-          "q": "You run a simulation of a line; each repeat is called a replication. Which statements about repeating and reporting the result are true? Select all that apply.",
+          "q": "You let the computer imitate a new line, with breakdowns at random moments. Management wants to know how many pieces the line will make per day. What is right? Select all that apply.",
           "kind": "all",
           "options": [
-            "One run with random breakdowns gives one possible outcome",
-            "One run is enough when the animation looks smooth",
-            "Many replications, often ten to thirty or more, show the spread",
-            "A management team that hears one number treats it as a rough estimate",
-            "A range is more honest than a single number"
+            "If you run the simulation once, you see one possible outcome",
+            "Running it once is enough when you imitate a whole week",
+            "If you run it ten to thirty times, you see the spread",
+            "If you give one number, management sees it as a rough estimate",
+            "“400 to 460 pieces” is more honest than “430 pieces”"
           ],
           "answers": [
-            "One run with random breakdowns gives one possible outcome",
-            "Many replications, often ten to thirty or more, show the spread",
-            "A range is more honest than a single number"
+            "If you run the simulation once, you see one possible outcome",
+            "If you run it ten to thirty times, you see the spread",
+            "“400 to 460 pieces” is more honest than “430 pieces”"
           ],
-          "why": "Each run is one possible outcome, so many replications are needed and the range is what you report. A management team that hears one number treats it as a promise, not as an estimate."
+          "why": "With breakdowns at random moments, every run gives another number, also when you imitate a whole week. After many runs (replications) you see how far they lie apart, and that range is what you report. A management team that hears one number sees it as a promise."
         },
         {
-          "q": "A client wants a 3D model of his plant that moves along live. You ask what he will decide with it. Nobody knows. What do you advise?",
+          "q": "A client wants a 3D model of his plant that moves along live. The money is there and the sensors are already in place. What do you ask him first?",
           "options": [
-            "Build it at once, because a live model pays back",
-            "First settle which choice it will improve",
-            "First make the 3D picture and then see",
-            "Wait until there are enough sensors in the plant"
+            "Which part of the plant he wants to see first",
+            "Which choice it will help him make better",
+            "Whether the sensors send a reading often enough",
+            "Who will keep the model up to date after the build"
           ],
-          "answer": "First settle which choice it will improve",
+          "answer": "Which choice it will help him make better",
           "why": "Such a model takes months of work and then upkeep. If you know it must help choose where an extra machine goes, for example, you build just that part, and often something simpler is enough. Without a decision everyone looks at it once and then no more."
         }
       ],

@@ -710,13 +710,13 @@ export default {
           q: "Op machine 4 is de oorzaak van een defect weggehaald en bewezen. Machine 5 en 6 zijn van hetzelfde type. Wat doe je daar?",
           hint: 'Machine 5 en 6 lijken op machine 4, maar zijn niet dezelfde. Wat weet je nog niet over die twee?',
           options: [
-            "Het 8D-rapport van machine 4 aan het bord voorlezen aan de operators",
-            "De klachtendata van de klant controleren voor machine 5 en 6",
-            "Nagaan of dezelfde oorzaak daar zit en de fix ook daar toepassen",
-            "De resultaten van de operators op de drie machines met elkaar vergelijken",
+            "De fix er meteen ook op zetten, want het type is gelijk",
+            "Afwachten of het defect daar ook opduikt, en dan ingrijpen",
+            "Eerst kijken of de oorzaak daar ook zit, en dan de fix toepassen",
+            "De operators waarschuwen dat ze op dit defect moeten letten",
           ],
-          answer: "Nagaan of dezelfde oorzaak daar zit en de fix ook daar toepassen",
-          why: "Machines van hetzelfde type hebben vaak dezelfde zwakke plek, dus de fout kan daar ook ontstaan. Kijk wel eerst: misschien zijn ze anders afgesteld of maken ze iets anders. Zo voorkom je dat je hetzelfde probleem later nog twee keer oplost.",
+          answer: "Eerst kijken of de oorzaak daar ook zit, en dan de fix toepassen",
+          why: "Machines van hetzelfde type hebben vaak dezelfde zwakke plek, dus de fout kan daar ook ontstaan. Kijk wel eerst: misschien zijn ze anders afgesteld of maken ze iets anders, en dan past de fix niet. Zo voorkom je dat je hetzelfde probleem later nog twee keer oplost.",
         },
         {
           q: "Een deel is bij het lassen fout gemaakt. Er volgden drie controles, maar het kwam toch bij de klant. Welke controle verbeter je, zodat een volgende fout minder ver komt?",
@@ -3104,13 +3104,13 @@ export default {
         {
           q: "Een operator ziet iets misgaan en trekt aan een koord om hulp te vragen. De lijn maakt een deel per minuut. Hoe snel moet de teamleider er zijn?",
           options: [
-            "Aan het eind van de dienst, na de ronde langs de lijn",
-            "Op het volgende weekoverleg van het team",
+            "Zodra er nog een fout deel van de lijn komt",
+            "Zodra de operator er zelf niet uitkomt",
             "Binnen een minuut of twee na de trek",
-            "Binnen een half uur na de trek",
+            "Binnen een kwartier na de trek",
           ],
           answer: "Binnen een minuut of twee na de trek",
-          why: "Met elke minuut komt er misschien een fout deel bij. En wie lang op hulp wacht, trekt de volgende keer niet meer. Een vuistregel is daarom een minuut of twee. Na een half uur is vaak al niet meer te zien waardoor het kwam. Zo’n koord heet een andon.",
+          why: "Met elke minuut komt er misschien een fout deel bij. Wachten tot je er nog een ziet is dus te laat, en na een kwartier zijn het er al vijftien. Wie lang op hulp wacht, trekt de volgende keer niet meer. Een vuistregel is daarom een minuut of twee. Zo’n koord heet een andon.",
         },
         {
           q: "Op een lijn loopt dezelfde handeling steeds uit. Je wilt het aanpakken zoals Toyota dat zou doen. Wie gaat ermee aan de slag, en hoe?",

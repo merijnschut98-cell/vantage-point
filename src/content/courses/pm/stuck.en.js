@@ -2902,15 +2902,15 @@ export default {
           "why": "Every message passes through your filter, so nobody hears the other directly and each picture is coloured."
         },
         {
-          "q": "Two department heads disagreed and you put the choice on one page to their boss. One of them now feels betrayed. What is the most likely cause?",
+          "q": "Two department heads disagreed. You put both options fairly on one page and discussed it with their boss. Still, one of the two is now angry with you. What probably went wrong?",
           "options": [
-            "You went to the boss before they had seen the page",
-            "You backed the choice honestly with numbers",
-            "You gave your advice separately, below the options",
-            "The boss was above both departments of the firm"
+            "You did not let them read the page first",
+            "You left your own advice off the page",
+            "You backed the options with numbers",
+            "You did not try for a compromise first"
           ],
-          "answer": "You went to the boss before they had seen the page",
-          "why": "What someone has not seen and approved feels like it happened behind their back. Escalating together prevents that."
+          "answer": "You did not let them read the page first",
+          "why": "What someone has not seen and approved feels like it happened behind their back, even when it is fair. So let both read the page, and take it to the boss together. Adding your own advice would not have solved that. It is allowed, as long as it stands apart from the options."
         }
       ],
       "practice": [
@@ -3650,15 +3650,15 @@ export default {
           "why": "This way you do not have to have a difficult conversation, and that is why it happens often. But meanwhile the time and money run out. If you say it now, the sponsor can still choose between making it smaller, giving help or stopping."
         },
         {
-          "q": "Your project’s status report has been green for weeks, but the goal keeps slipping away. What is this?",
+          "q": "Your project’s status report has been green for weeks. Meanwhile the delivery date has moved three times. What do you do first?",
           "options": [
-            "A sign that the project is on course",
-            "A watermelon: green outside, red inside",
-            "A delay in the status reporting of the project",
-            "A temporary dip that will recover by itself"
+            "Take the new date as the plan, so that green is right again",
+            "Find out why the date keeps moving, and report that honestly",
+            "Set the colour to red, so that people see the problem",
+            "Choose a later date, so that it does not move again"
           ],
-          "answer": "A watermelon: green outside, red inside",
-          "why": "The colour does not measure what is really happening. If it stays green while the goal slips away, it hides the problem."
+          "answer": "Find out why the date keeps moving, and report that honestly",
+          "why": "If the report stays green while the goal slips away, you have a watermelon: green outside, red inside. Red is more honest, but without a cause nobody knows what has to be done. And a new or later date changes the report, not the problem."
         },
         {
           "q": "Your project will no longer reach its goal. You have to tell the sponsor that things must change, but you are ashamed and put off the talk. What is the strongest argument to have it now?",

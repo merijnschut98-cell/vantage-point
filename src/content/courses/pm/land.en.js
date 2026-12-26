@@ -680,7 +680,7 @@ export default {
       said: 'What you hear in projects: “The standard is the standard. You don’t just go changing it.”',
       recall: [
         {
-          q: 'A project made changing over a machine shorter: from 40 to 30 minutes. Three months later it takes 38 minutes again, because shifts use their old way. What was forgotten after the project?',
+          q: 'A project made changing over a machine shorter: from 40 to 30 minutes. Three months later it takes 38 minutes again. Nothing about the machine has changed. What was probably forgotten after the project?',
           hint: 'Look at those three months: what was there for the shifts to fall back on?',
           options: [
             'Holding one more improvement round, with a sharper goal than 30 minutes',
