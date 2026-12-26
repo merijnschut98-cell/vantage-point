@@ -149,7 +149,7 @@ async function toTeach(root, n) {
 test('the strings exist in both languages', () => {
   for (const lang of ['nl', 'en']) { assert.ok(STRINGS[lang].whyLabel); }
   assert.equal(translator('nl')('whyLabel'), 'Waarom werkt het zo?');
-  assert.equal(translator('en')('whyLabel'), 'Why does it work this way?');
+  assert.equal(translator('en')('whyLabel'), 'Why is that?');
 });
 
 test('the why fold sits under the teach text and before the help; closed; the gist is bold again', async () => {
@@ -161,7 +161,7 @@ test('the why fold sits under the teach text and before the help; closed; the gi
   assert.ok(card, 'a teach screen');
   const why = card.querySelector('.why');
   assert.ok(why);
-  const kids = [...card.children].map((c) => c.className.split(' ')[0]);
+  const kids = [...card.children].flatMap((c) => (c.className === 'folds' ? [...c.children] : [c])).map((c) => c.className.split(' ')[0]);
   assert.ok(kids.indexOf('teach-text') < kids.indexOf('why'), `teach text before the why: ${kids}`);
   if (kids.includes('help')) assert.ok(kids.indexOf('why') < kids.indexOf('help'), `why before help: ${kids}`);
   const btn = why.querySelector('.why-btn');

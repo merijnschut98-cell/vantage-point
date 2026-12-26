@@ -5,7 +5,7 @@
 // comes from reviewOf() after the last step. All text goes into the page as text nodes.
 import { h } from './dom.js';
 import { ico } from './icons.js';
-import { reelPager } from './reelpager.js';
+import { reelPager, roomHeader } from './reelpager.js';
 import { swipeSeen, markSwipeSeen } from './guide.js';
 import { CASES, loadCase } from '../content/cases/index.js';
 import { metaOf, moduleOf } from '../content/courses/index.js';
@@ -43,15 +43,14 @@ export function renderCase(app, params, root) {
   const leave = () => (params.from ? app.go(...exitTarget(params)) : app.setSubject(meta.subject));
   const title = h('h1', { class: 'round-title', tabindex: '-1' }, meta.title[lang]);
   const main = h('main', { class: 'screen lesson case-screen' }, h('p', { class: 'muted loading' }, '…'));
-  root.append(
-    h('header', { class: 'top round-top' },
-      h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('close'), onclick: leave }, ico('x')),
-      title, h('div', {})),
-    main);
+  const header = h('header', { class: 'top round-top' },
+    h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('close'), onclick: leave }, ico('x')),
+    title, h('div', {}));
+  root.append(header, main);
   let stop = null;
 
   const message = (text, ...more) => {
-    main.classList.remove('reel-on');
+    main.className = 'screen lesson case-screen';
     main.replaceChildren(h('section', { class: 'card case-message' }, h('p', {}, text), ...more,
       h('button', { type: 'button', class: 'btn btn-quiet', onclick: leave }, t('backToCourse'))));
   };
@@ -300,11 +299,12 @@ export function renderCase(app, params, root) {
     function measure() {
       if (!pager || typeof pager.el.getBoundingClientRect !== 'function' || !main.style || typeof main.style.setProperty !== 'function') return;
       const top = pager.el.getBoundingClientRect().top + (window.scrollY || 0);
-      main.style.setProperty('--reel-offset', `${Math.round(top + 16)}px`);
+      main.style.setProperty('--reel-offset', `${Math.round(top)}px`);
     }
-    main.classList.add('reel-on');
+    main.className = 'screen lesson case-screen reel-on room';
     window.scrollTo(0, 0);
-    main.replaceChildren(place, pager.el);
+    const headBack = roomHeader(header, title, [place], measure);
+    main.replaceChildren(pager.el);
     pager.go(at, { instant: true });
     build(at);
     if (kinds[at] !== 'step') pager.lock(at, false); // the first card asks for the one-time swipe hint
@@ -313,7 +313,7 @@ export function renderCase(app, params, root) {
     if (typeof els[at].focus === 'function') els[at].focus({ preventScroll: true });
     const canListen = typeof window.addEventListener === 'function';
     if (canListen) window.addEventListener('resize', measure);
-    stop = () => { pager.destroy(); if (canListen) window.removeEventListener('resize', measure); };
+    stop = () => { pager.destroy(); headBack(); if (canListen) window.removeEventListener('resize', measure); };
   }
 
   loadCase(meta.id, lang, attempts[`${lang}|${meta.id}`] || 0).then((c) => {

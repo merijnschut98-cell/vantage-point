@@ -291,3 +291,22 @@ test('back: from an item to the list, from the list home, as the button says', a
   assert.deepEqual(app.went.at(-1), ['now', { packId: PACK }]);
   deck.stop();
 });
+
+test('the card is measured again when the window changes size, and no more once he left', async () => {
+  const on = new Map();
+  const had = [window.addEventListener, window.removeEventListener];
+  window.addEventListener = (type, fn) => on.set(type, fn);
+  window.removeEventListener = (type, fn) => { if (on.get(type) === fn) on.delete(type); };
+  try {
+    const { root, stop } = await render(makeApp(), { packId: PACK, itemId: 'i1' });
+    const main = root.querySelector('main');
+    const reel = root.querySelector('.reel');
+    const sets = [];
+    main.style.setProperty = (k, v) => sets.push([k, v]);
+    reel.getBoundingClientRect = () => ({ top: 97 });
+    on.get('resize')();
+    assert.deepEqual(sets, [['--reel-offset', '97px']]);
+    stop();
+    assert.equal(on.has('resize'), false);
+  } finally { [window.addEventListener, window.removeEventListener] = had; }
+});
