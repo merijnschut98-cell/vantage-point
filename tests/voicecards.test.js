@@ -100,7 +100,12 @@ test('"Record again" turns the card back; a new take turns it again', async () =
 test('a take too short to measure does not turn the card: it buzzes and says why', async () => {
   const w = world();
   env.samples = new Float32Array(SR / 4);
+  const make = URL.createObjectURL;
+  let kept = 0;
+  URL.createObjectURL = () => { kept++; return 'blob:fake/1'; };
   await take(w);
+  URL.createObjectURL = make;
+  assert.equal(kept, 0, 'nothing to listen back to, so nothing of the sound is kept');
   assert.ok(!w.isBack());
   assert.equal(w.face().querySelector('.notice').textContent, t('voiceTooShort'));
   assert.ok(w.vp.el.classList.contains('fc-buzz'));

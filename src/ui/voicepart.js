@@ -265,7 +265,7 @@ export function voicePart(app, { lessonId, part, onChange = () => {}, piece = fa
         result = { ...own.analysis, delays: own.delays };
       }
       dropUrl();
-      url = URL.createObjectURL(blob);
+      if (result) url = URL.createObjectURL(blob);
       analysis = result;
       if (result) {
         // Compared with his own earlier take of this same part (the same text or task), never another one.

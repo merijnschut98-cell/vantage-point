@@ -315,6 +315,7 @@ for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100
     await hide(page, 'hidden');
     check(await page.evaluate(() => window.__liveTracks) === 0, `${look.name}: the microphone is released when the app is hidden`);
     await hide(page, 'visible');
+    await page.waitForTimeout(600); // Record is back where Stop was: no tap at once
     await page.getByRole('button', { name: 'Opnemen' }).click();
     await page.locator('.voice-timer').waitFor();
     await page.waitForTimeout(4500);
