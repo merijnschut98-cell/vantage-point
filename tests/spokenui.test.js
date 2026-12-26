@@ -11,6 +11,8 @@ import { storedMedal, awardFlair } from '../src/core/flair.js';
 import { spokenRating, setSpoken } from '../src/core/spoken.js';
 
 installFakeDom();
+// Reduced motion: the card of the recording turns at once (ui/voicepart.js).
+window.matchMedia = (q) => ({ matches: /reduce/.test(q) });
 const { renderPiece, spokenRow } = await import('../src/ui/spokencheck.js');
 const { testResultCard } = await import('../src/ui/practicetest.js');
 

@@ -289,3 +289,22 @@ Only where he really has to choose. In plain Dutch, as they will be asked.
 16. The second swipe on the last card goes on; the first `MOVE_MS` on it are ignored, so a fast series of swipes does not leave the screen.
 17. The way on (`.round-next`) stands in the row of arrows of the last card, always in sight, and takes no tap in its first half second.
 18. Step 8: the browser helpers in `e2e/deck.mjs` (`toCard`, `seeCard`, `goOn`, `rate`) walk the cards; only the card on top can be tapped.
+
+**From step 8 (built), for step 9 and later:**
+
+19. `voicePart` is a card of its own already: `section.voice-part` > `.fc` > one `.fc-face` (front or back). The back shows when there is a take, or when he said it out loud; "Record again" turns it back. In `spokencheck.js` it turns by itself: card 1 of the final recording needs no voice code, only the deck around it. There is no reel card there yet, so only the face turns and the page does not scroll up.
+20. `piece: true` stores nothing and "Record again" clears the answers (unchanged). The part calls `onChange(done)`; unlock card 2 there.
+21. What the design asked for a reply ("one small card per line") is built inside the one card: the line that comes rises and the answered turn flips to "answered"; earlier lines stay above it (they are readable after each answer, also with `earFirst`). No second card system.
+22. `dropEarlyTaps(el, since)` in `flashcard.js` drops a pointer's tap in the first half second after buttons changed places; key presses pass. Use it for the situation's "Klaar" and the rating. `round.js` and `feedback.js` still have their own older copies.
+23. A take that comes to nothing (too short, half an exchange) does not turn the card: it buzzes and the front says why.
+24. Test files that drive a voice or drill card set `matchMedia` to reduced motion, else the back is there 510 ms later.
+25. `tests/voicestored.test.js` holds what a part stores and when it is done; step 9 should keep it green unchanged.
+26. On the deck, `.fc` inside the voice or drill card has no `perspective` (else Chrome paints icons and the take strip askew after the turn). The deck rules are `.reel-card ...`; step 9's deck needs the same if its card has another class. Browser steps wait for `.fc-back` and then 600 ms before they tap on it.
+
+**From the review of step 8:**
+
+27. A side belongs to what is on the card, not to `said`: after a too quiet take that he "said aloud", "Record again" and Record, the front with Stop must stay (`redo` stays on during the take). Test every way back to the front with a second take after it.
+28. A voice part has no live message "Opname loopt": it would be spoken into the microphone that measures his pauses. The focus goes to Stop, and that is what a screen reader says. A reply keeps its live region for the lines. (`round.js` still says it once.)
+29. `dropUrl()` also empties the audio player: a player that only loses its blob URL plays on under the next card.
+30. A button that comes where another stood without a turn (microphone refused or taken, a failed decode) sets `swapped`. Browser steps wait 600 ms there too.
+31. After "said aloud" without a take the quiet button reads "Zeg het nog eens".
