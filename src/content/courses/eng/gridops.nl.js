@@ -582,10 +582,10 @@ export default {
           why: 'Elke week liggen er vijf orders meer te wachten. Een nieuwe order sluit achteraan, dus hij wacht steeds langer dan de vorige. Dat stopt pas als er evenveel uitgaat als er binnenkomt.',
         },
         {
-          q: 'Een accountmanager wil een klant een datum geven voor zijn aansluitorder. Waar baseer je een eerlijke datum op?',
-          options: ['De gemeten doorlooptijd van vergelijkbare orders', 'De oude wettelijke termijn van 18 weken', 'De datum die de klant zegt nodig te hebben', 'De snelste order van vorig jaar'],
-          answer: 'De gemeten doorlooptijd van vergelijkbare orders',
-          why: 'Wat vergelijkbare orders echt duurden, zegt het meest over wat er nu weer gaat gebeuren. De snelste order was een uitzondering, en wat de klant wil verandert niets aan de drukte. Haal je de datum niet, dan belt hij straks om te vragen waar zijn aansluiting blijft.',
+          q: 'Een klant vraagt wanneer zijn aansluiting klaar is. Het is zwaarder werk dan de meeste orders, en het is dit jaar drukker dan vorig jaar. Waar baseer je een datum op die je waarschijnlijk haalt?',
+          options: ['Hoelang vergelijkbare orders de laatste kwartalen duurden', 'Hoelang een gemiddelde order vorig jaar duurde', 'Hoeveel uren werk er voor deze order zijn gepland', 'Hoeveel weken er zijn tot de klant stroom nodig heeft'],
+          answer: 'Hoelang vergelijkbare orders de laatste kwartalen duurden',
+          why: 'Een gemiddelde van alle orders telt veel lichter werk mee, uit een rustiger jaar. De geplande uren tellen het wachten tussen de stappen niet mee, en daar zit vaak de meeste tijd. Kies een datum die je in zo’n acht op de tien vergelijkbare gevallen haalt, dan hoeft de klant niet te bellen.',
         },
         {
           q: 'Een afdeling voor stroomaansluitingen verdrinkt in telefoontjes en mails. Sommige waren niet nodig geweest als het eerder goed was gegaan. Welke? Kies alle juiste antwoorden.',
@@ -595,10 +595,10 @@ export default {
           why: 'Dit heet faalvraag: werk dat alleen bestaat doordat iets eerder misging. Een klant die op tijd bericht krijgt, hoeft niet te bellen. Een klant die verhuist of groeit, heeft gewoon een nieuwe wens; dat werk hoort erbij.',
         },
         {
-          q: 'Het net heeft ruimte, maar de ploegen van de netbeheerder hebben meer klussen dan ze aankunnen. De netbeheerder kiest zelf welke klus eerst gaat. Waar moet hij zich dan aan houden?',
-          options: ['Aan de landelijke lijst: klussen bij ziekenhuizen gaan voor winkels en huizen', 'Aan gelijke behandeling: klanten in dezelfde situatie krijgen dezelfde regels', 'Aan de datum: wie het eerst heeft aangevraagd, is ook het eerst aan de beurt', 'Aan niets: hij mag ook de klant voor laten gaan die het hardst belt'],
-          answer: 'Aan gelijke behandeling: klanten in dezelfde situatie krijgen dezelfde regels',
-          why: 'De landelijke voorrangsregels zijn er voor als het nét vol is. Zijn de ploegen de bottleneck, dan heeft de netbeheerder meer ruimte: hij mag bijvoorbeeld klussen in één straat bundelen. Maar hij mag de ene klant niet zomaar voortrekken boven de andere.',
+          q: 'Het net heeft ruimte, maar de ploegen van een netbeheerder hebben te veel klussen. Hij wil klussen in dezelfde straat samen doen, ook als de ene klant later aanvroeg dan de andere. Waar moet hij zich dan aan houden?',
+          options: ['Aan de landelijke voorrang: een ziekenhuis gaat voor een winkel', 'Aan gelijke behandeling: dezelfde regel geldt voor alle klanten', 'Aan de volgorde: wie het eerst aanvroeg, wordt het eerst geholpen', 'Aan de omvang: de aansluiting met het meeste vermogen gaat voor'],
+          answer: 'Aan gelijke behandeling: dezelfde regel geldt voor alle klanten',
+          why: 'De landelijke voorrangsregels zijn er voor als het nét vol is, en hier heeft het ruimte. Zijn de ploegen de bottleneck, dan mag hij klussen per straat bundelen, als hij die regel voor iedereen toepast. Eén klant voortrekken omdat hij hard belt of groot is, mag niet.',
         },
       ],
       practice: [
@@ -1200,10 +1200,10 @@ export default {
           why: 'Liggen de klussen van een dag bij elkaar, dan verdwijnt het rijden zelf. Een app of een vroege start maakt dezelfde rit iets korter. Thuis starten scheelt alleen in de eerste en de laatste rit, niet tussen de klussen. De oplossing zit dus in de planning, niet bij de monteur.',
         },
         {
-          q: 'De regio wil op willekeurige momenten noteren wat monteurs aan het doen zijn, een multimomentopname. Monteurs zien dat als controle. Hoe pak je het aan?',
-          options: ['Als persoonlijke beoordeling per monteur voor het functioneringsgesprek', 'In het geheim, zodat de ploeg zich niet anders gaat gedragen', 'Met de ploeg, anoniem, gericht op obstakels en niet op mensen', 'Eerst bij de traagste ploegen, daar is de winst het grootst'],
-          answer: 'Met de ploeg, anoniem, gericht op obstakels en niet op mensen',
-          why: 'Je wilt weten waarom monteurs moeten wachten en zoeken, niet wie het langzaamst is. Doe je het in het geheim of per persoon, dan gaan mensen zich anders gedragen en klopt je meting niet. Help je ze aan een obstakel minder, dan doen ze de volgende keer graag mee.',
+          q: 'Een regio wil op willekeurige momenten noteren wat monteurs aan het doen zijn. Zo ziet ze hoeveel tijd er opgaat aan rijden, wachten en zoeken. De monteurs vrezen dat ze worden gecontroleerd. Hoe pak je het aan?',
+          options: ['Met de ploegleider, die daarna ieder apart helpt', 'Met een app, die ongemerkt meet wat ieder doet', 'Met de ploeg en zonder namen, gericht op obstakels', 'Met de snelste ploeg, als voorbeeld voor de rest'],
+          answer: 'Met de ploeg en zonder namen, gericht op obstakels',
+          why: 'Je wilt weten waar het werk op vastloopt, niet wie het langzaamst is. Meet je per persoon of ongemerkt, dan bevestig je hun vrees, gaan ze zich anders gedragen en klopt je meting niet. Een snelste ploeg als voorbeeld maakt er een wedstrijd van. Los met het eerste resultaat iets op wat hen ergert.',
         },
         {
           q: 'Een aannemer legt kabels voor een netbeheerder en wil dat zijn ploegen minder tijd verliezen met wachten. Alleen lukt hem dat niet: de netbeheerder moet meedoen. Waarom?',
@@ -1760,10 +1760,10 @@ export default {
       title: 'Leren van storingen',
       pre: [
         {
-          q: 'Klanten in een regio zitten dit jaar te lang zonder stroom. De netbeheerder kan maar een paar dingen aanpakken. Wat zoekt hij het eerst uit?',
-          options: ['Welke oorzaken en kabels de meeste minuten zonder stroom kosten', 'Welke oorzaken het vaakst voorkomen, van veel naar weinig', 'Welke kabels in de regio het oudst zijn', 'Hoeveel monteurs er ’s avonds en in het weekend klaarstaan'],
-          answer: 'Welke oorzaken en kabels de meeste minuten zonder stroom kosten',
-          why: 'Honderd kleine storingen met elk één huis kosten samen misschien minder dan één storing met duizend huizen. Wie op het aantal storingen stuurt, pakt dus makkelijk het verkeerde aan. De minuten wijzen de plek aan waar je de meeste ellende kunt voorkomen.',
+          q: 'Klanten in een regio zitten samen te veel minuten per jaar zonder stroom. De netbeheerder heeft geld voor twee verbeteringen en wil dat aantal minuten zo ver mogelijk omlaag brengen. Welke ranglijst maakt hij het eerst?',
+          options: ['Welke kabels en oorzaken de meeste minuten kosten', 'Welke kabels en oorzaken de meeste storingen geven', 'Welke kabels en verbindingen het oudst zijn', 'Welke kabels en stations de meeste klanten voeden'],
+          answer: 'Welke kabels en oorzaken de meeste minuten kosten',
+          why: 'Honderd storingen met elk één huis kosten samen misschien minder dan één storing met duizend huizen. Wie op het aantal storingen rangschikt, pakt dus makkelijk het verkeerde aan. Dat lijstje is wel handig om reparaties te plannen. Oud of veel klanten zegt nog niet dat er ook iets uitvalt.',
         },
       ],
       parts: [
@@ -2505,17 +2505,17 @@ export default {
           why: 'Congestiemanagement is een brug, geen eindpunt. Wordt het een excuus om de verzwaring uit te stellen, dan haalt de flexibiliteit op een zware winteravond de piek niet meer en wachten de klanten alsnog.',
         },
         {
-          q: 'In januari is het net elke avond urenlang te vol. In de zomer is dat soms maar één uur. De netbeheerder wil allebei oplossen met batterijen en fabrieken die even wachten. Waarom lukt dat in januari slechter?',
-          options: ['Een batterij raakt leeg, en een fabriek kan niet urenlang wachten', 'Zonnepanelen leveren in januari niets, dus een batterij blijft leeg', 'In januari mag een netbeheerder klanten niet om hulp vragen', 'In januari zijn er minder bedrijven op het net aangesloten'],
-          answer: 'Een batterij raakt leeg, en een fabriek kan niet urenlang wachten',
-          why: 'De meeste batterijen leveren een paar uur stroom, en een koelhuis kan zijn koeling even uitzetten maar niet een hele avond. En morgen begint het weer. Voor een korte piek is zulke hulp prima; voor lange winteravonden heb je uiteindelijk een zwaarder net nodig.',
+          q: 'In januari is het net elke avond urenlang te vol, in de zomer soms één uur. ’s Nachts is er altijd ruimte. De netbeheerder wil allebei oplossen met batterijen en fabrieken die even wachten. Waarom lukt dat in januari slechter?',
+          options: ['Een batterij raakt leeg, en een fabriek kan niet de hele avond wachten', 'Een batterij krijgt in januari te weinig zonnestroom om te laden', 'Klanten vragen in januari meer geld per keer dan in de zomer', 'Klanten gebruiken in januari minder, dus er valt weinig te schuiven'],
+          answer: 'Een batterij raakt leeg, en een fabriek kan niet de hele avond wachten',
+          why: 'De meeste batterijen leveren een paar uur stroom, en een koelhuis kan zijn koeling even uitzetten, maar niet een hele avond. En morgen begint het weer. Laden kan ’s nachts uit het net, dus aan de zon ligt het niet. Voor lange winteravonden heb je uiteindelijk een zwaarder net nodig.',
         },
         {
-          q: 'Op een zonnige middag leveren zonnepanelen in een gebied meer stroom dan de kabels kunnen afvoeren. De netbeheerder wil dat een grote batterij daar juist dan gaat laden. Waarom kan hij dat vragen met een capaciteitssturingscontract?',
+          q: 'Op een zonnige middag is er in een gebied te veel zonnestroom voor de kabels. De netbeheerder wil dat een grote batterij juist dan gaat laden. Hij gebruikt daarvoor een capaciteitssturingscontract. Waarom past dat contract hier?',
           hint: 'Ga eerst na wat een net met te veel invoeding ontlast. Houd daar dan elke optie naast.',
-          options: ['Omdat zo’n contract vooral bedoeld is voor huizen met zonnepanelen', 'Omdat hij met zo’n contract de batterij zelf op afstand bedient', 'Omdat hij daarmee ook om méér gebruik kan vragen, niet alleen om minder', 'Omdat zo’n contract de klant vooraan op de wachtlijst zet'],
-          answer: 'Omdat hij daarmee ook om méér gebruik kan vragen, niet alleen om minder',
-          why: 'Is er te veel stroom, dan helpt het als iemand in de buurt die stroom gebruikt. Met het gewone contract (CBC) kan de netbeheerder alleen vragen om onder een grens te blijven. Dit contract (CSC) werkt twee kanten op: minder als het druk is, meer als er te veel is.',
+          options: ['Hij mag de batterij daarmee zelf op afstand bedienen', 'Hij kan daarmee vragen om onder een grens te blijven', 'Hij kan daarmee ook vragen om méér te gebruiken', 'Hij mag de batterij daarmee eerder laten aansluiten'],
+          answer: 'Hij kan daarmee ook vragen om méér te gebruiken',
+          why: 'Is er te veel stroom, dan helpt het als iemand in de buurt die gebruikt. Met het gewone contract (CBC) vraagt de netbeheerder om onder een grens te blijven, en dat past bij een winteravond met te veel verbruik. Dit contract (CSC) werkt twee kanten op. De klant bedient zijn batterij zelf.',
         },
         {
           q: 'Een netbeheerder betaalt klanten om op drukke uren minder te gebruiken, zodat er nieuwe klanten bij kunnen. De directie wil één cijfer om te zien of dat iets oplevert. Welk cijfer kies je?',

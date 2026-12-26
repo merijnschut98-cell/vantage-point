@@ -582,10 +582,10 @@ export default {
           why: 'Every week five more orders are waiting. A new order joins at the back, so it waits longer than the one before. That only stops when as many go out as come in.',
         },
         {
-          q: 'An account manager wants to give a customer a date for the connection order. What do you base an honest date on?',
-          options: ['The measured lead time of similar orders', 'The old statutory term of 18 weeks', 'The date the customer says it needs', 'Last year’s fastest order'],
-          answer: 'The measured lead time of similar orders',
-          why: 'How long similar orders really took says the most about what will happen now. The fastest order was an exception, and what the customer wants does not change how busy it is. If you miss the date, he will call to ask where his connection is.',
+          q: 'A customer asks when his connection will be ready. It is heavier work than most orders, and this year is busier than last year. What do you base a date on that you will probably meet?',
+          options: ['How long comparable orders took in the last few quarters', 'How long an average order took last year', 'How many hours of work are planned for this order', 'How many weeks there are until the customer needs power'],
+          answer: 'How long comparable orders took in the last few quarters',
+          why: 'An average of all orders includes much lighter work, from a quieter year. The planned hours leave out the waiting between the steps, and that is often where most time goes. Choose a date that you meet in about eight out of ten comparable cases, and the customer will not have to call.',
         },
         {
           q: 'A department for power connections is drowning in calls and emails. Some would not have been needed if things had gone right earlier. Which ones? Select all that apply.',
@@ -595,10 +595,10 @@ export default {
           why: 'This is called failure demand: work that exists only because something went wrong earlier. A customer who hears from you in time does not need to call. A customer who moves or grows simply has a new wish; that work is part of the job.',
         },
         {
-          q: 'The grid has room, but the grid operator’s crews have more jobs than they can handle. The operator chooses which job goes first. What must it stick to?',
-          options: ['The national list: jobs at hospitals go before shops and homes', 'Equal treatment: customers in the same situation get the same rules', 'The date: whoever applied first also gets their turn first', 'Nothing: it may also put first the customer who calls the loudest'],
-          answer: 'Equal treatment: customers in the same situation get the same rules',
-          why: 'The national priority rules are for when the grid itself is full. If the crews are the bottleneck, the operator has more freedom: it may bundle jobs in one street, for example. But it may not simply favour one customer over another.',
+          q: 'The grid has room, but a grid operator\'s crews have too many jobs. It wants to do jobs in the same street together, even if one customer applied later than another. What must it stick to in that choice?',
+          options: ['The national priority: jobs at a hospital go before a shop', 'Equal treatment: the same rule applies to all customers', 'The order of arrival: who applied first is helped first', 'The size: the connection with the most power goes first'],
+          answer: 'Equal treatment: the same rule applies to all customers',
+          why: 'The national priority rules are for when the grid itself is full, and here it has room. If the crews are the bottleneck, it may combine jobs per street, as long as it applies that rule to everybody. Favouring one customer because he calls a lot or is large is not allowed.',
         },
       ],
       practice: [
@@ -1200,10 +1200,10 @@ export default {
           why: 'If the jobs of one day lie close together, the driving itself disappears. An app or an early start makes the same drive slightly shorter. Starting from home only saves on the first and last drive, not between jobs. So the solution is in the planning, not with the technician.',
         },
         {
-          q: 'The region wants to note at random moments what technicians are doing, known as work sampling. Technicians see it as being checked up on. How do you go about it?',
-          options: ['As a personal assessment per technician for the performance review', 'Secretly, so the crew does not change its behaviour', 'With the crew, anonymously, aimed at obstacles and not at people', 'First at the slowest crews, where the gain is biggest'],
-          answer: 'With the crew, anonymously, aimed at obstacles and not at people',
-          why: 'You want to know why technicians have to wait and search, not who is slowest. If you do it in secret or per person, people behave differently and your measurement is wrong. If you take away an obstacle for them, they will gladly join in next time.',
+          q: 'A region wants to note at random moments what technicians are doing. That shows how much time goes into driving, waiting and searching. The technicians fear that they are being checked on. How do you go about it?',
+          options: ['With the crew leader, who then gives personal help', 'With an app that measures unnoticed what people do', 'With the crew and without names, looking at obstacles', 'With the fastest crew, as an example for the rest'],
+          answer: 'With the crew and without names, looking at obstacles',
+          why: 'You want to know where the work gets stuck, not who is slowest. If you measure per person or unnoticed, you confirm their fear, they behave differently and your measurement is wrong. A fastest crew as the example turns it into a contest. Use the first result to solve something that annoys them.',
         },
         {
           q: 'A contractor lays cables for a grid operator and wants his crews to lose less time waiting. He cannot do it on his own: the grid operator has to join in. Why?',
@@ -1760,10 +1760,10 @@ export default {
       title: 'Learning from outages',
       pre: [
         {
-          q: 'Customers in a region are without power for too long this year. The grid operator can tackle only a few things. What does it find out first?',
-          options: ['Which causes and cables cost the most minutes without power', 'Which causes occur most often, from many to few', 'Which cables in the region are the oldest', 'How many technicians are on call in the evening and at weekends'],
-          answer: 'Which causes and cables cost the most minutes without power',
-          why: 'A hundred small outages of one home each may cost less together than one outage of a thousand homes. So whoever steers on the number of outages easily tackles the wrong thing. The minutes point to the place where you can prevent the most trouble.',
+          q: 'Together, customers in a region spend too many minutes a year without power. The grid operator has money for two improvements and wants to bring that number of minutes down as far as possible. Which ranking does it make first?',
+          options: ['Which cables and causes cost the most minutes', 'Which cables and causes give the most outages', 'Which cables and joints are the oldest', 'Which cables and stations feed the most customers'],
+          answer: 'Which cables and causes cost the most minutes',
+          why: 'A hundred outages with one house each may together cost less than one outage with a thousand houses. So ranking by the number of outages easily makes you tackle the wrong thing. That list is handy for planning repairs. Old or many customers does not tell you that anything actually fails.',
         },
       ],
       parts: [
@@ -2505,17 +2505,17 @@ export default {
           why: 'Congestion management is a bridge, not a destination. If it becomes an excuse to postpone the reinforcement, the flexibility no longer covers the peak on a heavy winter evening and customers wait after all.',
         },
         {
-          q: 'In January the grid is too full for hours every evening. In summer it is sometimes only one hour. The grid operator wants to solve both with batteries and factories that wait a while. Why does that work less well in January?',
-          options: ['A battery runs empty, and a factory cannot wait for hours', 'Solar panels supply nothing in January, so a battery stays empty', 'In January a grid operator may not ask customers for help', 'In January fewer companies are connected to the grid'],
-          answer: 'A battery runs empty, and a factory cannot wait for hours',
-          why: 'Most batteries supply power for a few hours, and a cold store can switch off its cooling for a while but not for a whole evening. And tomorrow it starts again. For a short peak such help is fine; for long winter evenings you need a heavier grid in the end.',
+          q: 'In January the grid is too full for hours every evening, in summer sometimes for an hour. Nights have room. The grid operator wants to use batteries and factories that pause for both. Why does that help less in January?',
+          options: ['A battery runs empty, and a factory cannot wait the whole evening', 'A battery gets too little solar power in January to charge', 'Customers ask more money per time in January than in summer', 'Customers use less in January, so there is little to shift'],
+          answer: 'A battery runs empty, and a factory cannot wait the whole evening',
+          why: 'Most batteries supply power for a few hours, and a cold store can switch off its cooling for a while, but not a whole evening. And tomorrow it starts again. Charging can be done from the grid at night, so the sun is not the problem. For long winter evenings you need a heavier grid in the end.',
         },
         {
-          q: 'On a sunny afternoon solar panels in an area supply more power than the cables can carry away. The grid operator wants a large battery there to charge at that very moment. Why can he ask that with a capacity steering contract?',
+          q: 'On a sunny afternoon there is too much solar power in an area for the cables. The grid operator wants a large battery to charge right then. It uses a capacity steering contract (CSC). Why does that fit here?',
           hint: 'First work out what would relieve a grid with too much fed into it. Then check each option against that.',
-          options: ['Because such a contract is meant mainly for homes with solar panels', 'Because with such a contract it operates the battery remotely itself', 'Because it can ask for more use with it too, not only for less', 'Because such a contract puts the customer at the front of the queue'],
-          answer: 'Because it can ask for more use with it too, not only for less',
-          why: 'If there is too much power, it helps if someone nearby uses it. With the ordinary contract (CBC in Dutch) the grid operator can only ask to stay under a limit. This contract (CSC) works both ways: less when it is busy, more when there is too much.',
+          options: ['It lets the operator control the battery remotely itself', 'It lets the operator ask to stay below a limit', 'It lets the operator also ask for more to be used', 'It lets the operator connect the battery sooner'],
+          answer: 'It lets the operator also ask for more to be used',
+          why: 'If there is too much power, it helps when someone nearby uses it. With the ordinary contract (CBC) the grid operator asks to stay below a limit, and that suits a winter evening with too much demand. This contract (CSC) works both ways. The customer operates the battery itself.',
         },
         {
           q: 'A grid operator pays customers to use less at busy hours, so that new customers can join. The board wants one figure to see whether that yields anything. Which figure do you choose?',

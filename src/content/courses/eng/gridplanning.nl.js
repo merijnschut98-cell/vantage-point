@@ -595,11 +595,11 @@ export default {
       said: 'Wat engineers zeggen: “Op de momentopname is hij rood, maar in de tijdreeks zit hij maar een paar uur per jaar boven de grens. Dat lossen we eerst met slim laden op.”',
       recall: [
         {
-          q: 'Een computer rekent 1.000 mogelijke winters door, en geeft voor elke winter de zwaarste belasting van een kabel. De planner kiest zijn kabel op het 95e percentiel daarvan. Wat betekent dat?',
+          q: 'Een computer rekent 1.000 mogelijke winters door en geeft voor elke winter de hoogste belasting van een kabel. De planner kiest de kabel op het 95e percentiel daarvan. Wat betekent dat getal?',
           hint: 'Zet de 1.000 winters in gedachten op een rij van licht naar zwaar. Waar staat de gekozen winter?',
-          options: ['In 950 van de 1.000 winters blijft de belasting onder dat getal', 'Het is het gemiddelde van de 950 zwaarste winters', 'Het is de zwaarste winter, met 5% eraf gehaald', 'In 950 van de 1.000 winters is de kabel te zwaar belast'],
-          answer: 'In 950 van de 1.000 winters blijft de belasting onder dat getal',
-          why: 'Zet de 1.000 uitkomsten op een rij van laag naar hoog en loop naar nummer 950. In één op de twintig winters komt de belasting er dus toch boven. Dat risico neemt de planner bewust, want een kabel voor de allerzwaarste winter is veel duurder.',
+          options: ['In 950 van de 1.000 winters blijft de belasting eronder', 'In 50 van de 1.000 winters blijft de belasting eronder', 'In een gewone winter zit de belasting er 95% van de tijd onder', 'In de zwaarste winter zit de belasting er 5% boven'],
+          answer: 'In 950 van de 1.000 winters blijft de belasting eronder',
+          why: 'Zet de 1.000 uitkomsten op een rij van laag naar hoog en loop naar nummer 950. In één op de twintig winters komt de belasting er dus toch boven. Hoeveel uur dat dan duurt, zegt dit getal niet. De planner neemt het risico bewust, want een kabel voor de allerzwaarste winter is veel duurder.',
         },
         {
           q: 'Een boer wil zonnepanelen op een grote schuur aan het eind van een lange kabel. Een planner zoekt uit hoeveel zonnestroom er nog bij kan. Wat bepaalt dat? Kies alle juiste antwoorden.',
@@ -1165,10 +1165,10 @@ export default {
       title: 'Risicogestuurd ontwerpen: wanneer N-1 loslaten',
       pre: [
         {
-          q: 'Een extra kabel kost € 2 miljoen. Zonder die kabel is er een kleine kans dat een wijk in de winter dagenlang te weinig stroom heeft. Hoe besluit je of je hem legt?',
-          options: ['Je legt hem, want dagenlang te weinig stroom is onacceptabel', 'Je legt hem niet, want zo’n kleine kans kun je vergeten', 'Je wacht tot de oude kabel veertig jaar oud is', 'Je legt het risico per jaar in euro’s naast de kosten per jaar'],
-          answer: 'Je legt het risico per jaar in euro’s naast de kosten per jaar',
-          why: '“Onacceptabel” en “kleine kans” klinken allebei redelijk, maar zo praat je langs elkaar heen. Reken je de kans maal de schade om naar euro’s per jaar, dan kun je dat naast de kosten van de kabel leggen. En je kunt laten zien wat er achter je keuze zit.',
+          q: 'Een extra kabel kost €2 miljoen. Zonder die kabel is er een kleine kans dat een wijk dagenlang te weinig stroom heeft. De een vindt dat onacceptabel, de ander vindt de kans te klein. Welke vergelijking helpt jullie besluiten?',
+          options: ['De schade van één zo’n uitval naast de prijs van de kabel', 'De kans op uitval hier naast de kans in andere wijken', 'De prijs van deze kabel naast die van de vorige kabel', 'Het risico per jaar in euro’s naast de kosten per jaar'],
+          answer: 'Het risico per jaar in euro’s naast de kosten per jaar',
+          why: 'Je collega’s kijken elk naar de helft: de een naar de schade, de ander naar de kans. Kans maal schade geeft euro’s per jaar, en die leg je naast de kabelkosten per jaar. Alleen de schade van één uitval laat de kans weg, en dan lijkt bijna iedere kabel de moeite waard.',
         },
       ],
       parts: [
@@ -1253,9 +1253,9 @@ export default {
       recall: [
         {
           q: 'Eens in de vijftig jaar valt een station misschien een paar dagen uit. Een planner wil dat risico uitdrukken in euro’s per jaar. Wat vermenigvuldigt hij met elkaar?',
-          options: ['De stroom die klanten missen, het aantal klanten en het aantal uren', 'De kosten van de reparatie en het aantal getroffen klanten', 'De kans per jaar, de stroom die klanten missen en wat die waard is', 'De kosten van een oplossing en het aantal jaren dat die meegaat'],
+          options: ['De kans per jaar, het aantal klanten en de uren zonder stroom', 'De stroom die klanten missen, wat die waard is en de herstelduur', 'De kans per jaar, de stroom die klanten missen en wat die waard is', 'De kans per jaar, de prijs van een reservestation en zijn levensduur'],
           answer: 'De kans per jaar, de stroom die klanten missen en wat die waard is',
-          why: 'Kans maal schade, daar gaat het om. Eens in de vijftig jaar is een kans van 2% per jaar. Missen klanten voor € 5 miljoen aan stroom, dan is het risico € 100.000 per jaar. Zonder de kans erbij weet je alleen hoe erg één keer is.',
+          why: 'Eens in de vijftig jaar is een kans van 2% per jaar. Missen klanten voor €5 miljoen aan stroom, dan is het risico €100.000 per jaar. Met klanten en uren weet je hoeveel mensen er last van hebben, maar nog geen euro’s. Zonder de kans weet je hoe erg één keer is.',
         },
         {
           q: 'Een netbeheerder overweegt een tweede kabel tegen storingen. Die kost omgerekend € 100.000 per jaar. Wanneer is hij dat geld waard?',
@@ -1271,10 +1271,10 @@ export default {
           why: 'Een megawattuur stroom kopen kost maar een fractie daarvan. Hem missen kost veel meer: machines staan stil en mensen kunnen niet werken. Het precieze getal uit 2022 is € 68.887. Het heet de VOLL (value of lost load), en netbeheerders bepalen ermee of extra reserve zijn geld waard is.',
         },
         {
-          q: 'Een netbeheerder wil een groot station op het hoogspanningsnet van 110 kilovolt bouwen zonder reservetransformator. Uit zijn berekening blijkt dat het risico klein is, en het scheelt miljoenen. Waarom mag dat niet zomaar?',
-          options: ['Je mag een risico volgens de wet niet in euro’s uitdrukken', 'Een transformator is na een storing meestal binnen een dag vervangen', 'De landelijke netbeheerder ontwerpt deze stations zelf', 'De wet eist hier reserve, en een uitzondering moet je aanvragen'],
-          answer: 'De wet eist hier reserve, en een uitzondering moet je aanvragen',
-          why: 'Van zo’n station hangt soms een hele stad af. Daarom eist de wet hier N-1: valt er één onderdeel uit, dan mag de stroom hooguit even wegblijven. Een eigen rekensom verandert dat niet. Heeft de netbeheerder een goede reden, dan kan hij de toezichthouder om een ontheffing vragen.',
+          q: 'Een netbeheerder wil een groot station op het net van 110 kilovolt bouwen zonder reservetransformator. Volgens zijn eigen berekening is het risico klein, en het scheelt miljoenen. Waarom mag dat niet zomaar?',
+          options: ['De wet schrijft voor met welk bedrag hij het risico berekent', 'De wet laat dit besluit over aan de landelijke netbeheerder', 'De wet vraagt eerst een tweede berekening door een ander', 'De wet eist hier reserve, tenzij hij een ontheffing krijgt'],
+          answer: 'De wet eist hier reserve, tenzij hij een ontheffing krijgt',
+          why: 'Van zo’n station hangt soms een hele stad af. Daarom eist de wet hier N-1: valt er één onderdeel uit, dan mag de stroom hooguit even wegblijven. Een betere berekening verandert dat niet. Heeft hij een goede reden, dan kan hij de toezichthouder om een ontheffing vragen. Op lagere spanningen mag hij meer zelf afwegen.',
         },
         {
           q: 'Een netbeheerder wil weten of een reservekabel zijn geld waard is. Zet de stappen op volgorde.',
@@ -1296,10 +1296,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Een reservekabel is zijn geld waard als je rekent met het bedrag dat de toezichthouder noemt per megawattuur stroom die klanten missen. Met het lagere bedrag van de netbeheerder zelf net niet. Wat zet je in het voorstel aan de directie?',
-          options: ['De uitkomst met het hoge bedrag, want dat is het veiligst', 'Beide uitkomsten, en welk bedrag bij welke uitkomst hoort', 'De uitkomst met het lage bedrag, want dat is het goedkoopst', 'De uitkomst met het gemiddelde van de twee bedragen'],
-          answer: 'Beide uitkomsten, en welk bedrag bij welke uitkomst hoort',
-          why: 'Hangt het besluit aan één aanname, dan moet de directie dat weten. Laat je maar één uitkomst zien, dan heb jij de keuze al voor ze gemaakt. Een gemiddelde lijkt eerlijk, maar verbergt juist dat het antwoord omslaat.',
+          q: 'Een reservekabel loont als je rekent met het bedrag dat de toezichthouder noemt voor stroom die klanten missen. Met het lagere bedrag dat jullie zelf gebruiken, loont hij net niet. Wat zet je in het voorstel aan de directie?',
+          options: ['De uitkomst met het officiële bedrag van de toezichthouder', 'Beide uitkomsten, met het bedrag dat bij elke uitkomst hoort', 'De uitkomst met het bedrag dat jullie bij andere kabels gebruiken', 'De uitkomst met het gemiddelde van deze twee bedragen'],
+          answer: 'Beide uitkomsten, met het bedrag dat bij elke uitkomst hoort',
+          why: 'Voor elk van de twee bedragen valt iets te zeggen, en juist daarom hangt het besluit aan die keuze. Laat je één uitkomst zien, dan heb jij die keuze al voor de directie gemaakt. Een gemiddelde lijkt eerlijk, maar verbergt dat het antwoord omslaat. Gaven beide bedragen hetzelfde antwoord, dan was één genoeg.',
         },
       ],
       situation: {
@@ -1949,10 +1949,10 @@ export default {
           why: 'Van een project van een jaar is de ploeg misschien een paar weken buiten bezig. Werkt die 20% sneller, dan scheelt dat dagen. Halveer je het wachten op een vergunning, materiaal of een verbeterde tekening, dan scheelt het maanden.',
         },
         {
-          q: 'Waarom kunnen vroege afspraken met gemeenten, zoals plekken voor stations reserveren in nieuwe wijken, de bouw van het net jaren versnellen?',
-          options: ['Omdat locatie en vergunningen vaak langer duren dan bouwen', 'Omdat gemeenten het bouwen van het station zelf betalen', 'Omdat de KLIC-melding daardoor niet meer nodig is', 'Omdat standaardontwerpen dan niet meer hoeven te worden toegepast'],
-          answer: 'Omdat locatie en vergunningen vaak langer duren dan bouwen',
-          why: 'Een plek voor een MS-station of onderstation vinden kan langer duren dan het bouwen, en gemeenten beslissen over de ruimte. Daarom schelen vroege afspraken jaren.',
+          q: 'In een wijk die nog gebouwd moet worden, is over een paar jaar een transformatorstation nodig. Het ontwerp is standaard en het materiaal ligt klaar. Waarom ga je nu al met de gemeente praten?',
+          options: ['Een plek en vergunning krijgen duurt vaak langer dan bouwen', 'De gemeente weet het best hoeveel stroom de wijk gaat gebruiken', 'De gemeente regelt voor jou waar andere kabels in de grond liggen', 'De gemeente betaalt mee als het station bij de wijk hoort'],
+          answer: 'Een plek en vergunning krijgen duurt vaak langer dan bouwen',
+          why: 'De gemeente beslist over de ruimte. Is de wijk eenmaal ingetekend, dan is er vaak geen plek meer en zoek je jaren. Een standaardontwerp helpt daar niet tegen. Hoeveel stroom er nodig is, reken je zelf uit, en de ligging van andere kabels vraag je op met een KLIC-melding.',
         },
         {
           q: 'Een ontwerp voor een nieuwe kabel is klaar. Welke stappen moet het nog door voordat er stroom door de kabel loopt? Kies alle juiste antwoorden.',
@@ -1964,12 +1964,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Een regio wil volgend jaar 1.200 klussen laten bouwen. Aannemers kunnen er 1.300 aan, maar de werkvoorbereiders krijgen er zo’n 765 klaar: 30% van hun klussen komt terug voor herstel. Wat is de beste eerste actie?',
+          q: 'Een regio wil 1.200 klussen bouwen. Aannemers kunnen er 1.300 aan, de eigen werkvoorbereiders krijgen er 765 klaar: 30 procent komt terug door verkeerde netgegevens en gewijzigde ontwerpen. Aannemers gebruiken dezelfde gegevens. Wat is de beste eerste actie?',
           kind: 'best',
-          options: ['Extra aannemers inhuren om de 1.300 klussen te halen', 'De grootste oorzaken van herstelwerk zoeken en aanpakken', 'De werkvoorbereiders sneller laten werken met minder controle', 'De 1.200 klussen vrijgeven en zien wat er gebeurt'],
-          answer: 'De grootste oorzaken van herstelwerk zoeken en aanpakken',
-          close: 'Extra aannemers inhuren om de 1.300 klussen te halen',
-          why: 'De voorbereiding is de smalste stap, dus extra ploegen buiten wachten alleen maar langer. Minder herstelwerk geeft diezelfde voorbereiders tijd terug, zonder nieuwe mensen. Aannemers inhuren is goed als het werk buiten de smalste stap is en er klussen klaarliggen.',
+          options: ['Standaardklussen door aannemers laten voorbereiden', 'De oorzaken van het terugkomen zoeken en wegnemen', 'Extra aannemers inhuren om achterstand in te lopen', 'Klussen eerder vrijgeven en stukken later nasturen'],
+          answer: 'De oorzaken van het terugkomen zoeken en wegnemen',
+          close: 'Standaardklussen door aannemers laten voorbereiden',
+          why: 'De voorbereiding is de smalste stap, en die verliest veel tijd aan overdoen. Neem je de oorzaak weg, dan komt er tijd vrij zonder nieuwe mensen. Aannemers laten voorbereiden is een goede tweede stap, maar nu krijgen zij dezelfde verkeerde gegevens. Meer ploegen of halve klussen geven alleen wachten in het veld.',
         },
         {
           q: 'Een ploeg gaat een kabel leggen. Vooraf en achteraf gebeurt er van alles. Welk vakwoord past bij welke situatie?',
@@ -2621,10 +2621,10 @@ export default {
           why: 'In het derde jaar kost uitstel meer dan het bespaart. Dat je in de eerste jaren iets overhield, verandert daar niets aan: elk jaar langer wachten kost dan geld. Bouwen duurt jaren, dus begin op tijd. Hoe vol de kabel is, zegt niets over wat goedkoper is.',
         },
         {
-          q: 'Een netbeheerder betaalt klanten om op drukke avonden minder stroom te gebruiken. In de wijk komen steeds meer warmtepompen. Waarom wordt dat betalen ieder jaar duurder?',
-          options: ['Het is vaker en langer te druk, dus hij heeft meer hulp nodig', 'De toezichthouder verhoogt de vergoeding ieder jaar een beetje', 'De batterijen van de klanten slijten en moeten worden vervangen', 'De klanten krijgen er genoeg van en vragen ieder jaar meer'],
-          answer: 'Het is vaker en langer te druk, dus hij heeft meer hulp nodig',
-          why: 'Eerst ging het om tien avonden van een uur, daarna om veertig avonden van drie uur. Elke keer moet er iemand worden betaald. Daarom is dit meestal een oplossing voor een paar jaar, en bereid je de nieuwe kabel alvast voor.',
+          q: 'Een netbeheerder betaalt klanten om op drukke avonden minder stroom te gebruiken. Het bedrag per keer ligt vijf jaar vast. Er komen steeds meer warmtepompen in de wijk. Waarom stijgt de rekening toch ieder jaar?',
+          options: ['Het is vaker en langer te druk, dus hij roept meer hulp in', 'De stroom zelf wordt duurder, dus de klanten rekenen dat door', 'De klanten leveren minder, dus hij moet anderen erbij zoeken', 'De kabel slijt sneller, dus hij moet hem vaker laten nakijken'],
+          answer: 'Het is vaker en langer te druk, dus hij roept meer hulp in',
+          why: 'Eerst ging het om tien avonden van een uur, daarna om veertig avonden van drie uur. Iedere keer wordt er iemand betaald, ook al is het bedrag per keer gelijk. Daarom is dit meestal een oplossing voor een paar jaar, en bereid je de nieuwe kabel alvast voor.',
         },
         {
           q: 'Een netbeheerder stelt een zwaardere kabel uit. In plaats daarvan gebruiken klanten op drukke uren minder stroom (flex). Wat zet je klaar voor als ze dat een keer niet doen? Kies alle juiste antwoorden.',
@@ -2642,10 +2642,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Klanten betalen om minder stroom te gebruiken (flex) is nu goedkoper dan een zwaardere kabel. Over drie jaar is het duurder, en een kabel vraagt jaren voorbereiding. Wat is de beste planning?',
-          options: ['Over drie jaar beginnen met de kabel, als flex te duur wordt, en dan snel bouwen', 'De flex blijven verlengen tot de zwaardere kabel niet meer nodig is', 'De kabel schrappen, omdat flex nu goedkoper is, en verder niets regelen', 'Nu voorbereiden, zodat de kabel er over drie jaar ligt, met een noodplan voor de flex'],
-          answer: 'Nu voorbereiden, zodat de kabel er over drie jaar ligt, met een noodplan voor de flex',
-          why: 'Wacht je tot flex te duur is, dan betaal je die hoge prijs nog jaren door terwijl de kabel wordt voorbereid. Het noodplan is er voor als klanten in die drie jaar een keer niet leveren.',
+          q: 'Klanten betalen om op drukke uren minder stroom te gebruiken, is nu goedkoper dan een zwaardere kabel. Over drie jaar is het duurder, want de wijk groeit. Een kabel voorbereiden en leggen duurt drie jaar. Wat is de beste planning?',
+          options: ['Over drie jaar met de kabel beginnen, als hij goedkoper is', 'Nu met betalen stoppen, en de kabel met spoed laten leggen', 'Volgend jaar opnieuw rekenen, als de groei duidelijker is', 'Nu de kabel voorbereiden, en klanten betalen tot hij er ligt'],
+          answer: 'Nu de kabel voorbereiden, en klanten betalen tot hij er ligt',
+          why: 'Begin je pas als de kabel goedkoper is, dan betaal je nog drie jaar de hoge rekening. Opnieuw rekenen is verstandig als de groei onzeker is, maar kost hier een jaar. Stoppen laat de kabel nu overbelast raken. Maak ook een noodplan voor als klanten een keer niet leveren.',
         },
       ],
       situation: {

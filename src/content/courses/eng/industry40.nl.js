@@ -719,15 +719,15 @@ export default {
       "title": "Datakwaliteit managen: regels, oorzaken en ISO 8000",
       "pre": [
         {
-          "q": "Het productiesysteem (MES) van een fabriek levert elke maand foute gegevens. Analisten verbeteren die in Excel, twee dagen lang, voor het maandrapport. Wat is de grootste zwakte van deze aanpak?",
+          "q": "Analisten verbeteren elke maand foute gegevens uit het productiesysteem van een fabriek in Excel. Een collega kijkt alles na en het maandrapport is op tijd klaar. Nu wil de planning deze gegevens gebruiken. Wat is de zwakte van deze aanpak?",
           "options": [
-            "Excel kan de hoeveelheid data uit een MES niet aan",
-            "De analisten mogen data uit het MES niet aanpassen",
-            "Het maandrapport komt daardoor twee dagen later bij de managers aan",
-            "Dezelfde fouten komen terug, want bij de bron verandert niets"
+            "Het rapport komt te laat om er nog op te sturen",
+            "Er sluipen nieuwe fouten in door het werk in Excel",
+            "De analisten missen kennis van het productiesysteem",
+            "De planning krijgt dezelfde foute gegevens weer binnen"
           ],
-          "answer": "Dezelfde fouten komen terug, want bij de bron verandert niets",
-          "why": "De correctie zit alleen in dat ene Excel-bestand. In het productiesysteem blijft het misgaan, bijvoorbeeld omdat een keuze in de lijst onduidelijk is. Volgende maand staan dezelfde fouten er weer, en elk ander rapport heeft ze ook. Zoek dus uit waar de fout ontstaat."
+          "answer": "De planning krijgt dezelfde foute gegevens weer binnen",
+          "why": "De verbetering zit alleen in dat ene Excel-bestand. In het productiesysteem verandert niets, dus elk ander gebruik begint weer met de foute gegevens. Fouten door het overtypen in Excel zijn een echt gevaar, maar hier kijkt een collega alles na. Zoek dus uit waar de fout ontstaat."
         }
       ],
       "parts": [
@@ -834,27 +834,27 @@ export default {
           "why": "Elke controle haalt er weer een paar weg. Laten ze 96%, 94% en 90% door, dan blijft 0,96 × 0,94 × 0,90 over: zo’n 81%. Dat is minder dan de 90% van de zwakste. Drie percentages die los goed lijken, geven dus samen toch een rapport met gaten."
         },
         {
-          hint: 'Hij kijkt naar een cijfer in het rapport en twijfelt. Wat zou hij over de data erachter willen weten?',
-          "q": "Een manager twijfelt of hij een Power BI-rapport kan vertrouwen. Bij het rapport staat een scorekaart datakwaliteit. Wat ziet hij daarop?",
+          hint: 'Kijk per cijfer in het rapport welke gegevens ervoor nodig zijn.',
+          "q": "Naast een rapport over stilstand staat een scorekaart datakwaliteit. Van de stops heeft 99 procent een begin- en eindtijd, en 62 procent een reden. Een manager vraagt welke cijfers uit het rapport hij kan gebruiken. Wat zeg je?",
           "options": [
-            "Welk deel van de records elke controleregel doorstaat",
-            "Het aantal supporttickets over het MES deze maand",
-            "Een lijst van de Power BI-rapporten en wie ze geopend heeft",
-            "Hoe vaak het rapport de afgelopen maand is vernieuwd"
+            "De totale stilstand wel, de verdeling over redenen nog niet",
+            "De verdeling over redenen wel, de totale stilstand nog niet",
+            "Allebei wel, want gemiddeld is de score van de data hoog genoeg",
+            "Allebei nog niet, want één van de twee controles scoort te laag"
           ],
-          "answer": "Welk deel van de records elke controleregel doorstaat",
-          "why": "Staat er dat maar 82% van de stops een reden heeft, dan weet de manager dat hij voorzichtig moet zijn met de grafiek van stopredenen, terwijl de totale stilstand misschien wel klopt. Hoe vaak een rapport vernieuwd of geopend is, zegt niets over de vraag of de cijfers kloppen."
+          "answer": "De totale stilstand wel, de verdeling over redenen nog niet",
+          "why": "Voor de totale stilstand heb je alleen begin en eind nodig, en die zijn er bijna altijd. Voor de verdeling heb je de reden nodig, en die mist bij ruim een derde. Een gemiddelde score verbergt dat verschil. Het hele rapport afkeuren zou kloppen als ook de tijden ontbraken."
         },
         {
-          "q": "In een weekrapport staan steeds foute stopredenen. Een analist herstelt ze elke maandag in Power BI, in een kwartier. Daarna klopt het rapport. Wat helpt op de lange duur het meest?",
+          "q": "Een vuistregel zegt: een fout voorkomen kost 1, later herstellen 10, ermee leven 100. Een collega rekent in zijn businesscase daarom met een besparing van 90 procent op het herstelwerk. Wat zeg je?",
           "options": [
-            "Het herstel automatisch laten lopen, dan kost het geen tijd meer",
-            "De operators een bericht sturen over het kiezen van de reden",
-            "Uitzoeken waarom iemand aan de machine de foute reden kiest",
-            "Het herstelde rapport delen, zodat iedereen dezelfde cijfers heeft"
+            "Dat mag, want zulke regels komen uit metingen bij veel bedrijven",
+            "Dat mag, als hij de kosten van leven met fouten ook optelt",
+            "De richting klopt, maar het bedrag moet hij hier zelf meten",
+            "De richting klopt niet, want herstellen kost vaak minder tijd"
           ],
-          "answer": "Uitzoeken waarom iemand aan de machine de foute reden kiest",
-          "why": "In de bron blijven de redenen fout, en een ander rapport laat ze gewoon weer zien. Automatisch herstellen verstopt dat alleen beter. Misschien past de lijst niet, of staat het scherm te ver weg. Los je dat één keer op, dan kloppen alle rapporten. Een bericht om op te letten helpt vaak maar even."
+          "answer": "De richting klopt, maar het bedrag moet hij hier zelf meten",
+          "why": "De 1-10-100-regel laat zien dat voorkomen meestal goedkoper is, maar de getallen zijn een illustratie en geen meting. Tel dus hoeveel uren het herstel hier kost en wat betere invoer vraagt. In een gesprek over waarom je bij de bron begint, is de regel wel bruikbaar."
         },
         {
           "q": "Een temperatuursensor bevriest en blijft 72,0 °C sturen, wat binnen het geldige bereik valt. Welke controle vangt dat?",
@@ -868,15 +868,15 @@ export default {
           "why": "72,0 °C is een nette waarde: een getal, binnen de grenzen, en niet dubbel. Aan één meting zie je dus niets. Pas als je naar de tijd kijkt, valt het op: een echte temperatuur beweegt altijd een beetje. Blijft hij een uur exact gelijk, dan is de sensor verdacht."
         },
         {
-          "q": "Je koopt een bestand met gegevens over onderdelen: naam, maat, materiaal. De leverancier zegt dat het ISO 8000 volgt, een norm voor de kwaliteit van data. Wat heeft de fabriek daar vooral aan?",
+          "q": "Een fabriek koopt een bestand met onderdelen. De leverancier volgt ISO 8000, een norm voor datakwaliteit. Het bestand laat zich zo inlezen, maar later klopt de maat van een bout niet. Wat mocht de fabriek van de norm verwachten?",
           "options": [
-            "De belofte dat er in het bestand geen fouten meer zitten",
-            "Een certificaat dat de fabriek volgens de wet nodig heeft",
-            "Gegevens in een vaste vorm, die haar eigen systeem kan inlezen",
-            "Een programma dat foute gegevens in rapporten herstelt"
+            "Dat de maten vooraf met de echte onderdelen zijn vergeleken",
+            "Dat de leverancier een foute maat binnen een vaste tijd herstelt",
+            "Dat gegevens zo beschreven zijn dat een ander systeem ze begrijpt",
+            "Dat het bestand door een onafhankelijke partij is goedgekeurd"
           ],
-          "answer": "Gegevens in een vaste vorm, die haar eigen systeem kan inlezen",
-          "why": "Schrijft de ene partij “roestvast staal” en de andere “RVS 304”, dan herkent een systeem niet dat het hetzelfde is. De norm legt vast hoe je zoiets beschrijft en uitwisselt. Of de ingevulde maat klopt, moet je nog steeds zelf controleren."
+          "answer": "Dat gegevens zo beschreven zijn dat een ander systeem ze begrijpt",
+          "why": "De norm legt vast hoe je onderdelen beschrijft en uitwisselt. Zonder zo’n afspraak schrijft de één “roestvast staal” en de ander “RVS 304”, en herkent een systeem niet dat het hetzelfde is. Of een ingevulde maat klopt, moet je nog steeds zelf nakijken. Hersteltijden spreek je af in het contract."
         },
         {
           "q": "Een scorekaart laat zien hoe goed de data van een fabriek zijn. Wat zorgt dat mensen er ook echt iets aan hebben? Kies alle juiste antwoorden.",
@@ -1664,15 +1664,15 @@ export default {
       "title": "Alerts zonder alertmoeheid",
       "pre": [
         {
-          "q": "Een onderhoudsteam krijgt zo’n 300 automatische alertmails per week van het dataplatform. Wat gebeurt er meestal na een maand?",
+          "q": "Een onderhoudsteam krijgt 300 automatische alertmails per week. Bij de meeste hoeft niemand iets te doen. De eerste week opende het team ze allemaal, na een maand nog maar een paar. Welk risico is nu het grootst?",
           "options": [
-            "De alerts worden binnen het uur opgepakt",
-            "Het team vraagt om nog meer soorten alerts in het systeem",
-            "Mensen filteren ze naar een map en lezen ze niet meer",
-            "Het aantal storingen in de fabriek daalt sterk"
+            "Het team is te veel uren kwijt aan het lezen",
+            "Het team grijpt in waar dat niet nodig is",
+            "Het team mist de mail waar wel haast bij is",
+            "Het team vraagt om nog meer soorten alerts"
           ],
-          "answer": "Mensen filteren ze naar een map en lezen ze niet meer",
-          "why": "Driehonderd per week zijn er zo’n zestig per werkdag. Bij de meeste hoeft niemand iets te doen, dus leert het team dat je ze kunt overslaan. Dan mis je ook die ene die wel telt. Minder meldingen, met bij elke een duidelijke actie, helpt beter dan nog een kleur erbij."
+          "answer": "Het team mist de mail waar wel haast bij is",
+          "why": "Het team heeft geleerd dat je de mails kunt overslaan, en slaat dan ook die ene over die telt. Tijdverlies en onnodig ingrijpen spelen als mensen nog wel alles lezen. Minder alerts, met bij elke een duidelijke actie, helpt meer dan een oproep om beter te lezen."
         }
       ],
       "parts": [
@@ -1767,26 +1767,26 @@ export default {
       "said": "Wat de onderhoudsleider zegt: “Als alles een alert is, is niets een alert. Geef me er drie per dag die ik niet kan negeren.”",
       "recall": [
         {
-          "q": "Een dataplatform stuurt in een week 1.260 alerts naar een fabriek die drie diensten per dag en zeven dagen per week draait. Wat doet die hoeveelheid met de ontvangers?",
-          "why": "Verdeeld over de diensten zijn het er zo’n zestig per dienst, veel meer dan iemand leest. Mensen filteren ze weg, en de ene echte alert raakt tussen de rest zoek.",
+          "q": "In de controlekamer geldt een richtlijn: zo’n één alarm per 10 minuten per operator. Nu wil het datateam diezelfde operators mailen bij elke afwijking. Het team zegt: “Voor mails geldt die richtlijn niet.” Wat antwoord je?",
+          "why": "De richtlijn is voor alarmen geschreven, maar de reden erachter geldt ook hier: iemand die te veel meldingen krijgt, leest ze niet meer. Dan mist hij ook de ene die telt. De ploegleider erbij zetten lost dat niet op. Kan een melding echt wachten, dan hoort ze in een dagoverzicht en niet in een aparte mail.",
           "options": [
-            "Mensen lezen ze, want meer alerts houden hen alert",
-            "Niemand kan er zoveel per dienst lezen, dus de belangrijke verdrinkt",
-            "De hoeveelheid doet minder ter zake dan de kleur van de e-mails",
-            "Het aantal is prima zolang de e-mails maar naar een grote verzendlijst gaan"
+            "“Dat klopt, want een mail mag langer wachten dan een alarm.”",
+            "“Let toch op het aantal, want ook mails kosten hun aandacht.”",
+            "“Dat klopt, zolang de mails niet over veiligheid gaan.”",
+            "“Stuur ze ook naar de ploegleider, want dan mist niemand iets.”"
           ],
-          "answer": "Niemand kan er zoveel per dienst lezen, dus de belangrijke verdrinkt"
+          "answer": "“Let toch op het aantal, want ook mails kosten hun aandacht.”"
         },
         {
-          "q": "Een systeem kan het onderhoudsteam een alert sturen: een melding die mensen in hun werk onderbreekt. Wanneer is dat terecht?",
+          "q": "Een alert onderbreekt mensen in hun werk. Het onderhoudsteam wil één soort alert over de koelpompen instellen; de rest komt in het dagrapport. Welke situatie verdient de alert?",
           "options": [
-            "Als zo veel mogelijk mensen hem tegelijk krijgen",
-            "Als de melding rood is en hard klinkt",
-            "Als hij een KPI naast het doel laat zien",
-            "Als iemand er nu iets mee kan en moet doen"
+            "Een pomp haalt dit uur net zijn doel voor energieverbruik niet",
+            "Een pomp trilt al een jaar iets meer dan de pomp ernaast",
+            "Een pomp trilde vorige maand een uur buiten zijn normale grens",
+            "Een pomp trilt sinds een uur buiten zijn normale grens"
           ],
-          "answer": "Als iemand er nu iets mee kan en moet doen",
-          "why": "Vraag bij elke melding: wat moet iemand nu doen? Is er geen antwoord, dan is het informatie en hoort het op een dashboard, waar je kijkt als het uitkomt. Rood of luid maakt een melding niet belangrijker, en meer ontvangers maakt dat iedereen denkt dat een ander het oppakt."
+          "answer": "Een pomp trilt sinds een uur buiten zijn normale grens",
+          "why": "Hier is nu iets veranderd, en iemand kan en moet er nu iets mee. Trilling van vorige maand is voorbij: dat zoek je rustig uit. Een vast verschil met de buurpomp is voor deze pomp normaal. Een gemist doel zegt waar je wilt zijn, niet dat er iets stuk gaat."
         },
         {
           "q": "Het team stelt de drempel voor een nieuwe alert in. Waar hoort die waarde meestal vandaan te komen?",
@@ -2689,48 +2689,48 @@ export default {
       "said": "Wat engineers zeggen: “De sensoren zijn het goedkope deel. Het dure deel is zorgen dat mensen elke dag iets met de data doen.”",
       "recall": [
         {
-          "q": "Een platformlicentie betaal je per machine per maand, terwijl de sensoren je één keer koopt. Waarom hoort de licentie vanaf het begin in de businesscase?",
-          "why": "Een licentie van €120 per machine per maand is €36.000 per jaar voor 25 machines, elk jaar opnieuw. Over drie tot vijf jaar kan dat meer worden dan de sensoren.",
+          "q": "Een platform kost sensoren, één keer, en maandelijks een licentie per machine. In jaar één is de licentie een derde van de sensoren. De directie vraagt wat vijf jaar gebruik kost. Een collega laat de licentie weg. Wat zeg je?",
+          "why": "De sensoren betaal je één keer, de licentie elk jaar opnieuw. Na drie jaar is er al evenveel aan licentie betaald als aan sensoren. Dat de post op een IT-budget staat, maakt voor het bedrijf niets uit: het geld gaat er toch uit. Wie op jaar één let, onderschat haar juist.",
           "options": [
-            "Het is eenmalig zoals de sensoren, dus een jaarlijkse regel is niet nodig",
-            "Ze komt jaarlijks terug, dus over meerdere jaren kan ze de hardware overtreffen",
-            "Ze wordt uit het IT-budget betaald, dus valt buiten het project",
-            "Ze wordt in de loop der jaren goedkoper, dus kan ze aan het begin nog wegblijven"
+            "Dat kan, want de directie beslist nu over de aankoop",
+            "Dat kan niet, want na vijf jaar is de licentie de grootste post",
+            "Dat kan, want de licentie hoort bij de lopende kosten van IT",
+            "Dat kan niet, want het eerste jaar is voor een project het duurst"
           ],
-          "answer": "Ze komt jaarlijks terug, dus over meerdere jaren kan ze de hardware overtreffen"
+          "answer": "Dat kan niet, want na vijf jaar is de licentie de grootste post"
         },
         {
-          "q": "Een project bespaart 300 draaiuren per jaar op een machine die toch al uren over heeft. De machine remt de lijn niet af. In de businesscase moet staan wat dat in geld oplevert. Wat tel je mee?",
+          "q": "Een project bespaart 300 draaiuren per jaar op een machine die de lijn niet afremt. De operator blijft in dienst, maar hoeft op zaterdag niet meer over te werken. Wat tel je in de businesscase als baat?",
           "options": [
-            "300 uur keer de winst die de hele lijn per uur maakt",
-            "Alleen kosten die echt wegvallen, of stuks die je extra verkoopt",
-            "Niets, want uren kun je nu eenmaal niet in geld uitdrukken",
-            "300 uur keer wat de machine per uur kostte bij aanschaf"
+            "De winst die de lijn in 300 uur maakt",
+            "Het overwerk dat niet meer betaald wordt",
+            "Het loon van de operator over 300 uur",
+            "De kostprijs van de machine over 300 uur"
           ],
-          "answer": "Alleen kosten die echt wegvallen, of stuks die je extra verkoopt",
-          "why": "De lijn maakt geen stuk meer, want een andere machine bepaalt het tempo. De loonkosten blijven ook gelijk, tenzij er bijvoorbeeld overwerk vervalt. Pas als er echt een rekening lager wordt of je meer verkoopt, is het geld. Op de machine die het tempo bepaalt was het anders geweest."
+          "answer": "Het overwerk dat niet meer betaald wordt",
+          "why": "Een baat telt als er echt geld bijkomt of een rekening vervalt. Hier vervalt het overwerk. De winst van de lijn zou tellen als deze machine het tempo bepaalde en je de extra stuks verkocht. Het gewone loon en de machine kosten nog evenveel als eerst."
         },
         {
-          "q": "Na drie maanden moet de directie beslissen of een pilot wordt opgeschaald. Wat maakt de pilot daarvoor bruikbaar?",
+          "q": "Een pilot op de traagste machine van de lijn is na drie maanden volgens plan gestopt. De stilstand is nu 8 procent en de operators zijn tevreden. Toch kan de directie niet beslissen over opschalen. Wat ontbrak vooraf?",
           "options": [
-            "De makkelijkste machine kiezen zodat de pilot zeker slaagt",
-            "De einddatum open laten zodat de pilot kan groeien",
-            "Een nulmeting en succescriteria, vooraf afgesproken",
-            "Een apart testnetwerk dat later niet gebruikt wordt"
+            "Een machine die er voor de hele lijn toe doet",
+            "Een vaste datum waarop de pilot zou eindigen",
+            "Een nulmeting en een afspraak over welke daling genoeg is",
+            "Een plan om de operators bij de pilot te betrekken"
           ],
-          "answer": "Een nulmeting en succescriteria, vooraf afgesproken",
-          "why": "Stel dat de stilstand na drie maanden 8% is. Is dat goed? Dat weet je alleen als je de stand van vóór de pilot kent en vooraf hebt afgesproken welke daling genoeg is. Anders kan iedereen de uitkomst een succes noemen, en beslist er niemand. De makkelijkste machine zegt weinig over de rest."
+          "answer": "Een nulmeting en een afspraak over welke daling genoeg is",
+          "why": "Is 8 procent goed? Dat weet je pas als je de stand van vóór de pilot kent en vooraf afsprak welke daling genoeg is. De andere drie horen ook bij een goede pilot, maar die waren er: hij draaide op de traagste machine, stopte op tijd en de operators deden mee."
         },
         {
-          "q": "Een project wil gegevens uit de machinebesturingen (PLC’s) naar de cloud sturen. Niemand mag daardoor vanaf internet bij de machines kunnen komen. Hoe leg je die verbinding?",
+          "q": "Een project wil gegevens uit de machinebesturingen naar de cloud sturen. Er mag geen directe weg van internet naar de machines ontstaan, ook niet als een laptop op kantoor besmet raakt. Welke verbinding kies je?",
           "options": [
-            "Via een tussennetwerk dat de data doorgeeft, met een firewall aan beide kanten",
-            "Via een eigen 4G-router per besturing (PLC), los van het kantoornetwerk",
-            "Via het kantoornetwerk, met de besturingen erop zodat IT ze kan beheren",
-            "Rechtstreeks, zonder wachtwoorden op de besturingen zodat de koppeling makkelijk is"
+            "Een tussennetwerk met een firewall aan beide kanten",
+            "Een beveiligde tunnel van de cloud naar de besturingen",
+            "Een aansluiting op het kantoornetwerk achter de firewall",
+            "Een eigen 4G-router per besturing, los van kantoor"
           ],
-          "answer": "Via een tussennetwerk dat de data doorgeeft, met een firewall aan beide kanten",
-          "why": "De machines zetten hun gegevens in het tussennetwerk (een DMZ) en de cloud haalt ze daar op. Zo is er geen rechtstreekse weg van internet naar een besturing. Een 4G-router maakt juist zo’n weg, en op het kantoornetwerk kan één besmette laptop al bij de machines."
+          "answer": "Een tussennetwerk met een firewall aan beide kanten",
+          "why": "De machines zetten hun gegevens in het tussennetwerk (een DMZ) en de cloud haalt ze daar op. Een tunnel naar de besturing en een 4G-router maken juist een directe weg, hoe goed versleuteld ook: wie daar binnenkomt, kan een machine laten bewegen. Via kantoor kan één besmette laptop al bij de besturingen."
         },
         {
           "q": "Een fabriek gaat op de vloer met machinedata werken. Wat helpt om dat te laten slagen? Kies alle juiste antwoorden.",
@@ -3668,38 +3668,38 @@ export default {
         },
         {
           hint: 'Een spreadsheet rekent met gemiddelden. Wanneer doet de werkelijkheid iets heel anders dan het gemiddelde?',
-          "q": "Je wilt weten hoeveel een nieuwe lijn gaat maken. Een spreadsheet rekent met gemiddelden. Een simulatie speelt de lijn na, stuk voor stuk, met storingen en wachtrijen erbij. Wanneer is die simulatie haar extra werk het meest waard?",
+          "q": "Een spreadsheet rekent met gemiddelden. Een simulatie speelt een lijn stuk voor stuk na, met storingen en wachtrijen. Dat kost weken extra werk. Van deze vier lijnen zijn goede data. Bij welke is de simulatie dat werk het meest waard?",
           "options": [
-            "Als de lijn uit één machine met een vaste snelheid bestaat",
-            "Als de directie een mooi plaatje van de lijn wil zien",
-            "Als machines op elkaar wachten en vaak even stilvallen",
-            "Als er over snelheid en storingen nog geen data zijn"
+            "Eén machine met een vaste snelheid die vaak stilvalt",
+            "Vier machines met zoveel voorraad ertussen dat ze zelden wachten",
+            "Vier machines met weinig ruimte ertussen die vaak stilvallen",
+            "Vier machines met weinig ruimte ertussen die zelden stilvallen"
           ],
-          "answer": "Als machines op elkaar wachten en vaak even stilvallen",
-          "why": "Staat machine 2 stil, dan loopt de ruimte ervoor vol en moet machine 1 ook stoppen. Zo’n kettingreactie verdwijnt in een gemiddelde, dus de spreadsheet belooft te veel. Bij één machine met vaste snelheid klopt de spreadsheet prima. Zonder data heeft ook een simulatie niets om na te spelen."
+          "answer": "Vier machines met weinig ruimte ertussen die vaak stilvallen",
+          "why": "Valt hier één machine stil, dan loopt de ruimte ervoor vol en stopt ook de vorige. Zo’n kettingreactie verdwijnt in een gemiddelde. Bij één machine, bij grote voorraden of bij zeldzame storingen komt de spreadsheet dicht genoeg in de buurt. Storingen alleen zijn dus niet genoeg: ze moeten elkaar raken."
         },
         {
-          "q": "Een team heeft jullie lijn nagebouwd in een simulatie. Het wil daarmee voorspellen wat een extra machine oplevert. Hoe ga je eerst na of je het model kunt vertrouwen?",
+          "q": "Een team bouwde jullie lijn na in een simulatie, om te voorspellen wat een extra machine oplevert. De aannames zijn al met de operators doorgenomen. Wat doe je voordat je de voorspelling gelooft?",
           "options": [
-            "Je laat het de huidige lijn naspelen en vergelijkt met de echte productie",
-            "Je bekijkt of de 3D-animatie op de machines van de lijn lijkt",
-            "Je controleert of het in een bekend simulatiepakket is gebouwd",
-            "Je vraagt of de leverancier het al bij andere fabrieken heeft gebruikt"
+            "De huidige lijn laten naspelen en met de echte productie vergelijken",
+            "De nieuwe lijn dertig keer laten draaien en de spreiding bekijken",
+            "De nieuwe lijn laten narekenen met gemiddelden in een spreadsheet",
+            "De makers vragen bij welke andere lijnen hun model goed voorspelde"
           ],
-          "answer": "Je laat het de huidige lijn naspelen en vergelijkt met de echte productie",
-          "why": "Van de huidige lijn weet je de uitkomst al. Komt het model daar op een paar procent na op uit, dan mag je het ook iets nieuws vragen. Zit het er ver naast, dan is de voorspelling over de extra machine ook niets waard, hoe echt de animatie ook lijkt."
+          "answer": "De huidige lijn laten naspelen en met de echte productie vergelijken",
+          "why": "Van de huidige lijn weet je de uitkomst al. Komt het model daar binnen een paar procent op uit, dan mag je het iets nieuws vragen. Vaak draaien is ook nodig, maar dat toont de spreiding van het model, niet of het op jullie lijn lijkt. Een ander model zegt evenmin iets over dit model."
         },
         {
-          hint: 'Virtueel betekent: nog zonder het echte ding. Wat moet er bij inbedrijfstelling getest worden?',
-          "q": "Een nieuwe lijn wordt nog gebouwd, maar het besturingsprogramma is al klaar. De bouwer gebruikt virtuele inbedrijfstelling. Wat doet hij dan?",
+          hint: 'Wat is er nu al klaar, en waar is de klant bang voor?',
+          "q": "Een nieuwe lijn staat over twee maanden in de hal. Het besturingsprogramma is al af. De klant is bang dat de machines bij de opstart in de verkeerde volgorde bewegen. Welk gebruik van een computermodel helpt nu het meest?",
           "options": [
-            "De klant via video laten tekenen voor de oplevering",
-            "Vooraf uitrekenen hoeveel stroom de lijn gaat gebruiken",
-            "Operators met een VR-bril laten oefenen op hun nieuwe werkplek",
-            "Het programma uitproberen op een nagebootste lijn"
+            "De productie naspelen met storingen en voorraden ertussen",
+            "De meetwaarden van sensoren live naast het model leggen",
+            "De machines in 3D in de hal zetten om de ruimte te meten",
+            "De besturing alvast een nagebootste lijn laten bedienen"
           ],
-          "answer": "Het programma uitproberen op een nagebootste lijn",
-          "why": "Het programma stuurt eerst een lijn aan die alleen in de computer bestaat. Vergeet het bijvoorbeeld een klep te sluiten, dan merk je dat op het scherm en niet met een botsing in de hal. De opstart in de fabriek gaat daardoor sneller, maar testen op de echte lijn blijft nodig."
+          "answer": "De besturing alvast een nagebootste lijn laten bedienen",
+          "why": "Dit heet virtuele inbedrijfstelling: beweegt er iets te vroeg, dan zie je dat op het scherm en niet als botsing in de hal. Testen op de echte lijn blijft nodig. De productie naspelen past bij de vraag hoeveel de lijn haalt. Live meetwaarden zijn er pas als de lijn draait."
         },
         {
           "q": "Je laat de computer een nieuwe lijn nabootsen, met storingen op willekeurige momenten. De directie wil weten hoeveel stuks de lijn per dag gaat maken. Wat klopt? Kies alle juiste antwoorden.",
