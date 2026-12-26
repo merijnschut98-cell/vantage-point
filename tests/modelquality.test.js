@@ -69,7 +69,7 @@ test('band: the limits are worked out from the nominal size, the zones follow', 
   const nodes = nodesOf(id);
   has(nodes, '7,8', '8,0', '8,2', '0,4 mm');
   has(nodesOf(id, 'en'), '7.8', '8.0', '8.2', '0.4 mm');
-  const [field] = ofClass(nodes, 'mc-cell-on', 'rect');
+  const [field] = ofClass(nodes, 'mc-go', 'rect');
   const [low, high] = ofClass(nodes, 'mc-stop').map((n) => n.attrs.x1);
   near(field.attrs.x, low); near(field.attrs.x + field.attrs.width, high);
   near(ofClass(nodes, 'mc-dash', 'line')[0].attrs.x1, (low + high) / 2);

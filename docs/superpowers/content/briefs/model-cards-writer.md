@@ -4,7 +4,7 @@
 2. In the micro lesson, in nl and en: `model: { id, after }`, `after` the number of the teach block (from 0) or `'example'`. Take the block after which everything on both sides of the card has been explained; a model explained over two blocks or two micro lessons comes after the last.
 3. Labels are the lesson's own words, the words its questions use too, in both languages. Read the lesson's questions before you name a part.
 4. The example on the back stands on its own: no "the plant" or "step 3" from a card he has not read yet.
-5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
+5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below; full) and `src/ui/modelquality.js` (quality, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
 6. Limits: 10 labels, 3 to 5 parts of 18 words, example 35, description 30. Aim lower: at 360 px the back should need little scrolling.
 7. `by` with a `source` you opened, or `own: true`. A disputed maker or a much misread model: say so on the card.
 8. `seeModel` passes the checker but shows nothing yet; do not use it until the line "Model: ..." is built.
@@ -33,3 +33,17 @@
 | `timeline` | Three zones, the middle one in numbered days, one bar a line | `zones` (3 of { `label` L, `slots` }); `bars` [{ `from`, `to` in slots, `label` L }] | `eng.improve.kaizen.shape` |
 | `ladder` | Steps down, a dashed temporary box beside some | `steps` (at most 9 of { `mark` text, `label` L }); `aside` { `from`, `to` in steps from 0, `label` L } | `eng.improve.8d.steps` |
 | `sieve` | Funnel to the point of cause, 5 whys below | `wide`, `steps` (2 L), `place`, `whys`, `root` L | `eng.improve.breakdown.gap` |
+
+## Data of the shapes in `modelquality.js`
+
+Numbers are written with a comma in Dutch and a point in English by the shape itself; give them as numbers, never as text. A number that follows from another one is worked out.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `bells` | Two equal bells between two limits, the second one moved | `limits` (standard deviations from the middle to a limit, at least 4), `shift`; `lsl`, `usl`, `short`, `long` L; what is left is worked out | `eng.quality.sigma.shift` |
+| `choice` | Tree of two questions, four outcomes | `branches` (2 of { `label` L, `leaves` (2 of { `when`, `label` L }) }) | `eng.quality.chartchoice.tree` |
+| `legs` | One problem, two ladders with the same question on every step | `top`, `why` L; `times` (3 to 5); `legs` (2 of { `head`, `end` L }) | `eng.quality.eightd.whys` |
+| `band` | Ruler with the tolerance band; unequal tolerances put the nominal off the middle | `nominal`, `plus`, `minus`, `digits`, `unit`; `name`, `lsl`, `usl`, `field`, `out` L | `eng.quality.tolerance.nominal` |
+| `corner` | Two tolerances end to end, and as the sides of a right angle, on one scale | `sides` (2 numbers, the short one at least half of the long one), `digits`, `unit`; `worst`, `rss` L | `eng.quality.stackup.rss` |
+| `histos` | Three histograms between the same two limits | `panels` (3 of { `label` L, `bars` (counts above 0, at least 7, as many in each) }); `lsl`, `usl`, `x` L | `eng.quality.datatools.histogram` |
+| `zones` | Traffic light over the tolerance, with the stop rules | `red`, `yellow`, `green`, `lsl`, `usl`, `half`, `then` L; `stops` [{ `signs` red, yellow or green, `label` L }] | `eng.quality.spcpractice.precontrol` |

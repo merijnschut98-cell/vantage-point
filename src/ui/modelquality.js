@@ -90,7 +90,7 @@ export function band(m, L) {
   const wide = m.plus + m.minus;
   const X = (v) => a + ((b - a) * (v + m.minus)) / wide;
   const [y, h] = [64, 66];
-  const out = [rect(2, y, a - 2, h, 'mc-lost', 0), rect(b, y, 298 - b, h, 'mc-lost', 0), rect(a, y, b - a, h, 'mc-cell-on', 0)];
+  const out = [rect(2, y, a - 2, h, 'mc-lost', 0), rect(b, y, 298 - b, h, 'mc-lost', 0), rect(a, y, b - a, h, 'mc-go', 0)];
   out.push(...text(150, y + h + 72, L(m.field), { width: 200, cls: 'mc-b' }), ...text(150, y + h + 92, `${num(L, wide, m.digits)} ${m.unit}`, { cls: 'mc-b' }));
   for (const x of [34, 266]) out.push(...small(x, y + h / 2, L(m.out), { width: 60 }));
   for (const x of [a, b]) out.push(line(x, y - 16, x, y + h + 10, 'mc-stop'));
