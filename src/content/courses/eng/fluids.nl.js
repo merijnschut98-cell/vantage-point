@@ -933,8 +933,8 @@ export default {
         },
         {
           q: 'Een frequentieregelaar laat een pomp langzamer draaien als er minder water nodig is. Je wilt schatten hoeveel stroom dat per jaar bespaart. Welk gegeven heb je het hardst nodig?',
-          options: ['Hoeveel stroom de motor volgens het typeplaatje vraagt', 'Hoeveel uur per jaar de pomp hoeveel water moet geven', 'Hoeveel m³ de pomp per jaar bij elkaar verplaatst', 'Hoeveel water de pomp volgens het ontwerp kan geven'],
-          answer: 'Hoeveel uur per jaar de pomp hoeveel water moet geven',
+          options: ['Hoeveel stroom de motor volgens het typeplaatje vraagt', 'Hoe de vraag naar water over de uren van het jaar verdeeld is', 'Hoeveel m³ de pomp per jaar bij elkaar verplaatst', 'Hoeveel water de pomp volgens het ontwerp kan geven'],
+          answer: 'Hoe de vraag naar water over de uren van het jaar verdeeld is',
           why: 'Op vol debiet bespaart de regelaar niets. De winst komt uit de uren waarin de pomp langzamer kan. Het totaal per jaar verbergt dat: duizend rustige uren en een paar volle kunnen hetzelfde totaal geven als een pomp die altijd half draait. Zo’n lijst met uren per debiet heet een belastingprofiel.',
         },
         {

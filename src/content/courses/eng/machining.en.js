@@ -2433,10 +2433,10 @@ export default {
           why: 'The file in CAM is the original, and the mistake is still in there. For a new order the company makes code from it again. So always pass a fix at the machine on to the programmer.',
         },
         {
-          q: 'Each new program first runs slowly on the machine as a trial. At one company that takes hours per program, even with experienced operators. Where is the most time to be won?',
-          options: ['On the computer: simulate the whole program well there first', 'At the machine: have a second operator watch the trial', 'In the trial run: do the first run at full speed', 'In the planning: do the trial runs of new programs at night'],
-          answer: 'On the computer: simulate the whole program well there first',
-          why: 'Hours of step by step mean that nobody trusts the program and that mistakes only show at the expensive machine. A simulation finds them earlier. A second operator or a night shift only moves the hours. Going straight to full speed is dangerous: a mistake in the program then becomes a crash.',
+          q: 'Each new program first runs step by step on the milling machine as a trial. That takes hours, while the machine makes nothing. The operators are experienced, but keep finding mistakes in it. Where is the most time to be won?',
+          options: ['On the computer: simulate the program and the whole machine', 'At the machine: teach the operators to fix mistakes faster', 'In the trial run: go straight to full speed the first time', 'In the planning: do the trial runs of new programs at night'],
+          answer: 'On the computer: simulate the program and the whole machine',
+          why: 'The mistakes are already in the program, but only show at the expensive machine. A simulation finds them earlier, while the machine keeps working. Fixing faster shortens the search, but the mistakes keep coming. Trial runs at night just move the hours. Going straight to full speed is dangerous: a mistake then becomes a crash.',
         },
         {
           q: 'A workshop mostly makes small batches, with new parts all the time. For each one somebody has to make a program and carefully try it out. What makes that cheapest per program?',

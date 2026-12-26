@@ -108,16 +108,16 @@ export default {
           "why": "Addresses that start with 192.168 are private: they work inside the company network, not on the internet. Many companies use the same numbers, so a visitor from outside needs another, secured way in."
         },
         {
-          hint: 'Think of the contacts in your phone: you tap a person, not digits. Which job in a network is like that?',
+          hint: 'With the number it does work. So what is already fine, and which step is left?',
           "q": "A program opens if you type in the number of the server, its IP address. With the name of the server it does not work. Where do you look for the fault first?",
           "options": [
-            "At DNS, which looks up the number for a name",
-            "At DHCP, which gives a laptop a free number",
+            "At DNS, the address book of the network",
+            "At DHCP, which hands out numbers in the network",
             "At the firewall, which can hold back traffic",
             "At the server, which may have gone down"
           ],
-          "answer": "At DNS, which looks up the number for a name",
-          "why": "With the number it works, so the server is on and the traffic gets through. Just the step from name to number goes wrong. DNS is the phone book of the network. If a server gets a new number, you change it there and the name keeps working."
+          "answer": "At DNS, the address book of the network",
+          "why": "With the number it works, so the server is on and the traffic gets through. Just the step from name to number goes wrong. DNS does that step, like the contacts in your phone. If a server gets a new number, you change it there. DHCP gives devices a number, but does not look up names."
         },
         {
           "q": "One device has address 10.20.5.17/24, another 10.20.6.10/24. The /24 means that the first three numbers show which part of the network a device is in. What is needed to let the two talk to each other?",
@@ -1485,15 +1485,15 @@ export default {
           "why": "The RPO looks back: how much work may be gone? With an RPO of an hour you must therefore make a copy at least once an hour. The RTO looks forward: how long may it take before everything runs again? A system can be back quickly and still miss a day of data."
         },
         {
-          "q": "The production system crashes at 02:00. The on-call engineer gets an alert at 03:30, and at 07:00 everything runs again. The agreed recovery time (RTO) is 4 hours at most. Was that met?",
+          "q": "The production system crashes at 02:00, but the on-call team is only alerted at 03:30. At 07:00 everything runs again. The agreed recovery time (RTO) is 4 hours at most. The team says: “It took us 3.5 hours.” Was the agreement met?",
           "options": [
-            "No, because from crash to recovery it took 5 hours",
-            "Yes, because after the alert it took another 3.5 hours",
+            "No, because the hour and a half without an alert counts too",
+            "Yes, because recovery cannot start before there is an alert",
             "Yes, because production was at a standstill at night anyway",
-            "No, because the restore itself took longer than 4 hours"
+            "You cannot tell until you know how much data was lost"
           ],
-          "answer": "No, because from crash to recovery it took 5 hours",
-          "why": "The clock runs from 02:00: the system is down, even if nobody knows. Whoever counts from the alert misses the biggest gain: an hour and a half went into noticing. Better monitoring helps more here than restoring faster."
+          "answer": "No, because the hour and a half without an alert counts too",
+          "why": "The RTO is about how long the system may be down, and that was from 02:00 to 07:00: five hours. The team worked fast, but for the plant the whole standstill counts. So better monitoring helps more here than faster recovery. How much data may be lost is another agreement: the RPO."
         },
         {
           "q": "A plant wants a backup that survives a fire, a broken disk and ransomware. Which rule of thumb fits?",

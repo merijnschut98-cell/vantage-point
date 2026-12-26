@@ -887,7 +887,7 @@ export default {
           q: 'Ten jobs are planned on one power cable, on ten days. For each job the power has to go off. There are enough crews, but technicians who are allowed to switch are scarce. What helps most?',
           options: ['Use one more crew, so that the jobs get done faster', 'Spread the jobs over more weeks, so that it is calmer', 'Put the jobs on the same day, in one switching plan', 'Let the crew switch itself, so no technician is needed'],
           answer: 'Put the jobs on the same day, in one switching plan',
-          why: 'Now the power goes off ten times, then once. That spares the scarce technician, and the customers are without power once. Extra crews do not help: they wait for the same technician. Switching without being authorised is extremely dangerous. The plan and the notice to customers are still needed.',
+          why: 'Now the power goes off ten times, and after this change just once. That spares the scarce technician, and the customers are without power once. Extra crews do not help: they wait for the same technician. Switching without being authorised is extremely dangerous. The plan and the notice to customers are still needed.',
         },
         {
           q: 'A crew is working on a power cable in the street. Several people have something to do with that work. Who is responsible for the safety of the crew during the work?',
@@ -1195,7 +1195,7 @@ export default {
         },
         {
           q: 'A grid operator has someone note at random moments what technicians are doing. They turn out to lose a lot of time driving between jobs. What helps most?',
-          options: ['An app that picks the fastest route between two jobs', 'Grouping jobs from the same neighbourhood in the planning', 'Letting technicians start from home instead of the depot', 'Starting the day earlier, before the traffic jams'],
+          options: ['An app that picks the fastest route between two jobs', 'Grouping jobs from the same neighbourhood in the planning', 'Letting technicians start from home instead of the depot', 'Starting an hour earlier, so that they drive before the traffic jams'],
           answer: 'Grouping jobs from the same neighbourhood in the planning',
           why: 'If the jobs of one day lie close together, the driving itself disappears. An app or an early start makes the same drive slightly shorter. Starting from home only saves on the first and last drive, not between jobs. So the solution is in the planning, not with the technician.',
         },
@@ -2175,7 +2175,7 @@ export default {
       recall: [
         {
           q: 'A new company hears that the transformer station is full. At the busiest hour just 60% is used. “There is 40% left!”, says the director angrily. Which answer is right?',
-          hint: 'Think of a restaurant with few guests tonight but every table booked. What does the owner tell someone without a booking?',
+          hint: 'The director looks at what is used today. Which moment does a grid operator have to look at as well?',
           options: ['“In the daytime there is room, but in the evening it is full.”', '“That room is promised to companies that still have to build.”', '“By law a station may be used for 60% at most.”', '“The meters in the station often run a year behind.”'],
           answer: '“That room is promised to companies that still have to build.”',
           why: 'What is promised cannot be given away a second time. Once all those companies are running, no 40% is left. At the busiest hour it is 60% now, so it is not fuller in the evening. If you look at today’s meter, there seems to be room that is already taken.',

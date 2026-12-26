@@ -1976,7 +1976,7 @@ export default {
       recall: [
         {
           q: 'Een tank melk moet 3,5% vet hebben, maar er ging 10 kilo room te veel in. Room is 40% vet, ondermelk bijna 0%. Een collega wil dat goedmaken met 10 kilo ondermelk. Wat zeg je?',
-          why: '3,5% ligt vlak bij ondermelk en ver van room. In 10 kilo room zit 4 kilo vet, genoeg voor ruim 110 kilo melk van 3,5%. Er moet dus zo’n 100 kilo ondermelk bij. Het vet blijft inderdaad in de tank, maar het verdeelt zich dan over meer melk.',
+          why: 'Meng 10 kilo room met 10 kilo ondermelk, en je hebt 20 kilo met zo’n 20% vet: nog ver boven de 3,5%. Die 3,5% ligt vlak bij ondermelk en ver van room. Daarom is er ongeveer tien keer zoveel ondermelk nodig, zo’n 100 kilo. Het vet blijft inderdaad in de tank, maar verdeelt zich dan over meer melk.',
           options: [
             '“Dat is veel te weinig, daar is meer ondermelk voor nodig.”',
             '“Dat klopt, dan heffen de room en de ondermelk elkaar op.”',

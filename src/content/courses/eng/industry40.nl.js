@@ -1996,12 +1996,12 @@ export default {
         {
           "q": "Een oven meet elke seconde zijn temperatuur. Over een jaar wil je nog kunnen terugzien hoe warm hij op een bepaald moment was. Waar vind je dat dan meestal?",
           "options": [
-            "In de historian, gemaakt voor lange reeksen waarden",
+            "In de historian, die zijn waarden van de machines krijgt",
             "In het ERP, waar ook de kosten van de oven staan",
             "In de PLC, de besturing die de temperatuur zelf leest",
             "In het MES, waar ook de order van dat moment staat"
           ],
-          "answer": "In de historian, gemaakt voor lange reeksen waarden",
+          "answer": "In de historian, die zijn waarden van de machines krijgt",
           "why": "Eén temperatuur per seconde is al ruim 86.000 waarden per dag. Een historian slaat zulke reeksen klein op en zoekt ze snel terug. De PLC leest de temperatuur wel, maar heeft te weinig geheugen voor een jaar. MES en ERP bewaren gegevens per order, niet per seconde."
         },
         {
@@ -2506,7 +2506,7 @@ export default {
           "why": "De afdeling die data maakt, kent ze het best en kan fouten het snelst herstellen. Dat idee kun je overal gebruiken. Het volledige model vraagt per afdeling mensen, afspraken en techniek: dat loont eerder bij een groot concern dan bij één fabriek."
         },
         {
-          "q": "In het productiesysteem staat een nieuwe soort stop. Financiën telt hem als geplande tijd, productie als verlies, en nu verschillen de rapporten. Wie hoort te beslissen wat de nieuwe soort betekent?",
+          "q": "In het productiesysteem staat een nieuwe soort stop. Financiën telt hem als geplande tijd, productie als verlies. Ze praten er al weken over, en de rapporten verschillen nog steeds. Wie hoort te beslissen wat de nieuwe soort betekent?",
           "options": [
             "IT, want die beheert het systeem waarin de stop staat",
             "Financiën en productie samen, want beide gebruiken hem",

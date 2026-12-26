@@ -1996,12 +1996,12 @@ export default {
         {
           "q": "An oven measures its temperature every second. A year from now you still want to see how hot it was at a certain moment. Where do you usually find that?",
           "options": [
-            "In the historian, made for long series of values",
+            "In the historian, which gets its values from the machines",
             "In the ERP, where the costs of the oven are too",
             "In the PLC, the controller that reads the temperature",
             "In the MES, where the order of that moment is too"
           ],
-          "answer": "In the historian, made for long series of values",
+          "answer": "In the historian, which gets its values from the machines",
           "why": "One temperature per second is already more than 86,000 values a day. A historian stores such series compactly and looks them up fast. The PLC does read the temperature, but has too little memory for a year. MES and ERP keep data per order, not per second."
         },
         {
@@ -2506,7 +2506,7 @@ export default {
           "why": "The department that creates data knows them best and can repair errors fastest. You can use that idea anywhere. The full model needs people, agreements and technology in each department: that pays off sooner in a large group than in a single plant."
         },
         {
-          "q": "There is a new kind of stop in the production system. Finance counts it as planned time, production as a loss, and now the reports differ. Who should decide what the new kind means?",
+          "q": "There is a new kind of stop in the production system. Finance counts it as planned time, production as a loss. They have discussed it for weeks, and the reports still differ. Who should decide what the new kind means?",
           "options": [
             "IT, because it manages the system that holds the stop",
             "Finance and production together, because both use it",

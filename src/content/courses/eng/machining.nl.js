@@ -2432,10 +2432,10 @@ export default {
           why: 'Het bestand in CAM is het origineel, en daar zit de fout nog in. Bij een nieuwe order maakt het bedrijf er opnieuw code van. Geef een verbetering aan de machine dus altijd door aan de programmeur.',
         },
         {
-          q: 'Elk nieuw programma loopt eerst langzaam proef op de machine. Bij een bedrijf kost dat uren per programma, ook met ervaren operators. Waar valt de meeste tijd te winnen?',
-          options: ['Op de computer: het hele programma daar eerst goed simuleren', 'Bij de machine: een tweede operator laten meekijken', 'Bij het proefdraaien: de eerste keer op volle snelheid', 'In de planning: nieuwe programma’s ’s nachts proefdraaien'],
-          answer: 'Op de computer: het hele programma daar eerst goed simuleren',
-          why: 'Uren stapje voor stapje betekent dat niemand het programma vertrouwt en dat fouten pas aan de dure machine blijken. Een simulatie vindt ze eerder. Een tweede operator of een nachtdienst verplaatst de uren alleen. Meteen op volle snelheid is gevaarlijk: een fout in het programma wordt dan een botsing.',
+          q: 'Elk nieuw programma loopt eerst stap voor stap proef op de freesmachine. Dat kost uren, en zolang maakt de machine niets. De operators zijn ervaren, maar vinden telkens nog fouten in het programma. Waar valt de meeste tijd te winnen?',
+          options: ['Op de computer: het programma en de hele machine nabootsen', 'Bij de machine: de operators leren fouten sneller te herstellen', 'Bij het proefdraaien: de eerste keer meteen op volle snelheid', 'In de planning: nieuwe programma’s ’s nachts laten proefdraaien'],
+          answer: 'Op de computer: het programma en de hele machine nabootsen',
+          why: 'De fouten zitten al in het programma, maar blijken pas aan de dure machine. Een simulatie vindt ze eerder, terwijl de machine doorwerkt. Sneller herstellen maakt het zoeken korter, maar de fouten blijven komen. ’s Nachts proefdraaien verplaatst de uren alleen. Meteen op volle snelheid is gevaarlijk: een fout wordt dan een botsing.',
         },
         {
           q: 'Een werkplaats maakt vooral kleine series, met steeds nieuwe onderdelen. Voor elk moet iemand een programma maken en voorzichtig proefdraaien. Wat maakt dat per programma het meest goedkoper?',

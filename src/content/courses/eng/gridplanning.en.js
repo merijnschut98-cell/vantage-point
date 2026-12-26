@@ -1789,7 +1789,7 @@ export default {
       ],
       practice: [
         {
-          q: 'There are too few engineers. Project P gives 20 MW of room for the waiting list. In that time you can also do Q and R: 6 MW, and an old station becomes more reliable. What is the best first question?',
+          q: 'There are too few engineers. Project P gives 20 MW of room for the waiting list. In that time you can also do Q and R: 6 MW, and an old station gets more reliable. What is the best first question?',
           kind: 'best',
           options: ['How many engineering hours are needed per MW', 'Whether a contractor can prepare project Q', 'What can happen if the old station fails', 'How many customers are on the waiting list at Q'],
           answer: 'What can happen if the old station fails',

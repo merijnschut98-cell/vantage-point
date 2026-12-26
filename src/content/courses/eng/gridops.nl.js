@@ -1195,7 +1195,7 @@ export default {
         },
         {
           q: 'Een netbeheerder laat op willekeurige momenten noteren wat monteurs doen. Ze blijken veel tijd kwijt te zijn aan rijden tussen klussen. Wat helpt het meest?',
-          options: ['Een app die tussen twee klussen de snelste weg kiest', 'In de planning klussen uit dezelfde buurt samenvoegen', 'De monteurs thuis laten starten in plaats van op het depot', 'De dag vroeger beginnen, vóór de files, zodat het rijden vlotter gaat'],
+          options: ['Een app die tussen twee klussen de snelste weg kiest', 'In de planning klussen uit dezelfde buurt samenvoegen', 'De monteurs thuis laten starten in plaats van op het depot', 'Een uur vroeger beginnen, zodat ze vóór de files rijden'],
           answer: 'In de planning klussen uit dezelfde buurt samenvoegen',
           why: 'Liggen de klussen van een dag bij elkaar, dan verdwijnt het rijden zelf. Een app of een vroege start maakt dezelfde rit iets korter. Thuis starten scheelt alleen in de eerste en de laatste rit, niet tussen de klussen. De oplossing zit dus in de planning, niet bij de monteur.',
         },
@@ -2175,7 +2175,7 @@ export default {
       recall: [
         {
           q: 'Een nieuw bedrijf krijgt te horen dat het transformatorstation vol is. Op het drukste uur wordt er maar 60% gebruikt. “Er is 40% over!”, zegt de directeur boos. Welk antwoord klopt?',
-          hint: 'Denk aan een restaurant met weinig gasten maar elke tafel gereserveerd. Wat zegt de eigenaar tegen iemand zonder reservering?',
+          hint: 'De directeur kijkt naar wat er vandaag wordt gebruikt. Naar welk moment moet een netbeheerder ook kijken?',
           options: ['“Overdag is er ruimte, maar ’s avonds zit het station vol.”', '“Die ruimte is beloofd aan bedrijven die nog moeten bouwen.”', '“Volgens de wet mag een station voor hooguit 60% vol zitten.”', '“De meters in het station lopen vaak een jaar achter.”'],
           answer: '“Die ruimte is beloofd aan bedrijven die nog moeten bouwen.”',
           why: 'Wat beloofd is, kan de netbeheerder niet nog een keer weggeven. Draaien straks al die bedrijven, dan is er geen 40% meer over. Op het drukste uur is het nu 60%, dus ’s avonds is het niet voller. Kijk je naar de meter van vandaag, dan lijkt er ruimte die al vergeven is.',

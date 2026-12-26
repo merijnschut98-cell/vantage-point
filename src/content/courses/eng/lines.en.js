@@ -3499,8 +3499,8 @@ export default {
         },
         {
           q: 'You put the stops of a line in a bar chart by lost minutes. At the top is a motor that failed once, for a long time. A colleague also wants one by number of stops. What does that add?',
-          options: ['You check that the lost minutes were added up correctly', 'You also see the sensor that keeps hesitating at the top', 'You see what costs most production, because often is costly', 'You see which repairs take too long and could be shorter'],
-          answer: 'You also see the sensor that keeps hesitating at the top',
+          options: ['You check that the lost minutes were added up correctly', 'You see the sensor that keeps stopping briefly at the top too', 'You see what costs most production, because often is costly', 'You see which repairs take too long and could be shorter'],
+          answer: 'You see the sensor that keeps stopping briefly at the top too',
           why: 'A ten-second hitch that comes a hundred times disappears by minutes, but ranks high by count. It also needs a different solution from the motor. What costs most production is exactly what minutes show. So look at both.',
         },
         {

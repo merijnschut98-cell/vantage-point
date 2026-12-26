@@ -472,7 +472,7 @@ export default {
           q: 'A weld in a corner is a triangle when seen from the side. The drawing says a6: 6 mm thick at the thinnest point. Instead, the welder makes the sides 6 mm. What is the result?',
           options: [
             'No harm: with such sides the weld is also 6 mm thick',
-            'The weld gets thicker, so the part warps from the heat',
+            'The weld gets thicker, so it takes more weld metal',
             'The weld gets thinner, so weaker than the drawing asks',
             'The weld is just as strong, as it still has 6 mm of steel',
           ],

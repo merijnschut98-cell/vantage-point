@@ -1077,8 +1077,8 @@ export default {
           why: 'In a small order each part carries a lot of the expensive mould; in a large order the shorter press time wins. Only the cost per part counts both. Choosing on price or on speed shows you half the picture.',
         },
         {
-          lintOk: 'Cooling time and the check ring are the causes a setter would also check for short shots; neither explains one cavity against another.', q: 'A mould makes eight parts at a time. Part 1 keeps getting a thin extra edge, part 8 is not completely full. What is the likely cause?',
-          options: ['The pressure on the plastic is set too high', 'The plastic went into the press too wet', 'Cavity 1 fills up earlier than cavity 8', 'Too little plastic goes in each time'],
+          q: 'A mould makes eight parts at a time. Part 1 keeps getting a thin extra edge, part 8 is not completely full. What is the likely cause?',
+          options: ['The pressure on the plastic is set too high', 'The plastic went into the press too wet', 'Cavity 1 fills up earlier than cavity 8', 'Too little plastic goes in per cycle'],
           answer: 'Cavity 1 fills up earlier than cavity 8',
           why: 'The cavity that fills first then gets too much pressure; the last one gets too little. This is called poor fill balance. Too much pressure explains only the edge, too little plastic only the part that is not full. Wet material affects all parts in the same way.',
         },

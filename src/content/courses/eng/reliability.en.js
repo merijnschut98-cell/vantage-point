@@ -2201,11 +2201,11 @@ export default {
           q: 'Every month a technician opens a gearbox to look inside. It is not compulsory, and you find no failure that he prevents with it. He says: “An extra check does no harm.” What do you do?',
           options: [
             'Leave the check in, because he knows this machine best',
-            'Delete it, and spend the hours on another failure',
+            'Drop it, and spend the hours on another failure',
             'Have it done once a quarter, as a safe middle way',
             'Give it to the operators, so it costs no technician',
           ],
-          answer: 'Delete it, and spend the hours on another failure',
+          answer: 'Drop it, and spend the hours on another failure',
           why: 'It can do harm: each time it is opened, dirt gets into the gearbox. And the hours bring nothing. Once a quarter or by an operator, it is still a task without a purpose. You keep a task if you can say which failure it prevents.',
         },
         {

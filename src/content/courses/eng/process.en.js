@@ -1973,7 +1973,7 @@ export default {
       recall: [
         {
           q: 'A tank of milk must have 3.5% fat, but 10 kilos too much cream went in. Cream is 40% fat, skim milk almost 0%. A colleague wants to correct it with 10 kilos of skim milk. Your answer?',
-          why: '3.5% is close to skim milk and far from cream. 10 kilos of cream hold 4 kilos of fat, enough for over 110 kilos of milk at 3.5%. So about 100 kilos of skim milk must be added. The fat does stay in the tank, but then it is spread over more milk.',
+          why: 'Mix 10 kilos of cream with 10 of skim milk, and you have 20 kilos with about 20% fat: far above 3.5%. That 3.5% is close to skim milk and far from cream. So it takes about ten times as much skim milk, around 100 kilos. The fat does stay in the tank, but spread over more milk.',
           options: [
             '“That is far too little, it takes more skim milk than that.”',
             '“That is right, then the cream and the skim cancel out.”',

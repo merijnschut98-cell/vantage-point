@@ -2379,14 +2379,14 @@ export default {
           "why": "Proportionaliteit staat in de wet: een middelgrote fabriek hoeft niet te doen wat een bank doet, maar moet zijn eigen risico’s wel beheersen."
         },
         {
-          "q": "Bij slechte beveiliging noemt de cyberwet voor jullie soort bedrijf twee bedragen voor de hoogste boete: € 7 miljoen, of 1,4% van de jaaromzet. Een bestuurder zegt: “Bij ons is het dus € 1,4 miljoen.” Klopt dat?",
+          "q": "Bij slechte beveiliging noemt de cyberwet voor jullie soort bedrijf twee bedragen als hoogste boete: € 7 miljoen, of 1,4% van de jaaromzet. Jullie omzet is € 100 miljoen. Een bestuurder zegt: “Dus € 1,4 miljoen.” Klopt dat?",
           "options": [
-            "Ja, want bij € 100 miljoen omzet is 1,4% dat bedrag",
+            "Ja, want een percentage past bij de grootte van een bedrijf",
             "Ja, want de € 7 miljoen is er voor veel grotere bedrijven",
-            "Nee, want voor jullie ligt de grens op € 7 miljoen",
+            "Nee, want het hoogste van de twee geldt, dus € 7 miljoen",
             "Nee, want samen is het voor jullie € 8,4 miljoen"
           ],
-          "answer": "Nee, want voor jullie ligt de grens op € 7 miljoen",
+          "answer": "Nee, want het hoogste van de twee geldt, dus € 7 miljoen",
           "hint": "Bedenk waarom er een vast bedrag naast het percentage staat.",
           "why": "De wet neemt het hoogste van de twee, zodat ook een kleiner bedrijf een serieuze boete kan krijgen. Pas bij een omzet boven € 500 miljoen komt 1,4% boven de € 7 miljoen uit. Het blijft een maximum: hoe hoog een boete echt wordt, hangt af van wat er mis was."
         },

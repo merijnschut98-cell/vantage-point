@@ -563,12 +563,12 @@ export default {
         {
           q: "A plant divides the cost of setups by the number of setups. Next year the cost stays the same, but there are twice as many setups. Product A is set up once every year. What does product A notice?",
           options: [
-            "It gets half of the setup cost it had before",
+            "It gets half as much setup cost as this year",
             "It gets the same, because it is set up just as often",
             "It gets double, because there is more setup work",
             "It gets nothing any more, because the other products pay",
           ],
-          answer: "It gets half of the setup cost it had before",
+          answer: "It gets half as much setup cost as this year",
           why: "The same amount is spread over twice as many setups, so one setup costs half. Product A itself does not change, and still gets a different amount. So with a new cost price also look at what changed elsewhere in the plant. This way of sharing costs is called activity-based costing (ABC).",
         },
         {

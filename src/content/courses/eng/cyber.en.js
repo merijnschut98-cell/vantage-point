@@ -2379,14 +2379,14 @@ export default {
           "why": "Proportionality is in the law: a mid-sized plant does not have to do what a bank does, but must manage its own risks."
         },
         {
-          "q": "For poor security the cyber act names two amounts for your kind of company as the highest fine: € 7 million, or 1.4% of annual turnover. A director says: “So for us it is € 1.4 million.” Right?",
+          "q": "For poor security the cyber act names two amounts as the highest fine for your kind of company: € 7 million, or 1.4% of annual turnover. Your turnover is € 100 million. A director says: “So € 1.4 million.” Right?",
           "options": [
-            "Yes, because at € 100 million turnover 1.4% is that amount",
+            "Yes, because a percentage fits the size of a company",
             "Yes, because the € 7 million is for much larger companies",
-            "No, because for you the limit is € 7 million",
+            "No, because the higher of the two applies, so € 7 million",
             "No, because together it is € 8.4 million for you"
           ],
-          "answer": "No, because for you the limit is € 7 million",
+          "answer": "No, because the higher of the two applies, so € 7 million",
           "hint": "Think about why a fixed figure stands next to the percentage.",
           "why": "The act takes the higher of the two, so that a smaller company can also get a serious fine. Only with a turnover above € 500 million does 1.4% rise above € 7 million. It remains a maximum: how high a fine really is depends on what was wrong."
         },

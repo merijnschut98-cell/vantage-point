@@ -933,8 +933,8 @@ export default {
         },
         {
           q: 'A variable speed drive makes a pump run slower when less water is needed. You want to estimate how much electricity that saves a year. Which information do you need most?',
-          options: ['How much power the motor draws according to the nameplate', 'How many hours a year the pump must give how much water', 'How many m³ of water the pump moves in a whole year', 'How much water the pump can give according to the design'],
-          answer: 'How many hours a year the pump must give how much water',
+          options: ['How much power the motor draws according to the nameplate', 'How the demand for water is spread over the hours of the year', 'How many m³ of water the pump moves in a whole year', 'How much water the pump can give according to the design'],
+          answer: 'How the demand for water is spread over the hours of the year',
           why: 'At full flow the drive saves nothing. The gain comes from the hours in which the pump can run slower. The yearly total hides that: a thousand quiet hours and a few full ones can give the same total as a pump that always runs at half. Such a list of hours at each flow is called a load profile.',
         },
         {

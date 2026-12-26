@@ -108,16 +108,16 @@ export default {
           "why": "Adressen die met 192.168 beginnen zijn privé: ze werken binnen het bedrijfsnetwerk, niet op internet. Veel bedrijven gebruiken dezelfde nummers, dus een bezoeker van buiten heeft een andere, beveiligde ingang nodig."
         },
         {
-          hint: 'Denk aan de contacten in je telefoon: je tikt op een persoon, niet op cijfers. Welke taak in een netwerk lijkt daarop?',
+          hint: 'Met het nummer lukt het wel. Wat werkt er dus al, en welke stap blijft er over?',
           "q": "Een programma opent als je het nummer van de server intikt, zijn IP-adres. Met de naam van de server lukt het niet. Waar zoek je de fout het eerst?",
           "options": [
-            "Bij DNS, dat bij een naam het nummer opzoekt",
-            "Bij DHCP, dat een laptop een vrij nummer geeft",
+            "Bij DNS, het adresboek van het netwerk",
+            "Bij DHCP, dat nummers uitdeelt in het netwerk",
             "Bij de firewall, die verkeer kan tegenhouden",
             "Bij de server, die misschien is uitgevallen"
           ],
-          "answer": "Bij DNS, dat bij een naam het nummer opzoekt",
-          "why": "Met het nummer werkt het, dus de server staat aan en het verkeer komt erdoor. Alleen de stap van naam naar nummer gaat mis. DNS is het telefoonboek van het netwerk. Krijgt een server een nieuw nummer, dan pas je dat daar aan en blijft de naam werken."
+          "answer": "Bij DNS, het adresboek van het netwerk",
+          "why": "Met het nummer werkt het, dus de server staat aan en het verkeer komt erdoor. Alleen de stap van naam naar nummer gaat mis. Die doet DNS, net als de contacten in je telefoon. Krijgt een server een nieuw nummer, dan pas je dat daar aan. DHCP geeft nummers aan apparaten, maar zoekt geen namen op."
         },
         {
           "q": "Een apparaat heeft adres 10.20.5.17/24, een ander 10.20.6.10/24. De /24 betekent dat de eerste drie getallen aangeven in welk deelnetwerk een apparaat zit. Wat is nodig om de twee met elkaar te laten praten?",
@@ -1485,15 +1485,15 @@ export default {
           "why": "De RPO kijkt terug: hoeveel werk mag er weg zijn? Bij een RPO van een uur moet je dus minstens elk uur een kopie maken. De RTO kijkt vooruit: hoe lang mag het duren voor alles weer draait? Een systeem kan snel terug zijn en toch een dag aan gegevens missen."
         },
         {
-          "q": "Het productiesysteem crasht om 02:00. De storingsdienst krijgt om 03:30 een melding, en om 07:00 draait alles weer. Afgesproken is een hersteltijd (RTO) van hooguit 4 uur. Is dat gehaald?",
+          "q": "Het productiesysteem crasht om 02:00, maar de storingsdienst krijgt pas om 03:30 een melding. Om 07:00 draait alles weer. De afgesproken hersteltijd (RTO) is hooguit 4 uur. De dienst zegt: “Wij deden er 3,5 uur over.” Is de afspraak gehaald?",
           "options": [
-            "Nee, want van crash tot herstel duurde het 5 uur",
-            "Ja, want na de melding duurde het nog 3,5 uur",
+            "Nee, want de anderhalf uur zonder melding telt ook mee",
+            "Ja, want herstellen kan pas als er een melding is",
             "Ja, want ’s nachts lag de productie toch al stil",
-            "Nee, want het terugzetten zelf duurde langer dan 4 uur"
+            "Dat weet je pas als je weet hoeveel gegevens er weg zijn"
           ],
-          "answer": "Nee, want van crash tot herstel duurde het 5 uur",
-          "why": "De klok loopt vanaf 02:00: het systeem ligt plat, ook als niemand het weet. Wie vanaf de melding telt, mist juist de grootste winst: anderhalf uur ging op aan het opmerken. Een betere bewaking helpt hier meer dan sneller terugzetten."
+          "answer": "Nee, want de anderhalf uur zonder melding telt ook mee",
+          "why": "De RTO gaat over hoe lang het systeem plat mag liggen, en dat was van 02:00 tot 07:00: vijf uur. De dienst werkte snel, maar voor de fabriek telt de hele stilstand. Betere bewaking helpt hier dus meer dan sneller herstellen. Hoeveel gegevens er weg mogen zijn, is een andere afspraak: de RPO."
         },
         {
           "q": "Een fabriek wil dat een back-up een brand, een kapotte schijf en ransomware overleeft. Welke vuistregel past daarbij?",

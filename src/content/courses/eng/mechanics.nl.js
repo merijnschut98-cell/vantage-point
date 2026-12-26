@@ -1917,7 +1917,7 @@ export default {
             'De vorm zo laten en de as twee keer zo vaak vervangen',
           ],
           answer: 'De overgang ronder maken en trillingen verminderen',
-          why: 'In een scherpe overgang hoopt de spanning zich op, en bij draaien wisselt die de hele tijd. Zo groeit een scheur, ook in sterk staal. Een ronding en minder trillen halen die twee weg. Vaker vervangen kan tijdelijk veilig zijn als je weet wanneer hij scheurt, maar de oorzaak blijft.',
+          why: 'In een scherpe overgang hoopt de spanning zich op, en bij draaien wisselt die de hele tijd. Zo groeit een scheur, ook in sterk staal. Een ronding en minder trillen halen die twee weg. Vaker vervangen houdt de machine hooguit even op gang: de oorzaak blijft, en de volgende as kan eerder scheuren dan je denkt.',
         },
         {
           q: 'Een lab laat staafjes trillen tot ze breken, en maakt daar een grafiek van: de Wöhlerkromme. Wat leer je daarvan? Kies alle juiste antwoorden.',

@@ -1912,7 +1912,7 @@ export default {
             'Leave the shape and replace the shaft twice as often',
           ],
           answer: 'Make the transition rounder and reduce the vibration',
-          why: 'In a sharp transition the stress piles up, and with rotation it changes all the time. That is how a crack grows, in strong steel too. A radius and less vibration take those two away. Replacing more often can be safe for a while if you know when it cracks, but the cause stays.',
+          why: 'In a sharp transition the stress piles up, and with rotation it changes all the time. That is how a crack grows, in strong steel too. A radius and less vibration take those two away. Replacing more often keeps the machine going for a while at best: the cause stays, and the next shaft may crack sooner than you think.',
         },
         {
           q: 'A lab makes test bars vibrate until they break, and turns that into a graph: the Wöhler curve. What do you learn from it? Select all that apply.',

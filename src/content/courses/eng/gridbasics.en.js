@@ -2855,7 +2855,7 @@ export default {
           why: 'Municipalities can apply up to ten years ahead for housing and schools. That creates no extra room at the station, but secures a timely place in the queue.',
         },
         {
-          q: 'Three years ago property developers were promised 20 megawatts, and they still use nothing. The station counts as full, and other companies are on a waiting list. What helps those companies fastest, and safely?',
+          q: 'Three years ago property developers were promised 20 megawatts, and they still use nothing. So the station counts as full, and other companies are waiting. What gives those companies room fastest, without overloading the station later?',
           options: [
             'Asking the developers in which year they will build',
             'Having the station reinforced, so that everyone fits',

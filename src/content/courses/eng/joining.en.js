@@ -4327,7 +4327,7 @@ export default {
           q: 'Every few parts a welding robot briefly drives to a fixed station in its cell. If it skips that for a day, there are gas bubbles in the weld. What happens at that station?',
           hint: 'Gas bubbles form when the shielding gas does not cover the weld well. What could cause that?',
           options: [
-            'The robot is measured in again',
+            'The robot is calibrated again',
             'The nozzle is cleaned there',
             'The welding fume is extracted',
             'The robot gets a new gas bottle',

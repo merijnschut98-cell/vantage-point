@@ -3497,7 +3497,7 @@ export default {
           why: 'Loopt er één product vast, dan melden ook de band, de volgende machine en de robot dat er iets mis is. Los je die meldingen op, dan verandert er niets. Begin dus bij het eerste alarm van de reeks: de andere verdwijnen daarna vaak vanzelf.',
         },
         {
-          lintOk: '"The system asks for it" is what people say who make both charts from habit.', q: 'Je zet de stops van een lijn in een staafdiagram op verloren minuten. Bovenaan staat een motor die één keer lang uitviel. Een collega wil er ook een op aantal stops. Wat voegt dat toe?',
+          q: 'Je zet de stops van een lijn in een staafdiagram op verloren minuten. Bovenaan staat een motor die één keer lang uitviel. Een collega wil er ook een op aantal stops. Wat voegt dat toe?',
           options: ['Je controleert of de verloren minuten goed zijn opgeteld', 'Je ziet de sensor die telkens even hapert ook bovenaan', 'Je ziet wat de meeste productie kost, want vaak is duur', 'Je ziet welke reparaties te lang duren en korter kunnen'],
           answer: 'Je ziet de sensor die telkens even hapert ook bovenaan',
           why: 'Een hapering van tien seconden die honderd keer komt, valt op minuten weg, maar staat op aantal hoog. Ze vraagt ook een andere oplossing dan de motor. Wat de meeste productie kost, zie je juist op minuten. Kijk dus naar allebei.',

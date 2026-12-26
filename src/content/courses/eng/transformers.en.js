@@ -1025,7 +1025,7 @@ export default {
       pre: [
         {
           q: 'Heat in a transformer makes gas in the oil. A spark gives acetylene, a hot spot ethylene. Heated paper around the wires gives carbon monoxide. A lab finds much ethylene, some carbon monoxide, hardly any acetylene. Where do you look?',
-          options: ['At a switch that sparks when it changes over', 'At a leak that lets moisture into the oil', 'At the cooling, as the whole transformer is too warm', 'At a bad contact, right next to the wires'],
+          options: ['At a switch that sparks when it changes over', 'At a leak that lets moisture into the oil', 'At the cooling, as the transformer oil is too warm throughout', 'At a bad contact, right next to the wires'],
           answer: 'At a bad contact, right next to the wires',
           why: 'Ethylene points to one spot that gets far too hot, and carbon monoxide says there is paper nearby. Without acetylene a spark is unlikely. If all the oil is a bit too warm, it does not get hot enough for much ethylene. So one gas says little; the combination points to the place.',
         },

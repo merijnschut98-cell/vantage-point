@@ -1078,7 +1078,7 @@ export default {
           why: 'Bij een kleine order betaal je per product veel aan de dure matrijs, bij een grote order wint de kortere perstijd. Alleen de kosten per product tellen beide mee. Wie op prijs of op snelheid kiest, ziet de helft.',
         },
         {
-          lintOk: 'Cooling time and the check ring are the causes a setter would also check for short shots; neither explains one cavity against another.', q: 'Een matrijs maakt acht producten tegelijk. Product 1 heeft steeds een dun randje te veel, product 8 is niet helemaal vol. Wat is de waarschijnlijke oorzaak?',
+          q: 'Een matrijs maakt acht producten tegelijk. Product 1 heeft steeds een dun randje te veel, product 8 is niet helemaal vol. Wat is de waarschijnlijke oorzaak?',
           options: ['De druk op de kunststof staat te hoog', 'De kunststof is te nat de pers in gegaan', 'Holte 1 loopt eerder vol dan holte 8', 'Er gaat per keer te weinig kunststof in'],
           answer: 'Holte 1 loopt eerder vol dan holte 8',
           why: 'De holte die het eerst vol is, krijgt daarna te veel druk; de laatste krijgt te weinig. Dat heet een slechte vulbalans. Te hoge druk verklaart alleen het randje, te weinig kunststof alleen het onvolle product. Nat materiaal raakt alle producten op dezelfde manier.',

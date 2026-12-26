@@ -978,7 +978,7 @@ export default {
       recall: [
         {
           q: 'Operators hang a tag on the machine for every fault. The board says: 90% closed, target met. Yet an operator says: “I have stopped hanging them, it is no use.” What do you find out first?',
-          options: ['Whether he knows how to fill in such a tag properly', 'Whether the board is really updated weekly', 'How long the tags that are still open have been hanging', 'Whether the target of 90% was not set too low'],
+          options: ['Whether he knows how to fill in such a tag properly', 'Whether the board is updated often enough', 'How long the tags that are still open have been hanging', 'Whether the target of 90% was not set too low'],
           answer: 'How long the tags that are still open have been hanging',
           why: 'A rate counts how many tags are closed, not how long the rest wait. If the oldest has hung there for fourteen weeks, you see why he stops. He already knows how to fill in a tag. A higher target still says nothing about waiting time. So put the oldest open tag on the board too.',
         },

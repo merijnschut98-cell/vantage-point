@@ -563,12 +563,12 @@ export default {
         {
           q: "Een fabriek deelt de kosten van omstellen door het aantal omstellingen. Volgend jaar blijven de kosten gelijk, maar er zijn twee keer zoveel omstellingen. Product A wordt elk jaar één keer omgesteld. Wat merkt product A?",
           options: [
-            "Het krijgt nog maar de helft van de omstelkosten",
+            "Het krijgt half zoveel omstelkosten als dit jaar",
             "Het krijgt evenveel, want het wordt even vaak omgesteld",
             "Het krijgt het dubbele, want er zijn meer omstellingen",
             "Het krijgt niets meer, want de andere producten betalen",
           ],
-          answer: "Het krijgt nog maar de helft van de omstelkosten",
+          answer: "Het krijgt half zoveel omstelkosten als dit jaar",
           why: "Hetzelfde bedrag wordt over twee keer zoveel omstellingen verdeeld, dus één omstelling kost de helft. Product A verandert zelf niet, en krijgt toch een ander bedrag. Kijk dus bij een nieuwe kostprijs ook naar wat er elders in de fabriek veranderde. Deze manier van verdelen heet activity-based costing (ABC).",
         },
         {

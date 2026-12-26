@@ -2860,7 +2860,7 @@ export default {
           why: 'Gemeenten kunnen voor woningbouw en scholen tot tien jaar vooruit aanvragen. Dat maakt geen extra ruimte op het station, maar zekert wel een tijdige plek in de rij.',
         },
         {
-          q: 'Projectontwikkelaars kregen drie jaar geleden 20 megawatt beloofd en gebruiken nog niets. Het station geldt als vol, en andere bedrijven staan op een wachtlijst. Wat helpt die bedrijven het snelst en veilig?',
+          q: 'Projectontwikkelaars kregen drie jaar geleden 20 megawatt beloofd en gebruiken nog niets. Daardoor geldt het station als vol, en andere bedrijven wachten. Wat geeft die bedrijven het snelst plek, zonder dat het station later te zwaar belast raakt?',
           options: [
             'De ontwikkelaars vragen in welk jaar ze gaan bouwen',
             'Het station laten verzwaren, zodat iedereen erop past',
