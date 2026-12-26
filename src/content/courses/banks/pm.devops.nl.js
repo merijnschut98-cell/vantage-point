@@ -57,7 +57,7 @@ export default {
       q: '400 tests spelen hele klantreizen na, bijna geen tests op losse code. Testen duurt drie uur en faalt vaak vaag. Beste richting?',
       options: [
         'Meer klantreistests, dan minder fouten bij klanten',
-        'De klantreistests wekelijks draaien, dan gaat dagelijks testen sneller',
+        'Klantreistests wekelijks, dan gaat dagelijks sneller',
         'Meer tests op losse code, wankele reistests schrappen',
         'Snellere servers: de tests zelf zijn goed',
       ],
@@ -225,7 +225,7 @@ export default {
       q: 'Een productmanager vraagt “de doorlooptijd”: dagen van klantverzoek tot live. Hoe verhoudt dat zich tot DORA’s doorlooptijd van een wijziging?',
       options: [
         'Langer: DORA telt pas vanaf het opslaan van code',
-        'Gelijk: in de praktijk wordt de code op de dag van het verzoek opgeslagen',
+        'Gelijk: code wordt dezelfde dag opgeslagen',
         'Korter: testtijd telt niet mee',
         'Een andere naam voor deployfrequentie',
       ],
@@ -339,7 +339,7 @@ export default {
         'Het wordt trager, maar de goedkeuringen blijven betrouwbaar',
         'Automatische tests worden overbodig',
         'Tests veranderen data tijdens het keuren',
-        'Demo’s vragen om een eigen release van de tests',
+        'Voor een demo is telkens een eigen release nodig',
       ],
       answer: 'Tests veranderen data tijdens het keuren',
       why: 'Tests vullen en wissen data, dus wat gebruikers goedkeuren is niet wat live gaat. Geef acceptatie een eigen rustige omgeving die op de echte lijkt.',
@@ -372,7 +372,7 @@ export default {
       kind: 'mc',
       q: 'Een ploegleider vindt een fout op de testserver. Een ontwikkelaar past die rechtstreeks op de server aan, later ook live. Grootste probleem?',
       options: [
-        'De ploegleider moet dezelfde fout twee keer goedkeuren',
+        'Dezelfde fout twee keer goedkeuren',
         'De server wijkt af van de bewaarde code',
         'Testfouten zijn voor de leverancier',
         'De servers delen geen instellingen',
@@ -404,7 +404,7 @@ export default {
       q: '14 schakelaars (release-flags) zetten functies aan of uit; 9 horen bij functies die al maanden aan staan. Beste actie?',
       options: [
         'De 14 in één bestand zetten',
-        'Voor de zekerheid de combinaties vóór een nieuwe versie testen',
+        'De combinaties vóór een nieuwe versie testen',
         'Die 9 houden als noodknop',
         'Die 9 en oude code verwijderen, nieuwe krijgen einddatum',
       ],
@@ -565,7 +565,7 @@ export default {
       q: 'SLA: reactie binnen 15 minuten. Die is een automatische mail “ticket ontvangen”, en gebruikers zijn boos. Beste aanpassing?',
       options: [
         'Responstijd verkorten naar 5 minuten',
-        'De automatische mail telt pas als de gebruiker hem opent en leest',
+        'Mail telt pas als de gebruiker hem opent',
         'Reactie is een mens aan het werk, plus oplostijd',
         'Meten op gesloten tickets per week',
       ],
@@ -622,7 +622,7 @@ export default {
         'Weinig afwijzen bewijst goede voorbereiding',
         'Bij ITIL 4 is de commissie verplicht',
         'Dat getal toont niet wat ze voorkomt of kost',
-        'Dat ze weinig afwijst, bewijst dat de commissie strenger moet worden',
+        'Weinig afwijzen bewijst dat ze strenger moet',
       ],
       answer: 'Dat getal toont niet wat ze voorkomt of kost',
       why: 'Hoe vaak ze ja zegt, toont niet wat ze oplevert. Kijk of minder wijzigingen mislukken en hoelang teams wachten. ITIL 4 verplicht geen commissie.',
