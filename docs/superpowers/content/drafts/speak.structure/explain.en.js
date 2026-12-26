@@ -706,16 +706,16 @@ export default {
           why: 'He gets your advice with the price attached. Without the price it is a good start too, if he already knows the cost. Now he would hear it later anyway, and then it feels like selling. The other two leave him guessing what you want.',
         },
         {
-          q: 'You practise a piece of advice about two options and listen to your recording. For the option you want you name three upsides, for the other two downsides. What do you do the second time?',
+          q: 'The director asks for your advice on two options. A supporter of the other option will be there. You practise and listen back: you name three upsides of your option and two downsides of the other. What do you change?',
           hint: 'How would the supporter of the other option hear this?',
           options: [
-            'Say for both options what they bring and what they cost',
-            'Name three upsides for the other option too, so it’s even',
-            'Leave out the downsides of the other one, so it sounds milder',
-            'Say up front that you have a preference for the first one',
+            'You name what both options bring and what they both cost',
+            'You name three upsides of both options, so that it is even',
+            'You leave out your own preference, so the director can choose',
+            'You start with your advice, so it is clear what you want',
           ],
-          answer: 'Say for both options what they bring and what they cost',
-          why: 'Now the listener can compare for himself: he hears the same about both. Name three upsides for each, and it looks fair, but he still doesn’t know what your option costs. Saying you have a preference is polite, but doesn’t fill that gap.',
+          answer: 'You name what both options bring and what they both cost',
+          why: 'Now the director hears the same about both and can compare. With three upsides of each he still does not know what your option costs. Leaving out your preference is fine if he just wants an overview, but he asked for advice. Starting with your advice is allowed, but does not make it fair.',
         },
         {
           q: 'The director has to choose today: one crew of engineers or two. You advise two and practise what you will say. In your recording you end like this: “So yeah, that’s more or less both sides.” How do you end the second time?',

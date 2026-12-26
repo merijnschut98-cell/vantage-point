@@ -639,16 +639,16 @@ export default {
       title: 'Luisteren naar een hele groep',
       pre: [
         {
-          q: 'Aan het eind van een overleg vraagt de teamleider: “Iedereen akkoord?” Vijf mensen knikken. De zesde, die er het meest mee moet werken, zegt niets. Wat weet je nu?',
+          q: 'De teamleider vraagt: “Iedereen akkoord?” Vijf mensen knikken. De zesde, die het meest met het plan moet werken, kijkt naar zijn papier en zegt niets. Wat weet je nu zeker over hem?',
           hint: 'Wat heb je gezien, en wat vul je in?',
           options: [
-            'Dat hij het ermee eens is, want anders had hij wel iets gezegd',
-            'Dat hij ertegen is, maar het niet hardop durft te zeggen',
-            'Dat hij niets zei, en dat je nog niet weet waarom',
-            'Dat vijf van de zes akkoord zijn, dus dat het plan door kan',
+            'Hij heeft bezwaren, maar noemt ze liever niet hier',
+            'Hij vindt het goed, maar knikt niet zo snel mee',
+            'Hij gaf als enige nog geen antwoord op de vraag',
+            'Hij heeft meer tijd nodig om over de vraag te denken',
           ],
-          answer: 'Dat hij niets zei, en dat je nog niet weet waarom',
-          why: 'Zwijgen kan ja zijn, nee, of “ik was er even niet bij”. Vijf keer knikken zegt niets over de zesde, en juist hij moet ermee werken. Vraag het hem dus, liefst rustig met z’n tweeën.',
+          answer: 'Hij gaf als enige nog geen antwoord op de vraag',
+          why: 'Je zag alleen dat hij niet antwoordde. Bezwaren, instemming of twijfel kunnen er allemaal achter zitten, maar dat vul je zelf in. Juist hij moet ermee werken. Vraag het hem dus, liefst rustig met z’n tweeën.',
         },
       ],
       parts: [

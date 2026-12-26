@@ -570,16 +570,16 @@ export default {
       title: '“Zeg jij ook even iets”',
       pre: [
         {
-          q: 'Op een afscheidsborrel roept iemand: “Zeg jij ook even iets!” Je kent de vertrekkende collega nog maar drie weken. Je wilt iets zeggen wat echt over hem gaat. Wat doe je?',
+          q: 'Op een afscheidsborrel hebben de oudste vrienden van de vertrekkende collega al gesproken. Dan roept iemand: “Zeg jij ook iets!” Jij kent hem drie weken. Je wilt dat hij je woorden onthoudt. Wat doe je?',
           hint: 'Wat heb je in die drie weken dat niemand anders heeft gezien?',
           options: [
-            'Je noemt één ding dat jij zelf van hem zag, en wenst hem iets',
-            'Je somt op wat iedereen al weet over zijn dertig jaar werk',
-            'Je zegt dat je niet voorbereid bent en houdt het kort',
-            'Je vertelt hoe fijn de samenwerking met je collega was',
+            'Je vertelt één ding dat hij in je eerste week deed, met een wens',
+            'Je vertelt wat collega’s je over zijn dertig jaar hebben verteld',
+            'Je geeft het woord aan iemand die hem veel beter kent dan jij',
+            'Je noemt drie goede eigenschappen die je in die weken bij hem zag',
           ],
-          answer: 'Je noemt één ding dat jij zelf van hem zag, en wenst hem iets',
-          why: 'Eén eigen moment is wat alleen jij kunt geven. Zijn hele loopbaan kennen anderen beter. “Niet voorbereid” en “fijne samenwerking” zeggen niets over hem.',
+          answer: 'Je vertelt één ding dat hij in je eerste week deed, met een wens',
+          why: 'Eén moment dat jij zelf zag, zie je voor je, en niemand anders kan het vertellen. Een lijst goede eigenschappen is snel vergeten. Doorgeven is mooi als een goede vriend nog niets zei, maar die waren al aan de beurt.',
         },
       ],
       parts: [

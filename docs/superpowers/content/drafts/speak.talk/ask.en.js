@@ -782,16 +782,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Your mother-in-law is coming for Christmas dinner. Last year she found the turkey dry. You are doing the shopping tomorrow. This year you want to serve something she enjoys. What do you ask her?',
-          hint: 'After which sentence does she know what you will do with her answer?',
+          q: 'Your mother-in-law is coming for Christmas dinner. Last year she found the turkey dry. You are doing the shopping tomorrow. You want to know what she would most like on her plate. What do you ask her?',
+          hint: 'What do you know after her answer, and what not yet?',
           options: [
-            '“They say turkey is rather expensive this year.”',
-            '“You don’t really like turkey that much either, do you?”',
-            '“I’m doing the shopping tomorrow. What would you like to eat?”',
-            '“I’ll just do turkey again, then you know what you’re getting.”',
+            '“I’m making salmon this year. You like that too, don’t you?”',
+            '“Was the turkey too dry last year? You can be honest with me.”',
+            '“I’m doing the shopping tomorrow. What do you like at Christmas?”',
+            '“I’ll surprise you this year. Is there anything you really hate?”',
           ],
-          answer: '“I’m doing the shopping tomorrow. What would you like to eat?”',
-          why: 'First what you need it for, then one question. The price is a hint she has to work out, “you don’t really like it either” is a fake question, and with “turkey again” you have already chosen. If she says “oh, anything”: that is a half answer.',
+          answer: '“I’m doing the shopping tomorrow. What do you like at Christmas?”',
+          why: 'She knows why you ask, and she can answer anything. Asking what she hates is handy if you want to surprise her, but then you still don’t know what she likes best. With salmon you have already chosen. If she says “oh, anything”: that is a half answer.',
         },
       ],
       situation: {

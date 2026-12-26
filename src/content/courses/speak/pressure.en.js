@@ -849,16 +849,16 @@ export default {
    "said": "What an experienced colleague might tell you: “Your next client wasn’t in your last meeting.”",
    "recall": [
     {
-     "q": "You have one hour tonight. Tomorrow: your weekly update to the management team, a meeting where a client chooses between you and another firm, and a lunch where you introduce a colleague. Where does most of your hour go?",
-     "hint": "Suppose it goes badly. Which moment do you get again next week?",
+     "q": "You have one hour tonight. Tomorrow you give the management team your fortnightly update, meet a client who then chooses a firm, and introduce a colleague at lunch. The management team makes you most nervous. Where does most of your time go?",
+     "hint": "Suppose it goes badly. Which moment do you get again later?",
      "options": [
-      "To the update, because those people decide about your project",
-      "To the meeting, because you can’t do that choice over next week",
-      "To the three equally, because then the lunch is prepared too",
-      "To the lunch, because you have to talk without notes there"
+      "To the figures for the managers and the questions they will ask",
+      "To your first sentence with the client and what to ask him",
+      "To three blocks of twenty minutes, one per moment",
+      "To introducing your colleague, as you do that without notes"
      ],
-     "answer": "To the meeting, because you can’t do that choice over next week",
-     "why": "If the update disappoints, you’ll be back next week. By then the client has chosen. It’s true that the management team decides about your project, and for that very reason they already know you. Equal shares sound fair, but then the heaviest moment gets too little."
+     "answer": "To your first sentence with the client and what to ask him",
+     "why": "You see the managers again in two weeks; by then the client has chosen. Nerves tell you how tense something feels, not what is at stake. Equal shares fit when the three moments weigh the same, and here they do not."
     },
     {
      "q": "In twenty minutes you meet a new client. You want to ask if you may come and watch for a morning. You write out word for word just the sentences you are sure to say that way. Which are those? Select all that apply.",
@@ -1641,16 +1641,16 @@ export default {
    "title": "“Say a few words too”",
    "pre": [
     {
-     "q": "At a farewell drinks someone calls out: “Come on, say a few words too!” You have only known the colleague who is leaving for three weeks. You want to say something that is really about him. What do you do?",
+     "q": "At a farewell drinks, the oldest friends of the colleague who is leaving have already spoken. Then someone calls out: “You say something too!” You have known him for three weeks. You want him to remember your words. What do you do?",
      "hint": "What did you see in those three weeks that nobody else saw?",
      "options": [
-      "You name one thing you saw him do and wish him something",
-      "You list what everyone knows about his thirty years there",
-      "You say you aren’t prepared and keep it very short",
-      "You say how nice working with your colleague was"
+      "You tell one thing he did in your first week, and add a wish",
+      "You tell what colleagues have told you about his thirty years",
+      "You pass the floor to someone who knows him much better",
+      "You name three good qualities you saw in him in those weeks"
      ],
-     "answer": "You name one thing you saw him do and wish him something",
-     "why": "One moment of your own is what only you can give. Others know his whole career better. “Not prepared” and “nice working with your colleague” say nothing about him."
+     "answer": "You tell one thing he did in your first week, and add a wish",
+     "why": "One moment you saw yourself is easy to picture, and nobody else can tell it. A list of good qualities is soon forgotten. Passing the floor is kind when a close friend has not spoken yet, but they have all had their turn."
     }
    ],
    "parts": [
@@ -2720,16 +2720,16 @@ export default {
      "why": "You are honest, and people also hear what you do know. “About forty years” is a guess that they will remember as a fact. There is no need for sorry: not knowing three things yet doesn’t make your visit a failure."
     },
     {
-     "q": "According to the water meter, the West district uses much more than before. Jaap now asks for the third time: “How do you know that meter is right?” The meter is his company’s. You read it, you did not test it. What is the best answer?",
-     "hint": "Who in the room can really take the doubt away?",
+     "q": "Leak expert Jaap asks for the third time: “How do you know that water meter is right?” You have already given him readings twice. He has known these meters for years, you only read them. What is the best answer?",
+     "hint": "He already had figures. So why does he ask again?",
      "options": [
-      "“That meter showed the same three nights running, so I trust it.”",
-      "“The rise is far too big to come from a faulty meter.”",
-      "“I have done this kind of measurement before, you can count on it.”",
-      "“I don’t know that. I read your meter. Shall we test it together?”"
+      "“Three nights looked the same. I’ll send you the full series.”",
+      "“Good question. I’ll look into it and tell you on Friday.”",
+      "“I don’t know. But the other districts did stay the same.”",
+      "“I don’t know for sure. Would you test it with me on Thursday?”"
      ],
-     "answer": "“I don’t know that. I read your meter. Shall we test it together?”",
-     "why": "He keeps asking, so he does not trust the meter. You say honestly that you don’t know, and in a test he sees it for himself. Three equal nights look like proof, but a meter that reads wrong reads wrong three nights too."
+     "answer": "“I don’t know for sure. Would you test it with me on Thursday?”",
+     "why": "When an expert asks for the third time, it is about trust. In a test he sees it for himself. Saying what is certain works well when you lack facts. But you already gave figures twice, and a meter that reads wrong reads wrong three nights too."
     },
     {
      "q": "Heleen asks for everyone: “When will we know how much water we’re losing?” Jaap can compare two meters on Monday. Another department plans the calculation. What do you promise?",
@@ -3597,42 +3597,42 @@ export default {
      "why": "You can check those three, and they change the reason for your advice: nobody is needed there, or it wasn’t the visitors. That Ingrid dislikes it says nothing about the bin. And a “good story” is not a fact yet."
     },
     {
-     "q": "You counted a lot of rejected waste cardboard on Saturdays. You advise putting someone by the bin then. Regional manager Ingrid says for the third time: “I don’t have the staff for that on Saturdays.” You want to move forward together. What do you do?",
+     "q": "On Saturdays a lot of cardboard is rejected. A sign did not help. You advise putting someone by the container. Regional manager Ingrid sees the problem, but says for the third time: “I have no staff.” You want to solve it together. What do you do?",
      "hint": "Has anything changed about the problem, or about what is possible?",
      "options": [
-      "Give in: three times no from the regional manager is clear enough",
-      "Keep your advice and ask which hours would be possible for her",
-      "Keep your advice and repeat the count, with more emphasis now",
-      "Say you will give it some more thought and leave it there"
+      "Keep your advice and ask her director for extra staff",
+      "Keep your advice and ask which hours would be possible",
+      "Keep your advice and show what the rejected cardboard costs",
+      "Change your advice to a bigger sign, which takes no staff"
      ],
-     "answer": "Keep your advice and ask which hours would be possible for her",
-     "why": "The cardboard is still being rejected, so your advice stands. But that she is short of staff is real, so together you look for what is possible. Saying no more often is no new reason to give in, and repeating your count doesn’t get her any staff."
+     "answer": "Keep your advice and ask which hours would be possible",
+     "why": "The cardboard is still being rejected, so your advice stands. Her shortage is real, so together you look for what is possible. Showing the cost helps when someone does not see the problem, but she already does. And going past her to the director is not together."
     },
     {
      "q": "With her site leads at the table Ingrid says: “Those new signs have solved it.” At two of the four yards that is right. At the other two you still counted 7 out of 20 rejected on Saturday. They are about to decide on Saturday staffing. What is best?",
      "kind": "best",
      "hint": "The fact has to be on the table now. How, without making her the loser?",
      "options": [
-      "“That isn’t right. At two yards it’s still 7 out of 20.”",
-      "“I’ll come back to the signs when it’s just the two of us.”",
+      "“That’s not right: at two yards it’s still 7 out of 20.”",
+      "“I have figures. Shall we talk in private after this?”",
       "“I see that at two yards too. May I show the other two?”",
-      "“I was hoping for that too, so I see why you say it.”"
+      "“Good that it helps. Shall I count again in a month?”"
      ],
      "answer": "“I see that at two yards too. May I show the other two?”",
-     "close": "“I’ll come back to the signs when it’s just the two of us.”",
-     "why": "She is partly right, and the missing piece gets added before anything is decided. A private word is considerate if it can wait; here the decision comes first. “That isn’t right” sets her against her own people."
+     "close": "“I have figures. Shall we talk in private after this?”",
+     "why": "She is partly right, and the missing piece is on the table before anything is decided. Waiting until you are alone is considerate if it can wait; here the decision comes first. “That’s not right” sets her against her own people."
     },
     {
-     "q": "At a recycling centre cardboard is rejected on Saturdays. You advised Ingrid to have someone watch, because you thought visitors throw in other waste. Now it turns out the haulier rejected clean cardboard on three Saturdays. What do you say to her?",
-     "hint": "What should she know after your sentence, apart from the fact that you have come round?",
+     "q": "You advised Ingrid to put someone by the cardboard container, because visitors were thought to throw in other waste. Now it turns out the haulier rejected clean cardboard on three Saturdays, at its own site. What do you say to her?",
+     "hint": "Where did it go wrong, and what would someone by the container do about that?",
      "options": [
-      "“That changes my advice: first we go through the checks together.”",
-      "“Then I got that completely wrong. Sorry, I should have looked harder.”",
-      "“Still, I think someone by the container on Saturdays can’t hurt.”",
-      "“If that’s how you see it, we can adjust the plan a little.”"
+      "“That changes my advice. Let’s go through the checks together.”",
+      "“Three Saturdays isn’t much. I’ll count for another month first.”",
+      "“My advice stands: with someone there you see what goes in.”",
+      "“I should have seen that, sorry. I’ll start the count again.”"
      ],
-     "answer": "“That changes my advice: first we go through the checks together.”",
-     "why": "It wasn’t the visitors, so someone watching won’t solve it. You say that your advice changes, and what you want to do now. A long apology doesn’t help her. And you change because of what has come out, not because she sees it that way."
+     "answer": "“That changes my advice. Let’s go through the checks together.”",
+     "why": "It is not the visitors, so someone by the container solves nothing. You say that your advice changes and what you now suggest. Counting longer fits when the picture is unclear; rejecting clean cardboard three times is clear. A sorry does not tell her what should happen now."
     },
     {
      "q": "Ingrid wants your draft report changed. Which wishes can you grant without taking out anything true? Select all that apply.",
@@ -3679,16 +3679,16 @@ export default {
    ],
    "practice": [
     {
-     "q": "Your grandad says the dyke road is quicker than the motorway. You said: “Make it in twenty minutes and I’ll admit it.” He makes it in eighteen. What do you say?",
+     "q": "Your grandad says the dyke road is quicker than the motorway. You said: “Make it in under twenty minutes today and I’ll admit it.” He makes it in eighteen. What do you say?",
      "hint": "What did you agree to yourself?",
      "options": [
-      "“Yes, but the dyke was unusually quiet today, wasn’t it.”",
-      "“Well, eighteen or twenty, there’s not much in it really.”",
-      "“Shall we try it again next week, just to be on the safe side?”",
-      "“Eighteen minutes. You were right, we take the dyke from now on.”"
+      "“One trip doesn’t say much. Shall we do a new count on Thursday?”",
+      "“Well done, Grandad. Now the motorway, so we can compare fairly.”",
+      "“You were quicker today. At rush hour I’d still take the motorway.”",
+      "“Eighteen minutes, so you’re right. From now on we take the dyke.”"
      ],
-     "answer": "“Eighteen minutes. You were right, we take the dyke from now on.”",
-     "why": "You had said when you would admit it, and that has now happened. So you admit it, without a “yes, but”. If you bring up the quiet traffic now, you change the deal afterwards. Grandad will remember that for years."
+     "answer": "“Eighteen minutes, so you’re right. From now on we take the dyke.”",
+     "why": "You chose one trip and twenty minutes yourself, and he made it. So you admit it. Timing it more often is smart, if you agree on that beforehand. Bring it up now and you move the finish line afterwards. Grandad will remember that for years."
     }
    ],
    "situation": {

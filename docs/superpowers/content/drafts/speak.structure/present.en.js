@@ -564,16 +564,16 @@ export default {
       title: 'When your time is halved',
       pre: [
         {
-          q: 'You have ten minutes with the steering group of a haulier. The chair says: “We’re running late, you get three.” What do you do first?',
+          q: 'The steering group knows the problem and has to say yes or no to your trial today. You were given ten minutes. The chair says: “We’re running late, you get three.” What do you start with?',
           hint: 'What has to happen in that room today, even if nothing else does?',
           options: [
-            'Say what you will skip, so the steering group knows about it',
-            'Drop the background and start with your three causes',
-            'Ask if you can have your ten minutes at the next meeting',
-            'Settle what they must decide today, and begin with that',
+            'With the problem, so they know why you are there',
+            'With your three causes, as your proposal rests on them',
+            'With the slides you will skip, so they know that',
+            'With your proposal, and the strongest reason you have',
           ],
-          answer: 'Settle what they must decide today, and begin with that',
-          why: 'The decision is what your time was for. Dropping the background is a good start, but with three causes your three minutes are gone before your request. Whether you need a new slot, you only know once you know what has to be decided.',
+          answer: 'With your proposal, and the strongest reason you have',
+          why: 'The yes or no is what your time was for, so that comes first. Starting with the problem fits when they do not know it yet, but here they do. With three causes your three minutes are gone before you ask for anything.',
         },
       ],
       parts: [
@@ -685,16 +685,16 @@ export default {
           why: 'Your request is on the table even if you are cut off now. Finishing the cause is fine for half a sentence, but you risk missing your request. The biggest cause is a good reason, only nobody knows yet what for.',
         },
         {
-          q: 'Tom hears he gets half the time and wants to keep everything by talking faster. What do you advise him?',
-          hint: 'What use is a story to a listener who can’t follow it?',
+          q: 'Tom gets five minutes instead of ten. The directors have to decide today, and his request is on the last slide. He wants to keep everything by talking faster. What do you advise him?',
+          hint: 'What must the directors have heard today?',
           options: [
-            'Keep the slides and say just one sentence per slide',
-            'Keep the beginning and drop the second half of the slides',
-            'Cut until the request, the reason and the number remain',
-            'Say a bit less about everything, so the story stays whole',
+            'Keep the slides, and say one sentence per slide',
+            'Keep the first half, and email the rest afterwards',
+            'Keep his request, with the strongest reason and one number',
+            'Keep his story, and ask if it can move to next week',
           ],
-          answer: 'Cut until the request, the reason and the number remain',
-          why: 'A bit less about everything sounds like choosing, but it leaves everything equally important, and nobody remembers it. Drop the second half, and it is probably his request that goes, because that often comes last.',
+          answer: 'Keep his request, with the strongest reason and one number',
+          why: 'With the request, the reason and the number the directors can decide today. Sending the rest later is good, but not the half that holds his request. Asking for a new slot fits when the decision can wait.',
         },
         {
           q: 'You get three minutes for a choice between two warehouse layouts, with many questions still open. What do you do?',
@@ -735,16 +735,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Your phone is on 3 per cent and you are locked out at your own front door. You ring your housemate. What do you say first?',
-          hint: 'Suppose the phone dies after your first sentence.',
+          q: 'You are locked out at your own front door. The neighbours are away and the spare key is inside. Your phone is on 3 per cent. You ring your housemate, who is close by. What do you say?',
+          hint: 'Suppose the phone dies after your sentence. What happens then?',
           options: [
-            '“Hey, it’s me. Will you be home more or less on time tonight?”',
-            '“Quickly, my phone is nearly dead, so listen really carefully.”',
-            '“My key is still on the kitchen table, isn’t that just like me?”',
-            '“I’m locked out without a key, can you please come and let me in?”',
+            '“My phone is about to die. Can you ring me back at the neighbours’?”',
+            '“I’m outside. Do you know where the spare key has got to?”',
+            '“Don’t worry, nothing’s wrong. Do you have a minute for me?”',
+            '“I’m locked out without a key. Can you come and let me in now?”',
           ],
-          answer: '“I’m locked out without a key, can you please come and let me in?”',
-          why: 'If the phone dies now, your housemate knows enough. “Listen carefully” is well meant, but it costs the last per cent. And if it cuts out at “home on time tonight?”, he thinks you’re planning a cosy dinner.',
+          answer: '“I’m locked out without a key. Can you come and let me in now?”',
+          why: 'If the phone dies now, your housemate knows enough. “Don’t worry” is kind when you have all the time in the world, but here it costs your last per cent. And ringing back at the neighbours’ is clever, except that nobody will answer there today.',
         },
       ],
       situation: {

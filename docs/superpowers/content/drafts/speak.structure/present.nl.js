@@ -564,16 +564,16 @@ export default {
       title: 'Als je tijd gehalveerd wordt',
       pre: [
         {
-          q: 'Je hebt tien minuten in de stuurgroep van een vervoerder. De voorzitter zegt: “We lopen uit, je krijgt er drie.” Wat doe je als eerste?',
+          q: 'De stuurgroep kent het probleem en moet vandaag ja of nee zeggen tegen jouw proef. Je zou tien minuten krijgen. De voorzitter zegt: “We lopen uit, je krijgt er drie.” Waarmee begin je?',
           hint: 'Wat moet er vandaag in die kamer gebeuren, ook als je niets anders haalt?',
           options: [
-            'Zeggen wat je overslaat, zodat de stuurgroep dat weet',
-            'De achtergrond schrappen en met je drie oorzaken beginnen',
-            'Vragen of je volgende keer wel je tien minuten krijgt',
-            'Bepalen wat ze vandaag moeten beslissen, en daar beginnen',
+            'Met het probleem, zodat ze weten waarom je er staat',
+            'Met je drie oorzaken, want daar rust je voorstel op',
+            'Met de slides die je overslaat, zodat ze dat weten',
+            'Met je voorstel, en de sterkste reden die je hebt',
           ],
-          answer: 'Bepalen wat ze vandaag moeten beslissen, en daar beginnen',
-          why: 'Het besluit is waar je tijd voor was. De achtergrond schrappen is een goed begin, maar met drie oorzaken zijn je drie minuten om vóór je vraag. Of je een nieuw moment nodig hebt, weet je pas als je weet wat er besloten moet worden.',
+          answer: 'Met je voorstel, en de sterkste reden die je hebt',
+          why: 'Het ja of nee is waar je tijd voor was, dus dat komt eerst. Beginnen met het probleem past als ze het nog niet kennen, maar dat kennen ze hier al. Met drie oorzaken zijn je drie minuten om voordat je iets vraagt.',
         },
       ],
       parts: [
@@ -685,16 +685,16 @@ export default {
           why: 'Je vraag staat er, ook als je nu wordt afgebroken. Eerst de oorzaak afmaken kan als het een halve zin is, maar je loopt het risico je vraag te missen. De zwaarste oorzaak is een goede reden, alleen weet niemand nog waarvoor.',
         },
         {
-          q: 'Tom hoort dat hij half zoveel tijd krijgt en wil alles houden door sneller te praten. Wat raad je hem aan?',
-          hint: 'Wat heeft de luisteraar aan een verhaal dat hij niet kan volgen?',
+          q: 'Tom krijgt vijf minuten in plaats van tien. De directie moet vandaag beslissen, en zijn vraag staat op de laatste slide. Hij wil alles houden door sneller te praten. Wat raad je hem aan?',
+          hint: 'Wat moet de directie vandaag gehoord hebben?',
           options: [
-            'De slides houden en per slide nog maar één zin zeggen',
-            'Het begin houden en de tweede helft van de slides weglaten',
-            'Schrappen tot de vraag, de reden en het getal overblijven',
-            'Overal iets minder over vertellen, zodat het verhaal heel blijft',
+            'De slides houden, en er per slide één zin bij zeggen',
+            'De eerste helft houden, en de rest na afloop mailen',
+            'Zijn vraag houden, met de sterkste reden en één getal',
+            'Zijn verhaal houden, en vragen of het volgende week kan',
           ],
-          answer: 'Schrappen tot de vraag, de reden en het getal overblijven',
-          why: 'Overal iets minder klinkt als kiezen, maar dan blijft alles even belangrijk en onthoudt niemand het. Laat hij de tweede helft weg, dan valt waarschijnlijk juist zijn vraag eraf, want die staat vaak achteraan.',
+          answer: 'Zijn vraag houden, met de sterkste reden en één getal',
+          why: 'Met de vraag, de reden en het getal kan de directie vandaag beslissen. De rest nasturen is goed, maar dan niet de helft waar zijn vraag in zit. Een nieuw moment vragen past als het besluit kan wachten.',
         },
         {
           q: 'Je krijgt drie minuten voor een keuze tussen twee magazijnindelingen, waar nog veel vragen over zijn. Wat doe je?',
@@ -735,16 +735,16 @@ export default {
       ],
       practice: [
         {
-          q: 'Je telefoon heeft nog 3 procent en je staat zonder sleutel voor je eigen deur. Je belt je huisgenoot. Wat zeg je eerst?',
-          hint: 'Stel dat de telefoon na je eerste zin uitvalt.',
+          q: 'Je staat zonder sleutel voor je eigen deur. De buren zijn weg en de reservesleutel ligt binnen. Je telefoon heeft nog 3 procent. Je belt je huisgenoot, die vlakbij zit. Wat zeg je?',
+          hint: 'Stel dat de telefoon na je zin uitvalt. Wat gebeurt er dan?',
           options: [
-            '“Hé, met mij. Ben jij vanavond toevallig een beetje op tijd thuis?”',
-            '“Even snel, mijn telefoon is bijna leeg, dus luister goed.”',
-            '“Mijn sleutel ligt nog op de keukentafel, echt iets voor mij.”',
-            '“Ik sta buiten zonder sleutel, kom je alsjeblieft opendoen?”',
+            '“Mijn telefoon valt zo uit. Kun je me bij de buren terugbellen?”',
+            '“Ik sta buiten. Weet jij waar de reservesleutel is gebleven?”',
+            '“Schrik niet, er is niets ergs. Heb je even tijd voor me?”',
+            '“Ik sta buiten zonder sleutel. Kun je nu komen opendoen?”',
           ],
-          answer: '“Ik sta buiten zonder sleutel, kom je alsjeblieft opendoen?”',
-          why: 'Valt de telefoon nu uit, dan weet je huisgenoot genoeg. “Luister goed” is goed bedoeld, maar kost het laatste procent. En als het bij “ben je op tijd thuis?” wegvalt, denkt hij dat je gezellig wilt koken.',
+          answer: '“Ik sta buiten zonder sleutel. Kun je nu komen opendoen?”',
+          why: 'Valt de telefoon nu uit, dan weet je huisgenoot genoeg. “Schrik niet” is lief als je alle tijd hebt, maar hier kost het je laatste procent. En bij de buren terugbellen is slim, alleen neemt daar vandaag niemand op.',
         },
       ],
       situation: {

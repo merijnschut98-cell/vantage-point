@@ -726,16 +726,16 @@ export default {
       said: 'What an experienced colleague might tell you: “Your next client wasn’t in your last meeting.”',
       recall: [
         {
-          q: 'You have one hour tonight. Tomorrow: your weekly update to the management team, a meeting where a client chooses between you and another firm, and a lunch where you introduce a colleague. Where does most of your hour go?',
-          hint: 'Suppose it goes badly. Which moment do you get again next week?',
+          q: 'You have one hour tonight. Tomorrow you give the management team your fortnightly update, meet a client who then chooses a firm, and introduce a colleague at lunch. The management team makes you most nervous. Where does most of your time go?',
+          hint: 'Suppose it goes badly. Which moment do you get again later?',
           options: [
-            'To the update, because those people decide about your project',
-            'To the meeting, because you can’t do that choice over next week',
-            'To the three equally, because then the lunch is prepared too',
-            'To the lunch, because you have to talk without notes there',
+            'To the figures for the managers and the questions they will ask',
+            'To your first sentence with the client and what to ask him',
+            'To three blocks of twenty minutes, one per moment',
+            'To introducing your colleague, as you do that without notes',
           ],
-          answer: 'To the meeting, because you can’t do that choice over next week',
-          why: 'If the update disappoints, you’ll be back next week. By then the client has chosen. It’s true that the management team decides about your project, and for that very reason they already know you. Equal shares sound fair, but then the heaviest moment gets too little.',
+          answer: 'To your first sentence with the client and what to ask him',
+          why: 'You see the managers again in two weeks; by then the client has chosen. Nerves tell you how tense something feels, not what is at stake. Equal shares fit when the three moments weigh the same, and here they do not.',
         },
         {
           q: 'In twenty minutes you meet a new client. You want to ask if you may come and watch for a morning. You write out word for word just the sentences you are sure to say that way. Which are those? Select all that apply.',

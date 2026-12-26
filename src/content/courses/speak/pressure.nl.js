@@ -849,16 +849,16 @@ export default {
    "said": "Wat een ervaren collega je kan zeggen: “Je volgende klant was niet bij je vorige overleg.”",
    "recall": [
     {
-     "q": "Je hebt vanavond één uur. Morgen: je wekelijkse update aan het MT, een gesprek waarin een klant kiest tussen jullie en een ander bureau, en een lunch waar je een collega voorstelt. Waar gaat het meeste van je uur heen?",
-     "hint": "Stel dat het tegenvalt. Welk moment krijg je volgende week weer?",
+     "q": "Vanavond heb je één uur. Morgen geef je het MT je tweewekelijkse update, spreek je een klant die daarna een bureau kiest, en stel je een collega voor. Het MT maakt je het zenuwachtigst. Waar gaat je meeste tijd heen?",
+     "hint": "Stel dat het tegenvalt. Welk moment krijg je later weer?",
      "options": [
-      "Naar de update, want daar zitten de mensen die over je project gaan",
-      "Naar het gesprek, want die keuze kun je volgende week niet overdoen",
-      "Naar de drie evenveel, want dan is ook de lunch goed voorbereid",
-      "Naar de lunch, want daar moet je zonder papier kunnen praten"
+      "Naar de cijfers voor het MT en de vragen die ze gaan stellen",
+      "Naar je eerste zin bij de klant en wat je hem wilt vragen",
+      "Naar drie blokken van twintig minuten, één per moment",
+      "Naar het voorstellen van je collega, want dat moet uit je hoofd"
      ],
-     "answer": "Naar het gesprek, want die keuze kun je volgende week niet overdoen",
-     "why": "Valt de update tegen, dan sta je er volgende week weer. De klant heeft dan al gekozen. Dat het MT over je project gaat, klopt, en juist daarom kennen ze je al. Drie gelijke stukken klinkt eerlijk, maar dan krijgt het zwaarste te weinig."
+     "answer": "Naar je eerste zin bij de klant en wat je hem wilt vragen",
+     "why": "Het MT zie je over twee weken weer, de klant heeft dan al gekozen. Zenuwen zeggen hoe spannend iets voelt, niet wat er op het spel staat. Gelijk verdelen past als de drie momenten even zwaar wegen, en dat is hier niet zo."
     },
     {
      "q": "Over twintig minuten spreek je een nieuwe klant. Je wilt vragen of je een ochtend mag komen meekijken. Alleen zinnen waarvan je zeker weet dat je ze zo gaat zeggen, schrijf je woord voor woord op. Welke zijn dat? Kies alle juiste antwoorden.",
@@ -1641,16 +1641,16 @@ export default {
    "title": "“Zeg jij ook even iets”",
    "pre": [
     {
-     "q": "Op een afscheidsborrel roept iemand: “Zeg jij ook even iets!” Je kent de vertrekkende collega nog maar drie weken. Je wilt iets zeggen wat echt over hem gaat. Wat doe je?",
+     "q": "Op een afscheidsborrel hebben de oudste vrienden van de vertrekkende collega al gesproken. Dan roept iemand: “Zeg jij ook iets!” Jij kent hem drie weken. Je wilt dat hij je woorden onthoudt. Wat doe je?",
      "hint": "Wat heb je in die drie weken dat niemand anders heeft gezien?",
      "options": [
-      "Je noemt één ding dat jij zelf van hem zag, en wenst hem iets",
-      "Je somt op wat iedereen al weet over zijn dertig jaar werk",
-      "Je zegt dat je niet voorbereid bent en houdt het kort",
-      "Je vertelt hoe fijn de samenwerking met je collega was"
+      "Je vertelt één ding dat hij in je eerste week deed, met een wens",
+      "Je vertelt wat collega’s je over zijn dertig jaar hebben verteld",
+      "Je geeft het woord aan iemand die hem veel beter kent dan jij",
+      "Je noemt drie goede eigenschappen die je in die weken bij hem zag"
      ],
-     "answer": "Je noemt één ding dat jij zelf van hem zag, en wenst hem iets",
-     "why": "Eén eigen moment is wat alleen jij kunt geven. Zijn hele loopbaan kennen anderen beter. “Niet voorbereid” en “fijne samenwerking” zeggen niets over hem."
+     "answer": "Je vertelt één ding dat hij in je eerste week deed, met een wens",
+     "why": "Eén moment dat jij zelf zag, zie je voor je, en niemand anders kan het vertellen. Een lijst goede eigenschappen is snel vergeten. Doorgeven is mooi als een goede vriend nog niets zei, maar die waren al aan de beurt."
     }
    ],
    "parts": [
@@ -2720,16 +2720,16 @@ export default {
      "why": "Je bent eerlijk, en de mensen horen ook wat je wel weet. “Een jaar of veertig” is een gok, die ze zullen onthouden als feit. Sorry zeggen hoeft niet: dat je drie dingen nog niet weet, maakt je bezoek niet mislukt."
     },
     {
-     "q": "Volgens de watermeter verbruikt wijk West veel meer dan eerst. Jaap vraagt nu voor de derde keer: “Hoe weet je dat die meter klopt?” De meter is van zijn bedrijf. Jij hebt hem uitgelezen, niet getest. Wat is het beste antwoord?",
-     "hint": "Wie in de zaal kan de twijfel echt wegnemen?",
+     "q": "In de zaal vraagt lekexpert Jaap voor de derde keer: “Hoe weet je dat die watermeter klopt?” Je gaf hem al twee keer meetcijfers. Hij kent de meters hier al jaren, jij las ze alleen uit. Wat is het beste antwoord?",
+     "hint": "Hij kreeg al cijfers. Waarom vraagt hij het dan nog eens?",
      "options": [
-      "“Die meter liet drie nachten hetzelfde zien, dus ik vertrouw hem.”",
-      "“De stijging is veel te groot om van een foute meter te komen.”",
-      "“Ik heb dit soort metingen vaker gedaan, daar kun je op rekenen.”",
-      "“Dat weet ik niet. Ik las jullie meter uit. Zullen we hem samen testen?”"
+      "“Drie nachten gaven hetzelfde beeld. Ik stuur je straks de hele reeks.”",
+      "“Goede vraag. Dat zoek ik uit, en vrijdag krijg je van mij antwoord.”",
+      "“Dat weet ik niet. Wat wel vaststaat: de andere wijken bleven gelijk.”",
+      "“Dat weet ik niet zeker. Wil jij hem donderdag samen met mij testen?”"
      ],
-     "answer": "“Dat weet ik niet. Ik las jullie meter uit. Zullen we hem samen testen?”",
-     "why": "Hij vraagt het steeds weer, dus hij vertrouwt de meter niet. Jij zegt eerlijk dat je het niet weet, en bij een test ziet hij het zelf. Drie gelijke nachten lijken bewijs, maar een meter die fout staat, staat ook drie nachten fout."
+     "answer": "“Dat weet ik niet zeker. Wil jij hem donderdag samen met mij testen?”",
+     "why": "Vraagt een kenner iets voor de derde keer, dan gaat het om vertrouwen. Bij een test ziet hij het zelf. Zeggen wat wel vaststaat, werkt goed als je feiten mist. Maar cijfers gaf je al twee keer, en een meter die fout staat, staat ook drie nachten fout."
     },
     {
      "q": "Heleen vraagt voor iedereen: “Wanneer weten we hoeveel water we kwijt zijn?” Jaap kan maandag twee meters vergelijken. Het rekenwerk plant een andere afdeling. Wat beloof je?",
@@ -3597,42 +3597,42 @@ export default {
      "why": "Die drie kun je nakijken, en ze veranderen iets aan de reden voor je advies: er staat dan niemand voor nodig, of het lag niet aan bezoekers. Dat Ingrid het niet ziet zitten, zegt niets over de bak. En een “goed verhaal” is nog geen feit."
     },
     {
-     "q": "Je telde dat er op zaterdag veel oud karton wordt afgekeurd. Jij adviseert om er dan iemand bij de bak te zetten. Regiomanager Ingrid zegt voor de derde keer: “Daar heb ik op zaterdag geen mensen voor.” Je wilt samen verder komen. Wat doe je?",
+     "q": "Op zaterdag wordt veel karton afgekeurd. Een bord hielp niet. Je adviseert iemand bij de bak. Regiomanager Ingrid ziet het probleem, maar zegt voor de derde keer: “Ik heb geen mensen.” Je wilt er samen uitkomen. Wat doe je?",
      "hint": "Is er iets veranderd aan het probleem, of aan wat kan?",
      "options": [
-      "Toegeven: drie keer nee van de regiomanager is duidelijk genoeg",
+      "Je advies houden en haar directeur om extra mensen vragen",
       "Je advies houden en vragen op welke uren het wel zou lukken",
-      "Je advies houden en de telling herhalen, nu met meer nadruk",
-      "Zeggen dat je er nog eens over nadenkt en het laten rusten"
+      "Je advies houden en laten zien wat het afgekeurde karton kost",
+      "Je advies veranderen in een groter bord, dat kost geen mensen"
      ],
      "answer": "Je advies houden en vragen op welke uren het wel zou lukken",
-     "why": "Het karton wordt nog steeds afgekeurd, dus je advies blijft staan. Maar dat ze te weinig mensen heeft is echt, dus zoek je samen wat wel kan. Vaker nee zeggen is geen nieuwe reden om toe te geven, en jouw telling nog eens noemen helpt haar niet aan mensen."
+     "why": "Het karton wordt nog afgekeurd, dus je advies blijft. Haar tekort is echt, dus zoek je samen wat wel kan. De kosten laten zien helpt als iemand het probleem niet ziet, maar zij ziet het al. En om haar heen naar de directeur gaan is niet samen."
     },
     {
      "q": "Met haar locatieleiders aan tafel zegt Ingrid: “Die nieuwe borden hebben het opgelost.” Op twee van de vier milieustraten klopt dat. Op de andere twee telde jij zaterdag nog 7 van de 20 afgekeurd. Ze beslissen zo over de zaterdagploeg. Wat is het beste?",
      "kind": "best",
      "hint": "Het feit moet nu op tafel. Hoe, zonder dat zij de verliezer is?",
      "options": [
-      "“Dat klopt niet. Op twee locaties is het nog 7 van de 20.”",
-      "“Over de borden begin ik straks, als we met z’n tweeën zijn.”",
+      "“Dat klopt niet: op twee locaties is het nog 7 van de 20.”",
+      "“Ik heb cijfers. Zullen we straks onder vier ogen praten?”",
       "“Op twee locaties zie ik dat ook. Mag ik de andere tonen?”",
-      "“Dat hoopte ik ook, dus ik begrijp goed dat je dat zegt.”"
+      "“Mooi dat het helpt. Zal ik over een maand opnieuw tellen?”"
      ],
      "answer": "“Op twee locaties zie ik dat ook. Mag ik de andere tonen?”",
-     "close": "“Over de borden begin ik straks, als we met z’n tweeën zijn.”",
-     "why": "Ze heeft deels gelijk, en het ontbrekende stuk komt erbij voordat er besloten wordt. Onder vier ogen is netjes als het kan wachten; hier valt het besluit eerder. “Dat klopt niet” zet haar tegenover haar eigen mensen."
+     "close": "“Ik heb cijfers. Zullen we straks onder vier ogen praten?”",
+     "why": "Ze heeft deels gelijk, en het ontbrekende stuk ligt op tafel voordat er besloten wordt. Even wachten tot jullie alleen zijn is netjes als het kan; hier valt het besluit eerder. “Dat klopt niet” zet haar tegenover haar eigen mensen."
     },
     {
-     "q": "Bij een milieustraat wordt op zaterdag karton afgekeurd. Je adviseerde Ingrid toezicht, omdat je dacht dat bezoekers er ander afval bij gooien. Nu blijkt dat de vervoerder drie zaterdagen schoon karton afkeurde. Wat zeg je tegen haar?",
-     "hint": "Wat moet ze na je zin weten, behalve dat je bent bijgedraaid?",
+     "q": "Je adviseerde Ingrid om iemand bij de kartonbak te zetten, omdat bezoekers er ander afval in zouden gooien. Nu blijkt dat de vervoerder drie zaterdagen schoon karton afkeurde, op zijn eigen terrein. Wat zeg je tegen haar?",
+     "hint": "Waar ging het mis, en wat zou iemand bij de bak daaraan doen?",
      "options": [
-      "“Dit verandert mijn advies: laten we eerst samen de keuring nalopen.”",
-      "“Dan zat ik er helemaal naast. Sorry, ik had beter moeten kijken.”",
-      "“Toch denk ik dat iemand bij de bak op zaterdag geen kwaad kan.”",
-      "“Als jij het zo ziet, passen we het plan wel een beetje aan.”"
+      "“Dat verandert mijn advies. Laten we de keuring samen nalopen.”",
+      "“Drie zaterdagen is weinig. Ik tel eerst nog een maand door.”",
+      "“Mijn advies blijft: met iemand erbij zie je zelf wat erin gaat.”",
+      "“Dat had ik moeten zien, sorry. Ik begin opnieuw met tellen.”"
      ],
-     "answer": "“Dit verandert mijn advies: laten we eerst samen de keuring nalopen.”",
-     "why": "Het lag niet aan de bezoekers, dus toezicht lost het niet op. Je zegt dat je advies verandert, en wat je nu wilt doen. Uitgebreid sorry zeggen helpt haar niet verder. En je verandert door wat er is gebleken, niet omdat zij het zo ziet."
+     "answer": "“Dat verandert mijn advies. Laten we de keuring samen nalopen.”",
+     "why": "Het ligt niet aan de bezoekers, dus iemand bij de bak lost niets op. Je zegt dat je advies verandert en wat je nu voorstelt. Langer tellen past als het beeld nog onduidelijk is; drie keer schoon karton afkeuren is duidelijk. Een sorry vertelt haar niet wat er nu moet gebeuren."
     },
     {
      "q": "Ingrid wil je conceptrapport anders. Welke wensen kun je inwilligen zonder iets waars weg te halen? Kies alle juiste antwoorden.",
@@ -3679,16 +3679,16 @@ export default {
    ],
    "practice": [
     {
-     "q": "Je opa zegt dat de dijk sneller is dan de snelweg. Jij zei: “Haal je het binnen twintig minuten, dan geef ik het toe.” Hij haalt het in achttien. Wat zeg je?",
+     "q": "Je opa zegt dat de dijk sneller is dan de snelweg. Jij zei: “Haal je het vandaag binnen twintig minuten, dan geef ik het toe.” Hij haalt het in achttien. Wat zeg je?",
      "hint": "Wat had je zelf afgesproken?",
      "options": [
-      "“Ja, maar vandaag was het op de dijk ook wel erg rustig, hè.”",
-      "“Nou ja, achttien of twintig, veel scheelt het allemaal niet.”",
-      "“Zullen we het volgende week nog eens doen, voor de zekerheid?”",
-      "“Achttien minuten. Je had gelijk, voortaan gaan we via de dijk.”"
+      "“Eén rit zegt nog niet zoveel. Zullen we donderdag nog eens meten?”",
+      "“Knap, opa. Nu nog even over de snelweg, dan vergelijken we eerlijk.”",
+      "“Vandaag was je sneller. In de spits zou ik toch de snelweg nemen.”",
+      "“Achttien minuten, dan heb je gelijk. Voortaan gaan we over de dijk.”"
      ],
-     "answer": "“Achttien minuten. Je had gelijk, voortaan gaan we via de dijk.”",
-     "why": "Je had gezegd wanneer je het zou toegeven, en dat is nu gebeurd. Dus geef je het toe, zonder “ja, maar”. Begin je nu over het rustige verkeer, dan verander je de afspraak achteraf. Opa onthoudt dat jaren."
+     "answer": "“Achttien minuten, dan heb je gelijk. Voortaan gaan we over de dijk.”",
+     "why": "Jij koos zelf één rit en twintig minuten, en dat is gehaald. Dus geef je het toe. Vaker meten is slim, als je het vooraf afspreekt. Begin je er nu over, dan verzet je achteraf de finish. Opa onthoudt dat jaren."
     }
    ],
    "situation": {
