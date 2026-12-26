@@ -863,10 +863,10 @@ export default {
             '“Ananas, groot onderwerp. Zondag verder. Nu: wat bestel ik?”',
             '“Zo komen we er niet uit. Ik bestel voor ons vier margherita’s.”',
             '“We stemmen erover. Wie is er voor ananas en wie is tegen?”',
-            '“De keuken sluit zo. Kunnen jullie nu ophouden over ananas?”',
+            '“Ananas, groot onderwerp. Ik zoek even op wat Italianen vinden.”',
           ],
           answer: '“Ananas, groot onderwerp. Zondag verder. Nu: wat bestel ik?”',
-          why: 'Je geeft het onderwerp een plek, en iedereen weet wat je nu van hem wilt horen. Stemmen klinkt eerlijk, maar dan gaat het weer over ananas. Zelf bestellen is snel als je weet wat ze lusten. Zondag heeft iedereen zijn argumenten klaar, en jij vanavond gewoon pizza.',
+          why: 'Je geeft het onderwerp een plek, en iedereen weet wat je nu van hem wilt horen. Stemmen of opzoeken is leuk als er tijd is, maar dan gaat het weer over ananas. Zelf bestellen is snel als je weet wat ze lusten. Zondag heeft iedereen zijn argumenten klaar, en jij vanavond gewoon pizza.',
         },
       ],
       situation: {

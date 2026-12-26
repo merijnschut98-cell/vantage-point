@@ -678,19 +678,19 @@ export default {
           why: 'Die drie kun je nakijken, en ze veranderen iets aan de reden voor je advies: er staat dan niemand voor nodig, of het lag niet aan bezoekers. Dat Ingrid het niet ziet zitten, zegt niets over de bak. En een “goed verhaal” is nog geen feit.',
         },
         {
-          q: 'Op zaterdag wordt veel karton afgekeurd. Een bord hielp niet. Je adviseert iemand bij de bak. Regiomanager Ingrid ziet het probleem, maar zegt voor de derde keer: “Ik heb geen mensen.” Je wilt er samen uitkomen. Wat doe je?',
+          q: 'Op zaterdag wordt veel karton afgekeurd, en een bord hielp niet. Je adviseert iemand bij de bak. Regiomanager Ingrid ziet het probleem, maar zegt voor de derde keer: “Ik heb geen mensen.” Wat doe je?',
           hint: 'Is er iets veranderd aan het probleem, of aan wat kan?',
           options: [
-            'Je advies houden en haar directeur om extra mensen vragen',
+            'Je advies houden en alvast een rooster voor haar ploeg maken',
             'Je advies houden en vragen op welke uren het wel zou lukken',
             'Je advies houden en laten zien wat het afgekeurde karton kost',
             'Je advies veranderen in een groter bord, dat kost geen mensen',
           ],
           answer: 'Je advies houden en vragen op welke uren het wel zou lukken',
-          why: 'Het karton wordt nog afgekeurd, dus je advies blijft. Haar tekort is echt, dus zoek je samen wat wel kan. De kosten laten zien helpt als iemand het probleem niet ziet, maar zij ziet het al. En om haar heen naar de directeur gaan is niet samen.',
+          why: 'Het karton wordt nog afgekeurd, dus je advies blijft. Haar tekort is echt, dus zoek je samen wat wel kan. De kosten laten zien helpt als iemand het probleem niet ziet, maar zij ziet het al. Een rooster maken helpt als ze wel mensen heeft, maar geen tijd om te plannen.',
         },
         {
-          q: 'Met haar locatieleiders aan tafel zegt Ingrid: “Die nieuwe borden hebben het opgelost.” Op twee van de vier milieustraten klopt dat. Op de andere twee telde jij zaterdag nog 7 van de 20 afgekeurd. Ze beslissen zo over de zaterdagploeg. Wat is het beste?',
+          q: 'Ingrid zegt voor haar locatieleiders: “De nieuwe borden hebben het opgelost.” Dat klopt op twee milieustraten. Op de andere twee telde jij nog 7 van de 20 kartoncontainers afgekeurd. Zo beslissen ze over de zaterdagploeg. Wat is het beste?',
           kind: 'best',
           hint: 'Het feit moet nu op tafel. Hoe, zonder dat zij de verliezer is?',
           options: [
@@ -704,7 +704,7 @@ export default {
           why: 'Ze heeft deels gelijk, en het ontbrekende stuk ligt op tafel voordat er besloten wordt. Even wachten tot jullie alleen zijn is netjes als het kan; hier valt het besluit eerder. “Dat klopt niet” zet haar tegenover haar eigen mensen.',
         },
         {
-          q: 'Je adviseerde Ingrid om iemand bij de kartonbak te zetten, omdat bezoekers er ander afval in zouden gooien. Nu blijkt dat de vervoerder drie zaterdagen schoon karton afkeurde, op zijn eigen terrein. Wat zeg je tegen haar?',
+          q: 'Je adviseerde Ingrid om iemand bij de kartonbak te zetten, tegen ander afval van bezoekers. Daarna keek je drie zaterdagen zelf mee. Er ging alleen schoon karton in, en toch keurde de vervoerder alles af. Wat zeg je tegen haar?',
           hint: 'Waar ging het mis, en wat zou iemand bij de bak daaraan doen?',
           options: [
             '“Dat verandert mijn advies. Laten we de keuring samen nalopen.”',
@@ -713,7 +713,7 @@ export default {
             '“Dat had ik moeten zien, sorry. Ik begin opnieuw met tellen.”',
           ],
           answer: '“Dat verandert mijn advies. Laten we de keuring samen nalopen.”',
-          why: 'Het ligt niet aan de bezoekers, dus iemand bij de bak lost niets op. Je zegt dat je advies verandert en wat je nu voorstelt. Langer tellen past als het beeld nog onduidelijk is; drie keer schoon karton afkeuren is duidelijk. Een sorry vertelt haar niet wat er nu moet gebeuren.',
+          why: 'Je zag zelf dat er schoon karton in ging, dus iemand bij de bak lost niets op. Je zegt dat je advies verandert en wat je nu voorstelt. Langer tellen past als het beeld per zaterdag wisselt; hier was het drie keer hetzelfde. Een sorry vertelt haar niet wat er nu moet gebeuren.',
         },
         {
           q: 'Ingrid wil je conceptrapport anders. Welke wensen kun je inwilligen zonder iets waars weg te halen? Kies alle juiste antwoorden.',

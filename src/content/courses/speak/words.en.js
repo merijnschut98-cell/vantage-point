@@ -683,7 +683,7 @@ export default {
             'Say what you expect yourself, so he can prepare',
           ],
           answer: 'Say you see his worry, and who decides on Friday',
-          why: 'His asking again shows that your short answer sounds like dodging. Who decides and when gives him something to hold on to, without a promise. “I’ll come back to it” fits when you have no date, but you do. Your own expectation soon sounds like a commitment to him.',
+          why: 'Who decides and when gives him something to hold on to, without a promise. Asking what worries him fits when you do not know. He has said it three times: his workstation. Another question then sounds like dodging. “I’ll come back to it” fits when you have no date, but you do. Your own expectation soon sounds like a promise.',
           hint: 'What does the third time tell you about how your answer landed?',
         },
         {
@@ -1315,7 +1315,7 @@ export default {
             'The message you give and how clear you make it',
           ],
           answer: 'The message you give and how clear you make it',
-          why: 'If a friend hears a softer message, he thinks there is still something to arrange, and the team sees a different captain. The place, the time and your tone you may adapt. If you suddenly turn businesslike with a friend, it can feel like a punishment.',
+          why: 'If a friend hears a softer message, he thinks there is still something to arrange, and the team sees a different captain. The place, the time and your tone you adapt to the person. The reason may differ too, as long as it is honest: each player is on the bench for something else.',
         },
       ],
       parts: [
@@ -1423,7 +1423,7 @@ export default {
           why: 'These three name something he really did. The other two are about you, and make your question unimportant in advance. It sounds polite, but it is no use to him.',
         },
         {
-          q: 'You ask a new teammate to do the bar shift on Saturday. He looks away: “I’ll see what I can do.” You know he rarely says no outright. The list has to be finished now. How do you get an honest answer?',
+          q: 'You ask a new teammate to do Saturday’s bar shift. He looks away: “I’ll see what I can do.” You know he rarely says no outright. The list has to be finished now. How do you get an honest answer?',
           hint: 'There are two things he could mean. After which sentence do you know which one it is?',
           options: [
             '“Is Saturday bad for you? Then I’ll find you another day.”',
@@ -1462,7 +1462,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You snapped at a teammate because he had forgotten to wash the shirts. Washing them is his job, and you play in them tomorrow. You want to make up for snapping, and the shirts must be clean. What do you say?',
+          q: 'You snapped at a teammate for forgetting to wash the shirts. Washing is his job, and you play in them tomorrow. You want to make up for snapping, and the shirts must be clean. What do you say?',
           hint: 'You have two things to sort out: how you acted and what is needed tomorrow. Check that both survive.',
           options: [
             '“Sorry I snapped, but we really do need those shirts for tomorrow.”',

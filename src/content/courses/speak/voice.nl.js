@@ -2043,7 +2043,7 @@ export default {
           why: 'Pijn, zwakte en een ruwe stem zijn signalen van overbelasting. Een stem die gewoon normaal klinkt, geeft geen signaal.',
         },
         {
-          q: 'Je bent al bijna vier weken schor, sinds een drukke week met veel lesgeven. Je hebt geen pijn en je hebt je stem al twee weken gespaard. Wat is nu de beste stap?',
+          q: 'Je rookt, en je bent al bijna vier weken schor, sinds een drukke week met veel lesgeven. Je hebt geen pijn en je hebt je stem al twee weken gespaard. Wat is nu de beste stap?',
           options: [
             'Je stem nog twee weken sparen en dan weer kijken',
             'De huisarts laten kijken, die zo nodig doorverwijst',
@@ -2051,7 +2051,7 @@ export default {
             'Minder lesgeven, en voortaan met een microfoon',
           ],
           answer: 'De huisarts laten kijken, die zo nodig doorverwijst',
-          why: 'Blijf je langer dan ongeveer drie weken schor, dan kan er iets zijn wat rust niet oplost. Een arts moet dat nakijken, ook als je geen pijn hebt. Nog langer wachten is dus niet veilig. Sparen past in de eerste dagen, een microfoon om het later te voorkomen.',
+          why: 'Rook je en blijf je langer dan ongeveer drie weken schor, dan laat je de huisarts kijken, ook zonder pijn. Er kan iets zijn wat rust niet oplost, en nog twee weken sparen stelt dat uit. Sparen past in de eerste dagen, een microfoon om het later te voorkomen.',
         },
         {
           q: 'Op een lawaaierige vloer kun je dichterbij gaan staan of harder gaan praten. Waarom helpt dichterbij meer?',
@@ -2786,7 +2786,7 @@ export default {
             kind: 'faded',
             text: 'Marcel kijkt naar zijn stemprofiel na zes weken. Zijn bereik is iets groter en hij pauzeert vaker. Bij het terugluisteren van zijn opnames hoort hij dat zijn einden nog wegzakken, en collega’s zeggen dat hij in het derde uur van een workshop steeds sneller gaat. Hij wil niet alles tegelijk aanpakken.',
             ask: 'Welke twee punten kiest hij, en hoe oefent hij ze?',
-            reveal: 'Hij kiest sterke einden en een rustig tempo in het derde uur. Voor de einden leest hij elke dag twee minuten de tekst met sterke einden. Voor het tempo plant hij in de middag een korte reset en een vraag aan de groep. Over vier weken vergelijkt hij zijn nieuwe opname met deze. Twee punten zijn genoeg, want meer verwatert.',
+            reveal: 'Hij kiest sterke einden en een rustig tempo in het derde uur. Voor de einden leest hij elke dag twee minuten de tekst met sterke einden. Voor het tempo plant hij in de middag een korte reset en een vraag aan de groep. Over vier weken vergelijkt hij zijn nieuwe opname met deze. Twee punten zijn genoeg: praten zelf vraagt al aandacht, dus op meer punten tegelijk letten lukt nauwelijks.',
           },
           ask: ['r5', 'c0'],
         },
@@ -2856,13 +2856,13 @@ export default {
         {
           q: 'Marcel hoort in zijn opnames vijf dingen die beter kunnen aan hoe hij praat. Hij werkt vier weken aan twee ervan en bewaart de andere drie voor later. Waarom is dat verstandig?',
           options: [
-            'Omdat een app maar twee punten tegelijk kan meten',
+            'Omdat twee goede punten voor een zaal genoeg zijn',
             'Omdat de andere drie dan vanzelf mee verbeteren',
-            'Omdat hij onder het praten niet op meer kan letten',
-            'Omdat luisteraars niet meer dan twee punten horen',
+            'Omdat hij onder het praten weinig aandacht over heeft',
+            'Omdat luisteraars vooral op die twee punten letten',
           ],
-          answer: 'Omdat hij onder het praten niet op meer kan letten',
-          why: 'Let je tijdens het praten op vijf dingen tegelijk, dan lukt er geen een goed. Twee punten kun je onthouden en elke dag even oefenen. De andere drie gaan niet vanzelf mee: die pak je op als deze twee erin zitten.',
+          answer: 'Omdat hij onder het praten weinig aandacht over heeft',
+          why: 'Praten vraagt zelf al aandacht. Let hij dan ook nog op vijf dingen, dan lukt er geen een goed. De andere drie gaan niet vanzelf mee en zijn ook niet overbodig: hij bewaart ze voor later. Waar luisteraars op letten, helpt kiezen welke punten eerst komen, niet hoeveel.',
         },
       ],
       practice: [

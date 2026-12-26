@@ -680,7 +680,7 @@ export default {
             'Zeggen wat jij verwacht, zodat hij zich kan instellen',
           ],
           answer: 'Zeggen dat je zijn zorg ziet, en wie vrijdag beslist',
-          why: 'Dat hij blijft vragen, laat zien dat je korte antwoord ontwijkend klinkt. Wie er beslist en wanneer geeft houvast, zonder belofte. “Ik kom erop terug” past als je geen dag weet, maar die weet je. Jouw verwachting hoort hij al snel als een toezegging.',
+          why: 'Wie er beslist en wanneer geeft houvast, zonder belofte. Vragen waar hij over inzit past als je dat niet weet. Hij zei het al drie keer: zijn werkplek. Weer een vraag klinkt dan als weer ontwijken. “Ik kom erop terug” past als je geen dag weet, maar die weet je. Jouw verwachting klinkt al snel als een toezegging.',
           hint: 'Wat vertelt die derde keer over hoe je antwoord aankwam?',
         },
         {
@@ -1312,7 +1312,7 @@ export default {
             'De boodschap die je geeft en hoe duidelijk die is',
           ],
           answer: 'De boodschap die je geeft en hoe duidelijk die is',
-          why: 'Hoort een vriend een zachtere boodschap, dan denkt hij dat er nog iets te regelen valt, en ziet het team een andere captain. De plek, de tijd en je toon mag je wel aanpassen. Doe je ineens zakelijk tegen een vriend, dan kan dat als straf voelen.',
+          why: 'Hoort een vriend een zachtere boodschap, dan denkt hij dat er nog iets te regelen valt, en ziet het team een andere captain. De plek, de tijd en je toon pas je aan de persoon aan. Ook de reden mag verschillen, als ze maar eerlijk is: elke speler zit om iets anders op de bank.',
         },
       ],
       parts: [
@@ -1460,7 +1460,7 @@ export default {
       practice: [
         {
           q: 'Je snauwde tegen een teamgenoot, omdat hij de shirts was vergeten te wassen. Wassen is zijn taak, en morgen spelen jullie erin. Je wilt je snauw goedmaken, en de shirts moeten schoon zijn. Wat zeg je?',
-          hint: 'Je hebt twee dingen te regelen: hoe je deed en wat er zondag nodig is. Kijk of ze allebei heel blijven.',
+          hint: 'Je hebt twee dingen te regelen: hoe je deed en wat er morgen nodig is. Kijk of ze allebei heel blijven.',
           options: [
             '“Sorry dat ik snauwde, maar morgen hebben we die shirts echt nodig.”',
             '“Sorry, dat snauwen was niet oké. Ik was de shirts vanavond zelf wel.”',

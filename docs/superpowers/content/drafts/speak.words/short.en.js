@@ -681,7 +681,7 @@ export default {
             'Say what you expect yourself, so he can prepare',
           ],
           answer: 'Say you see his worry, and who decides on Friday',
-          why: 'His asking again shows that your short answer sounds like dodging. Who decides and when gives him something to hold on to, without a promise. “I’ll come back to it” fits when you have no date, but you do. Your own expectation soon sounds like a commitment to him.',
+          why: 'Who decides and when gives him something to hold on to, without a promise. Asking what worries him fits when you do not know. He has said it three times: his workstation. Another question then sounds like dodging. “I’ll come back to it” fits when you have no date, but you do. Your own expectation soon sounds like a promise.',
           hint: 'What does the third time tell you about how your answer landed?',
         },
         {

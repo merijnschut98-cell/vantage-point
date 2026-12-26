@@ -2027,7 +2027,7 @@ export default {
           why: 'Pain, weakness and a rough voice are signs of overload. A voice that simply sounds normal gives no signal.',
         },
         {
-          q: 'You have been hoarse for almost four weeks, since a busy week of teaching. You have no pain and you have already rested your voice for two weeks. What is the best step now?',
+          q: 'You smoke, and you have been hoarse for almost four weeks, since a busy week of teaching. You have no pain and you have already rested your voice for two weeks. What is the best step now?',
           options: [
             'Rest your voice for two more weeks and then see',
             'Let the GP take a look, who refers you if needed',
@@ -2035,7 +2035,7 @@ export default {
             'Teach less, and use a microphone from now on',
           ],
           answer: 'Let the GP take a look, who refers you if needed',
-          why: 'If you stay hoarse for longer than about three weeks, there may be something rest does not solve. A doctor has to check that, even without pain. So waiting longer is not safe. Resting fits in the first few days, a microphone helps to prevent it later.',
+          why: 'If you smoke and stay hoarse for longer than about three weeks, you let the GP take a look, even without pain. There may be something rest does not solve, and two more weeks of rest puts that off. Resting fits in the first few days, a microphone helps to prevent it later.',
         },
         {
           q: 'On a noisy floor you can stand closer or speak louder. Why does standing closer help more?',
@@ -2774,7 +2774,7 @@ export default {
             kind: 'faded',
             text: 'Marcel looks at his voice profile after six weeks. His range is slightly larger and he pauses more often. Listening back to his recordings, he hears that his endings still fade, and colleagues say he speeds up in the third hour of a workshop. He does not want to tackle everything at once.',
             ask: 'Which two points does he choose, and how does he practise them?',
-            reveal: 'He chooses strong endings and a calm pace in the third hour. For the endings he reads the text with strong endings for two minutes every day. For the pace he plans a short reset and a question to the group in the afternoon. In four weeks he compares his new recording with this one. Two points are enough, because more dilutes.',
+            reveal: 'He chooses strong endings and a calm pace in the third hour. For the endings he reads the text with strong endings for two minutes every day. For the pace he plans a short reset and a question to the group in the afternoon. In four weeks he compares his new recording with this one. Two points are enough: talking itself takes attention, so you can hardly watch more points at once.',
           },
           ask: ['r5', 'c0'],
         },
@@ -2810,7 +2810,7 @@ export default {
           why: 'You build and spread your energy: rest, a reset and work for the group. Carrying on without a break or getting louder wears your voice out instead.',
         },
         {
-          q: 'Every few weeks you read out the same text, and an app measures how fast you talk. Five times your pace was calm, today it is suddenly much faster. You had a busy day. What do you do with that result?',
+          q: 'Every few weeks you read out the same text, and an app measures your pace. Five times it was calm, today it is suddenly much faster. You had a busy day. What do you do with that result?',
           options: [
             'Practise a calm pace a bit more in the coming weeks',
             'Read the text again and keep the better recording',
@@ -2844,13 +2844,13 @@ export default {
         {
           q: 'In his recordings Marcel hears five things he could improve in how he talks. He works on two of them for four weeks and saves the other three for later. Why is that sensible?',
           options: [
-            'Because an app can measure just two points at once',
+            'Because two good points are enough for an audience',
             'Because the other three will then improve by themselves',
-            'Because he cannot watch more than that while talking',
-            'Because listeners do not notice more than two points',
+            'Because he has little attention left while talking',
+            'Because listeners mainly notice those two points',
           ],
-          answer: 'Because he cannot watch more than that while talking',
-          why: 'If you watch five things at once while you speak, none of them goes well. Two points you can remember and practise for a moment every day. The other three do not come along by themselves: you pick them up once these two stick.',
+          answer: 'Because he has little attention left while talking',
+          why: 'Talking takes attention in itself. If he also watches five things, none of them goes well. The other three do not come along by themselves and are not unnecessary either: he saves them for later. What listeners notice helps to choose which points come first, not how many.',
         },
       ],
       practice: [

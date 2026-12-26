@@ -2772,7 +2772,7 @@ export default {
      "why": "He asks nothing and is already looking elsewhere. Offering help at once turns a sigh into a sales talk. Changing the subject quickly is odd too: he is welcome to go on."
     },
     {
-     "q": "At a reception a client complains about her machine for the third time. She takes you to a quiet corner: “How do you people tackle something like that?” You worked on such a project yourself. The speech starts in five minutes. What do you do?",
+     "q": "At a reception a client complains about her machine for the third time. She takes you aside: “How do you tackle something like that?” You did such a project yourself. The speech starts in five minutes. What do you do?",
      "hint": "Count the signs she is giving.",
      "options": [
       "You sympathise with her and leave work alone for tonight",
@@ -3880,11 +3880,11 @@ export default {
       "“Pineapple, big subject. More on Sunday. Now: what do I order?”",
       "“We won’t settle this. I’ll order four margheritas for us.”",
       "“Let’s vote on it. Who is for pineapple and who is against?”",
-      "“The kitchen is closing. Can you stop about pineapple now?”"
+      "“Pineapple, big subject. I’ll look up what Italians think.”"
      ],
      "answer": "“Pineapple, big subject. More on Sunday. Now: what do I order?”",
      "lintOk": "a natural wrong answer from real life; it happens to share no word with the lesson",
-     "why": "You give the subject a place, and everyone knows what you want to hear from them now. A vote sounds fair, but then it is about pineapple again. Ordering yourself is quick if you know what they like. By Sunday everyone will have their arguments ready, and tonight you simply have pizza."
+     "why": "You give the subject a place, and everyone knows what you want to hear from them now. Voting or looking it up is fun when there is time, but then it is about pineapple again. Ordering yourself is quick if you know what they like. By Sunday everyone will have their arguments ready, and tonight you simply have pizza."
     }
    ],
    "situation": {

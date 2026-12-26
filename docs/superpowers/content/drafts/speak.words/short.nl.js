@@ -678,7 +678,7 @@ export default {
             'Zeggen wat jij verwacht, zodat hij zich kan instellen',
           ],
           answer: 'Zeggen dat je zijn zorg ziet, en wie vrijdag beslist',
-          why: 'Dat hij blijft vragen, laat zien dat je korte antwoord ontwijkend klinkt. Wie er beslist en wanneer geeft houvast, zonder belofte. “Ik kom erop terug” past als je geen dag weet, maar die weet je. Jouw verwachting hoort hij al snel als een toezegging.',
+          why: 'Wie er beslist en wanneer geeft houvast, zonder belofte. Vragen waar hij over inzit past als je dat niet weet. Hij zei het al drie keer: zijn werkplek. Weer een vraag klinkt dan als weer ontwijken. “Ik kom erop terug” past als je geen dag weet, maar die weet je. Jouw verwachting klinkt al snel als een toezegging.',
           hint: 'Wat vertelt die derde keer over hoe je antwoord aankwam?',
         },
         {

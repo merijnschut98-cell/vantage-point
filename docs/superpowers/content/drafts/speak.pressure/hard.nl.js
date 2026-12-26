@@ -744,7 +744,7 @@ export default {
           why: 'Je bent eerlijk, en de mensen horen ook wat je wel weet. “Een jaar of veertig” is een gok, die ze zullen onthouden als feit. Sorry zeggen hoeft niet: dat je drie dingen nog niet weet, maakt je bezoek niet mislukt.',
         },
         {
-          q: 'In de zaal vraagt lekexpert Jaap voor de derde keer: “Hoe weet je dat die watermeter klopt?” Je gaf hem al twee keer meetcijfers. Hij kent de meters hier al jaren, jij las ze alleen uit. Wat is het beste antwoord?',
+          q: 'In de zaal vraagt lekexpert Jaap voor de derde keer: “Hoe weet je dat die watermeter klopt?” Je gaf al twee keer meetcijfers. Hij kent de meters hier al jaren, jij las ze alleen uit. Wat is het beste antwoord?',
           hint: 'Hij kreeg al cijfers. Waarom vraagt hij het dan nog eens?',
           options: [
             '“Drie nachten gaven hetzelfde beeld. Ik stuur je straks de hele reeks.”',

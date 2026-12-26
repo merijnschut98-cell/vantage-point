@@ -864,11 +864,11 @@ export default {
             '“Pineapple, big subject. More on Sunday. Now: what do I order?”',
             '“We won’t settle this. I’ll order four margheritas for us.”',
             '“Let’s vote on it. Who is for pineapple and who is against?”',
-            '“The kitchen is closing. Can you stop about pineapple now?”',
+            '“Pineapple, big subject. I’ll look up what Italians think.”',
           ],
           answer: '“Pineapple, big subject. More on Sunday. Now: what do I order?”',
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
-          why: 'You give the subject a place, and everyone knows what you want to hear from them now. A vote sounds fair, but then it is about pineapple again. Ordering yourself is quick if you know what they like. By Sunday everyone will have their arguments ready, and tonight you simply have pizza.',
+          why: 'You give the subject a place, and everyone knows what you want to hear from them now. Voting or looking it up is fun when there is time, but then it is about pineapple again. Ordering yourself is quick if you know what they like. By Sunday everyone will have their arguments ready, and tonight you simply have pizza.',
         },
       ],
       situation: {

@@ -569,11 +569,11 @@ export default {
           options: [
             'Met het probleem, zodat ze weten waarom je er staat',
             'Met je drie oorzaken, want daar rust je voorstel op',
-            'Met de slides die je overslaat, zodat ze dat weten',
+            'Met de vraag of je een andere dag tien minuten krijgt',
             'Met je voorstel, en de sterkste reden die je hebt',
           ],
           answer: 'Met je voorstel, en de sterkste reden die je hebt',
-          why: 'Het ja of nee is waar je tijd voor was, dus dat komt eerst. Beginnen met het probleem past als ze het nog niet kennen, maar dat kennen ze hier al. Met drie oorzaken zijn je drie minuten om voordat je iets vraagt.',
+          why: 'Het ja of nee is waar je tijd voor was, dus dat komt eerst. Beginnen met het probleem past als ze het nog niet kennen, maar dat kennen ze hier al. Een andere dag vragen past als het besluit kan wachten, en dat kan hier niet. Met drie oorzaken zijn je drie minuten om.',
         },
       ],
       parts: [
@@ -688,13 +688,13 @@ export default {
           q: 'Tom krijgt vijf minuten in plaats van tien. De directie moet vandaag beslissen, en zijn vraag staat op de laatste slide. Hij wil alles houden door sneller te praten. Wat raad je hem aan?',
           hint: 'Wat moet de directie vandaag gehoord hebben?',
           options: [
-            'De slides houden, en er per slide één zin bij zeggen',
+            'Het probleem houden, met de grootste oorzaak en één getal',
             'De eerste helft houden, en de rest na afloop mailen',
             'Zijn vraag houden, met de sterkste reden en één getal',
             'Zijn verhaal houden, en vragen of het volgende week kan',
           ],
           answer: 'Zijn vraag houden, met de sterkste reden en één getal',
-          why: 'Met de vraag, de reden en het getal kan de directie vandaag beslissen. De rest nasturen is goed, maar dan niet de helft waar zijn vraag in zit. Een nieuw moment vragen past als het besluit kan wachten.',
+          why: 'Met de vraag, de reden en het getal kan de directie vandaag beslissen. Het probleem met een oorzaak past als ze alleen hoeven te begrijpen wat er speelt. De rest nasturen is goed, maar niet de helft waar zijn vraag in zit. Een nieuw moment vragen past als het besluit kan wachten.',
         },
         {
           q: 'Je krijgt drie minuten voor een keuze tussen twee magazijnindelingen, waar nog veel vragen over zijn. Wat doe je?',
@@ -739,12 +739,12 @@ export default {
           hint: 'Stel dat de telefoon na je zin uitvalt. Wat gebeurt er dan?',
           options: [
             '“Mijn telefoon valt zo uit. Kun je me bij de buren terugbellen?”',
-            '“Ik sta buiten. Weet jij waar de reservesleutel is gebleven?”',
+            '“Ik sta buiten zonder sleutel. Hebben de buren er nog een van ons?”',
             '“Schrik niet, er is niets ergs. Heb je even tijd voor me?”',
             '“Ik sta buiten zonder sleutel. Kun je nu komen opendoen?”',
           ],
           answer: '“Ik sta buiten zonder sleutel. Kun je nu komen opendoen?”',
-          why: 'Valt de telefoon nu uit, dan weet je huisgenoot genoeg. “Schrik niet” is lief als je alle tijd hebt, maar hier kost het je laatste procent. En bij de buren terugbellen is slim, alleen neemt daar vandaag niemand op.',
+          why: 'Valt de telefoon nu uit, dan weet je huisgenoot genoeg. “Schrik niet” is lief als je alle tijd hebt, maar hier kost het je laatste procent. Een sleutel bij de buren of daar terugbellen is slim, alleen is daar vandaag niemand.',
         },
       ],
       situation: {

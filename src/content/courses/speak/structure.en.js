@@ -3262,11 +3262,11 @@ export default {
      "options": [
       "With the problem, so they know why you are there",
       "With your three causes, as your proposal rests on them",
-      "With the slides you will skip, so they know that",
+      "With a request for ten minutes on another day",
       "With your proposal, and the strongest reason you have"
      ],
      "answer": "With your proposal, and the strongest reason you have",
-     "why": "The yes or no is what your time was for, so that comes first. Starting with the problem fits when they do not know it yet, but here they do. With three causes your three minutes are gone before you ask for anything."
+     "why": "The yes or no is what your time was for, so that comes first. Starting with the problem fits when they do not know it yet, but here they do. Asking for another day fits when the decision can wait, and here it cannot. With three causes your three minutes are gone."
     }
    ],
    "parts": [
@@ -3413,13 +3413,13 @@ export default {
      "q": "Tom gets five minutes instead of ten. The directors have to decide today, and his request is on the last slide. He wants to keep everything by talking faster. What do you advise him?",
      "hint": "What must the directors have heard today?",
      "options": [
-      "Keep the slides, and say one sentence per slide",
-      "Keep the first half, and email the rest afterwards",
+      "Keep the problem, with the biggest cause and one number",
+      "Keep the first half of the slides, and email the rest",
       "Keep his request, with the strongest reason and one number",
       "Keep his story, and ask if it can move to next week"
      ],
      "answer": "Keep his request, with the strongest reason and one number",
-     "why": "With the request, the reason and the number the directors can decide today. Sending the rest later is good, but not the half that holds his request. Asking for a new slot fits when the decision can wait."
+     "why": "With the request, the reason and the number the directors can decide today. The problem with a cause fits when they just need to understand what is going on. Sending the rest later is good, but not the half that holds his request. Asking for a new slot fits when the decision can wait."
     },
     {
      "q": "You get three minutes for a choice between two warehouse layouts, with many questions still open. What do you do?",
@@ -3464,12 +3464,12 @@ export default {
      "hint": "Suppose the phone dies after your sentence. What happens then?",
      "options": [
       "“My phone is about to die. Can you ring me back at the neighbours’?”",
-      "“I’m outside. Do you know where the spare key has got to?”",
+      "“I’m locked out without a key. Do the neighbours still have ours?”",
       "“Don’t worry, nothing’s wrong. Do you have a minute for me?”",
       "“I’m locked out without a key. Can you come and let me in now?”"
      ],
      "answer": "“I’m locked out without a key. Can you come and let me in now?”",
-     "why": "If the phone dies now, your housemate knows enough. “Don’t worry” is kind when you have all the time in the world, but here it costs your last per cent. And ringing back at the neighbours’ is clever, except that nobody will answer there today."
+     "why": "If the phone dies now, your housemate knows enough. “Don’t worry” is kind when you have all the time in the world, but here it costs your last per cent. A key at the neighbours’, or ringing back there, is clever, except that nobody is in today."
     }
    ],
    "situation": {

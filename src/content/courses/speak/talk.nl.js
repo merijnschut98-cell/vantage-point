@@ -2776,7 +2776,7 @@ export default {
      "why": "Hij vraagt niets en kijkt al verder. Meteen hulp aanbieden maakt van een zucht een verkoopgesprek. Snel van onderwerp wisselen is ook raar: hij mag er best over doorgaan."
     },
     {
-     "q": "Op een receptie klaagt een klant al voor de derde keer over haar machine. Ze neemt je mee naar een rustige hoek: “Hoe pakken jullie zoiets aan?” Jij deed zelf zo’n project. Over vijf minuten begint de toespraak. Wat doe je?",
+     "q": "Op een receptie klaagt een klant voor de derde keer over haar machine. Ze neemt je apart: “Hoe pakken jullie zoiets aan?” Jij deed zelf zo’n project. Over vijf minuten begint de toespraak. Wat doe je?",
      "hint": "Tel de tekenen die ze geeft.",
      "options": [
       "Je leeft met haar mee en laat het werk vanavond rusten",
@@ -3884,10 +3884,10 @@ export default {
       "“Ananas, groot onderwerp. Zondag verder. Nu: wat bestel ik?”",
       "“Zo komen we er niet uit. Ik bestel voor ons vier margherita’s.”",
       "“We stemmen erover. Wie is er voor ananas en wie is tegen?”",
-      "“De keuken sluit zo. Kunnen jullie nu ophouden over ananas?”"
+      "“Ananas, groot onderwerp. Ik zoek even op wat Italianen vinden.”"
      ],
      "answer": "“Ananas, groot onderwerp. Zondag verder. Nu: wat bestel ik?”",
-     "why": "Je geeft het onderwerp een plek, en iedereen weet wat je nu van hem wilt horen. Stemmen klinkt eerlijk, maar dan gaat het weer over ananas. Zelf bestellen is snel als je weet wat ze lusten. Zondag heeft iedereen zijn argumenten klaar, en jij vanavond gewoon pizza."
+     "why": "Je geeft het onderwerp een plek, en iedereen weet wat je nu van hem wilt horen. Stemmen of opzoeken is leuk als er tijd is, maar dan gaat het weer over ananas. Zelf bestellen is snel als je weet wat ze lusten. Zondag heeft iedereen zijn argumenten klaar, en jij vanavond gewoon pizza."
     }
    ],
    "situation": {

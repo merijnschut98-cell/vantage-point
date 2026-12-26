@@ -726,7 +726,7 @@ export default {
       said: 'What an experienced colleague might tell you: “Your next client wasn’t in your last meeting.”',
       recall: [
         {
-          q: 'You have one hour tonight. Tomorrow you give the management team your fortnightly update, meet a client who then chooses a firm, and introduce a colleague at lunch. The management team makes you most nervous. Where does most of your time go?',
+          q: 'You have one hour tonight. Tomorrow you give the management team your fortnightly update, meet a client who then chooses a firm, and introduce a colleague. The management team makes you most nervous. Where does most of your time go?',
           hint: 'Suppose it goes badly. Which moment do you get again later?',
           options: [
             'To the figures for the managers and the questions they will ask',

@@ -734,7 +734,7 @@ export default {
           why: 'He asks nothing and is already looking elsewhere. Offering help at once turns a sigh into a sales talk. Changing the subject quickly is odd too: he is welcome to go on.',
         },
         {
-          q: 'At a reception a client complains about her machine for the third time. She takes you to a quiet corner: “How do you people tackle something like that?” You worked on such a project yourself. The speech starts in five minutes. What do you do?',
+          q: 'At a reception a client complains about her machine for the third time. She takes you aside: “How do you tackle something like that?” You did such a project yourself. The speech starts in five minutes. What do you do?',
           hint: 'Count the signs she is giving.',
           options: [
             'You sympathise with her and leave work alone for tonight',

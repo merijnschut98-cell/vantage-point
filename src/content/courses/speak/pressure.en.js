@@ -849,7 +849,7 @@ export default {
    "said": "What an experienced colleague might tell you: “Your next client wasn’t in your last meeting.”",
    "recall": [
     {
-     "q": "You have one hour tonight. Tomorrow you give the management team your fortnightly update, meet a client who then chooses a firm, and introduce a colleague at lunch. The management team makes you most nervous. Where does most of your time go?",
+     "q": "You have one hour tonight. Tomorrow you give the management team your fortnightly update, meet a client who then chooses a firm, and introduce a colleague. The management team makes you most nervous. Where does most of your time go?",
      "hint": "Suppose it goes badly. Which moment do you get again later?",
      "options": [
       "To the figures for the managers and the questions they will ask",
@@ -1641,7 +1641,7 @@ export default {
    "title": "“Say a few words too”",
    "pre": [
     {
-     "q": "At a farewell drinks, the oldest friends of the colleague who is leaving have already spoken. Then someone calls out: “You say something too!” You have known him for three weeks. You want him to remember your words. What do you do?",
+     "q": "At farewell drinks, the oldest friends of a departing colleague have already spoken. Someone calls out: “You say something too!” You have known him for three weeks. You want him to remember your words. What do you do?",
      "hint": "What did you see in those three weeks that nobody else saw?",
      "options": [
       "You tell one thing he did in your first week, and add a wish",
@@ -3597,19 +3597,19 @@ export default {
      "why": "You can check those three, and they change the reason for your advice: nobody is needed there, or it wasn’t the visitors. That Ingrid dislikes it says nothing about the bin. And a “good story” is not a fact yet."
     },
     {
-     "q": "On Saturdays a lot of cardboard is rejected. A sign did not help. You advise putting someone by the container. Regional manager Ingrid sees the problem, but says for the third time: “I have no staff.” You want to solve it together. What do you do?",
+     "q": "On Saturdays a lot of cardboard is rejected, and a sign did not help. You advise someone by the container. Regional manager Ingrid sees the problem, but says for the third time: “I have no staff.” What do you do?",
      "hint": "Has anything changed about the problem, or about what is possible?",
      "options": [
-      "Keep your advice and ask her director for extra staff",
+      "Keep your advice and draw up a rota for her team",
       "Keep your advice and ask which hours would be possible",
       "Keep your advice and show what the rejected cardboard costs",
       "Change your advice to a bigger sign, which takes no staff"
      ],
      "answer": "Keep your advice and ask which hours would be possible",
-     "why": "The cardboard is still being rejected, so your advice stands. Her shortage is real, so together you look for what is possible. Showing the cost helps when someone does not see the problem, but she already does. And going past her to the director is not together."
+     "why": "The cardboard is still being rejected, so your advice stands. Her shortage is real, so together you look for what is possible. Showing the cost helps when someone does not see the problem, but she already does. Drawing up a rota helps when she has the staff but no time to plan."
     },
     {
-     "q": "With her site leads at the table Ingrid says: “Those new signs have solved it.” At two of the four yards that is right. At the other two you still counted 7 out of 20 rejected on Saturday. They are about to decide on Saturday staffing. What is best?",
+     "q": "In front of her site leads Ingrid says: “The new signs have solved it.” That is right at two yards. At the other two you counted 7 of 20 cardboard containers rejected. They now decide on Saturday staffing. What is best?",
      "kind": "best",
      "hint": "The fact has to be on the table now. How, without making her the loser?",
      "options": [
@@ -3623,7 +3623,7 @@ export default {
      "why": "She is partly right, and the missing piece is on the table before anything is decided. Waiting until you are alone is considerate if it can wait; here the decision comes first. “That’s not right” sets her against her own people."
     },
     {
-     "q": "You advised Ingrid to put someone by the cardboard container, because visitors were thought to throw in other waste. Now it turns out the haulier rejected clean cardboard on three Saturdays, at its own site. What do you say to her?",
+     "q": "You advised Ingrid to put someone by the cardboard container, to stop visitors’ other waste. Then you watched for three Saturdays yourself. Only clean cardboard went in, and still the haulier rejected every load. What do you say to her?",
      "hint": "Where did it go wrong, and what would someone by the container do about that?",
      "options": [
       "“That changes my advice. Let’s go through the checks together.”",
@@ -3632,7 +3632,7 @@ export default {
       "“I should have seen that, sorry. I’ll start the count again.”"
      ],
      "answer": "“That changes my advice. Let’s go through the checks together.”",
-     "why": "It is not the visitors, so someone by the container solves nothing. You say that your advice changes and what you now suggest. Counting longer fits when the picture is unclear; rejecting clean cardboard three times is clear. A sorry does not tell her what should happen now."
+     "why": "You saw for yourself that clean cardboard went in, so someone by the container solves nothing. You say that your advice changes and what you now suggest. Counting longer fits when Saturdays differ; here it was the same three times. A sorry does not tell her what should happen now."
     },
     {
      "q": "Ingrid wants your draft report changed. Which wishes can you grant without taking out anything true? Select all that apply.",

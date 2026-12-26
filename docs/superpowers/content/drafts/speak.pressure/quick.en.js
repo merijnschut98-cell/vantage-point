@@ -570,7 +570,7 @@ export default {
       title: '“Say a few words too”',
       pre: [
         {
-          q: 'At a farewell drinks, the oldest friends of the colleague who is leaving have already spoken. Then someone calls out: “You say something too!” You have known him for three weeks. You want him to remember your words. What do you do?',
+          q: 'At farewell drinks, the oldest friends of a departing colleague have already spoken. Someone calls out: “You say something too!” You have known him for three weeks. You want him to remember your words. What do you do?',
           hint: 'What did you see in those three weeks that nobody else saw?',
           options: [
             'You tell one thing he did in your first week, and add a wish',
