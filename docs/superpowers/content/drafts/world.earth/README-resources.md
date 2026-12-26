@@ -21,7 +21,7 @@ Verwijzingen, niet herhaald: doorgangen (onderwerp map); de 65-procentgrens, de-
 - De topictitel is "Grondstoffen en water" / "Raw materials and water"; in `comingTopics` staat nu nog "Resources and water".
 - Voorstel `checkBy: '2027-03-01'` (USGS MCS verschijnt elk jaar rond februari).
 - Elke term staat letterlijk in de lestekst (`tests/coursecontent.test.js`). Dat geldt nu voor alle 16 lessen, in beide talen.
-- Geen practice-testbank: die is nog niet geschreven.
+- De practice-testbank voor alle vier de onderwerpen staat in `bank.{nl,en,blueprint}.js`; zie `README-bank.md`.
 
 ## Gedateerde cijfers
 
