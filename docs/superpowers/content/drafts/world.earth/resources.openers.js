@@ -7,11 +7,11 @@ export default {
     },
     3: {
       nl: 'Met Gevorderd vraag je wanneer een grondstof een probleem wordt. Je gaat langs het gas in Groningen, waterstress en voedselzekerheid. Daarna kun je beide kanten van een lastige keuze noemen.',
-      en: 'With Advanced you ask when a resource becomes a problem. You go past the Groningen gas, water stress and food security. Afterwards you can name both sides of a hard choice.',
+      en: 'At Advanced you ask when a resource becomes a problem. You look at Groningen gas, water stress and food security. Afterwards you can name both sides of a hard choice.',
     },
     4: {
-      nl: 'Bij Expert weeg je de afhankelijkheid van de Europese industrie. En je vraagt waarom een rijke grondstof een land armer kan maken. Dan zie je waarom “die zijn binnen” te snel is.',
-      en: 'With Expert you weigh the dependency of European industry. And you ask why a rich resource can make a country poorer. Then you see why “they are sorted” is too quick.',
+      nl: 'Bij Expert weeg je de afhankelijkheid van de Europese industrie. En je vraagt waarom een rijke grondstof een land armer kan maken. Dan zie je waarom “dat land heeft olie, dus het is rijk” te snel is.',
+      en: 'At Expert you weigh how dependent European industry is. And you ask why a rich resource can make a country poorer. Then you see why “that country has oil, so it is rich” is too quick.',
     },
   },
 };
