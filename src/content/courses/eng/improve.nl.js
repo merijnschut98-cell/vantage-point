@@ -34,6 +34,7 @@ export default {
             "Denk aan het kleine kind dat blijft vragen waarom. Na elk antwoord komt weer de vraag, tot er geen antwoorden meer komen en je weet wat er echt achter zit. Meer is dit gereedschap niet.",
             "Denk aan de verstopte gootsteen. Het water eruit scheppen laat het even goed lijken, maar de gootsteen loopt weer vol tot je de sifon eronder schoonmaakt.",
           ],
+          model: { id: "eng.improve.whys.chain", after: 1 },
           ask: ["r0"],
         },
         {
@@ -409,6 +410,7 @@ export default {
           simpler: [
             "Denk aan de poster voor de vermiste kat. Erop staat hoe de kat eruitziet, waar die is gezien en wanneer die verdween. Ook de straten waar al gezocht is, staan erop, want die sturen de zoektocht de goede kant op.",
           ],
+          model: { id: "eng.improve.isisnot.lines", after: 0 },
           ask: ["r4"],
         },
         {
@@ -1004,6 +1006,7 @@ export default {
           simpler: [
             "Denk aan de verhuizing. “Alles verhuizen” is te vaag om mee te beginnen. Dus bepaal je wat er precies moet gebeuren, verdeel je het kamer voor kamer en plan je voor elke kamer de dag.",
           ],
+          model: { id: "eng.improve.breakdown.tbp", after: 0 },
           ask: ["r2"],
         },
         {
@@ -1787,6 +1790,7 @@ export default {
             "Denk aan de instapkaart voor het vliegtuig. Links staat waar je vertrekt en hoe laat, rechts waar je naartoe gaat en welke stoel je krijgt. Alles wat je nodig hebt staat op die kaart.",
             "Denk aan het plan voor de bergwandeling: waarom je gaat, waar je nu staat, welke top je voor zonsondergang wilt halen en wat de weg blokkeert. Pas dan kies je de route.",
           ],
+          model: { id: "eng.improve.a3.sheet", after: 1 },
           ask: ["r1", "r4"],
         },
         {
@@ -1980,6 +1984,7 @@ export default {
             "Denk aan de spoedeisende hulp. De patiënt wordt stabiel gemaakt, het probleem wordt beschreven, de oorzaak wordt vastgesteld, de behandeling gekozen, en pas daarna gaat de patiënt naar huis. Stappen overslaan brengt de patiënt in gevaar.",
             "Denk aan de strandwacht. De zwemmer wordt meteen uit het water gehaald, en dat beschermt. Het verklaart niet waarom die zwemmer in de problemen kwam, en zonder dat gebeurt hetzelfde bij de volgende zwemmer.",
           ],
+          model: { id: "eng.improve.8d.steps", after: 1 },
           ask: ["r4", "r3", "r0"],
         },
         {
@@ -2390,6 +2395,7 @@ export default {
           simpler: [
             "Denk aan de repetitieweek van het toneelstuk. Vooraf ligt het stuk vast en hebben de spelers vrij. Tijdens de week wordt gelezen, worden scènes geprobeerd en wordt bijgeschaafd, en wat losraakt komt op briefjes voor de regisseur.",
           ],
+          model: { id: "eng.improve.kaizen.shape", after: 0 },
           ask: ["r0", "r4"],
         },
         {

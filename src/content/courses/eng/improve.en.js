@@ -34,6 +34,7 @@ export default {
             "Think of a small child who keeps asking why. Every answer brings a new question, until no answers are left and you know the real reason behind it all. That is all this tool is.",
             "Think of a blocked kitchen sink. Scooping out the water makes it look fine for the moment, but the sink fills up again until you clear the drain trap underneath.",
           ],
+          model: { id: "eng.improve.whys.chain", after: 1 },
           ask: ["r0"],
         },
         {
@@ -409,6 +410,7 @@ export default {
           simpler: [
             "Think of a poster for a lost cat. It says what the cat looks like, where it was seen and when it vanished. It also names the streets already searched, because they steer the search the right way.",
           ],
+          model: { id: "eng.improve.isisnot.lines", after: 0 },
           ask: ["r4"],
         },
         {
@@ -1007,6 +1009,7 @@ export default {
           simpler: [
             "Think of moving house. “Move everything” is too vague to start. So you decide what exactly has to happen, split it room by room, and agree a day for each room.",
           ],
+          model: { id: "eng.improve.breakdown.tbp", after: 0 },
           ask: ["r2"],
         },
         {
@@ -1784,6 +1787,7 @@ export default {
             "Think of a boarding pass. On the left is where you depart and when, on the right where you are going and which seat you get. Everything you need sits on that card.",
             "Think of the plan for a mountain hike: why you go, where you stand now, which summit you want to reach by sunset and what blocks the path. Only then do you choose a route.",
           ],
+          model: { id: "eng.improve.a3.sheet", after: 1 },
           ask: ["r1", "r4"],
         },
         {
@@ -1977,6 +1981,7 @@ export default {
             "Think of a hospital emergency room. The patient is stabilised, the problem is described, the cause is diagnosed, the treatment is chosen, and only after that does the patient go home. Skipping a step puts the patient at risk.",
             "Think of a lifeguard. The swimmer is pulled out of the water straight away, which protects them. It does not explain why they got into trouble, and without that the same thing happens on the next swim.",
           ],
+          model: { id: "eng.improve.8d.steps", after: 1 },
           ask: ["r4", "r3", "r0"],
         },
         {
@@ -2387,6 +2392,7 @@ export default {
           simpler: [
             "Think of a theatre rehearsal week. Before it starts the play is chosen and the cast is free. During the week there is reading, trying scenes and polishing, and loose ends go on a note for the director.",
           ],
+          model: { id: "eng.improve.kaizen.shape", after: 0 },
           ask: ["r0", "r4"],
         },
         {
