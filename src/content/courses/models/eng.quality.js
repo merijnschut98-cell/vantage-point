@@ -218,7 +218,7 @@ export default {
       P('Groen', 'Green', 'Doorgaan. De grenzen LSL en USL zijn specgrenzen, geen regelgrenzen.', 'Carry on. The limits LSL and USL are spec limits, not control limits.'),
       P('Geel', 'Yellow', 'Nog binnen spec. Meet meteen het volgende deel: dat beslist.', 'Still within spec. Measure the next part at once: that one decides.'),
       P('Twee keer geel op rij', 'Two yellows in a row', 'Zelfde kant: verschoven, dus bijstellen. Aan elke kant één: te veel spreiding, en dan helpt bijstellen niet.', 'Same side: shifted, so adjust. One on each side: too much spread, and then adjusting does not help.'),
-      P('Eén keer rood', 'One red', 'Buiten spec: stoppen en bijstellen, zonder een tweede deel af te wachten.', 'Out of spec: stop and adjust, without waiting for a second part.'),
+      P('Eén keer rood', 'One red', 'Buiten spec: meteen stoppen en bijstellen.', 'Out of spec: stop and adjust at once.'),
       P('Kritiek', 'Criticism', 'Past bij een heel capabel proces. Bij een krap proces stuur je bij op ruis.', 'Suits a very capable process. With a tight process you adjust on noise.'),
     ],
     work: L('Een bus moet 30 ±0,2 mm zijn, dus groen is 29,9 tot 30,1. Je meet 30,15 en daarna 30,12: twee keer geel aan dezelfde kant, dus stoppen en bijstellen.', 'A bushing must be 30 ±0.2 mm, so green is 29.9 to 30.1. You measure 30.15 and then 30.12: two yellows on the same side, so stop and adjust.'),
