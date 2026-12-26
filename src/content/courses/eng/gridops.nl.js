@@ -321,10 +321,10 @@ export default {
       title: 'Netdata en digital twins',
       pre: [
         {
-          q: 'Een netbeheerder wil op een scherm zien hoe druk het is op zijn hele net. Op één plek weet hij bijna niets. Welk deel van het net wordt meestal het minst gemeten?',
-          options: ['De onderstations van hoog- naar middenspanning', 'De MS-kabels (middenspanning) uit het onderstation', 'De aansluitingen van grote bedrijven', 'De laagspanningskabels in de straat'],
-          answer: 'De laagspanningskabels in de straat',
-          why: 'In een onderstation zitten overal meters, want een storing daar raakt een hele stad. In de straat was meten lang niet nodig: het net had ruimte genoeg. Met warmtepompen en zonnepanelen is dat anders, en daar weet je dus het minst.',
+          q: 'Een netbeheerder wil op een scherm zien hoe druk het nu is op zijn net. Op één plek hangen zo weinig meters dat hij het grotendeels moet berekenen. Waar is dat waarschijnlijk?',
+          options: ['In de onderstations, want die zijn vaak tientallen jaren oud', 'Op de middenspanningskabels, want die liggen onder de grond', 'Bij grote bedrijven, want die regelen hun meters zelf', 'Op de kabels in de straat, want daar was lang ruimte genoeg'],
+          answer: 'Op de kabels in de straat, want daar was lang ruimte genoeg',
+          why: 'Een onderstation wordt goed bewaakt, ook als het oud is, want een storing daar raakt een hele stad. Van grote bedrijven krijgt de netbeheerder meetgegevens. In de straat was meten lang niet nodig. Met warmtepompen en zonnepanelen is dat veranderd, en juist daar weet hij dus het minst.',
         },
       ],
       parts: [

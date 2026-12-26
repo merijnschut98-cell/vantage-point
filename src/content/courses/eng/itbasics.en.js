@@ -142,21 +142,21 @@ export default {
           "why": "With a name you only change the DNS record when a server moves. With a hard-coded address you have to visit every machine, and you always miss one."
         },
         {
-          "q": "Every device in a plant network has an IP address. The network is divided into smaller parts (subnets). Which statements are true? Select all that apply.",
+          "q": "A laptop in the plant cannot find the controller of a machine (PLC) on the network. You look into it with IT. Which remarks are right? Select all that apply.",
           "kind": "all",
           "options": [
-            "A private address also works directly on the internet",
-            "The controller of a machine (PLC) usually has a fixed address",
-            "Two devices in the same network cabinet are therefore in the same subnet",
-            "A laptop usually gets an address automatically from a server",
-            "If IT has an overview of the subnets, that is a sign of good management"
+            "“With the address 10.20.5.17 you can also find the machine from home”",
+            "“The PLC usually has a fixed address, so that others can find it”",
+            "“They are in the same network cabinet, so in the same subnet”",
+            "“The laptop got its address automatically from a server”",
+            "“A list of the subnets helps: then you see what sits where”"
           ],
           "answers": [
-            "The controller of a machine (PLC) usually has a fixed address",
-            "A laptop usually gets an address automatically from a server",
-            "If IT has an overview of the subnets, that is a sign of good management"
+            "“The PLC usually has a fixed address, so that others can find it”",
+            "“The laptop got its address automatically from a server”",
+            "“A list of the subnets helps: then you see what sits where”"
           ],
-          "why": "Other devices must keep finding a PLC at the same address, so it is fixed. A laptop comes and goes and gets an address from a DHCP server. Without an overview of the subnets IT does not know what sits where. A private address does not work on the internet, and a cabinet says nothing about the subnet."
+          "why": "Addresses that start with 10 are private addresses: they do not work on the internet. A laptop comes and goes and gets an address from a DHCP server; a PLC keeps its own. One cabinet can hold cables of different subnets, so look at the address and not at the cabinet."
         }
       ],
       "practice": [
@@ -446,15 +446,15 @@ export default {
       "title": "Why the OT network stands apart",
       "pre": [
         {
-          "q": "In a plant, what usually matters most for the network the machines run on?",
+          "q": "In the office a stolen file is often the worst a hacker can do. In the plant, machines are connected to the network. What is usually the worst there?",
           "options": [
-            "That the data stays secret from competitors and hackers",
-            "That production keeps going and nobody gets hurt",
-            "That the office can easily get at the data of the machines",
-            "That the machines quickly get the newest software version"
+            "That a competitor can read the production figures",
+            "That a machine stops or moves unexpectedly",
+            "That the office gets no figures from the line for a day",
+            "That a screen at the line runs an old version"
           ],
-          "answer": "That production keeps going and nobody gets hurt",
-          "why": "In the office confidentiality often comes first; on the floor availability and safety do: a stopped line or a machine that moves wrongly is worse than a leaked file."
+          "answer": "That a machine stops or moves unexpectedly",
+          "why": "If a machine moves unexpectedly, someone can get hurt. If the line stands still, that costs money by the hour. So on the floor safety and keeping going come first, and secrecy usually comes after that. An update sometimes waits for a shutdown, and until then you shield the machine."
         }
       ],
       "parts": [
@@ -1047,32 +1047,32 @@ export default {
           "why": "Virtual is not duplicated: both VMs depend on the same physical server and stop together when it fails. Spare capacity needs a second physical server that can take over."
         },
         {
-          "q": "Why is the system that drives the line directly usually still on a server of the company’s own, and not in the cloud?",
+          "q": "Your reports are in the cloud, on a provider’s computers, and that works well. A colleague now wants to move the system that drives the line directly there too. What is the strongest objection?",
           "options": [
-            "The cloud is more expensive than an own server for this kind of system",
-            "The line must keep going if the internet drops",
-            "Cloud providers do not offer software for production control",
-            "On-prem servers are more reliable than cloud servers"
+            "The cloud costs more per month than a server of your own",
+            "If the internet drops, the production line stops",
+            "No cloud software is for sale that can drive a line",
+            "Your own server breaks down less often than one in the cloud"
           ],
-          "answer": "The line must keep going if the internet drops",
-          "why": "If the system is in the cloud, every command goes over the internet. One failure at the provider and the line stops. A server in your own building simply keeps working. For reports the cloud is handy: if a report comes an hour later, the line does not notice."
+          "answer": "If the internet drops, the production line stops",
+          "why": "In the cloud every command to the line goes over the internet. One failure at the provider and everything stops. A server in your own building then keeps working. With reports that matters less: if one comes an hour later, the line does not notice."
         },
         {
-          "q": "Which statements about how long a server and its software last are true? Select all that apply.",
+          "q": "A server that is six years old monitors and operates the machines (SCADA). It still works. You discuss whether it has to be replaced. Which remarks are right? Select all that apply.",
           "kind": "all",
           "options": [
-            "Hardware is often replaced after about five years, because the warranty ends",
-            "The operating system lasts as long as the hardware",
-            "A server for operating machines (SCADA) often stays longer, because the supplier does not yet support the new version",
-            "Software has an end date for support of its own, apart from the hardware",
-            "Parts for old servers stay easy to get, so replacing after five years is pointless"
+            "“The warranty has probably ended already”",
+            "“As long as the computer works, updates for the operating system keep coming”",
+            "“First ask whether the SCADA supplier supports a new version”",
+            "“The software has an end date for support of its own”",
+            "“The hardware still works, so waiting until it breaks is cheapest”"
           ],
           "answers": [
-            "Hardware is often replaced after about five years, because the warranty ends",
-            "A server for operating machines (SCADA) often stays longer, because the supplier does not yet support the new version",
-            "Software has an end date for support of its own, apart from the hardware"
+            "“The warranty has probably ended already”",
+            "“First ask whether the SCADA supplier supports a new version”",
+            "“The software has an end date for support of its own”"
           ],
-          "why": "A server and its software age at their own moments. The computer often goes when the warranty stops, because parts are harder to get after that. Software ends on the date its maker chooses, even if the computer is still fine. And a SCADA server often waits for the supplier."
+          "why": "A server often goes after about five years: the warranty stops and parts become scarce. The maker of the software chooses an end date of its own, even if the computer is still fine. If you wait until it breaks, the machines stand still while you still have to find out what the supplier supports."
         }
       ],
       "practice": [
@@ -1286,20 +1286,20 @@ export default {
           "why": "Everyone runs the same version, so you usually cannot postpone an update. If it falls in your busiest week, a screen suddenly looks different or a connection stops working. So ask beforehand how often updates come and whether you can try them in a test environment first."
         },
         {
-          "q": "Which statements about software as a service (SaaS) are true? Select all that apply.",
+          "q": "From now on a factory rents its quality program as a service (SaaS) from a provider. The IT department asks what it still has to do. What is true? Select all that apply.",
           "kind": "all",
           "options": [
-            "You use the software through the browser",
-            "You install the software yourself on the PCs",
+            "The inspectors open the program in their browser",
+            "IT puts the program on the inspectors’ PCs",
             "The provider takes care of the servers and the updates",
-            "You manage the operating system of the servers yourself",
-            "You buy the software outright and maintain it yourself from then on"
+            "IT updates the operating system of the servers",
+            "The factory buys the program once and then manages it itself"
           ],
           "answers": [
-            "You use the software through the browser",
+            "The inspectors open the program in their browser",
             "The provider takes care of the servers and the updates"
           ],
-          "why": "Compare it with webmail: you open the browser and log in. The computers, the operating system and the updates are the provider’s work. You do not buy the software either, you pay for using it. Installing and maintaining it yourself belongs to software that runs in your own building (on-premises)."
+          "why": "Compare it with webmail: you open the browser and log in. The computers, the operating system and the updates are the provider’s work, and you pay for using it. That saves work, but you also decide less yourself, for example when an update comes."
         }
       ],
       "practice": [
@@ -1496,15 +1496,15 @@ export default {
           "why": "The RTO is about how long the system may be down, and that was from 02:00 to 07:00: five hours. The team worked fast, but for the plant the whole standstill counts. So better monitoring helps more here than faster recovery. How much data may be lost is another agreement: the RPO."
         },
         {
-          "q": "A plant wants a backup that survives a fire, a broken disk and ransomware. Which rule of thumb fits?",
+          "q": "A plant keeps copies of its data on a disk next to the server. It also wants to be able to go on after a fire, or after ransomware that encrypts the whole network. Which agreement helps best with that?",
           "options": [
-            "3 copies, on 3 disks in the same server room, refreshed nightly",
-            "2 copies, on 1 kind of storage, 1 in a safe at the office",
-            "3 copies, on 1 kind of storage, kept outside the building",
-            "3 copies, on 2 kinds of storage, 1 outside the building"
+            "Three copies on three separate disks, in a cabinet in the server room",
+            "Two copies on the same kind of disk, in a safe at the office",
+            "Three copies on disks elsewhere, on the network day and night",
+            "Three copies on two kinds of storage, one elsewhere and off the network"
           ],
-          "answer": "3 copies, on 2 kinds of storage, 1 outside the building",
-          "why": "This is called the 3-2-1 rule. If one disk breaks, you still have copies. If the building burns down, there is one elsewhere. Against ransomware that copy helps only if it is disconnected from the network or cannot be changed; otherwise it is encrypted too."
+          "answer": "Three copies on two kinds of storage, one elsewhere and off the network",
+          "why": "This is the 3-2-1 rule, with one thing added. If a disk breaks, you still have copies. If the building burns down, there is one elsewhere. And ransomware encrypts everything it can reach, so that one copy has to be disconnected or impossible to change."
         },
         {
           "q": "IT says: “We have backups, so we’re safe.” What is the best follow-up question?",
@@ -1933,32 +1933,32 @@ export default {
           "why": "Each piece of data belongs in one place: the mobile number goes in the staff table, and the staff number in the stop row leads to it. Copied into many rows, it leaves old versions behind."
         },
         {
-          "q": "Why does a database refuse “about 10” in a column for minutes?",
+          "q": "In the field “minutes of downtime” an operator enters: about 10. The program refuses it, because the database behind it does not accept it. Why not?",
           "options": [
-            "The database is broken or set up wrongly by IT",
-            "Each column has a fixed type of data it accepts",
-            "Text takes up too much space for the database",
-            "The administrator must approve text in a column first"
+            "IT has locked the field for operators",
+            "This field takes a number, and this is text",
+            "The text is longer than fits in this field",
+            "The database first wants to see an order or a reason"
           ],
-          "answer": "Each column has a fixed type of data it accepts",
-          "why": "The column is set to numbers, and “about 10” is text. If the database allowed it, you could no longer add up the minutes. So refusing is not a fault, but a protection of your report."
+          "answer": "This field takes a number, and this is text",
+          "why": "In a database it is fixed per column what may go in, here a number. If “about 10” were in it, you could no longer add up the minutes later. So refusing is not a fault, but a protection of your report. With 10 it does work."
         },
         {
-          "q": "A database keeps data in tables. Which statements about how that goes in practice are true? Select all that apply.",
+          "q": "You want to put downtime from the production system next to repairs from the maintenance system. A machine has a different number in each system. What helps you? Select all that apply.",
           "kind": "all",
           "options": [
-            "A data model is the same as a backup of the database",
-            "A data model is a drawing of the tables and how they hang together",
-            "If a machine has a different number in two systems, you need a translation",
-            "A machine name is a fine key for linking two systems",
-            "Odd column names occur because a supplier built the tables that way"
+            "A backup of the two databases, because it shows how the tables hang together",
+            "A data model: a drawing of the tables and how they hang together",
+            "A list of which number in one system goes with which number in the other",
+            "Linking the machines by name, because “Press 3” is the same everywhere",
+            "Asking the supplier what a column like ZZ_STOP_RSN_CD means"
           ],
           "answers": [
-            "A data model is a drawing of the tables and how they hang together",
-            "If a machine has a different number in two systems, you need a translation",
-            "Odd column names occur because a supplier built the tables that way"
+            "A data model: a drawing of the tables and how they hang together",
+            "A list of which number in one system goes with which number in the other",
+            "Asking the supplier what a column like ZZ_STOP_RSN_CD means"
           ],
-          "why": "A data model is a drawing of the tables. If a machine has a different number in two systems you need a translation, and column names are often the supplier’s doing. A name is not a good key, because it is not unique."
+          "why": "With the data model you find the right tables, with the list you translate the numbers. The supplier chose the odd column names, so he can explain them. A name is not a good key: there can be a “Press 3” in two halls. A backup is a copy of the data and explains nothing."
         }
       ],
       "practice": [
@@ -2857,21 +2857,21 @@ export default {
           "why": "If there is a wrong report in the system, all you see is ‘line2’. You cannot ask anyone what happened, and someone who leaves keeps access as long as the password stays the same. With an account per person you know who did what."
         },
         {
-          "q": "A program can run in the browser (web application) or sit on the PC as a separate program (thick client). Which statements are right? Select all that apply.",
+          "q": "A factory has 40 PCs. The old program sat on each PC itself (a thick client). You use the new program in the browser. What is true? Select all that apply.",
           "kind": "all",
           "options": [
-            "You use a web application through the browser without installing anything",
-            "With a thick client an update on the server is enough",
-            "With a web application an update on the server reaches the users at once",
-            "A web application also works without a connection to the server",
-            "A thick client has to be installed on the PC"
+            "For the new program you need not install anything on the PC",
+            "For the old program one update on the server was enough",
+            "Update the new program on the server, and everyone has it at once",
+            "If the server fails, the new program simply keeps working",
+            "An update of the old program had to be done on 40 PCs"
           ],
           "answers": [
-            "You use a web application through the browser without installing anything",
-            "With a web application an update on the server reaches the users at once",
-            "A thick client has to be installed on the PC"
+            "For the new program you need not install anything on the PC",
+            "Update the new program on the server, and everyone has it at once",
+            "An update of the old program had to be done on 40 PCs"
           ],
-          "why": "With a web application the program is on the server and your browser is only the window onto it. So one update on the server is enough, but if the connection drops you see nothing any more. A thick client sits on each PC itself: you have to install and update it on every one."
+          "why": "The new program is a web application: it sits on the server and your browser is the window onto it. So you update it in one place. There is a price: without a connection to the server you can do nothing."
         },
         {
           "q": "Operators complain that the system is slow all day. What do you ask IT first?",
@@ -3099,21 +3099,21 @@ export default {
           "why": "With middleware each system has one interface, to the middleware. A new system then costs one interface instead of one per existing system."
         },
         {
-          "q": "Systems often exchange data over the web (REST over HTTP), with messages in JSON. Which statements about this are true? Select all that apply.",
+          "q": "A reporting program sends this request over the web: GET https://mes.fabriek.local/api/orders/50021. The production system answers: { \"order\": \"50021\", \"quantity\": 1200 }. What can you read from this? Select all that apply.",
           "kind": "all",
           "options": [
-            "With GET you ask for something",
-            "With POST you ask for something without changing anything",
-            "JSON is readable text with names and values",
-            "A REST request goes to an address, such as a web address",
-            "JSON is an encrypted form that you cannot read"
+            "With GET the program asks for something",
+            "The request changes the quantity to 1200",
+            "Order 50021 is for 1200 pieces",
+            "The request goes to an address, just as with a web page",
+            "The answer is encrypted, which is why it has brackets"
           ],
           "answers": [
-            "With GET you ask for something",
-            "JSON is readable text with names and values",
-            "A REST request goes to an address, such as a web address"
+            "With GET the program asks for something",
+            "Order 50021 is for 1200 pieces",
+            "The request goes to an address, just as with a web page"
           ],
-          "why": "GET asks for something and POST sends something new. JSON is readable text with names and values, and a request goes to an address. So JSON is not encrypted."
+          "why": "GET asks for something and changes nothing; with POST you send something new. The answer is JSON: readable text with a name and a value each time, between brackets. If you can read that, you see for yourself which data go back and forth between two systems."
         }
       ],
       "practice": [

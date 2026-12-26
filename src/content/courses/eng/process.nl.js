@@ -705,17 +705,17 @@ export default {
       ],
       practice: [
         {
-          q: 'Een fabriek kiest tussen batch en continu. Welke dingen pleiten voor continu? Kies alle juiste antwoorden.',
+          q: 'Een fabriek maakt haar product nu in batches: ketel vol, bewerken, leeg. Een leverancier wil een lijn verkopen die dag en nacht doorloopt. Welke feiten pleiten voor die continue lijn? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Strenge traceerbaarheid per partij',
-            'Een groot volume van één product',
-            'Veel verschillende recepten in kleine volumes',
-            'Weinig productwissels',
-            'Vaak starten en stoppen',
+            'Klanten willen dat je één batch apart kunt terugroepen',
+            'Driekwart van de productie is één product',
+            'Er komen veel nieuwe recepten bij, in kleine orders',
+            'De fabriek wisselt een paar keer per jaar van product',
+            'In het weekend staat de fabriek stil',
           ],
-          answers: ['Een groot volume van één product', 'Weinig productwissels'],
-          why: 'Continu loont bij groot volume en weinig wissels. Veel recepten en strenge partijtraceerbaarheid passen bij batch, en vaak starten en stoppen is voor een continue fabriek juist het duurste.',
+          answers: ['Driekwart van de productie is één product', 'De fabriek wisselt een paar keer per jaar van product'],
+          why: 'Een continue lijn verdient zich terug met veel van hetzelfde. Bij starten, stoppen en wisselen zit de lijn vol product dat vaak niet goed is. Staat de fabriek ieder weekend stil, dan betaal je dat iedere maandag. En in batches is een partij makkelijker terug te vinden.',
         },
         {
           q: 'Een continue lijn maakt sap en poeder. Wat levert elk van deze gebeurtenissen op?',

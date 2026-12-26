@@ -1811,21 +1811,21 @@ export default {
           "why": "Maar 5% van de waarschuwingen was nuttig. De andere 228 kostten aandacht en leverden niets op. Zo leert een team om niet meer te kijken, ook niet bij die ene die ertoe doet. Haal nutteloze regels dus weg en stel de rest strenger af."
         },
         {
-          "q": "Welke van deze dingen houden een alertsysteem bruikbaar? Kies alle juiste.",
+          "q": "Een fabriek krijgt 1.200 automatische meldingen per week. Een echte koelstoring bleef uren liggen, terwijl er wel een melding van was. Welke maatregelen helpen? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "De alerts van één machine groeperen in één bericht",
-            "Een nieuwe alertregel toevoegen als iemand erom vraagt",
-            "Escaleren naar het volgende niveau als de eigenaar niet op tijd reageert",
-            "De alerts naar een verzendlijst sturen zodat iemand ze ziet",
-            "De alerts maandelijks beoordelen en wegdoen waar niemand iets mee deed"
+            "De meldingen van één machine samenvoegen tot één bericht",
+            "Een extra melding maken voor een koelstoring",
+            "De melding doorsturen als de eigenaar niet op tijd reageert",
+            "De meldingen naar meer mensen sturen, zodat iemand ze ziet",
+            "Regels nalopen waar een maand niemand iets mee deed, en ze opruimen"
           ],
           "answers": [
-            "De alerts van één machine groeperen in één bericht",
-            "Escaleren naar het volgende niveau als de eigenaar niet op tijd reageert",
-            "De alerts maandelijks beoordelen en wegdoen waar niemand iets mee deed"
+            "De meldingen van één machine samenvoegen tot één bericht",
+            "De melding doorsturen als de eigenaar niet op tijd reageert",
+            "Regels nalopen waar een maand niemand iets mee deed, en ze opruimen"
           ],
-          "why": "Eén storing kan tien meldingen geven; samengevoegd is dat er één. Reageert de eigenaar niet, dan gaat hij naar de volgende, zodat hij niet blijft liggen. En elke maand ruim je op wat niemand gebruikte. Een verzendlijst lijkt veilig, maar dan denkt iedereen dat een ander het doet."
+          "why": "De melding was er, maar verdween tussen de rest. Nog een melding of meer lezers maakt de stapel groter, en dan denkt ieder dat een ander kijkt. Minder berichten en één eigenaar met een opvolger helpen wel. Haal een melding over veiligheid niet weg omdat ze zelden afgaat: dat is gevaarlijk."
         }
       ],
       "practice": [
@@ -2586,15 +2586,15 @@ export default {
       "title": "Business case en uitrol",
       "pre": [
         {
-          "q": "Een fabriek laat haar machines zelf bijhouden wanneer ze stilstaan. Na drie jaar is dat veel duurder dan in het plan stond. Welke kosten waren waarschijnlijk te laag geschat?",
+          "q": "Een leverancier biedt een systeem aan dat bijhoudt wanneer machines stilstaan. In de offerte staan sensoren, installatie en één jaar software. Jij rekent uit wat het over vijf jaar kost. Welke post wordt meestal het meest onderschat?",
           "options": [
-            "De sensoren en andere apparaten op de machines",
-            "De eerste proef op een paar machines, met inrichting",
-            "De adviseur die het ontwerp en het plan maakte",
-            "Licenties, support en eigen uren, ieder jaar opnieuw"
+            "De sensoren, want op een machine gaan die snel stuk",
+            "De installatie, want die valt vaak duurder uit",
+            "De proef vooraf, want die loopt vaak uit",
+            "Het werk na jaar één: licenties, koppelingen en eigen uren"
           ],
-          "answer": "Licenties, support en eigen uren, ieder jaar opnieuw",
-          "why": "Een sensor koop je één keer en hij staat op de offerte. Maar daarna betaal je elk jaar voor licenties, voor iemand die de koppelingen werkend houdt en voor de tijd van mensen die met de cijfers werken. Dat staat op geen enkele offerte. Vraag dus: wat kost dit in jaar drie?"
+          "answer": "Het werk na jaar één: licenties, koppelingen en eigen uren",
+          "why": "Een sensor en een proef betaal je één keer, en je ziet het bedrag vooraf. Licenties, het bijhouden van koppelingen en de uren van je eigen mensen komen elk jaar terug. Een deel daarvan staat in geen offerte. Vraag dus: wat kost dit in jaar drie?"
         }
       ],
       "parts": [
@@ -3200,21 +3200,21 @@ export default {
           "why": "Er is nog niets kapot, dus het is geen onderhoud na een storing. De kalender speelt ook geen rol: de meting zegt dat het tijd is. Zo vervang je een lager niet te vroeg en meestal ook niet te laat, zolang de grens goed gekozen is."
         },
         {
-          "q": "Een model voorspelt hoe lang een machine nog meegaat voordat ze kapotgaat. Welke beweringen kloppen? Kies alle juiste antwoorden.",
+          "q": "Een leverancier wil met een model voorspellen hoelang jullie twee compressoren nog meegaan. Die worden steeds op tijd gerepareerd en zijn nog nooit stukgegaan. Wat zeg je tegen hem? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Het model heeft veel storingen nodig, met de data die eraan voorafgingen",
-            "Data van normaal draaien zijn genoeg om het model te laten leren",
-            "Weinig fabrieken hebben genoeg storingsdata voor één type installatie",
-            "Het werkt goed op installaties die lang voor uitval worden gerepareerd",
-            "Series van gelijke installaties kunnen genoeg storingsdata geven"
+            "“Zo’n model moet vaak hebben gezien hoe het misgaat”",
+            "“We hebben jaren data van normaal draaien, dus dat is genoeg”",
+            "“Eén fabriek heeft daar meestal te weinig storingen voor”",
+            "“Omdat we op tijd repareren, leert het model juist snel”",
+            "“Met data van veel dezelfde compressoren kan het wel”"
           ],
           "answers": [
-            "Het model heeft veel storingen nodig, met de data die eraan voorafgingen",
-            "Weinig fabrieken hebben genoeg storingsdata voor één type installatie",
-            "Series van gelijke installaties kunnen genoeg storingsdata geven"
+            "“Zo’n model moet vaak hebben gezien hoe het misgaat”",
+            "“Eén fabriek heeft daar meestal te weinig storingen voor”",
+            "“Met data van veel dezelfde compressoren kan het wel”"
           ],
-          "why": "Om te leren hoe lang iets nog meegaat, moet het model vaak hebben gezien hoe het kapotging. Eén fabriek heeft daar meestal te weinig voorbeelden van, zeker als alles op tijd wordt gerepareerd. Veel gelijke machines samen geven er meer. Afwijkingen zoeken (anomaliedetectie) kan wel met alleen normale data."
+          "why": "Om te leren hoelang iets nog meegaat, heeft het model voorbeelden nodig van machines die kapotgingen. Die hebben jullie niet, juist omdat jullie op tijd repareren. Met alleen normale data kan een model wel zien dát een compressor zich anders gedraagt. Dat heet anomaliedetectie en is een beter begin."
         },
         {
           "q": "Een fabriek hangt trillingssensoren aan twaalf tandwielkasten. Trilt er een anders dan gewoonlijk, dan gaat er een bericht uit. Niemand heeft afgesproken wie dat bericht bekijkt. Wat gebeurt er het waarschijnlijkst?",
@@ -3465,21 +3465,21 @@ export default {
           "why": "De camera legt alleen vast wat hem bereikt: verborgen zijden, gebreken onder ongeveer drie pixels en slecht licht verliezen informatie voordat software begint."
         },
         {
-          "q": "Welke van deze dingen laten een AI-inspectiesysteem slechter presteren dan verwacht? Kies alle juiste.",
+          "q": "Een AI-camera leerde van foto’s die keurders als goed of fout hadden gemarkeerd. Op de lijn mist hij nu fouten. Wat kan de oorzaak zijn? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Weinig voorbeeldbeelden van een zeldzame fout",
-            "Trainingsbeelden die de normale variatie in materiaal en licht dekken",
-            "Inspecteurs die het oneens zijn over grensgevallen",
-            "Labels waarover afspraken zijn gemaakt voordat de beelden werden gemarkeerd",
-            "Een nieuwe leverancier wiens materiaal er anders uitziet dan de trainingsbeelden"
+            "Van een zeldzame fout waren er maar een paar foto’s",
+            "Op de foto’s zat veel verschil in licht en materiaal",
+            "De keurders waren het vaak oneens over twijfelgevallen",
+            "De keurders spraken vooraf af wat ze fout noemen",
+            "Er komt nu materiaal van een nieuwe leverancier"
           ],
           "answers": [
-            "Weinig voorbeeldbeelden van een zeldzame fout",
-            "Inspecteurs die het oneens zijn over grensgevallen",
-            "Een nieuwe leverancier wiens materiaal er anders uitziet dan de trainingsbeelden"
+            "Van een zeldzame fout waren er maar een paar foto’s",
+            "De keurders waren het vaak oneens over twijfelgevallen",
+            "Er komt nu materiaal van een nieuwe leverancier"
           ],
-          "why": "Het model doet na wat het heeft gezien. Zag het een fout maar vijf keer, dan herkent het die slecht. Noemt de ene inspecteur een kras goed en de andere fout, dan leert het allebei. En nieuw materiaal kent het niet. Foto’s met veel verschil in licht en afspraken over de grens maken het juist beter."
+          "why": "Het model doet na wat het heeft gezien. Een fout die het bijna nooit zag, herkent het slecht. Noemt de ene keurder een kras goed en de andere fout, dan leert het allebei. Nieuw materiaal kent het niet. Verschil in licht op de foto’s en goede afspraken maken het juist sterker."
         }
       ],
       "practice": [

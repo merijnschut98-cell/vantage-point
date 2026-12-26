@@ -1412,10 +1412,10 @@ export default {
           why: 'Bespaarde energie = vermeden vermogen × bedrijfsuren. Half zoveel uren geeft de helft van de besparing, wat het verlies per meter ook is.',
         },
         {
-          q: 'Welk van deze materialen geleidt warmte het slechtst?',
-          options: ['Koolstofstaal', 'Rvs', 'Water', 'Minerale wol'],
-          answer: 'Minerale wol',
-          why: 'Minerale wol zit vol kleine holtes met stilstaande lucht, en die geeft warmte heel slecht door: zo’n 0,04 W per m per °C. Water zit op 0,6, rvs op zo’n 16 en koolstofstaal op zo’n 50. Daarom pak je een hete leiding met wol in, en brandt een kale stalen leiding je hand.',
+          q: 'Een hete leiding verliest warmte. Je mag er één laag van 5 cm omheen doen. Vier collega’s noemen een materiaal. Welk houdt de warmte het best binnen?',
+          options: ['“Staal: dat is zo dicht dat er weinig warmte door komt”', '“Rvs: dat voelt koud aan, dus het houdt warmte tegen”', '“Water: dat neemt veel warmte op en houdt die vast”', '“Minerale wol: daar zit lucht in die niet kan bewegen”'],
+          answer: '“Minerale wol: daar zit lucht in die niet kan bewegen”',
+          why: 'Stilstaande lucht geeft warmte heel slecht door. Staal en rvs geven warmte juist goed door: rvs voelt koud, omdat het de warmte uit je hand trekt. Water zit ertussenin, maar laat nog veel meer warmte door dan wol. Daarom pak je een hete leiding in met wol.',
         },
         {
           q: 'Door buizen stroomt een dikke, trage saus. Heet water om de buizen warmt haar op, maar dat gaat te langzaam. Waar kun je de warmte het best sneller laten doorstromen?',
@@ -1435,19 +1435,19 @@ export default {
           why: 'Een pan op het vuur laat alle drie zien. Door de bodem gaat de warmte van deeltje naar deeltje: geleiding. Het water stroomt rond en neemt haar mee: convectie. En naast de vlam voel je haar zonder iets aan te raken: straling. De U-waarde is geen vierde manier, maar het totaal voor een wand.',
         },
         {
-          q: 'Welke uitspraken over isolatie kloppen? Kies alles wat past.',
+          q: 'Na een reparatie ligt een afsluiter van 150 °C er kaal bij. De monteur vindt opnieuw inpakken niet nodig. Welke antwoorden aan hem kloppen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het Amerikaanse energieministerie adviseert oppervlakken boven zo’n 50 °C te isoleren', 'Isolatie werkt doordat ze straling terugkaatst en geen lucht vasthoudt', 'Natte isolatie isoleert slecht en geeft corrosie onder de beplating', 'Isolatie is bedoeld om warmte te besparen, niet om mensen tegen brandwonden te beschermen', 'Afsluiters en flenzen worden bij onderhoud vaak gestript en niet opnieuw ingepakt'],
-          answers: ['Het Amerikaanse energieministerie adviseert oppervlakken boven zo’n 50 °C te isoleren', 'Natte isolatie isoleert slecht en geeft corrosie onder de beplating', 'Afsluiters en flenzen worden bij onderhoud vaak gestript en niet opnieuw ingepakt'],
-          why: 'Isolatie werkt als een dikke trui: ze houdt lucht vast die niet kan bewegen. Wordt ze nat, dan zit er water in plaats van lucht en werkt ze niet meer; het metaal eronder gaat roesten. Ze beschermt ook je handen. En afsluiters blijven vaak kaal, omdat niemand ze na een reparatie weer inpakt.',
+          options: ['“Boven zo’n 50 °C is isoleren het advies van het Amerikaanse energieministerie”', '“Poets hem maar op: glanzend metaal kaatst de warmte terug, dat is genoeg”', '“Pak hem droog in: natte isolatie werkt slecht en het metaal gaat roesten”', '“Doe het voor de energie; tegen brandwonden helpt isolatie niet”', '“Zonder afspraak blijft zo’n afsluiter vaak jaren kaal”'],
+          answers: ['“Boven zo’n 50 °C is isoleren het advies van het Amerikaanse energieministerie”', '“Pak hem droog in: natte isolatie werkt slecht en het metaal gaat roesten”', '“Zonder afspraak blijft zo’n afsluiter vaak jaren kaal”'],
+          why: 'Isolatie werkt als een dikke trui: ze houdt lucht vast die niet kan bewegen. Wordt ze nat, dan zit er water op die plek. Een kale afsluiter blijft warmte verliezen aan de lucht eromheen, ook als hij glanst. En hij is gevaarlijk: bij 150 °C verbrand je je hand meteen.',
         },
       ],
       practice: [
         {
-          q: 'Zet de stappen om het warmteverlies van kale leidingen op een rondgang te schatten in de goede volgorde.',
+          q: 'In een fabriek zie je hete stoomleidingen zonder isolatie. Je wilt de baas laten zien wat inpakken per jaar oplevert. In welke volgorde werk je?',
           kind: 'order',
-          items: ['Tel de meters kale leiding en het aantal kale afsluiters', 'Neem een verlies van zo’n 500 W per meter en ruwweg 0,7 tot 0,9 kW per afsluiter', 'Vermenigvuldig met de bedrijfsuren voor de kWh warmte per jaar', 'Reken het om naar gas en euro’s en stel isolatie voor'],
-          why: 'Het verlies geldt per meter en per afsluiter, dus je moet eerst tellen. Dan weet je het vermogen dat nu verloren gaat. Pas met de bedrijfsuren erbij wordt dat een hoeveelheid energie, en die kun je in geld omzetten. Een ruwe schatting is genoeg om te zien of isoleren de moeite waard is.',
+          items: ['De meters kale leiding en de kale afsluiters tellen', 'Met een vuistregel per meter schatten hoeveel vermogen er weglekt', 'Dat vermogen keer de bedrijfsuren doen: de warmte per jaar', 'Die warmte omrekenen naar gas en euro’s'],
+          why: 'Het verlies geldt per meter en per afsluiter, dus je telt eerst. Dan weet je wat er op dit moment weglekt. Pas met de bedrijfsuren erbij is dat een hoeveelheid per jaar, en daar hoort een bedrag bij. Een ruwe schatting is genoeg om te zien of inpakken de moeite waard is.',
         },
       ],
       situation: {
@@ -2071,11 +2071,11 @@ export default {
           why: 'Onder hogere druk kookt water pas bij een hogere temperatuur, zoals in een snelkookpan. Stoom wordt dan ook bij die hogere temperatuur weer water: ongeveer 144 °C bij 3 bar en 165 °C bij 6 bar boven de buitenlucht. De bekende 100 °C geldt alleen zonder extra druk.',
         },
         {
-          q: 'Bij een stoominstallatie zie je soms wolkjes damp die flashstoom zijn. Welke uitspraken over flashstoom kloppen? Kies alles wat past.',
+          q: 'Bij een tank met condensaat, het hete water dat uit stoom ontstaat, komt een witte, natte pluim uit een open pijp. Een collega zegt: “Er is vast een condenspot stuk.” Wat klopt? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Flashstoom betekent dat een condenspot openstaat', 'Het ontstaat als heet condensaat naar een lagere druk zakt en deels kookt', 'Bij flashstoom zie je de eerste paar centimeter na de uitlaat niets', 'Flashstoom ontstaat bij stoom boven 20 bar', 'Uit de ontluchting van een condensaattank komt er vaak wat van'],
-          answers: ['Het ontstaat als heet condensaat naar een lagere druk zakt en deels kookt', 'Uit de ontluchting van een condensaattank komt er vaak wat van'],
-          why: 'Van 7 bar(g) naar de buitenlucht kookt zo’n 13% van het condensaat op. Experts zien het verschil aan de vorm: verse stoom uit een kapotte pot is eerst helder, flashstoom is meteen wit, lui en nat.',
+          options: ['De pluim bewijst dat er een condenspot openstaat', 'Een deel van het hete water kookt, omdat de druk hier lager is', 'Verse stoom uit een lek zou er net zo uitzien', 'Zo’n pluim krijg je pas bij stoom boven 20 bar', 'Bij deze tank is zo’n pluim gewoon; het hoeft geen lek te zijn'],
+          answers: ['Een deel van het hete water kookt, omdat de druk hier lager is', 'Bij deze tank is zo’n pluim gewoon; het hoeft geen lek te zijn'],
+          why: 'Dit heet flashstoom. Heet condensaat staat in de leiding onder druk. In de open tank valt die druk weg en kookt een deel op. Verse stoom uit een kapotte condenspot is de eerste centimeters helder; flashstoom is meteen wit, lui en nat. Kom er niet met je hand bij: beide zijn gevaarlijk heet.',
         },
         {
           q: 'In stoomleidingen zitten condenspotten: kleppen die water doorlaten en stoom tegenhouden. Sommige zijn kapot en lekken dure stoom. Je pakt dat aan. Zet de stappen op volgorde.',
@@ -2286,10 +2286,10 @@ export default {
       title: 'Verliezen in het stoomsysteem, van ketel tot condenspot',
       pre: [
         {
-          q: 'Een fabriek maakt stoom met een gewone gasketel. De gasrekening is hoog en de directeur vraagt waar de warmte blijft. Waar gaat in zo’n ketel de meeste warmte verloren?',
-          options: ['Met het hete rookgas de schoorsteen uit', 'Via de buitenmantel en de deuren van de ketel', 'In de waterbehandeling voor het voedingswater', 'Via de spui, het aflaten van ingedikt ketelwater'],
-          answer: 'Met het hete rookgas de schoorsteen uit',
-          why: 'Een ketel lijkt op een grote fluitketel op het gas: de vlam verwarmt het water, maar de hete lucht gaat ernaast omhoog. Hoe heter de rook, hoe meer gas je voor niets verbrandt. De mantel is geïsoleerd, en met de spui gaat maar weinig water weg. Kijk dus eerst naar de rookgastemperatuur.',
+          q: 'Een fabriek maakt stoom met een gasketel en de gasrekening is hoog. Vier collega’s wijzen een plek aan waar warmte weggaat. Welke plek kost meestal het meest?',
+          options: ['De schoorsteen: daar gaat hete rook uit', 'De mantel: naast de ketel is het erg warm', 'De waterinlaat: daar gaat koeler water in', 'De spui: daar loopt kokend ketelwater weg'],
+          answer: 'De schoorsteen: daar gaat hete rook uit',
+          why: 'De vlam verwarmt het water, maar de verbrande lucht gaat heet de schoorsteen uit. Hoe heter de rook, hoe meer gas je voor niets verbrandt. De mantel is geïsoleerd en via de spui gaat maar weinig water weg. Kijk dus eerst naar de temperatuur van het rookgas.',
         },
       ],
       parts: [
@@ -2397,11 +2397,11 @@ export default {
           why: 'Schoonblazen is er voor de veiligheid: er mag geen gas zijn achtergebleven. Dat sla je dus nooit over. Wel kun je zorgen dat de ketel minder vaak start, bijvoorbeeld met een kleinere ketel bij weinig vraag. Ook de buitenkant blijft warmte verliezen, hoe weinig stoom je ook maakt.',
         },
         {
-          q: 'Een fabriek stuurt stoom naar haar afdelingen en haalt het hete water dat overblijft (condensaat) terug. Welke uitspraken kloppen? Kies alles wat past.',
+          q: 'Je loopt met vijf mensen langs de stoomleidingen van een fabriek, op zoek naar warmte die verloren gaat. Wie heeft gelijk? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Een ongebruikte aftakking die warm gehouden wordt, verliest ook warmte', 'Heet condensaat wordt bij lagere druk deels weer stoom, die je kunt gebruiken', 'Kale leidingen verliezen warmte bij natte stoom, niet bij droge', 'Bij hoge druk worden condenspotten vaker getest dan bij lage druk', 'Lekken, kapotte condenspotten en kale leidingen kosten onderweg warmte'],
-          answers: ['Een ongebruikte aftakking die warm gehouden wordt, verliest ook warmte', 'Heet condensaat wordt bij lagere druk deels weer stoom, die je kunt gebruiken', 'Bij hoge druk worden condenspotten vaker getest dan bij lage druk', 'Lekken, kapotte condenspotten en kale leidingen kosten onderweg warmte'],
-          why: 'Een warme leiding verliest warmte, of de stoom nu nat of droog is en of iemand hem gebruikt of niet. Een lekkende condenspot verliest bij hoge druk meer stoom, dus adviseert het DOE daar wekelijks tot maandelijks testen; bij lage druk minstens jaarlijks. Stoom die uit heet condensaat ontstaat, heet flashstoom.',
+          options: ['“Deze aftakking gebruikt niemand, maar hij is heet en kost dus geld”', '“Uit heet condensaat kunnen we bij lagere druk weer stoom halen”', '“Hier stroomt droge stoom, dus een kale leiding kan geen kwaad”', '“De condenspotten op hoge druk moeten we vaker testen”', '“Een kapotte condenspot laat stoom door die we al betaald hebben”'],
+          answers: ['“Deze aftakking gebruikt niemand, maar hij is heet en kost dus geld”', '“Uit heet condensaat kunnen we bij lagere druk weer stoom halen”', '“De condenspotten op hoge druk moeten we vaker testen”', '“Een kapotte condenspot laat stoom door die we al betaald hebben”'],
+          why: 'Een hete leiding verliest warmte, of de stoom nu nat of droog is en of iemand hem gebruikt of niet. Een kapotte condenspot verliest bij hoge druk meer stoom, dus test je daar vaker. Stoom die uit heet condensaat ontstaat, heet flashstoom en kun je opvangen om mee te verwarmen.',
         },
         {
           q: 'Een fabriek wil weten waar haar stoom blijft: er wordt veel meer geproduceerd dan er bij de afdelingen aankomt. Wat is de beste aanpak?',

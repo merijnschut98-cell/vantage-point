@@ -3044,10 +3044,10 @@ export default {
           why: 'Zonder reserve sta je bij een storing stil tot het nieuwe deel er is. Is de kans op zo’n storing 5% per jaar en kost het wachten €400.000, dan is dat €20.000 per jaar. Vergelijk dat met wat bewaren per jaar kost.',
         },
         {
-          q: 'Een fabriek wil een tandwielkast van 80.000 euro als reserve op de plank leggen. Dat kost ieder jaar rente, ruimte en verzekering, en hij wordt minder waard. Hoeveel is dat samen ongeveer per jaar?',
-          options: ['Zo’n 2 tot 5% van de waarde', 'Zo’n 5 tot 10% van de waarde', 'Zo’n 50% van de waarde', 'Zo’n 15 tot 25% van de waarde'],
-          answer: 'Zo’n 15 tot 25% van de waarde',
-          why: 'Alleen de rente en de ruimte kosten al een flink deel; veroudering en verzekering komen erbij. Een reductor van €80.000 kost je zo €12.000 tot €20.000 per jaar. Zet dat naast de stilstand die hij voorkomt.',
+          q: 'Een fabriek wil een tandwielkast van 80.000 euro als reserve kopen. Finance rekent met rente: 3.000 euro per jaar. Jij vindt dat te laag. Welk bedrag per jaar past bij de vuistregel?',
+          options: ['Zo’n 4.000 euro: rente plus een plek op de plank', 'Zo’n 7.000 euro: rente, ruimte en verzekering', 'Zo’n 40.000 euro: na twee jaar is hij niets meer waard', 'Zo’n 16.000 euro: hij wordt ook steeds minder waard'],
+          answer: 'Zo’n 16.000 euro: hij wordt ook steeds minder waard',
+          why: 'De vuistregel is 15 tot 25% van de waarde per jaar, hier 12.000 tot 20.000 euro. Rente, ruimte en verzekering zijn maar een deel. Het deel veroudert ook, en past misschien niet meer als de machine wordt vervangen. Zet het bedrag naast de stilstand die de kast voorkomt.',
         },
         {
           q: 'Een fabriek heeft voor €80.000 een reservereductor liggen, omdat een nieuwe negen maanden levertijd heeft. Door welke verandering kan ze zonder die reserve?',

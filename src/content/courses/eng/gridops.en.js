@@ -321,10 +321,10 @@ export default {
       title: 'Asset data and digital twins',
       pre: [
         {
-          q: 'A grid operator wants to see on a screen how busy its whole grid is. In one place it knows almost nothing. Which part of the grid is usually measured least?',
-          options: ['The substations from high to medium voltage', 'The MV cables (medium voltage) from the substation', 'The connections of large companies', 'The low-voltage cables in the street'],
-          answer: 'The low-voltage cables in the street',
-          why: 'A substation has meters everywhere, because a fault there hits a whole town. In the street, measuring was not needed for a long time: the grid had room enough. With heat pumps and solar panels that has changed, and that is where you know least.',
+          q: 'A grid operator wants to see on a screen how busy its grid is right now. In one place there are so few meters that it mostly has to calculate it. Where is that, most likely?',
+          options: ['In the substations, because they are often decades old', 'On the medium-voltage cables, because they lie underground', 'At large companies, because they arrange their own meters', 'On the cables in the street, because there was long enough room'],
+          answer: 'On the cables in the street, because there was long enough room',
+          why: 'A substation is watched closely, even an old one, because a fault there hits a whole town. From large companies the grid operator gets readings. In the street, measuring was not needed for a long time. With heat pumps and solar panels that has changed, and that is just where it knows least.',
         },
       ],
       parts: [

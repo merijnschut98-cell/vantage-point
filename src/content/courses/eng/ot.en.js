@@ -1822,15 +1822,15 @@ export default {
           "why": "Filtering too loosely can remove the brief deviation that explains a quality problem."
         },
         {
-          "q": "Which of these measurements has to be read most often?",
+          "q": "A factory stores four measurements in a database. For each measurement you set how often it is read. Which one has to be read most often?",
           "options": [
-            "The wall temperature of an oven that heats up slowly",
-            "The pressure in a filter, where spikes last milliseconds",
-            "The level of a large storage tank that fills in hours",
-            "The outside temperature at the plant gate, stored in the historian"
+            "The temperature of an oven, because it determines the product",
+            "The pressure in a pipe where a valve suddenly slams shut",
+            "The level in a large tank, because it must not overflow",
+            "The outside temperature, because it changes during the day"
           ],
-          "answer": "The pressure in a filter, where spikes last milliseconds",
-          "why": "The interval follows the speed of the process. A spike of milliseconds needs fast reading, while slow temperatures and levels can be read far less often."
+          "answer": "The pressure in a pipe where a valve suddenly slams shut",
+          "why": "Choose the interval by how fast something changes, not by how important it is. A pressure spike lasts milliseconds: read it once a minute and you do not see it. An oven and a large tank change slowly, so with a few readings a minute you miss nothing there."
         }
       ],
       "practice": [
@@ -2750,21 +2750,21 @@ export default {
           "why": "A fault on the line can belong to four parties. If the network is down, you call IT. If the controls behave oddly, OT. If a bearing is worn, maintenance. And if the design or the software of the machine is wrong, it is the builder’s turn."
         },
         {
-          "q": "A RACI table shows for each task who does what, with the letters R, A, C and I. You make one for updating line PCs. Which statements are true? Select all that apply.",
+          "q": "On Saturday the line PCs get an update. The RACI table says: IT is R, the production manager is A, the machine builder is C and the shift leader is I. What is true? Select all that apply.",
           "kind": "all",
           "options": [
-            "R is whoever carries out the update",
-            "A has to carry out the update personally",
-            "C is asked for advice beforehand",
-            "I is told it will happen and has no say in it",
-            "C is the customer who pays for the update"
+            "IT carries out the update",
+            "The production manager has to carry out the update personally",
+            "The machine builder gives advice beforehand",
+            "The shift leader gets a message and has no say",
+            "The machine builder takes the decision about the update"
           ],
           "answers": [
-            "R is whoever carries out the update",
-            "C is asked for advice beforehand",
-            "I is told it will happen and has no say in it"
+            "IT carries out the update",
+            "The machine builder gives advice beforehand",
+            "The shift leader gets a message and has no say"
           ],
-          "why": "The letters divide the work: R does it, C (consulted) advises beforehand and I (informed) gets the message. A (accountable) answers for it being done well, but can leave the work to someone else. So when a PC breaks you know whom to call."
+          "why": "R (responsible) does the work. A (accountable) answers for it being done well and decides, but leaves the work to someone else. C (consulted) gives advice beforehand and I (informed) gets a message. If it goes wrong on Saturday, you know whom to call and who makes the decision."
         }
       ],
       "situation": {
@@ -3348,15 +3348,15 @@ export default {
           "why": "OT under IT gives one network and security policy. The risk is that the people deciding have too little feel for production."
         },
         {
-          "q": "A plant has an integrator build a system. Who is the asset owner according to IEC 62443?",
+          "q": "An integrator built the control system of your plant. Now it turns out to have a security hole, and closing it costs a day of downtime. Under IEC 62443, who decides whether you keep running with that risk?",
           "options": [
-            "The maker of the PLCs and the switches in the cabinet",
-            "The integrator who designed and built the system",
-            "The company that owns and operates the installation",
-            "The government body that checks the rules"
+            "The maker of the PLCs, because the hole is in its product",
+            "The integrator, because he designed the system",
+            "The plant, because it owns and uses the installation",
+            "The government, because it checks whether rules are followed"
           ],
-          "answer": "The company that owns and operates the installation",
-          "why": "The owner uses the installation every day and bears the damage when things go wrong, so the owner decides which risk to accept. The integrator and the manufacturer have their own duties in building and supplying, but they cannot make that choice for the owner."
+          "answer": "The plant, because it owns and uses the installation",
+          "why": "The standard calls the plant the asset owner. It bears the damage when things go wrong, so it chooses which risk it accepts. The maker has to report the hole and make an update, and the integrator helps install it. If someone could get hurt, running on is not a choice: then you stop."
         },
         {
           hint: 'A steering group steers. Which of these four is steering, not doing the work itself?',

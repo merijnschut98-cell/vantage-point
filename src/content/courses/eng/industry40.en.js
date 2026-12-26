@@ -1811,21 +1811,21 @@ export default {
           "why": "Just 5% of the warnings were useful. The other 228 took attention and brought nothing. That teaches a team to stop looking, even at the one that matters. So remove useless rules and set the rest more strictly."
         },
         {
-          "q": "Which of these keep an alert system useful? Select all that apply.",
+          "q": "A factory gets 1,200 automatic alerts a week. A real cooling failure was left for hours, although there had been an alert for it. Which measures help? Select all that apply.",
           "kind": "all",
           "options": [
             "Group the alerts of one machine into one message",
-            "Add a new alert rule whenever someone asks for one",
-            "Escalate to the next level if the owner does not respond in time",
-            "Send the alerts to a mailing list so someone sees them",
-            "Review the alerts monthly and remove those nobody acted on"
+            "Make an extra alert for a cooling failure",
+            "Pass the alert on if the owner does not respond in time",
+            "Send the alerts to more people, so that someone sees them",
+            "Go through rules nobody acted on for a month, and clear them out"
           ],
           "answers": [
             "Group the alerts of one machine into one message",
-            "Escalate to the next level if the owner does not respond in time",
-            "Review the alerts monthly and remove those nobody acted on"
+            "Pass the alert on if the owner does not respond in time",
+            "Go through rules nobody acted on for a month, and clear them out"
           ],
-          "why": "One failure can give ten alerts; grouped, that is one. If the owner does not respond, it goes to the next person, so it does not lie around. And every month you clear out what nobody used. A mailing list looks safe, but then everyone thinks someone else is doing it."
+          "why": "The alert was there, but got lost among the rest. One more alert or more readers makes the pile bigger, and then people think someone else is looking. Fewer messages and one owner with a back-up do help. Do not remove a safety alert because it rarely goes off: that is dangerous."
         }
       ],
       "practice": [
@@ -2586,15 +2586,15 @@ export default {
       "title": "Business case and rollout",
       "pre": [
         {
-          "q": "A factory has its machines record for themselves when they stand still. After three years this costs far more than planned. Which costs were probably estimated too low?",
+          "q": "A supplier offers a system that records when machines stand still. The quote lists sensors, installation and one year of software. You work out what it costs over five years. Which item is usually underestimated most?",
           "options": [
-            "The sensors and other devices on the machines",
-            "The first trial on a few machines, including set-up",
-            "The consultant who made the design and the plan",
-            "Licences, support and own hours, again every year"
+            "The sensors, because on a machine they soon break",
+            "The installation, because it often turns out dearer",
+            "The trial beforehand, because it often overruns",
+            "The work after year one: licences, links, own hours"
           ],
-          "answer": "Licences, support and own hours, again every year",
-          "why": "You buy a sensor once and it is on the quote. But after that you pay every year for licences, for someone who keeps the connections working and for the time of people who work with the numbers. None of that is on a quote. So ask: what does this cost in year three?"
+          "answer": "The work after year one: licences, links, own hours",
+          "why": "A sensor and a trial you pay for once, and you see the amount beforehand. Licences, keeping connections working and the hours of your own people come back each year. Part of that is in no quote. So ask: what does this cost in year three?"
         }
       ],
       "parts": [
@@ -3200,21 +3200,21 @@ export default {
           "why": "Nothing has broken yet, so it is not maintenance after a failure. The calendar plays no part either: the reading says it is time. That way you do not replace a bearing too early, and usually not too late, as long as the limit is well chosen."
         },
         {
-          "q": "A model predicts how long a machine will last before it fails. Which statements are true? Select all that apply.",
+          "q": "A supplier wants to use a model to predict how long your two compressors will last. They are always repaired in time and have never broken down. What do you say to him? Select all that apply.",
           "kind": "all",
           "options": [
-            "The model needs many failures, with the data leading up to them",
-            "Data of normal running are enough for the model to learn from",
-            "Few plants have enough failure data for one type of asset",
-            "It works well on assets that are repaired long before they fail",
-            "Fleets of similar assets can give enough failure data"
+            "“Such a model must often have seen how things go wrong”",
+            "“We have years of data of normal running, so that is enough”",
+            "“One plant usually has too few failures for that”",
+            "“Because we repair in time, the model learns faster”",
+            "“With data from many of the same compressors it can work”"
           ],
           "answers": [
-            "The model needs many failures, with the data leading up to them",
-            "Few plants have enough failure data for one type of asset",
-            "Fleets of similar assets can give enough failure data"
+            "“Such a model must often have seen how things go wrong”",
+            "“One plant usually has too few failures for that”",
+            "“With data from many of the same compressors it can work”"
           ],
-          "why": "To learn how long something will still last, the model must often have seen how it failed. One plant usually has too few examples of that, certainly if everything is repaired in time. Many similar machines together give more. Looking for deviations (anomaly detection) does work with normal data alone."
+          "why": "To learn how long something will last, the model needs examples of machines that broke down. You do not have those, precisely because you repair in time. With normal data alone a model can see that a compressor behaves differently. That is called anomaly detection and it is a better start."
         },
         {
           "q": "A plant fits vibration sensors to twelve gearboxes. If one vibrates differently from usual, a message goes out. Nobody has agreed who looks at that message. What is most likely to happen?",
@@ -3465,21 +3465,21 @@ export default {
           "why": "The camera only records what reaches it: hidden faces, flaws under about three pixels and bad lighting all lose information before any software starts."
         },
         {
-          "q": "Which of these make an AI inspection system perform worse than expected? Select all that apply.",
+          "q": "An AI camera learned from photos that inspectors had marked as good or bad. On the line it now misses defects. What can be the cause? Select all that apply.",
           "kind": "all",
           "options": [
-            "Few example images of a rare defect",
-            "Training images that cover the normal variation in material and light",
-            "Inspectors who disagree on borderline parts",
-            "Labels that were agreed on before the images were marked",
-            "A new supplier whose material looks unlike the training images"
+            "There were just a few photos of a rare defect",
+            "The photos showed a lot of variation in light and material",
+            "The inspectors often disagreed about borderline cases",
+            "The inspectors agreed beforehand what they call bad",
+            "Material from a new supplier is coming in now"
           ],
           "answers": [
-            "Few example images of a rare defect",
-            "Inspectors who disagree on borderline parts",
-            "A new supplier whose material looks unlike the training images"
+            "There were just a few photos of a rare defect",
+            "The inspectors often disagreed about borderline cases",
+            "Material from a new supplier is coming in now"
           ],
-          "why": "The model copies what it has seen. If it saw a defect only five times, it recognises it badly. If one inspector calls a scratch good and another calls it bad, it learns both. And it does not know new material. Photos with a lot of variation in light, and agreements about the limit, make it better."
+          "why": "The model copies what it has seen. A defect it hardly ever saw, it recognises badly. If one inspector calls a scratch good and another calls it bad, it learns both. It does not know new material. Variation in light on the photos and good agreements make it stronger."
         }
       ],
       "practice": [

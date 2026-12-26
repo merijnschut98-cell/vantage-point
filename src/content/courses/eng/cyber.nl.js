@@ -1969,20 +1969,20 @@ export default {
           "why": "Aanmelden kan pas als je weet dat je onder de wet valt. Daarna moet iemand verantwoordelijk zijn, anders gaat niemand na wat er ontbreekt. En de meldroute oefen je pas als je weet wat je al hebt, want anders oefen je met een plan dat nog gaten heeft."
         },
         {
-          "q": "Wat verplicht de Cyberbeveiligingswet aan de organisaties die eronder vallen? Kies alle juiste antwoorden.",
+          "q": "Een machinefabriek hoort dat ze onder de Cyberbeveiligingswet valt. De directeur vraagt je wat hij nu verplicht moet regelen. Wat zeg je? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Een zorgplicht: passende maatregelen",
-            "Een plicht om OT-onderdelen van de organisatie te certificeren",
-            "Registratie bij het NCSC",
-            "Het melden van ernstige incidenten"
+            "Passende maatregelen nemen om de systemen te beveiligen",
+            "Een certificaat halen voor de besturing van de machines",
+            "De fabriek inschrijven bij het NCSC, het nationale cybercentrum",
+            "Ernstige incidenten snel melden"
           ],
           "answers": [
-            "Een zorgplicht: passende maatregelen",
-            "Registratie bij het NCSC",
-            "Het melden van ernstige incidenten"
+            "Passende maatregelen nemen om de systemen te beveiligen",
+            "De fabriek inschrijven bij het NCSC, het nationale cybercentrum",
+            "Ernstige incidenten snel melden"
           ],
-          "why": "De drie plichten volgen elkaar logisch op. Met de registratie weet de overheid dat je er bent. Met de zorgplicht voorkom je zo veel mogelijk. En gaat het toch ernstig mis, dan meld je het. De toezichthouder controleert dat. Hoe je het regelt is aan jou: de wet eist geen certificaten voor onderdelen."
+          "why": "Dit zijn de registratieplicht, de zorgplicht en de meldplicht. Zo weet de overheid dat je er bent, voorkom je zo veel mogelijk en hoort ze het als het toch ernstig misgaat. Een toezichthouder controleert dat. Hoe je de beveiliging regelt, kies je zelf: een certificaat voor je besturing eist de wet niet."
         }
       ],
       "situation": {
@@ -3318,15 +3318,15 @@ export default {
           "why": "Zonder de eerste stap weet je niet welk lek of account je moet dichten. Daarom bewaren veel bedrijven logs minstens enkele maanden."
         },
         {
-          "q": "Een fabriek is gehackt. De back-ups zijn goed en de directeur wil ze vanavond terugzetten. De IT-manager wil eerst weten hoe de hacker binnenkwam. Waarom heeft zij gelijk?",
+          "q": "Een fabriek is gehackt. De back-ups zijn van vóór de aanval en schoon. De directeur wil ze vanavond terugzetten, want stilstand kost geld. Hoe de hacker binnenkwam, is nog niet bekend. Wat raad je aan?",
           "options": [
-            "Anders raken de teruggezette systemen opnieuw besmet",
-            "Anders duurt het terugzetten van de back-ups veel langer",
-            "Anders betaalt de verzekeraar de schade niet",
-            "Anders overtreedt de fabriek de meldplicht"
+            "Eerst het lek dichten en de wachtwoorden wijzigen, dan terugzetten",
+            "Vanavond terugzetten en morgen uitzoeken waar het lek zit",
+            "Vanavond terugzetten en de virusscanner laten meekijken",
+            "Eerst de besmette pc’s wissen en daarna meteen terugzetten"
           ],
-          "answer": "Anders raken de teruggezette systemen opnieuw besmet",
-          "why": "Terugzetten zonder het gat te dichten is dweilen met de kraan open. De aanvaller heeft het lek of het gestolen wachtwoord nog en loopt zo weer naar binnen, nu in je verse systemen. Zoek dus eerst hoe hij binnenkwam, dicht dat, en verander de wachtwoorden. Dan pas komt de back-up."
+          "answer": "Eerst het lek dichten en de wachtwoorden wijzigen, dan terugzetten",
+          "why": "Terugzetten zonder het gat te dichten is dweilen met de kraan open. De aanvaller heeft het lek of het gestolen wachtwoord nog en loopt zo weer naar binnen, nu in je verse systemen. Pc’s wissen haalt de malware weg, maar niet dat gat. En een scanner ziet iemand met een geldig wachtwoord vaak niet."
         },
         {
           "q": "In 2017 maakte de malware NotPetya bij veel bedrijven de computers onbruikbaar. Op het scherm stond een losgeldbericht. Een bedrijf overwoog te betalen om zijn data terug te krijgen. Waarom had dat geen zin?",
@@ -3549,15 +3549,15 @@ export default {
           "why": "Tijdens een aanval verdien je minder en geef je meer uit: aan onderzoekers en aan overwerk om in te halen. Wat de verzekering uitkeert, maakt het verlies kleiner. De teller stopt ook niet bij de herstart, want een klant kan later alsnog weglopen."
         },
         {
-          "q": "Na een cyberaanval zijn de servers weer schoon en kan de lijn aan. Toch vergelijkt de engineer eerst elk machineprogramma met een versie van vóór de aanval. Waarom doet ze dat?",
+          "q": "Na een cyberaanval zijn de servers weer schoon en geeft de lijn geen foutmelding. De productieleider wil starten. De engineer wil eerst de machineprogramma’s vergelijken met een versie van vóór de aanval. Wie heeft gelijk?",
           "options": [
-            "Machines kunnen na stilstand hun programma kwijt zijn",
-            "De aanvaller kan instellingen of recepten hebben veranderd",
-            "De machinebouwer eist dat in het contract bij een herstart",
-            "Het programma past anders niet meer op de schone servers"
+            "De productieleider: vanaf een schone server is de lijn veilig",
+            "De engineer: een veranderde instelling geeft geen foutmelding",
+            "De productieleider: een fout recept zie je snel aan de afkeur",
+            "De engineer: na stilstand zijn machines vaak hun programma kwijt"
           ],
-          "answer": "De aanvaller kan instellingen of recepten hebben veranderd",
-          "why": "Een aanvaller die in de besturing kwam, kan ongemerkt een grens of een recept hebben aangepast. De lijn draait dan gewoon, maar maakt afkeur of wordt gevaarlijk. Aan het scherm zie je dat niet. Vergelijk je met een versie van vóór de aanval, dan springt elk verschil eruit."
+          "answer": "De engineer: een veranderde instelling geeft geen foutmelding",
+          "why": "Een aanvaller die in de besturing kwam, kan ongemerkt een grens of een recept hebben aangepast. De machine doet dan netjes wat er staat. Wachten tot je het aan de afkeur ziet, is gevaarlijk: is er een veiligheidsgrens veranderd, dan kan iemand gewond raken. Vergelijken laat zo’n verschil zien voordat de lijn start."
         },
         {
           "q": "In 2017 legde de malware NotPetya de systemen van voedingsbedrijf Mondelez plat. De verzekeraar, Zurich, wilde niet betalen: de polis sloot oorlogshandelingen uit. Mondelez stapte naar de rechter. Wat is de les voor je eigen verzekering?",

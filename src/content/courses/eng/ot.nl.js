@@ -1824,15 +1824,15 @@ export default {
           "why": "Te ruim filteren kan de korte afwijking weghalen die een kwaliteitsprobleem verklaart."
         },
         {
-          "q": "Welke van deze metingen moet het vaakst worden uitgelezen?",
+          "q": "Een fabriek slaat vier metingen op in een database. Voor elke meting stel je in hoe vaak die wordt uitgelezen. Welke meting moet het vaakst?",
           "options": [
-            "De wandtemperatuur van een oven die langzaam opwarmt",
-            "De druk in een filter, waar pieken milliseconden duren",
-            "Het niveau van een grote opslagtank die in uren vol raakt",
-            "De buitentemperatuur bij de fabriekspoort, bewaard in de historian"
+            "De temperatuur van een oven, omdat die het product bepaalt",
+            "De druk in een leiding waar een klep ineens dichtslaat",
+            "Het niveau in een grote tank, omdat die niet mag overlopen",
+            "De buitentemperatuur, omdat die in de loop van de dag verandert"
           ],
-          "answer": "De druk in een filter, waar pieken milliseconden duren",
-          "why": "Het interval volgt de snelheid van het proces. Een piek van milliseconden vraagt snel uitlezen, terwijl trage temperaturen en niveaus veel minder vaak hoeven."
+          "answer": "De druk in een leiding waar een klep ineens dichtslaat",
+          "why": "Kies het interval op hoe snel iets verandert, niet op hoe belangrijk het is. Een drukpiek duurt milliseconden: lees je een keer per minuut, dan zie je hem niet. Een oven en een volle tank veranderen langzaam, dus daar mis je met een paar metingen per minuut niets."
         }
       ],
       "practice": [
@@ -2753,21 +2753,21 @@ export default {
           "why": "Een storing op de lijn kan bij vier partijen horen. Ligt het netwerk eruit, dan bel je IT. Doet de besturing raar, dan OT. Is een lager versleten, dan onderhoud. En klopt het ontwerp of de software van de machine niet, dan is de bouwer aan zet."
         },
         {
-          "q": "Een RACI-tabel laat per taak zien wie wat doet, met de letters R, A, C en I. Je maakt er een voor het updaten van lijn-pc’s. Welke uitspraken kloppen? Kies alle juiste antwoorden.",
+          "q": "Zaterdag krijgen de lijn-pc’s een update. In de RACI-tabel staat: IT is R, de productieleider is A, de machinebouwer is C en de ploegleider is I. Wat klopt? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "R is wie de update uitvoert",
-            "A moet de update zelf uitvoeren",
-            "C wordt vooraf om advies gevraagd",
-            "I hoort dat het gebeurt en beslist niet mee",
-            "C is de klant die voor de update betaalt"
+            "IT voert de update uit",
+            "De productieleider moet de update zelf uitvoeren",
+            "De machinebouwer geeft vooraf advies",
+            "De ploegleider krijgt bericht en beslist niet mee",
+            "De machinebouwer neemt het besluit over de update"
           ],
           "answers": [
-            "R is wie de update uitvoert",
-            "C wordt vooraf om advies gevraagd",
-            "I hoort dat het gebeurt en beslist niet mee"
+            "IT voert de update uit",
+            "De machinebouwer geeft vooraf advies",
+            "De ploegleider krijgt bericht en beslist niet mee"
           ],
-          "why": "De letters verdelen het werk: R doet het, C (consulted) adviseert vooraf en I (informed) krijgt bericht. A (accountable) is verantwoordelijk dat het goed gebeurt, maar kan het werk aan een ander overlaten. Zo weet je bij een kapotte pc wie je belt."
+          "why": "R (responsible) doet het werk. A (accountable) is ervoor verantwoordelijk dat het goed gebeurt en beslist, maar laat het werk aan een ander. C (consulted) geeft vooraf advies en I (informed) krijgt bericht. Gaat het zaterdag mis, dan weet je wie je belt en wie de knoop doorhakt."
         }
       ],
       "situation": {
@@ -3353,15 +3353,15 @@ export default {
           "why": "OT onder IT geeft één netwerk- en securitybeleid. Het risico is dat de mensen die beslissen te weinig gevoel voor de productie hebben."
         },
         {
-          "q": "Een fabriek laat een integrator een systeem bouwen. Wie is volgens IEC 62443 de asseteigenaar?",
+          "q": "Een integrator bouwde de besturing van jullie fabriek. Nu blijkt er een beveiligingslek in te zitten, en dichten kost een dag stilstand. Wie beslist volgens de norm IEC 62443 of jullie met dat risico doordraaien?",
           "options": [
-            "De fabrikant van de PLC’s en de switches in de kast",
-            "De integrator die het systeem heeft ontworpen en gebouwd",
-            "Het bedrijf dat de installatie bezit en gebruikt",
-            "De overheid die de regels controleert"
+            "De fabrikant van de PLC’s, want het lek zit in zijn product",
+            "De integrator, want hij heeft het systeem ontworpen",
+            "De fabriek, want zij bezit en gebruikt de installatie",
+            "De overheid, want die controleert of de regels kloppen"
           ],
-          "answer": "Het bedrijf dat de installatie bezit en gebruikt",
-          "why": "De eigenaar gebruikt de installatie elke dag en heeft de schade als het misgaat, dus hij beslist welk risico hij accepteert. De integrator en de fabrikant hebben eigen taken bij het bouwen en leveren, maar zij kunnen die keuze niet voor hem maken."
+          "answer": "De fabriek, want zij bezit en gebruikt de installatie",
+          "why": "De norm noemt de fabriek de asseteigenaar. Zij heeft de schade als het misgaat, dus zij kiest welk risico ze accepteert. De fabrikant moet het lek melden en een update maken, en de integrator helpt die plaatsen. Kan er iemand gewond raken, dan is doordraaien geen keuze: dan stop je."
         },
         {
           hint: 'Een stuurgroep stuurt. Welke van deze vier is sturen en niet zelf uitvoeren?',

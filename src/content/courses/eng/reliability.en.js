@@ -3029,10 +3029,10 @@ export default {
           why: 'Without a spare a failure stops you until the new part arrives. If the chance of such a failure is 5% a year and the wait costs €400,000, that is €20,000 a year. Compare that with what keeping it costs per year.',
         },
         {
-          q: 'A factory wants to put a gearbox of 80,000 euros on the shelf as a spare. Every year that costs interest, space and insurance, and it loses value. How much is that together per year, roughly?',
-          options: ['About 2 to 5% of its value', 'About 5 to 10% of its value', 'About 50% of its value', 'About 15 to 25% of its value'],
-          answer: 'About 15 to 25% of its value',
-          why: 'Interest and space alone take a good part; ageing and insurance come on top. A gearbox of €80,000 costs you €12,000 to €20,000 a year that way. Put that next to the downtime it prevents.',
+          q: 'A plant wants to buy a gearbox of 80,000 euros as a spare. Finance counts interest: 3,000 euros a year. You think that is too low. Which amount per year fits the rule of thumb?',
+          options: ['About 4,000 euros: interest plus a place on the shelf', 'About 7,000 euros: interest, space and insurance', 'About 40,000 euros: after two years it is worth nothing', 'About 16,000 euros: it also keeps losing value'],
+          answer: 'About 16,000 euros: it also keeps losing value',
+          why: 'The rule of thumb is 15 to 25% of the value per year, here 12,000 to 20,000 euros. Interest, space and insurance are just a part. The gearbox also ages, and may no longer fit when the machine is replaced. Put the amount next to the downtime it prevents.',
         },
         {
           q: 'A plant keeps an €80,000 spare gearbox, because a new one takes nine months to arrive. Which change lets it do without that spare?',

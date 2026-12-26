@@ -139,11 +139,11 @@ export default {
           why: 'Without a ladder nobody can fall off it: the hazard is gone. Other paint is still there but does less harm. A hood dampens the noise for everyone. Hearing protection only helps the person wearing it, so that is the weakest kind.',
         },
         {
-          q: 'Many companies give a risk a score according to Fine and Kinney: likelihood × exposure × consequence. People estimate those three numbers themselves. Which statements about the score are true? Select all that apply.',
+          q: 'Two colleagues give the same job a risk score: likelihood × exposure × consequence (Fine and Kinney). One arrives at 60, the other at 240. What is true? Select all that apply.',
           kind: 'all',
-          options: ['A low score proves the task is safe', 'It puts risks in order, so you can start with the biggest', 'The line between a low and a high risk is the same in any company', 'Two people can score the same task far apart', 'It replaces the required risk assessment (RI&E)'],
-          answers: ['It puts risks in order, so you can start with the biggest', 'Two people can score the same task far apart'],
-          why: 'The numbers are estimates, so two people can end up far apart and a low score proves nothing. You do see which risk needs attention first. Companies set the line between low and high themselves. The score helps with the required risk assessment (RI&E) but does not replace it.',
+          options: ['The lowest score has proved that the job is safe', 'The score helps to choose which risk you tackle first', 'One of the two must have made a calculation error', 'Such differences are common, because these are estimates', 'With this score the mandatory risk assessment is no longer needed'],
+          answers: ['The score helps to choose which risk you tackle first', 'Such differences are common, because these are estimates'],
+          why: 'People estimate likelihood, exposure and consequence themselves, and then the results soon differ. So talk about the difference: what did the other person see? Using a low score as proof of safety is dangerous. And the mandatory risk assessment (in Dutch: RI&E) is still needed.',
         },
       ],
       situation: {
