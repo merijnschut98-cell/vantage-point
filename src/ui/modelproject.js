@@ -119,8 +119,8 @@ export function gates(m, L) {
     else if (i === m.shut) out.push(rect(20, y - 7, 56, 14, 'mc-node-on', 3));
     else out.push(rect(22, y - 5, 52, 10, 'mc-lost', 2));
     out.push(...text(94, y - 14, L(g.name), { width: 204, anchor: 'start', cls: 'mc-b' }));
-    out.push(...small(94, y + 3, L(g.ask), { width: 204, anchor: 'start', from: 'top', cls: 'mc-m' }));
-    if (i === m.shut) out.push(...small(94, y + 42, L(m.mark), { width: 204, anchor: 'start', cls: 'mc-b' }));
+    out.push(...small(94, y + 10, L(g.ask), { width: 204, anchor: 'start', from: 'top', cls: 'mc-m' }));
+    if (i === m.shut) out.push(...small(94, y + 34, L(m.mark), { width: 204, anchor: 'start', cls: 'mc-b' }));
   });
   return [out, 352];
 }
@@ -155,7 +155,7 @@ export function tug(m, L) {
     out.push(disc(hip + k * 30, 104, 11, 'mc-stone'));
   });
   out.push(line(36, 142, 264, 142, 'mc-ladder'), line(20, 180, 280, 180, 'mc-axis'));
-  out.push(disc(150, 142, 11, 'mc-head-on'), line(150, 153, 150, 192, 'mc-dash'));
+  out.push(disc(150, 142, 11, 'mc-head-on'), line(150, 153, 150, 176, 'mc-dash'));
   out.push(...text(150, 210, L(m.suffer), { width: 280, cls: 'mc-b' }), ...small(150, 232, L(m.knot), { width: 280, cls: 'mc-m' }));
   return [out, 246];
 }

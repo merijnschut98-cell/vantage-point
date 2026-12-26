@@ -4,7 +4,7 @@
 2. In the micro lesson, in nl and en: `model: { id, after }`, `after` the number of the teach block (from 0) or `'example'`. Take the block after which everything on both sides of the card has been explained; a model explained over two blocks or two micro lessons comes after the last.
 3. Labels are the lesson's own words, the words its questions use too, in both languages. Read the lesson's questions before you name a part.
 4. The example on the back stands on its own: no "the plant" or "step 3" from a card he has not read yet.
-5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
+5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13) and `src/ui/modelproject.js` (advice and stuck projects, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
 6. Limits: 10 labels, 3 to 5 parts of 18 words, example 35, description 30. Aim lower: at 360 px the back should need little scrolling.
 7. `by` with a `source` you opened, or `own: true`. A disputed maker or a much misread model: say so on the card.
 8. `seeModel` passes the checker but shows nothing yet; do not use it until the line "Model: ..." is built.
@@ -41,3 +41,19 @@
 | `timeline` | Three zones, the middle one in numbered days, one bar a line | `zones` (3 of { `label` L, `slots` }); `bars` [{ `from`, `to` in slots, `label` L }] | `eng.improve.kaizen.shape` |
 | `ladder` | Steps down, a dashed temporary box beside some | `steps` (at most 9 of { `mark` text, `label` L }); `aside` { `from`, `to` in steps from 0, `label` L } | `eng.improve.8d.steps` |
 | `sieve` | Funnel to the point of cause, 5 whys below | `wide`, `steps` (2 L), `place`, `whys`, `root` L | `eng.improve.breakdown.gap` |
+
+## Data of the shapes in `modelproject.js`
+
+`L` is a pair `{ nl, en }`. Every shape refuses wrong data with a message that names the field. Three layers under water now fit in the shared `iceberg`.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `trustsum` | A sum above a fraction line, one box below | `result` L; `top` (3 L); `bottom`, `note` L | `pm.consult.trust.equation` |
+| `seesaw` | Two beams, the load slides to the low end; a third case under a line | `left`, `right`, `load` L; `tilts` (2 of { `name` L, `down` 0 or 1 }); `third`, `note` L | `pm.consult.pricing.forms` |
+| `shares` | One bar a role, split between two parties | `ask`, `client`, `you` L; `roles` (3 of { `name` L, `part` 0 to 100, your share; `note` L }) | `pm.consult.roles.block` |
+| `helpers` | Three blocks with an icon, the last one marked as the start | `start` L; `roles` (3 of { `icon` shop, doctor or walk, `name`, `does` L }) | `pm.consult.roles.schein` |
+| `leverage` | One on top of five, and a day rate split in paid and kept | `top`, `base` L; `rate` over `pay` (numbers); `day`, `paid`, `kept` L, each with its number in the text | `pm.consult.scale.leverage` |
+| `gates` | Four gates in a row down a road, the first shut one stops you | `gates` (4 of { `name`, `ask` L, short }); `shut` 0 to 3; `mark` L | `pm.stuck.diagnose.kinds` |
+| `cynefin` | Four areas with wavy borders, disorder in the middle | `complex`, `complicated`, `chaotic`, `clear` ({ `name`, `act` L }); `middle` L | `pm.stuck.cynefin.chaos` |
+| `tug` | A rope pulled both ways, the knot in the middle | `sides` (2 of { `team`, `goal` L }); `knot`, `suffer` L | `pm.stuck.turf.clash` |
+| `triple` | Three sources in a triangle around one question | `sources` (3 L: paper, what you see, what people say); `middle`, `note` L | `pm.stuck.facts.triangulate` |

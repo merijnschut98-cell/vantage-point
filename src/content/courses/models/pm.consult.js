@@ -16,12 +16,12 @@ export default {
       note: L('hoe groter, hoe minder vertrouwen', 'the larger, the less trust'),
     },
     parts: [
-      [L('Geloofwaardigheid', 'Credibility'), L('Weet je waar je het over hebt?', 'Do you know what you are talking about?')],
+      [L('Geloofwaardigheid', 'Credibility'), L('Weet je waar je het over hebt?', 'Do you know your subject?')],
       [L('Betrouwbaarheid', 'Reliability'), L('Doe je wat je zegt?', 'Do you do what you say?')],
-      [L('Nabijheid', 'Intimacy'), L('Durven ze je te vertellen wat hen echt dwarszit?', 'Do they dare tell you what really worries them?')],
-      [L('Eigenbelang', 'Self-orientation'), L('Met hen bezig, of met jezelf? Onder de streep: hoe groter, hoe minder vertrouwen.', 'Busy with them, or with yourself? Under the line: the larger, the less trust.')],
+      [L('Nabijheid', 'Intimacy'), L('Durven ze te zeggen wat hen dwarszit?', 'Do they dare tell you their worries?')],
+      [L('Eigenbelang', 'Self-orientation'), L('Onder de streep: hoe groter, hoe minder vertrouwen.', 'Under the line: the larger, the less trust.')],
     ],
-    work: L('Een teamleider in een glasfabriek houdt zijn echte zorg over de ovenplanning voor zich. Ga na welk woord bij jou zwak is, voor je met nog een model komt.', 'A team leader at a glass factory keeps his real worry about the oven schedule to himself. Check which of your four is weak before you bring another model.'),
+    work: L('Een chef in een glasfabriek houdt zijn zorg over de ovens voor zich. Welk van de vier is bij jou zwak?', 'A glass factory lead keeps his worry about the ovens to himself. Which of your four is weak?'),
   },
 
   'pm.consult.pricing.forms': {
@@ -39,7 +39,7 @@ export default {
       [L('Vaste prijs', 'Fixed price'), L('Eén bedrag voor een afgesproken scope. Meer werk is jouw risico.', 'One amount for an agreed scope. Extra work is your risk.')],
       [L('Waardegebaseerde prijs', 'Value-based pricing'), L('De fee volgt het resultaat: meetbare waarde, een afgesproken nulmeting en genoeg invloed.', 'The fee follows the result: measurable value, an agreed baseline and enough influence.')],
     ],
-    work: L('Een drukkerij wil één bedrag horen voor een rapport over stilstaande persen. Vraag eerst hoe de stilstand wordt bijgehouden: wat je daar niet ziet, betaal jij.', 'A print shop wants to hear one amount for a report on idle presses. First ask how the stops are recorded: what you cannot see there, you pay for.'),
+    work: L('Een drukkerij wil één bedrag horen voor een rapport over stilstaande persen. Vraag eerst hoe de stilstand wordt bijgehouden.', 'A print shop wants one amount for a report on idle presses. First ask how the stops are recorded.'),
   },
 
   'pm.consult.roles.block': {
@@ -47,7 +47,7 @@ export default {
     name: L('De drie rollen van Block', 'Block’s three roles'),
     // Who decides in each role: the summary of Block's book by Karl Wiegers. The shares in the drawing are an impression, not Block's numbers.
     source: 'https://modernanalyst.com/Resources/Articles/tabid/115/ID/4935/Modes-of-Consulting-Whats-Your-Preference.aspx',
-    by: L('Peter Block, Flawless Consulting; de verdeling in de balken is onze schets, geen meting', 'Peter Block, Flawless Consulting; the split in the bars is our sketch, not a measurement'),
+    by: L('Peter Block; de balken zijn onze schets', 'Peter Block; the bars are our sketch'),
     alt: L('Drie balken tussen klant en jij. Expertrol: vooral jij. Extra handen: vooral de klant. Samenwerkingsrol: half om half.', 'Three bars between client and you. Expert role: mostly you. Pair of hands: mostly the client. Collaborative role: half each.'),
     draw: {
       ask: L('Wie bedenkt de oplossing', 'Who thinks up the solution'), client: L('klant', 'client'), you: L('jij', 'you'),
@@ -81,11 +81,11 @@ export default {
       ],
     },
     parts: [
-      [L('Expert', 'Expert'), L('De klant weet wat hij nodig heeft en koopt het bij jou.', 'The client knows what they need and gets it from you.')],
-      [L('Doktersrol', 'Doctor role'), L('Jij onderzoekt en zegt wat eraan te doen. De klant kan de diagnose afwijzen.', 'You examine and say what to do. The client may reject the diagnosis.')],
-      [L('Procesadviseur', 'Process consultant'), L('Begin hier: meer vragen dan vertellen, je weet nog niet wat er mis is.', 'Start here: ask more than you tell, you do not yet know what is wrong.')],
+      [L('Expert', 'Expert'), L('De klant weet wat hij nodig heeft.', 'The client knows what they need.')],
+      [L('Doktersrol', 'Doctor role'), L('Jij onderzoekt. De klant kan de diagnose afwijzen.', 'You examine. The client may reject it.')],
+      [L('Procesadviseur', 'Process consultant'), L('Begin hier: meer vragen dan vertellen.', 'Start here: ask more than you tell.')],
     ],
-    work: L('Een bedrijfsleider van een tegelfabriek vraagt wat jij van zijn ovenstops vindt. Vraag wat hij zelf al zag, en zet samen de stops van vorige week op papier.', 'A tile works manager asks what you make of his kiln stops. Ask what he has seen himself, and put last week’s stops on paper together.'),
+    work: L('Een bedrijfsleider van een tegelfabriek vraagt wat jij van zijn ovenstops vindt. Vraag eerst wat hij zelf al zag.', 'A tile works manager asks what you make of his kiln stops. First ask what he has seen himself.'),
   },
 
   'pm.consult.humble.levels': {
@@ -104,19 +104,19 @@ export default {
       ],
     },
     parts: [
-      [L('Niveau -1', 'Level -1'), L('Dwang: een van de twee heeft de macht.', 'Coercion: one of the two holds the power.')],
-      [L('Niveau 1', 'Level 1'), L('Je ziet elkaar als rol, met professionele afstand.', 'You see each other as a role, with professional distance.')],
-      [L('Niveau 2', 'Level 2'), L('Persoonlijk en open: hele mensen. Scheins doel vanaf het eerste contact.', 'Personal and open: whole people. Schein’s aim from the first contact.')],
-      [L('Niveau 3', 'Level 3'), L('Heel hecht en trouw aan elkaar, zoals bij goede vrienden.', 'Very close and committed, as between close friends.')],
+      [L('Niveau -1', 'Level -1'), L('Dwang: een van de twee heeft de macht.', 'Coercion: one holds the power.')],
+      [L('Niveau 1', 'Level 1'), L('Twee rollen, met afstand.', 'Two roles, at a distance.')],
+      [L('Niveau 2', 'Level 2'), L('Persoonlijk en open: Scheins doel.', 'Personal and open: Schein’s aim.')],
+      [L('Niveau 3', 'Level 3'), L('Heel hecht, zoals goede vrienden.', 'Very close, like good friends.')],
     ],
-    work: L('Bij de lunch vraag je een ploegchef van een bierbrouwerij hoe hij in dit vak kwam, en je vertelt ook iets over jezelf. Zo ga je van rol naar persoon.', 'Over lunch you ask a brewery shift lead how he got into this trade, and you tell something about yourself too. That moves you from role to person.'),
+    work: L('Vertel bij de lunch met een ploegchef van een brouwerij ook iets over jezelf, en vraag hoe hij in dit vak kwam.', 'Over lunch with a brewery shift lead, tell something about yourself and ask how he got into this trade.'),
   },
 
   'pm.consult.scale.maister': {
     shape: 'curve',
     name: L('Maisters drie soorten werk', 'Maister’s three kinds of work'),
     source: 'https://umbrex.com/resources/frameworks/professional-services-frameworks/maisters-brains-grey-hair-procedure-model/',
-    by: L('David Maister, Managing the Professional Service Firm, 1993', 'David Maister, Managing the Professional Service Firm, 1993'),
+    by: L('David Maister, 1993', 'David Maister, 1993'),
     alt: L('Een lijn die daalt: de prijs, van nieuw werk naar bekend werk, langs denkwerk, ervaringswerk en procedurewerk.', 'A falling line: the price, from new work to known work, along brains, grey-hair and procedure work.'),
     draw: {
       y: L('Prijs', 'Price'), x: L('bekender', 'better known'), stagger: true,
@@ -128,18 +128,18 @@ export default {
       line: [[3, 90], [30, 76], [52, 50], [74, 28], [97, 18]],
     },
     parts: [
-      [L('Denkwerk', 'Brains'), L('Nieuwe, complexe problemen: hoge tarieven, weinig mensen die het kunnen.', 'New, complex problems: high rates, few people who can do it.')],
-      [L('Ervaringswerk', 'Grey hair'), L('Jij zag dit al eerder bij anderen; de klant betaalt voor je ervaring.', 'You have seen this before elsewhere; the client pays for your experience.')],
-      [L('Procedurewerk', 'Procedure'), L('Bekend en herhaalbaar: de klant koopt efficiëntie.', 'Known and repeatable: the client buys efficiency.')],
+      [L('Denkwerk', 'Brains'), L('Nieuw en complex: hoge prijs.', 'New and complex: high price.')],
+      [L('Ervaringswerk', 'Grey hair'), L('Eerder gezien: ze kopen je ervaring.', 'Seen before: they buy experience.')],
+      [L('Procedurewerk', 'Procedure'), L('Bekend: ze kopen efficiëntie.', 'Known: they buy efficiency.')],
     ],
-    work: L('Een papierfabriek vraagt om een offerte. Vraag eerst wat ze eigenlijk kopen: een nieuw antwoord, iemand die dit eerder zag, of vlotte uitvoering. Daaraan hangt je prijs.', 'A paper mill asks for a proposal. First ask what they are really buying: a new answer, someone who has seen it, or smooth execution. Your price hangs on it.'),
+    work: L('Een papierfabriek vraagt een offerte. Vraag eerst wat ze kopen: een nieuw antwoord, eerdere ervaring of vlotte uitvoering.', 'A paper mill asks for a proposal. First ask what they are buying: a new answer, experience or smooth execution.'),
   },
 
   'pm.consult.scale.leverage': {
     shape: 'leverage',
     name: L('Hefboom', 'Leverage'),
     source: 'https://umbrex.com/resources/frameworks/professional-services-frameworks/maisters-brains-grey-hair-procedure-model/',
-    by: L('Het begrip bij David Maister, 1993; de tekening is van ons', 'The idea as in David Maister, 1993; the drawing is ours'),
+    by: L('Begrip: David Maister, 1993; tekening van ons', 'Idea: David Maister, 1993; drawing ours'),
     alt: L('Een partner boven vijf juniors. Daaronder een dagtarief van 1.150 euro, verdeeld in 900 die je betaalt en 250 die je houdt.', 'A partner above five juniors. Below, a day rate of 1,150 euros split into 900 you pay and 250 you keep.'),
     draw: {
       top: L('Partner', 'Partner'), base: L('Juniors of associates', 'Juniors or associates'),
@@ -147,11 +147,10 @@ export default {
       day: L('€ 1.150 per dag', '€ 1,150 a day'), paid: L('betaal je € 900', 'pay € 900'), kept: L('houd je € 250', 'keep € 250'),
     },
     parts: [
-      [L('Hefboom', 'Leverage'), L('Hoeveel werk je via anderen levert; bij grote bureaus juniors per partner.', 'How much work you deliver through others; at large firms juniors per partner.')],
-      [L('Voor een eenmanszaak', 'For a one-person firm'), L('Associates, een vast product of tools die uren schelen.', 'Associates, a fixed product or tools that save hours.')],
-      [L('Wat je houdt', 'What you keep'), L('Het verschil betaalt acquisitie, kwaliteit en het risico dat je draagt.', 'The difference pays for winning work, quality and the risk you carry.')],
-      [L('Welk werk', 'Which work'), L('Procedurewerk leent zich goed voor hefboom, denkwerk nauwelijks.', 'Procedure work suits leverage well, brains work hardly.')],
+      [L('Hefboom', 'Leverage'), L('Werk dat je via anderen levert.', 'Work you deliver through others.')],
+      [L('Alleen werkend', 'Working alone'), L('Associates, een vast product of tools.', 'Associates, a fixed product or tools.')],
+      [L('Wat je houdt', 'What you keep'), L('Betaalt acquisitie, kwaliteit en risico.', 'Pays for sales, quality and risk.')],
     ],
-    work: L('Een zelfstandige klokt voor jou omstellingen in een drukkerij. Jij bewaakt de kwaliteit en praat met de klant: daar is je deel van het tarief voor.', 'A freelancer times changeovers for you at a print shop. You guard the quality and talk to the client: that is what your part of the rate is for.'),
+    work: L('Een zelfstandige klokt voor jou omstellingen in een drukkerij. Jij bewaakt de kwaliteit en het klantcontact.', 'A freelancer times changeovers for you at a print shop. You guard the quality and the client contact.'),
   },
 };
