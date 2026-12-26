@@ -166,6 +166,8 @@ export function renderFeedback(app, params, root) {
     // Milestones and the rule badges (Early wolf, Comeback…) are told as one list of badges unlocked.
     const newMilestones = [...reachedMs, ...ruleBadges];
     app.setState(state);
+    // Left on a later day than the take: the days in between were waiting for this round.
+    if (round.day !== app.today() && app.reconcile) app.reconcile();
     if (newBests.length) play('best', app.state.settings);
     else if (completedQuests.length) play('quest', app.state.settings);
     completedQuests.forEach((id, i) => setTimeout(() => app.toast(`${t('questDone')}: ${t(`quest_${id}`)} · +15 XP`), i * 900));

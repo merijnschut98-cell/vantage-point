@@ -2,10 +2,13 @@
 // The heart of it: the round is counted exactly once, whichever card he leaves from, also when the app is closed there.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import { installFakeDom } from './fixtures/fakedom.js';
 import { defaultState, load, KEY } from '../src/core/storage.js';
-import { commitRound, recoverRound, applyRound } from '../src/core/round.js';
-import { syncable } from '../src/core/sync.js';
+import { commitRound, recoverRound, applyRound, keepRound } from '../src/core/round.js';
+import { dayKey, reconcileStreak } from '../src/core/progress.js';
+import { currentQuests, QUEST_POOL } from '../src/core/quests.js';
+import { syncable, mergeStates } from '../src/core/sync.js';
 import { translator } from '../src/i18n.js';
 import nl from '../src/content/prompts.nl.js';
 import { drillPrompt } from '../src/core/lessondrill.js';
@@ -22,7 +25,8 @@ const { stepBack } = await import('../src/ui/backnav.js');
 
 const t = translator('nl');
 const tick = (ms = 5) => new Promise((r) => setTimeout(r, ms));
-const DAY = '2026-12-26';
+const DAY = dayKey(); // a take is stamped with the clock of the device, so its day is today
+const dayAt = (n) => { const d = new Date(); return dayKey(new Date(d.getFullYear(), d.getMonth(), d.getDate() + n, 12)); };
 const SAID = 'ehm ik denk dat het plan goed is en we beginnen morgen met de eerste stap';
 const PROMPT = drillPrompt({ id: 'real', promptId: 'work:w01' }, nl);
 const promptOf = (drill) => makePrompt(drill, nl, () => 0.3, {});
@@ -211,7 +215,7 @@ test('a lesson round closed on a card: the lesson’s mark and the part done, at
 test('a damaged record on the device is dropped, never counted', () => {
   const w = world();
   const good = w.app.state.ui.pendingRound;
-  for (const bad of [null, 5, 'x', [], {}, { ...good, ts: 'x' }, { ...good, day: 'today' }, { ...good, prompt: null }, { ...good, prompt: { ...good.prompt, drill: '<img>' } }, { ...good, prompt: { ...good.prompt, seenIds: 'x' } }, { ...good, metrics: { words: 'many' } }, { ...good, transcript: 7 }, { ...good, lang: 'fr' }, { ...good, durationS: -1 }]) {
+  for (const bad of [null, 5, 'x', [], {}, { ...good, ts: 'x' }, { ...good, prompt: null }, { ...good, prompt: { ...good.prompt, drill: '<img>' } }, { ...good, prompt: { ...good.prompt, seenIds: 'x' } }, { ...good, metrics: { words: 'many' } }, { ...good, transcript: 7 }, { ...good, lang: 'fr' }, { ...good, durationS: -1 }]) {
     const next = recoverRound({ ...w.app.state, ui: { pendingRound: bad } });
     assert.equal(next.history.length, 0, JSON.stringify(bad));
     assert.equal('pendingRound' in next.ui, false);
@@ -220,6 +224,102 @@ test('a damaged record on the device is dropped, never counted', () => {
   const odd = recoverRound({ ...w.app.state, ui: { pendingRound: { ...good, rating: 99, coach: 'x', course: { subject: 'nope' } } } });
   assert.equal(odd.history[0].rating, null);
   assert.equal(odd.history[0].coach, null);
+});
+
+test('hostile numbers in the record never cost XP or put a day in the future', () => {
+  const w = world();
+  const good = w.app.state.ui.pendingRound;
+  const start = (p) => recoverRound({ ...w.app.state, xp: 500, ui: { pendingRound: { ...good, ...p } } });
+  for (const p of [{ targetS: -0.001 }, { durationS: 1e300 }, { targetS: 'x' }, { modifier: { a: 1 } }, { metrics: { ...good.metrics, words: 1e300 } }, { metrics: { ...good.metrics, wpm: '<b>' } }, { coach: { overall: {} } }, { coach: { overall: 1e9 } }]) {
+    const next = start(p);
+    assert.ok(next.xp >= 500 && next.xp < 700, `${JSON.stringify(p)}: ${next.xp}`);
+    assert.ok(next.history.length === 0 || next.drillLevels[PROMPT.drill] <= 5);
+  }
+  for (const day of ['today', '9999-12-31', '2026-99-99', '0001-01-01']) {
+    const next = start({ day });
+    assert.equal(next.history.length, 1, 'a good round with a damaged day still counts');
+    assert.equal(next.streak.lastDay, DAY);
+  }
+});
+
+test('over midnight: the round counts on the day he said it, however he leaves', () => {
+  const w = world({ state: { ...defaultState(), streak: { count: 3, lastDay: dayAt(-1) }, ui: { swipeSeen: true, recordAsked: true } } });
+  w.app.today = () => dayAt(1); // the clock passed twelve while he read the cards
+  w.onward().click();
+  assert.deepEqual(w.app.state.streak, { count: 4, lastDay: DAY });
+  assert.equal(w.app.state.days[DAY], 1);
+  assert.equal(w.app.state.days[dayAt(1)], undefined);
+  assert.ok(w.app.state.xpDays[DAY] > 0);
+});
+
+test('the clock was set back while he read the cards: no day in the future', () => {
+  const w = world();
+  w.app.today = () => dayAt(-1);
+  w.onward().click();
+  assert.equal(w.app.state.streak.lastDay, dayAt(-1));
+  const next = recoverRound(world().app.state, dayAt(-1));
+  assert.equal(next.streak.lastDay, dayAt(-1));
+});
+
+test('back in the app days later, still on the cards: no freeze is spent on the day he practised', () => {
+  const w = world({ state: { ...defaultState(), freezes: 2, streak: { count: 3, lastDay: dayAt(-1) }, ui: { swipeSeen: true, recordAsked: true } } });
+  const later = dayAt(2);
+  assert.equal(reconcileStreak(w.app.state, later).state, w.app.state, 'the streak waits for the round');
+  w.app.today = () => later;
+  w.onward().click();
+  assert.deepEqual(w.app.state.streak, { count: 4, lastDay: DAY });
+  const after = reconcileStreak(w.app.state, later).state;
+  assert.equal(after.freezes, 1, 'only the day he missed');
+  assert.deepEqual(after.streak, { count: 4, lastDay: dayAt(1) });
+});
+
+test('another device was busy the next day already: its quests stay, and yesterday’s are not paid again', () => {
+  const w = world();
+  const items = currentQuests(w.app.state, dayAt(1)).map((q) => ({ ...q, done: true }));
+  const base = { ...w.app.state, quests: { day: dayAt(1), items } };
+  // a round that meets every quest it can: said again, without thinking time
+  const p = { ...w.app.state.ui.pendingRound, retry: true, prepS: 0 };
+  const res = commitRound(base, p, dayAt(1));
+  assert.deepEqual(res.state.quests, base.quests);
+  assert.deepEqual(res.completedQuests, []);
+  assert.equal(res.state.freezes, base.freezes);
+  assert.equal(res.state.xp, res.state.history[0].xp, 'the XP of the round and no more');
+  assert.ok(QUEST_POOL.length > 0);
+});
+
+test('a sync comes in while the round waits: nothing of either side is lost, and the round counts once', () => {
+  const w = world();
+  const p = w.app.state.ui.pendingRound;
+  const other = applyRound({ ...defaultState(), xp: 400 }, { ...p, transcript: 'van de laptop komt nog een andere ronde binnen' }, DAY, p.ts - 60000).state;
+  w.app.state = mergeStates(w.app.state, { ...syncable(other), ui: { pendingRound: { ...p, transcript: 'hostile' } } });
+  assert.equal(w.app.state.ui.pendingRound.transcript, SAID, 'a row brings no waiting round');
+  w.onward().click();
+  assert.equal(w.rounds(), 2);
+  assert.ok(w.app.state.xp > other.xp);
+  // The other tab counted it and synced; this one pulls that before he goes on.
+  const a = world();
+  const counted2 = recoverRound(a.app.state);
+  a.app.state = mergeStates(a.app.state, syncable(counted2));
+  a.onward().click();
+  assert.equal(a.rounds(), 1);
+  assert.equal(a.app.state.xp, counted2.xp);
+  assert.equal(a.app.state.days[DAY], 1);
+});
+
+test('a waiting round is never written over by the next one', () => {
+  const first = world().app.state;
+  const p = first.ui.pendingRound;
+  const next = keepRound(first, { ...p, ts: p.ts + 5000 });
+  assert.equal(next.history.length, 1);
+  assert.equal(next.history[0].ts, p.ts);
+  assert.equal(next.ui.pendingRound.ts, p.ts + 5000);
+  assert.equal(keepRound(first, { ...p, rating: 3 }).history.length, 0, 'the same round is only changed');
+});
+
+test('Ken’s bubble keeps its lines apart when the text is larger: its line height goes with the letters', () => {
+  const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
+  const rule = css.match(/\.guide-says \.bubble, \.guide-intro \.bubble, \.opener-guide \.bubble \{[^}]*\}/)[0];
+  assert.match(rule, /line-height: 1\.\d+;/);
 });
 
 test('too short: no card behind it, nothing on the device, and the cross counts nothing', () => {

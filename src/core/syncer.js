@@ -329,8 +329,9 @@ export function removeLeftovers(store, all) {
 // What happens when an account signs in, out, or meets someone else's progress.
 // write(state): keep it in memory and on the device, without queueing a sync; false when it could not be stored.
 // askWhose and confirmAccount: the two sheets. sync(): start a sync. say(key): a toast. restart(): load the page again.
+// settle(state): the state with the round that still waits on the cards after a take counted (core/round.js).
 // Between the write in startOver and the restart `closing` is true: the screens still hold the previous person's data.
-export function createAccounts({ store, getState, write, cloud, syncer, sync, recordings, askWhose, confirmAccount, say = () => {}, restart = () => {}, now = Date.now, wait = (ms) => new Promise((r) => { setTimeout(r, ms); }) }) {
+export function createAccounts({ store, getState, write, cloud, syncer, sync, recordings, settle = (s) => s, askWhose, confirmAccount, say = () => {}, restart = () => {}, now = Date.now, wait = (ms) => new Promise((r) => { setTimeout(r, ms); }) }) {
   let closing = false;
   let asking = null;
   // Later than every earlier change of hands, also when the clock was set back.
@@ -413,8 +414,9 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
   async function decide(email, verified) {
     const from = ownerOf(getState());
     let answer = verified ? 'yes' : null;
-    if (from !== '' && hasProgress(getState())) {
-      answer = await askWhose({ email, owner: from === UNKNOWN ? '' : from, stored: isStored(getState()) });
+    const here = settle(getState());
+    if (from !== '' && hasProgress(here)) {
+      answer = await askWhose({ email, owner: from === UNKNOWN ? '' : from, stored: isStored(here) });
     } else if (!verified) answer = (await confirmAccount(email)) ? 'yes' : 'no';
     if (answer === 'yes') answer = from === '' || from === UNKNOWN ? 'add' : 'fresh';
     if (answer !== 'add' && answer !== 'fresh') {
@@ -423,12 +425,13 @@ export function createAccounts({ store, getState, write, cloud, syncer, sync, re
       return 'no';
     }
     // Read again: the state may have moved while the question was open.
-    const s = getState();
+    const before = getState();
+    const s = settle(getState());
     const known = from !== '' && from !== UNKNOWN;
     // Nothing has changed then, and the other account does not stay signed in on top of it.
     const giveUp = async () => { await off(); say('whoseFailed'); return 'failed'; };
     if (hasProgress(s) && !isStored(s) && (answer === 'fresh' || known) && !keepAside(store, s, now())) return giveUp();
-    const ok = answer === 'fresh' ? await startOver(email) : claim(email, true) || (write(s), false);
+    const ok = answer === 'fresh' ? await startOver(email) : claim(email, true) || (write(before), false);
     if (!ok) return giveUp();
     if (answer === 'add') await sync();
     return answer;

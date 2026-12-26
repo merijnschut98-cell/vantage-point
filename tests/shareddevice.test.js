@@ -3,6 +3,8 @@
 import { test } from 'node:test';
 import { readFileSync } from 'node:fs';
 import assert from 'node:assert/strict';
+import { keepRound, recoverRound } from '../src/core/round.js';
+import { dayKey } from '../src/core/progress.js';
 import { createCloud } from '../src/core/cloud.js';
 import { createSyncer, createAccounts, ownerOf, printOf, handsOf, hasProgress, isStored, listKept, UNKNOWN } from '../src/core/syncer.js';
 import { load, save, defaultState, importBackup, KEY } from '../src/core/storage.js';
@@ -80,7 +82,7 @@ function world({ state, rows = {}, session = null }) {
       schedule: () => 0, cancel: () => {},
     });
     w.accounts = createAccounts({
-      store, getState: () => app.state, write, cloud, syncer: w.syncer, sync: () => w.syncer.syncNow(), recordings,
+      store, getState: () => app.state, write, cloud, syncer: w.syncer, sync: () => w.syncer.syncNow(), recordings, settle: (s) => recoverRound(s),
       askWhose: async (q) => { w.asked.push(q); return typeof w.answer === 'function' ? w.answer(q) : w.answer; },
       confirmAccount: async (e) => { w.confirmed.push(e); return w.yes; },
       say: (k) => w.said.push(k), restart: () => { w.restarts += 1; }, now: () => w.now, wait: () => new Promise(() => {}),
@@ -134,6 +136,20 @@ test('I3 the other way: A comes back and gets only A, and B keeps B', async () =
   assert.equal(w.app.state.xp, 900);
   assert.deepEqual(texts(w.row(A)), ['secret of A']);
   assert.deepEqual(texts(w.row(B)), ['more of B', 'words of B']);
+});
+
+test('a round of A that still waits on the cards after the take: counted for A, and never seen by B', async () => {
+  const w = world({ state: stateA(), rows: { [B]: rowB() } });
+  await w.signIn(A);
+  const prompt = { id: 'work:w01', drill: 'real', body: 'x', seenIds: [] };
+  w.app.setState(keepRound(w.app.state, { ts: Date.now(), day: dayKey(), prompt, transcript: 'waiting words of A', durationS: 30, targetS: 60, metrics: { words: 15, fillerCount: 0, fillerRate: 0, wpm: 30, fillers: {} }, lang: 'nl', mode: 'type', rating: null, coach: null }));
+  assert.equal(await w.signIn(B), 'fresh');
+  assert.equal(w.everything().split('waiting words of A').length, 2, 'only in the copy set aside for A');
+  assert.equal(w.app.state.ui.pendingRound, undefined);
+  assert.equal(JSON.stringify(w.row(B)).includes('of A'), false);
+  await w.accounts.turnOff();
+  await w.signIn(A);
+  assert.deepEqual(texts(w.row(A)), ['secret of A', 'waiting words of A']);
 });
 
 test('what A did without a network is set aside, and comes back only with A', async () => {
@@ -583,7 +599,8 @@ test('app.js wires the guards of a shared device', () => {
   assert.equal(app.split('if (this.accounts.closing || this.stale) return;').length, 3);
   assert.match(app, /onAccount: \(email\) => \{\s+if \(!this\.state\.settings\.syncOn\) return;/);
   assert.match(app, /if \(res\.ok && first && !this\.state\.settings\.syncOn\)/);
-  assert.match(app, /this\.write\(load\(storage\)\);\s+this\.accounts\.boot\(\);/);
+  assert.match(app, /this\.write\(recoverRound\(load\(storage\), this\.today\(\)\)\);[^\n]*\s+this\.accounts\.boot\(\);/);
+  assert.match(app, /settle: \(s\) => recoverRound\(s, this\.today\(\)\),/);
   assert.match(app, /write\(next\) \{\s+if \(this\.stale\) return false;/);
   assert.match(app, /if \(at < mine\) \{ if \(storedHanded\(\) < mine\) app\.write\(app\.state\); return false; \}/);
   assert.match(app, /app\.stale = true;[^\n]*\n\s+location\.reload\(\);/);

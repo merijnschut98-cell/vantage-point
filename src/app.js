@@ -237,6 +237,7 @@ export const app = {
       syncer: this.syncer,
       sync: () => this.startSync(),
       recordings: recordings(),
+      settle: (s) => recoverRound(s, this.today()),
       askWhose: (q) => askWhose(this, q),
       confirmAccount: (email) => confirmAccount(this, email),
       say: (key) => this.toast(this.t(key)),
@@ -292,7 +293,7 @@ export const app = {
     // The new moment is in the first write: another tab must never see the backup as older than its own state.
     const res = importBackup(storage, text, (backup) => restoreState(before, backup), Math.max(Date.now(), handedOf(before) + 1));
     if (res.ok) {
-      this.write(load(storage));
+      this.write(recoverRound(load(storage), this.today())); // a round that waited when the backup was made
       this.accounts.boot();
       document.documentElement.lang = this.lang;
       this.applyTheme();
@@ -528,6 +529,7 @@ if (swContainer() && location.protocol !== 'file:') {
 
 // Cover missed days with streak freezes: at boot and whenever the installed
 // app comes back to the foreground (Android keeps it alive across days).
+app.reconcile = () => { reconcileNow(); };
 function reconcileNow() {
   const r = reconcileStreak(app.state, app.today());
   app.broke = app.broke || r.broke;
