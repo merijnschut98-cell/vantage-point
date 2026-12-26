@@ -1,8 +1,8 @@
-# world.how, topic "Vuur en energie" (draft)
+# world.how, topic "Vuur en energie"
 
-Status: reviewed and repaired 2026-12-25; the checks are named under "Checks". Not wired into the app, question bank in `bank.nl.js`, `bank.en.js` and `bank.blueprint.js` (reviewed 2026-12-26).
+> In the app since 26 December 2026. The app files are the only copy: `src/content/courses/world/how.nl.js` and `how.en.js`, `models/world.how.js`, `openers.world.js` and `banks/world.how.*.js`. The draft files are gone, so that the two cannot drift apart (they are in the git history). This page keeps the sources and the reasons.
 
-Files: `fire.nl.js`, `fire.en.js`, `fire.openers.js`, `models.js`.
+Status: reviewed and repaired 2026-12-25; the checks are named under "Checks". Question bank reviewed 2026-12-26.
 
 | Id | Level | Title | Micro lessons | What it adds to the level below |
 |---|---|---|---|---|
@@ -11,7 +11,6 @@ Files: `fire.nl.js`, `fire.en.js`, `fire.openers.js`, `models.js`.
 | `world.how.density` | 3 Gevorderd | Energie per kilo en liter | 5 | Per kilo against per litre for petrol, battery, hydrogen; choosing a carrier for a use; battery fire safety |
 | `world.how.heatclaim` | 4 Expert | Een energieclaim beoordelen | 5 | Power against yield, order-of-magnitude ladder, whole-chain boundaries, questions for a too-good plan, both sides of nuclear, wind, heat pumps |
 
-Index entry to add at wiring: `{ id: 'fire', title: { en: 'Fire and energy', nl: 'Vuur en energie' }, levels: ['world.how.burn', 'world.how.convert', 'world.how.density', 'world.how.heatclaim'] }`.
 
 ## Dated figures (checkBy 2027-12-25)
 

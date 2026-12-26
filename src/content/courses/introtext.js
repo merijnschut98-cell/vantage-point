@@ -310,9 +310,9 @@ export default {
   },
   'world.how': {
     nl: ['Met vuur, het weer, je eigen lichaam en de telefoon in je zak heb je elke dag te maken. Deze module laat zien hoe ze werken, zodat je het kunt uitleggen en merkt wanneer een verhaal niet klopt.',
-      'Eerst Vuur en energie: wat iets laat branden en waar energie blijft. Dan Weer: waarom het regent en wat een verwachting zegt. Daarna Het lichaam: hoe je energie krijgt en herstelt. Tot slot Chips, internet en AI: wat er gebeurt als je een pagina opent.'],
+      'Eerst Vuur en energie: wat iets laat branden en waar energie blijft. Dan Weer: waarom het regent en wat een verwachting zegt. Daarna Het lichaam: hoe je energie krijgt en herstelt. Tot slot Chips, internet en AI: wat er gebeurt als je een pagina opent en wanneer je een AI-antwoord nakijkt.'],
     en: ['Fire, the weather, your own body and the phone in your pocket are part of every day. This module shows how they work, so you can explain them and notice when a story is not right.',
-      'First Fire and energy: what makes something burn and where energy goes. Then Weather: why it rains and what a forecast says. Next The body: how you get energy and recover. Last Chips, the internet and AI: what happens when you open a page.'],
+      'First Fire and energy: what makes something burn and where energy goes. Then Weather: why it rains and what a forecast says. Next The body: how you get energy and recover. Last Chips, the internet and AI: what happens when you open a page and when to check an AI answer.'],
   },
   'world.earth': {
     nl: ['Veel nieuws wordt pas duidelijk als je weet waar iets ligt. Deze module gaat over de kaart, en over wat de plek van een land betekent voor het klimaat, de grondstoffen en de mensen.',

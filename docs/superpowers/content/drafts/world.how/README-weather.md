@@ -1,8 +1,8 @@
-# world.how, topic "Weer" / "Weather" (draft)
+# world.how, topic "Weer" / "Weather"
 
-Status: written 2026-12-25, reviewed and repaired the same day. Not wired into the app, question bank in `bank.nl.js`, `bank.en.js` and `bank.blueprint.js` (reviewed 2026-12-26).
+> In the app since 26 December 2026. The app files are the only copy: `src/content/courses/world/how.nl.js` and `how.en.js`, `models/world.how.js`, `openers.world.js` and `banks/world.how.*.js`. The draft files are gone, so that the two cannot drift apart (they are in the git history). This page keeps the sources and the reasons.
 
-Files: `weather.nl.js`, `weather.en.js`, `weather.openers.js`, four cards in `models.js`.
+Status: written 2026-12-25, reviewed and repaired the same day. Question bank reviewed 2026-12-26.
 
 | Id | Level | Title | Micro lessons | Questions | What it adds to the level below |
 |---|---|---|---|---|---|
@@ -11,7 +11,6 @@ Files: `weather.nl.js`, `weather.en.js`, `weather.openers.js`, four cards in `mo
 | `world.how.chaos` | 3 Gevorderd | Waarom de verwachting stopt | 5 | 9 | Chaos, ensemble, reading the plume, blocking, deciding with doubt (2 best-answer) |
 | `world.how.climate` | 4 Expert | Klimaat en extreem weer | 5 | 9 | Climate against weather, established against uncertain, attribution in two worlds, reading a result, what it does not say (2 best-answer) |
 
-Index entry to add at wiring: `{ id: 'weather', title: { en: 'Weather', nl: 'Weer' }, levels: ['world.how.sky', 'world.how.forecast', 'world.how.chaos', 'world.how.climate'] }`.
 
 ## Dated figures (checkBy 2027-12-25)
 

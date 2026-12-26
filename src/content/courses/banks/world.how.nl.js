@@ -1,4 +1,4 @@
-// Toetsbank world.how (Nederlands). Concept. Id’s b1, b2, ... nooit hergebruiken; een vervallen item gaat in retired.
+// Toetsbank world.how (Nederlands). Id’s b1, b2, ... nooit hergebruiken; een vervallen item gaat in retired.
 export default {
   items: [
     {

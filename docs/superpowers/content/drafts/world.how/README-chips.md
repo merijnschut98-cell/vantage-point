@@ -1,8 +1,8 @@
-# world.how, topic "Chips, internet en AI" (draft)
+# world.how, topic "Chips, internet en AI"
 
-Status: reviewed and repaired 2026-12-26; the checks are named under "Checks". Not wired into the app, question bank in `bank.nl.js`, `bank.en.js` and `bank.blueprint.js` (reviewed 2026-12-26).
+> In the app since 26 December 2026. The app files are the only copy: `src/content/courses/world/how.nl.js` and `how.en.js`, `models/world.how.js`, `openers.world.js` and `banks/world.how.*.js`. The draft files are gone, so that the two cannot drift apart (they are in the git history). This page keeps the sources and the reasons.
 
-Files: `chips.nl.js`, `chips.en.js`, `chips.openers.js`, `models-chips.js`.
+Status: reviewed and repaired 2026-12-26; the checks are named under "Checks". Question bank reviewed 2026-12-26.
 
 | Id | Level | Title | Micro lessons | What it adds to the level below |
 |---|---|---|---|---|
@@ -13,7 +13,6 @@ Files: `chips.nl.js`, `chips.en.js`, `chips.openers.js`, `models-chips.js`.
 
 Ten questions per lesson (1 pre, 6 recall, 3 practice). Two best-answer questions each at Gevorderd and Expert. The data, check and footprint parts of the AI lesson have two read cards each.
 
-Index entry to add at wiring: `{ id: 'chips', title: { en: 'Chips, the internet and AI', nl: 'Chips, internet en AI' }, levels: ['world.how.web', 'world.how.gps', 'world.how.chips', 'world.how.ai'] }`, plus `meta.parts` with the part ids of each lesson.
 
 Networks and IT basics are taught in eng.itbasics and automation in eng.industry40; this topic only points to them.
 

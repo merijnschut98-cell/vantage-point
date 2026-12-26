@@ -191,7 +191,7 @@ const SCREENS = [
     },
   },
   {
-    // Wereldkennis as it opened: Money is open among five still to come, and nothing of "Wereld nu" without a live pack.
+    // Wereldkennis as it opened: How things work and Money are open among four still to come, and nothing of "Wereld nu" without a live pack.
     name: 'course-world',
     desktop: true,
     setup: async (page) => { await seed(page, stateOf({ subject: 'world' })); await page.evaluate(() => window.__app.go('home')); await page.locator('.course-world .theme-grid').waitFor(); },
@@ -208,7 +208,7 @@ const SCREENS = [
         await page.locator('.theme-grid').waitFor();
         await page.waitForFunction(() => !document.querySelector('.theme-stage.is-turning'));
       }
-      check(soon === 5 && open.join() === 'world.money', `Money is the one button, the five to come are rows (${soon}, ${open})`);
+      check(soon === 4 && open.join() === 'world.how,world.money', `the two written modules are buttons, the four to come are rows (${soon}, ${open})`);
     },
   },
   { name: 'lesson-part', setup: async (page) => { await seed(page, stateOf({ parts: ['drop'] })); await page.evaluate(([m, l]) => window.__app.go('lesson', { subject: 'eng', moduleId: m, lessonId: l }), [MODULE, LESSON]); await page.locator('.trail-go').click(); await page.locator('.teach-card').waitFor(); } },

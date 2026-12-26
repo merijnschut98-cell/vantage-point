@@ -1,4 +1,4 @@
-// Blueprint world.how (draft): goes to src/content/courses/banks/world.how.blueprint.js.
+// Blueprint world.how.
 export default {
  "module": "world.how",
  "topics": {

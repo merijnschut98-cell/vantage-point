@@ -1,7 +1,8 @@
 # world.how, topic body ("Het lichaam" / "The body")
 
-Status: reviewed and repaired 2026-12-26. Not wired in; question bank in `bank.nl.js`, `bank.en.js` and `bank.blueprint.js` (reviewed 2026-12-26). Files: `body.nl.js`, `body.en.js`, `body.openers.js`, `models-body.js`.
-Index entry to add at wiring: `{ id: 'body', title: { en: 'The body', nl: 'Het lichaam' }, levels: ['world.how.body', 'world.how.recover', 'world.how.germs', 'world.how.claims'] }`, plus `parts` per lesson (the part ids in the files). `questions` (recall count): 8, 8, 7, 7.
+> In the app since 26 December 2026. The app files are the only copy: `src/content/courses/world/how.nl.js` and `how.en.js`, `models/world.how.js`, `openers.world.js` and `banks/world.how.*.js`. The draft files are gone, so that the two cannot drift apart (they are in the git history). This page keeps the sources and the reasons.
+
+Status: reviewed and repaired 2026-12-26. Question bank reviewed 2026-12-26.
 
 | Id | Level | Title | Micro lessons | Questions | What it adds |
 |---|---|---|---|---|---|

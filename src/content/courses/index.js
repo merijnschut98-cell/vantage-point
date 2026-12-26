@@ -603,16 +603,18 @@ export const MODULES = [
       { id: 'hold', title: { en: 'Agreements and holding people to them', nl: 'Afspraken en aanspreken' } },
     ],
     topics: [], lessons: [], questions: {} },
-  // World knowledge (design 2026-12-18): six modules, all still to come. The topics and the place of history
-  // are a proposal (design 2026-12-23) that Merijn has not approved yet.
-  { id: 'world.how', subject: 'world', track: 'planet', level: 1, coming: true, title: { en: 'How things work', nl: 'Hoe dingen werken' }, blurb: { en: 'Fire, weather, the body and chips: how the things around you work and how to judge a claim about them.', nl: 'Vuur, weer, het lichaam en chips: hoe de dingen om je heen werken en hoe je een bewering erover beoordeelt.' },
-    comingTopics: [
-      { id: 'fire', title: { en: 'Fire and energy', nl: 'Vuur en energie' } },
-      { id: 'weather', title: { en: 'Weather', nl: 'Weer' } },
-      { id: 'body', title: { en: 'The body', nl: 'Het lichaam' } },
-      { id: 'chips', title: { en: 'Chips, the internet and AI', nl: 'Chips, internet en AI' } },
+  // World knowledge (design 2026-12-18): six modules. How things work and Money are written, four are still to come.
+  // The topics and the place of history are a proposal (design 2026-12-23) that Merijn has not approved yet.
+  { id: 'world.how', subject: 'world', track: 'planet', level: 1, checkBy: '2027-06-25', title: { en: 'How things work', nl: 'Hoe dingen werken' }, blurb: { en: 'Fire, weather, the body and chips: how the things around you work and how to judge a claim about them.', nl: 'Vuur, weer, het lichaam en chips: hoe de dingen om je heen werken en hoe je een bewering erover beoordeelt.' },
+    topics: [
+      { id: 'fire', title: { en: 'Fire and energy', nl: 'Vuur en energie' }, levels: ['world.how.burn', 'world.how.convert', 'world.how.density', 'world.how.heatclaim'] },
+      { id: 'weather', title: { en: 'Weather', nl: 'Weer' }, levels: ['world.how.sky', 'world.how.forecast', 'world.how.chaos', 'world.how.climate'] },
+      { id: 'body', title: { en: 'The body', nl: 'Het lichaam' }, levels: ['world.how.body', 'world.how.recover', 'world.how.germs', 'world.how.claims'] },
+      { id: 'chips', title: { en: 'Chips, the internet and AI', nl: 'Chips, internet en AI' }, levels: ['world.how.web', 'world.how.gps', 'world.how.chips', 'world.how.ai'] },
     ],
-    topics: [], lessons: [], questions: {} },
+    lessons: ['world.how.burn', 'world.how.convert', 'world.how.density', 'world.how.heatclaim', 'world.how.sky', 'world.how.forecast', 'world.how.chaos', 'world.how.climate', 'world.how.body', 'world.how.recover', 'world.how.germs', 'world.how.claims', 'world.how.web', 'world.how.gps', 'world.how.chips', 'world.how.ai'],
+    questions: { 'world.how.burn': 6, 'world.how.convert': 6, 'world.how.density': 5, 'world.how.heatclaim': 6, 'world.how.sky': 5, 'world.how.forecast': 6, 'world.how.chaos': 6, 'world.how.climate': 6, 'world.how.body': 8, 'world.how.recover': 8, 'world.how.germs': 7, 'world.how.claims': 7, 'world.how.web': 6, 'world.how.gps': 6, 'world.how.chips': 6, 'world.how.ai': 6 },
+    parts: { 'world.how.burn': ['triangle', 'water', 'pan', 'leave', 'outside'], 'world.how.convert': ['forms', 'loss', 'chain', 'power', 'pump'], 'world.how.density': ['two', 'liquid', 'hydrogen', 'fit', 'battery'], 'world.how.heatclaim': ['yield', 'ladder', 'whole', 'toogood', 'sides'], 'world.how.sky': ['pressure', 'rise', 'front', 'place', 'thunder'], 'world.how.forecast': ['chance', 'codes', 'area', 'radar', 'road'], 'world.how.chaos': ['chaos', 'ensemble', 'plume', 'vary', 'decide'], 'world.how.climate': ['climate', 'known', 'worlds', 'read', 'not'], 'world.how.body': ['lungs', 'heart', 'gut', 'immune', 'together', 'alarm', 'stroke', 'allergy'], 'world.how.recover': ['fuel', 'sleep', 'night', 'dip', 'stress', 'match', 'head', 'headcare'], 'world.how.germs': ['kinds', 'drugs', 'vaccine', 'safety', 'herd', 'resist'], 'world.how.claims': ['risk', 'designs', 'cause', 'chance', 'size', 'whole'], 'world.how.web': ['route', 'address', 'packets', 'slow'], 'world.how.gps': ['listen', 'distance', 'blocked', 'helpers', 'masts'], 'world.how.chips': ['layers', 'light', 'firms', 'shortage', 'export'], 'world.how.ai': ['predict', 'invent', 'data', 'check', 'footprint', 'when'] } },
   { id: 'world.earth', subject: 'world', track: 'planet', level: 1, coming: true, title: { en: 'Earth and map', nl: 'Aarde en kaart' }, blurb: { en: 'The map, the climate, resources and people: where things are and why that matters.', nl: 'De kaart, het klimaat, grondstoffen en mensen: waar dingen liggen en waarom dat uitmaakt.' },
     comingTopics: [
       { id: 'map', title: { en: 'The map', nl: 'De kaart' } },

@@ -17,7 +17,8 @@ const OWN = ['button', 'a', 'summary', 'input'];
 let seq = 0;
 
 // surface: the whole card of the deck, so that a tap anywhere on it turns. onTurn: called at every turn.
-export function modelCard(app, model, { surface, onTurn = () => {} }) {
+// subject: names the example. In World knowledge it is about home or leisure as often as about work.
+export function modelCard(app, model, { surface, subject = '', onTurn = () => {} }) {
   const { t, lang } = app;
   const L = (l) => l[lang];
   let side = 'front';
@@ -35,7 +36,7 @@ export function modelCard(app, model, { surface, onTurn = () => {} }) {
       h('div', { class: 'mc-top' }, title, sign),
       front ? h('div', { class: 'mc-pic' }, modelSvg(model, lang)) : [
         h('dl', { class: 'mc-parts' }, model.parts.map(([term, means]) => [h('dt', {}, L(term)), h('dd', {}, L(means))])),
-        h('div', { class: 'mc-work' }, h('h4', { class: 'mc-work-title' }, t('modelWork')), h('p', {}, L(model.work))),
+        h('div', { class: 'mc-work' }, h('h4', { class: 'mc-work-title' }, t(subject === 'world' ? 'modelExample' : 'modelWork')), h('p', {}, L(model.work))),
         model.by ? h('p', { class: 'mc-by' }, L(model.by)) : null,
       ]);
   };

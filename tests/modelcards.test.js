@@ -17,7 +17,7 @@ const { renderLesson } = await import('../src/ui/lesson.js');
 const { trailModel } = await import('../src/ui/lessontrail.js');
 const { FLIP_MS } = await import('../src/ui/flashcard.js');
 
-const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.six', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon', 'pm.approach.families.example', 'pm.approach.tailor.size', 'pm.land.training.twi', 'pm.land.training.check', 'pm.land.sdca.two', 'pm.land.change.models', 'pm.land.sustain.dip', 'pm.land.standardwork.wip', 'pm.land.skills.iluo', 'pm.land.change.adkar', 'pm.land.tiered.escalate', 'pm.land.benefits.owner', 'pm.land.audits.design', 'pm.land.yokoten.copy', 'pm.land.hansei.aar', 'pm.lead.power.sources', 'pm.lead.persuade.seven', 'pm.lead.influence.map', 'pm.lead.coalition.rings', 'pm.lead.feedback.sbi', 'pm.lead.candor.quadrants', 'pm.lead.difficult.three', 'pm.lead.triggers.three', 'pm.lead.listen.pies', 'pm.lead.kata.shape', 'pm.lead.kata.roles', 'pm.lead.situational.styles', 'pm.lead.situational.grow', 'pm.lead.stages.five', 'pm.lead.teams.pyramid', 'pm.lead.safety.zones', 'pm.measure.flowbasics.times', 'pm.measure.little.law', 'pm.measure.metrics.balancing', 'pm.measure.metrics.percentile', 'pm.analyse.funnel.funnel', 'pm.analyse.constraint.kingman', 'pm.analyse.valueadd.classes', 'pm.measure.walk.eight', 'pm.measure.map.lanes', 'pm.measure.plan.table', 'pm.analyse.pareto.vital', 'pm.analyse.traps.third', 'pm.analyse.evidence.scatter', 'pm.analyse.choose.matrix'];
+const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.six', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon', 'pm.approach.families.example', 'pm.approach.tailor.size', 'pm.land.training.twi', 'pm.land.training.check', 'pm.land.sdca.two', 'pm.land.change.models', 'pm.land.sustain.dip', 'pm.land.standardwork.wip', 'pm.land.skills.iluo', 'pm.land.change.adkar', 'pm.land.tiered.escalate', 'pm.land.benefits.owner', 'pm.land.audits.design', 'pm.land.yokoten.copy', 'pm.land.hansei.aar', 'pm.lead.power.sources', 'pm.lead.persuade.seven', 'pm.lead.influence.map', 'pm.lead.coalition.rings', 'pm.lead.feedback.sbi', 'pm.lead.candor.quadrants', 'pm.lead.difficult.three', 'pm.lead.triggers.three', 'pm.lead.listen.pies', 'pm.lead.kata.shape', 'pm.lead.kata.roles', 'pm.lead.situational.styles', 'pm.lead.situational.grow', 'pm.lead.stages.five', 'pm.lead.teams.pyramid', 'pm.lead.safety.zones', 'pm.measure.flowbasics.times', 'pm.measure.little.law', 'pm.measure.metrics.balancing', 'pm.measure.metrics.percentile', 'pm.analyse.funnel.funnel', 'pm.analyse.constraint.kingman', 'pm.analyse.valueadd.classes', 'pm.measure.walk.eight', 'pm.measure.map.lanes', 'pm.measure.plan.table', 'pm.analyse.pareto.vital', 'pm.analyse.traps.third', 'pm.analyse.evidence.scatter', 'pm.analyse.choose.matrix', 'world.how.burn.triangle', 'world.how.convert.chain', 'world.how.heatclaim.ladder', 'world.how.sky.front', 'world.how.forecast.codes', 'world.how.chaos.plume', 'world.how.climate.worlds', 'world.how.body.circuit', 'world.how.claims.ladder', 'world.how.claims.risk', 'world.how.web.route', 'world.how.gps.distances', 'world.how.chips.chain', 'world.how.ai.nextword', 'world.how.ai.questions'];
 const kinds = (cards, part) => cards.filter((c) => c.part === part).map((c) => c.kind).join(' ');
 const card = (after) => ({ id: 'x.y.z.a', after });
 const lessonOf = (part) => flatLesson({ id: 'x.y.z', said: 'Said.', parts: [{ id: 'a', title: 'A', ask: [], ...part }] });
@@ -352,6 +352,24 @@ test('only the value true of the hint mark survives in storage', () => {
   const from = (turnSeen) => load({ getItem: () => JSON.stringify({ ...defaultState(), ui: { turnSeen } }), setItem() {} }).ui;
   assert.equal(from(true).turnSeen, true);
   assert.equal('turnSeen' in from('<b>'), false);
+});
+
+// World knowledge is about home and leisure as much as work, so its cards call the example an example.
+test('the example on the back is headed "At work", and "Example" in World knowledge', async () => {
+  const { modelCard } = await import('../src/ui/modelcard.js');
+  const heading = async (subject, lang, moduleId) => {
+    const [model] = Object.values(await loadModels(moduleId));
+    const surface = document.createElement('div');
+    surface.append(modelCard({ t: translator(lang), lang }, model, { surface, subject }));
+    surface.querySelector('.mc-turn').click();
+    for (let i = 0; i < 50 && !surface.querySelector('.mc-back'); i++) await tick(20);
+    return surface.querySelector('.mc-work-title').textContent;
+  };
+  assert.equal(await heading('world', 'nl', 'world.how'), 'Voorbeeld');
+  assert.equal(await heading('world', 'en', 'world.how'), 'Example');
+  assert.equal(await heading('eng', 'nl', 'eng.maintenance'), 'Op je werk');
+  assert.equal(await heading('speak', 'en', 'speak.words'), 'At work');
+  assert.match(fs.readFileSync(new URL('../src/ui/lesson.js', import.meta.url), 'utf8'), /modelCard\(app, models\.cards\[c\.id\], \{ surface: el, subject,/, 'the lesson tells the card its subject');
 });
 
 test('loadModels gives the cards of a module', async () => {
