@@ -560,8 +560,8 @@ export default {
         {
           q: 'A colleague pastes operators’ names with their sick days into a free chatbot, to make a chart of them. The company forbids that. He gets a fright and asks you what to do now. What do you say?',
           hint: 'Where is that list now, and who needs to know?',
-          options: ['Delete the chat, then the data are gone again', 'Report it at once to whoever handles privacy in the company', 'Ask the chatbot not to keep any of the names', 'Keep the chart, but throw the list of names away'],
-          answer: 'Report it at once to whoever handles privacy in the company',
+          options: ['Delete the chat, then the data are gone again', 'Report it at once to the company’s privacy officer', 'Ask the chatbot not to keep any of the names', 'Keep the chart, but throw the list of names away'],
+          answer: 'Report it at once to the company’s privacy officer',
           why: 'This is a data breach: sensitive data about people are with another company. Deleting on your screen does not by itself remove them there. The company often has to report such a breach, and it can only do so if it knows.',
         },
         {
