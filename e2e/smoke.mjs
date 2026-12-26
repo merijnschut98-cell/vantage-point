@@ -326,8 +326,8 @@ const shot = async (n) => {
 
 group('start', { fresh: true });
 await step('first run: three short screens (subjects, a day, start or look around), then the start screen', async () => {
-  await page.getByRole('heading', { name: 'Vier vakken, één app' }).waitFor({ timeout: 5000 });
-  for (const s of ['Spreken', 'Engineering', 'Projecten', 'Prestaties']) await page.locator('.welcome-list li', { hasText: s }).waitFor();
+  await page.getByRole('heading', { name: 'Vijf vakken, één app' }).waitFor({ timeout: 5000 });
+  for (const s of ['Spreken', 'Engineering', 'Projecten', 'Prestaties', 'Wereldkennis']) await page.locator('.welcome-list li', { hasText: s }).waitFor();
   await shot('00-welcome');
   await page.getByRole('button', { name: 'Volgende' }).click();
   await page.getByRole('heading', { name: 'Je volgende les staat klaar' }).waitFor();
@@ -382,7 +382,7 @@ await step('start screen: the next lesson on its painting, one button, the subje
   // ui.subject absent: the app opens on the start screen.
   await p5.locator('.start-tile').nth(3).waitFor({ timeout: 5000 });
   const subjects = await p5.locator('.start-tile').allInnerTexts();
-  if (subjects.map((x) => x.trim()).join('|') !== 'Spreken|Engineering|Projecten|Prestaties') throw new Error(`subjects: ${subjects}`);
+  if (subjects.map((x) => x.trim()).join('|') !== 'Spreken|Engineering|Projecten|Prestaties|Wereldkennis') throw new Error(`subjects: ${subjects}`);
   // A new visitor: today's speaking drill, in the hall; the tour is offered and Ken says hello.
   await p5.locator('.start-next[data-kind="drill"] .start-subject', { hasText: 'Spreken' }).waitFor();
   await p5.locator('.start-art-speak[src="brand/scenes/speak.webp"]').waitFor();
@@ -397,12 +397,12 @@ await step('start screen: the next lesson on its painting, one button, the subje
   await p5.waitForFunction(() => /\S/.test(document.querySelector('.start-lesson').textContent));
   if ((await card.locator('.start-go').innerText()).trim() !== 'Begin') throw new Error('a lesson not started says Begin');
   await onePrimary(p5, 'start with a next lesson');
-  // Nothing scrolls, on the owner's size and the narrow ones; the pictures are at least 64 px.
+  // Nothing scrolls, also not the five subjects sideways, on the owner's size and the narrow ones; the pictures are at least 64 px.
   for (const [w, h] of [[360, 800], [412, 890], [430, 932]]) {
     await p5.setViewportSize({ width: w, height: h });
     const fit = await p5.evaluate(() => ({ wide: document.documentElement.scrollWidth > window.innerWidth, tall: document.documentElement.scrollHeight > window.innerHeight + 1,
-      small: [...document.querySelectorAll('.start-tile img')].some((i) => i.getBoundingClientRect().width < 64), low: [...document.querySelectorAll('.start-tile, .start-go')].some((b) => b.getBoundingClientRect().height < 44) }));
-    if (fit.wide || fit.tall || fit.small || fit.low) throw new Error(`start at ${w}x${h}: ${JSON.stringify(fit)}`);
+      cut: ((n) => n.scrollWidth > n.clientWidth)(document.querySelector('.start-subjects')), small: [...document.querySelectorAll('.start-tile img')].some((i) => i.getBoundingClientRect().width < 64), low: [...document.querySelectorAll('.start-tile, .start-go')].some((b) => b.getBoundingClientRect().height < 44) }));
+    if (fit.wide || fit.tall || fit.cut || fit.small || fit.low) throw new Error(`start at ${w}x${h}: ${JSON.stringify(fit)}`);
   }
   await p5.setViewportSize({ width: 390, height: 844 });
   // The button opens the lesson itself; back from it comes home.
@@ -2242,6 +2242,7 @@ await step('too-short retry keeps the modifier and the chosen fix', async () => 
   });
   await page.getByRole('button', { name: 'Start' }).click();
   await page.getByRole('button', { name: 'Klaar' }).click();
+  await page.waitForTimeout(600); // it takes no tap in its first half second (a late tap on Done)
   await page.getByRole('button', { name: 'Opnieuw', exact: true }).click();
   await page.locator('.intro-card .fix-chip').waitFor();
   await page.locator('.intro-card .modifier-chip').waitFor();
@@ -2514,6 +2515,7 @@ await step('mic clash: recognition hears nothing while recording, so recording g
   // 3. Retry: the same prompt, recognition works, no recorder this time.
   const starts = await page.evaluate(() => window.__mr.starts);
   await page.evaluate(() => { window.__speechMode = 'ok'; });
+  await page.waitForTimeout(600); // it takes no tap in its first half second (a late tap on Done)
   await page.getByRole('button', { name: 'Opnieuw' }).click();
   const body = await page.evaluate(() => window.__clashPrompt.body);
   await page.locator('.intro-card').waitFor();

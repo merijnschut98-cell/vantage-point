@@ -185,27 +185,27 @@ export default {
       ],
       "practice": [
         {
-          "q": "Data quality has several dimensions. Which question goes with each?",
+          "q": "You check whether the stop records of a line can be trusted. You do that on four points. Which question goes with each point?",
           "kind": "match",
           "pairs": [
             [
               "Completeness",
-              "Are all required values there?"
+              "Is everything filled in for each stop?"
             ],
             [
               "Uniqueness",
-              "Is each real event recorded only once?"
+              "Is each stop in there just once?"
             ],
             [
               "Timeliness",
-              "Are the data there when the decision is made?"
+              "Are the data there in time for the morning meeting?"
             ],
             [
               "Consistency",
-              "Do two systems agree about the same fact?"
+              "Do two systems say the same about the same stop?"
             ]
           ],
-          "why": "Each dimension asks its own question. Accuracy and validity are the other two: does the value match what happened, and does it fit the agreed format?"
+          "why": "Data can be good on one point and not on another. A list without empty fields can still contain double stops, or arrive after the meeting. That is why you ask the questions separately. There are two more: is the value right, and is it in the agreed form?"
         }
       ],
       "situation": {
@@ -353,16 +353,16 @@ export default {
       "said": "What engineers say: “The manual log shows the long stops. The PLC shows the hundreds of two-minute stops nobody writes down.”",
       "recall": [
         {
-          "q": "A plant records its stops automatically and asks the operator for a reason only above a set length. The weekly total shows far more stop time than the chart of stops by reason. A manager says the system is losing data. What is your reply?",
+          "q": "A system measures how long a machine stands still at every stop. Only after five minutes does it ask the operator for the reason. This week the machine stood still for 20 hours, but just 12 of them have a reason. A manager suspects a measuring error. What do you say?",
           "options": [
-            "Agreed: the sensors failed to pick up the stops with no reason",
-            "Agreed: a stop that gets no reason also loses its length",
-            "Not so: the short stops are counted but are not given a reason",
-            "Not so: the total counts a number of the longer stops a second time"
+            "You are right: the sensors missed the stops without a reason",
+            "You are right: a stop without a reason also loses its length",
+            "Not so: short stops do count, but they get no reason",
+            "Not so: the total counts some of the long stops twice"
           ],
-          "answer": "Not so: the short stops are counted but are not given a reason",
+          "answer": "Not so: short stops do count, but they get no reason",
           "hint": "Which stops can appear in one figure and not in the other?",
-          "why": "The machine records every stop and its length, so the total holds them all. The reason is a human field, asked here only above the set length. Shorter stops are in the total but have no reason, so the chart by reason shows less."
+          "why": "The machine records every stop and its length itself, so the total holds them all. A person fills in the reason, and is asked only after five minutes. Many short stops together are then hours without a reason. Nothing is lost, you just do not know yet why the machine stops briefly so often."
         },
         {
           hint: 'Bare numbers arrive from a machine you do not know. What would you want arranged before another system works with them?',
@@ -418,23 +418,23 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each signal to the way it is best captured.",
+          "q": "You connect a machine to get data out of it. How often do you record each signal?",
           "kind": "match",
           "pairs": [
             [
-              "Machine state: running or stopped",
-              "As an event, the moment it changes"
+              "Whether the machine runs or stands still",
+              "At the moment it changes"
             ],
             [
-              "Temperature of an oven",
-              "A value every few seconds"
+              "The temperature of an oven",
+              "One value every few seconds"
             ],
             [
-              "Vibration of a gearbox",
-              "Thousands of samples per second"
+              "The vibration of a gearbox",
+              "Thousands of times per second"
             ]
           ],
-          "why": "A state is best caught the moment it changes. A slow temperature needs a look every few seconds. Vibration moves so fast that you need more than twice its highest frequency."
+          "why": "An oven warms up slowly, so measuring more often mostly fills your disks. Vibration goes back and forth hundreds of times a second; measure too little and you miss it. And running or standing still changes only now and then: there you want the exact moment."
         }
       ],
       "situation": {
@@ -615,10 +615,10 @@ export default {
         },
         {
           hint: 'The standard must show what the machine can really do. Where do you get that: from wishes, averages or something else?',
-          "q": "The production system (MES) works out whether a machine runs too slowly. It compares the real speed with an ideal time per part, which you have to fill in. Where do you get that time?",
+          "q": "The production system (MES) works out whether a machine runs too slowly. It compares the real time per part with an ideal time, which you have to fill in. Where do you get that ideal time?",
           "options": [
             "From the nameplate, or the best speed the machine has proven",
-            "From the cost price, because finance already works with it",
+            "From the cost price, because finance already works with that time",
             "From last year’s average, because that was really measured",
             "From the planner, who agreed it with the line leader"
           ],
@@ -3189,12 +3189,12 @@ export default {
           "why": "The model may well be right, but it is of little use to you: in three days the new bearing will be nowhere near. The warning has to come earlier than the delivery time plus the time to plan the job. If that cannot be done, keep a spare bearing in stock. Then three days is enough."
         },
         {
-          "q": "Which maintenance strategy acts when vibration passes a set limit?",
+          "q": "A sensor measures the vibration of a bearing. If it goes over a set limit, the technician schedules a new bearing. What kind of maintenance is this?",
           "options": [
             "Condition-based maintenance",
-            "Preventive maintenance at fixed intervals",
-            "Reactive maintenance after a breakdown",
-            "Run-to-failure maintenance"
+            "Maintenance at fixed times",
+            "Maintenance after a failure",
+            "Running the bearing until it breaks"
           ],
           "answer": "Condition-based maintenance",
           "why": "Nothing has broken yet, so it is not maintenance after a failure. The calendar plays no part either: the reading says it is time. That way you do not replace a bearing too early, and usually not too late, as long as the limit is well chosen."

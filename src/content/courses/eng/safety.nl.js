@@ -7,11 +7,11 @@ export default {
       title: 'Gevaar, risico en de arbeidshygiënische strategie',
       pre: [
         {
-          q: 'Wat is het verschil tussen een gevaar en een risico?',
-          hint: 'Denk aan een hete oven waar niemand bij kan. Wat is er dan wel, en wat is er bijna niet?',
-          options: ['Niets: beide woorden betekenen wat je pijn kan doen', 'Een risico is een gevaar dat al eens een ongeval gaf', 'Een gevaar is een overtreden regel; een risico de boete erop', 'Gevaar kan schade doen; risico is kans en ernst'],
-          answer: 'Gevaar kan schade doen; risico is kans en ernst',
-          why: 'Hetzelfde gevaar, zoals 400 volt, is weinig risico achter een gesloten kap en veel risico tijdens onderhoud, met de kap eraf.',
+          q: 'Achter een gesloten kap staat 400 volt. Iemand haalt de kap eraf terwijl de spanning er nog op staat. Wat verandert er dan: het gevaar of het risico?',
+          hint: 'Wat was er al, en wat kan er nu opeens gebeuren?',
+          options: ['Geen van beide, want de spanning verandert niet', 'Het gevaar wordt groter, het risico blijft gelijk', 'Ze worden allebei groter, want het zijn twee woorden voor hetzelfde', 'Het risico wordt groter, het gevaar blijft gelijk'],
+          answer: 'Het risico wordt groter, het gevaar blijft gelijk',
+          why: 'Een gevaar is iets wat schade kan doen: die 400 volt was er al. Risico gaat over hoe groot de kans is en hoe erg het afloopt. Zonder kap kan iemand de spanning aanraken, dus de kans stijgt. Daarom gaat de spanning er eerst af, met een slot erop, en dan pas de kap.',
         },
         {
           q: 'Operators krijgen hoofdpijn van een oplosmiddel (een vloeistof die vet oplost en dampen afgeeft) waarmee ze een machine schoonmaken. Welke maatregel is het sterkst?',
@@ -576,11 +576,11 @@ export default {
           why: 'Ander werk geeft andere risico’s, en dan klopt de oude beoordeling (de RI&E) niet meer. Een werkinstructie aanpassen is vaak ook slim, maar daar gaat dit artikel niet over. Begin ermee vóór de verandering, want dan kun je een nieuw gevaar nog voorkomen.',
         },
         {
-          q: 'Waarom zijn tijdelijke wijzigingen in een fabriek extra riskant, vergeleken met blijvende?',
+          q: 'Een kapotte leiding krijgt een omleiding, “voor een paar weken”. Waarom is zo’n tijdelijke wijziging vaak gevaarlijker dan een blijvende?',
           hint: 'Een noodoplossing voelt klein en tijdelijk. Wat doet dat gevoel met hoe zorgvuldig mensen ermee omgaan?',
-          options: ['Ze slaan vaak de beoordeling over en blijven dan', 'Ze zijn meestal groter dan blijvende wijzigingen', 'De wet verbiedt tijdelijke wijzigingen', 'Ze worden strenger gecontroleerd dan blijvende wijzigingen'],
-          answer: 'Ze slaan vaak de beoordeling over en blijven dan',
-          why: '“Het is maar voor even”, dus niemand rekent het na. Daarna werkt het, en blijft het zitten. In Flixborough (1974) bezweek zo’n tijdelijke leiding en kwamen 28 mensen om. Spreek daarom vooraf een toets, een einddatum en een eigenaar af.',
+          options: ['Niemand rekent hem goed na, en daarna blijft hij zitten', 'Een tijdelijke wijziging is meestal groter dan een blijvende', 'Een tijdelijke wijziging is in een fabriek verboden', 'Er is minder tijd en geld voor dan voor een blijvende'],
+          answer: 'Niemand rekent hem goed na, en daarna blijft hij zitten',
+          why: 'In Flixborough (1974) bezweek zo’n tijdelijke leiding, en kwamen 28 mensen om. “Het is maar voor even” voelt klein, dus de controle schiet erbij in. Spreek daarom vooraf een toets, een einddatum en een eigenaar af.',
         },
         {
           q: 'Een lijn is verbouwd en gaat morgen weer draaien. Voor de veiligheid waren vooraf een paar punten afgesproken, zoals een nieuw hek. Nu volgt de opstartcontrole. Wat houdt die in?',
@@ -724,11 +724,11 @@ export default {
           why: 'Een noodstop is bedoeld om snel te stoppen, niet om veilig te werken. Een collega die van niets weet, zet de machine zo weer aan. En een zware stempel kan nog zakken. Daarom gaat de energie eraf, hangt je eigen slot erop en controleer je of er niets meer beweegt.',
         },
         {
-          q: 'Welke van deze is opgeslagen energie die je bij vergrendelen moet ontladen of blokkeren?',
+          q: 'De stroom van een pers is eraf en er hangt een slot op de schakelaar. Wat moet je nog blokkeren of drukloos maken voordat je erin werkt?',
           hint: 'De stroom is eraf en vergrendeld. Wat kan er dan nog uit zichzelf gaan bewegen?',
-          options: ['De snelheid die de operator op het paneel heeft ingesteld', 'Een stoter die door oliedruk omhoog blijft', 'De productieplanning die in de machine staat', 'De verlichting boven de machine in de productiehal'],
-          answer: 'Een stoter die door oliedruk omhoog blijft',
-          why: 'Als de druk wegvalt of een klep verschuift, valt de stoter. Die moet je mechanisch blokkeren en drukloos maken.',
+          options: ['Het paneel, want dat onthoudt hoe snel de pers stond', 'De stoter, die door oliedruk omhoog blijft', 'De startknop, want die zit niet achter het slot', 'De noodstop, want die kan vanzelf terugveren'],
+          answer: 'De stoter, die door oliedruk omhoog blijft',
+          why: 'In de stoter zit nog energie, ook zonder stroom. Valt de oliedruk weg of schuift er een klep, dan komt hij omlaag. Zet er een steunblok onder en laat de druk eraf. Knoppen en paneel doen niets meer zolang de stroom eraf is.',
         },
         {
           q: 'Je hebt de energie gescheiden, vergrendeld en gelabeld, en de opgeslagen energie ontladen. Wat is de volgende stap?',
@@ -1253,8 +1253,8 @@ export default {
         },
         {
           q: 'Op een schakelkast staat hoeveel hitte er vrijkomt bij een vlamboog, een soort elektrische explosie. Dat is vorig jaar berekend. Sindsdien is de tijd veranderd waarna de beveiliging de stroom uitschakelt. Wat moet er met het label gebeuren?',
-          options: ['Niets, want zo’n label hoort jaren mee te gaan', 'Niets, want aan de kast zelf is niets nieuws te zien', 'Opnieuw rekenen, want het klopt misschien niet meer', 'Niets, als de ploeg het dikste pak draagt en verder werkt'],
-          answer: 'Opnieuw rekenen, want het klopt misschien niet meer',
+          options: ['Laten hangen, want aan de kast zelf is niets veranderd', 'De datum vernieuwen, want het label is al een jaar oud', 'De hitte opnieuw berekenen, want de boog kan nu langer branden', 'Laten hangen, en voor de zekerheid dikkere kleding dragen'],
+          answer: 'De hitte opnieuw berekenen, want de boog kan nu langer branden',
           why: 'Hoe langer een vlamboog brandt, hoe meer hitte. Schakelt de beveiliging later uit, dan komt er meer hitte vrij dan op het label staat, en kiest een ploeg te lichte bescherming. Een dik pak op goed geluk helpt niet: je weet niet of het genoeg is.',
         },
         {
@@ -1580,10 +1580,10 @@ export default {
           why: 'Een langere stoptijd betekent dat de beveiliging te dichtbij kan staan om de machine op tijd te stoppen.',
         },
         {
-          q: 'Een veiligheidskundige maakt de risicobeoordeling van een machine alleen aan zijn bureau. Wat mist hij waarschijnlijk?',
-          options: ['Taken als instellen en schoonmaken, die operators kennen', 'Het bouwjaar en het type van de machine', 'De afmetingen van de hal waarin de machine staat', 'De leveringsvoorwaarden van de machine'],
-          answer: 'Taken als instellen en schoonmaken, die operators kennen',
-          why: 'Het risico zit in de taken, vooral als afschermingen open staan. Dat weet je pas als je met de mensen praat die het werk doen.',
+          q: 'Een veiligheidskundige beoordeelt de risico’s van een machine aan zijn bureau, met de handleiding erbij. Wat mist hij waarschijnlijk?',
+          options: ['Hoe operators de machine schoonmaken en instellen', 'Hoe hard de machine volgens de fabrikant kan draaien', 'Welke afschermingen er bij de levering op zaten', 'Welke waarschuwingen de fabrikant zelf geeft'],
+          answer: 'Hoe operators de machine schoonmaken en instellen',
+          why: 'De andere drie staan in de handleiding. Maar het gevaar zit vaak in de klussen tussendoor, met de afscherming open. Hoe dat in het echt gaat, weten de mensen die het doen. Loop dus met hen mee.',
         },
         {
           q: 'Een lichtscherm stopt een pers als er een hand doorheen gaat. Een afdeling wil het scherm dichter bij de pers zetten, want de vloer is krap. Wat vraag je als eerste?',
@@ -2047,17 +2047,17 @@ export default {
       said: 'Wat engineers zeggen: “Goed dat je het meldt. Laten we gaan kijken waar het gebeurde.”',
       recall: [
         {
-          lintOk: 'A breakdown that stops production is the other unwanted event people report, mixed up with a near miss.', q: 'Wat is een bijna-ongeval?',
+          lintOk: 'A breakdown that stops production is the other unwanted event people report, mixed up with a near miss.', q: 'Welke van deze vier gebeurtenissen is een bijna-ongeval?',
           hint: 'Kijk naar het woord bijna. Wat is er wel gebeurd, en wat net niet?',
-          options: ['Een ongeval met licht letsel, zoals een snijwond', 'Iets wat schade had kunnen doen, maar dat niet deed', 'Een ongeval met schade aan spullen, maar zonder letsel', 'Een storing die de productie een uur stilzette'],
-          answer: 'Iets wat schade had kunnen doen, maar dat niet deed',
-          why: 'Het bevat dezelfde lessen als een ongeval, zonder dat er iemand gewond raakt. Bij een bijna-ongeval liep het net goed af; schade aan spullen telt in deze les ook als schade.',
+          options: ['Iemand snijdt zich aan een plaat en plakt een pleister', 'Een sleutel valt van een steiger, net naast een collega', 'Een heftruck rijdt een stelling kapot, niemand is gewond', 'Een pomp stopt en de productie ligt een uur stil'],
+          answer: 'Een sleutel valt van een steiger, net naast een collega',
+          why: 'Er had iemand gewond kunnen raken, maar het liep goed af. Je leert er evenveel van als van een ongeval, dus meld het. Een snee is letsel. Een kapotte stelling is schade, dus daar ging het echt mis. Een gestopte pomp bracht niemand in gevaar.',
         },
         {
-          q: 'Waarom bewijzen lage cijfers voor licht letsel niet dat er geen ernstige ongevallen gaan gebeuren?',
-          options: ['Omdat licht letsel per afdeling telt, ernstig letsel per site', 'Omdat ernstige ongevallen vaak andere oorzaken hebben', 'Omdat letselcijfers pas na een jaar worden bekeken', 'Omdat ernstige ongevallen niet te voorkomen zijn'],
+          q: 'Een fabriek telt al jaren weinig sneetjes en blauwe plekken. De directeur zegt: “Dan gebeurt hier ook niets ergs.” Waarom klopt dat niet?',
+          options: ['Omdat licht letsel vaak per afdeling wordt geteld', 'Omdat ernstige ongevallen vaak andere oorzaken hebben', 'Omdat zulke cijfers pas na een jaar worden bekeken', 'Omdat ernstige ongevallen niet te voorkomen zijn'],
           answer: 'Omdat ernstige ongevallen vaak andere oorzaken hebben',
-          why: 'De raffinaderij in Texas City had goede cijfers voor persoonlijk letsel, en toch kwam er in 2005 een zware explosie. Ernstige risico’s vragen hun eigen aandacht.',
+          why: 'De raffinaderij in Texas City had goede cijfers voor persoonlijk letsel, en toch kwam er in 2005 een zware explosie. Handschoenen houden een sneetje tegen, maar geen te vol vat. Kijk daarom apart naar wat iemand het leven kan kosten.',
         },
         {
           q: 'Welk arbeidsongeval moet een werkgever in Nederland direct melden bij de Nederlandse Arbeidsinspectie?',
@@ -2205,11 +2205,11 @@ export default {
       said: 'Wat veiligheidskundigen zeggen: “Vraag niet waarom hij iets doms deed. Vraag waarom het voor hem op dat moment logisch was.”',
       recall: [
         {
-          q: 'Bij een onderzoek naar een ongeval valt het begrip lokale rationaliteit. Wat betekent het?',
+          q: 'Een operator haalde een kap weg en raakte gewond. De onderzoeker gaat uit van lokale rationaliteit. Waar begint hij dan mee?',
           hint: 'Achteraf lijkt de keuze vreemd. Wat wist en wilde de persoon zelf op dat moment?',
-          options: ['Mensen doen wat op dat moment voor hen logisch is', 'Een afdeling stelt eigen veiligheidsregels en doelen op', 'Regels worden aangepast aan de lokale en landelijke wet', 'Onderzoek wordt gedaan door lokaal personeel'],
-          answer: 'Mensen doen wat op dat moment voor hen logisch is',
-          why: 'Begrijpen waarom iets logisch was, laat zien wat in het systeem mensen die kant op duwde.',
+          options: ['Begrijpen waarom dat op dat moment logisch leek', 'Nagaan welke regels er voor die operator gelden', 'De kap vergelijken met wat de landelijke wet vraagt', 'De collega’s van die ploeg het onderzoek laten doen'],
+          answer: 'Begrijpen waarom dat op dat moment logisch leek',
+          why: 'Mensen doen wat voor hen op dat moment zinnig is: de lijn liep vast, de haast was groot, het ging altijd goed. Wie dat snapt, ziet wat er in het werk moet veranderen. Anders staat er morgen een ander voor dezelfde keuze.',
         },
         {
           q: 'Na een ongeval zegt een onderzoeker: “Die trilling hadden ze toch moeten opmerken.” Zijn collega noemt dat wijsheid achteraf. Wat bedoelt die collega?',

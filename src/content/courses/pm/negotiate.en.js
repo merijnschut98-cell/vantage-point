@@ -1306,21 +1306,21 @@ export default {
       ],
       "practice": [
         {
-          "q": "Which of these statements are conditional concessions? Select all that apply.",
+          "q": "A client wants you to give something up. You only want to do that if you get something in return. Which sentences fit that? Select all that apply.",
           "kind": "all",
           "options": [
             "I’ll take 3% off the total so we can move on",
             "If you sign today, I can bring the start forward",
-            "If you deliver the data on day one, I’ll work a day less",
+            "If you deliver the data on day one, I’ll charge a day less",
             "I’ll see what I can do and let you know",
             "If you pay in advance, I’ll leave the rate where it is"
           ],
           "answers": [
             "If you sign today, I can bring the start forward",
-            "If you deliver the data on day one, I’ll work a day less",
+            "If you deliver the data on day one, I’ll charge a day less",
             "If you pay in advance, I’ll leave the rate where it is"
           ],
-          "why": "A conditional concession has the form “if you…, then I…”. The discount in one go and the vague “I’ll see what I can do” ask for nothing back."
+          "why": "Such a sentence is called a conditional concession: “if you…, then I…”. The discount in one go and the vague “I’ll see what I can do” ask for nothing back. Then the client learns that asking is enough."
         },
         {
           "q": "In a price talk you give ground step by step. Which explanation goes with which term?",
@@ -3049,16 +3049,16 @@ export default {
       "said": "What you hear in projects: “Thanks for the quick turnaround. Here’s what we can do, and by when.”",
       "recall": [
         {
-          "q": "What is assertiveness?",
+          "q": "A colleague asks whether you will finish his report tonight. You already have plans. Which reaction is assertive?",
           "hint": "Check for each option who gets something out of it, and who gives something up.",
           "options": [
-            "Getting your own way while keeping the other side calm and friendly",
-            "Giving way politely to avoid friction with more senior people",
-            "Pushing your view firmly and steadily until the other side agrees",
-            "Standing up for your view and needs while respecting the other’s"
+            "“How nice of you to ask me! Sanne must be better at this.”",
+            "“Oh, fine then. I’ll move my plans for you.”",
+            "“No. That report is your problem, not mine.”",
+            "“I can’t tonight. Tomorrow at nine I’ll help you.”"
           ],
-          "answer": "Standing up for your view and needs while respecting the other’s",
-          "why": "You say what you think and need, and you listen to the other person too. If you keep giving in politely, nobody knows what you want. If you push until the other agrees, you may get your way, but next time he won’t be keen to help."
+          "answer": "“I can’t tonight. Tomorrow at nine I’ll help you.”",
+          "why": "You stand up for what you need and take the other person into account. If you give in, he does not know it is too much for you. If you snap, he won’t be keen to help you next time. And passing it on sounds friendly, but does not say what you want."
         },
         {
           "q": "In a meeting you calmly said no to an extra job. In the evening you think: “Was I too harsh?” Many people make the same mistake at that point. What is probably going on?",

@@ -96,11 +96,11 @@ export default {
       said: 'Wat engineers zeggen: “We draaien 52 seconden op een takt van 55, dus één slecht uur en we lopen de hele dag achter.”',
       recall: [
         {
-          q: 'Takt is de beschikbare tijd gedeeld door de klantvraag. Welke tijd telt als beschikbare tijd?',
-          options: ['De hele dienst, pauzes en overleg meegerekend', 'De dienst min geplande pauzes en overleg', 'De dienst min geplande pauzes, overleg en verwachte storingen', 'De tijd dat de machines echt draaien'],
-          answer: 'De dienst min geplande pauzes en overleg',
+          q: 'Een dienst duurt 8 uur, met 40 minuten pauze en overleg. Door storingen gaat meestal nog een halfuur verloren. Welke tijd deel je door de klantvraag om de takt te krijgen?',
+          options: ['De volle 8 uur', '8 uur min pauze en overleg', 'Wat overblijft na pauze, overleg en storingen', 'De uren waarin er goede producten uitkwamen'],
+          answer: '8 uur min pauze en overleg',
           hint: 'Welke stops zijn gepland, en welke zijn verrassingen?',
-          why: 'Storingen zijn verliezen die de lijn moet opvangen; ze maken het tempo van de klant niet korter. Takt gebruikt de dienst min wat gepland is.',
+          why: 'Pauzes en overleg zijn gepland, dus in die tijd verwacht niemand productie. Storingen zijn verliezen die de lijn moet opvangen. Trek je ze ook af, dan wordt de takt korter dan de klant vraagt en verstop je het probleem in je rekensom.',
         },
         {
           q: 'De klant bestelt 20% minder. Jullie werken evenveel uren als eerst. Wat gebeurt er met de tijd die er per product beschikbaar is, de takt?',
@@ -130,9 +130,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Doorlooptijd is vooral wachten. Koppel elke plek aan wat daar gebeurt.',
+          q: 'Een onderdeel is vier dagen in de fabriek, terwijl er maar een paar minuten aan wordt gewerkt. Wat gebeurt er op elke plek?',
           kind: 'match',
-          pairs: [['Machine', 'De paar minuten dat er echt aan het stuk wordt gewerkt'], ['Buffer', 'Een kleine voorraad tussen twee stappen'], ['Wachtrij', 'Stuks die wachten voor een drukke machine'], ['Magazijn', 'Klare producten die wachten op verzending']],
+          pairs: [['Machine', 'Hier wordt een paar minuten echt aan het onderdeel gewerkt'], ['Buffer', 'Een kleine voorraad ligt tussen twee stappen'], ['Wachtrij', 'Onderdelen staan te wachten voor een drukke machine'], ['Magazijn', 'Klare producten wachten op verzending']],
           why: 'Alleen de minuten op de machine zijn werk. Buffers, wachtrijen en het magazijn zijn wachten, en samen maken ze de doorlooptijd dagen lang.',
         },
         {
@@ -1416,11 +1416,11 @@ export default {
       said: 'Wat engineers zeggen: “Beschikbaarheid is prima, het zijn de microstops die onze performance slopen. Niemand registreert een vastloper van 30 seconden.”',
       recall: [
         {
-          q: 'Beschikbaarheid is 80%, performance 90% en kwaliteit 95%. Welke uitspraak over de OEE klopt?',
-          options: ['Hij is lager dan alle drie, onder de 80%', 'Hij is het gemiddelde van de drie, ongeveer 88%', 'Hij ligt tussen de beschikbaarheid en de kwaliteit, ergens in het midden', 'Hij is gelijk aan de zwakste van de drie, de beschikbaarheid van 80%'],
-          answer: 'Hij is lager dan alle drie, onder de 80%',
+          q: 'Een machine draait 80% van de tijd, op 90% van zijn snelheid, en 95% van de producten is goed. Wat weet je over de OEE, die deze drie samenneemt?',
+          options: ['Die ligt onder de laagste, dus onder 80%', 'Die is het gemiddelde, ongeveer 88%', 'De drie maten samen geven iets tussen 80% en 95%', 'Die is gelijk aan de laagste van de drie maten'],
+          answer: 'Die ligt onder de laagste, dus onder 80%',
           hint: 'Vermenigvuldig, nooit middelen. Wat doet een getal als je het met een fractie onder de één vermenigvuldigt?',
-          why: 'De drie percentages worden vermenigvuldigd, dus elk verlies komt bovenop de andere: 0,80 × 0,90 × 0,95 is 0,684. Hij komt zelfs onder de zwakste factor uit.',
+          why: 'Je vermenigvuldigt de drie, dus elk verlies komt boven op het vorige. Van de tijd blijft 80% over, daarvan 90%, en daarvan weer 95%. Zo kom je op ruim 68%: lager dan de zwakste van de drie.',
         },
         {
           q: 'Een machine was 400 minuten gepland en maakte 600 goede stuks. Op topsnelheid kost één stuk een halve minuut. Je wilt één score voor alle verlies samen: stilstand, traagheid en foute stuks. Wat deel je door de 400 minuten?',
@@ -2416,9 +2416,9 @@ export default {
           why: 'De stilstand haalt deze machine later gewoon in, dus je verkoopt er niets minder door. Ombouwen is hier dus goedkoper dan het lijkt. Daarom kun je kleinere series maken en minder voorraad houden. Op een volle machine telt de gemiste omzet wel.',
         },
         {
-          q: 'Welke twee kosten trekken bij het kiezen van de seriegrootte tegen elkaar in?',
-          options: ['Materiaalkosten en loonkosten van de serie', 'Kosten van het omstellen en van de voorraad', 'Transportkosten en energiekosten van de serie', 'Afschrijving en verkoopkosten van de serie'],
-          answer: 'Kosten van het omstellen en van de voorraad',
+          q: 'Je kiest hoeveel stuks je maakt voordat je een machine omstelt. Bij een grotere serie daalt de ene kostenpost en stijgt de andere. Welke twee zijn dat?',
+          options: ['Materiaal daalt, loon stijgt', 'Omstellen daalt, voorraad stijgt', 'Transport daalt, energie stijgt', 'Voorraad daalt, omstellen stijgt'],
+          answer: 'Omstellen daalt, voorraad stijgt',
           why: 'Met grote series stel je weinig om, maar ligt er veel voorraad die geld en ruimte kost. Met kleine series is het omgekeerd. Je zoekt dus de grootte waarbij die twee samen het laagst zijn. Materiaal kost per stuk ongeveer even veel, hoe groot de serie ook is.',
         },
         {

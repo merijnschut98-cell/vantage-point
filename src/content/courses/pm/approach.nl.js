@@ -112,7 +112,7 @@ export default {
           why: 'Aan het eind van Define weet iedereen welk probleem je oplost, en dat staat in een projectopdracht. De meting komt in Measure, de geteste oplossing in Improve en het bewezen resultaat in Control.',
         },
         {
-          q: 'Waarom maak je geen planning vóór het probleem is afgesproken?',
+          q: 'Een sponsor wil morgen een planning zien, maar iedereen noemt een ander probleem. Waarom spreek je eerst het probleem af?',
           options: [
             'Een planning kost in het begin te veel tijd en de data ontbreken nog',
             'Je plant dan mogelijk het verkeerde en merkt dat pas laat',
@@ -2628,7 +2628,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Welke twee dingen wijzen op toolwildgroei bij een klant? Kies alle juiste antwoorden.',
+          q: 'Bij een klant staan de projecten in steeds meer verschillende programma’s: toolwildgroei. Aan welke twee dingen herken je dat? Kies alle juiste antwoorden.',
           options: [
             'Een team vervangt zijn oude tool door een nieuwe en sluit de oude af',
             'Na een jaar vier borden en niemand weet welk het plan is',

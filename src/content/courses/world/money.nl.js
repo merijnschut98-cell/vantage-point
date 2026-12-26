@@ -709,7 +709,7 @@ export default {
           id: 'compare',
           title: 'Leningen vergelijken',
           teach: [
-            'Een lage rente kan duur uitvallen door kosten. Het jaarlijks kostenpercentage, JKP, telt rente en kosten samen. Zo kun je leningen vergelijken.\n\nEen weetje voor op een feestje: de rente van DUO op studieschuld hangt aan wat de Nederlandse staat zelf betaalt om te lenen. Na je studie staat ze telkens vijf jaar vast. Voor 2025 stelde DUO het onder de 35-jaarsregels vast op 2,57 procent.',
+            'Een lage rente kan duur uitvallen door kosten. Het jaarlijks kostenpercentage, JKP, telt rente en kosten samen. Zo kun je leningen vergelijken.\n\nEen weetje voor op een feestje: de rente van DUO op studieschuld hangt aan wat de Nederlandse staat zelf betaalt om te lenen. Na je studie staat ze telkens vijf jaar vast. Voor 2027 stelde DUO het onder de 35-jaarsregels vast op 2,70 procent.',
           ],
           why: ['De overheid leent het geld eerst zelf, voordat ze het doorleent. Haar eigen rente is dan de basis voor wat jij betaalt.'],
           simpler: ['Twee telefoonabonnementen met dezelfde maandprijs kunnen anders uitpakken als één van de twee instapkosten vraagt. Je vergelijkt daarom het hele plaatje, niet alleen de maandprijs.'],
@@ -1125,7 +1125,7 @@ export default {
       pre: [
         {
           q: 'Raad eens: de Griekse overheidsschuld, gemeten als deel van de economie, daalde tussen 2020 en 2025 met 64 procentpunten. Wat deed het bedrag van de schuld in euro’s?',
-          hint: 'De breuk heeft twee delen. Welke kan sneller veranderen dan het andere?',
+          hint: 'De breuk heeft twee delen. Welk deel kan sneller veranderen?',
           options: ['De euroschuld werd een derde kleiner', 'De euroschuld werd de helft kleiner', 'Die steeg zelfs een klein beetje', 'De euroschuld verdween bijna'],
           answer: 'Die steeg zelfs een klein beetje',
           why: 'In euro’s ging de schuld van 351 naar 363 miljard. De economie groeide in geld, ook door hogere prijzen, veel harder: van 168 naar 250 miljard.',
@@ -1291,9 +1291,9 @@ export default {
           why: 'Blanchard waarschuwde er zelf voor: lenen kan weer duur worden, en dan weegt de schuld zwaar. In het werk van Reinhart en Rogoff zaten een rekenfout en weggelaten jaren; wie het narekende, vond geen scherpe grens. En bij lage inflatie is het verband tussen geld en prijzen bijna weg.',
         },
         {
-          q: 'Vul in: het omzetten van oude pensioenaanspraken naar het nieuwe stelsel heet ___.',
+          q: 'Je bouwde jaren pensioen op. Nu stapt je fonds over op het nieuwe stelsel, en dat oude pensioen verhuist mee. Welk woord hoort daarbij?',
           kind: 'gap',
-          text: 'Oude aanspraken omzetten: ___.',
+          text: 'Je oude pensioen omzetten naar het nieuwe stelsel heet ___.',
           accept: ['invaren', 'ingevaren'],
           hint: 'Het woord gebruik je normaal voor schepen, niet voor geld.',
           why: 'Bij invaren gaat het pensioen dat je al opbouwde mee naar je eigen deel in het nieuwe stelsel. Gebeurt dat niet, dan blijft dat oude pensioen onder de oude regels staan. Werkgevers en vakbonden beslissen erover.',
@@ -2084,11 +2084,11 @@ export default {
           why: 'Het land betaalt meer voor spullen uit het buitenland dan het aan het buitenland verdient. Dat verschil heet een tekort op de handelsbalans. Het gaat over kopen en verkopen, en is dus iets anders dan een tekort van de overheid.',
         },
         {
-          q: 'Goedkope invoer treft een fabriek in een klein dorp. Waarom hoor je dat verlies vaak luider dan de winst?',
+          q: 'Een dorpsfabriek sluit, omdat haar producten uit het buitenland goedkoper zijn. Kopers in het hele land betalen nu iets minder. Toch hoor je vooral over de sluiting. Waarom?',
           hint: 'Vergelijk hoeveel ieder afzonderlijk merkt.',
-          options: ['Het verlies is opgeteld groter dan de winst van de kopers', 'De winst komt pas na tientallen jaren terecht bij de kopers', 'Weinig mensen verliezen veel en velen winnen een beetje', 'De winst komt terecht bij bedrijven in het buitenland'],
-          answer: 'Weinig mensen verliezen veel en velen winnen een beetje',
-          why: 'Een paar euro voordeel per koper valt niet op, een verloren baan wel. Dat zegt nog niet welke van de twee opgeteld groter is.',
+          options: ['Het verlies is opgeteld groter dan wat de kopers besparen', 'De kopers merken de lagere prijs pas na tientallen jaren', 'Weinig mensen verliezen veel, en veel mensen winnen een beetje', 'Het voordeel komt terecht bij bedrijven in het buitenland'],
+          answer: 'Weinig mensen verliezen veel, en veel mensen winnen een beetje',
+          why: 'Een paar euro voordeel per koper valt niet op en niemand belt er een krant over. Wie zijn baan verliest, merkt dat elke dag, en het hele dorp ziet het. Dat zegt nog niet welke van de twee opgeteld groter is.',
         },
       ],
       situation: {
@@ -2295,7 +2295,7 @@ export default {
           id: 'shock',
           title: 'Eén schip in de weg',
           teach: [
-            'In maart 2021 liep het containerschip Ever Given vast in het Suezkanaal. Zes dagen lang kon er niets door. Door dat kanaal gaat ongeveer 12 procent van de wereldhandel.\n\nEen toeleveringsketen is zo sterk als zijn smalste stuk. Bij weinig voorraad voel je een vertraging snel: de lijn staat stil voor een onderdeel van een paar euro.',
+            'In maart 2021 liep het containerschip Ever Given vast in het Suezkanaal. Zes dagen lang kon er niets door. Door dat kanaal ging toen ongeveer 12 procent van de wereldhandel.\n\nEen toeleveringsketen is zo sterk als zijn smalste stuk. Bij weinig voorraad voel je een vertraging snel: de lijn staat stil voor een onderdeel van een paar euro.',
           ],
           why: ['Schakels hangen achter elkaar. Valt er één uit en is er geen omweg of buffer, dan wacht de rest mee.'],
           simpler: ['Denk aan een file op de enige brug van de stad. Iedereen erachter wacht, ook wie maar een klein stukje verder moet zijn.'],
@@ -2364,15 +2364,15 @@ export default {
           why: 'Zonder buffer en zonder tweede adres wacht de hele lijn op het kleinste onderdeel. Een nieuwe leverancier keuren kost tijd.',
         },
         {
-          q: 'Een fabriek krijgt een onderdeel van één leverancier in Azië en is bang dat de levering een keer stokt. Ze bekijkt drie maatregelen. Koppel elke maatregel aan wat die oplevert.',
+          q: 'Een fabriek krijgt een onderdeel van één leverancier in Azië en is bang dat de levering stokt. Ze bekijkt drie maatregelen. Welk gevaar blijft bij elke maatregel over?',
           kind: 'match',
-          hint: 'Vraag per maatregel welk probleem hij kleiner maakt.',
+          hint: 'Stel je bij elke maatregel voor dat hij al genomen is. Wat kan er dan nog misgaan?',
           pairs: [
-            ['Vier weken extra voorraad', 'Tijd om een storing uit te zitten'],
-            ['Een tweede leverancier keuren', 'Een ander adres als de eerste wegvalt'],
-            ['Het onderdeel in Polen laten maken', 'Een kortere weg en minder lang onderweg'],
+            ['Vier weken extra voorraad', 'Een storing van drie maanden'],
+            ['Een tweede leverancier, ook in Azië', 'Een zeeroute die voor allebei dichtgaat'],
+            ['Alles in één fabriek in Polen laten maken', 'Een staking in die ene fabriek'],
           ],
-          why: 'Met extra voorraad werk je vier weken door terwijl de levering stilligt. Een tweede leverancier neemt het over als de eerste wegvalt. Polen verkort de reis, maar met één fabriek daar blijf je kwetsbaar. Geen van de drie helpt tegen alles.',
+          why: 'Met vier weken voorraad werk je vier weken door, maar daarna sta je stil. Een tweede leverancier neemt het over als de eerste wegvalt, tenzij ze allebei over dezelfde zee leveren. Polen verkort de reis, maar je hangt nog van één fabriek af. Geen van de drie helpt tegen alles.',
         },
         {
           q: 'Een schroefje kost bijna niets, maar je fabriek staat stil zonder en er is maar één leverancier. Kraljic deelt inkoop in vakken in, naar belang voor de winst en risico van levering. In welk vak hoort het schroefje, en wat doe je?',
@@ -2406,9 +2406,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Vul in: productie terughalen naar het eigen land heet ___.',
+          q: 'Een fietsenmaker liet zijn frames jaren in Azië maken. Na een crisis in het transport haalt hij dat werk terug naar Nederland. Hoe heet dat?',
           kind: 'gap',
-          text: 'Terug naar eigen land: ___.',
+          text: 'Productie terughalen naar je eigen land heet ___.',
           accept: ['reshoring', 're-shoring', 'herlokalisatie'],
           hint: 'Een Engels woord met het voorvoegsel voor terug.',
           why: 'Reshoring is terug naar eigen land; nearshoring is dichtbij, friendshoring bij bondgenoten.',
@@ -2577,9 +2577,9 @@ export default {
           q: 'Een regering denkt erover de uitvoer van een machine naar een bepaald land te verbieden. Welke vragen helpen om te wegen of dat verstandig is? Kies alle juiste.',
           kind: 'all',
           hint: 'Denk aan werking, tegenzetten en kosten.',
-          options: ['Kan de ander zelf een alternatief bouwen', 'Staat de machine op de prijslijst van de fabrikant', 'Kan de ander met iets anders terugslaan', 'Doen bondgenoten met het verbod mee'],
-          answers: ['Kan de ander zelf een alternatief bouwen', 'Kan de ander met iets anders terugslaan', 'Doen bondgenoten met het verbod mee'],
-          why: 'De vragen over alternatieven, tegenzetten en bondgenoten bepalen of het verbod werkt en wat het kost. De prijslijst zegt daar weinig over.',
+          options: ['Kan dat land zelf zo’n machine bouwen?', 'Wie heeft de machine ooit uitgevonden?', 'Kan dat land met iets anders terugslaan?', 'Doen bondgenoten mee met het verbod?'],
+          answers: ['Kan dat land zelf zo’n machine bouwen?', 'Kan dat land met iets anders terugslaan?', 'Doen bondgenoten mee met het verbod?'],
+          why: 'Kan dat land de machine zelf bouwen of bij een bondgenoot kopen, dan houdt het verbod weinig tegen. Slaat het terug, bijvoorbeeld met grondstoffen, dan kost het je eigen land geld. Wie de machine ooit uitvond, zegt niets over wat het verbod nu doet.',
         },
       ],
       situation: {

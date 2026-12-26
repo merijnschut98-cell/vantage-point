@@ -259,6 +259,10 @@ test('data that would draw something false is refused with a clear message', asy
   await wrong('pm.analyse.choose.matrix', (d) => ({ rows: [{ cells: d.rows[0].cells.slice(0, 2) }] }), /cells/);
 });
 
+test('a model card has no perspective of its own: Chrome painted the back askew after the turn', () => {
+  assert.match(fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8'), /\n\.fc\.mc \{[^}]*perspective: none;/);
+});
+
 test('the drawing files stay small', () => {
   for (const f of ['modelshapes', 'modelscenes', 'modelcharts', 'modellean']) assert.ok(fs.statSync(new URL(`../src/ui/${f}.js`, import.meta.url)).size <= 25 * 1024, f);
 });

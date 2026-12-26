@@ -525,10 +525,10 @@ export default {
       title: 'What a baseline is',
       pre: [
         {
-          q: 'Your charter says the time to a connection quote must fall to a target value. A colleague wants to start the changes in week 1 and “measure how much better it got” at the end. What is the problem?',
-          options: ['Without a baseline measured first, there is nothing to compare the end result with', 'The metric should be chosen after the changes, once you know what has improved most', 'A baseline is needed when the sponsor asks for one', 'The changes must wait until Analyse has found the causes'],
-          answer: 'Without a baseline measured first, there is nothing to compare the end result with',
-          why: 'The result is the difference between before and after, so the before must be measured first, in the same way. Choosing the metric afterwards invites picking whatever looks best, and the causes belong to Analyse, not to the start of the baseline.',
+          q: 'Making a quote takes too long. The causes are known, and a colleague starts on the solutions on Monday. He will not measure how long a quote takes until the end. What goes wrong?',
+          options: ['He will not know how much faster it has become', 'He picks too early what to measure: more may improve', 'He may not measure yet: the sponsor did not ask', 'He should measure quotes halfway: that is the fairest'],
+          answer: 'He will not know how much faster it has become',
+          why: 'An improvement is the difference between before and after, and he will have just the figure from after. So measure before you start: the baseline. Halfway the work has already changed, so the gain looks smaller. If you choose afterwards what to measure, you soon pick the nicest figure.',
         },
       ],
       parts: [
@@ -1226,13 +1226,13 @@ export default {
       ],
       practice: [
         {
-          q: 'You explain Little’s law to a team leader. Match each term to its description.',
+          q: 'Requests are under way for weeks. With Little’s law you show a team leader why. What does each term you use mean?',
           kind: 'match',
           pairs: [
             ['Little’s law', 'Lead time is work in progress divided by throughput'],
-            ['Work in progress', 'Items that have started and are not finished'],
-            ['Throughput', 'Items finished per period'],
-            ['Stable process', 'Condition: averages over the same period, the same items'],
+            ['Work in progress', 'Requests that were started and are not finished yet'],
+            ['Throughput', 'How many requests get finished per week'],
+            ['Stable process', 'About as much work comes in as gets finished'],
           ],
           why: 'An example: 40 requests are under way and 10 are finished per week. Then a request takes 4 weeks on average. If you have fewer running at once, that gets shorter. The sum works when about as many come in as get finished.',
         },
@@ -1970,10 +1970,10 @@ export default {
       said: 'What you hear on projects: “The supplier’s own dashboard says 98%. Why would we not use it?”',
       recall: [
         {
-          q: 'You doubt whether a measuring device measures correctly. Finding out stops the line for two days and costs about 4,000 euro. A decision rests on the measurements that costs 200,000 euro if wrong. What do you advise?',
-          options: ['Do not check: the device is calibrated yearly and can therefore be trusted', 'Do check: 4,000 euro is little against a mistake of 200,000 euro', 'Check the measuring devices of the whole plant in one go', 'Do not check, unless the sponsor expressly asks for it'],
-          answer: 'Do check: 4,000 euro is little against a mistake of 200,000 euro',
-          why: 'The check is small compared with what a wrong decision costs. Calibration says that the device is set correctly, not that it measures this part well. Checking the whole plant goes far beyond what this decision needs.',
+          q: 'A decision worth 200,000 euros rests on measurements. You doubt whether the instrument measures this part well. A test costs 4,000 euros. The supplier says: “It was calibrated just last month.” What do you advise?',
+          options: ['Do not test: an instrument that has just been calibrated measures well', 'Do test: after calibration it can still measure this part badly', 'First test the instruments of the whole plant in one go', 'Take the decision first, and test if something goes wrong'],
+          answer: 'Do test: after calibration it can still measure this part badly',
+          why: 'Calibration is done with a fixed reference piece: it says the instrument is set correctly, not that different people measure this part well with it. The test (a measurement system analysis, MSA) is cheap next to a wrong decision of 200,000 euros. Testing afterwards no longer helps, and the whole plant goes far beyond what this decision needs.',
         },
         {
           q: 'A supplier’s on-time dashboard was set up to work out the bonuses of their drivers. Your sponsor wants to put its figure in the business case. What do you advise?',

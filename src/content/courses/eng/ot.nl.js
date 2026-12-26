@@ -155,19 +155,19 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk ISA-95-niveau aan de tijdschaal waarop het werkt.",
+          "q": "In een fabriek beslissen drie soorten systemen, elk op een eigen tempo. Welke tijdschaal past bij welk systeem?",
           "kind": "match",
           "pairs": [
             [
-              "Niveau 4: het ERP",
+              "Het bedrijfssysteem (ERP), niveau 4",
               "Maanden, weken en dagen"
             ],
             [
-              "Niveau 3: het MES",
+              "Het productiesysteem (MES), niveau 3",
               "Dagen, diensten, uren, minuten en seconden"
             ],
             [
-              "Niveau 1 en 2: sensoren en PLC",
+              "Sensoren en besturing (PLC), niveau 1 en 2",
               "Seconden en fracties van seconden"
             ]
           ],
@@ -558,12 +558,12 @@ export default {
           "q": "Een leverancier zegt dat zijn productiesysteem (MES) “alles doet”. Welke vraag laat zien wat je echt krijgt?",
           "options": [
             "Hoeveel andere sites dit pakket nu al in de dagelijkse productie gebruiken",
-            "Welke werkgebieden, zoals kwaliteit en onderhoud, standaard zijn en welke maatwerk",
+            "Welke onderdelen, zoals kwaliteit, erin zitten en welke je apart laat bouwen",
             "Op welke database en welk besturingssysteem het pakket moet draaien",
             "Hoeveel merken PLC’s het pakket kan uitlezen op de fabrieksvloer"
           ],
-          "answer": "Welke werkgebieden, zoals kwaliteit en onderhoud, standaard zijn en welke maatwerk",
-          "why": "ISA-95 kent vier werkgebieden: productie, kwaliteit, onderhoud en voorraad. Pakketten zijn vaak sterk in productie en zwak in de rest, dus vraag je per gebied."
+          "answer": "Welke onderdelen, zoals kwaliteit, erin zitten en welke je apart laat bouwen",
+          "why": "Productiepakketten zijn vaak sterk in het volgen van orders en zwak in kwaliteit, onderhoud en voorraad. Vraag dus per gebied: zit het er al in, of moet het nog gebouwd worden? Maatwerk kost extra en moet bij elke update opnieuw worden getest. Hoeveel klanten het pakket hebben, zegt daar niets over."
         }
       ],
       "practice": [
@@ -737,15 +737,15 @@ export default {
         },
         {
           hint: 'De fabriek leunt nu voor veel werk op één cloud. Welk nieuw risico geeft dat, en hoe zou je daar een getal op zetten?',
-          "q": "Een groep verbindt alle fabrieken met één cloud. Wat betekent site-autonomie voor een fabriek in die groep?",
+          "q": "Een bedrijf laat al zijn fabrieken op één centrale cloud werken. Het wil per fabriek acht uur site-autonomie. Wat vraagt het daarmee?",
           "options": [
-            "Hoe lang een site zonder centrale systemen draait",
-            "Een site kiest zelf een eigen MES-leverancier",
-            "Een site heeft een eigen IT-afdeling en eigen budget",
-            "Een site mag zelf beslissen over beveiligingsregels"
+            "Dat een fabriek acht uur kan doorwerken zonder de cloud",
+            "Dat een fabriek acht uur per dag eigen mensen op IT heeft",
+            "Dat een storing in de cloud binnen acht uur is verholpen",
+            "Dat een fabriek acht uur aan gegevens zelf mag beheren"
           ],
-          "answer": "Hoe lang een site zonder centrale systemen draait",
-          "why": "Valt de verbinding met de cloud weg, dan wil je weten of de fabriek nog uren kan doorwerken of meteen stilstaat. Dat spreek je vooraf af, bijvoorbeeld acht uur, want het bepaalt welke systemen je ter plekke moet hebben. Met een eigen leverancier of eigen budget heeft het niets te maken."
+          "answer": "Dat een fabriek acht uur kan doorwerken zonder de cloud",
+          "why": "Valt de verbinding weg, dan mag de lijn niet meteen stilstaan. Die acht uur bepaalt welke systemen je in de fabriek zelf moet hebben, zoals een plek waar orders en recepten klaarstaan. Hoe snel de cloud wordt hersteld is een andere afspraak, met de aanbieder."
         },
         {
           "q": "Een fabriek zet haar productiesysteem in de cloud. In de fabriek zelf blijft één computer staan, tussen de machines en de cloud: de edge-laag. Waarvoor is die vooral?",
@@ -996,7 +996,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk systeem aan de taak bij een order.",
+          "q": "Een klant bestelt 5.000 doppen voor vrijdag. Vier systemen werken aan die order. Welke taak heeft elk?",
           "kind": "match",
           "pairs": [
             [
@@ -1005,18 +1005,18 @@ export default {
             ],
             [
               "Het MES",
-              "Verdeelt het werk over lijnen en diensten"
+              "Verdeelt de order over lijnen en diensten"
             ],
             [
               "SCADA",
-              "Bewaakt de installatie"
+              "Laat in de controlekamer zien of alles goed loopt"
             ],
             [
               "De PLC",
-              "Stuurt de machine"
+              "Laat de machine bewegen"
             ]
           ],
-          "why": "De taken lopen van klant naar machine. Het ERP weet dat een klant vrijdag 5.000 doppen wil. Het MES geeft die order aan een lijn en een dienst. De PLC laat de machine bewegen, en op SCADA ziet iemand in de controlekamer of alles goed loopt."
+          "why": "De order gaat van klant naar machine. Het ERP kent de afspraak met de klant. Het MES maakt er werk van voor een lijn en een dienst. De PLC stuurt de motoren en kleppen, honderden keren per minuut. En met SCADA kijkt een mens mee en grijpt in als het moet."
         }
       ],
       "situation": {
@@ -1202,11 +1202,11 @@ export default {
       ],
       "practice": [
         {
-          "q": "Zet deze stappen in de volgorde waarin ze gebeuren als een order omhoog wordt gemeld.",
+          "q": "Een lijn maakt een order van 5.000 stuks. Hoe komen die stuks in de voorraad van het bedrijfssysteem (ERP)? Zet de stappen op volgorde.",
           "kind": "order",
           "items": [
-            "De PLC telt de stuks",
-            "Het MES verzamelt tellingen, afkeur en stilstand",
+            "De besturing van de machine (PLC) telt de stuks",
+            "Het productiesysteem (MES) verzamelt tellingen, afkeur en stilstand",
             "Het MES stuurt een terugmelding naar het ERP",
             "Het ERP boekt de goederenontvangst"
           ],
@@ -1377,15 +1377,15 @@ export default {
           "why": "Stond teller 1 op 500 en twee minuten later op 540, dan zijn het 40 stuks, ook als je de stand ertussen mist. Teller 2 is dan al teruggezet, dus de stuks van de gemiste minuut zijn weg. Een doorlopende teller heet cumulatief; ook die begint ooit weer bij nul."
         },
         {
-          "q": "Een MES ontvangt een waarde van een PLC. Welk tijdstip heet de brontijdstempel van die waarde?",
+          "q": "Het netwerk valt tien minuten uit. Daarna krijgt het productiesysteem (MES) alsnog de meting van 10.00 uur. Bij welke tijd hoort die in de grafiek?",
           "options": [
-            "Het moment waarop het MES de waarde in de database zet",
-            "Het moment waarop de operator de waarde op de HMI bevestigt",
-            "Het moment waarop PLC of sensor de waarde vastlegde",
-            "De tijd die op de klok in de controlekamer staat"
+            "De tijd waarop het MES hem opsloeg",
+            "De tijd waarop een operator hem bevestigde",
+            "De tijd waarop de sensor hem vastlegde",
+            "De tijd waarop het netwerk weer werkte"
           ],
-          "answer": "Het moment waarop PLC of sensor de waarde vastlegde",
-          "why": "Valt het netwerk tien minuten uit, dan komt de waarde pas later aan. Gebruik je de aankomsttijd, dan lijkt de machine op het verkeerde moment te hebben stilgestaan. Met de tijd van de bron klopt de grafiek ook na zo’n storing. De klokken moeten dan wel gelijk lopen."
+          "answer": "De tijd waarop de sensor hem vastlegde",
+          "why": "Die tijd heet de brontijdstempel. Neem je de aankomsttijd, dan lijkt de machine tien minuten later te hebben stilgestaan dan in het echt. De klokken van de besturing (PLC) en het MES moeten dan wel gelijk lopen."
         },
         {
           "q": "Een PLC meldt een stuk aan het MES en wacht op bevestiging. Wat voorkomt zo’n handshake tussen PLC en MES?",
@@ -1568,21 +1568,21 @@ export default {
       "said": "Wat de SAP-consultant zegt: “Het ERP rekent met wat teruggemeld is. Als het MES niets stuurt, kan ik niets boeken.”",
       "recall": [
         {
-          "q": "Het productiesysteem (MES), het bedrijfssysteem (ERP) of de koppeling ertussen kan uitvallen. Wat hoort in een plan daarvoor? Kies alle juiste antwoorden.",
+          "q": "In een fabriek meldt het productiesysteem (MES) aan het bedrijfssysteem (ERP) wat er gemaakt is. Elk systeem kan uitvallen, en berichten kunnen blijven hangen. Wat hoort in een plan daarvoor? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "De stuks een voor een naar het ERP sturen",
-            "Het MES bewaart terugmeldingen als het ERP plat ligt en stuurt ze later",
-            "Het MES mag de stamdata in de koppeling herschrijven als die afwijkt",
-            "Een papieren of lokale terugval als het MES plat ligt",
-            "Een foutwachtrij die iemand dagelijks bekijkt"
+            "Het MES stuurt elk gemaakt stuk apart naar het ERP",
+            "Ligt het ERP plat, dan bewaart het MES de berichten voor later",
+            "Wijken artikelen in het ERP af, dan past het MES ze daar aan",
+            "Ligt het MES plat, dan schrijft de vloer op papier verder",
+            "Iemand kijkt elke dag welke berichten zijn blijven hangen"
           ],
           "answers": [
-            "Het MES bewaart terugmeldingen als het ERP plat ligt en stuurt ze later",
-            "Een papieren of lokale terugval als het MES plat ligt",
-            "Een foutwachtrij die iemand dagelijks bekijkt"
+            "Ligt het ERP plat, dan bewaart het MES de berichten voor later",
+            "Ligt het MES plat, dan schrijft de vloer op papier verder",
+            "Iemand kijkt elke dag welke berichten zijn blijven hangen"
           ],
-          "why": "Een goed plan bewaart berichten zolang een systeem uitvalt, geeft de vloer een terugval en zet vastgelopen berichten waar iemand kijkt. Elk stuk apart sturen of beide systemen stamdata laten wijzigen maakt het erger."
+          "why": "Zo raakt er niets kwijt en kan de vloer doorwerken. De lijst met vastgelopen berichten heet een foutwachtrij: kijkt niemand erin, dan lopen de systemen ongemerkt uiteen. Elk stuk apart melden geeft veel meer berichten die kunnen vastlopen. Artikelgegevens wijzig je in één systeem, meestal het ERP. Anders weet niemand welke kloppen."
         },
         {
           "q": "De stuklijst (welke materialen) en de routing (welke bewerkingen) van een product staan in meer dan één systeem. In welk systeem hoor je een wijziging meestal te doen, zodat de rest volgt?",
@@ -2008,15 +2008,15 @@ export default {
           "why": "De basisstandaard regelt hoe gegevens reizen, maar niet hoe je de matrijstemperatuur noemt. Voor spuitgieten staat dat in EUROMAP 77. Houden twee bouwers zich daaraan, dan kun je hun machines op dezelfde manier uitlezen. Vraag er dus naar bij het kopen."
         },
         {
-          "q": "Een machine en het productiesysteem wisselen al maanden gegevens uit via OPC UA, een standaard voor machinedata. Ze bewijzen aan elkaar wie ze zijn met een digitaal certificaat. Vandaag stopt de verbinding, terwijl niemand iets wijzigde. Wat controleer je het eerst?",
+          "q": "Een machine en het productiesysteem wisselen al maanden beveiligd gegevens uit via OPC UA, een standaard voor machinedata. Vandaag weigeren ze de verbinding. Niemand heeft iets gewijzigd en het netwerk werkt. Wat controleer je het eerst?",
           "options": [
-            "Of de machine meer stuks maakte dan gepland",
-            "Of de machine een nieuwere kabel nodig heeft",
-            "Of de einddatum van het certificaat voorbij is",
-            "Of de standaard intussen een nieuwe versie kreeg"
+            "Of de machine te veel gegevens tegelijk verstuurt",
+            "Of het wachtwoord van het productiesysteem nog klopt",
+            "Of een digitaal certificaat intussen is verlopen",
+            "Of er intussen een nieuwere versie van OPC UA is"
           ],
-          "answer": "Of de einddatum van het certificaat voorbij is",
-          "why": "Een certificaat geldt tot een vaste datum, net als een paspoort. Daarna vertrouwen de twee elkaar niet meer en weigeren ze de verbinding, ook al is er niets veranderd. Zet die datum in de onderhoudsplanning. Een nieuwe versie van de standaard laat een bestaande verbinding gewoon werken."
+          "answer": "Of een digitaal certificaat intussen is verlopen",
+          "why": "Met een certificaat bewijzen de twee aan elkaar wie ze zijn. Het geldt tot een vaste datum, net als een paspoort. Daarna weigeren ze de verbinding, ook al is er niets veranderd. Zet die datum dus in de onderhoudsplanning. Een nieuwe versie van de standaard laat een bestaande verbinding gewoon werken."
         },
         {
           hint: 'Vergelijk elke minuut vragen of er post is met een bel aan de deur. Wat scheelt dat?',
@@ -2730,7 +2730,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elke partij aan de taak rond de lijn.",
+          "q": "Een lijn heeft een storing en jij zoekt wie je moet bellen. Waar zorgt elke partij voor?",
           "kind": "match",
           "pairs": [
             [

@@ -1306,21 +1306,21 @@ export default {
       ],
       "practice": [
         {
-          "q": "Welke van deze uitspraken zijn voorwaardelijke concessies? Kies alle juiste antwoorden.",
+          "q": "Een klant wil dat je iets toegeeft. Dat wil je alleen doen als je er iets voor terugkrijgt. Welke zinnen passen daarbij? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Ik haal 3% van het totaal af, dan komen we verder",
             "Als jullie vandaag tekenen, kan ik de start naar voren halen",
-            "Als jullie de data op dag één leveren, werk ik een dag korter",
+            "Als jullie de data op dag één leveren, reken ik een dag minder",
             "Ik kijk wat ik kan doen en laat het je weten",
             "Als jullie vooraf betalen, laat ik het tarief staan"
           ],
           "answers": [
             "Als jullie vandaag tekenen, kan ik de start naar voren halen",
-            "Als jullie de data op dag één leveren, werk ik een dag korter",
+            "Als jullie de data op dag één leveren, reken ik een dag minder",
             "Als jullie vooraf betalen, laat ik het tarief staan"
           ],
-          "why": "Een voorwaardelijke concessie heeft de vorm “als jij…, dan ik…”. De korting in één keer en het vage “ik kijk wat ik kan doen” vragen niets terug."
+          "why": "Zo’n zin heet een voorwaardelijke concessie: “als jij…, dan ik…”. De korting in één keer en het vage “ik kijk wat ik kan doen” vragen niets terug. Dan leert de klant dat vragen genoeg is."
         },
         {
           "q": "In een prijsgesprek geef je stap voor stap iets toe. Welke uitleg hoort bij welk begrip?",
@@ -3049,16 +3049,16 @@ export default {
       "said": "Wat je hoort in projecten: “Dank voor de snelle reactie. Dit is wat we kunnen doen, en wanneer.”",
       "recall": [
         {
-          "q": "Wat is assertiviteit?",
+          "q": "Een collega vraagt of jij vanavond zijn rapport afmaakt. Jij hebt al plannen. Welke reactie is assertief?",
           "hint": "Kijk bij elke optie wie er iets aan overhoudt, en wie iets inlevert.",
           "options": [
-            "Je eigen zin krijgen en tegelijk de ander rustig en vriendelijk houden",
-            "Beleefd toegeven om wrijving met mensen die hoger staan te vermijden",
-            "Je mening stevig en volhardend doordrukken tot de ander instemt",
-            "Opkomen voor je mening en behoeften en die van de ander respecteren"
+            "“Wat leuk dat je mij vraagt! Sanne is hier vast beter in.”",
+            "“Nou, goed dan. Ik verzet mijn plannen wel voor je.”",
+            "“Nee. Dat rapport is jouw probleem, niet het mijne.”",
+            "“Vanavond kan ik niet. Morgen om negen uur help ik je.”"
           ],
-          "answer": "Opkomen voor je mening en behoeften en die van de ander respecteren",
-          "why": "Je zegt wat je vindt en wat je nodig hebt, en je luistert ook naar de ander. Geef je steeds beleefd toe, dan weet niemand wat jij wilt. Druk je door tot de ander instemt, dan krijg je misschien je zin, maar werkt hij de volgende keer niet graag mee."
+          "answer": "“Vanavond kan ik niet. Morgen om negen uur help ik je.”",
+          "why": "Je komt op voor wat jij nodig hebt en houdt rekening met de ander. Geef je toe, dan weet hij niet dat het je te veel is. Snauw je, dan helpt hij jou de volgende keer niet graag. En doorschuiven klinkt vriendelijk, maar zegt niet wat jij wilt."
         },
         {
           "q": "In een overleg zei je rustig nee tegen een extra klus. ’s Avonds denk je: “Was ik niet te hard?” Veel mensen vergissen zich dan op dezelfde manier. Wat is er waarschijnlijk aan de hand?",

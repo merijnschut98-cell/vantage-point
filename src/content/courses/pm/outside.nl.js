@@ -109,10 +109,10 @@ export default {
       "said": "Wat je hoort in projecten: “Jij bent toch geen engineer? Hoe ga jij dit dan leiden?”",
       "recall": [
         {
-          "q": "Waar is de projectleider eigenaar van als de inhoud buiten zijn vak ligt?",
+          "q": "Je leidt een project met experts uit een vak dat je niet kent. Waar ben jij dan eigenaar van?",
           "options": [
             "Het proces: wie wat beslist, wanneer, en hoe voortgang zichtbaar wordt",
-            "De technische oplossing, want hij staat uiteindelijk voor het resultaat in",
+            "De technische oplossing, want jij staat voor het resultaat in",
             "De planning en de rapportage, terwijl de experts de besluiten nemen",
             "De technische reviews, zodat de kwaliteit onafhankelijk getoetst wordt"
           ],
@@ -2142,15 +2142,15 @@ export default {
           "why": "Of een berekening klopt, kun je niet zien. Wel of de machine doet wat was afgesproken, en of een andere vakman het werk heeft nagekeken. Vraag dus wie dat was en wanneer. Een mooi cv zegt iets over vroeger, niet over dit werk."
         },
         {
-          "q": "Wat is het vier-ogenprincipe?",
+          "q": "Een expert heeft de besturing van een machine geschreven. Jij vraagt om het vier-ogenprincipe. Wat moet er dan gebeuren?",
           "hint": "De naam telt lichaamsdelen. Vertaal dat naar mensen en hun taken.",
           "options": [
-            "Belangrijk werk wordt gecontroleerd door een tweede bevoegde persoon",
-            "Kritische onderdelen worden bij twee leveranciers gekocht",
-            "Het project heeft twee leiders die de rol delen",
-            "Experts werken samen met een junior medewerker die over hun schouder meekijkt"
+            "Een tweede bevoegde persoon controleert het werk",
+            "Een tweede leverancier levert dezelfde besturing",
+            "Een tweede projectleider beslist voortaan mee",
+            "Een junior kijkt bij de expert over de schouder mee"
           ],
-          "answer": "Belangrijk werk wordt gecontroleerd door een tweede bevoegde persoon",
+          "answer": "Een tweede bevoegde persoon controleert het werk",
           "why": "Je leest makkelijk over je eigen fout heen, omdat je weet wat er had moeten staan. Een ander ziet hem wel. Die moet het vak wel kennen: een junior die meekijkt, leert ervan, maar mist misschien juist de fout die ertoe doet."
         },
         {
@@ -3147,7 +3147,7 @@ export default {
           "why": "Je kunt het niet controleren, en het laatste deel van het werk duurt meestal het langst. Daardoor lijkt het werk juist verder dan het is."
         },
         {
-          "q": "Wanneer telt een mijlpaal als af?",
+          "q": "Een expert bouwt iets wat jij niet kunt beoordelen. In je planning staat een mijlpaal voor vrijdag. Wanneer zet je die op af?",
           "options": [
             "Als de verantwoordelijke expert zegt dat hij af is",
             "Als de geplande datum voorbij is zonder gemelde problemen",
@@ -3910,15 +3910,15 @@ export default {
           "why": "Met één regel zoek je het tijdens een overleg snel op. Het voorbeeld laat zien hoe het woord in jouw project voorkomt. Een definitie uit een norm is precies, maar vaak zo lang en technisch dat je er weinig aan hebt als je het vak nog niet kent."
         },
         {
-          "q": "Waarom vraag je een expert je tekening van het systeem te verbeteren?",
+          "q": "Je bent nieuw in een project en tekent hoe jij denkt dat het systeem werkt. Een expert zet met een rode pen strepen in je tekening. Waarom leer je daar meer van dan van zijn uitleg?",
           "options": [
-            "Om de expert te laten zien dat je je huiswerk deed",
-            "Om de tekening als officieel projectdocument te laten aftekenen",
-            "Omdat experts graag over hun vak vertellen",
-            "Omdat zijn verbeteringen laten zien wat je verkeerd begreep"
+            "De expert ziet dat je je best doet en vertelt meer",
+            "Je hebt daarna een officiële tekening van het systeem",
+            "Je hoeft de documenten daarna niet meer te lezen",
+            "Je ziet meteen wat je verkeerd had begrepen"
           ],
-          "answer": "Omdat zijn verbeteringen laten zien wat je verkeerd begreep",
-          "why": "Je tekent wat je denkt dat er gebeurt. Zet de expert er een streep door, dan zie je meteen waar je het mis had. Dat kost hem een paar minuten. Vraag je hem om uitleg, dan knik je misschien en merk je niet dat je iets verkeerd begrijpt."
+          "answer": "Je ziet meteen wat je verkeerd had begrepen",
+          "why": "Je tekent wat je denkt dat er gebeurt. Zet de expert er een streep door, dan zie je waar je het mis had. Luister je alleen naar zijn uitleg, dan knik je misschien en merk je niet dat je iets verkeerd begrijpt. En een tekening nakijken kost hem maar een paar minuten."
         },
         {
           "q": "Je begint aan een project in een vak dat je niet kent. Wat is een klassieke fout bij het leren daarvan?",

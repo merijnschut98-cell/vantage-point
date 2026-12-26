@@ -250,3 +250,18 @@ With this list you skip step 1 for pm.measure and give the ids to `show-question
 ### The cold sample of 25 December
 
 200 questions (seed 20261225) from all modules but the last six: 177 clear, 16 on a second reading, 7 vague. Lesson questions 13 percent not clear, test banks 6 percent. What is left: short questions without a scene, "Wat zeg je?" without a goal, options with a word the question never introduced. Round three goes after those.
+
+### Rounds three and four, and the samples after them (25 and 26 December)
+
+| Sample | Lessons not clear | Banks not clear | All 200 clear |
+|---|---|---|---|
+| 1, after round two (seed 20261225) | 13% | 6% | 88% |
+| 2, after round three (seed 20261226) | 11% | 18% | 87% |
+| 3, after round four (seed 20261227) | 6% | 34% | 87% |
+
+Fifty bank questions per sample is few, and each sample has another reader, so read the bank column as "clearly behind", not as a trend.
+
+- Round three read broadly and gave no measurable gain. Round four went only where sample 2 pointed: the five grid modules (one in three not clear, then 5 of 60) and 1,120 very short questions (287 rewritten).
+- So: measure first, find the weak group, repair that group, measure again. Do not read everything once more.
+- What is left sits in the banks. Their cards hold 85 to 105 words on average, against 50 to 65 in the banks that read well. Rewriting sentences does not help there; the card has to become smaller. A pilot with five banks (power, reliability, fluids, joining, machining) is compared blind with the old version before the others follow.
+- Replacing a technical term by a plain word goes too far for a learner who works with engineers. The term stays, with the plain meaning beside it once.

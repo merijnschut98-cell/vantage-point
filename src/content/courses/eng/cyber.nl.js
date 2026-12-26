@@ -116,7 +116,7 @@ export default {
             "De veiligheid van de operators aan de lijn"
           ],
           "answer": "De beschikbaarheid van gegevens en systemen",
-          "why": "Het systeem werkt niet als je het nodig hebt: dat is een beschikbaarheidsprobleem, het meest gevreesde gevolg in fabrieken."
+          "why": "De gegevens zijn er nog, maar niemand kan erbij, en daardoor stopt het werk. Dat is beschikbaarheid. Vertrouwelijkheid is geraakt als iemand de orders kan lezen, integriteit als iemand ze ongemerkt verandert. In een fabriek is stilstand vaak het duurst, dus daar begint het gesprek over beveiliging meestal."
         },
         {
           "q": "Een leverancier biedt een bewakingsdienst voor de fabriek aan, met een jaarprijs die ver onder de schade van één ransomwarestop ligt. Een collega zegt: “Dan verdient die zichzelf terug.” Wat is het juiste antwoord?",
@@ -164,7 +164,7 @@ export default {
           "why": "Begin bij de lijn, niet bij de techniek. Eerst weet je welke systemen hem stilleggen, dan wat een uur kost, en dan hoe groot de kans is. Samen vormen kosten en kans het risico. Pas dan zie je of een maatregel van € 50.000 veel of weinig is voor wat hij voorkomt."
         },
         {
-          "q": "Welke van deze zijn zwakke plekken (kwetsbaarheden) en geen dreigingen? Selecteer alle goede antwoorden.",
+          "q": "Een dreiging komt op je af, een zwakke plek (kwetsbaarheid) laat haar binnen. Welke hiervan zijn zwakke plekken? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Een server die niet is bijgewerkt",
@@ -176,7 +176,7 @@ export default {
             "Een server die niet is bijgewerkt",
             "Een wachtwoord dat de hele ploeg deelt"
           ],
-          "why": "Een zwakke plek zit in je eigen fabriek en laat een dreiging binnen, zoals ontbrekende updates of een gedeeld wachtwoord. Een criminele groep en een stroomstoring zijn dreigingen."
+          "why": "Een zwakke plek zit in je eigen fabriek, dus daar kun je zelf iets aan doen: bijwerken, en ieder een eigen wachtwoord geven. Dat criminelen bestaan of dat de stroom uitvalt, kun je niet voorkomen. Je kunt er wel voor zorgen dat ze minder schade doen."
         }
       ],
       "situation": {
@@ -325,14 +325,14 @@ export default {
       "recall": [
         {
           hint: 'Vergelijk vissen met een sleepnet en vissen met een speer. Wat doet de visser anders?',
-          "q": "Wat maakt spear-phishing anders dan gewone phishing?",
+          "q": "Een inkoper krijgt een valse mail, een geval van spear-phishing. Waaraan zie je dat het geen gewone phishing is?",
           "options": [
-            "Het wordt in grote aantallen verstuurd, met een algemene aanhef",
-            "Het komt via een telefoongesprek in plaats van via een mail",
-            "Het is gericht op één persoon, met vooraf verzamelde kennis",
-            "Het bevat een bijlage met malware in plaats van een link naar een nepsite"
+            "De mail begint met “Beste klant” en ging naar duizenden mensen",
+            "De mail vraagt haar om een nummer te bellen",
+            "De mail noemt haar leverancier en de order van gisteren",
+            "De mail heeft een bijlage in plaats van een link"
           ],
-          "answer": "Het is gericht op één persoon, met vooraf verzamelde kennis",
+          "answer": "De mail noemt haar leverancier en de order van gisteren",
           "why": "Gewone phishing is een net: dezelfde mail naar duizenden mensen. Spear-phishing is een speer: één mail voor jou. De aanvaller heeft eerst uitgezocht wat je doet en met wie je werkt, en noemt bijvoorbeeld een leverancier die je echt hebt. Daardoor vallen de bekende tekens, zoals een vreemde aanhef, vaak weg."
         },
         {
@@ -827,20 +827,20 @@ export default {
           "why": "Wie alleen even kijkt, kan niets stukmaken en hoeft dus niet steeds in te loggen. Wie een instelling wijzigt, moet je later kunnen terugvinden, want zo zoek je de oorzaak van afkeur. Iedereen beheerder maken geeft wel namen, maar ook veel te veel rechten."
         },
         {
-          "q": "Welke van deze dingen volgen uit het principe van minimale rechten? Selecteer alles wat past.",
+          "q": "Een fabriek gaat werken met minimale rechten: je krijgt wat je taak nodig heeft, zolang dat nodig is. Wat past daarbij? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
             "Een operator krijgt de rechten voor de eigen lijn, niet voor de hele fabriek",
             "Iedereen bij engineering krijgt dezelfde brede rechten, zodat niemand geblokkeerd wordt",
             "De monteur van een leverancier krijgt toegang voor de duur van de klus, daarna eindigt die",
-            "Als een account wordt overgenomen, blijft de schade binnen wat die persoon mocht"
+            "Bij een gestolen account blijft de schade binnen wat die persoon mocht"
           ],
           "answers": [
             "Een operator krijgt de rechten voor de eigen lijn, niet voor de hele fabriek",
             "De monteur van een leverancier krijgt toegang voor de duur van de klus, daarna eindigt die",
-            "Als een account wordt overgenomen, blijft de schade binnen wat die persoon mocht"
+            "Bij een gestolen account blijft de schade binnen wat die persoon mocht"
           ],
-          "why": "Minimale rechten betekent alleen de rechten die de taak nodig heeft, zolang als nodig. Brede rechten voor iedereen is het tegenovergestelde: één overgenomen account bereikt dan alles."
+          "why": "Een inbreker met een gestolen account kan net zo veel als de eigenaar ervan. Hoe minder die mocht, hoe minder er stuk kan. Brede rechten voor een hele afdeling zijn handig, tot één account in verkeerde handen valt: dan ligt alles open."
         },
         {
           "q": "Een account geeft toegang tot systemen. Mensen beginnen, wisselen van afdeling en vertrekken. Wat moet er op elk moment met hun toegang gebeuren?",
@@ -1935,15 +1935,15 @@ export default {
         },
         {
           hint: 'Denk aan het NCSC op de dag dat er bij jullie iets misgaat. Wat moet daar dan al klaarliggen?',
-          "q": "Wat houdt de registratieplicht uit de Cyberbeveiligingswet in?",
+          "q": "Een fabriek ontdekt dat ze onder de Cyberbeveiligingswet valt. Ze moet zich nu registreren. Wat houdt dat in?",
           "options": [
-            "Incidenten binnen 24 uur vastleggen in een eigen logboek",
-            "Medewerkers met toegang tot OT aanmelden bij het NCSC",
-            "Je inschrijven bij het NCSC met je gegevens en sector",
-            "Jaarlijks een certificaat laten registreren bij de toezichthouder"
+            "Incidenten binnen 24 uur in een eigen logboek zetten",
+            "De medewerkers met toegang tot de machines aanmelden",
+            "Zich aanmelden bij het nationale cybercentrum (NCSC)",
+            "Een certificaat halen en dat aan de toezichthouder sturen"
           ],
-          "answer": "Je inschrijven bij het NCSC met je gegevens en sector",
-          "why": "De overheid weet niet vanzelf welke bedrijven onder de wet vallen. Daarom meld je jezelf aan bij het NCSC, het nationale cybercentrum. Dan weet de toezichthouder dat je er bent en kan het NCSC je bereiken. Incidenten melden is een andere plicht, en een certificaat vraagt de wet hier niet."
+          "answer": "Zich aanmelden bij het nationale cybercentrum (NCSC)",
+          "why": "De overheid weet niet vanzelf welke bedrijven onder de wet vallen. Daarom meld je jezelf aan bij het NCSC, met je gegevens en je sector. Dan weet de toezichthouder dat je er bent en kan het NCSC je bereiken. Incidenten melden is een andere plicht, en een certificaat vraagt de wet hier niet."
         },
         {
           "q": "Een toeleverancier valt zelf niet onder de Cyberbeveiligingswet, maar zijn klant wel. Wat merkt de toeleverancier waarschijnlijk?",
@@ -2873,14 +2873,14 @@ export default {
           "why": "Elk uur verspreidt de malware zich over meer pc’s, en elke pc vraagt herstelwerk. Vroeg ontdekken houdt het aantal besmette machines klein."
         },
         {
-          "q": "Waarom zet je een besmette pc niet gewoon uit?",
+          "q": "Op een pc in de planning blijkt een virus te zitten. Een collega wil hem meteen uitzetten. Waarom zeg je: laat hem aan?",
           "options": [
-            "Omdat de pc daarna niet meer opstart",
-            "Omdat de besmette pc dan niet meer te herstellen is vanuit de back-up",
-            "Omdat uitzetten het netwerk van de fabriek laat uitvallen",
-            "Omdat sporen in het geheugen dan verdwijnen"
+            "Omdat de pc daarna niet meer wil opstarten",
+            "Omdat je hem dan niet meer uit de back-up kunt herstellen",
+            "Omdat het virus dan naar een andere pc springt",
+            "Omdat je dan sporen in het geheugen kwijtraakt"
           ],
-          "answer": "Omdat sporen in het geheugen dan verdwijnen",
+          "answer": "Omdat je dan sporen in het geheugen kwijtraakt",
           "why": "In het werkgeheugen staat wat er nu draait: ook de malware en met wie die praat. Gaat de stroom eraf, dan is dat weg, en weet je misschien nooit hoe de aanvaller binnenkwam. Trek liever de netwerkkabel eruit en zet de wifi uit. Dan kan het zich niet verspreiden en blijven de sporen staan."
         },
         {

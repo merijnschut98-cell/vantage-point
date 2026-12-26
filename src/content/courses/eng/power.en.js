@@ -121,10 +121,10 @@ export default {
           why: 'A motor states what it can deliver at the shaft, at full load. It then takes a little more from the grid, because part of it becomes heat. If it runs at half load, it uses much less. So you cannot read from the plate what a motor is using now.',
         },
         {
-          q: 'Which statements about the power factor are right? Choose all that apply.',
+          q: 'A motor draws current that does work, and current that just goes back and forth for its magnetic field. The power factor says how large the useful part is. What is true? Choose all that apply.',
           kind: 'all',
-          options: ['A higher power factor means the motor itself loses less energy', 'It says how much of the current does useful work', 'A lightly loaded motor usually has a lower power factor than a fully loaded one', 'A low power factor lowers the speed of the motor', 'A low power factor means more current for the same useful work'],
-          answers: ['It says how much of the current does useful work', 'A lightly loaded motor usually has a lower power factor than a fully loaded one', 'A low power factor means more current for the same useful work'],
+          options: ['With a higher power factor the motor itself becomes more efficient', 'At a power factor of 1 all the current does useful work', 'A motor that has almost nothing to do has a low power factor', 'A low power factor makes the motor turn more slowly', 'With a low power factor more current runs through the cables'],
+          answers: ['At a power factor of 1 all the current does useful work', 'A motor that has almost nothing to do has a low power factor', 'With a low power factor more current runs through the cables'],
           why: 'Part of the current goes back and forth for the magnetic field and does no work. With a light load that part is large, and the power factor is low. The motor itself does not get slower or worse, but the cables and the transformer do have to cope with all that current.',
         },
       ],
@@ -158,7 +158,7 @@ export default {
         { term: 'Efficiency', def: 'Useful output divided by input; losses along a chain multiply.' },
         { term: 'Three-phase', def: 'The industrial supply: three alternating voltages, in Europe 400 V between phases at 50 Hz.' },
         { term: 'Power factor', def: 'Cos φ: the share of the current that does useful work; low on lightly loaded motors.' },
-        { term: 'Nameplate', def: 'The plate on a motor with its rated shaft power, voltage, current, speed, power factor and IE class.' },
+        { term: 'Nameplate', def: 'Here you read, on the motor itself, for which power, voltage, current and speed it was made, and how efficient it is (IE class).' },
       ],
     },
     {
@@ -626,10 +626,10 @@ export default {
       title: 'Induction motors',
       pre: [
         {
-          q: 'A 4-pole motor runs on the 50 Hz grid. Its nameplate says 1,460 rpm, not 1,500. Why?',
-          options: ['Slip: the rotor lags the rotating field', 'The motor is faulty and needs a check', 'The grid frequency is slightly too low', 'The nameplate was rounded the wrong way'],
-          answer: 'Slip: the rotor lags the rotating field',
-          why: 'The magnetic field in the motor goes round 1,500 times a minute here. The shaft lags 40 turns behind, and it has to: if they turned equally fast, no current would flow in the rotor and nothing would pull it along. With a lighter load the difference gets smaller.',
+          q: 'In an electric motor a magnetic field goes round and pulls the shaft along. The field goes round 1,500 times a minute, the shaft just 1,460 times. Why is that?',
+          options: ['The shaft must lag, or the field does not pull it along', 'The motor is worn and needs to be checked some time', 'The grid delivers slightly too little voltage to the motor', 'The shaft was in fact made too heavy for this motor'],
+          answer: 'The shaft must lag, or the field does not pull it along',
+          why: 'If they turned equally fast, no current would flow in the rotating part and nothing would pull it along. That difference is called slip and belongs to such a motor. With a lighter load it gets smaller.',
         },
       ],
       parts: [
@@ -740,10 +740,10 @@ export default {
           why: 'Heat makes the insulation around the copper wires old and brittle sooner. The motor does not fail at once, but it does break down much earlier. If it is 20 °C too hot, only a quarter is left. So look for the cause: overload, dirt on the cooling or a room that is too warm.',
         },
         {
-          q: 'Which statements about efficiency classes are right? Choose all that apply.',
+          q: 'Electric motors have a class from IE1 to IE5, which says how efficient they are. You help a factory choose new motors. What is true? Choose all that apply.',
           kind: 'all',
-          options: ['IE1 is the most efficient class and IE5 the least efficient', 'The IE class is on the nameplate of the motor', 'The IE class sets the speed of the motor', 'A higher class pays most on motors that run many hours', 'Since 2021 most new motors in the EU may still be IE1'],
-          answers: ['The IE class is on the nameplate of the motor', 'A higher class pays most on motors that run many hours'],
+          options: ['IE1 is the most efficient and IE5 the least', 'The class is on the plate on the motor', 'A motor with a higher class turns faster', 'A higher class pays mainly on motors that run many hours', 'In the EU you may still buy most new motors in IE1'],
+          answers: ['The class is on the plate on the motor', 'A higher class pays mainly on motors that run many hours'],
           why: 'The higher the number after IE, the less electricity is lost as heat: so IE5 is the most efficient. That difference counts for every running hour, so a motor that runs day and night pays back a higher class sooner. In the EU most new motors must be at least IE3. The class says nothing about speed.',
         },
       ],
@@ -1341,10 +1341,10 @@ export default {
           why: 'A motor started direct on line puts its whole starting torque on the drivetrain at once, so each start is a blow. The motor does not overshoot: its rotor stays just below the speed of the field. Slip is a speed difference inside the motor, and the starting torque is high, not low.',
         },
         {
-          q: 'Which device do you use to keep a motor running for long periods at a different speed that you choose?',
-          options: ['A contactor with an overload relay', 'A soft starter with a long ramp', 'A frequency drive before the motor', 'A star-delta starter with a timer'],
-          answer: 'A frequency drive before the motor',
-          why: 'The speed of such a motor follows the frequency of the grid, and that is always 50 Hz. A variable speed drive makes a different frequency itself, so you can choose any speed. A soft starter and a star-delta starter only help with starting; after that the motor simply runs at full speed.',
+          q: 'A motor drives a mixer. For one recipe it has to turn slowly for hours, for another fast. Which device do you put between the grid and the motor?',
+          options: ['A switch that turns the motor off if it gets too hot', 'A soft starter, which gets the motor going gently', 'A variable speed drive, which can set any speed', 'A star-delta starter, which limits the current at the start'],
+          answer: 'A variable speed drive, which can set any speed',
+          why: 'An ordinary motor follows the grid, so it runs at about the same speed at all times. A variable speed drive makes a different frequency itself. A soft starter and a star-delta starter only help with starting; after that the motor runs at full speed.',
         },
         {
           q: 'A packaging machine must stop a product at an exact position, to a tenth of a millimetre, many times a minute. Which kind of drive fits?',
@@ -1368,13 +1368,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each starting method with what is typical of it.',
+          q: 'You can connect an electric motor in four ways, from simple to expensive. What do you get with each way?',
           kind: 'match',
           pairs: [
-            ['Direct on line', 'Simple and cheap, but 6 to 8 times the rated current'],
-            ['Soft starter', 'Voltage ramps up, with less starting torque'],
-            ['Variable frequency drive', 'Stepless speed and full torque from low speed'],
-            ['Servo', 'Precise position with an encoder'],
+            ['Straight onto the grid', 'Cheap, but at the start a jolt of 6 to 8 times the normal current'],
+            ['With a soft starter', 'A gentle start, then simply full speed'],
+            ['With a variable speed drive', 'Any speed you want, also for hours on end'],
+            ['As a servo motor', 'Stopping in exactly the right place, thanks to a sensor on the shaft'],
           ],
           why: 'Do not choose more than you need. A small pump can go straight on the grid. If the start gives a jolt or a voltage dip, a soft starter is enough. If the speed must change during the work, you need a variable speed drive. And only when position counts to the millimetre does a costly servo pay off.',
         },
@@ -1498,15 +1498,15 @@ export default {
           why: 'The power of a fan falls with the cube of the speed: at 60% speed a little over a fifth is left.',
         },
         {
-          q: 'On which machine does a variable speed drive usually save the most energy?',
-          options: ['A conveyor that runs fully loaded continuously', 'A positive displacement pump that doses at a fixed rate', 'A fan with a varying air demand', 'A mixer that runs at one fixed speed'],
-          answer: 'A fan with a varying air demand',
-          why: 'A fan asks for much less at a lower speed: at 80% only about half the power. If the demand varies, it can run slower for many hours. The other three run at a fixed rate or fully loaded, so a drive has little to gain there.',
+          q: 'A variable speed drive lets a motor run slower when less is needed. A factory can buy one. On which of these machines does it usually save the most power?',
+          options: ['A conveyor that is full day and night', 'A pump that has to keep giving the same amount', 'A fan that often has to give less air', 'A mixer that has to run at one fixed speed'],
+          answer: 'A fan that often has to give less air',
+          why: 'A fan asks for much less at a lower speed: at 80% only about half the power. The other three have to do the same thing all the time. So they cannot slow down, and then a drive has little to gain.',
         },
         {
-          q: 'A variable speed drive was fitted to a pump two years ago, but the energy bill did not move. What do you check first?',
-          options: ['Whether it runs at full speed all the time', 'Whether the motor has the right IE class', 'Whether the pump impeller has worn down', 'Whether the cable to the drive is shielded'],
-          answer: 'Whether it runs at full speed all the time',
+          q: 'Two years ago a pump got a drive that can let it run slower when less water is needed. Yet the electricity bill has not gone down. What do you check first?',
+          options: ['Whether the pump still runs at full speed all the time', 'Whether the motor is of an efficient class', 'Whether the inside of the pump has worn down', 'Whether the cable to the drive is well shielded'],
+          answer: 'Whether the pump still runs at full speed all the time',
           why: 'A drive only saves when it makes the pump run slower. Sometimes it is left at full speed after fitting and the old valve simply keeps controlling. Then the pump uses just as much, and the loss of the drive comes on top. Look at the speed over the last few weeks.',
         },
         {
@@ -1526,9 +1526,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the steps of a savings estimate for a variable speed drive in order.',
+          q: 'A fan always runs flat out, while less air is often needed. You estimate whether a drive that lets it run slower pays for itself. Put the steps in order.',
           kind: 'order',
-          items: ['Measure the load profile: hours per flow', 'Determine the power per flow, with valve and with drive', 'Count the drive loss of about 3%', 'Establish the payback time of the drive'],
+          items: ['Measure for how many hours a year much, average and little air is needed', 'Look up the power for those three situations, with and without the drive', 'Subtract from that difference what the drive uses itself, about 3%', 'Divide the purchase price by the yearly saving that is left'],
           why: 'A drive saves only in the hours when less water or air is needed, so you must know those hours first. Then you compare what a valve and a drive cost at those moments. The drive also uses something itself; leave that out and the payback time looks too good.',
         },
       ],
@@ -1862,7 +1862,7 @@ export default {
         { term: 'IES class', def: 'Efficiency class of a motor and drive together (IES0 to IES2), from IEC 61800-9-2.' },
         { term: 'Braking resistor', def: 'A resistor that turns the energy a load sends back into the drive into heat.' },
         { term: 'Regenerative drive', def: 'A drive that feeds braking energy back to the plant supply instead of burning it.' },
-        { term: 'Safe torque off', def: 'A drive safety function that cuts the power that makes torque; it is not isolation. Short: STO.' },
+        { term: 'Safe torque off', def: 'A function in a motor drive that stops the motor from producing any turning force. The voltage is still there: to work on the motor safely you still have to isolate it.' },
         { term: 'EMC category', def: 'The class in IEC 61800-3, C1 to C4, that says where a drive may be used without disturbing other equipment.' },
       ],
     },
@@ -2128,15 +2128,15 @@ export default {
       said: 'What engineers say: “The cylinder’s slow and the oil’s hot. That flow is going somewhere: worn pump or a relief valve bypassing.”',
       recall: [
         {
-          q: 'What does the force a hydraulic cylinder can deliver depend on?',
-          options: ['The pump flow and the viscosity of the oil', 'The tank volume and the speed of the pump', 'The stroke length of the cylinder and the oil temperature', 'The oil pressure and the piston area'],
-          answer: 'The oil pressure and the piston area',
+          q: 'An excavator lifts with cylinders into which oil is pressed. The machine must be able to lift heavier stones. What makes a cylinder stronger?',
+          options: ['A pump that delivers more litres of oil per minute', 'A larger tank, so that more oil is available', 'A longer cylinder, which can extend more', 'More pressure in the oil, or a wider piston'],
+          answer: 'More pressure in the oil, or a wider piston',
           why: 'The oil pushes on every bit of the piston. More pressure is pushing harder, a larger piston is more room to push on. That is how a small jack lifts a car. How much oil the pump delivers per minute only decides how fast the cylinder moves, not how strong it is.',
         },
         {
-          q: 'What does the speed of the piston of a hydraulic cylinder mainly depend on?',
-          options: ['The flow going in, divided by the piston area', 'The pressure at which the relief valve is set', 'The viscosity of the oil in the tank', 'The weight of the load on the piston'],
-          answer: 'The flow going in, divided by the piston area',
+          q: 'A press is pushed down by a cylinder into which oil flows. The press moves too slowly. What does that speed mainly depend on?',
+          options: ['How much oil flows in per minute, and how wide the cylinder is', 'How high the pressure of the oil in the cylinder may get at most', 'How thick and syrupy the oil in the tank of the machine is', 'How heavy the part is that the cylinder has to move'],
+          answer: 'How much oil flows in per minute, and how wide the cylinder is',
           why: 'See the cylinder as a bucket you fill: the further the tap is open, the faster the level rises, and in a wide bucket it goes more slowly. The piston moves the same way. A heavier load asks for more pressure, but the oil needs just as much room, so the speed stays almost the same.',
         },
         {
@@ -2154,11 +2154,11 @@ export default {
           why: 'An accumulator holds oil under pressure after the pump stops and can move parts or spray oil. Raised loads must also be supported or lowered.',
         },
         {
-          q: 'Which statements about oil contamination and the ISO 4406 cleanliness code are right? Choose all that apply.',
+          q: 'A lab measures how clean the oil in a machine is. It gives a code, for example 18/16/13. What do you need to know about it? Choose all that apply.',
           kind: 'all',
-          options: ['A higher number in the code means cleaner oil', 'The code consists of three numbers, such as 18/16/13', 'One step lower roughly halves the particle count', 'The code gives the viscosity grade of the oil', 'Most failures come from dirt, water or air in the oil'],
-          answers: ['The code consists of three numbers, such as 18/16/13', 'One step lower roughly halves the particle count', 'Most failures come from dirt, water or air in the oil'],
-          why: 'Dirty oil works like sandpaper: the particles wear the pump and make valves stick. The code counts how many particles are in the oil, in three sizes: larger than 4, 6 and 14 micrometres. So lower is cleaner. How thick the oil is, the viscosity, is not in it.',
+          options: ['The higher the numbers, the cleaner the oil', 'The three numbers are about coarse, medium and fine particles', 'One point lower means about half as many particles', 'The code also shows how thick and syrupy the oil is', 'Dirt in the oil is one of the biggest causes of failures'],
+          answers: ['The three numbers are about coarse, medium and fine particles', 'One point lower means about half as many particles', 'Dirt in the oil is one of the biggest causes of failures'],
+          why: 'Dirty oil works like sandpaper: the particles wear the pump and make valves stick. The code counts them in three sizes: larger than 4, 6 and 14 micrometres. So lower is cleaner. How thick the oil is, is not in it.',
         },
         {
           q: 'The oil in a hydraulic machine is getting too warm: from 60 to 80 °C. A rule of thumb says that oil lasts only half as long for each 10 °C extra. Roughly what is left of its life?',
@@ -2312,10 +2312,10 @@ export default {
           why: 'This figure, kW per m³ of air per minute, is a kind of fuel use per kilometre. System B needs 3 kW more on top of 6: half as much again. So at the same electricity price the same air costs half as much more too. That lets you compare systems fairly, even if they differ in size.',
         },
         {
-          q: 'Which statements about an air receiver are right? Choose all that apply.',
+          q: 'A factory puts a large vessel behind its compressors in which compressed air is kept. What does it gain? Choose all that apply.',
           kind: 'all',
-          options: ['It dries the air enough for ISO water class 2', 'It absorbs short peaks in demand', 'It replaces the compressor when it fails', 'It lets the compressors run longer, calmer cycles', 'It keeps the pressure stable'],
-          answers: ['It absorbs short peaks in demand', 'It lets the compressors run longer, calmer cycles', 'It keeps the pressure stable'],
+          options: ['The air comes out of the vessel completely dry', 'If a machine briefly needs a lot of air, the vessel supplies it', 'If the compressor fails, the factory can run on for hours', 'The compressors have to switch on and off less often', 'The pressure in the pipes varies less'],
+          answers: ['If a machine briefly needs a lot of air, the vessel supplies it', 'The compressors have to switch on and off less often', 'The pressure in the pipes varies less'],
           why: 'See the receiver as a small stock. If a machine briefly asks for a lot of air, it comes from the receiver and no extra compressor has to start. The pressure stays calmer. But the receiver makes no air itself: if the compressor fails, it is soon empty. And drying is the dryer’s job.',
         },
         {
@@ -2469,14 +2469,14 @@ export default {
           why: 'The air in the cylinder is compressed. At 6 bar it holds about seven times as much ordinary outside air as would fit without pressure. The compressor first has to draw in and compress all that air, and after the stroke you simply blow it away. That is why a small cylinder that moves often is still a big user.',
         },
         {
-          q: 'Match each standard or rule with what it covers.',
+          q: 'A builder makes a machine that moves with oil and with compressed air. For safety he needs three documents. What is each about?',
           kind: 'match',
           pairs: [
-            ['ISO 4413', 'Safety requirements for hydraulics'],
-            ['ISO 4414', 'Safety requirements for pneumatics'],
-            ['Regulation (EU) 2023/1230', 'Replaces the Machinery Directive from 20 January 2027'],
+            ['ISO 4413', 'Safe use of oil under pressure'],
+            ['ISO 4414', 'Safe use of compressed air'],
+            ['Regulation (EU) 2023/1230', 'The law for whole machines, which applies from 20 January 2027'],
           ],
-          why: 'The two standards look alike, but the danger differs. Oil under high pressure can squirt through the skin. Compressed air expands and can make parts shoot out unexpectedly. The regulation is the law for the whole machine; a builder uses the standards to show that he meets it.',
+          why: 'Oil under high pressure can squirt through the skin. Compressed air expands and can make parts shoot out unexpectedly. So each has a standard of its own. The regulation is the law; with the standards the builder shows that he meets it. It replaces the old Machinery Directive.',
         },
         {
           q: 'On the air supply of a pneumatic machine sit a dump valve and a soft-start valve. Which statements about them are right? Choose all that apply.',

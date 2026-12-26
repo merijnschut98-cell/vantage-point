@@ -1357,3 +1357,40 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-25 | Cold sample of 200 questions (seed 20261225) on 813 | opus | - | - | - | 178 clear, 16 second reading, 7 vague; short questions without a scene are worst; repairs in clear3-* |
 | 2026-12-25 | Fresh reader: fluids, power, industry40, ot, cyber, itbasics lesson questions | opus | - | - | - | 204 of 716 repaired; NIS2 director fine, oil temperature, NPSH margin corrected |
 | 2026-12-25 | Review of 'Did you use it?' in cards | opus | - | - | - | nine points repaired, among them an answer and note from two devices; merged in next-813 |
+| 2026-12-25 | Model cards for approach and landing (15) | sonnet | - | - | - | built; review next |
+| 2026-12-25 | Third round: eight Engineering modules (grid, transformers, reliability, flow, spc) | opus | - | - | - | 598 read, 87 not clear, 168 repaired; fresh reader next |
+| 2026-12-25 | Model cards for leading people (16), shapes rings and stack | sonnet | - | - | - | built; review by opus |
+| 2026-12-25 | Fresh reader: third round grid modules | opus | - | - | - | 153 of 168 clear at once, 32 repaired, one question with two right options |
+| 2026-12-25 | Third round: Speaking, Projects, perf.data (26 modules) | opus | - | - | - | 441 items changed, 182 of them unclear, the rest thin feedback; fresh reader next |
+| 2026-12-25 | Fresh reader: Speaking, Projects, perf.data round three | opus | - | - | - | 171 of 182 clear at once, 39 of 441 repaired, no wrong key |
+| 2026-12-25 | Third round: other eighteen Engineering modules | opus | - | - | - | 1,185 read, 307 repaired; fresh reader next |
+| 2026-12-25 | Review of fifteen model cards (approach, landing) | opus | - | - | - | 13 repaired, new shape stairs; merged in next-814 |
+| 2026-12-25 | Fresh reader: other eighteen Engineering modules, round three | opus | - | - | - | 288 of 307 clear at once, 31 repaired, one second right option, one safety order put right |
+| 2026-12-25 | world.how, topic Fire and energy (four lessons, 36 questions, 3 model cards), draft | sonnet | - | - | - | written; opus review next |
+| 2026-12-25 | Second cold sample, 200 questions and 30 terms (seed 20261226) | opus | - | - | - | 87% clear at once, 13% not (3 vague); 33% not clear in the five grid modules and in very short questions |
+| 2026-12-25 | Review of world.how topic Fire and energy | opus | - | - | - | nearly every question rewritten, burns/battery/power strip advice put right against Brandweer and Thuisarts; ready as pattern, fresh cold read before merge |
+| 2026-12-25 | Review of sixteen model cards (leading people) | opus | - | - | - | 13 repaired, one moved; merged in next-814, drawings split over two files |
+| 2026-12-25 | Model cards for measuring and analysing: 7 of 14, the rest needs new shapes | sonnet | - | - | - | opus reviews the 7 and builds the shapes |
+| 2026-12-25 | World knowledge opening on next-814: merge finished, way-back test against 812, layout at large text | opus | - | - | - | ready; dated facts checked separately |
+| 2026-12-25 | Round four: short questions in 41 modules | opus | - | - | - | 1,120 read, 287 rewritten; fresh reader next |
+| 2026-12-25 | world.how, topic Weather (four lessons, 36 questions, 4 model cards), draft | sonnet | - | - | - | written; review next |
+| 2026-12-25 | Cards step 6: the speaking round as one card that turns | opus | - | - | - | built, 14 new tests; opus review next |
+| 2026-12-25 | Fact check of every dated figure in world.money | sonnet | - | - | - | about 60 facts at the source, two out of date and repaired |
+| 2026-12-25 | Fresh reader: short questions round four, five leadership cases | opus | - | - | - | 262 of 287 clear at once, 30 repaired; merged |
+| 2026-12-25 | Model cards measuring and analysing: seven reviewed, seven new with six new shapes | opus | - | - | - | 14 cards; independent review of the shapes next |
+| 2026-12-25 | Review of world.how topic Weather | opus | - | - | - | thunder advice completed (Met Office, NWS, KNHB), attribution studies put right, almost all questions rewritten; two cards wait for a drawing |
+| 2026-12-25 | world.how, topic The body (26 micro lessons, 40 questions, 3 model cards), draft | sonnet | - | - | - | written; medical and question review next |
+| 2026-12-25 | Round four of clearer questions: five grid modules and 42 from the sample | opus | - | - | - | 641 lesson questions read, 420 not clear, 470 lesson questions changed; two fresh readers next |
+| 2026-12-26 | world.how, topic Chips, internet and AI (20 micro lessons, 40 questions, 4 model cards), draft | sonnet | - | - | - | written; review next |
+| 2026-12-26 | Fresh reader: gridbasics, gridops, gridplanning | opus | - | - | - | 251 read, 234 clear at once, 0 vague, 96 repaired (mostly terms and English); merged |
+| 2026-12-26 | Review: the speaking round as one card | opus | - | - | - | one round-skipping fault and seven smaller repaired; merged |
+| 2026-12-26 | Fresh reader: transformers, switchgear, 42 from the sample | opus | - | - | - | 287 read, 266 clear at once; one question with two right answers, two safety orders repaired; merged |
+| 2026-12-26 | Review of world.how topic The body | opus | - | - | - | six safety gaps repaired (adrenaline pen first, concussion, resuscitation, stroke signs), nearly all questions rewritten; two cards wait for a drawing |
+| 2026-12-26 | Review of world.how topic Chips, internet and AI | opus | - | - | - | export rules and IEA figures brought up to date, 26 of 40 questions rewritten; one drawing wanted |
+| 2026-12-26 | Third honest sample: 200 questions and 60 from the grid modules | opus | - | - | - | 87% clear; lessons 94% (was 89), grid 92% (was 67), test banks 66% (was 82, small sample): banks are next |
+| 2026-12-26 | Model cards eng.improve and eng.flow: seven cards, nine drawings specified | sonnet | - | - | - | drawings by opus next |
+| 2026-12-26 | Independent review of 14 model cards and six shapes | opus | - | - | - | 5 good, 9 repaired; found that Chrome paints the back of model cards askew (live too), repaired |
+| 2026-12-26 | Cold read of all four world.how topics, 156 questions | opus | - | - | - | 149 clear at once, no wrong key, burns and escape advice sharpened |
+| 2026-12-26 | Test bank of world.how, 48 questions with short cards (median 59 words) | sonnet | - | - | - | opus review next |
+| 2026-12-26 | Repair of the 53 questions marked by the third sample | opus | - | - | - | 31 lesson, 22 bank; fresh reader next |
+| 2026-12-26 | Fresh read of the 53 repaired questions | opus | - | - | - | 48 clear, 5 doubtful, no wrong key; all repaired |

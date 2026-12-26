@@ -16,15 +16,15 @@ const nl = (await import('../src/content/prompts.nl.js')).default;
 const { mem } = await import('./fixtures/perf-gen.js');
 
 const FOUR = ['eng', 'pm', 'speak', 'perf'];
-const ON_SCREEN = ['speak', 'eng', 'pm', 'perf'];
+const ON_SCREEN = ['speak', 'eng', 'pm', 'perf', 'world'];
 const TODAY = '2026-12-23';
 const NOW = Date.parse('2026-12-23T12:00:00Z');
 const EMPTY = { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] };
 const reload = (s) => { const b = mem(); save(b, s); return load(b); };
 
-test('the four subjects are shown, in the same orders', () => {
-  assert.deepEqual(shownSubjects(), FOUR);
-  assert.deepEqual(shownTabs(), [['speak', 'mic'], ['eng', 'cog'], ['pm', 'route'], ['perf', 'gauge']]);
+test('the four subjects are shown in the same orders, World knowledge after them', () => {
+  assert.deepEqual(shownSubjects(), [...FOUR, 'world']);
+  assert.deepEqual(shownTabs(), [['speak', 'mic'], ['eng', 'cog'], ['pm', 'route'], ['perf', 'gauge'], ['world', 'globe']]);
   // the start screen's subjects; its cards are checked where this version has them (the home screen is being rebuilt)
   assert.deepEqual(today.SUBJECTS, ON_SCREEN);
   if (today.startCards) assert.deepEqual(today.startCards(defaultState(), TODAY, nl, 'nl', NOW).map((c) => c.subject), ON_SCREEN);

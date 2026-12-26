@@ -362,7 +362,7 @@ export default {
           "why": "A VLAN draws a border, but the firewall decides who may cross it. If everything may, a virus on an office PC reaches the machines just as easily as without VLANs. The drawing shows two networks; in practice there is one."
         },
         {
-          "q": "Which details belong in a good firewall rule request? Select all that apply.",
+          "q": "A machine has to send data to the MES (the production system), but the firewall blocks it. You request a new rule. What do you put in the request? Select all that apply.",
           "kind": "all",
           "options": [
             "The make and type of the firewall",
@@ -1760,14 +1760,14 @@ export default {
       ],
       "practice": [
         {
-          "q": "Put these availability levels in order, from the most to the least outage per year.",
+          "q": "Three cloud providers promise how much of the year their system works. Put them in order, from the most to the fewest hours of outage you have to accept.",
           "kind": "order",
           "items": [
-            "99% available",
-            "99.9% available",
-            "99.99% available"
+            "Available 99% of the year",
+            "Available 99.9% of the year",
+            "Available 99.99% of the year"
           ],
-          "why": "99% gives up to about 88 hours of outage per year, 99.9% up to about 9 hours and 99.99% up to about 53 minutes."
+          "why": "It looks almost the same, but each extra nine makes the outage ten times smaller. With 99% the system may be down about 88 hours a year, with 99.9% about 9 hours and with 99.99% about 53 minutes."
         }
       ],
       "situation": {
@@ -2624,20 +2624,20 @@ export default {
           "why": "Production knows what happens at a stop and steers by the figures, so the choice belongs there. Whoever carries that responsibility is called the data owner. IT can make the change in the system, but cannot judge whether ‘fault’ and ‘breakdown’ are the same thing on the floor."
         },
         {
-          "q": "Which statements about data quality in reports and source systems are true? Select all that apply.",
+          "q": "You make a report from two tables, and there are errors in the data. Which statements are right? Select all that apply.",
           "kind": "all",
           "options": [
-            "Cleaning at the source is slower, but afterwards it is right in the reports",
-            "Cleaning in the report also solves it for new reports",
+            "Repairing errors in the source system takes longer, but then helps every report",
+            "If you repair them in your report, new reports are right too",
             "A nice average can mislead when half the fields are empty",
-            "If a join gives no error, the number of rows is right",
-            "The data owner does not need to know what the data means"
+            "If joining the tables gives no error, the number of rows is right",
+            "The owner of the data does not need to know what they mean"
           ],
           "answers": [
-            "Cleaning at the source is slower, but afterwards it is right in the reports",
+            "Repairing errors in the source system takes longer, but then helps every report",
             "A nice average can mislead when half the fields are empty"
           ],
-          "why": "Cleaning at the source is slower but works everywhere. An average says little when many fields are empty. A join gives no error on double counting, so compare the number of rows."
+          "why": "What you put right in one report is wrong again in the next. If you join tables, rows can count double without any warning: so compare the number of rows. And the owner decides what a field means, so the owner is the one who must know."
         }
       ],
       "practice": [
@@ -2857,19 +2857,19 @@ export default {
           "why": "If there is a wrong report in the system, all you see is ‘line2’. You cannot ask anyone what happened, and someone who leaves keeps access as long as the password stays the same. With an account per person you know who did what."
         },
         {
-          "q": "Which statements about web applications and thick clients are true? Select all that apply.",
+          "q": "A program can run in the browser (web application) or sit on the PC as a separate program (thick client). Which statements are right? Select all that apply.",
           "kind": "all",
           "options": [
             "You use a web application through the browser without installing anything",
-            "You open a thick client through the browser, without installing",
+            "With a thick client an update on the server is enough",
             "With a web application an update on the server reaches the users at once",
             "A web application also works without a connection to the server",
-            "With a thick client you install a program on the PC"
+            "A thick client has to be installed on the PC"
           ],
           "answers": [
             "You use a web application through the browser without installing anything",
             "With a web application an update on the server reaches the users at once",
-            "With a thick client you install a program on the PC"
+            "A thick client has to be installed on the PC"
           ],
           "why": "With a web application the program is on the server and your browser is only the window onto it. So one update on the server is enough, but if the connection drops you see nothing any more. A thick client sits on each PC itself: you have to install and update it on every one."
         },

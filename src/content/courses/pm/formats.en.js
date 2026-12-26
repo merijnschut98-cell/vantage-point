@@ -190,7 +190,7 @@ export default {
           why: 'Each meeting answers a different question: what are we going to do, what do you do today, is this allowed, and how do we work together? If you put it all in one meeting, the daily work wins and the way of working never comes up.',
         },
         {
-          q: 'Which traits belong to a workshop? Select all that apply.',
+          q: 'You want to put the new planning process on paper with a team, so you plan a workshop. What does a good workshop look like? Select all that apply.',
           kind: 'all',
           options: [
             'It is mostly about reporting progress to the sponsor',
@@ -987,10 +987,10 @@ export default {
           why: 'People who are surprised in the room say no sooner. A meeting without use costs hours each week. If it runs without you, your hands are free. And someone who takes sides cannot lead a quarrel fairly: the other person does not trust them.',
         },
         {
-          q: 'A client’s management team complains about too many meetings. You look into which meetings are worth their time. Which questions help with that? Select all that apply.',
+          q: 'A management team complains about too many meetings. You find out what all those meetings cost and what the team would miss if some of them went. Which questions help with that? Select all that apply.',
           kind: 'all',
           options: [
-            'Which room is big enough for the meeting?',
+            'How happy is the team with the person in the chair?',
             'Who attends without contributing anything?',
             'What goes wrong if the meeting stops for four weeks?',
             'Who talked the longest in the last meeting?',
@@ -1001,7 +1001,7 @@ export default {
             'What goes wrong if the meeting stops for four weeks?',
             'How many hours a week does the team spend in meetings?',
           ],
-          why: 'Such a study is called a meeting audit. You want to know what a meeting costs and what you would miss without it. Someone who attends without a role can use their time better. The room or the speaking time does not say whether the meeting is needed.',
+          why: 'Such a study is called a meeting audit. The hours show what the meetings cost, and someone who attends without a role can use that time better. If a meeting stops for four weeks and nobody misses anything, it can go. A good chair or a long talker does not tell you whether the meeting is needed.',
         },
       ],
       practice: [
@@ -1243,7 +1243,7 @@ export default {
           why: 'First you make sure everyone knows why they are there, then you collect widely, then you choose and finally you agree who does what. Each part has its own job.',
         },
         {
-          q: 'Which three traits belong to a workshop? Select all that apply.',
+          q: 'A colleague calls his weekly meeting a “workshop”. Which three things must be true before it really is one? Select all that apply.',
           kind: 'all',
           options: [
             'It is about sharing the week’s progress',
@@ -2489,7 +2489,7 @@ export default {
           why: '1-2-4-All lets people think alone and in small groups before the whole group talks, in about twelve minutes. The open round brings back production blocking; a vote does not collect ideas.',
         },
         {
-          q: 'Match each part of the online board with what it does.',
+          q: 'You guide a remote group with an online board full of sticky notes. What does each function of such a board do?',
           kind: 'match',
           pairs: [
             [
@@ -2509,7 +2509,7 @@ export default {
               'Gives each step its own place on the board',
             ],
           ],
-          why: 'A digital board replaces what you do in a room with your voice and hands. Hidden mode matters most: if people already see each other’s ideas, they copy them. Find the buttons beforehand, because during the session you have no time to look.',
+          why: 'A digital board replaces what you do in a room with your voice and hands. Private mode matters most: if people already see each other’s ideas, they copy them. Find the buttons beforehand, because during the session you have no time to look.',
         },
         {
           q: 'You lead a session to collect ideas and pick the best three. Everyone has been welcomed. Put the steps that follow in the right order.',
@@ -3259,7 +3259,7 @@ export default {
           why: 'If you choose the wrong form, you miss what you are looking for. In a conversation you do not see how the work runs, and from watching you do not hear what bothers people. Change something once you know both.',
         },
         {
-          q: 'Which things belong to a kaizen event? Select all that apply.',
+          q: 'A plant manager hears that a kaizen event is coming and asks what he will see. What belongs to it? Select all that apply.',
           kind: 'all',
           options: [
             'A team improves one area for a few days',

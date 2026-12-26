@@ -525,10 +525,10 @@ export default {
       title: 'Wat een nulmeting is',
       pre: [
         {
-          q: 'Je projectopdracht zegt dat de tijd tot een aansluitofferte moet dalen naar een streefwaarde. Een collega wil in week 1 met de veranderingen beginnen en aan het eind “meten hoeveel beter het is geworden”. Wat is het probleem?',
-          options: ['Zonder nulmeting vooraf is er niets om het eindresultaat mee te vergelijken', 'De maat moet na de veranderingen gekozen worden, als je weet wat er het meest verbetert', 'Een nulmeting is nodig als de sponsor erom vraagt', 'De veranderingen moeten wachten tot Analyse de oorzaken heeft gevonden'],
-          answer: 'Zonder nulmeting vooraf is er niets om het eindresultaat mee te vergelijken',
-          why: 'Het resultaat is het verschil tussen voor en na, dus het voor moet eerst gemeten zijn, op dezelfde manier. De maat achteraf kiezen nodigt uit tot kiezen wat er het beste uitziet, en de oorzaken horen bij Analyse, niet bij het begin van de nulmeting.',
+          q: 'Een offerte maken duurt te lang. De oorzaken zijn bekend, en een collega begint maandag met de oplossingen. Pas aan het eind gaat hij meten hoe lang een offerte dan nog duurt. Wat gaat er mis?',
+          options: ['Hij weet straks niet hoeveel sneller het is geworden', 'Hij kiest te vroeg wat hij meet: er kan nog meer verbeteren', 'Hij mag nog niet meten: de sponsor vroeg er niet om', 'Hij moet halverwege meten, want dat is het eerlijkst'],
+          answer: 'Hij weet straks niet hoeveel sneller het is geworden',
+          why: 'Een verbetering is het verschil tussen voor en na, en hij heeft straks alleen het getal van na. Meet dus voordat je begint: de nulmeting. Halverwege is het werk al veranderd, dus dan lijkt de winst kleiner. Kies je achteraf wat je meet, dan pak je al snel het mooiste cijfer.',
         },
       ],
       parts: [
@@ -1226,13 +1226,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Je legt de wet van Little uit aan een teamleider. Koppel elk begrip aan zijn omschrijving.',
+          q: 'Aanvragen zijn weken onderweg. Met de wet van Little laat je een teamleider zien hoe dat komt. Wat betekent elk begrip dat je daarbij gebruikt?',
           kind: 'match',
           pairs: [
             ['Wet van Little', 'Doorlooptijd is onderhanden werk gedeeld door throughput'],
-            ['Onderhanden werk', 'Items die zijn gestart en nog niet klaar zijn'],
-            ['Throughput', 'Items die per periode klaar komen'],
-            ['Stabiel proces', 'Voorwaarde: gemiddelden over dezelfde periode, dezelfde items'],
+            ['Onderhanden werk', 'Aanvragen waaraan is begonnen en die nog niet klaar zijn'],
+            ['Throughput', 'Hoeveel aanvragen er per week klaarkomen'],
+            ['Stabiel proces', 'Er komt ongeveer evenveel werk binnen als er klaarkomt'],
           ],
           why: 'Een voorbeeld: er lopen 40 aanvragen en er komen er 10 per week klaar. Dan is een aanvraag gemiddeld 4 weken onderweg. Laat je er minder tegelijk lopen, dan wordt dat korter. De som klopt als er ongeveer evenveel binnenkomt als er klaarkomt.',
         },
@@ -1970,10 +1970,10 @@ export default {
       said: 'Wat je hoort in projecten: “Het eigen dashboard van de leverancier zegt 98%. Waarom zouden we dat niet gebruiken?”',
       recall: [
         {
-          q: 'Je twijfelt of een meetapparaat goed meet. Dat uitzoeken legt de lijn twee dagen stil en kost zo’n 4.000 euro. Op de metingen rust een beslissing die bij een fout 200.000 euro kost. Wat adviseer je?',
-          options: ['Niet uitzoeken: het apparaat wordt jaarlijks gekalibreerd en is dus te vertrouwen', 'Wel uitzoeken: 4.000 euro is weinig tegenover een fout van 200.000 euro', 'De meetapparaten van de hele fabriek in één keer uitzoeken', 'Niet uitzoeken, tenzij de sponsor er uitdrukkelijk om vraagt'],
-          answer: 'Wel uitzoeken: 4.000 euro is weinig tegenover een fout van 200.000 euro',
-          why: 'De controle is klein vergeleken met wat een verkeerde beslissing kost. Kalibratie zegt dat het apparaat goed is afgesteld, niet dat het dit onderdeel goed meet. De hele fabriek onderzoeken gaat veel verder dan deze beslissing vraagt.',
+          q: 'Op metingen rust een besluit van 200.000 euro. Je twijfelt of het apparaat dit onderdeel goed meet. Een test kost 4.000 euro. De leverancier zegt: “Het is vorige maand nog gekalibreerd.” Wat adviseer je?',
+          options: ['Niet testen: een apparaat dat pas gekalibreerd is, meet zoals het hoort', 'Wel testen: na kalibratie kan het dit onderdeel nog slecht meten', 'Eerst de meetapparaten van de hele fabriek in één keer testen', 'Eerst het besluit nemen, en pas testen als er iets misgaat'],
+          answer: 'Wel testen: na kalibratie kan het dit onderdeel nog slecht meten',
+          why: 'Kalibreren gebeurt met een vast ijkstuk: het zegt dat het apparaat goed is afgesteld, niet dat verschillende mensen er dit onderdeel goed mee meten. De test (een meetsysteemanalyse, MSA) is goedkoop naast een verkeerd besluit van 200.000 euro. Achteraf testen helpt niet meer, en de hele fabriek gaat veel verder dan dit besluit vraagt.',
         },
         {
           q: 'Het dashboard van een leverancier over op tijd leveren is opgezet om de bonussen van hun chauffeurs te berekenen. Je sponsor wil het cijfer in de businesscase zetten. Wat raad je aan?',

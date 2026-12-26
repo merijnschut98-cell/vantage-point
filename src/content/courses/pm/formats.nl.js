@@ -190,7 +190,7 @@ export default {
           why: 'Ieder overleg beantwoordt een andere vraag: wat gaan we doen, wat doe jij vandaag, mag dit, en hoe werken we samen? Stop je alles in één overleg, dan wint het dagelijkse werk en komt de samenwerking nooit aan bod.',
         },
         {
-          q: 'Welke kenmerken horen bij een werksessie? Kies alle juiste antwoorden.',
+          q: 'Je wilt met een team het nieuwe planproces op papier zetten en plant daarvoor een werksessie. Hoe ziet een goede werksessie eruit? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Ze draait vooral om voortgang melden aan de sponsor',
@@ -987,10 +987,10 @@ export default {
           why: 'Wie in de zaal wordt verrast, zegt eerder nee. Een overleg zonder nut kost iedere week uren. Loopt het zonder jou, dan heb jij je handen vrij. En wie zelf partij is, kan een ruzie niet eerlijk leiden: de ander vertrouwt hem dan niet.',
         },
         {
-          q: 'Het managementteam van een klant klaagt over te veel overleg. Jij onderzoekt welke overleggen hun tijd waard zijn. Welke vragen helpen daarbij? Kies alle juiste antwoorden.',
+          q: 'Een managementteam klaagt over te veel overleg. Jij zoekt uit wat al dat overleg kost en wat het team zou missen als er iets van wegvalt. Welke vragen helpen daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Welke zaal is groot genoeg voor het overleg?',
+            'Hoe tevreden is het team over de voorzitter?',
             'Wie zit erbij zonder dat hij iets bijdraagt?',
             'Wat gaat er mis als het overleg vier weken stopt?',
             'Wie was in het laatste overleg het langst aan het woord?',
@@ -1001,7 +1001,7 @@ export default {
             'Wat gaat er mis als het overleg vier weken stopt?',
             'Hoeveel uur per week zit het team in overleg?',
           ],
-          why: 'Zo’n onderzoek heet een overlegaudit. Je wilt weten wat een overleg kost en wat je zou missen als het er niet was. Wie er zonder rol bij zit, kan zijn tijd beter gebruiken. De zaal of de spreektijd zegt niet of het overleg nodig is.',
+          why: 'Zo’n onderzoek heet een overlegaudit. De uren laten zien wat het overleg kost, en wie er zonder rol bij zit, kan die tijd beter gebruiken. Stopt een overleg vier weken en mist niemand iets, dan kan het weg. Een goede voorzitter of een lange spreker zegt niet of het overleg nodig is.',
         },
       ],
       practice: [
@@ -1243,7 +1243,7 @@ export default {
           why: 'Eerst zorg je dat iedereen weet waarom hij er zit, dan verzamel je breed, dan kies je en tot slot spreek je af wie wat doet. Elk deel heeft een eigen taak.',
         },
         {
-          q: 'Welke drie kenmerken horen bij een werksessie? Kies alle juiste antwoorden.',
+          q: 'Een collega noemt zijn weekoverleg een “workshop”. Welke drie dingen moeten kloppen voordat het echt een werksessie is? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Ze draait om het delen van de voortgang van de week',
@@ -2489,7 +2489,7 @@ export default {
           why: '1-2-4-All laat mensen eerst alleen en in kleine groepjes denken voordat de hele groep praat, in ongeveer twaalf minuten. De open ronde brengt de productieblokkade terug; een stemming verzamelt geen ideeën.',
         },
         {
-          q: 'Koppel elk onderdeel van het digitale bord aan wat het doet.',
+          q: 'Je begeleidt een groep op afstand, met een digitaal bord vol geeltjes. Wat doet elke functie van zo’n bord?',
           kind: 'match',
           pairs: [
             [
@@ -3259,7 +3259,7 @@ export default {
           why: 'Kies je de verkeerde vorm, dan mis je wat je zoekt. In een gesprek zie je niet hoe het werk loopt, en van kijken hoor je niet wat mensen dwarszit. Verander pas iets als je beide kent.',
         },
         {
-          q: 'Welke dingen horen bij een kaizen-event? Kies alle juiste antwoorden.',
+          q: 'Een plantmanager hoort dat er een kaizen-event komt en vraagt wat hij dan te zien krijgt. Wat hoort erbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Een team verbetert een paar dagen één gebied',

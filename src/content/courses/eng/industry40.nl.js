@@ -185,27 +185,27 @@ export default {
       ],
       "practice": [
         {
-          "q": "Datakwaliteit kent meerdere dimensies. Welke vraag hoort bij elke?",
+          "q": "Je controleert of de stopregistratie van een lijn te vertrouwen is. Dat doe je op vier punten. Welke vraag hoort bij elk punt?",
           "kind": "match",
           "pairs": [
             [
               "Volledigheid",
-              "Zijn alle benodigde waarden er?"
+              "Is bij elke stop alles ingevuld?"
             ],
             [
               "Uniciteit",
-              "Staat elke echte gebeurtenis er maar één keer in?"
+              "Staat elke stop er maar één keer in?"
             ],
             [
               "Tijdigheid",
-              "Zijn de data er op het moment van beslissen?"
+              "Zijn de gegevens er op tijd voor het ochtendoverleg?"
             ],
             [
               "Consistentie",
-              "Zijn twee systemen het eens over hetzelfde feit?"
+              "Geven twee systemen voor dezelfde stop hetzelfde aan?"
             ]
           ],
-          "why": "Elke dimensie stelt zijn eigen vraag. Juistheid en validiteit zijn de andere twee: klopt de waarde met wat er gebeurde, en past hij in het afgesproken formaat?"
+          "why": "Gegevens kunnen op het ene punt goed zijn en op het andere niet. Een lijst zonder lege velden kan nog steeds dubbele stops bevatten, of pas na het overleg binnenkomen. Daarom stel je de vragen los van elkaar. Er zijn er nog twee: klopt de waarde, en staat hij in de goede vorm?"
         }
       ],
       "situation": {
@@ -353,16 +353,16 @@ export default {
       "said": "Wat engineers zeggen: “Het handmatige log laat de lange stops zien. De PLC laat de honderden stops van twee minuten zien die niemand opschrijft.”",
       "recall": [
         {
-          "q": "Een fabriek legt stops automatisch vast en vraagt de operator pas boven een ingestelde duur om een reden. Het weektotaal laat veel meer stilstand zien dan de grafiek van stops per reden. Een manager zegt dat het systeem data kwijtraakt. Wat antwoord je?",
+          "q": "Een systeem meet bij elke stop hoelang de machine stilstaat. Pas na vijf minuten vraagt het de operator naar de reden. Deze week stond de machine 20 uur stil, maar bij maar 12 uur staat een reden. Een manager denkt aan een meetfout. Wat zeg je?",
           "options": [
             "Klopt: de sensoren hebben de stops zonder reden niet opgepikt",
-            "Klopt: een stop die geen reden krijgt, raakt ook zijn duur kwijt",
-            "Niet waar: korte stops tellen wel mee, maar krijgen geen reden",
-            "Niet waar: het totaal telt een deel van de lange stops een tweede keer"
+            "Klopt: van een stop zonder reden gaat ook de duur verloren",
+            "Klopt niet: korte stops tellen mee, maar krijgen geen reden",
+            "Klopt niet: het totaal telt een deel van de lange stops dubbel"
           ],
-          "answer": "Niet waar: korte stops tellen wel mee, maar krijgen geen reden",
+          "answer": "Klopt niet: korte stops tellen mee, maar krijgen geen reden",
           "hint": "Welke stops kunnen wel in het ene cijfer zitten en niet in het andere?",
-          "why": "De machine legt elke stop en de duur vast, dus in het totaal zitten ze allemaal. De reden is mensenwerk en wordt hier pas boven de ingestelde duur gevraagd. Kortere stops zitten wel in het totaal maar hebben geen reden, dus de grafiek per reden laat minder zien."
+          "why": "De machine legt elke stop en de duur zelf vast, dus in het totaal zitten ze allemaal. De reden vult een mens in, en die wordt pas na vijf minuten gevraagd. Veel korte stops samen zijn dan uren zonder reden. Er is niets kwijt, je weet alleen nog niet waaróm de machine zo vaak kort stilstaat."
         },
         {
           hint: 'Er komen kale getallen binnen van een machine die je niet kent. Wat wil je geregeld hebben voordat een ander systeem ermee werkt?',
@@ -418,23 +418,23 @@ export default {
       ],
       "practice": [
         {
-          "q": "Koppel elk signaal aan de manier waarop je het het best vastlegt.",
+          "q": "Je sluit een machine aan om er gegevens uit te halen. Hoe vaak leg je elk signaal vast?",
           "kind": "match",
           "pairs": [
             [
-              "Machinestatus: draaien of stilstaan",
-              "Als event, op het moment dat hij verandert"
+              "Of de machine draait of stilstaat",
+              "Op het moment dat het verandert"
             ],
             [
-              "Temperatuur van een oven",
-              "Een waarde elke paar seconden"
+              "De temperatuur van een oven",
+              "Elke paar seconden één waarde"
             ],
             [
-              "Trillingen van een reductor",
-              "Duizenden samples per seconde"
+              "De trillingen van een tandwielkast",
+              "Duizenden keren per seconde"
             ]
           ],
-          "why": "Een status vang je het best op het moment dat hij verandert. Een trage temperatuur vraagt om een meting elke paar seconden. Trillingen bewegen zo snel dat je meer dan twee keer de hoogste frequentie nodig hebt."
+          "why": "Een oven warmt langzaam op, dus vaker meten levert vooral volle schijven op. Trillingen gaan honderden keren per seconde heen en weer; meet je te weinig, dan mis je ze. En draaien of stilstaan verandert maar af en toe: dan wil je juist het exacte moment."
         }
       ],
       "situation": {
@@ -618,9 +618,9 @@ export default {
           "q": "Het productiesysteem (MES) berekent of een machine te langzaam draait. Het vergelijkt de echte tijd per stuk met een ideale tijd, die jij moet invullen. Waar haal je die tijd vandaan?",
           "options": [
             "Van het typeplaatje, of de beste snelheid die de machine ooit bewees",
-            "Uit de kostprijs, want die cyclustijd gebruikt de financiële afdeling al",
-            "Uit de gemiddelde cyclustijd van vorig jaar, want die is echt gemeten",
-            "Van de planner, want die heeft een cyclustijd met de lijnleider afgesproken"
+            "Uit de kostprijs, want met die tijd rekent de financiële afdeling al",
+            "Uit de gemiddelde snelheid van vorig jaar, want die is echt gemeten",
+            "Van de planner, want die heeft de tijd met de lijnleider afgesproken"
           ],
           "answer": "Van het typeplaatje, of de beste snelheid die de machine ooit bewees",
           "why": "Je wilt zien hoeveel snelheid je verliest vergeleken met wat de machine kan. In een gemiddelde of een afgesproken tijd zit het langzame draaien al verwerkt. Dan haalt de lijn netjes 100% en blijft het verlies onzichtbaar."
@@ -3189,14 +3189,14 @@ export default {
           "why": "Het model kan best gelijk hebben, maar je hebt er weinig aan: over drie dagen is het nieuwe lager er nog lang niet. De waarschuwing moet eerder komen dan de levertijd plus de tijd om de klus te plannen. Lukt dat niet, leg dan een reservelager op voorraad. Dan is drie dagen wel genoeg."
         },
         {
-          "q": "Welke onderhoudsstrategie grijpt in als de trilling een ingestelde grens passeert?",
+          "q": "Een sensor meet de trilling van een lager. Komt die boven een ingestelde grens, dan plant de monteur een nieuw lager in. Welke soort onderhoud is dit?",
           "options": [
-            "Toestandsafhankelijk onderhoud",
-            "Preventief onderhoud op vaste intervallen",
-            "Correctief onderhoud na een storing",
-            "Doordraaien tot het faalt"
+            "Onderhoud op basis van de toestand",
+            "Onderhoud op vaste momenten",
+            "Onderhoud na een storing",
+            "Het lager laten draaien tot het stukgaat"
           ],
-          "answer": "Toestandsafhankelijk onderhoud",
+          "answer": "Onderhoud op basis van de toestand",
           "why": "Er is nog niets kapot, dus het is geen onderhoud na een storing. De kalender speelt ook geen rol: de meting zegt dat het tijd is. Zo vervang je een lager niet te vroeg en meestal ook niet te laat, zolang de grens goed gekozen is."
         },
         {

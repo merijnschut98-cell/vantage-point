@@ -1575,15 +1575,15 @@ export default {
      "why": "Is het cijfer twee punten te hoog, dan is het echt 94 en moet het team ingrijpen. De fout kan het besluit dus omdraaien. Had er 80 gestaan, dan maakten een paar punten niets uit: dan grijp je toch in."
     },
     {
-     "q": "In een cijfer over wachttijd ontbreekt een hele ploeg, en dat is niet te herstellen. Het team bepaalt er de volgorde van het werk mee. Welke keuze past het beste?",
+     "q": "Een team kijkt naar de wachttijden om te kiezen welk werk eerst gaat. Van één hele ploeg ontbreken de gegevens, en die komen ook niet meer. Wat doe je met het cijfer?",
      "options": [
-      "Niet meer tonen, en het team zeggen waarom het is weggehaald",
-      "Gewoon gebruiken, want een deel van de cijfers is beter dan niets",
-      "Tonen met een voetnoot en de volgorde erop blijven bepalen",
-      "Zelf aanvullen met een schatting voor de ploeg die ontbreekt"
+      "Niet meer laten zien, en het team vertellen waarom het weg is",
+      "Gewoon blijven gebruiken, want een deel van de cijfers is beter dan niets",
+      "Het cijfer laten zien met een voetnoot, en er de volgorde mee blijven bepalen",
+      "Zelf een schatting invullen voor de ploeg die ontbreekt"
      ],
-     "answer": "Niet meer tonen, en het team zeggen waarom het is weggehaald",
-     "why": "Het cijfer stuurt de volgorde verkeerd en is niet te herstellen. Een voetnoot verandert niet wat mensen ermee doen."
+     "answer": "Niet meer laten zien, en het team vertellen waarom het weg is",
+     "why": "Het team ziet niet hoelang het werk van die ploeg wacht, dus dat komt achteraan te liggen terwijl het misschien haast heeft. Een voetnoot lost dat niet op: mensen lezen het cijfer en kiezen er toch mee. Een eigen schatting ziet eruit als een meting en stuurt net zo goed verkeerd."
     },
     {
      "q": "Op het bord komt te staan hoeveel uur de lijn deze week stilstond. Korte stops voert niemand in. Welke zin zet je bij het cijfer, zodat de lezer het goed begrijpt?",
@@ -3658,7 +3658,7 @@ export default {
    "said": "Wat je hoort bij de klant: “Sinds juli gebruiken we de mediaan, en kijk hoe goed het gaat.”",
    "recall": [
     {
-     "q": "Waarom kan een rapport dat klopt toch een zeldzaam ernstig geval volledig uit beeld houden?",
+     "q": "Eén klant zat negen dagen zonder stroom. In het maandrapport staat: 97% van de storingen binnen een dag hersteld. Dat klopt. Waarom zie je die klant er niet in?",
      "options": [
       "Omdat zeldzame gevallen niet in het systeem worden vastgelegd",
       "Omdat één zwaar geval weinig doet met een samenvatting van velen",

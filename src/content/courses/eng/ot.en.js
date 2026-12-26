@@ -154,19 +154,19 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each ISA-95 level to the timescale it works on.",
+          "q": "In a plant three kinds of systems make decisions, each at its own pace. Which timescale fits which system?",
           "kind": "match",
           "pairs": [
             [
-              "Level 4: the ERP",
+              "The business system (ERP), level 4",
               "Months, weeks and days"
             ],
             [
-              "Level 3: the MES",
+              "The production system (MES), level 3",
               "Days, shifts, hours, minutes and seconds"
             ],
             [
-              "Levels 1 and 2: sensors and PLC",
+              "Sensors and controller (PLC), levels 1 and 2",
               "Seconds and fractions of a second"
             ]
           ],
@@ -557,12 +557,12 @@ export default {
           "q": "A supplier says its production system (MES) “does everything”. Which question shows what you really get?",
           "options": [
             "How many other sites already use this package in daily production",
-            "Which areas, like quality, are standard and which are custom",
+            "Which parts, such as quality, are included and which are custom-built",
             "Which database and operating system the package needs to run on",
             "How many PLC brands the package can read on the plant floor"
           ],
-          "answer": "Which areas, like quality, are standard and which are custom",
-          "why": "ISA-95 has four areas: production, quality, maintenance and inventory. Packages are often strong in production and weak in the others, so you ask per area."
+          "answer": "Which parts, such as quality, are included and which are custom-built",
+          "why": "Production packages are often strong in tracking orders and weak in quality, maintenance and inventory. So ask per area: is it already in there, or does it still have to be built? Custom work costs extra and must be tested again with each update. How many customers have the package says nothing about that."
         }
       ],
       "practice": [
@@ -736,15 +736,15 @@ export default {
         },
         {
           hint: 'The plant now leans on one cloud. What new risk does that bring, and how would you put a figure on it?',
-          "q": "A group connects its plants to one cloud. What does site autonomy mean for a plant in that group?",
+          "q": "A company runs all its plants on one central cloud. It wants eight hours of site autonomy per plant. What is it asking for?",
           "options": [
-            "How long a site runs without central systems",
-            "A site picks its own MES supplier",
-            "A site has its own IT department and its own budget",
-            "A site may decide on its own security rules"
+            "That a plant can work on for eight hours without the cloud",
+            "That a plant has its own IT staff eight hours a day",
+            "That a fault in the cloud is fixed within eight hours",
+            "That a plant may manage eight hours of data itself"
           ],
-          "answer": "How long a site runs without central systems",
-          "why": "If the connection to the cloud drops, you want to know whether the plant can work on for hours or stops at once. You agree that in advance, eight hours for example, because it decides which systems you need on site. It has nothing to do with having your own supplier or budget."
+          "answer": "That a plant can work on for eight hours without the cloud",
+          "why": "If the connection drops, the line must not stop at once. Those eight hours decide which systems you need in the plant itself, such as a place where orders and recipes are ready. How fast the cloud is repaired is another agreement, with the provider."
         },
         {
           "q": "A plant puts its production system in the cloud. In the plant itself one computer stays, between the machines and the cloud: the edge layer. What is it mainly for?",
@@ -994,7 +994,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each system to its job on one order.",
+          "q": "A customer orders 5,000 caps for Friday. Four systems work on that order. Which job does each have?",
           "kind": "match",
           "pairs": [
             [
@@ -1003,18 +1003,18 @@ export default {
             ],
             [
               "The MES",
-              "Spreads the work over lines and shifts"
+              "Spreads the order over lines and shifts"
             ],
             [
               "SCADA",
-              "Monitors the installation"
+              "Shows in the control room whether all is well"
             ],
             [
               "The PLC",
-              "Runs the machine"
+              "Makes the machine move"
             ]
           ],
-          "why": "The tasks run from customer to machine. The ERP knows a customer wants 5,000 caps on Friday. The MES gives that order to a line and a shift. The PLC makes the machine move, and on SCADA someone in the control room sees whether all is well."
+          "why": "The order goes from customer to machine. The ERP knows the agreement with the customer. The MES turns it into work for a line and a shift. The PLC drives the motors and valves, hundreds of times a minute. And with SCADA a person watches and steps in when needed."
         }
       ],
       "situation": {
@@ -1200,11 +1200,11 @@ export default {
       ],
       "practice": [
         {
-          "q": "Put these steps in the order they happen when an order is reported up.",
+          "q": "A line makes an order of 5,000 parts. How do those parts get into the stock of the business system (ERP)? Put the steps in order.",
           "kind": "order",
           "items": [
-            "The PLC counts the parts",
-            "The MES collects counts, scrap and downtime",
+            "The machine’s controller (PLC) counts the parts",
+            "The production system (MES) collects counts, scrap and downtime",
             "The MES sends a confirmation to the ERP",
             "The ERP books the goods receipt"
           ],
@@ -1375,15 +1375,15 @@ export default {
           "why": "If counter 1 stood at 500 and two minutes later at 540, that is 40 parts, even if you miss the reading in between. Counter 2 has been reset by then, so the parts of the missed minute are gone. A running counter is called cumulative; it too starts from zero again some day."
         },
         {
-          "q": "A MES receives a value from a PLC. Which moment is called the source timestamp of that value?",
+          "q": "The network is down for ten minutes. After that the production system (MES) still gets the reading of 10:00. At which time does it belong in the graph?",
           "options": [
-            "The moment the MES writes the value into its database",
-            "The moment the operator confirms the value on the HMI",
-            "The moment the PLC or sensor captured the value",
-            "The time shown on the clock in the control room"
+            "The time at which the MES stored it",
+            "The time at which an operator confirmed it",
+            "The time at which the sensor captured it",
+            "The time at which the network worked again"
           ],
-          "answer": "The moment the PLC or sensor captured the value",
-          "why": "If the network is down for ten minutes, the value arrives later. If you use the arrival time, the machine seems to have stopped at the wrong moment. With the source’s time the graph is right even after such an outage. The clocks must then run in step, though."
+          "answer": "The time at which the sensor captured it",
+          "why": "That time is called the source timestamp. If you take the arrival time, the machine seems to have stopped ten minutes later than it really did. The clocks of the controller (PLC) and the MES must then run in step, though."
         },
         {
           "q": "A PLC reports a part to the MES and waits for confirmation. What does such a handshake between PLC and MES prevent?",
@@ -1566,21 +1566,21 @@ export default {
       "said": "What the SAP consultant says: “The ERP calculates with what is confirmed. If the MES sends nothing, I can book nothing.”",
       "recall": [
         {
-          "q": "The production system (MES), the business system (ERP) or the interface between them can fail. What belongs in a plan for that? Select all that apply.",
+          "q": "In a plant the production system (MES) reports to the business system (ERP) what has been made. Either system can fail, and messages can get stuck. What belongs in a plan for that? Select all that apply.",
           "kind": "all",
           "options": [
-            "Parts are sent to the ERP one by one",
-            "The MES keeps confirmations when the ERP is down and sends them later",
-            "The MES may rewrite master data that differs",
-            "A paper or local fallback when the MES is down",
-            "An error queue that someone checks daily"
+            "The MES sends the parts it makes to the ERP one by one",
+            "If the ERP is down, the MES keeps the messages for later",
+            "If items in the ERP differ, the MES changes them there",
+            "If the MES is down, the floor carries on with paper",
+            "Someone checks daily which messages have got stuck"
           ],
           "answers": [
-            "The MES keeps confirmations when the ERP is down and sends them later",
-            "A paper or local fallback when the MES is down",
-            "An error queue that someone checks daily"
+            "If the ERP is down, the MES keeps the messages for later",
+            "If the MES is down, the floor carries on with paper",
+            "Someone checks daily which messages have got stuck"
           ],
-          "why": "A good plan keeps messages while a system is down, gives the floor a fallback and puts stuck messages where someone looks. Sending every part or letting both systems change master data makes things worse."
+          "why": "That way nothing gets lost and the floor can keep working. The list of stuck messages is called an error queue: if nobody looks at it, the systems drift apart unnoticed. Reporting every part separately gives many more messages that can get stuck. You change item data in one system, usually the ERP. Otherwise nobody knows which are right."
         },
         {
           "q": "The bill of materials (which materials) and the routing (which operations) of a product are stored in more than one system. In which system should you usually make a change, so that the rest follows?",
@@ -2006,15 +2006,15 @@ export default {
           "why": "The base standard settles how data travel, but not what you call the mould temperature. For injection moulding that is in EUROMAP 77. If two builders keep to it, you can read their machines in the same way. So ask for it when buying."
         },
         {
-          "q": "A machine and the production system have exchanged data for months through OPC UA, a standard for machine data. They prove to each other who they are with a digital certificate. Today the connection stops, although nobody changed anything. What do you check first?",
+          "q": "A machine and the production system have exchanged data securely for months through OPC UA, a standard for machine data. Today they refuse the connection. Nobody changed anything and the network works. What do you check first?",
           "options": [
-            "Whether the machine made more parts than planned",
-            "Whether the machine needs a newer cable",
-            "Whether the certificate’s end date has passed",
-            "Whether the standard has had a new version"
+            "Whether the machine sends too much data at once",
+            "Whether the password of the production system is still right",
+            "Whether a digital certificate has expired by now",
+            "Whether there is a newer version of OPC UA by now"
           ],
-          "answer": "Whether the certificate’s end date has passed",
-          "why": "A certificate is valid until a fixed date, like a passport. After that the two no longer trust each other and refuse the connection, even though nothing changed. Put that date in the maintenance plan. A new version of the standard leaves an existing connection working."
+          "answer": "Whether a digital certificate has expired by now",
+          "why": "With a certificate the two prove to each other who they are. It is valid until a fixed date, like a passport. After that they refuse the connection, even though nothing changed. So put that date in the maintenance plan. A new version of the standard leaves an existing connection working."
         },
         {
           hint: 'Compare asking every minute whether there is mail with having a doorbell. What difference does it make?',
@@ -2727,7 +2727,7 @@ export default {
       ],
       "practice": [
         {
-          "q": "Match each party to its job around the line.",
+          "q": "A line has a fault and you are looking for whom to call. What does each party take care of?",
           "kind": "match",
           "pairs": [
             [

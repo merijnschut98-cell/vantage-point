@@ -190,7 +190,7 @@ export default {
           q: 'Je zegt vaak “eh” als je nadenkt. Wat hoort een luisteraar als jij op die plek gewoon even stil bent?',
           options: ['Iemand die rustig en zeker overkomt', 'Iemand die de draad kwijt is in de stilte', 'Iemand die zich staat te vervelen', 'Iemand die niets meer te zeggen heeft'],
           answer: 'Iemand die rustig en zeker overkomt',
-          why: 'Een korte stilte leest meestal als rust en controle. Een opvuller klinkt als zoeken.',
+          why: 'Voor jou voelt zo’n stilte lang, maar de luisteraar krijgt even tijd om je zin te laten landen. Hij denkt dat je je woorden kiest. Een “eh” op dezelfde plek hoort hij als zoeken, en bij veel “eh’s” gaat hij daarop letten in plaats van op je verhaal.',
         },
       ],
       parts: [
@@ -683,10 +683,10 @@ export default {
       title: 'Wat toonhoogte is',
       pre: [
         {
-          q: 'Twee collega’s lezen dezelfde update voor. De een blijft op één toon, de ander beweegt op en neer. Bij wie blijft de update volgens jou het best hangen?',
-          options: ['Bij de collega die het zachtst praat', 'Bij de collega die op één toon blijft, want dat klinkt rustig', 'Bij de collega met de hoogste stem', 'Bij de collega met een stem die beweegt'],
-          answer: 'Bij de collega met een stem die beweegt',
-          why: 'Beweging in je stem laat horen wat belangrijk is. Een stem op één toon geeft de luisteraar niets om zich aan vast te houden.',
+          q: 'Twee collega’s lezen dezelfde update voor. Anna houdt haar stem even hoog. Bram gaat omhoog bij een belangrijk cijfer en omlaag aan het eind van een zin. Wie onthoud je het best?',
+          options: ['Allebei even goed: het gaat om het cijfer, niet om de stem', 'Anna: een stem zonder hoog en laag luistert rustiger', 'Allebei even slecht: wat iemand voorleest, blijft niet hangen', 'Bram: je hoort aan zijn stem wat belangrijk is'],
+          answer: 'Bram: je hoort aan zijn stem wat belangrijk is',
+          why: 'Bij Bram springt het belangrijke cijfer eruit, dus daar haak je op aan. Anna klinkt rustig, maar bij haar klinkt elk woord even belangrijk: je moet zelf uitzoeken wat telt, en dan dwaal je sneller af.',
         },
       ],
       parts: [
