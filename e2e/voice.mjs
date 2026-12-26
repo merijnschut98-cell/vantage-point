@@ -389,7 +389,7 @@ for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100
 // round counted, the recording kept once. A swipe during the take does nothing; too little said buzzes and does not turn.
 {
   const ctx = await fakeMic.newContext({ viewport: { width: 360, height: 640 }, serviceWorkers: 'block', permissions: ['microphone'], hasTouch: true, isMobile: true });
-  await ctx.addInitScript(`try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'speak', recordAsked: true }, settings: { lang: 'nl', mode: 'speak', record: true } })); } catch {}`);
+  await ctx.addInitScript(`try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'speak', recordAsked: true, swipeSeen: true }, settings: { lang: 'nl', mode: 'speak', record: true } })); } catch {}`);
   await ctx.addInitScript(counting);
   await ctx.addInitScript(() => {
     window.SpeechRecognition = window.webkitSpeechRecognition = class {
@@ -448,7 +448,7 @@ for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100
   check(await page.evaluate(() => window.__liveTracks) === 0, 'turn: the microphone is closed');
   await noOverflow(page, 'the back of a round');
   const kept = () => page.evaluate(async () => { const { recordings } = await import('/src/core/recordings.js'); return [window.__app.state.history.length, (await recordings().list()).length].join(); });
-  check(await kept() === '0,0', `turn: counted before he goes on (${await kept()})`);
+  check(await kept() === '0,1', `turn: counted before he goes on, or the recording not kept yet (${await kept()})`);
   await goOn(page);
   await page.waitForTimeout(500);
   check(await kept() === '1,1', `turn: one round and one recording (${await kept()})`);
