@@ -75,7 +75,7 @@ Ruiltest: lees als iemand die de EU te machtig vindt: zijn punt staat er (de Com
 | Kabinet 2024: eerst hervormen, uitbreiding mag de EU niet verzwakken | enlarge | https://zoek.officielebekendmakingen.nl/kst-21501-02-2887.html (19 april 2024) |
 | Montenegro: hervormingen tonen resultaat, tijd voor het toetredingsverdrag (27 november 2025) | enlarge | https://www.gov.me/en/article/ivanovic-blanar-montenegro-to-become-next-eu-member-accession-process-must-speed-up |
 | Voor uitbreiding: minder ruimte voor Rusland en China, sterkere markt | enlarge | https://www.tweedekamer.nl/downloads/document?id=2026D41872 (Handelingen 11 juni 2026, debat Staat van de Europese Unie, eerste spreker) |
-| Tegen uitbreiding: meer landen die netto ontvangen, en meer meerderheidsbesluiten | enlarge | idem, interrupties bij de zesde fractie |
+| Tegen uitbreiding: meer landen die netto ontvangen, en meer meerderheidsbesluiten | enlarge | idem, een interruptie over uitbreiding en meerderheidsbesluiten |
 | Veto weg bij buitenlands beleid: anders kan Europa niet reageren op crises om ons heen | enlarge | idem, eerste spreker |
 | Veto houden: laatste noodrem van een klein land; wie over oorlog en vrede beslist moet nabij zijn | enlarge | idem, twee sprekers |
 | Subsidiariteit, art. 5 lid 3 | enlarge | https://europadecentraal.nl/praktijkvraag/wordt-er-bedoeld-subsidiariteit-en-evenredigheid-binnen-eu-wetgevingsproces/ |
