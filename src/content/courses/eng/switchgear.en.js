@@ -2321,10 +2321,10 @@ export default {
           id: 'actions',
           title: 'Operating actions and appointment',
           teach: [
-            'Anyone may look, but not just anyone may switch. An operating action that can be dangerous, such as racking out an MV breaker, may only be done by someone trained and appointed for it. Under the grid operators’ own rules, the BEI, that also goes for remote switching. Reading a fault message is not operating.\n\nThe written appointment also says whether the person may switch on their own initiative or only on an order from the IV or WV. How a switching plan is written and approved is in Grid operations and assets.',
+            'Looking is free, switching is not. An operating action that can be dangerous, such as racking out an MV breaker, may only be done by someone trained and appointed for it. Under the grid operators’ own rules, the BEI, that also goes for remote switching. Reading a fault message is not operating.\n\nThe written appointment also says whether the person may switch on their own initiative or only on an order from the IV or WV. How a switching plan is written and approved is in Grid operations and assets.',
           ],
           why: [
-            'The appointment follows the danger of the action: whoever racks out a circuit breaker stands close to energy that is released in a fault. At a distance you are safe yourself, but someone else may be working on the grid at that moment.',
+            'The appointment follows the danger of the action: whoever racks out a circuit breaker stands close to energy that is released in a fault. At a distance you are safe yourself, but someone else may be working on the grid.',
           ],
           simpler: [
             'A circular saw you use only after training, while anyone may pick up a screwdriver. The difference lies in what happens when someone makes a mistake, not in how often you use the tool.',

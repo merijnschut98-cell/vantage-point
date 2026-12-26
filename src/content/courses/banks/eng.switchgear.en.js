@@ -372,7 +372,7 @@ export default {
       id: 'b35',
       topic: 'switching',
       level: 3,
-      source: { lesson: 'eng.switchgear.bei', quote: 'an operating action that can be dangerous, such as racking out an MV breaker, may only be done by someone trained and appointed for it' },
+      source: { lesson: 'eng.switchgear.bei', quote: 'An operating action that can be dangerous, such as racking out an MV breaker, may only be done by someone trained and appointed for it' },
       q: 'A technician is appointed on paper for work on low voltage. On a job he is asked to roll a 10 kV breaker out of its panel. That is dangerous work, but he did it often for his previous employer. May he do it?',
       options: ['Yes, because he has done this dangerous work often and so knows how', 'No, because his appointment at this company does not cover work on 10 kV', 'Yes, if the control room repeats the instruction over the phone', 'No, because the person in charge of the installation does this work himself'],
       answer: 'No, because his appointment at this company does not cover work on 10 kV',
