@@ -60,9 +60,9 @@ export default {
       level: 3,
       source: { lesson: "eng.cost.abc", quote: "Kies per pool een kostendrijver (cost driver), de gebeurtenis die het werk veroorzaakt: het aantal omstellingen, orders of inspecties." },
       kind: "match",
-      q: "Je wilt weten welke producten de meeste kosten geven op vier afdelingen. Daarvoor tel je per afdeling wat daar het werk veroorzaakt. Wat tel je waar?",
-      pairs: [["De ontvangst van goederen","Hoeveel leveringen er binnenkomen"],["De planning","Hoeveel orders er gemaakt worden"],["De balie voor retouren","Hoeveel klanten iets terugsturen"],["De uitgifte van gereedschap","Hoe vaak iemand iets komt halen"]],
-      why: "Een product met veel kleine leveringen en orders geeft veel werk, ook als het goedkoop is. Tel je dat werk, dan zie je wat het echt kost. Verdeel je de kosten naar omzet, dan betalen grote, simpele producten voor de lastige. Wat je telt, heet een kostendrijver.",
+      q: "Vier producten brengen evenveel geld op, maar geven niet op dezelfde afdeling werk. Welk product geeft welke afdeling het meeste werk?",
+      pairs: [["De ontvangst van goederen","Zestig onderdelen, die los binnenkomen"],["De planning","Elke dag een kleine order"],["De balie voor retouren","Eén op de tien klanten is niet tevreden"],["De uitgifte van gereedschap","Bij elke stap een ander hulpstuk nodig"]],
+      why: "Een product met veel kleine leveringen en orders geeft veel werk, ook als het goedkoop is. Tel per afdeling wat het werk veroorzaakt, zoals leveringen of orders: dat heet een kostendrijver. Dan zie je wat een product echt kost. Verdeel je de kosten naar omzet, dan betalen simpele producten voor de lastige.",
     },
     {
       id: "b7",
@@ -208,8 +208,8 @@ export default {
       source: { lesson: "eng.cost.profitability", quote: "Dekkingsbijdrage min directe vaste kosten is wat je verliest door te stoppen." },
       kind: "match",
       q: "Een fabriek denkt erover om met een product te stoppen. Wat gebeurt er dan met deze vier kosten?",
-      pairs: [["Het staal voor dit product","Stopt meteen"],["De huur van een hulpstuk voor dit product","Stopt als het huurcontract afloopt"],["Het salaris van de directeur","Blijft, en komt bij de andere producten"],["De tijd van monteurs in vaste dienst","Komt vrij, maar scheelt nog geen geld"]],
-      why: "Op papier draagt het product al deze kosten, maar stoppen haalt ze niet allemaal weg. Tel alleen wat je echt niet meer betaalt. De tijd van de monteurs wordt pas geld als er overwerk vervalt of als ze iets anders maken. Zo kan een product met ‘verlies’ toch bijdragen.",
+      pairs: [["Het overwerk voor dit product","Stopt meteen"],["De huur van een hulpstuk, met een jaarcontract","Stopt pas na een tijd"],["Het salaris van de directeur","Blijft, en komt bij de andere producten"],["De gewone werktijd van monteurs in vaste dienst","Komt vrij, maar scheelt nog geen geld"]],
+      why: "Op papier draagt het product al deze kosten, maar stoppen haalt ze niet allemaal weg. Tel alleen wat je echt niet meer betaalt. De gewone werktijd wordt pas geld als de monteurs iets anders maken dat verkocht wordt. Zo kan een product met ‘verlies’ toch bijdragen.",
     },
     {
       id: "b21",
