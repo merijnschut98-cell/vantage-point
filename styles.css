@@ -1456,6 +1456,8 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 .reel-card.fb-card > * { flex: none; }
 .fb-card > .card, .fb-card .fc-face { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .fb-card p, .fb-card h2 { margin: 0; }
+.fb-card .week-row { flex-wrap: wrap; column-gap: 12px; }
+.fb-card .week-row b { margin-left: auto; }
 .fb-card .fc-title.card-title { margin: 0; }
 .fb-card .fc-back .fc-title { font-size: var(--text-lg); }
 .fb-card .round-acts { margin-top: auto; padding-bottom: 8px; }
