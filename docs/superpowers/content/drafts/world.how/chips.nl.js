@@ -215,18 +215,18 @@ export default {
       said: 'Wat je hoort: “GPS volgt je, want je telefoon praat met satellieten.”',
       recall: [
         {
-          q: 'Een collega zet de locatie uit: “Anders stuurt mijn telefoon mijn plek naar de satellieten.” Wat klopt daarvan?',
+          q: 'Een collega zet op haar telefoon de locatie uit. Ze zegt: “Anders vertelt mijn telefoon de satellieten steeds waar ik ben.” Wat antwoord je?',
           hint: 'In welke richting gaat het signaal, en wat kan een app daarna doen?',
-          options: ['Het klopt, want de satelliet moet weten aan wie hij de plek stuurt', 'Het klopt, zolang de navigatie-app openstaat op het scherm', 'Niet: hij luistert alleen, een app kan je plek wel via internet delen', 'Niet: je plek blijft daardoor geheim voor apps en netwerk'],
-          answer: 'Niet: hij luistert alleen, een app kan je plek wel via internet delen',
-          why: 'De satellieten krijgen niets van je. Maar een app met toestemming kan de berekende plek via internet doorsturen. Wil je dat niet, kijk dan welke apps je locatie mogen gebruiken.',
+          options: ['Dat klopt, want een satelliet moet weten waar je bent', 'Dat klopt, maar alleen als je navigatie-app openstaat', 'Nee, hij ontvangt alleen, maar een app kan je plek doorgeven', 'Nee, en met locatie uit is je plek bij niemand meer bekend'],
+          answer: 'Nee, hij ontvangt alleen, maar een app kan je plek doorgeven',
+          why: 'De satellieten krijgen niets van haar telefoon. Een app met toestemming kan de berekende plek wel via internet doorsturen. Wil ze dat niet, dan kijkt ze welke apps haar locatie mogen gebruiken. Het mobiele netwerk weet ook met locatie uit bij welke mast ze is.',
         },
         {
-          q: 'In een smalle straat ontvangt je telefoon maar twee satellieten, en daarmee alleen krijgt hij geen positie. Waarom zijn twee te weinig?',
+          q: 'In een smalle straat ontvangt je telefoon het signaal van maar twee navigatiesatellieten. Dat is te weinig om je plek te vinden. Waarom?',
           hint: 'Elke satelliet geeft je een afstand. Wat weet je met weinig afstanden nog niet?',
-          options: ['Twee satellieten samen sturen te weinig energie voor je toestel', 'Satellieten werken in paren en de kaart vraagt een tweede paar', 'Je telefoon moet eerst van beide satellieten toestemming krijgen', 'Met twee afstanden blijven er nog veel mogelijke plekken over'],
-          answer: 'Met twee afstanden blijven er nog veel mogelijke plekken over',
-          why: 'Elke afstand sluit plekken uit. Met twee zijn er nog heel veel over, en de klokfout van je telefoon is ook onbekend. Daarom zijn er minstens vier nodig.',
+          options: ['Het signaal van twee satellieten is samen te zwak', 'De een stuurt de tijd en de ander de kaart, je plek ontbreekt', 'Je telefoon heeft er uit elke windrichting één nodig', 'Met twee afstanden blijven er nog veel plekken mogelijk'],
+          answer: 'Met twee afstanden blijven er nog veel plekken mogelijk',
+          why: 'Elke afstand sluit plekken uit. Met twee zijn er nog heel veel over, en de fout van de klok in je telefoon is ook onbekend. Daarom zijn er minstens vier nodig. Er hoeft er niet één uit elke windrichting te komen.',
         },
         {
           q: 'Je staat stil op een plein tussen hoge kantoren. De stip op je kaart springt een paar huizen heen en weer. Wat is de waarschijnlijkste oorzaak?',
@@ -236,12 +236,12 @@ export default {
           why: 'Een weerkaatst signaal is langer onderweg, dus de berekende afstand klopt niet. Drukte speelt geen rol, want de satellieten zenden alleen uit.',
         },
         {
-          q: 'In een groot overdekt winkelcentrum zijn satellieten slecht te ontvangen. Toch toont je telefoon ongeveer waar je bent. Waaruit kan hij dat halen? Kies alle juiste antwoorden.',
+          q: 'In een groot overdekt winkelcentrum ontvangt je telefoon de satellieten slecht. Toch toont hij ongeveer waar je bent. Waaruit kan hij dat halen? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Wat merkt je telefoon binnen wel op?',
-          options: ['Een vraag die je telefoon naar de GPS-satelliet stuurt', 'De wifinetwerken in de buurt', 'De zendmasten in de buurt', 'Het verbruik van de batterij van je telefoon', 'Sensoren die voelen hoe je beweegt'],
+          options: ['Een vraag die je telefoon naar een satelliet stuurt', 'De wifinetwerken in de buurt', 'De zendmasten in de buurt', 'De tijd op de klok van je telefoon', 'Sensoren die voelen hoe je beweegt'],
           answers: ['De wifinetwerken in de buurt', 'De zendmasten in de buurt', 'Sensoren die voelen hoe je beweegt'],
-          why: 'Wifi, masten en bewegingssensoren werken ook binnen. Naar een GPS-satelliet vraagt je telefoon niets, en de batterij zegt niets over de plek.',
+          why: 'Wifi, masten en bewegingssensoren werken ook binnen. Aan een satelliet vraagt je telefoon niets, hij luistert alleen. De klok zegt hoe laat het is, maar zonder satellietsignaal niet waar je bent.',
         },
         {
           q: 'Op vakantie zet je mobiele data uit om kosten te vermijden. De kaart van de streek staat op je telefoon opgeslagen. Wat kun je dan nog?',
@@ -255,7 +255,7 @@ export default {
           hint: 'Wat wist de app vlak voor de tunnel over jou en de weg?',
           options: ['De satellieten sturen hun signaal dwars door de grond', 'De app schat het uit je snelheid, beweging en de route', 'Andere auto’s in de tunnel sturen jou hun satellietsignaal', 'Je telefoon had de signalen van de tunnel vooraf opgeslagen'],
           answer: 'De app schat het uit je snelheid, beweging en de route',
-          why: 'Zonder ontvangst kan de app alleen doorrekenen met wat ze weet. Daarom kan de stip na de tunnel even verspringen: dan komt de echte meting terug.',
+          why: 'Zonder ontvangst kan de app alleen doorrekenen met wat ze weet. Na de tunnel kan de stip even verspringen: dan komt de echte meting terug. In sommige tunnels hangen bakens die helpen.',
         },
       ],
       practice: [
@@ -274,11 +274,11 @@ export default {
           why: 'Gevels en beton zitten de satellieten in de weg. Files en gesprekken lopen via zendmasten.',
         },
         {
-          q: 'Een vriend zegt: “Met een vol stadion raakt GPS overbelast.” Wat antwoord je?',
+          q: 'Jullie staan in een vol stadion. Een vriend zegt: “Met zoveel telefoons raakt GPS overbelast.” Wat antwoord je?',
           hint: 'Sturen de telefoons iets naar de satellieten?',
-          options: ['Klopt: een satelliet bedient maar een beperkt aantal telefoons', 'Klopt: duizenden telefoons storen elkaars signaal van de satelliet', 'Nee, want satellieten en zendmasten kunnen een vol stadion makkelijk aan', 'Nee, want de telefoons luisteren; het mobiele netwerk kan wel vol raken'],
-          answer: 'Nee, want de telefoons luisteren; het mobiele netwerk kan wel vol raken',
-          why: 'Meeluisteren kost de satelliet niets. Een zendmast moet wel met elk toestel iets uitwisselen en deelt zijn capaciteit. Daar merk je de drukte.',
+          options: ['Klopt, een satelliet bedient maar een beperkt aantal telefoons', 'Klopt, de telefoons storen elkaar bij het zenden naar de satelliet', 'Nee, en ook het mobiele netwerk merkt weinig van zo’n drukte', 'Nee, telefoons luisteren alleen, maar het mobiele netwerk kan vol raken'],
+          answer: 'Nee, telefoons luisteren alleen, maar het mobiele netwerk kan vol raken',
+          why: 'Of er nu één telefoon luistert of vijftigduizend, de satelliet merkt er niets van. Een zendmast moet wel met elk toestel gegevens uitwisselen en verdeelt zijn ruimte. Daar merk je de drukte: een bericht of video komt traag door.',
         },
       ],
       situation: {

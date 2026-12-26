@@ -215,18 +215,18 @@ export default {
       said: 'What you hear: “GPS tracks you, because your phone talks to satellites.”',
       recall: [
         {
-          q: 'A colleague switches location off: “Otherwise my phone sends my position to the satellites.” What is right about that?',
+          q: 'A colleague switches location off on her phone. She says: “Otherwise my phone keeps telling the satellites where I am.” What do you answer?',
           hint: 'Which way does the signal go, and what can an app do afterwards?',
-          options: ['It is right, because the satellite must know whom to send the position to', 'It is right, as long as the navigation app is open on the screen', 'It is not: it only listens, though an app can share your position online', 'It is not: that way your position stays secret from apps and network'],
-          answer: 'It is not: it only listens, though an app can share your position online',
-          why: 'The satellites get nothing from you. But an app with permission can send the calculated position over the internet. If you do not want that, check which apps may use your location.',
+          options: ['That is right, because a satellite must know where you are', 'That is right, but only when your navigation app is open', 'No, it only receives, but an app can pass your position on', 'No, and with location off nobody knows your position any more'],
+          answer: 'No, it only receives, but an app can pass your position on',
+          why: 'The satellites get nothing from her phone. An app with permission can send the calculated position over the internet, though. If she does not want that, she checks which apps may use her location. Even with location off, the mobile network knows which mast she is on.',
         },
         {
-          q: 'In a narrow street your phone receives just two satellites, and with those alone it gets no position. Why are two too few?',
+          q: 'In a narrow street your phone receives the signal of just two navigation satellites. That is too few to find your position. Why?',
           hint: 'Each satellite gives you one distance. What do you still not know with few distances?',
-          options: ['Two satellites together send too little energy for your device', 'Satellites work in pairs and the map needs a second pair', 'Your phone first has to get permission from both satellites', 'With two distances there are still many possible spots left'],
-          answer: 'With two distances there are still many possible spots left',
-          why: 'Each distance rules out places. With two there are still very many left, and your phone’s clock error is unknown too. That is why at least four are needed.',
+          options: ['The signal of two satellites together is too weak', 'One sends the time and the other the map, your position is missing', 'Your phone needs one from every point of the compass', 'With two distances there are still many places possible'],
+          answer: 'With two distances there are still many places possible',
+          why: 'Each distance rules out places. With two there are still very many left, and the error of your phone’s clock is unknown too. That is why at least four are needed. They need not come from every point of the compass.',
         },
         {
           q: 'You are standing still in a square between tall office blocks. The dot on your map jumps a few houses back and forth. What is the most likely cause?',
@@ -236,12 +236,12 @@ export default {
           why: 'A bounced signal is on its way longer, so the calculated distance is wrong. Crowding plays no part, because the satellites only broadcast.',
         },
         {
-          q: 'In a large covered shopping centre satellites are hard to receive. Still your phone shows roughly where you are. What can it get that from? Select all that apply.',
+          q: 'In a large covered shopping centre your phone receives the satellites badly. Still it shows roughly where you are. What can it get that from? Select all that apply.',
           kind: 'all',
           hint: 'What does your phone notice indoors?',
-          options: ['A question your phone sends to the GPS satellite', 'The wifi networks nearby', 'The phone masts nearby', 'How fast the battery of your phone drains', 'Sensors that feel how you move'],
+          options: ['A question your phone sends to a satellite', 'The wifi networks nearby', 'The phone masts nearby', 'The time on your phone’s clock', 'Sensors that feel how you move'],
           answers: ['The wifi networks nearby', 'The phone masts nearby', 'Sensors that feel how you move'],
-          why: 'Wifi, masts and motion sensors work indoors too. Your phone asks a GPS satellite nothing, and the battery says nothing about where you are.',
+          why: 'Wifi, masts and motion sensors work indoors too. Your phone asks a satellite nothing, it only listens. The clock says what time it is, but without a satellite signal not where you are.',
         },
         {
           q: 'On holiday you turn mobile data off to avoid costs. The map of the area is saved on your phone. What can you still do?',
@@ -255,7 +255,7 @@ export default {
           hint: 'What did the app know about you and the road just before the tunnel?',
           options: ['The satellites send their signal straight through the ground', 'The app estimates it from your speed, movement and the route', 'Other cars in the tunnel pass their satellite signal to you', 'Your phone had saved the signals of the tunnel in advance'],
           answer: 'The app estimates it from your speed, movement and the route',
-          why: 'Without reception the app can only carry on calculating with what it knows. That is why the dot may jump after the tunnel: the real measurement is back.',
+          why: 'Without reception the app can only carry on calculating with what it knows. After the tunnel the dot may jump: the real measurement is back. Some tunnels have beacons that help.',
         },
       ],
       practice: [
@@ -274,11 +274,11 @@ export default {
           why: 'Walls and concrete get in the way of the satellites. Traffic news and calls run through phone masts.',
         },
         {
-          q: 'A friend says: “With a full stadium GPS gets overloaded.” What do you answer?',
+          q: 'You are in a full stadium. A friend says: “With this many phones, GPS gets overloaded.” What do you answer?',
           hint: 'Do the phones send anything to the satellites?',
-          options: ['True: a satellite can serve a limited number of phones', 'True: thousands of phones disturb one another’s satellite signal', 'No, because satellites and masts handle a full stadium with ease', 'No, because the phones listen; the mobile network can fill up'],
-          answer: 'No, because the phones listen; the mobile network can fill up',
-          why: 'Listening along costs the satellite nothing. A mast does have to exchange something with every device and shares its capacity. That is where you notice the crowd.',
+          options: ['True, a satellite can serve only a limited number of phones', 'True, the phones disturb one another when sending to the satellite', 'No, and the mobile network hardly notices such a crowd either', 'No, phones only listen, but the mobile network can fill up'],
+          answer: 'No, phones only listen, but the mobile network can fill up',
+          why: 'Whether one phone listens or fifty thousand, the satellite notices nothing. A mast does have to exchange data with every device and divides its room. That is where you notice the crowd: a message or video comes through slowly.',
         },
       ],
       situation: {
