@@ -51,15 +51,15 @@ export default {
         "lesson": "pm.analyse.funnel",
         "quote": "Het probleem staat in de kop van een vis, de mogelijke oorzaken staan op graten, per categorie."
       },
-      "q": "Welk gereedschap ordent mogelijke oorzaken per categorie rond het probleem?",
+      "q": 'Een team heeft twintig mogelijke oorzaken van afkeur op geeltjes staan. Het wil ze ordenen onder kopjes als mens, machine en materiaal. Welk hulpmiddel past daarbij?',
       "options": [
-        "De SIPOC met de leveranciers en klanten van het probleem",
-        "Het paretodiagram met een opgetelde lijn over de oorzaken",
-        "Het visgraatdiagram van Ishikawa",
-        "De 5 keer waarom met een keten van vragen"
+        'De SIPOC met leveranciers, proces en klanten',
+        'Het paretodiagram met een optellijn voor de oorzaken',
+        'Het visgraatdiagram, ook wel Ishikawa-diagram',
+        'De 5 keer waarom, als keten van vragen'
       ],
-      "answer": "Het visgraatdiagram van Ishikawa",
-      "why": "Het visgraatdiagram ordent mogelijke oorzaken per kop. Het pareto telt categorieën, de SIPOC tekent grenzen en 5 keer waarom volgt één keten."
+      "answer": 'Het visgraatdiagram, ook wel Ishikawa-diagram',
+      "why": 'Het probleem staat in de kop van de vis, de mogelijke oorzaken per kopje op de graten. Zo zie je ook welk kopje nog leeg is. Een pareto telt hoe vaak iets voorkomt, een SIPOC laat zien waar een proces begint en eindigt, en met 5 keer waarom volg je één oorzaak.'
     },
     {
       "id": "b4",
@@ -191,7 +191,7 @@ export default {
       },
       "kind": "gap",
       "q": "Vul het ontbrekende getal in.",
-      "text": "Een pareto van klachten heeft een lijn die de aandelen optelt. Boven de laatste staaf staat die lijn op ___ procent.",
+      "text": 'Een grafiek heeft per soort klacht een staaf, van vaak naar zelden. Een lijn erboven telt de aandelen op: eerst 45%, dan 70%, dan 85%. Boven de laatste staaf staat die lijn op ___ procent.',
       "accept": [
         "100",
         "honderd"
@@ -202,7 +202,7 @@ export default {
         "50",
         "20"
       ],
-      "why": "De lijn telt de aandelen van alle soorten op, en samen zijn die het hele probleem. De 80 en 20 komen uit een vuistregel over scheve verdelingen, niet uit het einde van de lijn."
+      "why": 'Alle soorten klachten samen zijn het hele probleem, dus de lijn eindigt op 100. Zo’n grafiek heet een pareto. De 80 en 20 komen uit een vuistregel over scheve verdelingen, niet uit het einde van de lijn.'
     },
     {
       "id": "b12",
@@ -393,7 +393,7 @@ export default {
       },
       "kind": "gap",
       "q": "Vul het ontbrekende woord in.",
-      "text": "Een oorzaak is een ___ tot data haar steunen.",
+      "text": 'De ploegleider weet het zeker: de afkeur komt door de nieuwe lijm. Niemand heeft het nagemeten. Behandel zijn idee daarom als een ___, die je toetst voordat je iets verandert.',
       "accept": [
         "hypothese"
       ],
@@ -404,7 +404,7 @@ export default {
         "tegenmaatregel",
         "conclusie"
       ],
-      "why": "Zonder data is een oorzaak een hypothese: een voorstel dat je kunt toetsen. Een feit of conclusie volgt pas uit data."
+      "why": 'Een hypothese is een idee dat je kunt toetsen, bijvoorbeeld door de afkeur met oude en nieuwe lijm te vergelijken. Pas als de cijfers het steunen, noem je het een oorzaak. Een verhaal dat goed klinkt, is nog geen feit.'
     },
     {
       "id": "b22",
@@ -592,7 +592,7 @@ export default {
       },
       "kind": "gap",
       "q": "Vul het ontbrekende woord in.",
-      "text": "Een stap die de klant niet zou betalen maar die de wet eist, is ___ maar niet waarde toevoegend.",
+      "text": 'Een fabriek moet van de wet elk kwartaal haar uitstoot meten. De klant zou daar niet apart voor betalen. Die stap voegt voor hem geen waarde toe, maar is wel ___.',
       "accept": [
         "noodzakelijk"
       ],
@@ -603,7 +603,7 @@ export default {
         "overbodig",
         "extern"
       ],
-      "why": "Wat de wet vereist is noodzakelijk, ook zonder dat de klant ervoor betaalt. Verspild of overbodig zou het pas zijn als de eis wegvalt."
+      "why": 'Wat de wet vraagt, kun je niet schrappen, ook al betaalt de klant er niet voor. Je kunt het wel eenvoudiger of sneller doen. Overbodig wordt de stap pas als de eis wegvalt.'
     },
     {
       "id": "b32",

@@ -287,8 +287,8 @@ export default {
       level: 3,
       source: { lesson: "eng.quality.chartchoice", quote: "Individual readings: I-MR. Percentage defective: p chart." },
       kind: "match",
-      q: "A plant sets up four new charts. Match each measurement to the chart that fits it.",
-      pairs: [["The fill height of 4 bottles taken every 30 minutes","X-bar/R chart"],["The oven temperature read once at the start of each shift","I-MR chart"],["The share of invoices with an error, out of those processed that day","p chart"],["The number of flaws counted on every square metre of rolled foil","c chart"]],
+      q: 'A plant wants to follow four things on a control chart. Which kind of chart fits which measurement?',
+      pairs: [['Every half hour you measure how full four bottles are','Chart for small groups of readings (X-bar/R)'],['At the start of each shift you read the oven temperature once','Chart for single readings (I-MR)'],['You count what share of that day’s invoices has an error','Chart for the share that is wrong (p)'],['You count the number of flaws on each square metre of foil','Chart for the number of flaws per fixed area (c)']],
       why: "First ask what you have: a measurement or a count. If you measure a few at a time, you follow average and spread (X-bar/R). If it is one, an I-MR chart. If you count what share is wrong, a p chart. If you count flaws on a fixed area, a c chart.",
     },
     {

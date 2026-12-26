@@ -112,7 +112,7 @@ export default {
           why: 'Aan het eind van Define weet iedereen welk probleem je oplost, en dat staat in een projectopdracht. De meting komt in Measure, de geteste oplossing in Improve en het bewezen resultaat in Control.',
         },
         {
-          q: 'Waarom maak je geen planning vóór het probleem is afgesproken?',
+          q: 'Een sponsor wil morgen een planning zien, maar iedereen noemt een ander probleem. Waarom spreek je eerst het probleem af?',
           options: [
             'Een planning kost in het begin te veel tijd en de data ontbreken nog',
             'Je plant dan mogelijk het verkeerde en merkt dat pas laat',
@@ -466,6 +466,7 @@ export default {
       parts: [
         {
           id: 'size',
+          model: { id: 'pm.approach.tailor.size', after: 1 },
           title: 'Hoeveel route past hierbij',
           teach: [
             'Twee projecten bij één klant, een maakbedrijf. Het eerste is een klus van twee weken: de etiketprinter van lijn 2 anders inrichten, met drie mensen en weinig risico. Het tweede is een zesmaands programma: een productielijn verhuizen, met drie leveranciers. Dezelfde route met twaalf documenten zou het eerste verstikken en het tweede te weinig sturing geven.\n\nOp maat maken (tailoring) is bepalen hoeveel van de route een project nodig heeft.',
@@ -969,6 +970,7 @@ export default {
         },
         {
           id: 'example',
+          model: { id: 'pm.approach.families.example', after: 'example' },
           title: 'Eén probleem, alle aanpakken',
           example: {
             kind: 'worked',
@@ -2626,7 +2628,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Welke twee dingen wijzen op toolwildgroei bij een klant? Kies alle juiste antwoorden.',
+          q: 'Bij een klant staan de projecten in steeds meer verschillende programma’s: toolwildgroei. Aan welke twee dingen herken je dat? Kies alle juiste antwoorden.',
           options: [
             'Een team vervangt zijn oude tool door een nieuwe en sluit de oude af',
             'Na een jaar vier borden en niemand weet welk het plan is',

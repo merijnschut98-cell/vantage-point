@@ -340,7 +340,8 @@ h1.round-title { margin: 0; }
 .stat.ok b { color: var(--ok-text); }
 .stat.bad b { color: var(--bad); }
 .transcript { margin: 0; white-space: pre-wrap; }
-.transcript mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 4px; }
+/* a filler word: a colour and a line, for who does not see the colour (a vague word has a dashed one) */
+.transcript mark { background: var(--mark); color: inherit; border-radius: 2px; padding: 0 4px; text-decoration: underline; text-underline-offset: 3px; }
 /* Vague words: a different colour from fillers, plus an underline (not colour alone). */
 .vague { background: var(--tint); border-radius: 2px; padding: 0 4px;
   text-decoration: underline dashed var(--accent-dark); text-underline-offset: 3px; }
@@ -1410,6 +1411,52 @@ html.figure-full-open .reel-x .fc { perspective: none; }
 /* the progress line grows when a micro lesson is done (transform only) */
 .screen.lesson.reel-on .part-bar-wrap.grow .part-bar::after { transform-origin: left center; animation: deck-pg-grow 600ms cubic-bezier(.2,.8,.2,1); }
 
+/* The speaking round is one card (src/ui/round.js), and the end of the take turns it on the feedback screen
+   (src/ui/feedback.js): .round-stack puts it there in the very place and size it had in the reel. */
+.screen.round.reel-on { padding-bottom: 16px; }
+.top:has(+ .round) .round-title, .top:has(+ .feedback) .round-title { overflow-wrap: anywhere; hyphens: auto; }
+.round-card > .fc, .round-card > .fc > .fc-face { flex: 1 0 auto; }
+.round-card .fc-face { gap: 12px; min-width: 0; }
+.round-card p.fc-q, .round-card .transcript { overflow-wrap: anywhere; }
+.round-card .sticky-cta { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: auto -16px 0; padding: 8px 16px 12px; background: var(--card); }
+.round-card .round-leave { align-self: stretch; }
+/* speak or type, and harder: words, no block (a filled button is only for the microphone) */
+.round-card .segmented { justify-content: center; gap: 0 12px; padding: 0; background: none; }
+.round-card .segmented button { flex: none; min-width: 44px; padding: 8px 12px; background: none; box-shadow: none; color: var(--muted); font-weight: 400; }
+.round-card .segmented button.on { color: var(--accent-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
+.round-card .tip > summary { min-height: 44px; display: flex; align-items: center; gap: 4px; }
+/* the ring grows with large text, so the seconds stay inside it and on one line */
+.round-card .ring-wrap { flex: none; width: max(110px, 5.6em); height: max(110px, 5.6em); }
+.round-card .answer-row { flex-wrap: wrap; }
+.round-card .answer-row .ring-wrap { width: max(84px, 4.6em); height: max(84px, 4.6em); }
+.round-card .ring-label { white-space: nowrap; }
+.round-card .budget-chip { align-self: flex-start; margin: 0; }
+.round-card .live { min-height: 72px; max-height: min(32dvh, max(96px, var(--live-room, 100dvh))); } /* on a small phone the words stay above Done */
+.round-card .harder { color: var(--muted); }
+.round-card .harder.on { color: var(--accent-dark); }
+.round-short { text-align: center; outline: none; }
+/* the back: the numbers in a quiet row, no boxes */
+.round-card .stats { display: flex; flex-wrap: wrap; justify-content: space-between; margin-top: auto; padding-top: 12px; gap: 8px 4px; }
+.round-card .stat { max-width: 4.9em; padding: 0; border: 0; box-shadow: none; background: none; }
+.round-card .stat b { font-size: var(--text-md); }
+.round-card .round-more { position: sticky; bottom: 0; flex: none; margin: 0 -16px; border-radius: 0 0 var(--radius-lg) var(--radius-lg); background: var(--card); color: var(--muted); }
+.round-card .ken-hop { animation-delay: 420ms; } /* when the card lies still */
+.feedback .rate-row { display: flex; flex-wrap: wrap; } /* five in a row, and more rows only with large text */
+.feedback .rate-btn { flex: 1 1 0; }
+.cross-gap { flex: none; width: 44px; height: 44px; }
+.round-stack { position: relative; overflow: hidden; flex: none; margin-bottom: -12px; }
+.round-stack .deck-sheet { bottom: auto; height: var(--front-h); box-sizing: border-box; }
+.reel-x.round-stack .reel-card.round-card { position: relative; inset: auto; margin: 12px 8px; height: var(--front-h, auto); overscroll-behavior: auto; } /* a long back scrolls on the card, and then the page */
+.screen.feedback.from-round, .from-round .fc-front * { animation: none; } /* the same card: nothing on it comes up again */
+.screen.feedback.is-short { padding-bottom: 16px; }
+.screen.feedback.from-round > .round-stack + * { scroll-margin-top: 72px; }
+.screen.feedback.turning > :not(.round-stack) { display: none; }
+@media (max-width: 479px) {
+  .screen.round.reel-on .reel-x, .round-stack { margin-left: -16px; margin-right: -16px; }
+  .reel-x.round-stack .reel-card.round-card { margin-left: 24px; margin-right: 24px; }
+}
+@media (max-width: 349px) { .reel-x.round-stack .reel-card.round-card { margin-left: 16px; margin-right: 16px; } }
+
 /* ---- "Wereld nu" (src/ui/nowpack.js) ---- */
 .now-head { display: flex; flex-direction: column; align-items: flex-start; gap: 4px; }
 .now-head h1 { margin: 0; }
@@ -1945,7 +1992,8 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 /* The model card of a lesson (src/ui/modelcard.js): the drawing on the front, what it means on the back. Every colour is a
    token, so light and dark both work. */
 .model-card { cursor: pointer; }
-.fc.mc { flex: 1 0 auto; perspective: 2400px; }
+/* No perspective of its own: the whole card turns (.card-turn-in), and with one Chrome left the back painted askew after the turn. */
+.fc.mc { flex: 1 0 auto; perspective: none; }
 .mc-face { flex: 1 0 auto; gap: 12px; }
 .mc-title:focus { outline: none; }
 .mc-title:focus-visible { outline: 2px solid var(--accent); outline-offset: 4px; border-radius: 2px; }
@@ -1965,7 +2013,7 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .mc-work-title { margin: 0 0 4px; font: 600 var(--text-sm)/1.4 var(--font-read); letter-spacing: normal; }
 .mc-by { margin: 0; font-size: var(--text-sm); color: var(--muted); }
 /* the once-only hint between the arrows, in the place of the deck's own .swipe-tip */
-.reel-card > .reel-row .mc-tip { flex: 1; align-self: center; margin: 0; padding: 0 4px; font-size: var(--text-sm); color: var(--muted); text-align: center; pointer-events: none; }
+.reel-card > .reel-row .mc-tip { flex: 1; min-width: 0; align-self: center; margin: 0; padding: 0; overflow: hidden; white-space: nowrap; text-overflow: ellipsis; font-size: var(--text-sm); color: var(--muted); text-align: center; pointer-events: none; }
 .reel-card > .reel-row .mc-tip[hidden] { display: none; }
 /* the drawings (src/ui/modelshapes.js) */
 .mc-t { font: 400 14px var(--font-read); fill: var(--ink); }
@@ -1996,6 +2044,10 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .mc-rule { stroke: var(--muted); stroke-opacity: .55; stroke-width: 2; stroke-linecap: round; }
 .mc-lost { fill: none; stroke: var(--muted); stroke-width: 1.5; stroke-dasharray: 4 4; }
 .mc-ext { fill: var(--card); stroke: var(--accent); stroke-width: 2; stroke-dasharray: 5 3; }
+.mc-ext-solid { fill: var(--card); stroke: var(--accent); stroke-width: 2.5; }
+.mc-lane { fill: none; stroke: var(--hairline); stroke-width: 1; }
+.mc-run { fill: none; stroke: var(--ink); stroke-width: 2; stroke-linejoin: round; }
+.mc-run-dot { fill: var(--ink); }
 .mc-stop { stroke: var(--ink); stroke-width: 2; }
 .mc-warn { fill: var(--card); stroke: var(--ok-text); stroke-width: 2; stroke-linejoin: round; }
 .mc-ladder { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }

@@ -2296,10 +2296,10 @@ export default {
       said: 'Wat je hoort in projecten: “Dat probleem kennen we al maanden. Daar wordt aan gewerkt.”',
       recall: [
         {
-          q: 'Wat is het verschil tussen een risico en een issue?',
-          options: ['Een risico is een groot probleem, een issue is een klein probleem', 'Een risico kan nog gebeuren, een issue gebeurt nu en vraagt actie', 'Een risico staat in de issuelog, een issue in de risicolijst', 'Een risico gaat over geld en planning, een issue over mensen en gedrag'],
-          answer: 'Een risico kan nog gebeuren, een issue gebeurt nu en vraagt actie',
-          why: 'Het onderscheid zit in de tijd: misschien later tegenover nu. Een risico dat werkelijkheid wordt verhuist van de risicolijst naar de issuelog, niet andersom.',
+          q: 'Maandag zegt een leverancier: “Misschien haal ik vrijdag niet.” Vrijdag is de levering er echt niet. Was dit een risico of een issue?',
+          options: ['Maandag een issue, want het was nog klein; vrijdag een risico', 'Maandag een risico, want het kon nog gebeuren; vrijdag een issue', 'Beide dagen een risico, want het gaat over de planning', 'Beide dagen een issue, want het komt door de leverancier'],
+          answer: 'Maandag een risico, want het kon nog gebeuren; vrijdag een issue',
+          why: 'Het verschil zit in de tijd: een risico kan nog gebeuren, een issue gebeurt nu en vraagt actie. Vrijdag verhuist dit punt dus van de risicolijst naar de issuelog, met een eigenaar. Hoe groot het is of wie het veroorzaakt, maakt daarvoor niet uit.',
         },
         {
           q: 'Een issue over verkeerde cijfers van een vulmachine moet een eigenaar krijgen. Wie wordt dat?',

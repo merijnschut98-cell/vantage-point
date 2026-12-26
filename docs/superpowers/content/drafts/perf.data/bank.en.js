@@ -403,7 +403,7 @@ export default {
     q('b34', 'shape', 1, 'average', "The median is the middle value when you put all cases in order; with an even number it sits halfway between the two middle ones.", {
       kind: "gap",
       q: "Pick the number that fits.",
-      text: "Five repairs took 4, 9, 30, 5 and 2 days. The median is ___ days.",
+      text: "A technician reports five repairs: 4, 9, 30, 5 and 2 days. One long one pulls the average up. So you give the median: ___ days.",
       accept: ["5"],
       choices: ["5","10","16","30"],
       why: "First put them in order: 2, 4, 5, 9, 30. The middle one is 5. Without sorting you end up at 30. 10 is the average and 16 lies halfway between the shortest and the longest.",

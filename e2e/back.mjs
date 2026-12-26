@@ -176,6 +176,24 @@ try {
   await tap('.round-title');
   await back(); w = await where(); check(w.screen === 'module', `back from a test: its module ${JSON.stringify(w)}`);
 
+  // a speaking round: back before the take leaves; during it the first back asks and the second leaves
+  const begin = () => app(async () => {
+    const { makePrompt } = await import('/src/core/lesson.js');
+    const a = window.__app;
+    a.updateSettings({ mode: 'type' });
+    a.go('round', { prompt: makePrompt('minute', a.content, () => 0.3, {}), modifier: null, timing: { prepS: 0, answerS: 60, questions: 1 } });
+  });
+  await open();
+  await begin();
+  await tap('.round-title');
+  await back(); check((await where()).screen === 'home', 'back on the start of a round leaves it');
+  await begin();
+  await tap('.round-card .btn-primary');
+  await page.locator('.type-input').fill('dit wil ik niet kwijt');
+  await back(); w = await where();
+  check(w.screen === 'round' && await page.locator('.type-input').inputValue() === 'dit wil ik niet kwijt' && await page.locator('.round-leave').isVisible(), `one back in a take asks and keeps it ${JSON.stringify(w)}`);
+  await back(); check((await where()).screen === 'home', 'the second back leaves the take');
+
   // a sheet closes first
   await open();
   await tap('.navbar .nav-item:nth-child(2)');

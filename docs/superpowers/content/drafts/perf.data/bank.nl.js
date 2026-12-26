@@ -403,7 +403,7 @@ export default {
     q('b34', 'shape', 1, 'average', "De mediaan is de middelste waarde als je alle gevallen op volgorde zet; bij een even aantal ligt hij midden tussen de twee middelste.", {
       kind: "gap",
       q: "Kies het getal dat past.",
-      text: "Vijf reparaties duurden 4, 9, 30, 5 en 2 dagen. De mediaan is ___ dagen.",
+      text: "Een monteur meldt vijf reparaties: 4, 9, 30, 5 en 2 dagen. Eén lange trekt het gemiddelde omhoog. Jij noemt daarom de mediaan: ___ dagen.",
       accept: ["5"],
       choices: ["5","10","16","30"],
       why: "Zet ze eerst op volgorde: 2, 4, 5, 9, 30. De middelste is 5. Zonder sorteren kom je op 30 uit. 10 is het gemiddelde en 16 ligt halverwege de kortste en de langste.",

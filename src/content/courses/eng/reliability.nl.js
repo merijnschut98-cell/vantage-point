@@ -559,10 +559,10 @@ export default {
           items: [
             'Bewaar het kapotte onderdeel en de gegevens van de storing',
             'Lees op dat bewaarde onderdeel af welke schade het toont',
-            'Benoem vanuit die schade de fysieke, menselijke en latente oorzaak',
+            'Zoek vanuit die schade de oorzaak: in het onderdeel, de handeling en de organisatie',
             'Spreek per oorzaak een actie af, met eigenaar en datum',
           ],
-          why: 'Gooit iemand het lager weg, dan valt er niets meer af te lezen, dus bewaren komt eerst. Zonder de schade te bekijken is een oorzaak een gok. En een actie zonder oorzaak pakt misschien het verkeerde aan.',
+          why: 'Gooit iemand het lager weg, dan valt er niets meer af te lezen. Zonder de schade te bekijken is een oorzaak een gok. Zoek door tot achter de handeling: waarom kon iemand het lager verkeerd monteren? Een actie zonder die oorzaak pakt misschien het verkeerde aan.',
         },
       ],
       practice: [
@@ -761,15 +761,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Bij het analyseren van storingsdata kom je deze begrippen tegen. Wat betekent elk?',
+          q: 'Een fabriek houdt bij na hoeveel uur haar pompen uitvallen, om te voorspellen hoe het met de rest gaat. Wat betekent elk woord uit die analyse?',
           kind: 'match',
           pairs: [
-            ['Mediaanrang', 'Het geschatte deel van de units dat op die leeftijd is uitgevallen'],
-            ['Suspensie', 'Een unit die nog draait of zonder storing is weggehaald'],
-            ['Betrouwbaarheidsinterval', 'Het bereik waarin de echte bèta waarschijnlijk ligt'],
-            ['Crow-AMSAA-plot', 'De trend van storingen bij een repareerbaar systeem'],
+            ['Mediaanrang', 'Het geschatte deel van de pompen dat op een bepaalde leeftijd is uitgevallen'],
+            ['Suspensie', 'Een pomp die nog draait of zonder storing is weggehaald'],
+            ['Betrouwbaarheidsinterval', 'Het bereik waarin de echte waarde waarschijnlijk ligt'],
+            ['Crow-AMSAA-plot', 'Een grafiek die laat zien of storingen vaker of minder vaak komen'],
           ],
-          why: 'Met de mediaanrang zet je elke storing op de goede hoogte in de grafiek. Suspensies horen erbij, want ook wie overleeft zegt iets. Een breed interval waarschuwt je voor te weinig data. De Crow-AMSAA-plot laat zien of het beter of slechter gaat.',
+          why: 'De mediaanrang zegt hoe hoog je elke storing in de grafiek zet. Pompen die nog draaien tellen mee: laat je ze weg, dan lijken je pompen slechter dan ze zijn. Een breed interval waarschuwt voor te weinig gegevens. De laatste grafiek gebruik je voor machines die je repareert en die opnieuw uitvallen.',
         },
       ],
       situation: {
@@ -1387,10 +1387,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Zet deze opstellingen van minst naar meest beschikbaar, als elke machine 95% beschikbaar is.',
+          q: 'Een machine is 95% van de tijd beschikbaar. Je kunt hem op drie manieren inzetten. Zet ze op volgorde, van het vaakst stil naar het minst vaak stil.',
           kind: 'order',
-          items: ['Drie machines achter elkaar', 'Eén machine', 'Twee machines parallel, waarvan één genoeg is'],
-          why: 'In serie tellen de stilstanden op, dus drie machines halen samen zo’n 86%. Eén machine haalt 95%, en parallel met een reserve komt het op 99,75%.',
+          items: ['Drie van die machines achter elkaar, die alle drie moeten draaien', 'Eén machine alleen', 'Twee machines naast elkaar, waarvan er één genoeg is'],
+          why: 'Achter elkaar stopt de lijn al als één van de drie uitvalt, dus dan ben je nog maar zo’n 86% van de tijd beschikbaar. Naast elkaar sta je pas stil als ze allebei tegelijk stuk zijn, en dat gebeurt zelden: 99,75% beschikbaar.',
         },
         {
           q: 'Een fabriek heeft een reservepomp naast de gewone pomp. Toch kunnen ze samen falen. Welke maatregel verkleint welk probleem?',
@@ -1533,16 +1533,16 @@ export default {
       said: 'Wat engineers zeggen: “Laat me niet de kleur van de health index zien. Laat me zien hoeveel euro per jaar het wegneemt, en welk getal erin een gok is.”',
       recall: [
         {
-          q: 'Welke twee getallen vermenigvuldig je voor het risico in euro’s per jaar van een asset?',
+          q: 'Een fabriek wil het risico van haar machines vergelijken, in euro’s per jaar. Welke twee getallen vermenigvuldigt ze daarvoor per machine?',
           hint: 'De uitkomst staat in euro’s per jaar. Zoek de twee eenheden die samen precies dat opleveren.',
           options: [
-            'De kans op falen per jaar en het gevolg in euro’s',
-            'De leeftijd van de asset en de prijs van een nieuwe',
-            'Het aantal storingen en de kosten van de ingreep',
-            'De jaarkosten van de ingreep en de levensduur',
+            'De kans op uitval per jaar en de schade in euro’s',
+            'De leeftijd in jaren en de prijs van een nieuwe',
+            'Het aantal storingen en de kosten van het onderhoud',
+            'De onderhoudskosten per jaar en de levensduur',
           ],
-          answer: 'De kans op falen per jaar en het gevolg in euro’s',
-          why: 'Een machine met 1% kans per jaar en €2 miljoen schade kost gemiddeld €20.000 per jaar. Zo kun je een zeldzame ramp vergelijken met een klein probleem dat vaak terugkomt. Wat de ingreep kost, vergelijk je pas daarna.',
+          answer: 'De kans op uitval per jaar en de schade in euro’s',
+          why: 'Een machine met 1% kans per jaar en €2 miljoen schade kost gemiddeld €20.000 per jaar. Zo kun je een zeldzame ramp vergelijken met een klein probleem dat vaak terugkomt. Wat het onderhoud kost, zet je daar pas daarna naast.',
         },
         {
           q: 'Een netbeheerder weegt of hij een kabelsectie zal aanpakken, door het risico in euro’s te rekenen. Welke twee getallen vergelijkt hij dan?',
@@ -1599,13 +1599,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Een netbeheerder rekent het risico van een asset uit in euro’s. Wat betekent elk begrip daarbij?',
+          q: 'Een netbeheerder rekent voor zijn kabels en transformatoren uit hoeveel risico hij loopt, in euro’s. Wat betekent elk begrip dat hij daarbij gebruikt?',
           kind: 'match',
           pairs: [
-            ['Health index', 'Een conditiescore waarmee je de kans op falen schat'],
-            ['Waarderingskader', 'Afgesproken eurobedragen per gevolg, zoals een klantminuut'],
-            ['ALARP', 'Risico verlagen tot de kosten grof onevenredig zijn aan de winst'],
-            ['Gevolg van falen', 'Wat een storing aanricht aan veiligheid, milieu, klanten en geld'],
+            ['Health index', 'Een cijfer voor de conditie, waarmee je de kans op uitval schat'],
+            ['Waarderingskader', 'Afgesproken eurobedragen per soort schade, zoals een minuut zonder stroom'],
+            ['ALARP', 'Het risico verlagen tot een volgende stap veel te duur is voor wat hij oplevert'],
+            ['Gevolg van falen', 'Wat een storing aanricht: gewonden, milieu, klanten en geld'],
           ],
           why: 'Kans maal gevolg geeft het risico. De health index helpt de kans schatten, het waarderingskader zet elk gevolg om in euro’s. Bij veiligheid reken je niet zuiver op winst: ALARP vraagt je door te gaan tot de kosten echt buiten verhouding zijn.',
         },
@@ -2218,16 +2218,16 @@ export default {
           why: 'De controle kost elke keer tijd en levert niets op. Ze kan zelfs schade geven: een deksel dat vaak opengaat, laat vuil binnen. Die uren kun je beter besteden aan een storing die wel voorkomt.',
         },
         {
-          q: 'Voor elke storing de diepere oorzaak uitzoeken kost te veel tijd. Een fabriek doet het daarom bij een herhaalstoring. Welke storing hoort daarbij?',
+          q: 'Een fabriek zoekt de diepere oorzaak pas uit bij een herhaalstoring, want elke storing uitzoeken kost te veel tijd. Bij welke pomp doet ze dat?',
           hint: 'Een analyse kost tijd. Denk aan wat er gelijk moet zijn, en aan hoe vaak het terug moet komen.',
           options: [
-            'Dezelfde storing aan dezelfde machine, drie keer in een jaar',
-            'De storing met de langste stilstand van het hele jaar',
-            'Een storing die een monteur zelf niet kon verhelpen',
-            'Een storing in de eerste maand na een grote revisie',
+            'In pomp A liep in één jaar drie keer hetzelfde lager vast',
+            'Pomp B stond één keer een hele week stil, de langste stop van het jaar',
+            'Pomp C kreeg een storing die de monteur niet zelf kon maken',
+            'Pomp D had drie storingen: een lager, een zekering en een lekke slang',
           ],
-          answer: 'Dezelfde storing aan dezelfde machine, drie keer in een jaar',
-          why: 'Gaat hetzelfde onderdeel op dezelfde manier weer stuk, dan nam de reparatie de oorzaak niet weg. De volgende komt dus ook. Drie keer per jaar is een gangbare grens. Een lange stop is ook een onderzoek waard, maar is nog geen herhaling.',
+          answer: 'In pomp A liep in één jaar drie keer hetzelfde lager vast',
+          why: 'Loopt hetzelfde lager steeds weer vast, dan nam de reparatie de oorzaak niet weg, en komt de volgende storing ook. Drie keer per jaar is een gangbare grens. Pomp D had er ook drie, maar telkens iets anders. Een lange stop is ook een onderzoek waard, maar is nog geen herhaling.',
         },
         {
           q: 'Een programma om machines minder te laten uitvallen draait als een kringloop. In welke volgorde begin je?',
@@ -2655,15 +2655,15 @@ export default {
           why: 'De R staat voor reliability: de kans dat één unit het jaar zonder storing doorkomt. Bij duizend units draaien er na een jaar dus nog zo’n 950. Hoe lang een unit gemiddeld meegaat, zegt dit getal niet.',
         },
         {
-          q: 'Een fabrikant noemt een MTBF van 100 jaar voor een kabelsoort. Wat zegt dat getal?',
+          q: 'Een fabrikant noemt voor een kabelsoort een MTBF (gemiddelde tijd tussen storingen) van 100 jaar. Jouw bedrijf heeft 100 van die kabels. Wat mag je verwachten?',
           options: [
-            'Een kabel gaat ongeveer 100 jaar mee',
-            'De helft van de kabels is na 100 jaar uitgevallen',
-            'Na 100 jaar is een kabel afgeschreven',
-            'Per jaar valt ongeveer één op de 100 kabels uit',
+            'Dat een kabel ongeveer 100 jaar meegaat',
+            'Dat na 100 jaar de helft is uitgevallen',
+            'Dat je ze na 100 jaar moet vervangen',
+            'Dat er ongeveer één kabel per jaar uitvalt',
           ],
-          answer: 'Per jaar valt ongeveer één op de 100 kabels uit',
-          why: 'De MTBF volgt uit de storingen van het park en zegt niets over slijtage. Eén gedeeld door 100 jaar is een faalkans van 1% per jaar. Op jouw ene kabel zit dus geen garantiebewijs van honderd jaar.',
+          answer: 'Dat er ongeveer één kabel per jaar uitvalt',
+          why: 'De MTBF komt uit de storingen van een grote groep kabels: per 100 kabeljaren is er één storing. Met 100 kabels maak je elk jaar 100 kabeljaren. Hoe oud één kabel wordt, zegt het getal niet, want slijtage zit er niet in.',
         },
       ],
       practice: [

@@ -164,21 +164,21 @@ export default {
       ],
       practice: [
         {
-          q: 'Welke tekenen wijzen op te weinig beschermgas bij MAG? Kies alle juiste antwoorden.',
+          q: 'Bij MAG-lassen blaast de toorts gas over de las, zodat er geen lucht bij het vloeibare staal komt. Aan welke dingen merk je dat er te weinig gas is? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'De boog ploft en er vliegen veel spatten',
-            'Gasbelletjes (porositeit) in de las',
-            'De boog knettert gelijkmatig, als spek in de pan',
-            'Een bros geworden las door zuurstof en stikstof',
-            'Een wolfraamelektrode die wegsmelt',
+            'Het lassen knalt en spettert',
+            'Er zitten gasbelletjes in de las',
+            'Het lassen knettert gelijkmatig, als spek in de pan',
+            'De las breekt snel, want er is lucht in het staal gekomen',
+            'Het lassen geeft een gladde, gelijkmatig brede naad',
           ],
           answers: [
-            'De boog ploft en er vliegen veel spatten',
-            'Gasbelletjes (porositeit) in de las',
-            'Een bros geworden las door zuurstof en stikstof',
+            'Het lassen knalt en spettert',
+            'Er zitten gasbelletjes in de las',
+            'De las breekt snel, want er is lucht in het staal gekomen',
           ],
-          why: 'Lucht bij vloeibaar staal is het probleem. Gas uit die lucht stolt mee als belletjes en maakt de las bros, en de boog wordt onrustig. Een gelijkmatig geluid hoort juist bij een goede instelling. Een wolfraamelektrode zit alleen in een TIG-toorts.',
+          why: 'Zonder gas komt er lucht bij het vloeibare staal. Die stolt mee als belletjes en maakt de las bros, en de vlamboog wordt onrustig. Een gelijkmatig geluid en een gladde, even brede las horen juist bij een goede instelling.',
         },
       ],
       situation: {
@@ -322,7 +322,7 @@ export default {
         },
         {
           lintOk: 'Volt en ampère blijven gelijk, dus wie de snelheid vergeet denkt dat de warmte ook gelijk blijft.',
-          q: 'De lasser gaat van 400 naar 200 mm per minuut, met dezelfde volt en ampère. Wat gebeurt er met de warmte-inbreng?',
+          q: 'Een lasser gaat half zo snel langs de naad: van 400 naar 200 mm per minuut. De stroom en de spanning blijven gelijk. Wat gebeurt er met de warmte die elke millimeter las krijgt?',
           options: [
             'Die halveert',
             'Die blijft gelijk',
@@ -330,7 +330,7 @@ export default {
             'Die wordt vier keer zo groot',
           ],
           answer: 'Die verdubbelt',
-          why: 'De warmte-inbreng is omgekeerd evenredig met de lassnelheid: half zo snel is twee keer zoveel warmte per mm.',
+          why: 'De boog geeft per seconde evenveel warmte, maar blijft bij elke millimeter twee keer zo lang. De plaat wordt dus heter en trekt sneller krom. Trager lassen lijkt zorgvuldig, maar is niet vanzelf beter.',
         },
         {
           q: 'Een lasser moet plaat van 1,5 mm dun lassen, rechtop tegen een wand. Het gesmolten metaal kan door de plaat zakken of naar beneden lopen. Welke boog kiest hij?',
@@ -616,14 +616,14 @@ export default {
       title: 'Wat warmte met het staal doet: WBZ, voorwarmen en lastige metalen',
       pre: [
         {
-          q: 'Waarom krijgt dikke plaat eerder harde, scheurgevoelige lassen dan dunne plaat, bij dezelfde warmte-inbreng?',
+          q: 'Je last een dikke en een dunne plaat van hetzelfde staal, met dezelfde instellingen. De las in de dikke plaat wordt hard en scheurt sneller. Hoe komt dat?',
           options: [
-            'De massa trekt warmte weg, dus de las koelt sneller',
-            'Dikke plaat is meestal van minder goed staal',
-            'Dikke plaat vraagt meer stroom en wordt daardoor hard',
-            'Dikke plaat neemt meer waterstof op uit de lucht',
+            'De dikke plaat trekt de warmte weg, dus de las koelt te snel af',
+            'Dikke plaat bevat meer vuil, en dat komt bij het lassen vrij',
+            'De las in dikke plaat blijft langer heet en wordt daardoor hard',
+            'Dikke plaat neemt tijdens het lassen meer vocht op uit de lucht',
           ],
-          answer: 'De massa trekt warmte weg, dus de las koelt sneller',
+          answer: 'De dikke plaat trekt de warmte weg, dus de las koelt te snel af',
           why: 'Al dat koude metaal rond de las zuigt de warmte weg, zoals koud water een hete pan laat schrikken. Koelt staal zo snel af, dan wordt het hard en bros, en dan scheurt het makkelijker.',
         },
       ],
@@ -939,14 +939,14 @@ export default {
           why: 'De stroom is gelijk, maar gaat nu door een groter vlak. Per mm² komt er dus minder warmte, en er smelt minder metaal. Daarom frees je de punten op tijd bij of zet je de stroom stap voor stap hoger.',
         },
         {
-          q: 'Een robottang spuugt bij elk punt flink vonken van gesmolten metaal. Wat is de waarschijnlijke oorzaak?',
+          q: 'Een lasrobot knijpt twee platen tussen een tang en stuurt er stroom door: puntlassen. Bij elke las spat er vloeibaar metaal tussen de platen uit. Wat is de waarschijnlijke oorzaak?',
           options: [
-            'Te weinig stroom door de tang',
-            'Te veel stroom of te weinig kracht',
-            'Net gefreesde kappen die nog nieuw zijn',
-            'Platen die te dik zijn voor de tang',
+            'Er loopt te weinig stroom door de tang',
+            'Er is te veel stroom, of de tang knijpt te zacht',
+            'De punten van de tang zijn net schoongemaakt',
+            'De platen zijn te dik voor deze tang',
           ],
-          answer: 'Te veel stroom of te weinig kracht',
+          answer: 'Er is te veel stroom, of de tang knijpt te zacht',
           why: 'Bij te veel stroom wordt het metaal zo heet dat het tussen de platen uit spuit. Knijpt de tang te zacht, dan houdt niets het vloeibare metaal binnen. Bij te weinig stroom krijg je juist een te kleine las.',
         },
         {
@@ -988,7 +988,7 @@ export default {
             ['Stepper', 'Geeft meer stroom naarmate de kap slijt'],
             ['Kappenfrees', 'Snijdt de kap weer in vorm'],
           ],
-          why: 'Te weinig warmte geeft een kleine lens of plakpunt, te veel geeft uitspatten en deuken. De stepper compenseert slijtage met meer stroom en de frees snijdt de kap weer in vorm.',
+          why: 'Te weinig warmte smelt het metaal nauwelijks, te veel laat het wegspuiten. De koperen kap wordt door het lassen steeds platter, en dan verdeelt de stroom zich over een groter vlak. De stepper geeft daarom meer stroom, tot de frees de kap weer spits maakt.',
         },
       ],
       situation: {
@@ -1389,7 +1389,7 @@ export default {
             'Welke punten kritisch zijn, zoals bij gordels en stoelen',
             'Hoe vaak per tang wordt gemeten',
           ],
-          why: 'Een plan bepaalt welke punten kritisch zijn, hoe vaak je per tang meet en wat er bij een te klein punt gebeurt. Controles sla je niet over omdat de lijn achterloopt.',
+          why: 'Je kunt maar een klein deel openbreken, dus kies je waar je kijkt: eerst de punten die iemand moeten beschermen. Elke tang slijt in haar eigen tempo, dus meet je per tang. Juist als de lijn achterloopt, wordt er gehaast. Dan is een controle overslaan het gevaarlijkst.',
         },
       ],
       practice: [
@@ -1446,15 +1446,15 @@ export default {
       title: 'Het lasvenster en lastige materialen',
       pre: [
         {
-          q: 'Waarom vraagt puntlassen van aluminium zoveel meer stroom dan staal?',
+          q: 'Bij puntlassen maakt stroom het metaal zo heet dat twee platen aan elkaar smelten. Een autofabriek stapt over van staal naar aluminium en heeft opeens veel meer stroom nodig. Waarom?',
           options: [
-            'Aluminium geleidt zo goed dat het minder heet wordt',
-            'Aluminium is veel dikker dan staalplaat',
-            'Aluminium smelt bij een hogere temperatuur dan staal',
-            'Aluminium is lichter, dus de kappen drukken minder hard',
+            'Stroom loopt makkelijk door aluminium, dus het wordt minder heet',
+            'Aluminium is zachter, dus de tang knijpt de platen te dun',
+            'Aluminium smelt pas bij een hogere temperatuur dan staal',
+            'Aluminium is lichter, dus de tang drukt er minder hard op',
           ],
-          answer: 'Aluminium geleidt zo goed dat het minder heet wordt',
-          why: 'Een laspunt wordt heet doordat het metaal de stroom tegenhoudt. Aluminium houdt weinig tegen, dus dezelfde stroom geeft weinig warmte. Je hebt grofweg twee tot drie keer de stroom van staal nodig. Smelten doet aluminium juist al bij een lagere temperatuur.',
+          answer: 'Stroom loopt makkelijk door aluminium, dus het wordt minder heet',
+          why: 'Metaal wordt heet doordat het de stroom tegenhoudt. Aluminium houdt weinig tegen, dus dezelfde stroom geeft weinig warmte. Je hebt grofweg twee tot drie keer de stroom van staal nodig. Smelten doet aluminium juist al bij een lagere temperatuur.',
         },
       ],
       parts: [
@@ -1544,17 +1544,17 @@ export default {
           q: 'Het lasvenster is het bereik van de stroom waarin een puntlas groot genoeg is zonder te spatten. Door een nieuwe coating wordt het smaller. Wat betekent dat? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'Er is minder marge tegen kapslijtage',
+            'Er is minder marge tegen slijtage van de koperen laspunten (kappen)',
             'Er is meer ruimte om de stroom hoog te zetten',
-            'Er is minder marge tegen slechte pasvorm',
+            'Er is minder marge tegen een kier tussen de platen (slechte pasvorm)',
             'Een kleine afwijking raakt eerder de rand van het venster',
           ],
           answers: [
-            'Er is minder marge tegen kapslijtage',
-            'Er is minder marge tegen slechte pasvorm',
+            'Er is minder marge tegen slijtage van de koperen laspunten (kappen)',
+            'Er is minder marge tegen een kier tussen de platen (slechte pasvorm)',
             'Een kleine afwijking raakt eerder de rand van het venster',
           ],
-          why: 'Een smal venster betekent minder marge tegen kapslijtage, slechte pasvorm en variatie, dus een afwijking raakt sneller de rand. Meer ruimte om de stroom hoog te zetten krijg je er niet van.',
+          why: 'Bij te weinig stroom is de las te klein, bij te veel spat hij. Een smal venster betekent dat die twee dicht bij elkaar liggen. Een versleten kap of een kier tussen de platen is dan al genoeg om erbuiten te vallen. Controleer dus vaker.',
         },
         {
           q: 'Bij puntlassen komt de warmte van de weerstand tussen de twee platen. Op verzinkt staal moet een lasser meer stroom zetten dan op kaal staal. Waarom?',
@@ -1593,15 +1593,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Je gaat puntlassen. Wat geldt bij elk materiaal?',
+          q: 'Een lasrobot last platen op losse punten: een tang knijpt ze samen en stuurt er stroom door. Wat moet je bij elk soort plaat anders doen of verwachten?',
           kind: 'match',
           pairs: [
-            ['Onbekleed staal', 'De meeste speling in de instellingen'],
-            ['Verzinkt staal', 'Meer stroom nodig en een smaller venster'],
-            ['Zeer sterk staal (AHSS)', 'Meer tangkracht en vaak meerdere pulsen'],
-            ['Aluminium', 'Zeer veel stroom en snel slijtende kappen'],
+            ['Gewoon staal zonder laagje', 'Het makkelijkst: stroom en tijd komen niet zo nauw'],
+            ['Staal met een laagje zink', 'Meer stroom, want het laagje smelt en verspreidt die'],
+            ['Extra sterk staal', 'De tang harder laten knijpen, want de plaat veert terug'],
+            ['Aluminium', 'De meeste stroom, en de punten van de tang slijten snel'],
           ],
-          why: 'Zink smelt tussen de platen en maakt de weg voor de stroom te makkelijk, dus er is meer nodig. Zeer sterk staal veert terug en vraagt kracht. Aluminium geleidt goed en wordt daardoor lastig warm. Kaal staal heeft geen van die problemen.',
+          why: 'Zink smelt tussen de platen en maakt de weg voor de stroom te makkelijk, dus er is meer nodig. Sterk staal veert terug en vraagt kracht. Aluminium geleidt zo goed dat het moeilijk heet wordt. Gewoon staal heeft geen van die problemen.',
         },
       ],
       situation: {
@@ -1649,7 +1649,7 @@ export default {
             'Bindingsfout (las niet in het werkstuk opgesmolten)',
           ],
           answer: 'Bindingsfout (las niet in het werkstuk opgesmolten)',
-          why: 'De las kan er perfect uitzien terwijl hij van binnen nooit aan het basismateriaal gehecht is.',
+          why: 'Bij een bindingsfout ligt het lasmetaal als een gladde rups op de plaat, maar het zit er niet aan vast. Van buiten lijkt alles goed, tot er kracht op komt. Spatten, verkleuring en een groefje zie je tenminste, dus die kun je herstellen.',
         },
       ],
       parts: [
@@ -1748,15 +1748,15 @@ export default {
           why: 'Wijst de toorts van de zijkant weg, dan wordt die rand niet heet genoeg om te smelten. Het lasmetaal ligt er dan alleen tegenaan. Dat heet een bindingsfout, en aan de buitenkant kan de las er toch goed uitzien.',
         },
         {
-          q: 'Wat veroorzaakt meestal porositeit (gasbelletjes) bij MAG-lassen?',
+          q: 'In een werkplaats blaast de lastoorts gas over de las, om de lucht weg te houden. Toch zitten er vandaag steeds gasbelletjes in de lassen. Wat is de waarschijnlijkste oorzaak?',
           options: [
-            'Beschermgas dat wegwaait, bijvoorbeeld door tocht',
-            'Een te lage lassnelheid bij gelijke stroom',
-            'Het staal vooraf voorwarmen voordat het lassen begint',
-            'Een dikkere draad in de toorts gebruiken',
+            'Tocht blaast het gas weg, bijvoorbeeld door een open deur',
+            'De lasser beweegt te langzaam, zodat de las te breed wordt',
+            'Het staal is voor het lassen eerst warm gemaakt',
+            'Er zit een dikkere lasdraad in de toorts dan gisteren',
           ],
-          answer: 'Beschermgas dat wegwaait, bijvoorbeeld door tocht',
-          why: 'Komt er lucht bij het smeltbad, dan lost daar gas in op. Stolt het metaal, dan zit dat gas als belletjes vast. Sluit dus de deur, zet een scherm neer of maak het mondstuk schoon. Meer gas geven helpt vaak niet: dat gaat wervelen.',
+          answer: 'Tocht blaast het gas weg, bijvoorbeeld door een open deur',
+          why: 'Komt er lucht bij het vloeibare staal, dan lost daar gas in op. Stolt het metaal, dan zit dat gas als belletjes vast. Sluit dus de deur, zet een scherm neer of maak het mondstuk schoon. Meer gas geven helpt vaak niet: dat gaat wervelen.',
         },
         {
           q: 'Een las in heel sterk staal zag er na het lassen goed uit. Een dag later zit er een scheur vlak naast de las. Wat is het waarschijnlijk?',
@@ -1796,17 +1796,17 @@ export default {
           why: 'Alleen de ontwerper weet hoeveel kracht er op de las komt en wat er gebeurt als hij breekt. Daarom ligt het niveau vooraf vast. Bij een kraan kan een breuk levens kosten, dus daar hoort B. De norm is ISO 5817.',
         },
         {
-          q: 'Bindingsfouten komen vooral voor bij de nachtploeg, sinds een nieuw lasprogramma draait. Wat is het beste eerste voorstel?',
+          q: 'Bij veel lassen van de nachtploeg zit het lasmetaal niet goed aan de plaat vast. Dat begon toen de lasrobots een nieuw programma kregen. Wat is het beste eerste voorstel?',
           kind: 'best',
           options: [
             'De nachtploeg een cursus lassen laten volgen',
-            'De nieuwe programma-instellingen met de LMB vergelijken',
+            'De nieuwe instellingen vergelijken met het geteste lasrecept',
             'De kwaliteitseis voor die lassen verlagen',
             'Meer lassers inzetten om de reparaties snel bij te benen',
           ],
-          answer: 'De nieuwe programma-instellingen met de LMB vergelijken',
+          answer: 'De nieuwe instellingen vergelijken met het geteste lasrecept',
           close: 'De nachtploeg een cursus lassen laten volgen',
-          why: 'De fouten kwamen samen met het nieuwe programma, dus de instellingen zijn de eerste verdachte. Ze met de LMB vergelijken is snel gedaan. Een cursus voor de nachtploeg is pas de beste stap als de instellingen kloppen en de fouten bij een paar lassers blijven.',
+          why: 'De fouten kwamen samen met het nieuwe programma, dus kijk je daar eerst. Vergelijken met het lasrecept (de LMB) is zo gedaan. Een cursus voor de nachtploeg is pas de beste stap als de instellingen kloppen en de fouten bij een paar lassers blijven.',
         },
       ],
       practice: [
@@ -1964,15 +1964,15 @@ export default {
       said: 'Wat engineers zeggen: “Is er een LMB, het lasrecept, voor die las, en is die lasser gekwalificeerd voor verticaal opgaand, van onder naar boven lassen op een staande naad? Want de auditor vraagt naar allebei.”',
       recall: [
         {
-          q: 'Waarom wordt destructief testen veel duurder naarmate er meer robots en ploegen zijn?',
+          q: 'Een fabriek controleert puntlassen door af en toe een onderdeel open te trekken (een peeltest). Er komen meer robots en ploegen bij. Waarom wordt dat testen dan veel duurder?',
           options: [
-            'Een peeltest vraagt een duurdere meetkop dan ultrasoon',
-            'Peeltests maken de kappen van de robot sneller kapot',
-            'Een peeltest moet door een extern lab gedaan worden',
-            'Het geteste onderdeel is vernield en niet te verkopen',
+            'Voor een peeltest is per robot een eigen meetkop nodig',
+            'De punten van de robot slijten sneller door een peeltest',
+            'Een extern lab moet de peeltest uitvoeren',
+            'De geteste onderdelen zijn kapot en niet te verkopen',
           ],
-          answer: 'Het geteste onderdeel is vernield en niet te verkopen',
-          why: 'Bij een peeltest gaat het geteste onderdeel verloren. Hoe meer robots en ploegen, hoe meer onderdelen je per dag opoffert, en die kosten tellen op.',
+          answer: 'De geteste onderdelen zijn kapot en niet te verkopen',
+          why: 'Je test per robot en per ploeg. Komen er meer bij, dan trek je dus elke dag meer goede onderdelen kapot. Daarom stappen fabrieken bij grote aantallen vaak over op meten met geluid, want dat laat het onderdeel heel.',
         },
         {
           q: 'Je zoekt een heel fijn scheurtje dat aan het oppervlak van een las begint. De las is van roestvast staal dat niet magnetisch is. Welke methode past het best?',
@@ -1988,15 +1988,15 @@ export default {
         },
         {
           lintOk: 'De twee namen omgedraaid, precies de verwisseling die op de vloer voorkomt.',
-          q: 'Bij een lasmethode horen twee documenten: de LMK (WPQR) en de LMB (WPS). Wat is het verschil?',
+          q: 'Een bedrijf wil een nieuw soort verbinding gaan lassen. Daarvoor zijn twee documenten nodig: een LMK (Engels: WPQR) en een LMB (WPS). Waarvoor dient elk?',
           hint: 'Eén van de twee ontstaat in het lab, de andere ligt op de werkplek. Welke vraag beantwoordt elk?',
           options: [
-            'De LMB is het testrapport, de LMK de lasinstructie',
-            'De LMK bewijst de methode, de LMB is de lasinstructie',
-            'De LMB kwalificeert de lasser, de LMK kwalificeert de robot',
-            'De LMK is nodig voor robots, de LMB voor mensen',
+            'De LMB bewijst dat de methode werkt, de LMK zegt de lasser wat hij moet doen',
+            'De LMK bewijst dat de methode werkt, de LMB zegt de lasser wat hij moet doen',
+            'De LMB bewijst dat de lasser het kan, de LMK dat de lasrobot het kan',
+            'De LMK is er voor lasrobots, de LMB voor mensen die met de hand lassen',
           ],
-          answer: 'De LMK bewijst de methode, de LMB is de lasinstructie',
+          answer: 'De LMK bewijst dat de methode werkt, de LMB zegt de lasser wat hij moet doen',
           why: 'Eerst last iemand een proefstuk en test een lab het: dat is de LMK, het bewijs dat de methode werkt. Daarna schrijf je de LMB, het recept voor de lasser. Zonder bewijs is het recept maar een idee.',
         },
         {
@@ -2176,15 +2176,15 @@ export default {
           why: 'De ontwerper of klant weet hoe zwaar de las belast wordt en wat het kost als hij breekt. Daarom zet die het niveau op de tekening, voordat er gelast wordt. De lasser en de onderzoeker werken er daarna mee.',
         },
         {
-          q: 'Je zoekt bindingsfouten in een stompe las van 25 mm dik. Welke methode past het best?',
+          q: 'Twee staalplaten van 25 mm dik zijn aan elkaar gelast. Je vreest dat de las diep van binnen, langs de schuine kant, niet aan de plaat vastzit. Hoe onderzoek je dat het best?',
           options: [
-            'Radiografie met een stralingsbron',
-            'Magnetisch onderzoek met een juk',
-            'Ultrasoon onderzoek met een hoekkop',
-            'Penetrantonderzoek met rode vloeistof',
+            'Met een röntgenfoto, recht van boven door het staal',
+            'Met een magneet en ijzerpoeder op de las',
+            'Met geluid dat je schuin het staal in stuurt',
+            'Met rode vloeistof die in scheurtjes trekt',
           ],
-          answer: 'Ultrasoon onderzoek met een hoekkop',
-          why: 'Een bindingsfout is een plat vlak langs de schuine zijkant van de las. Een hoekkop stuurt geluid schuin het staal in, recht op dat vlak, en dan kaatst het terug. Op een röntgenfoto zie je zo’n dun vlak vaak niet, en magneet en vloeistof werken aan het oppervlak.',
+          answer: 'Met geluid dat je schuin het staal in stuurt',
+          why: 'De fout is een plat vlak langs de schuine zijkant van de las. Geluid dat er recht op valt, kaatst terug: ultrasoon onderzoek. Op een röntgenfoto zie je zo’n dun vlak vaak niet. Magneet en vloeistof werken aan het oppervlak.',
         },
         {
           q: 'Een las in een brug wordt met ultrasoon geluid gecontroleerd. Op het scherm staan pieken die je goed moet leren lezen. Wie mag deze controle doen en zeggen of de las goed is?',
@@ -2226,13 +2226,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Deze woorden horen bij ultrasoon onderzoek van lassen. Wat betekent elk?',
+          q: 'Met geluid kun je in een las kijken: een fout in het staal kaatst het terug. Wat hoort bij elk onderdeel van zo’n onderzoek?',
           kind: 'match',
           pairs: [
-            ['Een piek op het scherm (A-scan)', 'De echo van een fout in het staal'],
-            ['Een ijkblok', 'Referentie voor de hoogte van de echo'],
-            ['ISO 9712 niveau 2', 'Voert de test uit en beoordeelt hem'],
-            ['ISO 9712 niveau 3', 'Schrijft de testprocedures'],
+            ['Een piek op het scherm', 'Er zit iets in het staal dat geluid terugkaatst'],
+            ['Een ijkblok, een stuk staal met een bekende fout', 'Hiermee vergelijk je hoe groot de echo is'],
+            ['Een onderzoeker van niveau 2', 'Doet het onderzoek en beoordeelt de uitslag'],
+            ['Een onderzoeker van niveau 3', 'Schrijft op hoe het onderzoek moet gebeuren'],
           ],
           why: 'Een echo zegt pas iets als je hem kunt vergelijken. Daarom meet je eerst een ijkblok met een bekende fout. Het beoordelen doet iemand van niveau 2, volgens een werkwijze die iemand van niveau 3 heeft geschreven.',
         },
@@ -2278,15 +2278,15 @@ export default {
       title: 'Terugkerende lasfouten, vervorming en restspanning',
       pre: [
         {
-          q: 'Bindingsfouten zitten verspreid over alle lassers, maar bijna alleen in verticaal opgaande lassen. Waar zoek je de oorzaak eerst?',
+          q: 'Bij veel lassen zit het lasmetaal niet goed vast aan de plaat. Het gebeurt bij alle lassers, maar bijna alleen als ze van onder naar boven lassen. Waar zoek je de oorzaak eerst?',
           options: [
-            'In de techniek of de LMB voor die positie',
+            'In de techniek of het lasrecept voor die houding',
             'Bij één zwakke lasser',
             'Bij de partij draad van de draadleverancier',
             'Bij de leverancier van het beschermgas',
           ],
-          answer: 'In de techniek of de LMB voor die positie',
-          why: 'Als de fout de positie volgt en niet de persoon, zit de oorzaak in de manier van lassen in die positie.',
+          answer: 'In de techniek of het lasrecept voor die houding',
+          why: 'Lag het aan een lasser, de draad of het gas, dan zag je de fout ook bij andere lassen. Nu volgt hij de houding. Kijk dus hoe er omhoog gelast wordt, en of het recept (de LMB) daar goede instellingen voor geeft.',
         },
       ],
       parts: [
@@ -2604,15 +2604,15 @@ export default {
           why: 'De groeven van de draad snijden staal weg, dus daar is de bout het dunst en breekt hij het eerst. Reken je met de dikkere steel, dan lijkt de bout sterker dan hij is. De maat in de draad heet de spanningsdoorsnede.',
         },
         {
-          q: 'Wat houdt een moer het best vast onder trillingen?',
+          q: 'Een trillende machine heeft een moer die steeds losdraait. Wat houdt hem het best op zijn plek?',
           options: [
-            'Een veerring onder de moer van de bout',
-            'Een tweede sluitring onder de moer leggen',
-            'Aandraaien tot de bout aan het vloeien raakt',
-            'Genoeg voorspanning, eventueel met borglijm',
+            'Een verende ring onder de moer leggen',
+            'Een tweede platte ring onder de moer leggen',
+            'De moer regelmatig met een sleutel aandraaien',
+            'De bout strak genoeg vastzetten, zo nodig met lijm',
           ],
-          answer: 'Genoeg voorspanning, eventueel met borglijm',
-          why: 'Klemt de bout hard genoeg, dan kunnen de delen niet langs elkaar schuiven, en zonder schuiven draait de moer niet los. Borglijm in de draad geeft extra zekerheid. Veerringen lijken handig, maar in trillingsproeven doen ze niets.',
+          answer: 'De bout strak genoeg vastzetten, zo nodig met lijm',
+          why: 'Klemt de bout hard genoeg, dan kunnen de delen niet langs elkaar schuiven, en zonder schuiven draait de moer niet los. Lijm in de draad geeft extra zekerheid. Regelmatig aandraaien helpt maar even: de oorzaak blijft. Verende ringen lijken handig, maar in trillingsproeven doen ze niets.',
         },
         {
           q: 'Om te berekenen wat een bout kan dragen gebruikt een engineer de spanningsdoorsnede. Welke uitspraken daarover kloppen? Kies alle juiste antwoorden.',
@@ -2879,15 +2879,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Dit kan spelen bij het aandraaien en gebruiken van een boutverbinding. Wat is van elk het gevolg?',
+          q: 'Je draait bouten vast met een momentsleutel, steeds op dezelfde stand. Toch klemt de ene bout harder dan de andere. Wat gebeurt er in elk van deze gevallen?',
           kind: 'match',
           pairs: [
-            ['Olie op de draad', 'Meer voorspanning bij hetzelfde moment'],
-            ['Roest op de draad', 'Minder voorspanning bij hetzelfde moment'],
-            ['De oppervlakken zakken wat in (zetting)', 'Voorspanning die langzaam wegzakt'],
-            ['De delen schuiven heen en weer', 'De moer draait terug'],
+            ['Er zit olie op de draad', 'De bout klemt harder dan bedoeld'],
+            ['Er zit roest op de draad', 'De bout klemt meteen al te zwak'],
+            ['De vlakken onder de bout worden later wat platter gedrukt', 'De bout klemt eerst goed, en langzaam steeds minder'],
+            ['De delen schuiven steeds heen en weer', 'De moer draait zichzelf los'],
           ],
-          why: 'Olie laat de draad glijden, dus meer van je moment rekt de bout uit. Roest doet het omgekeerde. Zakken de vlakken later in, dan veert de bout een stukje terug. En schuiven de delen, dan verliest de draad steeds even zijn grip.',
+          why: 'Olie laat de draad glijden, dus er gaat meer kracht naar het klemmen. Roest doet het omgekeerde. Worden de vlakken platter, dan veert de bout een stukje terug. En schuiven de delen, dan verliest de draad steeds even zijn grip.',
         },
       ],
       situation: {
@@ -3047,16 +3047,16 @@ export default {
           why: 'De moer loopt over de draad als over een helling: elke omwenteling schuift hij evenveel op. Dat stukje rekt de bout uit en drukt de delen een beetje in. Bij het moment gaat het meeste op aan wrijving; bij de hoek speelt die bijna geen rol.',
         },
         {
-          q: 'Waarom mag een bout die tot voorbij de vloeigrens is aangedraaid meestal niet opnieuw gebruikt worden?',
+          q: 'Sommige bouten draai je zo hard aan dat ze blijvend uitrekken. Dat is zo bedoeld: ze klemmen dan heel gelijkmatig. Waarom mag je zo’n bout na het losmaken meestal niet opnieuw gebruiken?',
           hint: 'Denk aan een paperclip die je al eens hebt verbogen. Is die nog zoals nieuw?',
           options: [
-            'De draad van de moer is beschadigd door het aandraaien',
-            'De kop van de bout is te ver ingedrukt',
-            'De coating van de bout is eraf gesleten',
-            'Hij is blijvend uitgerekt en heeft nu minder rek over',
+            'De schroefdraad van de moer is door het aandraaien beschadigd',
+            'De kop van de bout is te ver in het metaal gedrukt',
+            'Het beschermlaagje is van de bout gesleten',
+            'Hij is al langer geworden en kan nog maar weinig verder rekken',
           ],
-          answer: 'Hij is blijvend uitgerekt en heeft nu minder rek over',
-          why: 'Voorbij de vloeigrens wordt een bout voorgoed langer. Elke keer dat je dat doet, blijft er minder rek over, net als bij een paperclip die je heen en weer buigt. Op een bepaald moment breekt hij bij het aandraaien of later in gebruik.',
+          answer: 'Hij is al langer geworden en kan nog maar weinig verder rekken',
+          why: 'Elke keer dat je zo’n bout uitrekt, blijft er minder rek over, net als bij een paperclip die je heen en weer buigt. Op een bepaald moment breekt hij bij het aandraaien of later in gebruik.',
         },
         {
           q: 'Twee dezelfde bouten worden met hetzelfde moment aangedraaid. Toch klemt de ene een stuk harder dan de andere. Waar ligt dat meestal aan?',
@@ -3686,15 +3686,15 @@ export default {
           why: 'De doorsnede van een ronde rups groeit met het kwadraat van de diameter. Een iets dikkere rups bevat daarom veel meer lijm, en een iets dunnere veel minder.',
         },
         {
-          q: 'Een lijmproefstuk wordt uit elkaar getrokken tot het breekt. Hoe volgt daaruit de afschuifsterkte?',
+          q: 'Twee strookjes metaal zijn op elkaar gelijmd. Een lab trekt eraan tot de lijm breekt en meet de kracht. Je wilt weten hoe sterk de lijm is, los van hoeveel er is gelijmd. Wat reken je uit?',
           options: [
-            'Breukkracht gedeeld door het lijmvlak',
-            'Breukkracht maal de breedte van het strookje',
-            'Breukkracht gedeeld door de dikte van de lijmlaag',
+            'De kracht gedeeld door het oppervlak dat gelijmd was',
+            'De kracht maal de breedte van het strookje',
+            'De kracht gedeeld door de dikte van de lijmlaag',
             'De lengte van het strookje gedeeld door de kracht',
           ],
-          answer: 'Breukkracht gedeeld door het lijmvlak',
-          why: 'Sterkte is kracht per oppervlak. Deel je de breukkracht door het lijmvlak, dan krijg je de spanning in MPa waarbij de lijm brak. Sterkste is niet altijd beste. Spencer Silver van 3M wilde in 1968 een sterke lijm voor vliegtuigbouw maken en kreeg er een die je zo weer lostrekt. Jaren later zat die op de Post-it.',
+          answer: 'De kracht gedeeld door het oppervlak dat gelijmd was',
+          why: 'Een twee keer zo groot lijmvlak houdt ongeveer twee keer zoveel. Pas per vierkante millimeter kun je lijmen vergelijken. Sterkste is niet altijd beste. Spencer Silver van 3M zocht in 1968 een sterke lijm voor vliegtuigen en kreeg er een die je zo lostrekt. Jaren later zat die op de Post-it.',
         },
         {
           q: 'Een lijm bestaat uit twee delen die pas in de menger bij elkaar komen. Daarna blijft hij 20 minuten bruikbaar. De lijn heeft 40 minuten stilgestaan. Wat doe je voordat je weer begint?',
@@ -3808,15 +3808,15 @@ export default {
       title: 'Klinken en clinchen in serie: procesbewaking',
       pre: [
         {
-          q: 'Hoe weet je in productie, zonder door te zagen, of een zelfponsende klinknagel goed zit?',
+          q: 'Een machine perst klinknagels door twee platen zonder eerst een gat te boren. Je wilt van elke nagel weten of hij goed zit, zonder iets door te zagen. Waar kijk je naar?',
           options: [
-            'Aan de kleur van de kop van de nagel',
-            'Door met een tang aan de nagel te trekken',
-            'Door te tellen hoeveel nagels het gereedschap zette',
-            'Uit de kracht-wegcurve van het gereedschap bij elke nagel',
+            'Naar de kleur van de kop van de nagel',
+            'Naar hoeveel nagels de machine vandaag heeft gezet',
+            'Naar hoe lang de machine over de nagel deed',
+            'Naar de kracht die de machine bij het persen meet',
           ],
-          answer: 'Uit de kracht-wegcurve van het gereedschap bij elke nagel',
-          why: 'Het gereedschap meet tijdens het persen hoeveel kracht er nodig is bij elke stap. Een goede nagel geeft steeds hetzelfde verloop. Wijkt één nagel af, dan is de plaat te dik, de nagel fout of de matrijs versleten.',
+          answer: 'Naar de kracht die de machine bij het persen meet',
+          why: 'De machine meet tijdens het persen hoeveel kracht er nodig is bij elke stap. Een goede nagel geeft steeds hetzelfde verloop. Wijkt één nagel af, dan is de plaat te dik, de nagel fout of het gereedschap versleten.',
         },
       ],
       parts: [
@@ -3964,15 +3964,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Je keurt doorgezaagde klinknagels en geclinchte platen. Wat zegt elke maat?',
+          q: 'Je zaagt een klinknagel door om te zien of hij twee platen goed vasthoudt. Ook bekijk je een clinch: een knoop die zonder nagel in de platen is geperst. Wat vertelt elke maat?',
           kind: 'match',
           pairs: [
-            ['Kophoogte', 'Hoe ver de kop boven of onder de plaat ligt'],
-            ['Insluiting', 'Hoe ver de poot in de onderste plaat haakt'],
-            ['Restdikte', 'De dikte van de onderste plaat onder de nagel'],
-            ['Bodemdikte', 'Hoe dun de clinchknoop is geperst'],
+            ['Kophoogte', 'Of de kop netjes gelijk ligt met de plaat'],
+            ['Insluiting', 'Hoe stevig de nagel in de onderste plaat haakt'],
+            ['Restdikte', 'Hoeveel plaat er onder de nagel nog over is'],
+            ['Bodemdikte', 'Hoe plat de knoop zonder nagel is geperst'],
           ],
-          why: 'De insluiting zegt of de nagel vasthoudt. Kophoogte en restdikte zeggen vooral of er water bij kan. Een clinch heeft geen nagel, dus daar meet je alleen hoe dun de knoop is geperst: te dik haakt niet goed, te dun kan scheuren.',
+          why: 'De insluiting zegt of de nagel vasthoudt. Kophoogte en restdikte zeggen vooral of er water bij kan. Bij een clinch meet je alleen hoe plat de knoop is geperst: te dik haakt niet goed, te dun kan scheuren.',
         },
       ],
       situation: {
@@ -4134,13 +4134,13 @@ export default {
           why: 'Een smelterij wil aluminium bij aluminium en staal bij staal. Zitten ze aan elkaar gelijmd, dan komt het een bij het ander in de oven en wordt het metaal minder waard. Losmaken kost veel tijd.',
         },
         {
-          q: 'Welke verbinding in een repareerbare voertuigvloer kan een monteur niet meer losmaken?',
-          options: ['Een bout en moer door de vloer', 'Een vloeiboorschroef die vanaf één kant is gezet', 'Een bout in een draadbus', 'Een naad met constructielijm verbonden'],
-          answer: 'Een naad met constructielijm verbonden',
+          q: 'Een fabrikant wil dat een monteur de vloer van een busje later kan vervangen. De ontwerper stelt vier manieren voor om de vloer vast te zetten. Welke past niet bij die wens?',
+          options: ['Bouten met moeren, dwars door de vloer', 'Schroeven die van één kant in de plaat gaan', 'Bouten in vaste schroefdraadbusjes', 'Een naad van sterke lijm over de hele rand'],
+          answer: 'Een naad van sterke lijm over de hele rand',
           why: 'Een schroef of bout kun je terugdraaien en laat de delen heel. Een gelijmde naad is één vast geheel over het hele vlak en gaat niet los zonder schade.',
         },
         {
-          q: 'Wat helpt tegen galvanische corrosie tussen aluminium en staal? Kies alle juiste antwoorden.',
+          q: 'Zit aluminium tegen staal en komt er water bij, dan wordt het aluminium snel aangevreten (galvanische corrosie). Wat helpt daartegen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De metalen zonder laag direct tegen elkaar drukken',
@@ -4149,7 +4149,7 @@ export default {
             'Het ontwerp droog houden en afdichten',
           ],
           answers: ['Een isolerende lijmlaag ertussen leggen', 'Het ontwerp droog houden en afdichten'],
-          why: 'Een isolerende laag en een droog, afgedicht ontwerp nemen het vocht of het contact weg. Een kleine aluminium nagel in grote stalen plaat is juist het slechtste geval.',
+          why: 'Er zijn twee dingen nodig: contact tussen de metalen en vocht. Haal je er één weg, dan stopt het. Een kleine aluminium nagel in een grote stalen plaat is juist het slechtste geval: alle aantasting komt dan op dat kleine stukje terecht.',
         },
         {
           q: 'Een ontwerper voegt constructielijm toe aan een klinknagelverbinding voor stijfheid en afdichting. Welke kosten brengt dat naast de lijm zelf mee?',
@@ -4229,7 +4229,7 @@ export default {
       title: 'De lasrobotcel: wat erin staat en waarom',
       pre: [
         {
-          q: 'Waarom hebben veel lasrobotcellen twee stations?',
+          q: 'Bij veel lasrobots staat een tafel met twee plekken voor een werkstuk. Waarom zijn dat er twee?',
           options: [
             'Voor twee verschillende lasprocessen op hetzelfde moment',
             'Omdat de machinenorm twee stations eist',
@@ -4237,7 +4237,7 @@ export default {
             'Laden aan één kant terwijl de robot aan de andere last',
           ],
           answer: 'Laden aan één kant terwijl de robot aan de andere last',
-          why: 'Dan gebeuren laden en lassen tegelijk, en hoeft de robot niet op de mens te wachten.',
+          why: 'Terwijl de robot last, haalt de operator aan de andere kant het klare stuk weg en legt hij het volgende klaar. Daarna draait de tafel. Zo wacht de robot niet op de mens, en andersom ook bijna niet.',
         },
       ],
       parts: [
@@ -4311,7 +4311,7 @@ export default {
       said: 'Wat operators zeggen: “Ik ben eerder klaar met laden dan hij met lassen. In die minuten pak ik de nabewerking van het vorige frame.”',
       recall: [
         {
-          q: 'Een cel met twee stations last langer per stuk dan de operator nodig heeft om te laden. Wat bepaalt de cyclustijd per stuk?',
+          q: 'Een lasrobot heeft twee stations: de operator laadt aan de ene kant terwijl de robot aan de andere last. Daarna draait de tafel. Het lassen duurt langer dan het laden. Hoelang duurt één stuk?',
           options: [
             'De laadtijd min de lastijd van het werkstuk',
             'De lastijd plus de laadtijd van de operator',
@@ -4766,7 +4766,7 @@ export default {
             'Arbeid en machinetijd per meter',
           ],
           answer: 'Arbeid en machinetijd per meter',
-          why: 'De betaalde tijd per meter is boogtijd gedeeld door de bedrijfsfactor, en die weegt veel zwaarder dan draad of gas.',
+          why: 'Een lasser wordt per uur betaald, maar de boog brandt maar een deel van dat uur. De rest is klaarleggen, meten en slijpen. Daar gaat het meeste geld heen. Goedkopere draad kopen scheelt dus weinig; de boog vaker laten branden scheelt veel.',
         },
         {
           q: 'Een lasapparaat wordt heet en moet af en toe afkoelen. Op het plaatje staat: 60% inschakelduur bij 300 ampère. Dat percentage geldt steeds voor een blok van tien minuten. Wat betekent dat?',
@@ -4958,15 +4958,15 @@ export default {
       said: 'Wat engineers zeggen: “EXC3 is niet alleen een strengere tekening. Dat is 3834-2, een IWE achter de schermen en een auditor die je hele administratie doorloopt.”',
       recall: [
         {
-          q: 'Een staalbouwer neemt meer lassers aan. Waarom groeit het werk van de lascoördinator mee?',
+          q: 'Bij een staalbouwer let de lascoördinator erop dat het lassen volgens de regels gaat. Er komen lassers bij. Waarom krijgt hij het daardoor drukker?',
           options: [
-            'Elk lassercertificaat wordt regelmatig bevestigd',
-            'De coördinator moet de lassen zelf uitvoeren',
-            'Meer lassers vragen een hogere uitvoeringsklasse',
-            'De coördinator moet de lassers in de ploeg opleiden',
+            'Hij moet hun certificaten regelmatig aftekenen',
+            'Hij moet de moeilijke lassen zelf uitvoeren',
+            'Voor meer lassers gelden strengere regels',
+            'Hij moet de lassers in de ploeg opleiden',
           ],
-          answer: 'Elk lassercertificaat wordt regelmatig bevestigd',
-          why: 'De coördinator bevestigt de certificaten van de lassers met vaste tussenpozen, dus meer lassers betekent meer handtekeningen. Zelf lassen of opleiden hoort niet bij die rol.',
+          answer: 'Hij moet hun certificaten regelmatig aftekenen',
+          why: 'Een lasser mag alleen lassen waar zijn certificaat voor geldt. De coördinator bevestigt met vaste tussenpozen dat elke lasser dat werk nog echt doet. Zonder die handtekening verloopt het certificaat. Zelf lassen of opleiden hoort niet bij zijn rol.',
         },
         {
           q: 'Een constructiebedrijf wil aan een stadion meebouwen en kiest een deel van ISO 3834, de norm voor laskwaliteit. Welk deel stelt de strengste eisen?',
@@ -5003,19 +5003,19 @@ export default {
           why: 'Van buiten zie je niet of een las binnenin vastzit, en ook onderzoek met geluid of röntgen mist fouten. Daarom moet elke stap vooraf kloppen: een getest lasrecept, een gekeurde lasser en het juiste materiaal.',
         },
         {
-          q: 'Welke uitspraken over de lascoördinator in een staalbouwbedrijf kloppen? Kies alle juiste antwoorden.',
+          q: 'Een staalbouwer moet iemand aanwijzen als lascoördinator. De directeur wil zijn beste lasser nemen. Wat klopt er over deze rol? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
-            'De lascoördinator moet de lasser met het mooiste werk zijn',
-            'De lascoördinator is verantwoordelijk voor de lasprocessen in het bedrijf',
-            'Het niveau van een beginnende lasser is genoeg',
-            'Welk niveau nodig is, hangt af van klasse, staalsoort en plaatdikte',
+            'Het moet de lasser zijn die het mooiste werk levert',
+            'Deze persoon is verantwoordelijk voor alles rond het lassen in het bedrijf',
+            'De kennis van een beginnende lasser is genoeg',
+            'Hoeveel kennis nodig is, hangt af van het soort bouwwerk, het staal en de dikte',
           ],
           answers: [
-            'De lascoördinator is verantwoordelijk voor de lasprocessen in het bedrijf',
-            'Welk niveau nodig is, hangt af van klasse, staalsoort en plaatdikte',
+            'Deze persoon is verantwoordelijk voor alles rond het lassen in het bedrijf',
+            'Hoeveel kennis nodig is, hangt af van het soort bouwwerk, het staal en de dikte',
           ],
-          why: 'De coördinator is verantwoordelijk voor alles wat met lassen te maken heeft, en het niveau volgt uit klasse, staalsoort en plaatdikte. De coördinator hoeft niet de beste lasser te zijn.',
+          why: 'De coördinator zorgt dat methode, lassers en controle kloppen. Daarvoor heb je kennis van lassen nodig, niet per se de vaste hand van de beste lasser. Hoe zwaarder het bouwwerk en hoe dikker of sterker het staal, hoe hoger het niveau dat gevraagd wordt.',
         },
         {
           q: 'Een staalbouwer wil offreren voor een stadion. Voor zulk werk gelden strenge eisen. Wat is de beste eerste stap?',

@@ -648,7 +648,7 @@ export default {
         },
         {
           "term": "Boundary sample",
-          "def": "An agreed physical example of the edge between acceptable and not acceptable; also limit sample."
+          "def": "A real product that all have agreed is only just good, or only just not; inspectors hold doubtful cases next to it."
         }
       ]
     },
@@ -1206,15 +1206,15 @@ export default {
       "said": "What engineers say: “You’ve got four cavities in one subgroup. Your range chart is just measuring the mould.”",
       "recall": [
         {
-          "q": "Each day you take 200 parts and count how many are bad. Which control chart fits?",
+          "q": "Every day you take 200 screws and count how many are bad. On which control chart do you plot that number?",
           "options": [
-            "np chart: the number of bad parts in a fixed sample",
-            "c chart: the number of defects on one part",
-            "I-MR chart: one measured value at a time",
-            "X-bar and S chart: the average of a small group of readings"
+            "The chart for bad parts in a fixed sample (np)",
+            "The chart for the number of flaws on one part (c)",
+            "The chart for one measured value at a time (I-MR)",
+            "The chart for the average of a small group of readings (X-bar and S)"
           ],
-          "answer": "np chart: the number of bad parts in a fixed sample",
-          "why": "You count bad parts and the sample is always 200, so the counts compare directly. If the sample size varied, you would need the percentage: the p chart. Charts of averages need a measured size, and you do not have one here."
+          "answer": "The chart for bad parts in a fixed sample (np)",
+          "why": "You judge a screw good or bad, and the sample is 200 each time. Then you can compare the numbers directly. If you take 150 one day and 300 the next, you need the percentage: the p chart. If you count several flaws on one part, the c chart."
         },
         {
           "q": "You count how many scratches there are on each painted panel. All panels are the same size. Which control chart fits?",
@@ -1496,27 +1496,27 @@ export default {
       ],
       "practice": [
         {
-          "q": "For small shifts there are other charts than the ordinary control chart. What is each of these terms?",
+          "q": "A filling machine very slowly starts to fill slightly too much. There are control charts that notice such a small change sooner. What does each word mean?",
           "kind": "match",
           "pairs": [
             [
               "ARL",
-              "How many points it takes on average to signal"
+              "How many points it takes on average until the alarm goes"
             ],
             [
               "CUSUM",
-              "A sum of deviations from the target"
+              "A chart that adds up the deviations from the target"
             ],
             [
               "EWMA",
-              "A weighted average in which old values fade"
+              "A chart in which old readings count less and less"
             ],
             [
               "Smoothing constant",
-              "How much each new value counts"
+              "How heavily the newest reading counts"
             ]
           ],
-          "why": "CUSUM and EWMA remember earlier points, so they find small shifts sooner. With the ARL you compare charts: a low ARL after a change means a quick signal. A small weighting factor gives a long memory."
+          "why": "CUSUM and EWMA remember earlier points. Many small deviations to the same side then add up, while an ordinary chart looks at each point on its own. With the ARL you compare charts: the lower after a change, the sooner the alarm. A small smoothing constant gives a long memory."
         }
       ],
       "situation": {
@@ -2374,24 +2374,24 @@ export default {
       ],
       "practice": [
         {
-          "q": "Not all measurement data have the shape of a bell curve. What goes with each term?",
+          "q": "A repair usually takes an hour, but sometimes a whole day. Such figures do not form a bell curve. What does each term you then come across mean?",
           "kind": "match",
           "pairs": [
             [
               "Lognormal or Weibull",
-              "Curve shapes with a long tail"
+              "Shapes with a long tail to one side"
             ],
             [
               "Percentile method",
-              "Spread between the 0.135% and 99.865% points"
+              "Taking the spread between the 0.135% point and the 99.865% point"
             ],
             [
               "Probability plot",
-              "A straight line means a good fit"
+              "A graph in which a straight line says the chosen shape fits"
             ],
             [
               "One-sided spec",
-              "One limit, for example an upper limit only"
+              "There is one limit, for example a maximum without a minimum"
             ]
           ],
           "why": "If your data has a long tail, a bell curve predicts the rejects wrongly. You choose a shape that does fit and check it with a probability plot. Or you take the percentiles, because they work with any shape."
@@ -2621,24 +2621,24 @@ export default {
       ],
       "practice": [
         {
-          "q": "You meet these terms in customer requirements about capability. What does each one mean?",
+          "q": "A car maker wants proof that your process stays within the limits. What does each term from its requirements mean?",
           "kind": "match",
           "pairs": [
             [
               "Special characteristic",
-              "Marked because it affects safety, law or function"
+              "A dimension that affects safety, the law or how it works"
             ],
             [
               "1.5-sigma shift",
-              "The assumed long-term drift of the mean"
+              "The convention that the mean drifts a little in the long term"
             ],
             [
               "Time-dependent model",
-              "For a process whose mean moves on purpose"
+              "For a process whose mean shifts in a predictable way, as with wear"
             ],
             [
               "Cpm",
-              "An index that also punishes distance from the target"
+              "A figure that also drops when you run off target"
             ]
           ],
           "why": "If a special characteristic goes wrong, it touches safety or the law, so that is where the customer asks for the most proof. The 1.5 sigma is a convention, not a measurement. Cpm drops when you run off target, even without rejects."
@@ -3005,15 +3005,15 @@ export default {
           "why": "A miss is chance: the next marble falls differently anyway. If you move the funnel, the chance of the last drop comes on top of that of the new one. The standard deviation grows by about 41%. The same happens when you adjust a machine after each part."
         },
         {
-          "q": "When should an operator adjust a stable process?",
+          "q": "A lathe makes shafts and the control chart is quiet. When should the operator adjust the machine?",
           "options": [
-            "As soon as a part deviates from nominal, so the dimension stays on target",
-            "On a chart signal, or by planned wear compensation",
-            "When the customer complains about quality",
-            "At the shift change, however the chart looks"
+            "As soon as one shaft has a size that differs a little from the average",
+            "When the chart gives an alarm, or as planned for wear",
+            "When the customer complains about deviating shafts",
+            "At the shift change, to be sure about the shafts"
           ],
-          "answer": "On a chart signal, or by planned wear compensation",
-          "why": "Without a signal the process varies only by chance, and adjusting makes that worse. A signal points to a real change. Wear is not chance but a known drift: if you know the size creeps up a little every hundred parts, you may correct it as planned."
+          "answer": "When the chart gives an alarm, or as planned for wear",
+          "why": "On a quiet chart the difference between shafts is chance. If you adjust after one shaft, you chase chance and the spread gets bigger. An alarm points to a real change. And if you know that the tool wears a little every hundred shafts, you may correct that as planned."
         },
         {
           "q": "A point on the control chart falls outside the limits. You check every hour, and the previous point was fine. What do you do with the parts made since that good point, and why?",

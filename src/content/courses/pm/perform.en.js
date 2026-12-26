@@ -33,9 +33,9 @@ export default {
           why: 'If material is missing at the start, the order will probably be late. So you see it while you can still do something. Such a number is called a leading indicator. The others tell you only afterwards what went wrong.',
         },
         {
-          q: 'What turns a figure into a KPI?',
-          options: ['It has been on the director’s dashboard for years', 'Someone acts on it when it moves', 'It is measured daily and recorded as a number', 'It comes straight from the ERP system (the central system for orders and stock)'],
-          answer: 'Someone acts on it when it moves',
+          q: 'A dashboard shows twenty figures. The manager wants to know which of them are really KPIs. How do you recognise a KPI?',
+          options: ['It has been on the management’s dashboard for years', 'Someone does something when the figure changes', 'The figure is measured and recorded daily', 'It comes straight from the system for orders'],
+          answer: 'Someone does something when the figure changes',
           why: 'Suppose a figure appears neatly on the dashboard each day, but nobody does anything when it drops. Then it only makes work for you. So ask with each figure: who does what if this changes? If there is no answer, it is information and not a KPI.',
         },
         {
@@ -248,7 +248,7 @@ export default {
       sayIt: 'Explain in 60 seconds why two people can measure the same KPI and get different numbers, and how a definition card prevents it.',
       terms: [
         { term: 'Operational definition', def: 'A definition precise enough that two people measuring the same thing get the same number: what counts, how, when and from which source.' },
-        { term: 'KPI definition card', def: 'One page per KPI with its purpose, formula, inclusions and exclusions, source, frequency, owner, target, trigger and direction.' },
+        { term: 'KPI definition card', def: 'One page that says why you measure a number, how you calculate it, what counts, where it comes from, who owns it and at which value you act.' },
         { term: 'Denominator', def: 'The base underneath a ratio, such as parts started or good parts; changing it moves the number without changing the work.' },
         { term: 'Percentile', def: 'The value a given share of cases stays under; the 90th percentile of lead time is the value 90% of orders stay under.' },
         { term: 'Break in the series', def: 'A note on a trend chart where a definition changed, so the jump is not read as a change in performance.' },
@@ -384,10 +384,10 @@ export default {
           why: '4.0% − 3.0% = 1 percentage point; 1% × 50,000 = 500 fewer scrapped parts per month.',
         },
         {
-          q: 'Which addition turns a SMART target into a plan?',
-          options: ['A second deadline halfway through the period', 'A stricter rule about who owns the target', 'The first actions that will move the number', 'A higher number, so the team really stretches'],
+          q: 'A team has a SMART target: scrap from 4% to 2% by 1 July. Everyone nods, but nothing changes. What is still missing?',
+          options: ['A second deadline halfway through the period', 'A stricter rule about who owns the target', 'The first actions that will move the number', 'A sharper number, so the team really stretches'],
           answer: 'The first actions that will move the number',
-          why: 'A target says where you want to end up, but not what will be different on Monday. Without actions, everyone just carries on and the same number comes out. A higher number or an extra deadline adds pressure, but still doesn’t say how to do it.',
+          why: 'A target says where you want to end up, but not what will be different on Monday. Without actions, everyone just carries on and the same number comes out. A sharper number or an extra deadline adds pressure, but still doesn’t say how to do it.',
         },
       ],
       situation: {
@@ -414,7 +414,7 @@ export default {
       },
       sayIt: 'Explain in 60 seconds what SMART checks and what it doesn’t, with one goal from a production floor.',
       terms: [
-        { term: 'SMART', def: 'Doran’s 1981 criteria for writing a goal: specific, measurable, assignable, realistic and time-related.' },
+        { term: 'SMART', def: 'Doran’s five criteria (1981) for a well-written goal: it is clear, you can measure it, someone owns it, it can be reached and it has a date.' },
         { term: 'Assignable', def: 'The A in Doran’s original SMART: a named person is responsible for the goal.' },
         { term: 'Goal', def: 'What you want to achieve and why, such as fewer customer complaints.' },
         { term: 'Target', def: 'The level of a KPI you aim for by a set date, often shown as the green line on a board.' },
@@ -635,10 +635,10 @@ export default {
           why: 'With only a number in mind, people pay less attention to the rest, and sometimes they cheat to reach it. The authors did not say that a clear goal works worse than “do your best”: the number of orders may well go up. The harm is in what you don’t count.',
         },
         {
-          q: 'When do specific, hard targets most likely help rather than hurt?',
-          options: ['When the most senior manager announces them in person', 'When the result is mostly set by the system around people', 'When a person’s bonus is linked to the target', 'When people control the means and the method is known'],
-          answer: 'When people control the means and the method is known',
-          why: 'If people know how to do it and have what they need, a hard goal helps: working harder then really pays off. If it is mainly down to old machines or late material, there is little they can do. Pressure then leads to excuses and massaged figures.',
+          q: 'A director wants to give four teams a hard, precise target. Which team will that probably help most?',
+          options: ['A team that hears the target from the director in person', 'A team that is mainly held back by old machines and late material', 'A team whose bonus depends on the target', 'A team that knows how to do it and controls the means itself'],
+          answer: 'A team that knows how to do it and controls the means itself',
+          why: 'If people know how to do it and have what they need, working harder really pays off. If it is down to old machines or late material, there is little they can do. Pressure, for example from a bonus, then leads to excuses and massaged figures.',
         },
       ],
       situation: {
@@ -665,7 +665,7 @@ export default {
       },
       sayIt: 'Explain in 60 seconds Deming’s objection to numerical targets, and when targets do help.',
       terms: [
-        { term: 'Management by objective', def: 'Managing by numerical goals set for each level or person; Deming’s point 11 called for eliminating it.' },
+        { term: 'Management by objective', def: 'Leading with a number that each department or person has to reach; Deming (point 11) wanted to get rid of it.' },
         { term: 'Stable process', def: 'A process whose results vary only around a steady average, so the system, not the week, sets the result.' },
         { term: 'Distorting the data', def: 'Meeting a target by changing how the number is counted or recorded, not by changing the work.' },
         { term: 'Stretch goal', def: 'A target far beyond anything achieved so far; it needs resources and room to learn.' },
@@ -697,7 +697,7 @@ export default {
       said: 'What you hear in projects: “Before we talk about why, are we agreed on what the numbers say?”',
       recall: [
         {
-          q: 'What is the order of the three steps in a performance conversation?',
+          q: 'A team leader has missed the target. In the conversation you discuss the facts, the cause and a commitment. Which order works best?',
           options: ['Cause, facts, commitment', 'Facts, cause, commitment', 'Commitment, facts, cause', 'Facts, commitment, cause'],
           answer: 'Facts, cause, commitment',
           why: 'You agree on what happened, then why, then what you will do. Skipping the cause gives actions that don’t fix anything.',
@@ -830,7 +830,7 @@ export default {
       },
       sayIt: 'Explain Goodhart’s law to a plant manager in 60 seconds, with one example of how a KPI can be gamed.',
       terms: [
-        { term: 'Goodhart’s law', def: 'When a measure becomes a target, it ceases to be a good measure (Goodhart 1975, in Strathern’s 1997 phrasing).' },
+        { term: 'Goodhart’s law', def: 'Once you judge people by a number, that number says less and less about how things really are, because everyone starts to steer on the number.' },
         { term: 'Gaming', def: 'Moving a number in a way that doesn’t improve what it was meant to show.' },
         { term: 'Cherry-picking', def: 'Doing the easy cases to hit a count, and leaving the hard ones.' },
         { term: 'Perverse incentive', def: 'A reward that encourages behaviour opposite to what was intended.' },

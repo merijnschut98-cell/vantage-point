@@ -95,7 +95,7 @@ export default {
           why: 'Multiply the three chances: 0.95 × 0.85 × 0.75 = 0.61. The weakest project alone (75%) or the average (85%) forgets that all three must make it, and subtracting the three risks from 100% is not how chances combine.',
         },
         {
-          q: 'What does each line of a dependency list need?',
+          q: 'Your project is waiting for work from another team, and that team for a third. You put such dependencies in a list. What does each line need?',
           hint: 'Think of the last time you waited on another team. What would you have liked to know beforehand?',
           options: ['An owner, a date, and what happens if it slips', 'Mainly the items on the critical path (the chain of tasks that sets the end date)', 'A risk score from the programme’s standard matrix', 'The names of both teams and their project leads'],
           answer: 'An owner, a date, and what happens if it slips',
@@ -319,9 +319,9 @@ export default {
       pre: [
         {
           q: 'Three projects must all be ready before a new line can start up. Each is 80% likely to be on time, independently of the others. What is the chance the start-up date holds?',
-          options: ['80%, the same as one project on its own', 'About 65%, because a late project can be made up by the others', 'About 70%, a little less than one project', 'About 50%, because three projects must be on time'],
+          options: ['80%, the same as one project on its own', 'About 65%, because the other two can make up for one late project', 'About 70%, a little less than one project', 'About 50%, because three projects must be on time'],
           answer: 'About 50%, because three projects must be on time',
-          why: '0.8 × 0.8 × 0.8 = 0.51. When paths merge, any single late path makes the merge point late.',
+          why: '0.8 × 0.8 × 0.8 = 0.51. The line can only start when the last one is ready. If one is late, the start is late, even if the other two are neatly on time. Being early does not help here: that project simply waits for the rest.',
         },
       ],
       parts: [
@@ -1117,10 +1117,10 @@ export default {
       said: 'What you hear at portfolio reviews: “We can’t stop it now, we’ve already put so much into it.”',
       recall: [
         {
-          q: 'Why take mandatory projects off the top before ranking the rest?',
-          options: ['They have the highest value per scarce day on the whole list', 'Finance books them in a separate budget anyway, outside the capex', 'They must happen whatever their score, so they use capacity first', 'The board prefers not to see them in the ranking next to the rest'],
-          answer: 'They must happen whatever their score, so they use capacity first',
-          why: 'You do a legally required project even if it yields little. Comparing it with other projects then makes no sense. First take away the days and money for it, and you see what is really left to divide. Do keep them as small as allowed.',
+          q: 'You have too few people for your projects. One project is required by law. You set it apart before you rank the rest by value. Why?',
+          options: ['It has the highest value per scarce day on the whole list', 'Finance books it separately anyway, outside the investment budget', 'It must happen whatever its score, so it uses capacity first', 'The board prefers not to see it in the ranking next to the rest'],
+          answer: 'It must happen whatever its score, so it uses capacity first',
+          why: 'You do a legally required project even if it yields little. Comparing it with other projects then makes no sense. First take away the days and money for it, and you see what is really left to divide. Do keep it as small as allowed.',
         },
         {
           q: 'You choose projects by score, and small, safe projects keep winning. No time is left for the work the company needs in five years. What helps best against that?',

@@ -112,7 +112,7 @@ export default {
           why: 'At the end of Define everyone knows which problem you solve, and it is written in a project charter. The measurement comes in Measure, the tested solution in Improve and the proven result in Control.',
         },
         {
-          q: 'Why do you not draw up a schedule before the problem is agreed?',
+          q: 'A sponsor wants to see a schedule tomorrow, but everyone names a different problem. Why do you agree on the problem first?',
           options: [
             'A schedule takes too much time at the start and the data are not there yet',
             'You may plan the wrong thing and notice it late',
@@ -462,6 +462,7 @@ export default {
       parts: [
         {
           id: 'size',
+          model: { id: 'pm.approach.tailor.size', after: 1 },
           title: 'How much route fits this',
           teach: [
             'Two projects at one client, a manufacturer. The first is a two-week job: setting up the label printer on line 2 differently, with three people and little risk. The second is a six-month programme: moving a production line, with three suppliers. The same route with twelve documents would smother the first and give the second too little steering.\n\nTailoring means deciding how much of the route a project needs.',
@@ -965,6 +966,7 @@ export default {
         },
         {
           id: 'example',
+          model: { id: 'pm.approach.families.example', after: 'example' },
           title: 'One problem, every approach',
           example: {
             kind: 'worked',
@@ -2629,7 +2631,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Which two things point to tool sprawl at a client? Select all that apply.',
+          q: 'At a client the projects sit in more and more different programs: tool sprawl. By which two things do you recognise it? Select all that apply.',
           options: [
             'One team replaces its old tool by a new one and closes the old one',
             'After a year four boards and nobody knows which is the plan',

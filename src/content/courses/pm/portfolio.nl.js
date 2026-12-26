@@ -95,7 +95,7 @@ export default {
         },
         {
           lintOk: 'Alleen het kritieke pad volgen is een echte projectreflex; de les vraagt per afhankelijkheid een eigenaar, datum en gevolg.',
-          q: 'Wat moet er in elke regel van een afhankelijkhedenlijst staan?',
+          q: 'Jouw project wacht op werk van een ander team, en dat team weer op een derde. Je zet zulke afhankelijkheden in een lijst. Wat moet er in elke regel staan?',
           hint: 'Denk aan de laatste keer dat je op een ander team wachtte. Wat had je vooraf willen weten?',
           options: ['Een eigenaar, een datum, en wat er gebeurt als het uitloopt', 'Vooral de punten op het kritieke pad (de keten taken die de einddatum bepaalt)', 'Een risicoscore volgens de standaardmatrix van het programma', 'De namen van beide teams en hun projectleiders'],
           answer: 'Een eigenaar, een datum, en wat er gebeurt als het uitloopt',
@@ -320,9 +320,9 @@ export default {
       pre: [
         {
           q: 'Drie projecten moeten allemaal klaar zijn voordat een nieuwe lijn kan opstarten. Elk heeft 80% kans om op tijd te zijn, los van de andere. Hoe groot is de kans dat de opstartdatum gehaald wordt?',
-          options: ['80%, hetzelfde als een project op zich', 'Zo’n 65%, omdat een te laat project door de andere kan worden goedgemaakt', 'Zo’n 70%, iets minder dan één project', 'Zo’n 50%, omdat drie projecten op tijd moeten zijn'],
+          options: ['80%, hetzelfde als een project op zich', 'Zo’n 65%, omdat de andere twee één laat project kunnen goedmaken', 'Zo’n 70%, iets minder dan één project', 'Zo’n 50%, omdat drie projecten op tijd moeten zijn'],
           answer: 'Zo’n 50%, omdat drie projecten op tijd moeten zijn',
-          why: '0,8 × 0,8 × 0,8 = 0,51. Als paden samenkomen, maakt één laat pad het samenkomstpunt laat.',
+          why: '0,8 × 0,8 × 0,8 = 0,51. De lijn kan pas starten als de laatste klaar is. Is er één te laat, dan is de start te laat, ook als de andere twee keurig op tijd zijn. Vroeg klaar zijn helpt hier dus niet: dat project wacht gewoon op de rest.',
         },
       ],
       parts: [
@@ -1119,10 +1119,10 @@ export default {
       said: 'Wat je hoort bij portfolioreviews: “We kunnen nu niet stoppen, we hebben er al zoveel in gestoken.”',
       recall: [
         {
-          q: 'Waarom haal je verplichte projecten er bovenaf voordat je de rest rangschikt?',
-          options: ['Ze hebben de hoogste waarde per schaarse dag van de hele lijst', 'Finance boekt ze toch al in een apart budget, buiten de capex', 'Ze moeten hoe dan ook gebeuren, dus gebruiken ze eerst capaciteit', 'De directie ziet ze liever niet in de rangorde naast de rest'],
-          answer: 'Ze moeten hoe dan ook gebeuren, dus gebruiken ze eerst capaciteit',
-          why: 'Een wettelijk verplicht project doe je, ook als het weinig oplevert. Vergelijken met andere projecten heeft dan geen zin. Haal eerst de dagen en het geld ervoor weg, dan zie je wat er echt over is om te verdelen. Houd ze wel zo klein als mag.',
+          q: 'Je hebt te weinig mensen voor al je projecten. Eén project moet van de wet. Dat zet je apart voordat je de rest op waarde rangschikt. Waarom?',
+          options: ['Het heeft de hoogste waarde per schaarse dag van de hele lijst', 'Finance boekt het toch al apart, buiten het budget voor investeringen', 'Het moet hoe dan ook gebeuren, dus het gebruikt eerst capaciteit', 'De directie ziet het liever niet in de rangorde naast de rest'],
+          answer: 'Het moet hoe dan ook gebeuren, dus het gebruikt eerst capaciteit',
+          why: 'Een wettelijk verplicht project doe je, ook als het weinig oplevert. Vergelijken met andere projecten heeft dan geen zin. Haal eerst de dagen en het geld ervoor weg, dan zie je wat er echt over is om te verdelen. Houd het wel zo klein als mag.',
         },
         {
           q: 'Je kiest projecten op score, en kleine, veilige projecten winnen steeds. Voor het werk dat het bedrijf over vijf jaar nodig heeft, blijft geen tijd over. Wat helpt daar het best tegen?',

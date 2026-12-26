@@ -22,6 +22,7 @@ export default {
         {
           id: 'sources',
           title: 'Five sources of power',
+          model: { id: 'pm.lead.power.sources', after: 0 },
           teach: [
             'Power, in plain words, is the ability to get others to do something. The psychologists John French and Bertram Raven (1959) described five sources of power; Raven later added a sixth.\n\nPosition power comes with a role: legitimate power (the right to decide), reward power (bonuses, praise, good shifts) and coercive power (sanctions). Personal power comes from you: expert power (what you know) and referent power (people respect you and want to work with you). The sixth is information power: having facts others need.',
           ],
@@ -273,6 +274,7 @@ export default {
         {
           id: 'seven',
           title: 'Seven principles',
+          model: { id: 'pm.lead.persuade.seven', after: 0 },
           teach: [
             'Robert Cialdini’s Influence (1984) described six principles that make people say yes: reciprocity, commitment and consistency, social proof, authority, liking and scarcity. In Pre-Suasion (2016) he added a seventh, unity: the sense of “we”, of belonging to the same group.\n\nReciprocity is the strong habit of repaying what we receive. Commitment and consistency: once people have said something in public, they tend to act in line with it. So ask for a commitment in the team meeting, where others are listening.',
           ],
@@ -579,6 +581,7 @@ export default {
         {
           id: 'map',
           title: 'Map first, then move',
+          model: { id: 'pm.lead.influence.map', after: 0 },
           teach: [
             'Map before you move. A stakeholder map puts each person on two axes: influence on your project, low to high, and current stance, against to for. Ten to fifteen names is normal for one project.\n\nWin first the person with high influence who is still neutral and whom others listen to: often a respected shift lead, not the most senior. Keep your sponsor, the senior manager who commissioned the project and backs it, in reserve: every time you send them in, you spend goodwill.',
           ],
@@ -631,16 +634,15 @@ export default {
           why: 'You trade: they give time and you give something back, such as help, information or less work later. That is called your currency. That way they gain something too. Your sponsor’s backing is better when the two of you cannot work it out, because it soon feels like force.',
         },
         {
-          lintOk: 'Starting with the people already in favour is the usual mistake this question tests; the card calls them \'for\', not \'in favour\'.',
-          q: 'You want to push through a change and do not have time for everyone. Whom do you usually try to win first?',
+          q: 'A hospital is going to schedule operations differently. You have to win people over, and today you have time for one conversation. Whom do you talk to?',
           options: [
-            'The most senior person in the room, because the rest of the team follows their lead',
-            'The loudest critic, because the rest will follow once they turn',
-            'The person with high influence who is still neutral and whom others listen to',
-            'The people who are already in favour, because that is the quickest win',
+            'The director, who has the most influence and made the plan',
+            'The surgeon, who was fiercely against the plan in the meeting',
+            'The nurse who has doubts, and whom colleagues listen to',
+            'The new planner, who liked the plan straight away',
           ],
-          answer: 'The person with high influence who is still neutral and whom others listen to',
-          why: 'He has not picked a side yet, so a good conversation can win him over. Then the people who listen to him follow. Those already in favour you have, and the loudest critic is usually not the first to turn.',
+          answer: 'The nurse who has doubts, and whom colleagues listen to',
+          why: 'She has not picked a side yet, so a good conversation can win her over. Then her colleagues come along more easily. The director and the planner you already have. The surgeon has influence too, but someone that fiercely against is usually not the first to turn.',
         },
         {
           q: 'Why do you talk to key people one-on-one before a group meeting?',
@@ -798,6 +800,7 @@ export default {
         {
           id: 'rings',
           title: 'A coalition in rings',
+          model: { id: 'pm.lead.coalition.rings', after: 0 },
           teach: [
             'A coalition is a group of people who back the change together, so it doesn’t hang on you or on one sponsor. Build it in rings: first two or three respected people who help shape the plan, then their networks.\n\nJohn Kotter calls the top-level version a guiding coalition; here the focus is the people work: who joins, in what order, and what each gets out of it.',
           ],
@@ -1034,6 +1037,7 @@ export default {
         {
           id: 'sbi',
           title: 'Situation, behaviour, impact',
+          model: { id: 'pm.lead.feedback.sbi', after: 0 },
           teach: [
             'SBI is a feedback structure from the Center for Creative Leadership: Situation, Behaviour, Impact.\n\nSituation: when and where. Behaviour: observable behaviour, meaning what a camera would have recorded, without interpretation. Impact: the effect on you, the team or the result.\n\nThen a question. “In yesterday’s workshop (S), you were on your phone for most of the second hour (B). Two operators stopped talking because they thought it was already decided (I). What was going on?”',
           ],
@@ -1297,6 +1301,7 @@ export default {
         {
           id: 'quadrants',
           title: 'The four boxes',
+          model: { id: 'pm.lead.candor.quadrants', after: 0 },
           teach: [
             'The other three boxes. Obnoxious aggression: challenging without caring, the brutal “this is rubbish”. Ruinous empathy: caring without challenging, so the person never hears what holds them back. Manipulative insincerity: neither, such as praising someone to their face and criticising them behind their back.\n\nScott says most people fail through ruinous empathy, not aggression. Juniors who want to be liked, and new team captains, are especially prone to it.',
           ],
@@ -1415,7 +1420,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'What fits how Kim Scott gives praise and criticism? Select all that apply.',
+          q: 'A team member made a strong report with two careless mistakes. You follow the approach of Kim Scott, who wrote about honest feedback. Which rules fit it? Select all that apply.',
           options: [
             'You give criticism in front of the whole group, so everyone learns',
             'You give criticism in private',
@@ -1430,26 +1435,26 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Kim Scott sorts feedback into four boxes, by whether you care about someone and whether you dare to challenge them. Match each box to what it lacks.',
+          q: 'A colleague’s presentation went on far too long. Four people react. Kim Scott looks at two things: do you care about the other person, and do you dare to be honest? Which reaction goes with each name?',
           pairs: [
             [
               'Obnoxious aggression',
-              'Caring personally',
+              'Says in front of everyone that it was boring and walks off',
             ],
             [
               'Ruinous empathy',
-              'Challenging directly',
+              'Feels sorry for him and so only says that it went well',
             ],
             [
               'Manipulative insincerity',
-              'Both caring and challenging',
+              'Praises him to seem nice and laughs about it later with others',
             ],
             [
               'Radical Candor',
-              'Nothing: both are there',
+              'Tells him in private that it was too long and helps to shorten it',
             ],
           ],
-          why: 'Obnoxious aggression challenges without caring, ruinous empathy cares without challenging, and manipulative insincerity has neither.',
+          why: 'Whoever says it bluntly and walks off is honest but does not care about him. Whoever spares him cares but is not honest: next time he will go on too long again. Whoever praises and laughs later does neither. Only the person who tells him in private and helps does both.',
         },
         {
           q: 'Kim Scott’s Radical Candor means: saying honestly what went wrong, while the other person notices that you care about them. You gave feedback in this way. How do you know whether it worked?',
@@ -1545,6 +1550,7 @@ export default {
         {
           id: 'three',
           title: 'Three conversations in one',
+          model: { id: 'pm.lead.difficult.three', after: 0 },
           teach: [
             'Every difficult conversation is three conversations at once (Stone, Patton and Heen, Difficult Conversations, 1999).\n\nThe “what happened” conversation: the facts, who’s right. The feelings conversation: anger, embarrassment, hurt. The identity conversation: what this says about me. Am I competent? Am I taken seriously?\n\nUnder pressure the identity conversation runs loudest, especially when you’re the youngest in the room. You notice it in yourself as the urge to prove you’re right.',
           ],
@@ -1786,6 +1792,7 @@ export default {
         {
           id: 'three',
           title: 'Three triggers',
+          model: { id: 'pm.lead.triggers.three', after: 0 },
           teach: [
             'Douglas Stone and Sheila Heen, two of the authors of Difficult Conversations, wrote Thanks for the Feedback (2014) about the receiving side. Their argument: the receiver, not the giver, decides whether feedback leads to change.\n\nThey name three triggers that block it. The truth trigger: “that’s wrong”. The relationship trigger: “who are you to tell me?” The identity trigger: “this means I’m bad at my job”. Each one makes you argue instead of learn.',
           ],
@@ -2051,6 +2058,7 @@ export default {
         {
           id: 'pies',
           title: 'PIES: paraphrasing and probing',
+          model: { id: 'pm.lead.listen.pies', after: 0 },
           teach: [
             'Paraphrasing: restate the content in your own words. Inquiry: dig one level deeper. Experience: share your own only when it helps them. Silence: let it work.\n\nUnder pressure you skip straight to defending or solving. The rule: reflect or paraphrase first, then ask, then answer. Reflecting: “That sounds frustrating.” Paraphrasing: “So the forms took more time than the change saved.” When someone attacks the project, there’s usually a worry underneath: workload, blame, losing control.',
           ],
@@ -2284,6 +2292,7 @@ export default {
         {
           id: 'shape',
           title: 'A kata and four steps',
+          model: { id: 'pm.lead.kata.shape', after: 0 },
           teach: [
             'Toyota Kata is a way of making improvement a daily habit, described by Mike Rother in Toyota Kata (2009) from his research into how Toyota managers develop people. A kata is a small routine you practise until it becomes automatic, as in martial arts.\n\nThe improvement kata has four steps: understand the direction or challenge; grasp the current condition; set the next target condition; experiment towards it, step by step. The coaching kata is how a coach teaches someone to do that.',
           ],
@@ -2334,6 +2343,7 @@ export default {
         {
           id: 'roles',
           title: 'Looking back and roles',
+          model: { id: 'pm.lead.kata.roles', after: 0 },
           teach: [
             'Between questions 2 and 3, the coach has the learner reflect on the last step: what did you plan, what did you expect, what actually happened, what did you learn?\n\nRoles. The learner owns the process and the thinking. The coach owns the learner’s progress, asks, and doesn’t hand out answers. If the learner is stuck, the coach asks a smaller question or suggests going to look. The wording of the questions varies slightly between sources; the structure is the same.',
           ],
@@ -2819,6 +2829,7 @@ export default {
         {
           id: 'styles',
           title: 'Four styles',
+          model: { id: 'pm.lead.situational.styles', after: 0 },
           teach: [
             'Coaching is not always the right style. Situational Leadership, from Paul Hersey and Ken Blanchard (late 1960s), says your style should fit the person’s development level for this task: how competent and how committed they are.\n\nFour styles: directing (clear instructions, close follow-up), coaching (still directing, but explaining and asking), supporting (helping them decide, less direction) and delegating (handing it over). Blanchard’s later version, SLII, uses levels from “enthusiastic beginner” to “self-reliant achiever”.',
           ],
@@ -2852,6 +2863,7 @@ export default {
         {
           id: 'grow',
           title: 'GROW for loose questions',
+          model: { id: 'pm.lead.situational.grow', after: 0 },
           teach: [
             'GROW, popularised by John Whitmore in Coaching for Performance (1992), is a general coaching conversation: Goal (what do you want?), Reality (what is happening now?), Options (what could you do?), Will or way forward (what will you do, and by when?).\n\nGROW fits one-off questions, such as a colleague stuck on a client issue; Toyota Kata fits daily practice on one process. Both rest on the same habit: the other person does the thinking.',
           ],
@@ -2930,15 +2942,15 @@ export default {
           why: 'Researchers checked whether people work better when the style fits the way the model says. They hardly saw that. New people did clearly benefit from more explanation. So use the model to think with, not as a fixed rule.',
         },
         {
-          q: 'You can build a coaching conversation in four steps: GROW. A colleague now knows what they want to achieve and how things stand. What do you discuss before they choose what to do?',
+          q: 'You coach a colleague with the four steps of GROW. In a month he wants to lead his own meeting. Now his boss takes it over every week, always at the planning. Which question do you ask next?',
           options: [
-            'Options: the different things they could do',
-            'Goal: what they want to achieve in the end',
-            'Reality: what the situation is right now',
-            'Will: what they are going to do and when',
+            '“What are all the things you could do to change that?”',
+            '“What do you want to have achieved in a month?”',
+            '“At what moment does your boss take over from you?”',
+            '“What are you going to do in your meeting, and when do you start?”',
           ],
-          answer: 'Options: the different things they could do',
-          why: 'If you choose at once, you often take the first thing that comes to mind. First put three or four possibilities side by side, crazy ones too. Then they choose one and agree when to start.',
+          answer: '“What are all the things you could do to change that?”',
+          why: 'You already know his goal (Goal) and how things stand (Reality). Then come the possibilities (Options): let him name three or four. If you ask at once what he is going to do (Will), he often picks the first thing that comes to mind.',
         },
         {
           q: 'An operator is about to restart a machine with the guard open. Which style do you use?',
@@ -3334,6 +3346,7 @@ export default {
         {
           id: 'five',
           title: 'Tuckman’s five stages',
+          model: { id: 'pm.lead.stages.five', after: 0 },
           teach: [
             'Bruce Tuckman reviewed studies of small groups in 1965 and proposed four stages: forming, storming, norming, performing. In 1977, with Mary Ann Jensen, he added a fifth: adjourning.\n\nForming: polite, unsure, looking to the leader. Storming: disagreement about goals, roles and methods. Norming: the team agrees how it works. Performing: the team gets on with the work, largely on its own. Adjourning: the team ends, and people need a proper close.',
           ],
@@ -3588,6 +3601,7 @@ export default {
         {
           id: 'pyramid',
           title: 'Lencioni’s pyramid',
+          model: { id: 'pm.lead.teams.pyramid', after: 0 },
           teach: [
             'A widely used model comes from Patrick Lencioni’s The Five Dysfunctions of a Team (2002). Trust makes healthy conflict possible; conflict makes real commitment possible; commitment makes accountability and results possible.\n\nTrust here means saying “I don’t know” or “I got that wrong” without paying for it. Commitment means backing a decision, even one you argued against. Accountability means team members hold each other to what was agreed, instead of leaving that to the boss.',
           ],
@@ -3679,15 +3693,15 @@ export default {
       said: 'What you hear in projects: “Everyone nodded on Tuesday. By Thursday, nobody remembered agreeing.”',
       recall: [
         {
-          q: 'Patrick Lencioni draws what a team needs to work well together as a pyramid. What lies at the bottom, for the rest to build on?',
+          q: 'In a team everyone misses agreements, but nobody says anything about it. Ask how things are and you only hear “fine”. Lencioni draws what a team needs as a pyramid. Where do you start, according to him?',
           options: [
-            'Accountability',
-            'Trust',
-            'Commitment',
-            'Results',
+            'Have team members say who did not keep an agreement',
+            'Have everyone tell what they need help with',
+            'Have the team say yes to the plan out loud',
+            'Put the team’s results up on the wall',
           ],
-          answer: 'Trust',
-          why: 'If you do not trust each other, you do not say what you disagree with. Then you agree to something you do not stand behind, and do not hold each other to it either. In the end the results suffer.',
+          answer: 'Have everyone tell what they need help with',
+          why: 'At the bottom of the pyramid lies trust, and “all fine” shows that it is missing. Once you dare to say that something is not working out for you, you also dare to clash, to say yes or no, and to hold each other to account. Start higher up and everyone nods, but nothing changes.',
         },
         {
           lintOk: 'A believable warning sign that says nothing about commitment; the card names actions without owners and reopened decisions.',
@@ -3759,7 +3773,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Put a premortem in the right order.',
+          q: 'Your team nods at the plan, but you suspect silent doubts. You do a premortem, an exercise before the project starts. Put the steps in order.',
           items: [
             'Imagine the project has failed months from now',
             'Ask everyone why it failed',
@@ -3866,6 +3880,7 @@ export default {
         {
           id: 'zones',
           title: 'Safety and standards',
+          model: { id: 'pm.lead.safety.zones', after: 0 },
           teach: [
             'Psychological safety, as Amy Edmondson uses it, is not being nice. It is the belief that you can speak up with a question, a mistake or a concern without being punished or humiliated. In The Fearless Organization (2018) she pairs it with standards: how demanding the goals are.\n\nLow safety, low standards: the apathy zone. High safety, low standards: the comfort zone. Low safety, high standards: the anxiety zone. Both high: the learning zone, where people stretch and say what they see.',
           ],
@@ -4003,22 +4018,22 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Edmondson looks at two things in a team: do people dare to say what they think, and is a lot asked of them? Match each team to the name that fits.',
+          q: 'Edmondson looks at two things in a team: do people dare to say what they think, and is a lot asked of them? Which zone is each team in?',
           pairs: [
             [
-              'Nobody dares to say anything, and little is asked',
+              'A warehouse without targets: anyone with an idea keeps it to themselves',
               'Apathy zone',
             ],
             [
-              'Nobody dares to say anything, and a lot is asked',
+              'A sales team with a tough target: whoever is behind says so only when it is too late',
               'Anxiety zone',
             ],
             [
-              'Everyone dares to say something, and a lot is asked',
+              'A kitchen with strict standards: the youngest cook says a dish is not right',
               'Learning zone',
             ],
           ],
-          why: 'If you ask a lot of people who do not dare to talk, they hide their mistakes out of fear. If you also ask little, they do the minimum. Once they dare to talk and the bar is high, they learn from what goes wrong.',
+          why: 'In the warehouse nobody dares to say anything and little is asked. In the sales team the bar is high, but people hide their problems out of fear. In the kitchen the bar is high too, and even the youngest dares to talk. There the team learns from what goes wrong.',
         },
         {
           kind: 'order',

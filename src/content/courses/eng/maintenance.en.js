@@ -82,16 +82,16 @@ export default {
           why: '(1,200 − 300) / 1,200 = 75% planned, ten points under the 85% often quoted for good plants.',
         },
         {
-          q: 'Which part suits time-based preventive replacement best?',
+          q: 'A plant wants to replace some parts at fixed times, before they fail. For which part does that work best?',
           options: ['A PLC input card (electronics in the machine’s control cabinet)', 'A V-belt that wears and stretches steadily', 'A frequency inverter (the electronic box that sets a motor’s speed)', 'A light curtain (a row of light beams that stops the machine when someone reaches in)'],
           answer: 'A V-belt that wears and stretches steadily',
-          why: 'Preventive replacement works when a part clearly wears with use. Electronics mostly fail at random, whatever their age.',
+          why: 'A belt stretches and wears a little each day, so you know roughly when it is worn out. Electronics mostly fail out of the blue. A new box can fail tomorrow, so replacing it on time does not help.',
         },
         {
-          q: 'When is run-to-failure a sound choice?',
-          options: ['When the machine sits on the bottleneck of the line', 'When the failure could hurt someone nearby', 'When failure is cheap, safe and quick to fix', 'When spare parts take months to arrive on site'],
-          answer: 'When failure is cheap, safe and quick to fix',
-          why: 'Think of a lamp in an office: you replace it when it fails, because preventing it costs more than the failure. If someone can get hurt, the whole line stops or a part takes months, then failure is dangerous or expensive.',
+          q: 'A plant lets some parts simply run until they break. For which part is that a sensible choice?',
+          options: ['The drive of the machine the whole line waits for', 'The brake of a machine that people stand under', 'A lamp in the corridor that you replace in five minutes', 'A gearbox with a delivery time of six months'],
+          answer: 'A lamp in the corridor that you replace in five minutes',
+          why: 'With such a lamp, preventing it costs more than the failure itself, and nobody is in danger. With the brake someone can get hurt. With the drive and the gearbox one failure costs hours to months of production. There you want to be ahead of the failure.',
         },
         {
           q: 'A sensor measures the vibration of a pump each day. Approach 1 repairs as soon as the vibration goes over a limit. Approach 2, predictive maintenance, does something extra with the same readings. What?',
@@ -103,11 +103,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Which of these are drawbacks of preventive maintenance at a fixed interval? Select all that apply.',
+          q: 'A plant replaces parts on a fixed date, worn or not. What are the drawbacks? Select all that apply.',
           kind: 'all',
-          options: ['It needs sensors on the bearings', 'Good parts get thrown away', 'It waits for the breakdown before any work', 'Opening a machine can bring in a fault, such as dirt'],
-          answers: ['Good parts get thrown away', 'Opening a machine can bring in a fault, such as dirt'],
-          why: 'Replacing on the calendar discards parts that were still fine, and every opening of a machine risks a fitting error. Sensors belong to condition-based work, and waiting for the breakdown is corrective maintenance.',
+          options: ['Sensors are needed to follow the bearings', 'You throw away parts that are still good', 'You act when the machine has already broken down', 'Opening the machine can bring in dirt or a fitting error'],
+          answers: ['You throw away parts that are still good', 'Opening the machine can bring in dirt or a fitting error'],
+          why: 'The calendar does not know how worn something is, so you often replace too early. And each time you open a machine, something can go wrong. Sensors belong to maintenance based on condition. Waiting until it breaks is the very opposite of a fixed date.',
         },
         {
           q: 'When do you start work on a machine? Maintenance knows four ways to decide that. For each way, what is the sign to begin?',
@@ -310,10 +310,10 @@ export default {
       pre: [
         {
           lintOk: 'The last warning sign, on purpose next to touch and sound: the question ranks four ways to notice by how early they are.',
-          q: 'Which of these methods usually detects a developing defect in a rolling bearing earliest?',
-          options: ['Feeling the housing for heat', 'Hearing a new noise', 'Vibration analysis', 'Seeing smoke rise'],
-          answer: 'Vibration analysis',
-          why: 'Vibration picks up bearing damage weeks to months before heat or audible noise.',
+          q: 'The ball bearing of a pump has its first small pit. What usually notices that earliest?',
+          options: ['A hand that feels whether the housing is warm', 'A technician who hears a new noise', 'A sensor that measures the vibration', 'An operator who sees smoke rise'],
+          answer: 'A sensor that measures the vibration',
+          why: 'A small pit in the bearing gives a tap with each turn. A sensor feels that weeks to months before you hear it. Heat comes only when there is much friction, and smoke when it is too late.',
         },
       ],
       parts: [
@@ -545,7 +545,7 @@ export default {
           q: 'A plant is cleaning up its list of preventive jobs. Which job stays on it even if it has found nothing for years?',
           options: ['The statutory crane inspection', 'A wear check from the manual', 'A yearly swap of a cooling fan', 'An inspection added after a breakdown'],
           answer: 'The statutory crane inspection',
-          why: 'The law requires it, so its find rate does not decide whether it stays. A task from a manual or from after a breakdown has to prove its worth in the review.',
+          why: 'The law requires this inspection, so there is nothing to choose. For the other three you may ask: has this job ever found or prevented anything? If not, it can go or be done less often.',
         },
         {
           q: 'Working out for a machine how it can fail and which task fits (RCM) takes a lot of time. Going through the existing task list is faster. When is the thorough method worth its price?',
@@ -843,11 +843,11 @@ export default {
           why: 'Too much grease is as bad as too little, and grease guns differ. So weigh what one stroke of this gun gives and convert the amount into strokes. Then everyone gives the bearing the same.',
         },
         {
-          q: 'What is a match mark across a nut and bolt for?',
+          q: 'Some nuts and bolts have a thin stripe of paint across them, half on the nut and half on the bolt. What is it for?',
           hint: 'Think of an operator’s daily round: what would they want to check on a bolt without any tools?',
           options: ['It shows the torque the nut was tightened to', 'It marks which bolts belong to which machine', 'It shows which technician fitted the bolt', 'It shows at a glance if the nut has turned'],
           answer: 'It shows at a glance if the nut has turned',
-          why: 'If the two halves of the line no longer meet, the nut has moved, so it may be working loose.',
+          why: 'After tightening, the technician draws the stripe across both in one go. If the two halves no longer meet, the nut has started to turn and may be coming loose. How hard it was tightened you cannot see from it.',
         },
         {
           q: 'Every box on a line’s daily check sheet has said OK for four months, yet technicians keep finding oil leaks there. What is the likely problem?',
@@ -1344,7 +1344,7 @@ export default {
           kind: 'all',
           options: ['How the technician rates the planner', 'What was found on the machine', 'The price of the machine when new', 'What was done to fix it', 'The name of the CMMS supplier'],
           answers: ['What was found on the machine', 'What was done to fix it'],
-          why: 'Feedback records what was found and what was done, so later analysis can find repeat failures and their causes.',
+          why: 'In half a year another technician may be standing at the same machine. They want to know: what was it then, and what helped? If the same failure keeps returning, you see that too only if it was written down.',
         },
       ],
       situation: {
@@ -1387,10 +1387,10 @@ export default {
       title: 'Planning and scheduling the work',
       pre: [
         {
-          q: 'In maintenance, what is the difference between planning and scheduling?',
-          options: ['Planning is for breakdowns, scheduling is for PM jobs', 'Planning and scheduling mean the same; the words differ by country', 'Planning is done weekly, scheduling once a year', 'Planning prepares how; scheduling sets when and who'],
-          answer: 'Planning prepares how; scheduling sets when and who',
-          why: 'Planning prepares the job: steps, parts, tools, permits, hours. Scheduling puts prepared jobs into a week and onto people.',
+          q: 'A job is neatly in the weekly schedule, with a technician assigned. On the day itself the part turns out to be missing. What went wrong here?',
+          options: ['The job was planned, but not scheduled', 'The job was a breakdown, and you do not plan those', 'The job was scheduled by week, it should be by year', 'The job was scheduled, but not planned'],
+          answer: 'The job was scheduled, but not planned',
+          why: 'They are two tasks. Planning settles how: the steps, parts, tools and permits. Scheduling settles when and who. Skip the first and the technician arrives on time at a job that cannot start.',
         },
       ],
       parts: [
@@ -1697,10 +1697,10 @@ export default {
       title: 'Planned shutdowns',
       pre: [
         {
-          q: 'Why do shutdown planners freeze the scope (the list of jobs) weeks or months before the shutdown?',
-          options: ['So parts, permits and contractors suit a fixed job list', 'So no technician can take leave during the shutdown', 'So the maintenance budget for the year cannot be raised', 'So production knows months ahead when the line restarts'],
-          answer: 'So parts, permits and contractors suit a fixed job list',
-          why: 'Long-lead parts, contractors and the detailed schedule all need a stable job list; late jobs go through a change procedure.',
+          q: 'A plant is down for two weeks in October for major maintenance. From June no job may simply be added to the list. Why so early?',
+          options: ['You arrange parts, permits and contractors on a fixed list', 'Technicians can then no longer take leave during the stop', 'The maintenance budget can then no longer rise that year', 'Production then knows months ahead when the line restarts'],
+          answer: 'You arrange parts, permits and contractors on a fixed list',
+          why: 'Some parts take months to arrive, and a contractor has to know how many people to send. That only works if the list no longer moves. If a job does come up later, someone decides on it separately. Planners call this freezing the scope.',
         },
       ],
       parts: [
@@ -1789,10 +1789,10 @@ export default {
           why: 'In a big shutdown a lot is opened and closed again. A crooked gasket or a badly fitted bearing then shows in the first days. So go through all open points before the start and start up step by step, and you find some of them earlier.',
         },
         {
-          q: 'A plant manager asks what makes an hour of a shutdown so expensive. What is the best answer?',
-          options: ['The licence fee of the shutdown planning software', 'Lost output plus labour, contractors and parts', 'The extra signage needed during the shutdown', 'The yearly training of the shutdown planner'],
-          answer: 'Lost output plus labour, contractors and parts',
-          why: 'Output is lost while the line stands still, and labour, contractors and parts are paid at the same time, so every hour counts.',
+          q: 'A plant is down for major maintenance. The director asks why each hour is so expensive. What is the best answer?',
+          options: ['The parts are then bought in one go', 'The line earns nothing and extra people are at work', 'The plant’s own technicians work overtime during the stop', 'The first products after the restart are often scrap'],
+          answer: 'The line earns nothing and extra people are at work',
+          why: 'You pay on two sides: no money comes in, and contractors and technicians cost money by the hour. Overtime and start-up scrap are often there too, but are a small part. Parts cost the same however long the stop lasts. If he asks only about wages, overtime is the right answer.',
         },
         {
           q: 'Each year a plant stops for a week to open up and check its machines. To save money, that becomes once every two years. Nobody has looked into whether that is possible. What will probably happen?',
@@ -2407,10 +2407,10 @@ export default {
           why: 'The percentage is maintenance cost divided by the new price, the replacement asset value (RAV). With the same cost, a higher value gives a smaller percentage. That lets you compare plants of different sizes.',
         },
         {
-          q: 'A business case for a reliability programme lists gains and costs. Which of these is a cost, not a gain?',
-          options: ['Less overtime for the crew', 'Fewer rush orders for parts', 'Fewer bottleneck hours lost', 'Sensors and training for the team'],
+          q: 'You work out whether a programme against breakdowns pays for itself. One of these items costs money, the rest bring money in. Which costs money?',
+          options: ['Less overtime for the crew', 'Fewer rush orders for parts', 'Less downtime on the busiest machine', 'Sensors and training for the team'],
           answer: 'Sensors and training for the team',
-          why: 'Gains are fewer bottleneck hours lost times the margin, less overtime and fewer rush orders. Costs are people, sensors, training and contractor support.',
+          why: 'You pay for sensors and training up front, before there is one breakdown less. The other three come only once the programme works. Keep those two moments apart in your calculation, or the director will expect a profit in the first month.',
         },
         {
           q: 'A machine that normally has time to spare stands still for half a day. On Saturday an extra shift still finishes the orders, and the customer gets everything on time. You write a business case to prevent such breakdowns. How do you count the lost margin?',
@@ -2450,11 +2450,11 @@ export default {
           why: 'The repair itself is often the smallest amount: standstill and urgency cost more. For the finance department it also matters how you book something. You pay for a new machine over years, for a repair at once. And with the price as new you compare plants of different sizes.',
         },
         {
-          q: 'A finance controller asks what the cost of unreliability includes beyond the repair. What do you list? Select all that apply.',
+          q: 'A machine that often breaks down costs more than its repairs. A finance controller asks what else comes on top. What do you list? Select all that apply.',
           kind: 'all',
           options: ['Lost margin when the bottleneck stops', 'The price of new machines', 'Rush parts and overtime', 'The yearly insurance of the plant', 'The yearly licence of the maintenance system'],
           answers: ['Lost margin when the bottleneck stops', 'Rush parts and overtime'],
-          why: 'The cost of unreliability is what failures cost beyond the repair: lost margin on the bottleneck, rush parts, overtime and scrap.',
+          why: 'Ask of each cost: would it have been there without a failure too? The insurance and the licence would, you pay those anyway. Lost sales, rush freight, extra hours and scrap would not. Together they often cost much more than the repair itself.',
         },
       ],
       situation: {

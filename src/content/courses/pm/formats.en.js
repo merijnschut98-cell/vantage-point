@@ -190,7 +190,7 @@ export default {
           why: 'Each meeting answers a different question: what are we going to do, what do you do today, is this allowed, and how do we work together? If you put it all in one meeting, the daily work wins and the way of working never comes up.',
         },
         {
-          q: 'Which traits belong to a workshop? Select all that apply.',
+          q: 'You want to put the new planning process on paper with a team, so you plan a workshop. What does a good workshop look like? Select all that apply.',
           kind: 'all',
           options: [
             'It is mostly about reporting progress to the sponsor',
@@ -1243,7 +1243,7 @@ export default {
           why: 'First you make sure everyone knows why they are there, then you collect widely, then you choose and finally you agree who does what. Each part has its own job.',
         },
         {
-          q: 'Which three traits belong to a workshop? Select all that apply.',
+          q: 'A colleague calls his weekly meeting a “workshop”. Which three things must be true before it really is one? Select all that apply.',
           kind: 'all',
           options: [
             'It is about sharing the week’s progress',
@@ -2489,7 +2489,7 @@ export default {
           why: '1-2-4-All lets people think alone and in small groups before the whole group talks, in about twelve minutes. The open round brings back production blocking; a vote does not collect ideas.',
         },
         {
-          q: 'Match each part of the online board with what it does.',
+          q: 'You guide a remote group with an online board full of sticky notes. What does each function of such a board do?',
           kind: 'match',
           pairs: [
             [
@@ -2509,7 +2509,7 @@ export default {
               'Gives each step its own place on the board',
             ],
           ],
-          why: 'A digital board replaces what you do in a room with your voice and hands. Hidden mode matters most: if people already see each other’s ideas, they copy them. Find the buttons beforehand, because during the session you have no time to look.',
+          why: 'A digital board replaces what you do in a room with your voice and hands. Private mode matters most: if people already see each other’s ideas, they copy them. Find the buttons beforehand, because during the session you have no time to look.',
         },
         {
           q: 'You lead a session to collect ideas and pick the best three. Everyone has been welcomed. Put the steps that follow in the right order.',
@@ -3259,7 +3259,7 @@ export default {
           why: 'If you choose the wrong form, you miss what you are looking for. In a conversation you do not see how the work runs, and from watching you do not hear what bothers people. Change something once you know both.',
         },
         {
-          q: 'Which things belong to a kaizen event? Select all that apply.',
+          q: 'A plant manager hears that a kaizen event is coming and asks what he will see. What belongs to it? Select all that apply.',
           kind: 'all',
           options: [
             'A team improves one area for a few days',

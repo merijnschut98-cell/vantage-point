@@ -17,7 +17,7 @@ const { renderLesson } = await import('../src/ui/lesson.js');
 const { trailModel } = await import('../src/ui/lessontrail.js');
 const { FLIP_MS } = await import('../src/ui/flashcard.js');
 
-const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.six', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon'];
+const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.six', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon', 'pm.approach.families.example', 'pm.approach.tailor.size', 'pm.land.training.twi', 'pm.land.training.check', 'pm.land.sdca.two', 'pm.land.change.models', 'pm.land.sustain.dip', 'pm.land.standardwork.wip', 'pm.land.skills.iluo', 'pm.land.change.adkar', 'pm.land.tiered.escalate', 'pm.land.benefits.owner', 'pm.land.audits.design', 'pm.land.yokoten.copy', 'pm.land.hansei.aar', 'pm.lead.power.sources', 'pm.lead.persuade.seven', 'pm.lead.influence.map', 'pm.lead.coalition.rings', 'pm.lead.feedback.sbi', 'pm.lead.candor.quadrants', 'pm.lead.difficult.three', 'pm.lead.triggers.three', 'pm.lead.listen.pies', 'pm.lead.kata.shape', 'pm.lead.kata.roles', 'pm.lead.situational.styles', 'pm.lead.situational.grow', 'pm.lead.stages.five', 'pm.lead.teams.pyramid', 'pm.lead.safety.zones', 'pm.measure.flowbasics.times', 'pm.measure.little.law', 'pm.measure.metrics.balancing', 'pm.measure.metrics.percentile', 'pm.analyse.funnel.funnel', 'pm.analyse.constraint.kingman', 'pm.analyse.valueadd.classes', 'pm.measure.walk.eight', 'pm.measure.map.lanes', 'pm.measure.plan.table', 'pm.analyse.pareto.vital', 'pm.analyse.traps.third', 'pm.analyse.evidence.scatter', 'pm.analyse.choose.matrix'];
 const kinds = (cards, part) => cards.filter((c) => c.part === part).map((c) => c.kind).join(' ');
 const card = (after) => ({ id: 'x.y.z.a', after });
 const lessonOf = (part) => flatLesson({ id: 'x.y.z', said: 'Said.', parts: [{ id: 'a', title: 'A', ask: [], ...part }] });
@@ -47,7 +47,7 @@ test('a card that cannot be shown leaves the lesson as it was without it', () =>
   assert.ok(l.parts[0].model, 'the lesson itself is not touched');
 });
 
-test('the thirteen cards are each in one lesson, nl and en; every other lesson has the cards it had', async () => {
+test('the cards are each in one lesson, nl and en; every other lesson has the cards it had', async () => {
   for (const lang of ['nl', 'en']) {
     const found = [];
     for (const m of MODULES.filter((x) => !x.coming)) {
@@ -75,7 +75,7 @@ test('the thirteen cards are each in one lesson, nl and en; every other lesson h
 
 test('every card file is in the shell, and draws only safe attributes', async () => {
   const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-  for (const f of ['src/ui/modelcard.js', 'src/ui/modelshapes.js']) assert.ok(sw.includes(`'${f}'`), f);
+  for (const f of ['src/ui/modelcard.js', 'src/ui/modelshapes.js', 'src/ui/modeldraw.js', 'src/ui/modelscenes.js', 'src/ui/modelcharts.js']) assert.ok(sw.includes(`'${f}'`), f);
   for (const [mod, cards] of Object.entries(await allModels(fs))) {
     assert.ok(sw.includes(`'src/content/courses/models/${mod}.js'`), mod);
     for (const [id, m] of Object.entries(cards)) for (const lang of ['nl', 'en']) {
@@ -147,6 +147,124 @@ test('the cards in the app pass', async () => {
   const models = await allModels(fs);
   const known = new Set(Object.values(models).flatMap(Object.keys));
   for (const m of MODULES.filter((x) => models[x.id])) assert.deepEqual(checkModuleModels(await loadModule(m.subject, m.id, 'en'), await loadModule(m.subject, m.id, 'nl'), models[m.id], m.id, known), []);
+});
+
+// ---- what a drawing has to get right
+const live = async (id) => (await allModels(fs))[id.split('.').slice(0, 2).join('.')][id];
+const drawn = (m, lang = 'nl') => drawing(m, lang)[0];
+const ofClass = (nodes, c, tag) => nodes.filter((n) => (n.attrs.class || '').split(' ').includes(c) && (!tag || n.tag === tag));
+const texts = (nodes) => nodes.map((n) => n.text).filter(Boolean);
+
+test('strip: the work is on the scale of the bar, twice: in its place and pushed together', async () => {
+  const m = await live('pm.measure.flowbasics.times');
+  const [bar] = ofClass(drawn(m), 'mc-cell', 'rect');
+  const wide = ofClass(drawn(m), 'mc-head', 'rect').reduce((n, r) => n + r.attrs.width, 0);
+  assert.equal(m.draw.pieces.length, 4);
+  assert.ok(Math.abs(wide / 2 / bar.attrs.width - 8 / 160) < 0.001);
+});
+
+test('pipe: as many blocks as weeks', async () => {
+  const m = await live('pm.measure.little.law');
+  assert.equal(ofClass(drawn(m), 'mc-cell', 'rect').length, 4 + 2);
+  for (const p of m.draw.pipes) assert.equal(parseInt(p.time.nl, 10), p.open / m.draw.rate);
+});
+
+test('curve: the points of the queue are on utilisation / (1 - utilisation)', async () => {
+  for (const { x, y, tick, value } of (await live('pm.analyse.constraint.kingman')).draw.marks) {
+    const u = parseInt(tick, 10);
+    assert.equal(Math.round((u / (100 - u)) * 100) / 100, Number(value));
+    assert.deepEqual([x, y], [(u - 50) * 2, value * 5]);
+  }
+});
+
+test('tiles: the eight wastes in the order of the lesson, only the last one marked as added later', async () => {
+  const m = await live('pm.measure.walk.eight');
+  assert.equal(m.draw.tiles.length, 8);
+  assert.deepEqual(m.draw.tiles.map((t) => !!t.later), [false, false, false, false, false, false, false, true]);
+  for (const lang of ['nl', 'en']) {
+    const text = (await loadModule('pm', 'pm.measure', lang)).lessons.find((l) => l.id === 'pm.measure.walk').parts.find((p) => p.id === 'eight').teach[1].toLowerCase();
+    const at = m.draw.tiles.map((t) => text.indexOf(t.label[lang]));
+    assert.ok(at.every((n, i) => n >= 0 && (!i || n > at[i - 1])), `${lang} ${at}`);
+    assert.equal(texts(drawn(m, lang)).length, 9);
+  }
+  assert.equal(ofClass(drawn(m), 'mc-arc').length, 0, 'no arrows');
+});
+
+test('lanes: every crossing is marked where the lanes meet, and a step in the same lane is refused', async () => {
+  const m = await live('pm.measure.map.lanes');
+  const marks = ofClass(drawn(m), 'mc-warn');
+  assert.equal(marks.length, m.draw.steps.length - 1 + 1, 'one per arrow, and one in the legend');
+  const borders = ofClass(drawn(m), 'mc-lane').map((r) => r.attrs.y - 1.5);
+  marks.slice(0, -1).forEach((c) => assert.ok(borders.includes(c.attrs.cy), String(c.attrs.cy)));
+  const errs = [];
+  checkModelData({ ...m, draw: { ...m.draw, steps: m.draw.steps.map((s) => ({ ...s, lane: 0 })) } }, 'card', errs);
+  assert.match(errs.join(), /same lane/);
+});
+
+test('pareto: high to low, the line ends at 100 percent and starts on top of the first bar', async () => {
+  const m = await live('pm.analyse.pareto.vital');
+  const nodes = drawn(m);
+  const bars = [...ofClass(nodes, 'mc-cell-on', 'rect'), ...ofClass(nodes, 'mc-cell', 'rect')];
+  assert.equal(m.draw.bars.reduce((a, b) => a + b, 0), 200);
+  assert.equal(ofClass(nodes, 'mc-cell-on', 'rect').length, m.draw.few);
+  assert.equal(bars.length, 7);
+  bars.forEach((b, i) => assert.ok(!i || b.attrs.height <= bars[i - 1].attrs.height));
+  const dots = ofClass(nodes, 'mc-run-dot');
+  assert.ok(Math.abs(dots[0].attrs.cy - bars[0].attrs.y) < 0.2);
+  assert.deepEqual(texts(nodes).filter((t) => t.endsWith('%')), ['34%', '61%', '76%', '87%', '93%', '97%', '100%']);
+});
+
+test('fork: two arrows from the top, and the line between the two has no arrow', async () => {
+  const nodes = drawn(await live('pm.analyse.traps.third'));
+  assert.equal(nodes.filter((n) => n.tag === 'polygon').length, 2);
+  assert.equal(ofClass(nodes, 'mc-dash').length, 1);
+});
+
+test('scatter: one cloud leans, the other has no direction, and drawing twice gives the same', async () => {
+  const m = await live('pm.analyse.evidence.scatter');
+  const r = ({ dots }) => {
+    const mean = (k) => dots.reduce((n, d) => n + d[k], 0) / dots.length;
+    const [a, b] = [mean(0), mean(1)];
+    const s = (f) => dots.reduce((n, d) => n + f(d), 0);
+    return s((d) => (d[0] - a) * (d[1] - b)) / Math.sqrt(s((d) => (d[0] - a) ** 2) * s((d) => (d[1] - b) ** 2));
+  };
+  assert.ok(r(m.draw.panels[0]) > 0.95);
+  assert.ok(Math.abs(r(m.draw.panels[1])) < 0.1);
+  assert.deepEqual(drawn(m), drawn(m));
+});
+
+test('sheet: the totals are score times weight, added up, and the two highest stand out', async () => {
+  const m = await live('pm.analyse.choose.matrix');
+  const shown = texts(drawn(m));
+  for (const t of ['× 10 = 90', '× 5 = 15', '105', '95', '25']) assert.ok(shown.includes(t), t);
+  assert.equal(ofClass(drawn(m), 'mc-cell-on', 'rect').length, 2);
+  const plan = await live('pm.measure.plan.table');
+  assert.equal(plan.draw.rows.length, 5);
+});
+
+test('data that would draw something false is refused with a clear message', async () => {
+  const wrong = async (id, change, message) => {
+    const m = await live(id);
+    const errs = [];
+    checkModelData({ ...m, draw: { ...m.draw, ...change(m.draw) } }, 'card', errs);
+    assert.match(errs.join(), message, id);
+  };
+  await wrong('pm.analyse.pareto.vital', () => ({ bars: [54, 68, 30, 22, 12, 8, 6] }), /from high to low/);
+  await wrong('pm.analyse.pareto.vital', () => ({ few: 7 }), /few/);
+  await wrong('pm.measure.map.lanes', (d) => ({ steps: [...d.steps.slice(0, 4), { ...d.steps[4], lane: 4 }] }), /lane that is not there/);
+  await wrong('pm.measure.walk.eight', (d) => ({ tiles: d.tiles.map((t) => ({ ...t, sign: 'boat' })) }), /no sign boat/);
+  await wrong('pm.measure.little.law', (d) => ({ pipes: [{ ...d.pipes[0], open: 100 }, d.pipes[1]] }), /whole blocks/);
+  await wrong('pm.measure.flowbasics.times', () => ({ pieces: [{ at: 159, size: 2 }] }), /leave the bar/);
+  await wrong('pm.analyse.evidence.scatter', (d) => ({ panels: [{ ...d.panels[0], dots: [[8, 120]] }, d.panels[1]] }), /outside 0 to 100/);
+  await wrong('pm.analyse.choose.matrix', (d) => ({ rows: [{ cells: d.rows[0].cells.slice(0, 2) }] }), /cells/);
+});
+
+test('a model card has no perspective of its own: Chrome painted the back askew after the turn', () => {
+  assert.match(fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8'), /\n\.fc\.mc \{[^}]*perspective: none;/);
+});
+
+test('the drawing files stay small', () => {
+  for (const f of ['modelshapes', 'modelscenes', 'modelcharts']) assert.ok(fs.statSync(new URL(`../src/ui/${f}.js`, import.meta.url)).size <= 25 * 1024, f);
 });
 
 // ---- in the lesson

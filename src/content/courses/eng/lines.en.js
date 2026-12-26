@@ -10,10 +10,10 @@ export default {
       pre: [
         {
           hint: 'Follow one product along the line in your head. What happens at the spot where it pauses?',
-          q: 'On an assembly line, what is a station?',
-          options: ['The conveyor that carries products to the next station', 'The lamp column on a machine', 'A workplace where one fixed part of the work is done', 'The time one product needs'],
-          answer: 'A workplace where one fixed part of the work is done',
-          why: 'A line is a row of stations, and each one does one fixed part of the work on the product that passes.',
+          q: 'On an assembly line a product pauses six times, each time at a different station. What happens at such a station?',
+          options: ['The conveyor takes the product to the next stop', 'A lamp shows whether the line is still running', 'One fixed part of the work on it is done', 'The product waits until the customer needs it'],
+          answer: 'One fixed part of the work on it is done',
+          why: 'At each station the product gets something added: a screw, a lid, a test. Then it moves on to the next one. The conveyor only carries the product from one station to another.',
         },
       ],
       parts: [
@@ -258,27 +258,27 @@ export default {
           why: 'While the glue station stands still, the robot can only carry on if it has somewhere to put its products: empty places between the two. A full buffer there leaves it blocked, and a buffer elsewhere serves other stations.',
         },
         {
-          q: 'What is the main downside of large buffers between stations?',
+          q: 'Between the stations of a line there are large buffers: places where many products can wait. What is the main downside of that?',
           options: ['They make the stations run slower and stop more often', 'They add stock and waiting, and hide problems', 'They make the line paced and rigid', 'They make inspection impossible'],
           answer: 'They add stock and waiting, and hide problems',
-          why: 'A buffer absorbs stops, but products wait longer (more lead time, the time from start to finish) and stops become less visible.',
+          why: 'A buffer absorbs a short stop: the rest keeps working. But that also means nobody notices that something stands still, and each product waits longer before it is finished. All those products cost money and space too.',
         },
         {
-          q: 'Where on a line is an inspection step most valuable?',
+          q: 'Halfway along a line a lid is glued on that can never come off again. Where does a check of the inside bring you the most?',
           options: [
-            'At the end of the line, when the work is done',
-            'At the start of the line, before the first station',
-            'Before an expensive or irreversible step',
-            'Wherever there is free floor space',
+            'At the end of the line, when the product is finished',
+            'At the start, before the first station',
+            'Just before the station that glues the lid on',
+            'Just after the station that glues the lid on',
           ],
-          answer: 'Before an expensive or irreversible step',
-          why: 'You stop bad products before you add more value or close them up for good.',
+          answer: 'Just before the station that glues the lid on',
+          why: 'Before the gluing you can still see and repair a fault. After that you have to throw the whole product away, with all the work in it. At the start of the line there is no inside to check yet.',
         },
         {
           hint: 'Picture yourself working on such a line. What makes you finish in time, even if you would like a bit longer?',
-          q: 'In a paced line (a line that moves at one fixed rhythm), what sets the rhythm?',
-          options: ['The conveyor, moving at takt', 'The pace of the operators at the stations', 'The slowest supplier', 'The end-of-line test'],
-          answer: 'The conveyor, moving at takt',
+          q: 'On a paced line one operator finishes sooner than another. What decides when the products move one station on?',
+          options: ['The conveyor, which moves on by itself', 'The operators, once the last one is done', 'The supplier that is the slowest', 'The final test, which releases products'],
+          answer: 'The conveyor, which moves on by itself',
           why: 'The conveyor moves on after the same time each round: the takt, the time available per product. Each station must be done by then, whether you work fast or slowly. Anyone who cannot make it needs help or has to stop the line.',
         },
         {
@@ -290,10 +290,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each type of line to its description.',
+          q: 'A plant can link the stations of a line in different ways. Which description goes with which type of line?',
           kind: 'match',
           pairs: [
-            ['Paced line', 'Everything moves on together at the takt'],
+            ['Paced line', 'All products move on at the same time, in a fixed rhythm'],
             ['Unpaced line', 'Each station passes the product on when it is done'],
             ['Cell', 'A compact group of machines where operators walk with the work'],
             ['Hard-linked line', 'Stations without buffers, so one stop stops all'],
@@ -431,16 +431,16 @@ export default {
           why: 'The station after the buffer uses one product per cycle, so the buffer must hold the stop length divided by that cycle time.',
         },
         {
-          q: 'The station before a buffer is only slightly faster than the station after it. What does that mean for the buffer after a long stop?',
-          options: ['It refills at once, because any difference is enough', 'It does not refill, because the stations must be equally fast to fill it', 'It refills only slowly, so a second stop soon after is not fully covered', 'The bigger the buffer, the faster it refills'],
-          answer: 'It refills only slowly, so a second stop soon after is not fully covered',
-          why: 'A buffer refills at the difference between the two rates. A small difference means a slow refill, so a second stop soon after the first finds the buffer only partly full.',
+          q: 'Between two stations there is a buffer: a place where products wait. A long stop has emptied it. The station before it works only slightly faster than the station after it. What does that mean for the buffer?',
+          options: ['It refills at once, because any difference is enough', 'It does not refill, because the stations must be equally fast to fill it', 'It fills up only slowly, so at a quick second stop there is still little in it', 'The bigger the buffer, the faster it refills'],
+          answer: 'It fills up only slowly, so at a quick second stop there is still little in it',
+          why: 'Only what the first station makes beyond what the second one uses stays in the buffer. If that difference is small, filling takes long. If the first station stops again soon after, the second quickly runs out of work.',
         },
         {
-          q: 'A line has one bottleneck. Which state of the buffers before and after it protects it best?',
+          q: 'One station is the slowest and decides how much the line makes (the bottleneck). Before and after it there is a buffer: a place where products can wait. How full should they be, so that this station stands still as little as possible?',
           options: ['Nearly empty in front of it and nearly full after it', 'Both buffers full', 'Both buffers empty', 'Full in front of it and nearly empty after it'],
           answer: 'Full in front of it and nearly empty after it',
-          why: 'A full buffer in front keeps it from starving; room after it keeps it from being blocked.',
+          why: 'If enough is waiting in front, the station has work when an earlier station stops. If there is room after it, it can pass on its products when a later station stops. A full buffer after it does not help: then it gets stuck.',
         },
         {
           q: 'One station in a line breaks down for about 2 hours at a time. Someone wants to cover that with stock between stations. What do you advise?',
@@ -476,9 +476,9 @@ export default {
         {
           q: 'Which statements about a buffer between two stations are right? Select all that apply.',
           kind: 'all',
-          options: ['It removes the cause of the stops', 'It lets one station keep working for a while when the other stops', 'It makes a breakdown of two hours harmless', 'It refills when the station before it runs faster than the one after it', 'The first places give the most extra output'],
-          answers: ['It lets one station keep working for a while when the other stops', 'It refills when the station before it runs faster than the one after it', 'The first places give the most extra output'],
-          why: 'A buffer decouples stations for a while and refills on spare capacity, and the first places pay off most. It neither removes the cause of stops nor covers long breakdowns.',
+          options: ['It removes the cause of the stops', 'It lets one station keep working for a while when the other stops', 'It makes a breakdown of two hours harmless', 'It refills when the station before it runs faster than the one after it', 'The first few places in the buffer bring the most'],
+          answers: ['It lets one station keep working for a while when the other stops', 'It refills when the station before it runs faster than the one after it', 'The first few places in the buffer bring the most'],
+          why: 'The first places absorb the short stops, and those happen most often. Each further place helps less. The cause of a stop simply stays, and no buffer is big enough for a two-hour breakdown.',
         },
       ],
       situation: {
@@ -519,10 +519,10 @@ export default {
       pre: [
         {
           hint: 'Imagine the line stops right now and you have to count the WIP. Where would you walk, and where not?',
-          q: 'What does WIP (work in progress) mean on a line?',
-          options: ['The products shipped last week', 'The products in the warehouse waiting for the customer', 'The products rejected at the end of the line', 'The products inside the line, in stations and buffers'],
-          answer: 'The products inside the line, in stations and buffers',
-          why: 'Work in progress is work that has been started but is not finished yet. The more of it lies on the line, the longer each product takes. What is in the warehouse or has been shipped is finished, so it does not count.',
+          q: 'A line stands still for a moment and you count the WIP (work in progress). Which products do you count?',
+          options: ['The products that were shipped today', 'The products that stand ready in the warehouse', 'The products that were rejected today', 'The products in the stations and the buffers'],
+          answer: 'The products in the stations and the buffers',
+          why: 'WIP is work that has been started but is not finished. What lies in the warehouse or has been shipped is done. The more WIP on the line, the longer each product takes, because it has to wait for what is ahead of it.',
         },
       ],
       parts: [
@@ -629,10 +629,10 @@ export default {
           why: 'Simulation pays off where stops and stations influence each other, which averages cannot show. For a machine or cell that stands by itself, however expensive, a spreadsheet is enough.',
         },
         {
-          q: 'Before you rely on a simulation model of a new line, what is the first test it has to pass?',
-          options: ['It runs the whole line quickly on an ordinary laptop', 'It shows the line as an animation in three dimensions on screen', 'It reaches the target output in its first run', 'It reproduces the real output of a similar line'],
-          answer: 'It reproduces the real output of a similar line',
-          why: 'A model that cannot reproduce what happened cannot be trusted to predict what will.',
+          q: 'A supplier has rebuilt your new line in a computer model. What must that model show first before you trust it?',
+          options: ['That it calculates the whole line quickly on an ordinary laptop', 'That it makes the line move in 3D on the screen', 'That it reaches the wanted output in the first run', 'That it matches the real output of an existing line'],
+          answer: 'That it matches the real output of an existing line',
+          why: 'If the model is right for a line you know, you may believe it about a line that is not there yet. That it reaches your target proves nothing: perhaps the breakdowns were forgotten. Nice pictures and speed say nothing about the outcome.',
         },
         {
           q: 'A spreadsheet with average cycle times and availabilities says a coupled line makes 100 an hour. Why does the real line often make less?',
@@ -812,10 +812,10 @@ export default {
           why: 'The arm itself can just move. Fit a welding torch and it welds; with a gripper it picks up parts. That is why the question “what is on the wrist?” is more useful than “which brand of robot is it?”',
         },
         {
-          q: 'Where do the computer and the drives that move the arm sit?',
+          q: 'Where do the computer and the drives that move a robot arm sit?',
           options: ['In the gripper on the wrist', 'In the teach pendant on its long cable', 'In the fence around the cell and its door', 'In the controller cabinet next to the arm'],
           answer: 'In the controller cabinet next to the arm',
-          why: 'The controller cabinet holds the computer and the drives that run the motors.',
+          why: 'The cabinet holds the computer, which runs the program, and the drives, which feed the motors in the arm. The tablet on the cable (teach pendant) is only there to operate the robot and teach it positions.',
         },
         {
           q: 'A robot crashes and its tool gets bent. Since then every taught position is slightly off. What does the setter check?',
@@ -973,38 +973,38 @@ export default {
           why: 'Everything hangs on the wrist together: 7 plus 5 is 12 kg. If you are right at the limit, nothing is left when the product gets slightly heavier or sticks out further. This weight is called the payload.',
         },
         {
-          q: 'Which robot type fits fast picking and placing of small parts in a horizontal plane?',
+          q: 'A robot has to pick up small parts very fast and put them down a little further on, at the same height. Which type of robot fits that best?',
           options: ['A 6-axis heavy-duty robot', 'A gantry robot hanging over the cell', 'A cobot on a mobile cart', 'A SCARA robot'],
           answer: 'A SCARA robot',
-          why: 'A SCARA robot has four axes and is very fast in the horizontal plane.',
+          why: 'A SCARA robot has four axes and swings its arm flat from side to side, a bit like a door. That makes it very fast in the horizontal plane. A heavy six-axis robot can reach more positions, but that is not needed here.',
         },
         {
-          q: 'A cobot (a robot built to work next to people) is used in an application. What is still required?',
+          q: 'A company brings in a cobot: a robot built to work next to people. What does the company still have to do?',
           options: [
             'Very little, because cobots are safe by design',
-            'A full fence with interlocked doors around it',
-            'A risk assessment of the whole application',
-            'A second operator who watches the robot',
+            'Put up a full fence with interlocked doors',
+            'Assess the risks of the whole workplace',
+            'Have a second operator watch the robot',
           ],
-          answer: 'A risk assessment of the whole application',
-          why: 'Safety depends on the tool, the part, the speeds and the task, not just on the robot.',
+          answer: 'Assess the risks of the whole workplace',
+          why: 'The arm is set to be gentle, but what it holds may not be: with a sharp knife or a heavy product someone can still get hurt. So look at the tool, the product, the speed and the task together.',
         },
         {
-          q: 'Why is a real robot cycle usually longer than the motion time in the datasheet?',
+          q: 'The datasheet of a robot says how long a movement takes. In reality a full cycle usually takes longer. What causes that?',
           options: ['Robots slow down with age', 'Gripper actions, accurate placing and waiting', 'The datasheet uses a heavier part', 'Robots run at half speed in practice because of wear'],
           answer: 'Gripper actions, accurate placing and waiting',
-          why: 'Motion is only part of the cycle; gripper actions, slow placing and waiting fill the rest.',
+          why: 'The datasheet only counts the movement of the arm. In a real cycle the gripper also opens and closes, the robot puts the product down slowly and accurately, and it often waits for a machine. So calculate with the whole cycle.',
         },
       ],
       practice: [
         {
-          q: 'Match each robot type to its feature.',
+          q: 'A plant looks at four kinds of robots. What is each kind good at?',
           kind: 'match',
           pairs: [
-            ['Six-axis robot', 'Reaches almost any point from any angle'],
-            ['SCARA robot', 'Very fast in a horizontal plane'],
-            ['Delta robot', 'Hangs above a belt and picks light products'],
-            ['Cobot', 'Built to work next to people, with limits on force and speed'],
+            ['Six-axis robot', 'Reaches almost anywhere, at almost any angle'],
+            ['SCARA robot', 'Very fast in a flat plane, such as placing something on a board'],
+            ['Delta robot', 'Hangs above a belt and quickly picks light products'],
+            ['Cobot', 'Works next to people, with limits on force and speed'],
           ],
           why: 'The six-axis arm is versatile, the SCARA is quick in the plane, the delta is light and fast above a belt, and the cobot limits itself for the safety of people.',
         },
@@ -1173,11 +1173,11 @@ export default {
           why: 'With two grippers the robot only has to go to the machine once. The bowl feeder makes sure each part lies the same way. The stopping time decides how far the light curtain must be from the robot: longer braking means more distance.',
         },
         {
-          q: 'Which statements about the safety distance of a light curtain at a robot are right? Select all that apply.',
+          q: 'A light curtain stops a robot when someone steps through it. It stands at a safe distance. Which statements about that distance are right? Select all that apply.',
           kind: 'all',
-          options: ['The real gripper must be on the robot during the measurement', 'A finer curtain needs more distance for fingers', 'The datasheet stopping time is good enough without measuring', 'A longer stopping time needs a larger distance', 'The stopping time grows with speed and payload'],
-          answers: ['A longer stopping time needs a larger distance', 'The stopping time grows with speed and payload', 'The real gripper must be on the robot during the measurement'],
-          why: 'The distance follows from the measured stopping time of the real set-up: speed, payload and gripper count. A finer curtain shrinks the finger allowance instead.',
+          options: ['You measure the stopping time with the real gripper on the robot', 'A finer curtain, which also sees fingers, must stand further away', 'The stopping time from the datasheet is good enough, measuring is not needed', 'If the robot stops more slowly, the curtain must stand further away', 'A fast or heavily loaded robot needs more time to stop'],
+          answers: ['If the robot stops more slowly, the curtain must stand further away', 'A fast or heavily loaded robot needs more time to stop', 'You measure the stopping time with the real gripper on the robot'],
+          why: 'The robot must stand still before you can reach it. So what counts is how long your robot really needs, with its own gripper, load and speed. A finer curtain notices you at a finger instead of an arm, and may therefore stand closer.',
         },
       ],
       situation: {
@@ -1479,14 +1479,14 @@ export default {
           q: 'Why does a tiny chance of a mistake still matter on a line that repeats the same task?',
           options: ['Operators get sloppier as the shift goes on', 'Small errors are invisible to inspectors', 'The chance of a mistake grows with each repeat of the same task on the line', 'Hundreds of repeats a day still add up to faulty products every week'],
           answer: 'Hundreds of repeats a day still add up to faulty products every week',
-          why: 'A tiny chance per product becomes a stream of faulty products when the task repeats hundreds of times a day, counted in ppm.',
+          why: 'Suppose it goes wrong one time in a thousand. If an operator does the same task 400 times a day, that is two faulty products per working week on average. The chance per time does not grow; the number of times does the work.',
         },
         {
           hint: 'Think of someone picking the wrong screw, and of the pump that then comes off the line. Which word fits which?',
-          q: 'What is the difference between a mistake and a defect?',
-          options: ['A mistake is the human action, a defect the faulty product', 'They mean the same thing in a factory', 'A defect is caused by a machine, a mistake by a person on the line', 'A mistake is found by the customer, a defect by the operator'],
-          answer: 'A mistake is the human action, a defect the faulty product',
-          why: 'Shingo’s point: catch the mistake before it becomes a defect. Shingo first said baka-yoke, something like idiot-proof. Until an employee burst into tears over it, as he tells it. It has been poka-yoke ever since.',
+          q: 'Someone on the line picks the wrong screw. Later a leaking pump comes off the line. What is the mistake here and what the defect?',
+          options: ['Picking the screw is the mistake, the leaking pump the defect', 'They are both defects, because something went wrong twice', 'The pump is the mistake, because the machine let it through', 'It is not a defect yet, because the customer does not have it'],
+          answer: 'Picking the screw is the mistake, the leaking pump the defect',
+          why: 'If you catch the mistake in time, there is no defect. That was Shingo’s point. He first called his devices baka-yoke, something like idiot-proof. Until an employee burst into tears over it, as he tells it. It has been poka-yoke ever since.',
         },
         {
           q: 'At a station a part is sometimes laid crooked in the press. You want such a mistake to give no more bad products. Which measure is the strongest?',
@@ -1520,7 +1520,7 @@ export default {
           why: 'The mistake is the action, the defect the result. Poka-yoke sits between the two, and ppm measures how many defects get made.',
         },
         {
-          q: 'Which of these make a mistake impossible or stop the process? Select all that apply.',
+          q: 'On an assembly line someone sometimes picks the wrong part or places it the wrong way round. Which aids make such a mistake impossible or stop the work? Select all that apply.',
           kind: 'all',
           options: ['A pallet that does not move on after a wrong pick', 'A sign above the bins', 'A plug that fits in one orientation', 'A buzzer when the wrong part is picked', 'A holder with a notch and a matching pin'],
           answers: ['A plug that fits in one orientation', 'A holder with a notch and a matching pin', 'A pallet that does not move on after a wrong pick'],
@@ -1662,7 +1662,7 @@ export default {
           why: 'A trial full of faults keeps the inspector sharp. On the line the fault hardly ever turns up, attention drifts, and more of them slip past.',
         },
         {
-          q: 'Which of these is prevention rather than detection?',
+          q: 'A plant wants fewer errors in assembly. Some aids only see an error once it has been made. Which aid makes sure the error cannot even be made?',
           options: [
             'A fixture that only accepts the part in the correct orientation',
             'A camera that rejects parts with a missing label',
@@ -1670,7 +1670,7 @@ export default {
             'A screwdriver that alarms when the torque is too low at the end',
           ],
           answer: 'A fixture that only accepts the part in the correct orientation',
-          why: 'The error cannot be made at all; the other three detect it after it happened.',
+          why: 'The part fits the fixture in only one way, so placing it wrongly simply does not work. A camera, an alarm or an inspector only notices the error once it is there. Then you still have to reject or repair the product.',
         },
         {
           q: 'A sensor sees that a part sits wrong. What is needed to really prevent the error?',
@@ -1684,10 +1684,10 @@ export default {
           why: 'Without blocking the next step, the signal can be ignored. Such a blocking rule is called an interlock.',
         },
         {
-          q: 'A camera check rejects many good parts (false rejects). What usually happens?',
-          options: ['Quality of the line improves', 'Operators start bypassing it', 'The line runs faster', 'Customers complain less'],
-          answer: 'Operators start bypassing it',
-          why: 'False alarms destroy trust, and people find a way around the check.',
+          q: 'A camera on a line should stop faulty products, but it also rejects many good ones. What do the operators usually do after a while?',
+          options: ['They make the products with more care', 'They look for a way to get around the camera', 'They run the line faster', 'They check the products again themselves'],
+          answer: 'They look for a way to get around the camera',
+          why: 'Each false reject costs them time and brings nothing, so they stop believing the camera. They switch it off or simply put a rejected product back on. Then a really faulty product slips through too. So set the camera up properly first.',
         },
         {
           hint: 'Think of your own body: your eyes see something, but what makes your hand stop? Look for the same split in the station.',
@@ -1710,11 +1710,11 @@ export default {
           why: 'A fixture prevents, the sensors detect, and the interlock makes sure a detection actually forces something to happen.',
         },
         {
-          q: 'Which things on the floor suggest a check is being dodged? Select all that apply.',
+          q: 'A machine uses sensors to check whether each part is in place. You suspect that people get around that check so they can keep working. What shows you that? Select all that apply.',
           kind: 'all',
-          options: ['A screen that shows the screw order', 'A sensor holder bent away from the part', 'Tape over a sensor', 'A bypass key switch on the panel', 'A freshly cleaned sensor'],
-          answers: ['A sensor holder bent away from the part', 'Tape over a sensor', 'A bypass key switch on the panel'],
-          why: 'A bent holder, tape and a bypass key are the known signs. A screen or a clean sensor belongs to a check that is in use.',
+          options: ['A screen that shows the screw order', 'A sensor holder bent away from the part', 'Tape over a sensor', 'A key switch that is set to ‘bypass’', 'A freshly cleaned sensor'],
+          answers: ['A sensor holder bent away from the part', 'Tape over a sensor', 'A key switch that is set to ‘bypass’'],
+          why: 'With tape or a bent holder the sensor no longer really sees the part, and a bypass key switches the check off. Then ask why first: often the check rejects good products.',
         },
       ],
       situation: {
@@ -2042,10 +2042,10 @@ export default {
       recall: [
         {
           hint: 'A customer only gets a faulty product when two things go wrong one after the other. Which two?',
-          q: 'Escapes are the defects that reach the customer. What do they depend on?',
-          options: ['The number of inspectors looking at the product', 'The severity score of the failure mode', 'The defects made and the share a check misses', 'The number of poka-yokes on the line'],
-          answer: 'The defects made and the share a check misses',
-          why: 'Escapes are the defects made times the share that is missed: a better check shrinks the second number.',
+          q: 'Some faulty products reach the customer unnoticed. What decides how many that are?',
+          options: ['How many inspectors look at the product', 'How serious the fault is for the customer', 'How many errors you make and how many the check misses', 'How many aids against errors there are on the line'],
+          answer: 'How many errors you make and how many the check misses',
+          why: 'If you make 100 faulty products and the check misses 10 in 100, the customer gets 10. So you can make fewer errors or check better. More inspectors only help if together they really miss less. Faults that reach the customer are called escapes.',
         },
         {
           q: 'At the end of a shift you run a deliberately bad part (red rabbit) through a check, and the check passes it. What happens to the parts made since the last good test?',
@@ -2072,10 +2072,10 @@ export default {
           why: 'Detection is scored backwards: 10 means nothing will find it, 1 a proven automatic check.',
         },
         {
-          lintOk: 'Delivery time is a real business priority, the near miss against "severity comes first".', q: 'The risk analysis of a process lists errors that rarely happen. For which of them do you still want prevention or automatic detection?',
-          options: ['Those with a low occurrence score in the table', 'Those that cause much rework in the plant', 'Those that mainly hit delivery time', 'Those with a safety or legal effect'],
-          answer: 'Those with a safety or legal effect',
-          why: 'Severity comes first: a safety or legal failure needs prevention or automatic detection, however rare.',
+          lintOk: 'Delivery time is a real business priority, the near miss against "severity comes first".', q: 'A team has listed what can go wrong in a process. Some errors hardly ever happen. Which of those rare errors do you still want to prevent or detect automatically?',
+          options: ['Errors that get a low score for likelihood in the table', 'Errors that cause a lot of rework in the plant', 'Errors that make a delivery late', 'Errors that can hurt someone or break the law'],
+          answer: 'Errors that can hurt someone or break the law',
+          why: 'Rework or a late delivery can still be put right afterwards. An accident cannot. So what counts first here is how serious the effect is, and only then how often it happens.',
         },
       ],
       practice: [
@@ -2141,7 +2141,7 @@ export default {
           q: 'A line builds two versions of the same pump: one with a pressure sensor, one without. What do engineers call these versions?',
           options: ['Variants', 'Batches', 'Stations', 'Buffers'],
           answer: 'Variants',
-          why: 'A variant is a version of the same product that differs in a few parts or steps.',
+          why: 'The two pumps are the same product and differ in one part: the pressure sensor. Those are called variants. A batch is something else: a number of products you make one after the other.',
         },
       ],
       parts: [
@@ -2227,28 +2227,28 @@ export default {
       recall: [
         {
           q: 'A line stands still for part of a shift because of changeovers. What does that mean for the output of the shift?',
-          options: ['It stays the same, because buffers cover the changeover minutes', 'It falls, because the line makes nothing during a changeover', 'It rises, because the stations rest', 'It falls through the number of switches, not their length'],
+          options: ['It stays the same, because buffers cover the changeover minutes', 'It falls, because the line makes nothing during a changeover', 'It rises, because the stations rest', 'It falls once there is more than one changeover per shift'],
           answer: 'It falls, because the line makes nothing during a changeover',
-          why: 'Every minute of changeover is a minute without output, so the shift makes fewer products.',
+          why: 'If the line stands still for 30 minutes, you miss all the products of those 30 minutes. That holds for a single changeover too. A buffer helps for a few minutes at most, because it runs empty.',
         },
         {
           hint: 'Look from the side of the output, not from the side of the mechanic. Which moments count there?',
-          q: 'Where does a changeover start and end?',
-          options: ['From stopping the line until you press start again at the panel', 'The time it takes to swap the tools on the stopped line, without adjusting', 'From the last good product of one variant to the first good one of the next', 'From the release of the order to the shipment of the product'],
+          q: 'A line switches to another version of the product, and you time how long that changeover takes. From when to when does your stopwatch run?',
+          options: ['From stopping the line until you press start again at the panel', 'From loosening the old tools until the new ones are fixed in place and checked', 'From the last good product of one variant to the first good one of the next', 'From the release of the order to the shipment of the product'],
           answer: 'From the last good product of one variant to the first good one of the next',
-          why: 'Trial products and adjusting after the swap are part of the changeover too.',
+          why: 'After the swap the line often makes a few trial products first and gets adjusted. All that time no good product comes off, so that time counts. If you stop the clock at the start button, the changeover looks shorter than it is.',
         },
         {
-          q: 'What happens when a line makes bigger batches?',
-          options: ['More changeovers per week', 'Less stock, because there are fewer changeovers', 'Variants are available sooner', 'Less time lost to changeovers, but more stock'],
-          answer: 'Less time lost to changeovers, but more stock',
-          why: 'Fewer switches cost less time, but each variant is built further ahead of demand.',
+          q: 'A line builds different product versions in turn. From now on it makes more pieces of each version in a row. What happens?',
+          options: ['The line has to change over more often per week', 'There is less stock, because there are fewer changeovers', 'The customer gets the different versions sooner', 'Less time goes to changeovers, but there is more stock'],
+          answer: 'Less time goes to changeovers, but there is more stock',
+          why: 'You switch less often, so that saves time. But of each version you now make enough to last until its next turn, and that lies waiting. A customer who wants a different version just then waits longer.',
         },
         {
           q: 'What decides how much output a line loses to changeovers over a shift?',
           options: ['How often products switch and how long each switch takes', 'How many variants the customer can choose from', 'The takt of the line and the number of operators', 'The size of the buffers between the stations in the line'],
           answer: 'How often products switch and how long each switch takes',
-          why: 'Each changeover costs its whole length in lost output, so the loss grows with the number of changeovers and with how long each one lasts.',
+          why: 'Four changeovers of fifteen minutes cost as much as two of half an hour. So you can do two things: switch less often, or make the switch shorter. How many versions are in the brochure only matters if you really alternate them.',
         },
         {
           q: 'Why build all variants on one line instead of a line per variant?',
@@ -2276,11 +2276,11 @@ export default {
           why: 'The more products of one variant you make in a row, the less often you change over, but the more lies in stock. On a mixed-model line a batch is sometimes just one piece. That is possible only if a changeover takes almost no time.',
         },
         {
-          q: 'Which of these belong to a changeover on a line? Select all that apply.',
+          q: 'A line goes from blue to red bottles. The last good blue bottle is done and the changeover begins. What belongs to it? Select all that apply.',
           kind: 'all',
-          options: ['Running trial products until the first good product', 'Drawing up the plan for the variants next week', 'Shipping the order to the customer', 'Swapping tools and parts', 'Adjusting settings after the swap'],
-          answers: ['Swapping tools and parts', 'Adjusting settings after the swap', 'Running trial products until the first good product'],
-          why: 'A changeover runs from the last good product of one variant to the first good one of the next: swapping, adjusting and trial products all belong to it.',
+          options: ['Running trial bottles until the first good red one', 'Making the schedule for next week', 'Sending the blue bottles to the customer', 'Swapping tools and parts', 'Adjusting settings after the swap'],
+          answers: ['Swapping tools and parts', 'Adjusting settings after the swap', 'Running trial bottles until the first good red one'],
+          why: 'A changeover runs from the last good product of one kind to the first good one of the next. So the trying and adjusting count too, because in that time you make nothing you can sell. Planning and shipping can simply happen while the line runs.',
         },
       ],
       situation: {
@@ -2401,10 +2401,10 @@ export default {
         },
         {
           hint: 'Think of cooking: what has to be the same every time for a dish to come out the same? Translate that to a machine.',
-          q: 'What is a recipe on an automated line?',
-          options: ['A work instruction on paper', 'A stored set of machine settings per variant of the line', 'The bill of materials with the parts of the variant', 'The order list for the day'],
-          answer: 'A stored set of machine settings per variant of the line',
-          why: 'The PLC loads speeds, positions, programs and checks for the chosen variant.',
+          q: 'A line fills small and large bottles. On the screen the operator picks the recipe “large”. What does the line receive then?',
+          options: ['The work instruction for the operator at the machine', 'The stored machine settings for that bottle', 'The bill of materials for the large bottle', 'The order list of the day for the line'],
+          answer: 'The stored machine settings for that bottle',
+          why: 'A recipe holds for example the speed, the positions and the checks for one product version. The operator picks the version, and the controller (PLC) loads everything at once. That way nobody has to type in settings.',
         },
         {
           q: 'A line stands still when it changes to another product. To shorten that stop, you look for work that can be done while the line is still running. Which task is that?',
@@ -2636,10 +2636,10 @@ export default {
           why: 'The line does not wait for a heavy version. What he falls short there, he has to win back on a light one. If a few heavy ones come in a row, he cannot. The fixed rhythm is called the takt.',
         },
         {
-          q: 'Two heavy variants arrive in a row and put the operator far behind. What absorbs such peaks?',
+          q: 'A line builds light and heavy versions mixed together. Two heavy ones come in a row, and the operator at one station falls far behind. What helps him to catch up?',
           options: ['An extra operator who jumps in at a heavy cycle', 'A shorter takt for the line and the stations', 'More variants in the mix of the line', 'A screen showing the next variant at the station of the operator'],
           answer: 'An extra operator who jumps in at a heavy cycle',
-          why: 'A floater jumps in where a heavy cycle overruns and so absorbs the peaks.',
+          why: 'Such an extra operator, a floater, has no fixed station and helps where the work overruns. A shorter takt gives the operator even less time. A screen does tell him what is coming, but takes no work away.',
         },
       ],
       practice: [
@@ -2704,10 +2704,10 @@ export default {
       title: 'Sequencing and heijunka: levelling the work on a line',
       pre: [
         {
-          q: 'A plant builds 200 of variant A and 100 of variant B per day on one line. Which build order is the most level?',
+          q: 'A plant builds version A 200 times and version B 100 times a day on one line. It wants to spread the work and the parts as evenly as possible over the day. In which order does it build?',
           options: ['The A in the morning, the B in the afternoon', 'A, A, B, repeated all day', 'B first, then A', 'A new random order each day'],
           answer: 'A, A, B, repeated all day',
-          why: 'A small repeating pattern spreads both variants evenly over the day.',
+          why: 'With two As and one B each time, every hour looks the same, and the total is right: 200 to 100. If you build all the As first, you only need parts for A in the morning, and a lot of finished product lies waiting.',
         },
       ],
       parts: [
@@ -2796,17 +2796,17 @@ export default {
           why: 'In a small pattern you switch at almost each product. If each switch takes ten minutes, the line stands still more than it runs. The stock gets smaller, as each version comes by every day.',
         },
         {
-          q: 'At a station a heavy variant runs over takt and a light one has time to spare. What follows for the sequence?',
+          q: 'A line moves on every minute. At one station a heavy product version takes 70 seconds of work and a light one 50. What does that mean for the order in which you build?',
           options: ['Heavy variants are best built in a row', 'Enough light products must follow each heavy one to win time back', 'Light variants belong in the early part of the day on the line', 'The order no longer matters then'],
           answer: 'Enough light products must follow each heavy one to win time back',
-          why: 'A heavy cycle gives away time that light cycles win back, so enough light ones have to follow.',
+          why: 'After a heavy product the operator is 10 seconds behind. With a light product he makes that up. If a few heavy ones come in a row, he falls further and further behind and the line may have to stop.',
         },
         {
           hint: 'If a machine can handle any variant without losing time, which limit on the build order disappears?',
           q: 'A line with many variants gets machines that can handle any variant straight away. Which build order does that make possible?',
           options: ['Bigger batches per variant', 'A longer frozen sequence of the variants in the shift', 'A fully mixed sequence, product by product', 'Fewer variants in the mix'],
           answer: 'A fully mixed sequence, product by product',
-          why: 'When every station builds any variant without a changeover, the sequence can be fully mixed.',
+          why: 'You build groups of the same version because switching costs time. If that time disappears, there is no reason left to wait: B can come straight after A. That way you make what the customer wants now, with little stock.',
         },
         {
           hint: 'Compare a day with big blocks of one type with a day where the types alternate. What does a station notice?',
@@ -2875,10 +2875,10 @@ export default {
       pre: [
         {
           hint: 'The word has to do with action. Which of the four is at the receiving end of a command, not the sending end?',
-          lintOk: 'A push button is a part of the machine a person operates, so it is easily taken for something that acts.', q: 'On a machine, which of these is an actuator?',
-          options: ['A pneumatic cylinder', 'A photoelectric sensor', 'A push button', 'A camera'],
+          lintOk: 'A push button is a part of the machine a person operates, so it is easily taken for something that acts.', q: 'A machine has parts that report something and parts that carry something out. The latter are called actuators. Which of these is an actuator?',
+          options: ['A pneumatic cylinder', 'A photoelectric sensor', 'A push button on the machine', 'An inspection camera'],
           answer: 'A pneumatic cylinder',
-          why: 'An actuator makes something move; the others detect or report something.',
+          why: 'The cylinder pushes something with compressed air: it does what the controller says. A push button, a camera and a sensor do the reverse: they tell the controller what is happening.',
         },
       ],
       parts: [
@@ -2953,10 +2953,10 @@ export default {
           why: 'The scan is fast; the machine waits because the input of the step does not come.',
         },
         {
-          q: 'Which of these is an input of the PLC?',
+          q: 'The PLC is the computer that controls a machine. Some components give it information: those are inputs. Others receive a command: those are outputs. Which component is an input?',
           options: ['A valve that opens or closes', 'A motor that drives a belt', 'A sensor that sees the part', 'A lamp in the stack light'],
           answer: 'A sensor that sees the part',
-          why: 'Sensors bring information in; valves, motors and lamps are outputs.',
+          why: 'The sensor tells the PLC that there is a part. Then the PLC decides and sends a command to the valve, the motor or the lamp. If a machine does nothing, this is a good first question: does the PLC get the signal at all?',
         },
         {
           hint: 'HMI stands for human-machine interface. What can you do while you stand in front of the machine with the cabinet closed?',
@@ -2975,7 +2975,7 @@ export default {
           q: 'Compare a machine with a person. Which parts are the eyes, the brain and the hands, in that order?',
           options: ['PLC, sensor and HMI (the operator screen)', 'Sensor, PLC and actuator (what moves things)', 'Actuator, HMI and sensor', 'HMI, actuator and PLC'],
           answer: 'Sensor, PLC and actuator (what moves things)',
-          why: 'The sensor sees, the PLC decides and the actuator acts.',
+          why: 'The sensor sees that there is a part, like your eyes. The PLC decides what has to happen, like your brain. The actuator, for example a cylinder, does it, like your hands. The HMI is the screen through which a person looks on.',
         },
       ],
       practice: [
@@ -3044,9 +3044,9 @@ export default {
         {
           hint: 'Suppose someone is still inside the machine while another person pulls the button out. What is safe then?',
           q: 'An operator presses an emergency stop and then pulls the button out again. What should the machine do?',
-          options: ['Restart by itself where it stopped', 'Restart by itself after 10 seconds without a reset', 'Stay stopped until someone resets and starts it', 'Run on at low speed until released'],
+          options: ['Restart by itself where it stopped', 'Restart by itself after 10 seconds without a reset', 'Stay stopped until someone resets and starts it', 'Run on at low speed'],
           answer: 'Stay stopped until someone resets and starts it',
-          why: 'Releasing or resetting an emergency stop must never restart the machine by itself.',
+          why: 'Whoever pulls the button out may not see that a colleague is still inside the machine. That is why pulling it out only makes starting possible again. Someone has to look first and then reset and start on purpose. Going on by itself or running slowly can injure that colleague.',
         },
       ],
       parts: [
@@ -3159,10 +3159,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Put the measures against a machine hazard from strong to weak.',
+          q: 'A machine has a spot where your hand can get trapped. Put these three measures in order, from strong to weak.',
           kind: 'order',
-          items: ['Design the hazard away', 'Guard the hazard', 'Warn and instruct'],
-          why: 'Designing it away works for good, a guard works while it stays in place, and warnings depend on people.',
+          items: ['Designing the machine so that the spot is no longer there', 'Putting a fixed guard around that spot', 'Sticking on a warning and instructing people'],
+          why: 'If the spot is gone, nobody can ever get trapped there. A guard works as long as it stays on. A warning works only when everyone reads it and thinks of it, also when tired and rushed.',
         },
         {
           q: 'The safety report of a machine contains four codes. The stop category says how it stops, the PL (performance level) how reliable the protection must be. What does each code mean?',
@@ -3312,10 +3312,10 @@ export default {
           why: 'The line has only delivered something when a product is approved at the end. What the first machine makes too many of waits further on or is rejected. So count at the end of the line, or at the slowest station.',
         },
         {
-          q: 'A station on an automated line is “blocked” most of the time. What does that mean?',
-          options: ['It is broken down and waits for the technician', 'It cannot pass its parts downstream', 'It is waiting for parts from upstream', 'It is being changed over to another product'],
-          answer: 'It cannot pass its parts downstream',
-          why: 'Blocked means the next station or buffer is full, so it has to hold its part.',
+          q: 'On the screen of an automated line one station shows “blocked” almost all the time. What is going on with that station?',
+          options: ['It is broken down and waits for the technician', 'It cannot pass its products on to the next station', 'It is waiting for products from the previous station', 'It is being changed over to another product'],
+          answer: 'It cannot pass its products on to the next station',
+          why: 'Blocked means the place after it is full, so the station holds its product and waits. There is nothing wrong with the station itself. So look for the cause further down the line. If a station waits for the previous one, that is called starved.',
         },
         {
           hint: 'Picture the stations just before and just after the real bottleneck. What are they often doing, and how does the bottleneck differ from them?',
@@ -3356,11 +3356,11 @@ export default {
           why: 'Only with faulted do you need to go to this station itself. With starved you look before it on the line, with blocked after it. If you send a mechanic to the station that stands still each time, he is often in the wrong place.',
         },
         {
-          q: 'Which statements about micro-stops on an automated line are right? Select all that apply.',
+          q: 'An automatic line often stands still for a few seconds. These are called micro-stops. Which statements about them are right? Select all that apply.',
           kind: 'all',
-          options: ['They cost little output because they are short', 'Counting stops per hour shows them, hours of downtime do not', 'Machine data from the PLC shows them', 'They stand out clearly in the long breakdown report', 'A part stuck in the feeder can cause them'],
-          answers: ['Counting stops per hour shows them, hours of downtime do not', 'Machine data from the PLC shows them', 'A part stuck in the feeder can cause them'],
-          why: 'Micro-stops are short and escape hours-of-downtime records; PLC data and stops per hour reveal them.',
+          options: ['They cost little output, because they are short', 'You notice them when you count stops per hour, not in the hours of downtime', 'The data from the controller (PLC) shows them', 'They stand out in the report on long breakdowns', 'A part that jams in the feeder can be the cause'],
+          answers: ['You notice them when you count stops per hour, not in the hours of downtime', 'The data from the controller (PLC) shows them', 'A part that jams in the feeder can be the cause'],
+          why: 'A hundred times ten seconds is more than a quarter of an hour. Yet nobody writes such a stop down, so you do not see them in a report on breakdowns. The controller does keep track. So count how often the line stops, and then look where.',
         },
       ],
       situation: {
@@ -3654,16 +3654,16 @@ export default {
           why: 'Each shift would otherwise need its own operator, so the labour saving of the cell grows with the number of shifts.',
         },
         {
-          q: 'Which figures do you need to find the annual volume of a line?',
-          options: ['The operator’s wage, the capex and the shifts of the cell', 'The cycle time, the number of variants and the integrator’s scrap', 'The weight of the products and the size of the pallet', 'Products per shift, shifts per day and working days per year'],
+          q: 'You want to know how many products a line makes in a year. Which figures do you need for that?',
+          options: ['The operator’s wage, the purchase price and the power use', 'The cycle time, the number of variants and the reject rate', 'The weight of the products and the size of the pallet', 'Products per shift, shifts per day and working days per year'],
           answer: 'Products per shift, shifts per day and working days per year',
-          why: 'Annual volume follows from products per shift, shifts and working days per year.',
+          why: 'Multiply those three and you have the number per year. That number tells you whether there is enough work for a machine. The cycle time alone is not enough: you do not know yet how many hours the line runs.',
         },
         {
           q: 'Which makes a task the hardest to automate?',
           options: ['Many variants and soft, bendable parts', 'A high production volume', 'A heavy but repetitive task in one fixed position', 'Running in two shifts'],
           answer: 'Many variants and soft, bendable parts',
-          why: 'Variation and soft parts make gripping and positioning hard for a machine.',
+          why: 'A robot repeats a fixed movement. A soft part, such as a hose or a rubber ring, lies slightly differently every time, so it misses. Many variants keep asking for another program or another gripper. Heavy, many and always the same is what suits it.',
         },
         {
           hint: 'A robot maker only delivers the arm. What still has to happen before a working cell stands there, and who does it?',
@@ -3677,7 +3677,7 @@ export default {
           q: 'A plant replaces the hand loading of a press with an automatic feed. Is that automation?',
           options: ['No, automation needs a robot arm in the cell', 'No, a press is a machine already', 'Yes, a machine now does work a person did', 'It depends on the brand of the press'],
           answer: 'Yes, a machine now does work a person did',
-          why: 'Automation means a machine does work a person did, from a press with an automatic feed to a full robot cell.',
+          why: 'It is about who does the work: first a person put the parts in the press, now a machine does. That takes no robot arm. A simple feed is often cheaper and breaks down less.',
         },
       ],
       practice: [
@@ -3738,10 +3738,10 @@ export default {
       pre: [
         {
           hint: 'Picture the day the cell is bought: the bank balance drops at once. What does the signer want to know from then on?',
-          q: 'What does the payback time of a cell tell you?',
-          options: ['How long the cell lasts before it is worn out, in years', 'How much the cell costs per year to run', 'How many operators the cell replaces', 'After how many years the cell has earned back its cost'],
-          answer: 'After how many years the cell has earned back its cost',
-          why: 'If a cell costs €200,000 and leaves you €100,000 a year, you have the money back after two years. The number says nothing about what happens after that. So also ask how long the product will still be made.',
+          q: 'A robot cell costs €200,000 and brings in €100,000 every year. The director asks about the payback time. What does he want to know?',
+          options: ['How many years the cell lasts', 'What the cell costs per year to run', 'How many operators the cell replaces', 'After how many years the money is back'],
+          answer: 'After how many years the money is back',
+          why: 'Here that is after two years. The number says nothing about what happens after that. So also ask how long the product will still be made: if that stops after a year and a half, you never get the money back.',
         },
       ],
       parts: [
@@ -3804,7 +3804,7 @@ export default {
           q: 'The same cell runs on three shifts instead of two, with the same running costs. Why does its payback time get shorter?',
           options: ['The robot works faster in the later shifts', 'The saving grows with the shifts, the investment stays about the same', 'The running costs fall as shifts are added', 'The integrator refunds a part of the investment once the cell has run a year'],
           answer: 'The saving grows with the shifts, the investment stays about the same',
-          why: 'More shifts replace more operators for nearly the same investment, so the payback time gets shorter.',
+          why: 'In the third shift the cell also does work an operator would otherwise do, so it saves more per year. The cell itself costs the same to buy. So the same amount is earned back sooner. That is why a cell that runs only one shift is often hard to justify.',
         },
         {
           q: 'The plan for a robot cell has two kinds of cost: what you pay once to buy it (capex) and what it costs each year. What belongs to the first kind?',
@@ -3961,7 +3961,7 @@ export default {
           q: 'An engineer proposes a cell that takes about eight years to earn back its cost. The product will be made for a very long time yet, so she expects an easy yes. What do you tell her?',
           options: ['Expect pushback, as a plant will want its money back a good deal sooner', 'Expect a yes, as the cell will have paid for itself long before the product ends', 'Expect a yes, as the saving on labour runs on for years after the cost is back', 'Expect pushback, as a long product life makes any payback figure too uncertain'],
           answer: 'Expect pushback, as a plant will want its money back a good deal sooner',
-          why: 'Earning the cost back before the product ends is not enough on its own: plants often want the money back within a few years, so eight is likely to meet resistance. Labour saved is in fact the main part of a payback.',
+          why: 'Earning the cost back before the product ends is not enough. Plants often want their money back within a few years: a lot can change in eight, and the same money could go to something that pays off sooner. The long product life does help, but does not take that objection away.',
         },
         {
           q: 'A factory considers a new robot cell. Which situation argues most against automating now?',
@@ -3973,7 +3973,7 @@ export default {
           q: 'Why do new automated cells usually not deliver their full savings in the first months?',
           options: ['Robots have to be run in slowly by law', 'Ramp-up takes months and operators are still needed', 'The robots use so much extra power in the first months that the saving disappears', 'The payback is calculated with the wrong formula'],
           answer: 'Ramp-up takes months and operators are still needed',
-          why: 'A new cell often needs a few months to reach its target output.',
+          why: 'At first a cell often jams and does not reach its target output yet. Operators then step in, so their wages keep running. Count those months in, or you promise a saving that comes later.',
         },
         {
           q: 'The product a robot cell is going to make will be gone before the cell has paid for itself. Which question matters most then?',
@@ -4005,7 +4005,7 @@ export default {
           kind: 'all',
           options: ['What happens to the cell when the product ends', 'Full output from the first day without ramp-up', 'The price of the robot, without grippers and guarding', 'Grippers, guarding and integration in the cost', 'The months of ramp-up in which the replaced people are still needed'],
           answers: ['Grippers, guarding and integration in the cost', 'The months of ramp-up in which the replaced people are still needed', 'What happens to the cell when the product ends'],
-          why: 'An honest case counts all the costs, the ramp-up and the reuse.',
+          why: 'The robot itself is often only a small part of the price, so grippers and guarding belong in it. In the first months a cell does not reach full output yet. And if the product stops, you want to know whether the cell can make something else.',
         },
       ],
       situation: {

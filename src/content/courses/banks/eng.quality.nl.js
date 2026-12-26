@@ -287,8 +287,8 @@ export default {
       level: 3,
       source: { lesson: "eng.quality.chartchoice", quote: "Losse meetwaarden: I-MR. Percentage fout: p-kaart." },
       kind: "match",
-      q: "Een fabriek zet vier nieuwe kaarten op. Koppel elke meting aan de kaart die erbij past.",
-      pairs: [["De vulhoogte van 4 flessen, elke 30 minuten genomen","X-bar/R-kaart"],["De oventemperatuur, één keer bij het begin van elke ploeg gelezen","I-MR-kaart"],["Het aandeel facturen met een fout, van de facturen die die dag zijn verwerkt","p-kaart"],["Het aantal fouten dat op elke vierkante meter gewalste folie wordt geteld","c-kaart"]],
+      q: 'Een fabriek wil vier dingen volgen op een regelkaart. Welke soort kaart past bij welke meting?',
+      pairs: [['Elk halfuur meet je hoe vol vier flessen zijn','Kaart voor groepjes metingen (X-bar/R)'],['Bij het begin van elke ploeg lees je één keer de oventemperatuur af','Kaart voor losse metingen (I-MR)'],['Je telt welk deel van de facturen van die dag een fout bevat','Kaart voor het aandeel fout (p)'],['Je telt het aantal foutjes op elke vierkante meter folie','Kaart voor het aantal fouten per vast stuk (c)']],
       why: "Vraag eerst wat je hebt: een meting of een telling. Meet je er een paar tegelijk, dan volg je gemiddelde en spreiding (X-bar/R). Is het er één, dan een I-MR-kaart. Tel je welk deel fout is, dan een p-kaart. Tel je fouten op een vast oppervlak, dan een c-kaart.",
     },
     {

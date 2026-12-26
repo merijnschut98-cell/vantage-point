@@ -288,21 +288,21 @@ export default {
         quote: 'Bij systemen die vooral wrijving zijn, zoals circulatiecircuits, ventilatie en koelcircuits, bespaart toerenregeling meestal veel meer.'
       },
       kind: 'all',
-      q: 'Een fabriek overweegt frequentieregelaars voor zes machines. Welke zijn goede kandidaten? Kies alle juiste.',
+      q: 'Een frequentieregelaar laat een pomp of ventilator langzamer draaien. Dat loont als er vaak minder nodig is en het water niet omhoog hoeft. Bij welke machines loont het? Kies alle juiste antwoorden.',
       options: [
-        'Een koudwaterpomp van 75 kW in een gesloten kring zonder hoogteverschil, 8.000 uur per jaar, debiet tussen 40 en 100%',
-        'Een ketelvoedingspomp van 30 kW die tegen 25 bar in een trommel perst bij een bijna constant debiet',
-        'Een koelwaterpomp van 45 kW in een door wrijving bepaald circuit, het grootste deel van het jaar gesmoord tot zo’n 60% debiet',
-        'Een brandwaterpomp van 90 kW die 20 uur per jaar wordt getest',
-        'Een ventilator van 37 kW in een kanaalsysteem, met ’s nachts 50% en overdag 100% luchtdebiet',
-        'Een pomp van 22 kW die water 50 m omhoog pompt naar een hoge tank, bij een debiet tussen 80 en 100%'
+        'Koelpomp in een gesloten kring, 8.000 uur per jaar, vaak minder dan vol nodig',
+        'Ketelpomp die dag en nacht evenveel water tegen hoge druk in perst',
+        'Koelpomp met een klep die het water bijna het hele jaar afknijpt',
+        'Brandweerpomp die 20 uur per jaar draait om te testen',
+        'Ventilator die ’s nachts maar de helft van de lucht hoeft te geven',
+        'Pomp die meestal voluit water naar een tank op 50 meter hoogte brengt'
       ],
       answers: [
-        'Een koudwaterpomp van 75 kW in een gesloten kring zonder hoogteverschil, 8.000 uur per jaar, debiet tussen 40 en 100%',
-        'Een koelwaterpomp van 45 kW in een door wrijving bepaald circuit, het grootste deel van het jaar gesmoord tot zo’n 60% debiet',
-        'Een ventilator van 37 kW in een kanaalsysteem, met ’s nachts 50% en overdag 100% luchtdebiet'
+        'Koelpomp in een gesloten kring, 8.000 uur per jaar, vaak minder dan vol nodig',
+        'Koelpomp met een klep die het water bijna het hele jaar afknijpt',
+        'Ventilator die ’s nachts maar de helft van de lucht hoeft te geven'
       ],
-      why: 'Een regelaar loont als het systeem vooral wrijving heeft en de machine veel uren met minder debiet draait: de koudwaterpomp, de koelwaterpomp en de ventilator. De ketelpomp levert steeds hetzelfde debiet tegen een hoge druk. De brandpomp draait bijna nooit. De pomp naar de hoge tank moet vooral hoogte halen en draait bijna altijd dicht bij vol debiet.'
+      why: 'Twee koelpompen en de ventilator draaien veel uren met minder dan vol. De ketelpomp levert steeds evenveel tegen een hoge druk. De brandweerpomp draait bijna nooit. De laatste pomp moet vooral hoogte halen, en dat lukt niet als hij langzaam draait.'
     },
     {
       id: 'b16',
@@ -738,15 +738,15 @@ export default {
         lesson: 'eng.fluids.audit',
         quote: 'Voorkom dubbeltellingen tussen projecten die dezelfde kWh claimen.'
       },
-      q: 'Een compressorhuis gebruikt 1.000.000 kWh per jaar. Project A herstelt lekken en is op papier gezet als 20% besparing. Project B plaatst een toerengeregelde compressor en is op papier gezet als 15% besparing, ook op het huidige verbruik. De energiemanager telt ze op en meldt 35% besparing. Wat is het beste oordeel?',
+      q: 'Een fabriek wil besparen op perslucht. Eerst lekken dichten: dat scheelt 20%. Daarna een zuiniger compressor: die scheelt 15%, gerekend met het verbruik van nu. De energiemanager belooft samen 35%. Klopt dat?',
       options: [
-        'Te hoog: project B bespaart 15% van wat er na project A nog over is, dus het echte totaal ligt onder de twee claims opgeteld',
-        'Klopt: beide claims zijn een percentage van hetzelfde jaarverbruik, dus ze mogen gewoon worden opgeteld tot een besparing van 35%',
-        'Te laag: de twee projecten versterken elkaar, dus de gezamenlijke besparing is meer dan de gemelde 35%',
-        'Klopt, zodra beide projecten een vol jaar hebben gedraaid, want dan zijn de claims door de rekeningen bevestigd'
+        'Nee, te hoog: de compressor bespaart 15% van wat er na de lekken nog over is',
+        'Ja: ze gaan allebei over het verbruik van nu, dus je mag ze gewoon optellen',
+        'Nee, te laag: de twee versterken elkaar, dus samen is het ruim 35%',
+        'Ja, zodra ze allebei een vol jaar draaien en de rekening het bevestigt'
       ],
-      answer: 'Te hoog: project B bespaart 15% van wat er na project A nog over is, dus het echte totaal ligt onder de twee claims opgeteld',
-      why: 'Na project A is het verbruik nog 800.000 kWh. Project B bespaart 15% daarvan: 120.000 kWh, niet 150.000. Samen is dat 320.000 kWh, dus 32% en geen 35%. Bereken het tweede project vanaf de situatie na het eerste, anders belooft het rapport meer dan de rekening laat zien. Een jaar wachten verandert dat niet.'
+      answer: 'Nee, te hoog: de compressor bespaart 15% van wat er na de lekken nog over is',
+      why: 'Stel dat het verbruik nu 100 is. Zonder lekken is dat nog 80. De compressor bespaart 15% daarvan: 12, geen 15. Samen is dat 32% en geen 35%. Reken het tweede project dus vanaf de situatie na het eerste, anders belooft het rapport meer dan de rekening laat zien.'
     },
     {
       id: 'b40',

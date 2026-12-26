@@ -362,9 +362,9 @@ export default {
       level: 4,
       source: {"lesson":"speak.talk.business","quote":"Niet overstappen is ook een keuze."},
       kind: "match",
-      q: "Netwerkborrel, vier gesprekken over problemen waar jullie bureau verstand van heeft. Jij bent junior. Koppel elk gesprek aan wat je doet.",
-      pairs: [["Een hoofd techniek trekt je mee naar het raam: “Hoe zouden jullie zoiets aanpakken?”","Aankondigen dat dit nu over werk gaat, en zelf een belafspraak voorstellen"],["Een klant fluistert: “Ons systeem deugt niet. Mijn baas weet het nog niet.”","Meeleven, en het aan niemand doorgeven zonder dat te vragen"],["Een planner zucht: “Altijd die spoedorders.” Hij zoekt de ober","Eén zin terugzeggen, en kijken of er nog iets komt"],["Een inkoper pakt zijn agenda: “Wat kost dat, en kan het in mei?”","Niets toezeggen, en je projectleider laten bellen"]],
-      why: "Vier keer gaat het over een probleem waar jullie bureau iets mee kan, maar ze willen niet hetzelfde. Het hoofd techniek vraagt echt om hulp. De klant vertrouwt je iets toe. De inkoper wil een prijs en een maand, en die kun jij als junior niet toezeggen. De planner moppert even en zoekt iets te drinken.",
+      q: 'Je bent junior adviseur op een netwerkborrel. Vier mensen zeggen iets over hun werk. Wat doe je bij wie?',
+      pairs: [['Hoofd techniek: “Hoe zouden jullie zoiets aanpakken?”','Zelf voorstellen om er deze week over te bellen'],['Klant, zacht: “Ons systeem deugt niet. Mijn baas weet het nog niet.”','Meeleven, en het niet doorvertellen zonder het te vragen'],['Planner, zuchtend: “Altijd die spoedorders.”','Eén zin terugzeggen, en kijken of er meer komt'],['Inkoper: “Wat kost dat, en kan het in mei?”',"Niets toezeggen, en je projectleider laten bellen"]],
+      why: 'Vier keer gaat het over een probleem op het werk, maar ze willen niet hetzelfde. Het hoofd techniek vraagt echt om hulp. De klant vertrouwt je iets toe. De inkoper wil een prijs en een maand, en die kun jij als junior niet toezeggen. De planner moppert misschien alleen even.',
       hint: "Het probleem beslist niet. Wat vraagt elk van de vier van jou, en mag een ander het weten?",
     },
     {

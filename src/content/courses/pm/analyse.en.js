@@ -53,6 +53,10 @@ export default {
             "Think of a job application round. Many people send a letter. A check of the CVs keeps a few, and only a trial day, where someone really does the work, shows who gets the job.",
             "Think of a fire fighter who sees smoke from one house. That house is suspect, but only when they find the fire there do they know for sure. Only then do they choose what to put it out with."
           ],
+          "model": {
+            "id": "pm.analyse.funnel.funnel",
+            "after": 1
+          },
           "ask": [
             "r0",
             "c1"
@@ -279,15 +283,13 @@ export default {
             "Think of comparing three cars with a points list. You give points per feature, let the features you care about count heavier and add up. The list helps you choose which to test drive; it does not drive the car for you.",
             "Think of a judge who gives a mark and writes down why. Another judge can check that mark and argue about it. Without the reason it is only a feeling."
           ],
-          "pictures": [
-            {
-              "id": "pm.analyse.choose.matrix",
-              "alt": "Table of a cause-and-effect matrix with three candidates, their scores for lead time and complaints and the total."
-            }
-          ],
           "example": {
             "kind": "worked",
             "text": "The team has three candidates left for requests that are late. Output 1: lead time within 10 working days, weight 10. Output 2: complaints, weight 5.\n\nIncomplete paper forms: 9 on lead time, 3 on complaints: 90 + 15 = 105. Understaffed design team: 9 and 1: 90 + 5 = 95. Wording of the quote template: 1 and 3: 10 + 15 = 25.\n\nThe template drops out. The team tests the forms and the staffing."
+          },
+          "model": {
+            "id": "pm.analyse.choose.matrix",
+            "after": "example"
           },
           "ask": [
             "r0",
@@ -992,6 +994,10 @@ export default {
           "example": {
             "kind": "worked",
             "text": "You look at the planners’ log: for 200 late requests of family A the reason is noted. You count, sort and add up: 68, 122, 152, 174, 186, 194 and 200. As a percentage: 34%, 61%, 76%, 87%, 93%, 97% and 100%.\n\nYou read: three of the seven reasons cause 76% of the late requests. Those three are the vital few for Analyse. The other four together are 24%. You now know where to look, but not why: that needs the next step."
+          },
+          "model": {
+            "id": "pm.analyse.pareto.vital",
+            "after": "example"
           },
           "ask": [
             "r2",
@@ -2085,6 +2091,10 @@ export default {
             "Think of people’s weight against their height. Taller people usually weigh more, so the dots rise. There are exceptions, but the cloud has a clear direction.",
             "Think of the number of letters in a surname against salary. The dots form a cloud with no direction: a longer name does not mean more pay. So there is no relation."
           ],
+          "model": {
+            "id": "pm.analyse.evidence.scatter",
+            "after": 1
+          },
           "ask": [
             "r1"
           ]
@@ -2290,6 +2300,10 @@ export default {
             "Think of ice cream sales and swimming accidents: both rise in summer. The ice creams cause nothing, the heat pushes both up. Always look for such a third factor before you declare a cause.",
             "Think of a footballer who has a top season. The next season they usually score less, even if nothing changed. Whoever credits their new boots confuses chance with a cause."
           ],
+          "model": {
+            "id": "pm.analyse.traps.third",
+            "after": 0
+          },
           "ask": [
             "r1"
           ]
@@ -2756,6 +2770,10 @@ export default {
             "Think of a restaurant visit. The guest pays for the food. The washing up has to happen because hygiene demands it, but nobody pays for it. A plate that has to be made again because it failed is pure waste.",
             "Think of clearing out an attic with the whole family. Together you decide what is kept, what has to stay and what can go. Everyone knows the things from their own corner, so the choices are right and shared."
           ],
+          "model": {
+            "id": "pm.analyse.valueadd.classes",
+            "after": 1
+          },
           "ask": [
             "r2",
             "c0"
@@ -3190,6 +3208,10 @@ export default {
             "Think of a motorway. When it is half full, traffic keeps moving. When it is almost full, one brake light causes a jam that stays for a long time. The fuller it is, the less room to absorb a disturbance.",
             "Think of a diary. With a few empty hours a day, an unexpected appointment fits. If it is filled to the brim, every extra thing pushes everything on, and catching up takes long."
           ],
+          "model": {
+            "id": "pm.analyse.constraint.kingman",
+            "after": 1
+          },
           "ask": [
             "r1",
             "c1"

@@ -39,6 +39,7 @@ export default {
         },
         {
           id: 'twi',
+          model: { id: 'pm.land.training.twi', after: 0 },
           title: 'Voordoen, samen doen, zelf doen',
           teach: [
             'De methode komt uit TWI, Training Within Industry, een Amerikaans programma uit 1940 dat tijdens de oorlog snel ervaren werkers moest opleveren. De methode Job Instruction leert een taak in vier stappen: bereid de leerling voor, doe voor en leg uit, laat hem zelf proberen terwijl jij corrigeert, en ga later na hoe het gaat.\n\nHet motto: heeft de medewerker het niet geleerd, dan heeft de instructeur het niet aangeleerd. Toyota nam de methode in de jaren 50 over.',
@@ -73,6 +74,7 @@ export default {
         },
         {
           id: 'check',
+          model: { id: 'pm.land.training.check', after: 1 },
           title: 'Check of het blijft hangen',
           teach: [
             'Een week na de training kijk je hoe mensen de taak zonder hulp doen. Niet om ze te beoordelen, maar om te zien of de instructie of de training beter moet. Slaan acht van de twaalf operators dezelfde stap over, dan ligt het aan de instructie of de training, niet aan de mensen.',
@@ -226,12 +228,6 @@ export default {
             'Denk aan een orkest. Elke muzikant speelt hetzelfde stuk in hetzelfde tempo en dezelfde volgorde. Alleen dan hoor je meteen wanneer iemand uit de maat raakt.',
             'Denk aan het bouwplan van een huis. Zonder het tempo van de aannemer, de volgorde van de klussen en de materialen die klaarstaan, is het een mooi plaatje en geen plan.',
           ],
-          pictures: [
-            {
-              id: 'pm.land.standardwork.elements',
-              alt: 'Boomoverzicht van standaardwerk met de drie elementen: takttijd, werkvolgorde en standaard onderhanden werk.',
-            },
-          ],
           ask: ['r1'],
         },
         {
@@ -270,6 +266,7 @@ export default {
         },
         {
           id: 'wip',
+          model: { id: 'pm.land.standardwork.wip', after: 0 },
           title: 'Het onderhanden werk',
           teach: [
             'Het standaard onderhanden werk (standard work-in-process) is het kleinste aantal stuks dat in het proces moet liggen om soepel door te werken. Dat is één in elke machine, plus de stuks die eerst moeten afkoelen, drogen of uitharden. Ligt er veel meer, dan verbergt de voorraad problemen. Ligt er minder, dan staat iemand te wachten.',
@@ -440,6 +437,7 @@ export default {
         },
         {
           id: 'iluo',
+          model: { id: 'pm.land.skills.iluo', after: 0 },
           title: 'Vier niveaus: ILUO',
           teach: [
             'Veel fabrieken gebruiken ILUO, een schaal uit de Japanse industrie met vier letters. I: in opleiding, alleen onder begeleiding. L: doet het zelfstandig volgens de standaard. U: haalt ook de standaardtijd en lost gewone problemen op. O: kan het anderen leren.',
@@ -452,12 +450,6 @@ export default {
           simpler: [
             'Denk aan de rijopleiding. Eerst rijd je met een instructeur naast je. Dan rij je zelf, daarna ook in de drukte en bij pech. Pas helemaal aan het eind kun je zelf een ander leren rijden.',
             'Denk aan een zwemdiploma. Het zegt niet hoeveel uur je in het bad lag, maar wat je kunt. Een instructeur kijkt of je het echt doet.',
-          ],
-          pictures: [
-            {
-              id: 'pm.land.skills.iluo',
-              alt: 'De vier ILUO-niveaus in volgorde: in opleiding, zelfstandig, ook de standaardtijd en problemen, en anderen kunnen leren.',
-            },
           ],
           ask: ['r0', 'c0'],
         },
@@ -634,6 +626,7 @@ export default {
       parts: [
         {
           id: 'two',
+          model: { id: 'pm.land.sdca.two', after: 1 },
           title: 'Onderhouden en verbeteren',
           teach: [
             'Een project bracht met PDCA de omsteltijd van een kantbank van 40 naar 30 minuten. Drie maanden later is die weer 38 minuten, omdat ploegen terugvallen op hun eigen manier. Masaaki Imai, die kaizen in het Westen bekend maakte, verdeelt het werk van managers daarom in twee taken: onderhoud (zorgen dat de huidige standaard gevolgd wordt) en verbeteren (de standaard omhoog brengen).',
@@ -831,6 +824,7 @@ export default {
         },
         {
           id: 'models',
+          model: { id: 'pm.land.change.models', after: 0 },
           title: 'Twee blikken op verandering',
           teach: [
             'Twee modellen kom je steeds tegen. De acht stappen van Kotter (John Kotter, Leading Change, 1996) zijn voor de organisatie: urgentie creëren, een groep vormen die het trekt, het beeld helder maken, het communiceren, obstakels weghalen, snelle zichtbare successen boeken (quick wins), doorzetten, en het verankeren in hoe dingen werken. ADKAR, van het bureau Prosci (Jeff Hiatt), kijkt juist naar één persoon: wat die doorloopt om echt anders te gaan werken.',
@@ -845,6 +839,7 @@ export default {
         },
         {
           id: 'adkar',
+          model: { id: 'pm.land.change.adkar', after: 0 },
           title: 'ADKAR: waar zit iemand vast?',
           teach: [
             'ADKAR beschrijft wat één persoon doorloopt: Awareness (ik weet dat het verandert), Desire (ik wil het), Knowledge (ik weet hoe), Ability (ik kan het in de praktijk) en Reinforcement (het blijft beloond worden). Een operator die het nieuwe proces kent en wil, maar op een drukke dienst nog niet snel genoeg kan, zit vast bij Ability.',
@@ -857,12 +852,6 @@ export default {
           simpler: [
             'Denk aan iemand die gaat sporten. Eerst moet hij weten dat hij moet bewegen, dan er zin in krijgen, dan weten hoe, dan het echt kunnen, en daarna volhouden. Op elke stap kan hij blijven hangen.',
             'Denk aan een dokter die eerst vraagt waar het pijn doet voordat er medicijnen komen. Dezelfde klacht, “ik gebruik het niet”, heeft verschillende oorzaken en dus verschillende behandelingen.',
-          ],
-          pictures: [
-            {
-              id: 'pm.land.change.adkar',
-              alt: 'De vijf ADKAR-stappen van één persoon, elk met wat die persoon zegt: Awareness, Desire, Knowledge, Ability, Reinforcement.',
-            },
           ],
           ask: ['r0', 'c0'],
         },
@@ -1586,6 +1575,7 @@ export default {
       parts: [
         {
           id: 'dip',
+          model: { id: 'pm.land.sustain.dip', after: 1 },
           title: 'De dip na drie maanden',
           teach: [
             'Een project bracht de leverbetrouwbaarheid van 72% naar 90%. Bij de follow-up na drie maanden is het 81%. Reken op de dip na drie maanden: resultaten zakken vaak een paar maanden na het einde van het project weg. Dat is een vuistregel uit de praktijk, geen wet.',
@@ -1968,11 +1958,11 @@ export default {
             'Denk aan een postbezorger die een kapotte brievenbus ziet. Hij meldt het aan zijn teamleider, die het bij de gemeente neerlegt. Zo komt het probleem snel bij wie een nieuwe brievenbus kan plaatsen.',
             'Denk aan het dashboard van je auto. Er brandt niets zolang alles goed is. Pas als er een lampje aan gaat, kijk je. Een dashboard dat alles steeds laat knipperen, is onbruikbaar.',
           ],
-          pictures: [{ id: 'pm.land.tiered.tiers', alt: 'De drie tiers van het getrapt overleg van onder naar boven, met wie erbij zit.' }],
           ask: ['r0', 'r1', 'c0'],
         },
         {
           id: 'escalate',
+          model: { id: 'pm.land.tiered.escalate', after: 0 },
           title: 'Omhoog en weer terug',
           teach: [
             'Het hart van het systeem is de escalatieregel (escalation rule): een afspraak wanneer een probleem een laag omhoog gaat. Bijvoorbeeld: alles wat het team niet binnen 24 uur zelf kan oplossen, of wat een andere afdeling nodig heeft, gaat naar tier 2 dezelfde ochtend.\n\nEven belangrijk is de weg terug: het antwoord moet de volgende dag op het teambord staan. Anders leert het team dat melden geen zin heeft.',
@@ -2132,6 +2122,7 @@ export default {
       parts: [
         {
           id: 'design',
+          model: { id: 'pm.land.audits.design', after: 0 },
           title: 'Een goede auditvraag',
           teach: [
             'De gelaagde procesaudit is een vaste ronde van korte checks door meerdere lagen management, om te zien of het proces nog loopt zoals afgesproken. De auto-industrie legde het vast in CQI-8, een richtlijn van de AIAG, de Amerikaanse autobranche. CQI-8 laat de frequentie en de vragen aan het bedrijf zelf over, op basis van risico. Lagere lagen auditen vaak en in detail, hogere lagen minder vaak en breder: bijvoorbeeld teamleiders dagelijks, afdelingsleiders wekelijks en de plantmanager maandelijks.',
@@ -2325,11 +2316,11 @@ export default {
             'Denk aan nieuwe hardloopschoenen die je cadeau krijgt. Het cadeau zelf maakt je nog niet fitter. Pas als je er elke week mee gaat lopen, merk je verschil. De schoenen zijn wat je kreeg, het lopen is wat je anders doet.',
             'Denk aan een kantine die een nieuw, gezonder aanbod in de koelkast zet. Het staat er, maar zolang niemand het pakt, verandert er niets. Pas als mensen het kopen, verandert er iets, en de omzet die de kantine telt is het meetbare resultaat.',
           ],
-          pictures: [{ id: 'pm.land.benefits.chain', alt: 'Keten van output via uitkomst naar baat, met een voorbeeld bij elke stap.' }],
           ask: ['r1', 'c0'],
         },
         {
           id: 'owner',
+          model: { id: 'pm.land.benefits.owner', after: 0 },
           title: 'Nulmeting en eigenaar',
           teach: [
             'Elke baat heeft een nulmeting (baseline) nodig, de stand van voor het project, en een afgesproken manier en moment van meten. Zonder vertrekpunt is elke claim een mening. Baten komen meestal na de livegang en groeien langzaam: een nieuwe omstelmethode is in week één nog onwennig, pas na een paar maanden zie je de volle winst.',
@@ -2688,6 +2679,7 @@ export default {
       parts: [
         {
           id: 'aar',
+          model: { id: 'pm.land.hansei.aar', after: 1 },
           title: 'Vier vragen na afloop',
           teach: [
             'Een project haalt bijna zijn doel en de klant is tevreden. Toch kijken naar wat beter kon: dat is hansei, Japans voor reflectie. Het is eerlijk kijken naar wat je zelf beter had kunnen doen, ook als het goed ging. In The Toyota Way (2004) beschrijft Jeffrey Liker het als een kern van een lerende organisatie, naast kaizen. Bij Toyota wordt vaak gezegd dat “geen problemen” zelf een probleem is.',
@@ -2701,7 +2693,6 @@ export default {
             'Denk aan een roeiploeg die een race wint, maar na afloop toch de tijden terugkijkt. Ook in een gewonnen race gingen er dingen mis die de tegenstander nog kan gebruiken. Wie niet kijkt, merkt het niet.',
             'Denk aan een kapitein die na een overtocht het logboek doorloopt. Wat was de route, wat is er echt gevaren, waarom klopt dat niet, en wat doen we de volgende reis anders? Het meeste tijd gaat naar dat laatste.',
           ],
-          pictures: [{ id: 'pm.land.hansei.review', alt: 'De vier vragen van een after-action review in volgorde.' }],
           ask: ['r0', 'c0'],
         },
         {
@@ -2871,6 +2862,7 @@ export default {
       parts: [
         {
           id: 'copy',
+          model: { id: 'pm.land.yokoten.copy', after: 1 },
           title: 'Kopiëren en verbeteren',
           teach: [
             'Lijn 1 heeft een omstelmethode die werkt. Hoe krijg je die bij lijn 2, 3 en 4? Yokoten is een Japans woord dat het Lean Enterprise Institute omschrijft als het horizontaal verspreiden van ideeën en verbeteringen binnen een bedrijf. Horizontaal betekent: van lijn naar lijn en van vestiging naar vestiging, tussen collega’s, niet alleen van boven naar beneden. Bij Toyota betekent het vooral dat teams bij elkaar gaan kijken.',

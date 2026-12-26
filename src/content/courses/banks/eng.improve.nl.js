@@ -325,7 +325,7 @@ export default {
       source: { lesson: "eng.improve.pdca", quote: "bij Toyota heet het verspreiden van een standaard naar andere lijnen yokoten" },
       kind: "gap",
       q: "Vul het ontbrekende woord in.",
-      text: "Een proef heeft op één lijn gewerkt en is daar nu de standaard. Die standaard verspreiden naar vergelijkbare lijnen heet bij Toyota ___.",
+      text: 'Een nieuwe manier van werken bleek op lijn 1 beter en is daar nu de standaard. Jij helpt lijn 2 en 3 om hem over te nemen. Bij Toyota heet dat ___.',
       accept: ["yokoten"],
       choices: ["yokoten", "nemawashi", "andon", "kanban"],
       why: "Yokoten betekent dat je een bewezen manier van werken doorgeeft aan andere plekken met hetzelfde werk. Zo leert niet alleen die ene lijn ervan. De andere woorden zijn ook van Toyota: nemawashi is een plan vooraf bespreken met betrokkenen, andon is het signaal dat er iets mis is, en kanban is een kaartje dat om nieuwe onderdelen vraagt.",

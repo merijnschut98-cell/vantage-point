@@ -595,7 +595,7 @@ export default {
       said: 'What you hear at the client: “Since July we use the median, and look how well it is going.”',
       recall: [
         {
-          q: 'Why can a report that is correct still keep a rare serious case completely out of sight?',
+          q: 'One customer had no power for nine days. The monthly report says: 97% of faults repaired within a day. That is correct. Why do you not see that customer in it?',
           options: [
             'Because rare cases are not recorded in the system',
             'Because one heavy case barely moves a summary of many',

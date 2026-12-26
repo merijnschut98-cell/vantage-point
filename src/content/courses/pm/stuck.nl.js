@@ -3129,16 +3129,16 @@ export default {
           "why": "Hier staat in wat hij zegt, waar en wanneer. Op maandag weet je of het gebeurd is. Op “kun je ons meer steunen?” zegt hij makkelijk ja, maar dan weet hij zelf niet wat hij moet doen."
         },
         {
-          "q": "Wat is rugdekking door de sponsor?",
+          "q": "In het managementteam noemt een directeur jouw project tijdverspilling. Je sponsor geeft je rugdekking. Wat doet hij dan?",
           "hint": "De term komt uit het leger. Bedenk wat het team niet voor zichzelf kan doen.",
           "options": [
             "Het budget van het project verhogen",
-            "De planning van het team wekelijks controleren",
-            "Het project beschermen en laten zien dat het telt",
-            "De projectleider formeel beoordelen op resultaat"
+            "De planning van je team wekelijks controleren",
+            "Zeggen dat het project telt en doorgaat",
+            "Jou als projectleider beoordelen op resultaat"
           ],
-          "answer": "Het project beschermen en laten zien dat het telt",
-          "why": "Als anderen het project aanvallen of mensen weghalen, zegt de sponsor dat het belangrijk is en dat het doorgaat. Hij heeft daar het gezag voor, en jij als projectleider vaak niet. De planning bewaken kun je zelf."
+          "answer": "Zeggen dat het project telt en doorgaat",
+          "why": "Als anderen het project aanvallen of mensen weghalen, komt de sponsor ervoor op. Hij heeft daar het gezag voor, en jij als projectleider vaak niet. De planning bewaken kun je zelf."
         },
         {
           "q": "Adviesbureau Prosci vraagt al jaren aan bedrijven hoe hun veranderingen gingen. Steeds blijkt: met een actieve sponsor lukt het vaker. Hoe sterk is dat bewijs?",

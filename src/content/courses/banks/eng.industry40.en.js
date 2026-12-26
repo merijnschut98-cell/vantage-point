@@ -510,15 +510,15 @@ export default {
         "lesson": "eng.industry40.pipeline",
         "quote": "Copying every second of every tag is expensive and rarely used."
       },
-      "q": "A plant stores a value every second for 3,000 measuring points. A team wants to copy everything to the cloud “for AI, later”. Now there is one use: a weekly report on energy use per line. What is the best advice?",
+      "q": 'A plant stores the values of 3,000 measuring points every second. A team wants to send everything to the paid cloud, “for AI, later”. Head office now uses one weekly report there: the energy use per line. What is the best advice?',
       "options": [
-        "Copy the energy use per line and shift, and keep the rest in the plant",
-        "Copy no values, and let the report fetch them in the plant weekly",
-        "Copy the measuring points of the largest users, with a value per second",
-        "Copy the full detail, because storage is cheap and AI may need it later"
+        'Send the energy use per line, and keep the rest in the plant',
+        'Send nothing, and let head office search the plant’s system itself',
+        'Send the measuring points of the largest users, with a value per second',
+        'Send the full detail, because storage is cheap and AI may need it later'
       ],
-      "answer": "Copy the energy use per line and shift, and keep the rest in the plant",
-      "why": "For a weekly report you do not need values per second. Copying everything costs money every month, while nobody uses it. Nothing is lost: the details stay in the plant and can still go along later. If the report fetches all raw values each week, you put needless load on the system in the plant."
+      "answer": 'Send the energy use per line, and keep the rest in the plant',
+      "why": 'For a weekly report you do not need values per second. Sending everything costs money every month for nothing. Nothing is lost: the details stay in the plant and can still go along later. If head office has to search for itself, it no longer has a report, and people from outside get into the system the plant depends on.'
     },
     {
       "id": "b26",

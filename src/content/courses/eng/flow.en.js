@@ -95,11 +95,11 @@ export default {
       said: 'What engineers say: “We’re running 52 seconds against a 55-second takt, so one bad hour and we’re behind for the day.”',
       recall: [
         {
-          q: 'Takt is the available time divided by customer demand. Which time counts as available time?',
-          options: ['The whole shift, breaks and meetings included', 'The shift minus planned breaks and meetings', 'The shift minus planned breaks, meetings and expected breakdowns', 'The time the machines are actually running'],
-          answer: 'The shift minus planned breaks and meetings',
+          q: 'A shift lasts 8 hours, with 40 minutes of breaks and meetings. Breakdowns usually cost another half hour. Which time do you divide by customer demand to get the takt?',
+          options: ['The full 8 hours', '8 hours minus breaks and meetings', 'What is left after breaks, meetings and breakdowns', 'The hours in which good products came out'],
+          answer: '8 hours minus breaks and meetings',
           hint: 'Which stops are planned, and which are surprises?',
-          why: 'Breakdowns are losses the line has to absorb; they do not shorten the customer’s pace. Takt uses the shift minus what is planned.',
+          why: 'Breaks and meetings are planned, so nobody expects production in that time. Breakdowns are losses the line has to absorb. If you subtract those too, the takt gets shorter than the customer asks and you hide the problem in your sum.',
         },
         {
           q: 'The customer orders 20% less. You work as many hours as before. What happens to the time available per product, the takt?',
@@ -129,9 +129,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Lead time is mostly waiting. Match each place to what happens there.',
+          q: 'A part is in the factory for four days, while it is worked on for only a few minutes. What happens in each place?',
           kind: 'match',
-          pairs: [['Machine', 'The few minutes the part is actually worked on'], ['Buffer', 'A small stock between two steps'], ['Queue', 'Parts waiting in front of a busy machine'], ['Warehouse', 'Finished parts waiting to be shipped']],
+          pairs: [['Machine', 'Here the part is really worked on for a few minutes'], ['Buffer', 'A small stock lies between two steps'], ['Queue', 'Parts stand waiting in front of a busy machine'], ['Warehouse', 'Finished products wait for shipment']],
           why: 'Only the minutes on the machine are work. Buffers, queues and the warehouse are waiting, and together they make lead time days long.',
         },
         {
@@ -1411,11 +1411,11 @@ export default {
       said: 'What engineers say: “Availability looks fine, it’s the small stops killing our performance rate. Nobody logs a 30-second jam.”',
       recall: [
         {
-          q: 'Availability is 80%, performance 90% and quality 95%. Which statement about the OEE is right?',
-          options: ['It is lower than all three, below 80%', 'It is the average of the three, about 88%', 'It lies between the availability and the quality, near the middle', 'It equals the weakest of the three, the availability of 80%'],
-          answer: 'It is lower than all three, below 80%',
+          q: 'A machine runs 80% of the time, at 90% of its speed, and 95% of the products are good. What do you know about the OEE, which combines these three?',
+          options: ['It is below the lowest, so below 80%', 'It is the average, about 88%', 'The three measures together give something between 80% and 95%', 'It equals the lowest of the three measures'],
+          answer: 'It is below the lowest, so below 80%',
           hint: 'Multiply, never average. What does a number do when you multiply it by a fraction below one?',
-          why: 'The three percentages multiply, so every loss compounds on top of the others: 0.80 × 0.90 × 0.95 is 0.684. It ends up below even the weakest factor.',
+          why: 'You multiply the three, so each loss comes on top of the one before. Of the time 80% is left, of that 90%, and of that again 95%. That brings you to just over 68%: lower than the weakest of the three.',
         },
         {
           q: 'A machine was planned for 400 minutes and made 600 good parts. At top speed one part takes half a minute. You want one score for all losses together: standstill, slowness and bad parts. What do you divide by the 400 minutes?',
@@ -2409,9 +2409,9 @@ export default {
           why: 'This machine simply makes up the standstill later, so you sell nothing less because of it. Changing over is therefore cheaper here than it seems. So you can make smaller batches and keep less stock. On a full machine the missed sales do count.',
         },
         {
-          q: 'Which two costs pull against each other when you choose a batch size?',
-          options: ['Material cost and wage cost', 'Setup cost and holding cost', 'Transport cost and energy cost', 'Depreciation and sales cost'],
-          answer: 'Setup cost and holding cost',
+          q: 'You choose how many parts you make before you change a machine over. With a bigger batch one cost falls and the other rises. Which two are those?',
+          options: ['Material falls, wages rise', 'Changeovers fall, stock rises', 'Transport falls, energy rises', 'Stock falls, changeovers rise'],
+          answer: 'Changeovers fall, stock rises',
           why: 'With big batches you change over little, but there is a lot of stock that costs money and space. With small batches it is the other way round. So you look for the size where the two together are lowest. Material costs about the same per part, whatever the batch size.',
         },
         {
