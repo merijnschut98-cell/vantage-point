@@ -20,7 +20,7 @@ export default {
           id: 'oil',
           title: 'Oil and gas',
           teach: [
-            'Oil and natural gas are not the remains of dinosaurs. They come mostly from tiny plants and animals in ancient seas. These sank to the bottom and were buried under mud, sand and later rock.\n\nOver millions of years heat and pressure turned them into oil and gas. So you look for them in places that once lay under water.',
+            'Oil and natural gas are not the remains of dinosaurs. They come mostly from tiny plants and animals in ancient seas. These sank to the bottom and were buried under mud, sand and later rock.\n\nOver millions of years heat and pressure turned them into oil and gas. So you mainly look for them in places that once lay under water. What you put in your car comes from a refinery: a plant that turns oil into petrol and diesel, among other things.',
           ],
           why: ['Without that thick layer on top the remains would simply have rotted away, and it would never have become warm enough.'],
           simpler: ['Think of leaves under a heavy stack of tiles. After a very long squeeze they are something else. With oil that takes millions of years.'],
@@ -185,7 +185,7 @@ export default {
           id: 'critical',
           title: 'What makes something critical',
           teach: [
-            'The European Commission calls a raw material critical when two things are true at once: the economy badly needs it, and supply runs a high risk. The 2023 list holds 34 materials, including lithium and rare earths.\n\nOf those 34, 17 are also called strategic. They matter for clean energy, digital technology, defence and space.',
+            'The European Commission calls something a critical raw material when two things are true at once: the economy badly needs it, and supply runs a high risk. The 2023 list holds 34 materials, including lithium and rare earths.\n\nOf those 34, 17 are also called strategic. They matter for clean energy, digital technology, defence and space.',
           ],
           why: ['Something that is easy to replace or for sale everywhere causes little worry. Needed plus uncertain together is the problem.'],
           simpler: ['You need salt, but every shop sells it. A part that only one firm makes is a worry if your machine runs on it.'],
@@ -353,7 +353,7 @@ export default {
           id: 'field',
           title: 'Gas under Groningen',
           teach: [
-            'In 1959 NAM, the company owned by Shell and ExxonMobil, found gas near the village of Slochteren. It turned out to be the largest gas field known in Europe. The Dutch switched to gas for heating and cooking on a large scale and sold gas to neighbouring countries too.\n\nOver sixty years the state received more than 363 billion euros for it, adjusted for inflation. Shell made that calculation, and the parliamentary inquiry committee used it in 2023. The money helped pay for the welfare state.',
+            'In 1959 NAM, the company owned by Shell and ExxonMobil, found gas near the village of Slochteren. It turned out to be the largest gas field known in Europe. Most Dutch homes switched to gas, and neighbouring countries bought it too.\n\nOver sixty years the state received more than 363 billion euros for it, adjusted for inflation. That amount is in the 2023 report of the parliamentary inquiry, the big investigation by the Dutch House of Representatives. Shell had calculated it. The money helped pay for the welfare state.',
           ],
           why: ['There was a huge amount of gas, close to home. A large part of every cubic metre sold went to the state.'],
           simpler: ['Say a street finds something valuable under its gardens. The whole town gets a swimming pool and a school from it. But the hole is in that one street.'],

@@ -10,8 +10,8 @@ export default {
       en: 'At Advanced you ask when a resource becomes a problem. You look at Groningen gas, water stress and food security. Afterwards you can name both sides of a hard choice.',
     },
     4: {
-      nl: 'Bij Expert weeg je de afhankelijkheid van de Europese industrie. En je vraagt waarom een rijke grondstof een land armer kan maken. Dan zie je waarom “dat land heeft olie, dus het is rijk” te snel is.',
-      en: 'At Expert you weigh how dependent European industry is. And you ask why a rich resource can make a country poorer. Then you see why “that country has oil, so it is rich” is too quick.',
+      nl: 'Bij Expert weeg je de afhankelijkheid van de Europese industrie. En je vraagt wanneer rijke grond een land helpt en wanneer niet. Dan zie je waarom “dat land heeft olie, dus het is rijk” te snel is.',
+      en: 'At Expert you weigh how dependent European industry is. And you ask when rich soil helps a country and when it does not. Then you see why “that country has oil, so it is rich” is too quick.',
     },
   },
 };

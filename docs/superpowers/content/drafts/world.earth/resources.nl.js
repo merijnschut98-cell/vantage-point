@@ -20,7 +20,7 @@ export default {
           id: 'oil',
           title: 'Olie en gas',
           teach: [
-            'Aardolie en aardgas zijn geen resten van dinosauriërs. Ze komen vooral van piepkleine plantjes en diertjes in oude zeeën. Die zakten naar de bodem en raakten bedekt onder modder, zand en later gesteente.\n\nIn miljoenen jaren maakten warmte en druk er olie en gas van. Daarom zoek je ze op plekken waar ooit water stond.',
+            'Aardolie en aardgas zijn geen resten van dinosauriërs. Ze komen vooral van piepkleine plantjes en diertjes in oude zeeën. Die zakten naar de bodem en raakten bedekt onder modder, zand en later gesteente.\n\nIn miljoenen jaren maakten warmte en druk er olie en gas van. Daarom zoek je ze vooral op plekken waar ooit water stond. Wat je tankt, komt uit een raffinaderij: die fabriek maakt van olie onder meer benzine en diesel.',
           ],
           why: ['Zonder die dikke laag erboven waren de resten gewoon weggerot en was het nooit warm genoeg geworden.'],
           simpler: ['Denk aan bladeren onder een dikke stapel tegels. Na heel lang drukken is het iets anders geworden. Bij olie duurt dat miljoenen jaren.'],
@@ -71,7 +71,7 @@ export default {
           ask: ['r4'],
         },
       ],
-      said: 'Wat je hoort: “Olie komt van dinosauriërs.” Jij nu minder.',
+      said: 'Wat je hoort: “Olie komt van dinosauriërs.” Jij weet nu beter.',
       recall: [
         {
           q: 'Een kind vraagt je waar aardolie ooit van gemaakt is. Wat antwoord je?',
@@ -185,7 +185,7 @@ export default {
           id: 'critical',
           title: 'Wat maakt iets kritiek',
           teach: [
-            'De Europese Commissie noemt een grondstof kritiek als twee dingen samen gelden: de economie heeft haar hard nodig, en de aanvoer loopt een groot risico. Op de lijst van 2023 staan 34 grondstoffen, waaronder lithium en zeldzame aardmetalen.\n\nVan die 34 heten er 17 ook strategisch. Ze zijn belangrijk voor schone energie, digitale techniek, defensie en ruimtevaart.',
+            'De Europese Commissie noemt iets een kritieke grondstof als twee dingen samen gelden: de economie heeft het hard nodig, en de aanvoer loopt een groot risico. Op de lijst van 2023 staan 34 grondstoffen, waaronder lithium en zeldzame aardmetalen.\n\nVan die 34 heten er 17 ook strategisch. Ze zijn belangrijk voor schone energie, digitale techniek, defensie en ruimtevaart.',
           ],
           why: ['Iets wat makkelijk te vervangen of overal te koop is, geeft weinig zorgen. Pas nodig plus onzeker samen is een probleem.'],
           simpler: ['Zout heb je nodig, maar het ligt overal in de winkel. Een onderdeel dat maar één bedrijf maakt, is wel een zorg als je machine daarop draait.'],
@@ -353,7 +353,7 @@ export default {
           id: 'field',
           title: 'Gas onder Groningen',
           teach: [
-            'In 1959 vond de NAM, het bedrijf van Shell en ExxonMobil, gas bij Slochteren. Het bleek het grootste gasveld van Europa dat we kennen. Nederland ging er massaal op stoken en koken en verkocht ook gas aan de buurlanden.\n\nIn zestig jaar kreeg de staat er ruim 363 miljard euro voor, omgerekend voor inflatie. Die berekening komt van Shell, en de parlementaire enquêtecommissie nam haar in 2023 over. Het geld hielp de verzorgingsstaat te betalen.',
+            'In 1959 vond de NAM, het bedrijf van Shell en ExxonMobil, gas bij Slochteren. Het bleek het grootste gasveld van Europa dat we kennen. Nederland ging er massaal op stoken en koken en verkocht ook gas aan de buurlanden.\n\nIn zestig jaar kreeg de staat er ruim 363 miljard euro voor, omgerekend voor inflatie. Dat bedrag staat in het rapport van de parlementaire enquête uit 2023, het grote onderzoek van de Tweede Kamer. Shell had het berekend. Het geld hielp de verzorgingsstaat te betalen.',
           ],
           why: ['Het gas was er in enorme hoeveelheden, dicht bij huis. Een groot deel van elke verkochte kubieke meter ging naar de staat.'],
           simpler: ['Stel dat een straat iets waardevols onder de tuinen vindt. De hele stad krijgt er een zwembad en een school van. Maar het gat zit in die ene straat.'],
