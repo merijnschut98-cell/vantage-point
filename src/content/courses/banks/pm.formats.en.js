@@ -406,11 +406,11 @@ export default {
       topic: 'floor',
       level: 4,
       source: { lesson: 'pm.formats.kaizenevent', quote: 'Count in person-hours: 8 people × 4 days × 8 hours = 256 hours, still without lost production.' },
-      q: 'A manager wants a kaizen event: “Three days, that is not so bad.” Nine people take part, and a working day is eight hours. How many hours of work does that cost together, still without the lost production?',
+      q: 'A manager wants a kaizen event: “Three days, that’s not much.” Nine people take part, and a working day is eight hours. How many hours of work does that take in total, not counting the lost production?',
       options: ['27 person-hours', '72 person-hours', '216 person-hours', '360 person-hours'],
       answer: '216 person-hours',
       hint: 'People times days times hours per day.',
-      why: '9 people × 3 days × 8 hours = 216 person-hours. That is more than five weeks of work for one person, and the lost production and the replacements come on top. Work it out beforehand, and the manager chooses a problem that is worth that much time.',
+      why: '9 people × 3 days × 8 hours = 216 person-hours. That is more than five weeks of work for one person, and the lost production and the cost of stand-ins come on top. Work it out beforehand, so that the manager picks a problem worth that much time.',
     },
     {
       id: 'b39',

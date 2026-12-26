@@ -419,11 +419,11 @@ export default {
       level: 4,
       source: { lesson: "pm.agile.flowsteer", quote: "A team at 100% has no room for the unexpected." },
       kind: "best",
-      q: "A manager plans his IT team 95% full. Customers wait long. The jobs are about equally big, but each day unexpected breakdowns come in between. What is the best advice?",
+      q: "A manager plans his IT team 95% full. Customers wait a long time. The jobs are all about the same size, but unexpected breakdowns come in between every day. What is the best advice?",
       options: ["Plan about 80% full and keep the rest free", "Keep 95% and let the breakdowns wait", "Cut the jobs into smaller pieces", "Keep 95% and give customers a later date"],
       answer: "Plan about 80% full and keep the rest free",
       close: "Cut the jobs into smaller pieces",
-      why: "On a full day there is no place for a breakdown, so everything shifts. With some room the team absorbs it. Cutting smaller is best if a few big jobs hold up the rest, but here they are equally big. A later date is honest, but the waiting remains.",
+      why: "On a full day there is no room for a breakdown, so everything shifts. With some slack the team can absorb it. Cutting jobs up is best when a few big ones hold up the rest, but here they are the same size. A later date is honest, but the wait stays.",
     },
     {
       id: "b40",
