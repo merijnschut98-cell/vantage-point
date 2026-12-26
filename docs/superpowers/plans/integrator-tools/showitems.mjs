@@ -1,0 +1,1 @@
+const [,,R,...ids]=process.argv;for(const id of ids){const [m,b]=id.split('#');const x=Object.values(await import(`${R}/src/content/courses/banks/${m}.nl.js`))[0];const i=(x.items||x).find(j=>j.id===b||j.id===id);const {source,topic,...r}=i;console.log(id,JSON.stringify(r,null,1))}

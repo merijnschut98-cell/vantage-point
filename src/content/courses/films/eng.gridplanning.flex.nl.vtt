@@ -1,0 +1,217 @@
+WEBVTT
+
+1
+00:00:00.832 --> 00:00:02.852
+Deze streng mag 6 megawatt dragen.
+
+2
+00:00:03.555 --> 00:00:07.456
+Op winterse werkdagen piekt hij van vijf tot acht ’s avonds op 5,8.
+
+3
+00:00:08.120 --> 00:00:10.071
+Daarbuiten nooit boven 4,2.
+
+4
+00:00:11.045 --> 00:00:13.425
+Netcongestie betekent dat soms meer transport
+
+5
+00:00:13.471 --> 00:00:15.306
+wordt gevraagd dan het net veilig aankan.
+
+6
+00:00:15.978 --> 00:00:19.786
+Dat zijn vaak maar een paar honderd van de 8.760 uur per jaar.
+
+7
+00:00:20.745 --> 00:00:23.880
+Nemen een paar klanten in die uren minder af of voeden ze minder in,
+
+8
+00:00:24.147 --> 00:00:25.946
+dan passen er veel meer op hetzelfde net.
+
+9
+00:00:27.205 --> 00:00:28.215
+Congestiemanagement (congestion management)
+
+10
+00:00:28.273 --> 00:00:30.885
+is afname of invoeding op piekmomenten sturen,
+
+11
+00:00:31.175 --> 00:00:33.636
+met contracten of betaalde flexibiliteit.
+
+12
+00:00:34.617 --> 00:00:36.324
+Voordat een netbeheerder nee zegt,
+
+13
+00:00:36.626 --> 00:00:39.772
+moet hij volgens de Systeemcode onderzoeken of dat ruimte maakt.
+
+14
+00:00:40.753 --> 00:00:43.284
+Zo ja, dan voorspelt hij de piek een dag vooruit.
+
+15
+00:00:43.992 --> 00:00:46.512
+Dan roept hij de flexibele klanten op en controleert
+
+16
+00:00:46.535 --> 00:00:48.590
+hij met meetgegevens of ze geleverd hebben.
+
+17
+00:00:49.864 --> 00:00:53.533
+Via GOPACS, het gezamenlijke platform van de netbeheerders,
+
+18
+00:00:53.765 --> 00:00:55.170
+koopt hij vooral redispatch in.
+
+19
+00:00:55.815 --> 00:00:59.088
+Dat is één partij binnen het gebied omlaag en één erbuiten omhoog,
+
+20
+00:00:59.297 --> 00:01:00.911
+zodat de landelijke balans klopt.
+
+21
+00:01:01.892 --> 00:01:05.688
+Terugregelen (curtailment) is invoeding of afname beperken als het net vol zit.
+
+22
+00:01:06.403 --> 00:01:08.760
+Aftoppen van zonneparken is een vaste vorm.
+
+23
+00:01:09.453 --> 00:01:13.470
+Wind- en zonneparken kun je ook vragen terug te regelen, tegen vergoeding.
+
+24
+00:01:14.477 --> 00:01:17.182
+Voor redispatch is een congestiedienstverlener verplicht.
+
+25
+00:01:17.858 --> 00:01:20.076
+Die zet de biedingen van klanten op GOPACS,
+
+26
+00:01:20.365 --> 00:01:22.199
+want er moet binnen uren gereageerd worden.
+
+27
+00:01:23.468 --> 00:01:27.543
+Contractnamen en voorwaarden veranderen, dus check de actuele regels.
+
+28
+00:01:28.234 --> 00:01:29.709
+Een tijdsafhankelijk contract (time-dependent contract)
+
+29
+00:01:29.755 --> 00:01:32.483
+garandeert capaciteit alleen buiten bepaalde uren,
+
+30
+00:01:32.797 --> 00:01:33.749
+zoals de avondpiek.
+
+31
+00:01:34.738 --> 00:01:36.851
+Bij het capaciteitsbeperkingscontract (capacity-limiting contract),
+
+32
+00:01:37.013 --> 00:01:40.124
+CBC, kreeg een klant betaald om op verzoek te beperken.
+
+33
+00:01:40.809 --> 00:01:46.220
+Eind 2025 voegde de ACM het capaciteitssturingscontract, CSC, toe.
+
+34
+00:01:46.913 --> 00:01:48.388
+Dat verruimt wat het CBC kon.
+
+35
+00:01:49.126 --> 00:01:51.111
+Bestaande groepscontracten lopen door.
+
+36
+00:01:52.359 --> 00:01:53.067
+Een voorbeeld.
+
+37
+00:01:53.796 --> 00:01:56.188
+Een koelhuis vraagt 1,5 megawatt aan.
+
+38
+00:01:56.853 --> 00:02:00.197
+Het kan ’s middags voorkoelen en de compressoren drie uur uitzetten.
+
+39
+00:02:01.210 --> 00:02:02.986
+Met vaste capaciteit past het niet.
+
+40
+00:02:03.690 --> 00:02:07.173
+Samen komt de streng op 7,3, ruim boven de 6.
+
+41
+00:02:08.152 --> 00:02:10.207
+Met een tijdsafhankelijk contract dat de uren
+
+42
+00:02:10.265 --> 00:02:12.251
+van vijf tot acht uitsluit past het wel.
+
+43
+00:02:12.880 --> 00:02:15.504
+Daarbuiten komt de streng op hooguit 5,7.
+
+44
+00:02:16.444 --> 00:02:17.856
+Daarna controleer je drie dingen.
+
+45
+00:02:18.549 --> 00:02:19.884
+Blijft het echt drie uur koud?
+
+46
+00:02:20.584 --> 00:02:21.257
+Hoe meet je dat?
+
+47
+00:02:21.966 --> 00:02:24.578
+En rekken warmtepompen het venster op naar vier tot negen?
+
+48
+00:02:25.854 --> 00:02:29.732
+Flex werkt alleen als de klant echt reageert, met voorspellen en meten.
+
+49
+00:02:30.694 --> 00:02:34.769
+Het wordt lastiger als warmtepompen van korte pieken lange winteravonden maken.
+
+50
+00:02:35.737 --> 00:02:38.384
+Flex koopt tijd, maar vervangt zelden verzwaren.
+
+51
+00:02:39.061 --> 00:02:41.940
+Experts twisten of vergoedingen de juiste klanten belonen,
+
+52
+00:02:42.207 --> 00:02:44.285
+of wie toevallig in een congestiegebied zit.
+
+53
+00:02:45.248 --> 00:02:49.126
+Vraag in elk overleg hoeveel uur per jaar deze streng boven zijn grens zit,
+
+54
+00:02:49.358 --> 00:02:50.275
+en of dat groeit.

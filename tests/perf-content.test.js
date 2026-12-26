@@ -1,0 +1,128 @@
+// Perf id move, release 0, Task 13: the pins, the content checks and the film id check.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import fs from 'node:fs';
+import { createHash } from 'node:crypto';
+import { MODULES, loadModule, loadBank, bankQuestionId } from '../src/content/courses/index.js';
+import { bankProblems } from '../src/content/courses/validatebank.js';
+import { lessonAlias } from '../src/content/courses/aliases.js';
+import { filmDataOf } from '../src/ui/film.js';
+import { aliasPinProblems } from './fixtures/perf-pins.js';
+import { BEFORE } from './fixtures/perf-gen.js';
+
+const read = (name) => fs.readFileSync(new URL(`./fixtures/${name}`, import.meta.url), 'utf8');
+const src = (path) => fs.readFileSync(new URL(`../${path}`, import.meta.url), 'utf8');
+const plan = JSON.parse(read('perf-alias-plan.json'));
+const pins = JSON.parse(read('v13-pm.perform-recall-keys.json'));
+const FILMS = new URL('../src/content/courses/films/', import.meta.url);
+const sha256 = (text) => createHash('sha256').update(text).digest('hex');
+const pick = (o, keys) => Object.fromEntries(keys.map((k) => [k, o[k]]));
+
+// the six lessons pinned before release 0, and the hash of their pins as the file held them before Task 13
+const SIX = ['pm.perform.kpis', 'pm.perform.tree', 'pm.perform.targets', 'pm.perform.dialogue', 'pm.perform.gaming', 'pm.perform.rhythm'];
+const SIX_SHA = '170fc53abc6538abec591c68f01f87745be7959b119a1282476fd1a955ef2977';
+
+// ---- perf.data, the first module of Prestaties (perf wiring D5) ----
+const DATA = MODULES.find((m) => m.id === 'perf.data');
+
+test('perf.data: its sixteen lessons carry the module id and load in nl and en', async () => {
+  assert.equal(DATA.lessons.length, 16);
+  for (const id of DATA.lessons) assert.ok(id.startsWith('perf.data.'), id);
+  for (const lang of ['nl', 'en']) {
+    const { lessons } = await loadModule('perf', 'perf.data', lang);
+    assert.deepEqual(lessons.map((l) => l.id), DATA.lessons, lang);
+  }
+});
+
+// A later wave folds old records onto new ids. An id of perf.data that is one of those ids, or the start of one,
+// could have a fold write over or merge into a perf.data record.
+const clashes = (mine, planned) => mine.flatMap((a) => planned.filter((b) => a.startsWith(b) || b.startsWith(a)).map((b) => `${a} ~ ${b}`));
+
+test('perf.data: no lesson id, recall slot or bank id runs into an id of the alias plan', async () => {
+  const planned = plan.rows.flatMap((r) => [r.old, r.new]);
+  const slots = DATA.lessons.flatMap((id) => Array.from({ length: DATA.questions[id] }, (_, i) => `${id}#r${i}`));
+  const bank = (await loadBank('perf.data', 'nl')).items.map(bankQuestionId);
+  assert.equal(bank.length, 43);
+  assert.deepEqual(clashes([...DATA.lessons, ...slots, ...bank], planned), []);
+  // Failing cases: an equal id, a slot of a planned lesson and a start of a planned id are all reported.
+  assert.equal(clashes(['perf.kpis.tree'], planned).length, 1);
+  assert.equal(clashes(['perf.kpis.tree#r0'], planned).length, 1);
+  assert.equal(clashes(['perf.kpis.tre'], planned).length, 1);
+});
+
+test('perf.data: the bank holds no lesson question and is otherwise in order', async () => {
+  assert.deepEqual(await bankProblems(DATA), []);
+});
+
+test('pins: all sixteen old lessons are pinned, and the six existing pins are unchanged', () => {
+  assert.equal(plan.rows.length, 16);
+  assert.deepEqual(new Set(Object.keys(pins)), new Set(plan.rows.map((r) => r.old)));
+  assert.equal(sha256(JSON.stringify(pick(pins, SIX))), SIX_SHA);
+  for (const [id, p] of Object.entries(pins)) {
+    for (const lang of ['en', 'nl']) assert.equal(p[lang].recall.length, p.questions, `${lang} ${id}: the pin lists every slot`);
+  }
+});
+
+test('pins: the new pins match the live content of the old lessons', () => {
+  const meta = MODULES.find((m) => m.id === 'pm.perform');
+  assert.ok(meta);
+  for (const id of Object.keys(pins)) assert.equal(meta.questions[id], pins[id].questions, id);
+});
+
+test('test 21: a pin is found through the alias, at the carried index', () => {
+  const mc = (i) => ({ q: 'q', options: ['a', 'b', 'c', 'd'], answer: 'abcd'[i], why: 'w' });
+  const num = (n) => ({ q: 'q', number: n, tolerance: 1, why: 'w' });
+  const P = { 'pm.x.a': { questions: 3, en: { recall: [{ kind: 'mc', answerIndex: 2 }, { kind: 'num', number: 24 }, { kind: 'mc', answerIndex: 0 }] }, nl: { recall: [{ kind: 'mc', answerIndex: 2 }, { kind: 'num', number: 24 }, { kind: 'mc', answerIndex: 0 }] } } };
+  const Wt = [{ wave: 1, module: 'perf.y', seedDue: '2027-01-15', lessons: { 'pm.x.a': 'perf.y.a' }, slots: { 'pm.x.a': { r0: 'r2', r2: 'r0', r1: { seed: 'r1' } } } }];
+  const moved = (recall) => (lang, id) => (id === 'perf.y.a' ? recall : null);
+  assert.deepEqual(aliasPinProblems(P, Wt, moved([mc(0), mc(3), mc(2)]), {}), []); // r0 and r2 swapped, r1 seeded so free
+  assert.match(aliasPinProblems(P, Wt, moved([mc(1), mc(3), mc(2)]), {}).join(), /answer position changed/);
+  assert.match(aliasPinProblems(P, [{ ...Wt[0], slots: {} }], moved([mc(2), mc(1), mc(0)]), {}).join(), /was numeric/); // a retype needs a listing or a seed (rule 8)
+  assert.deepEqual(aliasPinProblems(P, [{ ...Wt[0], slots: {} }], moved([mc(2), mc(1), mc(0)]), { 'pm.x.a#r1': 'the same concept, asked as a choice' }), []);
+  assert.match(aliasPinProblems(P, Wt, () => null, {}).join(), /perf\.y\.a.*missing/);
+  // a carried slot beyond the new lesson's recall list is a problem, never skipped
+  assert.match(aliasPinProblems(P, Wt, moved([mc(0)]), {}).join(), /perf\.y\.a#r2.*missing/);
+  // the same pins, with no table: the old lesson itself is checked
+  assert.deepEqual(aliasPinProblems(P, [], (l, id) => (id === 'pm.x.a' ? [mc(2), num(24), mc(0)] : null), {}), []);
+  assert.match(aliasPinProblems(P, [], (l, id) => (id === 'pm.x.a' ? [mc(2), num(25), mc(0)] : null), {}).join(), /number changed/);
+});
+
+test('test 20: a lesson that still has to move has no micro parts, and no unclear tap sits under an old id', () => {
+  const pm = MODULES.find((m) => m.id === 'pm.perform');
+  const waiting = plan.rows.map((r) => r.old).filter((o) => !(o in lessonAlias()));
+  assert.equal(waiting.length, 16, 'the table is empty in release 0');
+  for (const o of waiting) assert.equal(((pm || {}).parts || {})[o], undefined, o);
+  assert.deepEqual(Object.keys(BEFORE.state.unclear || {}).filter((key) => key.includes('pm.perform.')), []);
+});
+
+test('test 22: every lesson id in every film\'s data is in the index', () => {
+  const all = new Set(MODULES.flatMap((m) => m.lessons));
+  const files = fs.readdirSync(FILMS).filter((x) => x.endsWith('.html'));
+  assert.ok(files.length > 0, 'no films found');
+  for (const f of files) {
+    const d = filmDataOf(fs.readFileSync(new URL(f, FILMS), 'utf8'));
+    for (const id of (d && d.lessons) || []) assert.ok(all.has(id), `${f}: ${id}`);
+  }
+  // the check bites: an id outside the index is found
+  assert.ok(!all.has('perf.nowhere.gone'));
+});
+
+// The lint hint (design test 15, last line): no new hand-rolled id prefix outside the index.
+// A ratchet per file, never a ban: a number may only go down.
+const HAND = /split\('\.'\)\[0\]|split\('\.'\)\.slice\(0, 2\)|startsWith\(`\$\{[a-z.]+\}\.`\)/g;
+const BASELINE = {
+  'src/core/idalias.js': 0, 'src/core/course.js': 1, 'src/core/tour.js': 1,
+  'src/ui/coursehome.js': 1, 'src/ui/deckhome.js': 1, 'src/ui/lessontrail.js': 1, 'src/ui/progress.js': 1,
+};
+test('lint hint: no new hand-rolled lesson id prefix in src/core and src/ui', () => {
+  for (const [file, max] of Object.entries(BASELINE)) {
+    assert.ok((src(file).match(HAND) || []).length <= max, `${file}: derive a module or subject with moduleOf / subjectOf from the index`);
+  }
+  // every file under src/core and src/ui with a match is in the baseline
+  for (const dir of ['src/core', 'src/ui']) {
+    for (const f of fs.readdirSync(new URL(`../${dir}/`, import.meta.url)).filter((x) => x.endsWith('.js'))) {
+      const n = (src(`${dir}/${f}`).match(HAND) || []).length;
+      assert.ok(n <= (BASELINE[`${dir}/${f}`] || 0), `${dir}/${f}: ${n} hand-rolled id prefixes, none allowed in a file outside the baseline`);
+    }
+  }
+});

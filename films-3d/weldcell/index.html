@@ -1,0 +1,20 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<title>Weld cell 3D (render only)</title>
+<!-- Render-only page, never shipped: the 3D stage of eng.joining.weldcell under the film's own flat overlay. Open through
+     films-3d/weldcell/render-stills.cjs (it serves the repo over http, writes the overlay copy, and drives the frames). -->
+<style>
+html,body{margin:0;width:1920px;height:1080px;overflow:hidden;background:#0D252B}
+canvas,iframe{position:absolute;left:0;top:0;width:1920px;height:1080px;border:0;display:block}
+iframe{background:transparent;color-scheme:normal}
+</style>
+<script type="importmap">{"imports":{"three":"../vendor/three-0.170.0/three.module.min.js","three/addons/":"../vendor/three-0.170.0/addons/"}}</script>
+</head>
+<body>
+<canvas id="c" width="1920" height="1080"></canvas>
+<iframe id="ov" title="film overlay" allowtransparency="true"></iframe>
+<script type="module" src="./boot.mjs"></script>
+</body>
+</html>

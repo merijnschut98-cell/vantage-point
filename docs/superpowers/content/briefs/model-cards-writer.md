@@ -1,0 +1,93 @@
+# Model cards: what a writer must know
+
+1. One file per module: `src/content/courses/models/<moduleId>.js` (copy `pm.intake.js`). A new file also goes into `SHELL` in `sw.js`. The id ends in the micro lesson that shows it. A picture that shows the same goes out of the lesson and of `pictures/`.
+2. In the micro lesson, in nl and en: `model: { id, after }`, `after` the number of the teach block (from 0) or `'example'`. Take the block after which everything on both sides of the card has been explained; a model explained over two blocks or two micro lessons comes after the last.
+3. Labels are the lesson's own words, the words its questions use too, in both languages. Read the lesson's questions before you name a part.
+4. The example on the back stands on its own: no "the plant" or "step 3" from a card he has not read yet.
+5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13) and `src/ui/modelquality.js` (quality, data below) and `src/ui/modelproject.js` (advice and stuck projects, data below) and `src/ui/modeltalk.js` (negotiating and leading outside your field, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
+6. Limits: 10 labels, 3 to 5 parts of 18 words, example 35, description 30. Write whole, plain sentences, never notes: since the compact card (26 December) three or four full parts and a full example fit at 360 px without scrolling.
+7. `by` with a `source` you opened, or `own: true`. A disputed maker or a much misread model: say so on the card.
+8. `seeModel` passes the checker but shows nothing yet; do not use it until the line "Model: ..." is built.
+9. Check: `node src/content/courses/validate.js`, add the id to `LIVE` in `tests/modelcards.test.js`, then `LOOK_ONLY='deck model' node e2e/look.mjs <folder>` measures every drawing in nl and en.
+10. Read the questions of that micro lesson next to the back: an example with the same case or the same objects as a question gives the answer. Use another case.
+11. The example obeys the lesson's own rule (only someone at O teaches, so the example lets nobody at U teach).
+12. Look at each card yourself, front and back, 360 px, light and dark: the checker cannot see whether the picture explains the model.
+13. Data of `src/ui/modelworld.js`; every name is a label `{ nl, en }` unless it says otherwise:
+   - `triangle`: `inside`, `sides` (exactly 3: left, right, base), `under` (3, may be left out), `note`. Three equal conditions without an order.
+   - `fronts`: `clear`, `high`, `cold`, `warm`, `coldFront`, `warmFront`, `showers`, `drizzle`, `move`. The geometry is fixed; the weather moves to the right.
+   - `plume`: `y`, `from`, `to`, `narrow`, `wide`, `line`, `half`, `most`, and `days`: two or more lists of five numbers from 0 to 100, low to high (5, 25, 50, 75 and 95 percent). The bands must be wider at the end than at the start.
+   - `circuit`: `lungs`, `right`, `left`, `body`, `poor`, `rich`, `note`. `right` is the right half of the heart and stands on the left.
+   - `dots`: `total` (a number, whole rows of 20, at most 1,000), `groups` (exactly 2: `on` a number, `label`, `count`), `note`. `count` begins with the number `on`.
+   - `distances`: `sats` (exactly 3), `distance`, `also`, `spot`, `fourth`.
+   Do not write "dark" or "light" for a colour: the dark theme turns them round.
+
+## Data of the shapes in `modellean.js`
+
+`L` is a pair `{ nl, en }`; a number or a plain string is the same in both languages. Every shape refuses wrong data with a message that names the field. Copy the card in the last column.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `loop` with 5 | Numbered ring, first step on top | `steps` (5 L, a word of at most 11 letters) | `eng.flow.toc.steps` |
+| `clocks` | Ticks on one scale, one long bar below | `unit`; `clocks` [{ `name` L, `who` L, `every` }]; `whole` { `name`, `value`, `wait` }; `note` L | `eng.flow.takt.lead` |
+| `piles` | Yamazumi: heights, takt line, part above takt and room worked out | `unit`; `takt`; `piles` (4 lists of times, bottom up; one total above takt, one below); `line`, `over`, `room`, `task`, `station` L | `eng.flow.balance.yamazumi` |
+| `rope` | Drum, buffer, rope | `neck`, `drum`, `buffer`, `rope`, `release` L | `eng.flow.toc.subordinate` |
+| `costs` | fall / x, rise * x and their sum; lowest point worked out, must lie between 15 and 70 on an axis of 100 | `fall`, `rise`; `x`, `y`, `falling`, `rising`, `total`, `best` L | `eng.flow.batch.eoq` |
+| `wheel` | Slices clockwise from the top, a dark wedge per changeover | `slices` [{ `name` text, `run`, `change`, `slow` }], all runs and changes together 100; `round`, `time` L; `legend` (3 L: every turn, slow, changeover) | `eng.flow.wheel.wheel` |
+| `fromto` | 3 by 3 table, row to column, shortest round worked out | `names` (3 L); `minutes` (3 rows of 3, `null` from a name to itself); `long` (from this number on in colour); `from`, `to`, `round` L | `eng.flow.wheel.matrix` |
+| `network` | Boxes 1 to n with a time, arrows left to right | `unit`; `tasks` [{ `time`, `at` [column 0 to 3, row 0 to 2], `after` [task numbers from 1] }]; `task`, `time`, `before` L | `eng.flow.precedence.diagram` |
+| `scenes` | Small numbered scenes, two by two | `panels` [{ `scene` work, link, path or teach; `label` L; `note` L or left out }] | `eng.improve.system.rules` |
+| `contrast` | Is / is not / distinction, 4 rows | `columns` (3 L); `rows` (4 of { `label` L, `cells` 3 L or left out }): fill in one row, more goes over 10 labels | `eng.improve.isisnot.distinction` |
+| `a3` | Landscape sheet in two halves, boxes numbered in reading order | `halves` (2 of { `head` L, `boxes` [{ `label` L, `sketch` words, bars, goal, bones, gantt or trend, `part` }] }), the parts of a half together 100 | `eng.improve.a3.sheet` |
+| `timeline` | Three zones, the middle one in numbered days, one bar a line | `zones` (3 of { `label` L, `slots` }); `bars` [{ `from`, `to` in slots, `label` L }] | `eng.improve.kaizen.shape` |
+| `ladder` | Steps down, a dashed temporary box beside some | `steps` (at most 9 of { `mark` text, `label` L }); `aside` { `from`, `to` in steps from 0, `label` L } | `eng.improve.8d.steps` |
+| `sieve` | Funnel to the point of cause, 5 whys below | `wide`, `steps` (2 L), `place`, `whys`, `root` L | `eng.improve.breakdown.gap` |
+
+## Data of the shapes in `modelquality.js`
+
+Numbers are written with a comma in Dutch and a point in English by the shape itself; give them as numbers, never as text. A number that follows from another one is worked out.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `bells` | Two equal bells between two limits, the second one moved | `limits` (standard deviations from the middle to a limit, at least 4), `shift`; `lsl`, `usl`, `short`, `long` L; what is left is worked out | `eng.quality.sigma.shift` |
+| `choice` | Tree of two questions, four outcomes | `branches` (2 of { `label` L, `leaves` (2 of { `when`, `label` L }) }) | `eng.quality.chartchoice.tree` |
+| `legs` | One problem, two ladders with the same question on every step | `top`, `why` L; `times` (3 to 5); `legs` (2 of { `head`, `end` L }) | `eng.quality.eightd.whys` |
+| `band` | Ruler with the tolerance band; unequal tolerances put the nominal off the middle | `nominal`, `plus`, `minus`, `digits`, `unit`; `name`, `lsl`, `usl`, `field`, `out` L | `eng.quality.tolerance.nominal` |
+| `corner` | Two tolerances end to end, and as the sides of a right angle, on one scale | `sides` (2 numbers, the short one at least half of the long one), `digits`, `unit`; `worst`, `rss` L | `eng.quality.stackup.rss` |
+| `histos` | Three histograms between the same two limits | `panels` (3 of { `label` L, `bars` (counts above 0, at least 7, as many in each) }); `lsl`, `usl`, `x` L | `eng.quality.datatools.histogram` |
+| `zones` | Traffic light over the tolerance, with the stop rules | `red`, `yellow`, `green`, `lsl`, `usl`, `half`, `then` L; `stops` [{ `signs` red, yellow or green, `label` L }] | `eng.quality.spcpractice.precontrol` |
+
+## Data of the shapes in `modelproject.js`
+
+`L` is a pair `{ nl, en }`. Every shape refuses wrong data with a message that names the field. Three layers under water now fit in the shared `iceberg`.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `trustsum` | A sum above a fraction line, one box below | `result` L; `top` (3 L); `bottom`, `note` L | `pm.consult.trust.equation` |
+| `seesaw` | Two beams, the load slides to the low end; a third case under a line | `left`, `right`, `load` L; `tilts` (2 of { `name` L, `down` 0 or 1 }); `third`, `note` L | `pm.consult.pricing.forms` |
+| `shares` | One bar a role, split between two parties | `ask`, `client`, `you` L; `roles` (3 of { `name` L, `part` 0 to 100, your share; `note` L }) | `pm.consult.roles.block` |
+| `helpers` | Three blocks with an icon, the last one marked as the start | `start` L; `roles` (3 of { `icon` shop, doctor or walk, `name`, `does` L }) | `pm.consult.roles.schein` |
+| `leverage` | One on top of five, and a day rate split in paid and kept | `top`, `base` L; `rate` over `pay` (numbers); `day`, `paid`, `kept` L, each with its number in the text | `pm.consult.scale.leverage` |
+| `gates` | Four gates in a row down a road, the first shut one stops you | `gates` (4 of { `name`, `ask` L, short }); `shut` 0 to 3; `mark` L | `pm.stuck.diagnose.kinds` |
+| `cynefin` | Four areas with wavy borders, disorder in the middle | `complex`, `complicated`, `chaotic`, `clear` ({ `name`, `act` L }); `middle` L | `pm.stuck.cynefin.chaos` |
+| `tug` | A rope pulled both ways, the knot in the middle | `sides` (2 of { `team`, `goal` L }); `knot`, `suffer` L | `pm.stuck.turf.clash` |
+| `triple` | Three sources in a triangle around one question | `sources` (3 L: paper, what you see, what people say); `middle`, `note` L | `pm.stuck.facts.triangulate` |
+
+## Data of the shapes in `modeltalk.js`
+
+`L` is a pair `{ nl, en }`. A label must stand in the lesson or on the back.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `berg` | A small iceberg with two layers | `above`, `below` ({ `label`, `note` } L) | `pm.negotiate.interests.position` |
+| `zopa` | Two price bars that overlap (the zone), and two that do not; BATNA leads to your limit | `batna`, `you`, `them`, `floor`, `zone`, `theirs`, `none`, `price` L | `pm.negotiate.batna.theirs` |
+| `concede` | Drops on one scale, each smaller, ending above the walk-away line; `note` points at the last step | `open`, `floor`, `note` L; `steps` (3 of { `size`, `label` L }, each smaller) | `pm.negotiate.concede.pattern` |
+| `cakes` | A small cake cut in two, a bigger one below | `claim`, `you`, `them`, `cut`, `trade`, `create`, `bigger` L | `pm.negotiate.package.value` |
+| `tree` | Yes in the roots, no as the trunk, three branches | `offers` (3 L), `third`, `no`, `clear`, `first` L | `pm.negotiate.no.yesnoyes` |
+| `modes` | Two axes, four corners and one in the middle | `y`, `x`, `competing`, `collaborating`, `compromising`, `avoiding`, `accommodating` L | `pm.negotiate.assert.modes` |
+| `prep` | Sheet: five lines, your column filled, theirs with question marks and `note` below it | `you`, `them`, `note` L; `rows` (5 L) | `pm.negotiate.prepare.sheet` |
+| `anchor` | An anchor hangs at the first number on a line, later estimates are pulled back to it | `first`, `guesses`, `axis`, `note` L | `pm.negotiate.anchor.anchor` |
+| `bridge` | A golden bridge over water, three numbered things below | `from`, `to` L; `planks` (3 L) | `pm.negotiate.escalate.bridge` |
+| `quartiles` | Real score and own estimate per quarter, numbers on the outer two | `actual`, `guess` (4 numbers, 0 to 100); `y`, `low`, `high`, `real`, `own` L | `pm.outside.humility.trap` |
+| `lookback` | From the failed end back to today, three notes | `notes` (3); `failed`, `now`, `back`, `why`, `note` L | `pm.outside.fail.premortem` |
+| `cloud` | Earlier projects as dots, this plan as a mark on the same scale | `x`, `plan`, `group` L; `dots` (numbers 0 to 100), `at` | `pm.outside.estimates.reference` |
+| `doors` | A swing door with two arrows and a door without a handle with one | `doors` (2 of { `name`, `note` L }) | `pm.outside.decide.doors` |
