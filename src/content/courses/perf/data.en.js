@@ -2977,19 +2977,19 @@ export default {
     },
     {
      "kind": "all",
-     "q": "You know how long each job in a row of jobs took. You work out the average and the median and compare the two. Which statements about those numbers are true? Choose all the right answers.",
+     "q": "You compare how long repairs take in two teams. Team A: average 20 days, median 13. Team B: average and median both 20. What can you take from this? Select all that apply.",
      "options": [
-      "If they lie far apart, there are often outliers",
-      "If they are equal, the cases lie close together",
-      "If they are equal, there can still be two groups",
-      "The median is the value that occurs most often",
-      "The median lies halfway between the shortest and the longest"
+      "In team A a few long repairs probably pull the average up",
+      "In team B most repairs took about 20 days",
+      "In team B there can still be two groups: short and long",
+      "In team A a repair of 13 days occurs most often",
+      "In team B 20 lies halfway between the shortest and the longest repair"
      ],
      "answers": [
-      "If they lie far apart, there are often outliers",
-      "If they are equal, there can still be two groups"
+      "In team A a few long repairs probably pull the average up",
+      "In team B there can still be two groups: short and long"
      ],
-     "why": "A few very long jobs pull the average up. They hardly move the median, which is the middle one when you put everything in order. If the two are equal, you still know little: four jobs of 10 days and four of 30 give 20 for both."
+     "why": "The median is the middle one when you put everything in order. A few very long jobs pull up the average, but hardly the median. If the two are equal, you still know little: four jobs of 10 days and four of 30 give 20 for both. So look at the cases themselves."
     },
     {
      "q": "Six of your seven quotes were done quickly, one took very long. You work out the average, and the median: the middle one when you put them in order. What does that one long quote do to the two?",

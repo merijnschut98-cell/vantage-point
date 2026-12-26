@@ -2977,19 +2977,19 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Van een rij klussen ken je de duur. Je rekent het gemiddelde en de mediaan uit en vergelijkt die twee. Welke uitspraken over die cijfers kloppen? Kies alle juiste antwoorden.",
+     "q": "Je vergelijkt hoelang reparaties duren bij twee ploegen. Ploeg A: gemiddelde 20 dagen, mediaan 13. Ploeg B: gemiddelde en mediaan allebei 20. Wat kun je hieruit halen? Kies alle juiste antwoorden.",
      "options": [
-      "Liggen ze ver uit elkaar, dan zijn er vaak uitschieters",
-      "Zijn ze gelijk, dan liggen de gevallen dicht bij elkaar",
-      "Zijn ze gelijk, dan kunnen er toch twee groepen zijn",
-      "De mediaan is de waarde die het vaakst voorkomt",
-      "De mediaan ligt midden tussen de kortste en de langste"
+      "Bij ploeg A trekken een paar lange reparaties het gemiddelde waarschijnlijk omhoog",
+      "Bij ploeg B duurden de meeste reparaties ongeveer 20 dagen",
+      "Bij ploeg B kunnen er toch twee groepen zijn: korte en lange",
+      "Bij ploeg A komt een reparatie van 13 dagen het vaakst voor",
+      "Bij ploeg B ligt 20 midden tussen de kortste en de langste reparatie"
      ],
      "answers": [
-      "Liggen ze ver uit elkaar, dan zijn er vaak uitschieters",
-      "Zijn ze gelijk, dan kunnen er toch twee groepen zijn"
+      "Bij ploeg A trekken een paar lange reparaties het gemiddelde waarschijnlijk omhoog",
+      "Bij ploeg B kunnen er toch twee groepen zijn: korte en lange"
      ],
-     "why": "Een paar heel lange klussen trekken het gemiddelde omhoog. De mediaan niet: dat is de middelste als je alles op volgorde zet. Zijn ze gelijk, dan weet je nog weinig: vier klussen van 10 dagen en vier van 30 geven voor allebei 20."
+     "why": "De mediaan is de middelste als je alles op volgorde zet. Een paar heel lange klussen trekken het gemiddelde omhoog, maar de mediaan nauwelijks. Zijn ze gelijk, dan weet je nog weinig: vier klussen van 10 dagen en vier van 30 geven voor allebei 20. Kijk dus naar de gevallen zelf."
     },
     {
      "q": "Zes van je zeven offertes waren snel klaar, één duurde heel lang. Je rekent het gemiddelde uit, en de mediaan: de middelste als je ze op volgorde zet. Wat doet die ene lange offerte met die twee?",
