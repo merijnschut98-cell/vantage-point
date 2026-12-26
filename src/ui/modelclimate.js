@@ -81,7 +81,7 @@ export function blanket(m, L) {
     out.push(down(x + 34, 14), up(x + 108, at, w));
     out.push(...text(x + 72, 12, L(head), { width: 140, cls: 'mc-b' }));
     out.push(...text(x + 34, 44, L(m.sun), { width: 54, cls: 'mc-s', ...S }), ...text(x + 108, 44, L(m.heat), { width: 58, cls: 'mc-s', ...S }));
-    if (!i) out.push(...text(x + 72, at + 46, L(m.escape), { width: 64, cls: 'mc-b mc-s', ...S }), arrow(x + 72, at + 4, 0, -1, 'mc-head-m', 9), line(x + 72, at + 12, x + 72, at + 18, 'mc-axis'), ...text(x + 48, at - 12, m.height, { width: 40, anchor: 'start', cls: 'mc-m' }));
+    if (!i) out.push(...text(x + 72, at + 46, L(m.escape), { width: 64, cls: 'mc-b mc-s', ...S }), arrow(x + 72, at + 4, 0, -1, 'mc-head-m', 9), line(x + 72, at + 12, x + 72, at + 18, 'mc-axis'));
   });
   out.push(...text(150, ground + 15, L(m.ground), { width: 100, cls: 'mc-b' }));
   return [out, ground + 32];

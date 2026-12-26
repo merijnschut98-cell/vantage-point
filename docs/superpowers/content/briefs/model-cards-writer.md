@@ -86,7 +86,7 @@ Every name is a label `{ nl, en }` unless it says otherwise. What is drawn to sc
 | `lenses` | Four boxes, two by two, a question each | `four` (4 of { `head`, `ask`, `who` text }) | `world.earth.lens.limits` |
 | `tilt` | The Earth on two sides of the sun, same lean | `tilt`, `lat` (degrees); `sun`, `axis`, `equator`, `june`, `december`, `summer`, `winter`, `here` | `world.earth.zones.seasons` |
 | `aircell` | Air up at 0, down at 30, a cut to 60 degrees | `equator`, `thirty`, `up`, `down`, `forest`, `desert` | `world.earth.zones.belts` |
-| `blanket` | Two columns, the height where heat leaves | `before`, `after`, `sun`, `heat`, `escape`, `ground`; `height` text | `world.earth.greenhouse.more` |
+| `blanket` | Two columns, the height where heat leaves | `before`, `after`, `sun`, `heat`, `escape`, `ground` | `world.earth.greenhouse.more` |
 | `bath` | Tap, bath and drain; the streams on scale | `tap`, `drain` (numbers); `emissions`, `air`, `sinks`, `rises` | `world.earth.greenhouse.bath` |
 | `polder` | Cut from sea to river with NAP | `sea`, `dune`, `polder`, `peat`, `pump`, `dike`, `river`, `nap` | `world.earth.delta.soft` |
 | `searise` | Two ranges on a ruler of 250 cm | `bars` (2 of [low, high]); `title`, `unit`, `low`, `high`, `to`, `chance` | `world.earth.delta.rise` |

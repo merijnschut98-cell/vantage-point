@@ -198,7 +198,6 @@ export default {
       heat: L('warmte eruit', 'heat out'),
       escape: L('hier ontsnapt warmte', 'heat escapes here'),
       ground: L('grond', 'ground'),
-      height: '5 km',
     },
     parts: [
       [L('Lijn', 'Line'), L('Hier ontsnapt warmte: daarboven zit weinig broeikasgas.', 'Heat escapes here: there is little greenhouse gas above.')],
