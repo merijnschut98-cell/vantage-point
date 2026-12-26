@@ -105,10 +105,10 @@ export default {
           why: 'In de 4 uur voor één analyse had Priya 4 offertes kunnen schrijven. Tom doet 5 uur over een analyse en schrijft in die tijd nog geen 2 offertes. Doet Tom de analyses, dan blijft er dus minder werk liggen, ook al is hij trager. Dit heet comparatief voordeel.',
         },
         {
-          q: 'Een model voorspelt hoeveel landen met elkaar handelen. Het kijkt naar de grootte van hun economieën en naar de afstand. Twee landen zijn even groot: het ene grenst aan Nederland, het andere ligt aan de andere kant van de wereld. Hoeveel handelt Nederland met die twee, volgens het model?',
+          q: 'Een model voorspelt de handel tussen landen uit de grootte van hun economie en de afstand. Twee landen zijn even groot: één is een buurland, het andere ligt heel ver weg. Met welk land handelt Nederland volgens het model meer?',
           hint: 'Twee dingen tellen in het model. Eén is hier gelijk.',
-          options: ['Met beide landen evenveel, want hun economieën zijn even groot', 'Met het verre land meer, want daar is minder aanbod uit de buurt', 'Met het buurland meer, want de afstand remt de handel af', 'Met beide weinig, want het model geldt niet voor kleine landen'],
-          answer: 'Met het buurland meer, want de afstand remt de handel af',
+          options: ['Met beide evenveel, want ze zijn even groot', 'Met het verre land, want daar is minder aanbod in de buurt', 'Met het buurland, want afstand remt de handel af', 'Met geen van beide veel, want ze zijn te klein'],
+          answer: 'Met het buurland, want afstand remt de handel af',
           why: 'De economieën zijn even groot, dus beslist de afstand. Vervoer is duurder en duurt langer, en taal en regels verschillen vaak meer. Het heet het zwaartekrachtmodel: grote landen trekken elkaar aan, en afstand maakt die kracht kleiner.',
         },
         {
@@ -137,11 +137,11 @@ export default {
           why: 'Het land betaalt meer voor spullen uit het buitenland dan het aan het buitenland verdient. Dat verschil heet een tekort op de handelsbalans. Het gaat over kopen en verkopen, en is dus iets anders dan een tekort van de overheid.',
         },
         {
-          q: 'Goedkope invoer treft een fabriek in een klein dorp. Waarom hoor je dat verlies vaak luider dan de winst?',
+          q: 'Een dorpsfabriek sluit, omdat haar producten uit het buitenland goedkoper zijn. Kopers in het hele land betalen nu iets minder. Toch hoor je vooral over de sluiting. Waarom?',
           hint: 'Vergelijk hoeveel ieder afzonderlijk merkt.',
-          options: ['Het verlies is opgeteld groter dan de winst van de kopers', 'De winst komt pas na tientallen jaren terecht bij de kopers', 'Weinig mensen verliezen veel en velen winnen een beetje', 'De winst komt terecht bij bedrijven in het buitenland'],
-          answer: 'Weinig mensen verliezen veel en velen winnen een beetje',
-          why: 'Een paar euro voordeel per koper valt niet op, een verloren baan wel. Dat zegt nog niet welke van de twee opgeteld groter is.',
+          options: ['Het verlies is opgeteld groter dan wat de kopers besparen', 'De kopers merken de lagere prijs pas na tientallen jaren', 'Weinig mensen verliezen veel, en veel mensen winnen een beetje', 'Het voordeel komt terecht bij bedrijven in het buitenland'],
+          answer: 'Weinig mensen verliezen veel, en veel mensen winnen een beetje',
+          why: 'Een paar euro voordeel per koper valt niet op en niemand belt er een krant over. Wie zijn baan verliest, merkt dat elke dag, en het hele dorp ziet het. Dat zegt nog niet welke van de twee opgeteld groter is.',
         },
       ],
       situation: {
@@ -409,15 +409,15 @@ export default {
           why: 'Zonder afdichting is geen pomp af, ook al liggen er motoren genoeg. Niet de prijs telt, maar hoelang je voorraad reikt. Een ander bedrijf heeft zo’n speciale afdichting meestal niet klaarliggen, en jij moet hem eerst goedkeuren. Een paar weken extra voorraad van iets van € 2 had hier veel gescheeld.',
         },
         {
-          q: 'Een fabriek krijgt een onderdeel van één leverancier in Azië en is bang dat de levering een keer stokt. Ze bekijkt drie maatregelen. Koppel elke maatregel aan wat die oplevert.',
+          q: 'Een fabriek krijgt een onderdeel van één leverancier in Azië en is bang dat de levering stokt. Ze bekijkt drie maatregelen. Welk gevaar blijft bij elke maatregel over?',
           kind: 'match',
-          hint: 'Vraag per maatregel welk probleem hij kleiner maakt.',
+          hint: 'Stel je bij elke maatregel voor dat hij al genomen is. Wat kan er dan nog misgaan?',
           pairs: [
-            ['Vier weken extra voorraad', 'Tijd om een storing uit te zitten'],
-            ['Een tweede leverancier keuren', 'Een ander adres als de eerste wegvalt'],
-            ['Het onderdeel in Polen laten maken', 'Een kortere weg en minder lang onderweg'],
+            ['Vier weken extra voorraad', 'Een storing van drie maanden'],
+            ['Een tweede leverancier, ook in Azië', 'Een zeeroute die voor allebei dichtgaat'],
+            ['Alles in één fabriek in Polen laten maken', 'Een staking in die ene fabriek'],
           ],
-          why: 'Met extra voorraad werk je vier weken door terwijl de levering stilligt. Een tweede leverancier neemt het over als de eerste wegvalt. Polen verkort de reis, maar met één fabriek daar blijf je kwetsbaar. Geen van de drie helpt tegen alles.',
+          why: 'Met vier weken voorraad werk je vier weken door, maar daarna sta je stil. Een tweede leverancier neemt het over als de eerste wegvalt, tenzij ze allebei over dezelfde zee leveren. Polen verkort de reis, maar je hangt nog van één fabriek af. Geen van de drie helpt tegen alles.',
         },
         {
           q: 'Een schroefje kost bijna niets, maar je fabriek staat stil zonder en er is maar één leverancier. Kraljic deelt inkoop in vakken in, naar belang voor de winst en risico van levering. In welk vak hoort het schroefje, en wat doe je?',

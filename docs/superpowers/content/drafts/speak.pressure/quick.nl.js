@@ -656,17 +656,17 @@ export default {
       said: 'Wat iemand na een toost kan zeggen: “Dat van die regen wist ik niet. Mooi dat je dat onthield.”',
       recall: [
         {
-          q: 'Op een borrel gaat het over een monteur die weggaat. Iemand wijst naar jou: “Zeg jij iets?” Jij werkte nooit met hem. Zijn ploegchef staat naast je en heeft nog niets gezegd. Je wilt dat de monteur iets hoort wat echt over hem gaat. Wat zeg je?',
+          q: 'Op een borrel neemt een monteur afscheid. Iemand wijst naar jou: “Zeg jij iets?” Jij werkte nooit met hem. Zijn ploegchef staat naast je. Je wilt dat de monteur iets hoort wat echt over hem gaat. Wat zeg je?',
           lintOk: 'absolute: spoken praise, the exaggeration is what people say at drinks',
           hint: 'Wie heeft hier iets te vertellen?',
           options: [
             '“Hij heeft hier jarenlang voor iedereen klaargestaan.”',
             '“Ik ken hem niet zo goed, maar ik doe mijn best.”',
             '“Jij bent zijn ploegchef, jij kent hem. Begin jij?”',
-            '“Zijn ploegchef zegt dat hij nooit te laat kwam.”',
+            '“Ik hoorde dat hij een heel fijne collega was. Proost!”',
           ],
           answer: '“Jij bent zijn ploegchef, jij kent hem. Begin jij?”',
-          why: 'De ploegchef heeft de momenten die jij mist, en hij staat er. Dat de monteur voor iedereen klaarstond, heb jij niet gezien. Vertel je door wat de ploegchef weet, dan sla je hem over. En je best doen is aardig, maar je hebt niets om te vertellen.',
+          why: 'De ploegchef heeft de momenten die jij mist, en hij staat er. Dat de monteur voor iedereen klaarstond, heb jij niet gezien. En “een fijne collega” kun je van iedereen zeggen, dus dat gaat niet echt over hem. Je best doen is aardig, maar je hebt niets om te vertellen.',
         },
         {
           q: 'Je collega Wim neemt afscheid en jij zegt iets over hem. Je wilt vertellen over een moment dat je zelf met hem meemaakte. Welke zinnen doen dat? Kies alle juiste antwoorden.',

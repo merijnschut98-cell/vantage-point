@@ -2425,10 +2425,10 @@ export default {
           why: 'When the recipe hangs on the order, the machine picks the right one itself and the human choice drops out.',
         },
         {
-          q: 'On a line a motor (servo axis) can set the width of the guides itself from the recipe. When does that pricier set-up pay back?',
-          options: ['When changeovers are rare', 'When changeovers are frequent, despite higher cost up front', 'When the change parts already sit on locating pins in the line', 'When the line runs a single variant'],
-          answer: 'When changeovers are frequent, despite higher cost up front',
-          why: 'Servo axes cost more up front and pay off with frequent changeovers: a changeover becomes loading a recipe plus a first-product check.',
+          q: 'On a packaging line a motor sets the guides (the rails the product runs between) to the right width by itself. That costs more than adjusting by hand. On which line does it pay back fastest?',
+          options: ['A line that changes once a month, by hand in four hours', 'A line that changes three times a day, by hand in half an hour', 'A line that changes eight times a day, by hand in five seconds', 'A line that changes once a week, by hand in one hour'],
+          answer: 'A line that changes three times a day, by hand in half an hour',
+          why: 'Count the time you lose by hand. Three times half an hour a day is over seven hours in a working week. The other lines lose a few hours a month or an hour a week at most. So changing often only counts if each change also takes time. Such a motor is called a servo axis.',
         },
       ],
       practice: [
@@ -3958,9 +3958,9 @@ export default {
       said: 'What engineers say: “Don’t automate a mess. Get the process stable first, then we talk robots.” Stable means it makes good parts in a predictable way, without frequent scrap or breakdowns.',
       recall: [
         {
-          q: 'An engineer proposes a cell that takes about eight years to earn back its cost. The product will be made for a very long time yet, so she expects an easy yes. What do you tell her?',
-          options: ['Expect pushback, as a plant will want its money back a good deal sooner', 'Expect a yes, as the cell will have paid for itself long before the product ends', 'Expect a yes, as the saving on labour runs on for years after the cost is back', 'Expect pushback, as a long product life makes any payback figure too uncertain'],
-          answer: 'Expect pushback, as a plant will want its money back a good deal sooner',
+          q: 'A new machine earns back its cost in eight years. The product will be made for a very long time yet. So the engineer expects an easy yes from the company. What do you tell her?',
+          options: ['Expect pushback: companies want their money back sooner', 'Expect a yes: the money is back before the product ends', 'Expect a yes: the saving runs on for years after that', 'Expect pushback: you know too little about such a long product'],
+          answer: 'Expect pushback: companies want their money back sooner',
           why: 'Earning the cost back before the product ends is not enough. Plants often want their money back within a few years: a lot can change in eight, and the same money could go to something that pays off sooner. The long product life does help, but does not take that objection away.',
         },
         {

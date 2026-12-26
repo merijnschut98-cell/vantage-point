@@ -4,7 +4,7 @@ export default {
     // ── Topic 1: From request to connection ──
     {
       id: 'eng.gridops.request',
-      gist: 'After a complete request comes a quote (small consumers: 10 working days); large connections get 26 weeks if simple, 52 if medium, plus regional waiting.',
+      gist: 'A request gets a quote (up to 10 MVA: 10 working days); large connections get 26 weeks if simple, 52 if medium, plus regional waiting.',
       title: 'Requesting a connection: offer and terms',
       pre: [
         {
@@ -33,7 +33,7 @@ export default {
           id: 'offer',
           title: 'Quote and realisation',
           teach: [
-            'After a complete request the operator sends a connection offer: what is built, what it costs and when. For small consumption the ACM’s code says it must arrive within 10 working days.\n\nThe customer accepts and pays, and then realisation starts: design, work preparation and execution. An incomplete request goes back, and then the clock starts again.',
+            'After a complete request the operator sends a connection offer: what is built, what it costs and when. For connections up to 10 MVA, small or large, the ACM’s code says it must arrive within 10 working days.\n\nThe customer accepts and pays, and then realisation starts: design, work preparation and execution. An incomplete request goes back, and then the clock starts again.',
           ],
           why: [
             'For an offer the operator first has to make a design and a price, and that only works with all the customer’s details. If something is missing, that work cannot start and the request goes back.',

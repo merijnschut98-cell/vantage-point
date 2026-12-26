@@ -322,9 +322,9 @@ export default {
       level: 1,
       source: { lesson: "eng.drawings.loop", quote: "Every controller faceplate, its small window on the control screen, shows three numbers: SP, PV and OP." },
       q: "A controller keeps water at temperature with a steam valve. For an hour the screen has shown: wanted 65 °C, measured 65.2 °C, valve 42% open. A colleague finds it suspicious that nothing changes. What do you say?",
-      options: ["This is good: it can still give more and less steam","This is wrong: the valve apparently cannot open more","This is wrong: a measured temperature normally moves more","This is wrong: the controller is stuck in manual"],
+      options: ["This is good: it can still give more and less steam","This is good: a valve like this should stay in one position","This is wrong: a measured temperature normally moves more","This is wrong: the controller is stuck in manual"],
       answer: "This is good: it can still give more and less steam",
-      why: "The temperature is right, and the valve is about halfway. If the water gets colder or warmer, the controller can go both ways. You worry at 0% or 100%: then it can go no more. A quiet measurement and a quiet valve are normal when nothing changes.",
+      why: "The temperature is right, and the valve is about halfway. If the water gets colder or warmer, the controller can go both ways. So the valve should move when something changes. You worry at 0% or 100%: then it can go no more.",
     },
     {
       id: "b32",

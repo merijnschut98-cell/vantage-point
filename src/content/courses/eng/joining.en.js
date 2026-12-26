@@ -165,7 +165,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In MAG welding the torch blows gas over the weld, so that no air reaches the liquid steel. Which things tell you there is too little gas? Pick all correct answers.',
+          q: 'In MAG welding the torch blows gas over the weld, so that no air reaches the liquid steel. Which things tell you there is too little gas? Select all that apply.',
           kind: 'all',
           options: [
             'The welding bangs and spatters',
@@ -1767,7 +1767,7 @@ export default {
           why: 'If you weld by turns, the shrinkage pulls equally hard both ways. What is left you absorb by setting the parts a little the other way beforehand. More heat, or finishing one side first, makes it worse.',
         },
         {
-          q: 'How small weld flaws must be is laid down in a standard with three levels: from D (mild) to B (strict). What is true about choosing such a level? Pick all correct answers.',
+          q: 'How small weld flaws must be is laid down in a standard with three levels: from D (mild) to B (strict). What is true about choosing such a level? Select all that apply.',
           kind: 'all',
           options: [
             'The welder picks the level while welding',
@@ -2187,7 +2187,7 @@ export default {
           why: 'A peak can be a flaw, but also simply the edge of the weld. Whoever mixes those up passes a dangerous weld. That is why the standard (ISO 9712) asks for an exam: with level 2 you may test and assess.',
         },
         {
-          q: 'A company takes X-ray pictures of welds. The radiation goes through the metal and makes an image on film. A hollow lets more radiation through. What is true about it? Pick all correct answers.',
+          q: 'A company takes X-ray pictures of welds. The radiation goes through the metal and makes an image on film. A hollow lets more radiation through. What is true about it? Select all that apply.',
           kind: 'all',
           options: [
             'It is best at showing a flat crack across the beam',
@@ -4991,7 +4991,7 @@ export default {
           why: 'From outside you cannot see whether a weld is joined on the inside, and testing with sound or X-rays misses defects too. So each step has to be right beforehand: a tested welding recipe, a certified welder and the right material.',
         },
         {
-          q: 'A steel builder has to appoint someone as welding coordinator. The director wants to take his best welder. What is true about this role? Pick all correct answers.',
+          q: 'A steel builder has to appoint someone as welding coordinator. The director wants to take his best welder. What is true about this role? Select all that apply.',
           kind: 'all',
           options: [
             'It must be the welder who delivers the neatest work',

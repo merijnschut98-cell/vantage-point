@@ -136,7 +136,7 @@ export default {
       source: { lesson: "eng.safety.loto", quote: "Energie die na het scheiden achterblijft, zoals druk, veren, geladen elektronica of een opgeheven last." },
       kind: "match",
       q: "De stroom van een bottellijn is uitgeschakeld en op slot gezet. Toch kan er nog van alles bewegen of heet zijn. Wat doe je op elke plek voordat je begint?",
-      pairs: [["Een heftafel houdt een volle pallet omhoog","De last laten zakken of stevig ondersteunen"],["In een trechter zit nog product boven een schroef","De schuif onder de trechter sluiten en op slot zetten"],["Een ketel wordt verwarmd met stoom","De stoomkraan op slot zetten en alles laten afkoelen"],["Een zwaar vliegwiel draait nog na","Wachten tot het stilstaat en het dan vastzetten"]],
+      pairs: [["Een heftafel houdt een volle pallet omhoog","De last laten zakken of stevig ondersteunen"],["In een trechter zit nog product boven een schroef","De schuif eronder sluiten en op slot zetten"],["Een ketel wordt verwarmd met stoom","De kraan op slot zetten en alles laten afkoelen"],["Een zwaar vliegwiel draait nog na","Wachten tot het stilstaat en het dan vastzetten"]],
       why: "Het slot op de schakelaar houdt alleen de stroom tegen. Een last boven je kan zakken, product kan naar beneden vallen, stoom komt uit een eigen leiding en een zwaar wiel draait zonder stroom door. Zoek dus elke soort energie op, en controleer of die echt weg is.",
     },
     {

@@ -513,7 +513,7 @@ export default {
       topic: "software",
       level: 1,
       source: { lesson: "eng.itbasics.clientserver", quote: "Aan het account hangen rechten: een operator mag melden, een ploegleider mag corrigeren, een beheerder mag instellingen wijzigen." },
-      q: "Een operator wordt ploegleider en moet voortaan aantallen kunnen corrigeren in het MES. Bij elke correctie moet te zien zijn wie die deed. Hoe regel je zijn rechten het best?",
+      q: "Een operator wordt ploegleider en moet voortaan aantallen kunnen corrigeren in het productiesysteem. Bij elke correctie moet te zien zijn wie die deed. Hoe regel je zijn rechten het best?",
       options: [
         "Zijn eigen account de rol van ploegleider geven",
         "Hem een tweede account geven voor de correcties",
@@ -529,7 +529,7 @@ export default {
       level: 2,
       source: { lesson: "eng.itbasics.api", quote: "Aan de statuscode zie je meteen wiens probleem het is: een 4xx-code (alles van 400 tot 499) ligt meestal bij de verzender, een 5xx-code bij de ontvanger." },
       kind: "mc",
-      q: "’s Nachts stuurt het MES productiecijfers naar het ERP. Veertig minuten lang kreeg het foutcode 503 terug. Daarna ging alles vanzelf weer goed. Codes die met een 5 beginnen, wijzen naar de ontvanger. Wat was er waarschijnlijk aan de hand?",
+      q: "’s Nachts stuurt het productiesysteem (MES) cijfers naar het voorraadsysteem (ERP). Veertig minuten lang kreeg het foutcode 503 terug. Daarna ging het vanzelf weer goed. Codes met een 5 vooraan wijzen naar de ontvanger. Wat was er waarschijnlijk?",
       options: [
         "Het MES stuurde berichten met een fout erin",
         "Het MES gebruikte een verlopen wachtwoord",
@@ -545,7 +545,7 @@ export default {
       level: 2,
       source: { lesson: "eng.itbasics.api", quote: "Realtime geeft actuele voorraad, maar elke storing is meteen voelbaar; batch is eenvoudiger, maar het ERP loopt altijd achter." },
       kind: "best",
-      q: "Het MES telt de goede stuks van elke lijn. Het ERP gebruikt die aantallen voor één kostenrapport per dag. Een engineer wil na elke pallet meteen een bericht naar het ERP sturen. Wat is het beste antwoord?",
+      q: "Een productiesysteem (MES) telt de goede stuks per lijn. Het kostensysteem (ERP) maakt daar één rapport per dag van. Een engineer wil na elke pallet meteen een bericht sturen. Wat is het beste antwoord?",
       options: [
         "Doe het: met verse aantallen wordt het rapport beter",
         "Stuur een overzicht per uur, dat is een mooie middenweg",
@@ -609,7 +609,7 @@ export default {
       level: 4,
       source: { lesson: "eng.itbasics.releases", quote: "Release notes zijn de lijst met wat er in een nieuwe versie veranderd is: nieuwe functies, opgeloste fouten, en vooral bekende problemen en wijzigingen die je moet aanpassen." },
       kind: "best",
-      q: "Een update van het MES dicht geen lekken en herstelt alleen fouten in een module die jullie niet gebruiken. Wel gaat het printen van labels met vier barcodes stuk, en die gebruiken jullie dagelijks. Wat is de beste aanpak?",
+      q: "Een update van het productiesysteem dicht geen lekken en herstelt alleen fouten in een deel dat jullie niet gebruiken. Wel gaat het printen van labels met vier barcodes stuk. Die gebruiken jullie dagelijks. Wat is de beste aanpak?",
       options: [
         "De update op één lijn zetten en kijken wat er gebeurt",
         "De update installeren, want achterlopen geeft later meer werk",

@@ -700,7 +700,7 @@ export default {
           hint: 'Wat hoort bij het werk, en wat hoort bij hem?',
         },
         {
-          q: 'Door jouw nieuwe werkwijze heeft de avonddienst elke dag een uur extra werk. Je oefent op de vraag of het geslaagd is en hoort in je opname: “Deels. Het gaat sneller, en de avond moet nog een beetje wennen, maar dat komt wel goed.” Wat verander je?',
+          q: 'Door jouw nieuwe werkwijze heeft de avonddienst een uur per dag extra werk. Op de vraag of het lukte, wil je zeggen: “Deels. Het gaat sneller. De avond moet een beetje wennen, maar dat komt wel goed.” Wat verander je?',
           options: [
             'Dat uur noemen, en “dat komt wel goed” eruit halen',
             'De avonddienst weglaten, want het antwoord was “deels”',

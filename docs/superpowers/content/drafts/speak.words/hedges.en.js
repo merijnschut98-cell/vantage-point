@@ -342,7 +342,7 @@ export default {
       said: 'What you hear: “Just tell me what you do know and what you don’t.”',
       recall: [
         {
-          q: 'You are talking with colleagues. Sometimes you leave something open because that is honest, sometimes you weaken your sentence for nothing. In which sentences is it honest? Pick all that apply.',
+          q: 'You are talking with colleagues. Sometimes you leave something open because that is honest, sometimes you weaken your sentence for nothing. In which sentences is it honest? Select all that apply.',
           kind: 'all',
           hint: 'For each one, ask what the speaker does not yet know, or what they want from the other person.',
           options: ['“I don’t know yet if the valve is the cause.”', '“Sorry, I maybe just want to say something.”', '“This is a first draft, please add to it.”', '“I think I took that measurement myself.”', '“I think it works differently. What did you see?”'],
@@ -380,13 +380,13 @@ export default {
       ],
       practice: [
         {
-          q: 'A seasoned operator proudly suggests a fix for the waiting on his line. You have measured that the waiting comes from supply, which his fix does not touch. You want to be honest, but he should also keep thinking along with you. What is the best reply?',
+          q: 'An operator proudly suggests a fix for the waiting on his line. You have measured that the waiting comes from supply. You want to be honest, but he should also keep thinking along with you. What is the best reply?',
           kind: 'best',
           hint: 'You want your measurement to stand and also to hear what they know.',
-          options: ['That doesn’t tackle the waiting, the data points to supply.', 'Let’s try it on Monday, then we’ll see whether it works.', 'My data points to supply. Can you help me see what I’m missing?', 'Sorry, maybe my data is wrong, I don’t want to be difficult.'],
+          options: ['That doesn’t tackle the waiting, the data points to supply.', 'Let’s try it on Monday, then we’ll see whether it works.', 'My data points to supply. Can you help me see what I’m missing?', 'Good idea. Shall we have a look at supply as well?'],
           answer: 'My data points to supply. Can you help me see what I’m missing?',
           close: 'That doesn’t tackle the waiting, the data points to supply.',
-          why: 'Your judgement stays and there is room for what they know and you do not. The flat no is clear and may suit a rush, but it shuts their knowledge out. Just trying it sounds kind, but hides your measurement.',
+          why: 'Your judgement stays and there is room for what he knows and you do not. The flat no is clear and may suit a rush, but it shuts his knowledge out. “Good idea” or just trying it sounds kind, but hides your measurement.',
         },
       ],
       situation: {

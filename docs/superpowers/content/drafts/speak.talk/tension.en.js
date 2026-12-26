@@ -116,7 +116,7 @@ export default {
           why: 'This adds something he can build on. The hours are a fair point, but after “and” it is still a brake. Cheering alone adds nothing.',
         },
         {
-          q: 'Corrie says: “We could print the team’s name on the sample cups.” The five replies start with “yes, and”. Which ones really build on her idea? Choose all that apply.',
+          q: 'Corrie says: “We could print the team’s name on the sample cups.” The five replies start with “yes, and”. Which ones really build on her idea? Select all that apply.',
           kind: 'all',
           hint: 'For each sentence, look at what happens to her idea after “and”.',
           options: [
@@ -546,7 +546,7 @@ export default {
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
         },
         {
-          q: 'Saskia says sharply: “You take that room as if it’s yours!” Which sentences give back what you hear without taking over the sharp word? Choose all that are right.',
+          q: 'Saskia says sharply: “You take that room as if it’s yours!” Which sentences give back what you hear without taking over the sharp word? Select all that apply.',
           kind: 'all',
           hint: 'Which of her words do the sentences leave lying?',
           options: [
@@ -599,7 +599,7 @@ export default {
           why: 'This is a threat, and then calming is no longer your job. After a ten-minute break the other one is still in the same car park.',
         },
         {
-          q: 'Two planners are quarrelling over the rota. Then Ruben says: “Fine, you make it, I’m staying out of it.” His colleague is about to say yes. What is your best sentence?',
+          q: 'Two planners are quarrelling over the rota. Ruben says: “Fine, you make it, I’m staying out of it.” His colleague is about to say yes. Which sentence is best for getting to a rota that works for both?',
           kind: 'best',
           hint: 'Has Ruben solved something, or has he stopped?',
           options: [
@@ -805,16 +805,16 @@ export default {
           why: 'It has a day, an action of yours and when he gets an answer. You don’t promise a fast scanner, that is not yours. “One day” is throwing it out.',
         },
         {
-          q: 'Your meeting is about which crates leave the store first. Someone brought up something else, and you said it matters and when it will get its turn. Now it is quiet. You want to get back to the crates. What do you say?',
+          q: 'Your meeting is about which crates have to leave first. Someone brought up something else, and you said when it will get its turn. Now it is quiet. You want to get back to the crates. What do you say?',
           hint: 'Who speaks if you say nothing now?',
           options: [
             '“Right, then let’s just carry on with it again.”',
             '“Are there any other points someone wants to raise?”',
             '“Evelien, which crate has to leave first, and why?”',
-            '“Well, that was about it, I think, or wasn’t it?”',
+            '“And that other point, is everyone happy with how we left it?”',
           ],
           answer: '“Evelien, which crate has to leave first, and why?”',
-          why: 'The question is back and someone has the turn. “Carry on” doesn’t say where to, and asking for other points opens a new side track.',
+          why: 'The question is back and someone has the turn. “Carry on” doesn’t say where to. Ask about the other point, or for more points, and you are away from the crates again.',
           lintOk: 'a natural wrong answer from real life; it happens to share no word with the lesson',
         },
         {
@@ -830,7 +830,7 @@ export default {
           why: 'He hears that it counts, when you will ask and what you are on now. Without a day the point is lost, without credit he feels cut off, and “let’s go on” gives nobody the turn.',
         },
         {
-          q: 'Your meeting is about the keys. You have just parked the broken printer: you will raise it with facilities on Thursday. Jeroen starts again: “But it hasn’t worked for two weeks.” He should feel heard, but the keys must be settled today. What is the best reaction?',
+          q: 'Your meeting is about the keys. You just said you will discuss the broken printer on Thursday. Jeroen starts again: “But it hasn’t worked for two weeks.” He should feel heard. What is the best reaction?',
           kind: 'best',
           hint: 'What is new in his second sentence?',
           options: [

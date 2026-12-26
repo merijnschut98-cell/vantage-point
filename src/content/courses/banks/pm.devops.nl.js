@@ -121,18 +121,18 @@ export default {
       kind: 'all',
       q: 'Een team zegt trots: “Wij voegen ons werk voortdurend samen in de gedeelde code.” Je kijkt een week mee. Waaraan zie je dat het niet klopt? Kies alle juiste antwoorden.',
       options: [
-        'Ze halen de gedeelde code elke dag op, maar hun eigen werk gaat er pas na weken in',
+        'Hun eigen werk gaat pas na weken bij de gedeelde code',
         'De tests op de gedeelde code duren zes minuten',
         'Nieuw werk wacht apart tot een tester het goedkeurt',
         'Een fout in de gedeelde code is binnen een uur hersteld',
-        'In de week voor een nieuwe versie mag niemand iets samenvoegen',
+        'In de week voor een nieuwe versie mag er niets bij',
       ],
       answers: [
-        'Ze halen de gedeelde code elke dag op, maar hun eigen werk gaat er pas na weken in',
+        'Hun eigen werk gaat pas na weken bij de gedeelde code',
         'Nieuw werk wacht apart tot een tester het goedkeurt',
-        'In de week voor een nieuwe versie mag niemand iets samenvoegen',
+        'In de week voor een nieuwe versie mag er niets bij',
       ],
-      why: 'Het gaat erom dat jouw werk minstens elke dag bij de rest komt. Alleen ophalen telt niet, want dan zien de anderen jouw werk nog steeds niet. Wachten op een tester en een stopweek sparen het werk op. Snel testen en snel herstellen horen er juist bij.',
+      why: 'Het gaat erom dat jouw werk minstens elke dag bij de rest komt. Dan zien de anderen het meteen als iets niet past. Wachten op een tester en een stopweek sparen het werk op. Snel testen en snel herstellen horen er juist bij.',
     },
     {
       id: 'b9',

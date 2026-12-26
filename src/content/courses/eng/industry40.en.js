@@ -353,7 +353,7 @@ export default {
       "said": "What engineers say: “The manual log shows the long stops. The PLC shows the hundreds of two-minute stops nobody writes down.”",
       "recall": [
         {
-          "q": "A system measures how long a machine stands still at every stop. Only after five minutes does it ask the operator for the reason. This week the machine stood still for 20 hours, but just 12 of them have a reason. A manager suspects a measuring error. What do you say?",
+          "q": "A system measures how long a machine stands still. Only after five minutes does it ask the operator why. This week it stood still 20 hours, 12 with a reason. A manager suspects a measuring error. What do you say?",
           "options": [
             "You are right: the sensors missed the stops without a reason",
             "You are right: a stop without a reason also loses its length",
@@ -1335,16 +1335,16 @@ export default {
           "kind": "all",
           "options": [
             "One table holds the events, such as stops and parts made",
-            "Messy tables are harmless as long as the charts look neat",
+            "A chart gets a table of its own with its figures",
             "Separate tables describe the machines, products, dates and shifts",
             "One big table repeats the data of machine and product on the rows",
-            "The charts matter more than the tables underneath"
+            "The figures of a month sit in a separate table"
           ],
           "answers": [
             "One table holds the events, such as stops and parts made",
             "Separate tables describe the machines, products, dates and shifts"
           ],
-          "why": "This is called a star schema: the events in the middle (fact table), the descriptions around them (dimension tables). The name of machine 3 then sits in one place. In one big table it appears thousands of times, and spelling errors creep in. A messy model gives wrong figures in a pretty chart too."
+          "why": "This is called a star schema: the events in the middle, the descriptions around them. The name of machine 3 then sits in one place. In one big table it appears thousands of times, and errors creep in. With loose tables per chart or per month, figures start to drift apart."
         },
         {
           "q": "Five analysts each calculated the OEE (how well a machine is used) in their own way. Now the plant manager sees five different figures in five reports. What solves this best?",

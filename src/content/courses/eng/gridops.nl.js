@@ -4,7 +4,7 @@ export default {
     // ── Onderwerp 1: Van aanvraag tot aansluiting ──
     {
       id: 'eng.gridops.request',
-      gist: 'Na een complete aanvraag volgt een offerte (kleinverbruik: 10 werkdagen); eenvoudige en middelzware grote aansluitingen krijgen 26 of 52 weken plus regionale wachttijd.',
+      gist: 'Na een aanvraag volgt een offerte (tot 10 MVA binnen 10 werkdagen); eenvoudige en middelzware grote aansluitingen krijgen 26 of 52 weken plus regionale wachttijd.',
       title: 'Een aansluiting aanvragen: offerte en termijnen',
       pre: [
         {
@@ -33,7 +33,7 @@ export default {
           id: 'offer',
           title: 'Offerte en realisatie',
           teach: [
-            'Na een complete aanvraag stuurt de netbeheerder een offerte (offer): wat er komt, wat het kost en wanneer. Voor kleinverbruik moet die er volgens de code van de ACM binnen 10 werkdagen zijn.\n\nDe klant accepteert en betaalt, en dan begint de realisatie (realisation): ontwerp, werkvoorbereiding en uitvoering. Een onvolledige aanvraag gaat terug, en dan begint de klok opnieuw.',
+            'Na een complete aanvraag stuurt de netbeheerder een offerte (offer): wat er komt, wat het kost en wanneer. Voor aansluitingen tot 10 MVA, klein of groot, moet die er volgens de code van de ACM binnen 10 werkdagen zijn.\n\nDe klant accepteert en betaalt, en dan begint de realisatie (realisation): ontwerp, werkvoorbereiding en uitvoering. Een onvolledige aanvraag gaat terug, en dan begint de klok opnieuw.',
           ],
           why: [
             'Voor een offerte moet de netbeheerder eerst een ontwerp en een prijs maken, en dat lukt alleen met alle gegevens van de klant. Ontbreekt er iets, dan kan dat werk niet beginnen en gaat de aanvraag terug.',

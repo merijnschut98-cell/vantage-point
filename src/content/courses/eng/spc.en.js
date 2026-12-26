@@ -9,12 +9,12 @@ export default {
         {
           "q": "Two operators measure the same part with the same gauge and read it 0.01 mm apart. What does that tell you most likely?",
           "options": [
-            "Measuring has variation of its own: a reading is the part plus a measurement error",
-            "One of the two operators measures wrongly, so that operator needs retraining on the gauge",
-            "The part is probably out of tolerance, since both operators should read the same value",
-            "The gauge is probably worn out and should be checked against a master or replaced"
+            "Measuring always gives small differences, so this is normal",
+            "One of the two measures wrongly and needs training",
+            "The part is outside the tolerance",
+            "The gauge is worn out and has to be replaced"
           ],
-          "answer": "Measuring has variation of its own: a reading is the part plus a measurement error",
+          "answer": "Measuring always gives small differences, so this is normal",
           "why": "Measuring is a process with its own variation: the person, the gauge and the method all add a little. Two honest readings that differ a bit are normal, and a gauge study tells you how big the scatter is."
         }
       ],
@@ -96,15 +96,15 @@ export default {
       "said": "What engineers say: “Before we touch the machine, let’s see how much of that spread is the gauge.”",
       "recall": [
         {
-          "q": "A process truly spreads with σ 0.012 mm and the gauge adds a random spread of σ 0.005 mm. What do the readings show?",
+          "q": "The parts from a machine really differ a little from each other: the spread is 0.012 mm. The gauge itself has a spread too, of 0.005 mm. What spread do you see in your readings?",
           "options": [
-            "0.017 mm, because the two spreads simply add up",
-            "A little over 0.012 mm, because the squares add up",
-            "0.007 mm, because the gauge noise is taken off",
-            "0.012 mm, because random noise averages out"
+            "0.017 mm: you simply add the two together",
+            "About 0.013 mm: a little more than the parts",
+            "0.007 mm: the gauge error still comes off",
+            "0.012 mm: the gauge error averages itself out"
           ],
-          "answer": "A little over 0.012 mm, because the squares add up",
-          "why": "Variances add, so the readings are a little wider than the process: about 0.013 mm. Spreads do not add directly, and random noise does not cancel."
+          "answer": "About 0.013 mm: a little more than the parts",
+          "why": "Sometimes the two add up, sometimes they partly cancel. That is why you add the squares, which gives 0.013 mm. So simply adding is too much. Nor does the gauge error average out: each single reading keeps it."
         },
         {
           "q": "A ring is 50.000 mm wide. You measure it ten times with a bore gauge: sometimes 50.003, sometimes 50.005 mm, overall 50.004 mm. Which kind of measurement error stands out most here?",
@@ -129,15 +129,15 @@ export default {
           "why": "The error is small at small sizes and larger at big ones. That is called a linearity error. So check a gauge over the whole range you use: a check at 10 mm would have missed this error."
         },
         {
-          "q": "An operator measures a borderline part again and again until the reading falls inside the spec. What does that do?",
+          "q": "A part is right on the limit. An operator measures it again and again, until the number falls inside the limits, and then approves it. What is the result?",
           "options": [
-            "It improves accuracy, since more readings average the noise away",
-            "Nothing changes, as long as the last reading falls inside the spec",
+            "The measurement gets better, as he measures more often",
+            "It takes time, but the decision stays the same",
             "Bad parts get through on a lucky reading",
-            "It mostly costs time, the decision stays the same"
+            "Good parts get rejected on an unlucky reading"
           ],
           "answer": "Bad parts get through on a lucky reading",
-          "why": "Keeping the reading you like turns measurement noise into accepted bad parts. Measure long enough and every borderline part passes."
+          "why": "Readings always vary a little. If you measure long enough, one of them will come out right. Measuring more often helps once you agree beforehand how often, and then take the average."
         },
         {
           "q": "You measure the same reference piece many times, and the readings differ more than expected. Which kinds of measurement error cause such scatter? Select all that apply.",
@@ -225,15 +225,15 @@ export default {
       "title": "Gauge studies beyond the headline number",
       "pre": [
         {
-          "q": "You test a gauge with 10 parts from one hour of production. The measurement noise is small compared with the tolerance (8%), but large compared with the differences between those 10 parts (35%). What is the most likely explanation?",
+          "q": "You test a gauge on ten parts from the same hour. Its error is small next to the tolerance, the room a size gets: 8%. Next to the differences between those parts it is large: 35%. What is the likely reason?",
           "options": [
-            "The gauge is worn and needs repair before more use",
-            "The operators measured at different spots",
-            "The drawing tolerance is far too tight for this gauge",
-            "The ten parts barely differ, so gauge noise looks big"
+            "The gauge is worn and has to be repaired",
+            "The people measured at different spots",
+            "The tolerance on the drawing is far too tight",
+            "The ten parts hardly differ from one another"
           ],
-          "answer": "The ten parts barely differ, so gauge noise looks big",
-          "why": "Parts from one hour are almost identical. Then little is left except the difference that measuring itself makes. Take parts from different days and lots for a fair comparison. The gauge is not worn, because 8% of the tolerance is good."
+          "answer": "The ten parts hardly differ from one another",
+          "why": "Parts from one hour are almost identical. Next to such small differences any measuring error looks large. Take parts from different days and lots for a fair comparison. The gauge is not worn, because 8% of the tolerance is good."
         }
       ],
       "parts": [
@@ -314,71 +314,71 @@ export default {
       "said": "What engineers say: “It passes on tolerance, but the ndc is three. I wouldn’t run SPC on that.”",
       "recall": [
         {
-          "q": "A gauge R&R shows that most of the measurement spread is repeatability (the same person measuring the same part again), and reproducibility (the difference between people) is small. Where do you look first?",
+          "q": "Two people measure with the same gauge. When one of them measures the same part again, he gets a different number each time. On average the two do agree. Where do you look first?",
           "options": [
-            "Training of the operators",
-            "The gauge and the fixture",
-            "The tolerance on the drawing",
-            "How often parts are measured"
+            "At the training of the two people",
+            "At the gauge and how the part is held",
+            "At the tolerance on the drawing",
+            "At the number of parts measured"
           ],
-          "answer": "The gauge and the fixture",
-          "why": "The same person gets something different each time on the same part. So it is not about differences between people, and training helps little. Check whether the part is held firmly, whether the gauge has play, and whether people measure at the same spot."
+          "answer": "At the gauge and how the part is held",
+          "why": "The same person keeps getting something different: repeatability is poor. Between the people there is little difference: reproducibility is good. So training helps little. Check whether the part is held firmly, whether the gauge has play, and whether people measure at the same spot."
         },
         {
-          "q": "A gauge study can set the noise of a gauge against two things: the tolerance, or the differences between the parts tested (the study variation). Why can the gauge score poorly on the second and fine on the first?",
+          "q": "You test a gauge twice, with the same people. With ten parts from today its error looks large next to the differences between the parts. With ten from the whole month it looks small. What is the most likely explanation?",
           "options": [
-            "The study parts are almost all alike",
-            "The tolerance was typed in wrongly",
-            "The operators had not been trained",
-            "The gauge has a large bias on the master"
+            "The parts in the second test differ more from each other",
+            "The gauge had become more precise by the second test",
+            "The tolerance on the drawing was widened in between",
+            "The gauge was reading too high in the first test"
           ],
-          "answer": "The study parts are almost all alike",
-          "why": "The noise of the gauge is the same in both cases; only what you compare it with changes. If the tested parts hardly differ, any noise looks big. Test again with parts from different days before you buy a new gauge."
+          "answer": "The parts in the second test differ more from each other",
+          "why": "The gauge error is about the same both times; only what you compare it with changes. Parts from one day are much alike, and then any error looks large. So first check which parts were tested before you buy a new gauge."
         },
         {
-          "q": "A gauge can only show steps of a quarter of the tolerance. In a test, repeated readings give almost the same number each time, so it scores very well. What do you do with this result?",
+          "q": "A gauge shows large steps: each is a quarter of the room the size gets. Measure a part again, and you see almost the same number each time. So in a test it scores very well. What do you do?",
           "options": [
-            "Distrust the score and repeat the study with a gauge that reads in finer steps",
-            "Accept it: identical repeat readings are what you expect from a repeatable gauge",
-            "Average the repeat readings, which gives finer steps than the readout shows",
-            "Ask the customer to widen the tolerance so the steps look small next to it"
+            "Doubt the score and test a finer gauge instead",
+            "Accept the score, because measuring again gives the same",
+            "Measure more often and average, which is more precise",
+            "Repeat the test with more people and more parts"
           ],
-          "answer": "Distrust the score and repeat the study with a gauge that reads in finer steps",
-          "why": "Small differences vanish in the rounding, so the gauge looks better than it is. As a rule of thumb a step is at most a tenth of the tolerance. Averaging does not help if the display keeps showing the same, and a wider tolerance does not change the gauge."
+          "answer": "Doubt the score and test a finer gauge instead",
+          "why": "Small differences vanish in the rounding, so the gauge looks better than it is. As a rule of thumb a step is at most a tenth of the tolerance. Averaging does not help if the display keeps showing the same, and with more people or parts the steps stay just as large."
         },
         {
-          "q": "A gauge R&R study tests how much a gauge and the people using it vary. The result is good: 6% of the tolerance. What can still be wrong with the gauge?",
+          "q": "In a test three people measure the same ten parts, a few times each. Their readings lie close together, and the gauge gets a good score. What can still be wrong with the gauge?",
           "options": [
-            "Nothing: 6% proves that the readings are right",
-            "It can read steadily off the true value (bias)",
-            "On large parts it gives a different number from one time to the next",
-            "It gives one shift a very different number from another shift"
+            "Nothing is wrong, because a good score proves it is right",
+            "It can be off the true size by the same amount each time",
+            "It can give a different number when you measure again",
+            "It can give a different number for one person or another"
           ],
-          "answer": "It can read steadily off the true value (bias)",
-          "why": "The study looks at how far repeated readings lie apart. If the gauge always reads 0.1 mm too high, the readings agree nicely and are still all wrong. You only see that when you measure a piece whose real size you know."
+          "answer": "It can be off the true size by the same amount each time",
+          "why": "The test (gauge R&R) looks at how far repeated readings lie apart. If the gauge always reads 0.1 mm too high, the readings agree nicely and are still all wrong. That fixed error is called bias. You only see it when you measure a piece whose real size you know."
         },
         {
-          "q": "A gauge R&R study tests how much a gauge and the people using it vary. What does each figure or limit tell you?",
+          "q": "You test four gauges. You compare the gauge error with the tolerance (the room a size is given) or with the differences between your parts. What do you know from each result?",
           "kind": "match",
           "pairs": [
             [
-              "% of tolerance",
-              "Can I tell good parts from bad ones?"
+              "8% of the tolerance",
+              "You can tell good parts from bad ones with it"
             ],
             [
-              "% of study variation",
-              "Can I see differences between parts?"
+              "8% of the differences between parts",
+              "You can see a small improvement with it"
             ],
             [
-              "Under 10%",
-              "Good"
+              "20% of the tolerance",
+              "It depends on the use and the cost"
             ],
             [
-              "Over 30%",
-              "Not acceptable"
+              "35% of the tolerance",
+              "The gauge is not good enough for inspection"
             ]
           ],
-          "why": "The same gauge can be good enough to reject parts and too coarse to see an improvement in your process. So ask what you use it for and look at that percentage. Between 10% and 30% it depends on the application and the cost."
+          "why": "For inspection the tolerance counts, for improving it is the differences between parts. Under 10% is good, over 30% not acceptable. So first ask what you use the gauge for: it can be good enough for inspection and too coarse to see an improvement."
         }
       ],
       "practice": [
@@ -389,7 +389,7 @@ export default {
             "Parts made on several different days",
             "Ten parts made in the same hour",
             "Parts from different lots of material",
-            "Parts that look as alike as possible",
+            "Parts that sit in the middle of the tolerance",
             "Small, middling and large ones"
           ],
           "answers": [
@@ -397,7 +397,7 @@ export default {
             "Parts from different lots of material",
             "Small, middling and large ones"
           ],
-          "why": "You compare the noise of the gauge with the differences between the ten parts. So these must differ as much as in real production. Parts from one hour are almost the same, and then every gauge looks bad."
+          "why": "You compare the error of the gauge with the differences between the ten parts. So these must differ as much as in real production. Parts from one hour or from the middle of the tolerance are too much alike, and then every gauge looks bad."
         }
       ],
       "situation": {
@@ -556,15 +556,15 @@ export default {
           "why": "Two people tossing coins also agree often. Kappa takes that chance out: 0 is no better than the coin, 1 is always agreeing. Below about 0.4 counts as poor. First agree what is good and bad, with examples, and then test again."
         },
         {
-          "q": "A plant adds a 100% visual inspection after a recurring cosmetic defect, and a month later the customer still finds a few bad parts. What is the right reading?",
+          "q": "Customers complained about scratches. Now inspectors check each product. A month later the customer still finds a few. Why is that, and what do you do?",
           "options": [
-            "The inspectors are careless, and once trained they will find every defect, so retrain them and carry on",
-            "No inspector finds every bad part, so escapes keep coming until the cause in the process is removed",
-            "A second inspector rechecking the first would bring the escapes to zero, so put one on the line today",
-            "A few escapes a month are normal for a cosmetic defect, so leave the cause and keep the inspection"
+            "The inspectors are careless: retrain them",
+            "Inspectors always miss some: tackle the cause",
+            "One inspector is too few: add a second one",
+            "A few scratches are normal: keep it this way"
           ],
-          "answer": "No inspector finds every bad part, so escapes keep coming until the cause in the process is removed",
-          "why": "Even good inspectors miss part of what passes, around 20% in many studies and more with fatigue and rare defects. A second inspector helps but does not make it perfect. So a 100% inspection is containment: it protects the customer while you find and remove the cause."
+          "answer": "Inspectors always miss some: tackle the cause",
+          "why": "Even good inspectors miss part of them, around 20% in many studies, and more when tired. A second one helps, but does not make it perfect. So checking everything protects the customer for a while, as you find and remove the cause in the process."
         },
         {
           "q": "Inspectors judge the same painted panels. One rejects scratches that the other finds acceptable. What is the best first step?",
@@ -891,15 +891,15 @@ export default {
       "title": "Where control limits come from",
       "pre": [
         {
-          "q": "A plant sets its control limits at the average ± 3 × the standard deviation of all last month’s readings. Halfway through the month the process shifted. What happens?",
+          "q": "A plant works out the limits of a control chart from the spread of all last month’s readings. Halfway through that month the process shifted. What happens to the limits?",
           "options": [
-            "The limits become too narrow and give false alarms",
-            "Nothing changes, since three sigma is three sigma however you compute it",
-            "The chart becomes more sensitive to later shifts of the mean",
-            "The limits get too wide and hide the shift"
+            "They become too narrow and give false alarms",
+            "They stay right, because there are enough readings",
+            "They become too narrow and hide the shift",
+            "They become too wide and hide the shift"
           ],
-          "answer": "The limits get too wide and hide the shift",
-          "why": "The overall standard deviation includes the shift itself, so the limits are inflated by the change they should reveal."
+          "answer": "They become too wide and hide the shift",
+          "why": "The readings from before and after the shift lie apart. So together the spread looks bigger than the process really has, and the limits become too wide. The change they should reveal then falls inside them."
         }
       ],
       "parts": [
@@ -1013,7 +1013,7 @@ export default {
           "why": "Right after each other, parts differ only by chance, and that is exactly the room the limits should give. If the process shifted during that month, the spread over the month is larger. The limits then get so wide that you no longer see such a shift."
         },
         {
-          "q": "Deming named two mistakes in reacting to readings. Mistake 2: you think a reading is chance, while something has really changed. Mistake 1 is the opposite. What do you do then?",
+          "q": "Deming named two mistakes in reacting to readings. The first: you see a change that is not there. The second: you miss a change that is there. Which behaviour fits the first mistake?",
           "options": [
             "You step in while the process is just swinging a little",
             "You wait to step in until the customer reports mistakes",
@@ -1105,14 +1105,14 @@ export default {
       "title": "Choosing the right control chart",
       "pre": [
         {
-          "q": "A chemical plant gets one viscosity result (how thick the liquid is) per batch, one batch per day. Which control chart fits?",
+          "q": "A plant measures once for each batch of paint how thick it is. There is one batch a day. What do you put on your control chart?",
           "options": [
-            "An X-bar and R chart with subgroups of five batches",
-            "A p chart of the share of off-spec batches per month",
-            "An I-MR chart (individuals and moving range)",
-            "A c chart of the number of defects found per batch"
+            "The average of five batches (X-bar and R chart)",
+            "The share rejected per month (p chart)",
+            "Each reading, and the difference from the last (I-MR chart)",
+            "The number of defects per batch (c chart)"
           ],
-          "answer": "An I-MR chart (individuals and moving range)",
+          "answer": "Each reading, and the difference from the last (I-MR chart)",
           "why": "There is only one number a day, so there is no small group to average. So you plot each result itself, plus the difference from the one before. You could group five days, but then you would see a problem only after a week."
         }
       ],
@@ -1331,7 +1331,7 @@ export default {
       "title": "Small shifts: CUSUM and EWMA",
       "pre": [
         {
-          "q": "On a control chart of single readings the average shifts a little and stays there. The limits are far away: only 2.3% of the new points fall outside. How many points does it take on average until you get a signal?",
+          "q": "A process shifts a little and stays there. On the control chart just 2.3% of the points then fall outside the limits. How many points does it take on average before you notice?",
           "options": [
             "About 44 points",
             "About 3 points",
@@ -1434,14 +1434,14 @@ export default {
       "said": "What engineers say: “The Shewhart chart is fine for the big stuff. For a one-sigma drift on the filler, put a CUSUM next to it.”",
       "recall": [
         {
-          "q": "For each reading a CUSUM chart adds how far it lies above the target, minus a small slack. The sum may not go below zero. It stands at 1.2 and the next reading lies below the target. What does the sum do?",
+          "q": "A CUSUM chart adds up how far readings lie above the target. So the sum grows when a process stays too high. The sum is now 1.2. The next reading lies below the target. What does the sum do?",
           "options": [
-            "It drops below zero, so you see that the process is now too low",
-            "It jumps straight back to zero, because the run is broken",
-            "It drops, but stops at zero if the reading is very low",
-            "It stays at 1.2 until another high reading comes along"
+            "It drops below zero, because the reading is too low",
+            "It goes straight to zero, because one reading is below the target",
+            "It drops, but it stops when it reaches zero",
+            "It stays at 1.2 until another high reading comes"
           ],
-          "answer": "It drops, but stops at zero if the reading is very low",
+          "answer": "It drops, but it stops when it reaches zero",
           "why": "The low reading takes some off the 1.2. The floor of zero is on purpose: otherwise the chart saves up low readings, and notices a later rise only when that credit is used up. For values that are too low the chart keeps a second sum."
         },
         {
@@ -1846,26 +1846,26 @@ export default {
       "said": "What engineers say: “Zero rejects in 125 parts, fine. But expected overall says about 1,700 ppm, and that’s what the customer will see.”",
       "recall": [
         {
-          "q": "Two capability reports on the same process both show 0 parts out of spec: one on 60 parts, one on 600. What can you claim?",
+          "q": "Two samples were measured from the same process: one of 60 parts and one of 600. Both had 0 bad parts. What can you say about that?",
           "options": [
-            "Zero in the sample means zero in production, so both reports show a perfect process",
-            "Neither proves zero, but the 600 leaves less room for defects than the 60",
-            "The 600 proves the process is capable, and the 60 adds nothing to it",
-            "Both say the same: the defect rate belongs to the process, so 60 or 600 parts changes nothing"
+            "Both prove that the process makes no bad parts",
+            "Neither proves zero, but 600 says more than 60",
+            "The 600 proves that it is good, the 60 does not",
+            "They say the same, because it is the same process"
           ],
-          "answer": "Neither proves zero, but the 600 leaves less room for defects than the 60",
+          "answer": "Neither proves zero, but 600 says more than 60",
           "why": "Zero found is not zero true. By the rule of three the true rate stays, with 95% confidence, below about 3 divided by the number of parts: about 5% for 60 parts but 0.5% for 600. A larger sample lowers that ceiling; it never proves zero."
         },
         {
-          "q": "The histogram has a sharp cliff right at the upper spec limit, with no parts beyond it. What is the most likely reason?",
+          "q": "A chart shows how often each size occurs. The bars run on up to the customer’s upper limit and stop there suddenly. What is the most likely reason?",
           "hint": "A natural process tails off gradually. Does a straight wall come from the process, the measuring, or something in between?",
           "options": [
-            "The process is perfectly centred on the target value of the drawing",
-            "The gauge has too fine a resolution",
-            "The tolerance is much wider than the parts need",
-            "Parts above the limit were sorted out before measuring"
+            "The process sits nicely in the middle of the tolerance",
+            "The gauge measures in steps that are too small",
+            "The tolerance is wider than it needs to be",
+            "Parts that were too big were taken out before measuring"
           ],
-          "answer": "Parts above the limit were sorted out before measuring",
+          "answer": "Parts that were too big were taken out before measuring",
           "why": "A process does not know where the limit is: sizes tail off slowly, with fewer and fewer parts further out. If it stops exactly at the limit, someone took the rest out. Do not work out a capability from such data, because it shows a better process than you have."
         },
         {
@@ -2088,15 +2088,15 @@ export default {
           "why": "The customer gets all the parts, also those made after a changeover or from another lot. That difference shows only in the spread over the whole period. If you take groups made right after each other you miss it: that is what Cpk does."
         },
         {
-          "q": "A diameter has an upper limit of 10.30 mm and a lower limit of 9.70 mm. The process averages 10.10 mm. Cpk divides a certain distance by three times the short-term sigma. Which distance?",
+          "q": "A shaft may be 9.70 to 10.30 mm thick. On average it is 10.10 mm. The figure Cpk says how much room there is to a limit, compared with the spread. Which distance do you use?",
           "hint": "Cpk looks at the side where things go wrong first. Which limit is that with this mean?",
           "options": [
-            "0.60 mm, the whole spec width",
-            "0.40 mm, the distance to the lower limit",
-            "0.20 mm, the distance to the nearest limit",
-            "0.10 mm, half the distance to the mean"
+            "0.60 mm, from one limit to the other",
+            "0.40 mm, from the average to the lower limit",
+            "0.20 mm, from the average to the upper limit",
+            "0.10 mm, from the average to the middle"
           ],
-          "answer": "0.20 mm, the distance to the nearest limit",
+          "answer": "0.20 mm, from the average to the upper limit",
           "why": "The upper limit is the closest: 10.30 − 10.10 = 0.20 mm. That is where it goes wrong first if the process shifts, so that side sets the figure. If you move the mean to the middle, 10.00, Cpk rises without any change in the spread."
         },
         {
@@ -2212,15 +2212,15 @@ export default {
       "title": "Non-normal data and one-sided specs",
       "pre": [
         {
-          "q": "Flatness (how far a surface deviates from a perfect plane) has a spec of at most 0.05 mm and can never be below zero. The data is skewed: most parts near zero, a long tail upward. What about the standard Cpk calculation?",
+          "q": "A plate may be at most 0.05 mm out of flat. Most plates are close to zero, but a few are much higher. You use the usual formula (Cpk) to judge the process. What is the result worth?",
           "options": [
-            "It holds for skewed data too, as it works from the mean and σ",
-            "It underestimates the capability of skewed data, so that is on the safe side",
-            "It can mislead, as it assumes a normal distribution",
-            "No capability index exists for flatness"
+            "It is right, because the formula uses the average",
+            "It is too strict, so you are on the safe side",
+            "It can mislead, because the formula expects a bell shape",
+            "It is usable, because most plates are close to zero"
           ],
-          "answer": "It can mislead, as it assumes a normal distribution",
-          "why": "The calculation acts as if the readings form a neat bell, with equal tails on both sides. Here the long tail is on the side of the limit. So usually more parts fall outside than the figure promises: that is not the safe side."
+          "answer": "It can mislead, because the formula expects a bell shape",
+          "why": "The formula acts as if the readings form a neat bell, with equal tails on both sides. Here the long tail is on the side of the limit. So usually more plates fall outside than the figure promises: that is not the safe side."
         }
       ],
       "parts": [
@@ -2569,15 +2569,15 @@ export default {
           "why": "A part close to the limit is accepted, but it often fits or works less well than one on target. Cpm shows that, Cp does not. The spread is already small here, so moving the mean is enough."
         },
         {
-          "q": "A customer demands that in the long run, too, four standard deviations (4σ) fit between the mean and the limit. A supplier calls its process “five sigma”: five fit now. You assume the mean will in time shift 1.5σ towards the limit. Does it meet the demand?",
+          "q": "A customer demands that in the long run 4σ (four standard deviations) still fit between the mean and the limit. At your supplier it is 5σ now, but its mean will later shift 1.5σ towards the limit. Does it meet the demand?",
           "options": [
-            "Yes: five is more than four, and the shift does not affect the customer",
-            "No: after the shift 3.5σ is left, and that is less than four",
-            "Yes: the mean shifts, and then there is 6.5σ to the limit",
-            "No: with an assumption about the long run you cannot say anything"
+            "Yes: 5σ is well over the customer’s 4σ",
+            "No: after the shift 3.5σ is left",
+            "Yes: after the shift 6.5σ is left",
+            "No: with a shifting mean you cannot say anything"
           ],
-          "answer": "No: after the shift 3.5σ is left, and that is less than four",
-          "why": "“Five sigma” sounds roomy, but it holds for the short term. After the shift 3.5σ is left, and that is too little. As a Ppk: about 1.2 where 1.33 is needed. So ask whether a slogan is about the short or the long term."
+          "answer": "No: after the shift 3.5σ is left",
+          "why": "The supplier’s “five sigma” holds for the short term. After the shift 3.5σ is left, and that is too little. As a Ppk: about 1.2 where 1.33 is needed. So ask whether such a number is about the short or the long term."
         },
         {
           "q": "A tool makes holes and wears as planned; it is changed after 500 parts. A supplier measures 30 parts in a row, and they fit well within the requirements. What is the main objection to that result?",
@@ -2680,14 +2680,14 @@ export default {
       "title": "SPC at the machine: what, who and how often",
       "pre": [
         {
-          "q": "A gauge has time for 10 measurements an hour. Plan A is one subgroup of 10 parts, once an hour. Plan B is subgroups of 2 parts, five times an hour. Which plan usually spots a process that starts to drift sooner?",
+          "q": "You can measure 10 parts an hour. Plan A measures 10 at a time, once an hour. Plan B measures 2 at a time, five times an hour. Which plan usually shows you sooner that the process is slowly shifting?",
           "options": [
-            "Plan A, since 10 parts at a time give a more exact picture of the process",
-            "Plan B, since looking more often finds a change sooner, even with fewer parts",
-            "Both find it at about the same time, because both plans measure 10 parts an hour",
-            "Neither plan shows a drift reliably unless far more than 10 parts an hour are measured"
+            "Plan A, because 10 parts at a time give a better picture",
+            "Plan B, because you look more often, though at fewer parts",
+            "Both as fast, because it is 10 parts an hour",
+            "Neither, because 10 parts an hour is too few"
           ],
-          "answer": "Plan B, since looking more often finds a change sooner, even with fewer parts",
+          "answer": "Plan B, because you look more often, though at fewer parts",
           "why": "A drift is found at the next check after it starts, so more frequent checks catch it sooner. Small subgroups taken often usually beat big ones taken rarely, because fewer parts are at risk between checks."
         }
       ],
@@ -2769,15 +2769,15 @@ export default {
       "said": "What engineers say: “Every four hours is 3,840 parts in quarantine when it goes wrong. Measure hourly and let the machine watch the cushion.”",
       "recall": [
         {
-          "q": "A lathe is checked once an hour. The 09:00 point is inside the limits. At 10:00 a point falls outside, but the operator notes it and runs on. At 11:00 the next point is outside too, and the line is stopped. From when are the parts suspect?",
+          "q": "A lathe is checked once an hour. At 09:00 the reading is good. At 10:00 it is outside the limits, but the operator runs on. At 11:00 it is wrong again and the line stops. From when are parts suspect?",
           "options": [
-            "From 09:00, as the 10:00 point shows the change came at some moment after that check",
-            "From 10:00, as that is the first point on the chart that showed something was wrong",
-            "From 11:00, as the 10:00 point could be a one-off and it takes a second one as proof",
-            "From 09:30, halfway to the first signal, as that is when the change most likely began"
+            "From 09:00, as it went wrong somewhere after that",
+            "From 10:00, as that was the first bad reading",
+            "From 11:00, as it takes a second reading as proof",
+            "From 09:30, halfway between the good and the bad reading"
           ],
-          "answer": "From 09:00, as the 10:00 point shows the change came at some moment after that check",
-          "why": "The 10:00 point was already a signal: the process changed somewhere between 09:00 and 10:00. The 09:00 point was the last good one, so every part from then on is held. Running on after 10:00 only grows the pile. One point outside the limits is signal enough, and a midpoint is a guess that lets bad parts go."
+          "answer": "From 09:00, as it went wrong somewhere after that",
+          "why": "The 10:00 reading was already a signal: the process changed somewhere between 09:00 and 10:00. The 09:00 reading was the last good one, so you hold the parts from then on. Starting halfway is a guess that can let bad parts through. One reading outside the limits is enough to stop."
         },
         {
           "q": "You measure a characteristic on the product once it is finished. A process parameter you set on the machine, so there you can step in before there is a bad part. Which of these is a process parameter?",
@@ -3345,15 +3345,15 @@ export default {
       "title": "Running an SPC programme",
       "pre": [
         {
-          "q": "A plant has 120 control charts. An audit shows that over three months only 9% of signals have a recorded reaction. What is the best first step?",
+          "q": "A plant has 120 control charts. In three months, for just 9% of the signals someone wrote down what was done. What is the best first step?",
           "options": [
-            "Add a second auditor who checks all 120 charts every single week",
-            "Recalculate all the control limits so that far fewer signals occur at all",
-            "Replace all the paper charts with new SPC software at every line",
-            "Keep the charts that matter and make each signal end in a note"
+            "A second checker who goes through the 120 charts weekly",
+            "Set the limits wider, so that fewer signals come",
+            "Train the operators in reading control charts well",
+            "Keep the useful charts, and note what is done at a signal"
           ],
-          "answer": "Keep the charts that matter and make each signal end in a note",
-          "why": "With 120 charts there are more signals than anyone can look into, so people learn to ignore them. With fewer charts each signal can get attention. Software or an extra auditor makes more signals visible but does not solve any."
+          "answer": "Keep the useful charts, and note what is done at a signal",
+          "why": "With 120 charts there are more signals than anyone can look into, so people learn to ignore them. With fewer charts a signal does get attention. Training or an extra checker makes signals easier to spot, but nobody has the time to solve them. Wider limits hide real problems."
         }
       ],
       "parts": [

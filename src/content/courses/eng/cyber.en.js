@@ -119,16 +119,16 @@ export default {
           "why": "The data is still there, but nobody can get at it, and so the work stops. That is availability. Confidentiality is hit if someone can read the orders, integrity if someone changes them unnoticed. In a plant standing still is often what costs most, so talks about security usually start there."
         },
         {
-          "q": "A vendor offers a monitoring service for the plant at a yearly price far below the damage of one ransomware stop. A colleague says: “Then it pays for itself.” What is the right reply?",
+          "q": "A supplier offers a monitoring service against hackers. The yearly price is far below the damage of one big attack. A colleague says: “Then it pays for itself.” What do you answer?",
           "options": [
-            "Agreed: one stop costs far more than the service, so it saves money",
-            "Agreed: the service takes away the expected yearly loss, which is far larger than its price",
-            "Not yet: it pays if it takes more off the expected yearly loss than it costs",
-            "Not yet: it pays once the plant has had a stop that the service would have prevented"
+            "Right, because one attack costs far more than the service",
+            "Right, because with that service no attack will come",
+            "That depends on how much damage a year the service saves",
+            "You will know once there has been an attack"
           ],
-          "answer": "Not yet: it pays if it takes more off the expected yearly loss than it costs",
+          "answer": "That depends on how much damage a year the service saves",
           "hint": "What is different about the plant’s risk once the service is running?",
-          "why": "The price is set against what the measure takes off the expected loss (chance times damage per year), not against the damage of one stop. A service that hardly changes chance or damage can cost more than it saves, however large one stop is."
+          "why": "Compare the price with what the service takes off the expected loss: the chance times the damage per year. If the service changes little about the chance or the damage, it costs more than it brings, however expensive one attack is."
         },
         {
           "q": "A server in the plant has a known flaw that has not been fixed for two years. What do you call that flaw?",
@@ -369,20 +369,20 @@ export default {
           "why": "Every minute counts. IT can end your sessions, check login attempts and warn colleagues. Changing it yourself leaves the rest open."
         },
         {
-          "q": "Which of these are signs of a phishing email? Select all that apply.",
+          "q": "You get an unexpected mail. Which things point to phishing, so to a scammer who wants you to do something? Select all that apply.",
           "kind": "all",
           "options": [
-            "It pushes you to act today, before you can check",
-            "It is an email from a colleague about the meeting you both attended this morning",
-            "The sender address is almost, but not quite, the real supplier’s",
-            "The link’s real address differs from the text shown"
+            "You have to do something today",
+            "The mail is about this morning’s meeting",
+            "The sender’s address is not quite right",
+            "The link goes to another address than it shows"
           ],
           "answers": [
-            "It pushes you to act today, before you can check",
-            "The sender address is almost, but not quite, the real supplier’s",
-            "The link’s real address differs from the text shown"
+            "You have to do something today",
+            "The sender’s address is not quite right",
+            "The link goes to another address than it shows"
           ],
-          "why": "Urgency, a nearly right sender and a link that leads elsewhere are the classic signs. A mail about something you know happened is not suspicious by itself."
+          "why": "Urgency, a nearly right sender and a link that leads elsewhere are the classic signs. A mail about a meeting you attended yourself is not suspicious in itself."
         },
         {
           "q": "Attackers try to fool you in different ways. Which name fits each situation best?",
@@ -1036,15 +1036,15 @@ export default {
           "why": "The supplier makes the PLCs, screens and software, and must make sure there are no holes in them. The plant is the owner, and an integrator builds the parts into a line. The standard is not a law, so the supplier does not check anyone on behalf of the government either."
         },
         {
-          "q": "A line from 2012 has HMIs on Windows 7, for which free support ended in January 2020. The line must run until 2032. What does that mean for its security?",
+          "q": "The screens that operators use to run a line work on Windows 7. Free updates for it stopped in 2020. The line has to last until 2032. What does that mean for its security?",
           "options": [
-            "It runs for years without free updates, so shielding with zones and firewalls matters even more",
-            "Nothing special: an HMI on old Windows is not a security target for attackers",
-            "The line must be replaced at once, because Windows 7 may not legally run any more in a production line",
-            "The supplier of the line has to keep the Windows 7 HMIs up to date"
+            "The line must be shielded extra well from other networks",
+            "Little: an old system is no target for attackers",
+            "The line must stop, because Windows 7 is forbidden",
+            "The supplier of the line must update Windows 7"
           ],
-          "answer": "It runs for years without free updates, so shielding with zones and firewalls matters even more",
-          "why": "After the end of support the flaws that are found stay open. In OT you often cannot replace the HMI quickly, so shielding the line becomes the main defence."
+          "answer": "The line must be shielded extra well from other networks",
+          "why": "New holes are no longer closed. In a plant you often cannot replace such screens quickly. Then shielding becomes the main defence: the line in its own part of the network, with a firewall in front."
         },
         {
           hint: 'Why would the builders of a castle add a moat and a keep, instead of only making the wall higher?',
@@ -1459,7 +1459,7 @@ export default {
       "recall": [
         {
           hint: 'The supplier states this number before the component is in your plant. What can the supplier know at that moment, and what not?',
-          "q": "A supplier says that its PLC can handle security level 2. The IEC 62443 standard calls that the capability level (SL-C). What do you then know about your installation?",
+          "q": "A supplier says that its machine controller (PLC) can handle security level 2. The IEC 62443 standard calls that the capability level (SL-C). What do you then know about your installation?",
           "options": [
             "Which level your part of the network really reaches now",
             "How many attacks on the installation it stops a year",
@@ -1493,15 +1493,15 @@ export default {
           "why": "Level 2 is the first step above a mistake: someone really wants to get in, but uses ordinary tools and knows little about plants. If he knows the technology of the plant, you are at level 3. If he also has a great deal of money and time, like a state, it is level 4."
         },
         {
-          "q": "A supplier says: “Our PLC is certified for security level 2, so your zone now reaches level 2 as well.” What is wrong with that?",
+          "q": "A supplier says: “Our machine controller is certified for security level 2, so your part of the network now reaches level 2 as well.” What is wrong with that?",
           "options": [
-            "PLCs cannot be certified under IEC 62443",
-            "What one component can do is not yet what the whole zone reaches",
-            "A PLC is outside IEC 62443: the standard is about zones and conduits",
-            "Level 2 is too low for a zone in a plant"
+            "A supplier may not judge a product of its own",
+            "One component does not speak for the whole part",
+            "The standard is for networks and not for devices",
+            "The controller has to be tested again at your plant"
           ],
-          "answer": "What one component can do is not yet what the whole zone reaches",
-          "why": "The PLC is one device. Whether the whole part of the network reaches level 2 also depends on the other devices, the passages and the settings. A certified PLC that still has its default password hardly stops an attacker."
+          "answer": "One component does not speak for the whole part",
+          "why": "The controller (PLC) is one device, and its certificate may well be right. Whether the whole part of the network, a zone, reaches level 2 also depends on the other devices, the passages and the settings. A certified PLC that still has its default password hardly stops an attacker."
         },
         {
           "q": "A plant chooses for each part of its network how strongly it must be secured: from 1 (against mistakes) to 4 (against attackers with very large means). What is sensible? Select all that apply.",
@@ -2862,15 +2862,15 @@ export default {
           "why": "Containing means making sure the attack gets no further. With the connection closed, the malware cannot move from the office to the machines. A contact list is made beforehand, a review is held afterwards, and next year’s antivirus does not help today."
         },
         {
-          "q": "Ransomware spreads through a plant’s PCs. Why does detecting it after two hours instead of ten hours cut the recovery work?",
+          "q": "Ransomware spreads through a plant’s PCs. Why does it save a lot of recovery work if you find out after two hours and not after ten?",
           "options": [
-            "Fewer PCs are infected by then, so fewer have to be rebuilt",
-            "The ransom is lower when the ransomware is detected early",
-            "A PC takes less time to rebuild when it is found early, as the damage is smaller",
-            "The insurer then rebuilds the infected PCs for the plant"
+            "Fewer PCs are infected by then",
+            "The ransom for a plant is lower by then",
+            "An infected PC then needs less recovery work",
+            "The insurer then pays for the recovery work"
           ],
-          "answer": "Fewer PCs are infected by then, so fewer have to be rebuilt",
-          "why": "Every hour the malware spreads to more PCs, and each one needs recovery work. Early detection keeps the number of infected machines small."
+          "answer": "Fewer PCs are infected by then",
+          "why": "Every hour more PCs get infected, and each one needs recovery work. Finding out early keeps the number small. One infected PC takes just as much work, early or late."
         },
         {
           "q": "A PC in the planning office turns out to have a virus. A colleague wants to switch it off at once. Why do you say: leave it on?",

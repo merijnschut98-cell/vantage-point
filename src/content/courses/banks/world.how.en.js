@@ -450,7 +450,7 @@ export default {
       source: { lesson: 'world.how.gps', quote: 'Under an open sky a phone is usually within about 5 metres' },
       kind: 'mc',
       q: 'Your neighbour thinks your fence is 30 centimetres over the boundary. You want to check that with the map on your phone. You are under an open sky. Does that work?',
-      options: ['Yes, satellites measure to the centimetre', 'Yes, if you just stand still there long enough', 'Yes, because there are no tall buildings around', 'No, your phone can be a few metres off'],
+      options: ['Yes, satellites measure to the centimetre', 'Yes, if you stand still for a few minutes', 'No, because without internet it cannot place you', 'No, your phone can be a few metres off'],
       answer: 'No, your phone can be a few metres off',
       why: 'Even under an open sky a phone is easily a few metres off, up to about 5 metres. That is far more than the 30 centimetres in question. For a boundary you need a surveyor.',
     },

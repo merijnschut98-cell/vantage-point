@@ -121,18 +121,18 @@ export default {
       kind: 'all',
       q: 'A team says proudly: “We merge our work into the shared code continuously.” You watch for a week. What shows you that it is not true? Select all that apply.',
       options: [
-        'They fetch the shared code each day, but their own work goes in only after weeks',
+        'Their own work joins the shared code only after weeks',
         'The tests on the shared code take six minutes',
         'New work waits separately until a tester approves it',
         'A fault in the shared code is repaired within an hour',
-        'In the week before a new version nobody may merge anything',
+        'In the week before a new version nothing may be added',
       ],
       answers: [
-        'They fetch the shared code each day, but their own work goes in only after weeks',
+        'Their own work joins the shared code only after weeks',
         'New work waits separately until a tester approves it',
-        'In the week before a new version nobody may merge anything',
+        'In the week before a new version nothing may be added',
       ],
-      why: 'The point is that your work joins the rest at least once a day. Fetching alone does not count, because the others still do not see your work. Waiting for a tester and a week’s stop save the work up. Fast tests and fast repairs are part of it.',
+      why: 'The point is that your work joins the rest at least once a day. Then the others see at once if something does not fit. Waiting for a tester and a week’s stop save the work up. Fast tests and fast repairs are part of it.',
     },
     {
       id: 'b9',

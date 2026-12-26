@@ -106,7 +106,7 @@ export default {
           why: '3.8 percent is a rise too. It comes on top of the 10.0 percent of the year before. So prices did not go back.',
         },
         {
-          q: 'In the news you hear about inflation, deflation and disinflation. What is right about prices? Choose all that apply.',
+          q: 'In the news you hear about inflation, deflation and disinflation. What is right about prices? Select all that apply.',
           kind: 'all',
           hint: 'For each line, check whether it is about how high prices are or how fast they change.',
           options: ['With deflation prices fall on average', 'With inflation of 1 percent prices fall', 'With disinflation prices rise less quickly', 'After a year of high inflation prices return by themselves'],
@@ -284,7 +284,7 @@ export default {
       ],
       practice: [
         {
-          q: 'The CPI is the figure from Statistics Netherlands (CBS) that measures inflation. Which of these items count in it? Choose all that apply.',
+          q: 'The CPI is the figure from Statistics Netherlands (CBS) that measures inflation. Which of these items count in it? Select all that apply.',
           kind: 'all',
           hint: 'For each item ask whether a household consumes something, or builds wealth or borrows.',
           options: ['The rent of a flat', 'The purchase price of a house', 'The interest on a car loan', 'A visit to the hairdresser', 'Living in your own home, counted as rent'],
@@ -558,7 +558,7 @@ export default {
       said: 'What you hear: “That 2 percent is made up. Why not just zero, or three?”',
       recall: [
         {
-          q: 'Who benefits, on average, from unexpectedly high inflation? Choose all that apply.',
+          q: 'Who benefits, on average, from unexpectedly high inflation? Select all that apply.',
           lintOk: 'offtopic false positive: plausible everyday ideas about the same question',
           kind: 'all',
           hint: 'Ask in each case: is the amount they must pay or receive already fixed in euros?',

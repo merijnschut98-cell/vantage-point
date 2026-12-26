@@ -324,7 +324,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Je neefje van zestien wil tot één uur op een feest blijven. Hij zegt tegen zijn vader: “Ik wil tot één uur blijven. Dan kan ik met de rest mee terugfietsen. Vorige keer moest ik om elf uur weg en fietste ik alleen.” Welke laatste zin maakt zijn verhaal af?',
+          q: 'Je neefje zegt tegen zijn vader: “Ik wil tot één uur op het feest blijven. Dan kan ik met de rest terugfietsen. Vorige keer moest ik om elf uur weg en fietste ik alleen.” Welke slotzin maakt zijn verhaal af?',
           hint: 'Zijn vader heeft zijn mond al open. Wat moet hij als laatste horen?',
           options: [
             '“En om elf uur wordt het daar net een beetje leuk.”',
@@ -463,7 +463,7 @@ export default {
           why: 'Eerst wat er is, dan wat het betekent, dan wat jij doet en wat hij kan doen. Begin je met de vraag, dan vraagt hij meteen: hoezo?',
         },
         {
-          q: 'Je liep een dag mee met de schoonmaak. Bij de middagronde zijn de bakken nog leeg, en jij vindt dat die ronde eruit kan. Het hoofd facilitair vraagt: “En, moet ik iets aan het rooster doen?” Wat is de beste eerste zin?',
+          q: 'Bij de middagronde van de schoonmaak zijn de bakken nog leeg. Jij vindt dat die ronde eruit kan. Het hoofd facilitair vraagt: “Moet ik iets aan het rooster doen?” Welke eerste zin geeft hem het beste antwoord?',
           kind: 'best',
           hint: 'Welk soort vraag stelt hij: wat je zag, of wat je ervan vindt?',
           options: [
@@ -656,18 +656,18 @@ export default {
           why: 'Wie, hoeveel en vanaf wanneer: daar kunnen ze over beslissen. Met een datum of een naam alleen moet de rest nog geregeld worden. Binnen drie dagen is een mooi doel, maar na hun ja weet nog niemand wat hij moet doen.',
         },
         {
-          q: 'Vorige maand vroeg het MT je om twee plekken voor het archief te vergelijken. Vandaag kom je terug, en iedereen van toen zit er weer. Wat is de beste eerste zin?',
+          q: 'Vorige maand vroeg het MT je om twee plekken voor het archief te vergelijken. Vandaag kom je terug, en iedereen van toen zit er weer. Je wilt dat ze een besluit nemen. Wat is de beste eerste zin?',
           kind: 'best',
           hint: 'Waar hebben ze een maand op gewacht?',
           options: [
             '“Jullie vroegen me vorige maand om twee plekken te vergelijken.”',
-            '“Noord is goedkoper en Zuid ligt dichterbij, dus er valt te kiezen.”',
+            '“Van de twee plekken is Noord het goedkoopst, en dat telt voor mij.”',
             '“Ik adviseer Noord, en daar heb ik vandaag jullie akkoord voor nodig.”',
-            '“Ik neem jullie kort mee in hoe ik de twee plekken heb vergeleken.”',
+            '“Welke van de twee plekken heeft na een maand jullie voorkeur?”',
           ],
           answer: '“Ik adviseer Noord, en daar heb ik vandaag jullie akkoord voor nodig.”',
           close: '“Jullie vroegen me vorige maand om twee plekken te vergelijken.”',
-          why: 'Ze weten al een maand dat er iets te kiezen valt, dus het advies kan voorop. De zin over vorige maand is beter als er nieuwe mensen aan tafel zitten: die missen anders de aanleiding. Goedkoper en dichterbij zijn je redenen voor daarna.',
+          why: 'Ze weten al een maand dat er iets te kiezen valt, dus het advies kan voorop. De zin over vorige maand is beter als er nieuwe mensen aan tafel zitten: die missen anders de aanleiding. Goedkoper is een reden, en die komt na je advies. Vraag je naar hun voorkeur, dan begint het vergelijken opnieuw.',
         },
         {
           q: 'In september keurde het MT een proef goed: ’s nachts een eigen monteur. Sindsdien hoorde het er niets meer over. Jij wilt dat ze de proef vandaag verlengen en je hebt twee minuten. Welke zinnen houd je? Kies alle juiste antwoorden.',

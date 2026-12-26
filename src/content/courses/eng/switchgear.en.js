@@ -267,10 +267,10 @@ export default {
       said: 'What engineers say: “It’s a 16 kA board on a 14 kA spot. Fine today, but one more transformer and we’re over.”',
       recall: [
         {
-          q: 'A switchgear panel can take 25 kA (25,000 amps) for one second in a short circuit. But the first peak, in a fraction of a second, is higher than the current after it. Which peak must it withstand by the standard in a 50 Hz grid?',
-          options: ['25 kA as well: the current stays the same size', 'About 12 kA: a peak lasts very briefly', 'About 250 kA: the first peak is ten times as high', 'About 63 kA: the first peak is 2.5 times as high'],
+          q: 'A switchgear panel can take 25 kA (25,000 amps) for one second in a short circuit. The very first peak is higher than that. Which peak must the panel withstand by the standard, in a 50 Hz grid?',
+          options: ['25 kA as well: the panel is tested at that for a second', 'About 35 kA: the top of AC current is 1.4 times as high', 'About 50 kA: the first peak is twice as high', 'About 63 kA: the first peak is 2.5 times as high'],
           answer: 'About 63 kA: the first peak is 2.5 times as high',
-          why: 'A short circuit starts with a spike. That is when the magnetic forces push hardest against the metal in the panel. So the standard works with 2.5 times the current that flows after it: 2.5 × 25 is about 63.',
+          why: 'A short circuit starts with a spike. That is when the magnetic forces push hardest against the metal in the panel. So the standard works with 2.5 times the current that flows after it: 2.5 × 25 is about 63. The 1.4 holds for ordinary alternating current, without that spike.',
         },
         {
           q: 'The rating plate on a switchgear panel says “rated current 630 A”. A colleague thinks this is the current the panel can take in a short circuit. What does the figure really say?',
@@ -305,7 +305,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In a neighbourhood a short circuit can become heavier than before. You check the rating plate to see if the switchgear panel can take it. Which figures are about short circuits? Choose all that apply.',
+          q: 'In a neighbourhood a short circuit can become heavier than before. You check the rating plate to see if the switchgear panel can take it. Which figures are about short circuits? Select all that apply.',
           kind: 'all',
           options: ['The highest current peak the panel can bear', 'The current that may flow day and night: 630 A', 'The largest current the circuit breaker can stop', 'The current the panel can bear for one second'],
           answers: ['The highest current peak the panel can bear', 'The largest current the circuit breaker can stop', 'The current the panel can bear for one second'],
@@ -796,7 +796,7 @@ export default {
       ],
       practice: [
         {
-          q: 'You stand in front of a switchgear panel with a technician and look at the front. What can you usually see there, without opening anything? Choose all that apply.',
+          q: 'You stand in front of a switchgear panel with a technician and look at the front. What can you usually see there, without opening anything? Select all that apply.',
           kind: 'all',
           options: ['A drawing with pointers (mimic diagram): is the switch open, closed or connected to earth', 'A map that shows where the cables lie in the street', 'A gauge that shows whether the gas is still in the panel', 'Interlocks that block a wrong action', 'A screen with the temperature inside the panel'],
           answers: ['A drawing with pointers (mimic diagram): is the switch open, closed or connected to earth', 'A gauge that shows whether the gas is still in the panel', 'Interlocks that block a wrong action'],
@@ -922,10 +922,10 @@ export default {
           why: 'Remote switching works only in secondary substations (transformer kiosks) with a motor on the switch. In the others a technician has to do it by hand. And as long as the cable is broken, there is no reserve if something else goes wrong.',
         },
         {
-          q: 'A cable has a short circuit. It feeds ten secondary substations (transformer kiosks). Each kiosk has a fault indicator: a lamp that lights up after a very large current. In kiosks 1 to 5 it is lit, in 6 to 10 it is not. Where do you look?',
+          q: 'A cable with ten transformer kiosks has a short circuit. A lamp in a kiosk lights up if a huge current has passed. In kiosks 1 to 5 it is lit, in 6 to 10 not. Where do you look?',
           options: ['In kiosk 1, where the first lamp is lit', 'In kiosk 10, at the end of the cable', 'In the cable between kiosk 5 and kiosk 6', 'In the cable between kiosk 1 and kiosk 5'],
           answer: 'In the cable between kiosk 5 and kiosk 6',
-          why: 'The large current runs from the substation to the short circuit and no further. It passed up to kiosk 5, but not kiosk 6. So the technician does not have to check every kiosk.',
+          why: 'The large current runs from the substation to the short circuit and no further. It passed up to kiosk 5, but not kiosk 6. So the technician does not have to check every kiosk. Such a lamp is called a fault indicator, and such a kiosk a secondary substation.',
         },
         {
           q: 'Twenty secondary substations (transformer kiosks) hang on one power cable. The grid operator makes just three of them suitable for remote switching. Why not all twenty?',
@@ -1097,9 +1097,9 @@ export default {
           why: 'On the battery is whatever must work in a fault: the relays (measuring boxes) that see the short circuit, the trip coils that open the circuit breaker, and the link with the control room. The transformer and the computers need far too much power or have their own supply.',
         },
         {
-          q: 'In a short circuit a relay (a small measuring box) in a substation has to open a circuit breaker through a wire. A tiny current always runs through that wire. One day the alarm goes off, although there is no short circuit. What is going on?',
+          q: 'In a short circuit a measuring box (relay) has to open a large breaker through a wire. A tiny current runs through it day and night. One day an alarm goes off, without a short circuit. What is going on?',
           hint: 'The tiny current no longer flows. What could then be wrong with the wire?',
-          options: ['The homes use too much power, so the breaker is about to open', 'The breaker has been used too often and must be replaced', 'A short circuit is coming, and the relay senses it beforehand', 'The wire is loose somewhere, so the breaker would not open'],
+          options: ['The homes use too much power for the breaker', 'The breaker has been used too often and must be replaced', 'A short circuit is coming, and the relay senses it beforehand', 'The wire is loose somewhere, so the breaker would not open'],
           answer: 'The wire is loose somewhere, so the breaker would not open',
           why: 'Otherwise you notice a loose wire when things go wrong: in a short circuit the breaker then stays closed. The tiny current no longer flows, and that sets off the alarm. So you can fix the wire in time. This is called trip circuit supervision.',
         },
@@ -1625,7 +1625,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In a short circuit the fuse closest to the fault should go first. That worked well for years. Which changes can upset that order? Choose all that apply.',
+          q: 'In a short circuit the fuse closest to the fault should go first. That worked well for years. Which changes can upset that order? Select all that apply.',
           kind: 'all',
           options: ['A blown fuse was replaced by one of the same size', 'Another source now also supplies power to the grid', 'The protection was tested and not adjusted', 'A larger fuse was fitted, because the old one kept blowing', 'An extra earth connection was added at the secondary substation'],
           answers: ['Another source now also supplies power to the grid', 'A larger fuse was fitted, because the old one kept blowing'],
@@ -1787,7 +1787,7 @@ export default {
       ],
       practice: [
         {
-          q: 'In a short circuit in a substation current flows to the fault from all sides. Which changes make that short circuit heavier? Choose all that apply.',
+          q: 'In a short circuit in a substation current flows to the fault from all sides. Which changes make that short circuit heavier? Select all that apply.',
           kind: 'all',
           options: ['A second transformer starts running beside the first', 'A cable in the neighbourhood gets a kilometre longer', 'A factory with a very large motor arrives nearby', 'A hundred new homes are connected to that cable', 'Two halves of the station are connected to each other'],
           answers: ['A second transformer starts running beside the first', 'A factory with a very large motor arrives nearby', 'Two halves of the station are connected to each other'],
@@ -1916,9 +1916,9 @@ export default {
         {
           q: 'Two rules apply to a large solar farm. If the voltage dips for a moment, it must stay on. If the link with the grid is gone altogether, it must switch off. Why are those rules opposite?',
           hint: 'What happens if all farms stop at once in a short dip? And if a cut-off piece of grid keeps running?',
-          options: ['Because one rule is for solar farms and the other for wind farms', 'Because one rule is older and has not been updated for solar farms yet', 'Because otherwise the farm earns too little money in a dip', 'Because the grid needs it in a dip, but a cut-off piece of grid is dangerous'],
-          answer: 'Because the grid needs it in a dip, but a cut-off piece of grid is dangerous',
-          why: 'If all farms go off at once in a short dip, the grid suddenly misses a lot of power. Staying on is called fault ride-through. If the link is gone, technicians think the cable is dead. In the first instant the two look alike, so the setting has to tell them apart well.',
+          options: ['In a dip the farm stays intact, without a grid it breaks down', 'In a dip power is needed, on a cut-off piece of grid it is not', 'Otherwise the farm earns too little in a short dip', 'In a dip the farm helps, on a cut-off piece of grid it is dangerous'],
+          answer: 'In a dip the farm helps, on a cut-off piece of grid it is dangerous',
+          why: 'If all farms go off at once in a short dip, the grid suddenly misses a lot of power. Staying on is called fault ride-through. If the link is gone, technicians think the cable is dead, while the farm keeps it live. So the rules protect the grid and the people, not the farm itself.',
         },
         {
           q: 'A solar farm is connected to a power cable. An engineer looks into what can go wrong in a fault. Which explanation goes with which term?',

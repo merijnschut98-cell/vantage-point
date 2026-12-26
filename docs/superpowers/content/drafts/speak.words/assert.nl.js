@@ -493,16 +493,16 @@ export default {
           why: 'Een compliment verandert niets aan april. Neemt Lisa werk over, dan schuift er iets en kun je praten. Schuift het rapport naar juni, dan is je reden weg.',
         },
         {
-          q: 'Een collega vroeg je een paar keer om een extra analyse. Je zei nee, omdat het verzamelen van de data twee dagen kost. Nu blijkt dat de data er al is, dus je wilt het toch doen. Hij mag alleen niet leren dat aandringen bij jou helpt. Wat zeg je?',
+          q: 'Je zei nee tegen een extra analyse, want data verzamelen kost twee dagen. Je collega bleef het vragen. Nu blijkt de data er al te zijn, dus je doet het. Hij mag niet denken dat aandringen helpt. Wat zeg je?',
           hint: 'Wat leert hij van jouw zin voor de volgende keer dat jij nee zegt?',
           options: [
-            '“De data is er al, dat wist ik niet. Dan doe ik de analyse, en heb je hem donderdag.”',
-            '“Vooruit dan, omdat jij het bent. Maar dit is echt de laatste keer dat ik dit zo doe.”',
-            '“Oké, je hebt gewonnen. Ik had er ook niet zo moeilijk over moeten doen, sorry.”',
-            '“Goed, ik doe het toch. Je hebt het nu een paar keer gevraagd, dus het zal nodig zijn.”',
+            '“De data is er al, dat wist ik niet. Dan doe ik het.”',
+            '“Ik heb er nog eens over nagedacht. Goed, ik doe het.”',
+            '“Oké, je had gelijk. Sorry dat ik eerst nee zei.”',
+            '“Goed, ik doe het. Maar dit is echt de laatste keer.”',
           ],
-          answer: '“De data is er al, dat wist ik niet. Dan doe ik de analyse, en heb je hem donderdag.”',
-          why: 'Hij hoort dat een feit je antwoord veranderde. Zeg je dat hij het vaak genoeg vroeg, dan leert hij dat aandringen bij jou werkt. En sorry hoeft niet: je eerste nee klopte met wat je toen wist.',
+          answer: '“De data is er al, dat wist ik niet. Dan doe ik het.”',
+          why: 'Hij hoort dat een feit je antwoord veranderde. Zeg je dat je er nog eens over nadacht, dan lijkt het of zijn vragen hielp. Ook met “de laatste keer” gaf je toe zonder reden. En sorry hoeft niet: je eerste nee klopte met wat je toen wist.',
         },
         {
           q: 'Je manager wil dat je een extra klant aanneemt. Je zei nee, want je week zit vol. Hij zegt: “Maar ik heb die klant beloofd dat er maandag iemand langskomt.” Wat verandert dat aan je nee?',

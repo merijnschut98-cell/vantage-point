@@ -1875,15 +1875,15 @@ export default {
         },
         {
           q: "A plan affects three departments. Before the meeting you visit each department, hear their objections and adjust the plan. What do you gain by that?",
-          hint: 'Think of a meeting where nobody is surprised. What happened before it?',
+          hint: 'When do you hear the objections now, and when would you have heard them otherwise?',
           options: [
-            "The manager no longer has to approve the plan",
-            "You need not check later whether the plan works",
-            "The decision goes quickly, and people stand behind it",
-            "You know at once what the cause of the problem is",
+            "The departments then agree with the whole of the plan",
+            "The plan is then so good that a trial is not needed",
+            "The decision comes faster, as nobody gets a surprise",
+            "The meeting can be dropped, as people know the plan",
           ],
-          answer: "The decision goes quickly, and people stand behind it",
-          why: "Objections come up while you can still change the plan. In the meeting nobody is surprised and the decision can be made quickly. The Japanese name is nemawashi: loosening the soil around the roots of a tree before you move it.",
+          answer: "The decision comes faster, as nobody gets a surprise",
+          why: "Objections come up while you can still change the plan. The departments do not have to agree with everything, and the decision is still made in the meeting. But you will hear no new objections there. The Japanese name is nemawashi: loosening the soil around the roots of a tree before you move it.",
         },
         {
           q: "Too many parts from a plant are defective. A team works this out on one sheet. Which sentence belongs in which box?",

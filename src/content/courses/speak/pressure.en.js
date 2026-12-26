@@ -336,7 +336,7 @@ export default {
    "said": "What an experienced trainer might tell you: “Learn your first sentence. You already know the rest.”",
    "recall": [
     {
-     "q": "You’re asking twelve drivers to choose one place for lost property together. You want a first sentence that is easy to say, and that tells them what will be different. Which ones work? Pick every correct answer.",
+     "q": "You’re asking twelve drivers to choose one place for lost property together. You want a first sentence that is easy to say, and that tells them what will be different. Which ones work? Select all that apply.",
      "kind": "all",
      "hint": "Say them out loud, in one breath. What do you picture?",
      "options": [
@@ -593,15 +593,15 @@ export default {
      "why": "Now they can choose, even if they missed part of your story. Looking up where you were is fine when there is time, but here your last minute goes on turning pages. And with the start of the story they still don’t know what you are asking."
     },
     {
-     "q": "In a furniture factory some of the cupboards go through the paint shop twice. The finance director asks how many that is per week. This morning you knew. It’s in the folder in front of you. She is taking notes and needs it now. What do you say?",
+     "q": "The finance director asks how many cupboards a week go through the paint shop twice. This morning you knew. It’s somewhere in the folder in front of you. She is taking notes and needs it now. What do you say?",
      "hint": "What does she write down, and will it still be right later?",
      "options": [
       "“About forty, I think. It might be a few more or fewer.”",
       "“I’ll email it this afternoon. Then you know it’s right.”",
-      "“Let me look that up. It’s here in my folder.”",
+      "“One moment, and I’ll give you the right figure.”",
       "“What matters to me now is the cause, not the number.”"
      ],
-     "answer": "“Let me look that up. It’s here in my folder.”",
+     "answer": "“One moment, and I’ll give you the right figure.”",
      "why": "Ten seconds of turning pages, and she has the right figure. Emailing it is careful, but why wait for something that is in front of you? “About forty” sounds cautious, and still she writes down 40."
     },
     {
@@ -663,7 +663,7 @@ export default {
      "why": "He keeps the penguin at the bar, and meanwhile he looks for the punchline. Starting all over can help too, but then he’ll soon be stuck in exactly the same spot. The punchline was never found."
     },
     {
-     "q": "Some colleagues prepare a sentence for when they lose their thread during a presentation. Which sentences let them carry on well? Choose all that apply.",
+     "q": "Some colleagues prepare a sentence for when they lose their thread during a presentation. Which sentences let them carry on well? Select all that apply.",
      "kind": "all",
      "hint": "Say the sentence out loud. Does the room know afterwards that you’ll go on?",
      "options": [
@@ -861,7 +861,7 @@ export default {
      "why": "If the update disappoints, you’ll be back next week. By then the client has chosen. It’s true that the management team decides about your project, and for that very reason they already know you. Equal shares sound fair, but then the heaviest moment gets too little."
     },
     {
-     "q": "In twenty minutes you meet a new client. You want to ask if you may come and watch for a morning. You write out word for word just the sentences you are sure to say that way. Which are those? Pick every correct answer.",
+     "q": "In twenty minutes you meet a new client. You want to ask if you may come and watch for a morning. You write out word for word just the sentences you are sure to say that way. Which are those? Select all that apply.",
      "kind": "all",
      "hint": "For which sentences do you not want to have to search?",
      "options": [
@@ -878,15 +878,15 @@ export default {
      "why": "Your first sentence and your request will certainly come, and there you don’t want to search. You don’t know if or how he will ask about the price, so just remember the figure. Your explanation depends on what he wants to know. And a joke read out isn’t funny."
     },
     {
-     "q": "The management meeting ran over. In eight minutes you have the client. You still owe the director a figure before five, and it takes half an hour to work out. It keeps going through your head, and you want your attention on the client. What do you do?",
+     "q": "In eight minutes you have a client. Before five you must send the director a figure that takes half an hour to work out. It stays on your mind, but soon the client needs your attention. What do you do?",
      "hint": "What fits in eight minutes, and what gets it out of your head?",
      "options": [
       "You start working it out, so there is less to do later on",
       "You ask the client to start half an hour later than agreed",
       "You keep it in mind and read through your first sentence",
-      "You write down that you’ll do it at three, and where to start"
+      "You write down that you will work it out at three"
      ],
-     "answer": "You write down that you’ll do it at three, and where to start",
+     "answer": "You write down that you will work it out at three",
      "why": "With a time and a starting point on paper you no longer have to hold on to it, and you’ll easily make five o’clock. Starting now feels useful, but you’d walk in to the client halfway through a sum. And keeping it in mind is what your head has been doing all along."
     },
     {
@@ -1745,20 +1745,20 @@ export default {
    "said": "What someone may say after a toast: “I didn’t know that about the rain. Nice that you remembered it.”",
    "recall": [
     {
-     "q": "At drinks the talk is about a fitter who is leaving. Someone points at you: “Will you say something?” You never worked with him. His shift leader, next to you, hasn’t spoken yet. The fitter should hear something that is really about him. What do you say?",
+     "q": "At drinks a fitter is saying goodbye. Someone points at you: “Will you say something?” You never worked with him. His shift leader is next to you. The fitter should hear something that really fits him. What do you say?",
      "lintOk": "absolute: spoken praise, the exaggeration is what people say at drinks",
      "hint": "Who has something to tell here?",
      "options": [
       "“For years he was there for everyone who works here.”",
       "“I don’t know him that well, but I’ll do my best.”",
       "“You’re his shift leader, you know him. Will you start?”",
-      "“His shift leader says that he was never once late.”"
+      "“I hear he was a really nice colleague. Cheers!”"
      ],
      "answer": "“You’re his shift leader, you know him. Will you start?”",
-     "why": "The shift leader has the moments you lack, and he is right there. That the fitter was there for everyone, you never saw. Pass on what the shift leader knows and you skip him. And doing your best is kind, but you have nothing to tell."
+     "why": "The shift leader has the moments you lack, and he is right there. That the fitter was there for everyone, you never saw. And “a nice colleague” is something you can say of anyone, so it is not really about him. Doing your best is kind, but you have nothing to tell."
     },
     {
-     "q": "Your colleague Wim is leaving and you say something about him. You want to tell about a moment you had with him yourself. Which sentences do that? Pick all that apply.",
+     "q": "Your colleague Wim is leaving and you say something about him. You want to tell about a moment you had with him yourself. Which sentences do that? Select all that apply.",
      "lintOk": "absolute and offtopic: a quality is what people say at a farewell, and the lesson is that it is no moment",
      "kind": "all",
      "hint": "Can you picture it: who, where, what did he do?",
@@ -1945,7 +1945,7 @@ export default {
      "why": "“Staff, yes” shows what you heard without saying he is right. With “True” you say yes first and the opposite next. The rota is an answer, but he can’t tell that his worry arrived."
     },
     {
-     "q": "Halfway through your story Carla asks: “Does this also go for the chilled boxes?” They were not in the trial, and you don’t know how they would do. You want to test them in March. Which replies give her an answer straight away? Pick every correct one.",
+     "q": "Halfway through your story Carla asks: “Does this also go for the chilled boxes?” They were not in the trial, and you don’t know how they would do. You want to test them in March. Which replies give her an answer straight away? Select all that apply.",
      "kind": "all",
      "hint": "After the second sentence, does she know where she stands?",
      "options": [
@@ -2192,7 +2192,7 @@ export default {
      "why": "He knows you have a little more and the ink comes next. That he is talking over you is true, but then it is about him. “The whole story” asks far more than a sentence, and he won’t wait it out."
     },
     {
-     "q": "You are explaining to Petra, the director, why Friday orders leave late, and people keep cutting in. In which cases do you give the floor away on purpose? Pick every correct one.",
+     "q": "You are explaining to Petra, the director, why Friday orders leave late, and people keep cutting in. In which cases do you give the floor away on purpose? Select all that apply.",
      "kind": "all",
      "hint": "Ask of each case: can this wait until your sentence is done?",
      "options": [
@@ -2441,7 +2441,7 @@ export default {
    "said": "What a shift lead may say later: “I was winding you up with that question, and you just answered it.”",
    "recall": [
     {
-     "q": "You are with the morning shift at the auction. Some questions have a claim hidden in them that you should not just swallow. Which questions? Choose all that apply.",
+     "q": "You are with the morning shift at the auction. Some questions have a claim hidden in them that you should not just swallow. Which questions? Select all that apply.",
      "kind": "all",
      "hint": "Put “is that so?” after each question and see where it means something.",
      "options": [
@@ -2691,7 +2691,7 @@ export default {
    "said": "What their own expert may say afterwards: “Three times you said you didn’t know something. That’s why I believe the rest.”",
    "recall": [
     {
-     "q": "For three nights you read the meters of every district. Only the one in West was 12 percent higher each time. West also has the oldest pipes. Which endings may follow “we can see”? Pick every correct one.",
+     "q": "For three nights you read the meters of every district. Only the one in West was 12 percent higher each time. West also has the oldest pipes. Which endings may follow “we can see”? Select all that apply.",
      "kind": "all",
      "hint": "What was really on the meters, and what has someone thought on top of it?",
      "options": [
@@ -2941,7 +2941,7 @@ export default {
      "why": "You can check those figures, and they are about exactly this: whether Friday is the worst day. “Head already at the weekend” is a possible reason. “An extra engineer” is yet another claim."
     },
     {
-     "q": "You think fuses need a fixed place in every van. Which sentences are evidence Arjan can check for himself? Choose all the correct answers.",
+     "q": "You think fuses need a fixed place in every van. Which sentences are evidence Arjan can check for himself? Select all that apply.",
      "kind": "all",
      "hint": "Suppose he says: “Show me.” With which sentences can you then show or point at something?",
      "options": [
@@ -3373,7 +3373,7 @@ export default {
      "why": "He is right, and your trial can take it: you ask nothing of the other three. So don’t claim how things are there either. Counting for a month first sounds careful, but it puts your trial on hold. It is needed once you want to bring it in everywhere."
     },
     {
-     "q": "Your proposal means the hospital kitchen has to work differently. Yvonne, who runs it, says: “Then I have to rearrange the whole cold store.” That is true. Which sentences really say she is right? Choose all the correct answers.",
+     "q": "Your proposal means the hospital kitchen has to work differently. Yvonne, who runs it, says: “Then I have to rearrange the whole cold store.” That is true. Which sentences really say she is right? Select all that apply.",
      "kind": "all",
      "hint": "With which sentence can she think: he heard it, the way I said it?",
      "options": [
@@ -3579,7 +3579,7 @@ export default {
    "said": "What a client might say months later: “You disagreed with me, and I could just stay in my chair.”",
    "recall": [
     {
-     "q": "You advise putting someone at the cardboard bin on Saturdays, because visitors throw other waste in it. What would be a good reason for you to change that advice? Choose all that apply.",
+     "q": "You advise putting someone at the cardboard bin on Saturdays, because visitors throw other waste in it. What would be a good reason for you to change that advice? Select all that apply.",
      "kind": "all",
      "hint": "Which ones can you check, and which really touch the reason for your advice?",
      "options": [
@@ -3635,7 +3635,7 @@ export default {
      "why": "It wasn’t the visitors, so someone watching won’t solve it. You say that your advice changes, and what you want to do now. A long apology doesn’t help her. And you change because of what has come out, not because she sees it that way."
     },
     {
-     "q": "Ingrid wants your draft report changed. Which wishes can you grant without taking out anything true? Choose all the correct answers.",
+     "q": "Ingrid wants your draft report changed. Which wishes can you grant without taking out anything true? Select all that apply.",
      "kind": "all",
      "hint": "After the change, does a reader still know what happened and how often?",
      "options": [

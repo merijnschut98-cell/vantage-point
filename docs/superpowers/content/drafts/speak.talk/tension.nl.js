@@ -597,7 +597,7 @@ export default {
           why: 'Dit is een dreiging, en dan is kalmeren niet meer jouw taak. Na een pauze van tien minuten staat de ander nog steeds op dezelfde parkeerplaats.',
         },
         {
-          q: 'Twee planners ruziën over het rooster. Dan zegt Ruben: “Prima, maak jij het maar, ik bemoei me er niet meer mee.” Zijn collega wil al ja zeggen. Wat is jouw beste zin?',
+          q: 'Twee planners ruziën over het rooster. Ruben zegt: “Prima, maak jij het maar, ik bemoei me er niet meer mee.” Zijn collega wil al ja zeggen. Wat is de beste zin om tot een rooster voor allebei te komen?',
           kind: 'best',
           hint: 'Heeft Ruben iets opgelost, of is hij gestopt?',
           options: [
@@ -804,16 +804,16 @@ export default {
           why: 'Er staat een dag, een actie van jou en wanneer hij antwoord krijgt. Een snelle scanner beloof je niet, daar ga je niet over. “Ooit” is weggooien.',
         },
         {
-          q: 'Je overleg gaat over welke kisten het eerst het depot uit gaan. Iemand begon over iets anders, en je zei dat het telt en wanneer het aan de beurt komt. Nu is het stil. Je wilt dat het weer over de kisten gaat. Wat zeg je?',
+          q: 'Je overleg gaat over welke kisten het eerst weg moeten. Iemand begon over iets anders, en je zei wanneer dat aan de beurt komt. Nu is het stil. Je wilt dat het weer over de kisten gaat. Wat zeg je?',
           hint: 'Wie praat er als jij nu niets zegt?',
           options: [
             '“Goed, laten we dan maar weer verder gaan met zijn allen.”',
             '“Zijn er nog andere punten die iemand kwijt wil?”',
             '“Evelien, welke kist moet er als eerste uit, en waarom?”',
-            '“Dan was dat het wel zo’n beetje, denk ik, of niet?”',
+            '“En dat andere punt, is dat zo voor iedereen goed geregeld?”',
           ],
           answer: '“Evelien, welke kist moet er als eerste uit, en waarom?”',
-          why: 'De vraag is terug en iemand heeft de beurt. “Verder gaan” zegt niet waarheen, en nog andere punten opent een nieuw zijspoor.',
+          why: 'De vraag is terug en iemand heeft de beurt. “Verder gaan” zegt niet waarheen. Vraag je naar het andere punt, of naar nog meer punten, dan ben je weer weg van de kisten.',
           lintOk: 'een gewoon antwoord uit de praktijk; het deelt toevallig geen woord met de les',
         },
         {
@@ -829,7 +829,7 @@ export default {
           why: 'Hij hoort dat het telt, wanneer jij het navraagt en waar het nu over gaat. Zonder dag is het punt kwijt, zonder erkenning voelt hij zich afgekapt, en “we gaan door” geeft niemand de beurt.',
         },
         {
-          q: 'Jullie overleg gaat over de sleutels. De kapotte printer heb je net geparkeerd: die bespreek je donderdag met facilitair. Jeroen begint weer: “Maar hij doet het al twee weken niet.” Hij moet merken dat je hem hoort, maar de sleutels moeten vandaag klaar. Wat is de beste reactie?',
+          q: 'Jullie overleg gaat over de sleutels. De kapotte printer bespreek je donderdag, zei je net. Jeroen begint weer: “Maar hij doet het al twee weken niet.” Hij moet zich gehoord voelen. Wat is de beste reactie?',
           kind: 'best',
           hint: 'Wat is er nieuw in zijn tweede zin?',
           options: [

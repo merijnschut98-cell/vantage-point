@@ -353,7 +353,7 @@ export default {
       "said": "Wat engineers zeggen: “Het handmatige log laat de lange stops zien. De PLC laat de honderden stops van twee minuten zien die niemand opschrijft.”",
       "recall": [
         {
-          "q": "Een systeem meet bij elke stop hoelang de machine stilstaat. Pas na vijf minuten vraagt het de operator naar de reden. Deze week stond de machine 20 uur stil, maar bij maar 12 uur staat een reden. Een manager denkt aan een meetfout. Wat zeg je?",
+          "q": "Een systeem meet hoelang een machine stilstaat. Pas na vijf minuten vraagt het de operator naar de reden. Deze week stond ze 20 uur stil, waarvan 12 uur met een reden. Een manager denkt aan een meetfout. Wat zeg je?",
           "options": [
             "Klopt: de sensoren hebben de stops zonder reden niet opgepikt",
             "Klopt: van een stop zonder reden gaat ook de duur verloren",
@@ -1335,16 +1335,16 @@ export default {
           "kind": "all",
           "options": [
             "Eén tabel bevat de gebeurtenissen, zoals stops en gemaakte stuks",
-            "Rommelige tabellen zijn onschuldig zolang de grafieken er netjes uitzien",
+            "Iedere grafiek krijgt een eigen tabel met zijn cijfers",
             "Aparte tabellen beschrijven de machines, producten, datums en diensten",
             "Eén grote tabel herhaalt op de rijen de gegevens van machine en product",
-            "De grafieken zijn belangrijker dan de tabellen eronder"
+            "De cijfers van iedere maand staan in een aparte tabel"
           ],
           "answers": [
             "Eén tabel bevat de gebeurtenissen, zoals stops en gemaakte stuks",
             "Aparte tabellen beschrijven de machines, producten, datums en diensten"
           ],
-          "why": "Dit heet een sterschema: in het midden de gebeurtenissen (feitentabel), eromheen de omschrijvingen (dimensietabellen). De naam van machine 3 staat dan op één plek. In één grote tabel staat hij duizenden keren, en dan sluipen er schrijffouten in. Een rommelig model geeft ook in een mooie grafiek foute cijfers."
+          "why": "Dit heet een sterschema: in het midden de gebeurtenissen, eromheen de omschrijvingen. De naam van machine 3 staat dan op één plek. In één grote tabel staat hij duizenden keren, en dan sluipen er fouten in. Met losse tabellen per grafiek of per maand gaan cijfers uit elkaar lopen."
         },
         {
           "q": "Vijf analisten rekenden de OEE (hoe goed een machine wordt benut) elk op hun eigen manier uit. Nu ziet de fabrieksmanager in vijf rapporten vijf verschillende cijfers. Wat lost dit het best op?",

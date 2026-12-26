@@ -783,10 +783,10 @@ export default {
           why: 'Die open plek heet het normaal openpunt. Gaat er iets stuk, dan valt maar de helft van de ring uit. Daarna sluit de netbeheerder het openpunt, en krijgen de meeste huisjes stroom van de andere kant. Zou de ring altijd dicht zijn, dan viel bij één fout alles tegelijk uit.',
         },
         {
-          q: 'Een lange laagspanningskabel wordt lang niet te warm, maar klanten aan het eind klagen over flikkerend licht en apparaten die uitvallen. Wat kijk je als eerste na?',
-          options: ['Of de spanning aan het eind van de kabel te ver zakt', 'Of het netstation in de straat een kortsluiting aankan', 'Of de trafo in het netstation te zwaar belast is', 'Of er reserve is als er een kabel uitvalt'],
-          answer: 'Of de spanning aan het eind van de kabel te ver zakt',
-          why: 'Hoe langer de kabel, hoe meer spanning er onderweg verloren gaat. Aan het eind is de daling het grootst, en dat geeft vaak eerder problemen dan de stroom. De klachten zitten ook juist daar.',
+          q: 'Een lange laagspanningskabel blijft koel genoeg. Toch flikkert bij de laatste huizen het licht, en vallen er apparaten uit. Wat kijk je als eerste na?',
+          options: ['Of er op die plek genoeg spanning overblijft', 'Of het netstation in de straat een kortsluiting aankan', 'Of de trafo in het netstation te zwaar belast is', 'Of er reserve is als er een kabel uitvalt'],
+          answer: 'Of er op die plek genoeg spanning overblijft',
+          why: 'Hoe langer de kabel, hoe meer spanning er onderweg verloren gaat. Bij de laatste huizen is de daling het grootst, en dat geeft vaak eerder problemen dan de stroom. Is de trafo te zwaar belast, dan merken ook de eerste huizen dat.',
         },
         {
           q: 'Aan het eind van een lange, dunne straatkabel ontstaat kortsluiting. De zekering aan het begin hoort dan snel door te smelten, maar dat duurt hier gevaarlijk lang. Hoe komt dat?',

@@ -1358,15 +1358,15 @@ export default {
           why: 'The N stands for all the parts of the grid, the 1 for the one that fails. A cable can always break, so there must be another route for the power. That also lets you switch off a part for maintenance.',
         },
         {
-          q: 'An installation has four rectifiers, of which three are needed for the full load. What kind of set-up is that?',
+          q: 'Four rectifiers together make direct current for an installation. For the full load three of them are needed. What kind of set-up is that?',
           options: [
-            'A 3-out-of-4 set-up: one rectifier may fail',
+            'A 3-out-of-4 set-up: one of them may fail',
             'A series system: the four must work together',
-            'A 1-out-of-2 set-up with an extra spare',
-            'A set-up with no redundancy, as three are needed',
+            'A 1-out-of-2 set-up: two of them may fail',
+            'A set-up with no reserve: three are needed',
           ],
-          answer: 'A 3-out-of-4 set-up: one rectifier may fail',
-          why: 'With k-out-of-n there are n units and k are needed. With three of four, one may fail, so there is redundancy.',
+          answer: 'A 3-out-of-4 set-up: one of them may fail',
+          why: 'With k-out-of-n you have n units and k are needed. Here you have four and three are needed, so one may fail. Such a built-in reserve is called redundancy. If two fail, there is too little current.',
         },
         {
           q: 'Two pumps take power from the same cabinet and are serviced on the same day by the same technician. Which question exposes the shared causes most sharply?',

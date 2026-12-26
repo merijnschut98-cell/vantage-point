@@ -656,20 +656,20 @@ export default {
       said: 'What someone may say after a toast: “I didn’t know that about the rain. Nice that you remembered it.”',
       recall: [
         {
-          q: 'At drinks the talk is about a fitter who is leaving. Someone points at you: “Will you say something?” You never worked with him. His shift leader, next to you, hasn’t spoken yet. The fitter should hear something that is really about him. What do you say?',
+          q: 'At drinks a fitter is saying goodbye. Someone points at you: “Will you say something?” You never worked with him. His shift leader is next to you. The fitter should hear something that really fits him. What do you say?',
           lintOk: 'absolute: spoken praise, the exaggeration is what people say at drinks',
           hint: 'Who has something to tell here?',
           options: [
             '“For years he was there for everyone who works here.”',
             '“I don’t know him that well, but I’ll do my best.”',
             '“You’re his shift leader, you know him. Will you start?”',
-            '“His shift leader says that he was never once late.”',
+            '“I hear he was a really nice colleague. Cheers!”',
           ],
           answer: '“You’re his shift leader, you know him. Will you start?”',
-          why: 'The shift leader has the moments you lack, and he is right there. That the fitter was there for everyone, you never saw. Pass on what the shift leader knows and you skip him. And doing your best is kind, but you have nothing to tell.',
+          why: 'The shift leader has the moments you lack, and he is right there. That the fitter was there for everyone, you never saw. And “a nice colleague” is something you can say of anyone, so it is not really about him. Doing your best is kind, but you have nothing to tell.',
         },
         {
-          q: 'Your colleague Wim is leaving and you say something about him. You want to tell about a moment you had with him yourself. Which sentences do that? Pick all that apply.',
+          q: 'Your colleague Wim is leaving and you say something about him. You want to tell about a moment you had with him yourself. Which sentences do that? Select all that apply.',
           lintOk: 'absolute and offtopic: a quality is what people say at a farewell, and the lesson is that it is no moment',
           kind: 'all',
           hint: 'Can you picture it: who, where, what did he do?',

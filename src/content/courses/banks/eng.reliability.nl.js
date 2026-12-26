@@ -381,9 +381,9 @@ export default {
       source: { lesson: "eng.reliability.spares", quote: "Levertijd, van bestellen tot het deel op locatie is, is de grote hefboom." },
       kind: "best",
       q: "Een fabriek heeft een reservemotor van €150.000. Een zusterfabriek kan dezelfde motor binnen een dag uitlenen. Finance wil de eigen motor verkopen. Hoe beslis je het beste?",
-      options: ["Houden: de zusterfabriek kan de motor op dat moment zelf nodig hebben","Uitrekenen wat een dag wachten kost, en of lenen kan","Verkopen: lenen is goedkoper dan zelf een motor bewaren","Verkopen, en ook de andere reservedelen halveren"],
+      options: ["Houden, want de zusterfabriek kan hem dan zelf nodig hebben","Uitrekenen wat een dag wachten kost, en of lenen kan","Verkopen: lenen is goedkoper dan zelf een motor bewaren","Uitrekenen of verkoop meer oplevert dan bewaren kost"],
       answer: "Uitrekenen wat een dag wachten kost, en of lenen kan",
-      close: "Houden: de zusterfabriek kan de motor op dat moment zelf nodig hebben",
+      close: "Houden, want de zusterfabriek kan hem dan zelf nodig hebben",
       why: "Een reserve houd je als het missen ervan duurder is dan het bewaren. Kunnen lenen verandert die som, dus reken opnieuw, en kijk of de motor past en vervoerd kan worden. Houden is de goede uitkomst als één dag stilstand te duur is, of als beide motoren tegelijk nodig kunnen zijn.",
     },
     {

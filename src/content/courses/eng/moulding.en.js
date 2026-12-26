@@ -752,10 +752,10 @@ export default {
       said: 'What engineers say: “We’re cooling-limited. Take a millimetre out of that wall and we gain seconds.” (Cooling-limited: cooling, not the machine, sets the cycle.)',
       recall: [
         {
-          q: 'A new buyer sees that a mould for clothes pegs runs a cycle of half a minute and has a great many cavities. He concludes that each peg costs half a minute of press time. What do you tell him?',
-          options: ['That is right: a peg has to cool that long, however many others are moulded with it', 'More: the cavities are filled one after another, so a peg waits for the rest', 'Less: that time gives a whole shot, and the pegs that come out together share it', 'Less: the press is just busy with a peg for the short moment in which it is injected'],
-          answer: 'Less: that time gives a whole shot, and the pegs that come out together share it',
-          why: 'One cycle delivers a whole shot, with a part from each cavity, so the press time per part is only a share of the cycle. That is why output counts cycle time and cavities together.',
+          q: 'A mould for clothes pegs makes a great many pegs at once in each cycle. A cycle takes half a minute. A buyer says: “So each peg costs half a minute on the press.” What do you tell him?',
+          options: ['Right: a peg has to cool for half a minute', 'It is more: the pegs are filled one after another', 'It is less: the pegs from one cycle share that time', 'It is less: cooling does not count as press time'],
+          answer: 'It is less: the pegs from one cycle share that time',
+          why: 'In one cycle a peg comes out of each cavity of the mould. Together they take half a minute, so per peg it is just a small share. That is why you look at the cycle time and the number of cavities. Cooling does count, because the press is occupied then.',
         },
         {
           q: 'A designer puts a solid boss for a screw in a lid with a thin wall. Which part decides the cooling time of the whole part?',
@@ -1966,10 +1966,10 @@ export default {
       title: 'Defects and their causes',
       pre: [
         {
-          q: 'A part shows a small dent on the outside, right above a thick rib (a stiffening wall) on the inside. What is it called?',
-          options: ['A sink mark (a dent in the surface)', 'Flash (a thin fin at the edge)', 'A short shot (a part not completely filled)', 'A weld line (a hairline where two flows of plastic meet)'],
-          answer: 'A sink mark (a dent in the surface)',
-          why: 'A thick section keeps shrinking after the surface has set, and pulls the surface inwards.',
+          q: 'A plastic part has a small dent, right above a thick rib (a stiffening wall) on the inside. This is called a sink mark. How does it form?',
+          options: ['The thick section goes on shrinking longer than the rest', 'Plastic runs into a gap in the mould near the rib', 'The mould does not fill completely at the thick rib', 'Two flows of plastic come together at the rib'],
+          answer: 'The thick section goes on shrinking longer than the rest',
+          why: 'A thick section keeps shrinking after the surface has set, and pulls the surface inwards. Plastic in a gap gives a thin fin (flash), a mould that does not fill gives an incomplete part (short shot), and two flows give a hairline (weld line).',
         },
       ],
       parts: [
@@ -3429,10 +3429,10 @@ export default {
       said: 'What engineers say: “The mould is at 120,000 shots and hasn’t seen the toolroom. No wonder it’s flashing.”',
       recall: [
         {
-          q: 'A plant plans SMED on presses that already stand idle two days a week for lack of orders. The project lead values the saving as freed hours times the machine rate. What do you make of it?',
-          options: ['Sound, even cautious: a freed hour should be valued at the price of the parts it makes', 'Sound: a press has a cost per hour, so an hour that is freed is money in the bank', 'Shaky: hours freed on a press earn that money only if there is work to put in them', 'Empty: with idle days there is room for long changes, so short ones bring nothing'],
-          answer: 'Shaky: hours freed on a press earn that money only if there is work to put in them',
-          why: 'The machine rate values an hour of press time. A freed hour pays off when it makes parts that can be sold, or replaces overtime or an extra shift; an empty press earns nothing from it. Shorter changes can still help by making smaller batches affordable.',
+          q: 'Presses stand idle two days a week, because there are too few orders. A project lead wants faster mould changes. As the saving he counts the freed hours times the machine rate. What do you make of that?',
+          options: ['Too low: a freed hour is worth the selling price of the parts', 'Right: a press costs money per hour, so freed hours are money', 'Too rosy: freed hours earn money if there is work for them', 'Pointless: fast changes do not help when there is time left'],
+          answer: 'Too rosy: freed hours earn money if there is work for them',
+          why: 'A freed hour pays off when you make parts in it that you sell, or when it replaces overtime. An empty press earns nothing. Faster changes can still help, because smaller batches become affordable.',
         },
         {
           q: 'In a hot runner the plastic stays liquid all the way into the cavity of the mould. In a cold runner it sets in the channels along with the part. What is the main advantage of a hot runner?',

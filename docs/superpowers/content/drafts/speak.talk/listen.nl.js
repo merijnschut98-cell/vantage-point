@@ -350,7 +350,7 @@ export default {
           why: 'Een trillende stem is meer dan “best wel jammer”. Van een ramp moet hij jou weer gaan geruststellen. En dat de poster mooi is, klopt vast, maar dan doe je alsof je die stem niet hoorde.',
         },
         {
-          q: 'Een heftruckchauffeur moppert: “Elf jaar rijd ik hier. En nu vertelt een schermpje me waar ik heen moet.” Jij vindt het scherm een goed idee. Welke zinnen laten merken dat je hem snapt, zonder te doen alsof je het met hem eens bent? Kies alle juiste antwoorden.',
+          q: 'Een chauffeur moppert: “Elf jaar rijd ik hier. En nu vertelt een schermpje me waar ik heen moet.” Jij vindt dat scherm een goed idee. Welke zinnen tonen begrip en zijn ook eerlijk? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Welke zinnen kun je menen, terwijl je dat scherm toch goed vindt?',
           options: [
@@ -367,7 +367,7 @@ export default {
           why: 'Beide zinnen kijken vanaf zijn stoel, en over het scherm zeg je niets. “Je hebt gelijk” zou je niet menen. Dat het handig is voor nieuwe chauffeurs klopt wel, maar dan verdedig je het scherm al voordat hij is uitgepraat.',
         },
         {
-          q: 'Een collega: “Ik had vrijdag vrij gevraagd, voor het diploma van mijn dochter. Sta ik toch op het rooster.” Ze gooit haar tas op tafel. Jij gaat niet over het rooster. Je wilt dat ze merkt dat haar verhaal bij je aankomt. Wat is de beste eerste zin?',
+          q: 'Een collega gooit haar tas neer. “Ik had vrijdag vrij gevraagd, voor het diploma van mijn dochter. Sta ik toch op het rooster.” Jij maakt het rooster niet. Wat is de beste eerste zin om te tonen dat je haar snapt?',
           kind: 'best',
           hint: 'Eén zin zegt wat er gebeurde. Welke zegt ook waarom die tas zo hard neerkwam?',
           options: [
@@ -510,15 +510,15 @@ export default {
       said: 'Wat je kunt horen als je goed vroeg: “Nou, als je het zo vraagt…”',
       recall: [
         {
-          q: 'Een monteur maakt altijd overal grapjes over. Vandaag zegt hij alleen “oké” en “goed”. Zijn armen heeft hij over elkaar, zoals elke dag. Wat valt je op, en wat doe je ermee?',
+          q: 'Een monteur maakt altijd overal grapjes over. Vandaag zegt hij alleen “oké” en “goed”. Zijn armen heeft hij over elkaar, zoals elke dag. Wat doe je?',
           hint: 'Wat is er vandaag anders dan gisteren?',
           options: [
-            'Zijn armen: hij sluit zich voor je af, dus je houdt het vandaag maar kort',
-            'Zijn “oké”: hij is het met je eens, dus je kunt door met het plan',
-            'Zijn korte zinnen: hij is boos op je, dus je zegt meteen dat het je spijt',
-            'Dat de grapjes weg zijn: je zegt dat het je opvalt en vraagt of er iets is',
+            'Je houdt het kort, want zijn armen zijn dicht',
+            'Je gaat door met het plan, want hij zegt “oké”',
+            'Je zegt sorry, want hij is boos op je',
+            'Je vraagt of er iets is, want de grapjes zijn weg',
           ],
-          answer: 'Dat de grapjes weg zijn: je zegt dat het je opvalt en vraagt of er iets is',
+          answer: 'Je vraagt of er iets is, want de grapjes zijn weg',
           why: 'Zijn armen zitten altijd zo, dus daar valt niets aan af te lezen. De grapjes zijn wél anders. Wat het betekent, weet je nog niet: boos op jou is maar één van de mogelijkheden. Daarom vraag je het.',
         },
         {
@@ -546,18 +546,18 @@ export default {
           why: 'Drie redenen in drie weken: de datum is het punt waarschijnlijk niet. Een week vastzetten klinkt daadkrachtig, en over een week hoor je reden vier. “Je durft het niet aan” kan kloppen, maar dan gaat hij uitleggen dat hij heus wel durft.',
         },
         {
-          q: 'In een magazijn krijgt elk onderdeel een vaste plek met een label. De chef: “Mijn mensen vinden alles blind.” Jij zegt dat een invaller het straks ook kan vinden. Hij wordt stil en zegt dan: “Tja. Twintig jaar.” Welke uitleg past het beste bij wat je zag?',
+          q: 'In een magazijn krijgt elk onderdeel een vaste plek. “Mijn mensen vinden alles blind,” zegt de chef. Jij zegt dat een invaller het straks ook kan vinden. Hij wordt stil. “Tja. Twintig jaar.” Welke uitleg past daar het beste bij?',
           kind: 'best',
           hint: 'Op welk woord van jou werd hij stil?',
           options: [
-            'Dat de labels straks loslaten en niemand ze nog bijhoudt',
+            'Dat de invaller onderdelen straks op de verkeerde plek legt',
             'Dat wat zij in twintig jaar leerden straks niet meer telt',
             'Dat het werk straks langer duurt, omdat iedereen moet wennen',
-            'Dat hij na twintig jaar liever ergens anders werkt',
+            'Dat jij vindt dat zijn mensen nu te lang moeten zoeken',
           ],
           answer: 'Dat wat zij in twintig jaar leerden straks niet meer telt',
           close: 'Dat het werk straks langer duurt, omdat iedereen moet wennen',
-          why: 'Eerst de invaller, toen de stilte, toen “twintig jaar”. Dat iedereen moet wennen is een echte zorg bij labels, maar dan was hij niet stil geworden bij die invaller. Het blijft een vermoeden. Vraag dus: “Speelt het mee dat iedereen het straks kan?”',
+          why: 'Eerst de invaller, toen de stilte, toen “twintig jaar”. Is hij bang voor rommel of voor het wennen, dan hoeft hij niet over die twintig jaar te beginnen. En over zoeken zei jij niets. Het blijft een vermoeden. Vraag dus: “Speelt het mee dat iedereen het straks kan?”',
         },
         {
           q: 'Overleg met zes mensen. Je vraagt een collega naar haar deel van het plan. “Ik heb thuis even andere dingen aan mijn hoofd.” Ze kijkt naar haar handen. Haar deel kan tot morgen wachten. Je wilt haar niet in verlegenheid brengen. Wat zeg je?',
@@ -572,7 +572,7 @@ export default {
           why: 'Zij kan verder zonder iets uit te leggen, en straks kiest ze zelf wat ze vertelt. “Wil je ons vertellen wat er is?” is lief bedoeld, maar nu wachten er vijf anderen op het antwoord. Dan is nee zeggen best moeilijk.',
         },
         {
-          q: 'Je stelt voor dat monteurs hun fouten op een lijst schrijven, om ervan te leren. Een monteur zegt: “Dan weet straks iedereen dat ik het was.” Wie de lijst mag lezen, beslis jij niet. Met welke zinnen neem je zijn zorg serieus en blijf je eerlijk? Kies alle juiste antwoorden.',
+          q: 'Jij wilt dat monteurs hun fouten opschrijven. Een monteur zegt: “Dan weet iedereen dat ik het was.” Wie dat mag lezen, beslis jij niet. Met welke zinnen neem je hem serieus en blijf je eerlijk? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Streep eerst weg wat je niet waar kunt maken.',
           options: [
@@ -604,7 +604,7 @@ export default {
           why: 'Eerst kijken wat het is, dan pas antwoorden. De meeste misverstanden hier zijn omgekeerd: een uitleg voor wie kwaad is, en een goed gesprek voor wie alleen iets over reservewagens wilde weten.',
         },
         {
-          q: 'Het is 28 graden, en je vriend wil niet mee naar het strand. Eerst was het te ver, maar jij rijdt. Toen had hij geen handdoek, maar jij hebt er twee. “En waar parkeren we?” Je wilt weten wat er echt achter zit. Wat zeg je?',
+          q: 'Je vriend wil niet mee naar het strand. Het was te ver, maar jij rijdt. Hij had geen handdoek, maar jij hebt er twee. “En waar parkeren we?” Je wilt weten wat er echt achter zit. Wat zeg je?',
           hint: 'Hoeveel handdoeken moet je nog kopen?',
           options: [
             '“Ik ken daar een straatje met genoeg plek.”',
@@ -731,16 +731,16 @@ export default {
       said: 'Wat je na afloop kunt horen, bij de koffie: “Wat ik daarnet niet zei…”',
       recall: [
         {
-          q: 'Loes vraagt of de nieuwe karren bevallen. Vijf mensen zeggen ja. Een orderpicker die anders als eerste praat, rolt zijn kar een stukje heen en weer en zegt niets. Je hebt straks tien minuten op de vloer. Je wilt weten wat hij van de kar vindt. Wat doe je?',
+          q: 'Loes vraagt of de nieuwe karren bevallen. Vijf mensen zeggen ja. Een orderpicker die anders als eerste praat, zegt niets en rolt zijn kar heen en weer. Jij wilt weten wat hij ervan vindt. Wat doe je?',
           hint: 'Wat is er bij hem anders dan anders?',
           options: [
-            'Je zegt tegen Loes dat hij de nieuwe karren niet ziet zitten',
-            'Je laat het zo, want hij praat genoeg en zegt het wel als er iets is',
+            'Je vraagt hem in de groep waarom hij vandaag zo stil is',
+            'Je wacht tot hij er zelf over begint, want hij praat graag',
             'Je loopt langs en vraagt hem hoe die kar rijdt als hij vol is',
-            'Je vraagt in de groep wie er toch nog een klacht over heeft',
+            'Je vraagt de hele groep of er toch nog klachten over de karren zijn',
           ],
           answer: 'Je loopt langs en vraagt hem hoe die kar rijdt als hij vol is',
-          why: 'Juist omdat hij altijd praat, valt zijn stilte op. Wat het is, weet je nog niet, dus aan Loes valt er niets te vertellen. En vraag je de groep om een klacht, dan moet hij de enige zijn die er een heeft.',
+          why: 'Juist omdat hij altijd praat, valt zijn stilte op. Wat het is, weet je nog niet. In de groep moet hij het zeggen waar iedereen bij is, en als enige die niet ja zei. Wachten werkt niet: Loes vroeg het net, en hij zei niets. Los van de groep, bij zijn kar, praat hij makkelijker.',
         },
         {
           q: 'Een projectgroep praat een half uur over nieuwe stellingen in het magazijn. Niemand zegt dat ze worden geplaatst in de drukste week voor Sinterklaas. De directeur die de week koos, zit erbij. De datum kan tot volgende maand nog schuiven. Wat is het beste?',

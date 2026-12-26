@@ -781,10 +781,10 @@ export default {
           why: 'That open spot is called the normally open point. If something breaks, only half of the ring goes dark. After that the grid operator closes the open point, and most kiosks get power from the other side. If the ring were always closed, one fault would take everything out at once.',
         },
         {
-          q: 'A long low-voltage cable does not get anywhere near too hot, but customers at the end complain about flickering lights and appliances cutting out. What do you check first?',
-          options: ['Whether the voltage at the end of the cable drops too far', 'Whether the substation in the street can stand a short circuit', 'Whether the transformer in the substation is overloaded', 'Whether there is reserve if a cable fails'],
-          answer: 'Whether the voltage at the end of the cable drops too far',
-          why: 'The longer the cable, the more voltage is lost along the way. The drop is largest at the end, and that often causes trouble before the current does. The complaints also come from right there.',
+          q: 'A long low-voltage cable stays cool enough. Still, in the last houses the lights flicker and appliances cut out. What do you check first?',
+          options: ['Whether enough voltage is left at that spot', 'Whether the substation in the street can stand a short circuit', 'Whether the transformer in the substation is overloaded', 'Whether there is reserve if a cable fails'],
+          answer: 'Whether enough voltage is left at that spot',
+          why: 'The longer the cable, the more voltage is lost along the way. At the last houses the drop is largest, and that often causes trouble before the current does. If the transformer is overloaded, the first houses notice it too.',
         },
         {
           q: 'A short circuit occurs at the end of a long, thin street cable. The fuse at the start should then melt quickly, but here it takes dangerously long. Why?',

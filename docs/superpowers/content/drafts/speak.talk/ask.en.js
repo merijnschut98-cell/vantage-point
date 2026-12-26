@@ -105,7 +105,7 @@ export default {
           why: 'He can’t say yes to “What went differently”. “Missing parts” is your explanation, and he can only say yes or no to it. That way you may never hear it was the rain.',
         },
         {
-          q: 'A colleague says an inspection was strict. Which of these questions are closed? Choose every right answer.',
+          q: 'A colleague says an inspection was strict. Which of these questions are closed? Select all that apply.',
           kind: 'all',
           hint: 'Look at the first word of each question.',
           options: [
@@ -294,16 +294,16 @@ export default {
       said: 'What you may hear after a good hook: “Yes, that’s exactly what I mean.”',
       recall: [
         {
-          q: 'A tailor says: “The new coats are fine. Just the buttons, I’ve had it with those.” Your list says: “What is going well?” You want him to go on about what is on his mind now. What do you ask?',
+          q: 'A tailor says: “The new coats are fine. Just the buttons, I’ve had it with those.” Your list says: “What is going well?” Which question is best to keep him talking?',
           hint: 'Where is his voice, and where is your list’s?',
           options: [
             '“What is going well about the new coats?”',
-            '“How many coats were made last week?”',
-            '“You’ve had it, you said. What do those buttons do?”',
+            '“How many buttons are there on a coat?”',
+            '“What is the matter with those buttons?”',
             '“How long have you been working on these coats?”',
           ],
-          answer: '“You’ve had it, you said. What do those buttons do?”',
-          why: 'He offered the buttons as a hook himself. “What is going well” is on your list and can wait; right now he is telling you something else.',
+          answer: '“What is the matter with those buttons?”',
+          why: 'The buttons are on his mind, so that is what he has most to say about. How many there are takes just one number to answer. The question on your list and the one about his work can wait.',
         },
         {
           q: 'A seamstress says: “The fabric delivery is always a drama.” Which question lets her say for herself what is in that word?',
@@ -318,7 +318,7 @@ export default {
           why: 'Three of them fill it in already: a risk, a backlog, a comparison. So repeating her word is not enough. Only she knows what is in it: waiting, explaining to the customer, or overtime.',
         },
         {
-          q: 'Vera says: “Yesterday six pairs of trousers came back from the client. Still the hem. I’ve stopped saying anything about it.” Which words show there is more behind it, worth following up? Choose all that apply.',
+          q: 'Vera says: “Yesterday six pairs of trousers came back from the client. Still the hem. I’ve stopped saying anything about it.” Which words show there is more behind it, worth following up? Select all that apply.',
           kind: 'all',
           hint: 'Which words make you want to know what came before?',
           options: ['still', 'yesterday', 'stopped saying anything', 'six', 'the customer'],
@@ -555,7 +555,7 @@ export default {
           why: 'Someone can get hurt: place, people and report. A wide question, a summary or a thinking question takes time that isn’t there.',
         },
         {
-          q: 'Stefan prepares the feed in a zoo. He tells you: the cold room has moved, carts collide in the corridor and the birds are fed too late. You want to know exactly what goes wrong with the birds. Which questions help? Select all that apply.',
+          q: 'A zookeeper tells you: the cold room has moved, carts collide in the corridor and the birds are fed too late. You want to know exactly what goes wrong with the birds. Which questions help? Select all that apply.',
           kind: 'all',
           hint: 'What do you not know exactly yet about the birds?',
           options: [
@@ -713,7 +713,7 @@ export default {
           why: 'First what you need it for, then one question. “Why” with no reason sounds like criticism. Saying what people think, or what you want undone, isn’t asking.',
         },
         {
-          q: 'Your director is in the team meeting this afternoon. Which questions do you save for a private moment? Choose every right answer.',
+          q: 'Your director is in the team meeting this afternoon. Which questions do you save for a private moment? Select all that apply.',
           kind: 'all',
           hint: 'Who may not hear it yet, and who could be put on the spot?',
           options: [

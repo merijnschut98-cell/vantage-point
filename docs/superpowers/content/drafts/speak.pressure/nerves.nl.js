@@ -514,15 +514,15 @@ export default {
           why: 'Nu kunnen ze kiezen, ook al misten ze een stuk van je verhaal. Opzoeken waar je was is prima als er tijd is, maar hier gaat je laatste minuut dan op aan bladeren. En met het begin van het verhaal weten ze nog niet wat je vraagt.',
         },
         {
-          q: 'In een meubelfabriek gaat een deel van de kasten twee keer door de lakspuiterij. De financieel directeur vraagt hoeveel dat er per week zijn. Vanochtend wist je het nog. Het staat in de map die voor je ligt. Ze schrijft mee en heeft het nu nodig. Wat zeg je?',
+          q: 'De financieel directeur vraagt hoeveel kasten er per week twee keer door de lakspuiterij gaan. Vanochtend wist je het nog. Het staat ergens in de map die voor je ligt. Ze schrijft mee en heeft het nu nodig. Wat zeg je?',
           hint: 'Wat schrijft ze op, en klopt dat straks nog?',
           options: [
             '“Ik dacht een stuk of veertig. Het kan er een paar schelen.”',
             '“Dat mail ik je vanmiddag. Dan weet je zeker dat het klopt.”',
-            '“Dat zoek ik even op. Het staat hier in mijn map.”',
+            '“Een momentje, dan geef ik je zo meteen het goede getal.”',
             '“Het gaat me nu vooral om de oorzaak, niet om het aantal.”',
           ],
-          answer: '“Dat zoek ik even op. Het staat hier in mijn map.”',
+          answer: '“Een momentje, dan geef ik je zo meteen het goede getal.”',
           why: 'Tien tellen bladeren, en ze heeft het goede getal. Mailen is zorgvuldig, maar waarom wachten op iets wat voor je ligt? “Een stuk of veertig” klinkt voorzichtig, en toch schrijft ze 40 op.',
         },
         {
@@ -755,15 +755,15 @@ export default {
           why: 'Je eerste zin en je vraag komen er zeker, en juist daar wil je niet zoeken. Of en hoe hij naar de prijs vraagt weet je niet, dus onthoud alleen het bedrag. Je uitleg hangt af van wat hij wil weten. En een grap die je opleest, is niet leuk meer.',
         },
         {
-          q: 'Het MT liep uit. Over acht minuten heb je de klant. Je moet de directeur nog een getal sturen vóór vijf uur, en uitzoeken kost een half uur. Dat blijft maar door je hoofd gaan, en je wilt je aandacht straks bij de klant hebben. Wat doe je?',
+          q: 'Over acht minuten heb je een klant. Vóór vijf uur moet je de directeur een getal sturen. Dat uitzoeken kost een half uur. Het blijft door je hoofd gaan, maar straks heeft de klant je aandacht nodig. Wat doe je?',
           hint: 'Wat past er in acht minuten, en wat raakt je hoofd kwijt?',
           options: [
             'Je begint vast met uitzoeken, dan is het straks minder werk',
             'Je vraagt de klant om een half uur later te beginnen',
             'Je onthoudt het goed en leest alvast je eerste zin door',
-            'Je schrijft op wat je om drie uur uitzoekt, en waar je begint',
+            'Je schrijft op dat je het om drie uur uitzoekt',
           ],
-          answer: 'Je schrijft op wat je om drie uur uitzoekt, en waar je begint',
+          answer: 'Je schrijft op dat je het om drie uur uitzoekt',
           why: 'Met een tijd en een begin op papier hoef je het niet meer vast te houden, en je haalt vijf uur ruim. Vast beginnen voelt nuttig, maar dan loop je halverwege een som bij de klant naar binnen. Onthouden is juist wat je hoofd al de hele tijd doet.',
         },
         {

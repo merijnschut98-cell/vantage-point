@@ -407,7 +407,7 @@ export default {
       level: 4,
       source: { lesson: 'pm.formats.kaizenevent', quote: 'Reken in persoonsuren: 8 mensen × 4 dagen × 8 uur = 256 uur, nog zonder productieverlies.' },
       q: 'Een manager wil een kaizen-event: “Drie dagen, dat valt wel mee.” Negen mensen doen mee, en een werkdag is acht uur. Hoeveel uur werk kost dat samen, nog zonder het verlies aan productie?',
-      options: ['27 persoonsuren', '72 persoonsuren', '216 persoonsuren', '360 persoonsuren'],
+      options: ['27 persoonsuren', '72 persoonsuren', '216 persoonsuren', '24 persoonsuren'],
       answer: '216 persoonsuren',
       hint: 'Mensen keer dagen keer uren per dag.',
       why: '9 mensen × 3 dagen × 8 uur = 216 persoonsuren. Dat is meer dan vijf weken werk van één persoon, en het productieverlies en de vervanging komen er nog bij. Reken het vooraf uit, dan kiest de manager een probleem dat zoveel tijd waard is.',

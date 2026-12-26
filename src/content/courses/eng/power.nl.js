@@ -95,11 +95,11 @@ export default {
       said: 'Wat engineers zeggen: “Het is een motor van vijftien kW, maar hij trekt er maar negen. Dat is negen kW, geen vijftien, en met een belabberde cos phi.”',
       recall: [
         {
-          q: 'Een pers trekt veel vermogen in korte stoten en weinig terwijl hij wacht tussen de stoten door. Hoe vind je de energie die hij in één dienst heeft verbruikt?',
-          options: ['Neem het hoogste vermogen voor de hele dienst, want de stoten zijn waar de pers voor gebouwd is', 'Neem het vermogen op een willekeurig moment voor de hele dienst, want die meting laat de gewone belasting zien', 'Neem het vermogen van iedere periode voor de duur ervan, want de belasting gaat tijdens de dienst op en neer', 'Neem het gecontracteerde aansluitvermogen voor de hele dienst, want de fabriek betaalt op die capaciteit'],
-          answer: 'Neem het vermogen van iedere periode voor de duur ervan, want de belasting gaat tijdens de dienst op en neer',
+          q: 'Een pers vraagt veel vermogen als hij stoot, en weinig als hij wacht. Hoe bereken je hoeveel energie hij in één dienst heeft verbruikt?',
+          options: ['Het hoogste vermogen keer de hele dienst', 'Het vermogen op één moment keer de hele dienst', 'Het vermogen per periode keer de duur, en dat optellen', 'Het vermogen van de aansluiting keer de hele dienst'],
+          answer: 'Het vermogen per periode keer de duur, en dat optellen',
           hint: 'Denk aan wat het vermogen doet tijdens de dienst.',
-          why: 'Energie is vermogen over tijd, dus een wisselende belasting tel je deel voor deel: de stoten gebruiken veel voor korte tijd, het wachten weinig voor lange tijd. Het hoogste vermogen schat te hoog, één meting kan op een stoot of op een wachtstuk vallen, en het gecontracteerde vermogen is de maat van de aansluiting, niet wat er doorheen is gegaan.',
+          why: 'Energie is vermogen maal tijd, dus een wisselende belasting tel je deel voor deel. Met het hoogste vermogen kom je te hoog uit, en één meting kan net op een stoot vallen. De aansluiting zegt wat de pers mag vragen, niet wat hij vroeg.',
         },
         {
           q: 'Je hangt een stroomtang om de kabel van een driefasemotor en leest 50 A af. De spanning is 400 V. Je wilt weten hoeveel kW de motor opneemt. Welk gegeven mis je nog?',
@@ -261,10 +261,10 @@ export default {
         },
         {
           q: 'Een fabriek verbruikte deze maand duidelijk minder elektriciteit dan vorige maand en een collega noemt dat een besparing. Hoe reageer je?',
-          options: ['Instemmen, want een lager totaal betekent dat de fabriek zuiniger is gaan werken', 'Vragen wat er geproduceerd is, want een maand met lage productie verbruikt minder zonder besparing', 'Instemmen, want minder elektriciteit gebruiken is voor een fabriek per definitie besparen', 'Vragen naar het piekvermogen van de maand, want de piek laat het rendement beter zien dan het totaal'],
-          answer: 'Vragen wat er geproduceerd is, want een maand met lage productie verbruikt minder zonder besparing',
+          options: ['Mee eens, als er evenveel werkdagen waren', 'Je vraagt hoeveel er die maand gemaakt is', 'Je vraagt wat stroom die maand kostte', 'Je vraagt hoe hoog de vermogenspiek was'],
+          answer: 'Je vraagt hoeveel er die maand gemaakt is',
           hint: 'Bedenk waar een totaal van afhangt, behalve van het rendement.',
-          why: 'Een totaal volgt het volume: bij minder producten gaat er minder energie doorheen, ook als ieder product net zoveel kost als eerst. Deel door wat er gemaakt is en vergelijk dat getal voordat je het een besparing noemt. De piek beantwoordt een andere vraag.',
+          why: 'Een totaal volgt het volume: bij minder producten gaat er minder energie doorheen, ook als ieder product net zoveel kost als eerst. Deel door wat er gemaakt is en vergelijk dat getal. Ook met evenveel werkdagen kan er minder gemaakt zijn. De prijs en de piek beantwoorden een andere vraag.',
         },
         {
           q: 'Een Nederlandse fabriek wil een grote elektrische ketel plaatsen. In haar regio zit het stroomnet vol (netcongestie). Wat vraag je als eerste?',
@@ -1336,11 +1336,11 @@ export default {
       said: 'Wat engineers zeggen: “Elke keer dat die breker direct inschakelt, dipt de hele hal. Een softstarter trekt hem vol niet, daar moet een regelaar op.”',
       recall: [
         {
-          q: 'De motor van een transportband op een stevig net start direct op het net. De lampen knipperen niet, maar banden en koppelingen slijten snel. Welke verklaring past bij de manier van starten?',
-          options: ['De motor geeft zijn hele aanloopkoppel in een keer, dus de aandrijving krijgt een harde klap', 'De motor draait met slip, dus de band en de koppeling slippen over elkaar en slijten', 'Het koppel is bij de start laag, dus de band schuurt over de trommel voordat hij grip krijgt', 'De motor schiet bij de start door zijn toerental heen, dus de banden worden te ver opgerekt'],
-          answer: 'De motor geeft zijn hele aanloopkoppel in een keer, dus de aandrijving krijgt een harde klap',
+          q: 'De motor van een transportband wordt direct op het stroomnet ingeschakeld, zonder regeling ertussen. De band en de koppelingen slijten snel. Hoe kan de start dat verklaren?',
+          options: ['De motor zet meteen al zijn kracht op de band', 'De motor draait langzamer dan het net, dus de band slipt', 'De motor heeft weinig kracht bij de start, dus de band schuurt', 'De motor draait eerst te snel, dus de band rekt uit'],
+          answer: 'De motor zet meteen al zijn kracht op de band',
           hint: 'Denk aan wat de motor in de eerste seconde met de machine doet.',
-          why: 'Een motor die direct op het net start, zet zijn hele aanloopkoppel in één keer op de aandrijving, dus iedere start is een klap. De motor schiet niet door: de rotor blijft net onder het toerental van het veld. Slip is een toerentalverschil in de motor, en het aanloopkoppel is hoog, niet laag.',
+          why: 'Zonder regeling krijgt de band het hele aanloopkoppel (de draaikracht bij de start) in één klap. De motor schiet daarbij niet door: hij blijft net onder zijn hoogste toerental. En de kracht bij de start is hoog, niet laag.',
         },
         {
           q: 'Een motor drijft een menger aan. Voor het ene recept moet hij urenlang langzaam draaien, voor het andere snel. Welk apparaat zet je tussen het stroomnet en de motor?',
@@ -1511,10 +1511,10 @@ export default {
           why: 'Een regelaar bespaart alleen als hij de pomp langzamer laat draaien. Soms blijft hij na de inbouw op vol toerental staan en regelt de oude klep gewoon door. Dan gebruikt de pomp evenveel, en het verlies van de regelaar komt erbij. Kijk naar het toerental van de laatste weken.',
         },
         {
-          q: 'Een ventilator draait de helft van het jaar op 70% debiet. Waarom neemt hij met een smoorklep veel meer vermogen op dan met een frequentieregelaar?',
+          q: 'Een ventilator hoeft het halve jaar maar 70% van zijn lucht te leveren. Dat kan met een klep in het kanaal of met een frequentieregelaar op de motor. Waarom kost de klep veel meer stroom?',
           hint: 'Beide geven dezelfde 70% debiet. Vraag je af hoe elk daar komt, en wat de motor intussen doet.',
-          options: ['De klep laat de motor op vol toerental draaien en houdt druk tegen; de regelaar verlaagt het toerental', 'De klep verhoogt het koppel van de motor, waardoor die minder stroom trekt', 'Een frequentieregelaar heeft geen verliezen, een klep wel', 'De klep verlaagt het debiet én de leidingweerstand, de regelaar het debiet maar niet de weerstand'],
-          answer: 'De klep laat de motor op vol toerental draaien en houdt druk tegen; de regelaar verlaagt het toerental',
+          options: ['Met de klep draait de motor op volle snelheid door', 'De klep laat de motor zwaarder draaien dan normaal', 'De regelaar gebruikt zelf geen stroom, de klep wel', 'De klep laat minder lucht door dan de regelaar'],
+          answer: 'Met de klep draait de motor op volle snelheid door',
           why: 'Met een klep draait de motor gewoon door op vol toerental, en de extra druk gaat in de klep verloren. Een regelaar maakt die druk niet eens: hij laat de ventilator langzamer draaien. Het vermogen zakt dan met de derde macht: bij 70% toerental blijft ongeveer een derde over.',
         },
         {

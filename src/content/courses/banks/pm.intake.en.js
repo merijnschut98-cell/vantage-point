@@ -467,7 +467,7 @@ export default {
       level: 4,
       source: { lesson: "pm.intake.sensitivity", quote: "In the expected case 3 years, right on the limit. If the benefits fall short like on the last two projects, 4 years." },
       kind: "best",
-      q: "A factory wants to convert all its machines, if that pays back within 3 years. It can be done one by one. You get exactly 3 years, but earlier projects brought in 25% less than expected. “Can I say yes today?” asks the director. What is the best answer?",
+      q: "A factory wants to convert its machines, if that pays back within 3 years. One by one is possible. You get 3 years, but earlier projects brought in 25% less. “So yes?” asks the director. What is the best answer?",
       options: ["“Say yes to one machine, because it may become 4 years.”", "“Yes, because the production manager has checked the sum.”", "“Not yet: I will first work out a low and a high outcome.”", "“Yes, because we know why those projects fell short.”"],
       answer: "“Say yes to one machine, because it may become 4 years.”",
       close: "“Not yet: I will first work out a low and a high outcome.”",

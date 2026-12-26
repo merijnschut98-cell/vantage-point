@@ -458,7 +458,7 @@ export default {
           why: 'De planner is de rit kwijt, de beheerder kan het adres laten bijwerken, en de klantenservice heeft iets goed te maken met de klant.',
         },
         {
-          q: 'In een kaaspakhuis liep het werk vanochtend uit. Jij hebt uitgezocht hoe dat kwam. De plantmanager vraagt ernaar en heeft één minuut. Wat is de beste eerste zin?',
+          q: 'In een kaaspakhuis liep het werk vanochtend uit. De plantmanager vraagt jou hoe dat kwam. Hij heeft één minuut. Welke eerste zin geeft hem het beste antwoord?',
           kind: 'best',
           hint: 'Welk detail raakt zijn vraag, en welk detail raakt de oplossing?',
           options: [

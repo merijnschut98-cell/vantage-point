@@ -1388,26 +1388,26 @@ export default {
           "why": "Die tijd heet de brontijdstempel. Neem je de aankomsttijd, dan lijkt de machine tien minuten later te hebben stilgestaan dan in het echt. De klokken van de besturing (PLC) en het MES moeten dan wel gelijk lopen."
         },
         {
-          "q": "Een PLC meldt een stuk aan het MES en wacht op bevestiging. Wat voorkomt zo’n handshake tussen PLC en MES?",
+          "q": "Een machinebesturing (PLC) stuurt de gegevens van elk gemaakt stuk naar het productiesysteem (MES). Pas na een ontvangstbevestiging stuurt ze de volgende. Wat voorkomt zo’n handshake?",
           "options": [
-            "Dat iemand zonder wachtwoord bij de PLC kan",
-            "Dat twee PLC’s dezelfde teller tegelijk bijwerken",
+            "Dat iemand zonder wachtwoord bij de besturing kan",
+            "Dat het MES en de besturing tegelijk een teller bijwerken",
             "Dat de machine sneller draait dan het recept toestaat",
-            "Dat een stuk verloren gaat als het MES even traag is"
+            "Dat er iets kwijtraakt als het MES even traag is"
           ],
-          "answer": "Dat een stuk verloren gaat als het MES even traag is",
-          "why": "Een handshake werkt als een ontvangstbewijs. De PLC zet de gegevens van een stuk klaar en laat ze staan tot het MES zegt: ik heb ze. Pas dan komt het volgende stuk. Zonder dat antwoord zou de PLC de gegevens overschrijven terwijl het MES nog bezig was, en mis je een stuk."
+          "answer": "Dat er iets kwijtraakt als het MES even traag is",
+          "why": "Een handshake werkt als een ontvangstbewijs. De besturing laat de gegevens staan tot het MES zegt: ik heb ze. Pas dan komen de volgende. Zonder dat antwoord overschrijft ze de gegevens terwijl het MES nog bezig is, en mis je een stuk in je cijfers."
         },
         {
-          "q": "Een waarde komt bij het MES aan met de kwaliteitsvlag “slecht”. Wat moet het MES doen?",
+          "q": "Een sensor stuurt een waarde naar het productiesysteem (MES). Er zit een merkje bij: “slecht”, dus de waarde is niet te vertrouwen. Wat moet het systeem ermee doen?",
           "options": [
             "Hem bewaren, maar niet meenemen in de berekeningen",
             "Hem weggooien, zodat hij de cijfers niet vervuilt",
             "Hem vervangen door het gemiddelde van de vorige waarden",
-            "De lijn stilzetten tot iemand de sensor heeft gecontroleerd"
+            "Hem mee laten tellen, en het merkje in het rapport zetten"
           ],
           "answer": "Hem bewaren, maar niet meenemen in de berekeningen",
-          "why": "Een kwaliteitsvlag zegt of je een waarde kunt vertrouwen. Een slechte waarde mag niet in productie- of OEE-cijfers terechtkomen. Gooi je hem weg, dan zie je later niet meer dat er iets met de sensor was."
+          "why": "Zo’n merkje heet een kwaliteitsvlag: het zegt of je een waarde kunt vertrouwen. Een slechte waarde mag niet meetellen, ook niet met een merkje in het rapport, want dan klopt het totaal niet. Gooi je hem weg, dan zie je later niet meer dat er iets met de sensor was."
         }
       ],
       "practice": [
@@ -1610,15 +1610,15 @@ export default {
         },
         {
           "lintOk": "Eigenaar klinkt als degene die wensen verzamelt; dat is de producteigenaar, niet de bewaker van de koppeling.",
-          "q": "Een koppeling tussen MES en ERP heeft een eigenaar. Wat is de belangrijkste taak van die interface-eigenaar?",
+          "q": "Het productiesysteem (MES) en het bestelsysteem (ERP) wisselen berichten uit via een koppeling. Die koppeling heeft een eigenaar. Wat is zijn belangrijkste taak?",
           "options": [
             "De software van de koppeling zelf schrijven en testen",
-            "De wensen van de gebruikers voor het MES verzamelen",
+            "De wensen van gebruikers voor het productiesysteem verzamelen",
             "Bewaken dat de koppeling werkt en fouten oppakken",
-            "Bepalen welke producten de fabriek gaat maken"
+            "Kiezen welk systeem gelijk heeft als de aantallen verschillen"
           ],
           "answer": "Bewaken dat de koppeling werkt en fouten oppakken",
-          "why": "Een koppeling kan stil stoppen: beide systemen werken nog, maar de berichten komen niet aan. Zonder eigenaar merkt niemand dat, of wijzen IT en de twee leveranciers naar elkaar. De eigenaar kijkt of de berichten doorkomen en regelt dat iemand een fout oplost. Hij hoeft dat niet allemaal zelf te doen."
+          "why": "Een koppeling kan stil stoppen: beide systemen werken nog, maar de berichten komen niet aan. Zonder eigenaar merkt niemand dat, of wijzen IT en de twee leveranciers naar elkaar. De eigenaar regelt dat iemand een fout oplost. Verschillen de aantallen, dan laat hij uitzoeken waarom, in plaats van er één te kiezen."
         },
         {
           "q": "Elke ochtend vergelijk je de aantallen in het productiesysteem met die in de bedrijfsadministratie. Vandaag wijken vier lijnen af. Welk verschil zoek je als eerste uit?",
@@ -3036,15 +3036,15 @@ export default {
       "title": "Wijzigingsbeheer op de fabrieksvloer",
       "pre": [
         {
-          "q": "Een monteur past ’s nachts een timer in de PLC aan om een storing op te lossen, terwijl de machine draait. Wat is het grootste risico?",
+          "q": "Een monteur past ’s nachts een wachttijd aan in de besturing van een machine (de PLC), om een storing op te lossen. Hij schrijft het nergens op. Wat is het grootste risico?",
           "options": [
-            "De PLC raakt oververhit door de wijziging tijdens bedrijf",
-            "De licentie van de PLC-software verloopt daardoor meteen",
-            "De machine gaat daardoor structureel meer stroom verbruiken",
-            "Niemand weet ervan, en het raakt misschien kwaliteit"
+            "De storing komt terug zodra de machine opnieuw start",
+            "De leverancier zet de wachttijd bij een bezoek weer terug",
+            "De machine maakt die nacht wat minder producten",
+            "Het raakt de kwaliteit, en niemand weet waardoor"
           ],
-          "answer": "Niemand weet ervan, en het raakt misschien kwaliteit",
-          "why": "Een ongedocumenteerde wijziging kan een product of een beveiliging raken, en de volgende monteur zoekt zich suf naar het verschil."
+          "answer": "Het raakt de kwaliteit, en niemand weet waardoor",
+          "why": "Een wijziging die nergens staat, kan een product of een beveiliging raken. De volgende monteur zoekt zich dan suf naar het verschil. Minder productie of een storing die terugkomt is vervelend, maar dat merk je meteen. Een fout in het product merk je misschien pas bij de klant."
         }
       ],
       "parts": [
@@ -3122,27 +3122,27 @@ export default {
       "said": "Wat het hoofd automatisering zegt: “Online wijzigen mag bij een storing. Maar als het niet in het logboek staat, is het niet gebeurd, en morgen zoekt iedereen zich suf.”",
       "recall": [
         {
-          "q": "Vier fabrieken beschrijven hoe ze wijzigingen aan hun machinebesturingen (PLC’s) beheren. Welke beschrijving laat het best zien dat het echt werkt?",
+          "q": "Vier fabrieken vertellen hoe ze wijzigingen in hun machinebesturingen (PLC’s) bijhouden. Welke fabriek merkt het snelst dat iemand iets heeft gewijzigd zonder het te melden?",
           "options": [
-            "Een formulier van één kantje, en iemand die wekelijks nakijkt wat er in de PLC’s veranderd is",
-            "Een uitgebreide procedure, en de handtekening van de directie onder de laatste versie",
-            "Een dik formulier, en een tool die de PLC-verschillen ’s nachts in een map opslaat",
-            "Een formulier van één kantje, en een back-up van de PLC’s, gemaakt bij de oplevering"
+            "Iemand vergelijkt de PLC’s elke week met de goedgekeurde versie",
+            "Monteurs vullen bij elke wijziging een uitgebreid formulier in",
+            "Een tool bewaart elke nacht de verschillen, maar niemand kijkt ernaar",
+            "Twee keer per jaar maakt iemand een back-up van alle PLC’s"
           ],
-          "answer": "Een formulier van één kantje, en iemand die wekelijks nakijkt wat er in de PLC’s veranderd is",
+          "answer": "Iemand vergelijkt de PLC’s elke week met de goedgekeurde versie",
           "hint": "Bedenk hoe je erachter komt wat er vandaag in een PLC staat.",
-          "why": "Papier laat zien wat er zou moeten gebeuren. Wie regelmatig nakijkt waar de PLC’s afwijken, ziet wat er echt gebeurd is, met een kort of een lang formulier."
+          "why": "Een formulier laat zien wat er gemeld is, en deze wijziging is juist niet gemeld. Vergelijk je de PLC met de goedgekeurde versie, dan zie je wat er echt in staat. Een tool die dat elke nacht doet is nog sneller, maar pas als iemand naar de verschillen kijkt. Een back-up is een kopie, geen vergelijking."
         },
         {
-          "q": "Een team wil na een storing zien wat er in een PLC-programma is veranderd. Wat is de referentieversie waarmee ze vergelijken?",
+          "q": "Na een storing wil een team zien wat er is veranderd in het programma van een machinebesturing (PLC). Met welke versie vergelijken ze het?",
           "options": [
             "De laatst goedgekeurde versie in het archief",
-            "De allereerste versie die de machinebouwer ooit leverde",
-            "De versie die de operator op het HMI-scherm te zien krijgt",
-            "De versie die het minst geheugen gebruikt"
+            "De allereerste versie van de machinebouwer",
+            "De back-up die vannacht uit de besturing is gehaald",
+            "De versie op de laptop van wie er het laatst aan werkte"
           ],
           "answer": "De laatst goedgekeurde versie in het archief",
-          "why": "Je wilt weten wat er veranderd is sinds iedereen het ermee eens was. Dat is de laatst goedgekeurde versie. Is het programma in de PLC anders, dan heeft iemand iets gewijzigd zonder het vast te leggen. De allereerste versie van de bouwer mist alle wijzigingen die daarna wél goedgekeurd zijn."
+          "why": "Je wilt weten wat er veranderd is sinds iedereen het ermee eens was. Dat is de laatst goedgekeurde versie, de referentieversie. In de back-up van vannacht en op de laptop kan de wijziging die je zoekt al zitten: dan zie je geen verschil. De eerste versie van de bouwer mist juist wat daarna wél is goedgekeurd."
         },
         {
           "q": "Een programmeur heeft het programma van een machine aangepast, ook het stuk voor het lichtscherm dat hem moet stoppen. De ploeg wil weer starten. Wat moet eerst gebeuren?",
@@ -3156,15 +3156,15 @@ export default {
           "why": "Een lichtscherm dat niet meer stopt, is levensgevaarlijk, en in een gewone proefronde zie je dat niet. Daarom wordt een veiligheidsfunctie na een wijziging opnieuw getest: valideren. Een reservekopie is ook nodig, maar beschermt niemand. Een nieuwe CE-markering speelt pas bij een ingrijpende wijziging van de machine."
         },
         {
-          "q": "Een storing dwingt tot een snelle aanpassing van een PLC-programma. Wat is het verschil tussen zo’n spoedwijziging en een gewone wijziging?",
+          "q": "Door een storing moet het programma van een machinebesturing (PLC) snel worden aangepast. Voor zo’n spoedwijziging gelden andere regels dan voor een gewone. Wat is het verschil?",
           "options": [
-            "Een spoedwijziging komt pas bij de volgende audit in het logboek",
-            "Beoordeling en vastlegging volgen achteraf, binnen een termijn",
-            "Een spoedwijziging moet de machinebouwer zelf uitvoeren",
-            "Een spoedwijziging is een online wijziging aan de PLC"
+            "Je legt hem wel vast, maar beoordelen hoeft niet meer",
+            "Je beoordeelt en noteert hem achteraf, binnen een termijn",
+            "Wie de storing oplost, mag hem ook zelf goedkeuren",
+            "Je draait hem terug zodra de storing voorbij is"
           ],
-          "answer": "Beoordeling en vastlegging volgen achteraf, binnen een termijn",
-          "why": "De wijziging mag meteen met akkoord van een bevoegd persoon, maar wordt daarna alsnog beoordeeld en vastgelegd."
+          "answer": "Je beoordeelt en noteert hem achteraf, binnen een termijn",
+          "why": "Een bevoegd persoon geeft akkoord, dus niet de monteur zelf, en dan mag het meteen. Daarna wordt de wijziging alsnog beoordeeld en vastgelegd. Dan pas blijkt of ze mag blijven. Zonder die stap weet niemand bij de volgende storing wat er in het programma is veranderd."
         },
         {
           "q": "Een fabriek heeft op papier een prima wijzigingsprocedure, maar monteurs omzeilen die steeds. Wat is de meest waarschijnlijke oorzaak?",

@@ -294,16 +294,16 @@ export default {
       said: 'Wat je na een goede haak kunt horen: “Ja, dat bedoel ik dus.”',
       recall: [
         {
-          q: 'Een kleermaker vertelt: “De nieuwe jassen zijn prima. Alleen de knopen, daar ben ik klaar mee.” Jij hebt op je lijst staan: “Wat gaat goed?” Je wilt dat hij verder vertelt over wat hem nu bezighoudt. Wat vraag je?',
+          q: 'Een kleermaker vertelt: “De nieuwe jassen zijn prima. Alleen de knopen, daar ben ik klaar mee.” Op je lijst staat: “Wat gaat goed?” Welke vraag houdt hem het best aan de praat?',
           hint: 'Waar zit zijn stem, en waar die van je lijst?',
           options: [
             '“Wat gaat er goed aan de nieuwe jassen?”',
-            '“Hoeveel jassen zijn er vorige week gemaakt?”',
-            '“Klaar mee, zei je. Wat doen die knopen?”',
+            '“Hoeveel knopen zitten er op zo’n jas?”',
+            '“Wat is er met die knopen aan de hand?”',
             '“Hoe lang werk je al aan deze jassen?”',
           ],
-          answer: '“Klaar mee, zei je. Wat doen die knopen?”',
-          why: 'Hij gaf de knopen zelf als haak. “Wat gaat goed” staat op je lijst en kan later nog; nu vertelt hij over iets anders.',
+          answer: '“Wat is er met die knopen aan de hand?”',
+          why: 'De knopen houden hem bezig, dus daar heeft hij het meeste over te vertellen. Hoeveel het er zijn, is met één getal beantwoord. De vraag op je lijst en die over zijn werk kunnen later nog.',
         },
         {
           q: 'Een naaister zegt: “De levering van de stof is steeds een drama.” Met welke vraag kan zij zelf zeggen wat er in dat woord zit?',
@@ -555,7 +555,7 @@ export default {
           why: 'Iemand kan gewond raken: plaats, mensen en melden. Een brede vraag, een samenvatting of een denkvraag kost tijd die er niet is.',
         },
         {
-          q: 'Stefan maakt in een dierentuin het voer klaar. Hij vertelt je: de koelcel is verplaatst, de karren botsen in de gang en de vogels krijgen hun voer te laat. Je wilt nu precies weten wat er bij de vogels misgaat. Welke vragen helpen daarbij? Kies alle juiste antwoorden.',
+          q: 'Een dierverzorger vertelt: de koelcel is verplaatst, de karren botsen in de gang en de vogels krijgen hun voer te laat. Je wilt precies weten wat er bij de vogels misgaat. Welke vragen helpen? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Wat weet je nog niet precies over de vogels?',
           options: [

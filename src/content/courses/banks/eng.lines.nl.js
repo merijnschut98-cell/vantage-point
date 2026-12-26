@@ -514,7 +514,7 @@ export default {
       level: 4,
       source: { lesson: "eng.lines.sequencing", quote: "Waar wisselen echt tijd kost, zoals een kleurwissel in een spuiterij, groeperen fabrieken varianten in kleine blokken in plaats van elk product te mengen." },
       kind: "best",
-      q: "Een lasstation bouwt drie varianten door elkaar. Bij een andere variant wisselt de operator met de hand de mal, en dat kost veel tijd. Het product loopt nog maar één jaar. Wat is de beste aanpak?",
+      q: "Een lasstation bouwt drie varianten door elkaar. Bij een andere variant wisselt de operator met de hand de mal, en dat kost veel tijd. Over een jaar stopt het product. Wat is de beste aanpak?",
       options: [
         "Eén mal laten maken die zich per variant instelt",
         "De varianten in kleine blokken na elkaar bouwen",

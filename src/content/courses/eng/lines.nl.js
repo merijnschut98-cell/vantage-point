@@ -2425,10 +2425,10 @@ export default {
           why: 'Als het recept aan de order hangt, kiest de machine vanzelf het goede en valt de menselijke keuze weg.',
         },
         {
-          q: 'Op een lijn kan een motor (servo-as) de breedte van de geleiders zelf instellen uit het recept. Wanneer verdient zo’n duurdere opzet zich terug?',
-          options: ['Als er zelden wordt omgesteld', 'Als er vaak wordt omgesteld, ondanks hogere kosten vooraf', 'Als de formaatdelen toch al aan paspennen zitten in de lijn', 'Als de lijn maar een variant draait'],
-          answer: 'Als er vaak wordt omgesteld, ondanks hogere kosten vooraf',
-          why: 'Servo-assen kosten meer vooraf en lonen bij frequente omstellingen: dan is omstellen een recept laden plus een eerste-productcheck.',
+          q: 'Op een verpakkingslijn zet een motor de geleiders (de randen waar het product tussen loopt) zelf op de goede breedte. Dat is duurder dan verstellen met de hand. Bij welke lijn verdient het zich het snelst terug?',
+          options: ['Een lijn die één keer per maand wisselt, met de hand in vier uur', 'Een lijn die drie keer per dag wisselt, met de hand in een half uur', 'Een lijn die acht keer per dag wisselt, met de hand in vijf seconden', 'Een lijn die één keer per week wisselt, met de hand in een uur'],
+          answer: 'Een lijn die drie keer per dag wisselt, met de hand in een half uur',
+          why: 'Tel de tijd die je met de hand kwijt bent. Drie keer een half uur per dag is ruim zeven uur in een werkweek. De andere lijnen zijn hooguit een paar uur per maand of een uur per week kwijt. Vaak wisselen telt dus alleen als elke wissel ook tijd kost. Zo’n motor heet een servo-as.',
         },
       ],
       practice: [
@@ -3959,9 +3959,9 @@ export default {
       said: 'Wat engineers zeggen: “Ga geen puinhoop automatiseren. Eerst het proces stabiel, dan praten we over robots.” Stabiel betekent: het maakt voorspelbaar goede producten, zonder veel afkeur of storingen.',
       recall: [
         {
-          q: 'Een engineer stelt een cel voor die zich in ongeveer acht jaar terugverdient. Het product wordt nog heel lang gemaakt, dus ze rekent op een vlot ja. Wat zeg je haar?',
-          options: ['Reken op weerstand, want een bedrijf wil zijn geld een flink stuk eerder terugzien', 'Reken op een ja, want de cel heeft zich ruim vóór het einde van het product terugbetaald', 'Reken op een ja, want de besparing op arbeid loopt na het terugverdienen jaren door', 'Reken op weerstand, want bij een lange productlevensduur is een terugverdientijd te onzeker'],
-          answer: 'Reken op weerstand, want een bedrijf wil zijn geld een flink stuk eerder terugzien',
+          q: 'Een nieuwe machine verdient zich in acht jaar terug. Het product wordt nog heel lang gemaakt. De engineer rekent daarom op een vlot ja van het bedrijf. Wat zeg je haar?',
+          options: ['Reken op weerstand: bedrijven willen hun geld eerder terug', 'Reken op een ja: het geld komt terug voordat het product stopt', 'Reken op een ja: de besparing loopt daarna nog jaren door', 'Reken op weerstand: over zo’n lang product weet je te weinig'],
+          answer: 'Reken op weerstand: bedrijven willen hun geld eerder terug',
           why: 'Terugverdienen voordat het product stopt, is niet genoeg. Bedrijven willen hun geld vaak binnen een paar jaar terug: in acht jaar kan er veel veranderen, en met hetzelfde geld kunnen ze iets anders doen dat sneller oplevert. De lange looptijd helpt wel, maar neemt dat bezwaar niet weg.',
         },
         {

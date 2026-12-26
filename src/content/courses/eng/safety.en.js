@@ -650,9 +650,9 @@ export default {
       pre: [
         {
           q: 'A packaging machine has stopped and its emergency stop (the red mushroom button) is pressed. Can a technician now safely reach in to clear a jam?',
-          options: ['Yes: the emergency stop cuts the power to the machine', 'Yes, as long as a colleague keeps watch at the button', 'No: a stop is not isolation; isolate, lock and verify', 'Yes, once the machine has had time to cool down'],
-          answer: 'No: a stop is not isolation; isolate, lock and verify',
-          why: 'An emergency stop can be reset by someone else or fail, and it does not release stored energy such as air pressure or a raised load.',
+          options: ['Yes: the emergency stop takes the energy off the machine', 'Yes: as long as a colleague stays at the button', 'No: first isolate the energy, lock it and test', 'No: the technician has to wait until it has cooled down'],
+          answer: 'No: first isolate the energy, lock it and test',
+          why: 'An emergency stop can fail or be reset by someone else. Nor does it release stored energy, such as air pressure or a raised load. Cooling down alone does not help against that. So stopping is not yet safe isolation from the energy.',
         },
       ],
       parts: [
@@ -744,9 +744,9 @@ export default {
         },
         {
           q: 'A technician went home at 2 pm with their lock still on the machine. The crew wants to run again. What is the right route?',
-          options: ['Cut the lock off at once, since the supervisor is responsible for the machine and the crew', 'A colleague hangs their own lock over the first lock and then starts the work on the machine', 'The written procedure: try to reach the technician, check the machine, the supervisor decides', 'Switch the machine on again as soon as somebody has found the spare key to that lock'],
-          answer: 'The written procedure: try to reach the technician, check the machine, the supervisor decides',
-          why: 'That lock means: someone may be inside the machine. Perhaps they came back, or their work is half open. Only the owner removes their lock. If that is not possible, a strict procedure applies: reach them, check the machine, and let the supervisor decide.',
+          options: ['Cut the lock off, after a colleague has looked inside the machine', 'Hang your own lock beside it, check the machine and then start', 'The fixed procedure: call them, check, the supervisor decides', 'Get the spare key from the supervisor and open the lock'],
+          answer: 'The fixed procedure: call them, check, the supervisor decides',
+          why: 'That lock means: someone may be inside the machine. Perhaps they came back, or their work is half open. Only the owner removes their lock. If that is not possible, a strict procedure applies: reach them, check the machine, and let the supervisor decide. Cutting, a spare key or starting with their lock still on is life-threatening.',
         },
         {
           q: 'A technician locks the main switch of an extruder with their own lock, but leaves the compressed air valve open: “that has nothing to do with the motor”. What is wrong here?',
@@ -1549,16 +1549,16 @@ export default {
           why: 'No machine is completely free of risk. A blade has to stay sharp, even behind a cover. The user needs to know what can still happen, so that they can allow for it. That is why it is in the manual.',
         },
         {
-          q: 'A light curtain stands so far from a press that the press stops before your hand gets there. Now the press gets a heavier die and runs faster. The brake stays the same. What does that mean for the distance of the curtain?',
+          q: 'A light curtain stands so far from a press that the press stops before your hand gets there. Now the press gets a heavier die and runs faster. The brake stays the same. Is the distance still right?',
           options: [
-            'The distance needs a new check, since the same brake now takes longer to stop the press fully',
-            'The distance stays valid, since a brake that was not touched stops the press in the same time',
-            'The distance needs a new check, since a heavier die makes the curtain respond more slowly',
-            'The distance needs a new check, since the hand now approaches faster than the standard assumes',
+            'Check again: the press now takes longer to stop',
+            'It is still right: the brake has not changed',
+            'Check again: the light curtain now reacts more slowly',
+            'It is still right: your hand does not get there faster',
           ],
-          answer: 'The distance needs a new check, since the same brake now takes longer to stop the press fully',
+          answer: 'Check again: the press now takes longer to stop',
           hint: 'What did the change do to the machine, and what did it leave alone?',
-          why: 'Think of a full lorry: with the same brakes it takes longer to stop than an empty one. So does the press, and the old distance may be too short. The curtain still reacts just as quickly, and your hand does not move faster because the press does.',
+          why: 'Think of a full lorry: with the same brakes it takes longer to stop than an empty one. So does the press, and the old distance may be too short. Then your hand is there before the press has stopped. So working on because the brake or your hand is the same is dangerous. The curtain still reacts as quickly.',
         },
         {
           q: 'A light curtain on a press has to sit far enough away for the press to stop before a hand arrives. Why measure the stopping time of this press, rather than take it from the catalogue?',
@@ -2354,16 +2354,16 @@ export default {
       said: 'What safety managers say: “LTIF tells me how last year went. I want to know what’s about to go wrong.”',
       recall: [
         {
-          q: 'A group report puts two plants in order of their number of lost-time injuries. The large plant scores worse than a small workshop. How should the two be compared fairly?',
+          q: 'A large plant had more accidents that kept someone at home than a small workshop. In the workshop most people work part-time. How do you compare the two fairly?',
           options: [
-            'Per hour worked, since that shows for how long people were at risk there',
-            'Per opening hour, since a site that opens longer has more chances for harm',
-            'Per euro of turnover, since income is what both plants are there to earn',
-            'Per plant, since a count of real injuries is a fact and a rate is an estimate',
+            'Per hour worked, as that is how long people were at risk',
+            'Per opening hour, as longer hours give more chance',
+            'Per employee, as the plant has many more people',
+            'Per product made, as that shows how busy the plant is',
           ],
-          answer: 'Per hour worked, since that shows for how long people were at risk there',
+          answer: 'Per hour worked, as that is how long people were at risk',
           hint: 'Think about what differs between the two sites besides the injuries.',
-          why: 'A rate sets the injuries against the hours people worked, so a large crew and a small one can be compared. The raw count says more about the size of the crew than about how safe the work is. Opening hours and turnover do not measure how long people were exposed.',
+          why: 'A rate sets the injuries against the hours people worked. Per employee seems fair, but someone who works part-time is at risk for fewer hours and still counts just as much. Opening hours and products do not measure how long people were exposed.',
         },
         {
           q: 'TRIR and LTIF are two figures for injuries per hour worked. What does the TRIR count differently from the LTIF?',

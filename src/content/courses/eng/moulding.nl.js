@@ -752,10 +752,10 @@ export default {
       said: 'Wat engineers zeggen: “Hij is koeltijd-gelimiteerd. Haal een millimeter uit die wand en we winnen seconden.” (Koeltijd-gelimiteerd: het koelen bepaalt de cyclus, niet de machine.)',
       recall: [
         {
-          q: 'Een nieuwe inkoper ziet dat een matrijs voor wasknijpers een cyclus van een halve minuut draait en heel veel holtes heeft. Hij concludeert dat elke knijper een halve minuut perstijd kost. Wat zeg je hem?',
-          options: ['Dat klopt: een knijper moet zo lang koelen, hoeveel andere er ook tegelijk gemaakt worden', 'Meer: de holtes worden na elkaar gevuld, dus een knijper wacht ook nog op de andere', 'Minder: die tijd levert een heel shot op, en de knijpers daarin delen hem met elkaar', 'Minder: de pers is met een knijper maar bezig in het korte moment dat hij vol loopt'],
-          answer: 'Minder: die tijd levert een heel shot op, en de knijpers daarin delen hem met elkaar',
-          why: 'Eén cyclus levert een heel shot op, met een product uit elke holte, dus de perstijd per product is maar een deel van de cyclus. Daarom tellen voor de output de cyclustijd en de holtes samen.',
+          q: 'Een matrijs voor wasknijpers maakt per keer (per cyclus) heel veel knijpers tegelijk. Een cyclus duurt een halve minuut. Een inkoper zegt: “Dus elke knijper kost een halve minuut op de pers.” Wat zeg je hem?',
+          options: ['Klopt: een knijper moet een halve minuut afkoelen', 'Het is meer: de knijpers worden na elkaar gevuld', 'Het is minder: de knijpers uit één keer delen die tijd', 'Het is minder: het koelen telt niet mee als perstijd'],
+          answer: 'Het is minder: de knijpers uit één keer delen die tijd',
+          why: 'In één cyclus komt er uit elke holte van de matrijs een knijper. Samen kosten ze een halve minuut, dus per knijper is het maar een klein deel daarvan. Daarom kijk je naar de cyclustijd én het aantal holtes. Koelen telt wel mee, want de pers is dan bezet.',
         },
         {
           q: 'Een ontwerper zet in een deksel met een dunne wand een massief nokje voor een schroef. Welk deel bepaalt de koeltijd van het hele product?',
@@ -1967,10 +1967,10 @@ export default {
       title: 'Fouten en hun oorzaken',
       pre: [
         {
-          q: 'Een product heeft aan de buitenkant een klein deukje, precies boven een dikke rib (een verstevigingswandje) aan de binnenkant. Hoe heet dat?',
-          options: ['Een inzakplek (een deuk in het oppervlak)', 'Braam (een dun vliesje aan de rand)', 'Een short shot (een niet helemaal gevuld product)', 'Een bindnaad (een haarlijn waar twee stromen kunststof samenkomen)'],
-          answer: 'Een inzakplek (een deuk in het oppervlak)',
-          why: 'Een dik deel blijft krimpen nadat de buitenkant al vast is, en trekt het oppervlak naar binnen.',
+          q: 'Een kunststof product heeft een klein deukje, precies boven een dikke rib (een verstevigingswandje) aan de binnenkant. Dat heet een inzakplek. Hoe ontstaat die?',
+          options: ['Het dikke deel krimpt langer door dan de rest', 'Er loopt kunststof in een kier van de matrijs', 'De matrijs raakt bij de rib niet helemaal vol', 'Twee stromen kunststof komen bij de rib samen'],
+          answer: 'Het dikke deel krimpt langer door dan de rest',
+          why: 'Een dik deel blijft krimpen nadat de buitenkant al vast is, en trekt het oppervlak naar binnen. Kunststof in een kier geeft een dun randje (braam), een matrijs die niet vol raakt een onvolledig product (short shot), en twee stromen een haarlijn (bindnaad).',
         },
       ],
       parts: [
@@ -3430,10 +3430,10 @@ export default {
       said: 'Wat engineers zeggen: “Die matrijs staat op 120.000 shots en is nog niet in de gereedschapmakerij geweest. Geen wonder dat hij braam geeft.”',
       recall: [
         {
-          q: 'Een fabriek plant SMED op persen die al twee dagen per week stilstaan door te weinig orders. De projectleider rekent de besparing als vrijgekomen uren maal het machinetarief. Wat vind je daarvan?',
-          options: ['Klopt, zelfs voorzichtig: een vrij uur is de verkoopprijs van zijn producten waard', 'Klopt: een pers kost geld per uur, dus een uur dat vrijkomt is meteen geld op de bank', 'Wankel: vrije uren op een pers leveren dat geld pas op als er werk is om ze te vullen', 'Zinloos: met stille dagen is er ruimte voor lange wissels, dus kortere leveren niets op'],
-          answer: 'Wankel: vrije uren op een pers leveren dat geld pas op als er werk is om ze te vullen',
-          why: 'Het machinetarief geeft de waarde van een uur perstijd. Een vrijgekomen uur betaalt zich terug als er verkoopbare producten in gemaakt worden, of als het overwerk of een extra dienst vervangt; een lege pers verdient er niets mee. Kortere wissels kunnen nog wel helpen, doordat kleinere series betaalbaar worden.',
+          q: 'Persen staan twee dagen per week stil, want er zijn te weinig orders. Een projectleider wil matrijzen sneller wisselen. Als besparing telt hij de vrije uren maal het tarief van de machine. Wat vind je daarvan?',
+          options: ['Te laag: een vrij uur is de verkoopprijs van de producten waard', 'Goed: een pers kost geld per uur, dus vrije uren zijn geld', 'Te mooi: vrije uren leveren pas geld op als er werk is', 'Zinloos: snel wisselen helpt niet als er tijd over is'],
+          answer: 'Te mooi: vrije uren leveren pas geld op als er werk is',
+          why: 'Een vrij uur betaalt zich terug als je er producten in maakt die je verkoopt, of als het overwerk vervangt. Een lege pers verdient niets. Sneller wisselen kan nog wel helpen, want kleinere series worden dan betaalbaar.',
         },
         {
           q: 'In een heetkanaal blijft de kunststof vloeibaar tot in de holte van de matrijs. In een koudkanaal stolt ze in de kanalen mee met het product. Wat is het grootste voordeel van een heetkanaal?',

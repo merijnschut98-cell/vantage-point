@@ -487,9 +487,9 @@ export default {
       practice: [
         {
           q: 'Een inkoper vergelijkt transformatoren die tientallen jaren meegaan. Hij telt mee wat hun energieverlies kost. Energie is dit jaar even goedkoop, dus wil hij met die lage prijs rekenen. Wat zeg je?',
-          options: ['Laat het energieverlies weg, want de prijs schommelt toch', 'Goed idee: verlies kost nu weinig, dus dat scheelt geld', 'Reken met de prijs die je over die jaren verwacht, en probeer ook een hoge en een lage', 'Tel verlies in de kern en in het koper even zwaar, dan middelt het zich uit'],
-          answer: 'Reken met de prijs die je over die jaren verwacht, en probeer ook een hoge en een lage',
-          why: 'Hij koopt niet voor dit jaar, maar voor tientallen jaren. Met een te lage prijs lijkt een onzuinige transformator goedkoop, en betaal je later. Niemand kent de prijs van straks. Wint dezelfde transformator bij een hoge én een lage prijs, dan zit je goed.',
+          options: ['Reken met de gemiddelde prijs van de laatste jaren', 'Goed: dit is de enige prijs die je zeker weet', 'Reken met een verwachte, een hoge en een lage prijs', 'Reken met de hoogste prijs van de laatste jaren'],
+          answer: 'Reken met een verwachte, een hoge en een lage prijs',
+          why: 'Hij koopt voor tientallen jaren, en niemand kent de prijs van straks. Met een te lage prijs lijkt een onzuinige transformator goedkoop, en betaal je later. Eén prijs, ook een gemiddelde of een hoge, laat niet zien of zijn keuze omslaat. Wint dezelfde transformator bij een hoge én een lage prijs, dan zit je goed.',
         },
       ],
       situation: {
@@ -656,7 +656,7 @@ export default {
         {
           q: 'In een straat vol zonnepanelen wordt de spanning te hoog. Panelen kunnen die verlagen met “blindvermogen”. Op lange middenspanningslijnen werkt dat goed. Een collega wil het in deze straat ook aanzetten. Wat is de beste reactie?',
           kind: 'best',
-          options: ['Laat eerst uitrekenen hoeveel het op deze kabel scheelt', 'Zet het aan, en kijk na één zomer of het genoeg hielp', 'Zet het aan, want op een korte kabel werkt het nog beter', 'Zet liever de transformator lager, voor het hele jaar'],
+          options: ['Laat eerst uitrekenen hoeveel het op deze kabel scheelt', 'Zet het aan, en kijk na één zomer of het genoeg hielp', 'Laat eerst uitrekenen hoeveel stroom de panelen leveren', 'Zet liever de transformator lager, voor het hele jaar'],
           answer: 'Laat eerst uitrekenen hoeveel het op deze kabel scheelt',
           close: 'Zet het aan, en kijk na één zomer of het genoeg hielp',
           why: 'Een straatkabel heeft vooral weerstand, en dan doet blindvermogen veel minder dan op een lange lijn. Reken dus eerst, anders is de spanning straks nog te hoog. Meteen aanzetten is goed als het om een klein beetje te veel gaat. Zet je de transformator het hele jaar lager, dan is de spanning ’s winters te laag.',

@@ -267,10 +267,10 @@ export default {
       said: 'Wat engineers zeggen: “Het is een installatie van 16 kA op een plek van 14 kA. Prima vandaag, maar nog één trafo erbij en we zitten erboven.”',
       recall: [
         {
-          q: 'Een schakelinstallatie (schakelkast) kan bij kortsluiting één seconde lang 25 kA (25.000 ampère) aan. Maar de allereerste piek, in de eerste fractie van een seconde, is hoger dan de stroom daarna. Welke piek moet de kast volgens de norm in een net van 50 Hz aankunnen?',
-          options: ['Ook 25 kA: een kortsluiting blijft even groot', 'Zo’n 12 kA: een piek duurt maar kort', 'Zo’n 250 kA: de eerste piek is tien keer zo hoog', 'Zo’n 63 kA: de eerste piek is 2,5 keer zo hoog'],
+          q: 'Een schakelkast kan bij kortsluiting één seconde lang 25 kA (25.000 ampère) aan. De allereerste piek is nog hoger dan de stroom daarna. Welke piek moet de kast volgens de norm aankunnen, in een net van 50 Hz?',
+          options: ['Ook 25 kA: daar is de kast een seconde lang op getest', 'Zo’n 35 kA: de top van wisselstroom is 1,4 keer zo hoog', 'Zo’n 50 kA: de eerste piek is twee keer zo hoog', 'Zo’n 63 kA: de eerste piek is 2,5 keer zo hoog'],
           answer: 'Zo’n 63 kA: de eerste piek is 2,5 keer zo hoog',
-          why: 'Een kortsluiting begint met een uitschieter. Juist dan duwen de magnetische krachten het hardst tegen het metaal in de kast. De norm rekent daarom met 2,5 keer de stroom die daarna blijft lopen: 2,5 × 25 is ongeveer 63.',
+          why: 'Een kortsluiting begint met een uitschieter. Juist dan duwen de magnetische krachten het hardst tegen het metaal in de kast. De norm rekent daarom met 2,5 keer de stroom die daarna blijft lopen: 2,5 × 25 is ongeveer 63. De 1,4 geldt voor gewone wisselstroom, zonder die uitschieter.',
         },
         {
           q: 'Op de typeplaat van een schakelinstallatie (schakelkast) staat “toegekende stroom 630 A”. Een collega denkt dat dit de stroom is die de kast bij kortsluiting aankan. Wat zegt het getal echt?',
@@ -923,10 +923,10 @@ export default {
           why: 'Op afstand schakelen kan alleen in netstations (transformatorhuisjes) met een motor op de schakelaar. In de andere moet een monteur het met de hand doen. En zolang de kabel stuk is, is er geen reserve als er nog iets misgaat.',
         },
         {
-          q: 'Op een kabel met tien netstations (transformatorhuisjes) zit kortsluiting. In elk station zit een kortsluitverklikker: een lampje dat gaat branden als er een heel grote stroom langskomt. In station 1 tot en met 5 brandt het, in 6 tot en met 10 niet. Waar zoek je?',
-          options: ['In station 1, waar het eerste lampje brandt', 'In station 10, aan het eind van de kabel', 'In de kabel tussen station 5 en station 6', 'In de kabel tussen station 1 en station 5'],
-          answer: 'In de kabel tussen station 5 en station 6',
-          why: 'De grote stroom loopt van het onderstation naar de kortsluiting en niet verder. Tot en met station 5 kwam hij langs, bij 6 niet meer. Zo hoeft de monteur niet elk station na te lopen.',
+          q: 'Een kabel met tien transformatorhuisjes heeft kortsluiting. In elk huisje brandt een lampje als er een heel grote stroom langskwam. In huisje 1 tot en met 5 brandt het, in 6 tot en met 10 niet. Waar zoek je?',
+          options: ['In huisje 1, waar het eerste lampje brandt', 'In huisje 10, aan het eind van de kabel', 'In de kabel tussen huisje 5 en huisje 6', 'In de kabel tussen huisje 1 en huisje 5'],
+          answer: 'In de kabel tussen huisje 5 en huisje 6',
+          why: 'De grote stroom loopt van het onderstation naar de kortsluiting en niet verder. Tot en met huisje 5 kwam hij langs, bij 6 niet meer. Zo hoeft de monteur niet elk huisje na te lopen. Zo’n lampje heet een kortsluitverklikker, en zo’n huisje een netstation.',
         },
         {
           lintOk: 'Afstand klinkt als de reden om iets op afstand te bedienen; het gaat om plekken die de ring goed verdelen.',
@@ -1101,9 +1101,9 @@ export default {
         },
         {
           lintOk: 'Een verouderde instelling is een echte verborgen fout uit deze module, maar de bewaking kijkt naar de bedrading.',
-          q: 'Een relais (meetkastje) in een onderstation moet bij kortsluiting via een draad een vermogensschakelaar openen. Door die draad stuurt men dag en nacht een heel klein stroompje. Op een dag gaat er een alarm af, terwijl er geen kortsluiting is. Wat is er aan de hand?',
+          q: 'Bij kortsluiting moet een meetkastje (relais) via een draad een grote schakelaar openen. Door die draad loopt dag en nacht een heel klein stroompje. Op een dag gaat er een alarm af, zonder kortsluiting. Wat is er aan de hand?',
           hint: 'Het kleine stroompje loopt niet meer. Wat kan er dan met de draad zijn?',
-          options: ['De huizen gebruiken te veel stroom, dus de schakelaar gaat zo open', 'De schakelaar is te vaak gebruikt en moet worden vervangen', 'Er komt een kortsluiting aan, en het relais voelt die vooraf', 'De draad is ergens los, dus de schakelaar zou niet opengaan'],
+          options: ['De huizen gebruiken te veel stroom voor de schakelaar', 'De schakelaar is te vaak gebruikt en moet worden vervangen', 'Er komt een kortsluiting aan, en het relais voelt die vooraf', 'De draad is ergens los, dus de schakelaar zou niet opengaan'],
           answer: 'De draad is ergens los, dus de schakelaar zou niet opengaan',
           why: 'Een losse draad merk je anders pas als het misgaat: bij een kortsluiting blijft de schakelaar dan dicht. Het kleine stroompje loopt niet meer, en dat geeft het alarm. Zo kun je de draad op tijd maken. Dit heet uitschakelcircuitbewaking.',
         },
@@ -1922,9 +1922,9 @@ export default {
         {
           q: 'Voor een groot zonnepark gelden twee regels. Zakt de spanning even, dan moet het aanblijven. Is de verbinding met het net helemaal weg, dan moet het uit. Waarom zijn die regels tegengesteld?',
           hint: 'Wat gebeurt er als alle parken bij een korte dip tegelijk stoppen? En als een los stuk net blijft doordraaien?',
-          options: ['Omdat de ene regel voor grote zonneparken geldt en de andere voor windparken', 'Omdat de ene regel ouder is en nog niet op zonneparken is aangepast', 'Omdat het park anders bij een korte dip te weinig geld verdient', 'Omdat het net het park bij een dip nodig heeft, en een los stuk net gevaarlijk is'],
-          answer: 'Omdat het net het park bij een dip nodig heeft, en een los stuk net gevaarlijk is',
-          why: 'Gaan bij een korte dip alle parken tegelijk uit, dan mist het net ineens heel veel stroom. Aanblijven heet fault ride-through. Is de verbinding weg, dan denken monteurs dat de kabel dood is. In de eerste tel lijken die twee op elkaar, dus de instelling luistert nauw.',
+          options: ['Bij een dip blijft het park heel, zonder net gaat het kapot', 'Bij een dip is er vraag naar stroom, op een los stuk net niet', 'Het park verdient anders te weinig bij een korte dip', 'Bij een dip helpt het park, op een los stuk net is het gevaarlijk'],
+          answer: 'Bij een dip helpt het park, op een los stuk net is het gevaarlijk',
+          why: 'Gaan bij een korte dip alle parken tegelijk uit, dan mist het net ineens heel veel stroom. Aanblijven heet fault ride-through. Is de verbinding weg, dan denken monteurs dat de kabel dood is, terwijl het park hem onder spanning houdt. De regels beschermen dus het net en de mensen, niet het park zelf.',
         },
         {
           q: 'Een zonnepark wordt aangesloten op een stroomkabel. Een engineer onderzoekt wat er bij een storing kan misgaan. Welke uitleg hoort bij welk woord?',
