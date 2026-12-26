@@ -162,7 +162,7 @@ export function distances(m, L) {
   t(95, 92, m.sats[0]);
   t(222, 107, m.sats[1]);
   t(160, 270, m.sats[2]);
-  t(162, 210, m.distance, { anchor: 'start' });
+  t(162, 224, m.distance, { anchor: 'start' });
   t(150, 10, m.also, { width: 290 });
   t(40, 234, m.spot, { cls: 'mc-b mc-s', width: 78 });
   t(150, 347, m.fourth, { width: 280, cls: 'mc-b mc-s' });

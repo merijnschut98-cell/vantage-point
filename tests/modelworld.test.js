@@ -116,6 +116,13 @@ test('distances: three circles meet at the phone, and only two of them at the ot
   assert.deepEqual(on(phone), [true, true, true]);
   assert.deepEqual(on(other), [true, true, false]);
   assert.ok(rings.every(([x, y, r]) => x - r > 0 && x + r < 300 && y - r > 0));
+  // no circle runs through the word for the distance, in the longer language too
+  const word = nodes('distances').find((n) => n.text === 'distance');
+  const [left, right] = [word.attrs.x, word.attrs.x + word.text.length * 13 * 0.54];
+  for (const [x, y, r] of rings) for (let a = 0; a < 360; a += 1) {
+    const [px, py] = [x + r * Math.cos((a * Math.PI) / 180), y + r * Math.sin((a * Math.PI) / 180)];
+    assert.ok(!(px > left && px < right && Math.abs(py - word.attrs.y) < 7), `circle through "distance" at ${px.toFixed(0)} ${py.toFixed(0)}`);
+  }
   assert.throws(() => draw('distances', { sats: [L('a'), L('b')] }), /exactly three/);
 });
 
