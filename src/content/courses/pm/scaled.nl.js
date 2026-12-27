@@ -1270,6 +1270,7 @@ export default {
         {
           id: 'scale',
           title: 'Relatief scoren, kolom voor kolom',
+          model: { id: 'pm.scaled.wsjf.scale', after: 0 },
           teach: [
             'SAFe gebruikt voor de scores vaak een reeks als 1, 2, 3, 5, 8, 13, 20. Je scoort één kolom tegelijk, samen met Product Management, de Business Owners en de architect, en het kleinste item in elke kolom krijgt een 1. Vergelijk dus eerst: welke feature is de kleinste, welke het minst kritiek?\n\nDaarna tel je op en deel je. Zo heeft niemand een eigen schaal en vergelijk je alleen met elkaar.',
           ],
@@ -1713,6 +1714,7 @@ export default {
         {
           id: 'rails12',
           title: 'Horizons en betrokkenheid',
+          model: { id: 'pm.scaled.budgets.rails12', after: 0 },
           teach: [
             'In SAFe begrenzen vier guardrails het vrije budget. Investeringshorizons: het geld spreiden over werk in verschillende fasen, van verkennen tot uitfaseren. Nieuwe kansen verkennen, opkomende diensten zoals de capaciteitscheck opbouwen, het huidige aansluitproces benutten en oude systemen afbouwen. Zo gaat niet al het geld naar wat er nu al is. Betrokkenheid Business Owners: Marloes, Kees en Anouk zijn elke PI bij PI Planning en de demo’s.\n\nDe andere twee zijn de capaciteitsverdeling en de drempel voor grote initiatieven.',
           ],
@@ -1952,6 +1954,7 @@ export default {
         {
           id: 'cost',
           title: 'Kosten van verandering stijgen',
+          model: { id: 'pm.scaled.stagegate.cost', after: 0 },
           teach: [
             'Dat heet de kosten van verandering: ze stijgen bij elke stap. Een tekening aanpassen kost een paar uur. Is het ontwerp al getest, dan moet een deel van de test opnieuw. Staan er stations in de wijk, dan moet een monteur naar elke locatie.\n\nDaarom beslist hardware bij vaste momenten, en wordt er meer vooraf gepland dan je bij software gewend bent.',
           ],
@@ -2267,6 +2270,7 @@ export default {
         {
           id: 'purchasing',
           title: 'Inkoop aan tafel',
+          model: { id: 'pm.scaled.longlead.purchasing', after: 0 },
           teach: [
             'Inkoop hoort bij de planning. Zet long-lead items als vaste mijlpalen op de ART Planning Board, naast de afhankelijkheden, en nodig inkoop uit bij PI Planning. Anders hoort inkoop pas van een bestelling als het ontwerp “bijna klaar” is, en dan is de levertijd al te lang.\n\nEen scherpe vraag in elk hardwareproject: welk onderdeel heeft de langste levertijd, en in welke week moet het ontwerp daarvan uiterlijk vast?',
           ],
@@ -2738,6 +2742,7 @@ export default {
         {
           id: 'ownership',
           title: 'Zeggenschap en wat je meet',
+          model: { id: 'pm.scaled.hybridgov.ownership', after: 0 },
           teach: [
             'Maak de zeggenschap helder. De Product Owners en Product Management bepalen de volgorde van het werk in de trein. De poort is van de Business Owners en asset management samen. Meet wat telt: weggenomen risico’s, geslaagde tests, reacties van de controlekamer, niet het percentage afgeronde documenten. Vraag bij elke poort: welke risico’s staan nog open, en welke iteratie pakt ze aan?',
           ],
@@ -3433,6 +3438,7 @@ export default {
         {
           id: 'links',
           title: 'Eigen koppelingen bouwen',
+          model: { id: 'pm.scaled.descale.links', after: 0 },
           teach: [
             'Bij Maasveld bouwt Koppelvlakken de koppelingen met GIS, netmodel en werkbeheer voor alle teams. Dat is efficiënt voor de specialisten maar elke wens loopt er langs. Descalen kan: laat elk team de eigen koppeling bouwen, met een kleine gemeenschap van specialisten die de standaarden bewaakt. Dat kost iets, want specialisme versnippert en dubbel werk ligt op de loer.',
           ],

@@ -291,6 +291,7 @@ export default {
         {
           id: 'term',
           title: 'Wat een MVP is',
+          model: { id: 'pm.itproject.mvp.term', after: 0 },
           teach: [
             'MVP staat voor minimum viable product. Frank Robinson bedacht de term in 2001; Eric Ries maakte hem beroemd met The Lean Startup (2011), als de kleinste versie waarmee je het meest leert van echte gebruikers.\n\nIn ERP- en MES-projecten gebruiken mensen het losser: de kleinste scope waarmee je op een echte lijn live kunt. De MVP-lijn is de streep in de gesorteerde lijst: alles erboven moet klaar zijn voor de go-live.',
           ],
@@ -307,6 +308,7 @@ export default {
         {
           id: 'whole',
           title: 'Het hele proces, dun maar compleet',
+          model: { id: 'pm.itproject.mvp.whole', after: 0 },
           teach: [
             'Een MVP moet het hele proces van begin tot eind dekken, dun maar compleet: order erin, produceren, etiketteren, verzenden, factureren. De helft van de schermen van elke stap is geen MVP; daar kan niemand mee werken.\n\nVoor een Lean-consultant is het herkenbaar: klein beginnen en eerst op één lijn leren. Waar het verschilt: wettelijke en veiligheids-Musts, zoals het traceren van voedselbatches, schaaf je nooit weg. Een scherpe vraag: “Wat doen we op de eerste maandag als dit er niet is?”',
           ],
@@ -513,6 +515,7 @@ export default {
         {
           id: 'custom',
           title: 'Configuratie of maatwerk',
+          model: { id: 'pm.itproject.fitgap.custom', after: 0 },
           teach: [
             'Configuratie is instellingen gebruiken die de leverancier ondersteunt: een veld dat verplicht wordt, een goedkeuringsstap, je eigen etiketlayout. Dat overleeft updates.\n\nMaatwerk is eigen code schrijven zodat het systeem zich anders gedraagt. Dat kost één keer geld, en bij elke update opnieuw, want iemand moet controleren en testen of het nog werkt. Bij SaaS, software die je huurt en die de leverancier draait, is maatwerk vaak beperkt tot uitbreidingen via vaste koppelingen, juist omdat de updates meerdere keren per jaar voor elke klant komen.',
           ],
@@ -761,6 +764,7 @@ export default {
         {
           id: 'reserve',
           title: 'De scopereserve',
+          model: { id: 'pm.itproject.scopegov.reserve', after: 0 },
           teach: [
             'Meebewegen werkt alleen met een scopereserve: een gepland deel van de scope dat je mag laten vallen. De vuistregel van DSDM is dat de Coulds zo’n 20% van de inspanning kosten. Komt er een tegenvaller, dan vallen eerst de Coulds af, dan de Shoulds, en niet de datum.\n\nSpreek dat vooraf af met de sponsor en de implementatiepartner. En kijk in het contract: een vaste prijs voor een vaste scope maakt van elke geschrapte regel een onderhandeling.',
           ],
@@ -1262,6 +1266,7 @@ export default {
         {
           id: 'matrix',
           title: 'De beoordelingsmatrix',
+          model: { id: 'pm.itproject.selection.matrix', after: 0 },
           teach: [
             'Spreek de beoordelingsmatrix af voordat je de voorstellen ziet: de criteria, hun gewichten en wat een 1 en een 5 betekenen. Bijvoorbeeld: functionele fit 35%, totale kosten 25%, sterkte van de partner 20%, techniek en koppelingen 20%.\n\nElke leverancier krijgt per criterium een score van 1 tot 5; vermenigvuldig met het gewicht en tel op. Door de gewichten eerst vast te leggen, kan niemand de uitkomst achteraf sturen.',
           ],
@@ -1279,6 +1284,7 @@ export default {
         {
           id: 'demo',
           title: 'De scripted demo',
+          model: { id: 'pm.itproject.selection.demo', after: 0 },
           teach: [
             'De scripted demo is de kern. Elke leverancier laat jouw scenario’s zien met jouw data, volgens hetzelfde script: “Een batch die kwaliteit blokkeert, een herbewerkingsorder, een terugroepactie bij een klant.” Niet hun eigen gepolijste rondleiding.\n\nKey users scoren live, per scenario. Je ziet snel wie het echt in de standaard heeft en wie slides laat zien of belooft “dat staat op de roadmap”.',
           ],
@@ -1493,6 +1499,7 @@ export default {
         {
           id: 'hours',
           title: 'Je eigen uren en backfill',
+          model: { id: 'pm.itproject.tco.hours', after: 0 },
           teach: [
             'Je eigen uren zijn de vaakst vergeten regel. Key users, de ervaren medewerkers die meehelpen met ontwerpen, testen en trainen, steken vaak maandenlang een groot deel van hun week in het project.\n\nMoet iemand anders hun gewone werk doen, dan is dat backfill: een tijdelijke vervanger of overuren, en dat kost geld. Reken het mee. Doe je dat niet, dan haalt het project ongemerkt capaciteit weg bij de productie.',
           ],
@@ -2022,6 +2029,7 @@ export default {
         {
           id: 'timing',
           title: 'De timing: niet in het piekseizoen',
+          model: { id: 'pm.itproject.rollout.timing', after: 0 },
           teach: [
             'De timing telt net zo zwaar als de aanpak. In 1999 ging de Amerikaanse chocolademaker Hershey in juli live met een nieuw ERP, en kon volgens het blad CIO door orderproblemen in het Halloweenseizoen voor zo’n 100 miljoen dollar aan orders niet leveren.\n\nDe les: ga nooit live in je piekseizoen. Een scherpe vraag: “Wat is onze rustigste maand, en staat de go-live daar gepland?”',
           ],
@@ -2490,6 +2498,7 @@ export default {
         {
           id: 'clock',
           title: 'De klok van maandagochtend',
+          model: { id: 'pm.itproject.cutover.clock', after: 0 },
           teach: [
             'In een fabriek bepaalt maandagochtend de klok: de eerste ploeg heeft om 06:00 orders, etiketten en de weegschalen nodig. Reken vanaf die tijd terug.\n\nWat vaak misgaat: geen generale repetitie, dus het laden van de data duurt veel langer dan gepland, en de go/no-go wordt “we zijn te ver om nog te stoppen”. Een scherpe vraag: “Als de go/no-go op zaterdag nee zegt, wat doen de lijnen dan op maandag?”',
           ],
@@ -2909,6 +2918,7 @@ export default {
         {
           id: 'keyusers',
           title: 'Key users en scenario’s',
+          model: { id: 'pm.itproject.uat.keyusers', after: 0 },
           teach: [
             'Het testen doen key users: ervaren medewerkers van elke afdeling die meehelpen het systeem te ontwerpen, het testen en later hun collega’s trainen. Niet de partner.\n\nZe testen met testscenario’s uit het echte werk: “Er komt een spoedorder binnen terwijl er van één materiaal te weinig is.” “Kwaliteit blokkeert een batch die al half verpakt is.” “Een klant stuurt een pallet terug.” Elk scenario verwijst terug naar de requirements, zodat je weet dat elke Must getest is.',
           ],

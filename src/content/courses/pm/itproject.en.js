@@ -291,6 +291,7 @@ export default {
         {
           id: 'term',
           title: 'What an MVP is',
+          model: { id: 'pm.itproject.mvp.term', after: 0 },
           teach: [
             'MVP stands for minimum viable product. Frank Robinson coined the term in 2001; Eric Ries made it famous with The Lean Startup (2011), as the smallest version that lets you learn the most from real users.\n\nIn ERP and MES projects people use it more loosely: the smallest scope you can go live with on a real line. The MVP cut line is the line in the sorted list above which everything must be ready for go-live.',
           ],
@@ -307,6 +308,7 @@ export default {
         {
           id: 'whole',
           title: 'The whole process, thin but complete',
+          model: { id: 'pm.itproject.mvp.whole', after: 0 },
           teach: [
             'An MVP must cover the whole process from start to finish, thin but complete: order in, produce, label, ship, invoice. Half the screens of every step is not an MVP; nobody can work with it.\n\nFor a Lean consultant it is familiar: start small and learn on one line first. Where it differs: legal and safety Musts, such as tracing food batches, are never trimmed. A sharp question: “What do we do on the first Monday if this is not there?”',
           ],
@@ -511,6 +513,7 @@ export default {
         {
           id: 'custom',
           title: 'Configuration or customisation',
+          model: { id: 'pm.itproject.fitgap.custom', after: 0 },
           teach: [
             'Configuration means using settings the vendor supports: a field that becomes mandatory, an approval step, your own label layout. It survives updates.\n\nCustomisation means writing your own code to make the system behave differently. That costs money once, and again at every update, because someone has to check and test that it still works. In SaaS, software you rent and the vendor runs, customisation is often limited to extensions through fixed interfaces, precisely because updates come several times a year for every customer.',
           ],
@@ -758,6 +761,7 @@ export default {
         {
           id: 'reserve',
           title: 'The scope contingency',
+          model: { id: 'pm.itproject.scopegov.reserve', after: 0 },
           teach: [
             'Flexing only works with scope contingency: a planned part of the scope that you may drop. DSDM’s rule of thumb is that Coulds take about 20% of the effort. If a setback comes, you drop Coulds first, then Shoulds, and not the date.\n\nAgree that up front with the sponsor and the implementation partner. And check the contract: a fixed price for a fixed scope makes every dropped line a negotiation.',
           ],
@@ -1259,6 +1263,7 @@ export default {
         {
           id: 'matrix',
           title: 'The scoring matrix',
+          model: { id: 'pm.itproject.selection.matrix', after: 0 },
           teach: [
             'Agree the scoring matrix before you see the proposals: the criteria, their weights and what a 1 and a 5 mean. For example: functional fit 35%, total cost 25%, strength of the partner 20%, technology and interfaces 20%.\n\nEach vendor gets a score of 1 to 5 per criterion; multiply by the weight and add up. Fixing the weights first keeps people from steering the outcome afterwards.',
           ],
@@ -1276,6 +1281,7 @@ export default {
         {
           id: 'demo',
           title: 'The scripted demo',
+          model: { id: 'pm.itproject.selection.demo', after: 0 },
           teach: [
             'The scripted demo is the heart of it. Each vendor demonstrates your scenarios with your data, using the same script: “A batch that quality puts on hold, a rework order, a customer recall.” Not their own polished tour.\n\nKey users score live, per scenario. You soon see who really has it in the standard and who is showing slides or promising “that’s on the roadmap”.',
           ],
@@ -1490,6 +1496,7 @@ export default {
         {
           id: 'hours',
           title: 'Your own hours and backfill',
+          model: { id: 'pm.itproject.tco.hours', after: 0 },
           teach: [
             'Your own hours are the most forgotten line. Key users, the experienced employees who help design, test and train, often spend a large part of their week on the project for months.\n\nIf their normal work has to be done by someone else, that is backfill: a temporary replacement or overtime, and it costs money. Count it. If you do not, the project silently takes capacity from production.',
           ],
@@ -2020,6 +2027,7 @@ export default {
         {
           id: 'timing',
           title: 'Timing: not in peak season',
+          model: { id: 'pm.itproject.rollout.timing', after: 0 },
           teach: [
             'Timing matters as much as the approach. In 1999 the American chocolate maker Hershey went live with a new ERP in July, and according to CIO magazine its order problems in the Halloween season meant it could not deliver about 100 million dollars of orders.\n\nThe lesson: never go live in your peak season. A sharp question: “What is our quietest month, and is go-live planned there?”',
           ],
@@ -2488,6 +2496,7 @@ export default {
         {
           id: 'clock',
           title: 'The Monday morning clock',
+          model: { id: 'pm.itproject.cutover.clock', after: 0 },
           teach: [
             'In a factory the clock is set by Monday morning: the first shift needs orders, labels and the scales at 06:00. Work back from that time.\n\nWhat often goes wrong: no dress rehearsal, so the data load takes far longer than planned, and the go/no-go turns into “we’re too far in to stop now”. A sharp question: “If the go/no-go on Saturday says no, what do the lines do on Monday?”',
           ],
@@ -2906,6 +2915,7 @@ export default {
         {
           id: 'keyusers',
           title: 'Key users and scenarios',
+          model: { id: 'pm.itproject.uat.keyusers', after: 0 },
           teach: [
             'The testing is done by key users: experienced employees from each department who help design the system, test it and later train their colleagues. Not by the partner.\n\nThey test with test scenarios taken from real work: “A rush order arrives while a material is short.” “Quality blocks a batch that is already half packed.” “A customer returns a pallet.” Each scenario links back to the requirements, so you know every Must has been tested.',
           ],
