@@ -75,7 +75,7 @@ export function weigh(m, L) {
   need(m.rows.reduce((n, r) => n + r.weight, 0) === 100, 'the weights add up to 100');
   need(m.rows.every((r) => Number.isInteger(r.score) && r.score >= 1 && r.score <= 5), 'a score from 1 to 5');
   const pitch = 44;
-  const out = [...small(176, 14, L(m.first), { width: 170, anchor: 'end', cls: 'mc-b' }), ...small(182, 14, L(m.then), { width: 116, anchor: 'start', cls: 'mc-b' })];
+  const out = [...small(146, 14, L(m.first), { width: 72, cls: 'mc-b' }), ...small(240, 14, L(m.then), { width: 116, cls: 'mc-b' })];
   out.push(line(116, 26, 176, 26, 'mc-axis'), line(182, 26, 298, 26, 'mc-axis')); // what is fixed first, and what each vendor gets
   out.push(...small(146, 44, L(m.weight), { width: 70 }), ...small(210, 44, L(m.score), { width: 50 }), ...small(268, 44, L(m.points), { width: 60 }));
   let total = 0;

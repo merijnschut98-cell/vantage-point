@@ -74,9 +74,8 @@ test('weighted scoring: points and total are worked out', () => {
   assert.ok(texts('weigh', {}).includes('3,45'));
   assert.ok(draw('weigh', {}, 'en')[0].some((n) => n.text === '3.45'));
   const at = (word) => nodes('weigh').find((n) => n.text === word).attrs;
-  assert.equal(at('vooraf')['text-anchor'], 'end'); // over the weights, not over the names
-  assert.equal(at('vooraf').x, 176);
-  assert.equal(at('per leverancier').x, 182); // over score and points
+  assert.equal(at('vooraf').x, at('gewicht').x); // over the weights, not over the names
+  assert.equal(at('per leverancier').x, 240); // between score and points
   refused('weigh', { rows: GOOD.weigh.rows.slice(1) }, /100/);
   refused('weigh', { rows: GOOD.weigh.rows.map((r, i) => (i ? r : { ...r, score: 6 })) }, /1 to 5/);
 });
