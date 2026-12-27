@@ -71,7 +71,6 @@ export function link(m, L) {
 export const feederVolt = (start, change, x) => start + change * (2 * x - x * x);
 export function feeder(m, L) {
   const { start, rise, drop, low, high } = m;
-  need(low < start && start < high, 'start: inside the band');
   need(rise > 0 && drop > 0, 'rise and drop: above zero');
   need(start + rise <= high && start - drop >= low, 'the two lines stay inside the band on this card');
   const [x0, x1] = [46, 292];

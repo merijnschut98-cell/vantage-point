@@ -142,3 +142,32 @@ test('a day, the balances and the contract: what would draw something false is r
   refused('hertz', { states: byShape.hertz.draw.states.slice(1) }, /three/);
   refused('link', { contract: 2500 }, /less than/);
 });
+
+test('what is left: false data for each drawing, and marks that stand where the numbers put them', () => {
+  refused('peaks', { times: [16.1, ...byShape.peaks.draw.times.slice(1)] }, /inside the evening/);
+  refused('baseline', { months: [[500, 700], [600, 640], [700, 600], [800, 500]], after: [800, 300] }, /rising line/);
+  refused('baseline', { yMax: 600 }, /inside the axes/);
+  refused('torque', { rated: 1355, start: 2 }, /upper half/);
+  refused('waves', { names: byShape.waves.draw.names.slice(1) }, /names/);
+  // the lane is as wide a part of the road as the contract is of the connection
+  const link = nodes('link');
+  const [road] = ofClass(link, 'mc-cell', 'rect');
+  const [lane] = ofClass(link, 'mc-cell-on', 'rect');
+  close(lane.attrs.width / road.attrs.width, 1200 / 2000);
+  // a steep triangle stays within its height
+  const ys = nodes('powertri', { pf: 0.6 }).find((n) => n.tag === 'polygon').attrs.points.split(' ').map((q) => Number(q.split(',')[1]));
+  close(Math.max(...ys) - Math.min(...ys), 170, 0.2);
+  // use on the left is heavier in the first balance: the left end is lower (a larger y)
+  const beams = ofClass(nodes('hertz'), 'mc-spine', 'line').map((n) => Math.sign(n.attrs.y1 - n.attrs.y2));
+  assert.deepEqual(beams, [1, 0, -1]);
+  // the fan asks a quarter of the torque at half the speed
+  close(fanTorque(byShape.torque.draw, 735), 0.25);
+  // the dot of the day stands in the highest hour, the dot of the ten homes on the top of the sum
+  const day = ofClass(nodes('dayload'), 'mc-dot-on', 'circle')[0];
+  close(day.attrs.cx, 8 + (284 * 7.5) / 24, 0.1);
+  const sum = points(ofClass(nodes('peaks'), 'mc-curve', 'path')[0].attrs.d);
+  const top = sum.reduce((a, b) => (b[1] < a[1] ? b : a));
+  const dot = ofClass(nodes('peaks'), 'mc-dot-on', 'circle')[0];
+  close(dot.attrs.cx, top[0], 2);
+  close(dot.attrs.cy, top[1], 0.2);
+});
