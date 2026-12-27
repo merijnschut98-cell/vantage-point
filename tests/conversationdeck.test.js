@@ -135,6 +135,25 @@ test('the reply that comes later than two seconds brings the card when it comes'
   w.leave();
 });
 
+test('gone back and forth while the other one thinks: the reply does not move him on', async () => {
+  const w = await world();
+  let open;
+  replies = [{ reply: 'laat', gate: new Promise((r) => { open = r; }) }];
+  await w.start();
+  await w.say('antwoord');
+  await sleep(TURN_MS);
+  const turned = w.card();
+  turned.querySelector('.reel-prev').click();
+  w.card().querySelector('.reel-next').click();
+  assert.equal(w.top(), 1);
+  turned.touched = false;
+  open();
+  await after();
+  assert.equal(w.top(), 1);
+  assert.ok(turned.textContent.includes(t('convoAnswered')));
+  w.leave();
+});
+
 test('an arrow back during a take closes the microphone, drops the take and says so', async () => {
   const w = await world();
   await w.start();

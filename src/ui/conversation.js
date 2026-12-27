@@ -24,7 +24,7 @@ export function renderConversation(app, _params, root) {
   if (speechSupported) refreshOnDevice(lang).catch(() => {}); // lazily, never at boot
   const prompt = makePrompt('smalltalk', app.content, Math.random, app.state.seen);
   const turns = [];
-  const st = { mode: speechSupported ? app.state.settings.mode : 'type', speakS: 0, ended: false };
+  const st = { mode: speechSupported ? app.state.settings.mode : 'type', speakS: 0 };
   let alive = true;
   let recognizer = null;
   const cards = []; // cards[0] is the intro, then one for each line of the other person
@@ -71,7 +71,7 @@ export function renderConversation(app, _params, root) {
       if (Date.now() - endAt >= MOVE_MS) finish();
       return true;
     },
-    onLeave() { stopAuto(); stopTake(t('convoStopped')); },
+    onLeave(i) { stopAuto(); cards[i].auto = false; stopTake(t('convoStopped')); }, // once he has moved, he stays in charge
     onEnter(i) {
       const card = cards[i];
       if (i === cards.length - 1) endAt = Date.now();
@@ -156,7 +156,6 @@ export function renderConversation(app, _params, root) {
     await say(card.line, lang);
     if (!alive || st.finishing) return;
     if (card.last) {
-      st.ended = true;
       card.finishes = true;
       card.next.hidden = false;
       card.controls.replaceChildren(h('button', { type: 'button', class: 'btn btn-ghost talk-finish', onclick: finish }, t('finishConvo')));
@@ -312,9 +311,10 @@ export function renderConversation(app, _params, root) {
     // By hand: nothing on the card keeps the focus, so the next one may come by itself. By key or screen reader the
     // focus goes to the back's heading, and it stays until he goes on.
     if (finger && holdsFocus(card.el) && typeof document.activeElement.blur === 'function') document.activeElement.blur();
-    card.auto = finger && !reducedMotion();
+    card.auto = finger && !reducedMotion() && top() === card;
     card.shownAt = 0;
-    flipTo(card.host, back, { onShown: () => { card.shownAt = Date.now(); card.touched = false; comeOn(card); } });
+    card.touched = false;
+    flipTo(card.host, back, { onShown: () => { card.shownAt = Date.now(); comeOn(card); } });
   }
 
   // The next card by itself: only when the turn is over, the reply is there and he has left the card alone.
