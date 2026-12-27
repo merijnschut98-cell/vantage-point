@@ -22,6 +22,7 @@ export default {
       parts: [
         {
           id: 'wall',
+          model: { id: 'pm.devops.pipeline.wall', after: 0 },
           title: 'Waarom DevOps bestaat',
           teach: [
             'Vroeger waren er in IT twee kampen. Ontwikkelaars (development) bouwden nieuwe software; beheerders (operations) hielden de systemen draaiend. De een wilde snel veranderen, de ander wilde rust. Code werd “over de muur gegooid”.\n\nDevOps is de werkwijze die die muur weghaalt: één team is verantwoordelijk voor bouwen én draaien, en automatiseert alles wat vaak terugkomt. Het woord ontstond rond 2009, toen Patrick Debois in Gent de eerste DevOpsDays organiseerde.',
@@ -307,6 +308,7 @@ export default {
         },
         {
           id: 'debate',
+          model: { id: 'pm.devops.tests.debate', after: 0 },
           title: 'Waar experts over twisten',
           teach: [
             'Waar experts over discussiëren: is de piramide nog de juiste vorm? Sommigen pleiten voor meer integratietests, omdat de meeste fouten tussen systemen zitten. De richting blijft hetzelfde: veel snelle tests, weinig trage.\n\nEen scherpe vraag aan een leverancier: “Hoe lang duren jullie automatische tests, en welke delen test je nog met de hand?” Als het antwoord “we testen alles met de hand in de acceptatieweek” is, weet je waar de vertraging zit.',
@@ -503,6 +505,7 @@ export default {
         },
         {
           id: 'trunk',
+          model: { id: 'pm.devops.trunk.trunk', after: 0 },
           title: 'Trunk-based development',
           teach: [
             'Trunk-based development gaat nog een stap verder: branches leven hooguit een paar uur tot een dag. DORA, het onderzoeksprogramma achter de State of DevOps-rapporten, noemt als kenmerken: drie of minder actieve branches, minstens dagelijks samenvoegen, en geen code freeze (een periode waarin niemand code mag toevoegen).\n\nHet tegenovergestelde zijn feature branches die weken leven, gevolgd door een integratiefase. DORA koppelt die aan lagere prestaties.',
@@ -732,6 +735,7 @@ export default {
         },
         {
           id: 'window',
+          model: { id: 'pm.devops.cdflow.window', after: 0 },
           title: 'Het onderhoudsvenster',
           teach: [
             'In een fabriek past continuous deployment zelden overal. Software die een machine aanstuurt, zoals PLC-code (de programmeerbare besturing in een machine) of SCADA (het systeem waarmee operators een installatie bewaken en bedienen), wijzig je liever niet tijdens een productierun, ook al kan de PLC wijzigingen hebben terwijl hij draait.\n\nDaar werk je met een onderhoudsvenster (maintenance window): een afgesproken moment, bijvoorbeeld bij een ploegwissel of geplande stop, waarop een update mag. Continuous delivery kan dan nog steeds: de versie staat klaar, getest, en wacht op het venster.',
@@ -1003,6 +1007,7 @@ export default {
         },
         {
           id: 'together',
+          model: { id: 'pm.devops.fourkeys.together', after: 0 },
           title: 'De vier sleutels samen',
           teach: [
             'Samen heten ze vaak de vier sleutels (four keys). De kern van DORA: de beste teams scoren op alle vier goed. Snelheid en stabiliteit zijn geen ruil, maar gaan samen, omdat kleine wijzigingen makkelijker te testen en te herstellen zijn.\n\nVoor jou als Lean-consultant: de doorlooptijd lijkt op doorlooptijd in een waardestroom, en het faalpercentage op first pass yield, het deel dat in één keer goed is, maar dan omgekeerd.',
@@ -1012,12 +1017,6 @@ export default {
           ],
           simpler: [
             'Denk aan een vrachtschip dat met kleine ladingen vaak vaart: elke lading is snel gecontroleerd en bij schade is er weinig kwijt. Een enorme lading die zelden vaart is traag, en bij schade is veel weg.',
-          ],
-          pictures: [
-            {
-              id: 'pm.devops.fourkeys.keys',
-              alt: 'De vier sleutels in twee groepen: snelheid met deployfrequentie en doorlooptijd van een wijziging, stabiliteit met faalpercentage en hersteltijd na een mislukte deploy.',
-            },
           ],
           ask: [
             'r3',
@@ -1750,6 +1749,7 @@ export default {
         },
         {
           id: 'dash',
+          model: { id: 'pm.devops.metricsuse.dash', after: 0 },
           title: 'Cijfers op het directiedashboard?',
           teach: [
             'Waar experts over discussiëren: horen DORA-cijfers op een directiedashboard? Voor: het maakt IT-prestaties zichtbaar. Tegen: zodra teams worden vergeleken of afgerekend, verliezen de cijfers hun waarde. Veel adviseurs raden aan om de cijfers eerst van het team zelf te laten zijn, als leermiddel.\n\nEen scherpe vraag: “Welke beslissing gaan we nemen op basis van dit cijfer?” Is het antwoord “niemand weet het”, dan is het decoratie.',
@@ -2195,6 +2195,7 @@ export default {
         },
         {
           id: 'kinds',
+          model: { id: 'pm.devops.flags.kinds', after: 0 },
           title: 'Release-flags en ops-flags',
           teach: [
             'Er zijn verschillende soorten flags. Release-flags zijn tijdelijk: ze verdwijnen zodra de functie voor iedereen aan staat. Ops-flags (operationele schakelaars) blijven, als noodknop om een zware functie uit te zetten bij problemen. Pete Hodgson beschreef die indeling in 2017 op de site van Martin Fowler.\n\nVoor jou als consultant: een flag geeft het bedrijf de regie. Productie kan zeggen “pas na de piekweek aan”, zonder dat IT iets hoeft te deployen.',
@@ -2447,6 +2448,7 @@ export default {
         },
         {
           id: 'pick',
+          model: { id: 'pm.devops.strategies.pick', after: 0 },
           title: 'Kiezen bij weinig verkeer',
           teach: [
             'Waar experts over discussiëren: canary is alleen zinvol als je genoeg verkeer hebt om een verschil te zien. Een MES met dertig gebruikers geeft bij 5% één persoon; daar zie je statistisch niets aan. Dan is per lijn of per ploeg uitrollen zinvoller.\n\nEen scherpe vraag voor elk live-moment: “Wat is de impactstraal als dit misgaat, en hoe snel zijn we terug?”',
@@ -2908,6 +2910,7 @@ export default {
         },
         {
           id: 'change',
+          model: { id: 'pm.devops.incident.change', after: 0 },
           title: 'Wijziging: wat is er veranderd?',
           teach: [
             'Een wijziging (change) is het toevoegen, aanpassen of weghalen van iets dat invloed kan hebben op een dienst. Een nieuwe MES-versie, een andere printerdriver, een aangepaste firewall-regel.\n\nVeel incidenten worden veroorzaakt door een wijziging. Daarom is de eerste vraag bij een storing vaak: “Wat is er recent veranderd?” ITIL 4 noemt het beheren van wijzigingen nu change enablement (daarvoor: change management), wijzigingen mogelijk maken, niet tegenhouden.',
@@ -3129,6 +3132,7 @@ export default {
         },
         {
           id: 'avail',
+          model: { id: 'pm.devops.sla.avail', after: 'example' },
           title: 'Beschikbaarheid in uren',
           teach: [
             'Beschikbaarheid (availability) is het deel van de tijd dat een dienst werkt. 99,9% klinkt bijna perfect, maar op een maand van 30 dagen, 720 uur, is 0,1% bijna drie kwartier storing. 99,5% is 3,6 uur.\n\nLet op hoe de leverancier meet: over een maand of een jaar, en telt gepland onderhoud mee? In een fabriek die continu draait, telt elk uur.',
@@ -3586,6 +3590,7 @@ export default {
         },
         {
           id: 'andon',
+          model: { id: 'pm.devops.leanops.andon', after: 0 },
           title: 'Andon: de vlag voor problemen',
           teach: [
             'Hier komt Lean binnen. Andon is bij Toyota het koord of de knop waarmee een operator een probleem meldt: een lamp gaat branden, de teamleider komt, en als het niet binnen de cyclus is opgelost, stopt de lijn.\n\nIn IT is het equivalent een alarm uit monitoring dat het team direct laat stoppen en samen naar het probleem kijken. De voorwaarde is dezelfde als in de fabriek: weinig vals alarm, en iemand die echt komt.',

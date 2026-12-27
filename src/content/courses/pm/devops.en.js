@@ -22,6 +22,7 @@ export default {
       parts: [
         {
           id: 'wall',
+          model: { id: 'pm.devops.pipeline.wall', after: 0 },
           title: 'Why DevOps exists',
           teach: [
             'IT used to have two camps. Developers (development) built new software; operators (operations) kept the systems running. One side wanted fast change, the other wanted calm. Code was “thrown over the wall”.\n\nDevOps is the way of working that removes that wall: one team is responsible for building and running, and automates everything that recurs. The word appeared around 2009, when Patrick Debois organised the first DevOpsDays in Ghent, Belgium.',
@@ -307,6 +308,7 @@ export default {
         },
         {
           id: 'debate',
+          model: { id: 'pm.devops.tests.debate', after: 0 },
           title: 'What experts argue about',
           teach: [
             'What experts argue about: is the pyramid still the right shape? Some argue for more integration tests, because most faults sit between systems. The direction stays the same: many fast tests, few slow ones.\n\nA sharp question for a supplier: “How long do your automated tests take, and which parts do you still test by hand?” If the answer is “we test everything by hand in the acceptance week”, you know where the delay is.',
@@ -503,6 +505,7 @@ export default {
         },
         {
           id: 'trunk',
+          model: { id: 'pm.devops.trunk.trunk', after: 0 },
           title: 'Trunk-based development',
           teach: [
             'Trunk-based development goes a step further: branches live a few hours to a day at most. DORA, the research programme behind the State of DevOps reports, lists as signs: three or fewer active branches, merging at least daily, and no code freeze (a period in which nobody may add code).\n\nThe opposite is feature branches that live for weeks, followed by an integration phase. DORA links those to lower performance.',
@@ -732,6 +735,7 @@ export default {
         },
         {
           id: 'window',
+          model: { id: 'pm.devops.cdflow.window', after: 0 },
           title: 'The maintenance window',
           teach: [
             'In a factory continuous deployment rarely fits everywhere. Software that controls a machine, such as PLC code (the programmable controller in a machine) or SCADA (the system with which operators monitor and operate a plant), you preferably don’t update during a production run, even if the PLC allows changes while running.\n\nThere you work with a maintenance window: an agreed moment, for example at a shift handover or planned stop, when an update is allowed. Continuous delivery is still possible: the version is ready, tested, and waits for the window.',
@@ -1003,6 +1007,7 @@ export default {
         },
         {
           id: 'together',
+          model: { id: 'pm.devops.fourkeys.together', after: 0 },
           title: 'The four keys together',
           teach: [
             'Together they are often called the four keys. The core of DORA: the best teams score well on all four. Speed and stability are not a trade-off but go together, because small changes are easier to test and to recover.\n\nFor you as a Lean consultant: lead time resembles lead time in a value stream, and change fail rate resembles first pass yield, the share that is right first time, but reversed.',
@@ -1012,12 +1017,6 @@ export default {
           ],
           simpler: [
             'Think of a cargo ship that sails often with small loads: each load is checked quickly and little is lost if something is damaged. A huge load that rarely sails is slow, and much is gone if it is damaged.',
-          ],
-          pictures: [
-            {
-              id: 'pm.devops.fourkeys.keys',
-              alt: 'The four keys in two groups: speed with deployment frequency and change lead time, stability with change fail rate and failed deployment recovery time.',
-            },
           ],
           ask: [
             'r3',
@@ -1750,6 +1749,7 @@ export default {
         },
         {
           id: 'dash',
+          model: { id: 'pm.devops.metricsuse.dash', after: 0 },
           title: 'Numbers on the board dashboard?',
           teach: [
             'What experts argue about: do DORA numbers belong on a board dashboard? For: it makes IT performance visible. Against: as soon as teams are compared or judged on them, the numbers lose their value. Many advisers recommend letting the numbers first belong to the team itself, as a learning tool.\n\nA sharp question: “Which decision will we take based on this number?” If the answer is “nobody knows”, it is decoration.',
@@ -2195,6 +2195,7 @@ export default {
         },
         {
           id: 'kinds',
+          model: { id: 'pm.devops.flags.kinds', after: 0 },
           title: 'Release flags and ops flags',
           teach: [
             'There are different kinds of flags. Release flags are temporary: they disappear once the feature is on for everyone. Ops flags (operational switches) stay, as an emergency button to switch off a heavy feature when problems arise. Pete Hodgson described this split in 2017 on Martin Fowler’s site.\n\nFor you as a consultant: a flag gives the business control. Production can say “only after the peak week”, without IT having to deploy anything.',
@@ -2447,6 +2448,7 @@ export default {
         },
         {
           id: 'pick',
+          model: { id: 'pm.devops.strategies.pick', after: 0 },
           title: 'Choosing when traffic is low',
           teach: [
             'What experts argue about: canary only makes sense if you have enough traffic to see a difference. An MES with thirty users gives one person at 5%; statistically you see nothing there. Then rolling out per line or per shift makes more sense.\n\nA sharp question for every go-live moment: “What is the blast radius if this goes wrong, and how fast are we back?”',
@@ -2908,6 +2910,7 @@ export default {
         },
         {
           id: 'change',
+          model: { id: 'pm.devops.incident.change', after: 0 },
           title: 'Change: what has changed?',
           teach: [
             'A change is the addition, modification or removal of anything that could affect a service. A new MES version, a different printer driver, an adjusted firewall rule.\n\nMany incidents are caused by a change. That is why the first question at an outage is often: “What changed recently?” ITIL 4 now calls managing changes change enablement (before that: change management), making changes possible, not stopping them.',
@@ -3129,6 +3132,7 @@ export default {
         },
         {
           id: 'avail',
+          model: { id: 'pm.devops.sla.avail', after: 'example' },
           title: 'Availability in hours',
           teach: [
             'Availability is the share of time a service works. 99.9% sounds nearly perfect, but in a 30-day month, 720 hours, 0.1% is nearly three quarters of an hour of outage. 99.5% is 3.6 hours.\n\nWatch how the supplier measures: over a month or a year, and does planned maintenance count? In a factory that runs continuously, every hour counts.',
@@ -3586,6 +3590,7 @@ export default {
         },
         {
           id: 'andon',
+          model: { id: 'pm.devops.leanops.andon', after: 0 },
           title: 'Andon: the flag for problems',
           teach: [
             'This is where Lean comes in. Andon at Toyota is the cord or button with which an operator reports a problem: a light comes on, the team leader comes, and if it isn’t solved within the cycle, the line stops.\n\nIn IT the equivalent is an alert from monitoring that makes the team stop at once and look at the problem together. The condition is the same as in the factory: few false alarms, and someone who really comes.',
