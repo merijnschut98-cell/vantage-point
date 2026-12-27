@@ -136,18 +136,18 @@ With three layers under water the lowest second line of `iceberg` has at most 23
 |---|---|---|---|
 | `whoruns` | Three layers by three models, your part shrinking to the right | `layers` (3 L); `columns` (3 text); `mine` (3 numbers from 0 to 3, each smaller); `you`, `them` L | `eng.itbasics.saas.shared` |
 | `recovery` | One failure on a line of time to scale, the two limits below | `rpo`, `rto`; `lost` (at most `rpo`), `down` (at most `rto`); `unit`, `last`, `fail`, `up`, `gone`, `still`, `rpoName`, `rtoName` L | `eng.itbasics.backup.cost` |
-| `copies` | A house with the copies inside, one outside, three counted numbers | `copies` (3 of { `name` L, `on`: `disk` or `tape`, `away` }; two kinds or more, exactly one away); `building` L; `counts` (3 L) | `eng.itbasics.backup.limits` |
+| `copies` | A house with the copies inside, one outside, three counted numbers | `copies` (3 of { `name` L, `on`: `disk` or `tape`, `away` }; two kinds or more, exactly one away); `building` L; `counts` (3 L) | `eng.itbasics.backup.rule` |
 | `keys` | Two tables and an arrow from the foreign key to the primary key | `one` { `name` L, `heads` (2 L), `rows` }; `many` { `name`, `heads` (3), `rows` }; `pk`, `fk` L | `eng.itbasics.tables.oneplace` |
-| `joinrows` | Two tables, the result below, the row that drops out | `left` { `name`, `heads`, `rows` of [key, number] }, `right` { `name`, `heads`, `rows` of [key, name] }; `result`, `before`, `gone`, `unit` L | `eng.itbasics.sql.practice` |
-| `fanout` | A grid of stops by operators, the real sum and the joined sum | `operators` (2 or 3 text); `stops` (2 to 4 numbers); `rowsName`, `stopName`, `opName`, `real`, `joined`, `unit` L | `eng.itbasics.datamodel.star` |
-| `mailtray` | Above the sender waits, below the messages wait in a queue | `waiting` (1 to 5); `sender`, `receiver` text; `sync`, `async`, `waits`, `goes`, `down`, `queue` L | `eng.itbasics.integration.errorq` |
-| `semver` | A version number cut in three, the next number of each kind | `version` (3 whole numbers); `names` (3 text); `what` (3 L); `next` L | `eng.itbasics.releases.support` |
+| `joinrows` | Two tables, the result below, the row that drops out | `left` { `name`, `heads`, `rows` of [key, number] }, `right` { `name`, `heads`, `rows` of [key, name] }; `result`, `before`, `gone`, `unit` L | `eng.itbasics.sql.join` |
+| `fanout` | A grid of stops by operators, the real sum and the joined sum | `operators` (2 or 3 text); `stops` (2 to 4 numbers); `rowsName`, `stopName`, `opName`, `real`, `joined`, `unit` L | `eng.itbasics.datamodel.fanout` |
+| `mailtray` | Above the sender waits, below the messages wait in a queue | `waiting` (1 to 5); `sender`, `receiver` text; `sync`, `async`, `waits`, `goes`, `down`, `queue` L | `eng.itbasics.integration.queue` |
+| `semver` | A version number cut in three, the next number of each kind | `version` (3 whole numbers); `names` (3 text); `what` (3 L); `next` L | `eng.itbasics.releases.version` |
 | `sixchecks` | One record and six checks, two by three | `record` L; `checks` (6 of [sign, name L]; signs `empty`, `twice`, `clock`, `range`, `target`, `differ`) | `eng.industry40.dimensions.measure` |
 | `chainclock` | Five steps with their clock, the age at the meeting | `steps` (5 of [name L, hour], in time order); `meet` (after the last step); `meeting`, `age`, `unit` L | `eng.industry40.pipeline.latency` |
-| `elt` | Two orders of extract, load, transform, the platform framed | `ways` (2 of [name, order]; order starts with `e` and has `t` and `l`); `platform`, `raw` L | `eng.industry40.pipeline.store` |
-| `stores` | Shelves, a pool, shelves over a pool | `three` (3 of [name, note L]) | `eng.industry40.pipeline.lineage` |
-| `feeds` | The real line and three models: no data, once, all the time | `real` L; `rows` (3 of [name L, `none`, `once` or `live` in that order, note L]) | `eng.industry40.twin.des` |
-| `star` | A fact table with four dimensions around it | `fact`, `events`, `dim` L; `dims` (4 L) | `eng.industry40.powerbi.shared` |
+| `elt` | Two orders of extract, load, transform, the platform framed | `ways` (2 of [name, order]; order starts with `e` and has `t` and `l`); `platform`, `raw` L | `eng.industry40.pipeline.elt` |
+| `stores` | Shelves, a pool, shelves over a pool | `three` (3 of [name, note L]) | `eng.industry40.pipeline.store` |
+| `feeds` | The real line and three models: no data, once, all the time | `real` L; `rows` (3 of [name L, `none`, `once` or `live` in that order, note L]) | `eng.industry40.twin.kinds` |
+| `star` | A fact table with four dimensions around it | `fact`, `events`, `dim` L; `dims` (4 L) | `eng.industry40.powerbi.star` |
 | `overfit` | The same dots with a straight line and a line through every dot | `seen` (more than 2), `fresh` (more than 2 points from 0 to 100, inside the range seen, further from the chasing line than from the straight one); `calm`, `chase`, `seenName`, `freshName`, `miss` L | `eng.industry40.ml.overfit` |
 
 ## Data of the shapes in `modelit.js`

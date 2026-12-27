@@ -1216,6 +1216,7 @@ export default {
         {
           "id": "star",
           "title": "The star schema",
+          "model": { "id": "eng.industry40.powerbi.star", "after": 0 },
           "teach": [
             "A good semantic model is a star schema: a fact table of events, such as stops or produced parts, surrounded by dimension tables for machine, product, date and shift. IT fundamentals (eng.itbasics) explains the star schema and why careless joins double-count.\n\nGet the model right first; a messy model makes every visual slow and every number suspect."
           ],
@@ -1270,7 +1271,6 @@ export default {
         {
           "id": "shared",
           "title": "One shared model",
-          "model": { "id": "eng.industry40.powerbi.shared", "after": 0 },
           "teach": [
             "What experts argue about: self-service, where every analyst builds a model, versus one certified model that many reports share. Self-service is fast; a shared model keeps one definition of OEE.\n\nTypical failure: OEE as a calculated column, summarised with “average”. The sharp question: “Is this KPI a measure that divides sums, and when was the data last refreshed?”"
           ],
@@ -1333,20 +1333,20 @@ export default {
           "why": "Power Query remembers each step you take, such as removing empty rows. At the next refresh it does so again by itself. DAX comes afterwards: it calculates with data that are already in and tidy. The gateway only carries data from the company network to the cloud."
         },
         {
-          "q": "A Power BI report on performance takes its figures from tables. You can set those up well or badly. Which statements describe a good set-up? Select all that apply.",
+          "q": "You set up a star schema for deliveries to customers, with a row per delivery in the fact table. Which data go in that row? Select all that apply.",
           "kind": "all",
           "options": [
-            "One table holds the events, such as stops and parts made",
-            "A chart gets a table of its own with its figures",
-            "Separate tables describe the machines, products, dates and shifts",
-            "One big table repeats the data of machine and product on the rows",
-            "The figures of a month sit in a separate table"
+            "How many boxes were delivered",
+            "Which town the customer is in",
+            "How many minutes late the delivery was",
+            "How many litres fit in a box of this product",
+            "What the product is called"
           ],
           "answers": [
-            "One table holds the events, such as stops and parts made",
-            "Separate tables describe the machines, products, dates and shifts"
+            "How many boxes were delivered",
+            "How many minutes late the delivery was"
           ],
-          "why": "This is called a star schema: the events in the middle, the descriptions around them. The name of machine 3 then sits in one place. In one big table it appears thousands of times, and errors creep in. With loose tables per chart or per month, figures start to drift apart."
+          "why": "The fact table holds what happened with this one delivery: the boxes and the minutes, which you can add up. The town belongs to the customer, the name and the contents of a box to the product. Those sit once in a dimension table of their own. The row points to them with a number, so you change a new name in one place."
         },
         {
           "q": "Five analysts each calculated the OEE (how well a machine is used) in their own way. Now the plant manager sees five different figures in five reports. What solves this best?",
@@ -2150,6 +2150,7 @@ export default {
         {
           "id": "elt",
           "title": "ETL, ELT and increments",
+          "model": { "id": "eng.industry40.pipeline.elt", "after": 0 },
           "teach": [
             "ETL, extract, transform, load, cleans the data before storing them. ELT, extract, load, transform, first loads the raw data and transforms them inside the platform. Cheap cloud storage made ELT common: the raw copy stays, so you can redo a transformation when a definition changes.\n\nAn incremental load fetches only what is new or changed since the last run; it is faster, but misses corrections to old records unless it is designed for them."
           ],
@@ -2205,7 +2206,6 @@ export default {
         {
           "id": "lineage",
           "title": "Tracing a number",
-          "model": { "id": "eng.industry40.pipeline.lineage", "after": 0 },
           "teach": [
             "What experts argue about: one platform for all data, or keeping second-by-second data in the historian and copying only aggregates, such as minutes per machine state per hour. Copying every second of every tag is expensive and rarely used.\n\nTypical failure: nobody can trace a number that looks wrong. Data lineage, the record of where each number came from and what was done to it, is the fix. The sharp question: “Can you show me the path of this number from the machine to the screen?”"
           ],
@@ -2234,16 +2234,16 @@ export default {
           "why": "What happened after 23:00 was never sent. The steps after that just copy what was already there. So the report being refreshed this morning does not make the figures any fresher. If you want to see the night shift, the sending must happen later or more often."
         },
         {
-          hint: 'Watch the order of the letters. In each of the two, what has already happened to the data at the moment they are stored?',
-          "q": "Data reach a platform by ETL or ELT: extract (E), transform (T) and load (L), in the order of the letters. What is the main advantage of ELT?",
+          "hint": "Watch the order. What has already happened to the readings at the moment they are stored?",
+          "q": "A platform collects temperature readings every night. First it throws away values above 100 °C as measuring errors, then it stores the rest. A year later those values turn out to be real, but the source no longer has them. What would have prevented this?",
           "options": [
-            "It needs no storage, because data stay in the source",
-            "It stores less data than ETL, so it is cheaper",
-            "It cleans the data before they are stored anywhere",
-            "Raw data stay, so you can redo a transformation"
+            "Collecting the readings by the hour instead of by the night",
+            "Cleaning the readings in the source, before they are collected",
+            "Skipping the readings of a night when there is an error in them",
+            "Storing the readings raw first and cleaning them afterwards"
           ],
-          "answer": "Raw data stay, so you can redo a transformation",
-          "why": "Loading raw data first keeps the original, so a changed definition can be applied to the whole history."
+          "answer": "Storing the readings raw first and cleaning them afterwards",
+          "why": "This platform worked with ETL: clean first, then store. What you throw away then is gone. With ELT the raw copy sits in the platform. You change the rule and redo the cleaning for the whole year. Collecting more often gives fresher news, but the same rule would still throw the high values away."
         },
         {
           "q": "A plant wants to keep camera images, sound recordings and raw sensor files cheaply. Nobody knows yet what they will be needed for. Which storage suits that?",
@@ -2360,6 +2360,7 @@ export default {
         {
           "id": "roles",
           "title": "Owner, steward, custodian",
+          "model": { "id": "eng.industry40.ownership.roles", "after": 0 },
           "teach": [
             "Data ownership answers: who decides what a piece of data means, and who makes sure it is right? Three roles are common. The data owner, usually a business manager, is accountable for a data domain, such as production for stop reasons. A data steward does the daily work: definitions, rules, fixing errors. A data custodian, often IT, runs the systems that store and move the data.\n\nIT keeps the database running; it cannot decide what “planned time” means."
           ],
@@ -2376,7 +2377,6 @@ export default {
         {
           "id": "contract",
           "title": "The data contract",
-          "model": { "id": "eng.industry40.ownership.contract", "after": 0 },
           "teach": [
             "A data contract is an agreement between the team that produces data and the teams that use them: which fields, their meaning and units, how fresh, how complete, and what happens before something changes. Think of it as the written specification of an interface, with an owner.\n\nWithout one, every MES update, renamed tag or new reason code can silently break the reports downstream."
           ],
@@ -3573,6 +3573,7 @@ export default {
         {
           "id": "kinds",
           "title": "Many kinds of digital twin",
+          "model": { "id": "eng.industry40.twin.kinds", "after": 0 },
           "teach": [
             "“Digital twin” covers different things: a 3D CAD model, the design on screen; virtual commissioning, testing PLC code on a simulation before the machine is built; discrete-event simulation (DES) of material flow; a physics model; or a live model fed real-time data.\n\nStrictly, a twin stays linked to live data from the real line; without that link, a simulation is a model, often a twin’s start.\n\nAsk which is meant. Most twins are built from physics or flow logic, not learned from data."
           ],
@@ -3590,7 +3591,6 @@ export default {
         {
           "id": "des",
           "title": "When simulation beats a spreadsheet",
-          "model": { "id": "eng.industry40.twin.des", "after": 0 },
           "teach": [
             "DES helps when variability and interaction matter: breakdowns, changeovers, buffers, shared operators or AGVs (automated guided vehicles), product mix. A spreadsheet works with averages and misses blocking (a machine cannot pass its part on) and starving (it waits for parts).\n\nTwo machines in series without a buffer, at 90% and 85% availability, give roughly 0.90 × 0.85 = 76.5% (a common approximation). A buffer wins part of that back; the model tells you how large it must be."
           ],

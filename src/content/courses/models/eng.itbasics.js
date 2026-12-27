@@ -17,11 +17,12 @@ export default {
       columns: ['IaaS', 'PaaS', 'SaaS'], mine: [2, 1, 0], you: L('jij', 'you'), them: L('aanbieder', 'provider'),
     },
     parts: [
-      P('IaaS', 'IaaS', 'Infrastructure as a service: je huurt kale virtuele machines en installeert de rest zelf.', 'Infrastructure as a service: you rent bare virtual machines and install the rest yourself.'),
-      P('PaaS', 'PaaS', 'Platform as a service: de aanbieder onderhoudt ook het besturingssysteem. Jij brengt je eigen applicatie mee.', 'Platform as a service: the provider also maintains the operating system. You bring your own application.'),
-      P('SaaS', 'SaaS', 'Software as a service: kant-en-klare software. De lagen tonen alleen de techniek, niet al je taken.', 'Software as a service: ready-made software. The layers show only the technology, not all your tasks.'),
+      P('IaaS', 'IaaS', 'Infrastructure as a service: je huurt virtuele computers. Het besturingssysteem, zoals Windows, en de programma’s installeer je zelf.', 'Infrastructure as a service: you rent virtual computers. You install the operating system (such as Windows) and programs.'),
+      P('PaaS', 'PaaS', 'Platform as a service: de aanbieder houdt ook het besturingssysteem bij. Jij zorgt voor je eigen applicatie.', 'Platform as a service: the provider also maintains the operating system. You look after your own application.'),
+      P('SaaS', 'SaaS', 'Software as a service: je gebruikt een kant-en-klaar programma in de browser. De techniek is voor de aanbieder.', 'Software as a service: you use a ready-made program in the browser. The provider looks after the technology.'),
+      P('Let op', 'Note', 'Het plaatje toont alleen de techniek. Ook bij SaaS houd je zelf taken over.', 'The picture shows only the technology. With SaaS too, some tasks stay with you.'),
     ],
-    work: L('Een sportclub houdt de ledenlijst bij in een online pakket: SaaS. Bouwt een vrijwilliger zelf een inschrijfpagina op een gehuurd platform, dan is dat PaaS.', 'A sports club keeps its member list in an online package: SaaS. If a volunteer builds a sign-up page on a rented platform, that is PaaS.'),
+    work: L('Een leverancier biedt een onderhoudssysteem “in de cloud” aan. Vraag in welke kolom het past. Is het IaaS, dan moet jullie IT het besturingssysteem en de applicatie zelf bijwerken.', 'A supplier offers a maintenance system “in the cloud”. Ask which column it fits. If it is IaaS, your own IT must keep the operating system and the application up to date.'),
   },
 
   'eng.itbasics.backup.cost': {
@@ -36,31 +37,32 @@ export default {
       gone: L('werk weg', 'lost'), still: L('stil', 'down'), rpoName: L('RPO', 'RPO'), rtoName: L('RTO', 'RTO'),
     },
     parts: [
-      P('RPO', 'RPO', 'Recovery point objective: hoeveel werk je hoogstens kwijt mag zijn, terug vanaf de storing.', 'Recovery point objective: how much work you may lose at most, counted back from the failure.'),
-      P('RTO', 'RTO', 'Recovery time objective: hoe lang het systeem hoogstens mag stilliggen, vooruit vanaf de storing.', 'Recovery time objective: how long the system may be down at most, counted forwards from the failure.'),
-      P('Geld', 'Money', 'Vaker een back-up maakt de eerste grens kleiner, een klaarstaand reservesysteem de tweede. Beide kosten geld.', 'More frequent backups shrink the first limit, a standby system the second. Both cost money.'),
+      P('RPO', 'RPO', 'Recovery point objective: de afspraak hoeveel uur werk je hoogstens kwijt mag zijn, terug vanaf de storing.', 'Recovery point objective: how many hours of work you agree to lose at most, back from the failure.'),
+      P('RTO', 'RTO', 'Recovery time objective: de afspraak hoelang het systeem hoogstens mag stilliggen, vooruit vanaf de storing.', 'Recovery time objective: how long you agree it may be down at most, forward from the failure.'),
+      P('Geld', 'Money', 'Voor een kortere RPO maak je vaker een back-up, voor een kortere RTO staat er een reservesysteem klaar.', 'For a shorter RPO you back up more often, for a shorter RTO a standby system is ready.'),
     ],
-    work: L('In het plaatje is 5 uur werk weg: alles sinds de laatste back-up. Na 3 uur stilstand is alles hersteld. Beide grenzen zijn gehaald.', 'In the picture, the work of 5 hours since the last backup is lost. After 3 hours down, everything is restored. Both limits are met.'),
+    work: L('Het productiesysteem valt uit en er is vijf uur werk weg: alles sinds de laatste back-up. Na drie uur is het hersteld. Beide afspraken zijn gehaald. Vraag productie of dat kort genoeg is.', 'The production system fails and five hours of work are lost: everything since the last backup. After three hours it is restored. Both agreements are met. Ask production if that is short enough.'),
   },
 
-  'eng.itbasics.backup.limits': {
+  'eng.itbasics.backup.rule': {
     shape: 'copies',
     name: L('De 3-2-1-regel', 'The 3-2-1 rule'),
-    // Popularised by the photographer Peter Krogh, The DAM Book, 2005.
+    // Peter Krogh, The DAM Book: Barracuda gives 2005 (first edition); US-CERT, Data Backup Options (2012), cites the second,
+    // 2009, and so does https://engadget.com/2280127/backing-up-data-3-2-1-rule-explained/
     source: 'https://www.barracuda.com/support/glossary/3-2-1-backup-rule',
-    by: L('Bekend geworden door fotograaf Peter Krogh, in The DAM Book (2005)', 'Made popular by the photographer Peter Krogh, in The DAM Book (2005)'),
+    by: L('Bekend geworden door fotograaf Peter Krogh, in The DAM Book. Bronnen noemen de eerste druk (2005) of de tweede (2009)', 'Made popular by the photographer Peter Krogh, in The DAM Book. Sources cite the first edition (2005) or the second (2009)'),
     alt: L('Een gebouw met het origineel en een kopie op tape, en daarbuiten nog een kopie. Samen 3 kopieën, 2 soorten opslag, 1 buiten.', 'A building with the original and a copy on tape, and another copy outside it. Together 3 copies, 2 kinds of storage, 1 outside.'),
     draw: {
       copies: [{ name: L('origineel', 'original'), on: 'disk' }, { name: L('kopie op tape', 'copy on tape'), on: 'tape' }, { name: L('kopie elders', 'copy elsewhere'), on: 'disk', away: true }],
       building: L('het gebouw', 'the building'), counts: [L('kopieën', 'copies'), L('soorten opslag', 'kinds of storage'), L('buiten het gebouw', 'outside the building')],
     },
     parts: [
-      P('Drie', 'Three', 'Drie keer dezelfde gegevens: het origineel en twee kopieën.', 'The same data three times: the original and two copies.'),
-      P('Twee', 'Two', 'Twee soorten opslag, zoals een schijf en tape. Eén soort fout treft dan niet alles.', 'Two kinds of storage, such as disk and tape. One kind of fault then does not hit everything.'),
-      P('Eén', 'One', 'Eén kopie staat buiten het gebouw, zodat een brand niet alles meeneemt.', 'One copy stands outside the building, so a fire does not take everything.'),
-      P('Erbij', 'Extra', 'Tegen ransomware komt er vaak een kopie bij die niemand kan wijzigen.', 'Against ransomware, a copy that nobody can change is often added.'),
+      P('Drie', 'Three', 'Je bewaart de gegevens drie keer: het origineel en twee kopieën.', 'You keep the data three times: the original and two copies.'),
+      P('Twee', 'Two', 'Je gebruikt twee soorten opslag, zoals een schijf en tape (magneetband). Eén soort fout raakt dan niet alles.', 'You use two kinds of storage, such as disk and magnetic tape. One fault then spares the other.'),
+      P('Eén', 'One', 'Er ligt één kopie elders, buiten het gebouw, zodat een brand niet alles meeneemt.', 'There is one copy elsewhere, outside the building, so that a fire does not take everything.'),
+      P('Erbij', 'Extra', 'Ransomware (gijzelsoftware) maakt ook back-ups onleesbaar. Daarom komt er vaak een kopie bij die niemand kan wijzigen.', 'Ransomware makes backups unreadable too. That is why many add a copy that nobody can change.'),
     ],
-    work: L('Een fotograaf bewaart foto’s op de laptop, zet een kopie op tape in de kast en bewaart nog een kopie elders, bij familie.', 'A photographer keeps photos on a laptop, puts one copy on tape in a cupboard and keeps another copy elsewhere, with family.'),
+    work: L('De programma’s van de machinebesturing staan op de server in de hal, met een kopie op tape in de kluis. Vraag waar de derde kopie ligt: die hoort in een ander gebouw.', 'The programs of the machine controls sit on the server in the hall, with a copy on tape in the safe. Ask where the third copy is: it belongs in another building.'),
   },
 
   'eng.itbasics.tables.oneplace': {
@@ -76,14 +78,14 @@ export default {
       pk: L('primaire sleutel', 'primary key'), fk: L('vreemde sleutel', 'foreign key'),
     },
     parts: [
-      P('Primaire sleutel', 'Primary key', 'De kolom die elke rij uniek maakt. Geen twee machines hebben hetzelfde nummer.', 'The column that makes each row unique. No two machines have the same number.'),
-      P('Vreemde sleutel', 'Foreign key', 'Een kolom die naar de primaire sleutel van een andere tabel wijst.', 'A column that points to the primary key of another table.'),
-      P('Waarom', 'Why', 'De naam van een machine staat zo op één plek. Een andere naam pas je één keer aan.', 'The name of a machine then sits in one place. A new name is changed once.'),
+      P('Primaire sleutel', 'Primary key', 'Dit is de kolom die elke rij uniek maakt. Twee machines kunnen dus niet hetzelfde nummer hebben.', 'This is the column that makes each row unique. So two machines cannot have the same number.'),
+      P('Vreemde sleutel', 'Foreign key', 'Deze kolom wijst naar de primaire sleutel van een andere tabel. Zo weet je welke machine stilstond.', 'This column points to the primary key of another table. That tells you which machine stood still.'),
+      P('Waarom', 'Why', 'De naam van een machine staat zo op één plek. Een nieuwe naam typ je maar één keer.', 'The name of a machine then sits in one place. You type a new name only once.'),
     ],
-    work: L('Stilstand 501 wijst naar P-02. Zo weet je dat Robot 2 twaalf minuten stillag, zonder die naam bij de stilstand te typen.', 'Stop 501 points to P-02. So you know Robot 2 stood still for twelve minutes, without typing that name with the stop.'),
+    work: L('Stop 501 noemt alleen P-02. Volg de pijl en je ziet dat Robot 2 twaalf minuten stilstond. Krijg je een lijst met alleen stops, vraag dan ook de tabel met machines.', 'Stop 501 only names P-02. Follow the arrow and you see that Robot 2 stood still for twelve minutes. If you get a list of stops only, ask for the table of machines too.'),
   },
 
-  'eng.itbasics.sql.practice': {
+  'eng.itbasics.sql.join': {
     shape: 'joinrows',
     name: L('JOIN: wat wegvalt', 'JOIN: what drops out'),
     // An inner join drops rows without a match: https://en.wikipedia.org/wiki/Join_(SQL)
@@ -95,14 +97,14 @@ export default {
       result: L('na de JOIN', 'after the JOIN'), before: L('alle stilstanden', 'all stops'), gone: L('valt weg', 'drops out'), unit: L('min', 'min'),
     },
     parts: [
-      P('JOIN', 'JOIN', 'Koppelt twee tabellen via een sleutel, hier het machinenummer.', 'Links two tables through a key, here the machine number.'),
-      P('Match', 'Match', 'Een gewone JOIN toont alleen rijen die in beide tabellen voorkomen. Een rij zonder match valt weg.', 'A plain JOIN only shows rows that occur in both tables. A row without a match drops out.'),
-      P('Stil verlies', 'Silent loss', 'Er komt geen foutmelding. Het totaal na de JOIN is gewoon lager dan het echt was.', 'There is no error message. The total after the JOIN is simply lower than it really was.'),
+      P('JOIN', 'JOIN', 'Met deze opdracht koppelt de database twee tabellen via een sleutel, hier de kolom “machine”.', 'With this command the database links two tables through a key, here the column “machine”.'),
+      P('Match', 'Match', 'Een match is een waarde die in beide tabellen staat. Een rij zonder match valt weg.', 'A match is a value in both tables. A row without a match drops out.'),
+      P('Stil verlies', 'Silent loss', 'Je krijgt geen foutmelding. Het totaal na de JOIN is gewoon lager dan het echte totaal.', 'You get no error message. The total after the JOIN is simply lower than the real total.'),
     ],
-    work: L('Stel dat een nieuwe machine C nog niet in de machinetabel staat. Haar stilstanden verdwijnen dan uit het overzicht: 45 minuten lijkt 35.', 'Say a new machine C is not yet in the machine table. Its stops then vanish from the overview: 45 minutes looks like 35.'),
+    work: L('Machine C is nieuw en staat nog niet in de machinetabel. Het rapport toont daardoor 35 minuten in plaats van 45. Leg zo’n totaal dus eerst naast de lijst met stilstanden.', 'Machine C is new and not yet in the machine table. So the report shows 35 minutes instead of 45. Compare such a total with the list of stops first.'),
   },
 
-  'eng.itbasics.datamodel.star': {
+  'eng.itbasics.datamodel.fanout': {
     shape: 'fanout',
     name: L('Fan-out: dubbel tellen', 'Fan-out: counting twice'),
     own: true,
@@ -112,11 +114,11 @@ export default {
       real: L('echt', 'real'), joined: L('na koppelen', 'after the join'), unit: L('min', 'min'),
     },
     parts: [
-      P('Twee keer veel', 'Twice many', 'Bij één order horen meerdere stilstanden en ook meerdere operators.', 'One order has several stops and also several operators.'),
-      P('Alle combinaties', 'Every combination', 'Koppel je beide op het ordernummer, dan krijgt elke stilstand een rij per operator.', 'Join both on the order number and every stop gets one row for each operator.'),
-      P('Signaal', 'Signal', 'Geen foutmelding. Alleen het aantal rijen verraadt het: tel vóór en na het koppelen.', 'No error message. Only the number of rows gives it away: count before and after the join.'),
+      P('Eén order', 'One order', 'Bij deze order horen drie stops en ook twee operators: twee lijsten met meer dan één rij.', 'This order has three stops and also two operators: two lists with more than one row.'),
+      P('Alle combinaties', 'Every combination', 'Koppel je de lijsten op ordernummer, dan krijgt elke stop een rij per operator. Dat zijn zes rijen.', 'Join the lists on the order number and every stop gets a row per operator: six rows.'),
+      P('Dubbel geteld', 'Counted twice', 'Echt was het 35 minuten. Elke stop staat er na koppelen twee keer in, dus de som wordt 70.', 'The real total was 35 minutes. After the join every stop is in there twice, so it becomes 70.'),
     ],
-    work: L('Ali en Bo werkten aan dezelfde order. Echt was het 35 minuten stilstand. De optelling na koppelen geeft 70, want elke stop staat er twee keer.', 'Ali and Bo worked on the same order. The real downtime was 35 minutes. The sum after the join gives 70, because every stop appears twice.'),
+    work: L('Het rapport zegt 70 minuten, het stoplog 35, en niemand kreeg een foutmelding. Dat is twee keer zoveel, en er waren twee operators. Vraag de analist dan welke tabellen hij heeft gekoppeld.', 'The report says 70 minutes, the stop log 35, and nobody got an error message. That is twice as much, and there were two operators. Then ask the analyst which tables were joined.'),
   },
 
   'eng.itbasics.clientserver.practice': {
@@ -133,14 +135,14 @@ export default {
       ],
     },
     parts: [
-      P('Schermen', 'Screens', 'Hier tik of klik je. Je vraag gaat omlaag, het antwoord komt terug.', 'Here you tap or click. Your request goes down, the answer comes back.'),
-      P('Regels', 'Rules', 'Hier staat wat het bedrijf wel en niet toestaat.', 'This holds what the company allows and does not allow.'),
-      P('Gegevens', 'Data', 'De database onthoudt alles. De lagen kunnen op verschillende servers draaien.', 'The database remembers everything. The layers can run on different servers.'),
+      P('Schermen', 'Screens', 'De presentatielaag is wat je ziet en aanklikt. Die stuurt je vraag omlaag en toont het antwoord.', 'The presentation layer is what you see and click. It sends your request down and shows the answer.'),
+      P('Regels', 'Rules', 'De applicatielaag kent de regels van het bedrijf en controleert of iets mag.', 'The application layer knows the rules of the company and checks whether something is allowed.'),
+      P('Gegevens', 'Data', 'De databaselaag bewaart alles en zoekt het weer op. De lagen draaien vaak op verschillende servers.', 'The database layer stores everything and looks it up again. The layers often run on different servers.'),
     ],
-    work: L('Je reserveert online een vergaderzaal. Het scherm toont de agenda, een regel weigert een dubbele boeking en de database onthoudt wie wanneer komt.', 'You book a meeting room online. The screen shows the calendar, a rule refuses a double booking and the database remembers who comes when.'),
+    work: L('Je vraagt een dag vrij aan in het personeelssysteem. Het scherm toont het formulier, een regel controleert je saldo en de database legt de dag vast. Klopt het saldo niet, laat dan de gegevens nakijken.', 'You ask for a day off in the staff system. The screen shows the form, a rule checks your balance and the database records the day. If the balance is wrong, have the data checked.'),
   },
 
-  'eng.itbasics.integration.errorq': {
+  'eng.itbasics.integration.queue': {
     shape: 'mailtray',
     name: L('Wachten of een wachtrij', 'Waiting or a queue'),
     own: true,
@@ -150,14 +152,14 @@ export default {
       waits: L('wacht', 'waits'), goes: L('werkt door', 'goes on'), down: L('plat', 'down'), queue: L('wachtrij', 'queue'),
     },
     parts: [
-      P('MES en ERP', 'MES and ERP', 'MES is het productiesysteem, ERP het bedrijfssysteem voor onder meer orders en voorraad.', 'MES is the production system, ERP the business system for orders, stock and more.'),
+      P('MES en ERP', 'MES and ERP', 'MES is het productiesysteem, ERP het bedrijfssysteem voor onder meer orders en voorraad. Hier ligt het ERP plat.', 'MES is the production system, ERP the business system for orders and stock. Here the ERP is down.'),
       P('Synchroon', 'Synchronous', 'De zender wacht op antwoord. Ligt de ontvanger plat, dan staat de zender ook stil.', 'The sender waits for an answer. If the receiver is down, the sender stands still too.'),
-      P('Asynchroon', 'Asynchronous', 'De zender legt het bericht in een tussenopslag en werkt door. De ontvanger haalt het later op.', 'The sender puts the message in an in-between store and goes on. The receiver collects it later.'),
+      P('Asynchroon', 'Asynchronous', 'De zender zet het bericht in een wachtrij (tussenopslag) en werkt door. De ontvanger haalt het later op.', 'The sender puts the message in a queue (waiting place) and goes on. The receiver collects it later.'),
     ],
-    work: L('De kantinekassa stuurt elke verkoop naar de boekhouding. Is die een uur onbereikbaar, dan wachten de verkopen in de wachtrij en rekent de kassa gewoon af.', 'The canteen till sends every sale to accounting. If that is unreachable for an hour, the sales wait in the queue and the till keeps serving.'),
+    work: L('Het ERP ligt een uur plat voor onderhoud. Onderaan wachten al drie berichten, die later alsnog aankomen. De ploeg merkt er niets van. Vraag bij een nieuwe koppeling welke van de twee het wordt.', 'The ERP is down for an hour of maintenance. Below, three messages already wait and will still arrive. The crew notices nothing. With a new interface, ask which of the two it will be.'),
   },
 
-  'eng.itbasics.releases.support': {
+  'eng.itbasics.releases.version': {
     shape: 'semver',
     name: L('MAJOR.MINOR.PATCH', 'MAJOR.MINOR.PATCH'),
     // Semantic Versioning 2.0.0, originally authored by Tom Preston-Werner.
@@ -169,17 +171,17 @@ export default {
       what: [L('niet meer compatibel', 'no longer compatible'), L('nieuwe functies', 'new features'), L('foutherstel', 'bug fixes')],
     },
     parts: [
-      P('MAJOR', 'MAJOR', 'Het eerste getal. Niet meer compatibel: koppelingen of rapporten kunnen na deze sprong stoppen.', 'The first number. No longer compatible: interfaces or reports can stop after this jump.'),
-      P('MINOR', 'MINOR', 'Het middelste getal. Er komen nieuwe functies bij, wat er al was blijft werken.', 'The middle number. New features are added, what existed keeps working.'),
-      P('PATCH', 'PATCH', 'Het laatste getal. Alleen foutherstel: iets dat kapot was, is gerepareerd.', 'The last number. Only bug fixes: something that was broken is repaired.'),
-      P('Let op', 'Note', 'Niet elke leverancier houdt zich er strikt aan. Lees altijd de lijst met wijzigingen.', 'Not every supplier sticks to it strictly. Always read the list of changes.'),
+      P('MAJOR', 'MAJOR', 'Het eerste getal gaat omhoog als iets niet meer compatibel is. Koppelingen of rapporten kunnen dan stoppen.', 'The first number goes up when something is no longer compatible. Interfaces or reports can then stop.'),
+      P('MINOR', 'MINOR', 'Het middelste getal gaat omhoog bij nieuwe functies. Wat er al was, blijft werken.', 'The middle number goes up with new features. What was already there keeps working.'),
+      P('PATCH', 'PATCH', 'Het laatste getal gaat omhoog als er alleen fouten zijn hersteld.', 'The last number goes up when only faults have been repaired.'),
+      P('Let op', 'Note', 'Niet elke leverancier houdt zich hier strikt aan. Lees bij elke volgende versie de release notes (lijst met wijzigingen).', 'Not every supplier sticks to this. For the next one, read the release notes, the list of changes.'),
     ],
-    work: L('Een app staat op 2.5.1. Is de volgende versie 2.5.2, dan is er alleen iets gerepareerd. Bij 3.0.0 lees je eerst goed wat er verandert.', 'An app is at 2.5.1. If the next one is 2.5.2, only something was repaired. At 3.0.0 you first read carefully what changes.'),
+    work: L('Jullie etiketteersoftware draait op 2.5.1 en de leverancier biedt 2.6.0 aan. Er komen functies bij en wat je had blijft werken. Bij 3.0.0 vraag je eerst welke koppelingen moeten worden aangepast.', 'Your labelling software runs on 2.5.1 and the supplier offers 2.6.0. Features are added and what you had keeps working. At 3.0.0 you first ask which interfaces must be changed.'),
   },
 
-  'eng.itbasics.releases.rollback': {
+  'eng.itbasics.releases.otap': {
     shape: 'steps',
-    name: L('De OTAP-straat', 'The DTAP street'),
+    name: L('OTAP: vier omgevingen', 'DTAP: four environments'),
     source: 'https://nl.wikipedia.org/wiki/OTAP',
     by: L('Gangbare opzet in de IT; in het Engels DTAP', 'A common set-up in IT; in Dutch called OTAP'),
     alt: L('Vier omgevingen onder elkaar met pijlen: ontwikkeling, test, acceptatie en productie.', 'Four environments one below the other with arrows: development, test, acceptance and production.'),
@@ -187,15 +189,15 @@ export default {
       steps: [
         { label: L('ontwikkeling', 'development'), ask: L('waar de software gebouwd wordt', 'where the software is built') },
         { label: L('test', 'test'), ask: L('waar IT de software test', 'where IT tests it') },
-        { label: L('acceptatie', 'acceptance'), ask: L('waar gebruikers die controleren', 'where users check it') },
+        { label: L('acceptatie', 'acceptance'), ask: L('waar gebruikers testen', 'where users test') },
         { label: L('productie', 'production'), ask: L('waar de lijn op draait', 'what the line runs on') },
       ],
     },
     parts: [
-      P('Vier omgevingen', 'Four environments', 'Elk is een aparte installatie. Wat in de ene misgaat, raakt de andere niet.', 'Each is a separate installation. What goes wrong in one does not touch another.'),
-      P('Van boven naar onder', 'Top to bottom', 'Een nieuwe versie gaat pas een stap verder als deze stap goed ging.', 'A new version only moves on when this step went well.'),
-      P('Acceptatie', 'Acceptance', 'Lijkt op productie, met echte voorbeelden. Zo zien gebruikers fouten voor de lijn er last van heeft.', 'It looks like production, with real examples. So users spot faults before the line suffers.'),
+      P('Vier omgevingen', 'Four environments', 'Elke omgeving is een aparte installatie van hetzelfde programma. Een fout in de ene raakt de andere niet.', 'Each environment is a separate installation of the same program. A fault in one spares the others.'),
+      P('Van boven naar onder', 'Top to bottom', 'Een nieuwe versie gaat pas een stap verder als de vorige stap goed ging.', 'A new version only moves on when the step before went well.'),
+      P('Acceptatie', 'Acceptance', 'Deze omgeving, waar gebruikers testen, lijkt op productie. Ze doen er hun echte werk voordat de lijn ermee draait.', 'This environment, where users test, looks like production. They do real work here before the line runs on it.'),
     ],
-    work: L('De kantine krijgt een nieuwe kassaversie. Eerst wordt die gebouwd, dan test IT, daarna spelen twee medewerkers een lunch na. Pas dan komt die op de echte kassa.', 'The canteen gets a new till version. The builder makes it, IT tests it, two staff act out a lunch, and only then it goes on the real till.'),
+    work: L('Het magazijn krijgt nieuwe scannersoftware. Vraag wie er in acceptatie test. Twee medewerkers die daar een proefvracht boeken, vinden fouten die IT niet ziet. De echte scanners werken intussen gewoon door.', 'The warehouse gets new scanner software. Ask who tests in acceptance. Two staff who book a trial load there find faults that IT does not see. Meanwhile the real scanners just keep working.'),
   },
 };
