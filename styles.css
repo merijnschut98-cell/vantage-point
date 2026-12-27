@@ -458,12 +458,6 @@ audio { width: 100%; margin-top: 4px; }
 .week-card .focus + .btn { margin-top: 8px; }
 
 /* Live conversation */
-.chat { display: flex; flex-direction: column; gap: 8px; }
-.msg { max-width: 85%; padding: 8px 16px; border-radius: var(--radius-lg); font-size: var(--text-base); line-height: 1.4; animation: vp-rise var(--motion-base) var(--ease-entrance) both; }
-.msg-partner { align-self: flex-start; background: var(--card); border: 1px solid var(--border-subtle); border-bottom-left-radius: var(--radius-sm); }
-.msg-user { align-self: flex-end; background: var(--primary); color: var(--on-primary); border-bottom-right-radius: var(--radius-sm); }
-.msg.typing { color: var(--muted); animation: vp-breathe var(--motion-scene) var(--ease-standard) infinite alternate; }
-.chat-controls { display: flex; flex-direction: column; gap: 8px; margin-top: 8px; }
 .small-live { min-height: 64px; }
 .mic.recording { background: var(--accent-fill); }
 
@@ -1490,9 +1484,9 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 .round-card .sticky-cta { display: flex; flex-direction: column; align-items: center; gap: 4px; margin: auto -16px 0; padding: 8px 16px 12px; background: var(--card); }
 .round-card .round-leave { align-self: stretch; }
 /* speak or type, and harder: words, no block (a filled button is only for the microphone) */
-.round-card .segmented { justify-content: center; gap: 0 12px; padding: 0; background: none; }
-.round-card .segmented button { flex: none; min-width: 44px; padding: 8px 12px; background: none; box-shadow: none; color: var(--muted); font-weight: 400; }
-.round-card .segmented button.on { color: var(--accent-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
+.round-card .segmented, .talk-card .segmented { justify-content: center; gap: 0 12px; padding: 0; background: none; }
+.round-card .segmented button, .talk-card .segmented button { flex: none; min-width: 44px; padding: 8px 12px; background: none; box-shadow: none; color: var(--muted); font-weight: 400; }
+.round-card .segmented button.on, .talk-card .segmented button.on { color: var(--accent-dark); font-weight: 600; text-decoration: underline; text-underline-offset: 6px; }
 .round-card .tip > summary { min-height: 44px; display: flex; align-items: center; gap: 4px; }
 /* the ring grows with large text, so the seconds stay inside it and on one line */
 .round-card .ring-wrap { flex: none; width: max(110px, 5.6em); height: max(110px, 5.6em); }
@@ -1572,6 +1566,22 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 .sit-ticks, .sit-rubric, .sit-asked { display: flex; flex-direction: column; gap: 8px; }
 .sit-rubric .btn { justify-content: flex-start; width: 100%; text-align: left; white-space: normal; overflow-wrap: anywhere; }
 .sit-rubric .btn:disabled { opacity: 1; }
+/* The live conversation (ui/conversation.js): one card per line of the other person, his reply turns it. */
+.screen.convo.reel-on { padding-bottom: 16px; }
+.top:has(+ .convo) .round-title { overflow-wrap: anywhere; hyphens: auto; }
+.reel-card.talk-card { overflow-wrap: break-word; hyphens: auto; hyphenate-limit-chars: 10 4 4; }
+.reel-card.talk-card > * { flex: none; }
+.talk-card h1, .talk-card p { margin: 0; }
+.talk-card .fc-face { gap: 12px; min-width: 0; }
+.talk-card .fc-q { display: block; overflow: visible; } /* the whole line he answered */
+.talk-card > .fc, .talk-card > .fc > .fc-face { flex: 1 0 auto; }
+.talk-line { font-size: var(--text-lg); color: var(--heading); overflow-wrap: anywhere; }
+.talk-setup, .talk-controls, .talk-after { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.talk-setup, .talk-controls, .talk-after { margin-top: auto; }
+.talk-controls .live { max-height: 24dvh; }
+.talk-card .type-input { min-height: 96px; margin: 0; }
+.talk-card .talk-finish, .talk-card .talk-retry { align-self: center; max-width: 100%; white-space: normal; }
+.talk-card .btn-quiet.talk-finish { color: var(--muted); min-height: 44px; }
 .spoken-rate .fc { display: flex; flex-direction: column; }
 /* Once the take has turned it, the whole card is its back: what stood above it goes, so it starts at the top. */
 .spoken-card:has(.fc-back) > h1, .spoken-card:has(.fc-back) > p, .spoken-card:has(.fc-back) .spoken-task { display: none; }

@@ -81,7 +81,14 @@ const button = (w, label) => all(w.root, 'button').filter((b) => b.textContent.t
 const has = (w, label) => !!button(w, label);
 const press = (w, label) => { const b = button(w, label); assert.ok(b, `no button ${label}: ${w.root.textContent}`); if (b.onclick) b.onclick(); else b.click(); };
 const field = (w) => all(w.root, '.type-input').at(-1);
-const ready = (w) => until(() => has(w, t('tapToTalk')) || has(w, t('send')), 'his turn');
+// In the deck the next line is on the next card: on to it with the small arrow. A screen without cards has none.
+function onward(w) {
+  const top = all(w.root, '.reel-card').find((c) => c.getAttribute('aria-hidden') === null);
+  const next = top && top.querySelector('.fc-back') && top.querySelector('.reel-next');
+  if (next && !next.hidden) next.click();
+}
+const reach = (w, fn, what) => until(() => { onward(w); return fn(); }, what);
+const ready = (w) => reach(w, () => has(w, t('tapToTalk')) || has(w, t('send')), 'his turn');
 const start = async (w) => { press(w, t('start')); await ready(w); };
 // He says it: tap, speak for so many seconds, tap. An empty text is silence.
 async function speak(w, text, seconds = 3) {
@@ -93,13 +100,13 @@ async function speak(w, text, seconds = 3) {
   await sleep(5);
 }
 async function typed(w, text, seconds = 5) {
-  await until(() => has(w, t('send')) && field(w), 'the field');
+  await reach(w, () => has(w, t('send')) && field(w), 'the field');
   clock += seconds * 1000;
   field(w).value = text;
   press(w, t('send'));
   await sleep(5);
 }
-const finish = async (w) => { await until(() => has(w, t('finishConvo')), 'finish'); press(w, t('finishConvo')); await until(() => w.calls.length, 'the way out'); };
+const finish = async (w) => { await reach(w, () => has(w, t('finishConvo')), 'finish'); press(w, t('finishConvo')); await until(() => w.calls.length, 'the way out'); };
 const retry = async (w) => { await until(() => has(w, t('coachRetry')), 'retry'); press(w, t('coachRetry')); await sleep(5); };
 const close = (w) => w.root.querySelector('.icon-btn').click();
 // ----
@@ -137,7 +144,7 @@ test('four turns spoken: four requests, the closing line, and the round handed o
     turns.push(partner(`R${i}`));
     await until(() => w.root.textContent.includes(`R${i}`), `reply ${i}`);
   }
-  await until(() => has(w, t('finishConvo')), 'the end');
+  await reach(w, () => has(w, t('finishConvo')), 'the end');
   assert.ok(!has(w, t('tapToTalk')), 'no fifth turn');
   await finish(w);
   handedOver(w, turns, { durationS: 10, mode: 'speak' });
@@ -151,7 +158,7 @@ test('typed, and closed early after two turns: mode type, the typing time, no th
   press(w, t('start'));
   await typed(w, '  eerste  ', 7);
   await typed(w, 'tweede', 4);
-  await until(() => w.root.textContent.includes('R2') && has(w, t('send')), 'the third turn');
+  await reach(w, () => w.root.textContent.includes('R2') && has(w, t('send')), 'the third turn');
   await finish(w);
   handedOver(w, [partner(w.prompt.body), user('eerste'), partner('R1'), user('tweede'), partner('R2')], { durationS: 11, mode: 'type' });
   assert.equal(sent.length, 2);
@@ -170,7 +177,7 @@ test('the coach says it is over: no more turns, only the way to the feedback', a
   replies = [{ reply: 'Dag!', end: true }];
   await start(w);
   await speak(w, 'ik ga zo', 2);
-  await until(() => has(w, t('finishConvo')), 'the end');
+  await reach(w, () => has(w, t('finishConvo')), 'the end');
   assert.ok(!has(w, t('tapToTalk')));
   await finish(w);
   handedOver(w, [partner(w.prompt.body), user('ik ga zo'), partner('Dag!')], { durationS: 2, mode: 'speak' });
@@ -289,7 +296,7 @@ test('a recognizer that fails switches to typing; a late error of it does nothin
   await until(() => field(w), 'the field');
   assert.ok(w.root.textContent.includes(t('micDenied')));
   await typed(w, 'dan typ ik', 6);
-  await until(() => w.root.textContent.includes('R1') && has(w, t('send')), 'the next turn');
+  await reach(w, () => w.root.textContent.includes('R1') && has(w, t('send')), 'the next turn');
   recs[0].onerror({ error: 'network' });
   assert.ok(!w.root.textContent.includes(t('speechFailed')));
   await finish(w);
