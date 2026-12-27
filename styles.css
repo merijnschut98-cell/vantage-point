@@ -1578,7 +1578,7 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 .talk-line { font-size: var(--text-lg); color: var(--heading); overflow-wrap: anywhere; }
 .talk-setup, .talk-controls, .talk-after { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
 .talk-setup, .talk-controls, .talk-after { margin-top: auto; }
-.talk-controls .live { max-height: 24dvh; }
+.talk-controls .live { min-height: 48px; max-height: max(72px, 14dvh); padding: 8px 12px; overflow-y: auto; } /* Send and Finish stay in sight on a small phone */
 .talk-card .type-input { min-height: 96px; margin: 0; }
 .talk-card .talk-finish, .talk-card .talk-retry { align-self: center; max-width: 100%; white-space: normal; }
 .talk-card .btn-quiet.talk-finish { color: var(--muted); min-height: 44px; }

@@ -232,7 +232,7 @@ export function renderConversation(app, _params, root) {
         st.recStart = startedAt;
         const rec = createRecognizer({
           lang,
-          onText: (full, interim) => { text = full; words.textContent = `${full} ${interim}`.trim(); },
+          onText: (full, interim) => { text = full; words.textContent = `${full} ${interim}`.trim(); words.scrollTop = words.scrollHeight; toEnd(card); },
           onError: (code) => {
             // Ignore late errors from an engine we already stopped.
             if (!alive || st.finishing || recognizer !== rec) return;
@@ -251,6 +251,7 @@ export function renderConversation(app, _params, root) {
         live.textContent = t('roundRuns');
         mic.replaceChildren(ico('send'), ' ', t('send'));
         mic.classList.add('recording');
+        toEnd(card);
       } else {
         mic.disabled = true;
         const done = card.controls.querySelector('.talk-finish');
@@ -266,6 +267,9 @@ export function renderConversation(app, _params, root) {
     card.controls.replaceChildren(...[noteEl, words, mic, finishBtn()].filter(Boolean));
     if (had && typeof mic.focus === 'function') mic.focus({ preventScroll: true });
   }
+
+  // While he speaks Send stays in sight, also under a long line or with large text.
+  const toEnd = (card) => { card.el.scrollTop = card.el.scrollHeight || 0; };
 
   function endTake(card) {
     quiet();
