@@ -2339,7 +2339,7 @@ export default {
             'De grote, want die maakten de helft op en de kleine een vijfde',
           ],
           answer: 'De grote, want die maakten de helft op en de kleine een vijfde',
-          why: '5.000 van de 10.000 grote is de helft. 200.000 van de 1 miljoen kleine is een vijfde. Samen is dat 70%, en bij 100% verwacht je een breuk. Dit heet de regel van Miner. Kleine schommelingen tellen dus wel mee, maar het gaat om hun deel, niet om hun aantal.',
+          why: '5.000 van de 10.000 grote is de helft. 200.000 van de 1 miljoen kleine is een vijfde. Samen is dat 70%, en bij 100% verwacht je een breuk. Dit heet de regel van Miner. Kleine wisselingen tellen dus wel mee, maar het gaat om hun deel, niet om hun aantal.',
         },
         {
           q: 'De spanning in een as gaat steeds op en neer tussen 50 en 150 MPa. Je beschrijft dat met het gemiddelde en met de amplitude: hoe ver de spanning van dat gemiddelde afwijkt. Welke twee getallen zijn dat?',

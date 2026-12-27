@@ -1534,3 +1534,16 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-27 | Review of sixteen security and workshop cards | opus | 121 | 1 h 55 | 252k | approved after repairs; six cards moved to their own part, six questions renewed |
 | 2026-12-27 | Cold reading of ten changed questions | opus | 2 | 1 min | 97k | two wordings had to change, small improvements in five others |
 | 2026-12-27 | Review of cards plan step 10, live conversation | opus | 67 | 3 h 29 | 265k | approved after repairs; spoken words are kept, the next card waits long enough, no request after leaving |
+| 2026-12-27 | Ten model cards for eng.process | sonnet | 95 | 3 h 07 | 342k | built and reviewed |
+| 2026-12-27 | Fifteen model cards for eng.gridbasics, eng.gridops and eng.power | sonnet | 130 | 2 h 22 | 194k | built and reviewed |
+| 2026-12-27 | Cards plan step 12: opener, new week, listening back, look back | sonnet | 125 | 4 h 52 | 178k | built and reviewed |
+| 2026-12-27 | Review of ten process technology cards | opus | 68 | 1 h 16 | 336k | approved after repairs; two cards moved to their own part, one question renewed |
+| 2026-12-27 | Thirteen model cards for eng.drawings, eng.mechanics and eng.moulding | sonnet | 125 | 2 h 31 | 170k | built and reviewed |
+| 2026-12-27 | Review of fifteen electricity and grid cards | opus | 91 | 2 h 01 | 194k | approved after repairs; eleven cards moved to their own part, eight questions renewed |
+| 2026-12-27 | Cold reading of ten changed questions (824) | opus | 2 | 1 min | 97k | five had to change, three more made clearer |
+| 2026-12-27 | Twelve model cards for eng.gridplanning, eng.switchgear and eng.transformers | sonnet | 115 | 1 h 30 | 249k | built and reviewed |
+| 2026-12-27 | Review of thirteen drawings, materials and moulding cards | opus | 73 | 57 min | 326k | approved after repairs; nine questions renewed |
+| 2026-12-27 | Cold reading of nine changed questions (824) | opus | 2 | 1 min | 95k | two had to change, four more made clearer |
+| 2026-12-27 | Review of cards plan step 12, the small screens | opus | 91 | 4 h 09 | 344k | approved after repairs; a corrected look back survives sync, a recording that cannot play no longer locks |
+| 2026-12-27 | Review of twelve grid planning, switchgear and transformer cards | opus | 104 | 2 h 07 | 193k | approved after repairs; three lesson faults corrected, Duval's borders tested against the 2002 article |
+| 2026-12-27 | Cold reading of three changed grid questions | opus | 1 | 1 min | 92k | one fact wrong (sparks do give acetylene), repaired; two wordings clearer |
