@@ -2681,11 +2681,11 @@ export default {
           "pairs": [
             [
               "Vroegtijdige waarschuwing",
-              "Het is net ontdekt, en je vermoedt alleen dat het opzet is"
+              "Je weet het sinds vanmorgen en kent de oorzaak nog niet"
             ],
             [
               "Incidentmelding",
-              "Twee dagen later kun je ernst en gevolgen inschatten"
+              "Twee dagen later weet je welke lijnen stilstaan en hoe erg het is"
             ],
             [
               "Eindrapport",

@@ -2681,11 +2681,11 @@ export default {
           "pairs": [
             [
               "Early warning",
-              "It has just been discovered, and you only suspect intent"
+              "You have known since this morning, and not yet what caused it"
             ],
             [
               "Incident notification",
-              "Two days later you can assess severity and impact"
+              "Two days later you know which lines are down and how bad it is"
             ],
             [
               "Final report",
