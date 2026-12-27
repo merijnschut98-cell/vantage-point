@@ -1960,7 +1960,7 @@ export default {
           id: 'read',
           title: 'What a benefits map is',
           teach: [
-            'A benefits map shows how what a programme delivers leads to its goals. John Ward and Elizabeth Daniel of Cranfield call it a benefits dependency network.\n\nRead it from right to left: goals (why), benefits (measurable gain), business changes (new ways of working) and enablers (what the projects deliver, such as a system module or a training).',
+            'A benefits map shows how what a programme delivers leads to its goals. Joe Peppard, John Ward and Elizabeth Daniel, three researchers of IT projects, call it a benefits dependency network.\n\nRead it from right to left: goals (why), benefits (measurable gain), business changes (new ways of working) and enablers (what the projects deliver, such as a system module or a training).',
           ],
           why: [
             'A system on its own changes nothing. Only when people work differently does a benefit arise, so between what you build and what you want to achieve there is always a change in behaviour.',

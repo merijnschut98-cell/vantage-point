@@ -1963,7 +1963,7 @@ export default {
           id: 'read',
           title: 'Wat een batenkaart is',
           teach: [
-            'Een batenkaart (benefits map) laat zien hoe wat een programma oplevert tot zijn doelen leidt. John Ward en Elizabeth Daniel van Cranfield noemen het een benefits dependency network.\n\nLees hem van rechts naar links: doelen (waarom), baten (meetbare winst), bedrijfsveranderingen (business changes: nieuwe manieren van werken) en middelen (enablers: wat de projecten opleveren, zoals een systeemmodule of een training).',
+            'Een batenkaart (benefits map) laat zien hoe wat een programma oplevert tot zijn doelen leidt. Joe Peppard, John Ward en Elizabeth Daniel, drie onderzoekers van IT-projecten, noemen het een benefits dependency network.\n\nLees hem van rechts naar links: doelen (waarom), baten (meetbare winst), bedrijfsveranderingen (business changes: nieuwe manieren van werken) en middelen (enablers: wat de projecten opleveren, zoals een systeemmodule of een training).',
           ],
           why: [
             'Een systeem op zich verandert niets. Alleen als mensen anders gaan werken ontstaat een baat, dus tussen wat je bouwt en wat je wilt bereiken zit altijd een verandering in gedrag.',
