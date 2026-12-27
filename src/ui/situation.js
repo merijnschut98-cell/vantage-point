@@ -37,7 +37,7 @@ export function renderSituation(app, params, root) {
   const header = h('header', { class: 'top round-top' }, cross,
     h('div', { class: 'round-title' }, ico('drama'), ' ', t('sitTitle')), h('div', {}));
   const live = h('p', { class: 'sr-only', role: 'status' }); // what the screen says, also to who only hears it
-  const leave = h('p', { class: 'note sit-leave', role: 'status', hidden: true });
+  const leave = h('p', { class: 'note rec-leave', role: 'status', hidden: true });
   root.append(header, main);
 
   // The phone's back asks once while he speaks, as in a round; the cross leaves at once.
@@ -119,7 +119,7 @@ export function renderSituation(app, params, root) {
     let answer = '';
     let pushed = false; // the push-back was opened: its result card ends the deck, the end card is stepped over
     let endAt = 0; // when he came on the last card
-    let turnedAt = 0; // when a card last turned: a swipe right after it is not a choice to go on
+    let turnedAt = 0; // when a card last turned: what lies under his thumb then takes no tap at once
     const card = (cls, label) => {
       const el = h('section', { class: `card sit-card ${cls}`, tabindex: '-1', 'aria-label': label });
       dropEarlyTaps(el, () => turnedAt);
@@ -429,7 +429,6 @@ export function renderSituation(app, params, root) {
         // A swipe on past the last card goes where Back to the course goes. Not the second swipe of two quick ones.
         if (i === cards.length - 1) { if (Date.now() - endAt >= MOVE_MS) exit(); return true; }
         if (!el.vpGo) return false;
-        if (Date.now() - turnedAt < MOVE_MS) return true;
         el.vpGo();
         return false;
       },

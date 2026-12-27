@@ -48,7 +48,7 @@ export function renderPiece(app, { moduleId } = {}, root) {
   const taking = () => !!voice && voice.el.hasAttribute('data-no-swipe');
 
   const live = h('p', { class: 'sr-only', role: 'status' });
-  const leave = h('p', { class: 'note', role: 'status', hidden: true });
+  const leave = h('p', { class: 'note rec-leave', role: 'status', hidden: true });
   let askedAt = 0;
   let leaveTimer = null;
   const cross = h('button', { type: 'button', class: 'icon-btn', 'aria-label': t('close'), onclick: exit }, ico('x'));

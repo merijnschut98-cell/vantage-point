@@ -1558,7 +1558,10 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 .sit-card .round-acts .btn-quiet, .spoken-rate .turn-change { color: var(--muted); }
 .sit-q { font-weight: 600; color: var(--heading); }
 .sit-card .fc-q { display: block; overflow: visible; } /* the whole question: he judges his answer against it */
-.sit-card, .spoken-card { hyphens: auto; hyphenate-limit-chars: 12 4 4; } /* only a long word: "metaalstansbedrijf", not "datum" */
+.sit-card, .spoken-card { hyphens: auto; hyphenate-limit-chars: 10 4 4; } /* only a long word: "metaalstansbedrijf", not "datum" */
+/* The question of the phone's back while he speaks: over the cards, which fill the screen; a tap goes through it. */
+.rec-leave { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 5; margin: 0 auto; max-width: 448px; background: var(--card); pointer-events: none; }
+.rec-leave[hidden] { display: none; }
 .sit-ticks, .sit-rubric, .sit-asked { display: flex; flex-direction: column; gap: 8px; }
 .sit-rubric .btn { justify-content: flex-start; width: 100%; text-align: left; white-space: normal; overflow-wrap: anywhere; }
 .sit-rubric .btn:disabled { opacity: 1; }
@@ -1567,7 +1570,7 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 .spoken-card:has(.fc-back) > h1, .spoken-card:has(.fc-back) > p, .spoken-card:has(.fc-back) .spoken-task { display: none; }
 .spoken-card:not(:has(.fc-back)) .spoken-task-btn { display: none; }
 .reel-card > .reel-row .spoken-task-btn { width: auto; min-width: 44px; margin-left: 8px; padding: 0 12px; }
-.spoken-card > .spoken-recall { position: sticky; bottom: 40px; z-index: 1; margin: 0; padding: 12px 0 8px; background: var(--card); border-top: 1px solid var(--hairline); }
+.spoken-card > .spoken-recall { position: sticky; bottom: 40px; z-index: 1; max-height: 45%; overflow-y: auto; box-sizing: border-box; margin: 0; padding: 12px 0 8px; background: var(--card); border-top: 1px solid var(--hairline); }
 .spoken-card > .spoken-recall[hidden] { display: none; }
 
 /* ---- "Wereld nu" (src/ui/nowpack.js) ---- */

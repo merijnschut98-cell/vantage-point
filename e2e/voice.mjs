@@ -330,6 +330,8 @@ for (const look of [{ name: '360-light', width: 360, height: 740, scheme: 'light
     await page.goBack().catch(() => {});
     await page.waitForTimeout(300);
     check(await page.locator('.spoken-screen').count() === 1 && await page.getByText('De opname loopt nog').count() === 1, `${look.name}: back asks once during a take`);
+    check(await page.locator('.rec-leave').evaluate((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; }), `${look.name}: the question of back is on screen`);
+    await shot('leave');
     await page.waitForTimeout(4200);
     await page.getByRole('button', { name: 'Stop' }).click();
     await page.locator('.take-strip').waitFor({ timeout: 10000 });
