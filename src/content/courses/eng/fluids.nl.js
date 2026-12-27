@@ -1247,7 +1247,7 @@ export default {
       said: 'Wat engineers zeggen: “Drieënveertig procent van net tot water en de helft meer opvoerhoogte dan iemand nodig heeft. Dat pomphuis is een kachel.”',
       recall: [
         {
-          q: 'Een leverancier geeft drie rendementen voor een pompsysteem: de frequentieregelaar haalt 95%, de motor 90% en de pomp 60%. Hoeveel van de stroom uit het stopcontact komt ongeveer in het water terecht?',
+          q: 'Een leverancier geeft drie rendementen voor een pompsysteem: de frequentieregelaar haalt 95%, de motor 90% en de pomp 60%. Hoeveel van de stroom wordt ongeveer omgezet in druk en stroming van het water?',
           hint: 'Stop er in gedachten 100 eenheden stroom in en volg die door elk onderdeel.',
           options: ['Zo’n 82%: het gemiddelde van de drie rendementen', 'Zo’n 60%: het rendement van de zwakste schakel', 'Zo’n 51%: de drie rendementen met elkaar vermenigvuldigd', 'Zo’n 45%: 100% min de drie verliezen bij elkaar'],
           answer: 'Zo’n 51%: de drie rendementen met elkaar vermenigvuldigd',
@@ -1432,7 +1432,7 @@ export default {
           why: 'De warmte moet door drie lagen: water, metaal en saus. De langzaamste bepaalt het tempo. Water en metaal laten warmte makkelijk door; het trage laagje saus tegen de wand niet. Beter mengen aan die kant helpt dus het meest. Hoe goed alle lagen samen warmte doorlaten, heet de U-waarde.',
         },
         {
-          q: 'Warmte verplaatst zich op drie manieren, en één getal zegt hoe goed een hele wand warmte doorlaat. Welk voorbeeld of welke uitleg hoort bij elk woord?',
+          q: 'Je praat met een installateur over warmteverlies. Welk voorbeeld of welke uitleg hoort bij elk woord?',
           kind: 'match',
           pairs: [
             ['Geleiding', 'Een stalen lepel in hete soep wordt ook bovenaan heet'],
@@ -1440,7 +1440,7 @@ export default {
             ['Straling', 'De zon verwarmt je gezicht op een koude winterdag'],
             ['U-waarde', 'Hoe makkelijk warmte door een wand gaat, in W per m² per °C'],
           ],
-          why: 'In de lepel gaat de warmte van deeltje naar deeltje omhoog: geleiding. De ventilator laat lucht stromen, en die neemt de warmte mee: convectie. De zon raakt je niet aan en de lucht is koud, dus dat is straling. De U-waarde is geen vierde manier, maar het totaal voor een wand.',
+          why: 'In de lepel gaat de warmte van deeltje naar deeltje omhoog: geleiding. De ventilator laat lucht stromen, en die neemt de warmte mee: convectie. De zon raakt je niet aan en de lucht is koud, dus dat is straling. De U-waarde is geen vierde manier waarop warmte zich verplaatst, maar het totaal voor een wand.',
         },
         {
           q: 'Na een reparatie ligt een afsluiter van 150 °C er kaal bij. De monteur vindt opnieuw inpakken niet nodig. Welke antwoorden aan hem kloppen? Kies alle juiste antwoorden.',
@@ -1583,8 +1583,8 @@ export default {
         },
         {
           q: 'Een koeler koelt melk met koud water, dat tegen de melk in stroomt. Na onderhoud zijn de waterslangen verwisseld: het water stroomt nu met de melk mee. Verder is alles gelijk. Wat merk je?',
-          options: ['De melk komt er even koud uit, want de wand is even groot gebleven', 'De melk komt er warmer uit, want aan het eind is er weinig verschil meer', 'De melk komt er kouder uit, want het koudste water raakt nu de heetste melk', 'De melk komt er even koud uit, want er stroomt evenveel water langs'],
-          answer: 'De melk komt er warmer uit, want aan het eind is er weinig verschil meer',
+          options: ['De melk komt er even koud uit, want de wand is even groot gebleven', 'De melk komt er warmer uit, want aan het eind is er weinig temperatuurverschil meer', 'De melk komt er kouder uit, want het koudste water raakt nu de heetste melk', 'De melk komt er even koud uit, want er stroomt evenveel water langs'],
+          answer: 'De melk komt er warmer uit, want aan het eind is er weinig temperatuurverschil meer',
           why: 'Warmte gaat over zolang er verschil is. Stromen melk en water dezelfde kant op, dan is het verschil eerst groot en daarna bijna weg: het laatste stuk wand doet weinig. Stroomt het water tegen de melk in, dan komt de melk aan het eind juist het koudste water tegen. Zet de slangen dus terug.',
         },
         {

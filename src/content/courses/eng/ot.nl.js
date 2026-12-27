@@ -1874,7 +1874,7 @@ export default {
             ],
             [
               "Historian",
-              "Een database voor tagwaarden met tijdstempel over jaren"
+              "Een database die tagwaarden met tijdstempel jarenlang bewaart"
             ],
             [
               "Sample-interval",

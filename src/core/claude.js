@@ -34,9 +34,15 @@ async function withClient(apiKey, fn, loadSdk = defaultLoadSdk) {
   }
 }
 
+// signal: once it is aborted no request goes out, also not when the SDK was still loading or would have tried again.
 // -> {ok:true, message} | {ok:false, error, detail?}
-export async function callClaude(apiKey, params, loadSdk) {
-  const res = await withClient(apiKey, (c) => c.beta.messages.create(params), loadSdk);
+export async function callClaude(apiKey, params, loadSdk, signal) {
+  const send = (c) => {
+    if (!signal) return c.beta.messages.create(params);
+    if (signal.aborted) throw new Error('aborted');
+    return c.beta.messages.create(params, { signal });
+  };
+  const res = await withClient(apiKey, send, loadSdk);
   return res.ok ? { ok: true, message: res.value } : res;
 }
 

@@ -1872,7 +1872,7 @@ export default {
             ],
             [
               "Historian",
-              "A database for tag values with timestamps over years"
+              "A database that keeps tag values with timestamps for years"
             ],
             [
               "Sample interval",
