@@ -813,7 +813,7 @@ async function headerCheck(page, lang, check) {
   }
 }
 
-// The one button of a lesson's introduction (the trail, the level opener) is on the screen without a scroll, on a
+// The one button of a lesson's introduction (the trail; the level opener's arrow) is on the screen without a scroll, on a
 // 360x740 phone, also for the longest trail and with large text.
 async function beginCheck(page, lang, check) {
   await page.setViewportSize({ width: 360, height: 740 });
@@ -828,13 +828,12 @@ async function beginCheck(page, lang, check) {
     const { subject } = metaOf(moduleId);
     await seed(page, { onboarded: true, ui: { subject }, settings: { lang } });
     await page.evaluate((p) => window.__app.go('lesson', p), { subject, moduleId, lessonId });
-    await page.locator('.trail-go, .opener-begin').first().waitFor();
-    if (await page.locator('.opener-begin').count()) {
-      await onScreen('.opener-begin', `the opener of ${lessonId}`);
-      await page.locator('.opener-begin').click();
-    }
     await page.locator('.trail-go').waitFor();
     await onScreen('.trail-go', `the trail of ${lessonId}`);
+    // The level opener is card 0 of the deck: its arrow is on the screen too.
+    await page.locator('.trail-go').click();
+    await page.locator('.reel').waitFor();
+    if (await page.locator('.opener-card').count()) await onScreen('.opener-card .reel-next', `the opener of ${lessonId}`);
   }
 }
 
