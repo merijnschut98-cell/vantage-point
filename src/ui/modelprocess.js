@@ -65,9 +65,10 @@ export function zoomthree(m, L) {
   // every pipe, valve and instrument around the same pump
   out.push(...head(2, 204), path('M2 262H137', 'mc-arc'), path('M163 262H290', 'mc-arc'), to(298, 262, 1, 0));
   out.push(...pump(150, 262), ...valve(96, 262), ...valve(202, 262));
-  out.push(path('M58 262V294', 'mc-link'), ...valve(58, 294), line(246, 262, 246, 244, 'mc-link'), circle(246, 228, 17, 'mc-gap mc-line'), ...small(246, 228, 'FT', { width: 30 }));
+  out.push(path('M58 262V294', 'mc-link'), ...valve(58, 294), line(246, 262, 246, 244, 'mc-link'), circle(246, 228, 18, 'mc-gap mc-line'));
+  m.meter.split(' ').forEach((t, i) => out.push(...small(246, 220 + i * 16, t, { width: 34 })));
   out.push(...small(150, 290, m.pump, { width: 70 }), ...small(96, 240, m.valves[0], { width: 60 }), ...small(202, 240, m.valves[1], { width: 60 }));
-  out.push(...small(58, 316, m.valves[2], { width: 60 }), ...small(246, 290, m.meter, { width: 70 }));
+  out.push(...small(58, 316, m.valves[2], { width: 60 }));
   return [out, 328];
 }
 
@@ -113,10 +114,10 @@ export function squeeze(m, L) {
     out.push(...small(X(mid), base + 11, `${n(mid)}%`, { width: 60 }));
   });
   // the shift itself: from the old target to the new one
-  out.push(line(X(rows[1][1]), 250, X(rows[2][1]) - 9, 250, 'mc-arc'), to(X(rows[2][1]), 250, 1, 0));
+  out.push(line(X(rows[1][1]), 236, X(rows[2][1]) - 9, 236, 'mc-arc'), to(X(rows[2][1]), 236, 1, 0));
   out.push(line(X(m.limit), 26, X(m.limit), 304, 'mc-stop'), ...small(298, 14, `${L(m.limitName)} ${n(m.limit)}%`, { width: 110, anchor: 'end' }));
-  out.push(...small(150, 328, L(m.x), { width: 290, cls: 'mc-m' }));
-  return [out, 338];
+  out.push(...small(150, 340, L(m.x), { width: 290, cls: 'mc-m' }));
+  return [out, 350];
 }
 
 // A box with two streams in and one out; what is left stays inside and is worked out.
@@ -129,8 +130,8 @@ export function massbox(m, L) {
   const out = [rect(96, 36, 108, 150, 'mc-cell'), ...bold(150, 54, L(m.box), { width: 104 })];
   // the part that stays, as a level in the box, to scale with what went in
   const h = (stays / sum(m.in)) * 100;
-  out.push(rect(97, 185 - h - 44, 106, h + 44, 'mc-zone', 0), line(97, 185 - h - 44, 203, 185 - h - 44, 'mc-lost'), rect(97, 185 - h, 106, h, 'mc-node-on', 0));
-  out.push(...bold(150, 100, L(m.stays), { width: 104 }), ...text(150, 120, `${n(stays)} kg`, { width: 100 }));
+  out.push(rect(97, 140, 106, 45, 'mc-bank', 0), rect(97, 140 - h, 106, h, 'mc-node-on', 0), line(97, 140, 203, 140, 'mc-lost'));
+  out.push(...bold(150, 84, L(m.stays), { width: 104 }), ...text(150, 104, `${n(stays)} kg`, { width: 100 }));
   m.in.forEach((s, i) => {
     const y = 70 + i * 74;
     out.push(line(4, y, 84, y, 'mc-arc'), to(95, y, 1, 0), ...text(44, y - 16, L(s.name), { width: 86 }), ...text(44, y + 18, `${n(s.kg)} kg`, { width: 86 }));
@@ -175,15 +176,15 @@ export function sankey(m, L) {
   let [left, mid] = [12, 40];
   m.in.forEach((s) => {
     const h = s.value * k;
-    out.push(poly([[58, left], [88, left], [104, mid], [122, mid], [122, mid + h], [104, mid + h], [88, left + h], [58, left + h]], 'mc-bank'));
-    out.push(...text(28, left + h / 2, `${L(s.name)} ${s.value}`, { width: 56 }));
+    out.push(poly([[96, left], [106, left], [122, mid], [136, mid], [136, mid + h], [122, mid + h], [106, left + h], [96, left + h]], 'mc-bank'));
+    out.push(...small(47, left + h / 2, `${L(s.name)} ${s.value}`, { width: 94 }));
     [left, mid] = [left + h + 36, mid + h];
   });
-  out.push(rect(121, 40, 26, 180, 'mc-bank', 0));
+  out.push(rect(135, 40, 22, 180, 'mc-bank', 0));
   let [from, at] = [40, 4];
   m.out.forEach((s, i) => {
     const h = s.value * k;
-    out.push(band(146, from, 196, at, h, i ? 'mc-bank' : 'mc-node-on'));
+    out.push(band(156, from, 196, at, h, i ? 'mc-bank' : 'mc-node-on'));
     out.push(...(i ? text : bold)(252, at + h / 2, `${L(s.name)} ${s.value}`, { width: 88 }));
     [from, at] = [from + h, at + h + 24];
   });
@@ -205,6 +206,10 @@ const heatAt = (c, t) => {
   if (t <= c[0][1]) return c[0][0];
   for (let i = 1; i < c.length; i++) if (t <= c[i][1]) return c[i - 1][0] + ((t - c[i - 1][1]) / (c[i][1] - c[i - 1][1])) * (c[i][0] - c[i - 1][0]);
   return c.at(-1)[0];
+};
+const tempAt = (c, q) => {
+  for (let i = 1; i < c.length; i++) if (q <= c[i][0]) return c[i - 1][1] + ((q - c[i - 1][0]) / (c[i][0] - c[i - 1][0])) * (c[i][1] - c[i - 1][1]);
+  return c.at(-1)[1];
 };
 // The composite curves: the cold one is pushed to the right until it comes no closer than dt to the hot one.
 export function composite(hot, cold, dt) {
@@ -233,9 +238,10 @@ export function pinchcurves(m, L) {
   out.push(path(d(c.hot), 'mc-curve'), path(d(c.cold), 'mc-run'));
   const [px, y1, y2] = [X(c.pinch.q), Y(c.pinch.hot), Y(c.pinch.cold)];
   out.push(line(px, y1, px, y2, 'mc-stop'), circle(px, y1, 4, 'mc-dot-on'), circle(px, y2, 4, 'mc-run-dot'));
-  out.push(...bold(px - 8, y1 - 26, `${L(m.pinch)}: ΔTmin = ${m.dt} K`, { width: 200, anchor: 'middle' }), line(px - 4, y1 - 16, px, y1 - 3, 'mc-lost'));
-  out.push(...bold(X(c.hot.at(-1)[0]) - 66, Y(c.hot.at(-1)[1]) + 2, L(m.hotName), { width: 80, anchor: 'end' }));
-  out.push(...bold(X(c.cold.at(-1)[0]), Y(c.cold.at(-1)[1]) + 66, L(m.coldName), { width: 60, anchor: 'end' }));
+  out.push(...bold(px + 14, y2 + 14, `${L(m.pinch)}: ΔTmin = ${m.dt} K`, { width: 200, anchor: 'start' }));
+  const [hq, cq] = [c.hot.at(-1)[0] - 70, c.cold.at(-1)[0] - 90];
+  out.push(...bold(X(hq) - 8, Y(tempAt(c.hot, hq)) - 14, L(m.hotName), { width: 80, anchor: 'end' }));
+  out.push(...bold(X(cq) + 6, Y(tempAt(c.cold, cq)) + 18, L(m.coldName), { width: 60, anchor: 'start' }));
   // below the axis: which part of the heat goes where
   const span = (a, b, y) => [line(X(a), y, X(b), y, 'mc-stop'), line(X(a), y - 5, X(a), y + 5, 'mc-stop'), line(X(b), y - 5, X(b), y + 5, 'mc-stop')];
   out.push(...span(0, c.cool, 256), ...small(X(0), 274, L(m.cool), { width: 100, anchor: 'start' }));
@@ -285,7 +291,7 @@ export function capprofile(m, L) {
     const y = 36 + i * 40;
     const cls = s.cap === low ? 'mc-cell-on' : s.cap === next ? 'mc-ext' : 'mc-bank';
     out.push(rect(92, y, X(s.cap) - 92, 22, cls, 3), ...(s.cap === low ? bold : text)(2, y + 11, L(s.name), { width: 86, anchor: 'start' }));
-    out.push(...text(X(s.cap) + 6, y + 11, String(s.cap), { width: 30, anchor: 'start' }));
+    out.push(...text(298, y + 11, String(s.cap), { width: 30, anchor: 'end' }));
   });
   const bottom = 36 + caps.length * 40;
   out.push(line(X(m.demand), 26, X(m.demand), bottom, 'mc-dash'));

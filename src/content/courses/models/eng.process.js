@@ -21,7 +21,7 @@ export default {
       P('Continu', 'Continuous', 'Alle stappen gebeuren tegelijk, elk op een eigen plek in de leiding.', 'All steps happen at the same time, each at its own place in the pipe.'),
       P('Stationair', 'Steady state', 'Op elke plek blijft de temperatuur gelijk. Dat heet de stationaire toestand.', 'At every place the temperature stays the same. This is called the steady state.'),
     ],
-    work: L('Een sausfabriek kookt in een vat en vult de flessen aan één stuk door. Vraag waar die twee elkaar raken en wat daar wacht.', 'A sauce plant cooks in a vessel and fills bottles without stopping. Ask where the two meet and what waits there.'),
+    work: L('Een sausfabriek kookt in een vat en vult de flessen aan één stuk door. Vraag hoe die twee op elkaar aansluiten.', 'A sauce plant cooks in a vessel and fills bottles without stopping. Ask how those two connect.'),
   },
 
   'eng.process.diagrams.streams': {
@@ -79,10 +79,9 @@ export default {
       rows: [L('nu', 'now'), L('knijpen', 'squeeze'), L('schuiven', 'shift')],
     },
     parts: [
-      P('Spreiding', 'Spread', 'Het water in de boter schommelt van pak tot pak. Smallere heuvel, minder schommeling.', 'The water in the butter varies from pack to pack. A narrower hill means less variation.'),
-      P('Drie stappen', 'Three steps', 'Het setpoint ligt drie standaardafwijkingen onder de grens: een maat voor de spreiding.', 'The setpoint lies three standard deviations under the limit: a measure of the spread.'),
+      P('Spreiding', 'Spread', 'Het water in de boter schommelt. Een smallere heuvel betekent minder schommeling.', 'The water in the butter varies. A narrower hill means less variation.'),
       P('Knijpen', 'Squeeze', 'De spreiding halveert, maar het gemiddelde blijft gelijk. Er is nog niets verdiend.', 'The spread halves, but the average stays the same. Nothing has been earned yet.'),
-      P('Schuiven', 'Shift', 'Nu gaat het setpoint omhoog. In elk pak zit meer water en minder duur vet.', 'Now the setpoint goes up. Each pack holds more water and less costly fat.'),
+      P('Schuiven', 'Shift', 'Nu gaat het setpoint omhoog, tot drie standaardafwijkingen onder de grens.', 'Now the setpoint goes up, to three standard deviations under the limit.'),
     ],
     work: L('Een botermaker heeft de spreiding al gehalveerd. Vraag wie het setpoint verschuift en wanneer, want tot dan levert het niets op.', 'A butter maker has already halved the spread. Ask who moves the setpoint and when, because until then it earns nothing.'),
   },
@@ -124,7 +123,7 @@ export default {
       P('Terugvoer', 'Recycle', 'Dit gaat terug naar het begin, bijvoorbeeld product dat opnieuw bewerkt moet worden.', 'This goes back to the start, for example product that has to be processed again.'),
       P('Spuistroom', 'Purge', 'Een klein kraantje laat vuil weg dat de lus zelf niet kwijtraakt.', 'A small tap lets out dirt that the loop cannot get rid of itself.'),
     ],
-    work: L('Een unit maakt 1.000 kg verse voeding per uur, denkt de planning. Vraag de operator hoeveel er terugkomt: de machine verwerkt er 1.200.', 'Planning thinks a unit handles 1,000 kg of fresh feed an hour. Ask the operator how much comes back: the machine handles 1,200.'),
+    work: L('De planning rekent met 1.000 kg per uur, de verse voeding. Vraag de operator hoeveel er terugkomt, want de unit verwerkt er 1.200.', 'Planning counts on 1,000 kg an hour, the fresh feed. Ask the operator how much comes back, because the unit handles 1,200.'),
   },
 
   'eng.process.pinch.sankey': {
@@ -135,15 +134,15 @@ export default {
     by: L('Genoemd naar kapitein Sankey, 1898; de vorm bestond al', 'Named after Captain Sankey, 1898; the form already existed'),
     alt: L('Gas 70 en elektriciteit 30 komen samen. Eruit gaan product 45, rookgas 25, warm water 20 en andere verliezen 10.', 'Gas 70 and electricity 30 come together. Out go product 45, flue gas 25, warm water 20 and other losses 10.'),
     draw: {
-      in: [{ name: L('gas', 'gas'), value: 70 }, { name: L('stroom', 'power'), value: 30 }],
+      in: [{ name: L('gas', 'gas'), value: 70 }, { name: L('elektriciteit', 'electricity'), value: 30 }],
       out: [{ name: L('product', 'product'), value: 45 }, { name: L('rookgas', 'flue gas'), value: 25 }, { name: L('warm water', 'warm water'), value: 20 }, { name: L('andere verliezen', 'other losses'), value: 10 }],
       unit: L('GJ per week', 'GJ per week'),
     },
     parts: [
       P('Breedte', 'Width', 'Hoe breder de pijl, hoe meer energie. Links komt evenveel binnen als rechts weggaat.', 'A wider arrow means more energy. As much comes in on the left as leaves on the right.'),
       P('Eruit', 'Out', 'Van de 100 GJ per week gaat 45 naar product. Rookgas, warm water en andere verliezen: 55.', 'Of 100 GJ per week, 45 goes into product. Flue gas, warm water and other losses take 55.'),
-      P('Rookgas', 'Flue gas', 'Dat is de hete lucht uit de schoorsteen van de ketel.', 'This is the hot gas that leaves through the chimney of the boiler.'),
-      P('Let op', 'Note', 'Een breed verlies is niet vanzelf te winnen. Vraag hoe warm het is en wanneer.', 'A wide loss cannot always be recovered. Ask how hot it is and when.'),
+      P('Rookgas', 'Flue gas', 'Dat is het hete gas uit de schoorsteen van de ketel.', 'This is the hot gas from the chimney of the boiler.'),
+      P('Let op', 'Note', 'Een breed verlies is niet altijd te winnen. Vraag hoe warm het is.', 'A wide loss cannot always be recovered. Ask how hot it is.'),
     ],
     work: L('Een wasserij wil een zuiniger ketel. Jij wijst op de 20 aan warm water en vraagt eerst waar dat heen gaat.', 'A laundry wants a more efficient boiler. You point at the 20 of warm water and first ask where it goes.'),
   },
@@ -161,12 +160,12 @@ export default {
       cool: L('nog koelen', 'still to cool'), reuse: L('hergebruik', 'reuse'), heat: L('nog verwarmen', 'still to heat'),
     },
     parts: [
-      P('Twee lijnen', 'Two lines', 'Alle hete stromen samen geven de hete lijn, alle koude samen de koude.', 'All hot streams together make the hot line, all cold ones the cold line.'),
-      P('Overlap', 'Overlap', 'Waar de lijnen boven elkaar liggen, is hergebruik mogelijk: de hete stroom verwarmt de koude.', 'Where the lines lie above each other, reuse is possible: the hot stream warms the cold.'),
-      P('Pinch', 'Pinch', 'Hier komen de lijnen het dichtst bij elkaar. ΔTmin legt vast hoe dicht.', 'Here the lines come closest. ΔTmin fixes how close that is.'),
-      P('Uiteinden', 'Ends', 'Links is nog koelen, met koelwater. Rechts is nog verwarmen, met stoom.', 'On the left is still to cool, with water. On the right, still to heat, with steam.'),
+      P('Twee lijnen', 'Two lines', 'Alle hete stromen samen geven de hete lijn, alle koude de koude.', 'All hot streams together make the hot line, all cold ones the cold.'),
+      P('Overlap', 'Overlap', 'Hier is hergebruik mogelijk: de hete stroom verwarmt de koude.', 'Here reuse is possible: the hot stream warms the cold one.'),
+      P('Pinch', 'Pinch', 'Hier komen de lijnen het dichtst bij elkaar, op ΔTmin.', 'Here the lines come closest, ΔTmin apart.'),
+      P('Uiteinden', 'Ends', 'Links moet je nog koelen en rechts nog verwarmen.', 'Left is still to cool and right is still to heat.'),
     ],
-    work: L('Vraag de energiecoördinator om dit plaatje. Een grote overlap betekent veel te winnen, maar of het loont hangt ook van de wisselaars af.', 'Ask the energy manager for this picture. A large overlap means much to gain, but whether it pays also depends on the exchangers.'),
+    work: L('Vraag de energiecoördinator om dit plaatje. Een grote overlap betekent veel te winnen, maar de wisselaars kosten ook geld.', 'Ask the energy manager for this picture. A large overlap means much to gain, but the exchangers cost money too.'),
   },
 
   'eng.process.scaleup.cube': {
