@@ -49,7 +49,7 @@ export default {
     // Peter Krogh, The DAM Book: Barracuda gives 2005 (first edition); US-CERT, Data Backup Options (2012), cites the second,
     // 2009, and so does https://engadget.com/2280127/backing-up-data-3-2-1-rule-explained/
     source: 'https://www.barracuda.com/support/glossary/3-2-1-backup-rule',
-    by: L('Peter Krogh, fotograaf, The DAM Book (bronnen noemen 2005 of 2009)', 'Peter Krogh, photographer, The DAM Book (sources say 2005 or 2009)'),
+    by: L('Peter Krogh, The DAM Book (2005 of 2009)', 'Peter Krogh, The DAM Book (2005 or 2009)'),
     alt: L('Een gebouw met het origineel en een kopie op tape, en daarbuiten nog een kopie. Samen 3 kopieën, 2 soorten opslag, 1 buiten.', 'A building with the original and a copy on tape, and another copy outside it. Together 3 copies, 2 kinds of storage, 1 outside.'),
     draw: {
       copies: [{ name: L('origineel', 'original'), on: 'disk' }, { name: L('kopie op tape', 'copy on tape'), on: 'tape' }, { name: L('kopie elders', 'copy elsewhere'), on: 'disk', away: true }],
@@ -195,7 +195,7 @@ export default {
     parts: [
       P('Vier omgevingen', 'Four environments', 'Elke omgeving is een aparte installatie van hetzelfde programma. Een fout in de ene raakt de andere niet.', 'Each environment is a separate installation of the same program. A fault in one spares the others.'),
       P('Van boven naar onder', 'Top to bottom', 'Een nieuwe versie gaat pas een stap verder als de vorige stap goed ging.', 'A new version only moves on when the step before went well.'),
-      P('Acceptatie', 'Acceptance', 'Deze omgeving, waar gebruikers testen, lijkt op productie. Ze doen er echt werk voordat de lijn ermee draait.', 'This environment, where users test, looks like production. They do real work here before the line does.'),
+      P('Acceptatie', 'Acceptance', 'Deze omgeving, waar gebruikers testen, lijkt op productie. Zo zien zij fouten voordat de lijn ermee draait.', 'This environment, where users test, looks like production. So they spot faults before the line runs on it.'),
     ],
     work: L('Het magazijn krijgt nieuwe scannersoftware. Vraag wie er in acceptatie test. Twee medewerkers die daar een proefvracht boeken, vinden fouten die IT niet ziet. De echte scanners werken intussen gewoon door.', 'The warehouse gets new scanner software. Ask who tests in acceptance. Two staff who book a trial load there find faults that IT does not see. Meanwhile the real scanners just keep working.'),
   },
