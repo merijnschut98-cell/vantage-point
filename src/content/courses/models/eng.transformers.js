@@ -14,36 +14,39 @@ export default {
       ironName: L('ijzer', 'iron'), copperName: L('koper', 'copper'), best: L('gelijk bij', 'equal at'),
     },
     parts: [
-      P('IJzer', 'Iron', 'Dit is het nullastverlies in de kern. Het is dag en nacht even groot.', 'This is the no-load loss in the core. It is the same day and night.'),
-      P('Koper', 'Copper', 'Dit is het belastingverlies in de wikkelingen. Drie keer zoveel stroom geeft negen keer zoveel.', 'This is the load loss in the windings. Three times the current gives nine times as much.'),
-      P('Gelijk', 'Equal', 'Ze zijn gelijk bij zo’n 34%. Daar gaat het kleinste deel van de geleverde energie verloren.', 'They are equal at about 34%. There the smallest share of the delivered energy is lost.'),
-      P('Getallen', 'Numbers', 'De lijnen tonen de Europese grenzen voor een transformator van 630 kVA.', 'The lines show the European limits for a transformer of 630 kVA.'),
+      P('IJzer', 'Iron', 'Dit is het nullastverlies in de kern. Het is dag en nacht even groot, ook zonder klanten.', 'This is the no-load loss in the core. It is the same day and night, even without customers.'),
+      P('Koper', 'Copper', 'Dit is het belastingverlies in de wikkelingen. Drie keer zoveel stroom geeft negen keer zoveel verlies.', 'This is the load loss in the windings. Three times the current gives nine times the loss.'),
+      P('Gelijk bij 34%', 'Equal at 34%', 'Hier gaat van elke geleverde kilowattuur het kleinste deel verloren. Het rendement is dus het hoogst.', 'Here the smallest share of every delivered kilowatt-hour is lost. So the efficiency is highest.'),
+      P('Getallen', 'Numbers', 'De lijnen tonen de grenzen van Tier 2, de Europese eis, voor een transformator van 630 kVA.', 'The lines show the limits of Tier 2, the European rule, for a transformer of 630 kVA.'),
     ],
-    work: L('Een trafo draait gemiddeld op 15% van zijn vermogen. Dan weegt het ijzer het zwaarst. Vraag de leverancier dus vooral naar het nullastverlies.', 'A transformer averages 15% of its rating. Then the iron weighs most. So ask the supplier above all about the no-load loss.'),
+    work: L('Een transformator draait gemiddeld op 15% van zijn vermogen, ver links van het snijpunt. Daar weegt het ijzer het zwaarst. Vraag de leverancier dus eerst naar het nullastverlies.', 'A transformer runs at 15% of its rating on average, far to the left of the crossing. There the iron weighs most. So ask the supplier about the no-load loss first.'),
   },
 
   'eng.transformers.dga.duval': {
     shape: 'duval',
     name: L('De Duvaldriehoek', 'The Duval triangle'),
-    // Zone borders (triangle 1): the table in IJEE vol. 4 no. 5, http://irphouse.com/ijee/ijeev4n5_3.pdf. Maker and date:
-    // IOP Conf. Ser. Mater. Sci. Eng. 1228 012027 ("developed by Michel Duval in early 1970s").
+    // Zone borders (triangle 1): figure 1 of Duval's own article, IEEE Electrical Insulation Magazine 18 (3), 2002,
+    // https://pages.mtu.edu/%7Ebamork/EE5223/01014963.pdf, and the same corners in the table of IJEE vol. 4 no. 5,
+    // http://irphouse.com/ijee/ijeev4n5_3.pdf.
+    // No normal zone: https://www.reinhausen.com/the-duval-triangle-explained-in-3-minutes. Maker and date: source.
     source: 'https://iopscience.iop.org/article/10.1088/1757-899X/1228/1/012027/pdf',
     by: L('Michel Duval, begin jaren zeventig', 'Michel Duval, early 1970s'),
-    alt: L('Driehoek met methaan, etheen en acetyleen in de hoeken en zeven foutzones. Een punt van een monster ligt in zone T3.', 'Triangle with methane, ethylene and acetylene at the corners and seven fault zones. A sample’s point lies in zone T3.'),
+    alt: L('Driehoek met methaan, etheen en acetyleen in de hoeken en zeven foutzones. Een punt van een monster ligt in zone D2.', 'Triangle with methane, ethylene and acetylene at the corners and seven fault zones. A sample’s point lies in zone D2.'),
     draw: {
-      point: [30, 60, 10], ch4: L('methaan', 'methane'), c2h4: L('etheen', 'ethylene'), c2h2: L('acetyleen', 'acetylene'),
+      point: [20, 30, 50], ch4: L('methaan', 'methane'), c2h4: L('etheen', 'ethylene'), c2h2: L('acetyleen', 'acetylene'),
       names: [
         ['PD', L('kleine vonkjes', 'tiny sparks')], ['D1', L('zwakke vlamboog', 'weak arc')], ['D2', L('zware vlamboog', 'heavy arc')], ['DT', L('warmte en boog', 'heat and arc')],
         ['T1', L('onder 300 °C', 'below 300 °C')], ['T2', L('300 tot 700 °C', '300 to 700 °C')], ['T3', L('boven 700 °C', 'above 700 °C')],
       ],
     },
     parts: [
-      P('Het punt', 'The point', 'Het monster had 150, 300 en 50 ppm: 30% methaan, 60% etheen en 10% acetyleen.', 'The sample had 150, 300 and 50 ppm: 30% methane, 60% ethylene and 10% acetylene.'),
+      P('Het punt', 'The point', '20% methaan, 30% etheen, 50% acetyleen. Hoe dichter bij een hoek, hoe meer van dat gas.', '20% methane, 30% ethylene, 50% acetylene. The closer to a corner, the more of that gas.'),
       P('T1, T2 en T3', 'T1, T2 and T3', 'Hier wordt iets te heet. Hoe hoger het cijfer, hoe heter.', 'Here something is getting too hot. The higher the number, the hotter.'),
-      P('PD, D1 en D2', 'PD, D1 and D2', 'Ontladingen: kleine vonkjes, een zwakke vlamboog of een zware vlamboog.', 'Discharges: tiny sparks, a weak arc or a heavy arc.'),
-      P('DT en hoeveelheid', 'DT and amount', 'DT is warmte en boog door elkaar. Over de hoeveelheid gas zegt de driehoek niets.', 'DT is heat and arc mixed. The triangle says nothing about the amount of gas.'),
+      P('PD, D1 en D2', 'PD, D1 and D2', 'Hier slaat stroom over: kleine vonkjes, een zwakke vlamboog of een zware vlamboog.', 'Here current jumps across: tiny sparks, a weak arc or a heavy arc.'),
+      P('DT', 'DT', 'Dit is warmte en boog door elkaar.', 'This is heat and arc mixed.'),
+      P('Altijd een zone', 'Always a zone', 'Elk punt valt in een foutzone, ook zonder fout. Kijk dus eerst of er veel gas is.', 'Each point falls in a fault zone, even without a fault. First check whether gas levels are high.'),
     ],
-    work: L('Dit monster valt in T3. Vraag nu hoeveel gas het is, of het stijgt sinds het vorige monster en wat er sindsdien gebeurd is.', 'This sample falls in T3. Now ask how much gas it is, whether it has risen since the last sample and what happened since.'),
+    work: L('Een lab meet 40, 60 en 100 ppm van deze drie gassen: samen 200, dus 20, 30 en 50%. Het punt valt in D2. Vraag de assetengineer hoe snel het gas stijgt.', 'A lab measures 40, 60 and 100 ppm of these three gases: 200 together, so 20, 30 and 50%. The point falls in D2. Ask the asset engineer how fast the gas is rising.'),
   },
 
   'eng.transformers.ageing.paper': {
@@ -58,10 +61,10 @@ export default {
       ref: L('normaal tempo bij 98 °C', 'normal pace at 98 °C'),
     },
     parts: [
-      P('Hotspot', 'Hot spot', 'Het heetste punt van de wikkeling. Daar slijt het papier het snelst.', 'The hottest point of the winding. The paper wears fastest there.'),
-      P('Elke 6 graden', 'Every 6 degrees', 'Zes graden warmer verdubbelt het tempo, en zes graden koeler halveert het.', 'Six degrees warmer doubles the pace, and six degrees cooler halves it.'),
-      P('98 °C', '98 °C', 'Gewoon papier heeft een normaal tempo bij 98 °C. Behandeld papier pas bij 110 °C.', 'Standard paper has its normal pace at 98 °C. Treated paper only at 110 °C.'),
-      P('4×', '4×', 'Een dag op 110 °C kost evenveel levensduur als vier dagen op 98 °C.', 'A day at 110 °C costs as much life as four days at 98 °C.'),
+      P('Hotspot', 'Hot spot', 'Dit is het heetste punt van de wikkeling. Daar slijt het papier het snelst.', 'This is the hottest point of the winding. The paper wears fastest there.'),
+      P('Elke 6 graden', 'Every 6 degrees', 'Wordt gewoon papier zes graden warmer, dan slijt het dubbel zo snel. Zes graden koeler halveert dat.', 'If standard paper gets six degrees warmer, it wears twice as fast. Six degrees cooler halves that.'),
+      P('98 °C', '98 °C', 'Gewoon papier heeft een normaal tempo bij 98 °C. Hittebestendiger papier heeft dat bij 110 °C.', 'Standard paper has its normal pace at 98 °C. Paper that stands heat better, at 110 °C.'),
+      P('4×', '4×', 'Een dag op 110 °C kost gewoon papier evenveel levensduur als vier dagen op 98 °C.', 'A day at 110 °C costs standard paper as much life as four days at 98 °C.'),
     ],
     work: L('Vraag hoeveel uren per jaar de hotspot boven 98 °C zit. Uren op 104 °C tellen dubbel, koele nachten op 86 °C maar voor een kwart.', 'Ask how many hours a year the hot spot is above 98 °C. Hours at 104 °C count double, cool nights at 86 °C only a quarter.'),
   },
@@ -72,16 +75,16 @@ export default {
     own: true,
     alt: L('Vier kolommen werk per jaar, vervanging en uitbreiding op elkaar. In de middelste twee komt het samen boven wat de ploegen kunnen.', 'Four columns of work a year, replacement and build-out stacked. In the middle two together they exceed what the crews can do.'),
     draw: {
-      columns: [L('nu', 'now'), L('+5 jaar', '+5 years'), L('+10 jaar', '+10 years'), L('+15 jaar', '+15 years')],
-      layers: [{ name: L('vervangingsgolf', 'replacement wave'), values: [3, 6, 7, 4] }, { name: L('uitbreiding', 'build-out'), values: [3, 5, 6, 6] }],
+      columns: ['2027', '2032', '2037', '2042'],
+      layers: [{ name: L('vervangingsgolf', 'replacement wave'), values: [3, 6, 7, 3] }, { name: L('uitbreiding', 'build-out'), values: [3, 5, 6, 5] }],
       limit: 9, limitName: L('wat ploegen kunnen', 'what crews can do'), y: L('werk per jaar', 'work per year'),
     },
     parts: [
-      P('Vervangingsgolf', 'Replacement wave', 'Wat in de jaren zestig en zeventig is gebouwd, moet in een korte periode vervangen worden.', 'What was built in the 1960s and 1970s has to be replaced within a short period.'),
-      P('Uitbreiding', 'Build-out', 'Daarbovenop komen nieuwe stations en kabels voor de groeiende vraag.', 'On top of that come new stations and cables for the growing demand.'),
-      P('De streep', 'The line', 'De streep is wat ploegen kunnen. Beide golven vragen dezelfde mensen en straten.', 'The line is what crews can do. Both waves need the same people and streets.'),
-      P('Schets', 'Sketch', 'Het werk per jaar is geschetst, niet gemeten: nu, +5 jaar, +10 jaar en +15 jaar.', 'The work per year is sketched, not measured: now, +5 years, +10 years and +15 years.'),
+      P('Vervangingsgolf', 'Replacement wave', 'Veel stations en kabels zijn in de jaren zestig en zeventig gebouwd. Die zijn in dezelfde jaren versleten.', 'Many stations and cables were built in the 1960s and 1970s. They wear out in the same years.'),
+      P('Uitbreiding', 'Build-out', 'Daarbovenop komen nieuwe stations en kabels, omdat de vraag naar stroom groeit.', 'On top of that come new stations and cables, because demand for power is growing.'),
+      P('De streep', 'The line', 'Dit is wat ploegen kunnen. Beide golven vragen om dezelfde mensen en dezelfde straten.', 'This is what crews can do. Both waves need the same people and the same streets.'),
+      P('Hoogte', 'Height', 'Het werk per jaar is bedacht om het idee te tonen. Vraag een planner naar de echte aantallen.', 'The work per year is made up to show the idea. Ask a planner for the real numbers.'),
     ],
-    work: L('Vraag bij een vervangingsplan in welke jaren beide samen boven de streep komen. Dat werk moet eerder, later of slimmer.', 'Ask of a replacement plan in which years the two together cross the line. That work has to happen earlier, later or smarter.'),
+    work: L('Je krijgt een vervangingsplan te zien. Vraag in welke jaren vervanging en uitbreiding samen boven de streep komen, en welk werk dan naar voren of naar achteren kan.', 'You are shown a replacement plan. Ask in which years replacement and build-out together cross the line, and which work can then move forward or back.'),
   },
 };

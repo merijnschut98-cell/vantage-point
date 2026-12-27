@@ -701,7 +701,7 @@ export default {
           model: { id: 'eng.transformers.ageing.paper', after: 0 },
           title: 'Paper, heat and the hot spot',
           teach: [
-            'Inside a transformer, the windings are wrapped in paper soaked in oil. That paper is the insulation, the layer that keeps the current in the copper. Heat slowly breaks it down, and it cannot be replaced without rebuilding the windings.\n\nThe hot-spot temperature, the temperature at the hottest point of the winding, sets the pace. Standard paper is designed for a hot spot of 98 °C. As a rule of thumb from IEC 60076-7, every 6 °C above that roughly doubles the ageing rate.',
+            'Inside a transformer, the windings are wrapped in paper soaked in oil. That paper is the insulation, the layer that keeps the current in the copper. Heat slowly breaks it down, and it cannot be replaced without rebuilding the windings.\n\nThe hot-spot temperature, the temperature at the hottest point of the winding, sets the pace. Standard paper is designed for a hot spot of 98 °C. As a rule of thumb from IEC 60076-7, every 6 °C above that roughly doubles the ageing rate. Thermally upgraded paper stands 110 °C.',
           ],
           why: [
             'Heat breaks the long cellulose chains in the paper down bit by bit, and broken chains make the paper brittle. Chemical reactions run faster when it is hotter, so the pace climbs ever more steeply with temperature.',
@@ -1114,10 +1114,10 @@ export default {
       said: 'What engineers say: “It’s T3 in the triangle: hot metal, not an arc. Ethylene up seventy percent in six months, so we sample monthly now.”',
       recall: [
         {
-          q: 'There are three gases in the oil of a transformer. Almost all of it is methane, which forms at moderate heat. There is little ethylene (from great heat) and almost no acetylene (from an arc, a spark that keeps burning). What is wrong inside?',
+          q: 'There are three gases in the oil of a transformer. Out of every 100 parts, 88 are methane, which forms at moderate heat, and 12 are ethylene (from great heat). There is almost no acetylene (from an arc, a spark that keeps burning). What is wrong inside?',
           options: ['Small sparks are jumping (partial discharges)', 'There is an arc between the wires', 'Something is getting too warm, but below 300 °C', 'Something is getting red-hot, above 700 °C'],
           answer: 'Something is getting too warm, but below 300 °C',
-          why: 'You look at which gas is the biggest part. Here that is the gas of moderate heat, so you look for a place that gets too warm. At 700 degrees ethylene would be the largest. The method with these three gases is called the Duval triangle.',
+          why: 'You look at which gas is the biggest part. Here that is the gas of moderate heat, so you look for a place that gets too warm. Above 700 degrees ethylene would be the largest. With small sparks methane is almost everything: 98 out of 100 or more. The method is called the Duval triangle.',
         },
         {
           q: 'Acetylene in the oil of a transformer points to sparks. In two months it rose from 2 to 8 ppm (parts per million). The alarm only goes off at a higher value. What do you do?',

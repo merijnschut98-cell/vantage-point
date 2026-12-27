@@ -30,8 +30,9 @@ export function coincidence(m, L) {
     const [x, y] = [X(n), Y(together(end, n))];
     const kva = num(Math.round(together(end, n) * single * 10) / 10, L);
     out.push(dot(x, y, 5, 'mc-dot-on'));
-    // beside the dot; above it for the last one, where the curve has gone flat and there is no room on the right
-    const [lx, ly, anchor] = i === 0 ? [x + 9, y - 6, 'start'] : i === 1 ? [x + 9, y - 36, 'start'] : [x + 24, y - 44, 'middle'];
+    // beside the first dot; the other two higher up, each on a thin line, the last one against the right edge
+    const [lx, ly, anchor] = [[x + 9, y - 6, 'start'], [x + 9, y - 64, 'start'], [x1, y - 50, 'end']][i];
+    if (i) out.push(line(x + 2, y - 6, x + (i === 1 ? 14 : 6), ly + 27, 'mc-line'));
     out.push(...bold(lx, ly, `${num(n, L)} ${L(i ? m.homes : m.home)}`, { anchor, width: 140 }));
     out.push(...small(lx, ly + 18, i ? `${kva} kVA ${L(m.per)}` : `${kva} kVA`, { anchor, width: 140 }));
   });
@@ -65,7 +66,7 @@ export function stackline(m, L) {
       y -= h;
       if (h) out.push(rect(x, y, w, h, `mc-layer ${fills[k]}`, 0));
     });
-    out.push(...small(x + w / 2, y0 + 15, L(c), { width: pitch }));
+    out.push(...small(x + w / 2, y0 + 15, typeof c === 'string' ? c : L(c), { width: pitch }));
   });
   const yl = y0 - limit * unitY;
   out.push(line(2, yl, 298, yl, 'mc-stop'));
@@ -171,13 +172,13 @@ export function zoneOf(ch4, c2h4, c2h2) {
 export function duval(m, L) {
   const [ch4, c2h4, c2h2] = m.point;
   need(m.point.every((v) => v >= 0) && ch4 + c2h4 + c2h2 === 100, 'point: three shares that make 100');
-  need(m.names.length === 7 && m.names.every(([code, name]) => DUVAL[code] && full(name)), 'names: the seven zones');
+  need(new Set(m.names.map(([code]) => code)).size === 7 && m.names.every(([code, name]) => DUVAL[code] && full(name)), 'names: the seven zones');
   const at = ([a, b, c]) => [(a * 150 + b * 280 + c * 20) / 100, 250 - a * 2.25];
   const out = [];
   for (const [code, corners] of Object.entries(DUVAL)) out.push(poly(corners.map(at), `mc-duval ${code[0] === 'T' ? 'mc-warm' : code === 'DT' ? 'mc-cell' : 'mc-cold'}`));
   const name = (p, code) => out.push(...bold(...at(p), code));
   name([24, 11, 65], 'D1');
-  name([22, 33, 45], 'D2');
+  name([12, 50, 38], 'D2');
   name([17, 74, 9], 'T3');
   name([30, 45, 25], 'DT');
   // the three small zones have their name beside the triangle

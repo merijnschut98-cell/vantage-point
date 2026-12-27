@@ -1992,7 +1992,7 @@ export default {
           simpler: [
             'Think of a diver checking their kit before going into the water: air on, hoses tight, regulator tested, spare ready. Each check catches something different that can go wrong, and none replaces another.',
           ],
-          ask: ['r1', 'c0'],
+          ask: ['r1'],
         },
         {
           id: 'why',
@@ -2052,7 +2052,7 @@ export default {
             kind: 'worked',
             text: 'Work on an MV cable between secondary substations 8 and 9. The control room and the IV prepare a switching plan. A technician opens the switches in both stations (rule 1), locks them and hangs tags (rule 2).\n\nIn both stations, they test that all three cores are dead, proving the tester on a live source before and after (rule 3). They close the earthing switches at both ends (rule 4) and cover nearby live parts in the station (rule 5). Only then does the WV release the cable for the jointing crew. In the trench, before cutting, the crew identifies the right cable and proves it dead again, for example with a remote cable-spiking tool.',
           },
-          ask: ['r4'],
+          ask: ['r4', 'c0'],
         },
       ],
       said: 'What engineers say: “It’s switched off, locked and earthed both sides. You can start, but measure first yourself.”',
@@ -2064,10 +2064,10 @@ export default {
           why: '400 volts is below the limit of 1,000 volts. On Tuesday, watch the k: it means a thousand, so 10 kV is 10,000 volts, far above the limit. Above 1,000 volts a mistake is more dangerous and the work more complex, so there is a separate standard. The five safety steps are the same in both.',
         },
         {
-          q: 'A technician wants to make a cable safe. He may earth it only after three other steps: switching off, locking and testing whether the voltage is gone. In what order does he do those three?',
-          options: ['Switch off, lock, test', 'Lock, test, switch off', 'Test, switch off, lock', 'Switch off, test, lock'],
-          answer: 'Switch off, lock, test',
-          why: 'If you test before the lock is on, someone can switch the cable on again right after your test. It then means nothing. So: off, locked, and then test, with a voltage tester you check before and after.',
+          q: 'A technician has switched off a cable and tested it: there is no voltage on it. There is no lock on the switch yet. “You have tested, so you can go on”, says a colleague. What does the technician answer?',
+          options: ['“No, because someone can still simply switch it on again.”', '“Yes, because the lock is for when I walk away later.”', '“No, because I may only test once the cable is earthed.”', '“Yes, because none of the phases had any voltage left.”'],
+          answer: '“No, because someone can still simply switch it on again.”',
+          why: 'A test holds for that one moment. Without a lock, someone else can close the switch a minute later, and then the test means nothing. So: off, locked, and then test again, with a voltage tester he checks before and after. Only then may he earth.',
         },
         {
           q: 'An experienced technician starts at a new company. He has the right diplomas and fifteen years of experience. Still, he may not yet work on the electrical installation on his own. What is missing?',

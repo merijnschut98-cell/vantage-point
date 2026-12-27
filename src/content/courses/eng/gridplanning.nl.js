@@ -1577,7 +1577,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een regio heeft één team stationsengineers vrij om dit jaar één nieuw HS/MS-onderstation te starten. Station A gaat in 2029 in elk scenario over zijn grens, en er wacht 15 MW aan aanvragen achter. Station B gaat alleen in het hoge scenario over zijn grens, rond 2030, maar de netbeheerder heeft daar al een locatie. Los daarvan zit streng C vandaag boven zijn grens; de oplossing is 2 km kabel, 18 maanden, door het kabelteam.\n\nStreng C gebruikt het kabelteam en niet de stationsengineers, dus nu starten. Station A: de vraag is zeker, en met 5 tot 10 jaar doorlooptijd is hij al te laat, dus het stationsteam start A, met non-firm contracten voor de 15 MW in de tussentijd. Station B krijgt een no-regretstap: vergunningen starten op de eigen locatie, en besluiten over bouwen als de scenario’s duidelijker zijn.',
+            text: 'Een regio heeft één team stationsengineers vrij om dit jaar één nieuw HS/MS-onderstation te starten. Station A gaat in 2029 in elk scenario over zijn grens, en er wacht 15 MW aan aanvragen achter. Station B gaat in het hoge scenario rond 2030 over zijn grens en in het lage pas rond 2045; de netbeheerder heeft daar al een locatie. Los daarvan zit streng C vandaag boven zijn grens; de oplossing is 2 km kabel, 18 maanden, door het kabelteam.\n\nStreng C gebruikt het kabelteam en niet de stationsengineers, dus nu starten. Station A: de vraag is zeker, en met 5 tot 10 jaar doorlooptijd is hij al te laat, dus het stationsteam start A, met non-firm contracten voor de 15 MW in de tussentijd. Station B krijgt een no-regretstap: vergunningen starten op de eigen locatie, en besluiten over bouwen als de scenario’s duidelijker zijn.',
             split: 'Streng C gebruikt het kabelteam en niet de stationsengineers, dus nu starten. Station A:',
           },
           ask: ['r2', 'c0'],
@@ -1632,12 +1632,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Als het stroomverbruik snel groeit, is een station rond 2030 vol. Groeit het langzaam, dan niet. De netbeheerder heeft al grond voor een nieuw station. Vergunningen duren jaren. Wat doet hij het beste?',
+          q: 'Als het stroomverbruik snel groeit, is een station rond 2030 vol. Groeit het langzaam, dan duurt dat tot rond 2045. De netbeheerder heeft al grond voor een nieuw station. Vergunningen duren jaren. Wat doet hij het beste?',
           kind: 'best',
           options: ['Het station nu bouwen, want het kan snel gaan', 'De vergunning nu aanvragen, en later beslissen over bouwen', 'Het station uit het plan halen, want het kan ook langzaam gaan', 'Wachten tot het zeker is, en dan de vergunning aanvragen'],
           answer: 'De vergunning nu aanvragen, en later beslissen over bouwen',
           close: 'Het station nu bouwen, want het kan snel gaan',
-          why: 'Een vergunning kost weinig en duurt lang, bouwen kost veel en kan later. Zo ben je op tijd als het snel gaat, en heb je bijna niets verloren als het langzaam gaat. Nu bouwen is goed als het station ook bij langzame groei vol raakt.',
+          why: 'Een vergunning kost weinig en duurt lang, bouwen kost veel en kan later. Zo ben je op tijd als het snel gaat, en komt hij ook bij langzame groei van pas. Nu bouwen is goed als het station ook dan al rond 2030 vol is.',
         },
       ],
       situation: {

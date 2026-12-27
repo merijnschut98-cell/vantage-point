@@ -1575,7 +1575,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A region has one team of substation engineers free to start one new HV/MV substation this year. Station A goes over its limit in 2029 in every scenario, with 15 MW of requests waiting behind it. Station B only goes over in the high scenario, around 2030, but the operator already owns a site there. Separately, feeder C is over its limit today; the fix is 2 km of cable, 18 months, by the cable team.\n\nFeeder C needs the cable team, not the substation engineers, so start it now. Station A: demand is certain, and with a 5 to 10-year lead time it is already late, so the substation team starts A, with non-firm contracts for the 15 MW in the meantime. Station B gets a no-regret step: start permits on the owned site, and decide on building once the scenarios are clearer.',
+            text: 'A region has one team of substation engineers free to start one new HV/MV substation this year. Station A goes over its limit in 2029 in every scenario, with 15 MW of requests waiting behind it. Station B goes over around 2030 in the high scenario and only around 2045 in the low one; the operator already owns a site there. Separately, feeder C is over its limit today; the fix is 2 km of cable, 18 months, by the cable team.\n\nFeeder C needs the cable team, not the substation engineers, so start it now. Station A: demand is certain, and with a 5 to 10-year lead time it is already late, so the substation team starts A, with non-firm contracts for the 15 MW in the meantime. Station B gets a no-regret step: start permits on the owned site, and decide on building once the scenarios are clearer.',
             split: 'Feeder C needs the cable team, not the substation engineers, so start it now. Station A:',
           },
           ask: ['r2', 'c0'],
@@ -1630,12 +1630,12 @@ export default {
       ],
       practice: [
         {
-          q: 'If power use grows fast, a station is full around 2030. If it grows slowly, it is not. The grid operator already has land for a new station. Permits take years. What is the best thing to do?',
+          q: 'If power use grows fast, a station is full around 2030. If it grows slowly, that takes until around 2045. The grid operator already has land for a new station. Permits take years. What is the best thing to do?',
           kind: 'best',
           options: ['Build the station now, because it may go fast', 'Apply for the permit now, and decide about building later', 'Take the station out of the plan, because it may also go slowly', 'Wait until it is certain, and then apply for the permit'],
           answer: 'Apply for the permit now, and decide about building later',
           close: 'Build the station now, because it may go fast',
-          why: 'A permit costs little and takes long, building costs a lot and can wait. That way you are on time if it goes fast, and have lost almost nothing if it goes slowly. Building now is right if the station fills up with slow growth too.',
+          why: 'A permit costs little and takes long, building costs a lot and can wait. That way you are on time if it goes fast, and with slow growth the permit is useful too. Building now is right if the station is full around 2030 even then.',
         },
       ],
       situation: {

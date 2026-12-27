@@ -135,6 +135,10 @@ test('trip circuit: the small current runs through the watch and the coil, not t
   assert.ok(through(watch), 'watch');
   const [a, b] = ofClass(list, 'mc-run-dot', 'circle').map((n) => n.attrs);
   assert.ok(b.cx - a.cx > 12, 'the contact is open');
+  const arm = ofClass(list, 'mc-stop', 'line').find((n) => n.attrs.x1 === a.cx && n.attrs.y1 === a.cy).attrs;
+  assert.ok(Math.hypot(arm.x2 - b.cx, arm.y2 - b.cy) > 12, 'its arm does not touch the other side');
+  const wire = ofClass(list, 'mc-frame', 'path')[0].attrs.d;
+  assert.ok(wire.includes(`H${a.cx}M${b.cx} `), 'and the wire stops on both sides of it');
   assert.ok(!flow.some(([x, y], i) => i && y === a.cy && flow[i - 1][1] === a.cy && Math.min(x, flow[i - 1][0]) <= a.cx && Math.max(x, flow[i - 1][0]) >= b.cx));
 });
 
@@ -212,4 +216,173 @@ test('shifted current: peak about 2.5 times the steady value, and its first zero
   assert.ok(dots[1].cx > dots[0].cx);
   assert.ok(texts('offsetwave').some((t) => t.includes('2,5')));
   refused('offsetwave', { tau: 0 }, /tau/);
+});
+
+test('wrong data: every check of every drawing refuses its own mistake', () => {
+  const no = L('', '');
+  const layer = (values, name = L('a')) => ({ name, values });
+  const two = [layer([1, 9, 9]), layer([1, 9, 9])];
+  const names = DATA.duval.names;
+  const roads3 = DATA.roads.roads;
+  const wrong = {
+    coincidence: [
+      [{ end: 0 }, /end/], [{ end: 0.5 }, /end/], [{ single: -1 }, /single/], [{ marks: [1, 10] }, /marks/], [{ marks: [2, 10, 100] }, /marks/],
+      [{ marks: [1, 100, 10] }, /marks/], [{ marks: [1, 10, 201] }, /marks/],
+    ],
+    stackline: [
+      [{ columns: ['a', 'b'], layers: [layer([1, 40]), layer([1, 40])] }, /columns/], [{ columns: [...'abcdef'], layers: [layer([1, 9, 9, 9, 9, 40]), layer([1, 1, 1, 1, 1, 1])] }, /columns/],
+      [{ layers: [layer([1, 9, 40])] }, /layers/], [{ layers: [...two, ...two, layer([1, 1, 1])] }, /layers/],
+      [{ layers: [layer([1, 9, 40], no), layer([1, 9, 9])] }, /layers/], [{ layers: [layer([1, 9, 40, 9]), layer([1, 9, 9])] }, /layers/], [{ layers: [layer([1, 9, 40]), layer([1, -1, 9])] }, /layers/],
+      [{ limit: 33 }, /goes over/], [{ limit: 22 }, /first column/],
+    ],
+    cablechecks: ['thermal', 'voltage', 'short', 'reserve', 'station', 'far'].map((k) => [{ [k]: no }, /four checks/]),
+    roads: [
+      ...['now', 'first', 'goal'].map((k) => [{ [k]: no }, /now, the first/]), [{ roads: [...roads3, roads3[0]] }, /three/],
+      [{ roads: [{ ...roads3[0], when: no }, ...roads3.slice(1)] }, /three/], [{ roads: [{ ...roads3[0], then: no }, ...roads3.slice(1)] }, /three/],
+    ],
+    tripchain: Object.keys(DATA.tripchain).map((k) => [{ [k]: no }, /battery/]),
+    duval: [
+      [{ point: [30, 60, 11] }, /100/], [{ point: [-10, 60, 50] }, /100/], [{ names: names.slice(1) }, /seven/], [{ names: [['X', L('x')], ...names.slice(1)] }, /seven/],
+      [{ names: [names[1], ...names.slice(1)] }, /seven/], [{ names: [['PD', no], ...names.slice(1)] }, /seven/],
+    ],
+    losscurve: [[{ iron: 5000 }, /above the iron/], [{ iron: -1 }, /above zero/], [{ to: 101 }, /axis/], [{ to: 45 }, /axis/]],
+    ageing: [[{ temps: [92, 98, 104] }, /four to six/], [{ temps: [86, 92, 98, 104, 110, 116, 122] }, /four to six/], [{ temps: [104, 110, 116, 122] }, /98/], [{ temps: [86, 92, 98, 105] }, /6 degrees/]],
+    offsetwave: [[{ tau: 19 }, /tau/], [{ tau: 121 }, /tau/]],
+  };
+  assert.deepEqual(Object.keys(wrong).sort(), [...SHAPES].sort());
+  for (const [shape, list] of Object.entries(wrong)) for (const [change, message] of list) assert.throws(() => draw(shape, change), message, `${shape} ${JSON.stringify(change)}`);
+});
+
+// Where a text stands, on the estimated width of modeldraw.js.
+const box = (n) => {
+  const w = n.text.length * (n.attrs.class.includes('mc-s') ? 13 : 14) * 0.54;
+  const x = n.attrs.x - (n.attrs['text-anchor'] === 'end' ? w : n.attrs['text-anchor'] === 'middle' ? w / 2 : 0);
+  return { left: x, right: x + w, top: n.attrs.y - 7, bottom: n.attrs.y + 7 };
+};
+
+test('coincidence: the dots stand on the curve at their own group size, and no label lies on the curve', () => {
+  const change = { marks: [1, 20, 200] };
+  const list = nodes('coincidence', change);
+  const curve = points(ofClass(list, 'mc-curve', 'path')[0].attrs.d);
+  const [x0, x1] = [curve[0][0], curve[curve.length - 1][0]];
+  const [one, floor] = [curve[0][1], ofClass(list, 'mc-dash', 'line')[0].attrs.y1];
+  const at = (n) => floor - (floor - one) / Math.sqrt(n); // 1 at one home, the floor at very many
+  ofClass(list, 'mc-dot-on', 'circle').forEach((d, i) => {
+    close(d.attrs.cx, x0 + ((x1 - x0) * Math.log10(change.marks[i])) / 3, 0.1);
+    close(d.attrs.cy, at(change.marks[i]), 0.2);
+  });
+  for (const [x, y] of curve) close(y, at(10 ** ((3 * (x - x0)) / (x1 - x0))), 1);
+  for (const b of list.filter((n) => n.text).map(box)) assert.ok(!curve.some(([x, y]) => x > b.left && x < b.right && y > b.top && y < b.bottom));
+  const all = texts('coincidence', change);
+  for (const t of ['1 huis', '20 huizen', '200 huizen', '6 kVA', '2 kVA per huis', '1,3 kVA per huis', 'ondergrens: 0,15', '0,5']) assert.ok(all.includes(t), t);
+  assert.ok(texts('coincidence', change, 'en').includes('1.3 kVA per huis'));
+});
+
+test('layers: the first layer lies at the bottom, the legend names them from the top down with the same colours', () => {
+  const list = nodes('stackline');
+  const bars = ofClass(list, 'mc-layer', 'rect');
+  const x = Math.max(...bars.map((b) => b.attrs.x));
+  const colours = bars.filter((b) => b.attrs.x === x).sort((a, b) => a.attrs.y - b.attrs.y).map((b) => b.attrs.class.split(' ')[1]);
+  const legend = list.filter((n) => n.tag === 'rect' && !n.attrs.class.includes('mc-layer'));
+  assert.deepEqual(legend.map((n) => n.attrs.class), colours);
+  assert.equal(new Set(colours).size, 4);
+  legend.forEach((k, i) => assert.equal(list.find((n) => n.text && n.attrs.x === 34 && Math.abs(n.attrs.y - k.attrs.y - 8) < 1).text, 'dcba'[i]));
+  assert.ok(texts('stackline').includes('grens: 30 MVA') && texts('stackline').includes('piek (MVA)'));
+  assert.ok(texts('stackline', { columns: ['2027', '2030', '2033'] }).includes('2030'), 'a plain year is the same in both languages');
+  const pair = nodes('stackline', { layers: DATA.stackline.layers.slice(0, 2).map((l) => ({ ...l, values: [10, 20, 20] })) });
+  assert.deepEqual([...new Set(ofClass(pair, 'mc-layer', 'rect').map((b) => b.attrs.class.split(' ')[1]))], ['mc-cell-on', 'mc-ext-solid']);
+});
+
+test('Duval: the points Duval published in 2002 fall in the zones he gives them', () => {
+  // IEEE Electrical Insulation Magazine 18 (3), tables I to III: CH4, C2H4, C2H2
+  const cases = [[4637, 448, 0, 'T1'], [224, 67, 2, 'T2'], [34, 112, 0, 'T3'], [3600, 14, 0, 'PD'], [230, 170, 480, 'D1'], [5, 6, 29, 'D1'], [4000, 8500, 16000, 'D2'], [56, 55, 43, 'D2']]; // the last one: IJEE vol. 4 no. 5
+  for (const [a, b, c, zone] of cases) assert.equal(zoneOf(...[a, b, c].map((v) => (100 * v) / (a + b + c))), zone, `${a} ${b} ${c}`);
+  // both ways to tell the zone, the rule and the drawn corners, agree everywhere
+  for (let c4 = 0.713; c4 < 100; c4 += 1.9) for (let c2 = 0.309; c2 < 100 - c4; c2 += 1.7) {
+    assert.ok(inside([c4, c2], DUVAL[zoneOf(c4, c2, 100 - c4 - c2)].map(([x, y]) => [x, y])), `${c4} ${c2}`);
+  }
+});
+
+test('Duval drawing: each gas is 100% at the corner with its name, and each zone name stands at its zone', () => {
+  const list = nodes('duval');
+  const zones = list.filter((n) => n.tag === 'polygon');
+  const by = Object.fromEntries(Object.keys(DUVAL).map((k, i) => [k, corners(zones[i])]));
+  const dotAt = (point) => { const d = ofClass(nodes('duval', { point }), 'mc-dot-on', 'circle')[0].attrs; return [d.cx, d.cy]; };
+  const [top, right, left] = [dotAt([100, 0, 0]), dotAt([0, 100, 0]), dotAt([0, 0, 100])];
+  const where = (t) => list.find((n) => n.text === t).attrs;
+  assert.ok(top[1] < right[1] && right[1] === left[1] && left[0] < top[0] && top[0] < right[0]);
+  assert.ok(Math.abs(where('100% methaan').x - top[0]) < 5 && where('100% methaan').y < top[1]);
+  assert.ok(where('100% acetyleen').x < 20 && where('100% ethyleen').x > 280);
+  const mid = dotAt([20, 30, 50]);
+  [0, 1].forEach((i) => close(mid[i], 0.2 * top[i] + 0.3 * right[i] + 0.5 * left[i], 0.1));
+  for (const z of ['D1', 'D2', 'DT', 'T3']) { const t = where(z); assert.ok(inside([t.x, t.y], by[z]), z); }
+  const pointers = ofClass(list, 'mc-line', 'line').map((n) => [n.attrs.x1, n.attrs.y1]);
+  ['PD', 'T1', 'T2'].forEach((z, i) => assert.ok(inside(pointers[i], by[z]), z));
+  // the dot never covers the name of a zone on the live card
+  const d = ofClass(nodes('duval', { point: [20, 30, 50] }), 'mc-dot-on', 'circle')[0].attrs;
+  for (const z of ['D1', 'D2', 'DT', 'T3']) assert.ok(Math.hypot(where(z).x - d.cx, where(z).y - d.cy) > 20, z);
+  // the legend: every code with its own name beside it
+  for (const [code, name] of DATA.duval.names) assert.ok(list.some((n) => n.text === code && list.some((m) => m.text === name.nl && m.attrs.y === n.attrs.y && m.attrs.x - n.attrs.x === 28)), code);
+});
+
+test('losses, ageing and the shifted current: the words and lines say what the curves do', () => {
+  assert.ok(texts('losscurve').includes('ijzer: 540 W') && texts('losscurve').includes('gelijk 34%'));
+  const ages = nodes('ageing');
+  const bars = ofClass(ages, 'mc-cell-on', 'rect').map((n) => n.attrs);
+  const one = bars[2]; // 98 degrees
+  close(ofClass(ages, 'mc-dash', 'line')[0].attrs.y1, one.y, 0.1);
+  bars.forEach((b, i) => assert.ok(ages.some((n) => n.text === `${86 + 6 * i} °C` && Math.abs(n.attrs.x - b.x - b.width / 2) < 0.2)));
+
+  const list = nodes('offsetwave');
+  const [steady, shifted, shift] = [['mc-run'], ['mc-curve'], ['mc-dash']].map(([c]) => points(ofClass(list, c, 'path')[0].attrs.d));
+  const axis = ofClass(list, 'mc-axis', 'line')[0].attrs.y1;
+  const amp = axis - Math.min(...steady.map((p) => p[1]));
+  close(shifted[0][1], axis, 0.1);
+  close(axis - shift[0][1], amp, 0.3); // the DC part starts as high as the top of the steady wave
+  shifted.forEach((p, i) => { const t = (40 * i) / 160; close(axis - p[1], axis - shift[i][1] - amp * Math.cos((Math.PI * t) / 10), 0.3); });
+  close(axis - shift[160][1], amp * Math.exp(-40 / 45), 0.3);
+  const cx = ofClass(list, 'mc-dot-on', 'circle')[0].attrs.cx;
+  close((40 * (cx - shifted[0][0])) / (shifted[160][0] - shifted[0][0]), firstZero(45), 0.05);
+  close(faultAt(firstZero(45), 45), 0, 1e-6);
+  assert.ok(texts('offsetwave').includes('piek: 2,5×'));
+});
+
+test('trip circuit: the coil acts on the breaker, and the battery feeds the loop', () => {
+  const list = nodes('tripchain');
+  const flow = points(ofClass(list, 'mc-hop', 'path')[0].attrs.d);
+  const plates = [...ofClass(list, 'mc-stop', 'line'), ...ofClass(list, 'mc-spine', 'line')].map((n) => n.attrs).filter((a) => a.y1 === a.y2 && a.x2 < 60);
+  assert.equal(plates.length, 2);
+  for (const p of plates) assert.ok(p.x1 < flow[0][0] && p.x2 > flow[0][0], 'the loop starts and ends at the battery');
+  assert.deepEqual([flow[0][0], flow[flow.length - 1][0]], [30, 30]);
+  const coil = ofClass(list, 'mc-ext-solid', 'rect')[0].attrs;
+  const [tip] = corners(ofClass(list, 'mc-head-m', 'polygon')[0]);
+  const arm = ofClass(list, 'mc-bone', 'line')[0].attrs;
+  assert.ok(tip[0] > coil.x + coil.width && tip[0] < arm.x1 && tip[1] > arm.y1 && tip[1] < arm.y2, 'the arrow ends at the arm of the breaker');
+});
+
+test('the live cards: every figure on a back follows from its own drawing', async () => {
+  const load = async (m) => (await import(`../src/content/courses/models/eng.${m}.js`)).default;
+  const [plan, gear, trafo] = [await load('gridplanning'), await load('switchgear'), await load('transformers')];
+  const back = (c) => [...c.parts.map((p) => p[1].nl), c.work.nl].join(' ');
+  const says = (c, ...list) => list.forEach((t) => assert.ok(back(c).includes(t), `${c.name.nl}: ${t}`));
+
+  const group = plan['eng.gridplanning.demand.group'];
+  const last = group.draw.marks[2];
+  says(group, `groep van ${last}`, `${(Math.round(together(group.draw.end, last) * group.draw.single * 10) / 10).toString().replace('.', ',')} kVA per woning`, `op ${group.draw.single} kVA`);
+  const layers = plan['eng.gridplanning.forecast.layers'];
+  says(layers, `${layers.draw.layers.reduce((s, l) => s + l.values[2], 0)} MVA`, `grens van ${layers.draw.limit}`, `${layers.draw.layers[0].values[2]} MVA; de rest`);
+  const defer = plan['eng.gridplanning.deferral.cost'];
+  assert.equal(4000 * 0.05, defer.draw.available);
+  says(defer, '4 miljoen', '5% rente', '200.000 euro', `Hier is dat jaar ${defer.draw.hours.findIndex((h) => h > defer.draw.available) + 1}.`);
+  assert.deepEqual(gear['eng.switchgear.safety.rules'].draw.steps.map((s) => s.label.nl), ['Vrijschakelen', 'Beveiligen', 'Meten', 'Aarden en kortsluiten', 'Afschermen']);
+  assert.equal(16 * 2.5, 40);
+  says(gear['eng.switchgear.interruption.dc'], '16 kA', '40 kA', '2,5');
+  const loss = trafo['eng.transformers.losses.balance'];
+  assert.equal(loss.parts[2][0].nl, `Gelijk bij ${Math.round(100 * Math.sqrt(loss.draw.iron / loss.draw.copper))}%`);
+  const gas = trafo['eng.transformers.dga.duval'];
+  assert.deepEqual([40, 60, 100].map((v) => (100 * v) / 200), gas.draw.point);
+  says(gas, '40, 60 en 100 ppm', `valt in ${zoneOf(...gas.draw.point)}`, `${gas.draw.point[0]}% methaan, ${gas.draw.point[1]}% etheen, ${gas.draw.point[2]}% acetyleen`);
+  // two waves: over the line only in the two middle columns, as the picture's description says
+  const wave = trafo['eng.transformers.wave.waves'].draw;
+  assert.deepEqual(wave.columns.map((_, i) => wave.layers[0].values[i] + wave.layers[1].values[i] > wave.limit), [false, true, true, false]);
 });

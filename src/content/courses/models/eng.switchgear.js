@@ -10,23 +10,23 @@ export default {
     // The page lists the five rules in this order and names DIN EN 50110-1; the standard itself was not opened.
     source: 'https://www.dehn-international.com/en/work-according-five-safety-rules',
     by: L('Uit de Europese norm EN 50110', 'From the European standard EN 50110'),
-    alt: L('Vijf stappen onder elkaar in vaste volgorde: vrijschakelen, vergrendelen, meten, aarden en kortsluiten, afschermen.', 'Five steps in a fixed order: disconnect, secure, verify dead, earth and short-circuit, screen off.'),
+    alt: L('Vijf stappen onder elkaar in vaste volgorde: vrijschakelen, beveiligen, meten, aarden en kortsluiten, afschermen.', 'Five steps in a fixed order: disconnect, secure, verify, earth and short-circuit, protect.'),
     draw: {
       steps: [
         { label: L('Vrijschakelen', 'Disconnect'), ask: L('aan alle kanten waar spanning vandaan kan komen', 'on all sides power can come from') },
-        { label: L('Beveiligen', 'Secure'), ask: L('met een slot en een label', 'with a lock and a tag') },
-        { label: L('Vaststellen', 'Verify'), ask: L('met een spanningzoeker', 'with a tester') },
-        { label: L('Aarden en kortsluiten', 'Earth and short-circuit'), ask: L('zodat spanning wegloopt', 'so voltage drains away') },
+        { label: L('Beveiligen', 'Secure'), ask: L('tegen herinschakelen, met een slot en een label', 'against reconnection, with a lock and a tag') },
+        { label: L('Meten', 'Verify'), ask: L('spanningsloosheid vaststellen, met een spanningzoeker', 'that it is dead, with a tester') },
+        { label: L('Aarden en kortsluiten', 'Earth and short-circuit'), ask: L('alle aders aan elkaar en aan de aarde', 'all phases to each other and to earth') },
         { label: L('Afschermen', 'Protect'), ask: L('delen in de buurt die nog onder spanning staan', 'against adjacent live parts') },
       ],
     },
     parts: [
-      P('Wie', 'Who', 'Alleen opgeleide, schriftelijk aangewezen mensen. De regels kennen is niet genoeg.', 'Only trained people appointed in writing. Knowing the rules is not enough.'),
-      P('Volgorde', 'Order', 'De monteur toont eerst aan dat er geen spanning is, en aardt pas daarna.', 'The technician first proves there is no voltage, and only then earths.'),
-      P('Aarden', 'Earthing', 'Aarden en kortsluiten gebeurt zodat spanning wegloopt die toch terugkomt.', 'The step “earth and short-circuit” is there so voltage drains away if it returns.'),
-      P('Jij', 'You', 'Als consultant ben je een leek: je kijkt, vraagt en raakt niets aan.', 'As a consultant you are a layperson: you look, ask and touch nothing.'),
+      P('Wie', 'Who', 'Alleen opgeleide mensen met een schriftelijke aanwijzing van hun werkgever. De regels kennen is niet genoeg.', 'Only trained people whom their employer has appointed in writing. Knowing the rules is not enough.'),
+      P('Meten', 'Verify', 'De monteur test zijn spanningzoeker vlak ervoor en erna. Een kapotte tester meldt ook geen spanning.', 'The technician tests his tester just before and after. A broken one shows no voltage either.'),
+      P('Aarden en kortsluiten', 'Earth and short-circuit', 'De monteur legt alle aders aan elkaar en aan de aarde. Vóór het meten is dat levensgevaarlijk.', 'The technician joins all phases to each other and to earth. Before verifying, that is life-threatening.'),
+      P('Jij', 'You', 'Als consultant ben je een leek. Je kijkt en je vraagt, en je raakt niets aan.', 'As a consultant you are a layperson. You look and you ask, and you touch nothing.'),
     ],
-    work: L('Je ziet een uitgezette schakelaar zonder slot en label. Je raakt niets aan en meldt het direct aan wie het werk leidt.', 'You see a switch turned off without lock or tag. You touch nothing and report it at once to whoever leads the work.'),
+    work: L('Je loopt mee en ziet naast de werkplek een open kast zonder afscherming. Je blijft op afstand, raakt niets aan en meldt het direct aan de werkverantwoordelijke, die de klus leidt.', 'You walk along and see an open cubicle beside the work spot, without a screen. You keep your distance, touch nothing and tell the person in charge of the job at once.'),
   },
 
   'eng.switchgear.interruption.dc': {
@@ -42,11 +42,11 @@ export default {
     },
     parts: [
       P('Zonder verschuiving', 'Without a shift', 'Begint de fout op een gunstig moment, dan zwaait de stroom even ver naar beide kanten.', 'If the fault starts at a lucky moment, the current swings equally far to both sides.'),
-      P('Met DC-component', 'With a DC component', 'Begint de fout ongunstig, dan schuift de golf omhoog en wordt de eerste piek veel hoger.', 'A fault at a bad moment pushes the wave up, so the first peak gets much higher.'),
-      P('2,5 keer', '2.5 times', 'De eerste piek is zo’n 2,5 keer de stroom die de meter later blijft aanwijzen.', 'The first peak is about 2.5 times the current the meter goes on showing later.'),
-      P('Nuldoorgang', 'Current zero', 'De boog kan alleen bij nul doven, en verschoven komt die eerste nul later.', 'The arc can only go out at zero, and with a shift that first zero comes later.'),
+      P('Met DC-component', 'With a DC component', 'Op een ongunstig moment begint de hele golf verschoven. Binnen tientallen milliseconden trekt hij recht.', 'At an unlucky moment the whole wave starts out shifted. Within tens of milliseconds it straightens.'),
+      P('2,5×', '2.5×', 'De eerste piek is zo’n 2,5 keer de foutstroom die een meter daarna aanwijst.', 'The first peak is about 2.5 times the fault current that a meter shows afterwards.'),
+      P('Nuldoorgang', 'Current zero', 'De vlamboog kan alleen doven als de stroom nul is. Door de verschuiving komt dat moment later.', 'The arc can only go out when the current is zero. With the shift that moment comes later.'),
     ],
-    work: L('Op de typeplaat staat 16 kA, met een piek van 40 kA: dat is de factor 2,5. Vraag of de berekende piek daaronder blijft.', 'The nameplate says 16 kA with a peak of 40 kA: that is the factor 2.5. Ask whether the calculated peak stays below it.'),
+    work: L('Op de typeplaat van een schakelaar staat 16 kA, met een piek van 40 kA. Dat is die factor 2,5. Vraag de engineer of de berekende piek op deze plek daaronder blijft.', 'The nameplate of a breaker says 16 kA, with a peak of 40 kA. That is this factor 2.5. Ask the engineer whether the calculated peak at this spot stays below it.'),
   },
 
   'eng.switchgear.substation.tripcircuit': {
@@ -60,11 +60,11 @@ export default {
       small: L('klein stroompje', 'small current'),
     },
     parts: [
-      P('Relaiscontact', 'Relay contact', 'Het staat open. Bij een fout sluit het, en de spoel opent de schakelaar.', 'It is open. At a fault it closes, and the coil opens the breaker.'),
-      P('Bewaking', 'Supervision', 'Zij stuurt een stroompje door de spoel dat veel te klein is om te schakelen.', 'It sends a current through the coil that is far too small to switch anything.'),
-      P('Onderbreking', 'Break', 'Breekt een draad of de spoel, dan stopt dat stroompje en komt er een alarm.', 'If a wire or the coil breaks, that current stops and an alarm is raised.'),
-      P('Zonder alarm', 'Without an alarm', 'Dan merk je niets tot de kortsluiting, en schakelt de beveiliging hogerop veel meer af.', 'Then you notice nothing until the short circuit, and protection higher up switches off far more.'),
+      P('Relaiscontact', 'Relay contact', 'In rust staat het open. Bij een fout sluit het, en dan opent de spoel de schakelaar.', 'At rest it is open. At a fault it closes, and then the coil opens the breaker.'),
+      P('Bewaking', 'Supervision', 'Zij stuurt dag en nacht een klein stroompje door de spoel, te klein om te schakelen.', 'Day and night it sends a small current through the coil, too small to switch anything.'),
+      P('Wat zij ziet', 'What it sees', 'Stopt het stroompje, dan is er iets onderbroken of is de voeding weg. Er komt een alarm.', 'If the small current stops, something is broken or the supply is gone. An alarm is raised.'),
+      P('Wat zij niet ziet', 'What it misses', 'Een schakelaar die mechanisch vastzit, of een relais dat de fout niet herkent. Dat moet je apart testen.', 'A breaker that is mechanically stuck, or a relay that misses the fault. Those need separate tests.'),
     ],
-    work: L('Vraag wie een alarm van dit circuit ziet en hoe snel er een bevoegde monteur gaat kijken. Tot die tijd kan die schakelaar niet openen.', 'Ask who sees an alarm from this circuit and how soon a qualified technician goes to look. Until then that breaker may not open.'),
+    work: L('Vraag wie het alarm van dit circuit ziet en hoe snel een bevoegde monteur gaat kijken. Tot die tijd gaat deze schakelaar bij een fout misschien niet open.', 'Ask who sees the alarm from this circuit and how soon an authorised technician goes to look. Until then this breaker may not open at a fault.'),
   },
 };

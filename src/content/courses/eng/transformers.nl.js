@@ -702,7 +702,7 @@ export default {
           model: { id: 'eng.transformers.ageing.paper', after: 0 },
           title: 'Papier, warmte en de hotspot',
           teach: [
-            'In een transformator zijn de wikkelingen omwikkeld met papier dat in olie gedrenkt is. Dat papier is de isolatie (insulation), de laag die de stroom in het koper houdt. Warmte breekt het langzaam af, en je kunt het niet vervangen zonder de wikkelingen opnieuw te maken.\n\nDe hotspottemperatuur, de temperatuur op het heetste punt van de wikkeling, bepaalt het tempo. Standaardpapier is ontworpen voor een hotspot van 98 °C. Als vuistregel uit IEC 60076-7 verdubbelt elke 6 °C daarboven ruwweg de verouderingssnelheid.',
+            'In een transformator zijn de wikkelingen omwikkeld met papier dat in olie gedrenkt is. Dat papier is de isolatie (insulation), de laag die de stroom in het koper houdt. Warmte breekt het langzaam af, en je kunt het niet vervangen zonder de wikkelingen opnieuw te maken.\n\nDe hotspottemperatuur, de temperatuur op het heetste punt van de wikkeling, bepaalt het tempo. Standaardpapier is ontworpen voor een hotspot van 98 °C. Als vuistregel uit IEC 60076-7 verdubbelt elke 6 °C daarboven ruwweg de verouderingssnelheid. Hittebestendiger papier (thermally upgraded) kan 110 °C aan.',
           ],
           why: [
             'Warmte breekt de lange celluloseketens in het papier stukje bij beetje af, en gebroken ketens maken het papier bros. Chemische reacties lopen sneller als het heter is, daarom stijgt het tempo steeds scherper met de temperatuur.',
@@ -1117,10 +1117,10 @@ export default {
       said: 'Wat engineers zeggen: “Het is T3 in de driehoek: heet metaal, geen vlamboog. Etheen zeventig procent omhoog in zes maanden, dus we bemonsteren nu maandelijks.”',
       recall: [
         {
-          q: 'In de olie van een transformator zitten drie gassen. Bijna alles is methaan, dat bij matige hitte ontstaat. Er is weinig etheen (van grote hitte) en bijna geen acetyleen (van een vlamboog, een vonk die blijft staan). Wat is er binnenin mis?',
+          q: 'In de olie van een transformator zitten drie gassen. Van elke 100 delen zijn er 88 methaan, dat bij matige hitte ontstaat, en 12 etheen (van grote hitte). Er is bijna geen acetyleen (van een vlamboog, een vonk die blijft staan). Wat is er binnenin mis?',
           options: ['Er springen kleine vonkjes over (partiële ontladingen)', 'Er staat een vlamboog tussen de draden', 'Er wordt iets te warm, maar onder de 300 °C', 'Er wordt iets gloeiend heet, boven de 700 °C'],
           answer: 'Er wordt iets te warm, maar onder de 300 °C',
-          why: 'Je kijkt welk gas het grootste deel is. Hier is dat het gas van matige hitte, dus zoek je een plek die te warm wordt. Bij 700 graden zou etheen de meeste zijn. De methode met deze drie gassen heet de Duvaldriehoek.',
+          why: 'Je kijkt welk gas het grootste deel is. Hier is dat het gas van matige hitte, dus zoek je een plek die te warm wordt. Boven 700 graden zou etheen het grootste deel zijn. Bij kleine vonkjes is methaan bijna alles: 98 van de 100 of meer. De methode heet de Duvaldriehoek.',
         },
         {
           q: 'Acetyleen in de olie van een transformator wijst op vonken. In twee maanden steeg het van 2 naar 8 ppm (deeltjes per miljoen). Het alarm gaat pas bij een hogere waarde af. Wat doe je?',

@@ -1998,7 +1998,7 @@ export default {
           simpler: [
             'Denk aan een duiker die vóór de duik de uitrusting nakijkt: lucht open, slangen vast, ventiel getest, reserve klaar. Elke controle vangt iets anders dat mis kan gaan, en geen ervan vervangt een andere.',
           ],
-          ask: ['r1', 'c0'],
+          ask: ['r1'],
         },
         {
           id: 'why',
@@ -2058,7 +2058,7 @@ export default {
             kind: 'worked',
             text: 'Werk aan een MS-kabel tussen netstation 8 en 9. Het bedrijfsvoeringscentrum en de IV maken een schakelprogramma. Een monteur opent de schakelaars in beide stations (regel 1), vergrendelt ze en hangt labels op (regel 2).\n\nIn beide stations meet hij dat alle drie de aders spanningsloos zijn, met een spanningzoeker die hij vooraf en achteraf test (regel 3). Hij sluit de aardingsschakelaars aan beide kanten (regel 4) en schermt delen onder spanning in het netstation af (regel 5). Pas dan geeft de WV de kabel vrij voor de moffenploeg. In de sleuf zoekt de ploeg vóór het doorzagen de juiste kabel op en bewijst weer dat die spanningsloos is, bijvoorbeeld door hem op afstand aan te schieten (spiking).',
           },
-          ask: ['r4'],
+          ask: ['r4', 'c0'],
         },
       ],
       said: 'Wat engineers zeggen: “Hij is vrijgeschakeld, vergrendeld en aan beide kanten geaard. Je kunt beginnen, maar meet eerst zelf.”',
@@ -2070,10 +2070,10 @@ export default {
           why: '400 volt ligt onder de grens van 1.000 volt. Let dinsdag op de k: die betekent duizend, dus 10 kV is 10.000 volt, ver boven de grens. Boven de 1.000 volt is een fout gevaarlijker en het werk ingewikkelder, daarom is er een aparte norm. De vijf veiligheidsstappen zijn bij allebei gelijk.',
         },
         {
-          q: 'Een monteur wil een kabel veilig maken. Aarden mag pas na drie andere stappen: uitschakelen, op slot zetten en meten of de spanning weg is. In welke volgorde doet hij die drie?',
-          options: ['Uitschakelen, op slot zetten, meten', 'Op slot zetten, meten, uitschakelen', 'Meten, uitschakelen, op slot zetten', 'Uitschakelen, meten, op slot zetten'],
-          answer: 'Uitschakelen, op slot zetten, meten',
-          why: 'Meet je voordat het slot erop zit, dan kan iemand vlak na je meting de kabel weer aanzetten. Je meting zegt dan niets meer. Dus: uit, op slot, en dan pas meten, met een spanningzoeker (tester) die je ervoor en erna controleert.',
+          q: 'Een monteur heeft een kabel uitgeschakeld en gemeten: er staat geen spanning op. Er zit nog geen slot op de schakelaar. “Je hebt gemeten, dus je kunt verder”, zegt een collega. Wat antwoordt de monteur?',
+          options: ['“Nee, want iemand kan hem nu nog gewoon weer aanzetten.”', '“Ja, want het slot is er voor als ik straks even weg ben.”', '“Nee, want meten mag ik pas als de kabel geaard is.”', '“Ja, want er stond op geen enkele ader nog spanning.”'],
+          answer: '“Nee, want iemand kan hem nu nog gewoon weer aanzetten.”',
+          why: 'Een meting geldt voor dat ene moment. Zonder slot kan een ander de schakelaar een minuut later sluiten, en dan zegt de meting niets meer. Dus: uit, op slot, en dan opnieuw meten, met een spanningzoeker (tester) die hij ervoor en erna controleert. Pas daarna mag hij aarden.',
         },
         {
           q: 'Een ervaren monteur begint bij een nieuw bedrijf. Hij heeft de juiste diploma’s en vijftien jaar ervaring. Toch mag hij nog niet zelfstandig aan de elektrische installatie werken. Wat ontbreekt er?',
