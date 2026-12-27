@@ -53,11 +53,11 @@ export function moody(m, L) {
   const X = (re) => x0 + ((x1 - x0) * (Math.log10(re) - 3)) / 4;
   const Y = (f) => y0 - ((y0 - y1) * Math.log10(f / 0.007)) / Math.log10(0.09 / 0.007);
   const out = [...text(2, 13, `${L(m.y)} ↑`, { width: 200, anchor: 'start', cls: 'mc-m' })];
-  out.push(rect(X(2300), y1, X(4000) - X(2300), y0 - y1, 'mc-zone', 0), line(x0, y0, 296, y0, 'mc-axis'), line(x0, y0, x0, y1 - 12, 'mc-axis'));
+  out.push(rect(X(2300), Y(0.06), X(4000) - X(2300), y0 - Y(0.06), 'mc-zone', 0), line(x0, y0, 296, y0, 'mc-axis'), line(x0, y0, x0, y1 - 12, 'mc-axis'));
   for (const f of [0.01, 0.02, 0.04, 0.08]) out.push(line(x0 - 4, Y(f), x0, Y(f), 'mc-axis'), ...small(x0 - 6, Y(f), num(f, L, 2), { anchor: 'end', cls: 'mc-m' }));
   for (const [re, label] of [[1e3, thousands(1000, L)], [1e5, thousands(100000, L)], [1e7, L({ nl: '10 mln', en: '10 million' })]]) out.push(line(X(re), y0, X(re), y0 + 4, 'mc-axis'), ...small(X(re), y0 + 17, label, { width: 90, cls: 'mc-m' }));
   out.push(path(pathOf(span(3, Math.log10(2300), 20).map((e) => [X(10 ** e), Y(64 / 10 ** e)])), 'mc-run'));
-  out.push(...small(x0 + 6, Y(0.078), L(m.laminar), { width: 70, anchor: 'start', cls: 'mc-b' }));
+  out.push(...small(x0 + 6, Y(0.075), L(m.laminar), { width: 70, anchor: 'start', cls: 'mc-b' }));
   out.push(...small(298, 36, L(m.head), { width: 160, anchor: 'end', cls: 'mc-b' }));
   for (const c of m.rough) {
     out.push(path(pathOf(span(Math.log10(4000), 7, 60).map((e) => [X(10 ** e), Y(colebrook(10 ** e, c.k))])), 'mc-arc'));
