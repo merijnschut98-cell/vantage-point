@@ -15,19 +15,19 @@ export default {
       programme: L('programma', 'programme'),
       projects: [L('gereedheidscheck', 'readiness check'), L('materiaalpakketten', 'materials kits'), L('planningstool', 'planning tool')],
       seam: L('naad', 'seam'),
-      outside: L('niet nodig voor dit doel', 'not needed for this goal'),
+      outside: L('niet voor dit doel', 'not needed for this goal'),
     },
     parts: [
       P('Programma', 'Programme', 'De projecten die je samen stuurt, omdat ze alleen samen minder afgezegde klussen opleveren.', 'The projects you steer together, because only together do they get fewer jobs cancelled.'),
       P('Naad', 'Seam', 'Wat het ene project van het andere nodig heeft. Geen enkel projectplan dekt dat.', 'What one project needs from another. No single project plan covers it.'),
-      P('Portfolio', 'Portfolio', 'De hele projectenlijst. Daar blijft staan wat niet nodig voor dit doel is.', 'The whole list of projects. What is not needed for this goal stays there.'),
+      P('Portfolio', 'Portfolio', 'De hele projectenlijst. Daar staat ook wat je niet voor dit doel nodig hebt.', 'The whole list of projects. What is not needed for this goal stays there.'),
     ],
     work: L('De gereedheidscheck leest materiaalgegevens die het team van de materiaalpakketten net verandert. In beide plannen klopt alles. Alleen wie op de naad let, ziet het.', 'The readiness check reads material data that the materials kits team is changing. Both plans look fine. Only someone watching the seam sees it.'),
   },
 
   'pm.portfolio.msp.benefits': {
     shape: 'landings',
-    name: L('Tranches: tussendoor landen', 'Tranches: landing along the way'),
+    name: L('Tranches: tussendoor landen', 'Tranches: landing in steps'),
     // Tranches as defined periods that each reach a step change in capability and benefits: APM Body of Knowledge, 7th edition.
     source: 'https://www.apm.org.uk/media/qpyau3pc/apm-body-of-knowledge-7th-edition-for-supporting-2025-consultation.pdf',
     by: L('Uit programmamanagement, onder meer MSP', 'From programme management, among others MSP'),
@@ -60,7 +60,7 @@ export default {
     },
     parts: [
       P('Pad', 'Path', 'Een rij werk naar dezelfde mijlpaal. Het percentage is de kans dat dat pad op tijd is.', 'A line of work towards the same milestone. The percentage is the chance it is on time.'),
-      P('Mijlpaal', 'Milestone', 'Alleen alle drie op tijd is goed genoeg. Een vroeg pad maakt niets goed.', 'Only all three on time is good enough. An early path makes up for nothing.'),
+      P('Mijlpaal', 'Milestone', 'Daarvoor moeten alle drie op tijd zijn. Een vroeg pad maakt niets goed.', 'It needs all three on time. An early path makes up for nothing.'),
       P('Vermenigvuldigen', 'Multiply', 'Zo reken je het samenloopeffect uit. De uitkomst ligt onder het zwakste pad.', 'This is how you work out merge bias. The result is lower than the weakest path.'),
       P('Voorwaarde', 'Condition', 'Deze som klopt alleen als de paden niet van elkaar afhangen.', 'This sum only holds if the paths do not depend on each other.'),
     ],
@@ -86,7 +86,7 @@ export default {
       P('Stapel', 'Stack', 'Elk projectplan telt alleen zijn eigen werk. De ploegleider draagt alles tegelijk.', 'Each project plan counts only its own work. The shift leader carries all of it at once.'),
       P('Grens', 'Limit', 'Die spreek je met de fabriek af. Alles daarboven kan de groep niet opnemen.', 'You agree it with the factory. The group cannot absorb anything above it.'),
     ],
-    work: L('Nieuw ERP-systeem en nieuwe werkvergunning blijven staan. Start de nieuwe ploegoverdracht een kwartaal later, dan is de stapel 3 + 2 = 5.', 'The new ERP system and new work permit stay. Start the new shift handover one quarter later, and the stack is 3 + 2 = 5.'),
+    work: L('Laat een nieuw ERP-systeem en de nieuwe werkvergunning staan. Start de nieuwe ploegoverdracht een kwartaal later, dan is de stapel 3 + 2 = 5.', 'Keep the new ERP system and the new work permit. Start the new shift handover one quarter later, and the stack is 3 + 2 = 5.'),
   },
 
   'pm.portfolio.prioritise.saynot': {

@@ -42,15 +42,15 @@ export function landings(m, L) {
     out.push(...text(2, y + 9, `${i + 1}. ${L(t.name)}`, { width: 296, anchor: 'start', cls: 'mc-b' }));
     out.push(rect(X(start), y + 24, X(end) - X(start), 28, 'mc-cold mc-bar', 3));
     if (end < total) out.push(rect(X(end), y + 24, X(total) - X(end), 28, 'mc-go mc-bar', 3));
-    out.push(diamond(X(end), y + 38, 11, 'mc-node-on'));
+    out.push(diamond(X(end), y + 38, 11, 'mc-ext-solid'));
     out.push(...small(Math.min(X(end), 298), y + 64, `${L(m.month)} ${end}`, { width: 90, anchor: end === total ? 'end' : 'middle' }));
     start = end;
   });
   [['mc-cold', m.build], ['mc-go', m.use]].forEach(([cls, label], i) => {
-    const x = 2 + i * 110;
-    out.push(rect(x, 262, 26, 18, cls, 3), ...text(x + 34, 271, L(label), { width: 74, anchor: 'start' }));
+    const x = 2 + i * 108;
+    out.push(rect(x, 262, 26, 18, cls, 3), ...text(x + 34, 271, L(label), { width: 90, anchor: 'start' }));
   });
-  out.push(diamond(232, 271, 9, 'mc-node-on'), ...text(248, 271, L(m.review), { width: 50, anchor: 'start' }));
+  out.push(diamond(232, 271, 9, 'mc-ext-solid'), ...text(248, 271, L(m.review), { width: 50, anchor: 'start' }));
   return [out, 286];
 }
 
@@ -236,6 +236,6 @@ export function benefitchain(m, L) {
     const [ux, uy] = [x + 42, y - 86];
     out.push(path(`M${x + 18} ${y}V${uy + 31}H${ux - 7}`, 'mc-arc'), arrow(ux, uy + 31, 1, 0));
   });
-  out.push(...text(2, 24, L(m.start), { width: 104, anchor: 'start', cls: 'mc-b' }), line(104, 24, 114, 24, 'mc-dash'), arrow(126, 24, 1, 0, 'mc-head-on'));
+  out.push(...text(2, 24, L(m.start), { width: 104, anchor: 'start', cls: 'mc-b' }), line(84, 24, 114, 24, 'mc-dash'), arrow(126, 24, 1, 0, 'mc-head-on'));
   return [out, 328];
 }
