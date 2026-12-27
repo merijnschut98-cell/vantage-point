@@ -1,16 +1,18 @@
 // A hard case as a stack of cards (design 2026-12-18, rulings of 23 December). Loaded on demand (caseloader.js).
 // The cards: the situation, the people, one card per step, three months later, the outcome, and the review.
-// A choice can be changed until the card is turned: the swipe (or the small arrow, or an arrow key) confirms it.
+// A choice can be changed until the card is turned: the swipe (or the small arrow, or an arrow key) confirms it, and
+// the card turns to what happened. The next swipe goes on; a tap turns an answered card back and forth.
 // A step card is drawn from stepView() only, so nothing on it tells how good an option is; everything about quality
 // comes from reviewOf() after the last step. All text goes into the page as text nodes.
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { reelPager, roomHeader } from './reelpager.js';
 import { swipeSeen, markSwipeSeen } from './guide.js';
+import { backFace, twoSides, dropEarlyTaps } from './flashcard.js';
 import { CASES, loadCase } from '../content/cases/index.js';
 import { metaOf, moduleOf } from '../content/courses/index.js';
 import {
-  startRun, choose, cleanRun, readRun, currentStep, isDone, stepView, dossierOf, reviewOf, takeawayLinks,
+  startRun, choose, cleanRun, readRun, currentStep, isDone, stepView, afterOf, dossierOf, reviewOf, takeawayLinks,
   BAND_LABELS, TIER_LABELS,
 } from '../core/cases.js';
 import { recordOf } from '../core/caserecord.js';
@@ -82,7 +84,7 @@ export function renderCase(app, params, root) {
     const kinds = ['open', 'cast', ...stepIds.map(() => 'step'), 'story', 'outcome', ...stepIds.map(() => 'review'), 'after', 'people', 'take'];
     const els = kinds.map((k) => h('section', { class: `card case-card case-${k}-card`, tabindex: '-1' }));
     const built = new Set();
-    const pending = {}; // step card index -> { commit(), ready() }
+    const pending = {}; // step card index -> { take(), hint }
     let won = { xp: 0, badges: [], goalReached: false };
     let pager = null;
     const picks = {}; // step card index -> his selection, kept while the card is turned away and back
@@ -93,6 +95,8 @@ export function renderCase(app, params, root) {
       if (res.state !== app.state) app.setState(res.state);
       won = res;
     };
+    // Answered before this visit: the card after such a step says again what happened, since he has not seen that card turn.
+    const before = run.p ? run.p.split('.').length : 0;
     // Every step was stored but the end was not (the app was closed in between): count it now.
     if (!review && isDone(c, run)) { finish(); review = true; }
 
@@ -120,12 +124,27 @@ export function renderCase(app, params, root) {
         h('p', { class: 'case-how' }, t('caseHow', n))];
     }
 
-    function dossier(index) {
-      const facts = dossierOf(c, run).filter((d) => stepIds.indexOf(d.stepId) < index - 1); // the answers of the step just before are on the card itself
+    function dossier(index, told) {
+      const facts = dossierOf(c, run).filter((d) => stepIds.indexOf(d.stepId) < index - (told ? 1 : 0)); // told: the answers of the step just before are on the card itself
       if (!facts.length) return null;
       return h('details', { class: 'case-dossier' },
         h('summary', {}, t('caseDossier', facts.length)),
         facts.map((d) => h('div', { class: 'case-answer' }, h('p', { class: 'muted small case-asked' }, d.text), h('p', { class: 'small' }, d.answer), lines('small', d.extra))));
+    }
+
+    // The back of a step card: what he chose and what followed. The same for every option: how good it was is
+    // told at the end.
+    function backOf(k, q) {
+      const after = afterOf(c, run, stepIds[k]);
+      return backFace(app, {
+        result: 'chosen',
+        count: t('caseStepOf', k + 1, n),
+        heading: t('caseHappened'),
+        question: q,
+        answer: after.then
+          ? [h('p', { class: 'muted small case-asked' }, t('caseYours')), ...lines('case-chose', after.chose), h('p', { class: 'case-after' }, after.then)]
+          : answers(after.answers),
+      });
     }
 
     function stepCard(i, nextBtn) {
@@ -137,8 +156,13 @@ export function renderCase(app, params, root) {
       let sel = view.picked ? [...view.picked] : picks[i] || [];
       const ready = () => !answered && sel.length === step.pick;
       const hint = h('p', { class: 'small case-hint', 'aria-live': 'polite' });
+      const live = h('p', { class: 'sr', 'aria-live': 'polite' });
       const qid = `case-q-${id}`;
       const buttons = view.options.map((o) => h('button', { type: 'button', class: 'opt case-opt', 'data-id': o.id }, h('span', {}, o.text), h('span', { class: 'case-mine small' })));
+      let side = null; // the card's two sides, made below
+      let turnedAt = 0; // the answer turned the card: the second tap of a double one on the arrow does not skip the back
+      if (nextBtn) dropEarlyTaps(nextBtn, () => turnedAt);
+      let face = answered ? 'back' : 'front';
       const paint = () => {
         for (const [k, btn] of buttons.entries()) {
           const on = sel.includes(view.options[k].id);
@@ -147,7 +171,7 @@ export function renderCase(app, params, root) {
           btn.disabled = answered;
           btn.querySelector('.case-mine').replaceChildren(...(on ? [ico('check'), ' ', t(answered ? 'caseYours' : 'caseSelected')] : []));
         }
-        hint.textContent = answered ? t('caseFixed') : ready() ? t('caseConfirm') : sel.length ? t('casePickMore', step.pick - sel.length) : '';
+        hint.textContent = answered ? (face === 'front' ? t('caseFixed') : '') : ready() ? t('caseConfirm') : sel.length ? t('casePickMore', step.pick - sel.length) : '';
         if (nextBtn) nextBtn.setAttribute('aria-label', ready() ? t('caseConfirmNext') : t('reelNextCard'));
       };
       const lock = () => {
@@ -164,37 +188,58 @@ export function renderCase(app, params, root) {
         paint();
         lock();
       }));
+      // The way on: true when it was used up here, to store the choice and turn the card (or while it still turns).
       pending[i] = {
+        fresh: () => Date.now() - turnedAt < 500, // a second swipe or key on top of the one that turned it
         hint, // in the row at the bottom of the card, which stays in sight while the options scroll
-        commit() {
-          if (!ready()) return;
+        take() {
+          if (side.busy()) return true;
+          if (!ready()) return false;
           const next = choose(c, run, id, step.kind === 'ask' ? sel : sel[0]);
-          if (next === run) return;
+          if (next === run) return false;
           run = next;
           answered = true;
           app.setState(saveRun(app.state, meta, run));
           if (isDone(c, run)) finish();
+          side.answer();
           paint();
+          lock();
+          return true;
         },
       };
+      const told = view.index <= before;
+      const after = told ? view.after : null;
+      const host = h('div', { class: 'fc' });
+      side = twoSides(t, {
+        host,
+        near: els[i],
+        answered,
+        front: h('div', { class: 'fc-face fc-front' },
+          after ? h('div', { class: 'case-after' }, h('p', { class: 'muted small case-asked' }, t('caseHappened')), after.then ? h('p', {}, after.then) : answers(after.answers)) : null,
+          ...lines('case-if', view.ifLines),
+          h('p', {}, step.scene),
+          ...step.said.map((q) => h('p', { class: 'case-said' }, h('b', {}, names.get(q.who) || ''), ': \u201c', q.line, '\u201d')),
+          dossier(view.index, told),
+          h('h2', { class: 'quiz-q', id: qid }, step.q),
+          h('div', { class: 'quiz-opts', role: 'group', 'aria-labelledby': qid }, buttons)),
+        back: () => backOf(view.index, step.q),
+        onShown: ({ side: up, focused }) => {
+          face = up;
+          turnedAt = turnedAt || Date.now();
+          paint();
+          if (!focused) live.textContent = up === 'back' ? t('caseHappened') : step.q;
+        },
+      });
       paint();
       lock();
-      const after = view.after;
-      return [
-        after ? h('div', { class: 'case-after' }, after.then ? h('p', {}, after.then) : answers(after.answers)) : null,
-        ...lines('case-if', view.ifLines),
-        h('p', {}, step.scene),
-        ...step.said.map((q) => h('p', { class: 'case-said' }, h('b', {}, names.get(q.who) || ''), ': “', q.line, '”')),
-        dossier(view.index),
-        h('h2', { class: 'quiz-q', id: qid }, step.q),
-        h('div', { class: 'quiz-opts', role: 'group', 'aria-labelledby': qid }, buttons),
-      ];
+      return [host, live];
     }
 
     function storyCard() {
       const { ending } = reviewOf(c, run);
       return [h('h2', { class: 'case-head' }, t('caseLater')),
-        ending.lastThen ? h('p', { class: 'case-after' }, ending.lastThen) : answers(ending.lastAnswers),
+        // in the visit that played the last step it stood on the back of that card just now
+        before < n ? null : ending.lastThen ? h('p', { class: 'case-after' }, ending.lastThen) : answers(ending.lastAnswers),
         ...lines('', ending.texts)];
     }
 
@@ -209,7 +254,9 @@ export function renderCase(app, params, root) {
         won.xp ? h('p', { class: 'xp-line' }, `+${won.xp} XP`) : null,
         ...won.badges.map((id) => h('p', { class: 'quiet-line small' }, t('badgeUnlocked', badgeName(t, id)))),
         won.goalReached ? h('p', { class: 'quiet-line small' }, t('goalReached')) : null,
-        h('p', { class: 'muted small' }, t('caseSwipeWhy'))];
+        h('p', { class: 'muted small' }, t('caseSwipeWhy')),
+        // opened on this card: closed right after the last choice he never saw the end of the story
+        before < n ? null : h('p', { class: 'muted small case-story-back' }, t('caseStoryBack'))];
     }
 
     const option = (o) => h('div', { class: `case-choice case-choice-${o.tier}${o.picked ? ' case-picked' : ''}` },
@@ -272,7 +319,7 @@ export function renderCase(app, params, root) {
       if (built.has(i) && kinds[i] !== 'step') return;
       built.add(i);
       const prevBtn = i > 0 ? h('button', { type: 'button', class: 'btn btn-quiet reel-prev', 'aria-label': t('reelPrevCard'), onclick: () => pager.prev() }, ico('chevron-left')) : null;
-      const nextBtn = i < kinds.length - 1 ? h('button', { type: 'button', class: 'btn btn-quiet reel-next', 'aria-label': t('reelNextCard'), onclick: () => { pending[i]?.commit(); pager.next(); } }, ico('chevron-right')) : null;
+      const nextBtn = i < kinds.length - 1 ? h('button', { type: 'button', class: 'btn btn-quiet reel-next', 'aria-label': t('reelNextCard'), onclick: () => { if (!pending[i]?.take()) pager.next(); } }, ico('chevron-right')) : null;
       const body = bodyOf(i, nextBtn);
       els[i].replaceChildren(...body.flat(Infinity).filter(Boolean), h('div', { class: 'reel-row' }, prevBtn, kinds[i] === 'step' ? pending[i]?.hint : null, nextBtn));
     }
@@ -282,7 +329,7 @@ export function renderCase(app, params, root) {
       surface: root,
       tip: { text: t('deckSwipe'), due: () => !swipeSeen(app.state) && kinds[pager.index()] !== 'step', // a step has its own line there
         done: () => app.setState(markSwipeSeen(app.state)) },
-      beforeNext: (i) => { pending[i]?.commit(); return false; },
+      beforeNext: (i) => !!(pending[i]?.fresh() || pending[i]?.take()),
       onEnter(i) {
         build(i);
         place.textContent = placeText(i);

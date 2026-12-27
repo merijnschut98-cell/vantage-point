@@ -115,7 +115,8 @@ test('the step view shows the reaction to the previous choice and the if lines t
   assert.deepEqual(stepView(pump, play(pump, ['a', 'ab', 'a']), 's4').ifLines, []);
   const third = stepView(pump, play(pump, ['a', 'ab']));
   assert.equal(third.step.id, 's3');
-  assert.deepEqual(third.after, { answers: ['a', 'b'].map((id) => ({ text: opt(pump, 's2', id).text, answer: opt(pump, 's2', id).answer })) });
+  const shown = optionOrder(pump, play(pump, ['a', 'ab']), 's2').map((o) => o.id).filter((id) => 'ab'.includes(id));
+  assert.deepEqual(third.after, { answers: shown.map((id) => ({ text: opt(pump, 's2', id).text, answer: opt(pump, 's2', id).answer })) });
   assert.equal(stepView(pump, startRun(pump, 1)).after, null);
   assert.equal(stepView(pump, startRun(pump, 1), 's4'), null, 'a later step cannot be looked at');
   const back = stepView(pump, play(pump, ['b', 'ab']), 's1');

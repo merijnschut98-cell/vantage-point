@@ -2,7 +2,8 @@
 // pack's items and the items as a deck of cards. Every string of a pack goes in as text. Packs load on demand.
 import { h, rowCard } from './dom.js';
 import { ico } from './icons.js';
-import { reelPager } from './reelpager.js';
+import { reelPager, showPanel } from './reelpager.js';
+import { backFace, twoSides, markWrongOption, markRightOption } from './flashcard.js';
 import { swipeSeen, markSwipeSeen } from './guide.js';
 import { helpBlock } from './lesson.js';
 import { MODULES, isComing } from '../content/courses/index.js';
@@ -133,18 +134,21 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
     const wasRead = readItems(app.state, pack.id).has(item.id);
     const answered = new Set();
     const done = h('p', { class: 'now-done quiet-line small', 'aria-live': 'polite' }, wasRead ? t('nowRead') : null);
+    let line = null; // said once the last card has turned
     const onAnswer = (k) => {
       answered.add(k);
-      if (answered.size < item.ask.length) return;
+      if (answered.size < item.ask.length) return null;
       // every item of the pack, hidden ones too: an item's share of the XP does not move when another expires
       const res = applyNowItem(app.state, { packId: pack.id, itemId: item.id, itemIds: pack.items.map((x) => x && x.id) }, app.today(), Date.now());
-      if (res.state === app.state) return;
+      if (res.state === app.state) return null;
       app.setState(res.state);
-      done.textContent = `${t('nowRead')} · ${t('xpChip', res.xp)}`;
+      line = `${t('nowRead')} · ${t('xpChip', res.xp)}`;
+      return res.xp;
     };
+    const onTurned = () => { if (line) { done.classList.add('sr'); done.textContent = line; line = null; } }; // to be heard: to be seen it stands on the back of that card
     const guessFirst = !wasRead && !!item.ask[0].first;
     const body = h('div', { class: 'now-body' });
-    const questions = item.ask.map((q, k) => question(item, q, k, guessFirst && k === 0, () => { body.hidden = false; onAnswer(k); }));
+    const questions = item.ask.map((q, k) => question(item, q, k, guessFirst && k === 0, () => onAnswer(k), () => { body.hidden = false; onTurned(); }));
     // The link to the lasting topic: the lesson, else the module, and nothing while that module is not open.
     const meta = MODULES.find((m) => m.id === item.module && m.subject === 'world' && !isComing(m));
     const lesson = meta && meta.lessons.includes(item.lesson) ? item.lesson : null;
@@ -185,26 +189,57 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
       body, row);
   }
 
-  // One tap: the right option is marked, and his when it is another one, with the why. Nothing is stored.
-  function question(item, q, k, guess, onAnswer) {
+  // A small card inside the item's card. One tap on an option answers it, and it turns to the right one (his own beside
+  // it when that was another) and the why. Nothing is stored about the answer: onAnswer counts it at the tap
+  // and gives the XP when it was the last question (shown on the back: the end of the item can be under the fold), and
+  // onTurned runs when the back is up.
+  function question(item, q, k, guess, onAnswer, onTurned) {
     const lang = app.lang;
     // the same mixed order every time and in both languages
     const order = q.options.map((o, n) => [blockVersion(`${item.id}|${k}|${o.nl}`), n]).sort((a, b) => (a[0] < b[0] ? -1 : 1)).map(([, n]) => n);
-    const out = h('div', { class: 'now-answer', 'aria-live': 'polite' });
+    const host = h('div', { class: 'fc now-fc' });
+    const live = h('p', { class: 'sr', 'aria-live': 'polite' });
+    const label = () => h('h3', { class: 'now-label' }, t(guess ? 'nowGuess' : 'nowCheck'));
     const buttons = order.map((n) => h('button', { type: 'button', class: 'opt', onclick: () => pick(n) }, q.options[n][lang]));
+    let mine = null;
+    let xp = null;
+    let side = null;
+    let turned = false;
     function pick(n) {
+      if (mine !== null) return;
+      mine = n;
       buttons.forEach((b, x) => {
         b.disabled = true;
-        if (order[x] === q.answer) b.classList.add('fc-right');
-        else if (order[x] === n) b.classList.add('fc-wrong');
+        if (order[x] === q.answer) markRightOption(t, b); else if (order[x] === n) markWrongOption(t, b);
       });
-      out.replaceChildren(h('p', { class: 'small' }, h('b', {}, t(n === q.answer ? 'fcRight' : 'fcWrong')), '. ', q.why[lang]));
-      onAnswer();
+      xp = onAnswer();
+      side.answer();
     }
-    return h('section', { class: 'now-q' },
-      h('h3', { class: 'now-label' }, t(guess ? 'nowGuess' : 'nowCheck')),
-      h('p', { class: 'quiz-q' }, q.q[lang]),
-      h('div', { class: 'quiz-opts' }, buttons),
-      out);
+    const back = () => {
+      const ok = mine === q.answer;
+      return backFace(app, {
+        result: ok ? 'first' : 'wrong',
+        count: xp ? sentence(t('nowRead')) : '',
+        chip: xp ? t('xpChip', xp) : '',
+        heading: t(ok ? 'fcRight' : 'fcWrong'),
+        question: q.q[lang],
+        answer: ok ? h('p', {}, q.options[q.answer][lang]) : [h('p', { class: 'fc-yours small' }, t('quizYours', q.options[mine][lang])), h('p', { class: 'fc-label' }, t('fcAnswer')), h('p', {}, q.options[q.answer][lang])],
+        why: q.why[lang],
+      });
+    };
+    side = twoSides(t, {
+      host,
+      inPlace: true,
+      front: h('div', { class: 'fc-face fc-front' }, label(), h('p', { class: 'quiz-q' }, q.q[lang]), h('div', { class: 'quiz-opts' }, buttons)),
+      back,
+      onShown: ({ side: up, focused }) => {
+        const first = !turned;
+        turned = true;
+        if (first) onTurned();
+        if (!focused) { const head = host.querySelector(up === 'back' ? '.fc-title' : '.quiz-q'); live.textContent = head ? head.textContent : ''; }
+        showPanel(host);
+      },
+    });
+    return h('section', { class: 'now-q' }, host, live);
   }
 }

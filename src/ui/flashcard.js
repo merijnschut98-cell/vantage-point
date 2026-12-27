@@ -23,7 +23,8 @@ const inside = (host, node) => {
 };
 
 // Turn the card over: the front goes out, the back comes in. The host is the .fc element holding one .fc-face.
-export function flipTo(host, back, { confirm = true, onShown = null } = {}) {
+// inPlace: a small card inside a card of the deck: only its face turns, and nothing scrolls to the top.
+export function flipTo(host, back, { confirm = true, onShown = null, inPlace = false } = {}) {
   const wasInside = inside(host, typeof document !== 'undefined' ? document.activeElement : null);
   const finish = (cls) => {
     host.replaceChildren(back);
@@ -35,20 +36,19 @@ export function flipTo(host, back, { confirm = true, onShown = null } = {}) {
     }
     // The back opens at its top: the card, and the reel around it (overflow hidden, but a tap or focus on a low option can scroll it).
     const up = (sel) => { const n = typeof host.closest === 'function' ? host.closest(sel) : null; if (n) n.scrollTop = 0; };
-    up('.reel-card');
-    up('.reel');
+    if (!inPlace) { up('.reel-card'); up('.reel'); }
     if (typeof onShown === 'function') onShown({ focused });
   };
   if (reducedMotion()) { finish('fc-fade'); return; }
   const front = host.children[0];
   // In the deck the whole card turns, not only what is on it. Once it has left the top it turns no more.
-  const card = typeof host.closest === 'function' ? host.closest('.reel-card') : null;
+  const card = !inPlace && typeof host.closest === 'function' ? host.closest('.reel-card') : null;
   const me = {};
   const mark = (cls) => {
     if (!card || turns.get(card) !== me) return;
     card.classList.remove('card-turn-out');
     card.classList.remove('card-turn-in');
-    if (!cls || card.classList.contains('card-off') || card.classList.contains('deck-drag')) return; // gone, or under his finger
+    if (!cls || ['card-off', 'deck-under', 'deck-later', 'deck-drag'].some((k) => card.classList.contains(k))) return; // gone, back in the stack, or under his finger
     // how it came up is over: that animation would win from the turn, or start again after it
     card.classList.remove('card-rise');
     card.classList.remove('deck-back');
@@ -64,6 +64,74 @@ export function flipTo(host, back, { confirm = true, onShown = null } = {}) {
       if (card) later(() => { back.classList.remove('fc-in'); mark(''); }, FLIP_MS); // together, or the face would turn once more on its own
     }, FLIP_MS);
   }, confirm ? CONFIRM_MS : 0);
+}
+
+// An answered question as a card with two sides: the front with what he saw, the back with what came of it. answer()
+// turns it over, once; from then on a tap on the card or the quiet "Draai om" turns it either way. `answered`: it was
+// answered before, so it lies on its back from the start. `back` makes the back face, when it is first needed. `near`:
+// focus inside it counts as focus on the card. onShown({ side, focused }) after every turn.
+export function twoSides(t, { host, front, back, answered = false, near = host, inPlace = false, onShown = null }) {
+  let behind = null;
+  let side = 'front';
+  let open = false; // answered: it turns on a tap
+  let busy = false;
+  let landing = false; // the new side is there but still on its way in
+  let shownAt = 0;
+  const backOf = () => behind || (behind = withTurn(back()));
+  function withTurn(face) {
+    face.append(h('div', { class: 'quiet-row' }, h('button', { type: 'button', class: 'btn btn-quiet small answer-turn', onclick: () => turn() }, t('fcTurn'))));
+    return face;
+  }
+  function start() {
+    open = true;
+    host.classList.add('can-turn');
+    withTurn(front);
+  }
+  function turn(confirm = false) {
+    if (busy || !open) return false;
+    busy = true;
+    const to = side === 'front' ? backOf() : front;
+    for (const k of ['fc-out', 'fc-in', 'fc-fade']) to.classList.remove(k);
+    const had = typeof document !== 'undefined' && inside(near, document.activeElement);
+    flipTo(host, to, {
+      confirm,
+      inPlace,
+      onShown: ({ focused }) => {
+        busy = false;
+        side = to === front ? 'front' : 'back';
+        shownAt = Date.now();
+        landing = !reducedMotion();
+        later(() => { landing = false; to.classList.remove('fc-in'); }, FLIP_MS); // or it would turn once more when the card comes back
+        let has = focused;
+        const head = to.querySelector('.fc-title') || to.querySelector('.quiz-q');
+        if (had && !has && head && typeof head.focus === 'function') {
+          head.setAttribute('tabindex', '-1');
+          head.focus({ preventScroll: true });
+          has = true;
+        }
+        if (onShown) onShown({ side, focused: has });
+      },
+    });
+    return true;
+  }
+  host.replaceChildren(front);
+  if (answered) { start(); side = 'back'; host.replaceChildren(backOf()); }
+  // A tap anywhere on the card, but not on something that has its own (a button, a link, a fold), nor to select text.
+  host.addEventListener('click', (e) => {
+    for (let n = e.target; n && n !== host; n = n.parentNode) if (['BUTTON', 'A', 'SUMMARY', 'INPUT'].includes(n.tagName)) return;
+    const sel = typeof window !== 'undefined' && typeof window.getSelection === 'function' ? window.getSelection() : null;
+    if (sel && !sel.isCollapsed) return;
+    turn();
+  });
+  dropEarlyTaps(host, () => shownAt); // the second tap of a double one was meant for what stood there before
+  return {
+    answer() {
+      if (open) return false;
+      start();
+      return turn(true);
+    },
+    busy: () => busy || landing, // until the movement is over: what the card says has to be seen before he can go on
+  };
 }
 
 // The next question comes on the same card of the deck, and has to look like the next card all the same: a copy of the
@@ -141,6 +209,12 @@ export function markWrongOption(t, btn) {
   btn.classList.add('fc-wrong');
   btn.setAttribute('aria-disabled', 'true');
   if (!btn.querySelector('.fc-wrong-label')) btn.append(h('span', { class: 'fc-wrong-label' }, ico('x'), t('fcWrong')));
+}
+
+// The right one among closed options, said with a word and a sign beside the colour.
+export function markRightOption(t, btn) {
+  btn.classList.add('fc-right');
+  btn.append(h('span', { class: 'fc-right-label' }, ico('check'), t('fcAnswer')));
 }
 
 export function backFace(app, { result, count = '', chip = '', heading, question = '', answer = null, why = '', note = '', ken = true }) {

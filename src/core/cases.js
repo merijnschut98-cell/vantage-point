@@ -53,7 +53,8 @@ function answered(c, run) {
     const step = c.steps[i];
     const ids = fit(step, parts[i].split(''));
     if (!ids) break;
-    out.push({ step, ids, chosen: ids.map((id) => step.options.find((o) => o.id === id)) });
+    // in the order he saw them: the order of the letters would put the stronger ones first more often than not
+    out.push({ step, ids, chosen: optionOrder(c, run, step.id).filter((o) => ids.includes(o.id)) });
   }
   return out;
 }
@@ -124,6 +125,20 @@ export function optionOrder(c, run, stepId) {
 // The answers of an ask step, each with its question: "Yes, of course." says nothing without it.
 const answersOf = (a, flags) => a.chosen.map((o) => ({ text: o.text, answer: [o.answer, ...linesFor(o.if, flags)].join(' ') }));
 
+const followed = (list, index) => {
+  const a = list[index];
+  if (!a) return null;
+  return a.step.kind === 'ask' ? { answers: answersOf(a, flagSet(list.slice(0, index))) } : { then: a.chosen[0].then };
+};
+
+// What followed an answered step: its `then` line, or for an ask step the questions with their answers; null before he
+// answered it. With `chose`, the options he took. Nothing about how good they were: it is the back of the step card.
+export function afterOf(c, run, stepId) {
+  const list = answered(c, run);
+  const index = list.findIndex((a) => a.step.id === stepId);
+  return index < 0 ? null : { ...followed(list, index), chose: list[index].chosen.map((o) => o.text) };
+}
+
 // What one step card shows, and nothing that tells how good an option is (tier, reason, what follows).
 // It is: the current step, or an answered one to look back at (with `picked`). `after` is
 // what followed the step before: its `then` line, or for an ask step the questions with their answers. Null for a
@@ -133,15 +148,12 @@ export function stepView(c, run, stepId) {
   const index = stepId === undefined ? list.length : c.steps.findIndex((x) => x.id === stepId);
   const step = c.steps[index];
   if (!step || index > list.length) return null;
-  const prev = list[index - 1];
   const flags = flagSet(list.slice(0, index));
   return {
     step: { id: step.id, kind: step.kind, pick: step.kind === 'ask' ? step.pick : 1, scene: step.scene, said: step.said || [], q: step.q },
     index,
     total: c.steps.length,
-    after: !prev ? null : prev.step.kind === 'ask'
-      ? { answers: answersOf(prev, flagSet(list.slice(0, index - 1))) }
-      : { then: prev.chosen[0].then },
+    after: followed(list, index - 1),
     ifLines: linesFor(step.if, flags),
     options: optionOrder(c, run, step.id).map((o) => ({ id: o.id, text: o.text })),
     picked: list[index] ? list[index].ids : null,
