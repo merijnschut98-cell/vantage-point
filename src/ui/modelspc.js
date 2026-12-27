@@ -1,7 +1,7 @@
 // The model cards of Measurement and SPC: targets, the verdict table, two voices, bells that wander, the loss square,
 // chart patterns, the gauge split, the guard band, rational subgroups, CUSUM, EWMA, the probability plot and the OCAP.
 // Same pencil and rules as modelshapes.js. Every curve, limit, sum and signal is worked out here from the card's numbers.
-import { need, r1, el, path, line, rect, arrow, text } from './modeldraw.js';
+import { need, r1, el, path, line, rect, arrow, text, wrap } from './modeldraw.js';
 
 const say = (x, y, label, o = {}) => text(x, y, label, { width: 200, ...o });
 const bold = (x, y, label, o = {}) => say(x, y, label, { ...o, cls: `mc-b ${o.cls || ''}`.trim() });
@@ -297,6 +297,7 @@ export function probplot(m, L) {
 // An action plan as it hangs beside the chart: the checks in order, each with a way out to action, then escalate, then note.
 export function ocap(m, L) {
   need(m.checks.length === 3, 'three checks');
+  for (const l of ['nl', 'en']) need(m.checks.every((c) => wrap(c[l], 156).length <= 2), 'checks: two lines each at most');
   const out = [rect(2, 2, 190, 34, 'mc-node-on'), ...bold(97, 19, L(m.signal), { width: 184, cls: 'mc-on' })];
   const y = (i) => 52 + i * 62;
   m.checks.forEach((c, i) => {
@@ -305,7 +306,7 @@ export function ocap(m, L) {
     out.push(line(192, y(i) + 23, 212, y(i) + 23, 'mc-axis'), arrow(218, y(i) + 23, 1, 0, 'mc-head-m'));
   });
   out.push(rect(220, y(0), 78, y(2) + 46 - y(0), 'mc-go'), ...bold(259, (y(0) + y(2) + 46) / 2, L(m.found), { width: 70 }));
-  out.push(line(97, y(2) + 46, 97, 231, 'mc-axis'), arrow(97, 238, 0, 1, 'mc-head-m'), rect(2, 240, 190, 46, 'mc-halt'), ...bold(97, 263, L(m.none), { width: 180 }));
+  out.push(line(97, y(2) + 46, 97, 231, 'mc-axis'), arrow(97, 238, 0, 1, 'mc-head-m'), rect(2, 240, 190, 46, 'mc-wait'), ...bold(97, 263, L(m.none), { width: 180 }));
   out.push(path('M97 286V300H150V306', 'mc-link'), path('M259 222V300H150', 'mc-link'), arrow(150, 312, 0, 1, 'mc-head-m'));
   out.push(rect(2, 314, 296, 40, 'mc-node'), ...bold(150, 334, L(m.note), { width: 290 }));
   return [out, 356];

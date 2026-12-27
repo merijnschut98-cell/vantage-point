@@ -68,9 +68,9 @@ export default {
       P('Stem van het proces', 'Voice of the process', 'De bovenste regelgrens en de onderste regelgrens volgen uit de metingen. Daartussen schommelt dit proces vanzelf.', 'The upper control limit and lower control limit follow from the readings. This process naturally swings between them.'),
       P('Stem van de klant (spec)', 'Voice of the customer (spec)', 'LSL en USL zijn de kleinste en grootste maat die de klant accepteert.', 'LSL and USL are the smallest and largest size that the customer accepts.'),
       P('Het rode punt', 'The red point', 'Dit stuk is te groot voor de klant, terwijl het proces doet wat het altijd doet.', 'This part is too large for the customer, while the process does what it always does.'),
-      P('Wat dan helpt', 'What helps then', 'Bijstellen na één punt helpt niet. Het proces moet minder schommelen, of verder van USL liggen.', 'Adjusting after one point does not help. The process must swing less, or run further from USL.'),
+      P('Wat dan helpt', 'What helps then', 'Bijstellen na één punt helpt niet. Het proces moet minder schommelen, of verder van USL liggen.', 'Adjusting after one point does not help. The process must swing less or run further from USL.'),
     ],
-    work: L('Een sealmachine blijft bij elke zak binnen de regelgrenzen. Toch is de naad soms te breed voor de klant. Het proces is stabiel, maar niet goed genoeg.', 'A sealing machine stays inside the control limits with every bag. Still the seam is sometimes too wide for the customer. The process is stable, but not good enough.'),
+    work: L('Een sealmachine blijft bij elke zak binnen de regelgrenzen. Toch is de naad soms te breed voor de klant. Het proces is stabiel, maar niet goed genoeg.', 'A sealing machine stays inside the control limits with every bag. Still the seam is sometimes too wide. The process is stable, but not good enough.'),
     own: true,
   },
 
@@ -154,7 +154,7 @@ export default {
     },
     alt: L('Zes kleine regelkaarten: een sprong omhoog, een stijgende lijn, een golf, punten bij de grenzen, punten op de middellijn en één punt erbuiten.', 'Six small control charts: a jump up, a rising line, a wave, points near the limits, points on the centre line and one point outside.'),
     parts: [
-      P('Verschuiving en trend', 'Shift and trend', 'Een verschuiving komt in één klap, een trend langzaam.', 'A shift comes all at once, a trend comes slowly.'),
+      P('Verschuiving en trend', 'Shift and trend', 'Een verschuiving komt in één klap, een trend langzaam, zoals bij slijtage.', 'A shift comes all at once, a trend comes slowly, as with wear.'),
       P('Mengpatroon', 'Mixture', 'Twee machines leveren om de beurt: de ene hoog, de andere laag.', 'Two machines supply in turns: one runs high, the other low.'),
       P('Stratificatie', 'Stratification', 'Elk punt is een gemiddelde van gemengde bronnen. De grenzen worden te wijd en de punten kleven middenin.', 'Each point is an average of mixed sources. The limits become too wide; the points hug the middle.'),
       P('Buiten de grens', 'Outside a limit', 'Eén punt voorbij de stippellijn, de regelgrens, is al een signaal.', 'One point beyond the dashed line, the control limit, is already a signal.'),
@@ -170,14 +170,14 @@ export default {
     shape: 'ocap',
     draw: {
       signal: L('Signaal op de kaart', 'Signal on the chart'),
-      checks: [L('Het stuk opnieuw meten', 'Re-measure the part'), L('Het meetmiddel op de master checken', 'Check the gauge on its master'), L('Kijken naar de laatste gereedschapswissel', 'Look at the last tool change')],
+      checks: [L('Het stuk opnieuw meten', 'Re-measure the part'), L('Het meetmiddel op de master checken', 'Check the gauge on its master'), L('De laatste gereedschapswissel', 'Look at the last tool change')],
       found: L('Iets gevonden? Handelen', 'Found it? Act'),
       none: L('Niets gevonden: escaleren', 'Nothing found: escalate'),
       note: L('Noteer wat je vond en deed', 'Note what you found and did'),
     },
     alt: L('Stroomschema: na een signaal drie checks op volgorde, bij een vondst handelen, anders escaleren, en altijd een notitie.', 'A flowchart: after a signal three checks in order, act when you find something, otherwise escalate, and always a note.'),
     parts: [
-      P('Drie checks op volgorde', 'Three checks in order', 'Na een signaal op de kaart begin je met wat snel gaat en waarschijnlijk is.', 'After a signal on the chart you start with what is quick and likely.'),
+      P('Drie checks op volgorde', 'Three checks in order', 'Na een signaal op de kaart doe je eerst de snelle, waarschijnlijke checks. De master is een ijkstuk.', 'After a signal on the chart, do the quick, likely checks first. The master is a reference part.'),
       P('Iets gevonden? Handelen', 'Found it? Act', 'Je neemt de oorzaak weg en houdt de verdachte stuks apart.', 'You remove the cause and keep the suspect parts aside.'),
       P('Niets gevonden: escaleren', 'Nothing found: escalate', 'Je haalt iemand erbij die meer weet of mag beslissen. Het schema zegt wie, en wanneer.', 'You call in someone who knows more or may decide. The plan says who, and when.'),
       P('Noteer wat je vond en deed', 'Note what you found and did', 'Dat doe je bij elk signaal, ook als het loos alarm blijkt.', 'You do that at every signal, also when it turns out to be a false alarm.'),

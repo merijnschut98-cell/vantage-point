@@ -235,6 +235,8 @@ test('probability plot: normal readings lie on the line, skewed ones bend far ab
 test('ocap: three checks in order, then escalate, and always a note', () => {
   const nodes = nodesOf('patterns.ocap');
   const y = (t) => nodes.find((n) => n.text && n.text.startsWith(t)).attrs.y;
-  assert.ok(y('Signaal') < y('Het stuk') && y('Het stuk') < y('Het meetmiddel') && y('Het meetmiddel') < y('Kijken') && y('Kijken') < y('Niets') && y('Niets') < y('Noteer'));
+  assert.ok(y('Signaal') < y('Het stuk') && y('Het stuk') < y('Het meetmiddel') && y('Het meetmiddel') < y('De laatste') && y('De laatste') < y('Niets') && y('Niets') < y('Noteer'));
   wrong('patterns.ocap', { checks: [] }, /three checks/);
+  const long = { nl: 'Kijken naar de laatste gereedschapswissel', en: 'x' };
+  wrong('patterns.ocap', { checks: [long, long, long] }, /two lines/);
 });
