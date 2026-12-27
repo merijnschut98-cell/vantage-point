@@ -3,7 +3,7 @@
 import { h, rowCard } from './dom.js';
 import { ico } from './icons.js';
 import { reelPager, showPanel } from './reelpager.js';
-import { backFace, twoSides, markWrongOption } from './flashcard.js';
+import { backFace, twoSides, markWrongOption, markRightOption } from './flashcard.js';
 import { swipeSeen, markSwipeSeen } from './guide.js';
 import { helpBlock } from './lesson.js';
 import { MODULES, isComing } from '../content/courses/index.js';
@@ -134,17 +134,18 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
     const wasRead = readItems(app.state, pack.id).has(item.id);
     const answered = new Set();
     const done = h('p', { class: 'now-done quiet-line small', 'aria-live': 'polite' }, wasRead ? t('nowRead') : null);
-    let line = null; // said once the last card has turned: before that the line may not be on screen yet
+    let line = null; // said once the last card has turned
     const onAnswer = (k) => {
       answered.add(k);
-      if (answered.size < item.ask.length) return;
+      if (answered.size < item.ask.length) return null;
       // every item of the pack, hidden ones too: an item's share of the XP does not move when another expires
       const res = applyNowItem(app.state, { packId: pack.id, itemId: item.id, itemIds: pack.items.map((x) => x && x.id) }, app.today(), Date.now());
-      if (res.state === app.state) return;
+      if (res.state === app.state) return null;
       app.setState(res.state);
       line = `${t('nowRead')} · ${t('xpChip', res.xp)}`;
+      return res.xp;
     };
-    const onTurned = () => { if (line) { done.textContent = line; line = null; } };
+    const onTurned = () => { if (line) { done.classList.add('sr'); done.textContent = line; line = null; } }; // to be heard: to be seen it stands on the back of that card
     const guessFirst = !wasRead && !!item.ask[0].first;
     const body = h('div', { class: 'now-body' });
     const questions = item.ask.map((q, k) => question(item, q, k, guessFirst && k === 0, () => onAnswer(k), () => { body.hidden = false; onTurned(); }));
@@ -189,8 +190,9 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
   }
 
   // A small card inside the item's card. One tap on an option answers it, and it turns to the right one (his own beside
-  // it when that was another) and the why. Nothing is stored about the answer: onAnswer counts it at the tap, onTurned
-  // runs when the back is up.
+  // it when that was another) and the why. Nothing is stored about the answer: onAnswer counts it at the tap
+  // and gives the XP when it was the last question (shown on the back: the end of the item can be under the fold), and
+  // onTurned runs when the back is up.
   function question(item, q, k, guess, onAnswer, onTurned) {
     const lang = app.lang;
     // the same mixed order every time and in both languages
@@ -200,6 +202,7 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
     const label = () => h('h3', { class: 'now-label' }, t(guess ? 'nowGuess' : 'nowCheck'));
     const buttons = order.map((n) => h('button', { type: 'button', class: 'opt', onclick: () => pick(n) }, q.options[n][lang]));
     let mine = null;
+    let xp = null;
     let side = null;
     let turned = false;
     function pick(n) {
@@ -207,15 +210,17 @@ export function renderNow(app, { packId = null, itemId = null } = {}, root) {
       mine = n;
       buttons.forEach((b, x) => {
         b.disabled = true;
-        if (order[x] === q.answer) { b.classList.add('fc-right'); b.append(h('span', { class: 'sr' }, ` (${t('fcAnswer')})`)); } else if (order[x] === n) markWrongOption(t, b);
+        if (order[x] === q.answer) markRightOption(t, b); else if (order[x] === n) markWrongOption(t, b);
       });
-      onAnswer();
+      xp = onAnswer();
       side.answer();
     }
     const back = () => {
       const ok = mine === q.answer;
       return backFace(app, {
         result: ok ? 'first' : 'wrong',
+        count: xp ? sentence(t('nowRead')) : '',
+        chip: xp ? t('xpChip', xp) : '',
         heading: t(ok ? 'fcRight' : 'fcWrong'),
         question: q.q[lang],
         answer: ok ? h('p', {}, q.options[q.answer][lang]) : [h('p', { class: 'fc-yours small' }, t('quizYours', q.options[mine][lang])), h('p', { class: 'fc-label' }, t('fcAnswer')), h('p', {}, q.options[q.answer][lang])],

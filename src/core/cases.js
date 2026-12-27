@@ -53,7 +53,8 @@ function answered(c, run) {
     const step = c.steps[i];
     const ids = fit(step, parts[i].split(''));
     if (!ids) break;
-    out.push({ step, ids, chosen: ids.map((id) => step.options.find((o) => o.id === id)) });
+    // in the order he saw them: the order of the letters would put the stronger ones first more often than not
+    out.push({ step, ids, chosen: optionOrder(c, run, step.id).filter((o) => ids.includes(o.id)) });
   }
   return out;
 }

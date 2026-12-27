@@ -155,6 +155,8 @@ test('an item of "Wereld nu" counts when its last question is answered, and stor
       const want = applyNowItem(nowApp().state, { packId: PACK, itemId: item.id, itemIds: ids }, DAY, NOW);
       assert.deepEqual(app.stored, [JSON.stringify(want.state)], item.id);
       assert.match(card.querySelector('.now-done').textContent, new RegExp(`\\+${want.xp} XP`));
+      // the XP stands on the card he is looking at: the line itself can be under the fold
+      assert.ok(qs.at(-1).querySelector('.fc-back .fc-xp').textContent === `+${want.xp} XP`);
       stop();
       const again = await openItem(app, item.id);
       for (const q of questions(top(again.root))) q.querySelectorAll('.opt')[0]?.click();
@@ -170,4 +172,58 @@ test('swiping past an item stores nothing', async () => {
   for (let k = 0; k < 7; k++) goOn(root);
   assert.deepEqual(app.stored, []);
   stop();
+});
+
+// ---- with the movement on, in real time
+const ms = (n) => new Promise((r) => { setTimeout(r, n); });
+test('while the card still turns nothing takes him past what happened, and nothing is stored twice', async () => {
+  const mm = window.matchMedia;
+  const clock = Date.now;
+  let at = NOW;
+  Date.now = () => at;
+  window.matchMedia = () => ({ matches: false });
+  const wait = async (n) => { await ms(n); at += n; };
+  try {
+    const id = 'pm.case.omstellen';
+    const meta = CASES.find((m) => m.id === id);
+    const c = await loadCase(id, 'nl');
+    const app = mkApp(unlocked(meta));
+    const { root, stop } = await openCase(app, meta);
+    press(root);
+    press(root);
+    const card = top(root);
+    clickPicks(root, picksFor(c.steps[0], 'best'));
+    const key = () => document.dispatchEvent('keydown', { key: 'ArrowRight' });
+    press(root);
+    const once = app.stored.length;
+    assert.equal(once, 1);
+    // at once, while the front goes out, and while the back comes in
+    for (const n of [0, 200, 400]) { await wait(n); press(root); key(); assert.equal(top(root), card, `after ${n} ms more`); }
+    assert.ok(card.querySelector('.fc-back'));
+    await wait(700);
+    press(root);
+    assert.notEqual(top(root), card, 'then it goes on');
+    assert.equal(app.stored.length, once);
+    // back while the next one turns: that card lies still in the stack, and is on its back when he returns
+    clickPicks(root, picksFor(c.steps[1], 'best'));
+    const second = top(root);
+    press(root);
+    await wait(200);
+    second.querySelector('.reel-prev').click();
+    await wait(400);
+    assert.equal(top(root), card);
+    assert.doesNotMatch(second.getAttribute('class'), /card-turn/, 'it turns on under the top card');
+    await wait(500);
+    press(root);
+    assert.ok(second.querySelector('.fc-back'));
+    assert.equal(app.stored.length, once + 1);
+    // closed half way through a turn: stored, and the late turn throws nothing
+    press(root);
+    clickPicks(root, picksFor(c.steps[2], 'best'));
+    press(root);
+    await wait(200);
+    stop();
+    await wait(900);
+    assert.equal(app.stored.length, once + 2);
+  } finally { window.matchMedia = mm; Date.now = clock; }
 });

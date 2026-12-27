@@ -8,7 +8,7 @@ import { h } from './dom.js';
 import { ico } from './icons.js';
 import { reelPager, roomHeader } from './reelpager.js';
 import { swipeSeen, markSwipeSeen } from './guide.js';
-import { backFace, twoSides } from './flashcard.js';
+import { backFace, twoSides, dropEarlyTaps } from './flashcard.js';
 import { CASES, loadCase } from '../content/cases/index.js';
 import { metaOf, moduleOf } from '../content/courses/index.js';
 import {
@@ -160,6 +160,8 @@ export function renderCase(app, params, root) {
       const qid = `case-q-${id}`;
       const buttons = view.options.map((o) => h('button', { type: 'button', class: 'opt case-opt', 'data-id': o.id }, h('span', {}, o.text), h('span', { class: 'case-mine small' })));
       let side = null; // the card's two sides, made below
+      let turnedAt = 0; // the answer turned the card: the second tap of a double one on the arrow does not skip the back
+      if (nextBtn) dropEarlyTaps(nextBtn, () => turnedAt);
       let face = answered ? 'back' : 'front';
       const paint = () => {
         for (const [k, btn] of buttons.entries()) {
@@ -188,6 +190,7 @@ export function renderCase(app, params, root) {
       }));
       // The way on: true when it was used up here, to store the choice and turn the card (or while it still turns).
       pending[i] = {
+        fresh: () => Date.now() - turnedAt < 500, // a second swipe or key on top of the one that turned it
         hint, // in the row at the bottom of the card, which stays in sight while the options scroll
         take() {
           if (side.busy()) return true;
@@ -212,7 +215,7 @@ export function renderCase(app, params, root) {
         near: els[i],
         answered,
         front: h('div', { class: 'fc-face fc-front' },
-          after ? h('div', { class: 'case-after' }, after.then ? h('p', {}, after.then) : answers(after.answers)) : null,
+          after ? h('div', { class: 'case-after' }, h('p', { class: 'muted small case-asked' }, t('caseHappened')), after.then ? h('p', {}, after.then) : answers(after.answers)) : null,
           ...lines('case-if', view.ifLines),
           h('p', {}, step.scene),
           ...step.said.map((q) => h('p', { class: 'case-said' }, h('b', {}, names.get(q.who) || ''), ': \u201c', q.line, '\u201d')),
@@ -222,6 +225,7 @@ export function renderCase(app, params, root) {
         back: () => backOf(view.index, step.q),
         onShown: ({ side: up, focused }) => {
           face = up;
+          turnedAt = turnedAt || Date.now();
           paint();
           if (!focused) live.textContent = up === 'back' ? t('caseHappened') : step.q;
         },
@@ -250,7 +254,9 @@ export function renderCase(app, params, root) {
         won.xp ? h('p', { class: 'xp-line' }, `+${won.xp} XP`) : null,
         ...won.badges.map((id) => h('p', { class: 'quiet-line small' }, t('badgeUnlocked', badgeName(t, id)))),
         won.goalReached ? h('p', { class: 'quiet-line small' }, t('goalReached')) : null,
-        h('p', { class: 'muted small' }, t('caseSwipeWhy'))];
+        h('p', { class: 'muted small' }, t('caseSwipeWhy')),
+        // opened on this card: closed right after the last choice he never saw the end of the story
+        before < n ? null : h('p', { class: 'muted small case-story-back' }, t('caseStoryBack'))];
     }
 
     const option = (o) => h('div', { class: `case-choice case-choice-${o.tier}${o.picked ? ' case-picked' : ''}` },
@@ -323,7 +329,7 @@ export function renderCase(app, params, root) {
       surface: root,
       tip: { text: t('deckSwipe'), due: () => !swipeSeen(app.state) && kinds[pager.index()] !== 'step', // a step has its own line there
         done: () => app.setState(markSwipeSeen(app.state)) },
-      beforeNext: (i) => !!pending[i]?.take(),
+      beforeNext: (i) => !!(pending[i]?.fresh() || pending[i]?.take()),
       onEnter(i) {
         build(i);
         place.textContent = placeText(i);

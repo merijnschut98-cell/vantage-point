@@ -230,7 +230,7 @@ test('what happened stands on the back of the step, and on the next card only wh
   assert.equal(top(root).querySelector('.case-after'), null);
   stop();
   ({ root, stop } = await open(app)); // closed on the second step: it says what happened again
-  assert.equal(top(root).querySelector('.case-after').textContent, then);
+  assert.equal(top(root).querySelector('.case-after').textContent, `Wat er gebeurde${then}`); // with its label: it is a day later
   top(root).querySelector('.reel-prev').click();
   assert.equal(top(root).querySelector('.fc-back .case-after').textContent, then);
   stop();
@@ -245,8 +245,11 @@ test('after the last step the story does not repeat the back he just saw, and do
   const last = picked(app, c.steps.length - 1).then;
   assert.ok(last, 'this case ends on a choice');
   assert.ok(!top(root).textContent.includes(last));
+  press(root);
+  assert.equal(top(root).querySelector('.case-story-back'), null);
   stop();
   ({ root, stop } = await open(app));
+  assert.match(top(root).querySelector('.case-story-back').textContent, /Veeg terug/); // he may have closed it before the end
   top(root).querySelector('.reel-prev').click();
   assert.ok(top(root).textContent.includes(last));
   stop();
@@ -257,19 +260,25 @@ test('after the last step the story does not repeat the back he just saw, and do
 const shape = (el) => [el.tagName, el.getAttribute?.('class') || '', el.getAttribute?.('data-result') || '', el.getAttribute?.('aria-label') || '', el.getAttribute?.('src') || '', [...(el.children || [])].map(shape)];
 test('the back of a step card looks the same for every option, best to harmful', async () => {
   for (const [i, step] of c.steps.entries()) {
-    if (step.kind === 'ask') continue;
     const shapes = [];
-    for (const o of step.options) {
+    // an ask step takes more than one: every set he can pick, best with best to risky with risky
+    const sets = step.kind === 'ask' ? step.options.flatMap((o, k) => step.options.slice(k + 1).map((p) => [o, p])) : step.options.map((o) => [o]);
+    for (const set of sets) {
       const app = mkApp(opened());
       const { root, stop } = await open(app);
       next(root);
       next(root);
       for (let k = 0; k < i; k++) { answer(root, k); next(root); }
-      [...top(root).querySelectorAll('.case-opt')].find((b) => b.textContent.startsWith(o.text)).click();
+      const shown = [...top(root).querySelectorAll('.case-opt')];
+      for (const o of set) shown.find((b) => b.textContent.startsWith(o.text)).click();
       press(root);
       const back = top(root).querySelector('.fc-back');
       assert.doesNotMatch(back.querySelector('.fc-head').textContent, QUALITY);
-      assert.equal(back.textContent.includes(o.why), false);
+      for (const o of set) assert.equal(back.textContent.includes(o.why), false);
+      if (step.kind === 'ask') { // in the mixed order of the front, not in the order of the letters in the file
+        const order = shown.map((b) => set.find((o) => b.textContent.startsWith(o.text))).filter(Boolean).map((o) => o.text);
+        assert.deepEqual([...back.querySelectorAll('.case-asked')].map((p) => p.textContent), order);
+      }
       shapes.push(JSON.stringify([shape(back), top(root).getAttribute('class'), top(root).querySelector('.case-hint').textContent]));
       stop();
     }

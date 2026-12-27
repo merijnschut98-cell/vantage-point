@@ -2019,7 +2019,9 @@ export const caseSection = ({ width, height = width > 400 ? 820 : 740, scheme = 
       check(((await recordNow())?.progress?.p.split('.').length || 0) === i, `step ${i + 1}: saved before the card was turned`);
       if (i === 0 || need === 2) { await card.locator('.case-hint').scrollIntoViewIfNeeded(); await shot(`${short}-step${i + 1}-chosen`); }
       const place = await page.locator('.reel-place').innerText();
-      await ways[i % ways.length](); await turned('back');
+      await ways[i % ways.length]();
+      if (i === 1) for (const ms of [80, 300]) { await page.waitForTimeout(ms); await page.keyboard.press('ArrowRight'); } // more of the same on top of it does not skip the back
+      await turned('back');
       if (i < steps - 1) check((await recordNow())?.progress?.p.split('.').length === i + 1, `step ${i + 1}: not saved after turning (${JSON.stringify(await recordNow())})`);
       check(await page.locator('.reel-place').innerText() === place, `step ${i + 1}: the confirming gesture left the card`);
       const back = await card.locator('.fc-back').innerText();
@@ -2163,6 +2165,7 @@ export const nowSection = ({ width, height, scheme = 'light', lang = 'nl', big =
     await q1.locator('.fc-head').tap();
     await q1.locator('.fc-front').waitFor(); await settle();
     check(await q1.locator('.opt:disabled').count() > 1, 'turned back: the options are open again');
+    check(await q1.locator('.opt.fc-right .fc-right-label').isVisible(), 'the right option is marked by colour alone');
     await shot('3-turned-back');
     // a tap on a closed option turns the card too
     await page.waitForTimeout(400);
@@ -2185,6 +2188,10 @@ export const nowSection = ({ width, height, scheme = 'light', lang = 'nl', big =
     check(await stored() !== empty, 'the item did not count at the tap');
     await q2.locator('.fc-back').waitFor(); await settle();
     check((await card.locator('.now-done').innerText()).includes('+2 XP'), 'the line that it is read is not there');
+    // seen without scrolling: the XP stands at the top of the back
+    const chip = await q2.locator('.fc-back .fc-xp').boundingBox();
+    const view = await card.boundingBox();
+    check(chip.y >= view.y && chip.y + chip.height <= view.y + view.height - 40, 'the XP is out of sight');
     await shot('4-second-turned');
     await tidy('second');
     check(await page.locator('.now-screen .btn-primary').count() === 0, 'a filled button on an item');

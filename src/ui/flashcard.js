@@ -48,7 +48,7 @@ export function flipTo(host, back, { confirm = true, onShown = null, inPlace = f
     if (!card || turns.get(card) !== me) return;
     card.classList.remove('card-turn-out');
     card.classList.remove('card-turn-in');
-    if (!cls || card.classList.contains('card-off') || card.classList.contains('deck-drag')) return; // gone, or under his finger
+    if (!cls || ['card-off', 'deck-under', 'deck-later', 'deck-drag'].some((k) => card.classList.contains(k))) return; // gone, back in the stack, or under his finger
     // how it came up is over: that animation would win from the turn, or start again after it
     card.classList.remove('card-rise');
     card.classList.remove('deck-back');
@@ -75,6 +75,7 @@ export function twoSides(t, { host, front, back, answered = false, near = host, 
   let side = 'front';
   let open = false; // answered: it turns on a tap
   let busy = false;
+  let landing = false; // the new side is there but still on its way in
   let shownAt = 0;
   const backOf = () => behind || (behind = withTurn(back()));
   function withTurn(face) {
@@ -99,7 +100,8 @@ export function twoSides(t, { host, front, back, answered = false, near = host, 
         busy = false;
         side = to === front ? 'front' : 'back';
         shownAt = Date.now();
-        later(() => to.classList.remove('fc-in'), FLIP_MS); // or it would turn once more when the card comes back
+        landing = !reducedMotion();
+        later(() => { landing = false; to.classList.remove('fc-in'); }, FLIP_MS); // or it would turn once more when the card comes back
         let has = focused;
         const head = to.querySelector('.fc-title') || to.querySelector('.quiz-q');
         if (had && !has && head && typeof head.focus === 'function') {
@@ -128,7 +130,7 @@ export function twoSides(t, { host, front, back, answered = false, near = host, 
       start();
       return turn(true);
     },
-    busy: () => busy,
+    busy: () => busy || landing, // until the movement is over: what the card says has to be seen before he can go on
   };
 }
 
@@ -207,6 +209,12 @@ export function markWrongOption(t, btn) {
   btn.classList.add('fc-wrong');
   btn.setAttribute('aria-disabled', 'true');
   if (!btn.querySelector('.fc-wrong-label')) btn.append(h('span', { class: 'fc-wrong-label' }, ico('x'), t('fcWrong')));
+}
+
+// The right one among closed options, said with a word and a sign beside the colour.
+export function markRightOption(t, btn) {
+  btn.classList.add('fc-right');
+  btn.append(h('span', { class: 'fc-right-label' }, ico('check'), t('fcAnswer')));
 }
 
 export function backFace(app, { result, count = '', chip = '', heading, question = '', answer = null, why = '', note = '', ken = true }) {

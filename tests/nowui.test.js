@@ -103,6 +103,10 @@ test('guess first: the story shows after the guess; the item counts when every q
   // the question's card turned: his answer beside the right one; turned back, the options stand as he left them
   assert.match(qs()[0].querySelector('.fc-back').textContent, /Jouw antwoord.*Die gaat eerder omlaag/);
   qs()[0].querySelector('.answer-turn').click();
+  // right and wrong are told by a word and a sign, not by the colour alone
+  assert.match(qs()[0].querySelector('.opt.fc-right').textContent, /Het antwoord/);
+  assert.ok(qs()[0].querySelector('.opt.fc-right .fc-right-label .ico'));
+  assert.match(qs()[0].querySelector('.opt.fc-wrong').textContent, /Niet goed/);
   assert.equal(all(qs()[0], '.opt').length > 1 && all(qs()[0], '.opt').every((b) => b.disabled), true);
   qs()[0].querySelector('.answer-turn').click();
   assert.ok(qs()[0].querySelector('.fc-back'));

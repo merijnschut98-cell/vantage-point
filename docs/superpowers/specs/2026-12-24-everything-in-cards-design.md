@@ -317,3 +317,6 @@ Only where he really has to choose. In plain Dutch, as they will be asked.
 35. A disabled button swallows the tap in Chrome: give closed options `pointer-events: none`, or "a tap turns" fails on most of the card.
 36. A back of an ungraded choice takes `result: 'chosen'` (Ken idle, no colour). A test compares the shape of the back for every option of a step; keep it when the back grows.
 37. A fake DOM test without reduced motion never gets the back (the timers are unref'd), and a loop that walks "while there is an arrow" then never ends. Set `matchMedia` first, and give such runs `--test-timeout`.
+38. (Review.) A turn is over when the back has come in, not when it is in the page: `busy()` of `twoSides` holds until then, and a second swipe, key or arrow tap within half a second of the back does nothing. Without it a fast second swipe went past "Wat er gebeurde", which is said nowhere else in that visit.
+39. (Review.) The questions of an "ask" step stand in the order of the front. The run stores them by letter, and by letter the stronger ones came first more often than not.
+40. (Review.) A closed option that is right carries `markRightOption`: a word and a sign beside the colour. The XP of a news item stands at the top of the back of its last question; the line at the end of the item can be under the fold.
