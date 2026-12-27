@@ -336,3 +336,20 @@ Only where he really has to choose. In plain Dutch, as they will be asked.
 - The turned card shows what was asked, whole, above his answer; the last push-back card also shows his first reply, because the points are about both. On the turned recording card "De opdracht" in the bottom row opens the task.
 - "Nieuwe situatie" goes once he has pressed "Klaar", and a scene that arrives after he typed on is dropped.
 - A late error of an earlier recognizer must not reset the running one: compare with the one that is running (`rec === own`).
+
+**From step 10 (built): the live conversation**
+
+1. `conversation.js` is one `reelPager`: the intro card (how, situation, speak or type, Start), then one card per line of the other person, added with `pager.add` when the line arrives. The line is spoken, and the microphone or field appears, when its card first lies on top. The last line (after four turns, or when the coach ends it) has no microphone; its button, the arrow and a swipe go to the feedback, where the round is counted and the coach's summary stands. The summary card of the design is that feedback deck: nothing about counting or the coach moved.
+2. A card that moves by itself must know how he sent: a finger or mouse sends a `pointerdown` before the click, a key or a screen reader does not. Only after a finger or mouse is the focus taken off the card and the two seconds armed; any pointer, touch, wheel or key on the card, moving to another card, a text selection or reduced motion stops it. `document.activeElement` alone cannot tell this: Android gives a tapped button the focus.
+3. The driver of a stored-state test may need one more step on a deck (the arrow to the next card). Run the final driver against the old screen once more, so "green on the old screen" is true of what is committed.
+4. A test file with a fake `fetch` under the real SDK: a request starts a few ticks after the click, so a test that leaves one unwaited takes the next test's reply.
+5. During the flush of the recognizer (after Send, up to 1.5 s) "Finish" is off; before, a tap there left the last answer out.
+
+**From the review of step 10:**
+
+- A take that is cut off (the arrow, another app, a microphone that fails) keeps its words, as on the situation screen: they stand on the card and he talks on, sends them or starts again; after a failure they stand in the field. "Finish" takes them along. Nothing is sent by itself.
+- Whether a press was a hand's is only believed when it is sure: a pointer that was down for at least 10 ms and not in the exact middle of the button (a screen reader that sends a press does it there, at once). In doubt the card waits for his swipe. A browser step that wants the card to move by itself presses with `{ position, delay }`.
+- The time before the next card comes grows with his words: two seconds, or one second plus a quarter of a second per word (`readMs`). It does not come by itself when the turned card has to be scrolled. The card says that the next one comes by itself, with a quiet "Stay on this card" beside it.
+- `hold(card)` hides and rewrites, it never removes nodes: a finger that starts a swipe on a removed node loses its touchmove and touchend.
+- Nothing is put in a live region while the microphone is open (item 28).
+- After he has left, no request goes out: `runPartner` takes an abort signal, which also stops the SDK's own second try.
