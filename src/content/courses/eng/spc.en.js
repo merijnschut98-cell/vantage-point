@@ -1448,7 +1448,7 @@ export default {
           ],
           "example": {
             "kind": "faded",
-            "text": "A filler fills bags of 500 g; σ is 2 g. A CUSUM adds up how far each bag is above the target, minus a slack of 1 g. The decision value is 10 g. Nine readings: 502, 503, 502, 503, 499, 502, 504, 502 and 503 g.\n\nThe sum: 1, 3, 4, 6, 4, 5, 8, 9 and 11 g. The individuals chart, with limits of 494 and 506 g, shows nothing.",
+            "text": "A filler fills bags of 500 g; σ is 2 g. A CUSUM adds up how far each bag is above the target, minus a slack of 1 g. The decision value is 10 g. Nine readings: 502, 503, 502, 503, 499, 502, 504, 502 and 503 g.\n\nThe sum: 1, 3, 4, 6, 4, 5, 8, 9 and 11 g. It never returns to zero. The individuals chart, with limits of 494 and 506 g, shows nothing.",
             "ask": "What does the CUSUM tell you, and what do you do?",
             "reveal": "At the ninth bag the sum reaches 11 g, past the decision value of 10 g: a signal. Each single bag looks ordinary, but almost all of them are a little too heavy, about 2 g on average. That is a shift of about 1σ, which the individuals chart needs some 44 points on average to catch.\n\nThe sum never fell back to zero, so the shift was there from the first reading or earlier. Check the filler setting and the product density, and the bags filled since then for giveaway (product given away above the target)."
           },
