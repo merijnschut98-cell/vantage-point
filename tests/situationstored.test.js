@@ -1,0 +1,133 @@
+// Step 9 of the cards plan turns the situation, push-back and the final recording into cards. What they store must not
+// move: these expectations are the core functions themselves (applySituation, applyPushback, setSpoken), and they ran
+// green on the screens as they were before the change. Only the driver below knows what the screens look like.
+import { test } from 'node:test';
+import assert from 'node:assert/strict';
+import { installFakeDom } from './fixtures/fakedom.js';
+import { translator } from '../src/i18n.js';
+import { defaultState } from '../src/core/storage.js';
+import { loadModule } from '../src/content/courses/index.js';
+import { applySituation } from '../src/core/course.js';
+import { applyPushback } from '../src/core/pushback.js';
+
+installFakeDom();
+window.matchMedia = (q) => ({ matches: /reduce/.test(q) });
+document.visibilityState = 'visible';
+const { renderSituation } = await import('../src/ui/situation.js');
+
+const t = translator('nl');
+const tick = () => new Promise((r) => setTimeout(r, 0));
+const LESSON = 'pm.intake.ask';
+const TODAY = '2026-12-27';
+const bare = (s) => JSON.parse(JSON.stringify(s, (k, v) => (k === 'ts' ? 0 : v)));
+
+async function world(state = defaultState()) {
+  const writes = [];
+  const calls = [];
+  const app = {
+    t, lang: 'nl', state, navSeq: 1, content: {},
+    setState(s) { writes.push(s); this.state = s; },
+    go: (s, p) => calls.push([s, p]), today: () => TODAY,
+    openModule: (s, m) => loadModule(s, m, 'nl'),
+    startSayIt: (...a) => calls.push(['sayIt', ...a]),
+  };
+  const root = document.createElement('div');
+  const leave = renderSituation(app, { subject: 'pm', moduleId: 'pm.intake', lessonId: LESSON }, root);
+  await tick(); await tick();
+  const lesson = (await loadModule('pm', 'pm.intake', 'nl')).lessons.find((l) => l.id === LESSON);
+  return { app, root, leave, writes, calls, lesson };
+}
+
+// ---- the driver
+const all = (el, sel) => [...el.querySelectorAll(sel)];
+const button = (el, label) => all(el, 'button').find((b) => b.textContent.trim() === label);
+const press = (el, label) => { const b = button(el, label); assert.ok(b, `no button ${label}`); b.click(); };
+const write = (w, sel, text) => { const ta = w.root.querySelector(sel); assert.ok(ta, `no field ${sel}`); ta.value = text; };
+const submit = (w) => press(w.root, t('sitSubmit'));
+const reply = (w) => press(w.root, t('pbReply'));
+const ticks = (w, ...list) => { for (const i of list) all(w.root, '.rubric-line').slice(-3)[i].querySelector('input').checked = true; };
+const check = (w) => press(w.root, t('sitCheck'));
+const openPushback = (w) => w.root.querySelector('.pb-open').click();
+const close = (w) => w.root.querySelector('.icon-btn').click();
+// ----
+
+const answer = async (w, ...which) => {
+  write(w, '.sit-answer', 'Waar zit het verlies per perslijn?');
+  submit(w); await tick();
+  ticks(w, ...which);
+  check(w); await tick();
+};
+
+test('the situation: the same points and XP for the same ticks, one write', async () => {
+  const before = defaultState();
+  const w = await world(before);
+  await answer(w, 0, 2);
+  assert.equal(w.writes.length, 1);
+  assert.deepEqual(bare(w.app.state), bare(applySituation(before, { subject: 'pm', lessonId: LESSON, pts: 2 }, TODAY, 1).state));
+  assert.match(w.root.textContent, /2 van 3/);
+  assert.match(w.root.textContent, /\+10 XP/);
+  w.leave();
+});
+
+test('the situation again: the points are replaced, no XP a second time', async () => {
+  const before = applySituation(defaultState(), { subject: 'pm', lessonId: LESSON, pts: 3 }, TODAY, 1).state;
+  const w = await world(before);
+  await answer(w);
+  assert.equal(w.writes.length, 1);
+  assert.deepEqual(bare(w.app.state), bare(applySituation(before, { subject: 'pm', lessonId: LESSON, pts: 0 }, TODAY, 2).state));
+  assert.equal(w.app.state.xp, before.xp);
+  w.leave();
+});
+
+test('closing early stores nothing: after typing, and on the self-check', async () => {
+  const w = await world();
+  write(w, '.sit-answer', 'Half een antwoord');
+  close(w);
+  assert.equal(w.writes.length, 0);
+  submit(w); await tick();
+  ticks(w, 0, 1, 2);
+  close(w); w.leave();
+  assert.equal(w.writes.length, 0);
+});
+
+test('an empty answer is not sent', async () => {
+  const w = await world();
+  write(w, '.sit-answer', '   ');
+  submit(w); await tick();
+  assert.equal(all(w.root, '.rubric-line').length, 0);
+  assert.ok(w.root.querySelector('.sit-answer'));
+  w.leave();
+});
+
+test('push-back: two replies, the points at the end, no XP and no session; closing early stores nothing', async () => {
+  const w = await world();
+  await answer(w, 1);
+  const scored = w.app.state;
+  openPushback(w); await tick();
+  assert.ok(w.root.textContent.includes(w.lesson.situation.pushback.lines[0]));
+  write(w, '.pb-answer', '  ');
+  reply(w); await tick();
+  assert.ok(!w.root.textContent.includes(w.lesson.situation.pushback.lines[1]), 'an empty reply is not sent');
+  write(w, '.pb-answer', 'Laat me de cijfers zien.');
+  reply(w); await tick();
+  assert.ok(w.root.textContent.includes(w.lesson.situation.pushback.lines[1]));
+  write(w, '.pb-answer', 'Een week kijken.');
+  reply(w); await tick();
+  assert.equal(w.writes.length, 1, 'nothing of the push-back before its points');
+  ticks(w, 0, 2);
+  check(w); await tick();
+  assert.equal(w.writes.length, 2);
+  assert.deepEqual(bare(w.app.state), bare(applyPushback(scored, { subject: 'pm', lessonId: LESSON, pts: 2 }, 1)));
+  assert.equal(w.app.state.xp, scored.xp);
+  assert.ok(w.root.textContent.includes(w.lesson.situation.pushback.model));
+  w.leave();
+});
+
+test('the situation text and his answer are never markup', async () => {
+  const w = await world();
+  write(w, '.sit-answer', '<b>vet</b>');
+  submit(w); await tick();
+  assert.ok(w.root.textContent.includes('<b>vet</b>'));
+  assert.equal(all(w.root, 'b').length, 0);
+  w.leave();
+});
