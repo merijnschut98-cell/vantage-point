@@ -863,7 +863,7 @@ details.finder summary::-webkit-details-marker { display: none; }
 /* the numbers of the questions on the hand-in card: small and quiet, with room for a finger */
 .test-jump { display: flex; flex-wrap: wrap; justify-content: center; max-width: 330px; margin: 0 auto; }
 .test-jump .btn { min-width: 44px; min-height: 44px; padding: 0; color: var(--muted); font-variant-numeric: tabular-nums; }
-.reel-card.can-turn { cursor: pointer; }
+.reel-card.can-turn, .fc.can-turn { cursor: pointer; }
 .answer-turn, .answer-turn + .quiz-flag { min-height: 44px; }
 /* no arrow to show (an open question on the first card): no empty band over the answers */
 .card-run .quiz-pane > .reel-row:not(:has(.btn:not([hidden]))), .apply .reel-card > .reel-row:not(:has(.btn:not([hidden]))) { position: static; height: 16px; }
@@ -1331,6 +1331,10 @@ h3.fc-title.fc-label { font-family: inherit; font-size: var(--text-xs); font-wei
 textarea.fc-grow { width: 100%; max-width: 100%; min-width: 0; box-sizing: border-box; resize: none; field-sizing: content; min-height: calc(2lh + 24px); padding: 12px; font: inherit; color: var(--ink); background: var(--card); border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); }
 .fc-turn { font: inherit; font-weight: 500; min-height: 48px; width: 100%; border: 1px solid var(--border-subtle); border-radius: var(--radius-sm); background: var(--card); color: var(--ink); cursor: pointer; }
 .fc-live { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+/* The question of an item: a small card inside the item's card. It turns on its own, without the card around it. */
+.now-fc .fc-face { border: 1px solid var(--hairline); border-radius: var(--radius-sm); padding: 12px; min-width: 0; overflow-wrap: anywhere; }
+/* The back of a step of a hard case: what happened reads as running text. */
+.case-card .fc-answer .case-after, .case-card .fc-answer .case-answer p:not(.case-asked) { font-weight: 400; }
 @media (prefers-reduced-motion: reduce) {
   .fc .fc-face.fc-fade { animation: deck-fc-fade 150ms cubic-bezier(.2,.8,.2,1) !important; }
 }
@@ -2388,6 +2392,7 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
    a word, never by colour alone, and says nothing about right or wrong until the review. */
 .case-card { line-height: 1.45; }
 .case-card > * { margin: 0; flex: none; }
+.case-card > .fc { flex: 1 0 auto; }
 .case-card > .reel-row { margin: auto -8px 0; }
 .case-head { font-family: var(--font-display); font-size: var(--text-md); font-weight: 600; color: var(--heading); }
 .case-sub { font-size: var(--text-sm); font-weight: 600; color: var(--heading); margin: 4px 0 0; }
