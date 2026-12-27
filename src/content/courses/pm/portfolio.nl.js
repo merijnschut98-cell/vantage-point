@@ -36,6 +36,7 @@ export default {
         {
           id: 'dependencies',
           title: 'Afhankelijkheden',
+          model: { id: 'pm.portfolio.programme.dependencies', after: 0 },
           teach: [
             'Een afhankelijkheid is iets wat het ene project op een bepaalde datum van het andere nodig heeft. Bijvoorbeeld: B heeft in week 10 de datadefinitie van A nodig. Of: B en C hebben in het tweede kwartaal dezelfde twee planners nodig.\n\nHoud één lijst bij. Elke regel heeft een eigenaar, een datum en wat er gebeurt als het uitloopt. Zonder die drie is een afhankelijkheid alleen een observatie.',
             'Afhankelijkheden stapelen risico op. Vier onafhankelijke projecten hebben elk 90% kans om op tijd te leveren. Dat klinkt veilig. Maar alle vier moeten het halen, dus je vermenigvuldigt: 0,9 × 0,9 × 0,9 × 0,9 = 0,66. De kans dat alles op tijd is, is dus maar 66%.\n\nDelen projecten dezelfde mensen, dan is het nog erger: dan zijn ze niet onafhankelijk meer.',
@@ -217,6 +218,7 @@ export default {
         {
           id: 'benefits',
           title: 'Baten per tranche',
+          model: { id: 'pm.portfolio.msp.benefits', after: 0 },
           teach: [
             'Baten tel je vanaf de livegang (go-live): de dag dat een tranche in gebruik gaat. Levert tranche 1 € 300k per jaar, dan is dat € 25k per maand. Gaat hij in maand 9 live en loopt het programma tot maand 24, dan zijn dat 15 maanden: € 375k binnen voordat het programma klaar is.',
             'MSP is grondig en documentzwaar. Critici zeggen dat het beter past bij de overheid dan bij een fabriek van 300 mensen. Veel praktijkmensen gebruiken de ideeën (visie, tranches, de drie rollen) zonder al het papierwerk.\n\nScherpe vraag bij elk programma: “Wie is de SRO, en hoeveel tijd geeft die er echt aan?”',
@@ -346,6 +348,7 @@ export default {
         {
           id: 'merge',
           title: 'Samenkomende paden',
+          model: { id: 'pm.portfolio.dependencies.merge', after: 1 },
           teach: [
             'Komen meerdere paden samen in één mijlpaal (een belangrijk tussenmoment in de planning), dan is die te laat zodra één pad te laat is. Drie paden met elk 80% kans halen de datum samen in zo’n 50% van de gevallen: 0,8 × 0,8 × 0,8 = 0,51. Dit heet het samenloopeffect (merge bias). Je rekent het uit door alle kansen te vermenigvuldigen. Een planning die per pad de meest waarschijnlijke datum toont, verstopt het.',
             'Gedeelde mensen maken het erger, op een verborgen manier. Hebben twee paden dezelfde engineer in dezelfde weken nodig, dan zijn het geen twee onafhankelijke paden. Eén persoon kan niet op twee plekken tegelijk werken, dus het is één wachtrij. Plan ze na elkaar, of zoek een tweede engineer. Anders klopt de planning al voordat hij begint niet.',
@@ -490,6 +493,7 @@ export default {
         {
           id: 'review',
           title: 'Tranches ontwerpen en beoordelen',
+          model: { id: 'pm.portfolio.tranches.review', after: 0 },
           teach: [
             'Ontwerp tranches met die grens in gedachten. Elke tranche levert een nieuw vermogen (capability): iets nieuws wat de business kan, zoals plannen in één systeem. Hij blijft binnen wat de zwaarst getroffen groep aankan en levert vroeg baten op.\n\nDaarna volgt de transitie: de periode waarin de business overstapt van de oude naar de nieuwe manier, met ondersteuning op de vloer en oud en nieuw een tijdje naast elkaar. De business change manager leidt die.',
             'Bij de tranche-review (end-of-tranche review) kijken de SRO (de eindverantwoordelijke uit de business) en de raad: zijn de vermogens geleverd, worden ze gebruikt, komen de baten op gang, klopt de businesscase nog, en is de volgende tranche nog de juiste? De keuzes: doorgaan, aanpassen, pauzeren of stoppen.\n\nEen programma dat deze review overslaat, gaat drijven. Tranches worden datums in een planning in plaats van besluiten.',
@@ -654,6 +658,7 @@ export default {
         {
           id: 'saynot',
           title: 'Nee zeggen op portfolioniveau',
+          model: { id: 'pm.portfolio.prioritise.saynot', after: 0 },
           teach: [
             'Nee zeggen op portfolioniveau is nooit een kaal nee. Het is “niet nu, en dit is wat het zou verdringen.” Bijvoorbeeld: “We kunnen hiermee starten. Met de mensen die we hebben, betekent dat dat project B stopt of drie maanden opschuift. Wat heeft je voorkeur?” De keuze ligt bij degene die over allebei gaat.\n\nHoud een zichtbare wachtlijst bij, zodat “niet nu” niet “nooit” wordt. Vraag bij elk nieuw verzoek: wat stoppen we om hier ruimte voor te maken?',
           ],
@@ -775,6 +780,7 @@ export default {
         {
           id: 'availability',
           title: 'Echte beschikbaarheid',
+          model: { id: 'pm.portfolio.capacity.availability', after: 0 },
           teach: [
             'Echte beschikbaarheid (real availability) is lager dan mensen denken. Van zo’n 260 werkdagen per jaar gaan er grofweg 50 af aan vakantie, feestdagen, ziekte en opleiding, en algemeen overleg en administratie kosten er nog zo’n 20. Er blijven zo’n 190 echte dagen over.\n\nBesteedt iemand 70% aan zijn eigen werk, dan houdt hij 30% van die 190 over: 57 projectdagen per jaar, ongeveer vijf per maand. Die persoon “twee dagen per week” op je project inplannen is planningsfictie.',
           ],
@@ -917,6 +923,7 @@ export default {
         {
           id: 'cod',
           title: 'Wat wachten kost',
+          model: { id: 'pm.portfolio.costofdelay.cod', after: 1 },
           teach: [
             'Kosten van vertraging (cost of delay) is de waarde die je per tijdseenheid verliest zolang iets niet live is. Een persproject dat € 40k per maand gaat besparen, kost € 40k voor elke maand dat het wacht. Een portfolio van investeringsprojecten (capex: geld voor machines en gebouwen) heeft de besparingen meestal al in euro’s, dus je kunt echt geld gebruiken.\n\nDon Reinertsen, een schrijver over productontwikkeling, noemt dit het ene getal om te kwantificeren als je er maar één kwantificeert.',
             'Het urgentieprofiel (urgency profile) laat zien hoe de kosten van vertraging in de tijd veranderen. Standaard: elke maand ongeveer dezelfde kosten. Vaste datum (fixed date): weinig kosten tot een deadline, dan ineens veel, zoals de productiestart van een klant of een nieuwe wettelijke eis. Spoed (expedite): nu meteen heel hoog, zoals een lijn die stilstaat.\n\nHet profiel bepaalt of “later” goedkoop of duur is.',
@@ -1095,6 +1102,7 @@ export default {
         {
           id: 'zombies',
           title: 'Opschonen: zombieprojecten',
+          model: { id: 'pm.portfolio.balance.zombies', after: 'example' },
           teach: [
             'Houd elk kwartaal een portfolioreview (portfolio review): is elk lopend project nog in lijn met de strategie, nog de moeite waard, nog haalbaar? Stop zombieprojecten (zombie projects): officieel nog in leven, maar ze bewegen niet of hebben geen realistische businesscase meer. Signalen: drie maanden geen voortgang, geen sponsor te zien, een team dat “wacht op” iets.\n\nElke stop maakt capaciteit vrij.',
             'De beste toets: “Als we hier nog niet aan begonnen waren, zouden we er vandaag aan beginnen?” Die vraag negeert het geld dat al is uitgegeven, want dat krijg je toch niet terug. Een directie die nooit iets stopt, heeft geen portfoliomanagement, alleen een lijst.',
@@ -1378,6 +1386,7 @@ export default {
         {
           id: 'authority',
           title: 'Goedkeuringsbevoegdheid',
+          model: { id: 'pm.portfolio.gates.authority', after: 0 },
           teach: [
             'De goedkeuringsbevoegdheid (approval authority) legt vast wie hoeveel mag goedkeuren. Bijvoorbeeld: de plantmanager tot € 50k, het vestigingsmanagement tot € 250k, de groepsdirectie daarboven. Het hoogste niveau keurt goed bij de hoofdgate; daarna stuurt de fabriek binnen toleranties.\n\nLet op salamitactiek (salami slicing): één investering van € 400k opknippen in acht aanvragen van € 50k om onder iemands grens te blijven.',
           ],
@@ -1534,6 +1543,7 @@ export default {
         {
           id: 'prewire',
           title: 'Voorsorteren',
+          model: { id: 'pm.portfolio.boardroom.prewire', after: 0 },
           teach: [
             'Voorsorteren (pre-wiring): de week ervoor loop je het stuk één-op-één door met de twee of drie mensen wiens mening zwaar weegt. Niks in het overleg mag hen verrassen.\n\nVeel directiebesluiten liggen in feite vóór het overleg al vast; het overleg bevestigt ze. Gaat iemand dwarsliggen, dan wil je dat nu weten, niet in de kamer. Test of je ver genoeg gaat: zou je het prima vinden als de hele directie wist wie je sprak?',
           ],
@@ -1997,6 +2007,7 @@ export default {
         {
           id: 'phases',
           title: 'Tussenbaten en eindbaten',
+          model: { id: 'pm.portfolio.benefitsmap.phases', after: 1 },
           teach: [
             'Onderscheid tussenbaten, die vroeg zichtbaar zijn (meer orders op tijd gepland), van eindbaten, die later komen (lagere voorraad, betere leverbetrouwbaarheid). Volg de tussenbaten om vroeg te leren of de keten werkt.\n\nEen daling van de voorraad van € 3,0 naar € 2,5 miljoen is € 0,5 miljoen kasgeld, eenmalig. Rekent de controller 10% per jaar voor voorraad aanhouden, dan bespaart de fabriek ook 10% × € 0,5 miljoen = € 50k per jaar.',
             'Waar experts over twisten: kaarten kunnen uitgroeien tot posters zo groot als een muur die niemand leest. Veel praktijkmensen houden ze op één A4, met drie tot vijf eindbaten.\n\nScherpe vraag bij elke baat: “Van welke bedrijfsverandering hangt deze af, en wie moet die maken?”',
@@ -2252,6 +2263,7 @@ export default {
         {
           id: 'iron',
           title: 'De ijzeren wet',
+          model: { id: 'pm.portfolio.realism.iron', after: 1 },
           teach: [
             'Businesscases voor grote investeringen beloven vaak meer dan ze waarmaken. De database van Bent Flyvbjerg (How Big Things Get Done, 2023, met Dan Gardner) telt zo’n 16.000 projecten: ruwweg 8,5% bleef binnen budget en planning, en zo’n 0,5% binnen budget, planning én baten. Hij noemt dit de ijzeren wet (iron law): over budget, over tijd, onder de baten, keer op keer.',
             'Er zijn twee verklaringen. Optimisme (optimism bias): mensen verwachten oprecht dat het beter gaat dan het gaat. Strategisch mooier voorstellen (strategic misrepresentation): bewust rooskleurige getallen, om goedkeuring te krijgen als afdelingen om dezelfde capex strijden. De remedies verschillen: betere methodes tegen het eerste, prikkels en verantwoording tegen het tweede.',
