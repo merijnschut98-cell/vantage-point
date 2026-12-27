@@ -4,6 +4,7 @@ import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { installFakeDom } from './fixtures/fakedom.js';
 installFakeDom();
+window.matchMedia = (q) => ({ matches: /reduced-motion/.test(q) }); // a card turns at once
 const { renderNow, nowCard } = await import('../src/ui/nowpack.js');
 const { translator } = await import('../src/i18n.js');
 const { defaultState } = await import('../src/core/storage.js');
@@ -99,7 +100,16 @@ test('guess first: the story shows after the guess; the item counts when every q
   assert.equal(body.hidden, false);
   assert.match(qs()[0].textContent, /Niet goed/);
   assert.match(qs()[0].textContent, /Banken geven minder/);
-  assert.ok(all(qs()[0], '.opt').every((b) => b.disabled));
+  // the question's card turned: his answer beside the right one; turned back, the options stand as he left them
+  assert.match(qs()[0].querySelector('.fc-back').textContent, /Jouw antwoord.*Die gaat eerder omlaag/);
+  qs()[0].querySelector('.answer-turn').click();
+  // right and wrong are told by a word and a sign, not by the colour alone
+  assert.match(qs()[0].querySelector('.opt.fc-right').textContent, /Het antwoord/);
+  assert.ok(qs()[0].querySelector('.opt.fc-right .fc-right-label .ico'));
+  assert.match(qs()[0].querySelector('.opt.fc-wrong').textContent, /Niet goed/);
+  assert.equal(all(qs()[0], '.opt').length > 1 && all(qs()[0], '.opt').every((b) => b.disabled), true);
+  qs()[0].querySelector('.answer-turn').click();
+  assert.ok(qs()[0].querySelector('.fc-back'));
   assert.deepEqual(app.state.courses.world.lessons, {}, 'one of two answered: nothing yet');
   all(qs()[1], '.opt')[0].click();
   assert.deepEqual(Object.keys(app.state.courses.world.lessons[PACK].parts), ['i1']);

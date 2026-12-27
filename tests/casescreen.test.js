@@ -10,6 +10,7 @@ import { MODULES } from '../src/content/courses/index.js';
 import { recordOf } from '../src/core/caserecord.js';
 
 installFakeDom();
+window.matchMedia = (q) => ({ matches: /reduced-motion/.test(q) }); // the card turns at once
 const { renderCase } = await import('../src/ui/casescreen.js');
 const { caseBlock } = await import('../src/ui/caseblock.js');
 
@@ -37,9 +38,17 @@ const open = async (app) => {
   return { root, stop };
 };
 const top = (root) => root.querySelector('.reel-card.deck-top');
-const next = (root) => top(root).querySelector('.reel-next').click();
+const press = (root) => top(root).querySelector('.reel-next').click();
+// On to the next card: on a step card with a fresh choice the first press turns it.
+const next = (root) => { const at = top(root); press(root); if (top(root) === at) press(root); };
 const QUALITY = /Sterk|Verdedigbaar|Riskant|Schadelijk|Leerzame run|ervaren adviseur/;
 // Chooses the options of a tier on the step card on top and turns it.
+// The option he chose at step i, from the stored run.
+const picked = (app, i) => {
+  const rec = recordOf(app.state, meta);
+  const p = (rec.progress || rec.done).p.split('.')[i];
+  return c.steps[i].options.find((o) => o.id === p[0]);
+};
 function answer(root, i, tier = 'best') {
   const step = c.steps[i];
   const ids = [...step.options].sort((a, b) => (a.tier === tier ? -1 : b.tier === tier ? 1 : 0)).slice(0, step.pick || 1);
@@ -156,12 +165,14 @@ test('before the first step he reads how it works; the line that confirms stays 
   next(root);
   assert.equal(top(root).querySelector('.reel-row .case-hint').textContent, '');
   answer(root, 0);
-  assert.match(top(root).querySelector('.reel-row .case-hint').textContent, /Veeg verder om dit te kiezen/);
+  assert.match(top(root).querySelector('.reel-row .case-hint').textContent, /Veeg om dit te kiezen/);
   answer(root, 0, 'ok'); // he changes his mind before turning
   next(root);
   const picked = recordOf(app.state, meta).progress.p;
   assert.equal(c.steps[0].options.find((o) => o.id === picked).tier, 'ok');
   top(root).querySelector('.reel-prev').click();
+  assert.ok(top(root).querySelector('.fc-back'), 'an answered step lies on its back');
+  top(root).querySelector('.answer-turn').click();
   assert.match(top(root).querySelector('.reel-row .case-hint').textContent, /staat vast/);
   answer(root, 0, 'harm');
   next(root);
@@ -188,17 +199,91 @@ test('two harmful choices end as a run to learn from, one never as strong, on th
   }
 });
 
-test('the answers he asked for stand on the next card once, and in the dossier from the card after that', async () => {
+test('the answers he asked for stand on the back of that card, and in the dossier from the next card on', async () => {
   const app = mkApp(opened());
   const { root } = await open(app);
   next(root);
   next(root);
-  for (let i = 0; i < 2; i++) { answer(root, i); next(root); }
-  assert.equal(top(root).querySelectorAll('.case-after .case-answer').length, 2);
-  assert.equal(top(root).querySelector('.case-dossier'), null);
-  answer(root, 2);
+  answer(root, 0);
   next(root);
+  answer(root, 1); // the ask step
+  press(root);
+  assert.equal(top(root).querySelectorAll('.fc-back .case-answer').length, 2);
+  press(root);
+  assert.equal(top(root).querySelector('.case-after'), null, 'seen on the back just now');
   assert.equal(top(root).querySelectorAll('.case-dossier .case-answer').length, 2);
+});
+
+test('what happened stands on the back of the step, and on the next card only when he did not see that card turn', async () => {
+  const app = mkApp(opened());
+  let { root, stop } = await open(app);
+  next(root);
+  next(root);
+  answer(root, 0);
+  const card = top(root);
+  press(root);
+  assert.equal(top(root), card, 'the confirming press turns the card, it does not leave it');
+  const then = picked(app, 0).then;
+  assert.equal(card.querySelector('.fc-back .fc-title').textContent, 'Wat er gebeurde');
+  assert.equal(card.querySelector('.fc-back .case-after').textContent, then);
+  press(root);
+  assert.equal(top(root).querySelector('.case-after'), null);
+  stop();
+  ({ root, stop } = await open(app)); // closed on the second step: it says what happened again
+  assert.equal(top(root).querySelector('.case-after').textContent, `Wat er gebeurde${then}`); // with its label: it is a day later
+  top(root).querySelector('.reel-prev').click();
+  assert.equal(top(root).querySelector('.fc-back .case-after').textContent, then);
+  stop();
+});
+
+test('after the last step the story does not repeat the back he just saw, and does after a reopen', async () => {
+  const app = mkApp(opened());
+  let { root, stop } = await open(app);
+  next(root);
+  next(root);
+  for (let i = 0; i < c.steps.length; i++) { answer(root, i); next(root); }
+  const last = picked(app, c.steps.length - 1).then;
+  assert.ok(last, 'this case ends on a choice');
+  assert.ok(!top(root).textContent.includes(last));
+  press(root);
+  assert.equal(top(root).querySelector('.case-story-back'), null);
+  stop();
+  ({ root, stop } = await open(app));
+  assert.match(top(root).querySelector('.case-story-back').textContent, /Veeg terug/); // he may have closed it before the end
+  top(root).querySelector('.reel-prev').click();
+  assert.ok(top(root).textContent.includes(last));
+  stop();
+});
+
+// The turn says nothing about how good a choice was: the back of a step is built the same for every option, so that
+// no class, attribute, label or picture of it can depend on the tier.
+const shape = (el) => [el.tagName, el.getAttribute?.('class') || '', el.getAttribute?.('data-result') || '', el.getAttribute?.('aria-label') || '', el.getAttribute?.('src') || '', [...(el.children || [])].map(shape)];
+test('the back of a step card looks the same for every option, best to harmful', async () => {
+  for (const [i, step] of c.steps.entries()) {
+    const shapes = [];
+    // an ask step takes more than one: every set he can pick, best with best to risky with risky
+    const sets = step.kind === 'ask' ? step.options.flatMap((o, k) => step.options.slice(k + 1).map((p) => [o, p])) : step.options.map((o) => [o]);
+    for (const set of sets) {
+      const app = mkApp(opened());
+      const { root, stop } = await open(app);
+      next(root);
+      next(root);
+      for (let k = 0; k < i; k++) { answer(root, k); next(root); }
+      const shown = [...top(root).querySelectorAll('.case-opt')];
+      for (const o of set) shown.find((b) => b.textContent.startsWith(o.text)).click();
+      press(root);
+      const back = top(root).querySelector('.fc-back');
+      assert.doesNotMatch(back.querySelector('.fc-head').textContent, QUALITY);
+      for (const o of set) assert.equal(back.textContent.includes(o.why), false);
+      if (step.kind === 'ask') { // in the mixed order of the front, not in the order of the letters in the file
+        const order = shown.map((b) => set.find((o) => b.textContent.startsWith(o.text))).filter(Boolean).map((o) => o.text);
+        assert.deepEqual([...back.querySelectorAll('.case-asked')].map((p) => p.textContent), order);
+      }
+      shapes.push(JSON.stringify([shape(back), top(root).getAttribute('class'), top(root).querySelector('.case-hint').textContent]));
+      stop();
+    }
+    assert.equal(new Set(shapes).size, 1, `step ${i + 1}`);
+  }
 });
 
 // The block of a subject with several cases: short, whatever is open.
