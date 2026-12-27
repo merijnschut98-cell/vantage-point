@@ -813,13 +813,14 @@ async function headerCheck(page, lang, check) {
   }
 }
 
-// The one button of a lesson's introduction (the trail, the level opener) is on the screen without a scroll, on a
+// The one button of a lesson's introduction (the trail; the level opener's arrow) is on the screen without a scroll, on a
 // 360x740 phone, also for the longest trail and with large text.
 async function beginCheck(page, lang, check) {
   await page.setViewportSize({ width: 360, height: 740 });
   const onScreen = async (sel, what) => {
     for (const k of [1, 1.3]) {
-      if (k !== 1) await scaleText(page, k);
+      // A deck measures the room under the header again when the window changes, as it does for a reader with large text.
+      if (k !== 1) { await scaleText(page, k); await page.evaluate(() => window.dispatchEvent(new Event('resize'))); }
       const r = await page.locator(sel).evaluate((b) => { const q = b.getBoundingClientRect(); const hit = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return { top: Math.round(q.top), bottom: Math.round(q.bottom), own: !!hit && b.contains(hit) }; });
       check(r.top >= 0 && r.bottom <= 740 && r.own, `the button of ${what} is not on the screen, text ${k} (${JSON.stringify(r)})`);
     }
@@ -828,13 +829,12 @@ async function beginCheck(page, lang, check) {
     const { subject } = metaOf(moduleId);
     await seed(page, { onboarded: true, ui: { subject }, settings: { lang } });
     await page.evaluate((p) => window.__app.go('lesson', p), { subject, moduleId, lessonId });
-    await page.locator('.trail-go, .opener-begin').first().waitFor();
-    if (await page.locator('.opener-begin').count()) {
-      await onScreen('.opener-begin', `the opener of ${lessonId}`);
-      await page.locator('.opener-begin').click();
-    }
     await page.locator('.trail-go').waitFor();
     await onScreen('.trail-go', `the trail of ${lessonId}`);
+    // The level opener is card 0 of the deck: its arrow is on the screen too.
+    await page.locator('.trail-go').click();
+    await page.locator('.reel').waitFor();
+    if (await page.locator('.opener-card').count()) await onScreen('.opener-card .reel-next', `the opener of ${lessonId}`);
   }
 }
 

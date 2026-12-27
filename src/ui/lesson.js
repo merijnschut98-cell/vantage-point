@@ -12,7 +12,7 @@ import { metaOf, placeOf, loadOpeners, loadPictures, loadModels } from '../conte
 import { pictureSvg } from './picture.js';
 import { chartFigure } from './chart.js';
 import { hasChart, withCharts } from '../core/chart.js';
-import { openerCard } from './opener.js';
+import { openerCard, openerDeck } from './opener.js';
 import { placeLabel } from './coursehome.js';
 import { lessonView } from './lessonview.js';
 import { runExplain, runExplainBack } from '../core/coursecoach.js';
@@ -205,6 +205,7 @@ export function renderLesson(app, params, root) {
   let onLeave = null; // the plan from the done card is saved on the way out
   let voiceLive = null; // the voice part on screen: its microphone and recording go when the screen changes
   let reelStop = null; // the lesson reel's pager and listeners
+  let opener = null; // the level opener still to come: { level, topicKey, text }
   let closeAct = null; // what the header cross does: on a reel card it returns to the trail, else it leaves
   const header = h('header', { class: 'top round-top' },
     h('button', { class: 'icon-btn', 'aria-label': t('close'), onclick: () => (closeAct ? closeAct() : exit()) }, ico('x')),
@@ -603,15 +604,20 @@ export function renderLesson(app, params, root) {
         lessonTrail(app, { lesson, model, onStart: (card) => openReel(card) })].filter(Boolean));
     }
 
-    function openReel(startCard) {
+    function openReel(start) {
       closeAct = () => drawReel();
       const level = place && place.level;
-      const cards = reelCards(lesson, { filmMain: filmIsMain(lesson) });
+      // The level opener is card 0 of this deck until he has gone past it. It is no card of the lesson: the trail counts
+      // without it, and it has no part, so nothing is counted or locked for it. Opened further on (a stop of a lesson he
+      // knew from the level check) the deck has none, or it would count as seen while it never showed.
+      const withOpener = start === 0 && !!opener && openerDue(app.state, subject, opener.topicKey, opener.level, lesson.id);
+      const lessonOwn = reelCards(lesson, { filmMain: filmIsMain(lesson) });
+      const cards = withOpener ? [{ kind: 'opener' }, ...lessonOwn] : lessonOwn;
       const passedAtOpen = !!(lessonsNow()[lesson.id] || {}).passed;
       const doneAtOpen = doneSet();
       // A part he already did plays again as flashcards without XP and without gating Verder; a passed lesson can be redone.
       // Opened at the repeat card from the trail: every question card is practice, so swiping back never traps him.
-      const fromAgain = !!cards[startCard] && cards[startCard].kind === 'again';
+      const fromAgain = !!cards[start] && cards[start].kind === 'again';
       const answerable = (i) => !fromAgain && (passedAtOpen || !doneAtOpen.has(partIds[i]));
       const ai = cards.findIndex((c) => c.kind === 'again');
       const pool = () => charted(lessonCards(lesson, { earlier: earlierOf(lesson, mod) })); // no guesses: the guess-back question is a plain card
@@ -623,7 +629,6 @@ export function renderLesson(app, params, root) {
         return pool().filter((q) => q && keep.has(q.id) && !seen.has(q.id) && seen.add(q.id));
       };
       const startPart = nextPart(lessonsNow(), lesson.id, partIds);
-      const start = startCard;
       const els = cards.map(() => h('section', { class: 'card', tabindex: '-1' }));
       const built = new Set();
       const stale = new Set(); // film and voice cards left behind: built fresh when he comes back
@@ -739,7 +744,11 @@ export function renderLesson(app, params, root) {
           if (tapTip) tapTips.push(tapTip);
           row = h('div', { class: 'reel-row' }, prevBtn, tapTip, nextBtn);
         }
-        if (c.kind === 'pre') {
+        if (c.kind === 'opener') {
+          el.classList.add('opener-card');
+          el.setAttribute('aria-labelledby', 'opener-title');
+          body.push(openerCard(app, { subject, level: opener.level, text: opener.text }));
+        } else if (c.kind === 'pre') {
           el.classList.add('pre-card');
           const box = h('div', { class: 'pre-box' });
           let n = 0;
@@ -920,6 +929,11 @@ export function renderLesson(app, params, root) {
           if (cards[i].kind === 'voice' || cards[i].kind === 'film') stale.add(i);
         },
         onEnter(i) {
+          // Past the opener: seen, once per level.
+          if (i > 0 && cards[0].kind === 'opener') {
+            const seen = markLevelSeen(app.state, subject, opener.topicKey, opener.level);
+            if (seen !== app.state) app.setState(seen);
+          }
           if (stale.delete(i)) { els[i].replaceChildren(); built.delete(i); }
           build(i);
           refreshBar();
@@ -1125,8 +1139,8 @@ export function renderLesson(app, params, root) {
     }
 
     // v17 Task 19: the first time he opens a lesson at level 2 to 4 of a topic,
-    // the level opener comes before the first step. Pressing its button marks
-    // it seen and starts the lesson; leaving without pressing leaves it unseen.
+    // the level opener comes before the first step: card 0 of the deck (ui/opener.js). Going past it marks
+    // it seen; leaving on it leaves it unseen.
     // A level he passed before the openers existed counts as seen. The texts
     // load on demand (from the cache offline); if they cannot, or take longer
     // than OPENER_WAIT, the lesson just starts and the opener waits for next time.
@@ -1150,15 +1164,32 @@ export function renderLesson(app, params, root) {
     openerWithin(() => loadOpeners(subject), OPENER_WAIT).then((openers) => {
       if (seq !== app.navSeq) return;
       const text = openerToShow(app.state, subject, topicKey, place.level, openers, app.lang, lesson.id);
-      if (!text) { draw(); return; }
+      if (text) opener = { level: place.level, topicKey, text };
+      if (!text || reelMode) { draw(); return; }
+      // A lesson that is no deck: a deck of the one card, and a swipe begins.
       window.scrollTo(0, 0);
-      const nodes = openerCard(app, {
-        subject, level: place.level, text,
-        onBegin: () => { app.setState(markLevelSeen(app.state, subject, topicKey, place.level)); stepped = true; draw(); },
+      const deck = openerDeck(app, {
+        subject, level: place.level, text, surface: header,
+        onBegin: () => {
+          reelStop();
+          reelStop = null;
+          app.setState(markLevelSeen(app.state, subject, topicKey, place.level));
+          main.className = 'screen lesson';
+          stepped = true;
+          draw();
+        },
       });
-      main.replaceChildren(...(placeText ? [h('p', { class: 'lesson-place muted small' }, placeText)] : []), ...nodes);
-      const heading = main.querySelector('.opener-title');
-      if (heading && typeof heading.focus === 'function') heading.focus({ preventScroll: true });
+      const canListen = typeof window.addEventListener === 'function';
+      function measure() {
+        if (typeof deck.el.getBoundingClientRect !== 'function' || !main.style || typeof main.style.setProperty !== 'function') return;
+        main.style.setProperty('--reel-offset', `${Math.round(deck.el.getBoundingClientRect().top + (window.scrollY || 0) + 16)}px`);
+      }
+      reelStop = () => { deck.stop(); if (canListen) window.removeEventListener('resize', measure); };
+      main.className = 'screen lesson reel-on opener-only';
+      main.replaceChildren(...(placeText ? [h('p', { class: 'lesson-place muted small' }, placeText)] : []), deck.el);
+      measure();
+      if (canListen) window.addEventListener('resize', measure);
+      if (typeof deck.card.focus === 'function') deck.card.focus({ preventScroll: true });
     });
   }
 }

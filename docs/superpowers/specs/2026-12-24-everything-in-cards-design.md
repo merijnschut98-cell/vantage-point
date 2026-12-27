@@ -353,3 +353,15 @@ Only where he really has to choose. In plain Dutch, as they will be asked.
 - `hold(card)` hides and rewrites, it never removes nodes: a finger that starts a swipe on a removed node loses its touchmove and touchend.
 - Nothing is put in a live region while the microphone is open (item 28).
 - After he has left, no request goes out: `runPartner` takes an abort signal, which also stops the SDK's own second try.
+
+**From step 12 (built): the small screens**
+
+1. The lesson deck can take a card in front of its own cards without touching the count: the opener is a card of the pager, not of `reelModel`. It is only there when the deck opens at its first card: opened further on (a stop of a lesson known from the level check) it would be marked seen without ever showing.
+2. A lesson that is not a deck (12 lessons of `pm.perform` at level 2 and up) gets a deck of one card for the opener (`openerDeck`). The opener is marked seen when the reader goes past it, not when it is shown.
+3. A value that is now stored at the tap breaks every handler that kept the old list: `realweek.js` added and deleted with the `events` it was drawn with, which would have thrown the reflection away. Read `app.state` again in each handler.
+4. A fact typed after the tap (the note on the back) is stored on change, on Enter, when the page is hidden and in the screen's cleanup.
+5. The listening exercise stores once, when the point is tapped. A correction after that stores again, and "no point" puts the earlier modifier back.
+6. Five rating buttons in one row do not fit a card at 200 percent: let them wrap (`flex: 1 0 auto`), and keep 44 px wide at 360 px.
+7. What is stored at the tap and put right after it is stored twice, so a sync can carry the first version to another device. The look back therefore has a moment (`reflection.ts`), and the later one wins in the merge.
+8. A lock that waits for a "play" must also open on the "error" of the audio: a recording that cannot be read never plays.
+9. The pager shows its swipe hint when a card or a lock changes. A deck without locks calls `lock(0, false)` once, or the first card has no hint.
