@@ -111,6 +111,17 @@ test('feeder: inside the band, down in winter and up in summer, steepest at the 
   refused('feeder', { drop: -1 }, /above zero/);
 });
 
+test('baseline: the months scatter as real ones do, and the saving is larger than that scatter', () => {
+  const m = byShape.baseline.draw;
+  const { slope, fixed } = fit(m.months);
+  const off = m.months.map(([x, y]) => y - fixed - slope * x);
+  const mean = m.months.reduce((s, p) => s + p[1], 0) / m.months.length;
+  const r2 = 1 - off.reduce((s, d) => s + d * d, 0) / m.months.reduce((s, p) => s + (p[1] - mean) ** 2, 0);
+  assert.equal(m.months.length, 12);
+  assert.ok(r2 > 0.75 && r2 < 0.95, `R2 ${r2}`);
+  assert.ok(fixed + slope * m.after[0] - m.after[1] > Math.max(...off.map(Math.abs)));
+});
+
 test('baseline: the line is the least squares line, and the month after lies below it', () => {
   close(fit([[0, 3], [1, 5], [2, 7]]).slope, 2);
   close(fit([[0, 3], [1, 5], [2, 7]]).fixed, 3);
@@ -122,7 +133,9 @@ test('baseline: the line is the least squares line, and the month after lies bel
 });
 
 test('a day, the balances and the contract: what would draw something false is refused', () => {
-  refused('dayload', { limit: 900 }, /limit/);
+  refused('dayload', { shift: [8, 18] }, /shift/); // the peak lies outside the production hours
+  refused('dayload', { shift: [18, 6] }, /shift/);
+  refused('dayload', { shift: [3, 18] }, /shift/); // an hour at the base load is not production
   refused('dayload', { hours: [1, 2] }, /24/);
   assert.ok(texts('dayload').some((t) => t.includes('400 kW')) && texts('dayload').some((t) => t.includes('1.000 kW')));
   refused('hertz', { states: byShape.hertz.draw.states.map((s) => ({ ...s, hz: 50.05 })) }, /below 50 Hz/);

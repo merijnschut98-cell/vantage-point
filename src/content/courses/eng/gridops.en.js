@@ -201,6 +201,7 @@ export default {
         },
         {
           id: 'wait',
+          model: { id: 'eng.gridops.chain.wait', after: 0 },
           title: 'Where the flow breaks',
           teach: [
             'Where flow breaks: queues before work preparation, permits that take weeks to months, long delivery times for transformers and MV switchgear, waiting for a switching slot, rework when data or designs change.\n\nLook at waiting, not just working. Follow ten orders end to end and write down for each step how long it waited and how long it was worked on. Steps often run one after another that could run in parallel.',
@@ -229,7 +230,6 @@ export default {
         },
         {
           id: 'commission',
-          model: { id: 'eng.gridops.chain.commission', after: 0 },
           title: 'Commissioning and as-built records',
           teach: [
             'Commissioning closes the loop: tests such as an insulation test and a phase check (are the three phases in the right order?), protection settings, switching back in via the plan, and the as-built drawings into the GIS (the map-based register of the grid).\n\nSkip that last step and the next job starts on wrong data. A common failure: the job is “done” for the crew but stays open for months in the administration.',
@@ -1987,6 +1987,7 @@ export default {
         },
         {
           id: 'cycle',
+          model: { id: 'eng.gridops.cmbasics.cycle', after: 0 },
           title: 'The daily cycle',
           teach: [
             'The daily cycle: forecast for tomorrow, decide whether there is a shortfall, buy or call off flexibility, watch the load, and afterwards check whether the customer really delivered and settle.\n\nIt is work with deadlines: bids must be in on time, and a contract call-off must go out before an agreed time. A team that runs this smoothly can admit more customers to the same grid.',
@@ -2040,16 +2041,11 @@ export default {
           why: 'The grid is full for only a few hours a day. If a cold store or battery moves its use to another hour, new customers can still join in those five years. Congestion means a jam, as on the road. The bigger station is still needed.',
         },
         {
-          q: 'The congestion team of a grid operator goes through the same round for every day. Put the steps in order.',
-          kind: 'order',
-          items: [
-            'Make the forecast for tomorrow',
-            'Decide whether there is a shortfall',
-            'Buy or call off flexibility',
-            'On the day itself, watch the load: was enough bought?',
-            'Afterwards check whether the customer delivered and settle',
-          ],
-          why: 'Without a forecast you do not know whether there will be a shortfall, and without a shortfall you buy nothing. On the day itself the weather can disappoint, so you keep watching. You only pay when the measurement shows that the customer delivered.',
+          q: 'Last night a station was about to get too full. The grid operator’s team had paid customers to use less. Still the station went over its limit. What can have gone wrong? Choose all the correct answers.',
+          kind: 'all',
+          options: ['The evening was expected to be quieter than it was', 'The customers got their money later than promised', 'It got busier than expected, and the team did not adjust', 'More help had been bought than was needed', 'A customer delivered less than it had promised'],
+          answers: ['The evening was expected to be quieter than it was', 'It got busier than expected, and the team did not adjust', 'A customer delivered less than it had promised'],
+          why: 'If the forecast is too low, you buy too little help. If it gets busier, the team has to see that on the day itself. And if a customer does not deliver, a gap remains. Buying too much costs money, and paying late is annoying, but neither makes the station too full.',
         },
       ],
       practice: [
@@ -2260,7 +2256,6 @@ export default {
       parts: [
         {
           id: 'forecast',
-          model: { id: 'eng.gridops.cmdesk.forecast', after: 0 },
           title: 'The forecast',
           teach: [
             'The forecast is the start of everything: the expected load per station per quarter hour for tomorrow, from measured quarter-hour values, the weather, the day of the week and what customers have reported.\n\nToo low, and the station is overloaded; too high, and you pay for flexibility you did not need. A good desk measures every day how far off the forecast was, per station, and learns from it.',

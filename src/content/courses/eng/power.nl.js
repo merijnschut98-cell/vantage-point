@@ -178,6 +178,7 @@ export default {
       parts: [
         {
           id: 'profile',
+          model: { id: 'eng.power.energy.profile', after: 0 },
           title: 'Het belastingprofiel',
           teach: [
             'Begin met het belastingprofiel: het elektriciteitsverbruik per kwartier over een paar weken, uit de meter van de aansluiting of de eigen meters. Drie dingen springen eruit: de basislast, het vermogen als er niks gemaakt wordt; de pieken; en hoe het verbruik met de output meebeweegt.\n\nDe basislast is vaak verrassend hoog, en een deel ervan is te vermijden: compressoren die lekken voeden, afzuiging, verwarming en machines die stationair draaien.',
@@ -192,7 +193,6 @@ export default {
         },
         {
           id: 'peak',
-          model: { id: 'eng.power.energy.peak', after: 0 },
           title: 'Piekvermogen en kWh',
           teach: [
             'Energie (kWh) en piekvermogen (kW) worden apart betaald. In Nederland betalen grotere aansluitingen de netbeheerder, het bedrijf dat de lokale kabels beheert, voor het gecontracteerd transportvermogen: het maximale aantal kW dat voor de aansluiting is afgesproken. Daarnaast betalen ze voor de maandpiek, het hoogste kwartier van elke maand.\n\nEén onhandig kwartier, maandagochtend alle grote machines tegelijk aan, kan die kosten voor de hele maand bepalen.',
@@ -331,6 +331,7 @@ export default {
       parts: [
         {
           id: 'triangle',
+          model: { id: 'eng.power.reactive.triangle', after: 0 },
           title: 'Drie soorten vermogen',
           teach: [
             'Achter één meter zitten drie soorten vermogen. Werkelijk vermogen (active power), in kW, doet het werk. Blindvermogen, in kvar (kilovoltampère reactief), gaat alleen heen en weer om de magnetische velden van motoren en transformatoren op te bouwen. Schijnbaar vermogen (apparent power), in kVA, is wat kabels en transformatoren moeten dragen.\n\nSamen vormen ze een rechthoekige driehoek: kVA² = kW² + kvar². De arbeidsfactor is kW / kVA. Bij 0,8 vraagt 100 kW 125 kVA, waarvan 75 kvar blind.',
@@ -345,7 +346,6 @@ export default {
         },
         {
           id: 'causes',
-          model: { id: 'eng.power.reactive.causes', after: 0 },
           title: 'Waar een lage factor vandaan komt',
           teach: [
             'Een lage arbeidsfactor komt van licht belaste asynchrone motoren, bijna lege transformatoren, lasapparaten en oudere verlichting. Een gewone frequentieregelaar trekt bij 50 Hz weinig blindstroom, maar zijn pulserende stroom verlaagt de totale arbeidsfactor via harmonischen, vervormde golven (het volgende niveau van het onderwerp aandrijvingen).\n\nWat je ziet: een fabriek waar de kVA op de hoofdmeter flink boven de kW ligt, en een transformator die warm loopt terwijl de kW bescheiden lijken.',
@@ -443,13 +443,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Op een meter in de schakelkast staan drie eenheden voor vermogen. Wat vertelt elke eenheid je?',
+          q: 'Drie mensen in een fabriek willen elk iets anders weten over het vermogen. Naar welke eenheid op de meter kijken ze?',
           kind: 'match',
-          pairs: [
-            ['kW', 'Het vermogen dat echt werk doet, zoals draaien of verwarmen'],
-            ['kvar', 'Het vermogen dat heen en weer gaat voor magneetvelden'],
-            ['kVA', 'Het totaal dat door kabels en transformator moet'],
-          ],
+          pairs: [['Een productieleider: hoeveel zetten onze machines echt om in werk?', 'kW'], ['Een elektricien: hoeveel gaat er alleen heen en weer?', 'kvar'], ['Een ontwerper: hoe zwaar moeten de kabel en de transformator zijn?', 'kVA']],
           why: 'Denk aan een glas bier: het bier is kW, het schuim kvar en het hele glas kVA. Je betaalt vooral voor het bier, maar het glas moet groot genoeg zijn voor allebei. Hoe meer bier in het glas, hoe hoger de arbeidsfactor. (Precies optellen mag je ze niet: het is een driehoek.)',
         },
       ],
@@ -515,6 +511,7 @@ export default {
         },
         {
           id: 'baseline',
+          model: { id: 'eng.power.baseline.baseline', after: 0 },
           title: 'De energiebaseline',
           teach: [
             'De energiebaseline is dat model voor een referentieperiode. Voor elke latere maand voorspelt het hoeveel energie de fabriek onder de omstandigheden van die maand zou hebben gebruikt. De besparing is het voorspelde verbruik min het werkelijke: vermeden energie.\n\nDat werkt alleen als het model past. Praktijkmensen kijken hoe goed het de referentiedata verklaart, en velen willen een R² (het deel van de variatie dat het model verklaart) van ruwweg 0,75 of meer voordat ze erop vertrouwen.',
@@ -529,7 +526,6 @@ export default {
         },
         {
           id: 'mv',
-          model: { id: 'eng.power.baseline.mv', after: 0 },
           title: 'Meten en verifiëren',
           teach: [
             'Meten en verifiëren (M&V) is de methode om een besparing aan te tonen. Het IPMVP-protocol kent vier opties: A meet de belangrijkste parameter en schat de rest; B meet alles bij het project, met een eigen tussenmeter (submeter); C gebruikt de hoofdmeter van de locatie; D gebruikt een gekalibreerde simulatie.\n\nOptie C werkt alleen als de besparing boven de normale ruis van de meter uitsteekt, vaak genoemd: meer dan zo’n 10% van het verbruik. Verandert de fabriek, komt er een lijn bij, dan krijgt de baseline een vastgelegde correctie.',
@@ -566,10 +562,15 @@ export default {
       said: 'Wat energiemanagers zeggen: “De kWh per ton ging omhoog, dus de directie denkt dat we gefaald hebben. Zet het tegen de baseline en we hebben acht procent bespaard.”',
       recall: [
         {
-          q: 'Een fabriek wil weten hoeveel energie ze in een maand bespaarde. Ze vergelijkt het verbruik met een baseline: een voorspelling op basis van een eerdere periode. Hoe is die voorspelling opgebouwd?',
-          options: ['Een vast deel, plus een deel dat meegroeit met de productie', 'Het verbruik van dezelfde maand een jaar eerder', 'Het gemiddelde verbruik per ton van het referentiejaar maal de productie', 'De kWh van de maand ervoor, gecorrigeerd voor de buitentemperatuur'],
-          answer: 'Een vast deel, plus een deel dat meegroeit met de productie',
-          why: 'Verlichting, lekken en stand-by lopen door, ook als er niets gemaakt wordt: dat is het vaste deel. De rest groeit mee met de productie. Met een gemiddelde per ton voorspel je in een rustige maand te weinig, want het vaste deel wordt niet kleiner. De besparing is de voorspelling min het echte verbruik.',
+          q: 'Een fabriek kreeg zuinige koeling. In mei gebruikte ze 640 MWh, meer dan de 600 in april. De baseline voorspelde voor mei, met de productie van die maand, 700 MWh. Wat leverde de koeling in mei op?',
+          options: [
+            '60 MWh: er was 700 verwacht en er werd 640 gebruikt',
+            'Niets: het verbruik ging met 40 MWh omhoog',
+            '100 MWh: de voorspelling lag zoveel boven april',
+            'Onbekend: daarvoor heb je mei van vorig jaar nodig',
+          ],
+          answer: '60 MWh: er was 700 verwacht en er werd 640 gebruikt',
+          why: 'De besparing is de voorspelling min het echte verbruik: 700 min 640. In mei is meer gemaakt dan in april, dus zonder de nieuwe koeling was het verbruik nog hoger geweest. April zegt daarom weinig, en mei van vorig jaar ook: toen was de productie weer anders. Vraag wel of er in mei verder niets veranderde.',
         },
         {
           q: 'In een maand met weinig productie steeg het energieverbruik per ton. De instellingen, het aantal starts en het weer waren hetzelfde als de maand ervoor. Wat is de waarschijnlijkste reden?',
@@ -676,7 +677,7 @@ export default {
           model: { id: 'eng.power.motors.torque', after: 0 },
           title: 'Koppel en vermogen',
           teach: [
-            'Koppel (torque) en vermogen hangen samen via het toerental: vermogen (kW) = koppel (Nm) × toerental (tpm) / 9.550. Een motor van 15 kW op 1.460 toeren levert zo’n 98 Nm. Een tandwielkast verlaagt het toerental en verhoogt het koppel met dezelfde verhouding, min zijn verliezen.\n\nEen motor die duidelijk langzamer draait dan het toerental op zijn typeplaatje, draagt meer dan zijn nominale belasting.',
+            'Koppel (torque) en vermogen hangen samen via het toerental: vermogen (kW) = koppel (Nm) × toerental (tpm) / 9.550. Een motor van 15 kW op 1.460 toeren levert zo’n 98 Nm. Een tandwielkast verlaagt het toerental en verhoogt het koppel met dezelfde verhouding, min zijn verliezen.\n\nHoeveel koppel een motor geeft, hangt af van zijn toerental: uit stilstand het aanloopkoppel, onderweg een hoogste waarde en bij het synchrone toerental niets. Een motor die duidelijk langzamer draait dan het toerental op zijn typeplaatje, draagt meer dan zijn nominale belasting.',
           ],
           why: [
             'Vermogen is kracht maal snelheid, en bij een draaiende as is dat koppel maal toerental. Een tandwielkast ruilt het ene tegen het andere: draait de uitgaande as langzamer, dan kan hij harder duwen, want er kan geen vermogen bij komen.',

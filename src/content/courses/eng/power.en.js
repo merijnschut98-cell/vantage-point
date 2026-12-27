@@ -176,6 +176,7 @@ export default {
       parts: [
         {
           id: 'profile',
+          model: { id: 'eng.power.energy.profile', after: 0 },
           title: 'The load profile',
           teach: [
             'Start with the load profile: electricity use per 15 minutes over a few weeks, from the connection’s meter or the plant’s own meters. Three things stand out: the base load, the power drawn when nothing is produced; the peaks; and how use moves with output.\n\nThe base load is often surprisingly high, and part of it is avoidable: compressors feeding leaks, extraction fans, heaters and idling machines.',
@@ -190,7 +191,6 @@ export default {
         },
         {
           id: 'peak',
-          model: { id: 'eng.power.energy.peak', after: 0 },
           title: 'Peak power and kWh',
           teach: [
             'Energy (kWh) and peak power (kW) are paid differently. In the Netherlands, larger connections pay the grid operator, the company that runs the local cables, for the contracted transport capacity: the maximum kW agreed for the connection. They also pay for the monthly peak, the highest quarter-hour of each month.\n\nOne careless quarter-hour, every big machine starting at once on Monday morning, can set that charge for the whole month.',
@@ -329,6 +329,7 @@ export default {
       parts: [
         {
           id: 'triangle',
+          model: { id: 'eng.power.reactive.triangle', after: 0 },
           title: 'Three kinds of power',
           teach: [
             'Three kinds of power sit behind one meter. Active power, in kW, does the work. Reactive power, in kvar (kilovolt-ampere reactive), only flows back and forth to build the magnetic fields of motors and transformers. Apparent power, in kVA, is what cables and transformers must carry.\n\nThey form a right-angled triangle: kVA² = kW² + kvar². The power factor is kW / kVA. At 0.8, 100 kW needs 125 kVA, of which 75 kvar is reactive.',
@@ -343,7 +344,6 @@ export default {
         },
         {
           id: 'causes',
-          model: { id: 'eng.power.reactive.causes', after: 0 },
           title: 'Where a low factor comes from',
           teach: [
             'Low power factor comes from lightly loaded induction motors, transformers running almost empty, welding sets and older lighting. A standard VFD draws little reactive current at 50 Hz, but its pulsed current lowers the total power factor through harmonics, distorted waves (the next level of the drives topic).\n\nWhat you see: a plant where the kVA on the main meter is well above the kW, and a transformer that runs warm while the kW look modest.',
@@ -441,13 +441,9 @@ export default {
       ],
       practice: [
         {
-          q: 'A meter in the switchboard shows three units of power. What does each unit tell you?',
+          q: 'Three people in a plant each want to know something else about the power. Which unit on the meter do they look at?',
           kind: 'match',
-          pairs: [
-            ['kW', 'The power that really does work, such as turning or heating'],
-            ['kvar', 'The power that goes back and forth for magnetic fields'],
-            ['kVA', 'The total that has to pass through cables and transformer'],
-          ],
+          pairs: [['A production manager: how much do our machines really turn into work?', 'kW'], ['An electrician: how much only goes back and forth?', 'kvar'], ['A designer: how heavy must the cable and the transformer be?', 'kVA']],
           why: 'Think of a glass of beer: the beer is kW, the foam kvar and the whole glass kVA. You pay mainly for the beer, but the glass must be large enough for both. The more beer in the glass, the higher the power factor. (You cannot simply add them up: it is a triangle.)',
         },
       ],
@@ -513,6 +509,7 @@ export default {
         },
         {
           id: 'baseline',
+          model: { id: 'eng.power.baseline.baseline', after: 0 },
           title: 'The energy baseline',
           teach: [
             'The energy baseline is that model for a reference period. For each later month it predicts the energy the plant would have used under that month’s conditions. The saving is the predicted energy minus the actual: avoided energy.\n\nIt only works if the model fits. Practitioners check how well it explains the reference data, and many want an R² (the share of the variation the model explains) of roughly 0.75 or more before trusting it.',
@@ -527,7 +524,6 @@ export default {
         },
         {
           id: 'mv',
-          model: { id: 'eng.power.baseline.mv', after: 0 },
           title: 'Measurement and verification',
           teach: [
             'Measurement and verification (M&V) is the method for proving a saving. The IPMVP protocol gives four options: A measures the key parameter and estimates the rest; B measures everything at the project, with its own submeter; C uses the whole-site meter; D uses a calibrated simulation.\n\nOption C only works when the saving stands out from the meter’s normal noise, often quoted as above about 10% of site use. When the plant changes, add a line, the baseline gets a documented adjustment.',
@@ -564,10 +560,15 @@ export default {
       said: 'What energy managers say: “kWh per tonne went up, so the board thinks we failed. Run it against the baseline and we saved eight percent.”',
       recall: [
         {
-          q: 'A plant wants to know how much energy it saved in a month. It compares the use with a baseline: a prediction based on an earlier period. How is that prediction built up?',
-          options: ['A fixed part, plus a part that grows along with the output', 'The use of the same month a year earlier', 'The average use per tonne of the reference year times the output', 'The kWh of the month before, corrected for outdoor temperature'],
-          answer: 'A fixed part, plus a part that grows along with the output',
-          why: 'Lighting, leaks and standby carry on even when nothing is made: that is the fixed part. The rest grows with output. With an average per tonne you predict too little in a quiet month, because the fixed part does not shrink. The saving is the prediction minus the real use.',
+          q: 'A plant got efficient cooling. In May it used 640 MWh, more than the 600 in April. For May, with that month’s output, the baseline predicted 700 MWh. What did the cooling bring in May?',
+          options: [
+            '60 MWh: 700 was expected and 640 was used',
+            'Nothing: the use went up by 40 MWh',
+            '100 MWh: the prediction was that much above April',
+            'Unknown: for that you need May of last year',
+          ],
+          answer: '60 MWh: 700 was expected and 640 was used',
+          why: 'The saving is the prediction minus the real use: 700 minus 640. More was made in May than in April, so without the new cooling the use would have been higher still. That is why April says little, and May of last year too: output was different again then. Do ask whether nothing else changed in May.',
         },
         {
           q: 'In a month with low output the energy use per tonne rose. The settings, the number of starts and the weather were the same as the month before. What is the most likely reason?',
@@ -674,7 +675,7 @@ export default {
           model: { id: 'eng.power.motors.torque', after: 0 },
           title: 'Torque and power',
           teach: [
-            'Torque and power are linked by speed: power (kW) = torque (Nm) × speed (rpm) / 9,550. A 15 kW motor at 1,460 rpm delivers about 98 Nm. A gearbox lowers the speed and raises the torque by the same ratio, minus its losses.\n\nA motor that runs clearly slower than its nameplate speed is carrying more than its rated load.',
+            'Torque and power are linked by speed: power (kW) = torque (Nm) × speed (rpm) / 9,550. A 15 kW motor at 1,460 rpm delivers about 98 Nm. A gearbox lowers the speed and raises the torque by the same ratio, minus its losses.\n\nHow much torque a motor gives depends on its speed: the starting torque from standstill, a highest value on the way up and nothing at synchronous speed. A motor that runs clearly slower than its nameplate speed is carrying more than its rated load.',
           ],
           why: [
             'Power is force times speed, and for a rotating shaft that is torque times speed. A gearbox swaps one for the other: if the output shaft turns slower, it can push harder, because no power can be added.',

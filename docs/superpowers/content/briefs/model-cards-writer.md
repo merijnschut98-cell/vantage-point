@@ -398,6 +398,6 @@ All labels are `{nl, en}`; numbers are plain numbers and the drawing writes them
 | `hertz` | `states` (three of `{use, make, hz, note}`: low, 50, high) | a frequency that does not follow from use and make |
 | `powertri` | `kw`, `pf` (0.5 to 0.95), `work`, `magnet`, `cable`, `factor`; kvar and kVA are worked out | |
 | `baseline` | `months` (4 or more `[output, energy]`), `after`, `xMax`, `yMax`, `line`, `fixed`, `gain`, `before`, `later`, `x`, `y`; the line is least squares | a falling line; the month after not below it |
-| `dayload` | `hours` (24, in kW), `limit`, `limitName`, `base`, `peak`, `y` | a peak above the limit |
+| `dayload` | `hours` (24, in kW), `shift` (from and to, in hours), `making`, `base`, `peak`, `y`; base and peak are worked out | a peak outside the shift; an hour in it at the base load |
 | `torque` | `sync`, `rated` (turns), `top`, `start` (times nominal), `startName`, `topName`, `point`, `load`, `x`, `y`; the curve follows from these | rated not just below sync; top not above start |
 | `waves` | `small` (two `{times, amp}`), `names` (first, the two, the sum) | other than two smaller, faster waves |

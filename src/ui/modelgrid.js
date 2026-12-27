@@ -190,18 +190,21 @@ export function baseline(m, L) {
   return [out, y0 + 56];
 }
 
-// The load of one day, hour by hour: the base that is always there, the highest hour and the agreed limit above it.
+// The load of one day, hour by hour: the base that is always there, the highest hour and the hours of production above it.
 export function dayload(m, L) {
-  const { hours, limit } = m;
+  const { hours, shift: [on, off] } = m;
   need(hours.length === 24, 'hours: 24');
   const [base, peak] = [Math.min(...hours), Math.max(...hours)];
-  need(base > 0 && peak <= limit, 'limit: the peak stays at or under it');
+  need(base > 0 && on < off && hours.indexOf(peak) >= on && hours.indexOf(peak) < off && hours.slice(on, off).every((v) => v > base), 'shift: from and to, with the peak in it and no hour at the base load');
   const [x0, x1, y0] = [8, 292, 270];
-  const top = limit * 1.12;
+  const top = peak * 1.28;
   const X = (h) => x0 + ((x1 - x0) * h) / 24;
   const Y = (v) => y0 - (224 * v) / top;
   const out = [rect(x0, Y(base), x1 - x0, y0 - Y(base), 'mc-zone', 0), line(x0, y0, x1, y0, 'mc-axis')];
-  out.push(line(x0, Y(limit), x1, Y(limit), 'mc-lost'), ...bold(x1, Y(limit) - 12, `${L(m.agreed)}: ${num(limit, L)} kW`, { anchor: 'end', width: 290 }));
+  // the hours in which something is made, as a bar over the day
+  const y = Y(peak) - 26;
+  for (const h of [on, off]) out.push(line(X(h), y - 5, X(h), y + 5, 'mc-axis'));
+  out.push(line(X(on), y, X(off), y, 'mc-axis'), ...bold((X(on) + X(off)) / 2, y - 14, L(m.making), { width: 160 }));
   out.push(trace(hours.flatMap((v, h) => [[X(h), Y(v)], [X(h + 1), Y(v)]]), 'mc-curve'));
   const at = hours.indexOf(peak);
   out.push(dot(X(at + 0.5), Y(peak), 5, 'mc-dot-on'), ...bold(X(at + 1) + 4, Y(peak) - 2, `${L(m.peak)}: ${num(peak, L)} kW`, { anchor: 'start', width: 290 - X(at + 1) }));

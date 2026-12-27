@@ -5,23 +5,23 @@ const L = (nl, en) => ({ nl, en });
 const P = (nlTerm, enTerm, nl, en) => [L(nlTerm, enTerm), L(nl, en)];
 
 export default {
-  'eng.power.energy.peak': {
+  'eng.power.energy.profile': {
     shape: 'dayload',
     name: L('Het belastingprofiel van een dag', 'The load profile of a day'),
     // https://www.osti.gov/servlets/purl/985909 (Price, LBNL, 2010): base load and peak load in a load shape
     source: 'https://www.osti.gov/servlets/purl/985909',
     by: L('Een gewone meetgrafiek; de begrippen onder meer bij Price (2010)', 'An ordinary meter chart; terms as used by Price (2010), among others'),
-    alt: L('Een dag per uur: een nachtelijke basislast, een piek in de ochtend en daarboven een stippellijn voor het afgesproken vermogen.', 'A day by the hour: a base load at night, a peak in the morning and above it a dashed line for the agreed power.'),
+    alt: L('Een dag per uur: ’s nachts een lage, vlakke basislast, een piek bij het opstarten en overdag een hoger verbruik zolang er productie is.', 'A day by the hour: a low, flat base load at night, a peak at start-up and higher use in the daytime while there is production.'),
     draw: {
-      hours: [400, 400, 400, 400, 400, 400, 600, 1000, 850, 850, 850, 850, 800, 850, 850, 850, 850, 700, 500, 400, 400, 400, 400, 400], limit: 1200,
-      base: L('basislast', 'base load'), peak: L('piek', 'peak'), agreed: L('afgesproken vermogen', 'agreed power'), y: L('vermogen', 'power'),
+      hours: [400, 400, 400, 400, 400, 400, 600, 1000, 850, 850, 850, 850, 800, 850, 850, 850, 850, 700, 500, 400, 400, 400, 400, 400], shift: [6, 18],
+      base: L('basislast', 'base load'), peak: L('piek', 'peak'), making: L('productie', 'production'), y: L('vermogen', 'power'),
     },
     parts: [
-      P('Basislast', 'Base load', 'Dit vermogen loopt altijd door, ook ’s nachts als er niets wordt gemaakt.', 'This power keeps running, also at night when nothing is being made.'),
+      P('Basislast', 'Base load', 'Dit vermogen loopt dag en nacht door, ook als er niets wordt gemaakt. Een deel kan vaak uit.', 'This power runs day and night, also when nothing is made. Part of it can often go off.'),
       P('Piek', 'Peak', 'Het hoogste moment van de dag. Hier valt het ’s ochtends, bij het opstarten.', 'The highest moment of the day. Here it falls in the morning, at start-up.'),
-      P('Afgesproken vermogen', 'Agreed power', 'De stippellijn is wat met de netbeheerder is afgesproken. De piek hoort eronder te blijven.', 'The dashed line is what was agreed with the grid operator. The peak should stay below it.'),
+      P('Productie', 'Production', 'Wat boven de basislast ligt, hoort met de productie mee te bewegen. Zo niet, vraag dan waarom.', 'The part above the base load should move with production. If it does not, ask why.'),
     ],
-    work: L('Een productieleider wil alle ovens om zeven uur tegelijk aanzetten. Jij tekent wat dat met de piek doet en vraagt of een deel een uur later kan.', 'A production manager wants to start all ovens at seven at once. You draw what that does to the peak and ask whether some can start an hour later.'),
+    work: L('Een fabriek geeft je alleen haar verbruik per maand. Jij vraagt om de meting per kwartier van een paar weken, want in een maandtotaal zie je geen basislast en geen piek.', 'A plant only gives you its use per month. You ask for the readings per 15 minutes over a few weeks, because a monthly total shows no base load and no peak.'),
   },
 
   'eng.power.energy.order': {
@@ -48,7 +48,7 @@ export default {
     work: L('Iemand wil een nieuwe, zuinige afzuiging kopen. Jij vraagt eerst of de oude uit kan als niemand werkt, en of hij niet harder draait dan nodig.', 'Someone wants to buy a new efficient extractor. You first ask whether the old one can be off when nobody works, and whether it runs harder than needed.'),
   },
 
-  'eng.power.reactive.causes': {
+  'eng.power.reactive.triangle': {
     shape: 'powertri',
     name: L('De vermogensdriehoek', 'The power triangle'),
     // https://en.wikipedia.org/wiki/AC_power : the sides of the power triangle
@@ -61,15 +61,15 @@ export default {
       factor: L('arbeidsfactor', 'power factor'),
     },
     parts: [
-      P('kW', 'kW', 'Dit werkelijk vermogen draait motoren en geeft warmte. Daar heb je iets aan.', 'This active power turns motors and gives heat. It is what you benefit from.'),
-      P('kvar', 'kvar', 'Blindvermogen doet geen werk. Het gaat heen en weer om magnetische velden op te bouwen.', 'Reactive power does no work. It goes to and fro to build up magnetic fields.'),
-      P('kVA', 'kVA', 'Dit schijnbaar vermogen moet door de kabel en de transformator.', 'This apparent power is what goes through the cable and the transformer.'),
+      P('kW', 'kW', 'Dit is het werkelijk vermogen. Het doet het werk: motoren draaien, ovens verwarmen.', 'This is the active power. It does the work: turning motors, heating ovens.'),
+      P('kvar', 'kvar', 'Dit is het blindvermogen. Het gaat heen en weer voor de magneetvelden in motoren en transformatoren.', 'This is the reactive power. It goes to and fro for the magnetic fields in motors and transformers.'),
+      P('kVA', 'kVA', 'Dit schijnbaar vermogen moet door de kabel en de transformator. Het is minder dan 80 plus 60.', 'This apparent power goes through the cable and the transformer. It is less than 80 plus 60.'),
       P('Arbeidsfactor', 'Power factor', 'Dat is kW gedeeld door kVA. Hoe lager de staande zijde, hoe dichter bij 1.', 'This is kW divided by kVA. The shorter the upright side, the closer to 1.'),
     ],
-    work: L('Een machinebouwer vraagt 80 kW bij een arbeidsfactor van 0,8. Jij vraagt of de kabel en de transformator 100 kVA aankunnen, niet alleen 80.', 'A machine builder asks for 80 kW at a power factor of 0.8. You ask whether the cable and transformer can take 100 kVA, not just 80.'),
+    work: L('Een leverancier zegt dat zijn machine 80 kW vraagt. Jij vraagt ook naar de arbeidsfactor. Is die 0,8, dan kiest de elektrotechnisch ontwerper de kabel op 100 kVA.', 'A supplier says his machine needs 80 kW. You also ask for the power factor. If it is 0.8, the electrical designer chooses the cable for 100 kVA.'),
   },
 
-  'eng.power.baseline.mv': {
+  'eng.power.baseline.baseline': {
     shape: 'baseline',
     name: L('De energiebaseline', 'The energy baseline'),
     // DOE Better Plants, Energy Intensity Baselining and Tracking Guidance (2020): a regression line over the base year,
@@ -78,16 +78,16 @@ export default {
     by: L('De werkwijze staat onder meer in een gids van het Amerikaanse ministerie van Energie (2020)', 'The method is set out in a US Department of Energy guide (2020), among others'),
     alt: L('Stippen per maand met een rechte lijn erdoor. Een maand na het project ligt onder de lijn; het gat is de besparing.', 'A dot for each month with a straight line through them. A month after the project lies below the line; the gap is the saving.'),
     draw: {
-      months: [[500, 505], [600, 535], [700, 585], [800, 615], [900, 665], [1000, 700]], after: [800, 540], xMax: 1200, yMax: 900,
+      months: [[480, 505], [530, 460], [590, 550], [640, 585], [690, 545], [740, 625], [780, 585], [830, 670], [880, 620], [930, 700], [980, 655], [1040, 740]], after: [860, 530], xMax: 1200, yMax: 900,
       saving: L('besparing', 'saving'), line: L('baseline', 'baseline'), fixed: L('vast deel', 'fixed part'),
       x: L('productie (ton)', 'production (tonnes)'), y: L('energie (MWh)', 'energy (MWh)'), before: L('maanden vooraf', 'months before'), afterName: L('maand erna', 'month after'),
     },
     parts: [
-      P('De stippen', 'The dots', 'Dit zijn de maanden vooraf: productie (ton) opzij, energie (MWh) omhoog.', 'These are the months before: production (tonnes) across, energy (MWh) up.'),
-      P('De lijn', 'The line', 'Dit is de baseline. Het vaste deel verbruik je ook zonder productie.', 'This is the baseline. You use the fixed part even without production.'),
-      P('De maand erna', 'The month after', 'Het gat tussen de lijn en de gekleurde stip is de besparing.', 'The gap between the line and the coloured dot is the saving.'),
+      P('De stippen', 'The dots', 'Dit zijn de maanden vooraf. Opzij staat de productie (ton), omhoog de energie (MWh).', 'These are the months before. Production (tonnes) runs across, energy (MWh) runs up.'),
+      P('De lijn', 'The line', 'De baseline loopt midden door de stippen. Hij begint niet bij nul: het vaste deel verbruik je altijd.', 'The baseline runs through the dots. It does not start at zero: you always use the fixed part.'),
+      P('De maand erna', 'The month after', 'De lijn zegt wat deze productie vroeger had gekost. Het gat tot de gekleurde stip is de besparing.', 'The line says what this production used to take. The gap to the coloured dot is the saving.'),
     ],
-    work: L('De directie zegt dat de nieuwe oven niets bespaart, want de rekening bleef gelijk. Jij zet die maand bij de lijn: misschien is er meer gemaakt.', 'Management says the new oven saves nothing, since the bill stayed the same. You plot that month against the line: perhaps more was made.'),
+    work: L('Een leverancier claimt 3% besparing. Jij kijkt naar de stippen van vóór het project. Liggen die zelf al 10% van de lijn, dan kan 3% toeval zijn: vraag om meer maanden.', 'A supplier claims a 3% saving. You look at the dots from before the project. If those already lie 10% off the line, 3% may be chance: ask for more months.'),
   },
 
   'eng.power.motorpolicy.lcc': {
@@ -108,11 +108,11 @@ export default {
       over: L('boven water', 'above water'), under: L('onder water', 'under water'),
     },
     parts: [
-      P('Aanschafprijs', 'Purchase price', 'Boven water staat wat je ziet: de prijs op de offerte.', 'Above water is what you see: the price on the quote.'),
-      P('Energie', 'Energy', 'Stroom is meestal veruit de grootste post, vaak 90% of meer van de levensduurkosten.', 'Electricity is usually by far the largest cost, often 90% or more of life-cycle cost.'),
-      P('Onderhoud en stilstand', 'Maintenance and downtime', 'Reparaties en herwikkelen, stilstand en afvoer horen er ook bij.', 'Repairs and rewinding, downtime and disposal count as well.'),
+      P('Aanschafprijs', 'Purchase price', 'Boven water zit alleen wat je ziet: de prijs op de offerte.', 'Above water is only what you see: the price on the quote.'),
+      P('Energie', 'Energy', 'Bij een motor die het grootste deel van het jaar draait, is stroom vaak 90% of meer.', 'For a motor that runs most of the year, electricity is often 90% or more.'),
+      P('Onderhoud en stilstand', 'Maintenance and downtime', 'Repareren en herwikkelen, stilstand en afvoer zijn meestal kleinere posten, maar tellen ook mee.', 'Repairs and rewinding, downtime and disposal are usually smaller, but count as well.'),
     ],
-    work: L('Inkoop vergelijkt twee offertes alleen op prijs. Jij vraagt bij elke offerte ook het rendement, want dat bepaalt de stroomrekening onder water.', 'Purchasing compares two quotes on price alone. You ask for the efficiency with each quote too, because it sets the power bill under water.'),
+    work: L('Inkoop vergelijkt twee offertes alleen op prijs. Jij vraagt ook naar het rendement en de draaiuren, want samen bepalen die de stroomrekening onder water.', 'Purchasing compares two quotes on price alone. You also ask for the efficiency and the running hours, because together they set the power bill under water.'),
   },
 
   'eng.power.motors.torque': {
@@ -129,9 +129,9 @@ export default {
       load: L('wat de ventilator vraagt', 'what the fan asks'), x: L('toerental', 'speed'), y: L('koppel', 'torque'),
     },
     parts: [
-      P('Aanloopkoppel', 'Starting torque', 'Zo hard trekt de motor uit stilstand. Vraagt de last meer, dan komt hij niet op gang.', 'This is the pull from standstill. If the load asks more, the motor does not get going.'),
-      P('Maximaal koppel', 'Maximum torque', 'Meer kan de motor niet leveren, hier 2,7 keer wat hij langdurig mag leveren.', 'The motor cannot give more, here 2.7 times what it may give continuously.'),
-      P('Werkpunt', 'Working point', 'Hier kruist de motorlijn wat de ventilator vraagt, iets onder 1.500 toeren.', 'Here the motor line crosses what the fan asks, a little below 1,500 turns.'),
+      P('Aanloopkoppel', 'Starting torque', 'Dit is het koppel uit stilstand. Vraagt de machine meer, dan komt de motor niet op gang.', 'This is the torque from standstill. If the machine asks more, the motor does not get going.'),
+      P('Maximaal koppel', 'Maximum torque', 'Hier 2,7 keer het nominale koppel. Vraagt de machine meer, dan valt de motor stil.', 'Here 2.7 times the rated torque. If the machine asks more, the motor stalls.'),
+      P('Werkpunt', 'Working point', 'Hier geeft de motor precies wat de ventilator vraagt. Het verschil met 1.500 toeren is de slip.', 'Here the motor gives exactly what the fan asks. The difference with 1,500 rpm is the slip.'),
     ],
     work: L('Een monteur zegt dat een volle molen niet aanloopt. Jij vraagt of die molen bij stilstand meer koppel vraagt dan het aanloopkoppel van de motor.', 'A technician says a full mill will not start. You ask whether the mill needs more torque at standstill than the starting torque of the motor.'),
   },
@@ -150,10 +150,10 @@ export default {
     },
     parts: [
       P('De gladde golf', 'The smooth wave', 'Zo loopt de stroom bij een gewone verwarming: rustig heen en weer, 50 keer per seconde.', 'This is how current flows into a plain heater: calmly to and fro, 50 times a second.'),
-      P('De kleine golven', 'The small waves', 'De 5e op 250 Hz en de 7e op 350 Hz: veel kleiner en sneller.', 'The 5th at 250 Hz and the 7th at 350 Hz: much smaller and faster.'),
-      P('Samen', 'Together', 'Tel je ze op elk moment op, dan krijg je een golf met twee bulten.', 'Add them at every moment and you get a wave with two humps.'),
+      P('De kleine golven', 'The small waves', 'Dit zijn de harmonischen. De 5e gaat vijf keer zo snel als 50 Hz, de 7e zeven keer.', 'These are the harmonics. The 5th goes five times as fast as 50 Hz, the 7th seven times.'),
+      P('Samen', 'Together', 'Tel de drie golven op. Dan krijg je ongeveer de stroom die een regelaar trekt, met twee bulten.', 'Add up the three waves. You get roughly the current a drive draws, with two humps.'),
       P('De rest', 'The rest', 'Een echte regelaar heeft er nog meer, zoals de 11e en 13e.', 'A real drive has more, such as the 11th and 13th.'),
     ],
-    work: L('Op een meting zie je een golf met twee bulten. Jij vraagt welke regelaars op die kabel zitten en of ze een smoorspoel hebben.', 'A measurement shows a wave with two humps. You ask which drives are on that cable and whether they have a choke.'),
+    work: L('Een elektricien laat een meting zien van een golf met twee bulten. Jij vraagt welke regelaars op die kabel zitten, en of ze een smoorspoel hebben die de golf gladder maakt.', 'An electrician shows a measurement of a wave with two humps. You ask which drives are on that cable, and whether they have a choke that makes the wave smoother.'),
   },
 };
