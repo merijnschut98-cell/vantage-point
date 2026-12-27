@@ -80,7 +80,7 @@ export function renderPiece(app, { moduleId } = {}, root) {
   const host = h('div', { class: 'fc' });
   const rateCard = h('section', { class: 'card spoken-rate', tabindex: '-1', 'aria-label': t('spokenRateName') }, host,
     h('div', { class: 'reel-row' }, arrow('prev', () => pager.prev())));
-  dropEarlyTaps(rateCard, () => turnedAt);
+  dropEarlyTaps(host, () => turnedAt); // only what turned: the arrow did not move
   const turn = (face) => {
     turning = true;
     turnedAt = Date.now();

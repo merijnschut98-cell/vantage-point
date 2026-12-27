@@ -350,6 +350,17 @@ const onePrimary = async (pg, where) => {
   if (n !== 1) throw new Error(`${where}: ${n} visible .btn-primary, expected 1`);
 };
 
+// The situation is a few cards (ui/situation.js): only the card on top can be tapped.
+const SIT = '.screen.situation .reel-card:not([aria-hidden])';
+const sitPause = () => page.waitForTimeout(700); // the card lies still, and what turned takes a tap
+const sitNext = async () => { await page.locator(`${SIT} .reel-next`).click(); await sitPause(); };
+const sitFill = async (sel, text) => page.locator(`${SIT} ${sel}`).fill(text);
+const sitSend = async () => page.locator(`${SIT} .btn-primary`).click();
+const sitTick = async (...list) => { await page.locator(`${SIT} .sit-rubric .btn`).first().waitFor(); await sitPause(); for (const i of list) await page.locator(`${SIT} .sit-rubric .btn`).nth(i).click(); };
+const sitPrimaries = async (where, want = 1) => {
+  const n = await page.locator(`${SIT} .btn-primary:visible`).count();
+  if (n !== want) throw new Error(`${where}: ${n} filled buttons on the card, expected ${want}`);
+};
 // The module page (24 Dec): the next lesson is a card, so nothing is filled there (the look back sheet has its own button).
 const noPrimary = async (pg, where) => {
   const n = await pg.locator('.btn-primary:visible').count();
@@ -580,8 +591,10 @@ await step('one filled button per screen: speaking home, course home, every less
   await playLesson(page, 'eng', 'flow', 'eng.flow.oee', { onScreen: (where) => onePrimary(page, `lesson, ${where}`) });
   await onePrimary(page, 'lesson done');
   await page.evaluate(() => window.__app.go('situation', { subject: 'eng', moduleId: 'eng.flow', lessonId: 'eng.flow.oee' }));
-  await page.locator('.screen.situation .btn-primary').first().waitFor();
-  await onePrimary(page, 'situation');
+  await page.locator(`${SIT} .sit-scene`).waitFor();
+  await sitPrimaries('the scene card', 0);
+  await sitNext();
+  await sitPrimaries('the question card');
   await page.evaluate(() => {
     const st = window.__app.state;
     const y = window.__app.today();
@@ -1053,14 +1066,36 @@ await step('due session: 4 due questions, answered, XP and boxes move', async ()
 
 await step('situation without a key: answer, self-rate 2 of 3, 10 XP once; glossary search; course progress', async () => {
   await page.evaluate(() => window.__app.go('situation', { subject: 'eng', moduleId: 'eng.flow', lessonId: 'eng.flow.takt' }));
-  await page.locator('.sit-answer').fill('Welke takt rekenen we, en hoeveel netto beschikbare tijd zit er per dienst in?');
-  await page.locator('.situation > .btn-primary').click();
-  await page.locator('.rubric-line input').nth(0).check();
-  await page.locator('.rubric-line input').nth(2).check();
-  await page.locator('.situation > .btn-primary').click();
-  await page.locator('.sit-result', { hasText: '2 van 3' }).waitFor();
+  await page.locator(`${SIT} .sit-scene`).waitFor();
+  await shot('63-situation-scene');
+  await page.keyboard.press('ArrowRight');
+  await sitPause();
+  await shot('63-situation-question');
+  await sitFill('.sit-answer', 'Welke takt rekenen we, en hoeveel netto beschikbare tijd zit er per dienst in?');
+  await sitSend();
+  await sitTick(0, 2);
+  await shot('63-situation-selfcheck');
+  await sitNext();
+  await page.locator(`${SIT}.sit-result`, { hasText: '2 van 3' }).waitFor();
   if (!(await page.locator('.sit-result').textContent()).includes('+10 XP')) throw new Error('no situation XP');
   await shot('63-situation');
+  // A tap turns the model answer to what he said himself, and back.
+  await page.locator(`${SIT} .said`).click();
+  await page.locator(`${SIT} .sit-mine`).waitFor();
+  await sitPause();
+  await shot('63-situation-mine');
+  await page.locator(`${SIT} .sit-flip`).click();
+  await page.locator(`${SIT} .said`).waitFor();
+  await sitPause();
+  // Back shows the question card as it was left, with the ticks fixed; on to the end card.
+  await page.locator(`${SIT} .reel-prev`).click();
+  await sitPause();
+  if (await page.locator(`${SIT} .sit-rubric .btn:not([disabled])`).count()) throw new Error('the ticks can still be changed after they were stored');
+  await sitNext();
+  await sitNext();
+  await page.locator(`${SIT}.sit-end`).waitFor();
+  await sitPrimaries('the end card', 0);
+  await shot('63-situation-end');
   await page.evaluate(() => window.__app.go('glossary', { subject: 'eng' }));
   await page.locator('.glossary .term').first().waitFor();
   await page.locator('.glossary input[type=search]').fill('takt');
@@ -1089,46 +1124,50 @@ await step('pushback without a key: two objections from the lesson, self-rate 2,
   const lesson = await page.evaluate(async () => (await import('/src/content/courses/pm/intake.nl.js')).default.lessons.find((l) => l.id === 'pm.intake.ask'));
   // Opened as if from the module screen (v17 Task 6b): "Klaar" at the end returns there.
   await page.evaluate(() => window.__app.go('situation', { subject: 'pm', moduleId: 'pm.intake', lessonId: 'pm.intake.ask', from: 'module' }));
-  await page.locator('.sit-answer').fill('Waar gaan die 42 punten nu naartoe, en welke perslijn raakt jullie leveringen het meest?');
-  await page.locator('.situation > .btn-primary').click();
-  await page.locator('.rubric-line input').nth(1).check();
-  await page.locator('.situation > .btn-primary').click();
-  await page.locator('.sit-result').waitFor();
-  await onePrimary(page, 'situation result with pushback');
+  await page.locator(`${SIT} .sit-scene`).waitFor();
+  await sitNext();
+  await sitFill('.sit-answer', 'Waar gaan die 42 punten nu naartoe, en welke perslijn raakt jullie leveringen het meest?');
+  await sitSend();
+  await sitTick(1);
+  await sitNext();
+  await sitPrimaries('the model card', 0);
   const xp0 = await page.evaluate(() => window.__app.state.xp);
-  await page.locator('.situation .pb-open').click();
-  await page.locator('.pb-they', { hasText: lesson.situation.pushback.lines[0] }).waitFor();
-  await onePrimary(page, 'pushback turn 1');
+  await page.locator(`${SIT} .pb-open`).click();
+  await page.locator(`${SIT} .pb-they`, { hasText: lesson.situation.pushback.lines[0] }).waitFor();
+  await sitPause();
+  await sitPrimaries('pushback turn 1');
   await shot('96-pushback-turn');
   await page.evaluate(() => window.__app.updateSettings({ theme: 'dark' }));
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
   await shot('96-pushback-turn-dark');
   await page.evaluate(() => window.__app.updateSettings({ theme: 'auto' }));
   // An empty reply is not sent.
-  await page.locator('.situation > .btn-primary', { hasText: 'Antwoorden' }).click();
-  await page.locator('.pb-they', { hasText: lesson.situation.pushback.lines[0] }).waitFor();
-  await page.locator('.pb-answer').fill('Klopt, jij kent de persen beter. Laat me deze week de verliesverdeling zien.');
-  await page.locator('.situation > .btn-primary', { hasText: 'Antwoorden' }).click();
-  await page.locator('.pb-they', { hasText: lesson.situation.pushback.lines[1] }).waitFor();
-  await onePrimary(page, 'pushback turn 2');
-  await page.locator('.pb-answer').fill('Eén week kijken, maandag zet ik het team op het grootste verlies.');
-  await page.locator('.situation > .btn-primary').click();
-  await page.locator('.pb-card .rubric-line', { hasText: lesson.situation.pushback.rubric[0] }).waitFor();
-  await onePrimary(page, 'pushback self-rating');
+  await sitSend();
+  if (!(await page.locator(`${SIT} .pb-answer`).count())) throw new Error('an empty reply was sent');
+  await sitFill('.pb-answer', 'Klopt, jij kent de persen beter. Laat me deze week de verliesverdeling zien.');
+  await sitSend();
+  await page.locator(`${SIT} .fc-back`).waitFor();
+  await sitPause();
+  await sitNext();
+  await page.locator(`${SIT} .pb-they`, { hasText: lesson.situation.pushback.lines[1] }).waitFor();
+  await sitPrimaries('pushback turn 2');
+  await sitFill('.pb-answer', 'Eén week kijken, maandag zet ik het team op het grootste verlies.');
+  await sitSend();
+  await page.locator(`${SIT} .sit-rubric .btn`, { hasText: lesson.situation.pushback.rubric[0] }).waitFor();
+  await sitPrimaries('pushback self-rating', 0);
+  await sitTick(0, 2);
   await shot('97-pushback-grade');
-  await page.locator('.pb-card .rubric-line input').nth(0).check();
-  await page.locator('.pb-card .rubric-line input').nth(2).check();
-  await page.locator('.situation > .btn-primary').click();
-  await page.locator('.pb-result', { hasText: '2 van 3' }).waitFor();
+  await sitNext();
+  await page.locator(`${SIT}.pb-result`, { hasText: '2 van 3' }).waitFor();
   await page.locator('.pb-result .said', { hasText: lesson.situation.pushback.model.slice(0, 40) }).waitFor();
-  await onePrimary(page, 'pushback result');
+  await sitPrimaries('pushback result', 0);
   await shot('97b-pushback-model');
   const st = await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));
   const pb = st.courses.pm.lessons['pm.intake.ask'].pushback;
   if (!pb || pb.pts !== 2 || typeof pb.ts !== 'number') throw new Error(`pushback not saved: ${JSON.stringify(pb)}`);
   if (st.xp !== xp0) throw new Error('pushback gave XP');
   if (st.courses.pm.sessions.some((x) => x.kind !== 'situation')) throw new Error('pushback logged a session');
-  await page.locator('.situation > .btn-primary', { hasText: 'Klaar' }).click();
+  await page.locator(`${SIT} .sit-exit`).click();
   await page.locator('.module-screen .module-screen-title', { hasText: 'Intake' }).waitFor();
   await restoreState(saved);
 });
@@ -1137,23 +1176,34 @@ await step('pushback with a stubbed coach: the coach plays the other person, its
   const saved = await page.evaluate(() => localStorage.getItem('spraakwater:v1'));
   await page.evaluate(() => { window.__fakeGrade = true; window.__pbReqs = []; window.__app.updateSettings({ apiKey: 'sk-test' }); });
   await page.evaluate(() => window.__app.go('situation', { subject: 'pm', moduleId: 'pm.intake', lessonId: 'pm.intake.ask' }));
-  await page.locator('.sit-answer').fill('Waar zit het verlies per perslijn?');
-  await page.locator('.situation > .btn-primary').click();
-  await page.locator('.sit-result').waitFor();
-  await page.locator('.situation .pb-open').click();
-  const they = page.locator('.pb-they', { hasText: 'wie' });
+  await page.locator(`${SIT} .sit-scene`).waitFor();
+  await sitNext();
+  await sitFill('.sit-answer', 'Waar zit het verlies per perslijn?');
+  await sitSend();
+  await page.locator(`${SIT} .sit-rubric .btn[disabled]`).first().waitFor(); // the coach ticked them
+  await sitPause();
+  await sitNext();
+  await page.locator(`${SIT} .pb-open`).click();
+  const they = page.locator(`${SIT} .pb-they`, { hasText: 'wie' });
   await they.waitFor();
   if (await page.locator('.pb-they b').count()) throw new Error('coach reply rendered as html');
   if (!(await they.textContent()).includes('<b>wie</b>')) throw new Error('coach reply not shown as text');
-  await onePrimary(page, 'pushback turn with coach');
-  await page.locator('.pb-answer').fill('Dat betalen we uit de besparing op stilstand.');
-  await page.locator('.situation > .btn-primary').click();
-  await page.locator('.pb-they', { hasText: 'wie' }).waitFor();
-  await page.locator('.pb-answer').fill('Twee weken proef op één lijn, dan beslis jij.');
-  await page.locator('.situation > .btn-primary').click();
-  await page.locator('.pb-result', { hasText: '2 van 3' }).waitFor();
+  await sitPause();
+  await sitPrimaries('pushback turn with coach');
+  await sitFill('.pb-answer', 'Dat betalen we uit de besparing op stilstand.');
+  await sitSend();
+  await page.locator(`${SIT} .fc-back`).waitFor();
+  await sitPause();
+  await sitNext();
+  await page.locator(`${SIT} .pb-they`, { hasText: 'wie' }).waitFor();
+  await sitFill('.pb-answer', 'Twee weken proef op één lijn, dan beslis jij.');
+  await sitSend();
+  await page.locator(`${SIT} .sit-rubric .btn[disabled]`).first().waitFor();
+  await sitPause();
+  await sitNext();
+  await page.locator(`${SIT}.pb-result`, { hasText: '2 van 3' }).waitFor();
   await page.locator('.pb-result .note', { hasText: 'concrete volgende stap' }).waitFor();
-  await onePrimary(page, 'pushback coach result');
+  await sitPrimaries('pushback coach result', 0);
   const reqs = await page.evaluate(() => window.__pbReqs.map((r) => JSON.stringify(r)));
   if (reqs.length !== 2) throw new Error(`expected 2 pushback requests, got ${reqs.length}`);
   if (!reqs[1].includes('Waar zit het verlies per perslijn?') || !reqs[1].includes('Dat betalen we uit de besparing')) throw new Error('request lacks his answers');
@@ -1174,13 +1224,13 @@ await step('coach context: saved in Settings, a fresh scene from a stubbed coach
   const oee = await lessonOf(page, 'eng', 'flow', 'eng.flow.oee');
   await page.evaluate(() => { window.__sceneMode = 'good'; window.__app.go('situation', { subject: 'eng', moduleId: 'eng.flow', lessonId: 'eng.flow.oee' }); });
   await page.locator('.scene-new').waitFor();
-  await onePrimary(page, 'situation with a fresh-scene button');
+  await sitPrimaries('the scene card with a fresh-scene button', 0);
   await page.locator('.scene-new').click();
   const scene = page.locator('.sit-scene', { hasText: 'Enexis-depot' });
   await scene.waitFor();
   if (await page.locator('.sit-scene i').count()) throw new Error('fresh scene rendered as html');
   if (!(await scene.textContent()).includes('<i>OEE</i>')) throw new Error('fresh scene not shown as text');
-  await onePrimary(page, 'fresh scene');
+  await sitPrimaries('fresh scene', 0);
   const req = await page.evaluate(() => JSON.stringify(window.__sceneReq));
   if (!req.includes('Ik plan MS-werk')) throw new Error('scene request lacks his context');
   if (oee.teach.some((b) => req.includes(b.slice(0, 40)))) throw new Error('scene request carries teach text');
@@ -1189,11 +1239,14 @@ await step('coach context: saved in Settings, a fresh scene from a stubbed coach
   await page.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
   await shot('99-fresh-scene-dark');
   await page.evaluate(() => window.__app.updateSettings({ theme: 'auto' }));
-  await page.locator('.sit-answer').fill('Waar gaan de 39 punten heen, per verliessoort?');
-  await page.locator('.situation > .btn-primary').click();
-  await page.locator('.rubric-line', { hasText: 'Vraagt naar de verliesverdeling' }).locator('input').check();
-  await page.locator('.situation > .btn-primary').click();
-  await page.locator('.sit-result', { hasText: '1 van 3' }).waitFor();
+  await sitNext();
+  await sitFill('.sit-answer', 'Waar gaan de 39 punten heen, per verliessoort?');
+  await sitSend();
+  await page.locator(`${SIT} .sit-rubric .btn`).first().waitFor();
+  await sitPause();
+  await page.locator(`${SIT} .sit-rubric .btn`, { hasText: 'Vraagt naar de verliesverdeling' }).click();
+  await sitNext();
+  await page.locator(`${SIT}.sit-result`, { hasText: '1 van 3' }).waitFor();
   if (await page.locator('.pb-open').count()) throw new Error('pushback offered on a generated scene');
   const st = await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));
   if (st.courses.eng.lessons['eng.flow.oee'].situation.pts !== 1) throw new Error('fresh scene points not saved under the lesson');
@@ -1201,7 +1254,7 @@ await step('coach context: saved in Settings, a fresh scene from a stubbed coach
   await page.locator('.scene-new').click();
   await page.locator('.scene-note').waitFor();
   if ((await page.locator('.sit-scene').textContent()).replace(/\s+/g, '') !== oee.situation.scene.replace(/\s+/g, '')) throw new Error('malformed scene did not keep the lesson scene');
-  await onePrimary(page, 'scene note');
+  await sitPrimaries('scene note', 0);
   await restoreState(saved);
 });
 
@@ -3661,13 +3714,18 @@ await step('module return: a lesson opened from the module screen ends on the mo
   // The situation (behind Meer) still carries the origin, so its primary returns to the module screen.
   await openMore(p);
   await p.locator('.lesson-done .more .btn', { hasText: 'Probeer het in een situatie' }).click();
-  await p.locator('.sit-answer').fill('Welke maat valt buiten de tolerantie, en sinds wanneer?');
-  await p.locator('.situation > .btn-primary').click();
-  await p.locator('.rubric-line input').nth(0).check();
-  await p.locator('.situation > .btn-primary').click();
-  await p.locator('.sit-result').waitFor();
-  await onePrimary(p, 'situation result (module origin)');
-  await p.locator('.situation > .btn-primary').click();
+  const on = async (sel) => p.locator(`${SIT} ${sel}`);
+  const onward = async () => { await (await on('.reel-next')).click(); await p.waitForTimeout(700); };
+  await (await on('.sit-scene')).waitFor();
+  await onward();
+  await (await on('.sit-answer')).fill('Welke maat valt buiten de tolerantie, en sinds wanneer?');
+  await (await on('.btn-primary')).click();
+  await (await on('.sit-rubric .btn')).first().waitFor();
+  await p.waitForTimeout(700);
+  await (await on('.sit-rubric .btn')).nth(0).click();
+  await onward();
+  await onward(); // the model card, then the end card
+  await (await on('.sit-exit')).click();
   await p.locator('.module-screen .module-done', { hasText: '4 van 4' }).waitFor();
   await lookBackLater(p);
   // Every level passed: the card says so.
