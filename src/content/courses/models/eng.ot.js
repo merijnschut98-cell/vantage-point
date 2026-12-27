@@ -41,7 +41,7 @@ export default {
     },
     parts: [
       P('Industriële DMZ', 'Industrial DMZ', 'DMZ staat voor demilitarized zone: een tussennetwerk waar het verkeer tussen kantoor en fabriek wordt gecontroleerd.', 'DMZ stands for demilitarized zone: an in-between network where traffic between office and plant is checked.'),
-      P('De lagen', 'The layers', 'Laag 5 en 4 horen bij kantoor. Laag 3 tot 0 is de fabriek, met onderin de machines.', 'Layers 5 and 4 belong to the office. Layers 3 to 0 are the plant, machines lowest.'),
+      P('De lagen', 'The layers', 'Laag 5 en 4 horen bij kantoor. Laag 3 tot 0 is de fabriek, met onderin de machines.', 'Layers 5 and 4 are the office. Layers 3 to 0 are the plant, down to the machines.'),
       P('Het kruis', 'The cross', 'Kantoor en fabriek praten niet direct. Een virus op kantoor komt zo niet meteen bij de machines.', 'There is no direct line. So a virus in the office does not reach the machines at once.'),
     ],
     work: L('Het lab op kantoor wil de oventemperaturen zien. Jij tekent de weg: de fabriek zet ze in de DMZ en het lab haalt ze daar op.', 'The office lab wants to see the oven temperatures. You draw the way: the plant puts them in the DMZ and the lab collects them there.'),
@@ -66,10 +66,10 @@ export default {
     parts: [
       P('Onderneming en site', 'Enterprise and site', 'De onderneming is de hele drankgroep. Een site is één vestiging.', 'The enterprise is the whole drinks group. A site is one location.'),
       P('Gebied', 'Area', 'Dit is een afdeling van de site, hier de afdeling die flessen vult.', 'This is a department of the site, here the one that fills bottles.'),
-      P('Werkcentrum', 'Work center', 'Dit is een groep apparatuur die samen één soort werk doet, hier lijn 2.', 'This is a group of equipment that together does one kind of work, here line 2.'),
+      P('Werkcentrum', 'Work center', 'Dit is een groep apparatuur die samen één soort werk doet, hier lijn 2.', 'This is equipment that together does one kind of work, here line 2.'),
       P('Werkeenheid', 'Work unit', 'Dit is de kleinste doos: één machine, hier de vuller van lijn 2.', 'This is the smallest box: one machine, here the filler of line 2.'),
     ],
-    work: L('Je zoekt de temperatuur van de vuller op. Lees de dozen van buiten naar binnen en je hebt het adres: drankgroep/zwolle/afvullen/lijn2/vuller/temperatuur. Elke andere machine krijgt een adres met dezelfde opbouw.', 'You look up the temperature of the filler. Read the boxes from the outside in and you have the address: drinksgroup/zwolle/filling/line2/filler/temperature. Every other machine gets an address built the same way.'),
+    work: L('Je zoekt cijfers van de vuller op. Lees de dozen van buiten naar binnen: drankgroep/zwolle/afvullen/lijn2/vuller is het adres. Elke machine krijgt er zo een.', 'You look up figures of the filler. Read the boxes from the outside in for its address: drinksgroup/zwolle/filling/line2/filler. Every machine gets one.'),
   },
 
   'eng.ot.hierarchy.case': {
@@ -111,8 +111,8 @@ export default {
     },
     parts: [
       P('PLC', 'PLC', 'Deze computer bij de machine stuurt die aan. Hier hoort wat binnen milliseconden moet gebeuren.', 'This computer at the machine runs it. What must happen within milliseconds belongs here.'),
-      P('Edge-laag', 'Edge layer', 'Dit zijn computers in de fabriek zelf. Wat daarop draait, werkt zonder internet door.', 'These are computers in the plant itself. What runs on them works without internet.'),
-      P('Cloud', 'Cloud', 'Dit is een datacenter ver weg. Een maandrapport mag even wachten en past hier.', 'This is a data centre far away. A monthly report can wait a while and fits here.'),
+      P('Edge-laag', 'Edge layer', 'Dit zijn computers in de fabriek zelf. Wat daarop draait, werkt zonder internet door.', 'These computers are in the plant. What runs on them works without internet.'),
+      P('Cloud', 'Cloud', 'Dit is een datacenter ver weg. Een maandrapport mag even wachten.', 'This is a data centre far away. A monthly report can wait a while and fits here.'),
       P('Het kruis', 'The cross', 'Is het internet weg, dan werken de onderste twee door. Hoe lang dat kan, heet site-autonomie.', 'With the internet down, the lower two keep working. How long that can last is called site autonomy.'),
     ],
     work: L('Een bottelarij print etiketten. Jij vraagt waar de teksten staan. Alleen in de cloud? Dan stopt het printen zonder internet, dus zet je ze ook op de edge-laag.', 'A bottling plant prints labels. You ask where the texts are kept. Only in the cloud? Then printing stops without internet, so you put them on the edge layer too.'),
@@ -222,19 +222,19 @@ export default {
     // https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119 : paragraph (l), management of change
     source: 'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119',
     by: L('Procesveiligheid, o.a. OSHA 1910.119 (VS)', 'Process safety, e.g. OSHA 1910.119 (US)'),
-    alt: L('Vijf pijlen onder elkaar: aanvraag, beoordeling, test, uitvoering en documentatie, elk met wat er dan gebeurt.', 'Five arrows below each other: request, assessment, test, implementation and documentation, each with what happens then.'),
+    alt: L('Vijf pijlen onder elkaar: aanvraag, beoordeling, test, uitvoering en documentatie, elk met wat er dan gebeurt.', 'Five arrows below each other: request, assessment, test, carry out and documentation, each with what happens then.'),
     draw: {
       steps: [
         { label: L('aanvraag', 'request'), ask: L('wat je wilt en waarom', 'what you want and why') },
         { label: L('beoordeling', 'assessment'), ask: L('risico’s wegen, dan akkoord', 'weigh the risks, then approve') },
         { label: L('test', 'test'), ask: L('eerst uitproberen', 'try it out first') },
-        { label: L('uitvoering', 'implementation'), ask: L('daarna pas in de machine', 'only then into the machine') },
+        { label: L('uitvoering', 'carry out'), ask: L('daarna pas in de machine', 'into the machine') },
         { label: L('documentatie', 'documentation'), ask: L('de nieuwe referentieversie', 'the new baseline') },
       ],
     },
     parts: [
       P('Aanvraag en beoordeling', 'Request and assessment', 'Je schrijft op wat je wilt en waarom. Een bevoegd persoon moet de risico’s wegen, dan akkoord geven.', 'You write down what you want and why. An authorised person must weigh the risks, then approve.'),
-      P('Test en uitvoering', 'Test and implementation', 'De programmeur moet de wijziging eerst uitproberen. Ze gaat daarna pas in de machine.', 'The programmer has to try it out first. The change goes only then into the machine.'),
+      P('Test en uitvoering', 'Test and carry out', 'De programmeur moet de wijziging eerst uitproberen. Ze gaat daarna pas in de machine.', 'The programmer has to try it out first. If it works, the change goes into the machine.'),
       P('Documentatie', 'Documentation', 'Je noteert wie wat wanneer veranderde. Dit is de nieuwe referentieversie, om later mee te vergelijken.', 'You note who changed what and when. This is the new baseline, to compare with later.'),
     ],
     work: L('Een operator wil de band sneller laten lopen. Jij schrijft de aanvraag op en zoekt wie de risico’s beoordeelt. Pas na akkoord en een test past de monteur het programma aan.', 'An operator wants the belt to run faster. You write the request down and find who assesses the risks. Only after approval and a test does the technician change the program.'),
@@ -250,7 +250,7 @@ export default {
       it: L('IT', 'IT'), ot: L('OT', 'OT'), engineering: L('engineering', 'engineering'), standards: L('standaarden', 'standards'), plants: L('fabriek', 'plant'), team: L('OT-team', 'OT team'),
     },
     parts: [
-      P('IT en OT', 'IT and OT', 'IT is de automatisering van kantoor. OT is de techniek die de machines bestuurt.', 'IT is the computing of the office. OT is the technology that controls the machines.'),
+      P('IT en OT', 'IT and OT', 'IT is de automatisering van kantoor. OT is de techniek die de machines bestuurt.', 'IT is the computing of the office. OT is the technology that runs machines.'),
       P('1. OT valt onder IT', '1. OT sits under IT', 'De IT-directeur leidt ook het OT-team. Dat geeft één beleid, maar soms te weinig gevoel voor productie.', 'The IT director also leads the OT team. That gives one policy, but perhaps little feel for production.'),
       P('2. OT blijft bij engineering', '2. OT stays with engineering', 'De mensen die de machines kennen, houden de techniek. Ze volgen wel de standaarden van IT.', 'The people who know the machines keep the technology. They do follow the standards of IT.'),
       P('3. Gezamenlijk team', '3. Joint team', 'IT en de fabriek leveren elk mensen voor één team. Spreek af wie beslist.', 'IT and the plant each supply people for one team. Agree who decides.'),
