@@ -15,7 +15,7 @@ export default {
     },
     parts: [
       P('IJzer', 'Iron', 'Dit is het nullastverlies in de kern. Het is dag en nacht even groot.', 'This is the no-load loss in the core. It is the same day and night.'),
-      P('Koper', 'Copper', 'Dit is het belastingverlies in de wikkelingen. Twee keer zoveel stroom geeft vier keer zoveel.', 'This is the load loss in the windings. Twice the current gives four times as much.'),
+      P('Koper', 'Copper', 'Dit is het belastingverlies in de wikkelingen. Drie keer zoveel stroom geeft negen keer zoveel.', 'This is the load loss in the windings. Three times the current gives nine times as much.'),
       P('Gelijk', 'Equal', 'Ze zijn gelijk bij zo’n 34%. Daar gaat het kleinste deel van de geleverde energie verloren.', 'They are equal at about 34%. There the smallest share of the delivered energy is lost.'),
       P('Getallen', 'Numbers', 'De lijnen tonen de Europese grenzen voor een transformator van 630 kVA.', 'The lines show the European limits for a transformer of 630 kVA.'),
     ],
