@@ -70,7 +70,7 @@ export default {
     // 230 V plus or minus 10 percent, 207 to 253 V, ten-minute means, the Netcode elektriciteit. The curve is ours:
     // homes spread evenly along the cable.
     source: 'https://www.enexis.nl/-/media/enexis-nl/pdf-documents/spanningskwaliteit/langzame-spanningsvariatie.pdf',
-    by: L('De band komt uit de Netcode elektriciteit', 'The band comes from the Dutch grid code'),
+    by: L('De band volgt uit de Nederlandse netregels', 'The band follows from the Dutch grid rules'),
     alt: L('Vanaf 234 volt bij het netstation loopt de ene lijn op tot 249 volt en zakt de andere tot 216 volt, binnen de spanningsband.', 'From 234 volts at the substation one line rises to 249 volts and the other falls to 216 volts, inside the voltage band.'),
     draw: {
       start: 234, rise: 15, drop: 18, low: 207, high: 253,
