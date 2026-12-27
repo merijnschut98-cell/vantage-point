@@ -49,6 +49,7 @@ export default {
         },
         {
           id: 'continuous',
+          model: { id: 'eng.process.types.continuous', after: 0 },
           title: 'Continu: non-stop',
           teach: [
             'In een continu proces stroomt het product non-stop in en uit. Draait het eenmaal, dan zit de installatie in een stationaire toestand: overal dezelfde temperaturen, drukken en debieten, uur na uur. Dat is efficiënt bij grote volumes: raffinaderijen, papier, bulkchemie, melkpoeder.\n\nOpstarten en stoppen duurt uren en levert product buiten spec op (off-spec): het voldoet niet aan de specificatie en moet over of goedkoop weg. Zulke fabrieken stoppen dus liever niet. Veel locaties combineren: batchgewijs mengen dat een continue vullijn voedt.',
@@ -220,6 +221,7 @@ export default {
         },
         {
           id: 'streams',
+          model: { id: 'eng.process.diagrams.streams', after: 1 },
           title: 'Stroomtabel en codes',
           teach: [
             'Bij een PFD hoort meestal een stroomtabel (stream table): elke genummerde stroom met debiet, temperatuur, druk en samenstelling bij ontwerp. Engineers noemen het ook de warmte- en massabalans.\n\nHet is de ontwerpbelofte van de fabriek. Leg de trend van vandaag ernaast: is stroom 4 ontworpen op 20.000 kg per uur en loopt hij op 16.000, vraag dan waarom. Die ene vergelijking laat vaak zien waar de capaciteit gebleven is.',
@@ -1137,6 +1139,7 @@ export default {
       parts: [
         {
           id: 'cascade',
+          model: { id: 'eng.process.strategies.cascade', after: 0 },
           title: 'Cascade: twee kringen',
           teach: [
             'Eén kring per grootheid is vaak niet genoeg. Cascaderegeling stapelt twee kringen. De buitenste kring, bijvoorbeeld de producttemperatuur in een reactor, stuurt de klep niet zelf; hij geeft het setpoint aan een snelle binnenste kring, bijvoorbeeld de manteltemperatuur of het stoomdebiet.\n\nDe binnenste kring haalt verstoringen weg, zoals een dip in de stoomdruk, voordat ze het product bereiken. Een gangbare richtlijn is dat de binnenste kring een aantal keer sneller moet zijn dan de buitenste.',
@@ -1333,6 +1336,7 @@ export default {
       parts: [
         {
           id: 'squeeze',
+          model: { id: 'eng.process.variability.squeeze', after: 0 },
           title: 'Eerst knijpen, dan schuiven',
           teach: [
             'Betere regeling betaalt zich pas terug als iemand het streefpunt verschuift. Eerst verklein je de spreiding (variability) rond het gemiddelde. Daarna schuif je het setpoint dichter naar de grens. In de praktijk heet dat squeeze and shift: eerst knijpen, dan opschuiven; regelspecialisten benadrukken dat het geld pas bij het verschuiven komt.\n\nHet streefpunt ligt op veilige afstand van de grens, vaak drie standaardafwijkingen: setpoint = grens − 3 × standaardafwijking. Kleinere spreiding betekent kleinere afstand.',
@@ -1517,6 +1521,7 @@ export default {
       parts: [
         {
           id: 'balance',
+          model: { id: 'eng.process.mass.balance', after: 0 },
           title: 'Een balans om een kader',
           teach: [
             'Massa blijft behouden: wat erin gaat, komt eruit of blijft erin zitten. Als formule: in = uit + ophoping, waarbij ophoping is wat zich binnen opstapelt, zoals een tank die langzaam volloopt. In een continue installatie in stationaire toestand hoopt niks op, dus in = uit.\n\nEen massabalans is het eerste gereedschap van een procesengineer: teken een kader om een stap, zet elke stroom erin en eruit in kilo’s op een rij, en kijk of het sluit, dus of het optelt.',
@@ -1945,6 +1950,7 @@ export default {
         },
         {
           id: 'purge',
+          model: { id: 'eng.process.blending.purge', after: 0 },
           title: 'De spuistroom',
           teach: [
             'Een terugvoerlus verzamelt wat ze niet kan verwijderen. Zout in hergebruikt reinigingswater of een verontreiniging in een oplosmiddel hoopt zich elke ronde op. Een spuistroom (purge), een kleine stroom die continu wordt afgetapt, houdt dat in toom.\n\nIn stationaire toestand voert de spuistroom precies af wat er binnenkomt: spuidebiet × concentratie in de spui = verontreiniging erin. Een kleinere spuistroom spaart materiaal maar laat de concentratie stijgen.',
@@ -2099,6 +2105,7 @@ export default {
       parts: [
         {
           id: 'sankey',
+          model: { id: 'eng.process.pinch.sankey', after: 0 },
           title: 'Energie per ton',
           teach: [
             'Op fabrieksniveau volgen engineers het specifiek energieverbruik: energie per ton product, in kWh per ton of GJ per ton. Zo kun je weken, producten en locaties vergelijken, als je de productmix kent.\n\nEen Sankey-diagram laat zien waar de energie heen gaat: pijlen zo breed als elke stroom, van gas en elektriciteit erin naar product, verliezen, rookgas en warm water eruit. Je ziet in één oogopslag welk verlies de moeite waard is.',
@@ -2130,6 +2137,7 @@ export default {
         },
         {
           id: 'rules',
+          model: { id: 'eng.process.pinch.rules', after: 0 },
           title: 'De pinchregels',
           teach: [
             'Pinch-analyse geeft simpele regels: geen warmte over de pinch heen (het punt waar de hete en koude curve elkaar het dichtst naderen), geen stoomverwarming eronder en geen koelwater erboven. Een regel breken kost altijd extra energie aan beide kanten.\n\nEen warmtepomp tilt restwarmte met elektriciteit naar een bruikbare temperatuur. Steeds meer voedings- en zuivelfabrieken kijken naar warmtepompen nu ze van het gas af gaan; of dat loont, hangt af van de gas- en stroomprijs.',
@@ -2479,6 +2487,7 @@ export default {
       parts: [
         {
           id: 'cube',
+          model: { id: 'eng.process.scaleup.cube', after: 1 },
           title: 'Volume en oppervlak',
           teach: [
             'Een recept dat werkt in een glazen kolf van 2 liter gaat vaak mis in een reactor van 10 m³ (10.000 liter). Opschalen is de weg van lab via proeffabriek naar productie, en het gaat mis op wat niet evenredig meegroeit: warmteoverdracht (heat transfer), menging en tijd.\n\nEen proeffabriek is een kleine installatie die op de productie lijkt, vaak 50 tot 500 liter, om een proces te testen voordat het op volle schaal gaat.',
@@ -2544,14 +2553,14 @@ export default {
       said: 'Wat engineers zeggen: “In het lab is menging hooguit de beperking. In de fabriek is het de warmte, dus de mantel bepaalt hoe snel we doseren.”',
       recall: [
         {
-          q: 'Een vat wordt in elke maat twee keer zo groot nagebouwd, met dezelfde vorm. Wat neemt daarbij het sterkst toe?',
-          options: ['De hoogte van het vat', 'De inhoud van het vat', 'Het oppervlak van de wand', 'Niets: hoogte, wand en inhoud groeien gelijk'],
-          answer: 'De inhoud van het vat',
-          hint: 'Een lengte telt één keer, een oppervlak twee keer en een volume drie keer.',
-          why: 'De hoogte wordt 2 keer zo groot, de wand 2 × 2 = 4 keer en de inhoud 2 × 2 × 2 = 8 keer. Er komt dus veel meer product bij dan wand. Omdat je door de wand koelt, wordt een groot vat moeilijker te koelen.',
+          q: 'Een ketel in de proeffabriek koelt soep via de wand af in 1 uur. De fabriek krijgt een ketel met dezelfde vorm, in elke maat twee keer zo groot. Elke m² wand voert per uur evenveel warmte af als in de proefketel. Hoe lang duurt het koelen in de grote ketel?',
+          options: ['Ongeveer 1 uur, want de wand koelt per m² nog even goed', 'Ongeveer 2 uur, want per liter soep is er half zoveel wand', 'Ongeveer 4 uur, want de wand is vier keer zo groot', 'Ongeveer 8 uur, want er zit acht keer zoveel soep in'],
+          answer: 'Ongeveer 2 uur, want per liter soep is er half zoveel wand',
+          hint: 'Er is meer soep, maar ook meer wand. Hoeveel keer zoveel is het van allebei?',
+          why: 'Er zit 2 × 2 × 2 = 8 keer zoveel soep in de ketel, en de wand is 2 × 2 = 4 keer zo groot. Elke m² wand moet dus twee keer zoveel soep koelen, en dat duurt twee keer zo lang. Acht uur zou kloppen als de wand niet was meegegroeid.',
         },
         {
-          q: 'Hetzelfde vat, in elke maat 3 keer zo groot: wat gebeurt er met het wandoppervlak per m³ volume?',
+          q: 'Een vat wordt nagebouwd met dezelfde vorm, maar in elke maat 3 keer zo groot. Wat gebeurt er met het wandoppervlak per m³ volume?',
           options: ['Dat blijft gelijk', 'Dat wordt een derde', 'Dat verdrievoudigt', 'Dat wordt negen keer zo groot'],
           answer: 'Dat wordt een derde',
           why: 'De wand groeit met 3 × 3 = 9, de inhoud met 3 × 3 × 3 = 27. Per m³ blijft er dus 9 van de 27 over, een derde. Door die wand koel of verwarm je, dus in een groot vat gaat dat veel trager.',
@@ -2870,6 +2879,7 @@ export default {
       parts: [
         {
           id: 'profile',
+          model: { id: 'eng.process.debottleneck.profile', after: 0 },
           title: 'Het capaciteitsprofiel',
           teach: [
             'Debottlenecken is de capaciteit van een bestaande fabriek stap voor stap verhogen. Begin met een capaciteitsprofiel: de capaciteit van elke stap, inclusief de utilities, in dezelfde eenheid, zoals uren per batch of ton per dag, naast de vraag.\n\nDe laagste is de bottleneck. Los je die op, dan duikt de volgende op, dus reken na elke stap uit waar de grens naartoe gaat.',
