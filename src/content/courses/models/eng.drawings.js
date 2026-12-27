@@ -116,7 +116,7 @@ export default {
       holeName: L('gat', 'hole'), shaftName: L('as', 'shaft'), unit: L('µm boven of onder 20 mm', 'µm above or below 20 mm'),
     },
     parts: [
-      P('Gat H7', 'Hole H7', 'De lijn is 20 mm. De getallen zijn µm boven of onder 20 mm: 21 µm is 0,021 mm.', 'The line is 20 mm. Numbers are µm above or below 20 mm: 21 µm is 0.021 mm.'),
+      P('Gat H7', 'Hole H7', 'De lijn is 20 mm. De getallen zijn µm boven of onder 20 mm, dus duizendsten.', 'The line is 20 mm. The numbers are µm above or below 20 mm, so thousandths.'),
       P('As g6', 'Shaft g6', 'Deze as ligt helemaal onder de lijn. Hij is altijd kleiner dan het gat en schuift erin.', 'This shaft lies wholly below the line. It is always smaller than the hole and slides in.'),
       P('As p6', 'Shaft p6', 'Deze as ligt boven de zone van het gat. Hij is altijd dikker, dus persen is nodig.', 'This shaft lies above the hole zone. It is always thicker, so it takes a press.'),
     ],
