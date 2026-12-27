@@ -112,7 +112,7 @@ export function duration(m, L) {
   // how long: from the left to where the curve crosses the limit
   const y = Y(limit) + 14;
   out.push(line(x0, y, cross, y, 'mc-axis'), line(cross, Y(limit), cross, y + 6, 'mc-axis'), arrow(x0, y, -1, 0, 'mc-head-m'), arrow(cross, y, 1, 0, 'mc-head-m'));
-  out.push(...bold(x0 + 8, y + 18, L(m.long), { anchor: 'start', width: 120 }));
+  out.push(...bold(x0 + 8, y + 40, L(m.long), { anchor: 'start', width: 120 }));
   out.push(...small(2, 14, `${L(m.y)} ↑`, { anchor: 'start', width: 200, cls: 'mc-m' }));
   out.push(...small(x1, y0 + 20, `${L(m.x)} →`, { anchor: 'end', width: 280, cls: 'mc-m' }));
   return [out, y0 + 34];
@@ -124,7 +124,7 @@ export function hertz(m, L) {
   const out = [];
   m.states.forEach((s, i) => {
     need((s.use > s.make) === (s.hz < 50) && (s.use === s.make) === (s.hz === 50), 'states: below 50 Hz only when use is above make');
-    const y = 40 + i * 104;
+    const y = 46 + i * 104;
     const tilt = Math.sign(s.use - s.make) * 14;
     out.push(line(36, y + tilt, 166, y - tilt, 'mc-spine'), poly([[101, y + 2], [88, y + 34], [114, y + 34]], 'mc-node-on'));
     for (const [x, d, name] of [[46, tilt * 0.85, m.use], [156, -tilt * 0.85, m.make]]) {
@@ -133,7 +133,7 @@ export function hertz(m, L) {
     out.push(...text(250, y - 8, `${num(s.hz, L)} Hz`, { width: 110, cls: 'mc-big' }), ...bold(250, y + 20, L(s.note), { width: 96 }));
     if (i) out.push(line(2, y - 50, 298, y - 50, 'mc-thin'));
   });
-  return [out, 40 + 2 * 104 + 42];
+  return [out, 46 + 2 * 104 + 42];
 }
 
 // The power triangle: active power flat, reactive power upright, apparent power as the long side. kW and the power factor
@@ -151,7 +151,8 @@ export function powertri(m, L) {
   const side = (x, y, p, value, o) => [...bold(x, y, `${value} ${p.unit}`, o), ...small(x, y + 20, L(p.note), { ...o, cls: 'mc-m' })];
   out.push(...side(x0 + (x1 - x0) / 2, y0 + 20, { unit: 'kW', note: m.work }, num(kw, L), { width: 190 }));
   out.push(...side(x1 + 8, (y0 + y1) / 2 - 10, { unit: 'kvar', note: m.magnet }, num(kvar, L), { width: 296 - x1, anchor: 'start' }));
-  out.push(...side(2, 24, { unit: 'kVA', note: m.cable }, num(kva, L), { width: 150, anchor: 'start' }));
+  // the long side's name stands left of its upper end, above the line
+  out.push(...side(x1 - 36, y1 - 2, { unit: 'kVA', note: m.cable }, num(kva, L), { width: x1 - 36, anchor: 'end' }));
   out.push(...bold(150, 312, `${L(m.factor)} = kW / kVA = ${num(pf, L)}`, { width: 290 }));
   return [out, 328];
 }
@@ -241,7 +242,7 @@ export function torque(m, L) {
   out.push(...bold(x0 + 8, Y(start) + 20, `${L(m.startName)}: ${num(start, L)}×`, { anchor: 'start', width: 200 }));
   out.push(...bold(x1, Y(top) - 14, `${L(m.topName)}: ${num(top, L)}×`, { anchor: 'end', width: 250 }));
   out.push(...bold(X(rated) - 10, Y(1) - 14, L(m.point), { anchor: 'end', width: 120 }));
-  out.push(...small(x1, y0 - 18, L(m.load), { anchor: 'end', width: 130 }));
+  out.push(...small(x0 + 16, y0 - 54, L(m.load), { anchor: 'start', width: 180 }));
   out.push(...small(x0 - 2, 14, `${L(m.y)} ↑`, { anchor: 'start', width: 220, cls: 'mc-m' }));
   out.push(...small(x0, y0 + 18, '0', { cls: 'mc-m' }), ...small(x1 + 8, y0 + 18, num(sync, L), { anchor: 'end', cls: 'mc-m' }));
   out.push(...small(150, y0 + 40, `${L(m.x)} →`, { width: 250, cls: 'mc-m' }));

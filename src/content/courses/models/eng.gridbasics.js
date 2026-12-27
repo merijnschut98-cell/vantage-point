@@ -20,12 +20,11 @@ export default {
       formula: L('vermogen is spanning maal stroom', 'power is voltage times current'),
     },
     parts: [
-      P('De pomp', 'The pump', 'Hij geeft de druk, en dat is de spanning. In een stopcontact is die 230 volt.', 'It gives the pressure, which is the voltage. In a socket that is 230 volts.'),
-      P('De buis', 'The pipe', 'Hoeveel er stroomt, is de stroom in ampère. Onderaan loopt de weg terug naar de pomp.', 'How much flows is the current, in amperes. Below runs the way back to the pump.'),
-      P('Het rad', 'The wheel', 'Het laat zien hoe snel het rad werkt. Vermogen is spanning maal stroom, in watt.', 'It shows how fast the wheel works. Power is voltage times current, in watts.'),
-      P('Waar het plaatje stopt', 'Where the picture stops', 'In het net gaat stroom heen en weer. Een kapotte draad lekt niets, maar is wel gevaarlijk.', 'On the grid current moves to and fro. A broken wire leaks nothing, yet it is dangerous.'),
+      P('Pomp en buis', 'Pump and pipe', 'De druk is de spanning. Hoeveel er stroomt is de stroom, die via de weg terug rondgaat.', 'The pressure is the voltage. How much flows is the current, which goes round by the way back.'),
+      P('Het rad', 'The wheel', 'Hoe snel het rad werkt, staat voor vermogen. Vermogen is spanning maal stroom.', 'How fast the wheel works stands for power. Power is voltage times current.'),
+      P('Waar het stopt', 'Where it stops', 'In het net gaat stroom heen en weer. Een kapotte draad lekt niets, maar is wel gevaarlijk.', 'On the grid current moves to and fro. A broken wire leaks nothing, yet it is dangerous.'),
     ],
-    work: L('De stroom valt uit als een collega twee waterkokers tegelijk aanzet. Jij legt uit dat de buis te veel moet doorlaten, en vraagt wat er nog meer op die groep zit.', 'The power cuts out when a colleague switches on two kettles at once. You explain that the pipe has to carry too much, and ask what else is on that circuit.'),
+    work: L('Twee waterkokers tegelijk laten de stroom uitvallen. Jij legt uit dat de buis te veel moest doorlaten, en vraagt wat er nog meer op die groep zit.', 'Two kettles at once cut the power. You explain that the pipe had to carry too much, and ask what else is on that circuit.'),
   },
 
   'eng.gridbasics.load.heatpump': {
@@ -35,7 +34,7 @@ export default {
     own: true,
     alt: L('Tien kleine pieken van woningen op verschillende tijden. De lijn van hun som blijft ver onder de stippellijn voor alle pieken tegelijk.', 'Ten small peaks of homes at different times. The line of their sum stays far below the dashed line for all peaks at once.'),
     draw: {
-      times: [17.2, 17.7, 18.1, 18.4, 18.9, 19.4, 19.9, 20.6, 21.3, 22.2], peak: 4, spread: 0.35, from: 16, to: 24,
+      times: [17.3, 17.7, 18, 18.2, 18.5, 18.8, 19.2, 19.8, 20.6, 21.7], peak: 4, spread: 0.4, from: 16, to: 24,
       all: L('alle tien tegelijk', 'all ten at once'), sum: L('samen', 'together'), each: L('tien woningen, elk met een eigen piek', 'ten homes, each with its own peak'),
     },
     parts: [
@@ -79,12 +78,11 @@ export default {
       station: L('netstation', 'substation'), last: L('laatste woning', 'last home'),
     },
     parts: [
-      P('Spanningsband', 'Voltage band', 'Bij elke klant hoort de spanning tussen 207 en 253 volt te blijven, gemeten over tien minuten.', 'At every customer the voltage should stay between 207 and 253 volts, measured over ten minutes.'),
-      P('Winteravond', 'Winter evening', 'De huizen vragen veel stroom. Daardoor zakt de spanning, en aan het eind is ze het laagst.', 'The homes draw a lot of current. So the voltage falls, and at the end it is lowest.'),
-      P('Zonnige middag', 'Sunny afternoon', 'De daken sturen stroom terug. Daardoor loopt de spanning op, en aan het eind is ze het hoogst.', 'The roofs send current back. So the voltage climbs, and at the end it is highest.'),
-      P('De bocht', 'The bend', 'Bij het netstation loopt nog alle stroom samen. Daar verandert de spanning daarom het snelst.', 'Near the substation all the current still flows together. So the voltage changes fastest there.'),
+      P('Spanningsband', 'Voltage band', 'Bij de klant hoort de spanning tussen 207 en 253 volt te blijven.', 'At the customer the voltage should stay between 207 and 253 volts.'),
+      P('Winteravond', 'Winter evening', 'Huizen vragen veel stroom, dus de spanning zakt. Aan het eind is ze het laagst.', 'Homes draw a lot, so the voltage falls. At the end it is lowest.'),
+      P('Zonnige middag', 'Sunny afternoon', 'Daken sturen stroom terug, dus de spanning loopt op. Aan het eind is ze het hoogst.', 'Roofs send current back, so the voltage climbs. At the end it is highest.'),
     ],
-    work: L('Een bewoner vooraan zegt dat bij hem niets uitvalt, dus zal het bij de buren achteraan wel aan hun omvormer liggen. Jij legt uit waarom de plek op de kabel uitmaakt.', 'A resident near the substation says nothing trips at his house, so the neighbours at the end must have a bad inverter. You explain why the place on the cable matters.'),
+    work: L('Een bewoner vooraan zegt dat de buren achteraan wel een slechte omvormer hebben. Jij legt uit waarom de plek op de kabel uitmaakt.', 'A resident up front says the neighbours at the end must have a bad inverter. You explain why the place on the cable matters.'),
   },
 
   'eng.gridbasics.profile.traps': {
@@ -103,10 +101,9 @@ export default {
     parts: [
       P('Van hoog naar laag', 'High to low', 'Hier staan alle kwartieren, van hoog naar laag. Wanneer iets gebeurde, zie je niet meer.', 'Here are all quarter-hours, high to low. You no longer see when something happened.'),
       P('De grens', 'The limit', 'De liggende lijn is wat het station aankan. In het gekleurde stuk zat het te vol.', 'The flat line is what the station can handle. In the coloured part it was too full.'),
-      P('Breed en hoog', 'Wide and high', 'De breedte van dat stuk is de tijd. De hoogte is hoe ver het erboven kwam.', 'The width of that part is the time. The height is how far the station went over.'),
-      P('Steil begin', 'Steep start', 'Gaat de lijn links steil omlaag, dan geeft maar een klein deel van de tijd het probleem.', 'If the line falls steeply on the left, only a small share of the time causes the problem.'),
+      P('Breed en hoog', 'Wide and high', 'De breedte van dat stuk is de tijd. De hoogte is hoe ver het erboven kwam.', 'The width of that part is the time. The height is how far it went over.'),
     ],
-    work: L('Een collega zegt dat station West vol is. Jij vraagt om de kromme en kijkt hoe breed het gekleurde stuk is, want een smalle punt vraagt iets anders dan een breed blok.', 'A colleague says station West is full. You ask for the curve and look how wide the coloured part is, because a narrow tip needs something else than a wide block.'),
+    work: L('Een collega zegt dat station West vol is. Jij vraagt om de kromme, want een smalle punt vraagt iets anders dan een breed blok.', 'A colleague says station West is full. You ask for the curve, because a narrow tip needs something else than a wide block.'),
   },
 
   'eng.gridbasics.balance.reserves': {

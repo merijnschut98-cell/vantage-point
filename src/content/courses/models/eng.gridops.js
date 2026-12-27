@@ -16,10 +16,10 @@ export default {
       total: 30, pieces: [{ at: 0, size: 0.5 }, { at: 4, size: 1 }, { at: 14, size: 0.5 }, { at: 29, size: 1 }],
     },
     parts: [
-      P('De keten', 'The chain', 'Aanvraag, offerte, ontwerp, vergunning, materiaal, planning, uitvoering en inbedrijfname volgen op elkaar.', 'Request, quote, design, permit, material, planning, building and commissioning follow each other.'),
+      P('De keten', 'The chain', 'Aanvraag, offerte, ontwerp, vergunning, materiaal, planning, uitvoering en inbedrijfname.', 'Request, quote, design, permit, material, planning, building and commissioning.'),
       P('De blokjes', 'The blocks', 'Dit is het werk aan de aansluiting: samen 3 weken waarin iemand er echt mee bezig is.', 'This is the work on the connection: 3 weeks in all of someone actually busy with it.'),
       P('Wachten', 'Waiting', 'Daartussen ligt de order stil: bij een ander team, bij de gemeente of bij de leverancier.', 'In between the order sits still: with another team, the municipality or the supplier.'),
-      P('Doorlooptijd', 'Lead time', 'Dit is de hele balk, van aanvraag tot werkende aansluiting, hier 30 weken.', 'This is the whole bar, from request to working connection, here 30 weeks.'),
+      P('Doorlooptijd', 'Lead time', 'Dit is de hele balk, hier 30 weken.', 'This is the whole bar, here 30 weeks.'),
     ],
     work: L('Een klant vraagt waarom zijn aansluiting zo lang duurt. Jij zoekt op waar zijn order nu stilligt, want harder graven maakt de lange balk weinig korter.', 'A customer asks why his connection takes so long. You look up where his order sits now, because digging faster hardly shortens the long bar.'),
   },
