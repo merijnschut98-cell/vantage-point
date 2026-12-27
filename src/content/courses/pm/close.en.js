@@ -358,6 +358,7 @@ export default {
             "Think of a smoke alarm that you can set to sensitive or insensitive. If it is too sensitive, it goes off when you cook. If it is too insensitive, it misses a real fire. Every setting is an agreement.",
             "Think of a salesperson who draws a bar chart whose axis only starts at a high number. A small difference then looks huge. The eye falls for it, so always look at where an axis starts."
           ],
+          "model": { "id": "pm.close.runchart.limits", "after": 0 },
           "ask": [
             "r4",
             "c0"
@@ -556,12 +557,7 @@ export default {
             "Think of two colleagues who get the same pay rise from the collective agreement in the same week. One also gets a bonus on top. That one’s extra amount is the bonus; the pay rise was shared with the other.",
             "Think of two neighbourhood supermarkets in the same town. One lowers its prices, the other does not. By looking at how both shops do compared with a year earlier, you see what the price cut did and what the whole town did."
           ],
-          "pictures": [
-            {
-              "id": "pm.close.attribution.did",
-              "alt": "Flow chart of difference-in-differences: the change on your line, the change on a comparable line without the project, and the difference between the two as the estimated effect."
-            }
-          ],
+          "model": { "id": "pm.close.attribution.did", "after": 1 },
           "ask": [
             "r0",
             "c1"
@@ -1703,6 +1699,7 @@ export default {
             "ask": "How do you close this project in an orderly way?",
             "reveal": "Take stock, then a safe stopping point for each item. The cell: nothing more is moved; the two moved machines stay, because moving them back costs money and the flow works, and the routing in the planning system is updated to match. The set-up standard: two training sessions for the night shift, so one standard runs on all shifts. The 5S layout is done: hand it to the team leader.\n\nThen invoice according to the termination clause, write a one-page closing report with why it stopped, and hold a short retrospective. To the team: “Your standard and the 5S stay; only the cell is not going ahead.”"
           },
+          "model": { "id": "pm.close.stop.money", "after": 0 },
           "ask": [
             "r3",
             "c1"
@@ -2595,12 +2592,6 @@ export default {
           "simpler": [
             "Think of a cooking workshop with a fixed course: first get acquainted, then lay out the ingredients, then work out what goes together, then decide what goes on the table and then clear up. With time per step there is room left for the cooking itself."
           ],
-          "pictures": [
-            {
-              "id": "pm.close.formats.phases",
-              "alt": "Flow diagram of the five phases of a 90-minute retrospective with their minutes: set the stage 10, gather data 25, generate insights 25, decide what to do 20, close 10."
-            }
-          ],
           "ask": [
             "r1"
           ]
@@ -2652,6 +2643,7 @@ export default {
           "simpler": [
             "Think of a restaurant guest who gives a grade for the meal on the way out. The cook who asks follow-up questions about a low grade learns more than the cook who only notes the average."
           ],
+          "model": { "id": "pm.close.formats.close", "after": 0 },
           "ask": [
             "r0",
             "c0"
@@ -2678,6 +2670,7 @@ export default {
             "ask": "How do you design the 90 minutes, phase by phase?",
             "reveal": "Set the stage, 10 minutes: a one-word check-in, and the agreement that it is about the process, not about who. Gather, 25 minutes: 4Ls on sticky notes, first each on their own and without a name, hung mixed rather than by shift.\n\nInsights, 25 minutes: make themes in mixed pairs of day and night. Decide, 20 minutes: dot voting, three dots per person, and two actions with an owner. Close, 10 minutes: ROTI and ask what the lowest scores missed."
           },
+          "model": { "id": "pm.close.formats.tension", "after": 0 },
           "ask": [
             "r4",
             "c1"
@@ -2900,6 +2893,7 @@ export default {
           "simpler": [
             "Think of a thermostat. Single loop: it turns the heating up when it is cold. Double loop: someone asks whether the set temperature itself is right."
           ],
+          "model": { "id": "pm.close.lessonbank.loops", "after": 0 },
           "ask": [
             "r0",
             "c0"
@@ -3593,12 +3587,6 @@ export default {
             "Think of a baker. Someone who says “I always take a loaf for my friends” is a fan. Someone who says “it is fine” is satisfied but does not pass it on. Someone who complains speaks badly of it.",
             "Think of a school that asks parents whether they would recommend it to a friend. Parents who do so enthusiastically and parents who advise against it tell you the most about the school."
           ],
-          "pictures": [
-            {
-              "id": "pm.close.evaluation.nps",
-              "alt": "Table of the Net Promoter Score: a 9 or 10 is a promoter, a 7 or 8 passive and 0 to 6 a detractor."
-            }
-          ],
           "ask": [
             "r0",
             "r1",
@@ -3617,6 +3605,7 @@ export default {
           "simpler": [
             "Think of a restaurant with few tables. One table that complains changes the average grade a lot. What that table said about the soup helps the cook more than the average."
           ],
+          "model": { "id": "pm.close.evaluation.limits", "after": 0 },
           "ask": [
             "r2"
           ]

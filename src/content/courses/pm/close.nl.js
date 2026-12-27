@@ -358,6 +358,7 @@ export default {
             "Denk aan een rookmelder die je gevoelig of ongevoelig kunt zetten. Staat hij te gevoelig, dan gaat hij af bij het koken. Staat hij te ongevoelig, dan mist hij een echte brand. Elke stand is een afspraak.",
             "Denk aan een verkoper die een staafdiagram tekent waarvan de as pas bij een hoog getal begint. Een klein verschil lijkt dan enorm. Het oog trapt erin, dus kijk altijd waar een as begint."
           ],
+          "model": { "id": "pm.close.runchart.limits", "after": 0 },
           "ask": [
             "r4",
             "c0"
@@ -556,12 +557,7 @@ export default {
             "Denk aan twee collega’s die in dezelfde week een loonsverhoging uit de cao krijgen. Eén krijgt daarbovenop een bonus. Het extra bedrag van die ene is de bonus; de cao-verhoging kreeg die persoon samen met de ander.",
             "Denk aan twee buurtsupermarkten in dezelfde stad. Eén verlaagt de prijzen, de ander niet. Door te kijken hoe beide winkels draaien ten opzichte van een jaar eerder, zie je wat de prijsverlaging deed en wat de hele stad deed."
           ],
-          "pictures": [
-            {
-              "id": "pm.close.attribution.did",
-              "alt": "Stroomschema van verschil-in-verschillen: de verandering op jouw lijn, de verandering op een vergelijkbare lijn zonder project, en het verschil tussen die twee als geschat effect."
-            }
-          ],
+          "model": { "id": "pm.close.attribution.did", "after": 1 },
           "ask": [
             "r0",
             "c1"
@@ -1703,6 +1699,7 @@ export default {
             "ask": "Hoe sluit je dit project ordelijk af?",
             "reveal": "Balans opmaken, dan per punt een veilig stoppunt. De cel: er wordt niets meer verplaatst; de twee verplaatste machines blijven staan, want terugzetten kost geld en de doorstroming werkt, en de routing in het planningssysteem wordt daarop aangepast. De instelstandaard: twee trainingen voor de nachtploeg, zodat in alle ploegen één standaard draait. De 5S-indeling is af: overdragen aan de teamleider.\n\nDan factureren volgens de beëindigingsclausule, een eindrapport van één A4 met waarom het stopte, en een korte terugblik. Aan het team: “Jullie standaard en de 5S blijven; alleen de cel gaat niet door.”"
           },
+          "model": { "id": "pm.close.stop.money", "after": 0 },
           "ask": [
             "r3",
             "c1"
@@ -2595,12 +2592,6 @@ export default {
           "simpler": [
             "Denk aan een kookworkshop met een vaste gang: eerst even kennismaken, dan de ingrediënten neerleggen, dan uitzoeken wat samen past, dan beslissen wat er op tafel komt en dan opruimen. Met tijd per stap blijft er ruimte voor het koken zelf."
           ],
-          "pictures": [
-            {
-              "id": "pm.close.formats.phases",
-              "alt": "Stroomschema van de vijf fases van een terugblik van 90 minuten met hun minuten: de toon zetten 10, gegevens verzamelen 25, inzichten zoeken 25, besluiten 20, afsluiten 10."
-            }
-          ],
           "ask": [
             "r1"
           ]
@@ -2652,6 +2643,7 @@ export default {
           "simpler": [
             "Denk aan een restaurantgast die bij het weggaan een cijfer geeft voor de maaltijd. De kok die doorvraagt bij een laag cijfer leert meer dan de kok die alleen het gemiddelde noteert."
           ],
+          "model": { "id": "pm.close.formats.close", "after": 0 },
           "ask": [
             "r0",
             "c0"
@@ -2678,6 +2670,7 @@ export default {
             "ask": "Hoe ontwerp je de 90 minuten, fase voor fase?",
             "reveal": "Toon zetten, 10 minuten: check-in met één woord, en de afspraak dat het over het proces gaat, niet over wie. Verzamelen, 25 minuten: 4L op post-its, eerst ieder voor zich en zonder naam, gemengd opgehangen in plaats van per ploeg.\n\nInzichten, 25 minuten: thema’s maken in gemengde duo’s van dag en nacht. Besluiten, 20 minuten: stippenstemmen, drie stippen per persoon, en twee acties met een eigenaar. Afsluiten, 10 minuten: ROTI en vragen wat de laagste scores misten."
           },
+          "model": { "id": "pm.close.formats.tension", "after": 0 },
           "ask": [
             "r4",
             "c1"
@@ -2900,6 +2893,7 @@ export default {
           "simpler": [
             "Denk aan een thermostaat. Enkele lus: hij zet de verwarming hoger als het koud is. Dubbele lus: iemand vraagt of de ingestelde temperatuur zelf wel klopt."
           ],
+          "model": { "id": "pm.close.lessonbank.loops", "after": 0 },
           "ask": [
             "r0",
             "c0"
@@ -3593,12 +3587,6 @@ export default {
             "Denk aan een bakker. Wie zegt: “Ik neem altijd een brood mee voor mijn vrienden”, is een fan. Wie zegt: “Het is prima”, is tevreden maar vertelt het niet door. Wie klaagt, praat er negatief over.",
             "Denk aan een school die ouders vraagt of ze die aan een vriend zouden aanraden. Ouders die dat enthousiast doen en ouders die dat afraden vertellen het meest over de school."
           ],
-          "pictures": [
-            {
-              "id": "pm.close.evaluation.nps",
-              "alt": "Tabel van de Net Promoter Score: een 9 of 10 is een promotor, een 7 of 8 passief en 0 tot en met 6 een criticus."
-            }
-          ],
           "ask": [
             "r0",
             "r1",
@@ -3617,6 +3605,7 @@ export default {
           "simpler": [
             "Denk aan een restaurant met weinig tafels. Eén tafel die klaagt, verandert het gemiddelde cijfer flink. Wat die tafel zei over de soep, helpt de kok meer dan het gemiddelde."
           ],
+          "model": { "id": "pm.close.evaluation.limits", "after": 0 },
           "ask": [
             "r2"
           ]
