@@ -37,6 +37,7 @@ export default {
         {
           id: 'load',
           title: 'Load against strength',
+          model: { id: 'eng.reliability.mechanisms.load', after: 0 },
           teach: [
             'A useful picture: a part fails when the load on it is higher than its strength. An overload is one load far above normal, such as a jam, a short circuit or lightning. It can strike at any age, so it looks random.\n\nWith degradation the strength falls over time through fatigue, wear, corrosion or ageing, until a normal load is enough. Degradation usually gives a warning and depends on age, which is why condition monitoring and planned replacement can work there.',
           ],
@@ -470,8 +471,9 @@ export default {
         {
           id: 'levels',
           title: 'Physical, human, latent',
+          model: { id: 'eng.reliability.rca.levels', after: 0 },
           teach: [
-            'The PROACT method of Robert Latino distinguishes three levels. The physical root is the mechanism, such as a fatigue crack at the keyway. The human root is a decision or action, such as fitting a coupling without aligning it. The latent root is the system that allowed it: no alignment tool, no standard, pressure to restart.\n\nFixing the physical root replaces a part. Fixing the latent root stops the failure on every similar asset. A human root is a decision to understand, not someone to blame.',
+            'The PROACT method of the firm Reliability Center distinguishes three levels. The physical root is the mechanism, such as a fatigue crack at the keyway. The human root is a decision or action, such as fitting a coupling without aligning it. The latent root is the system that allowed it: no alignment tool, no standard, pressure to restart.\n\nFixing the physical root replaces a part. Fixing the latent root stops the failure on every similar asset. A human root is a decision to understand, not someone to blame.',
             'Close the loop: every action gets an owner and a date, and after six to twelve months you check whether the failure came back.\n\nTypical mistakes: an RCFA form after every failure, as paperwork; analyses that stop at “operator error”; actions that only say “retrain”. Teams differ on how many analyses to run, but most prefer a few deep ones to many shallow ones. The sharp question: “Which latent root have we fixed, and on how many similar assets?”',
           ],
           why: [
@@ -837,6 +839,7 @@ export default {
         {
           id: 'matrix',
           title: 'The risk matrix',
+          model: { id: 'eng.reliability.criticality.matrix', after: 0 },
           teach: [
             'Most sites use a risk matrix: a grid with consequence on one axis and likelihood on the other. Score the consequence per category from 1 to 5, the likelihood from 1 to 5, and multiply: consequence 5 and likelihood 2 give 10 out of 25.\n\nMany sites take the highest category score as the consequence, not the sum, so that three light effects never outrank one serious safety risk. Practice varies, and risk specialists debate whether you may multiply scores at all; ask how the site does it.',
           ],
@@ -1062,6 +1065,7 @@ export default {
         {
           id: 'scoring',
           title: 'Scoring',
+          model: { id: 'eng.reliability.fmeca.scoring', after: 0 },
           teach: [
             'Scoring varies. Many plants score severity, occurrence and detection from 1 to 10 and multiply them into an RPN, the risk priority number. The AIAG-VDA automotive handbook (2019) replaced the RPN with Action Priority, which looks at severity first.\n\nFor installations many sites prefer to score consequence and likelihood on their own criticality matrix, so the FMECA and the asset ranking speak the same language. Whatever the method, check that a high-severity mode never hides behind a low total.',
           ],
@@ -1256,6 +1260,7 @@ export default {
         {
           id: 'parallel',
           title: 'Parallel and N-1',
+          model: { id: 'eng.reliability.redundancy.parallel', after: 0 },
           teach: [
             'Parallel redundancy: units of which fewer than all are needed, such as two pumps of which one is enough (1-out-of-2). The system stands still only when all of them do. Two pumps of 95% are together 99.75% available, because they are both down at the same time only 5% of 5% of the time. More general is k-out-of-n: for example three of four rectifiers needed.\n\nGrid operators design to N-1: the grid keeps supplying if any one component fails. In Dutch grids that applies mainly at the higher voltage levels.',
           ],
@@ -1516,6 +1521,7 @@ export default {
         {
           id: 'case',
           title: 'Two cable sections',
+          model: { id: 'eng.reliability.riskbased.case', after: 'example' },
           example: {
             kind: 'faded',
             text: 'A grid operator can replace one medium-voltage cable section this year. Section X: old paper-insulated cable, expected about 1.2 failures a year, each €25,000 (€15,000 repair plus €10,000 for lost customer minutes at the agreed value). Section Y: similar age, about 0.2 failures a year, €60,000 per failure because a hospital hangs off it, though it sits in a ring that switches over automatically within a minute.\n\nReplacing X costs €500,000, Y €450,000; both last 40 years and cut failures by about 90%. Converted to annual costs that is about €25,000 for X and €22,700 for Y.',
@@ -1728,6 +1734,7 @@ export default {
         {
           id: 'case',
           title: 'The compressed-air plant',
+          model: { id: 'eng.reliability.functions.case', after: 'example' },
           example: {
             kind: 'worked',
             text: 'A food plant’s machines need at least 6.5 bar to run. The compressor delivers 7.5 bar at its outlet; the dryer, filters and pipes lose 0.6 bar on the way. So the furthest machine sees 6.9 bar: a margin of 0.4 bar.\n\nThe team writes the primary function: “Supply at least 6.5 bar at the furthest machine, up to 900 m³/h.” When a filter clogs and adds 0.5 bar of loss, the machine sees only 6.4 bar: a functional failure, though the compressor runs fine. So filter clogging becomes a failure mode, with a pressure gauge across the filter as its check.\n\nSecondary functions: contain (leaks), deliver dry air (a dew point agreed with quality), protect (relief valve).',
@@ -1876,6 +1883,7 @@ export default {
         {
           id: 'start',
           title: 'Start from the function',
+          model: { id: 'eng.reliability.rcm.start', after: 0 },
           teach: [
             'Start from the function, with a number. “Pump 120 m³/h (cubic metres per hour) at 4 bar into tank T2” is a function; “pump water” is not. A pump that still runs but gives 90 m³/h has a functional failure: it misses the standard its users need.\n\nEach failure mode must be specific: “bearing seizes from lack of grease”, not “pump fails”. A failure mode that vague cannot be linked to a task.',
           ],
@@ -1904,6 +1912,7 @@ export default {
         {
           id: 'task',
           title: 'Choosing and running to failure',
+          model: { id: 'eng.reliability.rcm.task', after: 1 },
           teach: [
             'A task must be technically possible and worth doing. A condition-based task, such as vibration or oil analysis, needs a P-F interval: the time between the first detectable warning (P, potential failure) and the failure itself (F). A common rule of thumb is to inspect at half the P-F interval.',
             'Scheduled replacement only works with a clear wear-out age. If nothing works: run to failure, or redesign; in classic RCM (Moubray) redesign is compulsory when safety is at stake.',
@@ -2085,6 +2094,7 @@ export default {
         {
           id: 'cycle',
           title: 'The loop and the data',
+          model: { id: 'eng.reliability.program.cycle', after: 0 },
           teach: [
             'A reliability programme is a loop: capture failure data, analyse the worst assets, change the maintenance strategy or the design, and measure the effect.\n\nThe data usually starts in the work orders in the CMMS, the maintenance software: asset, failure mode, cause, downtime. On most sites the codes say “broken” and “repaired”. Fix the failure coding first, and keep the code list short enough, a dozen or two, that technicians actually use it.',
           ],
@@ -2323,6 +2333,7 @@ export default {
         {
           id: 'criteria',
           title: 'Criteria for decisions',
+          model: { id: 'eng.reliability.assetmgmt.criteria', after: 0 },
           teach: [
             'ISO 55001 asks for criteria for decisions about risk, life-cycle cost and performance. Those criteria are built with tools such as criticality, FMECA, RCM, Weibull, spares and life-cycle cost.\n\nA neighbouring standard, IEC 60300-1, covers dependability management: reliability, maintainability (how easily it is repaired) and supportability (spares, tools, people) together, managed from design onwards. Its point: designing reliability in is cheaper than maintaining it in later.',
           ],
@@ -2560,6 +2571,7 @@ export default {
         {
           id: 'const',
           title: 'Constant failure rate',
+          model: { id: 'eng.reliability.mtbf.const', after: 0 },
           teach: [
             'If failures are random, you have a constant failure rate (Weibull beta around 1), and R(t) = e^(−t ÷ MTBF). At t = MTBF, R is about 37%: only about a third of units survive to the MTBF.\n\nFor short times R is about 1 − t ÷ MTBF. A pump with an MTBF of 5 years has about an 82% chance of a year without failure. With a constant rate, failure rates of parts in series simply add up.',
           ],
@@ -2758,6 +2770,7 @@ export default {
         {
           id: 'lever',
           title: 'Spares and response time',
+          model: { id: 'eng.reliability.availability.lever', after: 0 },
           teach: [
             'In many plants waiting is the biggest share of downtime, not the repair. That makes spares and response time reliability levers, just like MTBF: a part on the shelf next to the line, a kit ready for the job, a technician on call for the bottleneck.\n\nHow much of such a part to hold is its own trade-off between cost and risk.',
           ],
@@ -3188,14 +3201,18 @@ export default {
         {
           id: 'replace',
           title: 'Repair or replace',
+          model: { id: 'eng.reliability.lcc.replace', after: 1 },
           teach: [
             'Repair or replace is not “repair cost versus new price”. Compare the future costs of keeping the old asset (repairs, rising failures, downtime, energy) with the future costs of the new one, including its price.\n\nWhat was spent on the old asset in the past is a sunk cost and does not count. Some firms use “replace when the repair costs over 50 to 60% of new”; that is a crude rule of thumb, not an analysis.',
+            'When is an asset due for replacement, even if it still works? The longer you keep it, the less the purchase costs per year, but the more you spend per year on maintenance, failures and energy. The number of years at which those two together are lowest is called the economic life.',
           ],
           why: [
             'What is already spent does not come back, whichever you choose. Only what the options cost differently from now on can steer the decision.',
+            'You pay the purchase once, so you spread it over more and more years. Wear does the opposite and makes every next year more expensive. Somewhere in between lies the cheapest point.',
           ],
           simpler: [
             'Someone who has already put a lot of money into repairing an old washing machine looks only at what keeping it and buying a new machine cost from now on. The past does not come back, whichever you choose.',
+            'An old bicycle still rides, but every year something is added: a tyre, a chain, new brakes. One day it costs more per year than another bicycle would. It is not broken then, but it is due for replacement.',
           ],
           ask: ['r1'],
         },
