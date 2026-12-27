@@ -2477,13 +2477,13 @@ export default {
         {
           q: 'Je gebruikt 1-2-4-All: twaalf mensen denken eerst alleen na, praten dan in tweetallen, dan in viertallen en dan met de hele groep. Een collega wil de tweetallen en viertallen schrappen. Wat verlies je daarmee?',
           options: [
-            'Ideeën die iemand niet voor de hele zaal durft te noemen',
+            'Ideeën die iemand niet voor de hele groep durft te noemen',
             'De stille tijd waarin mensen zelf een idee bedenken',
-            'Het oordeel van de groepjes over welk idee het beste is',
-            'Het moment waarop de hele zaal ideeën van anderen hoort',
+            'De stemming waarin de hele groep het beste idee kiest',
+            'Het moment waarop de hele groep ideeën van anderen hoort',
           ],
-          answer: 'Ideeën die iemand niet voor de hele zaal durft te noemen',
-          why: 'Voor elf anderen houdt een stille collega zijn idee vaak voor zich. Tegen één ander vertelt hij het wel, en die denkt erover mee. Zo komt het toch in de zaal. De stille tijd en het gesprek met de hele zaal schrap je niet. En de groepjes kiezen nog niets: je bent aan het verzamelen.',
+          answer: 'Ideeën die iemand niet voor de hele groep durft te noemen',
+          why: 'Voor elf anderen houdt een stille collega zijn idee vaak voor zich. Tegen één ander vertelt hij het wel, en die denkt erover mee. Zo komt het toch in de groep. De stille tijd en het gesprek met iedereen schrap je niet. En een stemming hoort niet bij deze werkvorm: je bent aan het verzamelen.',
         },
         {
           q: 'Je begeleidt een groep op afstand, met een digitaal bord vol geeltjes. Wat doet elke functie van zo’n bord?',

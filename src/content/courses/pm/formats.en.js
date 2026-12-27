@@ -2475,15 +2475,15 @@ export default {
           why: 'Within a day the top three go into the plan as actions with an owner and a date; the rest becomes a list for later. An idea without an owner or a date is soon forgotten.',
         },
         {
-          q: 'You use 1-2-4-All: twelve people first think alone, then talk in pairs, then in foursomes and then with the whole group. A colleague wants to drop the pairs and the foursomes. What do you lose by that?',
+          q: 'You use 1-2-4-All: twelve people first think alone, then talk in pairs, then in groups of four and then with the whole group. A colleague wants to drop the pairs and the groups of four. What do you lose?',
           options: [
-            'Ideas that someone does not dare to tell the whole room',
+            'Ideas that someone does not dare to tell the whole group',
             'The quiet time in which people think up an idea themselves',
-            'The small groups’ judgement on which idea is the best one',
-            'The moment when the whole room hears the ideas of others',
+            'The vote in which the whole group picks the best idea',
+            'The moment when the whole group hears the ideas of others',
           ],
-          answer: 'Ideas that someone does not dare to tell the whole room',
-          why: 'In front of eleven others a quiet colleague often keeps an idea back. To one other person they do tell it, and that person thinks along. So it reaches the room after all. The quiet time and the talk with the whole room stay. And the small groups do not choose yet: you are still collecting.',
+          answer: 'Ideas that someone does not dare to tell the whole group',
+          why: 'In front of eleven others a quiet colleague often keeps an idea back. To one other person they do tell it, and that person thinks along. So it reaches the group after all. The quiet time and the talk with everyone stay. And a vote is not part of this method: you are still collecting.',
         },
         {
           q: 'You guide a remote group with an online board full of sticky notes. What does each function of such a board do?',

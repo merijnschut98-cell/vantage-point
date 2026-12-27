@@ -178,7 +178,7 @@ export default {
         ['“After a faulty version it worked again in 40 minutes.”', 'How fast do we recover?'],
         ['“Of six new versions we have to roll back one at once.”', 'How often does it go wrong?'],
       ],
-      why: 'Two numbers are about speed, two about stability. You need them together: delivering often is great, until one in six goes wrong. These are the DORA metrics: lead time, deployment frequency, recovery time and change fail rate.',
+      why: 'You need them together: delivering often is great, until one in six goes wrong. These are DORA’s four keys: lead time and deployment frequency for speed, recovery time and change fail rate for stability. Since 2024 DORA has added a fifth metric and counts recovery time under throughput.',
     },
     {
       id: 'b12',

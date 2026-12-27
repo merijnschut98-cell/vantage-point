@@ -1,28 +1,10 @@
 // Pictures of the DevOps module (film split, 11 Dec 2026): the DORA lesson lost the pipeline film it borrowed and
 // became a text lesson. Plain data, drawn by src/ui/picture.js; every label is { nl, en } and occurs in the text of
-// the lesson that shows it (tests/picture.test.js). Two static structures: the four keys in two groups, and the
-// confectionery plant's four numbers as a small dashboard.
+// the lesson that shows it (tests/picture.test.js). One static structure: the
+// confectionery plant's four numbers as a small dashboard (the four keys are a model card, models/pm.devops.js).
 const L = (en, nl) => ({ en, nl });
 
 export default {
-  // pm.devops.fourkeys: the four keys, two about speed and two about stability
-  'pm.devops.fourkeys.keys': {
-    kind: 'tree',
-    root: {
-      label: L('the four keys', 'de vier sleutels'),
-      children: [
-        { label: L('Speed', 'Snelheid'), children: [
-          { label: L('Deployment frequency', 'Deployfrequentie') },
-          { label: L('Change lead time', 'Doorlooptijd van een wijziging') },
-        ] },
-        { label: L('Stability', 'Stabiliteit'), children: [
-          { label: L('Change fail rate', 'Faalpercentage van wijzigingen') },
-          { label: L('Failed deployment recovery time', 'Hersteltijd na een mislukte deploy') },
-        ] },
-      ],
-    },
-  },
-
   // pm.devops.fourkeys: the four numbers of the confectionery plant, one row each
   'pm.devops.fourkeys.plant': {
     kind: 'table',
