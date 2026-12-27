@@ -69,6 +69,7 @@ export default {
           simpler: [
             'Honey dripping off a spoon flows in smooth layers: its thickness damps every unrest. Water tumbling down as a waterfall swirls and splashes, because it is too fast to stay calm. That swirling mixes everything, the heat included.',
           ],
+          model: { id: 'eng.fluids.flow.laminar', after: 0 },
           ask: ['r3', 'c0'],
         },
         {
@@ -218,6 +219,7 @@ export default {
           simpler: [
             'Think of a drain that has not been cleaned for years. A crust of soap and grease sits on the wall. The hole is narrower and the wall is rough, so the water runs away with difficulty. Nobody sees it happen, until the sink stays full.',
           ],
+          model: { id: 'eng.fluids.friction.rough', after: 0 },
           ask: ['r4'],
         },
         {
@@ -546,6 +548,7 @@ export default {
           simpler: [
             'Think of a wheelbarrow full of sand that you push up a slope. What you deliver depends on how heavy it is and how fast you walk. But your body has to eat more than that: your muscles get only a part of what is in your bread.',
           ],
+          model: { id: 'eng.fluids.sizing.power', after: 0 },
           ask: ['r1'],
         },
         {
@@ -726,6 +729,7 @@ export default {
           simpler: [
             'Runners have a pace at which they run most smoothly. Force the pace far above or below it, and the stride gets clumsy and knees and ankles wear faster. A pump has such a pace: the BEP.',
           ],
+          model: { id: 'eng.fluids.pumps.bep', after: 0 },
           ask: ['r3', 'c0'],
         },
         {
@@ -861,6 +865,7 @@ export default {
           simpler: [
             'Think of a scooter where you give full throttle while the brake is half on to go slower. The motor works hard and the brake gets hot, so the energy is lost. If you ease off the throttle, the scooter uses much less.',
           ],
+          model: { id: 'eng.fluids.speed.throttle', after: 0 },
           ask: ['r4'],
         },
         {
@@ -1051,6 +1056,7 @@ export default {
           simpler: [
             'A fire engine that sucks water from a canal does badly if the hose is long, thin and kinked, or if the canal is low. Put the engine closer to the water and take a wide, short hose, and it works again. Hot water makes it harder still.',
           ],
+          model: { id: 'eng.fluids.cavitation.fixes', after: 0 },
           ask: ['r3'],
         },
         {
@@ -1186,6 +1192,7 @@ export default {
           simpler: [
             'Think of the consumption of a coffee machine per cup. If you put in more and more power for the same cup, something is wrong. The number per cup shows that, even if you make a lot of coffee on one day and little on another.',
           ],
+          model: { id: 'eng.fluids.pumpsystem.specific', after: 0 },
           ask: ['r1'],
         },
         {
@@ -1348,6 +1355,7 @@ export default {
           simpler: [
             'A down jacket keeps you warm, not because of the down itself, but because it holds still air between the fluffs. A metal bench feels much colder in winter than a wooden bench, even though they have the same temperature, because metal carries the heat of your body away much faster.',
           ],
+          model: { id: 'eng.fluids.transfer.conduct', after: 0 },
           ask: ['r2'],
         },
         {
@@ -1540,6 +1548,7 @@ export default {
           simpler: [
             'Think of tanks of water connected by a little tube. If the water in one tank stands much higher, it flows over quickly. If the levels are nearly equal, it runs more and more slowly. For the very last bit you need a much wider tube.',
           ],
+          model: { id: 'eng.fluids.heat.approach', after: 0 },
           ask: ['r3', 'c0'],
         },
         {

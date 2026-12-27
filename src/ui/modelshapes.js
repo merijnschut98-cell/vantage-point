@@ -18,6 +18,7 @@ import * as plan from './modelplan.js';
 import * as talk from './modeltalk.js';
 import * as portfolio from './modelportfolio.js';
 import * as rel from './modelrel.js';
+import { regimes, moody, pipesizes, duty, affinity, npsh, wirewater, threeways, exchange } from './modelfluids.js';
 import * as cost from './modelcost.js';
 import * as it from './modelit.js';
 import * as run from './modelrun.js';
@@ -239,7 +240,7 @@ function blocks(m, L) {
   return [out, c + 90];
 }
 
-const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet, ...lean, ...world, ...quality, ...project, ...talk, ...plan, ...earth, ...climate, ...resources, ...people, targets, verdict, voices, wander, loss, runs, gaugesplit, guard, mixing, cusum, ewma, probplot, ocap, ...agile, ...run, ...devops, ...it, ...rel, ...portfolio, costpile: cost.costpile, drivers: cost.drivers, doubling: cost.doubling, breakeven: cost.breakeven, twoways: cost.twoways, whale: cost.whale, deathspiral: cost.deathspiral, cashline: cost.cashline, discount: cost.discount, qualitycost: cost.qualitycost, boxscore: cost.boxscore, costbridge: cost.costbridge };
+const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet, ...lean, ...world, ...quality, ...project, ...talk, ...plan, ...earth, ...climate, ...resources, ...people, targets, verdict, voices, wander, loss, runs, gaugesplit, guard, mixing, cusum, ewma, probplot, ocap, ...agile, ...run, ...devops, ...it, ...rel, regimes, moody, pipesizes, duty, affinity, npsh, wirewater, threeways, exchange, ...portfolio, costpile: cost.costpile, drivers: cost.drivers, doubling: cost.doubling, breakeven: cost.breakeven, twoways: cost.twoways, whale: cost.whale, deathspiral: cost.deathspiral, cashline: cost.cashline, discount: cost.discount, qualitycost: cost.qualitycost, boxscore: cost.boxscore, costbridge: cost.costbridge };
 export const SHAPE_NAMES = Object.keys(SHAPES);
 
 // The plain tree of one card: [nodes, height]. The content check reads it without a browser.

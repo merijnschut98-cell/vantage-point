@@ -69,6 +69,7 @@ export default {
           simpler: [
             'Honing die van een lepel druipt, vloeit in gladde lagen: de dikte dempt elke onrust. Water dat als waterval naar beneden stort, kolkt en spat, omdat het te snel is om rustig te blijven. Dat kolken mengt alles door elkaar, ook de warmte.',
           ],
+          model: { id: 'eng.fluids.flow.laminar', after: 0 },
           ask: ['r3', 'c0'],
         },
         {
@@ -218,6 +219,7 @@ export default {
           simpler: [
             'Denk aan een afvoer die jaren niet is schoongemaakt. Aan de wand zit een korst van zeep en vet. Het gat is smaller en de wand is ruw, dus het water loopt moeizamer weg. Niemand ziet het gebeuren, tot de gootsteen vol blijft staan.',
           ],
+          model: { id: 'eng.fluids.friction.rough', after: 0 },
           ask: ['r4'],
         },
         {
@@ -546,6 +548,7 @@ export default {
           simpler: [
             'Denk aan een kruiwagen vol zand die je een helling op duwt. Wat je levert hangt af van het gewicht van de kruiwagen en van je looptempo. Maar je lichaam moet meer eten dan dat: je spieren halen maar een deel uit je brood.',
           ],
+          model: { id: 'eng.fluids.sizing.power', after: 0 },
           ask: ['r1'],
         },
         {
@@ -726,6 +729,7 @@ export default {
           simpler: [
             'Hardlopers hebben een tempo waarin ze het soepelst lopen. Forceer je het tempo ver erboven of eronder, dan wordt de pas stuntelig en raken knieën en enkels sneller beschadigd. Een pomp heeft zo’n tempo: het BEP.',
           ],
+          model: { id: 'eng.fluids.pumps.bep', after: 0 },
           ask: ['r3', 'c0'],
         },
         {
@@ -861,6 +865,7 @@ export default {
           simpler: [
             'Denk aan een scooter waarvan je vol gas geeft terwijl de rem half aanstaat om langzamer te gaan. De motor werkt hard en de rem wordt heet, dus de energie gaat verloren. Neem je gas terug, dan verbruikt de scooter veel minder.',
           ],
+          model: { id: 'eng.fluids.speed.throttle', after: 0 },
           ask: ['r4'],
         },
         {
@@ -1051,6 +1056,7 @@ export default {
           simpler: [
             'Een brandweerwagen die water uit een gracht zuigt, gaat slecht als de slang lang, dun en geknikt is, of als de gracht laag staat. Zet de wagen dichter bij het water en neem een wijde, korte slang, en het gaat weer. Heet water maakt het nog moeilijker.',
           ],
+          model: { id: 'eng.fluids.cavitation.fixes', after: 0 },
           ask: ['r3'],
         },
         {
@@ -1186,6 +1192,7 @@ export default {
           simpler: [
             'Denk aan het verbruik van een koffiezetapparaat per kop. Zet je steeds meer stroom in voor dezelfde kop, dan is er iets mis. Het getal per kop laat dat zien, ook als je de ene dag veel en de andere dag weinig koffie zet.',
           ],
+          model: { id: 'eng.fluids.pumpsystem.specific', after: 0 },
           ask: ['r1'],
         },
         {
@@ -1348,6 +1355,7 @@ export default {
           simpler: [
             'Een donsjas houdt warm, niet door het dons zelf, maar doordat het stilstaande lucht vasthoudt tussen de pluisjes. Een metalen bankje voelt in de winter veel kouder dan een houten bankje, ook al hebben ze dezelfde temperatuur, omdat metaal de warmte van je lichaam veel sneller wegvoert.',
           ],
+          model: { id: 'eng.fluids.transfer.conduct', after: 0 },
           ask: ['r2'],
         },
         {
@@ -1540,6 +1548,7 @@ export default {
           simpler: [
             'Denk aan bakken water die met een buisje zijn verbonden. Staat het water in de ene bak veel hoger, dan stroomt het snel over. Zijn de peilen bijna gelijk, dan loopt het steeds trager. Voor het allerlaatste stukje heb je een veel wijder buisje nodig.',
           ],
+          model: { id: 'eng.fluids.heat.approach', after: 0 },
           ask: ['r3', 'c0'],
         },
         {
