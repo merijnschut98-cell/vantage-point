@@ -32,11 +32,11 @@ export default {
     by: L('Mike Cohn, bekend uit zijn boek van 2009', 'Mike Cohn, known from his 2009 book'),
     source: 'https://martinfowler.com/bliki/TestPyramid.html',
     alt: L('Een piramide in drie lagen: onderaan breed de unittests, daarboven integratietests, in de smalle top end-to-end-tests.', 'A pyramid in three layers: wide at the bottom unit tests, above them integration tests, in the narrow top end-to-end tests.'),
-    draw: { note: L('trager en echter', 'slower and more real'), up: true, layers: [L('end-to-end', 'end-to-end'), L('integratietests', 'integration tests'), L('unittests', 'unit tests')] },
+    draw: { note: L('trager, dichter bij de praktijk', 'slower, closer to reality'), up: true, layers: [L('end-to-end', 'end-to-end'), L('integratietests', 'integration tests'), L('unittests', 'unit tests')] },
     parts: [
       P('Unittests', 'Unit tests', 'Onderaan en het breedst: heel veel kleine tests van één stukje code, klaar in milliseconden.', 'At the bottom and widest: very many small tests of one piece of code, done in milliseconds.'),
       P('Integratietests', 'Integration tests', 'In het midden: werken twee onderdelen goed samen, zoals het MES en zijn database?', 'In the middle: do two parts work together properly, such as the MES and its database?'),
-      P('End-to-end', 'End-to-end', 'Bovenaan en het smalst: een paar tests die een hele handeling naspelen. Trager en echter.', 'At the top, narrowest: a few tests playing through a whole task. Slower and more real.'),
+      P('End-to-end', 'End-to-end', 'Bovenaan en het smalst: een paar tests die een hele handeling naspelen. Trager, dichter bij de praktijk.', 'At the top, narrowest: a few tests playing a whole task. Slower, closer to reality.'),
     ],
     work: L('Bij een programma dat pallets telt, controleren veel kleine tests de rekenregels. Een paar end-to-end-tests scannen een pallet en kijken of het magazijn hem ziet.', 'For a program that counts pallets, many small tests check the sums. A few end-to-end tests scan a pallet and see whether the warehouse gets it.'),
   },
@@ -94,8 +94,8 @@ export default {
       ],
     },
     parts: [
-      P('Snelheid', 'Speed', 'Hoe vaak je iets live zet, en hoe lang een wijziging onderweg is.', 'How often you go live, and how long a change takes.'),
-      P('Stabiliteit', 'Stability', 'Hoe vaak een deploy direct herstel vraagt, en hoe snel dat lukt.', 'How often a deployment needs fixing at once, and how fast.'),
+      P('Snelheid', 'Speed', 'Hoe vaak je iets live zet, liefst vaak, en hoe lang een wijziging duurt, liefst kort.', 'How often you go live, ideally often, and how long a change takes, ideally short.'),
+      P('Stabiliteit', 'Stability', 'Hoe vaak een deploy direct herstel vraagt, liefst weinig, en hoe snel dat lukt.', 'How often a deployment needs fixing at once, ideally low, and how fast that goes.'),
       P('Sinds 2024', 'Since 2024', 'DORA telt nu vijf cijfers en zet hersteltijd bij doorvoer (throughput).', 'DORA now counts five, and files recovery time under throughput.'),
     ],
     work: L('Een magazijnteam zet elke dag iets live. Vraag dan ook hoe vaak het daarna misging.', 'A warehouse team goes live every day. Also ask how often it then went wrong.'),
@@ -144,10 +144,10 @@ export default {
     alt: L('Drie manieren op acht servers: blue-green zet acht nieuwe naast de oude, canary begint met één, rolling vervangt om de beurt.', 'Three ways with eight servers: blue-green puts eight new ones beside the old, canary starts with one, rolling replaces them one after another.'),
     draw: {
       servers: 8, canary: 1, rolled: 3, names: [L('Blue-green', 'Blue-green'), L('Canary', 'Canary'), L('Rolling', 'Rolling')],
-      old: L('oud', 'old'), fresh: L('nieuw', 'new'), of: L('van', 'of'), all: L('al het verkeer om', 'all traffic over'), few: L('nieuw', 'new'), turn: L('om de beurt', 'one after another'),
+      old: L('oud', 'old'), fresh: L('nieuw', 'new'), of: L('van', 'of'), all: L('al het verkeer om', 'switch all traffic'), few: L('nieuw', 'new'), turn: L('om de beurt', 'one after another'),
     },
     parts: [
-      P('Blue-green', 'Blue-green', 'Een tweede, gelijke set krijgt de nieuwe versie. Daarna gaat in één keer al het verkeer om.', 'A second, equal set gets the new version. Then all traffic over to it at once.'),
+      P('Blue-green', 'Blue-green', 'Een tweede, gelijke set krijgt de nieuwe versie. Daarna gaat in één keer al het verkeer om.', 'A second, equal set gets the new version. Then you switch all traffic to it at once.'),
       P('Canary', 'Canary', 'Eerst krijgt een klein deel de nieuwe versie, hier één server. Gaat dat goed, dan volgt de rest.', 'First a small part gets the new version, here one server. If that goes well, the rest follows.'),
       P('Rolling', 'Rolling', 'Servers worden om de beurt vervangen. Even draaien oud en nieuw naast elkaar.', 'Servers are replaced one after another. For a while old and new run side by side.'),
     ],
