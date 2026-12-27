@@ -2045,7 +2045,7 @@ export default {
           kind: 'all',
           options: ['Er waren te weinig klanten gevraagd, door een te lage voorspelling', 'De klanten kregen hun geld later dan beloofd', 'Het werd onverwacht drukker, en het team stuurde niet bij', 'Er waren meer klanten gevraagd dan er nodig waren', 'Een klant leverde minder dan hij had toegezegd'],
           answers: ['Er waren te weinig klanten gevraagd, door een te lage voorspelling', 'Het werd onverwacht drukker, en het team stuurde niet bij', 'Een klant leverde minder dan hij had toegezegd'],
-          why: 'Is de voorspelling te laag, dan spreek je met te weinig klanten af dat ze minder gebruiken. Wordt het op de dag zelf drukker, dan moet het team dat zien en bijsturen. En levert een klant niet, dan blijft er een gat. Te veel klanten vragen kost geld en laat betalen is vervelend, maar het station raakt er niet vol van.',
+          why: 'Is de voorspelling te laag, dan spreek je met te weinig klanten af dat ze minder gebruiken. Wordt het die dag drukker, dan moet het team bijsturen. En levert een klant niet, dan blijft er een gat. Te veel klanten vragen kost geld en laat betalen is vervelend, maar het station raakt daar niet vol van.',
         },
       ],
       practice: [

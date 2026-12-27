@@ -980,7 +980,7 @@ async function openAtPart(pg, subject, slug, lessonId, k) {
     a.go('lesson', { subject: sub, moduleId: `${sub}.${sl}`, lessonId: id });
   }, [subject, slug, lessonId, lesson.parts.slice(0, k).map((x) => x.id)]);
   await pg.locator('.opener-card, .part-bar').first().waitFor();
-  if (await pg.locator('.opener-card').count()) await pg.locator('.opener-begin').click();
+  if (await pg.locator('.opener-card').count()) await pg.locator('.opener-card .reel-next').click();
   await pg.locator('.part-bar').waitFor();
   return lesson;
 }
@@ -1325,7 +1325,7 @@ await step('a lesson that is not split: guess, read, example, one quiz with a mi
   const id = 'pm.perform.kpis';
   await page.evaluate((x) => window.__app.go('lesson', { subject: 'pm', moduleId: 'pm.perform', lessonId: x }), id);
   await page.locator('.opener-card, .pre-card').first().waitFor();
-  if (await page.locator('.opener-card').count()) await page.locator('.opener-begin').click();
+  if (await page.locator('.opener-card').count()) await page.locator('.opener-card .reel-next').click();
   const lesson = await lessonOf(page, 'pm', 'perform', id);
   if (lesson.parts) throw new Error(`${id} is split now: take another lesson, or drop this step when none is left`);
   const now = async (name) => page.locator('.steps [aria-current="step"]', { hasText: name }).waitFor();
@@ -2411,9 +2411,12 @@ await step('my real week: add, rehearse, reflect (text stays text)', async () =>
   });
   await page.reload();
   await page.locator('.rw-card').click();
+  // The tap on how it went is stored there and turns the card; the line on the back is kept when he leaves the field.
   await page.locator('.rw-reflect .rate-btn').nth(3).click();
+  await page.locator('.rw-reflect .fc-back').waitFor();
+  await page.waitForTimeout(600);
   await page.locator('.rw-reflect .text-input').fill('eerst mijn punt, dan de uitleg');
-  await page.getByRole('button', { name: 'Opslaan' }).click();
+  await page.locator('.rw-reflect .text-input').press('Enter');
   await page.getByRole('button', { name: /Voortgang/ }).click().catch(async () => { await page.goto(BASE); await page.getByRole('button', { name: /Voortgang/ }).click(); });
   await page.locator('.rw-learned', { hasText: 'eerst mijn punt' }).waitFor();
 });
@@ -2550,9 +2553,16 @@ await step('weekly reset: new week asks for a focus, which then leads the lesson
     localStorage.setItem('spraakwater:v1', JSON.stringify(st));
   });
   await page.goto(BASE);
-  await page.locator('.screen.weekly .week-option').first().waitFor();
+  await page.locator('.screen.weekly .week-card-look').waitFor();
   await shot('46-weekly');
+  if (await page.locator('.screen.weekly .btn-primary').count()) throw new Error('no filled button on new week');
+  await page.keyboard.press('ArrowRight');
   await page.locator('.week-option', { hasText: 'Spreekstructuren' }).click();
+  await page.locator('.week-card-pick .fc-back').waitFor();
+  if (await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).weekly.focus) !== 'frame') throw new Error('not stored at the tap');
+  await page.waitForTimeout(600);
+  await shot('46b-weekly-chosen');
+  await page.locator('.week-done').click();
   await page.locator('.btn-hero', { hasText: 'focus: Spreekstructuren' }).waitFor();
   await page.locator('.btn-hero').click();
   await page.locator('.reason-chip', { hasText: 'focus deze week' }).waitFor();
@@ -3118,13 +3128,21 @@ await step('skills used in real life: chips on the reflection, counts on the wee
   await page.goto(BASE);
   await page.locator('.rw-card').click();
   await page.locator('.rw-reflect .rate-btn').nth(3).click();
+  await page.locator('.rw-reflect .fc-back').waitFor();
+  await page.waitForTimeout(600);
   await page.locator('.skill-chip', { hasText: 'Spreekstructuren' }).click();
   await page.locator('.skill-chip', { hasText: 'Doorvragen' }).click();
   await page.locator('.skill-chip', { hasText: 'Doorvragen' }).click(); // tap again: off
   await page.locator('.skill-chip', { hasText: 'Iets anders' }).click();
   if (await page.locator('.skill-chip[aria-pressed="true"]').count() !== 2) throw new Error('chip toggle state');
   await shot('55-reflect-skills');
-  await page.getByRole('button', { name: 'Opslaan' }).click();
+  // A mis-tap is put right: back to the front, another number, the skills stay.
+  await page.locator('.rw-reflect .turn-change').click();
+  await page.locator('.rw-reflect .fc-front .rate-btn').first().waitFor();
+  await page.waitForTimeout(600); // a tap during the turn is dropped
+  await page.locator('.rw-reflect .fc-front .rate-btn').nth(4).click();
+  await page.locator('.rw-reflect .fc-back .fc-title', { hasText: '5 van 5' }).waitFor();
+  if (await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).events.find((e) => e.id === 'sk1').reflection.rating) !== 5) throw new Error('the change was not stored');
   const skills = await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).events.find((e) => e.id === 'sk1').reflection.skills);
   if (skills.join(',') !== 'frame,other') throw new Error(`stored skills: ${skills}`);
   await page.evaluate(() => {
@@ -3139,7 +3157,11 @@ await step('skills used in real life: chips on the reflection, counts on the wee
   await card.locator('.skill-use-line', { hasText: 'Iets anders: 1× echt gebruikt' }).waitFor();
   if (await card.locator('.skill-use-line').count() > 3) throw new Error('more than three lines');
   await shot('56-weekly-skills');
+  await page.locator('.week-card-look .reel-next').click();
   await page.getByRole('button', { name: /Laat het meebewegen/ }).click();
+  await page.locator('.week-card-pick .fc-back .fc-title', { hasText: 'Gekozen: Laat het meebewegen' }).waitFor();
+  await page.waitForTimeout(600);
+  await page.locator('.week-done').click();
   await page.locator('.btn-hero').waitFor();
 });
 
@@ -4027,14 +4049,14 @@ await step('level openers: the card before the first lesson at a level, once; "W
   if (await card.locator('.guide').count() !== 1) throw new Error('Andon missing on the opener card');
   if ((await card.locator('.guide-say').innerText()).trim() !== await text('nl', 2)) throw new Error('opener text differs from the data');
   if ((await card.locator('.opener-title').innerText()).trim() !== 'Wat verandert op Werkkennis') throw new Error('opener title');
-  await onePrimary(p, 'opener card');
-  const begin = p.locator('.opener-begin');
-  if ((await begin.innerText()).trim() !== 'Begin') throw new Error('begin label (nl: Begin)');
-  if ((await begin.boundingBox()).height < 44) throw new Error('begin under 44 px');
+  await noPrimary(p, 'opener card');
+  const begin = p.locator('.opener-card .reel-next');
+  if ((await begin.getAttribute('aria-label')) !== 'Volgende kaart') throw new Error('arrow label (nl)');
+  if ((await begin.boundingBox()).height < 44) throw new Error('arrow under 44 px');
   if (await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) throw new Error('opener card scrolls sideways');
   await shotP('opener-card-light-nl');
-  // Focus is on the card's heading, so a screen reader starts there.
-  if (!(await p.evaluate(() => document.activeElement && document.activeElement.classList.contains('opener-title')))) throw new Error('focus not on the opener heading');
+  // Focus is on the card, which is named by its heading, so a screen reader starts there.
+  if (!(await p.evaluate(() => document.activeElement && document.activeElement.getAttribute('aria-labelledby') === 'opener-title'))) throw new Error('focus not on the opener card');
   await p.setViewportSize({ width: 320, height: 700 });
   if (await p.evaluate(() => document.documentElement.scrollWidth > document.documentElement.clientWidth)) throw new Error('opener card scrolls sideways at 320');
   await p.setViewportSize({ width: 390, height: 844 });
@@ -4051,7 +4073,7 @@ await step('level openers: the card before the first lesson at a level, once; "W
   await (await openChapter(p.locator('.module-screen'))).locator('.ls-row').nth(1).click();
   await p.locator('.opener-title', { hasText: 'What changes at Working knowledge' }).waitFor();
   if ((await p.locator('.opener-card .guide-say').innerText()).trim() !== await text('en', 2)) throw new Error('English opener text differs from the data');
-  if ((await p.locator('.opener-begin').innerText()).trim() !== 'Start') throw new Error('English begin label (en: Start)');
+  if ((await p.locator('.opener-card .reel-next').getAttribute('aria-label')) !== 'Next card') throw new Error('arrow label (en)');
   await shotP('opener-card-dark-en');
   await p.evaluate(() => { window.__app.updateSettings({ theme: 'light', lang: 'nl' }); window.__app.go('module', { subject: 'eng', moduleId: 'eng.machining' }); });
   // Guide off: the card stays, without Andon.
@@ -4063,12 +4085,13 @@ await step('level openers: the card before the first lesson at a level, once; "W
   if ((await p.locator('.opener-card .opener-text').innerText()).trim() !== await text('nl', 2)) throw new Error('guide off: text');
   await shotP('opener-card-noguide-nl');
   await p.evaluate(() => window.__app.updateSettings({ guide: true }));
-  // Begin: marked seen, the first step starts.
+  // A swipe or the arrow keys begin: marked seen, the first step starts.
   await p.evaluate(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.machining' }));
   await (await openChapter(p.locator('.module-screen'))).locator('.ls-row').nth(1).click();
-  await p.locator('.opener-begin').click();
+  await p.locator('.opener-card').waitFor();
+  await p.keyboard.press('ArrowRight');
   await p.locator('.lesson .part-bar').waitFor();
-  if (await p.locator('.opener-card').count()) throw new Error('the card stays after Begin');
+  if (await p.locator('.opener-card').count()) throw new Error('the card stays after the swipe');
   const after = await seenLevels();
   if (JSON.stringify(after) !== JSON.stringify(['eng.machining/turning#2'])) throw new Error(`seenLevels: ${JSON.stringify(after)}`);
   // Second time: no card, straight to the lesson.
@@ -4572,32 +4595,45 @@ await step('listen back: ask once, rounds kept, Terugluisteren plays at 1.25x, c
   await page.locator('.lb-item .lb-speed button', { hasText: '1,25×' }).click();
   await page.waitForFunction(() => { const a = document.querySelector('.lb-item audio'); return a && a.currentTime > 0 && a.playbackRate === 1.25; }, null, { timeout: 4000 });
   await shot('81-listen-list');
-  // 4. The exercise: listen, the checklist, rate after listening, one point.
+  // 4. The exercise, as cards: listen, the checklist, how it sounded now, one point; then before and after.
   await page.locator('.lb-start').click();
-  await page.locator('.lb-checks').waitFor();
-  if (!(await page.locator('.lb-after').isHidden())) throw new Error('rating after listening shown before listening');
+  await page.locator('.lb-prompt .fc-back audio').waitFor();
+  if (await page.locator('main .btn-primary').count()) throw new Error('no filled button in the exercise');
   if ((await page.locator('.lb-check').count()) !== 5) throw new Error('checklist needs five points');
-  await page.locator('.lb-listen .lb-speed button', { hasText: '1,25×' }).click();
-  await page.locator('.lb-listen audio').evaluate((a) => a.play());
-  await page.locator('.lb-after').waitFor({ state: 'visible', timeout: 4000 });
-  await page.locator('.lb-check', { hasText: 'Opening in één zin' }).locator('input').check();
-  await page.locator('.lb-check', { hasText: 'Rustig tempo' }).locator('input').check();
+  if (await page.locator('.lb-prompt .reel-next').isVisible()) throw new Error('the way on shows before listening');
+  await page.keyboard.press('ArrowRight');
+  if (!(await page.locator('.lb-prompt.deck-top').count())) throw new Error('a card moved before listening');
+  await page.locator('.lb-prompt .lb-speed button', { hasText: '1,25×' }).click();
+  await shot('82-listen-exercise');
+  await page.locator('.lb-prompt audio').evaluate((a) => a.play());
+  await page.locator('.lb-prompt .reel-next').click();
+  await page.waitForTimeout(600);
+  await page.locator('.lb-check', { hasText: 'Opening in één zin' }).click();
+  await page.locator('.lb-check', { hasText: 'Rustig tempo' }).click();
+  await shot('82b-listen-checks');
+  await page.locator('.lb-checks .reel-next').click();
+  await page.waitForTimeout(600);
   await page.locator('.lb-after .rate-btn').nth(2).click();
   await page.locator('.lb-gap', { hasText: 'te hoog' }).waitFor();
-  await page.locator('.lb-fix button.on', { hasText: 'Weinig stopwoorden' }).waitFor();
-  await page.locator('.lb-compare .lb-col').nth(1).waitFor();
+  await page.waitForTimeout(600);
+  if (await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).history.some((e) => e.listen))) throw new Error('stored before the last card');
+  await page.locator('.lb-after .reel-next').click();
+  await page.waitForTimeout(600);
+  await page.locator('.lb-point', { hasText: 'Weinig stopwoorden' }).click();
+  await page.locator('.lb-fix .fc-back').waitFor();
+  await page.waitForTimeout(600);
+  await shot('82c-listen-point');
+  await page.locator('.lb-fix .reel-next').click();
+  await page.locator('.lb-compare.deck-top .lb-col').nth(1).waitFor();
   if (!(await page.locator('.lb-compare mark').count())) throw new Error('fillers not marked in the transcripts');
-  if ((await page.locator('main .btn-primary').count()) !== 1) throw new Error('one primary in the exercise');
-  await page.locator('.toast').waitFor({ state: 'detached', timeout: 6000 }).catch(() => {});
-  await page.evaluate(() => window.scrollTo(0, 0));
-  await shot('82-listen-exercise');
-  await page.locator('.lb-compare').scrollIntoViewIfNeeded();
+  await page.waitForTimeout(600);
   await shot('83-listen-compare');
-  await page.evaluate(() => { window.__app.updateSettings({ theme: 'dark' }); window.scrollTo(0, 0); });
+  await page.evaluate(() => window.__app.updateSettings({ theme: 'dark' }));
   await shot('84-listen-exercise-dark');
-  await page.locator('.lb-save').click();
+  await page.locator('.lb-compare .reel-prev').click();
+  await page.waitForTimeout(600);
+  await page.locator('.lb-done').click();
   await page.locator('.lb-item', { hasText: 'teruggeluisterd' }).waitFor({ timeout: 3000 });
-  await page.locator('.toast').waitFor({ state: 'detached', timeout: 6000 }).catch(() => {});
   await shot('85-listen-list-dark');
   await page.evaluate(() => { window.__app.updateSettings({ theme: 'auto' }); });
   const st = await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));
@@ -4890,9 +4926,11 @@ await step('offline after first load', async () => {
   // HTML film instead. A sandboxed frame's own navigation skips the service
   // worker, so the page goes in as srcdoc from the cache, never an empty frame.
   await page.evaluate(() => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.machining', lessonId: 'eng.machining.cutting' }));
-  // The level opener comes from the service worker cache too: the card first, Start begins the lesson.
-  await page.locator('.opener-card').waitFor({ timeout: 5000 });
-  await page.locator('.opener-begin').click();
+  // The level opener comes from the service worker cache too: its card first (on the deck, behind the trail for a
+  // lesson in micro lessons), the arrow begins the lesson.
+  await page.locator('.opener-card, .lesson .trail-go').first().waitFor({ timeout: 5000 });
+  if (await page.locator('.trail-go').count()) await page.locator('.trail-go').click();
+  await page.locator('.opener-card .reel-next').click();
   await page.locator('.pre-card').waitFor();
   await openAtPart(page, 'eng', 'machining', 'eng.machining.cutting', 4); // the film's own micro lesson
   await page.frameLocator('.film-card .film-frame').locator('.fp-poster-go').waitFor({ timeout: 8000 });

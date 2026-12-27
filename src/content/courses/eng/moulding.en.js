@@ -3195,6 +3195,7 @@ export default {
         {
           id: 'steps',
           title: 'IQ, OQ and PQ',
+          model: { id: 'eng.moulding.validation.steps', after: 0 },
           teach: [
             'IQ/OQ/PQ are the three steps. IQ, installation qualification: the press, mould, dryer and temperature control units are installed to specification and calibrated.\n\nOQ, operational qualification: the process runs at the edges of its window, for example low and high holding pressure and melt temperature, and the parts are still good there. That sets the limits. PQ, performance qualification: under normal production conditions, often three runs with different material batches and shifts, the process stays good.',
           ],
@@ -3203,9 +3204,6 @@ export default {
           ],
           simpler: [
             'Think of a stage play. The set is right, then you rehearse the hardest scenes, and then you perform for an audience. IQ, OQ and PQ follow each other in the same way.',
-          ],
-          pictures: [
-            { id: 'eng.moulding.validation.steps', alt: 'The three validation steps in order: IQ, OQ and PQ.' },
           ],
           ask: ['r2'],
         },
@@ -3267,10 +3265,15 @@ export default {
           why: 'The Cpk measures the distance to the nearest limit in three standard deviations. At 1.0 the limit is at that distance, with no reserve.',
         },
         {
-          q: 'A factory proves in three steps that a moulding process works well. In one step it deliberately sets the press to the highest and lowest settings allowed. Which step is that?',
-          options: ['IQ: has the press been installed properly?', 'OQ: are the parts good at the edges too?', 'PQ: does it stay good in normal production?', 'PPAP: does the car maker approve the part?'],
-          answer: 'OQ: are the parts good at the edges too?',
-          why: 'In production each setting varies a little. If the parts are still good at the edges, they are good in between as well. The O stands for operational. PPAP is not one of these three steps: it is the approval in the car industry.',
+          q: 'A factory has validated its injection moulding process. The press was installed well and calibrated, and three normal production runs gave good parts. Later the holding pressure drops a little, still within the allowed limit, and yet there is scrap. Which step was probably skipped?',
+          options: [
+            'IQ, the check of the installation',
+            'OQ, the trial at high and low settings',
+            'PQ, the trial in normal production',
+            'PPAP, the approval in the car industry',
+          ],
+          answer: 'OQ, the trial at high and low settings',
+          why: 'In the OQ you deliberately run at the highest and lowest allowed setting and see whether the parts stay good. If that had been done, it would have shown that the limit was too wide. The IQ and the PQ did take place. PPAP is not one of the three steps.',
         },
         {
           q: 'Trials have proven that a moulding process gives good parts. Which change usually means that proof has to be given again?',

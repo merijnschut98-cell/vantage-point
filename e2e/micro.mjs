@@ -736,8 +736,12 @@ const BAL = 'eng.gridbasics.balance';
 async function openBalance(page, { start = true } = {}) {
   await page.waitForFunction(() => window.__app);
   await page.evaluate((id) => window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.gridbasics', lessonId: id }), BAL);
-  await page.locator('.trail-go, .opener-title').first().waitFor();
-  if (await page.locator('.opener-title').count()) await page.getByRole('button', { name: 'Begin' }).click();
+  await page.locator('.trail-go').waitFor();
+  // The level opener is card 0 of the deck, the first time only: past it once, then back on the trail.
+  await page.locator('.trail-go').click();
+  await page.locator('.reel').waitFor();
+  if (await page.locator('.opener-card').count()) await page.locator('.opener-card .reel-next').click();
+  await page.locator('.round-top .icon-btn').click();
   await page.locator('.trail-go').waitFor();
   if (start) {
     await page.locator('.trail-go').click();

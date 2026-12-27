@@ -11,7 +11,7 @@ import { DRILLS } from './progress.js';
 import { cleanLevelChecks, mergeLevelChecks } from './known.js';
 import { cleanCases, mergeCases } from './caserecord.js';
 import { foldAliases } from './idalias.js';
-import { cleanEvents } from './realweek.js';
+import { cleanEvents, laterReflection } from './realweek.js';
 import { cleanFriendAsks, cleanFriendRatings } from './friend.js';
 import { ALIAS_WAVES } from '../content/courses/aliases.js';
 
@@ -235,7 +235,7 @@ export function mergeStates(local, remote, waves = ALIAS_WAVES) {
     for (const e of [...arr(l.events), ...arr(r.events)]) {
       if (!e || !e.id) continue;
       const prev = byId.get(e.id);
-      if (!prev || (!prev.reflection && e.reflection)) byId.set(e.id, e);
+      byId.set(e.id, prev ? laterReflection(prev, e) : e);
     }
     return [...byId.values()];
   })();

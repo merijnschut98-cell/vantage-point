@@ -1183,7 +1183,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .reel-card > .reel-row .btn .ico { width: 18px; height: 18px; }
 .reel-card > .reel-row .reel-next { margin-left: auto; }
 /* what does need a button (check, record, start) is no wider than its words */
-.reel-x .reel-card .btn-primary, .btn-chunky.trail-go, .btn.opener-begin { width: auto; min-width: 144px; max-width: 100%; align-self: center; min-height: 48px; padding: 8px 20px; }
+.reel-x .reel-card .btn-primary, .btn-chunky.trail-go { width: auto; min-width: 144px; max-width: 100%; align-self: center; min-height: 48px; padding: 8px 20px; }
 .btn-chunky.trail-go { display: block; margin-left: auto; margin-right: auto; box-shadow: none; }
 .reel-card.reel-blocked { border-color: var(--accent); }
 .lesson .reel-card { margin: 0; }
@@ -1619,6 +1619,11 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 .now-background summary, .now-why summary { min-height: 44px; display: flex; align-items: center; font-weight: 600; color: var(--accent-dark); cursor: pointer; }
 .now-q .quiz-q { margin: 0; }
 
+/* Step 12 of the cards plan: the faces of the small screens. */
+.week-card-pick .fc-face, .lb-card .fc-face, .rw-reflect .fc-face { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
+.rw-reflect .fc-face > .muted, .rw-reflect .field-label, .rw-reflect .rw-text { margin: 0; }
+.week-card-pick .fc-title { min-width: 0; overflow-wrap: anywhere; hyphens: auto; } /* a long word stays on the card with large text */
+
 /* ---- v16 flair ----
    Every colour is an existing variable; every duration a motion token. The
    rendered default is the end state, animations only run from the start
@@ -1632,14 +1637,12 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 /* v17 Task 19: the opener card. */
 .opener-title:focus { outline: none; }
 .opener-text { margin: 0; line-height: 1.55; overflow-wrap: anywhere; }
-.opener-card { display: block; }
 .opener-card .opener-title { margin: 0; color: var(--heading); font-size: var(--text-md); }
 .opener-card .opener-plain { display: flex; flex-direction: column; gap: 8px; }
 .opener-card .guide-say { font-size: var(--text-base); }
-.opener-begin { margin-top: 12px; }
 /* The one button of a lesson's introduction stays on the screen: a long trail or large text scrolls behind it.
    The ring in the page colour keeps it apart from what passes under it. */
-.btn-chunky.trail-go, .btn.opener-begin { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 0 0 6px var(--bg); }
+.btn-chunky.trail-go { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 0 0 6px var(--bg); }
 .trail-stop { scroll-margin-bottom: 84px; }
 /* v18 T2: the practice test rows. */
 .tests { display: flex; flex-direction: column; gap: 8px; }
@@ -2533,3 +2536,37 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .reply-controls p { margin: 0; }
 /* while he talks the buttons stay in view, above the row with the arrows, also under long facts and large text */
 .reel-card .reply-live-controls { position: sticky; bottom: 40px; z-index: 1; padding: 8px 0; margin: 0; background: var(--card); }
+
+/* Step 12 of the cards plan: the opener, new week, listening back and the look back after a moment as cards. */
+.screen.weekly.reel-on, .screen.listenback.reel-on, .screen.lesson.opener-only { padding-bottom: 16px; }
+.reel-card.opener-card, .reel-card.week-card-look, .reel-card.week-card-pick, .reel-card.lb-card { overflow-wrap: break-word; }
+.reel-card.opener-card > *, .reel-card.week-card-look > *, .reel-card.week-card-pick > *, .reel-card.lb-card > * { flex: none; }
+.week-card-look p, .week-card-look h2, .week-card-look h3, .week-card-pick p, .week-card-pick h2, .lb-card p, .lb-card h2 { margin: 0; }
+.week-card-look > p, .week-card-look > .card-title { margin-bottom: 8px; }
+.week-card-look .skill-use p, .week-card-look .skill-use h3 { margin-bottom: 8px; }
+.week-card-look .skill-use h3 { margin-top: 8px; }
+.week-card-pick .week-options { margin: 0; }
+.week-card-pick .week-option { white-space: normal; }
+.week-option[aria-pressed='true'] { font-weight: 600; box-shadow: inset 0 0 0 1px var(--accent); }
+.week-card-pick .turn-change, .week-card-pick .week-done, .lb-card .turn-change, .lb-card .lb-done, .lb-card .lb-again, .rw-reflect .turn-change { align-self: center; min-height: 44px; color: var(--muted); }
+.lb-card .lb-body { margin: 0; }
+.lb-card .lb-player { margin: 0; }
+.lb-speed button { min-height: 44px; }
+.lb-toggles { display: flex; flex-direction: column; gap: 8px; margin: 12px 0; }
+.lb-toggles .lb-check { display: block; white-space: normal; text-align: left; min-height: 44px; }
+.lb-toggles .lb-check b { font-weight: inherit; }
+.lb-toggles .lb-check small { font-weight: 400; }
+.lb-toggles .lb-check[aria-pressed='true'], .lb-point[aria-pressed='true'] { background: var(--tint); border-color: var(--accent); font-weight: 600; box-shadow: inset 0 0 0 1px var(--accent); }
+.lb-toggles .lb-check[aria-pressed='true']::before, .lb-point[aria-pressed='true']::before { content: '\2713\00a0'; content: '\2713\00a0' / ''; }
+.lb-card .lb-again { display: flex; justify-content: center; gap: 8px; margin: 0 auto; width: auto; }
+.lb-fix-options .btn { white-space: normal; }
+.lb-card .rate-row, .rw-reflect .rate-row { display: flex; flex-wrap: wrap; gap: 4px; } /* five in a row, more rows only with large text */
+.lb-card .rate-btn, .rw-reflect .rate-btn { flex: 1 0 auto; min-width: 44px; } /* never narrower than its word */
+.rw-reflect .rw-event { align-items: center; }
+.rw-reflect .field-label .text-input { margin: 4px 0 0; }
+.week-card-pick .week-option > span:last-child { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.top:has(+ .listenback) .round-title { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.lb-card .week-row { flex-wrap: wrap; column-gap: 12px; }
+.lb-card .week-row b { margin-left: auto; }
+.lb-card .week-row > span { min-width: 0; overflow-wrap: anywhere; }
+.lb-card .lb-cols { grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); }
