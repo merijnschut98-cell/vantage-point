@@ -23,12 +23,12 @@ export default {
       weld: L('de las', 'the weld'),
     },
     parts: [
-      P('pLMB en proefstuk', 'pWPS and test piece', 'De voorlopige beschrijving zegt hoe je wilt lassen. Daarmee wordt een proefstuk gelast en getest.', 'The preliminary specification says how you want to weld. With it a test piece is welded and tested.'),
-      P('LMK', 'WPQR', 'De lasmethodekwalificatie is het bewijs dat het proefstuk is goedgekeurd.', 'The welding procedure qualification record is the proof that the test piece was approved.'),
-      P('LMB', 'WPS', 'De lasmethodebeschrijving is het recept op de werkplek. Zo moet de lasser het doen.', 'The welding procedure specification is the recipe at the station. The welder has to follow it.'),
-      P('Lascertificaat', 'Welder certificate', 'Het laat zien dat deze lasser zulke lassen mag maken. Het hoort bij de persoon.', 'It shows that this welder may make such welds. It belongs to the person.'),
+      P('pLMB en proefstuk', 'pWPS and test piece', 'Het voorlopige recept zegt hoe je wilt lassen. Een proefstuk wordt gelast en getest.', 'The preliminary recipe says how you want to weld. A test piece is welded and tested.'),
+      P('LMK', 'WPQR', 'De lasmethodekwalificatie bewijst dat het proefstuk is goedgekeurd.', 'The procedure qualification record proves that the test piece was approved.'),
+      P('LMB', 'WPS', 'De lasmethodebeschrijving is het vaste recept op de werkplek.', 'The procedure specification is the fixed recipe at the station.'),
+      P('Lascertificaat', 'Welder certificate', 'Het laat zien dat deze lasser zulke lassen mag maken.', 'It shows that this welder may make such welds.'),
     ],
-    work: L('Wijs op de vloer een las aan en vraag de lascoördinator om de LMB, de LMK en het lascertificaat. Ontbreekt er één, dan beslist de coördinator wat er met de las gebeurt.', 'Point at a weld on the floor and ask the welding coordinator for the WPS, the WPQR and the welder certificate. If one is missing, the coordinator decides what happens to the weld.'),
+    work: L('Vraag de lascoördinator bij een las op de vloer om de LMB, de LMK en het lascertificaat. Ontbreekt er één, dan beslist de coördinator wat er met de las gebeurt.', 'For a weld on the floor, ask the welding coordinator for the WPS, the WPQR and the welder certificate. If one is missing, the coordinator decides what happens to the weld.'),
   },
 
   // The order of the series (measured in stagnant seawater): https://en.wikipedia.org/wiki/Galvanic_series
@@ -43,11 +43,11 @@ export default {
       steps: [{ label: L('aluminium', 'aluminium') }, { label: L('staal', 'steel') }, { label: L('roestvast staal en koolstofvezel', 'stainless steel and carbon fibre') }],
     },
     parts: [
-      P('De trap', 'The stair', 'Hoe hoger de trede, hoe edeler het materiaal: het corrodeert minder makkelijk.', 'The higher the step, the nobler the material: it corrodes less easily.'),
+      P('De trap', 'The stair', 'Hoe hoger de trede, hoe edeler het materiaal en hoe minder het corrodeert.', 'The higher the step, the nobler the material and the less it corrodes.'),
       P('Welke lost op', 'Which dissolves', 'Raken twee materialen elkaar in het nat, dan lost dat van de laagste trede op.', 'When two materials touch in the wet, the one on the lower step dissolves.'),
       P('Afstand', 'Distance', 'Hoe verder de twee uit elkaar staan, hoe sterker de aantasting is.', 'The further apart the two stand, the stronger the attack.'),
-      P('Koolstofvezel', 'Carbon fibre', 'Dit is geen metaal, maar het geleidt wel stroom. Daarom staat het toch in de reeks, bovenaan.', 'This is not a metal, but it conducts electricity. That gives it a place, at the top.'),
+      P('Koolstofvezel', 'Carbon fibre', 'Dit is geen metaal, maar het geleidt wel stroom. Daarom doet het mee.', 'This is not a metal, but it conducts electricity. That is why it counts.'),
     ],
-    work: L('Een beugel van roestvast staal zit op een stalen frame in een spoelruimte. Staal staat lager op de trap, dus het frame loopt gevaar. Vraag hoe de ontwerper de twee van elkaar scheidt.', 'A stainless steel bracket sits on a steel frame in a wash-down room. Steel is lower on the stair, so the frame is at risk. Ask how the designer keeps the two apart.'),
+    work: L('Een beugel van roestvast staal zit op een stalen frame in een spoelruimte. Staal staat lager, dus het frame loopt gevaar. Vraag hoe de ontwerper de twee scheidt.', 'A stainless steel bracket sits on a steel frame in a wash-down room. Steel is lower, so the frame is at risk. Ask how the designer keeps the two apart.'),
   },
 };

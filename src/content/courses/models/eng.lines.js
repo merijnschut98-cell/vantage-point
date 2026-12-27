@@ -38,12 +38,12 @@ export default {
       escape: [L('mogelijk', 'possible'), L('nauwelijks', 'hardly')],
     },
     parts: [
-      P('Letsel', 'Injury', 'Licht letsel geneest meestal. Ernstig letsel is blijvend, of het is de dood.', 'Slight injury usually heals. Severe injury is lasting, or it is death.'),
+      P('Letsel', 'Injury', 'Licht letsel geneest meestal. Ernstig letsel is blijvend of dodelijk.', 'Slight injury usually heals. Severe injury is lasting or fatal.'),
       P('Hoe vaak', 'How often', 'Is iemand zelden en kort bij het gevaar, of juist vaak of lang?', 'Is someone near the hazard only seldom and briefly, or often or for long?'),
       P('Wegkomen', 'Escape', 'Kan iemand het zien aankomen en opzij gaan, of lukt dat nauwelijks?', 'Can someone see it coming and step aside, or is that hardly possible?'),
       P('PL', 'PL', 'Elk pad eindigt in een letter: het performance level dat de veiligheidsfunctie moet halen.', 'Each path ends in a letter: the performance level the safety function has to reach.'),
     ],
-    work: L('Een etiketteerkop kan een vinger licht kneuzen, mensen komen er vaak en hij is te snel. Volg licht, vaak, nauwelijks: PL c. Een veiligheidsdeskundige stelt dit vast; jij vraagt naar de onderbouwing.', 'A labelling head can lightly bruise a finger, people reach in often and it is too fast. Follow slight, frequent, hardly: PL c. A safety specialist sets this; you ask for the reasoning.'),
+    work: L('Een etiketteerkop kneust hooguit een vinger, mensen komen er vaak en hij is te snel. Volg licht, vaak, nauwelijks: PL c. Een veiligheidsdeskundige stelt dit vast; vraag naar de onderbouwing.', 'A labelling head bruises a finger at most, people reach in often and it is too fast. Follow slight, frequent, hardly: PL c. A safety specialist sets this; ask for the reasoning.'),
   },
 
   'eng.lines.detection.escapes': {
@@ -74,7 +74,7 @@ export default {
       P('Uitgangen schrijven', 'Write outputs', 'De PLC zet motoren en ventielen aan of uit. Daarna begint de volgende scan.', 'The PLC switches motors and valves on or off. Then the next scan begins.'),
       P('Tijd', 'Time', 'Hier duurt één scan 20 milliseconden, dus er passen er 50 in een seconde.', 'One scan takes 20 milliseconds here, so it runs 50 times a second.'),
     ],
-    work: L('Een flesje staat maar 5 ms voor een sensor. Tussen twee keer lezen zit 20 ms, dus de PLC kan het missen. Vraag de besturingstechnicus of hier een snelle ingang nodig is.', 'A bottle is in front of a sensor for only 5 ms. Reads are 20 ms apart, so the PLC can miss it. Ask the controls technician whether a fast input is needed.'),
+    work: L('Een flesje staat maar 5 ms voor een sensor. De PLC leest elke 20 ms, dus hij kan het missen. Vraag de besturingstechnicus of een snelle ingang nodig is.', 'A bottle is in front of a sensor for only 5 ms. The PLC reads every 20 ms, so it can miss it. Ask the controls technician whether it needs a fast input.'),
   },
 
   'eng.lines.autobasics.quality': {
@@ -92,6 +92,6 @@ export default {
       P('Lege vakken', 'Empty boxes', 'Hier geeft de vuistregel geen antwoord. Kijk dan extra goed naar arbeid en kwaliteit.', 'Here the rule of thumb gives no answer. Then look extra closely at labour and quality.'),
       P('Arbeid en kwaliteit', 'Labour and quality', 'Weeg ook hoeveel werk de machine overneemt en hoe stabiel de aangeleverde onderdelen zijn.', 'Also weigh how much work the machine takes over and how steady the incoming parts are.'),
     ],
-    work: L('Een bakkerij wil bakblikken automatisch invetten: één soort blik, de hele nacht door. Dat hoort rechtsonder. Vraag dan nog hoeveel uur werk het scheelt.', 'A bakery wants to grease baking tins automatically: one kind of tin, all night long. That belongs bottom right. Then still ask how many hours of work it saves.'),
+    work: L('Een bakkerij wil bakblikken automatisch invetten: één soort blik, de hele nacht door. Dat hoort rechtsonder. Vraag nog hoeveel werk het scheelt.', 'A bakery wants to grease baking tins automatically: one kind of tin, all night long. That belongs bottom right. Then still ask how much work it saves.'),
   },
 };

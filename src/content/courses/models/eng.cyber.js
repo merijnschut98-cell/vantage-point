@@ -32,15 +32,15 @@ export default {
   'eng.cyber.iec62443.depth': {
     shape: 'rings',
     name: L('Gelaagde verdediging', 'Defence in depth'),
-    by: L('Een ontwerpprincipe van IEC 62443; voor informatiebeveiliging uitgewerkt door de Amerikaanse NSA', 'A design principle of IEC 62443; worked out for information security by the US NSA'),
+    by: L('Een ontwerpprincipe van IEC 62443; ook bekend van de Amerikaanse NSA', 'A design principle of IEC 62443; also known from the US NSA'),
     source: 'https://www.isa.org/documents/d/isa-public/isagca-quick-start-guide',
     alt: L('Ringen rond een machine, van binnen naar buiten: hardening, accounts, zones en firewalls, en een afgesloten kast.', 'Rings around a machine, from inside out: hardening, accounts, zones and firewalls, and a locked cabinet.'),
     draw: { rings: [L('machine', 'machine'), L('hardening', 'hardening'), L('accounts', 'accounts'), L('zones en firewalls', 'zones and firewalls'), L('afgesloten kast', 'locked cabinet')] },
     parts: [
-      P('Afgesloten kast', 'Locked cabinet', 'De besturing zit achter slot. Zo kan niemand zomaar een laptop of usb-stick insteken.', 'The controls are behind a lock, so nobody can simply plug in a laptop or USB stick.'),
-      P('Zones en firewalls', 'Zones and firewalls', 'Het netwerk is opgedeeld. Een firewall bepaalt welk verkeer van het ene naar het andere deel mag.', 'The network is split into parts. A firewall decides which traffic may pass from one to another.'),
+      P('Afgesloten kast', 'Locked cabinet', 'De besturing zit achter slot, zodat niemand zomaar een laptop insteekt.', 'The controls are behind a lock, so nobody can simply plug in a laptop.'),
+      P('Zones en firewalls', 'Zones and firewalls', 'Een firewall bepaalt welk verkeer tussen de delen van het netwerk mag.', 'A firewall decides which traffic may pass between the parts of the network.'),
       P('Accounts', 'Accounts', 'Iedereen logt in met een eigen account. Zo zie je later wie wat deed.', 'Everyone logs in with a personal account, so you can see later who did what.'),
-      P('Hardening', 'Hardening', 'Je maakt de machine zelf moeilijker te misbruiken: ongebruikte diensten en usb-poorten gaan uit.', 'You make the machine itself harder to misuse: unused services and USB ports are switched off.'),
+      P('Hardening', 'Hardening', 'Je zet uit wat de machine niet nodig heeft, zoals ongebruikte usb-poorten.', 'You switch off what the machine does not need, such as unused USB ports.'),
     ],
     work: L('Loop met de OT-engineer bij een machine de ringen van buiten naar binnen langs. Vraag per ring wie hem beheert, en wat een indringer nog tegenhoudt als die ring faalt.', 'With the OT engineer, walk the rings around a machine from outside in. For each ring ask who looks after it, and what still stops an intruder if that ring fails.'),
   },
@@ -65,7 +65,7 @@ export default {
       P('Dienstverlener', 'Service provider', 'De integrator of het onderhoudsbedrijf bouwt en onderhoudt de installatie. Deel 2-4 zegt wat je mag eisen.', 'The integrator or maintenance firm builds and maintains the installation. Part 2-4 says what you may require.'),
       P('Productleverancier', 'Product supplier', 'Dit bedrijf maakt de PLC’s, schermen en software. Deel 4-1 en 4-2 stellen daar eisen aan.', 'This company makes the PLCs, screens and software. Parts 4-1 and 4-2 set the requirements for them.'),
     ],
-    work: L('Een inkoper vraagt offertes voor een palletwikkelaar. Zet met de OT-engineer bij elke beveiligingseis een rol uit de tekening: fabriek, integrator of maker van de besturing. Zo blijft geen eis liggen.', 'A buyer asks for quotes for a pallet wrapper. With the OT engineer, put a role from the drawing next to each security requirement: plant, integrator or maker of the controls. So none is forgotten.'),
+    work: L('Een inkoper vraagt offertes voor een palletwikkelaar. Zet met de OT-engineer achter elke beveiligingseis wie hem regelt: fabriek, integrator of maker van de besturing.', 'A buyer asks for quotes for a pallet wrapper. With the OT engineer, write next to each security requirement who arranges it: plant, integrator or maker of the controls.'),
   },
 
   // Zones and conduits: https://en.wikipedia.org/wiki/IEC_62443
@@ -80,9 +80,9 @@ export default {
       cell: L('celzone', 'cell zone'), safety: L('veiligheidssysteem', 'safety system'), conduit: L('conduit', 'conduit'),
     },
     parts: [
-      P('Zone', 'Zone', 'Een zone is een groep apparaten met dezelfde beveiligingseisen, zoals één productielijn (celzone).', 'A zone is a group of devices with the same security requirements, such as one line (cell zone).'),
-      P('Conduit', 'Conduit', 'Dit is de bewaakte verbinding tussen twee zones. Per conduit leg je poorten, richting en eigenaar vast.', 'This is the guarded link between two zones. For each conduit you record ports, direction and owner.'),
-      P('DMZ', 'DMZ', 'Dit tussennetwerk ligt tussen kantoor en fabriek, zodat die twee elkaar niet rechtstreeks raken.', 'This in-between network sits between office and plant, so that the two never connect directly.'),
+      P('Zone', 'Zone', 'Dit is een groep apparaten met dezelfde beveiligingseisen, zoals één lijn.', 'This is a group of devices with the same security requirements, such as one line.'),
+      P('Conduit', 'Conduit', 'Een conduit is de bewaakte verbinding tussen twee zones, met een eigenaar.', 'A conduit is the guarded link between two zones, with an owner.'),
+      P('DMZ', 'DMZ', 'Door dit tussennetwerk raken kantoor en fabriek elkaar niet rechtstreeks.', 'Thanks to this in-between network, office and plant never connect directly.'),
       P('Veiligheidssysteem', 'Safety system', 'Het legt de installatie stil bij gevaar. Daarom krijgt het een eigen zone.', 'It stops the installation when there is danger. That is why it gets its own zone.'),
     ],
     work: L('Een leverancier wil op afstand een oven uitlezen. Volg met de OT-engineer in de tekening welke zones en conduits dat verkeer passeert, en vraag wie elke conduit beheert.', 'A supplier wants to read an oven remotely. With the OT engineer, follow in the drawing which zones and conduits that traffic passes, and ask who owns each conduit.'),
@@ -104,10 +104,10 @@ export default {
       ],
     },
     parts: [
-      P('SL 1', 'SL 1', 'Je houdt tegen wat per ongeluk gebeurt, zoals een monteur die de verkeerde laptop aansluit.', 'You stop what happens by accident, such as a technician plugging in the wrong laptop.'),
-      P('SL 2', 'SL 2', 'Je houdt iemand tegen die met opzet komt, met eenvoudige middelen en algemene kennis.', 'You stop someone who comes on purpose, with simple means and general skills.'),
-      P('SL 3', 'SL 3', 'Je houdt een aanvaller tegen die industriële systemen kent en redelijke middelen heeft, zoals een criminele groep.', 'You stop an attacker who knows industrial systems and has moderate resources, such as a criminal group.'),
-      P('SL 4', 'SL 4', 'Deze aanvaller heeft bovendien ruime middelen en veel motivatie, zoals een staat.', 'This attacker also has extensive resources and high motivation, like a state.'),
+      P('SL 1', 'SL 1', 'Je houdt een vergissing tegen, zoals een verkeerde laptop aan de machine.', 'You stop what happens by accident, such as the wrong laptop on the machine.'),
+      P('SL 2', 'SL 2', 'Iemand komt met opzet, met eenvoudige middelen en algemene kennis.', 'Someone comes on purpose, with simple means and general skills.'),
+      P('SL 3', 'SL 3', 'De aanvaller kent industriële systemen, zoals een groep die losgeld wil.', 'The attacker knows industrial systems, such as a group that wants a ransom.'),
+      P('SL 4', 'SL 4', 'Zo’n aanvaller heeft ook ruime middelen en veel motivatie, zoals een staat.', 'Such an attacker also has extensive resources and high motivation, like a state.'),
     ],
     work: L('Het team bespreekt de zone van een mengtank. Vraag wie daar binnen zou willen komen, en met welke middelen. Een securityspecialist stelt daarna het niveau voor, op basis van een risicobeoordeling.', 'The team discusses the zone of a mixing tank. Ask who would want to get in, and with what means. A security specialist then proposes the level, based on a risk assessment.'),
   },
@@ -118,7 +118,7 @@ export default {
   'eng.cyber.reporting.progress': {
     shape: 'reportline',
     name: L('Drie meldingen op een tijdlijn', 'Three reports on a time line'),
-    by: L('NIS2-richtlijn, artikel 23, en de Cyberbeveiligingswet; eigen tekening', 'NIS2 directive, article 23, and the Dutch Cybersecurity Act; our own drawing'),
+    by: L('NIS2, artikel 23, en de Cyberbeveiligingswet; eigen tekening', 'NIS2, article 23, and the Dutch Cybersecurity Act; our own drawing'),
     source: 'https://publications.europa.eu/resource/celex/32022L2555',
     alt: L('Een tijdlijn omlaag: je weet ervan, na 24 uur de waarschuwing, na 72 uur de incidentmelding en een maand later het eindrapport.', 'A time line downwards: you become aware, the warning after 24 hours, the notification after 72 hours, the final report a month later.'),
     draw: {
@@ -127,12 +127,12 @@ export default {
       finalName: L('eindrapport', 'final report'), finalWhen: L('een maand na de incidentmelding', 'one month after the notification'),
     },
     parts: [
-      P('Ontdekking', 'Discovery', 'Vanaf hier loopt de klok, ook in het weekend. Meld zo snel mogelijk; dit zijn uiterste termijnen.', 'The clock starts here, weekends included. Report as soon as you can; these are the latest times.'),
-      P('Vroegtijdige waarschuwing', 'Early warning', 'Dit eerste bericht is kort: denk je aan opzet, en kan het incident andere landen raken?', 'This first message is short: do you suspect intent, and could the incident reach other countries?'),
+      P('Ontdekking', 'Discovery', 'Vanaf hier loopt de klok, ook in het weekend. Meld zo snel je kunt.', 'The clock starts here, weekends included. Report as soon as you can.'),
+      P('Vroegtijdige waarschuwing', 'Early warning', 'Je meldt kort of je opzet vermoedt en of het andere landen kan raken.', 'You briefly say whether you suspect intent and whether it could reach other countries.'),
       P('Incidentmelding', 'Incident notification', 'Je schat ernst en gevolgen in, en stuurt sporen van de aanval mee als je die hebt.', 'You assess severity and impact, and add traces of the attack if you have them.'),
-      P('Eindrapport', 'Final report', 'Het beschrijft oorzaak, gevolgen en maatregelen. Loopt het incident nog, dan stuur je eerst een voortgangsrapport.', 'One month after the notification you report cause, impact and measures, or progress if it is still running.'),
+      P('Eindrapport', 'Final report', 'Je meldt de oorzaak en de maatregelen, of de voortgang als het nog loopt.', 'One month after the notification you report cause and measures, or progress if it still runs.'),
     ],
-    work: L('Een maker van elektromotoren ontdekt zaterdag om 10 uur een ernstig incident. De waarschuwing moet uiterlijk zondag om 10 uur weg, de incidentmelding dinsdag om 10 uur. Vraag vooraf wie dat in het weekend beslist.', 'A maker of electric motors discovers a serious incident on Saturday at 10:00. The warning is due by Sunday 10:00, the notification by Tuesday 10:00. Ask beforehand who decides that at the weekend.'),
+    work: L('Een fabriek van elektromotoren ontdekt zaterdag om 10 uur een ernstig incident. Waarschuwen moet uiterlijk zondag 10 uur, melden uiterlijk dinsdag 10 uur. Vraag vooraf wie dat beslist.', 'A maker of electric motors discovers a serious incident on Saturday at 10:00. The warning is due by Sunday 10:00, the notification by Tuesday 10:00. Ask beforehand who decides that.'),
   },
 
   // NIST SP 800-61 Rev. 2 (August 2012), withdrawn on 3 April 2025: https://csrc.nist.gov/pubs/sp/800/61/r2/final
