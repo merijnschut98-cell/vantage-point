@@ -117,6 +117,7 @@ export function renderWeekly(app, _params, root) {
   host.replaceChildren(front());
   pager.add(lookCard);
   pager.add(pickCard);
+  pager.lock(0, false); // nothing is locked here, but this is what makes the pager show its hint on the first card
 
   const main = h('main', { class: 'screen weekly reel-on' }, pager.el);
   root.append(header, main);

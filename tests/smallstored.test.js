@@ -260,6 +260,15 @@ test('new week: the choice is on the card, a swipe or "Terug" goes home, the cro
   assert.equal(w.calls.at(-1)[0], 'home');
 });
 
+test('new week: somebody who never swiped sees the hint on the first card, on a phone', () => {
+  const still = window.matchMedia;
+  window.matchMedia = (q) => ({ matches: /reduce|coarse/.test(q) });
+  try {
+    const w = week(withHistory());
+    assert.equal(w.root.querySelector('.swipe-tip').hidden, false);
+  } finally { window.matchMedia = still; }
+});
+
 test('new week: "Toch anders" turns back and the next tap replaces the choice', () => {
   const before = withHistory();
   const w = week(before);
