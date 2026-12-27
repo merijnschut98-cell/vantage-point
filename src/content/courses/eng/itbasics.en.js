@@ -1189,6 +1189,7 @@ export default {
         {
           "id": "shared",
           "title": "Shared responsibility",
+          "model": { "id": "eng.itbasics.saas.shared", "after": 0 },
           "teach": [
             "Shared responsibility is the principle that the provider and the customer each do part of the security and management. Microsoft and Amazon publish tables for it.\n\nWhat stays with you in all three: who may log in, what data you put in, and whether it is correct. A SaaS provider makes sure its service runs; it does not make sure a dismissed employee loses their account."
           ],
@@ -1418,6 +1419,7 @@ export default {
         {
           "id": "cost",
           "title": "What it costs",
+          "model": { "id": "eng.itbasics.backup.cost", "after": 0 },
           "teach": [
             "The two look in different directions. RPO looks back: how much work is gone. RTO looks forward: how long are we stopped. Both cost money: an RPO of 15 minutes needs far more frequent backups or a live copy; an RTO of 1 hour needs a standby system that is ready to go.\n\nThe target comes from the business, not from IT: what does an hour of lost data cost, and what does an hour of downtime cost?"
           ],
@@ -1434,6 +1436,7 @@ export default {
         {
           "id": "rule",
           "title": "The 3-2-1 rule",
+          "model": { "id": "eng.itbasics.backup.rule", "after": 0 },
           "teach": [
             "A widely used rule of thumb is the 3-2-1 rule: 3 copies of your data, on 2 different kinds of storage, of which 1 is outside the building. Because ransomware also encrypts backups, many organisations add a copy that can’t be changed: an immutable backup, which even an administrator can’t delete or alter for a set time.\n\nFor OT there is one more thing: the PLC programs (the programs in the machine controller) and machine settings belong in the backup too."
           ],
@@ -1861,6 +1864,7 @@ export default {
         {
           "id": "oneplace",
           "title": "Every fact in one place",
+          "model": { "id": "eng.itbasics.tables.oneplace", "after": 0 },
           "teach": [
             "Why the detour? Because then each piece of data is kept in only one place. If Press 3 gets a new name, you change one row in the machine table, and all 4,000 stops of that press are right again at once.\n\nIn Excel you would have to change 4,000 cells, and one always goes wrong. This principle, each piece of data in one place, is called normalisation."
           ],
@@ -2094,6 +2098,7 @@ export default {
         {
           "id": "join",
           "title": "JOIN: linking tables",
+          "model": { "id": "eng.itbasics.sql.join", "after": 0 },
           "teach": [
             "JOIN links two tables through a key. SELECT m.name, s.minutes FROM stops s JOIN machines m ON s.machine_no = m.machine_no gives the machine name with each stop.\n\nBy default a JOIN only shows rows that have a match in both tables. If a machine is missing from the machine table, its stops silently drop out of the result. That is a well-known source of “where did my minutes go?”"
           ],
@@ -2154,16 +2159,16 @@ export default {
           "why": "SUM adds the minutes of all rows together. COUNT counts how many rows there are, so the number of stops. AVG (average) gives the average length of a stop. With just SELECT you see the separate minutes in a list."
         },
         {
-          hint: 'All stops of just that one machine are gone, not a random few. What do they share that a JOIN looks at?',
-          "q": "An analyst puts stops and machine details from two tables together with a JOIN. All stops of one machine are missing from the result. What is the most likely cause?",
+          "hint": "The link looks only at the staff number. What must be in the other table?",
+          "q": "A report joins stops to the table of operators, on staff number. Every stop has that number filled in. Yet the report counts 40 minutes fewer than the stop log. Which stops are probably missing?",
           "options": [
-            "The database is full and drops the oldest rows",
-            "The machine isn’t in the machine table: no match",
-            "By default JOIN shows at most 1,000 rows",
-            "That machine’s stops were merged into a single row by the JOIN"
+            "The stops where the reason was not filled in",
+            "The stops of a temp worker who is not in the operator table",
+            "The oldest stops, because a JOIN shows at most 1,000 rows",
+            "The stops of operators with several stops, because those become one row"
           ],
-          "answer": "The machine isn’t in the machine table: no match",
-          "why": "For every stop, a plain JOIN looks for the machine with the same number. If that machine is not in the other table, the stop drops out without a message. With a LEFT JOIN such rows stay, with an empty field, and you can see what is missing."
+          "answer": "The stops of a temp worker who is not in the operator table",
+          "why": "For every stop, a plain JOIN looks for the operator with the same staff number. If that person is not in the operator table, the stop drops out without a message. An empty reason does not matter: this link does not look at it. With a LEFT JOIN such stops stay, with an empty field."
         },
         {
           "q": "An analyst wants to query a whole year of stops from the production system (MES) that the line runs on. IT only gives her a copy of the database to read. What is the best reason for that?",
@@ -2492,6 +2497,7 @@ export default {
         {
           "id": "fanout",
           "title": "Fan-out: counting twice",
+          "model": { "id": "eng.itbasics.datamodel.fanout", "after": 0 },
           "teach": [
             "Fan-out is the double counting you get when you join two “many” tables through the same key. An order with 3 operators and 4 stops gives 12 rows after the join: each stop appears 3 times. Add up the minutes and they are tripled.\n\nThe result looks believable and gives no error. You only see it when you compare the number of rows before and after the join."
           ],
@@ -2790,6 +2796,7 @@ export default {
         {
           "id": "practice",
           "title": "Where is the delay?",
+          "model": { "id": "eng.itbasics.clientserver.practice", "after": 0 },
           "teach": [
             "What experts discuss: thick client or web application on the floor. The web application is easier to manage, but a thick client can sometimes keep working locally when the network stutters.\n\nTypical failure: complaints that “the system is slow” without knowing which layer. Sharp question for IT: “Is it slow in the screen, on the application server or in the database, and do you have measurements of that?”"
           ],
@@ -3200,6 +3207,7 @@ export default {
         {
           "id": "queue",
           "title": "Synchronous, asynchronous and queue",
+          "model": { "id": "eng.itbasics.integration.queue", "after": 0 },
           "teach": [
             "A synchronous interface waits for an answer: the MES sends a report and waits until the ERP says “done”. Simple, but if the ERP is slow or down, the MES waits too, and sometimes so does the operator.\n\nAn asynchronous interface doesn’t wait: the MES puts the message in a queue, an in-between store where messages wait in order, and carries on. The receiver picks up the messages when it can. If the ERP is down for an hour, the messages still go through afterwards."
           ],
@@ -3288,15 +3296,15 @@ export default {
       "said": "What the integration specialist says: “The retry is fine, but the processing isn’t idempotent. Every glitch is a double booking.”",
       "recall": [
         {
-          "q": "The production system (MES) does not send messages straight to the business system (ERP), but puts them in a queue. What advantage does the line notice in practice?",
+          "q": "An operator reports a pallet as finished in the production system (MES). The screen keeps spinning until the business system (ERP) answers. When the ERP is slow, he waits for minutes. Which change helps him most?",
           "options": [
-            "The messages reach the ERP faster because of it",
-            "With a queue you no longer need to check the messages",
-            "The MES can keep working when the ERP is briefly down",
-            "The interface no longer needs to be managed by IT"
+            "Have the MES send every report again after a few seconds",
+            "Have the MES report only once ten pallets are finished",
+            "Have the MES put every report in a queue",
+            "Have the MES run on a faster server"
           ],
-          "answer": "The MES can keep working when the ERP is briefly down",
-          "why": "A queue works like a letterbox. The MES drops its reports in and carries on; the ERP collects them once it works again. Without a queue the line would have to wait, or a report gets lost. Checking is still needed: a wrong report comes out just as wrong."
+          "answer": "Have the MES put every report in a queue",
+          "why": "The interface is now synchronous: the MES waits for an answer. With a queue in between, the operator can go on at once; the ERP collects the report when it can. Sending again does not make the ERP faster and can book twice. A faster MES server does not help: the wait is for the ERP."
         },
         {
           "q": "Because of a glitch the production system (MES) sends the same report of 600 pieces to the business system (ERP) twice. The supplier says: “Don’t worry, the interface is idempotent.” What does the ERP show afterwards?",
@@ -3435,6 +3443,7 @@ export default {
         {
           "id": "version",
           "title": "Version numbers",
+          "model": { "id": "eng.itbasics.releases.version", "after": 0 },
           "teach": [
             "A release is a new version of software that is put out. Many suppliers number under semantic versioning (semver.org): MAJOR.MINOR.PATCH, such as 4.7.2.\n\nPATCH (the 2) goes up for bug fixes. MINOR (the 7) for new features that don’t break what exists. MAJOR (the 4) for changes that are no longer compatible: an interface or report can then stop. Not every supplier sticks to it strictly; always read the release notes."
           ],
@@ -3468,6 +3477,7 @@ export default {
         {
           "id": "otap",
           "title": "DTAP: four environments",
+          "model": { "id": "eng.itbasics.releases.otap", "after": 0 },
           "teach": [
             "The usual setup is DTAP: development, test, acceptance, production. Development is where the software is built, test where IT tests it, acceptance where users check it in an environment that resembles production, and production is what the line runs on.\n\nFor an MES that means: an update never goes straight to production. An acceptance environment with real orders and a connected test ERP is not a luxury."
           ],
@@ -3523,16 +3533,16 @@ export default {
       "said": "What IT says: “Five-oh is a major. The completion API changes, so first rebuild the interface in acceptance. Not before peak season.”",
       "recall": [
         {
-          hint: 'The version number has three places, each with its own meaning. Which place changes here?',
-          "q": "A supplier numbers its software with three numbers: the first for big changes, the last for the smallest. An update goes from 3.2.4 to 3.2.5. What do you expect?",
+          "hint": "Do not look at how big the jump is, but at which of the three numbers changes.",
+          "q": "Your production system runs on version 3.2.4. The supplier offers 3.2.19 and numbers by MAJOR.MINOR.PATCH. A colleague is alarmed: fifteen versions at once, that is bound to break our interfaces. What do you say?",
           "options": [
-            "A change that can break interfaces",
-            "New features for the users",
-            "Bug fixes, and nothing else new",
-            "A version written from scratch"
+            "True: the bigger the jump in the number, the more can break",
+            "It’s not that bad: new features are added and what you have keeps working",
+            "It’s not that bad: bugs were fixed and what you have should keep working",
+            "True: a jump like that means the program has been rewritten from scratch"
           ],
-          "answer": "Bug fixes, and nothing else new",
-          "why": "Only the last number changes, and that stands for bug fixes (a patch). New features show in the middle number, and changes that can break something in the first. This convention is called semantic versioning; still read the list of changes, because not every supplier sticks to it."
+          "answer": "It’s not that bad: bugs were fixed and what you have should keep working",
+          "why": "Only the last number changes, and that stands for bug fixes (a patch). Fifteen rounds of bug fixes are still bug fixes. New features show in the middle number, as in 3.3.0, and changes that can break something in the first, as in 4.0.0. Still read the list of changes, because not every supplier sticks to it."
         },
         {
           "q": "Your production system (MES) is going to version 4.8.0. The list of changes says that the field qty_good is now called quantity_good. The ERP reads that field from the MES. What do you do?",

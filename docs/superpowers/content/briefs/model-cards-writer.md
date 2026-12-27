@@ -4,7 +4,7 @@
 2. In the micro lesson, in nl and en: `model: { id, after }`, `after` the number of the teach block (from 0) or `'example'`. Take the block after which everything on both sides of the card has been explained; a model explained over two blocks or two micro lessons comes after the last.
 3. Labels are the lesson's own words, the words its questions use too, in both languages. Read the lesson's questions before you name a part.
 4. The example on the back stands on its own: no "the plant" or "step 3" from a card he has not read yet.
-5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13) and `src/ui/modelquality.js` (quality, data below) and `src/ui/modelproject.js` (advice and stuck projects, data below) and `src/ui/modeltalk.js` (negotiating and leading outside your field, data below) and `src/ui/modelplan.js` (planning, data below) and `src/ui/modelagile.js` (agile, Scrum and group work, data below) and `src/ui/modelearth.js`, `modelclimate.js`, `modelresources.js` and `modelpeople.js` (world.earth, data below) and `src/ui/modelrun.js` (running and closing a project, data below) and `src/ui/modeldevops.js` (software delivery and IT service, data below) and `src/ui/modelit.js` (IT projects and scaling, data below) and `src/ui/modelrel.js` (reliability, data below) and `src/ui/modelsecure.js` (cyber security, data below) and `src/ui/modelshop.js` (lines, machining and joining, data below) and `src/ui/modelportfolio.js` (programmes and governance, data below) and `src/ui/modelspc.js` (measurement and SPC, data below) and `src/ui/modelcost.js` (cost engineering, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
+5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13) and `src/ui/modelquality.js` (quality, data below) and `src/ui/modelproject.js` (advice and stuck projects, data below) and `src/ui/modeltalk.js` (negotiating and leading outside your field, data below) and `src/ui/modelplan.js` (planning, data below) and `src/ui/modelagile.js` (agile, Scrum and group work, data below) and `src/ui/modelearth.js`, `modelclimate.js`, `modelresources.js` and `modelpeople.js` (world.earth, data below) and `src/ui/modelrun.js` (running and closing a project, data below) and `src/ui/modeldevops.js` (software delivery and IT service, data below) and `src/ui/modelit.js` (IT projects and scaling, data below) and `src/ui/modelrel.js` (reliability, data below) and `src/ui/modelportfolio.js` (programmes and governance, data below) and `src/ui/modelspc.js` (measurement and SPC, data below) and `src/ui/modelcost.js` (cost engineering, data below) and `src/ui/modelot.js` (plant automation, IT and OT, data below) and `src/ui/modelplant.js` (IT basics and Industry 4.0, data below) and `src/ui/modelsecure.js` (cyber security, data below) and `src/ui/modelshop.js` (lines, machining and joining, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
 6. Limits: 10 labels, 3 to 5 parts of 18 words, example 35, description 30. Write whole, plain sentences, never notes: since the compact card (26 December) three or four full parts and a full example fit at 360 px without scrolling.
 7. `by` with a `source` you opened, or `own: true`. A disputed maker or a much misread model: say so on the card.
 8. `seeModel` passes the checker but shows nothing yet; do not use it until the line "Model: ..." is built.
@@ -154,6 +154,28 @@ Labels are `{nl, en}`; numbers are plain numbers, and the drawing works out what
 | `taylor` | `{n, speed, life, marks, from, to, x, y}`: V times T to the n is C |
 | `toolopt` | `{n, speed, life, cut (min at speed), rate (per hour), change (min), edge (per edge), from, to, x, y, machine, swap, tool, total, best}` |
 | `weldpaper` | `{steps (4 of {name, note}), welder {name, note?}, weld}` |
+
+## Data of the shapes in `modelplant.js`
+
+`L` is a pair `{ nl, en }`. Every shape refuses wrong data with a message that names what is wrong.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `whoruns` | Three layers by three models, your part shrinking to the right | `layers` (3 L); `columns` (3 text); `mine` (3 numbers from 0 to 3, each smaller); `you`, `them` L | `eng.itbasics.saas.shared` |
+| `recovery` | One failure on a line of time to scale, the two limits below | `rpo`, `rto`; `lost` (at most `rpo`), `down` (at most `rto`); `unit`, `last`, `fail`, `up`, `gone`, `still`, `rpoName`, `rtoName` L | `eng.itbasics.backup.cost` |
+| `copies` | A house with the copies inside, one outside, three counted numbers | `copies` (3 of { `name` L, `on`: `disk` or `tape`, `away` }; two kinds or more, exactly one away); `building` L; `counts` (3 L) | `eng.itbasics.backup.rule` |
+| `keys` | Two tables and an arrow from the foreign key to the primary key | `one` { `name` L, `heads` (2 L), `rows` }; `many` { `name`, `heads` (3), `rows` }; `pk`, `fk` L | `eng.itbasics.tables.oneplace` |
+| `joinrows` | Two tables, the result below, the row that drops out | `left` { `name`, `heads`, `rows` of [key, number] }, `right` { `name`, `heads`, `rows` of [key, name] }; `result`, `before`, `gone`, `unit` L | `eng.itbasics.sql.join` |
+| `fanout` | A grid of stops by operators, the real sum and the joined sum | `operators` (2 or 3 text); `stops` (2 to 4 numbers); `rowsName`, `stopName`, `opName`, `real`, `joined`, `unit` L | `eng.itbasics.datamodel.fanout` |
+| `mailtray` | Above the sender waits, below the messages wait in a queue | `waiting` (1 to 5); `sender`, `receiver` text; `sync`, `async`, `waits`, `goes`, `down`, `queue` L | `eng.itbasics.integration.queue` |
+| `semver` | A version number cut in three, the next number of each kind | `version` (3 whole numbers); `names` (3 text); `what` (3 L); `next` L | `eng.itbasics.releases.version` |
+| `sixchecks` | One record and six checks, two by three | `record` L; `checks` (6 of [sign, name L]; signs `empty`, `twice`, `clock`, `range`, `target`, `differ`) | `eng.industry40.dimensions.measure` |
+| `chainclock` | Five steps with their clock, the age at the meeting | `steps` (5 of [name L, hour], in time order); `meet` (after the last step); `meeting`, `age`, `unit` L | `eng.industry40.pipeline.latency` |
+| `elt` | Two orders of extract, load, transform, the platform framed | `ways` (2 of [name, order]; order starts with `e` and has `t` and `l`); `platform`, `raw` L | `eng.industry40.pipeline.elt` |
+| `stores` | Shelves, a pool, shelves over a pool | `three` (3 of [name L, note L]) | `eng.industry40.pipeline.store` |
+| `feeds` | The real line and three models: no data, once, all the time | `real` L; `rows` (3 of [name L, `none`, `once` or `live` in that order, note L]) | `eng.industry40.twin.kinds` |
+| `star` | A fact table with four dimensions around it | `fact`, `events`, `dim` L; `dims` (4 L) | `eng.industry40.powerbi.star` |
+| `overfit` | The same dots with a straight line and a line through every dot | `seen` (more than 2), `fresh` (more than 2 points from 0 to 100, inside the range seen, further from the chasing line than from the straight one); `calm`, `chase`, `seenName`, `freshName`, `miss` L | `eng.industry40.ml.overfit` |
 
 ## Data of the shapes in `modelit.js`
 
@@ -328,3 +350,20 @@ Every name is a label `{ nl, en }` unless it says otherwise. Each shape refuses 
 | `servers` | Three ways to go live on the same servers | `servers` (6 to 8), `canary`, `rolled` (numbers); `names` (3 L); `old`, `fresh`, `of`, `all`, `few`, `turn` L | `pm.devops.strategies.pick` |
 | `fires` | A house three times: fire, magnifying glass, hammer | `three` (3 of { `name`, `goal` L }) | `pm.devops.incident.change` |
 | `andon` | Cord, light, team leader, one question with two ends | `cord`, `lamp`, `leader`, `ask`, `yes`, `goes`, `no`, `stops` L | `pm.devops.leanops.andon` |
+
+## Data of the shapes in `modelot.js`
+
+`L` is a pair `{ nl, en }`. Level numbers, which readings are stored and the number of links are worked out by the shape; every shape refuses wrong data.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `pyramid` | Five levels, the widest at the bottom, a timescale beside them | `levels` (5 L, level 4 first), `times` (3 L: level 4, level 3, levels 1 and 2), `scale` L | `eng.ot.levels.case` |
+| `netlayers` | Office layers, the DMZ, plant layers, the direct way crossed out | `office` (2 of { `level`, `name` L }), `dmz` { `level`, `name` }, `plant` (4 numbers), `plantName`, `no` L | `eng.ot.purdue.meaning` |
+| `nested` | Five boxes inside one another, each with an example | `levels` (5 of { `name`, `example` L }, largest first) | `eng.ot.hierarchy.names` |
+| `tasksite` | Cloud, edge and controller, the internet line broken | `places` (3 of { `name`, `where`, `job` L }, far to near), `cut` L | `eng.ot.beyond.case` |
+| `twoway` | Three systems, two messages down and two up | `systems` (3 L), `down`, `up` (2 L each, top pair first), `downName`, `upName` L | `eng.ot.orderflow.backflush` |
+| `deadband` | Readings as dots, the band around the last stored one | `readings` (8 to 16 numbers), `band`, `unit` text; `value`, `time`, `stored`, `skipped`, `name` L | `eng.ot.historian.spike` |
+| `nodetree` | A tree of objects and values, below it a bare register line | `root` L, `objects` (2 of { `name` L, `values` of { `name` L, `value` text }, 3 together }), `bare`, `register` L, `number` | `eng.ot.opcua.companion` |
+| `pubsub` | Sender, broker, three readers, two of them subscribed | `sends`, `reads`, `sender`, `broker`, `none`, `address`, `topic` L; `readers` (3 of { `name` L, `asked` }) | `eng.ot.mqtt.case` |
+| `spaghetti` | Every pair linked above, all linked to a hub below | `systems` (4 to 8), `pair`, `star`, `hub`, `links` L | `eng.ot.uns.case` |
+| `itot` | OT inside IT, inside engineering, or one team from both | `names` (3 L), `it`, `ot`, `engineering`, `standards`, `plants`, `team` L | `eng.ot.governance.models` |
