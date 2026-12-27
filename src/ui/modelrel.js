@@ -137,9 +137,9 @@ export function margin(m, L) {
   out.push(path(pathOf(pts), 'mc-curve'), line(12, Y(m.need), 294, Y(m.need), 'mc-dash'));
   out.push(line(30, Y(m.can) + 2, 30, Y(m.need) - 2, 'mc-axis'), arrow(30, Y(m.can) + 2, 0, -1, 'mc-head-m', 8), arrow(30, Y(m.need) - 2, 0, 1, 'mc-head-m', 8));
   out.push(...text(40, (Y(m.low) + Y(m.need)) / 2, `${L(m.room)}: ${num(m.can - m.need, L)} ${L(m.unit)}`, { width: 250, anchor: 'start', cls: 'mc-b' }));
-  out.push(...text(2, 20, L(m.canName), { width: 280, anchor: 'start', cls: 'mc-b' }));
-  out.push(line(X(2 / 3), Y(m.low), X(2 / 3), Y(m.can), 'mc-axis'), arrow(X(2 / 3), Y(m.can) - 1, 0, -1, 'mc-head-m', 8));
-  out.push(...text(X(2 / 3), Y(m.can) - 12, L(m.upkeep), { width: 100, cls: 'mc-m' }));
+  out.push(...text(20, Y(m.can) - 14, L(m.canName), { width: 152, anchor: 'start', cls: 'mc-b' }));
+  for (const t of [1 / 3, 2 / 3]) out.push(arrow(X(t), (Y(m.can) + Y(m.low)) / 2 - 6, 0, -1, 'mc-head', 13));
+  out.push(...text(X(2 / 3), Y(m.can) - 14, L(m.upkeep), { width: 100, cls: 'mc-m' }));
   out.push(...text(294, Y(m.need) + 18, L(m.needName), { width: 260, anchor: 'end', cls: 'mc-b' }));
   out.push(...text(294, 280, `${L(m.x)} →`, { width: 120, anchor: 'end', cls: 'mc-m' }));
   return [out, 292];

@@ -473,7 +473,7 @@ export default {
           title: 'Fysiek, menselijk, latent',
           model: { id: 'eng.reliability.rca.levels', after: 0 },
           teach: [
-            'De PROACT-methode van Robert Latino onderscheidt drie niveaus. De fysieke oorzaak (physical root) is het mechanisme, zoals een vermoeiingsscheur bij de spiebaan. De menselijke oorzaak (human root) is een beslissing of handeling, zoals een koppeling monteren zonder uit te lijnen. De latente oorzaak (latent root) is het systeem dat het toeliet: geen uitlijngereedschap, geen standaard, druk om snel op te starten.\n\nDe fysieke oorzaak oplossen vervangt een onderdeel. De latente oorzaak oplossen stopt de storing op elke vergelijkbare asset. Een menselijke oorzaak is een beslissing om te begrijpen, geen schuldige.',
+            'De PROACT-methode van adviesbureau Reliability Center onderscheidt drie niveaus. De fysieke oorzaak (physical root) is het mechanisme, zoals een vermoeiingsscheur bij de spiebaan. De menselijke oorzaak (human root) is een beslissing of handeling, zoals een koppeling monteren zonder uit te lijnen. De latente oorzaak (latent root) is het systeem dat het toeliet: geen uitlijngereedschap, geen standaard, druk om snel op te starten.\n\nDe fysieke oorzaak oplossen vervangt een onderdeel. De latente oorzaak oplossen stopt de storing op elke vergelijkbare asset. Een menselijke oorzaak is een beslissing om te begrijpen, geen schuldige.',
             'Sluit de kring: elke actie krijgt een eigenaar en een datum, en na zes tot twaalf maanden kijk je of de storing terugkwam.\n\nTypische fouten: een RCFA-formulier na elke storing, als papierwerk; analyses die stoppen bij “bedieningsfout”; acties die alleen “opnieuw trainen” zeggen. Teams verschillen in hoeveel analyses ze doen, maar de meesten vinden enkele diepe analyses beter dan veel oppervlakkige. De scherpe vraag: “Welke latente oorzaak hebben we opgelost, en op hoeveel vergelijkbare assets?”',
           ],
           why: [
@@ -3224,15 +3224,18 @@ export default {
         {
           id: 'replace',
           title: 'Repareren of vervangen',
-          model: { id: 'eng.reliability.lcc.replace', after: 0 },
+          model: { id: 'eng.reliability.lcc.replace', after: 1 },
           teach: [
             'Repareren of vervangen is niet “reparatiekosten tegen nieuwprijs”. Vergelijk de toekomstige kosten van het oude houden (reparaties, toenemende storingen, stilstand, energie) met de toekomstige kosten van het nieuwe, inclusief de prijs.\n\nWat je in het verleden aan het oude hebt uitgegeven, is sunk cost (verzonken kosten) en telt niet mee. Sommige bedrijven hanteren “vervangen als de reparatie meer dan 50 tot 60% van nieuw kost”; dat is een grove vuistregel, geen analyse.',
+            'Wanneer is een asset aan vervanging toe, ook als hij het nog doet? Hoe langer je hem houdt, hoe minder de aanschaf per jaar kost, maar hoe meer je per jaar kwijt bent aan onderhoud, storingen en energie. Het aantal jaren waarbij die twee samen het laagst zijn, heet de economische levensduur (economic life).',
           ],
           why: [
             'Wat al is uitgegeven, krijg je niet terug, welke keuze je ook maakt. Alleen wat de opties vanaf nu verschillend kosten, kan het besluit sturen.',
+            'De aanschaf betaal je één keer, dus die verdeel je over steeds meer jaren. Slijtage doet het omgekeerde en maakt elk volgend jaar duurder. Ergens daartussen ligt het goedkoopste punt.',
           ],
           simpler: [
             'Wie al veel geld in het repareren van een oude wasmachine stak, kijkt nu alleen naar wat houden of vervangen vanaf nu kost. Het verleden krijg je niet terug, welke keuze je ook maakt.',
+            'Een oude fiets rijdt nog, maar elk jaar komt er iets bij: een band, een ketting, nieuwe remmen. Op een dag kost hij per jaar meer dan een andere fiets. Hij is dan niet kapot, maar wel aan vervanging toe.',
           ],
           ask: ['r1'],
         },

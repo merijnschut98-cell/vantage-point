@@ -107,6 +107,16 @@ test('margin: the machine stays above what is needed, the margin is the differen
   assert.ok(texts('margin').includes('marge: 20 dozen'));
   const need = ofClass(list, 'mc-dash', 'line')[0].attrs.y1;
   for (const [, y] of points(ofClass(list, 'mc-curve')[0])) assert.ok(y < need);
+  // the name of the line stands just above it, beside the word at the upkeep
+  const curve = points(ofClass(list, 'mc-curve')[0]);
+  const top = Math.min(...curve.map((p) => p[1]));
+  const at = (s) => list.find((n) => n.text === s).attrs;
+  assert.ok(top - at('wat de band kan').y > 8 && top - at('wat de band kan').y < 20);
+  assert.ok(at('onderhoud').x - 40 > at('wat de band kan').x + 15 * 7);
+  // one arrowhead at every time upkeep lifts the line, and no second line over the curve
+  const lifts = curve.filter((p, i) => i && p[0] === curve[i - 1][0]).map((p) => p[0]);
+  assert.equal(lifts.length, 2);
+  assert.deepEqual(ofClass(list, 'mc-head').map((n) => Number(n.attrs.points.split(',')[0])), lifts);
   assert.throws(() => draw('margin', { can: 50 }), /design/);
   assert.throws(() => draw('margin', { low: 55 }), /above/);
 });
@@ -153,8 +163,24 @@ test('the cards: the numbers on the back are the numbers of the drawing', () => 
   assert.ok(back(of('mtbf.const')).includes('37'));
   const life = of('lcc.replace').draw;
   assert.ok(back(of('lcc.replace')).includes(`${life.price}.000`));
+  assert.ok(back(of('lcc.replace')).includes('8 aanschaf + 11 gebruik = 19 duizend euro'));
+  assert.deepEqual([life.price / 8, life.first + (life.grow * 7) / 2], [8, 11]);
   const run = of('riskbased.case').draw;
   assert.ok(back(of('riskbased.case')).length > 0 && run.before - run.after > run.cost);
+});
+
+test('the card of the three layers: the lowest line stays inside the ice, a longer one is refused', () => {
+  const m = cards['eng.reliability.rca.levels'];
+  const long = { ...m, draw: { ...m.draw, below: [...m.draw.below.slice(0, 2), { ...m.draw.below[2], note: L('geen tekening van de route') }] } };
+  for (const lang of ['nl', 'en']) assert.ok(drawing(m, lang)[0].length);
+  assert.throws(() => drawing(long, 'nl'), /ice/);
+});
+
+test('the lesson on life-cycle cost says what economic life is before its card shows it', async () => {
+  for (const [lang, term] of [['nl', 'economische levensduur'], ['en', 'economic life']]) {
+    const part = (await import(`../src/content/courses/eng/reliability.${lang}.js`)).default.lessons.find((l) => l.id === 'eng.reliability.lcc').parts.find((p) => p.model);
+    assert.ok(part.teach[part.model.after].includes(term), lang);
+  }
 });
 
 test('the drawing file stays small', () => {

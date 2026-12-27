@@ -473,7 +473,7 @@ export default {
           title: 'Physical, human, latent',
           model: { id: 'eng.reliability.rca.levels', after: 0 },
           teach: [
-            'The PROACT method of Robert Latino distinguishes three levels. The physical root is the mechanism, such as a fatigue crack at the keyway. The human root is a decision or action, such as fitting a coupling without aligning it. The latent root is the system that allowed it: no alignment tool, no standard, pressure to restart.\n\nFixing the physical root replaces a part. Fixing the latent root stops the failure on every similar asset. A human root is a decision to understand, not someone to blame.',
+            'The PROACT method of the firm Reliability Center distinguishes three levels. The physical root is the mechanism, such as a fatigue crack at the keyway. The human root is a decision or action, such as fitting a coupling without aligning it. The latent root is the system that allowed it: no alignment tool, no standard, pressure to restart.\n\nFixing the physical root replaces a part. Fixing the latent root stops the failure on every similar asset. A human root is a decision to understand, not someone to blame.',
             'Close the loop: every action gets an owner and a date, and after six to twelve months you check whether the failure came back.\n\nTypical mistakes: an RCFA form after every failure, as paperwork; analyses that stop at “operator error”; actions that only say “retrain”. Teams differ on how many analyses to run, but most prefer a few deep ones to many shallow ones. The sharp question: “Which latent root have we fixed, and on how many similar assets?”',
           ],
           why: [
@@ -3201,15 +3201,18 @@ export default {
         {
           id: 'replace',
           title: 'Repair or replace',
-          model: { id: 'eng.reliability.lcc.replace', after: 0 },
+          model: { id: 'eng.reliability.lcc.replace', after: 1 },
           teach: [
             'Repair or replace is not “repair cost versus new price”. Compare the future costs of keeping the old asset (repairs, rising failures, downtime, energy) with the future costs of the new one, including its price.\n\nWhat was spent on the old asset in the past is a sunk cost and does not count. Some firms use “replace when the repair costs over 50 to 60% of new”; that is a crude rule of thumb, not an analysis.',
+            'When is an asset due for replacement, even if it still works? The longer you keep it, the less the purchase costs per year, but the more you spend per year on maintenance, failures and energy. The number of years at which those two together are lowest is called the economic life.',
           ],
           why: [
             'What is already spent does not come back, whichever you choose. Only what the options cost differently from now on can steer the decision.',
+            'You pay the purchase once, so you spread it over more and more years. Wear does the opposite and makes every next year more expensive. Somewhere in between lies the cheapest point.',
           ],
           simpler: [
             'Someone who has already put a lot of money into repairing an old washing machine looks only at what keeping it and buying a new machine cost from now on. The past does not come back, whichever you choose.',
+            'An old bicycle still rides, but every year something is added: a tyre, a chain, new brakes. One day it costs more per year than another bicycle would. It is not broken then, but it is due for replacement.',
           ],
           ask: ['r1'],
         },
