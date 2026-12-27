@@ -1399,10 +1399,6 @@ export default {
         },
         {
           "id": "ewma",
-          "model": {
-            "id": "eng.spc.smallshift.ewma",
-            "after": 0
-          },
           "title": "EWMA laat oude waarden vervagen",
           "teach": [
             "De EWMA (exponentially weighted moving average, een exponentieel gewogen voortschrijdend gemiddelde; S. W. Roberts, 1959) zet z = λ × x + (1 − λ) × vorige z uit. De wegingsfactor λ (smoothing constant), meestal 0,05 tot 0,25, bepaalt hoeveel elke nieuwe waarde telt; oude waarden vervagen.\n\nOmdat z middelt, zijn de grenzen smaller: op den duur maar ±1σ bij λ = 0,2. EWMA kan goed tegen data die niet klokvormig is."
@@ -1420,6 +1416,10 @@ export default {
         },
         {
           "id": "price",
+          "model": {
+            "id": "eng.spc.smallshift.price",
+            "after": 0
+          },
           "title": "De prijs van geheugen",
           "teach": [
             "De prijs. Beide reageren trager op een grote plotselinge sprong dan een Shewhart-kaart, dus veel fabrieken draaien ze naast elkaar. Ze vragen een doelwaarde, een goede schatting van σ, en software. De kaart toont geen ruwe metingen meer, dus operators lezen hem moeilijker.\n\nEen handige extra: als een CUSUM een signaal geeft, schat het laatste punt waar de som nul was wanneer de verschuiving begon. Dat versmalt de zoektocht naar de oorzaak en naar verdachte stuks."
@@ -2304,10 +2304,6 @@ export default {
         },
         {
           "id": "fit",
-          "model": {
-            "id": "eng.spc.nonnormal.fit",
-            "after": 0
-          },
           "title": "Een betere kromme fitten",
           "teach": [
             "Betere opties: fit een verdeling die past, zoals lognormaal of Weibull (vormen met een lange staart), en bereken daarmee de capability. Of gebruik de percentielmethode uit ISO 22514, de norm voor procesgeschiktheid: de spreiding is de afstand tussen het 0,135%- en het 99,865%-punt van de gefitte verdeling, wat bij normale data precies 6σ is.\n\nSoftware doet dit in seconden, maar iemand moet de fit checken. Statistici discussiëren over transformeren (bijvoorbeeld logaritmes nemen) tegenover fitten; allebei is prima als de fit gecheckt is."
@@ -2325,6 +2321,10 @@ export default {
         },
         {
           "id": "why",
+          "model": {
+            "id": "eng.spc.nonnormal.why",
+            "after": 0
+          },
           "title": "Waarom is de data niet normaal?",
           "teach": [
             "Vraag vóór je iets fit waaróm de data niet normaal is. Twee machines of holtes door elkaar, een verschuiving halverwege, data die is afgekapt doordat foute stuks eruit zijn gesorteerd, of een meetmiddel dat in grove stappen afrondt: dat ziet er allemaal ook niet-normaal uit.\n\nDat zijn proces- of meetproblemen, geen keuze van verdeling. Scherpe vraag: “Is dit één proces, of twee door elkaar?”"

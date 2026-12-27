@@ -17,7 +17,7 @@ export default {
     },
     alt: L('Vier schietschijven: dicht bijeen of wijd verspreid, en rond de roos of steeds rechtsboven ernaast.', 'Four targets: shots close together or far apart, and around the centre or off to the upper right.'),
     parts: [
-      P('Gemiddeld in de roos', 'On target on average', 'De roos is de echte maat. Elk schot is één meting van hetzelfde stuk.', 'The centre is the true size. Each shot is one reading of the same part.'),
+      P('Gemiddeld in de roos', 'On target on average', 'Het gemiddelde van de schoten ligt op de roos: de echte maat van het stuk.', 'The average of the shots lies on the centre: the true size of the part.'),
       P('Gemiddeld ernaast: bias', 'Off on average: bias', 'Een liggingsfout: steeds naar dezelfde kant mis. Vaker meten helpt niet.', 'A location error: missing to the same side every time. Reading more often does not help.'),
       P('Veel spreiding', 'Much spread', 'Een breedtefout: dezelfde maat geeft elke keer iets anders.', 'A width error: the same size gives something else each time.'),
     ],
@@ -38,9 +38,9 @@ export default {
     },
     alt: L('Tabel van twee bij twee: een goed stuk dat wordt afgekeurd is onterechte afkeur, een fout stuk dat doorgaat is een ontsnapping.', 'A two by two table: a good part that is rejected is a false reject, a bad part that passes is an escape.'),
     parts: [
-      P('Ontsnapping', 'Escape', 'Wat de inspecteur zegt is “goed”, maar het stuk is fout: goedgekeurd, en de deur uit.', 'What the inspector says is “good”, but the part is bad: passed, and out of the door.'),
-      P('Onterechte afkeur', 'False reject', 'Het stuk is goed en de inspecteur keurt het toch af. Je gooit goed werk weg.', 'The part is good and the inspector rejects it anyway. You throw away good work.'),
-      P('Klopt, of fout geoordeeld', 'Right, or judged wrong', 'Eén percentage “klopt” verbergt naar welke kant de inspecteur fout gaat.', 'One percentage “right” hides to which side the inspector goes wrong.'),
+      P('Ontsnapping', 'Escape', 'Het stuk is fout en toch goedgekeurd. Het gaat de deur uit.', 'The part is bad and passed anyway. It goes out of the door.'),
+      P('Onterechte afkeur', 'False reject', 'Het stuk is goed en toch afgekeurd. Je gooit goed werk weg.', 'The part is good and rejected anyway. You throw away good work.'),
+      P('Wat de inspecteur zegt', 'What the inspector says', 'Goedgekeurd of afgekeurd. Eén percentage “klopt” verbergt naar welke kant het misgaat.', 'Passed or rejected. One percentage “right” hides to which side it goes wrong.'),
     ],
     work: L('Bij de controle van etiketten gaat een scheef etiket toch door: een ontsnapping. Een recht etiket in de afkeurbak is onterechte afkeur.', 'In a label check a crooked label goes through anyway: an escape. A straight label in the reject bin is a false reject.'),
     own: true,
@@ -139,7 +139,7 @@ export default {
     shape: 'runs',
     draw: {
       panels: [
-        { kind: 'shift', label: L('Verschuiving', 'Shift'), values: [-0.4, 0.3, -0.8, 0.1, -0.5, -0.2, 0.4, 1.2, 1.8, 1, 2.1, 1.4, 0.8, 1.6, 1.9, 1.3] },
+        { kind: 'shift', label: L('Verschuiving', 'Shift'), values: [-0.6, -0.2, -0.9, -0.3, -0.7, -0.2, -0.5, 1.6, 2.1, 1.3, 1.9, 1.5, 1.2, 2, 1.4, 1.7] },
         { kind: 'trend', label: L('Trend', 'Trend'), values: [-2, -1.5, -1.7, -1.3, -1.1, -0.8, -0.5, -0.3, 0.1, 0.4, 0.5, 1, 1.2, 1.7, 2, 2.4] },
         { kind: 'cycle', label: L('Cyclus', 'Cycle'), values: [0, 1.3, 1.9, 1.3, 0, -1.3, -1.9, -1.3, 0, 1.3, 1.9, 1.3, 0, -1.3, -1.9, -1.3, 0, 1.3] },
         { kind: 'mixture', label: L('Mengpatroon', 'Mixture'), values: [1.8, 2.1, 1.6, -1.9, -1.7, -2.2, -1.5, 1.7, 2.3, 1.5, -1.6, -2, 1.9, 1.6, -2.1, -1.8] },
@@ -149,13 +149,13 @@ export default {
     },
     alt: L('Zes kleine regelkaarten: een sprong omhoog, een stijgende lijn, een golf, punten bij de grenzen, punten op de middellijn en één punt erbuiten.', 'Six small control charts: a jump up, a rising line, a wave, points near the limits, points on the centre line and one point outside.'),
     parts: [
-      P('Verschuiving en trend', 'Shift and trend', 'Verschuiving: op één moment veranderde er iets. Trend: iets slijt of warmt langzaam op.', 'Shift: something changed at one moment. Trend: something slowly wears or warms up.'),
-      P('Cyclus', 'Cycle', 'Op en neer in een vast ritme: zoek wat hetzelfde ritme heeft.', 'Up and down in a fixed rhythm: look for what has the same rhythm.'),
-      P('Mengpatroon en stratificatie', 'Mixture and stratification', 'Twee stromen: om de beurt geeft punten bij de grenzen, samen in elke subgroep punten op het midden.', 'Two streams: taking turns gives points near the limits, together in each subgroup points on the middle.'),
-      P('Buiten de grens', 'Outside a limit', 'Eén punt voorbij de stippellijn is altijd een signaal.', 'One point beyond the dashed line is always a signal.'),
+      P('Verschuiving en trend', 'Shift and trend', 'Verschuiving: iets veranderde in één klap. Trend: iets slijt of warmt langzaam op.', 'Shift: something changed all at once. Trend: something slowly wears or warms up.'),
+      P('Cyclus', 'Cycle', 'Een vast ritme: zoek wat hetzelfde ritme heeft.', 'A fixed rhythm: look for what shares it.'),
+      P('Mengpatroon en stratificatie', 'Mixture and stratification', 'Twee stromen om de beurt: punten bij de grenzen. Samen per subgroep: punten op het midden.', 'Two streams in turns: points near the limits. Together per subgroup: points on the middle.'),
+      P('Buiten de grens', 'Outside a limit', 'Eén punt voorbij de stippellijn is al een signaal.', 'One point beyond the dashed line is a signal.'),
     ],
-    work: L('In een droogoven ligt de vochtwaarde elke middag hoger en elke ochtend lager. Dat is een cyclus: kijk eerst naar de temperatuur in de hal.', 'In a drying oven the moisture reads higher every afternoon and lower every morning. That is a cycle: look at the temperature in the hall first.'),
-    by: L('Western Electric, handboek uit 1956; de getekende waarden zijn van ons.', 'Western Electric, handbook of 1956; the values drawn are ours.'),
+    work: L('Een droogoven meet elke middag hoger en elke ochtend lager. Een cyclus: kijk eerst naar de temperatuur in de hal.', 'A drying oven reads higher every afternoon, lower every morning. A cycle: look at the hall temperature first.'),
+    by: L('Western Electric, 1956; waarden van ons.', 'Western Electric, 1956; values ours.'),
     source: 'https://en.wikipedia.org/wiki/Western_Electric_rules',
   },
 
@@ -184,7 +184,7 @@ export default {
   // Source (opened 26 Dec): https://www.aiag.org/training-and-resources/manuals/details/MSA-4 (AIAG publishes the manual).
   // The widths are the squares of made-up sigmas: parts 0.010, repeatability 0.005, reproducibility 0.003.
   'eng.spc.msa.truth': {
-    name: L('Gauge R&R: waar de spreiding zit', 'Gauge R&R: where the spread sits'),
+    name: L('Gauge R&R: de spreiding', 'Gauge R&R: the spread'),
     shape: 'gaugesplit',
     draw: {
       sigma: { part: 0.01, repeat: 0.005, repro: 0.003 },
@@ -199,12 +199,12 @@ export default {
     },
     alt: L('Een balk met alle spreiding, verdeeld in onderdelen en meetmiddel. Het meetmiddeldeel is weer verdeeld in herhaalbaarheid en reproduceerbaarheid.', 'A bar of all the spread, split into parts and gauge. The gauge part is split again into repeatability and reproducibility.'),
     parts: [
-      P('Alle spreiding in de studie', 'All the spread in the study', 'De onderdelen verschillen echt van elkaar; het meetmiddel (R&R) voegt daar ruis aan toe.', 'The parts really differ; the gauge (R&R) adds noise on top of that.'),
+      P('Alle spreiding in de studie', 'All the spread in the study', 'Echte verschillen tussen onderdelen, plus ruis van het meetmiddel (R&R).', 'Real differences between parts, plus noise from the gauge (R&R).'),
       P('Herhaalbaarheid', 'Repeatability', 'Eén persoon krijgt steeds iets anders. Kijk naar meetmiddel en opspanning.', 'One person gets something else each time. Look at gauge and fixture.'),
       P('Reproduceerbaarheid', 'Reproducibility', 'Mensen verschillen onderling. Kijk naar methode en instructie.', 'People differ from each other. Look at method and instruction.'),
-      P('In kwadraten (varianties)', 'In squares (variances)', 'Zo tellen de stukken op. Rapportpercentages vergelijken σ en tellen niet op.', 'This way the pieces add up. Report percentages compare σ and do not add up.'),
+      P('In kwadraten (varianties)', 'In squares (variances)', 'Zo tellen de stukken op. Percentages in rapporten vergelijken σ en tellen niet op.', 'This way the pieces add up. Report percentages compare σ and do not add up.'),
     ],
-    work: L('Bij een schuifmaat zit bijna alles in reproduceerbaarheid: de een knijpt harder dan de ander. Leg de meetplek en de druk vast.', 'With a caliper almost all of it sits in reproducibility: one person squeezes harder than another. Fix the spot and the pressure.'),
+    work: L('Bij een schuifmaat zit veel in reproduceerbaarheid: de een knijpt harder. Leg meetplek en druk vast.', 'With a caliper much sits in reproducibility: one person squeezes harder. Fix spot and pressure.'),
     by: L('AIAG geeft het MSA-handboek uit.', 'AIAG publishes the MSA manual.'),
     source: 'https://www.aiag.org/training-and-resources/manuals/details/MSA-4',
   },
@@ -240,11 +240,13 @@ export default {
   },
 
   // Source (opened 26 Dec): https://support.sas.com/documentation/cdl/en/qcug/65562/HTML/default/qcug_shewhart_sect003.htm
-  // (Shewhart 1931: rational subgroups). Limits computed: grand average +/- 0.729 x average range, subgroups of 4.
+  // (Shewhart 1931: rational subgroups). Limits computed from the six stable moments and frozen: their grand average +/- 0.729 x
+  // their average range, subgroups of 4.
   'eng.spc.charts.freeze': {
     name: L('Rationele subgroep', 'Rational subgroup'),
     shape: 'mixing',
     draw: {
+      stable: 6,
       a: [[10, 10.2, 9.9, 10.1], [9.9, 10.1, 10, 10.2], [10.1, 9.8, 10, 10.1], [10, 10.2, 10.1, 9.9], [9.9, 10.1, 10.2, 10], [10.1, 10, 9.9, 10.2], [10.6, 10.8, 10.5, 10.7], [10.7, 10.5, 10.8, 10.6]],
       b: [[11.1, 11.3, 11.2, 11], [11.2, 11, 11.3, 11.1], [11, 11.2, 11.1, 11.3], [11.3, 11.1, 11, 11.2], [11.1, 11.2, 11.3, 11], [11.2, 11.3, 11, 11.1], [11, 11.1, 11.2, 11.3], [11.3, 11, 11.2, 11.1]],
       heads: [L('Eén spindel per groep', 'One spindle per group'), L('Twee spindels per groep', 'Two spindles per group')],
@@ -278,7 +280,7 @@ export default {
     },
     alt: L('Boven losse metingen die na een kleine verschuiving binnen 3σ blijven. Onder de opgetelde som, die klimt en de beslisgrens passeert.', 'Above, single readings that stay within 3σ after a small shift. Below, the running sum, which climbs and passes the decision value.'),
     parts: [
-      P('Losse metingen', 'Single readings', 'Halverwege schuift het gemiddelde ongeveer 1σ op. Geen enkel punt komt voorbij 3σ.', 'Half way the mean moves up by about 1σ. Not one point passes 3σ.'),
+      P('Losse metingen', 'Single readings', 'Halverwege schuift het gemiddelde ruim 1σ op. Geen enkel punt komt voorbij 3σ.', 'Half way the mean moves up by just over 1σ. Not one point passes 3σ.'),
       P('CUSUM: de opgetelde afwijking', 'CUSUM: the deviations added up', 'Van elke afwijking van het doel gaat wat speling af; de rest wordt opgeteld.', 'A little slack comes off each deviation from the target; the rest is added up.'),
       P('Rood: signaal', 'Red: signal', 'Ruis heft zich grotendeels op, een blijvende verschuiving stapelt zich op tot voorbij de grens.', 'Noise largely cancels out, a lasting shift piles up until it passes the limit.'),
     ],
@@ -289,7 +291,7 @@ export default {
 
   // Source (opened 26 Dec): https://www.itl.nist.gov/div898/handbook/pmc/section3/pmc324.htm (Roberts, 1959; the formula and
   // the limits). lambda 0.2: long-run limits 1 sigma, passed at the eighth reading after the shift.
-  'eng.spc.smallshift.ewma': {
+  'eng.spc.smallshift.price': {
     name: L('EWMA: oude metingen vervagen', 'EWMA: old readings fade'),
     shape: 'ewma',
     draw: {
@@ -315,7 +317,7 @@ export default {
 
   // Our own picture. Each dot is a reading against the place a normal curve with the same average and spread gives it.
   // First set: close to normal. Second: skewed to the right (lognormal), so the ends lie above the line.
-  'eng.spc.nonnormal.fit': {
+  'eng.spc.nonnormal.why': {
     name: L('Kansplot: past de kromme?', 'Probability plot: does the curve fit?'),
     shape: 'probplot',
     draw: {

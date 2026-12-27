@@ -115,7 +115,7 @@ test('gauge split: the widths are variances, so the pieces add up to the whole',
   const id = 'msa.truth';
   const { part, repeat, repro } = card(id).draw.sigma;
   const nodes = nodesOf(id);
-  const bars = ofClass(nodes, 'mc-cell', 'rect').concat(ofClass(nodes, 'mc-cell-on', 'rect'));
+  const bars = ofClass(nodes, 'mc-cell', 'rect').concat(ofClass(nodes, 'mc-band', 'rect'));
   const [p, r2] = bars.map((n) => n.attrs.width);
   near(p / 296, part ** 2 / (part ** 2 + repeat ** 2 + repro ** 2), 0.002);
   near(r2 / 296, repro ** 2 / (repeat ** 2 + repro ** 2), 0.002);
@@ -137,19 +137,21 @@ test('guard: a strip of U off both limits, on one scale', () => {
 
 test('mixing: the same readings, the shift signals with one spindle a subgroup and not with two', () => {
   const id = 'charts.freeze';
-  const { a, b } = card(id).draw;
-  const one = subgroupChart(a);
-  const two = subgroupChart(a.map((g, i) => [g[0], g[1], b[i][0], b[i][1]]));
+  const { a, b, stable } = card(id).draw;
+  const one = subgroupChart(a, stable);
+  const two = subgroupChart(a.map((g, i) => [g[0], g[1], b[i][0], b[i][1]]), stable);
+  near(one.mid, mean(a.slice(0, stable).map(mean)), 1e-9);
   assert.deepEqual(one.means.map((v, i) => (v > one.ucl || v < one.lcl ? i : null)).filter((i) => i !== null), [6, 7]);
   assert.equal(two.means.filter((v) => v > two.ucl || v < two.lcl).length, 0);
   assert.ok(two.ucl - two.lcl > 2.5 * (one.ucl - one.lcl));
-  near(one.ucl - one.mid, 0.729 * mean(a.map((g) => Math.max(...g) - Math.min(...g))), 1e-9);
+  near(one.ucl - one.mid, 0.729 * mean(a.slice(0, stable).map((g) => Math.max(...g) - Math.min(...g))), 1e-9);
   assert.equal(ofClass(nodesOf(id), 'mc-flesh', 'circle').length, 2);
   wrong(id, { b: b.slice(1) }, /as many moments/);
+  wrong(id, { stable: 8 }, /before the shift/);
 });
 
 test('CUSUM and EWMA run on the same readings: no single reading signals, both memories do, after the shift', () => {
-  const [c, e] = [card('smallshift.cusum').draw, card('smallshift.ewma').draw];
+  const [c, e] = [card('smallshift.cusum').draw, card('smallshift.price').draw];
   assert.deepEqual(c.readings, e.readings);
   assert.ok(c.readings.every((z) => Math.abs(z) < 3));
   let run = 0;
@@ -165,24 +167,24 @@ test('CUSUM and EWMA run on the same readings: no single reading signals, both m
   near(ewmaLimit(0.2), 1, 1e-9);
   assert.deepEqual(cusumOf([1, -1, -1, 2], 0.5), [0.5, 0, 0, 1.5]);
   assert.deepEqual(ewmaOf([1, 1], 0.5), [0.5, 0.75]);
-  for (const id of ['smallshift.cusum', 'smallshift.ewma']) {
+  for (const id of ['smallshift.cusum', 'smallshift.price']) {
     const nodes = nodesOf(id);
     const red = ofClass(nodes, 'mc-flesh', 'circle');
     assert.ok(red.length > 0, id);
     wrong(id, { readings: [1, 2] }, /at least twelve/);
   }
   wrong('smallshift.cusum', { h: 0 }, /above 0/);
-  wrong('smallshift.ewma', { lambda: 1.2 }, /lambda/);
+  wrong('smallshift.price', { lambda: 1.2 }, /lambda/);
 });
 
 test('probability plot: normal readings lie on the line, skewed ones bend far above it at the top', () => {
-  const [a, b] = card('nonnormal.fit').draw.panels.map((p) => plotPoints(p.values));
+  const [a, b] = card('nonnormal.why').draw.panels.map((p) => plotPoints(p.values));
   near(quantile(0.5), 0, 1e-9); near(quantile(0.975), 1.959964, 1e-4); near(quantile(0.001), -3.090232, 1e-4);
   const size = (pts) => pts.at(-1).v - pts[0].v;
   assert.ok(a.every((q) => Math.abs(q.v - q.at) < 0.06 * size(a)));
   assert.ok(b.at(-1).v - b.at(-1).at > 0.2 * size(b) && b[0].v > b[0].at && b[8].v < b[8].at);
-  assert.equal(ofClass(nodesOf('nonnormal.fit'), 'mc-dot-on', 'circle').length, a.length + b.length);
-  wrong('nonnormal.fit', { panels: [] }, /two sets/);
+  assert.equal(ofClass(nodesOf('nonnormal.why'), 'mc-dot-on', 'circle').length, a.length + b.length);
+  wrong('nonnormal.why', { panels: [] }, /two sets/);
 });
 
 test('ocap: three checks in order, then escalate, and always a note', () => {

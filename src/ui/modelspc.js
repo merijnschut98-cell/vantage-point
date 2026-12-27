@@ -38,7 +38,7 @@ export function targets(m, L) {
 export function verdict(m, L) {
   need(m.cols.length === 2 && m.rows.length === 2 && m.cells.length === 4, 'two verdicts, two kinds of part, four cells');
   const [x0, w, y0, h] = [86, 104, 58, 100];
-  const out = [...say(x0 + w + 2, 16, L(m.judge), { width: 200, cls: 'mc-m' }), ...say(40, 24, L(m.part), { width: 80, cls: 'mc-m' })];
+  const out = [...say(x0 + w + 2, 16, L(m.judge), { width: 200, cls: 'mc-m' }), ...say(44, 24, L(m.part), { width: 92, cls: 'mc-m' })];
   m.cols.forEach((c, i) => out.push(...bold(x0 + w / 2 + i * (w + 4), 40, L(c), { width: w })));
   m.rows.forEach((r, j) => out.push(...bold(40, y0 + h / 2 + j * (h + 4), L(r), { width: 80 })));
   m.cells.forEach((c, k) => {
@@ -107,7 +107,7 @@ export function loss(m, L) {
   const X = (f) => 150 + f * 100;
   const Y = (cost) => base - cost * (base - top);
   const out = [trace([[X(-1.35), Y(1)], [X(-1), Y(1)], [X(-1), Y(0)], [X(1), Y(0)], [X(1), Y(1)], [X(1.35), Y(1)]], 'mc-dash')];
-  out.push(trace(Array.from({ length: 49 }, (_, i) => -1.2 + i / 20).map((f) => [X(f), Y(f * f)]), 'mc-curve'), line(8, base, 292, base, 'mc-axis'));
+  out.push(trace(Array.from({ length: 47 }, (_, i) => -1.15 + i / 20).map((f) => [X(f), Y(f * f)]), 'mc-curve'), line(8, base, 292, base, 'mc-axis'));
   for (const f of [-1, 1]) out.push(line(X(f), top - 8, X(f), base + 8, 'mc-stop'));
   out.push(line(150, base - 6, 150, base + 8, 'mc-stop'));
   for (const f of m.marks) out.push(line(X(f), base, X(f), Y(f * f), 'mc-thin'), dot(X(f), Y(f * f), 'mc-dot-on', 5), ...bold(X(f) - 9, Y(f * f) - 8, `${Math.round(f * f * 100)}%`, { anchor: 'end', width: 60 }));
@@ -155,7 +155,7 @@ export function gaugesplit(m, L) {
   out.push(path(`M${r1(2 + wp)} 68L2 134M298 68V134`, 'mc-link'));
   out.push(...bold(150, 118, L(m.gauge), { width: 220 }));
   const wa = (296 * a) / g;
-  out.push(rect(2, 136, wa, 40, 'mc-node-on'), rect(2 + wa, 136, 296 - wa, 40, 'mc-cell-on'));
+  out.push(rect(2, 136, wa, 40, 'mc-node-on'), rect(2 + wa, 136, 296 - wa, 40, 'mc-band'));
   out.push(line(2 + wa, 136, 2 + wa, 176, 'mc-stop'));
   [[m.repeat, m.fixRepeat, 2], [m.repro, m.fixRepro, 154]].forEach(([name, fix, x]) => {
     out.push(path(`M${x === 2 ? r1(2 + wa / 2) : r1(2 + wa + (296 - wa) / 2)} 176V188H${x + 72}V198`, 'mc-link'));
@@ -184,17 +184,19 @@ export function guard(m, L) {
   return [out, 308];
 }
 
-// The same process twice: one spindle in each subgroup, or both in one. Limits of an average chart: grand average plus and
-// minus A2 times the average range.
+// The same process twice: one spindle in each subgroup, or both in one. Limits of an average chart, from the first (stable)
+// moments and then frozen: their grand average plus and minus A2 times their average range.
 const A2 = { 2: 1.88, 4: 0.729 };
-export const subgroupChart = (groups) => {
+export const subgroupChart = (groups, stable) => {
   const means = groups.map(mean);
-  const half = A2[groups[0].length] * mean(groups.map(spread));
-  return { means, mid: mean(means), ucl: mean(means) + half, lcl: mean(means) - half };
+  const half = A2[groups[0].length] * mean(groups.slice(0, stable).map(spread));
+  const mid = mean(means.slice(0, stable));
+  return { means, mid, ucl: mid + half, lcl: mid - half };
 };
 export function mixing(m, L) {
   need(m.a.length >= 6 && m.a.length === m.b.length && [...m.a, ...m.b].every((g) => nums(g, 4) && g.length === 4), 'a and b: as many moments, four parts each');
-  const charts = [subgroupChart(m.a), subgroupChart(m.a.map((g, i) => [g[0], g[1], m.b[i][0], m.b[i][1]]))];
+  need(m.stable >= 5 && m.stable < m.a.length, 'stable: at least five moments before the shift');
+  const charts = [subgroupChart(m.a, m.stable), subgroupChart(m.a.map((g, i) => [g[0], g[1], m.b[i][0], m.b[i][1]]), m.stable)];
   const all = charts.flatMap((c) => [...c.means, c.ucl, c.lcl]);
   const [lo, hi] = [Math.min(...all), Math.max(...all)];
   const scale = 92 / (hi - lo);

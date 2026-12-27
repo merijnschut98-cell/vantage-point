@@ -1399,10 +1399,6 @@ export default {
         },
         {
           "id": "ewma",
-          "model": {
-            "id": "eng.spc.smallshift.ewma",
-            "after": 0
-          },
           "title": "EWMA lets old values fade",
           "teach": [
             "The EWMA (exponentially weighted moving average; S. W. Roberts, 1959) plots z = λ × x + (1 − λ) × previous z. The smoothing constant λ, usually 0.05 to 0.25, sets how much each new value counts; old values fade.\n\nBecause z averages, its limits are narrower: in the long run only ±1σ at λ = 0.2. EWMA copes well with data that is not bell-shaped."
@@ -1420,6 +1416,10 @@ export default {
         },
         {
           "id": "price",
+          "model": {
+            "id": "eng.spc.smallshift.price",
+            "after": 0
+          },
           "title": "The price of memory",
           "teach": [
             "The price. Both react more slowly to a big sudden jump than a Shewhart chart, so many plants run both. They need a target and a good σ estimate, and software. The chart no longer shows raw readings, so operators find it harder to read.\n\nA useful extra: when a CUSUM signals, the last point where the sum was zero estimates when the shift began. That narrows the search for the cause and the suspect parts."
@@ -2304,10 +2304,6 @@ export default {
         },
         {
           "id": "fit",
-          "model": {
-            "id": "eng.spc.nonnormal.fit",
-            "after": 0
-          },
           "title": "Fitting a better curve",
           "teach": [
             "Better options: fit a distribution that matches, such as lognormal or Weibull (curve shapes with a long tail), and compute capability from it. Or use the percentile method from ISO 22514, the standard on capability: the spread is the distance between the 0.135% and 99.865% points of the fitted distribution, which for normal data equals 6σ.\n\nSoftware does this in seconds, but someone must check the fit. Statisticians argue about transforming data (for example taking logarithms) versus fitting; both are fine when the fit is checked."
@@ -2325,6 +2321,10 @@ export default {
         },
         {
           "id": "why",
+          "model": {
+            "id": "eng.spc.nonnormal.why",
+            "after": 0
+          },
           "title": "Why is the data not normal?",
           "teach": [
             "Before fitting anything, ask why the data isn’t normal. Two machines or cavities mixed, a shift halfway, data cut off by sorting out bad parts, or a gauge that rounds to coarse steps all look non-normal too.\n\nThose are process or measurement problems, not a choice of distribution. Sharp question: “Is this one process, or two mixed together?”"
