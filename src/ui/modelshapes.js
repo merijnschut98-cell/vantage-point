@@ -10,6 +10,11 @@ import * as lean from './modellean.js';
 import * as world from './modelworld.js';
 import * as quality from './modelquality.js';
 import * as project from './modelproject.js';
+import * as earth from './modelearth.js';
+import * as climate from './modelclimate.js';
+import * as resources from './modelresources.js';
+import * as people from './modelpeople.js';
+import * as plan from './modelplan.js';
 import * as talk from './modeltalk.js';
 import * as agile from './modelagile.js';
 
@@ -193,7 +198,8 @@ function stairs(m, L) {
     const tx = x + (s.mark ? 38 : 12);
     out.push(rect(x, y, 298 - x, h - 3, s.on ? 'mc-cell-on' : 'mc-cell', 3));
     if (s.mark) out.push(...text(x + 20, y + h / 2 - 1.5, s.mark, { width: 30, cls: s.on ? 'mc-big mc-on' : 'mc-big' }));
-    out.push(...text(tx, y + h / 2 - 1.5, L(s.label), { width: 294 - tx, anchor: 'start', cls: s.on ? 'mc-b mc-on' : 'mc-b' }));
+    if (s.sub) out.push(...text(tx, y + h / 2 + 10, L(s.sub), { width: 294 - tx, anchor: 'start', font: 13, cls: 'mc-s' }));
+    out.push(...text(tx, y + h / 2 - (s.sub ? 11 : 1.5), L(s.label), { width: 294 - tx, anchor: 'start', cls: s.on ? 'mc-b mc-on' : 'mc-b' }));
   });
   if (m.note) {
     const end = 2 + (k - 1) * h;
@@ -226,7 +232,7 @@ function blocks(m, L) {
   return [out, c + 90];
 }
 
-const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet, ...lean, ...world, ...quality, ...project, ...talk, ...agile };
+const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet, ...lean, ...world, ...quality, ...project, ...talk, ...plan, ...earth, ...climate, ...resources, ...people, ...agile };
 export const SHAPE_NAMES = Object.keys(SHAPES);
 
 // The plain tree of one card: [nodes, height]. The content check reads it without a browser.
