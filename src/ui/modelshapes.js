@@ -232,7 +232,7 @@ function blocks(m, L) {
   return [out, c + 90];
 }
 
-const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet, ...lean, ...world, ...quality, ...project, ...talk, ...plan, ...earth, ...climate, ...resources, ...people };
+const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet, ...lean, ...world, ...quality, ...project, ...talk, ...plan, ...earth, ...climate, ...resources, ...people, targets, verdict, voices, wander, loss, runs, gaugesplit, guard, mixing, cusum, ewma, probplot, ocap };
 export const SHAPE_NAMES = Object.keys(SHAPES);
 
 // The plain tree of one card: [nodes, height]. The content check reads it without a browser.
