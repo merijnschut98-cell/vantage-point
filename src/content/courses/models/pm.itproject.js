@@ -174,7 +174,7 @@ export default {
     alt: L('Boven de vier stappen van het pakket, onder de vier stappen van jouw proces. Stap 3 verschilt. Daaronder vier antwoorden.', 'Above, the four steps of the package; below, the four steps of your process. Step 3 differs. Below it, four answers.'),
     draw: {
       steps: 4, gap: 2, yours: L('jouw proces', 'your process'), standard: L('de standaard', 'the standard'), fit: L('fit', 'fit'), gapName: L('gap', 'gap'),
-      answers: [L('proces aanpassen', 'change your process'), L('configuratie', 'configuration'), L('uitbreiding naast het systeem', 'extension next to the system'), L('maatwerk', 'customisation')],
+      ways: [L('proces aanpassen', 'change your process'), L('configuratie', 'configuration'), L('uitbreiding naast het systeem', 'extension next to the system'), L('maatwerk', 'customisation')],
     },
     parts: [
       P('Vergelijken', 'Comparing', 'Je legt jouw proces stap voor stap naast wat het pakket standaard doet.', 'You lay your process step by step beside what the package does as standard.'),

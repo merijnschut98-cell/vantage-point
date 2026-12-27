@@ -14,7 +14,7 @@ const GOOD = {
   sift: { long: 9, short: 3, longName: L('Longlist'), rfi: L('RFI: korte vragen'), shortName: L('Shortlist'), rfp: L('RFP: voorstel en prijs'), choice: L('Keuze'), out: L('vallen af') },
   golive: { big: 40, phased: [25, 50, 75], bigName: L('Big bang'), phasedName: L('Gefaseerd'), pilot: L('pilot'), link: L('tijdelijke koppeling'), old: L('oud systeem'), fresh: L('nieuw systeem') },
   vee: { left: Ls('wat de gebruiker nodig heeft', 'het proces', 'de configuratie'), right: Ls('UAT', 'ketentest', 'systeemtest'), build: L('inrichten'), ask: L('gevraagd'), check: L('getest') },
-  fitgap: { steps: 4, gap: 2, yours: L('jouw proces'), standard: L('standaard in het pakket'), fit: L('fit'), gapName: L('gap'), answers: Ls('proces aanpassen', 'configuratie', 'uitbreiding', 'maatwerk') },
+  fitgap: { steps: 4, gap: 2, yours: L('jouw proces'), standard: L('standaard in het pakket'), fit: L('fit'), gapName: L('gap'), ways: Ls('proces aanpassen', 'configuratie', 'uitbreiding', 'maatwerk') },
   lastway: { freeze: 20, ponr: 62, restore: 8, shift: 78, freezeName: L('freeze'), ponrName: L('point of no return'), restoreName: L('terugzetten'), shiftName: L('eerste ploeg'), days: Ls('vr', 'zo', 'ma'), hours: L('uur'), back: L('terug kan nog'), spare: L('over') },
   ratio: { jobs: [{ name: L('Feature A'), value: 8, time: 3, risk: 1, size: 3 }, { name: L('Feature B'), value: 1, time: 1, risk: 3, size: 1 }], value: L('waarde'), time: L('tijdsdruk'), risk: L('risico of kans'), cod: L('kosten van uitstel'), size: L('grootte'), first: L('eerst') },
   setbased: { option: L('optie'), out: [0, 2], test: L('proef'), drop: L('valt af'), pick: L('gekozen op bewijs') },
@@ -99,7 +99,7 @@ test('V-model: three asks, each with its test at the same height', () => {
 test('fit-gap: one step differs and has four answers', () => {
   assert.equal(ofClass(nodes('fitgap'), 'mc-warn', 'rect').length, 1);
   refused('fitgap', { gap: 4 }, /gap/);
-  refused('fitgap', { answers: GOOD.fitgap.answers.slice(1) }, /four/);
+  refused('fitgap', { ways: GOOD.fitgap.ways.slice(1) }, /four/);
 });
 
 test('point of no return: restoring ends before the first shift, on one scale of hours', () => {

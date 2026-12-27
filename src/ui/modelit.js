@@ -55,9 +55,9 @@ export function irontwin(m, L) {
   const out = [];
   m.views.forEach((v, k) => {
     need(v.fixed.length >= 1 && v.fixed.length <= 2 && new Set(v.fixed).size === v.fixed.length, 'at least one corner fixed and one moving');
-    const y = k * 170;
-    const pts = [[75, y + 52], [225, y + 52], [150, y + 122]];
-    out.push(...bold(150, y + 14, L(v.name), { width: 200 }), path(`${pathOf(pts)}Z`, 'mc-frame'));
+    const y = k * 178;
+    const pts = [[75, y + 60], [225, y + 60], [150, y + 130]];
+    out.push(...bold(150, y + 13, L(v.name), { width: 200 }), path(`${pathOf(pts)}Z`, 'mc-frame'));
     pts.forEach(([x, cy], i) => {
       const fixed = v.fixed.includes(i);
       out.push(dot(x, cy, 12, fixed ? 'mc-dot-on' : 'mc-ext'));
@@ -66,8 +66,8 @@ export function irontwin(m, L) {
       else out.push(...text(x, cy + 29, word, { width: 240, cls: fixed ? 'mc-b' : '' }));
     });
   });
-  out.push(line(2, 165, 298, 165, 'mc-thin'));
-  return [out, 334];
+  out.push(line(2, 173, 298, 173, 'mc-thin'));
+  return [out, 350];
 }
 
 // A scoring matrix: weight times score, added up.
@@ -159,7 +159,7 @@ export function vee(m, L) {
 // Your process against the standard, step by step: one step differs, and there are four answers to it.
 export function fitgap(m, L) {
   need(m.gap >= 0 && m.gap < m.steps && m.steps === 4, 'gap: one of the four steps');
-  need(m.answers.length === 4, 'four answers');
+  need(m.ways.length === 4, 'four answers');
   const X = (i) => 2 + i * 76;
   const out = [...bold(2, 12, L(m.standard), { anchor: 'start', width: 290 })];
   for (let i = 0; i < m.steps; i++) out.push(rect(X(i), 26, 68, 34, 'mc-cell', 4), ...bold(X(i) + 34, 43, String(i + 1)));
@@ -171,7 +171,7 @@ export function fitgap(m, L) {
   }
   const gx = X(m.gap) + 34;
   out.push(path(`M${gx} 126V160H150V176`, 'mc-link'), arrow(150, 186, 0, 1, 'mc-head-m', 10));
-  m.answers.forEach((a, i) => {
+  m.ways.forEach((a, i) => {
     const [x, y] = [2 + (i % 2) * 150, 188 + Math.floor(i / 2) * 58];
     out.push(rect(x, y, 146, 52, 'mc-node-on', 8), ...bold(x + 73, y + 26, L(a), { width: 138, cls: 'mc-on' }));
   });
