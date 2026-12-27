@@ -52,7 +52,7 @@ test('drivers: pool divided by count, one of each a batch, shared over the parts
 test('doubling: each doubling keeps the same share of the time', () => {
   says('doubling', '125 min', '100 min', '80 min', '64 min', '100', '200', '400', '800', '× 80%');
   const bars = ofClass(nodes('doubling'), 'mc-cold', 'rect');
-  bars.forEach((b, i) => close(b.attrs.height, (190 * 0.8 ** i), 0.2));
+  bars.forEach((b, i) => close(b.attrs.height, (184 * 0.8 ** i), 0.2));
   assert.throws(() => draw('doubling', { rate: 100 }), /curve/);
 });
 
@@ -66,13 +66,26 @@ test('breakeven: the lines cross at fixed cost divided by what a unit leaves', (
   assert.throws(() => draw('breakeven', { fixed: 200000 }), /inside/);
 });
 
+test('twoways: the gap stands between the bars, from the allowable cost up to the estimate, and no line crosses a label', () => {
+  const list = nodes('twoways');
+  const gap = ofClass(list, 'mc-halt', 'rect')[0].attrs;
+  close(gap.height, (8 * 200) / 70);
+  assert.ok(gap.x >= 104 && gap.x + gap.width <= 196);
+  const lines = ofClass(list, 'mc-stop', 'line').map((n) => n.attrs);
+  assert.deepEqual(lines.map((l) => l.y1), [gap.y, Math.round((gap.y + gap.height) * 10) / 10]);
+  for (const l of lines) assert.ok(l.x1 >= 104 && l.x2 <= 196);
+});
+
 test('twoways: cost plus adds the margin to the price, target costing takes it off the market price', () => {
-  says('twoways', 'kosten € 44', 'marge € 11', 'prijs € 55', 'marktprijs € 50', 'marge € 10', 'kostprijs € 40', 'gat € 4');
+  says('twoways', 'kosten € 56', 'opslag € 14', 'prijs € 70', 'marktprijs € 60', 'marge € 12', 'kostprijs € 48', 'gat € 8');
+  assert.equal(14 / 56, 0.25); // the back: 25% of the cost is 20% of the price
+  assert.equal(14 / 70, 0.2);
+  assert.throws(() => draw('twoways', { market: 55, estimate: 48 }), /holds its label/);
   assert.throws(() => draw('twoways', { estimate: 38 }), /estimate/);
 });
 
 test('whale: added up from the best customer, the peak and the end as a share of the total', () => {
-  says('whale', '193%', '100%', '€ 150k', 'A', 'H');
+  says('whale', '193%', '€ 290k', '100%', '€ 150k', 'A', 'H');
   const p = byShape.whale.profits;
   assert.equal(p.reduce((a, v) => a + v, 0), 150);
   assert.equal(p.filter((v) => v > 0).reduce((a, v) => a + v, 0), 290);
@@ -97,8 +110,10 @@ test('cashline: what is left after each year, zero after investment divided by s
 });
 
 test('discount: each year counted back, and the purchase taken off', () => {
-  assert.deepEqual(todayOf(byShape.discount), [1, 2, 3].map((n) => Math.round(10000 / 1.08 ** n)));
-  says('discount', '€ 9.259', '€ 8.573', '€ 7.938', '€ 25.770', '−€ 22.000', '€ 3.770');
+  assert.deepEqual(todayOf(byShape.discount), [8900, 8000, 7100]);
+  [8929, 7972, 7118].forEach((v, i) => close(v, 10000 / 1.12 ** (i + 1)));
+  says('discount', '€ 8.900', '€ 8.000', '€ 7.100', '€ 24.000', '−€ 20.000', '€ 4.000');
+  assert.throws(() => draw('discount', { rate: 12, amount: 10500 }), /rounded total/);
   assert.throws(() => draw('discount', { invest: 30000 }), /more than the rate/);
 });
 
@@ -123,6 +138,8 @@ test('costbridge: the steps add up to the new bill, the effect is use times part
   assert.equal(old + volume + price + effect, now);
   close(effect, (0.4 - 0.5) * 5000 * 12, 1e-6);
   says('costbridge', '€ 20.000', '+€ 5.000', '−€ 6.000', '€ 24.000', 'jouw effect: 0,10 l × 5.000 stuks × € 12');
+  const at = (t) => nodes('costbridge').find((n) => n.text === t).attrs;
+  assert.ok(at('−€ 6.000').y > at('+€ 5.000').y); // below its bar, clear of the amount beside it
   assert.throws(() => draw('costbridge', { now: m.old }), /less used/);
 });
 

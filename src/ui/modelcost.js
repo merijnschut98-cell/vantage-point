@@ -77,15 +77,15 @@ export function doubling(m, L) {
   need(m.rate > 50 && m.rate < 100 && positive(m.first, m.start) && m.steps === 3, 'a curve between 50 and 100%, three doublings');
   const times = [0, 1, 2, 3].map((i) => m.first * (m.rate / 100) ** i);
   need(times.every((t) => Math.abs(t - Math.round(t)) < 1e-9), 'whole minutes');
-  const base = 266;
+  const base = 272;
   const X = (i) => 8 + i * 76;
-  const Y = (t) => base - (t * 190) / m.first;
+  const Y = (t) => base - (t * 184) / m.first;
   const out = [...text(2, 14, `${L(m.y)} ↑`, { width: 290, anchor: 'start', cls: 'mc-m' })];
   times.forEach((t, i) => {
     out.push(rect(X(i), Y(t), 52, base - Y(t), 'mc-cold', 3));
     out.push(...text(X(i) + 26, Y(t) - 12, `${num(t, L)} ${L(m.min)}`, { width: 72, cls: 'mc-b' }));
     out.push(...text(X(i) + 26, base + 16, num(m.start * 2 ** i, L), { width: 60 }));
-    if (i < 3) out.push(path(`M${X(i) + 40} ${r1(Y(t) - 28)}Q${X(i) + 74} ${r1(Y(t) - 48)} ${X(i) + 98} ${r1(Y(times[i + 1]) - 26)}`, 'mc-hop'), ...small(X(i) + 74, Y(t) - 48, `× ${m.rate}%`, { width: 60 }));
+    if (i < 3) out.push(path(`M${X(i) + 40} ${r1(Y(t) - 28)}Q${X(i) + 74} ${r1(Y(t) - 48)} ${X(i) + 98} ${r1(Y(times[i + 1]) - 30)}`, 'mc-hop'), ...small(X(i) + 74, Y(t) - 48, `× ${m.rate}%`, { width: 60 }));
   });
   out.push(line(2, base, 298, base, 'mc-axis'), ...text(298, base + 40, `${L(m.x)} →`, { width: 290, anchor: 'end', cls: 'mc-m' }));
   return [out, base + 52];
@@ -115,8 +115,9 @@ export function breakeven(m, L) {
   return [out, 346];
 }
 
-// Two bars on one scale. Cost plus: the estimate and the margin on top make the price. Target costing: the market price minus
-// the margin makes the allowable cost, and the estimate above that is the gap. margin: a percentage of the price.
+// Two bars on one scale. Cost-plus: the estimate and the mark-up on top make the price. Target costing: the market price minus
+// the margin makes the allowable cost. Between the bars the two costs meet: the estimate stands above, and that is the gap.
+// margin: a percentage of the price; the mark-up on the left gives that same share.
 export function twoways(m, L) {
   need(positive(m.market, m.margin, m.estimate) && m.margin < 50, 'a market price, a margin and an estimate');
   const price = m.estimate / (1 - m.margin / 100);
@@ -124,20 +125,18 @@ export function twoways(m, L) {
   need(m.estimate > allow && m.estimate < m.market, 'the estimate lies in the margin of the market price');
   need([price, allow].every((v) => Math.abs(v - Math.round(v)) < 1e-9), 'whole euros');
   const base = 310;
-  const Y = (v) => base - (v * 200) / price;
-  const out = [...text(72, 16, L(m.plus), { width: 140, cls: 'mc-b' }), ...text(228, 16, L(m.target), { width: 140, cls: 'mc-b' })];
-  out.push(...small(72, 36, `↑ ${L(m.up)}`, { width: 140, cls: 'mc-m' }), ...small(228, 36, `↓ ${L(m.down)}`, { width: 140, cls: 'mc-m' }));
-  const seg = (x, lo, hi, cls) => rect(x, Y(hi), 110, Y(lo) - Y(hi), `${cls} mc-edge`, 0);
-  const tag = (x, y, name, v) => text(x, y, `${L(name)} ${euro(v, L)}`, { width: 104 });
-  const two = (x, y, name, v) => [...text(x, y - 18, L(name), { width: 104 }), ...text(x, y + 20, euro(v, L), { cls: 'mc-b' })];
-  out.push(seg(16, 0, m.estimate, 'mc-cell'), seg(16, m.estimate, price, 'mc-cold'));
-  out.push(...tag(71, (Y(0) + Y(m.estimate)) / 2, m.cost, m.estimate), ...tag(71, (Y(m.estimate) + Y(price)) / 2, m.marginName, price - m.estimate));
-  out.push(...text(71, Y(price) - 14, `${L(m.price)} ${euro(price, L)}`, { width: 130, cls: 'mc-b' }));
-  out.push(seg(172, 0, allow, 'mc-cell'), seg(172, allow, m.market, 'mc-cold'), seg(172, allow, m.estimate, 'mc-halt'));
-  out.push(...two(227, (Y(0) + Y(allow)) / 2, m.allow, allow), ...tag(227, (Y(m.estimate) + Y(m.market)) / 2, m.marginName, m.market - allow));
-  out.push(...text(227, (Y(allow) + Y(m.estimate)) / 2, `${L(m.gap)} ${euro(m.estimate - allow, L)}`, { width: 104, cls: 'mc-b' }));
-  out.push(line(166, Y(m.estimate), 288, Y(m.estimate), 'mc-stop'));
-  out.push(...text(227, Y(m.market) - 14, `${L(m.marketName)} ${euro(m.market, L)}`, { width: 146, cls: 'mc-b' }));
+  const Y = (v) => base - (200 * v) / price;
+  need(Y(allow) - Y(m.estimate) >= 20, 'a gap that holds its label');
+  const out = [];
+  [[54, m.plus, '↑'], [246, m.target, '↓']].forEach(([x, name, way]) => out.push(...text(x, 16, L(name), { width: 120, cls: 'mc-b' }), ...text(x, 38, way, { cls: 'mc-big' })));
+  const seg = (x, lo, hi, cls) => rect(x, Y(hi), 100, Y(lo) - Y(hi), `${cls} mc-edge`, 0);
+  const tag = (x, lo, hi, name, v) => text(x, (Y(lo) + Y(hi)) / 2, `${L(name)} ${euro(v, L)}`, { width: 100 });
+  out.push(seg(4, 0, m.estimate, 'mc-cell'), seg(4, m.estimate, price, 'mc-cold'), seg(196, 0, allow, 'mc-cell'), seg(196, allow, m.market, 'mc-cold'));
+  out.push(...tag(54, 0, m.estimate, m.cost, m.estimate), ...tag(54, m.estimate, price, m.markup, price - m.estimate), ...tag(246, allow, m.market, m.marginName, m.market - allow));
+  out.push(...text(246, Y(allow / 2) - 18, L(m.allow), { width: 96 }), ...text(246, Y(allow / 2) + 20, euro(allow, L), { cls: 'mc-b' }));
+  out.push(...text(4, Y(price) - 14, `${L(m.price)} ${euro(price, L)}`, { width: 140, anchor: 'start', cls: 'mc-b' }), ...text(296, Y(m.market) - 14, `${L(m.marketName)} ${euro(m.market, L)}`, { width: 146, anchor: 'end', cls: 'mc-b' }));
+  out.push(rect(104, Y(m.estimate), 92, Y(allow) - Y(m.estimate), 'mc-halt', 0), line(104, Y(m.estimate), 196, Y(m.estimate), 'mc-stop'), line(104, Y(allow), 196, Y(allow), 'mc-stop'));
+  out.push(...text(150, (Y(allow) + Y(m.estimate)) / 2, `${L(m.gap)} ${euro(m.estimate - allow, L)}`, { width: 88, cls: 'mc-b' }));
   out.push(line(2, base, 298, base, 'mc-axis'));
   return [out, base + 6];
 }
@@ -157,7 +156,7 @@ export function whale(m, L) {
   const out = [...text(2, 14, `${L(m.y)} ↑`, { width: 290, anchor: 'start', cls: 'mc-m' })];
   out.push(line(14, 278, 296, 278, 'mc-axis'), line(14, Y(total), 296, Y(total), 'mc-dash'));
   out.push(path(`M14 278${run.map((v, i) => `L${r1(X(i + 1))} ${r1(Y(v))}`).join('')}`, 'mc-curve'), ...run.map((v, i) => dot(X(i + 1), Y(v), 4)));
-  out.push(...text(X(at), Y(peak) - 18, pct(peak), { cls: 'mc-big' }));
+  out.push(...text(X(at), Y(peak) - 18, pct(peak), { cls: 'mc-big' }), ...text(X(at), Y(peak) + 26, `${euro(peak, L)}k`, { width: 80, cls: 'mc-b' }));
   out.push(...text(296, Y(total) + 18, pct(total), { width: 60, anchor: 'end', cls: 'mc-big' }));
   out.push(...text(156, Y(total) + 18, `${L(m.total)}: ${euro(total, L)}k`, { width: 170, cls: 'mc-b' }));
   m.profits.forEach((v, i) => out.push(...small(X(i + 1), 294, String.fromCharCode(65 + i), { width: 20 })));
@@ -195,21 +194,24 @@ export function cashline(m, L) {
   out.push(line(8, zero, 296, zero, 'mc-axis'), line(X(0), Y(lo), X(m.years), Y(hi), 'mc-arc'));
   cash.forEach((v, i) => {
     out.push(dot(X(i), Y(v), 4), ...small(X(i), zero + (v < 0 ? -14 : 16), String(i), { width: 20, cls: 'mc-m' }));
-    out.push(...small(X(i) + (v < 0 ? 14 : -14), Y(v) + (v < 0 ? 12 : -10), `${v > 0 ? '+' : ''}${num(v / 1000, L)}k`, { width: 44, cls: 'mc-b' }));
+    out.push(...small(X(i) + (v < 0 ? 16 : -19), Y(v) + (v < 0 ? 12 : -10), `${v > 0 ? '+' : ''}${num(v / 1000, L)}k`, { width: 44, cls: 'mc-b' }));
   });
-  out.push(line(X(back), zero - 18, X(back), zero, 'mc-stop'), dot(X(back), zero, 6));
-  out.push(...text(X(back), zero - 80, L(m.back), { width: 140 }), ...text(X(back), zero - 62, `${num(back, L, back % 1 ? 1 : 0)} ${L(m.yearsName)}`, { width: 140, cls: 'mc-b' }));
+  out.push(line(X(back), zero - 14, X(back), zero, 'mc-stop'), dot(X(back), zero, 6));
+  out.push(...text(X(back) - 30, zero - 68, L(m.back), { width: 140 }), ...text(X(back) - 30, zero - 50, `${num(back, L, back % 1 ? 1 : 0)} ${L(m.yearsName)}`, { width: 140, cls: 'mc-b' }));
   out.push(...text(2, 14, `${L(m.y)} ↑`, { width: 290, anchor: 'start', cls: 'mc-m' }));
   out.push(...text(296, zero + 40, `${L(m.x)} →`, { width: 100, anchor: 'end', cls: 'mc-m' }));
   return [out, 280];
 }
 
-// The same amount each year, and what it is worth today at `rate` percent; the sum of those minus the purchase.
-export const todayOf = (m) => Array.from({ length: m.years }, (_, i) => Math.round(m.amount / (1 + m.rate / 100) ** (i + 1)));
+// The same amount each year, and what it is worth today at `rate` percent, rounded to hundreds; the sum of those minus the purchase.
+const hundreds = (v) => Math.round(v / 100) * 100;
+const exactOf = (m) => Array.from({ length: m.years }, (_, i) => m.amount / (1 + m.rate / 100) ** (i + 1));
+export const todayOf = (m) => exactOf(m).map(hundreds);
 export function discount(m, L) {
   need(positive(m.rate, m.amount, m.invest) && m.years === 3, 'a rate, a yearly amount, a purchase and three years');
   const now = todayOf(m);
   const total = sum(now);
+  need(total === hundreds(sum(exactOf(m))), 'the rounded amounts add up to the rounded total');
   need(total > m.invest, 'the project of this picture earns more than the rate');
   const base = 220;
   const out = [rect(2, 4, 26, 16, 'mc-lost', 3), ...text(36, 12, L(m.got), { width: 260, anchor: 'start' }), rect(2, 28, 26, 16, 'mc-cold', 3), ...text(36, 36, L(m.worth), { width: 260, anchor: 'start' })];
@@ -222,11 +224,11 @@ export function discount(m, L) {
   });
   out.push(line(2, base, 298, base, 'mc-axis'));
   [[m.sumName, total], [m.paid, -m.invest], [m.npv, total - m.invest]].forEach(([name, v], i) => {
-    const y = 258 + i * 28;
+    const y = 266 + i * 28;
     out.push(...text(20, y, L(name), { width: 180, anchor: 'start', cls: i === 2 ? 'mc-b' : '' }), ...text(280, y, euro(v, L), { width: 100, anchor: 'end', cls: i === 2 ? 'mc-b' : '' }));
   });
-  out.push(line(20, 300, 280, 300, 'mc-axis'));
-  return [out, 324];
+  out.push(line(20, 308, 280, 308, 'mc-axis'));
+  return [out, 332];
 }
 
 // Two piles on one scale: what you pay to get it right, and what it costs when it goes wrong.
@@ -297,9 +299,9 @@ export function costbridge(m, L) {
     const [lo, hi] = [Math.min(a, b), Math.max(a, b)];
     const change = i > 0 && i < 4;
     out.push(rect(x, Y(hi), 52, Y(lo) - Y(hi), `${cls[i]} mc-edge`, 0));
-    out.push(...small(x + 26, Y(hi) - 11, `${change && steps[i] > 0 ? '+' : ''}${euro(steps[i], L)}`, { width: 60, cls: 'mc-b' }));
+    out.push(...small(x + 26, steps[i] < 0 ? Y(lo) + 12 : Y(hi) - 11, `${change && steps[i] > 0 ? '+' : ''}${euro(steps[i], L)}`, { width: 60, cls: 'mc-b' }));
     out.push(...small(x + 26, base + 16, L(m.names[i]), { width: 58, from: 'top' }));
-    if (i < 4) out.push(line(x + 52, Y(i === 3 ? steps[4] : tops[i]), x + 60, Y(i === 3 ? steps[4] : tops[i]), 'mc-dash'));
+    if (i < 4) out.push(line(x + 52, Y(i === 3 ? steps[4] : tops[i]), x + 60, Y(i === 3 ? steps[4] : tops[i]), 'mc-axis'));
   });
   out.push(line(2, base, 298, base, 'mc-axis'));
   const less = Math.round((m.old.use - m.now.use) * 100) / 100;
