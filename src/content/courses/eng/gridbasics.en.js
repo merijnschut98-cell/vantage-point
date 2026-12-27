@@ -16,6 +16,7 @@ export default {
       parts: [
         {
           id: 'push',
+          model: { id: 'eng.gridbasics.basics.push', after: 0 },
           title: 'Push, flow and power',
           teach: [
             'Think of a water pipe. Voltage (V, volts) is the pressure: how hard the electricity pushes. Current (A, amperes) is how much flows through, like litres per second. Power (W, watts) is how fast energy is used: voltage times current.\n\nA 2,000 W kettle on 230 V draws about 8.7 A. Why those amperes matter: the more current, the warmer a wire gets. A fuse switches off before the wire gets too hot. Large amounts of power are counted in kilowatts (kW): 1 kW is 1,000 W.',
@@ -150,10 +151,10 @@ export default {
           why: 'With a transformer, power travels at high voltage with little loss and is stepped down again close to home. Batteries in fact store DC.',
         },
         {
-          q: 'A new colleague mixes up four words about electricity. Which description goes with each word?',
+          q: 'You explain electricity with four examples from a home. Which word goes with each example?',
           kind: 'match',
-          pairs: [['Voltage', 'The electrical push'], ['Current', 'How much electricity flows through'], ['Power', 'How fast energy is used'], ['Kilowatt', 'A thousand watts']],
-          why: 'Voltage pushes, current flows and power is the rate at which energy is used, usually counted in kilowatts of 1,000 W each.',
+          pairs: [['Voltage', 'Is present at a socket, even with nothing plugged in'], ['Current', 'Only runs through the cord once you switch the lamp on'], ['Power', 'Is much higher for a kettle than for an LED lamp'], ['Kilowatt', 'The unit in which you compare a large appliance with a small one']],
+          why: 'Voltage is the pressure, and it is there even when nothing flows. Current only runs when the loop is closed, so when the appliance is on. Power is voltage times current: how fast an appliance uses energy. For large appliances you count it in kilowatts, 1,000 watts.',
         },
         {
           q: 'A family has a modest yearly total, but the main fuse switches off at 18:00. Which statements fit? Select all that apply.',
@@ -261,6 +262,7 @@ export default {
         },
         {
           id: 'simul',
+          model: { id: 'eng.gridbasics.load.simul', after: 0 },
           title: 'Simultaneity',
           teach: [
             'Simultaneity is the key planning idea: how much of everyone’s maximum happens at the same moment. Not every home uses its maximum at once.\n\nTraditionally planners counted about 1 to 1.5 kVA per home at peak load, the highest load of the year, usually on a winter evening. That is far below the 17 kVA of each connection, and it is why many old LV grids were built relatively light.',
@@ -343,16 +345,16 @@ export default {
           why: 'The surplus of every roof flows back at the same time: a feed-in peak in the other direction, which the grid was not designed for.',
         },
         {
-          q: 'In a street every home has its own peak. A grid planner wants to know how heavy the street cable must be and works with simultaneity. What does that say?',
-          hint: 'A planner knows the peak of every single home. Why may he not just add them up for one cable?',
+          q: 'A street cable feeds twenty homes. Each home has a peak of 4 kW, but at different times. What puts the heaviest load on the cable?',
+          hint: 'For each answer, work out how many kW can be added at the busiest time.',
           options: [
-            'How many homes in the street have solar panels on the roof',
-            'How much of everyone’s peak falls at the same moment',
-            'How far the voltage drops at the end of a cable',
-            'How many years the street cable has been in service',
+            'One home doubles its peak, and the others stay the same',
+            'From now on the twenty peaks fall at the same time',
+            'Ten homes shift their peak from the evening to the night',
+            'One more home is added, with the same peak as the others',
           ],
-          answer: 'How much of everyone’s peak falls at the same moment',
-          why: 'One cooks early, another late, so the peaks of all homes do not add up. The cable only has to carry what really coincides. That is why it can be thinner than the sum of all connections.',
+          answer: 'From now on the twenty peaks fall at the same time',
+          why: 'If all peaks fall together, the street asks for 20 times 4 kW, so 80 kW at once. One heavier home or one extra home adds 4 kW at most. So the cable mainly feels how much coincides: the simultaneity. Shifting to the night actually helps, as long as not everyone shifts to the same hour.',
         },
         {
           q: 'Over a whole year a heat pump does not use that much power. Yet the cable in a street full of heat pumps is soon overloaded. How can that be?',
@@ -517,6 +519,7 @@ export default {
         },
         {
           id: 'rise',
+          model: { id: 'eng.gridbasics.voltage.rise', after: 1 },
           title: 'Feed-in turns it around',
           teach: [
             'On a sunny afternoon the current turns around. The panels make more than the homes use, and that surplus flows through the street cable back to the distribution substation. Current flows from high to low voltage, so now the voltage at the end of the cable is higher than at the substation. That is called voltage rise.\n\nHow much higher works out just like the drop: current times resistance. More feed-in or a longer cable therefore gives more rise.',
@@ -740,6 +743,7 @@ export default {
         },
         {
           id: 'curve',
+          model: { id: 'eng.gridbasics.profile.curve', after: 1 },
           title: 'The load duration curve',
           teach: [
             'You make a load duration curve like this: put all the quarter-hour values of a year in order, from highest to lowest load, and draw them as one line. The busiest quarter-hour is on the left, the quietest on the right. You no longer see when something happened; you do see how often each load occurred.\n\nDraw the station’s limit in as a flat line. Where the curve sits above that line, the station was too full. So one picture shows how many hours, and how far over.',
@@ -838,15 +842,15 @@ export default {
           why: 'The energy above the limit is the hours above the limit times how far over it is. A few hundred MWh is small next to the thousands of MWh the station carries in a year.',
         },
         {
-          q: 'A planner puts all of last year’s quarter-hour values in order from high to low, draws them as one line and adds the limit. What can you read from it at a glance?',
+          q: 'For a station you only have the load duration curve: all quarter-hours of a year, from busy to quiet. A planner asks whether the busy hours are mainly winter evenings. What do you say?',
           options: [
-            'How many hours it was too full, and how far',
-            'On which day of the week the peak usually falls',
-            'How old the cables of the station are',
-            'How the station’s peak grew over ten years',
+            '“It does not show that: I need the readings with date and time.”',
+            '“You read that on the left: the busiest quarters are winter evenings.”',
+            '“You read that from the width: a wide top points to evenings.”',
+            '“You read that on the right: the quiet quarters are the summer.”',
           ],
-          answer: 'How many hours it was too full, and how far',
-          why: 'Sorting shows how many hours the load was above the limit, and by how much. When it happened is exactly what the sorting removes.',
+          answer: '“It does not show that: I need the readings with date and time.”',
+          why: 'Sorting loses the date. The curve shows how many hours the station was too full and by how much, but not when. On the left are the busiest quarter-hours, and those can also be sunny afternoons. If you want to know when, look in the readings themselves.',
         },
         {
           q: 'Last year a neighbouring station failed for a week and yours took its customers. You now work out the load in a normal year. Later you study whether it can take that again. What do you do with that week?',
@@ -1289,6 +1293,7 @@ export default {
       parts: [
         {
           id: 'frequency',
+          model: { id: 'eng.gridbasics.balance.frequency', after: 1 },
           title: 'Frequency shows the balance',
           teach: [
             'You do not store electricity in the grid itself. Every second, as much power must be made as is used: that is called balance. It is like a pack of cyclists: as long as everyone pedals equally hard, the pack stays together.\n\nThe sign of balance is the frequency: how many times per second the AC voltage swings back and forth, 50 Hz across continental Europe. All generators from Portugal to Poland are coupled and spin in time with that 50.',
@@ -1390,10 +1395,15 @@ export default {
       said: 'What engineers say: “Nationally everything is in balance, but this transformer gets nothing out of that.”',
       recall: [
         {
-          q: 'The frequency of the power grid should be 50 hertz. The screen in TenneT’s control room now shows 49.95. What is going on?',
-          options: ['Slightly too much power is being made across Europe', 'The voltage in the sockets is 5% too low', 'Slightly less power is being made than used', 'Somewhere in the Netherlands a cable is overloaded'],
-          answer: 'Slightly less power is being made than used',
-          why: 'With too little power all generators slow down a little, and then the frequency falls. Reserves fill the gap. You do not see an overloaded cable here, because the frequency is the same all over Europe. In early 2018 it stayed slightly low for weeks: clocks that run on the grid fell almost six minutes behind.',
+          q: 'The frequency of the power grid should be 50 hertz. In TenneT’s control room it falls to 49.95. What fits that?',
+          options: [
+            'In Spain the sun breaks through over the large solar farms',
+            'In Utrecht a street cable gets too hot because of the heat pumps',
+            'In Poland two large wind farms drop out without warning',
+            'In Europe many factories close at the same time in the evening',
+          ],
+          answer: 'In Poland two large wind farms drop out without warning',
+          why: 'When wind farms drop out, less power is made than used for a moment. The frequency then falls all over Europe. More sun or less use makes it rise. A cable that is too hot does not show here. In early 2018 it stayed slightly low for weeks: clocks on the grid fell almost six minutes behind.',
         },
         {
           q: 'An energy supplier told TenneT that its customers will use 500 MWh together tomorrow. It turns out to be 560 MWh. What happens?',
@@ -2076,6 +2086,7 @@ export default {
       parts: [
         {
           id: 'link',
+          model: { id: 'eng.gridbasics.contract.link', after: 1 },
           title: 'Connection versus transport',
           teach: [
             'A large consumer (a factory, a distribution centre) has two things you must keep apart. Think of a business park with a slip road to the motorway.\n\nThe slip road is the connection: the physical link with cable, switchgear and meter. Its maximum is the connection capacity, in kVA. The transport is the agreed room on the motorway: the right to take power from or feed power into the grid, set as contracted transport capacity (CTC), in kW.',
@@ -2235,14 +2246,10 @@ export default {
       ],
       practice: [
         {
-          q: 'A company wants to know what it has agreed with the grid operator. Which term goes with which description?',
+          q: 'A company has three questions for the grid operator. Which term goes with each question?',
           kind: 'match',
-          pairs: [
-            ['What the physical link with cable, switchgear and meter can carry, in kVA', 'Connection capacity'],
-            ['The right to take power from or feed power into the grid, in kW', 'Contracted transport capacity (CTC)'],
-            ['The contract with the operator for both', 'Connection and transport agreement'],
-          ],
-          why: 'Think of a slip road to the motorway. The connection capacity is how wide the slip road is, the CTC how much traffic you may send over it. Even if the link can carry more, you may not exceed your CTC. Both are in the connection and transport agreement.',
+          pairs: [['Can we get a thicker cable with heavier switchgear?', 'Connection capacity'], ['May we take more power through the cable that is already there?', 'Contracted transport capacity (CTC)'], ['Where is it on paper how heavy our cable is and how much we may take?', 'Connection and transport agreement']],
+          why: 'Think of a slip road to the motorway. The connection capacity is how wide the slip road is; for that something has to be built. The CTC is how much traffic you may send over it; that is a right. On a full grid you may wait long for more. Both are in the agreement.',
         },
       ],
       situation: {

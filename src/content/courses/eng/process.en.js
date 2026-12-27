@@ -2557,8 +2557,8 @@ export default {
           why: 'The kettle holds 2 × 2 × 2 = 8 times as much soup, and the wall is 2 × 2 = 4 times as large. So each m² of wall has to cool twice as much soup, and that takes twice as long. Eight hours would be right if the wall had not grown along.',
         },
         {
-          q: 'A vessel is rebuilt with the same shape, but 3 times as big in every dimension. What happens to the wall area per m³ of volume?',
-          options: ['It stays the same', 'It becomes one third', 'It triples', 'It grows nine times'],
+          q: 'A vessel is copied in the same shape, but 3 times as big in every dimension. What happens to the wall area per m³ of volume?',
+          options: ['It stays the same', 'It becomes one third', 'It triples', 'It becomes nine times as large'],
           answer: 'It becomes one third',
           why: 'The wall grows by 3 × 3 = 9, the volume by 3 × 3 × 3 = 27. So per m³ there is 9 out of 27 left, a third. You cool or heat through that wall, so in a big vessel it goes much more slowly.',
         },
