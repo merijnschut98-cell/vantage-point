@@ -2206,6 +2206,8 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .mc-head-m { fill: var(--muted); }
 .mc-head-bone { fill: var(--bone); }
 .mc-bin { fill: var(--accent); stroke: var(--card); stroke-width: 1; }
+.mc-layer { stroke-linejoin: miter; }
+.mc-duval { stroke: var(--muted); stroke-width: 1; }
 /* the traffic light of pre-control, and the green of a tolerance band: each zone also carries its word */
 .mc-go { fill: color-mix(in srgb, var(--good) 30%, var(--card)); }
 .mc-wait { fill: color-mix(in srgb, gold 38%, var(--card)); } /* ochre, the only token near it, reads as brown here */

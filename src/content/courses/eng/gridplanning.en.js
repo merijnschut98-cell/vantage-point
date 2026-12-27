@@ -30,6 +30,7 @@ export default {
         },
         {
           id: 'group',
+          model: { id: 'eng.gridplanning.demand.group', after: 0 },
           title: 'Bigger group, lower peak',
           teach: [
             'The factor falls as the group grows (rules of thumb that differ per grid operator). One home briefly peaks at about 5 to 8 kVA, when oven, kettle and dishwasher run together. Ten homes together sit at about 2 to 3 kVA per home.\n\nFrom about a hundred homes, at the distribution substation or above, planners used 1 to 1.5 kVA for a gas-heated home: the after-diversity peak per home. That is why a primary substation sees a lower peak per home than an LV cable.',
@@ -352,6 +353,7 @@ export default {
       parts: [
         {
           id: 'layers',
+          model: { id: 'eng.gridplanning.forecast.layers', after: 0 },
           title: 'The layers of a station forecast',
           teach: [
             'A planner builds a station forecast in layers. First the measured peak, corrected for temperature and cleaned of switching after faults. On top come the capacity promised to customers who are still building. Then autonomous growth: existing customers who use a bit more each year.\n\nFinally growth from scenarios: heat pumps, chargers and solar panels per district, from municipal heat plans and the regional energy strategies (RES).',
@@ -686,6 +688,7 @@ export default {
       parts: [
         {
           id: 'checks',
+          model: { id: 'eng.gridplanning.criteria.checks', after: 0 },
           title: 'The four checks',
           teach: [
             'Every grid design has to pass four checks. Thermal: does the current stay below the rating of cables and transformers? Voltage: does the customer stay within the voltage band? Short circuit: can the equipment handle the fault current, and is that current at the end of the cable large enough for the protection to trip quickly? Reserve: what happens if something fails?\n\nThe check that fails first is decisive.',
@@ -1559,6 +1562,7 @@ export default {
         },
         {
           id: 'noregret',
+          model: { id: 'eng.gridplanning.investment.noregret', after: 0 },
           title: 'No-regret steps',
           teach: [
             'A no-regret measure is a step that pays off in every scenario. Buying a site or starting permits early often is; building the whole station often isn’t.\n\nQuestions that land well in a planning meeting: “Which scenario is this based on?”, “What happens to the date if demand comes faster?” and “Which steps are no-regret?” Pitfall: a plan on one scenario that everyone forgot was only one.',
@@ -1571,7 +1575,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A region has one team of substation engineers free to start one new HV/MV substation this year. Station A goes over its limit in 2029 in every scenario, with 15 MW of requests waiting behind it. Station B only goes over in the high scenario, around 2030, but the operator already owns a site there. Separately, feeder C is over its limit today; the fix is 2 km of cable, 18 months, by the cable team.\n\nFeeder C needs the cable team, not the substation engineers, so start it now. Station A: demand is certain, and with a 5 to 10-year lead time it is already late, so the substation team starts A, with non-firm contracts for the 15 MW in the meantime. Station B gets a no-regret step: start permits on the owned site, and decide on building once the scenarios are clearer.',
+            text: 'A region has one team of substation engineers free to start one new HV/MV substation this year. Station A goes over its limit in 2029 in every scenario, with 15 MW of requests waiting behind it. Station B goes over around 2030 in the high scenario and only around 2045 in the low one; the operator already owns a site there. Separately, feeder C is over its limit today; the fix is 2 km of cable, 18 months, by the cable team.\n\nFeeder C needs the cable team, not the substation engineers, so start it now. Station A: demand is certain, and with a 5 to 10-year lead time it is already late, so the substation team starts A, with non-firm contracts for the 15 MW in the meantime. Station B gets a no-regret step: start permits on the owned site, and decide on building once the scenarios are clearer.',
             split: 'Feeder C needs the cable team, not the substation engineers, so start it now. Station A:',
           },
           ask: ['r2', 'c0'],
@@ -1626,12 +1630,12 @@ export default {
       ],
       practice: [
         {
-          q: 'If power use grows fast, a station is full around 2030. If it grows slowly, it is not. The grid operator already has land for a new station. Permits take years. What is the best thing to do?',
+          q: 'If power use grows fast, a substation is full around 2030. If it grows slowly, that takes until around 2045. The grid operator already has land for a new substation. Permits take years. What is the best thing for the grid operator to do?',
           kind: 'best',
-          options: ['Build the station now, because it may go fast', 'Apply for the permit now, and decide about building later', 'Take the station out of the plan, because it may also go slowly', 'Wait until it is certain, and then apply for the permit'],
+          options: ['Build the new substation now, because it may go fast', 'Apply for the permit now, and decide about building later', 'Take the new substation out of the plan, because it may also go slowly', 'Wait until it is certain, and then apply for the permit'],
           answer: 'Apply for the permit now, and decide about building later',
-          close: 'Build the station now, because it may go fast',
-          why: 'A permit costs little and takes long, building costs a lot and can wait. That way you are on time if it goes fast, and have lost almost nothing if it goes slowly. Building now is right if the station fills up with slow growth too.',
+          close: 'Build the new substation now, because it may go fast',
+          why: 'A permit costs little and takes long, building costs a lot and can wait. That way you are on time if it goes fast, and with slow growth the permit is useful too. Building now is right if the station is full around 2030 even then.',
         },
       ],
       situation: {
@@ -2530,6 +2534,7 @@ export default {
         },
         {
           id: 'cost',
+          model: { id: 'eng.gridplanning.deferral.cost', after: 0 },
           title: 'What flex costs',
           teach: [
             'Against that stand the costs of flex. An availability payment pays a customer per kW per year to stand ready; an activation payment pays per call or per MWh actually shifted.\n\nOn a growing bottleneck those costs grow every year: more hours above the limit and more MW per hour, as the load duration curve shows. The break-even year is the year in which flex costs more per year than deferral saves. By then the reinforcement must stand.',

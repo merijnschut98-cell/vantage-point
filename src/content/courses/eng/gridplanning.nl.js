@@ -31,6 +31,7 @@ export default {
         },
         {
           id: 'group',
+          model: { id: 'eng.gridplanning.demand.group', after: 0 },
           title: 'Grotere groep, lagere piek',
           teach: [
             'De factor zakt naarmate de groep groter wordt (vuistregels, die per netbeheerder verschillen). Eén woning piekt even op zo’n 5 tot 8 kVA, als oven, waterkoker en vaatwasser samen aanstaan. Tien woningen samen zitten op zo’n 2 tot 3 kVA per woning.\n\nVanaf zo’n honderd woningen, op het netstation of hoger, rekende men voor een gasgestookte woning met 1 tot 1,5 kVA: de piek per woning na gelijktijdigheid (after-diversity peak). Daarom ziet een onderstation per woning een lagere piek dan een LS-kabel.',
@@ -354,6 +355,7 @@ export default {
       parts: [
         {
           id: 'layers',
+          model: { id: 'eng.gridplanning.forecast.layers', after: 0 },
           title: 'De lagen van een stationsprognose',
           teach: [
             'Een stationsprognose bouwt een planner uit lagen. Eerst de gemeten piek, gecorrigeerd voor temperatuur en ontdaan van omschakelingen na storingen. Daarbovenop de toegezegde capaciteit van klanten die nog bouwen. Dan de autonome groei (autonomous growth): bestaande klanten die elk jaar iets meer gebruiken.\n\nTot slot de groei uit scenario’s: warmtepompen, laadpalen en zonnepanelen per wijk, uit warmteplannen van gemeenten en de regionale energiestrategieën (RES).',
@@ -688,6 +690,7 @@ export default {
       parts: [
         {
           id: 'checks',
+          model: { id: 'eng.gridplanning.criteria.checks', after: 0 },
           title: 'De vier toetsen',
           teach: [
             'Elk netontwerp moet door vier toetsen. Thermisch: blijft de stroom onder de belastbaarheid van kabels en trafo’s? Spanning: blijft de klant binnen de spanningsband? Kortsluiting: kan de apparatuur de kortsluitstroom aan, en is die stroom aan het eind van de kabel groot genoeg om de beveiliging snel te laten afschakelen? Reserve: wat gebeurt er als er iets uitvalt?\n\nDe toets die het eerst faalt, is maatgevend.',
@@ -1561,6 +1564,7 @@ export default {
         },
         {
           id: 'noregret',
+          model: { id: 'eng.gridplanning.investment.noregret', after: 0 },
           title: 'No-regretstappen',
           teach: [
             'Een no-regretmaatregel is een stap die zich in elk scenario terugbetaalt. Vroeg een locatie kopen of vergunningen starten is dat vaak; het hele station bouwen vaak niet.\n\nVragen die in een planningsoverleg goed vallen: “Op welk scenario is dit gebaseerd?”, “Wat gebeurt er met de datum als de vraag sneller komt?” en “Welke stappen zijn no-regret?” Valkuil: een plan op één scenario waarvan iedereen vergeten is dat het er maar één was.',
@@ -1573,7 +1577,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een regio heeft één team stationsengineers vrij om dit jaar één nieuw HS/MS-onderstation te starten. Station A gaat in 2029 in elk scenario over zijn grens, en er wacht 15 MW aan aanvragen achter. Station B gaat alleen in het hoge scenario over zijn grens, rond 2030, maar de netbeheerder heeft daar al een locatie. Los daarvan zit streng C vandaag boven zijn grens; de oplossing is 2 km kabel, 18 maanden, door het kabelteam.\n\nStreng C gebruikt het kabelteam en niet de stationsengineers, dus nu starten. Station A: de vraag is zeker, en met 5 tot 10 jaar doorlooptijd is hij al te laat, dus het stationsteam start A, met non-firm contracten voor de 15 MW in de tussentijd. Station B krijgt een no-regretstap: vergunningen starten op de eigen locatie, en besluiten over bouwen als de scenario’s duidelijker zijn.',
+            text: 'Een regio heeft één team stationsengineers vrij om dit jaar één nieuw HS/MS-onderstation te starten. Station A gaat in 2029 in elk scenario over zijn grens, en er wacht 15 MW aan aanvragen achter. Station B gaat in het hoge scenario rond 2030 over zijn grens en in het lage pas rond 2045; de netbeheerder heeft daar al een locatie. Los daarvan zit streng C vandaag boven zijn grens; de oplossing is 2 km kabel, 18 maanden, door het kabelteam.\n\nStreng C gebruikt het kabelteam en niet de stationsengineers, dus nu starten. Station A: de vraag is zeker, en met 5 tot 10 jaar doorlooptijd is hij al te laat, dus het stationsteam start A, met non-firm contracten voor de 15 MW in de tussentijd. Station B krijgt een no-regretstap: vergunningen starten op de eigen locatie, en besluiten over bouwen als de scenario’s duidelijker zijn.',
             split: 'Streng C gebruikt het kabelteam en niet de stationsengineers, dus nu starten. Station A:',
           },
           ask: ['r2', 'c0'],
@@ -1628,12 +1632,12 @@ export default {
       ],
       practice: [
         {
-          q: 'Als het stroomverbruik snel groeit, is een station rond 2030 vol. Groeit het langzaam, dan niet. De netbeheerder heeft al grond voor een nieuw station. Vergunningen duren jaren. Wat doet hij het beste?',
+          q: 'Als het stroomverbruik snel groeit, is een station rond 2030 vol. Groeit het langzaam, dan duurt dat tot rond 2045. De netbeheerder heeft al grond voor een nieuw station. Vergunningen duren jaren. Wat kan de netbeheerder het beste doen?',
           kind: 'best',
-          options: ['Het station nu bouwen, want het kan snel gaan', 'De vergunning nu aanvragen, en later beslissen over bouwen', 'Het station uit het plan halen, want het kan ook langzaam gaan', 'Wachten tot het zeker is, en dan de vergunning aanvragen'],
+          options: ['Het nieuwe station nu bouwen, want het kan snel gaan', 'De vergunning nu aanvragen, en later beslissen over bouwen', 'Het nieuwe station uit het plan halen, want het kan ook langzaam gaan', 'Wachten tot het zeker is, en dan de vergunning aanvragen'],
           answer: 'De vergunning nu aanvragen, en later beslissen over bouwen',
-          close: 'Het station nu bouwen, want het kan snel gaan',
-          why: 'Een vergunning kost weinig en duurt lang, bouwen kost veel en kan later. Zo ben je op tijd als het snel gaat, en heb je bijna niets verloren als het langzaam gaat. Nu bouwen is goed als het station ook bij langzame groei vol raakt.',
+          close: 'Het nieuwe station nu bouwen, want het kan snel gaan',
+          why: 'Een vergunning kost weinig en duurt lang, bouwen kost veel en kan later. Zo ben je op tijd als het snel gaat, en komt hij ook bij langzame groei van pas. Nu bouwen is goed als het station ook dan al rond 2030 vol is.',
         },
       ],
       situation: {
@@ -2535,6 +2539,7 @@ export default {
         },
         {
           id: 'cost',
+          model: { id: 'eng.gridplanning.deferral.cost', after: 0 },
           title: 'Wat flex kost',
           teach: [
             'Daartegenover staan de kosten van flex. Een beschikbaarheidsvergoeding (availability payment) betaalt een klant per kW per jaar om klaar te staan; een activeringsvergoeding (activation payment) betaalt per keer of per MWh dat hij echt schuift.\n\nOp een groeiend knelpunt groeien die kosten elk jaar: meer uren boven de grens en meer MW per uur, zoals de belastingduurkromme laat zien. Het omslagjaar (break-even year) is het jaar waarin flex per jaar meer kost dan het uitstel oplevert. Dan moet de verzwaring er staan.',

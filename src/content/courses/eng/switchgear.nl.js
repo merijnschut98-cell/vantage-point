@@ -369,6 +369,7 @@ export default {
         },
         {
           id: 'dc',
+          model: { id: 'eng.switchgear.interruption.dc', after: 0 },
           title: 'De gelijkstroomcomponent',
           teach: [
             'Een fout die op een ongelukkig moment begint, heeft een gelijkstroomcomponent (DC component): de stroom ligt naar één kant verschoven en dooft uit over tientallen milliseconden. De eerste piek kan zo’n 2,5 keer de blijvende foutstroom halen (zoals een meter hem aanwijst); de precieze factor hangt van het net af, en IEC 62271 legt 2,5 vast voor 50 Hz: de factor op de typeplaat. De schakelaar moet ook zo’n verschoven stroom kunnen onderbreken.\n\nSnelle schakelaars openen terwijl de gelijkstroomcomponent nog groot is, dus de typekeuringen van schakelaars nemen hem mee.',
@@ -1043,6 +1044,7 @@ export default {
         },
         {
           id: 'tripcircuit',
+          model: { id: 'eng.switchgear.substation.tripcircuit', after: 0 },
           title: 'Het uitschakelcircuit en de faalketen',
           teach: [
             'Een schakelaar opent alleen als zijn uitschakelcircuit, de bedrading van relais naar uitschakelspoel, heel is. Een losse draad of een doorgebrande spoel laat in normaal bedrijf niets zien. Uitschakelcircuitbewaking (trip circuit supervision) stuurt er voortdurend een klein stroompje door en alarmeert als het onderbroken is.\n\nDe faalketen is stil: batterij leeg of uitschakelcircuit kapot, fout op een veld, schakelaar gaat niet open. Dan schakelt de reservebeveiliging hogerop het inkomende veld van de transformator af, en ligt een hele railsectie plat in plaats van één veld.',
@@ -1985,6 +1987,7 @@ export default {
       parts: [
         {
           id: 'rules',
+          model: { id: 'eng.switchgear.safety.rules', after: 0 },
           title: 'De vijf veiligheidsregels',
           teach: [
             'Het meeste werk aan het net gebeurt spanningsloos (dead): het deel waaraan je werkt is uitgeschakeld en veilig gemaakt. Daarvoor geeft de Europese norm EN 50110 (in Nederland NEN-EN 50110) de vijf veiligheidsregels, altijd in deze volgorde.\n\n1. Vrijschakelen, aan alle kanten waar spanning vandaan kan komen. 2. Beveiligen tegen herinschakelen, met een slot en een label.\n\n3. Spanningsloosheid vaststellen, met een spanningzoeker die vlak ervoor en erna op een bekende spanningsbron is getest. 4. Aarden en kortsluiten.\n\n5. Afschermen van delen in de buurt die nog onder spanning staan.',
@@ -1995,7 +1998,7 @@ export default {
           simpler: [
             'Denk aan een duiker die vóór de duik de uitrusting nakijkt: lucht open, slangen vast, ventiel getest, reserve klaar. Elke controle vangt iets anders dat mis kan gaan, en geen ervan vervangt een andere.',
           ],
-          ask: ['r1', 'c0'],
+          ask: ['r1'],
         },
         {
           id: 'why',
@@ -2055,7 +2058,7 @@ export default {
             kind: 'worked',
             text: 'Werk aan een MS-kabel tussen netstation 8 en 9. Het bedrijfsvoeringscentrum en de IV maken een schakelprogramma. Een monteur opent de schakelaars in beide stations (regel 1), vergrendelt ze en hangt labels op (regel 2).\n\nIn beide stations meet hij dat alle drie de aders spanningsloos zijn, met een spanningzoeker die hij vooraf en achteraf test (regel 3). Hij sluit de aardingsschakelaars aan beide kanten (regel 4) en schermt delen onder spanning in het netstation af (regel 5). Pas dan geeft de WV de kabel vrij voor de moffenploeg. In de sleuf zoekt de ploeg vóór het doorzagen de juiste kabel op en bewijst weer dat die spanningsloos is, bijvoorbeeld door hem op afstand aan te schieten (spiking).',
           },
-          ask: ['r4'],
+          ask: ['r4', 'c0'],
         },
       ],
       said: 'Wat engineers zeggen: “Hij is vrijgeschakeld, vergrendeld en aan beide kanten geaard. Je kunt beginnen, maar meet eerst zelf.”',
@@ -2067,10 +2070,10 @@ export default {
           why: '400 volt ligt onder de grens van 1.000 volt. Let dinsdag op de k: die betekent duizend, dus 10 kV is 10.000 volt, ver boven de grens. Boven de 1.000 volt is een fout gevaarlijker en het werk ingewikkelder, daarom is er een aparte norm. De vijf veiligheidsstappen zijn bij allebei gelijk.',
         },
         {
-          q: 'Een monteur wil een kabel veilig maken. Aarden mag pas na drie andere stappen: uitschakelen, op slot zetten en meten of de spanning weg is. In welke volgorde doet hij die drie?',
-          options: ['Uitschakelen, op slot zetten, meten', 'Op slot zetten, meten, uitschakelen', 'Meten, uitschakelen, op slot zetten', 'Uitschakelen, meten, op slot zetten'],
-          answer: 'Uitschakelen, op slot zetten, meten',
-          why: 'Meet je voordat het slot erop zit, dan kan iemand vlak na je meting de kabel weer aanzetten. Je meting zegt dan niets meer. Dus: uit, op slot, en dan pas meten, met een spanningzoeker (tester) die je ervoor en erna controleert.',
+          q: 'Een monteur heeft een kabel uitgeschakeld en gemeten: er staat geen spanning op. Er zit nog geen slot op de schakelaar. “Je hebt gemeten, dus je kunt aan het werk”, zegt een collega. Wat antwoordt de monteur?',
+          options: ['“Nee, want iemand kan hem nu nog gewoon weer aanzetten.”', '“Ja, want het slot is er voor als ik straks even weg ben.”', '“Nee, want ik moet de kabel aarden voordat ik meet.”', '“Ja, want op de drie aders stond echt geen spanning.”'],
+          answer: '“Nee, want iemand kan hem nu nog gewoon weer aanzetten.”',
+          why: 'Een meting geldt voor dat ene moment. Zonder slot kan een ander de schakelaar een minuut later sluiten, en dan zegt de meting niets meer. Dus: uit, op slot, en dan opnieuw meten, met een spanningzoeker (tester) die hij ervoor en erna controleert. Pas daarna mag hij aarden, en dan pas werken.',
         },
         {
           q: 'Een ervaren monteur begint bij een nieuw bedrijf. Hij heeft de juiste diploma’s en vijftien jaar ervaring. Toch mag hij nog niet zelfstandig aan de elektrische installatie werken. Wat ontbreekt er?',

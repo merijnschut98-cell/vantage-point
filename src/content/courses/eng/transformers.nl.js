@@ -358,6 +358,7 @@ export default {
       parts: [
         {
           id: 'balance',
+          model: { id: 'eng.transformers.losses.balance', after: 0 },
           title: 'Nullast tegen belastingverlies',
           teach: [
             'Een transformator heeft twee soorten verlies. Nullastverliezen lopen 8.760 uur per jaar, wat de belasting ook is. Belastingverliezen groeien met het kwadraat van de belasting. Veel netstationtransformatoren draaien gemiddeld maar op 20 tot 35% van hun vermogen, dus over een jaar zijn de nullastverliezen vaak even groot als de belastingverliezen, of groter.\n\nHet rendement is maximaal waar beide gelijk zijn. Voor een Tier 2-transformator van 630 kVA is dat bij ruwweg een derde van zijn vermogen.',
@@ -698,9 +699,10 @@ export default {
       parts: [
         {
           id: 'paper',
+          model: { id: 'eng.transformers.ageing.paper', after: 0 },
           title: 'Papier, warmte en de hotspot',
           teach: [
-            'In een transformator zijn de wikkelingen omwikkeld met papier dat in olie gedrenkt is. Dat papier is de isolatie (insulation), de laag die de stroom in het koper houdt. Warmte breekt het langzaam af, en je kunt het niet vervangen zonder de wikkelingen opnieuw te maken.\n\nDe hotspottemperatuur, de temperatuur op het heetste punt van de wikkeling, bepaalt het tempo. Standaardpapier is ontworpen voor een hotspot van 98 °C. Als vuistregel uit IEC 60076-7 verdubbelt elke 6 °C daarboven ruwweg de verouderingssnelheid.',
+            'In een transformator zijn de wikkelingen omwikkeld met papier dat in olie gedrenkt is. Dat papier is de isolatie (insulation), de laag die de stroom in het koper houdt. Warmte breekt het langzaam af, en je kunt het niet vervangen zonder de wikkelingen opnieuw te maken.\n\nDe hotspottemperatuur, de temperatuur op het heetste punt van de wikkeling, bepaalt het tempo. Standaardpapier is ontworpen voor een hotspot van 98 °C. Als vuistregel uit IEC 60076-7 verdubbelt elke 6 °C daarboven ruwweg de verouderingssnelheid. Hittebestendiger papier (thermally upgraded) kan 110 °C aan.',
           ],
           why: [
             'Warmte breekt de lange celluloseketens in het papier stukje bij beetje af, en gebroken ketens maken het papier bros. Chemische reacties lopen sneller als het heter is, daarom stijgt het tempo steeds scherper met de temperatuur.',
@@ -1050,6 +1052,7 @@ export default {
         },
         {
           id: 'duval',
+          model: { id: 'eng.transformers.dga.duval', after: 0 },
           title: 'De Duvaldriehoek',
           teach: [
             'De Duvaldriehoek (Duval triangle) is de bekendste verhoudingsmethode. Neem methaan, etheen en acetyleen, druk elk uit als deel van hun som, en zet het punt in een driehoek met zones: PD (partiële ontlading), D1 en D2 (vlambogen met lage en hoge energie), T1, T2 en T3 (oververhitting onder 300 °C, 300 tot 700 °C, boven 700 °C) en DT (een mengvorm).\n\nVoorbeeld: 300, 190 en 10 ppm geven 60%, 38% en 2%: weinig acetyleen, een middelgroot aandeel etheen: zone T2, oververhitting van 300 tot 700 °C.',
@@ -1114,10 +1117,10 @@ export default {
       said: 'Wat engineers zeggen: “Het is T3 in de driehoek: heet metaal, geen vlamboog. Etheen zeventig procent omhoog in zes maanden, dus we bemonsteren nu maandelijks.”',
       recall: [
         {
-          q: 'In de olie van een transformator zitten drie gassen. Bijna alles is methaan, dat bij matige hitte ontstaat. Er is weinig etheen (van grote hitte) en bijna geen acetyleen (van een vlamboog, een vonk die blijft staan). Wat is er binnenin mis?',
-          options: ['Er springen kleine vonkjes over (partiële ontladingen)', 'Er staat een vlamboog tussen de draden', 'Er wordt iets te warm, maar onder de 300 °C', 'Er wordt iets gloeiend heet, boven de 700 °C'],
+          q: 'Een lab vergelijkt drie gassen uit de olie van een transformator. Van elke 100 delen zijn er 88 methaan (van matige hitte) en 12 etheen (van grote hitte). Er is bijna geen acetyleen (van vonken en vlambogen). Wat is er binnenin mis?',
+          options: ['Er springen vonken over bij een los contact', 'Er staat een vlamboog tussen de draden', 'Er wordt iets te warm, maar onder de 300 °C', 'Er wordt iets gloeiend heet, boven de 700 °C'],
           answer: 'Er wordt iets te warm, maar onder de 300 °C',
-          why: 'Je kijkt welk gas het grootste deel is. Hier is dat het gas van matige hitte, dus zoek je een plek die te warm wordt. Bij 700 graden zou etheen de meeste zijn. De methode met deze drie gassen heet de Duvaldriehoek.',
+          why: 'Je kijkt welk gas het grootste deel is. Hier is dat het gas van matige hitte, dus zoek je een plek die te warm wordt. Boven 700 graden zou etheen het grootste deel zijn. Bij vonken of een vlamboog zou je veel meer acetyleen vinden. De methode heet de Duvaldriehoek.',
         },
         {
           q: 'Acetyleen in de olie van een transformator wijst op vonken. In twee maanden steeg het van 2 naar 8 ppm (deeltjes per miljoen). Het alarm gaat pas bij een hogere waarde af. Wat doe je?',
@@ -2578,6 +2581,7 @@ export default {
       parts: [
         {
           id: 'waves',
+          model: { id: 'eng.transformers.wave.waves', after: 0 },
           title: 'Twee golven tegelijk',
           teach: [
             'Nederlandse netbeheerders hebben twee golven tegelijk. De vervangingsgolf (replacement wave): veel van het net is in de jaren zestig en zeventig gebouwd, dus de leeftijdsopbouw (age profile), hoeveel assets er per jaar geplaatst zijn, heeft een grote bult die nu 50 tot 60 jaar oud is. En de uitbreiding: de gezamenlijke Integrale Infrastructuurverkenning van de netbeheerders uit 2023 (II3050) schatte dat er tot 2050 zo’n 50.000 nieuwe transformatorstations en 100.000 km kabel nodig zijn, afhankelijk van het scenario.\n\nBeide trekken aan dezelfde mensen, transformatoren en ruimte in de straat.',
