@@ -358,6 +358,7 @@ export default {
       parts: [
         {
           id: 'balance',
+          model: { id: 'eng.transformers.losses.balance', after: 0 },
           title: 'No-load against load losses',
           teach: [
             'A transformer has two kinds of loss. No-load losses run 8,760 hours a year whatever the load. Load losses grow with the load squared. Many secondary substation transformers average only 20 to 35% of their rating, so over a year their no-load losses often equal or exceed their load losses.\n\nEfficiency peaks where the two are equal. For a Tier 2 630 kVA unit that is at roughly a third of its rating.',
@@ -697,6 +698,7 @@ export default {
       parts: [
         {
           id: 'paper',
+          model: { id: 'eng.transformers.ageing.paper', after: 0 },
           title: 'Paper, heat and the hot spot',
           teach: [
             'Inside a transformer, the windings are wrapped in paper soaked in oil. That paper is the insulation, the layer that keeps the current in the copper. Heat slowly breaks it down, and it cannot be replaced without rebuilding the windings.\n\nThe hot-spot temperature, the temperature at the hottest point of the winding, sets the pace. Standard paper is designed for a hot spot of 98 °C. As a rule of thumb from IEC 60076-7, every 6 °C above that roughly doubles the ageing rate.',
@@ -1047,6 +1049,7 @@ export default {
         },
         {
           id: 'duval',
+          model: { id: 'eng.transformers.dga.duval', after: 0 },
           title: 'The Duval triangle',
           teach: [
             'The Duval triangle is the best-known ratio method. Take methane, ethylene and acetylene, express each as a share of their sum, and plot the point in a triangle with zones: PD (partial discharge), D1 and D2 (low- and high-energy arcing), T1, T2 and T3 (overheating below 300 °C, 300 to 700 °C, above 700 °C) and DT (a mix).\n\nExample: 300, 190 and 10 ppm give 60%, 38% and 2%: little acetylene, a moderate share of ethylene: zone T2, overheating from 300 to 700 °C.',
@@ -2571,6 +2574,7 @@ export default {
       parts: [
         {
           id: 'waves',
+          model: { id: 'eng.transformers.wave.waves', after: 0 },
           title: 'Two waves at once',
           teach: [
             'Dutch grid operators face two waves at once. The replacement wave: much of the grid was built in the 1960s and 1970s, so the age profile, how many assets were installed in each year, has a big hump that is now 50 to 60 years old. And the build-out: the grid operators’ shared infrastructure outlook of 2023 (II3050) estimated that about 50,000 new transformer stations and 100,000 km of cable are needed by 2050, depending on the scenario.\n\nBoth draw on the same people, transformers and street space.',

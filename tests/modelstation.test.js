@@ -98,7 +98,7 @@ test('one cable, four checks: thermal at the start of the cable, voltage and fus
   const marks = ofClass(list, 'mc-dot-on', 'circle');
   const numbers = (cx, cy) => list.find((n) => n.tag === 'text' && n.attrs.x === cx && Math.abs(n.attrs.y - cy) < 1).text;
   const at = {};
-  for (const m of marks) if (m.attrs.cy < 200) (at[numbers(m.attrs.cx, m.attrs.cy)] ||= []).push(m.attrs);
+  for (const m of marks) if (m.attrs.cy < 180) (at[numbers(m.attrs.cx, m.attrs.cy)] ||= []).push(m.attrs);
   assert.ok(at['1'][0].cx < at['2'][0].cx, 'the current is largest at the start, the voltage lowest at the end');
   assert.equal(at['3'].length, 2); // strong current at the station, weak current at the far end
   assert.ok(at['4'][0].cy < at['1'][0].cy, 'the other route lies beside the cable');

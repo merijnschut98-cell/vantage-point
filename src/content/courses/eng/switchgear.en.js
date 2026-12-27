@@ -368,6 +368,7 @@ export default {
         },
         {
           id: 'dc',
+          model: { id: 'eng.switchgear.interruption.dc', after: 0 },
           title: 'The DC component',
           teach: [
             'A fault that starts at an unlucky moment has a DC component: the current is shifted to one side and dies away over tens of milliseconds. Its first peak can reach about 2.5 times the steady fault current (as a meter shows it); the exact factor depends on the network, and IEC 62271 fixes 2.5 for 50 Hz: the factor on the nameplate. The breaker must also interrupt such a shifted current.\n\nFast breakers open while the DC component is still large, so breaker type tests include it.',
@@ -1041,6 +1042,7 @@ export default {
         },
         {
           id: 'tripcircuit',
+          model: { id: 'eng.switchgear.substation.tripcircuit', after: 0 },
           title: 'Trip circuit and the failure chain',
           teach: [
             'A breaker only opens if its trip circuit, the wiring from relay to trip coil, is intact. A loose wire or a burnt coil shows nothing in normal service. Trip circuit supervision sends a small current through it all the time and alarms when it is broken.\n\nThe failure chain is quiet: battery flat or trip circuit broken, feeder fault, breaker does not open. Then the backup protection upstream trips the transformer incomer, and a whole busbar section is out instead of one feeder.',
@@ -1979,6 +1981,7 @@ export default {
       parts: [
         {
           id: 'rules',
+          model: { id: 'eng.switchgear.safety.rules', after: 0 },
           title: 'The five safety rules',
           teach: [
             'Most work on the grid is done dead: with the part you work on switched off and made safe. For that, the European standard EN 50110 (Dutch edition NEN-EN 50110) sets five safety rules, always in this order.\n\n1. Disconnect completely, on all sides power can come from. 2. Secure against reconnection, with a lock and a tag.\n\n3. Verify that it is dead, with a tester proven on a live source before and after. 4. Earth and short-circuit.\n\n5. Protect against adjacent live parts, with shields or barriers.',

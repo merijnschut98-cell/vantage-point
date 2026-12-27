@@ -30,9 +30,10 @@ export function coincidence(m, L) {
     const [x, y] = [X(n), Y(together(end, n))];
     const kva = num(Math.round(together(end, n) * single * 10) / 10, L);
     out.push(dot(x, y, 5, 'mc-dot-on'));
-    const head = `${num(n, L)} ${L(i ? m.homes : m.home)}: ${kva} kVA`;
-    out.push(...bold(x + 9, y - (i ? 26 : 4), head, { anchor: 'start', width: 290 - x }));
-    if (i) out.push(...small(x + 9, y - 9, L(m.per), { anchor: 'start', width: 90, cls: 'mc-m' }));
+    // beside the dot; above it for the last one, where the curve has gone flat and there is no room on the right
+    const [lx, ly, anchor] = i === 0 ? [x + 9, y - 6, 'start'] : i === 1 ? [x + 9, y - 36, 'start'] : [x + 24, y - 44, 'middle'];
+    out.push(...bold(lx, ly, `${num(n, L)} ${L(i ? m.homes : m.home)}`, { anchor, width: 140 }));
+    out.push(...small(lx, ly + 18, i ? `${kva} kVA ${L(m.per)}` : `${kva} kVA`, { anchor, width: 140 }));
   });
   for (let n = 1; n <= most; n *= 10) out.push(line(X(n), y0, X(n), y0 + 5, 'mc-axis'), ...small(X(n), y0 + 18, num(n, L), { anchor: n === most ? 'end' : 'middle', cls: 'mc-m' }));
   out.push(...small(2, 14, `${L(m.y)} ↑`, { anchor: 'start', width: 290, cls: 'mc-m' }));
@@ -96,14 +97,12 @@ export function cablechecks(m, L) {
   mark(64, Y, 3);
   mark(246, Y, 3);
   mark(122, Y - 70, 4);
-  let y = 184;
   names.forEach((n, i) => {
-    const lines = wrap(L(n), 262).length;
-    out.push(dot(13, y + 0.5, 11, 'mc-dot-on'), ...bold(13, y + 0.5, String(i + 1), { cls: 'mc-on' }));
-    out.push(...text(32, y + (lines - 1) * 8.5, L(n), { anchor: 'start', width: 262 }));
-    y += 14 + lines * 17;
+    const [x, y] = [i % 2 ? 162 : 13, 190 + Math.floor(i / 2) * 30];
+    out.push(dot(x, y, 11, 'mc-dot-on'), ...bold(x, y, String(i + 1), { cls: 'mc-on' }));
+    out.push(...text(x + 19, y, L(n), { anchor: 'start', width: 120 }));
   });
-  return [out, y - 14];
+  return [out, 234];
 }
 
 // One first stretch that every future needs, then three roads that differ in pace and all arrive.
@@ -134,7 +133,7 @@ export function tripchain(m, L) {
   out.push(line(12, 144, 48, 144, 'mc-stop'), line(20, 156, 40, 156, 'mc-spine'), line(30, 134, 30, 144, 'mc-line'), line(30, 156, 30, 166, 'mc-line'));
   out.push(trace([[30, 134], [30, top], [84, top], [84, 124], [168, 124], [168, top], [coil, top], [coil, bottom], [30, bottom], [30, 166]], 'mc-hop'));
   out.push(dot(110, top, 4, 'mc-run-dot'), dot(142, top, 4, 'mc-run-dot'), line(110, top, 138, top - 20, 'mc-stop'));
-  out.push(rect(90, 109, 72, 30, 'mc-node-on'), ...small(126, 124, L(m.watch), { width: 74, cls: 'mc-on' }));
+  out.push(rect(84, 109, 84, 30, 'mc-node-on'), ...small(126, 124, L(m.watch), { width: 90, cls: 'mc-on' }));
   out.push(rect(coil - 14, 144, 28, 48, 'mc-ext-solid', 4));
   for (const y of [156, 168, 180]) out.push(line(coil - 9, y, coil + 9, y - 6, 'mc-line'));
   // the coil moves the breaker open

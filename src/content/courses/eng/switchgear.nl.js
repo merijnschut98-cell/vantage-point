@@ -369,6 +369,7 @@ export default {
         },
         {
           id: 'dc',
+          model: { id: 'eng.switchgear.interruption.dc', after: 0 },
           title: 'De gelijkstroomcomponent',
           teach: [
             'Een fout die op een ongelukkig moment begint, heeft een gelijkstroomcomponent (DC component): de stroom ligt naar één kant verschoven en dooft uit over tientallen milliseconden. De eerste piek kan zo’n 2,5 keer de blijvende foutstroom halen (zoals een meter hem aanwijst); de precieze factor hangt van het net af, en IEC 62271 legt 2,5 vast voor 50 Hz: de factor op de typeplaat. De schakelaar moet ook zo’n verschoven stroom kunnen onderbreken.\n\nSnelle schakelaars openen terwijl de gelijkstroomcomponent nog groot is, dus de typekeuringen van schakelaars nemen hem mee.',
@@ -1043,6 +1044,7 @@ export default {
         },
         {
           id: 'tripcircuit',
+          model: { id: 'eng.switchgear.substation.tripcircuit', after: 0 },
           title: 'Het uitschakelcircuit en de faalketen',
           teach: [
             'Een schakelaar opent alleen als zijn uitschakelcircuit, de bedrading van relais naar uitschakelspoel, heel is. Een losse draad of een doorgebrande spoel laat in normaal bedrijf niets zien. Uitschakelcircuitbewaking (trip circuit supervision) stuurt er voortdurend een klein stroompje door en alarmeert als het onderbroken is.\n\nDe faalketen is stil: batterij leeg of uitschakelcircuit kapot, fout op een veld, schakelaar gaat niet open. Dan schakelt de reservebeveiliging hogerop het inkomende veld van de transformator af, en ligt een hele railsectie plat in plaats van één veld.',
@@ -1985,6 +1987,7 @@ export default {
       parts: [
         {
           id: 'rules',
+          model: { id: 'eng.switchgear.safety.rules', after: 0 },
           title: 'De vijf veiligheidsregels',
           teach: [
             'Het meeste werk aan het net gebeurt spanningsloos (dead): het deel waaraan je werkt is uitgeschakeld en veilig gemaakt. Daarvoor geeft de Europese norm EN 50110 (in Nederland NEN-EN 50110) de vijf veiligheidsregels, altijd in deze volgorde.\n\n1. Vrijschakelen, aan alle kanten waar spanning vandaan kan komen. 2. Beveiligen tegen herinschakelen, met een slot en een label.\n\n3. Spanningsloosheid vaststellen, met een spanningzoeker die vlak ervoor en erna op een bekende spanningsbron is getest. 4. Aarden en kortsluiten.\n\n5. Afschermen van delen in de buurt die nog onder spanning staan.',
