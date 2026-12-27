@@ -201,6 +201,7 @@ export default {
         },
         {
           id: 'wait',
+          model: { id: 'eng.gridops.chain.wait', after: 0 },
           title: 'Waar de flow breekt',
           teach: [
             'Waar de flow breekt: wachtrijen vóór de werkvoorbereiding, vergunningen die weken tot maanden duren, lange levertijden voor transformatoren en MS-installaties, wachten op een schakelmoment, herstelwerk als data of ontwerp veranderen.\n\nKijk naar het wachten, niet alleen naar het werken. Volg tien orders van begin tot eind en schrijf per stap op hoe lang ze wachtten en hoe lang eraan gewerkt werd. Vaak lopen stappen na elkaar die parallel kunnen.',
@@ -1986,6 +1987,7 @@ export default {
         },
         {
           id: 'cycle',
+          model: { id: 'eng.gridops.cmbasics.cycle', after: 0 },
           title: 'De dagelijkse cyclus',
           teach: [
             'De dagelijkse cyclus: prognose voor morgen, beslissen of er een tekort is, flexibiliteit inkopen of afroepen, de belasting in de gaten houden, en achteraf controleren of de klant echt leverde en afrekenen.\n\nDat is werk met deadlines: biedingen moeten op tijd binnen zijn, en een afroep onder een contract moet vóór een afgesproken tijdstip. Een team dat dit soepel doet, kan meer klanten op hetzelfde net toelaten.',
@@ -2039,16 +2041,11 @@ export default {
           why: 'Het net is maar een paar uur per dag vol. Schuift een koelhuis of batterij zijn verbruik naar een ander uur, dan kunnen er in die vijf jaar toch nieuwe klanten bij. Congestie betekent opstopping, net als op de weg. Het grotere station blijft wel nodig.',
         },
         {
-          q: 'Het congestieteam van een netbeheerder doorloopt voor elke dag dezelfde ronde. Zet de stappen op volgorde.',
-          kind: 'order',
-          items: [
-            'Prognose voor morgen maken',
-            'Beslissen of er een tekort is',
-            'Flexibiliteit inkopen of afroepen',
-            'Op de dag zelf de belasting volgen: is de inkoop genoeg?',
-            'Achteraf controleren of de klant leverde en afrekenen',
-          ],
-          why: 'Zonder prognose weet je niet of er een tekort komt, en zonder tekort koop je niets in. Op de dag zelf kan het weer tegenvallen, dus blijf je kijken. Betalen doe je pas als de meting laat zien dat de klant leverde.',
+          q: 'Een station dreigde gisteravond te vol te raken. Het team van de netbeheerder had klanten betaald om minder te gebruiken. Toch kwam het station boven zijn grens. Wat kan er mis zijn gegaan? Kies alle juiste antwoorden.',
+          kind: 'all',
+          options: ['Er werd van tevoren gerekend op een te rustige avond', 'De klanten kregen hun geld later dan beloofd', 'Het werd onverwacht drukker, en het team stuurde niet bij', 'Er was meer hulp ingekocht dan er nodig was', 'Een klant leverde minder dan hij had toegezegd'],
+          answers: ['Er werd van tevoren gerekend op een te rustige avond', 'Het werd onverwacht drukker, en het team stuurde niet bij', 'Een klant leverde minder dan hij had toegezegd'],
+          why: 'Is de prognose te laag, dan koop je te weinig hulp. Wordt het drukker, dan moet het team dat op de dag zelf zien. En levert een klant niet, dan blijft er een gat. Te veel inkopen kost geld en laat betalen is vervelend, maar het station raakt er niet vol van.',
         },
       ],
       practice: [

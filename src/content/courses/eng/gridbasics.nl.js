@@ -16,6 +16,7 @@ export default {
       parts: [
         {
           id: 'push',
+          model: { id: 'eng.gridbasics.basics.push', after: 0 },
           title: 'Druk, stroming en vermogen',
           teach: [
             'Denk aan een waterleiding. Spanning (V, volt) is de druk: hoe hard de elektriciteit duwt. Stroomsterkte (A, ampère), kortweg stroom, is hoeveel er doorheen stroomt, zoals liters per seconde. Vermogen (W, watt) is hoe snel er energie wordt gebruikt: spanning maal stroom.\n\nEen waterkoker van 2.000 W op 230 V trekt zo’n 8,7 A. Waarom die ampères ertoe doen: hoe meer stroom, hoe warmer een draad wordt. Een zekering schakelt uit voordat de draad te heet wordt. Grote vermogens tel je in kilowatt (kW): 1 kW is 1.000 W.',
@@ -150,10 +151,10 @@ export default {
           why: 'Met een transformator reist stroom op hoge spanning, met weinig verlies, en gaat hij vlak bij huis weer omlaag. Batterijen slaan juist gelijkstroom op.',
         },
         {
-          q: 'Een nieuwe collega haalt vier woorden over elektriciteit door elkaar. Welke omschrijving hoort bij elk woord?',
+          q: 'Je wijst in een huis vier dingen aan om elektriciteit uit te leggen. Welk woord hoort bij elk ding?',
           kind: 'match',
-          pairs: [['Spanning', 'De elektrische druk'], ['Stroom', 'Hoeveel elektriciteit er doorheen stroomt'], ['Vermogen', 'Hoe snel energie wordt gebruikt'], ['Kilowatt', 'Duizend watt']],
-          why: 'Spanning duwt, stroom stroomt en vermogen is het tempo waarin energie wordt gebruikt, meestal geteld in kilowatt van 1.000 W.',
+          pairs: [['Spanning', 'Staat op een stopcontact, ook als er niets in zit'], ['Stroom', 'Loopt pas door het snoer als je de lamp aanzet'], ['Vermogen', 'Is bij een waterkoker veel hoger dan bij een ledlamp'], ['Kilowatt', 'De eenheid waarin je een groot apparaat vergelijkt met een klein']],
+          why: 'Spanning is de druk, en die staat er ook als er niets stroomt. Stroom loopt pas als de kring gesloten is, dus als het apparaat aan staat. Vermogen is spanning maal stroom: hoe snel een apparaat energie gebruikt. Dat tel je bij grote apparaten in kilowatt, 1.000 watt.',
         },
         {
           q: 'Een gezin heeft een bescheiden jaarverbruik, maar de hoofdzekering schakelt om 18:00 uur uit. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
@@ -261,6 +262,7 @@ export default {
         },
         {
           id: 'simul',
+          model: { id: 'eng.gridbasics.load.simul', after: 0 },
           title: 'Gelijktijdigheid',
           teach: [
             'Gelijktijdigheid is het kernbegrip in de netplanning: welk deel van ieders maximum op hetzelfde moment optreedt. Niet elke woning gebruikt tegelijk zijn maximum.\n\nTraditioneel rekenden planners met zo’n 1 tot 1,5 kVA per woning bij piekbelasting, de hoogste belasting van het jaar, meestal op een winteravond. Dat is ver onder de 17 kVA van elke aansluiting, en daarom zijn veel oude LS-netten relatief licht uitgevoerd.',
@@ -343,16 +345,16 @@ export default {
           why: 'Het overschot van elk dak stroomt tegelijk terug: een terugleverpiek de andere kant op, waar het net niet voor ontworpen is.',
         },
         {
-          q: 'In een straat heeft elk huis zijn eigen piek. Een netplanner wil weten hoe zwaar de straatkabel moet zijn en rekent met de gelijktijdigheid. Wat zegt die?',
-          hint: 'Een planner kent de piek van elk huis apart. Waarom mag hij die voor één kabel niet zomaar optellen?',
+          q: 'Een straatkabel voedt twintig huizen. Elk huis heeft een piek van 4 kW, maar op verschillende tijden. Wat belast de kabel het zwaarst?',
+          hint: 'Reken per antwoord uit hoeveel kW er op de drukste tijd bij kan komen.',
           options: [
-            'Hoeveel woningen in de straat zonnepanelen op het dak hebben',
-            'Welk deel van ieders piek op hetzelfde moment valt',
-            'Hoe ver de spanning aan het eind van een kabel daalt',
-            'Hoeveel jaar de straatkabel al in het net in bedrijf is',
+            'Eén huis verdubbelt zijn piek, en de rest blijft gelijk',
+            'De twintig pieken vallen voortaan op dezelfde tijd',
+            'Tien huizen verschuiven hun piek van de avond naar de nacht',
+            'Er komt een huis bij, met net zo’n piek als de rest',
           ],
-          answer: 'Welk deel van ieders piek op hetzelfde moment valt',
-          why: 'De een kookt vroeg, de ander laat, dus de pieken van alle huizen tellen niet op. De kabel hoeft alleen aan te kunnen wat echt samenvalt. Daardoor kan hij dunner zijn dan de som van alle aansluitingen.',
+          answer: 'De twintig pieken vallen voortaan op dezelfde tijd',
+          why: 'Vallen alle pieken samen, dan vraagt de straat 20 keer 4 kW, dus 80 kW tegelijk. Eén zwaarder huis of een extra huis voegt hooguit 4 kW toe. De kabel merkt dus vooral hoeveel er samenvalt: de gelijktijdigheid. Schuiven naar de nacht helpt juist, zolang niet iedereen naar hetzelfde uur schuift.',
         },
         {
           q: 'Een warmtepomp verbruikt over een heel jaar niet zo heel veel stroom. Toch raakt de kabel in een straat vol warmtepompen snel te zwaar belast. Hoe kan dat?',
@@ -517,6 +519,7 @@ export default {
         },
         {
           id: 'rise',
+          model: { id: 'eng.gridbasics.voltage.rise', after: 1 },
           title: 'Teruglevering keert het om',
           teach: [
             'Op een zonnige middag draait de stroom om. De panelen maken meer dan de huizen gebruiken, en dat overschot stroomt door de straatkabel terug naar het netstation. Stroom loopt van hoge naar lage spanning, dus nu is de spanning aan het eind van de kabel hoger dan bij het netstation. Dat heet spanningsstijging (voltage rise).\n\nHoeveel hoger, bereken je net als bij de daling: stroom maal weerstand. Meer teruglevering of een langere kabel geeft dus meer stijging.',
@@ -740,6 +743,7 @@ export default {
         },
         {
           id: 'curve',
+          model: { id: 'eng.gridbasics.profile.curve', after: 1 },
           title: 'De belastingduurkromme',
           teach: [
             'Een belastingduurkromme (load duration curve) maak je zo: zet alle kwartierwaarden van een jaar op volgorde, van hoogste naar laagste belasting, en teken ze als één lijn. Links staat het drukste kwartier, rechts het rustigste. Wanneer iets gebeurde, zie je niet meer; wel hoe vaak elke belasting voorkwam.\n\nTeken de grens van het station er als liggende lijn in. Waar de kromme boven die lijn zit, zat het station te vol. Zo zie je in één beeld hoeveel uur, en hoe ver.',
@@ -838,15 +842,15 @@ export default {
           why: 'De energie boven de grens is het aantal uren boven de grens maal hoever je erboven zit. Een paar honderd MWh is klein naast de duizenden MWh die het station per jaar transporteert.',
         },
         {
-          q: 'Een planner zet alle kwartierwaarden van vorig jaar op volgorde van hoog naar laag, tekent ze als één lijn en zet de grens erin. Wat lees je daar in één oogopslag af?',
+          q: 'Van een station heb je alleen de belastingduurkromme: alle kwartieren van een jaar, van druk naar rustig. Een planner vraagt of de drukte vooral op winteravonden valt. Wat zeg je?',
           options: [
-            'Hoeveel uur het station te vol zat, en hoe ver',
-            'Op welke dag van de week de piek meestal valt',
-            'Hoe oud de kabels van het station zijn',
-            'Hoe de piek van het station in tien jaar groeide',
+            '“Dat staat er niet in: ik heb de metingen met datum en tijd nodig.”',
+            '“Dat lees je links af: de drukste kwartieren zijn de winteravonden.”',
+            '“Dat lees je af aan de breedte: een brede top wijst op avonden.”',
+            '“Dat lees je rechts af: de rustige kwartieren zijn de zomer.”',
           ],
-          answer: 'Hoeveel uur het station te vol zat, en hoe ver',
-          why: 'Door te sorteren zie je hoeveel uur de belasting boven de grens zat, en met hoeveel. Wanneer het gebeurde, verdwijnt juist door het sorteren.',
+          answer: '“Dat staat er niet in: ik heb de metingen met datum en tijd nodig.”',
+          why: 'Door het sorteren raakt de datum kwijt. De kromme laat zien hoeveel uur het station te vol zat en hoe ver, maar niet wanneer. Links staan de drukste kwartieren, en dat kunnen ook zonnige middagen zijn. Wil je weten wanneer, kijk dan in de metingen zelf.',
         },
         {
           q: 'Vorig jaar viel een buurstation een week uit en nam jouw station die klanten over. Je bepaalt nu de belasting in een gewoon jaar. Later onderzoek je of het zo’n uitval weer aankan. Wat doe je met die week?',
@@ -1289,6 +1293,7 @@ export default {
       parts: [
         {
           id: 'frequency',
+          model: { id: 'eng.gridbasics.balance.frequency', after: 1 },
           title: 'De frequentie laat de balans zien',
           teach: [
             'Elektriciteit sla je in het net zelf niet op. Elke seconde moet er evenveel stroom worden gemaakt als er wordt gebruikt: dat heet balans. Het is als een peloton wielrenners: zolang iedereen even hard trapt, blijft het samen.\n\nHet teken van balans is de frequentie: hoe vaak per seconde de wisselspanning heen en weer gaat, 50 Hz in heel continentaal Europa. Alle generatoren van Portugal tot Polen zijn gekoppeld en draaien in de maat van die 50.',
@@ -1390,10 +1395,15 @@ export default {
       said: 'Wat engineers zeggen: “Landelijk staat alles in balans, maar deze trafo heeft daar niks aan.”',
       recall: [
         {
-          q: 'De frequentie van het stroomnet hoort 50 hertz te zijn. In de controlekamer van TenneT staat nu 49,95 op het scherm. Wat is er aan de hand?',
-          options: ['Er wordt in heel Europa iets te veel stroom gemaakt', 'De spanning in de stopcontacten is 5% te laag', 'Er wordt iets minder stroom gemaakt dan gebruikt', 'Er is ergens in Nederland een kabel te zwaar belast'],
-          answer: 'Er wordt iets minder stroom gemaakt dan gebruikt',
-          why: 'Bij te weinig stroom remmen alle generatoren een beetje af, en dan zakt de frequentie. Reserves vullen het gat. Een overbelaste kabel zie je hier niet, want de frequentie is in heel Europa gelijk. Begin 2018 bleef hij wekenlang iets te laag: klokken die op het net lopen, liepen daardoor bijna zes minuten achter.',
+          q: 'De frequentie van het stroomnet hoort 50 hertz te zijn. In de controlekamer van TenneT zakt ze ineens naar 49,95. Wat past daarbij?',
+          options: [
+            'In Spanje breekt de zon door boven de grote zonneparken',
+            'In Utrecht wordt een kabel van het net te warm door warmtepompen',
+            'In Polen vallen plotseling twee grote windparken uit',
+            'In Europa gaan ’s avonds veel fabrieken tegelijk dicht',
+          ],
+          answer: 'In Polen vallen plotseling twee grote windparken uit',
+          why: 'Vallen er windparken uit, dan wordt er even minder stroom gemaakt dan gebruikt. De frequentie zakt dan in heel Europa. Meer zon of minder verbruik laat haar juist stijgen. Een te warme kabel zie je hier niet. Begin 2018 bleef ze wekenlang iets te laag: klokken op het net liepen bijna zes minuten achter.',
         },
         {
           q: 'Een energieleverancier heeft aan TenneT opgegeven dat zijn klanten morgen samen 500 MWh gebruiken. Het wordt 560 MWh. Wat gebeurt er?',
@@ -2081,6 +2091,7 @@ export default {
       parts: [
         {
           id: 'link',
+          model: { id: 'eng.gridbasics.contract.link', after: 1 },
           title: 'Aansluiting en transport',
           teach: [
             'Een grootverbruiker (een fabriek, een distributiecentrum) heeft twee dingen die je moet scheiden. Denk aan een bedrijfsterrein met een afrit naar de snelweg.\n\nDe afrit is de aansluiting: de fysieke verbinding met kabel, schakelaars en meter. Zijn maximum is de aansluitcapaciteit (connection capacity), in kVA. Het transport is de afgesproken ruimte op de snelweg: het recht om stroom af te nemen of in te voeden, vastgelegd als gecontracteerd transportvermogen (GTV; contracted transport capacity), in kW.',
@@ -2240,14 +2251,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Een bedrijf wil weten wat het met de netbeheerder heeft afgesproken. Welke term hoort bij welke omschrijving?',
+          q: 'Een bedrijf wil drie dingen regelen met de netbeheerder. Over welke afspraak gaat elk?',
           kind: 'match',
-          pairs: [
-            ['Wat de fysieke verbinding met kabel, schakelaars en meter aankan, in kVA', 'Aansluitcapaciteit'],
-            ['Het recht om stroom af te nemen of in te voeden, in kW', 'Gecontracteerd transportvermogen (GTV)'],
-            ['Het contract met de netbeheerder voor beide', 'Aansluit- en transportovereenkomst (ATO)'],
-          ],
-          why: 'Denk aan een afrit naar de snelweg. De aansluitcapaciteit is hoe breed de afrit is, het GTV hoeveel verkeer je er mag laten rijden. Ook als de verbinding meer aankan, mag je niet boven je GTV. Beide afspraken staan in de ATO.',
+          pairs: [['Een dikkere kabel en zwaardere schakelaars laten plaatsen', 'Aansluitcapaciteit'], ['Meer stroom mogen afnemen door de kabel die er al ligt', 'Gecontracteerd transportvermogen (GTV)'], ['Het document opzoeken waar beide getallen in staan', 'Aansluit- en transportovereenkomst (ATO)']],
+          why: 'Denk aan een afrit naar de snelweg. De aansluitcapaciteit is hoe breed de afrit is; daarvoor moet er iets gebouwd worden. Het GTV is hoeveel verkeer je er mag laten rijden; dat is een recht. Op een vol net kun je lang op meer wachten. Beide staan in de ATO.',
         },
       ],
       situation: {

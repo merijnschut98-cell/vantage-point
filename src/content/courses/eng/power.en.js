@@ -176,6 +176,7 @@ export default {
       parts: [
         {
           id: 'profile',
+          model: { id: 'eng.power.energy.profile', after: 0 },
           title: 'The load profile',
           teach: [
             'Start with the load profile: electricity use per 15 minutes over a few weeks, from the connection’s meter or the plant’s own meters. Three things stand out: the base load, the power drawn when nothing is produced; the peaks; and how use moves with output.\n\nThe base load is often surprisingly high, and part of it is avoidable: compressors feeding leaks, extraction fans, heaters and idling machines.',
@@ -232,6 +233,7 @@ export default {
         },
         {
           id: 'order',
+          model: { id: 'eng.power.energy.order', after: 0 },
           title: 'The order of attack',
           teach: [
             'The usual order: switch off what isn’t needed (idling, weekends), fix leaks and losses (compressed air, steam), turn down what runs too high (pressure, temperature, speed), recover heat, and only then buy new equipment.\n\nElectrifying heat with heat pumps, which lift low-temperature heat to a useful temperature, or electric boilers is the big transition topic, and experts argue about the pace: it cuts CO₂ but adds kW the grid may not have. Shrinking the demand first makes the new unit, and the connection it needs, smaller.',
@@ -327,6 +329,7 @@ export default {
       parts: [
         {
           id: 'triangle',
+          model: { id: 'eng.power.reactive.triangle', after: 0 },
           title: 'Three kinds of power',
           teach: [
             'Three kinds of power sit behind one meter. Active power, in kW, does the work. Reactive power, in kvar (kilovolt-ampere reactive), only flows back and forth to build the magnetic fields of motors and transformers. Apparent power, in kVA, is what cables and transformers must carry.\n\nThey form a right-angled triangle: kVA² = kW² + kvar². The power factor is kW / kVA. At 0.8, 100 kW needs 125 kVA, of which 75 kvar is reactive.',
@@ -438,13 +441,9 @@ export default {
       ],
       practice: [
         {
-          q: 'A meter in the switchboard shows three units of power. What does each unit tell you?',
+          q: 'Three people in a plant each want to know something else about the power. Which unit on the meter do they look at?',
           kind: 'match',
-          pairs: [
-            ['kW', 'The power that really does work, such as turning or heating'],
-            ['kvar', 'The power that goes back and forth for magnetic fields'],
-            ['kVA', 'The total that has to pass through cables and transformer'],
-          ],
+          pairs: [['A production manager: how much do our machines really turn into work?', 'kW'], ['An electrician: how much only goes back and forth?', 'kvar'], ['A designer: how heavy must the cable and the transformer be?', 'kVA']],
           why: 'Think of a glass of beer: the beer is kW, the foam kvar and the whole glass kVA. You pay mainly for the beer, but the glass must be large enough for both. The more beer in the glass, the higher the power factor. (You cannot simply add them up: it is a triangle.)',
         },
       ],
@@ -510,6 +509,7 @@ export default {
         },
         {
           id: 'baseline',
+          model: { id: 'eng.power.baseline.baseline', after: 0 },
           title: 'The energy baseline',
           teach: [
             'The energy baseline is that model for a reference period. For each later month it predicts the energy the plant would have used under that month’s conditions. The saving is the predicted energy minus the actual: avoided energy.\n\nIt only works if the model fits. Practitioners check how well it explains the reference data, and many want an R² (the share of the variation the model explains) of roughly 0.75 or more before trusting it.',
@@ -560,10 +560,15 @@ export default {
       said: 'What energy managers say: “kWh per tonne went up, so the board thinks we failed. Run it against the baseline and we saved eight percent.”',
       recall: [
         {
-          q: 'A plant wants to know how much energy it saved in a month. It compares the use with a baseline: a prediction based on an earlier period. How is that prediction built up?',
-          options: ['A fixed part, plus a part that grows along with the output', 'The use of the same month a year earlier', 'The average use per tonne of the reference year times the output', 'The kWh of the month before, corrected for outdoor temperature'],
-          answer: 'A fixed part, plus a part that grows along with the output',
-          why: 'Lighting, leaks and standby carry on even when nothing is made: that is the fixed part. The rest grows with output. With an average per tonne you predict too little in a quiet month, because the fixed part does not shrink. The saving is the prediction minus the real use.',
+          q: 'A plant got efficient cooling. In May it used 640 MWh, more than the 600 in April. For May, with that month’s output, the baseline predicted 700 MWh. What did the cooling bring in May?',
+          options: [
+            '60 MWh: 700 was expected and 640 was used',
+            'Nothing: the use went up by 40 MWh',
+            '100 MWh: the prediction was that much above April',
+            'Unknown: for that you need May of last year',
+          ],
+          answer: '60 MWh: 700 was expected and 640 was used',
+          why: 'The saving is the prediction minus the real use: 700 minus 640. More was made in May than in April, so without the new cooling the use would have been higher still. That is why April says little, and May of last year too: output was different again then. Do ask whether nothing else changed in May.',
         },
         {
           q: 'In a month with low output the energy use per tonne rose. The settings, the number of starts and the weather were the same as the month before. What is the most likely reason?',
@@ -667,6 +672,7 @@ export default {
         },
         {
           id: 'torque',
+          model: { id: 'eng.power.motors.torque', after: 0 },
           title: 'Torque and power',
           teach: [
             'Torque and power are linked by speed: power (kW) = torque (Nm) × speed (rpm) / 9,550. A 15 kW motor at 1,460 rpm delivers about 98 Nm. A gearbox lowers the speed and raises the torque by the same ratio, minus its losses.\n\nA motor that runs clearly slower than its nameplate speed is carrying more than its rated load.',
@@ -1100,6 +1106,7 @@ export default {
       parts: [
         {
           id: 'lcc',
+          model: { id: 'eng.power.motorpolicy.lcc', after: 0 },
           title: 'Life-cycle cost',
           teach: [
             'Life-cycle cost is all costs of an asset over its life (Reliability and asset strategy shows how to discount them). For a motor that runs most of the year, energy dominates: often quoted at 90% or more.\n\nA 75 kW motor at full load, 95% efficient, 6,000 hours a year draws about 474,000 kWh, roughly €71,000 a year at €0.15. The motor itself costs a few thousand euros.',
@@ -1566,6 +1573,7 @@ export default {
       parts: [
         {
           id: 'source',
+          model: { id: 'eng.power.harmonics.source', after: 0 },
           title: 'Where harmonics come from',
           teach: [
             'A standard drive starts with a six-pulse diode rectifier, which turns AC into DC. It draws current in short pulses instead of a smooth wave. That current contains harmonics: the 5th at 250 Hz, the 7th at 350 Hz, then the 11th and 13th.\n\nTHD (total harmonic distortion) puts them in one number: the harmonic part as a percentage of the 50 Hz part. A six-pulse drive with a choke typically draws current at roughly 30 to 45% THD; without one, far more.',
