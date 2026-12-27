@@ -32,7 +32,7 @@ export default {
           pictures: [
             {
               id: 'pm.run.status.rag',
-              alt: 'Tabel van de drie RAG-kleuren en wat ze betekenen: groen op koers, oranje risico dat het team zelf kan herstellen, rood mislukt tenzij de stuurgroep ingrijpt.',
+              alt: 'Tabel van de drie RAG-kleuren en wat ze betekenen: groen op koers, oranje risico dat het team zelf kan herstellen, rood we halen het niet, tenzij de stuurgroep ingrijpt.',
             },
           ],
           ask: ['r0', 'c0'],
