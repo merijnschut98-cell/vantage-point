@@ -160,25 +160,20 @@ installFakeDom();
 const { translator } = await import('../src/i18n.js');
 const { openerCard } = await import('../src/ui/opener.js');
 const appFor = (state, lang = 'nl') => ({ t: translator(lang), lang, state, today: () => '2026-11-02' });
-const wrap = (nodes) => { const d = document.createElement('div'); nodes.forEach((n) => d.append(n)); return d; };
+const wrap = (node) => { const d = document.createElement('div'); d.append(node); return d; };
 
-test('openerCard: Ken says the text, one filled button; with the guide off the card stays without him', () => {
-  let began = 0;
-  const on = wrap(openerCard(appFor(defaultState()), { subject: 'pm', level: 2, text: 'Tekst twee.', onBegin: () => { began += 1; } }));
+test('openerCard: Ken says the text and there is no button on it; with the guide off the card stays without him', () => {
+  const on = wrap(openerCard(appFor(defaultState()), { subject: 'pm', level: 2, text: 'Tekst twee.' }));
   assert.equal(on.querySelectorAll('img.guide').length, 1, 'one Ken');
   assert.equal(on.querySelectorAll('.bubble').length, 1, 'one bubble');
   assert.equal(on.querySelector('.guide-say').textContent, 'Tekst twee.');
   assert.equal(on.querySelector('.opener-title').textContent, 'Wat verandert op Werkkennis');
-  assert.equal(on.querySelectorAll('.btn-primary').length, 1);
-  assert.equal(on.querySelector('.btn-primary').textContent, 'Begin', 'nl: Begin');
-  on.querySelector('.btn-primary').click();
-  assert.equal(began, 1);
-  const off = wrap(openerCard(appFor({ ...defaultState(), settings: { ...defaultState().settings, guide: false } }, 'en'), { subject: 'pm', level: 4, text: 'Text four.', onBegin: () => {} }));
+  assert.equal(on.querySelectorAll('button').length, 0, 'the deck around it has the arrow');
+  const off = wrap(openerCard(appFor({ ...defaultState(), settings: { ...defaultState().settings, guide: false } }, 'en'), { subject: 'pm', level: 4, text: 'Text four.' }));
   assert.equal(off.querySelector('.guide'), null);
   assert.equal(off.querySelector('.guide-say'), null);
   assert.equal(off.querySelector('.opener-text').textContent, 'Text four.');
   assert.equal(off.querySelector('.opener-title').textContent, 'What changes at Expert');
-  assert.equal(off.querySelector('.btn-primary').textContent, 'Start', 'en: Start');
 });
 
 

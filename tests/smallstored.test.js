@@ -62,8 +62,8 @@ async function openLesson(state = defaultState()) {
 // ---- the driver
 const openerShown = (w) => !!w.root.querySelector('.opener-title');
 const trailGo = async (w) => { w.root.querySelector('.trail-go').click(); await ticks(); };
-async function passOpener(w) { press(w.root, t('openerBegin')); await ticks(); await trailGo(w); }
-async function toOpener(w) { assert.ok(openerShown(w)); }
+async function toOpener(w) { await trailGo(w); assert.ok(openerShown(w)); } // card 0 of the deck, behind the trail
+async function passOpener() { key('ArrowRight'); await ticks(); }
 // ----
 const levels = (w) => ((w.app.state.courses || {}).pm || {}).seenLevels || [];
 
@@ -71,7 +71,7 @@ test('the opener is seen once, when he goes past it, and stores nothing else', a
   const w = await openLesson();
   await toOpener(w);
   assert.deepEqual(levels(w), [], 'not seen before he goes on');
-  await passOpener(w);
+  await passOpener();
   assert.deepEqual(bare(w.app.state), bare(markLevelSeen(markOpened(defaultState(), 'pm', LESSON, 1), 'pm', topicKey, place.level)));
   assert.equal(levels(w).length, 1);
   assert.equal(w.app.state.xp, 0);
@@ -168,10 +168,11 @@ function saved(before, { from, after, fix }) {
 const meta = async (w) => { const m = await w.store.get(RID); return m.listen && { ...m.listen, ts: 0 }; };
 // ---- the driver
 const play = (w) => w.root.querySelector('audio').dispatch('play');
+const card4 = (w) => w.root.querySelector('.lb-fix');
 const rateBefore = (w, n) => all(w.root, '.lb-before-rate .rate-btn')[n - 1].click();
-const check = (w, c) => { const box = all(w.root, '.lb-check input')[['opening', 'fillers', 'pace', 'ending', 'voice'].indexOf(c)]; box.checked = !box.checked; box.dispatch('change'); };
+const check = (w, c) => w.root.querySelector(`[data-check="${c}"]`).click();
 const rateAfter = (w, n) => all(w.root, '.lb-after-rate .rate-btn')[n - 1].click();
-async function point(w, c) { press(all(w.root, '.lb-fix-options')[0], t(`lbCheck_${c}`)); press(w.root, t('lbSave')); await ticks(); }
+async function point(w, c) { press(card4(w), t(`lbCheck_${c}`)); await ticks(); }
 // ----
 
 test('listening back: nothing before the last card; then the same as "Bewaar" stored, once', async () => {
@@ -224,7 +225,7 @@ const card = (w) => w.root.querySelector('.rw-reflect');
 const how = (w, n) => all(card(w), '.rate-btn')[n - 1].click();
 const skill = (w, s) => press(card(w), t(`skill_${s}`));
 const line = (w, text) => { const i = card(w).querySelector('.text-input'); i.value = text; };
-const done = (w) => press(card(w), t('rwSave'));
+const done = (w) => card(w).querySelector('.text-input').dispatch('change'); // leaving the field
 // ----
 
 test('the look back: the same reflection as "Opslaan" wrote, with skills and a line', () => {
@@ -240,4 +241,143 @@ test('the look back left before any tap stores nothing', () => {
   const w = moment();
   w.stop();
   assert.equal(w.writes.length, 0);
+});
+
+// ---- what is new: stored at the tap, a mis-tap put right, nothing lost on the way
+const changeMind = (el) => el.querySelector('.turn-change').click();
+
+test('new week: the choice is on the card, a swipe or "Terug" goes home, the cross does not put the old focus back', () => {
+  const before = withHistory();
+  const w = week(before);
+  chooseOption(w, 1);
+  const chosen = w.app.state.weekly.focus;
+  assert.ok(w.root.textContent.includes(t('weekChosenCard', t(`drill_${chosen}`))));
+  assert.equal(w.calls.length, 0, 'the card stays');
+  close(w);
+  assert.equal(w.app.state.weekly.focus, chosen);
+  assert.equal(w.writes.length, 1);
+  assert.equal(w.calls.at(-1)[0], 'home');
+});
+
+test('new week: "Toch anders" turns back and the next tap replaces the choice', () => {
+  const before = withHistory();
+  const w = week(before);
+  chooseOption(w, 1);
+  changeMind(w.root);
+  keepAdaptive(w);
+  assert.deepEqual(w.app.state, chooseFocus(before, new Date(), null));
+});
+
+test('listening back: a correction stores again, and "nothing" gives back what was waiting', async () => {
+  const state = queueModifier({ ...defaultState(), history: [{ ts: RID, drill: 'minute', rating: 3, coach: null, metrics: {} }] }, 'standing');
+  const w = await listen(3, state);
+  play(w);
+  rateAfter(w, 2);
+  await point(w, 'ending');
+  changeMind(w.root.querySelector('.lb-fix'));
+  for (const c of ['opening', 'fillers', 'pace', 'ending', 'voice']) check(w, c);
+  w.root.querySelector('[data-fix="none"]').click();
+  await ticks();
+  assert.deepEqual(w.app.state, saved(w.before, { from: 3, after: 2, fix: null }));
+  assert.equal((await meta(w)).fix, null);
+  changeMind(w.root.querySelector('.lb-after'));
+  rateAfter(w, 4);
+  await ticks();
+  assert.equal(w.app.state.history[0].listen.after, 4);
+  assert.equal((await meta(w)).after, 4);
+});
+
+test('listening back: without a play or a rating the cards stay locked', async () => {
+  const w = await listen(3);
+  key('ArrowRight');
+  const cur = () => all(w.root, '.reel-card').findIndex((c) => c.getAttribute('aria-hidden') == null);
+  assert.equal(cur(), 0, 'not listened yet');
+  play(w);
+  key('ArrowRight'); key('ArrowRight');
+  assert.equal(cur(), 2);
+  key('ArrowRight');
+  assert.equal(cur(), 2, 'no rating yet');
+  assert.equal(w.writes.length, 0);
+});
+
+test('the look back is stored at the tap, and "Toch anders" puts a mis-tap right', () => {
+  const w = moment();
+  how(w, 1);
+  assert.deepEqual(w.app.state.events, stored(w, { rating: 1, next: '', skills: [] }));
+  changeMind(card(w));
+  how(w, 4);
+  assert.deepEqual(w.app.state.events, stored(w, { rating: 4, next: '', skills: [] }));
+});
+
+test('the look back: a line he typed is kept when he leaves or the app goes to the background', () => {
+  const w = moment();
+  how(w, 3);
+  line(w, 'eerst vragen');
+  document.visibilityState = 'hidden';
+  document.dispatchEvent('visibilitychange');
+  document.visibilityState = 'visible';
+  assert.equal(w.app.state.events[0].reflection.next, 'eerst vragen');
+  line(w, 'eerst luisteren');
+  w.stop();
+  assert.equal(w.app.state.events[0].reflection.next, 'eerst luisteren');
+  const n = w.writes.length;
+  w.stop();
+  assert.equal(w.writes.length, n, 'nothing new: no write');
+});
+
+test('adding or removing a moment afterwards keeps the look back just stored', () => {
+  const later = { id: 'e2', type: 'client', date: '2027-01-10', text: 'Volgende', reflection: null };
+  const w = moment({ ...defaultState(), events: [{ ...EVENT }, later] });
+  how(w, 5);
+  all(w.root, '.rw-actions .icon-btn')[0].click(); // delete the coming one
+  assert.equal(w.app.state.events.length, 1);
+  assert.equal(w.app.state.events[0].reflection.rating, 5);
+  const w2 = moment();
+  how(w2, 2);
+  const inputs = all(w2.root, 'input');
+  w2.root.querySelector('select').value = 'client';
+  inputs.find((i) => i.getAttribute('type') === 'date').value = '2027-02-01';
+  inputs.find((i) => i.getAttribute('maxlength') === '120').value = 'Nieuw moment';
+  press(w2.root, t('rwAdd'));
+  assert.equal(w2.app.state.events.length, 2);
+  assert.equal(w2.app.state.events.find((e) => e.id === 'e1').reflection.rating, 2);
+});
+
+test('stored text stays text: an event with a tag in it is shown as typed', () => {
+  const w = moment();
+  how(w, 3);
+  assert.ok(card(w).textContent.includes(EVENT.text));
+  assert.equal(card(w).querySelector('img'), null);
+});
+
+// ---- the opener on the deck: no card of the lesson
+test('the opener is card 0 of the deck and counts for nothing: the next card is the first of the lesson', async () => {
+  const w = await openLesson();
+  await trailGo(w);
+  const cards = () => all(w.root, '.reel-card');
+  assert.ok(cards()[0].classList.contains('opener-card'));
+  assert.equal(all(cards()[0], '.btn-primary').length, 0, 'no filled button');
+  const xp = w.app.state.xp;
+  key('ArrowRight');
+  assert.ok(cards()[1].classList.contains('pre-card'));
+  assert.equal(w.app.state.xp, xp);
+  close(w); // back to the trail
+  await trailGo(w);
+  assert.ok(!openerShown(w), 'no second time');
+  assert.equal(levels(w).length, 1);
+});
+
+test('a lesson without micro lessons: the opener is a deck of one card, and a swipe begins', async () => {
+  const perf = await loadModule('pm', 'pm.perform', 'nl');
+  const lesson = perf.lessons.find((l) => placeOf(l.id) && placeOf(l.id).level === 2 && !(l.parts || []).length);
+  const p = placeOf(lesson.id);
+  await loadOpeners('pm');
+  const w = world(defaultState());
+  stops.push(renderLesson(w.app, { subject: 'pm', moduleId: 'pm.perform', lessonId: lesson.id }, w.root));
+  await ticks(12);
+  assert.ok(openerShown(w));
+  assert.equal(all(w.root, '.btn-primary').length, 0);
+  key('ArrowRight');
+  assert.ok(!openerShown(w));
+  assert.equal((w.app.state.courses.pm.seenLevels || []).includes(`${p.moduleId}/${p.topicId}#${p.level}`), true);
 });
