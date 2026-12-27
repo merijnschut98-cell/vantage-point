@@ -1827,7 +1827,7 @@ export default {
             ],
             [
               'Gaming',
-              'Reaching the figure without the work getting better',
+              'Hitting the target figure without the work getting better',
             ],
             [
               'Local optimisation',

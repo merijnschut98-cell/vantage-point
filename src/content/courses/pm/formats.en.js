@@ -2475,7 +2475,7 @@ export default {
           why: 'Within a day the top three go into the plan as actions with an owner and a date; the rest becomes a list for later. An idea without an owner or a date is soon forgotten.',
         },
         {
-          q: 'You use 1-2-4-All: twelve people first think alone, then talk in pairs, then in foursomes and then with the whole group. A colleague wants to drop the pairs and the foursomes. What do you lose by that?',
+          q: 'You use 1-2-4-All: twelve people first think alone, then talk in pairs, then in groups of four and then with the whole group. A colleague wants to drop the pairs and the groups of four. What do you lose?',
           options: [
             'Ideas that someone does not dare to tell the whole group',
             'The quiet time in which people think up an idea themselves',

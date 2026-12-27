@@ -386,7 +386,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een team test al zijn software in één vaste week per maand, met de hand. Dat wil het verbeteren. Welke uitspraken over testen kloppen? Kies alle juiste antwoorden.',
+          q: 'Een team test al zijn software in één vaste week per maand, met de hand. Het team wil dat verbeteren. Welke uitspraken over testen kloppen? Kies alle juiste antwoorden.',
           options: [
             'Een wijziging die net na de testweek klaar is, wacht weken op een test',
             'Vakmensen zijn het oneens over hoeveel je de samenwerking tussen systemen moet testen',
@@ -1081,13 +1081,13 @@ export default {
         {
           q: 'Een IT-team laat je de vier sleutels van DORA zien, een groot onderzoek onder softwareteams. Twee cijfers staan onder “snelheid” en twee onder “stabiliteit”. Welke twee staan onder stabiliteit?',
           options: [
-            'Hoe vaak er een nieuwe versie komt, en hoe lang een wijziging onderweg is',
+            'Hoe vaak er een nieuwe versie komt, en hoe lang het duurt tot een wijziging bij de gebruikers is',
             'Hoe vaak een nieuwe versie misgaat, en hoe snel dat hersteld is',
             'Hoeveel automatische tests een team heeft, en hoeveel daarvan slagen',
             'Hoeveel gebruikers bellen, en hoe snel ze antwoord krijgen',
           ],
           answer: 'Hoe vaak een nieuwe versie misgaat, en hoe snel dat hersteld is',
-          why: 'Beide gaan over wat er gebeurt als een nieuwe versie misgaat: hoe vaak, en hoe lang de gebruiker er last van heeft. Hoe vaak je levert en hoe lang een wijziging onderweg is, zeggen iets over snelheid. Dit is de bekende indeling. Sinds 2024 zet DORA de hersteltijd in een andere groep.',
+          why: 'Beide gaan over wat er gebeurt als een nieuwe versie misgaat: hoe vaak, en hoe lang de gebruiker er last van heeft. Hoe vaak je levert en hoe lang het duurt tot een wijziging bij de gebruikers is, zeggen iets over snelheid. Dit is de bekende indeling. Sinds 2024 zet DORA de hersteltijd in een andere groep.',
         },
         {
           q: 'Een directeur zegt: “Als we vaker een nieuwe versie uitbrengen, gaat er vast meer stuk.” Wat vond DORA, een groot onderzoek onder softwareteams, daarover?',
@@ -1827,7 +1827,7 @@ export default {
             ],
             [
               'Gaming',
-              'Het cijfer halen zonder dat het werk beter wordt',
+              'Het streefcijfer halen zonder dat het werk beter wordt',
             ],
             [
               'Lokale optimalisatie',
