@@ -410,3 +410,21 @@ test('before Start there is one card; a swipe or a key does not start, Start doe
   assert.equal(w.button(t('start')), undefined, 'no second start');
   w.leave();
 });
+
+test('the keyboard comes up: the field he types in is brought into sight, and nothing listens after he left', async () => {
+  const on = new Set();
+  window.visualViewport = { addEventListener: (_t, fn) => on.add(fn), removeEventListener: (_t, fn) => on.delete(fn) };
+  const w = await world({ mode: 'type' });
+  w.button(t('start')).click();
+  await until(() => w.card().querySelector('.type-input'), 'the field');
+  const field = w.card().querySelector('.type-input');
+  let seen = 0;
+  field.scrollIntoView = () => { seen += 1; };
+  document.activeElement = field;
+  on.forEach((fn) => fn());
+  assert.equal(seen, 1);
+  w.leave();
+  assert.equal(on.size, 0);
+  document.activeElement = null;
+  delete window.visualViewport;
+});

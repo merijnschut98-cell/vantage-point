@@ -1586,6 +1586,7 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 .talk-card .talk-stay { align-self: center; }
 .talk-card .talk-stay[hidden] { display: none; }
 .talk-controls .live { min-height: 48px; max-height: max(72px, 14dvh); padding: 8px 12px; overflow-y: auto; } /* Send and Finish stay in sight on a small phone */
+.talk-controls .live.talk-whole { max-height: none; } /* a take that was cut off: he reads all of it before he sends it */
 .talk-card .type-input { min-height: 96px; margin: 0; }
 .talk-card .talk-finish, .talk-card .talk-retry { align-self: center; max-width: 100%; white-space: normal; }
 .talk-card .btn-quiet.talk-finish { color: var(--muted); min-height: 44px; }

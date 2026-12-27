@@ -257,7 +257,7 @@ export function renderConversation(app, _params, root) {
       if (top() === card && typeof ta.focus === 'function') ta.focus({ preventScroll: true });
       return;
     }
-    const words = h('div', { class: 'live small-live', hidden: !card.kept }, card.kept);
+    const words = h('div', { class: `live small-live${card.kept ? ' talk-whole' : ''}`, hidden: !card.kept }, card.kept);
     const mic = h('button', { type: 'button', class: 'btn btn-primary btn-big mic' }, ico('mic'), ' ', card.kept ? t('convoGoOn') : t('tapToTalk'));
     const hand = byHand(mic);
     // A take that was cut off: his words stand there, and he chooses: talk on, send them, or start again.
@@ -300,6 +300,7 @@ export function renderConversation(app, _params, root) {
         card.el.setAttribute('data-no-swipe', '');
         card.swappedAt = Date.now();
         words.hidden = false;
+        words.classList.remove('talk-whole');
         if (rest) rest.remove();
         if (noteEl) noteEl.remove();
         live.textContent = ''; // nothing is announced now: a screen reader would talk into his answer
@@ -442,6 +443,11 @@ export function renderConversation(app, _params, root) {
   // Switching to another app while he talks closes the microphone; the conversation stays and this answer starts again.
   const offHidden = onAppHidden(() => stopTake(t('answerStopped')));
 
+  // The keyboard of the phone came up: the field he types in stays in sight.
+  const view = typeof window !== 'undefined' ? window.visualViewport : null;
+  const onView = () => { const el = document.activeElement; if (el && el.tagName === 'TEXTAREA' && holdsFocus(main) && typeof el.scrollIntoView === 'function') el.scrollIntoView({ block: 'nearest' }); };
+  if (view) view.addEventListener('resize', onView);
+
   main.append(pager.el, leave, live);
   if (typeof pager.el.getBoundingClientRect === 'function' && typeof main.style.setProperty === 'function') {
     main.style.setProperty('--reel-offset', `${Math.round(pager.el.getBoundingClientRect().top + (window.scrollY || 0) + 16)}px`);
@@ -452,6 +458,7 @@ export function renderConversation(app, _params, root) {
     gone.abort();
     stopAuto();
     document.removeEventListener('keydown', onTouch);
+    if (view) view.removeEventListener('resize', onView);
     offHidden();
     quiet();
     if (recognizer) { try { recognizer.stop(); } catch { /* already stopped */ } recognizer = null; }
