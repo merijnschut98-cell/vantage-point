@@ -108,6 +108,9 @@ test('NPSH: what the installation gives is worked out and must stay above what t
   assert.ok(texts('npsh').includes('5,5 m'));
   assert.ok(texts('npsh').includes('marge 1,5 m'));
   assert.ok(texts('npsh', {}, 'en').includes('5.5 m'));
+  const list = nodes('npsh');
+  const name = list.find((n) => n.text === 'NPSHr').attrs.y;
+  for (const d of ofClass(list, 'mc-dash', 'line')) assert.ok(d.attrs.y1 > name + 8, 'the dashes start below the name');
   assert.throws(() => draw('npsh', { vapour: 9 }), /above what the pump asks/);
 });
 

@@ -157,7 +157,8 @@ export function npsh(m, L) {
   out.push(line(2, 196, 298, 196, 'mc-thin'));
   row(202, 0, have, 'mc-cell-on', L(m.have), `${num(have, L)} ${m1}`);
   row(250, 0, m.required, 'mc-stripe', L(m.needName), `${num(m.required, L)} ${m1}`);
-  out.push(line(X(m.required), 216, X(m.required), 296, 'mc-dash'), line(X(have), 216, X(have), 296, 'mc-dash'));
+  // the margin is measured beside the lower bar; higher up the dashes would run through its name
+  for (const v of [m.required, have]) out.push(line(X(v), 268, X(v), 298, 'mc-dash'));
   out.push(...text(X((m.required + have) / 2), 310, `${L(m.margin)} ${num(have - m.required, L)} ${m1}`, { width: 140, cls: 'mc-b' }));
   return [out, 322];
 }

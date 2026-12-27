@@ -9,17 +9,17 @@ export default {
     name: L('Laminair en turbulent', 'Laminar and turbulent'),
     // Stokes introduced the number in 1851; Reynolds popularised it with his pipe experiments of 1883; named by Sommerfeld in 1908.
     source: 'https://en.wikipedia.org/wiki/Reynolds_number',
-    by: L('Het getal werd bekend door de proeven van Osborne Reynolds, 1883', 'The number became known through Osborne Reynolds’ experiments, 1883'),
+    by: L('Bekend door Osborne Reynolds, 1883', 'Made known by Osborne Reynolds, 1883'),
     alt: L('Twee buizen. Laminair: rechte pijlen, in het midden het langst. Turbulent: bijna even lange pijlen met wervels. Daaronder het getal van Reynolds.', 'Two pipes. Laminar: straight arrows, longest in the middle. Turbulent: arrows of nearly equal length with swirls. Below them the Reynolds number.'),
     draw: {
       low: 2300, high: 4000, max: 6000,
       laminar: L('laminair', 'laminar'), turbulent: L('turbulent', 'turbulent'), between: L('overgang', 'in between'), axis: L('getal van Reynolds', 'Reynolds number'),
     },
     parts: [
-      P('Getal van Reynolds', 'Reynolds number', 'Dit getal weegt snelheid en buismaat af tegen de dikte van de vloeistof. Hoger betekent meer wervels.', 'This number weighs speed and pipe size against how thick the liquid is. Higher means more swirls.'),
-      P('Laminair', 'Laminar', 'De pijlen tonen de snelheid. De rechte lagen gaan bij de wand traag en middenin snel.', 'The arrows show speed. The straight layers go slowly near the wall and fast in the middle.'),
-      P('Turbulent', 'Turbulent', 'De vloeistof wervelt kriskras, waardoor de snelheid over bijna de hele buis ongeveer gelijk is.', 'The liquid swirls in all directions, so the speed is about equal across most of the pipe.'),
-      P('Overgang', 'In between', 'Tussen de twee grenzen kan de stroming heen en weer springen tussen rustig en wervelend.', 'Between the two limits the flow can switch back and forth between calm and swirling.'),
+      P('Getal van Reynolds', 'Reynolds number', 'Sneller, dunner of in een wijdere buis: dan is het getal hoger en wervelt het eerder.', 'Faster, thinner or in a wider pipe: then the number is higher and it swirls sooner.'),
+      P('Laminair', 'Laminar', 'De pijlen tonen de snelheid: traag bij de wand en snel in het midden.', 'The arrows show speed: slow near the wall and fast in the middle.'),
+      P('Turbulent', 'Turbulent', 'De wervels mengen alles, dus de snelheid is bijna overal gelijk.', 'The swirls mix everything, so the speed is almost equal everywhere.'),
+      P('Overgang', 'In between', 'Hier kan de stroming wisselen tussen rustig en wervelend.', 'Here the flow can switch between calm and swirling.'),
     ],
     work: L('Een leverancier zegt dat de olie in een leiding op Reynolds 800 zit. De stroming is dus laminair. Vraag bij welke temperatuur dat geldt, want warme olie is dunner.', 'A supplier says the oil in a line is at Reynolds 800. So the flow is laminar. Ask at which temperature that holds, because warm oil is thinner.'),
   },
@@ -38,11 +38,11 @@ export default {
     },
     parts: [
       P('Onderaan', 'Along the bottom', 'Zoek hier het getal van Reynolds op. Elk streepje is tien keer zoveel als het vorige.', 'Find the Reynolds number of your flow here. Each tick is ten times the one before.'),
-      P('De lijnen', 'The curves', 'Elke lijn hoort bij een relatieve ruwheid: de ruwheid gedeeld door de diameter. Een ruwere wand ligt hoger.', 'Each curve belongs to one relative roughness: roughness divided by diameter. A rougher wall lies higher.'),
-      P('Links', 'On the left', 'Laminaire stroming heeft één lijn: ruwheid telt daar niet mee. De strook ernaast is de overgang.', 'Laminar flow has one line: roughness does not count there. The strip beside it is the transition.'),
+      P('De lijnen', 'The curves', 'Elke lijn is een relatieve ruwheid: ruwheid gedeeld door diameter. Ruwer ligt hoger.', 'Each curve is one relative roughness: roughness divided by diameter. Rougher lies higher.'),
+      P('Links', 'On the left', 'Laminair is er één lijn: ruwheid telt niet mee. De strook is de overgang.', 'Laminar flow has one line: roughness does not count. The strip is the transition.'),
       P('Aflezen', 'Reading it', 'Ga omhoog tot je lijn en dan naar links. Een hogere wrijvingsfactor f geeft meer drukval.', 'Go up to your curve, then left. A higher friction factor f gives more pressure drop.'),
     ],
-    work: L('De stip is een nieuwe stalen leiding van 45 mm: 0,045 mm ruwheid gedeeld door 45 is 0,001. Krijg je een berekende drukval, vraag dan welke ruwheid is aangenomen.', 'The dot is a new steel pipe of 45 mm: 0.045 mm of roughness divided by 45 is 0.001. If you get a calculated pressure drop, ask which roughness was assumed.'),
+    work: L('De stip is een nieuwe stalen leiding: 0,045 mm ruw, 45 mm wijd, dus 0,001. Vraag bij een berekende drukval welke ruwheid is aangenomen.', 'The dot is a new steel pipe: 0.045 mm rough, 45 mm wide, so 0.001. For any calculated pressure drop, ask which roughness was assumed.'),
   },
 
   'eng.fluids.sizing.power': {
@@ -75,12 +75,12 @@ export default {
       duty: L('werkpunt', 'duty point'), bepName: L('BEP', 'BEP'), x: L('debiet', 'flow'), y: L('opvoerhoogte', 'head'),
     },
     parts: [
-      P('Pompkarakteristiek', 'Pump curve', 'De dikke lijn toont wat de pomp kan: hoe meer debiet hij geeft, hoe minder opvoerhoogte.', 'The thick line shows what the pump can do: the more flow it gives, the less head.'),
-      P('Leidingkarakteristiek', 'System curve', 'De dunne lijn toont wat de leiding vraagt: eerst de statische opvoerhoogte, daarna steeds meer wrijving.', 'The thin line shows what the pipework asks: first the static head, then more and more friction.'),
+      P('Pompkarakteristiek', 'Pump curve', 'De dikke lijn toont wat de pomp kan: meer debiet, minder opvoerhoogte.', 'The thick line shows what the pump can do: more flow, less head.'),
+      P('Leidingkarakteristiek', 'System curve', 'De dunne lijn toont wat de leiding vraagt: statische opvoerhoogte plus wrijving.', 'The thin line shows what the pipework asks: static head plus friction.'),
       P('Werkpunt', 'Duty point', 'Op de kruising geeft de pomp precies wat de leiding vraagt. Dit debiet krijg je echt.', 'At the crossing the pump gives exactly what the pipework asks. This is the flow you really get.'),
       P('BEP', 'BEP', 'De stippellijn is het debiet waarbij de pomp het zuinigst en rustigst draait.', 'The dashed line is the flow at which the pump runs most efficiently and smoothly.'),
     ],
-    work: L('Hier geeft de pomp ongeveer 80% van zijn BEP-debiet. Dat is dichtbij genoeg. Vraag bij jullie pomp naar het gemeten debiet en zet dat punt op zijn karakteristiek.', 'Here the pump gives about 80% of its BEP flow. That is close enough. For your own pump, ask for the measured flow and mark that point on its curve.'),
+    work: L('Hier geeft de pomp ongeveer 80% van zijn BEP-debiet. Dat is dichtbij genoeg. Vraag naar het gemeten debiet van jullie pomp en teken dat punt erbij.', 'Here the pump gives about 80% of its BEP flow. That is close enough. Ask for the measured flow of your own pump and mark that point.'),
   },
 
   'eng.fluids.speed.laws': {
@@ -100,7 +100,7 @@ export default {
 
   'eng.fluids.cavitation.fixes': {
     shape: 'npsh',
-    name: L('NPSH: genoeg zuigdruk voor de pomp', 'NPSH: enough suction for the pump'),
+    name: L('NPSH aan de zuigkant', 'NPSH on the suction side'),
     own: true,
     alt: L('Balken in meters: druk en hoogte tellen op, wrijving en dampspanning gaan eraf. Over blijft NPSHa van 5,5 m, boven NPSHr van 4 m.', 'Bars in metres: pressure and height add, friction and vapour pressure subtract. What is left is NPSHa of 5.5 m, above NPSHr of 4 m.'),
     draw: {
@@ -110,10 +110,10 @@ export default {
       have: L('NPSHa (available, beschikbaar)', 'NPSHa (available)'), needName: L('NPSHr (required, benodigd)', 'NPSHr (required)'), margin: L('marge', 'margin'),
     },
     parts: [
-      P('Erbij', 'Added', 'De buitenlucht drukt op de open tank. De 3 meter water boven de pompinlaat drukt mee.', 'Outside air pushes on the open tank. The 3 metres of water above the inlet add to it.'),
+      P('Erbij', 'Added', 'De buitenlucht drukt op de open tank, plus 3 meter water boven de pompinlaat.', 'Outside air pushes on the open tank, plus 3 metres of water above the pump inlet.'),
       P('Eraf', 'Taken off', 'Wrijving in de zuigleiding kost druk. De dampspanning gaat eraf omdat het water daaronder kookt.', 'Friction in the suction line costs pressure. The vapour pressure comes off because below it the water boils.'),
-      P('NPSHa', 'NPSHa', 'Dit blijft over bij water van 90 °C: 5,5 meter. Zoveel geeft de installatie de pomp.', 'This is what is left with water at 90 °C: 5.5 metres. The installation gives this much.'),
-      P('NPSHr', 'NPSHr', 'Zoveel heeft de pomp nodig volgens de fabrikant: 4 meter. Het verschil met NPSHa is je marge.', 'The pump needs this much according to its maker: 4 metres. The difference with NPSHa is your margin.'),
+      P('NPSHa', 'NPSHa', 'Dit geeft de installatie bij water van 90 °C: 5,5 meter.', 'This is what the installation gives with water at 90 °C: 5.5 metres.'),
+      P('NPSHr', 'NPSHr', 'Dit heeft de pomp nodig volgens de fabrikant. Het verschil is je marge.', 'This is what the pump needs according to its maker. The difference is your margin.'),
     ],
     work: L('Het water in de tank zakt 2 meter. NPSHa wordt dan 3,5 meter, minder dan de 4 die de pomp nodig heeft. Vraag dus hoe laag de tank in de praktijk komt.', 'The water in the tank drops by 2 metres. NPSHa becomes 3.5 metres, less than the 4 the pump needs. So ask how low the tank gets in practice.'),
   },
