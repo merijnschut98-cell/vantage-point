@@ -176,6 +176,22 @@ try {
   await tap('.round-title');
   await back(); w = await where(); check(w.screen === 'module', `back from a test: its module ${JSON.stringify(w)}`);
 
+  // a situation is a few cards: back is its cross, from any card, and closing before the rubric stores nothing
+  await open();
+  await tap('.start-tile-pm');
+  await app(() => window.__app.go('module', { subject: 'pm', moduleId: 'pm.intake' }));
+  await app(() => window.__app.go('situation', { subject: 'pm', moduleId: 'pm.intake', lessonId: 'pm.intake.ask', from: 'module' }));
+  const SIT = '.screen.situation .reel-card:not([aria-hidden])';
+  await page.locator(`${SIT} .sit-scene`).waitFor();
+  const coursesBefore = await app(() => JSON.stringify(window.__app.state.courses));
+  await tap(`${SIT} .reel-next`);
+  await page.waitForTimeout(600);
+  await page.locator(`${SIT} .sit-answer`).fill('Waar zit het verlies per perslijn?');
+  await tap(`${SIT} .btn-primary`);
+  await page.locator(`${SIT} .sit-rubric .btn`).first().waitFor();
+  await back(); w = await where(); check(w.screen === 'module', `back on the self-check leaves for the module ${JSON.stringify(w)}`);
+  check(await app(() => JSON.stringify(window.__app.state.courses)) === coursesBefore, 'closing before the rubric stores nothing');
+
   // a speaking round: back before the take leaves; during it the first back asks and the second leaves
   const begin = () => app(async () => {
     const { makePrompt } = await import('/src/core/lesson.js');

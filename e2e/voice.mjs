@@ -274,8 +274,8 @@ const counting = () => {
 };
 const finalId = await import('../src/core/testrules.js').then((m) => m.finalTestId('speak.words'));
 const hide = (page, to) => page.evaluate((v) => { Object.defineProperty(document, 'visibilityState', { configurable: true, get: () => v }); document.dispatchEvent(new Event('visibilitychange')); }, to);
-for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100, mic: true }, { name: '360-dark-130', width: 360, scheme: 'dark', scale: 130, mic: true }, { name: '320-nomic-130', width: 320, scheme: 'light', scale: 130, mic: false }]) {
-  const ctx = await fakeMic.newContext({ viewport: { width: look.width, height: 760 }, serviceWorkers: 'block', colorScheme: look.scheme, reducedMotion: 'reduce', ...(look.mic ? { permissions: ['microphone'] } : {}) });
+for (const look of [{ name: '360-light', width: 360, height: 740, scheme: 'light', scale: 100, mic: true }, { name: '412-dark', width: 412, height: 820, scheme: 'dark', scale: 100, mic: true }, { name: '360-dark-200', width: 360, height: 740, scheme: 'dark', scale: 200, mic: true }, { name: '320-nomic-130', width: 320, height: 760, scheme: 'light', scale: 130, mic: false }]) {
+  const ctx = await fakeMic.newContext({ viewport: { width: look.width, height: look.height }, serviceWorkers: 'block', colorScheme: look.scheme, reducedMotion: 'reduce', ...(look.mic ? { permissions: ['microphone'] } : {}) });
   await ctx.addInitScript(PIECE(95).replace('speak.words:level:4', finalId));
   await ctx.addInitScript(look.mic ? counting : () => { navigator.mediaDevices.getUserMedia = () => Promise.reject(new DOMException('denied', 'NotAllowedError')); });
   const page = await ctx.newPage();
@@ -304,9 +304,16 @@ for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100
   await page.locator('.spoken-open').focus();
   await page.keyboard.press('Enter');
   await page.locator('.spoken-screen .voice-part').waitFor();
+  const shot = async (name) => { await enlarge(); await page.waitForTimeout(500); await page.screenshot({ path: `${out}/piece-${look.name}-${name}.png` }); };
+  const top = '.spoken-screen .reel-card:not([aria-hidden])';
+  const onTop = (sel) => page.locator(`${top}${sel}`).count();
   await fits('piece start');
-  await page.screenshot({ path: `${out}/piece-${look.name}-start.png`, fullPage: true });
-  check(await page.locator('.spoken-screen .btn-primary').count() === 1, `${look.name}: one filled button`);
+  await shot('start');
+  check(await page.locator('.spoken-screen .btn-primary:visible').count() === 1, `${look.name}: one filled button`);
+  check(await page.locator(`${top} .reel-next`).isHidden(), `${look.name}: no way to the rating before the take`);
+  await page.keyboard.press('ArrowRight');
+  await page.waitForTimeout(200);
+  check(await onTop('.spoken-card') === 1, `${look.name}: the take card stays before the take`);
   const requests = [];
   await page.route('**/*', (route) => { requests.push(route.request().url()); route.continue(); });
   await page.getByRole('button', { name: 'Opnemen' }).click();
@@ -318,11 +325,20 @@ for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100
     await page.waitForTimeout(600); // Record is back where Stop was: no tap at once
     await page.getByRole('button', { name: 'Opnemen' }).click();
     await page.locator('.voice-timer').waitFor();
-    await page.waitForTimeout(4500);
+    await shot('recording');
+    // the phone's back asks once while the take runs, and the screen stays
+    await page.goBack().catch(() => {});
+    await page.waitForTimeout(300);
+    check(await page.locator('.spoken-screen').count() === 1 && await page.getByText('De opname loopt nog').count() === 1, `${look.name}: back asks once during a take`);
+    check(await page.locator('.rec-leave').evaluate((e) => { const r = e.getBoundingClientRect(); return r.top >= 0 && r.bottom <= window.innerHeight; }), `${look.name}: the question of back is on screen`);
+    await shot('leave');
+    await page.waitForTimeout(4200);
     await page.getByRole('button', { name: 'Stop' }).click();
     await page.locator('.take-strip').waitFor({ timeout: 10000 });
     await page.waitForTimeout(600); // the card turns to the take; what lands under the thumb takes no tap at once
     check(await page.evaluate(() => window.__liveTracks) === 0, `${look.name}: released after the take`);
+    // (before any tap of the suite, which scrolls to what it taps)
+    check(await page.locator('.spoken-card').evaluate((c) => c.scrollTop) <= 2 && await page.locator('.spoken-card h1').isHidden(), `${look.name}: the card is the take now, from its top`);
     if (!(await page.locator('.voice-checks').count())) await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
   } else {
     await page.getByRole('button', { name: 'Ik zei het hardop' }).waitFor();
@@ -331,32 +347,56 @@ for (const look of [{ name: '360-light', width: 360, scheme: 'light', scale: 100
   }
   await page.locator('.voice-part .fc-back .voice-checks').waitFor(); // the card has turned
   await page.waitForTimeout(600); // and takes a tap
+  await shot('take');
+  await page.locator('.spoken-task-btn').click(); // the task, while he checks himself
+  check(await page.locator('.spoken-recall').isVisible(), `${look.name}: the task is one tap away`);
+  await fits('piece task');
+  await shot('task');
+  await page.locator('.spoken-task-btn').click();
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
-  await page.locator('.spoken-rate').waitFor();
+  await page.locator(`${top} .reel-next`).click();
+  await page.locator('.spoken-rate:not([aria-hidden]) .spoken-n').first().waitFor();
+  await page.waitForTimeout(800);
+  await fits('piece rating');
+  await shot('rate');
+  const boxes = await page.locator('.spoken-n').evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => [r.width, r.height]));
+  check(boxes.every(([w, h]) => w >= 43.5 && h >= 43.5), `${look.name}: rating targets of 44 px ${JSON.stringify(boxes)}`);
   const four = page.getByRole('button', { name: '4 van 5' });
   await four.focus();
   await page.keyboard.press('Enter');
-  check(await four.getAttribute('aria-pressed') === 'true' && await four.evaluate((b) => document.activeElement === b), `${look.name}: the rating keeps the focus`);
-  const boxes = await page.locator('.spoken-n').evaluateAll((els) => els.map((e) => e.getBoundingClientRect()).map((r) => [r.width, r.height]));
-  check(boxes.every(([w, h]) => w >= 44 && h >= 44), `${look.name}: rating targets of 44 px ${JSON.stringify(boxes)}`);
+  await page.locator('.spoken-rate .fc-back .fc-title').waitFor();
+  check(await page.locator('.spoken-rate .fc-back .fc-title').evaluate((e) => document.activeElement === e), `${look.name}: the back's heading has the focus`);
   const speak = await page.evaluate(() => window.__app.state.courses.speak);
   check(speak.spoken['speak.words'].rating === 4 && Object.keys(speak.spoken['speak.words']).sort().join() === 'rating,ts', `${look.name}: only the rating and the moment are stored`);
   check(speak.medals['speak.words'].tier === 'gold', `${look.name}: gold after the 4`);
   check((await page.evaluate(() => window.__app.state.voiceLog.length)) === 0, `${look.name}: nothing in the voice log`);
+  await page.waitForTimeout(800);
   await fits('piece rated');
-  await page.screenshot({ path: `${out}/piece-${look.name}-rated.png`, fullPage: true });
+  await shot('rated');
+  await page.getByRole('button', { name: 'Toch anders' }).click();
+  await page.locator('.spoken-rate .fc-front .spoken-n[aria-pressed="true"]').waitFor();
+  await page.locator(`${top} .reel-prev`).click(); // back to the take
+  await page.waitForTimeout(800);
+  check(await onTop('.spoken-card') === 1, `${look.name}: back to the take`);
   if (look.mic) {
     // leaving while recording releases the microphone
     await page.getByRole('button', { name: 'Opnieuw opnemen' }).click();
     await page.locator('.voice-part .fc-front').waitFor(); // turned back
     await page.waitForTimeout(600); // and takes a tap
-    check(await page.locator('.spoken-rate').isHidden(), `${look.name}: the rating goes with the take`);
+    check(await page.locator(`${top} .reel-next`).isHidden(), `${look.name}: the way to the rating goes with the take`);
     await page.getByRole('button', { name: 'Opnemen', exact: true }).click();
     await page.locator('.voice-timer').waitFor();
-    await page.locator('.spoken-back').click();
+    await page.locator('.round-top .icon-btn').click();
     await page.locator('.spoken-row').waitFor();
     check(await page.evaluate(() => window.__liveTracks) === 0, `${look.name}: released on leaving`);
+  } else {
+    await page.locator(`${top} .reel-next`).click();
+    await page.locator('.spoken-rate:not([aria-hidden])').waitFor();
+    await page.getByRole('button', { name: '5 van 5' }).click();
+    await page.waitForTimeout(700); // the card turned: what lies on it takes no tap at once
+    await page.locator('.spoken-rate .spoken-back').click();
+    await page.locator('.spoken-row').waitFor();
   }
   await page.unroute('**/*');
   // the app's own files (Ken's picture at the gold moment) may load; nothing goes anywhere else

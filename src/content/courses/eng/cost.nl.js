@@ -784,7 +784,7 @@ export default {
       recall: [
         {
           hint: 'Hoeveel beugels moeten er in totaal gemaakt zijn voordat het aantal is verdubbeld?',
-          q: "Een leverancier heeft al 8.000 beugels gemaakt. Telkens als dat totaal verdubbelt, kost een beugel nog 80% van de tijd. Volgend jaar maakt hij er 1.000 bij. Hoeveel sneller maakt hij een beugel aan het eind van dat jaar?",
+          q: "Een leverancier heeft al 8.000 beugels gemaakt. Telkens als dat totaal verdubbelt, kost een beugel nog 80% van de tijd die hij daarvoor kostte. Volgend jaar maakt hij er 1.000 bij. Hoeveel sneller maakt hij een beugel aan het eind van dat jaar?",
           options: [
             "Zo’n 20% sneller, want er is een jaar ervaring bij gekomen",
             "Net zo snel als nu, want na 8.000 stuks is het team uitgeleerd",

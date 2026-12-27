@@ -3359,7 +3359,7 @@ export default {
         },
         {
           hint: 'Is less money going out now? And is anything being made in those hours yet?',
-          q: "A team keeps a box score every week: one page with figures on delivery, capacity and money. Thanks to faster setups, a machine now has 20 hours a week left. There is no work for those hours yet. How does the team put this on the page?",
+          q: "A team keeps a box score every week: one page with figures on delivery, capacity and money. Thanks to faster setups, a machine now has 20 hours a week free. There is no work for those hours yet. How does the team put this on the page?",
           options: [
             "As a saving under money: 20 hours times the hourly rate",
             "As available time under capacity, with a plan beside it",

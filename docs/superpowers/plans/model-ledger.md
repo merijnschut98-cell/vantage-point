@@ -1516,3 +1516,12 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-27 | Review of eleven DevOps cards and two facts | opus | 72 | 1 h 09 | 349k | approved after repair; ITIL 5 and the five DORA metrics confirmed at the source, six questions renewed |
 | 2026-12-27 | Cold reading of the seven changed questions of 821 | opus | 2 | 1 min | 96k | four sent back and rewritten; second reader follows |
 | 2026-12-27 | Second cold reading of the seven questions | opus | 2 | 1 min | 94k | no faults left; four wordings improved |
+| 2026-12-27 | Cards plan step 11: hard cases and Wereld nu turn | sonnet | 54 | 1 h 12 | 269k | built and reviewed |
+| 2026-12-27 | Cards plan step 9: situations, push-back and final recording as cards | sonnet | 111 | 3 h 08 | 118k | built and reviewed |
+| 2026-12-27 | Twelve model cards for eng.cost | sonnet | 39 | 2 h 03 | 153k | built and reviewed |
+| 2026-12-27 | Eighteen model cards for eng.itbasics and eng.industry40 | sonnet | 101 | 2 h 50 | 148k | built and reviewed |
+| 2026-12-27 | Review of step 11 (turning hard cases and Wereld nu) | opus | 70 | 2 h 47 | 280k | approved after repairs; a fast second swipe skipped the back |
+| 2026-12-27 | Review of twelve cost cards | opus | 67 | 1 h 13 | 349k | approved after repair; target costing redrawn with a mark-up, two questions renewed |
+| 2026-12-27 | Review of eighteen IT basics and Industry 4.0 cards | opus | 91 | 1 h 19 | 156k | approved after repair; eleven cards moved to their own subject, five questions renewed |
+| 2026-12-27 | Cold reading of the seven changed questions of 822 | opus | 2 | 1 min | 94k | nothing had to change; small wordings improved |
+| 2026-12-27 | Review of step 9 (situations, push-back, final recording) | opus | 59 | 2 h 18 | 278k | approved after repairs; no accidental zero, the question stays in view, a stuck microphone solved |

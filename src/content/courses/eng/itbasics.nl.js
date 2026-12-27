@@ -1189,6 +1189,7 @@ export default {
         {
           "id": "shared",
           "title": "Gedeelde verantwoordelijkheid",
+          "model": { "id": "eng.itbasics.saas.shared", "after": 0 },
           "teach": [
             "Gedeelde verantwoordelijkheid (shared responsibility) is het principe dat de aanbieder en de klant elk een deel van de beveiliging en het beheer doen. Microsoft en Amazon publiceren daar tabellen voor.\n\nWat bij alle drie bij jou blijft: wie er mag inloggen, welke gegevens je erin zet, en of die kloppen. Een SaaS-aanbieder zorgt dat de dienst draait, maar niet dat een ontslagen medewerker het account kwijtraakt."
           ],
@@ -1418,6 +1419,7 @@ export default {
         {
           "id": "cost",
           "title": "Wat het kost",
+          "model": { "id": "eng.itbasics.backup.cost", "after": 0 },
           "teach": [
             "De twee kijken verschillende kanten op. RPO kijkt terug: hoeveel werk is weg. RTO kijkt vooruit: hoe lang staan we stil. Allebei kosten ze geld: een RPO van 15 minuten vraagt veel vaker back-ups of een live kopie; een RTO van 1 uur vraagt een reservesysteem dat klaarstaat.\n\nDe norm komt uit de business, niet uit IT: wat kost een uur verloren data, en wat kost een uur stilstand?"
           ],
@@ -1434,6 +1436,7 @@ export default {
         {
           "id": "rule",
           "title": "De 3-2-1-regel",
+          "model": { "id": "eng.itbasics.backup.rule", "after": 0 },
           "teach": [
             "Een veelgebruikte vuistregel is de 3-2-1-regel: 3 kopieën van je data, op 2 verschillende soorten opslag, waarvan 1 buiten het gebouw. Omdat ransomware ook back-ups versleutelt, voegen veel organisaties een kopie toe die niet aan te passen is: een immutable back-up, die zelfs een beheerder een tijd lang niet kan wissen of wijzigen.\n\nVoor OT geldt nog iets: ook de PLC-programma’s (de programma’s in de machinebesturing) en de instellingen van machines horen in de back-up."
           ],
@@ -1861,6 +1864,7 @@ export default {
         {
           "id": "oneplace",
           "title": "Elk gegeven op één plek",
+          "model": { "id": "eng.itbasics.tables.oneplace", "after": 0 },
           "teach": [
             "Waarom die omweg? Omdat je elk gegeven dan maar op één plek bewaart. Krijgt Pers 3 een nieuwe naam, dan pas je één rij aan in de tabel met machines, en alle 4.000 stilstanden van die pers kloppen meteen weer.\n\nIn Excel zou je 4.000 cellen moeten aanpassen, en er gaat er altijd één mis. Dit principe, elk gegeven op één plek, heet normaliseren (normalisation)."
           ],
@@ -2094,6 +2098,7 @@ export default {
         {
           "id": "join",
           "title": "JOIN: tabellen koppelen",
+          "model": { "id": "eng.itbasics.sql.join", "after": 0 },
           "teach": [
             "JOIN koppelt twee tabellen via een sleutel. SELECT m.naam, s.minuten FROM stilstanden s JOIN machines m ON s.machinenummer = m.machinenummer geeft bij elke stilstand de naam van de machine.\n\nEen JOIN laat standaard alleen rijen zien die in beide tabellen een match hebben. Staat een machine niet in de tabel met machines, dan verdwijnen de stilstanden van die machine stil uit het resultaat. Dat is een bekende bron van “waar zijn mijn minuten gebleven?”"
           ],
@@ -2154,16 +2159,16 @@ export default {
           "why": "Sum is Engels voor som: SUM telt de minuten van alle rijen bij elkaar op. COUNT telt hoeveel rijen er zijn, dus het aantal stops. AVG (average) geeft de gemiddelde duur van een stop. Met alleen SELECT zie je de losse minuten onder elkaar."
         },
         {
-          hint: 'Juist alle stilstanden van die ene machine zijn weg, niet zomaar een paar. Wat hebben die gemeen waar een JOIN naar kijkt?',
-          "q": "Een analist zet stilstanden en machinegegevens uit twee tabellen bij elkaar met een JOIN. In het resultaat ontbreken alle stilstanden van één machine. Wat is de waarschijnlijkste oorzaak?",
+          "hint": "De koppeling kijkt alleen naar het personeelsnummer. Wat moet er in de andere tabel staan?",
+          "q": "Een rapport koppelt stops met een JOIN aan de tabel met operators, op personeelsnummer. Bij elke stop is dat nummer ingevuld. Toch telt het rapport 40 minuten minder dan het stoplog. Welke stops ontbreken waarschijnlijk?",
           "options": [
-            "De database is vol en gooit de oudste rijen weg",
-            "De machine staat niet in de tabel met machines: geen match",
-            "JOIN toont standaard maximaal 1.000 rijen",
-            "De stilstanden van die machine zijn bij de JOIN samengevoegd tot één rij"
+            "De stops waarbij de reden niet is ingevuld",
+            "De stops van een uitzendkracht die niet in de operatortabel staat",
+            "De oudste stops, want een JOIN toont hooguit 1.000 rijen",
+            "De stops van operators met meerdere stops, want die worden samen één rij"
           ],
-          "answer": "De machine staat niet in de tabel met machines: geen match",
-          "why": "Een gewone JOIN zoekt bij elke stilstand de machine met hetzelfde nummer. Staat die machine niet in de andere tabel, dan valt de stilstand zonder melding weg. Met een LEFT JOIN blijven zulke rijen staan, met een leeg veld, en zie je wat er ontbreekt."
+          "answer": "De stops van een uitzendkracht die niet in de operatortabel staat",
+          "why": "Een gewone JOIN zoekt bij elke stop de operator met hetzelfde personeelsnummer. Staat die niet in de operatortabel, dan valt de stop zonder melding weg. Een lege reden maakt niet uit, want daar kijkt deze koppeling niet naar. Met een LEFT JOIN blijven zulke stops staan, met een leeg veld, en zie je wat er ontbreekt."
         },
         {
           "q": "Een analist wil de stilstanden van een heel jaar opvragen uit het productiesysteem (MES), waar de lijn op draait. IT geeft haar alleen een kopie van de database om te lezen. Wat is daar de beste reden voor?",
@@ -2492,6 +2497,7 @@ export default {
         {
           "id": "fanout",
           "title": "Fan-out: dubbel tellen",
+          "model": { "id": "eng.itbasics.datamodel.fanout", "after": 0 },
           "teach": [
             "Fan-out is de dubbeltelling die ontstaat als je twee “veel”-tabellen via dezelfde sleutel koppelt. Een order met 3 operators en 4 stilstanden geeft na het koppelen 12 rijen: elke stilstand staat er 3 keer in. Tel je de minuten op, dan zijn ze verdrievoudigd.\n\nHet resultaat ziet er geloofwaardig uit en geeft geen foutmelding. Je ziet het alleen als je het aantal rijen vóór en na het koppelen vergelijkt."
           ],
@@ -2790,6 +2796,7 @@ export default {
         {
           "id": "practice",
           "title": "Waar zit de vertraging?",
+          "model": { "id": "eng.itbasics.clientserver.practice", "after": 0 },
           "teach": [
             "Wat experts bespreken: dikke client of webapplicatie op de vloer. De webapplicatie is makkelijker te beheren, maar een dikke client kan soms lokaal doorwerken als het netwerk hapert.\n\nTypische fout: klachten over “het systeem is traag” zonder te weten welke laag. Scherpe vraag aan IT: “Is het traag in het scherm, op de applicatieserver of in de database, en hebben jullie daar metingen van?”"
           ],
@@ -3200,6 +3207,7 @@ export default {
         {
           "id": "queue",
           "title": "Synchroon, asynchroon en wachtrij",
+          "model": { "id": "eng.itbasics.integration.queue", "after": 0 },
           "teach": [
             "Een synchrone koppeling wacht op antwoord: het MES stuurt een melding en wacht tot het ERP “gelukt” zegt. Simpel, maar als het ERP traag of plat is, wacht het MES ook, en soms de operator.\n\nEen asynchrone koppeling wacht niet: het MES zet het bericht in een wachtrij (queue), een tussenopslag waar berichten op volgorde klaarstaan, en gaat door. De ontvanger haalt de berichten op zodra die weer kan. Ligt het ERP een uur plat, dan lopen de berichten daarna alsnog door."
           ],
@@ -3288,15 +3296,15 @@ export default {
       "said": "Wat de integratiespecialist zegt: “De retry is goed, maar de verwerking is niet idempotent. Elke haper is een dubbele boeking.”",
       "recall": [
         {
-          "q": "Het productiesysteem (MES) stuurt berichten niet rechtstreeks naar het bedrijfssysteem (ERP), maar zet ze in een wachtrij. Welk voordeel merkt de lijn daar in de praktijk van?",
+          "q": "Een operator meldt een pallet gereed in het productiesysteem (MES). Het scherm blijft draaien tot het bedrijfssysteem (ERP) antwoordt. Als het ERP traag is, wacht hij minuten. Welke verandering helpt hem het best?",
           "options": [
-            "De berichten komen daardoor sneller aan bij het ERP",
-            "Met een wachtrij hoef je de berichten niet meer te controleren",
-            "Het MES kan doorwerken als het ERP even plat ligt",
-            "De koppeling hoeft niet meer door IT te worden beheerd"
+            "Het MES elke melding na een paar seconden opnieuw laten sturen",
+            "Het MES pas laten melden als er tien pallets klaar zijn",
+            "Het MES elke melding in een wachtrij laten zetten",
+            "Het MES op een snellere server laten draaien"
           ],
-          "answer": "Het MES kan doorwerken als het ERP even plat ligt",
-          "why": "Een wachtrij werkt als een brievenbus. Het MES gooit zijn meldingen erin en gaat verder; het ERP haalt ze op zodra het weer werkt. Zonder wachtrij zou de lijn moeten wachten of raakt een melding kwijt. Controleren blijft nodig: een foute melding komt er net zo fout uit."
+          "answer": "Het MES elke melding in een wachtrij laten zetten",
+          "why": "Nu is de koppeling synchroon: het MES wacht op antwoord. Met een wachtrij ertussen zet het MES de melding klaar en kan de operator meteen verder; het ERP haalt die op zodra het kan. Opnieuw sturen maakt het ERP niet sneller en kan dubbel boeken. Een snellere MES-server helpt niet, want het wachten is op het ERP."
         },
         {
           "q": "Door een haper stuurt het productiesysteem (MES) dezelfde melding van 600 stuks twee keer naar het bedrijfssysteem (ERP). De leverancier zegt: “Geen zorgen, de koppeling is idempotent.” Wat staat er daarna in het ERP?",
@@ -3435,6 +3443,7 @@ export default {
         {
           "id": "version",
           "title": "Versienummers",
+          "model": { "id": "eng.itbasics.releases.version", "after": 0 },
           "teach": [
             "Een release is een nieuwe versie van software die wordt uitgebracht. Veel leveranciers nummeren volgens semantische versienummering (Semantic Versioning, semver.org): MAJOR.MINOR.PATCH, zoals 4.7.2.\n\nPATCH (de 2) gaat omhoog bij foutherstel. MINOR (de 7) bij nieuwe functies die het bestaande niet breken. MAJOR (de 4) bij wijzigingen die niet meer compatibel zijn: een koppeling of rapport kan dan stoppen. Niet elke leverancier houdt zich er strikt aan; lees altijd de release notes."
           ],
@@ -3468,6 +3477,7 @@ export default {
         {
           "id": "otap",
           "title": "OTAP: vier omgevingen",
+          "model": { "id": "eng.itbasics.releases.otap", "after": 0 },
           "teach": [
             "In Nederland heet de gangbare opzet OTAP: ontwikkeling, test, acceptatie, productie (in het Engels DTAP). Ontwikkeling is waar de software gebouwd wordt, test waar IT de software test, acceptatie waar gebruikers die controleren in een omgeving die op productie lijkt, en productie is waar de lijn op draait.\n\nVoor een MES betekent dat: een update gaat nooit rechtstreeks naar productie. Een acceptatieomgeving met echte orders en een gekoppelde test-ERP is geen luxe."
           ],
@@ -3523,16 +3533,16 @@ export default {
       "said": "Wat IT zegt: “Vijf-nul is een major. De API voor gereedmeldingen verandert, dus eerst de koppeling ombouwen in acceptatie. Niet vóór het hoogseizoen.”",
       "recall": [
         {
-          hint: 'Het versienummer heeft drie plekken met elk een eigen betekenis. Welke plek verandert hier?',
-          "q": "Een leverancier nummert zijn software met drie getallen: het eerste voor grote wijzigingen, het laatste voor de kleinste. Een update gaat van 3.2.4 naar 3.2.5. Wat verwacht je?",
+          "hint": "Kijk niet hoe groot de sprong is, maar welk van de drie getallen verandert.",
+          "q": "Jullie productiesysteem draait op versie 3.2.4. De leverancier biedt 3.2.19 aan en nummert volgens MAJOR.MINOR.PATCH. Een collega schrikt: vijftien versies ineens, dat breekt vast onze koppelingen. Wat zeg je?",
           "options": [
-            "Een wijziging waardoor koppelingen kunnen breken",
-            "Nieuwe functies voor de gebruikers",
-            "Herstel van fouten, verder niets nieuws",
-            "Een versie die opnieuw is geschreven"
+            "Klopt: hoe groter de sprong in het nummer, hoe meer er kan breken",
+            "Valt mee: er komen nieuwe functies bij en het oude blijft werken",
+            "Valt mee: er zijn fouten hersteld en het oude hoort te blijven werken",
+            "Klopt: zo’n sprong betekent dat het programma vanaf nul is herschreven"
           ],
-          "answer": "Herstel van fouten, verder niets nieuws",
-          "why": "Alleen het laatste getal verandert, en dat staat voor foutherstel (een patch). Nieuwe functies zie je aan het middelste getal en wijzigingen die iets kunnen breken aan het eerste. Deze afspraak heet semantische versienummering; lees toch de lijst met wijzigingen, want niet elke leverancier houdt zich eraan."
+          "answer": "Valt mee: er zijn fouten hersteld en het oude hoort te blijven werken",
+          "why": "Alleen het laatste getal verandert, en dat staat voor foutherstel (een patch). Vijftien keer foutherstel is nog steeds foutherstel. Nieuwe functies zie je aan het middelste getal, zoals bij 3.3.0, en wijzigingen die iets kunnen breken aan het eerste, zoals bij 4.0.0. Lees toch de lijst met wijzigingen, want niet elke leverancier houdt zich eraan."
         },
         {
           "q": "Jullie productiesysteem (MES) gaat naar versie 4.8.0. In de lijst met wijzigingen staat dat het veld qty_good voortaan quantity_good heet. Het ERP leest dat veld uit het MES. Wat doe je?",

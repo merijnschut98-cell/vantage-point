@@ -320,3 +320,19 @@ Only where he really has to choose. In plain Dutch, as they will be asked.
 38. (Review.) A turn is over when the back has come in, not when it is in the page: `busy()` of `twoSides` holds until then, and a second swipe, key or arrow tap within half a second of the back does nothing. Without it a fast second swipe went past "Wat er gebeurde", which is said nowhere else in that visit.
 39. (Review.) The questions of an "ask" step stand in the order of the front. The run stores them by letter, and by letter the stronger ones came first more often than not.
 40. (Review.) A closed option that is right carries `markRightOption`: a word and a sign beside the colour. The XP of a news item stands at the top of the back of its last question; the line at the end of the item can be under the fold.
+
+**From step 9: 1 to 6** (built, for step 10 and later)
+
+1. `situation.js` uses `reelPager` directly, one deck per scene: scene, question, model, end card. The push-back adds two question cards and a result card behind the end card, and `skip` steps over the end card. A card that has something to store before the way on has `el.vpGo`; the small arrow calls it and `beforeNext` calls it, so a swipe and the arrow are the same act. Ticks are stored by that act (it was the "Check" button), a coach's grade when it arrives.
+2. A rubric tick is a quiet toggle button (`.sit-rubric .btn`, `aria-pressed`), not the select-all body: `kindBody` grades, and the guard counts it as a question outside the card run.
+3. `dropEarlyTaps` on a whole card also drops its arrows. Put it on the part that turned (`.fc`) when the arrows did not move. A browser step that taps right after a turn waits for it.
+4. The final recording is two cards. While the take has turned card 1, `styles.css` hides the title, the instruction and the task (`.spoken-card:has(.fc-back)`), so the back starts at the top. `beforeNext` refuses while `voice.el` has `data-no-swipe`: after "said it out loud" the way on stays open during a new take.
+5. The phone's back asks once during a take on both screens (`recLeave`), as in a round; step 10 can use the same text.
+6. Tests of stored state were written against the old screens first, with the driver apart from the expectations (`tests/situationstored.test.js`). Do the same for the conversation.
+
+**From the review of step 9:**
+
+- Zero points are a choice: "Geen van deze" stands under the three points. Until something is chosen the way on is locked and hidden, so a swipe never stores (or overwrites) a score by accident.
+- The turned card shows what was asked, whole, above his answer; the last push-back card also shows his first reply, because the points are about both. On the turned recording card "De opdracht" in the bottom row opens the task.
+- "Nieuwe situatie" goes once he has pressed "Klaar", and a scene that arrives after he typed on is dropped.
+- A late error of an earlier recognizer must not reset the running one: compare with the one that is running (`rec === own`).
