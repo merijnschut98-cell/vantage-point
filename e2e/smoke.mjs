@@ -1684,13 +1684,17 @@ const openTalk = async () => {
   await page.locator('.convo-card:not(.target-card)').click();
   await page.locator(`${TALK} .talk-start`).click();
 };
+// A press as a hand does it: beside the middle, and not over at once. A click in the exact middle counts as a screen
+// reader's: then the next card waits for him.
+const byHand = (loc) => loc.click({ position: { x: 24, y: 14 }, delay: 40 });
+const EARLY = 600; // a button that has just come takes no tap in its first half second
 const speakTurn = async ({ key = false } = {}) => {
   const mic = page.locator(`${TALK} .mic`);
   await mic.waitFor({ timeout: 15000 });
-  await page.waitForTimeout(100);
+  await page.waitForTimeout(EARLY);
   await mic.click();
   await page.waitForTimeout(1100);
-  if (key) { await mic.focus(); await page.keyboard.press('Enter'); } else await mic.click();
+  if (key) { await mic.focus(); await page.keyboard.press('Enter'); } else await byHand(mic);
 };
 
 await step('live conversation: four turns as cards, then feedback with the dialogue', async () => {
@@ -1699,11 +1703,12 @@ await step('live conversation: four turns as cards, then feedback with the dialo
   // 1: by hand, the card turns to his words and the next line comes by itself
   await page.locator(`${TALK} .mic`).waitFor({ timeout: 15000 });
   if ((await talkTop()) !== 1) throw new Error('the first line is not on card 1');
+  await page.waitForTimeout(EARLY);
   await page.locator(`${TALK} .mic`).click();
   if ((await page.locator(`${TALK}[data-no-swipe]`).count()) !== 1) throw new Error('a running take can be swiped away');
   await page.waitForTimeout(1100);
   await shot('10-convo');
-  await page.locator(`${TALK} .mic`).click();
+  await byHand(page.locator(`${TALK} .mic`));
   await page.locator(`${TALK} .fc-back`).waitFor();
   if (!(await page.locator(`${TALK} .fc-back .fc-wrote`).textContent()).includes('bridge')) throw new Error('his words are not on the back');
   await page.waitForTimeout(900);
@@ -1769,8 +1774,36 @@ await step('live conversation: typed, a failed coach call asks again, closed ear
   if ((await rounds()) !== before) throw new Error('a closed conversation was stored');
 });
 
+await step('live conversation: the arrow during a take keeps his words; Stay on this card stops the way on', async () => {
+  await openTalk();
+  await speakTurn();
+  await onTop(2);
+  const mic = page.locator(`${TALK} .mic`);
+  await mic.waitFor({ timeout: 15000 });
+  await page.waitForTimeout(EARLY);
+  await mic.click();
+  await page.waitForTimeout(1100);
+  await page.locator(`${TALK} .reel-prev`).click();
+  await onTop(1);
+  await page.waitForTimeout(900);
+  await page.locator(`${TALK} .reel-next`).click();
+  await onTop(2);
+  if (!(await page.locator(`${TALK} .live`).textContent()).includes('bridge')) throw new Error('his words are gone');
+  await page.waitForTimeout(900);
+  await shot('10-convo-kept');
+  await byHand(page.locator(`${TALK} .talk-send-kept`));
+  await page.locator(`${TALK} .talk-stay`).click();
+  await page.locator(`${TALK} .talk-after`).getByText('Veeg verder', { exact: false }).waitFor({ timeout: 8000 });
+  await page.waitForTimeout(7000); // longer than reading his words takes
+  if ((await talkTop()) !== 2) throw new Error('it moved on all the same');
+  await page.getByRole('button', { name: 'Sluiten' }).click();
+  await page.locator('.convo-card:not(.target-card)').waitFor();
+});
+
 await step('live conversation: the phone back asks once during a take', async () => {
   await openTalk();
+  await page.locator(`${TALK} .mic`).waitFor({ timeout: 15000 });
+  await page.waitForTimeout(EARLY);
   await page.locator(`${TALK} .mic`).click();
   await page.evaluate(() => history.back());
   await page.locator('.screen.convo .rec-leave:not([hidden])').waitFor({ timeout: 5000 });
@@ -1852,6 +1885,7 @@ await step('finish while recording keeps the last answer', async () => {
   await onTop(2);
   const mic = page.locator(`${TALK} .mic`);
   await mic.waitFor({ timeout: 15000 });
+  await page.waitForTimeout(EARLY);
   await mic.click(); await page.waitForTimeout(1100);
   await page.locator(`${TALK} .talk-finish`).click();
   await seeCard(page, '.coach-card .scores', { timeout: 8000 });
