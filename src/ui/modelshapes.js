@@ -17,6 +17,7 @@ import * as people from './modelpeople.js';
 import * as plan from './modelplan.js';
 import * as talk from './modeltalk.js';
 import * as portfolio from './modelportfolio.js';
+import * as run from './modelrun.js';
 
 export { MAX_HEIGHT } from './modeldraw.js';
 
@@ -232,7 +233,7 @@ function blocks(m, L) {
   return [out, c + 90];
 }
 
-const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet, ...lean, ...world, ...quality, ...project, ...talk, ...plan, ...earth, ...climate, ...resources, ...people, ...portfolio };
+const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet, ...lean, ...world, ...quality, ...project, ...talk, ...plan, ...earth, ...climate, ...resources, ...people, ...run, ...portfolio };
 export const SHAPE_NAMES = Object.keys(SHAPES);
 
 // The plain tree of one card: [nodes, height]. The content check reads it without a browser.

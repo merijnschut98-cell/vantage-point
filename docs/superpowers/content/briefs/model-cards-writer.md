@@ -4,7 +4,7 @@
 2. In the micro lesson, in nl and en: `model: { id, after }`, `after` the number of the teach block (from 0) or `'example'`. Take the block after which everything on both sides of the card has been explained; a model explained over two blocks or two micro lessons comes after the last.
 3. Labels are the lesson's own words, the words its questions use too, in both languages. Read the lesson's questions before you name a part.
 4. The example on the back stands on its own: no "the plant" or "step 3" from a card he has not read yet.
-5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13) and `src/ui/modelquality.js` (quality, data below) and `src/ui/modelproject.js` (advice and stuck projects, data below) and `src/ui/modeltalk.js` (negotiating and leading outside your field, data below) and `src/ui/modelplan.js` (planning, data below) and `src/ui/modelearth.js`, `modelclimate.js`, `modelresources.js` and `modelpeople.js` (world.earth, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
+5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13) and `src/ui/modelquality.js` (quality, data below) and `src/ui/modelproject.js` (advice and stuck projects, data below) and `src/ui/modeltalk.js` (negotiating and leading outside your field, data below) and `src/ui/modelplan.js` (planning, data below) and `src/ui/modelrun.js` (running and closing a project, data below) and `src/ui/modelearth.js`, `modelclimate.js`, `modelresources.js` and `modelpeople.js` (world.earth, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
 6. Limits: 10 labels, 3 to 5 parts of 18 words, example 35, description 30. Write whole, plain sentences, never notes: since the compact card (26 December) three or four full parts and a full example fit at 360 px without scrolling.
 7. `by` with a `source` you opened, or `own: true`. A disputed maker or a much misread model: say so on the card.
 8. `seeModel` passes the checker but shows nothing yet; do not use it until the line "Model: ..." is built.
@@ -72,6 +72,26 @@ Numbers are written with a comma in Dutch and a point in English by the shape it
 | `overload` | Hours a week, the part above the line in colour | `hours` (at most 5), `available`; `unit`, `week`, `line`, `over` L | `pm.plan.capacity.histogram` |
 | `horizon` | Four small packages near, two rough blocks far | `near`, `pack`, `moment`, `far`, `rough` L; `blocks` (2 L) | `pm.plan.control.rolling` |
 | `fivefold` | One risk, five boxes around it | `ways` (5 of { `name`, `does` L }, clockwise from the top) | `pm.plan.riskvalue.respons` |
+
+## Data of the shapes in `modelrun.js`
+
+`L` is a pair `{ nl, en }`. Counts, sums, the median and the effect are worked out by the shape.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `mesh` | Two teams, a line for every pair | `teams` (2 sizes, 2 to 6); `people`, `lines`, `formula` L | `pm.run.workstreams.split` |
+| `earned` | Planned, earned and spent over time, SPI and CPI below | `weeks`, `now`; `pv` (weeks + 1), `ev`, `ac` (now + 1), from 0 and never falling, `ev` the lowest; `y`, `x`, `today`, `planned`, `earned`, `spent`, `behind`, `over` L | `pm.run.earned.read` |
+| `road` | A road with two edges, the forecast crosses one | `tolerance`, `path` (inside), `forecast` (outside); `edge`, `plan`, `now`, `forecastName`, `report`, `board` L | `pm.run.exception.eac` |
+| `transplant` | A tree dug loose, then moved; members apart, then at one table | `members` (2 to 6); `dig`, `move`, `talk`, `then` L | `pm.run.steerco.nemawashi` |
+| `cart` | A cart with its load and parcels on top | `parcels` (2 to 5); `agreed`, `added`, `nobody` L | `pm.run.scope.goal` |
+| `boat` | A cloud that may rain, a boat with water in it | `happens` L; `sides` (2 of { `name`, `when`, `list` L }) | `pm.run.issues.log` |
+| `room` | One room, boards on three walls | `walls` (3 L: goal, plan, problems); `name` L | `pm.run.tiers.feedback` |
+| `runchart` | Weekly dots, the median of the baseline, the run after the change | `before`, `after` (at least 6, all under the median); `baseline`, `changed`, `median`, `row`, `shift`, `time` L | `pm.close.runchart.limits` |
+| `doubleloop` | Three boxes, a short and a long way back | `rule`, `action`, `result`, `single`, `double` L | `pm.close.lessonbank.loops` |
+| `did` | Two lines and where yours would have ended without the project | `yours`, `other` ([before, after]; both fall, yours more); `mine`, `theirs`, `without`, `before`, `after`, `effect` L | `pm.close.attribution.did` |
+| `sunk` | Paid money under water, two equal choices ahead | `spent`, `gone`, `today`, `choose` L; `ways` (2 L) | `pm.close.stop.money` |
+| `fourl` | Four boxes, a word and what goes in it | `boxes` (4 of { `word`, `ask` L }) | `pm.close.formats.tension` |
+| `nps` | The scale from 0 to 10 in three groups, the sum below | `scale`, `sum` L; `groups` (3 of { `from`, `to`, `name` L }: 0-6, 7-8, 9-10) | `pm.close.evaluation.limits` |
 
 ## Data of the shapes in `modelproject.js`
 

@@ -10,7 +10,7 @@ There are two primers. Use a separate Gemini chat for each.
 
 1. Open a new Gemini chat and paste **primer 1**. You do not need the wolf picture. Optional: attach [one earlier painting](../../specs/look-and-feel/scenes/eng.process.scheduling.jpg), so the style stays the same.
 2. Wait for "Ready".
-3. Send the requests of one set, one at a time. **Next: the 13 subject cards, then the 2 pictures of World knowledge, then world.money, then world.earth, then perf.data.**
+3. Send the requests of one set, one at a time. **Next: the 13 subject cards, then the 2 pictures of World knowledge, then world.money, then world.how, then world.earth, then perf.data.**
 4. Send me the pictures. The order does not matter.
 
 **Pictures of Ken** (none needed now): use **primer 2** in its own chat, with [wolf-sit.png](../../specs/look-and-feel/wolf-sit.png) attached.
@@ -20,6 +20,7 @@ There are two primers. Use a separate Gemini chat for each.
 | **Subject cards (next)** | 13 |
 | World knowledge: header and round picture | 2 |
 | world.money (live now) | 16 |
+| world.how (live now) | 16 |
 | world.earth (coming in the next update) | 16 |
 | perf.data | 8 |
 | perf.kpis | 16 |
@@ -114,6 +115,27 @@ Check the round picture by making it very small: it must still read as a globe.
 | tariffs | A wide river harbour in morning mist, stacked containers in muted colours, a single striped barrier arm half raised on the quay. |
 | shocks | A very large container ship lying crosswise in a narrow desert canal, small boats waiting behind it, warm evening light. |
 | geo | One narrow stone bridge as the only way between two cliffs, a lit workshop with a round silver wafer on a bench in the foreground. |
+
+### world.how (16 lessons)
+
+| Lesson | Request |
+|---|---|
+| burn | A modern kitchen stove at dusk. Near the centre a frying pan of oil is covered completely by a flat metal baking tray, a last thin wisp of smoke escaping at one edge, the hob dark and switched off. Soft light from a side window. Palette: slate, warm grey and dull copper. No flames. |
+| convert | A bicycle standing upside down on a workshop floor, its front wheel still spinning, a small bottle dynamo pressed against the tyre and the headlamp glowing. The wheel and lamp sit near the centre. Dim room, one high window, the lamp the warmest light. Palette: slate, warm grey and dull amber. No battery, no cables to a socket. |
+| density | A bright vehicle workshop. Near the centre two things stand side by side on the floor for comparison: a flat, thick, heavy battery pack on a low pallet, and a much bulkier rack of long rounded hydrogen pressure tanks. A bare lorry chassis waits softly behind. Cool daylight from roof windows. Palette: slate, grey-green and warm grey. No flames. |
+| heatclaim | A modern forklift parked at the open door of a warehouse, a few clear drops and a small puddle of water under its rear. Far behind, across flat land, an industrial plant with pipes and tanks in pale haze. The forklift stays near the centre. Early morning light. Palette: grey-green, slate and dull ochre. No exhaust smoke from the forklift. |
+| sky | A single broad green hill beside the sea. Moist air arrives from the water and climbs the slope, forming a cloud that thickens over the hilltop and drops rain on the seaward side, while the land behind lies clear and sunlit. The hill sits near the centre. Palette: slate, grey-green and warm grey. No lightning. |
+| forecast | A modern weather radar: a tall slender tower with a white round dome, standing near the centre in flat open fields. A dark band of rain clouds with grey rain streaks approaches from one side, the other side still in late afternoon sun. Palette: slate, warm grey and muted green. No beams or rings drawn in the sky. |
+| chaos | A small clear stream seen from a low bridge. Near the centre a cluster of five white paper boats sets off almost touching; further downstream they have drifted far apart, one caught in an eddy, one by the reeds, one well ahead. Soft overcast light. Palette: grey-green, slate and warm off-white. No waterfall. |
+| climate | A white louvred wooden weather screen on legs, standing on a mown grass plot near the centre, a simple metal rain gauge beside it. Behind it old broad trees and a wide, changeable sky, gentle afternoon light, the feeling of a place measured for many years. Palette: grey-green, warm grey and slate. No storm, no drought. |
+| body | A teaching model on a wooden stand on a quiet classroom table: a heart set between two lungs, its two halves in two muted tones, a few branching tubes joining them. It stands near the centre in soft window light. Palette: dull rose, slate blue and warm grey. No torso, no head, no labels. |
+| recover | A small bedroom on a bright morning after a night's work: a thick dark curtain drawn almost closed, one narrow blade of daylight across the floor, the bed near the centre with its cover turned back, a set of keys and a lunch box on a chair. Palette: slate blue, warm grey and pale ochre. No alarm clock. |
+| germs | A laboratory bench with one round glass culture dish near the centre, seen at an angle: a lawn of small pale bacterial colonies, a little white paper disc in the middle with a clear ring around it, and two stubborn colonies growing inside that ring. Cool side light. Palette: warm grey, dull ochre and slate. No microscope. |
+| claims | A wooden changing-room bench with a modern sports watch near the centre, its screen blank. Around it, very tidily arranged: a foam roller, a rolled stretching mat, a water bottle and clean boots, as if belonging to someone careful. Soft light from a high window. Palette: slate, grey-green and warm grey. No bandages. |
+| web | A windowsill at blue hour: a blank-screened phone lying beside a small home router near the centre, one cable running from the router out past the window frame. Far outside, a long low data centre with a few small lights. Palette: slate blue, warm grey and soft amber. No drawn wireless waves. |
+| gps | A narrow old-town street between tall brick walls, opening at its far end onto a bright square. In the foreground near the centre a phone clamped on a bicycle handlebar, its screen a plain pale map shape with one round dot and no names. Only a thin strip of sky above. Palette: brick brown, slate and warm grey. |
+| chips | A large, closed, box-shaped lithography machine filling the middle of a spotless cleanroom, smooth pale panels, thick pipes and cable ducts, a perforated floor and rows of ceiling filters. The whole room is bathed in soft yellow cleanroom light. Palette: dull yellow, warm grey and slate. No visible laser beam. |
+| ai | A modern office desk by a window: an open laptop showing only soft grey bars in place of text, and beside it near the centre a thick printed report with blank grey lines, a wooden ruler held under one line and a pencil ready. Calm daylight. Palette: slate, warm grey and muted green. No robot. |
 
 ### world.earth (16 lessons)
 

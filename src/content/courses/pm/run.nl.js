@@ -32,7 +32,7 @@ export default {
           pictures: [
             {
               id: 'pm.run.status.rag',
-              alt: 'Tabel van de drie RAG-kleuren en wat ze betekenen: groen op koers, oranje risico dat het team zelf kan herstellen, rood mislukt tenzij de stuurgroep ingrijpt.',
+              alt: 'Tabel van de drie RAG-kleuren en wat ze betekenen: groen op koers, oranje risico dat het team zelf kan herstellen, rood we halen het niet, tenzij de stuurgroep ingrijpt.',
             },
           ],
           ask: ['r0', 'c0'],
@@ -249,6 +249,7 @@ export default {
             kind: 'worked',
             text: 'Je bent junior Lean-consultant bij een zuivelfabriek, in een project om omsteltijden te verkorten. De stuurgroep is dinsdag, met de plantmanager als sponsor, de productiemanager, de onderhoudsmanager en de controller.\n\nDonderdag ervoor: je maakt een A3-statusrapport. Links: omsteltijd van 95 naar 70 minuten, doel 50. Rechts: één besluit, een extra monteur voor drie maanden.\n\nVrijdag: vier gesprekken van een kwartier. De controller wil weten wat het kost; je zet het bedrag erbij. De onderhoudsmanager vreest dat de monteur daarna weer verdwijnt; je voegt toe dat het na drie maanden opnieuw bekeken wordt.\n\nDinsdag staat het besluit bovenaan. Het is na twaalf minuten genomen.',
           },
+          model: { id: 'pm.run.steerco.nemawashi', after: 1 },
           ask: ['r0'],
         },
         {
@@ -398,12 +399,6 @@ export default {
             'Denk aan het breien van een sjaal voor een deadline. Tot nu toe had je een bepaalde lengte moeten breien, er is een kortere lengte echt af, en je hebt al meer wol verbruikt dan dat stuk nodig had. Wat gepland was, wat echt af is en wat het kostte zijn drie aparte dingen.',
             'Denk aan een bakker die per uur vijftig broden hoort te bakken. Bakt hij er veertig, dan loopt hij achter. Kosten die broden meer meel dan verwacht, dan is het duurder. Twee verhoudingen, twee verschillende vragen.',
           ],
-          pictures: [
-            {
-              id: 'pm.run.earned.indices',
-              alt: 'Tabel van de twee indices: SPI is EV gedeeld door PV, CPI is EV gedeeld door AC, en onder 1 loop je achter of kost het meer.',
-            },
-          ],
           ask: ['r0', 'r1', 'c0'],
         },
         {
@@ -421,6 +416,7 @@ export default {
             'Denk aan een fietscomputer. De snelheid zegt hoe hard je rijdt, de hartslag zegt wat het je kost. Je kunt snel en uitgeput zijn, of langzaam en ontspannen. Eén scherm zegt niet welke van de twee afwijkt.',
             'Denk aan een student die altijd te laat inleverde, maar uiteindelijk alle opdrachten gemaakt heeft. Aan het eind staat bij elke opdracht een vinkje. Dat vinkje zegt niets over de datum waarop hij inleverde.',
           ],
+          model: { id: 'pm.run.earned.read', after: 1 },
           ask: ['r2', 'c1', 'c2'],
         },
         {
@@ -624,12 +620,6 @@ export default {
             'Denk aan een kind dat zelf mag kiezen wat het koopt voor een tientje zakgeld, maar bij een grote aankoop eerst vraagt. De ouders hoeven niet elke snoepaankoop te zien. De stuurgroep werkt zo met de projectleider.',
             'Denk aan een budget voor het schoolreisje: een bedrag met wat marge erboven. Blijf je daarbinnen, dan regelt de leerkracht het zelf. Ga je erover, dan moet de directeur akkoord geven. Die marge is de tolerantie.',
           ],
-          pictures: [
-            {
-              id: 'pm.run.exception.cascade',
-              alt: 'Stroomschema van toleranties van het management boven het project, via de stuurgroep per fase, naar de projectleider per werkpakket.',
-            },
-          ],
           ask: ['r2', 'c0', 'c1'],
         },
         {
@@ -647,6 +637,7 @@ export default {
             'Denk aan een tankbeurt: je ziet de brandstofmeter nog op de helft staan, maar je rekent uit dat je er niet meer mee thuiskomt. Dan tank je nu, niet pas als de motor stopt.',
             'Denk aan een taxameter. Hij rekent per kilometer al meer dan de offerte zei. Blijft dat tarief zo doorlopen, dan kun je de eindprijs uitrekenen lang voordat je er bent.',
           ],
+          model: { id: 'pm.run.exception.eac', after: 1 },
           ask: ['r0', 'c2'],
         },
         {
@@ -868,6 +859,7 @@ export default {
             'Denk aan een boodschappenbriefje. Staat erop wat je voor het avondeten nodig hebt, dan zie je meteen dat een bak ijs er niet bij hoort. Zonder briefje koop je alles wat je tegenkomt. De doelzin is dat briefje.',
             'Denk aan een incheckbalie op een luchthaven. Een raamplaats regelt de medewerker zelf; voor een extra zware koffer roept ze een leidinggevende, die weet wat het kost. Zo is de prijs bekend en loopt de rij niet vast.',
           ],
+          model: { id: 'pm.run.scope.goal', after: 1 },
           ask: ['r1'],
         },
         {
@@ -2022,6 +2014,7 @@ export default {
             'Denk aan een theaterproductie met een decorploeg, een lichtploeg en de acteurs. Elke groep werkt snel in zijn eigen hoek. Het misgaat waar de lichtploeg moet wachten tot het decor klaar is: op de overdracht.',
             'Denk aan gasten op een feest die elk alle andere gasten willen begroeten. Met een paar gasten is dat zo gebeurd. Naarmate het feest groeit, nemen de begroetingen veel sneller toe dan de gasten, en gaat een groot deel van de avond op aan begroeten.',
           ],
+          model: { id: 'pm.run.workstreams.split', after: 1 },
           ask: ['r0', 'c0'],
         },
         {
@@ -2257,6 +2250,7 @@ export default {
             'Denk aan een klussenlijst op de koelkast: wat, wie, voor wanneer. Elke zaterdag loop je hem samen langs. Zo blijft het kapotte kraantje niet maanden liggen omdat iedereen denkt dat een ander het doet.',
             'Denk aan een straat waar de lantaarnpaal kapot is. Als iedere buurman denkt dat een ander het meldt, gebeurt er niks. Wijst de buurtvereniging één persoon aan, dan is het binnen een dag geregeld.',
           ],
+          model: { id: 'pm.run.issues.log', after: 1 },
           ask: ['r1', 'c1'],
         },
         {
@@ -2630,6 +2624,7 @@ export default {
             'Denk aan een ideeënbus voor personeel. Hoor je nooit iets terug, ook geen “dit doen we niet”, dan doe je geen suggesties meer. Een antwoord met een reden, ook een nee, houdt de ideeën op gang.',
             'Denk aan een kind dat iets kapotmaakt en een uitbrander krijgt. De volgende keer verstopt het de scherven. Reageert de ouder rustig, dan komt het kind de volgende keer meteen zeggen dat er iets stuk is.',
           ],
+          model: { id: 'pm.run.tiers.feedback', after: 1 },
           ask: ['r1', 'r2', 'c1'],
         },
       ],

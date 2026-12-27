@@ -1,9 +1,8 @@
 // Pictures of the Close module (v18 G2, in the pm.close pass). Plain data, drawn by
 // src/ui/picture.js; every label is { nl, en } and occurs in the text of the lesson
-// that shows it (tests/picture.test.js). Seven static structures: a table of the run chart
-// rules, a flow of the difference-in-differences steps, a table of retention rules, a
-// tree of what to do with an open risk, a flow of the five retrospective phases, a table
-// of a sign-off page and the NPS table. The film
+// that shows it (tests/picture.test.js). Four static structures: a table of the run chart
+// rules, a table of retention rules, a tree of what to do with an open risk and a table
+// of a sign-off page. The film
 // of pm.close.results stays as it is; nothing is replaced.
 const L = (en, nl) => ({ en, nl });
 
@@ -16,16 +15,6 @@ export default {
       [L('Shift', 'Verschuiving'), L('six or more points in a row on the same side of the median', 'zes of meer punten op rij aan dezelfde kant van de mediaan')],
       [L('Trend', 'Trend'), L('five or more points in a row that all rise or all fall', 'vijf of meer punten op rij die allemaal stijgen of allemaal dalen')],
       [L('Astronomical point', 'Uitschieter'), L('a point so clearly different that everyone looking at the chart agrees', 'een punt dat zo duidelijk afwijkt dat iedereen die naar de grafiek kijkt het ermee eens is')],
-    ],
-  },
-
-  // pm.close.attribution: the three steps of difference-in-differences
-  'pm.close.attribution.did': {
-    kind: 'flow',
-    steps: [
-      { label: L('the change on your line', 'de verandering op jouw lijn') },
-      { label: L('the change on a comparable line without the project', 'de verandering op een vergelijkbare lijn zonder project') },
-      { label: L('the difference between the two', 'het verschil tussen die twee'), note: L('your estimated effect', 'je geschatte effect') },
     ],
   },
 
@@ -61,28 +50,5 @@ export default {
         { label: L('does it go to the line’s risk register, with an owner', 'gaat het naar het risicoregister van de lijn, met een eigenaar') },
       ],
     },
-  },
-
-  // pm.close.formats: the five phases and their minutes in a 90-minute retrospective
-  'pm.close.formats.phases': {
-    kind: 'flow',
-    steps: [
-      { label: L('set the stage', 'de toon zetten'), note: L('10', '10') },
-      { label: L('gather data', 'gegevens verzamelen'), note: L('25', '25') },
-      { label: L('generate insights', 'inzichten zoeken'), note: L('25', '25') },
-      { label: L('decide what to do', 'besluiten wat je gaat doen'), note: L('20', '20') },
-      { label: L('close the retrospective', 'afsluiten'), note: L('10', '10') },
-    ],
-  },
-
-  // pm.close.evaluation: the three groups of the Net Promoter Score
-  'pm.close.evaluation.nps': {
-    kind: 'table',
-    head: [L('Score', 'Score'), L('NPS', 'NPS')],
-    rows: [
-      [L('9 or 10', '9 of 10'), L('promoter', 'promotor')],
-      [L('7 or 8', '7 of 8'), L('passive', 'passief')],
-      [L('0 to 6', '0 tot en met 6'), L('detractor', 'criticus')],
-    ],
   },
 };
