@@ -1247,7 +1247,7 @@ export default {
       said: 'What engineers say: “Forty-three percent wire to water and fifty percent more head than anyone needs. That pump house is a heater.”',
       recall: [
         {
-          q: 'A supplier gives three efficiencies for a pump system: the variable speed drive manages 95%, the motor 90% and the pump 60%. About how much of the electricity from the socket ends up in the water?',
+          q: 'A supplier gives three efficiencies for a pump system: the variable speed drive manages 95%, the motor 90% and the pump 60%. About how much of the electricity is turned into pressure and flow of the water?',
           hint: 'Imagine feeding 100 units of electricity in and follow them through each part.',
           options: ['About 82%: the average of the three efficiencies', 'About 60%: the efficiency of the weakest link', 'About 51%: the three efficiencies multiplied together', 'About 45%: 100% minus the three losses added up'],
           answer: 'About 51%: the three efficiencies multiplied together',
@@ -1432,7 +1432,7 @@ export default {
           why: 'The heat has to pass three layers: water, metal and sauce. The slowest one sets the pace. Water and metal let heat through easily; the sluggish layer of sauce against the wall does not. So better mixing on that side helps most. How well all the layers together pass heat is called the U-value.',
         },
         {
-          q: 'Heat moves in three ways, and one number says how well a whole wall lets heat through. Which example or explanation belongs to each word?',
+          q: 'You talk with a heating engineer about heat loss. Which example or explanation belongs to each word?',
           kind: 'match',
           pairs: [
             ['Conduction', 'A steel spoon in hot soup gets hot at the top as well'],
@@ -1583,8 +1583,8 @@ export default {
         },
         {
           q: 'A cooler cools milk with cold water that flows against the milk. After maintenance the water hoses are swapped: the water now flows the same way as the milk. Everything else is the same. What do you notice?',
-          options: ['The milk comes out just as cold, because the wall is still the same size', 'The milk comes out warmer, because near the end little difference is left', 'The milk comes out colder, because the coldest water now meets the hottest milk', 'The milk comes out just as cold, because the same amount of water flows past'],
-          answer: 'The milk comes out warmer, because near the end little difference is left',
+          options: ['The milk comes out just as cold, because the wall is still the same size', 'The milk comes out warmer, because near the end little temperature difference is left', 'The milk comes out colder, because the coldest water now meets the hottest milk', 'The milk comes out just as cold, because the same amount of water flows past'],
+          answer: 'The milk comes out warmer, because near the end little temperature difference is left',
           why: 'Heat passes as long as there is a difference. If milk and water flow the same way, the difference is large at first and then almost gone: the last part of the wall does little. If the water flows against the milk, the milk meets the coldest water at the very end. So swap the hoses back.',
         },
         {

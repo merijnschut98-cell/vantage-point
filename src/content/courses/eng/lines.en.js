@@ -2044,8 +2044,8 @@ export default {
       recall: [
         {
           hint: 'Take a round number, such as 100 faults last month, and work out what reaches the customer.',
-          q: 'Because of a worn fixture, a line makes twice as many faulty products this month as last month. The check still catches 90 percent of the faults. What does the customer get now, compared with last month?',
-          options: ['Just as many faulty products, because the check still works as well', 'Ten percent more faulty products, because that share slips through', 'Twice as many faulty products, because the same share slips through', 'Four times as many faulty products, as the missed share doubles too'],
+          q: 'Because of a worn fixture, a line makes twice as many faulty products this month as last month. The check still catches 90 percent of them. What does the customer get now, compared with last month?',
+          options: ['Just as many faulty products, because the check works just as well as before', 'Ten percent more faulty products, because that share slips through', 'Twice as many faulty products, because the same share slips through', 'Four times as many faulty products, as the missed share doubles too'],
           answer: 'Twice as many faulty products, because the same share slips through',
           why: 'Out of every ten faults, one slips through. If there were 100 last month, the customer got 10. Now there are 200 and he gets 20. A check holds back a fixed share, not a fixed number. If you want fewer faults at the customer, replace the fixture as well. Faults that reach the customer are called escapes.',
         },

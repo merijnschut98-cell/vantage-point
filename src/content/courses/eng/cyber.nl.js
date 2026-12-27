@@ -1487,7 +1487,7 @@ export default {
           "why": "De norm stelt zeven soorten eisen, en elke soort heeft een eigen doel. Dat de cel blijft draaien, helpt niet als iemand de recepten kopieert. Het gat bij geheimhouding vraagt dus een eigen maatregel, zoals versleutelen of minder mensen toegang geven."
         },
         {
-          "q": "De norm IEC 62443 kent beveiligingsniveaus van 1 (tegen vergissingen) tot 4 (tegen de zwaarste aanvallers). Een ontslagen chauffeur wil wraak. Hij probeert op het fabrieksnetwerk te komen met een wachtwoord dat hij nog kent. Van machinebesturing weet hij niets. Welk niveau houdt juist zo iemand tegen?",
+          "q": "De norm IEC 62443 kent beveiligingsniveaus van 1 (tegen vergissingen) tot 4 (tegen de zwaarste aanvallers). Een ontslagen chauffeur wil wraak. Hij probeert op het fabrieksnetwerk te komen met een wachtwoord dat hij nog kent. Van machinebesturing weet hij niets. Wat is het laagste niveau dat bedoeld is om zo iemand tegen te houden?",
           "options": [
             "Niveau 2: hij wil bewust kwaad, met eenvoudige middelen",
             "Niveau 4: hij heeft een sterke reden om door te zetten",
@@ -2676,7 +2676,7 @@ export default {
           "why": "Een significant incident veroorzaakt of kan ernstige verstoring of financieel verlies veroorzaken. Een geblokkeerde phishingmail of een wachtwoordreset is routine."
         },
         {
-          "q": "Een elektronicafabriek heeft een ernstig cyberincident en moet dat melden volgens de Cyberbeveiligingswet. Welke melding past bij welk moment?",
+          "q": "Een elektronicafabriek heeft een ernstig cyberincident en moet dat melden volgens de Cyberbeveiligingswet, de Nederlandse uitwerking van de Europese NIS2-regels. Welke melding past bij welk moment?",
           "kind": "match",
           "pairs": [
             [
@@ -2689,11 +2689,11 @@ export default {
             ],
             [
               "Eindrapport",
-              "Vier weken later is alles hersteld en de oorzaak bekend"
+              "Binnen een maand is alles hersteld en is de oorzaak bekend"
             ],
             [
               "Voortgangsrapport",
-              "De maand is om, maar de aanvaller zit nog in het netwerk"
+              "Een maand na je tweede melding zit de aanvaller nog in het netwerk"
             ]
           ],
           "why": "In het begin weet je weinig, dus de eerste melding is alleen een waarschuwing. Na drie dagen kun je iets zeggen over ernst en gevolgen, en na een maand meestal over de oorzaak. Is het dan nog niet voorbij, dan meld je hoe het ervoor staat; het eindrapport volgt later."

@@ -2044,7 +2044,7 @@ export default {
       recall: [
         {
           hint: 'Neem een rond getal, zoals 100 fouten vorige maand, en reken door wat er bij de klant komt.',
-          q: 'Door een versleten mal maakt een lijn deze maand twee keer zoveel foute producten als vorige maand. De controle vangt nog steeds 90 procent van de fouten. Wat krijgt de klant nu, vergeleken met vorige maand?',
+          q: 'Door een versleten mal maakt een lijn deze maand twee keer zoveel foute producten als vorige maand. De controle haalt er nog steeds 90 procent uit. Wat krijgt de klant nu, vergeleken met vorige maand?',
           options: ['Evenveel foute producten, want de controle werkt nog net zo goed', 'Tien procent meer foute producten, want dat deel glipt erdoor', 'Twee keer zoveel foute producten, want hetzelfde deel glipt erdoor', 'Vier keer zoveel foute producten, want ook het gemiste deel verdubbelt'],
           answer: 'Twee keer zoveel foute producten, want hetzelfde deel glipt erdoor',
           why: 'Van elke tien fouten glipt er één door. Waren het er vorige maand 100, dan kreeg de klant er 10. Nu zijn het er 200 en krijgt hij er 20. Een controle houdt een vast deel tegen, geen vast aantal. Wil je minder fouten bij de klant, vervang dan ook de mal. Fouten die de klant bereiken heten escapes.',

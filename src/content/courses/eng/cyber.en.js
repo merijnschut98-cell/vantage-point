@@ -1487,7 +1487,7 @@ export default {
           "why": "The standard sets seven kinds of requirements, and each kind has its own target. That the cell keeps running does not help if someone copies the recipes. So the gap in secrecy needs its own measure, such as encryption or giving fewer people access."
         },
         {
-          "q": "The IEC 62443 standard has security levels from 1 (against mistakes) to 4 (against the heaviest attackers). A dismissed driver wants revenge. He tries to get into the plant network with a password he still remembers. He knows nothing about machine controls. Which level is meant for someone like him?",
+          "q": "The IEC 62443 standard has security levels from 1 (against mistakes) to 4 (against the heaviest attackers). A dismissed driver wants revenge. He tries to get into the plant network with a password he still remembers. He knows nothing about machine controls. What is the lowest level that is meant to stop someone like him?",
           "options": [
             "Level 2: he means harm, and his means are simple",
             "Level 4: he has a strong reason to keep on trying",
@@ -2676,7 +2676,7 @@ export default {
           "why": "A significant incident causes or can cause severe disruption or financial loss. A blocked phishing email or a password reset is routine."
         },
         {
-          "q": "An electronics plant has a serious cyber incident and must report it under the Cybersecurity Act. Which report fits which moment?",
+          "q": "An electronics plant has a serious cyber incident and must report it under the Dutch Cybersecurity Act, the Dutch version of the European NIS2 rules. Which report fits which moment?",
           "kind": "match",
           "pairs": [
             [
@@ -2689,11 +2689,11 @@ export default {
             ],
             [
               "Final report",
-              "Four weeks later all is restored and the cause is known"
+              "Within a month everything is restored and the cause is known"
             ],
             [
               "Progress report",
-              "The month is up, but the attacker is still in the network"
+              "A month after your second report the attacker is still in the network"
             ]
           ],
           "why": "At the start you know little, so the first report is only a warning. After three days you can say something about severity and impact, and after a month usually about the cause. If it is not over by then, you report where things stand; the final report follows later."
