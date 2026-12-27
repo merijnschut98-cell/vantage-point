@@ -3019,6 +3019,8 @@ await step('skills used in real life: chips on the reflection, counts on the wee
   await shot('55-reflect-skills');
   // A mis-tap is put right: back to the front, another number, the skills stay.
   await page.locator('.rw-reflect .turn-change').click();
+  await page.locator('.rw-reflect .fc-front .rate-btn').first().waitFor();
+  await page.waitForTimeout(600); // a tap during the turn is dropped
   await page.locator('.rw-reflect .fc-front .rate-btn').nth(4).click();
   await page.locator('.rw-reflect .fc-back .fc-title', { hasText: '5 van 5' }).waitFor();
   if (await page.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')).events.find((e) => e.id === 'sk1').reflection.rating) !== 5) throw new Error('the change was not stored');
