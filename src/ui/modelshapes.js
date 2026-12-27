@@ -26,6 +26,8 @@ import * as run from './modelrun.js';
 import * as devops from './modeldevops.js';
 import * as ot from './modelot.js';
 import * as agile from './modelagile.js';
+import * as secure from './modelsecure.js';
+import * as shop from './modelshop.js';
 import { targets, verdict, voices, wander, loss, runs, gaugesplit, guard, mixing, cusum, ewma, probplot, ocap } from './modelspc.js';
 
 export { MAX_HEIGHT } from './modeldraw.js';
@@ -242,7 +244,7 @@ function blocks(m, L) {
   return [out, c + 90];
 }
 
-const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet, ...lean, ...world, ...quality, ...project, ...talk, ...plan, ...earth, ...climate, ...resources, ...people, targets, verdict, voices, wander, loss, runs, gaugesplit, guard, mixing, cusum, ewma, probplot, ocap, ...agile, ...run, ...devops, ...it, ...rel, ...portfolio, costpile: cost.costpile, drivers: cost.drivers, doubling: cost.doubling, breakeven: cost.breakeven, twoways: cost.twoways, whale: cost.whale, deathspiral: cost.deathspiral, cashline: cost.cashline, discount: cost.discount, qualitycost: cost.qualitycost, boxscore: cost.boxscore, costbridge: cost.costbridge, pyramid: ot.pyramid, netlayers: ot.netlayers, nested: ot.nested, tasksite: ot.tasksite, twoway: ot.twoway, deadband: ot.deadband, nodetree: ot.nodetree, pubsub: ot.pubsub, spaghetti: ot.spaghetti, itot: ot.itot, ...plant, regimes, moody, pipesizes, duty, affinity, npsh, wirewater, threeways, exchange };
+const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet, ...lean, ...world, ...quality, ...project, ...talk, ...plan, ...earth, ...climate, ...resources, ...people, targets, verdict, voices, wander, loss, runs, gaugesplit, guard, mixing, cusum, ewma, probplot, ocap, ...agile, ...run, ...devops, ...it, ...rel, ...portfolio, costpile: cost.costpile, drivers: cost.drivers, doubling: cost.doubling, breakeven: cost.breakeven, twoways: cost.twoways, whale: cost.whale, deathspiral: cost.deathspiral, cashline: cost.cashline, discount: cost.discount, qualitycost: cost.qualitycost, boxscore: cost.boxscore, costbridge: cost.costbridge, pyramid: ot.pyramid, netlayers: ot.netlayers, nested: ot.nested, tasksite: ot.tasksite, twoway: ot.twoway, deadband: ot.deadband, nodetree: ot.nodetree, pubsub: ot.pubsub, spaghetti: ot.spaghetti, itot: ot.itot, ...plant, regimes, moody, pipesizes, duty, affinity, npsh, wirewater, threeways, exchange, ...secure, ...shop };
 export const SHAPE_NAMES = Object.keys(SHAPES);
 
 // The plain tree of one card: [nodes, height]. The content check reads it without a browser.

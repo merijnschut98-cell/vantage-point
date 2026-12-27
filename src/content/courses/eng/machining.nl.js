@@ -2818,6 +2818,7 @@ export default {
       parts: [
         {
           id: 'taylor',
+          model: { id: 'eng.machining.toollife.taylor', after: 0 },
           title: 'De Taylorvergelijking',
           teach: [
             'In 1907 publiceerde F.W. Taylor hoe de standtijd afhangt van de snijsnelheid. De Taylorvergelijking: V × Tⁿ = C. V is de snijsnelheid in m/min, T de standtijd in snijminuten, n en C zijn constanten voor één gereedschap en werkstukmateriaal.\n\nDe Taylor-exponent n is klein: leerboeken geven zo’n 0,1 tot 0,2 voor HSS en zo’n 0,2 tot 0,5 voor hardmetaal. Hoe kleiner n, hoe harder de standtijd op de snelheid reageert.',
@@ -2994,6 +2995,7 @@ export default {
         },
         {
           id: 'levers',
+          model: { id: 'eng.machining.toolcost.levers', after: 1 },
           title: 'Twee hefbomen',
           teach: [
             'De uitkomst uit het leerboek geeft de economische standtijd: T = (1/n − 1) × (wisseltijd + kosten per snijkant / machinekosten per minuut). Bij n = 0,25 is de eerste factor 3.\n\nVoorbeeld: een snijkant wisselen duurt 1 minuut, een snijkant kost €3, de machine kost €90 per uur, dus €1,50 per minuut. €3 / €1,50 = 2 minuten. T = 3 × (1 + 2) = 9 minuten. Zet de snelheid zo dat een snijkant zo’n 9 snijminuten meegaat.',

@@ -37,6 +37,7 @@ export default {
         },
         {
           "id": "priority",
+          "model": { "id": "eng.cyber.cia.priority", "after": 0 },
           "title": "What counts in a plant",
           "teach": [
             "In the office, confidentiality often comes first. In the plant, availability and safety come first, with integrity close behind: a stopped or wrongly controlled machine costs output and sometimes safety. That is why the OT network (the separate network for machines and their controls, operational technology) is kept apart from the office network.\n\nRansomware (software that encrypts files for a ransom) hits availability. A tampered recipe hits integrity. Leaked drawings hit confidentiality."
@@ -974,6 +975,7 @@ export default {
         },
         {
           "id": "depth",
+          "model": { "id": "eng.cyber.iec62443.depth", "after": 0 },
           "title": "Defence in depth",
           "teach": [
             "The core idea is defence in depth: never rely on one measure. Layers are, for example, a locked cabinet (physical), zones and firewalls (network), personal accounts, switching off unused services and USB ports (hardening), monitoring and procedures.\n\nIf one layer fails, the next still holds the attacker up. For the consultant this means: security belongs in the machine specification (URS, user requirement specification), not only at handover."
@@ -990,6 +992,7 @@ export default {
         },
         {
           "id": "purchase",
+          "model": { "id": "eng.cyber.iec62443.purchase", "after": 0 },
           "title": "Security in the purchase",
           "teach": [
             "Experts debate certification. There are certificates for components and development processes (such as ISASecure), but many plants mainly use the standard as a purchasing checklist.\n\nTypical mistake: buying a new line and only starting on security at the factory acceptance test (FAT). By then default passwords and open ports are built in. Sharp question: “Does our machine specification say which IEC 62443 requirements the supplier must meet?”"
@@ -1199,6 +1202,7 @@ export default {
         },
         {
           "id": "layout",
+          "model": { "id": "eng.cyber.zones.layout", "after": 0 },
           "title": "A typical plant layout",
           "teach": [
             "A common layout in a plant: an office zone, a DMZ (in-between network), a zone for plant-wide systems such as MES, historian and SCADA server, a cell zone per line with PLCs and HMIs, and a zone of its own for the safety system.\n\nZones do not have to follow the layers of a plant model, such as the well-known Purdue model: they follow the risk."
@@ -1369,6 +1373,7 @@ export default {
       "parts": [
         {
           "id": "levels",
+          "model": { "id": "eng.cyber.seclevels.levels", "after": 0 },
           "title": "Four levels of attacker",
           "teach": [
             "A security level (SL) says how strong an attacker a zone must withstand. SL 1: accidental or casual misuse, such as a technician plugging in the wrong laptop. SL 2: deliberate, with simple means and general skills. SL 3: deliberate, with sophisticated means, knowledge of industrial systems and moderate resources, such as an organised criminal group. SL 4: the same with extensive resources and high motivation, such as a state."
@@ -1482,15 +1487,15 @@ export default {
           "why": "The standard sets seven kinds of requirements, and each kind has its own target. That the cell keeps running does not help if someone copies the recipes. So the gap in secrecy needs its own measure, such as encryption or giving fewer people access."
         },
         {
-          "q": "The IEC 62443 standard gives a part of the network a security level, from 1 (against mistakes) to 4 (against the heaviest attackers). A buyer asks which attacker goes with level 2. What do you answer?",
+          "q": "The IEC 62443 standard has security levels from 1 (against mistakes) to 4 (against the heaviest attackers). A dismissed driver wants revenge. He tries to get into the plant network with a password he still remembers. He knows nothing about machine controls. Which level is meant for someone like him?",
           "options": [
-            "A deliberate attacker who uses only simple means",
-            "A state as attacker, with extensive resources and plenty of patience",
-            "A technician who accidentally plugs in the wrong laptop",
-            "A group with deep knowledge of this installation and its weak spots"
+            "Level 2: he means harm, and his means are simple",
+            "Level 4: he has a strong reason to keep on trying",
+            "Level 1: he is no hacker and he works on his own",
+            "Level 3: he knows the company and its people from inside"
           ],
-          "answer": "A deliberate attacker who uses only simple means",
-          "why": "Level 2 is the first step above a mistake: someone really wants to get in, but uses ordinary tools and knows little about plants. If he knows the technology of the plant, you are at level 3. If he also has a great deal of money and time, like a state, it is level 4."
+          "answer": "Level 2: he means harm, and his means are simple",
+          "why": "He comes on purpose, so this is more than the mistake of level 1. His means is an old password: level 2. For level 3 an attacker has to know the technology of the plant, not just the people. Level 4 adds a great deal of money and time; a strong reason alone is not enough."
         },
         {
           "q": "A supplier says: “Our machine controller is certified for security level 2, so your part of the network now reaches level 2 as well.” What is wrong with that?",
@@ -1520,24 +1525,24 @@ export default {
           "why": "You choose per part, by what can go wrong there. Level 4 everywhere costs a great deal of money without the risk calling for it. Only the supplier knows what a device itself can handle. If that is too little, you need not replace it at once: you can guard the way to it more strictly."
         },
         {
-          "q": "The IEC 62443 standard has four security levels (SL). Each level goes with a stronger attacker. Whom is each level meant to stop?",
+          "q": "The IEC 62443 standard has four security levels (SL), each against a stronger attacker. Four plants say whom they want to keep out. Which level fits whom?",
           "kind": "match",
           "pairs": [
             [
               "SL 1",
-              "A technician who does something wrong by accident"
+              "A colleague who changes a setting on the wrong screen by accident"
             ],
             [
               "SL 2",
-              "Someone who breaks in on purpose, with simple means"
+              "A schoolboy who logs in on purpose with a password he found online"
             ],
             [
               "SL 3",
-              "A group that knows plant technology and works in a targeted way"
+              "A gang that wants a ransom and knows how a PLC works"
             ],
             [
               "SL 4",
-              "A group with that knowledge plus a great deal of money, time and motivation"
+              "A foreign service that knows the installation and spends years on it"
             ]
           ],
           "why": "The levels rise in intent, knowledge and means. Against a mistake a password on the screen already helps; against a state you need far more. So for each part of the plant you choose a level that fits whom you can really expect."
@@ -2553,6 +2558,7 @@ export default {
         },
         {
           "id": "progress",
+          "model": { "id": "eng.cyber.reporting.progress", "after": 0 },
           "title": "Progress and interim reports",
           "teach": [
             "If the incident is not over after a month, you send a progress report, and the final report within a month after it has been handled. If the CSIRT or regulator asks, you also send an interim report in between.\n\nYou report to your CSIRT (the team that helps with incidents; for most manufacturers the NCSC) and to your regulator, through the government’s reporting portal. If the incident affects your customers, you must also inform them without delay where needed."
@@ -2670,24 +2676,24 @@ export default {
           "why": "A significant incident causes or can cause severe disruption or financial loss. A blocked phishing email or a password reset is routine."
         },
         {
-          "q": "With a serious incident the Cybersecurity Act asks for more than one report. Which deadline or moment goes with each?",
+          "q": "An electronics plant has a serious cyber incident and must report it under the Cybersecurity Act. Which report fits which moment?",
           "kind": "match",
           "pairs": [
             [
               "Early warning",
-              "Within 24 hours of becoming aware"
+              "You have known since this morning, and not yet what caused it"
             ],
             [
               "Incident notification",
-              "Within 72 hours, with a first assessment"
+              "Two days later you know which lines are down and how bad it is"
             ],
             [
               "Final report",
-              "Within one month of the notification"
+              "Four weeks later all is restored and the cause is known"
             ],
             [
               "Progress report",
-              "When the incident is not over after a month"
+              "The month is up, but the attacker is still in the network"
             ]
           ],
           "why": "At the start you know little, so the first report is only a warning. After three days you can say something about severity and impact, and after a month usually about the cause. If it is not over by then, you report where things stand; the final report follows later."
@@ -2799,6 +2805,7 @@ export default {
         },
         {
           "id": "learn",
+          "model": { "id": "eng.cyber.ircycle.learn", "after": 0 },
           "title": "Lessons learned",
           "teach": [
             "The last phase is lessons learned: within a few weeks, looking back with everyone involved. What went well, what did not, what was the cause, and which actions follow, with owner and date.\n\nFor a Lean consultant this feels familiar: it is an A3 or 5 whys, applied to a cyber incident."
@@ -2884,24 +2891,24 @@ export default {
           "why": "The working memory holds what is running now: the malware too, and who it talks to. If the power goes off, that is gone, and you may never know how the attacker got in. Better to pull the network cable and switch off the wifi. Then it cannot spread and the traces stay."
         },
         {
-          "q": "You handle a cyber incident in phases. What does each phase mean?",
+          "q": "A plant handles a cyber attack in phases. Which action belongs to which phase?",
           "kind": "match",
           "pairs": [
             [
               "Preparation",
-              "A plan, roles, a paper contact list, offline backups"
+              "Practising twice a year who calls whom when something goes wrong"
             ],
             [
               "Lessons learned",
-              "Looking back with everyone involved, with actions that have an owner and a date"
+              "Finding out why it took three hours before anyone called"
             ],
             [
               "Containment",
-              "Stopping the spread, such as closing a connection"
+              "Taking the infected laptop off the network at once"
             ],
             [
               "Eradication",
-              "Removing the malware and the flaw it came in through"
+              "Closing the flaw the attacker came in through"
             ]
           ],
           "why": "Your preparation decides how fast you can act. During the attack you first stop the spread, even though the malware is still there: containment. Then you remove it and close the hole: eradication. The review produces improvements, and those go back into the preparation."

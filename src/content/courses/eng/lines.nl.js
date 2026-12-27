@@ -1456,6 +1456,7 @@ export default {
       },
         {
         id: 'see',
+        model: { id: 'eng.lines.errors.see', after: 0 },
         title: 'Poka-yoke in de praktijk',
         teach: [
           'Als je het eenmaal kent, zie je poka-yoke overal. Een stekker die maar op één manier past. Een onderdeel met een nok en een houder met een passende pen. Pick-to-light: bij de goede bak gaat een lampje branden, en een sensor checkt of de hand van de operator in die bak ging.\n\nThuis: een auto die alleen start als je de rem intrapt, of een dieselpistool dat te breed is voor de vulopening van een benzineauto.',
@@ -1994,6 +1995,7 @@ export default {
       },
         {
         id: 'escapes',
+        model: { id: 'eng.lines.detection.escapes', after: 0 },
         title: 'Escapes en de red rabbit',
         teach: [
           'Meet het resultaat in escapes: fouten die de klant bereiken, in ppm. Escapes = gemaakte fouten × deel dat gemist wordt. 1.000 ppm gemaakt en 99,9% gevangen geeft 1 ppm eruit; met 85% gevangen door het oog is het 150 ppm.\n\nEen check telt alleen zolang hij werkt. Een red rabbit is een bekend fout referentiedeel, vaak rood gespoten, dat aan het begin van elke dienst door de check gaat. Keurt de check hem goed, dan is de check stuk.',
@@ -2041,11 +2043,11 @@ export default {
       said: 'Wat kwaliteitsengineers zeggen: “Is de red rabbit vanochtend gelopen?” Weet niemand het, dan controleert de poka-yoke misschien helemaal niks.',
       recall: [
         {
-          hint: 'Een klant krijgt alleen een fout product als er twee dingen na elkaar misgaan. Welke twee?',
-          q: 'Je wilt schatten hoeveel foute producten straks ongemerkt bij de klant komen. Van welke twee dingen hangt dat aantal af?',
-          options: ['Hoeveel fouten je maakt en hoe ernstig ze zijn', 'Hoeveel je controleert en hoe snel dat gaat', 'Hoeveel fouten je maakt en hoeveel de controle er mist', 'Hoeveel fouten de controle vindt en hoeveel je er herstelt'],
-          answer: 'Hoeveel fouten je maakt en hoeveel de controle er mist',
-          why: 'Maak je 100 foute producten en mist de controle er 10, dan krijgt de klant er 10. Het aantal gevonden fouten zegt alleen iets als je ook weet hoeveel er waren. Hoe ernstig een fout is, bepaalt welke je het eerst aanpakt, niet hoeveel er doorglippen. Zulke fouten heten escapes.',
+          hint: 'Neem een rond getal, zoals 100 fouten vorige maand, en reken door wat er bij de klant komt.',
+          q: 'Door een versleten mal maakt een lijn deze maand twee keer zoveel foute producten als vorige maand. De controle vangt nog steeds 90 procent van de fouten. Wat krijgt de klant nu, vergeleken met vorige maand?',
+          options: ['Evenveel foute producten, want de controle werkt nog net zo goed', 'Tien procent meer foute producten, want dat deel glipt erdoor', 'Twee keer zoveel foute producten, want hetzelfde deel glipt erdoor', 'Vier keer zoveel foute producten, want ook het gemiste deel verdubbelt'],
+          answer: 'Twee keer zoveel foute producten, want hetzelfde deel glipt erdoor',
+          why: 'Van elke tien fouten glipt er één door. Waren het er vorige maand 100, dan kreeg de klant er 10. Nu zijn het er 200 en krijgt hij er 20. Een controle houdt een vast deel tegen, geen vast aantal. Wil je minder fouten bij de klant, vervang dan ook de mal. Fouten die de klant bereiken heten escapes.',
         },
         {
           q: 'Een controle keurt aan het eind van de dienst een expres fout deel (red rabbit) goed. Niemand weet sinds wanneer hij faalt. De fout is nog te meten. Wat doe je met de delen sinds de laatste goede test?',
@@ -2913,6 +2915,7 @@ export default {
       },
         {
         id: 'scan',
+        model: { id: 'eng.lines.plc.scan', after: 0 },
         title: 'De scancyclus',
         teach: [
           'De PLC werkt in een scancyclus: alle ingangen lezen, het programma van boven naar beneden doorlopen, alle uitgangen schrijven, en opnieuw. Eén scan duurt meestal een paar tot enkele tientallen milliseconden, snel genoeg voor de meeste machines.\n\nHet programma is vaak geschreven als ladderdiagram, dat eruitziet als een elektrisch schema met sporten, of als gestructureerde tekst (structured text). De norm IEC 61131-3 legt die talen vast, zodat programma’s van verschillende merken op elkaar lijken, al heeft elk merk zijn eigen software.',
@@ -2990,10 +2993,10 @@ export default {
           why: 'Sensoren geven ingangen, actuatoren krijgen uitgangen, de HMI laat het zien en een interlock houdt de volgende stap tegen.',
         },
         {
-          q: 'De besturing van een machine (PLC) doorloopt steeds hetzelfde rondje, de scancyclus. Zet dat rondje in de goede volgorde, vanaf de ingangen.',
+          q: 'Een onderdeel komt aan bij een station, en de klem moet dicht. Zet in volgorde wat er gebeurt, vanaf het moment dat het onderdeel er ligt.',
           kind: 'order',
-          items: ['Alle ingangen lezen', 'Het programma van boven naar beneden uitvoeren', 'Alle uitgangen schrijven', 'Opnieuw beginnen'],
-          why: 'De besturing kan pas iets beslissen als ze weet wat de sensoren nu zien. Daarna rekent het programma uit wat er moet gebeuren, en dan pas gaan motoren en kleppen aan of uit. Dit rondje duurt milliseconden, dus het lijkt alsof ze continu kijkt.',
+          items: ['De sensor ziet het onderdeel en geeft een signaal', 'De PLC leest dat signaal op een ingang', 'Het programma beslist dat de klem dicht mag', 'De PLC zet de uitgang voor de klem aan', 'De cilinder duwt de klem dicht'],
+          why: 'De PLC, de besturing, kan pas iets beslissen na het lezen van het signaal, en de klem beweegt pas als de uitgang aan is. Blijft de klem open, loop dan dit rijtje langs: bij welke stap houdt het op?',
         },
       ],
       situation: {
@@ -3085,6 +3088,7 @@ export default {
       },
         {
         id: 'pl',
+        model: { id: 'eng.lines.safety.pl', after: 0 },
         title: 'Performance levels',
         teach: [
           'Een veiligheidsfunctie is wat het veiligheidssysteem doet, zoals “deur open, robot stopt”. ISO 13849-1 bepaalt hoe betrouwbaar die moet zijn, als performance level van PL a (laagst) tot PL e (hoogst).\n\nDe risicobeoordeling bepaalt het vereiste niveau met drie vragen: hoe ernstig is het letsel, hoe vaak loopt iemand het risico, en kan diegene nog wegkomen? Om dat niveau te halen, draait de veiligheidsfunctie op een veiligheidsrelais (safety relay) of veiligheids-PLC (safety PLC), daarvoor gebouwd en getest, niet op de gewone PLC.',
@@ -3094,12 +3098,6 @@ export default {
         ],
         simpler: [
           'Denk aan de bouwvoorschriften voor aardbevingen. Een ziekenhuis in een aardbevingsgebied moet veel meer weerstaan dan een tuinhuisje, omdat de schade groter is en mensen niet makkelijk weg kunnen. De vereiste sterkte volgt het risico.',
-        ],
-        pictures: [
-          {
-            id: 'eng.lines.safety.level',
-            alt: 'Drie vragen bepalen het performance level: ernst, blootstelling en wegkomen.',
-          },
         ],
         example: {
           kind: 'worked',
@@ -3627,6 +3625,7 @@ export default {
       },
         {
         id: 'quality',
+        model: { id: 'eng.lines.autobasics.quality', after: 0 },
         title: 'Kwaliteit en de integrator',
         teach: [
           'Kwaliteit: een machine maakt elke keer dezelfde beweging, dus de kwaliteit wordt stabieler, maar alleen als de aangeleverde onderdelen ook stabiel zijn.\n\nDe cel zelf wordt meestal gebouwd door een integrator: het bedrijf dat de complete cel ontwerpt, bouwt en programmeert, met een robot van een robotfabrikant plus grijpers, afscherming, banden en software. Vraag vroeg wie dat wordt, en wie de cel daarna onderhoudt.',

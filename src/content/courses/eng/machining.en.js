@@ -2819,6 +2819,7 @@ export default {
       parts: [
         {
           id: 'taylor',
+          model: { id: 'eng.machining.toollife.taylor', after: 0 },
           title: 'The Taylor equation',
           teach: [
             'In 1907 F.W. Taylor published how tool life depends on cutting speed. The Taylor equation: V × Tⁿ = C. V is the cutting speed in m/min, T the tool life in minutes of cutting, n and C are constants for one tool and work material.\n\nThe Taylor exponent n is small: textbooks give about 0.1 to 0.2 for HSS and about 0.2 to 0.5 for carbide. The smaller n, the harder tool life reacts to speed.',
@@ -2995,6 +2996,7 @@ export default {
         },
         {
           id: 'levers',
+          model: { id: 'eng.machining.toolcost.levers', after: 1 },
           title: 'Two levers',
           teach: [
             'The textbook result gives the economic tool life: T = (1/n − 1) × (change time + edge cost / machine cost per minute). With n = 0.25 the first factor is 3.\n\nExample: changing an edge takes 1 minute, an edge costs €3, the machine costs €90 an hour, so €1.50 a minute. €3 / €1.50 = 2 minutes. T = 3 × (1 + 2) = 9 minutes. Set the speed so that an edge lasts about 9 minutes of cutting.',
