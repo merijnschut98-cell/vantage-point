@@ -14,15 +14,15 @@ export default {
     draw: {
       steps: [
         { label: L('IQ', 'IQ'), ask: L('geïnstalleerd en gekalibreerd', 'installed to specification and calibrated') },
-        { label: L('OQ', 'OQ'), ask: L('op de randen van zijn venster', 'at the edges of its window') },
-        { label: L('PQ', 'PQ'), ask: L('normale productieomstandigheden', 'normal production conditions') },
+        { label: L('OQ', 'OQ'), ask: L('op de randen van het venster', 'at the edges of the window') },
+        { label: L('PQ', 'PQ'), ask: L('gewone productie', 'normal production') },
       ],
     },
     parts: [
-      P('IQ', 'IQ', 'Installatiekwalificatie: pers, matrijs, droger en temperatuurregelaars staan volgens specificatie en zijn gekalibreerd.', 'Installation qualification: the press, mould, dryer and temperature units are installed to specification and calibrated.'),
-      P('OQ', 'OQ', 'Operationele kwalificatie: je zet instellingen expres hoog en laag. Goede producten daar leggen de grenzen vast.', 'Operational qualification: you set the settings high and low on purpose. Good parts there fix the limits.'),
+      P('IQ', 'IQ', 'Installatiekwalificatie: pers, matrijs, droger en temperatuurregelaars zijn volgens specificatie geïnstalleerd en gekalibreerd.', 'Installation qualification: the press, mould, dryer and temperature units are installed to specification and calibrated.'),
+      P('OQ', 'OQ', 'Operationele kwalificatie: draaien op de randen van het venster, met hoge en lage instellingen. Dat geeft de grenzen.', 'Operational qualification: running at the edges of the window, with high and low settings. That gives the limits.'),
       P('PQ', 'PQ', 'Prestatiekwalificatie: gewone productie, vaak drie runs met andere materiaalpartijen en diensten. Blijft het dan goed?', 'Performance qualification: normal production, often three runs with other material batches and shifts. Does it stay good?'),
     ],
-    work: L('Een klant vraagt om het validatiedossier. Kijk bij OQ welke instellingen zijn gevarieerd en bij PQ hoeveel partijen en diensten meededen.', 'A customer asks for the validation file. Check in the OQ which settings were varied and in the PQ how many batches and shifts took part.'),
+    work: L('Een klant vraagt om het validatiedossier. Kijk bij de OQ welke instellingen zijn gevarieerd, en bij de PQ hoeveel partijen en diensten meededen.', 'A customer asks for the validation file. Look in the OQ at which settings were varied, and in the PQ at how many batches and shifts took part.'),
   },
 };

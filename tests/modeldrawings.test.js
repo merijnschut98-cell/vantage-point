@@ -55,6 +55,9 @@ test('projection: first angle puts the top view below the front view, third angl
   });
   assert.ok(circles[0].attrs.cx > Math.max(...pts(cones[0]).map(([x]) => x)), 'first angle: circles right');
   assert.ok(circles[1].attrs.cx < Math.min(...pts(cones[1]).map(([x]) => x)), 'third angle: circles left');
+  // cone and circles stand clear of each other
+  assert.ok(circles[0].attrs.cx - circles[0].attrs.r - Math.max(...pts(cones[0]).map(([x]) => x)) >= 8);
+  assert.ok(Math.min(...pts(cones[1]).map(([x]) => x)) - circles[1].attrs.cx - circles[1].attrs.r >= 8);
   const { ways } = byShape.projection.draw;
   refused('projection', { ways: [ways[0], ways[0]] }, /first and third/);
   refused('projection', { ways: ways.slice(1) }, /first and third/);
@@ -94,7 +97,7 @@ test('fits: the ISO 286 zones for 20 mm; the clearance shaft lies under the hole
   const { hole, shafts } = byShape.fits.draw;
   assert.deepEqual([hole.code, hole.low, hole.high], ['H7', 0, 21]);
   assert.deepEqual(shafts.map((s) => [s.code, s.low, s.high]), [['g6', -20, -7], ['p6', 22, 35]]);
-  const zones = ofClass(nodes('fits'), 'mc-bin', 'rect');
+  const zones = ofClass(nodes('fits'), 'mc-node-on', 'rect'); // the fill light letters can be read on, also in the dark theme
   const holes = ofClass(nodes('fits'), 'mc-band', 'rect');
   const zero = ofClass(nodes('fits'), 'mc-axis', 'line')[0].attrs.y1;
   assert.equal(holes.length, 2);
@@ -105,6 +108,7 @@ test('fits: the ISO 286 zones for 20 mm; the clearance shaft lies under the hole
   for (const n of ['+21', '0', '−7', '−20', '+35', '+22']) assert.ok(t.includes(n), n);
   refused('fits', { shafts: [{ ...shafts[0], high: 1 }, shafts[1]] }, /clearance/);
   refused('fits', { shafts: [shafts[0], { ...shafts[1], low: 20 }] }, /press/);
+  refused('fits', { shafts: shafts.slice(1) }, /clearance/);
   refused('fits', { hole: { ...hole, low: 2 } }, /hole/);
 });
 
@@ -120,6 +124,7 @@ test('cause and effect: a cross where the data says, every row and column used',
     const [x, y] = crosses[i].attrs.d.match(/-?[\d.]+/g).map(Number);
     assert.ok(x > cell.x && x < cell.x + cell.width && y > cell.y && y < cell.y + cell.height);
   });
+  refused('causes', { rows: rows.slice(1), marks: [[0, 0], [1, 1], [1, 2]] }, /three each/);
   refused('causes', { marks: [[0, 3]] }, /mark/);
   refused('causes', { marks: [[0, 0], [1, 1], [2, 1]] }, /column/);
   refused('causes', { marks: [...marks, marks[0]] }, /twice/);
@@ -141,6 +146,7 @@ test('bump test: the PV waits the dead time and has made 63 percent one time con
   assert.match(t, /\+5%/);
   assert.match(t, /\+8%/);
   assert.match(t, /8 \/ 5 = 1,6/);
+  refused('bumpstep', { gain: 0 }, /gain/);
   refused('bumpstep', { dead: 0 }, /dead/);
   refused('bumpstep', { duration: 40 }, /settle/);
 });
@@ -154,10 +160,13 @@ test('damage: each layer is as high as its share, the shares add up and stay und
   const whole = bottom - full.attrs.y1;
   m.levels.forEach((l, i) => assert.ok(Math.abs(layers[i].attrs.height / whole - l.n / l.breaks) < 0.001));
   for (let i = 1; i < layers.length; i++) assert.equal(layers[i].attrs.y + layers[i].attrs.height, layers[i - 1].attrs.y);
+  assert.equal(new Set(layers.map((l) => l.attrs.class)).size, 3, 'every kind of load its own colour');
   const sum = m.levels.reduce((a, l) => a + l.n / l.breaks, 0);
   assert.equal(Math.round(sum * 100) / 100, 0.6);
   assert.ok(texts('damage').some((t) => t.includes('D = 0,6')));
   refused('damage', { levels: m.levels.map((l) => ({ ...l, n: l.breaks })) }, /under 1/);
+  refused('damage', { levels: m.levels.slice(1) }, /three kinds/);
+  refused('damage', { levels: m.levels.map((l) => ({ ...l, n: l.breaks * 0.4 })) }, /together under 1/);
   refused('damage', { levels: [{ ...m.levels[0], n: 0 }, ...m.levels.slice(1)] }, /share/);
 });
 

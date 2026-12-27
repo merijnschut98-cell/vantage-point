@@ -3266,10 +3266,15 @@ export default {
           why: 'De Cpk meet de afstand tot de dichtstbijzijnde grens in drie standaardafwijkingen. Bij 1,0 ligt de grens op die afstand, zonder reserve.',
         },
         {
-          q: 'Een fabriek bewijst in drie stappen dat een spuitgietproces goed werkt. In één stap zet ze de pers expres op de hoogste en laagste instellingen die zijn toegestaan. Welke stap is dat?',
-          options: ['IQ: is de pers goed geïnstalleerd?', 'OQ: zijn de producten ook aan de randen goed?', 'PQ: blijft het goed in gewone productie?', 'PPAP: keurt de autofabrikant het onderdeel goed?'],
-          answer: 'OQ: zijn de producten ook aan de randen goed?',
-          why: 'In productie schommelt elke instelling een beetje. Zijn de producten aan de randen nog goed, dan zijn ze het daartussen ook. De O staat voor operationeel. PPAP hoort niet bij deze drie stappen: dat is de vrijgave in de auto-industrie.',
+          q: 'Een fabriek heeft haar spuitgietproces gevalideerd. De pers stond goed en was gekalibreerd, en drie gewone productieruns gaven goede producten. Later zakt de nadruk een beetje, nog binnen de toegestane grens, en toch is er afkeur. Welke stap is waarschijnlijk overgeslagen?',
+          options: [
+            'IQ, de controle van de installatie',
+            'OQ, de proef met hoge en lage instellingen',
+            'PQ, de proef in gewone productie',
+            'PPAP, de vrijgave in de auto-industrie',
+          ],
+          answer: 'OQ, de proef met hoge en lage instellingen',
+          why: 'In de OQ draai je expres op de hoogste en laagste toegestane instelling en kijk je of de producten goed blijven. Was dat gedaan, dan was gebleken dat de grens te ruim stond. De IQ en de PQ zijn er wel geweest. PPAP is geen van de drie stappen.',
         },
         {
           q: 'Van een spuitgietproces is met proeven bewezen dat het goede producten geeft. Welke verandering vraagt er meestal om dat bewijs opnieuw te leveren?',

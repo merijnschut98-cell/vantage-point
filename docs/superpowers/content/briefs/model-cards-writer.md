@@ -405,12 +405,12 @@ Curves and totals follow from the data; wrong data throws. `L` is a `{ nl, en }`
 
 | Shape | Picture | Data | Used in |
 |---|---|---|---|
-| `projection` | Two panels: front and top view placed by the rule, with its cone symbol | `front`, `top` L; `ways` (2 of { `angle`: `first` or `third`, `name` L }) | `eng.drawings.views.projection` |
-| `frame` | Feature control frame, three rows below that name each part | `value` (above 0), `datums` (1 to 3 letters); `symbolName`, `symbolAsk`, `valueName`, `valueAsk`, `datumName`, `datumAsk` L | `eng.drawings.gdt.frame` |
-| `errorline` | One error line: P the gap now, I the area so far, D the slope carried on | `error` (4 to 10 falling numbers above 0, the last is now); `x`, `y`, `setpoint`, `now`, `p`, `i`, `d` L | `eng.drawings.pid_control.windup` |
-| `fits` | Hole and shaft zones against the zero line, two fits | `unit` L; `fits` (2 of { `name` text, `hole`, `shaft` ({ `name`, `lo`, `hi` } in micrometres), `word` L }); `holeName`, `shaftName` L | `eng.drawings.dims.fits` |
-| `causes` | Matrix, causes down and effects across, crosses | `x`, `y` L; `cols` (3 of { `tag` text, `what` L }); `rows` (3 of { `tag` text, `what` L }); `marks` [[row, column]] | `eng.drawings.sis.ce` |
-| `bumpstep` | Output step above, the reading below: dead time, time constant at 63%, gain | `step`, `gain`, `dead`, `tau`, `start`, `duration` (seconds; duration at least start + dead + 3 tau); `outName`, `pvName`, `deadName`, `tauName`, `gainName` L | `eng.drawings.tuning.bump` |
-| `damage` | A glass filled with the share of each load kind, full at D = 1 | `loads` (2 to 4 of { `name` L, `had`, `life` }), shares together under 1; `full`, `total` L | `eng.mechanics.snlife.miner` |
-| `namecut` | A material name in pieces, one row each | `pieces` (3 to 5 of { `part` text, `name`, `means` L }) | `eng.mechanics.designation.usage` |
+| `projection` | Two panels: front and top view placed by the rule, with its cone symbol | `front`, `top` L; `ways` (exactly { `angle` 1, `name` L } and { `angle` 3, `name` L }, in that order) | `eng.drawings.views.projection` |
+| `frame` | Feature control frame of a profile, three rows below that name each piece | `value` (a number above 0), `datums` (1 to 3 different letters); `names`, `notes` (3 L each: symbol, value, datums) | `eng.drawings.gdt.frame` |
+| `errorline` | One error line: P the gap now, I the area so far, D the slope carried on | `points` (at least 6 of [time, error], the error falling; the last is now, before 70); `error`, `time`, `now`, `p`, `i`, `d`, `setpoint` L | `eng.drawings.pid_control.windup` |
+| `fits` | Hole and shaft zones against the zero line, two fits | `hole` { `code`, `low` 0, `high` }; `shafts` (2 of { `code`, `low`, `high`, `name` L }: the first under the hole, the second above it), all in micrometres; `holeName`, `shaftName`, `unit` L | `eng.drawings.dims.fits` |
+| `causes` | Matrix, causes down and effects across, crosses | `cause`, `effect` L; `rows`, `cols` (3 each of { `tag` text, `what` L }); `marks` [[row, column]], every row and column at least one | `eng.drawings.sis.ce` |
+| `bumpstep` | Output step above, the PV below: dead time, time constant at 63%, gain | `step`, `gain`, `dead`, `tau`, `start`, `duration` (seconds; after the dead time at least 4 tau left); `output`, `pv`, `deadName`, `tauName`, `gainName` L | `eng.drawings.tuning.bump` |
+| `damage` | A glass filled with the share of each kind of load, full at D = 1 | `levels` (3 of { `name` L, `n`, `breaks` }), shares together under 1; `full`, `total` L | `eng.mechanics.snlife.miner` |
+| `namecut` | A steel name in pieces, one row each | `name` text; `pieces` (4 of { `text`, `name` L, `note` L }) that together make the name | `eng.mechanics.designation.usage` |
 

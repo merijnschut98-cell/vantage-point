@@ -111,15 +111,15 @@ export default {
           why: 'De tekenaar doet alsof het onderdeel is doorgezaagd, zodat je erin kunt kijken. Waar de zaag door materiaal gaat, komen schuine lijntjes: de arcering. Een holte blijft wit, want daar is niets om door te zagen. Een verstopte rand teken je met streepjes.',
         },
         {
-          q: 'Een tekening toont een onderdeel in drie aanzichten: van voren, van boven en van opzij. In Europa liggen die anders op het blad dan in Amerika. Waaraan zie je welke indeling is gebruikt?',
+          q: 'Een leverancier krijgt een Amerikaanse tekening. Hij kijkt niet naar het kegelsymbool en leest de aanzichten alsof het een Europese tekening is. Alle maten neemt hij goed over. Wat gaat er mis?',
           options: [
-            'Aan het symbool met de kegel in het vak rechtsonder',
-            'Aan de eenheid van de maten, millimeters of inches',
-            'Aan de schaal in datzelfde vak, zoals 1:2 of 2:1',
-            'Aan de pijlen waar het onderdeel is doorgesneden',
+            'Het onderdeel wordt in spiegelbeeld gemaakt',
+            'Het onderdeel wordt in inches gemaakt',
+            'Het onderdeel wordt op halve grootte gemaakt',
+            'Het onderdeel wordt van een oude revisie gemaakt',
           ],
-          answer: 'Aan het symbool met de kegel in het vak rechtsonder',
-          why: 'Dat vak heet de stempel. Het symbool is een kegeltje in twee aanzichten. In de Europese indeling staat het bovenaanzicht onder het vooraanzicht, in de Amerikaanse erboven. Vergis je je, dan maak je het onderdeel in spiegelbeeld.',
+          answer: 'Het onderdeel wordt in spiegelbeeld gemaakt',
+          why: 'In Amerika staan de aanzichten op een andere plek dan in Europa. Wie dat verwisselt, ziet het bovenaanzicht aan voor het onderaanzicht. De maten kloppen dan, maar het onderdeel is gespiegeld en past vaak niet. Het symbool in de stempel, het vak rechtsonder, zegt welke indeling geldt.',
         },
         {
           q: 'Op een tekening staat bij één maat niet hoeveel hij mag afwijken. Waar vind je wat er voor die maat geldt?',
@@ -693,15 +693,15 @@ export default {
           why: 'De tweede collega kan nog een fout vinden, en dan verandert de tekening. Wat al gemaakt is, klopt dan niet meer. Een proefstuk laat zien of je het kunt maken, niet of de maten goed zijn. Vrijgegeven betekent: gecontroleerd en goedgekeurd. Vraag de tweede collega dus of het vandaag kan.',
         },
         {
-          q: 'Een gat op een tekening moet groter. Zet de stappen van die wijziging in de goede volgorde.',
-          kind: 'order',
-          items: [
-            'Iemand vraagt de wijziging aan en zegt waarom',
-            'Een team bekijkt wat die aanvraag kost en raakt',
-            'Met die uitkomst wordt de wijziging goedgekeurd',
-            'De goedgekeurde versie komt vrij en de oude vervalt',
+          kind: 'match',
+          q: 'Een fabriek wil een groter gat in een beugel. Dat gaat in vier stappen. Wat gebeurt er in welke stap?',
+          pairs: [
+            ['Verzoek', 'Een monteur schrijft op dat de bout te krap past'],
+            ['Beoordeling', 'Een team telt hoeveel oude beugels er nog liggen'],
+            ['Goedkeuring', 'Er is besloten: vanaf 1 maart geldt het grotere gat'],
+            ['Nieuwe revisie', 'Rev C staat in het systeem en rev B is vervallen'],
           ],
-          why: 'Een aanvraag heet vaak ECR, de goedkeuring ECN. Eerst kijken wat het kost is nodig, want voor een gat kan ook gereedschap of voorraad anders moeten. Komt de nieuwe tekening eerder vrij, dan bouwt iemand iets wat niemand heeft goedgekeurd.',
+          why: 'Het verzoek heet vaak ECR en de goedkeuring ECN. De voorraad telt al mee vóór het besluit, want oude beugels kosten geld als ze niet meer mogen. Pas na de goedkeuring komt de tekening vrij. Anders bouwt iemand iets wat niemand heeft goedgekeurd.',
         },
       ],
       practice: [
@@ -2194,16 +2194,16 @@ export default {
           why: 'Ook een verbetering kan een fout bevatten, en zonder beoordeling en test merk je die pas als de tank overloopt. Een kloppende tekening of een test maanden later haalt dat gevaar niet weg. Zo’n beoordeling heet management of change (MOC). Je hoeft er de grote risicostudie niet voor af te wachten.',
         },
         {
-          q: 'In een tabel staan links dingen die mis kunnen gaan en bovenaan wat de fabriek dan vanzelf doet. In de rij “druk te hoog” staat een kruisje in de kolom “pomp stoppen”. Wat betekent dat kruisje?',
-          hint: 'Denk aan de naam van de matrix. Wat staat er in de rijen en wat in de kolommen?',
+          q: 'Pomp P-101 viel vannacht vanzelf uit. In de cause-and-effectmatrix staat elke oorzaak in een rij en elk gevolg in een kolom. Je wilt weten welke beveiligingen deze pomp kunnen stoppen. Waar kijk je?',
+          hint: 'Is een pomp die stopt een oorzaak of een gevolg?',
           options: [
-            'Als de pomp stopt, wordt de druk te hoog',
-            'Als de druk te hoog is, stopt de pomp',
-            'Bij het opstarten telt de druk even niet mee',
-            'De pomp heeft geen eigen beveiliging',
+            'In één rij: bij welke kolommen een kruisje staat',
+            'In één kolom: bij welke rijen een kruisje staat',
+            'In één kolom: bij welke rijen het vak leeg is',
+            'In één rij: bij welke kolommen het vak leeg is',
           ],
-          answer: 'Als de druk te hoog is, stopt de pomp',
-          why: 'Je leest van links naar boven: eerst wat er gebeurt, dan wat de fabriek doet. Zo kan iedereen de beveiliging nalopen zonder het programma te kunnen lezen. Zo’n tabel heet een cause-and-effectmatrix.',
+          answer: 'In één kolom: bij welke rijen een kruisje staat',
+          why: 'Een pomp die stopt is een gevolg, dus de pomp heeft een eigen kolom. Elk kruisje daarin hoort bij een oorzaak die de pomp stopt. Een rij lees je voor de omgekeerde vraag: wat doet deze ene beveiliging allemaal? Een leeg vak zegt dat de twee niets met elkaar te maken hebben.',
         },
         {
           q: 'Op het leidingschema van een fabriek staan bij een klep in een gasleiding de letters FC, van fail closed. De klep wordt met perslucht bediend. Wat gebeurt er als die perslucht wegvalt?',
@@ -2230,15 +2230,19 @@ export default {
       ],
       practice: [
         {
-          q: 'De druk in een tank loopt op. Vier dingen kunnen dat opvangen: grijpt het ene niet in, dan is het volgende aan de beurt. Zet ze in de volgorde waarin ze ingrijpen.',
-          kind: 'order',
-          items: [
-            'De gewone regelaar draait de toevoer iets dicht',
-            'Een alarm gaat af en de operator grijpt in',
-            'Een aparte beveiliging sluit de toevoer helemaal af',
-            'Een veiligheidsklep opent en laat de druk ontsnappen',
+          kind: 'all',
+          q: 'Een tank heeft een alarm voor de operator en een aparte beveiliging die de toevoer afsluit. Valt de ene uit, dan moet de andere het nog doen. Wat kan ervoor zorgen dat ze toch samen uitvallen? Kies alle juiste antwoorden.',
+          options: [
+            'Ze gebruiken dezelfde niveausensor',
+            'Ze grijpen in bij een ander niveau',
+            'Ze draaien in dezelfde besturing',
+            'Ze staan op dezelfde tekening',
           ],
-          why: 'De lichtste ingreep komt eerst, want die kost geen productie. Lukt dat niet, dan is er nog tijd voor een mens. Daarna mag het niet meer van een mens afhangen. De klep met een veer werkt zelfs zonder stroom en is de laatste redding.',
+          answers: [
+            'Ze gebruiken dezelfde niveausensor',
+            'Ze draaien in dezelfde besturing',
+          ],
+          why: 'Twee lagen helpen alleen als ze los van elkaar werken. Blijft een gedeelde sensor steken, dan zien ze allebei een halfvolle tank. Valt een gedeelde besturing uit, dan doen ze het allebei niet. Daarom heeft een SIS eigen sensoren en eigen logica. Een ander niveau is juist de bedoeling: eerst het alarm, dan de beveiliging.',
         },
         {
           q: 'Een team ontwerpt de beveiliging van een nieuwe chemische installatie. In de vergadering vallen vier afkortingen. Wat betekent elk?',
@@ -2622,15 +2626,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Een regelaar houdt een oven op temperatuur door een klep te verzetten. Hij heeft vier onderdelen. Wat doet elk?',
           kind: 'match',
+          q: 'Een regelaar houdt een oven op temperatuur met een gasklep. Je kijkt een tijd mee naar de klep en de temperatuur. Welk deel van de regelaar zie je aan het werk?',
           pairs: [
-            ['P', 'Kijkt hoe groot de afwijking nu is'],
-            ['I', 'Telt de afwijking op, zolang die duurt'],
-            ['D', 'Kijkt hoe snel de afwijking verandert'],
-            ['Anti-windup', 'Stopt het optellen als de klep al helemaal open is'],
+            ['P', 'De oven is ineens veel te koud en de klep gaat meteen een flink stuk open'],
+            ['I', 'De oven blijft een klein beetje te koud en de klep gaat langzaam verder open'],
+            ['D', 'De oven warmt heel snel op en de klep gaat alvast wat dicht'],
+            ['Anti-windup', 'De klep stond lang helemaal open, en toch schiet de oven niet ver door'],
           ],
-          why: 'P kijkt naar nu, I naar wat geweest is en D naar waar het heen gaat. I zou blijven optellen als de klep niet verder kan, en dan schiet de oven later ver door. Anti-windup voorkomt dat.',
+          why: 'P kijkt naar nu: een grote afwijking geeft een grote stap. I telt op wat geweest is en duwt door, ook bij een kleine afwijking. D let op de snelheid en remt vooruit. Anti-windup stopt het optellen van I zolang de klep niet verder kan.',
         },
         {
           q: 'Een regelaar houdt een tank op temperatuur. Op het scherm zie je hoe de temperatuur verloopt na een verandering. Welke beelden wijzen op een regelaar die te hard corrigeert? Kies alle juiste antwoorden.',
@@ -2821,15 +2825,15 @@ export default {
       ],
       practice: [
         {
-          q: 'Een engineer verzet een klep een stukje, kijkt wat de temperatuur doet en stelt daarna de regelaar in. Wat betekent elk van deze begrippen?',
           kind: 'match',
+          q: 'Een engineer zet een klep 10% verder open en schrijft op wat de temperatuur doet. Na 30 seconden begint die te stijgen. Nog eens 2 minuten later is 63% van de stijging gehaald. Uiteindelijk is de temperatuur 5% hoger. Welke waarde hoort bij elk begrip?',
           pairs: [
-            ['Procesversterking', 'Hoeveel de temperatuur verandert per stap van de klep'],
-            ['Dode tijd', 'Hoe lang het duurt voor er iets begint te veranderen'],
-            ['Tijdconstante', 'Hoe lang het daarna duurt tot 63% van de verandering'],
-            ['Proportionele band', 'Hoe fel de regelaar staat, anders opgeschreven'],
+            ['Procesversterking', '0,5'],
+            ['Dode tijd', '30 seconden'],
+            ['Tijdconstante', '2 minuten'],
+            ['Stap van de klep', '10%'],
           ],
-          why: 'De eerste drie lees je af uit de proef: hoeveel, wanneer het begint en hoe snel het gaat. De proportionele band is een instelling van de regelaar. Hij werkt omgekeerd aan de versterking: een smalle band is juist fel.',
+          why: 'De procesversterking is de verandering van de temperatuur gedeeld door de stap van de klep: 5% gedeeld door 10% is 0,5. De dode tijd loopt tot de eerste beweging. De tijdconstante begint pas daarna, dus de 30 seconden tellen daar niet in mee.',
         },
         {
           q: 'Een engineer stelt een temperatuurregelaar opnieuw in. Zet haar stappen in de goede volgorde.',

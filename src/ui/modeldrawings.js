@@ -27,12 +27,12 @@ export function projection(m, L) {
     out.push(rect(14, top, 80, 40, 'mc-ghost', 0), line(54, top, 54, top + 40, 'mc-run'));
     out.push(...text(102, front + 20, L(m.front), { width: 100, anchor: 'start' }), ...text(102, top + 20, L(m.top), { width: 100, anchor: 'start' }));
     // the cone lies on its side, narrow end left; its end view, two circles, stands on the side the rule puts it
-    const [cone, ring] = w.angle === 1 ? [208, 270] : [248, 226];
+    const [cone, ring] = w.angle === 1 ? [206, 271] : [254, 226];
     const cy = y0 + 84;
     out.push(poly([[cone, cy - 10], [cone + 36, cy - 19], [cone + 36, cy + 19], [cone, cy + 10]], 'mc-ghost'));
     out.push(circle(ring, cy, 19, 'mc-ghost'), circle(ring, cy, 10, 'mc-ghost'));
   });
-  return [out, 310];
+  return [out, 312];
 }
 
 // The symbol of the profile of a surface: an arc closed by a straight line.
@@ -94,8 +94,8 @@ export function errorline(m, L) {
   out.push(...bold(Math.min(296, nx + 40), ny - 6, L(m.d), { width: 110, anchor: 'start' }));
   out.push(...bold(nx, zero + 17, L(m.now), { width: 60 }));
   out.push(...small(x0, zero + 17, L(m.setpoint), { width: 100, anchor: 'start', cls: 'mc-m' }));
-  out.push(...text(296, zero + 66, `${L(m.time)} →`, { width: 120, anchor: 'end', cls: 'mc-m' }));
-  return [out, zero + 78];
+  out.push(...text(296, zero + 17, `${L(m.time)} →`, { width: 120, anchor: 'end', cls: 'mc-m' }));
+  return [out, zero + 30];
 }
 
 // Hole and shaft zones against the zero line of the nominal size, in micrometres: a fit that slides and one that is pressed.
@@ -119,7 +119,7 @@ export function fits(m, L) {
     const x = 10 + i * 152;
     out.push(...bold(x + 64, 14, `${hole.code}/${s.code}`, { cls: 'mc-big' }));
     zone(x, hole, 'mc-band', '');
-    zone(x + 66, s, 'mc-bin', 'mc-on');
+    zone(x + 66, s, 'mc-node-on', 'mc-on');
     out.push(...small(x + 31, bottom + 17, L(m.holeName), { width: 62 }), ...small(x + 97, bottom + 17, L(m.shaftName), { width: 62 }));
     out.push(...bold(x + 64, bottom + 40, L(s.name), { width: 130 }));
   });
@@ -179,7 +179,7 @@ export function bumpstep(m, L) {
   const ends = (from, to, y) => out.push(line(X(from), y, X(to), y, 'mc-run'), line(X(from), y - 6, X(from), y + 6, 'mc-run'), line(X(to), y - 6, X(to), y + 6, 'mc-run'));
   ends(start, start + dead, base + 12);
   ends(start + dead, start + dead + tau, base + 12);
-  out.push(...small(x0, base + 30, `${L(m.deadName)}: ${num(dead, L)} s`, { width: 150, anchor: 'start' }));
+  out.push(...small(X(start), base + 30, `${L(m.deadName)}: ${num(dead, L)} s`, { width: 150, anchor: 'start' }));
   out.push(...small(X(start + dead), base + 47, `${L(m.tauName)}: ${num(tau, L)} s`, { width: 180, anchor: 'start' }));
   out.push(...bold(x0, base + 72, L(m.gainName), { width: 200, anchor: 'start' }));
   out.push(...text(x0, base + 91, `${num(rise, L)} / ${num(step, L)} = ${num(rise / step, L)}`, { width: 200, anchor: 'start' }));
@@ -200,7 +200,7 @@ export function damage(m, L) {
     const share = l.n / l.breaks;
     const h = share * whole;
     y -= h;
-    out.push(rect(x, y, w, h, i % 2 ? 'mc-band' : 'mc-bin', 0));
+    out.push(rect(x, y, w, h, ['mc-bin', 'mc-band-in', 'mc-band'][i], 0));
     out.push(line(x + w, y + h / 2, 108, y + h / 2, 'mc-line'));
     out.push(...bold(114, y + h / 2 - 9, `${L(l.name)}: ${num(share, L)}`, { width: 186, anchor: 'start' }));
     out.push(...small(114, y + h / 2 + 9, `${big(l.n, L)} / ${big(l.breaks, L)}`, { width: 186, anchor: 'start', cls: 'mc-m' }));
