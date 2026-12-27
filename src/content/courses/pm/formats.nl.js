@@ -1114,19 +1114,13 @@ export default {
           id: 'arc',
           title: 'De boog van elke sessie',
           teach: [
-            'Elke sessie heeft dezelfde boog. Openen: doel, regels en een korte check-in. Divergeren (diverge): breed verzamelen zonder te oordelen. Convergeren (converge): ordenen, kiezen en uitwerken. Afsluiten: wie doet wat voor wanneer, en een slotronde.',
+            'Elke sessie heeft dezelfde boog.\n\nOpenen: doel, regels en een korte check-in.\n\nDivergeren (diverge): breed verzamelen zonder te oordelen.\n\nConvergeren (converge): ordenen, kiezen en uitwerken.\n\nAfsluiten: wie doet wat voor wanneer, en een slotronde.',
           ],
           why: [
             'Een groep kan niet tegelijk breed denken en kiezen: oordelen remt nieuwe ideeën. Daarom komt eerst breed verzamelen en dan pas kiezen, met openen en afsluiten eromheen om het te omlijsten.',
           ],
           simpler: [
             'Denk aan koken voor gasten. Eerst leg je alle ingrediënten op het aanrecht zonder te kiezen. Dan bepaal je wat in het gerecht gaat. Aan het eind dek je de tafel en vertel je wie wat doet.',
-          ],
-          pictures: [
-            {
-              id: 'pm.formats.workshop.arc',
-              alt: 'De boog van elke sessie in vier stappen: openen, divergeren, convergeren en afsluiten, elk met wat er dan gebeurt.',
-            },
           ],
           ask: [
             'r3',
@@ -1155,6 +1149,7 @@ export default {
         {
           id: 'agenda',
           title: 'De agenda met minuten',
+          model: { id: 'pm.formats.workshop.agenda', after: 0 },
           teach: [
             'De agenda maak je als laatste: blokken met minuten die samen de lengte van de sessie vormen. Tel ze op en vergeet de pauze niet. Laat ruimte voor afsluiten, want daar spreek je eigenaren en data af.',
           ],
@@ -2428,8 +2423,9 @@ export default {
         {
           id: 'room',
           title: 'Zonder tool: 1-2-4-All',
+          model: { id: 'pm.formats.session.room', after: 0 },
           teach: [
-            'Als je geen tool hebt, werkt 1-2-4-All uit Liberating Structures in een zaal: eerst alleen, dan in tweetallen, in viertallen en met de hele groep, in ongeveer 12 minuten.',
+            'Als je geen tool hebt, werkt 1-2-4-All uit Liberating Structures in een zaal: eerst alleen, dan in tweetallen, in viertallen en met de hele groep. Dat duurt ongeveer een kwartier: 1 minuut uitleg, 1 minuut alleen, 2 in tweetallen, 5 in viertallen en 7 met de hele groep.\n\nIn een klein groepje zegt iemand sneller iets dan voor een volle zaal. Zo hoor je ook ideeën die mensen anders voor zich houden.',
           ],
           why: [
             'Eerst denkt ieder alleen, dan wisselen twee mensen uit, dan vier, dan de hele groep. Zo groeit elk idee mee in steeds grotere groepen voordat één stem de rest kan sturen.',
@@ -2479,15 +2475,15 @@ export default {
           why: 'Binnen een dag gaat de top drie als acties met eigenaar en datum in het plan; de rest wordt een lijst voor later. Een idee zonder eigenaar of datum raakt snel vergeten.',
         },
         {
-          q: 'Je hebt geen tool en moet in een zaal in ongeveer twaalf minuten ideeën verzamelen van twaalf mensen, zonder dat één stem de rest stuurt. Welke werkvorm past?',
+          q: 'Je gebruikt 1-2-4-All: twaalf mensen denken eerst alleen na, praten dan in tweetallen, dan in viertallen en dan met de hele groep. Een collega wil de tweetallen en viertallen schrappen. Wat verlies je daarmee?',
           options: [
-            '1-2-4-All: eerst alleen, dan in paren, viertallen en met de hele groep',
-            'Een open ronde waarin ieder om de beurt een idee noemt en jij opschrijft',
-            'Een stille schrijfronde van twintig minuten, waarna jij alle ideeën voorleest',
-            'Een stemming met handopsteken na een korte inleiding',
+            'Ideeën die iemand niet voor de hele zaal durft te noemen',
+            'De stille tijd waarin mensen zelf een idee bedenken',
+            'Het oordeel van de groepjes over welk idee het beste is',
+            'Het moment waarop de hele zaal ideeën van anderen hoort',
           ],
-          answer: '1-2-4-All: eerst alleen, dan in paren, viertallen en met de hele groep',
-          why: '1-2-4-All laat mensen eerst alleen en in kleine groepjes denken voordat de hele groep praat, in ongeveer twaalf minuten. De open ronde brengt de productieblokkade terug; een stemming verzamelt geen ideeën.',
+          answer: 'Ideeën die iemand niet voor de hele zaal durft te noemen',
+          why: 'Voor elf anderen houdt een stille collega zijn idee vaak voor zich. Tegen één ander vertelt hij het wel, en die denkt erover mee. Zo komt het toch in de zaal. De stille tijd en het gesprek met de hele zaal schrap je niet. En de groepjes kiezen nog niets: je bent aan het verzamelen.',
         },
         {
           q: 'Je begeleidt een groep op afstand, met een digitaal bord vol geeltjes. Wat doet elke functie van zo’n bord?',
@@ -2580,7 +2576,7 @@ export default {
         },
         {
           term: '1-2-4-All',
-          def: 'Een werkvorm uit Liberating Structures: alleen, in tweetallen, in viertallen en met de hele groep, in ongeveer 12 minuten.',
+          def: 'Een werkvorm uit Liberating Structures: alleen, in tweetallen, in viertallen en met de hele groep, in ongeveer een kwartier.',
         },
       ],
     },
@@ -2606,19 +2602,13 @@ export default {
           id: 'forms',
           title: 'Vier besluitvormen',
           teach: [
-            'Kies het besluitformat naar wie het besluit bezit. Vier vormen. Adviesbesluit (advice process): de eigenaar vraagt advies aan wie het raakt en wie er verstand van heeft, en besluit dan zelf; de eigenaar moet luisteren, niet volgen. Consent: het besluit gaat door als niemand een beargumenteerd bezwaar heeft; de term komt uit de sociocratie. Meerderheid (majority): meer dan de helft kiest. Consensus: iedereen kan ermee leven.',
+            'Kies het besluitformat naar wie het besluit bezit. Er zijn vier vormen.\n\nAdviesbesluit (advice process): de eigenaar vraagt advies aan wie het raakt en wie er verstand van heeft, en besluit dan zelf; de eigenaar moet luisteren, niet volgen.\n\nConsent: het besluit gaat door als niemand een beargumenteerd bezwaar heeft; de term komt uit de sociocratie.\n\nMeerderheid (majority): meer dan de helft kiest.\n\nConsensus: iedereen kan ermee leven.',
           ],
           why: [
             'Elke vorm legt het besluit ergens anders neer: bij de eigenaar, bij de groep zonder bezwaar, bij meer dan de helft of bij iedereen. Hoe breder de steun die je eist, hoe meer tijd het kost.',
           ],
           simpler: [
             'Denk aan een groep die een pizza bestelt. Degene die de bestelling doet, luistert naar ieders smaak en kiest zelf. Of de pizza wordt besteld als niemand echt bezwaar heeft. Of de meeste stemmen winnen. Of ze praten door tot iedereen blij is.',
-          ],
-          pictures: [
-            {
-              id: 'pm.formats.decide.forms',
-              alt: 'Tabel van vier besluitvormen: adviesbesluit, consent, meerderheid en consensus, met hoe het besluit in elke vorm valt.',
-            },
           ],
           ask: [
             'r0',
@@ -2629,6 +2619,7 @@ export default {
         {
           id: 'weight',
           title: 'Kiezen naar gewicht en tempo',
+          model: { id: 'pm.formats.decide.weight', after: 0 },
           teach: [
             'Kies naar gewicht en tempo. Klein en terug te draaien: de eigenaar beslist na een snelle vraag. Groter, maar nog terug te draaien: consent of een meerderheid. Moeilijk terug te draaien en raakt veel mensen: consent van wie het raakt, of een adviesbesluit met echte inbreng. Consensus is het traagst; reserveer het voor besluiten waar steun echt nodig is. Een besluitvorm (decision rule) zeg je vóór het gesprek, niet erna.',
           ],
