@@ -198,7 +198,8 @@ export function renderSituation(app, params, root) {
         btn.disabled = true;
         btn.textContent = t('coachThinking');
         const res = await runScene(key, { lesson: base, context, lang: app.lang, model: app.state.settings.model });
-        if (!mine() || answered) return; // he went on with this one: it stays
+        if (!mine()) return;
+        if (answered || pager.index() !== 0) { btn.disabled = false; btn.textContent = t('sceneNew'); return; } // he went on with this one: it stays
         if (res.ok) deck({ ...base, situation: res.situation }, '', base);
         else deck(base, t('sceneNote'), base);
       },

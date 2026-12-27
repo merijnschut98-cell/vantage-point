@@ -344,6 +344,7 @@ for (const look of [{ name: '360-light', width: 360, height: 740, scheme: 'light
   await page.locator('.voice-part .fc-back .voice-checks').waitFor(); // the card has turned
   await page.waitForTimeout(600); // and takes a tap
   await shot('take');
+  check(await page.locator('.spoken-card').evaluate((c) => c.scrollTop) <= 2 && await page.locator('.spoken-card h1').isHidden(), `${look.name}: the card is the take now, from its top`);
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
   await page.locator(`${top} .reel-next`).click();
@@ -385,6 +386,7 @@ for (const look of [{ name: '360-light', width: 360, height: 740, scheme: 'light
     await page.locator(`${top} .reel-next`).click();
     await page.locator('.spoken-rate:not([aria-hidden])').waitFor();
     await page.getByRole('button', { name: '5 van 5' }).click();
+    await page.waitForTimeout(700); // the card turned: what lies on it takes no tap at once
     await page.locator('.spoken-rate .spoken-back').click();
     await page.locator('.spoken-row').waitFor();
   }
