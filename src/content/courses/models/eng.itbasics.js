@@ -124,7 +124,7 @@ export default {
     shape: 'steps',
     name: L('Drie lagen van een applicatie', 'Three layers of an application'),
     source: 'https://en.wikipedia.org/wiki/Multitier_architecture',
-    by: L('De drielagenarchitectuur, een gangbaar ontwerp van software', 'Three-tier architecture, a common software design'),
+    by: L('De drielagenarchitectuur, een gangbaar ontwerp van software', 'Three-tier architecture, a common design'),
     alt: L('Drie lagen onder elkaar met pijlen omlaag: schermen, regels en gegevens.', 'Three layers one below the other with arrows down: screens, rules and data.'),
     draw: {
       steps: [
@@ -134,11 +134,11 @@ export default {
       ],
     },
     parts: [
-      P('Schermen', 'Screens', 'De presentatielaag is wat je ziet en aanklikt. Die stuurt je vraag omlaag en toont het antwoord.', 'The presentation layer is what you see and click. It sends your request down and shows the answer.'),
+      P('Schermen', 'Screens', 'De presentatielaag is wat je ziet en aanklikt. Die stuurt je vraag omlaag en toont het antwoord.', 'The presentation layer is what you see and click. It passes your request on and shows the answer.'),
       P('Regels', 'Rules', 'De applicatielaag kent de regels van het bedrijf en controleert of iets mag.', 'The application layer knows the rules of the company and checks whether something is allowed.'),
-      P('Gegevens', 'Data', 'De databaselaag bewaart alles en zoekt het weer op. De lagen draaien vaak op verschillende servers.', 'The database layer stores everything and looks it up again. The layers often run on different servers.'),
+      P('Gegevens', 'Data', 'De databaselaag bewaart alles en zoekt het weer op. De lagen draaien vaak op verschillende servers.', 'The database layer stores everything. The layers often run on different servers.'),
     ],
-    work: L('Je vraagt een dag vrij aan in het personeelssysteem. Het scherm toont het formulier, een regel controleert je saldo en de database legt de dag vast. Klopt het saldo niet, laat dan de gegevens nakijken.', 'You ask for a day off in the staff system. The screen shows the form, a rule checks your balance and the database records the day. If the balance is wrong, have the data checked.'),
+    work: L('Je vraagt een dag vrij aan in het personeelssysteem. Het scherm toont het formulier, een regel controleert je saldo en de database legt de dag vast. Klopt het saldo niet, laat dan de gegevens nakijken.', 'You ask for a day off in the staff system. The screen shows the form, a rule checks your balance, the database records the day. Is the balance wrong? Have the data checked.'),
   },
 
   'eng.itbasics.integration.queue': {

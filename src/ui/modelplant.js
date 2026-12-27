@@ -115,7 +115,7 @@ export function joinrows(m, L) {
   const total = (rows) => sum(rows.map((r) => r[1]));
   const out = [...table(2, 0, m.left, [64, 60], L, (r) => !names.has(m.left.rows[r][0])), ...table(160, 0, m.right, [68, 70], L)];
   const y = 20 + 26 * (m.left.rows.length + 1) + 12;
-  out.push(...bold(2, y + 4, `${L(m.before)}: ${total(m.left.rows)} ${L(m.unit)}`, { width: 290, anchor: 'start' }), ...down(150, y + 14, y + 36));
+  out.push(...bold(2, y + 4, `${L(m.before)}: ${total(m.left.rows)} ${L(m.unit)}`, { width: 290, anchor: 'start' }), ...down(190, y + 4, y + 36));
   const res = { name: m.result, heads: [m.right.heads[1], m.left.heads[1]], rows: kept.map((r) => [names.get(r[0]), r[1]]) };
   out.push(...table(70, y + 40, res, [96, 64], L));
   const z = y + 40 + 20 + 26 * (kept.length + 1);
@@ -186,7 +186,7 @@ const SIGNS = {
 export function sixchecks(m, L) {
   need(m.checks.length === 6, 'six checks');
   need(m.checks.every(([s]) => SIGNS[s]), 'no such sign');
-  const out = [rect(2, 2, 296, 40, 'mc-node-on', 6), ...bold(150, 22, L(m.record), { width: 290, cls: 'mc-on' }), line(150, 42, 150, 52, 'mc-link')];
+  const out = [rect(2, 2, 296, 40, 'mc-node-on', 6), ...bold(150, 22, L(m.record), { width: 290, cls: 'mc-on' })];
   m.checks.forEach(([s, name], i) => {
     const [x, y] = [2 + (i % 2) * 150, 54 + Math.floor(i / 2) * 90];
     out.push(rect(x, y, 146, 84, 'mc-cell', 6), ...SIGNS[s](x + 73, y + 30), ...bold(x + 73, y + 64, L(name), { width: 140 }));
@@ -211,7 +211,7 @@ export function chainclock(m, L) {
     out.push(...down(105, y + 40, y + 54));
   });
   out.push(rect(2, 272, 206, 40, 'mc-node-on', 5), ...bold(105, 292, L(m.meeting), { width: 200, cls: 'mc-on' }), ...bold(254, 292, clock(m.meet)));
-  out.push(...text(150, 336, `${num(age, L)} ${L(m.unit)} ${L(m.age)}`, { cls: 'mc-big', width: 290 }));
+  out.push(...text(105, 336, `${num(age, L)} ${L(m.unit)} ${L(m.age)}`, { cls: 'mc-big', width: 206 }));
   return [out, 350];
 }
 
@@ -242,7 +242,7 @@ export function stores(m, L) {
   need(m.three.length === 3, 'three stores');
   const art = [shelves(16), pool(120), [...shelves(206), ...pool(268)]];
   const out = art.flat();
-  [40, 140, 258].forEach((y, i) => out.push(...bold(220, y - 12, m.three[i][0], { width: 150 }), ...small(220, y + 16, L(m.three[i][1]), { width: 150 })));
+  [40, 140, 258].forEach((y, i) => out.push(...bold(220, y - 12, L(m.three[i][0]), { width: 150 }), ...small(220, y + 16, L(m.three[i][1]), { width: 150 })));
   out.push(line(2, 94, 298, 94, 'mc-thin'), line(2, 188, 298, 188, 'mc-thin'));
   return [out, 312];
 }

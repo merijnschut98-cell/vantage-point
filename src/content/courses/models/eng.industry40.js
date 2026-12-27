@@ -62,7 +62,7 @@ export default {
     name: L('Warehouse, lake, lakehouse', 'Warehouse, lake, lakehouse'),
     own: true,
     alt: L('Een datawarehouse als kasten met dozen, een data lake als vijver met losse bestanden, en een lakehouse met kasten boven zo’n vijver.', 'A data warehouse as shelves with boxes, a data lake as a pool with loose files, and a lakehouse with shelves above such a pool.'),
-    draw: { three: [['datawarehouse', L('nette tabellen', 'tidy tables')], ['data lake', L('bestanden van elke soort', 'files of any kind')], ['lakehouse', L('met tabellen erbovenop', 'with tables on top')]] },
+    draw: { three: [[L('datawarehouse', 'data warehouse'), L('nette tabellen', 'tidy tables')], [L('data lake', 'data lake'), L('bestanden van elke soort', 'files of any kind')], [L('lakehouse', 'lakehouse'), L('met tabellen erbovenop', 'with tables on top')]] },
     parts: [
       P('Datawarehouse', 'Data warehouse', 'Hier staan opgeschoonde, nette tabellen met een vast ontwerp, klaar voor rapporten.', 'This holds cleaned, tidy tables with a fixed design, ready for reports.'),
       P('Data lake', 'Data lake', 'Hier staan ruwe bestanden, goedkoop bewaard. Pas als iemand ze leest, krijgen ze structuur.', 'This holds raw files, kept cheaply. They only get structure when someone reads them.'),
@@ -139,7 +139,7 @@ export default {
     parts: [
       P('Stippen', 'Dots', 'Van de dichte stippen leert het model. De open stippen krijgt het pas later te zien.', 'The model learns from the filled dots. It only gets to see the open dots later.'),
       P('Rustige lijn', 'Calm line', 'Deze volgt de grote richting en trekt zich niets aan van toevallige uitschieters.', 'This follows the broad direction and does not chase chance bumps.'),
-      P('Kronkellijn', 'Wiggly line', 'Deze raakt elke geziene stip en leert zo ook het toeval mee. Dat is overfitting.', 'This hits every dot it has seen, and so learns the chance bumps too. That is overfitting.'),
+      P('Kronkellijn', 'Wiggly line', 'Deze raakt elke geziene stip en leert zo ook het toeval mee. Dat is overfitting.', 'This hits every dot seen and so learns the chance bumps too: overfitting.'),
       P('Toets', 'Check', 'Kijk naar het getal bij “nieuw”: hoe ver zit de lijn gemiddeld ernaast bij onbekende stippen?', 'Look at the number after “new”: the average miss of the line on dots it did not know.'),
     ],
     work: L('Een model voorspelt welke lagers stukgaan en heeft het bij bekende lagers steeds goed. Vraag hoe ver het ernaast zit bij lagers die het niet kende: het getal achter “nieuw”.', 'A model predicts which bearings will fail and is always right for the ones it knows. Ask how far it is off for bearings it did not know: the number after “new”.'),

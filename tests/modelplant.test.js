@@ -20,7 +20,7 @@ const GOOD = {
   sixchecks: { record: L('een regel uit het stoplog'), checks: [['empty', L('volledig')], ['twice', L('uniek')], ['clock', L('op tijd')], ['range', L('valide')], ['target', L('juist')], ['differ', L('consistent')]] },
   chainclock: { steps: [[L('bronnen'), 22], [L('inname'), 23], [L('opslag'), 23.5], [L('transformatie'), 2], [L('semantisch model'), 6]], meet: 7.5, meeting: L('overleg'), age: L('oud'), unit: L('uur') },
   elt: { ways: [['ETL', 'etl'], ['ELT', 'elt']], platform: L('platform'), raw: L('ruwe kopie blijft') },
-  stores: { three: [['datawarehouse', L('nette tabellen')], ['data lake', L('alle soorten bestanden')], ['lakehouse', L('tabellen op bestanden')]] },
+  stores: { three: [[L('datawarehouse'), L('nette tabellen')], [L('data lake'), L('alle soorten bestanden')], [L('lakehouse'), L('tabellen op bestanden')]] },
   feeds: { real: L('echte lijn'), rows: [[L('3D-CAD-model'), 'none', L('geen data')], [L('simulatie'), 'once', L('een keer')], [L('live model'), 'live', L('steeds')]] },
   star: { fact: L('feitentabel'), events: L('stops'), dims: [L('machine'), L('product'), L('datum'), L('dienst')], dim: L('dimensietabellen') },
   overfit: { seen: [[5, 22], [20, 48], [35, 34], [50, 66], [65, 56], [80, 86], [95, 78]], fresh: [[20, 28], [35, 55], [50, 46], [65, 77], [80, 64], [90, 90]], calm: L('rustige lijn'), chase: L('jaagt elke stip na'), seenName: L('gezien'), freshName: L('nieuw'), miss: L('gemiddeld ernaast') },
@@ -116,6 +116,7 @@ test('version number: the next versions follow from the one shown', () => {
 
 test('six checks: one box each, and an unknown sign is refused', () => {
   assert.equal(nodes('sixchecks').filter((n) => n.tag === 'rect' && n.attrs.width === 146).length, 6);
+  assert.equal(ofClass(nodes('sixchecks'), 'mc-link', 'line').length, 0); // no loose stub between two boxes
   assert.throws(() => draw('sixchecks', { checks: GOOD.sixchecks.checks.slice(1) }), /six/);
   assert.throws(() => draw('sixchecks', { checks: GOOD.sixchecks.checks.map(([, n]) => ['star', n]) }), /sign/);
 });
@@ -127,6 +128,8 @@ test('chain of clocks: the age at the meeting is worked out from the first clock
   assert.ok(t.includes('07:30'));
   assert.ok(t.includes('9,5 uur oud'));
   assert.ok(texts('chainclock', {}, 'en').includes('9.5 uur oud'));
+  const at = (s) => nodes('chainclock').find((n) => (n.text || '').includes(s)).attrs.x;
+  assert.equal(at('uur oud'), at('overleg')); // the age sits under the meeting it belongs to
   assert.throws(() => draw('chainclock', { meet: 5 }), /after the last step/);
 });
 

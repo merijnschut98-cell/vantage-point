@@ -145,7 +145,7 @@ With three layers under water the lowest second line of `iceberg` has at most 23
 | `sixchecks` | One record and six checks, two by three | `record` L; `checks` (6 of [sign, name L]; signs `empty`, `twice`, `clock`, `range`, `target`, `differ`) | `eng.industry40.dimensions.measure` |
 | `chainclock` | Five steps with their clock, the age at the meeting | `steps` (5 of [name L, hour], in time order); `meet` (after the last step); `meeting`, `age`, `unit` L | `eng.industry40.pipeline.latency` |
 | `elt` | Two orders of extract, load, transform, the platform framed | `ways` (2 of [name, order]; order starts with `e` and has `t` and `l`); `platform`, `raw` L | `eng.industry40.pipeline.elt` |
-| `stores` | Shelves, a pool, shelves over a pool | `three` (3 of [name, note L]) | `eng.industry40.pipeline.store` |
+| `stores` | Shelves, a pool, shelves over a pool | `three` (3 of [name L, note L]) | `eng.industry40.pipeline.store` |
 | `feeds` | The real line and three models: no data, once, all the time | `real` L; `rows` (3 of [name L, `none`, `once` or `live` in that order, note L]) | `eng.industry40.twin.kinds` |
 | `star` | A fact table with four dimensions around it | `fact`, `events`, `dim` L; `dims` (4 L) | `eng.industry40.powerbi.star` |
 | `overfit` | The same dots with a straight line and a line through every dot | `seen` (more than 2), `fresh` (more than 2 points from 0 to 100, inside the range seen, further from the chasing line than from the straight one); `calm`, `chase`, `seenName`, `freshName`, `miss` L | `eng.industry40.ml.overfit` |
