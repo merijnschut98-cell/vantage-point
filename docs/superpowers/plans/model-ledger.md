@@ -1525,3 +1525,12 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-27 | Review of eighteen IT basics and Industry 4.0 cards | opus | 91 | 1 h 19 | 156k | approved after repair; eleven cards moved to their own subject, five questions renewed |
 | 2026-12-27 | Cold reading of the seven changed questions of 822 | opus | 2 | 1 min | 94k | nothing had to change; small wordings improved |
 | 2026-12-27 | Review of step 9 (situations, push-back, final recording) | opus | 59 | 2 h 18 | 278k | approved after repairs; no accidental zero, the question stays in view, a stuck microphone solved |
+| 2026-12-27 | Twelve model cards for eng.ot | sonnet | 101 | 52 min | 146k | built and reviewed |
+| 2026-12-27 | Review of twelve plant automation cards and three facts | opus | 92 | 1 h 56 | 364k | approved after repairs; two swapped labels, Purdue 1989, deadband against the last stored value |
+| 2026-12-27 | Nine model cards for eng.fluids | sonnet | 86 | 2 h 02 | 152k | built and reviewed |
+| 2026-12-27 | Cards plan step 10: live conversation as cards | sonnet | 79 | 1 h 50 | 322k | built and reviewed |
+| 2026-12-27 | Sixteen model cards for eng.cyber, eng.lines, eng.machining and eng.joining | sonnet | 146 | 3 h 30 | 222k | built and reviewed |
+| 2026-12-27 | Review of nine pump and pipe cards | opus | 71 | 1 h 38 | 319k | approved after repairs; four cards moved to their own part, three questions renewed |
+| 2026-12-27 | Review of sixteen security and workshop cards | opus | 121 | 1 h 55 | 252k | approved after repairs; six cards moved to their own part, six questions renewed |
+| 2026-12-27 | Cold reading of ten changed questions | opus | 2 | 1 min | 97k | two wordings had to change, small improvements in five others |
+| 2026-12-27 | Review of cards plan step 10, live conversation | opus | 67 | 3 h 29 | 265k | approved after repairs; spoken words are kept, the next card waits long enough, no request after leaving |
