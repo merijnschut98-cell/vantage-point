@@ -4,7 +4,7 @@
 2. In the micro lesson, in nl and en: `model: { id, after }`, `after` the number of the teach block (from 0) or `'example'`. Take the block after which everything on both sides of the card has been explained; a model explained over two blocks or two micro lessons comes after the last.
 3. Labels are the lesson's own words, the words its questions use too, in both languages. Read the lesson's questions before you name a part.
 4. The example on the back stands on its own: no "the plant" or "step 3" from a card he has not read yet.
-5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13) and `src/ui/modelquality.js` (quality, data below) and `src/ui/modelproject.js` (advice and stuck projects, data below) and `src/ui/modeltalk.js` (negotiating and leading outside your field, data below) and `src/ui/modelplan.js` (planning, data below) and `src/ui/modelagile.js` (agile, Scrum and group work, data below) and `src/ui/modelearth.js`, `modelclimate.js`, `modelresources.js` and `modelpeople.js` (world.earth, data below) and `src/ui/modelrun.js` (running and closing a project, data below) and `src/ui/modeldevops.js` (software delivery and IT service, data below) and `src/ui/modelit.js` (IT projects and scaling, data below) and `src/ui/modelrel.js` (reliability, data below) and `src/ui/modelportfolio.js` (programmes and governance, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
+5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13) and `src/ui/modelquality.js` (quality, data below) and `src/ui/modelproject.js` (advice and stuck projects, data below) and `src/ui/modeltalk.js` (negotiating and leading outside your field, data below) and `src/ui/modelplan.js` (planning, data below) and `src/ui/modelagile.js` (agile, Scrum and group work, data below) and `src/ui/modelearth.js`, `modelclimate.js`, `modelresources.js` and `modelpeople.js` (world.earth, data below) and `src/ui/modelrun.js` (running and closing a project, data below) and `src/ui/modeldevops.js` (software delivery and IT service, data below) and `src/ui/modelit.js` (IT projects and scaling, data below) and `src/ui/modelrel.js` (reliability, data below) and `src/ui/modelportfolio.js` (programmes and governance, data below) and `src/ui/modelspc.js` (measurement and SPC, data below) and `src/ui/modelcost.js` (cost engineering, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
 6. Limits: 10 labels, 3 to 5 parts of 18 words, example 35, description 30. Write whole, plain sentences, never notes: since the compact card (26 December) three or four full parts and a full example fit at 360 px without scrolling.
 7. `by` with a `source` you opened, or `own: true`. A disputed maker or a much misread model: say so on the card.
 8. `seeModel` passes the checker but shows nothing yet; do not use it until the line "Model: ..." is built.
@@ -247,6 +247,45 @@ Every name is a label `{ nl, en }` unless it says otherwise. Each shape refuses 
 | `velocity` | Six bars and the band from the lowest to the highest | `values` (6 whole numbers, the lowest at least a third of the highest); `y`, `x`, `band` L | `pm.agile.points.velocity` |
 | `joins` | Eight people alone, in pairs, in fours, together | `steps` (4 L) | `pm.formats.session.room` |
 | `diamond` | Dots that grow in number, then drop out | `open`, `wide`, `gather`, `narrow`, `choose`, `close` L | `pm.formats.workshop.agenda` |
+
+## Data of the shapes in `modelspc.js`
+
+`L` is a pair `{ nl, en }`. Curves, limits, sums and signals are worked out by the shape; every shape refuses wrong data.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `targets` | Four targets, two by two: aim off or not, spread small or wide | `shots` (at least 5 [x, y] around 0), `off` [x, y], `wide` [small, large]; `rows`, `cols` (2 L) | `eng.spc.measerror.width` |
+| `verdict` | Table of part against verdict, the two mistakes in colour | `judge`, `part` L; `cols`, `rows` (2 L); `cells` (4 L: good passed, good rejected, bad passed, bad rejected) | `eng.spc.attribute.errors` |
+| `voices` | A run between its own control limits, customer limits on the same scale | `values` (at least 12, a stable process), `lsl`, `usl`; `lsln`, `usln`, `ucl`, `lcl`, `process`, `customer` L | `eng.spc.limits.short` |
+| `wander` | Narrow bells that move, the wide bell of all, Cpk and Ppk below | `groups` (at least 4 of 2 to 5 numbers), `lsl`, `usl`; `short`, `long`, `time`, `lsln`, `usln`, `cpk`, `ppk` L | `eng.spc.ppk.stable` |
+| `loss` | The loss curve over the old view of two limits | `lsl`, `target`, `usl` (target in the middle), `marks` (0 to 1); `lsln`, `usln`, `goal`, `y`, `square`, `post` L | `eng.spc.capspec.manager` |
+| `runs` | Six small charts, a pattern in each | `panels` (6 of { `kind` shift, trend, cycle, strata, mixture or outside, `values` at least 15, `label` L }) | `eng.spc.patterns.split` |
+| `gaugesplit` | A bar split in parts and gauge, the gauge again in two | `sigma` { `part`, `repeat`, `repro` }; `all`, `parts`, `gauge`, `repeat`, `repro`, `fixRepeat`, `fixRepro`, `note` L | `eng.spc.msa.truth` |
+| `guard` | A tolerance with a strip of uncertainty on both sides of each limit | `nominal`, `tol`, `u`, `digits`, `unit`; `lsln`, `usln`, `good`, `band`, `bad` L | `eng.spc.uncertainty.guard` |
+| `mixing` | The same process charted twice, one or two spindles a subgroup | `a`, `b` (at least 6 subgroups of 4), `stable`; `heads`, `says` (2 L) | `eng.spc.charts.freeze` |
+| `cusum` | Single readings, and their upper sum below | `readings` (at least 12, in sigma), `k`, `h`; `raw`, `target`, `sum`, `limit`, `signal` L | `eng.spc.smallshift.cusum` |
+| `ewma` | Single readings, their weighted average and the weights | `readings`, `lambda`; `raw`, `target`, `average`, `limit`, `weights`, `older` L | `eng.spc.smallshift.price` |
+| `probplot` | Two probability plots, one above the other | `panels` (2 of { `values` at least 12, `label` L }); `x`, `y` L | `eng.spc.nonnormal.why` |
+| `ocap` | Signal, three checks each with a way out, escalate, note | `checks` (3 L, two lines at most); `signal`, `found`, `none`, `note` L | `eng.spc.patterns.ocap` |
+
+## Data of the shapes in `modelcost.js`
+
+`L` is a pair `{ nl, en }`. Sums, rates, totals and the crossing points are worked out by the shape; every shape refuses wrong data.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `costpile` | Cost price of one part for two batches, a bar and a table | `material`, `machine`, `setup` (per batch), `scrap`, `overhead` (percent), `batches` (large, small); `batch` L, `names` (5 L) | `eng.cost.costprice.practice` |
+| `drivers` | Overhead into two pools, a price per time, what two products pay per part | `pools` (2 of { `name` L, `cost`, `count`, `per` L }), `products` (2 of { `name` L, `batch` }); `overhead`, `each`, `batch`, `part` L | `eng.cost.abc.practice` |
+| `doubling` | Time per unit at each doubling of the number made | `first` (minutes at unit `start`), `start`, `rate` (percent), `steps` 3; whole minutes; `y`, `x`, `min` L | `eng.cost.shouldcost.learning` |
+| `breakeven` | Fixed cost, total cost and revenue, loss and profit coloured | `fixed`, `price`, `variable`, `max` (units); `revenue`, `total`, `fixedName`, `point`, `money`, `units`, `loss`, `profit` L | `eng.cost.contribution.breakeven` |
+| `twoways` | Two bars: cost plus mark-up, and market price minus margin, with the gap between them | `market`, `margin` (percent of price), `estimate` (above the allowable cost), whole euros, the gap at least a tenth of the highest price; `plus`, `target`, `cost`, `markup`, `marginName`, `price`, `allow`, `gap`, `marketName` L | `eng.cost.pricing.gap` |
+| `whale` | Profit of customers added up, best first | `profits` (6 to 10, thousands, falling); `y`, `total`, `x` L | `eng.cost.profitability.cts` |
+| `deathspiral` | One machine cost over fewer and fewer parts | `fixed`, `parts` (3, falling); `machine`, `year`, `units`, `each`, `leave` L | `eng.cost.makebuy.practice` |
+| `cashline` | Cash after each year, through zero at the payback time | `invest`, `saving`, `years` (3 to 6); `back`, `yearsName`, `y`, `x` L | `eng.cost.capex.payback` |
+| `discount` | Three yearly amounts and what each is worth today, minus the purchase | `rate` (percent), `amount`, `years` 3, `invest`; amounts rounded to hundreds, the rounded sum must fit; `got`, `worth`, `year`, `sumName`, `paid`, `npv` L | `eng.cost.capex.npv` |
+| `qualitycost` | Two piles of two kinds of cost on one scale | `piles` (2 of { `head` L, `parts` (2 of { `name` L, `cost` }) }) | `eng.cost.waste.practice` |
+| `boxscore` | One page, three blocks of measures in two weeks | `week` L, `weeks` (2), `blocks` (3 of { `head` L, `rows` [{ `name` L, `values` (2), `money` or `plain` }] }); the second block makes 100% | `eng.cost.vsc.box` |
+| `costbridge` | From last year's cost to this year's: volume, price, your effect | `old`, `now` ({ `parts`, `use`, `price` }), `unit` text; `names` (5 L), `parts` L | `eng.cost.savings.proof` |
 
 ## Data of the shapes in `modeldevops.js`
 

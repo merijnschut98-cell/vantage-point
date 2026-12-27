@@ -87,6 +87,7 @@ export default {
         {
           id: "practice",
           title: "In practice: check the times",
+          model: { id: 'eng.cost.costprice.practice', after: 0 },
           teach: [
             "What you see: a calculation sheet per quote, with standard times from the routing, the list of process steps and times. Failure modes: standard times nobody has checked against real times; setup spread over an assumed batch of 500 while orders come in at 50; last year’s material price.\n\nExperts argue about precision. Full activity-based costing is accurate but costly to maintain, so most smaller plants live with one or two surcharges. A sharp question: “When did anyone last compare calculated times with actual times?”",
           ],
@@ -538,6 +539,7 @@ export default {
         {
           id: "practice",
           title: "In practice: who subsidises whom",
+          model: { id: 'eng.cost.abc.practice', after: 0 },
           teach: [
             "What you see: ABC studies show low-volume specials, small orders and demanding customers being subsidised by the high runners. Failure modes: an ABC model built into the ERP that nobody maintains, and drivers so detailed that the debate is about the model, not the plant.\n\nExperts argue: Lean accountants such as Brian Maskell prefer simple value stream costs, which gather all costs of one product family, to detailed product costing. A sharp question: “Which products cause this overhead, and does our key show that?”",
           ],
@@ -740,6 +742,7 @@ export default {
         {
           id: "learning",
           title: "The learning curve",
+          model: { id: 'eng.cost.shouldcost.learning', after: 0 },
           teach: [
             "The learning curve: in labour-intensive work, every doubling of cumulative volume, all units made so far, cuts the time per unit to a fixed percentage, often 80 to 90%. With an 85% curve, unit 200 takes 85% of the time of unit 100.\n\nWright (1936) described it for aircraft building, using the average time over all units; the per-unit version used here is usually credited to Crawford. Use it with new products: a price that stays flat over years of rising volume suggests the savings stay with the supplier.",
           ],
@@ -780,16 +783,16 @@ export default {
       said: "What engineers say: “Our should-cost says fourteen. Before we push, let’s see their routing. If they need nine minutes, maybe our drawing is the problem.”",
       recall: [
         {
-          hint: 'The percentage belongs to a fixed step in the number of units made. What is that step, and what is it a percentage of?',
-          q: "The more often a plant makes a product, the faster it goes. For this product the plant works with a learning curve of 85%. What drops to 85%, and when?",
+          hint: 'How many brackets must have been made in total before the number has doubled?',
+          q: "A supplier has already made 8,000 brackets. Each time that total doubles, a bracket takes 80% of the time it took before. Next year he makes 1,000 more. How much faster does he make a bracket at the end of that year?",
           options: [
-            "The price per piece, after each year that the product runs",
-            "The time per piece, after each year that the product runs",
-            "The time per piece, at each doubling of the number made",
-            "The price per piece, at each doubling of the number made",
+            "About 20% faster, as a year of experience has been added",
+            "As fast as now, as the learning stops after 8,000 units",
+            "A few percent faster, as 1,000 more is not a doubling",
+            "Over 10% faster, as 1,000 units is over 10% of 8,000",
           ],
-          answer: "The time per piece, at each doubling of the number made",
-          why: "If piece 100 took 10 hours, piece 200 takes about 8.5 hours. For the next 15% you have to get to 400 pieces. So it goes fast at first, and later you hardly notice it. The price does not drop along by itself: you have to talk to the supplier about that.",
+          answer: "A few percent faster, as 1,000 more is not a doubling",
+          why: "The time only drops to 80% at 16,000 brackets. With 9,000 he is still far from that: a bracket then goes about 4% faster. At the start the number doubles quickly, after thousands of units that takes years. So do not count on a large drop with an experienced supplier. This is called a learning curve.",
         },
         {
           hint: 'Look at how you got from unit 100 to unit 200. Is the step from 200 to 400 the same kind of step?',
@@ -975,6 +978,7 @@ export default {
         {
           id: "breakeven",
           title: "Break-even volume",
+          model: { id: 'eng.cost.contribution.breakeven', after: 0 },
           teach: [
             "Break-even volume is the fixed costs divided by the contribution margin per unit.\n\nIt shows how much has to be sold before a line or product earns anything, and how sensitive profit is to volume. Engineers meet this in investment cases and when sales asks “what is the lowest price we can go?”",
           ],
@@ -1222,6 +1226,7 @@ export default {
         {
           id: "practice",
           title: "In practice: the death spiral",
+          model: { id: 'eng.cost.makebuy.practice', after: 0 },
           teach: [
             "What you see: outsourcing proposals that compare purchasing’s piece prices with finance’s full cost prices. A known failure is the death spiral: the machine stays, its fixed costs spread over fewer parts, the remaining parts look dearer, and the next part is outsourced too.\n\nExperts argue about how much to keep: some keep only the core; others keep own capacity or a second source for flexibility. A sharp question: “If we stop making this, what happens to the machine and the people?”",
           ],
@@ -1439,6 +1444,7 @@ export default {
         {
           id: "gap",
           title: "Closing the gap early",
+          model: { id: 'eng.cost.pricing.gap', after: 0 },
           teach: [
             "Example: the market pays €48 and the company needs a 15% profit margin on price, so the allowable cost is €40.80. The current estimate is €45, a gap of €4.20.\n\nThat gap becomes the target for design, process and suppliers, closed with value engineering (reviewing the drawing with the supplier to cut cost without losing function) and should-cost (your own bottom-up estimate of what the part ought to cost). Target costing works best early, while the drawing can still change.",
           ],
@@ -1630,6 +1636,7 @@ export default {
         {
           id: "cts",
           title: "Cost-to-serve behind the price",
+          model: { id: 'eng.cost.profitability.cts', after: 0 },
           teach: [
             "The difference sits in cost-to-serve: what a customer costs beyond the product itself. Small orders and extra setups, rush orders, special packaging, many deliveries, engineering changes, returns, long payment terms.\n\nTime-driven ABC prices the minutes a customer takes: minutes per order, per delivery, per change, times the cost per minute of capacity. Two customers buying the same part at the same price can differ hugely in profit.",
           ],
@@ -2081,6 +2088,7 @@ export default {
         {
           id: "payback",
           title: "Payback time and the blind spot",
+          model: { id: 'eng.cost.capex.payback', after: 0 },
           teach: [
             "Payback time = investment / yearly cash saving.\n\nIt is simple and widely used: plants often want improvement projects to pay back within roughly 2 to 3 years. It ignores what happens after payback and when the money comes, so it favours quick wins over long-lived assets.",
           ],
@@ -2097,6 +2105,7 @@ export default {
         {
           id: "npv",
           title: "Net present value and IRR",
+          model: { id: 'eng.cost.capex.npv', after: 0 },
           teach: [
             "Net present value (NPV) brings every future cash flow back to today with a discount rate r, the company’s required rate of return (often somewhere between 6 and 12% a year), and subtracts the investment. Money due in two years at 10% is worth about 83% of its face value today. An NPV above zero means the project earns more than the required rate.\n\nThe internal rate of return (IRR) is the rate at which the NPV is exactly zero.",
           ],
@@ -3053,6 +3062,7 @@ export default {
         {
           id: "practice",
           title: "In practice: scrap reports",
+          model: { id: 'eng.cost.waste.practice', after: 0 },
           teach: [
             "What you see: a scrap report in pieces, a quality cost figure of “scrap × cost price”, and an overtime budget nobody links to rework. Failure modes: pricing all scrap at full cost price, so the saving can never be found in the accounts; forgetting the bottleneck, so the biggest loss is missed.\n\nExperts argue whether full cost shows the “true” cost of waste; controllers mostly prefer variable cost for savings. A sharp question: “Which invoice gets smaller when this waste stops?”",
           ],
@@ -3275,6 +3285,7 @@ export default {
         {
           id: "box",
           title: "The box score",
+          model: { id: 'eng.cost.vsc.box', after: 0 },
           teach: [
             "Maskell’s box score shows a value stream on one page each week: operational measures (on-time delivery, dock-to-dock lead time, first-time-through), capacity (productive, non-productive and available time) and financial ones (revenue, material cost, conversion cost, value stream profit).\n\nFreed capacity shows as “available”, with a plan for it, so a Lean gain is visible without pretending it is already cash.",
           ],
@@ -3347,16 +3358,16 @@ export default {
           why: "So a manager who is judged on profit can improve his figures with units nobody ordered. Lean wants less stock, because money is tied up in it. The rules for the annual accounts do require this method, by the way.",
         },
         {
-          hint: 'A standard cost report mostly talks in money. What else does a team on the floor look at?',
-          q: "A Lean team wants to see each week whether its work pays off. The financial report only shows cost per product. So the team makes a box score. What is on it that the report lacks?",
+          hint: 'Is less money going out now? And is anything being made in those hours yet?',
+          q: "A team keeps a box score every week: one page with figures on delivery, capacity and money. Thanks to faster setups, a machine now has 20 hours a week left. There is no work for those hours yet. How does the team put this on the page?",
           options: [
-            "The planned cost price of the items in the ERP system",
-            "How fast work flows, what time is freed and what it earns",
-            "How much the machines went over their yearly budget",
-            "The amount for fixed costs in next year’s budget",
+            "As a saving under money: 20 hours times the hourly rate",
+            "As available time under capacity, with a plan beside it",
+            "As productive time under capacity, as the machine can run",
+            "As extra revenue under money, as more units can be made",
           ],
-          answer: "How fast work flows, what time is freed and what it earns",
-          why: "A faster delivery or free machine time does not show up at once in the cost per product. On the box score they stand next to the money, on one page. So the team sees that something is improving before the profit changes.",
+          answer: "As available time under capacity, with a plan beside it",
+          why: "Not one euro less is going out and nothing extra is being sold yet, so it does not belong under money. The time only becomes productive when the machine makes something in it. If the team leaves the hours out, nobody sees that something has improved. So they stand on the page as available, with a plan to use them.",
         },
         {
           q: "A factory wants a simple view of what the work costs per product family. It follows all steps from raw material to shipping as one whole. This is called value stream costing. What belongs to it? Select all that apply.",
@@ -3487,6 +3498,7 @@ export default {
         {
           id: "proof",
           title: "Proof: the budget take-down",
+          model: { id: 'eng.cost.savings.proof', after: 0 },
           teach: [
             "The strongest proof is a budget take-down: the controller lowers next year’s budget for that cost line, or the headcount, by the saving, and the plant manager signs. A saving that nobody will take out of the budget is not believed.\n\nKeep stock out of the P&L savings: a cash release goes into the working-capital report. And watch double counting: two projects claiming the same overtime or the same scrap.",
           ],
