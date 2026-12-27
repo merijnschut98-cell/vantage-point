@@ -109,7 +109,7 @@ export default {
       note: L('maxima bij een sprint van een maand', 'maximums for a one-month sprint'),
     },
     parts: [
-      [L('Sprint', 'Sprint'), L('De ronde waarin de andere vier vallen. De tijden zijn maxima bij een sprint van een maand.', 'The round that holds the other four. The times are maximums for a one-month sprint.')],
+      [L('Sprint', 'Sprint'), L('De sprint bevat de andere vier. De tijden zijn maxima bij een sprint van een maand.', 'The sprint holds the other four. The times are maximums for a one-month sprint.')],
       [L('Sprint Planning', 'Sprint Planning'), L('Aan het begin kiest het team een doel, het werk en de aanpak.', 'At the start the team chooses a goal, the work and the approach.')],
       [L('Daily Scrum', 'Daily Scrum'), L('Elke werkdag kijkt het team of het op weg is naar het sprintdoel.', 'Every working day the team checks whether it is heading for the sprint goal.')],
       [L('Review en Retrospective', 'Review and Retrospective'), L('Eerst bespreekt het team het resultaat met belanghebbenden, daarna de eigen manier van werken.', 'First the team discusses the result with stakeholders, then its own way of working.')],
@@ -133,10 +133,10 @@ export default {
       ],
     },
     parts: [
-      [L('Artefact en toezegging', 'Artefact and commitment'), L('Een artefact is een lijst of resultaat. De toezegging is het doel of de afspraak daarbij.', 'An artefact is a list or a result. The commitment is the goal or agreement behind it.')],
-      [L('Product Backlog', 'Product Backlog'), L('De lijst met alles wat beter kan. Het Product Goal is het doel op langere termijn.', 'The list of everything that could be better. The Product Goal is the longer-term objective.')],
+      [L('Artefact en toezegging', 'Artefact and commitment'), L('Een lijst of resultaat. De toezegging is het doel of de afspraak erbij.', 'A list or a result. The commitment is the goal or agreement behind it.')],
+      [L('Product Backlog', 'Product Backlog'), L('De lijst met alles wat beter kan. Het Product Goal is het verre doel.', 'The list of all improvements. The Product Goal is the far goal.')],
       [L('Sprint Backlog', 'Sprint Backlog'), L('Het plan voor deze sprint. Het Sprint Goal is het ene doel ervan.', 'The plan for this sprint. The Sprint Goal is its single objective.')],
-      [L('Increment', 'Increment'), L('Een werkend stuk dat af is. De Definition of Done zegt wanneer iets af is.', 'A working piece that is done. The Definition of Done says when something is done.')],
+      [L('Increment', 'Increment'), L('Een werkend stuk dat af is. De Definition of Done zegt wanneer iets af is.', 'A piece that works. The Definition of Done says when it is done.')],
     ],
     work: L('Een verpakker wil minder verkeerde dozen: het Product Goal. Na sprint 1 controleert lijn 2 de etiketten: het Sprint Goal. Af betekent getest met echte dozen: de Definition of Done.', 'A packaging firm wants fewer wrong boxes: the Product Goal. After sprint 1, line 2 checks the labels: the Sprint Goal. Done means tested with real boxes: the Definition of Done.'),
   },
@@ -177,7 +177,7 @@ export default {
     },
     parts: [
       [L('Zodat', 'So that'), L('Het belangrijkste deel van de zin: het zegt waarom iemand dit wil.', 'The most important part of the sentence: it says why someone wants this.')],
-      [L('Card', 'Card'), L('De story past op een kaartje. Het is een geheugensteun, geen volledige beschrijving.', 'The story fits on a card. It is a reminder, not a full description.')],
+      [L('Card', 'Card'), L('De story past op een kaartje. Dat is een geheugensteun, geen contract.', 'The story fits on a card. That is a reminder, not a contract.')],
       [L('Conversation', 'Conversation'), L('De details komen uit een gesprek tussen gebruikers en bouwers.', 'The details come from a conversation between users and builders.')],
       [L('Confirmation', 'Confirmation'), L('Jullie spreken af hoe je controleert dat het werkt.', 'You agree how you will check that it works.')],
     ],

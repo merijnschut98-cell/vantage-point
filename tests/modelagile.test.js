@@ -99,6 +99,7 @@ test('velocity: the band runs from the lowest to the highest of six sprints, and
   assert.equal(Math.round(band.attrs.y + band.attrs.height), Math.round(Math.max(...ys)));
   refused('velocity', { ...velocity, values: [1, 2, 3] }, /six/);
   refused('velocity', { ...velocity, values: [5, 5, 5, 5, 5, 5] }, /range/);
+  refused('velocity', { ...velocity, values: [2, 15, 11, 17, 14, 13] }, /no room/);
 });
 
 test('joins: eight people alone, in pairs, in fours and all together', () => {

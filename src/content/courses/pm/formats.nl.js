@@ -2477,8 +2477,8 @@ export default {
         {
           q: 'Je gebruikt 1-2-4-All: twaalf mensen denken eerst alleen na, praten dan in tweetallen, dan in viertallen en dan met de hele groep. Een collega wil de tweetallen en viertallen schrappen. Wat verlies je daarmee?',
           options: [
-            'De stille tijd waarin mensen zelf een idee bedenken',
             'Ideeën die iemand niet voor de hele zaal durft te noemen',
+            'De stille tijd waarin mensen zelf een idee bedenken',
             'Het oordeel van de groepjes over welk idee het beste is',
             'Het moment waarop de hele zaal ideeën van anderen hoort',
           ],
