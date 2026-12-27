@@ -59,7 +59,7 @@ export function stops(m, L) {
     out.push(line(X[0], y + 8, end[i], y + 8, 'mc-arc'), dot(X[0], y + 8, 7, 'mc-head'), dot(end[i], y + 8, 7, 'mc-head'));
     if (i === 1) {
       out.push(line(end[1] + 12, y + 8, X[2] - 9, y + 8, 'mc-lost'), arrow(X[2], y + 8, 1, 0, 'mc-head-m'));
-      out.push(dot(end[1], y + 27, 6, 'mc-stone'), path(`M${end[1] - 11} ${y + 48}a11 12 0 0 1 22 0z`, 'mc-stone'), ...text(end[1] - 18, y + 36, L(m.person), { width: 120, anchor: 'end' }));
+      out.push(rect(X[1] - 4, y + 25, 8, 22, 'mc-gap', 0), dot(end[1], y + 27, 6, 'mc-stone'), path(`M${end[1] - 11} ${y + 48}a11 12 0 0 1 22 0z`, 'mc-stone'), ...text(end[1] - 18, y + 36, L(m.person), { width: 120, anchor: 'end' }));
     }
     if (i === 2) out.push(arrow(X[2] + 14, y + 8, 1, 0), ...text(X[2], y + 36, L(m.auto), { width: 80 }));
   });
@@ -108,7 +108,7 @@ export function switchlamp(m, L) {
     out.push(rect(cx - 30, 200, 60, 30, lit ? 'mc-cell-on' : 'mc-cell', 15), dot(cx + (lit ? 14 : -14), 215, 11, 'mc-ghost'));
     out.push(...text(cx, 252, L(s.flag), { width: 140 }), ...text(cx, 292, L(s.name), { width: 140, cls: 'mc-big' }));
   });
-  out.push(line(150, 56, 150, 304, 'mc-thin'), arrow(159, 215, 1, 0), line(141, 215, 152, 215, 'mc-arc'));
+  out.push(line(150, 56, 150, 200, 'mc-thin'), line(150, 230, 150, 304, 'mc-thin'), arrow(159, 215, 1, 0), line(141, 215, 152, 215, 'mc-arc'));
   return [out, 308];
 }
 

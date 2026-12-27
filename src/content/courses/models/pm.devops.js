@@ -169,7 +169,7 @@ export default {
     parts: [
       P('Impact', 'Impact', 'Hoeveel mensen of lijnen last hebben van de storing. Hoe hoger, hoe meer.', 'How many people or lines suffer from the outage. The higher, the more.'),
       P('Urgentie', 'Urgency', 'Hoe snel de storing schade doet. Hoe verder naar rechts, hoe sneller.', 'How fast the outage does damage. The further right, the faster.'),
-      P('1 en 4', '1 and 4', 'Allebei hoog is prioriteit 1, allebei laag is prioriteit 4.', 'Both high is priority 1, both low is priority 4.'),
+      P('1 en 4', '1 and 4', 'Allebei hoog is 1, allebei laag is 4.', 'Both high is 1, both low is 4.'),
       P('2 of 3', '2 or 3', 'Hoog en laag door elkaar? Spreek vooraf af of dat prioriteit 2 of 3 is.', 'One high, one low? Agree beforehand whether that is priority 2 or 3.'),
     ],
     work: L('De scanner in de verzendhal valt uit terwijl de vrachtwagen wacht: allebei hoog, dus prioriteit 1. Een kapot scherm in een lege vergaderruimte is prioriteit 4.', 'The scanner in the dispatch hall fails while the lorry waits: both high, so priority 1. A broken screen in an empty meeting room is priority 4.'),
@@ -199,7 +199,7 @@ export default {
   'pm.devops.leanops.andon': {
     shape: 'andon',
     name: L('Andon', 'Andon'),
-    by: L('Productiesysteem van Toyota. Eigen tekening', 'From Toyota’s production system. Our own drawing'),
+    by: L('Productiesysteem van Toyota. Eigen tekening', 'Toyota’s production system. Our own drawing'),
     source: 'https://global.toyota/en/company/vision-and-philosophy/production-system/index.html',
     alt: L('Van boven naar beneden: koord, lamp, teamleider en de vraag of het binnen de cyclus lukt. Ja: de lijn loopt door. Nee: stoppen.', 'From top to bottom: cord, light, team leader and whether it is solved within the cycle. Yes: the line runs on. No: it stops.'),
     draw: {
@@ -207,10 +207,10 @@ export default {
       yes: L('ja', 'yes'), goes: L('lijn loopt door', 'line runs on'), no: L('nee', 'no'), stops: L('lijn stopt', 'line stops'),
     },
     parts: [
-      P('Melden', 'Report', 'Wie een fout ziet, trekt aan het koord. Een lamp gaat branden en de teamleider komt.', 'Whoever sees a fault pulls the cord. Then a light comes on and the team leader comes.'),
+      P('Melden', 'Report', 'Wie een fout ziet, trekt aan het koord. Een lamp gaat branden en de teamleider komt.', 'Whoever sees a fault pulls the cord: a light comes on and the team leader comes.'),
       P('Op tijd', 'In time', 'De cyclus is de tijd voor één stuk. Binnen de cyclus opgelost? Ja: de lijn loopt door.', 'The cycle is the time for one piece. Solved within the cycle? Yes: the line runs on.'),
       P('Te laat', 'Too late', 'Nee? De lijn stopt dan, zodat de fout niet verder gaat.', 'No? Then the line stops, so the fault is not passed on.'),
-      P('In IT', 'In IT', 'Daar is de lamp een automatisch alarm uit het systeem. Het team stopt en kijkt samen.', 'There the light is an automatic alert from the system. The team stops and looks together.'),
+      P('In IT', 'In IT', 'Daar is de lamp een automatisch alarm. Het team stopt en kijkt er samen naar.', 'There the light is an automatic alert. The team stops and looks at it together.'),
     ],
     work: L('Aan een inpaklijn loopt de etiketrol vast. De inpakker trekt aan het koord, de teamleider komt en samen hebben ze de rol op tijd vrij.', 'On a packing line the label roll jams. The packer pulls the cord, the team leader comes and together they free the roll in time.'),
   },

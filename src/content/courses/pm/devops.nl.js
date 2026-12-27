@@ -1795,7 +1795,7 @@ export default {
           why: 'Een cijfer kun je niet rechtstreeks verbeteren, net zomin als je gewicht op de weegschaal. Wel de gewoontes erachter: testen automatiseren, kleine stukjes leveren. DORA noemt zulke werkwijzen capabilities. Een extra tester werkt nog steeds met de hand, en een doel of overleg verandert het werk niet.',
         },
         {
-          q: 'Een team automatiseert sinds drie maanden zijn tests en levert nu minder vaak dan ervoor. De directie vraagt: “Is dit een gewoon dal, of werkt het niet?” Waaraan zie je dat?',
+          q: 'Een team automatiseert sinds drie maanden zijn tests en levert nu minder vaak dan ervoor. De directie vraagt: “Is dit een gewoon dal, of werkt het niet?” Waar kijk je naar?',
           hint: 'Zoek iets wat ook in het dal al vooruit hoort te gaan.',
           options: [
             'Of het team nu al vaker levert dan ervoor',
@@ -3199,7 +3199,7 @@ export default {
           why: 'Respons betekent alleen dat iemand ermee begint. Hoelang het herstel mag duren, is de oplostijd, en daar is hier niets over beloofd. Voor jou telt vooral die tweede. Vraag dus bij een contract naar beide.',
         },
         {
-          q: 'Op een kantoor met 200 mensen valt één laptop uit. Over een half uur moet de eigenaar ermee presenteren bij een klant. Een andere laptop is er niet. Welke prioriteit krijgt dit, van 1 (eerst) tot 4 (laatst)?',
+          q: 'Op een kantoor met 200 mensen valt één laptop uit. Over een half uur moet de eigenaar ermee presenteren bij een klant. Een andere laptop is er niet. Kijk naar impact en urgentie. Welke prioriteit krijgt dit, van 1 (eerst) tot 4 (laatst)?',
           options: [
             'Prioriteit 1, want straks is het te laat',
             'Prioriteit 1, want er wacht een klant',

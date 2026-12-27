@@ -1795,7 +1795,7 @@ export default {
           why: 'You cannot improve a figure directly, any more than your weight on the scales. You can improve the habits behind it: automating tests, delivering small pieces. DORA calls such practices capabilities. An extra tester still works by hand, and a target or a meeting does not change the work.',
         },
         {
-          q: 'A team has been automating its tests for three months and now delivers less often than before. Management asks: “Is this a normal dip, or does it not work?” How can you tell?',
+          q: 'A team has been automating its tests for three months and now delivers less often than before. Management asks: “Is this a normal dip, or does it not work?” What do you look at?',
           hint: 'Look for something that should already move forward during the dip.',
           options: [
             'Whether the team now delivers more often',
@@ -3199,7 +3199,7 @@ export default {
           why: 'Response just means that somebody starts on it. How long the repair may take is the resolution time, and nothing was promised about that here. For you mainly the second counts. So with a contract, ask about both.',
         },
         {
-          q: 'In an office of 200 people one laptop fails. In half an hour its owner has to present with it at a customer. There is no other laptop. Which priority does this get, from 1 (first) to 4 (last)?',
+          q: 'In an office of 200 people one laptop fails. In half an hour its owner has to present with it at a customer. There is no other laptop. Look at impact and urgency. Which priority does this get, from 1 (first) to 4 (last)?',
           options: [
             'Priority 1, because soon it is too late',
             'Priority 1, because a customer is waiting',
