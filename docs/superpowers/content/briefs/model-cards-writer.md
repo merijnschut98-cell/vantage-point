@@ -4,7 +4,7 @@
 2. In the micro lesson, in nl and en: `model: { id, after }`, `after` the number of the teach block (from 0) or `'example'`. Take the block after which everything on both sides of the card has been explained; a model explained over two blocks or two micro lessons comes after the last.
 3. Labels are the lesson's own words, the words its questions use too, in both languages. Read the lesson's questions before you name a part.
 4. The example on the back stands on its own: no "the plant" or "step 3" from a card he has not read yet.
-5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13) and `src/ui/modelquality.js` (quality, data below) and `src/ui/modelproject.js` (advice and stuck projects, data below) and `src/ui/modeltalk.js` (negotiating and leading outside your field, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
+5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13) and `src/ui/modelquality.js` (quality, data below) and `src/ui/modelproject.js` (advice and stuck projects, data below) and `src/ui/modeltalk.js` (negotiating and leading outside your field, data below) and `src/ui/modelplan.js` (planning, data below) and `src/ui/modelearth.js`, `modelclimate.js`, `modelresources.js` and `modelpeople.js` (world.earth, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
 6. Limits: 10 labels, 3 to 5 parts of 18 words, example 35, description 30. Write whole, plain sentences, never notes: since the compact card (26 December) three or four full parts and a full example fit at 360 px without scrolling.
 7. `by` with a `source` you opened, or `own: true`. A disputed maker or a much misread model: say so on the card.
 8. `seeModel` passes the checker but shows nothing yet; do not use it until the line "Model: ..." is built.
@@ -56,6 +56,23 @@ Numbers are written with a comma in Dutch and a point in English by the shape it
 | `histos` | Three histograms between the same two limits | `panels` (3 of { `label` L, `bars` (counts above 0, at least 7, as many in each) }); `lsl`, `usl`, `x` L | `eng.quality.datatools.histogram` |
 | `zones` | Traffic light over the tolerance, with the stop rules | `red`, `yellow`, `green`, `lsl`, `usl`, `half`, `then` L; `stops` [{ `signs` red, yellow or green, `label` L }] | `eng.quality.spcpractice.precontrol` |
 
+## Data of the shapes in `modelplan.js`
+
+`L` is a pair `{ nl, en }`. What follows from other numbers is worked out by the shape. A step of the shared `stairs` may have a `sub` (L): a small line below its name.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `activity` | The box of one activity, float in the middle | `es`, `dur`, `lf` (numbers); `unit`, `esName`, `efName`, `lsName`, `lfName`, `durName`, `float`, `forward`, `backward` L | `pm.plan.network.backward` |
+| `crashfast` | Two tasks three times on one scale: planned, crashed, overlapped | `first`, `second` ({ `name` L, `weeks` }); `shorter`, `overlap` (weeks); `unit`, `earlier`, `planned`, `crash`, `fast`, `overlaps` L | `pm.plan.compress.two` |
+| `hill` | Leaning hill, top at the most likely, dashed line at the PERT average | `o`, `m`, `p` (numbers, rising); `unit`, `oName`, `mName`, `pName`, `mean` L | `pm.plan.estimate.range` |
+| `scurve` | Chance of being done by a date, with P50 and P80 | `mean`, `sd` (P80 must land on a whole number); `x`, `y` L | `pm.plan.spread.confidence` |
+| `pooled` | Margin per task above, one buffer at the end below | `tasks` [{ `with`, `without` }], `share` (0 to 1); `unit`, `before`, `after`, `task`, `margin`, `buffer` L | `pm.plan.chain.buffer` |
+| `fever` | Buffer used against chain done, three colours | `amber`, `red` ([border at 0%, at 100%]); `path` [[done, used]]; `x`, `y`, `green`, `orange`, `halt` L | `pm.plan.chain.fever` |
+| `raci` | Table of three people, one A a row | `people` (3 L); `rows` [{ `what` L, `letters` (3) }]; `legend` (4 L: R, A, C, I) | `pm.plan.raci.letters` |
+| `overload` | Hours a week, the part above the line in colour | `hours` (at most 5), `available`; `unit`, `week`, `line`, `over` L | `pm.plan.capacity.histogram` |
+| `horizon` | Four small packages near, two rough blocks far | `near`, `pack`, `moment`, `far`, `rough` L; `blocks` (2 L) | `pm.plan.control.rolling` |
+| `fivefold` | One risk, five boxes around it | `ways` (5 of { `name`, `does` L }, clockwise from the top) | `pm.plan.riskvalue.respons` |
+
 ## Data of the shapes in `modelproject.js`
 
 `L` is a pair `{ nl, en }`. Every shape refuses wrong data with a message that names the field. Three layers under water now fit in the shared `iceberg`.
@@ -71,6 +88,51 @@ Numbers are written with a comma in Dutch and a point in English by the shape it
 | `cynefin` | Four areas with wavy borders, disorder in the middle | `complex`, `complicated`, `chaotic`, `clear` ({ `name`, `act` L }); `middle` L | `pm.stuck.cynefin.chaos` |
 | `tug` | A rope pulled both ways, the knot in the middle | `sides` (2 of { `team`, `goal` L }); `knot`, `suffer` L | `pm.stuck.turf.clash` |
 | `triple` | Three sources in a triangle around one question | `sources` (3 L: paper, what you see, what people say); `middle`, `note` L | `pm.stuck.facts.triangulate` |
+
+## Data of the shapes in `modelearth.js` (map) and `modelclimate.js` (climate)
+
+Every name is a label `{ nl, en }` unless it says otherwise. What is drawn to scale is worked out from the numbers. Copy the card in the last column.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `latitude` | Northern half of the globe from the side, parallels and cities | `parallels` (numbers 0 to 89); `cities` [{ `name`, `lat` (one of the parallels), `dx` from the middle, `below`, `beside` (name right of the globe) }]; `equator`, `pole`, `west`, `east` | `world.earth.globe.latitude` |
+| `mercator` | Two squares on two maps, and one patch at five latitudes | `ratio` (area), `middle` (latitude of the small one), `latitudes` (5); `left`, `right` ({ `name`, `year` } text); `greenland`, `africa`, `patch` | `world.earth.projection.choose` |
+| `onezone` | Sun path, a clock at 12.00 and the time of the highest sun, three places | `zone` (longitude of the clock); `places` (3 of { `name`, `lon` }); `clock`, `top`, `west`, `east` | `world.earth.projection.time` |
+| `passages` | Five bars on one scale, filled where there is no way round | `list` (5 of { `name`, `oil`, `blocked` }); `none`, `round`, `unit` | `world.earth.chokepoints.gulf` |
+| `detour` | One question, two chains of three, two knobs | `ask`, `knobs`; `yes`, `no` ({ `head`, `steps` (3) }) | `world.earth.chokepoints.price` |
+| `lenses` | Four boxes, two by two, a question each | `four` (4 of { `head`, `ask`, `who` text }) | `world.earth.lens.use` |
+| `tilt` | The Earth on two sides of the sun, same lean | `tilt`, `lat` (degrees); `sun`, `axis`, `equator`, `june`, `december`, `summer`, `winter`, `here` | `world.earth.zones.seasons` |
+| `aircell` | Air up at 0, down at 30, a cut to 60 degrees | `equator`, `thirty`, `up`, `down`, `forest`, `desert` | `world.earth.zones.belts` |
+| `blanket` | Two columns, the height where heat leaves | `before`, `after`, `sun`, `heat`, `escape`, `ground` | `world.earth.greenhouse.more` |
+| `bath` | Tap, bath and drain; the streams on scale | `tap`, `drain` (numbers); `emissions`, `air`, `sinks`, `rises` | `world.earth.greenhouse.bath` |
+| `polder` | Cut from sea to river with NAP | `sea`, `dune`, `polder`, `peat`, `pump`, `dike`, `river`, `nap` | `world.earth.delta.soft` |
+| `searise` | Two ranges on a ruler of 250 cm | `bars` (2 of [low, high]); `title`, `unit`, `low`, `high`, `to`, `chance` | `world.earth.delta.rise` |
+| `sorts` | Three kinds of statement with a sign | `three` (3 of { `sign` measured, expected or chosen, `head`, `how`, `ask` }) | `world.earth.outlook.sort` |
+
+## Data of the shapes in `modelresources.js` and `modelpeople.js` (world.earth)
+
+Every name is a label `{ nl, en }` unless it says otherwise. Each shape refuses wrong data.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `reserve` | What is in the ground, the part that pays, the output | `ground`, `reserve`, `pays`, `rest`, `shift`, `output`, `note`; sizes say nothing | `world.earth.sources.reserve` |
+| `digproc` | Two bars per material, mined and processed | `dig`, `proc`, `more`, `china`, `guinea`; `rows` (4) of `name`, `land` ('china' or 'guinea'), `year`, `dig`, `proc` (0 to 100), `over` | `world.earth.critical.where` |
+| `chain` | Four steps with a share each | `head`, `none`; `links` (4) of `name`, `share` (0 to 100 or null), `year`, `pre` | `world.earth.critical.why` |
+| `faultcut` | The ground before and after extraction | `before`, `after`, `other`, `salt`, `sand`, `depth`, `fault`, `less`, `note` | `world.earth.scarcity.close` |
+| `barrels` | Two barrels, the used part to scale | `nature`, `used`, `left`; `barrels` (2) of `name`, `used` (0 to 100) | `world.earth.scarcity.water` |
+| `stockgap` | Stock against switching time, four questions | `stock`, `switch` (longer, at most 26 weeks); `stockName`, `switchName`, `stop`, `weeks`, `made`; `ask` (4) | `world.earth.curse.risk` |
+| `knockon` | Five boxes in a row and one side effect | `steps` (5), `side` | `world.earth.curse.curse` |
+| `split` | One bar in pieces to scale | `head`; `parts` (2 to 7) of `name`, `n` (percentages make 100; with `count: true` thousands of people) | `world.earth.curse.manage`, `world.earth.migration.kinds` |
+| `grid` | Town and city in cells of 1 km² | `cells` (6 strings of 8: S city, T town), `cityPer`, `townPer`; `city`, `town`, `rural`, `border`, `cell`, `cityN`, `townN` | `world.earth.population.define` |
+| `transition` | Births and deaths in four periods, a sketch | `births`, `deaths` (9 numbers, 0 to 10); `birth`, `death`, `growth`, `time`, `note` | `world.earth.ageing.why` |
+| `pushpull` | Here and there, three hurdles, scales | `here`, `there`, `weigh`; `plus` (2), `minus` (2), `barriers` (3) | `world.earth.migration.paradox` |
+| `departed` | Four percentage bars | `head`, `who`; `rows` (4) of `name`, `pct` | `world.earth.migration.both` |
+| `stacks` | Two years by age group | `old`, `mid`, `young`, `per`; `years` (2) of `year` (text), `old`, `mid`, `young` in millions | `world.earth.demography.ratio` |
+| `homes` | One household or as many as there are people | `people` (2 to 4); `left`, `right`, `leftN`, `rightN` | `world.earth.demography.births` |
+| `variants` | Three equal columns, each with a name | `heads` (3 texts); `net`, `ratio`, `people`; `cols` (3) of numbers `net`, `ratio`, `people` | `world.earth.demography.places` |
+| `fan` | Counted line and forecast with margins | `past` [year, millions]; `ahead` [year, middle, 67% low, high, 95% low, high]; `unit`, `made` (which forecast), `counted`, `expected`, `inner`, `outer` | `world.earth.demography.forecast` |
+
+`lenses` (map) takes an optional `note` under its four boxes; `who` may then be `''`.
 
 ## Data of the shapes in `modeltalk.js`
 

@@ -17,6 +17,7 @@
   /* Look spec values (13 Dec): paper surfaces, near-black ink, hairline borders, no card shadow in light. */
   --bg: #F4F1EA;
   --card: #FBF9F4;
+  --sun: color-mix(in srgb, gold 38%, var(--card));
   --ink: #17231C;
   --heading: #17231C;
   --ink-2: #4F5B53;
@@ -55,6 +56,7 @@
   :root:not([data-theme="light"]) {
     --bg: var(--surface-canvas-inverse);
     --card: var(--surface-paper-inverse);
+    --sun: color-mix(in srgb, gold 88%, var(--card));
     --ink: var(--bone);
     --heading: var(--text-heading-inverse);
     --muted: var(--text-muted-inverse);
@@ -86,6 +88,7 @@
 :root[data-theme="dark"] {
   --bg: var(--surface-canvas-inverse);
   --card: var(--surface-paper-inverse);
+  --sun: color-mix(in srgb, gold 88%, var(--card));
   --ink: var(--bone);
   --heading: var(--text-heading-inverse);
   --muted: var(--text-muted-inverse);
@@ -2145,12 +2148,15 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .mc-warn { fill: var(--card); stroke: var(--ok-text); stroke-width: 2; stroke-linejoin: round; }
 .mc-ladder { fill: none; stroke: var(--accent); stroke-width: 2.5; stroke-linejoin: round; }
 .mc-stripe { fill: var(--ink); }
+.mc-bar, .mc-edge { stroke: var(--card); stroke-width: 1; } /* bars that touch stay two bars */
 .mc-head-m { fill: var(--muted); }
 .mc-head-bone { fill: var(--bone); }
 .mc-bin { fill: var(--accent); stroke: var(--card); stroke-width: 1; }
 /* the traffic light of pre-control, and the green of a tolerance band: each zone also carries its word */
 .mc-go { fill: color-mix(in srgb, var(--good) 30%, var(--card)); }
 .mc-wait { fill: color-mix(in srgb, gold 38%, var(--card)); } /* ochre, the only token near it, reads as brown here */
+.mc-sun { fill: var(--sun); }
+.mc-amber { fill: color-mix(in srgb, orange 50%, var(--card)); } /* where the card says amber beside green and red */
 .mc-halt { fill: color-mix(in srgb, var(--danger-300) 45%, var(--card)); }
 /* the watermelon: the same green and red in light and dark; the thin edge keeps it apart from a dark card */
 .mc-rind { fill: var(--green-600); stroke: var(--good); stroke-width: 1.5; }

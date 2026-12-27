@@ -1488,3 +1488,16 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-26 | Fresh reading of the 144 Projects questions at level 4 | opus | - | - | - | 143 clear; blind 57 of 144 sure and right; 74 changed, 45 shortened |
 | 2026-12-26 | Review of the eighteen model cards for negotiating and outside your field | opus | 68 | 49 min | 329k | all backs rewritten, drawings repaired; its clean-up emptied the integrator's scratchpad, rebuilt from the log; common.md now forbids rm with a star |
 | 2026-12-26 | Guessing test old against new, level 4 Projects | haiku | 2 x 2 | 1 min each | 210k | sure and right: old 65 percent, new 19; right: 92 against 60 |
+| 2026-12-26 | Writing plan for world.power, sixteen lessons, 55 sources opened | fable | - | - | - | committed on world-power (c42a5485d); four choices for Merijn; source run and EU topic can start |
+| 2026-12-26 | Source run for world.power | haiku | 69 | 4 min | 183k | 8 confirmed at the source, 11 only on Wikipedia, 14 not found; court wording corrected |
+| 2026-12-26 | world.power topic eu, four lessons in Dutch and English | sonnet | 121 | 13 min | 365k | drafted; opus review and guessing test running |
+| 2026-12-26 | Review of the four EU lessons of world.power | opus | - | - | - | no figure wrong; three comparisons that taught something false replaced, both sides of enlargement and veto from one debate; blind 9 of 29, new options retested |
+| 2026-12-26 | Second guessing test of the EU lessons | haiku | 2 | 1 min | 85k | 10 of 29, all factual; options looked at one by one and accepted |
+| 2026-12-26 | Fourteen model cards for planning a project | sonnet | 105 | 90 min | 168k | built, eight new shapes; opus review running |
+| 2026-12-26 | Model cards of pm.lead: brief was stale, cards live since 25 Dec | sonnet | 42 | 67 min | 225k | my mistake: check cardcount.mjs before a card batch; two small repairs |
+| 2026-12-26 | Eighteen model cards for resources and people of world.earth | sonnet | 111 | 1 h 50 | 277k | built and reviewed |
+| 2026-12-26 | Final review of the module world.earth (text, questions, bank, wiring) | opus | 69 | 29 min | 255k | can go live; origin of Groningen gas corrected, five questions repaired, welcome line shorter |
+| 2026-12-26 | Review of fourteen planning cards (pm.plan) | opus | 51 | 48 min | 286k | approved after repairs; fever chart and shared buffer were wrong on content |
+| 2026-12-27 | Fourteen model cards for running and closing (pm.run, pm.close) | sonnet | 83 | 53 min | 347k | built; opus review running |
+| 2026-12-27 | Final review of the 31 Earth cards | opus | 82 | 41 min | 219k | approved after repair; two forecasts named by year, quake card redrawn |
+| 2026-12-27 | Sixteen painting requests for world.how | sonnet | 7 | 1 min | 112k | written, checked by the integrator |

@@ -10,7 +10,7 @@ There are two primers. Use a separate Gemini chat for each.
 
 1. Open a new Gemini chat and paste **primer 1**. You do not need the wolf picture. Optional: attach [one earlier painting](../../specs/look-and-feel/scenes/eng.process.scheduling.jpg), so the style stays the same.
 2. Wait for "Ready".
-3. Send the requests of one set, one at a time. **Next: the 13 subject cards, then the 2 pictures of World knowledge, then the first lessons of world.money, then perf.data.**
+3. Send the requests of one set, one at a time. **Next: the 13 subject cards, then the 2 pictures of World knowledge, then world.money, then world.how, then world.earth, then perf.data.**
 4. Send me the pictures. The order does not matter.
 
 **Pictures of Ken** (none needed now): use **primer 2** in its own chat, with [wolf-sit.png](../../specs/look-and-feel/wolf-sit.png) attached.
@@ -20,6 +20,8 @@ There are two primers. Use a separate Gemini chat for each.
 | **Subject cards (next)** | 13 |
 | World knowledge: header and round picture | 2 |
 | world.money (live now) | 16 |
+| world.how (live now) | 16 |
+| world.earth (coming in the next update) | 16 |
 | perf.data | 8 |
 | perf.kpis | 16 |
 | perf.goals | 20 |
@@ -113,6 +115,48 @@ Check the round picture by making it very small: it must still read as a globe.
 | tariffs | A wide river harbour in morning mist, stacked containers in muted colours, a single striped barrier arm half raised on the quay. |
 | shocks | A very large container ship lying crosswise in a narrow desert canal, small boats waiting behind it, warm evening light. |
 | geo | One narrow stone bridge as the only way between two cliffs, a lit workshop with a round silver wafer on a bench in the foreground. |
+
+### world.how (16 lessons)
+
+| Lesson | Request |
+|---|---|
+| burn | A modern kitchen stove at dusk. Near the centre a frying pan of oil is covered completely by a flat metal baking tray, a last thin wisp of smoke escaping at one edge, the hob dark and switched off. Soft light from a side window. Palette: slate, warm grey and dull copper. No flames. |
+| convert | A bicycle standing upside down on a workshop floor, its front wheel still spinning, a small bottle dynamo pressed against the tyre and the headlamp glowing. The wheel and lamp sit near the centre. Dim room, one high window, the lamp the warmest light. Palette: slate, warm grey and dull amber. No battery, no cables to a socket. |
+| density | A bright vehicle workshop. Near the centre two things stand side by side on the floor for comparison: a flat, thick, heavy battery pack on a low pallet, and a much bulkier rack of long rounded hydrogen pressure tanks. A bare lorry chassis waits softly behind. Cool daylight from roof windows. Palette: slate, grey-green and warm grey. No flames. |
+| heatclaim | A modern forklift parked at the open door of a warehouse, a few clear drops and a small puddle of water under its rear. Far behind, across flat land, an industrial plant with pipes and tanks in pale haze. The forklift stays near the centre. Early morning light. Palette: grey-green, slate and dull ochre. No exhaust smoke from the forklift. |
+| sky | A single broad green hill beside the sea. Moist air arrives from the water and climbs the slope, forming a cloud that thickens over the hilltop and drops rain on the seaward side, while the land behind lies clear and sunlit. The hill sits near the centre. Palette: slate, grey-green and warm grey. No lightning. |
+| forecast | A modern weather radar: a tall slender tower with a white round dome, standing near the centre in flat open fields. A dark band of rain clouds with grey rain streaks approaches from one side, the other side still in late afternoon sun. Palette: slate, warm grey and muted green. No beams or rings drawn in the sky. |
+| chaos | A small clear stream seen from a low bridge. Near the centre a cluster of five white paper boats sets off almost touching; further downstream they have drifted far apart, one caught in an eddy, one by the reeds, one well ahead. Soft overcast light. Palette: grey-green, slate and warm off-white. No waterfall. |
+| climate | A white louvred wooden weather screen on legs, standing on a mown grass plot near the centre, a simple metal rain gauge beside it. Behind it old broad trees and a wide, changeable sky, gentle afternoon light, the feeling of a place measured for many years. Palette: grey-green, warm grey and slate. No storm, no drought. |
+| body | A teaching model on a wooden stand on a quiet classroom table: a heart set between two lungs, its two halves in two muted tones, a few branching tubes joining them. It stands near the centre in soft window light. Palette: dull rose, slate blue and warm grey. No torso, no head, no labels. |
+| recover | A small bedroom on a bright morning after a night's work: a thick dark curtain drawn almost closed, one narrow blade of daylight across the floor, the bed near the centre with its cover turned back, a set of keys and a lunch box on a chair. Palette: slate blue, warm grey and pale ochre. No alarm clock. |
+| germs | A laboratory bench with one round glass culture dish near the centre, seen at an angle: a lawn of small pale bacterial colonies, a little white paper disc in the middle with a clear ring around it, and two stubborn colonies growing inside that ring. Cool side light. Palette: warm grey, dull ochre and slate. No microscope. |
+| claims | A wooden changing-room bench with a modern sports watch near the centre, its screen blank. Around it, very tidily arranged: a foam roller, a rolled stretching mat, a water bottle and clean boots, as if belonging to someone careful. Soft light from a high window. Palette: slate, grey-green and warm grey. No bandages. |
+| web | A windowsill at blue hour: a blank-screened phone lying beside a small home router near the centre, one cable running from the router out past the window frame. Far outside, a long low data centre with a few small lights. Palette: slate blue, warm grey and soft amber. No drawn wireless waves. |
+| gps | A narrow old-town street between tall brick walls, opening at its far end onto a bright square. In the foreground near the centre a phone clamped on a bicycle handlebar, its screen a plain pale map shape with one round dot and no names. Only a thin strip of sky above. Palette: brick brown, slate and warm grey. |
+| chips | A large, closed, box-shaped lithography machine filling the middle of a spotless cleanroom, smooth pale panels, thick pipes and cable ducts, a perforated floor and rows of ceiling filters. The whole room is bathed in soft yellow cleanroom light. Palette: dull yellow, warm grey and slate. No visible laser beam. |
+| ai | A modern office desk by a window: an open laptop showing only soft grey bars in place of text, and beside it near the centre a thick printed report with blank grey lines, a wooden ruler held under one line and a pencil ready. Calm daylight. Palette: slate, warm grey and muted green. No robot. |
+
+### world.earth (16 lessons)
+
+| Lesson | Request |
+|---|---|
+| globe | The rounded edge of the Earth seen from very high up at first light: deep, calm ocean fills most of the picture, with one low coastline and a few islands near the centre under thin cloud. The coast stays in the middle so it survives when the sides are cut off. Palette: slate, grey-green and warm grey. No borders. |
+| projection | A plain wooden desk by a window in soft afternoon light. In the centre an orange, half peeled, its skin pressed flat beside it and torn into ragged petals. Behind it a small globe and the corner of a rolled-up sea chart with only faint lines. Palette: slate, warm grey and dull orange. No place names. |
+| chokepoints | A narrow sea passage between two dry, rocky shores, seen from a high cliff at dusk. One large container ship is in the narrowest part near the centre; three or four more ships wait in a loose line behind it, small lights on. Beyond the passage the water opens wide. Palette: slate, sand and warm grey. No warships, no flags, no legible text on ships or containers. |
+| lens | A wide, green upland valley with high mountains on both sides, no sea in sight. A single railway line with a short freight train runs from a small town near the centre towards a far pass in the mountains, where the light is brighter. Palette: grey-green, slate and warm grey. No flags, no border posts. |
+| zones | A wide view from a high hill where the land changes in one sweep from left to right: dense dark-green rainforest under tall cloud on the left, an open dry sand plain in the middle, a green temperate field with a few trees on the right, low morning sun. The middle stays readable when the sides are cut off. Palette: grey-green, sand and slate. |
+| greenhouse | A quiet valley at dusk, a small house with one lit window near the centre, the ground still glowing faintly warm after a sunny day, a thin, even layer of haze high above the valley like a light blanket. The house stays near the centre so it survives when the sides are cut off. Palette: slate, warm grey and dull orange. No factory chimneys. |
+| delta | A Dutch polder seen from the top of a grassy dike that runs straight ahead through the centre: on one side a wide river almost level with the path, on the other side flat green fields with straight ditches, clearly lower than the river. A small brick pumping station on the dike near the centre, a few cows far away, soft cloudy light. Palette: grey-green, slate and warm grey. No flood. |
+| outlook | A plain wooden kitchen table by a window in soft afternoon light, two cups of coffee facing each other near the centre and two empty chairs pulled up close, a small plain glass thermometer without any scale on the windowsill, rain clouds clearing outside over flat fields. Palette: warm grey, slate and dull green. |
+| sources | A sea cliff cut open by the waves, showing thick bands of rock in different colours, tilted slightly. At its foot, near the centre, a calm shallow sea; on top of the cliff a narrow strip of ripe grain field. Palette: ochre, slate and grey-green. No oil rigs, no fossils. |
+| critical | A worn wooden workbench in soft side light. Close together near the centre lie, from left to right, a rough lump of reddish ore, a small heap of pale powder in a plain dish, and a smooth dark magnet with a few steel screws clinging to it. Behind them the rounded housing of an opened electric motor with copper windings. Palette: slate, warm grey and dull copper. No flags, no labels. |
+| scarcity | A flat Groningen landscape on a still, overcast morning. Near the centre stands an old brick farmhouse with a large barn roof; a few sturdy wooden beams lean against one side wall to support it. The house is cared for: tidy yard, curtains, a light on behind one window. A straight ditch with still water leads towards it through green fields. Calm and respectful, not dramatic: no ruins, no falling bricks, no storm. Palette: grey-green, brick red and slate. No gas flares. |
+| curse | A small harbour town at dusk seen from a low hill. Near the centre one large ore ship lies at a bright, busy loading quay with a tall crane; right beside it a row of old brick workshops stands quiet, a few windows lit and the others dark. The contrast is gentle, both sides are well kept. Palette: slate, warm grey and dull orange. No flags, no legible text on ship or buildings. |
+| population | A large, dense city at blue hour seen from a low hill: rooftops and small warm windows stretching far, one river curving through the middle, fields just beginning at one side. Palette: slate, warm grey and soft amber. No landmarks, no flags. |
+| ageing | A quiet Dutch kitchen table by a window in morning light: an old photo frame turned slightly away, a child's small wooden chair beside a worn armchair, two cups. Palette: warm grey, soft green and dull orange. No faces in the frame. |
+| migration | A quiet street of ordinary brick houses in early light. Near the centre two front doors stand open side by side: moving boxes, a rolled-up rug and a potted plant wait on the step of one, an empty hallway shows behind the other. A small moving van is parked between them with its back open. Palette: slate, sand and warm grey. No flags, no fences, no legible text on the van or the boxes. |
+| demography | A builder's table outdoors at the edge of a Dutch town: a rolled-out plan with only faint lines, a wooden model of a few houses, a measuring tape; behind it real houses and one crane. Palette: grey-green, warm grey and brick red. |
 
 ### perf.data (8 left of 16)
 

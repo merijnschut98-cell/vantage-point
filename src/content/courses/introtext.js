@@ -318,7 +318,7 @@ export default {
     nl: ['Veel nieuws wordt pas duidelijk als je weet waar iets ligt. Deze module gaat over de kaart, en over wat de plek van een land betekent voor het klimaat, de grondstoffen en de mensen.',
       'Eerst De kaart: werelddelen, zeeën en de smalle doorgangen. Dan Klimaat: waarom het ergens warm is en wat er verandert. Daarna Grondstoffen en water: waar olie, metalen en voedsel vandaan komen. Tot slot Mensen en steden: hoe bevolkingen groeien, vergrijzen en verhuizen.'],
     en: ['Much news only makes sense once you know where something is. This module is about the map, and about what a country\'s place on it means for its climate, its resources and its people.',
-      'First The map: continents, seas and the narrow passages. Then Climate: why a place is warm and what is changing. Next Resources and water: where oil, metals and food come from. Last People and cities: how populations grow, age and move.'],
+      'First The map: continents, seas and the narrow passages. Then Climate: why a place is warm and what is changing. Next Raw materials and water: where oil, metals and food come from. Last People and cities: how populations grow, age and move.'],
   },
   'world.money': {
     nl: ['De rente gaat omhoog, de boodschappen worden duurder en iemand begint over invoerheffingen. Deze module legt uit wat erachter zit, zodat je kunt meepraten en een goede vraag kunt stellen.',
