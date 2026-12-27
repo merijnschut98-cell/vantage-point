@@ -88,6 +88,7 @@ export default {
         {
           "id": "measure",
           "title": "Meet het",
+          "model": { "id": "eng.industry40.dimensions.measure", "after": 0 },
           "teach": [
             "Meet elke dimensie als het aandeel records dat door een regel komt, bijvoorbeeld “92% van de stops heeft een reden”. Zo wordt “de data deugen niet” een getal dat beter kan worden.\n\nWaar experts over discussiëren: welke dimensie het zwaarst weegt. Voor een prestatierapport komen juistheid en volledigheid meestal eerst; voor een live scherm tijdigheid. De scherpe vraag: “Welke dimensie is hier het probleem, en welk aandeel van de records komt erdoor?”"
           ],
@@ -1269,6 +1270,7 @@ export default {
         {
           "id": "shared",
           "title": "Eén gedeeld model",
+          "model": { "id": "eng.industry40.powerbi.shared", "after": 0 },
           "teach": [
             "Waar experts over discussiëren: selfservice, waarbij elke analist een eigen model bouwt, of één gecertificeerd model dat veel rapporten delen. Selfservice gaat snel; een gedeeld model houdt één definitie van OEE.\n\nTypische fout: OEE als berekende kolom, samengevat met “gemiddelde”. De scherpe vraag: “Is deze KPI een meting die sommen deelt, en wanneer zijn de data voor het laatst vernieuwd?”"
           ],
@@ -2164,6 +2166,7 @@ export default {
         {
           "id": "store",
           "title": "Warehouse, lake, lakehouse",
+          "model": { "id": "eng.industry40.pipeline.store", "after": 0 },
           "teach": [
             "Waar sla je het op? Een datawarehouse bevat gestructureerde, opgeschoonde tabellen met een vast ontwerp, gebouwd voor rapportage. Een data lake bewaart ruwe bestanden van elke soort, zoals exports, sensordata en beelden, goedkoop, en geeft ze pas structuur bij het lezen. Een lakehouse combineert beide: lake-opslag met tabelformaten, zoals Delta Lake of Apache Iceberg, die warehousefuncties toevoegen.\n\nMicrosoft Fabric en Databricks zijn voorbeelden van zulke platforms; namen zijn voorbeelden, geen advies."
           ],
@@ -2181,6 +2184,7 @@ export default {
         {
           "id": "latency",
           "title": "Vertraging tikt aan",
+          "model": { "id": "eng.industry40.pipeline.latency", "after": 0 },
           "teach": [
             "Latentie (latency) is de vertraging tussen een gebeurtenis op de vloer en het moment dat die in een rapport staat. Die stapelt zich op langs de keten: export, laden, transformeren, vernieuwen. Nachtelijke batches geven een rapport dat altijd een halve dag oud is: prima voor een weekreview, nutteloos binnen een dienst.\n\nVeel platforms noemen hun lagen brons (ruw), zilver (opgeschoond) en goud (klaar voor rapporten), de zogeheten medallion-architectuur; de namen verschillen."
           ],
@@ -2201,6 +2205,7 @@ export default {
         {
           "id": "lineage",
           "title": "Een getal herleiden",
+          "model": { "id": "eng.industry40.pipeline.lineage", "after": 0 },
           "teach": [
             "Waar experts over discussiëren: één platform voor alle data, of secondedata in de historian laten en alleen aggregaten kopiëren, zoals minuten per machinestatus per uur. Elke seconde van elke tag kopiëren is duur en wordt zelden gebruikt.\n\nTypische fout: niemand kan een getal terugvolgen dat raar lijkt. Data lineage, de vastlegging van waar elk getal vandaan komt en wat ermee gedaan is, is de oplossing. De scherpe vraag: “Kun je me het pad van dit getal laten zien, van de machine tot het scherm?”"
           ],
@@ -2371,6 +2376,7 @@ export default {
         {
           "id": "contract",
           "title": "Het datacontract",
+          "model": { "id": "eng.industry40.ownership.contract", "after": 0 },
           "teach": [
             "Een datacontract is een afspraak tussen het team dat data maakt en de teams die ze gebruiken: welke velden, hun betekenis en eenheden, hoe vers, hoe volledig, en wat er gebeurt voordat er iets verandert. Zie het als de opgeschreven specificatie van een koppeling, met een eigenaar.\n\nZonder zo’n afspraak kan elke MES-update, hernoemde tag of nieuwe redencode de rapporten verderop ongemerkt breken."
           ],
@@ -2882,6 +2888,7 @@ export default {
         {
           "id": "overfit",
           "title": "Overfitting",
+          "model": { "id": "eng.industry40.ml.overfit", "after": "example" },
           "teach": [
             "Overfitting is als een model de trainingsdata uit het hoofd leert, ruis inbegrepen, in plaats van het echte patroon. Het scoort briljant op data die het gezien heeft en slecht op nieuwe data. Waarschuwingstekens: een groot gat tussen de trainings- en testscore, en veel invoer bij weinig voorbeelden.\n\nDe remedie: meer data, een eenvoudiger model, en testen op data uit een latere periode, zoals het model ze in het echt tegenkomt."
           ],
@@ -3583,6 +3590,7 @@ export default {
         {
           "id": "des",
           "title": "Wanneer simulatie wint van een spreadsheet",
+          "model": { "id": "eng.industry40.twin.des", "after": 0 },
           "teach": [
             "DES helpt als variatie en interactie ertoe doen: storingen, omstellingen, buffers, gedeelde operators of AGV’s (automatisch geleide voertuigen), productmix. Een spreadsheet rekent met gemiddelden en mist blokkeren (een machine kan zijn deel niet kwijt) en leeglopen (hij wacht op delen).\n\nTwee machines achter elkaar zonder buffer, met 90% en 85% beschikbaarheid, geven ongeveer 0,90 × 0,85 = 76,5% (een gangbare benadering). Een buffer wint een deel terug; het model vertelt hoe groot die moet zijn."
           ],

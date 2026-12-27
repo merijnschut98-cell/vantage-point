@@ -1189,6 +1189,7 @@ export default {
         {
           "id": "shared",
           "title": "Gedeelde verantwoordelijkheid",
+          "model": { "id": "eng.itbasics.saas.shared", "after": 0 },
           "teach": [
             "Gedeelde verantwoordelijkheid (shared responsibility) is het principe dat de aanbieder en de klant elk een deel van de beveiliging en het beheer doen. Microsoft en Amazon publiceren daar tabellen voor.\n\nWat bij alle drie bij jou blijft: wie er mag inloggen, welke gegevens je erin zet, en of die kloppen. Een SaaS-aanbieder zorgt dat de dienst draait, maar niet dat een ontslagen medewerker het account kwijtraakt."
           ],
@@ -1418,6 +1419,7 @@ export default {
         {
           "id": "cost",
           "title": "Wat het kost",
+          "model": { "id": "eng.itbasics.backup.cost", "after": 0 },
           "teach": [
             "De twee kijken verschillende kanten op. RPO kijkt terug: hoeveel werk is weg. RTO kijkt vooruit: hoe lang staan we stil. Allebei kosten ze geld: een RPO van 15 minuten vraagt veel vaker back-ups of een live kopie; een RTO van 1 uur vraagt een reservesysteem dat klaarstaat.\n\nDe norm komt uit de business, niet uit IT: wat kost een uur verloren data, en wat kost een uur stilstand?"
           ],
@@ -1451,6 +1453,7 @@ export default {
         {
           "id": "limits",
           "title": "Niet alles even kritisch",
+          "model": { "id": "eng.itbasics.backup.limits", "after": 0 },
           "teach": [
             "Wat experts bespreken: hoe streng je de RPO en RTO zet per systeem. Niet alles is even kritisch: het MES dat orders naar de lijn stuurt wel, het archief met oude rapporten niet.\n\nTypische fout: één RPO en RTO voor alles, die niemand met productie heeft afgestemd. Scherpe vraag aan IT: “Wanneer hebben jullie voor het laatst het MES uit een back-up teruggezet, en hoe lang duurde dat?” Het antwoord is je echte hersteltijd."
           ],
@@ -1861,6 +1864,7 @@ export default {
         {
           "id": "oneplace",
           "title": "Elk gegeven op één plek",
+          "model": { "id": "eng.itbasics.tables.oneplace", "after": 0 },
           "teach": [
             "Waarom die omweg? Omdat je elk gegeven dan maar op één plek bewaart. Krijgt Pers 3 een nieuwe naam, dan pas je één rij aan in de tabel met machines, en alle 4.000 stilstanden van die pers kloppen meteen weer.\n\nIn Excel zou je 4.000 cellen moeten aanpassen, en er gaat er altijd één mis. Dit principe, elk gegeven op één plek, heet normaliseren (normalisation)."
           ],
@@ -2111,6 +2115,7 @@ export default {
         {
           "id": "practice",
           "title": "Een query in de praktijk",
+          "model": { "id": "eng.itbasics.sql.practice", "after": 0 },
           "teach": [
             "Wat in de praktijk telt: zware query’s op de productiedatabase van een MES (productiesysteem) kunnen het systeem vertragen terwijl de lijn erop draait. Daarom krijgen analisten vaak alleen leesrechten, op een kopie of rapportagedatabase.\n\nTypische fout: een rapport dat “stilstand per lijn” toont, maar in de WHERE alleen ongeplande stops meeneemt, zonder dat iemand het weet. Scherpe vraag aan de maker: “Mag ik de query zien, en wat staat er in de WHERE?”"
           ],
@@ -2525,6 +2530,7 @@ export default {
         {
           "id": "star",
           "title": "Het sterschema",
+          "model": { "id": "eng.itbasics.datamodel.star", "after": 0 },
           "teach": [
             "Voor rapportage bouwen analisten vaak een sterschema (star schema): in het midden een feitentabel met de gebeurtenissen en getallen, zoals elke stilstand met de minuten, en daaromheen voor elke soort beschrijving een dimensietabel: machine, artikel, datum, dienst.\n\nDat maakt rapporten snel en voorkomt fan-out, mits elke dimensie per sleutel maar één rij heeft. Power BI (een rapportageprogramma) en de meeste rapportagetools werken het best met zo’n model."
           ],
@@ -2790,6 +2796,7 @@ export default {
         {
           "id": "practice",
           "title": "Waar zit de vertraging?",
+          "model": { "id": "eng.itbasics.clientserver.practice", "after": 0 },
           "teach": [
             "Wat experts bespreken: dikke client of webapplicatie op de vloer. De webapplicatie is makkelijker te beheren, maar een dikke client kan soms lokaal doorwerken als het netwerk hapert.\n\nTypische fout: klachten over “het systeem is traag” zonder te weten welke laag. Scherpe vraag aan IT: “Is het traag in het scherm, op de applicatieserver of in de database, en hebben jullie daar metingen van?”"
           ],
@@ -3232,6 +3239,7 @@ export default {
         {
           "id": "errorq",
           "title": "De foutwachtrij",
+          "model": { "id": "eng.itbasics.integration.errorq", "after": 0 },
           "teach": [
             "Berichten die na een paar pogingen nog steeds niet lukken, komen in een foutwachtrij (error queue of dead-letter queue). Daar wachten ze op een mens.\n\nDe foutwachtrij is het eerlijkste getal over een koppeling. Staan er 300 berichten in van de afgelopen maand, dan klopt er iets niet: met de voorraad, de orders of de stamgegevens. Een koppeling zonder iemand die dagelijks naar die wachtrij kijkt, rot langzaam weg."
           ],
@@ -3484,6 +3492,7 @@ export default {
         {
           "id": "support",
           "title": "End of support",
+          "model": { "id": "eng.itbasics.releases.support", "after": 0 },
           "teach": [
             "End of support is de datum waarop een leverancier geen updates meer levert, ook geen beveiligingsupdates. Microsoft stopte met de gewone ondersteuning van Windows 10 op 14 oktober 2025; bedrijven kunnen nog maximaal drie jaar betaalde beveiligingsupdates kopen (Extended Security Updates, ESU), tot oktober 2028. Industriële versies, zoals Windows 10 IoT Enterprise LTSC 2021, lopen door tot 2032.\n\nIn fabrieken staan nog veel pc’s met verlopen versies, omdat de software van de machine niet op een nieuwere draait. Die horen extra afgeschermd in het OT-netwerk (het machinenetwerk)."
           ],
@@ -3500,6 +3509,7 @@ export default {
         {
           "id": "rollback",
           "title": "Het rollbackplan",
+          "model": { "id": "eng.itbasics.releases.rollback", "after": 0 },
           "teach": [
             "Een rollback is het terugzetten van de vorige versie als een update misgaat. Plan de rollback voordat je begint: hoe lang duurt het, wat gebeurt er met de data die in de nieuwe versie is ingevoerd, en wie beslist? Reken terug vanaf de start van de lijnen.\n\nWat experts bespreken: elke update meteen, of bewust een paar versies achterlopen. Typische fout: een MES-update in de week van een grote klantlevering. Scherpe vraag: “Wat is het rollbackplan, en wanneer is het laatste moment om te beslissen?”"
           ],

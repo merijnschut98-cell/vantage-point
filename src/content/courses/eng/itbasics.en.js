@@ -1189,6 +1189,7 @@ export default {
         {
           "id": "shared",
           "title": "Shared responsibility",
+          "model": { "id": "eng.itbasics.saas.shared", "after": 0 },
           "teach": [
             "Shared responsibility is the principle that the provider and the customer each do part of the security and management. Microsoft and Amazon publish tables for it.\n\nWhat stays with you in all three: who may log in, what data you put in, and whether it is correct. A SaaS provider makes sure its service runs; it does not make sure a dismissed employee loses their account."
           ],
@@ -1418,6 +1419,7 @@ export default {
         {
           "id": "cost",
           "title": "What it costs",
+          "model": { "id": "eng.itbasics.backup.cost", "after": 0 },
           "teach": [
             "The two look in different directions. RPO looks back: how much work is gone. RTO looks forward: how long are we stopped. Both cost money: an RPO of 15 minutes needs far more frequent backups or a live copy; an RTO of 1 hour needs a standby system that is ready to go.\n\nThe target comes from the business, not from IT: what does an hour of lost data cost, and what does an hour of downtime cost?"
           ],
@@ -1451,6 +1453,7 @@ export default {
         {
           "id": "limits",
           "title": "Not everything equally critical",
+          "model": { "id": "eng.itbasics.backup.limits", "after": 0 },
           "teach": [
             "What experts discuss: how strict to set RPO and RTO per system. Not everything is equally critical: the MES that sends orders to the line is, the archive of old reports isn’t.\n\nTypical failure: one RPO and RTO for everything, never agreed with production. Sharp question for IT: “When did you last restore the MES from a backup, and how long did it take?” The answer is your real recovery time."
           ],
@@ -1861,6 +1864,7 @@ export default {
         {
           "id": "oneplace",
           "title": "Every fact in one place",
+          "model": { "id": "eng.itbasics.tables.oneplace", "after": 0 },
           "teach": [
             "Why the detour? Because then each piece of data is kept in only one place. If Press 3 gets a new name, you change one row in the machine table, and all 4,000 stops of that press are right again at once.\n\nIn Excel you would have to change 4,000 cells, and one always goes wrong. This principle, each piece of data in one place, is called normalisation."
           ],
@@ -2111,6 +2115,7 @@ export default {
         {
           "id": "practice",
           "title": "A query in practice",
+          "model": { "id": "eng.itbasics.sql.practice", "after": 0 },
           "teach": [
             "What matters in practice: heavy queries on the production database of an MES (production system) can slow the system down while the line runs on it. That is why analysts often get read-only access, to a copy or a reporting database.\n\nTypical failure: a report that shows “downtime per line”, but whose WHERE only includes unplanned stops, without anyone knowing. Sharp question for its maker: “May I see the query, and what’s in the WHERE?”"
           ],
@@ -2525,6 +2530,7 @@ export default {
         {
           "id": "star",
           "title": "The star schema",
+          "model": { "id": "eng.itbasics.datamodel.star", "after": 0 },
           "teach": [
             "For reporting, analysts often build a star schema: in the middle a fact table with the events and numbers, such as each stop with its minutes, and around it dimension tables with the descriptions, such as machine, item, date and shift.\n\nThat makes reports fast and prevents fan-out, provided each dimension has only one row per key. Power BI (a reporting program) and most reporting tools work best with such a model."
           ],
@@ -2790,6 +2796,7 @@ export default {
         {
           "id": "practice",
           "title": "Where is the delay?",
+          "model": { "id": "eng.itbasics.clientserver.practice", "after": 0 },
           "teach": [
             "What experts discuss: thick client or web application on the floor. The web application is easier to manage, but a thick client can sometimes keep working locally when the network stutters.\n\nTypical failure: complaints that “the system is slow” without knowing which layer. Sharp question for IT: “Is it slow in the screen, on the application server or in the database, and do you have measurements of that?”"
           ],
@@ -3232,6 +3239,7 @@ export default {
         {
           "id": "errorq",
           "title": "The error queue",
+          "model": { "id": "eng.itbasics.integration.errorq", "after": 0 },
           "teach": [
             "Messages that still fail after a few attempts go into an error queue (also called a dead-letter queue). There they wait for a human.\n\nThe error queue is the most honest number about an interface. If it holds 300 messages from the past month, something is wrong: with stock, orders or master data. An interface without someone who looks at that queue daily slowly rots."
           ],
@@ -3484,6 +3492,7 @@ export default {
         {
           "id": "support",
           "title": "End of support",
+          "model": { "id": "eng.itbasics.releases.support", "after": 0 },
           "teach": [
             "End of support is the date after which a supplier delivers no more updates, not even security updates. Microsoft ended regular support for Windows 10 on 14 October 2025; companies can buy paid Extended Security Updates (ESU) for at most three more years, to October 2028. Industrial editions, such as Windows 10 IoT Enterprise LTSC 2021, run on to 2032.\n\nPlants still have many PCs on expired versions, because the machine’s software doesn’t run on a newer one. Those belong extra shielded in the OT network (the machine network)."
           ],
@@ -3500,6 +3509,7 @@ export default {
         {
           "id": "rollback",
           "title": "The rollback plan",
+          "model": { "id": "eng.itbasics.releases.rollback", "after": 0 },
           "teach": [
             "A rollback is putting the previous version back when an update goes wrong. Plan it before you start: how long does it take, what happens to the data entered in the new version, and who decides? Count back from the restart of the lines.\n\nWhat experts discuss: every update straight away, or deliberately staying a few versions behind. Typical failure: an MES update in the week of a big customer delivery. Sharp question: “What is the rollback plan, and when is the last moment to decide?”"
           ],

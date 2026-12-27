@@ -88,6 +88,7 @@ export default {
         {
           "id": "measure",
           "title": "Measure it",
+          "model": { "id": "eng.industry40.dimensions.measure", "after": 0 },
           "teach": [
             "Measure each dimension as the share of records that pass a rule, for example “92% of stops have a reason”. That turns “the data are bad” into a number that can improve.\n\nWhat experts argue about: which dimension matters most. For a performance report, accuracy and completeness usually come first; for a live screen, timeliness. The sharp question: “Which dimension is the problem here, and what share of the records passes?”"
           ],
@@ -1269,6 +1270,7 @@ export default {
         {
           "id": "shared",
           "title": "One shared model",
+          "model": { "id": "eng.industry40.powerbi.shared", "after": 0 },
           "teach": [
             "What experts argue about: self-service, where every analyst builds a model, versus one certified model that many reports share. Self-service is fast; a shared model keeps one definition of OEE.\n\nTypical failure: OEE as a calculated column, summarised with “average”. The sharp question: “Is this KPI a measure that divides sums, and when was the data last refreshed?”"
           ],
@@ -2164,6 +2166,7 @@ export default {
         {
           "id": "store",
           "title": "Warehouse, lake, lakehouse",
+          "model": { "id": "eng.industry40.pipeline.store", "after": 0 },
           "teach": [
             "Where to store? A data warehouse holds structured, cleaned tables with a fixed design, built for reporting. A data lake holds raw files of any kind, such as exports, sensor data and images, cheaply, and gives them structure only when read. A lakehouse combines both: lake storage with table formats, such as Delta Lake or Apache Iceberg, that add warehouse features.\n\nMicrosoft Fabric and Databricks are examples of such platforms; names are examples, not advice."
           ],
@@ -2181,6 +2184,7 @@ export default {
         {
           "id": "latency",
           "title": "Latency adds up",
+          "model": { "id": "eng.industry40.pipeline.latency", "after": 0 },
           "teach": [
             "Latency is the delay between an event on the floor and its appearance in a report. It adds up along the chain: export, load, transform, refresh. Nightly batches give a report that is always half a day old: fine for a weekly review, useless within a shift.\n\nMany platforms name their layers bronze (raw), silver (cleaned) and gold (ready for reports), the so-called medallion architecture; the names vary."
           ],
@@ -2201,6 +2205,7 @@ export default {
         {
           "id": "lineage",
           "title": "Tracing a number",
+          "model": { "id": "eng.industry40.pipeline.lineage", "after": 0 },
           "teach": [
             "What experts argue about: one platform for all data, or keeping second-by-second data in the historian and copying only aggregates, such as minutes per machine state per hour. Copying every second of every tag is expensive and rarely used.\n\nTypical failure: nobody can trace a number that looks wrong. Data lineage, the record of where each number came from and what was done to it, is the fix. The sharp question: “Can you show me the path of this number from the machine to the screen?”"
           ],
@@ -2371,6 +2376,7 @@ export default {
         {
           "id": "contract",
           "title": "The data contract",
+          "model": { "id": "eng.industry40.ownership.contract", "after": 0 },
           "teach": [
             "A data contract is an agreement between the team that produces data and the teams that use them: which fields, their meaning and units, how fresh, how complete, and what happens before something changes. Think of it as the written specification of an interface, with an owner.\n\nWithout one, every MES update, renamed tag or new reason code can silently break the reports downstream."
           ],
@@ -2882,6 +2888,7 @@ export default {
         {
           "id": "overfit",
           "title": "Overfitting",
+          "model": { "id": "eng.industry40.ml.overfit", "after": "example" },
           "teach": [
             "Overfitting is when a model learns the training data by heart, noise included, instead of the real pattern. It scores brilliantly on data it has seen and poorly on new data. Warning signs: a big gap between training and test scores, and many inputs with few examples.\n\nThe cure: more data, a simpler model, and testing on data from a later period, as the model will meet it in real use."
           ],
@@ -3583,6 +3590,7 @@ export default {
         {
           "id": "des",
           "title": "When simulation beats a spreadsheet",
+          "model": { "id": "eng.industry40.twin.des", "after": 0 },
           "teach": [
             "DES helps when variability and interaction matter: breakdowns, changeovers, buffers, shared operators or AGVs (automated guided vehicles), product mix. A spreadsheet works with averages and misses blocking (a machine cannot pass its part on) and starving (it waits for parts).\n\nTwo machines in series without a buffer, at 90% and 85% availability, give roughly 0.90 × 0.85 = 76.5% (a common approximation). A buffer wins part of that back; the model tells you how large it must be."
           ],
