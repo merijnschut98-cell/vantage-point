@@ -1947,6 +1947,7 @@ export default {
         },
         {
           id: 'purge',
+          model: { id: 'eng.process.blending.purge', after: 0 },
           title: 'The purge',
           teach: [
             'A recycle loop collects what it cannot remove. Salt in reused cleaning water or an impurity in a solvent builds up every round. A purge, a small stream bled off continuously, keeps it in check.\n\nAt steady state the purge removes exactly what comes in: purge flow × purge concentration = impurity in. A smaller purge saves material but lets the concentration rise.',
@@ -1961,7 +1962,6 @@ export default {
         },
         {
           id: 'rework',
-          model: { id: 'eng.process.blending.rework', after: 0 },
           title: 'Rework hides loss',
           teach: [
             'Overall yield can hide rework. First-pass yield counts only what is right the first time. A line that makes 1,500 good kg out of 2,000, reworks 400 kg successfully and loses 100 has a first-pass yield of 75% but an overall yield of 95%.\n\nRework takes capacity, often on the bottleneck. A sharp question: “How much of what goes through this unit is rework?”',
@@ -2117,7 +2117,6 @@ export default {
         },
         {
           id: 'target',
-          model: { id: 'eng.process.pinch.target', after: 1 },
           title: 'Pinch and ΔTmin',
           teach: [
             'Pinch analysis, developed by Bodo Linnhoff and colleagues from the late 1970s, lists the hot streams that need cooling and the cold streams that need heating, and works out the most heat recoverable between them.\n\nIt depends on the minimum temperature difference you allow in any exchanger, ΔTmin: the smallest gap between the hot and the cold stream. A smaller one recovers more heat but needs more area. 10 K is a common start (plate exchangers often go lower); the right value is an economic choice.',
@@ -2135,6 +2134,7 @@ export default {
         },
         {
           id: 'rules',
+          model: { id: 'eng.process.pinch.rules', after: 0 },
           title: 'The pinch rules',
           teach: [
             'Pinch analysis gives simple rules: no heat across the pinch (the point where hot and cold curves come closest), no steam heating below it and no cooling water above it. Breaking a rule always costs extra energy on both sides.\n\nA heat pump can lift waste heat to a useful temperature with electricity. More food and dairy plants are looking at heat pumps as they move away from gas; whether it pays depends on the gas and power prices.',
@@ -2550,14 +2550,14 @@ export default {
       said: 'What engineers say: “In the lab it’s mixing-limited at worst. In the plant it’s heat-limited, so the dosing rate is set by the jacket.”',
       recall: [
         {
-          q: 'A vessel is rebuilt twice as big in every dimension, with the same shape. What increases the most?',
-          options: ['The height of the vessel', 'The contents of the vessel', 'The area of the wall', 'Nothing: height, wall and content grow alike'],
-          answer: 'The contents of the vessel',
-          hint: 'A length counts once, an area twice and a volume three times.',
-          why: 'The height becomes 2 times as big, the wall 2 × 2 = 4 times and the contents 2 × 2 × 2 = 8 times. So far more product is added than wall. Because you cool through the wall, a big vessel is harder to cool.',
+          q: 'A kettle in the pilot plant cools soup through its wall in 1 hour. The factory gets a kettle of the same shape, twice as big in every dimension. Each m² of wall removes as much heat per hour as in the pilot kettle. How long does cooling take in the big kettle?',
+          options: ['About 1 hour, because the wall cools as well per m² as before', 'About 2 hours, because there is half as much wall per litre of soup', 'About 4 hours, because the wall is four times as large', 'About 8 hours, because it holds eight times as much soup'],
+          answer: 'About 2 hours, because there is half as much wall per litre of soup',
+          hint: 'There is more soup, but also more wall. How many times as much of each?',
+          why: 'The kettle holds 2 × 2 × 2 = 8 times as much soup, and the wall is 2 × 2 = 4 times as large. So each m² of wall has to cool twice as much soup, and that takes twice as long. Eight hours would be right if the wall had not grown along.',
         },
         {
-          q: 'The same vessel, scaled up 3 times in every dimension: what happens to the wall area per m³ of volume?',
+          q: 'A vessel is rebuilt with the same shape, but 3 times as big in every dimension. What happens to the wall area per m³ of volume?',
           options: ['It stays the same', 'It becomes one third', 'It triples', 'It grows nine times'],
           answer: 'It becomes one third',
           why: 'The wall grows by 3 × 3 = 9, the volume by 3 × 3 × 3 = 27. So per m³ there is 9 out of 27 left, a third. You cool or heat through that wall, so in a big vessel it goes much more slowly.',

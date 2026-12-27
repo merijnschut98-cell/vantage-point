@@ -54,6 +54,28 @@ test('mass balance: what stays is worked out, and more out than in is refused', 
   refused('massbox', { in: d('massbox').in.slice(1) }, /two streams in/);
 });
 
+test('cascade: pipes are solid, every signal is dashed, the setpoint too', () => {
+  const list = nodes('cascade');
+  const starts = ofClass(list, 'mc-dash').map((n) => n.attrs.d || `M${n.attrs.x1} ${n.attrs.y1}`);
+  assert.equal(starts.length, 4); // setpoint, to the valve, flow back, level back
+  assert.ok(starts.some((s) => s.startsWith('M144 58')), 'the setpoint');
+  assert.equal(ofClass(list, 'mc-arc').length, 2); // the pipe into the tank and the pipe out
+  // no signal runs across a box: the flow comes back beside it
+  const box = ofClass(list, 'mc-cell-on')[0].attrs;
+  assert.ok(Number(starts.find((s) => / 219$/.test(s.split('V')[0])).match(/^M(\d+)/)[1]) < box.x);
+});
+
+test('three diagrams: the side branch on the P&ID is a pipe like the main one', () => {
+  assert.ok(ofClass(nodes('zoomthree'), 'mc-arc', 'path').some((n) => /^M58 262V/.test(n.attrs.d)));
+});
+
+test('recycle: its number stands after the purge, where the loop carries that much', () => {
+  const list = nodes('recycle');
+  const at = (t) => list.find((n) => n.text === t).attrs.x;
+  const purge = list.find((n) => n.tag === 'path' && /V246$/.test(n.attrs.d)).attrs.d.match(/^M(\d+)/)[1];
+  assert.ok(at('200') < purge - 20 && at('terugvoer') < purge - 20);
+});
+
 test('recycle and purge: every meeting point closes', () => {
   const s = streams(1000, 200, 20);
   assert.equal(s.feed, s.fresh + s.back);
@@ -101,6 +123,7 @@ test('cubes: drawn to scale, and the numbers follow from edge and factor', () =>
   const fronts = nodes('cubes').filter((n) => n.tag === 'rect');
   assert.equal(fronts.length, 2);
   assert.ok(Math.abs(fronts[1].attrs.width / fronts[0].attrs.width - 4) < 0.02);
+  assert.equal(texts('cubes').filter((t) => t === '4 m').length, 2); // under the cube and above its column
   for (const v of ['6 m²', '96 m²', '1 m³', '64 m³', '1,5 m²', '× 16', '× 64']) assert.ok(texts('cubes').includes(v), v);
   assert.ok(texts('cubes', {}, 'en').includes('1.5 m²'));
   refused('cubes', { factor: 1 }, /factor/);

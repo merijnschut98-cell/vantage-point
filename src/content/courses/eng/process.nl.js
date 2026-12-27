@@ -1950,6 +1950,7 @@ export default {
         },
         {
           id: 'purge',
+          model: { id: 'eng.process.blending.purge', after: 0 },
           title: 'De spuistroom',
           teach: [
             'Een terugvoerlus verzamelt wat ze niet kan verwijderen. Zout in hergebruikt reinigingswater of een verontreiniging in een oplosmiddel hoopt zich elke ronde op. Een spuistroom (purge), een kleine stroom die continu wordt afgetapt, houdt dat in toom.\n\nIn stationaire toestand voert de spuistroom precies af wat er binnenkomt: spuidebiet × concentratie in de spui = verontreiniging erin. Een kleinere spuistroom spaart materiaal maar laat de concentratie stijgen.',
@@ -1964,7 +1965,6 @@ export default {
         },
         {
           id: 'rework',
-          model: { id: 'eng.process.blending.rework', after: 0 },
           title: 'Herbewerking verbergt verlies',
           teach: [
             'De totale opbrengst kan herbewerking verbergen. First time right (first-pass yield) telt alleen wat in één keer goed is. Een lijn die van 2.000 kg er 1.500 in één keer goed maakt, 400 kg met succes herbewerkt en 100 kg verliest, haalt 75% first time right maar 95% totale opbrengst.\n\nHerbewerken kost capaciteit, vaak op de bottleneck. Scherpe vraag: “Hoeveel van wat door deze unit gaat is herbewerking?”',
@@ -2120,7 +2120,6 @@ export default {
         },
         {
           id: 'target',
-          model: { id: 'eng.process.pinch.target', after: 1 },
           title: 'Pinch en ΔTmin',
           teach: [
             'Pinch-analyse, vanaf eind jaren zeventig ontwikkeld door Bodo Linnhoff en collega’s, zet de hete stromen die gekoeld en de koude stromen die verwarmd moeten worden op een rij, en berekent hoeveel warmte je er maximaal tussen terugwint.\n\nDat hangt af van het minimaal temperatuurverschil dat je in elke wisselaar toestaat, ΔTmin: het kleinste verschil tussen de hete en de koude stroom. Een kleiner verschil wint meer terug maar vraagt meer oppervlak. 10 K is een gebruikelijke start (platenwisselaars gaan vaak lager); de juiste waarde is een economische keuze.',
@@ -2138,6 +2137,7 @@ export default {
         },
         {
           id: 'rules',
+          model: { id: 'eng.process.pinch.rules', after: 0 },
           title: 'De pinchregels',
           teach: [
             'Pinch-analyse geeft simpele regels: geen warmte over de pinch heen (het punt waar de hete en koude curve elkaar het dichtst naderen), geen stoomverwarming eronder en geen koelwater erboven. Een regel breken kost altijd extra energie aan beide kanten.\n\nEen warmtepomp tilt restwarmte met elektriciteit naar een bruikbare temperatuur. Steeds meer voedings- en zuivelfabrieken kijken naar warmtepompen nu ze van het gas af gaan; of dat loont, hangt af van de gas- en stroomprijs.',
@@ -2553,14 +2553,14 @@ export default {
       said: 'Wat engineers zeggen: “In het lab is menging hooguit de beperking. In de fabriek is het de warmte, dus de mantel bepaalt hoe snel we doseren.”',
       recall: [
         {
-          q: 'Een vat wordt in elke maat twee keer zo groot nagebouwd, met dezelfde vorm. Wat neemt daarbij het sterkst toe?',
-          options: ['De hoogte van het vat', 'De inhoud van het vat', 'Het oppervlak van de wand', 'Niets: hoogte, wand en inhoud groeien gelijk'],
-          answer: 'De inhoud van het vat',
-          hint: 'Een lengte telt één keer, een oppervlak twee keer en een volume drie keer.',
-          why: 'De hoogte wordt 2 keer zo groot, de wand 2 × 2 = 4 keer en de inhoud 2 × 2 × 2 = 8 keer. Er komt dus veel meer product bij dan wand. Omdat je door de wand koelt, wordt een groot vat moeilijker te koelen.',
+          q: 'Een ketel in de proeffabriek koelt soep via de wand af in 1 uur. De fabriek krijgt een ketel met dezelfde vorm, in elke maat twee keer zo groot. Elke m² wand voert per uur evenveel warmte af als in de proefketel. Hoe lang duurt het koelen in de grote ketel?',
+          options: ['Ongeveer 1 uur, want de wand koelt per m² nog even goed', 'Ongeveer 2 uur, want per liter soep is er half zoveel wand', 'Ongeveer 4 uur, want de wand is vier keer zo groot', 'Ongeveer 8 uur, want er zit acht keer zoveel soep in'],
+          answer: 'Ongeveer 2 uur, want per liter soep is er half zoveel wand',
+          hint: 'Er is meer soep, maar ook meer wand. Hoeveel keer zoveel is het van allebei?',
+          why: 'Er zit 2 × 2 × 2 = 8 keer zoveel soep in de ketel, en de wand is 2 × 2 = 4 keer zo groot. Elke m² wand moet dus twee keer zoveel soep koelen, en dat duurt twee keer zo lang. Acht uur zou kloppen als de wand niet was meegegroeid.',
         },
         {
-          q: 'Hetzelfde vat, in elke maat 3 keer zo groot: wat gebeurt er met het wandoppervlak per m³ volume?',
+          q: 'Een vat wordt nagebouwd met dezelfde vorm, maar in elke maat 3 keer zo groot. Wat gebeurt er met het wandoppervlak per m³ volume?',
           options: ['Dat blijft gelijk', 'Dat wordt een derde', 'Dat verdrievoudigt', 'Dat wordt negen keer zo groot'],
           answer: 'Dat wordt een derde',
           why: 'De wand groeit met 3 × 3 = 9, de inhoud met 3 × 3 × 3 = 27. Per m³ blijft er dus 9 van de 27 over, een derde. Door die wand koel of verwarm je, dus in een groot vat gaat dat veel trager.',

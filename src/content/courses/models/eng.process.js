@@ -17,11 +17,11 @@ export default {
       same: L('uur na uur', 'hour after hour'),
     },
     parts: [
-      P('Batch', 'Batch', 'Het vat doet alles na elkaar: vullen, verwarmen en legen. Bij vullen en legen maakt het niets.', 'The vessel does it all in turn: filling, heating, emptying. While filling and emptying it produces nothing.'),
+      P('Batch', 'Batch', 'Het vat doet alles na elkaar: vullen, verwarmen en legen. Tijdens het vullen en legen maakt het niets.', 'The vessel does it all in turn: filling, heating, emptying. While filling and emptying it makes nothing.'),
       P('Continu', 'Continuous', 'Alle stappen gebeuren tegelijk, elk op een eigen plek in de leiding.', 'All steps happen at the same time, each at its own place in the pipe.'),
-      P('Stationair', 'Steady state', 'Op elke plek blijft de temperatuur gelijk. Dat heet de stationaire toestand.', 'At every place the temperature stays the same. This is called the steady state.'),
+      P('Stationair', 'Steady state', 'Elke meter wijst om drie uur hetzelfde aan als om negen uur. Dat heet de stationaire toestand.', 'Every meter reads the same at three as it did at nine. This is called the steady state.'),
     ],
-    work: L('Een sausfabriek kookt in een vat en vult de flessen aan één stuk door. Vraag hoe die twee op elkaar aansluiten.', 'A sauce plant cooks in a vessel and fills bottles without stopping. Ask how those two connect.'),
+    work: L('Een sausfabriek kookt in een vat en vult de flessen aan één stuk door. Daartussen staat een tank met voorraad. Vraag hoelang de vuller nog doorgaat als een partij te laat klaar is.', 'A sauce plant cooks in a vessel and fills bottles without stopping. Between them stands a tank with stock. Ask how long the filler can go on when a lot is late.'),
   },
 
   'eng.process.diagrams.streams': {
@@ -30,18 +30,18 @@ export default {
     // https://en.wikipedia.org/wiki/Process_flow_diagram (ISO 10628); https://en.wikipedia.org/wiki/Piping_and_instrumentation_diagram (ISA S5.1)
     source: 'https://en.wikipedia.org/wiki/Piping_and_instrumentation_diagram',
     by: L('Vakgebruik uit de procestechniek; symbolen onder meer in ISO 10628', 'Common practice in process engineering; symbols in ISO 10628 among others'),
-    alt: L('Drie schema’s van dezelfde pomp: een blok in de rij, de pomp tussen tank en wisselaar, en de pomp met elke klep en meter.', 'Three diagrams of one pump: a block in a row, the pump between tank and exchanger, and the pump with every valve and meter.'),
+    alt: L('Drie schema’s van dezelfde pomp: een blok in de rij, de pomp tussen tank en warmtewisselaar, en de pomp met elke afsluiter en meter.', 'Three diagrams of one pump: a block in a row, the pump between tank and heat exchanger, and the pump with every valve and meter.'),
     draw: {
       names: [L('Blokschema', 'Block diagram'), L('PFD', 'PFD'), L('P&ID', 'P&ID')],
       steps: [L('ontvangst', 'reception'), L('pasteuriseren', 'pasteurising'), L('vullen', 'filling')],
-      pump: 'P-301', exchanger: 'E-302', flow: '20 m³/h', temp: '72 °C', valves: ['V-303', 'V-304', 'V-305'], meter: 'FT 306',
+      tank: L('tank', 'tank'), pump: 'P-301', exchanger: 'E-302', flow: '20 m³/h', temp: '72 °C', valves: ['V-303', 'V-304', 'V-305'], meter: 'FT 306',
     },
     parts: [
       P('Blokschema', 'Block diagram', 'Hier zie je alleen de stappen. De pomp zit verstopt in het blok pasteuriseren.', 'Here you see only the steps. The pump is hidden inside the pasteurising block.'),
-      P('PFD', 'PFD', 'Nu zie je de grote apparaten, met de temperatuur en het debiet waarvoor ze ontworpen zijn.', 'Now you see the main equipment, with the temperature and flow it was designed for.'),
-      P('P&ID', 'P&ID', 'Hier staat alles: ook elke klep, een zijleiding met klep en de debietmeter FT 306.', 'Everything is here: every valve, a side branch with a valve and the flow meter FT 306.'),
+      P('PFD', 'PFD', 'Dit processchema toont de hoofdapparatuur, met temperatuur en debiet van het ontwerp. E-302 is een warmtewisselaar.', 'This process flow diagram shows the main equipment, with design temperature and flow. E-302 is a heat exchanger.'),
+      P('P&ID', 'P&ID', 'Hier staat elke leiding, elke afsluiter (V) en elke meter. FT 306 is een debietmeter.', 'Here you find every pipe, every valve (V) and every instrument. FT 306 is a flow meter.'),
     ],
-    work: L('Een operator zegt dat er bij de sauspomp een kraan lekt. Pak de P&ID, zoek de pomp op en loop de leiding samen na.', 'An operator says a tap near the sauce pump leaks. Take the P&ID, find the pump and walk the line together.'),
+    work: L('Een operator zegt dat er bij de sauspomp een afsluiter lekt. Pak de P&ID, zoek de pomp op en loop de leiding samen na. Zo weet de monteur precies welke afsluiter het is.', 'An operator says a valve near the sauce pump leaks. Take the P&ID, find the pump and walk the line together. Then the technician knows exactly which valve it is.'),
   },
 
   'eng.process.strategies.cascade': {
@@ -59,18 +59,19 @@ export default {
       setpoint: L('setpoint', 'setpoint'), valve: L('klep', 'valve'), tank: L('tank', 'tank'),
     },
     parts: [
-      P('Buitenste', 'Outer', 'Deze kring kijkt naar het niveau en zegt hoeveel er per uur in moet.', 'This loop watches the level and says how much has to flow in per hour.'),
-      P('Setpoint', 'Setpoint', 'Dat is de opdracht: de waarde die de binnenste kring moet halen.', 'This is the order: the value that the inner loop has to reach.'),
-      P('Binnenste', 'Inner', 'Deze kring meet het debiet en stuurt de klep. Hij reageert veel sneller.', 'This loop measures the flow and moves the valve. It reacts much faster.'),
-      P('Meters', 'Meters', 'FT meet het debiet, LT meet het niveau. Elke kring krijgt zijn eigen meting terug.', 'FT measures the flow, LT the level. Each loop gets its own reading back.'),
+      P('Buitenste kring', 'Outer loop', 'Deze kring kijkt naar het niveau en bepaalt hoeveel er per uur in de tank moet.', 'This loop watches the level and decides how much has to flow into the tank per hour.'),
+      P('Setpoint', 'Setpoint', 'Dat debiet geeft hij door als opdracht: de waarde die de binnenste kring moet halen.', 'It passes that flow on as an order: the value the inner loop has to reach.'),
+      P('Binnenste kring', 'Inner loop', 'Deze kring meet het debiet en stuurt de klep. Hij reageert veel sneller.', 'This loop measures the flow and moves the valve. It reacts much faster.'),
+      P('Lijnen', 'Lines', 'Dik is een leiding, streepjes een signaal. FT meet het debiet, LT het niveau.', 'Thick is a pipe, dashed a signal. FT measures the flow, LT the level.'),
     ],
-    work: L('De druk van de aanvoerpomp zakt even. De binnenste kring opent de klep verder, zodat de tank er weinig van merkt. Vraag welke verstoring hij opvangt.', 'The pressure of the feed pump dips. The inner loop opens the valve further, so the tank hardly notices. Ask which disturbance it catches.'),
+    work: L('De druk vóór de klep zakt even. De binnenste kring opent de klep verder, zodat het niveau bijna gelijk blijft. Vraag de regeltechnicus hoeveel sneller deze kring reageert.', 'The pressure before the valve dips. The inner loop opens the valve further, so the level hardly moves. Ask the control engineer how much faster this loop reacts.'),
   },
 
   'eng.process.variability.squeeze': {
     shape: 'squeeze',
     name: L('Eerst knijpen, dan schuiven', 'Squeeze, then shift'),
     // https://www.isa.org/web/acom/article/tip-64-improve-setpoints (McMillan: reduce variability, then move the setpoint closer to the constraint)
+    // Butter holds at most 16% water: Regulation (EU) 1308/2013, annex VII, https://www.legislation.gov.uk/eur/2013/1308/annex/VII
     source: 'https://www.isa.org/web/acom/article/tip-64-improve-setpoints',
     by: L('Een bekende aanpak uit de procesregeling, geen vaste bedenker', 'A well-known approach in process control, no single author'),
     alt: L('Drie heuvels water in boter onder de grens van 16%: breed rond 14,8%, smal rond 14,8%, en smal rond 15,4%.', 'Three hills of water in butter under the limit of 16%: wide around 14.8%, narrow around 14.8%, and narrow around 15.4%.'),
@@ -80,10 +81,10 @@ export default {
     },
     parts: [
       P('Spreiding', 'Spread', 'Het water in de boter schommelt. Een smallere heuvel betekent minder schommeling.', 'The water in the butter varies. A narrower hill means less variation.'),
-      P('Knijpen', 'Squeeze', 'De spreiding halveert, maar het gemiddelde blijft gelijk. Er is nog niets verdiend.', 'The spread halves, but the average stays the same. Nothing has been earned yet.'),
-      P('Schuiven', 'Shift', 'Nu gaat het setpoint omhoog, tot drie keer de standaardafwijking (maat voor spreiding) onder de grens.', 'Now the setpoint goes up, to three standard deviations (a measure of spread) under the limit.'),
+      P('Knijpen', 'Squeeze', 'De spreiding halveert, maar het gemiddelde blijft 14,8%. Er zit dus nog net zoveel water in de boter.', 'The spread halves, but the average stays 14.8%. The butter still holds just as much water.'),
+      P('Schuiven', 'Shift', 'Nu gaat het gemiddelde naar 15,4%: drie standaardafwijkingen (maat voor spreiding) onder de grens van 16%.', 'Now the average goes to 15.4%: three standard deviations (a measure of spread) under the limit of 16%.'),
     ],
-    work: L('Een botermaker heeft de spreiding al gehalveerd. Vraag wie het setpoint verschuift en wanneer, want tot dan levert het niets op.', 'A butter maker has already halved the spread. Ask who moves the setpoint and when, because until then it earns nothing.'),
+    work: L('Een botermaker is klaar met knijpen. Vraag wie mag besluiten om te schuiven, en wat kwaliteit eerst wil zien. Pas daarna zit er per kilo boter iets meer water in en minder duur vet.', 'A butter maker is done squeezing. Ask who may decide to shift, and what quality wants to see first. Only then does each kilo of butter hold a little more water and less costly fat.'),
   },
 
   'eng.process.mass.balance': {
@@ -92,21 +93,21 @@ export default {
     // https://en.wikipedia.org/wiki/Mass_balance (input = output + accumulation)
     source: 'https://en.wikipedia.org/wiki/Mass_balance',
     by: L('Het behoud van massa, geen vaste bedenker', 'Conservation of mass, no single author'),
-    alt: L('Een mengtank met 900 kg water en 100 kg suiker erin en 850 kg siroop eruit. Er blijft 150 kg achter.', 'A mixing tank with 900 kg of water and 100 kg of sugar in and 850 kg of syrup out. 150 kg stays behind.'),
+    alt: L('Een mengtank met 400 kg water en 600 kg suiker erin en 850 kg siroop eruit. Er blijft 150 kg achter.', 'A mixing tank with 400 kg of water and 600 kg of sugar in and 850 kg of syrup out. 150 kg stays behind.'),
     draw: {
-      in: [{ name: L('water', 'water'), kg: 900 }, { name: L('suiker', 'sugar'), kg: 100 }],
+      in: [{ name: L('water', 'water'), kg: 400 }, { name: L('suiker', 'sugar'), kg: 600 }],
       out: [{ name: L('siroop', 'syrup'), kg: 850 }],
       box: L('mengtank', 'mixing tank'), stays: L('ophoping', 'accumulation'), inName: L('in', 'in'), outName: L('uit', 'out'),
     },
     parts: [
       P('Het kader', 'The box', 'Jij kiest waar het begint en eindigt, hier rond de mengtank.', 'You choose where it starts and ends, here around the mixing tank.'),
-      P('Ophoping', 'Accumulation', 'Wat er niet uitkomt, zit nog in de tank. Hier stijgt het peil.', 'What does not come out is still in the tank. Here the level rises.'),
+      P('Ophoping', 'Accumulation', 'Er blijft 150 kg achter in de tank. Het peil stijgt dus.', 'The tank keeps 150 kg. So its level rises.'),
       P('Stationair', 'Steady state', 'Draait alles gelijkmatig, dan hoopt niets op en is in gelijk aan uit.', 'When everything runs evenly, nothing builds up and in equals out.'),
     ],
-    work: L('Teken een kader om de mengtank en vraag welke leidingen de rand kruisen, ook spoelwater. Elke leiding hoort in de som.', 'Draw a box around the mixing tank and ask which pipes cross its edge, rinse water too. Every pipe belongs in the sum.'),
+    work: L('Teken hetzelfde kader om een broodoven: 1.000 kg deeg erin, 880 kg brood eruit. In de oven blijft niets achter. Vraag dus welke stroom je nog niet zag. Hier is dat waterdamp.', 'Draw the same box around a bread oven: 1,000 kg of dough in, 880 kg of bread out. Nothing stays behind in the oven. So ask which stream you missed. Here it is water vapour.'),
   },
 
-  'eng.process.blending.rework': {
+  'eng.process.blending.purge': {
     shape: 'recycle',
     name: L('Terugvoer en spuistroom', 'Recycle and purge'),
     // https://en.wikipedia.org/wiki/Mass_balance (recycle; the cooling tower draws off a little to stop solids building up)
@@ -119,11 +120,11 @@ export default {
       backName: L('terugvoer', 'recycle'), purgeName: L('spuistroom', 'purge'),
     },
     parts: [
-      P('Voeding unit', 'Unit feed', 'De unit krijgt verse voeding plus terugvoer: 1.200 kg per uur, meer dan je inkoopt.', 'The unit gets fresh feed plus recycle: 1,200 kg per hour, more than you buy.'),
-      P('Terugvoer', 'Recycle', 'Dit gaat terug naar het begin, bijvoorbeeld product dat opnieuw bewerkt moet worden.', 'This goes back to the start, for example product that has to be processed again.'),
-      P('Spuistroom', 'Purge', 'Een klein kraantje laat vuil weg dat de lus zelf niet kwijtraakt.', 'A small tap lets out dirt that the loop cannot get rid of itself.'),
+      P('Voeding unit', 'Unit feed', 'De unit is hier één processtap. Die krijgt vers plus terugvoer: 1.200 kg per uur.', 'The unit is one process step here. It gets fresh feed plus recycle: 1,200 kg per hour.'),
+      P('Terugvoer', 'Recycle', 'Wat nog niet klaar is, gaat terug naar het begin en doet nog een ronde.', 'What is not finished yet goes back to the start for another round.'),
+      P('Spuistroom', 'Purge', 'Een klein deel verlaat de lus steeds. Daarmee gaat ook vuil mee, dat er anders niet uit kan.', 'A small part keeps leaving the loop. It takes dirt along that has no other way out.'),
     ],
-    work: L('De planning rekent met 1.000 kg per uur, de verse voeding. Vraag de operator hoeveel er terugkomt, want de unit verwerkt er 1.200.', 'Planning counts on 1,000 kg an hour, the fresh feed. Ask the operator how much comes back, because the unit handles 1,200.'),
+    work: L('Er gaat 1.000 kg per uur in en er komt 980 kg product uit. De andere 20 kg is geen lek maar de spuistroom. Vraag of daar nog iets bruikbaars in zit.', 'Each hour 1,000 kg goes in and 980 kg of product comes out. The other 20 kg is not a leak but the purge. Ask whether it still holds anything useful.'),
   },
 
   'eng.process.pinch.sankey': {
@@ -132,22 +133,22 @@ export default {
     // https://en.wikipedia.org/wiki/Sankey_diagram (Sankey 1898, steam engine; widths in proportion; earlier flow maps by Minard)
     source: 'https://en.wikipedia.org/wiki/Sankey_diagram',
     by: L('Genoemd naar kapitein Sankey, 1898; de vorm bestond al', 'Named after Captain Sankey, 1898; the form already existed'),
-    alt: L('Gas 70 en elektriciteit 30 komen samen. Eruit gaan product 45, rookgas 25, warm water 20 en andere verliezen 10.', 'Gas 70 and electricity 30 come together. Out go product 45, flue gas 25, warm water 20 and other losses 10.'),
+    alt: L('Gas 70 en elektriciteit 30 komen samen. Eruit gaan product 45, warm water 25, rookgas 16 en overig 14.', 'Gas 70 and electricity 30 come together. Out go product 45, warm water 25, flue gas 16 and other 14.'),
     draw: {
       in: [{ name: L('gas', 'gas'), value: 70 }, { name: L('elektriciteit', 'electricity'), value: 30 }],
-      out: [{ name: L('product', 'product'), value: 45 }, { name: L('rookgas', 'flue gas'), value: 25 }, { name: L('warm water', 'warm water'), value: 20 }, { name: L('andere verliezen', 'other losses'), value: 10 }],
+      out: [{ name: L('product', 'product'), value: 45 }, { name: L('warm water', 'warm water'), value: 25 }, { name: L('rookgas', 'flue gas'), value: 16 }, { name: L('overig', 'other'), value: 14 }],
       unit: L('GJ per week', 'GJ per week'),
     },
     parts: [
-      P('Breedte', 'Width', 'Hoe breder de pijl, hoe meer energie. Links komt evenveel binnen als rechts weggaat.', 'A wider arrow means more energy. As much comes in on the left as leaves on the right.'),
-      P('Eruit', 'Out', 'Van de 100 GJ per week gaat 45 naar product. Rookgas, warm water en andere verliezen: 55.', 'Of 100 GJ per week, 45 goes into product. Flue gas, warm water and other losses take 55.'),
-      P('Rookgas', 'Flue gas', 'Het hete gas uit de ketelschoorsteen.', 'The hot gas from the boiler chimney.'),
-      P('Let op', 'Note', 'Een breed verlies is niet altijd te winnen. Vraag hoe warm het is.', 'A wide loss cannot always be recovered. Ask how hot it is.'),
+      P('Breedte', 'Width', 'Breder is meer energie. Links komt evenveel binnen als er rechts uitgaat.', 'Wider means more energy. What comes in on the left leaves on the right.'),
+      P('Eruit', 'Out', 'Van de 100 GJ per week gaat 45 naar het product. De andere 55 is verlies.', 'Of the 100 GJ per week, 45 goes into the product. The other 55 is loss.'),
+      P('Rookgas', 'Flue gas', 'Dit hete gas gaat door de schoorsteen. Overig is bijvoorbeeld warmte die uit leidingen lekt.', 'This hot gas leaves through the chimney. Other is, for example, heat that escapes from pipes.'),
+      P('Let op', 'Note', 'Een brede pijl is niet altijd te winnen. Vraag ook hoe warm die stroom is.', 'A wide arrow cannot always be recovered. Ask how hot that stream is too.'),
     ],
-    work: L('Een wasserij wil een zuiniger ketel. Jij wijst op de 20 aan warm water en vraagt eerst waar dat heen gaat.', 'A laundry wants a more efficient boiler. You point at the 20 of warm water and first ask where it goes.'),
+    work: L('Een wasserij wil een zuinigere ketel. Die maakt vooral het rookgas smaller. Vraag ook waar het warme water heen gaat, want die pijl is breder.', 'A laundry wants a more efficient boiler. That mostly narrows the flue gas. Ask where the warm water goes too, because that arrow is wider.'),
   },
 
-  'eng.process.pinch.target': {
+  'eng.process.pinch.rules': {
     shape: 'pinchcurves',
     name: L('De lijnen van de pinch-analyse', 'The curves of pinch analysis'),
     // https://en.wikipedia.org/wiki/Pinch_analysis (Linnhoff, late 1977; composite curves; Hohmann 1971). The streams are a well-known textbook set.
@@ -160,12 +161,12 @@ export default {
       cool: L('nog koelen', 'still to cool'), reuse: L('hergebruik', 'reuse'), heat: L('nog verwarmen', 'still to heat'),
     },
     parts: [
-      P('Twee lijnen', 'Two lines', 'Alle hete stromen samen geven de hete lijn. De koude geven de koude lijn.', 'All hot streams together make the hot line. The cold streams make the cold line.'),
-      P('Overlap', 'Overlap', 'Hier is hergebruik mogelijk: de hete stroom verwarmt de koude.', 'Here reuse is possible: the hot stream warms the cold one.'),
-      P('Pinch', 'Pinch', 'Hier komen de lijnen het dichtst bij elkaar, op ΔTmin.', 'Here the lines come closest, ΔTmin apart.'),
-      P('Uiteinden', 'Ends', 'Links moet je nog koelen en rechts nog verwarmen.', 'The left end is still to cool, the right end still to heat.'),
+      P('Twee lijnen', 'Two lines', 'De hete lijn telt op wat moet afkoelen, de koude wat warm moet worden.', 'The hot line adds up what must cool, the cold line what must warm up.'),
+      P('Hergebruik', 'Reuse', 'Waar de lijnen boven elkaar liggen, kunnen hete stromen de koude verwarmen.', 'Where one line lies above the other, hot streams can warm the cold ones.'),
+      P('Pinch', 'Pinch', 'Hier is het verschil het kleinst: ΔTmin, in dit plaatje 20 graden. Dat kies je vooraf.', 'Here the gap is smallest: ΔTmin, 20 degrees in this picture. You choose it beforehand.'),
+      P('Uiteinden', 'Ends', 'Links is warmte over: nog koelen. Rechts is er te weinig: nog verwarmen.', 'On the left there is heat over: still to cool. The right has too little: still to heat.'),
     ],
-    work: L('Vraag de energiecoördinator om dit plaatje. Een grote overlap betekent veel te winnen, maar de wisselaars kosten ook geld.', 'Ask the energy manager for this picture. A large overlap means much to gain, but the exchangers cost money too.'),
+    work: L('Vraag de energiecoördinator om dit plaatje van jullie fabriek. Zet ‘nog verwarmen’ naast wat de ketel nu levert: meer dan dat verschil is er niet te winnen.', 'Ask the energy manager for this picture of your own plant. Put ‘still to heat’ next to what the boiler supplies now: you cannot gain more than that difference.'),
   },
 
   'eng.process.scaleup.cube': {
@@ -179,11 +180,11 @@ export default {
       edge: 1, factor: 4, area: L('oppervlak', 'surface'), content: L('inhoud', 'content'), per: L('oppervlak per m³', 'surface per m³'),
     },
     parts: [
-      P('Oppervlak', 'Surface', 'Alle zes de vlakken samen. Langs dat oppervlak kun je warmte afvoeren.', 'All six faces together. Heat can leave through that surface.'),
-      P('Inhoud', 'Content', 'Dit is het product. In een reactor maakt het product zelf soms warmte.', 'This is the product. In a reactor the product itself can give off heat.'),
+      P('Oppervlak', 'Surface', 'Dit zijn alle zes de vlakken samen. Door dat oppervlak gaat de warmte eruit.', 'These are all six faces together. Heat leaves through that surface.'),
+      P('Inhoud', 'Content', 'Hier zit het product. In een reactor maakt het product soms zelf warmte.', 'This is where the product is. In a reactor the product sometimes makes heat itself.'),
       P('Per m³', 'Per m³', 'In de grote kubus is het oppervlak per m³ vier keer kleiner: minder wand per product.', 'In the large cube the surface per m³ is four times smaller: less wall per product.'),
     ],
-    work: L('Een proefvat gaat naar een vat dat in elke richting vier keer zo groot is. Vraag de procesengineer of de koeling dan nog genoeg is.', 'A test vessel becomes a vessel four times as large in every direction. Ask the process engineer whether the cooling is still enough.'),
+    work: L('Een proces gaat van een proefvat naar een vat dat in elke richting vier keer zo groot is. Vraag de procesengineer of de wand alleen nog genoeg koelt, of dat er een koelspiraal bij moet.', 'A process moves from a test vessel to one four times as large in every direction. Ask the process engineer whether the wall alone still cools enough, or whether a cooling coil is needed.'),
   },
 
   'eng.process.debottleneck.profile': {
@@ -196,10 +197,10 @@ export default {
       demand: 46, unit: L('ton per dag', 'tonnes a day'), demandName: L('vraag', 'demand'), neck: L('bottleneck', 'bottleneck'), next: L('daarna', 'after that'),
     },
     parts: [
-      P('Balken', 'Bars', 'Mengen, reactor, filteren, drogen en stoom: elke balk is het maximum per dag.', 'Mixing, reactor, filtering, drying and steam: each bar is the most per day.'),
+      P('Balken', 'Bars', 'Mengen, drogen, filteren: elke balk is wat een stap aankan. Er is stoom voor 55 ton product.', 'Mixing, filtering, drying: each bar is what a step can handle. There is steam for 55 tonnes.'),
       P('Bottleneck', 'Bottleneck', 'De kortste balk bepaalt de productie van de hele fabriek: 38 ton per dag.', 'The shortest bar sets the output of the whole plant: 38 tonnes a day.'),
-      P('Daarna', 'After that', 'Los je het filteren op, dan stopt de fabriek bij drogen op 44 ton.', 'When you fix the filtering, the plant stops at drying with 44 tonnes.'),
+      P('Daarna', 'After that', 'Maak je het filteren sneller, dan is drogen de grens: 44 ton per dag.', 'Make the filtering faster and drying becomes the limit: 44 tonnes a day.'),
     ],
-    work: L('Verkoop wil 46 ton per dag. Een beter filter alleen is dan niet genoeg, want de droger haalt maar 44. Vraag wat beide stappen kosten.', 'Sales wants 46 tonnes a day. A better filter alone is not enough, because the dryer reaches only 44. Ask what both steps cost.'),
+    work: L('Verkoop wil 46 ton per dag. Een beter filter alleen is dan niet genoeg, want de droger haalt maar 44. Vraag dus wat het kost om beide stappen sneller te maken.', 'Sales wants 46 tonnes a day. A better filter alone is not enough, because the dryer reaches only 44. So ask what it costs to make both steps faster.'),
   },
 };

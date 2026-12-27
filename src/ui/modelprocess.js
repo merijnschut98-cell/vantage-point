@@ -29,7 +29,7 @@ export function panpipe(m, L) {
     out.push(...text(x + 26, 98, L(name), { width: 90 }));
     if (i < 2) out.push(line(x + 60, 58, x + 86, 58, 'mc-arc'), to(x + 96, 58, 1, 0));
   });
-  out.push(line(14, 36, 40, 36, 'mc-link'), to(44, 46, 0, 1, 'mc-head-m'), ...small(150, 120, L(m.lot), { width: 290, cls: 'mc-m' }));
+  out.push(line(14, 36, 40, 36, 'mc-link'), to(44, 46, 0, 1, 'mc-head-m'), line(280, 76, 290, 76, 'mc-link'), to(300, 76, 1, 0, 'mc-head-m'), ...small(150, 120, L(m.lot), { width: 290, cls: 'mc-m' }));
   out.push(line(2, 138, 298, 138, 'mc-thin'), ...bold(2, 158, L(m.pipe), { width: 296, anchor: 'start' }));
   out.push(rect(40, 178, 220, 30, 'mc-node-on', 4));
   out.push(line(4, 193, 28, 193, 'mc-arc'), to(38, 193, 1, 0), line(262, 193, 284, 193, 'mc-arc'), to(296, 193, 1, 0));
@@ -59,38 +59,39 @@ export function zoomthree(m, L) {
   // the main equipment: balance tank, pump, heat exchanger
   out.push(...head(1, 88), path('M50 135H91', 'mc-arc'), path('M117 135H196', 'mc-arc'), path('M228 135H288', 'mc-arc'), to(298, 135, 1, 0));
   out.push(rect(14, 114, 36, 42, 'mc-cell', 4), ...pump(104, 135), circle(212, 135, 16, 'mc-cell'), path('M196 135L204 126L212 143L220 126L228 135', 'mc-frame'));
-  out.push(...small(104, 164, m.pump, { width: 70 }), ...small(212, 164, m.exchanger, { width: 70 }));
+  out.push(...small(32, 166, L(m.tank), { width: 60 }), ...small(104, 164, m.pump, { width: 70 }), ...small(212, 164, m.exchanger, { width: 70 }));
   out.push(...small(157, 120, m.flow, { width: 90, cls: 'mc-m' }), ...small(268, 120, m.temp, { width: 60, cls: 'mc-m' }));
   out.push(line(91, 172, 2, 190, 'mc-lost'), line(117, 172, 298, 190, 'mc-lost'));
   // every pipe, valve and instrument around the same pump
   out.push(...head(2, 204), path('M2 262H137', 'mc-arc'), path('M163 262H290', 'mc-arc'), to(298, 262, 1, 0));
   out.push(...pump(150, 262), ...valve(96, 262), ...valve(202, 262));
-  out.push(path('M58 262V294', 'mc-link'), ...valve(58, 294), line(246, 262, 246, 244, 'mc-link'), circle(246, 228, 18, 'mc-gap mc-line'));
-  m.meter.split(' ').forEach((t, i) => out.push(...small(246, 220 + i * 16, t, { width: 34 })));
+  out.push(path('M58 262V294', 'mc-arc'), ...valve(58, 294), line(256, 262, 256, 244, 'mc-link'), circle(256, 228, 18, 'mc-gap mc-line'));
+  m.meter.split(' ').forEach((t, i) => out.push(...small(256, 220 + i * 16, t, { width: 34 })));
   out.push(...small(150, 290, m.pump, { width: 70 }), ...small(96, 240, m.valves[0], { width: 60 }), ...small(202, 240, m.valves[1], { width: 60 }));
   out.push(...small(58, 316, m.valves[2], { width: 60 }));
   return [out, 328];
 }
 
 // The outer loop sets the setpoint of the inner one; the inner one works the valve. Each gets its own reading back.
+// Solid is a pipe, dashed is a signal.
 export function cascade(m, L) {
   need(m.loops.length === 2, 'two loops: the outer one first');
   const out = [];
   m.loops.forEach((l, i) => {
     const y = 4 + i * 96;
-    out.push(rect(40, y, 196, 54, i ? 'mc-cell-on' : 'mc-cell'));
-    out.push(...bold(138, y + 17, L(l.name), { width: 190, cls: i ? 'mc-on' : '' }), ...text(138, y + 38, L(l.what), { width: 190, cls: i ? 'mc-on' : 'mc-m' }));
+    out.push(rect(52, y, 184, 54, i ? 'mc-cell-on' : 'mc-cell'));
+    out.push(...bold(144, y + 17, L(l.name), { width: 178, cls: i ? 'mc-on' : '' }), ...text(144, y + 38, L(l.what), { width: 178, cls: i ? 'mc-on' : 'mc-m' }));
   });
-  out.push(line(138, 58, 138, 88, 'mc-arc'), to(138, 99, 0, 1), ...small(148, 78, L(m.setpoint), { width: 100, anchor: 'start' }));
-  // inner loop: down to the valve, the flow meter back up
-  out.push(path('M138 154V212', 'mc-dash'), to(138, 222, 0, 1, 'mc-head-on'));
-  out.push(path('M2 232H190V252', 'mc-arc'), to(190, 262, 0, 1), ...valve(138, 232), ...small(138, 254, L(m.valve), { width: 60 }));
-  out.push(circle(72, 232, 13, 'mc-gap mc-line'), ...small(72, 232, 'FT', { width: 24 }), path('M72 219V127H30', 'mc-dash'), to(40, 127, 1, 0, 'mc-head-on'));
+  out.push(path('M144 58V88', 'mc-dash'), to(144, 99, 0, 1, 'mc-head-on'), ...small(154, 78, L(m.setpoint), { width: 100, anchor: 'start' }));
+  // inner loop: down to the valve, the flow meter back up beside the box
+  out.push(path('M144 154V212', 'mc-dash'), to(144, 222, 0, 1, 'mc-head-on'));
+  out.push(path('M0 232H190V252', 'mc-arc'), to(190, 262, 0, 1), ...valve(144, 232), ...small(144, 254, L(m.valve), { width: 60 }));
+  out.push(circle(28, 232, 13, 'mc-gap mc-line'), ...small(28, 232, 'FT', { width: 24 }), path('M28 219V127H42', 'mc-dash'), to(52, 127, 1, 0, 'mc-head-on'));
   // outer loop: the level in the tank back up, the long way
   out.push(rect(158, 296, 78, 40, 'mc-node', 0), path('M158 272V336H236V272', 'mc-frame'), line(158, 296, 236, 296, 'mc-line'), ...small(197, 317, L(m.tank), { width: 74 }));
   out.push(path('M236 320H268', 'mc-arc'), to(278, 320, 1, 0));
   out.push(circle(270, 280, 13, 'mc-gap mc-line'), ...small(270, 280, 'LT', { width: 24 }), line(236, 290, 258, 284, 'mc-link'));
-  out.push(path('M270 267V31H246', 'mc-link'), to(236, 31, -1, 0, 'mc-head-m'));
+  out.push(path('M270 267V31H246', 'mc-dash'), to(236, 31, -1, 0, 'mc-head-on'));
   return [out, 340];
 }
 
@@ -159,37 +160,40 @@ export function recycle(m, L) {
   out.push(...bold(36, 74, L(m.freshName), { width: 70 }), ...text(36, 92, n(s.fresh), { width: 70 }));
   out.push(...bold(262, 74, L(m.outName), { width: 74 }), ...text(262, 92, n(s.product), { width: 74 }));
   out.push(...bold(92, 38, L(m.feed), { width: 150 }), ...text(92, 58, n(s.feed), { width: 80 }), line(92, 68, 92, 102, 'mc-lost'));
-  out.push(...bold(150, 178, L(m.backName), { width: 120 }), ...text(150, 196, n(s.back), { width: 70 }));
+  out.push(...bold(110, 178, L(m.backName), { width: 74 }), ...text(110, 196, n(s.back), { width: 60 }));
   out.push(...bold(168, 260, `${L(m.purgeName)} ${n(s.purge)}`, { width: 130, anchor: 'start' }));
   out.push(...small(298, 12, L(m.unit), { width: 120, anchor: 'end', cls: 'mc-m' }));
   return [out, 272];
 }
 
-// Bands as wide as the energy: two streams in, four out, and in equals out.
+// Bands as wide as the energy: two streams in, four out, and in equals out. The first one out is the useful one.
 export function sankey(m, L) {
   need(m.in.length === 2 && m.out.length === 4, 'two streams in and four out');
   const sum = (l) => l.reduce((a, x) => a + x.value, 0);
   need(sum(m.in) === sum(m.out) && sum(m.in) > 0, 'in and out must be equal');
-  const k = 180 / sum(m.in);
+  const k = 200 / sum(m.in);
+  // a band: flat, a smooth bend from (xa, y0) to (xb, y1), flat again; with a point when it leaves
+  const band = (x0, xa, xb, x1, y0, y1, h, cls, point) => {
+    const bend = Array.from({ length: 13 }, (_, i) => { const t = i / 12; return [xa + (xb - xa) * t, y0 + (y1 - y0) * t * t * (3 - 2 * t)]; });
+    const top = [[x0, y0], ...bend, [x1, y1]];
+    return poly([...top, ...(point ? [[x1 + 12, y1 + h / 2]] : []), ...top.map(([x, y]) => [x, y + h]).reverse()], cls);
+  };
   const out = [];
-  const band = (x0, y0, x1, y1, h, cls) => poly([[x0, y0], [x0 + 4, y0], [x1 - 4, y1], [x1, y1], [x1 + 10, y1 + h / 2], [x1, y1 + h], [x1 - 4, y1 + h], [x0 + 4, y0 + h], [x0, y0 + h]], cls);
-  let [left, mid] = [12, 40];
+  let [left, mid] = [9, 21];
   m.in.forEach((s) => {
     const h = s.value * k;
-    out.push(poly([[96, left], [100, left], [134, mid], [136, mid], [136, mid + h], [134, mid + h], [100, left + h], [96, left + h]], 'mc-bank mc-line'));
-    out.push(...small(47, left + h / 2, `${L(s.name)} ${s.value}`, { width: 94 }));
-    [left, mid] = [left + h + 36, mid + h];
+    out.push(band(2, 104, 138, 140, left, mid, h, 'mc-bank'), ...text(10, left + h / 2, `${L(s.name)} ${s.value}`, { width: 130, anchor: 'start' }));
+    [left, mid] = [left + h + 24, mid + h];
   });
-  out.push(rect(135, 40, 22, 180, 'mc-bank mc-line', 0));
-  let [from, at] = [40, 4];
+  let [from, at] = [21, 0];
   m.out.forEach((s, i) => {
     const h = s.value * k;
-    out.push(band(156, from, 196, at, h, i ? 'mc-bank mc-line' : 'mc-node-on'));
-    out.push(...(i ? text : bold)(252, at + h / 2, `${L(s.name)} ${s.value}`, { width: 88 }));
-    [from, at] = [from + h, at + h + 24];
+    out.push(band(138, 140, 178, 286, from, at, h, i ? 'mc-bank' : 'mc-node-on', true));
+    out.push(...(i ? text : bold)(184, at + h / 2, `${L(s.name)} ${s.value}`, { width: 108, anchor: 'start', cls: i ? '' : 'mc-on' }));
+    [from, at] = [from + h, at + h + 14];
   });
-  out.push(...small(2, 282, L(m.unit), { width: 200, anchor: 'start', cls: 'mc-m' }));
-  return [out, 292];
+  out.push(...small(2, 262, L(m.unit), { width: 200, anchor: 'start', cls: 'mc-m' }));
+  return [out, 272];
 }
 
 // Heat below each temperature, all hot streams or all cold streams added. A stream is [from, to, cp].
@@ -235,9 +239,9 @@ export function pinchcurves(m, L) {
   const d = (curve) => `M${curve.map(([q, t]) => `${r1(X(q))} ${r1(Y(t))}`).join('L')}`;
   const out = [...small(2, 12, `${L(m.y)} ↑`, { width: 120, anchor: 'start', cls: 'mc-m' })];
   out.push(line(24, 244, 298, 244, 'mc-axis'), line(24, 244, 24, 24, 'mc-axis'), ...small(298, 236, `${L(m.x)} →`, { width: 70, anchor: 'end', cls: 'mc-m' }));
-  out.push(path(d(c.hot), 'mc-curve'), path(d(c.cold), 'mc-run'));
+  out.push(path(d(c.hot), 'mc-rich'), path(d(c.cold), 'mc-curve'));
   const [px, y1, y2] = [X(c.pinch.q), Y(c.pinch.hot), Y(c.pinch.cold)];
-  out.push(line(px, y1, px, y2, 'mc-stop'), circle(px, y1, 4, 'mc-dot-on'), circle(px, y2, 4, 'mc-run-dot'));
+  out.push(line(px, y1, px, y2, 'mc-stop'), circle(px, y1, 4.5, 'mc-head-rich'), circle(px, y2, 4.5, 'mc-head'));
   out.push(...bold(px + 14, y2 + 14, `${L(m.pinch)}: ΔTmin = ${m.dt} K`, { width: 200, anchor: 'start' }));
   const [hq, cq] = [c.hot.at(-1)[0] - 70, c.cold.at(-1)[0] - 90];
   out.push(...bold(X(hq) - 8, Y(tempAt(c.hot, hq)) - 14, L(m.hotName), { width: 80, anchor: 'end' }));
@@ -260,7 +264,7 @@ export function cubes(m, L) {
     const d = a * 0.38;
     return [poly([[x, y], [x + d, y - d], [x + a + d, y - d], [x + a, y]], 'mc-gap mc-line'), poly([[x + a, y], [x + a + d, y - d], [x + a + d, y + a - d], [x + a, y + a]], 'mc-bank mc-line'), rect(x, y, a, a, 'mc-gap mc-line', 0)];
   };
-  const floor = 204;
+  const floor = 200;
   const out = [...cube(16, floor - s, s), ...cube(96, floor - big, big)];
   const long = [m.edge, m.edge * m.factor];
   out.push(...bold(16 + s / 2, floor + 14, `${n(long[0])} m`, { width: 70 }), ...bold(96 + big / 2, floor + 14, `${n(long[1])} m`, { width: 70 }));
@@ -269,13 +273,14 @@ export function cubes(m, L) {
     [m.content, long.map((a) => a ** 3), 'm³', `× ${n(m.factor ** 3)}`],
     [m.per, long.map((a) => 6 / a), 'm²', `÷ ${n(m.factor)}`],
   ];
+  long.forEach((a, k) => out.push(...small(146 + k * 66, 238, `${n(a)} m`, { width: 60, cls: 'mc-m' })));
   rows.forEach(([name, values, unit, times], i) => {
-    const y = 250 + i * 38;
-    out.push(line(2, y - 19, 298, y - 19, 'mc-thin'), ...(i === 2 ? bold : text)(2, y, L(name), { width: 104, anchor: 'start' }));
+    const y = 266 + i * 37;
+    out.push(line(2, y - 18, 298, y - 18, 'mc-thin'), ...(i === 2 ? bold : text)(2, y, L(name), { width: 104, anchor: 'start' }));
     values.forEach((v, k) => out.push(...text(146 + k * 66, y, `${n(v)} ${unit}`, { width: 70 })));
     out.push(...bold(298, y, times, { width: 50, anchor: 'end' }));
   });
-  return [out, 346];
+  return [out, 358];
 }
 
 // The capacity of every step beside the demand: the lowest is the bottleneck, the next lowest comes after it.
