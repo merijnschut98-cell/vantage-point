@@ -42,7 +42,7 @@ export default {
     },
     parts: [
       P('Zonder verschuiving', 'Without a shift', 'Begint de fout op een gunstig moment, dan zwaait de stroom even ver naar beide kanten.', 'If the fault starts at a lucky moment, the current swings equally far to both sides.'),
-      P('Met DC-component', 'With a DC component', 'Op een ongunstig moment begint de hele golf verschoven. Binnen tientallen milliseconden trekt hij recht.', 'At an unlucky moment the whole wave starts out shifted. Within tens of milliseconds it straightens.'),
+      P('Met DC-component', 'With a DC component', 'Op een ongunstig moment begint de hele golf verschoven. Die verschuiving dooft uit over tientallen milliseconden.', 'At an unlucky moment the whole wave starts out shifted. That shift fades over tens of milliseconds.'),
       P('2,5×', '2.5×', 'De eerste piek is zo’n 2,5 keer de stroom die een meter daarna aanwijst.', 'The first peak is about 2.5 times the current that a meter shows afterwards.'),
       P('Nuldoorgang', 'Current zero', 'De vlamboog kan alleen doven als de stroom nul is. Dat moment komt nu later.', 'The arc can only go out when the current is zero. That moment now comes later.'),
     ],

@@ -62,7 +62,7 @@ export default {
     parts: [
       P('1. Thermisch', '1. Thermal', 'De eerste meters dragen de stroom voor alle woningen. Daar wordt de kabel het warmst.', 'The first metres carry the current for all the homes. There the cable gets warmest.'),
       P('2. Spanning', '2. Voltage', 'Elke meter kabel kost een beetje spanning. De laatste woning krijgt dus de laagste.', 'Every metre of cable costs a little voltage. So the last home gets the lowest.'),
-      P('3. Kortsluiting', '3. Short circuit', 'Bij het station moet de apparatuur die enorme stroom aankunnen. Achteraan kan hij juist te klein zijn.', 'At the station the equipment must withstand that huge current. At the end it may be too small.'),
+      P('3. Kortsluiting', '3. Short circuit', 'Bij het station moet alles de enorme stroom doorstaan. Achteraan merkt de beveiliging hem soms te laat.', 'At the station everything must withstand the huge current. At the end, protection may notice it too late.'),
       P('4. Reserve', '4. Reserve', 'Valt de kabel uit, dan helpt de gestippelde lijn. De meeste straatkabels hebben die niet.', 'If the cable fails, the dashed line takes over. Most street cables do not have one.'),
     ],
     work: L('Iemand wil een zwaardere trafo in een oud station zetten. Jij vraagt of de oude schakelaars de grotere kortsluitstroom aankunnen.', 'Someone wants to put a bigger transformer in an old station. You ask whether the old switches can take the larger short-circuit current.'),
