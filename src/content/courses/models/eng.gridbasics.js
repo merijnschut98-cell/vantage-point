@@ -20,7 +20,7 @@ export default {
       formula: L('vermogen is spanning maal stroom', 'power is voltage times current'),
     },
     parts: [
-      P('Pomp en buis', 'Pump and pipe', 'De pomp geeft de druk: dat is de spanning. Hoeveel er stroomt, is de stroom.', 'The pump gives the pressure: that is the voltage. How much flows is the current.'),
+      P('Pomp en buis', 'Pump and pipe', 'De druk van de pomp is de spanning. Hoeveel er stroomt, is de stroom.', 'The pump gives the pressure: that is the voltage. How much flows is the current.'),
       P('Het rad', 'The wheel', 'Hoe snel het rad werkt, is het vermogen. Vermogen is spanning maal stroom.', 'How fast the wheel works is the power. Power is voltage times current.'),
       P('Weg terug', 'Way back', 'Zonder de weg terug stroomt er niets.', 'Without the way back nothing flows.'),
       P('Waar het niet klopt', 'Where it fails', 'Een kapotte buis lekt water. Een kapotte draad ziet er rustig uit, maar aanraken is levensgevaarlijk.', 'A broken pipe leaks water. A broken wire looks calm, but touching it can kill you.'),
