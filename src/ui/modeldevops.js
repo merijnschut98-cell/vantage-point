@@ -11,7 +11,7 @@ export function devloop(m, L) {
   need(m.steps.length === 6, 'steps: six steps');
   const out = [
     path('M150 184C110 150 54 154 54 98C54 52 100 36 150 36S246 52 246 98C246 154 190 150 150 184S54 214 54 270C54 316 100 332 150 332S246 316 246 270C246 214 190 218 150 184', 'mc-arc'),
-    arrow(86, 50, 1, -0.65), arrow(214, 50, 1, 0.65), arrow(86, 318, 1, 0.65), arrow(214, 318, 1, -0.65), arrow(128, 167, -1, -0.75), arrow(128, 201, 1, -0.75),
+    arrow(86, 50, 1, -0.65), arrow(214, 50, 1, 0.65), arrow(86, 318, 1, 0.65), arrow(214, 318, 1, -0.65), arrow(128, 167, -1, -0.75), arrow(118, 208, -1, 0.75),
   ];
   const at = [[54, 108], [150, 36], [246, 108], [54, 260], [150, 332], [246, 260]];
   m.steps.forEach((s, i) => {
@@ -22,30 +22,28 @@ export function devloop(m, L) {
   return [out, 352];
 }
 
-// The trunk twice over the same weeks and on the same scale: one branch that stays away all that time, and one for every
-// working day, each back the same day.
+// One branch that stays away for weeks, and below it one of those weeks from close by, with a branch for every working day.
 export function branches(m, L) {
   need(Number.isInteger(m.weeks) && m.weeks >= 2 && m.weeks <= 6, 'weeks: a whole number from 2 to 6');
-  const [x0, x1] = [14, 286];
-  const out = [];
-  const trunk = (y) => out.push(line(2, y, 292, y, 'mc-stop'), arrow(299, y, 1, 0, 'mc-head-m'));
-  out.push(...text(2, 16, L(m.long), { width: 200, anchor: 'start', cls: 'mc-b' }));
-  trunk(132);
-  out.push(path(`M${x0} 132C${x0 + 24} 50 ${x0 + 30} 50 ${x0 + 70} 50H${x1 - 70}C${x1 - 30} 50 ${x1 - 24} 50 ${x1} 132`, 'mc-arc'));
-  for (let i = 0; i < 5; i++) out.push(dot(x0 + 70 + i * 33, 50, 4.5, 'mc-head'));
-  out.push(dot(x0, 132, 5, 'mc-head'), dot(x1, 132, 9, 'mc-warn'));
-  out.push(...text(150, 80, `${m.weeks} ${L(m.unit)}`, { width: 120, cls: 'mc-m' }));
-  out.push(...text(298, 154, L(m.clash), { width: 140, anchor: 'end', cls: 'mc-b' }), ...text(2, 154, L(m.trunk), { width: 90, anchor: 'start', cls: 'mc-m' }));
-  out.push(...text(2, 204, L(m.brief), { width: 200, anchor: 'start', cls: 'mc-b' }), ...text(2, 224, L(m.day), { width: 260, anchor: 'start', ...S }));
-  trunk(288);
-  const days = m.weeks * 5;
-  const w = (x1 - x0) / days;
-  for (let i = 0; i < days; i++) {
-    const [a, b] = [x0 + i * w, x0 + (i + 0.85) * w];
-    out.push(path(`M${r1(a)} 288C${r1(a)} 252 ${r1(b)} 252 ${r1(b)} 288`, 'mc-arc'), dot(b, 288, 2.5, 'mc-head'));
+  const [x0, x1] = [14, 270];
+  const week = (x1 - x0) / m.weeks;
+  const trunk = (y) => [line(6, y, 285, y, 'mc-stop'), arrow(294, y, 1, 0, 'mc-head-m')];
+  const out = [
+    poly([[x0, 122], [x0 + week, 122], [298, 190], [2, 190]], 'mc-zone'), rect(2, 190, 296, 144, 'mc-zone', 0),
+    ...text(2, 16, L(m.long), { width: 200, anchor: 'start', cls: 'mc-b' }), ...trunk(120),
+    path(`M${x0} 120C${x0 + 24} 42 ${x0 + 30} 42 ${x0 + 70} 42H${x1 - 70}C${x1 - 30} 42 ${x1 - 24} 42 ${x1} 120`, 'mc-arc'),
+  ];
+  for (let i = 0; i < 5; i++) out.push(dot(x0 + 70 + i * 29, 42, 4.5, 'mc-head'));
+  out.push(dot(x0, 120, 5, 'mc-head'), dot(x1, 120, 9, 'mc-warn'), ...text(142, 66, `${m.weeks} ${L(m.unit)}`, { width: 120, cls: 'mc-m' }));
+  out.push(...text(142, 104, L(m.trunk), { width: 90, cls: 'mc-m' }), ...text(298, 146, L(m.clash), { width: 140, anchor: 'end', cls: 'mc-b' }));
+  out.push(...text(14, 208, L(m.brief), { width: 200, anchor: 'start', cls: 'mc-b' }), ...text(14, 228, L(m.day), { width: 260, anchor: 'start', ...S }), ...trunk(296));
+  const day = (x1 - x0) / 5;
+  for (let i = 0; i < 5; i++) {
+    const [a, b] = [x0 + i * day, x0 + (i + 0.86) * day];
+    out.push(path(`M${r1(a)} 296C${r1(a + 5)} 250 ${r1(b - 5)} 250 ${r1(b)} 296`, 'mc-arc'), dot(a, 296, 3.5, 'mc-head'), dot(b, 296, 3.5, 'mc-head'));
   }
-  out.push(...text(2, 310, L(m.trunk), { width: 90, anchor: 'start', cls: 'mc-m' }), ...text(298, 310, `${m.weeks} ${L(m.unit)}`, { width: 120, anchor: 'end', cls: 'mc-m' }));
-  return [out, 322];
+  out.push(...text(14, 318, L(m.trunk), { width: 90, anchor: 'start', cls: 'mc-m' }), ...text(286, 318, L(m.week), { width: 120, anchor: 'end', cls: 'mc-m' }));
+  return [out, 336];
 }
 
 // Three habits on the same road from merging to live: how far each one goes by itself.
@@ -53,7 +51,7 @@ export function stops(m, L) {
   need(m.stages.length === 3 && m.ways.length === 3, 'stages and ways: three of each');
   const X = [44, 150, 258];
   const out = m.stages.flatMap((s, i) => text(X[i], 14, L(s), { width: 110, cls: 'mc-m' }));
-  out.push(line(X[2], 30, X[2], 318, 'mc-thin'), line(X[1], 30, X[1], 318, 'mc-thin'), line(X[0], 30, X[0], 318, 'mc-thin'));
+  out.push(line(X[2], 30, X[2], 296, 'mc-thin'), line(X[1], 30, X[1], 296, 'mc-thin'), line(X[0], 30, X[0], 296, 'mc-thin'));
   const end = [X[1], 204, X[2]];
   m.ways.forEach((w, i) => {
     const y = 74 + i * 100;
@@ -68,25 +66,32 @@ export function stops(m, L) {
   return [out, 326];
 }
 
-// Four meters, two for speed and two for stability. Every needle leans to the good side, and the word there says what good is.
-export function dials(m, L) {
-  need(m.groups.length === 2, 'groups: two groups');
-  need(m.groups.every((g) => g.dials.length === 2), 'dials: two dials a group');
+// The same metrics in the middle, grouped twice: on the left as they were (the last ones may be missing), on the right as they
+// are now. The coloured ones are what changed.
+export function regroup(m, L) {
+  const n = m.metrics.length;
+  const sum = (side) => side.groups.reduce((s, g) => s + g.size, 0);
+  need(n === 5, 'metrics: five');
+  need(m.was.groups.length === 2 && sum(m.was) < n, 'was: two groups, not all metrics yet');
+  need(m.now.groups.length === 2 && sum(m.now) === n, 'now: two groups with all metrics');
+  need(m.changed.length > 0 && m.changed.every((i) => Number.isInteger(i) && i >= 0 && i < n), 'changed: places in the list of metrics');
+  const [top, step] = [34, 60];
   const out = [];
-  m.groups.forEach((g, row) => {
-    const top = row * 178;
-    out.push(...text(150, top + 16, L(g.head), { width: 280, cls: 'mc-big' }));
-    g.dials.forEach((d, i) => {
-      const cx = 74 + i * 152;
-      const cy = top + 90;
-      out.push(rect(cx - 72, top + 30, 144, 144, row ? 'mc-node' : 'mc-cell', 10));
-      out.push(path(`M${cx - 42} ${cy}A42 42 0 0 1 ${cx + 42} ${cy}`, 'mc-arc'));
-      out.push(line(cx, cy, cx + 27, cy - 20, 'mc-spine'), dot(cx, cy, 6, 'mc-head'));
-      out.push(...text(cx + 40, cy + 17, L(d.good), { width: 60, cls: 'mc-b' }));
-      out.push(...text(cx, top + 138, L(d.name), { width: 138, ...S }));
-    });
+  const side = (s, x, w) => {
+    out.push(...text(x + w / 2, 14, `${s.year}`, { width: w, cls: 'mc-b' }));
+    let from = 0;
+    for (const g of s.groups) {
+      out.push(rect(x, top + from * step, w, g.size * step - 6, 'mc-cell'), ...text(x + w / 2, top + (from + g.size / 2) * step - 3, L(g.name), { width: w + 6, cls: 'mc-b mc-s', font: 13 }));
+      from += g.size;
+    }
+  };
+  side(m.was, 2, 74);
+  side(m.now, 212, 86);
+  m.metrics.forEach((s, i) => {
+    const on = m.changed.includes(i);
+    out.push(rect(81, top + i * step, 126, step - 6, on ? 'mc-node-on' : 'mc-ext-solid'), ...text(144, top + (i + 0.5) * step - 3, L(s), { width: 124, cls: on ? 'mc-s mc-on' : 'mc-s', font: 13 }));
   });
-  return [out, 354];
+  return [out, top + n * step];
 }
 
 // One lamp, twice: hung up with the switch off, and then switched on.

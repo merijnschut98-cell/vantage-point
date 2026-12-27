@@ -391,13 +391,13 @@ export default {
             'Met een vaste testweek wacht een wijziging tot die week begint',
             'Vakmensen verschillen van mening over hoeveel tests je tussen systemen nodig hebt',
             'Een test die soms zomaar faalt, draai je gewoon nog een keer',
-            'Het is verstandig om weinig trage tests te hebben en veel snelle',
+            'Vindt een kleine, snelle test dezelfde fout als een trage, dan kies je de kleine',
             'Met meer tests van het hele systeem krijg je sneller een uitslag',
           ],
           answers: [
             'Met een vaste testweek wacht een wijziging tot die week begint',
             'Vakmensen verschillen van mening over hoeveel tests je tussen systemen nodig hebt',
-            'Het is verstandig om weinig trage tests te hebben en veel snelle',
+            'Vindt een kleine, snelle test dezelfde fout als een trage, dan kies je de kleine',
           ],
           why: 'Is een wijziging op dag 2 klaar, dan ligt ze tot de testweek stil. Sommige vakmensen willen vooral de overdracht tussen systemen testen, anderen vooral kleine stukjes. Over één ding zijn ze het eens: weinig trage tests. Een test die soms faalt, herstel je.',
         },
@@ -940,7 +940,7 @@ export default {
     },
     {
       id: 'pm.devops.fourkeys',
-      gist: 'DORA meet vier sleutels: deployfrequentie en doorlooptijd voor snelheid, faalpercentage en hersteltijd voor stabiliteit, en bij de beste teams gaan ze samen.',
+      gist: 'DORA is bekend van vier sleutels: twee voor snelheid, twee voor stabiliteit. Bij de beste teams gaan ze samen. Sinds 2024 telt DORA vijf cijfers.',
       title: 'DORA: de vier sleutelmetingen',
       pre: [
         {
@@ -992,7 +992,7 @@ export default {
           id: 'stable',
           title: 'Twee sleutels voor stabiliteit',
           teach: [
-            'Twee metingen gaan over stabiliteit. Faalpercentage van wijzigingen (change fail rate): het aandeel van de deploys dat direct ingrijpen nodig heeft, bijvoorbeeld terugdraaien of een spoedreparatie.\n\nHersteltijd na een mislukte deploy (failed deployment recovery time): hoe lang het duurt om te herstellen als een deploy misgaat. Tot 2023 heette die meting MTTR (mean time to restore); DORA beperkte hem toen tot storingen door een eigen wijziging, niet door bijvoorbeeld een stroomstoring in het datacenter. Nieuwere rapporten rekenen hersteltijd bij de doorvoer.',
+            'Twee metingen gaan over stabiliteit. Faalpercentage van wijzigingen (change fail rate): het aandeel van de deploys dat direct ingrijpen nodig heeft, bijvoorbeeld terugdraaien of een spoedreparatie.\n\nHersteltijd na een mislukte deploy (failed deployment recovery time): hoe lang het duurt om te herstellen als een deploy misgaat. Tot 2023 heette die meting MTTR (mean time to restore); DORA beperkte hem toen tot storingen door een eigen wijziging, niet door bijvoorbeeld een stroomstoring in het datacenter. Sinds 2024 deelt DORA hersteltijd anders in; dat zie je in de volgende stap.',
           ],
           why: [
             'Een snelle levering is weinig waard als hij vaak kapotgaat of lang kapot blijft. Het faalpercentage telt hoe vaak het misgaat, de hersteltijd hoe lang het duurt voor het weer werkt.',
@@ -1007,16 +1007,19 @@ export default {
         },
         {
           id: 'together',
-          model: { id: 'pm.devops.fourkeys.together', after: 0 },
+          model: { id: 'pm.devops.fourkeys.together', after: 1 },
           title: 'De vier sleutels samen',
           teach: [
             'Samen heten ze vaak de vier sleutels (four keys). De kern van DORA: de beste teams scoren op alle vier goed. Snelheid en stabiliteit zijn geen ruil, maar gaan samen, omdat kleine wijzigingen makkelijker te testen en te herstellen zijn.\n\nVoor jou als Lean-consultant: de doorlooptijd lijkt op doorlooptijd in een waardestroom, en het faalpercentage op first pass yield, het deel dat in één keer goed is, maar dan omgekeerd.',
+            'Sinds 2024 telt DORA vijf cijfers, in twee andere groepen. Doorvoer (throughput) gaat over hoe snel een wijziging live komt. Daar hoort hersteltijd nu bij. Instabiliteit (instability) gaat over extra werk door een deploy: het faalpercentage, en als nieuw cijfer het herwerkpercentage. Dat is het deel van de deploys dat ongepland was, om een fout te herstellen.\n\nLaat een IT-team vier sleutels zien, met hersteltijd onder stabiliteit? Dan gebruikt het de indeling van voor 2024. De cijfers zelf blijven bruikbaar.',
           ],
           why: [
             'Een kleine wijziging is makkelijk te testen en terug te draaien, dus er gaat weinig mis en het herstel is snel. Daarom versterken snelheid en stabiliteit elkaar.',
+            'Een reparatie is ook een wijziging die live moet. Hersteltijd zegt dus vooral hoe snel een team iets live krijgt. En faalpercentage en herwerkpercentage horen bij elkaar: allebei tellen ze extra werk na een deploy.',
           ],
           simpler: [
             'Denk aan een vrachtschip dat met kleine ladingen vaak vaart: elke lading is snel gecontroleerd en bij schade is er weinig kwijt. Een enorme lading die zelden vaart is traag, en bij schade is veel weg.',
+            'Denk aan een bakker die telt hoe snel een taart klaar is, ook als hij een mislukte taart opnieuw maakt. Dat is doorvoer. Hoeveel taarten hij over moet doen, is instabiliteit.',
           ],
           ask: [
             'r3',
@@ -1076,7 +1079,7 @@ export default {
           why: 'Voor woensdag gaat het om kiezen en plannen; dat verschilt per bedrijf en is lastig te meten. Vanaf het opslaan (de commit) legt een systeem de tijd vast. Je ziet dus hoe snel klaar werk bij de klant komt. Dit heet change lead time.',
         },
         {
-          q: 'DORA, een groot onderzoek onder softwareteams, meet hoe snel teams nieuwe versies leveren en hoe stabiel dat gaat. Welke twee cijfers laten zien hoe stabiel het gaat?',
+          q: 'Een IT-team laat je de vier sleutels van DORA zien, een groot onderzoek onder softwareteams. Twee cijfers staan onder “snelheid” en twee onder “stabiliteit”. Welke twee staan onder stabiliteit?',
           options: [
             'Hoe vaak er een nieuwe versie komt, en hoe lang een wijziging onderweg is',
             'Hoe vaak een nieuwe versie misgaat, en hoe snel dat hersteld is',
@@ -1084,7 +1087,7 @@ export default {
             'Hoeveel gebruikers bellen, en hoe snel ze antwoord krijgen',
           ],
           answer: 'Hoe vaak een nieuwe versie misgaat, en hoe snel dat hersteld is',
-          why: 'Beide gaan over wat er gebeurt als een nieuwe versie misgaat: hoe vaak, en hoe lang de gebruiker er last van heeft. Hoe vaak je levert en hoe lang een wijziging onderweg is, zeggen iets over snelheid.',
+          why: 'Beide gaan over wat er gebeurt als een nieuwe versie misgaat: hoe vaak, en hoe lang de gebruiker er last van heeft. Hoe vaak je levert en hoe lang een wijziging onderweg is, zeggen iets over snelheid. Dit is de bekende indeling. Sinds 2024 zet DORA de hersteltijd in een andere groep.',
         },
         {
           q: 'Een directeur zegt: “Als we vaker een nieuwe versie uitbrengen, gaat er vast meer stuk.” Wat vond DORA, een groot onderzoek onder softwareteams, daarover?',
@@ -1176,7 +1179,7 @@ export default {
         },
         {
           term: 'Hersteltijd na een mislukte deploy',
-          def: 'Hoe lang het duurt om te herstellen van een deploy die misging. Tot 2023 MTTR genoemd.',
+          def: 'Hoe lang het duurt om te herstellen van een deploy die misging. Tot 2023 MTTR genoemd. Hoort bij DORA sinds 2024 bij doorvoer, daarvoor bij stabiliteit.',
         },
         {
           term: 'Productie',
@@ -1733,9 +1736,10 @@ export default {
         },
         {
           id: 'jcurve',
+          model: { id: 'pm.devops.metricsuse.jcurve', after: 0 },
           title: 'De J-curve',
           teach: [
-            'Verwacht geen rechte lijn omhoog. DORA beschrijft de J-curve: bij een verandering, zoals tests automatiseren, worden de cijfers eerst slechter, omdat het team leert en oud werk opruimt. Pas daarna stijgen ze.\n\nDat is belangrijk voor de verwachtingen van een directie. Wie na drie maanden stopt omdat het slechter gaat, stopt vaak net in het dal.',
+            'Verwacht geen rechte lijn omhoog. DORA beschrijft de J-curve. Bij een verandering, zoals tests automatiseren, is er soms eerst wat snelle winst. Daarna worden de cijfers slechter, omdat het team leert en oud werk opruimt. Pas later stijgen ze echt.\n\nDat is belangrijk voor de verwachtingen van een directie. Wie na drie maanden stopt omdat het slechter gaat, stopt vaak net in het dal. Maar niet elke daling is zo’n dal. Kijk daarom of het werk erachter vordert, en spreek vooraf af wanneer je opnieuw kijkt.',
           ],
           why: [
             'Een nieuwe werkwijze kost eerst tijd en aandacht, terwijl het oude werk doorgaat. Daardoor zakt de prestatie voordat ze stijgt. Stop je in het dal, dan heb je de kosten gehad zonder de winst.',
@@ -1749,7 +1753,6 @@ export default {
         },
         {
           id: 'dash',
-          model: { id: 'pm.devops.metricsuse.dash', after: 0 },
           title: 'Cijfers op het directiedashboard?',
           teach: [
             'Waar experts over discussiëren: horen DORA-cijfers op een directiedashboard? Voor: het maakt IT-prestaties zichtbaar. Tegen: zodra teams worden vergeleken of afgerekend, verliezen de cijfers hun waarde. Veel adviseurs raden aan om de cijfers eerst van het team zelf te laten zijn, als leermiddel.\n\nEen scherpe vraag: “Welke beslissing gaan we nemen op basis van dit cijfer?” Is het antwoord “niemand weet het”, dan is het decoratie.',
@@ -1792,16 +1795,16 @@ export default {
           why: 'Een cijfer kun je niet rechtstreeks verbeteren, net zomin als je gewicht op de weegschaal. Wel de gewoontes erachter: testen automatiseren, kleine stukjes leveren. DORA noemt zulke werkwijzen capabilities. Een extra tester werkt nog steeds met de hand, en een doel of overleg verandert het werk niet.',
         },
         {
-          q: 'Een team is drie maanden bezig om zijn tests te automatiseren. Het levert nu juist minder vaak nieuwe versies dan ervoor. De directie wil stoppen. Wat is je beste antwoord?',
-          hint: 'Drie maanden is maar één punt op een lijn. Vraag wat elke optie zegt over de maanden daarna.',
+          q: 'Een team automatiseert sinds drie maanden zijn tests en levert nu minder vaak dan ervoor. De directie vraagt: “Is dit een gewoon dal, of werkt het niet?” Waaraan zie je dat?',
+          hint: 'Zoek iets wat ook in het dal al vooruit hoort te gaan.',
           options: [
-            '“Laten we pauzeren tot het oude tempo terug is, en dan verder.”',
-            '“Het leveren wordt niet sneller, maar we krijgen er kwaliteit voor.”',
-            '“Een dip is normaal: het leren kost nu tijd en levert later op.”',
-            '“We meten verkeerd, want tests automatiseren maakt een team sneller.”',
+            'Of het team nu al vaker levert dan ervoor',
+            'Of het team nog in het automatiseren gelooft',
+            'Of er elke maand meer automatische tests zijn',
+            'Of andere teams in het begin ook daalden',
           ],
-          answer: '“Een dip is normaal: het leren kost nu tijd en levert later op.”',
-          why: 'Tests maken kost tijd die eerst van het gewone werk afgaat. Pas als er genoeg zijn, gaat het leveren sneller. Dat dal voor de stijging heet de J-curve. Spreek wel af wanneer je verbetering wilt zien, want een dal kan ook gewoon een mislukking zijn.',
+          answer: 'Of er elke maand meer automatische tests zijn',
+          why: 'In een dal gaat er tijd naar leren en opbouwen, en dat moet je terugzien. Komen er tests bij, dan bouwt het team aan de stijging. Staat dat stil, dan helpt wachten niet. Vaker leveren komt pas na het dal. Geloof of een daling bij anderen zegt niet of dit team vordert.',
         },
         {
           q: 'Een team zette 3 nieuwe versies per maand live, waarvan 5% misging. Nu zijn het er 15 per maand, waarvan 20% misgaat. De manager is blij met de snelheid. Wat is jouw conclusie?',
@@ -1832,7 +1835,7 @@ export default {
             ],
             [
               'J-curve',
-              'Na een verandering gaat het eerst slechter en dan beter',
+              'Na een verandering komt er een dal, en daarna stijgt het cijfer',
             ],
           ],
           why: 'Twee ervan zijn valkuilen: je cijfer stijgt, of één stap wordt sneller, maar de klant merkt niets. De laatste waarschuwt je om niet te vroeg te stoppen. Aan het eerste kun je echt werken, en dan volgt het cijfer.',
@@ -1893,7 +1896,7 @@ export default {
         },
         {
           term: 'J-curve',
-          def: 'Patroon bij een verandering: de cijfers worden eerst slechter terwijl het team leert, en pas daarna beter.',
+          def: 'Patroon bij een verandering: na soms wat snelle winst worden de cijfers slechter terwijl het team leert, en pas daarna echt beter.',
         },
       ],
     },
@@ -2863,7 +2866,7 @@ export default {
           id: 'itil',
           title: 'Wat ITIL is',
           teach: [
-            'ITIL is de bekendste verzameling goede praktijken voor IT-servicemanagement: het zo organiseren van IT dat gebruikers betrouwbaar kunnen werken. Het begon eind jaren tachtig bij de Britse overheid. De huidige versie, ITIL 4, verscheen in 2019 en is nu van het bedrijf PeopleCert.\n\nJe hoeft het niet uit je hoofd te kennen. Wel moet je drie woorden scherp uit elkaar houden: incident, probleem en wijziging.',
+            'ITIL is de bekendste verzameling goede praktijken voor IT-servicemanagement: het zo organiseren van IT dat gebruikers betrouwbaar kunnen werken. Het begon eind jaren tachtig bij de Britse overheid. Nu is het van het bedrijf PeopleCert. ITIL 4 verscheen in 2019, ITIL 5 begin 2026. De twee versies lopen een tijd naast elkaar, dus je hoort beide namen.\n\nJe hoeft het niet uit je hoofd te kennen. Wel moet je drie woorden scherp uit elkaar houden: incident, probleem en wijziging.',
           ],
           why: [
             'ITIL is een verzameling bewezen werkwijzen om IT betrouwbaar te laten draaien. Het draait om gedeelde woorden, zodat iedereen hetzelfde bedoelt met incident, probleem en wijziging.',
@@ -2913,7 +2916,7 @@ export default {
           model: { id: 'pm.devops.incident.change', after: 0 },
           title: 'Wijziging: wat is er veranderd?',
           teach: [
-            'Een wijziging (change) is het toevoegen, aanpassen of weghalen van iets dat invloed kan hebben op een dienst. Een nieuwe MES-versie, een andere printerdriver, een aangepaste firewall-regel.\n\nVeel incidenten worden veroorzaakt door een wijziging. Daarom is de eerste vraag bij een storing vaak: “Wat is er recent veranderd?” ITIL 4 noemt het beheren van wijzigingen nu change enablement (daarvoor: change management), wijzigingen mogelijk maken, niet tegenhouden.',
+            'Een wijziging (change) is het toevoegen, aanpassen of weghalen van iets dat invloed kan hebben op een dienst. Een nieuwe MES-versie, een andere printerdriver, een aangepaste firewall-regel.\n\nVeel incidenten worden veroorzaakt door een wijziging. Daarom is de eerste vraag bij een storing vaak: “Wat is er recent veranderd?” Sinds ITIL 4 heet het beheren van wijzigingen change enablement (daarvoor: change management): wijzigingen mogelijk maken, niet tegenhouden.',
           ],
           why: [
             'Een systeem dat gisteren werkte en vandaag niet, is vaak ergens aangepast. Daarom vind je de oorzaak snel door te vragen wat er recent is veranderd.',
@@ -3012,22 +3015,22 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Het programma dat een productielijn aanstuurt, loopt elke maandag vast. ITIL, een verzameling werkwijzen voor IT-beheer, geeft drie soorten werk elk een eigen naam. Welk werk hoort bij welke naam?',
+          q: 'Het programma dat een productielijn aanstuurt, loopt elke maandag vast. IT doet deze week drie dingen. ITIL, een verzameling werkwijzen voor IT-beheer, geeft elk soort werk een eigen naam. Welk werk hoort bij welke naam?',
           pairs: [
             [
               'Incident',
-              'De lijn staat stil: zorg dat het programma weer draait',
+              'Maandag start IT het programma opnieuw, zodat de lijn weer loopt',
             ],
             [
               'Probleem',
-              'Zoek uit waarom het programma op maandag vastloopt',
+              'Dinsdag vergelijkt IT de logboeken van de laatste weken',
             ],
             [
               'Wijziging',
-              'Pas een instelling aan, zodat het niet meer vastloopt',
+              'Vrijdag krijgt de server meer geheugen, na overleg met de ploeg',
             ],
           ],
-          why: 'Je houdt ze uit elkaar omdat ze een ander doel hebben: snel weer draaien, herhaling voorkomen, en veilig iets aanpassen. Wie alles op één hoop gooit, lost iedere maandag dezelfde storing op en komt niet aan de oorzaak toe.',
+          why: 'Opnieuw starten helpt de lijn vandaag, maar volgende maandag gaat het weer mis. In de logboeken zoekt IT waardoor het komt. En meer geheugen past iets aan, dus dat plan je eerst. Je houdt ze uit elkaar omdat ze een ander doel hebben. Wie alles op één hoop gooit, komt niet aan de oorzaak toe.',
         },
       ],
       situation: {
@@ -3056,7 +3059,7 @@ export default {
       terms: [
         {
           term: 'ITIL',
-          def: 'Bekendste verzameling goede praktijken voor IT-servicemanagement. Huidige versie ITIL 4, uit 2019.',
+          def: 'Bekendste verzameling goede praktijken voor IT-servicemanagement. ITIL 4 is van 2019, ITIL 5 van 2026.',
         },
         {
           term: 'Incident',
@@ -3116,9 +3119,10 @@ export default {
         },
         {
           id: 'priority',
+          model: { id: 'pm.devops.sla.priority', after: 0 },
           title: 'Prioriteit uit impact en urgentie',
           teach: [
-            'Hoe snel er gereageerd wordt, hangt af van de prioriteit. Die bepaal je vaak met een prioriteitsmatrix (priority matrix): impact, hoeveel mensen of lijnen geraakt worden, keer urgentie, hoe snel het schade doet.\n\nEen stilstaande lijn met een spoedorder: hoge impact, hoge urgentie, prioriteit 1. Eén kantoorprinter die niet werkt terwijl er nog drie zijn: lage impact, lage urgentie, prioriteit 4.',
+            'Hoe snel er gereageerd wordt, hangt af van de prioriteit. Die bepaal je vaak met een prioriteitsmatrix (priority matrix): impact, hoeveel mensen of lijnen geraakt worden, keer urgentie, hoe snel het schade doet.\n\nEen stilstaande lijn met een spoedorder: hoge impact, hoge urgentie, prioriteit 1. Eén kantoorprinter die niet werkt terwijl er nog drie zijn: lage impact, lage urgentie, prioriteit 4. Is het ene hoog en het andere laag, dan wordt het 2 of 3. Spreek vooraf af welke van de twee.',
           ],
           why: [
             'Niet elke storing kost evenveel. Door impact en urgentie te combineren krijgt wat de meeste schade doet de snelste reactie.',
@@ -3132,7 +3136,6 @@ export default {
         },
         {
           id: 'avail',
-          model: { id: 'pm.devops.sla.avail', after: 'example' },
           title: 'Beschikbaarheid in uren',
           teach: [
             'Beschikbaarheid (availability) is het deel van de tijd dat een dienst werkt. 99,9% klinkt bijna perfect, maar op een maand van 30 dagen, 720 uur, is 0,1% bijna drie kwartier storing. 99,5% is 3,6 uur.\n\nLet op hoe de leverancier meet: over een maand of een jaar, en telt gepland onderhoud mee? In een fabriek die continu draait, telt elk uur.',
@@ -3196,15 +3199,15 @@ export default {
           why: 'Respons betekent alleen dat iemand ermee begint. Hoelang het herstel mag duren, is de oplostijd, en daar is hier niets over beloofd. Voor jou telt vooral die tweede. Vraag dus bij een contract naar beide.',
         },
         {
-          q: 'Bij een helpdesk komen tegelijk twee meldingen binnen. Een directeur kan niet printen, maar er staat een printer naast. En een productielijn ligt stil terwijl er een spoedorder loopt. Hoe bepaal je wat er eerst gaat?',
+          q: 'Op een kantoor met 200 mensen valt één laptop uit. Over een half uur moet de eigenaar ermee presenteren bij een klant. Een andere laptop is er niet. Welke prioriteit krijgt dit, van 1 (eerst) tot 4 (laatst)?',
           options: [
-            'Kijken wie er het eerst belde, dat is het eerlijkst',
-            'Kijken welke melding het snelst op te lossen is',
-            'Kijken hoeveel mensen er last van hebben, en hoe snel',
-            'Kijken wie er belt, want een directeur heeft het meeste haast',
+            'Prioriteit 1, want straks is het te laat',
+            'Prioriteit 1, want er wacht een klant',
+            'Prioriteit 2 of 3, want het raakt één persoon met haast',
+            'Prioriteit 4, want 199 mensen werken door',
           ],
-          answer: 'Kijken hoeveel mensen er last van hebben, en hoe snel',
-          why: 'Bij de lijn staan veel mensen stil en loopt de schade per minuut op, dus die gaat voor. Kijk je naar wie er belt of wie het eerst was, dan wint de printer. In ITIL heten die twee vragen impact en urgentie.',
+          answer: 'Prioriteit 2 of 3, want het raakt één persoon met haast',
+          why: 'De prioriteitsmatrix kijkt naar twee dingen. De impact is laag: één persoon. De urgentie is hoog: een half uur. Dan zit je ertussenin. Kijk je alleen naar haast, dan gaat de laptop voor een productielijn die stilvalt. Kijk je alleen naar het aantal mensen, dan komt de hulp te laat.',
         },
         {
           q: 'In het contract met een IT-leverancier staan afspraken, en het maandrapport laat zien dat ze allemaal gehaald zijn: alles groen. Toch klagen de mensen op de werkvloer elke week. Wat is hier aan de hand?',
@@ -3593,7 +3596,7 @@ export default {
           model: { id: 'pm.devops.leanops.andon', after: 0 },
           title: 'Andon: de vlag voor problemen',
           teach: [
-            'Hier komt Lean binnen. Andon is bij Toyota het koord of de knop waarmee een operator een probleem meldt: een lamp gaat branden, de teamleider komt, en als het niet binnen de cyclus is opgelost, stopt de lijn.\n\nIn IT is het equivalent een alarm uit monitoring dat het team direct laat stoppen en samen naar het probleem kijken. De voorwaarde is dezelfde als in de fabriek: weinig vals alarm, en iemand die echt komt.',
+            'Hier komt Lean binnen. Andon is bij Toyota het signaal dat er een probleem is. Een operator trekt aan een koord of drukt op een knop: een lamp gaat branden, de teamleider komt, en als het niet binnen de cyclus is opgelost, stopt de lijn.\n\nIn IT is het equivalent een alarm uit monitoring dat het team direct laat stoppen en samen naar het probleem kijken. De voorwaarde is dezelfde als in de fabriek: weinig vals alarm, en iemand die echt komt.',
           ],
           why: [
             'Een signaal werkt alleen als mensen het vertrouwen. Bij veel vals alarm gaan ze het negeren, en bij een alarm waar niemand op reageert stoppen ze met melden.',
@@ -3757,7 +3760,7 @@ export default {
         },
         {
           term: 'Change enablement',
-          def: 'ITIL 4-praktijk: wijzigingen mogelijk maken met zo min mogelijk risico en vertraging.',
+          def: 'ITIL-praktijk, sinds ITIL 4 onder deze naam: wijzigingen mogelijk maken met zo min mogelijk risico en vertraging.',
         },
         {
           term: 'Standaardwijziging',

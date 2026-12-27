@@ -10,7 +10,7 @@ export default {
   'pm.devops.pipeline.wall': {
     shape: 'devloop',
     name: L('De DevOps-lus', 'The DevOps loop'),
-    by: L('Vaak toegeschreven aan Dustin Whittle, 2013. Onze eigen tekening en stappen', 'Often attributed to Dustin Whittle, 2013. Our own drawing and steps'),
+    by: L('Vaak toegeschreven aan Dustin Whittle, 2013. Meestal liggend, met meer stappen; wij tekenen er zes', 'Often attributed to Dustin Whittle, 2013. Usually lying down, with more steps; we draw six'),
     source: 'https://launchdarkly.com/blog/modern-devops-operating-continuously/',
     alt: L('Een staande acht: boven Dev met plannen, bouwen en testen, onder Ops met uitrollen, draaien en meekijken.', 'An upright figure of eight: Dev on top with plan, build and test, Ops below with install, run and watch.'),
     draw: {
@@ -47,17 +47,17 @@ export default {
     name: L('Lange of korte branches', 'Long or short branches'),
     by: L('Gewoonte in versiebeheer, onder meer beschreven door Paul Hammant. Eigen tekening', 'A habit in version control, described by Paul Hammant among others. Our own drawing'),
     source: 'https://trunkbaseddevelopment.com/',
-    alt: L('Twee keer de hoofdlijn over vier weken: boven één branch die al die tijd apart blijft, onder twintig korte van een dag.', 'The main line twice over four weeks: above, one branch that stays apart all that time; below, twenty short ones of a day.'),
+    alt: L('De hoofdlijn over vier weken: boven één branch die al die tijd apart blijft, onder één week van dichtbij met vijf korte branches.', 'The main line over four weeks: above, one branch that stays apart all that time; below, one week from close by with five short branches.'),
     draw: {
       weeks: 4, unit: L('weken', 'weeks'), trunk: L('trunk', 'trunk'), long: L('lange branch', 'long branch'), clash: L('merge conflicts', 'merge conflicts'),
-      brief: L('korte branches', 'short branches'), day: L('hooguit een dag', 'a day at most'),
+      brief: L('korte branches', 'short branches'), day: L('hooguit een dag', 'a day at most'), week: L('één week', 'one week'),
     },
     parts: [
       P('Trunk', 'Trunk', 'De rechte lijn is de hoofdlijn van de code, waar al het werk samenkomt.', 'The straight line is the main line of the code, where all work comes together.'),
       P('Lange branch', 'Long branch', 'Die blijft vier weken apart. Bij het samenvoegen is de kans op merge conflicts dan groot.', 'It stays apart for four weeks. By the time it is merged, merge conflicts are likely.'),
-      P('Korte branches', 'Short branches', 'Elke werkdag één, na hooguit een dag terug in de trunk. Dan botst er weinig.', 'One every working day, back in the trunk after a day at most. Little can clash then.'),
+      P('Korte branches', 'Short branches', 'Dit is één week van dichtbij. Elke werkdag gaat er werk terug, dus er botst weinig.', 'This is one week from close by. Work goes back every working day, so little can clash.'),
     ],
-    work: L('Een team bouwt een scherm voor storingsmeldingen. Maandag gaat alleen de knop de trunk in, dinsdag de lijst, woensdag het filter.', 'A team builds a screen for fault reports. On Monday only the button goes into the trunk, on Tuesday the list, on Wednesday the filter.'),
+    work: L('Een team bouwt een scherm voor storingsmeldingen. Maandag gaat alleen de knop de trunk in, dinsdag de lijst, woensdag het filter: elk een eigen korte branch.', 'A team builds a screen for fault reports. On Monday only the button goes into the trunk, on Tuesday the list, on Wednesday the filter: each a short branch of its own.'),
   },
 
   // Integration, delivery, deployment: https://martinfowler.com/bliki/ContinuousDelivery.html
@@ -80,42 +80,43 @@ export default {
     work: L('De app met het kantinemenu is woensdag getest. Bij delivery zet iemand hem vrijdag live, bij deployment stond hij er woensdag al.', 'The canteen menu app is tested on Wednesday. With delivery someone puts it live on Friday; with deployment it was already there on Wednesday.'),
   },
 
-  // Four keys and the change to five in 2024: https://dora.dev/insights/dora-metrics-history/ ; the book: https://itrevolution.com/product/accelerate/
+  // The old groups: the book, https://itrevolution.com/product/accelerate/ ; the change in 2024: https://dora.dev/insights/dora-metrics-history/
+  // Why recovery time moved (throughput = the speed of updates of any kind, also after a failure): page 12 of https://services.google.com/fh/files/misc/2024_final_dora_report.pdf
   'pm.devops.fourkeys.together': {
-    shape: 'dials',
-    name: L('De vier sleutels van DORA', 'DORA’s four keys'),
-    by: L('DORA; bekend uit het boek Accelerate (2018) van Forsgren, Humble en Kim', 'DORA; known from the book Accelerate (2018) by Forsgren, Humble and Kim'),
+    shape: 'regroup',
+    name: L('Van vier naar vijf cijfers', 'From four keys to five'),
+    by: L('Forsgren, Humble en Kim, 2018 (boek Accelerate); DORA, 2024', 'Forsgren, Humble and Kim, 2018 (the book Accelerate); DORA, 2024'),
     source: 'https://dora.dev/insights/dora-metrics-history/',
-    alt: L('Vier meters: twee voor snelheid, deployfrequentie en doorlooptijd, en twee voor stabiliteit, faalpercentage en hersteltijd. Elke naald wijst naar de goede kant.', 'Four meters: two for speed, deployment frequency and lead time, and two for stability, fail rate and recovery time. Each needle points to the good side.'),
+    alt: L('Vijf cijfers onder elkaar. Links de groepen van 2018, snelheid en stabiliteit. Rechts die van 2024: hersteltijd hoort bij doorvoer, herwerkpercentage is nieuw.', 'Five metrics in a column. On the left the 2018 groups, speed and stability. On the right those of 2024: recovery time under throughput, rework rate new.'),
     draw: {
-      groups: [
-        { head: L('Snelheid', 'Speed'), dials: [{ name: L('Deployfrequentie', 'Deployment frequency'), good: L('vaak', 'often') }, { name: L('Doorlooptijd van een wijziging', 'Change lead time'), good: L('kort', 'short') }] },
-        { head: L('Stabiliteit', 'Stability'), dials: [{ name: L('Faalpercentage van wijzigingen', 'Change fail rate'), good: L('weinig', 'low') }, { name: L('Hersteltijd na een mislukte deploy', 'Failed deployment recovery time'), good: L('snel', 'fast') }] },
-      ],
+      metrics: [L('Deployfrequentie', 'Deployment frequency'), L('Doorlooptijd', 'Lead time'), L('Hersteltijd', 'Recovery time'), L('Faalpercentage', 'Change fail rate'), L('Herwerkpercentage', 'Rework rate')],
+      changed: [2, 4],
+      was: { year: 2018, groups: [{ name: L('Snelheid', 'Speed'), size: 2 }, { name: L('Stabiliteit', 'Stability'), size: 2 }] },
+      now: { year: 2024, groups: [{ name: L('Doorvoer', 'Throughput'), size: 3 }, { name: L('Instabiliteit', 'Instability'), size: 2 }] },
     },
     parts: [
-      P('Snelheid', 'Speed', 'Hoe vaak je iets live zet, liefst vaak, en hoe lang een wijziging duurt, liefst kort.', 'How often you go live, ideally often, and how long a change takes, ideally short.'),
-      P('Stabiliteit', 'Stability', 'Hoe vaak een deploy direct herstel vraagt, liefst weinig, en hoe snel dat lukt.', 'How often a deployment needs fixing at once, ideally low, and how fast that goes.'),
-      P('Sinds 2024', 'Since 2024', 'DORA telt nu vijf cijfers en zet hersteltijd bij doorvoer (throughput).', 'DORA now counts five, and files recovery time under throughput.'),
+      P('Links: vier sleutels', 'Left: four keys', 'Twee cijfers zeggen hoe snel een team levert, twee hoe stabiel. Je komt dit nog tegen.', 'Two metrics say how fast a team delivers, two how stable. You still come across this.'),
+      P('Hersteltijd', 'Recovery time', 'Dit cijfer verhuisde in 2024. Een reparatie is ook een wijziging, en telt dus mee bij doorvoer.', 'This metric moved in 2024. A repair is also a change, so it counts under throughput.'),
+      P('Herwerkpercentage', 'Rework rate', 'Dit cijfer is nieuw. Het telt welk deel van de deploys ongepland was, om een fout te herstellen.', 'This metric is new. It counts which share of the deployments was unplanned, to fix a fault.'),
     ],
-    work: L('Een magazijnteam zet elke dag iets live. Vraag dan ook hoe vaak het daarna misging.', 'A warehouse team goes live every day. Also ask how often it then went wrong.'),
+    work: L('Een magazijnteam toont vier cijfers, met hersteltijd onder stabiliteit. Dat is de linkerkant. Vraag ook hoeveel deploys alleen een fout herstelden.', 'A warehouse team shows four metrics, with recovery time under stability. That is the left side. Also ask how many deployments only fixed a fault.'),
   },
 
   // J-curve of transformation, page 30: https://dora.dev/publications/pdf/state-of-devops-2018.pdf
-  'pm.devops.metricsuse.dash': {
+  'pm.devops.metricsuse.jcurve': {
     shape: 'curve',
     name: L('De J-curve', 'The J-curve'),
     by: L('DORA, State of DevOps-rapport 2018. Eigen tekening', 'DORA, State of DevOps report 2018. Our own drawing'),
     source: 'https://dora.dev/publications/pdf/state-of-devops-2018.pdf',
-    alt: L('Een lijn over de tijd: eerst iets omhoog, dan een diepe dip onder het begin, daarna ruim boven het begin uit.', 'A line over time: first slightly up, then a deep dip below the start, then well above the start.'),
+    alt: L('Een lijn over de tijd: eerst iets omhoog, dan een diep dal onder het begin, daarna ruim boven het begin uit.', 'A line over time: first slightly up, then a deep dip below the start, then well above the start.'),
     draw: {
       x: L('tijd', 'time'), y: L('de cijfers', 'the numbers'),
       line: [[0, 40], [20, 56], [48, 16], [70, 44], [100, 94]],
-      zones: [{ to: 30, label: L('snelle winst', 'quick wins') }, { to: 66, label: L('de dip', 'the dip') }, { to: 100, label: L('daarna beter', 'then better') }],
+      zones: [{ to: 30, label: L('snelle winst', 'quick wins') }, { to: 66, label: L('het dal', 'the dip') }, { to: 100, label: L('daarna beter', 'then better') }],
     },
     parts: [
       P('Snelle winst', 'Quick wins', 'Hoger is beter. DORA tekent eerst een kleine stijging door makkelijke verbeteringen.', 'Higher is better. DORA first draws a small rise from the easy improvements.'),
-      P('De dip', 'The dip', 'Dan zakken de cijfers, soms tot onder het begin: er is veel te leren en op te ruimen.', 'Then the numbers fall, even below the start: there is much to learn and clear up.'),
+      P('Het dal', 'The dip', 'Dan zakken de cijfers, hier tot onder het begin: er is veel te leren en op te ruimen.', 'Then the numbers fall, here below the start: there is much to learn and clear up.'),
       P('Daarna beter', 'Then better', 'Wie doorzet, komt een stuk hoger uit dan waar hij begon.', 'Teams that keep going end up well above where they started.'),
     ],
     work: L('Een onderhoudsteam stapt over op werkorders op de telefoon. Spreek vooraf met de chef af dat de eerste weken trager gaan, en wanneer jullie opnieuw kijken.', 'A maintenance team moves to work orders on the phone. Agree with the manager beforehand that the first weeks will be slower, and when you look again.'),
@@ -155,7 +156,7 @@ export default {
   },
 
   // Impact and urgency; the levels in the boxes are each company's own choice: https://blog.invgate.com/itil-priority-matrix
-  'pm.devops.sla.avail': {
+  'pm.devops.sla.priority': {
     shape: 'quad',
     name: L('De prioriteitsmatrix', 'The priority matrix'),
     by: L('Gangbaar in IT-servicebeheer (ITIL); elk bedrijf vult de vakjes zelf in', 'Common in IT service management (ITIL); each company fills in the boxes itself'),
@@ -171,7 +172,7 @@ export default {
       P('1 en 4', '1 and 4', 'Allebei hoog is prioriteit 1, allebei laag is prioriteit 4.', 'Both high is priority 1, both low is priority 4.'),
       P('2 of 3', '2 or 3', 'Hoog en laag door elkaar? Spreek vooraf af of dat prioriteit 2 of 3 is.', 'One high, one low? Agree beforehand whether that is priority 2 or 3.'),
     ],
-    work: L('De scanner in de verzendhal valt uit terwijl de vrachtwagen wacht: hoge impact, hoge urgentie. Een scherm in een lege vergaderruimte kan wachten.', 'The scanner in the dispatch hall fails while the lorry waits: high impact, high urgency. A screen in an empty meeting room can wait.'),
+    work: L('De scanner in de verzendhal valt uit terwijl de vrachtwagen wacht: allebei hoog, dus prioriteit 1. Een kapot scherm in een lege vergaderruimte is prioriteit 4.', 'The scanner in the dispatch hall fails while the lorry waits: both high, so priority 1. A broken screen in an empty meeting room is priority 4.'),
   },
 
   'pm.devops.incident.change': {
@@ -187,18 +188,18 @@ export default {
       ],
     },
     parts: [
-      P('Incident', 'Incident', 'De brand: iets doet het niet of slecht. Je zorgt eerst voor weer werken.', 'The fire: something fails or works badly. The first aim is working again.'),
-      P('Probleem', 'Problem', 'Waardoor kwam de brand? Je wilt de oorzaak vinden van een of meer incidenten.', 'What started the fire? You want to find the cause of one or more incidents.'),
-      P('Wijziging', 'Change', 'De verbouwing: je gaat iets aanpassen. Vooraf beoordeel je wat dat kan raken.', 'The building work: you alter something. Beforehand you judge what it could affect.'),
+      P('Incident', 'Incident', 'Dit is de brand: iets valt uit of werkt slecht. Eerst blussen, want het moet weer werken.', 'This is the fire: something fails or works badly. Put it out first, to get things working again.'),
+      P('Probleem', 'Problem', 'Waardoor kwam de brand? Je wilt de oorzaak vinden, zodat het niet nog een keer gebeurt.', 'What started the fire? You want to find the cause, so that it does not happen again.'),
+      P('Wijziging', 'Change', 'Dit is de verbouwing: je gaat iets aanpassen. Bekijk vooraf wat dat nog meer kan raken.', 'This is the building work: you alter something. Look beforehand at what else it could affect.'),
     ],
-    work: L('De magazijndeur gaat niet open. Met de hand openen is het incident, uitzoeken waarom de sensor hapert het probleem, een nieuwe sensor plaatsen de wijziging.', 'The warehouse door will not open. Opening it by hand is the incident, finding out why the sensor falters the problem, fitting a new sensor the change.'),
+    work: L('De magazijndeur gaat niet open: een incident, dus je opent hem eerst met de hand. Waarom hapert de sensor? Dat uitzoeken hoort bij het probleem. Een ander type sensor plaatsen is een wijziging.', 'The warehouse door will not open: an incident, so first you open it by hand. Why does the sensor falter? Finding out belongs to the problem. Fitting another type of sensor is a change.'),
   },
 
   // Andon and the stop cord: https://global.toyota/en/company/vision-and-philosophy/production-system/index.html
   'pm.devops.leanops.andon': {
     shape: 'andon',
     name: L('Andon', 'Andon'),
-    by: L('Uit het productiesysteem van Toyota. Eigen tekening', 'From Toyota’s production system. Our own drawing'),
+    by: L('Productiesysteem van Toyota. Eigen tekening', 'From Toyota’s production system. Our own drawing'),
     source: 'https://global.toyota/en/company/vision-and-philosophy/production-system/index.html',
     alt: L('Van boven naar beneden: koord, lamp, teamleider en de vraag of het binnen de cyclus lukt. Ja: de lijn loopt door. Nee: stoppen.', 'From top to bottom: cord, light, team leader and whether it is solved within the cycle. Yes: the line runs on. No: it stops.'),
     draw: {
@@ -206,10 +207,10 @@ export default {
       yes: L('ja', 'yes'), goes: L('lijn loopt door', 'line runs on'), no: L('nee', 'no'), stops: L('lijn stopt', 'line stops'),
     },
     parts: [
-      P('Melden', 'Report', 'Wie iets fout ziet gaan, trekt aan het koord. Een lamp gaat branden en de teamleider komt.', 'Whoever sees a fault pulls the cord. Then a light comes on and the team leader comes.'),
+      P('Melden', 'Report', 'Wie een fout ziet, trekt aan het koord. Een lamp gaat branden en de teamleider komt.', 'Whoever sees a fault pulls the cord. Then a light comes on and the team leader comes.'),
       P('Op tijd', 'In time', 'De cyclus is de tijd voor één stuk. Binnen de cyclus opgelost? Ja: de lijn loopt door.', 'The cycle is the time for one piece. Solved within the cycle? Yes: the line runs on.'),
       P('Te laat', 'Too late', 'Nee? De lijn stopt dan, zodat de fout niet verder gaat.', 'No? Then the line stops, so the fault is not passed on.'),
-      P('In IT', 'In IT', 'Daar is het een melding van de bewaking, waarbij het team stopt en samen kijkt.', 'There it is an alert from monitoring, at which the team stops and looks together.'),
+      P('In IT', 'In IT', 'Daar is de lamp een automatisch alarm uit het systeem. Het team stopt en kijkt samen.', 'There the light is an automatic alert from the system. The team stops and looks together.'),
     ],
     work: L('Aan een inpaklijn loopt de etiketrol vast. De inpakker trekt aan het koord, de teamleider komt en samen hebben ze de rol op tijd vrij.', 'On a packing line the label roll jams. The packer pulls the cord, the team leader comes and together they free the roll in time.'),
   },
