@@ -258,7 +258,7 @@ export default {
       P('Geen taak', 'No task', 'Is er gevaar voor mens of milieu? Zo ja, wijzig het ontwerp.', 'Is there danger to people or the environment? If yes, change the design.'),
       P('Alleen geld', 'Money only', 'Geen gevaar? Laat het draaien tot storing. Kies dat bewust en schrijf het op.', 'No danger? Run it to failure. Choose that on purpose and write it down.'),
     ],
-    work: L('Een kapotte rookmelder merkt niemand, dus die test je. Gaat een ganglamp uit, dan ziet iedereen dat, en gevaarlijk is het zelden. Vervang die pas dan.', 'Nobody notices a broken smoke alarm, so you test it. When a corridor lamp goes out everybody sees it, and it is usually not dangerous. So replace it only then.'),
+    work: L('Een kapotte rookmelder merkt niemand, dus die test je. Een kapotte ganglamp ziet iedereen, en gevaarlijk is dat zelden. Vervang die pas dan.', 'Nobody notices a broken smoke alarm, so you test it. When a corridor lamp goes out everybody sees it, and it is usually not dangerous. So replace it only then.'),
   },
 
   'eng.reliability.program.cycle': {
