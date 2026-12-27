@@ -284,7 +284,7 @@ Curves and totals follow from the data; wrong data throws. `L` is a `{ nl, en }`
 | `npsh` | waterfall from surface pressure to NPSHa, NPSHr under it | `surface`, `height`, `friction`, `vapour`, `required` (metres), `unit`, `surfaceName`, `heightName`, `frictionName`, `vapourName`, `have`, `needName`, `margin` L | NPSH |
 | `wirewater` | what each link passes on, loss in red | `stages` 3 x `{ name L, eff }` (percent), `grid`, `loss` L | wire to water |
 | `threeways` | hot pipe in cross section with three kinds of transfer | `conduction`, `convection`, `radiation`, `inside` L | how heat moves |
-| `exchange` | temperatures along a counterflow and a parallel exchanger | `hot`, `cold` (inlet temperatures), `ntu`, `counter`, `parallel`, `hotName`, `coldName` L | counterflow |
+| `exchange` | temperatures along a counterflow and a parallel exchanger | `hot`, `cold` (inlet temperatures), `ntu`, `counter`, `parallel`, `hotName`, `coldName`, `x` L | counterflow |
 
 ## Data of the shapes in `modelspc.js`
 

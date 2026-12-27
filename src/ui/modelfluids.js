@@ -55,10 +55,11 @@ export function moody(m, L) {
   const out = [...text(2, 13, `${L(m.y)} ↑`, { width: 200, anchor: 'start', cls: 'mc-m' })];
   out.push(rect(X(2300), Y(0.06), X(4000) - X(2300), y0 - Y(0.06), 'mc-zone', 0), line(x0, y0, 296, y0, 'mc-axis'), line(x0, y0, x0, y1 - 12, 'mc-axis'));
   for (const f of [0.01, 0.02, 0.04, 0.08]) out.push(line(x0 - 4, Y(f), x0, Y(f), 'mc-axis'), ...small(x0 - 6, Y(f), num(f, L, 2), { anchor: 'end', cls: 'mc-m' }));
+  for (const re of [1e4, 1e6]) out.push(line(X(re), y0, X(re), y0 + 4, 'mc-axis'));
   for (const [re, label] of [[1e3, thousands(1000, L)], [1e5, thousands(100000, L)], [1e7, L({ nl: '10 mln', en: '10 million' })]]) out.push(line(X(re), y0, X(re), y0 + 4, 'mc-axis'), ...small(X(re), y0 + 17, label, { width: 90, cls: 'mc-m' }));
   out.push(path(pathOf(span(3, Math.log10(2300), 20).map((e) => [X(10 ** e), Y(64 / 10 ** e)])), 'mc-run'));
   out.push(...small(x0 + 6, Y(0.075), L(m.laminar), { width: 70, anchor: 'start', cls: 'mc-b' }));
-  out.push(...small(298, 36, L(m.head), { width: 160, anchor: 'end', cls: 'mc-b' }));
+  out.push(...small(298, Y(colebrook(1e7, ks[2])) - 26, L(m.head), { width: 160, anchor: 'end', cls: 'mc-b' }));
   for (const c of m.rough) {
     out.push(path(pathOf(span(Math.log10(4000), 7, 60).map((e) => [X(10 ** e), Y(colebrook(10 ** e, c.k))])), 'mc-arc'));
     out.push(...small(x1 + 6, Y(colebrook(1e7, c.k)), L(c.label), { width: 56, anchor: 'start' }));
@@ -182,13 +183,15 @@ export function wirewater(m, L) {
 
 // A hot pipe seen on its end: through the wall by conduction, with the rising air by convection, as rays by radiation.
 export function threeways(m, L) {
+  need(['conduction', 'convection', 'radiation', 'inside'].every((k) => m[k]), 'the names of the three ways and of what is inside');
   const out = [];
   const [cx, cy] = [104, 190];
   out.push(el('circle', { class: 'mc-node', cx, cy, r: 72 }), el('circle', { class: 'mc-rich-fill', cx, cy, r: 46 }), el('circle', { class: 'mc-frame', cx, cy, r: 72 }));
   out.push(...text(cx, cy - 4, L(m.inside), { width: 80, cls: 'mc-b' }));
-  out.push(...shaft(cx - 14, cy + 22, cx - 48, cy + 70, 'mc-head', 'mc-spine'));
+  // conduction: from the steam to the outside, straight through the wall (45 degrees down)
+  out.push(...shaft(cx - 34, cy + 34, cx - 58, cy + 58, 'mc-head-rich', 'mc-rich'));
   out.push(...text(2, cy + 100, L(m.conduction), { width: 130, anchor: 'start', cls: 'mc-b' }));
-  for (const dx of [-42, 0, 42]) out.push(path(`M${cx + dx} 112q-12 -12 0 -24t0 -24`, 'mc-arc'), arrow(cx + dx + 4, 50, 0.5, -1, 'mc-head', 10));
+  for (const dx of [-42, 0, 42]) out.push(path(`M${cx + dx} 112c-10 -8 -10 -14 0 -22c10 -8 0 -16 0 -24`, 'mc-arc'), arrow(cx + dx, 56, 0, -1, 'mc-head', 11));
   out.push(...text(cx, 30, L(m.convection), { width: 180, cls: 'mc-b' }));
   for (const [dx, dy] of [[1, -0.35], [1, 0], [1, 0.35]]) {
     const l = Math.hypot(dx, dy);
@@ -223,7 +226,8 @@ export function exchange(m, L) {
   };
   panel(0, m.counter, counter, true);
   panel(150, m.parallel, parallel, false);
-  out.push(line(40, 316, 66, 316, 'mc-rich'), ...text(74, 316, L(m.hotName), { width: 80, anchor: 'start' }));
-  out.push(line(170, 316, 196, 316, 'mc-curve'), ...text(204, 316, L(m.coldName), { width: 80, anchor: 'start' }));
-  return [out, 330];
+  out.push(...small(150, 302, L(m.x), { width: 212, cls: 'mc-m' }));
+  out.push(line(40, 328, 66, 328, 'mc-rich'), ...text(74, 328, L(m.hotName), { width: 80, anchor: 'start' }));
+  out.push(line(170, 328, 196, 328, 'mc-curve'), ...text(204, 328, L(m.coldName), { width: 80, anchor: 'start' }));
+  return [out, 342];
 }

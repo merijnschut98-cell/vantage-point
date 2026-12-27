@@ -12,10 +12,10 @@ const GOOD = {
   pipesizes: { power: 120, sizes: [{ name: 'DN80', bore: 80, pipe: 30 }, { name: 'DN100', bore: 100, pipe: 40 }, { name: 'DN125', bore: 125, pipe: 52 }, { name: 'DN150', bore: 150, pipe: 66 }], unit: L('duizend euro, 20 jaar'), pipe: L('aanschaf'), pump: L('pompstroom'), best: L('laagst') },
   duty: { shutoff: 50, a: 0.002, static: 10, k: 0.004, bep: 100, max: 140, pump: L('pompkarakteristiek'), system: L('leidingkarakteristiek'), staticName: L('statisch'), duty: L('werkpunt'), bepName: L('BEP'), x: L('debiet'), y: L('opvoerhoogte') },
   affinity: { speed: 80, speedName: L('toerental'), flow: L('debiet'), head: L('opvoerhoogte'), power: L('vermogen') },
-  npsh: { surface: 10.7, height: 2, friction: 0.8, vapour: 7.4, required: 3, unit: L('m'), surfaceName: L('druk op het water'), heightName: L('hoogte boven de inlaat'), frictionName: L('wrijving'), vapourName: L('dampspanning'), have: L('NPSHa'), needName: L('NPSHr'), margin: L('marge') },
+  npsh: { surface: 10.7, height: 3, friction: 0.8, vapour: 7.4, required: 4, unit: L('m'), surfaceName: L('druk op het water'), heightName: L('hoogte boven de inlaat'), frictionName: L('wrijving'), vapourName: L('dampspanning'), have: L('NPSHa'), needName: L('NPSHr'), margin: L('marge') },
   wirewater: { stages: [{ name: L('frequentieregelaar'), eff: 97 }, { name: L('motor'), eff: 94 }, { name: L('pomp'), eff: 60 }], grid: L('uit het net'), loss: L('verlies') },
   threeways: { conduction: L('geleiding'), convection: L('convectie'), radiation: L('straling'), inside: L('stoom') },
-  exchange: { hot: 80, cold: 20, ntu: 2, counter: L('tegenstroom'), parallel: L('meestroom'), hotName: L('warm'), coldName: L('koud') },
+  exchange: { hot: 80, cold: 20, ntu: 2, counter: L('tegenstroom'), parallel: L('meestroom'), hotName: L('warm'), coldName: L('koud'), x: L('lengte van de wisselaar') },
 };
 const draw = (shape, change = {}, lang = 'nl') => drawing({ shape, draw: { ...GOOD[shape], ...change } }, lang);
 const nodes = (shape, change) => draw(shape, change)[0];
@@ -60,6 +60,10 @@ test('Moody chart: the laminar line is 64 / Re, the turbulent curves follow Cole
   // a rougher wall lies higher (smaller y) everywhere
   for (let i = 1; i < 3; i++) points(curves[i]).forEach(([, y], j) => assert.ok(y < points(curves[i - 1])[j][1]));
   assert.ok(texts('moody').includes('f ≈ 0,022'));
+  // every tick is ten times the one before it, and the heading stands just above the first of its numbers
+  assert.equal(ofClass(list, 'mc-axis', 'line').filter((n) => n.attrs.x1 === n.attrs.x2 && n.attrs.y2 - n.attrs.y1 === 4).length, 5);
+  const y = (t) => list.filter((n) => n.text === t).at(-1).attrs.y;
+  assert.ok(y('0,01') - y('ruwheid ÷ diameter') > 14 && y('0,01') - y('ruwheid ÷ diameter') < 40);
   assert.throws(() => draw('moody', { spot: { re: 3000, k: 0.001 } }), /turbulent/);
   assert.throws(() => draw('moody', { rough: [...GOOD.moody.rough].reverse() }), /rising/);
 });
@@ -101,9 +105,9 @@ test('affinity: flow with the speed, head with its square, power with its cube',
 });
 
 test('NPSH: what the installation gives is worked out and must stay above what the pump asks', () => {
-  assert.ok(texts('npsh').includes('4,5 m'));
+  assert.ok(texts('npsh').includes('5,5 m'));
   assert.ok(texts('npsh').includes('marge 1,5 m'));
-  assert.ok(texts('npsh', {}, 'en').includes('4.5 m'));
+  assert.ok(texts('npsh', {}, 'en').includes('5.5 m'));
   assert.throws(() => draw('npsh', { vapour: 9 }), /above what the pump asks/);
 });
 
@@ -118,6 +122,13 @@ test('wire to water: each link passes on a share of what it got', () => {
 test('three ways: each with its own sign and name', () => {
   const t = texts('threeways');
   for (const v of ['geleiding', 'convectie', 'straling', 'stoom']) assert.ok(t.includes(v), v);
+  // conduction runs through the wall: it starts at the steam and ends at the outside, not in the middle of the steam
+  const list = nodes('threeways');
+  const [steam] = ofClass(list, 'mc-rich-fill', 'circle');
+  const [heat] = ofClass(list, 'mc-rich', 'line');
+  const from = Math.hypot(heat.attrs.x1 - steam.attrs.cx, heat.attrs.y1 - steam.attrs.cy);
+  assert.ok(from >= steam.attrs.r && from < steam.attrs.r + 8, String(from));
+  assert.throws(() => draw('threeways', { radiation: undefined }), /names/);
 });
 
 test('counterflow keeps a gap, parallel flow closes in; the cold side leaves hotter only in counterflow', () => {
@@ -129,6 +140,7 @@ test('counterflow keeps a gap, parallel flow closes in; the cold side leaves hot
   close(cc[0][1] - hc[0][1], cc.at(-1)[1] - hc.at(-1)[1]);
   assert.ok(cp.at(-1)[1] - hp.at(-1)[1] < 3);
   assert.ok(cp[0][1] - hp[0][1] > 40);
+  assert.ok(t.includes('lengte van de wisselaar'));
   assert.throws(() => draw('exchange', { cold: 90 }), /hotter/);
 });
 

@@ -851,6 +851,7 @@ export default {
           simpler: [
             'Denk aan een windmolen. Waait de wind iets zachter, dan haalt de molen veel minder stroom op, want de energie in de wind groeit sneller dan de windsnelheid zelf. Zo gaat het met een pomp: een klein stapje toerental terug geeft een veel groter stapje minder vermogen.',
           ],
+          model: { id: 'eng.fluids.speed.laws', after: 0 },
           ask: ['r0', 'r1'],
         },
         {
@@ -865,7 +866,6 @@ export default {
           simpler: [
             'Denk aan een scooter waarvan je vol gas geeft terwijl de rem half aanstaat om langzamer te gaan. De motor werkt hard en de rem wordt heet, dus de energie gaat verloren. Neem je gas terug, dan verbruikt de scooter veel minder.',
           ],
-          model: { id: 'eng.fluids.speed.throttle', after: 0 },
           ask: ['r4'],
         },
         {
@@ -1178,6 +1178,7 @@ export default {
           simpler: [
             'Denk aan mensen die in een rij emmers water doorgeven om een brand te blussen. Bij elke overdracht gaat een scheutje over de rand. Hoe meer schakels in de rij, hoe minder er aan het eind aankomt.',
           ],
+          model: { id: 'eng.fluids.pumpsystem.efficiency', after: 0 },
           ask: ['r0'],
         },
         {
@@ -1192,7 +1193,6 @@ export default {
           simpler: [
             'Denk aan het verbruik van een koffiezetapparaat per kop. Zet je steeds meer stroom in voor dezelfde kop, dan is er iets mis. Het getal per kop laat dat zien, ook als je de ene dag veel en de andere dag weinig koffie zet.',
           ],
-          model: { id: 'eng.fluids.pumpsystem.specific', after: 0 },
           ask: ['r1'],
         },
         {
@@ -1247,11 +1247,11 @@ export default {
       said: 'Wat engineers zeggen: “Drieënveertig procent van net tot water en de helft meer opvoerhoogte dan iemand nodig heeft. Dat pomphuis is een kachel.”',
       recall: [
         {
-          q: 'Een pompsysteem heeft een motor, een frequentieregelaar en een pomp, elk met een eigen rendement. Hoe bereken je het rendement van het hele systeem, van stopcontact tot water?',
-          hint: 'Probeer het met ronde getallen: stop er 100 eenheden stroom in en volg die door elk onderdeel.',
-          options: ['Het gemiddelde nemen van de drie rendementen', 'Het laagste nemen van de drie rendementen', 'De drie rendementen met elkaar vermenigvuldigen', 'De drie verliezen optellen en van 100% aftrekken'],
-          answer: 'De drie rendementen met elkaar vermenigvuldigen',
-          why: 'Elke schakel verliest een deel van wat de vorige doorgeeft, en dus niet van de volle 100%. Daarom vermenigvuldig je. Met 95%, 97% en 70% blijft er zo’n 64% over: lager dan elke schakel apart. Verliezen optellen komt in de buurt als ze klein zijn, maar telt een deel dubbel.',
+          q: 'Een leverancier geeft drie rendementen voor een pompsysteem: de frequentieregelaar haalt 95%, de motor 90% en de pomp 60%. Hoeveel van de stroom uit het stopcontact komt ongeveer in het water terecht?',
+          hint: 'Stop er in gedachten 100 eenheden stroom in en volg die door elk onderdeel.',
+          options: ['Zo’n 82%: het gemiddelde van de drie rendementen', 'Zo’n 60%: het rendement van de zwakste schakel', 'Zo’n 51%: de drie rendementen met elkaar vermenigvuldigd', 'Zo’n 45%: 100% min de drie verliezen bij elkaar'],
+          answer: 'Zo’n 51%: de drie rendementen met elkaar vermenigvuldigd',
+          why: 'Van 100 eenheden geeft de regelaar er 95 door. De motor maakt daar 85 of 86 van, en de pomp geeft 60% daarvan aan het water: zo’n 51. Elke schakel verliest dus een deel van wat hij krijgt, niet van de volle 100. Tel je de verliezen op, dan tel je een deel dubbel.',
         },
         {
           q: 'Een pomp draait al jaren op 30 kW en 150 m³ per uur. Nu neemt hij nog steeds 30 kW op, maar levert hij maar 120 m³ per uur. Wat laat zijn specifiek pompenergieverbruik (kWh per m³) zien?',
@@ -1341,6 +1341,7 @@ export default {
           simpler: [
             'Denk aan een kampvuur. Je gezicht voelt de stralingswarmte zonder iets aan te raken. Een metalen pook in het vuur wordt aan jouw kant ook warm, doordat de warmte door het metaal kruipt. En de hete lucht stijgt op en voert warmte naar boven.',
           ],
+          model: { id: 'eng.fluids.transfer.modes', after: 0 },
           ask: ['r0', 'r4'],
         },
         {
@@ -1355,7 +1356,6 @@ export default {
           simpler: [
             'Een donsjas houdt warm, niet door het dons zelf, maar doordat het stilstaande lucht vasthoudt tussen de pluisjes. Een metalen bankje voelt in de winter veel kouder dan een houten bankje, ook al hebben ze dezelfde temperatuur, omdat metaal de warmte van je lichaam veel sneller wegvoert.',
           ],
-          model: { id: 'eng.fluids.transfer.conduct', after: 0 },
           ask: ['r2'],
         },
         {
@@ -1432,15 +1432,15 @@ export default {
           why: 'De warmte moet door drie lagen: water, metaal en saus. De langzaamste bepaalt het tempo. Water en metaal laten warmte makkelijk door; het trage laagje saus tegen de wand niet. Beter mengen aan die kant helpt dus het meest. Hoe goed alle lagen samen warmte doorlaten, heet de U-waarde.',
         },
         {
-          q: 'Een hete leiding raakt op drie manieren warmte kwijt, en één getal vat dat voor een wand samen. Wat betekent elk woord?',
+          q: 'Warmte verplaatst zich op drie manieren, en één getal zegt hoe goed een hele wand warmte doorlaat. Welk voorbeeld of welke uitleg hoort bij elk woord?',
           kind: 'match',
           pairs: [
-            ['Geleiding', 'Warmte die door een vaste stof of stilstaande laag gaat, van molecuul naar molecuul'],
-            ['Convectie', 'Een stromende vloeistof of gas voert de warmte mee'],
-            ['Straling', 'Een heet oppervlak geeft warmte af zonder aanraking'],
+            ['Geleiding', 'Een stalen lepel in hete soep wordt ook bovenaan heet'],
+            ['Convectie', 'Een ventilator blaast warme lucht de kamer in'],
+            ['Straling', 'De zon verwarmt je gezicht op een koude winterdag'],
             ['U-waarde', 'Hoe makkelijk warmte door een wand gaat, in W per m² per °C'],
           ],
-          why: 'Een pan op het vuur laat alle drie zien. Door de bodem gaat de warmte van deeltje naar deeltje: geleiding. Het water stroomt rond en neemt haar mee: convectie. En naast de vlam voel je haar zonder iets aan te raken: straling. De U-waarde is geen vierde manier, maar het totaal voor een wand.',
+          why: 'In de lepel gaat de warmte van deeltje naar deeltje omhoog: geleiding. De ventilator laat lucht stromen, en die neemt de warmte mee: convectie. De zon raakt je niet aan en de lucht is koud, dus dat is straling. De U-waarde is geen vierde manier, maar het totaal voor een wand.',
         },
         {
           q: 'Na een reparatie ligt een afsluiter van 150 °C er kaal bij. De monteur vindt opnieuw inpakken niet nodig. Welke antwoorden aan hem kloppen? Kies alle juiste antwoorden.',
@@ -1534,6 +1534,7 @@ export default {
           simpler: [
             'Denk aan de poten van een eend in koud water. Het bloed op weg naar de voet geeft warmte af aan het bloed dat terugkomt, want ze stromen in tegengestelde richting langs elkaar. Zo wordt de voet koud, maar blijft de warmte in het lichaam.',
           ],
+          model: { id: 'eng.fluids.heat.flow', after: 0 },
           ask: ['r2'],
         },
         {
@@ -1548,7 +1549,6 @@ export default {
           simpler: [
             'Denk aan bakken water die met een buisje zijn verbonden. Staat het water in de ene bak veel hoger, dan stroomt het snel over. Zijn de peilen bijna gelijk, dan loopt het steeds trager. Voor het allerlaatste stukje heb je een veel wijder buisje nodig.',
           ],
-          model: { id: 'eng.fluids.heat.approach', after: 0 },
           ask: ['r3', 'c0'],
         },
         {
@@ -1582,10 +1582,10 @@ export default {
           why: 'De warmtelast is massadebiet × soortelijke warmte × temperatuurstijging. Bij dezelfde warmtelast en een drie keer zo grote stijging is een derde van het water genoeg.',
         },
         {
-          q: 'Heet water moet koud water opwarmen. Ze stromen langs elkaar, met een dunne wand ertussen. De wand kan niet groter. Hoe laat je ze stromen om de meeste warmte over te brengen?',
-          options: ['Allebei dezelfde kant op', 'Tegen elkaar in, van twee kanten', 'Haaks op elkaar, als een kruis', 'Maakt niet uit, de wand is even groot'],
-          answer: 'Tegen elkaar in, van twee kanten',
-          why: 'Warmte gaat over zolang er verschil is. Stromen ze dezelfde kant op, dan is het verschil eerst groot en daarna bijna weg: het laatste stuk doet weinig. Stromen ze tegen elkaar in, dan komt het koude water steeds warmere vloeistof tegen. Zo werkt het hele oppervlak mee.',
+          q: 'Een koeler koelt melk met koud water, dat tegen de melk in stroomt. Na onderhoud zijn de waterslangen verwisseld: het water stroomt nu met de melk mee. Verder is alles gelijk. Wat merk je?',
+          options: ['De melk komt er even koud uit, want de wand is even groot gebleven', 'De melk komt er warmer uit, want aan het eind is er weinig verschil meer', 'De melk komt er kouder uit, want het koudste water raakt nu de heetste melk', 'De melk komt er even koud uit, want er stroomt evenveel water langs'],
+          answer: 'De melk komt er warmer uit, want aan het eind is er weinig verschil meer',
+          why: 'Warmte gaat over zolang er verschil is. Stromen melk en water dezelfde kant op, dan is het verschil eerst groot en daarna bijna weg: het laatste stuk wand doet weinig. Stroomt het water tegen de melk in, dan komt de melk aan het eind juist het koudste water tegen. Zet de slangen dus terug.',
         },
         {
           q: 'Een platenkoeler koelt product met water. De stromen en de temperaturen waarmee ze binnenkomen zijn gelijk aan vorige maand. Toch komt het product er nu 4 °C warmer uit. Wat is de meest waarschijnlijke oorzaak?',
