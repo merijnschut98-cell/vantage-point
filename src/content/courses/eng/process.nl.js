@@ -49,6 +49,7 @@ export default {
         },
         {
           id: 'continuous',
+          model: { id: 'eng.process.types.continuous', after: 0 },
           title: 'Continu: non-stop',
           teach: [
             'In een continu proces stroomt het product non-stop in en uit. Draait het eenmaal, dan zit de installatie in een stationaire toestand: overal dezelfde temperaturen, drukken en debieten, uur na uur. Dat is efficiënt bij grote volumes: raffinaderijen, papier, bulkchemie, melkpoeder.\n\nOpstarten en stoppen duurt uren en levert product buiten spec op (off-spec): het voldoet niet aan de specificatie en moet over of goedkoop weg. Zulke fabrieken stoppen dus liever niet. Veel locaties combineren: batchgewijs mengen dat een continue vullijn voedt.',
@@ -220,6 +221,7 @@ export default {
         },
         {
           id: 'streams',
+          model: { id: 'eng.process.diagrams.streams', after: 1 },
           title: 'Stroomtabel en codes',
           teach: [
             'Bij een PFD hoort meestal een stroomtabel (stream table): elke genummerde stroom met debiet, temperatuur, druk en samenstelling bij ontwerp. Engineers noemen het ook de warmte- en massabalans.\n\nHet is de ontwerpbelofte van de fabriek. Leg de trend van vandaag ernaast: is stroom 4 ontworpen op 20.000 kg per uur en loopt hij op 16.000, vraag dan waarom. Die ene vergelijking laat vaak zien waar de capaciteit gebleven is.',
@@ -1137,6 +1139,7 @@ export default {
       parts: [
         {
           id: 'cascade',
+          model: { id: 'eng.process.strategies.cascade', after: 0 },
           title: 'Cascade: twee kringen',
           teach: [
             'Eén kring per grootheid is vaak niet genoeg. Cascaderegeling stapelt twee kringen. De buitenste kring, bijvoorbeeld de producttemperatuur in een reactor, stuurt de klep niet zelf; hij geeft het setpoint aan een snelle binnenste kring, bijvoorbeeld de manteltemperatuur of het stoomdebiet.\n\nDe binnenste kring haalt verstoringen weg, zoals een dip in de stoomdruk, voordat ze het product bereiken. Een gangbare richtlijn is dat de binnenste kring een aantal keer sneller moet zijn dan de buitenste.',
@@ -1333,6 +1336,7 @@ export default {
       parts: [
         {
           id: 'squeeze',
+          model: { id: 'eng.process.variability.squeeze', after: 0 },
           title: 'Eerst knijpen, dan schuiven',
           teach: [
             'Betere regeling betaalt zich pas terug als iemand het streefpunt verschuift. Eerst verklein je de spreiding (variability) rond het gemiddelde. Daarna schuif je het setpoint dichter naar de grens. In de praktijk heet dat squeeze and shift: eerst knijpen, dan opschuiven; regelspecialisten benadrukken dat het geld pas bij het verschuiven komt.\n\nHet streefpunt ligt op veilige afstand van de grens, vaak drie standaardafwijkingen: setpoint = grens − 3 × standaardafwijking. Kleinere spreiding betekent kleinere afstand.',
@@ -1517,6 +1521,7 @@ export default {
       parts: [
         {
           id: 'balance',
+          model: { id: 'eng.process.mass.balance', after: 0 },
           title: 'Een balans om een kader',
           teach: [
             'Massa blijft behouden: wat erin gaat, komt eruit of blijft erin zitten. Als formule: in = uit + ophoping, waarbij ophoping is wat zich binnen opstapelt, zoals een tank die langzaam volloopt. In een continue installatie in stationaire toestand hoopt niks op, dus in = uit.\n\nEen massabalans is het eerste gereedschap van een procesengineer: teken een kader om een stap, zet elke stroom erin en eruit in kilo’s op een rij, en kijk of het sluit, dus of het optelt.',
@@ -1959,6 +1964,7 @@ export default {
         },
         {
           id: 'rework',
+          model: { id: 'eng.process.blending.rework', after: 0 },
           title: 'Herbewerking verbergt verlies',
           teach: [
             'De totale opbrengst kan herbewerking verbergen. First time right (first-pass yield) telt alleen wat in één keer goed is. Een lijn die van 2.000 kg er 1.500 in één keer goed maakt, 400 kg met succes herbewerkt en 100 kg verliest, haalt 75% first time right maar 95% totale opbrengst.\n\nHerbewerken kost capaciteit, vaak op de bottleneck. Scherpe vraag: “Hoeveel van wat door deze unit gaat is herbewerking?”',
@@ -2099,6 +2105,7 @@ export default {
       parts: [
         {
           id: 'sankey',
+          model: { id: 'eng.process.pinch.sankey', after: 0 },
           title: 'Energie per ton',
           teach: [
             'Op fabrieksniveau volgen engineers het specifiek energieverbruik: energie per ton product, in kWh per ton of GJ per ton. Zo kun je weken, producten en locaties vergelijken, als je de productmix kent.\n\nEen Sankey-diagram laat zien waar de energie heen gaat: pijlen zo breed als elke stroom, van gas en elektriciteit erin naar product, verliezen, rookgas en warm water eruit. Je ziet in één oogopslag welk verlies de moeite waard is.',
@@ -2113,6 +2120,7 @@ export default {
         },
         {
           id: 'target',
+          model: { id: 'eng.process.pinch.target', after: 1 },
           title: 'Pinch en ΔTmin',
           teach: [
             'Pinch-analyse, vanaf eind jaren zeventig ontwikkeld door Bodo Linnhoff en collega’s, zet de hete stromen die gekoeld en de koude stromen die verwarmd moeten worden op een rij, en berekent hoeveel warmte je er maximaal tussen terugwint.\n\nDat hangt af van het minimaal temperatuurverschil dat je in elke wisselaar toestaat, ΔTmin: het kleinste verschil tussen de hete en de koude stroom. Een kleiner verschil wint meer terug maar vraagt meer oppervlak. 10 K is een gebruikelijke start (platenwisselaars gaan vaak lager); de juiste waarde is een economische keuze.',
@@ -2479,6 +2487,7 @@ export default {
       parts: [
         {
           id: 'cube',
+          model: { id: 'eng.process.scaleup.cube', after: 1 },
           title: 'Volume en oppervlak',
           teach: [
             'Een recept dat werkt in een glazen kolf van 2 liter gaat vaak mis in een reactor van 10 m³ (10.000 liter). Opschalen is de weg van lab via proeffabriek naar productie, en het gaat mis op wat niet evenredig meegroeit: warmteoverdracht (heat transfer), menging en tijd.\n\nEen proeffabriek is een kleine installatie die op de productie lijkt, vaak 50 tot 500 liter, om een proces te testen voordat het op volle schaal gaat.',
@@ -2870,6 +2879,7 @@ export default {
       parts: [
         {
           id: 'profile',
+          model: { id: 'eng.process.debottleneck.profile', after: 0 },
           title: 'Het capaciteitsprofiel',
           teach: [
             'Debottlenecken is de capaciteit van een bestaande fabriek stap voor stap verhogen. Begin met een capaciteitsprofiel: de capaciteit van elke stap, inclusief de utilities, in dezelfde eenheid, zoals uren per batch of ton per dag, naast de vraag.\n\nDe laagste is de bottleneck. Los je die op, dan duikt de volgende op, dus reken na elke stap uit waar de grens naartoe gaat.',

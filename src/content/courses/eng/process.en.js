@@ -49,6 +49,7 @@ export default {
         },
         {
           id: 'continuous',
+          model: { id: 'eng.process.types.continuous', after: 0 },
           title: 'Continuous: non-stop',
           teach: [
             'In a continuous process material flows in and out non-stop. Once running, the plant sits at steady state: the same temperatures, pressures and flows at every point, hour after hour. It is efficient at high volume: refineries, paper, bulk chemicals, milk powder.\n\nStarting up and shutting down take hours and make off-spec product: product outside its specification, to be reworked or sold cheap. So these plants hate stopping. Many sites mix both: batch mixing that feeds a continuous filling line.',
@@ -220,6 +221,7 @@ export default {
         },
         {
           id: 'streams',
+          model: { id: 'eng.process.diagrams.streams', after: 1 },
           title: 'Stream table and tags',
           teach: [
             'A PFD usually comes with a stream table: every numbered stream with its flow, temperature, pressure and composition at design. Engineers also call it the heat and material balance.\n\nIt is the design promise of the plant. Put today’s trend next to it: if stream 4 was designed for 20,000 kg per hour and runs at 16,000, ask why. That one comparison often shows where capacity went.',
@@ -1137,6 +1139,7 @@ export default {
       parts: [
         {
           id: 'cascade',
+          model: { id: 'eng.process.strategies.cascade', after: 0 },
           title: 'Cascade: two loops',
           teach: [
             'One loop per variable is often not enough. Cascade control stacks two loops. The outer loop, for example product temperature in a reactor, does not move the valve itself; it sets the setpoint of a fast inner loop, for example jacket temperature or steam flow.\n\nThe inner loop removes disturbances, such as a dip in steam pressure, before they reach the product. A common guideline is that the inner loop should be several times faster than the outer one.',
@@ -1333,6 +1336,7 @@ export default {
       parts: [
         {
           id: 'squeeze',
+          model: { id: 'eng.process.variability.squeeze', after: 0 },
           title: 'First squeeze, then shift',
           teach: [
             'Better control only pays when someone moves the target. First you reduce variability, the spread of a variable around its average. Then you move the setpoint closer to the limit. Practitioners call this squeeze and shift; control specialists stress that the money only appears with the shift.\n\nThe target sits a safety distance from the limit, often three standard deviations: setpoint = limit − 3 × standard deviation. A smaller spread means a smaller distance.',
@@ -1517,6 +1521,7 @@ export default {
       parts: [
         {
           id: 'balance',
+          model: { id: 'eng.process.mass.balance', after: 0 },
           title: 'A balance around a box',
           teach: [
             'Mass is conserved: what goes in comes out or stays inside. In formula: in = out + accumulation, where accumulation is what builds up inside, such as a tank that slowly fills. In a continuous plant at steady state nothing accumulates, so in = out.\n\nA mass balance is the first tool of a process engineer: draw a box around a step, list every stream in and out in kilograms, and check that the numbers close, meaning they add up.',
@@ -1956,6 +1961,7 @@ export default {
         },
         {
           id: 'rework',
+          model: { id: 'eng.process.blending.rework', after: 0 },
           title: 'Rework hides loss',
           teach: [
             'Overall yield can hide rework. First-pass yield counts only what is right the first time. A line that makes 1,500 good kg out of 2,000, reworks 400 kg successfully and loses 100 has a first-pass yield of 75% but an overall yield of 95%.\n\nRework takes capacity, often on the bottleneck. A sharp question: “How much of what goes through this unit is rework?”',
@@ -2096,6 +2102,7 @@ export default {
       parts: [
         {
           id: 'sankey',
+          model: { id: 'eng.process.pinch.sankey', after: 0 },
           title: 'Energy per tonne',
           teach: [
             'At plant level, engineers track specific energy consumption: energy per tonne of product, in kWh per tonne or GJ per tonne. It makes weeks, products and sites comparable, as long as you know the product mix.\n\nA Sankey diagram shows where energy goes: arrows whose width matches each flow, from gas and electricity in to product, losses, flue gas and warm water out. It shows at a glance which loss is worth chasing.',
@@ -2110,6 +2117,7 @@ export default {
         },
         {
           id: 'target',
+          model: { id: 'eng.process.pinch.target', after: 1 },
           title: 'Pinch and ΔTmin',
           teach: [
             'Pinch analysis, developed by Bodo Linnhoff and colleagues from the late 1970s, lists the hot streams that need cooling and the cold streams that need heating, and works out the most heat recoverable between them.\n\nIt depends on the minimum temperature difference you allow in any exchanger, ΔTmin: the smallest gap between the hot and the cold stream. A smaller one recovers more heat but needs more area. 10 K is a common start (plate exchangers often go lower); the right value is an economic choice.',
@@ -2476,6 +2484,7 @@ export default {
       parts: [
         {
           id: 'cube',
+          model: { id: 'eng.process.scaleup.cube', after: 1 },
           title: 'Volume and surface',
           teach: [
             'A recipe that works in a 2-litre glass flask often misbehaves in a 10 m³ reactor (10,000 litres). Scale-up is the path from lab to pilot plant to production, and it fails on what doesn’t grow in proportion: heat transfer, mixing and time.\n\nA pilot plant is a small, production-like installation, often 50 to 500 litres, built to test a process before it goes to full size.',
@@ -2867,6 +2876,7 @@ export default {
       parts: [
         {
           id: 'profile',
+          model: { id: 'eng.process.debottleneck.profile', after: 0 },
           title: 'The capacity profile',
           teach: [
             'Debottlenecking means raising the capacity of an existing plant step by step. Start with a capacity profile: the capacity of every stage, including utilities, in the same unit, such as hours per batch or tonnes per day, next to the demand.\n\nThe lowest one is the bottleneck. Fix it and the next one shows up, so always calculate where the limit goes after each step.',
