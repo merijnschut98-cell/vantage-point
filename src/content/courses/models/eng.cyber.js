@@ -35,13 +35,12 @@ export default {
     alt: L('Ringen rond een machine, van binnen naar buiten: hardening, accounts, zones en firewalls, en een afgesloten kast.', 'Rings around a machine, from inside out: hardening, accounts, zones and firewalls, and a locked cabinet.'),
     draw: { rings: [L('machine', 'machine'), L('hardening', 'hardening'), L('accounts', 'accounts'), L('zones en firewalls', 'zones and firewalls'), L('afgesloten kast', 'locked cabinet')] },
     parts: [
-      P('Afgesloten kast', 'Locked cabinet', 'Dit is de fysieke laag: wie niet bij de kast kan, kan er ook niets insteken.', 'This is the physical layer: whoever cannot reach the cabinet cannot plug anything into it.'),
-      P('Zones en firewalls', 'Zones and firewalls', 'Deze ring zit in het netwerk en bepaalt welk verkeer tussen de delen van de fabriek mag.', 'This ring sits in the network and decides which traffic may pass between parts of the plant.'),
-      P('Accounts', 'Accounts', 'Iedereen logt in met een eigen account, zodat je later ziet wie wat heeft gedaan.', 'Everyone logs in with an account of their own, so you can later see who did what.'),
-      P('Hardening', 'Hardening', 'Je zet de diensten en usb-poorten uit die de machine niet gebruikt.', 'You switch off the services and USB ports that the machine does not use.'),
-      P('Ook lagen', 'Also layers', 'Bewaking en procedures horen erbij: iemand kijkt mee, en er zijn vaste werkafspraken.', 'Monitoring and procedures count too: someone keeps watch, and there are fixed ways of working.'),
+      P('Afgesloten kast', 'Locked cabinet', 'In een afgesloten kast kan niemand zomaar iets insteken.', 'Nobody can simply plug something into a locked cabinet.'),
+      P('Zones en firewalls', 'Zones and firewalls', 'Ze bepalen welk verkeer door de fabriek mag.', 'They decide which traffic may pass through the plant.'),
+      P('Accounts', 'Accounts', 'Met eigen accounts zie je later wie wat deed.', 'With personal accounts you can later see who did what.'),
+      P('Hardening', 'Hardening', 'Je zet ongebruikte diensten en poorten uit.', 'You switch off unused services and ports.'),
     ],
-    work: L('Ga bij een verpakkingsmachine staan en loop de ringen van buiten naar binnen af. Vraag bij elke ring wie ervoor zorgt en hoe je kunt zien dat hij er echt is.', 'Stand at a packaging machine and walk the rings from outside in. Ask for each ring who looks after it and how you can see it is really there.'),
+    work: L('Loop bij een machine de ringen van buiten naar binnen af en vraag wie elke ring verzorgt. Vraag ook wie meekijkt en welke werkafspraken er zijn.', 'Walk the rings around a machine from outside in and ask who looks after each. Also ask who keeps watch and which ways of working exist.'),
   },
 
   'eng.cyber.iec62443.purchase': {
@@ -77,12 +76,11 @@ export default {
       cell: L('celzone', 'cell zone'), safety: L('veiligheidssysteem', 'safety system'), conduit: L('conduit', 'conduit'),
     },
     parts: [
-      P('Zone', 'Zone', 'Elk vak is een groep apparaten met dezelfde beveiligingseisen. Het veiligheidssysteem heeft een eigen vak.', 'Each box groups devices with the same security requirements. The safety system has its own box.'),
-      P('Conduit', 'Conduit', 'Dat is de verbinding tussen twee zones. Het blokje erop staat voor de bewaking.', 'That is the connection between two zones. The small block on it stands for the guard.'),
-      P('Per conduit', 'Per conduit', 'Je legt vast welke poorten en protocollen erdoor mogen, welke kant op en wie eigenaar is.', 'You record which ports and protocols may pass, in which direction and who the owner is.'),
-      P('DMZ', 'DMZ', 'Dit is een tussennetwerk, zodat kantoor en fabriek elkaar niet rechtstreeks raken.', 'This is an in-between network, so that office and plant do not touch each other directly.'),
+      P('Zone', 'Zone', 'Een zone is een groep apparaten met dezelfde beveiligingseisen.', 'A zone is a group of devices with the same security requirements.'),
+      P('Conduit', 'Conduit', 'Dit is de bewaakte verbinding tussen zones. Je noteert poorten, richting en eigenaar.', 'This is the guarded link between zones. You record ports, direction and owner.'),
+      P('DMZ', 'DMZ', 'Dit tussennetwerk zorgt dat kantoor en fabriek elkaar niet rechtstreeks raken.', 'This in-between network keeps office and plant from connecting directly.'),
     ],
-    work: L('Een leverancier wil op afstand de temperaturen van een oven uitlezen. Teken die weg als conduit en schrijf erbij welke poort, welke richting en wie de eigenaar is.', 'A supplier wants to read the temperatures of an oven remotely. Draw that route as a conduit and write down which port, which direction and who owns it.'),
+    work: L('Wil een leverancier op afstand een oven uitlezen? Teken die weg als conduit met poort, richting en eigenaar.', 'A supplier wants to read an oven remotely? Draw that route as a conduit with port, direction and owner.'),
   },
 
   // The four levels: https://en.wikipedia.org/wiki/IEC_62443
@@ -101,12 +99,12 @@ export default {
       ],
     },
     parts: [
-      P('SL 1', 'SL 1', 'Misbruik per ongeluk of toeval, zoals een monteur die de verkeerde laptop aansluit.', 'Misuse by accident or chance, such as a technician plugging in the wrong laptop.'),
+      P('SL 1', 'SL 1', 'Het gaat per ongeluk, zoals bij een monteur met de verkeerde laptop.', 'It happens by accident, as with a technician using the wrong laptop.'),
       P('SL 2', 'SL 2', 'Iemand doet het met opzet, met eenvoudige middelen en algemene kennis.', 'Someone does it on purpose, with simple means and general skills.'),
-      P('SL 3', 'SL 3', 'De aanvaller kent industriële systemen en heeft redelijke middelen, zoals een criminele groep.', 'The attacker knows industrial systems and has moderate resources, such as a criminal group.'),
-      P('SL 4', 'SL 4', 'Dit is zo’n aanvaller met ruime middelen en hoge motivatie, zoals een staat.', 'This is such an attacker with extensive resources and high motivation, such as a state.'),
+      P('SL 3', 'SL 3', 'De aanvaller kent industriële systemen en heeft redelijke middelen.', 'The attacker knows industrial systems and has moderate resources.'),
+      P('SL 4', 'SL 4', 'Deze aanvaller heeft ruime middelen en veel motivatie, zoals een staat.', 'This attacker has extensive resources and high motivation, like a state.'),
     ],
-    work: L('Neem de zone van een mengtank en vraag het team: wie zou hier willen komen, en wat heeft die tot zijn beschikking? Zet het antwoord bij de tekening van de zones.', 'Take the zone of a mixing tank and ask the team: who would want to get in here, and what do they have at their disposal? Write the answer on the zone drawing.'),
+    work: L('Vraag het team over de zone van een mengtank: wie zou hier willen komen, en wat heeft die tot zijn beschikking?', 'Ask the team about the zone of a mixing tank: who would want to get in, and what do they have?'),
   },
 
   // Deadlines checked in Directive (EU) 2022/2555 art. 23 and in the Cyberbeveiligingswet, Stb. 2026, 187, art. 26 to 29
@@ -124,7 +122,7 @@ export default {
     parts: [
       P('Waarschuwing', 'Early warning', 'Een kort eerste sein na de ontdekking: is het opzet, en kan het andere landen raken?', 'A short first signal after discovery: is it deliberate, and could it reach other countries?'),
       P('Incidentmelding', 'Incident notification', 'Nu schat je ernst en gevolgen in, met sporen van de aanval als je die hebt.', 'Now you assess severity and impact, with traces of the attack if you have them.'),
-      P('Eindrapport', 'Final report', 'Oorzaak, gevolgen en maatregelen. Loopt het incident nog, dan eerst een voortgangsrapport.', 'Cause, impact and measures. If the incident is still running, a progress report comes first.'),
+      P('Eindrapport', 'Final report', 'Hierin staan oorzaak, gevolgen en maatregelen. Loopt het nog, dan meld je eerst de voortgang.', 'It gives cause, impact and measures. If it is still running, you report progress first.'),
     ],
     work: L('Een meubelfabriek ontdekt zaterdag om 10 uur iets ernstigs. Waarschuwen moet uiterlijk zondag 10 uur, melden uiterlijk dinsdag 10 uur, en het eindrapport volgt een maand na de incidentmelding.', 'A furniture maker finds something serious on Saturday at 10:00. Warn by Sunday 10:00, notify by Tuesday 10:00, and send the final report one month after the notification.'),
   },
@@ -141,12 +139,11 @@ export default {
       back: L('wat je leert', 'what you learn'),
     },
     parts: [
-      P('Voorbereiding', 'Preparation', 'Alles wat je vooraf regelt: een plan, rollen, een contactlijst op papier en oefenen.', 'Everything you arrange in advance: a plan, roles, a contact list on paper and practice.'),
-      P('Detectie', 'Detection', 'Je merkt dat er iets mis is en zoekt uit wat het is.', 'You notice that something is wrong and work out what it is.'),
-      P('Indamming en verder', 'Containment and on', 'Indamming, uitroeiing, herstel: je stopt de verspreiding, haalt de oorzaak weg en zet alles terug.', 'Containment, eradication, recovery: you stop the spread, remove the cause and put everything back.'),
-      P('Evaluatie', 'Lessons learned', 'Binnen een paar weken kijk je samen terug. Acties krijgen een eigenaar en een datum.', 'Within a few weeks you look back together. Actions get an owner and a date.'),
-      P('Let op', 'Note', 'De uitgave van 2025 werkt met zes functies van NIST; veel mensen praten nog in deze fasen.', 'The 2025 edition works with six NIST functions; many people still talk in these phases.'),
+      P('Voorbereiding', 'Preparation', 'Je regelt vooraf een plan, rollen en oefeningen.', 'You arrange a plan, roles and drills in advance.'),
+      P('Detectie', 'Detection', 'Je merkt de fout op en zoekt uit wat het is.', 'You notice trouble and work out what it is.'),
+      P('Indamming en verder', 'Containment and on', 'Indamming, uitroeiing, herstel: je stopt de aanval, haalt de oorzaak weg en herstelt.', 'Containment, eradication, recovery: you stop the attack, remove the cause and restore.'),
+      P('Evaluatie', 'Lessons learned', 'Je kijkt samen terug en geeft acties een eigenaar.', 'You look back together and give actions an owner.'),
     ],
-    work: L('De receptie meldt dat klanten vreemde mails van jullie krijgen. Vraag hardop in welke fase jullie nu zitten en wie over de volgende stap beslist.', 'Reception reports that customers are getting odd emails from your company. Ask out loud which phase you are in now and who decides on the next step.'),
+    work: L('De receptie meldt vreemde mails uit jullie naam. Vraag in welke fase jullie zitten en wie de volgende stap beslist.', 'Reception reports odd emails in your name. Ask which phase you are in and who decides the next step.'),
   },
 };

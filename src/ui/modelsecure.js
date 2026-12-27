@@ -11,7 +11,8 @@ const dot = (cx, cy) => el('circle', { class: 'mc-dot-on', cx: r1(cx), cy: r1(cy
 // A triangle with the same box at every corner: none is filled as the right one, the order is only the place.
 export function triad(m, L) {
   need([m.top, m.left, m.right].every((c) => c && full(c.name, c.ask)), 'three corners, each with a name and a question');
-  const out = [path('M150 62L80 226H220Z', 'mc-frame')];
+  // the sides run from box to box, never through one
+  const out = [line(116, 82, 80, 206, 'mc-link'), line(184, 82, 220, 206, 'mc-link'), line(147, 241, 153, 241, 'mc-link')];
   const box = (cx, y, c) => out.push(rect(cx - 72, y, 144, 66, 'mc-node', 8), ...text(cx, y + 22, L(c.name), { width: 140, cls: 'mc-b' }), ...small(cx, y + 46, L(c.ask), { width: 136, cls: 'mc-m' }));
   box(150, 14, m.top);
   box(74, 208, m.left);
@@ -65,16 +66,16 @@ export function threeroles(m, L) {
   need(m.roles.length === 3 && m.roles.every((r) => full(r.name, r.does)), 'three roles, each with a name and what it does');
   const out = [];
   const box = (x, y, r) => {
-    out.push(rect(x, y, 144, 76, 'mc-node', 8));
+    out.push(rect(x, y, 144, 64, 'mc-node', 8));
     const name = wrap(L(r.name), 138).length;
-    out.push(...text(x + 72, y + 8 + name * 8.5, L(r.name), { width: 138, cls: 'mc-b' }), ...small(x + 72, y + 56, L(r.does), { width: 134, cls: 'mc-m' }));
+    out.push(...text(x + 72, y + 8 + name * 9, L(r.name), { width: 138, cls: 'mc-b' }), ...small(x + 72, y + 46, L(r.does), { width: 134, cls: 'mc-m' }));
   };
   box(78, 2, m.roles[0]);
   box(2, 256, m.roles[1]);
   box(154, 256, m.roles[2]);
-  out.push(line(150, 78, 150, 134, 'mc-link'), line(74, 256, 122, 204, 'mc-link'), line(226, 256, 178, 204, 'mc-link'));
+  out.push(line(150, 66, 150, 134, 'mc-link'), line(74, 256, 122, 204, 'mc-link'), line(226, 256, 178, 204, 'mc-link'));
   out.push(el('circle', { class: 'mc-node-on', cx: 150, cy: 178, r: 46 }), ...text(150, 178, L(m.machine), { width: 90, cls: 'mc-b mc-on' }));
-  return [out, 334];
+  return [out, 322];
 }
 
 // Time runs down. The two first deadlines on one scale of hours from the moment you know; then a break, and the last one.

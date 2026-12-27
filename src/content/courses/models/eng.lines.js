@@ -68,12 +68,12 @@ export default {
     alt: L('Een kring met drie vakken: ingangen lezen, programma doorlopen, uitgangen schrijven. In het midden: 20 ms, 50 keer per seconde.', 'A circle of three boxes: read inputs, run the program, write outputs. In the middle: 20 ms, 50 times a second.'),
     draw: { ms: 20, read: L('ingangen lezen', 'read inputs'), run: L('programma doorlopen', 'run the program'), write: L('uitgangen schrijven', 'write outputs'), scan: L('één scan', 'one scan'), per: L('keer per seconde', 'times a second') },
     parts: [
-      P('Ingangen lezen', 'Read inputs', 'De PLC kijkt eerst welke signalen op dat moment aan of uit staan.', 'The PLC first looks at which signals are on or off at that moment.'),
-      P('Programma', 'Program', 'Daarna loopt hij alle regels van het programma van boven naar beneden door.', 'Then it goes through all the lines of the program from top to bottom.'),
-      P('Uitgangen', 'Outputs', 'Tot slot zet hij aan of uit wat het programma besliste, en begint hij opnieuw.', 'Finally it switches on or off what the program decided, and starts again.'),
-      P('Tijd', 'Time', 'Hier duurt één scan 20 milliseconden, dus er passen er 50 in een seconde.', 'One round takes 20 milliseconds here, so it runs 50 times a second.'),
+      P('Ingangen lezen', 'Read inputs', 'De PLC kijkt welke signalen aan of uit staan.', 'The PLC looks at which signals are on or off.'),
+      P('Programma', 'Program', 'Hij loopt alle regels van boven naar beneden door.', 'It goes through all the lines from top to bottom.'),
+      P('Uitgangen', 'Outputs', 'Hij zet aan of uit wat het programma besliste.', 'It switches on or off what the program decided.'),
+      P('Tijd', 'Time', 'Hier duurt één scan 20 milliseconden, dus er passen er 50 in een seconde.', 'One scan takes 20 milliseconds here, so it runs 50 times a second.'),
     ],
-    work: L('Een flesje staat maar 5 ms voor een sensor en kan tussen twee keer lezen door glippen. Vraag de engineer of daar een snelle ingang nodig is.', 'A bottle is in front of a sensor for only 5 ms and can slip between two reads. Ask the engineer whether a fast input is needed there.'),
+    work: L('Een flesje staat maar 5 ms voor een sensor en kan tussen twee keer lezen door glippen. Vraag of daar een snelle ingang nodig is.', 'A bottle is in front of a sensor for only 5 ms and can slip between two reads. Ask whether a fast input is needed there.'),
   },
 
   'eng.lines.autobasics.quality': {

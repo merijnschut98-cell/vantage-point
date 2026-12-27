@@ -23,12 +23,12 @@ export default {
       weld: L('de las', 'the weld'),
     },
     parts: [
-      P('pLMB en proefstuk', 'pWPS and test piece', 'Eerst schrijf je op hoe je wilt lassen. Daarmee wordt een proefstuk gelast en getest.', 'First you write down how you want to weld. A test piece is then welded and tested.'),
-      P('LMK', 'WPQR', 'De lasmethodekwalificatie is het bewijs dat die test is goedgekeurd.', 'The welding procedure qualification record is the proof that this test was approved.'),
-      P('LMB', 'WPS', 'De lasmethodebeschrijving volgt uit dat bewijs. Zij is het recept op de werkplek.', 'The welding procedure specification follows from that proof. It is the recipe at the station.'),
-      P('Lasser', 'Welder', 'Het lascertificaat hoort bij de persoon. Het staat los van het papier over de lasmethode.', 'The welder certificate belongs to the person. It is separate from the procedure paperwork.'),
+      P('pLMB en proefstuk', 'pWPS and test piece', 'Je schrijft op hoe je wilt lassen. Het proefstuk wordt gelast en getest.', 'You write how you want to weld. The test piece is welded and tested.'),
+      P('LMK', 'WPQR', 'Dit is het bewijs dat die test is goedgekeurd.', 'This is the proof that the test was approved.'),
+      P('LMB', 'WPS', 'Dit is het recept op de werkplek.', 'This is the recipe at the station.'),
+      P('Lasser', 'Welder', 'Het lascertificaat hoort bij de persoon, niet bij de methode.', 'The welder certificate belongs to the person, not the procedure.'),
     ],
-    work: L('Wijs op de vloer een las aan en vraag de lascoördinator om de papieren: de LMB, de LMK erachter en het certificaat van wie hem maakte.', 'Point at a weld on the floor and ask the welding coordinator for the papers: the WPS, the WPQR behind it and the certificate of whoever made it.'),
+    work: L('Wijs op de vloer een las aan en vraag de lascoördinator om de LMB, de LMK en het certificaat van de lasser.', 'Point at a weld and ask the welding coordinator for the WPS, the WPQR and the welder certificate.'),
   },
 
   // The order of the series (measured in stagnant seawater): https://en.wikipedia.org/wiki/Galvanic_series
@@ -43,11 +43,11 @@ export default {
       steps: [{ label: L('aluminium', 'aluminium') }, { label: L('staal', 'steel') }, { label: L('roestvast staal, koolstofvezel', 'stainless steel, carbon fibre') }],
     },
     parts: [
-      P('De trap', 'The stair', 'Hoe hoger de trede, hoe edeler het materiaal. Onderaan staat het minst edele.', 'The higher the step, the nobler the material. The least noble stands at the bottom.'),
-      P('Wie lost op', 'Which dissolves', 'Raken twee ervan elkaar in het nat, dan lost het onderste van die twee op.', 'When two of them touch in the wet, the lower one of the two dissolves.'),
-      P('Afstand', 'Distance', 'Hoe verder de twee op de trap uit elkaar staan, hoe sterker de aantasting.', 'The further apart the two stand on the stair, the stronger the attack.'),
-      P('Koolstofvezel', 'Carbon fibre', 'Bovenaan staat: roestvast staal, koolstofvezel. Die vezel is geen metaal, maar geleidt wel stroom.', 'At the top: stainless steel, carbon fibre. The fibre is no metal, but it conducts electricity.'),
+      P('De trap', 'The stair', 'Hoe hoger de trede, hoe edeler het materiaal.', 'The higher the step, the nobler the material.'),
+      P('Wie lost op', 'Which dissolves', 'Raken twee materialen elkaar in het nat, dan lost het onderste op.', 'When two materials touch in the wet, the lower one dissolves.'),
+      P('Afstand', 'Distance', 'Hoe verder die twee uit elkaar staan, hoe sterker de aantasting is.', 'The further apart the two stand, the stronger the attack is.'),
+      P('Koolstofvezel', 'Carbon fibre', 'Bovenaan staat: roestvast staal, koolstofvezel. Die vezel geleidt ook stroom.', 'At the top you read: stainless steel, carbon fibre. The fibre conducts too.'),
     ],
-    work: L('Een ontwerper schroeft een beugel van roestvast staal op een stalen frame in een spoelruimte. Zoek beide op de trap en vraag welk onderdeel gevaar loopt.', 'A designer screws a stainless steel bracket onto a steel frame in a wash-down room. Find both on the stair and ask which part is at risk.'),
+    work: L('Een beugel van roestvast staal zit op een stalen frame in een spoelruimte. Vraag welk onderdeel gevaar loopt.', 'A stainless steel bracket sits on a steel frame in a wash-down room. Ask which part is at risk.'),
   },
 };
