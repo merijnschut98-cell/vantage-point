@@ -695,10 +695,10 @@ export default {
           kind: 'match',
           q: 'A factory wants a bigger hole in a bracket. That takes four steps. What happens in which step?',
           pairs: [
-            ['Request', 'A fitter writes down that the bolt is too tight'],
+            ['Request', 'A fitter writes down that the bolt fits too tightly'],
             ['Assessment', 'A team counts how many old brackets are left'],
             ['Approval', 'It is decided: the bigger hole applies from 1 March'],
-            ['New revision', 'Rev C is in the system and rev B has expired'],
+            ['New revision', 'Rev C is in the system and rev B has been withdrawn'],
           ],
           why: 'The request is often called an ECR and the approval an ECN. The stock counts before the decision, as old brackets cost money when they may no longer be used. The drawing is released after the approval. Otherwise someone builds something nobody has approved.',
         },
@@ -2630,8 +2630,8 @@ export default {
           pairs: [
             ['P', 'The oven is suddenly far too cold and the valve opens a good way at once'],
             ['I', 'The oven stays a little too cold and the valve slowly opens further'],
-            ['D', 'The oven heats up very fast and the valve already closes a bit'],
-            ['Anti-windup', 'The valve was fully open for long, and yet the oven does not overshoot far'],
+            ['D', 'The oven is still too cold but heats up very fast, and the valve starts to close early'],
+            ['Anti-windup', 'The valve was fully open for a long time, and yet the oven does not overshoot far'],
           ],
           why: 'P looks at now: a big error gives a big step. I adds up what has been and keeps pushing, even with a small error. D watches the speed and brakes ahead. Anti-windup stops the adding up of I while the valve can go no further.',
         },
@@ -2825,7 +2825,7 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'An engineer opens a valve 10% further and writes down what the temperature does. After 30 seconds it starts to rise. Another 2 minutes later 63% of the rise has been made. In the end the temperature is 5% higher. Which value belongs to each term?',
+          q: 'An engineer opens a valve 10% further and writes down what the temperature does. After 30 seconds it starts to rise. Another 2 minutes later 63% of the rise has been made. In the end the temperature is higher by 5% of the measuring range. Which value belongs to each term?',
           pairs: [
             ['Process gain', '0.5'],
             ['Dead time', '30 seconds'],

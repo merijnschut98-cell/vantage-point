@@ -2325,15 +2325,15 @@ export default {
           why: 'Each cycle now does 0.8 × 0.8 × 0.8, so about half, of the damage. So a small improvement in the design brings a lot. The other way round too: 20% more swing costs you more than a third of the life.',
         },
         {
-          q: 'A part stands 1 million small stress swings, but just 10,000 large ones. This year it had 200,000 small and 5,000 large ones. Which kind used up most of its life?',
+          q: 'A part can take 1 million small stress swings, but just 10,000 large ones. This year it had 200,000 small and 5,000 large ones. Which of the two kinds used up more of its life?',
           hint: 'For each kind, see which share is already used of what the part can stand.',
           options: [
             'The small ones, as there were forty times as many',
             'Both the same, as many small ones equal a few large ones',
             'The large ones, as small swings use up nothing',
-            'The large ones, as half of those are used and a fifth of the small',
+            'The large ones, as they used up half and the small ones a fifth',
           ],
-          answer: 'The large ones, as half of those are used and a fifth of the small',
+          answer: 'The large ones, as they used up half and the small ones a fifth',
           why: '5,000 of the 10,000 large ones is half. 200,000 of the 1 million small ones is a fifth. Together that is 70%, and at 100% you expect a break. This is called Miner’s rule. So small swings do count, but it is their share that matters, not their number.',
         },
         {
@@ -2350,12 +2350,12 @@ export default {
         {
           q: 'An engineer uses Miner’s rule to add up how much of the life all vibrations together use. At the end of the planned time he arrives at 90%. He says: “Below 100, so it will hold.” What is the best answer?',
           options: [
-            '“That is tight, as this sum can be well off.”',
+            '“That is cutting it close, as this sum can be far out.”',
             '“That is right, as 10% of the life is still left.”',
-            '“That is too strict, as below 100% there is no damage.”',
+            '“That is right, as below 100% there is no damage.”',
             '“That is wrong, as the heaviest load sets the life.”',
           ],
-          answer: '“That is tight, as this sum can be well off.”',
+          answer: '“That is cutting it close, as this sum can be far out.”',
           why: 'The rule is rough. In tests some parts broke at a sum of 30%, and others not until 300%. The order of the loads matters too, and that is not in the sum. So the last 10% is no real margin. That is why some designers plan up to 50%, or work with extra safety on the stress.',
         },
         {

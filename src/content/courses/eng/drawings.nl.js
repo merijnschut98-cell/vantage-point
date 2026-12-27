@@ -2631,7 +2631,7 @@ export default {
           pairs: [
             ['P', 'De oven is ineens veel te koud en de klep gaat meteen een flink stuk open'],
             ['I', 'De oven blijft een klein beetje te koud en de klep gaat langzaam verder open'],
-            ['D', 'De oven warmt heel snel op en de klep gaat alvast wat dicht'],
+            ['D', 'De oven is nog te koud maar warmt heel snel op, en de klep gaat alvast wat dicht'],
             ['Anti-windup', 'De klep stond lang helemaal open, en toch schiet de oven niet ver door'],
           ],
           why: 'P kijkt naar nu: een grote afwijking geeft een grote stap. I telt op wat geweest is en duwt door, ook bij een kleine afwijking. D let op de snelheid en remt vooruit. Anti-windup stopt het optellen van I zolang de klep niet verder kan.',
@@ -2826,7 +2826,7 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Een engineer zet een klep 10% verder open en schrijft op wat de temperatuur doet. Na 30 seconden begint die te stijgen. Nog eens 2 minuten later is 63% van de stijging gehaald. Uiteindelijk is de temperatuur 5% hoger. Welke waarde hoort bij elk begrip?',
+          q: 'Een engineer zet een klep 10% verder open en schrijft op wat de temperatuur doet. Na 30 seconden begint die te stijgen. Nog eens 2 minuten later is 63% van de stijging gehaald. Uiteindelijk is de temperatuur 5% van het meetbereik hoger. Welke waarde hoort bij elk begrip?',
           pairs: [
             ['Procesversterking', '0,5'],
             ['Dode tijd', '30 seconden'],

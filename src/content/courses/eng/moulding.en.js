@@ -3265,7 +3265,7 @@ export default {
           why: 'The Cpk measures the distance to the nearest limit in three standard deviations. At 1.0 the limit is at that distance, with no reserve.',
         },
         {
-          q: 'A factory has validated its moulding process. The press was installed well and calibrated, and three normal production runs gave good parts. Later the holding pressure drops a little, still within the allowed limit, and yet there is scrap. Which step was probably skipped?',
+          q: 'A factory has validated its injection moulding process. The press was installed well and calibrated, and three normal production runs gave good parts. Later the holding pressure drops a little, still within the allowed limit, and yet there is scrap. Which step was probably skipped?',
           options: [
             'IQ, the check of the installation',
             'OQ, the trial at high and low settings',

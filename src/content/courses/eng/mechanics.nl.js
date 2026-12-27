@@ -2330,15 +2330,15 @@ export default {
           why: 'Elke wisseling doet nu 0,8 × 0,8 × 0,8, dus ongeveer de helft, van de schade. Een kleine verbetering in het ontwerp levert dus veel op. Andersom ook: 20% meer schommeling kost je meer dan een derde van de levensduur.',
         },
         {
-          q: 'Een onderdeel houdt 1 miljoen kleine schommelingen vol, maar slechts 10.000 grote. Dit jaar kreeg het er 200.000 kleine en 5.000 grote. Welke soort heeft het meeste van de levensduur opgemaakt?',
+          q: 'Een onderdeel kan 1 miljoen kleine wisselingen in belasting aan, maar slechts 10.000 grote. Dit jaar kreeg het er 200.000 kleine en 5.000 grote. Welke van de twee soorten heeft het meest van de levensduur opgemaakt?',
           hint: 'Kijk per soort welk deel al gebruikt is van wat het onderdeel volhoudt.',
           options: [
             'De kleine, want daarvan waren er veertig keer zoveel',
             'Allebei evenveel, want veel kleine wegen op tegen weinig grote',
-            'De grote, want kleine schommelingen maken niets op',
-            'De grote, want daarvan is de helft op en van de kleine een vijfde',
+            'De grote, want kleine wisselingen maken niets op',
+            'De grote, want die maakten de helft op en de kleine een vijfde',
           ],
-          answer: 'De grote, want daarvan is de helft op en van de kleine een vijfde',
+          answer: 'De grote, want die maakten de helft op en de kleine een vijfde',
           why: '5.000 van de 10.000 grote is de helft. 200.000 van de 1 miljoen kleine is een vijfde. Samen is dat 70%, en bij 100% verwacht je een breuk. Dit heet de regel van Miner. Kleine schommelingen tellen dus wel mee, maar het gaat om hun deel, niet om hun aantal.',
         },
         {
@@ -2357,7 +2357,7 @@ export default {
           options: [
             '“Dat is krap, want deze som kan er flink naast zitten.”',
             '“Dat klopt, want er is nog 10% van de levensduur over.”',
-            '“Dat is te streng, want onder de 100% is er geen schade.”',
+            '“Dat klopt, want onder de 100% is er geen schade.”',
             '“Dat klopt niet, want de zwaarste last bepaalt de levensduur.”',
           ],
           answer: '“Dat is krap, want deze som kan er flink naast zitten.”',

@@ -3266,7 +3266,7 @@ export default {
           why: 'De Cpk meet de afstand tot de dichtstbijzijnde grens in drie standaardafwijkingen. Bij 1,0 ligt de grens op die afstand, zonder reserve.',
         },
         {
-          q: 'Een fabriek heeft haar spuitgietproces gevalideerd. De pers stond goed en was gekalibreerd, en drie gewone productieruns gaven goede producten. Later zakt de nadruk een beetje, nog binnen de toegestane grens, en toch is er afkeur. Welke stap is waarschijnlijk overgeslagen?',
+          q: 'Een fabriek heeft haar spuitgietproces gevalideerd. De pers stond goed en was gekalibreerd, en drie gewone productieruns gaven goede producten. Later zakt de nadruk (de druk na het vullen) een beetje, nog binnen de toegestane grens, en toch is er afkeur. Welke stap is waarschijnlijk overgeslagen?',
           options: [
             'IQ, de controle van de installatie',
             'OQ, de proef met hoge en lage instellingen',
