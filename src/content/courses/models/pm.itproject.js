@@ -40,7 +40,7 @@ export default {
     parts: [
       P('De vijf stappen', 'The five steps', 'Dit is het hele proces, van de order tot de factuur.', 'This is the whole process, from the order to the invoice.'),
       P('Dun maar compleet', 'Thin but complete', 'Elke stap doet alleen het nodigste en sluit aan op de volgende: de order komt aan.', 'Every step does only what is needed and connects to the next: the order gets through.'),
-      P('Helft van elke stap', 'Half of every step', 'Meer gebouwd, maar met gaten: de order blijft steken. Niemand kan ermee werken.', 'More is built, but with holes: the order gets stuck. Nobody can work with it.'),
+      P('Helft van elke stap', 'Half of every step', 'Hier is meer gebouwd, maar met gaten: de order blijft steken. Niemand kan ermee werken.', 'More is built, but with holes: the order gets stuck. Nobody can work with it.'),
     ],
     work: L('Begin met één product op één lijn. Dat ene product gaat wel door alle vijf de stappen. De andere producten komen later.', 'Start with one product on one line. That one product does go through all five steps. The other products come later.'),
   },
@@ -82,8 +82,8 @@ export default {
       first: L('eerst vooraf', 'first, in advance'), then: L('dan per leverancier', 'then per vendor'),
     },
     parts: [
-      P('Gewicht', 'Weight', 'Hoe zwaar een criterium telt, samen 100%. Dit vul je eerst vooraf in.', 'How much a criterion counts, 100% together. You fill this in first, in advance.'),
-      P('Score', 'Score', 'Dan per leverancier een cijfer van 1 tot 5 voor wat die laat zien.', 'Then per vendor a mark from 1 to 5 for what it shows.'),
+      P('Gewicht', 'Weight', 'Hoe zwaar een criterium telt, samen 100%. Dit leg je eerst vooraf vast.', 'How much a criterion counts, 100% together. You fix this first, in advance.'),
+      P('Score', 'Score', 'Dan per leverancier: een cijfer van 1 tot 5 voor wat die laat zien.', 'Then per vendor you give a mark from 1 to 5 for what it shows.'),
       P('Punten', 'Points', 'Score maal gewicht. De punten tel je op tot één totaal per leverancier.', 'Score times weight. You add up the points to one total per vendor.'),
     ],
     work: L('Scoort deze leverancier op functionele fit een 4 in plaats van een 3, dan komt er 0,35 bij. Het totaal gaat van 3,45 naar 3,80.', 'If this vendor scores 4 instead of 3 on functional fit, 0.35 is added. The total goes from 3.45 to 3.80.'),
@@ -100,7 +100,7 @@ export default {
     },
     parts: [
       P('Longlist', 'Longlist', 'Alle namen die uit het marktonderzoek komen, meestal acht tot tien.', 'All the names that come out of market research, usually eight to ten.'),
-      P('RFI', 'RFI', 'Request for information: een korte vragenlijst. Wie niet passen, vallen af.', 'Request for information: a short questionnaire. Those who do not fit drop out.'),
+      P('RFI', 'RFI', 'Request for information: een korte vragenlijst. De namen die niet passen, vallen af.', 'Request for information: a short questionnaire. Those who do not fit drop out.'),
       P('Shortlist en RFP', 'Shortlist and RFP', 'Alleen de laatste paar sturen een voorstel en een prijs. Daarna volgt de keuze.', 'Only the last few send a proposal and a price. Then comes the choice.'),
     ],
     work: L('Voor een nieuwe cateraar vind je negen bedrijven. Zes kunnen geen 200 lunches per dag leveren. De drie andere vraag je om een voorstel.', 'For a new caterer you find nine firms. Six cannot deliver 200 lunches a day. You ask the other three for a proposal.'),
@@ -114,7 +114,7 @@ export default {
     by: L('Bekend gemaakt door Gartner, 1987. De ijsberg is ons plaatje', 'Made well known by Gartner, 1987. The iceberg is our picture'),
     alt: L('Een ijsberg. Boven water het abonnement. Onder water de partner, je eigen uren en de kosten van vertrekken.', 'An iceberg. Above water the subscription. Under water the partner, your own hours and the cost of leaving.'),
     draw: {
-      above: { label: L('Abonnement', 'Subscription'), note: L('of licentie', 'or licence') },
+      above: { label: L('Abonnement', 'Subscription'), note: L('of de licentie', 'or licence') },
       below: [
         { label: L('Implementatiepartner', 'Implementation partner'), note: L('en koppelingen', 'and interfaces') },
         { label: L('Eigen uren', 'Own hours'), note: L('en backfill', 'and backfill') },
@@ -123,8 +123,8 @@ export default {
       over: L('zichtbaar', 'visible'), under: L('vijf jaar', 'five years'),
     },
     parts: [
-      P('Boven water', 'Above water', 'Zichtbaar: het abonnement of licentie voor de software zelf, groot in de offerte.', 'Visible: the subscription or licence for the software itself, large in the quote.'),
-      P('Onder water', 'Under water', 'Zelf opzoeken: inrichten en koppelingen, eigen uren en backfill, en later data meenemen.', 'Look these up: set-up and interfaces, own hours and backfill, and later taking data out.'),
+      P('Boven water', 'Above water', 'Zichtbaar is het abonnement of de licentie voor de software zelf, groot in de offerte.', 'What is visible is the subscription or licence for the software itself, large in the quote.'),
+      P('Onder water', 'Under water', 'Dit moet je zelf opzoeken: inrichten en koppelingen, eigen uren en backfill, en later data meenemen.', 'You have to look these up: set-up and interfaces, own hours and backfill, and later taking data out.'),
       P('Vijf jaar', 'Five years', 'Je telt alles over dezelfde periode op, zodat twee keuzes te vergelijken zijn.', 'You add everything up over the same period, so that two choices can be compared.'),
     ],
     work: L('Een roostersysteem kost €3.000 per jaar. Met €8.000 voor inrichten en €5.000 aan vervanging van eigen mensen is het over vijf jaar €28.000.', 'A roster system costs €3,000 a year. With €8,000 for set-up and €5,000 to cover your own people it is €28,000 over five years.'),
@@ -160,7 +160,7 @@ export default {
       build: L('inrichten', 'set up'), ask: L('gevraagd', 'asked'), check: L('getest', 'tested'),
     },
     parts: [
-      P('Linkerbeen', 'Left leg', 'Wat de gebruiker nodig heeft, het hele proces, de configuratie: steeds preciezer, dan inrichten.', 'What the user needs, the whole process, the configuration: ever more precise, then set up.'),
+      P('Linkerbeen', 'Left leg', 'Eerst wat de gebruiker nodig heeft, dan het hele proces, dan de configuratie. Daarna kun je inrichten.', 'First what the user needs, then the whole process, then the configuration. After that you can set up.'),
       P('Rechterbeen', 'Right leg', 'Van beneden naar boven test je steeds een groter geheel.', 'From bottom to top you test a bigger whole each time.'),
       P('Stippellijn', 'Dotted line', 'Elke test hoort bij wat op dezelfde hoogte gevraagd is. Daartegen beoordeel je de uitkomst.', 'Each test belongs to what was asked at the same height. You judge the result against that.'),
     ],
@@ -196,7 +196,7 @@ export default {
     },
     parts: [
       P('Freeze', 'Freeze', 'Vanaf hier boekt niemand meer in het oude systeem.', 'From here nobody books in the old system any more.'),
-      P('Point of no return', 'Point of no return', 'Tot hier geldt: terug kan nog. Daarna zet je het oude systeem niet meer terug.', 'Up to here you can still go back. After it you no longer restore the old system.'),
+      P('Point of no return', 'Point of no return', 'Tot dit moment zeg je: terug kan nog. Daarna zet je het oude systeem niet meer terug.', 'Up to here you can still go back. After it you no longer restore the old system.'),
       P('Terugzetten', 'Restore', 'Dit duurt zelf ook uren. Die trek je van maandagochtend af, met wat ruimte erbij.', 'This takes hours too. You count them back from Monday morning, with some room to spare.'),
     ],
     work: L('Hier zegt de sponsor uiterlijk zondag om 14:00 ja of nee. Bij nee staat het oude systeem om 22:00 weer klaar, 8 uur voor de eerste ploeg.', 'Here the sponsor says yes or no by Sunday 14:00 at the latest. On a no, the old system is back at 22:00, 8 h before the first shift.'),

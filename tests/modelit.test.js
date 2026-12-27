@@ -39,6 +39,7 @@ test('every drawing: plain safe nodes, within the height, the same every time, w
       assert.match(n.tag, /^(path|line|polygon|rect|circle|ellipse|text)$/);
       assert.ok(!Object.keys(n.attrs).some((k) => k === 'style' || k === 'href' || k === 'fill' || k === 'stroke' || k.startsWith('on')), shape);
       assert.doesNotMatch(Object.values(n.attrs).join(' '), /NaN|undefined|Infinity/, shape);
+      if (n.tag === 'path' && !/^mc-(cell|zone)/.test(n.attrs.class)) assert.match(css, new RegExp(`\\.${n.attrs.class}[^{]*\\{[^}]*fill: none`), `${shape}: an open path in ${n.attrs.class} would be filled black`);
       for (const c of n.attrs.class.split(' ')) assert.match(css, new RegExp(`\\.${c}[ ,{]`), `${shape} ${c}`);
     }
   }
@@ -105,6 +106,10 @@ test('point of no return: restoring ends before the first shift, on one scale of
   assert.ok(texts('lastway').some((t) => t.includes('8 uur')), 'restore');
   assert.ok(texts('lastway').some((t) => t.includes('8 uur over')), 'spare');
   for (const t of ['20:00', '14:00', '06:00']) assert.ok(texts('lastway').includes(t), t);
+  const [box] = ofClass(nodes('lastway'), 'mc-ext', 'rect');
+  const [still, after] = ['mc-go', 'mc-wait'].map((c) => ofClass(nodes('lastway'), c, 'rect')[0].attrs);
+  close(Number(box.attrs.height), Number(still.height) * 8 / 42); // the box is as long as the hours it takes
+  close(Number(box.attrs.y), Number(after.y));
   refused('lastway', { restore: 20 }, /before the first shift/);
 });
 

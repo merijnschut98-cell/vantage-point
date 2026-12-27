@@ -137,9 +137,9 @@ export function golive(m, L) {
 // The V: what was asked on the left, from whole to detail; the test of each at the same height on the right.
 export function vee(m, L) {
   need(m.left.length === 3 && m.right.length === 3, 'three asks and three tests');
-  const [w, h, pitch] = [106, 58, 76];
+  const [w, h, pitch] = [100, 58, 76];
   const out = [...bold(2, 12, `${L(m.ask)} ↓`, { anchor: 'start', width: 130, cls: 'mc-m' }), ...bold(298, 12, `↑ ${L(m.check)}`, { anchor: 'end', width: 130, cls: 'mc-m' })];
-  const at = (i) => [2 + i * 20, 192 - i * 20];
+  const at = (i) => [2 + i * 18, 198 - i * 18];
   [m.left, m.right].forEach((list, side) => list.forEach((s, i) => {
     const x = at(i)[side];
     const y = 28 + i * pitch;
@@ -152,7 +152,7 @@ export function vee(m, L) {
   }
   const y = 28 + 3 * pitch;
   out.push(rect(97, y, 106, 40, 'mc-ext-solid', 6), ...bold(150, y + 20, L(m.build), { width: 100 }));
-  out.push(path(`M${2 + 40 + 20} ${y - 14}L93 ${y + 20}M${192 - 40 + 40} ${y - 14}L207 ${y + 20}`, 'mc-link'));
+  out.push(path(`M88 ${y - 18}L118 ${y}M212 ${y - 18}L182 ${y}`, 'mc-link'));
   return [out, y + 42];
 }
 
@@ -183,7 +183,7 @@ export function lastway(m, L) {
   need(m.freeze < m.ponr && m.restore > 0, 'first the freeze, then the point of no return');
   need(m.ponr + m.restore <= m.shift, 'restoring ends before the first shift');
   need(m.days.length === 3, 'a day for the freeze, the point of no return and the first shift');
-  const [y0, unit] = [30, 3.2];
+  const [y0, unit] = [30, 4.6];
   const from = m.freeze - 2;
   const Y = (h) => y0 + (h - from) * unit;
   const clock = (h, i) => `${L(m.days[i])} ${String(h % 24).padStart(2, '0')}:00`;
@@ -195,8 +195,8 @@ export function lastway(m, L) {
     out.push(...small(46, Y(h), clock(h, i), { anchor: 'end', width: 46, cls: i === 1 ? 'mc-b' : 'mc-m' }));
   });
   out.push(...text(82, Y((m.freeze + m.ponr) / 2), L(m.back), { anchor: 'start', width: 200 }));
-  out.push(rect(82, Y(m.ponr) + 16, 34, Y(end) - Y(m.ponr) - 16, 'mc-ext', 4));
-  out.push(...small(124, (Y(m.ponr) + Y(end)) / 2 + 8, `${L(m.restoreName)}: ${m.restore} ${L(m.hours)}`, { anchor: 'start', width: 170 }));
+  out.push(rect(72, Y(m.ponr), 8, Y(end) - Y(m.ponr), 'mc-ext', 3));
+  out.push(...small(86, (Y(m.ponr) + Y(end)) / 2 + 6, `${L(m.restoreName)}: ${m.restore} ${L(m.hours)}`, { anchor: 'start', width: 170 }));
   out.push(...small(82, (Y(end) + Y(m.shift)) / 2, `${m.shift - end} ${L(m.hours)} ${L(m.spare)}`, { anchor: 'start', width: 200, cls: 'mc-b' }));
   return [out, r1(Y(m.shift) + 24)];
 }
@@ -244,10 +244,10 @@ export function setbased(m, L) {
     out.push(line(4, y, x1, y, i === pick ? 'mc-arc' : 'mc-stop'), dot(4, y, 4, 'mc-dot-on'));
     out.push(...text(8, y - 14, `${L(m.option)} ${'ABC'[i]}`, { anchor: 'start', width: 110 }));
     if (k < 0) out.push(arrow(296, y, 1, 0, 'mc-head', 13));
-    else out.push(path(`M${x1 - 7} ${y - 7}l14 14M${x1 + 7} ${y - 7}l-14 14`, 'mc-stop'), ...small(x1 + 12, y - 14, L(m.drop), { anchor: 'start', width: 70, cls: 'mc-m' }));
+    else out.push(path(`M${x1 - 7} ${y - 7}l14 14M${x1 + 7} ${y - 7}l-14 14`, 'mc-run'), ...small(x1 + 12, y - 14, L(m.drop), { anchor: 'start', width: 70, cls: 'mc-m' }));
   });
-  const y = y0 + 2 * pitch + 50;
-  out.push(...bold(296, y0 + pick * pitch + 20, L(m.pick), { anchor: 'end', width: 140 }));
+  const y = y0 + 2 * pitch + 36;
+  out.push(...bold(298, y0 + pick * pitch - 26, L(m.pick), { anchor: 'end', width: 72 }));
   return [out, y];
 }
 
@@ -261,9 +261,9 @@ export function waterfall(m, L) {
   out.push(path('M174 36H206V96', 'mc-arc'), arrow(206, 108, 0, 1, 'mc-head', 12));
   out.push(path('M237 142H269V202', 'mc-arc'), arrow(269, 214, 0, 1, 'mc-head', 12));
   out.push(path('M63 142H24V84', 'mc-lost'), arrow(24, 72, 0, -1, 'mc-head-m', 10));
-  out.push(path('M17 98l14 14M31 98l-14 14', 'mc-stop'));
-  out.push(...text(2, 306, L(m.lost), { anchor: 'start', width: 292, cls: 'mc-b' }));
-  return [out, 330];
+  out.push(path('M17 98l14 14M31 98l-14 14', 'mc-run'));
+  out.push(...text(2, 200, L(m.lost), { anchor: 'start', width: 118, cls: 'mc-b' }));
+  return [out, 284];
 }
 
 // Conway: the talk between three departments, and the three parts of the system they make, in the same pattern.
@@ -279,7 +279,7 @@ export function mirror(m, L) {
   out.push(...small(97, 94, L(m.much), { width: 100 }), ...small(203, 94, L(m.little), { width: 100 }));
   out.push(line(2, 125, 298, 125, 'mc-thin'));
   row(160, m.part, m.system);
-  out.push(line(86, 183, 108, 183, 'mc-arc'), path('M203 154l-6 12 12 10-12 12 12 10-6 14', 'mc-stop'));
+  out.push(line(86, 183, 108, 183, 'mc-arc'), path('M203 154l-6 12 12 10-12 12 12 10-6 14', 'mc-run'));
   out.push(...bold(203, 228, L(m.seam), { width: 80 }));
   return [out, 244];
 }
@@ -294,11 +294,12 @@ export function horizons(m, L) {
     return path(pathOf(pts), cls);
   };
   const out = [line(2, base, 296, base, 'mc-axis'), arrow(299, base, 1, 0, 'mc-head-m', 9)];
-  out.push(hill(70, 150, 40, 'mc-curve'), hill(160, 108, 40, 'mc-dash'), hill(246, 66, 36, 'mc-twig'), path('M6 120C40 140 62 180 96 210', 'mc-lost'));
-  const marks = [[70, 150, 'mc-dot-on'], [160, 108, 'mc-head-on'], [246, 66, 'mc-head-m']];
-  marks.forEach(([x, high, cls], i) => out.push(dot(x, base - high, 11, cls), ...bold(x, base - high, String(i + 1), { cls: 'mc-on' })));
+  out.push(hill(70, 150, 40, 'mc-curve'), hill(160, 108, 40, 'mc-dash'), hill(246, 66, 36, 'mc-frame'), path('M6 120C40 140 62 180 96 210', 'mc-lost'));
+  const marks = [[70, 150, 'mc-dot-on'], [160, 108, 'mc-head-on'], [246, 66, 'mc-gap']];
+  const mark = (x, y, i) => [dot(x, y, 11, marks[i][2]), ...(i < 2 ? [] : [dot(x, y, 11, 'mc-frame')]), ...bold(x, y, String(i + 1), { cls: i < 2 ? 'mc-on' : '' })];
+  marks.forEach(([x, high], i) => out.push(...mark(x, base - high, i)));
   out.push(...small(2, base + 16, L(m.now), { anchor: 'start', width: 90, cls: 'mc-m' }), ...small(296, base + 16, `${L(m.time)} →`, { anchor: 'end', width: 90, cls: 'mc-m' }));
-  m.hills.forEach((h, i) => out.push(dot(13, 252 + i * 26, 11, marks[i][2]), ...bold(13, 252 + i * 26, String(i + 1), { cls: 'mc-on' }), ...text(32, 252 + i * 26, L(h), { anchor: 'start', width: 260 })));
+  m.hills.forEach((h, i) => out.push(...mark(13, 252 + i * 26, i), ...text(32, 252 + i * 26, L(h), { anchor: 'start', width: 260 })));
   out.push(path('M4 330H24', 'mc-lost'), ...text(32, 330, L(m.old), { anchor: 'start', width: 260 }));
   return [out, 342];
 }

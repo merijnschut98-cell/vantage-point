@@ -17,8 +17,8 @@ export default {
       cod: L('kosten van uitstel', 'cost of delay'), size: L('grootte', 'size'), first: L('eerst', 'first'),
     },
     parts: [
-      P('Kosten van uitstel', 'Cost of delay', 'De gekleurde balk telt drie punten op. Hoe langer, hoe meer wachten kost.', 'The coloured bar adds up three scores. The longer it is, the more waiting costs.'),
-      P('Grootte', 'Size', 'De donkere balk is hoeveel werk het is, ook in punten.', 'The dark bar is how much work it is, also in points.'),
+      P('Kosten van uitstel', 'Cost of delay', 'De bovenste balk telt drie punten op. Hoe langer, hoe meer wachten kost.', 'The upper bar adds up three scores. The longer it is, the more waiting costs.'),
+      P('Grootte', 'Size', 'De onderste balk is hoeveel werk het is, ook in punten.', 'The lower bar is how much work it is, also in points.'),
       P('De uitkomst', 'The result', 'Deel het eerste door het tweede. De hoogste uitkomst komt vooraan in de rij.', 'Divide the first by the second. The highest result goes to the front of the queue.'),
     ],
     work: L('Wachten kost bij Feature A meer dan bij Feature B, maar A is drie keer zo groot. Daarom doe je B eerst.', 'Waiting costs more for Feature A than for Feature B, but A is three times as big. So you do B first.'),
@@ -38,9 +38,9 @@ export default {
       line: [[2, 4], [34, 9], [66, 30], [96, 92]],
     },
     parts: [
-      P('Ontwerp', 'Design', 'Er is alleen een tekening. De kosten van een wijziging zijn een paar uur.', 'Only a drawing exists. The cost of a change is a few hours.'),
-      P('Typetest', 'Type test', 'Hoe ver het werk is, telt: er is iets beproefd, en een deel moet opnieuw.', 'How far the work is matters: something was tried, and part must be redone.'),
-      P('Uitrol', 'Roll-out', 'Het ding staat op veel plekken. Iemand moet ze allemaal langs.', 'The thing stands in many places. Someone has to visit all of them.'),
+      P('Ontwerp', 'Design', 'Hoe ver het werk is, bepaalt de prijs. Nu is er alleen een tekening: een paar uur werk.', 'How far the work is sets the price. Now there is only a drawing: hours of work.'),
+      P('Typetest', 'Type test', 'Er is al iets gebouwd en beproefd. Een deel van dat werk moet opnieuw.', 'Something has been built and tried. Part of that work has to be done again.'),
+      P('Uitrol', 'Roll-out', 'De kosten van een wijziging zijn nu hoog: het ding staat op veel plekken.', 'The cost of a change is high now: the thing stands in many places.'),
     ],
     work: L('Een stopcontact verplaatsen op de tekening van een keuken is zo gedaan. Na het tegelen moet de wand open.', 'Moving a socket on the drawing of a kitchen is done in a moment. After tiling, the wall has to be opened.'),
   },
