@@ -98,7 +98,7 @@ test('pinch: the composite curves come exactly ΔTmin apart at one spot, and the
 });
 
 test('cubes: drawn to scale, and the numbers follow from edge and factor', () => {
-  const fronts = ofClass(nodes('cubes'), 'mc-node', 'rect');
+  const fronts = nodes('cubes').filter((n) => n.tag === 'rect');
   assert.equal(fronts.length, 2);
   assert.ok(Math.abs(fronts[1].attrs.width / fronts[0].attrs.width - 4) < 0.02);
   for (const v of ['6 m²', '96 m²', '1 m³', '64 m³', '1,5 m²', '× 16', '× 64']) assert.ok(texts('cubes').includes(v), v);

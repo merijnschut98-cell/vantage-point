@@ -130,7 +130,7 @@ export function massbox(m, L) {
   const out = [rect(96, 36, 108, 150, 'mc-cell'), ...bold(150, 54, L(m.box), { width: 104 })];
   // the part that stays, as a level in the box, to scale with what went in
   const h = (stays / sum(m.in)) * 100;
-  out.push(rect(97, 140, 106, 45, 'mc-bank', 0), rect(97, 140 - h, 106, h, 'mc-node-on', 0), line(97, 140, 203, 140, 'mc-lost'));
+  out.push(rect(97, 140, 106, 45, 'mc-bank mc-line', 0), rect(97, 140 - h, 106, h, 'mc-node-on', 0), line(97, 140, 203, 140, 'mc-lost'));
   out.push(...bold(150, 84, L(m.stays), { width: 104 }), ...text(150, 104, `${n(stays)} kg`, { width: 100 }));
   m.in.forEach((s, i) => {
     const y = 70 + i * 74;
@@ -172,19 +172,19 @@ export function sankey(m, L) {
   need(sum(m.in) === sum(m.out) && sum(m.in) > 0, 'in and out must be equal');
   const k = 180 / sum(m.in);
   const out = [];
-  const band = (x0, y0, x1, y1, h, cls) => poly([[x0, y0], [(x0 + x1) / 2 - 8, y0], [(x0 + x1) / 2 + 8, y1], [x1, y1], [x1 + 10, y1 + h / 2], [x1, y1 + h], [(x0 + x1) / 2 + 8, y1 + h], [(x0 + x1) / 2 - 8, y0 + h], [x0, y0 + h]], cls);
+  const band = (x0, y0, x1, y1, h, cls) => poly([[x0, y0], [x0 + 4, y0], [x1 - 4, y1], [x1, y1], [x1 + 10, y1 + h / 2], [x1, y1 + h], [x1 - 4, y1 + h], [x0 + 4, y0 + h], [x0, y0 + h]], cls);
   let [left, mid] = [12, 40];
   m.in.forEach((s) => {
     const h = s.value * k;
-    out.push(poly([[96, left], [106, left], [122, mid], [136, mid], [136, mid + h], [122, mid + h], [106, left + h], [96, left + h]], 'mc-bank'));
+    out.push(poly([[96, left], [100, left], [134, mid], [136, mid], [136, mid + h], [134, mid + h], [100, left + h], [96, left + h]], 'mc-bank mc-line'));
     out.push(...small(47, left + h / 2, `${L(s.name)} ${s.value}`, { width: 94 }));
     [left, mid] = [left + h + 36, mid + h];
   });
-  out.push(rect(135, 40, 22, 180, 'mc-bank', 0));
+  out.push(rect(135, 40, 22, 180, 'mc-bank mc-line', 0));
   let [from, at] = [40, 4];
   m.out.forEach((s, i) => {
     const h = s.value * k;
-    out.push(band(156, from, 196, at, h, i ? 'mc-bank' : 'mc-node-on'));
+    out.push(band(156, from, 196, at, h, i ? 'mc-bank mc-line' : 'mc-node-on'));
     out.push(...(i ? text : bold)(252, at + h / 2, `${L(s.name)} ${s.value}`, { width: 88 }));
     [from, at] = [from + h, at + h + 24];
   });
@@ -258,7 +258,7 @@ export function cubes(m, L) {
   const s = big / m.factor;
   const cube = (x, y, a) => {
     const d = a * 0.38;
-    return [poly([[x, y], [x + d, y - d], [x + a + d, y - d], [x + a, y]], 'mc-cell'), poly([[x + a, y], [x + a + d, y - d], [x + a + d, y + a - d], [x + a, y + a]], 'mc-bank'), rect(x, y, a, a, 'mc-node', 0)];
+    return [poly([[x, y], [x + d, y - d], [x + a + d, y - d], [x + a, y]], 'mc-gap mc-line'), poly([[x + a, y], [x + a + d, y - d], [x + a + d, y + a - d], [x + a, y + a]], 'mc-bank mc-line'), rect(x, y, a, a, 'mc-gap mc-line', 0)];
   };
   const floor = 204;
   const out = [...cube(16, floor - s, s), ...cube(96, floor - big, big)];
@@ -289,7 +289,7 @@ export function capprofile(m, L) {
   const out = [...small(2, 14, L(m.unit), { width: 120, anchor: 'start', cls: 'mc-m' }), ...bold(X(m.demand), 14, `${L(m.demandName)} ${m.demand}`, { width: 110 })];
   m.stages.forEach((s, i) => {
     const y = 36 + i * 40;
-    const cls = s.cap === low ? 'mc-cell-on' : s.cap === next ? 'mc-ext' : 'mc-bank';
+    const cls = s.cap === low ? 'mc-cell-on' : s.cap === next ? 'mc-ext' : 'mc-bank mc-line';
     out.push(rect(92, y, X(s.cap) - 92, 22, cls, 3), ...(s.cap === low ? bold : text)(2, y + 11, L(s.name), { width: 86, anchor: 'start' }));
     out.push(...text(298, y + 11, String(s.cap), { width: 30, anchor: 'end' }));
   });
