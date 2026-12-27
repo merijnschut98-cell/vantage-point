@@ -39,6 +39,7 @@ export default {
         {
           id: 'rounds',
           title: 'Korte rondes en feedback',
+          model: { id: 'pm.agile.whyagile.rounds', after: 0 },
           teach: [
             'Agile is een verzamelnaam voor werkwijzen die dat anders doen. Je werkt in korte rondes van één tot vier weken, iteraties (iterations). Elke iteratie levert een klein stuk dat echt werkt.\n\nGebruikers proberen het, reageren, en het team past het plan aan. Die cyclus van maken, laten zien en bijsturen heet een feedbacklus. Hoe korter de lus, hoe minder werk je weggooit als je iets verkeerd begreep.',
           ],
@@ -71,6 +72,7 @@ export default {
         {
           id: 'lean',
           title: 'De link met Lean',
+          model: { id: 'pm.agile.whyagile.lean', after: 0 },
           teach: [
             'Voor jou als Lean-consultant voelt dit bekend. Een iteratie lijkt op de PDCA-cyclus (Plan-Do-Check-Act) van Deming: klein proberen, kijken wat het doet, bijsturen. En werkende software laten zien lijkt op naar de gemba gaan, de plek waar het werk gebeurt, in plaats van over het werk te praten.\n\nEen verschil: in de fabriek maak je duizend keer hetzelfde product. Een softwareteam maakt elke keer iets nieuws. Daarom leunt agile minder op standaardwerk en meer op snel leren.',
           ],
@@ -950,6 +952,7 @@ export default {
         {
           id: 'sprint',
           title: 'Scrum en de sprint',
+          model: { id: 'pm.agile.scrumbasics.sprint', after: 1 },
           teach: [
             'Scrum is een raamwerk om in een klein team complexe producten te maken. Het is de bekendste agile werkwijze. De officiële beschrijving is de Scrum Guide van Ken Schwaber en Jeff Sutherland; de huidige versie is van november 2020 en telt zo’n dertien pagina’s.\n\nScrum zegt bewust weinig over hoe je het werk doet. Het geeft een paar vaste rollen, momenten en lijsten, en laat de rest aan het team.',
             'Het werk gebeurt in sprints: vaste periodes van hooguit een maand, vaak twee weken. Een nieuwe sprint begint direct na de vorige.\n\nIn elke sprint maakt het team iets bruikbaars af. Een vaste lengte geeft ritme: elke twee weken weet iedereen wanneer er gepland, getoond en teruggekeken wordt. Te lang is riskant: het doel kan verouderen en problemen blijven langer verborgen.',
@@ -1002,6 +1005,7 @@ export default {
         {
           id: 'factory',
           title: 'In de fabriek en een voorbeeld',
+          model: { id: 'pm.agile.scrumbasics.factory', after: 0 },
           teach: [
             'In de fabriek zie je Scrum vooral bij IT-teams voor MES (het systeem voor orders en productie op de vloer), ERP-aanpassingen, data en machinesoftware.\n\nEen veelgemaakte fout: de IT-manager wordt Product Owner én Scrum Master tegelijk. Dan beslist één persoon wat er gebouwd wordt en bewaakt die persoon ook zelf of het proces gezond is; niemand houdt die persoon een spiegel voor. Vraag: “Wie beslist hier wat er eerst komt, en wie bewaakt hoe we werken?”',
           ],
@@ -1199,6 +1203,7 @@ export default {
         {
           id: 'planning',
           title: 'Sprint Planning',
+          model: { id: 'pm.agile.events.planning', after: 0 },
           teach: [
             'De Sprint Planning opent de sprint. Het hele Scrum Team beantwoordt drie vragen. Waarom is deze sprint waardevol? Daaruit komt het sprintdoel (Sprint Goal). Wat kan er deze sprint af? De Developers kiezen werk van de lijst. Hoe gaan we dat doen? Ze knippen het in stukken van meestal een dag of minder.\n\nDe Developers bepalen hoeveel ze aannemen. De Product Owner zegt wat het belangrijkst is, niet hoeveel erin moet.',
           ],
@@ -1457,6 +1462,7 @@ export default {
         {
           id: 'increment',
           title: 'Increment en Definition of Done',
+          model: { id: 'pm.agile.artefacts.increment', after: 0 },
           teach: [
             'Het Increment is een concreet stuk werkend product dat af is en bijdraagt aan het Product Goal. Er kunnen meerdere increments in één sprint ontstaan, en ze mogen eerder in gebruik.\n\nDe toezegging erbij is de Definition of Done: de gedeelde afspraak wanneer werk echt af is, bijvoorbeeld getest, gedocumenteerd en geïnstalleerd op de testomgeving. Werk dat daar niet aan voldoet, mag niet worden opgeleverd of in de review getoond. Het gaat terug naar de Product Backlog.',
           ],
@@ -1913,6 +1919,7 @@ export default {
         {
           id: 'criteria',
           title: 'Acceptatiecriteria',
+          model: { id: 'pm.agile.stories.criteria', after: 0 },
           teach: [
             'Die controle-afspraken heten acceptatiecriteria: concrete, toetsbare voorwaarden waaraan de story moet voldoen om geaccepteerd te worden.\n\nVoor de stilstand-story: “De keuzelijst toont hooguit 8 oorzaken.” “Kiezen kan met werkhandschoenen aan.” “De keuze staat binnen 1 minuut in het overzicht van de ploegleider.” Zonder zulke criteria weet niemand wanneer de story af is, en begint de discussie pas bij de oplevering.',
           ],
@@ -2169,6 +2176,7 @@ export default {
         {
           id: 'mistakes',
           title: 'Valkuilen en een voorbeeld',
+          model: { id: 'pm.agile.refine.mistakes', after: 0 },
           teach: [
             'Voor jou als Lean-consultant: refinement lijkt op werkvoorbereiding (work preparation) in onderhoud. Een klus die zonder onderdelen en tekening de vloer op gaat, loopt vast; een story zonder criteria ook.\n\nTypische fouten: refinement als lange vergadering met het hele team over items voor over een half jaar; of helemaal geen refinement, zodat de Sprint Planning uren duurt. Vraag: “Zijn de bovenste items op de backlog klaar voor de komende twee sprints?”',
           ],
@@ -2383,6 +2391,7 @@ export default {
         {
           id: 'velocity',
           title: 'Velocity als bandbreedte',
+          model: { id: 'pm.agile.points.velocity', after: 0 },
           teach: [
             'Velocity is het aantal punten dat een team per sprint afmaakt, volgens de Definition of Done. Over meerdere sprints geeft dat een bandbreedte (range) voor hoe veel werk er in de komende sprints past.\n\nGebruik de spreiding, niet één gemiddelde. Een team dat 18 tot 30 punten haalt, plan je niet op 30. Velocity werkt alleen als de punten van hetzelfde team komen en de manier van schatten stabiel blijft.',
           ],

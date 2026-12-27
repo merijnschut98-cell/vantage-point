@@ -1,7 +1,7 @@
 // Pictures of the Formats module (v18 G2, in the pm.formats pass). Plain data, drawn by
 // src/ui/picture.js; every label is { nl, en } and occurs in the text of the lesson
-// that shows it (tests/picture.test.js). Eight static structures: five tables, a tree
-// and a flow. The module has no lesson films, so nothing here replaces one; the lessons
+// that shows it (tests/picture.test.js). Six static structures: five tables and a tree
+// (the arc and the decision rules are model cards, models/pm.formats.js). The module has no lesson films, so nothing here replaces one; the lessons
 // about wording and conversation (brown paper, design, facilitation, interviews, demo)
 // stay text.
 const L = (en, nl) => ({ en, nl });
@@ -46,17 +46,6 @@ export default {
     },
   },
 
-  // pm.formats.workshop: the arc of every session
-  'pm.formats.workshop.arc': {
-    kind: 'flow',
-    steps: [
-      { label: L('Open', 'Openen'), note: L('purpose, rules and a short check-in', 'doel, regels en een korte check-in') },
-      { label: L('Diverge', 'Divergeren'), note: L('collect widely without judging', 'breed verzamelen zonder te oordelen') },
-      { label: L('Converge', 'Convergeren'), note: L('order, choose and work out', 'ordenen, kiezen en uitwerken') },
-      { label: L('Close', 'Afsluiten'), note: L('who does what by when', 'wie doet wat voor wanneer') },
-    ],
-  },
-
   // pm.formats.session: a 30-minute idea session on an online whiteboard
   'pm.formats.session.steps': {
     kind: 'table',
@@ -69,18 +58,6 @@ export default {
       [L('Voting round', 'Stemronde'), L('3', '3')],
       [L('The top three get an owner and a date', 'De top drie krijgen een eigenaar en een datum'), L('5', '5')],
       [L('Closing', 'Afsluiten'), L('2', '2')],
-    ],
-  },
-
-  // pm.formats.decide: the four decision rules
-  'pm.formats.decide.forms': {
-    kind: 'table',
-    head: [L('Decision rule', 'Besluitvorm'), L('Decision', 'Besluit')],
-    rows: [
-      [L('Advice process', 'Adviesbesluit'), L('the owner asks advice from those it affects and those who know, and then decides alone', 'de eigenaar vraagt advies aan wie het raakt en wie er verstand van heeft, en besluit dan zelf')],
-      [L('Consent', 'Consent'), L('nobody has a reasoned objection', 'niemand een beargumenteerd bezwaar heeft')],
-      [L('Majority', 'Meerderheid'), L('more than half choose', 'meer dan de helft kiest')],
-      [L('Consensus', 'Consensus'), L('everyone can live with it', 'iedereen kan ermee leven')],
     ],
   },
 
