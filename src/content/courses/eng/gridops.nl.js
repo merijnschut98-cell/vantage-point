@@ -2041,11 +2041,11 @@ export default {
           why: 'Het net is maar een paar uur per dag vol. Schuift een koelhuis of batterij zijn verbruik naar een ander uur, dan kunnen er in die vijf jaar toch nieuwe klanten bij. Congestie betekent opstopping, net als op de weg. Het grotere station blijft wel nodig.',
         },
         {
-          q: 'Een station dreigde gisteravond te vol te raken. Het team van de netbeheerder had klanten betaald om minder te gebruiken. Toch kwam het station boven zijn grens. Wat kan er mis zijn gegaan? Kies alle juiste antwoorden.',
+          q: 'Een station dreigde gisteravond te vol te raken. De netbeheerder had met klanten afgesproken dat ze tegen betaling minder zouden gebruiken. Toch kwam het station boven zijn grens. Wat kan er mis zijn gegaan? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Er werd van tevoren gerekend op een te rustige avond', 'De klanten kregen hun geld later dan beloofd', 'Het werd onverwacht drukker, en het team stuurde niet bij', 'Er was meer hulp ingekocht dan er nodig was', 'Een klant leverde minder dan hij had toegezegd'],
-          answers: ['Er werd van tevoren gerekend op een te rustige avond', 'Het werd onverwacht drukker, en het team stuurde niet bij', 'Een klant leverde minder dan hij had toegezegd'],
-          why: 'Is de prognose te laag, dan koop je te weinig hulp. Wordt het drukker, dan moet het team dat op de dag zelf zien. En levert een klant niet, dan blijft er een gat. Te veel inkopen kost geld en laat betalen is vervelend, maar het station raakt er niet vol van.',
+          options: ['Er was te weinig minderverbruik ingekocht, door een te lage voorspelling', 'De klanten kregen hun geld later dan beloofd', 'Het werd onverwacht drukker, en het team stuurde niet bij', 'Er was meer minderverbruik ingekocht dan er nodig was', 'Een klant leverde minder dan hij had toegezegd'],
+          answers: ['Er was te weinig minderverbruik ingekocht, door een te lage voorspelling', 'Het werd onverwacht drukker, en het team stuurde niet bij', 'Een klant leverde minder dan hij had toegezegd'],
+          why: 'Is de voorspelling te laag, dan spreek je met te weinig klanten af dat ze minder gebruiken. Wordt het op de dag zelf drukker, dan moet het team dat zien en bijsturen. En levert een klant niet, dan blijft er een gat. Te veel inkopen kost geld en laat betalen is vervelend, maar het station raakt er niet vol van.',
         },
       ],
       practice: [

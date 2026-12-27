@@ -2041,11 +2041,11 @@ export default {
           why: 'The grid is full for only a few hours a day. If a cold store or battery moves its use to another hour, new customers can still join in those five years. Congestion means a jam, as on the road. The bigger station is still needed.',
         },
         {
-          q: 'Last night a station was about to get too full. The grid operator’s team had paid customers to use less. Still the station went over its limit. What can have gone wrong? Choose all the correct answers.',
+          q: 'Last night a station was about to get too full. The grid operator had agreed with customers that they would use less in return for payment. Still the station went over its limit. What could have gone wrong? Choose all the correct answers.',
           kind: 'all',
-          options: ['The evening was expected to be quieter than it was', 'The customers got their money later than promised', 'It got busier than expected, and the team did not adjust', 'More help had been bought than was needed', 'A customer delivered less than it had promised'],
-          answers: ['The evening was expected to be quieter than it was', 'It got busier than expected, and the team did not adjust', 'A customer delivered less than it had promised'],
-          why: 'If the forecast is too low, you buy too little help. If it gets busier, the team has to see that on the day itself. And if a customer does not deliver, a gap remains. Buying too much costs money, and paying late is annoying, but neither makes the station too full.',
+          options: ['Too little reduction had been bought, because the forecast was too low', 'The customers got their money later than promised', 'It got busier than expected, and the team did not adjust', 'More reduction had been bought than was needed', 'A customer delivered less than it had promised'],
+          answers: ['Too little reduction had been bought, because the forecast was too low', 'It got busier than expected, and the team did not adjust', 'A customer delivered less than it had promised'],
+          why: 'If the forecast is too low, you agree with too few customers that they will use less. If it gets busier on the day itself, the team has to see that and adjust. And if a customer does not deliver, a gap remains. Buying too much costs money, and paying late is annoying, but neither makes the station too full.',
         },
       ],
       practice: [
