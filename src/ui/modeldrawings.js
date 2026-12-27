@@ -93,7 +93,7 @@ export function errorline(m, L) {
   out.push(...bold(nx + 8, zero - 16, L(m.p), { width: 90, anchor: 'start' }));
   out.push(...bold(Math.min(296, nx + 40), ny - 6, L(m.d), { width: 110, anchor: 'start' }));
   out.push(...bold(nx, zero + 17, L(m.now), { width: 60 }));
-  out.push(...small(x0, zero + 40, L(m.setpoint), { width: 280, anchor: 'start', cls: 'mc-m' }));
+  out.push(...small(x0, zero + 17, L(m.setpoint), { width: 100, anchor: 'start', cls: 'mc-m' }));
   out.push(...text(296, zero + 66, `${L(m.time)} →`, { width: 120, anchor: 'end', cls: 'mc-m' }));
   return [out, zero + 78];
 }
@@ -142,8 +142,8 @@ export function causes(m, L) {
   rows.forEach((row, r) => {
     const y = y0 + r * h;
     out.push(line(4, y - 2, 298, y - 2, 'mc-thin'));
-    const what = small(4, y + 36, L(row.what), { width: 98, anchor: 'start' });
-    out.push(...bold(4, y + 17, row.tag, { width: 98, anchor: 'start' }), ...what);
+    const what = small(4, y + 34, L(row.what), { width: 98, anchor: 'start', from: 'top' });
+    out.push(...bold(4, y + 15, row.tag, { width: 98, anchor: 'start' }), ...what);
     cols.forEach((_, c) => out.push(rect(x0 + c * w, y, w - 3, h - 5, 'mc-cell', 4)));
   });
   for (const [r, c] of marks) {
@@ -171,19 +171,19 @@ export function bumpstep(m, L) {
   out.push(path(points([[X(0), 74], [X(start), 74], [X(start), 42], [X(duration), 42]]), 'mc-curve'));
   out.push(path(points(pv), 'mc-curve'));
   const [dx, dy] = [X(start + dead + tau), Y(1 - Math.exp(-1))];
-  out.push(line(x0, dy, dx, dy, 'mc-hop'), line(dx, dy, dx, base + 30, 'mc-hop'), circle(dx, dy, 5, 'mc-dot-on'));
+  out.push(line(x0, dy, dx, dy, 'mc-hop'), line(dx, dy, dx, base + 12, 'mc-hop'), circle(dx, dy, 5, 'mc-dot-on'));
   out.push(...bold(x1, 24, `${L(m.output)} +${num(step, L)}%`, { width: 200, anchor: 'end' }));
   out.push(...bold(x1, top - 14, `${L(m.pv)} +${num(rise, L)}%`, { width: 120, anchor: 'end' }));
   out.push(...bold(dx + 9, dy + 12, '63%', { anchor: 'start' }));
   // the two times, each under its own piece of the axis
   const ends = (from, to, y) => out.push(line(X(from), y, X(to), y, 'mc-run'), line(X(from), y - 6, X(from), y + 6, 'mc-run'), line(X(to), y - 6, X(to), y + 6, 'mc-run'));
   ends(start, start + dead, base + 12);
-  ends(start + dead, start + dead + tau, base + 30);
-  out.push(...small(X(start) - 2, base + 36, L(m.deadName), { width: 90, anchor: 'start' }));
-  out.push(...small(dx + 8, base + 31, L(m.tauName), { width: 120, anchor: 'start' }));
-  out.push(...bold(x0, base + 66, L(m.gainName), { width: 200, anchor: 'start' }));
-  out.push(...text(x0, base + 85, `${num(rise, L)} / ${num(step, L)} = ${num(rise / step, L)}`, { width: 200, anchor: 'start' }));
-  return [out, base + 96];
+  ends(start + dead, start + dead + tau, base + 12);
+  out.push(...small(x0, base + 30, `${L(m.deadName)}: ${num(dead, L)} s`, { width: 150, anchor: 'start' }));
+  out.push(...small(X(start + dead), base + 47, `${L(m.tauName)}: ${num(tau, L)} s`, { width: 180, anchor: 'start' }));
+  out.push(...bold(x0, base + 72, L(m.gainName), { width: 200, anchor: 'start' }));
+  out.push(...text(x0, base + 91, `${num(rise, L)} / ${num(step, L)} = ${num(rise / step, L)}`, { width: 200, anchor: 'start' }));
+  return [out, base + 102];
 }
 
 // A glass that fills with damage: each kind of load adds its cycles / cycles to failure, the full line stands at D = 1.

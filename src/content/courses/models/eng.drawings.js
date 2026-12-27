@@ -48,13 +48,13 @@ export default {
     name: L('Lagen van bescherming', 'Layers of protection'),
     // The layers in order, with CCPS's book on layer of protection analysis (2001).
     source: 'https://en.wikipedia.org/wiki/Layers_of_protection_analysis',
-    by: L('Uit de procesveiligheid; CCPS schreef erover in 2001', 'From process safety; CCPS wrote on it in 2001'),
+    by: L('Uit de procesveiligheid; CCPS, 2001', 'From process safety; CCPS, 2001'),
     alt: L('Ringen om het proces, van binnen naar buiten: regeling, alarm, SIS en ontlasting.', 'Rings around the process, from the inside out: control, alarm, SIS and relief.'),
     draw: { rings: [L('proces', 'process'), L('regeling', 'control'), L('alarm', 'alarm'), L('SIS', 'SIS'), L('ontlasting', 'relief')] },
     parts: [
       P('Regeling', 'Control', 'De gewone regeling houdt het proces elke dag op zijn plek.', 'The normal control keeps the process in place every day.'),
       P('Alarm', 'Alarm', 'Lukt dat niet, dan waarschuwt een alarm en grijpt de operator in.', 'If that fails, an alarm warns and the operator steps in.'),
-      P('SIS', 'SIS', 'Daarna sluit het instrumentele beveiligingssysteem zelf, met eigen sensoren en kleppen.', 'After that the safety instrumented system acts by itself, with its own sensors and valves.'),
+      P('SIS', 'SIS', 'Daarna grijpt de instrumentele beveiliging in, met eigen sensoren en kleppen.', 'Next the safety instrumented system acts, with its own sensors and valves.'),
       P('Ontlasting', 'Relief', 'Als laatste laat een veiligheidsklep de druk ontsnappen, zonder stroom of computer.', 'Last, a relief valve lets the pressure escape, without power or computer.'),
     ],
     work: L('Vraag bij een oven welke ringen eromheen staan en of ze los van elkaar werken. Ontwerpen, testen of overbruggen doet alleen wie ervoor is opgeleid.', 'At a furnace, ask which rings surround it and whether they work independently. Only people trained for it design, test or bypass any of them.'),
@@ -97,10 +97,10 @@ export default {
     parts: [
       P('ECR', 'ECR', 'Dit is het wijzigingsverzoek. Iemand zegt wat er anders moet en waarom.', 'This is the change request. Someone says what should be different and why.'),
       P('Beoordeling', 'Assessment', 'Mensen kijken wat het verzoek kost, welke voorraad er ligt en wat er mis kan gaan.', 'People look at what the request costs, which stock exists and what could go wrong.'),
-      P('ECN', 'ECN', 'Dit is het besluit: wat verandert er, waarom en vanaf wanneer. Sommige bedrijven zeggen ECO.', 'This is the decision: what changes, why and from when. Some companies call it an ECO.'),
-      P('Revisie', 'Revision', 'De nieuwe tekening komt vrij en de oude vervalt, zodat er maar één geldt.', 'The new drawing is released and the old one becomes obsolete, so only one counts.'),
+      P('ECN', 'ECN', 'Dit is het besluit: wat verandert er, waarom en vanaf wanneer. Sommige bedrijven zeggen ECO.', 'This is the decision: what changes, why and from when. Some say ECO.'),
+      P('Revisie', 'Revision', 'De nieuwe tekening komt vrij en de oude vervalt, zodat er maar één geldt.', 'The new drawing is released and the old one expires, so only one counts.'),
     ],
-    work: L('Een operator wil een andere bocht in een beugel. Vraag of er al een ECR is. Tot de ECN er is, maakt iedereen de oude tekening.', 'An operator wants a different bend in a bracket. Ask whether there is an ECR yet. Until the ECN exists, everyone works to the old drawing.'),
+    work: L('Een operator wil een andere bocht in een beugel. Vraag of er al een ECR is. Tot de ECN er is, maakt iedereen de oude tekening.', 'An operator wants another bend in a bracket. Ask for the ECR. Until the ECN exists, everyone works to the old drawing.'),
   },
 
   'eng.drawings.dims.fits': {
@@ -138,7 +138,7 @@ export default {
       ],
     },
     parts: [
-      P('Sensor', 'Sensor', 'Hij meet of het misgaat. LSHH 102 is een niveauschakelaar die bij veel te hoog aanspreekt.', 'It measures whether things go wrong. LSHH 102 is a level switch that acts when far too high.'),
+      P('Sensor', 'Sensor', 'Hij meet of het misgaat. LSHH 102 spreekt aan als het niveau veel te hoog is.', 'It measures whether things go wrong. LSHH 102 acts when the level is far too high.'),
       P('Logica', 'Logic', 'Een aparte besturing ontvangt het signaal en beslist wat er moet gebeuren.', 'A separate controller receives the signal and decides what has to happen.'),
       P('Eindelement', 'Final element', 'Dit doet echt iets in de fabriek, vaak een klep die sluit of een motor die stopt.', 'This really does something in the plant, often a valve that closes or a motor that stops.'),
     ],

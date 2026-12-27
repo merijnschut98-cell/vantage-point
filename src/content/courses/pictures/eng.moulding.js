@@ -3,7 +3,7 @@
 // (tests/picture.test.js). Machine family: the four press checks, press A against press B, the three press types
 // and the energy example in steps. Defects family: how the pattern of a defect points at its cause, three defects
 // that show their cause in their shape, a defect solved for good and the 2 x 2 DOE. Setting family: the process window, the cushion clue, the three core studies and the viscosity
-// table, the three validation steps and the control limits. Moulds family: the two levels of mould maintenance, internal and external setup, the steps of
+// table, and the control limits. Moulds family: the two levels of mould maintenance, internal and external setup, the steps of
 // a new mould and the SPI classes. Materials family: the four common plastics, the dryer example, the residual moisture limits and the moisture example.
 const L = (en, nl) => ({ en, nl });
 
@@ -137,7 +137,6 @@ const PICTURES = {
     ],
   },
 
-  // validation: the three steps
   // validation: control limits against the OQ limits
   'eng.moulding.validation.limits': {
     kind: 'table',
