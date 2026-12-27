@@ -133,12 +133,12 @@ export default {
     draw: {
       fixed: 60000, parts: [6000, 4000, 2000],
       machine: L('vaste kosten machine', 'fixed machine cost'), year: L('per jaar', 'a year'), units: L('onderdelen', 'parts'), each: L('per stuk', 'per part'),
-      leave: L('lijkt duur, dus een deel gaat de deur uit', 'looks dear, so some are bought outside'),
+      leave: L('lijkt duur, dus uitbesteden', 'looks dear, so outsourced'),
     },
     parts: [
       P('Vaste kosten machine', 'Fixed machine cost', 'Die betaal je per jaar, ook als er minder op de machine gemaakt wordt.', 'You pay it a year, even when less is made on the machine.'),
       P('Per stuk', 'Per part', 'Het vaste bedrag gedeeld door de onderdelen die nog op de machine liggen.', 'The fixed amount divided by the parts that are still made on the machine.'),
-      P('Spiraal', 'Spiral', 'Wat overblijft lijkt duur, dus een deel gaat de deur uit. Daarna gebeurt het opnieuw.', 'What is left looks dear, so some are bought outside. Then it happens again.'),
+      P('Spiraal', 'Spiral', 'Wat overblijft lijkt duur, dus uitbesteden lijkt weer slim. Daarna gebeurt het opnieuw.', 'A part that looks dear, so outsourced, makes the rest look dearer still.'),
     ],
     work: L('Na twee rondes lijkt een onderdeel drie keer zo duur als eerst, terwijl er aan de machine zelf niets is veranderd.', 'After two rounds a part looks three times as dear as before, although nothing about the machine itself has changed.'),
   },

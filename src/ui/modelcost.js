@@ -32,7 +32,7 @@ export function costpile(m, L) {
   const k = 270 / sum(lines[1]);
   const out = [];
   lines.forEach((list, i) => {
-    const y = i * 62;
+    const y = i * 62 + 3;
     out.push(...text(2, y + 10, `${L(m.batch)} ${num(m.batches[i], L)}`, { width: 200, anchor: 'start', cls: 'mc-b' }));
     out.push(...text(298, y + 10, euro(sum(list), L, 2), { width: 90, anchor: 'end', cls: 'mc-big' }));
     let x = 2;
@@ -106,7 +106,8 @@ export function breakeven(m, L) {
   out.push(line(X(0), Y(m.fixed), X(m.max), Y(m.fixed), 'mc-stop'), line(X(0), Y(m.fixed), X(m.max), Y(cost(m.max)), 'mc-run'), line(X(0), Y(0), X(m.max), Y(top), 'mc-arc'));
   out.push(line(X(point), Y(cost(point)), X(point), 270, 'mc-dash'), dot(X(point), Y(cost(point)), 6));
   out.push(...text(284, Y(top) - 4, L(m.revenue), { width: 100, anchor: 'end', cls: 'mc-b' }));
-  out.push(...text(298, Y(cost(point)) + 16, L(m.total), { width: 110, anchor: 'end', cls: 'mc-b' }));
+  // below its line, under the label's left end, where the line is lowest
+  out.push(...text(298, Y(cost(((196 - 16) * m.max) / 274)) + 14, L(m.total), { width: 110, anchor: 'end', cls: 'mc-b' }));
   out.push(...text(298, Y(m.fixed) + 16, L(m.fixedName), { width: 110, anchor: 'end', cls: 'mc-b' }));
   out.push(...text(X(point), 286, `${L(m.point)}: ${num(point, L)}`, { width: 220, cls: 'mc-b' }));
   out.push(...text(2, 14, `${L(m.money)} ↑`, { width: 90, anchor: 'start', cls: 'mc-m' }), ...text(298, 308, `${L(m.units)} →`, { width: 200, anchor: 'end', cls: 'mc-m' }));
@@ -128,11 +129,12 @@ export function twoways(m, L) {
   out.push(...small(72, 36, `↑ ${L(m.up)}`, { width: 140, cls: 'mc-m' }), ...small(228, 36, `↓ ${L(m.down)}`, { width: 140, cls: 'mc-m' }));
   const seg = (x, lo, hi, cls) => rect(x, Y(hi), 110, Y(lo) - Y(hi), `${cls} mc-edge`, 0);
   const tag = (x, y, name, v) => text(x, y, `${L(name)} ${euro(v, L)}`, { width: 104 });
+  const two = (x, y, name, v) => [...text(x, y - 18, L(name), { width: 104 }), ...text(x, y + 20, euro(v, L), { cls: 'mc-b' })];
   out.push(seg(16, 0, m.estimate, 'mc-cell'), seg(16, m.estimate, price, 'mc-cold'));
   out.push(...tag(71, (Y(0) + Y(m.estimate)) / 2, m.cost, m.estimate), ...tag(71, (Y(m.estimate) + Y(price)) / 2, m.marginName, price - m.estimate));
   out.push(...text(71, Y(price) - 14, `${L(m.price)} ${euro(price, L)}`, { width: 130, cls: 'mc-b' }));
   out.push(seg(172, 0, allow, 'mc-cell'), seg(172, allow, m.market, 'mc-cold'), seg(172, allow, m.estimate, 'mc-halt'));
-  out.push(...tag(227, (Y(0) + Y(allow)) / 2, m.allow, allow), ...tag(227, (Y(m.estimate) + Y(m.market)) / 2, m.marginName, m.market - allow));
+  out.push(...two(227, (Y(0) + Y(allow)) / 2, m.allow, allow), ...tag(227, (Y(m.estimate) + Y(m.market)) / 2, m.marginName, m.market - allow));
   out.push(...text(227, (Y(allow) + Y(m.estimate)) / 2, `${L(m.gap)} ${euro(m.estimate - allow, L)}`, { width: 104, cls: 'mc-b' }));
   out.push(line(166, Y(m.estimate), 288, Y(m.estimate), 'mc-stop'));
   out.push(...text(227, Y(m.market) - 14, `${L(m.marketName)} ${euro(m.market, L)}`, { width: 146, cls: 'mc-b' }));
@@ -157,7 +159,7 @@ export function whale(m, L) {
   out.push(path(`M14 278${run.map((v, i) => `L${r1(X(i + 1))} ${r1(Y(v))}`).join('')}`, 'mc-curve'), ...run.map((v, i) => dot(X(i + 1), Y(v), 4)));
   out.push(...text(X(at), Y(peak) - 18, pct(peak), { cls: 'mc-big' }));
   out.push(...text(296, Y(total) + 18, pct(total), { width: 60, anchor: 'end', cls: 'mc-big' }));
-  out.push(...text(20, Y(total) - 12, `${L(m.total)}: ${euro(total, L)}k`, { width: 170, anchor: 'start', cls: 'mc-b' }));
+  out.push(...text(156, Y(total) + 18, `${L(m.total)}: ${euro(total, L)}k`, { width: 170, cls: 'mc-b' }));
   m.profits.forEach((v, i) => out.push(...small(X(i + 1), 294, String.fromCharCode(65 + i), { width: 20 })));
   out.push(...text(150, 322, L(m.x), { width: 296, cls: 'mc-m' }));
   return [out, 340];
@@ -167,7 +169,7 @@ export function whale(m, L) {
 export function deathspiral(m, L) {
   need(positive(m.fixed) && m.parts.length === 3 && m.parts.every((n, i) => positive(n) && (!i || n < m.parts[i - 1])), 'three rounds with fewer parts each');
   const per = m.parts.map((n) => m.fixed / n);
-  const out = [rect(2, 2, 296, 44, 'mc-node'), ...text(150, 24, `${L(m.machine)}: ${euro(m.fixed, L)} ${L(m.year)}`, { width: 290, cls: 'mc-b' })];
+  const out = [rect(2, 2, 296, 44, 'mc-node'), ...text(150, 15, L(m.machine), { width: 290 }), ...text(150, 33, `${euro(m.fixed, L)} ${L(m.year)}`, { width: 290, cls: 'mc-b' })];
   m.parts.forEach((n, i) => {
     const y = 58 + i * 96;
     const w = (288 * per[i]) / per[2];
@@ -193,10 +195,10 @@ export function cashline(m, L) {
   out.push(line(8, zero, 296, zero, 'mc-axis'), line(X(0), Y(lo), X(m.years), Y(hi), 'mc-arc'));
   cash.forEach((v, i) => {
     out.push(dot(X(i), Y(v), 4), ...small(X(i), zero + (v < 0 ? -14 : 16), String(i), { width: 20, cls: 'mc-m' }));
-    out.push(...small(X(i) + (v < 0 ? 4 : -4), Y(v) + (v < 0 ? 15 : -13), `${v > 0 ? '+' : ''}${num(v / 1000, L)}k`, { width: 44, cls: 'mc-b' }));
+    out.push(...small(X(i) + (v < 0 ? 14 : -14), Y(v) + (v < 0 ? 12 : -10), `${v > 0 ? '+' : ''}${num(v / 1000, L)}k`, { width: 44, cls: 'mc-b' }));
   });
-  out.push(line(X(back), zero - 46, X(back), zero, 'mc-stop'), dot(X(back), zero, 6));
-  out.push(...text(X(back) - 4, zero - 76, `${L(m.back)} ${num(back, L, back % 1 ? 1 : 0)} ${L(m.yearsName)}`, { width: 120, anchor: 'middle', cls: 'mc-b' }));
+  out.push(line(X(back), zero - 18, X(back), zero, 'mc-stop'), dot(X(back), zero, 6));
+  out.push(...text(X(back), zero - 80, L(m.back), { width: 140 }), ...text(X(back), zero - 62, `${num(back, L, back % 1 ? 1 : 0)} ${L(m.yearsName)}`, { width: 140, cls: 'mc-b' }));
   out.push(...text(2, 14, `${L(m.y)} ↑`, { width: 290, anchor: 'start', cls: 'mc-m' }));
   out.push(...text(296, zero + 40, `${L(m.x)} →`, { width: 100, anchor: 'end', cls: 'mc-m' }));
   return [out, 280];
@@ -242,7 +244,7 @@ export function qualitycost(m, L) {
       const h = part.cost * k;
       need(h >= 38, 'every block holds its name and amount');
       y -= h;
-      out.push(rect(x, y, 138, h, `${i ? (j ? 'mc-halt' : 'mc-wait') : (j ? 'mc-band' : 'mc-cold')} mc-edge`, 0));
+      out.push(rect(x, y, 138, h, `${i ? 'mc-halt' : 'mc-cold'} mc-edge`, 0));
       out.push(...text(x + 69, y + h / 2 - 9, L(part.name), { width: 140 }), ...text(x + 69, y + h / 2 + 10, euro(part.cost, L), { width: 134, cls: 'mc-b' }));
     });
     out.push(...text(x + 69, y - 14, euro(totals[i], L), { cls: 'mc-big' }));
@@ -301,6 +303,6 @@ export function costbridge(m, L) {
   });
   out.push(line(2, base, 298, base, 'mc-axis'));
   const less = Math.round((m.old.use - m.now.use) * 100) / 100;
-  out.push(...text(150, 306, `${L(m.names[3])}: ${num(less, L, 2)} ${m.unit} × ${num(m.now.parts, L)} ${L(m.parts)} × ${euro(m.now.price, L)}`, { width: 296, cls: 'mc-b' }));
-  return [out, 326];
+  out.push(...text(150, 304, `${L(m.names[3])}:`, { width: 296 }), ...text(150, 324, `${num(less, L, 2)} ${m.unit} × ${num(m.now.parts, L)} ${L(m.parts)} × ${euro(m.now.price, L)}`, { width: 296, cls: 'mc-b' }));
+  return [out, 336];
 }

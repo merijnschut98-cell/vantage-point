@@ -89,7 +89,7 @@ test('spiral: the same cost over fewer parts, bars on one scale', () => {
 });
 
 test('cashline: what is left after each year, zero after investment divided by saving', () => {
-  says('cashline', '−40k', '−24k', '−8k', '+8k', '+24k', '+40k', '+56k', 'terug na 2,5 jaar');
+  says('cashline', '−40k', '−24k', '−8k', '+8k', '+24k', '+40k', '+56k', 'terug na', '2,5 jaar');
   const d = ofClass(nodes('cashline'), 'mc-dot-on', 'circle');
   assert.equal(d.length, 8);
   close(d[7].attrs.cx, 22 + (256 * 2.5) / 6);
@@ -122,7 +122,7 @@ test('costbridge: the steps add up to the new bill, the effect is use times part
   const [old, volume, price, effect, now] = bridgeSteps(m.old, m.now);
   assert.equal(old + volume + price + effect, now);
   close(effect, (0.4 - 0.5) * 5000 * 12, 1e-6);
-  says('costbridge', '€ 20.000', '+€ 5.000', '−€ 6.000', '€ 24.000', '0,10 l × 5.000 stuks × € 12');
+  says('costbridge', '€ 20.000', '+€ 5.000', '−€ 6.000', '€ 24.000', 'jouw effect: 0,10 l × 5.000 stuks × € 12');
   assert.throws(() => draw('costbridge', { now: m.old }), /less used/);
 });
 
