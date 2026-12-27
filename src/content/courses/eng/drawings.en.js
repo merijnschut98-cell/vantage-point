@@ -23,6 +23,7 @@ export default {
         {
           id: 'projection',
           title: 'Views and projection',
+          model: { id: 'eng.drawings.views.projection', after: 0 },
           teach: [
             'A part is shown in orthographic views: flat, straight-on pictures from the front, top and side, each looking from one direction, without perspective.\n\nEurope uses first-angle projection, the US third-angle; both are valid. A small cone symbol in the title block, the box at the bottom right of the drawing, says which. Mix them up and you mirror the part: the top view sits below the front view in first angle, above it in third angle.',
           ],
@@ -110,15 +111,15 @@ export default {
           why: 'The drafter pretends the part has been sawn through, so you can look inside. Where the saw goes through material, there are slanted lines: the hatching. A cavity stays white, as there is nothing to saw through. A hidden edge you draw with dashes.',
         },
         {
-          q: 'A drawing shows a part in three views: from the front, from above and from the side. In Europe these are placed differently on the sheet than in America. How do you see which layout was used?',
+          q: 'A supplier gets an American drawing. He does not look at the cone symbol and reads the views as if it were a European drawing. He copies all dimensions correctly. What goes wrong?',
           options: [
-            'From the symbol with the cone in the box bottom right',
-            'From the unit of the dimensions, millimetres or inches',
-            'From the scale in that same box, such as 1:2 or 2:1',
-            'From the arrows where the part has been cut through',
+            'The part is made as a mirror image',
+            'The part is made in inches',
+            'The part is made at half its size',
+            'The part is made from an old revision',
           ],
-          answer: 'From the symbol with the cone in the box bottom right',
-          why: 'That box is called the title block. The symbol is a small cone in two views. In the European layout the top view is below the front view, in the American one above it. If you mix them up, you make the part as a mirror image.',
+          answer: 'The part is made as a mirror image',
+          why: 'In America the views stand in a different place than in Europe. If you mix that up, you take the top view for the bottom view. The dimensions are then right, but the part is mirrored and often does not fit. The symbol in the title block, the box bottom right, says which layout applies.',
         },
         {
           q: 'On a drawing one dimension does not say how much it may deviate. Where do you find what applies to it?',
@@ -580,6 +581,7 @@ export default {
         {
           id: 'steps',
           title: 'From request to revision',
+          model: { id: 'eng.drawings.change.steps', after: 0 },
           teach: [
             'A drawing change runs in steps. An ECR (engineering change request) asks for it. It is assessed for cost, stock and risk. An ECN (engineering change notice, also ECO for order) approves it: what changes, why and from when.\n\nThen the new revision is released in the PDM system and the old one becomes obsolete. Release states are typically: in work, in review, released, obsolete. Only released drawings belong on the floor.',
           ],
@@ -690,15 +692,15 @@ export default {
           why: 'The second colleague can still find a mistake, and then the drawing changes. What has been made by then is wrong. A trial part shows whether you can make it, not whether the sizes are right. Released means: checked and approved. So ask the second colleague whether it can be done today.',
         },
         {
-          q: 'A hole on a drawing has to be bigger. Put the steps of that change in the right order.',
-          kind: 'order',
-          items: [
-            'Someone requests the change and says why',
-            'A team looks at what that request costs and affects',
-            'With that outcome the change is approved',
-            'The approved version is released and the old one expires',
+          kind: 'match',
+          q: 'A factory wants a bigger hole in a bracket. That takes four steps. What happens in which step?',
+          pairs: [
+            ['Request', 'A fitter writes down that the bolt is too tight'],
+            ['Assessment', 'A team counts how many old brackets are left'],
+            ['Approval', 'It is decided: the bigger hole applies from 1 March'],
+            ['New revision', 'Rev C is in the system and rev B has expired'],
           ],
-          why: 'The request is often called an ECR, the approval an ECN. Looking at the cost first is needed, as a hole can also change tools or stock. If the new drawing is released sooner, someone builds something nobody has approved.',
+          why: 'The request is often called an ECR and the approval an ECN. The stock counts before the decision, as old brackets cost money when they may no longer be used. The drawing is released after the approval. Otherwise someone builds something nobody has approved.',
         },
       ],
       practice: [
@@ -808,6 +810,7 @@ export default {
         {
           id: 'fits',
           title: 'Fits and drawing errors',
+          model: { id: 'eng.drawings.dims.fits', after: 0 },
           teach: [
             'A fit code has two parts, hole and shaft. With H7/g6 the shaft slides in the hole; with H7/p6 it must be pressed in.\n\nThe usual drawing failures are a missing dimension, so someone measures off the print, or a dimension given twice with different values. A sharp question: which dimension is functional, and is it toleranced from the right edge?',
           ],
@@ -924,6 +927,7 @@ export default {
         {
           id: 'frame',
           title: 'Size, form and location',
+          model: { id: 'eng.drawings.gdt.frame', after: 0 },
           teach: [
             'A ± tolerance, how much a size may deviate, controls size. It does not control form (flat, round, straight) or where features sit relative to each other.\n\nGD&T (geometric dimensioning and tolerancing; ISO in Europe, ASME in the US) adds that, in a feature control frame: a small box with a symbol, a tolerance and the datums it refers to.',
           ],
@@ -2087,6 +2091,7 @@ export default {
         {
           id: 'layers',
           title: 'Layers of protection',
+          model: { id: 'eng.drawings.sis.layers', after: 0 },
           teach: [
             'A process plant protects in layers: basic control (the DCS loops), alarms with an operator who responds, the safety instrumented system (SIS) with its own sensors, logic and valves, then mechanical relief such as a PSV.\n\nIEC 61511 is the standard for the SIS in process plants. On the P&ID its instruments often have their own tag series or marking; the legend sheet tells you which.',
           ],
@@ -2101,6 +2106,7 @@ export default {
         {
           id: 'sif',
           title: 'Sensor, logic, final element',
+          model: { id: 'eng.drawings.sis.sif', after: 0 },
           teach: [
             'Each safety instrumented function (SIF) is sensor, logic and final element: LSHH 102 sees high-high level, the logic closes XV 103. Its SIL (safety integrity level) follows from the risk reduction needed; for rarely demanded functions: SIL 1 is a factor 10 to 100, each higher level a factor 10 more.\n\nThe factor is 1/PFD, the average probability of failure on demand. A HAZOP (a structured what-if review) finds hazards; a LOPA (layer of protection analysis) sets the target. A SIF usually has its own sensor.',
           ],
@@ -2115,6 +2121,7 @@ export default {
         {
           id: 'ce',
           title: 'The cause and effect matrix',
+          model: { id: 'eng.drawings.sis.ce', after: 0 },
           teach: [
             'The cause and effect matrix (C&E) shows all trips on one sheet. Rows are causes, the trip initiators such as LSHH 102 or PSHH 205; columns are effects, such as close XV 103 or stop P-101. An X where they cross means that cause triggers that effect.\n\nRead a row to see everything one trip does; read a column to see everything that stops one pump.',
           ],
@@ -2186,16 +2193,16 @@ export default {
           why: 'An improvement can contain a mistake too, and without an assessment and a test you notice it only when the tank overflows. A correct drawing or a test months later does not take that danger away. Such an assessment is called management of change (MOC). You do not have to wait for the big risk study.',
         },
         {
-          q: 'A table lists on the left what can go wrong and at the top what the plant then does by itself. In the row “pressure too high” there is a cross in the column “stop pump”. What does that cross mean?',
-          hint: 'Think of the name of the matrix. What stands in the rows and what in the columns?',
+          q: 'Pump P-101 stopped by itself last night. In the cause and effect matrix each cause has a row and each effect has a column. You want to know which protections can stop this pump. Where do you look?',
+          hint: 'Is a pump that stops a cause or an effect?',
           options: [
-            'When the pump stops, the pressure gets too high',
-            'When the pressure is too high, the pump stops',
-            'At start-up the pressure does not count for a while',
-            'The pump has no protection of its own',
+            'In one row: which columns have a cross',
+            'In one column: which rows have a cross',
+            'In one column: which rows have an empty box',
+            'In one row: which columns have an empty box',
           ],
-          answer: 'When the pressure is too high, the pump stops',
-          why: 'You read from the left to the top: first what happens, then what the plant does. That way anyone can go through the protection without being able to read the program. Such a table is called a cause and effect matrix.',
+          answer: 'In one column: which rows have a cross',
+          why: 'A pump that stops is an effect, so the pump has its own column. Each cross in it belongs to a cause that stops the pump. You read a row for the opposite question: what does this one protection do? An empty box says that the two have nothing to do with each other.',
         },
         {
           q: 'On the piping diagram of a plant a valve in a gas line has the letters FC. It is worked by compressed air. What happens when that air is lost?',
@@ -2222,15 +2229,19 @@ export default {
       ],
       practice: [
         {
-          q: 'The pressure in a tank is rising. Four things can catch that: if one does not act, the next one has its turn. Put them in the order in which they step in.',
-          kind: 'order',
-          items: [
-            'The normal controller closes the feed a little',
-            'An alarm goes off and the operator acts',
-            'A separate protection shuts the feed off completely',
-            'A safety valve opens and lets the pressure escape',
+          kind: 'all',
+          q: 'A tank has an alarm for the operator and a separate protection that shuts off the feed. If one fails, the other must still work. What can make them fail together after all? Choose all correct answers.',
+          options: [
+            'They use the same level sensor',
+            'They act at a different level',
+            'They run in the same controller',
+            'They are on the same drawing',
           ],
-          why: 'The lightest action comes first, as it costs no production. If that fails, there is still time for a person. After that it may no longer depend on a person. The valve with a spring works even without power and is the last resort.',
+          answers: [
+            'They use the same level sensor',
+            'They run in the same controller',
+          ],
+          why: 'Two layers only help if they work independently of each other. If a shared sensor gets stuck, they both see a half-full tank. If a shared controller fails, neither of them works. That is why a SIS has its own sensors and its own logic. A different level is what you want: first the alarm, then the protection.',
         },
         {
           q: 'A team designs the protection of a new chemical plant. Four abbreviations come up in the meeting. What does each mean?',
@@ -2506,6 +2517,7 @@ export default {
         {
           id: 'windup',
           title: 'Windup and D',
+          model: { id: 'eng.drawings.pid_control.windup', after: 0 },
           teach: [
             'Integral windup: if the actuator sits at its limit for a long time, the I term keeps growing, and the loop overshoots badly afterwards. Modern controllers have anti-windup that stops the growth.\n\nD (derivative): reacts to how fast the error is changing, so it brakes before overshoot. It’s sensitive to noise on the measurement, so most industrial loops run PI, with D switched off.',
           ],
@@ -2613,15 +2625,15 @@ export default {
       ],
       practice: [
         {
-          q: 'A controller keeps an oven at temperature by moving a valve. It has four parts. What does each do?',
           kind: 'match',
+          q: 'A controller keeps an oven at temperature with a gas valve. You watch the valve and the temperature for a while. Which part of the controller do you see at work?',
           pairs: [
-            ['P', 'Looks at how big the error is now'],
-            ['I', 'Adds up the error for as long as it lasts'],
-            ['D', 'Looks at how fast the error changes'],
-            ['Anti-windup', 'Stops the adding up when the valve is already fully open'],
+            ['P', 'The oven is suddenly far too cold and the valve opens a good way at once'],
+            ['I', 'The oven stays a little too cold and the valve slowly opens further'],
+            ['D', 'The oven heats up very fast and the valve already closes a bit'],
+            ['Anti-windup', 'The valve was fully open for long, and yet the oven does not overshoot far'],
           ],
-          why: 'P looks at now, I at what has been and D at where it is heading. I would keep adding up while the valve can go no further, and then the oven overshoots a long way later. Anti-windup prevents that.',
+          why: 'P looks at now: a big error gives a big step. I adds up what has been and keeps pushing, even with a small error. D watches the speed and brakes ahead. Anti-windup stops the adding up of I while the valve can go no further.',
         },
         {
           q: 'A controller keeps a tank at temperature. On the screen you see how the temperature behaves after a change. Which pictures point to a controller that corrects too hard? Select all that apply.',
@@ -2677,6 +2689,7 @@ export default {
         {
           id: 'bump',
           title: 'The bump test',
+          model: { id: 'eng.drawings.tuning.bump', after: 0 },
           teach: [
             'Tuning starts with a bump test: the loop in manual, the output stepped by a few percent, the PV recorded. Three numbers come out. Process gain: the PV change divided by the output change, both in % of range. Dead time: until the PV starts to move. Time constant: from then until it has made 63% of its final change.',
           ],
@@ -2811,15 +2824,15 @@ export default {
       ],
       practice: [
         {
-          q: 'An engineer moves a valve a little, watches what the temperature does and then sets up the controller. What does each of these terms mean?',
           kind: 'match',
+          q: 'An engineer opens a valve 10% further and writes down what the temperature does. After 30 seconds it starts to rise. Another 2 minutes later 63% of the rise has been made. In the end the temperature is 5% higher. Which value belongs to each term?',
           pairs: [
-            ['Process gain', 'How much the temperature changes per step of the valve'],
-            ['Dead time', 'How long it takes before something starts to change'],
-            ['Time constant', 'How long it then takes to reach 63% of the change'],
-            ['Proportional band', 'How fierce the controller is, written another way'],
+            ['Process gain', '0.5'],
+            ['Dead time', '30 seconds'],
+            ['Time constant', '2 minutes'],
+            ['Step of the valve', '10%'],
           ],
-          why: 'You read the first three from the trial: how much, when it starts and how fast it goes. The proportional band is a setting of the controller. It works the opposite way to the gain: a narrow band is the fierce one.',
+          why: 'The process gain is the change of the temperature divided by the step of the valve: 5% divided by 10% is 0.5. The dead time runs until the first movement. The time constant only starts after that, so the 30 seconds do not count in it.',
         },
         {
           q: 'An engineer sets up a temperature controller again. Put her steps in the right order.',

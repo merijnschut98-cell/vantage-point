@@ -1378,6 +1378,7 @@ export default {
         {
           id: 'transition',
           title: 'The ductile-to-brittle transition',
+          model: { id: 'eng.mechanics.toughness.transition', after: 0 },
           teach: [
             'Ordinary carbon steels have a ductile-to-brittle transition: above a certain temperature they break tough and fibrous, below it they break like glass with little energy. The Liberty ships of the Second World War, some of which cracked in cold seas, made this famous.\n\nAustenitic stainless steels such as 304 and 316, and aluminium, have no such transition: they stay tough in the cold. That is why cryogenic tanks use them.',
           ],
@@ -2277,6 +2278,7 @@ export default {
         {
           id: 'miner',
           title: 'Adding damage with Miner',
+          model: { id: 'eng.mechanics.snlife.miner', after: 0 },
           teach: [
             'Real parts see a mix of loads: many small cycles and a few big ones. Miner’s rule (Palmgren-Miner) adds the damage: for each level, cycles applied / cycles to failure, summed into D. At D = 1 failure is predicted.\n\nIt is a rough rule: tests show failures anywhere from about D = 0.3 to 3, and the order of loads matters. Some designers use D = 0.5 for safety; codes use D = 1 with safety factors on the stress.',
           ],
@@ -2323,16 +2325,16 @@ export default {
           why: 'Each cycle now does 0.8 × 0.8 × 0.8, so about half, of the damage. So a small improvement in the design brings a lot. The other way round too: 20% more swing costs you more than a third of the life.',
         },
         {
-          q: 'A part stands 1 million small stress swings, but just 10,000 large ones. In service it gets both mixed together. How do you estimate how much of its life is used up?',
-          hint: 'Each kind uses up a piece of the life. How big is that piece after 5,000 large swings?',
+          q: 'A part stands 1 million small stress swings, but just 10,000 large ones. This year it had 200,000 small and 5,000 large ones. Which kind used up most of its life?',
+          hint: 'For each kind, see which share is already used of what the part can stand.',
           options: [
-            'Add the stress of the small and the large ones together',
-            'Count the swings, with small and large weighing the same',
-            'Count the large and leave out the small, as they do nothing',
-            'Per kind, divide the number by what it stands, and add that up',
+            'The small ones, as there were forty times as many',
+            'Both the same, as many small ones equal a few large ones',
+            'The large ones, as small swings use up nothing',
+            'The large ones, as half of those are used and a fifth of the small',
           ],
-          answer: 'Per kind, divide the number by what it stands, and add that up',
-          why: '5,000 large ones use up half, 200,000 small ones a fifth: 70% together. At 100% you expect a break. This is called Miner’s rule. Small swings do little each time, but there are often very many of them.',
+          answer: 'The large ones, as half of those are used and a fifth of the small',
+          why: '5,000 of the 10,000 large ones is half. 200,000 of the 1 million small ones is a fifth. Together that is 70%, and at 100% you expect a break. This is called Miner’s rule. So small swings do count, but it is their share that matters, not their number.',
         },
         {
           q: 'The stress in a shaft keeps going up and down between 50 and 150 MPa. You describe that with the mean and with the amplitude: how far the stress moves away from that mean. Which two numbers are they?',
@@ -2346,15 +2348,15 @@ export default {
           why: 'The middle between 50 and 150 is 100, and from there it goes 50 up and 50 down. The full difference of 100 is called the stress range. So always ask which of the two someone means, or you are off by a factor of two.',
         },
         {
-          q: 'An engineer adds up what share of the life all vibrations together use up. At the end of the planned time he arrives at 100%. What does that mean for the part?',
+          q: 'An engineer uses Miner’s rule to add up how much of the life all vibrations together use. At the end of the planned time he arrives at 90%. He says: “Below 100, so it will hold.” What is the best answer?',
           options: [
-            'It is expected to break around that time, give or take',
-            'It will hold out with certainty until the planned time',
-            'It still has its whole life ahead at that moment',
-            'It gets so little stress that it does not fatigue',
+            '“That is tight, as this sum can be well off.”',
+            '“That is right, as 10% of the life is still left.”',
+            '“That is too strict, as below 100% there is no damage.”',
+            '“That is wrong, as the heaviest load sets the life.”',
           ],
-          answer: 'It is expected to break around that time, give or take',
-          why: 'This is Miner’s rule, and the sum is called D. At D = 1 the life is used up. It remains an estimate: in tests many parts break somewhere between half and twice that value, and sometimes further off. So plan well below it.',
+          answer: '“That is tight, as this sum can be well off.”',
+          why: 'The rule is rough. In tests some parts broke at a sum of 30%, and others not until 300%. The order of the loads matters too, and that is not in the sum. So the last 10% is no real margin. That is why some designers plan up to 50%, or work with extra safety on the stress.',
         },
         {
           q: 'A part of a vibrating machine broke too early. Besides the vibration, a fixed force kept pulling on it. The team discusses how the next part can last longer. Who is right? Select all that apply.',
@@ -3103,6 +3105,7 @@ export default {
         {
           id: 'usage',
           title: 'Names by use',
+          model: { id: 'eng.mechanics.designation.usage', after: 0 },
           teach: [
             'EN 10027-1 sets how European steel names are built. Steels named by use start with a letter: S structural steel, E engineering steel, P for pressure equipment. The number is the minimum yield strength in MPa for the thinnest products: S355, P265.\n\nThe quality grade follows: JR, J0, J2 or K2 for the impact test. After a plus sign comes the delivery condition, how the steel is supplied: +N normalised, +AR as rolled, +QT quenched and tempered.',
           ],

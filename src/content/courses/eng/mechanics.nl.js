@@ -1383,6 +1383,7 @@ export default {
         {
           id: 'transition',
           title: 'De taai-brosovergang',
+          model: { id: 'eng.mechanics.toughness.transition', after: 0 },
           teach: [
             'Gewoon koolstofstaal heeft een taai-brosovergang (ductile-to-brittle transition): boven een bepaalde temperatuur breekt het taai en vezelig, eronder breekt het als glas met weinig energie. De Liberty-schepen uit de Tweede Wereldoorlog, waarvan sommige in koude zeeën scheurden, maakten dit beroemd.\n\nAustenitisch rvs zoals 304 en 316, en aluminium, hebben zo’n overgang niet: ze blijven taai in de kou. Daarom gebruiken cryogene tanks die.',
           ],
@@ -2282,6 +2283,7 @@ export default {
         {
           id: 'miner',
           title: 'Schade optellen volgens Miner',
+          model: { id: 'eng.mechanics.snlife.miner', after: 0 },
           teach: [
             'Echte delen krijgen een mix van lasten: veel kleine wisselingen en een paar grote. De regel van Miner (Palmgren-Miner) telt de schade op: per niveau aantal wisselingen / wisselingen tot breuk, opgeteld tot D. Bij D = 1 wordt breuk voorspeld.\n\nHet is een grove regel: proeven laten breuken zien ergens tussen ongeveer D = 0,3 en 3, en de volgorde van de lasten telt. Sommige ontwerpers gebruiken D = 0,5 voor de zekerheid; normen gebruiken D = 1 met veiligheidsfactoren op de spanning.',
           ],
@@ -2328,16 +2330,16 @@ export default {
           why: 'Elke wisseling doet nu 0,8 × 0,8 × 0,8, dus ongeveer de helft, van de schade. Een kleine verbetering in het ontwerp levert dus veel op. Andersom ook: 20% meer schommeling kost je meer dan een derde van de levensduur.',
         },
         {
-          q: 'Een onderdeel houdt 1 miljoen kleine schommelingen vol, maar slechts 10.000 grote. In bedrijf krijgt het ze allebei door elkaar. Hoe schat je hoeveel van zijn levensduur is opgemaakt?',
-          hint: 'Elke soort maakt een stukje van het leven op. Hoe groot is dat stukje na 5.000 grote schommelingen?',
+          q: 'Een onderdeel houdt 1 miljoen kleine schommelingen vol, maar slechts 10.000 grote. Dit jaar kreeg het er 200.000 kleine en 5.000 grote. Welke soort heeft het meeste van de levensduur opgemaakt?',
+          hint: 'Kijk per soort welk deel al gebruikt is van wat het onderdeel volhoudt.',
           options: [
-            'De spanning van de kleine en de grote bij elkaar optellen',
-            'De schommelingen tellen, waarbij klein en groot even zwaar wegen',
-            'De grote tellen en de kleine weglaten, want die doen niets',
-            'Per soort het aantal delen door wat hij volhoudt, en dat optellen',
+            'De kleine, want daarvan waren er veertig keer zoveel',
+            'Allebei evenveel, want veel kleine wegen op tegen weinig grote',
+            'De grote, want kleine schommelingen maken niets op',
+            'De grote, want daarvan is de helft op en van de kleine een vijfde',
           ],
-          answer: 'Per soort het aantal delen door wat hij volhoudt, en dat optellen',
-          why: '5.000 grote maken de helft op, 200.000 kleine een vijfde: samen 70%. Bij 100% verwacht je een breuk. Dit heet de regel van Miner. Kleine schommelingen doen per keer weinig, maar het zijn er vaak heel veel.',
+          answer: 'De grote, want daarvan is de helft op en van de kleine een vijfde',
+          why: '5.000 van de 10.000 grote is de helft. 200.000 van de 1 miljoen kleine is een vijfde. Samen is dat 70%, en bij 100% verwacht je een breuk. Dit heet de regel van Miner. Kleine schommelingen tellen dus wel mee, maar het gaat om hun deel, niet om hun aantal.',
         },
         {
           q: 'De spanning in een as gaat steeds op en neer tussen 50 en 150 MPa. Je beschrijft dat met het gemiddelde en met de amplitude: hoe ver de spanning van dat gemiddelde afwijkt. Welke twee getallen zijn dat?',
@@ -2351,15 +2353,15 @@ export default {
           why: 'Het midden tussen 50 en 150 is 100, en vandaar gaat het 50 omhoog en 50 omlaag. Het hele verschil van 100 heet de spanningswijdte. Vraag dus altijd welke van de twee iemand bedoelt, anders zit je er een factor twee naast.',
         },
         {
-          q: 'Een engineer telt op welk deel van de levensduur alle trillingen samen opmaken. Aan het eind van de geplande tijd komt hij op 100% uit. Wat betekent dat voor het onderdeel?',
+          q: 'Een engineer telt met de regel van Miner op hoeveel van de levensduur alle trillingen samen opmaken. Aan het eind van de geplande tijd komt hij op 90% uit. Hij zegt: “Onder de 100, dus het houdt.” Wat is het beste antwoord?',
           options: [
-            'Het breekt naar verwachting rond die tijd, eerder of later',
-            'Het houdt het met zekerheid vol tot die tijd',
-            'Het heeft op dat moment nog zijn hele leven voor zich',
-            'Het krijgt zo weinig spanning dat het niet vermoeit',
+            '“Dat is krap, want deze som kan er flink naast zitten.”',
+            '“Dat klopt, want er is nog 10% van de levensduur over.”',
+            '“Dat is te streng, want onder de 100% is er geen schade.”',
+            '“Dat klopt niet, want de zwaarste last bepaalt de levensduur.”',
           ],
-          answer: 'Het breekt naar verwachting rond die tijd, eerder of later',
-          why: 'Dit is de regel van Miner, en de som heet D. Bij D = 1 is de levensduur op. Het blijft een schatting: in proeven breken veel delen ergens tussen de helft en het dubbele van die waarde, en soms nog verder ernaast. Plan dus ruim daaronder.',
+          answer: '“Dat is krap, want deze som kan er flink naast zitten.”',
+          why: 'De regel is grof. In proeven braken delen soms al bij een som van 30%, en andere pas bij 300%. De volgorde van de lasten telt ook, en die zit niet in de som. De laatste 10% is dus geen echte marge. Daarom plannen sommige ontwerpers tot 50%, of rekenen ze met extra veiligheid op de spanning.',
         },
         {
           q: 'Een deel van een trillende machine brak te vroeg. Behalve het trillen trok er ook steeds een vaste kracht aan. Het team bespreekt hoe het volgende deel langer meegaat. Wie heeft gelijk? Kies alle juiste antwoorden.',
@@ -3108,6 +3110,7 @@ export default {
         {
           id: 'usage',
           title: 'Namen naar gebruik',
+          model: { id: 'eng.mechanics.designation.usage', after: 0 },
           teach: [
             'EN 10027-1 legt vast hoe Europese staalnamen zijn opgebouwd. Staal dat naar gebruik heet, begint met een letter: S constructiestaal, E machinestaal, P voor drukapparatuur. Het getal is de minimale vloeigrens in MPa voor de dunste producten: S355, P265.\n\nDaarna volgt de kwaliteitsklasse (quality grade): JR, J0, J2 of K2 voor de kerfslagproef. Na een plusteken komt de leveringstoestand (delivery condition), hoe het staal geleverd wordt: +N normaalgegloeid, +AR walsruw, +QT veredeld (gehard en ontlaten).',
           ],
