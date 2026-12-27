@@ -1440,7 +1440,7 @@ export default {
             ['Radiation', 'The sun warms your face on a cold winter day'],
             ['U-value', 'How easily heat passes through a wall, in W per m² per °C'],
           ],
-          why: 'In the spoon, heat passes upwards from particle to particle: conduction. The fan makes air flow, and that carries the heat along: convection. The sun does not touch you and the air is cold, so that is radiation. The U-value is not a fourth way, but the total for a wall.',
+          why: 'In the spoon, heat passes upwards from particle to particle: conduction. The fan makes air flow, and that carries the heat along: convection. The sun does not touch you and the air is cold, so that is radiation. The U-value is not a fourth way for heat to move, but the total for a wall.',
         },
         {
           q: 'After a repair a valve at 150 °C is left bare. The mechanic thinks wrapping it again is not needed. Which answers to him are right? Select all that apply.',
