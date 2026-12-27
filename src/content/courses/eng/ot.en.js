@@ -1942,7 +1942,7 @@ export default {
           "id": "model",
           "title": "Client, server, model",
           "teach": [
-            "OPC UA (Open Platform Communications Unified Architecture) is an open standard for reading and writing machine data, also published as IEC 62541. The first parts appeared in 2006. After two years of trying it out, the OPC Foundation gave the specification its final release in 2008. Its predecessor, OPC Classic from the 1990s, only worked on Windows; OPC UA works on any platform.\n\nThe default port is 4840: a port is a numbered entry on a computer where a service listens for connections.",
+            "OPC UA (Open Platform Communications Unified Architecture) is an open standard for reading and writing machine data, also published as IEC 62541. The first parts appeared in 2006. After two years of trying it out, the OPC Foundation released the final version in 2008. Its predecessor, OPC Classic from the 1990s, only worked on Windows; OPC UA works on any platform.\n\nThe default port is 4840: a port is a numbered entry on a computer where a service listens for connections.",
             "OPC UA works with a client and a server. The OPC server runs in the PLC, the machine or a gateway and offers the data. A client, such as the MES or SCADA, connects and asks for what it needs.\n\nThe server shows not a bare list but an information model: a tree of objects with names, units and relations, for example Machine → Injection unit → Temperature zone 1 in °C. A client can browse that tree."
           ],
           "why": [

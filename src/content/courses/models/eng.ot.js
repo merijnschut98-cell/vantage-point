@@ -41,7 +41,7 @@ export default {
     },
     parts: [
       P('Industriële DMZ', 'Industrial DMZ', 'DMZ staat voor demilitarized zone: een tussennetwerk waar het verkeer tussen kantoor en fabriek wordt gecontroleerd.', 'DMZ stands for demilitarized zone: an in-between network where traffic between office and plant is checked.'),
-      P('De lagen', 'The layers', 'Laag 4 en 5 zijn kantoor en bedrijf. Laag 3 tot 0 is de fabriek, met onderin de machines.', 'Layers 4 and 5 are office and company. Layers 3 to 0 are the plant, with the machines at the bottom.'),
+      P('De lagen', 'The layers', 'Laag 5 en 4 horen bij kantoor. Laag 3 tot 0 is de fabriek, met onderin de machines.', 'Layers 5 and 4 belong to the office. Layers 3 to 0 are the plant, machines lowest.'),
       P('Het kruis', 'The cross', 'Kantoor en fabriek praten niet direct. Een virus op kantoor komt zo niet meteen bij de machines.', 'There is no direct line. So a virus in the office does not reach the machines at once.'),
     ],
     work: L('Het lab op kantoor wil de oventemperaturen zien. Jij tekent de weg: de fabriek zet ze in de DMZ en het lab haalt ze daar op.', 'The office lab wants to see the oven temperatures. You draw the way: the plant puts them in the DMZ and the lab collects them there.'),
@@ -64,7 +64,7 @@ export default {
       ],
     },
     parts: [
-      P('Onderneming en site', 'Enterprise and site', 'De onderneming is het hele bedrijf. Een site is één vestiging.', 'The enterprise is the whole company. A site is one location.'),
+      P('Onderneming en site', 'Enterprise and site', 'De onderneming is de hele drankgroep. Een site is één vestiging.', 'The enterprise is the whole drinks group. A site is one location.'),
       P('Gebied', 'Area', 'Dit is een afdeling van de site, hier de afdeling die flessen vult.', 'This is a department of the site, here the one that fills bottles.'),
       P('Werkcentrum', 'Work center', 'Dit is een groep apparatuur die samen één soort werk doet, hier lijn 2.', 'This is a group of equipment that together does one kind of work, here line 2.'),
       P('Werkeenheid', 'Work unit', 'Dit is de kleinste doos: één machine, hier de vuller van lijn 2.', 'This is the smallest box: one machine, here the filler of line 2.'),
