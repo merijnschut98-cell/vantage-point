@@ -604,15 +604,15 @@ export function renderLesson(app, params, root) {
         lessonTrail(app, { lesson, model, onStart: (card) => openReel(card) })].filter(Boolean));
     }
 
-    function openReel(startCard) {
+    function openReel(start) {
       closeAct = () => drawReel();
       const level = place && place.level;
-      // The level opener is card 0 of this deck until he has gone past it. It is no card of the lesson: every index of the
-      // trail counts without it, and it has no part, so nothing is counted or locked for it.
-      const withOpener = !!opener && openerDue(app.state, subject, opener.topicKey, opener.level, lesson.id);
+      // The level opener is card 0 of this deck until he has gone past it. It is no card of the lesson: the trail counts
+      // without it, and it has no part, so nothing is counted or locked for it. Opened further on (a stop of a lesson he
+      // knew from the level check) the deck has none, or it would count as seen while it never showed.
+      const withOpener = start === 0 && !!opener && openerDue(app.state, subject, opener.topicKey, opener.level, lesson.id);
       const lessonOwn = reelCards(lesson, { filmMain: filmIsMain(lesson) });
       const cards = withOpener ? [{ kind: 'opener' }, ...lessonOwn] : lessonOwn;
-      const start = withOpener && startCard > 0 ? startCard + 1 : startCard;
       const passedAtOpen = !!(lessonsNow()[lesson.id] || {}).passed;
       const doneAtOpen = doneSet();
       // A part he already did plays again as flashcards without XP and without gating Verder; a passed lesson can be redone.

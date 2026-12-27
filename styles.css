@@ -1621,10 +1621,9 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 .opener-card .opener-title { margin: 0; color: var(--heading); font-size: var(--text-md); }
 .opener-card .opener-plain { display: flex; flex-direction: column; gap: 8px; }
 .opener-card .guide-say { font-size: var(--text-base); }
-.opener-begin { margin-top: 12px; }
 /* The one button of a lesson's introduction stays on the screen: a long trail or large text scrolls behind it.
    The ring in the page colour keeps it apart from what passes under it. */
-.btn-chunky.trail-go, .btn.opener-begin { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 0 0 6px var(--bg); }
+.btn-chunky.trail-go { position: sticky; bottom: calc(12px + env(safe-area-inset-bottom)); z-index: 2; box-shadow: 0 0 0 6px var(--bg); }
 .trail-stop { scroll-margin-bottom: 84px; }
 /* v18 T2: the practice test rows. */
 .tests { display: flex; flex-direction: column; gap: 8px; }

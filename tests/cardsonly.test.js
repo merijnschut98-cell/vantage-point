@@ -91,5 +91,7 @@ test('a part on the lesson deck turns its card and draws no question of its own'
 test('the list only shrinks: the old quiz has no new user, and what is gone leaves the list', () => {
   assert.deepEqual(files.filter((f) => f !== 'quiz.js' && /renderQuiz\(/.test(read(f))), ['lesson.js'], 'a converted screen goes out of this line, a new one never comes in');
   assert.ok(Object.keys(TODO).length <= 2, 'TODO grew');
+  // The one exception the design names (3.8): it stands in the planner, which is a form. Any other question gets a deck.
+  assert.deepEqual(IN_FORM, ['realweek.js'], 'a new screen that asks goes in cards, not between the fields of a form');
   for (const f of [...Object.keys(TODO), ...CARDS, ...OWN_CARDS, ...ON_DECK, ...IN_FORM, ...NOT_QUESTIONS, ...PARTS]) assert.ok(files.includes(f), `${f} is gone: take it out of the list`);
 });

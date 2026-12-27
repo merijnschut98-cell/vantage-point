@@ -220,6 +220,7 @@ function moment(state = withEvent()) {
   return w;
 }
 const stored = (w, v) => reflect(w.before.events, 'e1', v);
+const noTs = (events) => JSON.parse(JSON.stringify(events, (k, v) => (k === 'ts' ? undefined : v))); // when it was said: only for the sync
 // ---- the driver
 const card = (w) => w.root.querySelector('.rw-reflect');
 const how = (w, n) => all(card(w), '.rate-btn')[n - 1].click();
@@ -233,7 +234,7 @@ test('the look back: the same reflection as "Opslaan" wrote, with skills and a l
   how(w, 4); skill(w, 'frame'); skill(w, 'pause'); skill(w, 'other'); skill(w, 'other');
   line(w, '  begin   met de vraag ');
   done(w);
-  assert.deepEqual(w.app.state.events, stored(w, { rating: 4, next: 'begin met de vraag', skills: ['frame', 'pause'] }));
+  assert.deepEqual(noTs(w.app.state.events), stored(w, { rating: 4, next: 'begin met de vraag', skills: ['frame', 'pause'] }));
   assert.deepEqual({ ...w.app.state, events: [] }, { ...w.before, events: [] }, 'nothing else moved');
 });
 
@@ -303,10 +304,10 @@ test('listening back: without a play or a rating the cards stay locked', async (
 test('the look back is stored at the tap, and "Toch anders" puts a mis-tap right', () => {
   const w = moment();
   how(w, 1);
-  assert.deepEqual(w.app.state.events, stored(w, { rating: 1, next: '', skills: [] }));
+  assert.deepEqual(noTs(w.app.state.events), stored(w, { rating: 1, next: '', skills: [] }));
   changeMind(card(w));
   how(w, 4);
-  assert.deepEqual(w.app.state.events, stored(w, { rating: 4, next: '', skills: [] }));
+  assert.deepEqual(noTs(w.app.state.events), stored(w, { rating: 4, next: '', skills: [] }));
 });
 
 test('the look back: a line he typed is kept when he leaves or the app goes to the background', () => {
@@ -350,7 +351,73 @@ test('stored text stays text: an event with a tag in it is shown as typed', () =
   assert.equal(card(w).querySelector('img'), null);
 });
 
+test('the look back: what another device stored for this moment in the meantime is taken along, not wiped by a tap', () => {
+  const w = moment();
+  w.app.state = { ...w.app.state, events: reflect(w.app.state.events, 'e1', { rating: 2, next: 'eerst vragen', skills: ['pause'] }) }; // a sync
+  how(w, 4);
+  assert.deepEqual(noTs(w.app.state.events), stored(w, { rating: 4, next: 'eerst vragen', skills: ['pause'] }));
+  assert.equal(card(w).querySelector('.text-input').value, 'eerst vragen');
+});
+
+test('listening back: a recording that cannot be played says so and locks nobody in', async () => {
+  const w = await listen(3);
+  const cur = () => all(w.root, '.reel-card').findIndex((c) => c.getAttribute('aria-hidden') == null);
+  w.root.querySelector('audio').dispatch('error');
+  assert.ok(w.root.querySelector('.lb-prompt').textContent.includes(t('lbNoAudio')));
+  key('ArrowRight');
+  assert.equal(cur(), 1);
+});
+
+test('listening back: the recording stops on the cards that have no button to stop it, and one plays at a time', async () => {
+  const w = await listen(3);
+  await w.store.save({ ...recording(2), id: 2000, ts: 2000 }, new Blob(['y'], { type: 'audio/webm' }));
+  w.root.replaceChildren();
+  stops.push(renderListenback(w.app, { id: RID }, w.root));
+  await ticks();
+  const audio = w.root.querySelector('.lb-prompt audio');
+  const make = document.createElement;
+  document.createElement = (tag) => { const el = make.call(document, tag); if (tag === 'audio') fake(el); return el; };
+  stops.push(() => { document.createElement = make; });
+  const fake = (a) => { a.paused = true; a.play = () => { a.paused = false; a.dispatch('play'); return Promise.resolve(); }; a.pause = () => { a.paused = true; a.dispatch('pause'); }; };
+  fake(audio);
+  audio.play();
+  key('ArrowRight');
+  assert.equal(audio.paused, false, 'he ticks the checks while he listens');
+  key('ArrowRight');
+  assert.equal(audio.paused, true, 'no button for it on card 3');
+  rateAfter(w, 3);
+  await point(w, 'pace');
+  audio.play();
+  w.root.querySelector('.lb-col-play').click();
+  await ticks();
+  const other = w.root.querySelector('.lb-compare audio');
+  assert.equal(other.paused, false);
+  assert.equal(audio.paused, true, 'one at a time');
+  key('ArrowRight');
+  key('ArrowLeft');
+  assert.equal(other.paused, true, 'left behind');
+});
+
+test('listening back: another number from memory also changes the difference on the third card', async () => {
+  const w = await listen(null);
+  rateBefore(w, 4);
+  play(w);
+  rateAfter(w, 2);
+  changeMind(w.root.querySelector('.lb-prompt'));
+  rateBefore(w, 1);
+  assert.ok(w.root.querySelector('.lb-after').textContent.includes(t('lbGap_harsh', 1, 2, 1)), w.root.querySelector('.lb-after').textContent);
+});
+
 // ---- the opener on the deck: no card of the lesson
+test('a stop further on, in a lesson he knew from the level check: the opener is not marked seen unseen', async () => {
+  const known = { ...defaultState(), courses: { ...defaultState().courses, pm: { ...defaultState().courses.pm, lessons: { [LESSON]: { known: 100 } } } } };
+  const w = await openLesson(known);
+  all(w.root, 'button.trail-stop')[1].click();
+  await ticks();
+  assert.ok(!openerShown(w));
+  assert.deepEqual(levels(w), []);
+});
+
 test('the opener is card 0 of the deck and counts for nothing: the next card is the first of the lesson', async () => {
   const w = await openLesson();
   await trailGo(w);

@@ -68,7 +68,7 @@ function reflectCard(app, e) {
     const now = JSON.stringify([rating, note.value.trim().replace(/\s+/g, ' '), [...skills]]);
     if (now === written) return;
     written = now;
-    app.setState({ ...app.state, events: reflect(app.state.events || [], e.id, { rating, next: note.value, skills: [...skills] }) });
+    app.setState({ ...app.state, events: reflect(app.state.events || [], e.id, { rating, next: note.value, skills: [...skills] }, Date.now()) });
   }
   note.addEventListener('change', write);
   note.addEventListener('keydown', (ev) => { if (ev.key === 'Enter') { ev.preventDefault(); note.blur(); } });
@@ -93,6 +93,11 @@ function reflectCard(app, e) {
 
   function pick(n) {
     if (turning) return;
+    if (rating == null) {
+      // Another device may have stored this look back since the screen was drawn: its line and skills are taken along.
+      const there = ((app.state.events || []).find((x) => x.id === e.id) || {}).reflection;
+      if (there) { note.value = there.next || ''; (there.skills || []).forEach((sk) => skills.add(sk)); }
+    }
     rating = n;
     write();
     const back = backFace(app, { result: 'noted', ken: false, heading: t('rwYouGave', n, t('rate')[n - 1]), question: e.text });

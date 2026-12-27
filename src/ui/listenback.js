@@ -21,12 +21,15 @@ function when(app, ts) {
 }
 
 // An audio player with a 1× / 1.25× switch. urls collects object URLs to revoke.
+// One recording at a time: starting one stops the others.
 function player(app, blob, urls, { autoplay = false, onPlay = null } = {}) {
   const t = app.t;
   const url = URL.createObjectURL(blob);
   urls.push(url);
   const audio = h('audio', { controls: true, src: url, preload: 'metadata', class: 'lb-audio' });
   if (onPlay) audio.addEventListener('play', onPlay, { once: true });
+  urls.audios = [...(urls.audios || []), audio];
+  audio.addEventListener('play', () => urls.audios.forEach((a) => { if (a !== audio) stopAudio(a); }));
   let rate = 1;
   const seg = h('div', { class: 'segmented lb-speed', role: 'radiogroup', 'aria-label': t('lbSpeed') },
     SPEEDS.map((s) => h('button', {
@@ -43,6 +46,8 @@ function player(app, blob, urls, { autoplay = false, onPlay = null } = {}) {
   if (autoplay) audio.play().catch(() => {});
   return h('div', { class: 'lb-player' }, audio, seg);
 }
+
+const stopAudio = (a) => { if (a && a.paused === false) a.pause(); };
 
 const scoreText = (t, r) => [r.score != null ? t('lbScore', r.score) : null, r.coachScore != null ? t('lbCoach', r.coachScore) : null].filter(Boolean).join(' · ');
 
@@ -121,6 +126,7 @@ export function renderListenback(app, params, root) {
             const btn = e.currentTarget;
             btn.disabled = true;
             const blob = await store.audio(x.id);
+            if (left) return; // or it would play on after he has gone
             if (!blob) { slot.replaceChildren(h('p', { class: 'note' }, t('lbNoAudio'))); return; }
             slot.replaceChildren(player(app, blob, urls, { autoplay: true }));
           },
@@ -162,7 +168,15 @@ export function renderListenback(app, params, root) {
     const first = turner();
     let audio = null;
     const listenBlock = blob ? player(app, blob, urls, { onPlay: () => { st.listened = true; sync(); } }) : h('p', { class: 'note' }, t('lbNoAudio'));
-    if (blob) audio = listenBlock.querySelector('audio');
+    if (blob) {
+      audio = listenBlock.querySelector('audio');
+      // A recording this phone cannot play never sends "play": say so, and let him go on.
+      audio.addEventListener('error', () => {
+        if (!listenBlock.querySelector('.note')) listenBlock.append(h('p', { class: 'note' }, t('lbNoAudio')));
+        st.listened = true;
+        sync();
+      });
+    }
     const promptNodes = () => [
       h('p', { class: 'muted small' }, ico(DRILL_ICON[r.drill] || 'mic'), ` ${t(`drill_${r.drill}`)} · ${when(app, r.ts)} · ${r.durationS}s`),
       h('p', { class: 'lb-body' }, r.body),
@@ -173,6 +187,7 @@ export function renderListenback(app, params, root) {
         if (first.turning) return;
         st.before = n;
         first.turn(listenBack());
+        if (second.host.querySelector('.fc-back')) second.host.replaceChildren(afterBack()); // the difference moved with it
         if (st.saved) save();
         sync();
       }));
@@ -211,15 +226,18 @@ export function renderListenback(app, params, root) {
       rateRow('lb-after-rate', st.after, (n) => {
         if (second.turning) return;
         st.after = n;
-        const g = listenGap(st.before, n);
-        const back = backFace(app, { result: 'noted', ken: false, heading: t('roundNoted') });
-        back.append(
-          h('p', { class: `lb-gap ${g && g.verdict === 'fair' ? 'good-text' : 'note'}` }, g ? t(`lbGap_${g.verdict}`, g.before, g.after, Math.abs(g.gap)) : ''),
-          change(() => { if (!second.turning) second.turn(afterFront()); }));
-        second.turn(back);
+        second.turn(afterBack());
         if (st.saved) save();
         sync();
       }));
+    function afterBack() {
+      const g = listenGap(st.before, st.after);
+      const back = backFace(app, { result: 'noted', ken: false, heading: t('roundNoted') });
+      back.append(
+        h('p', { class: `lb-gap ${g && g.verdict === 'fair' ? 'good-text' : 'note'}` }, g ? t(`lbGap_${g.verdict}`, g.before, g.after, Math.abs(g.gap)) : ''),
+        change(() => { if (!second.turning) second.turn(afterFront()); }));
+      return back;
+    }
     second.host.replaceChildren(afterFront());
 
     // Card 4: the one point for the next round. It becomes that round's condition.
@@ -285,6 +303,7 @@ export function renderListenback(app, params, root) {
           onclick: async (e) => {
             const btn = e.currentTarget;
             const b = await store.audio(x.id);
+            if (left) return;
             if (b) btn.replaceWith(player(app, b, urls, { autoplay: true }));
           },
         }, ico('play'), ' ', t('lbPlay')),
@@ -327,6 +346,9 @@ export function renderListenback(app, params, root) {
         return true;
       },
       onEnter(i) {
+        // He ticks the checks while he listens; the cards after that have no button to stop the recording.
+        if (i > 1) stopAudio(audio);
+        if (i !== 4 && cards[4]) cards[4].querySelectorAll('.lb-col audio').forEach(stopAudio);
         if (i === cards.length - 1) endAt = Date.now();
         cards[i].scrollTop = 0;
         if (typeof cards[i].focus === 'function') cards[i].focus({ preventScroll: true });

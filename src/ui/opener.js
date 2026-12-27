@@ -4,7 +4,7 @@
 // gets a deck of this one card. The module page reads the same texts again under "What you learn here" (pathmap.js).
 import { h } from './dom.js';
 import { ico } from './icons.js';
-import { guide, statusModel, statusLine, swipeSeen, markSwipeSeen } from './guide.js';
+import { guide, statusModel, statusLine } from './guide.js';
 import { dueFor } from './flairui.js';
 import { reelPager } from './reelpager.js';
 
@@ -32,7 +32,6 @@ export function openerDeck(app, { subject, level, text, surface, onBegin }) {
   const pager = reelPager(app, {
     axis: 'x',
     surface,
-    tip: { text: t('deckSwipe'), due: () => !swipeSeen(app.state), done: () => app.setState(markSwipeSeen(app.state)) },
     beforeNext: () => { begin(); return true; },
   });
   const card = h('section', { class: 'card opener-card', tabindex: '-1', 'aria-labelledby': 'opener-title' },
