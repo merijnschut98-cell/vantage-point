@@ -22,7 +22,8 @@ test('mercator: Africa is 14 times Greenland in area at true size, and one patch
 test('passages: the bars are on one scale with the barrels', () => {
   const { m, nodes } = of('chokepoints.gulf');
   const bars = nodes.filter((n) => n.tag === 'rect' && n.attrs.height === 20);
-  bars.forEach((b, i) => near(b.attrs.width / bars[4].attrs.width, m.draw.list[i].oil / 23.2, 0.005));
+  bars.forEach((b, i) => near(b.attrs.width / bars[4].attrs.width, m.draw.list[i].oil / 22.5, 0.005));
+  assert.deepEqual(texts(nodes).filter((t) => /^\d+,\d$/.test(t)), ['2,0', '3,6', '4,8', '20,7', '22,5'], 'the figures of 2024, one decimal each');
   assert.equal(bars.filter((b) => b.attrs.class === 'mc-cell-on').length, 2, 'the Bosporus and Hormuz');
 });
 
@@ -34,7 +35,9 @@ test('latitude: New York and Madrid on one line, Amsterdam above it', () => {
   const [ny, madrid, ams] = ofClass(of('globe.latitude').nodes, 'mc-dot-on', 'circle').map((c) => c.attrs.cy);
   assert.equal(ny, madrid);
   assert.ok(ams < ny);
-  near((214 - ny) / 122, Math.sin((40 * Math.PI) / 180), 0.002);
+  const label = of('globe.latitude').nodes.find((n) => n.text === 'Amsterdam').attrs;
+  assert.ok(label['text-anchor'] === 'start' && label.x > 142 + 112 * Math.cos((52 * Math.PI) / 180) && label.x + 9 * 14 * 0.6 < 300, 'the name stands beside the globe, not over its edge');
+  near((204 - ny) / 112, Math.sin((40 * Math.PI) / 180), 0.002);
 });
 
 test('tilt: at noon the sun stands 61 degrees high in June and 15 in December', () => {
@@ -65,4 +68,33 @@ test('the sun has a colour of its own, in both themes', async () => {
   const css = readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   assert.equal(css.match(/^\s*--sun:/gm).length, 3);
   for (const id of ['zones.seasons', 'projection.time']) assert.ok(ofClass(of(id).nodes, 'mc-sun', 'circle').length, id);
+});
+
+test('aircell: the clear sky hangs over the desert, and polder: the peat label leaves the seeping water free', () => {
+  const sun = ofClass(of('zones.belts').nodes, 'mc-sun', 'circle')[0].attrs;
+  assert.ok((sun.cx - 34) / 4 > 30 && (sun.cx - 34) / 4 < 45, 'between 30 and 45 degrees');
+  const box = ofClass(of('delta.soft').nodes, 'mc-gap', 'rect')[0].attrs;
+  assert.ok(box.x >= 168 && box.x + box.width <= 198, 'between the arrow at 165 and the dike');
+});
+
+test('wrong data is refused by every drawing of the map and the climate', () => {
+  const wrong = {
+    'globe.latitude': (d) => ({ parallels: [...d.parallels, 95] }),
+    'projection.choose': () => ({ ratio: 0.5 }),
+    'projection.time': (d) => ({ places: d.places.slice(1) }),
+    'chokepoints.gulf': (d) => ({ list: [{ ...d.list[0], blocked: undefined }, ...d.list.slice(1)] }),
+    'chokepoints.price': (d) => ({ yes: { ...d.yes, steps: d.yes.steps.slice(1) } }),
+    'lens.use': (d) => ({ four: d.four.slice(1) }),
+    'zones.seasons': () => ({ lat: 80 }),
+    'zones.belts': () => ({ up: undefined }),
+    'greenhouse.more': () => ({ escape: undefined }),
+    'delta.soft': () => ({ nap: undefined }),
+    'delta.rise': () => ({ bars: [[73, 26], [59, 124]] }),
+    'outlook.sort': (d) => ({ three: [{ ...d.three[0], sign: 'guessed' }, ...d.three.slice(1)] }),
+  };
+  for (const [id, change] of Object.entries(wrong)) {
+    const m = models[`world.earth.${id}`];
+    const draw = { ...m.draw, ...change(m.draw) };
+    assert.throws(() => drawing({ ...m, draw }, 'nl'), Error, id);
+  }
 });

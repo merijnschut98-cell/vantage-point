@@ -580,7 +580,6 @@ export default {
             'Two fields with the same soil but different farmers give different harvests. The soil counts, and so does the person who works it.',
             'Ask three people why a district is poor and you get three answers. Each looks at something else: the location, the rules or the story told about it.',
           ],
-          model: { id: 'world.earth.lens.limits', after: 1 },
           ask: ['r4', 'c0'],
         },
         {
@@ -597,6 +596,7 @@ export default {
             ask: 'Now you want to know whether it is really down to location. What kind of country do you compare it with?',
             reveal: 'With a country that has no coast either and does well. Watch the neighbours too. Switzerland is rich without a coast, but it lies among rich neighbours that buy its goods. So look for a country with similar neighbours. Then you see better whether it is down to location.',
           },
+          model: { id: 'world.earth.lens.use', after: 0 },
           ask: ['r5', 'c1', 'c2'],
         },
       ],
@@ -2193,7 +2193,7 @@ export default {
           title: 'Is wealth a curse',
           model: { id: 'world.earth.curse.curse', after: 1 },
           teach: [
-            'In 1995 the economists Sachs and Warner compared a large number of countries. Countries that exported many raw materials in 1971, relative to their economy, grew more slowly on average until 1989. That link is called the resource curse.\n\nIt is no law of nature. A 2016 review of 43 studies showed that about 40 percent of the research finds less growth, 40 percent no link and 20 percent more growth.',
+            'In 1995 the economists Sachs and Warner compared a large number of countries. Countries that exported many raw materials in 1971, relative to their economy, grew more slowly on average until 1989. That link is called the resource curse.\n\nIt is no law of nature. A 2016 review of all the research shows that about 40 percent of the studies find less growth, 40 percent no link and 20 percent more growth.',
             'Why do the results differ so much? Mehlum, Moene and Torvik point to institutions: a country’s rules, courts and government. If those are strong, rich soil helps. If they are weak, it pays to grab the money.\n\nBrunnschweiler and Bulte doubt the measure. A country that exports many raw materials and little else was often poor already. When they look at what is in the ground, they see more growth instead.',
           ],
           why: ['An average over many countries does not say what happens in one country. Some resource countries became rich and others stayed poor.', 'What you measure decides what you find. Exporting a lot can mean a country is rich in ore, or that it has little else.'],
@@ -2255,7 +2255,7 @@ export default {
           lintOk: 'offtopic: four businesses',
         },
         {
-          q: '“Oil makes a country poor, that is proven,” says a colleague. A review of 43 studies shows: about 40 percent find less growth, 40 percent no link and 20 percent more growth. What is the best answer?',
+          q: '“Oil makes a country poor, that is proven,” says a colleague. A review of all the research shows: about 40 percent of studies find less growth, 40 percent no link and 20 percent more growth. What is the best answer?',
           kind: 'best',
           hint: 'He makes a claim about every country with oil. Does that fit these shares?',
           options: ['“True, because the biggest group finds less growth.”', '“Results differ, so look at what that country does with the money.”', '“Most studies find no harm, so that has not been proven.”', '“The other way round: a fifth find that oil makes you richer.”'],

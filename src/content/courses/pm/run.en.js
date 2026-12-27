@@ -249,6 +249,7 @@ export default {
             kind: 'worked',
             text: 'You are a junior Lean consultant at a dairy plant, on a project to shorten changeover times. The steering group meets on Tuesday: the plant manager as sponsor, the production manager, the maintenance manager and the controller.\n\nThe Thursday before: you make an A3 status report. Left: changeover time from 95 to 70 minutes, goal 50. Right: one decision, an extra technician for three months.\n\nFriday: four talks of fifteen minutes. The controller wants to know the cost; you add the amount. The maintenance manager fears the technician will vanish afterwards; you add that it will be reviewed after three months.\n\nOn Tuesday the decision is at the top. It is taken in twelve minutes.',
           },
+          model: { id: 'pm.run.steerco.nemawashi', after: 1 },
           ask: ['r0'],
         },
         {
@@ -398,12 +399,6 @@ export default {
             'Think of knitting a scarf for a deadline. By now you should have knitted a certain length, a shorter piece is really finished, and you have used more wool than that piece needs. What was planned, what is really done and what it cost are three separate things.',
             'Think of a baker who is supposed to bake fifty loaves an hour. If the baker bakes forty, they are behind. If those loaves use more flour than expected, it is more expensive. Two ratios, two different questions.',
           ],
-          pictures: [
-            {
-              id: 'pm.run.earned.indices',
-              alt: 'Table of the two indices: SPI is EV divided by PV, CPI is EV divided by AC, and below 1 you are behind or it costs more.',
-            },
-          ],
           ask: ['r0', 'r1', 'c0'],
         },
         {
@@ -421,6 +416,7 @@ export default {
             'Think of a cyclist’s computer. Speed says how fast you ride, heart rate says how hard it costs you. You can be fast and exhausted, or slow and relaxed. One display does not tell which of the two is off.',
             'Think of a student who always handed in late, but finally finished every assignment. In the end every assignment has a tick. That tick says nothing about the date it was handed in.',
           ],
+          model: { id: 'pm.run.earned.read', after: 1 },
           ask: ['r2', 'c1', 'c2'],
         },
         {
@@ -624,12 +620,6 @@ export default {
             'Think of a child who may choose what to buy with pocket money but asks first for a big purchase. The parents need not see every sweet. The steering group works like that with the project manager.',
             'Think of a budget for a school trip: an amount with some margin above it. Stay within it and the teacher arranges it alone. Go over it and the head must agree. That margin is the tolerance.',
           ],
-          pictures: [
-            {
-              id: 'pm.run.exception.cascade',
-              alt: 'Flow of tolerances from the management above the project, via the steering group per phase, to the project manager per work package.',
-            },
-          ],
           ask: ['r2', 'c0', 'c1'],
         },
         {
@@ -647,6 +637,7 @@ export default {
             'Think of a fuel stop: the gauge still stands at half, but you work out you will not get home on it. You refuel now, not when the engine stops.',
             'Think of a taxi meter. It already charges more per kilometre than the quote said. If that rate carries on, you can work out the final fare long before you arrive.',
           ],
+          model: { id: 'pm.run.exception.eac', after: 1 },
           ask: ['r0', 'c2'],
         },
         {
@@ -868,6 +859,7 @@ export default {
             'Think of a shopping list. If it says what you need for dinner, you see at once that a tub of ice cream does not belong. Without a list you buy everything you come across. The goal sentence is that list.',
             'Think of an airport check-in desk. A window seat the agent grants on the spot; for an extra heavy bag they call a supervisor, who knows the price. That way the cost is known and the queue does not jam.',
           ],
+          model: { id: 'pm.run.scope.goal', after: 1 },
           ask: ['r1'],
         },
         {
@@ -2023,6 +2015,7 @@ export default {
             'Think of a theatre production with a set crew, a lighting crew and the actors. Each works fast in its own corner. Trouble arises where the lighting crew has to wait until the set is finished: at the handover.',
             'Think of guests at a party who each want to greet every other guest. With a few guests that is quick. As the party grows, the greetings multiply much faster than the guests, and a large part of the evening goes on greeting.',
           ],
+          model: { id: 'pm.run.workstreams.split', after: 1 },
           ask: ['r0', 'c0'],
         },
         {
@@ -2258,6 +2251,7 @@ export default {
             'Think of a chores list on the fridge: what, who, by when. Every Saturday you go through it together. That way the dripping tap does not wait for months because everyone thinks someone else does it.',
             'Think of a street where a lamppost is broken. If every neighbour thinks someone else will report it, nothing happens. If the neighbourhood association appoints one person, it is done within a day.',
           ],
+          model: { id: 'pm.run.issues.log', after: 1 },
           ask: ['r1', 'c1'],
         },
         {
@@ -2631,6 +2625,7 @@ export default {
             'Think of a staff suggestion box. If you never hear back, not even “we won’t do this”, you stop suggesting. An answer with a reason, even a no, keeps the ideas coming.',
             'Think of a child who breaks something and gets a scolding. Next time it hides the pieces. If the parent reacts calmly, the child comes right away next time to say something is broken.',
           ],
+          model: { id: 'pm.run.tiers.feedback', after: 1 },
           ask: ['r1', 'r2', 'c1'],
         },
       ],
