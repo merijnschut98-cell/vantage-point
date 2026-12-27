@@ -69,6 +69,7 @@ export default {
           simpler: [
             'Honey dripping off a spoon flows in smooth layers: its thickness damps every unrest. Water tumbling down as a waterfall swirls and splashes, because it is too fast to stay calm. That swirling mixes everything, the heat included.',
           ],
+          model: { id: 'eng.fluids.flow.laminar', after: 0 },
           ask: ['r3', 'c0'],
         },
         {
@@ -218,6 +219,7 @@ export default {
           simpler: [
             'Think of a drain that has not been cleaned for years. A crust of soap and grease sits on the wall. The hole is narrower and the wall is rough, so the water runs away with difficulty. Nobody sees it happen, until the sink stays full.',
           ],
+          model: { id: 'eng.fluids.friction.rough', after: 0 },
           ask: ['r4'],
         },
         {
@@ -546,6 +548,7 @@ export default {
           simpler: [
             'Think of a wheelbarrow full of sand that you push up a slope. What you deliver depends on how heavy it is and how fast you walk. But your body has to eat more than that: your muscles get only a part of what is in your bread.',
           ],
+          model: { id: 'eng.fluids.sizing.power', after: 0 },
           ask: ['r1'],
         },
         {
@@ -726,6 +729,7 @@ export default {
           simpler: [
             'Runners have a pace at which they run most smoothly. Force the pace far above or below it, and the stride gets clumsy and knees and ankles wear faster. A pump has such a pace: the BEP.',
           ],
+          model: { id: 'eng.fluids.pumps.bep', after: 0 },
           ask: ['r3', 'c0'],
         },
         {
@@ -847,6 +851,7 @@ export default {
           simpler: [
             'Think of a wind turbine. If the wind blows a little softer, it yields much less power, because the energy in the wind grows faster than the wind speed itself. A pump works the same way: a small step back in speed gives a much bigger step less in power.',
           ],
+          model: { id: 'eng.fluids.speed.laws', after: 0 },
           ask: ['r0', 'r1'],
         },
         {
@@ -1051,6 +1056,7 @@ export default {
           simpler: [
             'A fire engine that sucks water from a canal does badly if the hose is long, thin and kinked, or if the canal is low. Put the engine closer to the water and take a wide, short hose, and it works again. Hot water makes it harder still.',
           ],
+          model: { id: 'eng.fluids.cavitation.fixes', after: 0 },
           ask: ['r3'],
         },
         {
@@ -1172,6 +1178,7 @@ export default {
           simpler: [
             'Think of people passing buckets of water along a line to put out a fire. At every handover a splash goes over the rim. The more links in the line, the less arrives at the end.',
           ],
+          model: { id: 'eng.fluids.pumpsystem.efficiency', after: 0 },
           ask: ['r0'],
         },
         {
@@ -1240,11 +1247,11 @@ export default {
       said: 'What engineers say: “Forty-three percent wire to water and fifty percent more head than anyone needs. That pump house is a heater.”',
       recall: [
         {
-          q: 'A pump system has a motor, a variable speed drive and a pump, each with its own efficiency. How do you work out the efficiency of the whole system, from socket to water?',
-          hint: 'Try it with round numbers: feed 100 units of electricity in and follow them through each part.',
-          options: ['Take the average of the three efficiencies', 'Take the lowest of the three efficiencies', 'Multiply the three efficiencies together', 'Add up the three losses and deduct them from 100%'],
-          answer: 'Multiply the three efficiencies together',
-          why: 'Each link loses a share of what the previous one passes on, so not of the full 100%. That is why you multiply. With 95%, 97% and 70% about 64% is left: lower than any single link. Adding up losses comes close if they are small, but counts part of them twice.',
+          q: 'A supplier gives three efficiencies for a pump system: the variable speed drive manages 95%, the motor 90% and the pump 60%. About how much of the electricity is turned into pressure and flow of the water?',
+          hint: 'Imagine feeding 100 units of electricity in and follow them through each part.',
+          options: ['About 82%: the average of the three efficiencies', 'About 60%: the efficiency of the weakest link', 'About 51%: the three efficiencies multiplied together', 'About 45%: 100% minus the three losses added up'],
+          answer: 'About 51%: the three efficiencies multiplied together',
+          why: 'Of 100 units the drive passes on 95. The motor turns those into 85 or 86, and the pump gives 60% of that to the water: about 51. So each link loses a share of what it receives, not of the full 100. If you add up the losses, you count part of them twice.',
         },
         {
           q: 'A pump has run for years at 30 kW and 150 m³ per hour. Now it still draws 30 kW but delivers only 120 m³ per hour. What does its specific pumping energy (kWh per m³) show?',
@@ -1334,6 +1341,7 @@ export default {
           simpler: [
             'Think of a campfire. Your face feels the radiant heat without touching anything. A metal poker in the fire gets warm on your side too, because the heat creeps through the metal. And the hot air rises and carries heat upward.',
           ],
+          model: { id: 'eng.fluids.transfer.modes', after: 0 },
           ask: ['r0', 'r4'],
         },
         {
@@ -1424,15 +1432,15 @@ export default {
           why: 'The heat has to pass three layers: water, metal and sauce. The slowest one sets the pace. Water and metal let heat through easily; the sluggish layer of sauce against the wall does not. So better mixing on that side helps most. How well all the layers together pass heat is called the U-value.',
         },
         {
-          q: 'A hot pipe loses heat in three ways, and one number sums that up for a wall. What does each word mean?',
+          q: 'You talk with a heating engineer about heat loss. Which example or explanation belongs to each word?',
           kind: 'match',
           pairs: [
-            ['Conduction', 'Heat passing through a solid or still layer, molecule to molecule'],
-            ['Convection', 'A moving liquid or gas carries the heat away'],
-            ['Radiation', 'A hot surface gives off heat without contact'],
+            ['Conduction', 'A steel spoon in hot soup gets hot at the top as well'],
+            ['Convection', 'A fan blows warm air into the room'],
+            ['Radiation', 'The sun warms your face on a cold winter day'],
             ['U-value', 'How easily heat passes through a wall, in W per m² per °C'],
           ],
-          why: 'A pan on the fire shows all three. Through the bottom, heat passes from particle to particle: conduction. The water circulates and carries it along: convection. And beside the flame you feel it without touching anything: radiation. The U-value is not a fourth way, but the total for a wall.',
+          why: 'In the spoon, heat passes upwards from particle to particle: conduction. The fan makes air flow, and that carries the heat along: convection. The sun does not touch you and the air is cold, so that is radiation. The U-value is not a fourth way for heat to move, but the total for a wall.',
         },
         {
           q: 'After a repair a valve at 150 °C is left bare. The mechanic thinks wrapping it again is not needed. Which answers to him are right? Select all that apply.',
@@ -1526,6 +1534,7 @@ export default {
           simpler: [
             'Think of the legs of a duck in cold water. The blood on its way to the foot gives its heat to the blood coming back, because they flow past each other in opposite directions. So the foot gets cold, but the heat stays in the body.',
           ],
+          model: { id: 'eng.fluids.heat.flow', after: 0 },
           ask: ['r2'],
         },
         {
@@ -1573,10 +1582,10 @@ export default {
           why: 'The heat duty is mass flow × specific heat × temperature rise. At the same duty and a rise three times as large, a third of the water is enough.',
         },
         {
-          q: 'Hot water has to warm cold water. They flow past each other with a thin wall in between. The wall cannot be bigger. How do you let them flow to pass on the most heat?',
-          options: ['Both in the same direction', 'Against each other, from two sides', 'At right angles, one flow across the other', 'That does not matter, the wall is the same size'],
-          answer: 'Against each other, from two sides',
-          why: 'Heat passes as long as there is a difference. If they flow the same way, the difference is large at first and then almost gone: the last part does little. If they flow against each other, the cold water keeps meeting warmer liquid. That way the whole area does its share.',
+          q: 'A cooler cools milk with cold water that flows against the milk. After maintenance the water hoses are swapped: the water now flows the same way as the milk. Everything else is the same. What do you notice?',
+          options: ['The milk comes out just as cold, because the wall is still the same size', 'The milk comes out warmer, because near the end little temperature difference is left', 'The milk comes out colder, because the coldest water now meets the hottest milk', 'The milk comes out just as cold, because the same amount of water flows past'],
+          answer: 'The milk comes out warmer, because near the end little temperature difference is left',
+          why: 'Heat passes as long as there is a difference. If milk and water flow the same way, the difference is large at first and then almost gone: the last part of the wall does little. If the water flows against the milk, the milk meets the coldest water at the very end. So swap the hoses back.',
         },
         {
           q: 'A plate cooler cools product with water. The flows and the temperatures at which they enter are the same as last month. Yet the product now leaves 4 °C warmer. What is the most likely cause?',

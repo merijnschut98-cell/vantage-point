@@ -37,6 +37,7 @@ export default {
         },
         {
           "id": "priority",
+          "model": { "id": "eng.cyber.cia.priority", "after": 0 },
           "title": "Wat telt in een fabriek",
           "teach": [
             "Op kantoor staat vertrouwelijkheid vaak voorop. In de fabriek gaan beschikbaarheid en veiligheid voor, met integriteit vlak daarachter: een stilstaande of verkeerd sturende machine kost productie en soms veiligheid. Daarom staat het OT-netwerk (het aparte netwerk voor machines en hun besturing, operationele technologie) los van het kantoornetwerk.\n\nRansomware (software die bestanden versleutelt voor losgeld) raakt de beschikbaarheid. Een gemanipuleerd recept raakt de integriteit. Uitgelekte tekeningen raken de vertrouwelijkheid."
@@ -974,6 +975,7 @@ export default {
         },
         {
           "id": "depth",
+          "model": { "id": "eng.cyber.iec62443.depth", "after": 0 },
           "title": "Gelaagde verdediging",
           "teach": [
             "Kerngedachte is gelaagde verdediging (defence in depth): nooit vertrouwen op één maatregel. Lagen zijn bijvoorbeeld een afgesloten kast (fysiek), zones en firewalls (netwerk), persoonlijke accounts, het uitzetten van ongebruikte diensten en usb-poorten (hardening), bewaking en procedures.\n\nValt één laag weg, dan houdt de volgende de aanvaller nog op. Voor de consultant betekent het: beveiliging hoort in de machinespecificatie (URS, user requirement specification), niet pas bij de oplevering."
@@ -990,6 +992,7 @@ export default {
         },
         {
           "id": "purchase",
+          "model": { "id": "eng.cyber.iec62443.purchase", "after": 0 },
           "title": "Beveiliging bij de inkoop",
           "teach": [
             "Experts discussiëren over certificering. Er bestaan certificaten voor componenten en ontwikkelprocessen (zoals ISASecure), maar veel fabrieken gebruiken de norm vooral als checklist bij inkoop.\n\nTypische fout: een nieuwe lijn kopen en pas bij de fabrieksacceptatietest (FAT, factory acceptance test) over beveiliging beginnen. Dan zijn standaardwachtwoorden en open poorten al ingebouwd. Scherpe vraag: “Staat in onze machinespecificatie welke IEC 62443-eisen de leverancier moet halen?”"
@@ -1199,6 +1202,7 @@ export default {
         },
         {
           "id": "layout",
+          "model": { "id": "eng.cyber.zones.layout", "after": 0 },
           "title": "Een gebruikelijke indeling",
           "teach": [
             "Een gangbare indeling in een fabriek: een zone kantoor, een DMZ (tussennetwerk), een zone voor de fabrieksbrede systemen zoals MES, historian en SCADA-server, per lijn een celzone met PLC’s en HMI’s, en een eigen zone voor het veiligheidssysteem.\n\nDe zones hoeven niet de lagen van een fabrieksmodel te volgen, zoals het bekende Purdue-model: ze volgen het risico."
@@ -1369,6 +1373,7 @@ export default {
       "parts": [
         {
           "id": "levels",
+          "model": { "id": "eng.cyber.seclevels.levels", "after": 0 },
           "title": "Vier niveaus van aanvaller",
           "teach": [
             "Een securitylevel (SL) zegt hoe sterk een aanvaller is die een zone moet kunnen weerstaan. SL 1: per ongeluk of toevallig misbruik, zoals een monteur die de verkeerde laptop aansluit. SL 2: opzettelijk, met eenvoudige middelen en algemene kennis. SL 3: opzettelijk, met geavanceerde methoden, kennis van industriële systemen en redelijke middelen, zoals een georganiseerde criminele groep. SL 4: hetzelfde met ruime middelen en hoge motivatie, zoals een staat."
@@ -1482,15 +1487,15 @@ export default {
           "why": "De norm stelt zeven soorten eisen, en elke soort heeft een eigen doel. Dat de cel blijft draaien, helpt niet als iemand de recepten kopieert. Het gat bij geheimhouding vraagt dus een eigen maatregel, zoals versleutelen of minder mensen toegang geven."
         },
         {
-          "q": "De norm IEC 62443 geeft een deel van het netwerk een beveiligingsniveau, van 1 (tegen vergissingen) tot 4 (tegen de zwaarste aanvallers). Een inkoper vraagt welke aanvaller bij niveau 2 hoort. Wat antwoord je?",
+          "q": "De norm IEC 62443 kent beveiligingsniveaus van 1 (tegen vergissingen) tot 4 (tegen de zwaarste aanvallers). Een ontslagen chauffeur wil wraak. Hij probeert op het fabrieksnetwerk te komen met een wachtwoord dat hij nog kent. Van machinebesturing weet hij niets. Wat is het laagste niveau dat bedoeld is om zo iemand tegen te houden?",
           "options": [
-            "Een opzettelijke aanvaller met eenvoudige middelen",
-            "Een staat als aanvaller, met ruime middelen en veel geduld",
-            "Een monteur die per ongeluk de verkeerde laptop aansluit",
-            "Een groep met diepe kennis van deze installatie en haar zwakke plekken"
+            "Niveau 2: hij wil bewust kwaad, met eenvoudige middelen",
+            "Niveau 4: hij heeft een sterke reden om door te zetten",
+            "Niveau 1: hij is geen hacker en hij werkt in zijn eentje",
+            "Niveau 3: hij kent het bedrijf en de mensen van binnenuit"
           ],
-          "answer": "Een opzettelijke aanvaller met eenvoudige middelen",
-          "why": "Niveau 2 is de eerste stap boven een vergissing: iemand wil echt naar binnen, maar gebruikt gewone hulpmiddelen en weet weinig van fabrieken. Kent hij de techniek van de fabriek, dan zit je op niveau 3. Heeft hij ook heel veel geld en tijd, zoals een staat, dan is het niveau 4."
+          "answer": "Niveau 2: hij wil bewust kwaad, met eenvoudige middelen",
+          "why": "Hij komt met opzet, dus dit is meer dan de vergissing van niveau 1. Zijn middel is een oud wachtwoord: niveau 2. Voor niveau 3 moet een aanvaller de techniek van de fabriek kennen, niet alleen de mensen. Voor niveau 4 komt daar heel veel geld en tijd bij; een sterke reden alleen is niet genoeg."
         },
         {
           "q": "Een leverancier zegt: “Onze machinebesturing is gecertificeerd voor beveiligingsniveau 2, dus jullie deel van het netwerk haalt nu ook niveau 2.” Wat klopt daar niet aan?",
@@ -1520,24 +1525,24 @@ export default {
           "why": "Je kiest per deel, naar wat er mis kan gaan. Overal niveau 4 kost heel veel geld zonder dat het risico dat vraagt. Wat een apparaat zelf aankan, weet alleen de leverancier. Haalt het te weinig, dan hoef je het niet meteen te vervangen: je kunt de weg ernaartoe strenger bewaken."
         },
         {
-          "q": "De norm IEC 62443 kent vier beveiligingsniveaus (SL). Bij elk niveau hoort een sterkere aanvaller. Tegen wie is elk niveau bedoeld?",
+          "q": "De norm IEC 62443 kent vier beveiligingsniveaus (SL), elk tegen een sterkere aanvaller. Vier fabrieken vertellen wie ze buiten willen houden. Welk niveau past bij wie?",
           "kind": "match",
           "pairs": [
             [
               "SL 1",
-              "Een monteur die per ongeluk iets verkeerd doet"
+              "Een collega die per ongeluk op het verkeerde scherm een instelling wijzigt"
             ],
             [
               "SL 2",
-              "Iemand die bewust binnendringt, met eenvoudige middelen"
+              "Een scholier die expres inlogt met een wachtwoord dat hij online vond"
             ],
             [
               "SL 3",
-              "Een groep die fabriekstechniek kent en gericht te werk gaat"
+              "Een bende die losgeld wil en weet hoe een PLC werkt"
             ],
             [
               "SL 4",
-              "Een groep met die kennis plus heel veel geld, tijd en motivatie"
+              "Een buitenlandse dienst die de installatie kent en er jaren aan besteedt"
             ]
           ],
           "why": "De niveaus lopen op in opzet, kennis en middelen. Tegen een vergissing helpt al een wachtwoord op het scherm; tegen een staat heb je veel meer nodig. Zo kies je per deel van de fabriek een niveau dat past bij wie je echt kunt verwachten."
@@ -2553,6 +2558,7 @@ export default {
         },
         {
           "id": "progress",
+          "model": { "id": "eng.cyber.reporting.progress", "after": 0 },
           "title": "Voortgangs- en tussenrapport",
           "teach": [
             "Is het incident na een maand nog niet voorbij, dan stuur je een voortgangsrapport, en het eindrapport binnen een maand nadat het is afgehandeld. Vraagt het CSIRT of de toezichthouder erom, dan stuur je ook een tussentijds verslag.\n\nJe meldt bij je CSIRT (het team dat helpt bij incidenten; voor de meeste fabrikanten het NCSC) en bij je toezichthouder, via het meldportaal van de overheid. Raakt het incident je klanten, dan moet je ook hen waar nodig zonder vertraging informeren."
@@ -2670,24 +2676,24 @@ export default {
           "why": "Een significant incident veroorzaakt of kan ernstige verstoring of financieel verlies veroorzaken. Een geblokkeerde phishingmail of een wachtwoordreset is routine."
         },
         {
-          "q": "Bij een ernstig incident vraagt de Cyberbeveiligingswet meer dan één melding. Welke termijn of welk moment hoort bij elke?",
+          "q": "Een elektronicafabriek heeft een ernstig cyberincident en moet dat melden volgens de Cyberbeveiligingswet, de Nederlandse uitwerking van de Europese NIS2-regels. Welke melding past bij welk moment?",
           "kind": "match",
           "pairs": [
             [
               "Vroegtijdige waarschuwing",
-              "Binnen 24 uur nadat je het weet"
+              "Je weet het sinds vanmorgen en kent de oorzaak nog niet"
             ],
             [
               "Incidentmelding",
-              "Binnen 72 uur, met een eerste beoordeling"
+              "Twee dagen later weet je welke lijnen stilstaan en hoe erg het is"
             ],
             [
               "Eindrapport",
-              "Binnen een maand na de melding"
+              "Binnen een maand is alles hersteld en is de oorzaak bekend"
             ],
             [
               "Voortgangsrapport",
-              "Als het incident na een maand nog loopt"
+              "Een maand na je tweede melding zit de aanvaller nog in het netwerk"
             ]
           ],
           "why": "In het begin weet je weinig, dus de eerste melding is alleen een waarschuwing. Na drie dagen kun je iets zeggen over ernst en gevolgen, en na een maand meestal over de oorzaak. Is het dan nog niet voorbij, dan meld je hoe het ervoor staat; het eindrapport volgt later."
@@ -2799,6 +2805,7 @@ export default {
         },
         {
           "id": "learn",
+          "model": { "id": "eng.cyber.ircycle.learn", "after": 0 },
           "title": "Evalueren",
           "teach": [
             "De laatste fase is de evaluatie (lessons learned): binnen een paar weken met alle betrokkenen terugkijken. Wat ging goed, wat niet, wat was de oorzaak, en welke acties volgen eruit, met eigenaar en datum.\n\nVoor een Lean-consultant voelt dat bekend: het is een A3 of een 5 keer waarom (5 whys), toegepast op een cyberincident."
@@ -2884,24 +2891,24 @@ export default {
           "why": "In het werkgeheugen staat wat er nu draait: ook de malware en met wie die praat. Gaat de stroom eraf, dan is dat weg, en weet je misschien nooit hoe de aanvaller binnenkwam. Trek liever de netwerkkabel eruit en zet de wifi uit. Dan kan het zich niet verspreiden en blijven de sporen staan."
         },
         {
-          "q": "Een cyberincident pak je in fasen aan. Wat betekent elke fase?",
+          "q": "Een fabriek pakt een cyberaanval in fasen aan. Welke actie hoort bij welke fase?",
           "kind": "match",
           "pairs": [
             [
               "Voorbereiding",
-              "Een plan, rollen, een contactlijst op papier, offline back-ups"
+              "Elk halfjaar oefenen wie wie belt als er iets misgaat"
             ],
             [
               "Evaluatie",
-              "Terugkijken met alle betrokkenen, met acties met eigenaar en datum"
+              "Uitzoeken waarom het drie uur duurde voor iemand belde"
             ],
             [
               "Indamming",
-              "De verspreiding stoppen, bijvoorbeeld een verbinding sluiten"
+              "De besmette laptop meteen van het netwerk halen"
             ],
             [
               "Uitroeiing",
-              "De malware en het lek waardoor hij binnenkwam wegnemen"
+              "Het lek dichten waardoor de aanvaller binnenkwam"
             ]
           ],
           "why": "Je voorbereiding bepaalt hoe snel je kunt handelen. Bij de aanval stop je eerst de verspreiding, ook al zit de malware er nog in: indamming. Daarna haal je hem weg en dicht je het gat: uitroeiing. De evaluatie levert verbeteringen op, en die komen weer in de voorbereiding."

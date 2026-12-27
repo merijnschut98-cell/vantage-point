@@ -467,6 +467,7 @@ export default {
         },
         {
           id: 'coordinator',
+          model: { id: 'eng.joining.wps.coordinator', after: 0 },
           title: 'The welding coordinator and the audit',
           teach: [
             'The welding coordinator (ISO 14731) is responsible for this paperwork: which WPS belongs to which weld, which welder may make which weld, which material and filler are on the floor. Under EN 1090-2 one is required from execution class EXC2, the second of four strictness classes for steel structures.\n\nA weld that looks good but is not covered by a WPS or a valid certificate can be rejected in an audit. Ask: which WPS goes with this weld, which WPQR is behind it, and who may make it?',
@@ -4027,6 +4028,7 @@ export default {
         },
         {
           id: 'galvanic',
+          model: { id: 'eng.joining.choosejoint.galvanic', after: 0 },
           title: 'Galvanic corrosion',
           teach: [
             'The galvanic series ranks metals from less noble to noble. Aluminium sits below steel, and steel below stainless steel and carbon fibre. The further apart, the stronger the attack.\n\nAreas count too: a small anode (the metal that dissolves) against a large cathode (the nobler metal) is worst. A steel rivet in a large aluminium sheet is tolerable; an aluminium rivet in a large steel sheet is not. Remedies: an insulating adhesive layer between them, coated rivets, sealing, and a design that stays dry.',

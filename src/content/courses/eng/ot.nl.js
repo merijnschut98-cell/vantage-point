@@ -77,6 +77,10 @@ export default {
         },
         {
           "id": "case",
+          "model": {
+            "id": "eng.ot.levels.case",
+            "after": "example"
+          },
           "title": "Zes systemen plaatsen",
           "example": {
             "kind": "worked",
@@ -234,7 +238,7 @@ export default {
           "id": "maps",
           "title": "Twee kaarten, één fabriek",
           "teach": [
-            "Er zijn twee modellen die bijna hetzelfde tekenen en vaak door elkaar gehaald worden.\n\nHet Purdue-model komt uit het onderzoek van Theodore Williams en een consortium rond Purdue University, begin jaren negentig. Het was bedoeld om informatiestromen in een geautomatiseerde fabriek te beschrijven. Securityspecialisten gebruiken het nu vooral als netwerkarchitectuur: welk systeem in welk netwerkdeel staat, en welk verkeer daartussen mag.",
+            "Er zijn twee modellen die bijna hetzelfde tekenen en vaak door elkaar gehaald worden.\n\nHet Purdue-model komt uit het onderzoek van Theodore Williams en een werkgroep rond Purdue University, in 1989 uitgegeven als boek. Het was bedoeld om informatiestromen in een geautomatiseerde fabriek te beschrijven. Securityspecialisten gebruiken het nu vooral als netwerkarchitectuur: welk systeem in welk netwerkdeel staat, en welk verkeer daartussen mag.",
             "ISA-95 bouwde op Purdue voort, maar is een functiemodel (functional model): het beschrijft welke taken er zijn en welke informatie tussen die taken gaat. Een informatiestroom (information flow) is zo’n vaste uitwisseling, bijvoorbeeld de productieplanning van ERP naar MES.\n\nISA-95 zegt dus niets over kabels of firewalls. Een MES dat in de cloud draait, doet nog steeds niveau-3-werk."
           ],
           "why": [
@@ -254,7 +258,7 @@ export default {
           "id": "layers",
           "title": "Lagen en de DMZ",
           "teach": [
-            "Het Purdue-model zoals je het in securityplaten ziet, telt meestal zes lagen. Niveau 0 tot 3 zijn de fabriek, zoals bij ISA-95. Niveau 4 is het kantoornetwerk van de site, niveau 5 het bedrijfsnetwerk (enterprise network) met de centrale systemen en de verbinding naar internet.\n\nTussen 3 en 4 zit niveau 3.5: de industriële DMZ (demilitarized zone), een tussennetwerk tussen fabriek en kantoor waar het verkeer wordt gecontroleerd. Die laag zat niet in het oorspronkelijke model; vakmensen hebben die laag later toegevoegd."
+            "Het Purdue-model zoals je het in securityplaten ziet, telt meestal zes lagen. Niveau 0 tot 3 zijn de fabriek, zoals bij ISA-95. Niveau 4 is het kantoornetwerk van de site, niveau 5 het bedrijfsnetwerk (enterprise network) met de centrale systemen en de verbinding naar internet.\n\nTussen 3 en 4 zit niveau 3.5: de industriële DMZ (demilitarized zone), een tussennetwerk tussen fabriek en kantoor waar het verkeer wordt gecontroleerd. Het boek van 1989 had niveau 5 al, voor bedrijven met meerdere fabrieken, maar de DMZ niet; vakmensen voegden die later toe."
           ],
           "why": [
             "Securitymensen hadden een manier nodig om te zeggen welke systemen met welke mogen praten. Lagen op afstand van de machine geven dat, en een tussennetwerk tussen fabriek en kantoor voorkomt rechtstreeks contact."
@@ -269,6 +273,10 @@ export default {
         },
         {
           "id": "meaning",
+          "model": {
+            "id": "eng.ot.purdue.meaning",
+            "after": 1
+          },
           "title": "Wat “niveau 3” betekent",
           "teach": [
             "De verwarring zit in het woord “niveau 3”. Een MES-leverancier bedoelt een taak: orders sturen. Een netwerkbeheerder bedoelt een netwerkdeel: het fabrieksnetwerk onder de DMZ. Een cloud-MES is functioneel niveau 3, maar staat in het netwerk buiten niveau 5.\n\nVraag daarom altijd door: “Bedoel je wat het systeem doet, of waar het in het netwerk staat?” De indeling van tekeningen verschilt ook per bron; de nummering is een gewoonte, geen wet.",
@@ -398,7 +406,7 @@ export default {
       "terms": [
         {
           "term": "Purdue-model",
-          "def": "Referentiemodel uit de jaren negentig, nu vooral gebruikt als netwerkarchitectuur met lagen 0 tot 5 en de DMZ op 3.5."
+          "def": "Referentiemodel uit 1989, nu vooral gebruikt als netwerkarchitectuur met lagen 0 tot 5 en de DMZ op 3.5."
         },
         {
           "term": "Industriële DMZ",
@@ -475,6 +483,10 @@ export default {
         },
         {
           "id": "names",
+          "model": {
+            "id": "eng.ot.hierarchy.names",
+            "after": 1
+          },
           "title": "Namen en diepte",
           "teach": [
             "In de praktijk wordt de hiërarchie een naamgevingsconventie (naming convention): een vaste regel voor hoe je apparatuur en meetwaarden noemt, bijvoorbeeld bedrijf/tilburg/perserij/lijn3/pers2/temperatuur. Elke laag een vast woord, altijd in dezelfde volgorde.\n\nDie paden komen terug in de historian, in het MES en in de adressen waaronder MQTT-berichten worden verstuurd (MQTT is een berichtenmethode voor fabrieksdata). Wie ze nu goed kiest, hoeft later niet te vertalen.",
@@ -494,6 +506,10 @@ export default {
         },
         {
           "id": "case",
+          "model": {
+            "id": "eng.ot.hierarchy.case",
+            "after": "example"
+          },
           "title": "Een bakkerijgroep benoemen",
           "example": {
             "kind": "faded",
@@ -698,6 +714,10 @@ export default {
         },
         {
           "id": "case",
+          "model": {
+            "id": "eng.ot.beyond.case",
+            "after": "example"
+          },
           "title": "Een cloud-MES bij een verpakker",
           "example": {
             "kind": "faded",
@@ -1110,6 +1130,10 @@ export default {
         },
         {
           "id": "backflush",
+          "model": {
+            "id": "eng.ot.orderflow.backflush",
+            "after": 1
+          },
           "title": "Backflush en afkeur",
           "teach": [
             "Veel bedrijven gebruiken backflush: het ERP boekt het materiaal automatisch af op basis van de stuklijst en de teruggemelde hoeveelheid, in plaats van elke zak granulaat te scannen. Dat scheelt veel handwerk.\n\nMaar backflush rekent met de norm en met de teruggemelde hoeveelheid. Is de afkeur hoger dan de stuklijst aanneemt, of telt alleen de goede hoeveelheid, dan klopt de voorraad niet meer. In SAP telt teruggemelde afkeur normaal mee; het gat zit dan in afkeur die niet wordt teruggemeld.",
@@ -1726,7 +1750,7 @@ export default {
           "title": "Interval en deadband",
           "teach": [
             "Het sample-interval is hoe vaak een waarde wordt uitgelezen: elke seconde, elke tien seconden, elke minuut. Vuistregel: kies het op de snelheid van het proces. Een ovenwand verandert in minuten, een drukpiek in milliseconden.\n\nHet loopt snel op: 400 tags die elke seconde worden uitgelezen geven ongeveer 35 miljoen waarden per dag.",
-            "Daarom slaan historians niet alles op. Een deadband is een drempel: een nieuwe waarde wordt pas bewaard als die meer dan een ingestelde hoeveelheid afwijkt van de vorige, bijvoorbeeld 0,5 °C. Dat heet ook report by exception: alleen melden als er iets verandert.\n\nCompressie gaat verder: de historian bewaart alleen punten die nodig zijn om de lijn binnen een foutmarge na te tekenen. Het bekendste algoritme heet swinging door."
+            "Daarom slaan historians niet alles op. Een deadband is een drempel: een nieuwe waarde wordt pas bewaard als die meer dan een ingestelde hoeveelheid afwijkt van de laatst bewaarde waarde, bijvoorbeeld 0,5 °C. Dat heet ook report by exception: alleen melden als er iets verandert.\n\nCompressie gaat verder: de historian bewaart alleen punten die nodig zijn om de lijn binnen een foutmarge na te tekenen. Het bekendste algoritme heet swinging door."
           ],
           "why": [
             "Te langzaam lezen mist wat snel gebeurt, en te snel lezen vult de opslag met niets nieuws. De snelheid van het proces is de eerlijke maat voor het interval.",
@@ -1743,6 +1767,10 @@ export default {
         },
         {
           "id": "spike",
+          "model": {
+            "id": "eng.ot.historian.spike",
+            "after": 0
+          },
           "title": "Hoe streng comprimeren",
           "teach": [
             "Wat experts bespreken: hoe streng je comprimeert. Te ruim en je mist een korte piek bij een kwaliteitsprobleem; te krap en de opslag groeit hard.\n\nTypische fout: de standaardinstellingen van de leverancier nooit nagelopen, waardoor een belangrijke druk maar elke minuut wordt bewaard. Scherpe vraag: “Welke tags hebben we nodig voor kwaliteitsanalyse, en met welke deadband worden die bewaard?”"
@@ -1846,7 +1874,7 @@ export default {
             ],
             [
               "Historian",
-              "Een database voor tagwaarden met tijdstempel over jaren"
+              "Een database die tagwaarden met tijdstempel jarenlang bewaart"
             ],
             [
               "Sample-interval",
@@ -1854,7 +1882,7 @@ export default {
             ],
             [
               "Deadband",
-              "Een drempel die een nieuwe waarde moet overschrijden om bewaard te worden"
+              "Hoeveel een waarde moet veranderen voordat die wordt bewaard"
             ]
           ],
           "why": "Neem een oventemperatuur. De tag is de naam van die meting, zodat je hem terugvindt. Het sample-interval zegt dat je bijvoorbeeld elke seconde kijkt. De deadband zegt dat je alleen bewaart wat genoeg veranderd is. De historian bewaart het resultaat, zodat je na maanden nog kunt terugzoeken."
@@ -1886,7 +1914,7 @@ export default {
         },
         {
           "term": "Deadband",
-          "def": "Drempel: een nieuwe waarde wordt pas bewaard als die genoeg afwijkt van de vorige."
+          "def": "Drempel: een nieuwe waarde wordt pas bewaard als die genoeg afwijkt van de laatst bewaarde waarde."
         },
         {
           "term": "Compressie",
@@ -1916,7 +1944,7 @@ export default {
           "id": "model",
           "title": "Client, server, model",
           "teach": [
-            "OPC UA (Open Platform Communications Unified Architecture) is een open standaard om data uit machines te lezen en te schrijven, ook uitgegeven als IEC 62541. De eerste versie verscheen in 2008. De voorganger, OPC Classic uit de jaren negentig, werkte alleen op Windows; OPC UA werkt op elk platform.\n\nDe standaardpoort is 4840: een poort is een genummerd aansluitpunt op een computer waar een dienst naar verbindingen luistert.",
+            "OPC UA (Open Platform Communications Unified Architecture) is een open standaard om data uit machines te lezen en te schrijven, ook uitgegeven als IEC 62541. De eerste delen verschenen in 2006. Na twee jaar uitproberen bracht de OPC Foundation in 2008 de definitieve versie uit. De voorganger, OPC Classic uit de jaren negentig, werkte alleen op Windows; OPC UA werkt op elk platform.\n\nDe standaardpoort is 4840: een poort is een genummerd aansluitpunt op een computer waar een dienst naar verbindingen luistert.",
             "OPC UA werkt met een client en een server. De OPC-server draait in de PLC, de machine of een gateway en biedt de data aan. Een client, zoals het MES of SCADA, maakt verbinding en vraagt om wat nodig is.\n\nDe server toont geen kale lijst maar een informatiemodel (information model): een boom van objecten met namen, eenheden en onderlinge relaties, bijvoorbeeld Machine → Spuitunit → Temperatuur zone 1 in °C. Een client kan door die boom bladeren (browse)."
           ],
           "why": [
@@ -1951,6 +1979,10 @@ export default {
         },
         {
           "id": "companion",
+          "model": {
+            "id": "eng.ot.opcua.companion",
+            "after": 1
+          },
           "title": "Afgesproken modellen en inkopen",
           "teach": [
             "Een informatiemodel per machine helpt maar half als elke bouwer het anders doet. Een companion specification is een afgesproken model voor één soort machine. Voorbeelden: EUROMAP 77 voor spuitgietmachines, umati voor gereedschapsmachines, en PackML voor verpakkingslijnen.\n\nLevert de bouwer volgens zo’n specificatie, dan ziet elke machine van die soort er voor het MES hetzelfde uit.",
@@ -2200,6 +2232,10 @@ export default {
         },
         {
           "id": "case",
+          "model": {
+            "id": "eng.ot.mqtt.case",
+            "after": "example"
+          },
           "title": "Een perserij benoemen",
           "example": {
             "kind": "faded",
@@ -2427,6 +2463,10 @@ export default {
         },
         {
           "id": "case",
+          "model": {
+            "id": "eng.ot.uns.case",
+            "after": "example"
+          },
           "title": "Acht systemen en een hub",
           "example": {
             "kind": "faded",
@@ -3070,6 +3110,10 @@ export default {
         },
         {
           "id": "online",
+          "model": {
+            "id": "eng.ot.change.online",
+            "after": 1
+          },
           "title": "Online en spoedwijzigingen",
           "teach": [
             "Veel PLC’s laten een online wijziging (online change) toe: het programma aanpassen terwijl de machine draait. Dat is handig bij een storing, maar riskant: een fout werkt meteen door, zonder test.\n\nRaakt een wijziging een veiligheidsfunctie, zoals een lichtscherm of noodstop, dan moet die functie opnieuw worden gevalideerd: getest of ze nog doet wat ze moet doen, bijvoorbeeld dat het lichtscherm de machine nog stopt.",
@@ -3269,6 +3313,10 @@ export default {
       "parts": [
         {
           "id": "models",
+          "model": {
+            "id": "eng.ot.governance.models",
+            "after": 1
+          },
           "title": "Drie modellen en governance",
           "teach": [
             "Er zijn grofweg drie modellen. Eén: OT valt onder IT, met een OT-team onder de IT-directeur. Voordeel: één netwerk- en securitybeleid. Risico: te weinig gevoel voor de productie.\n\nTwee: OT blijft bij engineering of de fabrieken, en volgt de IT-standaarden. Drie: een gezamenlijk OT-team met mensen uit beide werelden. Wat beter werkt, verschilt per bedrijf; daarover verschillen vakmensen echt van mening.",
