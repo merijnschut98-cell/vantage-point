@@ -317,5 +317,4 @@ Every name is a label `{ nl, en }` unless it says otherwise. Each shape refuses 
 | `nodetree` | A tree of objects and values, below it a bare register line | `root` L, `objects` (2 of { `name` L, `values` of { `name` L, `value` text }, 3 together }), `bare`, `register` L, `number` | `eng.ot.opcua.companion` |
 | `pubsub` | Sender, broker, three readers, two of them subscribed | `sends`, `reads`, `sender`, `broker`, `none`, `address`, `topic` L; `readers` (3 of { `name` L, `asked` }) | `eng.ot.mqtt.case` |
 | `spaghetti` | Every pair linked above, all linked to a hub below | `systems` (4 to 8), `pair`, `star`, `hub`, `links` L | `eng.ot.uns.case` |
-| `moc` | Four steps down to the baseline | `steps` (4 L), `base`, `note` L | `eng.ot.change.online` |
 | `itot` | OT inside IT, inside engineering, or one team from both | `names` (3 L), `it`, `ot`, `engineering`, `standards`, `plants`, `team` L | `eng.ot.governance.models` |

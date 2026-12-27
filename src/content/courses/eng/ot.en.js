@@ -237,7 +237,7 @@ export default {
           "id": "maps",
           "title": "Two maps, one plant",
           "teach": [
-            "Two models draw almost the same picture and are often mixed up.\n\nThe Purdue model comes from the work of Theodore Williams and a consortium around Purdue University in the early 1990s. It was meant to describe information flows in an automated plant. Security specialists now use it mainly as a network architecture: which system sits in which part of the network, and which traffic may pass between them.",
+            "Two models draw almost the same picture and are often mixed up.\n\nThe Purdue model comes from the work of Theodore Williams and a working group around Purdue University, published as a book in 1989. It was meant to describe information flows in an automated plant. Security specialists now use it mainly as a network architecture: which system sits in which part of the network, and which traffic may pass between them.",
             "ISA-95 built on Purdue, but it is a functional model: it describes which tasks exist and which information passes between them. An information flow is one such fixed exchange, for example the production schedule from ERP to MES.\n\nSo ISA-95 says nothing about cables or firewalls. An MES running in the cloud still does level-3 work."
           ],
           "why": [
@@ -257,7 +257,7 @@ export default {
           "id": "layers",
           "title": "Layers and the DMZ",
           "teach": [
-            "The Purdue model as you see it on security slides usually has six layers. Levels 0 to 3 are the plant, as in ISA-95. Level 4 is the site’s office network, level 5 the enterprise network with the central systems and the connection to the internet.\n\nBetween 3 and 4 sits level 3.5: the industrial DMZ (demilitarized zone), a buffer network between plant and office where traffic is checked. That layer was not in the original model; practitioners added it later."
+            "The Purdue model as you see it on security slides usually has six layers. Levels 0 to 3 are the plant, as in ISA-95. Level 4 is the site’s office network, level 5 the enterprise network with the central systems and the connection to the internet.\n\nBetween 3 and 4 sits level 3.5: the industrial DMZ (demilitarized zone), a buffer network between plant and office where traffic is checked. The book of 1989 already had level 5, for companies with several plants, but not the DMZ; practitioners added that later."
           ],
           "why": [
             "Security people needed a way to say which systems may talk to which. Layers by distance from the machine give that, and a buffer between plant and office stops direct contact."
@@ -405,7 +405,7 @@ export default {
       "terms": [
         {
           "term": "Purdue model",
-          "def": "Reference model from the 1990s, now mainly used as a network architecture with layers 0 to 5 and the DMZ at 3.5."
+          "def": "Reference model from 1989, now mainly used as a network architecture with layers 0 to 5 and the DMZ at 3.5."
         },
         {
           "term": "Industrial DMZ",
@@ -1748,7 +1748,7 @@ export default {
           "title": "Interval and deadband",
           "teach": [
             "The sample interval is how often a value is read: every second, every ten seconds, every minute. Rule of thumb: choose it by the speed of the process. An oven wall changes in minutes, a pressure spike in milliseconds.\n\nIt adds up fast: 400 tags read every second give about 35 million values a day.",
-            "That is why historians do not store everything. A deadband is a threshold: a new value is only kept if it differs from the previous one by more than a set amount, for example 0.5 °C. This is also called report by exception: only report when something changes.\n\nCompression goes further: the historian keeps only the points needed to redraw the line within an error margin. The best-known algorithm is called swinging door."
+            "That is why historians do not store everything. A deadband is a threshold: a new value is only kept if it differs from the last stored value by more than a set amount, for example 0.5 °C. This is also called report by exception: only report when something changes.\n\nCompression goes further: the historian keeps only the points needed to redraw the line within an error margin. The best-known algorithm is called swinging door."
           ],
           "why": [
             "Reading too slowly misses what happens fast, and reading too fast fills storage with nothing new. The speed of the process is the fair guide for the interval.",
@@ -1880,7 +1880,7 @@ export default {
             ],
             [
               "Deadband",
-              "A threshold that a new value must exceed to be kept"
+              "How much a value must change before it is stored"
             ]
           ],
           "why": "Take an oven temperature. The tag is the name of that reading, so you can find it again. The sample interval says you look every second, for example. The deadband says you keep only what has changed enough. The historian stores the result, so you can still look back months later."
@@ -1912,7 +1912,7 @@ export default {
         },
         {
           "term": "Deadband",
-          "def": "A threshold: a new value is only stored if it differs enough from the previous one."
+          "def": "A threshold: a new value is only stored if it differs enough from the last stored value."
         },
         {
           "term": "Compression",
@@ -1942,7 +1942,7 @@ export default {
           "id": "model",
           "title": "Client, server, model",
           "teach": [
-            "OPC UA (Open Platform Communications Unified Architecture) is an open standard for reading and writing machine data, also published as IEC 62541. The first version appeared in 2008. Its predecessor, OPC Classic from the 1990s, only worked on Windows; OPC UA works on any platform.\n\nThe default port is 4840: a port is a numbered entry on a computer where a service listens for connections.",
+            "OPC UA (Open Platform Communications Unified Architecture) is an open standard for reading and writing machine data, also published as IEC 62541. The first parts appeared in 2006. After two years of trying it out, the OPC Foundation gave the specification its final release in 2008. Its predecessor, OPC Classic from the 1990s, only worked on Windows; OPC UA works on any platform.\n\nThe default port is 4840: a port is a numbered entry on a computer where a service listens for connections.",
             "OPC UA works with a client and a server. The OPC server runs in the PLC, the machine or a gateway and offers the data. A client, such as the MES or SCADA, connects and asks for what it needs.\n\nThe server shows not a bare list but an information model: a tree of objects with names, units and relations, for example Machine → Injection unit → Temperature zone 1 in °C. A client can browse that tree."
           ],
           "why": [

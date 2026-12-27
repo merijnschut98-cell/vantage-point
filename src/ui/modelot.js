@@ -1,6 +1,6 @@
 // The drawings of eng.ot (plant automation, IT and OT): the ISA-95 pyramid, the Purdue network layers, the equipment
 // hierarchy, where a task runs, orders down and confirmations up, the deadband, the OPC UA tree, publish and subscribe,
-// point-to-point against a hub, management of change and the three IT/OT models. Same pencil and rules as
+// point-to-point against a hub and the three IT/OT models. Same pencil and rules as
 // modelshapes.js: data in, plain nodes out, colours through the mc- classes. What follows from numbers is worked out,
 // false data is refused.
 import { need, r1, el, path, line, rect, arrow, text } from './modeldraw.js';
@@ -93,7 +93,7 @@ export function twoway(m, L) {
     out.push(line(22, y + 6, 22, y + 72, 'mc-arc'), arrow(22, y + 84, 0, 1, 'mc-head', 12));
     out.push(line(278, y + 84, 278, y + 18, 'mc-arc'), arrow(278, y + 6, 0, -1, 'mc-head', 12));
     out.push(...text(34, y + 44, L(m.down[i]), { width: 112, anchor: 'start' }));
-    out.push(...text(266, y + 44, L(m.up[1 - i]), { width: 112, anchor: 'end' }));
+    out.push(...text(266, y + 44, L(m.up[i]), { width: 112, anchor: 'end' }));
   }
   out.push(...small(34, 62, L(m.downName), { width: 110, anchor: 'start', cls: 'mc-m' }), ...small(266, 62, L(m.upName), { width: 110, anchor: 'end', cls: 'mc-m' }));
   return [out, 304];
@@ -136,7 +136,7 @@ export function deadband(m, L) {
   out.push(...small(298, 246, `${L(m.time)} →`, { width: 120, anchor: 'end', cls: 'mc-m' }));
   out.push(dot(12, 270, 6, 'mc-dot-on'), ...text(26, 270, `${L(m.stored)}: ${n} / ${m.readings.length}`, { width: 260, anchor: 'start' }));
   out.push(dot(12, 292, 4, 'mc-gap mc-line'), ...text(26, 292, `${L(m.skipped)}: ${m.readings.length - n}`, { width: 260, anchor: 'start' }));
-  out.push(rect(4, 306, 16, 14, 'mc-zone mc-lost', 0), ...text(26, 314, `${L(m.name)} ± ${num(m.band)} ${m.unit}`, { width: 270, anchor: 'start' }));
+  out.push(rect(4, 306, 16, 14, 'mc-zone', 0), line(4, 306, 20, 306, 'mc-lost'), line(4, 320, 20, 320, 'mc-lost'), ...text(26, 314, `${L(m.name)} ± ${num(m.band)} ${m.unit}`, { width: 270, anchor: 'start' }));
   return [out, 326];
 }
 
@@ -200,20 +200,6 @@ export function spaghetti(m, L) {
   out.push(...text(298, 96, String(pairs), { anchor: 'end', cls: 'mc-big' }), ...small(298, 120, L(m.links), { width: 80, anchor: 'end' }));
   out.push(...text(298, 254, String(k), { anchor: 'end', cls: 'mc-big' }), ...small(298, 278, L(m.links), { width: 80, anchor: 'end' }));
   return [out, 328];
-}
-
-// Four steps of a change, and the approved version they end in.
-export function moc(m, L) {
-  need(m.steps.length === 4, 'four steps');
-  const out = [];
-  m.steps.forEach((s, i) => {
-    const y = 2 + i * 68;
-    out.push(rect(2, y, 296, 52, 'mc-cell'), ...bold(150, y + 26, L(s), { width: 290 }));
-    out.push(arrow(150, y + 67, 0, 1, 'mc-head', 13));
-  });
-  const y = 2 + 4 * 68;
-  out.push(rect(2, y, 296, 56, 'mc-node-on'), ...bold(150, y + 18, L(m.base), { width: 290, cls: 'mc-on' }), ...small(150, y + 40, L(m.note), { width: 290, cls: 'mc-on' }));
-  return [out, y + 58];
 }
 
 // Three ways to organise: OT inside IT, OT inside engineering with IT's standards, and one team from both. OT is filled in all three.

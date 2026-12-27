@@ -11,7 +11,7 @@ export default {
     // https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard (levels, IEC 62264);
     // https://en.wikipedia.org/wiki/ANSI/ISA-95 (part 1 in 2000)
     source: 'https://www.isa.org/standards-and-publications/isa-standards/isa-95-standard',
-    by: L('ISA-95 (IEC 62264), 2000. De piramide is de gangbare tekening', 'ISA-95 (IEC 62264), 2000. The pyramid is the usual drawing'),
+    by: L('ISA-95 (IEC 62264), eerste deel 2000. De piramide is de gangbare tekening', 'ISA-95 (IEC 62264), first part 2000. The pyramid is the usual drawing'),
     alt: L('Een piramide met vijf niveaus, van 0 onderaan tot 4 bovenaan. Ernaast staat hoe snel elk niveau beslist: van maanden bovenaan tot seconden beneden.', 'A pyramid with five levels, 0 at the bottom and 4 at the top. Beside it is how fast each level decides, from months to seconds.'),
     draw: {
       levels: [L('ERP', 'ERP'), L('MES', 'MES'), L('PLC, SCADA', 'PLC, SCADA'), L('sensoren', 'sensors'), L('proces', 'process')],
@@ -19,20 +19,20 @@ export default {
       times: [L('maanden tot dagen', 'months to days'), L('dagen tot seconden', 'days to seconds'), L('seconden en minder', 'seconds and less')],
     },
     parts: [
-      P('PLC, SCADA', 'PLC, SCADA', 'Een PLC is de computer die een machine aanstuurt. Met SCADA volgt een operator de installatie.', 'A PLC is the computer that runs a machine. With SCADA an operator watches the installation.'),
-      P('MES en ERP', 'MES and ERP', 'Het MES stuurt de orders op de lijnen. Het ERP plant inkoop en voorraad.', 'The MES runs the orders on the lines. The ERP plans purchasing and stock.'),
-      P('Tijdschaal', 'Timescale', 'ERP beslist over maanden tot dagen, MES over dagen tot seconden, daaronder seconden en minder.', 'ERP decides over months to days, MES over days to seconds, below that seconds and less.'),
+      P('PLC, SCADA', 'PLC, SCADA', 'Een PLC is de computer die een machine aanstuurt. Met SCADA volgt een operator alles op schermen.', 'A PLC is the computer that runs a machine. With SCADA an operator watches everything on screens.'),
+      P('MES en ERP', 'MES and ERP', 'Het MES verdeelt de orders over de lijnen. Het ERP plant klantorders, inkoop en voorraad.', 'The MES spreads the orders over the lines. The ERP plans customer orders, purchasing and stock.'),
+      P('Tijdschaal', 'Timescale', 'ERP beslist over maanden tot dagen, MES over dagen tot seconden. Daaronder gaat het om seconden en minder.', 'ERP decides over months to days, MES over days to seconds. Below that it is seconds and less.'),
     ],
-    work: L('Een leverancier biedt een programma aan dat elke dienst de orders over de lijnen verdeelt. Jij zet het bij niveau 3, want het rekent in diensten en uren.', 'A supplier offers a program that spreads the orders over the lines every shift. You put it at level 3, because it works in shifts and hours.'),
+    work: L('Een leverancier verkoopt een programma dat elke dienst de orders verdeelt. Beslissen per dienst hoort bij niveau 3. Daar zit het MES al, dus vraag je eerst wat dit programma extra doet.', 'A supplier sells a program that spreads the orders every shift. Deciding per shift belongs to level 3. The MES already sits there, so first you ask what this program adds.'),
   },
 
   'eng.ot.purdue.meaning': {
     shape: 'netlayers',
     name: L('Het Purdue-model met DMZ', 'The Purdue model with a DMZ'),
-    // https://en.wikipedia.org/wiki/Purdue_Enterprise_Reference_Architecture : Williams and the consortium, 1990s,
-    // levels 0 to 4. The DMZ is not in it; practice added it (the lesson says the same).
-    source: 'https://en.wikipedia.org/wiki/Purdue_Enterprise_Reference_Architecture',
-    by: L('Theodore Williams, Purdue, rond 1992. De DMZ kwam later', 'Theodore Williams, Purdue, around 1992. The DMZ came later'),
+    // The book of 1989 (chapter 3, figures 3-1 to 3-3): levels 1 to 4 above the process, and a level 5 for a company with
+    // several plants. No DMZ. https://www.pera.net/Pera/Wha_PERA_Ref_Model.html : 3.5 is a later addition for firewalls.
+    source: 'https://www.pera.net/Pera/PurdueReferenceModel/ReferenceModel.html',
+    by: L('Williams, Purdue, 1989. De DMZ kwam later', 'Williams, Purdue, 1989. The DMZ came later'),
     alt: L('Netwerklagen: boven 5 en 4 van kantoor, dan 3.5 de industriële DMZ, onder 3 tot 0 van de fabriek. De rechte weg van 4 naar 3 is doorgekruist.', 'Network layers: office layers 5 and 4, the industrial DMZ at 3.5, plant layers 3 to 0. The direct way from 4 to 3 is crossed out.'),
     draw: {
       office: [{ level: 5, name: L('bedrijfsnetwerk', 'enterprise network') }, { level: 4, name: L('kantoornetwerk', 'office network') }],
@@ -40,11 +40,11 @@ export default {
       plant: [3, 2, 1, 0], plantName: L('fabrieksnetwerk', 'plant network'), no: L('niet direct', 'no direct line'),
     },
     parts: [
-      P('Industriële DMZ', 'Industrial DMZ', 'DMZ betekent gedemilitariseerde zone: een tussennetwerk waar het verkeer wordt gecontroleerd.', 'DMZ means demilitarized zone: an in-between network where the traffic is checked.'),
-      P('Laag 3 tot 0', 'Layers 3 to 0', 'Dit is het fabrieksnetwerk, met de productiesystemen en de machines.', 'This is the plant network, with the production systems and the machines.'),
-      P('Het kruis', 'The cross', 'Kantoor en fabriek praten niet direct met elkaar, alleen met de DMZ.', 'There is no direct line: office and plant talk only to the DMZ.'),
+      P('Industriële DMZ', 'Industrial DMZ', 'DMZ staat voor demilitarized zone: een tussennetwerk waar het verkeer tussen kantoor en fabriek wordt gecontroleerd.', 'DMZ stands for demilitarized zone: an in-between network where traffic between office and plant is checked.'),
+      P('De lagen', 'The layers', 'Laag 4 en 5 zijn kantoor en bedrijf. Laag 3 tot 0 is de fabriek, met onderin de machines.', 'Layers 4 and 5 are office and company. Layers 3 to 0 are the plant, with the machines at the bottom.'),
+      P('Het kruis', 'The cross', 'Kantoor en fabriek praten niet direct. Een virus op kantoor komt zo niet meteen bij de machines.', 'There is no direct line. So a virus in the office does not reach the machines at once.'),
     ],
-    work: L('Het lab op kantoor wil oventemperaturen. Jij tekent de weg: de fabriek zet ze klaar in de DMZ, het lab haalt ze daar op.', 'The lab wants oven temperatures. You draw the way: the plant puts them in the DMZ, the lab collects them there.'),
+    work: L('Het lab op kantoor wil de oventemperaturen zien. Jij tekent de weg: de fabriek zet ze in de DMZ en het lab haalt ze daar op.', 'The office lab wants to see the oven temperatures. You draw the way: the plant puts them in the DMZ and the lab collects them there.'),
   },
 
   'eng.ot.hierarchy.names': {
@@ -65,18 +65,19 @@ export default {
     },
     parts: [
       P('Onderneming en site', 'Enterprise and site', 'De onderneming is het hele bedrijf. Een site is één vestiging.', 'The enterprise is the whole company. A site is one location.'),
-      P('Gebied en werkcentrum', 'Area and work center', 'Een gebied is een afdeling. Een werkcentrum is een groep apparatuur die samenwerkt.', 'An area is a department. A work center is a group of equipment working together.'),
-      P('Werkeenheid', 'Work unit', 'Dit is de kleinste doos, hier de vuller van lijn 2.', 'This is the smallest box, here the filler of line 2.'),
+      P('Gebied', 'Area', 'Dit is een afdeling van de site, hier de afdeling die flessen vult.', 'This is a department of the site, here the one that fills bottles.'),
+      P('Werkcentrum', 'Work center', 'Dit is een groep apparatuur die samen één soort werk doet, hier lijn 2.', 'This is a group of equipment that together does one kind of work, here line 2.'),
+      P('Werkeenheid', 'Work unit', 'Dit is de kleinste doos: één machine, hier de vuller van lijn 2.', 'This is the smallest box: one machine, here the filler of line 2.'),
     ],
-    work: L('Je noemt de temperatuur van de vuller van buiten naar binnen: drankgroep/zwolle/afvullen/lijn2/vuller/temperatuur.', 'You name the filler temperature from the outside in: drinks group/zwolle/filling/line2/filler/temperature.'),
+    work: L('Je zoekt de temperatuur van de vuller op. Lees de dozen van buiten naar binnen en je hebt het adres: drankgroep/zwolle/afvullen/lijn2/vuller/temperatuur. Elke andere machine krijgt een adres met dezelfde opbouw.', 'You look up the temperature of the filler. Read the boxes from the outside in and you have the address: drinksgroup/zwolle/filling/line2/filler/temperature. Every other machine gets an address built the same way.'),
   },
 
   'eng.ot.hierarchy.case': {
     shape: 'lenses',
-    name: L('De vier werkgebieden van MOM', 'The four operations areas of MOM'),
+    name: L('De vier werkgebieden', 'The four operations areas'),
     // https://en.wikipedia.org/wiki/ANSI/ISA-95 : production, maintenance, quality and inventory operations
     source: 'https://en.wikipedia.org/wiki/ANSI/ISA-95',
-    by: L('ISA-95, deel 3', 'ISA-95, part 3'),
+    by: L('ISA-95, deel 3, 2005', 'ISA-95, part 3, 2005'),
     alt: L('Vier vakken rond één order: productie, kwaliteit, onderhoud en voorraad, elk met wat dat werkgebied voor die order doet.', 'Four boxes around one order: production, quality, maintenance and inventory, each with what that area does for the order.'),
     draw: {
       four: [
@@ -89,10 +90,10 @@ export default {
     },
     parts: [
       P('MOM', 'MOM', 'Dat betekent manufacturing operations management: al het werk op niveau 3 om de fabriek te laten draaien.', 'It stands for manufacturing operations management: all the level-3 work that keeps the plant running.'),
-      P('Productie en kwaliteit', 'Production and quality', 'Productie laat de potten vullen. Kwaliteit laat het gewicht controleren, zodat de inhoud klopt.', 'Production has to fill the jars. Quality has to check the weight, so that the content is right.'),
-      P('Onderhoud en voorraad', 'Maintenance and inventory', 'Onderhoud moet de vuller smeren. Voorraad moet de deksels klaarleggen, anders staat de lijn stil.', 'Maintenance must grease the filler. Inventory must have lids ready, or the line stops.'),
+      P('Productie en kwaliteit', 'Production and quality', 'Productie moet de potten vullen. Kwaliteit moet het gewicht controleren, zodat er genoeg jam in zit.', 'Production has to fill the jars. Quality has to check the weight, so that they hold enough jam.'),
+      P('Onderhoud en voorraad', 'Maintenance and inventory', 'Onderhoud moet de vuller smeren. Voorraad moet de deksels klaarleggen. Vergeet iemand dat, dan staat de lijn stil.', 'Maintenance has to grease the filler. Inventory must have lids ready. If someone forgets, the line stops.'),
     ],
-    work: L('Voor een order van 500 potten jam vraag je de leverancier per vak: kan uw pakket de vuller smeren inplannen? Zo niet, dan weet je dat vóór de koop.', 'For an order of 500 jars of jam you ask the supplier box by box: can your package plan when to grease the filler? If not, you know before buying.'),
+    work: L('Een leverancier toont zijn MES. Loop met een order van 500 potten jam de vakken langs. Kan het pakket ook plannen wanneer de vuller gesmeerd wordt? Vraag dat vóór de koop.', 'A supplier shows its MES. Take an order of 500 jars of jam past the boxes. Can the package also plan when the filler is greased? Ask before you buy.'),
   },
 
   'eng.ot.beyond.case': {
@@ -109,17 +110,17 @@ export default {
       cut: L('internet weg', 'internet down'),
     },
     parts: [
-      P('PLC', 'PLC', 'Deze computer bij de machine stuurt die machine aan. Wat binnen milliseconden moet gebeuren, hoort hier.', 'This computer at the machine runs that machine. What must happen within milliseconds belongs here.'),
-      P('Edge-laag', 'Edge layer', 'Dit zijn computers in de fabriek. Wat daarop draait, werkt zonder internet door.', 'These are computers in the plant. What runs on them works without internet.'),
-      P('Cloud', 'Cloud', 'Dit zijn computers van een leverancier in een datacenter ver weg. Wat daar draait, mag even wachten.', 'These are a supplier’s computers in a data centre far away. What runs there can wait a while.'),
-      P('Het kruis', 'The cross', 'Als het internet wegvalt, werken de twee onderste plekken door. Hoe lang dat kan, heet site-autonomie.', 'With the internet down, the lower two places keep working. How long that lasts is called site autonomy.'),
+      P('PLC', 'PLC', 'Deze computer bij de machine stuurt die aan. Hier hoort wat binnen milliseconden moet gebeuren.', 'This computer at the machine runs it. What must happen within milliseconds belongs here.'),
+      P('Edge-laag', 'Edge layer', 'Dit zijn computers in de fabriek zelf. Wat daarop draait, werkt zonder internet door.', 'These are computers in the plant itself. What runs on them works without internet.'),
+      P('Cloud', 'Cloud', 'Dit is een datacenter ver weg. Een maandrapport mag even wachten en past hier.', 'This is a data centre far away. A monthly report can wait a while and fits here.'),
+      P('Het kruis', 'The cross', 'Is het internet weg, dan werken de onderste twee door. Hoe lang dat kan, heet site-autonomie.', 'With the internet down, the lower two keep working. How long that can last is called site autonomy.'),
     ],
-    work: L('Een bottelarij drukt op elke doos een etiket. Jij vraagt waar de etiketteksten staan. Staan ze alleen in de cloud, dan zet je ze ook op de edge-laag.', 'A bottling plant prints a label on every box. You ask where the label texts are kept. If only in the cloud, you put them on the edge layer too.'),
+    work: L('Een bottelarij print etiketten. Jij vraagt waar de teksten staan. Alleen in de cloud? Dan stopt het printen zonder internet, dus zet je ze ook op de edge-laag.', 'A bottling plant prints labels. You ask where the texts are kept. Only in the cloud? Then printing stops without internet, so you put them on the edge layer too.'),
   },
 
   'eng.ot.orderflow.backflush': {
     shape: 'twoway',
-    name: L('Twee stromen tussen kantoor en vloer', 'Two flows between office and floor'),
+    name: L('Twee stromen in de fabriek', 'Two flows in the plant'),
     own: true,
     alt: L('ERP boven, MES in het midden, PLC onder. Links gaan productieorder en recept omlaag, rechts gaan tellingen en terugmelding omhoog.', 'ERP on top, MES in the middle, PLC below. On the left production order and recipe go down, on the right counts and confirmation go up.'),
     draw: {
@@ -128,12 +129,12 @@ export default {
       downName: L('omlaag', 'down'), upName: L('omhoog', 'up'),
     },
     parts: [
-      P('ERP', 'ERP', 'Het bedrijfssysteem zegt wat er gemaakt moet worden.', 'The business system says what has to be made.'),
-      P('MES', 'MES', 'Dit systeem maakt van een order werk voor een lijn en verzamelt de resultaten.', 'This system turns an order into work for a line and collects the results.'),
-      P('PLC', 'PLC', 'Dit is de besturing van de machine. Zij krijgt de instellingen en telt wat er gemaakt is.', 'This is the controller of the machine. It gets the settings and counts what has been made.'),
-      P('Terugmelding', 'Confirmation', 'Dit bericht zegt hoeveel goed en afgekeurd is gemaakt en hoeveel uur dat kostte.', 'This message says how many good and rejected parts were made and how many hours it took.'),
+      P('ERP', 'ERP', 'Dit bedrijfssysteem zegt met een productieorder wat er gemaakt moet worden.', 'This business system says with a production order what must be made.'),
+      P('MES', 'MES', 'Dit productiesysteem geeft de order aan een lijn en verzamelt de tellingen.', 'This production system gives the order to a line and collects the counts.'),
+      P('PLC', 'PLC', 'Deze computer stuurt de machine aan, met de instellingen uit het recept.', 'This computer runs the machine, with the settings from the recipe.'),
+      P('Terugmelding', 'Confirmation', 'Dit bericht vertelt het ERP hoeveel er goed en afgekeurd is, en hoeveel uur het kostte.', 'This message tells the ERP how much is good and rejected, and how many hours it took.'),
     ],
-    work: L('Een planner ziet in het ERP niet dat een order klaar is. Jij loopt rechts van onder naar boven: telt de PLC, heeft het MES de telling, is er teruggemeld?', 'A planner cannot see in the ERP that an order is done. You walk up the right side: does the PLC count, has the MES got it, was it confirmed?'),
+    work: L('De pallets staan klaar, maar in het ERP loopt de order nog. Ga rechts van onder naar boven: telde de PLC, kreeg het MES dat, is er teruggemeld?', 'The pallets are ready, but in the ERP the order still runs. Go up the right side: did the PLC count, did the MES get it, was it confirmed?'),
   },
 
   'eng.ot.historian.spike': {
@@ -146,20 +147,21 @@ export default {
       value: L('temperatuur', 'temperature'), time: L('tijd', 'time'), stored: L('bewaard', 'stored'), skipped: L('niet bewaard', 'not stored'), name: L('deadband', 'deadband'),
     },
     parts: [
-      P('Band', 'Band', 'De drempel loopt een halve graad boven en onder de laatst bewaarde waarde.', 'The threshold runs half a degree above and below the last stored value.'),
-      P('Grote stip', 'Large dot', 'Deze waarde viel buiten de band. Ze wordt bewaard en de band schuift mee.', 'This value fell outside the band. It is stored and the band moves with it.'),
+      P('Historian', 'Historian', 'Deze database bewaart meetwaarden met hun tijdstip, jarenlang.', 'This database keeps readings with their time, for years.'),
+      P('Deadband', 'Deadband', 'Dit is een drempel. De band loopt hier een halve graad boven en onder de laatst bewaarde waarde.', 'This is a threshold. Here the band runs half a degree above and below the last stored value.'),
       P('Kleine stip', 'Small dot', 'Deze waarde bleef binnen de band. Ze is wel gemeten, maar wordt niet bewaard.', 'This value stayed inside the band. It was measured, but it is not stored.'),
-      P('Historian', 'Historian', 'Dit is de database die meetwaarden met hun tijdstip jarenlang bewaart.', 'This is the database that keeps readings with their time for years.'),
+      P('Grote stip', 'Large dot', 'Deze waarde viel buiten de band. Ze wordt bewaard en de band schuift mee.', 'This value fell outside the band. It is stored and the band moves with it.'),
     ],
-    work: L('Een beheerder zet de drempel voor een koelcel op 2 °C. Jij vraagt welke verandering de kwaliteitsdienst nog wil terugzien, en kiest de deadband daar ruim onder.', 'An administrator sets the threshold for a cold store to 2 °C. You ask which change the quality team still wants to see, and choose the deadband well below it.'),
+    work: L('Bij een koelcel staat de deadband op 2 °C. Een stijging van 1,5 °C zie je later dus niet terug. Jij vraagt welke verandering kwaliteit wil zien en stelt een kleinere drempel voor.', 'For a cold store the deadband is 2 °C. So you will not see a rise of 1.5 °C afterwards. You ask which change quality wants to see and suggest a smaller threshold.'),
   },
 
   'eng.ot.opcua.companion': {
     shape: 'nodetree',
-    name: L('Het informatiemodel van OPC UA', 'The information model of OPC UA'),
-    // https://en.wikipedia.org/wiki/OPC_Unified_Architecture : OPC Foundation, IEC 62541, information model
-    source: 'https://en.wikipedia.org/wiki/OPC_Unified_Architecture',
-    by: L('OPC Foundation (IEC 62541)', 'OPC Foundation (IEC 62541)'),
+    name: L('Informatiemodel van OPC UA', 'OPC UA information model'),
+    // The brochure of the OPC Foundation, chapter "The next OPC generation": released in 2008, later IEC 62541.
+    // The first parts of the text were released in 2006: https://www.opcconnect.com/ua.php
+    source: 'https://opcfoundation.org/opcua-en.pdf',
+    by: L('OPC Foundation, 2008; ook IEC 62541', 'OPC Foundation, 2008; also IEC 62541'),
     alt: L('Een boom: een machine met een spuitunit en een sluitunit, met temperaturen en sluitkracht met eenheid. Daaronder één kale regel uit een registerlijst.', 'A tree: a machine with an injection unit and a clamping unit, with temperatures and clamping force with units. Below it, one bare line from a register list.'),
     draw: {
       root: L('Machine', 'Machine'),
@@ -170,11 +172,11 @@ export default {
       bare: L('kale lijst', 'bare list'), register: L('register 40001', 'register 40001'), number: 215,
     },
     parts: [
-      P('Boom', 'Tree', 'De machine biedt via de standaard OPC UA deze boom aan: elk onderdeel hangt onder een ander.', 'Through the OPC UA standard the machine offers this tree: each item hangs under another.'),
-      P('Naam en eenheid', 'Name and unit', 'Bij Temperatuur zone 2 staat 220 °C, dus niemand hoeft te raden.', 'Temperature zone 2 reads 220 °C, so nobody has to guess.'),
-      P('Kale lijst', 'Bare list', 'Register 40001 zegt alleen waar iets staat, niet wat het betekent.', 'Register 40001 only says where something is kept, not what it means.'),
+      P('Boom', 'Tree', 'De machine toont haar gegevens als een boom. Zo zie je bij welk onderdeel een waarde hoort.', 'The machine shows its data as a tree. That way you see which part a value belongs to.'),
+      P('Naam en eenheid', 'Name and unit', 'Temperatuur zone 2 is 220 °C en de sluitkracht 800 kN (kilonewton). Je hoeft niets te raden.', 'Temperature zone 2 is 220 °C and the clamping force 800 kN (kilonewtons). You need not guess.'),
+      P('Kale lijst', 'Bare list', 'Register 40001 is een genummerd geheugenvakje in de besturing. Is 215 een temperatuur of een telling?', 'Register 40001 is a numbered memory slot in the controller. Is 215 a temperature or a count?'),
     ],
-    work: L('Het MES-team zoekt de sluitkracht. Jij bladert: Machine, Sluitunit, Sluitkracht. Staat ze er niet, dan vraag je de bouwer haar toe te voegen.', 'The MES team wants the clamping force. You browse: Machine, Clamping unit, Clamping force. If it is missing, you ask the builder to add it.'),
+    work: L('Het MES moet de sluitkracht gaan bewaren. Jij loopt met de technicus de boom af: Machine, Sluitunit, Sluitkracht. Staat die er niet in, dan vraag je de machinebouwer om die toe te voegen.', 'The MES has to start keeping the clamping force. With the technician you walk down the tree: Machine, Clamping unit, Clamping force. If it is missing, you ask the machine builder to add it.'),
   },
 
   'eng.ot.mqtt.case': {
@@ -190,12 +192,12 @@ export default {
       none: L('niet geabonneerd', 'not subscribed'), address: L('topic', 'topic'), topic: L('bakkerij/oven2/status', 'bakery/oven2/status'),
     },
     parts: [
-      P('Zender', 'Sender', 'Hier publiceert oven 2 zonder te weten wie het leest.', 'Here oven 2 publishes without knowing who reads it.'),
-      P('Broker', 'Broker', 'De server in het midden ontvangt en stuurt door.', 'The server in the middle receives and passes on.'),
-      P('Lezers', 'Readers', 'Het scherm en het rapport zijn geabonneerd op dit topic. De planning is niet geabonneerd.', 'The screen and the report are subscribed to this topic. The planning is not subscribed.'),
-      P('Topic', 'Topic', 'Dit is het adres van het bericht, met lagen die door schuine strepen gescheiden zijn.', 'This is the address of the message, with layers separated by slashes.'),
+      P('Zender', 'Sender', 'Oven 2 stuurt een bericht over zijn status. De oven hoeft niet te weten wie het leest.', 'Oven 2 sends a message about its status. The oven does not need to know who reads it.'),
+      P('Broker', 'Broker', 'Deze server ontvangt elk bericht en stuurt het door naar wie geabonneerd is.', 'This server receives every message and passes it on to whoever is subscribed.'),
+      P('Lezers', 'Readers', 'Het scherm en het rapport krijgen het bericht. De planning is niet geabonneerd.', 'The screen and the report get the message. The planning is not subscribed.'),
+      P('Topic', 'Topic', 'Dit is het adres van het bericht, in lagen: bakkerij, oven, status.', 'This is the address of the message, in layers: bakery, oven, status.'),
     ],
-    work: L('Er komt een energiedashboard bij. Aan de oven verandert niets: je abonneert het nieuwe dashboard op bakkerij/oven2/status en het ontvangt de berichten.', 'An energy dashboard is added. Nothing changes at the oven: you subscribe the new dashboard to bakery/oven2/status and it receives the messages.'),
+    work: L('Er komt een energiedashboard bij. Aan de oven verandert niets: je abonneert het dashboard op bakkerij/oven2/status. Vraag wel wie er mag meelezen.', 'An energy dashboard is added. Nothing changes at the oven: you subscribe the dashboard to bakery/oven2/status. But ask who is allowed to read along.'),
   },
 
   'eng.ot.uns.case': {
@@ -207,30 +209,35 @@ export default {
     alt: L('Boven zes systemen die elk met elk verbonden zijn, met 15 koppelingen. Onder dezelfde zes rond één hub, met 6 koppelingen.', 'Above, six systems each linked to each, with 15 links. Below, the same six around one hub, with 6 links.'),
     draw: { systems: 6, pair: L('punt-tot-punt', 'point-to-point'), star: L('met een hub', 'with a hub'), hub: L('hub', 'hub'), links: L('koppelingen', 'links') },
     parts: [
-      P('Punt-tot-punt', 'Point-to-point', 'Elk paar systemen krijgt een eigen koppeling. Zes systemen kunnen er dan 15 hebben.', 'Every pair of systems gets its own link. Six systems can then have 15 of them.'),
-      P('Hub', 'Hub', 'Alle systemen praten met één knooppunt. Elk systeem heeft daarvoor maar één koppeling nodig.', 'All systems talk to one node. Each system needs only one link for that.'),
-      P('Unified namespace', 'Unified namespace', 'Volgens dit idee zet elk systeem zijn gegevens op die ene plek, in één gedeelde opbouw.', 'In this idea every system puts its data in that one place, in one shared structure.'),
+      P('Punt-tot-punt', 'Point-to-point', 'Elk paar systemen krijgt een eigen koppeling. Praten alle zes met elkaar, dan zijn dat er 15.', 'Every pair of systems gets its own link. If all six talk to each other, that makes 15.'),
+      P('Hub', 'Hub', 'Alle systemen praten met één knooppunt. Elk systeem heeft dan maar één koppeling nodig, samen 6.', 'All systems talk to one node. Each system then needs only one link, 6 in total.'),
+      P('Unified namespace', 'Unified namespace', 'Dit idee gebruikt zo’n hub. Elk systeem zet daar zijn actuele gegevens neer, in één gedeelde structuur.', 'This idea uses such a hub. Every system puts its current data there, in one shared structure.'),
     ],
-    work: L('Een fabriek met zes systemen wil er een zevende bij. Zonder hub kunnen dat zes nieuwe koppelingen zijn, met een hub is het er één. Dat reken je voor.', 'A plant with six systems wants a seventh. Without a hub that can mean six new links, with a hub it is one. You show them that sum.'),
+    work: L('Een fabriek met zes systemen wil er een zevende bij. Van punt tot punt zijn dat hooguit zes nieuwe koppelingen, met een hub is het er één. Leg die som naast de offerte.', 'A plant with six systems wants a seventh. Point-to-point that can take up to six new links, with a hub it takes one. Put that sum next to the quotation.'),
   },
 
   'eng.ot.change.online': {
-    shape: 'moc',
+    shape: 'steps',
     name: L('Wijzigingsbeheer (MOC)', 'Management of change (MOC)'),
     // https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119 : paragraph (l), management of change
     source: 'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119',
-    by: L('Uit de procesveiligheid, onder meer de Amerikaanse regel OSHA 1910.119', 'From process safety, including the US rule OSHA 1910.119'),
-    alt: L('Vier stappen onder elkaar: aanvragen, beoordelen en goedkeuren, testen en uitvoeren, controleren en vastleggen. Ze komen uit bij de referentieversie.', 'Four steps from top to bottom: request, assess and approve, test and carry out, check and record. They end in the baseline.'),
+    by: L('Procesveiligheid, o.a. OSHA 1910.119 (VS)', 'Process safety, e.g. OSHA 1910.119 (US)'),
+    alt: L('Vijf pijlen onder elkaar: aanvraag, beoordeling, test, uitvoering en documentatie, elk met wat er dan gebeurt.', 'Five arrows below each other: request, assessment, test, implementation and documentation, each with what happens then.'),
     draw: {
-      steps: [L('aanvragen', 'request'), L('beoordelen en goedkeuren', 'assess and approve'), L('testen en uitvoeren', 'test and carry out'), L('controleren en vastleggen', 'check and record')],
-      base: L('referentieversie', 'baseline'), note: L('de laatst goedgekeurde versie', 'the last approved version'),
+      steps: [
+        { label: L('aanvraag', 'request'), ask: L('wat je wilt en waarom', 'what you want and why') },
+        { label: L('beoordeling', 'assessment'), ask: L('risico’s wegen, dan akkoord', 'weigh the risks, then approve') },
+        { label: L('test', 'test'), ask: L('eerst uitproberen', 'try it out first') },
+        { label: L('uitvoering', 'implementation'), ask: L('daarna pas in de machine', 'only then into the machine') },
+        { label: L('documentatie', 'documentation'), ask: L('de nieuwe referentieversie', 'the new baseline') },
+      ],
     },
     parts: [
-      P('Aanvragen, beoordelen en goedkeuren', 'Request, assess and approve', 'Bij management of change zeg je eerst wat je wilt veranderen. Iemand weegt het risico en beslist.', 'With management of change you first say what you want to change. Someone weighs the risk and decides.'),
-      P('Testen en uitvoeren', 'Test and carry out', 'Je probeert de wijziging eerst uit en voert haar daarna pas in.', 'You try the change out first and only then put it in.'),
-      P('Controleren en vastleggen', 'Check and record', 'Je noteert wie wat wanneer veranderde. Dat wordt de nieuwe referentieversie.', 'You note who changed what and when. That becomes the new baseline.'),
+      P('Aanvraag en beoordeling', 'Request and assessment', 'Je schrijft op wat je wilt en waarom. Een bevoegd persoon moet de risico’s wegen, dan akkoord geven.', 'You write down what you want and why. An authorised person must weigh the risks, then approve.'),
+      P('Test en uitvoering', 'Test and implementation', 'De programmeur moet de wijziging eerst uitproberen. Ze gaat daarna pas in de machine.', 'The programmer has to try it out first. The change goes only then into the machine.'),
+      P('Documentatie', 'Documentation', 'Je noteert wie wat wanneer veranderde. Dit is de nieuwe referentieversie, om later mee te vergelijken.', 'You note who changed what and when. This is the new baseline, to compare with later.'),
     ],
-    work: L('Een operator wil de band sneller laten lopen. Jij schrijft de vraag op en zoekt wie het risico beoordeelt. Pas na akkoord past de monteur het programma aan.', 'An operator wants the belt to run faster. You write the request down and find who assesses the risk. Only after approval does the technician change the program.'),
+    work: L('Een operator wil de band sneller laten lopen. Jij schrijft de aanvraag op en zoekt wie de risico’s beoordeelt. Pas na akkoord en een test past de monteur het programma aan.', 'An operator wants the belt to run faster. You write the request down and find who assesses the risks. Only after approval and a test does the technician change the program.'),
   },
 
   'eng.ot.governance.models': {
@@ -244,10 +251,10 @@ export default {
     },
     parts: [
       P('IT en OT', 'IT and OT', 'IT is de automatisering van kantoor. OT is de techniek die de machines bestuurt.', 'IT is the computing of the office. OT is the technology that controls the machines.'),
-      P('OT onder IT', 'OT under IT', 'Er is één beleid voor netwerk en beveiliging. Het risico is te weinig gevoel voor productie.', 'There is one policy for network and security. The risk is too little feel for production.'),
-      P('Bij engineering', 'With engineering', 'De techniek blijft dicht bij het werk en volgt de standaarden die IT stelt.', 'The technology stays close to the work and follows the standards that IT sets.'),
-      P('Gezamenlijk team', 'Joint team', 'Mensen van IT en uit de fabriek zorgen samen voor de techniek op de vloer.', 'People from IT and from the plant look after the technology on the floor together.'),
+      P('1. OT valt onder IT', '1. OT sits under IT', 'De IT-directeur leidt ook het OT-team. Dat geeft één beleid, maar soms te weinig gevoel voor productie.', 'The IT director also leads the OT team. That gives one policy, but perhaps little feel for production.'),
+      P('2. OT blijft bij engineering', '2. OT stays with engineering', 'De mensen die de machines kennen, houden de techniek. Ze volgen wel de standaarden van IT.', 'The people who know the machines keep the technology. They do follow the standards of IT.'),
+      P('3. Gezamenlijk team', '3. Joint team', 'IT en de fabriek leveren elk mensen voor één team. Spreek af wie beslist.', 'IT and the plant each supply people for one team. Agree who decides.'),
     ],
-    work: L('Een directeur vraagt welk model het beste is. Jij zegt dat vakmensen het daarover oneens zijn en vraagt eerst wie nu beslist over een update op een lijn-pc.', 'A director asks which model is best. You say that specialists disagree on this and first ask who decides now about an update on a line PC.'),
+    work: L('Een directeur vraagt welk model het beste is. Jij zegt dat vakmensen het daarover oneens zijn. Vraag eerst wie nu beslist over een update op een lijn-pc: dat laat zien welk model er al is.', 'A director asks which model is best. You say that specialists disagree. First ask who now decides about an update on a line PC: that shows which model is already there.'),
   },
 };

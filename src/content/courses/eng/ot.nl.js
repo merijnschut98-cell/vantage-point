@@ -238,7 +238,7 @@ export default {
           "id": "maps",
           "title": "Twee kaarten, één fabriek",
           "teach": [
-            "Er zijn twee modellen die bijna hetzelfde tekenen en vaak door elkaar gehaald worden.\n\nHet Purdue-model komt uit het onderzoek van Theodore Williams en een consortium rond Purdue University, begin jaren negentig. Het was bedoeld om informatiestromen in een geautomatiseerde fabriek te beschrijven. Securityspecialisten gebruiken het nu vooral als netwerkarchitectuur: welk systeem in welk netwerkdeel staat, en welk verkeer daartussen mag.",
+            "Er zijn twee modellen die bijna hetzelfde tekenen en vaak door elkaar gehaald worden.\n\nHet Purdue-model komt uit het onderzoek van Theodore Williams en een werkgroep rond Purdue University, in 1989 uitgegeven als boek. Het was bedoeld om informatiestromen in een geautomatiseerde fabriek te beschrijven. Securityspecialisten gebruiken het nu vooral als netwerkarchitectuur: welk systeem in welk netwerkdeel staat, en welk verkeer daartussen mag.",
             "ISA-95 bouwde op Purdue voort, maar is een functiemodel (functional model): het beschrijft welke taken er zijn en welke informatie tussen die taken gaat. Een informatiestroom (information flow) is zo’n vaste uitwisseling, bijvoorbeeld de productieplanning van ERP naar MES.\n\nISA-95 zegt dus niets over kabels of firewalls. Een MES dat in de cloud draait, doet nog steeds niveau-3-werk."
           ],
           "why": [
@@ -258,7 +258,7 @@ export default {
           "id": "layers",
           "title": "Lagen en de DMZ",
           "teach": [
-            "Het Purdue-model zoals je het in securityplaten ziet, telt meestal zes lagen. Niveau 0 tot 3 zijn de fabriek, zoals bij ISA-95. Niveau 4 is het kantoornetwerk van de site, niveau 5 het bedrijfsnetwerk (enterprise network) met de centrale systemen en de verbinding naar internet.\n\nTussen 3 en 4 zit niveau 3.5: de industriële DMZ (demilitarized zone), een tussennetwerk tussen fabriek en kantoor waar het verkeer wordt gecontroleerd. Die laag zat niet in het oorspronkelijke model; vakmensen hebben die laag later toegevoegd."
+            "Het Purdue-model zoals je het in securityplaten ziet, telt meestal zes lagen. Niveau 0 tot 3 zijn de fabriek, zoals bij ISA-95. Niveau 4 is het kantoornetwerk van de site, niveau 5 het bedrijfsnetwerk (enterprise network) met de centrale systemen en de verbinding naar internet.\n\nTussen 3 en 4 zit niveau 3.5: de industriële DMZ (demilitarized zone), een tussennetwerk tussen fabriek en kantoor waar het verkeer wordt gecontroleerd. Het boek van 1989 had niveau 5 al, voor bedrijven met meerdere fabrieken, maar de DMZ niet; vakmensen voegden die later toe."
           ],
           "why": [
             "Securitymensen hadden een manier nodig om te zeggen welke systemen met welke mogen praten. Lagen op afstand van de machine geven dat, en een tussennetwerk tussen fabriek en kantoor voorkomt rechtstreeks contact."
@@ -406,7 +406,7 @@ export default {
       "terms": [
         {
           "term": "Purdue-model",
-          "def": "Referentiemodel uit de jaren negentig, nu vooral gebruikt als netwerkarchitectuur met lagen 0 tot 5 en de DMZ op 3.5."
+          "def": "Referentiemodel uit 1989, nu vooral gebruikt als netwerkarchitectuur met lagen 0 tot 5 en de DMZ op 3.5."
         },
         {
           "term": "Industriële DMZ",
@@ -1750,7 +1750,7 @@ export default {
           "title": "Interval en deadband",
           "teach": [
             "Het sample-interval is hoe vaak een waarde wordt uitgelezen: elke seconde, elke tien seconden, elke minuut. Vuistregel: kies het op de snelheid van het proces. Een ovenwand verandert in minuten, een drukpiek in milliseconden.\n\nHet loopt snel op: 400 tags die elke seconde worden uitgelezen geven ongeveer 35 miljoen waarden per dag.",
-            "Daarom slaan historians niet alles op. Een deadband is een drempel: een nieuwe waarde wordt pas bewaard als die meer dan een ingestelde hoeveelheid afwijkt van de vorige, bijvoorbeeld 0,5 °C. Dat heet ook report by exception: alleen melden als er iets verandert.\n\nCompressie gaat verder: de historian bewaart alleen punten die nodig zijn om de lijn binnen een foutmarge na te tekenen. Het bekendste algoritme heet swinging door."
+            "Daarom slaan historians niet alles op. Een deadband is een drempel: een nieuwe waarde wordt pas bewaard als die meer dan een ingestelde hoeveelheid afwijkt van de laatst bewaarde waarde, bijvoorbeeld 0,5 °C. Dat heet ook report by exception: alleen melden als er iets verandert.\n\nCompressie gaat verder: de historian bewaart alleen punten die nodig zijn om de lijn binnen een foutmarge na te tekenen. Het bekendste algoritme heet swinging door."
           ],
           "why": [
             "Te langzaam lezen mist wat snel gebeurt, en te snel lezen vult de opslag met niets nieuws. De snelheid van het proces is de eerlijke maat voor het interval.",
@@ -1882,7 +1882,7 @@ export default {
             ],
             [
               "Deadband",
-              "Een drempel die een nieuwe waarde moet overschrijden om bewaard te worden"
+              "Hoeveel een waarde moet veranderen voordat die wordt bewaard"
             ]
           ],
           "why": "Neem een oventemperatuur. De tag is de naam van die meting, zodat je hem terugvindt. Het sample-interval zegt dat je bijvoorbeeld elke seconde kijkt. De deadband zegt dat je alleen bewaart wat genoeg veranderd is. De historian bewaart het resultaat, zodat je na maanden nog kunt terugzoeken."
@@ -1914,7 +1914,7 @@ export default {
         },
         {
           "term": "Deadband",
-          "def": "Drempel: een nieuwe waarde wordt pas bewaard als die genoeg afwijkt van de vorige."
+          "def": "Drempel: een nieuwe waarde wordt pas bewaard als die genoeg afwijkt van de laatst bewaarde waarde."
         },
         {
           "term": "Compressie",
@@ -1944,7 +1944,7 @@ export default {
           "id": "model",
           "title": "Client, server, model",
           "teach": [
-            "OPC UA (Open Platform Communications Unified Architecture) is een open standaard om data uit machines te lezen en te schrijven, ook uitgegeven als IEC 62541. De eerste versie verscheen in 2008. De voorganger, OPC Classic uit de jaren negentig, werkte alleen op Windows; OPC UA werkt op elk platform.\n\nDe standaardpoort is 4840: een poort is een genummerd aansluitpunt op een computer waar een dienst naar verbindingen luistert.",
+            "OPC UA (Open Platform Communications Unified Architecture) is een open standaard om data uit machines te lezen en te schrijven, ook uitgegeven als IEC 62541. De eerste delen verschenen in 2006. Na twee jaar uitproberen bracht de OPC Foundation de specificatie in 2008 definitief uit. De voorganger, OPC Classic uit de jaren negentig, werkte alleen op Windows; OPC UA werkt op elk platform.\n\nDe standaardpoort is 4840: een poort is een genummerd aansluitpunt op een computer waar een dienst naar verbindingen luistert.",
             "OPC UA werkt met een client en een server. De OPC-server draait in de PLC, de machine of een gateway en biedt de data aan. Een client, zoals het MES of SCADA, maakt verbinding en vraagt om wat nodig is.\n\nDe server toont geen kale lijst maar een informatiemodel (information model): een boom van objecten met namen, eenheden en onderlinge relaties, bijvoorbeeld Machine → Spuitunit → Temperatuur zone 1 in °C. Een client kan door die boom bladeren (browse)."
           ],
           "why": [

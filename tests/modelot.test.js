@@ -7,7 +7,7 @@ import { kept } from '../src/ui/modelot.js';
 import cards from '../src/content/courses/models/eng.ot.js';
 
 const byShape = Object.fromEntries(Object.values(cards).map((c) => [c.shape, c]));
-const SHAPES = ['pyramid', 'netlayers', 'nested', 'tasksite', 'twoway', 'deadband', 'nodetree', 'pubsub', 'spaghetti', 'moc', 'itot'];
+const SHAPES = ['pyramid', 'netlayers', 'nested', 'tasksite', 'twoway', 'deadband', 'nodetree', 'pubsub', 'spaghetti', 'itot'];
 const draw = (shape, change = {}, lang = 'nl') => drawing({ shape, draw: { ...byShape[shape].draw, ...change } }, lang);
 const nodes = (shape, change) => draw(shape, change)[0];
 const ofClass = (list, c, tag) => list.filter((n) => (n.attrs.class || '').split(' ').includes(c) && (!tag || n.tag === tag));
@@ -55,17 +55,27 @@ test('hierarchy: five boxes, each inside the one before', () => {
   refused('nested', { levels: byShape.nested.draw.levels.slice(1) }, /five/);
 });
 
-test('where a task runs, two flows, publish and subscribe, the tree, the change and the models: fixed counts', () => {
+test('where a task runs, two flows, publish and subscribe, the tree and the models: fixed counts', () => {
   refused('tasksite', { places: byShape.tasksite.draw.places.slice(1) }, /places/);
   refused('twoway', { up: byShape.twoway.draw.up.slice(1) }, /two messages/);
   refused('pubsub', { readers: byShape.pubsub.draw.readers.map((r) => ({ ...r, asked: true })) }, /two of them/);
   refused('nodetree', { objects: byShape.nodetree.draw.objects.slice(1) }, /two objects/);
-  refused('moc', { steps: byShape.moc.draw.steps.slice(1) }, /four/);
   refused('itot', { names: byShape.itot.draw.names.slice(1) }, /three/);
   // two readers asked, so two arrows from the broker, and one into it
   assert.equal(ofClass(nodes('pubsub'), 'mc-head').length, 3);
   // OT is the same filled box in all three models: no model is marked as the right one
   assert.equal(ofClass(nodes('itot'), 'mc-node-on', 'rect').length, 3);
+});
+
+test('two flows: the confirmation goes from MES to ERP, the counts from PLC to MES', () => {
+  const [systems, y] = [byShape.twoway.draw.systems.map((s) => s.nl), Object.fromEntries(nodes('twoway').filter((n) => n.text).map((n) => [n.text, n.attrs.y]))];
+  const between = (label, top, bottom) => assert.ok(y[systems[top]] < y[label] && y[label] < y[systems[bottom]], label);
+  for (const l of ['productieorder', 'terugmelding']) between(l, 0, 1);
+  for (const l of ['recept', 'tellingen']) between(l, 1, 2);
+});
+
+test('deadband: the key shows the band filled, as in the drawing', () => {
+  assert.equal(ofClass(nodes('deadband'), 'mc-zone', 'rect').filter((n) => n.attrs.class.includes('mc-lost')).length, 0, 'mc-lost takes the fill away');
 });
 
 test('deadband: a reading is stored when it differs more than the band from the last stored one', () => {
