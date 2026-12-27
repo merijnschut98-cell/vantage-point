@@ -12,8 +12,6 @@ const files = fs.readdirSync(dir).filter((f) => f.endsWith('.js'));
 
 // Screens and parts of screens that ask something outside a card that turns.
 const TODO = {
-  'situation.js': 9,
-  'spokencheck.js': 9,
   'conversation.js': 10,
   'casescreen.js': 11,
   'nowpack.js': 11,
@@ -23,7 +21,7 @@ const TODO = {
   'realweek.js': 12,
   'lesson.js': 13, // the micro lessons are cards; the old flow of the modules without them is not
 };
-const CARDS = ['levelcheck.js', 'due.js', 'practicetest.js', 'apply.js', 'round.js', 'feedback.js', 'done.js'];
+const CARDS = ['levelcheck.js', 'due.js', 'practicetest.js', 'apply.js', 'round.js', 'feedback.js', 'done.js', 'situation.js', 'spokencheck.js'];
 // Of those, the screens with a card of their own that turns on a tap and grades nothing. Only these exact pieces are let
 // through, each once; every other mark of a question still fails.
 const OWN_TURN = { 'apply.js': ["class: 'quiz-opts apply-opts'", "class: 'opt'"] }; // the plan card: did you use it?
@@ -86,6 +84,6 @@ test('a part on the lesson deck turns its card and draws no question of its own'
 
 test('the list only shrinks: the old quiz has no new user, and what is gone leaves the list', () => {
   assert.deepEqual(files.filter((f) => f !== 'quiz.js' && /renderQuiz\(/.test(read(f))), ['lesson.js'], 'a converted screen goes out of this line, a new one never comes in');
-  assert.ok(Object.keys(TODO).length <= 10, 'TODO grew');
+  assert.ok(Object.keys(TODO).length <= 8, 'TODO grew');
   for (const f of [...Object.keys(TODO), ...CARDS, ...ON_DECK, ...NOT_QUESTIONS, ...PARTS]) assert.ok(files.includes(f), `${f} is gone: take it out of the list`);
 });

@@ -47,8 +47,11 @@ const press = (el, label) => { const b = button(el, label); assert.ok(b, `no but
 const write = (w, sel, text) => { const ta = w.root.querySelector(sel); assert.ok(ta, `no field ${sel}`); ta.value = text; };
 const submit = (w) => press(w.root, t('sitSubmit'));
 const reply = (w) => press(w.root, t('pbReply'));
-const ticks = (w, ...list) => { for (const i of list) all(w.root, '.rubric-line').slice(-3)[i].querySelector('input').checked = true; };
-const check = (w) => press(w.root, t('sitCheck'));
+const ticks = (w, ...list) => { for (const i of list) all(w.root, '.rubric-line').slice(-3)[i].click(); };
+const check = (w) => { // the small arrow of the card whose rubric he just ticked
+  const card = all(w.root, '.sit-card').filter((c) => c.querySelector('.rubric-line')).at(-1);
+  card.querySelector('.reel-next').click();
+};
 const openPushback = (w) => w.root.querySelector('.pb-open').click();
 const close = (w) => w.root.querySelector('.icon-btn').click();
 // ----
@@ -146,7 +149,7 @@ test('the final recording: nothing before the rating; the rating is stored at th
   press(root, t('voiceSaidIt'));
   for (const i of [0, 1, 2]) all(root, '.check-true')[i].click();
   assert.equal(writes.length, 0, 'the take without a microphone and the self-check store nothing');
-  const rate = (n) => all(root, 'button').find((b) => b.getAttribute('aria-label') === t('spokenRatingN', n) || b.textContent === `${n}${t('rate')[n - 1]}`).click();
+  const rate = (n) => all(root, 'button').find((b) => b.getAttribute('aria-label') === t('spokenRatingN', n)).click();
   rate(4);
   assert.equal(writes.length, 1, 'stored at the tap');
   assert.deepEqual(bare(app.state), bare(awardFlair(setSpoken(before, 'speak.words', 4, 1), 1).state));
