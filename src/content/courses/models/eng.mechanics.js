@@ -67,8 +67,8 @@ export default {
       P('S', 'S', 'Constructiestaal: staal voor delen die dragen, zoals balken.', 'Structural steel: steel for parts that carry a load, such as beams.'),
       P('355', '355', 'De vloeigrens: minstens 355 MPa, tot 16 mm dik. Blijft de spanning eronder, dan veert het staal terug.', 'The yield strength: at least 355 MPa, up to 16 mm thick. Below it, the steel springs back.'),
       P('J2', 'J2', 'Een proefstaafje met een kerf neemt minstens 27 J bij −20 °C op als het breekt.', 'A notched test bar absorbs at least 27 J at −20 °C when it breaks.'),
-      P('+N', '+N', 'Normaalgegloeid: opnieuw verwarmd en rustig afgekoeld, of zo gewalst dat het effect gelijk is.', 'Normalised: reheated and cooled gently, or rolled in such a way that the effect is the same.'),
+      P('+N', '+N', 'Normaalgegloeid: verwarmd en rustig afgekoeld, of met hetzelfde effect gewalst.', 'Normalised: reheated and cooled gently, or rolled in such a way that the effect is the same.'),
     ],
-    work: L('Een order zegt alleen S355 voor plaat van 30 mm. Vraag naar de kwaliteitsklasse. Bij die dikte is de vloeigrens minstens 345 MPa, niet 355.', 'An order says only S355 for 30 mm plate. Ask which quality grade goes with it. At that thickness the yield strength is at least 345 MPa, not 355.'),
+    work: L('Een order zegt alleen S355 voor plaat van 30 mm. Vraag naar de kwaliteitsklasse. Bij die dikte is de vloeigrens minstens 345 MPa.', 'An order says only S355 for 30 mm plate. Ask which quality grade goes with it. At that thickness the yield strength is at least 345 MPa, not 355.'),
   },
 };

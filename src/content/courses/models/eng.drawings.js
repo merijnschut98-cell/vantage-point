@@ -138,7 +138,7 @@ export default {
       ],
     },
     parts: [
-      P('Sensor', 'Sensor', 'Hij ziet dat het misgaat. LSHH 102 is een schakelaar die omgaat bij een veel te hoog niveau.', 'It sees that something is wrong. LSHH 102, a level switch, acts when the level is far too high.'),
+      P('Sensor', 'Sensor', 'Hij ziet dat het misgaat. LSHH 102 is een schakelaar die omgaat bij een veel te hoog niveau.', 'It sees something is wrong. LSHH 102, a level switch, acts when the level is far too high.'),
       P('Logica', 'Logic', 'Een aparte besturing, los van de gewone regeling, krijgt het signaal en beslist wat er moet gebeuren.', 'A separate controller, apart from the normal control, gets the signal and decides what has to happen.'),
       P('Eindelement', 'Final element', 'Dit grijpt echt in, vaak met een klep die sluit of een motor die stopt.', 'This really steps in, often with a valve that closes or a motor that stops.'),
     ],
@@ -161,7 +161,7 @@ export default {
     parts: [
       P('Rij', 'Row', 'Elke rij is een oorzaak: iets gevaarlijks dat een sensor ziet, zoals te heet of te weinig stroming.', 'Each row is a cause: something dangerous a sensor sees, such as too hot or too little flow.'),
       P('Kolom', 'Column', 'Elke kolom is een gevolg: wat de fabriek dan vanzelf doet, zoals een klep sluiten.', 'Each column is an effect: what the plant then does by itself, such as closing a valve.'),
-      P('Kruisje', 'Cross', 'Een X zegt dat die oorzaak dat gevolg geeft. Een leeg vak zegt dat die twee niet verbonden zijn.', 'An X says that this cause gives that effect. An empty box says the two are not linked.'),
+      P('Kruisje', 'Cross', 'Een X zegt dat die oorzaak dat gevolg geeft. Een leeg vak betekent: die twee hangen niet samen.', 'An X says that this cause gives that effect. An empty box says the two are not linked.'),
     ],
     work: L('Lees de rij TSHH 301: wordt het te heet, dan sluit klep XV 103 en gaat brander BR-201 uit. Zie je een fout, meld die dan. Alleen engineering wijzigt de matrix, na een formele review.', 'Read the row TSHH 301: if it gets too hot, valve XV 103 closes and burner BR-201 goes off. If you see an error, report it. Only engineering changes the matrix, after a formal review.'),
   },
