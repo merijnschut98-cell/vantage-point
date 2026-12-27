@@ -75,7 +75,7 @@ export function dials(m, L) {
   const out = [];
   m.groups.forEach((g, row) => {
     const top = row * 178;
-    out.push(...text(150, top + 12, L(g.head), { width: 280, cls: 'mc-big' }));
+    out.push(...text(150, top + 16, L(g.head), { width: 280, cls: 'mc-big' }));
     g.dials.forEach((d, i) => {
       const cx = 74 + i * 152;
       const cy = top + 90;
