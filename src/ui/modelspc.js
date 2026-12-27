@@ -20,18 +20,18 @@ export function targets(m, L) {
   need(m.shots.length >= 5 && Math.abs(mean(m.shots.map((s) => s[0]))) < 0.01 && Math.abs(mean(m.shots.map((s) => s[1]))) < 0.01, 'shots: at least five, their average in the middle');
   need(m.off.length === 2 && m.off.every(Number.isFinite) && Math.hypot(...m.off) > 0 && m.wide.length === 2 && m.wide[1] > m.wide[0] && m.wide[0] > 0, 'off: an offset; wide: small, then large');
   const out = [];
-  [0, 1].forEach((i) => out.push(...bold(84 + i * 144, 24, L(m.cols[i]), { width: 140 })));
+  [0, 1].forEach((i) => out.push(...bold(80 + i * 140, 12, L(m.cols[i]), { width: 140 })));
   [0, 1].forEach((j) => {
-    const top = 46 + j * 157;
-    out.push(...bold(150, top + 6, L(m.rows[j]), { width: 290 }));
+    const top = 28 + j * 164; // a row has its name on a strip, a column has it on top
+    out.push(rect(2, top, 296, 26, 'mc-node'), ...say(150, top + 13, L(m.rows[j]), { width: 290 }));
     [0, 1].forEach((i) => {
-      const [cx, cy] = [80 + i * 140, top + 82];
+      const [cx, cy] = [80 + i * 140, top + 94];
       for (const r of [60, 40, 20]) out.push(el('circle', { class: r === 20 ? 'mc-node' : 'mc-frame', cx, cy, r }));
       out.push(line(cx - 6, cy, cx + 6, cy, 'mc-stop'), line(cx, cy - 6, cx, cy + 6, 'mc-stop'));
       for (const [dx, dy] of m.shots) out.push(dot(cx + j * m.off[0] + dx * m.wide[i], cy + j * m.off[1] + dy * m.wide[i], 'mc-flesh', 4.5));
     });
   });
-  return [out, 46 + 2 * 157 + 6];
+  return [out, 350];
 }
 
 // What the part is against what the inspector says. cells: [good passed, good rejected, bad passed, bad rejected].
@@ -87,14 +87,15 @@ export function wander(m, L) {
   const overall = sd(all);
   const near = Math.min(m.usl - c, c - m.lsl);
   const [lo, hi] = [Math.min(m.lsl, c - 3 * overall), Math.max(m.usl, c + 3 * overall)];
-  const X = (v) => 14 + ((v - lo) / (hi - lo)) * 272;
+  const X = (v) => 44 + ((v - lo) / (hi - lo)) * 238;
   const k = m.groups.length;
-  const out = [...bold(150, 30, L(m.short), { width: 290 })];
-  const base = (i) => 74 + i * 24;
-  m.groups.forEach((g, i) => out.push(line(X(lo), base(i), X(hi), base(i), 'mc-thin'), bell(X, mean(g), within, base(i), 30, 'mc-arc')));
+  const out = [...bold(163, 30, L(m.short), { width: 230 })];
+  const base = (i) => 70 + i * 25;
+  m.groups.forEach((g, i) => out.push(line(X(lo), base(i), X(hi), base(i), 'mc-thin'), bell(X, mean(g), within, base(i), 23, 'mc-arc')));
   const low = base(k - 1);
-  out.push(...bold(150, low + 22, L(m.long), { width: 290 }), line(X(lo), low + 100, X(hi), low + 100, 'mc-axis'), bell(X, c, overall, low + 100, 58, 'mc-curve'));
-  for (const [v, l] of [[m.lsl, m.lsln], [m.usl, m.usln]]) out.push(line(X(v), 46, X(v), low + 8, 'mc-stop'), line(X(v), low + 36, X(v), low + 100, 'mc-stop'), ...bold(X(v), 10, L(l), { width: 40 }));
+  out.push(...say(16, base(0) - 12, L(m.time), { width: 32, cls: 'mc-m' }), line(16, base(0) + 2, 16, low - 8, 'mc-axis'), arrow(16, low, 0, 1, 'mc-head-m'));
+  out.push(...bold(163, low + 22, L(m.long), { width: 230 }), line(X(lo), low + 98, X(hi), low + 98, 'mc-axis'), bell(X, c, overall, low + 98, 56, 'mc-curve'));
+  for (const [v, l] of [[m.lsl, m.lsln], [m.usl, m.usln]]) out.push(line(X(v), 46, X(v), low + 8, 'mc-stop'), line(X(v), low + 36, X(v), low + 98, 'mc-stop'), ...bold(X(v), 10, L(l), { width: 40 }));
   [[m.cpk, within, 2], [m.ppk, overall, 154]].forEach(([l, s, x]) => out.push(rect(x, low + 110, 144, 34, 'mc-node'), ...bold(x + 72, low + 127, `${L(l)} ${comma(L, near / (3 * s), 2)}`, { width: 140 })));
   return [out, low + 146];
 }
@@ -106,14 +107,16 @@ export function loss(m, L) {
   const [base, top] = [262, 92];
   const X = (f) => 150 + f * 100;
   const Y = (cost) => base - cost * (base - top);
-  const out = [trace([[X(-1.35), Y(1)], [X(-1), Y(1)], [X(-1), Y(0)], [X(1), Y(0)], [X(1), Y(1)], [X(1.35), Y(1)]], 'mc-dash')];
+  // the old view: nothing between the limits, everything beyond them
+  const out = [rect(4, top, X(-1) - 4, base - top, 'mc-halt', 0), rect(X(1), top, 296 - X(1), base - top, 'mc-halt', 0)];
   out.push(trace(Array.from({ length: 47 }, (_, i) => -1.15 + i / 20).map((f) => [X(f), Y(f * f)]), 'mc-curve'), line(8, base, 292, base, 'mc-axis'));
   for (const f of [-1, 1]) out.push(line(X(f), top - 8, X(f), base + 8, 'mc-stop'));
   out.push(line(150, base - 6, 150, base + 8, 'mc-stop'));
   for (const f of m.marks) out.push(line(X(f), base, X(f), Y(f * f), 'mc-thin'), dot(X(f), Y(f * f), 'mc-dot-on', 5), ...bold(X(f) - 9, Y(f * f) - 8, `${Math.round(f * f * 100)}%`, { anchor: 'end', width: 60 }));
   out.push(...bold(X(-1), base + 22, L(m.lsln), { width: 50 }), ...bold(150, base + 22, L(m.goal), { width: 80 }), ...bold(X(1), base + 22, L(m.usln), { width: 50 }));
   out.push(...say(8, 16, `${L(m.y)} ↑`, { anchor: 'start', width: 280, cls: 'mc-m' }));
-  [[m.square, 'mc-curve', 310], [m.post, 'mc-dash', 342]].forEach(([l, cls, y]) => out.push(line(10, y, 46, y, cls), ...say(56, y, L(l), { anchor: 'start', width: 240 })));
+  out.push(line(10, 310, 46, 310, 'mc-curve'), rect(10, 332, 36, 20, 'mc-halt', 4));
+  [[m.square, 310], [m.post, 342]].forEach(([l, y]) => out.push(...say(56, y, L(l), { anchor: 'start', width: 240 })));
   return [out, 358];
 }
 
@@ -121,7 +124,7 @@ export function loss(m, L) {
 const longest = (v, ok) => v.reduce(([best, run], x, i) => { const r = ok(x, i) ? run + 1 : 0; return [Math.max(best, r), r]; }, [0, 0])[0];
 const inside = (v) => v.every((x) => Math.abs(x) < 3);
 const PATTERN = {
-  shift: (v) => inside(v) && longest(v, (x) => x > 0) >= 9 && longest(v, (x) => x < 0.5) >= 6,
+  shift: (v) => { const at = v.findIndex((x) => x > 1); const old = v.slice(0, at); return inside(v) && at >= 6 && v.slice(at).length >= 9 && v.slice(at).every((x) => x > 1) && Math.max(longest(old, (x) => x > 0), longest(old, (x) => x < 0)) < 7; },
   trend: (v) => inside(v) && longest(v, (x, i) => i > 0 && x > v[i - 1]) >= 7,
   cycle: (v) => { const ups = v.map((x, i) => x > 0.8 && !(v[i - 1] > 0.8)); const at = ups.flatMap((u, i) => (u ? [i] : [])); return inside(v) && at.length >= 3 && new Set(at.slice(1).map((a, i) => a - at[i])).size === 1; },
   strata: (v) => longest(v, (x) => Math.abs(x) < 1) >= 15,
@@ -134,7 +137,7 @@ export function runs(m, L) {
   m.panels.forEach((p, k) => {
     need(PATTERN[p.kind] && nums(p.values, 15) && PATTERN[p.kind](p.values), `values do not show a ${p.kind}`);
     const [x, y] = [2 + (k % 2) * 152, Math.floor(k / 2) * 118];
-    const Y = (v) => y + 66 - v * 12;
+    const Y = (v) => y + 69 - v * 11;
     const X = (i) => x + 8 + (i * 128) / (p.values.length - 1);
     out.push(rect(x, y + 22, 144, 90, 'mc-lane'), ...bold(x + 72, y + 11, L(p.label), { width: 144 }));
     for (const v of [3, -3]) out.push(line(x + 2, Y(v), x + 142, Y(v), 'mc-dash'));
@@ -155,7 +158,7 @@ export function gaugesplit(m, L) {
   out.push(path(`M${r1(2 + wp)} 68L2 134M298 68V134`, 'mc-link'));
   out.push(...bold(150, 118, L(m.gauge), { width: 220 }));
   const wa = (296 * a) / g;
-  out.push(rect(2, 136, wa, 40, 'mc-node-on'), rect(2 + wa, 136, 296 - wa, 40, 'mc-band'));
+  out.push(rect(2, 136, wa, 40, 'mc-node-on'), rect(2 + wa, 136, 296 - wa, 40, 'mc-band-in'));
   out.push(line(2 + wa, 136, 2 + wa, 176, 'mc-stop'));
   [[m.repeat, m.fixRepeat, 2], [m.repro, m.fixRepro, 154]].forEach(([name, fix, x]) => {
     out.push(path(`M${x === 2 ? r1(2 + wa / 2) : r1(2 + wa + (296 - wa) / 2)} 176V188H${x + 72}V198`, 'mc-link'));
@@ -166,16 +169,16 @@ export function gaugesplit(m, L) {
   return [out, 354];
 }
 
-// A strip of U off both ends of the tolerance: only a reading inside what is left proves the part good.
+// A strip of U on both sides of each limit (the uncertainty zone of ISO 14253-1): a reading inside it proves nothing.
 export function guard(m, L) {
-  need(m.tol > 0 && m.u > 0 && m.u < m.tol, 'u above 0 and below the tolerance');
+  need(m.tol > 0 && m.u > 0 && m.u <= 0.17 * m.tol, 'u above 0 and small enough to leave room for red');
   const shown = (v) => Math.abs(Number(v.toFixed(m.digits)) - v) < 1e-9;
   need([m.nominal, m.tol, m.u].every(shown), 'digits: too few');
   const [a, b] = [42, 258];
   const k = (b - a) / (2 * m.tol);
   const s = m.u * k;
   const [y, h] = [84, 66];
-  const out = [rect(2, y, a - 2, h, 'mc-halt', 0), rect(b, y, 298 - b, h, 'mc-halt', 0), rect(a, y, s, h, 'mc-wait', 0), rect(b - s, y, s, h, 'mc-wait', 0), rect(a + s, y, b - a - 2 * s, h, 'mc-go', 0)];
+  const out = [rect(2, y, a - s - 2, h, 'mc-halt', 0), rect(b + s, y, 298 - b - s, h, 'mc-halt', 0), rect(a - s, y, 2 * s, h, 'mc-wait', 0), rect(b - s, y, 2 * s, h, 'mc-wait', 0), rect(a + s, y, b - a - 2 * s, h, 'mc-go', 0)];
   for (const [x, l, v] of [[a, m.lsln, m.nominal - m.tol], [b, m.usln, m.nominal + m.tol]]) out.push(line(x, 40, x, y + h + 8, 'mc-stop'), ...bold(x, 16, L(l), { width: 60 }), ...say(x, 32, comma(L, v, m.digits), { width: 70 }));
   for (const [x, v] of [[a + s, m.nominal - m.tol + m.u], [b - s, m.nominal + m.tol - m.u]]) out.push(line(x, y, x, y + h + 30, 'mc-dash'), ...bold(x + (x < 150 ? 10 : -10), y + h + 44, comma(L, v, m.digits), { width: 70 }));
   out.push(...bold(150, y + h / 2, L(m.good), { width: b - a - 2 * s - 8 }));
@@ -221,7 +224,7 @@ function raw(m, L) {
   const X = (i) => 14 + (i * 266) / (m.readings.length - 1);
   const Y = (z) => 74 - z * 16;
   const out = [...bold(2, 10, L(m.raw), { anchor: 'start', width: 296 })];
-  for (const z of [3, -3]) out.push(line(6, Y(z), 286, Y(z), 'mc-dash'));
+  for (const z of [3, -3]) out.push(line(6, Y(z), z > 0 ? 274 : 286, Y(z), 'mc-dash'));
   out.push(line(6, Y(0), 286, Y(0), 'mc-thin'), trace(m.readings.map((z, i) => [X(i), Y(z)]), 'mc-run'), ...m.readings.map((z, i) => dot(X(i), Y(z), 'mc-run-dot', 3)));
   out.push(...say(298, Y(3), '3σ', { anchor: 'end', width: 20, cls: 'mc-s' }), ...say(298, Y(0) - 8, L(m.target), { anchor: 'end', width: 40, cls: 'mc-s' }));
   return { out, X };
@@ -254,7 +257,7 @@ export function ewma(m, L) {
   out.push(...bold(8, Y(lim) - 10, L(m.limit), { anchor: 'start', width: 180 }));
   // the weights: newest on the right, each one the next older times (1 - lambda)
   out.push(...bold(2, 262, L(m.weights), { anchor: 'start', width: 296 }));
-  for (let i = 0; i < 10; i++) { const w = m.lambda * (1 - m.lambda) ** i; const hh = (w / m.lambda) * 54; const x = 262 - i * 27; out.push(rect(x, 332 - hh, 22, hh, 'mc-bin', 0)); if (i < 3) out.push(...say(x + 11, 344, `${Math.round(w * 100)}%`, { width: 26, cls: 'mc-s' })); }
+  for (let i = 0; i < 8; i++) { const w = m.lambda * (1 - m.lambda) ** i; const hh = (w / m.lambda) * 54; const x = 256 - i * 34; out.push(rect(x, 332 - hh, 28, hh, 'mc-bin', 0)); if (i < 3) out.push(...say(x + 14, 344, `${Math.round(w * 100)}%`, { width: 34, cls: 'mc-s' })); }
   out.push(...say(2, 344, `← ${L(m.older)}`, { anchor: 'start', width: 150, cls: 'mc-m' }));
   return [out, 356];
 }

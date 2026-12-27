@@ -1448,9 +1448,9 @@ export default {
           ],
           "example": {
             "kind": "faded",
-            "text": "Een vulmachine voor zakken van 500 g: doel 500,0 g, σ 2,0 g. Een bovenste CUSUM met een speling van 1,0 g en een beslisgrens van 10 g. Zes metingen: 501,5, 502,5, 501,0, 503,0, 502,0, 502,5 g.\n\nDe CUSUM-som loopt op van 0,5 naar 6,5 en komt nooit terug op nul. De kaart met individuele waarden, met grenzen van 494 tot 506 g, laat niks zien.",
+            "text": "Een vulmachine vult zakken van 500 g; σ is 2 g. Een CUSUM telt op hoeveel elke zak boven het doel zit, min een speling van 1 g. De beslisgrens is 10 g. Negen metingen: 502, 503, 502, 503, 499, 502, 504, 502 en 503 g.\n\nDe som: 1, 3, 4, 6, 4, 5, 8, 9 en 11 g. De kaart met individuele waarden, met grenzen van 494 en 506 g, laat niks zien.",
             "ask": "Wat vertelt de CUSUM je, en wat doe je?",
-            "reveal": "De som stijgt zo’n 1,1 g per meting en passeert de 10 binnen een stuk of vier metingen: een signaal. De metingen liggen gemiddeld rond 502 g, een verschuiving van zo’n 1σ, waar de kaart met individuele waarden gemiddeld zo’n 44 punten voor nodig zou hebben.\n\nDe som kwam nooit terug op nul, dus de verschuiving was er vanaf de eerste meting of eerder. Check de instelling van de vuller en de dichtheid van het product, en de zakken sinds dat moment op weggegeven product (giveaway, product boven het doel)."
+            "reveal": "Bij de negende zak komt de som op 11 g, voorbij de beslisgrens van 10 g: een signaal. Elke losse zak lijkt gewoon, maar bijna allemaal zijn ze iets te zwaar, gemiddeld zo’n 2 g. Dat is een verschuiving van ongeveer 1σ, waar de kaart met individuele waarden gemiddeld zo’n 44 punten voor nodig heeft.\n\nDe som viel nooit terug naar nul, dus de verschuiving was er vanaf de eerste meting of eerder. Check de instelling van de vuller en de dichtheid van het product, en de zakken sinds dat moment op weggegeven product (giveaway, product boven het doel)."
           },
           "ask": [
             "r4"

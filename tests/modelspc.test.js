@@ -3,6 +3,8 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { allModels, checkModelData } from '../src/content/courses/validatemodels.js';
+import nl from '../src/content/courses/eng/spc.nl.js';
+import en from '../src/content/courses/eng/spc.en.js';
 import { drawing } from '../src/ui/modelshapes.js';
 import { cusumOf, ewmaOf, ewmaLimit, quantile, plotPoints, subgroupChart } from '../src/ui/modelspc.js';
 
@@ -35,7 +37,7 @@ test('targets: the same shots, moved by the offset and stretched by the spread',
   const at = (g) => [mean(g.map((d) => d.attrs.cx)), mean(g.map((d) => d.attrs.cy))];
   const range = (g) => Math.max(...g.map((d) => d.attrs.cx)) - Math.min(...g.map((d) => d.attrs.cx));
   near(at(groups[0])[0], 80); near(at(groups[1])[0], 220);
-  near(at(groups[2])[0], 80 + off[0]); near(at(groups[2])[1] - at(groups[0])[1], 157 + off[1]);
+  near(at(groups[2])[0], 80 + off[0]); near(at(groups[2])[1] - at(groups[0])[1], 164 + off[1]);
   near(range(groups[1]) / range(groups[0]), wide[1] / wide[0], 0.05);
   wrong(id, { shots: [[1, 1], [2, 2], [3, 3], [4, 4], [5, 5]] }, /shots/);
   wrong(id, { wide: [30, 9] }, /wide/);
@@ -82,6 +84,8 @@ test('wander: Cpk uses the average range over d2, Ppk the standard deviation of 
   assert.equal(small.length, groups.length);
   const wide = (p) => points(p.attrs.d).at(-1)[0] - points(p.attrs.d)[0][0];
   near(wide(ofClass(nodes, 'mc-curve', 'path')[0]) / wide(small[0]), overall / within, 0.05);
+  assert.ok(texts(nodes).includes('tijd') && texts(nodesOf(id, 'en')).includes('time'), 'the subgroups follow each other in time');
+  small.forEach((p) => { const y = points(p.attrs.d).map((q) => q[1]); assert.ok(Math.max(...y) - Math.min(...y) <= 24, 'a bell stays in its own row'); });
   wrong(id, { groups: groups.slice(0, 2) }, /four subgroups/);
 });
 
@@ -94,6 +98,12 @@ test('loss: a square from the target, a quarter half way to the limit', () => {
   const full = bottom[1] - 92;
   for (const [x, y] of curve) near(bottom[1] - y, full * ((x - 150) / 100) ** 2, 0.3);
   assert.ok(texts(nodes).includes('25%') && texts(nodes).includes('100%'));
+  // the old view: full loss beyond the limits, nothing between them
+  const blocks = ofClass(nodes, 'mc-halt', 'rect').filter((n) => n.attrs.height > 100);
+  assert.equal(blocks.length, 2);
+  near(blocks[0].attrs.x + blocks[0].attrs.width, 50); near(blocks[1].attrs.x, 250);
+  blocks.forEach((b) => near(b.attrs.height, full));
+  assert.equal(ofClass(nodes, 'mc-dash').length, 0);
   wrong(id, { usl: 2 }, /target in the middle/);
 });
 
@@ -111,14 +121,29 @@ test('runs: each small chart shows the pattern it is named after, and only value
   wrong(id, { panels: panels.slice(1) }, /six/);
 });
 
+test('runs: no chart gives a signal before the pattern it shows', () => {
+  const { panels } = card('patterns.split').draw;
+  const before = panels.find((p) => p.kind === 'shift').values;
+  const jump = before.findIndex((v) => v > 1);
+  let run = 0;
+  const longest = Math.max(...before.slice(0, jump).map((v, i) => { run = i && Math.sign(v) === Math.sign(before[i - 1]) ? run + 1 : 1; return run; }));
+  assert.ok(jump >= 6 && longest < 7, `a run of ${longest} on one side before the shift`);
+  wrong('patterns.split', { panels: panels.map((p) => (p.kind === 'shift' ? { ...p, values: p.values.map((v, i) => (i < jump ? -0.4 : v)) } : p)) }, /do not show a shift/);
+});
+
 test('gauge split: the widths are variances, so the pieces add up to the whole', () => {
   const id = 'msa.truth';
   const { part, repeat, repro } = card(id).draw.sigma;
   const nodes = nodesOf(id);
-  const bars = ofClass(nodes, 'mc-cell', 'rect').concat(ofClass(nodes, 'mc-band', 'rect'));
+  const bars = ofClass(nodes, 'mc-cell', 'rect').concat(ofClass(nodes, 'mc-band-in', 'rect'));
   const [p, r2] = bars.map((n) => n.attrs.width);
   near(p / 296, part ** 2 / (part ** 2 + repeat ** 2 + repro ** 2), 0.002);
   near(r2 / 296, repro ** 2 / (repeat ** 2 + repro ** 2), 0.002);
+  // the numbers on the back: shares of the variance add up, shares of sigma do not
+  const whole = part ** 2 + repeat ** 2 + repro ** 2;
+  const pct = (x) => `${Math.round(100 * x)}%`;
+  const back = card(id).parts.map((p) => p[1].nl).join(' ');
+  for (const v of [part ** 2 / whole, 1 - part ** 2 / whole, part / Math.sqrt(whole), Math.sqrt(repeat ** 2 + repro ** 2) / Math.sqrt(whole)]) assert.ok(back.includes(pct(v)), pct(v));
   wrong(id, { sigma: { part: 0, repeat: 1, repro: 1 } }, /sigma/);
 });
 
@@ -128,8 +153,13 @@ test('guard: a strip of U off both limits, on one scale', () => {
   for (const t of ['24,950', '25,050', '24,958', '25,042', 'U = 0,008 mm']) assert.ok(texts(nodes).includes(t), t);
   const [go] = ofClass(nodes, 'mc-go', 'rect');
   const [s1, s2] = ofClass(nodes, 'mc-wait', 'rect');
-  near(s1.attrs.width / (go.attrs.width + 2 * s1.attrs.width), 0.008 / 0.1, 0.002);
+  // the unproven strip runs from U outside a limit to U inside it (ISO 14253-1: the uncertainty zone)
+  near(s1.attrs.width / 2 / (go.attrs.width + s1.attrs.width), 0.008 / 0.1, 0.002);
   near(s1.attrs.x + s1.attrs.width, go.attrs.x); near(go.attrs.x + go.attrs.width, s2.attrs.x);
+  const [b1, b2] = ofClass(nodes, 'mc-halt', 'rect');
+  near(b1.attrs.x + b1.attrs.width, s1.attrs.x); near(s2.attrs.x + s2.attrs.width, b2.attrs.x);
+  assert.ok(b1.attrs.width > 10 && b2.attrs.width > 10);
+  wrong(id, { u: 0.02 }, /u above 0/);
   assert.ok(texts(nodesOf(id, 'en')).includes('24.958'));
   wrong(id, { u: 0.06 }, /u above 0/);
   wrong(id, { digits: 1 }, /digits/);
@@ -162,6 +192,7 @@ test('CUSUM and EWMA run on the same readings: no single reading signals, both m
   // nor does a run of eight on one side arrive first
   const eight = c.readings.findIndex((z) => { run = z > 0 ? run + 1 : 0; return run === 8; });
   assert.ok(first >= 8 && out >= 8 && eight === -1, `${first} ${out} ${eight}`);
+  assert.ok(sums.slice(0, 8).every((v) => v === 0) && first === 14 && out === 15, 'the seventh and the eighth reading after the shift; the back of CUSUM names the seventh');
   near(mean(c.readings.slice(0, 8)), -0.1, 0.15);
   assert.ok(Math.abs(mean(c.readings.slice(8)) - 1.3) < 0.2);
   near(ewmaLimit(0.2), 1, 1e-9);
@@ -177,6 +208,20 @@ test('CUSUM and EWMA run on the same readings: no single reading signals, both m
   wrong('smallshift.price', { lambda: 1.2 }, /lambda/);
 });
 
+test('the worked CUSUM example in the lesson adds up, and only the CUSUM signals', () => {
+  for (const [lang, file] of [['nl', nl], ['en', en]]) {
+    const { text, reveal } = file.lessons.find((l) => l.id === 'eng.spc.smallshift').parts.find((p) => p.id === 'choose').example;
+    const list = (re) => text.match(re)[1].match(/\d+/g).map(Number);
+    const bags = list(/(?:metingen|readings): ([^.]*) g\./);
+    const sums = list(/(?:De som|The sum): ([^.]*) g\./);
+    assert.deepEqual(cusumOf(bags.map((v) => v - 500), 1), sums, lang);
+    assert.equal(sums.findIndex((v) => v > 10), sums.length - 1, 'the last reading gives the signal');
+    assert.ok(reveal.includes(String(sums.at(-1))) && bags.every((v) => v > 494 && v < 506));
+    let run = 0;
+    assert.ok(Math.max(...bags.map((v) => { run = v > 500 ? run + 1 : 0; return run; })) < 7, 'no long run on the ordinary chart');
+  }
+});
+
 test('probability plot: normal readings lie on the line, skewed ones bend far above it at the top', () => {
   const [a, b] = card('nonnormal.why').draw.panels.map((p) => plotPoints(p.values));
   near(quantile(0.5), 0, 1e-9); near(quantile(0.975), 1.959964, 1e-4); near(quantile(0.001), -3.090232, 1e-4);
@@ -190,6 +235,6 @@ test('probability plot: normal readings lie on the line, skewed ones bend far ab
 test('ocap: three checks in order, then escalate, and always a note', () => {
   const nodes = nodesOf('patterns.ocap');
   const y = (t) => nodes.find((n) => n.text && n.text.startsWith(t)).attrs.y;
-  assert.ok(y('Signaal') < y('Meet') && y('Meet') < y('Check') && y('Check') < y('Kijk') && y('Kijk') < y('Niets') && y('Niets') < y('Noteer'));
+  assert.ok(y('Signaal') < y('Het stuk') && y('Het stuk') < y('Het meetmiddel') && y('Het meetmiddel') < y('Kijken') && y('Kijken') < y('Niets') && y('Niets') < y('Noteer'));
   wrong('patterns.ocap', { checks: [] }, /three checks/);
 });
