@@ -923,7 +923,7 @@ export default {
         {
           id: 'cod',
           title: 'Wat wachten kost',
-          model: { id: 'pm.portfolio.costofdelay.cod', after: 1 },
+          model: { id: 'pm.portfolio.costofdelay.cod', after: 0 },
           teach: [
             'Kosten van vertraging (cost of delay) is de waarde die je per tijdseenheid verliest zolang iets niet live is. Een persproject dat € 40k per maand gaat besparen, kost € 40k voor elke maand dat het wacht. Een portfolio van investeringsprojecten (capex: geld voor machines en gebouwen) heeft de besparingen meestal al in euro’s, dus je kunt echt geld gebruiken.\n\nDon Reinertsen, een schrijver over productontwikkeling, noemt dit het ene getal om te kwantificeren als je er maar één kwantificeert.',
             'Het urgentieprofiel (urgency profile) laat zien hoe de kosten van vertraging in de tijd veranderen. Standaard: elke maand ongeveer dezelfde kosten. Vaste datum (fixed date): weinig kosten tot een deadline, dan ineens veel, zoals de productiestart van een klant of een nieuwe wettelijke eis. Spoed (expedite): nu meteen heel hoog, zoals een lijn die stilstaat.\n\nHet profiel bepaalt of “later” goedkoop of duur is.',
@@ -2263,7 +2263,7 @@ export default {
         {
           id: 'iron',
           title: 'De ijzeren wet',
-          model: { id: 'pm.portfolio.realism.iron', after: 1 },
+          model: { id: 'pm.portfolio.realism.iron', after: 0 },
           teach: [
             'Businesscases voor grote investeringen beloven vaak meer dan ze waarmaken. De database van Bent Flyvbjerg (How Big Things Get Done, 2023, met Dan Gardner) telt zo’n 16.000 projecten: ruwweg 8,5% bleef binnen budget en planning, en zo’n 0,5% binnen budget, planning én baten. Hij noemt dit de ijzeren wet (iron law): over budget, over tijd, onder de baten, keer op keer.',
             'Er zijn twee verklaringen. Optimisme (optimism bias): mensen verwachten oprecht dat het beter gaat dan het gaat. Strategisch mooier voorstellen (strategic misrepresentation): bewust rooskleurige getallen, om goedkeuring te krijgen als afdelingen om dezelfde capex strijden. De remedies verschillen: betere methodes tegen het eerste, prikkels en verantwoording tegen het tweede.',

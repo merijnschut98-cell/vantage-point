@@ -1,6 +1,6 @@
 // The drawings of pm.portfolio (programmes and governance): seams between projects, tranches that go into use, converging
-// paths, one group's change load, the capacity line, the capacity matrix, waiting that costs, strategic buckets, stage gates,
-// a board paper and a benefits map. Same pencil and rules as modelshapes.js: data in, plain nodes out, colours through the
+// paths, one group's change load, the capacity line, the capacity matrix, waiting that costs, strategic buckets, stage gates
+// and a board paper. Same pencil and rules as modelshapes.js: data in, plain nodes out, colours through the
 // mc- classes. Numbers that follow from other numbers are worked out here, and data that would draw something false is refused.
 import { need, r1, el, path, line, poly, rect, arrow, text } from './modeldraw.js';
 
@@ -68,7 +68,7 @@ export function merge(m, L) {
   out.push(...text(150, 216, `${m.paths.map((p) => dec(p.chance / 100, L)).join(' × ')} = ${dec(all, L)}`, { width: 296, cls: 'mc-big' }));
   const pct = Math.round(all * 100);
   out.push(rect(2, 238, 2.96 * pct, 30, 'mc-go mc-bar', 3), rect(2 + 2.96 * pct, 238, 2.96 * (100 - pct), 30, 'mc-halt mc-bar', 3));
-  out.push(...text(2, 286, `${L(m.all)}: ${pct}%`, { width: 296, anchor: 'start', cls: 'mc-b' }));
+  out.push(...text(2, 286, `${L(m.all)}: ${pct}%`, { width: 190, anchor: 'start', cls: 'mc-b' }), ...text(298, 286, `${L(m.late)}: ${100 - pct}%`, { width: 100, anchor: 'end', cls: 'mc-b' }));
   return [out, 298];
 }
 
@@ -126,7 +126,7 @@ export function capmatrix(m, L) {
   need(m.people.length >= 2 && m.people.length <= 3 && m.people.every((p) => p.days.length === m.projects.length), 'two or three people, a number for every project');
   const asked = m.people.map((p) => sum(p.days));
   need(asked.some((n, i) => n > m.people[i].free) && asked.some((n, i) => n <= m.people[i].free), 'a row that is overbooked and one that is not');
-  const xs = m.projects.map((_, i) => 122 + i * 32);
+  const xs = m.projects.map((_, i) => 126 + i * 31);
   const out = [...text(2, 13, L(m.note), { width: 296, anchor: 'start', cls: 'mc-m' })];
   m.projects.forEach((p, i) => out.push(...text(xs[i], 40, p, { cls: 'mc-b' })));
   out.push(...text(228, 40, L(m.asked), { width: 48, cls: 'mc-b' }), ...text(274, 40, L(m.free), { width: 48, cls: 'mc-b' }));
@@ -154,7 +154,7 @@ export function leak(m, L) {
     const x = 2 + i * w;
     const live = i >= m.wait;
     out.push(rect(x + 3, live ? zero - 62 : zero, w - 6, 62, live ? 'mc-go' : 'mc-halt', 3));
-    out.push(...small(x + w / 2, live ? zero - 31 : zero + 31, `${live ? '+' : '−'}${money(m.monthly)}`, { width: w, cls: 'mc-b' }));
+    out.push(...small(x + w / 2, live ? zero - 31 : zero + 31, `${live ? '+' : '−'}${m.monthly}k`, { width: w, cls: 'mc-b' }));
     out.push(...small(x + w / 2, live ? zero + 14 : zero - 14, String(i + 1), { width: 20, cls: 'mc-m' }));
   }
   out.push(line(2, zero, 298, zero, 'mc-axis'), line(edge, 28, edge, zero + 70, 'mc-stop'));
@@ -175,7 +175,7 @@ export function buckets(m, L) {
   out.push(...small(2 + cut / 2, 39, L(m.mandatory), { width: cut, cls: 'mc-b' }), ...small(2 + cut / 2, 57, mln(m.fixed, L), { width: cut }));
   const mid = 2 + cut + (296 - cut) / 2;
   out.push(...text(mid, 39, L(m.rest), { width: 296 - cut, cls: 'mc-b' }), ...text(mid, 57, mln(rest, L), {}));
-  out.push(line(150, 76, 150, 88, 'mc-arc'), arrow(150, 98, 0, 1, 'mc-head', 12));
+  out.push(path(`M${r1(mid)} 70V82M49 90V82H251V90`, 'mc-arc'), ...[49, 150, 251].map((x) => arrow(x, 101, 0, 1, 'mc-head', 11)), line(150, 82, 150, 90, 'mc-arc'));
   const most = Math.max(...m.parts.map((p) => p.pct));
   m.parts.forEach((p, i) => {
     const x = 2 + i * 101;
@@ -222,20 +222,4 @@ export function boardpage(m, L) {
   }
   out.push(...row(256, m.recommend), ...row(308, m.nothing));
   return [out, 354];
-}
-
-// A benefits map as a staircase: goal top right, enabler bottom left. layers: goal, benefit, change, enabler.
-export function benefitchain(m, L) {
-  need(m.layers.length === 4, 'goal, benefit, business change, enabler');
-  const out = [];
-  m.layers.forEach((l, i) => {
-    const [x, y] = [128 - i * 42, 4 + i * 86];
-    out.push(rect(x, y, 170, 62, i ? 'mc-cell' : 'mc-node-on'));
-    out.push(...small(x + 85, y + 15, L(l.kind), { width: 162, cls: i ? 'mc-b mc-m' : 'mc-b mc-on' }), ...text(x + 85, y + 42, L(l.what), { width: 160, cls: i ? '' : 'mc-on' }));
-    if (!i) return;
-    const [ux, uy] = [x + 42, y - 86];
-    out.push(path(`M${x + 18} ${y}V${uy + 31}H${ux - 7}`, 'mc-arc'), arrow(ux, uy + 31, 1, 0));
-  });
-  out.push(...text(2, 24, L(m.start), { width: 104, anchor: 'start', cls: 'mc-b' }), line(84, 24, 114, 24, 'mc-dash'), arrow(126, 24, 1, 0, 'mc-head-on'));
-  return [out, 328];
 }

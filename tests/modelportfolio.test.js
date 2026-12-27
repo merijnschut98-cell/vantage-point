@@ -6,7 +6,7 @@ import { drawing, MAX_HEIGHT } from '../src/ui/modelshapes.js';
 import cards from '../src/content/courses/models/pm.portfolio.js';
 
 const L = (nl, en = nl) => ({ nl, en });
-const byShape = Object.fromEntries(Object.values(cards).filter((c) => c.shape !== 'dots').map((c) => [c.shape, c.draw]));
+const byShape = Object.fromEntries(Object.values(cards).filter((c) => !['dots', 'stairs'].includes(c.shape)).map((c) => [c.shape, c.draw]));
 const draw = (shape, change = {}, lang = 'nl') => drawing({ shape, draw: { ...byShape[shape], ...change } }, lang);
 const nodes = (shape, change) => draw(shape, change)[0];
 const ofClass = (list, c, tag) => list.filter((n) => (n.attrs.class || '').split(' ').includes(c) && (!tag || n.tag === tag));
@@ -16,7 +16,7 @@ const close = (a, b) => assert.ok(Math.abs(a - b) < 0.6, `${a} is not ${b}`);
 
 test('every drawing: plain safe nodes, within the height, the same every time, with a colour for every class', () => {
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
-  assert.equal(Object.keys(byShape).length, 11);
+  assert.equal(Object.keys(byShape).length, 10);
   for (const shape of Object.keys(byShape)) for (const lang of ['nl', 'en']) {
     const [list, height] = draw(shape, {}, lang);
     assert.ok(height <= MAX_HEIGHT, `${shape} ${height}`);
@@ -32,7 +32,7 @@ test('every drawing: plain safe nodes, within the height, the same every time, w
 
 test('patches: two seams between three projects, and a goal that goes down', () => {
   assert.equal(ofClass(nodes('patches'), 'mc-hop', 'path').length, 2);
-  says('patches', '14% → 8%');
+  says('patches', 'afgezegde klussen 14% → 8%'); // it is the cancelled jobs that go down, not the planned ones
   assert.throws(() => draw('patches', { to: 14 }), /goal/);
   assert.throws(() => draw('patches', { projects: [L('a')] }), /three projects/);
 });
@@ -50,7 +50,7 @@ test('landings: bars on one scale of months, a review at the end of each tranche
 });
 
 test('merge: the chance that all are on time is the product', () => {
-  says('merge', '0,9 × 0,9 × 0,8 = 0,65', 'alle drie op tijd: 65%');
+  says('merge', '0,9 × 0,9 × 0,8 = 0,65', 'alle drie op tijd: 65%', 'te laat: 35%');
   assert.ok(words('merge', {}, 'en').includes('0.9 × 0.9 × 0.8 = 0.65'));
   const [go] = ofClass(nodes('merge'), 'mc-go', 'rect');
   const [halt] = ofClass(nodes('merge'), 'mc-halt', 'rect');
@@ -94,7 +94,7 @@ test('leak: every month not live loses the saving, added up', () => {
   const list = nodes('leak');
   assert.equal(ofClass(list, 'mc-halt', 'rect').length, 4);
   assert.equal(ofClass(list, 'mc-go', 'rect').length, 2);
-  says('leak', 'verloren: 4 × € 15k = € 60k');
+  says('leak', '−15k', '+15k', 'verloren: 4 × € 15k = € 60k');
   assert.throws(() => draw('leak', { wait: 6 }), /go-live/);
 });
 
@@ -104,6 +104,7 @@ test('buckets: the mandatory part comes off first and every height is its amount
   close(cold[1].attrs.height / cold[0].attrs.height, 30 / 50);
   close(cold[2].attrs.height / cold[0].attrs.height, 20 / 50);
   close(ofClass(list, 'mc-wait', 'rect')[0].attrs.width, 296 / 4);
+  assert.equal(ofClass(list, 'mc-head', 'polygon').length, 3); // the rest goes to all three, not to the middle one
   says('buckets', '€ 1,5 mln', '€ 0,9 mln', '€ 0,6 mln', '€ 3 mln');
   assert.ok(words('buckets', {}, 'en').includes('€1.5M'));
   assert.throws(() => draw('buckets', { fixed: 4 }), /mandatory/);
@@ -124,11 +125,12 @@ test('board page: the decision stands on top of the page', () => {
   assert.ok(ofClass(list, 'mc-cell', 'rect').every((r) => r.attrs.y > ask.attrs.y + ask.attrs.height));
 });
 
-test('benefits map: a staircase with the goal top right, and arrows that point to it', () => {
-  const list = nodes('benefitchain');
-  const boxes = list.filter((n) => n.tag === 'rect');
-  assert.ok(boxes.every((b, i) => !i || (b.attrs.x < boxes[i - 1].attrs.x && b.attrs.y > boxes[i - 1].attrs.y)));
-  assert.throws(() => draw('benefitchain', { layers: [] }), /goal, benefit/);
+test('benefits map: the shared staircase, with the goal on top and the enabler at the bottom', () => {
+  const card = cards['pm.portfolio.benefitsmap.phases'];
+  assert.equal(card.shape, 'stairs');
+  assert.deepEqual(card.draw.steps.map((x) => x.label.en), ['enabler', 'business change', 'benefit', 'goal']);
+  const [on] = drawing(card, 'nl')[0].filter((n) => n.text === 'betrouwbare planning');
+  assert.match(on.attrs.class, /mc-on/, 'the small line on the filled step is readable too');
 });
 
 test('the iron law: 8.5% and 0.5% of the dots', () => {

@@ -921,7 +921,7 @@ export default {
         {
           id: 'cod',
           title: 'What waiting costs',
-          model: { id: 'pm.portfolio.costofdelay.cod', after: 1 },
+          model: { id: 'pm.portfolio.costofdelay.cod', after: 0 },
           teach: [
             'Cost of delay is the value you lose per unit of time while something is not yet live. A press project that will save €40k a month costs €40k for every month it waits. A portfolio of investment projects (capex: money for machines and buildings) usually already has the savings in euros, so you can use real money.\n\nDon Reinertsen, a writer on product development, calls this the one number to quantify if you quantify only one.',
             'The urgency profile shows how the cost of delay changes over time. Standard: about the same cost every month. Fixed date: little cost until a deadline, then suddenly a lot, like a customer’s production start or a new legal requirement. Expedite: very high right now, like a line that has stopped.\n\nThe profile decides whether “later” is cheap or expensive.',
@@ -2260,7 +2260,7 @@ export default {
         {
           id: 'iron',
           title: 'The iron law',
-          model: { id: 'pm.portfolio.realism.iron', after: 1 },
+          model: { id: 'pm.portfolio.realism.iron', after: 0 },
           teach: [
             'Business cases for big investments often promise more than they deliver. The database of Bent Flyvbjerg (How Big Things Get Done, 2023, with Dan Gardner) counts some 16,000 projects: roughly 8.5% stayed within budget and schedule, and about 0.5% within budget, schedule and benefits. He calls this the iron law: over budget, over time, under benefits, again and again.',
             'There are two explanations. Optimism bias: people sincerely expect things to go better than they do. Strategic misrepresentation: deliberately rosy figures, to win approval when departments compete for the same capex. The remedies differ: better methods against the first, incentives and accountability against the second.',
