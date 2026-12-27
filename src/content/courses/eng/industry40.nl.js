@@ -88,6 +88,7 @@ export default {
         {
           "id": "measure",
           "title": "Meet het",
+          "model": { "id": "eng.industry40.dimensions.measure", "after": 0 },
           "teach": [
             "Meet elke dimensie als het aandeel records dat door een regel komt, bijvoorbeeld “92% van de stops heeft een reden”. Zo wordt “de data deugen niet” een getal dat beter kan worden.\n\nWaar experts over discussiëren: welke dimensie het zwaarst weegt. Voor een prestatierapport komen juistheid en volledigheid meestal eerst; voor een live scherm tijdigheid. De scherpe vraag: “Welke dimensie is hier het probleem, en welk aandeel van de records komt erdoor?”"
           ],
@@ -1215,6 +1216,7 @@ export default {
         {
           "id": "star",
           "title": "Het sterschema",
+          "model": { "id": "eng.industry40.powerbi.star", "after": 0 },
           "teach": [
             "Een goed semantisch model is een stermodel (star schema): een feitentabel met gebeurtenissen, zoals stops of gemaakte stuks, met daaromheen dimensietabellen voor machine, product, datum en dienst. IT-fundamenten (eng.itbasics) legt het stermodel uit en waarom slordige koppelingen dubbel tellen.\n\nZet eerst het model goed; een rommelig model maakt elke visual traag en elk getal verdacht."
           ],
@@ -1331,20 +1333,20 @@ export default {
           "why": "Power Query onthoudt elke stap die je doet, zoals lege rijen weghalen. Bij de volgende vernieuwing gebeurt dat vanzelf weer. DAX komt daarna: dat rekent met data die al binnen en netjes zijn. De gateway brengt data alleen van het bedrijfsnetwerk naar de cloud."
         },
         {
-          "q": "Een Power BI-rapport over prestaties haalt zijn cijfers uit tabellen. Je kunt die goed of slecht opzetten. Welke beweringen beschrijven een goede opzet? Kies alle juiste antwoorden.",
+          "q": "Je zet een sterschema op voor leveringen aan klanten. Elke levering krijgt een rij in de feitentabel, in het midden. Welke gegevens zet je in die rij? Kies alle juiste antwoorden.",
           "kind": "all",
           "options": [
-            "Eén tabel bevat de gebeurtenissen, zoals stops en gemaakte stuks",
-            "Iedere grafiek krijgt een eigen tabel met zijn cijfers",
-            "Aparte tabellen beschrijven de machines, producten, datums en diensten",
-            "Eén grote tabel herhaalt op de rijen de gegevens van machine en product",
-            "De cijfers van iedere maand staan in een aparte tabel"
+            "Hoeveel dozen er zijn geleverd",
+            "In welke plaats de klant zit",
+            "Hoeveel minuten de levering te laat was",
+            "Hoeveel liter er in een doos van dit product gaat",
+            "Hoe het product heet"
           ],
           "answers": [
-            "Eén tabel bevat de gebeurtenissen, zoals stops en gemaakte stuks",
-            "Aparte tabellen beschrijven de machines, producten, datums en diensten"
+            "Hoeveel dozen er zijn geleverd",
+            "Hoeveel minuten de levering te laat was"
           ],
-          "why": "Dit heet een sterschema: in het midden de gebeurtenissen, eromheen de omschrijvingen. De naam van machine 3 staat dan op één plek. In één grote tabel staat hij duizenden keren, en dan sluipen er fouten in. Met losse tabellen per grafiek of per maand gaan cijfers uit elkaar lopen."
+          "why": "In de feitentabel staat wat er bij déze levering gebeurde: de dozen en de minuten, die je kunt optellen. De plaats hoort bij de klant, de naam en de inhoud van een doos bij het product. Die staan één keer in hun eigen dimensietabel. De rij verwijst ernaar met een nummer."
         },
         {
           "q": "Vijf analisten rekenden de OEE (hoe goed een machine wordt benut) elk op hun eigen manier uit. Nu ziet de fabrieksmanager in vijf rapporten vijf verschillende cijfers. Wat lost dit het best op?",
@@ -2148,6 +2150,7 @@ export default {
         {
           "id": "elt",
           "title": "ETL, ELT en increments",
+          "model": { "id": "eng.industry40.pipeline.elt", "after": 0 },
           "teach": [
             "ETL, extract, transform, load, schoont de data op voordat ze opgeslagen worden. ELT, extract, load, transform, laadt eerst de ruwe data en transformeert ze binnen het platform. Goedkope cloudopslag maakte ELT gangbaar: de ruwe kopie blijft, dus je kunt een transformatie overdoen als een definitie verandert.\n\nIncrementeel laden (incremental load) haalt alleen op wat nieuw of gewijzigd is sinds de vorige run; dat is sneller, maar mist correcties op oude records als het daar niet voor ontworpen is."
           ],
@@ -2164,6 +2167,7 @@ export default {
         {
           "id": "store",
           "title": "Warehouse, lake, lakehouse",
+          "model": { "id": "eng.industry40.pipeline.store", "after": 0 },
           "teach": [
             "Waar sla je het op? Een datawarehouse bevat gestructureerde, opgeschoonde tabellen met een vast ontwerp, gebouwd voor rapportage. Een data lake bewaart ruwe bestanden van elke soort, zoals exports, sensordata en beelden, goedkoop, en geeft ze pas structuur bij het lezen. Een lakehouse combineert beide: lake-opslag met tabelformaten, zoals Delta Lake of Apache Iceberg, die warehousefuncties toevoegen.\n\nMicrosoft Fabric en Databricks zijn voorbeelden van zulke platforms; namen zijn voorbeelden, geen advies."
           ],
@@ -2181,6 +2185,7 @@ export default {
         {
           "id": "latency",
           "title": "Vertraging tikt aan",
+          "model": { "id": "eng.industry40.pipeline.latency", "after": 0 },
           "teach": [
             "Latentie (latency) is de vertraging tussen een gebeurtenis op de vloer en het moment dat die in een rapport staat. Die stapelt zich op langs de keten: export, laden, transformeren, vernieuwen. Nachtelijke batches geven een rapport dat altijd een halve dag oud is: prima voor een weekreview, nutteloos binnen een dienst.\n\nVeel platforms noemen hun lagen brons (ruw), zilver (opgeschoond) en goud (klaar voor rapporten), de zogeheten medallion-architectuur; de namen verschillen."
           ],
@@ -2229,16 +2234,16 @@ export default {
           "why": "Wat er na 23:00 gebeurde, is nooit verstuurd. De stappen daarna kopiëren alleen wat er al was. Dat het rapport vanochtend is vernieuwd, maakt de cijfers dus niet verser. Wil je de nachtdienst zien, dan moet het versturen later of vaker."
         },
         {
-          hint: 'Let op de volgorde van de letters. Wat is er bij elk van de twee al met de data gebeurd op het moment van opslaan?',
-          "q": "Data gaan naar een platform via ETL of ELT: ophalen (E), omvormen (T) en laden (L), in de volgorde van de letters. Wat is het grootste voordeel van ELT?",
+          "hint": "Let op de volgorde. Wat is er al met de metingen gebeurd op het moment dat ze worden opgeslagen?",
+          "q": "Een platform haalt elke nacht temperatuurmetingen op. Eerst gooit het waarden boven 100 °C weg als meetfout, daarna slaat het de rest op. Een jaar later blijken die waarden echt te zijn, maar de bron heeft ze niet meer. Wat had dit voorkomen?",
           "options": [
-            "Het heeft geen opslag nodig, want data blijven in de bron",
-            "Het slaat minder data op dan ETL, dus het is goedkoper",
-            "Het schoont de data op voordat ze ergens worden opgeslagen",
-            "Ruwe data blijven, dus je kunt een transformatie overdoen"
+            "De metingen per uur ophalen in plaats van per nacht",
+            "De metingen al in de bron opschonen, vóór het ophalen",
+            "De metingen van een nacht overslaan als er een fout in zit",
+            "De metingen eerst ruw opslaan en daarna pas opschonen"
           ],
-          "answer": "Ruwe data blijven, dus je kunt een transformatie overdoen",
-          "why": "Door eerst ruw te laden houd je het origineel, zodat een gewijzigde definitie op de hele historie kan."
+          "answer": "De metingen eerst ruw opslaan en daarna pas opschonen",
+          "why": "Dit platform werkte met ETL: eerst opschonen, dan opslaan. Wat je dan weggooit, is weg. Met ELT staat de ruwe kopie in het platform. Je past de regel aan en doet het opschonen over voor het hele jaar. Vaker ophalen geeft verser nieuws, maar dezelfde regel gooit de hoge waarden dan nog steeds weg."
         },
         {
           "q": "Een fabriek wil camerabeelden, geluidsopnamen en ruwe sensorbestanden goedkoop bewaren. Waarvoor ze later nodig zijn, weet nog niemand. Welke opslag past daarbij?",
@@ -2355,6 +2360,7 @@ export default {
         {
           "id": "roles",
           "title": "Eigenaar, steward, beheerder",
+          "model": { "id": "eng.industry40.ownership.roles", "after": 0 },
           "teach": [
             "Data-eigenaarschap beantwoordt: wie beslist wat een gegeven betekent, en wie zorgt dat het klopt? Drie rollen zijn gangbaar. De data-eigenaar (data owner), meestal een manager in de business, is verantwoordelijk voor een datadomein, zoals productie voor stopredenen. Een data steward doet het dagelijkse werk: definities, regels, fouten herstellen. Een technisch databeheerder (data custodian), vaak IT, draait de systemen die de data opslaan en verplaatsen.\n\nIT houdt de database draaiend; het kan niet bepalen wat “geplande tijd” betekent."
           ],
@@ -2882,6 +2888,7 @@ export default {
         {
           "id": "overfit",
           "title": "Overfitting",
+          "model": { "id": "eng.industry40.ml.overfit", "after": "example" },
           "teach": [
             "Overfitting is als een model de trainingsdata uit het hoofd leert, ruis inbegrepen, in plaats van het echte patroon. Het scoort briljant op data die het gezien heeft en slecht op nieuwe data. Waarschuwingstekens: een groot gat tussen de trainings- en testscore, en veel invoer bij weinig voorbeelden.\n\nDe remedie: meer data, een eenvoudiger model, en testen op data uit een latere periode, zoals het model ze in het echt tegenkomt."
           ],
@@ -3566,6 +3573,7 @@ export default {
         {
           "id": "kinds",
           "title": "Veel soorten digital twin",
+          "model": { "id": "eng.industry40.twin.kinds", "after": 0 },
           "teach": [
             "“Digital twin” dekt verschillende dingen: een 3D-CAD-model, het ontwerp op het scherm; virtuele inbedrijfstelling, PLC-code testen op een gesimuleerde machine voordat die gebouwd is; discrete-event-simulatie (DES) van materiaalstroom; een fysisch model; of een live model met realtime data.\n\nStrikt genomen blijft een twin gekoppeld aan live data van de echte lijn; zonder die koppeling is een simulatie een model, vaak het begin van een twin.\n\nVraag welke bedoeld wordt. De meeste twins zijn gebouwd uit natuurkunde of stroomlogica, niet geleerd uit data."
           ],

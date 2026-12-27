@@ -88,6 +88,7 @@ export default {
         {
           "id": "measure",
           "title": "Measure it",
+          "model": { "id": "eng.industry40.dimensions.measure", "after": 0 },
           "teach": [
             "Measure each dimension as the share of records that pass a rule, for example “92% of stops have a reason”. That turns “the data are bad” into a number that can improve.\n\nWhat experts argue about: which dimension matters most. For a performance report, accuracy and completeness usually come first; for a live screen, timeliness. The sharp question: “Which dimension is the problem here, and what share of the records passes?”"
           ],
@@ -1215,6 +1216,7 @@ export default {
         {
           "id": "star",
           "title": "The star schema",
+          "model": { "id": "eng.industry40.powerbi.star", "after": 0 },
           "teach": [
             "A good semantic model is a star schema: a fact table of events, such as stops or produced parts, surrounded by dimension tables for machine, product, date and shift. IT fundamentals (eng.itbasics) explains the star schema and why careless joins double-count.\n\nGet the model right first; a messy model makes every visual slow and every number suspect."
           ],
@@ -1331,20 +1333,20 @@ export default {
           "why": "Power Query remembers each step you take, such as removing empty rows. At the next refresh it does so again by itself. DAX comes afterwards: it calculates with data that are already in and tidy. The gateway only carries data from the company network to the cloud."
         },
         {
-          "q": "A Power BI report on performance takes its figures from tables. You can set those up well or badly. Which statements describe a good set-up? Select all that apply.",
+          "q": "You set up a star schema for deliveries to customers, with a row per delivery in the fact table. Which data go in that row? Select all that apply.",
           "kind": "all",
           "options": [
-            "One table holds the events, such as stops and parts made",
-            "A chart gets a table of its own with its figures",
-            "Separate tables describe the machines, products, dates and shifts",
-            "One big table repeats the data of machine and product on the rows",
-            "The figures of a month sit in a separate table"
+            "How many boxes were delivered",
+            "Which town the customer is in",
+            "How many minutes late the delivery was",
+            "How many litres fit in a box of this product",
+            "What the product is called"
           ],
           "answers": [
-            "One table holds the events, such as stops and parts made",
-            "Separate tables describe the machines, products, dates and shifts"
+            "How many boxes were delivered",
+            "How many minutes late the delivery was"
           ],
-          "why": "This is called a star schema: the events in the middle, the descriptions around them. The name of machine 3 then sits in one place. In one big table it appears thousands of times, and errors creep in. With loose tables per chart or per month, figures start to drift apart."
+          "why": "The fact table holds what happened with this one delivery: the boxes and the minutes, which you can add up. The town belongs to the customer, the name and the contents of a box to the product. Those sit once in a dimension table of their own. The row points to them with a number."
         },
         {
           "q": "Five analysts each calculated the OEE (how well a machine is used) in their own way. Now the plant manager sees five different figures in five reports. What solves this best?",
@@ -2148,6 +2150,7 @@ export default {
         {
           "id": "elt",
           "title": "ETL, ELT and increments",
+          "model": { "id": "eng.industry40.pipeline.elt", "after": 0 },
           "teach": [
             "ETL, extract, transform, load, cleans the data before storing them. ELT, extract, load, transform, first loads the raw data and transforms them inside the platform. Cheap cloud storage made ELT common: the raw copy stays, so you can redo a transformation when a definition changes.\n\nAn incremental load fetches only what is new or changed since the last run; it is faster, but misses corrections to old records unless it is designed for them."
           ],
@@ -2164,6 +2167,7 @@ export default {
         {
           "id": "store",
           "title": "Warehouse, lake, lakehouse",
+          "model": { "id": "eng.industry40.pipeline.store", "after": 0 },
           "teach": [
             "Where to store? A data warehouse holds structured, cleaned tables with a fixed design, built for reporting. A data lake holds raw files of any kind, such as exports, sensor data and images, cheaply, and gives them structure only when read. A lakehouse combines both: lake storage with table formats, such as Delta Lake or Apache Iceberg, that add warehouse features.\n\nMicrosoft Fabric and Databricks are examples of such platforms; names are examples, not advice."
           ],
@@ -2181,6 +2185,7 @@ export default {
         {
           "id": "latency",
           "title": "Latency adds up",
+          "model": { "id": "eng.industry40.pipeline.latency", "after": 0 },
           "teach": [
             "Latency is the delay between an event on the floor and its appearance in a report. It adds up along the chain: export, load, transform, refresh. Nightly batches give a report that is always half a day old: fine for a weekly review, useless within a shift.\n\nMany platforms name their layers bronze (raw), silver (cleaned) and gold (ready for reports), the so-called medallion architecture; the names vary."
           ],
@@ -2229,16 +2234,16 @@ export default {
           "why": "What happened after 23:00 was never sent. The steps after that just copy what was already there. So the report being refreshed this morning does not make the figures any fresher. If you want to see the night shift, the sending must happen later or more often."
         },
         {
-          hint: 'Watch the order of the letters. In each of the two, what has already happened to the data at the moment they are stored?',
-          "q": "Data reach a platform by ETL or ELT: extract (E), transform (T) and load (L), in the order of the letters. What is the main advantage of ELT?",
+          "hint": "Watch the order. What has already happened to the readings at the moment they are stored?",
+          "q": "A platform collects temperature readings every night. First it throws away values above 100 °C as measuring errors, then it stores the rest. A year later those values turn out to be real, but the source no longer has them. What would have prevented this?",
           "options": [
-            "It needs no storage, because data stay in the source",
-            "It stores less data than ETL, so it is cheaper",
-            "It cleans the data before they are stored anywhere",
-            "Raw data stay, so you can redo a transformation"
+            "Collecting the readings by the hour instead of by the night",
+            "Cleaning the readings in the source, before they are collected",
+            "Skipping the readings of a night when there is an error in them",
+            "Storing the readings raw first and cleaning them afterwards"
           ],
-          "answer": "Raw data stay, so you can redo a transformation",
-          "why": "Loading raw data first keeps the original, so a changed definition can be applied to the whole history."
+          "answer": "Storing the readings raw first and cleaning them afterwards",
+          "why": "This platform worked with ETL: clean first, then store. What you throw away then is gone. With ELT the raw copy sits in the platform. You change the rule and redo the cleaning for the whole year. Collecting more often gives fresher news, but the same rule would still throw the high values away."
         },
         {
           "q": "A plant wants to keep camera images, sound recordings and raw sensor files cheaply. Nobody knows yet what they will be needed for. Which storage suits that?",
@@ -2355,6 +2360,7 @@ export default {
         {
           "id": "roles",
           "title": "Owner, steward, custodian",
+          "model": { "id": "eng.industry40.ownership.roles", "after": 0 },
           "teach": [
             "Data ownership answers: who decides what a piece of data means, and who makes sure it is right? Three roles are common. The data owner, usually a business manager, is accountable for a data domain, such as production for stop reasons. A data steward does the daily work: definitions, rules, fixing errors. A data custodian, often IT, runs the systems that store and move the data.\n\nIT keeps the database running; it cannot decide what “planned time” means."
           ],
@@ -2882,6 +2888,7 @@ export default {
         {
           "id": "overfit",
           "title": "Overfitting",
+          "model": { "id": "eng.industry40.ml.overfit", "after": "example" },
           "teach": [
             "Overfitting is when a model learns the training data by heart, noise included, instead of the real pattern. It scores brilliantly on data it has seen and poorly on new data. Warning signs: a big gap between training and test scores, and many inputs with few examples.\n\nThe cure: more data, a simpler model, and testing on data from a later period, as the model will meet it in real use."
           ],
@@ -3566,6 +3573,7 @@ export default {
         {
           "id": "kinds",
           "title": "Many kinds of digital twin",
+          "model": { "id": "eng.industry40.twin.kinds", "after": 0 },
           "teach": [
             "“Digital twin” covers different things: a 3D CAD model, the design on screen; virtual commissioning, testing PLC code on a simulation before the machine is built; discrete-event simulation (DES) of material flow; a physics model; or a live model fed real-time data.\n\nStrictly, a twin stays linked to live data from the real line; without that link, a simulation is a model, often a twin’s start.\n\nAsk which is meant. Most twins are built from physics or flow logic, not learned from data."
           ],
