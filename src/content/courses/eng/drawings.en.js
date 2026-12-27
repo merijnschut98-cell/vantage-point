@@ -23,6 +23,7 @@ export default {
         {
           id: 'projection',
           title: 'Views and projection',
+          model: { id: 'eng.drawings.views.projection', after: 0 },
           teach: [
             'A part is shown in orthographic views: flat, straight-on pictures from the front, top and side, each looking from one direction, without perspective.\n\nEurope uses first-angle projection, the US third-angle; both are valid. A small cone symbol in the title block, the box at the bottom right of the drawing, says which. Mix them up and you mirror the part: the top view sits below the front view in first angle, above it in third angle.',
           ],
@@ -580,6 +581,7 @@ export default {
         {
           id: 'steps',
           title: 'From request to revision',
+          model: { id: 'eng.drawings.change.steps', after: 0 },
           teach: [
             'A drawing change runs in steps. An ECR (engineering change request) asks for it. It is assessed for cost, stock and risk. An ECN (engineering change notice, also ECO for order) approves it: what changes, why and from when.\n\nThen the new revision is released in the PDM system and the old one becomes obsolete. Release states are typically: in work, in review, released, obsolete. Only released drawings belong on the floor.',
           ],
@@ -808,6 +810,7 @@ export default {
         {
           id: 'fits',
           title: 'Fits and drawing errors',
+          model: { id: 'eng.drawings.dims.fits', after: 0 },
           teach: [
             'A fit code has two parts, hole and shaft. With H7/g6 the shaft slides in the hole; with H7/p6 it must be pressed in.\n\nThe usual drawing failures are a missing dimension, so someone measures off the print, or a dimension given twice with different values. A sharp question: which dimension is functional, and is it toleranced from the right edge?',
           ],
@@ -924,6 +927,7 @@ export default {
         {
           id: 'frame',
           title: 'Size, form and location',
+          model: { id: 'eng.drawings.gdt.frame', after: 0 },
           teach: [
             'A ± tolerance, how much a size may deviate, controls size. It does not control form (flat, round, straight) or where features sit relative to each other.\n\nGD&T (geometric dimensioning and tolerancing; ISO in Europe, ASME in the US) adds that, in a feature control frame: a small box with a symbol, a tolerance and the datums it refers to.',
           ],
@@ -2087,6 +2091,7 @@ export default {
         {
           id: 'layers',
           title: 'Layers of protection',
+          model: { id: 'eng.drawings.sis.layers', after: 0 },
           teach: [
             'A process plant protects in layers: basic control (the DCS loops), alarms with an operator who responds, the safety instrumented system (SIS) with its own sensors, logic and valves, then mechanical relief such as a PSV.\n\nIEC 61511 is the standard for the SIS in process plants. On the P&ID its instruments often have their own tag series or marking; the legend sheet tells you which.',
           ],
@@ -2101,6 +2106,7 @@ export default {
         {
           id: 'sif',
           title: 'Sensor, logic, final element',
+          model: { id: 'eng.drawings.sis.sif', after: 0 },
           teach: [
             'Each safety instrumented function (SIF) is sensor, logic and final element: LSHH 102 sees high-high level, the logic closes XV 103. Its SIL (safety integrity level) follows from the risk reduction needed; for rarely demanded functions: SIL 1 is a factor 10 to 100, each higher level a factor 10 more.\n\nThe factor is 1/PFD, the average probability of failure on demand. A HAZOP (a structured what-if review) finds hazards; a LOPA (layer of protection analysis) sets the target. A SIF usually has its own sensor.',
           ],
@@ -2115,6 +2121,7 @@ export default {
         {
           id: 'ce',
           title: 'The cause and effect matrix',
+          model: { id: 'eng.drawings.sis.ce', after: 0 },
           teach: [
             'The cause and effect matrix (C&E) shows all trips on one sheet. Rows are causes, the trip initiators such as LSHH 102 or PSHH 205; columns are effects, such as close XV 103 or stop P-101. An X where they cross means that cause triggers that effect.\n\nRead a row to see everything one trip does; read a column to see everything that stops one pump.',
           ],
@@ -2506,6 +2513,7 @@ export default {
         {
           id: 'windup',
           title: 'Windup and D',
+          model: { id: 'eng.drawings.pid_control.windup', after: 0 },
           teach: [
             'Integral windup: if the actuator sits at its limit for a long time, the I term keeps growing, and the loop overshoots badly afterwards. Modern controllers have anti-windup that stops the growth.\n\nD (derivative): reacts to how fast the error is changing, so it brakes before overshoot. It’s sensitive to noise on the measurement, so most industrial loops run PI, with D switched off.',
           ],
@@ -2677,6 +2685,7 @@ export default {
         {
           id: 'bump',
           title: 'The bump test',
+          model: { id: 'eng.drawings.tuning.bump', after: 0 },
           teach: [
             'Tuning starts with a bump test: the loop in manual, the output stepped by a few percent, the PV recorded. Three numbers come out. Process gain: the PV change divided by the output change, both in % of range. Dead time: until the PV starts to move. Time constant: from then until it has made 63% of its final change.',
           ],

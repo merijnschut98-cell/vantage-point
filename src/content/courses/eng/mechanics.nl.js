@@ -1383,6 +1383,7 @@ export default {
         {
           id: 'transition',
           title: 'De taai-brosovergang',
+          model: { id: 'eng.mechanics.toughness.transition', after: 0 },
           teach: [
             'Gewoon koolstofstaal heeft een taai-brosovergang (ductile-to-brittle transition): boven een bepaalde temperatuur breekt het taai en vezelig, eronder breekt het als glas met weinig energie. De Liberty-schepen uit de Tweede Wereldoorlog, waarvan sommige in koude zeeën scheurden, maakten dit beroemd.\n\nAustenitisch rvs zoals 304 en 316, en aluminium, hebben zo’n overgang niet: ze blijven taai in de kou. Daarom gebruiken cryogene tanks die.',
           ],
@@ -2282,6 +2283,7 @@ export default {
         {
           id: 'miner',
           title: 'Schade optellen volgens Miner',
+          model: { id: 'eng.mechanics.snlife.miner', after: 0 },
           teach: [
             'Echte delen krijgen een mix van lasten: veel kleine wisselingen en een paar grote. De regel van Miner (Palmgren-Miner) telt de schade op: per niveau aantal wisselingen / wisselingen tot breuk, opgeteld tot D. Bij D = 1 wordt breuk voorspeld.\n\nHet is een grove regel: proeven laten breuken zien ergens tussen ongeveer D = 0,3 en 3, en de volgorde van de lasten telt. Sommige ontwerpers gebruiken D = 0,5 voor de zekerheid; normen gebruiken D = 1 met veiligheidsfactoren op de spanning.',
           ],
@@ -3108,6 +3110,7 @@ export default {
         {
           id: 'usage',
           title: 'Namen naar gebruik',
+          model: { id: 'eng.mechanics.designation.usage', after: 0 },
           teach: [
             'EN 10027-1 legt vast hoe Europese staalnamen zijn opgebouwd. Staal dat naar gebruik heet, begint met een letter: S constructiestaal, E machinestaal, P voor drukapparatuur. Het getal is de minimale vloeigrens in MPa voor de dunste producten: S355, P265.\n\nDaarna volgt de kwaliteitsklasse (quality grade): JR, J0, J2 of K2 voor de kerfslagproef. Na een plusteken komt de leveringstoestand (delivery condition), hoe het staal geleverd wordt: +N normaalgegloeid, +AR walsruw, +QT veredeld (gehard en ontlaten).',
           ],

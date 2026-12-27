@@ -23,6 +23,7 @@ export default {
         {
           id: 'projection',
           title: 'Aanzichten en projectie',
+          model: { id: 'eng.drawings.views.projection', after: 0 },
           teach: [
             'Een onderdeel staat getekend in aanzichten (views): platte plaatjes recht van voren, van boven en van opzij, elk vanuit één richting, zonder perspectief.\n\nEuropa gebruikt de Europese projectie, de VS de Amerikaanse (third angle); beide zijn geldig. Een klein kegelsymbool in de stempel, het vak rechtsonder op de tekening, zegt welke. Haal je ze door elkaar, dan spiegel je het onderdeel: in de Europese projectie staat het bovenaanzicht ónder het vooraanzicht, in de Amerikaanse erboven.',
           ],
@@ -581,6 +582,7 @@ export default {
         {
           id: 'steps',
           title: 'Van verzoek tot revisie',
+          model: { id: 'eng.drawings.change.steps', after: 0 },
           teach: [
             'Een tekeningwijziging loopt in stappen. Een ECR (engineering change request, wijzigingsverzoek) vraagt erom. Die wordt beoordeeld op kosten, voorraad en risico. Een ECN (engineering change notice, ook ECO) keurt hem goed: wat verandert er, waarom en vanaf wanneer.\n\nDan komt de nieuwe revisie vrij in het PDM-systeem en vervalt de oude. Statussen zijn meestal: in bewerking, in review, vrijgegeven, vervallen. Alleen vrijgegeven tekeningen horen op de vloer.',
           ],
@@ -809,6 +811,7 @@ export default {
         {
           id: 'fits',
           title: 'Passingen en tekenfouten',
+          model: { id: 'eng.drawings.dims.fits', after: 0 },
           teach: [
             'Een passingscode heeft twee delen, gat en as. Bij H7/g6 schuift de as in het gat; bij H7/p6 moet hij erin geperst worden.\n\nDe gebruikelijke tekeningfouten zijn een ontbrekende maat, zodat iemand op de print gaat meten, of een maat die twee keer staat met verschillende waarden. Een scherpe vraag: welke maat is functioneel, en is hij vanaf de juiste rand getolereerd?',
           ],
@@ -925,6 +928,7 @@ export default {
         {
           id: 'frame',
           title: 'Maat, vorm en plaats',
+          model: { id: 'eng.drawings.gdt.frame', after: 0 },
           teach: [
             'Een ±-tolerantie, hoeveel een maat mag afwijken, bepaalt de maat. Niet de vorm (vlak, rond, recht), en ook niet waar kenmerken (features) ten opzichte van elkaar zitten.\n\nGD&T (vorm- en plaatstoleranties; in Europa volgens ISO, in de VS volgens ASME) voegt dat toe, in een tolerantiekader: een vakje met een symbool, een tolerantie en de referenties waar het naar verwijst.',
           ],
@@ -2088,6 +2092,7 @@ export default {
         {
           id: 'layers',
           title: 'Lagen van bescherming',
+          model: { id: 'eng.drawings.sis.layers', after: 0 },
           teach: [
             'Een procesfabriek beschermt in lagen: de basisregeling (de DCS-kringen), alarmen met een operator die reageert, dan een instrumenteel beveiligingssysteem (safety instrumented system; op de vloer zeggen ze meestal gewoon SIS) met eigen sensoren, logica en kleppen, en daarna mechanische ontlasting zoals een veiligheidsklep.\n\nIEC 61511 is de norm voor het SIS in procesfabrieken. Op de P&ID hebben de SIS-instrumenten vaak een eigen tagreeks of markering; het legendablad zegt welke.',
           ],
@@ -2102,6 +2107,7 @@ export default {
         {
           id: 'sif',
           title: 'Sensor, logica, eindelement',
+          model: { id: 'eng.drawings.sis.sif', after: 0 },
           teach: [
             'Elke instrumentele beveiligingsfunctie (safety instrumented function, SIF) is sensor, logica en eindelement: LSHH 102 ziet hoog-hoog niveau, de logica sluit XV 103. Het SIL (safety integrity level) volgt uit de benodigde risicoreductie; voor zelden aangesproken functies: SIL 1 is een factor 10 tot 100, elk hoger niveau een factor 10 meer.\n\nDie factor is 1/PFD, de gemiddelde faalkans bij aanspraak (probability of failure on demand). Een HAZOP (een gestructureerde wat-als-review) vindt gevaren; een LOPA (layer of protection analysis) bepaalt het doel. Een SIF heeft meestal een eigen sensor.',
           ],
@@ -2116,6 +2122,7 @@ export default {
         {
           id: 'ce',
           title: 'De cause-and-effectmatrix',
+          model: { id: 'eng.drawings.sis.ce', after: 0 },
           teach: [
             'De cause-and-effectmatrix (C&E) toont alle beveiligingen op één blad. Rijen zijn oorzaken (causes), de initiators zoals LSHH 102 of PSHH 205; kolommen zijn gevolgen (effects), zoals XV 103 sluiten of P-101 stoppen. Een X op het kruispunt betekent dat die oorzaak dat gevolg geeft.\n\nLees een rij om alles te zien wat één beveiliging doet; lees een kolom om alles te zien wat één pomp stopt.',
           ],
@@ -2507,6 +2514,7 @@ export default {
         {
           id: 'windup',
           title: 'Windup en D',
+          model: { id: 'eng.drawings.pid_control.windup', after: 0 },
           teach: [
             'Integrator-windup: als de actuator lang tegen zijn grens zit, blijft de I-term groeien, en daarna schiet de kring flink door. Moderne regelaars hebben anti-windup die dat groeien stopt.\n\nD (differentiërend): reageert op hoe snel de afwijking verandert, en remt dus af vóór het doorschieten. Hij is gevoelig voor ruis op de meting, dus de meeste industriële kringen draaien PI, met D uit.',
           ],
@@ -2678,6 +2686,7 @@ export default {
         {
           id: 'bump',
           title: 'De staptest',
+          model: { id: 'eng.drawings.tuning.bump', after: 0 },
           teach: [
             'Inregelen begint met een staptest (bump test): de kring in hand, de uitgang een paar procent verzet, de PV vastgelegd. Er komen drie getallen uit. Procesversterking (process gain): de PV-verandering gedeeld door de uitgangsverandering, beide in % van het bereik. Dode tijd: tot de PV begint te bewegen. Tijdconstante: vanaf dan tot hij 63% van zijn eindverandering heeft gemaakt.',
           ],

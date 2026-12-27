@@ -1378,6 +1378,7 @@ export default {
         {
           id: 'transition',
           title: 'The ductile-to-brittle transition',
+          model: { id: 'eng.mechanics.toughness.transition', after: 0 },
           teach: [
             'Ordinary carbon steels have a ductile-to-brittle transition: above a certain temperature they break tough and fibrous, below it they break like glass with little energy. The Liberty ships of the Second World War, some of which cracked in cold seas, made this famous.\n\nAustenitic stainless steels such as 304 and 316, and aluminium, have no such transition: they stay tough in the cold. That is why cryogenic tanks use them.',
           ],
@@ -2277,6 +2278,7 @@ export default {
         {
           id: 'miner',
           title: 'Adding damage with Miner',
+          model: { id: 'eng.mechanics.snlife.miner', after: 0 },
           teach: [
             'Real parts see a mix of loads: many small cycles and a few big ones. Miner’s rule (Palmgren-Miner) adds the damage: for each level, cycles applied / cycles to failure, summed into D. At D = 1 failure is predicted.\n\nIt is a rough rule: tests show failures anywhere from about D = 0.3 to 3, and the order of loads matters. Some designers use D = 0.5 for safety; codes use D = 1 with safety factors on the stress.',
           ],
@@ -3103,6 +3105,7 @@ export default {
         {
           id: 'usage',
           title: 'Names by use',
+          model: { id: 'eng.mechanics.designation.usage', after: 0 },
           teach: [
             'EN 10027-1 sets how European steel names are built. Steels named by use start with a letter: S structural steel, E engineering steel, P for pressure equipment. The number is the minimum yield strength in MPa for the thinnest products: S355, P265.\n\nThe quality grade follows: JR, J0, J2 or K2 for the impact test. After a plus sign comes the delivery condition, how the steel is supplied: +N normalised, +AR as rolled, +QT quenched and tempered.',
           ],

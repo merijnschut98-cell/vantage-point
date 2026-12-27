@@ -138,15 +138,6 @@ const PICTURES = {
   },
 
   // validation: the three steps
-  'eng.moulding.validation.steps': {
-    kind: 'flow',
-    steps: [
-      { label: L('IQ, installation qualification', 'IQ, installatiekwalificatie') },
-      { label: L('OQ, operational qualification', 'OQ, operationele kwalificatie') },
-      { label: L('PQ, performance qualification', 'PQ, prestatiekwalificatie') },
-    ],
-  },
-
   // validation: control limits against the OQ limits
   'eng.moulding.validation.limits': {
     kind: 'table',

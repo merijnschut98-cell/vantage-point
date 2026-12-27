@@ -3195,6 +3195,7 @@ export default {
         {
           id: 'steps',
           title: 'IQ, OQ and PQ',
+          model: { id: 'eng.moulding.validation.steps', after: 0 },
           teach: [
             'IQ/OQ/PQ are the three steps. IQ, installation qualification: the press, mould, dryer and temperature control units are installed to specification and calibrated.\n\nOQ, operational qualification: the process runs at the edges of its window, for example low and high holding pressure and melt temperature, and the parts are still good there. That sets the limits. PQ, performance qualification: under normal production conditions, often three runs with different material batches and shifts, the process stays good.',
           ],
@@ -3203,9 +3204,6 @@ export default {
           ],
           simpler: [
             'Think of a stage play. The set is right, then you rehearse the hardest scenes, and then you perform for an audience. IQ, OQ and PQ follow each other in the same way.',
-          ],
-          pictures: [
-            { id: 'eng.moulding.validation.steps', alt: 'The three validation steps in order: IQ, OQ and PQ.' },
           ],
           ask: ['r2'],
         },

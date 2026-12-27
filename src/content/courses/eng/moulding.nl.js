@@ -3196,6 +3196,7 @@ export default {
         {
           id: 'steps',
           title: 'IQ, OQ en PQ',
+          model: { id: 'eng.moulding.validation.steps', after: 0 },
           teach: [
             'IQ/OQ/PQ zijn de drie stappen. IQ, installatiekwalificatie: pers, matrijs, droger en temperatuurregelaars zijn volgens specificatie geïnstalleerd en gekalibreerd.\n\nOQ, operationele kwalificatie: het proces draait op de randen van zijn venster, bijvoorbeeld lage en hoge nadruk en smelttemperatuur, en de producten zijn daar nog goed. Dat legt de grenzen vast. PQ, prestatiekwalificatie: onder normale productieomstandigheden, vaak drie runs met verschillende materiaalpartijen en diensten, blijft het proces goed.',
           ],
@@ -3204,9 +3205,6 @@ export default {
           ],
           simpler: [
             'Denk aan een toneelstuk. Eerst staat het decor goed, dan oefen je de moeilijkste scènes, en daarna speel je voor publiek. Zo volgen IQ, OQ en PQ op elkaar.',
-          ],
-          pictures: [
-            { id: 'eng.moulding.validation.steps', alt: 'De drie validatiestappen op volgorde: IQ, OQ en PQ.' },
           ],
           ask: ['r2'],
         },
