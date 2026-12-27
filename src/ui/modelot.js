@@ -21,10 +21,9 @@ export function pyramid(m, L) {
   const out = [...bold(248, 10, L(m.scale), { width: 100, cls: 'mc-m' })];
   m.levels.forEach((name, i) => {
     const y = y0 + i * h;
-    const on = i === 1;
-    out.push(trapezium(cx, y, wide(i), wide(i + 1) - 3, h - 3, on ? 'mc-node-on' : 'mc-node'));
-    out.push(...bold(cx, y + 17, String(m.levels.length - 1 - i), { cls: on ? 'mc-on' : 'mc-m' }));
-    out.push(...bold(cx, y + 36, L(name), { width: wide(i) + 30, cls: on ? 'mc-on' : '' }));
+    out.push(trapezium(cx, y, wide(i), wide(i + 1) - 3, h - 3, 'mc-node'));
+    out.push(...bold(cx, y + 17, String(m.levels.length - 1 - i), { cls: 'mc-m' }));
+    out.push(...bold(cx, y + 36, L(name), { width: wide(i) + 30 }));
   });
   out.push(...text(248, y0 + h / 2, L(m.times[0]), { width: 96 }), ...text(248, y0 + h * 1.5, L(m.times[1]), { width: 96 }));
   out.push(path(`M194 ${y0 + 2 * h + 6}h6V${y0 + 4 * h - 8}h-6`, 'mc-link'), ...text(252, y0 + 3 * h, L(m.times[2]), { width: 92 }));
@@ -42,8 +41,9 @@ export function netlayers(m, L) {
   };
   m.office.forEach((o, i) => row(4 + i * 46, 42, o.level, L(o.name), 'mc-cell'));
   row(116, 48, m.dmz.level, L(m.dmz.name), 'mc-cell-on', 'mc-on');
-  m.plant.forEach((level, i) => row(184 + i * 30, 27, level, '', 'mc-cell'));
-  out.push(...bold(128, 242, L(m.plantName), { width: 160 }));
+  out.push(rect(2, 184, 214, 118, 'mc-cell'));
+  m.plant.forEach((level, i) => { out.push(...bold(24, 199 + i * 29, String(level))); if (i) out.push(line(8, 184.5 + i * 29, 42, 184.5 + i * 29, 'mc-thin')); });
+  out.push(...bold(128, 243, L(m.plantName), { width: 160 }));
   out.push(line(109, 92, 109, 105, 'mc-arc'), arrow(109, 115, 0, 1, 'mc-head', 11), line(109, 184, 109, 175, 'mc-arc'), arrow(109, 165, 0, -1, 'mc-head', 11));
   out.push(path('M216 71H238V198H216', 'mc-lost'), rect(228, 130, 20, 20, 'mc-gap', 0), cross(238, 140), ...small(275, 140, L(m.no), { width: 50 }));
   return [out, 304];
@@ -148,7 +148,7 @@ export function nodetree(m, L) {
   let trunk = 34;
   for (const o of m.objects) {
     out.push(path(`M14 ${trunk}V${y + 15}H30`, 'mc-link'), rect(30, y, 150, 30, 'mc-cell', 6), ...bold(38, y + 15, L(o.name), { width: 140, anchor: 'start' }));
-    trunk = y + 30;
+    trunk = y + 15;
     let from = y + 30;
     y += 36;
     for (const v of o.values) {
@@ -179,7 +179,7 @@ export function pubsub(m, L) {
     const [ax, ay] = [148 + (40 * (212 - 148)) / Math.hypot(64, dy), 134 + (40 * dy) / Math.hypot(64, dy)];
     if (r.asked) out.push(line(ax, ay, 212 - (9 * dx) / d, y - (9 * dy) / d, 'mc-arc'), arrow(212, y, dx, dy, 'mc-head', 11));
   });
-  out.push(...small(256, 250, L(m.none), { width: 88, cls: 'mc-m' }));
+  out.push(...small(256, 262, L(m.none), { width: 88, cls: 'mc-m' }));
   out.push(...small(2, 284, L(m.address), { width: 100, anchor: 'start', cls: 'mc-m' }));
   out.push(rect(2, 296, 296, 32, 'mc-cell', 4), ...bold(150, 312, L(m.topic), { width: 290 }));
   return [out, 330];
