@@ -48,6 +48,7 @@ const write = (w, sel, text) => { const ta = w.root.querySelector(sel); assert.o
 const submit = (w) => press(w.root, t('sitSubmit'));
 const reply = (w) => press(w.root, t('pbReply'));
 const ticks = (w, ...list) => { for (const i of list) all(w.root, '.rubric-line').slice(-3)[i].click(); };
+const none = (w) => all(w.root, '.rubric-none').at(-1).click(); // none of the three: a choice of its own
 const check = (w) => { // the small arrow of the card whose rubric he just ticked
   const card = all(w.root, '.sit-card').filter((c) => c.querySelector('.rubric-line')).at(-1);
   card.querySelector('.reel-next').click();
@@ -59,7 +60,7 @@ const close = (w) => w.root.querySelector('.icon-btn').click();
 const answer = async (w, ...which) => {
   write(w, '.sit-answer', 'Waar zit het verlies per perslijn?');
   submit(w); await tick();
-  ticks(w, ...which);
+  if (which.length) ticks(w, ...which); else none(w);
   check(w); await tick();
 };
 
@@ -128,6 +129,47 @@ test('push-back: two replies, the points at the end, no XP and no session; closi
   w.leave();
 });
 
+test('going on without a choice stores nothing: zero points take a tap on "Geen van deze"', async () => {
+  const before = applySituation(defaultState(), { subject: 'pm', lessonId: LESSON, pts: 3 }, TODAY, 1).state;
+  const w = await world(before);
+  write(w, '.sit-answer', 'Een antwoord');
+  submit(w); await tick();
+  check(w);
+  assert.equal(w.writes.length, 0, 'nothing chosen: nothing stored, his 3 stays');
+  assert.ok(!w.root.querySelector('.sit-result').textContent.includes(w.lesson.situation.model), 'and no model answer');
+  ticks(w, 1); ticks(w, 1); // on and off again
+  check(w);
+  assert.equal(w.writes.length, 0);
+  none(w);
+  ticks(w, 0); // a point takes the "none" off
+  assert.equal(all(w.root, '.rubric-none').at(-1).getAttribute('aria-pressed'), 'false');
+  none(w);
+  assert.deepEqual(all(w.root, '.rubric-line').map((b) => b.getAttribute('aria-pressed')), ['false', 'false', 'false']);
+  check(w); check(w);
+  assert.equal(w.writes.length, 1);
+  assert.equal(w.app.state.courses.pm.lessons[LESSON].situation.pts, 0);
+  // the same on the push-back
+  openPushback(w); await tick();
+  for (const text of ['Een.', 'Twee.']) { write(w, '.pb-answer', text); reply(w); await tick(); }
+  check(w);
+  assert.equal(w.writes.length, 1);
+  none(w); check(w); check(w);
+  assert.equal(w.writes.length, 2);
+  assert.equal(w.app.state.courses.pm.lessons[LESSON].pushback.pts, 0);
+  w.leave();
+});
+
+test('while he ticks himself, what was asked and all he answered stand on the card', async () => {
+  const w = await world();
+  await answer(w, 1);
+  const back = () => all(w.root, '.sit-card').filter((c) => c.querySelector('.fc-back') && c.querySelector('.sit-rubric')).at(-1).textContent;
+  assert.ok(back().includes(w.lesson.situation.ask));
+  openPushback(w); await tick();
+  for (const text of ['Eerste reactie.', 'Tweede reactie.']) { write(w, '.pb-answer', text); reply(w); await tick(); }
+  for (const text of ['Eerste reactie.', 'Tweede reactie.', w.lesson.situation.pushback.lines[1]]) assert.ok(back().includes(text), text);
+  w.leave();
+});
+
 test('the situation text and his answer are never markup', async () => {
   const w = await world();
   write(w, '.sit-answer', '<b>vet</b>');
@@ -153,5 +195,22 @@ test('the final recording: nothing before the rating; the rating is stored at th
   rate(4);
   assert.equal(writes.length, 1, 'stored at the tap');
   assert.deepEqual(bare(app.state), bare(awardFlair(setSpoken(before, 'speak.words', 4, 1), 1).state));
+  leave();
+});
+
+test('the final recording: the task is one tap away on the turned card', async () => {
+  const app = { t, lang: 'nl', state: defaultState(), setState(s) { this.state = s; }, go() {}, today: () => TODAY, openModule: (s, m) => loadModule(s, m, 'nl') };
+  const root = document.createElement('div');
+  const leave = renderPiece(app, { subject: 'speak', moduleId: 'speak.words' }, root);
+  await tick(); await tick();
+  press(root, t('voiceSaidIt'));
+  const recall = root.querySelector('.spoken-recall');
+  assert.equal(recall.hidden, true);
+  root.querySelector('.spoken-task-btn').click();
+  assert.equal(recall.hidden, false);
+  assert.equal(recall.textContent, (await loadModule('speak', 'speak.words', 'nl')).setPiece.task);
+  assert.equal(root.querySelector('.spoken-task-btn').getAttribute('aria-expanded'), 'true');
+  root.querySelector('.spoken-task-btn').click();
+  assert.equal(recall.hidden, true);
   leave();
 });

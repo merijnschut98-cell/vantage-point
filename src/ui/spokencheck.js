@@ -58,19 +58,25 @@ export function renderPiece(app, { moduleId } = {}, root) {
     askedAt = Date.now();
     leave.hidden = false;
     leave.textContent = t('recLeave');
-    leaveTimer = setTimeout(() => { leave.hidden = true; leave.textContent = ''; }, LEAVE_MS);
+    leaveTimer = setTimeout(quiet, LEAVE_MS);
   };
+  const quiet = () => { askedAt = 0; clearTimeout(leaveTimer); leave.hidden = true; leave.textContent = ''; };
   const header = h('header', { class: 'top round-top' }, cross,
     h('div', { class: 'round-title' }, ico('mic'), ' ', meta.title[app.lang] || meta.title.en), h('div', {}));
 
   const arrow = (dir, onclick, hidden = false) => h('button', { type: 'button', class: `btn btn-quiet reel-${dir}`, 'aria-label': t(dir === 'prev' ? 'reelPrevCard' : 'reelNextCard'), hidden, onclick }, ico(dir === 'prev' ? 'chevron-left' : 'chevron-right'));
   const toRate = arrow('next', () => { if (!taking()) pager.next(); }, true);
   const holder = h('div', { class: 'spoken-take' });
+  // Once the take has turned the card, the task is one tap away: he judges himself against it.
+  const recall = h('div', { class: 'spoken-recall', id: 'spoken-recall', hidden: true });
+  const recallBtn = h('button', { type: 'button', class: 'btn btn-quiet small spoken-task-btn', 'aria-expanded': 'false', 'aria-controls': 'spoken-recall', onclick: () => showTask(recall.hidden) }, t('spokenTask'));
+  const showTask = (on) => { recall.hidden = !on; recallBtn.setAttribute('aria-expanded', String(on)); };
   const takeCard = h('section', { class: 'card spoken-card', tabindex: '-1', 'aria-label': t('spokenTitle') },
     h('h1', { class: 'module-screen-title' }, t('spokenTitle')),
     h('p', { class: 'muted small' }, t('spokenIntro')),
     holder,
-    h('div', { class: 'reel-row' }, toRate));
+    recall,
+    h('div', { class: 'reel-row' }, recallBtn, toRate));
 
   // The rating: five quiet buttons; the tap turns the card to what it means for gold.
   let pressed = 0;
@@ -143,6 +149,8 @@ export function renderPiece(app, { moduleId } = {}, root) {
 
   // A take thrown away ("Record again") takes its rating with it.
   const onChange = (done) => {
+    quiet(); // it runs when a take has ended, so nothing records any more
+    if (!voice.el.querySelector('.fc-back')) showTask(false);
     toRate.hidden = !done;
     pager.lock(0, !done);
     if (done) return;
@@ -160,6 +168,7 @@ export function renderPiece(app, { moduleId } = {}, root) {
   app.openModule(meta.subject, meta.id).then((mod) => {
     if (left) return;
     const piece = mod.setPiece;
+    recall.textContent = piece.task;
     voice = voicePart(app, { lessonId: meta.id, part: { id: 'setpiece', voice: piece.voice }, onChange, piece: true });
     holder.replaceChildren(h('p', { class: 'spoken-task' }, piece.task), voice.el);
   }).catch(() => { if (!left) holder.replaceChildren(h('p', { class: 'note' }, t('loadError'))); });

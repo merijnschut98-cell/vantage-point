@@ -967,6 +967,8 @@ async function situationCheck(page, lang, check) {
     await on('.pb-answer').fill('Maandag zetten we het team op het grootste verlies.');
     await on('.btn-primary').click();
     await rubric();
+    check(await on('.reel-next').isHidden(), `${at}: no way on before he has chosen`);
+    await on('.rubric-none').click();
     await state('8-rubric', 0);
     await next();
     await page.locator(`${card}.pb-result`).waitFor();

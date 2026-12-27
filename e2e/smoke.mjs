@@ -1073,6 +1073,13 @@ await step('situation without a key: answer, self-rate 2 of 3, 10 XP once; gloss
   await shot('63-situation-question');
   await sitFill('.sit-answer', 'Welke takt rekenen we, en hoeveel netto beschikbare tijd zit er per dienst in?');
   await sitSend();
+  // Without a choice a swipe or a key stays here and stores nothing.
+  await page.locator(`${SIT} .rubric-none`).waitFor();
+  await sitPause();
+  await page.keyboard.press('ArrowRight');
+  await sitPause();
+  if (!(await page.locator(`${SIT} .rubric-none`).count())) throw new Error('went on without a choice');
+  if (await page.evaluate(() => !!((window.__app.state.courses.eng.lessons['eng.flow.takt'] || {}).situation))) throw new Error('stored without a choice');
   await sitTick(0, 2);
   await shot('63-situation-selfcheck');
   await sitNext();

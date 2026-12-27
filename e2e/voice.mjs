@@ -346,6 +346,11 @@ for (const look of [{ name: '360-light', width: 360, height: 740, scheme: 'light
   await page.locator('.voice-part .fc-back .voice-checks').waitFor(); // the card has turned
   await page.waitForTimeout(600); // and takes a tap
   await shot('take');
+  await page.locator('.spoken-task-btn').click(); // the task, while he checks himself
+  check(await page.locator('.spoken-recall').isVisible(), `${look.name}: the task is one tap away`);
+  await fits('piece task');
+  await shot('task');
+  await page.locator('.spoken-task-btn').click();
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
   await page.locator(`${top} .reel-next`).click();
