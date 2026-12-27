@@ -36,6 +36,7 @@ export default {
         {
           id: 'dependencies',
           title: 'Dependencies',
+          model: { id: 'pm.portfolio.programme.dependencies', after: 0 },
           teach: [
             'A dependency is something one project needs from another by a certain date. For example: B needs A’s data definition by week 10. Or: B and C need the same two planners in the second quarter.\n\nKeep one list. Every line has an owner, a date and what happens if it slips. Without those three, a dependency is only an observation.',
             'Dependencies stack up risk. Four independent projects each have a 90% chance of delivering on time. That sounds safe. But all four must make it, so you multiply: 0.9 × 0.9 × 0.9 × 0.9 = 0.66. The chance that everything is on time is only 66%.\n\nIf projects share people it is worse still: they are no longer independent.',
@@ -216,6 +217,7 @@ export default {
         {
           id: 'benefits',
           title: 'Benefits per tranche',
+          model: { id: 'pm.portfolio.msp.benefits', after: 0 },
           teach: [
             'You count benefits from go-live: the day a tranche goes into use. If tranche 1 delivers €300k a year, that is €25k a month. If it goes live in month 9 and the programme runs to month 24, that is 15 months: €375k in before the programme is finished.',
             'MSP is thorough and paper-heavy. Critics say it suits government better than a factory of 300 people. Many practitioners use the ideas (vision, tranches, the three roles) without all the paperwork.\n\nA sharp question for any programme: “Who is the SRO, and how much of their time do they really give it?”',
@@ -345,6 +347,7 @@ export default {
         {
           id: 'merge',
           title: 'Converging paths',
+          model: { id: 'pm.portfolio.dependencies.merge', after: 1 },
           teach: [
             'When several paths converge on one milestone (an important checkpoint in the plan), it is late as soon as one path is late. Three paths of 80% each make the date together in only about 50% of cases: 0.8 × 0.8 × 0.8 = 0.51. This is called merge bias. You work it out by multiplying all the chances. A plan that shows each path’s most likely date hides it.',
             'Shared people make it worse, in a hidden way. If two paths need the same engineer in the same weeks, they are not two independent paths. One person cannot work in two places at once, so it is one queue. Plan them one after the other, or find a second engineer. Otherwise the plan is already wrong before it starts.',
@@ -489,6 +492,7 @@ export default {
         {
           id: 'review',
           title: 'Designing and reviewing tranches',
+          model: { id: 'pm.portfolio.tranches.review', after: 0 },
           teach: [
             'Design tranches with that limit in mind. Each tranche delivers a new capability: something new the business can do, like planning in one system. It stays within what the hardest-hit group can handle and delivers benefits early.\n\nThen comes the transition: the period in which the business moves from the old way to the new, with support on the floor and old and new side by side for a while. The business change manager leads it.',
             'At the end-of-tranche review the SRO (the accountable business owner) and the board look: are the capabilities delivered, are they used, are the benefits starting, does the business case still hold, and is the next tranche still the right one? The choices: continue, adjust, pause or stop.\n\nA programme that skips this review drifts. Tranches become dates in a plan instead of decisions.',
@@ -653,6 +657,7 @@ export default {
         {
           id: 'saynot',
           title: 'Saying no at portfolio level',
+          model: { id: 'pm.portfolio.prioritise.saynot', after: 0 },
           teach: [
             'Saying no at portfolio level is never a bare no. It is “not now, and this is what it would push out.” For example: “We can start this. With the people we have, that means project B stops or slips three months. What do you prefer?” The choice lies with whoever is in charge of both.\n\nKeep a visible waiting list, so “not now” does not become “never”. For every new request, ask: what do we stop to make room for this?',
           ],
@@ -774,6 +779,7 @@ export default {
         {
           id: 'availability',
           title: 'Real availability',
+          model: { id: 'pm.portfolio.capacity.availability', after: 0 },
           teach: [
             'Real availability is lower than people think. Of about 260 working days a year, roughly 50 go on holiday, public holidays, illness and training, and general meetings and admin take another 20 or so. About 190 real days remain.\n\nIf someone spends 70% on their own work, 30% of those 190 is left: 57 project days a year, about five a month. Planning that person “two days a week” on your project is planning fiction.',
           ],
@@ -915,6 +921,7 @@ export default {
         {
           id: 'cod',
           title: 'What waiting costs',
+          model: { id: 'pm.portfolio.costofdelay.cod', after: 0 },
           teach: [
             'Cost of delay is the value you lose per unit of time while something is not yet live. A press project that will save €40k a month costs €40k for every month it waits. A portfolio of investment projects (capex: money for machines and buildings) usually already has the savings in euros, so you can use real money.\n\nDon Reinertsen, a writer on product development, calls this the one number to quantify if you quantify only one.',
             'The urgency profile shows how the cost of delay changes over time. Standard: about the same cost every month. Fixed date: little cost until a deadline, then suddenly a lot, like a customer’s production start or a new legal requirement. Expedite: very high right now, like a line that has stopped.\n\nThe profile decides whether “later” is cheap or expensive.',
@@ -1093,6 +1100,7 @@ export default {
         {
           id: 'zombies',
           title: 'Clearing out zombie projects',
+          model: { id: 'pm.portfolio.balance.zombies', after: 'example' },
           teach: [
             'Hold a portfolio review every quarter: is every running project still in line with the strategy, still worth it, still feasible? Stop zombie projects: officially still alive, but they do not move or no longer have a realistic business case. Signs: three months without progress, no sponsor in sight, a team “waiting for” something.\n\nEvery stop frees capacity.',
             'The best test: “If we had not yet started this, would we start it today?” That question ignores the money already spent, because you do not get it back anyway. A board that never stops anything has no portfolio management, only a list.',
@@ -1375,6 +1383,7 @@ export default {
         {
           id: 'authority',
           title: 'Approval authority',
+          model: { id: 'pm.portfolio.gates.authority', after: 0 },
           teach: [
             'The approval authority sets down who may approve how much. For example: the plant manager up to €50k, site management up to €250k, group management above that. The highest level approves at the main gate; after that the factory steers within tolerances.\n\nWatch for salami slicing: cutting one €400k investment into eight requests of €50k to stay under someone’s limit.',
           ],
@@ -1531,6 +1540,7 @@ export default {
         {
           id: 'prewire',
           title: 'Pre-wiring',
+          model: { id: 'pm.portfolio.boardroom.prewire', after: 0 },
           teach: [
             'Pre-wiring: the week before, you walk through the paper one-to-one with the two or three people whose opinion weighs heavily. Nothing in the meeting should surprise them.\n\nMany board decisions are in effect settled before the meeting; the meeting confirms them. If someone is going to obstruct, you want to know now, not in the room. A test of whether you go too far: would you be fine with the whole board knowing who you spoke to?',
           ],
@@ -1994,6 +2004,7 @@ export default {
         {
           id: 'phases',
           title: 'Interim and end benefits',
+          model: { id: 'pm.portfolio.benefitsmap.phases', after: 1 },
           teach: [
             'Tell interim benefits, which show early (more orders planned on time), from end benefits, which come later (lower stock, better delivery reliability). Follow the interim benefits to learn early whether the chain works.\n\nA drop in stock from €3.0 to €2.5 million is €0.5 million of cash, one-off. If the controller puts the cost of holding stock at 10% a year, the factory also saves 10% × €0.5 million = €50k a year.',
             'Where experts disagree: maps can grow into wall-sized posters that nobody reads. Many practitioners keep them to one A4, with three to five end benefits.\n\nA sharp question for each benefit: “Which business change does this depend on, and who has to make it?”',
@@ -2249,6 +2260,7 @@ export default {
         {
           id: 'iron',
           title: 'The iron law',
+          model: { id: 'pm.portfolio.realism.iron', after: 0 },
           teach: [
             'Business cases for big investments often promise more than they deliver. The database of Bent Flyvbjerg (How Big Things Get Done, 2023, with Dan Gardner) counts some 16,000 projects: roughly 8.5% stayed within budget and schedule, and about 0.5% within budget, schedule and benefits. He calls this the iron law: over budget, over time, under benefits, again and again.',
             'There are two explanations. Optimism bias: people sincerely expect things to go better than they do. Strategic misrepresentation: deliberately rosy figures, to win approval when departments compete for the same capex. The remedies differ: better methods against the first, incentives and accountability against the second.',

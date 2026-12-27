@@ -16,6 +16,7 @@ import * as resources from './modelresources.js';
 import * as people from './modelpeople.js';
 import * as plan from './modelplan.js';
 import * as talk from './modeltalk.js';
+import * as portfolio from './modelportfolio.js';
 import * as run from './modelrun.js';
 import * as agile from './modelagile.js';
 import { targets, verdict, voices, wander, loss, runs, gaugesplit, guard, mixing, cusum, ewma, probplot, ocap } from './modelspc.js';
@@ -200,7 +201,7 @@ function stairs(m, L) {
     const tx = x + (s.mark ? 38 : 12);
     out.push(rect(x, y, 298 - x, h - 3, s.on ? 'mc-cell-on' : 'mc-cell', 3));
     if (s.mark) out.push(...text(x + 20, y + h / 2 - 1.5, s.mark, { width: 30, cls: s.on ? 'mc-big mc-on' : 'mc-big' }));
-    if (s.sub) out.push(...text(tx, y + h / 2 + 10, L(s.sub), { width: 294 - tx, anchor: 'start', font: 13, cls: 'mc-s' }));
+    if (s.sub) out.push(...text(tx, y + h / 2 + 10, L(s.sub), { width: 294 - tx, anchor: 'start', font: 13, cls: s.on ? 'mc-s mc-on' : 'mc-s' }));
     out.push(...text(tx, y + h / 2 - (s.sub ? 11 : 1.5), L(s.label), { width: 294 - tx, anchor: 'start', cls: s.on ? 'mc-b mc-on' : 'mc-b' }));
   });
   if (m.note) {
@@ -234,7 +235,7 @@ function blocks(m, L) {
   return [out, c + 90];
 }
 
-const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet, ...lean, ...world, ...quality, ...project, ...talk, ...plan, ...earth, ...climate, ...resources, ...people, targets, verdict, voices, wander, loss, runs, gaugesplit, guard, mixing, cusum, ewma, probplot, ocap, ...agile, ...run };
+const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet, ...lean, ...world, ...quality, ...project, ...talk, ...plan, ...earth, ...climate, ...resources, ...people, ...run, ...portfolio, ...agile, targets, verdict, voices, wander, loss, runs, gaugesplit, guard, mixing, cusum, ewma, probplot, ocap };
 export const SHAPE_NAMES = Object.keys(SHAPES);
 
 // The plain tree of one card: [nodes, height]. The content check reads it without a browser.
