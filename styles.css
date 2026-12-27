@@ -2548,3 +2548,4 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .lb-card .week-row { flex-wrap: wrap; column-gap: 12px; }
 .lb-card .week-row b { margin-left: auto; }
 .lb-card .lb-cols { grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); }
+.week-card-pick .fc-title, .lb-card .week-row > span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; } /* a long word stays on the card with large text */
