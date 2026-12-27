@@ -408,6 +408,83 @@ test('listening back: another number from memory also changes the difference on 
   assert.ok(w.root.querySelector('.lb-after').textContent.includes(t('lbGap_harsh', 1, 2, 1)), w.root.querySelector('.lb-after').textContent);
 });
 
+test('two quick taps while a card turns: the first one counts, on the card and in what is stored', async () => {
+  const still = window.matchMedia;
+  window.matchMedia = () => ({ matches: false }); // with motion the turn takes time
+  try {
+    const w = week(withHistory());
+    chooseOption(w, 1);
+    const first = w.app.state.weekly.focus;
+    chooseOption(w, 0);
+    assert.equal(w.app.state.weekly.focus, first);
+    assert.equal(w.writes.length, 1);
+    const m = moment();
+    how(m, 4); how(m, 1);
+    assert.equal(m.app.state.events[0].reflection.rating, 4);
+    assert.equal(m.writes.length, 1);
+    const l = await listen(3);
+    play(l);
+    rateAfter(l, 2);
+    const p4 = () => card4(l).querySelector('[data-fix="ending"]');
+    p4().click();
+    card4(l).querySelector('[data-fix="pace"]').click();
+    await ticks();
+    assert.equal((await meta(l)).fix, 'ending');
+    assert.equal(l.writes.length, 1);
+  } finally { window.matchMedia = still; }
+});
+
+test('a swipe past the last card goes on only when there is an answer, and that is stored by then', async (ctx) => {
+  ctx.mock.timers.enable({ apis: ['Date'], now: Date.now() });
+  const w = week(withHistory());
+  key('ArrowRight');
+  ctx.mock.timers.tick(2000);
+  key('ArrowRight');
+  assert.equal(w.calls.length, 0, 'no choice yet: he stays');
+  assert.equal(w.writes.length, 0);
+  chooseOption(w, 1);
+  ctx.mock.timers.tick(2000);
+  key('ArrowRight');
+  assert.equal(w.calls.at(-1)[0], 'home');
+  assert.equal(w.writes.length, 1);
+  const l = await listen(3);
+  play(l);
+  key('ArrowRight'); key('ArrowRight');
+  rateAfter(l, 3);
+  key('ArrowRight');
+  ctx.mock.timers.tick(2000);
+  key('ArrowRight');
+  assert.equal(l.calls.length, 0, 'no point yet: he stays');
+  await point(l, 'pace');
+  ctx.mock.timers.tick(2000);
+  key('ArrowRight');
+  assert.equal(l.calls.at(-1)[0], 'listenback');
+  assert.equal((await meta(l)).fix, 'pace');
+});
+
+test('listening back: only this round gets the ratings, and a tick after saving is stored too', async () => {
+  const other = { ts: 500, drill: 'minute', rating: 5, coach: null, metrics: {} };
+  const w = await listen(3, { ...defaultState(), history: [{ ts: RID, drill: 'minute', rating: 3, coach: null, metrics: {} }, other] });
+  play(w);
+  rateAfter(w, 2);
+  await point(w, 'ending');
+  assert.deepEqual(w.app.state.history[1], other);
+  check(w, 'voice');
+  await ticks();
+  assert.deepEqual((await meta(w)).checks, { voice: true });
+});
+
+test('the list of recordings: one that is still being fetched does not start after he has left', async () => {
+  const w = await listen(3);
+  w.root.replaceChildren();
+  const stop = renderListenback(w.app, {}, w.root);
+  await ticks();
+  w.root.querySelector('.lb-play').click();
+  stop();
+  await ticks();
+  assert.equal(w.root.querySelector('audio'), null);
+});
+
 // ---- the opener on the deck: no card of the lesson
 test('a stop further on, in a lesson he knew from the level check: the opener is not marked seen unseen', async () => {
   const known = { ...defaultState(), courses: { ...defaultState().courses, pm: { ...defaultState().courses.pm, lessons: { [LESSON]: { known: 100 } } } } };
@@ -439,12 +516,19 @@ test('a lesson without micro lessons: the opener is a deck of one card, and a sw
   const lesson = perf.lessons.find((l) => placeOf(l.id) && placeOf(l.id).level === 2 && !(l.parts || []).length);
   const p = placeOf(lesson.id);
   await loadOpeners('pm');
+  let listeners = 0;
+  const [add, remove] = [window.addEventListener, window.removeEventListener];
+  window.addEventListener = (type) => { if (type === 'resize') listeners += 1; };
+  window.removeEventListener = (type) => { if (type === 'resize') listeners -= 1; };
+  stops.push(() => { window.addEventListener = add; window.removeEventListener = remove; });
   const w = world(defaultState());
   stops.push(renderLesson(w.app, { subject: 'pm', moduleId: 'pm.perform', lessonId: lesson.id }, w.root));
   await ticks(12);
   assert.ok(openerShown(w));
+  assert.equal(listeners, 1);
   assert.equal(all(w.root, '.btn-primary').length, 0);
   key('ArrowRight');
+  assert.equal(listeners, 0, 'the resize listener is gone with the card');
   assert.ok(!openerShown(w));
   assert.equal((w.app.state.courses.pm.seenLevels || []).includes(`${p.moduleId}/${p.topicId}#${p.level}`), true);
 });
