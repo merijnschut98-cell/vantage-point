@@ -9,6 +9,8 @@ import { defaultState } from '../src/core/storage.js';
 import { loadModule } from '../src/content/courses/index.js';
 import { applySituation } from '../src/core/course.js';
 import { applyPushback } from '../src/core/pushback.js';
+import { setSpoken } from '../src/core/spoken.js';
+import { awardFlair } from '../src/core/flair.js';
 
 installFakeDom();
 window.matchMedia = (q) => ({ matches: /reduce/.test(q) });
@@ -130,4 +132,23 @@ test('the situation text and his answer are never markup', async () => {
   assert.ok(w.root.textContent.includes('<b>vet</b>'));
   assert.equal(all(w.root, 'b').length, 0);
   w.leave();
+});
+
+const { renderPiece } = await import('../src/ui/spokencheck.js');
+
+test('the final recording: nothing before the rating; the rating is stored at the tap, one write each', async () => {
+  const before = defaultState();
+  const writes = [];
+  const app = { t, lang: 'nl', state: before, setState(s) { writes.push(s); this.state = s; }, go() {}, today: () => TODAY, openModule: (s, m) => loadModule(s, m, 'nl') };
+  const root = document.createElement('div');
+  const leave = renderPiece(app, { subject: 'speak', moduleId: 'speak.words' }, root);
+  await tick(); await tick();
+  press(root, t('voiceSaidIt'));
+  for (const i of [0, 1, 2]) all(root, '.check-true')[i].click();
+  assert.equal(writes.length, 0, 'the take without a microphone and the self-check store nothing');
+  const rate = (n) => all(root, 'button').find((b) => b.getAttribute('aria-label') === t('spokenRatingN', n) || b.textContent === `${n}${t('rate')[n - 1]}`).click();
+  rate(4);
+  assert.equal(writes.length, 1, 'stored at the tap');
+  assert.deepEqual(bare(app.state), bare(awardFlair(setSpoken(before, 'speak.words', 4, 1), 1).state));
+  leave();
 });
