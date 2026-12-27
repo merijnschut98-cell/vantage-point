@@ -1501,3 +1501,18 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-27 | Fourteen model cards for running and closing (pm.run, pm.close) | sonnet | 83 | 53 min | 347k | built; opus review running |
 | 2026-12-27 | Final review of the 31 Earth cards | opus | 82 | 41 min | 219k | approved after repair; two forecasts named by year, quake card redrawn |
 | 2026-12-27 | Sixteen painting requests for world.how | sonnet | 7 | 1 min | 112k | written, checked by the integrator |
+| 2026-12-27 | Twelve model cards for Agile and work formats (pm.agile, pm.formats) | sonnet | 81 | 2 h | 340k | built and reviewed |
+| 2026-12-27 | Thirteen model cards for eng.spc | sonnet | 121 | 2 h 02 | 166k | built and reviewed |
+| 2026-12-27 | Review of fourteen cards for running and closing | opus | 91 | 1 h 34 | 360k | approved after repair; DiD redrawn to the lesson's method, Nemawashi trees now differ |
+| 2026-12-27 | Fourteen model cards for eng.reliability | sonnet | 89 | 1 h 41 | 192k | built and reviewed |
+| 2026-12-27 | Twelve model cards for pm.portfolio | sonnet | 102 | 1 h 25 | 140k | built and reviewed |
+| 2026-12-27 | Review of twelve cards for Agile and formats | opus | 65 | 1 h 14 | 366k | approved after repairs; 1-2-4-All now about 15 minutes, one question replaced |
+| 2026-12-27 | Review of thirteen SPC cards | opus | 85 | 1 h 18 | 174k | approved after repairs; guard band wrong in substance, CUSUM example recomputed |
+| 2026-12-27 | Sixteen model cards for pm.itproject and pm.scaled | sonnet | 107 | 1 h 52 | 167k | built and reviewed |
+| 2026-12-27 | Eleven model cards for pm.devops | sonnet | 88 | 1 h 15 | 355k | built and reviewed |
+| 2026-12-27 | Review of twelve portfolio cards | opus | 78 | 59 min | 321k | approved after repair; MSP source found, one new shape replaced by stairs |
+| 2026-12-27 | Review of fourteen reliability cards | opus | 26 | 50 min | 129k | approved after repairs; PROACT credited to Charles J. Latino, economic life explained in the lesson |
+| 2026-12-27 | Review of sixteen IT project and scaling cards | opus | 108 | 34 min | 87k | approved after repair; Boehm's curve marked as disputed |
+| 2026-12-27 | Review of eleven DevOps cards and two facts | opus | 72 | 1 h 09 | 349k | approved after repair; ITIL 5 and the five DORA metrics confirmed at the source, six questions renewed |
+| 2026-12-27 | Cold reading of the seven changed questions of 821 | opus | 2 | 1 min | 96k | four sent back and rewritten; second reader follows |
+| 2026-12-27 | Second cold reading of the seven questions | opus | 2 | 1 min | 94k | no faults left; four wordings improved |
