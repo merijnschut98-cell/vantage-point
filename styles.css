@@ -1604,6 +1604,7 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 /* Step 12 of the cards plan: the faces of the small screens. */
 .week-card-pick .fc-face, .lb-card .fc-face, .rw-reflect .fc-face { display: flex; flex-direction: column; gap: 12px; min-width: 0; }
 .rw-reflect .fc-face > .muted, .rw-reflect .field-label, .rw-reflect .rw-text { margin: 0; }
+.week-card-pick .fc-title { min-width: 0; overflow-wrap: anywhere; hyphens: auto; } /* a long word stays on the card with large text */
 
 /* ---- v16 flair ----
    Every colour is an existing variable; every duration a motion token. The
@@ -2547,5 +2548,5 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .top:has(+ .listenback) .round-title { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
 .lb-card .week-row { flex-wrap: wrap; column-gap: 12px; }
 .lb-card .week-row b { margin-left: auto; }
+.lb-card .week-row > span { min-width: 0; overflow-wrap: anywhere; }
 .lb-card .lb-cols { grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); }
-.week-card-pick .fc-title, .lb-card .week-row > span { min-width: 0; overflow-wrap: anywhere; hyphens: auto; } /* a long word stays on the card with large text */
