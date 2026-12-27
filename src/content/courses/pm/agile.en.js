@@ -2158,7 +2158,6 @@ export default {
         {
           id: 'ready',
           title: 'Definition of Ready and ordering',
-          model: { id: 'pm.agile.refine.ready', after: 0 },
           teach: [
             'Many teams use a Definition of Ready: a checklist for when a story is ready to enter a sprint, such as “acceptance criteria known, dependencies sorted”. It is not in the Scrum Guide. Beware of it becoming a new gate where everything waits.\n\nOrdering is deciding the sequence of the backlog. The Product Owner does it on value, risk and dependencies: often first what delivers a lot or removes a lot of uncertainty.',
           ],
@@ -2175,6 +2174,7 @@ export default {
         {
           id: 'mistakes',
           title: 'Pitfalls and an example',
+          model: { id: 'pm.agile.refine.mistakes', after: 0 },
           teach: [
             'For you as a Lean consultant: refinement resembles work preparation in maintenance. A job that goes to the floor without parts and drawings gets stuck; so does a story without criteria.\n\nTypical mistakes: refinement as a long meeting with the whole team about items for six months from now; or no refinement at all, so Sprint Planning takes hours. Ask: “Are the top items on the backlog ready for the next two sprints?”',
           ],

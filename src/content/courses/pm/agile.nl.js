@@ -2160,7 +2160,6 @@ export default {
         {
           id: 'ready',
           title: 'Definition of Ready en ordenen',
-          model: { id: 'pm.agile.refine.ready', after: 0 },
           teach: [
             'Veel teams gebruiken een Definition of Ready: een checklist wanneer een story klaar is om in een sprint te gaan, zoals “acceptatiecriteria bekend, afhankelijkheden geregeld”. Die staat níet in de Scrum Guide. Pas op dat het geen nieuwe poort wordt waar alles voor blijft wachten.\n\nOrdenen is het bepalen van de volgorde van de backlog. De Product Owner doet dat op waarde, risico en afhankelijkheden: vaak eerst wat veel oplevert of veel onzekerheid wegneemt.',
           ],
@@ -2177,6 +2176,7 @@ export default {
         {
           id: 'mistakes',
           title: 'Valkuilen en een voorbeeld',
+          model: { id: 'pm.agile.refine.mistakes', after: 0 },
           teach: [
             'Voor jou als Lean-consultant: refinement lijkt op werkvoorbereiding (work preparation) in onderhoud. Een klus die zonder onderdelen en tekening de vloer op gaat, loopt vast; een story zonder criteria ook.\n\nTypische fouten: refinement als lange vergadering met het hele team over items voor over een half jaar; of helemaal geen refinement, zodat de Sprint Planning uren duurt. Vraag: “Zijn de bovenste items op de backlog klaar voor de komende twee sprints?”',
           ],

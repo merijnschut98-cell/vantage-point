@@ -1114,7 +1114,7 @@ export default {
           id: 'arc',
           title: 'The arc of every session',
           teach: [
-            'Every session has the same arc. Open: purpose, rules and a short check-in. Diverge: collect widely without judging. Converge: order, choose and work out. Close: who does what by when, and a closing round.',
+            'Every session has the same arc.\n\nOpen: purpose, rules and a short check-in.\n\nDiverge: collect widely without judging.\n\nConverge: order, choose and work out.\n\nClose: who does what by when, and a closing round.',
           ],
           why: [
             'A group cannot think widely and choose at the same time: judging slows new ideas. So wide collecting comes first and choosing after, with opening and closing around it to frame it.',
@@ -1130,7 +1130,6 @@ export default {
         {
           id: 'roles',
           title: 'Three roles in the room',
-          model: { id: 'pm.formats.workshop.roles', after: 1 },
           teach: [
             'Three roles. The facilitator leads the process and does not steer the content. The outcome owner is whoever will use the result and decide about it; they are present at the opening and the close. The scribe writes visibly and photographs the result.',
             'One person can combine the roles of facilitator and scribe in a small group. Facilitator and owner are never the same person.',
@@ -1150,6 +1149,7 @@ export default {
         {
           id: 'agenda',
           title: 'The agenda with minutes',
+          model: { id: 'pm.formats.workshop.agenda', after: 0 },
           teach: [
             'You make the agenda last: blocks with minutes that together add up to the length of the session. Add them up and do not forget the break. Leave room for closing, because that is where you agree owners and dates.',
           ],
@@ -2425,7 +2425,7 @@ export default {
           title: 'Without a tool: 1-2-4-All',
           model: { id: 'pm.formats.session.room', after: 0 },
           teach: [
-            'If you have no tool, 1-2-4-All from Liberating Structures works in a room: first alone, then in pairs, in foursomes and with the whole group, in about 12 minutes.',
+            'If you have no tool, 1-2-4-All from Liberating Structures works in a room: first alone, then in pairs, in foursomes and with the whole group. It takes about a quarter of an hour: 1 minute to explain, 1 minute alone, 2 in pairs, 5 in foursomes and 7 with the whole group.\n\nIn a small group people speak up sooner than in front of a full room. So you also hear ideas that people would otherwise keep to themselves.',
           ],
           why: [
             'First each person thinks alone, then two people exchange, then four, then the whole group. So every idea grows along in ever larger groups before one voice can steer the rest.',
@@ -2475,15 +2475,15 @@ export default {
           why: 'Within a day the top three go into the plan as actions with an owner and a date; the rest becomes a list for later. An idea without an owner or a date is soon forgotten.',
         },
         {
-          q: 'You have no tool and must collect ideas from twelve people in a room in about twelve minutes, without one voice steering the rest. Which format fits?',
+          q: 'You use 1-2-4-All: twelve people first think alone, then talk in pairs, then in foursomes and then with the whole group. A colleague wants to drop the pairs and the foursomes. What do you lose by that?',
           options: [
-            '1-2-4-All: first alone, then in pairs, foursomes and with the whole group',
-            'An open round in which each names an idea in turn and you write it down',
-            'A silent writing round of twenty minutes, after which you read out the ideas',
-            'A show of hands after a short introduction',
+            'The quiet time in which people think up an idea themselves',
+            'Ideas that someone does not dare to tell the whole room',
+            'The small groups’ judgement on which idea is the best one',
+            'The moment when the whole room hears the ideas of others',
           ],
-          answer: '1-2-4-All: first alone, then in pairs, foursomes and with the whole group',
-          why: '1-2-4-All lets people think alone and in small groups before the whole group talks, in about twelve minutes. The open round brings back production blocking; a vote does not collect ideas.',
+          answer: 'Ideas that someone does not dare to tell the whole room',
+          why: 'In front of eleven others a quiet colleague often keeps an idea back. To one other person they do tell it, and that person thinks along. So it reaches the room after all. The quiet time and the talk with the whole room stay. And the small groups do not choose yet: you are still collecting.',
         },
         {
           q: 'You guide a remote group with an online board full of sticky notes. What does each function of such a board do?',
@@ -2576,7 +2576,7 @@ export default {
         },
         {
           term: '1-2-4-All',
-          def: 'A format from Liberating Structures: alone, in pairs, in foursomes and with the whole group, in about 12 minutes.',
+          def: 'A format from Liberating Structures: alone, in pairs, in foursomes and with the whole group, in about a quarter of an hour.',
         },
       ],
     },
@@ -2602,7 +2602,7 @@ export default {
           id: 'forms',
           title: 'Four decision rules',
           teach: [
-            'Choose the decision format by who owns the decision. Four forms. Advice process: the owner asks advice from those it affects and those who know, and then decides alone; the owner must listen, not follow. Consent: the decision goes ahead if nobody has a reasoned objection; the term comes from sociocracy. Majority: more than half choose. Consensus: everyone can live with it.',
+            'Choose the decision format by who owns the decision. There are four forms.\n\nAdvice process: the owner asks advice from those it affects and those who know, and then decides alone; the owner must listen, not follow.\n\nConsent: the decision goes ahead if nobody has a reasoned objection; the term comes from sociocracy.\n\nMajority: more than half choose.\n\nConsensus: everyone can live with it.',
           ],
           why: [
             'Each form puts the decision somewhere else: with the owner, with the group without objection, with more than half or with everyone. The wider the support you demand, the more time it costs.',

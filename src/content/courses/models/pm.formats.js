@@ -21,12 +21,12 @@ export default {
     work: L('Zestien medewerkers bedenken hoe de rij bij de kantine korter kan: eerst ieder zelf, dan per twee, per vier en samen.', 'Sixteen staff think about shortening the canteen queue: first each alone, then in twos, in fours and together.'),
   },
 
-  'pm.formats.workshop.roles': {
+  'pm.formats.workshop.agenda': {
     shape: 'diamond',
     name: L('Divergeren en convergeren', 'Diverge and converge'),
     by: L('Naar Sam Kaner; openen en afsluiten zoals in deze les', 'After Sam Kaner; open and close as in this lesson'),
     source: 'https://www.newdemocracy.com.au/wp-content/uploads/2020/12/Kaner-handout.pdf',
-    alt: L('Een ruit van boven naar beneden: openen, breder worden, weer smaller worden, afsluiten.', 'A diamond from top to bottom: open, grow wider, grow narrower again, close.'),
+    alt: L('Een ruit vol stippen. Bovenin worden het er steeds meer, onder de streepjeslijn vallen er steeds meer af.', 'A diamond full of dots. At the top there are more and more; below the dashed line more and more drop out.'),
     draw: {
       open: L('Openen', 'Open'),
       wide: L('Divergeren', 'Diverge'),
@@ -36,10 +36,10 @@ export default {
       choose: L('ordenen, kiezen', 'order, choose'),
     },
     parts: [
-      [L('Openen', 'Open'), L('Doel, regels en een korte check-in.', 'Purpose, rules and a short check-in.')],
-      [L('Divergeren', 'Diverge'), L('Het breedste stuk: zoveel mogelijk ideeën, nog zonder oordeel.', 'The widest part: as many ideas as possible, with no judging yet.')],
-      [L('Convergeren', 'Converge'), L('Weer smaller: ordenen, kiezen en uitwerken.', 'Narrowing again: order, choose and work out.')],
-      [L('Afsluiten', 'Close'), L('Wie doet wat voor wanneer.', 'Who does what by when.')],
+      [L('Openen', 'Open'), L('Je begint met het doel, de regels en een korte check-in.', 'You begin with the purpose, the rules and a short check-in.')],
+      [L('Divergeren', 'Diverge'), L('Steeds breder: de groep verzamelt zoveel mogelijk ideeën, nog zonder oordeel.', 'Wider and wider: the group collects as many ideas as possible, with no judging yet.')],
+      [L('Convergeren', 'Converge'), L('Onder de streep wordt het smaller: ordenen, kiezen en uitwerken. De open rondjes zijn ideeën die afvallen.', 'Below the line it narrows: order, choose and work out. The open circles are ideas that drop out.')],
+      [L('Afsluiten', 'Close'), L('Jullie spreken af wie wat doet, en voor wanneer.', 'You agree who does what, and by when.')],
     ],
     work: L('Een team wil de ploegoverdracht verbeteren. Eerst schrijft iedereen problemen op, daarna groeperen ze die en kiezen er twee met een eigenaar.', 'A team wants a better shift handover. First everyone writes down problems, then they group them and pick two, each with an owner.'),
   },
@@ -47,24 +47,24 @@ export default {
   'pm.formats.decide.weight': {
     shape: 'stairs',
     name: L('Vier besluitvormen', 'Four decision rules'),
-    by: L('Eigen tekening', 'Own drawing'),
     own: true,
     alt: L('Een trap met vier treden, van onder naar boven: adviesbesluit, meerderheid, consent, consensus.', 'Stairs with four steps, from bottom to top: advice process, majority, consent, consensus.'),
     draw: {
       steps: [
-        { mark: '1', label: L('Adviesbesluit', 'Advice process') },
-        { mark: '2', label: L('Meerderheid', 'Majority') },
-        { mark: '3', label: L('Consent', 'Consent') },
-        { mark: '4', label: L('Consensus', 'Consensus') },
+        { mark: '1', label: L('Adviesbesluit', 'Advice process'), sub: L('de eigenaar beslist', 'the owner decides') },
+        { mark: '2', label: L('Meerderheid', 'Majority'), sub: L('meer dan de helft', 'more than half') },
+        { mark: '3', label: L('Consent', 'Consent'), sub: L('niemand heeft bezwaar', 'nobody objects') },
+        { mark: '4', label: L('Consensus', 'Consensus'), sub: L('steun van iedereen', 'support of everyone') },
       ],
-      note: L('minder mensen mee', 'fewer people on board'),
+      note: L('minder mensen nodig', 'fewer people needed'),
     },
     parts: [
-      [L('Adviesbesluit', 'Advice process'), L('De eigenaar vraagt advies en besluit dan zelf. Luisteren moet, volgen niet.', 'The owner asks advice and then decides alone. Must listen, need not follow.')],
-      [L('Meerderheid', 'Majority'), L('Meer dan de helft kiest ervoor.', 'More than half choose it.')],
-      [L('Consent', 'Consent'), L('Niemand heeft een beargumenteerd bezwaar. Enthousiast hoeft niet.', 'Nobody has a reasoned objection. Enthusiasm is not needed.')],
-      [L('Consensus', 'Consensus'), L('Iedereen kan ermee leven. Elke trede lager hoeven er minder mensen mee.', 'Everyone can live with it. Going down, fewer people on board are needed.')],
+      [L('De trap', 'The stairs'), L('Hoe lager, hoe minder mensen nodig zijn om door te gaan. Hoger is niet beter.', 'The lower the step, the fewer people needed to go ahead. Higher is not better.')],
+      [L('Adviesbesluit', 'Advice process'), L('De eigenaar beslist, maar vraagt eerst advies. Luisteren moet, volgen niet.', 'The owner decides, but asks for advice first. They must listen, not follow.')],
+      [L('Meerderheid', 'Majority'), L('Meer dan de helft kiest ervoor. De rest mag tegen zijn.', 'More than half choose it. The rest may be against.')],
+      [L('Consent', 'Consent'), L('Niemand heeft bezwaar met een goede reden. Het beste vinden hoeft niet.', 'Nobody objects with a good reason. You need not find it the best choice.')],
+      [L('Consensus', 'Consensus'), L('De steun van iedereen: ook wie liever iets anders had, kan ermee leven.', 'The support of everyone: even those who preferred something else can live with it.')],
     ],
-    work: L('De afdeling kiest een goed doel voor de kerstactie. Meer dan de helft stemt voor de voedselbank, dus dat wordt het.', 'The department picks a charity for its Christmas drive. More than half vote for the food bank, so that is it.'),
+    work: L('Twintig mensen kiezen een goed doel. Bij een meerderheid zijn elf stemmen genoeg. Bij consent houdt één goed bezwaar de keuze al tegen.', 'Twenty people pick a charity. With a majority eleven votes are enough. With consent one good objection already stops the choice.'),
   },
 };

@@ -10,7 +10,7 @@ const nodes = (shape, draw) => drawing({ shape, draw }, 'nl')[0];
 const ofClass = (ns, c, tag) => ns.filter((n) => (n.attrs.class || '').split(' ').includes(c) && (!tag || n.tag === tag));
 const refused = (shape, draw, message) => assert.throws(() => nodes(shape, draw), message, shape);
 
-const falls = labels({ waterfall: 'waterval', phases: Ls('a', 'b', 'c', 'd', 'e'), rounds: 'rondes', cycle: Ls('maken', 'zien', 'sturen') });
+const falls = labels({ waterfall: 'waterval', phases: Ls('a', 'b', 'c', 'd', 'e'), rounds: 'rondes', cycle: 'maken, zien en sturen' });
 test('falls: the phases step down, users see it once there and once every round', () => {
   const n = nodes('falls', falls);
   const ys = ofClass(n, 'mc-cell', 'rect').map((r) => r.attrs.y);
@@ -18,7 +18,16 @@ test('falls: the phases step down, users see it once there and once every round'
   assert.equal(ys.length, 5);
   assert.equal(n.filter((x) => x.tag === 'ellipse').length, 4);
   refused('falls', { ...falls, phases: Ls('a', 'b') }, /five/);
-  refused('falls', { ...falls, cycle: Ls('a') }, /three/);
+  refused('falls', { ...falls, cycle: undefined }, /cycle/);
+});
+
+test('falls: each name stands at the left above its own drawing, and one round leads to the next', () => {
+  const n = nodes('falls', falls);
+  const at = (s) => n.find((x) => x.text === s).attrs;
+  const top = Math.min(...ofClass(n, 'mc-cell', 'rect').map((r) => r.attrs.y));
+  assert.ok(at('waterval').x < 10 && at('waterval').y < top - 8);
+  assert.ok(at('rondes').x < 10);
+  assert.equal(ofClass(n, 'mc-link', 'line').length, 2);
 });
 
 const balance = labels({ more: 'meer', also: 'ook', rows: [1, 2, 3, 4].map((i) => Ls(`l${i}`, `r${i}`)) });
@@ -78,11 +87,14 @@ test('storycard: three blanks', () => {
 });
 
 const velocity = labels({ y: 'punten', x: 'sprint', band: 'bandbreedte', values: [12, 15, 11, 17, 14, 13] });
-test('velocity: the band runs from the lowest to the highest of six sprints', () => {
+test('velocity: the band runs from the lowest to the highest of six sprints, and no number stands on its edge', () => {
   const n = nodes('velocity', velocity);
   const [band] = ofClass(n, 'mc-wait', 'rect');
-  const ys = ofClass(n, 'mc-head', 'circle').map((c) => c.attrs.cy);
+  const ys = ofClass(n, 'mc-cell-on', 'rect').map((r) => r.attrs.y);
   assert.equal(ys.length, 6);
+  const edge = band.attrs.y + band.attrs.height;
+  for (const v of velocity.values) assert.ok(n.find((x) => x.text === String(v)).attrs.y > edge + 12, `${v}`);
+  assert.ok(n.some((x) => x.text === 'bandbreedte 11\u201317'));
   assert.equal(band.attrs.y, Math.min(...ys));
   assert.equal(Math.round(band.attrs.y + band.attrs.height), Math.round(Math.max(...ys)));
   refused('velocity', { ...velocity, values: [1, 2, 3] }, /six/);
@@ -97,13 +109,20 @@ test('joins: eight people alone, in pairs, in fours and all together', () => {
   refused('joins', { steps: draw.steps.slice(1) }, /four/);
 });
 
-test('diamond: narrow at the start and the end, wide in the middle', () => {
+test('diamond: many ideas grow from one, and fewer are left at each step after the widest line', () => {
   const draw = labels({ open: 'openen', wide: 'divergeren', narrow: 'convergeren', close: 'afsluiten', gather: 'verzamelen', choose: 'kiezen' });
-  const [shape] = ofClass(nodes('diamond', draw), 'mc-zone', 'polygon');
+  const n = nodes('diamond', draw);
+  const [shape] = ofClass(n, 'mc-zone', 'polygon');
   const pts = shape.attrs.points.split(' ').map((p) => p.split(',').map(Number));
   const widest = pts.reduce((a, b) => (b[0] > a[0] ? b : a));
   const ys = pts.map((p) => p[1]);
   assert.ok(widest[1] > Math.min(...ys) && widest[1] < Math.max(...ys));
+  const rows = (c) => { const m = new Map(); for (const d of ofClass(n, c, 'circle')) m.set(d.attrs.cy, (m.get(d.attrs.cy) || 0) + 1); return [...m].sort((a, b) => a[0] - b[0]); };
+  const kept = rows('mc-head');
+  assert.deepEqual(kept.filter(([y]) => y < widest[1]).map(([, k]) => k), [1, 2, 4, 6]);
+  assert.deepEqual(kept.filter(([y]) => y > widest[1]).map(([, k]) => k), [3, 2, 2]);
+  const dropped = rows('mc-ghost');
+  assert.ok(dropped.length > 0 && dropped.every(([y]) => y > widest[1]), 'an idea drops out only while choosing');
   refused('diamond', { ...draw, close: undefined }, /close/);
 });
 

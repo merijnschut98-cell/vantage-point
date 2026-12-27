@@ -7,14 +7,14 @@ export default {
   'pm.agile.whyagile.rounds': {
     shape: 'falls',
     name: L('Waterval en korte rondes', 'Waterfall and short rounds'),
-    by: L('Royce tekende de watervalstappen in 1970 en noemde ze, zo uitgevoerd, riskant', 'Royce drew the waterfall steps in 1970 and called them, done like that, risky'),
+    by: L('Royce tekende zulke stappen in 1970. Hij noemde ze zo uitgevoerd riskant en wilde de klant er eerder bij', 'Royce drew steps like these in 1970. Done like this he called them risky, and he wanted the customer involved earlier'),
     source: 'https://www.praxisframework.org/files/royce1970.pdf',
     alt: L('Boven vijf fases die als een trap naar beneden gaan, met één oog aan het eind. Onder drie korte rondes, elk met een oog.', 'On top five phases stepping down, with one eye at the end. Below, three short rounds, each with an eye.'),
     draw: {
       waterfall: L('Waterval', 'Waterfall'),
       phases: [L('eisen', 'requirements'), L('ontwerpen', 'design'), L('bouwen', 'build'), L('testen', 'test'), L('opleveren', 'deliver')],
       rounds: L('Korte rondes', 'Short rounds'),
-      cycle: [L('maken', 'make'), L('laten zien', 'show'), L('bijsturen', 'adjust')],
+      cycle: L('maken, laten zien en bijsturen', 'making, showing and adjusting'),
     },
     parts: [
       [L('Waterval', 'Waterfall'), L('De fases komen na elkaar. Gebruikers zien pas aan het eind iets dat werkt.', 'The phases follow one another. Users see something that works only at the end.')],
@@ -26,8 +26,8 @@ export default {
 
   'pm.agile.whyagile.lean': {
     shape: 'balance',
-    name: L('De vier waarden', 'The four values'),
-    by: L('Agile Manifesto, Kent Beck en zestien anderen, 2001', 'Agile Manifesto, Kent Beck and sixteen others, 2001'),
+    name: L('De vier waarden van agile', 'The four values of agile'),
+    by: L('Agile Manifesto, 2001', 'Agile Manifesto, 2001'),
     source: 'https://agilemanifesto.org/',
     alt: L('Vier paren naast elkaar, de linker groter en donker, de rechter kleiner. Een schuine balk eronder zakt naar links.', 'Four pairs side by side, the left one larger and dark, the right one smaller. A tilted beam below dips to the left.'),
     draw: {
@@ -41,11 +41,11 @@ export default {
       ],
     },
     parts: [
-      [L('Links', 'Left'), L('Wat links staat, weegt zwaarder als je moet kiezen.', 'What is on the left weighs more when you have to choose.')],
+      [L('Links', 'Left'), L('Dit gaat voor als je moet kiezen. Een scherm dat werkt telt zwaarder dan een dik verslag.', 'This comes first when you have to choose. A screen that works weighs more than a thick report.')],
       [L('Rechts', 'Right'), L('Dit telt ook mee. Processen, documenten, contracten en plannen blijven nodig.', 'This counts too. Processes, documents, contracts and plans are still needed.')],
       [L('Manifest', 'Manifesto'), L('Een korte tekst uit 2001, geschreven door zeventien softwareontwikkelaars.', 'A short text from 2001, written by seventeen software developers.')],
     ],
-    work: L('Halverwege de inrichting van een magazijn verandert het orderpatroon. Jullie passen het plan aan, in plaats van af te maken wat was afgesproken.', 'Halfway through fitting out a warehouse the order pattern changes. You change the plan instead of finishing what was agreed.'),
+    work: L('Halverwege de inrichting van een magazijn verandert het orderpatroon. Jullie passen het plan aan: inspelen op verandering weegt zwaarder dan het oude plan volgen.', 'Halfway through fitting out a warehouse the order pattern changes. You adjust the plan: responding to change weighs more than following the old plan.'),
   },
 
   'pm.agile.scrumbasics.sprint': {
@@ -86,10 +86,10 @@ export default {
     parts: [
       [L('Product Owner', 'Product Owner'), L('Eén persoon die kiest wat eerst komt, en waarom.', 'One person who chooses what comes first, and why.')],
       [L('Developers', 'Developers'), L('De mensen die het werk maken, ook testers en analisten.', 'The people who do the work, testers and analysts too.')],
-      [L('Scrum Master', 'Scrum Master'), L('Helpt Scrum goed te gebruiken en haalt obstakels weg.', 'Helps use Scrum well and removes obstacles.')],
-      [L('Eén doel', 'One goal'), L('Samen aan één doel, zonder baas of subteams.', 'Together on one goal, with no boss or sub-teams.')],
+      [L('Scrum Master', 'Scrum Master'), L('Helpt het team om Scrum goed te gebruiken en haalt obstakels weg.', 'Helps the team to use Scrum well and removes obstacles.')],
+      [L('Eén doel', 'One goal'), L('Het team werkt samen aan één doel. Er is geen baas en er zijn geen subteams.', 'The team works on one goal together. There is no boss and there are no sub-teams.')],
     ],
-    work: L('Voor een onderhoudsplanner kiest het hoofd technische dienst wat eerst komt, bouwen drie mensen en helpt een procescoach het team samenwerken.', 'For a maintenance planner, the head of maintenance picks what comes first, three people build and a process coach helps them work together.'),
+    work: L('Een team bouwt een app voor onderhoud. Het hoofd technische dienst kiest wat eerst komt, drie mensen bouwen en een procescoach helpt het team.', 'A team builds an app for maintenance. The head of maintenance picks what comes first, three people build and a process coach helps the team.'),
   },
 
   'pm.agile.events.planning': {
@@ -104,17 +104,17 @@ export default {
         { name: L('Sprint Planning', 'Sprint Planning'), time: L('8 uur', '8 hours'), hours: 8 },
         { name: L('Daily Scrum', 'Daily Scrum'), time: L('15 min', '15 min'), hours: 0.25 },
         { name: L('Sprint Review', 'Sprint Review'), time: L('4 uur', '4 hours'), hours: 4 },
-        { name: L('Retrospective', 'Retrospective'), time: L('3 uur', '3 hours'), hours: 3 },
+        { name: L('Sprint Retrospective', 'Sprint Retrospective'), time: L('3 uur', '3 hours'), hours: 3 },
       ],
       note: L('maxima bij een sprint van een maand', 'maximums for a one-month sprint'),
     },
     parts: [
-      [L('Sprint', 'Sprint'), L('Bevat de andere vier. De tijden zijn maxima bij een sprint van een maand.', 'Holds the other four. The times are maximums for a one-month sprint.')],
-      [L('Sprint Planning', 'Sprint Planning'), L('Aan het begin: waarom, wat kan er af, en hoe?', 'At the start: why, what can be done, and how?')],
-      [L('Daily Scrum', 'Daily Scrum'), L('Elke werkdag: zijn we op weg naar het sprintdoel?', 'Every working day: are we heading for the sprint goal?')],
-      [L('Review en Retrospective', 'Review and Retrospective'), L('Eerst het resultaat met belanghebbenden bespreken, daarna de manier van werken.', 'First discuss the result with stakeholders, then the way of working.')],
+      [L('Sprint', 'Sprint'), L('De ronde waarin de andere vier vallen. De tijden zijn maxima bij een sprint van een maand.', 'The round that holds the other four. The times are maximums for a one-month sprint.')],
+      [L('Sprint Planning', 'Sprint Planning'), L('Aan het begin kiest het team een doel, het werk en de aanpak.', 'At the start the team chooses a goal, the work and the approach.')],
+      [L('Daily Scrum', 'Daily Scrum'), L('Elke werkdag kijkt het team of het op weg is naar het sprintdoel.', 'Every working day the team checks whether it is heading for the sprint goal.')],
+      [L('Review en Retrospective', 'Review and Retrospective'), L('Eerst bespreekt het team het resultaat met belanghebbenden, daarna de eigen manier van werken.', 'First the team discusses the result with stakeholders, then its own way of working.')],
     ],
-    work: L('Een team dat etikettenprinters aansluit, plant op de eerste maandag en eindigt de laatste vrijdag met review en retrospective.', 'A team connecting label printers plans on the first Monday and ends the last Friday with review and retrospective.'),
+    work: L('Een team sluit in een sprint etikettenprinters aan. Het plant op de eerste maandag, overlegt elke dag kort en eindigt de laatste vrijdag met review en retrospective.', 'A team connects label printers in one sprint. It plans on the first Monday, meets briefly every day and ends on the last Friday with review and retrospective.'),
   },
 
   'pm.agile.artefacts.increment': {
@@ -133,15 +133,15 @@ export default {
       ],
     },
     parts: [
-      [L('Artefact', 'Artefact'), L('Een lijst of resultaat dat het werk zichtbaar maakt.', 'A list or a result that makes the work visible.')],
-      [L('Product Backlog', 'Product Backlog'), L('Alles wat beter kan. Het Product Goal is het doel op langere termijn.', 'Everything that could be better. The Product Goal is the longer-term objective.')],
+      [L('Artefact en toezegging', 'Artefact and commitment'), L('Een artefact is een lijst of resultaat. De toezegging is het doel of de afspraak daarbij.', 'An artefact is a list or a result. The commitment is the goal or agreement behind it.')],
+      [L('Product Backlog', 'Product Backlog'), L('De lijst met alles wat beter kan. Het Product Goal is het doel op langere termijn.', 'The list of everything that could be better. The Product Goal is the longer-term objective.')],
       [L('Sprint Backlog', 'Sprint Backlog'), L('Het plan voor deze sprint. Het Sprint Goal is het ene doel ervan.', 'The plan for this sprint. The Sprint Goal is its single objective.')],
       [L('Increment', 'Increment'), L('Een werkend stuk dat af is. De Definition of Done zegt wanneer iets af is.', 'A working piece that is done. The Definition of Done says when something is done.')],
     ],
-    work: L('Bij een verpakker: het verre doel is minder verkeerde dozen, sprint 1 laat lijn 2 etiketten controleren, en af betekent getest met echte dozen.', 'At a packaging firm: the far goal is fewer wrong boxes, sprint 1 gets line 2 checking labels, and done means tested with real boxes.'),
+    work: L('Een verpakker wil minder verkeerde dozen: het Product Goal. Na sprint 1 controleert lijn 2 de etiketten: het Sprint Goal. Af betekent getest met echte dozen: de Definition of Done.', 'A packaging firm wants fewer wrong boxes: the Product Goal. After sprint 1, line 2 checks the labels: the Sprint Goal. Done means tested with real boxes: the Definition of Done.'),
   },
 
-  'pm.agile.refine.ready': {
+  'pm.agile.refine.mistakes': {
     shape: 'slice',
     name: L('De taart in plakken', 'Slicing the cake'),
     by: L('Het beeld van de taart: Bill Wake, 2003', 'The image of the cake: Bill Wake, 2003'),
@@ -155,9 +155,9 @@ export default {
       works: L('iets dat al werkt', 'something that works'),
     },
     parts: [
-      [L('Lagen', 'Layers'), L('Een app bestaat uit een scherm, logica erachter en een database met gegevens.', 'An app has a screen, logic behind it and a database with the data.')],
-      [L('Horizontaal', 'Horizontal'), L('Eerst de hele database: er is nog niets om te proberen.', 'First the whole database: there is nothing to try yet.')],
-      [L('Verticaal', 'Vertical'), L('Een smal stuk door alle lagen: iets dat al werkt.', 'A narrow piece through every layer: something that works.')],
+      [L('Lagen', 'Layers'), L('Een app heeft lagen, zoals een taart: het scherm, de logica erachter en de database met gegevens.', 'An app has layers, like a cake: the screen, the logic behind it and the database.')],
+      [L('Horizontaal', 'Horizontal'), L('Je maakt eerst de hele database. Er is dan nog niets om te proberen.', 'You build the whole database first. Then there is nothing to try yet.')],
+      [L('Verticaal', 'Vertical'), L('Je maakt een smal stuk door alle lagen. Dan heb je iets dat al werkt.', 'You build a narrow piece through every layer. Then you have something that works.')],
     ],
     work: L('Een groothandel vernieuwt de goederenontvangst. Eerst werkt alles voor één leverancier, van pallet scannen tot wegzetten. Daarna volgt de volgende leverancier.', 'A wholesaler renews its goods receiving. First everything works for one supplier, from scanning the pallet to putting it away. The next supplier follows.'),
   },
@@ -176,10 +176,10 @@ export default {
       ],
     },
     parts: [
-      [L('Card', 'Card'), L('De story past op een kaartje, als geheugensteun.', 'The story fits on a card, as a reminder.')],
+      [L('Zodat', 'So that'), L('Het belangrijkste deel van de zin: het zegt waarom iemand dit wil.', 'The most important part of the sentence: it says why someone wants this.')],
+      [L('Card', 'Card'), L('De story past op een kaartje. Het is een geheugensteun, geen volledige beschrijving.', 'The story fits on a card. It is a reminder, not a full description.')],
       [L('Conversation', 'Conversation'), L('De details komen uit een gesprek tussen gebruikers en bouwers.', 'The details come from a conversation between users and builders.')],
       [L('Confirmation', 'Confirmation'), L('Jullie spreken af hoe je controleert dat het werkt.', 'You agree how you will check that it works.')],
-      [L('Zodat', 'So that'), L('Het belangrijkste deel: het zegt waarom.', 'The most important part: it says why.')],
     ],
     work: L('Op het kaartje: “Als teamleider wil ik de overdracht op één bord zien, zodat de nachtploeg niets mist.” De rest bespreek je.', 'On the card: “As a team leader I want the handover on one board, so that the night shift misses nothing.” The rest you talk through.'),
   },
@@ -187,9 +187,8 @@ export default {
   'pm.agile.points.velocity': {
     shape: 'velocity',
     name: L('Velocity als bandbreedte', 'Velocity as a range'),
-    by: L('Eigen tekening', 'Own drawing'),
     own: true,
-    alt: L('Punten per sprint voor zes sprints, met een band van de laagste tot de hoogste.', 'Points per sprint for six sprints, with a band from the lowest to the highest.'),
+    alt: L('Zes staven met de punten per sprint. Een gekleurde band loopt van de laagste sprint, 11, tot de hoogste, 17.', 'Six bars with the points per sprint. A coloured band runs from the lowest sprint, 11, to the highest, 17.'),
     draw: {
       y: L('punten', 'points'),
       x: L('sprint', 'sprint'),

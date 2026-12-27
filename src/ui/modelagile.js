@@ -13,21 +13,18 @@ const ring = (cx, cy, r) => [path(`M${r1(cx + r * 0.5)} ${r1(cy - r * 0.87)}A${r
 // Above: one long fall of five phases, seen once at the end. Below: short rounds, seen after each.
 export function falls(m, L) {
   need(m.phases.length === 5, 'phases: exactly five');
-  need(m.cycle.length === 3, 'cycle: exactly three words');
-  const out = [...text(298, 12, L(m.waterfall), { width: 160, anchor: 'end', cls: 'mc-b' })];
+  has(m, 'waterfall', 'rounds', 'cycle');
+  const out = [...text(2, 12, L(m.waterfall), { width: 160, anchor: 'start', cls: 'mc-b' })];
   m.phases.forEach((p, i) => {
-    const [x, y] = [2 + i * 45, 2 + i * 34];
+    const [x, y] = [2 + i * 45, 28 + i * 34];
     out.push(rect(x, y, 116, 30, 'mc-cell'), ...text(x + 58, y + 15, L(p), { width: 114, cls: 'mc-b' }));
     if (i < 4) out.push(path(`M${x + 116} ${y + 15}H${x + 130}V${y + 32}`, 'mc-link'), arrow(x + 130, y + 35, 0, 1, 'mc-head-m', 8));
   });
-  out.push(...eye(150, 153));
-  out.push(line(2, 186, 298, 186, 'mc-thin'), ...text(2, 204, L(m.rounds), { width: 280, anchor: 'start', cls: 'mc-b' }));
-  m.cycle.forEach((c, i) => {
-    out.push(...text(48 + i * 102, 230, L(c), { width: 90, cls: 'mc-s', font: 13 }));
-    if (i < 2) out.push(arrow(105 + i * 102, 230, 1, 0, 'mc-head-m', 8));
-  });
-  for (const x of [50, 150, 250]) out.push(...ring(x, 285, 32), ...eye(x, 285));
-  return [out, 322];
+  out.push(...eye(150, 179), line(2, 212, 298, 212, 'mc-thin'));
+  out.push(...text(2, 230, L(m.rounds), { width: 280, anchor: 'start', cls: 'mc-b' }), ...text(2, 250, L(m.cycle), { width: 296, anchor: 'start', ...small }));
+  for (const x of [50, 150, 250]) out.push(...ring(x, 305, 32), ...eye(x, 305));
+  for (const x of [91, 191]) out.push(line(x, 305, x + 12, 305, 'mc-link'), arrow(x + 19, 305, 1, 0, 'mc-head-m', 8));
+  return [out, 342];
 }
 
 // Four pairs: the left one weighs more, the right one is smaller and still there; the beam below tips to the left.
@@ -74,7 +71,7 @@ export function around(m, L) {
     const [x, y] = at[i];
     out.push(rect(x, y, 138 + (i ? 0 : 10), 88, 'mc-cell'));
     const cx = x + (i ? 69 : 74);
-    out.push(...text(cx, y + 22, L(name), { width: 132, cls: 'mc-b' }), ...text(cx, y + 58, L(does), { width: 130, ...small }));
+    out.push(...text(cx, y + 31, L(name), { width: 132, cls: 'mc-b' }), ...text(cx, y + 58, L(does), { width: 130, ...small }));
   });
   return [out, 322];
 }
@@ -122,18 +119,19 @@ export function storycard(m, L) {
   return [out, 256];
 }
 
-// Points finished in six sprints, and the band from the lowest to the highest: a range, not one line.
+// Points finished in six sprints as bars, and the band their tops lie in, from the lowest to the highest: a range, not one line.
 export function velocity(m, L) {
   need(m.values.length === 6 && m.values.every((v) => Number.isInteger(v) && v > 0), 'values: six whole numbers of points');
   const [lo, hi] = [Math.min(...m.values), Math.max(...m.values)];
   need(hi > lo, 'a range needs a difference between the lowest and the highest');
+  need(lo * 3 >= hi, 'the lowest bar has no room for its number');
   const y0 = 250;
   const Y = (v) => r1(y0 - (v * 180) / hi);
-  const X = (i) => 40 + i * 48;
-  const out = [...text(2, 14, `${L(m.y)} ↑`, { width: 200, anchor: 'start', cls: 'mc-m' }), rect(14, Y(hi), 284, Y(lo) - Y(hi), 'mc-wait', 0)];
-  out.push(...text(298, 40, L(m.band), { width: 160, anchor: 'end', cls: 'mc-b' }), line(14, y0, 298, y0, 'mc-axis'));
-  m.values.forEach((v, i) => out.push(line(X(i), Y(v), X(i), y0, 'mc-thin'), dot(X(i), Y(v), 8, 'mc-head'), ...text(X(i), Y(v) + (v === hi ? -18 : 22), String(v), { cls: 'mc-b' }), ...text(X(i), y0 + 16, String(i + 1), small)));
-  out.push(...text(298, y0 + 40, `${L(m.x)} →`, { width: 120, anchor: 'end', cls: 'mc-m' }));
+  const X = (i) => 14 + i * 48;
+  const out = [...text(2, 14, `${L(m.y)} ↑`, { width: 200, anchor: 'start', cls: 'mc-m' }), rect(2, Y(hi), 296, Y(lo) - Y(hi), 'mc-wait', 0)];
+  out.push(...text(298, Y(hi) - 14, `${L(m.band)} ${lo}\u2013${hi}`, { width: 200, anchor: 'end', cls: 'mc-b' }));
+  m.values.forEach((v, i) => out.push(rect(X(i), Y(v), 32, y0 - Y(v), 'mc-cell-on', 2), ...text(X(i) + 16, y0 - 18, String(v), { cls: 'mc-b mc-on' }), ...text(X(i) + 16, y0 + 16, String(i + 1), small)));
+  out.push(line(2, y0, 298, y0, 'mc-axis'), ...text(298, y0 + 40, `${L(m.x)} →`, { width: 120, anchor: 'end', cls: 'mc-m' }));
   return [out, y0 + 52];
 }
 
@@ -153,13 +151,18 @@ export function joins(m, L) {
   return [out, 312];
 }
 
-// A diamond from top to bottom: open, spread wide, come together, close.
+// A diamond from top to bottom: open, one idea becomes many, open dots drop out while choosing, close.
 export function diamond(m, L) {
   has(m, 'open', 'wide', 'narrow', 'close', 'gather', 'choose');
-  const out = [poly([[150, 36], [272, 170], [150, 304], [28, 170]], 'mc-zone'), line(28, 170, 272, 170, 'mc-dash')];
-  for (const [x, y] of [[150, 68], [126, 96], [174, 96], [76, 156], [224, 156], [76, 186], [224, 186], [126, 244], [174, 244], [150, 272]]) out.push(dot(x, y, 6, 'mc-head'));
-  out.push(...text(150, 16, L(m.open), { width: 200, cls: 'mc-b' }), ...text(150, 126, L(m.wide), { width: 160, cls: 'mc-b' }), ...text(150, 148, L(m.gather), { width: 120, ...small }));
-  out.push(...text(150, 198, L(m.narrow), { width: 160, cls: 'mc-b' }), ...text(150, 220, L(m.choose), { width: 120, ...small }), ...text(150, 326, L(m.close), { width: 200, cls: 'mc-b' }));
+  const c = 90;
+  const out = [poly([[c, 32], [c + 88, 170], [c, 308], [c - 88, 170]], 'mc-zone'), line(c - 88, 170, c + 88, 170, 'mc-dash')];
+  // One row of ideas a line: 1 is kept, 0 drops out.
+  for (const [y, row] of [[64, [1]], [90, [1, 1]], [118, [1, 1, 1, 1]], [146, [1, 1, 1, 1, 1, 1]], [194, [1, 0, 1, 0, 0, 1]], [222, [1, 0, 1]], [250, [1, 1]]]) {
+    row.forEach((on, i) => out.push(dot(c + (i - (row.length - 1) / 2) * 20, y, on ? 6 : 5.5, on ? 'mc-head' : 'mc-ghost')));
+  }
+  out.push(...text(c, 14, L(m.open), { width: 170, cls: 'mc-b' }), ...text(c, 326, L(m.close), { width: 170, cls: 'mc-b' }));
+  out.push(...text(184, 98, L(m.wide), { width: 114, anchor: 'start', cls: 'mc-b' }), ...text(184, 117, L(m.gather), { width: 114, anchor: 'start', ...small }));
+  out.push(...text(184, 218, L(m.narrow), { width: 114, anchor: 'start', cls: 'mc-b' }), ...text(184, 237, L(m.choose), { width: 114, anchor: 'start', ...small }));
   return [out, 340];
 }
 
@@ -168,7 +171,7 @@ export function scrum(m, L) {
   has(m, 'backlog', 'sprint', 'daily', 'increment');
   const out = [...[0, 1, 2].map((i) => rect(92, 2 + i * 14, 116, 11, i ? 'mc-cell' : 'mc-cell-on', 3)), ...text(150, 56, L(m.backlog), { width: 200, cls: 'mc-b' })];
   out.push(line(150, 68, 150, 80, 'mc-arc'), arrow(150, 92, 0, 1, 'mc-head', 12));
-  out.push(...ring(150, 182, 84), ...ring(150, 164, 26), ...text(150, 214, L(m.daily), { width: 130, cls: 'mc-b' }), ...text(30, 112, L(m.sprint), { width: 66, anchor: 'start', cls: 'mc-big' }));
+  out.push(...ring(150, 182, 84), ...ring(150, 164, 26), ...text(150, 214, L(m.daily), { width: 130, cls: 'mc-b' }), ...text(12, 112, L(m.sprint), { width: 72, anchor: 'start', cls: 'mc-big' }));
   out.push(line(150, 268, 150, 280, 'mc-arc'), arrow(150, 292, 0, 1, 'mc-head', 12));
   out.push(rect(92, 294, 116, 44, 'mc-cell-on'), ...text(150, 316, L(m.increment), { width: 112, cls: 'mc-b mc-on' }));
   return [out, 340];
