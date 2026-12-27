@@ -203,7 +203,7 @@ export function sunk(m, L) {
   need(m.ways.length === 2, 'ways: two ways ahead');
   const out = [path('M2 178q19 -8 37 0t37 0t37 0t37 0t37 0t37 0t37 0t37 0', 'mc-wave')];
   out.push(rect(36, 198, 228, 66, 'mc-zone', 8), ...[124, 150, 176].flatMap((x) => [dot(x, 244, 11, 'mc-head'), ...text(x, 244, '€', { cls: 'mc-b mc-on' })]), ...text(150, 216, L(m.spent), { width: 220, cls: 'mc-b' }), ...text(150, 284, L(m.gone), { width: 290, cls: 'mc-m', from: 'top' }));
-  out.push(dot(150, 140, 11, 'mc-node-on'), path('M134 172a16 20 0 0 1 32 0z', 'mc-head'), ...text(150, 108, L(m.today), { width: 90, cls: 'mc-b' }));
+  out.push(dot(150, 140, 11, 'mc-head'), path('M134 172a16 20 0 0 1 32 0z', 'mc-head'), ...text(150, 108, L(m.today), { width: 90, cls: 'mc-b' }));
   // Two equal choices: the card does not say which one is right.
   m.ways.forEach((w, i) => {
     const s = i ? 1 : -1;

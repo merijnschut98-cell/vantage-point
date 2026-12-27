@@ -64,7 +64,7 @@ export default {
   'pm.close.attribution.did': {
     shape: 'did',
     name: L('Verschil-in-verschillen', 'Difference-in-differences'),
-    by: L('Economie; bekend voorbeeld: Card en Krueger, 1994', 'Economics; well-known example: Card and Krueger, 1994'),
+    by: L('Bekend voorbeeld: Card en Krueger, 1994', 'Well-known example: Card and Krueger, 1994'),
     source: 'https://en.wikipedia.org/wiki/Difference_in_differences',
     alt: L('Jouw lijn daalt van 24 naar 14, een vergelijkbare lijn van 12 naar 10. Zonder project was jouw lijn op 22 uitgekomen: het effect is 8.', 'Your line falls from 24 to 14, a comparable line from 12 to 10. Without the project yours would have ended at 22: the effect is 8.'),
     draw: {
@@ -73,12 +73,12 @@ export default {
       before: L('ervoor', 'before'), after: L('erna', 'after'), effect: L('effect', 'effect'),
     },
     parts: [
-      [L('De twee lijnen', 'The two lines'), L('De getallen zijn procenten stilstand, ervoor en erna. Op de vergelijkbare lijn liep geen project.', 'The numbers are percentages of downtime, before and after. There was no project on the comparable line.')],
+      [L('De twee lijnen', 'The two lines'), L('De getallen zijn procenten stilstand. De vergelijkbare lijn had geen project.', 'The numbers are percentages of downtime. The comparable line had no project.')],
       [L('Zonder project', 'Without the project'), L('De andere lijn daalde vanzelf 2. Dan was jouw lijn zonder project ook 2 gedaald, naar 22.', 'The other line fell 2 on its own. Your line without the project would then end at 22.')],
-      [L('Effect', 'Effect'), L('Jouw lijn daalde 10. Daarvan komt 2 niet door jou, dus het effect is 8 procentpunt.', 'Your line fell 10. Of that, 2 is not your doing, so the effect is 8 percentage points.')],
+      [L('Effect', 'Effect'), L('Jouw lijn daalde 10. Daarvan komt 2 niet door jou, dus het effect is 8 procentpunt.', 'Your line fell 10, of which 2 was not your doing. That leaves 8 percentage points.')],
       [L('De aanname', 'The assumption'), L('Dit klopt alleen als de twee lijnen zonder project gelijk op waren gegaan.', 'This only holds if the two lines would have moved alike without the project.')],
     ],
-    work: L('Eén vestiging krijgt een nieuwe balie-indeling. Vergelijk de wachttijd daar met die van een vestiging waar niets veranderde, in dezelfde maanden. Wat daar vanzelf veranderde, trek je eraf.', 'One branch gets a new counter layout. Compare the waiting time there with that of a branch where nothing changed, over the same months. What changed there on its own, you subtract.'),
+    work: L('Eén vestiging krijgt een nieuwe balie-indeling. Vergelijk de wachttijd daar met die van een vestiging waar niets veranderde, in dezelfde maanden. Wat daar vanzelf veranderde, trek je eraf.', 'One branch gets a new counter layout. Compare its waiting time with a branch where nothing changed, over the same months. Subtract what changed there on its own.'),
   },
 
   // Sunk cost: https://en.wikipedia.org/wiki/Sunk_cost
@@ -105,10 +105,10 @@ export default {
     alt: L('Vier vakken: liked, learned, lacked en longed for, elk met wat erin komt.', 'Four boxes: liked, learned, lacked and longed for, each with what goes in it.'),
     draw: {
       boxes: [
-        { word: L('liked', 'liked'), ask: L('wat vond je goed', 'what you liked') },
-        { word: L('learned', 'learned'), ask: L('wat leerde je', 'what you learned') },
-        { word: L('lacked', 'lacked'), ask: L('wat miste je', 'what you lacked') },
-        { word: L('longed for', 'longed for'), ask: L('waar verlangde je naar', 'what you longed for') },
+        { word: L('liked', 'liked'), ask: L('wat vond je goed', 'what worked nicely') },
+        { word: L('learned', 'learned'), ask: L('wat leerde je', 'what you did not know') },
+        { word: L('lacked', 'lacked'), ask: L('wat miste je', 'what the work needed') },
+        { word: L('longed for', 'longed for'), ask: L('waar verlangde je naar', 'a wish') },
       ],
     },
     parts: [
