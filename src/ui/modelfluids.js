@@ -66,7 +66,7 @@ export function moody(m, L) {
   }
   const f = colebrook(m.spot.re, m.spot.k);
   const [sx, sy] = [X(m.spot.re), Y(f)];
-  out.push(line(sx, y0, sx, sy, 'mc-dash'), line(x0, sy, sx, sy, 'mc-dash'), dot(sx, sy), ...text(X(12000), Y(0.0165), `f ≈ ${num(f, L, 3)}`, { width: 90, cls: 'mc-b' }));
+  out.push(line(sx, y0, sx, sy, 'mc-dash'), line(x0, sy, sx, sy, 'mc-dash'), dot(sx, sy), ...text(X(20000), Y(0.0165), `f ≈ ${num(f, L, 3)}`, { width: 90, cls: 'mc-b' }));
   out.push(...text(298, y0 + 40, `${L(m.x)} →`, { width: 290, anchor: 'end', cls: 'mc-m' }));
   return [out, y0 + 52];
 }

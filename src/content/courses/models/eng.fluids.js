@@ -37,7 +37,7 @@ export default {
       x: L('getal van Reynolds', 'Reynolds number'), y: L('wrijvingsfactor f', 'friction factor f'), spot: { re: 100000, k: 0.001 },
     },
     parts: [
-      P('Onderaan', 'Along the bottom', 'Zoek hier het getal van Reynolds op. Elk streepje is tien keer zoveel als het vorige.', 'Find the Reynolds number of your flow here. Each tick is ten times the one before.'),
+      P('Onderaan', 'Along the bottom', 'Zoek hier het getal van Reynolds op. Elk streepje is tien keer zoveel als het vorige.', 'Find the Reynolds number here. Each tick is ten times the one before.'),
       P('De lijnen', 'The curves', 'Elke lijn is een relatieve ruwheid: ruwheid gedeeld door diameter. Ruwer ligt hoger.', 'Each curve is one relative roughness: roughness divided by diameter. Rougher lies higher.'),
       P('Links', 'On the left', 'Laminair is er één lijn: ruwheid telt niet mee. De strook is de overgang.', 'Laminar flow has one line: roughness does not count. The strip is the transition.'),
       P('Aflezen', 'Reading it', 'Ga omhoog tot je lijn en dan naar links. Een hogere wrijvingsfactor f geeft meer drukval.', 'Go up to your curve, then left. A higher friction factor f gives more pressure drop.'),
@@ -160,7 +160,7 @@ export default {
       hot: 80, cold: 20, ntu: 2, counter: L('tegenstroom', 'counterflow'), parallel: L('meestroom', 'parallel flow'), hotName: L('warm', 'warm'), coldName: L('koud', 'cold'), x: L('lengte van de wisselaar', 'length of the exchanger'),
     },
     parts: [
-      P('De lijnen', 'The lines', 'Ze tonen hoe warm elke stroom is over de lengte van de wisselaar. Pijlen wijzen de stroomrichting.', 'They show how warm each stream is over the length of the exchanger. Arrows show its direction.'),
+      P('De lijnen', 'The lines', 'Ze tonen hoe warm elke stroom is over de lengte van de wisselaar. Pijlen wijzen de stroomrichting.', 'They show how warm each stream is over the length of the exchanger. Arrows show their direction.'),
       P('Tegenstroom', 'Counterflow', 'Er blijft overal verschil. Koud gaat eruit met 60 graden, warmer dan de 40 waarmee warm eruit gaat.', 'There is a difference everywhere. Cold leaves at 60 degrees, warmer than the 40 at which warm leaves.'),
       P('Meestroom', 'Parallel flow', 'De lijnen kruipen naar elkaar toe. Koud komt nooit boven warm uit, en het laatste stuk doet weinig.', 'The lines creep together. Cold never ends above warm, and the last part does little.'),
     ],
