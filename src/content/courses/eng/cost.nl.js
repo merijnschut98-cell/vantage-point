@@ -87,6 +87,7 @@ export default {
         {
           id: "practice",
           title: "In de praktijk: toets de tijden",
+          model: { id: 'eng.cost.costprice.practice', after: 0 },
           teach: [
             "Wat je ziet: per offerte een calculatieblad, met normtijden uit de bewerkingsvolgorde (routing), de lijst van bewerkingsstappen met hun tijden. Valkuilen: normtijden die niemand ooit naast de echte tijden heeft gelegd; omstellen verdeeld over een aangenomen serie van 500 terwijl orders van 50 binnenkomen; de materiaalprijs van vorig jaar.\n\nDeskundigen verschillen over precisie. Volledige activity-based costing is nauwkeurig maar duur in onderhoud, dus de meeste kleinere bedrijven werken met één of twee opslagen. Scherpe vraag: “Wanneer heeft iemand voor het laatst de calculatietijden met de echte tijden vergeleken?”",
           ],
@@ -538,6 +539,7 @@ export default {
         {
           id: "practice",
           title: "Praktijk: wie betaalt voor wie",
+          model: { id: 'eng.cost.abc.practice', after: 0 },
           teach: [
             "Wat je ziet: ABC-studies laten zien dat kleine specials, kleine orders en veeleisende klanten worden betaald door de hardlopers. Valkuilen: een ABC-model in het ERP dat niemand bijhoudt, en drijvers zo gedetailleerd dat de discussie over het model gaat, niet over de fabriek.\n\nDeskundigen verschillen: Lean-accountants zoals Brian Maskell geven de voorkeur aan simpele waardestroomkosten, die alle kosten van één productfamilie bij elkaar nemen, boven gedetailleerde productkostprijzen. Scherpe vraag: “Welke producten veroorzaken deze overhead, en laat onze sleutel dat zien?”",
           ],
@@ -740,6 +742,7 @@ export default {
         {
           id: "learning",
           title: "De leercurve",
+          model: { id: 'eng.cost.shouldcost.learning', after: 0 },
           teach: [
             "De leercurve (learning curve): bij arbeidsintensief werk zakt de tijd per stuk bij elke verdubbeling van het cumulatieve volume (alle stuks tot nu toe) naar een vast percentage, vaak 80 tot 90%. Bij een curve van 85% kost stuk 200 85% van de tijd van stuk 100.\n\nWright (1936) beschreef het voor de vliegtuigbouw, met de gemiddelde tijd over alle stuks; de versie per stuk wordt meestal aan Crawford toegeschreven. Een prijs die jaren gelijk blijft terwijl het volume groeit, suggereert dat de besparing bij de leverancier blijft.",
           ],
@@ -975,6 +978,7 @@ export default {
         {
           id: "breakeven",
           title: "Break-evenvolume",
+          model: { id: 'eng.cost.contribution.breakeven', after: 0 },
           teach: [
             "Break-evenvolume is de vaste kosten gedeeld door de dekkingsbijdrage per stuk.\n\nHet laat zien hoeveel je moet verkopen voordat een lijn of product iets oplevert, en hoe gevoelig de winst is voor volume. Engineers komen dit tegen in investeringscases en als verkoop vraagt: “Hoe laag kunnen we gaan?”",
           ],
@@ -1222,6 +1226,7 @@ export default {
         {
           id: "practice",
           title: "In de praktijk: de doodsspiraal",
+          model: { id: 'eng.cost.makebuy.practice', after: 0 },
           teach: [
             "Wat je ziet: uitbestedingsvoorstellen die stukprijzen van inkoop vergelijken met integrale kostprijzen van financiën. Een bekende valkuil is de doodsspiraal (death spiral): de machine blijft, de vaste kosten gaan over minder stuks, de overgebleven onderdelen lijken duurder, en dan gaat het volgende onderdeel ook de deur uit.\n\nDeskundigen verschillen over hoeveel je houdt: sommigen alleen de kern, anderen ook eigen capaciteit of een tweede leverancier voor flexibiliteit. Scherpe vraag: “Als we hiermee stoppen, wat gebeurt er dan met de machine en de mensen?”",
           ],
@@ -1439,6 +1444,7 @@ export default {
         {
           id: "gap",
           title: "Het gat vroeg dichten",
+          model: { id: 'eng.cost.pricing.gap', after: 0 },
           teach: [
             "Voorbeeld: de markt betaalt €48 en het bedrijf wil 15% winstmarge op de prijs, dus de toegestane kostprijs is €40,80. De huidige schatting is €45, een gat van €4,20.\n\nDat gat wordt het doel voor ontwerp, proces en leveranciers, te dichten met value engineering (de tekening met de leverancier doorlopen om kosten te schrappen zonder functie te verliezen) en should-cost (je eigen schatting van onderop van wat het onderdeel hoort te kosten). Target costing werkt het best vroeg, zolang de tekening nog kan veranderen.",
           ],
@@ -1630,6 +1636,7 @@ export default {
         {
           id: "cts",
           title: "Cost-to-serve achter de prijs",
+          model: { id: 'eng.cost.profitability.cts', after: 0 },
           teach: [
             "Het verschil zit in de cost-to-serve: wat een klant kost naast het product zelf. Kleine orders en extra omstellingen, spoedorders, speciale verpakking, veel leveringen, engineeringwijzigingen, retouren, lange betaaltermijnen.\n\nTime-driven ABC prijst de minuten die een klant kost: minuten per order, per levering, per wijziging, maal de kosten per capaciteitsminuut. Twee klanten die hetzelfde onderdeel voor dezelfde prijs kopen, kunnen enorm verschillen in winst.",
           ],
@@ -2081,6 +2088,7 @@ export default {
         {
           id: "payback",
           title: "Terugverdientijd en de blinde vlek",
+          model: { id: 'eng.cost.capex.payback', after: 0 },
           teach: [
             "Terugverdientijd = investering / jaarlijkse kasbesparing.\n\nSimpel en veel gebruikt: fabrieken willen vaak dat verbeterprojecten zich binnen ruwweg 2 tot 3 jaar terugverdienen. Het negeert wat er na de terugverdientijd gebeurt en wanneer het geld binnenkomt, dus het bevoordeelt snelle winst boven bezittingen die lang meegaan.",
           ],
@@ -2097,6 +2105,7 @@ export default {
         {
           id: "npv",
           title: "Netto contante waarde en IRR",
+          model: { id: 'eng.cost.capex.npv', after: 0 },
           teach: [
             "De netto contante waarde (NCW, NPV) rekent elke toekomstige kasstroom terug naar vandaag met een discontovoet r, het vereiste rendement van het bedrijf (vaak ergens tussen 6 en 12% per jaar), en trekt de investering eraf. Geld dat over twee jaar binnenkomt is bij 10% vandaag zo’n 83% van de nominale waarde waard. Een NCW boven nul betekent dat het project meer oplevert dan het vereiste rendement.\n\nDe interne rentevoet (IRR) is het percentage waarbij de NCW precies nul is.",
           ],
@@ -3053,6 +3062,7 @@ export default {
         {
           id: "practice",
           title: "In de praktijk: uitvalrapporten",
+          model: { id: 'eng.cost.waste.practice', after: 0 },
           teach: [
             "Wat je ziet: een uitvalrapport in stuks, een faalkostencijfer van “uitval × kostprijs”, en een overwerkbudget dat niemand aan herbewerking koppelt. Valkuilen: alle uitval tegen integrale kostprijs prijzen, zodat de besparing nooit in de boeken te vinden is; de bottleneck vergeten, zodat het grootste verlies gemist wordt.\n\nDeskundigen verschillen over of integrale kosten de “echte” kosten van verspilling tonen; controllers willen voor besparingen meestal variabele kosten. Scherpe vraag: “Welke factuur wordt kleiner als deze verspilling stopt?”",
           ],
@@ -3275,6 +3285,7 @@ export default {
         {
           id: "box",
           title: "De box score",
+          model: { id: 'eng.cost.vsc.box', after: 0 },
           teach: [
             "De box score van Maskell toont een waardestroom elke week op één pagina: operationele maten (leverbetrouwbaarheid, doorlooptijd van dock tot dock, first-time-through), capaciteit (productieve, niet-productieve en beschikbare tijd) en financiële maten (omzet, materiaalkosten, conversiekosten, winst van de waardestroom).\n\nVrijgekomen capaciteit staat er als “beschikbaar”, met een plan ervoor, zodat een Lean-winst zichtbaar is zonder te doen alsof het al geld is.",
           ],
@@ -3487,6 +3498,7 @@ export default {
         {
           id: "proof",
           title: "Bewijs: de budgetverlaging",
+          model: { id: 'eng.cost.savings.proof', after: 0 },
           teach: [
             "Het sterkste bewijs is een budgetverlaging (budget take-down): de controller verlaagt het budget van volgend jaar voor die kostenregel, of het aantal fte, met de besparing, en de plantmanager tekent. Een besparing die niemand uit het budget wil halen, wordt niet geloofd.\n\nHou voorraad buiten de P&L-besparingen: vrijgekomen kasgeld hoort in het werkkapitaalrapport. En let op dubbeltelling (double counting): twee projecten die hetzelfde overwerk of dezelfde uitval claimen.",
           ],
