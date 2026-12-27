@@ -3359,7 +3359,7 @@ export default {
         },
         {
           hint: 'Gaat er nu minder geld uit? En wordt er al iets gemaakt in die uren?',
-          q: "Een team maakt een box score: één blad over levering, capaciteit en geld. Door sneller omstellen heeft een machine 20 uur per week over, nog zonder werk. Hoe komt dat op het blad?",
+          q: "Een team maakt elke week een box score: één blad met cijfers over levering, capaciteit en geld. Door sneller omstellen heeft een machine nu 20 uur per week over. Voor die uren is er nog geen werk. Hoe zet het team dat op het blad?",
           options: [
             "Als besparing bij het geld: 20 uur maal het uurtarief",
             "Als beschikbare tijd bij de capaciteit, met een plan erbij",
