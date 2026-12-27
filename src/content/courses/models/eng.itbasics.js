@@ -116,7 +116,7 @@ export default {
     parts: [
       P('Eén order', 'One order', 'Bij deze order horen drie stops en ook twee operators: twee lijsten met meer dan één rij.', 'This order has three stops and also two operators: two lists with more than one row.'),
       P('Alle combinaties', 'Every combination', 'Koppel je de lijsten op ordernummer, dan krijgt elke stop een rij per operator. Dat zijn zes rijen.', 'Join the lists on the order number and every stop gets a row per operator: six rows.'),
-      P('Dubbel geteld', 'Counted twice', 'Echt was het 35 minuten. Elke stop staat er na koppelen twee keer in, dus de som wordt 70.', 'The real total was 35 minutes. After the join every stop is in there twice, so it becomes 70.'),
+      P('Dubbel geteld', 'Counted twice', 'Echt was het 35 minuten. Elke stop staat er na koppelen twee keer in: samen 70.', 'The real total was 35 minutes. After the join every stop is in there twice: 70.'),
     ],
     work: L('Het rapport zegt 70 minuten, het stoplog 35, en niemand kreeg een foutmelding. Dat is twee keer zoveel, en er waren twee operators. Vraag de analist dan welke tabellen hij heeft gekoppeld.', 'The report says 70 minutes, the stop log 35, and nobody got an error message. That is twice as much, and there were two operators. Then ask the analyst which tables were joined.'),
   },
@@ -174,7 +174,7 @@ export default {
       P('MAJOR', 'MAJOR', 'Het eerste getal gaat omhoog als iets niet meer compatibel is. Koppelingen of rapporten kunnen dan stoppen.', 'The first number goes up when something is no longer compatible. Interfaces or reports can then stop.'),
       P('MINOR', 'MINOR', 'Het middelste getal gaat omhoog bij nieuwe functies. Wat er al was, blijft werken.', 'The middle number goes up with new features. What was already there keeps working.'),
       P('PATCH', 'PATCH', 'Het laatste getal gaat omhoog als er alleen fouten zijn hersteld.', 'The last number goes up when only faults have been repaired.'),
-      P('Let op', 'Note', 'Niet elke leverancier houdt zich hier strikt aan. Lees bij elke volgende versie de release notes (lijst met wijzigingen).', 'Not every supplier sticks to this. For the next one, read the release notes, the list of changes.'),
+      P('Let op', 'Note', 'Niet elke leverancier houdt zich hieraan. Lees bij elke volgende versie de release notes (lijst met wijzigingen).', 'Not every supplier sticks to this. For the next one, read the release notes, the list of changes.'),
     ],
     work: L('Jullie etiketteersoftware draait op 2.5.1 en de leverancier biedt 2.6.0 aan. Er komen functies bij en wat je had blijft werken. Bij 3.0.0 vraag je eerst welke koppelingen moeten worden aangepast.', 'Your labelling software runs on 2.5.1 and the supplier offers 2.6.0. Features are added and what you had keeps working. At 3.0.0 you first ask which interfaces must be changed.'),
   },
@@ -196,7 +196,7 @@ export default {
     parts: [
       P('Vier omgevingen', 'Four environments', 'Elke omgeving is een aparte installatie van hetzelfde programma. Een fout in de ene raakt de andere niet.', 'Each environment is a separate installation of the same program. A fault in one spares the others.'),
       P('Van boven naar onder', 'Top to bottom', 'Een nieuwe versie gaat pas een stap verder als de vorige stap goed ging.', 'A new version only moves on when the step before went well.'),
-      P('Acceptatie', 'Acceptance', 'Deze omgeving, waar gebruikers testen, lijkt op productie. Ze doen er hun echte werk voordat de lijn ermee draait.', 'This environment, where users test, looks like production. They do real work here before the line runs on it.'),
+      P('Acceptatie', 'Acceptance', 'Deze omgeving, waar gebruikers testen, lijkt op productie. Ze doen er echt werk voordat de lijn ermee draait.', 'This environment, where users test, looks like production. They do real work here before the line does.'),
     ],
     work: L('Het magazijn krijgt nieuwe scannersoftware. Vraag wie er in acceptatie test. Twee medewerkers die daar een proefvracht boeken, vinden fouten die IT niet ziet. De echte scanners werken intussen gewoon door.', 'The warehouse gets new scanner software. Ask who tests in acceptance. Two staff who book a trial load there find faults that IT does not see. Meanwhile the real scanners just keep working.'),
   },

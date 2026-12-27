@@ -1346,7 +1346,7 @@ export default {
             "Hoeveel dozen er zijn geleverd",
             "Hoeveel minuten de levering te laat was"
           ],
-          "why": "In de feitentabel staat wat er bij déze levering gebeurde: de dozen en de minuten, die je kunt optellen. De plaats hoort bij de klant, de naam en de inhoud van een doos bij het product. Die staan één keer in hun eigen dimensietabel. De rij verwijst ernaar met een nummer, dus een nieuwe naam pas je op één plek aan."
+          "why": "In de feitentabel staat wat er bij déze levering gebeurde: de dozen en de minuten, die je kunt optellen. De plaats hoort bij de klant, de naam en de inhoud van een doos bij het product. Die staan één keer in hun eigen dimensietabel. De rij verwijst ernaar met een nummer."
         },
         {
           "q": "Vijf analisten rekenden de OEE (hoe goed een machine wordt benut) elk op hun eigen manier uit. Nu ziet de fabrieksmanager in vijf rapporten vijf verschillende cijfers. Wat lost dit het best op?",

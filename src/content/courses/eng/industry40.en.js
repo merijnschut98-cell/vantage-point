@@ -1346,7 +1346,7 @@ export default {
             "How many boxes were delivered",
             "How many minutes late the delivery was"
           ],
-          "why": "The fact table holds what happened with this one delivery: the boxes and the minutes, which you can add up. The town belongs to the customer, the name and the contents of a box to the product. Those sit once in a dimension table of their own. The row points to them with a number, so you change a new name in one place."
+          "why": "The fact table holds what happened with this one delivery: the boxes and the minutes, which you can add up. The town belongs to the customer, the name and the contents of a box to the product. Those sit once in a dimension table of their own. The row points to them with a number."
         },
         {
           "q": "Five analysts each calculated the OEE (how well a machine is used) in their own way. Now the plant manager sees five different figures in five reports. What solves this best?",

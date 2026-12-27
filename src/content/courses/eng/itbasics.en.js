@@ -2168,7 +2168,7 @@ export default {
             "The stops of operators with several stops, because those become one row"
           ],
           "answer": "The stops of a temp worker who is not in the operator table",
-          "why": "For every stop, a plain JOIN looks for the operator with the same staff number. If that person is not in the operator table, the stop drops out without a message. An empty reason does not matter, because this link does not look at it. With a LEFT JOIN such stops stay, with an empty field, and you can see what is missing."
+          "why": "For every stop, a plain JOIN looks for the operator with the same staff number. If that person is not in the operator table, the stop drops out without a message. An empty reason does not matter: this link does not look at it. With a LEFT JOIN such stops stay, with an empty field."
         },
         {
           "q": "An analyst wants to query a whole year of stops from the production system (MES) that the line runs on. IT only gives her a copy of the database to read. What is the best reason for that?",
@@ -3304,7 +3304,7 @@ export default {
             "Have the MES run on a faster server"
           ],
           "answer": "Have the MES put every report in a queue",
-          "why": "The interface is now synchronous: the MES waits for an answer. With a queue in between, the MES puts the report there and the operator can go on at once; the ERP collects it when it can. Sending again does not make the ERP faster and can book twice. A faster MES server helps when the MES itself is slow, but here it is waiting for the ERP."
+          "why": "The interface is now synchronous: the MES waits for an answer. With a queue in between, the operator can go on at once; the ERP collects the report when it can. Sending again does not make the ERP faster and can book twice. A faster MES server does not help: the wait is for the ERP."
         },
         {
           "q": "Because of a glitch the production system (MES) sends the same report of 600 pieces to the business system (ERP) twice. The supplier says: “Don’t worry, the interface is idempotent.” What does the ERP show afterwards?",

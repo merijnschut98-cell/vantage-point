@@ -3304,7 +3304,7 @@ export default {
             "Het MES op een snellere server laten draaien"
           ],
           "answer": "Het MES elke melding in een wachtrij laten zetten",
-          "why": "Nu is de koppeling synchroon: het MES wacht op antwoord. Met een wachtrij ertussen zet het MES de melding klaar en kan de operator meteen verder; het ERP haalt die op zodra het kan. Opnieuw sturen maakt het ERP niet sneller en kan dubbel boeken. Een snellere MES-server helpt als het MES zelf traag is, maar hier wacht het op het ERP."
+          "why": "Nu is de koppeling synchroon: het MES wacht op antwoord. Met een wachtrij ertussen zet het MES de melding klaar en kan de operator meteen verder; het ERP haalt die op zodra het kan. Opnieuw sturen maakt het ERP niet sneller en kan dubbel boeken. Een snellere MES-server helpt niet, want het wachten is op het ERP."
         },
         {
           "q": "Door een haper stuurt het productiesysteem (MES) dezelfde melding van 600 stuks twee keer naar het bedrijfssysteem (ERP). De leverancier zegt: “Geen zorgen, de koppeling is idempotent.” Wat staat er daarna in het ERP?",
