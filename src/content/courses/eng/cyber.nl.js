@@ -37,6 +37,7 @@ export default {
         },
         {
           "id": "priority",
+          "model": { "id": "eng.cyber.cia.priority", "after": 0 },
           "title": "Wat telt in een fabriek",
           "teach": [
             "Op kantoor staat vertrouwelijkheid vaak voorop. In de fabriek gaan beschikbaarheid en veiligheid voor, met integriteit vlak daarachter: een stilstaande of verkeerd sturende machine kost productie en soms veiligheid. Daarom staat het OT-netwerk (het aparte netwerk voor machines en hun besturing, operationele technologie) los van het kantoornetwerk.\n\nRansomware (software die bestanden versleutelt voor losgeld) raakt de beschikbaarheid. Een gemanipuleerd recept raakt de integriteit. Uitgelekte tekeningen raken de vertrouwelijkheid."
@@ -974,6 +975,7 @@ export default {
         },
         {
           "id": "depth",
+          "model": { "id": "eng.cyber.iec62443.depth", "after": 0 },
           "title": "Gelaagde verdediging",
           "teach": [
             "Kerngedachte is gelaagde verdediging (defence in depth): nooit vertrouwen op één maatregel. Lagen zijn bijvoorbeeld een afgesloten kast (fysiek), zones en firewalls (netwerk), persoonlijke accounts, het uitzetten van ongebruikte diensten en usb-poorten (hardening), bewaking en procedures.\n\nValt één laag weg, dan houdt de volgende de aanvaller nog op. Voor de consultant betekent het: beveiliging hoort in de machinespecificatie (URS, user requirement specification), niet pas bij de oplevering."
@@ -990,6 +992,7 @@ export default {
         },
         {
           "id": "purchase",
+          "model": { "id": "eng.cyber.iec62443.purchase", "after": 0 },
           "title": "Beveiliging bij de inkoop",
           "teach": [
             "Experts discussiëren over certificering. Er bestaan certificaten voor componenten en ontwikkelprocessen (zoals ISASecure), maar veel fabrieken gebruiken de norm vooral als checklist bij inkoop.\n\nTypische fout: een nieuwe lijn kopen en pas bij de fabrieksacceptatietest (FAT, factory acceptance test) over beveiliging beginnen. Dan zijn standaardwachtwoorden en open poorten al ingebouwd. Scherpe vraag: “Staat in onze machinespecificatie welke IEC 62443-eisen de leverancier moet halen?”"
@@ -1183,6 +1186,7 @@ export default {
         },
         {
           "id": "conduit",
+          "model": { "id": "eng.cyber.zones.conduit", "after": 0 },
           "title": "Conduits en data-diodes",
           "teach": [
             "Een conduit is de verbinding tussen twee zones. Per conduit leg je vast: welke zones, welke protocollen en poorten, welke richting en wie de eigenaar is. Hoe minder conduits, hoe minder er te beheren valt.\n\nDe strengste vorm is een data-diode: hardware die verkeer letterlijk maar één kant op laat, bijvoorbeeld meetwaarden van OT naar kantoor. Terug kan er fysiek niets doorheen."
@@ -1386,6 +1390,7 @@ export default {
         },
         {
           "id": "kinds",
+          "model": { "id": "eng.cyber.seclevels.kinds", "after": 0 },
           "title": "Doel, capaciteit, bereikt",
           "teach": [
             "Er zijn drie soorten. Het doelniveau (SL-T, target) volgt uit de risicobeoordeling: zo streng moet deze zone zijn. Het capaciteitsniveau (SL-C, capability) is wat een component of systeem kan leveren, als het goed is ingesteld. Het bereikt niveau (SL-A, achieved) is wat je in de praktijk echt hebt gehaald.\n\nLigt het bereikte niveau lager dan het doel, dan heb je een gat (gap) en zijn er extra maatregelen nodig."
@@ -2569,6 +2574,7 @@ export default {
         },
         {
           "id": "others",
+          "model": { "id": "eng.cyber.reporting.others", "after": 0 },
           "title": "Andere meldingen ernaast",
           "teach": [
             "Er lopen vaak andere plichten naast. Zijn persoonsgegevens gelekt, dan is het ook een datalek (personal data breach), dat je volgens de AVG (de privacywet, GDPR) binnen 72 uur meldt bij de Autoriteit Persoonsgegevens, tenzij het waarschijnlijk geen risico geeft voor de betrokkenen. Daarnaast: aangifte bij de politie, je verzekeraar, die vaak een eigen termijn heeft, en klanten volgens contract.\n\nDe klok begint als je je bewust wordt van het incident, niet als het onderzoek klaar is."
@@ -2815,6 +2821,7 @@ export default {
         },
         {
           "id": "floor",
+          "model": { "id": "eng.cyber.ircycle.floor", "after": 0 },
           "title": "Wat te doen op de vloer",
           "teach": [
             "Op de vloer: een operator die iets vreemds ziet, start niet opnieuw op, noteert de tijd en belt. Typische fouten: iedereen start de pc opnieuw op, waarmee sporen verdwijnen; of IT zet het OT-netwerk plat zonder overleg met productie, terwijl een installatie gecontroleerd moet stoppen.\n\nScherpe vraag: “Wie mag bij een cyberincident de verbinding tussen kantoor en fabriek dichtzetten, en weet productie dan wat te doen?”"

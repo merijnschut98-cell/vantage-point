@@ -477,6 +477,7 @@ export default {
         },
         {
           id: 'coordinator',
+          model: { id: 'eng.joining.wps.coordinator', after: 0 },
           title: 'De lascoördinator en de audit',
           teach: [
             'De lascoördinator (ISO 14731) is verantwoordelijk voor dit papierwerk: welke LMB bij welke las hoort, welke lasser welke las mag maken, welk materiaal en toevoegmateriaal er op de vloer ligt. Onder EN 1090-2 is hij verplicht vanaf uitvoeringsklasse EXC2, de tweede van vier strengheidsklassen voor staalconstructies.\n\nEen las die er goed uitziet maar niet gedekt is door een LMB of een geldig certificaat, kan bij een audit worden afgekeurd. Vraag dus: welke LMB hoort bij deze las, welke LMK zit erachter, en wie mag hem maken?',
@@ -4040,6 +4041,7 @@ export default {
         },
         {
           id: 'galvanic',
+          model: { id: 'eng.joining.choosejoint.galvanic', after: 0 },
           title: 'Galvanische corrosie',
           teach: [
             'De spanningsreeks rangschikt metalen van onedel naar edel. Aluminium staat onder staal, en staal onder roestvast staal en koolstofvezel. Hoe verder uit elkaar, hoe sterker de aantasting.\n\nOok de oppervlakken tellen: een kleine anode (het metaal dat oplost) tegen een grote kathode (het edelere metaal) is het slechtst. Een stalen nagel in een grote aluminium plaat valt mee; een aluminium nagel in een grote stalen plaat niet. Remedies: een isolerende lijmlaag ertussen, gecoate klinknagels, afdichten, en het ontwerp droog houden.',

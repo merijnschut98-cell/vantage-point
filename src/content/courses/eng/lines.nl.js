@@ -1456,6 +1456,7 @@ export default {
       },
         {
         id: 'see',
+        model: { id: 'eng.lines.errors.see', after: 0 },
         title: 'Poka-yoke in de praktijk',
         teach: [
           'Als je het eenmaal kent, zie je poka-yoke overal. Een stekker die maar op één manier past. Een onderdeel met een nok en een houder met een passende pen. Pick-to-light: bij de goede bak gaat een lampje branden, en een sensor checkt of de hand van de operator in die bak ging.\n\nThuis: een auto die alleen start als je de rem intrapt, of een dieselpistool dat te breed is voor de vulopening van een benzineauto.',
@@ -2008,6 +2009,7 @@ export default {
       },
         {
         id: 'reaction',
+        model: { id: 'eng.lines.detection.reaction', after: 0 },
         title: 'Het reactieplan',
         teach: [
           'Dan begint het reactieplan: stoppen, de check repareren en opnieuw verifiëren, en alles blokkeren (containment) wat sinds de laatste goede check is gemaakt, want niks daarvan is echt gecontroleerd. IATF 16949, de kwaliteitsnorm voor automotive, eist zo’n plan voor foutvrij-voorzieningen.\n\nVragen voor een kwaliteitsengineer: “Welke faalwijzen hebben een poka-yoke? Wanneer zijn ze voor het laatst geverifieerd, met welk resultaat? Hoe vaak worden ze overbrugd?”',
@@ -2927,6 +2929,7 @@ export default {
       },
         {
         id: 'steps',
+        model: { id: 'eng.lines.plc.steps', after: 0 },
         title: 'HMI en programmastappen',
         teach: [
           'De operator praat met de machine via de HMI, de human-machine interface: het touchscreen met de status, de alarmen en de recepten.\n\nHet programma loopt in stappen: wachten op onderdeel, klemmen, checken, persen, loslaten. Komt de voorwaarde voor de volgende stap nooit, dan wacht de machine. Daarom kan een vuile of verschoven sensor een hele lijn stilleggen. Een interlock, een regel in de PLC die de volgende stap blokkeert tot alle checks OK zijn, werkt net zo.',
@@ -3085,6 +3088,7 @@ export default {
       },
         {
         id: 'pl',
+        model: { id: 'eng.lines.safety.pl', after: 0 },
         title: 'Performance levels',
         teach: [
           'Een veiligheidsfunctie is wat het veiligheidssysteem doet, zoals “deur open, robot stopt”. ISO 13849-1 bepaalt hoe betrouwbaar die moet zijn, als performance level van PL a (laagst) tot PL e (hoogst).\n\nDe risicobeoordeling bepaalt het vereiste niveau met drie vragen: hoe ernstig is het letsel, hoe vaak loopt iemand het risico, en kan diegene nog wegkomen? Om dat niveau te halen, draait de veiligheidsfunctie op een veiligheidsrelais (safety relay) of veiligheids-PLC (safety PLC), daarvoor gebouwd en getest, niet op de gewone PLC.',
@@ -3094,12 +3098,6 @@ export default {
         ],
         simpler: [
           'Denk aan de bouwvoorschriften voor aardbevingen. Een ziekenhuis in een aardbevingsgebied moet veel meer weerstaan dan een tuinhuisje, omdat de schade groter is en mensen niet makkelijk weg kunnen. De vereiste sterkte volgt het risico.',
-        ],
-        pictures: [
-          {
-            id: 'eng.lines.safety.level',
-            alt: 'Drie vragen bepalen het performance level: ernst, blootstelling en wegkomen.',
-          },
         ],
         example: {
           kind: 'worked',
@@ -3627,6 +3625,7 @@ export default {
       },
         {
         id: 'quality',
+        model: { id: 'eng.lines.autobasics.quality', after: 0 },
         title: 'Kwaliteit en de integrator',
         teach: [
           'Kwaliteit: een machine maakt elke keer dezelfde beweging, dus de kwaliteit wordt stabieler, maar alleen als de aangeleverde onderdelen ook stabiel zijn.\n\nDe cel zelf wordt meestal gebouwd door een integrator: het bedrijf dat de complete cel ontwerpt, bouwt en programmeert, met een robot van een robotfabrikant plus grijpers, afscherming, banden en software. Vraag vroeg wie dat wordt, en wie de cel daarna onderhoudt.',

@@ -37,6 +37,7 @@ export default {
         },
         {
           "id": "priority",
+          "model": { "id": "eng.cyber.cia.priority", "after": 0 },
           "title": "What counts in a plant",
           "teach": [
             "In the office, confidentiality often comes first. In the plant, availability and safety come first, with integrity close behind: a stopped or wrongly controlled machine costs output and sometimes safety. That is why the OT network (the separate network for machines and their controls, operational technology) is kept apart from the office network.\n\nRansomware (software that encrypts files for a ransom) hits availability. A tampered recipe hits integrity. Leaked drawings hit confidentiality."
@@ -974,6 +975,7 @@ export default {
         },
         {
           "id": "depth",
+          "model": { "id": "eng.cyber.iec62443.depth", "after": 0 },
           "title": "Defence in depth",
           "teach": [
             "The core idea is defence in depth: never rely on one measure. Layers are, for example, a locked cabinet (physical), zones and firewalls (network), personal accounts, switching off unused services and USB ports (hardening), monitoring and procedures.\n\nIf one layer fails, the next still holds the attacker up. For the consultant this means: security belongs in the machine specification (URS, user requirement specification), not only at handover."
@@ -990,6 +992,7 @@ export default {
         },
         {
           "id": "purchase",
+          "model": { "id": "eng.cyber.iec62443.purchase", "after": 0 },
           "title": "Security in the purchase",
           "teach": [
             "Experts debate certification. There are certificates for components and development processes (such as ISASecure), but many plants mainly use the standard as a purchasing checklist.\n\nTypical mistake: buying a new line and only starting on security at the factory acceptance test (FAT). By then default passwords and open ports are built in. Sharp question: “Does our machine specification say which IEC 62443 requirements the supplier must meet?”"
@@ -1183,6 +1186,7 @@ export default {
         },
         {
           "id": "conduit",
+          "model": { "id": "eng.cyber.zones.conduit", "after": 0 },
           "title": "Conduits and data diodes",
           "teach": [
             "A conduit is the connection between two zones. For each conduit you record: which zones, which protocols and ports, which direction, and who the owner is. The fewer conduits, the less there is to manage.\n\nThe strictest form is a data diode: hardware that literally lets traffic go one way only, for example measurements from OT to the office. Nothing can physically get back through."
@@ -1386,6 +1390,7 @@ export default {
         },
         {
           "id": "kinds",
+          "model": { "id": "eng.cyber.seclevels.kinds", "after": 0 },
           "title": "Target, capability, achieved",
           "teach": [
             "There are three kinds. The target level (SL-T) follows from the risk assessment: this is how strict this zone must be. The capability level (SL-C) is what a component or system can deliver, if it is set up correctly. The achieved level (SL-A) is what you have really reached in practice.\n\nIf the achieved level is below the target, you have a gap and need extra measures."
@@ -2569,6 +2574,7 @@ export default {
         },
         {
           "id": "others",
+          "model": { "id": "eng.cyber.reporting.others", "after": 0 },
           "title": "Other reports alongside",
           "teach": [
             "Other obligations often run alongside. If personal data leaked, it is also a personal data breach, which under the GDPR you report within 72 hours to the Dutch Data Protection Authority, unless it is unlikely to harm the people involved. On top: a police report, your insurer, which often has its own deadline, and customers under contract.\n\nThe clock starts when you become aware of the incident, not when the investigation is finished."
@@ -2815,6 +2821,7 @@ export default {
         },
         {
           "id": "floor",
+          "model": { "id": "eng.cyber.ircycle.floor", "after": 0 },
           "title": "What to do on the floor",
           "teach": [
             "On the floor: an operator who sees something odd does not restart, notes the time and calls. Typical mistakes: everyone restarts their PC, which wipes traces; or IT takes down the OT network without talking to production, while an installation needs a controlled stop.\n\nSharp question: “Who may close the connection between office and plant in a cyber incident, and does production then know what to do?”"

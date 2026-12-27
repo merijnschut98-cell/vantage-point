@@ -1456,6 +1456,7 @@ export default {
       },
         {
         id: 'see',
+        model: { id: 'eng.lines.errors.see', after: 0 },
         title: 'Poka-yoke in practice',
         teach: [
           'Once you know it, you see poka-yoke everywhere. A plug that only fits one way. A part with a notch and a holder with a matching pin. Pick-to-light: a lamp lights up at the right bin, and a sensor checks that the operator’s hand went into that bin.\n\nAt home: a car that only starts with the brake pressed, or a diesel nozzle too wide for the filler neck of a petrol car.',
@@ -2008,6 +2009,7 @@ export default {
       },
         {
         id: 'reaction',
+        model: { id: 'eng.lines.detection.reaction', after: 0 },
         title: 'The reaction plan',
         teach: [
           'Then the reaction plan starts: stop, repair the check and verify it again, and contain everything made since the last successful check, because none of it was really checked. IATF 16949, the automotive quality standard, requires such a plan for error-proofing devices.\n\nQuestions for a quality engineer: “Which failure modes have poka-yoke? When were they last verified, with what result? How often are they bypassed?”',
@@ -2927,6 +2929,7 @@ export default {
       },
         {
         id: 'steps',
+        model: { id: 'eng.lines.plc.steps', after: 0 },
         title: 'HMI and program steps',
         teach: [
           'The operator talks to the machine through the HMI, the human-machine interface: the touch screen that shows the state, the alarms and the recipes.\n\nThe program runs in steps: wait for part, clamp, check, press, release. If the condition for the next step never comes, the machine waits, which is why a dirty or shifted sensor can stop a whole line. An interlock, a rule in the PLC that blocks the next step until all checks are OK, works the same way.',
@@ -3086,6 +3089,7 @@ export default {
       },
         {
         id: 'pl',
+        model: { id: 'eng.lines.safety.pl', after: 0 },
         title: 'Performance levels',
         teach: [
           'A safety function is what the safety system does, such as “door opens, robot stops”. ISO 13849-1 sets how reliable it must be, as a performance level from PL a (lowest) to PL e (highest).\n\nThe risk assessment sets the required level from three questions: how severe is the injury, how often is someone exposed, and can they get out of the way? To reach that level, the safety function runs on a safety relay or safety PLC, built and tested for it, not on the normal PLC.',
@@ -3095,12 +3099,6 @@ export default {
         ],
         simpler: [
           'Think of an earthquake building code. A hospital in a quake zone must withstand far more than a garden shed, because the harm is higher and people cannot easily leave. The required strength follows the risk.',
-        ],
-        pictures: [
-          {
-            id: 'eng.lines.safety.level',
-            alt: 'Three questions set the performance level: severity, exposure and getting away.',
-          },
         ],
         example: {
           kind: 'worked',
@@ -3628,6 +3626,7 @@ export default {
       },
         {
         id: 'quality',
+        model: { id: 'eng.lines.autobasics.quality', after: 0 },
         title: 'Quality and the integrator',
         teach: [
           'Quality: a machine repeats the same motion every time, so quality gets steadier, but only if the incoming parts are steady too.\n\nThe cell itself is usually built by an integrator: the company that designs, builds and programs the complete cell, with a robot from a robot maker plus grippers, guarding, conveyors and software. Ask early who that will be, and who maintains the cell afterwards.',
