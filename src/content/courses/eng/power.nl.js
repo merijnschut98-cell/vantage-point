@@ -192,6 +192,7 @@ export default {
         },
         {
           id: 'peak',
+          model: { id: 'eng.power.energy.peak', after: 0 },
           title: 'Piekvermogen en kWh',
           teach: [
             'Energie (kWh) en piekvermogen (kW) worden apart betaald. In Nederland betalen grotere aansluitingen de netbeheerder, het bedrijf dat de lokale kabels beheert, voor het gecontracteerd transportvermogen: het maximale aantal kW dat voor de aansluiting is afgesproken. Daarnaast betalen ze voor de maandpiek, het hoogste kwartier van elke maand.\n\nEén onhandig kwartier, maandagochtend alle grote machines tegelijk aan, kan die kosten voor de hele maand bepalen.',
@@ -234,6 +235,7 @@ export default {
         },
         {
           id: 'order',
+          model: { id: 'eng.power.energy.order', after: 0 },
           title: 'De volgorde van aanpak',
           teach: [
             'De gebruikelijke volgorde: uitzetten wat niet nodig is (stationair draaien, weekenden), lekken en verliezen oplossen (perslucht, stoom), terugschroeven wat te hoog staat (druk, temperatuur, toerental), warmte terugwinnen, en pas dan nieuwe installaties kopen.\n\nWarmte elektrificeren met warmtepompen, die laagwaardige warmte opwaarderen tot een bruikbare temperatuur, of elektrische ketels is hét transitieonderwerp, en experts discussiëren over het tempo: het scheelt CO₂, maar vraagt kW die het net misschien niet heeft. Eerst de vraag verkleinen maakt de nieuwe installatie, en de aansluiting die ze nodig heeft, kleiner.',
@@ -343,6 +345,7 @@ export default {
         },
         {
           id: 'causes',
+          model: { id: 'eng.power.reactive.causes', after: 0 },
           title: 'Waar een lage factor vandaan komt',
           teach: [
             'Een lage arbeidsfactor komt van licht belaste asynchrone motoren, bijna lege transformatoren, lasapparaten en oudere verlichting. Een gewone frequentieregelaar trekt bij 50 Hz weinig blindstroom, maar zijn pulserende stroom verlaagt de totale arbeidsfactor via harmonischen, vervormde golven (het volgende niveau van het onderwerp aandrijvingen).\n\nWat je ziet: een fabriek waar de kVA op de hoofdmeter flink boven de kW ligt, en een transformator die warm loopt terwijl de kW bescheiden lijken.',
@@ -526,6 +529,7 @@ export default {
         },
         {
           id: 'mv',
+          model: { id: 'eng.power.baseline.mv', after: 0 },
           title: 'Meten en verifiëren',
           teach: [
             'Meten en verifiëren (M&V) is de methode om een besparing aan te tonen. Het IPMVP-protocol kent vier opties: A meet de belangrijkste parameter en schat de rest; B meet alles bij het project, met een eigen tussenmeter (submeter); C gebruikt de hoofdmeter van de locatie; D gebruikt een gekalibreerde simulatie.\n\nOptie C werkt alleen als de besparing boven de normale ruis van de meter uitsteekt, vaak genoemd: meer dan zo’n 10% van het verbruik. Verandert de fabriek, komt er een lijn bij, dan krijgt de baseline een vastgelegde correctie.',
@@ -669,6 +673,7 @@ export default {
         },
         {
           id: 'torque',
+          model: { id: 'eng.power.motors.torque', after: 0 },
           title: 'Koppel en vermogen',
           teach: [
             'Koppel (torque) en vermogen hangen samen via het toerental: vermogen (kW) = koppel (Nm) × toerental (tpm) / 9.550. Een motor van 15 kW op 1.460 toeren levert zo’n 98 Nm. Een tandwielkast verlaagt het toerental en verhoogt het koppel met dezelfde verhouding, min zijn verliezen.\n\nEen motor die duidelijk langzamer draait dan het toerental op zijn typeplaatje, draagt meer dan zijn nominale belasting.',
@@ -1102,6 +1107,7 @@ export default {
       parts: [
         {
           id: 'lcc',
+          model: { id: 'eng.power.motorpolicy.lcc', after: 0 },
           title: 'Levensduurkosten',
           teach: [
             'Levensduurkosten (life-cycle cost) zijn alle kosten van een asset over zijn leven (Betrouwbaarheid en assetstrategie laat zien hoe je ze verdisconteert). Bij een motor die het grootste deel van het jaar draait, domineert energie: vaak genoemd 90% of meer.\n\nEen motor van 75 kW op vollast, 95% rendement, 6.000 uur per jaar neemt zo’n 474.000 kWh op, ruwweg €71.000 per jaar bij €0,15. De motor zelf kost een paar duizend euro.',
@@ -1568,6 +1574,7 @@ export default {
       parts: [
         {
           id: 'source',
+          model: { id: 'eng.power.harmonics.source', after: 0 },
           title: 'Waar harmonischen vandaan komen',
           teach: [
             'Een gewone frequentieregelaar begint met een zespulsgelijkrichter met diodes, die wisselspanning omzet in gelijkspanning. Die trekt stroom in korte pulsen in plaats van een gladde golf. Die stroom bevat harmonischen: de 5e op 250 Hz, de 7e op 350 Hz, dan de 11e en 13e.\n\nTHD (totale harmonische vervorming) vat ze samen in één getal: het harmonische deel als percentage van het 50 Hz-deel. Een zespulsregelaar met smoorspoel trekt meestal stroom met ruwweg 30 tot 45% THD; zonder smoorspoel veel meer.',

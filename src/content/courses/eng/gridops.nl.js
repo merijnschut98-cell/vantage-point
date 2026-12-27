@@ -229,6 +229,7 @@ export default {
         },
         {
           id: 'commission',
+          model: { id: 'eng.gridops.chain.commission', after: 0 },
           title: 'Inbedrijfname en revisie',
           teach: [
             'Inbedrijfname sluit de lus: testen zoals een isolatietest en een fasecontrole (staan de drie fasen in de goede volgorde?), beveiligingsinstellingen, terugschakelen volgens het plan, en de revisietekeningen in het GIS (de kaartregistratie van het net).\n\nSla die laatste stap over en de volgende klus begint op verkeerde data. Een klassieke fout: de klus is “klaar” voor de ploeg, maar staat maanden open in de administratie.',
@@ -2259,6 +2260,7 @@ export default {
       parts: [
         {
           id: 'forecast',
+          model: { id: 'eng.gridops.cmdesk.forecast', after: 0 },
           title: 'De prognose',
           teach: [
             'De prognose (forecast) is het begin van alles: de verwachte belasting per station per kwartier voor morgen, uit gemeten kwartierwaarden, het weer, de dag van de week en wat klanten hebben opgegeven.\n\nTe laag, en het station raakt overbelast; te hoog, en je betaalt voor flexibiliteit die niet nodig was. Een goede desk meet elke dag hoe ver de prognose ernaast zat, per station, en leert ervan.',

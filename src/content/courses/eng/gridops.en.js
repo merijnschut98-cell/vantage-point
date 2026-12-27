@@ -229,6 +229,7 @@ export default {
         },
         {
           id: 'commission',
+          model: { id: 'eng.gridops.chain.commission', after: 0 },
           title: 'Commissioning and as-built records',
           teach: [
             'Commissioning closes the loop: tests such as an insulation test and a phase check (are the three phases in the right order?), protection settings, switching back in via the plan, and the as-built drawings into the GIS (the map-based register of the grid).\n\nSkip that last step and the next job starts on wrong data. A common failure: the job is “done” for the crew but stays open for months in the administration.',
@@ -2259,6 +2260,7 @@ export default {
       parts: [
         {
           id: 'forecast',
+          model: { id: 'eng.gridops.cmdesk.forecast', after: 0 },
           title: 'The forecast',
           teach: [
             'The forecast is the start of everything: the expected load per station per quarter hour for tomorrow, from measured quarter-hour values, the weather, the day of the week and what customers have reported.\n\nToo low, and the station is overloaded; too high, and you pay for flexibility you did not need. A good desk measures every day how far off the forecast was, per station, and learns from it.',

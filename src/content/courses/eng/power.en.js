@@ -190,6 +190,7 @@ export default {
         },
         {
           id: 'peak',
+          model: { id: 'eng.power.energy.peak', after: 0 },
           title: 'Peak power and kWh',
           teach: [
             'Energy (kWh) and peak power (kW) are paid differently. In the Netherlands, larger connections pay the grid operator, the company that runs the local cables, for the contracted transport capacity: the maximum kW agreed for the connection. They also pay for the monthly peak, the highest quarter-hour of each month.\n\nOne careless quarter-hour, every big machine starting at once on Monday morning, can set that charge for the whole month.',
@@ -232,6 +233,7 @@ export default {
         },
         {
           id: 'order',
+          model: { id: 'eng.power.energy.order', after: 0 },
           title: 'The order of attack',
           teach: [
             'The usual order: switch off what isn’t needed (idling, weekends), fix leaks and losses (compressed air, steam), turn down what runs too high (pressure, temperature, speed), recover heat, and only then buy new equipment.\n\nElectrifying heat with heat pumps, which lift low-temperature heat to a useful temperature, or electric boilers is the big transition topic, and experts argue about the pace: it cuts CO₂ but adds kW the grid may not have. Shrinking the demand first makes the new unit, and the connection it needs, smaller.',
@@ -341,6 +343,7 @@ export default {
         },
         {
           id: 'causes',
+          model: { id: 'eng.power.reactive.causes', after: 0 },
           title: 'Where a low factor comes from',
           teach: [
             'Low power factor comes from lightly loaded induction motors, transformers running almost empty, welding sets and older lighting. A standard VFD draws little reactive current at 50 Hz, but its pulsed current lowers the total power factor through harmonics, distorted waves (the next level of the drives topic).\n\nWhat you see: a plant where the kVA on the main meter is well above the kW, and a transformer that runs warm while the kW look modest.',
@@ -524,6 +527,7 @@ export default {
         },
         {
           id: 'mv',
+          model: { id: 'eng.power.baseline.mv', after: 0 },
           title: 'Measurement and verification',
           teach: [
             'Measurement and verification (M&V) is the method for proving a saving. The IPMVP protocol gives four options: A measures the key parameter and estimates the rest; B measures everything at the project, with its own submeter; C uses the whole-site meter; D uses a calibrated simulation.\n\nOption C only works when the saving stands out from the meter’s normal noise, often quoted as above about 10% of site use. When the plant changes, add a line, the baseline gets a documented adjustment.',
@@ -667,6 +671,7 @@ export default {
         },
         {
           id: 'torque',
+          model: { id: 'eng.power.motors.torque', after: 0 },
           title: 'Torque and power',
           teach: [
             'Torque and power are linked by speed: power (kW) = torque (Nm) × speed (rpm) / 9,550. A 15 kW motor at 1,460 rpm delivers about 98 Nm. A gearbox lowers the speed and raises the torque by the same ratio, minus its losses.\n\nA motor that runs clearly slower than its nameplate speed is carrying more than its rated load.',
@@ -1100,6 +1105,7 @@ export default {
       parts: [
         {
           id: 'lcc',
+          model: { id: 'eng.power.motorpolicy.lcc', after: 0 },
           title: 'Life-cycle cost',
           teach: [
             'Life-cycle cost is all costs of an asset over its life (Reliability and asset strategy shows how to discount them). For a motor that runs most of the year, energy dominates: often quoted at 90% or more.\n\nA 75 kW motor at full load, 95% efficient, 6,000 hours a year draws about 474,000 kWh, roughly €71,000 a year at €0.15. The motor itself costs a few thousand euros.',
@@ -1566,6 +1572,7 @@ export default {
       parts: [
         {
           id: 'source',
+          model: { id: 'eng.power.harmonics.source', after: 0 },
           title: 'Where harmonics come from',
           teach: [
             'A standard drive starts with a six-pulse diode rectifier, which turns AC into DC. It draws current in short pulses instead of a smooth wave. That current contains harmonics: the 5th at 250 Hz, the 7th at 350 Hz, then the 11th and 13th.\n\nTHD (total harmonic distortion) puts them in one number: the harmonic part as a percentage of the 50 Hz part. A six-pulse drive with a choke typically draws current at roughly 30 to 45% THD; without one, far more.',

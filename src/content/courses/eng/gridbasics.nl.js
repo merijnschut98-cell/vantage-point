@@ -33,6 +33,7 @@ export default {
         },
         {
           id: 'kwh',
+          model: { id: 'eng.gridbasics.basics.kwh', after: 0 },
           title: 'kW is niet kWh',
           teach: [
             'Energie is vermogen maal tijd, in kilowattuur (kWh). Laat die waterkoker van 2 kW drie minuten koken, dan gebruikt hij zo’n 0,1 kWh.\n\nJe energierekening telt kWh: hoeveel je in totaal hebt gebruikt. Het net kijkt naar iets anders: hoeveel kW er op één moment door de kabel moet. Een kabel moet het drukste moment van het jaar aankunnen, niet het jaartotaal. kW en kWh door elkaar halen is de meest gemaakte fout in gesprekken over het net.',
@@ -275,6 +276,7 @@ export default {
         },
         {
           id: 'heatpump',
+          model: { id: 'eng.gridbasics.load.heatpump', after: 0 },
           title: 'Warmtepompen en auto’s',
           teach: [
             'Warmtepompen en elektrische auto’s veranderen dat. Op een koude avond draaien bijna alle warmtepompen tegelijk: een gelijktijdigheid van bijna 1. Auto’s laden na het werk op maximaal 11 kW per stuk.\n\nDaarom zegt het jaarverbruik van een warmtepomp weinig: het net voelt de avond, niet het jaar.',
@@ -555,6 +557,7 @@ export default {
         },
         {
           id: 'field',
+          model: { id: 'eng.gridbasics.voltage.field', after: 1 },
           title: 'Stroom of spanning?',
           teach: [
             'Een kabel kan op twee manieren vol zitten. Vol op stroom: er loopt zoveel stroom door dat hij te warm wordt. Vol op spanning: de stroom is geen probleem, maar aan het eind komt de spanning buiten de band. Engineers noemen zo’n straatkabel vanuit het netstation een streng.\n\nEen veelgemaakte fout is alleen de stroom te controleren. Op papier heeft de kabel dan nog ruimte, terwijl de omvormers aan het eind al uitvallen. Daarom vragen engineers: “Zit deze kabel vol op stroom, of op spanning?”',
@@ -774,6 +777,7 @@ export default {
         },
         {
           id: 'traps',
+          model: { id: 'eng.gridbasics.profile.traps', after: 1 },
           title: 'Valkuilen in de data',
           teach: [
             'Meetdata kunnen je op vier manieren misleiden.\n\nEen zachte winter. Warmtepompen draaien dan minder, dus de piek lijkt lager dan in een koude winter. Planners rekenen de metingen daarom om naar een koude referentiedag: temperatuurcorrectie.\n\nEen storing. Valt een buurstation uit, dan voedt de netbeheerder die klanten tijdelijk via jouw station. Dat geeft een week met een piek die normaal niet bestaat.',
@@ -1310,6 +1314,7 @@ export default {
         },
         {
           id: 'reserves',
+          model: { id: 'eng.gridbasics.balance.reserves', after: 1 },
           title: 'Wie de balans bewaakt',
           teach: [
             'TenneT is in Nederland ook de systeembeheerder: naast het hoogspanningsnet bewaakt het de balans. Dat doet het niet met eigen centrales, maar met gekocht reservevermogen: producenten, batterijen en grote verbruikers die zich vooraf hebben aangemeld om op afroep meer of minder te leveren, en daarvoor betaald krijgen. Drie lagen springen na elkaar bij.',
@@ -2098,6 +2103,7 @@ export default {
         },
         {
           id: 'tariff',
+          model: { id: 'eng.gridbasics.contract.tariff', after: 1 },
           title: 'Hoe klein en groot betalen',
           teach: [
             'Kleinverbruik (huishoudens en kleine winkels, aansluitingen tot 3 × 80 A) betaalt een vast capaciteitstarief per jaar. Het hangt alleen af van de grootte van de aansluiting. Een 3 × 25 A, de gangbare huisaansluiting, betaalt hetzelfde, hoeveel kWh er ook doorheen gaat. Eén drukke ochtend kost zo’n klant niets extra.',

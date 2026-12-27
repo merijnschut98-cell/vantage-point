@@ -33,6 +33,7 @@ export default {
         },
         {
           id: 'kwh',
+          model: { id: 'eng.gridbasics.basics.kwh', after: 0 },
           title: 'kW is not kWh',
           teach: [
             'Energy is power times time, in kilowatt-hours (kWh). Boil that 2 kW kettle for three minutes and it uses about 0.1 kWh.\n\nYour energy bill counts kWh: how much you used in total. The grid looks at something else: how many kW must go through the cable at one moment. A cable must cope with the busiest moment of the year, not the yearly total. Mixing up kW and kWh is the most common mistake in grid discussions.',
@@ -275,6 +276,7 @@ export default {
         },
         {
           id: 'heatpump',
+          model: { id: 'eng.gridbasics.load.heatpump', after: 0 },
           title: 'Heat pumps and cars',
           teach: [
             'Heat pumps and electric cars change this. On a cold evening, nearly all heat pumps run at once: simultaneity close to 1. Cars charge after work at up to 11 kW each.\n\nThat is why the yearly kWh of a heat pump says little: the grid feels the evening, not the year.',
@@ -555,6 +557,7 @@ export default {
         },
         {
           id: 'field',
+          model: { id: 'eng.gridbasics.voltage.field', after: 1 },
           title: 'Current or voltage?',
           teach: [
             'A cable can be full in two ways. Full on current: so much current flows that it gets too warm. Full on voltage: the current is no problem, but at the far end the voltage goes outside the band. Engineers call such a street cable from the distribution substation a feeder.\n\nA common mistake: checking only the current. On paper the cable still has room, while the inverters at the far end are already tripping. That is why engineers ask: “Is this cable full on current, or on voltage?”',
@@ -774,6 +777,7 @@ export default {
         },
         {
           id: 'traps',
+          model: { id: 'eng.gridbasics.profile.traps', after: 1 },
           title: 'Traps in the data',
           teach: [
             'Metering data can mislead you in four ways.\n\nA mild winter. Heat pumps run less, so the peak looks lower than in a cold winter. Planners therefore convert the measurements to a cold reference day: temperature correction.\n\nA fault. If a neighbouring station fails, the grid operator feeds those customers through your station for a while. That gives a week with a peak that does not normally exist.',
@@ -1310,6 +1314,7 @@ export default {
         },
         {
           id: 'reserves',
+          model: { id: 'eng.gridbasics.balance.reserves', after: 1 },
           title: 'Who guards the balance',
           teach: [
             'In the Netherlands TenneT is also the system operator: besides the high-voltage grid it guards the balance. It does that not with power plants of its own but with bought reserve power: producers, batteries and large consumers that signed up in advance to supply more or less on call, and are paid for it. Three layers step in one after another.',
@@ -2093,6 +2098,7 @@ export default {
         },
         {
           id: 'tariff',
+          model: { id: 'eng.gridbasics.contract.tariff', after: 1 },
           title: 'How small and large users pay',
           teach: [
             'Small consumption (households and small shops, connections up to 3 × 80 A) pays a fixed capacity tariff per year. It depends only on the size of the connection. A 3 × 25 A, the usual home connection, pays the same however many kWh flow through it. One busy morning costs such a customer nothing extra.',
