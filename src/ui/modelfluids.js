@@ -57,7 +57,7 @@ export function moody(m, L) {
   for (const f of [0.01, 0.02, 0.04, 0.08]) out.push(line(x0 - 4, Y(f), x0, Y(f), 'mc-axis'), ...small(x0 - 6, Y(f), num(f, L, 2), { anchor: 'end', cls: 'mc-m' }));
   for (const [re, label] of [[1e3, thousands(1000, L)], [1e5, thousands(100000, L)], [1e7, L({ nl: '10 mln', en: '10 million' })]]) out.push(line(X(re), y0, X(re), y0 + 4, 'mc-axis'), ...small(X(re), y0 + 17, label, { width: 90, cls: 'mc-m' }));
   out.push(path(pathOf(span(3, Math.log10(2300), 20).map((e) => [X(10 ** e), Y(64 / 10 ** e)])), 'mc-run'));
-  out.push(...small(X(1500), Y(0.0135), L(m.laminar), { width: 70, cls: 'mc-b' }));
+  out.push(...small(x0 + 4, Y(0.022), L(m.laminar), { width: 70, anchor: 'start', cls: 'mc-b' }));
   out.push(...small(298, 36, L(m.head), { width: 160, anchor: 'end', cls: 'mc-b' }));
   for (const c of m.rough) {
     out.push(path(pathOf(span(Math.log10(4000), 7, 60).map((e) => [X(10 ** e), Y(colebrook(10 ** e, c.k))])), 'mc-arc'));
@@ -65,7 +65,7 @@ export function moody(m, L) {
   }
   const f = colebrook(m.spot.re, m.spot.k);
   const [sx, sy] = [X(m.spot.re), Y(f)];
-  out.push(line(sx, y0, sx, sy, 'mc-dash'), line(x0, sy, sx, sy, 'mc-dash'), dot(sx, sy), ...text(sx + 8, sy - 44, `f ≈ ${num(f, L, 3)}`, { width: 90, cls: 'mc-b' }));
+  out.push(line(sx, y0, sx, sy, 'mc-dash'), line(x0, sy, sx, sy, 'mc-dash'), dot(sx, sy), ...text(X(12000), Y(0.0165), `f ≈ ${num(f, L, 3)}`, { width: 90, cls: 'mc-b' }));
   out.push(...text(298, y0 + 40, `${L(m.x)} →`, { width: 290, anchor: 'end', cls: 'mc-m' }));
   return [out, y0 + 52];
 }
@@ -111,7 +111,7 @@ export function duty(m, L) {
   out.push(line(X(m.bep), y0, X(m.bep), Y(m.shutoff - m.a * m.bep ** 2) - 26, 'mc-dash'), ...text(X(m.bep), y0 + 15, L(m.bepName), { cls: 'mc-b' }));
   out.push(path(pathOf(span(0, pumpEnd, 60).map((v) => [X(v), Y(m.shutoff - m.a * v * v)])), 'mc-curve'));
   out.push(path(pathOf(span(0, sysEnd, 60).map((v) => [X(v), Y(sys(v))])), 'mc-run'));
-  out.push(dot(X(q), Y(h), 'mc-dot-on', 7), ...text(X(q), Y(h) - 34, L(m.duty), { width: 100, cls: 'mc-b' }));
+  out.push(dot(X(q), Y(h), 'mc-dot-on', 7), ...text(X(q) - 14, Y(h), L(m.duty), { width: 100, anchor: 'end', cls: 'mc-b' }));
   out.push(...small(x0 + 6, Y(m.shutoff) - 16, L(m.pump), { width: 200, anchor: 'start', cls: 'mc-b' }));
   out.push(...small(298, Y(sys(sysEnd)) - 12, L(m.system), { width: 200, anchor: 'end', cls: 'mc-b' }));
   out.push(line(x0 + 6, Y(0) - 2, x0 + 6, Y(m.static) + 2, 'mc-axis'), ...small(x0 + 14, Y(m.static / 2), L(m.staticName), { width: 200, anchor: 'start' }));
@@ -154,8 +154,8 @@ export function npsh(m, L) {
   row(96, top - m.friction, top, 'mc-halt', L(m.frictionName), `− ${num(m.friction, L)} ${m1}`);
   row(144, have, top - m.friction, 'mc-halt', L(m.vapourName), `− ${num(m.vapour, L)} ${m1}`);
   out.push(line(2, 196, 298, 196, 'mc-thin'));
-  row(202, 0, have, 'mc-ext-solid', L(m.have), `${num(have, L)} ${m1}`);
-  row(250, 0, m.required, 'mc-cell', L(m.needName), `${num(m.required, L)} ${m1}`);
+  row(202, 0, have, 'mc-cell-on', L(m.have), `${num(have, L)} ${m1}`);
+  row(250, 0, m.required, 'mc-stripe', L(m.needName), `${num(m.required, L)} ${m1}`);
   out.push(line(X(m.required), 216, X(m.required), 296, 'mc-dash'), line(X(have), 216, X(have), 296, 'mc-dash'));
   out.push(...text(X((m.required + have) / 2), 310, `${L(m.margin)} ${num(have - m.required, L)} ${m1}`, { width: 140, cls: 'mc-b' }));
   return [out, 322];
@@ -195,7 +195,7 @@ export function threeways(m, L) {
     const at = (r) => [cx + (dx / l) * r, cy + (dy / l) * r];
     out.push(line(...at(84), ...at(158), 'mc-dash'), arrow(...at(168), dx, dy, 'mc-head-on', 10));
   }
-  out.push(...text(298, cy + 100, L(m.radiation), { width: 130, anchor: 'end', cls: 'mc-b' }));
+  out.push(...text(298, cy + 82, L(m.radiation), { width: 130, anchor: 'end', cls: 'mc-b' }));
   return [out, cy + 114];
 }
 

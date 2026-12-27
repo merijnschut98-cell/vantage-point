@@ -16,8 +16,7 @@ export default {
       laminar: L('laminair', 'laminar'), turbulent: L('turbulent', 'turbulent'), between: L('overgang', 'in between'), axis: L('getal van Reynolds', 'Reynolds number'),
     },
     parts: [
-      P('De pijlen', 'The arrows', 'Elke pijl laat zien hoe snel de vloeistof op die hoogte in de buis beweegt.', 'Each arrow shows how fast the liquid moves at that height in the pipe.'),
-      P('Laminair', 'Laminar', 'Elke laag schuift recht vooruit. Bij de wand gaat het langzaam en in het midden snel.', 'Each layer slides straight ahead. It goes slowly near the wall and fast in the middle.'),
+      P('Laminair', 'Laminar', 'De pijlen tonen de snelheid. De rechte lagen gaan bij de wand traag en middenin snel.', 'The arrows show speed. The straight layers go slowly near the wall and fast in the middle.'),
       P('Turbulent', 'Turbulent', 'De vloeistof wervelt kriskras, waardoor de snelheid over bijna de hele buis ongeveer gelijk is.', 'The liquid swirls in all directions, so the speed is about equal across most of the pipe.'),
       P('Overgang', 'In between', 'Tussen de twee grenzen kan de stroming heen en weer springen, dus reken op geen van beide.', 'Between the two limits the flow can switch back and forth, so count on neither.'),
     ],
@@ -29,7 +28,7 @@ export default {
     name: L('Moody-diagram', 'Moody chart'),
     // Lewis F. Moody, 1944, building on Rouse, Pigott, Nikuradse, Colebrook and White. The curves are worked out with the Colebrook formula.
     source: 'https://en.wikipedia.org/wiki/Moody_chart',
-    by: L('Lewis F. Moody, 1944, op werk van onder anderen Colebrook en Rouse', 'Lewis F. Moody, 1944, building on Colebrook, Rouse and others'),
+    by: L('Lewis F. Moody, 1944, met werk van anderen', 'Lewis F. Moody, 1944, building on others'),
     alt: L('Grafiek van de wrijvingsfactor tegen het getal van Reynolds. Links de laminaire lijn, rechts drie dalende lijnen: een gladde wand onderaan, ruwer daarboven.', 'Graph of friction factor against Reynolds number. On the left the laminar line, on the right three falling curves: smooth wall lowest, rougher above.'),
     draw: {
       rough: [{ k: 0, label: L('glad', 'smooth') }, { k: 0.001, label: L('0,001', '0.001') }, { k: 0.01, label: L('0,01', '0.01') }],
@@ -37,12 +36,12 @@ export default {
       x: L('getal van Reynolds', 'Reynolds number'), y: L('wrijvingsfactor f', 'friction factor f'), spot: { re: 100000, k: 0.001 },
     },
     parts: [
-      P('Onderaan', 'Along the bottom', 'Je kiest het getal van Reynolds. De schaal springt steeds een factor tien verder.', 'You pick the Reynolds number. Each step along the scale is ten times bigger.'),
+      P('Onderaan', 'Along the bottom', 'Je kiest het getal van Reynolds; elke stap op de schaal is tien keer groter.', 'You pick the Reynolds number; each step on the scale is ten times bigger.'),
       P('De lijnen', 'The curves', 'De relatieve ruwheid is de ruwheid gedeeld door de diameter. Die kiest je lijn.', 'Relative roughness is roughness divided by diameter. It decides which curve you use.'),
-      P('Links', 'On the left', 'Laminaire stroming heeft maar één lijn, die je uitrekent als 64 gedeeld door Reynolds.', 'Laminar flow has only one line, which you work out as 64 divided by Reynolds.'),
+      P('Links', 'On the left', 'Laminaire stroming heeft maar één lijn: 64 gedeeld door Reynolds.', 'Laminar flow has only one line: 64 divided by Reynolds.'),
       P('Aflezen', 'Reading it', 'Ga vanaf je punt op de lijn naar links, en daar staat de wrijvingsfactor f.', 'Go left from your point on the curve, and there you find the friction factor f.'),
     ],
-    work: L('Het punt is nieuw koolstofstaal van 45 mm bij Reynolds 100.000, met f ≈ 0,022. Vraag de engineer welke ruwheid hij heeft aangenomen en waarom.', 'The dot is new carbon steel of 45 mm at Reynolds 100,000, with f ≈ 0.022. Ask the engineer which roughness they assumed and why.'),
+    work: L('Het punt is nieuw koolstofstaal van 45 mm, met f ≈ 0,022. Vraag de engineer welke ruwheid hij aannam en waarom.', 'The dot is new carbon steel of 45 mm, with f ≈ 0.022. Ask the engineer which roughness they assumed and why.'),
   },
 
   'eng.fluids.sizing.power': {
@@ -57,7 +56,7 @@ export default {
     parts: [
       P('Aanschaf', 'Purchase', 'Het onderste stuk is wat de leiding kost om te kopen. Een dikkere leiding is duurder.', 'The lower piece is what the pipe costs to buy. A wider pipe is more expensive.'),
       P('Pompstroom', 'Pump power', 'Het bovenste stuk is de stroom om de wrijving te overwinnen. Die daalt heel snel.', 'The upper piece is the electricity needed to overcome friction. It drops very fast.'),
-      P('Samen', 'Together', 'Het totaal staat erboven, in duizend euro, 20 jaar lang. Daar kies je de laagste.', 'The total stands on top, in thousand euros, 20 years long. You pick the lowest.'),
+      P('Samen', 'Together', 'Boven elke staaf staat het totaal, in duizend euro, 20 jaar gerekend. Kies het laagste.', 'Each bar has its total on top, in thousand euros, 20 years counted. Pick the lowest.'),
     ],
     work: L('Op een offerte staat DN100 omdat die goedkoper is. Vraag de engineer om dit plaatje voor jullie leiding, met de prijzen van nu.', 'A quote says DN100 because it is cheaper. Ask the engineer for this picture for your own line, with today’s prices.'),
   },
@@ -67,7 +66,7 @@ export default {
     name: L('Werkpunt van een pomp', 'The duty point of a pump'),
     // Pump curve, system curve and their crossing: DOE and Hydraulic Institute sourcebook, Improving Pumping System Performance.
     source: 'https://www.energy.gov/sites/prod/files/2014/05/f16/pump.pdf',
-    by: L('Standaard in de pomptechniek, geen vaste bedenker', 'Standard in pump engineering, no single author'),
+    by: L('Uit de pomptechniek, geen vaste bedenker', 'From pump engineering, no single author'),
     alt: L('Een dalende pompkarakteristiek en een stijgende leidingkarakteristiek. Ze kruisen in het werkpunt, links van een stippellijn bij het BEP.', 'A falling pump curve and a rising system curve. They cross at the duty point, left of a dashed line at the BEP.'),
     draw: {
       shutoff: 50, a: 0.002, static: 10, k: 0.004, bep: 100, max: 140,
@@ -75,12 +74,12 @@ export default {
       duty: L('werkpunt', 'duty point'), bepName: L('BEP', 'BEP'), x: L('debiet', 'flow'), y: L('opvoerhoogte', 'head'),
     },
     parts: [
-      P('Pompkarakteristiek', 'Pump curve', 'Deze dikke lijn hoort bij de pomp: hoe meer debiet, hoe minder opvoerhoogte hij geeft.', 'This thick line belongs to the pump: the more flow, the less head it gives.'),
-      P('Leidingkarakteristiek', 'System curve', 'Deze lijn hoort bij de leiding: die begint bij de statische hoogte en stijgt door wrijving.', 'This line belongs to the pipework: it starts at the static head and rises with friction.'),
-      P('Werkpunt', 'Duty point', 'Waar de lijnen elkaar kruisen, komen het debiet en de opvoerhoogte echt uit.', 'Where the lines cross is the flow and head you really get.'),
-      P('BEP', 'BEP', 'De stippellijn is het debiet dat de pomp het best ligt, en dat vergelijk je.', 'The dashed line is the flow that suits the pump best, and you compare with it.'),
+      P('Pompkarakteristiek', 'Pump curve', 'De dikke lijn is de pomp: meer debiet geeft minder opvoerhoogte.', 'The thick line is the pump: more flow gives less head.'),
+      P('Leidingkarakteristiek', 'System curve', 'De dunne lijn is de leiding: die begint bij de statische hoogte en stijgt.', 'The thin line is the pipework: it starts at the static head and rises.'),
+      P('Werkpunt', 'Duty point', 'Op de kruising liggen het echte debiet en de echte opvoerhoogte.', 'At the crossing are the real flow and the real head.'),
+      P('BEP', 'BEP', 'De stippellijn is het debiet dat de pomp het best ligt.', 'The dashed line is the flow that suits the pump best.'),
     ],
-    work: L('In de tekening ligt het werkpunt links van het BEP. Vraag de monteur om het echte debiet en de druk, en teken jullie punt op de karakteristiek.', 'In the drawing the duty point lies left of the BEP. Ask the fitter for the real flow and pressure, and mark your point on the curve.'),
+    work: L('Hier ligt het werkpunt links van het BEP. Vraag de monteur het echte debiet en de druk, en zet jullie punt erbij.', 'Here the duty point lies left of the BEP. Ask the fitter for the real flow and pressure, and mark your point.'),
   },
 
   'eng.fluids.speed.throttle': {
@@ -115,7 +114,7 @@ export default {
       P('NPSHa', 'NPSHa', 'Wat overblijft is wat de installatie biedt, hier 4,5 meter bij water van 90 °C.', 'What is left is what the installation offers, here 4.5 metres with water at 90 °C.'),
       P('NPSHr', 'NPSHr', 'Dit vraagt de pomp volgens de fabrikant, en het verschil is je marge.', 'This is what the pump asks according to its maker, and the difference is your margin.'),
     ],
-    work: L('Wil iemand het water naar 95 °C brengen, dan groeit de dampspanning tot 9 meter. Reken dan in de tekening na wat er van NPSHa overblijft.', 'If someone wants the water at 95 °C, the vapour pressure grows to 9 metres. Then work out in the drawing what is left of NPSHa.'),
+    work: L('Bij water van 95 °C is de dampspanning 9 meter. Dan komt NPSHa onder NPSHr, dus vraag dit na voordat iemand de temperatuur verhoogt.', 'At 95 °C the vapour pressure is 9 metres. Then NPSHa drops below NPSHr, so check this before anyone raises the temperature.'),
   },
 
   'eng.fluids.pumpsystem.specific': {
@@ -130,7 +129,7 @@ export default {
     parts: [
       P('Bovenaan', 'At the top', 'Stel dat je 100 eenheden stroom uit het net haalt voor dit pompsysteem.', 'Suppose you take 100 units of electricity from the grid for this pump system.'),
       P('Schakels', 'Links', 'De regelaar, motor en pomp geven elk een deel door. Onderaan staat wat het water bereikt.', 'Variable speed drive, motor and pump each pass on part. The bottom bar reaches the water.'),
-      P('Rood', 'Red', 'Het rode stuk is het verlies van die schakel, en hier is de pomp het grootst.', 'The red piece is that link’s loss, and here the pump loses the most.'),
+      P('Rood', 'Red', 'Het rode stuk is het verlies van die schakel. Bij de pomp is dat het grootst.', 'The red piece is that link’s loss. It is largest at the pump.'),
     ],
     work: L('Een pompset haalt maar 55% van net tot water. Vraag eerst het rendement van de pomp in het werkpunt, want daar zit hier het grootste verlies.', 'A pump set manages only 55% from wire to water. First ask for the pump’s efficiency at the duty point, because here that is the biggest loss.'),
   },
