@@ -2535,11 +2535,17 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .lb-toggles .lb-check small { font-weight: 400; }
 .lb-toggles .lb-check[aria-pressed='true'], .lb-point[aria-pressed='true'] { background: var(--tint); border-color: var(--accent); font-weight: 600; box-shadow: inset 0 0 0 1px var(--accent); }
 .lb-toggles .lb-check[aria-pressed='true']::before, .lb-point[aria-pressed='true']::before { content: '\2713\00a0'; content: '\2713\00a0' / ''; }
-.lb-card .lb-again { display: flex; margin: 0 auto; width: auto; }
+.lb-card .lb-again { display: flex; justify-content: center; gap: 8px; margin: 0 auto; width: auto; }
 .lb-fix-options .btn { white-space: normal; }
 .lb-card .rate-row, .rw-reflect .rate-row { display: flex; flex-wrap: wrap; } /* five in a row, more rows only with large text */
-.lb-card .rate-btn, .rw-reflect .rate-btn { flex: 1 1 0; }
+.lb-card .rate-btn, .rw-reflect .rate-btn { flex: 1 0 auto; padding-left: 2px; padding-right: 2px; } /* never narrower than its word */
 .rw-reflect .rw-event { align-items: center; }
 .rw-reflect .fc-face > .muted, .rw-reflect .field-label, .rw-reflect .rw-text { margin: 0; }
 .rw-reflect .field-label .text-input { margin: 4px 0 0; }
-.rw-reflect .fc { perspective: 1200px; }
+.lb-card .rate-btn, .rw-reflect .rate-btn { min-width: 44px; }
+.lb-card .rate-row, .rw-reflect .rate-row { gap: 4px; }
+.week-card-pick .week-option > span:last-child { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.top:has(+ .listenback) .round-title { min-width: 0; overflow-wrap: anywhere; hyphens: auto; }
+.lb-card .week-row { flex-wrap: wrap; column-gap: 12px; }
+.lb-card .week-row b { margin-left: auto; }
+.lb-card .lb-cols { grid-template-columns: repeat(auto-fit, minmax(min(9rem, 100%), 1fr)); }

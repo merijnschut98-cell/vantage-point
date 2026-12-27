@@ -336,3 +336,12 @@ Only where he really has to choose. In plain Dutch, as they will be asked.
 - The turned card shows what was asked, whole, above his answer; the last push-back card also shows his first reply, because the points are about both. On the turned recording card "De opdracht" in the bottom row opens the task.
 - "Nieuwe situatie" goes once he has pressed "Klaar", and a scene that arrives after he typed on is dropped.
 - A late error of an earlier recognizer must not reset the running one: compare with the one that is running (`rec === own`).
+
+**From step 12 (built): the small screens**
+
+1. The lesson deck can take a card in front of its own cards without touching the count: the opener is a card of the pager, not of `reelModel`. Every index that is read back (start card, "from again", progress) is shifted by one in `lesson.js`, and nowhere else.
+2. A lesson that is not a deck (12 lessons of `pm.perform` at level 2 and up) gets a deck of one card for the opener (`openerDeck`). The opener is marked seen when the reader goes past it, not when it is shown.
+3. A value that is now stored at the tap breaks every handler that kept the old list: `realweek.js` added and deleted with the `events` it was drawn with, which would have thrown the reflection away. Read `app.state` again in each handler.
+4. A fact typed after the tap (the note on the back) is stored on change, on Enter, when the page is hidden and in the screen's cleanup.
+5. The listening exercise stores once, when the point is tapped. A correction after that stores again, and "no point" puts the earlier modifier back.
+6. Five rating buttons in one row do not fit a card at 200 percent: let them wrap (`flex: 1 0 auto`), and keep 44 px wide at 360 px.

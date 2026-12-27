@@ -246,10 +246,12 @@ export function renderListenback(app, params, root) {
       st.fix = c;
       st.saved = true;
       save();
-      const back = backFace(app, { result: 'noted', ken: false, heading: c ? t('lbSavedFix', t(`mod_${FIX_MODIFIER[c]}`)) : t('lbSaved') });
-      back.append(
+      const back = backFace(app, { result: 'noted', ken: false, heading: t('lbSaved') });
+      back.append(...[
+        c ? h('p', {}, t('lbNextRound', t(`mod_${FIX_MODIFIER[c]}`))) : null,
         change(() => { if (!third.turning) third.turn(fixFront()); }),
-        h('button', { type: 'button', class: 'btn btn-quiet small lb-done', onclick: back2list }, ico('chevron-left'), ' ', t('lessonBack')));
+        h('button', { type: 'button', class: 'btn btn-quiet small lb-done', onclick: back2list }, ico('chevron-left'), ' ', t('lessonBack')),
+      ].filter(Boolean));
       third.turn(back);
       sync();
     }
