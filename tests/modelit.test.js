@@ -10,7 +10,7 @@ const GOOD = {
   bins: { must: 60, could: 20, names: Ls('Must have', 'Should have', 'Could have', 'Won’t have this time'), most: L('hooguit'), about: L('zo’n'), rest: L('de rest'), reserve: L('je reserve'), effort: L('van de inspanning') },
   thinslice: { steps: Ls('order erin', 'produceren', 'etiketteren', 'verzenden', 'factureren'), thin: L('Dun maar compleet'), half: L('Van elke stap de helft'), through: L('de order komt aan'), stuck: L('de order blijft steken') },
   irontwin: { corners: Ls('tijd', 'geld', 'scope'), views: [{ name: L('Traditioneel'), fixed: [2] }, { name: L('DSDM'), fixed: [0, 1] }], fixed: L('vast'), moves: L('beweegt') },
-  weigh: { rows: [{ name: L('fit'), weight: 35, score: 3 }, { name: L('kosten'), weight: 25, score: 4 }, { name: L('partner'), weight: 20, score: 5 }, { name: L('techniek'), weight: 20, score: 2 }], weight: L('gewicht'), score: L('score'), points: L('punten'), total: L('totaal'), first: L('1. eerst vast'), then: L('2. dan invullen') },
+  weigh: { rows: [{ name: L('fit'), weight: 35, score: 3 }, { name: L('kosten'), weight: 25, score: 4 }, { name: L('partner'), weight: 20, score: 5 }, { name: L('techniek'), weight: 20, score: 2 }], weight: L('gewicht'), score: L('score'), points: L('punten'), total: L('totaal'), first: L('vooraf'), then: L('per leverancier') },
   sift: { long: 9, short: 3, longName: L('Longlist'), rfi: L('RFI: korte vragen'), shortName: L('Shortlist'), rfp: L('RFP: voorstel en prijs'), choice: L('Keuze'), out: L('vallen af') },
   golive: { big: 40, phased: [25, 50, 75], bigName: L('Big bang'), phasedName: L('Gefaseerd'), pilot: L('pilot'), link: L('tijdelijke koppeling'), old: L('oud systeem'), fresh: L('nieuw systeem') },
   vee: { left: Ls('wat de gebruiker nodig heeft', 'het proces', 'de configuratie'), right: Ls('UAT', 'ketentest', 'systeemtest'), build: L('inrichten'), ask: L('gevraagd'), check: L('getest') },
@@ -20,7 +20,7 @@ const GOOD = {
   setbased: { option: L('optie'), out: [0, 2], test: L('proef'), drop: L('valt af'), pick: L('gekozen op bewijs') },
   waterfall: { water: L('Water'), scrum: L('Scrum'), fall: L('Fall'), waterNote: L('eisen en budget vast'), scrumNote: L('sprints'), fallNote: L('lang testen'), lost: L('wat je leert gaat niet terug') },
   mirror: { org: L('De organisatie'), system: L('Het systeem'), dept: L('afdeling'), part: L('deel'), much: L('praten veel'), little: L('praten weinig'), seam: L('naad') },
-  horizons: { hills: Ls('huidig proces', 'opkomende dienst', 'nieuwe kansen'), old: L('oude systemen afbouwen'), now: L('nu'), time: L('later') },
+  horizons: { hills: Ls('huidig proces', 'opkomende dienst', 'nieuwe kansen'), old: L('oude systemen afbouwen'), value: L('waarde'), now: L('nu'), time: L('later') },
 };
 const draw = (shape, change = {}, lang = 'nl') => drawing({ shape, draw: { ...GOOD[shape], ...change } }, lang);
 const nodes = (shape, change) => draw(shape, change)[0];
@@ -50,6 +50,7 @@ test('bins: the heights of the three bins inside the effort are on one scale', (
   close(boxes[0] / 60, boxes[1] / 20);
   close(boxes[1], boxes[2]);
   assert.ok(texts('bins').join(' ').includes('hooguit 60%'));
+  assert.ok(texts('bins').includes('100% van de inspanning'), 'the whole block says what it is');
   refused('bins', { must: 70 }, /60/);
   refused('bins', { could: 45 }, /could/);
 });
@@ -72,6 +73,10 @@ test('weighted scoring: points and total are worked out', () => {
   for (const r of GOOD.weigh.rows) assert.ok(t.includes(((r.weight / 100) * r.score).toFixed(2).replace('.', ',')));
   assert.ok(texts('weigh', {}).includes('3,45'));
   assert.ok(draw('weigh', {}, 'en')[0].some((n) => n.text === '3.45'));
+  const at = (word) => nodes('weigh').find((n) => n.text === word).attrs;
+  assert.equal(at('vooraf')['text-anchor'], 'end'); // over the weights, not over the names
+  assert.equal(at('vooraf').x, 176);
+  assert.equal(at('per leverancier').x, 182); // over score and points
   refused('weigh', { rows: GOOD.weigh.rows.slice(1) }, /100/);
   refused('weigh', { rows: GOOD.weigh.rows.map((r, i) => (i ? r : { ...r, score: 6 })) }, /1 to 5/);
 });
@@ -110,6 +115,7 @@ test('point of no return: restoring ends before the first shift, on one scale of
   const [still, after] = ['mc-go', 'mc-wait'].map((c) => ofClass(nodes('lastway'), c, 'rect')[0].attrs);
   close(Number(box.attrs.height), Number(still.height) * 8 / 42); // the box is as long as the hours it takes
   close(Number(box.attrs.y), Number(after.y));
+  for (const n of nodes('lastway')) if (n.text === 'point of no return') assert.ok(n.attrs.x >= Number(box.attrs.x) + Number(box.attrs.width) + 6, 'the name stands clear of the box');
   refused('lastway', { restore: 20 }, /before the first shift/);
 });
 
@@ -122,9 +128,13 @@ test('WSJF: sums and quotients are worked out, the smallest in each column is 1'
 
 test('set-based: the options that fall away stop at their test, one goes on', () => {
   refused('setbased', { out: [1, 1] }, /two different/);
+  for (const c of nodes('setbased').filter((n) => n.tag === 'circle')) assert.ok(c.attrs.cx - c.attrs.r >= 2, 'the first dot is whole');
 });
 
 test('waterfall, mirror, horizons: the fixed counts hold', () => {
   refused('horizons', { hills: GOOD.horizons.hills.slice(1) }, /three hills/);
   assert.equal(ofClass(nodes('mirror'), 'mc-cell', 'rect').length, 6);
+  assert.ok(texts('horizons').includes('waarde ↑'), 'the height has a name');
+  assert.equal(ofClass(nodes('horizons'), 'mc-dash').length, 0, 'only the old systems are dashed');
+  assert.equal(ofClass(nodes('horizons'), 'mc-lost').length, 2);
 });
