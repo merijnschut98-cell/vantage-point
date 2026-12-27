@@ -903,7 +903,79 @@ async function bigNameCheck(page, lang, check) {
   await page.evaluate(() => document.documentElement.removeAttribute('style'));
 }
 
+// The situation and its push-back as cards (ui/situation.js), at both phone sizes, light and dark, with motion, without
+// it and with text twice as large: every state has no sideways scroll, targets of 44 px and at most one filled button.
+async function situationCheck(page, lang, check) {
+  const card = '.screen.situation .reel-card:not([aria-hidden])';
+  for (const v of [{ w: 360, h: 740, scheme: 'light', scale: 1, motion: 'no-preference' }, { w: 412, h: 820, scheme: 'dark', scale: 1, motion: 'reduce' }, { w: 360, h: 740, scheme: 'dark', scale: 2, motion: 'reduce' }]) {
+    const at = `${v.w}x${v.h} ${v.scheme} text ${v.scale * 100}%`;
+    await page.setViewportSize({ width: v.w, height: v.h });
+    await page.emulateMedia({ colorScheme: v.scheme, reducedMotion: v.motion });
+    await page.evaluate(([k, s]) => localStorage.setItem(k, JSON.stringify(s)), [KEY, { onboarded: true, ui: { subject: 'pm' }, settings: { lang } }]);
+    await page.reload();
+    await page.waitForFunction(() => window.__app);
+    await page.evaluate(() => window.__app.go('situation', { subject: 'pm', moduleId: 'pm.intake', lessonId: 'pm.intake.ask' }));
+    await page.locator(`${card} .sit-scene`).waitFor();
+    const state = async (name, filled) => {
+      await page.waitForTimeout(700);
+      // the app's sizes are in px: every element from its own size again, so what came later is not enlarged twice
+      if (v.scale !== 1) await page.evaluate((by) => {
+        const all = [...document.querySelectorAll('.screen, .screen *, header, header *')];
+        for (const e of all) e.style.fontSize = '';
+        const sizes = all.map((e) => parseFloat(getComputedStyle(e).fontSize));
+        all.forEach((e, i) => { e.style.fontSize = `${sizes[i] * by}px`; });
+      }, v.scale);
+      await cardStill(page);
+      const got = await page.locator(card).evaluate((c) => ({
+        wide: Math.max(c.scrollWidth - c.clientWidth, document.documentElement.scrollWidth - document.documentElement.clientWidth),
+        small: [...c.querySelectorAll('button, textarea')].filter((b) => !b.hidden && !b.disabled && b.getClientRects().length && (b.offsetHeight < 43.5 || b.offsetWidth < 43.5)).map((b) => `${b.className} ${b.offsetWidth}x${b.offsetHeight}`),
+        filled: c.querySelectorAll('.btn-primary').length,
+      }));
+      check(got.wide <= 1, `${at}, ${name}: scrolls sideways by ${got.wide}px`);
+      check(!got.small.length, `${at}, ${name}: targets under 44 px ${got.small.join(', ')}`);
+      check(got.filled === filled, `${at}, ${name}: ${got.filled} filled buttons, expected ${filled}`);
+      await page.screenshot({ path: `${out}/situation-${v.w}-${v.scheme}-${v.scale * 100}-${lang}-${name}.png` });
+    };
+    const on = (sel) => page.locator(`${card} ${sel}`);
+    const next = () => on('.reel-next').click();
+    const rubric = async () => { await on('.sit-rubric .btn').first().waitFor(); await page.waitForTimeout(700); };
+    await state('1-scene', 0);
+    await next();
+    await state('2-question', 1);
+    await on('.sit-answer').fill('Waar zit het verlies per perslijn, en sinds wanneer?');
+    await on('.btn-primary').click();
+    await rubric();
+    await on('.sit-rubric .btn').nth(0).click();
+    check(await page.evaluate(() => document.activeElement.getAttribute('aria-pressed') === 'true'), `${at}: a tick keeps the focus and says it is pressed`);
+    await state('3-selfcheck', 0);
+    await next();
+    await state('4-model', 0);
+    await on('.sit-flip').click();
+    await page.waitForTimeout(700);
+    await state('5-mine', 0);
+    await on('.sit-flip').click();
+    await page.waitForTimeout(700);
+    await on('.pb-open').click();
+    await on('.pb-they').waitFor();
+    await state('6-pushback', 1);
+    await on('.pb-answer').fill('Laat me deze week de verliezen per soort zien.');
+    await on('.btn-primary').click();
+    await page.waitForTimeout(700);
+    await state('7-reply', 0);
+    await next();
+    await page.waitForTimeout(700);
+    await on('.pb-answer').fill('Maandag zetten we het team op het grootste verlies.');
+    await on('.btn-primary').click();
+    await rubric();
+    await state('8-rubric', 0);
+    await next();
+    await page.locator(`${card}.pb-result`).waitFor();
+    await state('9-result', 0);
+  }
+}
+
 const PHONE_CHECKS = [
+  { name: 'situation cards', run: situationCheck },
   { name: 'subject names at 200%', run: bigNameCheck },
   { name: 'subject pages fit, front and back', run: subjectCheck },
   { name: 'begin button on screen', run: beginCheck },
