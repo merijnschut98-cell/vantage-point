@@ -138,7 +138,7 @@ export default {
     shape: 'threeways',
     name: L('Drie manieren van warmtetransport', 'Three ways heat moves'),
     own: true,
-    alt: L('Een hete stoomleiding van opzij gezien. Geleiding door de wand, convectie met opstijgende lucht en straling recht opzij.', 'A hot steam pipe seen end on. Conduction through the wall, convection with rising air and radiation straight sideways.'),
+    alt: L('Een hete stoomleiding in doorsnede. Geleiding door de wand, convectie met opstijgende lucht en straling recht opzij.', 'A hot steam pipe in cross section. Conduction through the wall, convection with rising air and radiation straight sideways.'),
     draw: { conduction: L('geleiding', 'conduction'), convection: L('convectie', 'convection'), radiation: L('straling', 'radiation'), inside: L('stoom', 'steam') },
     parts: [
       P('Geleiding', 'Conduction', 'De warmte gaat van molecuul naar molecuul door de stalen wand van de leiding.', 'Heat passes from molecule to molecule through the steel wall of the pipe.'),

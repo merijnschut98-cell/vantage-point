@@ -57,7 +57,7 @@ export function moody(m, L) {
   for (const f of [0.01, 0.02, 0.04, 0.08]) out.push(line(x0 - 4, Y(f), x0, Y(f), 'mc-axis'), ...small(x0 - 6, Y(f), num(f, L, 2), { anchor: 'end', cls: 'mc-m' }));
   for (const [re, label] of [[1e3, thousands(1000, L)], [1e5, thousands(100000, L)], [1e7, L({ nl: '10 mln', en: '10 million' })]]) out.push(line(X(re), y0, X(re), y0 + 4, 'mc-axis'), ...small(X(re), y0 + 17, label, { width: 90, cls: 'mc-m' }));
   out.push(path(pathOf(span(3, Math.log10(2300), 20).map((e) => [X(10 ** e), Y(64 / 10 ** e)])), 'mc-run'));
-  out.push(...small(x0 + 4, Y(0.022), L(m.laminar), { width: 70, anchor: 'start', cls: 'mc-b' }));
+  out.push(...small(x0 + 6, Y(0.078), L(m.laminar), { width: 70, anchor: 'start', cls: 'mc-b' }));
   out.push(...small(298, 36, L(m.head), { width: 160, anchor: 'end', cls: 'mc-b' }));
   for (const c of m.rough) {
     out.push(path(pathOf(span(Math.log10(4000), 7, 60).map((e) => [X(10 ** e), Y(colebrook(10 ** e, c.k))])), 'mc-arc'));
