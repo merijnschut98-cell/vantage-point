@@ -17,10 +17,9 @@ export default {
       columns: ['IaaS', 'PaaS', 'SaaS'], mine: [2, 1, 0], you: L('jij', 'you'), them: L('aanbieder', 'provider'),
     },
     parts: [
-      P('IaaS', 'IaaS', 'Infrastructure as a service: je huurt kale virtuele machines. Wat erop draait, installeer je zelf.', 'Infrastructure as a service: you rent bare virtual machines. You install whatever runs on them.'),
+      P('IaaS', 'IaaS', 'Infrastructure as a service: je huurt kale virtuele machines en installeert de rest zelf.', 'Infrastructure as a service: you rent bare virtual machines and install the rest yourself.'),
       P('PaaS', 'PaaS', 'Platform as a service: de aanbieder onderhoudt ook het besturingssysteem. Jij brengt je eigen applicatie mee.', 'Platform as a service: the provider also maintains the operating system. You bring your own application.'),
-      P('SaaS', 'SaaS', 'Software as a service: je gebruikt de kant-en-klare software in de browser.', 'Software as a service: you use the ready-made software in your browser.'),
-      P('Let op', 'Note', 'Het plaatje toont alleen de techniek. Niet elke verantwoordelijkheid verschuift mee naar de aanbieder.', 'The picture shows only the technology. Not every responsibility moves to the provider with it.'),
+      P('SaaS', 'SaaS', 'Software as a service: kant-en-klare software. De lagen tonen alleen de techniek, niet al je taken.', 'Software as a service: ready-made software. The layers show only the technology, not all your tasks.'),
     ],
     work: L('Een sportclub houdt de ledenlijst bij in een online pakket: SaaS. Bouwt een vrijwilliger zelf een inschrijfpagina op een gehuurd platform, dan is dat PaaS.', 'A sports club keeps its member list in an online package: SaaS. If a volunteer builds a sign-up page on a rented platform, that is PaaS.'),
   },
@@ -34,14 +33,14 @@ export default {
     draw: {
       rpo: 8, rto: 4, lost: 5, down: 3, unit: L('uur', 'h'),
       last: L('back-up', 'backup'), fail: L('storing', 'failure'), up: L('hersteld', 'restored'),
-      gone: L('weg', 'lost'), still: L('stil', 'down'), rpoName: L('RPO', 'RPO'), rtoName: L('RTO', 'RTO'),
+      gone: L('werk weg', 'lost'), still: L('stil', 'down'), rpoName: L('RPO', 'RPO'), rtoName: L('RTO', 'RTO'),
     },
     parts: [
       P('RPO', 'RPO', 'Recovery point objective: hoeveel werk je hoogstens kwijt mag zijn, terug vanaf de storing.', 'Recovery point objective: how much work you may lose at most, counted back from the failure.'),
       P('RTO', 'RTO', 'Recovery time objective: hoe lang het systeem hoogstens mag stilliggen, vooruit vanaf de storing.', 'Recovery time objective: how long the system may be down at most, counted forwards from the failure.'),
       P('Geld', 'Money', 'Vaker een back-up maakt de eerste grens kleiner, een klaarstaand reservesysteem de tweede. Beide kosten geld.', 'More frequent backups shrink the first limit, a standby system the second. Both cost money.'),
     ],
-    work: L('In het plaatje is het werk van 5 uur sinds de laatste back-up weg. Na 3 uur stilstand is alles hersteld. Beide grenzen zijn gehaald.', 'In the picture, the work of 5 hours since the last backup is lost. After 3 hours down, everything is restored. Both limits are met.'),
+    work: L('In het plaatje is 5 uur werk weg: alles sinds de laatste back-up. Na 3 uur stilstand is alles hersteld. Beide grenzen zijn gehaald.', 'In the picture, the work of 5 hours since the last backup is lost. After 3 hours down, everything is restored. Both limits are met.'),
   },
 
   'eng.itbasics.backup.limits': {
@@ -59,7 +58,7 @@ export default {
       P('Drie', 'Three', 'Drie keer dezelfde gegevens: het origineel en twee kopieën.', 'The same data three times: the original and two copies.'),
       P('Twee', 'Two', 'Twee soorten opslag, zoals een schijf en tape. Eén soort fout treft dan niet alles.', 'Two kinds of storage, such as disk and tape. One kind of fault then does not hit everything.'),
       P('Eén', 'One', 'Eén kopie staat buiten het gebouw, zodat een brand niet alles meeneemt.', 'One copy stands outside the building, so a fire does not take everything.'),
-      P('Erbij', 'Extra', 'Ransomware versleutelt ook back-ups. Daarom komt er vaak een kopie bij die niemand kan wijzigen.', 'Ransomware encrypts backups too. So a copy that nobody can change is often added.'),
+      P('Erbij', 'Extra', 'Tegen ransomware komt er vaak een kopie bij die niemand kan wijzigen.', 'Against ransomware, a copy that nobody can change is often added.'),
     ],
     work: L('Een fotograaf bewaart foto’s op de laptop, zet een kopie op tape in de kast en bewaart nog een kopie elders, bij familie.', 'A photographer keeps photos on a laptop, puts one copy on tape in a cupboard and keeps another copy elsewhere, with family.'),
   },
@@ -134,10 +133,9 @@ export default {
       ],
     },
     parts: [
-      P('Schermen', 'Screens', 'Hier tik of klik je. Deze laag rekent en beslist zelf zo weinig mogelijk.', 'This is where you tap or click. This layer calculates and decides as little as possible.'),
+      P('Schermen', 'Screens', 'Hier tik of klik je. Je vraag gaat omlaag, het antwoord komt terug.', 'Here you tap or click. Your request goes down, the answer comes back.'),
       P('Regels', 'Rules', 'Hier staat wat het bedrijf wel en niet toestaat.', 'This holds what the company allows and does not allow.'),
-      P('Gegevens', 'Data', 'De database onthoudt alles, ook als je het scherm sluit.', 'The database remembers everything, also after you close the screen.'),
-      P('Op en neer', 'Down and up', 'Je vraag gaat omlaag en het antwoord komt omhoog. Elke laag kan op een andere server draaien.', 'Your request goes down and the answer comes up. Each layer can run on its own server.'),
+      P('Gegevens', 'Data', 'De database onthoudt alles. De lagen kunnen op verschillende servers draaien.', 'The database remembers everything. The layers can run on different servers.'),
     ],
     work: L('Je reserveert online een vergaderzaal. Het scherm toont de agenda, een regel weigert een dubbele boeking en de database onthoudt wie wanneer komt.', 'You book a meeting room online. The screen shows the calendar, a rule refuses a double booking and the database remembers who comes when.'),
   },
@@ -198,6 +196,6 @@ export default {
       P('Van boven naar onder', 'Top to bottom', 'Een nieuwe versie gaat pas een stap verder als deze stap goed ging.', 'A new version only moves on when this step went well.'),
       P('Acceptatie', 'Acceptance', 'Lijkt op productie, met echte voorbeelden. Zo zien gebruikers fouten voor de lijn er last van heeft.', 'It looks like production, with real examples. So users spot faults before the line suffers.'),
     ],
-    work: L('De kantine krijgt een nieuwe kassaversie. De bouwer maakt haar, IT test haar, twee medewerkers spelen een lunch na, en dan pas komt zij op de echte kassa.', 'The canteen gets a new till version. The builder makes it, IT tests it, two staff act out a lunch, and only then it goes on the real till.'),
+    work: L('De kantine krijgt een nieuwe kassaversie. Eerst wordt die gebouwd, dan test IT, daarna spelen twee medewerkers een lunch na. Pas dan komt die op de echte kassa.', 'The canteen gets a new till version. The builder makes it, IT tests it, two staff act out a lunch, and only then it goes on the real till.'),
   },
 };

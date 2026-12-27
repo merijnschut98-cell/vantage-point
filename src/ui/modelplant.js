@@ -100,8 +100,10 @@ export function keys(m, L) {
   out.push(...table(2, y2, m.many, [56, 112, 72], L, (r, c) => r === 0 && c === 1));
   const [from, to] = [y2 + 59, 59 + top * 26];
   out.push(path(`M242 ${from}H270V${to}H222`, 'mc-arc'), arrow(214, to, -1, 0));
-  out.push(...small(258, 24, L(m.pk), { width: 70, cls: 'mc-b' }), ...small(274, y2 + 20, L(m.fk), { width: 60, cls: 'mc-b' }));
-  return [out, y2 + 20 + 26 * (m.many.rows.length + 1) + 2];
+  const end = y2 + 20 + 26 * (m.many.rows.length + 1);
+  const under = 20 + 26 * (m.one.rows.length + 1);
+  out.push(...bold(80, under + 16, `↑ ${L(m.pk)}`, { width: 200 }), ...bold(114, end + 16, `↑ ${L(m.fk)}`, { width: 200 }));
+  return [out, end + 30];
 }
 
 // Two tables put together on the machine. A row of the first one without a match drops out, and the totals show it.
@@ -111,7 +113,7 @@ export function joinrows(m, L) {
   const gone = m.left.rows.filter((r) => !names.has(r[0]));
   need(gone.length > 0 && kept.length > 0, 'the picture needs a row without a match and rows with one');
   const total = (rows) => sum(rows.map((r) => r[1]));
-  const out = [...table(2, 0, m.left, [70, 50], L, (r) => !names.has(m.left.rows[r][0])), ...table(160, 0, m.right, [68, 70], L)];
+  const out = [...table(2, 0, m.left, [64, 60], L, (r) => !names.has(m.left.rows[r][0])), ...table(160, 0, m.right, [68, 70], L)];
   const y = 20 + 26 * (m.left.rows.length + 1) + 12;
   out.push(...bold(2, y + 4, `${L(m.before)}: ${total(m.left.rows)} ${L(m.unit)}`, { width: 290, anchor: 'start' }), ...down(150, y + 14, y + 36));
   const res = { name: m.result, heads: [m.right.heads[1], m.left.heads[1]], rows: kept.map((r) => [names.get(r[0]), r[1]]) };
@@ -263,7 +265,7 @@ export function star(m, L) {
   need(m.dims.length === 4, 'four dimensions');
   const at = [[4, 2], [186, 2], [4, 222], [186, 222]];
   const out = [];
-  at.forEach(([x, y]) => out.push(line(150, 138, x + 55, y + 28, 'mc-link')));
+  at.forEach(([x, y]) => out.push(line(x < 100 ? 96 : 204, y < 100 ? 98 : 178, x < 100 ? 66 : 234, y < 100 ? 58 : 222, 'mc-link')));
   at.forEach(([x, y], i) => out.push(rect(x, y, 110, 56, 'mc-cell', 6), ...bold(x + 55, y + 28, L(m.dims[i]), { width: 104 })));
   out.push(rect(78, 98, 144, 80, 'mc-node-on', 8), ...bold(150, 124, L(m.fact), { width: 138, cls: 'mc-on' }), ...small(150, 154, L(m.events), { width: 138, cls: 'mc-on' }));
   out.push(...bold(150, 300, L(m.dim), { width: 290, cls: 'mc-m' }));

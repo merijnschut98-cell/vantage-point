@@ -19,7 +19,7 @@ const GOOD = {
   semver: { version: [2, 5, 1], names: ['MAJOR', 'MINOR', 'PATCH'], what: [L('past niet meer'), L('iets nieuws'), L('fout hersteld')], next: L('volgende') },
   sixchecks: { record: L('een regel uit het stoplog'), checks: [['empty', L('volledig')], ['twice', L('uniek')], ['clock', L('op tijd')], ['range', L('valide')], ['target', L('juist')], ['differ', L('consistent')]] },
   chainclock: { steps: [[L('bronnen'), 22], [L('inname'), 23], [L('opslag'), 23.5], [L('transformatie'), 2], [L('semantisch model'), 6]], meet: 7.5, meeting: L('overleg'), age: L('oud'), unit: L('uur') },
-  elt: { ways: [['ETL', 'etl'], ['ELT', 'elt']], platform: L('in het platform'), raw: L('ruwe kopie blijft') },
+  elt: { ways: [['ETL', 'etl'], ['ELT', 'elt']], platform: L('platform'), raw: L('ruwe kopie blijft') },
   stores: { three: [['datawarehouse', L('nette tabellen')], ['data lake', L('alle soorten bestanden')], ['lakehouse', L('tabellen op bestanden')]] },
   feeds: { real: L('echte lijn'), rows: [[L('3D-CAD-model'), 'none', L('geen data')], [L('simulatie'), 'once', L('een keer')], [L('live model'), 'live', L('steeds')]] },
   star: { fact: L('feitentabel'), events: L('stops'), dims: [L('machine'), L('product'), L('datum'), L('dienst')], dim: L('dimensietabellen') },

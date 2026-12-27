@@ -48,7 +48,7 @@ export default {
     name: L('ETL en ELT', 'ETL and ELT'),
     own: true,
     alt: L('Twee rijen. Bij ETL staan extract en transform voor het platform, bij ELT gebeurt de transform in het platform.', 'Two rows. With ETL, extract and transform come before the platform; with ELT the transform happens inside it.'),
-    draw: { ways: [['ETL', 'etl'], ['ELT', 'elt']], platform: L('in het platform', 'inside the platform'), raw: L('ruwe kopie blijft', 'the raw copy stays') },
+    draw: { ways: [['ETL', 'etl'], ['ELT', 'elt']], platform: L('platform', 'platform'), raw: L('ruwe kopie blijft', 'the raw copy stays') },
     parts: [
       P('Drie stappen', 'Three steps', 'Extract is ophalen, transform is opschonen en combineren, load is wegschrijven in het platform.', 'Extract is fetching, transform is cleaning and combining, load is writing into the platform.'),
       P('ETL', 'ETL', 'Eerst opschonen, dan pas opslaan. Alleen het opgeschoonde resultaat komt in het platform.', 'Clean first, then store. Only the cleaned result reaches the platform.'),
