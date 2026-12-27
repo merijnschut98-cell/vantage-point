@@ -59,10 +59,10 @@ export default {
       setpoint: L('setpoint', 'setpoint'), valve: L('klep', 'valve'), tank: L('tank', 'tank'),
     },
     parts: [
-      P('Buitenste kring', 'Outer loop', 'Deze kring kijkt naar het niveau en bepaalt hoeveel er per uur in de tank moet.', 'This loop watches the level and decides how much has to flow into the tank per hour.'),
+      P('Buitenste kring', 'Outer loop', 'Deze kring kijkt naar het niveau en bepaalt hoeveel er per uur in de tank moet.', 'This loop watches the level and decides how much must flow into the tank.'),
       P('Setpoint', 'Setpoint', 'Dat debiet geeft hij door als opdracht: de waarde die de binnenste kring moet halen.', 'It passes that flow on as an order: the value the inner loop has to reach.'),
       P('Binnenste kring', 'Inner loop', 'Deze kring meet het debiet en stuurt de klep. Hij reageert veel sneller.', 'This loop measures the flow and moves the valve. It reacts much faster.'),
-      P('Lijnen', 'Lines', 'Dik is een leiding, streepjes een signaal. FT meet het debiet, LT het niveau.', 'Thick is a pipe, dashed a signal. FT measures the flow, LT the level.'),
+      P('Lijnen', 'Lines', 'Dikke lijnen zijn leidingen, streepjes signalen. FT meet debiet, LT niveau.', 'Thick lines are pipes, dashed ones signals. FT measures the flow, LT the level.'),
     ],
     work: L('De druk vóór de klep zakt even. De binnenste kring opent de klep verder, zodat het niveau bijna gelijk blijft. Vraag de regeltechnicus hoeveel sneller deze kring reageert.', 'The pressure before the valve dips. The inner loop opens the valve further, so the level hardly moves. Ask the control engineer how much faster this loop reacts.'),
   },
@@ -120,7 +120,7 @@ export default {
       backName: L('terugvoer', 'recycle'), purgeName: L('spuistroom', 'purge'),
     },
     parts: [
-      P('Voeding unit', 'Unit feed', 'De unit is hier één processtap. Die krijgt vers plus terugvoer: 1.200 kg per uur.', 'The unit is one process step here. It gets fresh feed plus recycle: 1,200 kg per hour.'),
+      P('Voeding unit', 'Unit feed', 'De unit is hier één processtap. Die krijgt de verse voeding plus de terugvoer: 1.200 kg per uur.', 'The unit is one process step here. It gets fresh feed plus recycle: 1,200 kg per hour.'),
       P('Terugvoer', 'Recycle', 'Wat nog niet klaar is, gaat terug naar het begin en doet nog een ronde.', 'What is not finished yet goes back to the start for another round.'),
       P('Spuistroom', 'Purge', 'Een klein deel verlaat de lus steeds. Daarmee gaat ook vuil mee, dat er anders niet uit kan.', 'A small part keeps leaving the loop. It takes dirt along that has no other way out.'),
     ],
@@ -132,7 +132,7 @@ export default {
     name: L('Het Sankey-diagram', 'The Sankey diagram'),
     // https://en.wikipedia.org/wiki/Sankey_diagram (Sankey 1898, steam engine; widths in proportion; earlier flow maps by Minard)
     source: 'https://en.wikipedia.org/wiki/Sankey_diagram',
-    by: L('Genoemd naar kapitein Sankey, 1898; de vorm bestond al', 'Named after Captain Sankey, 1898; the form already existed'),
+    by: L('Naar kapitein Sankey, 1898; de vorm is ouder', 'After Captain Sankey, 1898; the form is older'),
     alt: L('Gas 70 en elektriciteit 30 komen samen. Eruit gaan product 45, warm water 25, rookgas 16 en overig 14.', 'Gas 70 and electricity 30 come together. Out go product 45, warm water 25, flue gas 16 and other 14.'),
     draw: {
       in: [{ name: L('gas', 'gas'), value: 70 }, { name: L('elektriciteit', 'electricity'), value: 30 }],
@@ -140,10 +140,10 @@ export default {
       unit: L('GJ per week', 'GJ per week'),
     },
     parts: [
-      P('Breedte', 'Width', 'Breder is meer energie. Links komt evenveel binnen als er rechts uitgaat.', 'Wider means more energy. What comes in on the left leaves on the right.'),
+      P('Breedte', 'Width', 'Een bredere pijl is meer energie. Links en rechts is het totaal gelijk.', 'A wider arrow is more energy. What comes in on the left leaves on the right.'),
       P('Eruit', 'Out', 'Van de 100 GJ per week gaat 45 naar het product. De andere 55 is verlies.', 'Of the 100 GJ per week, 45 goes into the product. The other 55 is loss.'),
       P('Rookgas', 'Flue gas', 'Dit hete gas gaat door de schoorsteen. Overig is bijvoorbeeld warmte die uit leidingen lekt.', 'This hot gas leaves through the chimney. Other is, for example, heat that escapes from pipes.'),
-      P('Let op', 'Note', 'Een brede pijl is niet altijd te winnen. Vraag ook hoe warm die stroom is.', 'A wide arrow cannot always be recovered. Ask how hot that stream is too.'),
+      P('Let op', 'Note', 'Niet alle warmte is bruikbaar. Vraag bij een brede pijl ook hoe warm die stroom is.', 'Not all heat is useful. For a wide arrow, also ask how hot that stream is.'),
     ],
     work: L('Een wasserij wil een zuinigere ketel. Die maakt vooral het rookgas smaller. Vraag ook waar het warme water heen gaat, want die pijl is breder.', 'A laundry wants a more efficient boiler. That mostly narrows the flue gas. Ask where the warm water goes too, because that arrow is wider.'),
   },
@@ -153,7 +153,7 @@ export default {
     name: L('De lijnen van de pinch-analyse', 'The curves of pinch analysis'),
     // https://en.wikipedia.org/wiki/Pinch_analysis (Linnhoff, late 1977; composite curves; Hohmann 1971). The streams are a well-known textbook set.
     source: 'https://en.wikipedia.org/wiki/Pinch_analysis',
-    by: L('Bodo Linnhoff en collega’s, vanaf eind jaren zeventig', 'Bodo Linnhoff and colleagues, from the late 1970s'),
+    by: L('Bodo Linnhoff en collega’s, vanaf 1977', 'Bodo Linnhoff and colleagues, from 1977'),
     alt: L('Een lijn van alle hete en een van alle koude stromen. Ze komen op 20 K na bij elkaar; links blijft koelen over, rechts verwarmen.', 'One line of all hot and one of all cold streams. They come within 20 K; cooling is left over on the left, heating on the right.'),
     draw: {
       hot: [[170, 60, 3], [150, 30, 1.5]], cold: [[20, 135, 2], [80, 140, 4]], dt: 20,
@@ -163,8 +163,8 @@ export default {
     parts: [
       P('Twee lijnen', 'Two lines', 'De hete lijn telt op wat moet afkoelen, de koude wat warm moet worden.', 'The hot line adds up what must cool, the cold line what must warm up.'),
       P('Hergebruik', 'Reuse', 'Waar de lijnen boven elkaar liggen, kunnen hete stromen de koude verwarmen.', 'Where one line lies above the other, hot streams can warm the cold ones.'),
-      P('Pinch', 'Pinch', 'Hier is het verschil het kleinst: ΔTmin, in dit plaatje 20 graden. Dat kies je vooraf.', 'Here the gap is smallest: ΔTmin, 20 degrees in this picture. You choose it beforehand.'),
-      P('Uiteinden', 'Ends', 'Links is warmte over: nog koelen. Rechts is er te weinig: nog verwarmen.', 'On the left there is heat over: still to cool. The right has too little: still to heat.'),
+      P('Pinch', 'Pinch', 'Hier is het verschil het kleinst: ΔTmin, in dit plaatje 20 graden. Dat kies je vooraf.', 'Here the gap is smallest: ΔTmin. You choose it beforehand, here 20 degrees.'),
+      P('Uiteinden', 'Ends', 'Links is warmte over: daar moet je nog koelen. Rechts moet je nog verwarmen.', 'On the left there is heat over, still to cool. The right end is still to heat.'),
     ],
     work: L('Vraag de energiecoördinator om dit plaatje van jullie fabriek. Zet ‘nog verwarmen’ naast wat de ketel nu levert: meer dan dat verschil is er niet te winnen.', 'Ask the energy manager for this picture of your own plant. Put ‘still to heat’ next to what the boiler supplies now: you cannot gain more than that difference.'),
   },

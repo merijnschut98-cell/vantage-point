@@ -131,7 +131,7 @@ export function massbox(m, L) {
   const out = [rect(96, 36, 108, 150, 'mc-cell'), ...bold(150, 54, L(m.box), { width: 104 })];
   // the part that stays, as a level in the box, to scale with what went in
   const h = (stays / sum(m.in)) * 100;
-  out.push(rect(97, 140, 106, 45, 'mc-bank mc-line', 0), rect(97, 140 - h, 106, h, 'mc-node-on', 0), line(97, 140, 203, 140, 'mc-lost'));
+  out.push(rect(97, 140, 106, 45, 'mc-warm mc-line', 0), rect(97, 140 - h, 106, h, 'mc-node-on', 0), line(97, 140, 203, 140, 'mc-lost'));
   out.push(...bold(150, 84, L(m.stays), { width: 104 }), ...text(150, 104, `${n(stays)} kg`, { width: 100 }));
   m.in.forEach((s, i) => {
     const y = 70 + i * 74;
@@ -182,13 +182,13 @@ export function sankey(m, L) {
   let [left, mid] = [9, 21];
   m.in.forEach((s) => {
     const h = s.value * k;
-    out.push(band(2, 104, 138, 140, left, mid, h, 'mc-bank'), ...text(10, left + h / 2, `${L(s.name)} ${s.value}`, { width: 130, anchor: 'start' }));
+    out.push(band(2, 104, 138, 140, left, mid, h, 'mc-warm'), ...text(10, left + h / 2, `${L(s.name)} ${s.value}`, { width: 130, anchor: 'start' }));
     [left, mid] = [left + h + 24, mid + h];
   });
   let [from, at] = [21, 0];
   m.out.forEach((s, i) => {
     const h = s.value * k;
-    out.push(band(138, 140, 178, 286, from, at, h, i ? 'mc-bank' : 'mc-node-on', true));
+    out.push(band(138, 140, 178, 286, from, at, h, i ? 'mc-warm' : 'mc-node-on', true));
     out.push(...(i ? text : bold)(184, at + h / 2, `${L(s.name)} ${s.value}`, { width: 108, anchor: 'start', cls: i ? '' : 'mc-on' }));
     [from, at] = [from + h, at + h + 14];
   });
