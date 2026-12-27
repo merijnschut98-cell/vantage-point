@@ -55,12 +55,12 @@ export default {
     alt: L('Zes staven van 86 tot 116 graden. Elke 6 graden warmer is de staaf twee keer zo hoog; bij 98 graden is het tempo 1.', 'Six bars from 86 to 116 degrees. Every 6 degrees warmer the bar is twice as high; at 98 degrees the pace is 1.'),
     draw: {
       temps: [86, 92, 98, 104, 110, 116], y: L('tempo', 'ageing rate'), x: L('hotspot', 'hot spot'),
-      ref: L('gewoon tempo bij 98 °C', 'normal pace at 98 °C'),
+      ref: L('normaal tempo bij 98 °C', 'normal pace at 98 °C'),
     },
     parts: [
       P('Hotspot', 'Hot spot', 'Het heetste punt van de wikkeling. Daar slijt het papier het snelst.', 'The hottest point of the winding. The paper wears fastest there.'),
       P('Elke 6 graden', 'Every 6 degrees', 'Zes graden warmer verdubbelt het tempo, en zes graden koeler halveert het.', 'Six degrees warmer doubles the pace, and six degrees cooler halves it.'),
-      P('98 °C', '98 °C', 'Het gewoon tempo bij 98 °C geldt voor gewoon papier. Behandeld papier begint bij 110 °C.', 'The normal pace at 98 °C holds for standard paper. Treated paper starts from 110 °C.'),
+      P('98 °C', '98 °C', 'Gewoon papier heeft een normaal tempo bij 98 °C. Behandeld papier pas bij 110 °C.', 'Standard paper has its normal pace at 98 °C. Treated paper only at 110 °C.'),
       P('4×', '4×', 'Een dag op 110 °C kost evenveel levensduur als vier dagen op 98 °C.', 'A day at 110 °C costs as much life as four days at 98 °C.'),
     ],
     work: L('Vraag hoeveel uren per jaar de hotspot boven 98 °C zit. Uren op 104 °C tellen dubbel, koele nachten op 86 °C maar voor een kwart.', 'Ask how many hours a year the hot spot is above 98 °C. Hours at 104 °C count double, cool nights at 86 °C only a quarter.'),
@@ -80,7 +80,7 @@ export default {
       P('Vervangingsgolf', 'Replacement wave', 'Wat in de jaren zestig en zeventig is gebouwd, moet in een korte periode vervangen worden.', 'What was built in the 1960s and 1970s has to be replaced within a short period.'),
       P('Uitbreiding', 'Build-out', 'Daarbovenop komen nieuwe stations en kabels voor de groeiende vraag.', 'On top of that come new stations and cables for the growing demand.'),
       P('De streep', 'The line', 'De streep is wat ploegen kunnen. Beide golven vragen dezelfde mensen en straten.', 'The line is what crews can do. Both waves need the same people and streets.'),
-      P('Schets', 'Sketch', 'Het werk per jaar nu, +5 jaar, +10 jaar en +15 jaar is niet gemeten.', 'The work per year now, +5 years, +10 years and +15 years is not measured.'),
+      P('Schets', 'Sketch', 'Het werk per jaar is geschetst, niet gemeten: nu, +5 jaar, +10 jaar en +15 jaar.', 'The work per year is sketched, not measured, for now, +5 years, +10 years and +15 years.'),
     ],
     work: L('Vraag bij een vervangingsplan in welke jaren beide samen boven de streep komen. Dat werk moet eerder, later of slimmer.', 'Ask of a replacement plan in which years the two together cross the line. That work has to happen earlier, later or smarter.'),
   },

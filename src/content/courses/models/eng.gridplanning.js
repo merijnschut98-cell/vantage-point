@@ -74,7 +74,7 @@ export default {
     own: true,
     alt: L('Vanaf nu één gedeeld eerste stuk, de vergunning. Daarna drie wegen: snel, verwacht en traag groeiend. Alle drie komen bij het station.', 'From now one shared first stretch, the permit. Then three roads: fast, expected and slow growth. All three arrive at the station.'),
     draw: {
-      now: L('nu', 'now'), first: L('eerst: de vergunning', 'first: the permit'), goal: L('het station', 'the station'),
+      now: L('nu', 'now'), first: L('eerst de vergunning', 'the permit first'), goal: L('het station', 'the station'),
       roads: [
         { when: L('groei snel', 'fast growth'), then: L('meteen bouwen', 'build at once') },
         { when: L('groei zoals verwacht', 'growth as expected'), then: L('later bouwen', 'build later') },
@@ -82,9 +82,9 @@ export default {
       ],
     },
     parts: [
-      P('Gedeeld stuk', 'Shared stretch', 'Eerst: de vergunning. Die heb je op elke weg nodig, dus je krijgt er geen spijt van.', 'First: the permit. You need it on every road, so you will not regret it.'),
+      P('Gedeeld stuk', 'Shared stretch', 'Je regelt eerst de vergunning. Die heb je op elke weg nodig, dus geen spijt.', 'You arrange the permit first. You need it on every road, so you will not regret it.'),
       P('Drie wegen', 'Three roads', 'Groei snel, groei zoals verwacht of groei traag: elke weg eindigt bij het station.', 'Fast growth, growth as expected or slow growth: every road ends at the station.'),
-      P('Bouwen', 'Building', 'Meteen bouwen, later bouwen of veel later bouwen: dat beslis je als je meer weet.', 'Build at once, build later or build much later: you decide when you know more.'),
+      P('Bouwen', 'Building', 'Je kiest later tussen meteen bouwen, later bouwen en veel later bouwen.', 'You decide later whether to build at once, build later or build much later.'),
       P('Voorwaarde', 'Condition', 'Een stap is pas no-regret als hij zich in elk scenario terugbetaalt.', 'A step is only no-regret if it pays off in every scenario.'),
     ],
     work: L('Iemand stelt voor nu al een derde trafo te bestellen. Jij vraagt of die trafo ook nodig is als de vraag traag groeit.', 'Someone proposes ordering a third transformer now. You ask whether that transformer is also needed if demand grows slowly.'),
@@ -97,11 +97,11 @@ export default {
     alt: L('Vijf jaar flexkosten die stijgen, met een streep op wat een jaar uitstel oplevert. Vanaf jaar 4 steken de staven erboven uit.', 'Five years of rising flex costs, with a line at what a year of deferral yields. From year 4 the bars rise above it.'),
     draw: {
       hours: [80, 130, 190, 270, 360], available: 200, unit: L('k€', 'k€'), week: L('jaar', 'year'),
-      line: L('waarde van uitstel', 'deferral value'), over: L('flex kost meer', 'flex costs more'),
+      line: L('waarde van uitstel', 'deferral value'), over: L('meer dan uitstel', 'more than deferral'),
     },
     parts: [
       P('De streep', 'The line', 'Een verzwaring van 4 miljoen euro later doen: de waarde van uitstel is 200.000 euro per jaar.', 'Doing a 4 million euro reinforcement later: the deferral value is 200,000 euros a year.'),
-      P('De staven', 'The bars', 'Gekleurd: flex kost meer. Het knelpunt groeit, dus de k€ lopen op.', 'Coloured: flex costs more. The bottleneck grows, so the k€ go up.'),
+      P('De staven', 'The bars', 'Het gekleurde deel kost meer dan uitstel oplevert. De k€ lopen elk jaar op.', 'The coloured part costs more than deferral yields. The k€ go up every year.'),
       P('Omslagjaar', 'Break-even year', 'In jaar 4 kost flex meer dan uitstel oplevert. Dan moet de verzwaring er zijn.', 'In year 4 flex costs more than deferral yields. By then the reinforcement must be there.'),
     ],
     work: L('Vraag in welk jaar de staven boven de streep komen en tel dan de bouwtijd terug. Duurt de aanleg twee jaar, dan start je begin jaar 2.', 'Ask in which year the bars pass the line, then count back the build time. If building takes two years, you start at the beginning of year 2.'),
