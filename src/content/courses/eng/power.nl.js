@@ -677,7 +677,7 @@ export default {
           model: { id: 'eng.power.motors.torque', after: 0 },
           title: 'Koppel en vermogen',
           teach: [
-            'Koppel (torque) en vermogen hangen samen via het toerental: vermogen (kW) = koppel (Nm) × toerental (tpm) / 9.550. Een motor van 15 kW op 1.460 toeren levert zo’n 98 Nm. Een tandwielkast verlaagt het toerental en verhoogt het koppel met dezelfde verhouding, min zijn verliezen.\n\nHoeveel koppel een motor geeft, hangt af van zijn toerental: uit stilstand het aanloopkoppel, onderweg een hoogste waarde en bij het synchrone toerental niets. Een motor die duidelijk langzamer draait dan het toerental op zijn typeplaatje, draagt meer dan zijn nominale belasting.',
+            'Koppel (torque) en vermogen hangen samen via het toerental: vermogen (kW) = koppel (Nm) × toerental (tpm) / 9.550. Een motor van 15 kW op 1.460 toeren levert zo’n 98 Nm. Een tandwielkast verlaagt het toerental en verhoogt het koppel met dezelfde verhouding, min zijn verliezen.\n\nEen motor die duidelijk langzamer draait dan het toerental op zijn typeplaatje, draagt meer dan zijn nominale belasting.',
           ],
           why: [
             'Vermogen is kracht maal snelheid, en bij een draaiende as is dat koppel maal toerental. Een tandwielkast ruilt het ene tegen het andere: draait de uitgaande as langzamer, dan kan hij harder duwen, want er kan geen vermogen bij komen.',

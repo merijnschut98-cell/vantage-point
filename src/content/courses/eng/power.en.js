@@ -675,7 +675,7 @@ export default {
           model: { id: 'eng.power.motors.torque', after: 0 },
           title: 'Torque and power',
           teach: [
-            'Torque and power are linked by speed: power (kW) = torque (Nm) × speed (rpm) / 9,550. A 15 kW motor at 1,460 rpm delivers about 98 Nm. A gearbox lowers the speed and raises the torque by the same ratio, minus its losses.\n\nHow much torque a motor gives depends on its speed: the starting torque from standstill, a highest value on the way up and nothing at synchronous speed. A motor that runs clearly slower than its nameplate speed is carrying more than its rated load.',
+            'Torque and power are linked by speed: power (kW) = torque (Nm) × speed (rpm) / 9,550. A 15 kW motor at 1,460 rpm delivers about 98 Nm. A gearbox lowers the speed and raises the torque by the same ratio, minus its losses.\n\nA motor that runs clearly slower than its nameplate speed is carrying more than its rated load.',
           ],
           why: [
             'Power is force times speed, and for a rotating shaft that is torque times speed. A gearbox swaps one for the other: if the output shaft turns slower, it can push harder, because no power can be added.',

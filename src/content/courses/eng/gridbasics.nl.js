@@ -1398,7 +1398,7 @@ export default {
           q: 'De frequentie van het stroomnet hoort 50 hertz te zijn. In de controlekamer van TenneT zakt ze ineens naar 49,95. Wat past daarbij?',
           options: [
             'In Spanje breekt de zon door boven de grote zonneparken',
-            'In Utrecht wordt een straatkabel te warm door de warmtepompen',
+            'In Utrecht wordt een kabel van het net te warm door warmtepompen',
             'In Polen vallen plotseling twee grote windparken uit',
             'In Europa gaan ’s avonds veel fabrieken tegelijk dicht',
           ],

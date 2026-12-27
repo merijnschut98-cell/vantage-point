@@ -78,7 +78,7 @@ export default {
     by: L('De werkwijze staat onder meer in een gids van het Amerikaanse ministerie van Energie (2020)', 'The method is set out in a US Department of Energy guide (2020), among others'),
     alt: L('Stippen per maand met een rechte lijn erdoor. Een maand na het project ligt onder de lijn; het gat is de besparing.', 'A dot for each month with a straight line through them. A month after the project lies below the line; the gap is the saving.'),
     draw: {
-      months: [[480, 505], [530, 460], [590, 550], [640, 585], [690, 545], [740, 625], [780, 585], [830, 670], [880, 620], [930, 700], [980, 655], [1040, 740]], after: [860, 530], xMax: 1200, yMax: 900,
+      months: [[480, 505], [530, 460], [590, 550], [640, 585], [690, 545], [740, 625], [780, 585], [830, 670], [900, 625], [950, 705], [1000, 660], [1040, 740]], after: [865, 500], xMax: 1200, yMax: 900,
       saving: L('besparing', 'saving'), line: L('baseline', 'baseline'), fixed: L('vast deel', 'fixed part'),
       x: L('productie (ton)', 'production (tonnes)'), y: L('energie (MWh)', 'energy (MWh)'), before: L('maanden vooraf', 'months before'), afterName: L('maand erna', 'month after'),
     },
