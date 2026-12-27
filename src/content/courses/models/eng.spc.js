@@ -67,10 +67,10 @@ export default {
     parts: [
       P('Stem van het proces', 'Voice of the process', 'De bovenste regelgrens en de onderste regelgrens volgen uit de metingen. Daartussen schommelt dit proces vanzelf.', 'The upper control limit and lower control limit follow from the readings. This process naturally swings between them.'),
       P('Stem van de klant (spec)', 'Voice of the customer (spec)', 'LSL en USL zijn de kleinste en grootste maat die de klant accepteert.', 'LSL and USL are the smallest and largest size that the customer accepts.'),
-      P('Het rode punt', 'The red point', 'Dit stuk is te groot voor de klant, terwijl het proces doet wat het altijd doet.', 'This part is too large for the customer, while the process does what it always does.'),
+      P('Het rode punt', 'The red point', 'Dit stuk is te groot voor de klant, terwijl het proces doet wat het altijd doet.', 'This part is too large, while the process does what it always does.'),
       P('Wat dan helpt', 'What helps then', 'Bijstellen na één punt helpt niet. Het proces moet minder schommelen, of verder van USL liggen.', 'Adjusting after one point does not help. The process must swing less or run further from USL.'),
     ],
-    work: L('Een sealmachine blijft bij elke zak binnen de regelgrenzen. Toch is de naad soms te breed voor de klant. Het proces is stabiel, maar niet goed genoeg.', 'A sealing machine stays inside the control limits with every bag. Still the seam is sometimes too wide. The process is stable, but not good enough.'),
+    work: L('Een sealmachine blijft bij elke zak binnen de regelgrenzen. Toch is de naad soms te breed voor de klant. Het proces is stabiel, maar niet goed genoeg.', 'A sealing machine stays inside the control limits with every bag. Still the seam is sometimes too wide. It is stable, but not good enough.'),
     own: true,
   },
 
