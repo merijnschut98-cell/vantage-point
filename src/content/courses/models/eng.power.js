@@ -61,8 +61,8 @@ export default {
       factor: L('arbeidsfactor', 'power factor'),
     },
     parts: [
-      P('kW', 'kW', 'Dit is het werkelijk vermogen. Het doet het werk: motoren draaien, ovens verwarmen.', 'This is the active power. It does the work: turning motors, heating ovens.'),
-      P('kvar', 'kvar', 'Dit is het blindvermogen. Het gaat heen en weer voor de magneetvelden in motoren en transformatoren.', 'This is the reactive power. It goes to and fro for the magnetic fields in motors and transformers.'),
+      P('kW', 'kW', 'Dit is het werkelijk vermogen. Het doet het werk.', 'This is the active power. It does the work.'),
+      P('kvar', 'kvar', 'Dit blindvermogen gaat heen en weer voor de magneetvelden in motoren.', 'This reactive power goes to and fro for the magnetic fields in motors.'),
       P('kVA', 'kVA', 'Dit schijnbaar vermogen moet door de kabel en de transformator. Het is minder dan 80 plus 60.', 'This apparent power goes through the cable and the transformer. It is less than 80 plus 60.'),
       P('Arbeidsfactor', 'Power factor', 'Dat is kW gedeeld door kVA. Hoe lager de staande zijde, hoe dichter bij 1.', 'This is kW divided by kVA. The shorter the upright side, the closer to 1.'),
     ],
@@ -152,7 +152,6 @@ export default {
       P('De gladde golf', 'The smooth wave', 'Zo loopt de stroom bij een gewone verwarming: rustig heen en weer, 50 keer per seconde.', 'This is how current flows into a plain heater: calmly to and fro, 50 times a second.'),
       P('De kleine golven', 'The small waves', 'Dit zijn de harmonischen. De 5e gaat vijf keer zo snel als 50 Hz, de 7e zeven keer.', 'These are the harmonics. The 5th goes five times as fast as 50 Hz, the 7th seven times.'),
       P('Samen', 'Together', 'Tel de drie golven op. Dan krijg je ongeveer de stroom die een regelaar trekt, met twee bulten.', 'Add up the three waves. You get roughly the current a drive draws, with two humps.'),
-      P('De rest', 'The rest', 'Een echte regelaar heeft er nog meer, zoals de 11e en 13e.', 'A real drive has more, such as the 11th and 13th.'),
     ],
     work: L('Een elektricien laat een meting zien van een golf met twee bulten. Jij vraagt welke regelaars op die kabel zitten, en of ze een smoorspoel hebben die de golf gladder maakt.', 'An electrician shows a measurement of a wave with two humps. You ask which drives are on that cable, and whether they have a choke that makes the wave smoother.'),
   },

@@ -111,7 +111,7 @@ export function duration(m, L) {
   // how long: from the left to where the curve crosses the limit
   const y = Y(limit) + 14;
   out.push(line(x0, y, cross, y, 'mc-axis'), line(cross, Y(limit), cross, y + 6, 'mc-axis'), arrow(x0, y, -1, 0, 'mc-head-m'), arrow(cross, y, 1, 0, 'mc-head-m'));
-  out.push(...bold(x0 + 8, y + 40, L(m.long), { anchor: 'start', width: 120 }));
+  out.push(...bold(x0 + 8, y + 58, L(m.long), { anchor: 'start', width: 120 }));
   out.push(...small(2, 14, `${L(m.y)} ↑`, { anchor: 'start', width: 200, cls: 'mc-m' }));
   out.push(...small(x1, y0 + 20, `${L(m.x)} →`, { anchor: 'end', width: 280, cls: 'mc-m' }));
   return [out, y0 + 34];
