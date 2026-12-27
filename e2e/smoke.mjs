@@ -111,6 +111,8 @@ const FAKE_SDK = `
       }
       if (req.output_config.format.schema.properties.reply) {
         window.__partnerReqs = (window.__partnerReqs || 0) + 1;
+        window.__partnerBodies = [...(window.__partnerBodies || []), JSON.stringify(req.messages)];
+        if (window.__partnerFail > 0) { window.__partnerFail -= 1; throw new APIError('nee'); }
         return { stop_reason: 'end_turn', content: [{ type: 'text', text: JSON.stringify({ reply: 'Leuk! En hoe was dat?', end_conversation: false }) }] };
       }
       window.__coachReq = req;
@@ -1671,26 +1673,111 @@ await step('quitting mid-round stays home', async () => {
   if (screen !== 'home') throw new Error(`ended on ${screen}`);
 });
 
-await step('live conversation: 4 turns then feedback with dialogue', async () => {
+// The live conversation is a deck: one card per line of the other person (ui/conversation.js). Only the card on top can
+// be tapped; the next one comes by itself after a send with a finger or a mouse, else by the small arrow.
+const TALK = '.screen.convo .reel-card:not([aria-hidden])';
+const talkCards = () => page.locator('.screen.convo .reel-card').count();
+const talkTop = () => page.evaluate(() => [...document.querySelectorAll('.screen.convo .reel-card')].findIndex((c) => !c.hasAttribute('aria-hidden')));
+const onTop = (n) => page.waitForFunction((i) => [...document.querySelectorAll('.screen.convo .reel-card')].findIndex((c) => !c.hasAttribute('aria-hidden')) === i, n, { timeout: 10000 });
+const openTalk = async () => {
   await page.goto(BASE);
   await page.locator('.convo-card:not(.target-card)').click();
-  await page.getByRole('button', { name: 'Start' }).click();
-  for (let i = 0; i < 4; i++) {
-    const mic = page.getByRole('button', { name: /Tik en praat/ });
-    await mic.waitFor({ timeout: 15000 });
-    await mic.click();
-    await page.waitForTimeout(1100);
-    if (i === 0) await shot('10-convo');
-    await page.getByRole('button', { name: /Verstuur/ }).click();
-  }
-  await page.locator('.chat-controls .btn-primary', { hasText: 'Afronden' }).waitFor({ timeout: 15000 });
+  await page.locator(`${TALK} .talk-start`).click();
+};
+const speakTurn = async ({ key = false } = {}) => {
+  const mic = page.locator(`${TALK} .mic`);
+  await mic.waitFor({ timeout: 15000 });
+  await page.waitForTimeout(100);
+  await mic.click();
+  await page.waitForTimeout(1100);
+  if (key) { await mic.focus(); await page.keyboard.press('Enter'); } else await mic.click();
+};
+
+await step('live conversation: four turns as cards, then feedback with the dialogue', async () => {
+  await openTalk();
+  await page.evaluate(() => { window.__partnerReqs = 0; });
+  // 1: by hand, the card turns to his words and the next line comes by itself
+  await page.locator(`${TALK} .mic`).waitFor({ timeout: 15000 });
+  if ((await talkTop()) !== 1) throw new Error('the first line is not on card 1');
+  await page.locator(`${TALK} .mic`).click();
+  if ((await page.locator(`${TALK}[data-no-swipe]`).count()) !== 1) throw new Error('a running take can be swiped away');
+  await page.waitForTimeout(1100);
+  await shot('10-convo');
+  await page.locator(`${TALK} .mic`).click();
+  await page.locator(`${TALK} .fc-back`).waitFor();
+  if (!(await page.locator(`${TALK} .fc-back .fc-wrote`).textContent()).includes('bridge')) throw new Error('his words are not on the back');
+  await page.waitForTimeout(900);
+  await shot('10-convo-turned');
+  await onTop(2);
+  // 2: with the keyboard it stays until the arrow
+  await speakTurn({ key: true });
+  await page.locator(`${TALK} .talk-after`).getByText('Veeg verder', { exact: false }).waitFor({ timeout: 8000 });
+  await page.waitForTimeout(3000);
+  if ((await talkTop()) !== 2) throw new Error('the next card came by itself after a key');
+  await page.locator(`${TALK} .reel-next`).click();
+  await onTop(3);
+  // 3: back to read, and on again
+  await page.locator(`${TALK} .reel-prev`).click();
+  await onTop(2);
+  if (!(await page.locator(`${TALK} .fc-back .fc-q`).textContent()).includes('Leuk')) throw new Error('the earlier line is not to be read back');
+  await page.waitForTimeout(900);
+  await page.locator(`${TALK} .reel-next`).click();
+  await onTop(3);
+  await speakTurn();
+  await onTop(4);
+  // 4: the last turn; the closing line has no microphone
+  await speakTurn();
+  await onTop(5);
+  await page.locator(`${TALK} .talk-finish`).waitFor({ timeout: 15000 });
+  if (await page.locator(`${TALK} .mic`).count()) throw new Error('a fifth turn');
+  if ((await talkCards()) !== 6) throw new Error(`cards: ${await talkCards()}`);
+  await page.waitForTimeout(900);
   await shot('11-convo-end');
-  await page.locator('.chat-controls .btn-primary', { hasText: 'Afronden' }).click();
+  await page.locator(`${TALK} .talk-finish`).click();
   await seeCard(page, '.coach-card .scores', { timeout: 5000 });
   const req = await page.evaluate(() => window.__coachReq);
   if (!/Them: /.test(req.messages[0].content) || !/Him: /.test(req.messages[0].content)) throw new Error('dialogue missing in coach request');
   const n = await page.evaluate(() => window.__partnerReqs);
   if (n !== 4) throw new Error(`partner called ${n} times`);
+});
+
+await step('live conversation: typed, a failed coach call asks again, closed early stores nothing', async () => {
+  await page.goto(BASE);
+  await page.locator('.convo-card:not(.target-card)').click();
+  const rounds = () => page.evaluate(() => (JSON.parse(localStorage.getItem('spraakwater:v1')).history || []).length);
+  const before = await rounds();
+  await page.locator(`${TALK} .segmented button`).nth(1).click();
+  await page.locator(`${TALK} .talk-start`).click();
+  await page.locator(`${TALK} .type-input`).waitFor({ timeout: 15000 });
+  await page.evaluate(() => { window.__partnerFail = 1; window.__partnerBodies = []; });
+  await page.locator(`${TALK} .type-input`).fill('Ik had een <b>drukke</b> week met een workshop.');
+  await shot('10-convo-typing');
+  await page.locator(`${TALK} .talk-send`).click();
+  await page.locator(`${TALK} .talk-retry`).waitFor({ timeout: 8000 });
+  await page.waitForTimeout(900);
+  await shot('10-convo-failed');
+  if (await page.locator('.screen.convo .fc-wrote b').count()) throw new Error('his text became markup');
+  await page.locator(`${TALK} .talk-retry`).click();
+  await page.locator(`${TALK} .talk-after`).getByText('Veeg verder', { exact: false }).waitFor({ timeout: 8000 });
+  const bodies = await page.evaluate(() => window.__partnerBodies);
+  if (bodies.length !== 2 || bodies[0] !== bodies[1]) throw new Error('the second try sent something else');
+  await page.locator(`${TALK} .reel-next`).click();
+  await onTop(2);
+  await page.locator(`${TALK} .type-input`).waitFor({ timeout: 8000 });
+  await page.getByRole('button', { name: 'Sluiten' }).click();
+  await page.locator('.convo-card:not(.target-card)').waitFor();
+  if ((await rounds()) !== before) throw new Error('a closed conversation was stored');
+});
+
+await step('live conversation: the phone back asks once during a take', async () => {
+  await openTalk();
+  await page.locator(`${TALK} .mic`).click();
+  await page.evaluate(() => history.back());
+  await page.locator('.screen.convo .rec-leave:not([hidden])').waitFor({ timeout: 5000 });
+  if ((await page.evaluate(() => document.getElementById('app').dataset.screen)) !== 'conversation') throw new Error('left at the first back');
+  await shot('10-convo-back');
+  await page.evaluate(() => history.back());
+  await page.locator('.convo-card:not(.target-card)').waitFor({ timeout: 5000 });
 });
 
 group('drills 1');
@@ -1760,16 +1847,13 @@ await step('targeted practice without key falls back to the weekly focus', async
 });
 
 await step('finish while recording keeps the last answer', async () => {
-  await page.goto(BASE);
-  await page.locator('.convo-card:not(.target-card)').click();
-  await page.getByRole('button', { name: 'Start' }).click();
-  const mic = page.getByRole('button', { name: /Tik en praat/ });
+  await openTalk();
+  await speakTurn();
+  await onTop(2);
+  const mic = page.locator(`${TALK} .mic`);
   await mic.waitFor({ timeout: 15000 });
   await mic.click(); await page.waitForTimeout(1100);
-  await page.getByRole('button', { name: /Verstuur/ }).click();
-  await mic.waitFor({ timeout: 15000 });
-  await mic.click(); await page.waitForTimeout(1100);
-  await page.locator('.chat-controls .btn-ghost', { hasText: 'Afronden' }).click();
+  await page.locator(`${TALK} .talk-finish`).click();
   await seeCard(page, '.coach-card .scores', { timeout: 8000 });
   const req = await page.evaluate(() => window.__coachReq);
   const hims = (req.messages[0].content.match(/^Him: /gm) || []).length;
