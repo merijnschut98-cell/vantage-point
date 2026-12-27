@@ -1456,6 +1456,7 @@ export default {
       },
         {
         id: 'see',
+        model: { id: 'eng.lines.errors.see', after: 0 },
         title: 'Poka-yoke in practice',
         teach: [
           'Once you know it, you see poka-yoke everywhere. A plug that only fits one way. A part with a notch and a holder with a matching pin. Pick-to-light: a lamp lights up at the right bin, and a sensor checks that the operator’s hand went into that bin.\n\nAt home: a car that only starts with the brake pressed, or a diesel nozzle too wide for the filler neck of a petrol car.',
@@ -1994,6 +1995,7 @@ export default {
       },
         {
         id: 'escapes',
+        model: { id: 'eng.lines.detection.escapes', after: 0 },
         title: 'Escapes and the red rabbit',
         teach: [
           'Measure the result in escapes: defects that reach the customer, in ppm. Escapes = defects made × share missed. 1,000 ppm made with 99.9% caught gives 1 ppm out; with 85% caught by eye, 150 ppm.\n\nA check only counts while it still works. A red rabbit is a known bad reference part, often painted red, run through the check at the start of every shift. If the check accepts it, the check has failed.',
@@ -2041,11 +2043,11 @@ export default {
       said: 'What quality engineers say: “Did the red rabbit run this morning?” If nobody knows, the poka-yoke may not be checking anything.',
       recall: [
         {
-          hint: 'A customer only gets a faulty product when two things go wrong one after the other. Which two?',
-          q: 'You want to estimate how many faulty products will reach the customer unnoticed. Which two things does that number depend on?',
-          options: ['How many errors you make and how serious they are', 'How much you check and how fast that goes', 'How many errors you make and how many the check misses', 'How many errors the check finds and how many you repair'],
-          answer: 'How many errors you make and how many the check misses',
-          why: 'If you make 100 faulty products and the check misses 10, the customer gets 10. The number of errors found only means something if you also know how many there were. How serious an error is decides which you tackle first, not how many slip through. Such errors are called escapes.',
+          hint: 'Take a round number, such as 100 faults last month, and work out what reaches the customer.',
+          q: 'Because of a worn fixture, a line makes twice as many faulty products this month as last month. The check still catches 90 percent of them. What does the customer get now, compared with last month?',
+          options: ['Just as many faulty products, because the check works just as well as before', 'Ten percent more faulty products, because that share slips through', 'Twice as many faulty products, because the same share slips through', 'Four times as many faulty products, as the missed share doubles too'],
+          answer: 'Twice as many faulty products, because the same share slips through',
+          why: 'Out of every ten faults, one slips through. If there were 100 last month, the customer got 10. Now there are 200 and he gets 20. A check holds back a fixed share, not a fixed number. If you want fewer faults at the customer, replace the fixture as well. Faults that reach the customer are called escapes.',
         },
         {
           q: 'At the end of a shift a check passes a deliberately bad part (red rabbit). Nobody knows how long it has been failing. The fault can still be measured. What do you do with parts since the last good test?',
@@ -2913,6 +2915,7 @@ export default {
       },
         {
         id: 'scan',
+        model: { id: 'eng.lines.plc.scan', after: 0 },
         title: 'The scan cycle',
         teach: [
           'The PLC works in a scan cycle: read all inputs, run the program from top to bottom, write all outputs, and start again. One scan typically takes from a few to some tens of milliseconds, fast enough for most machines.\n\nThe program is often written as a ladder diagram, which looks like an electrical drawing with rungs, or as structured text. The standard IEC 61131-3 defines these languages, so programs from different brands look alike, although each brand keeps its own software.',
@@ -2991,10 +2994,10 @@ export default {
           why: 'Sensors give inputs, actuators take outputs, the HMI shows it and an interlock holds the next step back.',
         },
         {
-          q: 'The controller of a machine (PLC) keeps going round the same loop, the scan cycle. Put that loop in order, starting from the inputs.',
+          q: 'A part arrives at a station, and the clamp has to close. Put in order what happens, from the moment the part is in place.',
           kind: 'order',
-          items: ['Read all inputs', 'Run the program from top to bottom', 'Write all outputs', 'Start again'],
-          why: 'The controller can only decide something once it knows what the sensors see now. Then the program works out what must happen, and only then do motors and valves switch on or off. This loop takes milliseconds, so it seems to be watching all the time.',
+          items: ['The sensor sees the part and gives a signal', 'The PLC reads that signal on an input', 'The program decides that the clamp may close', 'The PLC switches on the output for the clamp', 'The cylinder pushes the clamp shut'],
+          why: 'The PLC, the controller, can only decide after reading the signal, and the clamp only moves once the output is on. If the clamp stays open, go through this list: at which step does it stop?',
         },
       ],
       situation: {
@@ -3086,6 +3089,7 @@ export default {
       },
         {
         id: 'pl',
+        model: { id: 'eng.lines.safety.pl', after: 0 },
         title: 'Performance levels',
         teach: [
           'A safety function is what the safety system does, such as “door opens, robot stops”. ISO 13849-1 sets how reliable it must be, as a performance level from PL a (lowest) to PL e (highest).\n\nThe risk assessment sets the required level from three questions: how severe is the injury, how often is someone exposed, and can they get out of the way? To reach that level, the safety function runs on a safety relay or safety PLC, built and tested for it, not on the normal PLC.',
@@ -3095,12 +3099,6 @@ export default {
         ],
         simpler: [
           'Think of an earthquake building code. A hospital in a quake zone must withstand far more than a garden shed, because the harm is higher and people cannot easily leave. The required strength follows the risk.',
-        ],
-        pictures: [
-          {
-            id: 'eng.lines.safety.level',
-            alt: 'Three questions set the performance level: severity, exposure and getting away.',
-          },
         ],
         example: {
           kind: 'worked',
@@ -3628,6 +3626,7 @@ export default {
       },
         {
         id: 'quality',
+        model: { id: 'eng.lines.autobasics.quality', after: 0 },
         title: 'Quality and the integrator',
         teach: [
           'Quality: a machine repeats the same motion every time, so quality gets steadier, but only if the incoming parts are steady too.\n\nThe cell itself is usually built by an integrator: the company that designs, builds and programs the complete cell, with a robot from a robot maker plus grippers, guarding, conveyors and software. Ask early who that will be, and who maintains the cell afterwards.',
