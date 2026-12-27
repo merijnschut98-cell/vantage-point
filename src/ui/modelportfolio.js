@@ -215,7 +215,7 @@ export function boardpage(m, L) {
   out.push(rect(2, 34, 268, 318, 'mc-gap', 4), rect(2, 34, 268, 318, 'mc-frame', 4));
   out.push(rect(12, 44, 248, 58, 'mc-node-on'), ...text(136, 73, L(m.decision), { width: 236, cls: 'mc-b mc-on' }));
   const row = (y, label) => [...text(16, y, L(label), { width: 240, anchor: 'start', cls: 'mc-b' }), line(16, y + 17, 232, y + 17, 'mc-rule')];
-  out.push(...row(122, m.why), ...text(16, 162, L(m.options), { width: 240, anchor: 'start', cls: 'mc-b' }));
+  out.push(...row(122, m.why), ...text(16, 162, L(m.choices), { width: 240, anchor: 'start', cls: 'mc-b' }));
   for (let i = 0; i < 3; i++) {
     const x = 16 + i * 80;
     out.push(rect(x, 176, 72, 58, 'mc-cell', 4), ...[192, 205, 218].map((y) => line(x + 10, y, x + 62, y, 'mc-rule')));

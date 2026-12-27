@@ -196,7 +196,7 @@ export default {
     alt: L('Een A4 met bovenaan in kleur het gevraagde besluit, daaronder waarom nu, drie opties, het advies en de gevolgen van niet beslissen. Erachter een bijlage.', 'A page with the decision asked for in colour at the top, then why now, three options, the advice and the effect of not deciding. An appendix behind it.'),
     draw: {
       appendix: L('bijlage', 'appendix'), decision: L('het besluit dat je nodig hebt', 'the decision you need'),
-      why: L('waarom nu', 'why now'), options: L('twee of drie opties', 'two or three options'),
+      why: L('waarom nu', 'why now'), choices: L('twee of drie opties', 'two or three options'),
       recommend: L('jouw advies', 'your recommendation'), nothing: L('als ze niet beslissen', 'if they do not decide'),
     },
     parts: [
