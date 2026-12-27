@@ -2043,9 +2043,9 @@ export default {
         {
           q: 'Last night a station was about to get too full. The grid operator had agreed with customers that they would use less in return for payment. Still the station went over its limit. What could have gone wrong? Choose all the correct answers.',
           kind: 'all',
-          options: ['Too little reduction had been bought, because the forecast was too low', 'The customers got their money later than promised', 'It got busier than expected, and the team did not adjust', 'More reduction had been bought than was needed', 'A customer delivered less than it had promised'],
-          answers: ['Too little reduction had been bought, because the forecast was too low', 'It got busier than expected, and the team did not adjust', 'A customer delivered less than it had promised'],
-          why: 'If the forecast is too low, you agree with too few customers that they will use less. If it gets busier on the day itself, the team has to see that and adjust. And if a customer does not deliver, a gap remains. Buying too much costs money, and paying late is annoying, but neither makes the station too full.',
+          options: ['Too few customers had been asked, because the forecast was too low', 'The customers got their money later than promised', 'It got busier than expected, and the team did not adjust', 'More customers had been asked than were needed', 'A customer delivered less than it had promised'],
+          answers: ['Too few customers had been asked, because the forecast was too low', 'It got busier than expected, and the team did not adjust', 'A customer delivered less than it had promised'],
+          why: 'If the forecast is too low, you agree with too few customers that they will use less. If it gets busier on the day itself, the team has to see that and adjust. And if a customer does not deliver, a gap remains. Asking too many customers costs money, and paying late is annoying, but neither makes the station too full.',
         },
       ],
       practice: [
