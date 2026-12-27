@@ -1333,13 +1333,13 @@ export default {
           "why": "Power Query remembers each step you take, such as removing empty rows. At the next refresh it does so again by itself. DAX comes afterwards: it calculates with data that are already in and tidy. The gateway only carries data from the company network to the cloud."
         },
         {
-          "q": "You set up a star schema for deliveries to customers, with a row per delivery in the fact table. Which data go in that row? Select all that apply.",
+          "q": "You set up a star schema for deliveries to customers. Each delivery gets a row in the fact table, in the middle. Which data go in that row? Select all that apply.",
           "kind": "all",
           "options": [
             "How many boxes were delivered",
             "Which town the customer is in",
             "How many minutes late the delivery was",
-            "How many litres fit in a box of this product",
+            "How many litres fit in a box of the product",
             "What the product is called"
           ],
           "answers": [
@@ -2235,7 +2235,7 @@ export default {
         },
         {
           "hint": "Watch the order. What has already happened to the readings at the moment they are stored?",
-          "q": "A platform collects temperature readings every night. First it throws away values above 100 °C as measuring errors, then it stores the rest. A year later those values turn out to be real, but the source no longer has them. What would have prevented this?",
+          "q": "A data platform collects temperature readings every night. First it throws away values above 100 °C as measuring errors, then it stores the rest. A year later those values turn out to be real, but the source no longer has them. What would have prevented this?",
           "options": [
             "Collecting the readings by the hour instead of by the night",
             "Cleaning the readings in the source, before they are collected",

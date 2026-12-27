@@ -2165,7 +2165,7 @@ export default {
             "De stops waarbij de reden niet is ingevuld",
             "De stops van een uitzendkracht die niet in de operatortabel staat",
             "De oudste stops, want een JOIN toont hooguit 1.000 rijen",
-            "De stops van operators met meer stops, want die worden samen één rij"
+            "De stops van operators met meerdere stops, want die worden samen één rij"
           ],
           "answer": "De stops van een uitzendkracht die niet in de operatortabel staat",
           "why": "Een gewone JOIN zoekt bij elke stop de operator met hetzelfde personeelsnummer. Staat die niet in de operatortabel, dan valt de stop zonder melding weg. Een lege reden maakt niet uit, want daar kijkt deze koppeling niet naar. Met een LEFT JOIN blijven zulke stops staan, met een leeg veld, en zie je wat er ontbreekt."
@@ -3539,7 +3539,7 @@ export default {
             "Klopt: hoe groter de sprong in het nummer, hoe meer er kan breken",
             "Valt mee: er komen nieuwe functies bij en het oude blijft werken",
             "Valt mee: er zijn fouten hersteld en het oude hoort te blijven werken",
-            "Klopt: zo’n sprong betekent dat het programma opnieuw is gebouwd"
+            "Klopt: zo’n sprong betekent dat het programma vanaf nul is herschreven"
           ],
           "answer": "Valt mee: er zijn fouten hersteld en het oude hoort te blijven werken",
           "why": "Alleen het laatste getal verandert, en dat staat voor foutherstel (een patch). Vijftien keer foutherstel is nog steeds foutherstel. Nieuwe functies zie je aan het middelste getal, zoals bij 3.3.0, en wijzigingen die iets kunnen breken aan het eerste, zoals bij 4.0.0. Lees toch de lijst met wijzigingen, want niet elke leverancier houdt zich eraan."

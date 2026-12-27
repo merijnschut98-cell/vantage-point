@@ -3537,11 +3537,11 @@ export default {
           "q": "Your production system runs on version 3.2.4. The supplier offers 3.2.19 and numbers by MAJOR.MINOR.PATCH. A colleague is alarmed: fifteen versions at once, that is bound to break our interfaces. What do you say?",
           "options": [
             "True: the bigger the jump in the number, the more can break",
-            "Not so bad: new features are added and what you have keeps working",
-            "Not so bad: faults were repaired and what you have should keep working",
-            "True: after such a jump the program has been written from scratch"
+            "It’s not that bad: new features are added and what you have keeps working",
+            "It’s not that bad: bugs were fixed and what you have should keep working",
+            "True: a jump like that means the program has been rewritten from scratch"
           ],
-          "answer": "Not so bad: faults were repaired and what you have should keep working",
+          "answer": "It’s not that bad: bugs were fixed and what you have should keep working",
           "why": "Only the last number changes, and that stands for bug fixes (a patch). Fifteen rounds of bug fixes are still bug fixes. New features show in the middle number, as in 3.3.0, and changes that can break something in the first, as in 4.0.0. Still read the list of changes, because not every supplier sticks to it."
         },
         {

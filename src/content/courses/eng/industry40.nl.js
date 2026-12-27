@@ -1339,7 +1339,7 @@ export default {
             "Hoeveel dozen er zijn geleverd",
             "In welke plaats de klant zit",
             "Hoeveel minuten de levering te laat was",
-            "Hoeveel liter er in een doos van dit product gaat",
+            "Hoeveel liter er in een doos van het product gaat",
             "Hoe het product heet"
           ],
           "answers": [
@@ -2235,7 +2235,7 @@ export default {
         },
         {
           "hint": "Let op de volgorde. Wat is er al met de metingen gebeurd op het moment dat ze worden opgeslagen?",
-          "q": "Een platform haalt elke nacht temperatuurmetingen op. Eerst gooit het waarden boven 100 °C weg als meetfout, daarna slaat het de rest op. Een jaar later blijken die waarden echt te zijn, maar de bron heeft ze niet meer. Wat had dit voorkomen?",
+          "q": "Een dataplatform haalt elke nacht temperatuurmetingen op. Eerst gooit het waarden boven 100 °C weg als meetfout, daarna slaat het de rest op. Een jaar later blijken die waarden echt te zijn, maar de bron heeft ze niet meer. Wat had dit voorkomen?",
           "options": [
             "De metingen per uur ophalen in plaats van per nacht",
             "De metingen al in de bron opschonen, vóór het ophalen",
