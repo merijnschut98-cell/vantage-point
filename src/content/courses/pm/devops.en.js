@@ -22,6 +22,7 @@ export default {
       parts: [
         {
           id: 'wall',
+          model: { id: 'pm.devops.pipeline.wall', after: 0 },
           title: 'Why DevOps exists',
           teach: [
             'IT used to have two camps. Developers (development) built new software; operators (operations) kept the systems running. One side wanted fast change, the other wanted calm. Code was “thrown over the wall”.\n\nDevOps is the way of working that removes that wall: one team is responsible for building and running, and automates everything that recurs. The word appeared around 2009, when Patrick Debois organised the first DevOpsDays in Ghent, Belgium.',
@@ -307,6 +308,7 @@ export default {
         },
         {
           id: 'debate',
+          model: { id: 'pm.devops.tests.debate', after: 0 },
           title: 'What experts argue about',
           teach: [
             'What experts argue about: is the pyramid still the right shape? Some argue for more integration tests, because most faults sit between systems. The direction stays the same: many fast tests, few slow ones.\n\nA sharp question for a supplier: “How long do your automated tests take, and which parts do you still test by hand?” If the answer is “we test everything by hand in the acceptance week”, you know where the delay is.',
@@ -389,13 +391,13 @@ export default {
             'With a fixed test week a change waits until that week begins',
             'Professionals disagree about how many tests you need between systems',
             'A test that sometimes fails for no reason you simply run again',
-            'It is wise to have few slow tests and many fast ones',
+            'If a small, fast test finds the same fault as a slow one, you choose the small one',
             'With more tests of the whole system you get a result sooner',
           ],
           answers: [
             'With a fixed test week a change waits until that week begins',
             'Professionals disagree about how many tests you need between systems',
-            'It is wise to have few slow tests and many fast ones',
+            'If a small, fast test finds the same fault as a slow one, you choose the small one',
           ],
           why: 'If a change is ready on day 2, it lies still until the test week. Some professionals mainly want to test the handover between systems, others mainly small pieces. They agree on one thing: few slow tests. A test that sometimes fails should be repaired.',
         },
@@ -503,6 +505,7 @@ export default {
         },
         {
           id: 'trunk',
+          model: { id: 'pm.devops.trunk.trunk', after: 0 },
           title: 'Trunk-based development',
           teach: [
             'Trunk-based development goes a step further: branches live a few hours to a day at most. DORA, the research programme behind the State of DevOps reports, lists as signs: three or fewer active branches, merging at least daily, and no code freeze (a period in which nobody may add code).\n\nThe opposite is feature branches that live for weeks, followed by an integration phase. DORA links those to lower performance.',
@@ -732,6 +735,7 @@ export default {
         },
         {
           id: 'window',
+          model: { id: 'pm.devops.cdflow.window', after: 0 },
           title: 'The maintenance window',
           teach: [
             'In a factory continuous deployment rarely fits everywhere. Software that controls a machine, such as PLC code (the programmable controller in a machine) or SCADA (the system with which operators monitor and operate a plant), you preferably don’t update during a production run, even if the PLC allows changes while running.\n\nThere you work with a maintenance window: an agreed moment, for example at a shift handover or planned stop, when an update is allowed. Continuous delivery is still possible: the version is ready, tested, and waits for the window.',
@@ -936,7 +940,7 @@ export default {
     },
     {
       id: 'pm.devops.fourkeys',
-      gist: 'DORA measures four keys: deployment frequency and lead time for speed, change fail rate and recovery time for stability, and the best teams have both.',
+      gist: 'DORA is known for four keys: two for speed, two for stability. In the best teams they go together. Since 2024 DORA counts five metrics.',
       title: 'DORA: the four key metrics',
       pre: [
         {
@@ -988,7 +992,7 @@ export default {
           id: 'stable',
           title: 'Two keys for stability',
           teach: [
-            'Two metrics are about stability. Change fail rate: the share of deployments that need immediate intervention, for example rolling back or an urgent fix.\n\nFailed deployment recovery time: how long it takes to recover when a deployment goes wrong. Until 2023 this metric was called MTTR (mean time to restore); DORA then narrowed it to failures caused by the team’s own change, not by, say, a power cut in the data centre. Newer reports count recovery time under throughput.',
+            'Two metrics are about stability. Change fail rate: the share of deployments that need immediate intervention, for example rolling back or an urgent fix.\n\nFailed deployment recovery time: how long it takes to recover when a deployment goes wrong. Until 2023 this metric was called MTTR (mean time to restore); DORA then narrowed it to failures caused by the team’s own change, not by, say, a power cut in the data centre. Since 2024 DORA groups recovery time differently; you see that in the next step.',
           ],
           why: [
             'A fast delivery is worth little if it often breaks or stays broken long. The fail rate counts how often it goes wrong, the recovery time how long it takes before it works again.',
@@ -1003,21 +1007,19 @@ export default {
         },
         {
           id: 'together',
+          model: { id: 'pm.devops.fourkeys.together', after: 1 },
           title: 'The four keys together',
           teach: [
             'Together they are often called the four keys. The core of DORA: the best teams score well on all four. Speed and stability are not a trade-off but go together, because small changes are easier to test and to recover.\n\nFor you as a Lean consultant: lead time resembles lead time in a value stream, and change fail rate resembles first pass yield, the share that is right first time, but reversed.',
+            'Since 2024 DORA counts five metrics, in two other groups. Throughput is about how fast a change goes live. Recovery time now belongs there. Instability is about extra work caused by a deployment: the change fail rate, and as a new metric the rework rate. That is the share of deployments that were unplanned, to fix a fault.\n\nDoes an IT team show four keys, with recovery time under stability? Then it uses the grouping from before 2024. The metrics themselves are still useful.',
           ],
           why: [
             'A small change is easy to test and to roll back, so little goes wrong and recovery is fast. That is why speed and stability reinforce each other.',
+            'A repair is also a change that has to go live. So recovery time mainly shows how fast a team gets something live. And change fail rate and rework rate belong together: both count extra work after a deployment.',
           ],
           simpler: [
             'Think of a cargo ship that sails often with small loads: each load is checked quickly and little is lost if something is damaged. A huge load that rarely sails is slow, and much is gone if it is damaged.',
-          ],
-          pictures: [
-            {
-              id: 'pm.devops.fourkeys.keys',
-              alt: 'The four keys in two groups: speed with deployment frequency and change lead time, stability with change fail rate and failed deployment recovery time.',
-            },
+            'Think of a baker who counts how fast a cake is ready, also when he makes a failed cake again. That is throughput. How many cakes he has to redo is instability.',
           ],
           ask: [
             'r3',
@@ -1077,7 +1079,7 @@ export default {
           why: 'Before Wednesday it is about choosing and planning; that differs per company and is hard to measure. From saving (the commit) a system records the time. So you see how fast finished work reaches the customer. This is called change lead time.',
         },
         {
-          q: 'DORA, a big study of software teams, measures how fast teams deliver new versions and how stable that is. Which two figures show how stable it is?',
+          q: 'An IT team shows you the four keys of DORA, a big study of software teams. Two figures are listed under “speed” and two under “stability”. Which two are under stability?',
           options: [
             'How often a new version comes, and how long a change is on its way',
             'How often a new version goes wrong, and how fast that is repaired',
@@ -1085,7 +1087,7 @@ export default {
             'How many users call, and how fast they get an answer',
           ],
           answer: 'How often a new version goes wrong, and how fast that is repaired',
-          why: 'Both are about what happens when a new version goes wrong: how often, and how long the user is bothered by it. How often you deliver and how long a change is on its way say something about speed.',
+          why: 'Both are about what happens when a new version goes wrong: how often, and how long the user is bothered by it. How often you deliver and how long a change is on its way say something about speed. This is the well-known grouping. Since 2024 DORA has put recovery time in another group.',
         },
         {
           q: 'A director says: “If we bring out a new version more often, more will surely break.” What did DORA, a big study of software teams, find about that?',
@@ -1177,7 +1179,7 @@ export default {
         },
         {
           term: 'Failed deployment recovery time',
-          def: 'How long it takes to recover from a deployment that went wrong. Called MTTR until 2023.',
+          def: 'How long it takes to recover from a deployment that went wrong. Called MTTR until 2023. DORA has counted it under throughput since 2024, before that under stability.',
         },
         {
           term: 'Production',
@@ -1734,9 +1736,10 @@ export default {
         },
         {
           id: 'jcurve',
+          model: { id: 'pm.devops.metricsuse.jcurve', after: 0 },
           title: 'The J-curve',
           teach: [
-            'Don’t expect a straight line up. DORA describes the J-curve: with a change, such as automating tests, the numbers first get worse, because the team is learning and clearing old work. Only after that do they rise.\n\nThat matters for a board’s expectations. Whoever stops after three months because things got worse often stops right in the dip.',
+            'Don’t expect a straight line up. DORA describes the J-curve. With a change, such as automating tests, there are sometimes some quick wins first. Then the numbers get worse, because the team is learning and clearing old work. Only later do they really rise.\n\nThat matters for a board’s expectations. Whoever stops after three months because things got worse often stops right in the dip. But not every fall is such a dip. Check whether the work behind it moves forward, and agree beforehand when you will look again.',
           ],
           why: [
             'A new way of working first costs time and attention while the old work carries on. That is why performance dips before it rises. Stop in the dip and you have paid the cost without the gain.',
@@ -1792,16 +1795,16 @@ export default {
           why: 'You cannot improve a figure directly, any more than your weight on the scales. You can improve the habits behind it: automating tests, delivering small pieces. DORA calls such practices capabilities. An extra tester still works by hand, and a target or a meeting does not change the work.',
         },
         {
-          q: 'A team has been automating its tests for three months. It now delivers new versions less often than before. Management wants to stop. What is your best answer?',
-          hint: 'Three months is just one point on a line. Ask what each option says about the months after it.',
+          q: 'A team has been automating its tests for three months and now delivers less often than before. Management asks: “Is this a normal dip, or does it not work?” What do you look at?',
+          hint: 'Look for something that should already move forward during the dip.',
           options: [
-            '“Let us pause until the old pace is back, and then go on.”',
-            '“Delivery will not get faster, but we get quality in return.”',
-            '“A dip is normal: the learning takes time now and pays off later.”',
-            '“We are measuring wrong, because automating tests makes a team faster.”',
+            'Whether the team now delivers more often',
+            'Whether the team still believes in automating',
+            'Whether there are more automated tests each month',
+            'Whether other teams also fell at the start',
           ],
-          answer: '“A dip is normal: the learning takes time now and pays off later.”',
-          why: 'Making tests takes time that first comes out of the ordinary work. Only when there are enough does delivery speed up. That dip before the rise is called the J-curve. Do agree when you want to see improvement, because a dip can also simply be a failure.',
+          answer: 'Whether there are more automated tests each month',
+          why: 'In a dip, time goes into learning and building, and you should see that back. If tests are added, the team is building towards the rise. If that stands still, waiting does not help. Delivering more often only comes after the dip. Belief, or a fall elsewhere, does not tell you whether this team is moving forward.',
         },
         {
           q: 'A team put 3 new versions live per month, of which 5% went wrong. Now it is 15 per month, of which 20% goes wrong. The manager is happy with the speed. What is your conclusion?',
@@ -1832,7 +1835,7 @@ export default {
             ],
             [
               'J-curve',
-              'After a change things first get worse and then better',
+              'After a change comes a dip, and after that the figure rises',
             ],
           ],
           why: 'Two of them are pitfalls: your figure rises, or one step gets faster, but the customer notices nothing. The last warns you not to stop too early. The first is what you can really work on, and then the figure follows.',
@@ -1893,7 +1896,7 @@ export default {
         },
         {
           term: 'J-curve',
-          def: 'Pattern in a change: the numbers first get worse while the team learns, and only then better.',
+          def: 'Pattern in a change: after sometimes a few quick wins the numbers get worse while the team learns, and only then really better.',
         },
       ],
     },
@@ -2195,6 +2198,7 @@ export default {
         },
         {
           id: 'kinds',
+          model: { id: 'pm.devops.flags.kinds', after: 0 },
           title: 'Release flags and ops flags',
           teach: [
             'There are different kinds of flags. Release flags are temporary: they disappear once the feature is on for everyone. Ops flags (operational switches) stay, as an emergency button to switch off a heavy feature when problems arise. Pete Hodgson described this split in 2017 on Martin Fowler’s site.\n\nFor you as a consultant: a flag gives the business control. Production can say “only after the peak week”, without IT having to deploy anything.',
@@ -2447,6 +2451,7 @@ export default {
         },
         {
           id: 'pick',
+          model: { id: 'pm.devops.strategies.pick', after: 0 },
           title: 'Choosing when traffic is low',
           teach: [
             'What experts argue about: canary only makes sense if you have enough traffic to see a difference. An MES with thirty users gives one person at 5%; statistically you see nothing there. Then rolling out per line or per shift makes more sense.\n\nA sharp question for every go-live moment: “What is the blast radius if this goes wrong, and how fast are we back?”',
@@ -2861,7 +2866,7 @@ export default {
           id: 'itil',
           title: 'What ITIL is',
           teach: [
-            'ITIL is the best-known collection of good practice for IT service management: organising IT so that users can work reliably. It began in the late 1980s at the British government. The current version, ITIL 4, appeared in 2019 and is now owned by the company PeopleCert.\n\nYou don’t need to know it by heart. But you must keep three words sharply apart: incident, problem and change.',
+            'ITIL is the best-known collection of good practice for IT service management: organising IT so that users can work reliably. It began in the late 1980s at the British government. It is now owned by the company PeopleCert. ITIL 4 appeared in 2019, ITIL 5 in early 2026. The two versions run side by side for a while, so you will hear both names.\n\nYou don’t need to know it by heart. But you must keep three words sharply apart: incident, problem and change.',
           ],
           why: [
             'ITIL is a collection of proven ways of working to keep IT running reliably. It is about shared words, so that everybody means the same by incident, problem and change.',
@@ -2908,9 +2913,10 @@ export default {
         },
         {
           id: 'change',
+          model: { id: 'pm.devops.incident.change', after: 0 },
           title: 'Change: what has changed?',
           teach: [
-            'A change is the addition, modification or removal of anything that could affect a service. A new MES version, a different printer driver, an adjusted firewall rule.\n\nMany incidents are caused by a change. That is why the first question at an outage is often: “What changed recently?” ITIL 4 now calls managing changes change enablement (before that: change management), making changes possible, not stopping them.',
+            'A change is the addition, modification or removal of anything that could affect a service. A new MES version, a different printer driver, an adjusted firewall rule.\n\nMany incidents are caused by a change. That is why the first question at an outage is often: “What changed recently?” Since ITIL 4, managing changes has been called change enablement (before that: change management): making changes possible, not stopping them.',
           ],
           why: [
             'A system that worked yesterday and not today has often been adjusted somewhere. That is why you find the cause quickly by asking what changed recently.',
@@ -3009,22 +3015,22 @@ export default {
         },
         {
           kind: 'match',
-          q: 'The program that controls a production line freezes on Mondays. ITIL, a collection of practices for IT management, gives three kinds of work their own names. Which work goes with which name?',
+          q: 'The program that controls a production line freezes on Mondays. IT does three things this week. ITIL, a collection of practices for IT management, gives each kind of work its own name. Which work goes with which name?',
           pairs: [
             [
               'Incident',
-              'The line stands still: get the program running again',
+              'On Monday IT restarts the program, so that the line runs again',
             ],
             [
               'Problem',
-              'Find out why the program freezes on Mondays',
+              'On Tuesday IT compares the logs of the last few weeks',
             ],
             [
               'Change',
-              'Change a setting, so that it no longer freezes',
+              'On Friday the server gets more memory, after talking to the shift',
             ],
           ],
-          why: 'You keep them apart because they have different aims: running again quickly, preventing repetition, and changing something safely. If you lump it all together, you solve the same failure each Monday and never get to the cause.',
+          why: 'Restarting helps the line today, but next Monday it goes wrong again. In the logs IT looks for what causes it. And more memory alters something, so you plan that first. You keep them apart because they have different aims. If you lump it all together, you never get to the cause.',
         },
       ],
       situation: {
@@ -3053,7 +3059,7 @@ export default {
       terms: [
         {
           term: 'ITIL',
-          def: 'Best-known collection of good practice for IT service management. Current version ITIL 4, from 2019.',
+          def: 'Best-known collection of good practice for IT service management. ITIL 4 is from 2019, ITIL 5 from 2026.',
         },
         {
           term: 'Incident',
@@ -3113,9 +3119,10 @@ export default {
         },
         {
           id: 'priority',
+          model: { id: 'pm.devops.sla.priority', after: 0 },
           title: 'Priority from impact and urgency',
           teach: [
-            'How fast someone responds depends on the priority. You often set it with a priority matrix: impact, how many people or lines are hit, times urgency, how fast it does damage.\n\nA stopped line with a rush order: high impact, high urgency, priority 1. One office printer not working while there are three others: low impact, low urgency, priority 4.',
+            'How fast someone responds depends on the priority. You often set it with a priority matrix: impact, how many people or lines are hit, times urgency, how fast it does damage.\n\nA stopped line with a rush order: high impact, high urgency, priority 1. One office printer not working while there are three others: low impact, low urgency, priority 4. If one is high and the other low, it becomes 2 or 3. Agree beforehand which of the two.',
           ],
           why: [
             'Not every outage costs the same. By combining impact and urgency, what does the most damage gets the fastest response.',
@@ -3192,15 +3199,15 @@ export default {
           why: 'Response just means that somebody starts on it. How long the repair may take is the resolution time, and nothing was promised about that here. For you mainly the second counts. So with a contract, ask about both.',
         },
         {
-          q: 'Two reports come in at a help desk at the same time. A director cannot print, but there is a printer next to it. And a production line is down while a rush order is running. How do you decide what goes first?',
+          q: 'In an office of 200 people one laptop fails. In half an hour its owner has to present with it at a customer. There is no other laptop. Look at impact and urgency. Which priority does this get, from 1 (first) to 4 (last)?',
           options: [
-            'Look at who called first, that is the fairest',
-            'Look at which report can be solved fastest',
-            'Look at how many people are affected, and how soon damage occurs',
-            'Look at who is calling, because a director has little time',
+            'Priority 1, because soon it is too late',
+            'Priority 1, because a customer is waiting',
+            'Priority 2 or 3, because it hits one person in a hurry',
+            'Priority 4, because 199 people work on',
           ],
-          answer: 'Look at how many people are affected, and how soon damage occurs',
-          why: 'At the line many people stand still and the damage grows by the minute, so that goes first. If you look at who is calling or who was first, the printer wins. In ITIL these two questions are called impact and urgency.',
+          answer: 'Priority 2 or 3, because it hits one person in a hurry',
+          why: 'The priority matrix looks at two things. The impact is low: one person. The urgency is high: half an hour. That puts you in between. If you only look at the hurry, the laptop goes before a production line that stops. If you only look at the number of people, help comes too late.',
         },
         {
           q: 'The contract with an IT supplier contains agreements, and the monthly report shows that they have all been met: all green. Yet the people on the shop floor complain weekly. What is going on here?',
@@ -3586,9 +3593,10 @@ export default {
         },
         {
           id: 'andon',
+          model: { id: 'pm.devops.leanops.andon', after: 0 },
           title: 'Andon: the flag for problems',
           teach: [
-            'This is where Lean comes in. Andon at Toyota is the cord or button with which an operator reports a problem: a light comes on, the team leader comes, and if it isn’t solved within the cycle, the line stops.\n\nIn IT the equivalent is an alert from monitoring that makes the team stop at once and look at the problem together. The condition is the same as in the factory: few false alarms, and someone who really comes.',
+            'This is where Lean comes in. Andon at Toyota is the signal that there is a problem. An operator pulls a cord or presses a button: a light comes on, the team leader comes, and if it isn’t solved within the cycle, the line stops.\n\nIn IT the equivalent is an alert from monitoring that makes the team stop at once and look at the problem together. The condition is the same as in the factory: few false alarms, and someone who really comes.',
           ],
           why: [
             'A signal only works when people trust it. With many false alarms they start to ignore it, and with an alarm nobody responds to they stop reporting.',
@@ -3753,7 +3761,7 @@ export default {
         },
         {
           term: 'Change enablement',
-          def: 'ITIL 4 practice: making changes possible with as little risk and delay as possible.',
+          def: 'ITIL practice, under this name since ITIL 4: making changes possible with as little risk and delay as possible.',
         },
         {
           term: 'Standard change',

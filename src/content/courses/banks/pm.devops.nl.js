@@ -178,7 +178,7 @@ export default {
         ['“Na een foute versie werkte het in 40 minuten weer.”', 'Hoe snel herstellen we?'],
         ['“Van zes nieuwe versies moeten we er een meteen terugdraaien.”', 'Hoe vaak gaat het mis?'],
       ],
-      why: 'Twee getallen gaan over snelheid, twee over stabiliteit. Je hebt ze samen nodig: vaak leveren is mooi, tot één op de zes misgaat. Dit zijn de cijfers van DORA: doorlooptijd, deployfrequentie, hersteltijd en faalpercentage.',
+      why: 'Je hebt ze samen nodig: vaak leveren is mooi, tot één op de zes misgaat. Dit zijn de vier sleutels van DORA: doorlooptijd en deployfrequentie voor snelheid, hersteltijd en faalpercentage voor stabiliteit. Sinds 2024 telt DORA er een vijfde cijfer bij en zet het hersteltijd bij de doorvoer.',
     },
     {
       id: 'b12',
