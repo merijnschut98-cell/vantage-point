@@ -23,7 +23,7 @@ const GOOD = {
   stores: { three: [['datawarehouse', L('nette tabellen')], ['data lake', L('alle soorten bestanden')], ['lakehouse', L('tabellen op bestanden')]] },
   feeds: { real: L('echte lijn'), rows: [[L('3D-CAD-model'), 'none', L('geen data')], [L('simulatie'), 'once', L('een keer')], [L('live model'), 'live', L('steeds')]] },
   star: { fact: L('feitentabel'), events: L('stops'), dims: [L('machine'), L('product'), L('datum'), L('dienst')], dim: L('dimensietabellen') },
-  overfit: { seen: [[5, 22], [20, 48], [35, 34], [50, 66], [65, 56], [80, 86], [95, 78]], fresh: [[20, 32], [35, 52], [50, 50], [65, 74], [80, 68], [90, 84]], calm: L('rustige lijn'), chase: L('jaagt elke stip na'), seenName: L('gezien'), freshName: L('nieuw'), miss: L('gemiddeld ernaast') },
+  overfit: { seen: [[5, 22], [20, 48], [35, 34], [50, 66], [65, 56], [80, 86], [95, 78]], fresh: [[20, 28], [35, 55], [50, 46], [65, 77], [80, 64], [90, 90]], calm: L('rustige lijn'), chase: L('jaagt elke stip na'), seenName: L('gezien'), freshName: L('nieuw'), miss: L('gemiddeld ernaast') },
 };
 const draw = (shape, change = {}, lang = 'nl') => drawing({ shape, draw: { ...GOOD[shape], ...change } }, lang);
 const nodes = (shape, change) => draw(shape, change)[0];
@@ -65,6 +65,8 @@ test('recovery: lost and down are to scale and stay within the two limits', () =
   close(rpo / rto, 2, 0.01);
   assert.ok(texts('recovery').includes('5 uur werk weg'));
   assert.ok(texts('recovery').includes('3 uur stil'));
+  const labels = list.filter((n) => /uur (werk weg|stil)/.test(n.text || ''));
+  assert.equal(labels[0].attrs.y, labels[1].attrs.y); // both stand on their own bar
   assert.throws(() => draw('recovery', { lost: 9 }), /RPO/);
   assert.throws(() => draw('recovery', { down: 5 }), /RTO/);
 });
@@ -100,7 +102,7 @@ test('fan-out: every stop stands once for each operator, and the sum grows with 
 });
 
 test('message tray: as many messages wait as the data says', () => {
-  assert.equal(ofClass(nodes('mailtray'), 'mc-ext', 'rect').length, 1);
+  assert.equal(ofClass(nodes('mailtray'), 'mc-ext', 'rect').length, 2); // the receiver is down in both
   assert.equal(ofClass(nodes('mailtray', { waiting: 2 }), 'mc-node-on', 'rect').length, 2);
   assert.throws(() => draw('mailtray', { waiting: 0 }), /1 to 5/);
 });
@@ -132,6 +134,11 @@ test('ETL and ELT: the platform begins at the load, so only ELT has the change i
   const frames = ofClass(nodes('elt'), 'mc-ext', 'rect');
   assert.equal(frames.length, 2);
   assert.ok(frames[1].attrs.width > frames[0].attrs.width * 1.5);
+  const edge = (r) => [r.attrs.x, r.attrs.x + r.attrs.width];
+  const steps = nodes('elt').filter((n) => n.tag === 'rect' && !frames.includes(n) && n.attrs.class !== 'mc-ext');
+  for (const f of frames) for (const s of steps) for (const e of edge(f)) assert.ok(edge(s).every((x) => Math.abs(x - e) >= 4), 'the frame touches a step');
+  const raw = nodes('elt').find((n) => n.text === 'ruwe kopie blijft');
+  close(raw.attrs.x, (edge(frames[1])[0] + edge(frames[1])[1]) / 2, 1); // below the platform that keeps it
   assert.throws(() => draw('elt', { ways: [['ETL', 'tel'], ['ELT', 'elt']] }), /extract/);
 });
 
@@ -169,6 +176,7 @@ test('overfitting: the misses are worked out, and the chasing line must do worse
   for (const line of [`gezien: ${miss(calm, seen)}`, `nieuw: ${miss(calm, fresh)}`, 'gezien: 0', `nieuw: ${miss(chase, fresh)}`]) assert.ok(t.includes(line), `${line} in ${t}`);
   assert.ok(Number(miss(chase, fresh)) > Number(miss(calm, fresh)));
   assert.throws(() => draw('overfit', { fresh: seen }), /worse/);
+  assert.throws(() => draw('overfit', { fresh: [[20, 37], [50, 56], [80, 75]] }), /better on new/);
 });
 
 test('the cards use these drawings, fit them, and the files are small and in the shell', () => {

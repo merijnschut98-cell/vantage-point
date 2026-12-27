@@ -35,12 +35,12 @@ export default {
       meet: 7.5, meeting: L('overleg', 'meeting'), age: L('oud', 'old'), unit: L('uur', 'hours'),
     },
     parts: [
-      P('Bronnen en inname', 'Sources and ingestion', 'De bronnen zijn de systemen waar de gegevens ontstaan. Inname kopieert ze naar het platform.', 'The sources are the systems where the data begin. Ingestion copies them into the platform.'),
-      P('Opslag en transformatie', 'Storage and transformation', 'Het platform bewaart de ruwe kopie. Daarna schoont het de gegevens op en combineert ze.', 'The platform stores the raw copy. Then it cleans the data and combines them.'),
-      P('Semantisch model', 'Semantic model', 'Dit zijn de nette tabellen en berekeningen die een rapport leest, bijvoorbeeld in Power BI van Microsoft.', 'These are the tidy tables and calculations that a report reads, for example in Microsoft’s Power BI.'),
-      P('De klok', 'The clock', 'Elke laag wacht op de vorige. Je telt de leeftijd vanaf de bron, niet vanaf de laatste laag.', 'Each layer waits for the one before. You count the age from the source, not the last layer.'),
+      P('Bronnen en inname', 'Sources and ingestion', 'In de bronnen ontstaan de gegevens. Inname kopieert ze naar het platform.', 'The data begin in the sources. Ingestion copies them into the platform.'),
+      P('Opslag en transformatie', 'Storage and transformation', 'Het platform bewaart de ruwe kopie en schoont die daarna op.', 'The platform stores the raw copy and then cleans it.'),
+      P('Semantisch model', 'Semantic model', 'Dit zijn de tabellen en berekeningen die het rapport leest, zoals in Power BI.', 'These are the tables and calculations the report reads, as in Power BI.'),
+      P('De klok', 'The clock', 'Je telt de leeftijd vanaf de bron, niet vanaf de laatste laag.', 'You count the age from the source, not from the last layer.'),
     ],
-    work: L('Het overleg om 07:30 ziet wat er tot 22:00 gisteravond gebeurde. Een storing om 03:00 ontbreekt dus. Vraag daarom ook wanneer de bron de gegevens gaf, niet alleen wanneer het rapport is vernieuwd.', 'The 07:30 meeting sees what happened until 22:00 last night. So a breakdown at 03:00 is missing. Ask when the source gave the data too, not only when the report was refreshed.'),
+    work: L('Het overleg om 07:30 ziet alles tot 22:00 gisteravond. Een storing om 03:00 ontbreekt. Vraag dus wanneer de bron de gegevens gaf, niet alleen wanneer het rapport is vernieuwd.', 'The 07:30 meeting sees everything until 22:00 last night. A breakdown at 03:00 is missing. So ask when the source gave the data, not only when the report was refreshed.'),
   },
 
   'eng.industry40.pipeline.elt': {
@@ -76,7 +76,7 @@ export default {
     name: L('Drie rollen rond data', 'Three roles around data'),
     // Owner, steward and custodian as data governance describes them.
     source: 'https://en.wikipedia.org/wiki/Data_steward',
-    by: L('Gangbare rolverdeling in databeheer, geen vaste bedenker', 'A common division of roles in data management, no single author'),
+    by: L('Gangbare rolverdeling in databeheer', 'A common division of roles in data management'),
     alt: L('Drie rollen met hun taak: de eigenaar beslist, de steward zorgt voor de definities, de beheerder voor de systemen.', 'Three roles with their task: the owner decides, the steward looks after definitions, the custodian after the systems.'),
     draw: {
       top: L('rol', 'role'), bottom: L('taak', 'task'),
@@ -87,7 +87,7 @@ export default {
       P('Steward', 'Steward', 'De steward houdt dagelijks de definities en regels bij en herstelt fouten in de gegevens.', 'The steward keeps the definitions and rules up to date every day and corrects errors in the data.'),
       P('Beheerder', 'Custodian', 'De technisch beheerder is vaak IT. Die zorgt dat de systemen de gegevens bewaren en doorgeven.', 'The custodian is often IT, and makes sure the systems store the data and pass them on.'),
     ],
-    work: L('Wat telt als “op tijd geleverd”? Dat beslist de eigenaar, hier de logistiek manager. De steward legt de definitie vast. De beheerder zorgt voor het systeem. Bedenk dus eerst aan wie je iets vraagt.', 'What counts as “delivered on time”? The owner decides, here the logistics manager. The steward records the definition. The custodian looks after the system. So think first about whom you ask.'),
+    work: L('Wat telt als “op tijd geleverd”? Dat beslist de eigenaar, hier de logistiek manager. De steward legt het vast, de beheerder zorgt voor het systeem. Bedenk dus aan wie je iets vraagt.', 'What counts as “delivered on time”? The owner decides, here the logistics manager. The steward records it, the custodian looks after the system. So think about whom you ask.'),
   },
 
   'eng.industry40.twin.kinds': {
@@ -111,7 +111,7 @@ export default {
     shape: 'star',
     name: L('Het sterschema', 'The star schema'),
     source: 'https://en.wikipedia.org/wiki/Star_schema',
-    by: L('Bekend gemaakt door Ralph Kimball, in The Data Warehouse Toolkit (1996)', 'Made well known by Ralph Kimball, in The Data Warehouse Toolkit (1996)'),
+    by: L('Bekend door Ralph Kimball, The Data Warehouse Toolkit (1996)', 'Known from Ralph Kimball, The Data Warehouse Toolkit (1996)'),
     alt: L('Een feitentabel met stops in het midden, met lijnen naar vier dimensietabellen: machine, product, datum en dienst.', 'A fact table of stops in the middle, with lines to four dimension tables: machine, product, date and shift.'),
     draw: {
       fact: L('feitentabel', 'fact table'), events: L('stops', 'stops'), dim: L('dimensietabellen', 'dimension tables'),
@@ -119,10 +119,10 @@ export default {
     },
     parts: [
       P('Feitentabel', 'Fact table', 'De tabel in het midden heeft een rij per gebeurtenis, met de getallen die je optelt, zoals minuten.', 'The middle table has a row per event, with the numbers you add up, such as minutes.'),
-      P('Dimensietabellen', 'Dimension tables', 'Daaromheen staan de beschrijvingen waarop je kiest of groepeert: welke machine, welk product, welke dag, welke dienst.', 'Around it are the descriptions you filter or group by: which machine, which product, which day, which shift.'),
-      P('De ster', 'The star', 'Elke beschrijving hangt rechtstreeks aan de feiten. Zo blijft het model overzichtelijk en snel.', 'Every description hangs directly on the facts. That keeps the model clear and fast.'),
+      P('Dimensietabellen', 'Dimension tables', 'Daaromheen staan de beschrijvingen waarop je kiest of groepeert, zoals de machine en de dienst.', 'Around it are the descriptions you filter or group by, such as the machine and the shift.'),
+      P('De ster', 'The star', 'Elke beschrijving hangt direct aan de feiten. Dat blijft overzichtelijk en snel.', 'Every description hangs directly on the facts. That stays clear and fast.'),
     ],
-    work: L('Je wilt de stopminuten per dienst zien. De minuten komen uit de feitentabel, de naam van de dienst uit een dimensietabel. Wil je ook per ploegleider kijken, vraag dan om een tabel met ploegleiders.', 'You want to see stop minutes per shift. The minutes come from the fact table, the shift name from a dimension table. To see them per team leader, ask for a table of those.'),
+    work: L('Je wilt de stopminuten per dienst. De minuten komen uit de feitentabel, de dienst uit een dimensietabel. Wil je ook per ploegleider kijken, vraag dan om een tabel met ploegleiders.', 'You want stop minutes per shift. The minutes come from the fact table, the shift from a dimension table. To see them per team leader too, ask for a table of team leaders.'),
   },
 
   'eng.industry40.ml.overfit': {
@@ -132,16 +132,16 @@ export default {
     by: L('Begrip uit de statistiek en machine learning', 'A term from statistics and machine learning'),
     alt: L('Twee keer dezelfde stippen. Een rechte lijn mist ze een beetje; een kronkellijn raakt elke geziene stip maar zit bij nieuwe stippen verder mis.', 'The same dots twice. A straight line misses them slightly; a wiggly line hits every dot seen but misses new dots by more.'),
     draw: {
-      seen: [[5, 22], [20, 48], [35, 34], [50, 66], [65, 56], [80, 86], [95, 78]], fresh: [[20, 32], [35, 52], [50, 50], [65, 74], [80, 68], [90, 84]],
+      seen: [[5, 22], [20, 48], [35, 34], [50, 66], [65, 56], [80, 86], [95, 78]], fresh: [[20, 28], [35, 55], [50, 46], [65, 77], [80, 64], [90, 90]],
       calm: L('rustige lijn', 'calm line'), chase: L('kronkellijn', 'wiggly line'),
       seenName: L('gezien', 'seen'), freshName: L('nieuw', 'new'), miss: L('gemiddeld ernaast', 'average miss'),
     },
     parts: [
       P('Stippen', 'Dots', 'Van de dichte stippen leert het model. De open stippen krijgt het pas later te zien.', 'The model learns from the filled dots. It only gets to see the open dots later.'),
       P('Rustige lijn', 'Calm line', 'Deze volgt de grote richting en trekt zich niets aan van toevallige uitschieters.', 'This follows the broad direction and does not chase chance bumps.'),
-      P('Kronkellijn', 'Wiggly line', 'Deze raakt elke geziene stip precies en leert zo ook het toeval mee. Dat heet overfitting.', 'This hits every dot it has seen exactly, and so learns the chance bumps too. That is overfitting.'),
+      P('Kronkellijn', 'Wiggly line', 'Deze raakt elke geziene stip en leert zo ook het toeval mee. Dat is overfitting.', 'This hits every dot it has seen, and so learns the chance bumps too. That is overfitting.'),
       P('Toets', 'Check', 'Kijk naar het getal bij “nieuw”: hoe ver zit de lijn gemiddeld ernaast bij onbekende stippen?', 'Look at the number after “new”: the average miss of the line on dots it did not know.'),
     ],
-    work: L('Een model voorspelt welke lagers stukgaan. Bij de lagers waarvan het leerde, klopt het steeds. Vraag hoe ver het ernaast zit bij lagers die het nog niet kende: het getal achter “nieuw”.', 'A model predicts which bearings will fail. For the bearings it learned from, it is always right. Ask how far it is off for bearings it did not know yet: the number after “new”.'),
+    work: L('Een model voorspelt welke lagers stukgaan en heeft het bij bekende lagers steeds goed. Vraag hoe ver het ernaast zit bij lagers die het niet kende: het getal achter “nieuw”.', 'A model predicts which bearings will fail and is always right for the ones it knows. Ask how far it is off for bearings it did not know: the number after “new”.'),
   },
 };

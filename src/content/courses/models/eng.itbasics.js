@@ -19,10 +19,9 @@ export default {
     parts: [
       P('IaaS', 'IaaS', 'Infrastructure as a service: je huurt virtuele computers. Het besturingssysteem, zoals Windows, en de programma’s installeer je zelf.', 'Infrastructure as a service: you rent virtual computers. You install the operating system (such as Windows) and programs.'),
       P('PaaS', 'PaaS', 'Platform as a service: de aanbieder houdt ook het besturingssysteem bij. Jij zorgt voor je eigen applicatie.', 'Platform as a service: the provider also maintains the operating system. You look after your own application.'),
-      P('SaaS', 'SaaS', 'Software as a service: je gebruikt een kant-en-klaar programma in de browser. De techniek is voor de aanbieder.', 'Software as a service: you use a ready-made program in the browser. The provider looks after the technology.'),
-      P('Let op', 'Note', 'Het plaatje toont alleen de techniek. Ook bij SaaS houd je zelf taken over.', 'The picture shows only the technology. With SaaS too, some tasks stay with you.'),
+      P('SaaS', 'SaaS', 'Software as a service: je gebruikt een kant-en-klaar programma in de browser. De aanbieder doet alleen de techniek.', 'Software as a service: you use a ready-made program in the browser. The provider does only the technology.'),
     ],
-    work: L('Een leverancier biedt een onderhoudssysteem “in de cloud” aan. Vraag in welke kolom het past. Is het IaaS, dan moet jullie IT het besturingssysteem en de applicatie zelf bijwerken.', 'A supplier offers a maintenance system “in the cloud”. Ask which column it fits. If it is IaaS, your own IT must keep the operating system and the application up to date.'),
+    work: L('Een leverancier biedt een onderhoudssysteem “in de cloud” aan. Vraag in welke kolom het past. Bij IaaS moet jullie eigen IT de bovenste twee lagen bijwerken.', 'A supplier offers a maintenance system “in the cloud”. Ask which column it fits. With IaaS your own IT must keep the top two layers up to date.'),
   },
 
   'eng.itbasics.backup.cost': {
@@ -50,7 +49,7 @@ export default {
     // Peter Krogh, The DAM Book: Barracuda gives 2005 (first edition); US-CERT, Data Backup Options (2012), cites the second,
     // 2009, and so does https://engadget.com/2280127/backing-up-data-3-2-1-rule-explained/
     source: 'https://www.barracuda.com/support/glossary/3-2-1-backup-rule',
-    by: L('Bekend geworden door fotograaf Peter Krogh, in The DAM Book. Bronnen noemen de eerste druk (2005) of de tweede (2009)', 'Made popular by the photographer Peter Krogh, in The DAM Book. Sources cite the first edition (2005) or the second (2009)'),
+    by: L('Peter Krogh, fotograaf, The DAM Book (bronnen noemen 2005 of 2009)', 'Peter Krogh, photographer, The DAM Book (sources say 2005 or 2009)'),
     alt: L('Een gebouw met het origineel en een kopie op tape, en daarbuiten nog een kopie. Samen 3 kopieën, 2 soorten opslag, 1 buiten.', 'A building with the original and a copy on tape, and another copy outside it. Together 3 copies, 2 kinds of storage, 1 outside.'),
     draw: {
       copies: [{ name: L('origineel', 'original'), on: 'disk' }, { name: L('kopie op tape', 'copy on tape'), on: 'tape' }, { name: L('kopie elders', 'copy elsewhere'), on: 'disk', away: true }],
@@ -58,11 +57,11 @@ export default {
     },
     parts: [
       P('Drie', 'Three', 'Je bewaart de gegevens drie keer: het origineel en twee kopieën.', 'You keep the data three times: the original and two copies.'),
-      P('Twee', 'Two', 'Je gebruikt twee soorten opslag, zoals een schijf en tape (magneetband). Eén soort fout raakt dan niet alles.', 'You use two kinds of storage, such as disk and magnetic tape. One fault then spares the other.'),
-      P('Eén', 'One', 'Er ligt één kopie elders, buiten het gebouw, zodat een brand niet alles meeneemt.', 'There is one copy elsewhere, outside the building, so that a fire does not take everything.'),
-      P('Erbij', 'Extra', 'Ransomware (gijzelsoftware) maakt ook back-ups onleesbaar. Daarom komt er vaak een kopie bij die niemand kan wijzigen.', 'Ransomware makes backups unreadable too. That is why many add a copy that nobody can change.'),
+      P('Twee', 'Two', 'Gebruik een schijf én tape: één soort fout raakt dan niet alles.', 'Use both disk and tape: one kind of fault then does not hit everything.'),
+      P('Eén', 'One', 'Er ligt één kopie elders, buiten het gebouw, voor als er brand is.', 'There is one copy elsewhere, outside the building, in case of fire.'),
+      P('Erbij', 'Extra', 'Tegen ransomware (gijzelsoftware) komt er vaak een kopie bij die niemand kan wijzigen.', 'Against ransomware, software that locks your files, many add a copy that nobody can change.'),
     ],
-    work: L('De programma’s van de machinebesturing staan op de server in de hal, met een kopie op tape in de kluis. Vraag waar de derde kopie ligt: die hoort in een ander gebouw.', 'The programs of the machine controls sit on the server in the hall, with a copy on tape in the safe. Ask where the third copy is: it belongs in another building.'),
+    work: L('De programma’s van een machine staan op de server, met een kopie op tape (magneetband) in de kluis. Vraag waar de derde kopie ligt: die hoort buiten het gebouw.', 'The programs of a machine sit on the server, with a copy on tape (magnetic) in the safe. Ask where the third copy is: it belongs outside the building.'),
   },
 
   'eng.itbasics.tables.oneplace': {
@@ -164,7 +163,7 @@ export default {
     name: L('MAJOR.MINOR.PATCH', 'MAJOR.MINOR.PATCH'),
     // Semantic Versioning 2.0.0, originally authored by Tom Preston-Werner.
     source: 'https://semver.org/',
-    by: L('Tom Preston-Werner, Semantic Versioning (semver.org)', 'Tom Preston-Werner, Semantic Versioning (semver.org)'),
+    by: L('Tom Preston-Werner, semver.org', 'Tom Preston-Werner, semver.org'),
     alt: L('Versie 2.5.1 in drie delen. Een grote wijziging geeft 3.0.0, een nieuwe functie 2.6.0, foutherstel 2.5.2.', 'Version 2.5.1 in three parts. A big change gives 3.0.0, a new feature 2.6.0, a bug fix 2.5.2.'),
     draw: {
       version: [2, 5, 1], names: ['MAJOR', 'MINOR', 'PATCH'], next: L('volgende', 'next one'),
@@ -172,11 +171,11 @@ export default {
     },
     parts: [
       P('MAJOR', 'MAJOR', 'Het eerste getal gaat omhoog als iets niet meer compatibel is. Koppelingen of rapporten kunnen dan stoppen.', 'The first number goes up when something is no longer compatible. Interfaces or reports can then stop.'),
-      P('MINOR', 'MINOR', 'Het middelste getal gaat omhoog bij nieuwe functies. Wat er al was, blijft werken.', 'The middle number goes up with new features. What was already there keeps working.'),
+      P('MINOR', 'MINOR', 'Het middelste getal gaat omhoog bij nieuwe functies. Het oude blijft werken.', 'The middle number goes up with new features. The old ones keep working.'),
       P('PATCH', 'PATCH', 'Het laatste getal gaat omhoog als er alleen fouten zijn hersteld.', 'The last number goes up when only faults have been repaired.'),
-      P('Let op', 'Note', 'Niet elke leverancier houdt zich hieraan. Lees bij elke volgende versie de release notes (lijst met wijzigingen).', 'Not every supplier sticks to this. For the next one, read the release notes, the list of changes.'),
+      P('Let op', 'Note', 'Niet elke leverancier houdt zich hieraan. Lees dus de lijst met wijzigingen.', 'Not every supplier sticks to this. So read the list of changes.'),
     ],
-    work: L('Jullie etiketteersoftware draait op 2.5.1 en de leverancier biedt 2.6.0 aan. Er komen functies bij en wat je had blijft werken. Bij 3.0.0 vraag je eerst welke koppelingen moeten worden aangepast.', 'Your labelling software runs on 2.5.1 and the supplier offers 2.6.0. Features are added and what you had keeps working. At 3.0.0 you first ask which interfaces must be changed.'),
+    work: L('Jullie etiketteersoftware draait op 2.5.1. Is de volgende versie 2.6.0, dan komen er functies bij. Bij 3.0.0 vraag je eerst welke koppelingen moeten worden aangepast.', 'Your labelling software runs on 2.5.1. If the next one is 2.6.0, features are added. At 3.0.0 you first ask which interfaces must be changed.'),
   },
 
   'eng.itbasics.releases.otap': {

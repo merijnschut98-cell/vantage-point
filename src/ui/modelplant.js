@@ -43,10 +43,10 @@ export function recovery(m, L) {
   const t = (n) => `${num(n, L)} ${L(m.unit)}`;
   const out = [line(4, 126, 296, 126, 'mc-axis'), arrow(299, 126, 1, 0, 'mc-head-m', 8)];
   out.push(rect(a, 86, zero - a, 34, 'mc-cell-on', 3), rect(zero, 86, b - zero, 34, 'mc-cell-on mc-bar', 3));
-  out.push(...bold(Math.max(72, (a + zero) / 2), 70, `${t(m.lost)} ${L(m.gone)}`, { width: 150 }), ...bold(Math.min(252, (zero + b) / 2 + 20), 46, `${t(m.down)} ${L(m.still)}`, { width: 110 }));
+  out.push(...bold(zero - 8, 72, `${t(m.lost)} ${L(m.gone)}`, { width: 170, anchor: 'end' }), ...bold(zero + 8, 72, `${t(m.down)} ${L(m.still)}`, { width: 110, anchor: 'start' }));
   out.push(line(zero, 16, zero, 196, 'mc-stop'), ...bold(zero, 8, L(m.fail), { width: 120 }));
   out.push(dot(a, 126), ...small(Math.max(34, a), 146, L(m.last), { width: 90 }), dot(b, 126), ...small(Math.min(262, b), 146, L(m.up), { width: 90 }));
-  out.push(rect(10, 196, m.rpo * u, 30, 'mc-cell', 3), rect(zero, 196, m.rto * u, 30, 'mc-cell mc-bar', 3));
+  out.push(rect(10, 196, m.rpo * u, 30, 'mc-cell', 3), rect(zero, 196, m.rto * u, 30, 'mc-cell', 3));
   out.push(...bold(10 + (m.rpo * u) / 2, 244, L(m.rpoName), { width: m.rpo * u }), ...small(10 + (m.rpo * u) / 2, 263, `≤ ${t(m.rpo)}`));
   out.push(...bold(zero + (m.rto * u) / 2, 244, L(m.rtoName), { width: m.rto * u + 20 }), ...small(zero + (m.rto * u) / 2, 263, `≤ ${t(m.rto)}`));
   return [out, 274];
@@ -153,9 +153,9 @@ export function mailtray(m, L) {
   out.push(...box(2, 140, m.sender, L(m.goes)), ...right(80, 98, 167), rect(100, 138, 100, 58, 'mc-zone', 6));
   for (let i = 0; i < m.waiting; i++) {
     const x = 106 + i * (88 / m.waiting);
-    out.push(rect(x, 153, 88 / m.waiting - 4, 28, 'mc-node-on', 2), path(`M${r1(x)} 154l${r1((88 / m.waiting - 4) / 2)} 12l${r1((88 / m.waiting - 4) / 2)} -12`, 'mc-frame'));
+    out.push(rect(x, 153, 88 / m.waiting - 4, 28, 'mc-node-on', 2), path(`M${r1(x + 3)} 155l${r1((88 / m.waiting - 10) / 2)} 10l${r1((88 / m.waiting - 10) / 2)} -10Z`, 'mc-gap'));
   }
-  out.push(...bold(150, 212, L(m.queue), { width: 100 }), line(202, 167, 218, 167, 'mc-dash'), ...box(222, 140, m.receiver, L(m.down), 'mc-cell'));
+  out.push(...bold(150, 212, L(m.queue), { width: 100 }), line(202, 167, 218, 167, 'mc-dash'), ...box(222, 140, m.receiver, L(m.down), 'mc-ext'));
   return [out, 226];
 }
 
@@ -222,16 +222,16 @@ export function elt(m, L) {
   const out = [];
   m.ways.forEach(([name, order], k) => {
     const top = k * 140;
-    const from = 4 + order.indexOf('l') * 102;
+    const from = order.indexOf('l') * 102;
     out.push(...bold(2, top + 13, name, { anchor: 'start' }));
-    out.push(rect(from - 2, top + 28, 298 - from, 82, 'mc-ext', 8), ...small((from - 2 + 296) / 2, top + 98, L(m.platform), { width: 298 - from, cls: 'mc-m' }));
+    if (order === 'elt') out.push(...bold((from + 298) / 2, top + 128, L(m.raw), { width: 190 })); // under the platform that keeps it
+    out.push(rect(from, top + 28, 298 - from, 82, 'mc-ext', 8), ...small((from + 298) / 2, top + 98, L(m.platform), { width: 298 - from, cls: 'mc-m' }));
     [...order].forEach((c, i) => {
-      const x = 4 + i * 102;
-      out.push(rect(x, top + 38, 88, 40, c === 't' ? 'mc-node-on' : 'mc-node', 5), ...small(x + 44, top + 58, WORD[c], { width: 90, cls: c === 't' ? 'mc-b mc-on' : 'mc-b' }));
-      if (i) out.push(arrow(x - 2, top + 58, 1, 0, 'mc-head-m', 11));
+      const x = 7 + i * 102;
+      out.push(rect(x, top + 38, 80, 40, c === 't' ? 'mc-node-on' : 'mc-node', 5), ...small(x + 40, top + 58, WORD[c], { width: 90, cls: c === 't' ? 'mc-b mc-on' : 'mc-b' }));
+      if (i) out.push(arrow(x - 9, top + 58, 1, 0, 'mc-head-m', 11));
     });
   });
-  out.push(...bold(150, 268, L(m.raw), { width: 290 }));
   return [out, 282];
 }
 
@@ -289,6 +289,7 @@ export function overfit(m, L) {
   need(m.fresh.every((p) => p[0] >= seen[0][0] && p[0] <= seen.at(-1)[0]), 'a new dot outside the range seen');
   const miss = (f, pts) => Math.round(sum(pts.map((p) => Math.abs(p[1] - f(p[0])))) / pts.length);
   need(miss(chase, m.fresh) > miss(fit, m.fresh), 'the chasing line is not worse on new dots');
+  need(miss(fit, m.fresh) >= miss(fit, seen), 'the calm line does better on new dots than on the ones it learned from');
   const out = [];
   [[m.calm, fit, [seen[0][0], seen.at(-1)[0]].map((x) => [x, fit(x)])], [m.chase, chase, seen]].forEach(([title, f, pts], i) => {
     const x0 = 2 + i * 150;
