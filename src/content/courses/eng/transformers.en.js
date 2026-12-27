@@ -1114,10 +1114,10 @@ export default {
       said: 'What engineers say: “It’s T3 in the triangle: hot metal, not an arc. Ethylene up seventy percent in six months, so we sample monthly now.”',
       recall: [
         {
-          q: 'There are three gases in the oil of a transformer. Out of every 100 parts, 88 are methane, which forms at moderate heat, and 12 are ethylene (from great heat). There is almost no acetylene (from an arc, a spark that keeps burning). What is wrong inside?',
-          options: ['Small sparks are jumping (partial discharges)', 'There is an arc between the wires', 'Something is getting too warm, but below 300 °C', 'Something is getting red-hot, above 700 °C'],
+          q: 'A lab compares three gases from the oil of a transformer. Out of every 100 parts, 88 are methane (from moderate heat) and 12 are ethylene (from great heat). There is almost no acetylene (from sparks and arcs). What is wrong inside?',
+          options: ['Sparks are jumping at a loose contact', 'There is an arc between the wires', 'Something is getting too warm, but below 300 °C', 'Something is getting red-hot, above 700 °C'],
           answer: 'Something is getting too warm, but below 300 °C',
-          why: 'You look at which gas is the biggest part. Here that is the gas of moderate heat, so you look for a place that gets too warm. Above 700 degrees ethylene would be the largest. With small sparks methane is almost everything: 98 out of 100 or more. The method is called the Duval triangle.',
+          why: 'You look at which gas is the biggest part. Here that is the gas of moderate heat, so you look for a place that gets too warm. Above 700 degrees ethylene would be the largest. With sparks or an arc you would find much more acetylene. The method is called the Duval triangle.',
         },
         {
           q: 'Acetylene in the oil of a transformer points to sparks. In two months it rose from 2 to 8 ppm (parts per million). The alarm only goes off at a higher value. What do you do?',

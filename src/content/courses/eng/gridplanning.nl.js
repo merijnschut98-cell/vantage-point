@@ -1632,11 +1632,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Als het stroomverbruik snel groeit, is een station rond 2030 vol. Groeit het langzaam, dan duurt dat tot rond 2045. De netbeheerder heeft al grond voor een nieuw station. Vergunningen duren jaren. Wat doet hij het beste?',
+          q: 'Als het stroomverbruik snel groeit, is een station rond 2030 vol. Groeit het langzaam, dan duurt dat tot rond 2045. De netbeheerder heeft al grond voor een nieuw station. Vergunningen duren jaren. Wat kan de netbeheerder het beste doen?',
           kind: 'best',
-          options: ['Het station nu bouwen, want het kan snel gaan', 'De vergunning nu aanvragen, en later beslissen over bouwen', 'Het station uit het plan halen, want het kan ook langzaam gaan', 'Wachten tot het zeker is, en dan de vergunning aanvragen'],
+          options: ['Het nieuwe station nu bouwen, want het kan snel gaan', 'De vergunning nu aanvragen, en later beslissen over bouwen', 'Het nieuwe station uit het plan halen, want het kan ook langzaam gaan', 'Wachten tot het zeker is, en dan de vergunning aanvragen'],
           answer: 'De vergunning nu aanvragen, en later beslissen over bouwen',
-          close: 'Het station nu bouwen, want het kan snel gaan',
+          close: 'Het nieuwe station nu bouwen, want het kan snel gaan',
           why: 'Een vergunning kost weinig en duurt lang, bouwen kost veel en kan later. Zo ben je op tijd als het snel gaat, en komt hij ook bij langzame groei van pas. Nu bouwen is goed als het station ook dan al rond 2030 vol is.',
         },
       ],

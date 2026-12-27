@@ -2064,10 +2064,10 @@ export default {
           why: '400 volts is below the limit of 1,000 volts. On Tuesday, watch the k: it means a thousand, so 10 kV is 10,000 volts, far above the limit. Above 1,000 volts a mistake is more dangerous and the work more complex, so there is a separate standard. The five safety steps are the same in both.',
         },
         {
-          q: 'A technician has switched off a cable and tested it: there is no voltage on it. There is no lock on the switch yet. “You have tested, so you can go on”, says a colleague. What does the technician answer?',
+          q: 'A technician has switched off a cable and tested it: there is no voltage on it. There is no lock on the switch yet. “You have tested, so you can start work”, says a colleague. What does the technician answer?',
           options: ['“No, because someone can still simply switch it on again.”', '“Yes, because the lock is for when I walk away later.”', '“No, because I must earth the cable before I test it.”', '“Yes, because the three phases showed no voltage.”'],
           answer: '“No, because someone can still simply switch it on again.”',
-          why: 'A test holds for that one moment. Without a lock, someone else can close the switch a minute later, and then the test means nothing. So: off, locked, and then test again, with a voltage tester he checks before and after. Only then may he earth.',
+          why: 'A test holds for that one moment. Without a lock, someone else can close the switch a minute later, and then the test means nothing. So: off, locked, and then test again, with a voltage tester he checks before and after. Only then may he earth, and only after that work.',
         },
         {
           q: 'An experienced technician starts at a new company. He has the right diplomas and fifteen years of experience. Still, he may not yet work on the electrical installation on his own. What is missing?',

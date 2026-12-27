@@ -2070,10 +2070,10 @@ export default {
           why: '400 volt ligt onder de grens van 1.000 volt. Let dinsdag op de k: die betekent duizend, dus 10 kV is 10.000 volt, ver boven de grens. Boven de 1.000 volt is een fout gevaarlijker en het werk ingewikkelder, daarom is er een aparte norm. De vijf veiligheidsstappen zijn bij allebei gelijk.',
         },
         {
-          q: 'Een monteur heeft een kabel uitgeschakeld en gemeten: er staat geen spanning op. Er zit nog geen slot op de schakelaar. “Je hebt gemeten, dus je kunt verder”, zegt een collega. Wat antwoordt de monteur?',
+          q: 'Een monteur heeft een kabel uitgeschakeld en gemeten: er staat geen spanning op. Er zit nog geen slot op de schakelaar. “Je hebt gemeten, dus je kunt aan het werk”, zegt een collega. Wat antwoordt de monteur?',
           options: ['“Nee, want iemand kan hem nu nog gewoon weer aanzetten.”', '“Ja, want het slot is er voor als ik straks even weg ben.”', '“Nee, want ik moet de kabel aarden voordat ik meet.”', '“Ja, want op de drie aders stond echt geen spanning.”'],
           answer: '“Nee, want iemand kan hem nu nog gewoon weer aanzetten.”',
-          why: 'Een meting geldt voor dat ene moment. Zonder slot kan een ander de schakelaar een minuut later sluiten, en dan zegt de meting niets meer. Dus: uit, op slot, en dan opnieuw meten, met een spanningzoeker (tester) die hij ervoor en erna controleert. Pas daarna mag hij aarden.',
+          why: 'Een meting geldt voor dat ene moment. Zonder slot kan een ander de schakelaar een minuut later sluiten, en dan zegt de meting niets meer. Dus: uit, op slot, en dan opnieuw meten, met een spanningzoeker (tester) die hij ervoor en erna controleert. Pas daarna mag hij aarden, en dan pas werken.',
         },
         {
           q: 'Een ervaren monteur begint bij een nieuw bedrijf. Hij heeft de juiste diploma’s en vijftien jaar ervaring. Toch mag hij nog niet zelfstandig aan de elektrische installatie werken. Wat ontbreekt er?',

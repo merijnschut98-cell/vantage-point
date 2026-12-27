@@ -1630,11 +1630,11 @@ export default {
       ],
       practice: [
         {
-          q: 'If power use grows fast, a station is full around 2030. If it grows slowly, that takes until around 2045. The grid operator already has land for a new station. Permits take years. What is the best thing to do?',
+          q: 'If power use grows fast, a substation is full around 2030. If it grows slowly, that takes until around 2045. The grid operator already has land for a new substation. Permits take years. What is the best thing for the grid operator to do?',
           kind: 'best',
-          options: ['Build the station now, because it may go fast', 'Apply for the permit now, and decide about building later', 'Take the station out of the plan, because it may also go slowly', 'Wait until it is certain, and then apply for the permit'],
+          options: ['Build the new substation now, because it may go fast', 'Apply for the permit now, and decide about building later', 'Take the new substation out of the plan, because it may also go slowly', 'Wait until it is certain, and then apply for the permit'],
           answer: 'Apply for the permit now, and decide about building later',
-          close: 'Build the station now, because it may go fast',
+          close: 'Build the new substation now, because it may go fast',
           why: 'A permit costs little and takes long, building costs a lot and can wait. That way you are on time if it goes fast, and with slow growth the permit is useful too. Building now is right if the station is full around 2030 even then.',
         },
       ],
