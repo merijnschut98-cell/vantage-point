@@ -335,6 +335,8 @@ for (const look of [{ name: '360-light', width: 360, height: 740, scheme: 'light
     await page.locator('.take-strip').waitFor({ timeout: 10000 });
     await page.waitForTimeout(600); // the card turns to the take; what lands under the thumb takes no tap at once
     check(await page.evaluate(() => window.__liveTracks) === 0, `${look.name}: released after the take`);
+    // (before any tap of the suite, which scrolls to what it taps)
+    check(await page.locator('.spoken-card').evaluate((c) => c.scrollTop) <= 2 && await page.locator('.spoken-card h1').isHidden(), `${look.name}: the card is the take now, from its top`);
     if (!(await page.locator('.voice-checks').count())) await page.getByRole('button', { name: 'Ik zei het hardop' }).click();
   } else {
     await page.getByRole('button', { name: 'Ik zei het hardop' }).waitFor();
@@ -344,7 +346,6 @@ for (const look of [{ name: '360-light', width: 360, height: 740, scheme: 'light
   await page.locator('.voice-part .fc-back .voice-checks').waitFor(); // the card has turned
   await page.waitForTimeout(600); // and takes a tap
   await shot('take');
-  check(await page.locator('.spoken-card').evaluate((c) => c.scrollTop) <= 2 && await page.locator('.spoken-card h1').isHidden(), `${look.name}: the card is the take now, from its top`);
   const yes = page.locator('.voice-checks button.check-true');
   for (let i = 0; i < await yes.count(); i++) await yes.nth(i).click();
   await page.locator(`${top} .reel-next`).click();
