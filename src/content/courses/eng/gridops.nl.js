@@ -2043,9 +2043,9 @@ export default {
         {
           q: 'Een station dreigde gisteravond te vol te raken. De netbeheerder had met klanten afgesproken dat ze tegen betaling minder zouden gebruiken. Toch kwam het station boven zijn grens. Wat kan er mis zijn gegaan? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Er was te weinig minderverbruik ingekocht, door een te lage voorspelling', 'De klanten kregen hun geld later dan beloofd', 'Het werd onverwacht drukker, en het team stuurde niet bij', 'Er was meer minderverbruik ingekocht dan er nodig was', 'Een klant leverde minder dan hij had toegezegd'],
-          answers: ['Er was te weinig minderverbruik ingekocht, door een te lage voorspelling', 'Het werd onverwacht drukker, en het team stuurde niet bij', 'Een klant leverde minder dan hij had toegezegd'],
-          why: 'Is de voorspelling te laag, dan spreek je met te weinig klanten af dat ze minder gebruiken. Wordt het op de dag zelf drukker, dan moet het team dat zien en bijsturen. En levert een klant niet, dan blijft er een gat. Te veel inkopen kost geld en laat betalen is vervelend, maar het station raakt er niet vol van.',
+          options: ['Er waren te weinig klanten gevraagd, door een te lage voorspelling', 'De klanten kregen hun geld later dan beloofd', 'Het werd onverwacht drukker, en het team stuurde niet bij', 'Er waren meer klanten gevraagd dan er nodig waren', 'Een klant leverde minder dan hij had toegezegd'],
+          answers: ['Er waren te weinig klanten gevraagd, door een te lage voorspelling', 'Het werd onverwacht drukker, en het team stuurde niet bij', 'Een klant leverde minder dan hij had toegezegd'],
+          why: 'Is de voorspelling te laag, dan spreek je met te weinig klanten af dat ze minder gebruiken. Wordt het op de dag zelf drukker, dan moet het team dat zien en bijsturen. En levert een klant niet, dan blijft er een gat. Te veel klanten vragen kost geld en laat betalen is vervelend, maar het station raakt er niet vol van.',
         },
       ],
       practice: [
