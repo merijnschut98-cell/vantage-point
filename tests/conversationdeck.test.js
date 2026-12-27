@@ -428,3 +428,13 @@ test('the keyboard comes up: the field he types in is brought into sight, and no
   document.activeElement = null;
   delete window.visualViewport;
 });
+
+test('an error under the fold is brought into sight', async () => {
+  const w = await world({ key: '' });
+  await w.start();
+  w.card().scrollHeight = 900;
+  await w.say('een', false);
+  await until(() => w.button(t('coachRetry')), 'the error');
+  assert.equal(w.card().scrollTop, 900);
+  w.leave();
+});

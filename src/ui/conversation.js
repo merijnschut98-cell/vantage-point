@@ -91,7 +91,7 @@ export function renderConversation(app, _params, root) {
       const card = cards[i];
       if (i === cards.length - 1) endAt = Date.now();
       card.el.scrollTop = 0;
-      if (card.kept && !card.answered) toEnd(card); // his words and what he can do with them
+      if (card.failed || (card.kept && !card.answered)) toEnd(card); // what he can do stands at the end
       if (typeof card.el.focus === 'function') card.el.focus({ preventScroll: true });
       speak(card);
     },
@@ -390,7 +390,7 @@ export function renderConversation(app, _params, root) {
     card.auto = finger && !reducedMotion() && top() === card;
     card.mine = text;
     card.shownAt = 0;
-    flipTo(card.host, back, { onShown: () => { card.shownAt = Date.now(); card.swappedAt = card.shownAt; comeOn(card); } });
+    flipTo(card.host, back, { onShown: () => { card.shownAt = Date.now(); card.swappedAt = card.shownAt; if (card.failed) toEnd(card); comeOn(card); } });
   }
 
   // The next card by itself: only when the turn is over, the reply is there, he has had the time to read his words and
@@ -423,6 +423,7 @@ export function renderConversation(app, _params, root) {
     card.status = h('p', { class: 'muted small talk-wait' }, t('convoWaiting'));
     card.stay = h('button', { type: 'button', class: 'btn btn-quiet small talk-stay', hidden: !card.auto, onclick: () => hold(card) }, t('convoStay'));
     note(card.status, card.stay);
+    card.failed = false;
     live.textContent = t('convoWaiting');
     const res = await runPartner(app.state.settings.apiKey, {
       setting: prompt.extra.setting, opener: prompt.body, turns, lang, model: app.state.settings.model,
@@ -441,6 +442,8 @@ export function renderConversation(app, _params, root) {
         h('button', { type: 'button', class: 'btn btn-ghost small talk-retry', onclick: () => askPartner(card) }, t('coachRetry')),
         finishBtn());
       live.textContent = said;
+      card.failed = true;
+      if (card.shownAt) toEnd(card); // with large text it stood under the fold, and nothing seemed to happen
     }
   }
 
