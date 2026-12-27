@@ -75,7 +75,7 @@ test('the cards are each in one lesson, nl and en; every other lesson has the ca
 
 test('every card file is in the shell, and draws only safe attributes', async () => {
   const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-  for (const f of ['src/ui/modelcard.js', 'src/ui/modelshapes.js', 'src/ui/modeldraw.js', 'src/ui/modelscenes.js', 'src/ui/modelcharts.js', 'src/ui/modellean.js', 'src/ui/modelworld.js', 'src/ui/modelproject.js', 'src/ui/modelquality.js', 'src/ui/modeltalk.js', 'src/ui/modelplan.js', 'src/ui/modelearth.js', 'src/ui/modelclimate.js', 'src/ui/modelresources.js', 'src/ui/modelpeople.js', 'src/ui/modelspc.js', 'src/ui/modelagile.js', 'src/ui/modelrun.js', 'src/ui/modeldevops.js', 'src/ui/modelit.js', 'src/ui/modelrel.js', 'src/ui/modelportfolio.js', 'src/ui/modelcost.js', 'src/ui/modelot.js', 'src/ui/modelplant.js', 'src/ui/modelfluids.js', 'src/ui/modelsecure.js', 'src/ui/modelshop.js', 'src/ui/modelgrid.js']) assert.ok(sw.includes(`'${f}'`), f);
+  for (const f of ['src/ui/modelcard.js', 'src/ui/modelshapes.js', 'src/ui/modeldraw.js', 'src/ui/modelscenes.js', 'src/ui/modelcharts.js', 'src/ui/modellean.js', 'src/ui/modelworld.js', 'src/ui/modelproject.js', 'src/ui/modelquality.js', 'src/ui/modeltalk.js', 'src/ui/modelplan.js', 'src/ui/modelearth.js', 'src/ui/modelclimate.js', 'src/ui/modelresources.js', 'src/ui/modelpeople.js', 'src/ui/modelspc.js', 'src/ui/modelagile.js', 'src/ui/modelrun.js', 'src/ui/modeldevops.js', 'src/ui/modelit.js', 'src/ui/modelrel.js', 'src/ui/modelportfolio.js', 'src/ui/modelcost.js', 'src/ui/modelot.js', 'src/ui/modelplant.js', 'src/ui/modelfluids.js', 'src/ui/modelsecure.js', 'src/ui/modelshop.js', 'src/ui/modelgrid.js', 'src/ui/modelstation.js']) assert.ok(sw.includes(`'${f}'`), f);
   for (const [mod, cards] of Object.entries(await allModels(fs))) {
     assert.ok(sw.includes(`'src/content/courses/models/${mod}.js'`), mod);
     for (const [id, m] of Object.entries(cards)) for (const lang of ['nl', 'en']) {
@@ -383,7 +383,7 @@ test('a model card has no perspective of its own: Chrome painted the back askew 
 });
 
 test('the drawing files stay small', () => {
-  for (const f of ['modelshapes', 'modelscenes', 'modelcharts', 'modellean', 'modelworld', 'modelproject', 'modelquality', 'modeltalk', 'modelplan', 'modelspc', 'modelagile', 'modelrun', 'modeldevops', 'modelit', 'modelrel', 'modelportfolio', 'modelplant', 'modelcost', 'modelfluids', 'modelsecure', 'modelshop']) assert.ok(fs.statSync(new URL(`../src/ui/${f}.js`, import.meta.url)).size <= 25 * 1024, f);
+  for (const f of ['modelshapes', 'modelscenes', 'modelcharts', 'modellean', 'modelworld', 'modelproject', 'modelquality', 'modeltalk', 'modelplan', 'modelspc', 'modelagile', 'modelrun', 'modeldevops', 'modelit', 'modelrel', 'modelportfolio', 'modelplant', 'modelcost', 'modelfluids', 'modelsecure', 'modelshop', 'modelstation']) assert.ok(fs.statSync(new URL(`../src/ui/${f}.js`, import.meta.url)).size <= 25 * 1024, f);
 });
 
 // ---- in the lesson
