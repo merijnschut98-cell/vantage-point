@@ -1757,6 +1757,7 @@ await step('live conversation: typed, a failed coach call asks again, closed ear
   await page.evaluate(() => { window.__partnerFail = 1; window.__partnerBodies = []; });
   await page.locator(`${TALK} .type-input`).fill('Ik had een <b>drukke</b> week met een workshop.');
   await shot('10-convo-typing');
+  await page.waitForTimeout(EARLY);
   await page.locator(`${TALK} .talk-send`).click();
   await page.locator(`${TALK} .talk-retry`).waitFor({ timeout: 8000 });
   await page.waitForTimeout(900);

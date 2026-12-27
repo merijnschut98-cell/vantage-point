@@ -91,6 +91,7 @@ export function renderConversation(app, _params, root) {
       const card = cards[i];
       if (i === cards.length - 1) endAt = Date.now();
       card.el.scrollTop = 0;
+      if (card.kept && !card.answered) toEnd(card); // his words and what he can do with them
       if (typeof card.el.focus === 'function') card.el.focus({ preventScroll: true });
       speak(card);
     },
@@ -131,7 +132,8 @@ export function renderConversation(app, _params, root) {
   });
   showMode();
   const setup = h('div', { class: 'talk-setup' },
-    h('div', { class: 'segmented', role: 'radiogroup' }, segments),
+    h('div', { class: 'segmented', role: 'radiogroup' }, segments));
+  const go = h('div', { class: 'talk-foot' },
     h('button', { type: 'button', class: 'btn btn-primary btn-big talk-start', onclick: start }, t('start')));
   const intro = addCard(t('convoTitle'), [
     h('div', { class: 'intro-icon' }, ico('message-circle')),
@@ -139,11 +141,13 @@ export function renderConversation(app, _params, root) {
     h('p', {}, t('convoHow')),
     situation(),
     setup,
+    go,
   ]);
 
   function start() {
     if (cards.length > 1) return;
     setup.remove();
+    go.remove();
     partnerSays(prompt.body, false);
     pager.go(1);
   }
