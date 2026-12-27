@@ -3367,7 +3367,7 @@ export default {
             "Als extra omzet bij het geld, want er kan meer gemaakt worden",
           ],
           answer: "Als beschikbare tijd bij de capaciteit, met een plan erbij",
-          why: "Er gaat nog geen euro minder uit en er wordt nog niets extra verkocht, dus bij het geld hoort het niet. Productief wordt de tijd pas als de machine er iets in maakt. Laat het team de uren weg, dan ziet niemand dat er iets is verbeterd. Daarom staan ze als beschikbaar op het blad, met een plan om ze te gebruiken.",
+          why: "Er gaat nog geen euro minder uit en er wordt nog niets extra verkocht, dus het hoort niet bij het geld. Productief is de tijd pas als de machine iets maakt. Laat het team de uren weg, dan ziet niemand dat er iets is verbeterd. Daarom staan ze als beschikbaar op het blad, met een plan om ze te gebruiken.",
         },
         {
           q: "Een fabriek wil per productfamilie simpel zien wat het werk kost. Ze volgt alle stappen van grondstof tot verzending als één geheel. Dat heet value stream costing. Wat hoort daarbij? Kies alle juiste antwoorden.",

@@ -42,7 +42,7 @@ export default {
     parts: [
       P('Kostenpool', 'Cost pool', 'Overhead zijn kosten die niet van één product zijn. Een pool is het deel van één soort werk.', 'Overhead is cost that belongs to no single product. A pool holds one kind of work.'),
       P('Kostendrijver', 'Cost driver', 'Wat het werk veroorzaakt. Kosten gedeeld door aantal geeft € 40 per order en € 30 per inspectie.', 'What causes the work. Cost divided by count gives €40 per order and €30 per inspection.'),
-      P('Per stuk', 'Per part', 'Per serie is er één order en één inspectie. Bij 1.000 stuks merk je dat amper.', 'There is one order and one inspection per batch. A batch of 1,000 hardly notices that.'),
+      P('Per stuk', 'Per part', 'Eén order en één inspectie per serie: een serie van 1.000 merkt dat amper.', 'There is one order and one inspection per batch. A batch of 1,000 hardly notices that.'),
     ],
     work: L('Een speciaal stuk draagt € 7,00 aan inkoop en inspectie, een standaardstuk bijna niets. Vraag de klant of hij er 100 tegelijk kan bestellen in plaats van 10. Dan wordt het € 0,70 per stuk.', 'A special part carries €7.00 of purchasing and inspection, a standard part almost nothing. Ask the customer to order 100 at a time instead of 10. Then it becomes €0.70 a part.'),
   },
