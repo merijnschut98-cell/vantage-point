@@ -4,7 +4,7 @@
 2. In the micro lesson, in nl and en: `model: { id, after }`, `after` the number of the teach block (from 0) or `'example'`. Take the block after which everything on both sides of the card has been explained; a model explained over two blocks or two micro lessons comes after the last.
 3. Labels are the lesson's own words, the words its questions use too, in both languages. Read the lesson's questions before you name a part.
 4. The example on the back stands on its own: no "the plant" or "step 3" from a card he has not read yet.
-5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13) and `src/ui/modelquality.js` (quality, data below) and `src/ui/modelproject.js` (advice and stuck projects, data below) and `src/ui/modeltalk.js` (negotiating and leading outside your field, data below) and `src/ui/modelplan.js` (planning, data below) and `src/ui/modelagile.js` (agile, Scrum and group work, data below) and `src/ui/modelearth.js`, `modelclimate.js`, `modelresources.js` and `modelpeople.js` (world.earth, data below) and `src/ui/modelrun.js` (running and closing a project, data below) and `src/ui/modeldevops.js` (software delivery and IT service, data below) and `src/ui/modelit.js` (IT projects and scaling, data below) and `src/ui/modelrel.js` (reliability, data below) and `src/ui/modelportfolio.js` (programmes and governance, data below) and `src/ui/modelspc.js` (measurement and SPC, data below) and `src/ui/modelcost.js` (cost engineering, data below) and `src/ui/modelot.js` (plant automation, IT and OT, data below) and `src/ui/modelgrid.js` (electricity and the grid, data below) and `src/ui/modelplant.js` (IT basics and Industry 4.0, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
+5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13) and `src/ui/modelquality.js` (quality, data below) and `src/ui/modelproject.js` (advice and stuck projects, data below) and `src/ui/modeltalk.js` (negotiating and leading outside your field, data below) and `src/ui/modelplan.js` (planning, data below) and `src/ui/modelagile.js` (agile, Scrum and group work, data below) and `src/ui/modelearth.js`, `modelclimate.js`, `modelresources.js` and `modelpeople.js` (world.earth, data below) and `src/ui/modelrun.js` (running and closing a project, data below) and `src/ui/modeldevops.js` (software delivery and IT service, data below) and `src/ui/modelit.js` (IT projects and scaling, data below) and `src/ui/modelrel.js` (reliability, data below) and `src/ui/modelportfolio.js` (programmes and governance, data below) and `src/ui/modelspc.js` (measurement and SPC, data below) and `src/ui/modelcost.js` (cost engineering, data below) and `src/ui/modelot.js` (plant automation, IT and OT, data below) and `src/ui/modelplant.js` (IT basics and Industry 4.0, data below) and `src/ui/modelfluids.js` (pumps, pipes and heat, data below) and `src/ui/modelsecure.js` (cyber security, data below) and `src/ui/modelshop.js` (lines, machining and joining, data below) and `src/ui/modelgrid.js` (electricity and the grid, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
 6. Limits: 10 labels, 3 to 5 parts of 18 words, example 35, description 30. Write whole, plain sentences, never notes: since the compact card (26 December) three or four full parts and a full example fit at 360 px without scrolling.
 7. `by` with a `source` you opened, or `own: true`. A disputed maker or a much misread model: say so on the card.
 8. `seeModel` passes the checker but shows nothing yet; do not use it until the line "Model: ..." is built.
@@ -127,6 +127,33 @@ Numbers are written with a comma in Dutch and a point in English by the shape it
 | `payoff` | Risk before, after and removed against the yearly cost, on one scale | `before`, `after`, `cost` (less than is removed); `unit`, `now`, `then`, `removed`, `costName`, `verdict` L | `eng.reliability.riskbased.case` |
 
 With three layers under water the lowest second line of `iceberg` has at most 23 characters.
+
+## Data of the shapes in `modelsecure.js`
+
+Labels are `{nl, en}`.
+
+| Shape | `draw` |
+|---|---|
+| `triad` | `{top, left, right}`, each `{name, ask}`: three corners of one kind |
+| `conduits` | `{office, dmz, plant, cell, safety, conduit}`: zones and the pipes between them |
+| `cycleback` | `{phases (4), back}`: clockwise, one arrow back to the first |
+| `threeroles` | `{machine, roles (3 of {name, does})}` |
+| `reportline` | `{early, notify (hours), aware, hours, earlyName, notifyName, finalName, finalWhen}`: the two hours on one scale |
+
+## Data of the shapes in `modelshop.js`
+
+Labels are `{nl, en}`; numbers are plain numbers, and the drawing works out what follows.
+
+| Shape | `draw` |
+|---|---|
+| `gatecatch` | `{without, with, mistake, gate, defect, none}` |
+| `riskgraph` | `{heads (4), severity (2), often (2), escape (2)}`: the letters a to e follow from ISO 13849-1 |
+| `escapes` | `{made (ppm), caught (%), dots, madeName, checkName, outName}`: what gets through must be whole dots |
+| `scancycle` | `{ms, read, run, write, scan, per}`: 1000 / ms must be whole |
+| `automap` | `{x, y, auto, people, weigh, labour, quality}` |
+| `taylor` | `{n, speed, life, marks, from, to, x, y}`: V times T to the n is C |
+| `toolopt` | `{n, speed, life, cut (min at speed), rate (per hour), change (min), edge (per edge), from, to, x, y, machine, swap, tool, total, best}` |
+| `weldpaper` | `{steps (4 of {name, note}), welder {name, note?}, weld}` |
 
 ## Data of the shapes in `modelplant.js`
 
@@ -269,6 +296,22 @@ Every name is a label `{ nl, en }` unless it says otherwise. Each shape refuses 
 | `velocity` | Six bars and the band from the lowest to the highest | `values` (6 whole numbers, the lowest at least a third of the highest); `y`, `x`, `band` L | `pm.agile.points.velocity` |
 | `joins` | Eight people alone, in pairs, in fours, together | `steps` (4 L) | `pm.formats.session.room` |
 | `diamond` | Dots that grow in number, then drop out | `open`, `wide`, `gather`, `narrow`, `choose`, `close` L | `pm.formats.workshop.agenda` |
+
+## Data of the shapes in `modelfluids.js`
+
+Curves and totals follow from the data; wrong data throws. `L` is a `{ nl, en }` label.
+
+| Shape | Picture | Data | Card |
+| --- | --- | --- | --- |
+| `regimes` | two pipes with velocity arrows and a Reynolds bar | `low`, `high`, `max`, `laminar` L, `turbulent` L, `between` L, `axis` L | laminar and turbulent |
+| `moody` | friction factor against Reynolds, log scales | `rough` 3 x `{ k, label L }`, `head`, `laminar`, `x`, `y` L, `spot` `{ re, k }` (computed with Colebrook) | Moody chart |
+| `pipesizes` | stacked bars: purchase and pump power per size | `power`, `sizes` 4 x `{ name, bore, pipe }`, `unit`, `pipe`, `pump`, `best` L; pump cost goes with bore^-5 | economic diameter |
+| `duty` | pump curve, system curve and their crossing | `shutoff`, `a`, `static`, `k`, `bep`, `max`, `pump`, `system`, `staticName`, `duty`, `bepName`, `x`, `y` L | duty point |
+| `affinity` | four bars at a lower speed: 1, 1, 2 and 3 powers | `speed` (percent), `speedName`, `flow`, `head`, `power` L | affinity laws |
+| `npsh` | waterfall from surface pressure to NPSHa, NPSHr under it | `surface`, `height`, `friction`, `vapour`, `required` (metres), `unit`, `surfaceName`, `heightName`, `frictionName`, `vapourName`, `have`, `needName`, `margin` L | NPSH |
+| `wirewater` | what each link passes on, loss in red | `stages` 3 x `{ name L, eff }` (percent), `grid`, `loss` L | wire to water |
+| `threeways` | hot pipe in cross section with three kinds of transfer | `conduction`, `convection`, `radiation`, `inside` L | how heat moves |
+| `exchange` | temperatures along a counterflow and a parallel exchanger | `hot`, `cold` (inlet temperatures), `ntu`, `counter`, `parallel`, `hotName`, `coldName`, `x` L | counterflow |
 
 ## Data of the shapes in `modelspc.js`
 
