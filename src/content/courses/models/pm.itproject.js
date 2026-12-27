@@ -181,7 +181,7 @@ export default {
     parts: [
       P('Vergelijken', 'Comparing', 'Je legt jouw proces stap voor stap naast wat het pakket standaard doet.', 'You lay your process step by step beside what the package does as standard.'),
       P('Fit en gap', 'Fit and gap', 'Past een stap, dan is dat een fit. Past hij niet, dan heb je een gat: een gap.', 'If a step matches, that is a fit. If a step does not match, that is a gap.'),
-      P('Vier antwoorden', 'Four answers', 'Je verandert je proces, gebruikt een instelling (configuratie), zet er iets naast of laat eigen code bouwen (maatwerk).', 'You change your process, use a setting (configuration), add something beside it or build own code (customisation).'),
+      P('Vier antwoorden', 'Four answers', 'Je verandert je proces, gebruikt een instelling (configuratie), zet er iets naast of laat eigen code bouwen (maatwerk).', 'You change your process, use a setting (configuration), add something beside it or have code built (customisation).'),
     ],
     work: L('In stap 3 drukt een kantine bonnen in drie kleuren af, en de standaard heeft één kleur. Niemand gebruikt die kleuren nog. De kantine past haar proces aan en het gat is weg.', 'In step 3 a canteen prints receipts in three colours, and the standard has one colour. Nobody uses those colours any more. The canteen changes its process and the gap is gone.'),
   },
