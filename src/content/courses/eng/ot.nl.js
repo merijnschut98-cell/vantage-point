@@ -77,6 +77,10 @@ export default {
         },
         {
           "id": "case",
+          "model": {
+            "id": "eng.ot.levels.case",
+            "after": "example"
+          },
           "title": "Zes systemen plaatsen",
           "example": {
             "kind": "worked",
@@ -269,6 +273,10 @@ export default {
         },
         {
           "id": "meaning",
+          "model": {
+            "id": "eng.ot.purdue.meaning",
+            "after": 1
+          },
           "title": "Wat “niveau 3” betekent",
           "teach": [
             "De verwarring zit in het woord “niveau 3”. Een MES-leverancier bedoelt een taak: orders sturen. Een netwerkbeheerder bedoelt een netwerkdeel: het fabrieksnetwerk onder de DMZ. Een cloud-MES is functioneel niveau 3, maar staat in het netwerk buiten niveau 5.\n\nVraag daarom altijd door: “Bedoel je wat het systeem doet, of waar het in het netwerk staat?” De indeling van tekeningen verschilt ook per bron; de nummering is een gewoonte, geen wet.",
@@ -475,6 +483,10 @@ export default {
         },
         {
           "id": "names",
+          "model": {
+            "id": "eng.ot.hierarchy.names",
+            "after": 1
+          },
           "title": "Namen en diepte",
           "teach": [
             "In de praktijk wordt de hiërarchie een naamgevingsconventie (naming convention): een vaste regel voor hoe je apparatuur en meetwaarden noemt, bijvoorbeeld bedrijf/tilburg/perserij/lijn3/pers2/temperatuur. Elke laag een vast woord, altijd in dezelfde volgorde.\n\nDie paden komen terug in de historian, in het MES en in de adressen waaronder MQTT-berichten worden verstuurd (MQTT is een berichtenmethode voor fabrieksdata). Wie ze nu goed kiest, hoeft later niet te vertalen.",
@@ -494,6 +506,10 @@ export default {
         },
         {
           "id": "case",
+          "model": {
+            "id": "eng.ot.hierarchy.case",
+            "after": "example"
+          },
           "title": "Een bakkerijgroep benoemen",
           "example": {
             "kind": "faded",
@@ -698,6 +714,10 @@ export default {
         },
         {
           "id": "case",
+          "model": {
+            "id": "eng.ot.beyond.case",
+            "after": "example"
+          },
           "title": "Een cloud-MES bij een verpakker",
           "example": {
             "kind": "faded",
@@ -1110,6 +1130,10 @@ export default {
         },
         {
           "id": "backflush",
+          "model": {
+            "id": "eng.ot.orderflow.backflush",
+            "after": 1
+          },
           "title": "Backflush en afkeur",
           "teach": [
             "Veel bedrijven gebruiken backflush: het ERP boekt het materiaal automatisch af op basis van de stuklijst en de teruggemelde hoeveelheid, in plaats van elke zak granulaat te scannen. Dat scheelt veel handwerk.\n\nMaar backflush rekent met de norm en met de teruggemelde hoeveelheid. Is de afkeur hoger dan de stuklijst aanneemt, of telt alleen de goede hoeveelheid, dan klopt de voorraad niet meer. In SAP telt teruggemelde afkeur normaal mee; het gat zit dan in afkeur die niet wordt teruggemeld.",
@@ -1743,6 +1767,10 @@ export default {
         },
         {
           "id": "spike",
+          "model": {
+            "id": "eng.ot.historian.spike",
+            "after": 0
+          },
           "title": "Hoe streng comprimeren",
           "teach": [
             "Wat experts bespreken: hoe streng je comprimeert. Te ruim en je mist een korte piek bij een kwaliteitsprobleem; te krap en de opslag groeit hard.\n\nTypische fout: de standaardinstellingen van de leverancier nooit nagelopen, waardoor een belangrijke druk maar elke minuut wordt bewaard. Scherpe vraag: “Welke tags hebben we nodig voor kwaliteitsanalyse, en met welke deadband worden die bewaard?”"
@@ -1951,6 +1979,10 @@ export default {
         },
         {
           "id": "companion",
+          "model": {
+            "id": "eng.ot.opcua.companion",
+            "after": 1
+          },
           "title": "Afgesproken modellen en inkopen",
           "teach": [
             "Een informatiemodel per machine helpt maar half als elke bouwer het anders doet. Een companion specification is een afgesproken model voor één soort machine. Voorbeelden: EUROMAP 77 voor spuitgietmachines, umati voor gereedschapsmachines, en PackML voor verpakkingslijnen.\n\nLevert de bouwer volgens zo’n specificatie, dan ziet elke machine van die soort er voor het MES hetzelfde uit.",
@@ -2200,6 +2232,10 @@ export default {
         },
         {
           "id": "case",
+          "model": {
+            "id": "eng.ot.mqtt.case",
+            "after": "example"
+          },
           "title": "Een perserij benoemen",
           "example": {
             "kind": "faded",
@@ -2427,6 +2463,10 @@ export default {
         },
         {
           "id": "case",
+          "model": {
+            "id": "eng.ot.uns.case",
+            "after": "example"
+          },
           "title": "Acht systemen en een hub",
           "example": {
             "kind": "faded",
@@ -3070,6 +3110,10 @@ export default {
         },
         {
           "id": "online",
+          "model": {
+            "id": "eng.ot.change.online",
+            "after": 1
+          },
           "title": "Online en spoedwijzigingen",
           "teach": [
             "Veel PLC’s laten een online wijziging (online change) toe: het programma aanpassen terwijl de machine draait. Dat is handig bij een storing, maar riskant: een fout werkt meteen door, zonder test.\n\nRaakt een wijziging een veiligheidsfunctie, zoals een lichtscherm of noodstop, dan moet die functie opnieuw worden gevalideerd: getest of ze nog doet wat ze moet doen, bijvoorbeeld dat het lichtscherm de machine nog stopt.",
@@ -3269,6 +3313,10 @@ export default {
       "parts": [
         {
           "id": "models",
+          "model": {
+            "id": "eng.ot.governance.models",
+            "after": 1
+          },
           "title": "Drie modellen en governance",
           "teach": [
             "Er zijn grofweg drie modellen. Eén: OT valt onder IT, met een OT-team onder de IT-directeur. Voordeel: één netwerk- en securitybeleid. Risico: te weinig gevoel voor de productie.\n\nTwee: OT blijft bij engineering of de fabrieken, en volgt de IT-standaarden. Drie: een gezamenlijk OT-team met mensen uit beide werelden. Wat beter werkt, verschilt per bedrijf; daarover verschillen vakmensen echt van mening.",

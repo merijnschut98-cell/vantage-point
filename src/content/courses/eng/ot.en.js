@@ -77,6 +77,10 @@ export default {
         },
         {
           "id": "case",
+          "model": {
+            "id": "eng.ot.levels.case",
+            "after": "example"
+          },
           "title": "Placing six systems",
           "example": {
             "kind": "worked",
@@ -268,6 +272,10 @@ export default {
         },
         {
           "id": "meaning",
+          "model": {
+            "id": "eng.ot.purdue.meaning",
+            "after": 1
+          },
           "title": "What “level 3” means",
           "teach": [
             "The confusion lies in the words “level 3”. An MES supplier means a task: running orders. A network administrator means a part of the network: the plant network below the DMZ. A cloud MES is functionally level 3, but in the network it sits beyond level 5.\n\nSo always ask: “Do you mean what the system does, or where it sits in the network?” Drawings also differ by source; the numbering is a habit, not a law.",
@@ -474,6 +482,10 @@ export default {
         },
         {
           "id": "names",
+          "model": {
+            "id": "eng.ot.hierarchy.names",
+            "after": 1
+          },
           "title": "Names and depth",
           "teach": [
             "In practice the hierarchy becomes a naming convention: a fixed rule for how you name equipment and measurements, for example company/tilburg/pressshop/line3/press2/temperature. Each layer a fixed word, always in the same order.\n\nThose paths come back in the historian, in the MES and in the addresses that MQTT messages are sent under (MQTT is a messaging method for plant data). Choose them well now and you will not have to translate later.",
@@ -493,6 +505,10 @@ export default {
         },
         {
           "id": "case",
+          "model": {
+            "id": "eng.ot.hierarchy.case",
+            "after": "example"
+          },
           "title": "Naming a bakery group",
           "example": {
             "kind": "faded",
@@ -697,6 +713,10 @@ export default {
         },
         {
           "id": "case",
+          "model": {
+            "id": "eng.ot.beyond.case",
+            "after": "example"
+          },
           "title": "A packaging cloud MES",
           "example": {
             "kind": "faded",
@@ -1108,6 +1128,10 @@ export default {
         },
         {
           "id": "backflush",
+          "model": {
+            "id": "eng.ot.orderflow.backflush",
+            "after": 1
+          },
           "title": "Backflush and scrap",
           "teach": [
             "Many companies use backflush: the ERP books the material out automatically from the bill of materials and the confirmed quantity, instead of scanning every bag of granulate. That saves a lot of manual work.\n\nBut backflush calculates with the standard and the confirmed quantity. If scrap is higher than the bill of materials assumes, or only the good quantity counts, the stock is no longer right. In SAP, confirmed scrap is normally included; the gap then comes from scrap that is never confirmed.",
@@ -1741,6 +1765,10 @@ export default {
         },
         {
           "id": "spike",
+          "model": {
+            "id": "eng.ot.historian.spike",
+            "after": 0
+          },
           "title": "How hard to compress",
           "teach": [
             "What experts debate: how hard to compress. Too loose and you miss a short spike behind a quality problem; too tight and storage grows fast.\n\nTypical mistake: the supplier’s default settings never reviewed, so an important pressure is stored only once a minute. Sharp question: “Which tags do we need for quality analysis, and with what deadband are they stored?”"
@@ -1949,6 +1977,10 @@ export default {
         },
         {
           "id": "companion",
+          "model": {
+            "id": "eng.ot.opcua.companion",
+            "after": 1
+          },
           "title": "Agreed models and buying",
           "teach": [
             "An information model per machine only half helps if every builder does it differently. A companion specification is an agreed model for one kind of machine. Examples: EUROMAP 77 for injection moulding machines, umati for machine tools, and PackML for packaging lines.\n\nIf the builder delivers to such a specification, every machine of that kind looks the same to the MES.",
@@ -2198,6 +2230,10 @@ export default {
         },
         {
           "id": "case",
+          "model": {
+            "id": "eng.ot.mqtt.case",
+            "after": "example"
+          },
           "title": "Naming a press shop",
           "example": {
             "kind": "faded",
@@ -2425,6 +2461,10 @@ export default {
         },
         {
           "id": "case",
+          "model": {
+            "id": "eng.ot.uns.case",
+            "after": "example"
+          },
           "title": "Eight systems and a hub",
           "example": {
             "kind": "faded",
@@ -3065,6 +3105,10 @@ export default {
         },
         {
           "id": "online",
+          "model": {
+            "id": "eng.ot.change.online",
+            "after": 1
+          },
           "title": "Online and emergency changes",
           "teach": [
             "Many PLCs allow an online change: editing the program while the machine runs. That is handy during a fault, but risky: a mistake takes effect at once, without a test.\n\nIf a change touches a safety function, such as a light curtain or emergency stop, that function must be validated again: tested to show it still does its job, for instance that the light curtain still stops the machine.",
@@ -3264,6 +3308,10 @@ export default {
       "parts": [
         {
           "id": "models",
+          "model": {
+            "id": "eng.ot.governance.models",
+            "after": 1
+          },
           "title": "Three models and governance",
           "teach": [
             "There are roughly three models. One: OT sits under IT, with an OT team under the IT director. Advantage: one network and security policy. Risk: too little feel for production.\n\nTwo: OT stays with engineering or the plants and follows the IT standards. Three: a joint OT team with people from both worlds. What works better differs per company; practitioners genuinely disagree on it.",
