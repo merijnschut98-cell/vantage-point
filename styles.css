@@ -2393,6 +2393,8 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .case-card { line-height: 1.45; }
 .case-card > * { margin: 0; flex: none; }
 .case-card > .fc { flex: 1 0 auto; }
+/* a closed option takes no tap of its own: a tap on it turns the card, like anywhere else on it */
+.case-card .opt:disabled, .now-fc .opt:disabled { pointer-events: none; }
 .case-card > .reel-row { margin: auto -8px 0; }
 .case-head { font-family: var(--font-display); font-size: var(--text-md); font-weight: 600; color: var(--heading); }
 .case-sub { font-size: var(--text-sm); font-weight: 600; color: var(--heading); margin: 4px 0 0; }

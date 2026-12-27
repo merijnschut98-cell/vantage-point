@@ -1911,32 +1911,37 @@ export const testSection = (width, { scheme = 'light', reduced = false, big = fa
 
 // The hard cases: both pilots, and three of the later ones, played to the end once at 360 or 412 px. The block on the subject home (locked, then
 // open), a choice confirmed by a drag, a key and the small arrow, nothing about quality before the end, a reload
-// half way, the review, and no sideways scroll. `big`: all text at 130 percent. `offline`: the last part without a network.
+// half way, the review, and no sideways scroll. A confirmed choice turns the card to what happened; a tap turns it back and
+// forth, and the next gesture goes on. `big`: all text that much larger. `offline`: the last part without a network.
 const CASE_PLAYS = { 'eng.case.pomphuis': { subject: 'eng', anchor: 'eng.quality', steps: 6 }, 'pm.case.omstellen': { subject: 'pm', anchor: 'pm.stuck', steps: 5 },
   'eng.case.ovenlager': { subject: 'eng', anchor: 'eng.maintenance', steps: 5 }, 'eng.case.modem': { subject: 'eng', anchor: 'eng.ot', steps: 5 }, 'pm.case.aanvoerder': { subject: 'pm', anchor: 'pm.lead', steps: 5 } };
 const PILOTS = ['eng.case.pomphuis', 'pm.case.omstellen'];
 const QUALITY = /(Sterk|Verdedigbaar|Riskant|Schadelijk|Leerzame run|ervaren adviseur|Strong|Defensible|Risky|Harmful)/;
-export const caseSection = ({ width, scheme = 'light', lang = 'nl', big = false, offline = false, ids = PILOTS }) => async ({ browser, server, out }) => {
+export const caseSection = ({ width, height = width > 400 ? 820 : 740, scheme = 'light', lang = 'nl', big = false, offline = false, ids = PILOTS }) => async ({ browser, server, out }) => {
   const errors = [];
-  const tag = `cases-${width}-${scheme}${lang === 'en' ? '-en' : ''}${big ? '-130' : ''}`;
+  const factor = big === true ? 1.3 : big || 1;
+  const tag = `cases-${width}-${scheme}${lang === 'en' ? '-en' : ''}${big ? `-${Math.round(factor * 100)}` : ''}`;
   const check = (ok, msg) => { if (!ok) errors.push(`${tag}: ${msg}`); };
-  const ctx = await browser.newContext({ viewport: { width, height: 800 }, deviceScaleFactor: 2, colorScheme: scheme, reducedMotion: scheme === 'dark' ? 'reduce' : 'no-preference', serviceWorkers: offline ? 'allow' : 'block' });
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, colorScheme: scheme, reducedMotion: scheme === 'dark' ? 'reduce' : 'no-preference', serviceWorkers: offline ? 'allow' : 'block' });
   await ctx.addInitScript(`try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'eng', swipeSeen: true }, settings: { lang: '${lang}' } })); } catch {}`);
   const page = await ctx.newPage();
   page.on('pageerror', (e) => errors.push(`${tag}: ${e.message}`));
   await page.goto(server.base);
   await page.waitForFunction(() => window.__app);
-  // 130 percent: every text size token a third larger (all sizes in the app are these tokens or follow from them).
-  const scale = () => (big ? page.evaluate(() => {
+  // Larger text: every text size token that much larger (all sizes in the app are these tokens or follow from them).
+  const scale = () => (big ? page.evaluate((by) => {
     const root = document.documentElement;
     if (root.dataset.big) return;
     root.dataset.big = '1';
     for (const k of ['2xs', 'xs', 'sm', 'base', 'md', 'lg', 'xl', '2xl', '3xl']) {
       const v = parseFloat(getComputedStyle(root).getPropertyValue(`--text-${k}`));
-      if (v) root.style.setProperty(`--text-${k}`, `${v * 1.3}px`);
+      if (v) root.style.setProperty(`--text-${k}`, `${v * by}px`);
     }
-  }) : null);
+  }, factor) : null);
   const card = page.locator('.reel-card.deck-top');
+  const turned = async (face) => { await card.locator(`.fc-${face}`).waitFor(); await settle(); };
+  // under larger text the back can be longer than the card: the gesture pages from its end
+  const toEnd = () => card.evaluate((e) => { e.scrollTop = e.scrollHeight; });
   const settle = () => page.waitForTimeout(600);
   const shot = async (name) => { await scale(); await cardStill(page); await page.screenshot({ path: `${out}/${tag}-${name}.png` }); };
   const tidy = async (where) => {
@@ -2013,8 +2018,32 @@ export const caseSection = ({ width, scheme = 'light', lang = 'nl', big = false,
       check(!inSight.bar, `step ${i + 1}: an empty bar lies over the card`);
       check(((await recordNow())?.progress?.p.split('.').length || 0) === i, `step ${i + 1}: saved before the card was turned`);
       if (i === 0 || need === 2) { await card.locator('.case-hint').scrollIntoViewIfNeeded(); await shot(`${short}-step${i + 1}-chosen`); }
-      await ways[i % ways.length](); await settle();
+      const place = await page.locator('.reel-place').innerText();
+      await ways[i % ways.length](); await turned('back');
       if (i < steps - 1) check((await recordNow())?.progress?.p.split('.').length === i + 1, `step ${i + 1}: not saved after turning (${JSON.stringify(await recordNow())})`);
+      check(await page.locator('.reel-place').innerText() === place, `step ${i + 1}: the confirming gesture left the card`);
+      const back = await card.locator('.fc-back').innerText();
+      check(!QUALITY.test(await card.locator('.fc-head').innerText()), `step ${i + 1}: the back says something about quality`);
+      check(await card.locator('.fc-back').getAttribute('data-result') === 'chosen', `step ${i + 1}: the back carries a result`);
+      check(await card.locator('.case-hint').innerText() === '', `step ${i + 1}: the line of the front stays under the back`);
+      await tidy(`back ${i + 1}`);
+      if (i === 0 || need === 2) await shot(`${short}-step${i + 1}-back`);
+      if (i === 0) {
+        // a tap turns it back and forth; the quiet button too, by the keyboard, and the focus goes with it
+        await card.locator('.fc-title').click(); await turned('front');
+        check(await card.locator('.case-opt:disabled.case-on').count() === need, 'turned back: his choice, closed');
+        await shot(`${short}-step1-turned-back`);
+        const button = card.locator('.fc-front .answer-turn');
+        await button.scrollIntoViewIfNeeded();
+        check((await button.boundingBox()).height >= 44, 'the turn button is under 44 px');
+        await button.focus();
+        await page.keyboard.press('Enter'); await turned('back');
+        check(await page.evaluate(() => document.activeElement?.classList.contains('fc-title')), 'after a turn by the keyboard the heading of the back has the focus');
+        check(await card.locator('.fc-back').innerText() === back, 'turned twice, the back is another one');
+      }
+      await toEnd();
+      await ways[(i + 1) % ways.length](); await settle();
+      if (i < steps - 1) check(await card.locator('.fc-front .case-opt').count() > 0, `step ${i + 1}: the next gesture did not go on`);
       if (i === 2) {
         if (offline) {
           await page.evaluate(() => navigator.serviceWorker.ready);
@@ -2028,9 +2057,14 @@ export const caseSection = ({ width, scheme = 'light', lang = 'nl', big = false,
         await card.locator('.case-opt').first().waitFor();
         await settle();
         check((await page.locator('.reel-place').innerText()).includes(`${i + 2}`), 'after a reload he is at the next step');
-        // back: the step before is there, with his choice and nothing to change
+        check(await card.locator('.fc-front .case-after').count() === 1, 'after a reload the card does not say what happened');
+        await shot(`${short}-reopened`);
+        // back: the step before lies on its back; turned, his choice and nothing to change
         await card.locator('.reel-prev').click(); await settle();
+        check(await card.locator('.fc-back').count() === 1, 'the step before does not lie on its back');
+        await card.locator('.fc-back .answer-turn').click(); await turned('front');
         check(await card.locator('.case-opt:disabled.case-on').count() > 0, 'the step before shows his choice, closed');
+        await toEnd();
         await arrow(); await settle();
       }
     }
@@ -2055,8 +2089,8 @@ export const caseSection = ({ width, scheme = 'light', lang = 'nl', big = false,
     await shot(`${short}-7-take`);
     check(await card.locator('.reel-next').count() === 0, 'nothing after the last card');
     check(await page.locator('.reel-card.deck-top .btn-primary').count() === 0, 'no filled button in a case');
-    // closed with the cross: back on the home, and the case opens on its review
-    await page.locator('.round-top .icon-btn').click();
+    // closed with the cross (the first case) or the phone's back: back on the home, and the case opens on its review
+    if (id === ids[0]) await page.locator('.round-top .icon-btn').click(); else await page.goBack();
     await page.locator(`button.case-row[data-case="${id}"]`).click();
     await card.locator('.case-band').waitFor();
     if (id === ids[0]) {
@@ -2069,6 +2103,115 @@ export const caseSection = ({ width, scheme = 'light', lang = 'nl', big = false,
     }
   }
   await ctx.close();
+  return errors;
+};
+
+// "Wereld nu" with the sample pack of the repository (no week pack is published, and none is switched on here): the
+// question of an item is a small card inside the item's card; a tap on an option turns it, a tap turns it back and
+// forth, the item counts as before, a swipe goes on and the phone's back goes to the list.
+export const nowSection = ({ width, height, scheme = 'light', lang = 'nl', big = 0, reduced = false }) => async ({ browser, server, out }) => {
+  const errors = [];
+  const tag = `now-${width}-${scheme}-${lang}${big ? `-${Math.round(big * 100)}` : ''}`;
+  const check = (ok, msg) => { if (!ok) errors.push(`${tag}: ${msg}`); };
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, hasTouch: true, colorScheme: scheme, reducedMotion: reduced ? 'reduce' : 'no-preference', serviceWorkers: 'block' });
+  await ctx.addInitScript(`try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'world', swipeSeen: true }, settings: { lang: '${lang}' } })); } catch {}`);
+  const page = await ctx.newPage();
+  page.on('pageerror', (e) => errors.push(`${tag}: ${e.message}`));
+  await page.goto(server.base);
+  await page.waitForFunction(() => window.__app);
+  await page.evaluate(async (by) => {
+    const { samplePack, sampleIndex } = await import('/tests/fixtures/nowpack-sample.js');
+    window.__app.nowSource = { index: async () => sampleIndex(), pack: async () => samplePack() };
+    if (by) {
+      const root = document.documentElement;
+      for (const k of ['2xs', 'xs', 'sm', 'base', 'md', 'lg', 'xl', '2xl', '3xl']) {
+        const v = parseFloat(getComputedStyle(root).getPropertyValue(`--text-${k}`));
+        if (v) root.style.setProperty(`--text-${k}`, `${v * by}px`);
+      }
+    }
+    window.__app.go('now', {});
+  }, big);
+  const card = page.locator('.reel-card.deck-top');
+  const settle = () => page.waitForTimeout(900);
+  const shot = async (name) => { await cardStill(page); await page.screenshot({ path: `${out}/${tag}-${name}.png` }); };
+  const tidy = async (where) => {
+    await noOverflow(page, `${tag} ${where}`, check);
+    check(await card.evaluate((e) => e.scrollWidth - e.clientWidth) <= 1, `${where}: the card scrolls sideways`);
+  };
+  const stored = () => page.evaluate(() => JSON.stringify([window.__app.state.courses.world.lessons, window.__app.state.xp || 0]));
+  try {
+    await page.locator('.now-row').first().tap();
+    await card.locator('.now-fc .fc-front').first().waitFor();
+    await settle();
+    const q1 = card.locator('.now-q').first();
+    await shot('1-guess');
+    await tidy('guess');
+    check(await card.locator('.now-body').isHidden(), 'the story shows before the guess');
+    const empty = await stored();
+    // a tap on the card beside an option does not turn an open question
+    await q1.locator('.quiz-q').tap(); await page.waitForTimeout(300);
+    check(await q1.locator('.fc-back').count() === 0, 'an open question turned');
+    await q1.locator('.opt').first().tap();
+    await q1.locator('.fc-back').waitFor();
+    await card.locator('.now-story').waitFor();
+    await settle();
+    await shot('2-turned');
+    await tidy('turned');
+    check(await stored() === empty, 'one of two answered and something is stored');
+    check(await card.locator('.reel-next').count() === 1, 'the item card itself lost its arrow');
+    const answer = await q1.locator('.fc-back').innerText();
+    await q1.locator('.fc-head').tap();
+    await q1.locator('.fc-front').waitFor(); await settle();
+    check(await q1.locator('.opt:disabled').count() > 1, 'turned back: the options are open again');
+    await shot('3-turned-back');
+    // a tap on a closed option turns the card too
+    await page.waitForTimeout(400);
+    const o = await q1.locator('.opt').first().boundingBox();
+    await page.touchscreen.tap(o.x + o.width / 2, o.y + o.height / 2);
+    await q1.locator('.fc-back').waitFor(); await settle();
+    await q1.locator('.fc-head').tap();
+    await q1.locator('.fc-front').waitFor(); await settle();
+    const button = q1.locator('.answer-turn');
+    check((await button.boundingBox()).height >= 44, 'the turn button is under 44 px');
+    await button.focus();
+    await page.keyboard.press('Enter');
+    await q1.locator('.fc-back').waitFor(); await settle();
+    check(await page.evaluate(() => document.activeElement?.classList.contains('fc-title')), 'by the keyboard the focus does not go to the heading');
+    check(await q1.locator('.fc-back').innerText() === answer, 'turned twice, the back is another one');
+    // the second question: the item counts at the tap
+    const q2 = card.locator('.now-q').nth(1);
+    await q2.locator('.opt').first().scrollIntoViewIfNeeded();
+    await q2.locator('.opt').first().tap();
+    check(await stored() !== empty, 'the item did not count at the tap');
+    await q2.locator('.fc-back').waitFor(); await settle();
+    check((await card.locator('.now-done').innerText()).includes('+2 XP'), 'the line that it is read is not there');
+    await shot('4-second-turned');
+    await tidy('second');
+    check(await page.locator('.now-screen .btn-primary').count() === 0, 'a filled button on an item');
+    // a swipe goes on
+    const at = await card.locator('.now-meta').innerText();
+    await card.evaluate((e) => { e.scrollTop = 0; });
+    const b = await page.locator('.reel').boundingBox();
+    await page.mouse.move(b.x + b.width - 40, b.y + 60);
+    await page.mouse.down();
+    await page.mouse.move(b.x + 40, b.y + 60, { steps: 8 });
+    await page.mouse.up();
+    await settle();
+    check(await card.locator('.now-meta').innerText() !== at, 'a swipe did not go on');
+    await page.goBack();
+    await page.locator('.now-row').first().waitFor();
+    check(await page.locator('.now-row.read').count() === 1, 'the list does not mark one item as read');
+    const kept = await stored();
+    await page.locator('.now-row').first().tap();
+    await card.locator('.now-fc .fc-front').first().waitFor(); await settle();
+    check(await card.locator('.now-body').isVisible(), 'read before: the story waits for a guess again');
+    await card.locator('.now-q').first().locator('.opt').first().scrollIntoViewIfNeeded();
+    await card.locator('.now-q').first().locator('.opt').first().tap();
+    await card.locator('.now-q .fc-back').first().waitFor();
+    check(await stored() === kept, 'answered again and something changed');
+    await page.goBack();
+    await page.locator('.now-row').first().waitFor();
+  } catch (e) { check(false, e.message.split('\n')[0]); await shot('error').catch(() => {}); } finally { await ctx.close(); }
   return errors;
 };
 
@@ -2160,6 +2303,10 @@ export const microSections = [
   { name: 'hard cases at 360 px with all text at 130 percent', run: caseSection({ width: 360, big: true, ids: ['eng.case.pomphuis'] }) },
   { name: 'hard cases at 360 px, text at 130 percent: the oven bearing and the captain', run: caseSection({ width: 360, big: true, ids: ['eng.case.ovenlager', 'pm.case.aanvoerder'] }) },
   { name: 'hard cases at 412 px, dark, English, offline: the quick little box', run: caseSection({ width: 412, scheme: 'dark', lang: 'en', offline: true, ids: ['eng.case.modem'] }) },
+  { name: 'hard cases at 360 x 740 with all text at 200 percent', run: caseSection({ width: 360, big: 2, ids: ['pm.case.omstellen'] }) },
+  { name: 'Wereld nu at 360 x 740: a question card inside the item turns', run: nowSection({ width: 360, height: 740 }) },
+  { name: 'Wereld nu at 412 x 820, dark, English, reduced motion', run: nowSection({ width: 412, height: 820, scheme: 'dark', lang: 'en', reduced: true }) },
+  { name: 'Wereld nu at 360 x 740 with all text at 200 percent', run: nowSection({ width: 360, height: 740, big: 2 }) },
   { name: 'the list of cases at 360 px, text at 130 percent: none, one and all open', run: caseListSection({ width: 360, big: true }) },
   { name: 'the list of cases at 412 px, dark, English: none, one and all open', run: caseListSection({ width: 412, scheme: 'dark', lang: 'en' }) },
 ];
