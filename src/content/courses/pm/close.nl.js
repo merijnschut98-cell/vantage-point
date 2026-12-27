@@ -1699,7 +1699,7 @@ export default {
             "ask": "Hoe sluit je dit project ordelijk af?",
             "reveal": "Balans opmaken, dan per punt een veilig stoppunt. De cel: er wordt niets meer verplaatst; de twee verplaatste machines blijven staan, want terugzetten kost geld en de doorstroming werkt, en de routing in het planningssysteem wordt daarop aangepast. De instelstandaard: twee trainingen voor de nachtploeg, zodat in alle ploegen één standaard draait. De 5S-indeling is af: overdragen aan de teamleider.\n\nDan factureren volgens de beëindigingsclausule, een eindrapport van één A4 met waarom het stopte, en een korte terugblik. Aan het team: “Jullie standaard en de 5S blijven; alleen de cel gaat niet door.”"
           },
-          "model": { "id": "pm.close.stop.money", "after": 1 },
+          "model": { "id": "pm.close.stop.money", "after": 0 },
           "ask": [
             "r3",
             "c1"
@@ -2627,7 +2627,6 @@ export default {
           "simpler": [
             "Denk aan kinderen die met een paar stickers mogen kiezen welk uitje ze het leukst vinden. Ieder plakt evenveel, dus de stem van het luidste kind telt niet zwaarder."
           ],
-          "model": { "id": "pm.close.formats.choose", "after": 0 },
           "ask": [
             "r2"
           ]
@@ -2671,6 +2670,7 @@ export default {
             "ask": "Hoe ontwerp je de 90 minuten, fase voor fase?",
             "reveal": "Toon zetten, 10 minuten: check-in met één woord, en de afspraak dat het over het proces gaat, niet over wie. Verzamelen, 25 minuten: 4L op post-its, eerst ieder voor zich en zonder naam, gemengd opgehangen in plaats van per ploeg.\n\nInzichten, 25 minuten: thema’s maken in gemengde duo’s van dag en nacht. Besluiten, 20 minuten: stippenstemmen, drie stippen per persoon, en twee acties met een eigenaar. Afsluiten, 10 minuten: ROTI en vragen wat de laagste scores misten."
           },
+          "model": { "id": "pm.close.formats.tension", "after": 0 },
           "ask": [
             "r4",
             "c1"

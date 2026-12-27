@@ -1699,7 +1699,7 @@ export default {
             "ask": "How do you close this project in an orderly way?",
             "reveal": "Take stock, then a safe stopping point for each item. The cell: nothing more is moved; the two moved machines stay, because moving them back costs money and the flow works, and the routing in the planning system is updated to match. The set-up standard: two training sessions for the night shift, so one standard runs on all shifts. The 5S layout is done: hand it to the team leader.\n\nThen invoice according to the termination clause, write a one-page closing report with why it stopped, and hold a short retrospective. To the team: “Your standard and the 5S stay; only the cell is not going ahead.”"
           },
-          "model": { "id": "pm.close.stop.money", "after": 1 },
+          "model": { "id": "pm.close.stop.money", "after": 0 },
           "ask": [
             "r3",
             "c1"
@@ -2627,7 +2627,6 @@ export default {
           "simpler": [
             "Think of children who may use a few stickers to choose which outing they like best. Each sticks the same amount, so the loudest child’s vote does not weigh more."
           ],
-          "model": { "id": "pm.close.formats.choose", "after": 0 },
           "ask": [
             "r2"
           ]
@@ -2671,6 +2670,7 @@ export default {
             "ask": "How do you design the 90 minutes, phase by phase?",
             "reveal": "Set the stage, 10 minutes: a one-word check-in, and the agreement that it is about the process, not about who. Gather, 25 minutes: 4Ls on sticky notes, first each on their own and without a name, hung mixed rather than by shift.\n\nInsights, 25 minutes: make themes in mixed pairs of day and night. Decide, 20 minutes: dot voting, three dots per person, and two actions with an owner. Close, 10 minutes: ROTI and ask what the lowest scores missed."
           },
+          "model": { "id": "pm.close.formats.tension", "after": 0 },
           "ask": [
             "r4",
             "c1"

@@ -17,7 +17,7 @@ const { renderLesson } = await import('../src/ui/lesson.js');
 const { trailModel } = await import('../src/ui/lessontrail.js');
 const { FLIP_MS } = await import('../src/ui/flashcard.js');
 
-const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.six', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon', 'pm.approach.families.example', 'pm.approach.tailor.size', 'pm.land.training.twi', 'pm.land.training.check', 'pm.land.sdca.two', 'pm.land.change.models', 'pm.land.sustain.dip', 'pm.land.standardwork.wip', 'pm.land.skills.iluo', 'pm.land.change.adkar', 'pm.land.tiered.escalate', 'pm.land.benefits.owner', 'pm.land.audits.design', 'pm.land.yokoten.copy', 'pm.land.hansei.aar', 'pm.lead.power.sources', 'pm.lead.persuade.seven', 'pm.lead.influence.map', 'pm.lead.coalition.rings', 'pm.lead.feedback.sbi', 'pm.lead.candor.quadrants', 'pm.lead.difficult.three', 'pm.lead.triggers.three', 'pm.lead.listen.pies', 'pm.lead.kata.shape', 'pm.lead.kata.roles', 'pm.lead.situational.styles', 'pm.lead.situational.grow', 'pm.lead.stages.five', 'pm.lead.teams.pyramid', 'pm.lead.safety.zones', 'pm.measure.flowbasics.times', 'pm.measure.little.law', 'pm.measure.metrics.balancing', 'pm.measure.metrics.percentile', 'pm.analyse.funnel.funnel', 'pm.analyse.constraint.kingman', 'pm.analyse.valueadd.classes', 'pm.measure.walk.eight', 'pm.measure.map.lanes', 'pm.measure.plan.table', 'pm.analyse.pareto.vital', 'pm.analyse.traps.third', 'pm.analyse.evidence.scatter', 'pm.analyse.choose.matrix', 'world.how.burn.triangle', 'world.how.convert.chain', 'world.how.heatclaim.ladder', 'world.how.sky.front', 'world.how.forecast.codes', 'world.how.chaos.plume', 'world.how.climate.worlds', 'world.how.body.circuit', 'world.how.claims.ladder', 'world.how.claims.risk', 'world.how.web.route', 'world.how.gps.distances', 'world.how.chips.chain', 'world.how.ai.nextword', 'world.how.ai.questions', 'eng.improve.whys.chain', 'eng.improve.isisnot.distinction', 'eng.improve.breakdown.gap', 'eng.improve.system.rules', 'eng.flow.toc.steps', 'eng.flow.toc.subordinate', 'eng.flow.batch.eoq', 'eng.flow.wheel.wheel', 'eng.flow.wheel.matrix', 'eng.flow.precedence.diagram', 'eng.flow.takt.lead', 'eng.flow.balance.yamazumi', 'eng.improve.a3.sheet', 'eng.improve.8d.steps', 'eng.improve.kaizen.shape', 'eng.flow.teep.teep', 'eng.quality.sigma.rty', 'eng.quality.fmea.levers', 'eng.quality.controlplan.plan', 'pm.consult.trust.equation', 'pm.consult.pricing.forms', 'pm.consult.roles.block', 'pm.consult.roles.schein', 'pm.consult.humble.levels', 'pm.consult.scale.maister', 'pm.consult.scale.leverage', 'pm.stuck.diagnose.kinds', 'pm.stuck.facts.triangulate', 'pm.stuck.rootcause.iceberg', 'pm.stuck.cynefin.chaos', 'pm.stuck.blocker.levels', 'pm.stuck.turf.clash', 'pm.stuck.smallwins.principle', 'eng.quality.sigma.shift', 'eng.quality.chartchoice.tree', 'eng.quality.eightd.whys', 'eng.quality.tolerance.nominal', 'eng.quality.stackup.rss', 'eng.quality.datatools.histogram', 'eng.quality.spcpractice.precontrol', 'pm.negotiate.interests.position', 'pm.negotiate.batna.theirs', 'pm.negotiate.concede.pattern', 'pm.negotiate.package.value', 'pm.negotiate.package.meso', 'pm.negotiate.no.yesnoyes', 'pm.negotiate.assert.modes', 'pm.negotiate.prepare.sheet', 'pm.negotiate.anchor.anchor', 'pm.negotiate.senior.fvr', 'pm.negotiate.escalate.bridge', 'pm.outside.humility.trap', 'pm.outside.fail.premortem', 'pm.outside.estimates.reference', 'pm.outside.decide.doors', 'pm.outside.keep.three', 'pm.outside.time.drivers', 'pm.outside.learnfast.contribute', 'pm.plan.wbs.tree', 'pm.plan.scope.a4', 'pm.plan.products.external', 'pm.plan.control.rolling', 'pm.plan.network.backward', 'pm.plan.compress.two', 'pm.plan.estimate.range', 'pm.plan.techniques.bottomup', 'pm.plan.spread.confidence', 'pm.plan.chain.buffer', 'pm.plan.chain.fever', 'pm.plan.raci.letters', 'pm.plan.capacity.histogram', 'pm.plan.riskvalue.respons', 'world.earth.globe.latitude', 'world.earth.projection.choose', 'world.earth.projection.time', 'world.earth.chokepoints.gulf', 'world.earth.chokepoints.price', 'world.earth.lens.limits', 'world.earth.zones.seasons', 'world.earth.zones.belts', 'world.earth.greenhouse.more', 'world.earth.greenhouse.bath', 'world.earth.delta.soft', 'world.earth.delta.rise', 'world.earth.outlook.sort', 'world.earth.sources.reserve', 'world.earth.critical.where', 'world.earth.critical.why', 'world.earth.scarcity.close', 'world.earth.scarcity.water', 'world.earth.scarcity.food', 'world.earth.curse.risk', 'world.earth.curse.curse', 'world.earth.curse.manage', 'world.earth.population.define', 'world.earth.ageing.why', 'world.earth.migration.paradox', 'world.earth.migration.both', 'world.earth.migration.kinds', 'world.earth.demography.ratio', 'world.earth.demography.births', 'world.earth.demography.places', 'world.earth.demography.forecast', 'pm.run.workstreams.split', 'pm.run.earned.read', 'pm.run.exception.eac', 'pm.run.steerco.nemawashi', 'pm.run.scope.goal', 'pm.run.issues.log', 'pm.run.tiers.feedback', 'pm.close.runchart.limits', 'pm.close.lessonbank.loops', 'pm.close.attribution.did', 'pm.close.stop.money', 'pm.close.formats.choose', 'pm.close.formats.close', 'pm.close.evaluation.limits'];
+const LIVE = ['eng.improve.pdca.cycle', 'pm.intake.stakeholders.map', 'eng.improve.fishbone.bones', 'eng.flow.oee.six', 'pm.intake.sipoc.whatis', 'pm.approach.route.phases', 'eng.safety.risk.strategy', 'eng.improve.vsm.symbols', 'pm.close.report.pyramid', 'eng.flow.changeover.smed', 'eng.maintenance.failure.bathtub', 'speak.words.tone.build', 'pm.run.status.melon', 'pm.approach.families.example', 'pm.approach.tailor.size', 'pm.land.training.twi', 'pm.land.training.check', 'pm.land.sdca.two', 'pm.land.change.models', 'pm.land.sustain.dip', 'pm.land.standardwork.wip', 'pm.land.skills.iluo', 'pm.land.change.adkar', 'pm.land.tiered.escalate', 'pm.land.benefits.owner', 'pm.land.audits.design', 'pm.land.yokoten.copy', 'pm.land.hansei.aar', 'pm.lead.power.sources', 'pm.lead.persuade.seven', 'pm.lead.influence.map', 'pm.lead.coalition.rings', 'pm.lead.feedback.sbi', 'pm.lead.candor.quadrants', 'pm.lead.difficult.three', 'pm.lead.triggers.three', 'pm.lead.listen.pies', 'pm.lead.kata.shape', 'pm.lead.kata.roles', 'pm.lead.situational.styles', 'pm.lead.situational.grow', 'pm.lead.stages.five', 'pm.lead.teams.pyramid', 'pm.lead.safety.zones', 'pm.measure.flowbasics.times', 'pm.measure.little.law', 'pm.measure.metrics.balancing', 'pm.measure.metrics.percentile', 'pm.analyse.funnel.funnel', 'pm.analyse.constraint.kingman', 'pm.analyse.valueadd.classes', 'pm.measure.walk.eight', 'pm.measure.map.lanes', 'pm.measure.plan.table', 'pm.analyse.pareto.vital', 'pm.analyse.traps.third', 'pm.analyse.evidence.scatter', 'pm.analyse.choose.matrix', 'world.how.burn.triangle', 'world.how.convert.chain', 'world.how.heatclaim.ladder', 'world.how.sky.front', 'world.how.forecast.codes', 'world.how.chaos.plume', 'world.how.climate.worlds', 'world.how.body.circuit', 'world.how.claims.ladder', 'world.how.claims.risk', 'world.how.web.route', 'world.how.gps.distances', 'world.how.chips.chain', 'world.how.ai.nextword', 'world.how.ai.questions', 'eng.improve.whys.chain', 'eng.improve.isisnot.distinction', 'eng.improve.breakdown.gap', 'eng.improve.system.rules', 'eng.flow.toc.steps', 'eng.flow.toc.subordinate', 'eng.flow.batch.eoq', 'eng.flow.wheel.wheel', 'eng.flow.wheel.matrix', 'eng.flow.precedence.diagram', 'eng.flow.takt.lead', 'eng.flow.balance.yamazumi', 'eng.improve.a3.sheet', 'eng.improve.8d.steps', 'eng.improve.kaizen.shape', 'eng.flow.teep.teep', 'eng.quality.sigma.rty', 'eng.quality.fmea.levers', 'eng.quality.controlplan.plan', 'pm.consult.trust.equation', 'pm.consult.pricing.forms', 'pm.consult.roles.block', 'pm.consult.roles.schein', 'pm.consult.humble.levels', 'pm.consult.scale.maister', 'pm.consult.scale.leverage', 'pm.stuck.diagnose.kinds', 'pm.stuck.facts.triangulate', 'pm.stuck.rootcause.iceberg', 'pm.stuck.cynefin.chaos', 'pm.stuck.blocker.levels', 'pm.stuck.turf.clash', 'pm.stuck.smallwins.principle', 'eng.quality.sigma.shift', 'eng.quality.chartchoice.tree', 'eng.quality.eightd.whys', 'eng.quality.tolerance.nominal', 'eng.quality.stackup.rss', 'eng.quality.datatools.histogram', 'eng.quality.spcpractice.precontrol', 'pm.negotiate.interests.position', 'pm.negotiate.batna.theirs', 'pm.negotiate.concede.pattern', 'pm.negotiate.package.value', 'pm.negotiate.package.meso', 'pm.negotiate.no.yesnoyes', 'pm.negotiate.assert.modes', 'pm.negotiate.prepare.sheet', 'pm.negotiate.anchor.anchor', 'pm.negotiate.senior.fvr', 'pm.negotiate.escalate.bridge', 'pm.outside.humility.trap', 'pm.outside.fail.premortem', 'pm.outside.estimates.reference', 'pm.outside.decide.doors', 'pm.outside.keep.three', 'pm.outside.time.drivers', 'pm.outside.learnfast.contribute', 'pm.plan.wbs.tree', 'pm.plan.scope.a4', 'pm.plan.products.external', 'pm.plan.control.rolling', 'pm.plan.network.backward', 'pm.plan.compress.two', 'pm.plan.estimate.range', 'pm.plan.techniques.bottomup', 'pm.plan.spread.confidence', 'pm.plan.chain.buffer', 'pm.plan.chain.fever', 'pm.plan.raci.letters', 'pm.plan.capacity.histogram', 'pm.plan.riskvalue.respons', 'world.earth.globe.latitude', 'world.earth.projection.choose', 'world.earth.projection.time', 'world.earth.chokepoints.gulf', 'world.earth.chokepoints.price', 'world.earth.lens.limits', 'world.earth.zones.seasons', 'world.earth.zones.belts', 'world.earth.greenhouse.more', 'world.earth.greenhouse.bath', 'world.earth.delta.soft', 'world.earth.delta.rise', 'world.earth.outlook.sort', 'world.earth.sources.reserve', 'world.earth.critical.where', 'world.earth.critical.why', 'world.earth.scarcity.close', 'world.earth.scarcity.water', 'world.earth.scarcity.food', 'world.earth.curse.risk', 'world.earth.curse.curse', 'world.earth.curse.manage', 'world.earth.population.define', 'world.earth.ageing.why', 'world.earth.migration.paradox', 'world.earth.migration.both', 'world.earth.migration.kinds', 'world.earth.demography.ratio', 'world.earth.demography.births', 'world.earth.demography.places', 'world.earth.demography.forecast', 'pm.run.workstreams.split', 'pm.run.earned.read', 'pm.run.exception.eac', 'pm.run.steerco.nemawashi', 'pm.run.scope.goal', 'pm.run.issues.log', 'pm.run.tiers.feedback', 'pm.close.runchart.limits', 'pm.close.lessonbank.loops', 'pm.close.attribution.did', 'pm.close.stop.money', 'pm.close.formats.tension', 'pm.close.formats.close', 'pm.close.evaluation.limits'];
 const kinds = (cards, part) => cards.filter((c) => c.part === part).map((c) => c.kind).join(' ');
 const card = (after) => ({ id: 'x.y.z.a', after });
 const lessonOf = (part) => flatLesson({ id: 'x.y.z', said: 'Said.', parts: [{ id: 'a', title: 'A', ask: [], ...part }] });
@@ -285,6 +285,11 @@ test('earned: planned, earned and spent are three lines from the data, and SPI a
   const shown = texts(nodes).join(' | ');
   assert.match(shown, /SPI = 60 \/ 100 = 0,6/);
   assert.match(shown, /CPI = 60 \/ 80 = 0,75/);
+  // Each dot has the colour of its line.
+  for (const [cls, node] of [['mc-head-on', p], ['mc-run-dot', a], ['mc-head', e]]) {
+    const cy = Number(ofClass(nodes, cls, 'circle')[0].attrs.cy);
+    assert.ok(node.attrs.d.includes(` ${cy}`), cls);
+  }
   assert.equal(ev[now] / pv[now], 0.6);
   assert.equal(ev[now] / ac[now], 0.75);
 });
@@ -308,20 +313,42 @@ test('runchart: the median of the weeks before, and after the change at least si
   assert.ok(texts(nodes).includes(`${m.draw.after.length} op rij`));
 });
 
-test('did: the effect is the gap after minus the gap before, the same as the two changes compared', async () => {
+test('did: the effect is your fall minus the other fall, and the distance to where your line would have ended', async () => {
   const m = await live('pm.close.attribution.did');
   const [a, b] = m.draw.yours;
   const [c, d] = m.draw.other;
-  assert.equal((b - d) - (a - c), (b - a) - (d - c));
-  const shown = texts(drawn(m));
-  for (const t of [`${a} − ${c} = ${a - c}`, `${b} − ${d} = ${b - d}`, `${b - d} − ${a - c} = −${(a - c) - (b - d)}`]) assert.ok(shown.some((x) => x.includes(t)), t);
+  const nodes = drawn(m);
+  const shown = texts(nodes);
+  for (const t of [`${a} − ${b} = ${a - b}`, `${c} − ${d} = ${c - d}`, `${a - b} − ${c - d} = ${a - b - (c - d)}`]) assert.ok(shown.some((x) => x.includes(t)), t);
+  // Without the project your line runs parallel to the other one, and the effect is the gap that is left at the end.
+  const slope = (cls) => { const l = ofClass(nodes, cls, 'line')[0].attrs; return l.y2 - l.y1; };
+  assert.ok(Math.abs(slope('mc-lost') - slope('mc-dash')) < 0.2);
+  assert.equal(a - (c - d) - b, a - b - (c - d));
+  // A dot has the colour of its line: yours are mc-head, the other line's mc-head-on.
+  const ends = (cls) => { const l = ofClass(nodes, cls, 'line')[0].attrs; return [l.y1, l.y2]; };
+  assert.deepEqual(ofClass(nodes, 'mc-head', 'circle').map((o) => o.attrs.cy), ends('mc-curve'));
+  assert.deepEqual(ofClass(nodes, 'mc-head-on', 'circle').map((o) => o.attrs.cy), ends('mc-dash'));
+});
+
+test('sunk: two equal choices, neither filled as if it were the right one', async () => {
+  const nodes = drawn(await live('pm.close.stop.money'));
+  assert.equal(ofClass(nodes, 'mc-ext-solid', 'rect').length, 2);
+  assert.equal(ofClass(nodes, 'mc-cell-on', 'rect').length, 0);
+});
+
+test('nemawashi: one tree stands in the ground with a trench around it, the other hangs above its new hole', async () => {
+  const m = await live('pm.run.steerco.nemawashi');
+  const nodes = drawn(m);
+  const [first, second] = ofClass(nodes, 'mc-go', 'ellipse');
+  assert.ok(second.attrs.cy < first.attrs.cy, 'the second tree is lifted');
+  assert.equal(ofClass(nodes, 'mc-head', 'circle').length, 2 * m.draw.members, 'each member alone, then all at the table');
 });
 
 test('nps: eleven boxes from 0 to 10 in the groups 0-6, 7-8 and 9-10, promoters minus detractors', async () => {
   const m = await live('pm.close.evaluation.limits');
   const nodes = drawn(m);
-  const boxes = nodes.filter((n) => n.tag === 'rect' && /mc-(cell|cell-on|wait)$/.test(n.attrs.class));
-  assert.deepEqual(['mc-cell', 'mc-wait', 'mc-cell-on'].map((c) => boxes.filter((b) => b.attrs.class === c).length), [7, 2, 2]);
+  const boxes = nodes.filter((n) => n.tag === 'rect' && /mc-(cell|cell-on|halt)$/.test(n.attrs.class));
+  assert.deepEqual(['mc-halt', 'mc-cell', 'mc-cell-on'].map((c) => boxes.filter((b) => b.attrs.class === c).length), [7, 2, 2]);
   assert.deepEqual(m.draw.groups.map((g) => [g.from, g.to]), [[0, 6], [7, 8], [9, 10]]);
   assert.match(texts(nodes).join(' '), /% promotors − % critici/);
 });
@@ -345,8 +372,9 @@ test('modelrun: data that would draw something false is refused', async () => {
   await wrong('pm.close.runchart.limits', (d) => ({ after: d.after.slice(0, 5) }), /six/);
   await wrong('pm.close.runchart.limits', () => ({ after: [9, 9, 9, 9, 9, 9] }), /six/);
   await wrong('pm.close.attribution.did', () => ({ other: [30, 10] }), /above/);
+  await wrong('pm.close.attribution.did', () => ({ yours: [24, 23] }), /yours more/);
   await wrong('pm.close.stop.money', (d) => ({ ways: [d.ways[0]] }), /two ways/);
-  await wrong('pm.close.formats.choose', (d) => ({ boxes: d.boxes.slice(1) }), /four/);
+  await wrong('pm.close.formats.tension', (d) => ({ boxes: d.boxes.slice(1) }), /four/);
   await wrong('pm.close.evaluation.limits', (d) => ({ groups: [{ ...d.groups[0], to: 5 }, d.groups[1], d.groups[2]] }), /0-6/);
 });
 

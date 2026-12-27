@@ -32,14 +32,14 @@ export default {
     source: 'https://en.wikipedia.org/wiki/Run_chart',
     alt: L('Weekwaarden als stippen met de mediaan van de nulmeting als lijn. Na de verandering liggen er acht op rij onder.', 'Weekly values as dots with the median of the baseline as a line. After the change eight in a row lie below it.'),
     draw: {
-      before: [8, 6, 9, 7, 11, 7.5, 9.5, 8], after: [6.5, 7, 5.5, 6, 5, 6.2, 4.8, 5.4],
+      before: [8.5, 6, 9, 7, 11, 7.5, 9.5, 7.8], after: [6.5, 7, 5.5, 6, 5, 6.2, 4.8, 5.4],
       baseline: L('nulmeting', 'baseline'), changed: L('na de verandering', 'after the change'), median: L('mediaan', 'median'),
       row: L('op rij', 'in a row'), shift: L('verschuiving', 'shift'), time: L('weken', 'weeks'),
     },
     parts: [
-      [L('Stippen', 'Dots'), L('Eén waarde per week, in de volgorde van de tijd.', 'One value a week, in order of time.')],
-      [L('Mediaan', 'Median'), L('De middelste waarde van de nulmeting, doorgetrokken naar de weken daarna.', 'The middle value of the baseline, drawn on into the weeks after.')],
-      [L('Verschuiving', 'Shift'), L('Zes of meer punten op rij aan dezelfde kant. Toeval doet dat zelden.', 'Six or more points in a row on the same side. Chance rarely does that.')],
+      [L('Stippen', 'Dots'), L('Elke stip is de waarde van één week. Ze staan op volgorde van de tijd.', 'Each dot is the value of one week. They stand in order of time.')],
+      [L('Mediaan', 'Median'), L('Deze lijn is de middelste waarde van de nulmeting. Je trekt hem door naar de weken daarna.', 'This line is the middle value of the baseline. You draw it on into the weeks after.')],
+      [L('Verschuiving', 'Shift'), L('Zes of meer stippen op rij aan dezelfde kant is zelden toeval. Hier zijn het er acht.', 'Six or more dots in a row on the same side is rarely chance. Here there are eight.')],
     ],
     work: L('Na een nieuwe paklijst heb je één topweek met weinig foute leveringen. Eén stip is nog geen verschuiving: houd de grafiek bij en wacht.', 'After a new packing list you have one great week with few wrong deliveries. One dot is not yet a shift: keep the chart going and wait.'),
   },
@@ -50,14 +50,14 @@ export default {
     name: L('Enkele en dubbele lus', 'Single and double loop'),
     by: L('Chris Argyris en Donald Schön, 1978', 'Chris Argyris and Donald Schön, 1978'),
     source: 'https://en.wikipedia.org/wiki/Double-loop_learning',
-    alt: L('Aanname, aanpak, resultaat onder elkaar. Een kleine lus gaat terug naar de aanpak, een grote naar de aanname.', 'Assumption, approach and result below each other. A small loop goes back to the approach, a large one to the assumption.'),
+    alt: L('Aanname, uitvoering, resultaat onder elkaar. Een kleine lus gaat terug naar de uitvoering, een grote naar de aanname.', 'Assumption, execution and result below each other. A small loop goes back to the execution, a large one to the assumption.'),
     draw: { rule: L('aanname', 'assumption'), action: L('uitvoering', 'execution'), result: L('resultaat', 'result'), single: L('enkele lus', 'single loop'), double: L('dubbele lus', 'double loop') },
     parts: [
-      [L('Enkele lus', 'Single loop'), L('Het resultaat valt tegen: je doet hetzelfde beter. De aanname blijft staan.', 'The result disappoints: you do the same thing better. The assumption stays.')],
-      [L('Dubbele lus', 'Double loop'), L('Je gaat verder terug en vraagt of de aanname onder je aanpak wel klopt.', 'You go further back and ask whether the assumption under your approach is right.')],
-      [L('Waarom lastig', 'Why it is hard'), L('Het raakt aan hoe men het altijd deed, en dat schuurt.', 'It touches how people have always done it, and that rubs.')],
+      [L('Enkele lus', 'Single loop'), L('Het resultaat valt tegen en je verbetert de uitvoering. De aanname blijft staan.', 'The result disappoints and you improve the execution. The assumption stays.')],
+      [L('Dubbele lus', 'Double loop'), L('Je gaat een stap verder terug en vraagt of de aanname erachter wel klopt.', 'You go one step further back and ask whether the assumption behind it is right.')],
+      [L('Waarom lastig', 'Why it is hard'), L('De dubbele lus raakt aan hoe mensen het altijd al doen. Dat voelt al snel als kritiek.', 'The double loop touches how people have always worked. That soon feels like criticism.')],
     ],
-    work: L('Niemand leest het weekrapport op tijd. Eerder versturen is enkele lus. Vragen wie welk besluit neemt met dat rapport is dubbele lus.', 'Nobody reads the weekly report in time. Sending it earlier is single loop. Asking who takes which decision with that report is double loop.'),
+    work: L('Niemand leest het weekrapport op tijd. Eerder versturen is de enkele lus. Bij de dubbele lus vraag je of iemand dat rapport eigenlijk nodig heeft.', 'Nobody reads the weekly report in time. Sending it earlier is the single loop. In the double loop you ask whether anyone needs that report at all.'),
   },
 
   // Difference in differences: https://en.wikipedia.org/wiki/Difference_in_differences
@@ -66,19 +66,19 @@ export default {
     name: L('Verschil-in-verschillen', 'Difference-in-differences'),
     by: L('Economie; bekend voorbeeld: Card en Krueger, 1994', 'Economics; well-known example: Card and Krueger, 1994'),
     source: 'https://en.wikipedia.org/wiki/Difference_in_differences',
-    alt: L('Twee lijnen dalen. Het gat tussen jouw lijn en de vergelijkbare lijn gaat van 12 naar 4.', 'Two lines fall. The gap between your line and the comparable line goes from 12 to 4.'),
+    alt: L('Jouw lijn daalt van 24 naar 14, een vergelijkbare lijn van 12 naar 10. Zonder project was jouw lijn op 22 uitgekomen: het effect is 8.', 'Your line falls from 24 to 14, a comparable line from 12 to 10. Without the project yours would have ended at 22: the effect is 8.'),
     draw: {
       yours: [24, 14], other: [12, 10],
-      mine: L('jouw lijn', 'your line'), theirs: L('vergelijkbare lijn', 'comparable line'),
-      before: L('ervoor', 'before'), after: L('erna', 'after'), gap: L('gat', 'gap'), effect: L('effect', 'effect'),
+      mine: L('jouw lijn', 'your line'), theirs: L('vergelijkbare lijn', 'comparable line'), without: L('jouw lijn zonder project', 'your line without the project'),
+      before: L('ervoor', 'before'), after: L('erna', 'after'), effect: L('effect', 'effect'),
     },
     parts: [
-      [L('Jouw lijn en de andere', 'Your line and the other'), L('De getallen zijn procenten stilstand. De vergelijkbare lijn had geen project.', 'The numbers are percentages of downtime. The comparable line had no project.')],
-      [L('Gat ervoor en erna', 'Gap before and after'), L('Hoeveel jouw lijn boven de andere lag, vóór en na je project.', 'How far your line was above the other, before and after your project.')],
-      [L('Effect', 'Effect'), L('Het gat kromp met 8 procentpunt. Jouw lijn daalde 10, de andere 2: hetzelfde antwoord.', 'The gap shrank by 8 percentage points. Your line fell 10, the other 2: the same answer.')],
-      [L('De aanname', 'The assumption'), L('Zonder project waren beide lijnen gelijk op gegaan.', 'Without the project both lines would have moved alike.')],
+      [L('De twee lijnen', 'The two lines'), L('De getallen zijn procenten stilstand, ervoor en erna. Op de vergelijkbare lijn liep geen project.', 'The numbers are percentages of downtime, before and after. There was no project on the comparable line.')],
+      [L('Zonder project', 'Without the project'), L('De andere lijn daalde vanzelf 2. Dan was jouw lijn zonder project ook 2 gedaald, naar 22.', 'The other line fell 2 on its own. Your line without the project would then end at 22.')],
+      [L('Effect', 'Effect'), L('Jouw lijn daalde 10. Daarvan komt 2 niet door jou, dus het effect is 8 procentpunt.', 'Your line fell 10. Of that, 2 is not your doing, so the effect is 8 percentage points.')],
+      [L('De aanname', 'The assumption'), L('Dit klopt alleen als de twee lijnen zonder project gelijk op waren gegaan.', 'This only holds if the two lines would have moved alike without the project.')],
     ],
-    work: L('Eén vestiging krijgt een nieuwe balie-indeling. Vergelijk de wachttijd daar met een vestiging die niets veranderde, in dezelfde maanden.', 'One branch gets a new counter layout. Compare the waiting time there with a branch that changed nothing, over the same months.'),
+    work: L('Eén vestiging krijgt een nieuwe balie-indeling. Vergelijk de wachttijd daar met die van een vestiging waar niets veranderde, in dezelfde maanden. Wat daar vanzelf veranderde, trek je eraf.', 'One branch gets a new counter layout. Compare the waiting time there with that of a branch where nothing changed, over the same months. What changed there on its own, you subtract.'),
   },
 
   // Sunk cost: https://en.wikipedia.org/wiki/Sunk_cost
@@ -89,43 +89,43 @@ export default {
     alt: L('Onder water ligt het geld dat al is uitgegeven. Vanaf vandaag kies je: afmaken of laten liggen.', 'Under water lies the money already spent. From today you choose: finish it or leave it.'),
     draw: { spent: L('al uitgegeven', 'already spent'), gone: L('komt niet terug, wat je ook kiest', 'does not come back, whatever you choose'), today: L('vandaag', 'today'), choose: L('kijk alleen vooruit', 'only look ahead'), ways: [L('afmaken', 'finish it'), L('laten liggen', 'leave it')] },
     parts: [
-      [L('Al uitgegeven', 'Already spent'), L('Dit geld komt niet terug, wat je ook kiest. Daarom telt het niet mee.', 'This money does not come back, whatever you choose. So it does not count.')],
-      [L('Vooruit', 'Ahead'), L('Kijk alleen vooruit: afmaken of laten liggen, op wat het vanaf vandaag nog kost en oplevert.', 'Only look ahead: finish it or leave it, on what it costs and brings from today.')],
-      [L('De valkuil', 'The trap'), L('Mensen gaan door omdat er al zoveel in zit. Stoppen voelt als verlies.', 'People carry on because so much is in it already. Stopping feels like a loss.')],
+      [L('Al uitgegeven', 'Already spent'), L('Dit geld komt niet terug, wat je ook kiest. Het helpt je dus niet bij je keuze.', 'This money does not come back, whatever you choose. So it does not help you decide.')],
+      [L('Vandaag', 'Today'), L('Afmaken of laten liggen? Kijk alleen vooruit: wat kost afmaken nog, en wat levert het dan op?', 'Finish it or leave it? Only look ahead: what does finishing still cost, and what does it bring?')],
+      [L('De valkuil', 'The trap'), L('Mensen gaan vaak door omdat er al zoveel geld in zit. Stoppen voelt dan als verlies.', 'People often carry on because so much money is in it already. Stopping then feels like a loss.')],
     ],
-    work: L('Een half gebouwde website bij een leverancier die je niet meer vertrouwt: reken wat afbouwen nog kost, niet wat er al betaald is.', 'A half-built website at a supplier you no longer trust: work out what completing it still costs, not what has been paid.'),
+    work: L('Een nieuwe website is half af en er is 30.000 euro betaald. Afbouwen kost nog 10.000, maar een kant-en-klare site die net zo goed is kost 4.000. Kies dan de tweede.', 'A new website is half done and 30,000 euros has been paid. Completing it costs another 10,000, but a ready-made site that is just as good costs 4,000. Then choose the second.'),
   },
 
-  // The 4Ls: https://www.ebgconsulting.com/blog/the-4ls-a-retrospective-technique/ (Gorman and Gottesdiener, 2010)
-  'pm.close.formats.choose': {
+  // The 4Ls: Parabol names Gorman and Gottesdiener as the makers; others name Derby and Larsen, so the card says "attributed to" (as the lesson does) and gives no year.
+  'pm.close.formats.tension': {
     shape: 'fourl',
     name: L('De 4L', 'The 4Ls'),
-    by: L('Mary Gorman en Ellen Gottesdiener, 2010', 'Mary Gorman and Ellen Gottesdiener, 2010'),
-    source: 'https://www.ebgconsulting.com/blog/the-4ls-a-retrospective-technique/',
-    alt: L('Vier vakken: liked, learned, lacked en longed for, elk met een korte vraag.', 'Four boxes: liked, learned, lacked and longed for, each with a short question.'),
+    by: L('Toegeschreven aan Mary Gorman en Ellen Gottesdiener', 'Attributed to Mary Gorman and Ellen Gottesdiener'),
+    source: 'https://www.parabol.co/templates/sprint-retrospectives/4ls-liked-learned-lacked-longed',
+    alt: L('Vier vakken: liked, learned, lacked en longed for, elk met wat erin komt.', 'Four boxes: liked, learned, lacked and longed for, each with what goes in it.'),
     draw: {
       boxes: [
-        { word: L('liked', 'liked'), ask: L('Wat vond je goed?', 'What went well for you?') },
-        { word: L('learned', 'learned'), ask: L('Wat leerde je?', 'What did you learn?') },
-        { word: L('lacked', 'lacked'), ask: L('Wat miste je?', 'What was missing?') },
-        { word: L('longed for', 'longed for'), ask: L('Waar verlangde je naar?', 'What did you wish for?') },
+        { word: L('liked', 'liked'), ask: L('wat vond je goed', 'what you liked') },
+        { word: L('learned', 'learned'), ask: L('wat leerde je', 'what you learned') },
+        { word: L('lacked', 'lacked'), ask: L('wat miste je', 'what you lacked') },
+        { word: L('longed for', 'longed for'), ask: L('waar verlangde je naar', 'what you longed for') },
       ],
     },
     parts: [
-      [L('Liked', 'Liked'), L('Wat vond je goed? Dingen die je wilt houden.', 'What went well for you? Things you want to keep.')],
-      [L('Learned', 'Learned'), L('Wat leerde je? Nieuwe kennis, ook uit fouten.', 'What did you learn? New knowledge, from mistakes too.')],
-      [L('Lacked', 'Lacked'), L('Wat miste je? Iets wat nodig was, zoals informatie of tijd.', 'What was missing? Something needed, such as information or time.')],
-      [L('Longed for', 'Longed for'), L('Waar verlangde je naar? Een wens, ook als niemand die nodig vond.', 'What did you wish for? A wish, even if nobody thought it necessary.')],
+      [L('Liked', 'Liked'), L('Hier komt wat fijn werkte en wat je de volgende keer weer zo wilt.', 'Here you put what worked nicely and what you want again next time.')],
+      [L('Learned', 'Learned'), L('Hier komt wat je eerst niet wist. Ook een fout kan je iets geleerd hebben.', 'Here you put what you did not know before. A mistake can teach you something too.')],
+      [L('Lacked', 'Lacked'), L('Hier komt wat nodig was voor het werk en er niet was, zoals informatie.', 'Here you put what the work needed and was not there, such as information.')],
+      [L('Longed for', 'Longed for'), L('Hier komt een wens: het ging ook zonder, maar ermee was het mooier geweest.', 'Here you put a wish: it worked without, but would have been nicer with it.')],
     ],
     work: L('Na de organisatie van een open dag: “Ik miste een plattegrond” hoort bij lacked, “ik had graag een dag extra gehad” bij longed for.', 'After organising an open day: “I missed a floor plan” goes under lacked, “I wish we had had one more day” under longed for.'),
   },
 
-  // Five phases: https://www.mindtools.com/?p=59543 (Derby and Larsen, 2006)
+  // Five phases: the page below names the phases and the makers; the year 2006 is on the publisher's page, https://pragprog.com/titles/dlret/agile-retrospectives/
   'pm.close.formats.close': {
     shape: 'steps',
     name: L('Vijf fases van een terugblik', 'Five retrospective phases'),
     by: L('Esther Derby en Diana Larsen, 2006', 'Esther Derby and Diana Larsen, 2006'),
-    source: 'https://www.mindtools.com/?p=59543',
+    source: 'https://retrium.com/ultimate-guide-to-agile-retrospectives/five-phases-of-a-successful-retrospective',
     alt: L('Vijf stappen omlaag: toon zetten, gegevens verzamelen, inzichten zoeken, besluiten en afsluiten, met minuten.', 'Five steps down: set the stage, gather data, generate insights, decide and close, with minutes.'),
     draw: {
       steps: [
@@ -137,9 +137,9 @@ export default {
       ],
     },
     parts: [
-      [L('De volgorde', 'The order'), L('Eerst op je gemak, dan wat er gebeurde, dan begrijpen, dan kiezen, dan afronden.', 'First at ease, then what happened, then understanding, then choosing, then wrapping up.')],
-      [L('De minuten', 'The minutes'), L('10 minuten, 25 minuten, 25 minuten, 20 minuten en 10 minuten zijn een voorbeeld voor anderhalf uur.', '10 minutes, 25 minutes, 25 minutes, 20 minutes and 10 minutes are an example for ninety minutes.')],
-      [L('Vooraf verdelen', 'Divide up front'), L('Zo eet het verhalen vertellen niet de tijd op die je voor acties nodig hebt.', 'Then storytelling does not eat the time you need for actions.')],
+      [L('De volgorde', 'The order'), L('Je zoekt eerst uit wat er gebeurde en waarom. Pas daarna kies je wat je gaat doen.', 'First you find out what happened and why. Only then do you choose what to do.')],
+      [L('De minuten', 'The minutes'), L('Dit is een voorbeeld voor anderhalf uur. Het midden krijgt de meeste tijd, besluiten 20 minuten.', 'This is an example for ninety minutes. The middle gets the most time, deciding gets 20 minutes.')],
+      [L('Vooraf verdelen', 'Divide up front'), L('Zonder afgesproken tijden gaat alle tijd op aan verhalen, en blijft er niets over voor besluiten.', 'Without agreed times the stories take up all the time, and nothing is left for deciding.')],
     ],
     work: L('Je hebt maar een uur na een beursdeelname. Verdeel dat vooraf over de vijf fases en zet de eindtijd van elke fase op de flip-over.', 'You only have an hour after a trade fair. Divide it over the five phases in advance and put each end time on the flip chart.'),
   },
@@ -157,10 +157,10 @@ export default {
       sum: L('% promotors − % critici', '% promoters − % detractors'),
     },
     parts: [
-      [L('De vraag', 'The question'), L('Hoe waarschijnlijk beveel je ons aan, op een schaal van 0 tot 10?', 'How likely are you to recommend us, on a scale from 0 to 10?')],
-      [L('Aftrekken', 'Subtract'), L('NPS = % promotors − % critici. Passieven tellen alleen mee in het totaal.', 'NPS = % promoters − % detractors. Passives only count in the total.')],
-      [L('De uitkomst', 'The result'), L('Een getal van −100 tot +100, geen percentage van tevreden mensen.', 'A number from −100 to +100, not a share of satisfied people.')],
-      [L('Wees voorzichtig', 'Be careful'), L('Onderzoek bevestigde niet dat dit groei beter voorspelt dan andere maten.', 'Research did not confirm that it predicts growth better than other measures.')],
+      [L('De vraag', 'The question'), L('Hoe waarschijnlijk is het dat je ons aanbeveelt, op een schaal van 0 tot 10?', 'How likely are you to recommend us, on a scale from 0 to 10?')],
+      [L('Aftrekken', 'Subtract'), L('De som is % promotors − % critici. Wie passief is, telt alleen mee in het totaal.', 'The sum is % promoters − % detractors. Passives only count in the total.')],
+      [L('De uitkomst', 'The result'), L('Je krijgt een getal van −100 tot +100. Het is niet het percentage tevreden mensen.', 'You get a number from −100 to +100. It is not the percentage of satisfied people.')],
+      [L('Wees voorzichtig', 'Be careful'), L('Onderzoek liet niet zien dat de NPS groei beter voorspelt dan andere maten van tevredenheid.', 'Research did not show that the NPS predicts growth better than other measures of satisfaction.')],
     ],
     work: L('Een sportschool krijgt vooral zevens en achten. De leden klagen niet, maar de score komt uit rond nul: niemand telt als promotor.', 'A gym gets mostly sevens and eights. The members do not complain, yet the score ends up around zero: nobody counts as a promoter.'),
   },
