@@ -308,3 +308,12 @@ Only where he really has to choose. In plain Dutch, as they will be asked.
 29. `dropUrl()` also empties the audio player: a player that only loses its blob URL plays on under the next card.
 30. A button that comes where another stood without a turn (microphone refused or taken, a failed decode) sets `swapped`. Browser steps wait 600 ms there too.
 31. After "said aloud" without a take the quiet button reads "Zeg het nog eens".
+
+**From step 11 (built): hard cases and "Wereld nu":**
+
+32. There is no "Bevestig" button (3.7 says so): the swipe, the arrow or the arrow key confirms, stores and turns the card; the next one goes on. So the confirming gesture is taken by `beforeNext` (and by the arrow) and returns true while the card turns.
+33. What happened stands on the back of its step. The next card says it again only when that back was not seen turning in this visit (reopened half way, or the story card of a finished case). A screen that moves content to a back has to think about the reload: the back of the step before is one swipe back, not on screen.
+34. A card that turns both ways is `twoSides` in `flashcard.js` (tap or the quiet "Draai om"; only after the answer). A small card inside a deck card passes `inPlace: true` to it, else `flipTo` turns the whole deck card and scrolls it to the top.
+35. A disabled button swallows the tap in Chrome: give closed options `pointer-events: none`, or "a tap turns" fails on most of the card.
+36. A back of an ungraded choice takes `result: 'chosen'` (Ken idle, no colour). A test compares the shape of the back for every option of a step; keep it when the back grows.
+37. A fake DOM test without reduced motion never gets the back (the timers are unref'd), and a loop that walks "while there is an arrow" then never ends. Set `matchMedia` first, and give such runs `--test-timeout`.
