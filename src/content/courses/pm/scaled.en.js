@@ -1270,6 +1270,7 @@ export default {
         {
           id: 'scale',
           title: 'Relative scoring, column by column',
+          model: { id: 'pm.scaled.wsjf.scale', after: 0 },
           teach: [
             'SAFe often uses a series like 1, 2, 3, 5, 8, 13, 20 for the scores. You score one column at a time, together with Product Management, the Business Owners and the architect, and the smallest item in each column gets a 1. So compare first: which feature is the smallest, which the least critical?\n\nThen you add up and divide. That way nobody has a scale of their own and you only compare with each other.',
           ],
@@ -1713,6 +1714,7 @@ export default {
         {
           id: 'rails12',
           title: 'Horizons and involvement',
+          model: { id: 'pm.scaled.budgets.rails12', after: 0 },
           teach: [
             'In SAFe, four guardrails limit the free budget. Investment horizons: spreading the money over work in different phases, from exploring to retiring: new opportunities, emerging services such as the capacity check, the current connection process and old systems. That way not all the money goes to what already exists. Business Owner engagement: Marloes, Kees and Anouk are at PI Planning and the demos every PI.\n\nThe other two are the capacity allocation and the threshold for big initiatives.',
           ],
@@ -1952,6 +1954,7 @@ export default {
         {
           id: 'cost',
           title: 'The cost of change rises',
+          model: { id: 'pm.scaled.stagegate.cost', after: 0 },
           teach: [
             'This is called the cost of change: it rises with every step. Changing a drawing costs a few hours. If the design has been tested, part of the test has to be done again. If stations are already standing in the neighbourhood, a fitter has to visit every location.\n\nThat is why hardware decides at fixed moments, and more is planned up front than you are used to with software.',
           ],
@@ -2267,6 +2270,7 @@ export default {
         {
           id: 'purchasing',
           title: 'Purchasing at the table',
+          model: { id: 'pm.scaled.longlead.purchasing', after: 0 },
           teach: [
             'Purchasing is part of the planning. Put long-lead items on the ART Planning Board as fixed milestones, next to the dependencies, and invite purchasing to PI Planning. Otherwise purchasing hears about an order only when the design is “nearly done”, and by then the lead time is already too long.\n\nA sharp question in every hardware project: which part has the longest lead time, and in which week at the latest must its design be fixed?',
           ],
@@ -2738,6 +2742,7 @@ export default {
         {
           id: 'ownership',
           title: 'Say and what you measure',
+          model: { id: 'pm.scaled.hybridgov.ownership', after: 0 },
           teach: [
             'Make the authority clear. The Product Owners and Product Management decide the order of the work in the train. The gate belongs to the Business Owners and asset management together. Measure what counts: risks that are gone, tests passed, reactions of the control room, not the percentage of documents finished. At every gate ask: which risks are still open, and which iteration tackles them?',
           ],
@@ -3433,6 +3438,7 @@ export default {
         {
           id: 'links',
           title: 'Building your own links',
+          model: { id: 'pm.scaled.descale.links', after: 0 },
           teach: [
             'At Maasveld Interfaces builds the links with GIS, the grid model and work management for all teams. That is efficient for the specialists but every wish runs past it. Descaling is possible: let every team build its own link, with a small community of specialists that guards the standards. That costs something, because specialism scatters and double work lurks.',
           ],
