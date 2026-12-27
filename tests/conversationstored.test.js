@@ -270,7 +270,8 @@ test('the cross stores nothing and closes the microphone; a late answer of the c
   assert.equal(running(), 0);
 });
 
-test('another app during a take: the microphone closes, that take is gone, the turn starts again', async () => {
+// Before the review of step 10 that take was gone; since then his words stay, as on the situation screen.
+test('another app during a take: the microphone closes, nothing is sent, and his words stay for the next take', async () => {
   const w = world();
   replies = [{ reply: 'R1' }];
   await start(w);
@@ -280,10 +281,15 @@ test('another app during a take: the microphone closes, that take is gone, the t
   document.dispatchEvent('visibilitychange');
   document.visibilityState = 'visible';
   assert.equal(running(), 0);
-  assert.ok(w.root.textContent.includes(t('answerStopped')));
-  await speak(w, 'heel', 2);
+  assert.ok(w.root.textContent.includes(t('convoKept')));
+  await sleep(5);
+  assert.equal(sent.length, 0);
+  assert.ok(w.root.textContent.includes('half'));
+  press(w, t('convoGoOn'));
+  recs.at(-1).hears('heel');
+  press(w, t('send'));
   await until(() => sent.length === 1, 'the request');
-  assert.deepEqual(sent[0].body, wire(w, [partner(w.prompt.body), user('heel')]));
+  assert.deepEqual(sent[0].body, wire(w, [partner(w.prompt.body), user('half heel')]));
   w.leave();
 });
 

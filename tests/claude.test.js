@@ -48,3 +48,17 @@ test('bad request keeps the API message as detail (e.g. low credit)', async () =
 test('checkKey without key', async () => {
   assert.deepEqual(await checkKey('', 'm'), { ok: false, error: 'nokey' });
 });
+
+test('an aborted signal: nothing goes out, also when he left while the SDK was loading', async () => {
+  let made = 0;
+  const seen = [];
+  const sdk = fakeSdk({ create: async (...args) => { made += 1; seen.push(args); return { ok: 1 }; } });
+  const gone = new AbortController();
+  const waiting = callClaude('k', { a: 1 }, async () => { gone.abort(); return sdk; }, gone.signal);
+  assert.equal((await waiting).ok, false);
+  assert.equal(made, 0);
+  const here = new AbortController();
+  await callClaude('k', { a: 1 }, async () => sdk, here.signal);
+  await callClaude('k', { a: 1 }, async () => sdk);
+  assert.deepEqual(seen, [[{ a: 1 }, { signal: here.signal }], [{ a: 1 }]]);
+});

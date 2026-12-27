@@ -33,7 +33,7 @@ globalThis.fetch = async () => {
 const { translator } = await import('../src/i18n.js');
 const { defaultState } = await import('../src/core/storage.js');
 const { default: nl } = await import('../src/content/prompts.nl.js');
-const { renderConversation, AUTO_MS } = await import('../src/ui/conversation.js');
+const { renderConversation, AUTO_MS, readMs } = await import('../src/ui/conversation.js');
 const t = translator('nl');
 const sleep = (ms) => new Promise((r) => setTimeout(r, ms));
 async function until(fn, what) {
@@ -67,7 +67,15 @@ async function world({ mode = 'speak', key = 'sk-test' } = {}) {
   const cross = root.querySelector('.icon-btn');
   const start = async () => { button(t('start')).click(); await until(mic, 'the microphone'); };
   // With a finger or a mouse the press starts with a pointerdown; a key or a screen reader sends only the click.
-  const tap = async (el, hand) => { if (hand) el.dispatch('pointerdown'); if (el.onclick) await el.onclick(); else el.click(); };
+  // hand: true for a real press; 'reader' for a screen reader that does send a press: the exact middle, no time in between.
+  const tap = async (el, hand) => {
+    if (hand) {
+      if (hand === 'reader') el.getBoundingClientRect = () => ({ left: 10, top: 10, width: 100, height: 48 });
+      el.dispatch('pointerdown');
+      if (hand !== 'reader') await sleep(15);
+      el.dispatch('pointerup', { pointerType: 'touch', clientX: 60, clientY: 34 });
+    }
+    if (el.onclick) await el.onclick(); else el.click(); };
   const say = async (text, hand = true) => {
     await tap(mic(), hand);
     if (text) recs.at(-1).hears(text);
@@ -97,17 +105,27 @@ test('by hand: the card turns to his words and the next line comes by itself aft
 });
 
 test('it does not go by itself: by key or screen reader, with reduced motion, or when he touched the card', async () => {
-  for (const how of ['key', 'reduced', 'touched', 'focus', 'selection']) {
+  for (const how of ['key', 'reader', 'reduced', 'touched', 'header', 'anykey', 'stay', 'focus', 'selection', 'long']) {
     reduce = how === 'reduced';
     const w = await world();
     await w.start();
-    await w.say('antwoord', how !== 'key');
+    await w.say('antwoord', how === 'reader' ? how : how !== 'key');
     await sleep(how === 'reduced' ? 20 : TURN_MS);
-    if (how === 'touched') w.card().dispatch('pointerdown');
+    const stay = () => w.button(t('convoStay'));
+    if (['key', 'reader', 'reduced'].includes(how)) assert.equal(stay().hidden, true, how);
+    else assert.equal(stay().hidden, false, `${how}: a quiet way to stop it`);
+    if (how === 'touched') w.root.querySelector('.reel').dispatch('pointerdown');
+    if (how === 'header') w.root.querySelector('.top').dispatch('touchstart');
+    if (how === 'anykey') document.dispatchEvent('keydown', { key: 'Tab', target: document });
+    if (how === 'stay') stay().click();
+    if (how === 'long') w.card().scrollHeight = 900; // he has to scroll to read it all
+    if (how === 'long') w.card().clientHeight = 500;
     if (how === 'focus') document.activeElement = w.card().querySelector('.fc-title');
     if (how === 'selection') window.getSelection = () => ({ isCollapsed: false });
     await after();
     assert.equal(w.top(), 1, how);
+    assert.equal(stay().hidden, true, `${how}: nothing to stop any more`);
+    assert.ok(w.card().textContent.includes(t('convoAnswered')), `${how}: it says to swipe`);
     assert.equal(w.cards().length, 3, `${how}: the next card is there for a swipe`);
     const next = w.card().querySelector('.reel-next');
     assert.equal(next.hidden, false, how);
@@ -146,7 +164,6 @@ test('gone back and forth while the other one thinks: the reply does not move hi
   turned.querySelector('.reel-prev').click();
   w.card().querySelector('.reel-next').click();
   assert.equal(w.top(), 1);
-  turned.touched = false;
   open();
   await after();
   assert.equal(w.top(), 1);
@@ -154,20 +171,136 @@ test('gone back and forth while the other one thinks: the reply does not move hi
   w.leave();
 });
 
-test('an arrow back during a take closes the microphone, drops the take and says so', async () => {
+test('a long answer stays as long as reading it takes', async () => {
+  assert.equal(readMs('kort antwoord'), AUTO_MS);
+  assert.equal(readMs('woord '.repeat(20)), 6000);
+  const w = await world();
+  await w.start();
+  await w.say('woord '.repeat(12));
+  await sleep(TURN_MS + AUTO_MS + 600);
+  assert.equal(w.top(), 1, 'twelve words are not read in two seconds');
+  await until(() => w.top() === 2, 'the next card');
+  w.leave();
+});
+
+test('an arrow back during a take closes the microphone and keeps his words; he talks on, sends them or starts again', async () => {
+  for (const way of ['on', 'send', 'again', 'finish']) {
+    const w = await world();
+    await w.start();
+    await w.say('een');
+    await until(() => w.top() === 2 && w.mic(), 'his turn');
+    await w.tap(w.mic(), true);
+    recs.at(-1).hears('wat ik zei');
+    assert.ok(w.card().hasAttribute('data-no-swipe'), 'a finger does not swipe a running take away');
+    const old = recs.at(-1);
+    w.card().querySelector('.reel-prev').click();
+    assert.equal(running(), 0);
+    assert.ok(!w.card(2).hasAttribute('data-no-swipe'));
+    assert.ok(w.card(2).textContent.includes(t('convoKept')));
+    assert.equal(w.card(2).querySelector('.live').textContent, 'wat ik zei');
+    assert.equal(asked, 1, 'nothing is sent by itself');
+    old.hears('te laat'); // an engine that goes on after its stop
+    assert.ok(!w.card(2).textContent.includes('te laat'));
+    w.card().querySelector('.reel-next').click();
+    if (way === 'finish') {
+      w.button(t('finishConvo')).click();
+      assert.equal(w.calls[0][1].transcript, 'een\nwat ik zei');
+      w.leave();
+      continue;
+    }
+    if (way === 'send') w.button(t('send')).click();
+    else {
+      if (way === 'again') w.button(t('convoAgain')).click();
+      await w.say('en verder');
+    }
+    await until(() => w.card(2).querySelector('.fc-back'), 'the turn');
+    assert.equal(w.card(2).querySelector('.fc-wrote').textContent, { on: 'wat ik zei en verder', send: 'wat ik zei', again: 'en verder' }[way]);
+    await until(() => asked === 2 && w.cards().length === 4, 'the reply');
+    w.leave();
+  }
+});
+
+test('a take without words that is cut off asks for the answer again', async () => {
+  const w = await world();
+  await w.start();
+  await w.tap(w.mic(), true);
+  w.card().querySelector('.reel-prev').click();
+  assert.ok(w.card(1).textContent.includes(t('convoStopped')));
+  assert.equal(w.button(t('send'), w.card(1)), undefined);
+  w.leave();
+});
+
+test('a microphone that fails half way puts his words in the field', async () => {
+  const w = await world();
+  await w.start();
+  await w.tap(w.mic(), true);
+  recs.at(-1).hears('half gezegd');
+  recs.at(-1).onerror({ error: 'network' });
+  assert.equal(w.card().querySelector('.type-input').value, 'half gezegd');
+  w.leave();
+});
+
+test('while he talks nothing is announced: a screen reader would talk into the microphone', async () => {
+  const w = await world();
+  await w.start();
+  await w.tap(w.mic(), true);
+  assert.equal(w.root.querySelector('.sr-only').textContent, '');
+  w.leave();
+});
+
+test('typed words survive a look back', async () => {
+  const w = await world({ mode: 'type' });
+  w.button(t('start')).click();
+  await until(() => w.card().querySelector('.type-input'), 'the field');
+  w.card().querySelector('.type-input').value = 'half getypt';
+  w.card().querySelector('.reel-prev').click();
+  w.card().querySelector('.reel-next').click();
+  assert.equal(w.card().querySelector('.type-input').value, 'half getypt');
+  w.leave();
+});
+
+test('the second tap of a double one: not a second take, not a second try, not past the last line', async () => {
+  const w = await world({ key: '' }); // without a key every call fails at once
+  await w.start();
+  await w.say('een', false);
+  await until(() => w.button(t('coachRetry')), 'the error');
+  const stops = w.card().querySelector('.fc').listeners.click;
+  let stopped = 0;
+  const press = (detail) => stops.forEach((fn) => fn({ detail, stopPropagation() { stopped += 1; }, preventDefault() {} }));
+  press(1);
+  assert.equal(stopped, 1, 'the error came under his thumb');
+  press(0);
+  assert.equal(stopped, 1, 'a key passes');
+  w.leave();
+
+  const v = await world();
+  replies = [{ reply: 'Dag!', end: true }];
+  await v.start();
+  await v.say('ik ga', false);
+  await until(() => v.cards().length === 3, 'the last card');
+  v.card(1).querySelector('.reel-next').click();
+  await until(() => v.button(t('finishConvo')), 'the way on');
+  v.card().querySelector('.reel-next').dispatch('click', { detail: 1 });
+  assert.deepEqual(v.calls, []);
+  await sleep(800);
+  v.card().querySelector('.reel-next').dispatch('click', { detail: 1 });
+  assert.equal(v.calls.length, 1);
+  v.leave();
+});
+
+test('Send or the microphone while it finishes opens no new take', async () => {
   const w = await world();
   await w.start();
   await w.say('een');
-  await after();
-  assert.equal(w.top(), 2);
+  await until(() => w.top() === 2 && w.mic(), 'his turn');
   await w.tap(w.mic(), true);
-  recs.at(-1).hears('half');
-  assert.ok(w.card().hasAttribute('data-no-swipe'), 'a finger does not swipe a running take away');
-  w.card().querySelector('.reel-prev').click();
-  assert.equal(running(), 0);
-  assert.ok(!w.card(2).hasAttribute('data-no-swipe'));
-  assert.ok(w.card(2).textContent.includes(t('convoStopped')));
-  assert.equal(asked, 1);
+  flush = [];
+  const n = recs.length;
+  w.button(t('finishConvo')).click();
+  await w.mic().onclick();
+  assert.equal(recs.length, n);
+  flush.forEach((f) => f());
+  await until(() => w.calls.length, 'the way out');
   w.leave();
 });
 

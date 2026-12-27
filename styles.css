@@ -1576,8 +1576,15 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 .talk-card .fc-q { display: block; overflow: visible; } /* the whole line he answered */
 .talk-card > .fc, .talk-card > .fc > .fc-face { flex: 1 0 auto; }
 .talk-line { font-size: var(--text-lg); color: var(--heading); overflow-wrap: anywhere; }
-.talk-setup, .talk-controls, .talk-after { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
-.talk-setup, .talk-controls, .talk-after { margin-top: auto; }
+.talk-setup, .talk-after { display: flex; flex-direction: column; gap: 8px; min-width: 0; margin-top: auto; }
+/* The microphone stays in sight above the arrows, also under a long line or with large text; the line goes under it. */
+.talk-card .talk-line { margin-bottom: auto; }
+.talk-controls { display: contents; }
+.talk-foot { position: sticky; bottom: 40px; z-index: 1; display: flex; flex-direction: column; padding: 4px 0; background: var(--card); }
+.talk-kept { display: flex; flex-wrap: wrap; justify-content: center; gap: 0 12px; }
+.talk-kept .btn, .talk-card .talk-stay { min-height: 44px; min-width: 44px; color: var(--muted); }
+.talk-card .talk-stay { align-self: center; }
+.talk-card .talk-stay[hidden] { display: none; }
 .talk-controls .live { min-height: 48px; max-height: max(72px, 14dvh); padding: 8px 12px; overflow-y: auto; } /* Send and Finish stay in sight on a small phone */
 .talk-card .type-input { min-height: 96px; margin: 0; }
 .talk-card .talk-finish, .talk-card .talk-retry { align-self: center; max-width: 100%; white-space: normal; }

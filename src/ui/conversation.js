@@ -1,13 +1,13 @@
 // Live conversation: an AI partner plays the other person in a small-talk scene, four turns of his at most.
 // Cards (design 2026-12-24-everything-in-cards, 3.5): the intro card, then one card per line of the other person. His
-// reply turns that card to his own words; the next card comes by a swipe, or by itself after a moment when he sent by
-// finger or mouse and has not touched the card since. The last line ends the deck, and the way on goes to the
-// feedback, where the round is counted and the coach sums it up. Nothing is stored here.
+// reply turns that card to his own words; the next card comes by a swipe, or by itself once he has had time to read them,
+// when he sent by finger or mouse and has not touched anything since. The last line ends the deck, and the way on goes
+// to the feedback, where the round is counted and the coach sums it up. Nothing is stored here.
 import { h, aiErrorText } from './dom.js';
 import { ico } from './icons.js';
 import { makePrompt } from '../core/lesson.js';
 import { runPartner, MAX_USER_TURNS } from '../core/partner.js';
-import { createRecognizer, speechSupported, refreshOnDevice, onAppHidden } from '../core/speech.js';
+import { createRecognizer, joinText, speechSupported, refreshOnDevice, onAppHidden } from '../core/speech.js';
 import { say, hush } from '../core/voice.js';
 import { tokenize } from '../core/metrics.js';
 import { reelPager } from './reelpager.js';
@@ -15,7 +15,8 @@ import { flipTo, backFace, buzz, dropEarlyTaps } from './flashcard.js';
 import { swipeSeen, markSwipeSeen } from './guide.js';
 import { reducedMotion, MOVE_MS } from './motion.js';
 
-export const AUTO_MS = 2000; // his words stay this long before the next card comes by itself
+export const AUTO_MS = 2000; // his words stay at least this long before the next card comes by itself
+export const readMs = (text) => Math.max(AUTO_MS, 1000 + 250 * tokenize(text).length); // and as long as reading them takes
 const LEAVE_MS = 5000; // how long the question of the phone's back stands, as in a round
 
 export function renderConversation(app, _params, root) {
@@ -25,8 +26,10 @@ export function renderConversation(app, _params, root) {
   const prompt = makePrompt('smalltalk', app.content, Math.random, app.state.seen);
   const turns = [];
   const st = { mode: speechSupported ? app.state.settings.mode : 'type', speakS: 0 };
+  const gone = new AbortController(); // he left: no request to the coach goes out any more
   let alive = true;
   let recognizer = null;
+  let take = null; // the running take: { base, text, startedAt }
   const cards = []; // cards[0] is the intro, then one for each line of the other person
   let autoTimer = null;
   let endAt = 0; // when he came on the last card
@@ -55,6 +58,18 @@ export function renderConversation(app, _params, root) {
   const userTurns = () => turns.filter((x) => x.role === 'user').length;
   const stopAuto = () => { if (autoTimer) { clearTimeout(autoTimer); autoTimer = null; } };
   const top = () => cards[pager.index()];
+  // The next card no longer comes by itself. The nodes stay in place: a finger that starts a swipe on them needs them.
+  const hold = (card) => {
+    if (!card || !card.auto) return;
+    card.auto = false;
+    stopAuto();
+    if (card.stay) {
+      if (holdsFocus(card.stay)) focusTitle(card);
+      card.stay.hidden = true;
+    }
+    if (card.status && card.replied) card.status.textContent = t('convoAnswered');
+  };
+  const focusTitle = (card) => { const head = card.host.querySelector('.fc-title'); if (head && typeof head.focus === 'function') head.focus({ preventScroll: true }); };
   const holdsFocus = (el) => {
     for (let n = typeof document !== 'undefined' ? document.activeElement : null; n; n = n.parentNode) if (n === el) return true;
     return false;
@@ -71,7 +86,7 @@ export function renderConversation(app, _params, root) {
       if (Date.now() - endAt >= MOVE_MS) finish();
       return true;
     },
-    onLeave(i) { stopAuto(); cards[i].auto = false; stopTake(t('convoStopped')); }, // once he has moved, he stays in charge
+    onLeave(i) { hold(cards[i]); stopTake(t('convoStopped')); }, // once he has moved, he stays in charge
     onEnter(i) {
       const card = cards[i];
       if (i === cards.length - 1) endAt = Date.now();
@@ -86,12 +101,15 @@ export function renderConversation(app, _params, root) {
 
   function addCard(label, parts) {
     const el = h('section', { class: 'card talk-card', tabindex: '-1', 'aria-label': label });
-    const next = arrow('next', () => { const card = cards.find((c) => c.el === el); if (card.finishes) finish(); else pager.next(); }, true);
+    const next = arrow('next', (e) => {
+      const card = cards.find((c) => c.el === el);
+      if (!card.finishes) { pager.next(); return; }
+      if (e && e.detail > 0 && Date.now() - endAt < MOVE_MS) return; // this tap was meant for the card before
+      finish();
+    }, true);
     const row = h('div', { class: 'reel-row' }, cards.length ? arrow('prev', () => pager.prev()) : null, next);
     el.append(...parts, row);
-    const card = { el, next, touched: false };
-    // Anything he does on a card after his answer keeps it where it is.
-    for (const type of ['pointerdown', 'touchstart', 'wheel', 'keydown']) el.addEventListener(type, () => { card.touched = true; }, { passive: true });
+    const card = { el, next, auto: false };
     const before = cards.at(-1);
     cards.push(card);
     pager.add(el);
@@ -140,13 +158,13 @@ export function renderConversation(app, _params, root) {
     host.append(h('div', { class: 'fc-face fc-front' },
       h('p', { class: 'today-label' }, label),
       situation(),
-      h('p', { class: 'muted small' }, t('pbTheySay')),
+      h('p', { class: 'muted small' }, t('convoTheySay')),
       h('p', { class: 'talk-line' }, text),
       controls));
     const card = addCard(label, [host]);
-    Object.assign(card, { line: text, host, controls, last, said: false, finishes: false, swappedAt: 0 });
+    Object.assign(card, { line: text, host, controls, last, said: false, finishes: false, swappedAt: 0, kept: '', keptS: 0 });
     dropEarlyTaps(host, () => card.swappedAt); // the second tap of a double one was meant for what stood there before
-    live.textContent = `${t('pbTheySay')}: ${text}`;
+    live.textContent = `${t('convoTheySay')}: ${text}`;
   }
 
   // The card is on top for the first time: hear the line, then his turn (or the end).
@@ -158,6 +176,7 @@ export function renderConversation(app, _params, root) {
     if (card.last) {
       card.finishes = true;
       card.next.hidden = false;
+      card.swappedAt = Date.now();
       card.controls.replaceChildren(h('button', { type: 'button', class: 'btn btn-ghost talk-finish', onclick: finish }, t('finishConvo')));
     } else {
       showInput(card);
@@ -169,17 +188,26 @@ export function renderConversation(app, _params, root) {
     st.finishing = true;
     stopAuto();
     hush();
-    // Tapped Finish while still recording: keep that last answer.
+    // Tapped Finish while still recording, or with words he has not sent yet: keep that last answer.
+    const card = cards.at(-1);
+    let last = '';
+    let seconds = card.keptS;
     if (recognizer) {
       const r = recognizer;
+      const own = take;
       recognizer = null;
+      take = null;
       quiet();
-      const last = (await r.stop() || '').trim();
+      last = joinText(own.base, await r.stop() || '');
       if (!alive) return;
-      if (tokenize(last).length > 0) {
-        turns.push({ role: 'user', text: last });
-        st.speakS += (performance.now() - st.recStart) / 1000;
-      }
+      seconds += (performance.now() - own.startedAt) / 1000;
+    } else if (card.kept && !card.answered) {
+      const field = card.controls.querySelector('.type-input');
+      last = (field ? field.value : card.kept).trim();
+    }
+    if (tokenize(last).length > 0) {
+      turns.push({ role: 'user', text: last });
+      st.speakS += seconds;
     }
     const mine = turns.filter((x) => x.role === 'user').map((x) => x.text);
     app.session = null;
@@ -197,58 +225,84 @@ export function renderConversation(app, _params, root) {
     ? h('button', { type: 'button', class: 'btn btn-quiet small talk-finish', onclick: finish }, t('finishConvo'))
     : null);
 
-  // Whether this press came from a finger or a mouse: a key or a screen reader sends no pointerdown.
+  // Whether this press surely came from a finger or a mouse. A key sends no pointerdown, a screen reader mostly not
+  // either; when it does, it presses the exact middle of the button, or lets go at once. In doubt the answer is no: then
+  // the card waits for his swipe, which costs him nothing.
   function byHand(btn) {
-    let pointer = false;
-    btn.addEventListener('pointerdown', () => { pointer = true; });
-    btn.addEventListener('keydown', () => { pointer = false; });
-    return () => { const was = pointer; pointer = false; return was; };
+    let down = 0;
+    let real = false;
+    btn.addEventListener('pointerdown', () => { down = Date.now(); real = false; });
+    btn.addEventListener('pointerup', (e) => {
+      const b = typeof btn.getBoundingClientRect === 'function' ? btn.getBoundingClientRect() : null;
+      const middle = !!b && Math.abs(e.clientX - b.left - b.width / 2) < 1 && Math.abs(e.clientY - b.top - b.height / 2) < 1;
+      real = down > 0 && Date.now() - down >= 10 && !middle && ['touch', 'mouse', 'pen'].includes(e.pointerType);
+      down = 0;
+    });
+    for (const type of ['pointercancel', 'keydown']) btn.addEventListener(type, () => { down = 0; real = false; });
+    return () => { const was = real; real = false; return was; };
   }
 
   function showInput(card, note) {
     const had = holdsFocus(card.controls);
     const noteEl = note ? h('p', { class: 'note', role: 'status' }, note) : null;
+    card.swappedAt = Date.now(); // what comes under his thumb takes no tap at once
     if (st.mode === 'type') {
       const ta = h('textarea', { class: 'type-input', rows: 3, placeholder: t('typeHere'), 'aria-label': t('typeHere') });
+      ta.value = card.kept; // what he said before the microphone failed
       const startedAt = performance.now();
       const send = h('button', { type: 'button', class: 'btn btn-primary btn-big talk-send' }, t('send'));
       const hand = byHand(send);
-      send.addEventListener('click', () => submit(card, ta.value, (performance.now() - startedAt) / 1000, hand()));
+      send.addEventListener('click', () => submit(card, ta.value, card.keptS + (performance.now() - startedAt) / 1000, hand()));
       card.controls.replaceChildren(...[noteEl, ta, send, finishBtn()].filter(Boolean));
       if (top() === card && typeof ta.focus === 'function') ta.focus({ preventScroll: true });
       return;
     }
-    const words = h('div', { class: 'live small-live', hidden: true });
-    const mic = h('button', { type: 'button', class: 'btn btn-primary btn-big mic' }, ico('mic'), ' ', t('tapToTalk'));
+    const words = h('div', { class: 'live small-live', hidden: !card.kept }, card.kept);
+    const mic = h('button', { type: 'button', class: 'btn btn-primary btn-big mic' }, ico('mic'), ' ', card.kept ? t('convoGoOn') : t('tapToTalk'));
     const hand = byHand(mic);
-    let startedAt = 0;
-    let text = '';
+    // A take that was cut off: his words stand there, and he chooses: talk on, send them, or start again.
+    let rest = null;
+    if (card.kept) {
+      const send = h('button', { type: 'button', class: 'btn btn-quiet small talk-send-kept' }, t('send'));
+      const sendHand = byHand(send);
+      send.addEventListener('click', () => submit(card, card.kept, card.keptS, sendHand()));
+      rest = h('div', { class: 'talk-kept' }, send,
+        h('button', { type: 'button', class: 'btn btn-quiet small talk-again', onclick: () => { card.kept = ''; card.keptS = 0; showInput(card); } }, t('convoAgain')));
+    }
     mic.onclick = async () => {
       const finger = hand();
+      if (st.finishing || card.answered) return;
       if (!recognizer) {
         hush();
-        text = '';
-        startedAt = performance.now();
-        st.recStart = startedAt;
+        const own = { base: card.kept, text: '', startedAt: performance.now() };
+        const failed = (code) => {
+          // Ignore late errors from an engine we already stopped.
+          if (!alive || st.finishing || take !== own) return;
+          keepTake(card);
+          endTake(card);
+          st.mode = 'type';
+          showInput(card, code === 'not-allowed' || code === 'service-not-allowed' ? t('micDenied') : t('speechFailed'));
+        };
         const rec = createRecognizer({
           lang,
-          onText: (full, interim) => { text = full; words.textContent = `${full} ${interim}`.trim(); words.scrollTop = words.scrollHeight; toEnd(card); },
-          onError: (code) => {
-            // Ignore late errors from an engine we already stopped.
-            if (!alive || st.finishing || recognizer !== rec) return;
-            recognizer = null;
-            endTake(card);
-            st.mode = 'type';
-            card.swappedAt = Date.now();
-            showInput(card, code === 'not-allowed' || code === 'service-not-allowed' ? t('micDenied') : t('speechFailed'));
+          onText: (full, interim) => {
+            if (take !== own) return;
+            own.text = joinText(full, interim);
+            words.textContent = joinText(own.base, own.text);
+            words.scrollTop = words.scrollHeight;
+            toEnd(card);
           },
+          onError: failed,
         });
         recognizer = rec;
-        rec.start();
+        take = own;
+        try { rec.start(); } catch { failed('start'); return; }
         card.el.setAttribute('data-no-swipe', '');
         card.swappedAt = Date.now();
         words.hidden = false;
-        live.textContent = t('roundRuns');
+        if (rest) rest.remove();
+        if (noteEl) noteEl.remove();
+        live.textContent = ''; // nothing is announced now: a screen reader would talk into his answer
         mic.replaceChildren(ico('send'), ' ', t('send'));
         mic.classList.add('recording');
         toEnd(card);
@@ -257,14 +311,16 @@ export function renderConversation(app, _params, root) {
         const done = card.controls.querySelector('.talk-finish');
         if (done) done.disabled = true; // or this answer would be left out while the engine flushes it
         const r = recognizer;
+        const own = take;
         recognizer = null;
+        take = null;
         quiet();
         const full = await r.stop();
         if (!alive) return;
-        submit(card, full || text, (performance.now() - startedAt) / 1000, finger);
+        submit(card, joinText(own.base, full || own.text), card.keptS + (performance.now() - own.startedAt) / 1000, finger);
       }
     };
-    card.controls.replaceChildren(...[noteEl, words, mic, finishBtn()].filter(Boolean));
+    card.controls.replaceChildren(...[noteEl, words, h('div', { class: 'talk-foot' }, mic), rest, finishBtn()].filter(Boolean));
     if (had && typeof mic.focus === 'function') mic.focus({ preventScroll: true });
   }
 
@@ -277,29 +333,40 @@ export function renderConversation(app, _params, root) {
     live.textContent = '';
   }
 
-  // The microphone closes without an answer: this turn starts again.
+  // The take is over without being sent: what he said in it stays on the card.
+  function keepTake(card) {
+    if (take.text) {
+      card.kept = joinText(take.base, take.text);
+      card.keptS += (performance.now() - take.startedAt) / 1000;
+    }
+    recognizer = null;
+    take = null;
+  }
+
+  // The microphone closes without an answer (another card, another app).
   function stopTake(note) {
     if (!recognizer) return;
     const r = recognizer;
-    recognizer = null;
-    r.stop();
     const card = cards.at(-1);
+    keepTake(card);
+    r.stop();
     endTake(card);
-    card.swappedAt = Date.now();
-    showInput(card, note);
+    showInput(card, card.kept ? t('convoKept') : note);
   }
 
   function submit(card, raw, seconds, finger) {
-    if (card.answered) return;
+    if (card.answered || st.finishing) return;
     const text = (raw || '').trim();
     endTake(card);
     if (tokenize(text).length < 1) {
-      card.swappedAt = Date.now();
+      card.kept = '';
+      card.keptS = 0;
       showInput(card, t('nothingHeard'));
       buzz(card.el);
       return;
     }
     card.answered = true;
+    hush(); // he has answered: the line needs no more reading out
     turns.push({ role: 'user', text });
     st.speakS += seconds;
     turn(card, text, finger);
@@ -316,44 +383,55 @@ export function renderConversation(app, _params, root) {
     // focus goes to the back's heading, and it stays until he goes on.
     if (finger && holdsFocus(card.el) && typeof document.activeElement.blur === 'function') document.activeElement.blur();
     card.auto = finger && !reducedMotion() && top() === card;
+    card.mine = text;
     card.shownAt = 0;
-    card.touched = false;
-    flipTo(card.host, back, { onShown: () => { card.shownAt = Date.now(); comeOn(card); } });
+    flipTo(card.host, back, { onShown: () => { card.shownAt = Date.now(); card.swappedAt = card.shownAt; comeOn(card); } });
   }
 
-  // The next card by itself: only when the turn is over, the reply is there and he has left the card alone.
+  // The next card by itself: only when the turn is over, the reply is there, he has had the time to read his words and
+  // has left everything alone.
   function comeOn(card) {
     stopAuto();
     if (!card.auto || !card.shownAt || cards.at(-1) === card) return;
+    const long = () => card.el.scrollHeight > card.el.clientHeight + 1; // there is more to read than he can see
+    if (long()) { hold(card); return; }
     autoTimer = setTimeout(() => {
       autoTimer = null;
-      if (!alive || st.finishing || top() !== card || card.touched || holdsFocus(card.el)) return;
-      if (typeof document !== 'undefined' && document.visibilityState === 'hidden') return;
+      if (!alive || st.finishing || !card.auto || top() !== card) return;
       const selected = typeof window.getSelection === 'function' ? window.getSelection() : null;
-      if (selected && !selected.isCollapsed) return;
+      if (long() || holdsFocus(card.el) || document.visibilityState === 'hidden' || (selected && !selected.isCollapsed)) { hold(card); return; }
       pager.next();
-    }, Math.max(0, card.shownAt + AUTO_MS - Date.now()));
+    }, Math.max(0, card.shownAt + readMs(card.mine) - Date.now()));
     if (autoTimer && typeof autoTimer.unref === 'function') autoTimer.unref();
   }
 
+  // Anything he does on the screen after his answer keeps the card where it is.
+  const onTouch = () => hold(top());
+  for (const type of ['pointerdown', 'touchstart', 'wheel']) for (const el of [pager.el, header]) el.addEventListener(type, onTouch, { passive: true });
+  document.addEventListener('keydown', onTouch);
+
   async function askPartner(card) {
     const note = (...nodes) => {
-      if (holdsFocus(card.after)) { const head = card.host.querySelector('.fc-title'); if (head && typeof head.focus === 'function') head.focus({ preventScroll: true }); }
+      if (holdsFocus(card.after)) focusTitle(card);
       card.after.replaceChildren(...nodes.filter(Boolean));
     };
-    note(h('p', { class: 'muted small talk-wait' }, t('convoWaiting')));
+    card.status = h('p', { class: 'muted small talk-wait' }, t('convoWaiting'));
+    card.stay = h('button', { type: 'button', class: 'btn btn-quiet small talk-stay', hidden: !card.auto, onclick: () => hold(card) }, t('convoStay'));
+    note(card.status, card.stay);
     live.textContent = t('convoWaiting');
     const res = await runPartner(app.state.settings.apiKey, {
       setting: prompt.extra.setting, opener: prompt.body, turns, lang, model: app.state.settings.model,
-    });
+    }, undefined, gone.signal);
     if (!alive || st.finishing) return;
     if (res.ok) {
-      note(h('p', { class: 'muted small' }, t('convoAnswered')));
+      card.replied = true;
+      card.status.textContent = t(card.auto ? 'convoComing' : 'convoAnswered');
       partnerSays(res.reply, res.end);
       comeOn(card);
     } else {
       const said = `${t('partnerErr')} ${aiErrorText(t, res)}`;
-      card.auto = false;
+      hold(card);
+      card.swappedAt = Date.now(); // the second tap of a double one is not a second request
       note(h('p', { class: 'note' }, said),
         h('button', { type: 'button', class: 'btn btn-ghost small talk-retry', onclick: () => askPartner(card) }, t('coachRetry')),
         finishBtn());
@@ -371,7 +449,9 @@ export function renderConversation(app, _params, root) {
 
   return () => {
     alive = false;
+    gone.abort();
     stopAuto();
+    document.removeEventListener('keydown', onTouch);
     offHidden();
     quiet();
     if (recognizer) { try { recognizer.stop(); } catch { /* already stopped */ } recognizer = null; }
