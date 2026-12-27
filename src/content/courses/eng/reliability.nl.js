@@ -37,6 +37,7 @@ export default {
         {
           id: 'load',
           title: 'Belasting tegen sterkte',
+          model: { id: 'eng.reliability.mechanisms.load', after: 0 },
           teach: [
             'Een handig beeld: een onderdeel faalt als de belasting hoger is dan de sterkte. Overbelasting (overload) is één belasting ver boven normaal, zoals een blokkade, een kortsluiting of blikseminslag. Die kan op elke leeftijd toeslaan en lijkt daardoor willekeurig.\n\nBij degradatie daalt de sterkte in de loop van de tijd door vermoeiing, slijtage, corrosie of veroudering, tot een normale belasting genoeg is. Degradatie geeft meestal een waarschuwing en hangt af van de leeftijd; daarom werken conditiebewaking en gepland vervangen daar.',
           ],
@@ -470,6 +471,7 @@ export default {
         {
           id: 'levels',
           title: 'Fysiek, menselijk, latent',
+          model: { id: 'eng.reliability.rca.levels', after: 0 },
           teach: [
             'De PROACT-methode van Robert Latino onderscheidt drie niveaus. De fysieke oorzaak (physical root) is het mechanisme, zoals een vermoeiingsscheur bij de spiebaan. De menselijke oorzaak (human root) is een beslissing of handeling, zoals een koppeling monteren zonder uit te lijnen. De latente oorzaak (latent root) is het systeem dat het toeliet: geen uitlijngereedschap, geen standaard, druk om snel op te starten.\n\nDe fysieke oorzaak oplossen vervangt een onderdeel. De latente oorzaak oplossen stopt de storing op elke vergelijkbare asset. Een menselijke oorzaak is een beslissing om te begrijpen, geen schuldige.',
             'Sluit de kring: elke actie krijgt een eigenaar en een datum, en na zes tot twaalf maanden kijk je of de storing terugkwam.\n\nTypische fouten: een RCFA-formulier na elke storing, als papierwerk; analyses die stoppen bij “bedieningsfout”; acties die alleen “opnieuw trainen” zeggen. Teams verschillen in hoeveel analyses ze doen, maar de meesten vinden enkele diepe analyses beter dan veel oppervlakkige. De scherpe vraag: “Welke latente oorzaak hebben we opgelost, en op hoeveel vergelijkbare assets?”',
@@ -842,6 +844,7 @@ export default {
         {
           id: 'matrix',
           title: 'De risicomatrix',
+          model: { id: 'eng.reliability.criticality.matrix', after: 0 },
           teach: [
             'De meeste sites gebruiken een risicomatrix: een raster met het gevolg op de ene as en de kans op de andere. Scoor het gevolg per categorie van 1 tot 5, de kans van 1 tot 5, en vermenigvuldig: gevolg 5 en kans 2 geeft 10 van de 25.\n\nVeel sites nemen de hoogste categoriescore als gevolg, niet de som, zodat drie lichte effecten nooit boven één serieus veiligheidsrisico uitkomen. De praktijk verschilt, en risicospecialisten discussiëren of je scores überhaupt mag vermenigvuldigen; vraag hoe de site het doet.',
           ],
@@ -1067,6 +1070,7 @@ export default {
         {
           id: 'scoring',
           title: 'Scoren',
+          model: { id: 'eng.reliability.fmeca.scoring', after: 0 },
           teach: [
             'Het scoren verschilt. Veel fabrieken scoren ernst, kans op optreden en detectie van 1 tot 10 en vermenigvuldigen die tot een RPN, het risicoprioriteitsgetal. Het automotive-handboek van AIAG-VDA (2019) verving de RPN door Action Priority, die eerst naar de ernst kijkt.\n\nVoor installaties scoren veel sites gevolg en kans liever op hun eigen kritikaliteitsmatrix, zodat de FMECA en de assetranking dezelfde taal spreken. Welke methode ook: controleer dat een faalwijze met hoge ernst nooit wegvalt achter een laag totaal.',
           ],
@@ -1261,6 +1265,7 @@ export default {
         {
           id: 'parallel',
           title: 'Parallel en N-1',
+          model: { id: 'eng.reliability.redundancy.parallel', after: 0 },
           teach: [
             'Parallelle redundantie (parallel redundancy): units waarvan er minder dan alle nodig zijn, zoals twee pompen waarvan één genoeg is (1-uit-2). Het systeem ligt alleen stil als beide stilliggen. Twee pompen van 95% zijn samen 99,75% beschikbaar, want ze liggen maar 5% van 5% van de tijd tegelijk stil. Algemener is k-uit-n: bijvoorbeeld drie van de vier gelijkrichters nodig.\n\nNetbeheerders ontwerpen op N-1: het net blijft leveren als één willekeurig component uitvalt. In Nederlandse netten geldt dat vooral op de hogere spanningsniveaus.',
           ],
@@ -1521,6 +1526,7 @@ export default {
         {
           id: 'case',
           title: 'Twee kabelstukken',
+          model: { id: 'eng.reliability.riskbased.case', after: 'example' },
           example: {
             kind: 'faded',
             text: 'Een netbeheerder kan dit jaar één middenspanningskabelstuk vervangen. Stuk X: oude papiergeïsoleerde kabel, naar verwachting zo’n 1,2 storingen per jaar, elk €25.000 (€15.000 reparatie plus €10.000 voor verloren klantminuten tegen de afgesproken waarde). Stuk Y: vergelijkbare leeftijd, zo’n 0,2 storingen per jaar, €60.000 per storing omdat er een ziekenhuis aan hangt, al zit het in een ring die binnen een minuut automatisch omschakelt.\n\nX vervangen kost €500.000, Y €450.000; beide gaan 40 jaar mee en verminderen de storingen met zo’n 90%. Omgerekend naar jaarkosten is dat zo’n €25.000 voor X en €22.700 voor Y.',
@@ -1728,6 +1734,7 @@ export default {
         {
           id: 'case',
           title: 'De persluchtinstallatie',
+          model: { id: 'eng.reliability.functions.case', after: 'example' },
           example: {
             kind: 'worked',
             text: 'De machines van een voedingsmiddelenfabriek hebben minstens 6,5 bar nodig om te draaien. De compressor levert 7,5 bar aan zijn uitgang; droger, filters en leidingen verliezen onderweg 0,6 bar. De verste machine ziet dus 6,9 bar: een marge van 0,4 bar.\n\nHet team schrijft de hoofdfunctie: “Minstens 6,5 bar leveren bij de verste machine, tot 900 m³/h.” Raakt een filter verstopt en komt er 0,5 bar verlies bij, dan ziet de machine nog 6,4 bar: een functionele storing, terwijl de compressor gewoon draait. Filterverstopping wordt dus een faalwijze, met een drukverschilmeter over het filter als controle.\n\nNevenfuncties: insluiten (lekkage), droge lucht leveren (een dauwpunt afgesproken met kwaliteit), beveiligen (overdrukventiel).',
@@ -1881,6 +1888,7 @@ export default {
         {
           id: 'start',
           title: 'Begin bij de functie',
+          model: { id: 'eng.reliability.rcm.start', after: 0 },
           teach: [
             'Begin bij de functie, met een getal. “120 m³/h (kubieke meter per uur) verpompen bij 4 bar naar tank T2” is een functie; “water pompen” niet. Een pomp die nog draait maar 90 m³/h haalt, heeft een functionele storing: hij haalt de eis niet die zijn gebruikers nodig hebben.\n\nElke faalwijze moet specifiek zijn: “lager loopt vast door gebrek aan vet”, niet “pomp kapot”. Een faalwijze die zo vaag is, kun je niet aan een taak koppelen.',
           ],
@@ -1909,6 +1917,7 @@ export default {
         {
           id: 'task',
           title: 'Kiezen en laten draaien',
+          model: { id: 'eng.reliability.rcm.task', after: 1 },
           teach: [
             'Een taak moet technisch kunnen en de moeite waard zijn. Een conditiegestuurde taak, zoals trillings- of olieanalyse, vraagt een P-F-interval: de tijd tussen het eerste meetbare signaal (P, potential failure) en de storing zelf (F). Een gangbare vuistregel is inspecteren op de helft van het P-F-interval.',
             'Gepland vervangen werkt alleen bij een duidelijke slijtageleeftijd. Werkt niets: laten draaien tot storing (run to failure), of herontwerpen; in klassieke RCM (Moubray) is herontwerp verplicht als veiligheid op het spel staat.',
@@ -2090,6 +2099,7 @@ export default {
         {
           id: 'cycle',
           title: 'De kringloop en de data',
+          model: { id: 'eng.reliability.program.cycle', after: 0 },
           teach: [
             'Een betrouwbaarheidsprogramma is een kringloop: storingsdata vastleggen, de slechtste assets analyseren, de onderhoudsstrategie of het ontwerp aanpassen, en het effect meten.\n\nDe data beginnen meestal in de werkorders in het CMMS, de onderhoudssoftware: asset, faalwijze, oorzaak, stilstand. Op de meeste sites staat er “defect” en “gerepareerd”. Breng eerst de storingscodes op orde, en houd de codelijst zo kort, een stuk of twaalf tot twintig, dat monteurs hem echt gebruiken.',
           ],
@@ -2332,6 +2342,7 @@ export default {
         {
           id: 'criteria',
           title: 'Criteria voor besluiten',
+          model: { id: 'eng.reliability.assetmgmt.criteria', after: 0 },
           teach: [
             'ISO 55001 vraagt om criteria voor besluiten over risico, levensduurkosten en prestaties. Die criteria bouw je met gereedschappen als kritikaliteit, FMECA, RCM, Weibull, reservedelen en levensduurkosten.\n\nEen buurnorm, IEC 60300-1, gaat over het beheren van bedrijfszekerheid (dependability): betrouwbaarheid, onderhoudbaarheid (hoe makkelijk je repareert) en ondersteunbaarheid (reservedelen, gereedschap, mensen) samen, beheerd vanaf het ontwerp. De kern: betrouwbaarheid erin ontwerpen is goedkoper dan hem er later in onderhouden.',
           ],
@@ -2569,6 +2580,7 @@ export default {
         {
           id: 'const',
           title: 'Constante faalkans',
+          model: { id: 'eng.reliability.mtbf.const', after: 0 },
           teach: [
             'Is uitval willekeurig, dan heb je een constante faalkans (constant failure rate, Weibull-bèta rond 1), en R(t) = e^(−t ÷ MTBF). Op t = MTBF is R ongeveer 37%: maar ongeveer een derde van de units haalt de MTBF.\n\nVoor korte tijden is R ongeveer 1 − t ÷ MTBF. Een pomp met een MTBF van 5 jaar heeft zo’n 82% kans op een jaar zonder storing. Bij een constante faalkans tellen de faalkansen van onderdelen in serie gewoon op.',
           ],
@@ -2771,6 +2783,7 @@ export default {
         {
           id: 'lever',
           title: 'Reservedelen en reactietijd',
+          model: { id: 'eng.reliability.availability.lever', after: 0 },
           teach: [
             'In veel fabrieken is wachten het grootste deel van de stilstand, niet de reparatie. Daarmee zijn reservedelen en reactietijd net zo goed betrouwbaarheidshefbomen als de MTBF: een deel op de plank naast de lijn, een kit klaar voor de klus, een monteur met consignatiedienst (oproepbaar, on call) voor de bottleneck.\n\nHoeveel van zo’n deel je op voorraad houdt, is een eigen afweging tussen kosten en risico.',
           ],
@@ -3211,6 +3224,7 @@ export default {
         {
           id: 'replace',
           title: 'Repareren of vervangen',
+          model: { id: 'eng.reliability.lcc.replace', after: 0 },
           teach: [
             'Repareren of vervangen is niet “reparatiekosten tegen nieuwprijs”. Vergelijk de toekomstige kosten van het oude houden (reparaties, toenemende storingen, stilstand, energie) met de toekomstige kosten van het nieuwe, inclusief de prijs.\n\nWat je in het verleden aan het oude hebt uitgegeven, is sunk cost (verzonken kosten) en telt niet mee. Sommige bedrijven hanteren “vervangen als de reparatie meer dan 50 tot 60% van nieuw kost”; dat is een grove vuistregel, geen analyse.',
           ],
