@@ -45,7 +45,7 @@ export function rbd(m, L) {
   const box = (x, y, v) => [rect(x, y, 92, 50, 'mc-node', 5), ...text(x + 46, y + 16, L(m.block), { width: 88, cls: 'mc-s' }), ...text(x + 46, y + 36, `${num(v, L)}%`, { cls: 'mc-b' })];
   const total = (y, v) => [rect(60, y, 180, 30, 'mc-cell-on', 4), ...text(150, y + 15, `${L(m.both)} ${num(v * 100, L)}%`, { width: 176, cls: 'mc-b mc-on' })];
   out.push(...text(2, 14, L(m.series), { width: 200, anchor: 'start', cls: 'mc-b' }));
-  out.push(line(6, 52, 294, 52, 'mc-link'), dot(6, 52, 'mc-head-m'), dot(294, 52, 'mc-head-m'), ...box(40, 27, m.a), ...box(168, 27, m.b), ...total(88, a * b));
+  out.push(path('M6 52H40M132 52H168M260 52H294', 'mc-link'), dot(6, 52, 'mc-head-m'), dot(294, 52, 'mc-head-m'), ...box(40, 27, m.a), ...box(168, 27, m.b), ...total(88, a * b));
   out.push(line(2, 134, 298, 134, 'mc-thin'), ...text(2, 154, L(m.parallel), { width: 200, anchor: 'start', cls: 'mc-b' }));
   out.push(path('M6 238H60V203H104M60 238V273H104M196 203H240V238H294M196 273H240V238', 'mc-link'), dot(6, 238, 'mc-head-m'), dot(294, 238, 'mc-head-m'));
   out.push(...box(104, 178, m.a), ...box(104, 248, m.b), ...total(310, 1 - (1 - a) * (1 - b)));
@@ -204,7 +204,6 @@ export function payoff(m, L) {
   bar(40, 2, m.before, 'mc-cell', L(m.now), num(m.before, L));
   bar(104, 2, m.after, 'mc-cell', L(m.then), num(m.after, L));
   const x = 2 + m.after * unit;
-  out.push(line(x, 146, x, 168, 'mc-axis'));
   bar(168, x, removed, 'mc-cell-on', L(m.removed), num(removed, L));
   bar(232, 2, m.cost, 'mc-halt', L(m.costName), num(m.cost, L));
   out.push(rect(2, 292, 296, 34, 'mc-ext-solid', 6), ...text(150, 309, `${num(removed, L)} > ${num(m.cost, L)}: ${L(m.verdict)}`, { width: 290, cls: 'mc-b' }));

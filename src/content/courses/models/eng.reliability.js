@@ -18,12 +18,12 @@ export default {
       overlap: L('hier faalt het', 'here it fails'), x: L('kracht', 'force'),
     },
     parts: [
-      P('Twee heuvels', 'Two hills', 'Naar rechts loopt de kracht. Hoe hoger de heuvel, hoe vaker die waarde voorkomt.', 'Force grows to the right. The higher the hill, the more often that value occurs.'),
+      P('Twee heuvels', 'Two hills', 'Naar rechts loopt de kracht. Hoger betekent vaker.', 'Force grows to the right. Higher means more often.'),
       P('Nieuw', 'New', 'Ook de zwakste onderdelen kunnen meer hebben dan de zwaarste gewone belasting.', 'Even the weakest parts can take more than the heaviest normal load.'),
-      P('Na jaren', 'After years', 'Door slijtage, vermoeiing of corrosie schuift de sterkte naar links en lopen exemplaren meer uiteen.', 'Wear, fatigue or corrosion move the strength to the left, and the parts differ more from each other.'),
+      P('Na jaren', 'After years', 'Slijtage, vermoeiing of corrosie verlagen de sterkte en vergroten de spreiding.', 'Wear, fatigue or corrosion lower the strength and widen the spread.'),
       P('Overlap', 'Overlap', 'Waar de heuvels elkaar raken, treft een zware belasting soms een zwak exemplaar: hier faalt het.', 'Where the hills meet, a heavy load sometimes hits a weak part: here it fails.'),
     ],
-    work: L('Een V-riem breekt bij een gewone start. Vraag dan waardoor zijn sterkte daalde, niet alleen wie er op de knop drukte.', 'A V-belt snaps during a normal start. Ask what lowered its strength, not only who pressed the button.'),
+    work: L('Een V-riem breekt bij een gewone start. Vraag wat zijn sterkte verlaagde.', 'A V-belt snaps during a normal start. Ask what lowered its strength.'),
   },
 
   'eng.reliability.rca.levels': {
@@ -55,35 +55,35 @@ export default {
     name: L('Risicomatrix', 'Risk matrix'),
     // In defence standards since the 1980s; criticised for ties and arbitrary ranks (Cox).
     source: 'https://en.wikipedia.org/wiki/Risk_matrix',
-    by: L('Geen vaste bedenker; in de jaren 80 al in Amerikaanse defensienormen', 'No single author; in US defence standards since the 1980s'),
+    by: L('Al in Amerikaanse defensienormen, jaren 80', 'In US defence standards, 1980s'),
     alt: L('Een raster van vijf bij vijf met kans naar rechts en gevolg omhoog. De hoek rechtsboven is gekleurd. Twee vakjes met score 10 zijn omlijnd.', 'A five by five grid, chance to the right, consequence upwards. The top right corner is filled. Two cells scoring 10 are outlined.'),
     draw: {
       x: L('kans', 'chance'), y: L('gevolg', 'consequence'), from: 15, same: [[2, 5], [5, 2]],
       high: L('eerst bekijken', 'look at first'), twin: L('zelfde score, ander risico', 'same score, different risk'),
     },
     parts: [
-      P('De assen', 'The axes', 'Gevolg is hoe erg uitval is, kans hoe waarschijnlijk. Elk vakje is gevolg maal kans.', 'Consequence is how bad a failure is, chance how likely. Each cell is one times the other.'),
-      P('De hoek', 'The corner', 'Die ga je eerst bekijken. De grens kiest elk bedrijf zelf; 15 is een voorbeeld.', 'Those are the ones to look at first. Each company picks the border; 15 is an example.'),
+      P('De assen', 'The axes', 'Gevolg is hoe erg, kans is hoe vaak. Elk vakje is gevolg maal kans.', 'Consequence is how bad, chance is how often. Each cell multiplies them.'),
+      P('De hoek', 'The corner', 'Die ga je eerst bekijken. Elk bedrijf kiest de grens; 15 is een voorbeeld.', 'These you look at first. Each company picks the border; 15 is an example.'),
       P('Gelijke score', 'Equal score', 'Zelden maar ernstig en vaak maar klein geven beide 10: zelfde score, ander risico.', 'Rare but severe and frequent but small both give 10: same score, different risk.'),
-      P('Let op', 'Note', 'Niet iedereen vindt scores vermenigvuldigen juist. Het is een volgorde om over te praten, geen meting.', 'Not everyone accepts multiplying scores. It is an order to discuss, not a measurement.'),
+      P('Let op', 'Note', 'Zo’n score is een volgorde om te bespreken, geen meting.', 'Such a score is an order to discuss, not a measurement.'),
     ],
-    work: L('Een voedingspomp valt zelden uit, maar legt dan alles stil. Een printer loopt vaak vast. Beide kunnen 10 krijgen en vragen heel ander werk.', 'A feed pump rarely fails but then stops everything. A printer jams often. Both can score 10 and need very different work.'),
+    work: L('Een voedingspomp faalt zelden maar legt alles stil. Een printer loopt vaak vast. Beide 10, heel ander werk.', 'A feed pump rarely fails but stops everything. A printer jams often. Both 10, very different work.'),
   },
 
   'eng.reliability.redundancy.parallel': {
     shape: 'rbd',
     name: L('Serie en parallel', 'Series and parallel'),
     source: 'https://en.wikipedia.org/wiki/Reliability_block_diagram',
-    by: L('Het blokschema uit de betrouwbaarheidstechniek, geen vaste bedenker', 'The block diagram of reliability engineering, no single author'),
+    by: L('Blokschema uit de betrouwbaarheidstechniek', 'Block diagram of reliability engineering'),
     alt: L('Twee blokschema’s met machines van 90%. Achter elkaar zijn ze samen 81% beschikbaar, naast elkaar 99%.', 'Two block diagrams with machines of 90%. In a row they are 81% available together, side by side 99%.'),
     draw: { a: 90, b: 90, series: L('in serie', 'in series'), parallel: L('parallel', 'parallel'), block: L('machine', 'machine'), both: L('samen', 'together') },
     parts: [
       P('In serie', 'In series', 'Beide zijn nodig. Je vermenigvuldigt: 90% van 90% is samen 81%.', 'Both are needed. You multiply: 90% of 90% gives 81% together.'),
       P('Parallel', 'Parallel', 'Eén is genoeg. Alles ligt pas stil als beide stilliggen: 10% van 10%, dus 1%.', 'One is enough. It only stops when both are down: 10% of 10%, so 1%.'),
       P('Voorwaarde', 'Condition', 'Die 99% klopt alleen als de twee niet om dezelfde reden tegelijk uitvallen.', 'That 99% holds only if the two do not fail at once for the same reason.'),
-      P('Vraag', 'Ask', 'Kijk bij elk systeem welke delen echt allemaal nodig zijn en welke elkaar vervangen.', 'For any system, check which parts are all needed and which can replace each other.'),
+      P('Vraag', 'Ask', 'Welke delen zijn allemaal nodig, en welke vervangen elkaar?', 'Which parts are all needed, and which replace each other?'),
     ],
-    work: L('Een vuller en een etiketteerder achter elkaar, elk 90% beschikbaar, geven de lijn 81%. Twee compressoren waarvan één genoeg is, halen samen 99%.', 'A filler and a labeller in a row, each 90% available, give the line 81%. Two compressors, one of them enough, reach 99% together.'),
+    work: L('Een vuller en een etiketteerder achter elkaar geven samen 81%. Twee compressoren, één is genoeg: 99%.', 'A filler and a labeller in a row give 81% together. Two compressors, one is enough: 99%.'),
   },
 
   'eng.reliability.assetmgmt.criteria': {
@@ -131,7 +131,7 @@ export default {
     name: L('Economische levensduur', 'Economic life'),
     // The falling capital recovery cost against the rising operation and maintenance costs (M. S. Jones, Virginia Tech, 1982).
     source: 'https://vtechworks.lib.vt.edu/server/api/core/bitstreams/cf754096-e470-4d9c-ba1d-ea725c243492/content',
-    by: L('Uit de technische economie, geen vaste bedenker', 'From engineering economics, no single author'),
+    by: L('Uit de technische economie', 'From engineering economics'),
     alt: L('Kosten per jaar tegen jaren in gebruik. Bezit daalt, gebruik stijgt, de som is het laagst in jaar 8.', 'Yearly cost against years in use. Owning falls, use rises, the sum is lowest in year 8.'),
     draw: {
       price: 64, first: 4, grow: 2, from: 3, to: 14,
@@ -139,12 +139,12 @@ export default {
       own: L('bezit', 'owning'), run: L('gebruik', 'use'), total: L('samen', 'sum'), best: L('laagste', 'lowest'),
     },
     parts: [
-      P('Bezit', 'Owning', 'De prijs van €64.000, verdeeld over de jaren. Langer houden maakt dit per jaar lager.', 'The price of €64,000, spread over the years. Keeping it longer lowers this each year.'),
-      P('Gebruik', 'Use', 'Onderhoud, storingen en energie. Gemiddeld per jaar stijgt dit als de machine ouder wordt.', 'Maintenance, failures and energy. The average per year rises as the machine ages.'),
-      P('Samen', 'Sum', 'De laagste som, 19 duizend euro per jaar, ligt bij 8 jaren in gebruik: de economische levensduur.', 'The lowest sum, 19 thousand euros a year, is at 8 years in use: the economic life.'),
-      P('Vlakke bodem', 'Flat bottom', 'Een jaar eerder of later scheelt weinig. Rente en restwaarde zijn hier weggelaten.', 'A year earlier or later matters little. Interest and resale value are left out here.'),
+      P('Bezit', 'Owning', 'De prijs van €64.000, verdeeld over de jaren. Dat daalt.', 'The price of €64,000, spread over the years. It falls.'),
+      P('Gebruik', 'Use', 'Onderhoud, storingen en energie per jaar. Dat stijgt.', 'Maintenance, failures and energy per year. It rises.'),
+      P('Samen', 'Sum', 'De laagste som: 19 duizend euro per jaar, bij 8 jaren in gebruik.', 'Lowest after 8 years in use: 19 thousand euros a year.'),
+      P('Vlakke bodem', 'Flat bottom', 'Een jaar eerder of later scheelt weinig. Rente en restwaarde tellen niet mee.', 'A year either way matters little. Interest and resale value are left out.'),
     ],
-    work: L('Een heftruck kan technisch nog jaren mee, maar kost door reparaties elk jaar meer. Vraag dan niet alleen of hij het nog doet.', 'A forklift can technically run for years, but repairs make it cost more each year. So ask more than whether it still works.'),
+    work: L('Een heftruck doet het nog, maar kost elk jaar meer. Vraag dus ook wat hij per jaar kost.', 'A forklift still works but costs more each year. So also ask what it costs a year.'),
   },
 
   'eng.reliability.fmeca.scoring': {
@@ -184,12 +184,12 @@ export default {
       verdict: L('doen', 'do it'),
     },
     parts: [
-      P('Twee keer risico', 'Risk twice', 'Risico nu en risico na de ingreep: beide zijn kans per jaar maal gevolg in euro’s.', 'Risk now and risk after the work: both are chance per year times consequence in euros.'),
+      P('Twee keer risico', 'Risk twice', 'Risico nu en risico na de ingreep: kans per jaar maal gevolg in euro’s.', 'Risk now and risk after the work: chance per year times consequence in euros.'),
       P('Verschil', 'Difference', 'Het weggenomen risico is 32 min 8: 24 duizend euro per jaar. Alleen dat levert de ingreep op.', 'The risk removed is 32 minus 8: 24 thousand euros a year. Only that is gained.'),
       P('Kosten', 'Cost', 'De kosten van de ingreep, uitgesmeerd over de levensduur: 15 duizend euro per jaar.', 'The cost of the work, spread over its life: 15 thousand euros a year.'),
-      P('Grens', 'Limit', 'Een veiligheidsrisico boven de grens van het bedrijf moet omlaag, ook als deze som niet klopt.', 'A safety risk above the company’s limit must come down, even if this sum says no.'),
+      P('Grens', 'Limit', 'Een te groot veiligheidsrisico moet omlaag, ook als de som nee zegt.', 'A too high safety risk must come down, even if the sum says no.'),
     ],
-    work: L('Een beter filtersysteem haalt het risico van €32.000 naar €8.000 per jaar en kost €15.000 per jaar. Je neemt meer weg dan je betaalt.', 'A better filter system cuts the risk from €32,000 to €8,000 a year and costs €15,000 a year. You remove more than you pay.'),
+    work: L('Een beter filter haalt €24.000 risico per jaar weg en kost €15.000 per jaar.', 'A better filter removes €24,000 of risk a year and costs €15,000 a year.'),
   },
 
   'eng.reliability.functions.case': {
@@ -200,7 +200,7 @@ export default {
     by: L('Uit RCM; de norm SAE JA1011 meet aan wat de gebruiker wil', 'From RCM; the SAE JA1011 standard measures against what users want'),
     alt: L('De capaciteit van een band zakt door slijtage en gaat na onderhoud weer omhoog. Ze blijft boven de eis. De marge is 20 dozen.', 'A conveyor’s capability sags with wear and rises after upkeep. It stays above the need. The margin is 20 boxes.'),
     draw: {
-      can: 80, need: 60, low: 64, unit: L('dozen per minuut', 'boxes a minute'),
+      can: 80, need: 60, low: 70, unit: L('dozen per minuut', 'boxes a minute'),
       canName: L('wat de band kan', 'what the belt can do'), needName: L('wat de inpaklijn nodig heeft', 'what the packing line needs'),
       room: L('marge', 'margin'), upkeep: L('onderhoud', 'upkeep'), x: L('tijd', 'time'),
     },
@@ -257,7 +257,7 @@ export default {
       P('Geen taak', 'No task', 'Dan de vraag: gevaar voor mens of milieu? Zo ja, wijzig het ontwerp.', 'Then ask: danger to people or nature? If yes, change the design.'),
       P('Alleen geld', 'Money only', 'Geen gevaar en geen goede taak? Dan laat het draaien tot storing, bewust en opgeschreven.', 'No danger and no good task? Then run it to failure, on purpose and written down.'),
     ],
-    work: L('Een rookmelder die stuk is, merkt niemand: die test je. Een lamp in de gang zie je uitvallen en niemand loopt gevaar: die laat je branden.', 'Nobody notices a broken smoke alarm, so you test it. You see a corridor lamp go out and no one is at risk: leave it burning.'),
+    work: L('Een kapotte rookmelder merkt niemand: die test je. Een ganglamp zie je uitvallen: die laat je branden.', 'Nobody notices a broken smoke alarm: test it. You see a corridor lamp go out: leave it burning.'),
   },
 
   'eng.reliability.program.cycle': {
@@ -292,7 +292,7 @@ export default {
       inherent: L('alleen repareren', 'repair only'), whole: L('de hele stop', 'the whole stop'),
     },
     parts: [
-      P('Eén stop', 'One stop', 'Van boven naar beneden loopt de tijd: wachten op opmerken, monteur, vergunning en onderdeel, dan repareren.', 'Time runs downwards: waiting for noticing, technician, permit and parts, then the repair.'),
+      P('Eén stop', 'One stop', 'Omlaag loopt de tijd: wachten, ook op een onderdeel, dan repareren.', 'Time runs downwards: waiting, also for parts, then repair.'),
       P('Inherent', 'Inherent', 'Telt alleen repareren. Met 500 uur tussen storingen is dat 500 van 505 uur.', 'Counts repair only. With 500 hours between failures that is 500 out of 505 hours.'),
       P('Operationeel', 'Operational', 'Telt de hele stop van 20 uur: 500 van de 520 uur is de machine beschikbaar.', 'Counts the whole 20-hour stop: the machine is available 500 out of 520 hours.'),
       P('Vraag', 'Ask', 'Welk stuk van de stop is het langst, en wie kan daar iets aan doen?', 'Which piece of the stop is the longest, and who can do something about it?'),

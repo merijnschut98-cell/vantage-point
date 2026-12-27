@@ -12,7 +12,7 @@ const GOOD = {
   riskmatrix: { x: L('kans'), y: L('gevolg'), from: 15, same: [[2, 5], [5, 2]], high: L('eerst aanpakken'), twin: L('even hoge score') },
   survival: { mtbf: 8, x: L('jaren'), y: L('nog niet uitgevallen'), name: L('MTBF') },
   econlife: { price: 64, first: 4, grow: 2, from: 3, to: 14, x: L('jaren in gebruik'), y: L('duizend euro per jaar'), own: L('bezit'), run: L('gebruik'), total: L('samen'), best: L('laagst') },
-  margin: { can: 80, need: 60, low: 64, unit: L('dozen'), canName: L('wat de band kan'), needName: L('wat nodig is'), room: L('marge'), upkeep: L('onderhoud'), x: L('tijd') },
+  margin: { can: 80, need: 60, low: 70, unit: L('dozen'), canName: L('wat de band kan'), needName: L('wat nodig is'), room: L('marge'), upkeep: L('onderhoud'), x: L('tijd') },
   taskask: { ask: [L('Merkt iemand het?'), L('Is er een taak die loont?'), L('Gevaar voor mensen?')], out: [L('test op vaste tijden'), L('doe die taak'), L('wijzig het ontwerp'), L('laat het lopen')], yes: L('ja'), no: L('nee') },
   downtime: { mtbf: 500, waits: [{ name: L('opmerken'), hours: 2 }, { name: L('monteur'), hours: 3 }, { name: L('vergunning'), hours: 2 }, { name: L('onderdeel'), hours: 8 }], repair: { name: L('repareren'), hours: 5 }, unit: L('uur'), inherent: L('alleen repareren'), whole: L('hele stop') },
   payoff: { before: 24, after: 6, cost: 11, unit: L('duizend euro per jaar'), now: L('risico nu'), then: L('risico daarna'), removed: L('weggenomen'), costName: L('kosten van de ingreep'), verdict: L('dus doen') },
