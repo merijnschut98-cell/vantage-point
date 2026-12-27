@@ -386,20 +386,20 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A team wants to test better. Now it tests partly automatically and partly by hand, in one fixed week a month. Which statements are true? Select all that apply.',
+          q: 'A team tests all its software in one fixed week a month, by hand. It wants to improve that. Which statements about testing are true? Select all that apply.',
           options: [
-            'With a fixed test week a change waits until that week begins',
-            'Professionals disagree about how many tests you need between systems',
-            'A test that sometimes fails for no reason you simply run again',
+            'A change that is ready just after the test week waits weeks for a test',
+            'Professionals disagree about how much to test the way systems work together',
+            'If an automated test sometimes fails for no reason, running it again is enough',
             'If a small, fast test finds the same fault as a slow one, you choose the small one',
             'With more tests of the whole system you get a result sooner',
           ],
           answers: [
-            'With a fixed test week a change waits until that week begins',
-            'Professionals disagree about how many tests you need between systems',
+            'A change that is ready just after the test week waits weeks for a test',
+            'Professionals disagree about how much to test the way systems work together',
             'If a small, fast test finds the same fault as a slow one, you choose the small one',
           ],
-          why: 'If a change is ready on day 2, it lies still until the test week. Some professionals mainly want to test the handover between systems, others mainly small pieces. They agree on one thing: few slow tests. A test that sometimes fails should be repaired.',
+          why: 'If a change is ready just after the test week, it lies still until the next one. Some professionals mainly want to test the handover between systems, others mainly small pieces. They agree on one thing: few slow tests. A test that sometimes fails for no reason you repair, or nobody pays attention to red any more.',
         },
       ],
       situation: {
@@ -1081,7 +1081,7 @@ export default {
         {
           q: 'An IT team shows you the four keys of DORA, a big study of software teams. Two figures are listed under “speed” and two under “stability”. Which two are under stability?',
           options: [
-            'How often a new version comes, and how long a change is on its way',
+            'How often a new version comes, and how long a change takes to reach the users',
             'How often a new version goes wrong, and how fast that is repaired',
             'How many automatic tests there are, and how many of them pass',
             'How many users call, and how fast they get an answer',
@@ -1795,16 +1795,16 @@ export default {
           why: 'You cannot improve a figure directly, any more than your weight on the scales. You can improve the habits behind it: automating tests, delivering small pieces. DORA calls such practices capabilities. An extra tester still works by hand, and a target or a meeting does not change the work.',
         },
         {
-          q: 'A team has been automating its tests for three months and now delivers less often than before. Management asks: “Is this a normal dip, or does it not work?” What do you look at?',
+          q: 'A team has been automating its tests for three months. It now delivers less often, because that work takes time. Management asks whether the team is making progress. Which figure shows that best right now?',
           hint: 'Look for something that should already move forward during the dip.',
           options: [
-            'Whether the team now delivers more often',
-            'Whether the team still believes in automating',
-            'Whether there are more automated tests each month',
-            'Whether other teams also fell at the start',
+            'How often the team delivers a new version this month',
+            'How many team members still believe in automating',
+            'What share of the testing is already automated',
+            'How deep the dip was for other teams at the start',
           ],
-          answer: 'Whether there are more automated tests each month',
-          why: 'In a dip, time goes into learning and building, and you should see that back. If tests are added, the team is building towards the rise. If that stands still, waiting does not help. Delivering more often only comes after the dip. Belief, or a fall elsewhere, does not tell you whether this team is moving forward.',
+          answer: 'What share of the testing is already automated',
+          why: 'In a dip, time goes into learning and building, and you should see that back. If more and more of the testing is automated, the team is building towards the rise. If that stands still, waiting does not help. Delivering more often only comes after the dip. Belief, or another team’s dip, says nothing about this team.',
         },
         {
           q: 'A team put 3 new versions live per month, of which 5% went wrong. Now it is 15 per month, of which 20% goes wrong. The manager is happy with the speed. What is your conclusion?',
@@ -1819,7 +1819,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'A team wants to deliver software faster and more stably and keeps figures on it. An adviser uses four terms. What does he mean?',
+          q: 'A team wants to deliver software faster and more stably and keeps figures on it. An adviser uses four terms. Which meaning goes with which term?',
           pairs: [
             [
               'Capability',
@@ -3015,7 +3015,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'The program that controls a production line freezes on Mondays. IT does three things this week. ITIL, a collection of practices for IT management, gives each kind of work its own name. Which work goes with which name?',
+          q: 'The program that controls a production line freezes every Monday. IT does three things this week. ITIL, a collection of practices for IT management, gives each kind of work its own name. Which work goes with which name?',
           pairs: [
             [
               'Incident',
@@ -3023,7 +3023,7 @@ export default {
             ],
             [
               'Problem',
-              'On Tuesday IT compares the logs of the last few weeks',
+              'On Tuesday IT searches the logs for why it always goes wrong on Monday',
             ],
             [
               'Change',
@@ -3199,14 +3199,14 @@ export default {
           why: 'Response just means that somebody starts on it. How long the repair may take is the resolution time, and nothing was promised about that here. For you mainly the second counts. So with a contract, ask about both.',
         },
         {
-          q: 'In an office of 200 people one laptop fails. In half an hour its owner has to present with it at a customer. There is no other laptop. Look at impact and urgency. Which priority does this get, from 1 (first) to 4 (last)?',
+          q: 'In an office of 200 people one laptop fails. In half an hour its owner needs it for a presentation to a customer. IT weighs impact (how many people it affects) and urgency (how much of a hurry there is). Both high is priority 1, both low is 4. Which priority fits here?',
           options: [
-            'Priority 1, because soon it is too late',
-            'Priority 1, because a customer is waiting',
-            'Priority 2 or 3, because it hits one person in a hurry',
-            'Priority 4, because 199 people work on',
+            'Priority 1: with this much hurry, impact does not count',
+            'Priority 1: a waiting customer makes the impact high',
+            'Priority 2 or 3: the urgency is high, the impact low',
+            'Priority 4: with one user, the hurry does not count',
           ],
-          answer: 'Priority 2 or 3, because it hits one person in a hurry',
+          answer: 'Priority 2 or 3: the urgency is high, the impact low',
           why: 'The priority matrix looks at two things. The impact is low: one person. The urgency is high: half an hour. That puts you in between. If you only look at the hurry, the laptop goes before a production line that stops. If you only look at the number of people, help comes too late.',
         },
         {

@@ -386,20 +386,20 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een team wil beter testen. Nu test het deels automatisch en deels met de hand, in één vaste week per maand. Welke uitspraken kloppen? Kies alle juiste antwoorden.',
+          q: 'Een team test al zijn software in één vaste week per maand, met de hand. Dat wil het verbeteren. Welke uitspraken over testen kloppen? Kies alle juiste antwoorden.',
           options: [
-            'Met een vaste testweek wacht een wijziging tot die week begint',
-            'Vakmensen verschillen van mening over hoeveel tests je tussen systemen nodig hebt',
-            'Een test die soms zomaar faalt, draai je gewoon nog een keer',
+            'Een wijziging die net na de testweek klaar is, wacht weken op een test',
+            'Vakmensen zijn het oneens over hoeveel je de samenwerking tussen systemen moet testen',
+            'Faalt een automatische test soms zomaar, dan is opnieuw draaien genoeg',
             'Vindt een kleine, snelle test dezelfde fout als een trage, dan kies je de kleine',
             'Met meer tests van het hele systeem krijg je sneller een uitslag',
           ],
           answers: [
-            'Met een vaste testweek wacht een wijziging tot die week begint',
-            'Vakmensen verschillen van mening over hoeveel tests je tussen systemen nodig hebt',
+            'Een wijziging die net na de testweek klaar is, wacht weken op een test',
+            'Vakmensen zijn het oneens over hoeveel je de samenwerking tussen systemen moet testen',
             'Vindt een kleine, snelle test dezelfde fout als een trage, dan kies je de kleine',
           ],
-          why: 'Is een wijziging op dag 2 klaar, dan ligt ze tot de testweek stil. Sommige vakmensen willen vooral de overdracht tussen systemen testen, anderen vooral kleine stukjes. Over één ding zijn ze het eens: weinig trage tests. Een test die soms faalt, herstel je.',
+          why: 'Is een wijziging net na de testweek klaar, dan ligt ze stil tot de volgende. Sommige vakmensen willen vooral de overdracht tussen systemen testen, anderen vooral kleine stukjes. Over één ding zijn ze het eens: weinig trage tests. Een test die soms zomaar faalt, herstel je, anders let niemand meer op rood.',
         },
       ],
       situation: {
@@ -1795,16 +1795,16 @@ export default {
           why: 'Een cijfer kun je niet rechtstreeks verbeteren, net zomin als je gewicht op de weegschaal. Wel de gewoontes erachter: testen automatiseren, kleine stukjes leveren. DORA noemt zulke werkwijzen capabilities. Een extra tester werkt nog steeds met de hand, en een doel of overleg verandert het werk niet.',
         },
         {
-          q: 'Een team automatiseert sinds drie maanden zijn tests en levert nu minder vaak dan ervoor. De directie vraagt: “Is dit een gewoon dal, of werkt het niet?” Waar kijk je naar?',
+          q: 'Een team automatiseert sinds drie maanden zijn tests. Het levert nu minder vaak, want dat werk kost tijd. De directie vraagt of het team wel vooruitgaat. Welk cijfer laat dat nu het beste zien?',
           hint: 'Zoek iets wat ook in het dal al vooruit hoort te gaan.',
           options: [
-            'Of het team nu al vaker levert dan ervoor',
-            'Of het team nog in het automatiseren gelooft',
-            'Of er elke maand meer automatische tests zijn',
-            'Of andere teams in het begin ook daalden',
+            'Hoe vaak het team deze maand een nieuwe versie levert',
+            'Hoeveel teamleden nog in het automatiseren geloven',
+            'Welk deel van het testwerk al automatisch gaat',
+            'Hoe diep het dal bij andere teams in het begin was',
           ],
-          answer: 'Of er elke maand meer automatische tests zijn',
-          why: 'In een dal gaat er tijd naar leren en opbouwen, en dat moet je terugzien. Komen er tests bij, dan bouwt het team aan de stijging. Staat dat stil, dan helpt wachten niet. Vaker leveren komt pas na het dal. Geloof of een daling bij anderen zegt niet of dit team vordert.',
+          answer: 'Welk deel van het testwerk al automatisch gaat',
+          why: 'In een dal gaat er tijd naar leren en opbouwen, en dat moet je terugzien. Gaat er steeds meer testwerk automatisch, dan bouwt het team aan de stijging. Staat dat stil, dan helpt wachten niet. Vaker leveren komt pas na het dal. Geloof, of het dal van een ander team, zegt niet of dit team vordert.',
         },
         {
           q: 'Een team zette 3 nieuwe versies per maand live, waarvan 5% misging. Nu zijn het er 15 per maand, waarvan 20% misgaat. De manager is blij met de snelheid. Wat is jouw conclusie?',
@@ -1819,14 +1819,14 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Een team wil sneller en stabieler software leveren en houdt daar cijfers van bij. Een adviseur gebruikt vier begrippen. Wat bedoelt hij?',
+          q: 'Een team wil sneller en stabieler software leveren en houdt daar cijfers van bij. Een adviseur gebruikt vier begrippen. Welke betekenis hoort bij welk begrip?',
           pairs: [
             [
               'Capability',
               'Een goede werkwijze, zoals het testen automatiseren',
             ],
             [
-              'Gamen',
+              'Gaming',
               'Het cijfer halen zonder dat het werk beter wordt',
             ],
             [
@@ -3023,7 +3023,7 @@ export default {
             ],
             [
               'Probleem',
-              'Dinsdag vergelijkt IT de logboeken van de laatste weken',
+              'Dinsdag zoekt IT in de logboeken waarom het steeds op maandag misgaat',
             ],
             [
               'Wijziging',
@@ -3199,14 +3199,14 @@ export default {
           why: 'Respons betekent alleen dat iemand ermee begint. Hoelang het herstel mag duren, is de oplostijd, en daar is hier niets over beloofd. Voor jou telt vooral die tweede. Vraag dus bij een contract naar beide.',
         },
         {
-          q: 'Op een kantoor met 200 mensen valt één laptop uit. Over een half uur moet de eigenaar ermee presenteren bij een klant. Een andere laptop is er niet. Kijk naar impact en urgentie. Welke prioriteit krijgt dit, van 1 (eerst) tot 4 (laatst)?',
+          q: 'Op een kantoor met 200 mensen valt één laptop uit. De eigenaar moet er over een half uur mee presenteren bij een klant. IT weegt impact (hoeveel mensen het raakt) en urgentie (hoeveel haast het heeft). Beide hoog is prioriteit 1, beide laag is 4. Welke prioriteit past hier?',
           options: [
-            'Prioriteit 1, want straks is het te laat',
-            'Prioriteit 1, want er wacht een klant',
-            'Prioriteit 2 of 3, want het raakt één persoon met haast',
-            'Prioriteit 4, want 199 mensen werken door',
+            'Prioriteit 1: bij veel haast telt de impact niet mee',
+            'Prioriteit 1: een klant die wacht, maakt de impact hoog',
+            'Prioriteit 2 of 3: de urgentie is hoog, de impact laag',
+            'Prioriteit 4: bij één gebruiker telt de haast niet mee',
           ],
-          answer: 'Prioriteit 2 of 3, want het raakt één persoon met haast',
+          answer: 'Prioriteit 2 of 3: de urgentie is hoog, de impact laag',
           why: 'De prioriteitsmatrix kijkt naar twee dingen. De impact is laag: één persoon. De urgentie is hoog: een half uur. Dan zit je ertussenin. Kijk je alleen naar haast, dan gaat de laptop voor een productielijn die stilvalt. Kijk je alleen naar het aantal mensen, dan komt de hulp te laat.',
         },
         {
