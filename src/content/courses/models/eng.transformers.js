@@ -64,7 +64,7 @@ export default {
       P('Hotspot', 'Hot spot', 'Dit is het heetste punt van de wikkeling. Daar slijt het papier het snelst.', 'This is the hottest point of the winding. The paper wears fastest there.'),
       P('Elke 6 graden', 'Every 6 degrees', 'Wordt gewoon papier zes graden warmer, dan slijt het dubbel zo snel. Zes graden koeler halveert dat.', 'If standard paper gets six degrees warmer, it wears twice as fast. Six degrees cooler halves that.'),
       P('98 °C', '98 °C', 'Gewoon papier heeft een normaal tempo bij 98 °C. Hittebestendiger papier heeft dat bij 110 °C.', 'Standard paper has its normal pace at 98 °C. Paper that stands heat better, at 110 °C.'),
-      P('4×', '4×', 'Op 110 °C kost één dag gewoon papier evenveel levensduur als vier dagen op 98 °C.', 'At 110 °C one day costs standard paper as much life as four days at 98 °C.'),
+      P('4×', '4×', 'Op 110 °C slijt gewoon papier in één dag evenveel als in vier dagen op 98 °C.', 'At 110 °C one day costs standard paper as much life as four days at 98 °C.'),
     ],
     work: L('Vraag hoeveel uren per jaar de hotspot boven 98 °C zit. Uren op 104 °C tellen dubbel, koele nachten op 86 °C maar voor een kwart.', 'Ask how many hours a year the hot spot is above 98 °C. Hours at 104 °C count double, cool nights at 86 °C only a quarter.'),
   },

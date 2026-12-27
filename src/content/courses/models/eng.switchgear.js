@@ -26,7 +26,7 @@ export default {
       P('Aarden en kortsluiten', 'Earth and short-circuit', 'De monteur legt alle aders aan elkaar en aan de aarde. Vóór het meten is dat levensgevaarlijk.', 'The technician joins all phases to each other and to earth. Before verifying, that is life-threatening.'),
       P('Jij', 'You', 'Als consultant ben je een leek. Je kijkt en je vraagt, en je raakt niets aan.', 'As a consultant you are a layperson. You look and you ask, and you touch nothing.'),
     ],
-    work: L('Je ziet naast een werkplek een open kast zonder afscherming. Blijf op afstand, raak niets aan en meld het direct aan de werkverantwoordelijke, die de klus leidt.', 'Beside a work spot you see an open cubicle without a screen. Keep your distance, touch nothing and tell the person in charge of the job at once.'),
+    work: L('Je ziet naast een werkplek een open kast zonder afscherming. Blijf op afstand, raak niets aan en meld het direct aan degene die de klus leidt.', 'Beside a work spot you see an open cubicle without a screen. Keep your distance, touch nothing and tell the person in charge of the job at once.'),
   },
 
   'eng.switchgear.interruption.dc': {

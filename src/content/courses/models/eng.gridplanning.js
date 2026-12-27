@@ -98,7 +98,7 @@ export default {
     own: true,
     alt: L('Vijf jaar flexkosten die stijgen, met een streep op wat een jaar uitstel oplevert. Vanaf jaar 4 steken de staven erboven uit.', 'Five years of rising flex costs, with a line at what a year of deferral yields. From year 4 the bars rise above it.'),
     draw: {
-      hours: [40, 65, 95, 270, 360], available: 200, unit: L('k€', 'k€'), week: L('jaar', 'year'),
+      hours: [60, 75, 95, 270, 360], available: 200, unit: L('k€', 'k€'), week: L('jaar', 'year'),
       line: L('waarde van uitstel', 'deferral value'), over: L('meer dan uitstel', 'more than deferral'),
     },
     parts: [
