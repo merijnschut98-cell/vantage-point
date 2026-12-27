@@ -167,7 +167,7 @@ export default {
       P('Potjes', 'Buckets', 'Wat te verdelen is, gaat vooraf naar soorten werk. Een project strijdt alleen binnen zijn eigen potje.', 'What is left to split goes to kinds of work in advance. Projects only compete inside their bucket.'),
       P('Draaien, verbeteren, groeien', 'Run, improve, grow', 'Draaien is vervangen en onderhouden, verbeteren is kosten en kwaliteit, groeien is nieuwe producten en markten.', 'Run is replacing and maintaining, improve is cost and quality, grow is new products and markets.'),
     ],
-    work: L('Tien kleine vervangingen winnen met hun zekere opbrengst elke ranglijst. Toch blijft er € 0,6 miljoen voor groeien, want die horen in het potje draaien.', 'Ten small replacements win every ranking with their sure returns. Still €0.6 million stays for growth, because replacements belong in the run bucket.'),
+    work: L('Tien kleine vervangingen winnen met hun zekere opbrengst elke ranglijst. Toch blijft er € 0,6 miljoen voor groeien, want vervangingen horen in het potje draaien.', 'Ten small replacements win every ranking with their sure returns. Still €0.6 million stays for growth, because replacements belong in the run bucket.'),
   },
 
   'pm.portfolio.gates.authority': {
