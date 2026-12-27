@@ -163,7 +163,7 @@ test('the practice conversation: hidden while he talks closes the microphone, ke
   flip('hidden');
   assert.equal(recs.at(-1).on, false);
   assert.ok(root.textContent.includes(t('answerStopped')));
-  assert.equal(root.querySelectorAll('.msg-partner').length, 1, 'the conversation is still there');
+  assert.equal(root.querySelectorAll('.talk-line').length, 1, 'the conversation is still there');
   talk(); // and he can go on
   assert.equal(recs.at(-1).on, true);
   leave();

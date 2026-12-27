@@ -441,9 +441,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Three people in a plant each want to know something else about the power. Which unit on the meter do they look at?',
+          q: 'Three people in a plant each want to know something different about the power. Which unit on the meter do they look at?',
           kind: 'match',
-          pairs: [['A production manager: how much do our machines really turn into work?', 'kW'], ['An electrician: how much only goes back and forth?', 'kvar'], ['A designer: how heavy must the cable and the transformer be?', 'kVA']],
+          pairs: [['A production manager: how much power do our machines really use?', 'kW'], ['An electrician: how much power moves back and forth between the grid and the motors without doing any work?', 'kvar'], ['A designer: how heavy must the cable and the transformer be?', 'kVA']],
           why: 'Think of a glass of beer: the beer is kW, the foam kvar and the whole glass kVA. You pay mainly for the beer, but the glass must be large enough for both. The more beer in the glass, the higher the power factor. (You cannot simply add them up: it is a triangle.)',
         },
       ],
@@ -560,7 +560,7 @@ export default {
       said: 'What energy managers say: “kWh per tonne went up, so the board thinks we failed. Run it against the baseline and we saved eight percent.”',
       recall: [
         {
-          q: 'A plant got efficient cooling. In May it used 640 MWh, more than the 600 in April. For May, with that month’s output, the baseline predicted 700 MWh. What did the cooling bring in May?',
+          q: 'A plant got more efficient cooling. In May it used 640 MWh, more than the 600 in April. The baseline estimates the use without the new cooling. For May, with that month’s output and weather, that was 700 MWh. What did the cooling save in May?',
           options: [
             '60 MWh: 700 was expected and 640 was used',
             'Nothing: the use went up by 40 MWh',

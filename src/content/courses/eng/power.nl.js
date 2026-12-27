@@ -445,7 +445,7 @@ export default {
         {
           q: 'Drie mensen in een fabriek willen elk iets anders weten over het vermogen. Naar welke eenheid op de meter kijken ze?',
           kind: 'match',
-          pairs: [['Een productieleider: hoeveel zetten onze machines echt om in werk?', 'kW'], ['Een elektricien: hoeveel gaat er alleen heen en weer?', 'kvar'], ['Een ontwerper: hoe zwaar moeten de kabel en de transformator zijn?', 'kVA']],
+          pairs: [['Een productieleider: hoeveel vermogen gebruiken onze machines echt?', 'kW'], ['Een elektricien: hoeveel vermogen pendelt tussen het net en de motoren, zonder werk te doen?', 'kvar'], ['Een ontwerper: hoe zwaar moeten de kabel en de transformator zijn?', 'kVA']],
           why: 'Denk aan een glas bier: het bier is kW, het schuim kvar en het hele glas kVA. Je betaalt vooral voor het bier, maar het glas moet groot genoeg zijn voor allebei. Hoe meer bier in het glas, hoe hoger de arbeidsfactor. (Precies optellen mag je ze niet: het is een driehoek.)',
         },
       ],
@@ -562,7 +562,7 @@ export default {
       said: 'Wat energiemanagers zeggen: “De kWh per ton ging omhoog, dus de directie denkt dat we gefaald hebben. Zet het tegen de baseline en we hebben acht procent bespaard.”',
       recall: [
         {
-          q: 'Een fabriek kreeg zuinige koeling. In mei gebruikte ze 640 MWh, meer dan de 600 in april. De baseline voorspelde voor mei, met de productie van die maand, 700 MWh. Wat leverde de koeling in mei op?',
+          q: 'Een fabriek kreeg zuinige koeling. In mei gebruikte ze 640 MWh, meer dan de 600 in april. De baseline schat het verbruik zonder de nieuwe koeling. Voor mei, met de productie en het weer van die maand, was dat 700 MWh. Wat leverde de koeling in mei op?',
           options: [
             '60 MWh: er was 700 verwacht en er werd 640 gebruikt',
             'Niets: het verbruik ging met 40 MWh omhoog',

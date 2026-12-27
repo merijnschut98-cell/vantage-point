@@ -20,12 +20,12 @@ export default {
       formula: L('vermogen is spanning maal stroom', 'power is voltage times current'),
     },
     parts: [
-      P('Pomp en buis', 'Pump and pipe', 'De pomp geeft de druk: dat is de spanning. Hoeveel er stroomt, is de stroom.', 'The pump gives the pressure: that is the voltage. How much flows is the current.'),
+      P('Pomp en buis', 'Pump and pipe', 'De druk van de pomp is de spanning. Hoeveel er stroomt, is de stroom.', 'The pump gives the pressure: that is the voltage. How much flows is the current.'),
       P('Het rad', 'The wheel', 'Hoe snel het rad werkt, is het vermogen. Vermogen is spanning maal stroom.', 'How fast the wheel works is the power. Power is voltage times current.'),
-      P('Weg terug', 'Way back', 'Zonder de weg terug stroomt er niets. Daarom zitten er in elk snoer minstens twee draden.', 'Without the way back nothing flows. That is why every power cord holds at least two wires.'),
+      P('Weg terug', 'Way back', 'Zonder de weg terug stroomt er niets.', 'Without the way back nothing flows.'),
       P('Waar het niet klopt', 'Where it fails', 'Een kapotte buis lekt water. Een kapotte draad ziet er rustig uit, maar aanraken is levensgevaarlijk.', 'A broken pipe leaks water. A broken wire looks calm, but touching it can kill you.'),
     ],
-    work: L('In een kantoor valt de stroom uit zodra twee waterkokers aan staan. Jij legt uit: de druk is gelijk gebleven, maar er stroomt twee keer zoveel, en daarom schakelt de zekering uit.', 'In an office the power goes off as soon as two kettles are on. You explain: the pressure stayed the same, but twice as much flows, and that is why the fuse switches off.'),
+    work: L('Twee waterkokers tegelijk aan, en de stroom valt uit. Jij legt uit: de druk bleef gelijk, maar er stroomt twee keer zoveel. Daarom schakelt de zekering uit.', 'Two kettles on at once, and the power goes off. You explain: the pressure stayed the same, but twice as much flows. That is why the fuse switches off.'),
   },
 
   'eng.gridbasics.load.simul': {

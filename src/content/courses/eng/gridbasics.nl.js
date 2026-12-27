@@ -151,7 +151,7 @@ export default {
           why: 'Met een transformator reist stroom op hoge spanning, met weinig verlies, en gaat hij vlak bij huis weer omlaag. Batterijen slaan juist gelijkstroom op.',
         },
         {
-          q: 'Je wijst in een huis vier dingen aan om elektriciteit uit te leggen. Welk woord hoort bij elk ding?',
+          q: 'Je legt elektriciteit uit met vier voorbeelden uit een huis. Welk woord hoort bij elk voorbeeld?',
           kind: 'match',
           pairs: [['Spanning', 'Staat op een stopcontact, ook als er niets in zit'], ['Stroom', 'Loopt pas door het snoer als je de lamp aanzet'], ['Vermogen', 'Is bij een waterkoker veel hoger dan bij een ledlamp'], ['Kilowatt', 'De eenheid waarin je een groot apparaat vergelijkt met een klein']],
           why: 'Spanning is de druk, en die staat er ook als er niets stroomt. Stroom loopt pas als de kring gesloten is, dus als het apparaat aan staat. Vermogen is spanning maal stroom: hoe snel een apparaat energie gebruikt. Dat tel je bij grote apparaten in kilowatt, 1.000 watt.',
@@ -1395,10 +1395,10 @@ export default {
       said: 'Wat engineers zeggen: “Landelijk staat alles in balans, maar deze trafo heeft daar niks aan.”',
       recall: [
         {
-          q: 'De frequentie van het stroomnet hoort 50 hertz te zijn. In de controlekamer van TenneT zakt ze ineens naar 49,95. Wat past daarbij?',
+          q: 'De frequentie van het stroomnet hoort 50 hertz te zijn. In de controlekamer van TenneT zakt ze naar 49,95. Wat past daarbij?',
           options: [
             'In Spanje breekt de zon door boven de grote zonneparken',
-            'In Utrecht wordt een kabel van het net te warm door warmtepompen',
+            'In Utrecht wordt een straatkabel van het stroomnet te warm door warmtepompen',
             'In Polen vallen plotseling twee grote windparken uit',
             'In Europa gaan ’s avonds veel fabrieken tegelijk dicht',
           ],
@@ -2251,9 +2251,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Een bedrijf wil drie dingen regelen met de netbeheerder. Over welke afspraak gaat elk?',
+          q: 'Een bedrijf heeft drie vragen aan de netbeheerder. Welk begrip hoort bij elke vraag?',
           kind: 'match',
-          pairs: [['Een dikkere kabel en zwaardere schakelaars laten plaatsen', 'Aansluitcapaciteit'], ['Meer stroom mogen afnemen door de kabel die er al ligt', 'Gecontracteerd transportvermogen (GTV)'], ['Het document opzoeken waar beide getallen in staan', 'Aansluit- en transportovereenkomst (ATO)']],
+          pairs: [['Kan er een dikkere kabel met zwaardere schakelaars komen?', 'Aansluitcapaciteit'], ['Mogen we meer vermogen afnemen door de kabel die er al ligt?', 'Gecontracteerd transportvermogen (GTV)'], ['Waar staat op papier hoe zwaar onze kabel is en hoeveel we mogen afnemen?', 'Aansluit- en transportovereenkomst (ATO)']],
           why: 'Denk aan een afrit naar de snelweg. De aansluitcapaciteit is hoe breed de afrit is; daarvoor moet er iets gebouwd worden. Het GTV is hoeveel verkeer je er mag laten rijden; dat is een recht. Op een vol net kun je lang op meer wachten. Beide staan in de ATO.',
         },
       ],

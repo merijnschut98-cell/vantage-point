@@ -49,6 +49,7 @@ export default {
         },
         {
           id: 'continuous',
+          model: { id: 'eng.process.types.continuous', after: 0 },
           title: 'Continuous: non-stop',
           teach: [
             'In a continuous process material flows in and out non-stop. Once running, the plant sits at steady state: the same temperatures, pressures and flows at every point, hour after hour. It is efficient at high volume: refineries, paper, bulk chemicals, milk powder.\n\nStarting up and shutting down take hours and make off-spec product: product outside its specification, to be reworked or sold cheap. So these plants hate stopping. Many sites mix both: batch mixing that feeds a continuous filling line.',
@@ -220,6 +221,7 @@ export default {
         },
         {
           id: 'streams',
+          model: { id: 'eng.process.diagrams.streams', after: 1 },
           title: 'Stream table and tags',
           teach: [
             'A PFD usually comes with a stream table: every numbered stream with its flow, temperature, pressure and composition at design. Engineers also call it the heat and material balance.\n\nIt is the design promise of the plant. Put today’s trend next to it: if stream 4 was designed for 20,000 kg per hour and runs at 16,000, ask why. That one comparison often shows where capacity went.',
@@ -1137,6 +1139,7 @@ export default {
       parts: [
         {
           id: 'cascade',
+          model: { id: 'eng.process.strategies.cascade', after: 0 },
           title: 'Cascade: two loops',
           teach: [
             'One loop per variable is often not enough. Cascade control stacks two loops. The outer loop, for example product temperature in a reactor, does not move the valve itself; it sets the setpoint of a fast inner loop, for example jacket temperature or steam flow.\n\nThe inner loop removes disturbances, such as a dip in steam pressure, before they reach the product. A common guideline is that the inner loop should be several times faster than the outer one.',
@@ -1333,6 +1336,7 @@ export default {
       parts: [
         {
           id: 'squeeze',
+          model: { id: 'eng.process.variability.squeeze', after: 0 },
           title: 'First squeeze, then shift',
           teach: [
             'Better control only pays when someone moves the target. First you reduce variability, the spread of a variable around its average. Then you move the setpoint closer to the limit. Practitioners call this squeeze and shift; control specialists stress that the money only appears with the shift.\n\nThe target sits a safety distance from the limit, often three standard deviations: setpoint = limit − 3 × standard deviation. A smaller spread means a smaller distance.',
@@ -1517,6 +1521,7 @@ export default {
       parts: [
         {
           id: 'balance',
+          model: { id: 'eng.process.mass.balance', after: 0 },
           title: 'A balance around a box',
           teach: [
             'Mass is conserved: what goes in comes out or stays inside. In formula: in = out + accumulation, where accumulation is what builds up inside, such as a tank that slowly fills. In a continuous plant at steady state nothing accumulates, so in = out.\n\nA mass balance is the first tool of a process engineer: draw a box around a step, list every stream in and out in kilograms, and check that the numbers close, meaning they add up.',
@@ -1942,6 +1947,7 @@ export default {
         },
         {
           id: 'purge',
+          model: { id: 'eng.process.blending.purge', after: 0 },
           title: 'The purge',
           teach: [
             'A recycle loop collects what it cannot remove. Salt in reused cleaning water or an impurity in a solvent builds up every round. A purge, a small stream bled off continuously, keeps it in check.\n\nAt steady state the purge removes exactly what comes in: purge flow × purge concentration = impurity in. A smaller purge saves material but lets the concentration rise.',
@@ -2096,6 +2102,7 @@ export default {
       parts: [
         {
           id: 'sankey',
+          model: { id: 'eng.process.pinch.sankey', after: 0 },
           title: 'Energy per tonne',
           teach: [
             'At plant level, engineers track specific energy consumption: energy per tonne of product, in kWh per tonne or GJ per tonne. It makes weeks, products and sites comparable, as long as you know the product mix.\n\nA Sankey diagram shows where energy goes: arrows whose width matches each flow, from gas and electricity in to product, losses, flue gas and warm water out. It shows at a glance which loss is worth chasing.',
@@ -2127,6 +2134,7 @@ export default {
         },
         {
           id: 'rules',
+          model: { id: 'eng.process.pinch.rules', after: 0 },
           title: 'The pinch rules',
           teach: [
             'Pinch analysis gives simple rules: no heat across the pinch (the point where hot and cold curves come closest), no steam heating below it and no cooling water above it. Breaking a rule always costs extra energy on both sides.\n\nA heat pump can lift waste heat to a useful temperature with electricity. More food and dairy plants are looking at heat pumps as they move away from gas; whether it pays depends on the gas and power prices.',
@@ -2476,6 +2484,7 @@ export default {
       parts: [
         {
           id: 'cube',
+          model: { id: 'eng.process.scaleup.cube', after: 1 },
           title: 'Volume and surface',
           teach: [
             'A recipe that works in a 2-litre glass flask often misbehaves in a 10 m³ reactor (10,000 litres). Scale-up is the path from lab to pilot plant to production, and it fails on what doesn’t grow in proportion: heat transfer, mixing and time.\n\nA pilot plant is a small, production-like installation, often 50 to 500 litres, built to test a process before it goes to full size.',
@@ -2541,15 +2550,15 @@ export default {
       said: 'What engineers say: “In the lab it’s mixing-limited at worst. In the plant it’s heat-limited, so the dosing rate is set by the jacket.”',
       recall: [
         {
-          q: 'A vessel is rebuilt twice as big in every dimension, with the same shape. What increases the most?',
-          options: ['The height of the vessel', 'The contents of the vessel', 'The area of the wall', 'Nothing: height, wall and content grow alike'],
-          answer: 'The contents of the vessel',
-          hint: 'A length counts once, an area twice and a volume three times.',
-          why: 'The height becomes 2 times as big, the wall 2 × 2 = 4 times and the contents 2 × 2 × 2 = 8 times. So far more product is added than wall. Because you cool through the wall, a big vessel is harder to cool.',
+          q: 'A kettle in the pilot plant cools soup through its wall in 1 hour. The factory gets a kettle of the same shape, twice as big in every dimension. Each m² of wall removes as much heat per hour as in the pilot kettle. How long does cooling take in the big kettle?',
+          options: ['About 1 hour, because the wall cools as well per m² as before', 'About 2 hours, because there is half as much wall per litre of soup', 'About 4 hours, because the wall is four times as large', 'About 8 hours, because it holds eight times as much soup'],
+          answer: 'About 2 hours, because there is half as much wall per litre of soup',
+          hint: 'There is more soup, but also more wall. How many times as much of each?',
+          why: 'The kettle holds 2 × 2 × 2 = 8 times as much soup, and the wall is 2 × 2 = 4 times as large. So each m² of wall has to cool twice as much soup, and that takes twice as long. Eight hours would be right if the wall had not grown along.',
         },
         {
-          q: 'The same vessel, scaled up 3 times in every dimension: what happens to the wall area per m³ of volume?',
-          options: ['It stays the same', 'It becomes one third', 'It triples', 'It grows nine times'],
+          q: 'A vessel is copied in the same shape, but 3 times as big in every dimension. What happens to the wall area per m³ of volume?',
+          options: ['It stays the same', 'It becomes one third', 'It triples', 'It becomes nine times as large'],
           answer: 'It becomes one third',
           why: 'The wall grows by 3 × 3 = 9, the volume by 3 × 3 × 3 = 27. So per m³ there is 9 out of 27 left, a third. You cool or heat through that wall, so in a big vessel it goes much more slowly.',
         },
@@ -2867,6 +2876,7 @@ export default {
       parts: [
         {
           id: 'profile',
+          model: { id: 'eng.process.debottleneck.profile', after: 0 },
           title: 'The capacity profile',
           teach: [
             'Debottlenecking means raising the capacity of an existing plant step by step. Start with a capacity profile: the capacity of every stage, including utilities, in the same unit, such as hours per batch or tonnes per day, next to the demand.\n\nThe lowest one is the bottleneck. Fix it and the next one shows up, so always calculate where the limit goes after each step.',

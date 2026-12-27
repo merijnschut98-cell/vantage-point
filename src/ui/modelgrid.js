@@ -111,7 +111,7 @@ export function duration(m, L) {
   // how long: from the left to where the curve crosses the limit
   const y = Y(limit) + 14;
   out.push(line(x0, y, cross, y, 'mc-axis'), line(cross, Y(limit), cross, y + 6, 'mc-axis'), arrow(x0, y, -1, 0, 'mc-head-m'), arrow(cross, y, 1, 0, 'mc-head-m'));
-  out.push(...bold(x0 + 8, y + 40, L(m.long), { anchor: 'start', width: 120 }));
+  out.push(...bold(x0 + 8, y + 58, L(m.long), { anchor: 'start', width: 120 }));
   out.push(...small(2, 14, `${L(m.y)} ↑`, { anchor: 'start', width: 200, cls: 'mc-m' }));
   out.push(...small(x1, y0 + 20, `${L(m.x)} →`, { anchor: 'end', width: 280, cls: 'mc-m' }));
   return [out, y0 + 34];
@@ -178,7 +178,6 @@ export function baseline(m, L) {
   out.push(line(X(0), Y(fixed), X(xMax), Y(fixed + slope * xMax), 'mc-arc'));
   for (const [x, y] of months) out.push(dot(X(x), Y(y), 4, 'mc-run-dot'));
   out.push(line(X(after[0]), Y(expected), X(after[0]), Y(after[1]), 'mc-dash'), dot(X(after[0]), Y(after[1]), 6, 'mc-dot-on'));
-  out.push(dot(X(after[0]), Y(expected), 4, 'mc-gap'));
   out.push(...bold(X(after[0]) + 10, Y((expected + after[1]) / 2) + 4, L(m.saving), { anchor: 'start', width: 292 - X(after[0]) - 10 }));
   out.push(...bold(x1, Y(fixed + slope * xMax) - 12, L(m.line), { anchor: 'end', width: 140 }));
   out.push(...bold(x0 + 8, Y(fixed) + 24, L(m.fixed), { anchor: 'start', width: 140 }));
@@ -206,7 +205,7 @@ export function dayload(m, L) {
   out.push(line(X(on), y, X(off), y, 'mc-axis'), ...bold((X(on) + X(off)) / 2, y - 14, L(m.making), { width: 160 }));
   out.push(trace(hours.flatMap((v, h) => [[X(h), Y(v)], [X(h + 1), Y(v)]]), 'mc-curve'));
   const at = hours.indexOf(peak);
-  out.push(dot(X(at + 0.5), Y(peak), 5, 'mc-dot-on'), ...bold(X(at + 1) + 4, Y(peak) - 2, `${L(m.peak)}: ${num(peak, L)} kW`, { anchor: 'start', width: 290 - X(at + 1) }));
+  out.push(dot(X(at + 0.5), Y(peak), 5, 'mc-dot-on'), ...bold(X(at + 1) + 10, Y(peak) - 4, `${L(m.peak)}: ${num(peak, L)} kW`, { anchor: 'start', width: 282 - X(at + 1) }));
   out.push(...bold(150, (Y(base) + y0) / 2, `${L(m.base)}: ${num(base, L)} kW`, { width: 280 }));
   for (const h of [0, 6, 12, 18, 24]) out.push(line(X(h), y0, X(h), y0 + 5, 'mc-axis'), ...small(X(h), y0 + 18, `${h}:00`, { anchor: h === 0 ? 'start' : h === 24 ? 'end' : 'middle', cls: 'mc-m' }));
   out.push(...small(x0, 16, `${L(m.y)} ↑`, { anchor: 'start', width: 200, cls: 'mc-m' }));

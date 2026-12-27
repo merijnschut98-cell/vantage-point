@@ -151,7 +151,7 @@ export default {
           why: 'With a transformer, power travels at high voltage with little loss and is stepped down again close to home. Batteries in fact store DC.',
         },
         {
-          q: 'You point at four things in a home to explain electricity. Which word goes with each thing?',
+          q: 'You explain electricity with four examples from a home. Which word goes with each example?',
           kind: 'match',
           pairs: [['Voltage', 'Is present at a socket, even with nothing plugged in'], ['Current', 'Only runs through the cord once you switch the lamp on'], ['Power', 'Is much higher for a kettle than for an LED lamp'], ['Kilowatt', 'The unit in which you compare a large appliance with a small one']],
           why: 'Voltage is the pressure, and it is there even when nothing flows. Current only runs when the loop is closed, so when the appliance is on. Power is voltage times current: how fast an appliance uses energy. For large appliances you count it in kilowatts, 1,000 watts.',
@@ -1395,7 +1395,7 @@ export default {
       said: 'What engineers say: “Nationally everything is in balance, but this transformer gets nothing out of that.”',
       recall: [
         {
-          q: 'The frequency of the power grid should be 50 hertz. In TenneT’s control room it suddenly falls to 49.95. What fits that?',
+          q: 'The frequency of the power grid should be 50 hertz. In TenneT’s control room it falls to 49.95. What fits that?',
           options: [
             'In Spain the sun breaks through over the large solar farms',
             'In Utrecht a street cable gets too hot because of the heat pumps',
@@ -2246,9 +2246,9 @@ export default {
       ],
       practice: [
         {
-          q: 'A company wants to arrange three things with the grid operator. Which agreement is each one about?',
+          q: 'A company has three questions for the grid operator. Which term goes with each question?',
           kind: 'match',
-          pairs: [['Having a thicker cable and heavier switchgear installed', 'Connection capacity'], ['Being allowed to take more power through the cable already there', 'Contracted transport capacity (CTC)'], ['Looking up the document that holds both numbers', 'Connection and transport agreement']],
+          pairs: [['Can we get a thicker cable with heavier switchgear?', 'Connection capacity'], ['May we take more power through the cable that is already there?', 'Contracted transport capacity (CTC)'], ['Where is it on paper how heavy our cable is and how much we may take?', 'Connection and transport agreement']],
           why: 'Think of a slip road to the motorway. The connection capacity is how wide the slip road is; for that something has to be built. The CTC is how much traffic you may send over it; that is a right. On a full grid you may wait long for more. Both are in the agreement.',
         },
       ],
