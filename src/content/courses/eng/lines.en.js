@@ -1995,6 +1995,7 @@ export default {
       },
         {
         id: 'escapes',
+        model: { id: 'eng.lines.detection.escapes', after: 0 },
         title: 'Escapes and the red rabbit',
         teach: [
           'Measure the result in escapes: defects that reach the customer, in ppm. Escapes = defects made × share missed. 1,000 ppm made with 99.9% caught gives 1 ppm out; with 85% caught by eye, 150 ppm.\n\nA check only counts while it still works. A red rabbit is a known bad reference part, often painted red, run through the check at the start of every shift. If the check accepts it, the check has failed.',
@@ -2009,7 +2010,6 @@ export default {
       },
         {
         id: 'reaction',
-        model: { id: 'eng.lines.detection.reaction', after: 0 },
         title: 'The reaction plan',
         teach: [
           'Then the reaction plan starts: stop, repair the check and verify it again, and contain everything made since the last successful check, because none of it was really checked. IATF 16949, the automotive quality standard, requires such a plan for error-proofing devices.\n\nQuestions for a quality engineer: “Which failure modes have poka-yoke? When were they last verified, with what result? How often are they bypassed?”',
@@ -2043,11 +2043,11 @@ export default {
       said: 'What quality engineers say: “Did the red rabbit run this morning?” If nobody knows, the poka-yoke may not be checking anything.',
       recall: [
         {
-          hint: 'A customer only gets a faulty product when two things go wrong one after the other. Which two?',
-          q: 'You want to estimate how many faulty products will reach the customer unnoticed. Which two things does that number depend on?',
-          options: ['How many errors you make and how serious they are', 'How much you check and how fast that goes', 'How many errors you make and how many the check misses', 'How many errors the check finds and how many you repair'],
-          answer: 'How many errors you make and how many the check misses',
-          why: 'If you make 100 faulty products and the check misses 10, the customer gets 10. The number of errors found only means something if you also know how many there were. How serious an error is decides which you tackle first, not how many slip through. Such errors are called escapes.',
+          hint: 'Take a round number, such as 100 faults last month, and work out what reaches the customer.',
+          q: 'Because of a worn fixture, a line makes twice as many faulty products this month as last month. The check still catches 90 percent of the faults. What does the customer get now, compared with last month?',
+          options: ['Just as many faulty products, because the check still works as well', 'Ten percent more faulty products, because that share slips through', 'Twice as many faulty products, because the same share slips through', 'Four times as many faulty products, as the missed share doubles too'],
+          answer: 'Twice as many faulty products, because the same share slips through',
+          why: 'Out of every ten faults, one slips through. If there were 100 last month, the customer got 10. Now there are 200 and he gets 20. A check holds back a fixed share, not a fixed number. If you want fewer faults at the customer, replace the fixture as well. Faults that reach the customer are called escapes.',
         },
         {
           q: 'At the end of a shift a check passes a deliberately bad part (red rabbit). Nobody knows how long it has been failing. The fault can still be measured. What do you do with parts since the last good test?',
@@ -2915,6 +2915,7 @@ export default {
       },
         {
         id: 'scan',
+        model: { id: 'eng.lines.plc.scan', after: 0 },
         title: 'The scan cycle',
         teach: [
           'The PLC works in a scan cycle: read all inputs, run the program from top to bottom, write all outputs, and start again. One scan typically takes from a few to some tens of milliseconds, fast enough for most machines.\n\nThe program is often written as a ladder diagram, which looks like an electrical drawing with rungs, or as structured text. The standard IEC 61131-3 defines these languages, so programs from different brands look alike, although each brand keeps its own software.',
@@ -2929,7 +2930,6 @@ export default {
       },
         {
         id: 'steps',
-        model: { id: 'eng.lines.plc.steps', after: 0 },
         title: 'HMI and program steps',
         teach: [
           'The operator talks to the machine through the HMI, the human-machine interface: the touch screen that shows the state, the alarms and the recipes.\n\nThe program runs in steps: wait for part, clamp, check, press, release. If the condition for the next step never comes, the machine waits, which is why a dirty or shifted sensor can stop a whole line. An interlock, a rule in the PLC that blocks the next step until all checks are OK, works the same way.',
@@ -2994,10 +2994,10 @@ export default {
           why: 'Sensors give inputs, actuators take outputs, the HMI shows it and an interlock holds the next step back.',
         },
         {
-          q: 'The controller of a machine (PLC) keeps going round the same loop, the scan cycle. Put that loop in order, starting from the inputs.',
+          q: 'A part arrives at a station, and the clamp has to close. Put in order what happens, from the moment the part is in place.',
           kind: 'order',
-          items: ['Read all inputs', 'Run the program from top to bottom', 'Write all outputs', 'Start again'],
-          why: 'The controller can only decide something once it knows what the sensors see now. Then the program works out what must happen, and only then do motors and valves switch on or off. This loop takes milliseconds, so it seems to be watching all the time.',
+          items: ['The sensor sees the part and gives a signal', 'The PLC reads that signal on an input', 'The program decides that the clamp may close', 'The PLC switches on the output for the clamp', 'The cylinder pushes the clamp shut'],
+          why: 'The PLC, the controller, can only decide after reading the signal, and the clamp only moves once the output is on. If the clamp stays open, go through this list: at which step does it stop?',
         },
       ],
       situation: {

@@ -12,11 +12,11 @@ const dot = (cx, cy) => el('circle', { class: 'mc-dot-on', cx: r1(cx), cy: r1(cy
 export function triad(m, L) {
   need([m.top, m.left, m.right].every((c) => c && full(c.name, c.ask)), 'three corners, each with a name and a question');
   // the sides run from box to box, never through one
-  const out = [line(116, 82, 80, 206, 'mc-link'), line(184, 82, 220, 206, 'mc-link'), line(147, 241, 153, 241, 'mc-link')];
-  const box = (cx, y, c) => out.push(rect(cx - 72, y, 144, 66, 'mc-node', 8), ...text(cx, y + 22, L(c.name), { width: 140, cls: 'mc-b' }), ...small(cx, y + 46, L(c.ask), { width: 136, cls: 'mc-m' }));
+  const out = [line(116, 82, 80, 206, 'mc-link'), line(184, 82, 220, 206, 'mc-link'), line(138, 241, 162, 241, 'mc-link')];
+  const box = (cx, y, c) => out.push(rect(cx - 68, y, 136, 66, 'mc-node', 8), ...text(cx, y + 22, L(c.name), { width: 132, cls: 'mc-b' }), ...small(cx, y + 46, L(c.ask), { width: 130, cls: 'mc-m' }));
   box(150, 14, m.top);
-  box(74, 208, m.left);
-  box(226, 208, m.right);
+  box(70, 208, m.left);
+  box(230, 208, m.right);
   return [out, 286];
 }
 
@@ -65,12 +65,12 @@ export function cycleback(m, L) {
 export function threeroles(m, L) {
   need(m.roles.length === 3 && m.roles.every((r) => full(r.name, r.does)), 'three roles, each with a name and what it does');
   const out = [];
-  const box = (x, y, r) => {
-    out.push(rect(x, y, 144, 64, 'mc-node', 8));
-    const name = wrap(L(r.name), 138).length;
-    out.push(...text(x + 72, y + 8 + name * 9, L(r.name), { width: 138, cls: 'mc-b' }), ...small(x + 72, y + 46, L(r.does), { width: 134, cls: 'mc-m' }));
+  const box = (x, y, r, w = 144) => {
+    out.push(rect(x, y, w, 64, 'mc-node', 8));
+    const name = wrap(L(r.name), w - 6).length;
+    out.push(...text(x + w / 2, y + 8 + name * 9, L(r.name), { width: w - 6, cls: 'mc-b' }), ...small(x + w / 2, y + 46, L(r.does), { width: w - 10, cls: 'mc-m' }));
   };
-  box(78, 2, m.roles[0]);
+  box(64, 2, m.roles[0], 172);
   box(2, 256, m.roles[1]);
   box(154, 256, m.roles[2]);
   out.push(line(150, 66, 150, 134, 'mc-link'), line(74, 256, 122, 204, 'mc-link'), line(226, 256, 178, 204, 'mc-link'));

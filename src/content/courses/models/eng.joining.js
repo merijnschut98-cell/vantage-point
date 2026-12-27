@@ -23,12 +23,12 @@ export default {
       weld: L('de las', 'the weld'),
     },
     parts: [
-      P('pLMB en proefstuk', 'pWPS and test piece', 'Je schrijft op hoe je wilt lassen. Het proefstuk wordt gelast en getest.', 'You write how you want to weld. The test piece is welded and tested.'),
-      P('LMK', 'WPQR', 'Dit is het bewijs dat die test is goedgekeurd.', 'This is the proof that the test was approved.'),
-      P('LMB', 'WPS', 'Dit is het recept op de werkplek.', 'This is the recipe at the station.'),
-      P('Lasser', 'Welder', 'Het lascertificaat hoort bij de persoon, niet bij de methode.', 'The welder certificate belongs to the person, not the procedure.'),
+      P('pLMB en proefstuk', 'pWPS and test piece', 'De voorlopige beschrijving zegt hoe je wilt lassen. Daarmee wordt een proefstuk gelast en getest.', 'The preliminary specification says how you want to weld. With it a test piece is welded and tested.'),
+      P('LMK', 'WPQR', 'De lasmethodekwalificatie is het bewijs dat het proefstuk is goedgekeurd.', 'The welding procedure qualification record is the proof that the test piece was approved.'),
+      P('LMB', 'WPS', 'De lasmethodebeschrijving is het recept op de werkplek. Zo moet de lasser het doen.', 'The welding procedure specification is the recipe at the station. The welder has to follow it.'),
+      P('Lascertificaat', 'Welder certificate', 'Het laat zien dat deze lasser zulke lassen mag maken. Het hoort bij de persoon.', 'It shows that this welder may make such welds. It belongs to the person.'),
     ],
-    work: L('Wijs op de vloer een las aan en vraag de lascoördinator om de LMB, de LMK en het certificaat van de lasser.', 'Point at a weld and ask the welding coordinator for the WPS, the WPQR and the welder certificate.'),
+    work: L('Wijs op de vloer een las aan en vraag de lascoördinator om de LMB, de LMK en het lascertificaat. Ontbreekt er één, dan beslist de coördinator wat er met de las gebeurt.', 'Point at a weld on the floor and ask the welding coordinator for the WPS, the WPQR and the welder certificate. If one is missing, the coordinator decides what happens to the weld.'),
   },
 
   // The order of the series (measured in stagnant seawater): https://en.wikipedia.org/wiki/Galvanic_series
@@ -40,14 +40,14 @@ export default {
     alt: L('Een trap: onderaan aluminium, het minst edel, daarboven staal en bovenaan roestvast staal en koolstofvezel.', 'A stair: aluminium at the bottom, the least noble, steel above it, and stainless steel and carbon fibre at the top.'),
     draw: {
       note: L('minst edel', 'least noble'),
-      steps: [{ label: L('aluminium', 'aluminium') }, { label: L('staal', 'steel') }, { label: L('roestvast staal, koolstofvezel', 'stainless steel, carbon fibre') }],
+      steps: [{ label: L('aluminium', 'aluminium') }, { label: L('staal', 'steel') }, { label: L('roestvast staal en koolstofvezel', 'stainless steel and carbon fibre') }],
     },
     parts: [
-      P('De trap', 'The stair', 'Hoe hoger de trede, hoe edeler het materiaal.', 'The higher the step, the nobler the material.'),
-      P('Wie lost op', 'Which dissolves', 'Raken twee materialen elkaar in het nat, dan lost het onderste op.', 'When two materials touch in the wet, the lower one dissolves.'),
-      P('Afstand', 'Distance', 'Hoe verder die twee uit elkaar staan, hoe sterker de aantasting is.', 'The further apart the two stand, the stronger the attack is.'),
-      P('Koolstofvezel', 'Carbon fibre', 'Bovenaan staat: roestvast staal, koolstofvezel. Die vezel geleidt ook stroom.', 'At the top you read: stainless steel, carbon fibre. The fibre conducts too.'),
+      P('De trap', 'The stair', 'Hoe hoger de trede, hoe edeler het materiaal: het corrodeert minder makkelijk.', 'The higher the step, the nobler the material: it corrodes less easily.'),
+      P('Welke lost op', 'Which dissolves', 'Raken twee materialen elkaar in het nat, dan lost dat van de laagste trede op.', 'When two materials touch in the wet, the one on the lower step dissolves.'),
+      P('Afstand', 'Distance', 'Hoe verder de twee uit elkaar staan, hoe sterker de aantasting is.', 'The further apart the two stand, the stronger the attack.'),
+      P('Koolstofvezel', 'Carbon fibre', 'Dit is geen metaal, maar het geleidt wel stroom. Daarom staat het toch in de reeks, bovenaan.', 'This is not a metal, but it conducts electricity. That gives it a place, at the top.'),
     ],
-    work: L('Een beugel van roestvast staal zit op een stalen frame in een spoelruimte. Vraag welk onderdeel gevaar loopt.', 'A stainless steel bracket sits on a steel frame in a wash-down room. Ask which part is at risk.'),
+    work: L('Een beugel van roestvast staal zit op een stalen frame in een spoelruimte. Staal staat lager op de trap, dus het frame loopt gevaar. Vraag hoe de ontwerper de twee van elkaar scheidt.', 'A stainless steel bracket sits on a steel frame in a wash-down room. Steel is lower on the stair, so the frame is at risk. Ask how the designer keeps the two apart.'),
   },
 };

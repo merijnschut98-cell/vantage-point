@@ -18,12 +18,13 @@ export default {
     parts: [
       P('Vergissing', 'Mistake', 'Een handeling gaat mis. Zonder poka-yoke kan dat zo een fout product worden.', 'An action goes wrong. Without poka-yoke that can easily turn into a faulty product.'),
       P('Defect', 'Defect', 'Dit is het foute product dat eruit komt als niets de vergissing opvangt.', 'This is the faulty product that results when nothing catches the mistake.'),
-      P('Stop', 'Stop', 'Met poka-yoke houdt iets het product tegen, zodat er geen defect uit komt.', 'With poka-yoke something holds the product back, so there is no defect.'),
+      P('Stop', 'Stop', 'Met poka-yoke vangt een simpel hulpmiddel de vergissing. Het product gaat niet door, dus er komt geen defect.', 'With poka-yoke a simple device catches the mistake. The product stays put, so there is no defect.'),
     ],
-    work: L('Bij het inpakken vergeet iemand soms het zakje schroeven. Zet een weegschaal onder de doos: klopt het gewicht niet, dan blijft de band staan.', 'At packing, someone sometimes forgets the bag of screws. Put a scale under the box: if the weight is wrong, the belt stays still.'),
+    work: L('Bij het inpakken vergeet iemand soms het zakje schroeven. Stel een weegschaal onder de doos voor: klopt het gewicht niet, dan blijft de band staan.', 'At packing, someone sometimes forgets the bag of screws. Suggest a scale under the box: if the weight is wrong, the belt stays still.'),
   },
 
-  // The risk graph of ISO 13849-1, Figure A.1, as printed in IFA Report 2/2017e, figure 5.9.
+  // The risk graph of ISO 13849-1, Figure A.1, as printed in IFA Report 2/2017e, figure 5.9. The 2023 edition keeps the graph; it gives
+  // five factors for the last question, and too fast is alone enough for "hardly": https://publikationen.dguv.de/widgets/pdf/download/article/4894
   'eng.lines.safety.pl': {
     shape: 'riskgraph',
     name: L('De risicograaf voor PL', 'The risk graph for PL'),
@@ -42,25 +43,25 @@ export default {
       P('Wegkomen', 'Escape', 'Kan iemand het zien aankomen en opzij gaan, of lukt dat nauwelijks?', 'Can someone see it coming and step aside, or is that hardly possible?'),
       P('PL', 'PL', 'Elk pad eindigt in een letter: het performance level dat de veiligheidsfunctie moet halen.', 'Each path ends in a letter: the performance level the safety function has to reach.'),
     ],
-    work: L('Een etiketteerkop kan je vinger licht kneuzen, je komt er vaak en hij is te snel om weg te trekken. Volg licht, vaak en nauwelijks: dat geeft PL c.', 'A labelling head can lightly bruise a finger, you reach in often and it is too fast to pull away. Follow slight, frequent and hardly: that gives PL c.'),
+    work: L('Een etiketteerkop kan een vinger licht kneuzen, mensen komen er vaak en hij is te snel. Volg licht, vaak, nauwelijks: PL c. Een veiligheidsdeskundige stelt dit vast; jij vraagt naar de onderbouwing.', 'A labelling head can lightly bruise a finger, people reach in often and it is too fast. Follow slight, frequent, hardly: PL c. A safety specialist sets this; you ask for the reasoning.'),
   },
 
-  'eng.lines.detection.reaction': {
+  'eng.lines.detection.escapes': {
     shape: 'escapes',
     own: true,
     name: L('Gemaakt, gevangen, doorgelaten', 'Made, caught, let through'),
     alt: L('Twintig rode stippen boven een stippellijn, de check die 90% vangt. Eronder blijven twee stippen over: de escapes.', 'Twenty red dots above a dashed line, the check that catches 90%. Below it two dots remain: the escapes.'),
     draw: { made: 2000, caught: 90, dots: 20, madeName: L('gemaakte fouten', 'defects made'), checkName: L('de check vangt', 'the check catches'), outName: L('escapes', 'escapes') },
     parts: [
-      P('Stippen', 'Dots', 'Elke stip staat voor 100 fouten per miljoen stuks. Boven de lijn staan alle gemaakte fouten.', 'Each dot stands for 100 defects per million pieces. All defects made sit above the line.'),
-      P('Check', 'Check', 'De stippellijn is de controle: de check vangt hier negen van de tien fouten.', 'The dashed line is the check. Here the check catches nine out of ten defects.'),
-      P('Escapes', 'Escapes', 'Dit zijn de fouten die de klant bereiken, geteld in ppm: per miljoen stuks.', 'These are the defects that reach the customer, counted in ppm: per million pieces.'),
+      P('Stippen', 'Dots', 'Elke stip staat voor 100 fouten per miljoen stuks (ppm). Boven de lijn staan alle gemaakte fouten.', 'Each dot stands for 100 defects per million pieces (ppm). Above the line are all defects made.'),
+      P('Check', 'Check', 'De stippellijn is de controle op de lijn: de check vangt hier negen van de tien fouten.', 'The dashed line is the check. Here the check catches nine out of ten defects.'),
+      P('Escapes', 'Escapes', 'Dit zijn de fouten die de klant bereiken: hier twee stippen, dus 200 per miljoen stuks.', 'These are the defects that reach the customer: here two dots, so 200 per million pieces.'),
     ],
     work: L('Werkt deze check niet meer, dan vangt hij niets en krijgt de klant alle 2.000 ppm. Vraag daarom wanneer hij voor het laatst bewees dat hij werkt.', 'If this check stops working, it catches nothing and the customer gets all 2,000 ppm. So ask when it last proved that it works.'),
   },
 
   // Read inputs, run the program, write outputs: https://en.wikipedia.org/wiki/Programmable_logic_controller
-  'eng.lines.plc.steps': {
+  'eng.lines.plc.scan': {
     shape: 'scancycle',
     name: L('De scancyclus', 'The scan cycle'),
     by: L('Zo werkt een PLC, zonder vaste bedenker; eigen tekening', 'This is how a PLC works, with no single author; our own drawing'),
@@ -68,12 +69,12 @@ export default {
     alt: L('Een kring met drie vakken: ingangen lezen, programma doorlopen, uitgangen schrijven. In het midden: 20 ms, 50 keer per seconde.', 'A circle of three boxes: read inputs, run the program, write outputs. In the middle: 20 ms, 50 times a second.'),
     draw: { ms: 20, read: L('ingangen lezen', 'read inputs'), run: L('programma doorlopen', 'run the program'), write: L('uitgangen schrijven', 'write outputs'), scan: L('één scan', 'one scan'), per: L('keer per seconde', 'times a second') },
     parts: [
-      P('Ingangen lezen', 'Read inputs', 'De PLC kijkt welke signalen aan of uit staan.', 'The PLC looks at which signals are on or off.'),
-      P('Programma', 'Program', 'Hij loopt alle regels van boven naar beneden door.', 'It goes through all the lines from top to bottom.'),
-      P('Uitgangen', 'Outputs', 'Hij zet aan of uit wat het programma besliste.', 'It switches on or off what the program decided.'),
+      P('Ingangen lezen', 'Read inputs', 'De PLC, de besturing, kijkt welke signalen aan of uit staan.', 'The PLC, the controller, looks at which signals are on or off.'),
+      P('Programma doorlopen', 'Run the program', 'Het programma loopt van boven naar beneden en beslist wat er moet gebeuren.', 'The program runs from top to bottom and decides what has to happen.'),
+      P('Uitgangen schrijven', 'Write outputs', 'De PLC zet motoren en ventielen aan of uit. Daarna begint de volgende scan.', 'The PLC switches motors and valves on or off. Then the next scan begins.'),
       P('Tijd', 'Time', 'Hier duurt één scan 20 milliseconden, dus er passen er 50 in een seconde.', 'One scan takes 20 milliseconds here, so it runs 50 times a second.'),
     ],
-    work: L('Een flesje staat maar 5 ms voor een sensor en kan tussen twee keer lezen door glippen. Vraag of daar een snelle ingang nodig is.', 'A bottle is in front of a sensor for only 5 ms and can slip between two reads. Ask whether a fast input is needed there.'),
+    work: L('Een flesje staat maar 5 ms voor een sensor. Tussen twee keer lezen zit 20 ms, dus de PLC kan het missen. Vraag de besturingstechnicus of hier een snelle ingang nodig is.', 'A bottle is in front of a sensor for only 5 ms. Reads are 20 ms apart, so the PLC can miss it. Ask the controls technician whether a fast input is needed.'),
   },
 
   'eng.lines.autobasics.quality': {
@@ -88,7 +89,7 @@ export default {
     parts: [
       P('Rechtsonder', 'Bottom right', 'Je maakt veel producten die op elkaar lijken. Hier past een machine goed.', 'You make many products that are alike. A machine fits well here.'),
       P('Linksboven', 'Top left', 'Je maakt er weinig en ze verschillen veel. Hier passen mensen met mallen en instructies.', 'You make few and they differ a lot. Here people with fixtures and instructions fit.'),
-      P('Lege vakken', 'Empty boxes', 'Daar zegt de vuistregel niets; dan wegen de andere twee punten extra zwaar.', 'The rule of thumb says nothing there; the other two points then weigh more.'),
+      P('Lege vakken', 'Empty boxes', 'Hier geeft de vuistregel geen antwoord. Kijk dan extra goed naar arbeid en kwaliteit.', 'Here the rule of thumb gives no answer. Then look extra closely at labour and quality.'),
       P('Arbeid en kwaliteit', 'Labour and quality', 'Weeg ook hoeveel werk de machine overneemt en hoe stabiel de aangeleverde onderdelen zijn.', 'Also weigh how much work the machine takes over and how steady the incoming parts are.'),
     ],
     work: L('Een bakkerij wil bakblikken automatisch invetten: één soort blik, de hele nacht door. Dat hoort rechtsonder. Vraag dan nog hoeveel uur werk het scheelt.', 'A bakery wants to grease baking tins automatically: one kind of tin, all night long. That belongs bottom right. Then still ask how many hours of work it saves.'),

@@ -9,6 +9,8 @@ const small = (x, y, label, o = {}) => text(x, y, label, { font: S, ...o, cls: `
 const full = (...list) => list.every((l) => l && l.nl && l.en);
 const dot = (cx, cy, cls = 'mc-dot-on', r = 5) => el('circle', { class: cls, cx: r1(cx), cy: r1(cy), r });
 const pathOf = (pts) => `M${pts.map((p) => p.map(r1).join(' ')).join('L')}`;
+// one round dot a point: the class has round ends, so a stroke without length is a dot
+const dotted = (pts) => pts.map((p) => `M${p.map(r1).join(' ')}h0`).join('');
 const span = (a, b, n) => Array.from({ length: n + 1 }, (_, i) => a + ((b - a) * i) / n);
 // comma in Dutch, point in English; thousands the other way round
 const dec = (s, L) => s.replace('.', L({ nl: ',', en: '.' }));
@@ -97,7 +99,7 @@ export function scancycle(m, L) {
 export function automap(m, L) {
   need(full(m.auto, m.people, m.x, m.y, m.weigh, m.labour, m.quality), 'automate, people, both axes and what else to weigh');
   const out = [...text(2, 14, `${L(m.y)} ↑`, { width: 290, anchor: 'start', cls: 'mc-m' })];
-  for (let i = 0; i < 4; i++) out.push(rect(2 + (i % 2) * 150, 30 + Math.floor(i / 2) * 104, 146, 100, i === 1 || i === 2 ? 'mc-zone' : 'mc-node', 8));
+  for (let i = 0; i < 4; i++) out.push(rect(2 + (i % 2) * 150, 30 + Math.floor(i / 2) * 104, 146, 100, i === 1 || i === 2 ? 'mc-lost' : 'mc-node', 8));
   out.push(...text(75, 80, L(m.people), { width: 130, cls: 'mc-b' }), ...text(225, 184, L(m.auto), { width: 140, cls: 'mc-b' }));
   out.push(...text(298, 252, `${L(m.x)} →`, { width: 200, anchor: 'end', cls: 'mc-m' }));
   out.push(...text(2, 286, `${L(m.weigh)}:`, { width: 90, anchor: 'start', cls: 'mc-b' }));
@@ -145,10 +147,10 @@ export function toolopt(m, L) {
   const Y = (c) => y0 - ((y0 - y1) * c) / top;
   const out = [...text(2, 14, `${L(m.y)} ↑`, { width: 290, anchor: 'start', cls: 'mc-m' }), line(x0, y0, x1 + 4, y0, 'mc-axis'), line(x0, y0, x0, y1 - 8, 'mc-axis')];
   out.push(line(X(best), y0, X(best), Y(total(best)), 'mc-axis'));
-  [[total, 'mc-curve'], [parts[0], 'mc-run'], [parts[1], 'mc-hop'], [parts[2], 'mc-arc']].forEach(([f, cls]) => out.push(path(pathOf(speeds.map((v) => [X(v), Y(f(v))])), cls)));
+  [[total, 'mc-curve', pathOf], [parts[0], 'mc-run', pathOf], [parts[1], 'mc-hop', pathOf], [parts[2], 'mc-dots', dotted]].forEach(([f, cls, d]) => out.push(path(d(speeds.map((v) => [X(v), Y(f(v))])), cls)));
   out.push(dot(X(best), Y(total(best))), ...text(x1, y0 + 16, `${L(m.x)} →`, { width: 240, anchor: 'end', cls: 'mc-m' }));
-  const key = (x, y, cls, label) => [line(x, y, x + 22, y, cls), ...text(x + 28, y, L(label), { width: 118, anchor: 'start', cls: 'mc-s', font: S })];
-  out.push(...key(4, 276, 'mc-curve', m.total), ...key(156, 276, 'mc-run', m.machine), ...key(4, 300, 'mc-hop', m.swap), ...key(156, 300, 'mc-arc', m.tool));
+  const key = (x, y, cls, label) => [cls === 'mc-dots' ? path(dotted(span(x + 1, x + 22, 3).map((v) => [v, y])), cls) : line(x, y, x + 22, y, cls), ...text(x + 28, y, L(label), { width: 118, anchor: 'start', cls: 'mc-s', font: S })];
+  out.push(...key(4, 276, 'mc-curve', m.total), ...key(156, 276, 'mc-run', m.machine), ...key(4, 300, 'mc-hop', m.swap), ...key(156, 300, 'mc-dots', m.tool));
   out.push(dot(15, 326), ...text(32, 326, `${L(m.best)}: € ${dec(total(best).toFixed(2), L)}`, { width: 260, anchor: 'start', cls: 'mc-b' }));
   return [out, 340];
 }

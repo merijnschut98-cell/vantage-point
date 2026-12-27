@@ -41,6 +41,8 @@ test('triad: three corners of one kind, availability on top, none filled as the 
   assert.equal(boxes.length, 3);
   assert.ok(boxes[0].attrs.y < boxes[1].attrs.y && boxes[1].attrs.y === boxes[2].attrs.y);
   assert.equal(ofClass(nodes('triad'), 'mc-node-on').length, 0);
+  const base = ofClass(nodes('triad'), 'mc-link').find((n) => n.attrs.y1 === n.attrs.y2);
+  assert.ok(base.attrs.x2 - base.attrs.x1 >= 24, 'the base of the triangle is a visible line, not a stub');
   refused('triad', { right: undefined }, /three corners/);
 });
 
@@ -59,6 +61,8 @@ test('cycle: four phases and one way back to the first', () => {
 
 test('roles: three of them around one installation', () => {
   assert.equal(ofClass(nodes('threeroles'), 'mc-node', 'rect').length, 3);
+  const top = ofClass(nodes('threeroles'), 'mc-node', 'rect')[0].attrs;
+  assert.ok(top.width >= 164 && top.x + top.width / 2 === 150, 'the long note of the first role keeps air on both sides');
   refused('threeroles', { roles: GOOD.threeroles.roles.slice(1) }, /three roles/);
 });
 

@@ -22,7 +22,7 @@ const nodes = (shape, change) => draw(shape, change)[0];
 const ofClass = (list, c, tag) => list.filter((n) => (n.attrs.class || '').split(' ').includes(c) && (!tag || n.tag === tag));
 const texts = (shape, change, lang) => draw(shape, change, lang)[0].map((n) => n.text).filter(Boolean);
 const refused = (shape, change, message) => assert.throws(() => draw(shape, change), message);
-const points = (p) => p.attrs.d.slice(1).split('L').map((s) => s.split(' ').map(Number));
+const points = (p) => p.attrs.d.slice(1).split(/[LM]/).map((s) => s.replace('h0', '').split(' ').map(Number));
 
 test('every drawing: plain safe nodes, within the height, the same every time, with a colour for every class', () => {
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
@@ -74,6 +74,7 @@ test('scan cycle: the number of scans per second follows from the scan time', ()
 
 test('automation map: two corners, none filled as the right one', () => {
   assert.equal(ofClass(nodes('automap'), 'mc-cell-on').length, 0);
+  assert.equal(ofClass(nodes('automap'), 'mc-lost', 'rect').length, 2, 'the two boxes without an answer look empty');
   refused('automap', { people: undefined }, /people/);
 });
 
@@ -94,13 +95,22 @@ test('tool cost: the lowest total stands where the formula puts it, and is the s
   const t = (1 * v0) / best;
   const total = eur * t + (eur * 2 * t) / eco + (4 * t) / eco;
   assert.ok(texts('toolopt').includes(`laagst: € ${total.toFixed(2).replace('.', ',')}`));
-  const curves = nodes('toolopt').filter((x) => x.tag === 'path' && /mc-(curve|run|hop|arc)/.test(x.attrs.class)).map(points);
+  const curves = nodes('toolopt').filter((x) => x.tag === 'path' && /mc-(curve|run|hop|dots)/.test(x.attrs.class)).map(points).filter((c) => c.length > 10); // without the sample in the key
   assert.equal(curves.length, 4);
   // at every speed the total line is the sum of the three others (heights measured from the axis)
   const [tot, a, b, c] = curves;
   const base = ofClass(nodes('toolopt'), 'mc-axis', 'line')[0].attrs.y1;
   tot.forEach(([, y], i) => assert.ok(Math.abs((base - y) - (base - a[i][1]) - (base - b[i][1]) - (base - c[i][1])) < 0.5));
   refused('toolopt', { from: 260 }, /lowest/);
+});
+
+test('tool cost: the four lines differ in more than thickness, and the key shows each of them', () => {
+  const kinds = ['mc-curve', 'mc-run', 'mc-hop', 'mc-dots'];
+  const list = nodes('toolopt');
+  assert.equal(ofClass(list, 'mc-arc').length, 0, 'teal is the colour of the total only');
+  for (const k of kinds) assert.equal(ofClass(list, k).length, 2, `${k}: the line and its sample in the key`);
+  // drawn, dashed and dotted: only the total and the machine time are both unbroken, and they have another colour
+  assert.ok(ofClass(list, 'mc-dots').every((n) => /^(M[\d.]+ [\d.]+h0)+$/.test(n.attrs.d)));
 });
 
 test('weld paper: four steps in a row, the welder beside them, both end in the weld', () => {
