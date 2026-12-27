@@ -2045,7 +2045,7 @@ export default {
           kind: 'all',
           options: ['Too few customers had been asked, because the forecast was too low', 'The customers got their money later than promised', 'It got busier than expected, and the team did not adjust', 'More customers had been asked than were needed', 'A customer delivered less than it had promised'],
           answers: ['Too few customers had been asked, because the forecast was too low', 'It got busier than expected, and the team did not adjust', 'A customer delivered less than it had promised'],
-          why: 'If the forecast is too low, you agree with too few customers that they will use less. If it gets busier on the day itself, the team has to see that and adjust. And if a customer does not deliver, a gap remains. Asking too many customers costs money, and paying late is annoying, but neither makes the station too full.',
+          why: 'If the forecast is too low, you agree with too few customers that they will use less. If it gets busier that day, the team has to adjust. And if a customer does not deliver, a gap remains. Asking too many customers costs money, and paying late is annoying, but neither makes the station too full.',
         },
       ],
       practice: [
