@@ -61,6 +61,7 @@ test('cycle: four phases and one way back to the first', () => {
 
 test('roles: three of them around one installation', () => {
   assert.equal(ofClass(nodes('threeroles'), 'mc-node', 'rect').length, 3);
+  assert.ok(texts('threeroles', { roles: [D('asset owner', 'security programme'), D('service provider', 'builds and maintains'), D('product supplier', 'makes components')] }).includes('builds and maintains'), 'the English note stays on one line');
   const top = ofClass(nodes('threeroles'), 'mc-node', 'rect')[0].attrs;
   assert.ok(top.width >= 164 && top.x + top.width / 2 === 150, 'the long note of the first role keeps air on both sides');
   refused('threeroles', { roles: GOOD.threeroles.roles.slice(1) }, /three roles/);

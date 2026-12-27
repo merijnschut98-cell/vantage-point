@@ -114,11 +114,11 @@ export default {
 
   // Read on 27 December 2026: Directive (EU) 2022/2555, art. 23(3) and (4), and the Cyberbeveiligingswet, Stb. 2026, 187, art. 26 to 29
   // (https://zoek.officielebekendmakingen.nl/stb-2026-187.xml): at once, at the latest after 24 and 72 hours; a month after the notification.
-  // The example is a maker of electrical equipment: the directive covers that sector (Annex II, 5).
+  // The example is a maker of electric motors: the directive covers electrical equipment (Annex II, 5).
   'eng.cyber.reporting.progress': {
     shape: 'reportline',
     name: L('Drie meldingen op een tijdlijn', 'Three reports on a time line'),
-    by: L('NIS2, artikel 23, en de Cyberbeveiligingswet; eigen tekening', 'NIS2, article 23, and the Dutch Cybersecurity Act; our own drawing'),
+    by: L('NIS2, artikel 23; Cyberbeveiligingswet', 'NIS2, article 23; Dutch Cybersecurity Act'),
     source: 'https://publications.europa.eu/resource/celex/32022L2555',
     alt: L('Een tijdlijn omlaag: je weet ervan, na 24 uur de waarschuwing, na 72 uur de incidentmelding en een maand later het eindrapport.', 'A time line downwards: you become aware, the warning after 24 hours, the notification after 72 hours, the final report a month later.'),
     draw: {
@@ -128,11 +128,11 @@ export default {
     },
     parts: [
       P('Ontdekking', 'Discovery', 'Vanaf hier loopt de klok, ook in het weekend. Meld zo snel je kunt.', 'The clock starts here, weekends included. Report as soon as you can.'),
-      P('Vroegtijdige waarschuwing', 'Early warning', 'Je meldt kort of je opzet vermoedt en of het andere landen kan raken.', 'You briefly say whether you suspect intent and whether it could reach other countries.'),
+      P('Vroegtijdige waarschuwing', 'Early warning', 'Je meldt kort of je opzet vermoedt en of het andere landen kan raken.', 'You say whether you suspect intent and whether other countries may be hit.'),
       P('Incidentmelding', 'Incident notification', 'Je schat ernst en gevolgen in, en stuurt sporen van de aanval mee als je die hebt.', 'You assess severity and impact, and add traces of the attack if you have them.'),
-      P('Eindrapport', 'Final report', 'Je meldt de oorzaak en de maatregelen, of de voortgang als het nog loopt.', 'One month after the notification you report cause and measures, or progress if it still runs.'),
+      P('Eindrapport', 'Final report', 'Je meldt de oorzaak en de maatregelen, of de voortgang als het nog loopt.', 'One month after the notification you report the cause, or progress so far.'),
     ],
-    work: L('Een fabriek van elektromotoren ontdekt zaterdag om 10 uur een ernstig incident. Waarschuwen moet uiterlijk zondag 10 uur, melden uiterlijk dinsdag 10 uur. Vraag vooraf wie dat beslist.', 'A maker of electric motors discovers a serious incident on Saturday at 10:00. The warning is due by Sunday 10:00, the notification by Tuesday 10:00. Ask beforehand who decides that.'),
+    work: L('Een motorenfabriek ontdekt zaterdag om 10 uur een ernstig incident. De waarschuwing moet uiterlijk zondag 10 uur weg, de melding dinsdag 10 uur. Vraag vooraf wie beslist.', 'A maker of electric motors discovers a serious incident on Saturday at 10:00. The warning is due by Sunday 10:00, the notification by Tuesday 10:00. Ask beforehand who decides that.'),
   },
 
   // NIST SP 800-61 Rev. 2 (August 2012), withdrawn on 3 April 2025: https://csrc.nist.gov/pubs/sp/800/61/r2/final

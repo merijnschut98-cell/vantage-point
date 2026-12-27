@@ -9,7 +9,7 @@ export default {
   'eng.joining.wps.coordinator': {
     shape: 'weldpaper',
     name: L('Van proefstuk tot las', 'From test piece to weld'),
-    by: L('ISO 15614-1, ISO 15609-1 en ISO 9606-1; eigen tekening', 'ISO 15614-1, ISO 15609-1 and ISO 9606-1; our own drawing'),
+    by: L('ISO 15614-1, 15609-1 en 9606-1', 'ISO 15614-1, 15609-1 and 9606-1'),
     source: 'https://www.twi-global.com/technical-knowledge/job-knowledge/welding-procedure-039',
     alt: L('Vier stappen onder elkaar: pLMB, proefstuk, LMK en LMB. Daarnaast de lasser met certificaat. Beide pijlen komen uit bij de las.', 'Four steps in a row downwards: pWPS, test piece, WPQR and WPS. Beside them the welder with a certificate. Both arrows end in the weld.'),
     draw: {
@@ -23,7 +23,7 @@ export default {
       weld: L('de las', 'the weld'),
     },
     parts: [
-      P('pLMB en proefstuk', 'pWPS and test piece', 'Het voorlopige recept zegt hoe je wilt lassen. Een proefstuk wordt gelast en getest.', 'The preliminary recipe says how you want to weld. A test piece is welded and tested.'),
+      P('pLMB en proefstuk', 'pWPS and test piece', 'Het voorlopige recept zegt hoe je wilt lassen. Je test het op een proefstuk.', 'The preliminary recipe says how you want to weld. A test piece is welded and tested.'),
       P('LMK', 'WPQR', 'De lasmethodekwalificatie bewijst dat het proefstuk is goedgekeurd.', 'The procedure qualification record proves that the test piece was approved.'),
       P('LMB', 'WPS', 'De lasmethodebeschrijving is het vaste recept op de werkplek.', 'The procedure specification is the fixed recipe at the station.'),
       P('Lascertificaat', 'Welder certificate', 'Het laat zien dat deze lasser zulke lassen mag maken.', 'It shows that this welder may make such welds.'),
@@ -35,7 +35,7 @@ export default {
   'eng.joining.choosejoint.galvanic': {
     shape: 'stairs',
     name: L('De spanningsreeks', 'The galvanic series'),
-    by: L('Uit corrosietabellen, gemeten in bijvoorbeeld zeewater; geen vaste bedenker', 'From corrosion tables, measured for instance in seawater; no single author'),
+    by: L('Uit corrosietabellen voor zeewater', 'From corrosion tables for seawater'),
     source: 'https://en.wikipedia.org/wiki/Galvanic_series',
     alt: L('Een trap: onderaan aluminium, het minst edel, daarboven staal en bovenaan roestvast staal en koolstofvezel.', 'A stair: aluminium at the bottom, the least noble, steel above it, and stainless steel and carbon fibre at the top.'),
     draw: {
@@ -46,8 +46,8 @@ export default {
       P('De trap', 'The stair', 'Hoe hoger de trede, hoe edeler het materiaal en hoe minder het corrodeert.', 'The higher the step, the nobler the material and the less it corrodes.'),
       P('Welke lost op', 'Which dissolves', 'Raken twee materialen elkaar in het nat, dan lost dat van de laagste trede op.', 'When two materials touch in the wet, the one on the lower step dissolves.'),
       P('Afstand', 'Distance', 'Hoe verder de twee uit elkaar staan, hoe sterker de aantasting is.', 'The further apart the two stand, the stronger the attack.'),
-      P('Koolstofvezel', 'Carbon fibre', 'Dit is geen metaal, maar het geleidt wel stroom. Daarom doet het mee.', 'This is not a metal, but it conducts electricity. That is why it counts.'),
+      P('Koolstofvezel', 'Carbon fibre', 'Dit is geen metaal, maar het geleidt wel stroom. Daarom doet het mee.', 'This is not a metal, but it conducts electricity. That is why it is included.'),
     ],
-    work: L('Een beugel van roestvast staal zit op een stalen frame in een spoelruimte. Staal staat lager, dus het frame loopt gevaar. Vraag hoe de ontwerper de twee scheidt.', 'A stainless steel bracket sits on a steel frame in a wash-down room. Steel is lower, so the frame is at risk. Ask how the designer keeps the two apart.'),
+    work: L('Een beugel van roestvast staal zit op een stalen frame in een spoelruimte. Staal staat lager, dus het frame loopt gevaar. Vraag hoe de ontwerper ze scheidt.', 'A stainless steel bracket sits on a steel frame in a wash-down room. Steel is lower, so the frame is at risk. Ask how the designer keeps the two apart.'),
   },
 };

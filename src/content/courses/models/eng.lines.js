@@ -41,9 +41,9 @@ export default {
       P('Letsel', 'Injury', 'Licht letsel geneest meestal. Ernstig letsel is blijvend of dodelijk.', 'Slight injury usually heals. Severe injury is lasting or fatal.'),
       P('Hoe vaak', 'How often', 'Is iemand zelden en kort bij het gevaar, of juist vaak of lang?', 'Is someone near the hazard only seldom and briefly, or often or for long?'),
       P('Wegkomen', 'Escape', 'Kan iemand het zien aankomen en opzij gaan, of lukt dat nauwelijks?', 'Can someone see it coming and step aside, or is that hardly possible?'),
-      P('PL', 'PL', 'Elk pad eindigt in een letter: het performance level dat de veiligheidsfunctie moet halen.', 'Each path ends in a letter: the performance level the safety function has to reach.'),
+      P('PL', 'PL', 'Elk pad eindigt in het performance level dat de veiligheidsfunctie moet halen.', 'Each path ends in the performance level the safety function has to reach.'),
     ],
-    work: L('Een etiketteerkop kneust hooguit een vinger, mensen komen er vaak en hij is te snel. Volg licht, vaak, nauwelijks: PL c. Een veiligheidsdeskundige stelt dit vast; vraag naar de onderbouwing.', 'A labelling head bruises a finger at most, people reach in often and it is too fast. Follow slight, frequent, hardly: PL c. A safety specialist sets this; ask for the reasoning.'),
+    work: L('Een etiketteerkop kneust hooguit een vinger, mensen komen er vaak en hij is te snel. Volg licht, vaak, nauwelijks: PL c. Een veiligheidsdeskundige stelt dit vast; vraag naar de onderbouwing.', 'A labelling head bruises a finger at most, people reach in often and it is too fast. Follow slight, frequent, hardly: PL c. A safety specialist sets this; ask for the reasoning.'),
   },
 
   'eng.lines.detection.escapes': {
@@ -64,7 +64,7 @@ export default {
   'eng.lines.plc.scan': {
     shape: 'scancycle',
     name: L('De scancyclus', 'The scan cycle'),
-    by: L('Zo werkt een PLC, zonder vaste bedenker; eigen tekening', 'This is how a PLC works, with no single author; our own drawing'),
+    by: L('Zo werkt een PLC; eigen tekening', 'This is how a PLC works; our own drawing'),
     source: 'https://en.wikipedia.org/wiki/Programmable_logic_controller',
     alt: L('Een kring met drie vakken: ingangen lezen, programma doorlopen, uitgangen schrijven. In het midden: 20 ms, 50 keer per seconde.', 'A circle of three boxes: read inputs, run the program, write outputs. In the middle: 20 ms, 50 times a second.'),
     draw: { ms: 20, read: L('ingangen lezen', 'read inputs'), run: L('programma doorlopen', 'run the program'), write: L('uitgangen schrijven', 'write outputs'), scan: L('één scan', 'one scan'), per: L('keer per seconde', 'times a second') },
@@ -88,8 +88,8 @@ export default {
     },
     parts: [
       P('Rechtsonder', 'Bottom right', 'Je maakt veel producten die op elkaar lijken. Hier past een machine goed.', 'You make many products that are alike. A machine fits well here.'),
-      P('Linksboven', 'Top left', 'Je maakt er weinig en ze verschillen veel. Hier passen mensen met mallen en instructies.', 'You make few and they differ a lot. Here people with fixtures and instructions fit.'),
-      P('Lege vakken', 'Empty boxes', 'Hier geeft de vuistregel geen antwoord. Kijk dan extra goed naar arbeid en kwaliteit.', 'Here the rule of thumb gives no answer. Then look extra closely at labour and quality.'),
+      P('Linksboven', 'Top left', 'Je maakt er weinig en ze verschillen veel. Hier passen mensen met mallen.', 'You make few and they differ a lot. Here people with fixtures fit.'),
+      P('Lege vakken', 'Empty boxes', 'Hier geeft de vuistregel geen antwoord. Kijk dan extra naar arbeid en kwaliteit.', 'Here the rule of thumb gives no answer. Then look extra closely at labour and quality.'),
       P('Arbeid en kwaliteit', 'Labour and quality', 'Weeg ook hoeveel werk de machine overneemt en hoe stabiel de aangeleverde onderdelen zijn.', 'Also weigh how much work the machine takes over and how steady the incoming parts are.'),
     ],
     work: L('Een bakkerij wil bakblikken automatisch invetten: één soort blik, de hele nacht door. Dat hoort rechtsonder. Vraag nog hoeveel werk het scheelt.', 'A bakery wants to grease baking tins automatically: one kind of tin, all night long. That belongs bottom right. Then still ask how much work it saves.'),

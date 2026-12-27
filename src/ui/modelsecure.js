@@ -68,7 +68,7 @@ export function threeroles(m, L) {
   const box = (x, y, r, w = 144) => {
     out.push(rect(x, y, w, 64, 'mc-node', 8));
     const name = wrap(L(r.name), w - 6).length;
-    out.push(...text(x + w / 2, y + 8 + name * 9, L(r.name), { width: w - 6, cls: 'mc-b' }), ...small(x + w / 2, y + 46, L(r.does), { width: w - 10, cls: 'mc-m' }));
+    out.push(...text(x + w / 2, y + 8 + name * 9, L(r.name), { width: w - 6, cls: 'mc-b' }), ...small(x + w / 2, y + 46, L(r.does), { width: w - 3, cls: 'mc-m' }));
   };
   box(64, 2, m.roles[0], 172);
   box(2, 256, m.roles[1]);

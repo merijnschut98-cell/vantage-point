@@ -15,7 +15,7 @@ export default {
     parts: [
       P('De kromme', 'The curve', 'Naar rechts snijd je sneller. Hoe hoger een punt ligt, hoe langer de snijkant meegaat.', 'To the right you cut faster. The higher a point, the longer the edge lasts.'),
       P('V en T', 'V and T', 'V is de snijsnelheid (m/min). T is de standtijd (min): de minuten dat echt gesneden wordt.', 'V is the cutting speed (m/min). T is the tool life (min): the minutes of actual cutting.'),
-      P('n en C', 'n and C', 'Dit zijn vaste getallen voor één gereedschap op één materiaal. Hier is n 0,25 en C 423.', 'These are fixed numbers for one tool on one material. Here n is 0.25 and C is 423.'),
+      P('n en C', 'n and C', 'Dit zijn vaste getallen voor één gereedschap op één materiaal. Hier is n = 0,25 en C = 423.', 'These are fixed numbers for one tool on one material. Here n = 0.25 and C = 423.'),
     ],
     work: L('Een planner wil van 200 naar 240 m/min. Lees af dat de standtijd van 20 naar ongeveer 10 minuten zakt, en vraag of de kortere snijtijd dat waard is.', 'A planner wants to go from 200 to 240 m/min. Read off that tool life drops from 20 to about 10 minutes, and ask whether the shorter cutting time is worth it.'),
   },
