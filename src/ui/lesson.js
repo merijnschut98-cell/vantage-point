@@ -1171,6 +1171,7 @@ export function renderLesson(app, params, root) {
       const deck = openerDeck(app, {
         subject, level: place.level, text, surface: header,
         onBegin: () => {
+          reelStop();
           reelStop = null;
           app.setState(markLevelSeen(app.state, subject, topicKey, place.level));
           main.className = 'screen lesson';
@@ -1178,12 +1179,16 @@ export function renderLesson(app, params, root) {
           draw();
         },
       });
-      reelStop = deck.stop;
-      main.className = 'screen lesson reel-on opener-only';
-      main.replaceChildren(...(placeText ? [h('p', { class: 'lesson-place muted small' }, placeText)] : []), deck.el);
-      if (typeof deck.el.getBoundingClientRect === 'function' && typeof main.style.setProperty === 'function') {
+      const canListen = typeof window.addEventListener === 'function';
+      function measure() {
+        if (typeof deck.el.getBoundingClientRect !== 'function' || !main.style || typeof main.style.setProperty !== 'function') return;
         main.style.setProperty('--reel-offset', `${Math.round(deck.el.getBoundingClientRect().top + (window.scrollY || 0) + 16)}px`);
       }
+      reelStop = () => { deck.stop(); if (canListen) window.removeEventListener('resize', measure); };
+      main.className = 'screen lesson reel-on opener-only';
+      main.replaceChildren(...(placeText ? [h('p', { class: 'lesson-place muted small' }, placeText)] : []), deck.el);
+      measure();
+      if (canListen) window.addEventListener('resize', measure);
       if (typeof deck.card.focus === 'function') deck.card.focus({ preventScroll: true });
     });
   }

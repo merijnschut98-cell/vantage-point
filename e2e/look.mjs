@@ -819,7 +819,8 @@ async function beginCheck(page, lang, check) {
   await page.setViewportSize({ width: 360, height: 740 });
   const onScreen = async (sel, what) => {
     for (const k of [1, 1.3]) {
-      if (k !== 1) await scaleText(page, k);
+      // A deck measures the room under the header again when the window changes, as it does for a reader with large text.
+      if (k !== 1) { await scaleText(page, k); await page.evaluate(() => window.dispatchEvent(new Event('resize'))); }
       const r = await page.locator(sel).evaluate((b) => { const q = b.getBoundingClientRect(); const hit = document.elementFromPoint(q.left + q.width / 2, q.top + q.height / 2); return { top: Math.round(q.top), bottom: Math.round(q.bottom), own: !!hit && b.contains(hit) }; });
       check(r.top >= 0 && r.bottom <= 740 && r.own, `the button of ${what} is not on the screen, text ${k} (${JSON.stringify(r)})`);
     }
