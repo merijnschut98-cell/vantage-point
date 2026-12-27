@@ -80,7 +80,7 @@ export default {
       P('Vervangingsgolf', 'Replacement wave', 'Wat in de jaren zestig en zeventig is gebouwd, moet in een korte periode vervangen worden.', 'What was built in the 1960s and 1970s has to be replaced within a short period.'),
       P('Uitbreiding', 'Build-out', 'Daarbovenop komen nieuwe stations en kabels voor de groeiende vraag.', 'On top of that come new stations and cables for the growing demand.'),
       P('De streep', 'The line', 'De streep is wat ploegen kunnen. Beide golven vragen dezelfde mensen en straten.', 'The line is what crews can do. Both waves need the same people and streets.'),
-      P('Schets', 'Sketch', 'Het werk per jaar is geschetst, niet gemeten: nu, +5 jaar, +10 jaar en +15 jaar.', 'The work per year is sketched, not measured, for now, +5 years, +10 years and +15 years.'),
+      P('Schets', 'Sketch', 'Het werk per jaar is geschetst, niet gemeten: nu, +5 jaar, +10 jaar en +15 jaar.', 'The work per year is sketched, not measured: now, +5 years, +10 years and +15 years.'),
     ],
     work: L('Vraag bij een vervangingsplan in welke jaren beide samen boven de streep komen. Dat werk moet eerder, later of slimmer.', 'Ask of a replacement plan in which years the two together cross the line. That work has to happen earlier, later or smarter.'),
   },

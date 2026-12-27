@@ -23,7 +23,7 @@ export default {
     parts: [
       P('Wie', 'Who', 'Alleen opgeleide, schriftelijk aangewezen mensen. De regels kennen is niet genoeg.', 'Only trained people appointed in writing. Knowing the rules is not enough.'),
       P('Volgorde', 'Order', 'De monteur toont eerst aan dat er geen spanning is, en aardt pas daarna.', 'The technician first proves there is no voltage, and only then earths.'),
-      P('Aarden', 'Earthing', 'Men doet aan aarden en kortsluiten zodat spanning wegloopt als die terugkomt.', 'Earth and short-circuit are there so voltage drains away if it comes back.'),
+      P('Aarden', 'Earthing', 'Aarden en kortsluiten gebeurt zodat spanning wegloopt die toch terugkomt.', 'The step “earth and short-circuit” is there so voltage drains away if it returns.'),
       P('Jij', 'You', 'Als consultant ben je een leek: je kijkt, vraagt en raakt niets aan.', 'As a consultant you are a layperson: you look, ask and touch nothing.'),
     ],
     work: L('Je ziet een uitgezette schakelaar zonder slot en label. Je raakt niets aan en meldt het direct aan wie het werk leidt.', 'You see a switch turned off without lock or tag. You touch nothing and report it at once to whoever leads the work.'),

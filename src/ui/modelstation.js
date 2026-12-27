@@ -54,6 +54,8 @@ export function stackline(m, L) {
   const unitY = high / Math.max(limit, ...totals);
   const pitch = 296 / columns.length;
   const w = Math.min(52, pitch - 14);
+  // two layers: the second is an outline, so the two stay apart on a dark card too
+  const fills = layers.length === 2 ? [FILLS[0], 'mc-ext-solid'] : FILLS;
   const out = [line(2, y0, 298, y0, 'mc-axis')];
   columns.forEach((c, i) => {
     const x = 2 + i * pitch + (pitch - w) / 2;
@@ -61,7 +63,7 @@ export function stackline(m, L) {
     layers.forEach((l, k) => {
       const h = l.values[i] * unitY;
       y -= h;
-      if (h) out.push(rect(x, y, w, h, `mc-layer ${FILLS[k]}`, 0));
+      if (h) out.push(rect(x, y, w, h, `mc-layer ${fills[k]}`, 0));
     });
     out.push(...small(x + w / 2, y0 + 15, L(c), { width: pitch }));
   });
@@ -72,7 +74,7 @@ export function stackline(m, L) {
   let y = y0 + 40;
   [...layers.keys()].reverse().forEach((k) => {
     const lines = wrap(L(layers[k].name), 262, 13).length;
-    out.push(rect(4, y - 8, 22, 16, FILLS[k], 3), ...small(34, y + (lines - 1) * 8, L(layers[k].name), { anchor: 'start', width: 262 }));
+    out.push(rect(4, y - 8, 22, 16, fills[k], 3), ...small(34, y + (lines - 1) * 8, L(layers[k].name), { anchor: 'start', width: 262 }));
     y += 6 + lines * 16;
   });
   out.push(line(4, y, 26, y, 'mc-stop'), ...small(34, y, unit ? `${L(m.limitName)}: ${num(limit, L)} ${unit}` : L(m.limitName), { anchor: 'start', width: 262 }));
@@ -234,7 +236,7 @@ export function ageing(m, L) {
     const h = ageRate(t) * unit;
     out.push(rect(x, y0 - h, w, h, 'mc-cell-on', 0), ...bold(x + w / 2, y0 - Math.max(h, unit) - 11, `${num(ageRate(t), L)}×`), ...small(x + w / 2, y0 + 17, `${t} °C`, { width: pitch }));
   });
-  out.push(line(2, y0 - unit, 298, y0 - unit, 'mc-dash'), ...small(2, y0 - unit - 62, L(m.ref), { anchor: 'start', width: 132 }));
+  out.push(line(2, y0 - unit, 298, y0 - unit, 'mc-dash'), ...small(2, y0 - unit - 62, L(m.ref), { anchor: 'start', width: 150 }));
   out.push(...small(2, 14, `${L(m.y)} ↑`, { anchor: 'start', width: 290, cls: 'mc-m' }));
   out.push(...small(298, y0 + 39, `${L(m.x)} →`, { anchor: 'end', width: 294, cls: 'mc-m' }));
   return [out, y0 + 50];

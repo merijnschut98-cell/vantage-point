@@ -17,10 +17,10 @@ export default {
       home: L('woning', 'home'), homes: L('woningen', 'homes'), per: L('per woning', 'per home'), floor: L('komt nooit onder', 'never goes below'),
     },
     parts: [
-      P('Gelijktijdigheidsfactor', 'Coincidence factor', 'De piek van de groep, gedeeld door alle losse pieken opgeteld.', 'The peak of the group, divided by all single peaks added.'),
+      P('Gelijktijdigheidsfactor', 'Coincidence factor', 'De piek van de groep, gedeeld door alle losse pieken opgeteld.', 'The peak of the group, divided by all single peaks added together.'),
       P('Grotere groep', 'Bigger group', 'Bij een hoger aantal woningen valt een piek vaker in andermans rustige moment.', 'With a higher number of homes, a peak more often falls in another’s quiet moment.'),
       P('Ondergrens', 'Floor', 'De lijn komt nooit onder dit getal, want een deel valt altijd samen.', 'The line never goes below this, as some share always coincides.'),
-      P('Getallen', 'Numbers', 'Dit is een voorbeeld voor woningen op gas. Elke netbeheerder heeft eigen waarden.', 'This is an example for homes on gas. Every grid operator has own values.'),
+      P('Getallen', 'Numbers', 'Dit is een voorbeeld voor woningen op gas. Elke netbeheerder heeft eigen waarden.', 'This is an example for homes on gas. Every grid operator has its own values.'),
     ],
     work: L('Iemand gebruikt het getal van een heel station voor een kabeltje met 8 woningen. Jij vraagt voor hoeveel woningen het gemeten is.', 'Someone uses a whole station’s figure for a cable with 8 homes. You ask for how many homes it was measured.'),
   },
