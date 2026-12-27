@@ -44,7 +44,7 @@ export default {
     parts: [
       P('Bouwen', 'Building', 'Zolang de projecten van een tranche lopen, kosten ze alleen geld en leveren ze nog niets op.', 'While the projects of a tranche are running, they only cost money and bring in nothing yet.'),
       P('In gebruik', 'In use', 'Vanaf de livegang werken mensen ermee en komen de baten binnen, ook terwijl de volgende tranche wordt gebouwd.', 'From go-live people work with it and the benefits come in, even while the next tranche is built.'),
-      P('Review', 'Review', 'Aan het eind van elke tranche kijkt de raad wat er bereikt is en beslist of het programma doorgaat.', 'At the end of each tranche the board looks at the results and decides whether to go on.'),
+      P('Review', 'Review', 'Na elke tranche kijkt de raad wat er bereikt is en beslist of het programma doorgaat.', 'At the end of each tranche the board looks at the results and decides whether to go on.'),
     ],
     work: L('Stopt de raad in maand 16, dan zijn twee tranches al in gebruik. De eerste fabriek houdt die en blijft de baten krijgen. Alleen de andere twee fabrieken krijgen het systeem niet.', 'If the board stops in month 16, two tranches are already in use. The first factory keeps them and keeps getting the benefits. Only the other two factories do not get the system.'),
   },
@@ -156,7 +156,7 @@ export default {
     name: L('Strategische potjes', 'Strategic buckets'),
     // Cooper and Edgett on Stage-Gate's site: management splits the money in advance into buckets and ranks within each.
     source: 'https://www.stage-gate.com/blog/portfolio-management-fundamental-for-new-product-success/',
-    by: L('Naar Robert Cooper, voor nieuwe producten. Hier toegepast op investeringen in een fabriek.', 'After Robert Cooper, for new products. Applied here to investments in a factory.'),
+    by: L('Naar Robert Cooper, bedacht voor nieuwe producten. Hier toegepast op investeringen in een fabriek.', 'After Robert Cooper, made for new products. Applied here to investments in a factory.'),
     alt: L('Van € 4 miljoen gaat eerst € 1 miljoen verplicht werk af. De rest van € 3 miljoen gaat in drie potjes: 50%, 30% en 20%.', 'From €4 million, €1 million of mandatory work comes off first. The remaining €3 million goes into three buckets: 50%, 30% and 20%.'),
     draw: {
       total: 4, fixed: 1, mandatory: L('verplicht', 'mandatory'), rest: L('te verdelen', 'to split'),
@@ -167,7 +167,7 @@ export default {
       P('Potjes', 'Buckets', 'Wat te verdelen is, gaat vooraf naar soorten werk. Een project strijdt alleen binnen zijn eigen potje.', 'What is left to split goes to kinds of work in advance. Projects only compete inside their bucket.'),
       P('Draaien, verbeteren, groeien', 'Run, improve, grow', 'Draaien is vervangen en onderhouden, verbeteren is kosten en kwaliteit, groeien is nieuwe producten en markten.', 'Run is replacing and maintaining, improve is cost and quality, grow is new products and markets.'),
     ],
-    work: L('Tien kleine vervangingen winnen met hun zekere opbrengst elke ranglijst. Toch blijft er € 0,6 miljoen voor groeien, want zij horen in het potje draaien.', 'Ten small replacements win every ranking with their sure returns. Still €0.6 million stays for growth, because they belong in the run bucket.'),
+    work: L('Tien kleine vervangingen winnen met hun zekere opbrengst elke ranglijst. Toch blijft er € 0,6 miljoen voor groeien, want die horen in het potje draaien.', 'Ten small replacements win every ranking with their sure returns. Still €0.6 million stays for growth, because replacements belong in the run bucket.'),
   },
 
   'pm.portfolio.gates.authority': {
@@ -257,6 +257,6 @@ export default {
       P('Ook de baten', 'Benefits too', 'Zo’n 0,5% haalde budget, planning én de baten: 1 van de 200.', 'Some 0.5% made budget, schedule and benefits too: 1 of 200.'),
       P('IJzeren wet', 'Iron law', 'Flyvbjergs naam hiervoor: over budget, over tijd en onder de baten, keer op keer.', 'Flyvbjerg’s name for this: over budget, over time and under benefits, again and again.'),
     ],
-    work: L('Een voorstel belooft een verpakkingshal op tijd, binnen budget en met alle besparingen. Dat is de ene stip rechts. Wat maakt dit project zo anders dan de andere 199?', 'A proposal promises a packing hall on time, on budget and with every saving. That is the one dot on the right. What makes this project so different from the other 199?'),
+    work: L('Een voorstel belooft een nieuwe hal op tijd, binnen budget en met alle baten. Dat is de ene stip rechts. Waarom zou het deze keer lukken?', 'A proposal promises a new hall on time, on budget and with all benefits. That is the one dot on the right. Why would it work this time?'),
   },
 };
