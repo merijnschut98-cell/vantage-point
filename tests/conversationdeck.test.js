@@ -204,6 +204,7 @@ test('while the engine flushes there is no way to finish without this answer', a
   assert.deepEqual(w.calls, []);
   flush.forEach((f) => f());
   await sending;
+  await until(() => asked === 2, 'the request, before the next test'); // or it would take that test's reply
   w.leave();
 });
 
