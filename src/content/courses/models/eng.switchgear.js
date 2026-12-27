@@ -21,13 +21,12 @@ export default {
       ],
     },
     parts: [
-      P('Wie dit doet', 'Who does this', 'Alleen opgeleide mensen met een schriftelijke aanwijzing. De regels kennen is niet genoeg.', 'Only trained people appointed in writing. Knowing the rules does not make you allowed.'),
-      P('Volgorde', 'Order', 'Eerst toon je aan dat er geen spanning is, en pas daarna mag de aarding erop.', 'First you prove there is no voltage, and only then may the earth go on.'),
-      P('Aarden', 'Earthing', 'Je doet aan aarden en kortsluiten zodat spanning wegloopt als die toch terugkomt.', 'You earth and short-circuit so voltage drains away if it does come back.'),
-      P('Waarom', 'Why', 'Elke regel sluit een ander gat. Sla je er een over, dan blijft dat gat open.', 'Each rule closes a different gap. If you skip one, that gap stays open.'),
-      P('Jij', 'You', 'Als consultant ben je een leek: je kijkt en vraagt, en je raakt niets aan.', 'As a consultant you are a layperson: you look and ask, and you touch nothing.'),
+      P('Wie', 'Who', 'Alleen opgeleide, schriftelijk aangewezen mensen. De regels kennen is niet genoeg.', 'Only trained people appointed in writing. Knowing the rules is not enough.'),
+      P('Volgorde', 'Order', 'De monteur toont eerst aan dat er geen spanning is, en aardt pas daarna.', 'The technician first proves there is no voltage, and only then earths.'),
+      P('Aarden', 'Earthing', 'Men doet aan aarden en kortsluiten zodat spanning wegloopt als die terugkomt.', 'Earth and short-circuit are there so voltage drains away if it comes back.'),
+      P('Jij', 'You', 'Als consultant ben je een leek: je kijkt, vraagt en raakt niets aan.', 'As a consultant you are a layperson: you look, ask and touch nothing.'),
     ],
-    work: L('Op locatie zie je een uitgezette schakelaar zonder slot en label. Jij doet er zelf niets aan en meldt het direct bij wie het werk leidt.', 'On site you see a switch turned off without lock or tag. You do nothing to it yourself and report it at once to whoever leads the work.'),
+    work: L('Je ziet een uitgezette schakelaar zonder slot en label. Je raakt niets aan en meldt het direct aan wie het werk leidt.', 'You see a switch turned off without lock or tag. You touch nothing and report it at once to whoever leads the work.'),
   },
 
   'eng.switchgear.interruption.dc': {

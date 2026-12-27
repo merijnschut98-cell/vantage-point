@@ -41,7 +41,7 @@ export default {
       P('Het punt', 'The point', 'Het monster had 150, 300 en 50 ppm: 30% methaan, 60% etheen en 10% acetyleen.', 'The sample had 150, 300 and 50 ppm: 30% methane, 60% ethylene and 10% acetylene.'),
       P('T1, T2 en T3', 'T1, T2 and T3', 'Hier wordt iets te heet. Hoe hoger het cijfer, hoe heter.', 'Here something is getting too hot. The higher the number, the hotter.'),
       P('PD, D1 en D2', 'PD, D1 and D2', 'Ontladingen: kleine vonkjes, een zwakke vlamboog of een zware vlamboog.', 'Discharges: tiny sparks, a weak arc or a heavy arc.'),
-      P('DT en de grens', 'DT and the limit', 'DT is warmte en boog door elkaar. Over de hoeveelheid gas zegt de driehoek niets.', 'DT is heat and arc mixed. The triangle says nothing about the amount of gas.'),
+      P('DT en hoeveelheid', 'DT and amount', 'DT is warmte en boog door elkaar. Over de hoeveelheid gas zegt de driehoek niets.', 'DT is heat and arc mixed. The triangle says nothing about the amount of gas.'),
     ],
     work: L('Dit monster valt in T3. Vraag nu hoeveel gas het is, of het stijgt sinds het vorige monster en wat er sindsdien gebeurd is.', 'This sample falls in T3. Now ask how much gas it is, whether it has risen since the last sample and what happened since.'),
   },

@@ -17,12 +17,12 @@ export default {
       home: L('woning', 'home'), homes: L('woningen', 'homes'), per: L('per woning', 'per home'), floor: L('komt nooit onder', 'never goes below'),
     },
     parts: [
-      P('Gelijktijdigheidsfactor', 'Coincidence factor', 'De piek van de groep, gedeeld door alle losse pieken bij elkaar opgeteld.', 'The peak of the group, divided by all the single peaks added together.'),
-      P('Grotere groep', 'Bigger group', 'Hoe hoger het aantal woningen, hoe vaker een piek in andermans rustige moment valt.', 'The higher the number of homes, the more often one home’s peak falls in another’s quiet moment.'),
-      P('Ondergrens', 'Floor', 'De lijn komt nooit onder dit getal, omdat er altijd een deel is dat samenvalt.', 'The line never goes below this number, because some share always happens at the same time.'),
-      P('De getallen', 'The numbers', 'Ze zijn een voorbeeld voor woningen op gas. Elke netbeheerder heeft zijn eigen waarden.', 'They are an example for homes on gas. Every grid operator has its own values.'),
+      P('Gelijktijdigheidsfactor', 'Coincidence factor', 'De piek van de groep, gedeeld door alle losse pieken opgeteld.', 'The peak of the group, divided by all single peaks added.'),
+      P('Grotere groep', 'Bigger group', 'Bij een hoger aantal woningen valt een piek vaker in andermans rustige moment.', 'With a higher number of homes, a peak more often falls in another’s quiet moment.'),
+      P('Ondergrens', 'Floor', 'De lijn komt nooit onder dit getal, want een deel valt altijd samen.', 'The line never goes below this, as some share always coincides.'),
+      P('Getallen', 'Numbers', 'Dit is een voorbeeld voor woningen op gas. Elke netbeheerder heeft eigen waarden.', 'This is an example for homes on gas. Every grid operator has own values.'),
     ],
-    work: L('Iemand gebruikt het getal per woning van een heel station voor een kort kabeltje met 8 woningen. Jij vraagt voor hoeveel woningen dat getal gemeten is.', 'Someone uses a whole station’s figure per home for a short cable with 8 homes. You ask for how many homes that figure was measured.'),
+    work: L('Iemand gebruikt het getal van een heel station voor een kabeltje met 8 woningen. Jij vraagt voor hoeveel woningen het gemeten is.', 'Someone uses a whole station’s figure for a cable with 8 homes. You ask for how many homes it was measured.'),
   },
 
   'eng.gridplanning.forecast.layers': {
@@ -96,7 +96,7 @@ export default {
     own: true,
     alt: L('Vijf jaar flexkosten die stijgen, met een streep op wat een jaar uitstel oplevert. Vanaf jaar 4 steken de staven erboven uit.', 'Five years of rising flex costs, with a line at what a year of deferral yields. From year 4 the bars rise above it.'),
     draw: {
-      hours: [80, 130, 190, 270, 360], available: 200, unit: L('k€', 'k€'), week: L('jaar', 'year'),
+      hours: [60, 100, 150, 270, 360], available: 200, unit: L('k€', 'k€'), week: L('jaar', 'year'),
       line: L('waarde van uitstel', 'deferral value'), over: L('meer dan uitstel', 'more than deferral'),
     },
     parts: [

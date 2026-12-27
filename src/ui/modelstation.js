@@ -67,7 +67,6 @@ export function stackline(m, L) {
   });
   const yl = y0 - limit * unitY;
   out.push(line(2, yl, 298, yl, 'mc-stop'));
-  out.push(...bold(2, yl - 11 - (wrap(L(m.limitName), 150).length - 1) * 8, unit ? `${L(m.limitName)}: ${num(limit, L)} ${unit}` : L(m.limitName), { anchor: 'start', width: 150 }));
   out.push(...small(2, 14, unit ? `${L(m.y)} (${unit})` : L(m.y), { anchor: 'start', width: 290, cls: 'mc-m' }));
   // the names, from the top layer down, as they lie in the columns
   let y = y0 + 40;
@@ -76,7 +75,8 @@ export function stackline(m, L) {
     out.push(rect(4, y - 8, 22, 16, FILLS[k], 3), ...small(34, y + (lines - 1) * 8, L(layers[k].name), { anchor: 'start', width: 262 }));
     y += 6 + lines * 16;
   });
-  return [out, y - 8];
+  out.push(line(4, y, 26, y, 'mc-stop'), ...small(34, y, unit ? `${L(m.limitName)}: ${num(limit, L)} ${unit}` : L(m.limitName), { anchor: 'start', width: 262 }));
+  return [out, y + 14];
 }
 
 // One street cable and where on it each of the four checks bites first: warmth at the start, where the current is
@@ -86,15 +86,15 @@ export function cablechecks(m, L) {
   need(names.every((n) => full(n)) && full(m.station, m.far), 'four checks, the station and the far home');
   const Y = 122;
   const out = [];
-  out.push(path(`M32 ${Y - 24}V${Y - 70}H150M178 ${Y - 70}H278V${Y - 24}`, 'mc-lost'), dot(150, Y - 70, 3, 'mc-gap'), dot(178, Y - 70, 3, 'mc-gap'));
-  out.push(line(62, Y, 262, Y, 'mc-spine'));
+  out.push(path(`M30 ${Y - 24}V${Y - 70}H278V${Y - 24}`, 'mc-lost'));
+  out.push(line(58, Y, 262, Y, 'mc-spine'));
   for (const x of [120, 165, 210]) out.push(line(x, Y, x, Y + 16, 'mc-line'), rect(x - 9, Y + 16, 18, 16, 'mc-node', 2));
-  out.push(rect(2, Y - 24, 60, 48, 'mc-node'), ...small(32, Y, L(m.station), { width: 58 }));
+  out.push(rect(2, Y - 24, 56, 48, 'mc-node'), ...small(30, Y, L(m.station), { width: 54 }));
   out.push(poly([[262, Y - 8], [279, Y - 22], [296, Y - 8], [296, Y + 18], [262, Y + 18]], 'mc-node'), ...small(298, Y + 34, L(m.far), { anchor: 'end', width: 110 }));
   const mark = (x, y, n) => out.push(dot(x, y, 11, 'mc-dot-on'), ...bold(x, y, String(n), { cls: 'mc-on' }));
-  mark(94, Y, 1);
+  mark(104, Y, 1);
   mark(279, Y + 2, 2);
-  mark(64, Y, 3);
+  mark(72, Y, 3);
   mark(246, Y, 3);
   mark(122, Y - 70, 4);
   names.forEach((n, i) => {
@@ -116,7 +116,7 @@ export function roads(m, L) {
   out.push(...bold(162, 66, L(m.first), { anchor: 'start', width: 136 }));
   m.roads.forEach((r, i) => {
     const x = [52, 150, 248][i];
-    out.push(rect(x - 46, 150, 92, 102, 'mc-node'));
+    out.push(rect(x - 46, 150, 92, 102, 'mc-gap'), rect(x - 46, 150, 92, 102, 'mc-node'));
     out.push(...bold(x, 176, L(r.when), { width: 88 }), ...small(x, 224, L(r.then), { width: 88 }));
   });
   out.push(rect(84, 300, 132, 34, 'mc-node-on'), ...bold(150, 317, L(m.goal), { width: 128, cls: 'mc-on' }));
@@ -209,7 +209,8 @@ export function losscurve(m, L) {
   out.push(trace([[X(0), Y(iron)], [X(to), Y(iron)]], 'mc-run'), trace(span(0, to, 60).map((k) => [X(k), Y(loss(k))]), 'mc-curve'));
   out.push(line(X(equal), y0, X(equal), Y(iron), 'mc-dash'), dot(X(equal), Y(iron), 6, 'mc-dot-on'));
   out.push(...bold(x0 + 8, Y(iron) - 27, `${L(m.ironName)}: ${num(iron, L)} W`, { anchor: 'start', width: 180 }));
-  out.push(...bold(x1 - 56, 52, L(m.copperName), { anchor: 'end', width: 170 }));
+  // left of the copper curve, at the height where the name stands
+  out.push(...bold(X(100 * Math.sqrt((((y0 - 84) / 228) * top) / copper)) - 10, 84, L(m.copperName), { anchor: 'end', width: 170 }));
   out.push(...bold(X(equal) + 8, Y(iron) + 24, `${L(m.best)} ${Math.round(equal)}%`, { anchor: 'start', width: 290 - X(equal) }));
   for (let k = 0; k <= to; k += 20) out.push(line(X(k), y0, X(k), y0 + 5, 'mc-axis'), ...small(X(k), y0 + 18, `${k}%`, { anchor: k === 0 ? 'start' : k === to ? 'end' : 'middle', cls: 'mc-m' }));
   out.push(...small(2, 14, `${L(m.y)} ↑`, { anchor: 'start', width: 290, cls: 'mc-m' }));
@@ -231,7 +232,7 @@ export function ageing(m, L) {
     const x = 3 + i * pitch + 6;
     const w = pitch - 12;
     const h = ageRate(t) * unit;
-    out.push(rect(x, y0 - h, w, h, 'mc-cell-on', 0), ...bold(x + w / 2, y0 - h - 11, `${num(ageRate(t), L)}×`), ...small(x + w / 2, y0 + 17, `${t} °C`, { width: pitch }));
+    out.push(rect(x, y0 - h, w, h, 'mc-cell-on', 0), ...bold(x + w / 2, y0 - Math.max(h, unit) - 11, `${num(ageRate(t), L)}×`), ...small(x + w / 2, y0 + 17, `${t} °C`, { width: pitch }));
   });
   out.push(line(2, y0 - unit, 298, y0 - unit, 'mc-dash'), ...small(2, y0 - unit - 62, L(m.ref), { anchor: 'start', width: 132 }));
   out.push(...small(2, 14, `${L(m.y)} ↑`, { anchor: 'start', width: 290, cls: 'mc-m' }));
@@ -269,6 +270,6 @@ export function offsetwave(m, L) {
   [['mc-run', m.steady], ['mc-curve', m.shifted], ['mc-dash', m.shift]].forEach(([cls, name], i) => {
     out.push(line(4, 304 + i * 17, 30, 304 + i * 17, cls), ...small(38, 304 + i * 17, L(name), { anchor: 'start', width: 258 }));
   });
-  out.push(...small(2, 357, L(m.zero), { anchor: 'start', width: 296, cls: 'mc-m' }));
+  out.push(dot(17, 357, 5, 'mc-dot-on'), ...small(38, 357, L(m.zero), { anchor: 'start', width: 258, cls: 'mc-m' }));
   return [out, 366];
 }

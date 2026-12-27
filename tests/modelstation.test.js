@@ -206,7 +206,8 @@ test('shifted current: peak about 2.5 times the steady value, and its first zero
   const list = nodes('offsetwave');
   const axes = ofClass(list, 'mc-axis', 'line').filter((n) => n.attrs.y1 === n.attrs.y2);
   const dots = [...ofClass(list, 'mc-run-dot', 'circle'), ...ofClass(list, 'mc-dot-on', 'circle')].map((n) => n.attrs);
-  assert.equal(dots.length, 2);
+  assert.equal(dots.filter((d) => d.cy < 260).length, 2); // and one in the line that says what a dot is
+  dots.splice(0, dots.length, ...dots.filter((d) => d.cy < 260));
   for (const d of dots) assert.ok(axes.some((a) => a.attrs.y1 === d.cy), 'a zero lies on the axis');
   assert.ok(dots[1].cx > dots[0].cx);
   assert.ok(texts('offsetwave').some((t) => t.includes('2,5')));
