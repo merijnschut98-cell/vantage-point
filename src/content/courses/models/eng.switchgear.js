@@ -21,12 +21,12 @@ export default {
       ],
     },
     parts: [
-      P('Wie', 'Who', 'Alleen opgeleide mensen met een schriftelijke aanwijzing van hun werkgever. De regels kennen is niet genoeg.', 'Only trained people whom their employer has appointed in writing. Knowing the rules is not enough.'),
-      P('Meten', 'Verify', 'De monteur test zijn spanningzoeker vlak ervoor en erna. Een kapotte tester meldt ook geen spanning.', 'The technician tests his tester just before and after. A broken one shows no voltage either.'),
+      P('Wie', 'Who', 'Alleen opgeleide mensen die hun werkgever schriftelijk aanwijst. De regels kennen is niet genoeg.', 'Only trained people whom their employer appoints in writing. Knowing the rules is not enough.'),
+      P('Meten', 'Verify', 'De spanningzoeker wordt ervoor en erna getest. Een kapotte meldt ook geen spanning.', 'The tester itself is tested before and after. A broken one shows no voltage either.'),
       P('Aarden en kortsluiten', 'Earth and short-circuit', 'De monteur legt alle aders aan elkaar en aan de aarde. Vóór het meten is dat levensgevaarlijk.', 'The technician joins all phases to each other and to earth. Before verifying, that is life-threatening.'),
       P('Jij', 'You', 'Als consultant ben je een leek. Je kijkt en je vraagt, en je raakt niets aan.', 'As a consultant you are a layperson. You look and you ask, and you touch nothing.'),
     ],
-    work: L('Je loopt mee en ziet naast de werkplek een open kast zonder afscherming. Je blijft op afstand, raakt niets aan en meldt het direct aan de werkverantwoordelijke, die de klus leidt.', 'You walk along and see an open cubicle beside the work spot, without a screen. You keep your distance, touch nothing and tell the person in charge of the job at once.'),
+    work: L('Je ziet naast een werkplek een open kast zonder afscherming. Blijf op afstand, raak niets aan en meld het direct aan de werkverantwoordelijke, die de klus leidt.', 'Beside a work spot you see an open cubicle without a screen. Keep your distance, touch nothing and tell the person in charge of the job at once.'),
   },
 
   'eng.switchgear.interruption.dc': {
@@ -43,10 +43,10 @@ export default {
     parts: [
       P('Zonder verschuiving', 'Without a shift', 'Begint de fout op een gunstig moment, dan zwaait de stroom even ver naar beide kanten.', 'If the fault starts at a lucky moment, the current swings equally far to both sides.'),
       P('Met DC-component', 'With a DC component', 'Op een ongunstig moment begint de hele golf verschoven. Binnen tientallen milliseconden trekt hij recht.', 'At an unlucky moment the whole wave starts out shifted. Within tens of milliseconds it straightens.'),
-      P('2,5×', '2.5×', 'De eerste piek is zo’n 2,5 keer de foutstroom die een meter daarna aanwijst.', 'The first peak is about 2.5 times the fault current that a meter shows afterwards.'),
-      P('Nuldoorgang', 'Current zero', 'De vlamboog kan alleen doven als de stroom nul is. Door de verschuiving komt dat moment later.', 'The arc can only go out when the current is zero. With the shift that moment comes later.'),
+      P('2,5×', '2.5×', 'De eerste piek is zo’n 2,5 keer de stroom die een meter daarna aanwijst.', 'The first peak is about 2.5 times the current that a meter shows afterwards.'),
+      P('Nuldoorgang', 'Current zero', 'De vlamboog kan alleen doven als de stroom nul is. Dat moment komt nu later.', 'The arc can only go out when the current is zero. That moment now comes later.'),
     ],
-    work: L('Op de typeplaat van een schakelaar staat 16 kA, met een piek van 40 kA. Dat is die factor 2,5. Vraag de engineer of de berekende piek op deze plek daaronder blijft.', 'The nameplate of a breaker says 16 kA, with a peak of 40 kA. That is this factor 2.5. Ask the engineer whether the calculated peak at this spot stays below it.'),
+    work: L('Op de typeplaat van een schakelaar staat 16 kA, met een piek van 40 kA: die factor 2,5. Vraag de engineer of de berekende piek daaronder blijft.', 'The nameplate of a breaker says 16 kA, with a peak of 40 kA: that factor 2.5. Ask the engineer whether the calculated peak stays below it.'),
   },
 
   'eng.switchgear.substation.tripcircuit': {
@@ -61,7 +61,7 @@ export default {
     },
     parts: [
       P('Relaiscontact', 'Relay contact', 'In rust staat het open. Bij een fout sluit het, en dan opent de spoel de schakelaar.', 'At rest it is open. At a fault it closes, and then the coil opens the breaker.'),
-      P('Bewaking', 'Supervision', 'Zij stuurt dag en nacht een klein stroompje door de spoel, te klein om te schakelen.', 'Day and night it sends a small current through the coil, too small to switch anything.'),
+      P('Bewaking', 'Supervision', 'Zij stuurt dag en nacht een stroompje door de spoel, te klein om te schakelen.', 'Day and night it sends a current through the coil, too small to switch anything.'),
       P('Wat zij ziet', 'What it sees', 'Stopt het stroompje, dan is er iets onderbroken of is de voeding weg. Er komt een alarm.', 'If the small current stops, something is broken or the supply is gone. An alarm is raised.'),
       P('Wat zij niet ziet', 'What it misses', 'Een schakelaar die mechanisch vastzit, of een relais dat de fout niet herkent. Dat moet je apart testen.', 'A breaker that is mechanically stuck, or a relay that misses the fault. Those need separate tests.'),
     ],

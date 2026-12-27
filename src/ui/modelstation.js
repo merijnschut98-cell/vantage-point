@@ -23,7 +23,7 @@ export function coincidence(m, L) {
   const X = (n) => x0 + ((x1 - x0) * Math.log10(n)) / Math.log10(most);
   const Y = (g) => y0 - (y0 - y1) * g;
   const out = [line(x0, y0, x1, y0, 'mc-axis'), line(x0, y0, x0, y1 - 8, 'mc-axis')];
-  for (const g of [0.5, 1]) out.push(line(x0 - 4, Y(g), x0, Y(g), 'mc-axis'), ...small(x0 - 6, Y(g), num(g, L), { anchor: 'end', cls: 'mc-m' }));
+  for (const g of [0.5, 1]) out.push(line(x0 - 4, Y(g), x0, Y(g), 'mc-axis'), ...small(x0 - (g === 1 ? 10 : 6), Y(g), num(g, L), { anchor: 'end', cls: 'mc-m' }));
   out.push(line(x0, Y(end), x1, Y(end), 'mc-dash'), ...small(x1, Y(end) + 14, `${L(m.floor)}: ${num(end, L)}`, { anchor: 'end', width: 240 }));
   out.push(trace(span(0, Math.log10(most), 80).map((e) => [X(10 ** e), Y(together(end, 10 ** e))]), 'mc-curve'));
   marks.forEach((n, i) => {
@@ -31,7 +31,7 @@ export function coincidence(m, L) {
     const kva = num(Math.round(together(end, n) * single * 10) / 10, L);
     out.push(dot(x, y, 5, 'mc-dot-on'));
     // beside the first dot; the other two higher up, each on a thin line, the last one against the right edge
-    const [lx, ly, anchor] = [[x + 9, y - 6, 'start'], [x + 9, y - 64, 'start'], [x1, y - 50, 'end']][i];
+    const [lx, ly, anchor] = [[x + 20, y - 8, 'start'], [x + 9, y - 64, 'start'], [x1, y - 50, 'end']][i];
     if (i) out.push(line(x + 2, y - 6, x + (i === 1 ? 14 : 6), ly + 27, 'mc-line'));
     out.push(...bold(lx, ly, `${num(n, L)} ${L(i ? m.homes : m.home)}`, { anchor, width: 140 }));
     out.push(...small(lx, ly + 18, i ? `${kva} kVA ${L(m.per)}` : `${kva} kVA`, { anchor, width: 140 }));
@@ -93,7 +93,7 @@ export function cablechecks(m, L) {
   out.push(line(58, Y, 262, Y, 'mc-spine'));
   for (const x of [120, 165, 210]) out.push(line(x, Y, x, Y + 16, 'mc-line'), rect(x - 9, Y + 16, 18, 16, 'mc-node', 2));
   out.push(rect(2, Y - 24, 56, 48, 'mc-node'), ...small(30, Y, L(m.station), { width: 54 }));
-  out.push(poly([[262, Y - 8], [279, Y - 22], [296, Y - 8], [296, Y + 18], [262, Y + 18]], 'mc-node'), ...small(298, Y + 34, L(m.far), { anchor: 'end', width: 110 }));
+  out.push(poly([[262, Y - 8], [279, Y - 22], [296, Y - 8], [296, Y + 18], [262, Y + 18]], 'mc-node'), ...small(298, Y + 38, L(m.far), { anchor: 'end', width: 70 }));
   const mark = (x, y, n) => out.push(dot(x, y, 11, 'mc-dot-on'), ...bold(x, y, String(n), { cls: 'mc-on' }));
   mark(104, Y, 1);
   mark(279, Y + 2, 2);
@@ -180,7 +180,7 @@ export function duval(m, L) {
   name([24, 11, 65], 'D1');
   name([12, 50, 38], 'D2');
   name([17, 74, 9], 'T3');
-  name([30, 45, 25], 'DT');
+  name([15, 63, 22], 'DT');
   // the three small zones have their name beside the triangle
   for (const [p, code, x, y] of [[[99.3, 0.4, 0.3], 'PD', 108, 36], [[90, 8, 2], 'T1', 204, 46], [[64, 34, 2], 'T2', 232, 100]]) {
     const [px, py] = at(p);
@@ -237,7 +237,7 @@ export function ageing(m, L) {
     const h = ageRate(t) * unit;
     out.push(rect(x, y0 - h, w, h, 'mc-cell-on', 0), ...bold(x + w / 2, y0 - Math.max(h, unit) - 11, `${num(ageRate(t), L)}×`), ...small(x + w / 2, y0 + 17, `${t} °C`, { width: pitch }));
   });
-  out.push(line(2, y0 - unit, 298, y0 - unit, 'mc-dash'), ...small(2, y0 - unit - 62, L(m.ref), { anchor: 'start', width: 150 }));
+  out.push(line(2, y0 - unit, 298, y0 - unit, 'mc-dash'), ...small(2, y0 - unit - 52, L(m.ref), { anchor: 'start', width: 180 }));
   out.push(...small(2, 14, `${L(m.y)} ↑`, { anchor: 'start', width: 290, cls: 'mc-m' }));
   out.push(...small(298, y0 + 39, `${L(m.x)} →`, { anchor: 'end', width: 294, cls: 'mc-m' }));
   return [out, y0 + 50];

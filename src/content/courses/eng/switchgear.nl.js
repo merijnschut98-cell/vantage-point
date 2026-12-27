@@ -2071,7 +2071,7 @@ export default {
         },
         {
           q: 'Een monteur heeft een kabel uitgeschakeld en gemeten: er staat geen spanning op. Er zit nog geen slot op de schakelaar. “Je hebt gemeten, dus je kunt verder”, zegt een collega. Wat antwoordt de monteur?',
-          options: ['“Nee, want iemand kan hem nu nog gewoon weer aanzetten.”', '“Ja, want het slot is er voor als ik straks even weg ben.”', '“Nee, want meten mag ik pas als de kabel geaard is.”', '“Ja, want er stond op geen enkele ader nog spanning.”'],
+          options: ['“Nee, want iemand kan hem nu nog gewoon weer aanzetten.”', '“Ja, want het slot is er voor als ik straks even weg ben.”', '“Nee, want ik moet de kabel aarden voordat ik meet.”', '“Ja, want op de drie aders stond echt geen spanning.”'],
           answer: '“Nee, want iemand kan hem nu nog gewoon weer aanzetten.”',
           why: 'Een meting geldt voor dat ene moment. Zonder slot kan een ander de schakelaar een minuut later sluiten, en dan zegt de meting niets meer. Dus: uit, op slot, en dan opnieuw meten, met een spanningzoeker (tester) die hij ervoor en erna controleert. Pas daarna mag hij aarden.',
         },

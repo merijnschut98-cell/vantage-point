@@ -2065,7 +2065,7 @@ export default {
         },
         {
           q: 'A technician has switched off a cable and tested it: there is no voltage on it. There is no lock on the switch yet. “You have tested, so you can go on”, says a colleague. What does the technician answer?',
-          options: ['“No, because someone can still simply switch it on again.”', '“Yes, because the lock is for when I walk away later.”', '“No, because I may only test once the cable is earthed.”', '“Yes, because none of the phases had any voltage left.”'],
+          options: ['“No, because someone can still simply switch it on again.”', '“Yes, because the lock is for when I walk away later.”', '“No, because I must earth the cable before I test it.”', '“Yes, because the three phases showed no voltage.”'],
           answer: '“No, because someone can still simply switch it on again.”',
           why: 'A test holds for that one moment. Without a lock, someone else can close the switch a minute later, and then the test means nothing. So: off, locked, and then test again, with a voltage tester he checks before and after. Only then may he earth.',
         },

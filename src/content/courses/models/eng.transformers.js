@@ -14,12 +14,12 @@ export default {
       ironName: L('ijzer', 'iron'), copperName: L('koper', 'copper'), best: L('gelijk bij', 'equal at'),
     },
     parts: [
-      P('IJzer', 'Iron', 'Dit is het nullastverlies in de kern. Het is dag en nacht even groot, ook zonder klanten.', 'This is the no-load loss in the core. It is the same day and night, even without customers.'),
+      P('IJzer', 'Iron', 'Dit is het nullastverlies in de kern, dag en nacht even groot.', 'This is the no-load loss in the core, the same day and night.'),
       P('Koper', 'Copper', 'Dit is het belastingverlies in de wikkelingen. Drie keer zoveel stroom geeft negen keer zoveel verlies.', 'This is the load loss in the windings. Three times the current gives nine times the loss.'),
       P('Gelijk bij 34%', 'Equal at 34%', 'Hier gaat van elke geleverde kilowattuur het kleinste deel verloren. Het rendement is dus het hoogst.', 'Here the smallest share of every delivered kilowatt-hour is lost. So the efficiency is highest.'),
-      P('Getallen', 'Numbers', 'De lijnen tonen de grenzen van Tier 2, de Europese eis, voor een transformator van 630 kVA.', 'The lines show the limits of Tier 2, the European rule, for a transformer of 630 kVA.'),
+      P('Getallen', 'Numbers', 'Dit zijn de Europese grenzen (Tier 2) voor een transformator van 630 kVA.', 'These are the European limits (Tier 2) for a transformer of 630 kVA.'),
     ],
-    work: L('Een transformator draait gemiddeld op 15% van zijn vermogen, ver links van het snijpunt. Daar weegt het ijzer het zwaarst. Vraag de leverancier dus eerst naar het nullastverlies.', 'A transformer runs at 15% of its rating on average, far to the left of the crossing. There the iron weighs most. So ask the supplier about the no-load loss first.'),
+    work: L('Een transformator draait gemiddeld op 15% van zijn vermogen, links van het snijpunt. Daar weegt het ijzer het zwaarst. Vraag dus eerst naar het nullastverlies.', 'A transformer runs at 15% of its rating on average, left of the crossing. There the iron weighs most. So ask about the no-load loss first.'),
   },
 
   'eng.transformers.dga.duval': {
@@ -46,7 +46,7 @@ export default {
       P('DT', 'DT', 'Dit is warmte en boog door elkaar.', 'This is heat and arc mixed.'),
       P('Altijd een zone', 'Always a zone', 'Elk punt valt in een foutzone, ook zonder fout. Kijk dus eerst of er veel gas is.', 'Each point falls in a fault zone, even without a fault. First check whether gas levels are high.'),
     ],
-    work: L('Een lab meet 40, 60 en 100 ppm van deze drie gassen: samen 200, dus 20, 30 en 50%. Het punt valt in D2. Vraag de assetengineer hoe snel het gas stijgt.', 'A lab measures 40, 60 and 100 ppm of these three gases: 200 together, so 20, 30 and 50%. The point falls in D2. Ask the asset engineer how fast the gas is rising.'),
+    work: L('Een lab meet 40, 60 en 100 ppm: samen 200, dus 20, 30 en 50%. Het punt valt in D2. Vraag de assetengineer hoe snel het gas stijgt.', 'A lab measures 40, 60 and 100 ppm: 200 together, so 20, 30 and 50%. The point falls in D2. Ask the asset engineer how fast the gas is rising.'),
   },
 
   'eng.transformers.ageing.paper': {
@@ -64,7 +64,7 @@ export default {
       P('Hotspot', 'Hot spot', 'Dit is het heetste punt van de wikkeling. Daar slijt het papier het snelst.', 'This is the hottest point of the winding. The paper wears fastest there.'),
       P('Elke 6 graden', 'Every 6 degrees', 'Wordt gewoon papier zes graden warmer, dan slijt het dubbel zo snel. Zes graden koeler halveert dat.', 'If standard paper gets six degrees warmer, it wears twice as fast. Six degrees cooler halves that.'),
       P('98 °C', '98 °C', 'Gewoon papier heeft een normaal tempo bij 98 °C. Hittebestendiger papier heeft dat bij 110 °C.', 'Standard paper has its normal pace at 98 °C. Paper that stands heat better, at 110 °C.'),
-      P('4×', '4×', 'Een dag op 110 °C kost gewoon papier evenveel levensduur als vier dagen op 98 °C.', 'A day at 110 °C costs standard paper as much life as four days at 98 °C.'),
+      P('4×', '4×', 'Op 110 °C kost één dag gewoon papier evenveel levensduur als vier dagen op 98 °C.', 'At 110 °C one day costs standard paper as much life as four days at 98 °C.'),
     ],
     work: L('Vraag hoeveel uren per jaar de hotspot boven 98 °C zit. Uren op 104 °C tellen dubbel, koele nachten op 86 °C maar voor een kwart.', 'Ask how many hours a year the hot spot is above 98 °C. Hours at 104 °C count double, cool nights at 86 °C only a quarter.'),
   },
@@ -81,10 +81,10 @@ export default {
     },
     parts: [
       P('Vervangingsgolf', 'Replacement wave', 'Veel stations en kabels zijn in de jaren zestig en zeventig gebouwd. Die zijn in dezelfde jaren versleten.', 'Many stations and cables were built in the 1960s and 1970s. They wear out in the same years.'),
-      P('Uitbreiding', 'Build-out', 'Daarbovenop komen nieuwe stations en kabels, omdat de vraag naar stroom groeit.', 'On top of that come new stations and cables, because demand for power is growing.'),
+      P('Uitbreiding', 'Build-out', 'Daarbovenop komen nieuwe stations en kabels voor de groeiende vraag.', 'On top of that come new stations and cables for the growing demand.'),
       P('De streep', 'The line', 'Dit is wat ploegen kunnen. Beide golven vragen om dezelfde mensen en dezelfde straten.', 'This is what crews can do. Both waves need the same people and the same streets.'),
-      P('Hoogte', 'Height', 'Het werk per jaar is bedacht om het idee te tonen. Vraag een planner naar de echte aantallen.', 'The work per year is made up to show the idea. Ask a planner for the real numbers.'),
+      P('Hoogte', 'Height', 'Het werk per jaar is hier bedacht. Vraag een planner naar de echte aantallen.', 'The work per year is made up here. Ask a planner for the real numbers.'),
     ],
-    work: L('Je krijgt een vervangingsplan te zien. Vraag in welke jaren vervanging en uitbreiding samen boven de streep komen, en welk werk dan naar voren of naar achteren kan.', 'You are shown a replacement plan. Ask in which years replacement and build-out together cross the line, and which work can then move forward or back.'),
+    work: L('Vraag bij een vervangingsplan in welke jaren vervanging en uitbreiding samen boven de streep komen, en welk werk dan eerder of later kan.', 'Ask of a replacement plan in which years replacement and build-out together cross the line, and which work can then be done earlier or later.'),
   },
 };

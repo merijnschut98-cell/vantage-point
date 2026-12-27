@@ -386,3 +386,19 @@ test('the live cards: every figure on a back follows from its own drawing', asyn
   const wave = trafo['eng.transformers.wave.waves'].draw;
   assert.deepEqual(wave.columns.map((_, i) => wave.layers[0].values[i] + wave.layers[1].values[i] > wave.limit), [false, true, true, false]);
 });
+
+test('no label lies on a house of the cable or on the border of a Duval zone', () => {
+  for (const far of ['laatste woning', 'last home']) {
+    const list = nodes('cablechecks', { far: L(far) });
+    const homes = list.filter((n) => n.tag === 'rect' && n.attrs.width === 18).map((n) => n.attrs);
+    assert.equal(homes.length, 3);
+    for (const b of list.filter((n) => n.text).map(box)) for (const r of homes) assert.ok(b.left > r.x + r.width + 2 || b.right < r.x - 2 || b.top > r.y + r.height || b.bottom < r.y, far);
+  }
+  const list = nodes('duval');
+  const zones = list.filter((n) => n.tag === 'polygon').map(corners);
+  ['D1', 'D2', 'DT', 'T3'].forEach((z) => {
+    const b = box(list.find((n) => n.text === z));
+    const zone = zones[Object.keys(DUVAL).indexOf(z)];
+    for (const x of [b.left, b.right]) for (const y of [b.top + 2, b.bottom - 2]) assert.ok(inside([x, y], zone), z);
+  });
+});

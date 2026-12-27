@@ -17,12 +17,12 @@ export default {
       home: L('woning', 'home'), homes: L('woningen', 'homes'), per: L('per woning', 'per home'), floor: L('komt nooit onder', 'never goes below'),
     },
     parts: [
-      P('Gelijktijdigheidsfactor', 'Coincidence factor', 'De piek van de groep, gedeeld door alle losse pieken opgeteld. Bij één woning is dat 1.', 'The peak of the group, divided by all single peaks added together. For one home that is 1.'),
-      P('Per woning', 'Per home', 'Eén woning piekt hier op 6 kVA. In een groep van 200 reken je 1,3 kVA per woning.', 'One home peaks at 6 kVA here. In a group of 200 you count 1.3 kVA per home.'),
+      P('Gelijktijdigheidsfactor', 'Coincidence factor', 'De piek van de groep, gedeeld door alle losse pieken opgeteld.', 'The peak of the group, divided by all single peaks added together.'),
+      P('Per woning', 'Per home', 'Eén woning piekt hier op 6 kVA, een groep van 200 op 1,3 kVA per woning.', 'One home peaks at 6 kVA here, a group of 200 at 1.3 kVA per home.'),
       P('Ondergrens', 'Floor', 'Hoe groot het aantal woningen ook is, de lijn komt nooit onder dit getal. Iets valt altijd samen.', 'However high the number of homes, the line never goes below this. Some share always coincides.'),
-      P('Getallen', 'Numbers', 'Dit is een voorbeeld voor woningen op gas. Elke netbeheerder heeft eigen waarden.', 'This is an example for homes on gas. Every grid operator has its own values.'),
+      P('Getallen', 'Numbers', 'Een voorbeeld voor woningen op gas. Elke netbeheerder heeft eigen waarden.', 'An example for homes on gas. Every grid operator has its own values.'),
     ],
-    work: L('Iemand rekent een kabeltje voor 8 woningen uit met het getal van een heel station. Dat is te laag. Jij vraagt voor hoeveel woningen dat getal gemeten is.', 'Someone sizes a small cable for 8 homes with the figure of a whole station. That is too low. You ask for how many homes that figure was measured.'),
+    work: L('Iemand rekent een kabel voor 8 woningen uit met het lage getal van een heel station. Vraag voor hoeveel woningen dat getal gemeten is.', 'Someone sizes a cable for 8 homes with the low figure of a whole station. Ask for how many homes that figure was measured.'),
   },
 
   'eng.gridplanning.forecast.layers': {
@@ -60,10 +60,10 @@ export default {
       short: L('Kortsluiting', 'Short circuit'), reserve: L('Reserve', 'Reserve'),
     },
     parts: [
-      P('1. Thermisch', '1. Thermal', 'Aan het begin loopt de stroom voor alle woningen. Daar wordt de kabel het warmst.', 'At the start runs the current for all the homes. That is where the cable gets warmest.'),
+      P('1. Thermisch', '1. Thermal', 'De eerste meters dragen de stroom voor alle woningen. Daar wordt de kabel het warmst.', 'The first metres carry the current for all the homes. There the cable gets warmest.'),
       P('2. Spanning', '2. Voltage', 'Elke meter kabel kost een beetje spanning. De laatste woning krijgt dus de laagste.', 'Every metre of cable costs a little voltage. So the last home gets the lowest.'),
       P('3. Kortsluiting', '3. Short circuit', 'Bij het station moet de apparatuur die enorme stroom aankunnen. Achteraan kan hij juist te klein zijn.', 'At the station the equipment must withstand that huge current. At the end it may be too small.'),
-      P('4. Reserve', '4. Reserve', 'Valt de kabel uit, dan neemt de gestippelde lijn het over. De meeste straatkabels hebben die niet.', 'If the cable fails, the dashed line takes over. Most street cables do not have one.'),
+      P('4. Reserve', '4. Reserve', 'Valt de kabel uit, dan helpt de gestippelde lijn. De meeste straatkabels hebben die niet.', 'If the cable fails, the dashed line takes over. Most street cables do not have one.'),
     ],
     work: L('Iemand wil een zwaardere trafo in een oud station zetten. Jij vraagt of de oude schakelaars de grotere kortsluitstroom aankunnen.', 'Someone wants to put a bigger transformer in an old station. You ask whether the old switches can take the larger short-circuit current.'),
   },
@@ -76,7 +76,7 @@ export default {
     own: true,
     alt: L('Vanaf nu één gedeeld eerste stuk: een lege buis leggen. Daarna drie wegen: snelle, verwachte en trage groei. Alle drie komen bij de extra kabel.', 'From now one shared first stretch: laying an empty duct. Then three roads: fast, expected and slow growth. All three arrive at the extra cable.'),
     draw: {
-      now: L('nu', 'now'), first: L('een lege buis', 'an empty duct'), goal: L('de extra kabel', 'the extra cable'),
+      now: L('nu', 'now'), first: L('leg een lege buis', 'lay an empty duct'), goal: L('de extra kabel', 'the extra cable'),
       roads: [
         { when: L('snelle groei', 'fast growth'), then: L('volgend jaar', 'next year') },
         { when: L('verwachte groei', 'expected growth'), then: L('over 5 jaar', 'in 5 years') },
@@ -84,7 +84,7 @@ export default {
       ],
     },
     parts: [
-      P('Nu', 'Now', 'De straat ligt toch open. Je legt er meteen een lege buis in voor de extra kabel.', 'The street is open anyway. You lay an empty duct in it at once for the extra cable.'),
+      P('Nu', 'Now', 'De straat ligt nu toch open: leg een lege buis neer voor de extra kabel.', 'The street is open now anyway: lay an empty duct for the extra cable.'),
       P('Drie wegen', 'Three roads', 'Bij snelle groei is de kabel volgend jaar nodig, bij verwachte groei over 5 jaar.', 'With fast growth the cable is needed next year, with expected growth in 5 years.'),
       P('Geen spijt', 'No regret', 'Ook bij trage groei, over 15 jaar, komt de buis van pas. De straat hoeft niet opnieuw open.', 'With slow growth, in 15 years, the duct is still useful. No digging up the street again.'),
       P('Voorwaarde', 'Condition', 'Een stap is pas no-regret als hij zich in elk scenario terugbetaalt, ook bij trage groei.', 'A step is only no-regret if it pays off in every scenario, slow growth included.'),
@@ -98,7 +98,7 @@ export default {
     own: true,
     alt: L('Vijf jaar flexkosten die stijgen, met een streep op wat een jaar uitstel oplevert. Vanaf jaar 4 steken de staven erboven uit.', 'Five years of rising flex costs, with a line at what a year of deferral yields. From year 4 the bars rise above it.'),
     draw: {
-      hours: [60, 100, 150, 270, 360], available: 200, unit: L('k€', 'k€'), week: L('jaar', 'year'),
+      hours: [40, 65, 95, 270, 360], available: 200, unit: L('k€', 'k€'), week: L('jaar', 'year'),
       line: L('waarde van uitstel', 'deferral value'), over: L('meer dan uitstel', 'more than deferral'),
     },
     parts: [
