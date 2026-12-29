@@ -128,7 +128,7 @@ export function parkfeed(m, L) {
   flow(72, 94, 1, 40);
   flow(186, 94, 1, 62);
   out.push(arrow(166, 122, 0, -1, 'mc-head', 11), line(166, 130, 166, 150, 'mc-arc'));
-  out.push(...text(32, 165, L(m.station), { width: 80, cls: 'mc-b' }), ...text(166, 236, L(m.park), { width: 150, cls: 'mc-b' }), ...text(272, 165, L(m.fault), { width: 66, cls: 'mc-b' }));
+  out.push(...text(2, 165, L(m.station), { width: 100, anchor: 'start', cls: 'mc-b' }), ...text(166, 236, L(m.park), { width: 150, cls: 'mc-b' }), ...text(272, 165, L(m.fault), { width: 66, cls: 'mc-b' }));
   out.push(...small(92, 50, L(m.less), { width: 110 }), ...small(224, 50, L(m.both), { width: 130 }));
   out.push(...small(150, 262, L(m.sees), { width: 290, cls: 'mc-m' }));
   return [out, 292];

@@ -148,22 +148,23 @@ export function echo(m, L) {
   out.push(line(66, 92, 194, 92, 'mc-arc'), arrow(204, 92, 1, 0, 'mc-head', 11));
   out.push(line(204, 154, 76, 154, 'mc-dash'), arrow(64, 154, -1, 0, 'mc-head-on', 11));
   out.push(...text(135, 74, `1. ${L(m.out)}`, { width: 160, cls: 'mc-b' }), ...text(135, 174, `2. ${L(m.back)}`, { width: 160, cls: 'mc-b' }));
-  out.push(...small(30, 70, L(m.tool), { width: 90 }), ...small(250, 70, L(m.fault), { width: 90 }));
+  out.push(...small(2, 50, L(m.tool), { anchor: 'start', width: 110 }), ...small(250, 50, L(m.fault), { width: 90 }));
   out.push(line(54, 208, 214, 208, 'mc-line'), line(54, 200, 54, 216, 'mc-line'), line(214, 200, 214, 216, 'mc-line'));
   out.push(...small(134, 226, L(m.distance), { width: 200 }), ...small(150, 258, L(m.rule), { width: 290, cls: 'mc-m' }));
   return [out, 278];
 }
 
-// A cable with a listener at each end; a small spark nearer the first end is heard there first.
+// A cable with a listener at each end; a small spark off the middle is heard at the nearer end first.
 export function twoends(m, L) {
-  need(m.at > 0 && m.at < 50, 'at: the spark lies nearer the first end (0 to 50)');
+  need(m.at > 10 && m.at < 90 && m.at !== 50, 'at: the spark lies off the middle, between 10 and 90');
   const x = 30 + (240 * m.at) / 100;
   const out = [rect(4, 96, 32, 46, 'mc-cell-on', 6), rect(264, 96, 32, 46, 'mc-cell', 6), line(36, 118, 264, 118, 'mc-spine')];
   out.push(path(`M${x + 4} 96L${x - 8} 118H${x + 3}L${x - 6} 140L${x + 16} 112H${x + 6}L${x + 13} 96Z`, 'mc-warn'));
   out.push(line(x - 14, 84, 52, 84, 'mc-arc'), arrow(40, 84, -1, 0, 'mc-head', 11), line(x + 18, 84, 248, 84, 'mc-arc'), arrow(260, 84, 1, 0, 'mc-head', 11));
   out.push(...text(20, 120, 'A', { width: 30, cls: 'mc-big mc-on' }), ...text(280, 120, 'B', { width: 30, cls: 'mc-big' }));
   out.push(...small(x, 46, L(m.spark), { width: 160 }));
-  out.push(...small(4, 168, L(m.first), { anchor: 'start', width: 140 }), ...small(296, 168, L(m.later), { anchor: 'end', width: 140 }));
+  const [a, b] = m.at < 50 ? [m.first, m.later] : [m.later, m.first];
+  out.push(...small(4, 168, L(a), { anchor: 'start', width: 140 }), ...small(296, 168, L(b), { anchor: 'end', width: 140 }));
   out.push(...small(150, 214, L(m.rule), { width: 290, cls: 'mc-m' }));
   return [out, 236];
 }

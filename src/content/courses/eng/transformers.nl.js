@@ -240,6 +240,7 @@ export default {
         {
           id: 'vector',
           title: 'Schakelgroep en parallel draaien',
+          model: { id: 'eng.transformers.station.vector', after: 0 },
           teach: [
             'De schakelgroep (vector group), zoals Dyn5, zegt hoe de wikkelingen geschakeld zijn: D voor de MS-kant in driehoek, y voor de LS-kant in ster, n voor de uitgevoerde nul (neutral), 5 voor een faseverschuiving van 5 × 30° = 150°. Door die nul krijgt elke woning 230 V tussen fase en nul. Twee transformatoren kunnen alleen parallel als schakelgroep en verhouding gelijk zijn. Ook de kortsluitspanning moet dicht bij elkaar liggen, anders delen ze de last scheef.',
           ],
@@ -527,6 +528,7 @@ export default {
         {
           id: 'band',
           title: 'De band en de spanningsstijging',
+          model: { id: 'eng.transformers.voltage.band', after: 0 },
           teach: [
             'Klanten moeten een spanning krijgen binnen de spanningsband: 230 V ±10%, dus 207 tot 253 V (EN 50160). Langs een LS-kabel verandert de spanning met stroom maal weerstand. Op een winteravond loopt de stroom naar de woningen en daalt de spanning naar het eind toe. Op een zonnige middag duwen omvormers stroom terug en stijgt de spanning: spanningsstijging.\n\nDaarom staan distributietransformatoren zo ingesteld dat ze iets meer dan 230 V uitsturen, vaak zo’n 240 V bij nullast.',
           ],
@@ -715,6 +717,7 @@ export default {
         {
           id: 'inertia',
           title: 'Thermische traagheid en het belastingprofiel',
+          model: { id: 'eng.transformers.ageing.inertia', after: 0 },
           teach: [
             'Daarom kan een koel draaiende transformator 40 tot 60 jaar meegaan, terwijl een die jarenlang te warm draait tientallen jaren kan verliezen.\n\nThermische traagheid helpt: olie en staal warmen langzaam op, met een tijdconstante van zo’n drie uur. Een avondpiek van een uur op 120% doet dus weinig kwaad, weken op 120% heel veel. Engineers kijken daarom naar het belastingprofiel, de belasting uur voor uur over een dag en een jaar, niet alleen naar de piek.',
           ],
@@ -1207,6 +1210,7 @@ export default {
         {
           id: 'index',
           title: 'Wat een health index doet',
+          model: { id: 'eng.transformers.health.index', after: 0 },
           teach: [
             'Bij een bestand van duizenden netstationtransformatoren kan niemand elke transformator testen. Een health index, een score voor de conditie, combineert wat je wel weet: leeftijd, gemeten belasting en levensduurverbruik, type en fabrikant, inspectiebevindingen zoals lekkage en roest, en de storingshistorie van hetzelfde type.\n\nHij beantwoordt één vraag: welke transformatoren falen waarschijnlijk het eerst? Het gevolg, hoeveel klanten of welk ziekenhuis, is een aparte invoer; samen geven ze het risico.',
           ],
@@ -1379,6 +1383,7 @@ export default {
         {
           id: 'families',
           title: 'GPLK- en XLPE-kabels',
+          model: { id: 'eng.transformers.cables.families', after: 0 },
           teach: [
             'In Nederland loopt bijna alle MS- en LS-stroom door ondergrondse kabels. Twee families MS-kabels domineren. De oudere is GPLK: gepantserde papier-loodkabel, met in olie gedrenkt papier rond de geleiders, een loodmantel tegen vocht en een stalen pantser tegen beschadiging. Veel daarvan ligt al 40 tot 60 jaar in de grond en werkt nog prima.\n\nSinds de jaren tachtig en negentig zijn nieuwe kabels meestal XLPE, in het Nederlands ook VPE: vernet polyetheen, een taaie kunststof isolatie die lichter en droog is en makkelijker te verwerken.',
           ],
@@ -1583,6 +1588,7 @@ export default {
         {
           id: 'locate',
           title: 'De exacte plek vinden',
+          model: { id: 'eng.transformers.faults.locate', after: 0 },
           teach: [
             'Dan de precieze plek. Eerst de voorlokalisatie: een reflectiemeter, ook echometer genoemd, stuurt een puls de kabel in en meet hoe lang de echo van de fout erover doet. In een gewone MS-kabel gaat de puls zo’n 160 m per microseconde; de echotijd is heen en terug, dus die deel je door twee.\n\nDan het nalokaliseren (pinpointing): een stootgenerator stuurt hoogspanningspulsen die de fout met een klap laten doorslaan: er springt een vonk over. Een monteur loopt het tracé af met een bodemmicrofoon om hem te vinden.',
           ],
@@ -1754,6 +1760,7 @@ export default {
         {
           id: 'online',
           title: 'Online PD-monitoring',
+          model: { id: 'eng.transformers.diagnostics.online', after: 0 },
           teach: [
             'Online PD-monitoring luistert terwijl de kabel in bedrijf is. Smart Cable Guard, ontwikkeld door KEMA (nu DNV) en gebruikt door Nederlandse netbeheerders, zet een sensor aan elk eind van een kabelverbinding. Een ontlading stuurt een puls beide kanten op; uit het verschil in aankomsttijd berekent het systeem waar hij begon.\n\nKomt de puls eerst aan bij eind A, met een tijdsverschil Δt, dan ligt de bron op (L − v × Δt) / 2 van eind A; L is de kabellengte, v zo’n 160 m per microseconde.',
           ],
@@ -1931,6 +1938,7 @@ export default {
         {
           id: 'drying',
           title: 'Uitdroging en reductiefactoren',
+          model: { id: 'eng.transformers.rating.drying', after: 0 },
           teach: [
             'Hete kabels duwen vocht van zich af: uitdroging (drying out). De grond rond de kabel wordt droger, geleidt warmte slechter, en de kabel wordt nog heter. Daarom rekenen ontwerpen met een slechtere bodemwaarde vlak bij de kabel.\n\nAls de grond overheerst, schaalt de belastbaarheid ruwweg met de wortel uit 1 / bodemweerstand: van 1,0 naar 1,5 K·m/W kost zo’n 18%. Elke kruising met een andere kabel of een warmteleiding, of een stuk dat dieper ligt, krijgt een reductiefactor (derating factor).',
           ],
