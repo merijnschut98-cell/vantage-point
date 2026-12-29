@@ -133,7 +133,7 @@ export default {
           why: 'A direction in words, a measured outcome, and something you do to get there.',
         },
         {
-          q: 'Goals with measurable results (OKRs) have a history: Drucker, Intel, Google and a book. Put these events in the order in which they happened.',
+          q: 'Goals with measurable results (OKRs) were not invented in one go. Put these events in the order in which they happened.',
           kind: 'order',
           items: ['Drucker writes about management by objectives', 'Grove describes objectives with key results', 'Doerr brings the approach to Google', 'Measure What Matters is published'],
           why: 'From 1954, to Intel and the 1983 book, to 1999, to 2018.',
@@ -461,7 +461,7 @@ export default {
         {
           q: 'A result is “committed”: it must be met this quarter. Which signs say it is still being treated as an optional stretch? Select all that apply.',
           kind: 'all',
-          options: ['It was labelled before the quarter began', 'No people or time were planned for it', 'The team reports on it weekly', 'No other work was moved to make room', 'Its date passed and nobody replanned', 'Resources were shifted to get it done'],
+          options: ['It was called committed before the quarter began', 'No people or time were planned for it', 'The team reports on it weekly', 'No other work was moved to make room', 'Its date passed and nobody replanned', 'Resources were shifted to get it done'],
           answers: ['No people or time were planned for it', 'No other work was moved to make room', 'Its date passed and nobody replanned'],
           why: 'A committed line gets people, time and a new plan when it slips. Without these it is only a hope.',
         },
@@ -602,12 +602,12 @@ export default {
       recall: [
         {
           q: 'A team sets quarterly goals with measurable results. After complaints about gaming the scores, management removes the bonus on them. Why does that not end all gaming?',
-          options: ['Because teams then hide their scores from management', 'Because missing a goal stings without money too', 'Because scores cannot be checked once pay is left out', 'Because gaming sits mainly with the committed key results'],
+          options: ['Because teams then hide their scores from management', 'Because missing a goal stings without money too', 'Because scores cannot be checked once pay is left out', 'Because people mostly game the results that must be met'],
           answer: 'Because missing a goal stings without money too',
-          why: 'Lab work found overstating near a missed goal with and without a reward. Pay is one pressure among several.',
+          why: 'Lab work found that people just short of a goal overstate more often, with and without a reward. Pay is one pressure among several.',
         },
         {
-          q: 'You advise against linking pay to the scores of quarterly goals. A manager says: “Then those goals may never be mentioned in an appraisal talk.” What is the best reply?',
+          q: 'A manager says: “Quarterly goals with a score must never be mentioned in an appraisal talk.” What is the best reply?',
           kind: 'best',
           options: ['“Right, goals do not belong in that talk.”', '“Discuss what was done and learned; keep money off the score.”', '“They can set pay, if it is the bold ones that count.”', '“They can set pay, provided the team writes them itself.”'],
           answer: '“Discuss what was done and learned; keep money off the score.”',

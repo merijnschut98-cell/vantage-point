@@ -583,7 +583,7 @@ export default {
       said: 'What you hear in projects: “Fine, ninety percent. By what method?”',
       recall: [
         {
-          q: 'A team delivers 85% of orders on time; the target is 95%. With most late orders the material was not yet at the machine when work had already started. What still helps in three months?',
+          q: 'A team delivers 85% of orders on time; the target is 95%. With most late orders the work stood still halfway because material was missing. Which measure still helps in three months?',
           options: ['Put on an extra shift until the late orders are gone', 'Keep giving priority to the orders that are nearly late', 'Fine the suppliers when they deliver late', 'Start an order only once its material is lying ready'],
           answer: 'Start an order only once its material is lying ready',
           why: 'The order then does not sit half done, waiting, and that still works in three months. An extra shift clears a backlog, but it comes back. Giving priority makes other orders late. Why the material is late, at the supplier or in your own warehouse, you find out next.',

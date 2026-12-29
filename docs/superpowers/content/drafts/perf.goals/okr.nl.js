@@ -133,7 +133,7 @@ export default {
           why: 'Een richting in woorden, een gemeten uitkomst en iets wat je doet om er te komen.',
         },
         {
-          q: 'Doelen met meetbare resultaten (OKR’s) hebben een geschiedenis: Drucker, Intel, Google en een boek. Zet deze gebeurtenissen in de volgorde waarin ze gebeurden.',
+          q: 'Doelen met meetbare resultaten (OKR’s) zijn niet in één keer bedacht. Zet deze gebeurtenissen in de volgorde waarin ze gebeurden.',
           kind: 'order',
           items: ['Drucker schrijft over management by objectives', 'Grove beschrijft doelen met kernresultaten', 'Doerr brengt de aanpak naar Google', 'Measure What Matters verschijnt'],
           why: 'Van 1954, via Intel en het boek uit 1983, naar 1999 en 2018.',
@@ -461,7 +461,7 @@ export default {
         {
           q: 'Een resultaat is “toegezegd”: het moet dit kwartaal lukken. Welke signalen zeggen dat het toch als vrijblijvend reikdoel wordt behandeld? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het etiket is voor het kwartaal gegeven', 'Er zijn geen mensen of tijd voor ingepland', 'Het team meldt wekelijks de stand', 'Er is geen ander werk voor opzijgezet', 'De datum verstreek zonder nieuw plan', 'Middelen zijn verschoven om het te halen'],
+          options: ['Het is vóór het kwartaal “toegezegd” genoemd', 'Er zijn geen mensen of tijd voor ingepland', 'Het team meldt wekelijks de stand', 'Er is geen ander werk voor opzijgezet', 'De datum verstreek zonder nieuw plan', 'Middelen zijn verschoven om het te halen'],
           answers: ['Er zijn geen mensen of tijd voor ingepland', 'Er is geen ander werk voor opzijgezet', 'De datum verstreek zonder nieuw plan'],
           why: 'Een toegezegde regel krijgt mensen, tijd en een nieuw plan als hij uitloopt. Zonder dat is het alleen hoop.',
         },
@@ -602,12 +602,12 @@ export default {
       recall: [
         {
           q: 'Een team zet kwartaaldoelen met meetbare resultaten. Na klachten over gesjoemel met de scores schaft de directie de bonus erop af. Waarom stopt dat niet al het sjoemelen?',
-          options: ['Omdat teams hun scores dan verborgen houden voor het management', 'Omdat een gemist doel ook zonder geld op het spel pijn doet', 'Omdat scores niet te controleren zijn als loon erbuiten blijft', 'Omdat het spelen vooral bij de toegezegde kernresultaten zit'],
+          options: ['Omdat teams hun scores dan verborgen houden voor het management', 'Omdat een gemist doel ook zonder geld op het spel pijn doet', 'Omdat scores niet te controleren zijn als loon erbuiten blijft', 'Omdat vooral bij de doelen die móeten lukken wordt gesjoemeld'],
           answer: 'Omdat een gemist doel ook zonder geld op het spel pijn doet',
-          why: 'Labonderzoek vond opschroeven bij een gemist doel met en zonder beloning. Geld is een van meerdere soorten druk.',
+          why: 'Labonderzoek vond dat mensen die net onder hun doel zitten vaker een te hoge score melden, met en zonder beloning. Geld is een van meerdere soorten druk.',
         },
         {
-          q: 'Je raadt aan geen loon te koppelen aan de scores van kwartaaldoelen. Een manager zegt: “Dan mogen die doelen nooit in een beoordelingsgesprek ter sprake komen.” Wat is het beste antwoord?',
+          q: 'Een manager zegt: “Kwartaaldoelen met een score mogen nooit in een beoordelingsgesprek ter sprake komen.” Wat is het beste antwoord?',
           kind: 'best',
           options: ['“Klopt, doelen horen niet thuis in dat gesprek.”', '“Bespreek wat gedaan en geleerd is; geen geld aan de score.”', '“Ze mogen het loon bepalen, als het om de gewaagde regels gaat.”', '“Ze mogen het loon bepalen, mits het team ze zelf schrijft.”'],
           answer: '“Bespreek wat gedaan en geleerd is; geen geld aan de score.”',

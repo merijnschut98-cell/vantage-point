@@ -583,7 +583,7 @@ export default {
       said: 'Wat je hoort in projecten: “Prima, negentig procent. Met welke methode?”',
       recall: [
         {
-          q: 'Een team levert 85% van de orders op tijd; het doel is 95%. Bij de meeste late orders was het materiaal nog niet bij de machine toen het werk al begonnen was. Wat helpt ook over drie maanden nog?',
+          q: 'Een team levert 85% van de orders op tijd; het doel is 95%. Bij de meeste late orders lag het werk halverwege stil omdat er materiaal ontbrak. Welke maatregel helpt ook over drie maanden nog?',
           options: ['Een extra ploeg inzetten tot de late orders weg zijn', 'De orders die bijna te laat zijn, telkens voor laten gaan', 'De leveranciers een boete geven bij een late levering', 'Een order pas starten als het materiaal ervoor klaarligt'],
           answer: 'Een order pas starten als het materiaal ervoor klaarligt',
           why: 'De order blijft dan niet halverwege liggen wachten, en dat werkt over drie maanden nog. Een extra ploeg loopt een achterstand in, maar daarna komt die terug. Voorrang geven maakt andere orders laat. Waarom het materiaal laat is, bij de leverancier of in eigen magazijn, zoek je daarna uit.',

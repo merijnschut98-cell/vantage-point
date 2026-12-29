@@ -809,7 +809,7 @@ export default {
    "said": "Wat je hoort in projecten: “Prima, negentig procent. Met welke methode?”",
    "recall": [
     {
-     "q": "Een team levert 85% van de orders op tijd; het doel is 95%. Bij de meeste late orders was het materiaal nog niet bij de machine toen het werk al begonnen was. Wat helpt ook over drie maanden nog?",
+     "q": "Een team levert 85% van de orders op tijd; het doel is 95%. Bij de meeste late orders lag het werk halverwege stil omdat er materiaal ontbrak. Welke maatregel helpt ook over drie maanden nog?",
      "options": [
       "Een extra ploeg inzetten tot de late orders weg zijn",
       "De orders die bijna te laat zijn, telkens voor laten gaan",
@@ -1775,17 +1775,17 @@ export default {
      "why": "Geen van beide kan zijn eigen cijfer alleen opgeven. Het niveau erboven kan de doelen rangschikken of een ondergrens zetten."
     },
     {
-     "q": "Een klant zegt: “Onderzoek bewijst dat doelen naar teams doorvertalen werkt, 68 van de 70 studies.” Die studies gingen over sturen op doelen (MBO). Wat is het beste antwoord?",
+     "q": "Een klant zegt: “Onderzoek bewijst dat doelen naar teams doorvertalen werkt, 68 van de 70 studies.” Je kent dat onderzoek. Wat is het beste antwoord?",
      "kind": "best",
      "options": [
       "“Dan is het beslist, we rollen de cascade deze maand uit.”",
-      "“Het ging om MBO; de winst was groter met een betrokken top.”",
+      "“Dat ging om sturen op doelen, en met een betrokken top hielp het meer.”",
       "“Dat onderzoek is oud, dus wat het vond kunnen we negeren.”",
       "“Deming liet zien dat doelen schaden, dus schrap de cascade.”"
      ],
-     "answer": "“Het ging om MBO; de winst was groter met een betrokken top.”",
+     "answer": "“Dat ging om sturen op doelen, en met een betrokken top hielp het meer.”",
      "close": "“Dat onderzoek is oud, dus wat het vond kunnen we negeren.”",
-     "why": "Het zegt wat er onderzocht is en wat samenging met grotere winst, zonder een oorzaak te claimen. De leeftijd is een terechte kanttekening, maar geen reden om de uitkomst weg te gooien."
+     "why": "Die studies gingen over sturen op doelen (MBO). Het zegt wat er onderzocht is en wat samenging met grotere winst, zonder een oorzaak te claimen. De leeftijd is een terechte kanttekening, maar geen reden om de uitkomst weg te gooien."
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
@@ -1844,7 +1844,7 @@ export default {
      "kind": "order",
      "items": [
       "Zeg welk deel vaststaat en welk open is",
-      "Leg wat open is naast de doelen van buurafdelingen",
+      "Vergelijk het open deel met de doelen van buurafdelingen",
       "Praat heen en weer over middelen om botsingen op te lossen",
       "Meld omhoog wat dan nog niet lukt, met opties"
      ],
@@ -2014,7 +2014,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "In een jaarplan op één pagina (OGSM) is een Strategy een gekozen route: je doet dit en niet iets anders. Welke regel is er zo een?",
+     "q": "In een jaarplan op één pagina (OGSM) kiest een Strategy de route naar het doel. Welke regel is zo’n keuze?",
      "options": [
       "Zorgen dat we aan onze klanten goede kwaliteit leveren",
       "Orders op tijd van 82% naar 92% brengen voor december",
@@ -2084,7 +2084,7 @@ export default {
      "items": [
       "De leverancier zijn die klanten vertrouwen",
       "Orders op tijd van 82% naar 92% voor december",
-      "Twee machines stabiel krijgen voor een derde",
+      "Twee machines stabiel krijgen vóór er een derde bij komt",
       "Onderhoudsleider pakt voor maart de grootste storing aan"
      ],
      "why": "Richting, bewijs, route en dan wie handelt."
@@ -3084,7 +3084,7 @@ export default {
      "why": "Een richting in woorden, een gemeten uitkomst en iets wat je doet om er te komen."
     },
     {
-     "q": "Doelen met meetbare resultaten (OKR’s) hebben een geschiedenis: Drucker, Intel, Google en een boek. Zet deze gebeurtenissen in de volgorde waarin ze gebeurden.",
+     "q": "Doelen met meetbare resultaten (OKR’s) zijn niet in één keer bedacht. Zet deze gebeurtenissen in de volgorde waarin ze gebeurden.",
      "kind": "order",
      "items": [
       "Drucker schrijft over management by objectives",
@@ -3540,7 +3540,7 @@ export default {
      "q": "Een resultaat is “toegezegd”: het moet dit kwartaal lukken. Welke signalen zeggen dat het toch als vrijblijvend reikdoel wordt behandeld? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
-      "Het etiket is voor het kwartaal gegeven",
+      "Het is vóór het kwartaal “toegezegd” genoemd",
       "Er zijn geen mensen of tijd voor ingepland",
       "Het team meldt wekelijks de stand",
       "Er is geen ander werk voor opzijgezet",
@@ -3726,13 +3726,13 @@ export default {
       "Omdat teams hun scores dan verborgen houden voor het management",
       "Omdat een gemist doel ook zonder geld op het spel pijn doet",
       "Omdat scores niet te controleren zijn als loon erbuiten blijft",
-      "Omdat het spelen vooral bij de toegezegde kernresultaten zit"
+      "Omdat vooral bij de doelen die móeten lukken wordt gesjoemeld"
      ],
      "answer": "Omdat een gemist doel ook zonder geld op het spel pijn doet",
-     "why": "Labonderzoek vond opschroeven bij een gemist doel met en zonder beloning. Geld is een van meerdere soorten druk."
+     "why": "Labonderzoek vond dat mensen die net onder hun doel zitten vaker een te hoge score melden, met en zonder beloning. Geld is een van meerdere soorten druk."
     },
     {
-     "q": "Je raadt aan geen loon te koppelen aan de scores van kwartaaldoelen. Een manager zegt: “Dan mogen die doelen nooit in een beoordelingsgesprek ter sprake komen.” Wat is het beste antwoord?",
+     "q": "Een manager zegt: “Kwartaaldoelen met een score mogen nooit in een beoordelingsgesprek ter sprake komen.” Wat is het beste antwoord?",
      "kind": "best",
      "options": [
       "“Klopt, doelen horen niet thuis in dat gesprek.”",
@@ -3980,7 +3980,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "4DX vraagt om een “wildly important goal”: het ene doel boven de rest, met een begin, een eind en een datum. Welke regel is het beste geschreven?",
+     "q": "4DX vraagt om een “wildly important goal”: het ene doel dat voorrang krijgt boven de rest. Welke regel is daarvoor het beste geschreven?",
      "kind": "best",
      "options": [
       "Veel beter gaan leveren dan we vorig jaar deden",
@@ -4060,7 +4060,7 @@ export default {
      "why": "Hun regel is dat geen team aan meer dan twee WIG’s tegelijk werkt."
     },
     {
-     "q": "4DX heeft vier disciplines: gewoontes waarmee een team één doel haalt. In het boek staan ze van doel kiezen tot volhouden. Zet ze in die volgorde.",
+     "q": "4DX heeft vier disciplines: gewoontes waarmee een team één doel haalt. Zet ze in de volgorde van het boek.",
      "kind": "order",
      "items": [
       "Richt je op het allerbelangrijkste doel",
@@ -4493,12 +4493,12 @@ export default {
       "De oorzaak van het gat is onbekend",
       "Het doel heeft een beginstand en datum",
       "Een andere afdeling zit aan de knoppen",
-      "Niemand gebruikte de nieuwe werkwijze al"
+      "De werkwijze die nodig is, is voor iedereen nieuw"
      ],
      "answers": [
       "De oorzaak van het gat is onbekend",
       "Een andere afdeling zit aan de knoppen",
-      "Niemand gebruikte de nieuwe werkwijze al"
+      "De werkwijze die nodig is, is voor iedereen nieuw"
      ],
      "why": "Een dagoverleg en een helder doel helpen juist."
     },
@@ -4508,7 +4508,7 @@ export default {
      "pairs": [
       [
        "Het dagoverleg volgt het doel al goed",
-       "Alleen een wekelijkse toezegging erbij"
+       "Niets nieuws opzetten, alleen wekelijks een toezegging doen"
       ],
       [
        "De fabriek wil als grote sprong een veel kortere doorlooptijd",
@@ -4516,7 +4516,7 @@ export default {
       ],
       [
        "Leiders schrijven tot nu toe alle doelen voor elke ploeg",
-       "Leiding kiest het topdoel, ploegen de rest; leiding mag afkeuren"
+       "De leiding kiest alleen het hoogste doel en mag nee zeggen op dat van ploegen"
       ],
       [
        "Het ochtendoverleg loopt steeds uit",
@@ -4763,13 +4763,13 @@ export default {
      "options": [
       "Doelen staan op wat zeker lukt",
       "Een team meldt rood en zegt waarom",
-      "Cijfers komen pas na de slechte week",
+      "Teams leveren cijfers pas in als een slechte week voorbij is",
       "Een team wijzigt de wekelijkse actie die het telt",
       "Niemand vraagt hulp in de sessie"
      ],
      "answers": [
       "Doelen staan op wat zeker lukt",
-      "Cijfers komen pas na de slechte week",
+      "Teams leveren cijfers pas in als een slechte week voorbij is",
       "Niemand vraagt hulp in de sessie"
      ],
      "why": "Open rood en een gewijzigde gok tonen een team dat zijn bord durft te gebruiken. De andere drie zijn signalen, geen bewijs: ga ze na."
@@ -4782,12 +4782,12 @@ export default {
       "Sommige gewoontes zijn onderzocht",
       "De hele methode mist gecontroleerde toetsen",
       "Zonder studie kan het niet werken",
-      "Een kleine proef hier zegt meer dan de folder"
+      "Een kleine proef bij de klant zegt meer dan een folder"
      ],
      "answers": [
       "Sommige gewoontes zijn onderzocht",
       "De hele methode mist gecontroleerde toetsen",
-      "Een kleine proef hier zegt meer dan de folder"
+      "Een kleine proef bij de klant zegt meer dan een folder"
      ],
      "why": "Een eigen proef geeft informatie zonder veel te bewijzen. Verhalen van de verkoper beslissen niets, en een ontbrekende studie bewijst geen mislukking."
     },

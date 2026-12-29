@@ -115,7 +115,7 @@ export default {
         quote: 'Agree when you switch, for example once the best approach has been chosen.'
       },
       kind: 'order',
-      q: 'A crew has to learn to change over faster and nobody knows how yet. First comes a goal to learn ways, later a goal on the changeover time. Put the steps in the right order.',
+      q: 'A crew has to learn to change over faster and nobody knows how yet. Put the steps in order from start to end.',
       items: [
         'Set a learning goal: find ways to shorten the changeover',
         'Try the ways that were found in the actual work',
@@ -229,12 +229,12 @@ export default {
       },
       q: 'In a laundry everyone can say why sorting must start at ten: then the wards get their linen on time. How that ten o’clock start will be reached, nobody knows. What is missing?',
       options: [
-        'A goal or action one level down: how sorting starts on time',
+        'A goal or action one level down, for the crew that sorts',
         'A reason one level up: what the wards gain from the sorting',
         'A target: the time at which sorting is supposed to start',
         'A view of their part: people do not know what they sort for'
       ],
-      answer: 'A goal or action one level down: how sorting starts on time',
+      answer: 'A goal or action one level down, for the crew that sorts',
       why: 'A goal has two sides: why you do it, and how you get there. They can say the why here and the time is known. There is no goal or action that makes sure sorting really starts at ten.'
     },
     {
@@ -441,7 +441,7 @@ export default {
       options: [
         'Keep the word broad, so both managers can back it',
         'Agree together that both readings become routes of their own',
-        'Choose together a percentage and a date as the aim sentence',
+        'Together, replace the words with a percentage and a date',
         'Agree together what “reliable” will mean here'
       ],
       answer: 'Agree together what “reliable” will mean here',
@@ -741,7 +741,7 @@ export default {
       q: 'A plant doubts whether to carry on with quarterly goals with measurable results (OKRs). In the end stopping turns out to be best. Put the steps in a sensible order.',
       items: [
         'First shrink it: one goal where change is needed',
-        'After a quarter, check if standing figures and daily board do this',
+        'After a quarter, check if standing figures and daily board do the job',
         'Say which short list of changes takes the place of the method',
         'End the method openly'
       ],
@@ -778,9 +778,9 @@ export default {
         'The names of those who had a late order in the last month',
         'The full list of the team’s actions that are open now',
         'The goals of the other teams in the plant for comparison',
-        'The figures on what the team itself can do this week'
+        'A count of what the team itself does this week'
       ],
-      answer: 'The figures on what the team itself can do this week',
+      answer: 'A count of what the team itself does this week',
       why: 'The board also shows the lead measures: what the team does this week that predicts the result. The number of late orders only says what already happened, not whether you are winning or what you can do now. Names, action lists and other teams do not help with that.'
     },
     {

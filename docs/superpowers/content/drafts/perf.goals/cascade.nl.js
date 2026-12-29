@@ -605,12 +605,12 @@ export default {
           why: 'Geen van beide kan zijn eigen cijfer alleen opgeven. Het niveau erboven kan de doelen rangschikken of een ondergrens zetten.',
         },
         {
-          q: 'Een klant zegt: “Onderzoek bewijst dat doelen naar teams doorvertalen werkt, 68 van de 70 studies.” Die studies gingen over sturen op doelen (MBO). Wat is het beste antwoord?',
+          q: 'Een klant zegt: “Onderzoek bewijst dat doelen naar teams doorvertalen werkt, 68 van de 70 studies.” Je kent dat onderzoek. Wat is het beste antwoord?',
           kind: 'best',
-          options: ['“Dan is het beslist, we rollen de cascade deze maand uit.”', '“Het ging om MBO; de winst was groter met een betrokken top.”', '“Dat onderzoek is oud, dus wat het vond kunnen we negeren.”', '“Deming liet zien dat doelen schaden, dus schrap de cascade.”'],
-          answer: '“Het ging om MBO; de winst was groter met een betrokken top.”',
+          options: ['“Dan is het beslist, we rollen de cascade deze maand uit.”', '“Dat ging om sturen op doelen, en met een betrokken top hielp het meer.”', '“Dat onderzoek is oud, dus wat het vond kunnen we negeren.”', '“Deming liet zien dat doelen schaden, dus schrap de cascade.”'],
+          answer: '“Dat ging om sturen op doelen, en met een betrokken top hielp het meer.”',
           close: '“Dat onderzoek is oud, dus wat het vond kunnen we negeren.”',
-          why: 'Het zegt wat er onderzocht is en wat samenging met grotere winst, zonder een oorzaak te claimen. De leeftijd is een terechte kanttekening, maar geen reden om de uitkomst weg te gooien.',
+          why: 'Die studies gingen over sturen op doelen (MBO). Het zegt wat er onderzocht is en wat samenging met grotere winst, zonder een oorzaak te claimen. De leeftijd is een terechte kanttekening, maar geen reden om de uitkomst weg te gooien.',
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
@@ -643,7 +643,7 @@ export default {
         {
           q: 'Het concern legt een fabriek een doel op dat “niet ter discussie” staat. Jij gaat het met de teams vertalen. Zet de stappen in volgorde.',
           kind: 'order',
-          items: ['Zeg welk deel vaststaat en welk open is', 'Leg wat open is naast de doelen van buurafdelingen', 'Praat heen en weer over middelen om botsingen op te lossen', 'Meld omhoog wat dan nog niet lukt, met opties'],
+          items: ['Zeg welk deel vaststaat en welk open is', 'Vergelijk het open deel met de doelen van buurafdelingen', 'Praat heen en weer over middelen om botsingen op te lossen', 'Meld omhoog wat dan nog niet lukt, met opties'],
           why: 'Eerst eerlijk zijn over de ruimte, dan de botsingen zoeken, dan aan de middelen werken en terugbrengen wat niet past.',
         },
       ],

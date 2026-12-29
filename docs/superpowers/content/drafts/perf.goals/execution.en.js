@@ -91,7 +91,7 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: '4DX asks for a “wildly important goal”: the one goal above the rest, with a start, an end and a date. Which line is best written?',
+          q: '4DX asks for a “wildly important goal”: the one goal that gets priority over the rest. Which line is best written as one?',
           kind: 'best',
           options: ['Deliver much better than we did last year', 'Late orders from 40 to 15 a month by 1 October', 'Hold a delivery meeting on Monday mornings', 'Keep late orders as low as we possibly can manage'],
           answer: 'Late orders from 40 to 15 a month by 1 October',
@@ -133,7 +133,7 @@ export default {
           why: 'Their rule is that no team works on more than two WIGs at the same time.',
         },
         {
-          q: '4DX has four disciplines: habits with which a team reaches one goal. The book runs from choosing the goal to keeping it going. Put them in that order.',
+          q: '4DX has four disciplines: habits with which a team reaches one goal. Put them in the order of the book.',
           kind: 'order',
           items: ['Focus on the most important goal', 'Work on the actions that predict that goal', 'Keep score on a board that motivates', 'Account to one another every week'],
           why: 'Choose the goal, find what drives it, make the score visible, then keep the rhythm.',
@@ -449,17 +449,17 @@ export default {
         {
           q: '4DX works with weekly actions that the team already knows bring the goal closer. A team wants to use it now for its goal. What argues against it? Select all that apply.',
           kind: 'all',
-          options: ['The team already meets daily', 'The cause of the gap is unknown', 'The goal has a start level and a date', 'Another department holds the levers', 'Nobody has ever used the new method'],
-          answers: ['The cause of the gap is unknown', 'Another department holds the levers', 'Nobody has ever used the new method'],
+          options: ['The team already meets daily', 'The cause of the gap is unknown', 'The goal has a start level and a date', 'Another department holds the levers', 'The way of working it needs is new to everyone'],
+          answers: ['The cause of the gap is unknown', 'Another department holds the levers', 'The way of working it needs is new to everyone'],
           why: 'A daily meeting and a clear goal help rather than hinder.',
         },
         {
           q: 'You introduce 4DX, a method with a weekly slot for one improvement goal. Each team’s situation differs. What fits which situation?',
           kind: 'match',
           pairs: [
-            ['The daily meeting already follows the goal well', 'Add just a weekly promise'],
+            ['The daily meeting already follows the goal well', 'Set up nothing new, just make a promise each week'],
             ['As its big leap the plant wants a much shorter lead time', 'Each team takes its share as its own goal'],
-            ['So far leaders write every goal for every crew', 'Leaders set the top goal, crews the rest; leaders may reject it'],
+            ['So far leaders write every goal for every crew', 'Leaders set only the top goal and may say no to a crew’s goal'],
             ['The morning meeting keeps running over', 'A weekly slot of its own for the improvement'],
           ],
           why: 'Use what already works, link to the line above, leave teams their choice and protect the time.',
@@ -601,7 +601,7 @@ export default {
         {
           q: 'In a weekly team meeting everyone promises what they will do that week. A member reports that their promise was not kept. What is the best first reaction of the leader?',
           kind: 'best',
-          options: ['“Who else was supposed to make very sure that this happened?”', '“Something must have blocked it; what would make this week work?”', '“No problem, promises are just a guide.”', '“I will note it down for your next performance review.”'],
+          options: ['“Who else should have seen to it that this got done this week?”', '“Something must have blocked it; what would make this week work?”', '“No problem, promises are just a guide.”', '“I will note it down for your next performance review.”'],
           answer: '“Something must have blocked it; what would make this week work?”',
           close: '“No problem, promises are just a guide.”',
           why: 'It keeps the promise serious without making honesty costly. Waving it away empties the session.',
@@ -643,15 +643,15 @@ export default {
         {
           q: 'A team board shows green or red for each goal every week. What suggests that the board is used to blame people? Select all that apply.',
           kind: 'all',
-          options: ['Goals are set at what is sure to succeed', 'A team reports red and explains why', 'Updates arrive after the bad week', 'A team changes the weekly action that it counts', 'Nobody asks for help in sessions'],
-          answers: ['Goals are set at what is sure to succeed', 'Updates arrive after the bad week', 'Nobody asks for help in sessions'],
+          options: ['Goals are set at what is sure to succeed', 'A team reports red and explains why', 'Teams hand in figures only once a bad week is over', 'A team changes the weekly action that it counts', 'Nobody asks for help in sessions'],
+          answers: ['Goals are set at what is sure to succeed', 'Teams hand in figures only once a bad week is over', 'Nobody asks for help in sessions'],
           why: 'Open red and a changed bet show a team that dares to use its board. The other three are signals, not proof: check them.',
         },
         {
           q: '4DX is a method for achieving one improvement alongside the daily work. A client asks whether it is proven to work. What belongs in an honest answer? Select all that apply.',
           kind: 'all',
-          options: ['The publisher’s cases settle the matter', 'Some habits have research behind them', 'The whole method lacks controlled tests', 'No study means it cannot work', 'A small trial here tells us more than the brochure'],
-          answers: ['Some habits have research behind them', 'The whole method lacks controlled tests', 'A small trial here tells us more than the brochure'],
+          options: ['The publisher’s cases settle the matter', 'Some habits have research behind them', 'The whole method lacks controlled tests', 'No study means it cannot work', 'A small trial at the client says more than a brochure'],
+          answers: ['Some habits have research behind them', 'The whole method lacks controlled tests', 'A small trial at the client says more than a brochure'],
           why: 'A local trial informs without proving much. Seller cases settle nothing, and a missing study is not proof of failure.',
         },
         {

@@ -102,7 +102,7 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'On a year plan on one page (OGSM), a Strategy is a chosen route: you do this and not something else. Which line is one?',
+          q: 'On a year plan on one page (OGSM), a Strategy picks the route to the aim. Which line is such a choice?',
           options: ['Make sure that we deliver good quality to our customers', 'Raise orders on time from 82% to 92% by next December', 'Win on reliable delivery rather than on the lowest price', 'Hold the planning meeting on Monday mornings at eight'],
           answer: 'Win on reliable delivery rather than on the lowest price',
           why: 'It picks one route over another that a sensible firm could also take.',

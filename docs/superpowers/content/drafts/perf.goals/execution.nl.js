@@ -91,7 +91,7 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: '4DX vraagt om een “wildly important goal”: het ene doel boven de rest, met een begin, een eind en een datum. Welke regel is het beste geschreven?',
+          q: '4DX vraagt om een “wildly important goal”: het ene doel dat voorrang krijgt boven de rest. Welke regel is daarvoor het beste geschreven?',
           kind: 'best',
           options: ['Veel beter gaan leveren dan we vorig jaar deden', 'Te late orders van 40 naar 15 per maand voor 1 oktober', 'Op maandagochtend een leveroverleg houden', 'Te late orders zo laag houden als we ook maar kunnen'],
           answer: 'Te late orders van 40 naar 15 per maand voor 1 oktober',
@@ -133,7 +133,7 @@ export default {
           why: 'Hun regel is dat geen team aan meer dan twee WIG’s tegelijk werkt.',
         },
         {
-          q: '4DX heeft vier disciplines: gewoontes waarmee een team één doel haalt. In het boek staan ze van doel kiezen tot volhouden. Zet ze in die volgorde.',
+          q: '4DX heeft vier disciplines: gewoontes waarmee een team één doel haalt. Zet ze in de volgorde van het boek.',
           kind: 'order',
           items: ['Richt je op het allerbelangrijkste doel', 'Werk aan de acties die dat doel voorspellen', 'Houd de stand bij op een bord dat motiveert', 'Leg wekelijks verantwoording af aan elkaar'],
           why: 'Kies het doel, zoek wat het aandrijft, maak de stand zichtbaar en houd dan het ritme vast.',
@@ -449,17 +449,17 @@ export default {
         {
           q: '4DX werkt met wekelijkse acties waarvan het team al weet dat ze het doel dichterbij brengen. Een team wil het nu voor zijn doel gebruiken. Wat pleit ertegen? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Het team overlegt al dagelijks', 'De oorzaak van het gat is onbekend', 'Het doel heeft een beginstand en datum', 'Een andere afdeling zit aan de knoppen', 'Niemand gebruikte de nieuwe werkwijze al'],
-          answers: ['De oorzaak van het gat is onbekend', 'Een andere afdeling zit aan de knoppen', 'Niemand gebruikte de nieuwe werkwijze al'],
+          options: ['Het team overlegt al dagelijks', 'De oorzaak van het gat is onbekend', 'Het doel heeft een beginstand en datum', 'Een andere afdeling zit aan de knoppen', 'De werkwijze die nodig is, is voor iedereen nieuw'],
+          answers: ['De oorzaak van het gat is onbekend', 'Een andere afdeling zit aan de knoppen', 'De werkwijze die nodig is, is voor iedereen nieuw'],
           why: 'Een dagoverleg en een helder doel helpen juist.',
         },
         {
           q: 'Je voert 4DX in, een methode met een wekelijks moment voor één verbeterdoel. De situatie per team verschilt. Wat past bij welke situatie?',
           kind: 'match',
           pairs: [
-            ['Het dagoverleg volgt het doel al goed', 'Alleen een wekelijkse toezegging erbij'],
+            ['Het dagoverleg volgt het doel al goed', 'Niets nieuws opzetten, alleen wekelijks een toezegging doen'],
             ['De fabriek wil als grote sprong een veel kortere doorlooptijd', 'Elk team neemt zijn deel als eigen doel'],
-            ['Leiders schrijven tot nu toe alle doelen voor elke ploeg', 'Leiding kiest het topdoel, ploegen de rest; leiding mag afkeuren'],
+            ['Leiders schrijven tot nu toe alle doelen voor elke ploeg', 'De leiding kiest alleen het hoogste doel en mag nee zeggen op dat van ploegen'],
             ['Het ochtendoverleg loopt steeds uit', 'Een eigen wekelijks moment voor de verbetering'],
           ],
           why: 'Benut wat al werkt, sluit aan op de lijn erboven, laat teams kiezen en bescherm de tijd.',
@@ -643,15 +643,15 @@ export default {
         {
           q: 'Een teambord toont elke week groen of rood per doel. Wat wijst erop dat het bord wordt gebruikt om mensen de schuld te geven? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['Doelen staan op wat zeker lukt', 'Een team meldt rood en zegt waarom', 'Cijfers komen pas na de slechte week', 'Een team wijzigt de wekelijkse actie die het telt', 'Niemand vraagt hulp in de sessie'],
-          answers: ['Doelen staan op wat zeker lukt', 'Cijfers komen pas na de slechte week', 'Niemand vraagt hulp in de sessie'],
+          options: ['Doelen staan op wat zeker lukt', 'Een team meldt rood en zegt waarom', 'Teams leveren cijfers pas in als een slechte week voorbij is', 'Een team wijzigt de wekelijkse actie die het telt', 'Niemand vraagt hulp in de sessie'],
+          answers: ['Doelen staan op wat zeker lukt', 'Teams leveren cijfers pas in als een slechte week voorbij is', 'Niemand vraagt hulp in de sessie'],
           why: 'Open rood en een gewijzigde gok tonen een team dat zijn bord durft te gebruiken. De andere drie zijn signalen, geen bewijs: ga ze na.',
         },
         {
           q: '4DX is een methode om één verbetering naast het gewone werk te halen. Een klant vraagt of bewezen is dat ze werkt. Wat hoort in een eerlijk antwoord? Kies alle juiste antwoorden.',
           kind: 'all',
-          options: ['De verhalen van de uitgever beslissen de zaak', 'Sommige gewoontes zijn onderzocht', 'De hele methode mist gecontroleerde toetsen', 'Zonder studie kan het niet werken', 'Een kleine proef hier zegt meer dan de folder'],
-          answers: ['Sommige gewoontes zijn onderzocht', 'De hele methode mist gecontroleerde toetsen', 'Een kleine proef hier zegt meer dan de folder'],
+          options: ['De verhalen van de uitgever beslissen de zaak', 'Sommige gewoontes zijn onderzocht', 'De hele methode mist gecontroleerde toetsen', 'Zonder studie kan het niet werken', 'Een kleine proef bij de klant zegt meer dan een folder'],
+          answers: ['Sommige gewoontes zijn onderzocht', 'De hele methode mist gecontroleerde toetsen', 'Een kleine proef bij de klant zegt meer dan een folder'],
           why: 'Een eigen proef geeft informatie zonder veel te bewijzen. Verhalen van de verkoper beslissen niets, en een ontbrekende studie bewijst geen mislukking.',
         },
         {

@@ -118,7 +118,7 @@ export default {
         quote: 'Spreek af wanneer je overschakelt, bijvoorbeeld als de beste aanpak is gekozen.'
       },
       kind: 'order',
-      q: 'Een ploeg moet sneller leren omstellen en niemand weet nog hoe. Er komt eerst een doel om manieren te leren, later een doel op de omsteltijd. Zet de stappen in de juiste volgorde.',
+      q: 'Een ploeg moet leren sneller om te stellen en niemand weet nog hoe. Zet de stappen van begin tot eind in volgorde.',
       items: [
         'Een leerdoel stellen: manieren zoeken om korter om te stellen',
         'De gevonden manieren in het werk uitproberen',
@@ -232,12 +232,12 @@ export default {
       },
       q: 'In een wasserij kan iedereen zeggen waarom het sorteren om tien uur moet starten: dan krijgen de afdelingen op tijd linnen. Hoe dat starten om tien uur gaat lukken, weet niemand. Wat ontbreekt?',
       options: [
-        'Een doel of actie een niveau lager: hoe het sorteren op tijd start',
+        'Een doel of actie een niveau lager, voor de ploeg die sorteert',
         'Een reden een niveau hoger: wat de afdelingen eraan hebben',
         'Een streefwaarde: het tijdstip waarop het sorteren moet beginnen',
         'Zicht op de bijdrage: mensen weten niet waarvoor ze sorteren'
       ],
-      answer: 'Een doel of actie een niveau lager: hoe het sorteren op tijd start',
+      answer: 'Een doel of actie een niveau lager, voor de ploeg die sorteert',
       why: 'Een doel heeft twee kanten: waarom je het doet, en hoe je er komt. Het waarom kunnen ze hier zeggen en het tijdstip is bekend. Er is geen doel of actie die zorgt dat het sorteren om tien uur ook echt start.'
     },
     {
@@ -444,7 +444,7 @@ export default {
       options: [
         'De brede term houden, zodat beide managers erachter staan',
         'Samen afspreken dat beide lezingen een eigen route worden',
-        'Samen een percentage met een datum als doelzin kiezen',
+        'Samen de woorden vervangen door een percentage met een datum',
         'Samen afspreken wat “betrouwbaar” hier betekent'
       ],
       answer: 'Samen afspreken wat “betrouwbaar” hier betekent',
@@ -781,9 +781,9 @@ export default {
         'De namen van wie in de vorige maand een late order had',
         'De volledige lijst met openstaande acties van het team',
         'De doelen van de andere teams in de fabriek ter vergelijking',
-        'De cijfers over wat het team deze week zelf kan doen'
+        'Een telling van wat het team deze week zelf doet'
       ],
-      answer: 'De cijfers over wat het team deze week zelf kan doen',
+      answer: 'Een telling van wat het team deze week zelf doet',
       why: 'Het bord toont ook de voorlopende cijfers: wat het team deze week doet en wat het resultaat voorspelt. Alleen het aantal late orders zegt wat al gebeurd is, niet of je wint of wat je nu kunt doen. Namen, actielijsten en andere teams helpen daarbij niet.'
     },
     {
@@ -836,7 +836,7 @@ export default {
         quote: 'vond dat voortgang volgen helpt doelen te halen, meer als die werd genoteerd of openbaar gemaakt'
       },
       kind: 'all',
-      q: 'Een klant wil 4DX, een methode om één doel te halen, inkorten. Welke gewoontes houd je vast op grond van onderzoek naar doelen en voortgang? Kies alle juiste antwoorden.',
+      q: 'Een klant wil 4DX, een methode om één doel te halen, inkorten. Welke gewoontes behoud je op grond van onderzoek naar doelen en voortgang? Kies alle juiste antwoorden.',
       options: [
         'Een maandelijkse vergelijking van de scores per persoon in het team',
         'Een sessie van hooguit twintig minuten',

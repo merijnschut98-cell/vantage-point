@@ -102,7 +102,7 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'In een jaarplan op één pagina (OGSM) is een Strategy een gekozen route: je doet dit en niet iets anders. Welke regel is er zo een?',
+          q: 'In een jaarplan op één pagina (OGSM) kiest een Strategy de route naar het doel. Welke regel is zo’n keuze?',
           options: ['Zorgen dat we aan onze klanten goede kwaliteit leveren', 'Orders op tijd van 82% naar 92% brengen voor december', 'Winnen met betrouwbaar leveren, niet met lagere prijs', 'Op maandagochtend om acht uur het planningsoverleg houden'],
           answer: 'Winnen met betrouwbaar leveren, niet met lagere prijs',
           why: 'Ze kiest de ene route boven een andere die een verstandig bedrijf ook zou kunnen nemen.',
@@ -138,7 +138,7 @@ export default {
         {
           q: 'OGSM is een jaarplan op één pagina: eerst het doel in woorden (O), dan de cijfers (G), de gekozen routes (S) en de acties (M). Zet de regels in die volgorde.',
           kind: 'order',
-          items: ['De leverancier zijn die klanten vertrouwen', 'Orders op tijd van 82% naar 92% voor december', 'Twee machines stabiel krijgen voor een derde', 'Onderhoudsleider pakt voor maart de grootste storing aan'],
+          items: ['De leverancier zijn die klanten vertrouwen', 'Orders op tijd van 82% naar 92% voor december', 'Twee machines stabiel krijgen vóór er een derde bij komt', 'Onderhoudsleider pakt voor maart de grootste storing aan'],
           why: 'Richting, bewijs, route en dan wie handelt.',
         },
       ],

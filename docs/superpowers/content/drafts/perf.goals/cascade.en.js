@@ -605,12 +605,12 @@ export default {
           why: 'Neither side can give up its own number alone. The level above can order the goals or set a floor.',
         },
         {
-          q: 'A client says: “Research proves that breaking goals down to teams works, 68 out of 70 studies.” Those studies were about managing by objectives (MBO). What is the best reply?',
+          q: 'A client says: “Research proves that breaking goals down to teams works, 68 out of 70 studies.” You know that research. What is the best reply?',
           kind: 'best',
-          options: ['“That settles it, so we can roll the cascade out this month.”', '“It was MBO; gains were larger where the top was committed.”', '“That research is rather old, so we can simply ignore its result.”', '“Deming showed that goals do harm, so drop the cascade.”'],
-          answer: '“It was MBO; gains were larger where the top was committed.”',
+          options: ['“That settles it, so we can roll the cascade out this month.”', '“That was about managing by goals; a committed top gained more.”', '“That research is rather old, so we can simply ignore its result.”', '“Deming showed that goals do harm, so drop the cascade.”'],
+          answer: '“That was about managing by goals; a committed top gained more.”',
           close: '“That research is rather old, so we can simply ignore its result.”',
-          why: 'It says what was studied and what went with larger gains, without claiming cause. Age is a fair caution, but no reason to throw the finding away.',
+          why: 'The studies were about managing by objectives (MBO). It says what was studied and what went with larger gains, without claiming cause. Age is a fair caution, but no reason to throw the finding away.',
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
@@ -643,7 +643,7 @@ export default {
         {
           q: 'Group head office imposes a target on a plant that is “not for discussion”. You are going to translate it with the teams. Put the steps in order.',
           kind: 'order',
-          items: ['Say which part is fixed and which is open', 'Set what is open against neighbouring departments’ goals', 'Go back and forth on means to resolve the clashes', 'Report upwards what still cannot be done, with options'],
+          items: ['Say which part is fixed and which is open', 'Compare the open part with neighbouring departments’ goals', 'Go back and forth on means to resolve the clashes', 'Report upwards what still cannot be done, with options'],
           why: 'First be honest about the room there is, then look for clashes, then work on the means, and bring back what does not fit.',
         },
       ],

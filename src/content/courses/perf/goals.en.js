@@ -809,7 +809,7 @@ export default {
    "said": "What you hear in projects: “Fine, ninety percent. By what method?”",
    "recall": [
     {
-     "q": "A team delivers 85% of orders on time; the target is 95%. With most late orders the material was not yet at the machine when work had already started. What still helps in three months?",
+     "q": "A team delivers 85% of orders on time; the target is 95%. With most late orders the work stood still halfway because material was missing. Which measure still helps in three months?",
      "options": [
       "Put on an extra shift until the late orders are gone",
       "Keep giving priority to the orders that are nearly late",
@@ -1775,17 +1775,17 @@ export default {
      "why": "Neither side can give up its own number alone. The level above can order the goals or set a floor."
     },
     {
-     "q": "A client says: “Research proves that breaking goals down to teams works, 68 out of 70 studies.” Those studies were about managing by objectives (MBO). What is the best reply?",
+     "q": "A client says: “Research proves that breaking goals down to teams works, 68 out of 70 studies.” You know that research. What is the best reply?",
      "kind": "best",
      "options": [
       "“That settles it, so we can roll the cascade out this month.”",
-      "“It was MBO; gains were larger where the top was committed.”",
+      "“That was about managing by goals; a committed top gained more.”",
       "“That research is rather old, so we can simply ignore its result.”",
       "“Deming showed that goals do harm, so drop the cascade.”"
      ],
-     "answer": "“It was MBO; gains were larger where the top was committed.”",
+     "answer": "“That was about managing by goals; a committed top gained more.”",
      "close": "“That research is rather old, so we can simply ignore its result.”",
-     "why": "It says what was studied and what went with larger gains, without claiming cause. Age is a fair caution, but no reason to throw the finding away."
+     "why": "The studies were about managing by objectives (MBO). It says what was studied and what went with larger gains, without claiming cause. Age is a fair caution, but no reason to throw the finding away."
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
@@ -1844,7 +1844,7 @@ export default {
      "kind": "order",
      "items": [
       "Say which part is fixed and which is open",
-      "Set what is open against neighbouring departments’ goals",
+      "Compare the open part with neighbouring departments’ goals",
       "Go back and forth on means to resolve the clashes",
       "Report upwards what still cannot be done, with options"
      ],
@@ -2014,7 +2014,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "On a year plan on one page (OGSM), a Strategy is a chosen route: you do this and not something else. Which line is one?",
+     "q": "On a year plan on one page (OGSM), a Strategy picks the route to the aim. Which line is such a choice?",
      "options": [
       "Make sure that we deliver good quality to our customers",
       "Raise orders on time from 82% to 92% by next December",
@@ -3084,7 +3084,7 @@ export default {
      "why": "A direction in words, a measured outcome, and something you do to get there."
     },
     {
-     "q": "Goals with measurable results (OKRs) have a history: Drucker, Intel, Google and a book. Put these events in the order in which they happened.",
+     "q": "Goals with measurable results (OKRs) were not invented in one go. Put these events in the order in which they happened.",
      "kind": "order",
      "items": [
       "Drucker writes about management by objectives",
@@ -3540,7 +3540,7 @@ export default {
      "q": "A result is “committed”: it must be met this quarter. Which signs say it is still being treated as an optional stretch? Select all that apply.",
      "kind": "all",
      "options": [
-      "It was labelled before the quarter began",
+      "It was called committed before the quarter began",
       "No people or time were planned for it",
       "The team reports on it weekly",
       "No other work was moved to make room",
@@ -3726,13 +3726,13 @@ export default {
       "Because teams then hide their scores from management",
       "Because missing a goal stings without money too",
       "Because scores cannot be checked once pay is left out",
-      "Because gaming sits mainly with the committed key results"
+      "Because people mostly game the results that must be met"
      ],
      "answer": "Because missing a goal stings without money too",
-     "why": "Lab work found overstating near a missed goal with and without a reward. Pay is one pressure among several."
+     "why": "Lab work found that people just short of a goal overstate more often, with and without a reward. Pay is one pressure among several."
     },
     {
-     "q": "You advise against linking pay to the scores of quarterly goals. A manager says: “Then those goals may never be mentioned in an appraisal talk.” What is the best reply?",
+     "q": "A manager says: “Quarterly goals with a score must never be mentioned in an appraisal talk.” What is the best reply?",
      "kind": "best",
      "options": [
       "“Right, goals do not belong in that talk.”",
@@ -3980,7 +3980,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "4DX asks for a “wildly important goal”: the one goal above the rest, with a start, an end and a date. Which line is best written?",
+     "q": "4DX asks for a “wildly important goal”: the one goal that gets priority over the rest. Which line is best written as one?",
      "kind": "best",
      "options": [
       "Deliver much better than we did last year",
@@ -4060,7 +4060,7 @@ export default {
      "why": "Their rule is that no team works on more than two WIGs at the same time."
     },
     {
-     "q": "4DX has four disciplines: habits with which a team reaches one goal. The book runs from choosing the goal to keeping it going. Put them in that order.",
+     "q": "4DX has four disciplines: habits with which a team reaches one goal. Put them in the order of the book.",
      "kind": "order",
      "items": [
       "Focus on the most important goal",
@@ -4493,12 +4493,12 @@ export default {
       "The cause of the gap is unknown",
       "The goal has a start level and a date",
       "Another department holds the levers",
-      "Nobody has ever used the new method"
+      "The way of working it needs is new to everyone"
      ],
      "answers": [
       "The cause of the gap is unknown",
       "Another department holds the levers",
-      "Nobody has ever used the new method"
+      "The way of working it needs is new to everyone"
      ],
      "why": "A daily meeting and a clear goal help rather than hinder."
     },
@@ -4508,7 +4508,7 @@ export default {
      "pairs": [
       [
        "The daily meeting already follows the goal well",
-       "Add just a weekly promise"
+       "Set up nothing new, just make a promise each week"
       ],
       [
        "As its big leap the plant wants a much shorter lead time",
@@ -4516,7 +4516,7 @@ export default {
       ],
       [
        "So far leaders write every goal for every crew",
-       "Leaders set the top goal, crews the rest; leaders may reject it"
+       "Leaders set only the top goal and may say no to a crew’s goal"
       ],
       [
        "The morning meeting keeps running over",
@@ -4694,7 +4694,7 @@ export default {
      "q": "In a weekly team meeting everyone promises what they will do that week. A member reports that their promise was not kept. What is the best first reaction of the leader?",
      "kind": "best",
      "options": [
-      "“Who else was supposed to make very sure that this happened?”",
+      "“Who else should have seen to it that this got done this week?”",
       "“Something must have blocked it; what would make this week work?”",
       "“No problem, promises are just a guide.”",
       "“I will note it down for your next performance review.”"
@@ -4763,13 +4763,13 @@ export default {
      "options": [
       "Goals are set at what is sure to succeed",
       "A team reports red and explains why",
-      "Updates arrive after the bad week",
+      "Teams hand in figures only once a bad week is over",
       "A team changes the weekly action that it counts",
       "Nobody asks for help in sessions"
      ],
      "answers": [
       "Goals are set at what is sure to succeed",
-      "Updates arrive after the bad week",
+      "Teams hand in figures only once a bad week is over",
       "Nobody asks for help in sessions"
      ],
      "why": "Open red and a changed bet show a team that dares to use its board. The other three are signals, not proof: check them."
@@ -4782,12 +4782,12 @@ export default {
       "Some habits have research behind them",
       "The whole method lacks controlled tests",
       "No study means it cannot work",
-      "A small trial here tells us more than the brochure"
+      "A small trial at the client says more than a brochure"
      ],
      "answers": [
       "Some habits have research behind them",
       "The whole method lacks controlled tests",
-      "A small trial here tells us more than the brochure"
+      "A small trial at the client says more than a brochure"
      ],
      "why": "A local trial informs without proving much. Seller cases settle nothing, and a missing study is not proof of failure."
     },
