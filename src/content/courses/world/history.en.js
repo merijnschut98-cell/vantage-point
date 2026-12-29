@@ -29,6 +29,7 @@ export default {
         {
           id: 'bend',
           title: 'The bend',
+          model: { id: 'world.history.takeoff.bend', after: 0 },
           teach: [
             'Britain came first. In the most used reconstruction, an estimate made afterwards, income per person was about 2,400 dollars a year around 1700, 4,300 around 1850 and 7,600 around 1900 (dollars of 2011). That is more than three times as much in two hundred years.\n\nThe bend is less sharp than a chart suggests: growth there began around 1650. The older the figure, the rougher the estimate.',
           ],
@@ -178,6 +179,7 @@ export default {
         {
           id: 'pay',
           title: 'When a machine pays',
+          model: { id: 'world.history.factory.pay', after: 0 },
           teach: [
             'According to the economic historian Robert Allen, machines came first where labour was dear and energy cheap. In England wages were high and there was plenty of coal. Allen’s answer is one of four; the others are in the next lesson.',
             'The Indian Romesh Dutt, a former official in British India, wrote in 1904 that cheap British cloth gave Indians cheaper clothing, but that millions of weavers became farm labourers, because no new industry took the place of the old one. He blames a British policy that held back India’s industry.',
@@ -223,6 +225,7 @@ export default {
         {
           id: 'wait',
           title: 'When workers noticed',
+          model: { id: 'world.history.factory.wait', after: 0 },
           teach: [
             'Making more per person did not at first mean higher pay. According to the textbook CORE, the pay of craftsmen in London stayed flat from about 1750. Only somewhere between 1830 and 1850 did it clearly start to rise. That is eighty to a hundred years: three or four generations.\n\nBy then factories needed more people and child labour was limited. Later workers got the vote and trade unions, and a bigger slice of the pie.',
           ],
@@ -392,6 +395,7 @@ export default {
         {
           id: 'colony',
           title: 'Coal and colonies',
+          model: { id: 'world.history.whyeurope.colony', after: 0 },
           teach: [
             'Kenneth Pomeranz, historian: Britain had plenty of coal, and its colonies in the Americas supplied food for the workers, above all sugar. That sugar was made by enslaved people from Africa.\n\nWhat stays open, and this is our own point: Spain and Portugal had colonies much earlier, yet did not industrialise first.',
           ],
@@ -419,6 +423,7 @@ export default {
         {
           id: 'catch',
           title: 'Catching up',
+          model: { id: 'world.history.whyeurope.catch', after: 0 },
           teach: [
             'Japan began to grow fast after 1870, China and India much later. “China is only returning to its old place” has something true in it: the gap with Europe was small for a long time.\n\nBut the sentence does not say what “place” means: the total, a ranking, or income per person? Around 2022 China stood at about 19,200 dollars per person, Britain at 38,400.',
           ],
@@ -552,6 +557,7 @@ export default {
         {
           id: 'slide',
           title: 'The slide since the year 1000',
+          model: { id: 'world.history.count.slide', after: 0 },
           teach: [
             'A slide with “GDP since the year 1000” looks solid. Ask three questions: whose reconstruction is it, which area is counted, and how many real data points lie behind it?\n\nFor old years the line between two points is often an assumption by its maker.',
           ],
@@ -582,6 +588,7 @@ export default {
         {
           id: 'head',
           title: 'Per person',
+          model: { id: 'world.history.count.head', after: 0 },
           teach: [
             'Count three: per inhabitant, in tonnes of CO2 a year (2025, as of December 2026). United States 14.5, China 8.8, the Netherlands 6.3, the EU 5.4, India 2.2, world 4.7.\n\nWhich count should decide who pays is a political choice. This lesson does not decide it.',
             'At the climate summit of 2021 the Indian prime minister said that India has 17 percent of the world’s population and only 5 percent of the responsibility for emissions. He spoke for a country that takes part in the negotiations itself. In the count added up since 1750, India’s share is just under 4 percent.',
@@ -593,6 +600,7 @@ export default {
         {
           id: 'added',
           title: 'On top, not instead',
+          model: { id: 'world.history.count.added', after: 'example' },
           teach: [
             'A terawatt-hour (TWh) is a billion kilowatt-hours. Coal: about 97 TWh in 1800, 5,700 in 1900 and 46,100 in 2025, the highest of the series. Wood and other old fuels: about 5,600 in 1800 and 11,100 now (a rough estimate).\n\nSo far the new source has mostly come on top of the old ones.',
           ],
@@ -609,6 +617,7 @@ export default {
         {
           id: 'pace',
           title: 'How fast can it go',
+          model: { id: 'world.history.count.pace', after: 1 },
           teach: [
             'The French historian Fressoz says old energy sources never went away: they stayed in use beside the new ones. So he finds “transition” a misleading word.\n\nThe historian Tooze praises his book, but finds that it stops too early, in the early 1990s, and looks mainly at the West. According to him the biggest change is now happening in Asia.',
             'The energy scholar Smil wrote in 2020 that the change will be gradual and long, because of the sheer size of what must be replaced.\n\nHe wrote about the whole world. It says little about what one company can do.',

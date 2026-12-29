@@ -29,6 +29,7 @@ export default {
         {
           id: 'bend',
           title: 'De knik',
+          model: { id: 'world.history.takeoff.bend', after: 0 },
           teach: [
             'Groot-Brittannië was het eerst. In de meest gebruikte reconstructie, een schatting achteraf, was het inkomen per persoon ongeveer 2.400 dollar rond 1700, 4.300 rond 1850 en 7.600 rond 1900 (dollars van 2011). Dat is ruim drie keer zoveel in tweehonderd jaar.\n\nDe knik is minder scherp dan een grafiek doet denken: de groei begon daar al rond 1650. Hoe ouder het cijfer, hoe ruwer de schatting.',
           ],
@@ -179,6 +180,7 @@ export default {
         {
           id: 'pay',
           title: 'Wanneer loont een machine',
+          model: { id: 'world.history.factory.pay', after: 0 },
           teach: [
             'Volgens de economisch historicus Robert Allen kwamen machines eerst waar arbeid duur was en energie goedkoop. In Engeland waren de lonen hoog en lag er veel steenkool. Allens antwoord is een van vier; de andere komen in de volgende les.',
             'De Indiër Romesh Dutt, oud-bestuurder in Brits-Indië, schreef in 1904: door goedkope Britse stof kregen Indiërs goedkopere kleding, maar miljoenen wevers werden landarbeider, want er kwam geen nieuwe nijverheid voor in de plaats. Hij wijt dat aan een Brits beleid dat India’s nijverheid terugdrong.',
@@ -224,6 +226,7 @@ export default {
         {
           id: 'wait',
           title: 'Wanneer werkenden het merkten',
+          model: { id: 'world.history.factory.wait', after: 0 },
           teach: [
             'Meer maken per persoon betekende eerst niet meer loon. Volgens het lesboek CORE bleef het loon van vaklieden in Londen vlak vanaf ongeveer 1750. Pas ergens tussen 1830 en 1850 ging het duidelijk omhoog. Dat is tachtig tot honderd jaar: drie of vier generaties.\n\nToen vroegen fabrieken meer mensen en werd kinderarbeid beperkt. Later kregen werkenden stemrecht en vakbonden, en een groter stuk van de koek.',
           ],
@@ -394,6 +397,7 @@ export default {
         {
           id: 'colony',
           title: 'Kolen en koloniën',
+          model: { id: 'world.history.whyeurope.colony', after: 0 },
           teach: [
             'Kenneth Pomeranz, historicus: Groot-Brittannië had veel steenkool, en zijn koloniën in Amerika leverden eten voor de arbeiders, vooral suiker. Die suiker werd gemaakt door tot slaaf gemaakte mensen uit Afrika.\n\nWat blijft open, en dat bedenken wij zelf: Spanje en Portugal hadden al veel eerder koloniën, maar industrialiseerden niet eerst.',
           ],
@@ -421,6 +425,7 @@ export default {
         {
           id: 'catch',
           title: 'Inhalen',
+          model: { id: 'world.history.whyeurope.catch', after: 0 },
           teach: [
             'Japan ging na 1870 snel groeien, China en India veel later. “China keert alleen terug naar zijn oude plek” bevat iets waars: het gat met Europa was lang klein.\n\nMaar de zin zegt niet wat “plek” betekent: het totaal, een rangorde, of het inkomen per persoon? Rond 2022 zat China per persoon op ongeveer 19.200 dollar, Groot-Brittannië op 38.400.',
           ],
@@ -553,6 +558,7 @@ export default {
         {
           id: 'slide',
           title: 'De dia sinds het jaar 1000',
+          model: { id: 'world.history.count.slide', after: 0 },
           teach: [
             'Een dia met “bbp sinds het jaar 1000” ziet er stevig uit. Stel drie vragen: wiens reconstructie is het, welk gebied wordt geteld, en hoeveel echte meetpunten zitten erachter?\n\nBij oude jaren is de lijn tussen twee punten vaak een aanname van de maker.',
           ],
@@ -583,6 +589,7 @@ export default {
         {
           id: 'head',
           title: 'Per persoon',
+          model: { id: 'world.history.count.head', after: 0 },
           teach: [
             'Telling drie: per inwoner, in ton CO2 per jaar (2025, stand december 2026). Verenigde Staten 14,5, China 8,8, Nederland 6,3, de EU 5,4, India 2,2, wereld 4,7.\n\nWelke telling moet beslissen wie betaalt, is een politieke keuze. Deze les beslist dat niet.',
             'De Indiase premier zei op de klimaattop van 2021 dat India 17 procent van de wereldbevolking heeft, en maar 5 procent van de verantwoordelijkheid voor de uitstoot. Hij sprak namens een land dat zelf meeonderhandelt. In de telling van deze les, opgeteld sinds 1750, is het aandeel van India net geen 4 procent.',
@@ -594,6 +601,7 @@ export default {
         {
           id: 'added',
           title: 'Bovenop, niet in plaats van',
+          model: { id: 'world.history.count.added', after: 'example' },
           teach: [
             'Een terawattuur (TWh) is een miljard kilowattuur. Steenkool: ongeveer 97 TWh in 1800, 5.700 in 1900 en 46.100 in 2025, het hoogste van de reeks. Hout en andere oude brandstoffen: ongeveer 5.600 in 1800 en 11.100 nu (een grove schatting).\n\nTot nu toe kwam de nieuwe bron vooral bovenop de oude.',
           ],
@@ -610,6 +618,7 @@ export default {
         {
           id: 'pace',
           title: 'Hoe snel kan het',
+          model: { id: 'world.history.count.pace', after: 1 },
           teach: [
             'De Franse historicus Fressoz zegt dat oude energiebronnen nooit verdwenen: ze bleven in gebruik naast de nieuwe. Daarom vindt hij “transitie” een misleidend woord.\n\nDe historicus Tooze prijst zijn boek, maar vindt dat het te vroeg stopt, begin jaren negentig, en vooral naar het Westen kijkt. Volgens hem gebeurt de grootste verandering nu juist in Azië.',
             'De energiewetenschapper Smil schreef in 2020 dat de overgang geleidelijk en lang zal duren, door de enorme omvang van wat vervangen moet worden.\n\nHij schreef over de hele wereld. Over wat één bedrijf kan doen, zegt dat weinig.',
