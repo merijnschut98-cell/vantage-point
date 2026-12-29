@@ -176,7 +176,7 @@ export default {
           hint: 'Work out what each owner saves with the machine.',
           options: ['The French one: with more people it is easier to run it', 'Both at once: a better machine is worth it everywhere right away', 'The English one: the English simply liked new things more then', 'The English one: where work is dear, the machine saves more money'],
           answer: 'The English one: where work is dear, the machine saves more money',
-          why: 'A machine that takes over work pays more where that work costs a lot. In the economic historian Robert Allen’s sums, workers in England became ever dearer compared with machines; in France they did not.',
+          why: 'A machine that takes over work pays more where that work costs a lot. In the figures of the economic historian Robert Allen, workers in England became ever dearer compared with machines; in France they did not.',
         },
       ],
       parts: [
@@ -271,14 +271,14 @@ export default {
         },
         {
           q: 'At Regout’s glass works in Maastricht the furnaces burned day and night and two shifts of twelve hours ran. What did that mean for the children who worked there?',
-          hint: 'What has to happen when one shift takes over from the other?',
+          hint: 'Work out how long two shifts are busy together.',
           options: ['They worked only by day and never in the evening', 'They worked every other week, so they could sleep', 'They had to start work in the middle of the night too', 'They worked at home, as the factory was too dangerous'],
           answer: 'They had to start work in the middle of the night too',
           why: 'With two twelve-hour shifts there is always a changeover at night. Children aged eight to ten walked to the factory half asleep around midnight.',
         },
         {
           q: 'The Kinderwetje of 1874 banned factory work for children under twelve. Yet young children still worked in factories afterwards. Which cause fits?',
-          hint: 'Who had to check whether the factories kept the rule?',
+          hint: 'For each option ask: could a factory simply go on hiring children?',
           options: ['Hardly anyone checked whether factories kept to it', 'The law covered only children who worked on farms', 'The law was to start only after compulsory school in 1901', 'Parents could decide whether the law applied to their child'],
           answer: 'Hardly anyone checked whether factories kept to it',
           why: 'No inspection had been arranged, and farm work was not covered. A labour inspectorate and compulsory schooling came later. The law was a first step, not the end.',

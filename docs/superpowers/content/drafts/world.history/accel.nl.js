@@ -176,7 +176,7 @@ export default {
           hint: 'Reken uit wat elke fabrikant met de machine bespaart.',
           options: ['De Franse: met meer mensen lukt het beter om haar te bedienen', 'Allebei tegelijk: een betere machine is overal meteen de moeite', 'De Engelse: Engelsen hielden toen gewoon meer van nieuwigheden', 'De Engelse: bij duur werk bespaart de machine meer geld'],
           answer: 'De Engelse: bij duur werk bespaart de machine meer geld',
-          why: 'Een machine die werk overneemt, levert meer op waar dat werk duur is. In het rekenvoorbeeld van de economisch historicus Robert Allen werden werkenden in Engeland steeds duurder vergeleken met machines, in Frankrijk niet.',
+          why: 'Een machine die werk overneemt, levert meer op waar dat werk duur is. Volgens cijfers bij de economisch historicus Robert Allen werden werkenden in Engeland steeds duurder vergeleken met machines, in Frankrijk niet.',
         },
       ],
       parts: [
@@ -271,14 +271,14 @@ export default {
         },
         {
           q: 'In de glasfabriek van Regout in Maastricht brandden de ovens dag en nacht en draaiden twee ploegen van twaalf uur. Wat betekende dat voor kinderen die er werkten?',
-          hint: 'Wat moet er gebeuren als de ene ploeg de andere afwisselt?',
+          hint: 'Reken uit hoe lang twee ploegen samen bezig zijn.',
           options: ['Zij werkten alleen overdag en ’s avonds nooit', 'Zij werkten om de week, zodat ze konden slapen', 'Zij moesten ook midden in de nacht aan het werk', 'Zij werkten thuis, omdat de fabriek te gevaarlijk was'],
           answer: 'Zij moesten ook midden in de nacht aan het werk',
           why: 'Met twee ploegen van twaalf uur is er altijd een wissel in de nacht. Kinderen van acht tot tien jaar liepen rond middernacht half in slaap naar de fabriek.',
         },
         {
           q: 'Het Kinderwetje van 1874 verbood fabriekswerk voor kinderen tot twaalf jaar. Toch werkten er daarna nog jonge kinderen in fabrieken. Welke oorzaak past daarbij?',
-          hint: 'Wie moest er nagaan of de fabrieken zich aan de regel hielden?',
+          hint: 'Vraag bij elke optie: kon een fabriek dan gewoon kinderen blijven aannemen?',
           options: ['Er was nauwelijks toezicht of fabrieken zich eraan hielden', 'De wet gold alleen voor kinderen die op het land werkten', 'De wet zou pas ingaan na de leerplicht van 1901', 'Ouders mochten zelf beslissen of de wet voor hun kind gold'],
           answer: 'Er was nauwelijks toezicht of fabrieken zich eraan hielden',
           why: 'Toezicht was niet geregeld, en werk op het land viel er niet onder. Later kwamen er een arbeidsinspectie en de leerplicht. De wet was een eerste stap, geen eindpunt.',
