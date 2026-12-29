@@ -401,7 +401,8 @@ test('the go-live case has a card with two roads in its review: the front what h
   const face = (side) => card.querySelector(`.fc-${side}`);
   const has = (el, road) => [road.title, road.cost, ...roads.when, ...road.then].every((x) => el.textContent.includes(x));
   assert.ok(has(face('front'), roads.went), 'the front: what happened');
-  assert.ok(!card.textContent.includes(roads.other.title));
+  assert.ok(face('front').textContent.includes(roads.other.title), 'the front says what the other side holds');
+  assert.ok(!card.textContent.includes(roads.other.cost), 'but does not tell it yet');
   assert.ok(!face('front').textContent.includes(roads.note), 'what happened is not called a likely course');
   face('front').querySelector('.answer-turn').click();
   await tick();

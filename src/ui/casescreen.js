@@ -283,11 +283,11 @@ export function renderCase(app, params, root) {
       const { roads } = reviewOf(c, run);
       const face = (road, cls, note) => h('div', { class: `fc-face ${cls}` },
         h('h2', { class: 'case-head fc-title', tabindex: '-1' }, road.title),
-        note ? h('p', { class: 'muted small' }, note) : null, // only the road not taken is a guess
+        note ? h('p', { class: 'muted small' }, note) : null, // front: what the other side holds; back: that it is a guess
         roads.when.map((when, k) => h('div', {}, h('h3', { class: 'case-sub' }, when), h('p', {}, road.then[k]))),
         h('p', { class: 'case-road-cost' }, road.cost));
       const host = h('div', { class: 'fc' });
-      twoSides(t, { host, near: els[kinds.indexOf('roads')], turnable: true, front: face(roads.went, 'fc-front'), back: () => face(roads.other, 'fc-back', roads.note) });
+      twoSides(t, { host, near: els[kinds.indexOf('roads')], turnable: true, front: face(roads.went, 'fc-front', t('caseOtherRoad', roads.other.title)), back: () => face(roads.other, 'fc-back', roads.note) });
       return [host];
     }
     function afterCard() {
