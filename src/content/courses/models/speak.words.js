@@ -72,7 +72,7 @@ export default {
       [L('Voorbehoud bij cijfers', 'Caveat on your figures'), L('Hoe stevig je getal is, bijvoorbeeld op hoeveel metingen het berust.', 'How solid your number is, for example how many measurements it rests on.')],
       [L('De rest', 'The rest'), L('Wat de ander niet helpt kiezen of doen, mag weg.', 'Whatever does not help them choose or act can go.')],
     ],
-    work: L('“Bij pers 3 staat het hek los, daar gaat nu niemand heen. Mag ik een monteur bestellen? De stilstand telde ik twee dagen.”', '“The guard at press 3 is loose, so nobody goes there now. May I order a fitter? I counted the downtime over two days.”'),
+    work: L('“Bij dock 2 ligt olie op de vloer, rij daar niet. Mag ik vandaag de lekbak laten vervangen? Hoe vaak hij lekt, heb ik maar twee keer gezien.”', '“There is oil on the floor at dock 2, don’t drive there. May I have the drip tray replaced today? I have only seen it leak twice.”'),
   },
 
   'speak.words.nuance.name': {
@@ -105,7 +105,7 @@ export default {
       [L('Wie', 'Who'), L('Een naam, zodat iemand weet dat het over hem gaat.', 'A name, so someone knows it is about them.')],
       [L('Wat', 'What'), L('Iets wat de ander kan doen.', 'Something the other person can do.')],
       [L('Wanneer', 'When'), L('Een dag en een tijd.', 'A day and a time.')],
-      [L('Alle drie', 'All three'), L('Het klinkt even vriendelijk. Maar mist er een, dan blijft het liggen.', 'It sounds just as friendly. But miss one and it stays put.')],
+      [L('Alle drie', 'All three'), L('Mist er een, dan blijft het liggen, ook als je verzoek vriendelijk klinkt.', 'Miss one and it stays put, even if your request sounds friendly.')],
     ],
     work: L('Niet: “We moeten de sleutelkast eens opruimen.” Wel: “Ali, ruim jij de sleutelkast op voor woensdag vijf uur?”', 'Not: “We should tidy up the key cabinet some time.” But: “Ali, will you tidy the key cabinet before Wednesday at five?”'),
   },
@@ -122,7 +122,7 @@ export default {
       [L('Niet', 'Not'), L('Zeg duidelijk dat je het niet doet. “Dat wordt lastig” klinkt als misschien.', 'Say clearly that you will not do it. “That’ll be tricky” sounds like maybe.')],
       [L('Eén reden', 'One reason'), L('Hooguit één reden. Meer hoeft niet.', 'One reason at most. No more is needed.')],
     ],
-    work: L('“Aardig dat je aan mij denkt. Ik doe de kantine niet, want dinsdagavond heb ik training.”', '“Kind of you to think of me. I’m not doing the canteen, because I have training on Tuesday evening.”'),
+    work: L('“Aardig dat je aan mij denkt. Ik draai geen kantinedienst, want dinsdagavond heb ik training.”', '“Kind of you to think of me. I’m not doing canteen duty, because I have training on Tuesday evening.”'),
   },
 
   'speak.words.hold.repeat': {
@@ -164,7 +164,7 @@ export default {
       [L('Ruil', 'Trade'), L('Er kan iets anders schuiven of vervallen, zodat dit wel past.', 'Something else can move or go, so that this fits.')],
       [L('Pas aan', 'Change your answer'), L('Een feit dat je reden onderuit haalt, of je plan.', 'A fact that undoes your reason, or your plan.')],
     ],
-    work: L('Je zei nee tegen een extra overleg. Dan blijkt het vervallen rapport je ochtend vrij te maken. Nieuw feit: je komt toch.', 'You said no to an extra meeting. Then a cancelled report turns out to free your morning. New fact: you come after all.'),
+    work: L('Je zei nee tegen een extra overleg, omdat je een rapport moest afmaken. Dan hoor je dat het rapport niet meer nodig is. Nieuw feit: je komt toch.', 'You said no to an extra meeting because you had a report to finish. Then you hear the report is no longer needed. New fact: you come after all.'),
   },
 
   'speak.words.rank.friend': {
@@ -183,7 +183,7 @@ export default {
       [L('Tijd', 'Time'), L('Op tijd, zodat hij het niet als laatste hoort.', 'In good time, so they are not the last to hear.')],
       [L('Toon', 'Tone'), L('Hoe je hem aanspreekt: als captain en als maat.', 'How you speak to him: as captain and as mate.')],
     ],
-    work: L('Je vriendin Noor keept niet meer in het eerste. Na de training vraag je haar even apart en zegt dat in je eerste zin.', 'Your friend Noor is no longer the first team’s keeper. After training you take her aside and say so in your first sentence.'),
+    work: L('Je leidt de werkgroep en het idee van je vriendin Noor valt af. Vóór het overleg loop je even bij haar langs en zegt dat in je eerste zin.', 'You lead the working group and your friend Noor’s idea is dropped. Before the meeting you drop by and say so in your first sentence.'),
   },
 
   'speak.words.spot.kinds': {
@@ -202,7 +202,7 @@ export default {
       [L('Aanhangvraag', 'Tag question'), L('“toch?” of “of niet?” achter je eigen punt.', '“right?” or “or not?” after your own point.')],
       [L('Onnodige sorry', 'Needless sorry'), L('Excuses terwijl je niets verkeerd deed.', 'Apologising when you did nothing wrong.')],
     ],
-    work: L('Niet elk geval stoort. Vraag bij jouw zin: wordt mijn boodschap hier kleiner van?', 'Not every case gets in the way. Ask about your own sentence: does this make my message smaller?'),
+    work: L('Niet elke sorry is er een te veel. “Sorry dat ik je koffie omstootte” mag blijven. “Sorry, ik heb een ideetje” maakt je idee klein.', 'Not every sorry is one too many. “Sorry I knocked over your coffee” can stay. “Sorry, I have a little idea” shrinks your idea.'),
   },
 
   'speak.words.fair.once': {
@@ -235,7 +235,7 @@ export default {
     },
     parts: [
       [L('Bereik', 'Range'), L('Het laagste en het hoogste dat je verwacht.', 'The lowest and highest you expect.')],
-      [L('Voorwaarde', 'Condition'), L('Het ene ding waar het van afhangt.', 'The one thing that matters most for the outcome.')],
+      [L('Voorwaarde', 'Condition'), L('Het ene ding waar het van afhangt.', 'The one thing it depends on.')],
       [L('Moment', 'Moment'), L('Zeg wanneer je het smaller maakt, en wat je daarvoor doet.', 'Say when you can narrow it, and what you will do for that.')],
     ],
     work: L('“De verbouwing duurt acht tot twaalf weken. Dat hangt af van de levering van de kozijnen. Op de 1e weet ik meer.”', '“The refit takes eight to twelve weeks. It depends on when the window frames arrive. On the 1st I’ll know more.”'),
@@ -263,7 +263,7 @@ export default {
   'speak.words.feedback.rest': {
     shape: 'nowline',
     name: L('Feedback in vier zinnen', 'Feedback in four sentences'),
-    by: L('Situatie, gedrag en effect: SBI™ van het Center for Creative Leadership. Het verzoek als vierde zin. Eigen tekening.', 'Situation, behaviour and effect: SBI™ by the Center for Creative Leadership. The request as a fourth sentence. Our own drawing.'),
+    by: L('Drie zinnen: SBI™ (situation, behaviour, impact) van het Center for Creative Leadership. Het verzoek is hier als vierde toegevoegd. Eigen tekening.', 'Three sentences: SBI™ (situation, behaviour, impact) by the Center for Creative Leadership. The request is added here as a fourth. Our own drawing.'),
     source: 'https://www.ccl.org/articles/leading-effectively-articles/closing-the-gap-between-intent-vs-impact-sbii/',
     alt: L('Drie zinnen kijken terug: situatie, gedrag en effect. Na de streep van nu volgt één zin vooruit: het verzoek.', 'Three sentences look back: situation, behaviour and effect. After the line marked now, one looks ahead: the request.'),
     draw: {
@@ -287,18 +287,18 @@ export default {
     own: true,
     name: L('Vragen of zeggen', 'Ask or tell'),
     by: OWN,
-    alt: L('Vragen of zeggen: gevaar, dan zeg je het meteen; een feit dat de ander mist, dan zeg je het; weet de ander meer, dan vraag je.', 'Ask or tell: danger, say it at once; a fact they lack, tell them; they know more, ask.'),
+    alt: L('Vragen of zeggen: bij gevaar zeg je het meteen; mist de ander een feit of is er haast, dan zeg je het; weet de ander meer, dan vraag je.', 'Ask or tell: danger, say it at once; a missing fact or a rush, tell them; they know more, ask.'),
     draw: {
       ask: L('Vragen of zeggen?', 'Ask or tell?'),
       ways: [
         { when: L('kan iemand zich bezeren?', 'someone could get hurt'), then: L('zeg het meteen', 'say it at once') },
-        { when: L('jij weet iets wat nu moet, of je krijgt een vraag om je mening', 'you know something urgent, or they ask your view'), then: L('zeg het', 'tell them') },
+        { when: L('de ander mist een feit, de tijd is krap, of je mening wordt gevraagd', 'they lack a fact, time is tight, or they ask your view'), then: L('zeg het', 'tell them') },
         { when: L('de ander weet iets, wil het leren en er is tijd', 'they know something or need to learn, and there is time'), then: L('vraag', 'ask') },
       ],
     },
     parts: [
       [L('Gevaar', 'Danger'), L('Kan iemand zich bezeren? Geen vragen: zeg het meteen.', 'If someone could get hurt, ask nothing: say it at once.')],
-      [L('Zeg het', 'Tell them'), L('Jij weet iets wat nu moet, of je krijgt een vraag om je mening.', 'Tell when you know something urgent, or they ask your view.')],
+      [L('Zeg het', 'Tell them'), L('De ander mist een feit, de tijd is krap, of je mening wordt gevraagd.', 'Say it when they lack a fact, time is tight, or they ask your view.')],
       [L('Vraag', 'Ask'), L('De ander weet iets, wil het leren en er is tijd.', 'Ask when they know something or need to learn, and there is time.')],
       [L('Vragen of zeggen?', 'Ask or tell?'), L('Kies per persoon en per moment.', 'Choose per person and per moment.')],
     ],
