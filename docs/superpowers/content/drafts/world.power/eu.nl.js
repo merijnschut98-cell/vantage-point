@@ -418,13 +418,13 @@ export default {
           why: 'Een verordening geldt rechtstreeks en in haar geheel, dus met dezelfde tekst. Een richtlijn wordt per land een eigen wet, ook als beide landen op tijd zijn. Een voorstel verplicht nog niets.',
         },
         {
-          q: 'Een klant vraagt in 2026 vanaf wanneer een EU-richtlijn zijn Nederlandse fabriek plichten geeft. De omzettingstermijn is verstreken. Wat is de beste plek om dat na te kijken?',
+          q: 'Een klant vraagt in 2026 vanaf wanneer een EU-richtlijn zijn Nederlandse fabriek plichten geeft. Nederland heeft haar intussen in een wet omgezet. Wat is de beste plek om de datum na te kijken?',
           kind: 'best',
           hint: 'Waar staat de datum die voor een bedrijf in Nederland telt?',
-          options: ['In de richtlijn zelf, bij de uiterste datum voor de landen', 'In de richtlijn zelf, bij de datum waarop zij in werking trad', 'In de Nederlandse wet die haar omzet, bij de ingangsdatum', 'In het Nederlandse wetsvoorstel, bij de datum die de minister noemt'],
-          answer: 'In de Nederlandse wet die haar omzet, bij de ingangsdatum',
+          options: ['In de richtlijn zelf, bij de uiterste datum voor de landen', 'In de richtlijn zelf, bij de datum waarop zij in werking trad', 'In de Nederlandse wet waarin zij is omgezet, bij de ingangsdatum', 'In het Nederlandse wetsvoorstel, bij de datum die de minister noemt'],
+          answer: 'In de Nederlandse wet waarin zij is omgezet, bij de ingangsdatum',
           close: 'In de richtlijn zelf, bij de uiterste datum voor de landen',
-          why: 'De plicht voor je klant loopt via de Nederlandse wet, met een eigen ingangsdatum. De richtlijn geeft de termijn voor het land. Is er nog geen Nederlandse wet, dan vertelt de richtlijn wel wat eraan komt.',
+          why: 'De plicht voor je klant loopt via de Nederlandse wet, met een eigen ingangsdatum. De richtlijn geeft de termijn voor het land. Was er nog geen Nederlandse wet, dan vertelde de richtlijn alleen wat eraan komt.',
         },
         {
           q: 'Een machinebouwer gaat in maart 2027 voor het eerst een nieuw type pers verkopen in Nederland en Frankrijk. Hij vraagt of elk land eigen EU-machineregels heeft. Wat zeg je?',
@@ -452,19 +452,19 @@ export default {
         {
           q: 'Een klant legt een knipsel op tafel: “Nieuwe EU-regel voor fabrieken.” Het noemt geen datum, geen tekst en niet wie iets besloot. Je wilt de juiste tekst gaan zoeken. Welke vraag beantwoord je eerst?',
           hint: 'Welk antwoord vertelt je in welke tekst je moet zoeken?',
-          options: ['Gaat het over milieu, veiligheid of arbeidsomstandigheden?', 'Geldt het nu al, volgend jaar of pas over een paar jaar?', 'Is het een voorstel, een verordening of een richtlijn?', 'Controleert hier de inspectie, de Commissie of een keurder?'],
+          options: ['Wat gaat het de fabriek straks ongeveer kosten?', 'Geldt het nu al, volgend jaar of pas over een paar jaar?', 'Is het een voorstel, een verordening of een richtlijn?', 'Controleert hier de inspectie, de Commissie of een keurder?'],
           answer: 'Is het een voorstel, een verordening of een richtlijn?',
           why: 'Daarmee weet je waar je zoekt. Een voorstel verplicht nog niets. Een verordening lees je zelf, en bij een richtlijn zoek je de Nederlandse wet. Pas dan vraag je naar de datum: je weet in welke tekst die staat.',
         },
       ],
       practice: [
         {
-          q: 'Een klant met vestigingen in meerdere lidstaten vraagt wat bij een richtlijn per land kan verschillen. Kies alle juiste antwoorden.',
+          q: 'Een klant met vestigingen in meerdere lidstaten vraagt wat bij een richtlijn in de praktijk per land kan verschillen. Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Wat legt de EU vast, en wat vult een land zelf in?',
           options: ['De datum waarop de nationale wet ingaat', 'De toezichthouder die de bedrijven controleert', 'Extra eisen die een land erbovenop zet', 'Het doel dat de richtlijn vastlegt', 'De termijn voor omzetting in de richtlijn'],
           answers: ['De datum waarop de nationale wet ingaat', 'De toezichthouder die de bedrijven controleert', 'Extra eisen die een land erbovenop zet'],
-          why: 'Het doel en de termijn staan in de richtlijn en zijn voor alle landen gelijk. Ingangsdatum, toezichthouder en eventuele extra eisen volgen uit de nationale wet.',
+          why: 'Doel en omzettingstermijn zijn voor alle landen gelijk. De richtlijn zegt vaak ook vanaf wanneer de regels gelden, maar niet elk land is op tijd. Toezichthouder en extra eisen volgen uit de nationale wet.',
         },
         {
           q: 'Een richtlijn gaat straks ook je klant raken. Zet de stappen van de EU tot de fabrieksvloer in volgorde.',
