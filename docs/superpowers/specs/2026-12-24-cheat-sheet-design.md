@@ -25,6 +25,8 @@ A sheet is a short stack of cards: one card "De kern", then one card per topic (
 
 ### The two worked examples
 
+The review of 29 December changed several lines (rules of thumb that read as norms, lines that needed the lesson). The files in `src/content/courses/sheets/` are the current text; the tables below are the first version.
+
 Every line names the lesson (`lesson`, its gist) or micro lesson (`lesson#part`) it stands on. The data files are `cheat-sheet/eng.flow.js` and `cheat-sheet/pm.intake.js`; `node docs/superpowers/specs/cheat-sheet/check.mjs` checks them against the live lessons (numbers, quoted questions, terms, levels, word limits) and passes.
 
 **Capaciteit en flow / Capacity and flow** (`eng.flow`)

@@ -4,7 +4,7 @@
 // row, "About this module": above the chapters until it is seen, below them after.
 import { h } from './dom.js';
 import { ico } from './icons.js';
-import { metaOf, fieldOf, ALL_SUBJECTS, isComing, topicsOf, isRetiring, partsOf, placeOf, hasBank, loadIntroTexts } from '../content/courses/index.js';
+import { metaOf, fieldOf, ALL_SUBJECTS, isComing, topicsOf, isRetiring, partsOf, placeOf, hasBank, hasSheet, loadIntroTexts } from '../content/courses/index.js';
 import { phaseOf } from '../content/courses/maps/index.js';
 import { STRINGS } from '../i18n.js';
 import { introSeen, markIntroSeen, introTextOf, levelsDone, nextPart, nextLesson, dueSkipped } from '../core/course.js';
@@ -226,7 +226,9 @@ export function renderModule(app, { subject, moduleId } = {}, root) {
       h('button', { type: 'button', class: 'icon-btn lesson-back', 'data-back': '', 'aria-label': t('backToCourse'), onclick: () => app.setSubject(meta.subject) }, ico('chevron-left')),
       h('div', { class: 'module-names' },
         h('h1', { class: 'module-screen-title' }, model.title),
-        model.titleEn ? h('p', { class: 'term-en module-en-line', lang: 'en', 'aria-hidden': 'true' }, model.titleEn) : null),
+        model.titleEn ? h('p', { class: 'term-en module-en-line', lang: 'en', 'aria-hidden': 'true' }, model.titleEn) : null,
+        // The one door to the cheat sheet (design 2026-12-24): a quiet line under the title.
+        hasSheet(meta.id) ? h('button', { type: 'button', class: 'sheet-door', onclick: () => app.go('sheet', { subject: meta.subject, moduleId: meta.id }) }, t('sheet'), ico('chevron-right')) : null),
       h('p', { class: 'module-done' }, h('span', { 'aria-hidden': 'true' }, t('partLine', done, total)), h('span', { class: 'sr' }, t('moduleDoneSr', done, total)))),
     h('div', { class: 'module-side' }, sheet, nextCard(app, meta, loaded)),
     book));

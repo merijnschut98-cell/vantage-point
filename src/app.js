@@ -54,6 +54,7 @@ import { renderBadges } from './ui/badges.js';
 import { routeLeave, inRound, stayHome, resumeAtBoot, startSayItDrill } from './ui/drillround.js';
 import { watchBack } from './ui/backnav.js';
 import { loadCaseScreen } from './ui/caseloader.js';
+import { loadSheetScreen } from './ui/sheetloader.js';
 import { renderNow } from './ui/nowpack.js';
 
 const SCREENS = {
@@ -81,6 +82,7 @@ const SCREENS = {
   module: renderModule,
   badges: renderBadges,
   case: loadCaseScreen,
+  sheet: loadSheetScreen,
   now: renderNow,
 };
 

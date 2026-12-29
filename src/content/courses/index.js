@@ -4,6 +4,7 @@
 // '<moduleId>.<slug>', question id '<lessonId>#r<n>' (recall) or '#p<n>' (pre),
 // or '<lessonId>#b<n>' for a practice-test bank item (v18).
 import { BANKS } from './banklist.js';
+import { SHEETS } from './sheetlist.js';
 import { flatLesson, partIdsOf } from '../../core/micro.js';
 
 // The one list of subjects. ALL_SUBJECTS: every subject the app knows (storage, sync, titles, content checks),
@@ -801,6 +802,14 @@ export const isSplit = (meta, lessonId) => partIdsOf(meta, lessonId) !== null;
 export async function loadPictures(moduleId, attempt = 0) {
   const mod = await import(`./pictures/${moduleId}.js${attempt ? `?retry=${attempt}` : ''}`);
   return mod.default;
+}
+
+// The cheat sheet of a module (design 2026-12-24), sheets/<moduleId>.js; null for a module without one.
+export { SHEETS };
+export const hasSheet = (moduleId) => SHEETS.includes(moduleId);
+export async function loadSheet(moduleId, attempt = 0) {
+  if (!hasSheet(moduleId)) return null;
+  return (await import(`./sheets/${moduleId}.js${attempt ? `?retry=${attempt}` : ''}`)).default;
 }
 
 // The model cards of a module, { [cardId]: { shape, name, draw, parts, ... } }: loaded only for a lesson that has one.
