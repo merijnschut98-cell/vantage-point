@@ -56,6 +56,7 @@ export default {
           teach: [
             'People use numbers in three ways.\nWatching: is it going as intended? Short, at a set moment.\nFinding out: why is it going this way? You click through or ask for more data, about one question.\nLooking up: where does this one thing stand? A list or a table.\n\nA dashboard is mainly for watching. Finding out and looking up often need their own screen or report.\n\nOn Monday the planner watches his late jobs. Asking why one is late is finding out. Checking one customer’s appointment is looking up.',
           ],
+          model: { id: 'perf.dashboards.decide.uses', after: 0 },
           why: ['Each use needs a different level of detail. Everything on one screen makes watching slow and searching hard.'],
           simpler: ['Think of your bank account. A glance at the balance, working out where the money went and finding one payment are three different things.'],
           ask: ['r2', 'r3'],
@@ -75,7 +76,7 @@ export default {
           why: 'This screen has a reader, a moment and something he does next. The other three show data without it being clear who decides anything.',
         },
         {
-          q: 'You write down: “The maintenance team lead decides which machine is serviced first, on its running hours.” You do not know the meeting. What do you do?',
+          q: 'For a new screen you write down a decision in one sentence. So far you have: “The maintenance team lead decides which machine is serviced first, on its running hours.” You do not know in which meeting he does that. What do you do?',
           options: [
             'Fill in the weekly meeting, as he is usually there',
             'Leave the sentence, it will become clear once the screen is up',
@@ -87,7 +88,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each question with the kind of use.',
+          q: 'You use a dashboard in different ways. Match each question with what you are doing then.',
           pairs: [
             ['Are we on schedule today?', 'Watching'],
             ['What made line 3 fall behind yesterday?', 'Finding out'],
@@ -107,7 +108,7 @@ export default {
           why: 'She is looking up one thing. A count or a colour is for watching and does not give her the part.',
         },
         {
-          q: 'An office team handles applications. Four colleagues write a decision sentence. Which one is complete?',
+          q: 'For a new screen you ask an office team that handles applications for a decision sentence: one sentence on the decision they take with the screen. Four colleagues write one. Which one is complete?',
           options: [
             'The team lead shares out the applications in the morning meeting, on the number of days each is open',
             'The team lead looks in the morning meeting at the number of days each application is open',
@@ -119,7 +120,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A planner gives you these answers. Which belong in a decision sentence? Choose all that are right.',
+          q: 'For a new screen you write a decision sentence with a planner: one sentence on the decision he takes with the screen. Which of his answers belong in that sentence? Choose all that are right.',
           options: [
             'If needed, I move a mechanic to another job',
             'The screen has to be easy to read on my phone',
@@ -300,7 +301,7 @@ export default {
           why: 'Counts do not say how long someone waits. An estimate or an adjusted question hides that the number is missing.',
         },
         {
-          q: 'A colleague fills his sketch with good weeks only, “it looks tidier”. What goes wrong in the test?',
+          q: 'Before anything is built, you test a sketch of a new screen with its reader. A colleague fills that sketch with numbers from good weeks, “it looks tidier”. What then goes wrong in the test?',
           options: [
             'The reader cannot see how much work the building will take',
             'The reader has nothing to decide, so you learn little',
@@ -312,7 +313,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'The reader looks at the sketch and says: “Looks nice.” What is the best next step?',
+          q: 'You are testing a sketch of a new screen with the man who will use it. He looks at the sketch and says: “Looks nice.” What is the best next step?',
           options: [
             '“Good, then I will have it built just as it is here.”',
             '“Do you see this bar going up in week three?”',
@@ -327,13 +328,13 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'Put the steps from wish to sketch in order.',
-          items: ['Draw the decisions out of the wish', 'Turn each decision into a question', 'Choose a number for each question', 'Draw the sketch with made-up values', 'Ask the reader what he would do now'],
+          q: 'Someone wants a new dashboard. Put the steps from that wish to a tested sketch in order.',
+          items: ['Draw the decisions out of the wish', 'Turn each decision into a question', 'Choose a number for each question', 'Draw a sketch with those numbers, using made-up values', 'Ask the reader, with that sketch, what he would do now'],
           why: 'Each step builds on the one before: no question, no number, and without a sketch there is nothing to test.',
         },
         {
           kind: 'all',
-          q: 'In the test the reader says: “I would ring someone first.” What do you do? Choose all that are right.',
+          q: 'You are testing a sketch of a new screen and ask the reader what he would do now. He says: “I would ring someone first.” Which steps do you then take? Choose all that are right.',
           options: [
             'Ask whom he would ring and what he wants to know',
             'Explain how he should have read the sketch',
@@ -401,6 +402,7 @@ export default {
           teach: [
             'You drill down to find something out. A click deeper holds what you need for that: per line, per week, the reasons. For each number, write the next question: if this is off, what do you want to know? Then you design a path, not a pile of screens. A driver tree helps (“A driver tree in one picture”).\n\nA chart with limits also sits a click deeper (“Reading a chart with limits”). Hide nothing that the meeting needs every time.',
           ],
+          model: { id: 'perf.dashboards.layers.down', after: 0 },
           why: ['What sits behind a click is seen less easily. So you keep it for the moments when someone really asks further.'],
           simpler: ['Think of a map: first the whole country, then the town, then the street. You take each step because you are looking for something.'],
           ask: ['r1'],
@@ -475,7 +477,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each case with the place that fits best.',
+          q: 'A dashboard has a first screen and details one click deeper. Besides that there are reports and alerts on someone’s phone. Where does each case belong?',
           pairs: [
             ['A cooler fails and the stock is at risk now', 'Alert to the technician on duty'],
             ['The orders that the morning meeting shares out', 'First screen'],
@@ -523,7 +525,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A team wants a live screen. Which drawbacks do you mention? Choose all that are right.',
+          q: 'A team looks every morning at a screen that is updated at night. Now it wants a live screen that follows the system all day. Which drawbacks do you mention? Choose all that are right.',
           options: [
             'It costs more to build and maintain',
             'The screen can no longer be read on a phone',
@@ -604,6 +606,7 @@ export default {
           teach: [
             'Sometimes there is enough information and still nothing happens: people are not allowed to step in, there is no capacity, no meeting where the decision falls, or nobody dares to say it. A new screen does not fix that.\n\nTalk over your hunch with your project lead first. Then bring it to the client together, as a question. See also “Which helper are you? Roles per Block and Schein”.',
           ],
+          model: { id: 'perf.dashboards.owner.not', after: 0 },
           why: ['A dashboard shows something; it gives nobody time, authority or safety. That calls for a different kind of work.'],
           simpler: ['Suppose the office is cold and nobody is allowed to touch the heating. Hanging up a second thermometer will not make it any warmer.'],
           ask: ['r2'],

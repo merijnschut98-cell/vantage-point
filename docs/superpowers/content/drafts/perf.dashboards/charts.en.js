@@ -63,6 +63,7 @@ export default {
           teach: [
             'Sometimes only one number counts, such as the number of faults open right now. Then it may be shown large.\n\nA number on its own says little. Put something next to it to compare with: the plan, last month or an agreed limit. “26 open” is different from “26 open, agreed is at most 20”.\n\nIf you want to see movement or differences between names, one large number is too little.',
           ],
+          model: { id: 'perf.dashboards.question.number', after: 0 },
           why: ['The reader sees at a glance whether to act. Without a comparison that is impossible.'],
           simpler: ['If the doctor only gives you your blood pressure, you know nothing yet. You also want to hear what is normal. A number on a screen works the same way.'],
           ask: ['r2', 'r4', 'c0'],
@@ -177,8 +178,9 @@ export default {
           id: 'eye',
           title: 'What the eye does well',
           teach: [
-            'People compare positions and lengths along the same line better than angles and areas. That came out of experiments by Cleveland and McGill (1986). A bar uses length, a pie slice an angle, a large and a small circle an area.\n\nSo bars or points on a shared axis are a safe first choice when someone has to see small differences.',
+            'People compare positions and lengths along the same line better than angles and areas. That came out of experiments by Cleveland and McGill (1986). With bars on one line you look at where they end. With a pie slice you judge an angle, with circles an area.\n\nSo bars or points on a shared axis are a safe first choice when someone has to see small differences.',
           ],
+          model: { id: 'perf.dashboards.clean.eye', after: 0 },
           why: ['Pick a form the eye judges badly and the reader has to read the numbers, so the chart does not help.'],
           simpler: ['Two sticks standing on the floor you compare in one glance. Which of two round cakes is bigger is a guess.'],
           ask: ['r0'],
@@ -209,6 +211,7 @@ export default {
           teach: [
             'Put the name by the bar or the line and the value close to it. A separate legend makes the reader look back and forth.\n\nRemove what shows no data: 3D, shadows, pictures, heavy lines. 3D adds nothing and in experiments costs a little accuracy. More on this is in “What makes a good KPI dashboard”.\n\nThe title says what the chart is about, or what the message is.',
           ],
+          model: { id: 'perf.dashboards.clean.labels', after: 0 },
           why: ['Everything that adds nothing still asks for attention. The reader needs that for the figures.'],
           simpler: ['A road sign has the place name and the arrow, no curls around them. That is why you can read it while driving.'],
           ask: ['r3'],
@@ -254,7 +257,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each choice with the mistake it prevents.',
+          q: 'When you make a chart you choose four things. Match each choice with the mistake it prevents.',
           pairs: [
             ['The form', 'A line runs between separate teams'],
             ['The axis', 'A small difference looks very large'],
@@ -315,8 +318,8 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'Put the choices for a new chart in the order of the lesson.',
-          items: ['Which question does it answer', 'Which form suits that', 'Where does the axis start', 'Which title and labels go with it'],
+          q: 'You are making a new chart and have four things to choose. In which order do you answer these questions?',
+          items: ['Which question must the chart answer', 'Which form suits that question', 'Where does the axis start for that form', 'Which title and labels finish the chart'],
           why: 'The question decides the form, the form decides how the axis works, and the words come when the rest stands.',
         },
         {
@@ -392,6 +395,7 @@ export default {
           teach: [
             'A sparkline is a tiny line the size of a word, next to a number in a table or a sentence. Edward Tufte made the name known. It has no axis.\n\nThink of the line of team A from the previous part, as tall as these letters, after “Team A 86%”. You see the direction, not the level. How wildly it swings depends on the chosen scale.\n\nTwenty medical students judged complicated test results faster with sparklines than with a table. That proves nothing for companies.',
           ],
+          model: { id: 'perf.dashboards.dense.spark', after: 0 },
           why: ['In forty rows every number then gets a direction, without the table getting bigger.'],
           simpler: ['It is like a little face after a message: in one second you see the mood, but not what exactly has happened to the person.'],
           ask: ['r2'],
@@ -444,7 +448,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A sparkline without an axis stands next to a team name. What can you get out of it? Choose all that apply.',
+          q: 'Next to a team name stands a sparkline: a tiny line with the number over the last weeks, without an axis or figures. What can you get out of it? Choose all that apply.',
           options: [
             'Whether the line rose or fell in the last weeks',
             'Whether the number moved more than five points',
@@ -457,18 +461,18 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each wish with the form that loses least for it.',
+          q: 'For a report you choose a display for each of four wishes. Which form suits which wish?',
           pairs: [
-            ['Judge one number against target and limits', 'A bullet graph'],
-            ['See which of eight depots is slowly sliding', 'Small multiples'],
-            ['Show inside a sentence that sales are rising', 'Sparklines'],
-            ['Look up the exact value of one week', 'A table'],
+            ['Judge one number against target and limits', 'A bullet graph: one bar with a mark and shaded zones'],
+            ['See which of eight depots is slowly sliding', 'Small multiples: the same small chart, one per group'],
+            ['Show inside a sentence that sales are rising', 'Sparklines: tiny lines without axes'],
+            ['Look up the exact value of one week', 'A table: rows and columns of figures'],
           ],
           why: 'Each form keeps just the piece the wish needs.',
         },
         {
           kind: 'best',
-          q: 'A production manager says: “I don’t get those little bars, give me my gauges back.” What is the best reaction?',
+          q: 'In a report you replaced round gauges, like those in a car, with slim bars that carry a target mark. A production manager says: “I don’t get those little bars, give me my gauges back.” What is the best reaction?',
           options: [
             '“Let me explain how to read such a bar, then you will be fine.”',
             '“Fine, I will put the gauges back and we drop the bars.”',
@@ -554,6 +558,7 @@ export default {
           teach: [
             'Every chart shows a selection. Start it at a peak and you see a fall; start it in a dip and you see growth. So ask why the chart starts there and what came before.\n\nAlso check who is missing. When a branch, a shift or a product group has been left out, the total can look very different. Say what is missing and why.',
           ],
+          model: { id: 'perf.dashboards.mislead.period', after: 0 },
           why: ['The selection decides what the reader sees, and the reader does not know what is not shown.'],
           simpler: ['A holiday photo without the building pit next to the hotel: nothing is faked, and yet the picture is wrong.'],
           ask: ['r2', 'c0'],
@@ -648,7 +653,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each mistake with what you hand back.',
+          q: 'Colleagues send you four charts that give a wrong picture. Match each mistake with the improved version you hand back.',
           pairs: [
             ['Bars with an axis from 70', 'Bars that start at zero'],
             ['Two axes on top of each other', 'Two panels with one scale each'],

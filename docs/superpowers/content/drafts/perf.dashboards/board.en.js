@@ -107,7 +107,7 @@ export default {
           why: 'What came out is the number, what was agreed is the plan, the direction over weeks is the trend, and who does what is the action.',
         },
         {
-          q: 'A team has orders on time, rejects and overtime on its board. Which of the four areas is missing?',
+          q: 'A team tracks on its board: orders on time, rejected items and overtime. Which subject that belongs on a team board is missing?',
           options: [
             'Safety: nothing is about injury or danger',
             'Cost: there is no amount in euros anywhere',
@@ -119,18 +119,18 @@ export default {
         },
         {
           kind: 'order',
-          q: 'At a grid operator you read the delivery row aloud. Put the sentences in the reading order of the lesson.',
+          q: 'At a grid operator you read the delivery row on the team board aloud, about installing meters. Put your sentences in an order that someone without the board can follow.',
           items: [
             '“31 meters were installed yesterday.”',
-            '“35 had been agreed.”',
-            '“That has been slipping for three weeks.”',
-            '“Daan picks up the missing meters at 10:00.”',
+            '“That is four fewer than the 35 that had been agreed.”',
+            '“That shortfall has been growing a little for three weeks.”',
+            '“Because the shortfall is growing, Daan finds out why at 10:00.”',
           ],
-          why: 'First the number, then the plan, then the trend and last the action.',
+          why: 'First the number, then the plan beside it, then the trend of the gap and last the action that follows from it.',
         },
         {
           kind: 'all',
-          q: 'Which things at a packing table are abnormal? Choose all that are right.',
+          q: 'You walk past a packing table and look for anything that is not as it should be. Which things are abnormal? Choose all that are right.',
           options: [
             '30 boxes were packed and the plan was 40',
             '40 boxes were packed and the plan was 40',
@@ -148,7 +148,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A forklift nearly hit someone, so a load left late. Under delivery the team lead writes: “load late, near collision”. What do you suggest?',
+          q: 'A team board has fixed rows, such as safety, delivery and cost. A forklift nearly hit someone, so a load left late. In the delivery row the team lead writes: “load late, near collision”. What do you suggest?',
           options: [
             '“Leave it like that, the late load came from that event.”',
             '“Put it under cost, because late delivery costs money.”',
@@ -251,6 +251,7 @@ export default {
             'Each day is marked red or green against the target. The rule that makes it work: every red has an action or a note next to it.\n\nAnything serious, such as a safety incident, is always looked into, red or not.\n\nMissed hour or day: write the reason next to it; if it keeps coming back, it becomes an action with an owner. Limits and signals are in “Where do you set the action line?” and “Signals and noise in the review”.',
             'Weekly or monthly KPI:\n• Action line crossed, do what was agreed.\n• Otherwise: is there a signal? Yes: check the count, then find the cause. No: note “within normal variation, no action this week” (or: this month).\n• No chart with limits yet, or fewer than about ten points: “too early to tell”, with who arranges the chart and when you look again.\n• Level not good enough, signal or not: improvement project.',
           ],
+          model: { id: 'perf.dashboards.board.red', after: 1 },
           why: [
             'You still know a reason when it has just happened, and someone can still help. A week later it is guesswork.',
             'One red week can be chance. Whoever still looks for a cause in it changes something that was not broken.',
@@ -296,6 +297,7 @@ export default {
             'Mann names four elements of lean management: leader standard work, visual controls, daily accountability and leadership discipline. The board is a visual control: it shows normal against abnormal at a glance. On its own it is wallpaper; it works only if leaders look at it at fixed times and follow up the actions.\n\nThe other elements are in Land (Leader standard work and the gemba walk).',
             'In practice it looks like this.\n• Leader standard work: the manager has a fixed round.\n• Daily accountability: whoever has an action says where it stands.\n• Discipline: the round happens when it is busy too.\n\nAt the board the manager asks about the work and the actions, not about who got it wrong.',
           ],
+          model: { id: 'perf.dashboards.board.leaders', after: 1 },
           why: [
             'A team stops writing things down if nothing happens with the reasons. Following up shows that filling in is worth it.',
             'A manager who looks for a culprit at the board gets vague reasons next time.',
@@ -327,7 +329,7 @@ export default {
       said: 'What you hear in projects: “If you have to explain the board, it isn’t working yet.”',
       recall: [
         {
-          q: 'A cell runs to a takt of 2 minutes per part. The hour from 9:00 to 10:00 includes a 10-minute break. How many parts should the hour-by-hour chart plan for that hour?',
+          q: 'In a work cell one part has to be ready every 2 minutes to keep up with the customer, the takt. The board shows the planned parts for each hour. From 9:00 to 10:00 there is a 10-minute break. How many parts do you plan for that hour?',
           number: 25,
           tolerance: 0.5,
           unit: 'parts',
@@ -354,7 +356,7 @@ export default {
           why: 'If you write down 34 yourself where 40 was planned, you wonder what caused it. You can still do something about it that hour, or ask for help. A screen fills itself in, and then sometimes nobody looks for a whole shift. The machine does usually count more accurately.',
         },
         {
-          q: 'On a board, a missed hour has the note “within normal variation”. The red weekly complaints figure has the note “it was a busy week”. That figure shows no signal, the action line was not crossed and the level is good enough. What do you tell the team?',
+          q: 'On a team board, an hour you missed this morning has the note “normal variation”. The red weekly complaints figure has the note “busy week”. That figure is not unusual, stays under the action line and the level is good enough. What do you tell the team?',
           options: [
             '“Well done, because both misses have a note next to them.”',
             '“Put an action with an owner next to the weekly figure too.”',
@@ -362,7 +364,7 @@ export default {
             '“Turn it round: a reason for the hour, not for the week.”',
           ],
           answer: '“Turn it round: a reason for the hour, not for the week.”',
-          why: 'The team still knows why it missed an hour, so you write that down. For a weekly figure without a signal, “busy week” is a guess. The note there is: “within normal variation, no action this week”.',
+          why: 'The team still knows why it missed an hour, so you write that down. When a weekly figure is not unusual, “busy week” is a guess. The note there is: “within normal variation, no action this week”.',
         },
         {
           q: 'A manager comes to the board at a fixed time every morning, reads the reasons, nods and walks on. At first the team wrote down exactly what went wrong. Now it only says “breakdown”. What do you suggest to the manager?',
@@ -403,7 +405,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A packing team has red boxes. No action line was crossed. Which of these have a note that will do? Choose all that are right.',
+          q: 'A packing team writes a note next to every red box, where a target was missed. No number is over the action line. A signal is an outlier or pattern that chance does not explain. Which notes will do? Choose all that are right.',
           options: [
             'Hour 9–10 red: “out of tape, Sam gets new rolls at 10:00”',
             'Tuesday: “we should pay more attention next time”',
@@ -420,7 +422,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match what you see in a factory to the element of lean management.',
+          q: 'Lean also asks something of the way managers lead. This is called lean management and it has four elements. Match what you see in a factory to the element it shows.',
           pairs: [
             ['The manager’s card says: 8:30 line 2, 8:45 warehouse', 'Leader standard work'],
             ['On the tool board an empty spot stands out at once', 'Visual control'],
@@ -452,7 +454,7 @@ export default {
         model: 'I’d keep the screens, but cut what the team sees to four or five numbers, with plan against actual for today and a trend. I’d ask the team leaders what they use the paper list for and build that in. Then add what the screens lack: a place for the reason and the action next to every red, filled in by the team. Test it on one line for four weeks and ask the team leaders whether it helps.',
         rubric: [
           'Builds on the investment instead of dismissing it',
-          'Cuts the content to what the team steers on and adds reasons and actions',
+          'Cuts the content to what the team steers by and adds reasons and actions',
           'Involves the team leaders and tests on one line',
         ],
         pushback: {
@@ -514,6 +516,7 @@ export default {
             'Wall, screen or phone? Ask three questions first:\n1. Who has to see it, and where are they then?\n2. Who writes on it?\n3. How fast does it have to change?\n\nA team in one place that writes for itself is well served by a wall board. If a number changes every minute from a system, a screen is the obvious choice. If the team is out on the road, the phone becomes an option.',
             'Experts disagree about screens and whiteboards. A screen is current and saves writing. A board the team fills in itself gives ownership. Both come from experience, not from hard evidence. The difference from a management report is in “Shop-floor screen or management report”.',
           ],
+          model: { id: 'perf.dashboards.alive.three', after: 1 },
           why: [
             'The form follows from the use. Start with the device and you find out later that the people cannot get to it.',
             'Make the evidence bigger than it is and you cannot live up to it later with the client.',
@@ -572,6 +575,7 @@ export default {
           teach: [
             'There are three ways out.\n• Repair: the decision still exists, but a fixed moment or an owner is missing.\n• Shrink: a few numbers are needed, the rest are not.\n• Stop: nobody decides anything with it any more.\n\nYou do not choose that alone. The team and its team lead decide. You bring what you saw, together with your project lead. For a dashboard that can go, see “Whose dashboard is it?”.',
           ],
+          model: { id: 'perf.dashboards.alive.repair', after: 0 },
           why: [
             'They do the work and have to carry on with it. A board removed or done up from outside is once again not theirs.',
           ],
@@ -646,7 +650,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Three boards have stalled. Match each board to the proposal that you and your project lead put to the team and its team lead.',
+          q: 'Three team boards no longer work as intended. Match each board to what you and your project lead propose to the team and its team lead.',
           pairs: [
             ['The team still shares out work at the board, but nobody has filled it in since Ria left', 'Repair'],
             ['The delivery row is discussed every day, the six charts below it never', 'Shrink'],
@@ -816,6 +820,7 @@ export default {
           teach: [
             'Say yourself what your chart cannot carry, before a director reads too much into it. Six monthly points are too few to say whether something is lasting (“Signals and noise in the review”). A line that rises does not say why either.\n\nIf you want to correct someone else’s figure, see “The comparison senior management makes”.',
           ],
+          model: { id: 'perf.dashboards.story.cannot', after: 0 },
           why: ['A director decides on what he thinks he sees. If nobody names the limit, policy gets built on chance.'],
           simpler: [
             'Think of a photo of a laughing child. You see that it is laughing, not why, and not whether it was cheerful the rest of the day.',
@@ -883,7 +888,7 @@ export default {
       ],
       practice: [
         {
-          q: 'While rehearsing, your project lead asks whether the other three charts should go in after all, “so they see how hard we worked”. What do you suggest?',
+          q: 'You are presenting to senior management with one chart that carries your message, and you have made three more. While you rehearse, your project lead asks whether those should go in too, “so they see how hard we worked”. What do you suggest?',
           options: [
             'The four on one slide, small and side by side, to be complete',
             'Four slides in a row, with the most important one first',

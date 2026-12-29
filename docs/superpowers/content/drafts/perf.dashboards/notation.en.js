@@ -136,7 +136,7 @@ export default {
           why: 'The variance from plan is actual minus plan: 52 and 60 differ by 8. Last year is a different comparison, and you say that separately.',
         },
         {
-          q: 'The agreement: actual filled, plan outlined, last year faint, forecast hatched. Page 1 shows actual filled and plan outlined. Page 2: actual filled, forecast hatched. Page 3: plan outlined, forecast filled. Which page do you report to the maker?',
+          q: 'In your reports, actual is a filled bar, plan an outlined one and the forecast a hatched one. Page 1 shows actual filled and plan outlined, page 2 actual filled and forecast hatched, page 3 plan outlined and forecast filled. Which page must the maker change?',
           options: [
             'Page 1, because the forecast is missing there',
             'Page 2, because the plan is missing there',
@@ -219,6 +219,7 @@ export default {
             'With plan and actual next to each other, the reader has to estimate the gap. So add the variance: actual minus plan, in units and in percent. 6 thousand euros above a plan of 50 thousand is 12 percent; you let the software work that out.\n\nThe chart shows plan and actual of the maintenance costs per month.',
             'A variance is not the same as variation. Variance: the gap between actual and plan. Variation: how much a number moves by itself. A variance can fall within the variation (“Reading a chart with limits”).',
           ],
+          model: { id: 'perf.dashboards.variance.show', after: 1 },
           why: [
             'A number for the gap takes the arithmetic off the reader, who sees at once which month is furthest off.',
             'Someone who mixes up the two words looks for a cause of something that just goes up and down.',
@@ -271,6 +272,7 @@ export default {
           teach: [
             'Besides the colour, add a sign and a word. Plus or minus gives the direction, “good” or “bad” the verdict. A plus alone is not enough: it is bad for costs and good for sales.\n\nAbout 1 in 12 men of European descent has trouble telling red from green. A black-and-white print or bright sun on a phone takes the colour away too.\n\nTest it: turn the screen grey. Can you still see what is good and what is not?',
           ],
+          model: { id: 'perf.dashboards.variance.notonly', after: 0 },
           why: ['Colour is fast, but not everyone sees it. A word works in any case.'],
           simpler: ['In some board games every player has a pawn with its own colour and its own shape. Then someone who cannot tell the colours apart can join in too.'],
           ask: ['r5', 'c1'],
@@ -446,6 +448,7 @@ export default {
           teach: [
             'Many companies want their brand colours in every chart. That clashes when a brand colour already means something: if the brand is red, red cannot also be “bad”.\n\nA workable split: brand style in the header and logo, numbers in calm tones, and colour for good or bad. Do not decide this yourself; put it to whoever looks after the brand style, together with your project lead.',
           ],
+          model: { id: 'perf.dashboards.standard.brand', after: 0 },
           why: ['A reader should learn something from a colour. Colour that mainly shows the brand asks for attention without saying anything.'],
           simpler: ['If a company put all its signs in its brand colours, the exit signs too, you would no longer know which sign to follow in a fire.'],
           ask: ['r3'],
@@ -456,6 +459,7 @@ export default {
           teach: [
             'A phone fits less. Keep what carries meaning: the fixed look of each kind, plus or minus with good or bad, the names by the series and the period.\n\nWhat may go: gridlines, decoration, older months and a second chart. If something needed for the decision has to go, that screen is not suited to the phone.',
           ],
+          model: { id: 'perf.dashboards.standard.phone', after: 0 },
           why: ['Using other looks or colours on the phone makes the reader learn something twice.'],
           simpler: ['A pocket-size travel guide leaves out the big photos, but the map, the symbols on it and the explanation of those symbols stay the same.'],
           ask: ['r4'],
@@ -481,7 +485,7 @@ export default {
       recall: [
         {
           kind: 'all',
-          q: 'You tell the client what a one-page house rule costs. What do you name? Choose all correct answers.',
+          q: 'A client wants to put their own chart agreements on one page, a house rule, instead of following an international standard. You explain what that page of their own costs. What do you name? Choose all correct answers.',
           options: [
             'The employees have to take a course for it',
             'Someone has to update it when something changes',
@@ -503,7 +507,7 @@ export default {
           why: 'With few readers and few reports a short agreement of your own is enough. The standard costs a lot of time, and agreeing nothing lets the looks keep changing.',
         },
         {
-          q: 'The director asks: “Will our people read faster with IBCS?” Which answer is honest?',
+          q: 'IBCS is a set of fixed agreements on how to draw charts in reports. The director asks: “Will our people read faster with it?” Which answer is honest?',
           options: [
             '“Yes, a study with 90 students proved that clearly.”',
             '“No, a study with twelve employees shows that it is slower.”',
@@ -529,15 +533,15 @@ export default {
           options: [
             'The plus and minus on the variances, because the colour says enough',
             'The names by the series, because the looks are familiar',
-            'The bars from two years ago, because he does not steer on those',
+            'The bars from two years ago, because he does not steer by those',
             'The period, because everyone knows which month it is about',
           ],
-          answer: 'The bars from two years ago, because he does not steer on those',
+          answer: 'The bars from two years ago, because he does not steer by those',
           why: 'Without those bars he can take the same decision. A reader needs signs, names and period to read the number properly.',
         },
         {
           kind: 'best',
-          q: 'You are torn between a published standard and a house rule. The client has little time and asks you for a proposal. What is the best first step?',
+          q: 'A client wants to fix how their charts look. You are torn between a published standard and a house rule of one page. The client has little time and asks you for a proposal. What is the best first step?',
           options: [
             'Ask who will keep the agreement up to date after you leave',
             'Write the house rule already and send it to the client afterwards',
@@ -551,9 +555,9 @@ export default {
       ],
       practice: [
         {
-          q: 'A colleague tells the client: “We work to ISO 24896.” The reports only follow the fixed looks from your house rule. What is the problem?',
+          q: 'ISO 24896 is an international standard for charts in reports. Your reports follow a few looks from it, written down in your own house rule. A colleague tells the client: “We work to ISO 24896.” What is the problem?',
           options: [
-            'The standard does not exist, so it must not be named',
+            'The client does not know it, so naming it tells him nothing',
             'You promise more than what the house rule really does',
             'Naming a standard is a matter for senior management',
             'The house rule is better, so the standard need not be named',
@@ -563,7 +567,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each client with the choice that fits best.',
+          q: 'Three clients want to fix how their charts look, for instance how plan and actual are drawn. Match each client with the approach that suits them best.',
           pairs: [
             ['Reports for banks in five countries, with a team that maintains them', 'A published standard'],
             ['Three departments, internal only, with a controller to maintain it', 'A one-page house rule'],
@@ -597,7 +601,7 @@ export default {
       title: 'Converting one department’s reports',
       pre: [
         {
-          q: 'A department has twelve reports and wants them in the new style. Your project lead asks which you would start with. What do you propose?',
+          q: 'A department wants to draw its twelve reports with the same fixed looks for plan and actual from now on. Your project lead asks which report you would start with. What do you propose?',
           options: [
             'The biggest report, because there is the most to gain there',
             'A report used weekly whose owner wants the new style',
@@ -675,7 +679,7 @@ export default {
       said: 'What you hear at the client: “I used to see it in one go, now I have to search.”',
       recall: [
         {
-          q: 'Two weekly reports are candidates. The first has the most readers, but its owner sees nothing in the new style. The second has fewer, and its owner is keen. What do you propose?',
+          q: 'As a trial you will move one weekly report to fixed looks for plan and actual. Two reports are candidates. The first has the most readers, but its owner sees nothing in the change. The second has fewer, and its owner is keen. What do you propose?',
           options: [
             'Start with the first, because most people see the difference there',
             'Start with the first, because the owner will come round once it is there',
@@ -697,7 +701,7 @@ export default {
           why: 'Without an end date there is no reason to switch. Removing it quietly breeds distrust, and you do not know enough to withdraw, since nobody really tried.',
         },
         {
-          q: 'In the new weekly report all orders are summed up in bars per week. An experienced planner looks up one order in it every morning and says: “This does not work.” What fits his complaint?',
+          q: 'You have renewed a weekly report: the orders are now summed up in bars per week. An experienced planner looks up one order in it every morning and says: “This does not work.” What do you propose?',
           options: [
             'Add the order list again, next to the bars',
             'Give him a few weeks to get used to the bars',
@@ -709,7 +713,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A team lead wants one chart in the report to look different, for a customer. What belongs to it? Choose all correct answers.',
+          q: 'Charts in your reports have fixed, agreed looks. A team lead wants to draw one chart differently for a customer. What belongs to that? Choose all correct answers.',
           options: [
             'Ask who may allow an exception and put it to that person',
             'Approve the exception yourself because it is just one chart',
@@ -721,7 +725,7 @@ export default {
           why: 'An exception is possible, but it needs someone who may decide, a reason and a date. Approving it yourself or slipping it in makes the rule worthless.',
         },
         {
-          q: 'The department head asks: “What can you promise me if we convert?” What do you say?',
+          q: 'You are considering drawing a department’s reports in a new, fixed style. The department head asks: “What can you promise me if we do that?” What do you say?',
           options: [
             '“That your people will take decisions in about half the time.”',
             '“That fewer errors will be made when reading the numbers.”',
@@ -732,7 +736,7 @@ export default {
           why: 'That is in your own hands. Nobody has measured faster decisions, fewer errors or nicer reading with these people.',
         },
         {
-          q: 'You want to know whether the new style helps. What is an honest, small trial?',
+          q: 'You want to draw reports in a new style from now on: filled for actual, outlined for plan. You want to know whether readers gain anything. What is an honest, small trial?',
           options: [
             'Ask whether readers find the new style nicer than the old one',
             'Let the same readers answer real questions with old and new',
@@ -745,7 +749,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A reader finds the new style “harder”, but answers your questions just as fast and well with it. What do you do?',
+          q: 'You have drawn a report in a new style, with fixed looks for plan and actual. A reader finds that style “harder”, but answers your test questions with it just as fast and well as with the old one. What do you do?',
           options: [
             'Set his view aside, since the measurement shows he is just as fast',
             'Repeat the measurement until he finds it easier',
@@ -768,7 +772,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Three notes on the house rule about an exception. Match each note with what is missing.',
+          q: 'Your fixed looks for charts are written on one page, the house rule. When a chart differs from it, you note that there. Three of those notes are not complete. Match each note with what is missing.',
           pairs: [
             ['“Chart 4 differs. The department head said yes. We look again in June.”', 'The reason'],
             ['“Chart 4 differs, the customer reads it this way. We look again in June.”', 'Who said yes'],

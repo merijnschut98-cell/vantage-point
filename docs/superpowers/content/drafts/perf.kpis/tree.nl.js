@@ -73,7 +73,7 @@ export default {
       said: 'Wat je hoort in projecten: “Waar hangt dit eigenlijk van af? Laten we het eens opschrijven.”',
       recall: [
         {
-          q: 'Je maakt een driverboom voor het wachten van klanten op een aansluiting. Wat zet je bovenaan?',
+          q: 'Klanten wachten lang op een aansluiting. Je maakt een driverboom: bovenaan één vak en daaronder, tak voor tak, waar dat van afhangt. Wat zet je bovenaan?',
           options: ['De ploeg die in het veld het meeste aan het wachten kan doen', 'Het resultaat dat je wilt laten bewegen, zoals doorlooptijd', 'De oorzaak die je als eerste in het veld wilt aanpakken', 'Het doel voor volgend jaar, als één getal'],
           answer: 'Het resultaat dat je wilt laten bewegen, zoals doorlooptijd',
           why: 'De boom begint bij wat je uiteindelijk wilt zien bewegen. Een ploeg en een oorzaak horen onderin, en het doel is een getal bij het resultaat, niet het resultaat zelf.',
@@ -85,14 +85,14 @@ export default {
           why: 'Elke tak is een antwoord op “waar hangt dit van af?”. Eigenaar, omvang en kosten zijn goede vervolgvragen, maar ze leveren geen nieuwe takken.',
         },
         {
-          q: 'In de boom van de aansluiting zijn “intake” en “ontwerp en vergunningen” samen de tak “voorbereiding”. Een collega voegt “vergunningen aanvragen” toe als aparte tak naast “ontwerp en vergunningen”. Wat is er mis?', hint: 'Ga na onder welke tak een vergunningsaanvraag nu al valt.',
+          q: 'Een boom splitst de tijd voor een aansluiting op in delen. Onder “voorbereiding” staan de takken “intake” en “ontwerp en vergunningen”. Een collega zet daar “vergunningen aanvragen” als derde tak naast. Wat is er mis?', hint: 'Ga na onder welke tak een vergunningsaanvraag nu al valt.',
           options: ['De boom wordt te diep om nog op één pagina te kunnen passen', 'Er staat geen cijfer bij de tak, dus je kunt hem niet met data toetsen', 'De takken overlappen, dus dezelfde tijd wordt twee keer geteld', 'Er mist een eigenaar, dus niemand kan de tak aansturen'],
           answer: 'De takken overlappen, dus dezelfde tijd wordt twee keer geteld',
           why: 'Vergunningen zitten al in “ontwerp en vergunningen”, dus de tijd telt dubbel. Cijfer en eigenaar komen later, en de diepte is hier niet het probleem.',
         },
         {
           kind: 'best',
-          q: 'Een teamleider vraagt waarom je een boom tekent: “We willen gewoon sneller werken.” Wat is je beste antwoord?',
+          q: 'Je tekent een boom: bovenaan de doorlooptijd, daaronder de dingen waar die van afhangt. Een teamleider vraagt waarom: “We willen gewoon sneller werken.” Wat is je beste antwoord?',
           options: ['Zo zie je welke tak de meeste tijd kost en waar extra inzet loont', 'Zo zie je dat de teams samen een deel van het resultaat dragen', 'Zo kan ik per ploeg een doel zetten dat bij hun werk past', 'Zo hoef je niet te rekenen, want het plaatje zegt genoeg'],
           answer: 'Zo zie je welke tak de meeste tijd kost en waar extra inzet loont',
           close: 'Zo kan ik per ploeg een doel zetten dat bij hun werk past',
@@ -101,7 +101,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elk resultaat aan een driver die eronder hangt.',
+          q: 'Elk resultaat hangt van andere dingen af: de drivers. Welke driver hoort bij welk resultaat?',
           kind: 'match',
           pairs: [
             ['Doorlooptijd van een aansluiting', 'Tijd voor ontwerp en vergunningen'],
@@ -112,7 +112,7 @@ export default {
           why: 'Elke driver is een onderdeel waar het resultaat erboven van afhangt: ontwerp en vergunningen bepalen mee de doorlooptijd, materiaalkosten de kosten per goed stuk, de aanrijtijd de duur van de storing en de voorraad de levering.',
         },
         {
-          q: 'Je bouwt een driverboom. Zet de stappen in de goede volgorde.',
+          q: 'Je wilt een resultaat opsplitsen in een boom van dingen waar het van afhangt, een driverboom. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
             'Kies het resultaat en zet het bovenaan',
@@ -123,7 +123,7 @@ export default {
           why: 'Je begint bij het resultaat en stelt dan steeds dezelfde vraag, tak voor tak. Wie eerst takken verzint, bouwt een boom zonder top.',
         },
         {
-          q: 'Welke van deze zijn eisen aan de takken onder één punt in de boom? Kies alle juiste antwoorden.',
+          q: 'In een boom splits je een resultaat op in takken: de dingen waar het van afhangt. Waaraan moeten de takken onder hetzelfde vak voldoen? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De takken zijn ongeveer even groot',
@@ -173,9 +173,9 @@ export default {
       title: 'Het type en de diepte van een boom kiezen',
       pre: [
         {
-          q: 'Een onderdelenfabrikant wil een boom voor “klanttevredenheid over leveringen”. Een collega stelt een formule voor: tevredenheid = aandeel op tijd × aandeel kwaliteit × prijscijfer. Wat is de beste reactie?',
-          options: ['Prima: met een formule is de boom exact en kan de directie de vakjes controleren', 'Meer factoren toevoegen tot de formule maandelijks bij de enquêtescores past', 'Nagaan of tevredenheid zo vermenigvuldigt; zo niet, een logische boom tekenen', 'De boom laten vallen: tevredenheid is een gevoel en laat zich niet opdelen'],
-          answer: 'Nagaan of tevredenheid zo vermenigvuldigt; zo niet, een logische boom tekenen',
+          q: 'Een onderdelenfabrikant wil “klanttevredenheid over leveringen” in een boom opsplitsen. Een collega stelt een formule voor: tevredenheid = aandeel op tijd × aandeel kwaliteit × prijscijfer. Wat is de beste reactie?',
+          options: ['Prima: met een formule is de boom exact en kan de directie hem narekenen', 'Meer factoren toevoegen tot de formule maandelijks bij de enquêtescores past', 'Nagaan of tevredenheid zo ontstaat; zo niet, mogelijke oorzaken opschrijven', 'De boom laten vallen: tevredenheid is een gevoel en laat zich niet opdelen'],
+          answer: 'Nagaan of tevredenheid zo ontstaat; zo niet, mogelijke oorzaken opschrijven',
           why: 'Een formule is alleen eerlijk als het resultaat echt zo ontstaat. Niemand weet dat tevredenheid vermenigvuldigt, dus een logische boom met de belangrijkste drivers zegt wat je weet en niet meer.',
         },
       ],
@@ -264,41 +264,41 @@ export default {
       said: 'Wat je hoort in projecten: “Kunnen we niet gewoon een formule op elk vakje zetten? Dan is het exact.”',
       recall: [
         {
-          q: 'Welke van deze is een goede reden om een logische boom te tekenen in plaats van een rekenboom?', hint: 'Denk aan wat een rekenboom nodig heeft voordat je hem kunt tekenen.',
+          q: 'Een rekenboom rekent met een formule het getal bovenaan na. Een logische boom zet alleen mogelijke oorzaken onder elkaar. Wat is een goede reden om een logische boom te kiezen?', hint: 'Denk aan wat een rekenboom nodig heeft voordat je hem kunt tekenen.',
           options: ['Het resultaat hangt van meerdere dingen af en niemand weet hoe ze samenkomen', 'De takken zijn ongeveer even groot, dus een formule zou te simpel zijn', 'De boom heeft meer dan drie niveaus en zou op één pagina te druk worden voor lezers', 'Het cijfer bovenaan is een percentage, en op percentages werken formules niet'],
           answer: 'Het resultaat hangt van meerdere dingen af en niemand weet hoe ze samenkomen',
           why: 'Een rekenboom heeft een formule nodig die echt is hoe het resultaat ontstaat. Zonder die formule is een logische boom eerlijker. Grootte, diepte en het soort cijfer bovenaan beslissen het niet.',
         },
         {
-          q: 'Een perslijn verhoogt zijn snelheid per draaiuur met 10 procent, en het aandeel goede stuks daalt. Een collega zegt: “Dus de goede output gaat 10 procent omhoog.” Wat zeg je?',
-          options: ['Ja: in een rekenboom werkt een winst in een tak volledig door tot bovenaan', 'Het is exact, zolang de snelheid wekelijks op de lijn wordt gemeten', 'De snelheid hoort niet in de boom, want hij schaadt het aandeel goed', 'Nee: de takken duwen elkaar, dus kijk met data naar het aandeel goed'],
-          answer: 'Nee: de takken duwen elkaar, dus kijk met data naar het aandeel goed',
+          q: 'Goede output = draaiuren × stuks per draaiuur × aandeel goed. Een perslijn gaat 10 procent sneller draaien en daarbij daalt het aandeel goede stuks. Een collega zegt: “Dus de goede output gaat 10 procent omhoog.” Wat zeg je?',
+          options: ['Ja: in zo’n formule werkt winst in één factor volledig door in de uitkomst', 'Het is exact, zolang de snelheid wekelijks op de lijn wordt gemeten', 'De snelheid hoort niet in de formule, want ze schaadt het aandeel goed', 'Nee: de ene winst kost de andere, dus kijk in de cijfers naar het aandeel goed'],
+          answer: 'Nee: de ene winst kost de andere, dus kijk in de cijfers naar het aandeel goed',
           why: 'De vermenigvuldiging klopt alleen als de andere factoren blijven waar ze zijn. Daalt er een mee met de snelheid, dan is de winst kleiner. Data laten zien hoeveel.',
         },
         {
-          q: 'Een tak in de boom is klein en heeft geen data en geen eigenaar. Wat doe je ermee?',
-          options: ['Verder opdelen, zodat de boom compleet is en er geen tak onverklaard overblijft', 'Laten op dit niveau: een opdeling is een vakje dat niemand kan meten of beheren', 'Aan de directeur geven, want die overziet het geheel en kan erover beslissen', 'De tak weghalen, want een kleine tak doet er voor het resultaat niet toe'],
-          answer: 'Laten op dit niveau: een opdeling is een vakje dat niemand kan meten of beheren',
+          q: 'Je splitst een resultaat in een boom op. Eén tak is klein en heeft geen data en geen eigenaar. Een collega wil hem nog verder opsplitsen. Wat doe je ermee?',
+          options: ['Verder opdelen, zodat de boom compleet is en er geen tak onverklaard overblijft', 'Laten op dit niveau: dieper geeft vakjes die niemand kan meten of beheren', 'Aan de directeur geven, want die overziet het geheel en kan erover beslissen', 'De tak weghalen, want een kleine tak doet er voor het resultaat niet toe'],
+          answer: 'Laten op dit niveau: dieper geeft vakjes die niemand kan meten of beheren',
           why: 'Elk niveau kost een cijfer en een eigenaar. Een niveau zonder die twee is een gok. De tak weghalen maakt de boom onvolledig, want hij hoort nog steeds bij het resultaat.',
         },
         {
           kind: 'best',
-          q: 'De directeur wil elke tak van de storingsboom wekelijks meten, tot vijf niveaus diep. Wat is je beste advies?',
-          options: ['Doen wat hij zegt: een volle boom geeft het beste beeld van waar de tijd zit', 'Overal bij drie niveaus stoppen, zodat de boom voor iedereen goed leesbaar blijft', 'Alleen dieper gaan onder de grootste tak, en hem de bovenste niveaus laten zien', 'Elk team zelf laten bepalen hoe diep het gaat, want zij kennen hun werk'],
-          answer: 'Alleen dieper gaan onder de grootste tak, en hem de bovenste niveaus laten zien',
-          close: 'Overal bij drie niveaus stoppen, zodat de boom voor iedereen goed leesbaar blijft',
+          q: 'Een boom splitst stroomstoringen op in oorzaken, en die weer in kleinere delen. De directeur wil elk vakje wekelijks meten, tot vijf lagen diep. Wat is je beste advies?',
+          options: ['Doen wat hij zegt: een volle boom geeft het beste beeld van waar de tijd zit', 'Overal bij drie lagen stoppen, zodat de boom voor iedereen goed leesbaar blijft', 'Alleen dieper gaan onder de grootste tak, en hem de bovenste lagen laten zien', 'Elk team zelf laten bepalen hoe diep het gaat, want zij kennen hun werk'],
+          answer: 'Alleen dieper gaan onder de grootste tak, en hem de bovenste lagen laten zien',
+          close: 'Overal bij drie lagen stoppen, zodat de boom voor iedereen goed leesbaar blijft',
           why: 'Diepte hoort waar het gat groot is en de oorzaak onduidelijk, en elke lezer heeft de diepte nodig die bij zijn besluit past. Overal dezelfde diepte is voor sommige takken te diep en voor andere te ondiep. Een volle boom geeft veertig cijfers en teams die alleen kiezen geven geen gedeeld beeld.',
         },
         {
-          q: 'Twee teams delen de tak “wachten op een ploeg”: planning en de ploegen in het veld. Wie is eigenaar van het cijfer?',
+          q: 'In een boom is “wachten op een ploeg” een tak met een eigen cijfer. Zowel de planning als de ploegen in het veld hebben er invloed op. Wie maak je eigenaar van het cijfer?',
           options: ['Eén team als eigenaar, met een ondersteunend cijfer voor het andere team', 'Beide teams evenveel, zodat beide zich verantwoordelijk voelen', 'De directeur, want de tak loopt over twee teams', 'Niemand, want een gedeelde tak kan geen cijfer krijgen dat één team beheert'],
           answer: 'Eén team als eigenaar, met een ondersteunend cijfer voor het andere team',
-          why: 'Een tak met twee halve eigenaren heeft geen eigenaar. Eén eigenaar en één ondersteunend cijfer houdt duidelijk wie handelt. De directeur kan niet wekelijks handelen, en zonder cijfer kan niemand sturen.',
+          why: 'Met twee halve eigenaren heeft een cijfer geen eigenaar. Eén eigenaar en een ondersteunend cijfer voor het andere team houden duidelijk wie handelt. De directeur kan niet wekelijks handelen, en zonder cijfer kan niemand sturen.',
         },
       ],
       practice: [
         {
-          q: 'Koppel elk resultaat aan de boom die er het best bij past.',
+          q: 'Een rekenboom rekent het bovenste getal uit met een formule; een logische boom noemt mogelijke oorzaken. Welke boom past bij welk resultaat?',
           kind: 'match',
           pairs: [
             ['Duur van een storing, als stappen na elkaar', 'Rekenboom: een som'],
@@ -309,7 +309,7 @@ export default {
           why: 'De eerste twee worden door een proces gemaakt met een formule die klopt. Voor tevredenheid en meldbereidheid is geen formule bekend, dus noem je de belangrijkste drivers en zeg je niet meer dan je weet.',
         },
         {
-          q: 'Welke van deze zijn tekenen dat een formule in een boom schijnnauwkeurigheid geeft? Kies alle juiste antwoorden.',
+          q: 'Een boom rekent met een formule het cijfer bovenaan uit. Soms lijkt dat precies, maar klopt de som niet met het werk. Waaraan zie je dat? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'De eenheden van de takken passen niet bij de formule',
@@ -322,16 +322,16 @@ export default {
             'Stappen die naast elkaar lopen worden opgeteld alsof ze achter elkaar lopen',
             'Twee takken tellen dezelfde uren mee',
           ],
-          why: 'Eenheden die niet passen, parallelle stappen die worden opgeteld en dubbel tellen laten de formule iets zeggen wat het proces niet doet. Een percentage bovenaan is geen probleem.',
+          why: 'Eenheden die niet passen, stappen naast elkaar die worden opgeteld en dubbel tellen laten de formule iets zeggen wat in het werk niet gebeurt. Een percentage bovenaan is geen probleem.',
         },
         {
-          q: 'Je bepaalt hoe diep een boom gaat. Zet de stappen in de goede volgorde.',
+          q: 'Je splitst een resultaat op in een boom en wilt niet overal even diep gaan. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
             'Teken het eerste niveau en zet de data erbij',
-            'Zoek de tak met het grootste gat en de minste duidelijkheid',
-            'Deel die tak op tot een team erop kan handelen',
-            'Laat de kleine takken op hun niveau en controleer dat elk niveau data en een eigenaar heeft',
+            'Zoek in die data de tak die het verst achterblijft en het minst duidelijk is',
+            'Deel die tak op tot een team er iets mee kan doen',
+            'Laat de kleine takken zo en controleer of ook de nieuwe, diepere vakjes data en een eigenaar hebben',
           ],
           why: 'De data bepalen waar je dieper gaat, dus die komen eerst. Pas dan deel je op, en alleen onder de tak die dat nodig heeft. Als laatste controleer je dat elk niveau te meten en te beheren is.',
         },

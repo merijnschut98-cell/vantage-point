@@ -17,6 +17,7 @@ export default {
       parts: [
         {
           id: 'what',
+          model: { id: 'perf.goals.smart.what', after: 0 },
           title: 'Wat SMART is',
           teach: [
             'SMART komt uit een kort artikel van George Doran uit 1981 in Management Review. Zijn letters: Specific (specifiek), Measurable (meetbaar), Assignable (toewijsbaar: er is iemand die het gaat doen), Realistic (realistisch) en Time-related (tijdgebonden). Latere versies maken er vaak Achievable (haalbaar) en Relevant van.\n\nEen SMART-doel op de vloer: “Uitval op perslijn 2 van 4% naar 3% van de gemaakte stuks voor 30 juni; eigenaar: de lijnleider.”',
@@ -31,6 +32,7 @@ export default {
         },
         {
           id: 'words',
+          model: { id: 'perf.goals.smart.words', after: 0 },
           title: 'Vier woorden uit elkaar',
           teach: [
             'Vier woorden die door elkaar lopen. Het doel (goal) zegt wat je wilt en waarom: minder klachten, lagere kosten. De KPI is het cijfer dat het laat zien: uitval in %. De streefwaarde (target) is het niveau waar je op mikt: 3%. De deadline is wanneer.\n\nOp een bord in de fabriek betekent “target” meestal de groene lijn in de grafiek. Schrijf alle vier op, anders wordt er gediscussieerd over welke er nou was afgesproken.',
@@ -59,6 +61,7 @@ export default {
         },
         {
           id: 'stronger',
+          model: { id: 'perf.goals.smart.stronger', after: 0 },
           title: 'Sterker maken en wat misgaat',
           teach: [
             'Maak een SMART-doel sterker in drie stappen. Voeg de eerste acties toe: “door de twee grootste defectoorzaken op de pareto aan te pakken” (een grafiek met oorzaken van groot naar klein). Voeg een bewaker toe: een gekoppelde indicator, zoals output per dienst, die niet mag zakken. En zeg wat je níet gaat doen, zodat het doel niet stilletjes alle tijd van het team opslokt.',
@@ -130,9 +133,9 @@ export default {
           why: 'Het doel zegt waarom, de KPI is het cijfer, de streefwaarde het niveau en de deadline het moment.',
         },
         {
-          q: 'Een teamleider schrijft: “Minder vergeten logboekregels.” Zet de stappen om hier een sterk doel van te maken in een logische volgorde.',
+          q: 'Een teamleider schrijft als doel alleen “Minder vergeten logboekregels”. Zet de stappen om er een sterk doel van te maken in een logische volgorde.',
           kind: 'order',
-          items: ['Kies het cijfer en meet het huidige niveau', 'Zet de streefwaarde, de datum en de eigenaar erbij', 'Voeg de eerste acties toe', 'Voeg een bewaker toe die niet mag zakken'],
+          items: ['Kies het cijfer en meet het huidige niveau', 'Zet de streefwaarde, de datum en de eigenaar erbij', 'Voeg de eerste acties toe', 'Bepaal wat door die acties niet slechter mag worden'],
           why: 'Zonder cijfer en nulmeting kun je geen niveau kiezen. Pas als je weet waarheen, kies je de acties en wat intussen niet slechter mag worden.',
         },
       ],
@@ -181,6 +184,7 @@ export default {
       parts: [
         {
           id: 'works',
+          model: { id: 'perf.goals.targets.works', after: 1 },
           title: 'Specifiek en moeilijk',
           teach: [
             'De doelzettingstheorie (goal-setting theory) van Edwin Locke en Gary Latham, gebouwd op zo’n 400 studies (samengevat in hun overzicht uit 2002), laat zien dat specifieke, moeilijke doelen tot betere prestaties leiden dan “doe je best”.\n\nDat geldt zolang drie dingen geregeld zijn: doelacceptatie (mensen vinden het doel de moeite waard en haalbaar), de vaardigheden om het te doen, en feedback op de voortgang. Een doel waar niemand in gelooft, is geen doel maar een wens.',
@@ -198,6 +202,7 @@ export default {
         },
         {
           id: 'baseline',
+          model: { id: 'perf.goals.targets.baseline', after: 0 },
           title: 'Vanaf de baseline',
           teach: [
             'Baseer een doel op data, niet op vorig jaar plus tien procent. Begin bij de nulmeting (baseline): het huidige niveau, gemeten over de laatste weken. Kijk dan naar de spreiding: welke weken waren het best, en waarom ging het toen goed?\n\nEen doel dicht bij de beste weken die je echt gehaald hebt, is geloofwaardig. Een doel voorbij alles wat je ooit hebt gezien, vraagt om een andere werkwijze. Zeg dan wat er verandert.',
@@ -217,6 +222,7 @@ export default {
         },
         {
           id: 'range',
+          model: { id: 'perf.goals.targets.range', after: 0 },
           title: 'Bandbreedte en actiegrens',
           teach: [
             'Werk met een bandbreedte, niet met één punt, want resultaten schommelen van week tot week. “Tussen 83 en 87%, mikpunt 85” laat een team een normale week onderscheiden van een echte verandering. Eén punt maakt van elke normale dip een mislukking.\n\nHoud het doel (waar we heen willen) los van de actiegrens (trigger): het niveau waarop we stoppen en een oorzaak zoeken, zoals elke week onder de 80%. Hoe je die grens kiest, staat in de les Waar leg je de actiegrens? van de module Spreiding en besluiten.',
@@ -284,13 +290,13 @@ export default {
           why: 'Acceptatie, vaardigheid en feedback zijn de voorwaarden. Een bonus of een aankondiging vervangt die niet.',
         },
         {
-          q: 'Een klantenservice wil een doel voor de afhandeltijd. Zet de stappen in een logische volgorde.',
+          q: 'Een klantenservice wil een doel voor de tijd die een gesprek afhandelen kost. Zet de stappen in een logische volgorde.',
           kind: 'order',
-          items: ['Meet het huidige niveau over de laatste weken', 'Zoek de beste weken en wat ze anders maakte', 'Spreek met het team een bandbreedte af', 'Spreek een evaluatiemoment af'],
+          items: ['Meet het huidige niveau over de laatste weken', 'Zoek de beste weken en wat ze anders maakte', 'Spreek met het team een boven- en ondergrens af', 'Spreek een evaluatiemoment af'],
           why: 'Eerst het vertrekpunt, dan wat al haalbaar bleek, dan het doel met het team, en daarna kijken of het werkt.',
         },
         {
-          q: 'Koppel elk begrip aan wat het doet.',
+          q: 'Een team spreekt een doel af als een bandbreedte, bijvoorbeeld 83 tot 87% op tijd. Koppel elk begrip aan wat het doet.',
           kind: 'match',
           pairs: [
             ['Nulmeting', 'Laat zien waar je nu staat'],
@@ -298,7 +304,7 @@ export default {
             ['Actiegrens', 'Zegt wanneer je stopt en een oorzaak zoekt'],
             ['Mikpunt', 'Geeft de richting binnen de band'],
           ],
-          why: 'Elk van de vier heeft een eigen taak. Houd vooral doel en actiegrens uit elkaar.',
+          why: 'Zonder nulmeting weet je niet of het beter gaat. De band vangt gewone schommeling op en het mikpunt houdt de richting. De actiegrens zegt wanneer wachten niet meer kan; verwar je die met het mikpunt, dan grijp je bij elke zwakke week in.',
         },
       ],
       situation: {
@@ -347,6 +353,7 @@ export default {
       parts: [
         {
           id: 'learning',
+          model: { id: 'perf.goals.stretch.learning', after: 1 },
           title: 'Prestatiedoel of leerdoel',
           teach: [
             'Een prestatiedoel noemt de uitkomst: 40 orders per uur. Een leerdoel noemt wat je wilt ontdekken: vind drie manieren om het zoeken in het magazijn te verkorten.\n\nSeijts en Latham (2005) raden een leerdoel aan als de taak nieuw of ingewikkeld is en de aanpak nog onbekend. Een hard uitkomstdoel laat mensen dan haastig van alles proberen.',
@@ -364,6 +371,7 @@ export default {
         },
         {
           id: 'fit',
+          model: { id: 'perf.goals.stretch.fit', after: 1 },
           title: 'Wanneer een stretchdoel past',
           teach: [
             'Een stretchdoel ligt ver voorbij alles wat ooit gehaald is, zoals de doorlooptijd halveren zonder dat iemand weet hoe. Sitkin en collega’s (2011) beschreven een paradox: organisaties met recent succes en reserves in mensen en geld kunnen zo’n doel het best dragen, maar kiezen het het minst. Organisaties die het moeilijk hebben, grijpen er het vaakst naar en lopen het meeste risico.',
@@ -395,6 +403,7 @@ export default {
         },
         {
           id: 'team',
+          model: { id: 'perf.goals.stretch.team', after: 0 },
           title: 'Team of persoon',
           teach: [
             'Hangt het resultaat af van samenwerking, dan past een teamdoel. Persoonlijke doelen kunnen dan betekenen dat iemand zijn eigen cijfer redt ten koste van een collega. In onderzoek naar groepsdoelen (Kleingeld en collega’s, 2011) schaadden persoonlijke doelen gericht op het eigen resultaat het groepsresultaat; persoonlijke doelen gericht op de eigen bijdrage aan de groep hielpen juist.\n\nBij werk dat iemand alleen doet, kan een eigen doel wel. Controleer dan dat het het teamdoel niet tegenwerkt.',
@@ -425,7 +434,7 @@ export default {
           why: 'De aanpak is nog onbekend, dus eerst leren. Het oude doel lijkt veilig, maar trekt aandacht naar het getal voor iemand weet hoe het moet.',
         },
         {
-          q: 'Welke organisatie kan volgens Sitkin en collega’s een stretchdoel het best dragen?',
+          q: 'Een stretchdoel ligt zo ver boven wat nu lukt dat je niet weet hoe je het haalt. Welke organisatie kan zo’n doel volgens onderzoekers het best dragen?',
           options: ['Een organisatie die het de laatste tijd goed deed en ruimte over heeft', 'Een organisatie die verlies maakt en snel een ommekeer nodig heeft', 'Een organisatie waar de afdelingen al volgepland zijn', 'Een organisatie die net een reeks projecten heeft zien mislukken'],
           answer: 'Een organisatie die het de laatste tijd goed deed en ruimte over heeft',
           why: 'Die kan proberen en missen zonder om te vallen. Juist organisaties in nood grijpen er vaker naar, en dat is de paradox.',
@@ -446,19 +455,19 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke situatie aan het soort doel dat het best past.',
+          q: 'Een manager wil vier teams een doel geven, maar niet elk soort doel past overal. Koppel elke situatie aan het soort doel dat het best past.',
           kind: 'match',
           pairs: [
-            ['Bekend werk, aandacht zakt weg', 'Prestatiedoel'],
-            ['Nieuwe taak, aanpak onbekend', 'Leerdoel'],
-            ['Reserves over, ruimte om te experimenteren', 'Stretchdoel'],
-            ['Werk dat van elkaar afhangt', 'Teamdoel'],
+            ['Het team kent het werk goed, maar de aandacht zakt weg', 'Prestatiedoel (op de uitkomst)'],
+            ['Het team krijgt een nieuwe taak en kent de aanpak niet', 'Leerdoel (manieren vinden)'],
+            ['Het team heeft tijd en mensen over om te proberen', 'Stretchdoel (ver boven nu)'],
+            ['De teamleden zijn voor hun werk van elkaar afhankelijk', 'Teamdoel (samen)'],
           ],
-          why: 'Het soort doel volgt uit de taak en de omstandigheden, niet uit hoe ambitieus de manager wil klinken.',
+          why: 'Bij bekend werk weet men hoe, dus een getal op de uitkomst helpt. Is de aanpak onbekend, dan moet je die eerst vinden. Ver boven nu reiken kan alleen met ruimte om te missen. En wie van elkaar afhangt, helpt elkaar minder met ieder een eigen doel.',
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Welke feiten pleiten ervoor een stretchdoel te steunen? Kies alle juiste antwoorden.',
+          q: 'Een manager wil een team een doel geven dat ver boven wat nu lukt ligt, een stretchdoel. Welke feiten pleiten daarvoor? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Twee mensen kunnen een dag per week vrij worden gemaakt', 'Het doel staat al op een poster in de hal', 'Het team mag proberen en missen zonder verwijt', 'De resultaten waren het afgelopen jaar goed', 'Er is een bonus voor de snelste persoon'],
           answers: ['Twee mensen kunnen een dag per week vrij worden gemaakt', 'Het team mag proberen en missen zonder verwijt', 'De resultaten waren het afgelopen jaar goed'],
@@ -510,6 +519,7 @@ export default {
       parts: [
         {
           id: 'system',
+          model: { id: 'perf.goals.deming.system', after: 1 },
           title: 'Punt 11 en het systeem',
           teach: [
             'W. Edwards Deming, de statisticus die na de oorlog kwaliteit doceerde in Japan, zette in Out of the Crisis (1986) 14 punten voor management op een rij. Punt 11: schaf quota op de vloer af, en schaf sturen op doelstellingen (management by objective) af, managen met getalsdoelen; zet er leiderschap voor in de plaats.\n\nZijn redenering: in een stabiel proces, waarvan de resultaten alleen rond een vast gemiddelde schommelen, bepaalt het systeem het resultaat. Een doel zonder methode verandert de druk, niet het resultaat. Zijn vraag was: met welke methode?',
@@ -527,6 +537,7 @@ export default {
         },
         {
           id: 'ways',
+          model: { id: 'perf.goals.deming.ways', after: 1 },
           title: 'Drie manieren om te halen',
           teach: [
             'Brian Joiner, die met Deming werkte, noemde drie manieren waarop mensen een doel halen: het systeem verbeteren, het systeem vervormen, of de data vervormen. Alleen de eerste helpt, en die vraagt een methode.',
@@ -583,10 +594,10 @@ export default {
       said: 'Wat je hoort in projecten: “Prima, negentig procent. Met welke methode?”',
       recall: [
         {
-          q: 'Een team levert 85% van de orders op tijd; het doel is 95%. Bij de meeste late orders kwam het materiaal te laat bij de machine. Waardoor krijgen klanten ook over drie maanden hun order vaker op tijd?',
-          options: ['Een extra ploeg inzetten tot de late orders weg zijn', 'De orders die bijna te laat zijn, telkens voor laten gaan', 'De leveranciers een boete geven bij een late levering', 'Een order starten zodra het materiaal ervoor klaarligt'],
-          answer: 'Een order starten zodra het materiaal ervoor klaarligt',
-          why: 'Zo haal je weg waardoor orders stilliggen, en dat werkt over drie maanden nog. Een extra ploeg helpt om een achterstand in te lopen, maar daarna komt die terug. Voorrang geven maakt andere orders laat. En of het bij de leverancier misgaat of in het eigen magazijn, weet je nog niet.',
+          q: 'Een team levert 85% van de orders op tijd; het doel is 95%. Bij de meeste late orders lag het werk halverwege stil omdat er materiaal ontbrak. Welke maatregel helpt ook over drie maanden nog?',
+          options: ['Een extra ploeg inzetten tot de late orders weg zijn', 'De orders die bijna te laat zijn, telkens voor laten gaan', 'De leveranciers een boete geven bij een late levering', 'Een order pas starten als het materiaal ervoor klaarligt'],
+          answer: 'Een order pas starten als het materiaal ervoor klaarligt',
+          why: 'De order blijft dan niet halverwege liggen wachten, en dat werkt over drie maanden nog. Een extra ploeg loopt een achterstand in, maar daarna komt die terug. Voorrang geven maakt andere orders laat. Waarom het materiaal laat is, bij de leverancier of in eigen magazijn, zoek je daarna uit.',
         },
         {
           q: 'De maandelijkse leverbetrouwbaarheid is stabiel: ze schommelt rond 88%, zonder trend en zonder verandering in de werkwijze. Het doel wordt op precies 88% gezet. Hoeveel maanden verwacht je ongeveer onder het doel in de komende 12 maanden?',
@@ -612,14 +623,14 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke reactie op een doel aan de juiste naam van Joiner.',
+          q: 'Volgens kwaliteitsdeskundige Joiner reageert een organisatie op een doel op drie manieren: het werk verbeteren, het werk verbuigen of de cijfers verbuigen. Wat is elk geval?',
           kind: 'match',
           pairs: [
-            ['Een nieuwe materiaalcheck voor de start', 'Het systeem verbeteren'],
-            ['Lastige klussen naar volgende maand schuiven', 'Het systeem vervormen'],
-            ['Te late orders anders tellen', 'De data vervormen'],
+            ['Een nieuwe materiaalcheck voor de start', 'Het werk verbeteren'],
+            ['Lastige klussen naar volgende maand schuiven', 'Het werk verbuigen om het cijfer'],
+            ['Te late orders anders tellen', 'De cijfers verbuigen'],
           ],
-          why: 'Alleen de eerste verandert het werk zo dat het resultaat echt beter wordt.',
+          why: 'Een materiaalcheck maakt het werk zelf beter. Klussen doorschuiven verandert wat er wanneer gebeurt om het cijfer te redden, niet de prestatie. Anders tellen verandert alleen wat op papier staat.',
         },
         {
           lintOk: 'select-all: the absolute word is in a right answer, there is no single key',
@@ -630,10 +641,10 @@ export default {
           why: 'Gewone schommeling hoort bij echt werk, en een getest nieuwe werkwijze is verbetering. De andere drie veranderen het cijfer zonder het werk te verbeteren.',
         },
         {
-          q: 'Een klant vraagt een doel voor volgend jaar. Zet je vragen in een logische volgorde.',
+          q: 'Een klant vraagt je om voor volgend jaar een getal te kiezen voor zijn uitvalcijfer. Jij stelt eerst vier vragen. Zet ze in een logische volgorde.',
           kind: 'order',
-          items: ['Is het proces stabiel, en op welk niveau?', 'Wat ligt in handen van de mensen die het doel krijgen?', 'Met welke methode gaat het beter?', 'Welk niveau past bij het effect van die methode?'],
-          why: 'Eerst weten wat het systeem nu doet, dan wie er invloed op heeft, dan hoe, en pas dan het getal.',
+          items: ['Wisselt het cijfer gewoon rond een vast niveau, en welk?', 'Wie heeft in de hand wat dat cijfer bepaalt?', 'Met welke methode kunnen die mensen het verbeteren?', 'Welk getal past bij wat die methode oplevert?'],
+          why: 'Eerst weten wat het proces nu doet, dan wie er invloed op heeft, dan met welke methode die mensen het beter kunnen doen. Pas dan kun je een getal kiezen dat bij die methode past; een getal vooraf is een wens.',
         },
       ],
       situation: {

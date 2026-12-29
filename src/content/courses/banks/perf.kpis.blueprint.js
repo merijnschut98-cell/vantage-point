@@ -92,9 +92,9 @@ export default {
       ),
       2: L(
         ['Een KPI-kaart gebruiken: noemer, keuzes die het cijfer veranderen, percentiel naast gemiddelde, doel tegenover actiegrens.'],
-        ['Use a KPI card: denominator, choices that change the number, percentile beside average, target against action limit.'],
+        ['Use a KPI card: denominator, choices that change the number, percentile beside average, target against action line.'],
         ['Een lager percentage is beter werk', 'Elk veld van de kaart verandert het cijfer', 'Boven de actiegrens is het doel gehaald', 'Een percentiel of gemiddelde is de tijd van een gewoon geval'],
-        ['A lower percentage is better work', 'Every field of the card changes the number', 'Above the action limit the target is met', 'A percentile or average is the time of an ordinary case'],
+        ['A lower percentage is better work', 'Every field of the card changes the number', 'Above the action line the target is met', 'A percentile or average is the time of an ordinary case'],
       ),
       3: L(
         ['Een definitiewijziging doorvoeren: vergelijkbaar maken, twee regels naast elkaar lezen en het doel opnieuw zetten.'],

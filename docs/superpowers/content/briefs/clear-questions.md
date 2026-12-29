@@ -198,6 +198,7 @@ Second round, with the four checks and a written proof per question (24 December
 | eng.drawings | 129 | 60 | 76 | 51 |
 | eng.mechanics | 126 | 48 | 59 | 38 |
 | perf.data | 128 | 24 | 41 | 18 |
+| perf.goals (with its bank of 48) | 211 | 134 | 134 | - |
 | world.money | 146 | 29 | 39 | 33 |
 | eng.fluids | 128 | 33 | - | 46 |
 | eng.power | 117 | 26 | - | 43 |
@@ -205,6 +206,8 @@ Second round, with the four checks and a written proof per question (24 December
 | eng.ot | 122 | 18 | - | 22 |
 | eng.cyber | 114 | 13 | - | 26 |
 | eng.itbasics | 113 | 15 | - | 31 |
+| perf.kpis (29 Dec, lesson questions) | 142 | 67 | 67 | - |
+| perf.kpis bank (29 Dec) | 45 | 13 | 13 | - |
 
 After that a fresh reader read all of these again and repaired 64 (first five), 153 (consult to portfolio, of which 99 only the explanation), 62 (analyse to land) and 80 (Speaking). Weakest point in that reading: explanations that repeat the answer.
 

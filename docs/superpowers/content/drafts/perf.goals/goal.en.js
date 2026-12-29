@@ -17,6 +17,7 @@ export default {
       parts: [
         {
           id: 'what',
+          model: { id: 'perf.goals.smart.what', after: 0 },
           title: 'What SMART is',
           teach: [
             'SMART comes from a short 1981 article by George Doran in Management Review. His letters: Specific, Measurable, Assignable (someone is named to do it), Realistic and Time-related. Later versions often read Achievable and Relevant instead.\n\nA SMART goal on the floor: “Cut scrap on press line 2 from 4% to 3% of parts made by 30 June; owner: the line leader.”',
@@ -31,6 +32,7 @@ export default {
         },
         {
           id: 'words',
+          model: { id: 'perf.goals.smart.words', after: 0 },
           title: 'Four words kept apart',
           teach: [
             'Four words that get mixed up. The goal says what you want and why: fewer customer complaints, lower cost. The KPI is the number that shows it: scrap in %. The target is the level you aim for: 3%. The deadline is when.\n\nOn a plant board, “target” usually means the green line on the chart. Write all four down, or people will argue about which one was agreed.',
@@ -59,6 +61,7 @@ export default {
         },
         {
           id: 'stronger',
+          model: { id: 'perf.goals.smart.stronger', after: 0 },
           title: 'Stronger goals and what goes wrong',
           teach: [
             'Make a SMART goal stronger in three steps. Add the first actions: “by fixing the two biggest defect causes on the Pareto” (a chart of causes ranked from biggest to smallest). Add a guard: a paired indicator, such as output per shift, that must not drop. And say what you won’t do, so the goal doesn’t quietly eat all the team’s time.',
@@ -130,9 +133,9 @@ export default {
           why: 'The goal says why, the KPI is the number, the target is the level and the deadline is the moment.',
         },
         {
-          q: 'A team leader writes: “Reduce missed logbook entries.” Put the steps to turn this into a strong goal in a logical order.',
+          q: 'A team leader writes only “Fewer missed logbook entries” as a goal. Put the steps to make it a strong goal in a logical order.',
           kind: 'order',
-          items: ['Choose the number and measure today’s level', 'Add the target, the date and the owner', 'Add the first actions', 'Add a guard that must not drop'],
+          items: ['Choose the number and measure today’s level', 'Add the target, the date and the owner', 'Add the first actions', 'Decide what those actions must not make worse'],
           why: 'Without a number and a baseline you cannot pick a level. Only when you know where to go do you pick the actions and what must not get worse.',
         },
       ],
@@ -181,6 +184,7 @@ export default {
       parts: [
         {
           id: 'works',
+          model: { id: 'perf.goals.targets.works', after: 1 },
           title: 'Specific and difficult',
           teach: [
             'Goal-setting theory, built by Edwin Locke and Gary Latham from some 400 studies (summed up in their 2002 review), finds that specific, difficult goals lead to better performance than “do your best”.\n\nThat holds as long as three things are in place: goal acceptance (people agree the goal is worth it and possible), the skills to do it, and feedback on progress. A target nobody believes is not a target, it’s a wish.',
@@ -198,6 +202,7 @@ export default {
         },
         {
           id: 'baseline',
+          model: { id: 'perf.goals.targets.baseline', after: 0 },
           title: 'Start from the baseline',
           teach: [
             'Base a target on data, not on last year plus ten percent. Start from the baseline: the current level, measured over recent weeks. Then look at the spread: which weeks were best, and what made them work?\n\nA target close to the best weeks you have actually achieved is believable. A target beyond anything you’ve ever seen needs a changed method behind it. Say what changes.',
@@ -217,6 +222,7 @@ export default {
         },
         {
           id: 'range',
+          model: { id: 'perf.goals.targets.range', after: 0 },
           title: 'Range and action line',
           teach: [
             'Use a target range, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the action line (trigger): the level at which we stop and look for a cause, such as any week below 80%. To choose that line, see the lesson Where do you set the action line? in the module Variation and decisions.',
@@ -284,13 +290,13 @@ export default {
           why: 'Acceptance, skills and feedback are the conditions. A bonus or an announcement does not replace them.',
         },
         {
-          q: 'A customer service desk wants a target for handling time. Put the steps in a logical order.',
+          q: 'A customer service desk wants a target for the time it takes to handle a call. Put the steps in a logical order.',
           kind: 'order',
-          items: ['Measure today’s level over recent weeks', 'Find the best weeks and what made them different', 'Agree a range with the team', 'Agree when to review it'],
+          items: ['Measure today’s level over recent weeks', 'Find the best weeks and what made them different', 'Agree an upper and lower limit with the team', 'Agree when to review it'],
           why: 'First the starting point, then what has proved possible, then the target with the team, then check whether it works.',
         },
         {
-          q: 'Match each term to what it does.',
+          q: 'A team agrees its goal as a range, for example 83 to 87% on time. Match each term to what it does.',
           kind: 'match',
           pairs: [
             ['Baseline', 'Shows where you stand now'],
@@ -298,7 +304,7 @@ export default {
             ['Action line', 'Says when you stop and look for a cause'],
             ['Aim', 'Gives the direction inside the range'],
           ],
-          why: 'Each of the four has its own job. Keep the target and the trigger apart in particular.',
+          why: 'Without a baseline you cannot tell if things improve. The range absorbs ordinary variation and the aim keeps the direction. The action line says when waiting is over; confuse it with the aim and you step in at every weak week.',
         },
       ],
       situation: {
@@ -347,6 +353,7 @@ export default {
       parts: [
         {
           id: 'learning',
+          model: { id: 'perf.goals.stretch.learning', after: 1 },
           title: 'Performance or learning goal',
           teach: [
             'A performance goal names the outcome: 40 orders an hour. A learning goal names what you want to find out: find three ways to shorten the searching in the warehouse.\n\nSeijts and Latham (2005) advise a learning goal when the task is new or complex and the approach is still unknown. A hard outcome goal then makes people try all sorts of things in a hurry.',
@@ -364,6 +371,7 @@ export default {
         },
         {
           id: 'fit',
+          model: { id: 'perf.goals.stretch.fit', after: 1 },
           title: 'When a stretch goal fits',
           teach: [
             'A stretch goal lies far beyond anything ever achieved, such as halving lead time when nobody knows how. Sitkin and colleagues (2011) described a paradox: organisations with recent success and spare people and money can best carry such a goal, yet choose it least. Struggling organisations reach for it most and run the most risk.',
@@ -395,6 +403,7 @@ export default {
         },
         {
           id: 'team',
+          model: { id: 'perf.goals.stretch.team', after: 0 },
           title: 'Team or individual',
           teach: [
             'If the result depends on working together, a team goal fits. Individual goals can then mean someone saves their own number at a colleague’s expense. In research on group goals (Kleingeld and colleagues, 2011), personal goals aimed at one’s own result hurt the group result, while personal goals aimed at one’s contribution to the group helped.\n\nFor work someone does alone, an individual goal is fine. Then check that it does not work against the team goal.',
@@ -425,7 +434,7 @@ export default {
           why: 'The approach is still unknown, so learn first. The old target looks safe, but it pulls attention to the number before anyone knows how.',
         },
         {
-          q: 'According to Sitkin and colleagues, which organisation can best carry a stretch goal?',
+          q: 'A stretch goal lies so far above today’s level that you do not know how to reach it. According to researchers, which organisation can best carry such a goal?',
           options: ['One that did well lately and has slack to spare', 'One that is losing money and needs a quick turnaround', 'One where the departments are already fully booked', 'One that has just seen a series of projects fail'],
           answer: 'One that did well lately and has slack to spare',
           why: 'It can try and miss without falling over. Organisations in trouble reach for stretch goals more often, and that is the paradox.',
@@ -446,19 +455,19 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each situation to the kind of goal that fits best.',
+          q: 'A manager wants to give four teams a goal, but not every kind fits everywhere. Match each situation to the kind of goal that fits best.',
           kind: 'match',
           pairs: [
-            ['Known work, attention slipping', 'Performance goal'],
-            ['New task, approach unknown', 'Learning goal'],
-            ['Spare reserves, room to experiment', 'Stretch goal'],
-            ['Work that depends on each other', 'Team goal'],
+            ['The team knows the work well, but attention is slipping', 'Performance goal (on the outcome)'],
+            ['The team gets a new task and does not know the approach', 'Learning goal (find ways)'],
+            ['The team has time and people to spare for trying', 'Stretch goal (far above today)'],
+            ['The members depend on each other for their work', 'Team goal (together)'],
           ],
-          why: 'The kind of goal follows from the task and the circumstances, not from how ambitious the manager wants to sound.',
+          why: 'With known work people know how, so a number on the outcome helps. With an unknown approach you must find it first. Reaching far above today needs room to miss. And people who depend on each other help less when each has a goal of their own.',
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Which facts speak for supporting a stretch goal? Choose all correct answers.',
+          q: 'A manager wants to give a team a goal far above what it can do today, a stretch goal. Which facts speak for doing so? Select all that apply.',
           kind: 'all',
           options: ['Two people can be freed one day a week', 'The goal is already on a poster in the hall', 'The team may try things and miss without blame', 'Results were solid over the past year', 'There is a bonus for the fastest person'],
           answers: ['Two people can be freed one day a week', 'The team may try things and miss without blame', 'Results were solid over the past year'],
@@ -510,6 +519,7 @@ export default {
       parts: [
         {
           id: 'system',
+          model: { id: 'perf.goals.deming.system', after: 1 },
           title: 'Point 11 and the system',
           teach: [
             'W. Edwards Deming, the statistician who taught quality in Japan after the war, listed 14 points for management in Out of the Crisis (1986). Point 11: eliminate quotas on the floor, and eliminate management by objective, managing by numerical goals; substitute leadership.\n\nHis reasoning: in a stable process, one whose results vary only around a steady average, the system sets the result. A target without a method changes the pressure, not the result. His question was: by what method?',
@@ -527,6 +537,7 @@ export default {
         },
         {
           id: 'ways',
+          model: { id: 'perf.goals.deming.ways', after: 1 },
           title: 'Three ways to hit it',
           teach: [
             'Brian Joiner, who worked with Deming, named three ways people meet a target: improving the system, distorting the system, or distorting the data. Only the first helps, and it needs a method.',
@@ -583,10 +594,10 @@ export default {
       said: 'What you hear in projects: “Fine, ninety percent. By what method?”',
       recall: [
         {
-          q: 'A team delivers 85% of the orders on time; the target is 95%. With most late orders the material reached the machine too late. What will still get customers their orders on time more often in three months?',
-          options: ['Put on an extra shift until the late orders are gone', 'Keep giving priority to the orders that are nearly late', 'Fine the suppliers when they deliver late', 'Start an order once its material is lying ready'],
-          answer: 'Start an order once its material is lying ready',
-          why: 'This takes away what makes orders stand still, and it still works in three months. An extra shift helps to clear a backlog, but after that it comes back. Giving priority makes other orders late. And whether it goes wrong at the supplier or in your own warehouse, you do not know yet.',
+          q: 'A team delivers 85% of orders on time; the target is 95%. With most late orders the work stood still halfway because material was missing. Which measure still helps in three months?',
+          options: ['Put on an extra shift until the late orders are gone', 'Keep giving priority to the orders that are nearly late', 'Fine the suppliers when they deliver late', 'Start an order only once its material is lying ready'],
+          answer: 'Start an order only once its material is lying ready',
+          why: 'The order then does not sit half done, waiting, and that still works in three months. An extra shift clears a backlog, but it comes back. Giving priority makes other orders late. Why the material is late, at the supplier or in your own warehouse, you find out next.',
         },
         {
           q: 'Monthly on-time delivery is stable: it varies around 88% with no trend and no change in method. The target is set at exactly 88%. Over the next 12 months, about how many months do you expect below the target?',
@@ -612,14 +623,14 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each response to a target with Joiner’s name for it.',
+          q: 'Quality expert Joiner says an organisation can respond to a target in three ways: improve the work, distort the work or distort the figures. Which is each case?',
           kind: 'match',
           pairs: [
-            ['A new material check before the start', 'Improving the system'],
-            ['Pushing hard jobs into next month', 'Distorting the system'],
-            ['Counting late orders differently', 'Distorting the data'],
+            ['A new material check before the start', 'Improving the work'],
+            ['Pushing hard jobs into next month', 'Distorting the work to fit the figure'],
+            ['Counting late orders differently', 'Distorting the figures'],
           ],
-          why: 'Only the first changes the work in a way that really improves the result.',
+          why: 'A material check makes the work itself better. Pushing jobs on changes what happens when, to save the figure, not the performance. Counting differently only changes what is on paper.',
         },
         {
           lintOk: 'select-all: the absolute word is in a right answer, there is no single key',
@@ -630,10 +641,10 @@ export default {
           why: 'Ordinary variation belongs to real work, and a tested new way of working is improvement. The other three change the number without improving the work.',
         },
         {
-          q: 'A client asks for a target for next year. Put your questions in a logical order.',
+          q: 'A client asks you to pick next year’s number for their scrap rate. First you ask four questions. Put them in a logical order.',
           kind: 'order',
-          items: ['Is the process stable, and at what level?', 'What is in the hands of the people who get the target?', 'By what method will it get better?', 'Which level fits the effect of that method?'],
-          why: 'First know what the system does now, then who can influence it, then how, and only then the number.',
+          items: ['Does the figure just vary around a steady level, and which one?', 'Who controls what determines that figure?', 'By what method can those people improve it?', 'Which number fits what that method delivers?'],
+          why: 'First know what the process does now, then who can influence it, then by what method those people can improve it. Only then can you pick a number that fits that method; a number chosen first is a wish.',
         },
       ],
       situation: {
