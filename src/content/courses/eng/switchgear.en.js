@@ -348,6 +348,7 @@ export default {
         {
           id: 'arc',
           title: 'Arc, current zero and recovery voltage',
+          model: { id: 'eng.switchgear.interruption.arc', after: 0 },
           teach: [
             'When breaker contacts separate under load, the current keeps flowing through an arc: a channel of hot, conducting gas or metal vapour. The breaker cannot simply cut it.\n\nWhat it uses is the current zero: alternating current passes through zero twice per cycle, 100 times a second at 50 Hz. At that moment the arc briefly has no energy. The breaker’s whole job is to make the gap between the contacts insulate again fast enough, so the arc does not re-ignite after the zero.',
             'Right after the zero, the network pushes a voltage back across the open contacts: the transient recovery voltage. It rises in microseconds. If the gap is not yet strong enough, it breaks down and the arc returns for another half cycle.\n\nA vacuum interrupter wins this race well: the arc burns in metal vapour that condenses within microseconds, and the contacts only need to move about a centimetre. SF6 breakers blow cold gas through the arc instead. At MV, vacuum now dominates.',
@@ -510,6 +511,7 @@ export default {
         {
           id: 'sources',
           title: 'Why the fault level rises',
+          model: { id: 'eng.switchgear.faultlevel.sources', after: 0 },
           teach: [
             'Fault levels rise. A bigger or extra transformer, a closed connection between busbars, a gas engine or a large motor nearby: each adds a source that feeds a fault. Inverters of solar parks and batteries add little, typically 1 to 1.5 times their rated current.\n\nThe switchgear does not change with it. A board chosen 30 years ago for 16 kA may now sit on a 20 kA spot. Nothing happens until the first heavy fault: then a breaker fails to interrupt, or a panel is torn open.',
           ],
@@ -1015,6 +1017,7 @@ export default {
         {
           id: 'couplers',
           title: 'Bus coupler and switching station',
+          model: { id: 'eng.switchgear.substation.couplers', after: 0 },
           teach: [
             'Two sections are joined by a bus coupler: a panel with a breaker that connects or separates them. Open, each section has its own transformer, which keeps the fault level down. Closed, both transformers share the load, and if one trips the other carries on.\n\nSome stations have a double busbar: two parallel busbars, so each feeder can be moved from one to the other, for maintenance without an outage. Between substation and ring, some operators have switching stations: MV-only stations with breakers that split long feeders.',
           ],
@@ -1683,6 +1686,7 @@ export default {
         {
           id: 'factor',
           title: 'Maximum and minimum fault current',
+          model: { id: 'eng.switchgear.shortcircuit.factor', after: 0 },
           teach: [
             'The voltage factor c covers the fact that the voltage before a fault can be higher or lower than nominal. For MV, IEC 60909 uses c = 1.1 for the maximum fault current and c = 1.0 for the minimum.\n\nThe maximum, with all sources on and c = 1.1, sizes switchgear and cables. The minimum fault current, with the weakest source arrangement and the fault at the far end, checks that protection still trips, often for a two-phase fault: about 87% of the three-phase value.',
           ],
@@ -1817,7 +1821,7 @@ export default {
     },
     {
       id: 'eng.switchgear.studies',
-      gist: 'Solar parks and other generators on MV feeders can cause blinding, sympathetic tripping and islanding, so redo the protection study when a large generator connects.',
+      gist: 'Generators on MV feeders can cause sympathetic tripping, islanding and sometimes blinding, so redo the protection study when a large generator connects.',
       title: 'Protection in a grid full of solar parks',
       pre: [
         {
@@ -1831,9 +1835,10 @@ export default {
         {
           id: 'blinding',
           title: 'Blinding and sympathetic tripping',
+          model: { id: 'eng.switchgear.studies.blinding', after: 0 },
           teach: [
-            'Protection was designed for current flowing one way: from the substation out to the customers. Solar parks, wind turbines and batteries on MV feeders change that. Current can now flow back, and part of a fault current comes from the middle of the feeder.\n\nThat raises three classic problems: protection blinding, sympathetic tripping and islanding. Each is a reason to redo the protection study when a large generator connects.',
-            'Protection blinding: a park between the substation and a fault feeds part of the fault current itself, so the relay in the substation sees less. A fault at the far end may drop below its setting and not trip, or trip late.\n\nSympathetic tripping: a fault on a neighbouring feeder draws current out of the park, backwards through its own feeder. A non-directional relay there trips a healthy feeder. The usual fix is directional overcurrent protection, which only trips for current flowing out to the fault.',
+            'Protection was designed for current flowing one way: from the substation out to the customers. Solar parks, wind turbines and batteries on MV feeders change that. Current can now flow back, and part of a fault current comes from the middle of the feeder.\n\nThat can lead to three things: protection blinding, sympathetic tripping and islanding. They are a reason to redo the protection study when a large generator connects.',
+            'Protection blinding: a park between the substation and a fault feeds part of the fault current itself, so the relay in the substation sees less. A fault at the far end may then trip late or not at all. In Dutch cable grids, with ample fault current, that is rare.\n\nSympathetic tripping: a fault on a neighbouring feeder draws current out of the park, backwards through its own feeder. A non-directional relay there trips a healthy feeder. Usual fix: directional overcurrent protection, which trips only for current into the feeder.',
           ],
           why: [
             'A relay only looks at the current that passes through it. If a source sits halfway along the feeder, part of the fault current bypasses the relay or even flows backwards. That is where the problems come from.',
@@ -1847,7 +1852,7 @@ export default {
             kind: 'faded',
             text: 'At Liander, a 10 kV feeder with a 12 MW solar park has tripped four times in two months without any fault on it. Each time, at the same moment, there was a cable fault on another feeder of the same substation. The relay on the park’s feeder is a non-directional overcurrent relay from 2004.',
             ask: 'What is probably going on, and what do you ask?',
-            reveal: 'Likely sympathetic tripping: during the fault on the other feeder, the park fed current backwards through its own feeder to the busbar and on into the fault, and the non-directional relay tripped. The park and its customers lost supply for a fault elsewhere.\n\nAsk: do the relay records show the current direction and size at those moments? Was a protection study done when the park connected, and did it look at faults on the neighbouring feeders? The usual fix is a directional relay or element on this feeder. And while at it: is the substation relay still blinded for far-end faults?',
+            reveal: 'Likely sympathetic tripping: during the fault on the other feeder, the park fed current backwards through its own feeder to the busbar and on into the fault, and the non-directional relay tripped. The park and its customers lost supply for a fault elsewhere.\n\nAsk: do the relay records show the current direction and size at those moments? Was a protection study done when the park connected, and did it look at faults on the neighbouring feeders? The usual fix is a directional relay or element on this feeder. And while at it: does the substation relay still see the smallest fault at the far end?',
           },
           ask: ['r1', 'r2', 'c0'],
         },
@@ -2474,6 +2479,7 @@ export default {
         {
           id: 'station',
           title: 'Ownership boundary and own IV',
+          model: { id: 'eng.switchgear.customer.station', after: 0 },
           teach: [
             'A large customer, such as a factory, hospital or data centre, often has its own MV installation: a customer station with its own switchgear, transformers and cables behind the grid connection. The ownership boundary, set in the connection agreement, divides it: on one side the grid operator’s equipment, on the other the customer’s.\n\nBehind that boundary the customer is owner and responsible. Under NEN 3840 that means an IV for the installation, often an external IV hired from a service company when the firm has no MV expertise itself.',
           ],

@@ -360,6 +360,7 @@ export default {
         {
           id: 'asbuilt',
           title: 'De revisielus',
+          model: { id: 'eng.gridops.data.asbuilt', after: 0 },
           teach: [
             'De lus die het erger maakt: na elke klus levert de ploeg revisietekeningen in, die laten zien wat er echt is gelegd. Komen die laat of onvolledig binnen, dan wordt het GIS met elke klus slechter, en de revisieachterstand wordt een verborgen wachtrij.\n\nLos het op bij de bron: maak revisie eenvoudig, met foto’s en een app, en sluit een klus pas als de tekeningen verwerkt zijn. Vraag: “Hoeveel weken revisiewerk ligt er te wachten?”',
           ],
@@ -488,6 +489,7 @@ export default {
         {
           id: 'queues',
           title: 'Twee wachtrijen',
+          model: { id: 'eng.gridops.promise.queues', after: 0 },
           teach: [
             'Bij een netbeheerder wachten klanten in twee verschillende rijen. De wachtrij voor transportcapaciteit: wie wacht tot het net ruimte heeft. En de werkvoorraad (work stock): klussen die wel mogen, maar wachten op voorbereiding, ploegen of materiaal.\n\nDe eerste los je op met verzwaren en congestiemanagement, de tweede met flow. Wie ze op één hoop gooit, belooft datums die nergens op slaan.',
           ],
@@ -1497,8 +1499,9 @@ export default {
         {
           id: 'compensation',
           title: 'De compensatieregeling',
+          model: { id: 'eng.gridops.control.compensation', after: 0 },
           teach: [
-            'De compensatieregeling: bij een onderbreking van 4 tot 8 uur krijgt een kleine aansluiting (tot 3 × 25 A) € 35, plus € 20 voor elke volgende 4 uur. Grotere kleinverbruikaansluitingen (3 × 35 tot 3 × 80 A) krijgen € 195 plus € 100 per 4 uur. Alleen volle periodes van 4 uur tellen. De netbeheerder betaalt binnen 6 maanden, ongevraagd; gepland werk en sommige uitzonderlijke situaties tellen niet (ACM).\n\nDaardoor is het verschil tussen 3 uur 50 en 4 uur 10 ook geld.',
+            'De compensatieregeling: een kleine aansluiting (tot 3 × 25 A) krijgt € 35 bij 4 tot 8 uur zonder stroom, plus € 20 per volgende volle 4 uur. Grotere kleinverbruikaansluitingen (3 × 35 tot 3 × 80 A) krijgen € 195 plus € 100 per 4 uur. Bij hen begint het al na 2 uur bij een MS-storing, na 1 uur bij een HS-storing. De netbeheerder betaalt ongevraagd, binnen 6 maanden. Gepland werk telt niet.\n\nDaardoor is het verschil tussen 3 uur 50 en 4 uur 10 ook geld.',
           ],
           why: [
             'De regeling rekent in volle blokken van vier uur, niet per uur of minuut. Een onderbreking net onder de grens valt in een lager blok dan eentje er net boven, en dat verschil is meteen geld.',
@@ -1785,6 +1788,7 @@ export default {
         {
           id: 'pareto',
           title: 'Twee pareto’s: aantallen en minuten',
+          model: { id: 'eng.gridops.learn.pareto', after: 0 },
           teach: [
             'Maak twee pareto’s: storingen per oorzaak, en klantminuten per oorzaak en per streng. Die geven vaak een ander beeld. Graafschade, een graafmachine die een kabel raakt, is de grootste externe oorzaak en komt vaak voor, maar raakt meestal één LS-kabel. Een mof die faalt in een MS-ring kost veel meer minuten.\n\nGraafschade voorkom je samen met aannemers en gemeenten: de KLIC-melding is verplicht onder de WIBON, de wet over informatie van kabels en leidingen, maar handgraven bij kabels gebeurt niet altijd.',
           ],
@@ -1946,6 +1950,7 @@ export default {
         {
           id: 'redispatch',
           title: 'Redispatch via GOPACS',
+          model: { id: 'eng.gridops.cmbasics.redispatch', after: 0 },
           teach: [
             'Het eerste middel is redispatch: productie of verbruik verschuiven van binnen een congestiegebied naar erbuiten. Dat gaat via GOPACS, het gezamenlijke platform van TenneT en de regionale netbeheerders, sinds 2019.\n\nDe netbeheerder zet een vraag uit. Een partij binnen het gebied biedt aan om minder af te nemen of minder in te voeden, via een handelsplatform dat op GOPACS is aangesloten, zoals ETPA of EPEX SPOT. GOPACS koppelt dat aan een tegengestelde order buiten het gebied, zodat de landelijke balans gelijk blijft.',
           ],
@@ -2096,6 +2101,7 @@ export default {
         {
           id: 'shortage',
           title: 'Transportschaarste en het onderzoek',
+          model: { id: 'eng.gridops.cmstudy.shortage', after: 0 },
           teach: [
             'Als de vraag naar transport groter wordt dan het net kan dragen, spreekt de netbeheerder eerst van transportschaarste: de verwachte piek, inclusief toegezegde capaciteit en groei, is groter dan wat het net kan dragen.\n\nVoordat er een wachtrij komt, doet hij een congestieonderzoek (congestion study): kan congestiemanagement het tekort oplossen, en hoeveel ruimte maakt dat vrij? Hij kondigt het onderzoek aan en vraagt klanten in het gebied om hun flexibel vermogen.',
           ],
@@ -2285,6 +2291,7 @@ export default {
         {
           id: 'baseline',
           title: 'Baseline en leveringsgraad',
+          model: { id: 'eng.gridops.cmdesk.baseline', after: 0 },
           teach: [
             'Achteraf de controle. De baseline is wat de klant zonder afroep zou hebben afgenomen of ingevoed. Geleverd is baseline min meting; de leveringsgraad (delivery rate) is geleverd gedeeld door besteld.\n\nEen baseline is een schatting, en daar zit de discussie. Een klant die op de dagen vóór een afroep extra afneemt, krijgt een hogere baseline en lijkt meer te leveren dan hij deed. Netbeheerders gebruiken daarom vaste regels en kijken naar patronen.',
           ],
@@ -2419,6 +2426,7 @@ export default {
         {
           id: 'bridge',
           title: 'Een brug tot de verzwaring',
+          model: { id: 'eng.gridops.cmvalue.bridge', after: 0 },
           teach: [
             'Congestiemanagement is een brug, geen eindpunt. De overbruggingsperiode is de tijd tot de verzwaring klaar is; zolang zorgt flexibiliteit ervoor dat klanten niet hoeven te wachten.\n\nDe winst is vrijgespeelde capaciteit: het vermogen dat de netbeheerder dankzij congestiemanagement aan klanten op de wachtrij kan geven. Een fabriek die drie jaar eerder kan elektrificeren, een woonwijk die eerder wordt aangesloten. Dat is wat je afzet tegen de kosten.',
           ],

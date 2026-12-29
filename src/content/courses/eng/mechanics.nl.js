@@ -85,6 +85,7 @@ export default {
         {
           id: 'lift',
           title: 'Hijsmiddelen en de werklast',
+          model: { id: 'eng.mechanics.forces.lift', after: 0 },
           teach: [
             'Hijsmiddelen zoals stroppen (slings), sluitingen (shackles: U-beugels met een bout) en takels hebben een werklast (WLL): de maximale last die ze bij normaal gebruik mogen heffen, op een label of ingeslagen in het onderdeel. De breuklast ligt een paar keer hoger, meestal 4 à 7 keer, maar die marge is niet voor jou.\n\nEen veelgemaakte fout: de hoek van de stroppen vergeten: met twee poten die 120° uit elkaar staan, draagt elke poot de volle last. Vraag op de vloer: waar zit het WLL-label, en wie heeft de hoek gecheckt?',
           ],
@@ -502,6 +503,7 @@ export default {
         {
           id: 'section',
           title: 'Buigspanning en weerstandsmoment',
+          model: { id: 'eng.mechanics.bending.section', after: 0 },
           teach: [
             'Buigspanning is σ = M / W: het buigend moment gedeeld door het weerstandsmoment W (section modulus), een getal dat zegt hoe goed een doorsnede weerstand biedt tegen buigen. Voor een rechthoek W = b × h² / 6 (b de breedte, h de hoogte in de lastrichting); voor een massieve ronde as W ≈ 0,1 × d³.\n\nWerk in N en mm: een moment in Nm × 1.000 geeft Nmm, en Nmm / mm³ geeft MPa. De meeste rekenfouten zijn eenheidsfouten.',
           ],
@@ -737,6 +739,7 @@ export default {
         {
           id: 'singular',
           title: 'Singulariteit: een valse piek',
+          model: { id: 'eng.mechanics.calccheck.singular', after: 0 },
           teach: [
             'Een singulariteit is een plek waar het model een spanning toont die niet echt is: meestal een volmaakt scherpe binnenhoek of een puntlast. Maak het mesh fijner en de piek blijft klimmen, 300, 450, 700 MPa, zonder te stabiliseren.\n\nEngineers lossen het op door de echte afronding te modelleren, of de spanning op kleine afstand af te lezen. Een piek die stabiliseert bij een fijner mesh is echt; een die blijft klimmen, zit in het model.',
           ],
@@ -1571,6 +1574,7 @@ export default {
         {
           id: 'docs',
           title: 'Soorten certificaten',
+          model: { id: 'eng.mechanics.traceability.docs', after: 0 },
           teach: [
             'EN 10204 bepaalt de soorten keuringsdocumenten. Een 2.1 is alleen een verklaring dat het product aan de order voldoet. Een 2.2-testrapport geeft uitslagen van de routinecontroles van de maker, niet per se van jouw partij. Een inspectiecertificaat 3.1 geeft uitslagen van de geleverde partij zelf, getekend door de keurder van de maker, onafhankelijk van de productie. Een 3.2 is ook getekend door een keurder van de koper of een derde partij.\n\nVeiligheidskritische delen vragen meestal 3.1; drukapparatuur en offshore vaak 3.2.',
           ],
@@ -2050,6 +2054,7 @@ export default {
         {
           id: 'fatigue',
           title: 'Vermoeiing lezen',
+          model: { id: 'eng.mechanics.fracture.fatigue', after: 0 },
           teach: [
             'Een vermoeiingsbreuk toont rustlijnen die uitwaaieren vanaf het begin, en een ruwe restbreuk waar de rest in één keer brak. De grootte van die restbreuk toont de last: klein betekent een lage nominale spanning en een lange levensduur; groot betekent een hoge spanning.\n\nRatchetlijnen (ratchet marks), kleine trapjes aan de rand tussen meerdere scheurstarts, wijzen op meerdere startpunten: een hoge spanning of een scherpe kerfwerking rondom, zoals een scherpe asovergang.',
           ],
@@ -2241,6 +2246,7 @@ export default {
         {
           id: 'range',
           title: 'Wijdte, amplitude en midden',
+          model: { id: 'eng.mechanics.snlife.range', after: 0 },
           teach: [
             'Een vermoeiingsberekening begint bij de spanningscyclus. De spanningswijdte (stress range) Δσ is het verschil tussen de hoogste en laagste spanning: σmax − σmin. De spanningsamplitude is de helft daarvan, en de middenspanning (mean stress) is het midden: (σmax + σmin) / 2.\n\nEen as die van −100 naar +100 MPa slingert, heeft een wijdte van 200, een amplitude van 100 en een middenspanning van 0. Een bout die van 400 naar 460 gaat, heeft een wijdte van maar 60 maar een hoge middenspanning.',
           ],
@@ -2460,6 +2466,7 @@ export default {
         {
           id: 'weak',
           title: 'Waarom lassen zwak zijn',
+          model: { id: 'eng.mechanics.weldfatigue.weak', after: 0 },
           teach: [
             'Lassen zijn de zwakke plekken van een constructie bij vermoeiing. De lasteen (weld toe), waar lasmetaal en plaat elkaar raken, is een kerf; lassen laat restspanning achter, spanning die bij het afkoelen is ingevroren, vaak tot rond de vloeigrens; en kleine fouten werken als kant-en-klare scheuren.\n\nGelaste details worden dus alleen op spanningswijdte ontworpen, met S-N-curves uit normen zoals EN 1993-1-9 (Eurocode 3) of de IIW-aanbevelingen van het International Institute of Welding.',
           ],
@@ -2729,6 +2736,7 @@ export default {
         {
           id: 'galvanic',
           title: 'Galvanische corrosie',
+          model: { id: 'eng.mechanics.materials.galvanic', after: 0 },
           teach: [
             'Galvanische corrosie: zet twee verschillende metalen in een natte omgeving tegen elkaar en ze vormen een batterij. Het minder edele metaal, dat makkelijker elektronen afstaat, corrodeert snel: aluminium of zink tegen rvs bijvoorbeeld.\n\nOp locatie zie je wit poeder rond rvs-bouten in een aluminium frame. De oplossing is de stroomkring onderbreken: isolerende ringen en bussen, kit, of het droog houden. De scherpe vraag: welke metalen raken elkaar hier, en wordt het nat?',
           ],
@@ -3322,6 +3330,7 @@ export default {
         {
           id: 'function',
           title: 'Kiezen op functie en kosten',
+          model: { id: 'eng.mechanics.selection.function', after: 0 },
           teach: [
             'Materiaalkeuze begint bij de functie: sterkte, stijfheid, slijtage, corrosie, temperatuur, gewicht. Dan het proces: kan het in jouw werkplaats verspaand, gelast, omgevormd en warmtebehandeld worden? Dan de levering: standaardmaten, levertijd, meer dan één bron. Dan de kosten per stuk, niet per kg.\n\nDe methode van Michael Ashby, uit zijn boek over materiaalkeuze, rangschikt materialen op zulke combinaties, bijvoorbeeld sterkte per kg of stijfheid per euro.',
           ],
