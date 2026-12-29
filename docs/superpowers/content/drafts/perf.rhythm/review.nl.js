@@ -390,7 +390,7 @@ export default {
           model: { id: 'perf.rhythm.adjust.ways', after: 1 },
           title: 'Vier wegen',
           teach: [
-            'Juni. Een netbeheerder wil dit jaar 1200 nieuwe aansluitingen opleveren. Er zijn er 460. In dit tempo halen ze het niet.\n\nDan zijn er vier wegen: anders werken (een andere tegenmaatregel), mensen of geld verschuiven, openlijk zeggen dat je minder verwacht, of het doel veranderen.',
+            'Juni. Een netbeheerder wil dit jaar 1200 nieuwe aansluitingen opleveren. Er zijn er 470. In dit tempo halen ze het niet.\n\nDan zijn er vier wegen: anders werken (een andere tegenmaatregel), mensen of geld verschuiven, openlijk zeggen dat je minder verwacht, of het doel veranderen.',
             'Die vier kunnen samen: anders werken, een ploeg erbij en toch zeggen dat je minder verwacht. Niets doen en hopen op het najaar is geen vijfde weg: dan valt het besluit pas in december, als er niets meer te kiezen is.',
           ],
           why: ['Met vier benoemde wegen kiest iemand bewust, in plaats van te hopen.', 'In juni kun je nog iets veranderen. Hoe later je kiest, hoe minder maanden een maatregel nog heeft om iets te doen.'],

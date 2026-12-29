@@ -390,7 +390,7 @@ export default {
           model: { id: 'perf.rhythm.adjust.ways', after: 1 },
           title: 'Four ways',
           teach: [
-            'June. A grid operator wants to deliver 1200 new connections this year. It has 460. At this pace it won’t make it.\n\nThere are then four ways: work differently (another countermeasure), move people or money, say openly that you expect less, or change the goal.',
+            'June. A grid operator wants to deliver 1200 new connections this year. It has 470. At this pace it won’t make it.\n\nThere are then four ways: work differently (another countermeasure), move people or money, say openly that you expect less, or change the goal.',
             'These can be combined: work differently, add a crew and still say you expect less. Doing nothing and hoping for autumn is not a fifth way: then the decision falls in December, when there is nothing left to choose.',
           ],
           why: ['With four named ways someone chooses on purpose instead of hoping.', 'In June you can still change something. The later you choose, the fewer months a measure has left to work.'],

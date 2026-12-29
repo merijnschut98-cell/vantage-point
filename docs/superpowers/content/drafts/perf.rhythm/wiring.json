@@ -253,11 +253,11 @@
   },
   "src/content/courses/perf/rhythm.en.js": {
    "raw": 181776,
-   "gzip": 51344
+   "gzip": 51347
   },
   "src/content/courses/pictures/perf.rhythm.js": {
    "raw": 14795,
-   "gzip": 2623
+   "gzip": 2631
   },
   "src/content/courses/banks/perf.rhythm.nl.js": {
    "raw": 36918,
@@ -274,6 +274,6 @@
  },
  "total": {
   "raw": 462415,
-  "gzip": 131144
+  "gzip": 131155
  }
 }
