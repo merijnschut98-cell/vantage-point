@@ -7,3 +7,9 @@ Module `checkBy` in `index.js`: 2027-03-31. From the topic READMEs: the running 
 Text changed at wiring, on top of the drafts, because a check asked for it: each term now stands in its lesson's text as written; two terms defined twice in the module and one that stood nowhere in the text were left out; bank source quotes follow; the level openers no longer all start and end alike; thirteen wrong options were reworded because only they carried an absolute word; `lintOk` (offtopic false positive, each read) stands on 17 Dutch and 14 English lesson questions.
 
 Final review, 29 December 2026: `Bemiddelaar` / `Mediator` left the term list, because the text had been bent to hold it; two pointers to places without content (the module on how we got here, World now) are gone; the clumsiest openers are rewritten; every `lintOk` has its own reason.
+
+## Sources for the review of the model cards (29 December 2026)
+
+Opened: enlargement.ec.europa.eu (steps towards joining), home-affairs.ec.europa.eu (Schengen area), avalon.law.yale.edu (UN Charter, articles 23 and 27), archives.gov (electoral college allocation), bundeswahlleiterin.de (Sperrklausel), rijksoverheid.nl (how a law is made), https://www.parlement.com/bestuurlijke-indeling and the trias politica page, ourworldindata.org/regimes-of-the-world-data, https://ideas.repec.org/a/sae/joupea/v47y2010i2p243-250.html (Kreutz), Bermeo in Journal of Democracy 27(1), https://en.wikipedia.org/wiki/Security_dilemma (Herz, 1950).
+
+Seen only in search results, because the page did not open: the blocking minority in the Council (article 238 TFEU, more than 35 percent), Thorbecke as chairman of the constitution committee of 1848 and minister only from November 1849 (https://www.parlement.com/id/vg09llalluyf), Duverger 1951, UCDP on conflicts inside states.
