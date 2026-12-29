@@ -8,8 +8,8 @@ export default {
       noModel: 'Two world maps as a picture are enough; there is no model or framework for a separate card.',
       pre: [
         {
-          q: 'In the seventeenth century the Netherlands had forts and colonies, areas it governed itself, all over the world. In one of these four countries that was not so. In which country?',
-          hint: 'For each country, ask who made the decisions about the Dutch there.',
+          q: 'In the seventeenth century the Netherlands had forts and colonies, areas it governed itself, in many places in the world. In one of these four places it was only allowed to trade. Which place was that?',
+          hint: 'For each place, ask who made the decisions about the Dutch there.',
           options: ['In Japan, in the east of Asia', 'In Sri Lanka, south of India', 'In Brazil, in South America', 'In the north of the Americas'],
           answer: 'In Japan, in the east of Asia',
           why: 'In Japan the Dutch were only allowed to trade, from 1641, from the small island of Deshima, and the Japanese government decided. In Sri Lanka they built forts, and in Brazil and North America (New Netherland) they had a colony.',
@@ -107,7 +107,7 @@ export default {
         },
         {
           q: 'Dutch ships carried enslaved people from Africa to the Americas. What did those ships mainly take back to Europe?',
-          hint: 'What grew on the plantations?',
+          hint: 'Think of the work the people carried over had to do.',
           options: ['Nutmeg and cloves from the islands', 'Textiles and weapons to sell in Europe', 'Sugar, coffee and tobacco from plantations', 'Silver and silk from ports in Japan'],
           answer: 'Sugar, coffee and tobacco from plantations',
           why: 'The route had three sides: goods to Africa, people to the Americas and plantation products back. Textiles and weapons went to Africa, and spices came from Asia. That is how Europe earned from the work of enslaved people.',
@@ -339,7 +339,7 @@ export default {
           why: 'Each word comes from a law, a government or a treaty. Always ask who chose it: it often says something about how that party saw the matter.',
         },
         {
-          q: 'What is right about who got what and who had to do what, at the abolition of 1863? Select all that apply.',
+          q: 'What is right about the abolition of 1863 and the years after? Select all that apply.',
           kind: 'all',
           hint: 'Think of the money, of Suriname and of the islands.',
           options: ['The islands also got ten years of state supervision', 'Owners received money per person able to work', 'The law spoke of “indemnification” for owners', 'In Suriname freed people still had to work by force', 'Many people left the plantations in 1873', 'On the islands people were free at once in 1863'],
@@ -496,8 +496,8 @@ export default {
           q: 'Your uncle says: “5.2 percent, so it hardly mattered.” What is the best answer, one that takes his figure seriously and corrects what he does with it?',
           kind: 'best',
           hint: 'Give his figure a size he knows.',
-          options: ['It is right, and in Holland it was higher still, at 10.36 percent', 'It is wrong, as in reality it was half of the economy', 'Figures say nothing, as money does not measure human suffering', 'It is right for 1770, and that is nearly as big as the port of Rotterdam'],
-          answer: 'It is right for 1770, and that is nearly as big as the port of Rotterdam',
+          options: ['It is right, and in Holland it was higher still, at 10.36 percent', 'It is wrong, as in reality it was half of the economy', 'Figures say nothing, as money does not measure human suffering', 'It is right for 1770, which nearly matches Rotterdam’s port in 2017'],
+          answer: 'It is right for 1770, which nearly matches Rotterdam’s port in 2017',
           close: 'It is right, and in Holland it was higher still, at 10.36 percent',
           why: 'The best answer deals with his conclusion: a size he knows shows that 5.2 percent is not little. The figure for Holland is right too, but fits better if he talks about the richest province.',
         },
@@ -562,7 +562,7 @@ export default {
         {
           q: 'A slide says: “Good institutions (the rules and bodies of a country), rich country”, with a straight line through a few dots. Which question do you ask first?',
           hint: 'A line shows that two things go together. What does it not show?',
-          options: ['Which country sits highest on the line?', 'Is the line drawn neatly?', 'When were the dots updated?', 'Can something else explain both?'],
+          options: ['Which country sits highest on the line?', 'How steeply does the line rise?', 'When were the dots updated?', 'Can something else explain both?'],
           answer: 'Can something else explain both?',
           why: 'Two things that occur together need not be each other’s cause. Perhaps wealth and good rules enable each other, or both come from something third. You ask that before you believe the slide.',
         },
@@ -698,7 +698,7 @@ export default {
         {
           q: 'The prize committee wrote, with the prize for research into institutions, that a correlation is not yet a cause. What is the good lesson here?',
           hint: 'Seeing two things together is one step. Which is missing?',
-          options: ['Occurring together is not yet proof, not even with a prize', 'So the researchers did not deserve to get that prize', 'So institutions play no part in how rich a country is', 'A link without an experiment to back it is worthless'],
+          options: ['Occurring together is not yet proof, not even with a prize', 'So the researchers did not really earn that prize', 'So institutions play no part in how rich a country is', 'A link without an experiment to back it is worthless'],
           answer: 'Occurring together is not yet proof, not even with a prize',
           why: 'The committee praises the research and warns at the same time: a link alone is no cause. The researchers try to show it with extra evidence, and others dispute that.',
         },

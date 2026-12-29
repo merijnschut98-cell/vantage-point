@@ -8,8 +8,8 @@ export default {
       noModel: 'Twee wereldkaarten als plaatje volstaan; er is geen model of kader voor een aparte kaart.',
       pre: [
         {
-          q: 'In de zeventiende eeuw had Nederland over de hele wereld forten en kolonies, gebieden die het zelf bestuurde. In één van deze vier landen was dat niet zo. In welk land niet?',
-          hint: 'Vraag bij elk land wie daar besliste over de Nederlanders.',
+          q: 'In de zeventiende eeuw had Nederland forten en kolonies, gebieden die het zelf bestuurde, op veel plekken in de wereld. Op één van deze vier plekken mocht het alleen handelen. Welke plek was dat?',
+          hint: 'Vraag bij elke plek wie daar besliste over de Nederlanders.',
           options: ['In Japan, in het oosten van Azië', 'In Sri Lanka, ten zuiden van India', 'In Brazilië, in Zuid-Amerika', 'In het noorden van Amerika'],
           answer: 'In Japan, in het oosten van Azië',
           why: 'In Japan mochten de Nederlanders vanaf 1641 alleen handelen, vanaf het eilandje Deshima, en de Japanse overheid besliste. In Sri Lanka bouwden ze forten, en in Brazilië en in Noord-Amerika (Nieuw-Nederland) hadden ze een kolonie.',
@@ -107,7 +107,7 @@ export default {
         },
         {
           q: 'Op Nederlandse schepen werden tot slaaf gemaakte mensen van Afrika naar Amerika gebracht. Wat namen die schepen op de terugweg vooral mee naar Europa?',
-          hint: 'Wat groeide er op de plantages?',
+          hint: 'Denk aan het werk dat de vervoerde mensen moesten doen.',
           options: ['Nootmuskaat en kruidnagel van de eilanden', 'Textiel en wapens om in Europa te verkopen', 'Suiker, koffie en tabak van de plantages', 'Zilver en zijde uit havens in Japan'],
           answer: 'Suiker, koffie en tabak van de plantages',
           why: 'De route had drie zijden: spullen naar Afrika, mensen naar Amerika en plantageproducten terug. Textiel en wapens gingen juist naar Afrika, en specerijen kwamen uit Azië. Zo verdiende Europa aan het werk van tot slaaf gemaakten.',
@@ -339,7 +339,7 @@ export default {
           why: 'Elk woord komt uit een wet, een regering of een verdrag. Vraag er altijd bij wie het koos: het zegt vaak iets over hoe die partij de zaak zag.',
         },
         {
-          q: 'Wat klopt over wie wat kreeg en wie wat moest, bij de afschaffing van 1863? Kies alle juiste antwoorden.',
+          q: 'Wat klopt over de afschaffing van 1863 en de jaren erna? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Denk aan het geld, aan Suriname en aan de eilanden.',
           options: ['Op de eilanden kwam ook tien jaar staatstoezicht', 'De eigenaren kregen geld per persoon die kon werken', 'De wet sprak van “schadeloosstelling” voor eigenaren', 'In Suriname moesten vrijgemaakten nog verplicht werken', 'Veel mensen verlieten in 1873 de plantages', 'Op de eilanden waren mensen in 1863 direct vrij'],
@@ -496,8 +496,8 @@ export default {
           q: 'Je oom zegt: “5,2 procent, dus het deed er nauwelijks toe.” Wat is het beste antwoord, dat zijn cijfer serieus neemt en verbetert wat hij ermee doet?',
           kind: 'best',
           hint: 'Geef zijn cijfer een maat die hij kent.',
-          options: ['Het klopt, en in Holland was het met 10,36 procent nog hoger', 'Het klopt niet, want in werkelijkheid was het de helft van de economie', 'Cijfers zeggen niets, want geld meet het leed van mensen niet', 'Het klopt voor 1770, en dat is bijna zo groot als de haven van Rotterdam'],
-          answer: 'Het klopt voor 1770, en dat is bijna zo groot als de haven van Rotterdam',
+          options: ['Het klopt, en in Holland was het met 10,36 procent nog hoger', 'Het klopt niet, want in werkelijkheid was het de helft van de economie', 'Cijfers zeggen niets, want geld meet het leed van mensen niet', 'Het klopt voor 1770, en dat is bijna zoveel als de Rotterdamse haven in 2017'],
+          answer: 'Het klopt voor 1770, en dat is bijna zoveel als de Rotterdamse haven in 2017',
           close: 'Het klopt, en in Holland was het met 10,36 procent nog hoger',
           why: 'Het beste antwoord gaat over zijn conclusie: een maat die hij kent laat zien dat 5,2 procent niet weinig is. Het cijfer voor Holland klopt ook, maar past beter als hij over de rijkste provincie praat.',
         },
@@ -562,7 +562,7 @@ export default {
         {
           q: 'Op een dia staat: “Goede instituties (de regels en instellingen van een land), rijk land”, met een rechte lijn door een paar punten. Welke vraag stel je eerst?',
           hint: 'Een lijn laat zien dat twee dingen samen gaan. Wat laat hij niet zien?',
-          options: ['Welk land staat het hoogst op de lijn?', 'Is de lijn netjes getekend?', 'Wanneer zijn de punten bijgewerkt?', 'Kan iets anders beide verklaren?'],
+          options: ['Welk land staat het hoogst op de lijn?', 'Hoe steil loopt de lijn omhoog?', 'Wanneer zijn de punten bijgewerkt?', 'Kan iets anders beide verklaren?'],
           answer: 'Kan iets anders beide verklaren?',
           why: 'Twee dingen die samen voorkomen, hoeven niet elkaars oorzaak te zijn. Misschien maken rijkdom en goede regels elkaar mogelijk, of komen beide door iets derdes. Dat vraag je voor je de dia gelooft.',
         },
@@ -675,7 +675,7 @@ export default {
         {
           q: 'Voor de doden bij de deling van 1947 noemt een Indiaas museum een bandbreedte in plaats van één getal. Waarom?',
           hint: 'Kon iemand toen alles bijhouden?',
-          options: ['De twee landen spraken af het getal geheim te houden', 'Het getal mag pas na honderd jaar berekend worden', 'Er zijn geen nauwkeurige tellingen, dus men moet schatten', 'De musea rekenen met een ander aantal jaren'],
+          options: ['De twee landen spraken af het getal geheim te houden', 'Het getal mag pas na honderd jaar berekend worden', 'Er zijn geen nauwkeurige tellingen, dus men moet schatten', 'De musea rekenen met een verschillend aantal jaren'],
           answer: 'Er zijn geen nauwkeurige tellingen, dus men moet schatten',
           why: 'Het museum schrijft zelf dat er geen nauwkeurige cijfers zijn. Dan is een bandbreedte eerlijker dan één getal dat heel precies klinkt.',
         },
@@ -698,7 +698,7 @@ export default {
         {
           q: 'Het Nobelcomité schreef bij de prijs voor onderzoek naar instituties dat een samenhang nog geen oorzaak is. Wat is daar de goede les uit?',
           hint: 'Twee dingen samen zien is één stap. Welke ontbreekt?',
-          options: ['Samen voorkomen is nog geen bewijs, ook niet bij een prijs', 'De onderzoekers kregen de prijs dus niet terecht, lijkt het', 'Instituties spelen voor de welvaart van een land dus geen rol', 'Een verband zonder experiment erbij is dus helemaal waardeloos'],
+          options: ['Samen voorkomen is nog geen bewijs, ook niet bij een prijs', 'De onderzoekers hebben die prijs dus eigenlijk niet verdiend', 'Instituties spelen voor de welvaart van een land dus geen rol', 'Een verband zonder experiment erbij is dus helemaal waardeloos'],
           answer: 'Samen voorkomen is nog geen bewijs, ook niet bij een prijs',
           why: 'Het comité prijst het onderzoek en waarschuwt tegelijk: samenhang alleen is geen oorzaak. De onderzoekers proberen dat met extra bewijs te laten zien, en anderen betwisten dat.',
         },
