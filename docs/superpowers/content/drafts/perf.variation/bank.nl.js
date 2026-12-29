@@ -120,7 +120,7 @@ export default {
       chart: 'perf.variation.test.green',
       q: 'Een hotel toont al twintig weken groen voor kamers die op tijd klaar zijn. De directeur zegt: “Wat moet ik met een grafiek ernaast?” Gemiddelde en ondergrens komen uit de eerste twaalf weken. De as begint bij 70. Wat antwoord je?',
       options: [
-        '“Weinig: geen week ligt onder de ondergrens, dus het is allemaal gewone ruis.”',
+        '“Weinig: geen week ligt onder de ondergrens, dus dit is gewoon op en neer.”',
         '“Die laat zien dat uw groene rapport niet klopt en beter weg kan.”',
         '“Die laat zien dat week 20 om uitleg vraagt, want 86 ligt onder 88.”',
         '“Die laat zien dat de laatste acht weken onder het gemiddelde liggen.”',
@@ -185,7 +185,7 @@ export default {
         'De winkels leren zo welk deel van hun werk blijvend achterloopt',
       ],
       answer: 'Telkens moet een winkel zich verantwoorden voor iets wat toeval was',
-      why: 'Bij even goede winkels wisselt de laatste plaats. Wie dan uitleg moet geven, krijgt die voor ruis. Er komt geen zwakste winkel boven en de ranglijst houdt altijd een onderkant.',
+      why: 'Bij even goede winkels wisselt de laatste plaats. Wie dan uitleg moet geven, krijgt die voor toeval. Er komt geen zwakste winkel boven en de ranglijst houdt altijd een onderkant.',
     }),
     q('b17', 'compare', 2, 'regress', 'Vergelijk met het gewone niveau over meer weken of maanden, niet met de slechtste.', {
       chart: 'perf.variation.test.rota',
@@ -347,9 +347,9 @@ export default {
     }),
     q('b31', 'decide', 3, 'threshold', 'Een late lijn stelt alleen de dure stap uit, niet het zoeken naar de oorzaak.', {
       chart: 'perf.variation.test.leadtime',
-      q: 'Een bedrijf meet de doorlooptijd, de dagen van order tot levering. Afgesproken is dat er een externe expert komt als die boven de actiegrens komt. Het is nu week 14. De as begint bij 5 dagen. Wat doe je?',
+      q: 'Een bedrijf meet de doorlooptijd, de dagen van order tot levering. Afgesproken is dat er een externe expert komt als de doorlooptijd boven de actiegrens komt. Het is nu week 14. De as begint bij 5 dagen. Wat doe je?',
       options: [
-        'Niets, want zolang de actiegrens niet is gehaald, is het gewone ruis',
+        'Niets, want onder de actiegrens is het gewoon op en neer',
         'De expert bellen, want 19 dagen ligt ver boven wat gewoon is',
         'Geen expert, wel de telling controleren en zelf de oorzaak zoeken',
         'De actiegrens op 17 zetten en week 14 alsnog als alarm tellen',
@@ -358,7 +358,7 @@ export default {
       why: 'De actiegrens is niet overschreden, dus de dure stap hoeft niet. Week 14 ligt wel boven de bovengrens: dat is een signaal en dat zoek je uit. De lijn achteraf verzetten breekt de afspraak.',
     }),
     q('b32', 'decide', 3, 'threshold', 'Bij een vroege lijn is de eerste stap klein, zoals de telling controleren, want veel alarmen zijn ruis.', {
-      q: 'Een laboratorium telt per week de uitslagen die op tijd zijn. Het sprak een actiegrens af, een waarde waaronder iemand iets doet, dicht bij het gemiddelde omdat een daling missen erg is. Welke eerste stap spreek je af bij een alarm?',
+      q: 'Een laboratorium telt per week de uitslagen die op tijd zijn. Omdat een daling missen erg is, ligt de actiegrens, de waarde waaronder iemand iets doet, dicht bij het gemiddelde. Welke eerste stap spreek je af bij een alarm?',
       options: [
         'Dezelfde dag extra mensen inhuren tot het cijfer weer boven de lijn ligt',
         'De analist van dienst kijkt of de telling klopt en wat er openstaat',

@@ -107,7 +107,7 @@ export default {
       "The team is picking orders less carefully and needs a word"
      ],
      "answer": "Such a gap can be ordinary noise; look at more weeks first",
-     "why": "Two figures do not tell you how much this number normally moves. An unchanged way of working does not rule out that something else happened, so look at the line."
+     "why": "Two figures do not tell you how much this number normally moves. An unchanged way of working does not rule out that something else happened, so look at the weeks in order."
     },
     {
      "kind": "all",
@@ -155,7 +155,7 @@ export default {
       "Lower than last week, so the team must explain it"
      ],
      "answer": "Ten points lower, but 42 still fits what this number does",
-     "why": "The line shows that values around 42 happen. A big gap with last week is then not yet a signal."
+     "why": "The earlier weeks show that values around 42 happen. A big gap with last week is then not yet a sign that something has changed."
     }
    ],
    "practice": [
@@ -189,7 +189,7 @@ export default {
      ],
      "answer": "“Let me first put a few months in a line.”",
      "close": "“No, a few percent is just chance.”",
-     "why": "Without the line you do not know whether this is ordinary. A yes or no from two figures is a guess, and looking for a name skips the question."
+     "why": "Without the months before you do not know whether this is ordinary. A yes or no from two figures is a guess, and looking for a name skips the question."
     }
    ],
    "situation": {
@@ -341,7 +341,7 @@ export default {
    "said": "What you hear at a client: “Is that red bad, or is it just one of those weeks?”",
    "recall": [
     {
-     "q": "A chart of on-time delivery has calculated limits at 77 and 93 percent. This week is at 79. The weeks before were above and below the average in turn. What do you read: is there a signal, a real change?",
+     "q": "A chart of a plant’s on-time delivery has calculated limits at 77 and 93 percent. This week is at 79. The weeks before were sometimes above and sometimes below the average. What do you read: is there a signal, a real change?",
      "options": [
       "Nothing, because limits need a full year before you can trust them",
       "A signal, because 79 is below this plant’s average",
@@ -633,7 +633,7 @@ export default {
    "said": "What you hear in projects: “Before anyone explains this week, is it a signal or just a normal week for this process?”",
    "recall": [
     {
-     "q": "Two plants average 85 percent on time. Plant A goes up and down about 2 points a week, plant B about 6. Each has its own calculated limits. This week both are at 78. Where does that point to a real change first?",
+     "q": "Two plants average 85 percent on time. Plant A goes up and down about 2 points a week, plant B about 6. For each plant, limits have been calculated from its own weeks. This week both are at 78. At which plant does that point to a real change?",
      "options": [
       "At B, because its number goes up and down the most",
       "At A, because its limits lie closer to the 85",
@@ -686,7 +686,7 @@ export default {
       "Red matters once it lasts two weeks in a row"
      ],
      "answer": "Red says the target was missed, not that the work is different",
-     "why": "Good enough and changed are two different questions. For change you look at the limits and at runs."
+     "why": "Good enough and changed are two different questions. For change you look at the limits, and at many weeks in a row on one side of the average."
     },
     {
      "q": "Your crew notes on a daily board, hour by hour, whether the target was met. This hour is red: the line missed it, because a pallet came late. What do you do?",
@@ -727,8 +727,8 @@ export default {
      "kind": "order",
      "q": "A weekly number is red: the target was missed. There is a chart with limits, and no fixed action has been agreed. Put the steps in order.",
      "items": [
-      "See in the chart whether this week differs from what is ordinary",
-      "If it differs, check that the number was counted right",
+      "See in the chart whether anything unusual is going on",
+      "If so, check that the number was counted right",
       "If the count is right, look in the work for what went differently"
      ],
      "why": "First find out whether there is something special (a signal), then whether the number is right, and only then the cause. That way you do not chase ordinary ups and downs or a counting mistake."
@@ -1148,7 +1148,7 @@ export default {
       "“Were they at the bottom in earlier weeks too? I will check that first.”"
      ],
      "answer": "“Were they at the bottom in earlier weeks too? I will check that first.”",
-     "why": "One last place can be noise. The weeks before show whether there is a lasting gap. Speaking to all six solves nothing, and if you ask for a cause you will get one, even when it was noise."
+     "why": "One last place can be chance. The weeks before show whether there is a lasting gap. Speaking to all six solves nothing, and if you ask for a cause you will get one, even when it was chance."
     },
     {
      "kind": "all",
@@ -1626,14 +1626,14 @@ export default {
      "why": "The number of orders and the groups show what you really know. A ranking pretends every difference means something, and one average hides which depot stands out."
     },
     {
-     "q": "All sites together deliver 85 percent on time, one small site 70. An analyst worked out that an equally good site with so few orders can land between 55 and 100: its limits. What do you say?",
+     "q": "All sites together deliver 85 percent on time, one small site 70. An analyst works out that a site working just as well as the rest can land between 55 and 100 percent with so few orders. Those are its limits. What do you say?",
      "options": [
       "It is 15 points lower, so something is wrong",
       "It is doing fine, because it is inside the limits",
-      "With so few orders, 70 can simply be chance",
+      "That 70 can quite simply be down to chance",
       "The limits are too wide to be of any use here"
      ],
-     "answer": "With so few orders, 70 can simply be chance",
+     "answer": "That 70 can quite simply be down to chance",
      "why": "70 is within what chance can give. That does not prove the site is doing well: more months together tell you more. With few orders each one weighs heavily, so the limits are that wide."
     }
    ],
@@ -1827,15 +1827,15 @@ export default {
    "said": "What you hear in projects: “We have dropped eleven points against last year.”",
    "recall": [
     {
-     "q": "Senior management says: “On-time delivery is eleven points down on the same month last year.” You know that month last year was unusually high. What do you say?",
+     "q": "Senior management says: “On-time delivery is eleven points down on the same month last year.” You know that month last year stood far above the months around it. What do you say?",
      "options": [
       "“The fall is there, but that month last year was unusually high.”",
-      "“That is just noise, a fall like this is part of the figure.”",
+      "“That is just chance, a fall like this is part of the figure.”",
       "“Better compare with last month, that gives a fairer picture.”",
       "“You are right, we must do something about delivery straight away.”"
      ],
      "answer": "“The fall is there, but that month last year was unusually high.”",
-     "why": "You start with what is right and add what is missing. Whether it is noise you cannot know without the other months. Last month is again only one month. And acting at once solves nothing if this month is ordinary."
+     "why": "You start with what is right and add what is missing. Whether it is just chance you cannot know without the other months. Last month is again only one month. And acting at once solves nothing if this month is ordinary."
     },
     {
      "q": "Costs are 8 percent above budget. Which question do you ask first?",
@@ -1868,7 +1868,7 @@ export default {
       "A proposal to make the slides yourself from now on"
      ],
      "answer": "A better comparison on one page, with source and period",
-     "why": "With a picture they can check, they can choose for themselves. After a lesson in statistics they still have no better comparison, and other people’s opinion corners them."
+     "why": "With a picture he can check, he can choose for himself. After a lesson in statistics he still has no better comparison, and other people’s opinion corners him."
     },
     {
      "kind": "best",
@@ -1890,11 +1890,11 @@ export default {
      "q": "A director has a slide ready that compares this month with an exceptionally good month. You want to show him that this misleads. Put the steps in order.",
      "items": [
       "Ask for a short word in private before the meeting",
-      "Start with what is right about their figure",
+      "Start with what is right about his figure",
       "Set your own comparison beside it, with a question",
       "Let him show your comparison to the others himself"
      ],
-     "why": "First alone and safe, then agreeing with what is right, then the better picture, and it stays theirs."
+     "why": "First in private, then agreeing with what is right, then the better picture. If he tells it himself, it stays his story."
     },
     {
      "kind": "match",
@@ -2318,7 +2318,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Your boss has to choose whether to hire extra people. He could first have the late orders broken down by customer, but that takes two weeks. What is part of the price of that wait? Choose all correct answers.",
+     "q": "Your boss has to choose whether to hire extra people. He could first have the late orders broken down by customer, but that takes two weeks. Which costs come with waiting for that? Choose all correct answers.",
      "options": [
       "What a wrong choice would cost",
       "Late orders that keep piling up in the meantime",
@@ -2584,8 +2584,8 @@ export default {
      "q": "A team wants to agree at which value of a weekly number someone will do something. Put the steps in order.",
      "items": [
       "Have it worked out how low the number usually drops",
-      "Check whether the costs are a reason to depart from that value",
-      "With that, fix the value at which someone has to take a look",
+      "Check whether the costs are a reason to depart from that low point",
+      "Having weighed that, fix the value at which someone has to take a look",
       "Agree who does what when the number passes that value"
      ],
      "why": "What is ordinary is your starting point. The cost of a miss and of a false alarm decide whether you move, and the agreement belongs to the value you choose."
@@ -2744,10 +2744,10 @@ export default {
       "Show the chart once more, because it does not show a change",
       "Explain that complaints are not the same as on-time delivery",
       "Agree who checks the complaints and when they will hear",
-      "Let the driver come, because their view is fixed anyway"
+      "Let the driver come, because his view is fixed anyway"
      ],
      "answer": "Agree who checks the complaints and when they will hear",
-     "why": "They name what counts for them, and you can check it. The same chart again or an explanation passes that by. So their view is not fixed."
+     "why": "He names what counts for him, and you can check it. The same chart again or an explanation passes that by. So his view is not fixed."
     },
     {
      "kind": "all",
@@ -2785,11 +2785,11 @@ export default {
      "items": [
       "Write down at which value he does something, and what",
       "In the meeting, put that agreement beside the new number",
-      "Note what they chose and why",
-      "Weeks later, reread what he knew then, before the outcome",
-      "Look at the outcome and adjust the agreement if needed"
+      "Note what he chose and why",
+      "Weeks later, first reread what he knew then, without looking at the outcome yet",
+      "Only then look at the outcome and adjust the agreement if needed"
      ],
-     "why": "What was recorded beforehand and during is later the only thing not coloured by the outcome."
+     "why": "What was recorded beforehand and at the time is later the only thing not coloured by the outcome."
     },
     {
      "kind": "best",

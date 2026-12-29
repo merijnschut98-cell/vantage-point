@@ -82,7 +82,7 @@ export default {
             'The team is picking orders less carefully and needs a word',
           ],
           answer: 'Such a gap can be ordinary noise; look at more weeks first',
-          why: 'Two figures do not tell you how much this number normally moves. An unchanged way of working does not rule out that something else happened, so look at the line.',
+          why: 'Two figures do not tell you how much this number normally moves. An unchanged way of working does not rule out that something else happened, so look at the weeks in order.',
         },
         {
           kind: 'all',
@@ -127,7 +127,7 @@ export default {
             'Lower than last week, so the team must explain it',
           ],
           answer: 'Ten points lower, but 42 still fits what this number does',
-          why: 'The line shows that values around 42 happen. A big gap with last week is then not yet a signal.',
+          why: 'The earlier weeks show that values around 42 happen. A big gap with last week is then not yet a sign that something has changed.',
         },
       ],
       practice: [
@@ -152,7 +152,7 @@ export default {
           ],
           answer: '“Let me first put a few months in a line.”',
           close: '“No, a few percent is just chance.”',
-          why: 'Without the line you do not know whether this is ordinary. A yes or no from two figures is a guess, and looking for a name skips the question.',
+          why: 'Without the months before you do not know whether this is ordinary. A yes or no from two figures is a guess, and looking for a name skips the question.',
         },
       ],
       situation: {
@@ -265,7 +265,7 @@ export default {
       said: 'What you hear at a client: “Is that red bad, or is it just one of those weeks?”',
       recall: [
         {
-          q: 'A chart of on-time delivery has calculated limits at 77 and 93 percent. This week is at 79. The weeks before were above and below the average in turn. What do you read: is there a signal, a real change?',
+          q: 'A chart of a plant’s on-time delivery has calculated limits at 77 and 93 percent. This week is at 79. The weeks before were sometimes above and sometimes below the average. What do you read: is there a signal, a real change?',
           options: [
             'Nothing, because limits need a full year before you can trust them',
             'A signal, because 79 is below this plant’s average',
@@ -471,7 +471,7 @@ export default {
       said: 'What you hear in projects: “Before anyone explains this week, is it a signal or just a normal week for this process?”',
       recall: [
         {
-          q: 'Two plants average 85 percent on time. Plant A goes up and down about 2 points a week, plant B about 6. Each has its own calculated limits. This week both are at 78. Where does that point to a real change first?',
+          q: 'Two plants average 85 percent on time. Plant A goes up and down about 2 points a week, plant B about 6. For each plant, limits have been calculated from its own weeks. This week both are at 78. At which plant does that point to a real change?',
           options: [
             'At B, because its number goes up and down the most',
             'At A, because its limits lie closer to the 85',
@@ -509,7 +509,7 @@ export default {
             'Red matters once it lasts two weeks in a row',
           ],
           answer: 'Red says the target was missed, not that the work is different',
-          why: 'Good enough and changed are two different questions. For change you look at the limits and at runs.',
+          why: 'Good enough and changed are two different questions. For change you look at the limits, and at many weeks in a row on one side of the average.',
         },
         {
           q: 'Your crew notes on a daily board, hour by hour, whether the target was met. This hour is red: the line missed it, because a pallet came late. What do you do?',
@@ -549,7 +549,7 @@ export default {
         {
           kind: 'order',
           q: 'A weekly number is red: the target was missed. There is a chart with limits, and no fixed action has been agreed. Put the steps in order.',
-          items: ['See in the chart whether this week differs from what is ordinary', 'If it differs, check that the number was counted right', 'If the count is right, look in the work for what went differently'],
+          items: ['See in the chart whether anything unusual is going on', 'If so, check that the number was counted right', 'If the count is right, look in the work for what went differently'],
           why: 'First find out whether there is something special (a signal), then whether the number is right, and only then the cause. That way you do not chase ordinary ups and downs or a counting mistake.',
         },
         {

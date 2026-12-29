@@ -264,7 +264,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Je baas moet kiezen of hij extra mensen inhuurt. Hij kan eerst de te late orders per klant laten uitsplitsen, maar dat kost twee weken. Wat hoort bij de prijs van dat wachten? Kies alle juiste antwoorden.',
+          q: 'Je baas moet kiezen of hij extra mensen inhuurt. Hij kan eerst de te late orders per klant laten uitsplitsen, maar dat kost twee weken. Welke kosten komen erbij als hij daarop wacht? Kies alle juiste antwoorden.',
           options: [
             'Wat een verkeerde keuze zou kosten',
             'Te late orders die er intussen bij komen',
@@ -461,7 +461,7 @@ export default {
         {
           kind: 'order',
           q: 'Een team wil afspreken bij welke waarde van een weekcijfer iemand iets gaat doen. Zet de stappen in volgorde.',
-          items: ['Laat berekenen tot hoe laag het cijfer gewoonlijk zakt', 'Ga na of de kosten een reden zijn om van die waarde af te wijken', 'Leg daarmee de waarde vast waarbij iemand moet gaan kijken', 'Spreek af wie wat doet als het cijfer die waarde passeert'],
+          items: ['Laat berekenen tot hoe laag het cijfer gewoonlijk zakt', 'Ga na of de kosten een reden zijn om daarvan af te wijken', 'Kies na die afweging de waarde waarbij iemand moet gaan kijken', 'Spreek af wie wat doet als het cijfer die waarde passeert'],
           why: 'Wat gewoon is, is je vertrekpunt. De kosten van missen en vals alarm bepalen of je schuift, en de afspraak hoort bij de waarde die je kiest.',
         },
       ],
@@ -602,8 +602,8 @@ export default {
         {
           kind: 'order',
           q: 'Een sponsor moet af en toe kiezen wat hij doet als een cijfer slecht wordt. Met je projectleider help je hem daarbij. Zet de momenten in volgorde.',
-          items: ['Opschrijven bij welke waarde hij iets doet, en wat', 'In het overleg die afspraak naast het nieuwe cijfer leggen', 'Noteren wat hij koos en waarom', 'Weken later teruglezen wat hij toen wist, nog vóór de uitkomst', 'De uitkomst bekijken en de afspraak zo nodig bijstellen'],
-          why: 'Wat vooraf en tijdens is vastgelegd, is later het enige dat niet door de afloop is gekleurd.',
+          items: ['Opschrijven bij welke waarde hij iets doet, en wat', 'In het overleg die afspraak naast het nieuwe cijfer leggen', 'Noteren wat hij koos en waarom', 'Weken later eerst teruglezen wat hij toen wist, zonder nog naar de afloop te kijken', 'Dan pas de afloop bekijken en de afspraak zo nodig bijstellen'],
+          why: 'Wat je vooraf en op het moment zelf vastlegt, is later het enige dat niet door de afloop is gekleurd.',
         },
         {
           kind: 'best',

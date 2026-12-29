@@ -68,7 +68,7 @@ export default {
             '“Stonden ze de weken ervoor ook onderaan? Dat zoek ik eerst uit.”',
           ],
           answer: '“Stonden ze de weken ervoor ook onderaan? Dat zoek ik eerst uit.”',
-          why: 'Eén laatste plaats kan ruis zijn. De weken ervoor laten zien of er een blijvend verschil is. Alle zes aanspreken lost niets op, en wie om een oorzaak vraagt, krijgt er een, ook als het ruis was.',
+          why: 'Eén laatste plaats kan toeval zijn. De weken ervoor laten zien of er een blijvend verschil is. Alle zes aanspreken lost niets op, en wie om een oorzaak vraagt, krijgt er een, ook als het toeval was.',
         },
         {
           kind: 'all',
@@ -413,14 +413,14 @@ export default {
           why: 'Het aantal orders en de groepen laten zien wat je echt weet. Een ranglijst doet alsof elk verschil iets betekent, en één gemiddelde verbergt welk depot afwijkt.',
         },
         {
-          q: 'Alle vestigingen samen leveren 85 procent op tijd, een kleine vestiging 70. Een analist berekende dat een even goede vestiging met zo weinig orders tussen de 55 en 100 kan uitkomen: haar grenzen. Wat zeg je?',
+          q: 'Alle vestigingen samen leveren 85 procent op tijd, een kleine vestiging 70. Een analist rekent uit dat een vestiging die even goed werkt als de rest, met zo weinig orders tussen 55 en 100 procent kan uitkomen. Dat zijn haar grenzen. Wat zeg je?',
           options: [
             'Ze zit 15 punten lager, dus daar is iets mis',
             'Ze doet het prima, want ze zit binnen de grenzen',
-            'Met zo weinig orders kan 70 gewoon toeval zijn',
+            'Die 70 kan hier gewoon door toeval komen',
             'De grenzen zijn te ruim om iets te kunnen zien',
           ],
-          answer: 'Met zo weinig orders kan 70 gewoon toeval zijn',
+          answer: 'Die 70 kan hier gewoon door toeval komen',
           why: '70 ligt binnen wat toeval kan geven. Dat bewijst niet dat ze het goed doet: met meer maanden samen weet je meer. Bij weinig orders telt elke order zwaar, daarom zijn de grenzen zo ruim.',
         },
       ],
@@ -546,15 +546,15 @@ export default {
       said: 'Wat je hoort in projecten: “We zijn elf punten gezakt ten opzichte van vorig jaar.”',
       recall: [
         {
-          q: 'De directie zegt: “De levering op tijd ligt elf punten lager dan in dezelfde maand vorig jaar.” Jij weet dat die maand vorig jaar ongewoon hoog was. Wat zeg je?',
+          q: 'De directie zegt: “De levering op tijd ligt elf punten lager dan in dezelfde maand vorig jaar.” Jij weet dat die maand van vorig jaar ver boven de maanden eromheen lag. Wat zeg je?',
           options: [
             '“De daling klopt, maar die ene maand vorig jaar was ongewoon hoog.”',
-            '“Dat is gewoon ruis, zo’n daling hoort bij dit cijfer.”',
+            '“Dat is gewoon toeval, zo’n daling hoort bij dit cijfer.”',
             '“Vergelijk liever met vorige maand, dat geeft een eerlijker beeld.”',
             '“Daar hebt u gelijk in, we moeten direct iets doen aan levering.”',
           ],
           answer: '“De daling klopt, maar die ene maand vorig jaar was ongewoon hoog.”',
-          why: 'Je begint bij wat klopt en voegt toe wat ontbreekt. Dat het ruis is, weet je niet zonder de andere maanden. Vorige maand is weer maar één maand. En meteen handelen lost niets op als deze maand gewoon is.',
+          why: 'Je begint bij wat klopt en voegt toe wat ontbreekt. Dat het toeval is, weet je niet zonder de andere maanden. Vorige maand is weer maar één maand. En meteen handelen lost niets op als deze maand gewoon is.',
         },
         {
           q: 'De kosten liggen 8 procent boven het budget. Welke vraag stel je als eerste?',
@@ -591,7 +591,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'In de vergadering vergelijkt de directeur deze maand met een uitzonderlijk goede maand, zodat het slecht lijkt. Jij weet dat de andere maanden ook zo waren als nu. Er wordt vandaag niets besloten. Wat kun je het beste doen?',
+          q: 'In de vergadering vergelijkt de directeur deze maand met een uitzonderlijk goede maand, zodat het slecht lijkt. Jij weet dat de andere maanden ongeveer net zo waren als deze. Er wordt vandaag niets besloten. Wat kun je het beste doen?',
           options: [
             'Ik zeg het in de vergadering, rustig en beleefd, waar de anderen bij zijn',
             'Ik mail na afloop de betere grafiek aan iedereen die erbij was',
@@ -613,7 +613,7 @@ export default {
             'Leg je eigen vergelijking ernaast, met een vraag erbij',
             'Laat hem jouw vergelijking zelf aan de anderen tonen',
           ],
-          why: 'Eerst alleen en veilig, dan instemmen met wat klopt, dan het betere beeld, en het blijft van hem.',
+          why: 'Eerst onder vier ogen, dan instemmen met wat klopt, daarna het betere beeld. Vertelt hij het zelf, dan blijft het zijn verhaal.',
         },
         {
           kind: 'match',

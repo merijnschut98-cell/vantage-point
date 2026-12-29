@@ -82,7 +82,7 @@ export default {
             'De ploeg pakt de orders minder zorgvuldig en moet worden aangesproken',
           ],
           answer: 'Zo’n verschil kan gewone ruis zijn; bekijk eerst meer weken',
-          why: 'Uit twee getallen weet je niet hoeveel dit cijfer normaal beweegt. Ook een gelijke werkwijze sluit niet uit dat er iets anders is gebeurd, dus je kijkt naar de rij.',
+          why: 'Uit twee getallen weet je niet hoeveel dit cijfer normaal beweegt. Ook een gelijke werkwijze sluit niet uit dat er iets anders is gebeurd, dus je kijkt naar de weken op volgorde.',
         },
         {
           kind: 'all',
@@ -127,7 +127,7 @@ export default {
             'Lager dan vorige week, dus de ploeg moet het uitleggen',
           ],
           answer: 'Tien punten lager, maar 42 past nog in wat dit cijfer doet',
-          why: 'De rij laat zien dat waarden rond 42 gewoon voorkomen. Een groot verschil met vorige week is dan nog geen signaal.',
+          why: 'De weken ervoor laten zien dat waarden rond 42 gewoon voorkomen. Een groot verschil met vorige week is dan nog geen teken dat er iets is veranderd.',
         },
       ],
       practice: [
@@ -152,7 +152,7 @@ export default {
           ],
           answer: '“Laat me eerst een paar maanden op een rij zetten.”',
           close: '“Nee, een paar procent verschil is gewoon toeval.”',
-          why: 'Zonder de rij weet je niet of dit gewoon is. Ja of nee zeggen op twee getallen is gokken, en een naam zoeken slaat die vraag over.',
+          why: 'Zonder de maanden ervoor weet je niet of dit gewoon is. Ja of nee zeggen op twee getallen is gokken, en een naam zoeken slaat die vraag over.',
         },
       ],
       situation: {
@@ -265,7 +265,7 @@ export default {
       said: 'Wat je hoort bij de klant: “Is dat rood nu erg, of is het gewoon een weekje?”',
       recall: [
         {
-          q: 'Een grafiek van levering op tijd heeft berekende grenzen op 77 en 93 procent. Deze week staat op 79. De weken ervoor lagen afwisselend boven en onder het gemiddelde. Wat lees je: is er een signaal, een echte verandering?',
+          q: 'Een grafiek van de levering op tijd van een fabriek heeft berekende grenzen op 77 en 93 procent. Deze week staat op 79. De weken ervoor lagen soms boven en soms onder het gemiddelde. Wat lees je: is er een signaal, een echte verandering?',
           options: [
             'Niets, want de grenzen zijn pas na een jaar te vertrouwen',
             'Een signaal, want 79 ligt onder het gemiddelde van deze fabriek',
@@ -473,7 +473,7 @@ export default {
       said: 'Wat je hoort in projecten: “Voordat iemand deze week uitlegt: is het een signaal, of gewoon een normale week voor dit proces?”',
       recall: [
         {
-          q: 'Twee fabrieken leveren gemiddeld 85 procent op tijd. Fabriek A gaat van week tot week zo’n 2 punten op en neer, fabriek B zo’n 6. Beide hebben eigen berekende grenzen. Deze week staan ze op 78. Waar wijst dat het eerst op een echte verandering?',
+          q: 'Twee fabrieken leveren gemiddeld 85 procent op tijd. Fabriek A gaat van week tot week zo’n 2 punten op en neer, fabriek B zo’n 6. Voor elke fabriek zijn uit haar eigen weken grenzen berekend. Deze week staan ze allebei op 78. Bij welke fabriek wijst dat op een echte verandering?',
           options: [
             'Bij B, want daar gaat het cijfer het hardst op en neer',
             'Bij A, want daar liggen de grenzen dichter bij de 85',
@@ -511,17 +511,17 @@ export default {
             'Rood is pas betekenisvol wanneer het twee weken achter elkaar duurt',
           ],
           answer: 'Rood zegt dat het doel is gemist, niet dat er iets anders is gegaan',
-          why: 'Goed genoeg en veranderd zijn twee verschillende vragen. Voor verandering kijk je naar de grenzen en naar reeksen.',
+          why: 'Goed genoeg en veranderd zijn twee verschillende vragen. Voor verandering kijk je naar de grenzen en naar een lange reeks weken aan één kant van het gemiddelde.',
         },
         {
           q: 'Jullie ploeg houdt op een dagbord per uur bij of het doel is gehaald. Dit uur is rood: de lijn haalde het niet, omdat een pallet te laat kwam. Wat doe je?',
           options: [
             'Meteen een verbeterproject starten met een eigenaar en einddatum',
-            'De reden noteren nu mensen het nog weten, zonder oorzaken te gaan zoeken',
+            'De reden noteren nu men die nog weet, zonder oorzaken te zoeken',
             'Niets noteren, want één uur is niet genoeg om over te praten',
             'Wachten tot het weekoverleg en dan een analyse vragen',
           ],
-          answer: 'De reden noteren nu mensen het nog weten, zonder oorzaken te gaan zoeken',
+          answer: 'De reden noteren nu men die nog weet, zonder oorzaken te zoeken',
           why: 'Een reden opschrijven kost een minuut, en nu weet men die nog en kan iemand helpen. Eén gemist uur start geen zoektocht naar oorzaken. Een reden die steeds terugkomt, wordt een actie met een eigenaar.',
         },
         {
@@ -551,7 +551,7 @@ export default {
         {
           kind: 'order',
           q: 'Een weekcijfer is rood: het doel is niet gehaald. Er is een grafiek met grenzen, en er is geen vaste actie afgesproken. Zet de stappen in volgorde.',
-          items: ['Ga in de grafiek na of deze week afwijkt van wat gewoon is', 'Wijkt ze af, controleer dan of het cijfer goed geteld is', 'Klopt de telling, zoek dan in het werk wat er anders ging'],
+          items: ['Ga in de grafiek na of er iets ongewoons aan de hand is', 'Is dat zo, controleer dan of het cijfer goed geteld is', 'Klopt de telling, zoek dan in het werk wat er anders ging'],
           why: 'Eerst weten of er iets bijzonders is (een signaal), dan of het cijfer klopt, en pas dan de oorzaak. Zo jaag je niet op gewoon op en neer of op een telfout.',
         },
         {

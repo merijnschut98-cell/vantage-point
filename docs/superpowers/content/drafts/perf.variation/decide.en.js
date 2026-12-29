@@ -264,7 +264,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Your boss has to choose whether to hire extra people. He could first have the late orders broken down by customer, but that takes two weeks. What is part of the price of that wait? Choose all correct answers.',
+          q: 'Your boss has to choose whether to hire extra people. He could first have the late orders broken down by customer, but that takes two weeks. Which costs come with waiting for that? Choose all correct answers.',
           options: [
             'What a wrong choice would cost',
             'Late orders that keep piling up in the meantime',
@@ -461,7 +461,7 @@ export default {
         {
           kind: 'order',
           q: 'A team wants to agree at which value of a weekly number someone will do something. Put the steps in order.',
-          items: ['Have it worked out how low the number usually drops', 'Check whether the costs are a reason to depart from that value', 'With that, fix the value at which someone has to take a look', 'Agree who does what when the number passes that value'],
+          items: ['Have it worked out how low the number usually drops', 'Check whether the costs are a reason to depart from that low point', 'Having weighed that, fix the value at which someone has to take a look', 'Agree who does what when the number passes that value'],
           why: 'What is ordinary is your starting point. The cost of a miss and of a false alarm decide whether you move, and the agreement belongs to the value you choose.',
         },
       ],
@@ -568,10 +568,10 @@ export default {
             'Show the chart once more, because it does not show a change',
             'Explain that complaints are not the same as on-time delivery',
             'Agree who checks the complaints and when they will hear',
-            'Let the driver come, because their view is fixed anyway',
+            'Let the driver come, because his view is fixed anyway',
           ],
           answer: 'Agree who checks the complaints and when they will hear',
-          why: 'They name what counts for them, and you can check it. The same chart again or an explanation passes that by. So their view is not fixed.',
+          why: 'He names what counts for him, and you can check it. The same chart again or an explanation passes that by. So his view is not fixed.',
         },
         {
           kind: 'all',
@@ -602,8 +602,8 @@ export default {
         {
           kind: 'order',
           q: 'Now and then a sponsor has to choose what to do when a number turns bad. With your project lead you help him with that. Put the moments in order.',
-          items: ['Write down at which value he does something, and what', 'In the meeting, put that agreement beside the new number', 'Note what they chose and why', 'Weeks later, reread what he knew then, before the outcome', 'Look at the outcome and adjust the agreement if needed'],
-          why: 'What was recorded beforehand and during is later the only thing not coloured by the outcome.',
+          items: ['Write down at which value he does something, and what', 'In the meeting, put that agreement beside the new number', 'Note what he chose and why', 'Weeks later, first reread what he knew then, without looking at the outcome yet', 'Only then look at the outcome and adjust the agreement if needed'],
+          why: 'What was recorded beforehand and at the time is later the only thing not coloured by the outcome.',
         },
         {
           kind: 'best',

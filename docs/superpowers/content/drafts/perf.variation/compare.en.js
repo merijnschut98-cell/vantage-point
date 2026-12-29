@@ -68,7 +68,7 @@ export default {
             '“Were they at the bottom in earlier weeks too? I will check that first.”',
           ],
           answer: '“Were they at the bottom in earlier weeks too? I will check that first.”',
-          why: 'One last place can be noise. The weeks before show whether there is a lasting gap. Speaking to all six solves nothing, and if you ask for a cause you will get one, even when it was noise.',
+          why: 'One last place can be chance. The weeks before show whether there is a lasting gap. Speaking to all six solves nothing, and if you ask for a cause you will get one, even when it was chance.',
         },
         {
           kind: 'all',
@@ -413,14 +413,14 @@ export default {
           why: 'The number of orders and the groups show what you really know. A ranking pretends every difference means something, and one average hides which depot stands out.',
         },
         {
-          q: 'All sites together deliver 85 percent on time, one small site 70. An analyst worked out that an equally good site with so few orders can land between 55 and 100: its limits. What do you say?',
+          q: 'All sites together deliver 85 percent on time, one small site 70. An analyst works out that a site working just as well as the rest can land between 55 and 100 percent with so few orders. Those are its limits. What do you say?',
           options: [
             'It is 15 points lower, so something is wrong',
             'It is doing fine, because it is inside the limits',
-            'With so few orders, 70 can simply be chance',
+            'That 70 can quite simply be down to chance',
             'The limits are too wide to be of any use here',
           ],
-          answer: 'With so few orders, 70 can simply be chance',
+          answer: 'That 70 can quite simply be down to chance',
           why: '70 is within what chance can give. That does not prove the site is doing well: more months together tell you more. With few orders each one weighs heavily, so the limits are that wide.',
         },
       ],
@@ -546,15 +546,15 @@ export default {
       said: 'What you hear in projects: “We have dropped eleven points against last year.”',
       recall: [
         {
-          q: 'Senior management says: “On-time delivery is eleven points down on the same month last year.” You know that month last year was unusually high. What do you say?',
+          q: 'Senior management says: “On-time delivery is eleven points down on the same month last year.” You know that month last year stood far above the months around it. What do you say?',
           options: [
             '“The fall is there, but that month last year was unusually high.”',
-            '“That is just noise, a fall like this is part of the figure.”',
+            '“That is just chance, a fall like this is part of the figure.”',
             '“Better compare with last month, that gives a fairer picture.”',
             '“You are right, we must do something about delivery straight away.”',
           ],
           answer: '“The fall is there, but that month last year was unusually high.”',
-          why: 'You start with what is right and add what is missing. Whether it is noise you cannot know without the other months. Last month is again only one month. And acting at once solves nothing if this month is ordinary.',
+          why: 'You start with what is right and add what is missing. Whether it is just chance you cannot know without the other months. Last month is again only one month. And acting at once solves nothing if this month is ordinary.',
         },
         {
           q: 'Costs are 8 percent above budget. Which question do you ask first?',
@@ -587,7 +587,7 @@ export default {
             'A proposal to make the slides yourself from now on',
           ],
           answer: 'A better comparison on one page, with source and period',
-          why: 'With a picture they can check, they can choose for themselves. After a lesson in statistics they still have no better comparison, and other people’s opinion corners them.',
+          why: 'With a picture he can check, he can choose for himself. After a lesson in statistics he still has no better comparison, and other people’s opinion corners him.',
         },
         {
           kind: 'best',
@@ -609,11 +609,11 @@ export default {
           q: 'A director has a slide ready that compares this month with an exceptionally good month. You want to show him that this misleads. Put the steps in order.',
           items: [
             'Ask for a short word in private before the meeting',
-            'Start with what is right about their figure',
+            'Start with what is right about his figure',
             'Set your own comparison beside it, with a question',
             'Let him show your comparison to the others himself',
           ],
-          why: 'First alone and safe, then agreeing with what is right, then the better picture, and it stays theirs.',
+          why: 'First in private, then agreeing with what is right, then the better picture. If he tells it himself, it stays his story.',
         },
         {
           kind: 'match',

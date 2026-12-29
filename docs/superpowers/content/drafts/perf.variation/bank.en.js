@@ -120,7 +120,7 @@ export default {
       chart: 'perf.variation.test.green',
       q: 'A hotel has shown green for twenty weeks on rooms ready on time. The director says: “Why would I want a chart beside that?” Average and lower limit come from the first twelve weeks. The axis starts at 70. What do you answer?',
       options: [
-        '“Little: no week is below the lower limit, so it is ordinary noise.”',
+        '“Little: no week is below the lower limit, so it is just up and down.”',
         '“It shows that your green report is wrong and had better be dropped.”',
         '“It shows that week 20 needs explaining, as 86 is below the 88.”',
         '“It shows that the last eight weeks are all below the average.”',
@@ -185,7 +185,7 @@ export default {
         'The stores learn in this way which part of their work keeps lagging behind',
       ],
       answer: 'Time and again some store has to account for something that was chance',
-      why: 'Among equally good stores the last place moves around. Whoever then has to explain is explaining noise. No weakest store comes to light and a table keeps having a bottom.',
+      why: 'Among equally good stores the last place moves around. Whoever then has to explain is explaining chance. No weakest store comes to light and a table keeps having a bottom.',
     }),
     q('b17', 'compare', 2, 'regress', 'Compare with the usual level over more weeks or months, not with the worst one.', {
       chart: 'perf.variation.test.rota',
@@ -347,9 +347,9 @@ export default {
     }),
     q('b31', 'decide', 3, 'threshold', 'A late line only postpones the costly step, not the search for the cause.', {
       chart: 'perf.variation.test.leadtime',
-      q: 'A company measures lead time, the days from order to delivery. It is agreed that an outside expert is called in if it goes above the action line. It is now week 14. The axis starts at 5 days. What do you do?',
+      q: 'A company measures lead time, the days from order to delivery. It is agreed that an outside expert is called in if the lead time goes above the action line. It is now week 14. The axis starts at 5 days. What do you do?',
       options: [
-        'Nothing, as long as the action line is not reached it is ordinary noise',
+        'Nothing, as below the action line it is ordinary up and down',
         'Call the expert, as 19 days is far above what is ordinary here',
         'No expert, but check the count and look for the cause yourselves',
         'Move the action line to 17 and count week 14 as an alarm anyway',
@@ -358,7 +358,7 @@ export default {
       why: 'The action line is not crossed, so the costly step is not needed. Week 14 is above the upper limit, though: that is a signal and you look into it. Moving the line afterwards breaks the agreement.',
     }),
     q('b32', 'decide', 3, 'threshold', 'With an early line the first step is small, such as checking the count, because many alarms are noise.', {
-      q: 'A laboratory counts each week the results that are on time. It agreed an action line, a value below which someone acts, close to the average because missing a drop is serious. Which first step do you agree for an alarm?',
+      q: 'A laboratory counts each week the results that are on time. Because missing a drop is serious, the action line, the value below which someone acts, lies close to the average. Which first step do you agree for an alarm?',
       options: [
         'Hire extra staff the same day until the number is back above the line',
         'The analyst on duty checks that the count is right and what is still open',

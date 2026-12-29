@@ -107,7 +107,7 @@ export default {
       "De ploeg pakt de orders minder zorgvuldig en moet worden aangesproken"
      ],
      "answer": "Zo’n verschil kan gewone ruis zijn; bekijk eerst meer weken",
-     "why": "Uit twee getallen weet je niet hoeveel dit cijfer normaal beweegt. Ook een gelijke werkwijze sluit niet uit dat er iets anders is gebeurd, dus je kijkt naar de rij."
+     "why": "Uit twee getallen weet je niet hoeveel dit cijfer normaal beweegt. Ook een gelijke werkwijze sluit niet uit dat er iets anders is gebeurd, dus je kijkt naar de weken op volgorde."
     },
     {
      "kind": "all",
@@ -155,7 +155,7 @@ export default {
       "Lager dan vorige week, dus de ploeg moet het uitleggen"
      ],
      "answer": "Tien punten lager, maar 42 past nog in wat dit cijfer doet",
-     "why": "De rij laat zien dat waarden rond 42 gewoon voorkomen. Een groot verschil met vorige week is dan nog geen signaal."
+     "why": "De weken ervoor laten zien dat waarden rond 42 gewoon voorkomen. Een groot verschil met vorige week is dan nog geen teken dat er iets is veranderd."
     }
    ],
    "practice": [
@@ -189,7 +189,7 @@ export default {
      ],
      "answer": "“Laat me eerst een paar maanden op een rij zetten.”",
      "close": "“Nee, een paar procent verschil is gewoon toeval.”",
-     "why": "Zonder de rij weet je niet of dit gewoon is. Ja of nee zeggen op twee getallen is gokken, en een naam zoeken slaat die vraag over."
+     "why": "Zonder de maanden ervoor weet je niet of dit gewoon is. Ja of nee zeggen op twee getallen is gokken, en een naam zoeken slaat die vraag over."
     }
    ],
    "situation": {
@@ -341,7 +341,7 @@ export default {
    "said": "Wat je hoort bij de klant: “Is dat rood nu erg, of is het gewoon een weekje?”",
    "recall": [
     {
-     "q": "Een grafiek van levering op tijd heeft berekende grenzen op 77 en 93 procent. Deze week staat op 79. De weken ervoor lagen afwisselend boven en onder het gemiddelde. Wat lees je: is er een signaal, een echte verandering?",
+     "q": "Een grafiek van de levering op tijd van een fabriek heeft berekende grenzen op 77 en 93 procent. Deze week staat op 79. De weken ervoor lagen soms boven en soms onder het gemiddelde. Wat lees je: is er een signaal, een echte verandering?",
      "options": [
       "Niets, want de grenzen zijn pas na een jaar te vertrouwen",
       "Een signaal, want 79 ligt onder het gemiddelde van deze fabriek",
@@ -633,7 +633,7 @@ export default {
    "said": "Wat je hoort in projecten: “Voordat iemand deze week uitlegt: is het een signaal, of gewoon een normale week voor dit proces?”",
    "recall": [
     {
-     "q": "Twee fabrieken leveren gemiddeld 85 procent op tijd. Fabriek A gaat van week tot week zo’n 2 punten op en neer, fabriek B zo’n 6. Beide hebben eigen berekende grenzen. Deze week staan ze op 78. Waar wijst dat het eerst op een echte verandering?",
+     "q": "Twee fabrieken leveren gemiddeld 85 procent op tijd. Fabriek A gaat van week tot week zo’n 2 punten op en neer, fabriek B zo’n 6. Voor elke fabriek zijn uit haar eigen weken grenzen berekend. Deze week staan ze allebei op 78. Bij welke fabriek wijst dat op een echte verandering?",
      "options": [
       "Bij B, want daar gaat het cijfer het hardst op en neer",
       "Bij A, want daar liggen de grenzen dichter bij de 85",
@@ -686,17 +686,17 @@ export default {
       "Rood is pas betekenisvol wanneer het twee weken achter elkaar duurt"
      ],
      "answer": "Rood zegt dat het doel is gemist, niet dat er iets anders is gegaan",
-     "why": "Goed genoeg en veranderd zijn twee verschillende vragen. Voor verandering kijk je naar de grenzen en naar reeksen."
+     "why": "Goed genoeg en veranderd zijn twee verschillende vragen. Voor verandering kijk je naar de grenzen en naar een lange reeks weken aan één kant van het gemiddelde."
     },
     {
      "q": "Jullie ploeg houdt op een dagbord per uur bij of het doel is gehaald. Dit uur is rood: de lijn haalde het niet, omdat een pallet te laat kwam. Wat doe je?",
      "options": [
       "Meteen een verbeterproject starten met een eigenaar en einddatum",
-      "De reden noteren nu mensen het nog weten, zonder oorzaken te gaan zoeken",
+      "De reden noteren nu men die nog weet, zonder oorzaken te zoeken",
       "Niets noteren, want één uur is niet genoeg om over te praten",
       "Wachten tot het weekoverleg en dan een analyse vragen"
      ],
-     "answer": "De reden noteren nu mensen het nog weten, zonder oorzaken te gaan zoeken",
+     "answer": "De reden noteren nu men die nog weet, zonder oorzaken te zoeken",
      "why": "Een reden opschrijven kost een minuut, en nu weet men die nog en kan iemand helpen. Eén gemist uur start geen zoektocht naar oorzaken. Een reden die steeds terugkomt, wordt een actie met een eigenaar."
     },
     {
@@ -727,8 +727,8 @@ export default {
      "kind": "order",
      "q": "Een weekcijfer is rood: het doel is niet gehaald. Er is een grafiek met grenzen, en er is geen vaste actie afgesproken. Zet de stappen in volgorde.",
      "items": [
-      "Ga in de grafiek na of deze week afwijkt van wat gewoon is",
-      "Wijkt ze af, controleer dan of het cijfer goed geteld is",
+      "Ga in de grafiek na of er iets ongewoons aan de hand is",
+      "Is dat zo, controleer dan of het cijfer goed geteld is",
       "Klopt de telling, zoek dan in het werk wat er anders ging"
      ],
      "why": "Eerst weten of er iets bijzonders is (een signaal), dan of het cijfer klopt, en pas dan de oorzaak. Zo jaag je niet op gewoon op en neer of op een telfout."
@@ -1148,7 +1148,7 @@ export default {
       "“Stonden ze de weken ervoor ook onderaan? Dat zoek ik eerst uit.”"
      ],
      "answer": "“Stonden ze de weken ervoor ook onderaan? Dat zoek ik eerst uit.”",
-     "why": "Eén laatste plaats kan ruis zijn. De weken ervoor laten zien of er een blijvend verschil is. Alle zes aanspreken lost niets op, en wie om een oorzaak vraagt, krijgt er een, ook als het ruis was."
+     "why": "Eén laatste plaats kan toeval zijn. De weken ervoor laten zien of er een blijvend verschil is. Alle zes aanspreken lost niets op, en wie om een oorzaak vraagt, krijgt er een, ook als het toeval was."
     },
     {
      "kind": "all",
@@ -1626,14 +1626,14 @@ export default {
      "why": "Het aantal orders en de groepen laten zien wat je echt weet. Een ranglijst doet alsof elk verschil iets betekent, en één gemiddelde verbergt welk depot afwijkt."
     },
     {
-     "q": "Alle vestigingen samen leveren 85 procent op tijd, een kleine vestiging 70. Een analist berekende dat een even goede vestiging met zo weinig orders tussen de 55 en 100 kan uitkomen: haar grenzen. Wat zeg je?",
+     "q": "Alle vestigingen samen leveren 85 procent op tijd, een kleine vestiging 70. Een analist rekent uit dat een vestiging die even goed werkt als de rest, met zo weinig orders tussen 55 en 100 procent kan uitkomen. Dat zijn haar grenzen. Wat zeg je?",
      "options": [
       "Ze zit 15 punten lager, dus daar is iets mis",
       "Ze doet het prima, want ze zit binnen de grenzen",
-      "Met zo weinig orders kan 70 gewoon toeval zijn",
+      "Die 70 kan hier gewoon door toeval komen",
       "De grenzen zijn te ruim om iets te kunnen zien"
      ],
-     "answer": "Met zo weinig orders kan 70 gewoon toeval zijn",
+     "answer": "Die 70 kan hier gewoon door toeval komen",
      "why": "70 ligt binnen wat toeval kan geven. Dat bewijst niet dat ze het goed doet: met meer maanden samen weet je meer. Bij weinig orders telt elke order zwaar, daarom zijn de grenzen zo ruim."
     }
    ],
@@ -1827,15 +1827,15 @@ export default {
    "said": "Wat je hoort in projecten: “We zijn elf punten gezakt ten opzichte van vorig jaar.”",
    "recall": [
     {
-     "q": "De directie zegt: “De levering op tijd ligt elf punten lager dan in dezelfde maand vorig jaar.” Jij weet dat die maand vorig jaar ongewoon hoog was. Wat zeg je?",
+     "q": "De directie zegt: “De levering op tijd ligt elf punten lager dan in dezelfde maand vorig jaar.” Jij weet dat die maand van vorig jaar ver boven de maanden eromheen lag. Wat zeg je?",
      "options": [
       "“De daling klopt, maar die ene maand vorig jaar was ongewoon hoog.”",
-      "“Dat is gewoon ruis, zo’n daling hoort bij dit cijfer.”",
+      "“Dat is gewoon toeval, zo’n daling hoort bij dit cijfer.”",
       "“Vergelijk liever met vorige maand, dat geeft een eerlijker beeld.”",
       "“Daar hebt u gelijk in, we moeten direct iets doen aan levering.”"
      ],
      "answer": "“De daling klopt, maar die ene maand vorig jaar was ongewoon hoog.”",
-     "why": "Je begint bij wat klopt en voegt toe wat ontbreekt. Dat het ruis is, weet je niet zonder de andere maanden. Vorige maand is weer maar één maand. En meteen handelen lost niets op als deze maand gewoon is."
+     "why": "Je begint bij wat klopt en voegt toe wat ontbreekt. Dat het toeval is, weet je niet zonder de andere maanden. Vorige maand is weer maar één maand. En meteen handelen lost niets op als deze maand gewoon is."
     },
     {
      "q": "De kosten liggen 8 procent boven het budget. Welke vraag stel je als eerste?",
@@ -1872,7 +1872,7 @@ export default {
     },
     {
      "kind": "best",
-     "q": "In de vergadering vergelijkt de directeur deze maand met een uitzonderlijk goede maand, zodat het slecht lijkt. Jij weet dat de andere maanden ook zo waren als nu. Er wordt vandaag niets besloten. Wat kun je het beste doen?",
+     "q": "In de vergadering vergelijkt de directeur deze maand met een uitzonderlijk goede maand, zodat het slecht lijkt. Jij weet dat de andere maanden ongeveer net zo waren als deze. Er wordt vandaag niets besloten. Wat kun je het beste doen?",
      "options": [
       "Ik zeg het in de vergadering, rustig en beleefd, waar de anderen bij zijn",
       "Ik mail na afloop de betere grafiek aan iedereen die erbij was",
@@ -1894,7 +1894,7 @@ export default {
       "Leg je eigen vergelijking ernaast, met een vraag erbij",
       "Laat hem jouw vergelijking zelf aan de anderen tonen"
      ],
-     "why": "Eerst alleen en veilig, dan instemmen met wat klopt, dan het betere beeld, en het blijft van hem."
+     "why": "Eerst onder vier ogen, dan instemmen met wat klopt, daarna het betere beeld. Vertelt hij het zelf, dan blijft het zijn verhaal."
     },
     {
      "kind": "match",
@@ -2318,7 +2318,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Je baas moet kiezen of hij extra mensen inhuurt. Hij kan eerst de te late orders per klant laten uitsplitsen, maar dat kost twee weken. Wat hoort bij de prijs van dat wachten? Kies alle juiste antwoorden.",
+     "q": "Je baas moet kiezen of hij extra mensen inhuurt. Hij kan eerst de te late orders per klant laten uitsplitsen, maar dat kost twee weken. Welke kosten komen erbij als hij daarop wacht? Kies alle juiste antwoorden.",
      "options": [
       "Wat een verkeerde keuze zou kosten",
       "Te late orders die er intussen bij komen",
@@ -2584,8 +2584,8 @@ export default {
      "q": "Een team wil afspreken bij welke waarde van een weekcijfer iemand iets gaat doen. Zet de stappen in volgorde.",
      "items": [
       "Laat berekenen tot hoe laag het cijfer gewoonlijk zakt",
-      "Ga na of de kosten een reden zijn om van die waarde af te wijken",
-      "Leg daarmee de waarde vast waarbij iemand moet gaan kijken",
+      "Ga na of de kosten een reden zijn om daarvan af te wijken",
+      "Kies na die afweging de waarde waarbij iemand moet gaan kijken",
       "Spreek af wie wat doet als het cijfer die waarde passeert"
      ],
      "why": "Wat gewoon is, is je vertrekpunt. De kosten van missen en vals alarm bepalen of je schuift, en de afspraak hoort bij de waarde die je kiest."
@@ -2786,10 +2786,10 @@ export default {
       "Opschrijven bij welke waarde hij iets doet, en wat",
       "In het overleg die afspraak naast het nieuwe cijfer leggen",
       "Noteren wat hij koos en waarom",
-      "Weken later teruglezen wat hij toen wist, nog vóór de uitkomst",
-      "De uitkomst bekijken en de afspraak zo nodig bijstellen"
+      "Weken later eerst teruglezen wat hij toen wist, zonder nog naar de afloop te kijken",
+      "Dan pas de afloop bekijken en de afspraak zo nodig bijstellen"
      ],
-     "why": "Wat vooraf en tijdens is vastgelegd, is later het enige dat niet door de afloop is gekleurd."
+     "why": "Wat je vooraf en op het moment zelf vastlegt, is later het enige dat niet door de afloop is gekleurd."
     },
     {
      "kind": "best",
