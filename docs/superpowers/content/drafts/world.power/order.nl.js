@@ -224,7 +224,7 @@ export default {
           id: 'five',
           title: 'Artikel 5',
           teach: [
-            'Artikel 5 zegt, in de woorden van de NAVO zelf: een gewapende aanval op één lid geldt als een aanval op alle leden. Elk lid moet dan helpen, met de actie die het zelf nodig vindt.\n\nDat kan gewapend geweld zijn, maar dat hoeft niet. Het artikel is één keer ingeroepen (stand november 2025). Wat de belofte waard is, hangt af van vertrouwen. Daarover gaat de volgende les.',
+            'Artikel 5 zegt, in de woorden van de NAVO zelf: een gewapende aanval op één lid geldt als een aanval op alle leden. Elk lid moet dan helpen, met de actie die het zelf nodig vindt.\n\nDat kan gewapend geweld zijn, maar dat hoeft niet. Het artikel is één keer ingeroepen (stand november 2025). Of leden echt helpen, weet niemand vooraf; dat hangt af van vertrouwen (volgende les).',
           ],
           why: ['De zin “dan is het automatisch oorlog” klopt niet: de plicht is helpen, en elk land bepaalt de vorm.'],
           simpler: ['Vergelijk het met een afspraak tussen buren om bij nood te helpen. Iedereen moet iets doen, maar de een brengt een ladder en de ander belt de brandweer.'],
@@ -555,7 +555,7 @@ export default {
           id: 'liberal',
           title: 'Bril twee: regels',
           teach: [
-            'Liberalisme. Wie zo kijkt, zegt: handel, regels en gezamenlijke instellingen veranderen wat loont. Ze geven informatie, maken beloftes geloofwaardiger en maken oorlog duurder.\n\nEen bekende naam is Robert Keohane, “After Hegemony” (1984). Met het woord “liberaal” uit de partijpolitiek heeft deze bril niets te maken.',
+            'Liberalisme. Wie zo kijkt, zegt: handel, regels en gezamenlijke instellingen veranderen wat voor een land loont. Ze geven informatie over wat anderen doen, maken beloftes geloofwaardiger en maken oorlog een stuk duurder.\n\nEen bekende naam is Robert Keohane, “After Hegemony” (1984). Met het woord “liberaal” uit de partijpolitiek heeft deze bril niets te maken.',
           ],
           why: ['Deze bril verklaart waarom landen elkaar aan afspraken houden, ook als niemand erboven staat.'],
           simpler: ['Denk aan leveranciers die elkaar vaak zien: ze houden zich aan afspraken omdat een volgende opdracht op het spel staat.'],
@@ -565,7 +565,7 @@ export default {
           id: 'construct',
           title: 'Bril drie: beelden',
           teach: [
-            'Constructivisme. Wie zo kijkt, zegt: wat een land wil, staat niet vast. Het hangt af van hoe landen zichzelf en elkaar zien, en van normen: wat ze gepast vinden.\n\nAlexander Wendt vatte het in 1992 samen in de titel van zijn artikel: “Anarchy is what states make of it”. Anarchie is wat staten ervan maken.',
+            'Constructivisme. Wie zo kijkt, zegt: wat een land wil, staat niet vast. Het hangt af van hoe landen zichzelf en elkaar zien, en van normen: wat ze gepast vinden.\n\nDe politicoloog Alexander Wendt vatte dat in 1992 kort samen in de titel van zijn artikel: “Anarchy is what states make of it”. Anarchie is dus wat staten er zelf van maken.',
           ],
           why: ['Deze bril verklaart waarom een even groot leger van de ene buur eng voelt en van de andere niet.'],
           simpler: ['Een vreemde die hard op je afloopt voelt anders dan een vriend die dat doet. De spieren zijn gelijk, het beeld niet.'],
@@ -576,7 +576,7 @@ export default {
           title: 'Eén feit, drie brillen',
           teach: [
             'In 1951 tekenden zes landen de Europese Gemeenschap voor Kolen en Staal, over gezamenlijk bestuur van die industrieën.\n\nHetzelfde feit, drie lezingen. Elk begint met “wie zo kijkt, zegt”.',
-            'Wie realistisch kijkt, zegt: zo houd je een herstellende buur vast en sta je samen sterker tegenover een derde.\n\nWie liberaal kijkt, zegt: samen produceren maakt oorlog materieel onmogelijk, zoals het Franse plan van 1950 het noemde.\n\nWie constructivistisch kijkt, zegt: leiders gingen zich meer als Europeanen zien, en hun landen als partners.',
+            'Wie realistisch kijkt, zegt: zo houd je een herstellende buur vast en sta je samen sterker tegenover een derde.\n\nWie liberaal kijkt, zegt: samen produceren maakt oorlog materieel onmogelijk, zoals het Franse plan van 1950 het noemde.\n\nWie constructivistisch kijkt, zegt: leiders gingen zich meer als Europeanen zien, en elkaars landen steeds meer als partners.',
           ],
           why: ['Zet je de lezingen naast elkaar, dan zie je wat elk toevoegt en dat ze niet per se uitsluiten.', 'Eén verklaring tegelijk horen maakt het makkelijk om te denken dat er maar één is.'],
           simpler: ['Drie mensen bekijken dezelfde nieuwe afspraak op het werk: de een ziet macht, de ander een contract, de derde een nieuwe band.', 'Je hoeft niet meteen te kiezen wie er gelijk heeft. Vraag liever bij iedere lezing apart welke feiten haar steunen en welke niet.'],
@@ -586,7 +586,7 @@ export default {
           id: 'blind',
           title: 'Wat elke bril mist',
           teach: [
-            'Realisme zegt weinig over waarom landen zich vaak aan regels houden die nu weinig opleveren. Liberalisme over waarom een goede handelspartner toch een vijand kan worden. Constructivisme over wanneer beelden veranderen.\n\nEen bril legt een keuze uit, hij keurt haar niet goed. En achteraf uitleggen is makkelijker dan vooraf voorspellen.',
+            'Realisme zegt weinig over waarom landen zich vaak aan regels houden die nu weinig opleveren. Liberalisme zegt weinig over waarom een goede handelspartner toch een vijand kan worden. Constructivisme zegt weinig over wanneer beelden veranderen.\n\nEen bril legt een keuze uit, hij keurt haar niet goed. En achteraf uitleggen is makkelijker dan vooraf voorspellen.',
           ],
           why: ['Als je weet wat een bril niet ziet, hoef je hem niet weg te gooien. Je weet welke vraag erbij moet.'],
           simpler: ['Elke zaklamp verlicht een hoek van de kamer. Wie alleen naar die ene hoek kijkt, denkt al snel dat de rest van de kamer leeg is.'],

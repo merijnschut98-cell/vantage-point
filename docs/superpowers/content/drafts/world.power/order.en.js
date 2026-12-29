@@ -224,7 +224,7 @@ export default {
           id: 'five',
           title: 'Article 5',
           teach: [
-            'Article 5 says, in NATO’s own words: an armed attack on one member is treated as an attack on all members. Each member must then help, with the action it considers necessary.\n\nThat may be armed force, but it need not be. The article has been invoked once (as of November 2025). What the promise is worth depends on trust. The next lesson is about that.',
+            'Article 5 says, in NATO’s own words: an armed attack on one member is treated as an attack on all members. Each member must then help, with the action it considers necessary.\n\nThat may be armed force, but it need not be. The article has been invoked once (as of November 2025). Whether members would really help, nobody knows beforehand; it depends on trust (next lesson).',
           ],
           why: ['The sentence “then it is war automatically” is wrong: the duty is to help, and each country decides the form.'],
           simpler: ['Compare it with neighbours who agree to help in an emergency. Each must do something, but one brings a ladder and another calls the fire brigade.'],
@@ -555,7 +555,7 @@ export default {
           id: 'liberal',
           title: 'Lens two: rules',
           teach: [
-            'Liberalism. Seen this way: trade, rules and joint institutions change what pays. They give information, make promises more believable and make war more expensive.\n\nA well-known name is Robert Keohane, “After Hegemony” (1984). This lens has nothing to do with the word “liberal” in party politics.',
+            'Liberalism. Seen this way: trade, rules and joint institutions change what pays for a country. They give information about what others do, make promises more believable and make war a good deal more expensive.\n\nA well-known name is Robert Keohane, “After Hegemony” (1984). This lens has nothing to do with the word “liberal” in party politics.',
           ],
           why: ['This lens explains why countries stick to agreements even when nobody stands above them.'],
           simpler: ['Think of two suppliers who meet each other often: they keep their agreements because the next order is at stake for both of them.'],
@@ -565,7 +565,7 @@ export default {
           id: 'construct',
           title: 'Lens three: images',
           teach: [
-            'Constructivism. Seen this way: what a country wants is not fixed. It depends on how countries see themselves and each other, and on norms: what they find fitting.\n\nAlexander Wendt summed it up in 1992 in the title of his article: “Anarchy is what states make of it”.',
+            'Constructivism. Seen this way: what a country wants is not fixed. It depends on how countries see themselves and each other, and on norms: what they find fitting.\n\nThe political scientist Alexander Wendt summed this up in 1992 in the title of his article: “Anarchy is what states make of it”. So the same situation can turn out differently.',
           ],
           why: ['This lens explains why one neighbour’s army feels frightening and an equally large one of another does not.'],
           simpler: ['A stranger walking fast towards you feels different from a friend doing the same. The muscles are equal, the image is not.'],
@@ -576,7 +576,7 @@ export default {
           title: 'One fact, three lenses',
           teach: [
             'In 1951 six countries signed the European Coal and Steel Community, to run those two industries together.\n\nThe same fact, three readings. Each begins with “seen this way”.',
-            'A realist would say: this keeps a recovering neighbour tied down and makes you stronger together against a third power.\n\nA liberal would say: producing together makes war materially impossible, as the French plan of 1950 put it.\n\nA constructivist would say: leaders came to see themselves more as Europeans, and their countries as partners.',
+            'A realist would say: this keeps a recovering neighbour tied down and makes you stronger together against a third power.\n\nA liberal would say: producing together makes war materially impossible, as the French plan of 1950 put it.\n\nA constructivist would say: leaders came to see themselves more as Europeans, and each other’s countries as partners.',
           ],
           why: ['Placing the readings side by side shows what each adds and that they need not exclude each other.', 'Hearing one explanation at a time makes it easy to think there is only one.'],
           simpler: ['Three people look at the same new agreement at work: one sees power, one a contract, the third a new bond.', 'You do not have to decide at once who is right. Rather ask for each reading separately which facts support it and which do not.'],
@@ -586,7 +586,7 @@ export default {
           id: 'blind',
           title: 'What each lens misses',
           teach: [
-            'Realism says little about why countries often keep rules that bring little right now. Liberalism about why a good trading partner can still become an enemy. Constructivism about when images change.\n\nA lens explains a choice; it does not approve of it. And explaining afterwards is easier than predicting beforehand.',
+            'Realism says little about why countries often keep rules that bring little right now. Liberalism says little about why a good trading partner can still become an enemy. Constructivism says little about when images change.\n\nA lens explains a choice; it does not approve of it. And explaining afterwards is easier than predicting beforehand.',
           ],
           why: ['If you know what a lens does not see, you need not throw it away. You know which question to add.'],
           simpler: ['Each torch lights one corner of the room. If you only see that corner, you think the rest is empty.'],
