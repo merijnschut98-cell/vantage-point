@@ -22,7 +22,7 @@ The levels per definition (design addendum 3): Basis assumes nothing, Werkkennis
 
 ## 3. Overlap, lesson by lesson
 
-Read for this proposal: `pm.formats`, `pm.measure`, `pm.outside`, `speak.talk`, and also `pm.stuck`, `pm.lead`, `pm.consult`, `eng.improve`, `perf.data` and `perf.behaviour` (branch `perf-w7`), because the overlap turned out to be there too.
+Read for this proposal: `pm.formats`, `pm.measure`, `pm.outside`, `speak.talk`, and also `pm.stuck`, `pm.lead`, `pm.consult`, `eng.improve`, `perf.data` and `perf.behaviour` (branch `perf-w7`), because the overlap turned out to be there too. The nearest lessons were read in full, the others by their summary line and the titles of their micro lessons; the writer reads each linked lesson in full.
 
 ### The topic that goes out
 
@@ -245,7 +245,7 @@ The sample question carries the right answer in bold. In the app it must be spre
 | S5 | GDPR article 5. https://gdpr-info.eu/art-5-gdpr/ | Data minimisation |
 | S6 | Wikipedia, Affinity diagram. https://en.wikipedia.org/wiki/Affinity_diagram | Maker and decade of the affinity diagram |
 | S7 | McCambridge, Witton and Elbourne, Systematic review of the Hawthorne effect, 2014. https://pmc.ncbi.nlm.nih.gov/articles/PMC3969247/ | Being studied does change behaviour; when and how much is not known |
-| S8 | Jerolmack and Khan, Talk Is Cheap, 2014 (abstract only). https://ideas.repec.org/a/sae/somere/v43y2014i2p178-209.html | What people say is a weak guide to what they do. Disputed: a reply by Cerulo is in the same issue |
+| S8 | Jerolmack and Khan, Talk Is Cheap, 2014 (abstract only). https://ideas.repec.org/a/sae/somere/v43y2014i2p178-209.html | What people say is a weak guide to what they do. Disputed: search results name a critical reply by Cerulo, which was not opened |
 | S9 | Nielsen Norman Group, Avoid Leading Questions. https://www.nngroup.com/articles/leading-questions/ | People tend to repeat the words of the interviewer |
 
 Our own practice advice, without a source, and to be labelled so in the lessons: the three columns, counting people instead of notes, three questions that must be asked, the four steps of playing back.
