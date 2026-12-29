@@ -75,7 +75,7 @@ export function pwelectors(m, L) {
 export function pwvotes(m, L) {
   const [a, b, c] = m.shares;
   need(a > b && b > c && c > 0 && a + b + c === 100, 'three shares of 100, high to low');
-  const cls = ['mc-bin', 'mc-band', 'mc-cell'];
+  const cls = ['mc-bin', 'mc-band', 'mc-flame'];
   const out = [...text(2, 12, L(m.votes), { width: 290, anchor: 'start', cls: 'mc-b' })];
   let x = 2;
   m.shares.forEach((v, i) => {
@@ -212,7 +212,8 @@ export function pwcouncil(m, L) {
   out.push(...text(2, 96, L(m.elected), { width: 290, anchor: 'start', cls: 'mc-b' }));
   for (let i = 0; i < 10; i++) out.push(...seat(30 + (i % 5) * 60, 134 + Math.floor(i / 5) * 50, v[5 + i]));
   [['y', m.yes], ['n', m.no], ['a', m.abstain]].forEach(([k, name], i) => {
-    out.push(...seat([22, 100, 182][i], 244, k), ...text([44, 122, 204][i], 244, `${v.filter((x) => x === k).length} ${L(name)}`, { width: 90, anchor: 'start', cls: 'mc-s', ...S }));
+    const x = [2, 92, 186][i];
+    out.push(k === 'a' ? line(x, 244, x + 14, 244, 'mc-stop') : dot(x + 8, 244, 8, k === 'y' ? 'mc-bin' : 'mc-flame'), ...text(x + 20, 244, `${v.filter((y) => y === k).length} ${L(name)}`, { width: 100, anchor: 'start', cls: 'mc-s', ...S }));
   });
   out.push(rect(2, 276, 296, 52, 'mc-ext-solid'), ...text(150, 302, L(m.result), { width: 280, cls: 'mc-big' }));
   return [out, 330];
@@ -227,7 +228,7 @@ export function pwroom(m, L) {
   out.push(rect(X(0), 160, 280, 36, 'mc-cell', 4), rect(lo, 160, hi - lo, 36, 'mc-cell-on', 0));
   out.push(line(X(m.expected), 92, X(m.expected), 204, 'mc-dash'), dot(X(m.expected), 92, 6, 'mc-dot-on'), ...text(150, 72, L(m.fight), { width: 290, cls: 'mc-b' }));
   out.push(...side(X(m.expected), lo, 130, 'mc-arc', 'mc-head'), ...side(X(m.expected), hi, 130, 'mc-arc', 'mc-head'));
-  out.push(...text((lo + X(m.expected)) / 2, 116, L(m.price), { width: 80, cls: 'mc-s', ...S }), ...text((hi + X(m.expected)) / 2, 116, L(m.price), { width: 80, cls: 'mc-s', ...S }));
+  out.push(...text(X(m.expected) - 8, 114, L(m.price), { width: 80, anchor: 'end', cls: 'mc-s', ...S }), ...text(X(m.expected) + 8, 114, L(m.price), { width: 80, anchor: 'start', cls: 'mc-s', ...S }));
   out.push(path(`M${r1(lo)} 208v10H${r1(hi)}v-10`, 'mc-frame'), ...text((lo + hi) / 2, 238, L(m.room), { width: 120, cls: 'mc-big' }));
   out.push(...text(150, 280, L(m.both), { width: 280, cls: 'mc-m' }));
   return [out, 302];
@@ -308,4 +309,22 @@ export function pwcounts(m, L) {
   out.push(path('M222 70h60q8 0 8 8v30q0 8 -8 8h-28l-12 16v-16h-20q-8 0 -8 -8v-30q0 -8 8 -8Z', 'mc-ext'), ...text(252, 94, '?', { cls: 'mc-big' }));
   [[64, m.checked], [160, m.estimate], [252, m.claim]].forEach(([x, name]) => out.push(...text(x, 288, L(name), { width: 90, cls: 'mc-b' })));
   return [out, 326];
+}
+
+// Three things that belong together, in a ring of arrows both ways: none stands above the others.
+export function pwthree(m, L) {
+  need(m.three.length === 3, 'three');
+  const at = [[150, 56], [234, 216], [66, 216]];
+  const out = [];
+  at.forEach(([x, y], i) => {
+    const [x2, y2] = at[(i + 1) % 3];
+    const d = Math.hypot(x2 - x, y2 - y);
+    const [ux, uy] = [(x2 - x) / d, (y2 - y) / d];
+    const [a, b] = [[x + ux * 62, y + uy * 62], [x2 - ux * 62, y2 - uy * 62]];
+    out.push(line(a[0] + ux * 8, a[1] + uy * 8, b[0] - ux * 8, b[1] - uy * 8, 'mc-arc'), arrow(b[0], b[1], ux, uy, 'mc-head', 11), arrow(a[0], a[1], -ux, -uy, 'mc-head', 11));
+  });
+  at.forEach(([x, y], i) => out.push(dot(x, y, 52, 'mc-node'), ...text(x, y, L(m.three[i].name), { width: 98, cls: 'mc-b' })));
+  out.push(...text(150, 160, L(m.middle), { width: 90, cls: 'mc-m' }));
+  if (m.three[0].under) m.three.forEach((t, i) => out.push(...text(2, 296 + i * 22, `${L(t.name)}: ${L(t.under)}`, { width: 296, anchor: 'start', cls: 'mc-s', ...S })));
+  return [out, m.three[0].under ? 352 : 272];
 }

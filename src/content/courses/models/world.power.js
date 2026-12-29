@@ -254,15 +254,14 @@ export default {
 
   // ---- systems
   'world.power.regimes.trias': {
-    shape: 'triangle',
+    shape: 'pwthree',
     name: L('Trias politica', 'Trias politica'),
     by: L('Montesquieu, 1748', 'Montesquieu, 1748'),
     source: 'https://www.parlement.com/trias-politica-machtenscheiding-en-machtenspreiding',
-    alt: L('Driehoek met aan de zijden wetten maken, besturen en rechtspreken. In het midden: evenwicht.', 'Triangle with making laws, governing and judging on its sides. In the middle: balance.'),
+    alt: L('Drie cirkels, wetten maken, besturen en rechtspreken, met pijlen heen en terug: ze houden elkaar in evenwicht.', 'Three circles, making laws, governing and judging, with arrows both ways: they keep each other in balance.'),
     draw: {
-      inside: L('evenwicht', 'balance'),
-      sides: [L('wetten maken', 'making laws'), L('besturen', 'governing'), L('rechtspreken', 'judging')],
-      note: L('drie machten', 'three powers'),
+      middle: L('evenwicht', 'balance'),
+      three: [{ name: L('wetten maken', 'making laws') }, { name: L('besturen', 'governing') }, { name: L('rechtspreken', 'judging') }],
     },
     parts: [
       [L('Drie machten', 'Three powers'), L('Wetten maken, besturen en rechtspreken houden elkaar in evenwicht.', 'Making laws, governing and judging keep each other in balance.')],
@@ -453,7 +452,7 @@ export default {
       countries: [
         { name: L('Canada', 'Canada'), at: [62, 176], in: ['nato'] },
         { name: L('België', 'Belgium'), at: [150, 176], in: ['nato', 'eu'] },
-        { name: L('Oostenrijk', 'Austria'), at: [232, 204], in: ['eu'] },
+        { name: L('Oostenrijk', 'Austria'), at: [222, 208], in: ['eu'] },
       ],
     },
     parts: [
@@ -517,19 +516,21 @@ export default {
     work: L('Twee buren hangen om de beurt een camera op. Elk wil zich beschermen, en beiden voelen zich meer bekeken.', 'Two neighbours take turns putting up a camera. Each wants protection, and both feel more watched.'),
   },
   'world.power.war.deter': {
-    shape: 'triangle',
+    shape: 'pwthree',
     name: L('Afschrikken', 'Deterrence'),
     own: true,
-    alt: L('Driehoek met kunnen, geloven en aankomen aan de zijden; in het midden afschrikking.', 'Triangle with being able, being believed and arriving on its sides; deterrence in the middle.'),
+    alt: L('Drie cirkels met pijlen: kunnen, geloven en aankomen. Alle drie zijn nodig om af te schrikken.', 'Three circles joined by arrows: able, believed and arrives. All three are needed to deter.'),
     draw: {
-      inside: L('afschrikking', 'deterrence'),
-      sides: [L('kunnen', 'able'), L('geloven', 'believed'), L('aankomen', 'arrives')],
-      under: [L('de stap', 'the step'), L('denkt de ander', 'they think so'), L('de boodschap', 'the message')],
-      note: L('drie dingen', 'three things'),
+      middle: L('alle drie', 'all three'),
+      three: [
+        { name: L('kunnen', 'able'), under: L('de stap', 'the step') },
+        { name: L('geloven', 'believed'), under: L('denkt de ander', 'they think') },
+        { name: L('aankomen', 'arrives'), under: L('de boodschap', 'the message') },
+      ],
     },
     parts: [
       [L('Kunnen', 'Able'), L('Je moet de stap kunnen zetten. Alle drie dingen zijn nodig.', 'You must be able to take the step. All three things are needed.')],
-      [L('Geloven', 'Believed'), L('Geloofwaardigheid: denkt de ander dat je het doet?', 'Credibility: do they think so, that you will?')],
+      [L('Geloven', 'Believed'), L('Geloofwaardigheid: denkt de ander dat je het doet?', 'Credibility: do they think you will do it?')],
       [L('Aankomen', 'Arrives'), L('De boodschap moet binnenkomen: weet niemand waar de grens ligt, dan faalt het.', 'The message must get through: if nobody knows where the line is, it fails.')],
     ],
     work: L('Een bordje “boete 100 euro” werkt alleen als er soms gecontroleerd wordt, mensen dat geloven en het bordje te lezen is.', 'A sign saying “100 euro fine” only works if someone checks now and then, people believe it and can read the sign.'),
@@ -541,13 +542,13 @@ export default {
     alt: L('Vier kleine grafieken van vechten in de tijd: overwinning, bestand, vredesakkoord en vechten dat stilvalt.', 'Four small graphs of fighting over time: victory, ceasefire, peace agreement and fighting that fades out.'),
     draw: {
       ends: [L('overwinning', 'victory'), L('bestand', 'ceasefire'), L('vredesakkoord', 'peace agreement'), L('stilvallen', 'fading out')],
-      y: L('vechten', 'fighting'), x: L('verloop', 'course'),
+      y: L('vechten', 'fighting'), x: L('tijd', 'time'),
     },
     parts: [
       [L('Overwinning', 'Victory'), L('Eén kant kan niet verder of geeft zich over.', 'One side cannot go on or surrenders.')],
       [L('Bestand', 'Ceasefire'), L('Het schieten stopt, zonder dat een van beide zich overgeeft.', 'The shooting stops without either side surrendering.')],
       [L('Vredesakkoord', 'Peace agreement'), L('De partijen tekenen een afspraak over het einde.', 'The parties sign an agreement on the end.')],
-      [L('Stilvallen', 'Fading out'), L('Geen zege, geen akkoord: het vechten verloopt langzaam. Kreutz (2010) zag dit het vaakst.', 'No victory, no agreement: in the course of time it stops. Kreutz (2010) saw this most often.')],
+      [L('Stilvallen', 'Fading out'), L('Geen zege, geen akkoord: na verloop van tijd houdt het op. Kreutz (2010): dat gebeurt vaak.', 'No victory, no agreement: over time it just stops. Kreutz (2010): this happens often.')],
     ],
     work: L('Ook een ruzie in huis eindigt zo: iemand geeft toe, jullie spreken een pauze af, maken afspraken, of niemand begint er meer over.', 'A row at home ends like this too: someone gives in, you agree a pause, you make rules, or nobody mentions it again.'),
   },
@@ -585,7 +586,7 @@ export default {
     parts: [
       [L('Tussen staten', 'Between states'), L('Het leger van het ene land tegen dat van het andere.', 'The army of one country against that of another.')],
       [L('Binnen een staat', 'Inside a state'), L('De regering tegen een gewapende groep, vaak burgeroorlog genoemd. Sinds de jaren zestig de gewoonste soort.', 'The government against an armed group, often called civil war. The commonest kind since the 1960s.')],
-      [L('Met buitenlandse troepen', 'With foreign troops'), L('Een regering van een ander land stuurt soldaten om een kant te helpen.', 'An other country, through its government, sends soldiers to help one side.')],
+      [L('Met buitenlandse troepen', 'With foreign troops'), L('Een regering van een ander land stuurt soldaten om een kant te helpen.', 'The government of another country sends soldiers to help one side.')],
     ],
     work: L('Lees je “oorlog”, vraag dan eerst: wie staat tegenover wie, en is er iemand van buiten bij?', 'When you read “war”, first ask: who is against whom, and is anyone from outside involved?'),
   },

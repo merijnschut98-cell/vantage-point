@@ -85,7 +85,7 @@ export function pwfunnel(m, L) {
 
 // Four ways a cabinet ends: from within, against either chamber, or by its own decision.
 export function pwfall(m, L) {
-  const bolt = (x, y, dx) => path(`M${x} ${y}l${dx} 16l-${dx / 2} -2l${dx} 20`, 'mc-arc');
+  const bolt = (x, y, dx) => path(`M${x} ${y}l${dx} 16l${-dx / 2} -2l${dx} 20`, 'mc-arc');
   const out = [];
   [[2, m.second], [154, m.first]].forEach(([x, label]) => {
     out.push(rect(x, 2, 144, 76, 'mc-node'), ...[0, 1, 2, 3, 4].map((i) => dot(x + 48 + i * 12, [30, 20, 16, 20, 30][i], 4, 'mc-head-m')));
@@ -179,21 +179,21 @@ export function pwlaw(m, L) {
 export function pwrules(m, L) {
   const out = [];
   [[m.one, m.same, false], [m.two, m.own, true]].forEach(([head, note, differs], i) => {
-    const y = 2 + i * 174;
-    out.push(...text(150, y + 12, L(head), { width: 280, cls: 'mc-big' }));
-    if (differs) out.push(dot(46, y + 80, 30, 'mc-frame'), dot(46, y + 80, 18, 'mc-frame'), dot(46, y + 80, 7, 'mc-head'));
-    else out.push(...paper(22, y + 44, 48, 68, [1, 0.8, 1, 0.9, 1, 0.6, 1]));
-    out.push(line(84, y + 80, 100, y + 80, 'mc-arc'), arrow(108, y + 80, 1, 0, 'mc-head', 11));
+    const y = 2 + i * 180;
+    out.push(...text(150, y + 13, L(head), { width: 280, cls: 'mc-big' }));
+    if (differs) out.push(dot(46, y + 86, 30, 'mc-frame'), dot(46, y + 86, 18, 'mc-frame'), dot(46, y + 86, 7, 'mc-head'));
+    else out.push(...paper(22, y + 50, 48, 68, [1, 0.8, 1, 0.9, 1, 0.6, 1]));
+    out.push(line(84, y + 86, 100, y + 86, 'mc-arc'), arrow(108, y + 86, 1, 0, 'mc-head', 11));
     const sheets = differs ? [[1, 0.5, 0.8, 0.4], [0.6, 1, 0.5, 1, 0.7, 0.9, 0.4], [0.9, 0.9, 1, 0.5, 0.8, 0.3]] : [[1, 0.8, 1, 0.9, 1, 0.6], [1, 0.8, 1, 0.9, 1, 0.6], [1, 0.8, 1, 0.9, 1, 0.6]];
     sheets.forEach((rows, k) => {
       const x = 116 + k * 64;
       const h = differs ? [46, 68, 58][k] : 60;
-      out.push(...paper(x, y + 40, 52, h, rows), ...text(x + 26, y + 30, ['A', 'B', 'C'][k], { cls: 'mc-m' }));
+      out.push(...paper(x, y + 50, 52, h, rows), ...text(x + 26, y + 39, ['A', 'B', 'C'][k], { cls: 'mc-m' }));
     });
-    out.push(...text(150, y + 134, L(note), { width: 280, cls: 'mc-b' }));
+    out.push(...text(150, y + 144, L(note), { width: 280, cls: 'mc-b' }));
   });
-  out.push(line(2, 164, 298, 164, 'mc-thin'));
-  return [out, 322];
+  out.push(line(2, 171, 298, 171, 'mc-thin'));
+  return [out, 336];
 }
 
 // Two thresholds at once: a share of the countries and a share of the people.
