@@ -3146,6 +3146,7 @@ export default {
         {
           id: 'dof',
           title: 'Six degrees of freedom',
+          model: { id: 'eng.machining.fixtures.dof', after: 0 },
           teach: [
             'A loose part can move in six ways: slide in three directions and turn around three axes. These are its six degrees of freedom.\n\nThe 3-2-1 principle stops all six: three support points under the main face, two along a side, one at the end. Good fixtures position the part on the datums, the reference faces the drawing marks A, B and C, and clamp the part towards these points, never into empty space.',
           ],

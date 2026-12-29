@@ -457,7 +457,7 @@ export default {
           title: 'The qualified welder',
           model: { id: 'eng.joining.wps.welder', after: 0 },
           teach: [
-            'The welder is qualified separately, to ISO 9606-1: per process, material group, plate or pipe, position and thickness range. The certificate stays valid only if he keeps welding within that range: every six months the employer or examiner confirms it, and if he stops for more than six months it lapses. Every two or three years it is revalidated, depending on the route chosen.\n\nWhoever runs a welding robot is a welding operator, qualified to ISO 14732.',
+            'The welder is qualified separately, to ISO 9606-1: per process, material group, plate or pipe, position and thickness range. The certificate stays valid only if he keeps welding within that range: every six months the employer or examiner confirms it, and if he stops for more than six months it lapses. Revalidation: new test (3 years), evidence (2 years) or open-ended with the same employer.\n\nWhoever runs a welding robot is a welding operator, qualified to ISO 14732.',
           ],
           why: [
             'A welder has only been proven for the process, material and position of his test. If he stays away from that work for long, the proof is out of date and has to be confirmed again.',
@@ -3382,6 +3382,7 @@ export default {
         {
           id: 'peel',
           title: 'Shear is strong, peel is weak',
+          model: { id: 'eng.joining.bonding.peel', after: 0 },
           teach: [
             'Glue is strong in shear and weak in peel. Shear: the parts slide along each other and the whole bonded area carries the load. Peel: one edge is pulled open, like peeling a sticker, and the load sits on a thin line.\n\nAnd you cannot see inside a bond. That is what engineers argue about: is it there, is it cured, did it stick? A good question: how do we check every bond in production?',
           ],
@@ -4949,7 +4950,7 @@ export default {
             kind: 'faded',
             text: 'A steel fabricator with 14 welders works in EXC2, with ISO 3834-3 and a welding coordinator at the specific level. A customer asks for a footbridge in EXC3. Every welder certificate to ISO 9606-1 must be confirmed by the coordinator every 6 months.',
             ask: 'What changes in the system, and how many confirmations does the coordinator sign per year?',
-            reveal: 'The system must move to ISO 3834-2, with a new audit by the certification body. The welds generally move to quality level B, with more NDT. For thick or high-strength grades a coordinator at the comprehensive level is needed, an IWE, employed or hired in. Confirmations: 14 welders × 2 per year = 28 signatures, plus renewing the certificates every two or three years. Put that in the quote for the bridge.',
+            reveal: 'The system must move to ISO 3834-2, with a new audit by the certification body. The welds generally move to quality level B, with more NDT. For thick or high-strength grades a coordinator at the comprehensive level is needed, an IWE, employed or hired in. Confirmations: 14 welders × 2 per year = 28 signatures, plus any renewal of certificates that falls due. Put that in the quote for the bridge.',
           },
           ask: ['r5', 'c0'],
         },

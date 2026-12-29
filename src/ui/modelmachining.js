@@ -32,7 +32,7 @@ export function profile(m, L) {
   };
   draw(96, 7, m.rough);
   draw(230, 7 * m.fine, m.smooth);
-  out.push(...text(150, 292, L(m.mean), { width: 280, cls: 'mc-m' }));
+  out.push(line(84, 292, 108, 292, 'mc-dash'), ...text(114, 292, L(m.mean), { width: 170, anchor: 'start', cls: 'mc-m' }));
   return [out, 308];
 }
 
@@ -55,17 +55,18 @@ export function repeats(m, L) {
   return [out, 236];
 }
 
-// A chip under one end: the cutter cuts level, and the part comes out askew.
+// A chip under one end: the cutter cuts level, and the part comes out thinner on the side that stood on the chip.
 export function tiltchip(m, L) {
   const out = [];
   out.push(...text(150, 14, L(m.in), { width: 280, cls: 'mc-b' }));
   out.push(rect(20, 118, 260, 14, 'mc-cell', 2), rect(52, 106, 14, 12, 'mc-cell-on', 1));
   out.push(poly([[52, 106], [248, 118], [248, 60], [52, 48]], 'mc-node'));
-  out.push(line(40, 62, 262, 62, 'mc-dash'), rect(196, 30, 40, 26, 'mc-cell-on', 3), arrow(182, 43, -1, 0, 'mc-head'));
+  out.push(line(40, 62, 262, 62, 'mc-dash'), rect(196, 36, 40, 26, 'mc-cell-on', 3), arrow(182, 49, -1, 0, 'mc-head'));
   out.push(...text(58, 148, L(m.chip), { width: 100, cls: 'mc-b' }), line(58, 138, 58, 122, 'mc-thin'));
   out.push(line(8, 172, 292, 172, 'mc-rule'), ...text(150, 194, L(m.out), { width: 280, cls: 'mc-b' }));
   out.push(rect(20, 298, 260, 14, 'mc-cell', 2));
-  out.push(poly([[52, 298], [248, 298], [248, 245], [52, 233]], 'mc-node'), line(52, 245, 248, 245, 'mc-dash'));
+  // unclamped and flat on its base: 56 high on the free side, 44 on the chip side; the dashed line is level
+  out.push(poly([[52, 298], [248, 298], [248, 242], [52, 254]], 'mc-node'), line(52, 240, 248, 240, 'mc-dash'));
   out.push(...text(150, 332, L(m.skew), { width: 280, cls: 'mc-m' }));
   return [out, 348];
 }
@@ -78,3 +79,15 @@ export function hothard(m, L) {
   out.push(...text(34, 16, `${L(m.y)} ↑`, { width: 200, anchor: 'start', cls: 'mc-m' }), ...text(292, 270, `${L(m.x)} →`, { width: 200, anchor: 'end', cls: 'mc-m' }));
   return [out, 286];
 }
+
+// The block unfolded into its three datum faces, with the points that hold it: three under the main face, two on a side, one on the end.
+export function datums321(m, L) {
+  const out = [];
+  const dot = (x, y) => circle(x, y, 8, 'mc-dot-on');
+  out.push(...text(108, 16, L(m.main), { width: 180, cls: 'mc-b' }), rect(18, 30, 180, 110, 'mc-frame', 2), dot(50, 58), dot(50, 112), dot(166, 85));
+  out.push(...text(250, 16, L(m.end), { width: 90, cls: 'mc-b' }), rect(222, 30, 56, 110, 'mc-zone', 0), rect(222, 30, 56, 110, 'mc-frame', 0), dot(250, 85));
+  out.push(rect(18, 162, 180, 52, 'mc-zone', 0), rect(18, 162, 180, 52, 'mc-frame', 0), dot(54, 188), dot(162, 188), ...text(108, 232, L(m.side), { width: 180, cls: 'mc-b' }));
+  out.push(line(8, 256, 292, 256, 'mc-rule'), ...text(150, 280, L(m.sum), { width: 280, cls: 'mc-b' }));
+  return [out, 300];
+}
+

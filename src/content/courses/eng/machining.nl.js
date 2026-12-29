@@ -3145,6 +3145,7 @@ export default {
         {
           id: 'dof',
           title: 'Zes vrijheidsgraden',
+          model: { id: 'eng.machining.fixtures.dof', after: 0 },
           teach: [
             'Een los werkstuk kan op zes manieren bewegen: schuiven in drie richtingen en draaien om drie assen. Dat zijn de zes vrijheidsgraden.\n\nHet 3-2-1-principe zet ze alle zes vast: drie steunpunten onder het hoofdvlak, twee langs een zijkant, één aan het eind. Goede mallen positioneren op de referentievlakken, de vlakken die de tekening A, B en C noemt, en spannen het werkstuk naar die punten toe, nooit de lucht in.',
           ],

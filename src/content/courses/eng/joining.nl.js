@@ -467,7 +467,7 @@ export default {
           title: 'De gekwalificeerde lasser',
           model: { id: 'eng.joining.wps.welder', after: 0 },
           teach: [
-            'De lasser wordt apart gekwalificeerd volgens ISO 9606-1: per proces, materiaalgroep, plaat of pijp, positie en diktebereik. Het certificaat blijft alleen geldig als hij binnen dat bereik blijft lassen: elke zes maanden bevestigt de werkgever of de examinator dat, en ligt hij langer dan zes maanden stil, dan vervalt het. Om de twee of drie jaar volgt een verlenging, afhankelijk van de gekozen route.\n\nWie een lasrobot bedient, is een lasoperator (welding operator) en wordt gekwalificeerd volgens ISO 14732.',
+            'De lasser wordt apart gekwalificeerd volgens ISO 9606-1: per proces, materiaalgroep, plaat of pijp, positie en diktebereik. Het certificaat blijft alleen geldig als hij binnen dat bereik blijft lassen: elke zes maanden bevestigt de werkgever of de examinator dat, en ligt hij langer dan zes maanden stil, dan vervalt het. Verlengen: nieuwe test (3 jaar), bewijs (2 jaar) of doorlopend bij dezelfde werkgever.\n\nWie een lasrobot bedient, is een lasoperator (welding operator) en wordt gekwalificeerd volgens ISO 14732.',
           ],
           why: [
             'Een lasser is alleen bewezen goed voor het proces, materiaal en de positie waarin hij examen deed. Blijft hij lang weg van dat werk, dan is dat bewijs verouderd en moet het opnieuw worden bevestigd.',
@@ -3394,6 +3394,7 @@ export default {
         {
           id: 'peel',
           title: 'Afschuiven is sterk, afpellen zwak',
+          model: { id: 'eng.joining.bonding.peel', after: 0 },
           teach: [
             'Lijm is sterk op afschuiving en zwak op afpellen. Afschuiving: de delen schuiven langs elkaar en het hele lijmvlak draagt mee. Afpellen: één rand wordt opengetrokken, zoals je een sticker lostrekt, en de belasting zit op een dun lijntje.\n\nEn je kunt niet in een lijmnaad kijken. Daar gaat de discussie over: zit hij er, is hij uitgehard, hecht hij? Een goede vraag: hoe controleren we elke lijmnaad in productie?',
           ],
@@ -4961,7 +4962,7 @@ export default {
             kind: 'faded',
             text: 'Een staalbouwer met 14 lassers werkt in EXC2, met ISO 3834-3 en een lascoördinator op specifiek niveau. Een klant vraagt een loopbrug in EXC3. Elk lassercertificaat volgens ISO 9606-1 moet elke 6 maanden door de coördinator bevestigd worden.',
             ask: 'Wat verandert er in het systeem, en hoeveel bevestigingen tekent de coördinator per jaar?',
-            reveal: 'Het systeem moet naar ISO 3834-2, met een nieuwe audit door de certificerende instantie. De lassen gaan in de regel naar kwaliteitsniveau B, met meer NDO. Voor dikke of sterke staalsoorten is een coördinator op uitgebreid niveau nodig, een IWE, in dienst of ingehuurd. Bevestigingen: 14 lassers × 2 per jaar = 28 handtekeningen, plus de hernieuwing van de certificaten om de twee of drie jaar. Reken dat mee in de offerte voor de brug.',
+            reveal: 'Het systeem moet naar ISO 3834-2, met een nieuwe audit door de certificerende instantie. De lassen gaan in de regel naar kwaliteitsniveau B, met meer NDO. Voor dikke of sterke staalsoorten is een coördinator op uitgebreid niveau nodig, een IWE, in dienst of ingehuurd. Bevestigingen: 14 lassers × 2 per jaar = 28 handtekeningen, plus de certificaten die aan verlenging toe zijn. Reken dat mee in de offerte voor de brug.',
           },
           ask: ['r5', 'c0'],
         },

@@ -3070,6 +3070,7 @@ export default {
         {
           id: 'gate',
           title: 'De gate-freeze-studie',
+          model: { id: 'eng.moulding.scientific.gate', after: 0 },
           teach: [
             'Voor de gate-freeze-studie houdt de engineer de nadruk vast en verlengt ze de nadruktijd in stappen van bijvoorbeeld één seconde, terwijl ze de producten per holte weegt. Het gewicht stijgt, en loopt dan vlak: vanaf dat punt is het aanspuitpunt bevroren.\n\nZe zet de nadruktijd er iets boven, vaak een halve tot een hele seconde. Dan een vensterstudie rond nadruk en smelttemperatuur, en tot slot de koeltijd inkorten tot de maten gaan verschuiven.',
           ],

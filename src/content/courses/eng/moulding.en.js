@@ -3068,6 +3068,7 @@ export default {
         {
           id: 'gate',
           title: 'The gate freeze study',
+          model: { id: 'eng.moulding.scientific.gate', after: 0 },
           teach: [
             'For the gate freeze study, the engineer keeps holding pressure fixed and raises holding time in steps of, say, one second, weighing the parts of each cavity. The weight rises, then stays flat: from that point the gate has frozen.\n\nShe sets the holding time a little beyond it, often half a second to a second. Then a window study around holding pressure and melt temperature, and finally shortening the cooling time until the dimensions start to move.',
           ],

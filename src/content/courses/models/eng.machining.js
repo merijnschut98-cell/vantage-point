@@ -45,19 +45,21 @@ export default {
     name: L('De ronde tolerantiezone', 'The round tolerance zone'),
     own: true,
     alt: L('Een vierkant met daarin een cirkel rond de exacte plek; een gat in de hoek zit binnen het vierkant maar buiten de cirkel.', 'A square with a circle inside around the exact spot; a hole in the corner is inside the square but outside the circle.'),
-    draw: { square: L('losse ± maten', 'separate ± dimensions'), round: L('cirkel Ø0,1', 'circle Ø0.1'), exact: L('exacte plek', 'exact spot'), hole: L('gat in de hoek', 'hole in the corner') },
+    draw: { square: L('vierkant ±0,05', 'square ±0.05'), round: L('cirkel Ø0,1', 'circle Ø0.1'), exact: L('exacte plek', 'exact spot'), hole: L('gat in de hoek', 'hole in the corner') },
     parts: [
       P('Exacte plek', 'Exact spot', 'Staat op de tekening als maat in een rechthoekje, zonder eigen tolerantie.', 'Shown on the drawing as a boxed dimension, without a tolerance of its own.'),
       P('Cirkel Ø0,1', 'Circle Ø0.1', 'De as van het gat moet binnen deze cilinder liggen, gemeten vanaf de referentievlakken.', 'The hole axis must lie inside this cylinder, measured from the datums.'),
-      P('Vierkant', 'Square', 'Met losse ± maten zou een gat in de hoek goed lijken, terwijl de cirkel het afkeurt.', 'With separate ± dimensions a hole in the corner looks fine, while the circle rejects it.'),
+      P('Vierkant ±0,05', 'Square ±0.05', 'Met losse ± maten zou een gat in de hoek goed lijken, terwijl de cirkel het afkeurt.', 'With separate ± dimensions a hole in the corner looks fine, while the circle rejects it.'),
     ],
     work: L('Zie je ±0,05 naast een positietolerantie op de tekening, vraag dan welke geldt en waar de datums zitten.', 'If you see ±0.05 beside a position tolerance on the drawing, ask which one applies and where the datums are.'),
   },
 
+  // HSS loses its hardness at about 600 °C, carbide is used up to about 900 °C (opened 29 December 2026): https://en.wikipedia.org/wiki/Cutting_tool_material
   'eng.machining.toolbasics.material': {
     shape: 'hothard',
     name: L('Hard blijven als het heet is', 'Staying hard when hot'),
     own: true,
+    by: L('Een schets: HSS geeft rond 600 °C op, hardmetaal veel later', 'A sketch: HSS gives way around 600 °C, carbide much later'),
     alt: L('Twee lijnen van hardheid tegen temperatuur: HSS zakt eerder weg dan hardmetaal.', 'Two lines of hardness against temperature: HSS gives way sooner than carbide.'),
     draw: { x: L('hitte', 'heat'), y: L('hardheid', 'hardness'), hss: L('HSS', 'HSS'), carbide: L('hardmetaal', 'carbide') },
     parts: [
@@ -84,29 +86,45 @@ export default {
 
   'eng.machining.metrology.res': {
     shape: 'repeats',
-    name: L('Fijn aflezen, breed spreiden', 'Fine reading, wide spread'),
+    name: L('Afleesstap en spreiding', 'Display step and spread'),
     own: true,
     alt: L('Acht metingen van hetzelfde stuk als stippen: de uitlezing heeft fijne stappen, maar de stippen liggen ver uiteen.', 'Eight readings of the same piece as dots: the display has fine steps, but the dots lie far apart.'),
     draw: { values: [-2, -1, -1, 0, 1, 1, 2, 3], title: L('zelfde stuk, 8 keer gemeten', 'same piece, measured 8 times'), spread: L('tot 0,005 mm', 'up to 0.005 mm'), step: L('0,001 mm', '0.001 mm') },
     parts: [
-      P('De stippen', 'The dots', 'Elke stip is een meting van hetzelfde stuk, zelfde stuk, 8 keer gemeten.', 'Each dot is a reading of the same piece, measured 8 times.'),
+      P('De stippen', 'The dots', 'Elke stip is één meting: zelfde stuk, 8 keer gemeten, met dezelfde meter.', 'Each dot is one reading: same piece, measured 8 times, with the same gauge.'),
       P('Resolutie', 'Resolution', 'De stap van de uitlezing is 0,001 mm: zo klein is het kleinste verschil dat de meter toont.', 'The display step is 0.001 mm: the smallest difference the gauge shows.'),
       P('Spreiding', 'Spread', 'De metingen liggen tot 0,005 mm uit elkaar. Dat zegt veel meer dan de cijfers.', 'The readings lie up to 0.005 mm apart. That says far more than the digits.'),
     ],
-    work: L('Toont een meter drie decimalen? Vraag hem vijf keer hetzelfde stuk te meten voor je de waarde gelooft.', 'Gauge shows three decimals? Have someone measure the same piece five times before you trust the value.'),
+    work: L('Een leverancier rapporteert drie decimalen. Vraag hoe vaak een stuk is nagemeten en hoe ver die waarden uit elkaar lagen.', 'A supplier reports three decimals. Ask how often a piece was measured again and how far apart the values were.'),
   },
 
   'eng.machining.fixtures.error': {
     shape: 'tiltchip',
     name: L('Een spaan onder het werkstuk', 'A chip under the part'),
     own: true,
-    alt: L('Een werkstuk dat door een spaan scheef ligt, wordt vlak afgefreesd en is na het lossen aan de onderkant gerekend scheef.', 'A part lying askew on a chip is milled flat and comes out askew relative to its base after unclamping.'),
-    draw: { in: L('in de mal', 'in the fixture'), chip: L('spaan', 'chip'), out: L('na het lossen', 'after unclamping'), skew: L('gefreesde vlak', 'milled face') },
+    alt: L('Een werkstuk ligt scheef op een spaan en wordt vlak gefreesd. Los op tafel is het aan de spaankant dunner.', 'A part lies askew on a chip and is milled level. Flat on the table it is thinner on the chip side.'),
+    draw: { in: L('in de mal', 'in the fixture'), chip: L('spaan', 'chip'), out: L('na het lossen', 'after unclamping'), skew: L('dunner aan de spaankant', 'thinner on the chip side') },
     parts: [
       P('Spaan', 'Chip', 'Een spaan onder één kant tilt het werkstuk op, dus het ligt scheef in de mal.', 'A chip under one side lifts the part, so it lies askew in the fixture.'),
       P('Frees', 'Cutter', 'De machine snijdt recht ten opzichte van zichzelf, niet ten opzichte van de onderkant.', 'The machine cuts level with itself, not with the part base.'),
-      P('Resultaat', 'Result', 'Na het lossen is het gefreesde vlak scheef ten opzichte van de onderkant. Dat verschilt per opspanning.', 'After unclamping the milled face is askew to the base. It differs per setup.'),
+      P('Resultaat', 'Result', 'Los is het werkstuk dunner aan de spaankant: het vlak staat scheef. Dat verschilt per opspanning.', 'After unclamping it is thinner on the chip side: a skew face. It differs per setup.'),
     ],
     work: L('Verschilt een maat tussen opspanningen maar niet binnen één? Vraag naar spanen, aanslagen en bekken.', 'A dimension differs between setups but not within one? Ask about chips, stops and jaws.'),
+  },
+
+  // The 3-2-1 principle as the lesson gives it; our drawing, the block unfolded into its three datum faces.
+  'eng.machining.fixtures.dof': {
+    shape: 'datums321',
+    name: L('Het 3-2-1-principe', 'The 3-2-1 principle'),
+    own: true,
+    alt: L('Drie vlakken van een blok uitgeklapt: drie steunpunten onder het hoofdvlak, twee op de zijkant en één op het eind.', 'Three faces of a block folded out: three support points under the main face, two on the side and one on the end.'),
+    draw: { main: L('A: onderkant', 'A: underside'), side: L('B: zijkant', 'B: side'), end: L('C: eind', 'C: end'), sum: L('3 + 2 + 1 = 6 bewegingen vast', '3 + 2 + 1 = 6 movements stopped') },
+    parts: [
+      P('A: onderkant', 'A: underside', 'Drie punten: het blok kan niet meer omhoog of omlaag schuiven en niet meer kantelen.', 'Three points: the block can no longer slide up or down, or tip.'),
+      P('B: zijkant', 'B: side', 'Twee punten: stopt één schuifrichting en het draaien op de tafel.', 'Two points: stops one sliding direction and turning on the table.'),
+      P('C: eind', 'C: end', 'Eén punt stopt de laatste schuifrichting. Samen: 3 + 2 + 1 = 6 bewegingen vast.', 'One point stops the last slide. Together: 3 + 2 + 1 = 6 movements stopped.'),
+      P('Klemmen', 'Clamping', 'De klem duwt naar de punten toe, nooit de lucht in.', 'The clamp pushes towards the points, never into empty space.'),
+    ],
+    work: L('Zie je een klem die duwt op een plek zonder steunpunt eronder? Vraag of het werkstuk daar niet doorbuigt.', 'See a clamp pressing where there is no support point underneath? Ask whether the part bends there.'),
   },
 };

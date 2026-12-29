@@ -114,18 +114,34 @@ export function stressarea(m, L) {
 // Two ways of tightening with the same lowest force: the rough one reaches much higher.
 export function clampscatter(m, L) {
   need(m.fine >= 1.1 && m.rough > m.fine && m.rough <= 3, 'factors: fine below rough, at most 3');
-  const min = 90;
+  const [zero, min] = [16, 100];
   const out = [];
   const band = (y, factor, label) => {
-    const x2 = min + 60 * factor;
+    const x2 = zero + (min - zero) * factor; // the bar runs from the lowest to the highest preload, on a scale from zero
     out.push(...text(min + 8, y - 28, L(label), { width: 190, anchor: 'start', cls: 'mc-b' }), line(min, y - 18, min, y + 28, 'mc-dash'));
     out.push(rect(min, y - 10, x2 - min, 24, 'mc-cell-on', 4), line(x2, y - 16, x2, y + 20, 'mc-stop'));
     return x2;
   };
   const a = band(68, m.fine, m.fineName);
   const b = band(158, m.rough, m.roughName);
-  out.push(line(min, 186, min, 222, 'mc-dash'), ...text(min, 232, L(m.min), { width: 150, cls: 'mc-m' }));
+  out.push(line(min, 186, min, 212, 'mc-dash'), ...text(min, 224, L(m.min), { width: 150, cls: 'mc-m' }));
   out.push(...text(a + 8, 70, L(m.high), { width: 292 - a - 8, anchor: 'start', cls: 'mc-m' }), ...text(b + 2, 196, L(m.high), { width: 292 - b, anchor: 'start', cls: 'mc-m' }));
-  out.push(line(16, 240, 286, 240, 'mc-axis'), arrow(292, 240, 1, 0, 'mc-head-m'), ...text(286, 260, L(m.force), { width: 180, anchor: 'end', cls: 'mc-m' }));
-  return [out, 272];
+  out.push(line(zero, 244, 286, 244, 'mc-axis'), line(zero, 238, zero, 250, 'mc-line'), arrow(292, 244, 1, 0, 'mc-head-m'), ...text(zero, 264, '0', { width: 20, cls: 'mc-m' }), ...text(286, 264, L(m.force), { width: 180, anchor: 'end', cls: 'mc-m' }));
+  return [out, 276];
 }
+
+// Two glued joints and the load along the glue line: in shear every part of it pulls, in peel only the edge.
+export function bondload(m, L) {
+  const out = [];
+  const load = (y, heights) => heights.map((v, i) => line(80 + i * 20, y, 80 + i * 20, y + v, 'mc-stop'));
+  out.push(...text(150, 14, L(m.shear), { width: 280, cls: 'mc-b' }));
+  out.push(rect(20, 40, 210, 14, 'mc-cell', 2), rect(70, 54, 160, 8, 'mc-cell-on', 0), rect(70, 62, 210, 14, 'mc-cell', 2));
+  out.push(arrow(14, 47, -1, 0, 'mc-head'), arrow(286, 69, 1, 0, 'mc-head'), ...text(262, 32, L(m.glue), { width: 60, cls: 'mc-m' }), line(232, 58, 254, 40, 'mc-thin'));
+  out.push(...load(88, [24, 20, 17, 16, 17, 20, 24]), ...text(150, 134, L(m.whole), { width: 280, cls: 'mc-m' }));
+  out.push(line(8, 156, 292, 156, 'mc-rule'), ...text(150, 178, L(m.peel), { width: 280, cls: 'mc-b' }));
+  out.push(rect(70, 252, 210, 14, 'mc-cell', 2), rect(130, 244, 150, 8, 'mc-cell-on', 0));
+  out.push(path('M280 237L150 237C110 237 90 228 66 204', 'mc-curve'), arrow(62, 200, -0.7, -0.7, 'mc-head'));
+  out.push(...[40, 16, 7, 3].map((v, i) => line(136 + i * 20, 274, 136 + i * 20, 274 + v, 'mc-stop')), ...text(150, 332, L(m.edge), { width: 280, cls: 'mc-m' }));
+  return [out, 348];
+}
+
