@@ -179,7 +179,7 @@ export function goalslope(m, L) {
 }
 
 // A fence: what is inside is the project, what is outside is written down as not.
-export function fence(m, L) {
+export function scopeFence(m, L) {
   need(m.inside.length === 2 && m.outside.length === 2, 'inside and outside: two each');
   const out = [...text(150, 14, L(m.outName), { width: 280, cls: 'mc-m' })];
   m.outside.forEach((o, i) => out.push(rect(2 + i * 152, 30, 144, 52, 'mc-lost'), ...text(74 + i * 152, 56, L(o), { width: 134 })));
