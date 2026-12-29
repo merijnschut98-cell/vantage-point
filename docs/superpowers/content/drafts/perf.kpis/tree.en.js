@@ -73,7 +73,7 @@ export default {
       said: 'What you hear in projects: “What does this actually depend on? Let us write it down.”',
       recall: [
         {
-          q: 'You make a driver tree for customers waiting for a connection. What do you put at the top?',
+          q: 'Customers wait a long time for a connection. You make a driver tree: one box at the top and below it, branch by branch, what it depends on. What do you put at the top?',
           options: ['The crew that can do the most about the waiting', 'The result you want to move, such as lead time', 'The cause you want to tackle first in the field', 'The target for next year, as one number'],
           answer: 'The result you want to move, such as lead time',
           why: 'The tree starts with what you ultimately want to see move. A crew and a cause belong lower down, and the target is a number for the result, not the result itself.',
@@ -85,14 +85,14 @@ export default {
           why: 'Each branch is an answer to “what does this depend on?”. Owner, size and cost are good follow-up questions, but they do not produce new branches.',
         },
         {
-          q: 'In the connection tree, “intake” and “design and permits” together are the branch “preparation”. A colleague adds “apply for permits” as a separate branch next to “design and permits”. What is wrong?', hint: 'Check under which branch a permit application already falls.',
+          q: 'A tree splits the time for a connection into parts. Under “preparation” are the branches “intake” and “design and permits”. A colleague adds “apply for permits” as a third branch next to them. What is wrong?', hint: 'Check under which branch a permit application already falls.',
           options: ['The tree gets too deep to fit on a single page any more', 'There is no number on the branch, so you cannot test it with data', 'The branches overlap, so the same time is counted twice', 'An owner is missing, so nobody can steer the branch'],
           answer: 'The branches overlap, so the same time is counted twice',
           why: 'Permits are already part of “design and permits”, so the time counts twice. Number and owner come later, and depth is not the problem here.',
         },
         {
           kind: 'best',
-          q: 'A team leader asks why you draw a tree: “We just want to work faster.” What is your best answer?',
+          q: 'You draw a tree: lead time at the top, below it the things it depends on. A team leader asks why: “We just want to work faster.” What is your best answer?',
           options: ['It shows which branch takes the most time and where speed pays off', 'It shows that the teams together carry a part of the result', 'It lets me set a target per crew that fits their work', 'It saves calculating, because the picture says enough'],
           answer: 'It shows which branch takes the most time and where speed pays off',
           close: 'It lets me set a target per crew that fits their work',
@@ -101,7 +101,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each result to a driver that hangs below it.',
+          q: 'Each result depends on other things: its drivers. Which driver goes with which result?',
           kind: 'match',
           pairs: [
             ['Lead time of a connection', 'Time for design and permits'],
@@ -112,7 +112,7 @@ export default {
           why: 'Each driver is a part the result above it depends on: design and permits help set the lead time, material cost the cost per good part, travel time the outage duration and stock the delivery.',
         },
         {
-          q: 'You build a driver tree. Put the steps in the right order.',
+          q: 'You want to split a result into a tree of things it depends on, a driver tree. Put the steps in the right order.',
           kind: 'order',
           items: [
             'Choose the result and put it at the top',
@@ -123,7 +123,7 @@ export default {
           why: 'You start with the result and then keep asking the same question, branch by branch. Whoever invents branches first builds a tree without a top.',
         },
         {
-          q: 'Which of these are requirements for the branches under one point in the tree? Choose all correct answers.',
+          q: 'In a tree you split a result into branches: the things it depends on. What must the branches under the same box meet? Choose all correct answers.',
           kind: 'all',
           options: [
             'The branches are about the same size',
@@ -173,9 +173,9 @@ export default {
       title: 'Choosing the type and depth of a tree',
       pre: [
         {
-          q: 'A parts manufacturer wants a tree for “customer satisfaction with deliveries”. A colleague proposes a formula: satisfaction = on-time share × quality share × price rating. What is the best reaction?',
-          options: ['Fine: a formula makes the tree exact, and senior management can check the boxes', 'Add more factors to the formula until it matches the monthly survey scores', 'Check whether satisfaction multiplies like that; if not, use a logic tree', 'Drop the tree: satisfaction is a feeling and cannot be split into drivers'],
-          answer: 'Check whether satisfaction multiplies like that; if not, use a logic tree',
+          q: 'A parts manufacturer wants to split “customer satisfaction with deliveries” into a tree. A colleague proposes a formula: satisfaction = on-time share × quality share × price rating. What is the best reaction?',
+          options: ['Fine: a formula makes the tree exact, and management can redo the sum', 'Add more factors to the formula until it matches the monthly survey scores', 'Check whether satisfaction arises that way; if not, list possible causes', 'Drop the tree: satisfaction is a feeling and cannot be split into drivers'],
+          answer: 'Check whether satisfaction arises that way; if not, list possible causes',
           why: 'A formula is only honest when the result really is made that way. Nobody knows that satisfaction multiplies, so a logic tree with the main drivers says what you know and no more.',
         },
       ],
@@ -264,41 +264,41 @@ export default {
       said: 'What you hear in projects: “Can we not put a formula on every box? Then it is exact.”',
       recall: [
         {
-          q: 'Which of these is a good reason to draw a logic tree instead of a math tree?', hint: 'Think of what a math tree needs before you can draw it.',
+          q: 'A math tree works out the number at the top with a formula. A logic tree only lists possible causes under each other. What is a good reason to choose a logic tree?', hint: 'Think of what a math tree needs before you can draw it.',
           options: ['The result depends on several things, and nobody knows how they combine', 'The branches are about the same size, so a formula would be too simple', 'The tree has more than three levels and would be hard to read on one page', 'The top number is a percentage, and formulas do not work on percentages'],
           answer: 'The result depends on several things, and nobody knows how they combine',
           why: 'A math tree needs a formula that is really how the result is made. Without it a logic tree is more honest. Size, depth and the kind of top number do not decide it.',
         },
         {
-          q: 'A press line raises its rate per running hour by 10 percent, and the share of good parts drops. A colleague says: “So good output goes up 10 percent.” What do you say?',
-          options: ['Yes: in a math tree a gain in a branch carries through to the top in full', 'It is exact, as long as the rate is measured every week on the line', 'The rate does not belong in the tree, because it hurts the good share', 'No: the branches push each other, so check the good share with data'],
-          answer: 'No: the branches push each other, so check the good share with data',
+          q: 'Good output = running hours × parts per running hour × good share. A press line starts running 10 percent faster and the share of good parts drops. A colleague says: “So good output goes up 10 percent.” What do you say?',
+          options: ['Yes: in such a formula a gain in one factor carries through to the result', 'It is exact, as long as the rate is measured weekly on the line', 'The rate does not belong in the formula, because it hurts the good share', 'No: one gain costs the other, so check the good share in the data'],
+          answer: 'No: one gain costs the other, so check the good share in the data',
           why: 'The multiplication only holds when the other factors stay where they are. When one drops along with the rate, the gain is smaller. Data show how much.',
         },
         {
-          q: 'A branch in the tree is small and has no data and no owner. What do you do with it?',
-          options: ['Split it up, so the tree is complete and no branch is left unexplained', 'Leave it at this level: a split would be a box nobody can measure or own', 'Give it to the director, because he sees the whole and can decide on it', 'Remove the branch, because a small branch does not matter for the result'],
-          answer: 'Leave it at this level: a split would be a box nobody can measure or own',
+          q: 'You split a result into a tree. One branch is small and has no data and no owner. A colleague wants to split it further. What do you do with it?',
+          options: ['Split it up, so the tree is complete and no branch is left unexplained', 'Leave it at this level: going deeper makes boxes nobody can measure or own', 'Give it to the director, because he sees the whole and can decide on it', 'Remove the branch, because a small branch does not matter for the result'],
+          answer: 'Leave it at this level: going deeper makes boxes nobody can measure or own',
           why: 'Every level costs a number and an owner. A level without them is a guess. Removing the branch makes the tree incomplete, because it still belongs to the result.',
         },
         {
           kind: 'best',
-          q: 'The director wants every branch of the outage tree measured every week, down to five levels. What is your best advice?',
+          q: 'A tree splits power outages into causes, and those into smaller parts. The director wants every box measured every week, down to five levels. What is your best advice?',
           options: ['Do as he says: a full tree gives the best picture of where time goes', 'Stop at three levels everywhere, so the tree stays readable for everyone', 'Go deeper only under the biggest branch, and show him the top levels', 'Let each team decide how deep it goes, since they know their own work'],
           answer: 'Go deeper only under the biggest branch, and show him the top levels',
           close: 'Stop at three levels everywhere, so the tree stays readable for everyone',
           why: 'Depth belongs where the gap is big and the cause unclear, and each reader needs the depth that fits his decision. The same depth everywhere is too deep for some branches and too shallow for others. A full tree gives forty numbers and teams choosing alone give no shared picture.',
         },
         {
-          q: 'Two teams share the branch “waiting for a crew”: planning and the field crews. Who owns the number?',
+          q: 'In a tree “waiting for a crew” is a branch with a number of its own. Both planning and the field crews influence it. Whom do you make the owner of the number?',
           options: ['One team as owner, with the other team following a supporting number', 'Both teams equally, so both feel responsible', 'The director, because the branch spans two teams', 'Nobody, because a shared branch cannot get a number that one team owns'],
           answer: 'One team as owner, with the other team following a supporting number',
-          why: 'A branch with two half owners has no owner. One owner and one supporting number keeps it clear who acts. The director cannot act weekly, and without a number nobody can steer.',
+          why: 'A number with two half owners has no owner. One owner and a supporting number for the other team keep it clear who acts. The director cannot act weekly, and without a number nobody can steer.',
         },
       ],
       practice: [
         {
-          q: 'Match each result to the tree that fits it best.',
+          q: 'A math tree works out the top number with a formula; a logic tree names possible causes. Which tree fits which result?',
           kind: 'match',
           pairs: [
             ['Duration of an outage, as steps one after another', 'Math tree: a sum'],
@@ -309,7 +309,7 @@ export default {
           why: 'The first two are made by a process with a formula that holds. For satisfaction and willingness to report no formula is known, so you list the main drivers and say no more than you know.',
         },
         {
-          q: 'Which of these are signs that a formula in a tree gives false precision? Pick all that apply.',
+          q: 'A tree works out the number at the top with a formula. Sometimes that looks exact, but the sum does not match the work. How can you tell? Pick all that apply.',
           kind: 'all',
           options: [
             'The units of the branches do not fit the formula',
@@ -325,13 +325,13 @@ export default {
           why: 'Units that do not fit, parallel steps that are added up and double counting each make the formula say something the process does not do. A percentage at the top is no problem.',
         },
         {
-          q: 'You decide how deep a tree goes. Put the steps in the right order.',
+          q: 'You split a result into a tree and do not want to go equally deep everywhere. Put the steps in the right order.',
           kind: 'order',
           items: [
             'Draw the first level and put the data on it',
-            'Find the branch with the biggest gap and the least clarity',
+            'Find in that data the branch that lags most and is least clear',
             'Split that branch until a team can act on it',
-            'Leave the small branches at their level and check that each level has data and an owner',
+            'Leave the small branches as they are and check that the new, deeper boxes also have data and an owner',
           ],
           why: 'The data decide where to go deeper, so they come first. Only then do you split, and only under the branch that needs it. Last you check that every level can be measured and owned.',
         },
