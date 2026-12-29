@@ -1973,7 +1973,7 @@ export default {
           q: 'De productie ligt stil, maar de compressor draait nog regelmatig in last. Wat vertelt dat je?',
           options: ['De compressor staat op een te hoge druk afgesteld voor deze fabriek', 'De droger vraagt in het weekend extra lucht', 'Er ontsnapt lucht door lekken, want niemand gebruikt hem', 'De compressor is te klein voor de fabriek'],
           answer: 'Er ontsnapt lucht door lekken, want niemand gebruikt hem',
-          why: 'Als niets lucht gebruikt, is wat de compressor nog levert gelijk aan wat weglekt. Hoe vaker hij in last draait, hoe groter de lekkage.',
+          why: 'Als niets lucht gebruikt, is wat de compressor nog levert gelijk aan wat weglekt. Hoe vaker hij in last draait, hoe groter de lekkage. En een lek kent geen weekend.',
         },
         {
           q: 'In het persluchtnet van een fabriek gaat de druk omlaag van 8 naar 6 bar. Wat gebeurt er ruwweg met het energieverbruik van de compressor?',

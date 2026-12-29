@@ -100,7 +100,7 @@ export default {
           hint: 'Compare how the care for the child is arranged before and after the change.',
           options: ['It rises, because the care is now a paid service', 'Nothing, because the child gets just as much care', 'It falls, because your father now does less work', 'Nothing, because childcare is outside the economy'],
           answer: 'It rises, because the care is now a paid service',
-          why: 'The care itself is no different, but now it goes through the market and gets a price. Your father’s work was not counted.',
+          why: 'The care itself is no different, but now it goes through the market and gets a price. Your father’s work was not counted. The economist Pigou noted back in 1920: marry your cook and national income shrinks.',
         },
         {
           q: 'If you clean your own windows, that does not count in GDP, the figure for a country’s economy. If you pay a window cleaner, it does. Fill in the word.',

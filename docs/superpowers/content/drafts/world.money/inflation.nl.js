@@ -89,7 +89,7 @@ export default {
           hint: 'Kijk naar wat de bank op het moment van lenen zelf in haar boeken zet.',
           options: ['De bank schrijft het bij, en daarmee ontstaat nieuw geld', 'De centrale bank drukt voor die lening nieuwe biljetten', 'De bank haalt het van de spaarrekening van een andere klant', 'Het komt uit de kluis, uit de reserve aan biljetten en munten'],
           answer: 'De bank schrijft het bij, en daarmee ontstaat nieuw geld',
-          why: 'Een bank hoeft niet eerst het spaargeld van iemand anders op te halen: ze boekt de lening en het saldo tegelijk. Spaargeld en buffers blijven wel nodig.',
+          why: 'Een bank hoeft niet eerst het spaargeld van iemand anders op te halen: ze boekt de lening en het saldo tegelijk. Spaargeld en buffers blijven wel nodig. Op het eiland Yap dienden grote stenen schijven als geld. Die bleven soms gewoon liggen: alleen de afspraak van wie ze waren veranderde.',
         },
         {
           q: 'Op een feestje zegt iemand: “Koffie is een stuk duurder, dus dit is inflatie.” Wat is het beste weerwoord?',

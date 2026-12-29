@@ -100,7 +100,7 @@ export default {
           hint: 'Vergelijk hoe de zorg voor het kind voor en na de wijziging is geregeld.',
           options: ['Het stijgt, want de zorg wordt nu een betaalde dienst', 'Niets, want het kind krijgt evenveel zorg als eerst', 'Het daalt, want je vader doet voortaan minder werk', 'Niets, want kinderopvang valt buiten de economie'],
           answer: 'Het stijgt, want de zorg wordt nu een betaalde dienst',
-          why: 'De zorg zelf is niet anders, maar nu loopt ze via de markt en krijgt ze een prijs. Het werk van je vader telde niet mee.',
+          why: 'De zorg zelf is niet anders, maar nu loopt ze via de markt en krijgt ze een prijs. Het werk van je vader telde niet mee. Econoom Pigou merkte in 1920 al op: wie met zijn kok trouwt, maakt het nationaal inkomen kleiner.',
         },
         {
           q: 'Was je zelf je ramen, dan telt dat niet mee in het bbp, het cijfer voor de economie van een land. Betaal je een glazenwasser, dan wel. Vul het woord in.',

@@ -93,7 +93,7 @@ export default {
           hint: 'Kijk naar wat de bank op het moment van lenen zelf in haar boeken zet.',
           options: ['De bank schrijft het bij, en daarmee ontstaat nieuw geld', 'De centrale bank drukt voor die lening nieuwe biljetten', 'De bank haalt het van de spaarrekening van een andere klant', 'Het komt uit de kluis, uit de reserve aan biljetten en munten'],
           answer: 'De bank schrijft het bij, en daarmee ontstaat nieuw geld',
-          why: 'Een bank hoeft niet eerst het spaargeld van iemand anders op te halen: ze boekt de lening en het saldo tegelijk. Spaargeld en buffers blijven wel nodig.',
+          why: 'Een bank hoeft niet eerst het spaargeld van iemand anders op te halen: ze boekt de lening en het saldo tegelijk. Spaargeld en buffers blijven wel nodig. Op het eiland Yap dienden grote stenen schijven als geld. Die bleven soms gewoon liggen: alleen de afspraak van wie ze waren veranderde.',
         },
         {
           q: 'Op een feestje zegt iemand: “Koffie is een stuk duurder, dus dit is inflatie.” Wat is het beste weerwoord?',
@@ -1431,7 +1431,7 @@ export default {
           hint: 'Vergelijk hoe de zorg voor het kind voor en na de wijziging is geregeld.',
           options: ['Het stijgt, want de zorg wordt nu een betaalde dienst', 'Niets, want het kind krijgt evenveel zorg als eerst', 'Het daalt, want je vader doet voortaan minder werk', 'Niets, want kinderopvang valt buiten de economie'],
           answer: 'Het stijgt, want de zorg wordt nu een betaalde dienst',
-          why: 'De zorg zelf is niet anders, maar nu loopt ze via de markt en krijgt ze een prijs. Het werk van je vader telde niet mee.',
+          why: 'De zorg zelf is niet anders, maar nu loopt ze via de markt en krijgt ze een prijs. Het werk van je vader telde niet mee. Econoom Pigou merkte in 1920 al op: wie met zijn kok trouwt, maakt het nationaal inkomen kleiner.',
         },
         {
           q: 'Was je zelf je ramen, dan telt dat niet mee in het bbp, het cijfer voor de economie van een land. Betaal je een glazenwasser, dan wel. Vul het woord in.',
