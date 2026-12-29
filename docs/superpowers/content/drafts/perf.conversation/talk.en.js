@@ -319,7 +319,7 @@ export default {
           why: 'With a morning round you take over and he waits for you. With “no worries” he thinks it is finished. Tell him he ought to know and he starts defending himself. One job is small enough to talk about.',
         },
         {
-          q: 'You ask crew lead Mark about the job that was stuck longest. He answers: “The one on Dorpsstraat? We were there without a cable.” What do you say now?',
+          q: 'You are talking with crew lead Mark about one job that started late. He says: “The one on Dorpsstraat? We were there without a cable.” What do you say now?',
           options: ['“Where should that cable have come from, and when did you know it was missing?”', '“So it is the warehouse’s fault. I’ll give them a quick call this afternoon.”', '“Right, clear. Then we know enough about that job and can move on to the next one.”', '“Couldn’t you have checked that cable with the warehouse the day before?”'],
           answer: '“Where should that cable have come from, and when did you know it was missing?”',
           why: 'Blame the warehouse and call them yourself, and Mark does nothing more. Stop now, and the cable fails to arrive again next week. With “couldn’t you have checked” he starts to defend himself instead of telling.',
@@ -336,7 +336,7 @@ export default {
           pairs: [
             ['No real change, and the number is usually high enough', 'Say it is a normal week and stop'],
             ['No real change, but the number is usually too low', 'Agree who takes it up as an improvement'],
-            ['Too few weeks for a chart with limits', 'Agree who makes the chart'],
+            ['Too few weeks for a chart with limits', 'Say it is too early to tell, and agree who makes the chart'],
             ['One safety incident', 'Discuss it, even if it happens only once'],
           ],
           why: 'Red always calls for an action or a short note. Which one depends on what the chart says and how serious the case is.',
@@ -544,7 +544,7 @@ export default {
           kind: 'match',
           pairs: [
             ['Nobody knows the cause', 'Go and look at the workplace together'],
-            ['Only another department can change it', 'Stop and plan a talk with that department'],
+            ['Only another department can change it', 'Stop and set a time with the people in charge of it'],
             ['He objects to every point', 'Name the shared goal out loud'],
             ['His boss attacks him', 'First look together at what happened'],
           ],
@@ -708,7 +708,7 @@ export default {
           why: 'Your own notes are a file too. Measuring the whole team to follow Hans is measuring with a hidden purpose: if it comes out, nobody trusts you any more. Delivering hard numbers makes you part of the case.',
         },
         {
-          q: 'As a consultant you are looking at mechanic Hans’s night shift; Sandra is his manager. Over coffee he says: “To be honest, I’m not doing so well. I’m being treated in hospital.” What do you say?',
+          q: 'As a consultant you are looking at mechanic Hans’s night shift. Sandra is his manager. Over coffee Hans says: “To be honest, I’m not doing so well. I’m being treated in hospital.” What do you say?',
           options: ['“I’m sorry to hear that. What do the doctors say, and are you actually allowed to be at work?”', '“That’s a lot to deal with. I won’t write it down, and whether Sandra hears is up to you.”', '“That’s rough. I’ll have a quick word with Sandra, so she can take it into account.”', '“That’s not for me. Shall we get back to talking about the night shift?”'],
           answer: '“That’s a lot to deal with. I won’t write it down, and whether Sandra hears is up to you.”',
           why: 'Ask about the doctors and he has to talk about his illness when he may not want to. Pass it on and he will never tell you anything again. Cut it off and he feels brushed aside just when he shared something.',
@@ -742,7 +742,7 @@ export default {
         {
           q: 'A manager tells you, the consultant: “The problem is mechanic Hans.” Put what you do in the right order.',
           kind: 'order',
-          items: ['See whether others doing the same work do manage it', 'Give the manager questions for Hans, such as: what is in the way?', 'Tell the manager what your numbers do and don’t show about such questions', 'Leave the talk with Hans to the manager and carry on with the process'],
+          items: ['See whether others doing the same work do manage it', 'If they do, give the manager questions for Hans, such as: what is in the way?', 'Add what your numbers do and don’t show about those questions', 'Leave the talk with Hans to the manager and carry on with the process'],
           why: 'First the work, then his side, then the limit of your data, and then you step back. Start with the handover and it is a personnel matter before anyone has looked at the work.',
         },
       ],

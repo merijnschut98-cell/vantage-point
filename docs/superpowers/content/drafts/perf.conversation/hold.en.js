@@ -569,8 +569,8 @@ export default {
           why: 'He hears it first. Only then the facts go to the team lead, and he decides on time and effort.',
         },
         {
-          q: 'You see a mechanic working on a running machine without its guard. There is already an action about that guard on the board, and its day has not passed. What do you do?',
-          options: ['Bring in the supervisor on the floor at once', 'Wait until the day of the action about the guard has passed', 'Mention the missing guard at the next meeting about safety', 'Speak to the mechanic about the action tomorrow'],
+          q: 'You see a mechanic working on a running machine without its guard. There is already an action about that guard on the board, with a day that has not passed yet. What do you do?',
+          options: ['Bring in the supervisor on the floor at once', 'Wait until the agreed day of that action has passed', 'Mention the missing guard at the next meeting about safety', 'Speak to the mechanic about the action tomorrow'],
           answer: 'Bring in the supervisor on the floor at once',
           why: 'Safety does not wait for a rule of thumb about repeats. Waiting, meeting or putting it off until tomorrow leaves the danger in place.',
         },

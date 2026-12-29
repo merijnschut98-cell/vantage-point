@@ -614,7 +614,7 @@ export default {
       said: 'What you hear in projects: “My door is always open. Nobody ever comes in with problems, so things must be going fine.”',
       recall: [
         {
-          q: 'You coach a plant manager and tally 30 minutes of his review: 42 statements and 6 questions from him. Together that is all he said. What share were questions, in %?',
+          q: 'You coach a plant manager and tally 30 minutes of his review: 42 statements and 6 questions from him. What share of everything he said were questions, in %?',
           number: 12.5,
           tolerance: 0.5,
           unit: '%',
@@ -643,7 +643,7 @@ export default {
       practice: [
         {
           q: 'You coach a plant manager. In his review you counted many statements and few questions from him. Afterwards he asks: “Good meeting, right?” What do you say first?',
-          options: ['“Oh yes, a fine meeting, a lot got covered in half an hour.”', '“How did you see it? After that I’d like to say what I noticed.”', '“To be honest, no, you did nearly the talking for the whole room.”', '“I’ll leave that open, your people are a better judge of it.”'],
+          options: ['“Oh yes, a fine meeting, a lot got covered in half an hour.”', '“How did you see it? After that I’d like to say what I noticed.”', '“To be honest, no, you did most of the talking yourself.”', '“I’ll leave that open, your people are a better judge of it.”'],
           answer: '“How did you see it? After that I’d like to say what I noticed.”',
           why: 'With a yes he thinks it should stay this way. A bare no puts him on the defensive, and dodging makes you useless as a coach.',
         },
@@ -655,8 +655,8 @@ export default {
         },
         {
           q: 'You coach a plant manager on how he runs his review. He says: “Just give me five things to improve, I can take it.” What do you say?',
-          options: ['“Great, then I’ll mail you my list of five points this evening.”', '“Let’s do three, so you can still manage them in the meeting and miss nothing.”', '“One is enough: your first question at a red number. Shall we try that for two weeks?”', '“Ask your department heads, they know better what is needed.”'],
-          answer: '“One is enough: your first question at a red number. Shall we try that for two weeks?”',
+          options: ['“Great, then I’ll mail you my list of five points this evening.”', '“Let’s do three, so you can still manage them in the meeting and miss nothing.”', '“One is enough: a different first question at a red number. Shall we try it for two weeks?”', '“Ask your department heads, they know better what is needed.”'],
+          answer: '“One is enough: a different first question at a red number. Shall we try it for two weeks?”',
           why: 'A list of five or three points disappears in the rush. Sending him to his people puts them in an awkward spot.',
         },
         {

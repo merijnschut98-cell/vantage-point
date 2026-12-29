@@ -360,12 +360,12 @@ export default {
       source: { lesson: 'perf.conversation.coach', quote: 'Een ernstig geval of een overschreden afgesproken grens bespreek je wel.' },
       q: 'Je coacht een plantmanager. Hij vat jullie afspraak zo samen: “Dus bij rood zeg ik voortaan: gewone schommeling, geen actie, volgende.” Wat zeg je?',
       options: [
-        '“Alleen als er niets is veranderd. Bij iets ernstigs of over de afgesproken grens praat je wel.”',
+        '“Alleen als het cijfer niet echt veranderd is. Bij iets ernstigs of over de grens praat je wel.”',
         '“Ja, dan voelt niemand zich aangevallen en blijven ze hun problemen gewoon melden.”',
         '“Liever niet: vraag bij rood toch even wat de oorzaak was, dan lijk je betrokken.”',
         '“Zeg bij rood maar niets meer en vraag er na het overleg apart naar bij de eigenaar.”',
       ],
-      answer: '“Alleen als er niets is veranderd. Bij iets ernstigs of over de afgesproken grens praat je wel.”',
+      answer: '“Alleen als het cijfer niet echt veranderd is. Bij iets ernstigs of over de grens praat je wel.”',
       why: '“Geen actie” past alleen als het cijfer niet echt veranderd is. Een ernstig geval of een overschreden afgesproken grens vraagt wel een gesprek. Altijd naar een oorzaak vragen is precies wat bij een gewone week niet moet, en zwijgen bij rood laat juist het ernstige geval liggen.',
     },
     {

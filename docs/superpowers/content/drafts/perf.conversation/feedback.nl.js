@@ -614,7 +614,7 @@ export default {
       said: 'Wat je hoort in projecten: “Mijn deur staat altijd open. Er komt nooit iemand met problemen, dus het gaat kennelijk goed.”',
       recall: [
         {
-          q: 'Je coacht een plantmanager en turft 30 minuten mee in zijn overleg: 42 uitspraken en 6 vragen van hem. Samen is dat alles wat hij zei. Welk deel waren vragen, in %?',
+          q: 'Je coacht een plantmanager en turft 30 minuten mee in zijn overleg: 42 uitspraken en 6 vragen van hem. Welk deel van alles wat hij zei waren vragen, in %?',
           number: 12.5,
           tolerance: 0.5,
           unit: '%',
@@ -655,8 +655,8 @@ export default {
         },
         {
           q: 'Je coacht een plantmanager op hoe hij zijn overleg leidt. Hij zegt: “Geef me maar vijf dingen om te verbeteren, ik kan wel wat hebben.” Wat zeg je?',
-          options: ['“Mooi, dan mail ik je vanavond mijn lijstje van vijf punten.”', '“Laten we er drie doen, dan blijft het voor jou goed te overzien en mis je niets.”', '“Eén is genoeg: je eerste vraag bij een rood cijfer. Zullen we dat twee weken proberen?”', '“Vraag het je afdelingshoofden, zij weten beter wat er nodig is.”'],
-          answer: '“Eén is genoeg: je eerste vraag bij een rood cijfer. Zullen we dat twee weken proberen?”',
+          options: ['“Mooi, dan mail ik je vanavond mijn lijstje van vijf punten.”', '“Laten we er drie doen, dan blijft het voor jou goed te overzien en mis je niets.”', '“Eén is genoeg: een andere eerste vraag bij een rood cijfer. Zullen we die twee weken proberen?”', '“Vraag het je afdelingshoofden, zij weten beter wat er nodig is.”'],
+          answer: '“Eén is genoeg: een andere eerste vraag bij een rood cijfer. Zullen we die twee weken proberen?”',
           why: 'Een lijst van vijf of drie punten verdwijnt in de drukte. Hem naar zijn mensen sturen zet hen in een lastige positie.',
         },
         {

@@ -339,7 +339,7 @@ export default {
         {
           q: 'Je vraagt een collega om iets te doen en wilt dat de afspraak echt lukt. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Vraag het hem bij naam en noem een dag', 'Kijk of dat verzoek haalbaar is: tijd, kunnen en mogen', 'Is het haalbaar, laat hem dan bedenken wat als het die dag tegenzit', 'Laat hem de hele afspraak, met dat plan, terugzeggen'],
+          items: ['Vraag het hem bij naam en noem een dag', 'Kijk of dat verzoek haalbaar is: tijd, kunnen en mogen', 'Is het haalbaar, laat hem dan bedenken wat hij doet als het die dag tegenzit', 'Laat hem de hele afspraak, met dat plan, terugzeggen'],
           why: 'Eerst is er een vraag, dan een haalbaar ja, dan het plan bij tegenslag. Terugzeggen komt aan het eind, want dan staat alles erin.',
         },
       ],
@@ -569,8 +569,8 @@ export default {
           why: 'Hij hoort het eerst. Dan pas de feiten aan de teamleider, en hij beslist over tijd en inzet.',
         },
         {
-          q: 'Je ziet een monteur aan een draaiende machine werken zonder de beschermkap. Op het actiebord staat al een actie over die kap, en de dag daarvan is nog niet voorbij. Wat doe je?',
-          options: ['Meteen de leidinggevende op de vloer erbij halen', 'Wachten tot de dag van de actie over de kap voorbij is', 'De ontbrekende kap in de volgende vergadering over veiligheid noemen', 'Hem er morgen onder vier ogen op aanspreken'],
+          q: 'Je ziet een monteur aan een draaiende machine werken zonder de beschermkap. Op het actiebord staat al een actie over die kap, met een dag die nog niet voorbij is. Wat doe je?',
+          options: ['Meteen de leidinggevende op de vloer erbij halen', 'Wachten tot de afgesproken dag van die actie voorbij is', 'De ontbrekende kap in de volgende vergadering over veiligheid noemen', 'Hem er morgen onder vier ogen op aanspreken'],
           answer: 'Meteen de leidinggevende op de vloer erbij halen',
           why: 'Veiligheid wacht niet op een vuistregel over herhaling. Wachten, vergaderen of tot morgen uitstellen laat het gevaar bestaan.',
         },

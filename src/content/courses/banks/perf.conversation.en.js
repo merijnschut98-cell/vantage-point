@@ -360,12 +360,12 @@ export default {
       source: { lesson: 'perf.conversation.coach', quote: 'A serious case or a crossed action line is still discussed.' },
       q: 'You coach a plant manager. He sums up what you agreed: “So from now on, at red I say: normal variation, no action, next.” What do you say?',
       options: [
-        '“Only if nothing has changed. Anything serious or past the agreed line, you do discuss.”',
+        '“Only if the number has not really changed. Anything serious or past the line, you discuss.”',
         '“Yes, then nobody feels attacked and they’ll keep on reporting their problems.”',
         '“Rather not: at red, still ask what the cause was, so you come across as involved.”',
         '“Just say nothing at red and ask the owner about it separately after the review.”',
       ],
-      answer: '“Only if nothing has changed. Anything serious or past the agreed line, you do discuss.”',
+      answer: '“Only if the number has not really changed. Anything serious or past the line, you discuss.”',
       why: '“No action” only fits when the number has not really changed. A serious case or a crossed action line does need a talk. Asking for a cause every time is just what a normal week does not need, and staying silent at red lets the serious case slip by.',
     },
     {

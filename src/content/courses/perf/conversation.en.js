@@ -432,7 +432,7 @@ export default {
      "why": "With a morning round you take over and he waits for you. With “no worries” he thinks it is finished. Tell him he ought to know and he starts defending himself. One job is small enough to talk about."
     },
     {
-     "q": "You ask crew lead Mark about the job that was stuck longest. He answers: “The one on Dorpsstraat? We were there without a cable.” What do you say now?",
+     "q": "You are talking with crew lead Mark about one job that started late. He says: “The one on Dorpsstraat? We were there without a cable.” What do you say now?",
      "options": [
       "“Where should that cable have come from, and when did you know it was missing?”",
       "“So it is the warehouse’s fault. I’ll give them a quick call this afternoon.”",
@@ -467,7 +467,7 @@ export default {
       ],
       [
        "Too few weeks for a chart with limits",
-       "Agree who makes the chart"
+       "Say it is too early to tell, and agree who makes the chart"
       ],
       [
        "One safety incident",
@@ -775,7 +775,7 @@ export default {
       ],
       [
        "Only another department can change it",
-       "Stop and plan a talk with that department"
+       "Stop and set a time with the people in charge of it"
       ],
       [
        "He objects to every point",
@@ -991,7 +991,7 @@ export default {
      "why": "Your own notes are a file too. Measuring the whole team to follow Hans is measuring with a hidden purpose: if it comes out, nobody trusts you any more. Delivering hard numbers makes you part of the case."
     },
     {
-     "q": "As a consultant you are looking at mechanic Hans’s night shift; Sandra is his manager. Over coffee he says: “To be honest, I’m not doing so well. I’m being treated in hospital.” What do you say?",
+     "q": "As a consultant you are looking at mechanic Hans’s night shift. Sandra is his manager. Over coffee Hans says: “To be honest, I’m not doing so well. I’m being treated in hospital.” What do you say?",
      "options": [
       "“I’m sorry to hear that. What do the doctors say, and are you actually allowed to be at work?”",
       "“That’s a lot to deal with. I won’t write it down, and whether Sandra hears is up to you.”",
@@ -1052,8 +1052,8 @@ export default {
      "kind": "order",
      "items": [
       "See whether others doing the same work do manage it",
-      "Give the manager questions for Hans, such as: what is in the way?",
-      "Tell the manager what your numbers do and don’t show about such questions",
+      "If they do, give the manager questions for Hans, such as: what is in the way?",
+      "Add what your numbers do and don’t show about those questions",
       "Leave the talk with Hans to the manager and carry on with the process"
      ],
      "why": "First the work, then his side, then the limit of your data, and then you step back. Start with the handover and it is a personnel matter before anyone has looked at the work."
@@ -1953,7 +1953,7 @@ export default {
    "said": "What you hear in projects: “My door is always open. Nobody ever comes in with problems, so things must be going fine.”",
    "recall": [
     {
-     "q": "You coach a plant manager and tally 30 minutes of his review: 42 statements and 6 questions from him. Together that is all he said. What share were questions, in %?",
+     "q": "You coach a plant manager and tally 30 minutes of his review: 42 statements and 6 questions from him. What share of everything he said were questions, in %?",
      "number": 12.5,
      "tolerance": 0.5,
      "unit": "%",
@@ -2000,7 +2000,7 @@ export default {
      "options": [
       "“Oh yes, a fine meeting, a lot got covered in half an hour.”",
       "“How did you see it? After that I’d like to say what I noticed.”",
-      "“To be honest, no, you did nearly the talking for the whole room.”",
+      "“To be honest, no, you did most of the talking yourself.”",
       "“I’ll leave that open, your people are a better judge of it.”"
      ],
      "answer": "“How did you see it? After that I’d like to say what I noticed.”",
@@ -2022,10 +2022,10 @@ export default {
      "options": [
       "“Great, then I’ll mail you my list of five points this evening.”",
       "“Let’s do three, so you can still manage them in the meeting and miss nothing.”",
-      "“One is enough: your first question at a red number. Shall we try that for two weeks?”",
+      "“One is enough: a different first question at a red number. Shall we try it for two weeks?”",
       "“Ask your department heads, they know better what is needed.”"
      ],
-     "answer": "“One is enough: your first question at a red number. Shall we try that for two weeks?”",
+     "answer": "“One is enough: a different first question at a red number. Shall we try it for two weeks?”",
      "why": "A list of five or three points disappears in the rush. Sending him to his people puts them in an awkward spot."
     },
     {
@@ -2907,10 +2907,10 @@ export default {
      "why": "He hears it first. Only then the facts go to the team lead, and he decides on time and effort."
     },
     {
-     "q": "You see a mechanic working on a running machine without its guard. There is already an action about that guard on the board, and its day has not passed. What do you do?",
+     "q": "You see a mechanic working on a running machine without its guard. There is already an action about that guard on the board, with a day that has not passed yet. What do you do?",
      "options": [
       "Bring in the supervisor on the floor at once",
-      "Wait until the day of the action about the guard has passed",
+      "Wait until the agreed day of that action has passed",
       "Mention the missing guard at the next meeting about safety",
       "Speak to the mechanic about the action tomorrow"
      ],

@@ -432,7 +432,7 @@ export default {
      "why": "Met een ochtendronde neem jij het over en wacht hij op jou. Bij “geeft niet” denkt hij dat het klaar is. Zeg je dat hij het eigenlijk moet weten, dan gaat hij zich verdedigen. Eén klus is klein genoeg om over te vertellen."
     },
     {
-     "q": "Je vraagt ploegleider Mark naar de klus die het langst bleef liggen. Hij antwoordt: “Die aan de Dorpsstraat? Daar stonden we zonder kabel.” Wat zeg je nu?",
+     "q": "Je praat met ploegleider Mark over één klus die te laat begon. Hij zegt: “Die aan de Dorpsstraat? Daar stonden we zonder kabel.” Wat zeg je nu?",
      "options": [
       "“Waar had die kabel vandaan moeten komen, en wanneer wist je dat hij er niet was?”",
       "“Dus het is de fout van het magazijn. Ik bel ze vanmiddag nog wel even.”",
@@ -467,7 +467,7 @@ export default {
       ],
       [
        "Te weinig weken voor een grafiek met grenzen",
-       "Spreek af wie de grafiek maakt"
+       "Zeg dat het nog te vroeg is, en spreek af wie de grafiek maakt"
       ],
       [
        "Eén veiligheidsincident",
@@ -775,7 +775,7 @@ export default {
       ],
       [
        "Alleen een andere afdeling kan het veranderen",
-       "Stoppen en een gesprek met die afdeling plannen"
+       "Stoppen en een moment prikken met de mensen die erover gaan"
       ],
       [
        "Hij verweert zich bij elk punt",
@@ -991,7 +991,7 @@ export default {
      "why": "Eigen notities zijn ook een dossier. Het hele team meten om Hans te volgen is meten met een verborgen doel: als het uitkomt, vertrouwt niemand je meer. Harde cijfers leveren maakt jou deel van de zaak."
     },
     {
-     "q": "Jij doet als consultant onderzoek naar de nachtdienst van monteur Hans; Sandra is zijn leidinggevende. Bij de koffie zegt hij: “Eerlijk gezegd gaat het niet zo goed. Ik loop in het ziekenhuis.” Wat zeg je?",
+     "q": "Jij doet als consultant onderzoek naar de nachtdienst van monteur Hans. Sandra is zijn leidinggevende. Bij de koffie zegt Hans: “Eerlijk gezegd gaat het niet zo goed. Ik loop in het ziekenhuis.” Wat zeg je?",
      "options": [
       "“Wat vervelend voor je. Wat zeggen de artsen ervan, en mag je dan eigenlijk wel werken?”",
       "“Dat is niet niks. Ik schrijf het niet op, en of Sandra het hoort, bepaal jij.”",
@@ -1052,8 +1052,8 @@ export default {
      "kind": "order",
      "items": [
       "Kijk of anderen in hetzelfde werk het wel halen",
-      "Geef de manager vragen voor Hans, zoals: wat zit er in de weg?",
-      "Zeg de manager wat jouw cijfers over zulke vragen wel en niet laten zien",
+      "Halen zij het wel, geef de manager dan vragen voor Hans, zoals: wat zit er in de weg?",
+      "Zeg erbij wat jouw cijfers over die vragen wel en niet laten zien",
       "Laat het gesprek met Hans aan de manager en werk verder aan het proces"
      ],
      "why": "Eerst het werk, dan zijn kant, dan de grens van je gegevens, en daarna stap je terug. Begin je bij de overdracht, dan is het al een personeelszaak voor iemand naar het werk heeft gekeken."
@@ -1953,7 +1953,7 @@ export default {
    "said": "Wat je hoort in projecten: “Mijn deur staat altijd open. Er komt nooit iemand met problemen, dus het gaat kennelijk goed.”",
    "recall": [
     {
-     "q": "Je coacht een plantmanager en turft 30 minuten mee in zijn overleg: 42 uitspraken en 6 vragen van hem. Samen is dat alles wat hij zei. Welk deel waren vragen, in %?",
+     "q": "Je coacht een plantmanager en turft 30 minuten mee in zijn overleg: 42 uitspraken en 6 vragen van hem. Welk deel van alles wat hij zei waren vragen, in %?",
      "number": 12.5,
      "tolerance": 0.5,
      "unit": "%",
@@ -2022,10 +2022,10 @@ export default {
      "options": [
       "“Mooi, dan mail ik je vanavond mijn lijstje van vijf punten.”",
       "“Laten we er drie doen, dan blijft het voor jou goed te overzien en mis je niets.”",
-      "“Eén is genoeg: je eerste vraag bij een rood cijfer. Zullen we dat twee weken proberen?”",
+      "“Eén is genoeg: een andere eerste vraag bij een rood cijfer. Zullen we die twee weken proberen?”",
       "“Vraag het je afdelingshoofden, zij weten beter wat er nodig is.”"
      ],
-     "answer": "“Eén is genoeg: je eerste vraag bij een rood cijfer. Zullen we dat twee weken proberen?”",
+     "answer": "“Eén is genoeg: een andere eerste vraag bij een rood cijfer. Zullen we die twee weken proberen?”",
      "why": "Een lijst van vijf of drie punten verdwijnt in de drukte. Hem naar zijn mensen sturen zet hen in een lastige positie."
     },
     {
@@ -2589,7 +2589,7 @@ export default {
      "items": [
       "Vraag het hem bij naam en noem een dag",
       "Kijk of dat verzoek haalbaar is: tijd, kunnen en mogen",
-      "Is het haalbaar, laat hem dan bedenken wat als het die dag tegenzit",
+      "Is het haalbaar, laat hem dan bedenken wat hij doet als het die dag tegenzit",
       "Laat hem de hele afspraak, met dat plan, terugzeggen"
      ],
      "why": "Eerst is er een vraag, dan een haalbaar ja, dan het plan bij tegenslag. Terugzeggen komt aan het eind, want dan staat alles erin."
@@ -2907,10 +2907,10 @@ export default {
      "why": "Hij hoort het eerst. Dan pas de feiten aan de teamleider, en hij beslist over tijd en inzet."
     },
     {
-     "q": "Je ziet een monteur aan een draaiende machine werken zonder de beschermkap. Op het actiebord staat al een actie over die kap, en de dag daarvan is nog niet voorbij. Wat doe je?",
+     "q": "Je ziet een monteur aan een draaiende machine werken zonder de beschermkap. Op het actiebord staat al een actie over die kap, met een dag die nog niet voorbij is. Wat doe je?",
      "options": [
       "Meteen de leidinggevende op de vloer erbij halen",
-      "Wachten tot de dag van de actie over de kap voorbij is",
+      "Wachten tot de afgesproken dag van die actie voorbij is",
       "De ontbrekende kap in de volgende vergadering over veiligheid noemen",
       "Hem er morgen onder vier ogen op aanspreken"
      ],
