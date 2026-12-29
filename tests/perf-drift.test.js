@@ -14,8 +14,8 @@ import { fileURLToPath } from 'node:url';
 import { TABLE, loadDrafts, assemble } from '../scripts/perfwire.mjs';
 import { MODULES } from '../src/content/courses/index.js';
 
-// perf.data: since the model cards, its lessons and pictures are edited in src/content/courses/.
-const RETIRED = ['perf.data'];
+// perf.data and perf.kpis: since the model cards, their lessons and pictures are edited in src/content/courses/.
+const RETIRED = ['perf.data', 'perf.kpis'];
 
 const ROOT = fileURLToPath(new URL('..', import.meta.url));
 const read = (name) => (fs.existsSync(path.join(ROOT, name)) ? fs.readFileSync(path.join(ROOT, name), 'utf8') : null);

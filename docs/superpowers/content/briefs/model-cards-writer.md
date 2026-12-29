@@ -4,7 +4,7 @@
 2. In the micro lesson, in nl and en: `model: { id, after }`, `after` the number of the teach block (from 0) or `'example'`. Take the block after which everything on both sides of the card has been explained; a model explained over two blocks or two micro lessons comes after the last.
 3. Labels are the lesson's own words, the words its questions use too, in both languages. Read the lesson's questions before you name a part.
 4. The example on the back stands on its own: no "the plant" or "step 3" from a card he has not read yet.
-5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13) and `src/ui/modelquality.js` (quality, data below) and `src/ui/modelproject.js` (advice and stuck projects, data below) and `src/ui/modeltalk.js` (negotiating and leading outside your field, data below) and `src/ui/modelplan.js` (planning, data below) and `src/ui/modelagile.js` (agile, Scrum and group work, data below) and `src/ui/modelearth.js`, `modelclimate.js`, `modelresources.js` and `modelpeople.js` (world.earth, data below) and `src/ui/modelrun.js` (running and closing a project, data below) and `src/ui/modeldevops.js` (software delivery and IT service, data below) and `src/ui/modelit.js` (IT projects and scaling, data below) and `src/ui/modelrel.js` (reliability, data below) and `src/ui/modelportfolio.js` (programmes and governance, data below) and `src/ui/modelspc.js` (measurement and SPC, data below) and `src/ui/modelcost.js` (cost engineering, data below) and `src/ui/modelot.js` (plant automation, IT and OT, data below) and `src/ui/modelplant.js` (IT basics and Industry 4.0, data below) and `src/ui/modelfluids.js` (pumps, pipes and heat, data below) and `src/ui/modelsecure.js` (cyber security, data below) and `src/ui/modelshop.js` (lines, machining and joining, data below) and `src/ui/modelprocess.js` (process technology, data below) and `src/ui/modelgrid.js` (electricity and the grid, data below) and `src/ui/modeldrawings.js` (drawings, controls and materials, data below) and `src/ui/modelstation.js` (grid planning, switchgear and transformers, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
+5. Shapes and their data: `src/ui/modelshapes.js` (shared shapes) and `src/ui/modelscenes.js` (drawings of one model, such as `iceberg`, `kata`, `rings`, `stack`, `melon`, `stones`, `strip`, `pipe`) and `src/ui/modelcharts.js` (`tiles`, `lanes`, `pareto`, `fork`, `scatter`, `sheet`) and `src/ui/modellean.js` (Lean and flow, data below) and `src/ui/modelworld.js` (`triangle`, `fronts`, `plume`, `circuit`, `dots`, `distances`; data in rule 13) and `src/ui/modelquality.js` (quality, data below) and `src/ui/modelproject.js` (advice and stuck projects, data below) and `src/ui/modeltalk.js` (negotiating and leading outside your field, data below) and `src/ui/modelplan.js` (planning, data below) and `src/ui/modelagile.js` (agile, Scrum and group work, data below) and `src/ui/modelearth.js`, `modelclimate.js`, `modelresources.js` and `modelpeople.js` (world.earth, data below) and `src/ui/modelrun.js` (running and closing a project, data below) and `src/ui/modeldevops.js` (software delivery and IT service, data below) and `src/ui/modelit.js` (IT projects and scaling, data below) and `src/ui/modelrel.js` (reliability, data below) and `src/ui/modelportfolio.js` (programmes and governance, data below) and `src/ui/modelspc.js` (measurement and SPC, data below) and `src/ui/modelcost.js` (cost engineering, data below) and `src/ui/modelot.js` (plant automation, IT and OT, data below) and `src/ui/modelplant.js` (IT basics and Industry 4.0, data below) and `src/ui/modelfluids.js` (pumps, pipes and heat, data below) and `src/ui/modelsecure.js` (cyber security, data below) and `src/ui/modelshop.js` (lines, machining and joining, data below) and `src/ui/modelprocess.js` (process technology, data below) and `src/ui/modelgrid.js` (electricity and the grid, data below) and `src/ui/modeldrawings.js` (drawings, controls and materials, data below) and `src/ui/modelstation.js` (grid planning, switchgear and transformers, data below) and `src/ui/modelgoals.js` (goals, hoshin, OGSM, OKR and 4DX, data below) and `src/ui/modelkpi.js` (indicators that steer, data below) and `src/ui/modelvariation.js` (variation, limits and signals, data below); each file at most 25 kB, the pencil is `src/ui/modeldraw.js`. `steps` (arrows) only for a real order; equal parts of one thing: `blocks` with `under`; levels: `stairs`, or `funnel` with `up` (a pyramid) where the base is the widest. Fixed numbers: loop 4 or 5, quad 4, fishbone 6, columns 5, blocks 3, stopbars 4, stones 3, tiles 8, fork 2, scatter 2. Try a shared shape first; a drawing of its own only when the form is the point. Colours only through the `mc-` classes, so light and dark both work.
 6. Limits: 10 labels, 3 to 5 parts of 18 words, example 35, description 30. Write whole, plain sentences, never notes: since the compact card (26 December) three or four full parts and a full example fit at 360 px without scrolling.
 7. `by` with a `source` you opened, or `own: true`. A disputed maker or a much misread model: say so on the card.
 8. `seeModel` passes the checker but shows nothing yet; do not use it until the line "Model: ..." is built.
@@ -447,6 +447,53 @@ All text is L(nl, en). Each drawing follows from its data and refuses data that 
 | `losscurve` | `iron`, `copper` (W), `to` (% load), `y`, `x`, `ironName`, `copperName`, `best` |
 | `ageing` | `temps` (4 to 6, steps of 6, with 98), `y`, `x`, `ref` |
 | `offsetwave` | `tau` (ms), `y`, `peak`, `steady`, `shifted`, `shift`, `zero` |
+
+## Data of the shapes in `modelgoals.js`
+
+All text is L(nl, en). Heights follow from the data; names are unique over all shape files.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `letterrows` | a letter, the word and its meaning per row | `rows` (4 to 6, `letter`, `word` starting with that letter, `means`) | SMART |
+| `goalchart` | a goal above a falling KPI line with target line and deadline flag | `goal`, `kpi`, `target`, `deadline`, `values`, `aim` | goal, KPI, target, deadline |
+| `supports` | a result carried by a goal on three pillars | `result`, `goal`, `pillars` (3), `note` | what a hard goal rests on |
+| `weeks` | a run of weekly points with mean, aim or limit lines, a band and a key | `y`, `x`, `min`, `max`, `mark` (best, below, none), `low`, `values` (8 or more), `lines` and `band` (inside `min` and `max`), `keys` | baseline, range, goal at the average |
+| `aims` | two groups of people aiming: each at an own flag, or all at one | `panels` (2, `name`) | own result or own contribution |
+| `whyhow` | levels with "how?" downwards and "why?" upwards | `how`, `why`, `levels` (3 or 4) | cascade, line of sight |
+| `rollup` | a goal bar, what the teams promise and what is left over | `unit`, `goal` {`name`, `n`}, `teams`, `parts` (2 or 3, together less than the goal), `gap` | adding it up |
+| `stepline` | a level kept against a jump to a new level | `hold`, `holdNote`, `leap`, `leapNote` | daily management or breakthrough |
+| `handdown` | at each level the means above becomes the goal below | `levels` (2 or 3, `who`, `goal`, `means`) | means to goal |
+| `catchball` | a ball thrown down and back between two levels | `top`, `bottom`, `down`, `up`, `again` (in the middle: back and forth) | catchball |
+| `xmatrix` | the X with four sides, owners and dots | `sides` (bottom, left, top, right), `owners`, `key` | X-matrix |
+| `ogsm` | the O, G, S, M page, with optional numbered marks | `objective`, `goals`, `strategies`, `dash`, `action`, `marks` (4) | OGSM |
+| `pages3` | three small pages, each with its question | `pages` (3, `kind` grid, map or a3, `name`, `ask`) | OGSM, strategy map, A3 |
+| `okr` | objective, three key results from and to, actions underneath | `objective`, `results` (3), `actions` | OKR |
+| `scorebar` | baseline to aim with where you stopped, and the 0 to 1 score | `unit`, `from`, `to`, `reached`, `start`, `end`, `now`, `score` | scoring |
+| `expect` | two kinds of goal and the score to expect | `rows` (2, `name`, `note`, `at`, `low`, `high`) | committed or aspirational |
+| `fourdx` | four disciplines inside the whirlwind | `wind`, `four` (4) | 4DX |
+| `wigboard` | goal, lag line and two rows of weekly lead marks | `goal`, `lag`, `aimName`, `leads` (2) | players' scoreboard |
+| `twolines` | the lead figure rises, the lag figure stays flat | `leadName`, `lagName`, `lead`, `lag`, `note` | counting trap |
+| `yesno` | one question, two answers, what follows | `question`, `ways` (2, `say`, `name`, `example`) | performance or learning goal |
+
+## Data of the shapes in `modelkpi.js`
+
+`L` is a pair `{ nl, en }`. Every shape refuses a wrong number of parts.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `bsc` | The strategy in the middle, four views around it, each with a question | `core` L; `views` (4 of { `name`, `ask` L }: top, left, right, bottom) | `perf.kpis.steer.views` |
+| `threetests` | Three questions down, each leaves to the right on "no"; the end below | `ask` (3 L), `out` (4 L), `yes`, `no` L | `perf.kpis.choose.tests` |
+| `guardpair` | Two numbers on a seesaw, three fixed pairs below | `push`, `guard` L; `pairs` (3 of [push, guard]) | `perf.kpis.basket.guard` |
+| `sharedcore` | Three teams side by side, one bar through all three, own numbers and guards below | `teams` (3 L); `core`, `compare`, `own`, `guards`, `steer` L | `perf.kpis.basket.standard` |
+| `dualcheck` | One control, a leading number from above and a lagging one from below | `control` L; `lead`, `lag` { `name`, `ask` L } | `perf.kpis.activity.slow` |
+| `drivertree` | Result on top, three branches down the left, two leaves beside each | `top` L; `branches` (3 of { `name` L, `leaves` (2 L) }) | `perf.kpis.drivers.read` |
+| `twotrees` | A tree that adds up above, a tree without a formula below | `sum`, `logic` { `head`, `top` L, `parts` (3 L) } | `perf.kpis.tree.kinds` |
+| `stratmap` | Four floors read from the bottom, arrows up | `floors` (4 L, bottom first); `note` L | `perf.kpis.strategymap.arrow` |
+| `orphans` | Objectives and measures side by side, one of each left alone | `goal`, `measure`, `gap`, `orphan` L | `perf.kpis.strategymap.gaps` |
+| `threedates` | A line of time with three dates, the arrival and a verdict per date | `dates` (3 L; the first two are late, the third on time); `arrives`, `late`, `ontime` L | `perf.kpis.meaning.late` |
+| `seriesbreak` | A line that jumps at the change, the old rule dashed on | `old`, `fresh`, `both`, `note` L | `perf.kpis.kpicard.break` |
+| `sidebyside` | Two charts of old and new: a steady gap and a swinging one | `old`, `fresh` L; `panels` (2 of { `head`, `then` L }) | `perf.kpis.change.parallel` |
+| `entrysheet` | A card with two rows and three added ones, the old version behind | `head` L; `card` (2 L); `added` (3 L) | `perf.kpis.dictionary.book` |
 
 ## Data of the shapes in `modelvariation.js`
 
