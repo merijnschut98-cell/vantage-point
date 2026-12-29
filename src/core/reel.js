@@ -2,10 +2,8 @@
 // Pure logic, no DOM. The pager and the lesson screen build on it.
 import { metaOf } from '../content/courses/index.js';
 
-// The rule: a module whose lessons are split into micro lessons shows them as a deck of cards; a lesson
-// without parts keeps the step-by-step flow. This list is the one place to switch a module off again.
-export const DECK_OFF = [];
-export const reelOn = (moduleId) => !DECK_OFF.includes(moduleId) && !!(metaOf(moduleId) || {}).parts;
+// Every lesson is a deck of cards; a module with micro lessons is "on the reel": its home card, the trail and the level-up.
+export const reelOn = (moduleId) => !!(metaOf(moduleId) || {}).parts;
 
 const wordCount = (s) => (s.match(/\S+/g) || []).length;
 
@@ -49,14 +47,27 @@ export function splitExample(ex) {
   return [text.slice(0, at).trimEnd(), text.slice(at)];
 }
 
+// A lesson without micro lessons as one stretch: its own blocks and example, nothing rewritten. A long example is
+// two cards, cut where a long block is. The id is never stored.
+export function wholePart(lesson) {
+  const ex = lesson.example;
+  const pieces = ex ? splitBlock(ex.text, EXAMPLE_WORDS) : [];
+  return {
+    id: 'whole', title: lesson.title, teach: lesson.teach || [],
+    ...(lesson.film ? { film: true } : {}),
+    ...(ex ? { example: pieces.length > 1 ? { split: pieces[1], ...ex } : ex } : {}),
+  };
+}
+
 // The cards of a lesson. Card = { kind, part, k?, g?, text?, piece?, pieces?, faded?, id? }.
 // A part's model card (design 2026-12-23) stands right after the block or the example it belongs to, or after the film.
-// Lessons without parts have no reel: they get the pre card (if any), one teach card per block and the done card.
+// A lesson without parts is one part (wholePart), and has no repeat series.
 export function reelCards(lesson, { filmMain = false } = {}) {
   const cards = [];
+  const split = (lesson.parts || []).length > 0;
   if ((lesson.pre || []).length) cards.push({ kind: 'pre', part: 0 });
   let g = 0;
-  (lesson.parts || []).forEach((part, i) => {
+  (split ? lesson.parts : [wholePart(lesson)]).forEach((part, i) => {
     const blocks = part.teach || [];
     const model = (at) => { if (part.model && part.model.after === at) cards.push({ kind: 'model', part: i, id: part.model.id }); };
     if (filmMain && part.film) {
@@ -83,7 +94,7 @@ export function reelCards(lesson, { filmMain = false } = {}) {
     }
     cards.push({ kind: 'quiz', part: i });
   });
-  if ((lesson.parts || []).length) cards.push({ kind: 'again', part: null }); // the repeat series (flashcards), right before done
+  if (split) cards.push({ kind: 'again', part: null }); // the repeat series (flashcards), right before done
   cards.push({ kind: 'done', part: null });
   return cards;
 }

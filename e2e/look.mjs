@@ -427,32 +427,22 @@ async function run(browser, server, out, size, scheme, screen) {
 
 // ---- Picture text and the end screen, in nl and en at 320 px ----
 
-// Opens a lesson with these parts done. A lesson of the reel starts on its trail, which is passed here.
+// Opens a lesson with these parts done. It starts on its trail, which is passed here.
 async function openLesson(page, { subject, moduleId, lessonId, lang, done, passed }) {
   const parts = Object.fromEntries(done.map((p, i) => [p, { ts: 100 + i, ok: true }]));
   const lesson = { opened: 1, parts, ...(passed ? { read: 100, passed: 100 } : {}) };
   await seed(page, { onboarded: true, ui: { subject }, settings: { lang }, courses: { [subject]: { lessons: { [lessonId]: lesson } } } });
   await page.evaluate((params) => window.__app.go('lesson', params), { subject, moduleId, lessonId });
-  await page.locator('.lesson .part-bar, .lesson .trail-go').first().waitFor();
-  if (await page.locator('.trail-go').count()) { await page.locator('.trail-go').click(); await page.locator('.reel').waitFor(); }
+  await page.locator('.trail-go').click();
+  await page.locator('.reel').waitFor();
 }
 
-// One read screen (or read card) further; false at the questions, where reading ends.
+// One read card further; false at the questions, where reading ends.
 const readOn = (page) => page.evaluate(() => {
-  const main = document.querySelector('main.lesson');
-  if (main.querySelector('.reel')) {
-    const card = main.querySelector('.reel-card:not([aria-hidden])');
-    const next = card.querySelector('.reel-next');
-    if (card.classList.contains('quiz-pane') || !next || next.hidden) return false;
-    next.click();
-    return true;
-  }
-  if (main.querySelector('.quiz-card')) return false;
-  const reveal = main.querySelector('.reveal-btn');
-  if (reveal) { reveal.click(); return true; }
-  const on = [...main.querySelectorAll('.btn-primary')].find((b) => !b.disabled && !b.closest('.figure-wrap, .explain') && (b.classList.contains('btn-big') || b.closest('.example-card')));
-  if (!on) return false;
-  on.click();
+  const card = document.querySelector('main.lesson .reel-card:not([aria-hidden])');
+  const next = card.querySelector('.reel-next');
+  if (card.classList.contains('quiz-pane') || !next || next.hidden) return false;
+  next.click();
   return true;
 });
 
@@ -529,45 +519,7 @@ async function pictureCheck(page, { subject, moduleId, lessonId, kinds }, lang, 
   for (const kind of kinds) check(kind === 'figure' ? !!figure : [...seen.values()].some((p) => p.kind === kind), `no ${kind} was measured`);
 }
 
-// The end of a lesson outside the reel: the last part ends on a long review, so its button is pressed scrolled down.
-async function endCheck(page, lang, check) {
-  const where = { subject: 'pm', moduleId: 'pm.land', lessonId: 'pm.land.savings' };
-  const mod = await loadModule(where.subject, where.moduleId, lang);
-  const lesson = mod.lessons.find((l) => l.id === where.lessonId);
-  const questions = mod.lessons.flatMap((l) => [...(l.pre || []), ...(l.practice || []), ...(l.recall || []), ...(l.parts || []).flatMap((p) => p.practice || [])]);
-  await openLesson(page, { ...where, lang, done: partsOf(metaOf(where.moduleId), lesson.id).slice(0, -1) });
-  for (let i = 0; i < 30 && await readOn(page); i++);
-  for (let i = 0; i < 30; i++) {
-    const review = page.locator('.lesson .quiz-review');
-    if (await review.count()) break;
-    await page.evaluate((all) => {
-      const card = document.querySelector('.lesson .quiz-card');
-      const text = card.querySelector('.quiz-q').textContent;
-      const q = all.find((x) => x.q === text) || {};
-      const item = (root, sel, t) => [...root.querySelectorAll(sel)].find((e) => (e.querySelector('.opt-text, .item') || e).textContent === t);
-      const set = (input, v) => { input.value = String(v); input.dispatchEvent(new Event('input', { bubbles: true })); };
-      const go = () => card.querySelector('.quiz-check, .quiz-actions > .btn-primary').click();
-      if (card.querySelector('.quiz-num')) { set(card.querySelector('.quiz-num'), q.number); go(); }
-      else if (card.querySelector('.kind-order')) { for (const it of q.items) item(card, '.order-pool .order-item', it).click(); go(); }
-      else if (card.querySelector('.kind-match')) { for (const [a, b] of q.pairs) { item(card.querySelector('.match-col:nth-child(1)'), '.match-item:not(.paired)', a).click(); item(card.querySelector('.match-col:nth-child(2)'), '.match-item:not(.paired)', b).click(); } go(); }
-      else if (card.querySelector('.kind-all')) { for (const o of q.answers) item(card, '.opt-tick', o).click(); go(); }
-      else if (card.querySelector('.kind-gap')) { const input = card.querySelector('.gap-input'); const a = String((q.accept && q.accept[0]) ?? [q.answer].flat()[0]); if (input) set(input, a); else item(card, '.gap-chip', a).click(); go(); }
-      else ([...card.querySelectorAll('.opt')].find((o) => o.textContent === String(q.answer)) || card.querySelector('.opt')).click();
-    }, questions);
-  }
-  // Right or wrong, the review's button leads on; after a miss the misses come again first.
-  const button = page.locator('.lesson .quiz-review > .btn-primary');
-  await button.waitFor();
-  const before = await page.evaluate(() => { window.scrollTo(0, document.body.scrollHeight); return window.scrollY; });
-  check(before > 100, `the last review is not long enough to scroll (${before})`);
-  await button.evaluate((b) => b.click()); // a Playwright click would scroll by itself
-  await page.locator('.lesson-done').waitFor();
-  await page.waitForTimeout(400);
-  const y = await page.evaluate(() => window.scrollY);
-  check(y === 0, `the end screen opens at scroll position ${y}, not 0`);
-}
-
-// The same on the reel, where the end screen is a card of its own: the cards before it are left scrolled down.
+// The end of a lesson is a card of its own and opens at its top, although the cards before it are left scrolled down.
 async function reelEndCheck(page, lang, check) {
   await openLesson(page, { subject: 'eng', moduleId: MODULE, lessonId: LESSON, lang, done: partsOf(metaOf(MODULE), LESSON).slice(0, -1) });
   let scrolled = 0;
@@ -984,12 +936,10 @@ const PHONE_CHECKS = [
   { name: 'subject header fits', run: headerCheck },
   { name: 'settings text 150%', run: settingsCheck },
   ...PICTURE_LESSONS.map((l) => ({ name: `picture-text ${l.lessonId} (${l.kinds.join(', ')})`, run: (page, lang, check) => pictureCheck(page, l, lang, check) })),
-  { name: 'end-at-top pm.land.savings (step by step)', run: endCheck, deckOnly: [MODULE] }, // that flow is what a module switched off gets
-  { name: `end-at-top ${LESSON} (reel)`, run: reelEndCheck },
+  { name: `end-at-top ${LESSON}`, run: reelEndCheck },
 ];
 
-async function phoneCheck(browser, server, lang, { name, run: body, deckOnly = null }) {
-  server.deckOnly(deckOnly);
+async function phoneCheck(browser, server, lang, { name, run: body }) {
   const tag = `${name} 320x640 ${lang}`;
   const errors = [];
   const check = (ok, msg) => { if (!ok) errors.push(`${tag}: ${msg}`); };
@@ -1038,7 +988,6 @@ for (const lang of ['nl', 'en']) for (const one of PHONE_CHECKS.filter((c) => wa
   console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
   all.push(...r.errors);
 }
-server.deckOnly(null);
 // The deck's cards, all at once: each is its own context and takes a few seconds.
 for (const r of await Promise.all(DECK_CARDS.filter((c) => wanted(`deck ${c.name}`)).flatMap((c) => [{ w: 360, h: 740, scheme: 'light' }, { w: 412, h: 820, scheme: 'dark' }].map((v) => runDeck(browser, server, out, c, v))))) {
   console.log(r.errors.length ? 'FAIL' : 'ok  ', r.tag);
