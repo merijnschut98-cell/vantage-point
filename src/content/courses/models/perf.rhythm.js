@@ -370,8 +370,8 @@ export default {
 
   'perf.rhythm.monthly.counter': {
     shape: 'paperpage', own: true, source: 'https://www.lean.org/lexicon-terms/a3-report/',
-    by: L('Verwant aan het A3-rapport van Toyota. Dit blad met zes vakken is onze eigen vereenvoudiging.', 'Related to Toyota’s A3 report. This page with six boxes is our own simplified version.'),
-    name: L('De tegenmaatregel op één pagina', 'The one-page countermeasure'),
+    by: L('Verwant aan het A3-rapport van Toyota, door ons vereenvoudigd.', 'Related to Toyota’s A3 report, simplified by us.'),
+    name: L('Tegenmaatregel op één pagina', 'The one-page countermeasure'),
     alt: L('Eén pagina met zes vakken: gat, oorzaak, actie, eigenaar, datum en verwacht resultaat.', 'One page with six boxes: gap, cause, action, owner, date and expected result.'),
     draw: {
       title: L('Tegenmaatregel', 'Countermeasure'),
@@ -386,7 +386,7 @@ export default {
     },
     parts: [
       P('Gat en oorzaak', 'Gap and cause', 'Je schrijft op hoe ver je van het plan zit en wat je al over de oorzaak weet.', 'You write down how far you are from the plan and what you already know about the cause.'),
-      P('Actie', 'Action', 'Je noemt een klus die iemand echt kan doen, zoals elke week een herinnering sturen.', 'You name a job that someone can really do, such as sending a reminder every week.'),
+      P('Actie', 'Action', 'Je noemt een klus die iemand echt kan doen, zoals een herinnering sturen.', 'You name a job that someone can really do, such as sending a reminder.'),
       P('Eigenaar en datum', 'Owner and date', 'Er staat één naam bij en een dag waarop het klaar is.', 'It has one name and a day on which it is finished.'),
       P('Verwacht resultaat', 'Expected result', 'Je schrijft op welk cijfer je verwacht te zien als de actie werkt.', 'You write down which figure you expect to see if the action works.'),
     ],

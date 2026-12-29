@@ -66,7 +66,7 @@ export function rhythmdone(m, L) {
   need(Math.max(...m.after.slice(1)) < Math.min(...m.before), 'after the action the count is lower than before');
   const out = [...text(2, 12, L(m.y), { width: 290, anchor: 'start', cls: 'mc-m' })];
   const X = (i) => 4 + i * 34 + (i > 3 ? 24 : 0);
-  [...m.before, ...m.after].forEach((v, i) => out.push(rect(X(i), 200 - v * 14, 30, v * 14, i > 4 ? 'mc-cell-on' : 'mc-bank', 2), ...text(X(i) + 15, 200 - v * 14 + 11, String(v), { cls: i > 4 ? 'mc-s mc-on' : 'mc-s', font: 13 })));
+  [...m.before, ...m.after].forEach((v, i) => out.push(rect(X(i), 200 - v * 14, 30, v * 14, i > 4 ? 'mc-cell-on' : 'mc-cell', 2), ...text(X(i) + 15, 200 - v * 14 + 11, String(v), { cls: i > 4 ? 'mc-s mc-on' : 'mc-s', font: 13 })));
   out.push(line(2, 200, 298, 200, 'mc-axis'), line(150, 74, 150, 214, 'mc-stop'));
   out.push(...text(150, 42, L(m.done.name), { cls: B }), ...text(150, 60, L(m.done.note), { width: 180, ...S }));
   out.push(line(158, 100, 210, 100, 'mc-dash'), arrow(222, 100, 1, 0, 'mc-head-on', 11), ...text(228, 100, L(m.wait), { width: 70, anchor: 'start', cls: 'mc-m' }));
