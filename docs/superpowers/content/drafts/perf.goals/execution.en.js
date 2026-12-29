@@ -84,14 +84,14 @@ export default {
       recall: [
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'A bakery starts 4DX. Which of these belongs to its whirlwind?',
+          q: '4DX calls a team’s daily work the whirlwind. A bakery starts using it. Which of these belongs to its whirlwind?',
           options: ['A fire that stops the whole bakery for a week or more', 'Getting today’s orders baked and out of the door', 'The new ideas the owner brings back from a trade fair in spring', 'The confusion while the staff learn to use a brand new oven'],
           answer: 'Getting today’s orders baked and out of the door',
           why: 'It is normal work, not a crisis. It is necessary, and it competes with every improvement.',
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Which line is best written as a wildly important goal?',
+          q: '4DX asks for a “wildly important goal”: the one goal above the rest, with a start, an end and a date. Which line is best written?',
           kind: 'best',
           options: ['Deliver much better than we did last year', 'Late orders from 40 to 15 a month by 1 October', 'Hold a delivery meeting on Monday mornings', 'Keep late orders as low as we possibly can manage'],
           answer: 'Late orders from 40 to 15 a month by 1 October',
@@ -106,7 +106,7 @@ export default {
           why: 'The lag says how it ended. The lead comes earlier and should both predict the lag and be within reach.',
         },
         {
-          q: 'Match each of the four disciplines to what you would see in a team.',
+          q: '4DX is a method with four disciplines for reaching one goal alongside daily work. Match each discipline to what you would see in a team.',
           kind: 'match',
           pairs: [
             ['Focus', 'One or two aims above the rest'],
@@ -120,22 +120,22 @@ export default {
       practice: [
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Which are things the daily whirlwind does? Choose all correct answers.',
+          q: 'The method 4DX calls a team’s daily work the whirlwind. What does that whirlwind do? Select all that apply.',
           kind: 'all',
-          options: ['It is a sign of poor leadership', 'It asks for attention right now', 'It disappears once a WIG is set', 'It keeps the business running', 'It can push new work aside'],
+          options: ['It is a sign of poor leadership', 'It asks for attention right now', 'It disappears once a top goal is set', 'It keeps the business running', 'It can push new work aside'],
           answers: ['It asks for attention right now', 'It keeps the business running', 'It can push new work aside'],
           why: 'The whirlwind stays. 4DX makes room for one improvement inside it.',
         },
         {
-          q: 'A team wants five wildly important goals. What would the authors of 4DX say?',
+          q: '4DX works with “wildly important goals” (WIGs): top goals that get priority next to daily work. A team wants five. What do the authors say?',
           options: ['Five is fine with a scoreboard per goal', 'Bring it down to two at the very most', 'Take five and rotate them, one week at a time', 'Let team members pick goals of their own'],
           answer: 'Bring it down to two at the very most',
           why: 'Their rule is that no team works on more than two WIGs at the same time.',
         },
         {
-          q: 'Put the four disciplines in the order of the book.',
+          q: '4DX has four disciplines: habits with which a team reaches one goal. The book runs from choosing the goal to keeping it going. Put them in that order.',
           kind: 'order',
-          items: ['Focus on the wildly important', 'Act on the lead measures', 'Keep a compelling scoreboard', 'Create a cadence of accountability'],
+          items: ['Focus on the most important goal', 'Work on the actions that predict that goal', 'Keep score on a board that motivates', 'Account to one another every week'],
           why: 'Choose the goal, find what drives it, make the score visible, then keep the rhythm.',
         },
       ],
@@ -175,7 +175,7 @@ export default {
       title: 'Running 4DX with one team',
       pre: [
         {
-          q: 'A team starts 4DX. Its leader wants to announce the goal, the measures and the board in one email. What is the main risk?',
+          q: 'A team is starting 4DX: one goal, a few figures and a board. The leader wants to announce them all in one email. What is the main risk?',
           options: ['The email will be too long to read on a phone', 'The team treats it as the leader’s project, not theirs', 'The measures will be out of date before the team can begin', 'The goal counts for less without a formal sign-off'],
           answer: 'The team treats it as the leader’s project, not theirs',
           why: 'People who help choose the measures and draw the board have more reason to act on them.',
@@ -247,7 +247,7 @@ export default {
       recall: [
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'A dispatch team hesitates between late trucks and slow paperwork. Which question helps it best to choose its WIG?',
+          q: 'A dispatch team may pick just one improvement goal and hesitates between late trucks and slow paperwork. Which question helps it best to choose?',
           kind: 'best',
           options: ['“Which of those two jobs takes up most of our hours now?”', '“If all else stayed put, which fix would customers feel most?”', '“Which goal did the warehouse team pick for itself this year?”', '“Which of the two can we finish without extra effort?”'],
           answer: '“If all else stayed put, which fix would customers feel most?”',
@@ -271,7 +271,7 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'A member says in the session: “I will try to pay more attention to quality.” What is the best response?',
+          q: 'In a weekly meeting on an improvement goal everyone says what they will do that week. A member says: “I will try to pay more attention to quality.” What is the best response?',
           kind: 'best',
           options: ['“Good, attention is what we need. Next person, please.”', '“What will you do by next week that we can check?”', '“I will give you a task, that is quicker for both of us.”', '“Leave quality out, since the session is about the goal.”'],
           answer: '“What will you do by next week that we can check?”',
@@ -282,20 +282,20 @@ export default {
       practice: [
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Which of these are one-off actions rather than lead measures? Choose all correct answers.',
+          q: 'A team looks for something to count each week that predicts its goal (a lead measure). Some suggestions are done just once. Which are those? Select all that apply.',
           kind: 'all',
           options: ['Buy a second label scanner', 'Checks done at shift start', 'Repaint the floor lines', 'Share of boxes counted per shift', 'Write the new checklist'],
           answers: ['Buy a second label scanner', 'Repaint the floor lines', 'Write the new checklist'],
           why: 'They can be good promises for a week, but once done there is nothing left to follow.',
         },
         {
-          q: 'Put the three steps of a weekly WIG session in order.',
+          q: 'A team holds a short weekly meeting on its one top goal, with a board of figures and a promise per person. Put the three steps in order.',
           kind: 'order',
           items: ['Report on the promises of last week', 'Look at the board and learn from it', 'Make new promises for the coming week'],
           why: 'First account, then review, then plan.',
         },
         {
-          q: 'Halfway through the session someone raises a machine that broke this morning. What do you do?',
+          q: 'A team holds a twenty-minute weekly session on its one improvement goal. Halfway through, someone raises a machine that broke this morning. What do you do?',
           options: ['Solve it now, since the whole team is present anyway', 'Note it for the daily meeting and carry on', 'End the session and start again the week after', 'Spend the session on it and catch up next week'],
           answer: 'Note it for the daily meeting and carry on',
           why: 'It matters, and it belongs to the whirlwind. The session stays on the WIG.',
@@ -337,9 +337,9 @@ export default {
       title: 'When 4DX fits',
       pre: [
         {
-          q: 'A process has a recurring fault and nobody knows its cause. A manager proposes 4DX with two lead measures. What is the main problem?',
-          options: ['A fault does not fit the form “from X to Y”', 'The actions that would predict it are still a guess', 'A fault belongs to maintenance and not to a WIG', 'The goal should first be split over several more teams'],
-          answer: 'The actions that would predict it are still a guess',
+          q: 'A process keeps making the same fault and nobody knows the cause. A manager still wants to start counting two weekly actions meant to prevent it. What is the main problem?',
+          options: ['A fault does not fit the form “from X to Y”', 'Which actions would help is still a guess', 'A fault belongs to maintenance, not to a team goal', 'The goal should first be split over several more teams'],
+          answer: 'Which actions would help is still a guess',
           why: 'Without a known cause a lead measure is a guess. Find the cause first, for example with an A3.',
         },
       ],
@@ -417,7 +417,7 @@ export default {
       recall: [
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'You can help one of four teams start with 4DX. Which case suits the method best?',
+          q: '4DX is a method in which a team takes fixed actions each week to reach one goal. You can help one of four teams with it. Which team does it suit best?',
           kind: 'best',
           options: ['A service desk whose delays depend mostly on a supplier', 'A crew that knows why setups run long and can change that', 'A lab that must work out an entirely new test method soon', 'A line with a fault that no one has been able to explain'],
           answer: 'A crew that knows why setups run long and can change that',
@@ -425,21 +425,21 @@ export default {
           why: 'Known drivers and control. The others lack control, a known method or a known cause.',
         },
         {
-          q: 'A team already meets daily at its board. It adopts a WIG. What is the best set-up?',
+          q: 'A team already meets every day at its board. Now it picks one improvement goal that gets priority. What is the best set-up?',
           kind: 'best',
-          options: ['Replace the daily meeting with one long WIG session', 'Add a short weekly slot for promises, with its own agenda', 'Discuss the WIG daily, whenever there is time left at the end', 'Start a second board with the same figures in another room'],
+          options: ['Replace the daily meeting with one long WIG session', 'Add a short weekly slot for promises, with its own agenda', 'Discuss the goal daily, when there is time left at the end', 'Start a second board with the same figures in another room'],
           answer: 'Add a short weekly slot for promises, with its own agenda',
-          close: 'Discuss the WIG daily, whenever there is time left at the end',
+          close: 'Discuss the goal daily, when there is time left at the end',
           why: 'Time “left at the end” rarely exists. A fixed, separate slot protects the WIG without a second system.',
         },
         {
-          q: 'What can you fairly say about research and a 4DX scoreboard?',
+          q: '4DX puts the team’s score on a scoreboard. A client asks what research says about it. What can you fairly say?',
           options: ['Many experiments have shown that 4DX scoreboards raise results', 'Noting progress helps; 4DX as a whole lacks a controlled test', 'Feedback helps, so a bigger board will help even more', 'There is no research on what a scoreboard does'],
           answer: 'Noting progress helps; 4DX as a whole lacks a controlled test',
           why: 'The findings are about monitoring, goals and feedback in general. Some feedback even lowers performance.',
         },
         {
-          q: 'A lead measure is at target for weeks, the lag measure has not moved. What do you check first?',
+          q: 'A team counts each week how often it does a fixed check (the lead measure). The count has been on target for weeks, but complaints (the lag measure) are not falling. What do you look into first?',
           options: ['Whether the target for the action should be set higher', 'Whether the action is done properly and drives the result', 'Whether the lag measure can be swapped for an easier one', 'Whether the team has made enough promises per week'],
           answer: 'Whether the action is done properly and drives the result',
           why: 'Also allow for the delay. A count can be full while the work behind it is thin or beside the point.',
@@ -447,25 +447,25 @@ export default {
       ],
       practice: [
         {
-          q: 'Which signs argue against starting 4DX for this goal now? Choose all correct answers.',
+          q: '4DX works with weekly actions that the team already knows bring the goal closer. A team wants to use it now for its goal. What argues against it? Select all that apply.',
           kind: 'all',
           options: ['The team already meets daily', 'The cause of the gap is unknown', 'The goal has a start level and a date', 'Another department holds the levers', 'Nobody has ever used the new method'],
           answers: ['The cause of the gap is unknown', 'Another department holds the levers', 'Nobody has ever used the new method'],
           why: 'A daily meeting and a clear goal help rather than hinder.',
         },
         {
-          q: 'Match each situation to where the WIG work should go.',
+          q: 'You introduce 4DX, a method with a weekly slot for one improvement goal. Each team’s situation differs. What fits which situation?',
           kind: 'match',
           pairs: [
-            ['Daily meeting follows the goal well', 'Add just the weekly promise'],
-            ['Plant breakthrough on lead time', 'Make the WIG the team’s share'],
-            ['Leaders write all goals for every crew', 'Set the highest, veto when needed'],
-            ['Morning stand-up always overruns', 'Give the improvement its own slot'],
+            ['The daily meeting already follows the goal well', 'Add just a weekly promise'],
+            ['As its big leap the plant wants a much shorter lead time', 'Each team takes its share as its own goal'],
+            ['So far leaders write every goal for every crew', 'Leaders set the top goal, crews the rest; leaders may reject it'],
+            ['The morning meeting keeps running over', 'A weekly slot of its own for the improvement'],
           ],
           why: 'Use what already works, link to the line above, leave teams their choice and protect the time.',
         },
         {
-          q: 'A board shows each operator’s name with a red or green dot. What is the best advice?',
+          q: 'A team board shows a red or green dot next to each operator’s name: that person did or did not reach their own count. What is the best advice?',
           kind: 'best',
           options: ['Keep it, since seeing names on a board makes people try harder', 'Show the team’s measures about the work, without a ranking', 'Keep the dots and add a weekly prize for the greenest', 'Take the board away, since visible scores do harm'],
           answer: 'Show the team’s measures about the work, without a ranking',
@@ -599,7 +599,7 @@ export default {
       said: 'What you hear in projects: “The boards are all green, so why do we still miss the year target?”',
       recall: [
         {
-          q: 'A team member reports a missed promise. What is the best first reaction of the leader?',
+          q: 'In a weekly team meeting everyone promises what they will do that week. A member reports that their promise was not kept. What is the best first reaction of the leader?',
           kind: 'best',
           options: ['“Who else was supposed to make very sure that this happened?”', '“Something must have blocked it; what would make this week work?”', '“No problem, promises are just a guide.”', '“I will note it down for your next performance review.”'],
           answer: '“Something must have blocked it; what would make this week work?”',
@@ -608,7 +608,7 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'A director wants to add a third WIG to a team that has two. What is the best thing to say?',
+          q: 'A team works on two top goals alongside its daily work (WIGs). A director wants to add a third. What is the best thing to say?',
           kind: 'best',
           options: ['“Add it, and lengthen the weekly session to fit it in.”', '“Which of the two should make way, or can this wait?”', '“The method forbids it, so I cannot help you with that.”', '“Give it to half the team, so that no one has three.”'],
           answer: '“Which of the two should make way, or can this wait?”',
@@ -616,14 +616,14 @@ export default {
           why: 'It hands the leader a real choice and keeps the focus. Quoting a rule ends the talk without solving it.',
         },
         {
-          q: 'You coach team leader Nadia and leave in June. Which plan gives her weekly session the best chance?',
+          q: 'Team leader Nadia holds a short weekly team meeting on one improvement goal. You coach her and leave in June. Which plan gives that meeting the best chance of lasting?',
           options: ['You chair until June and she takes over on your last day', 'She chairs from week two, you coach, and you both judge in May', 'The board goes digital, so that reminders reach people by themselves', 'The site director sits in on the sessions once you have left'],
           answer: 'She chairs from week two, you coach, and you both judge in May',
           why: 'Ownership moves while help is still there. Reminders and visitors do not replace the leader.',
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'A sales brochure says: “4DX is proven, look at these results.” What is the best reply?',
+          q: '4DX is a method for reaching one improvement goal. A seller’s brochure says: “Proven, look at these results at our clients.” What is the best reply?',
           kind: 'best',
           options: ['“These are the seller’s client cases, not a controlled test.”', '“Results like these are made up, so I would ignore them.”', '“With that many cases, we can count on the same effect.”', '“Proof does not matter so long as the teams like using it.”'],
           answer: '“These are the seller’s client cases, not a controlled test.”',
@@ -631,7 +631,7 @@ export default {
           why: 'The cases may well be true. They do not show what the method caused, or what happened where it failed.',
         },
         {
-          q: 'A client says the team’s week is full and still wants 4DX. Which question is best to ask first?',
+          q: 'A client wants to start 4DX, a method with a weekly meeting on one goal. They say the team’s week is already full. Which question is best to ask first?',
           kind: 'best',
           options: ['“How many measures will the team boards be able to show?”', '“Which job will move or stop to make room for the session?”', '“Have the managers been to the training on the disciplines?”', '“Would you like your teams to start on the same day?”'],
           answer: '“Which job will move or stop to make room for the session?”',
@@ -641,23 +641,23 @@ export default {
       ],
       practice: [
         {
-          q: 'Which signs suggest that a board is used to blame? Choose all correct answers.',
+          q: 'A team board shows green or red for each goal every week. What suggests that the board is used to blame people? Select all that apply.',
           kind: 'all',
-          options: ['Goals are set at what is sure to succeed', 'A team reports red and explains why', 'Updates arrive after the bad week', 'A team changes one of its lead measures', 'Nobody asks for help in sessions'],
+          options: ['Goals are set at what is sure to succeed', 'A team reports red and explains why', 'Updates arrive after the bad week', 'A team changes the weekly action that it counts', 'Nobody asks for help in sessions'],
           answers: ['Goals are set at what is sure to succeed', 'Updates arrive after the bad week', 'Nobody asks for help in sessions'],
           why: 'Open red and a changed bet show a team that dares to use its board. The other three are signals, not proof: check them.',
         },
         {
-          q: 'Which belong in an honest answer about the evidence? Choose all correct answers.',
+          q: '4DX is a method for achieving one improvement alongside the daily work. A client asks whether it is proven to work. What belongs in an honest answer? Select all that apply.',
           kind: 'all',
           options: ['The publisher’s cases settle the matter', 'Some habits have research behind them', 'The whole method lacks controlled tests', 'No study means it cannot work', 'A small trial here tells us more than the brochure'],
           answers: ['Some habits have research behind them', 'The whole method lacks controlled tests', 'A small trial here tells us more than the brochure'],
           why: 'A local trial informs without proving much. Seller cases settle nothing, and a missing study is not proof of failure.',
         },
         {
-          q: 'Put your handover to a team leader in a sensible order.',
+          q: 'You currently chair the weekly team meeting on an improvement goal. A team leader is taking it over from you. Put the steps in a sensible order.',
           kind: 'order',
-          items: ['You chair while the leader watches', 'The leader chairs and you give feedback', 'The leader chairs without you there', 'Together you decide on the review date whether to go on'],
+          items: ['You chair while the team leader watches', 'The team leader chairs and you give feedback', 'The team leader chairs without you there', 'Together you review how it went and decide whether to go on'],
           why: 'Show, coach, let go, then judge.',
         },
       ],

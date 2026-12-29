@@ -181,13 +181,13 @@ export default {
      "why": "The goal says why, the KPI is the number, the target is the level and the deadline is the moment."
     },
     {
-     "q": "A team leader writes: “Reduce missed logbook entries.” Put the steps to turn this into a strong goal in a logical order.",
+     "q": "A team leader writes only “Fewer missed logbook entries” as a goal. Put the steps to make it a strong goal in a logical order.",
      "kind": "order",
      "items": [
       "Choose the number and measure today’s level",
       "Add the target, the date and the owner",
       "Add the first actions",
-      "Add a guard that must not drop"
+      "Decide what those actions must not make worse"
      ],
      "why": "Without a number and a baseline you cannot pick a level. Only when you know where to go do you pick the actions and what must not get worse."
     }
@@ -393,18 +393,18 @@ export default {
      "why": "Acceptance, skills and feedback are the conditions. A bonus or an announcement does not replace them."
     },
     {
-     "q": "A customer service desk wants a target for handling time. Put the steps in a logical order.",
+     "q": "A customer service desk wants a target for the time it takes to handle a call. Put the steps in a logical order.",
      "kind": "order",
      "items": [
       "Measure today’s level over recent weeks",
       "Find the best weeks and what made them different",
-      "Agree a range with the team",
+      "Agree an upper and lower limit with the team",
       "Agree when to review it"
      ],
      "why": "First the starting point, then what has proved possible, then the target with the team, then check whether it works."
     },
     {
-     "q": "Match each term to what it does.",
+     "q": "A team agrees its goal as a range, for example 83 to 87% on time. Match each term to what it does.",
      "kind": "match",
      "pairs": [
       [
@@ -424,7 +424,7 @@ export default {
        "Gives the direction inside the range"
       ]
      ],
-     "why": "Each of the four has its own job. Keep the target and the trigger apart in particular."
+     "why": "Without a baseline you cannot tell if things improve. The range absorbs ordinary variation and the aim keeps the direction. The action line says when waiting is over; confuse it with the aim and you step in at every weak week."
     }
    ],
    "situation": {
@@ -586,7 +586,7 @@ export default {
      "why": "The approach is still unknown, so learn first. The old target looks safe, but it pulls attention to the number before anyone knows how."
     },
     {
-     "q": "According to Sitkin and colleagues, which organisation can best carry a stretch goal?",
+     "q": "A stretch goal lies so far above today’s level that you do not know how to reach it. According to researchers, which organisation can best carry such a goal?",
      "options": [
       "One that did well lately and has slack to spare",
       "One that is losing money and needs a quick turnaround",
@@ -622,31 +622,31 @@ export default {
    ],
    "practice": [
     {
-     "q": "Match each situation to the kind of goal that fits best.",
+     "q": "A manager wants to give four teams a goal, but not every kind fits everywhere. Match each situation to the kind of goal that fits best.",
      "kind": "match",
      "pairs": [
       [
-       "Known work, attention slipping",
-       "Performance goal"
+       "The team knows the work well, but attention is slipping",
+       "Performance goal (on the outcome)"
       ],
       [
-       "New task, approach unknown",
-       "Learning goal"
+       "The team gets a new task and does not know the approach",
+       "Learning goal (find ways)"
       ],
       [
-       "Spare reserves, room to experiment",
-       "Stretch goal"
+       "The team has time and people to spare for trying",
+       "Stretch goal (far above today)"
       ],
       [
-       "Work that depends on each other",
-       "Team goal"
+       "The members depend on each other for their work",
+       "Team goal (together)"
       ]
      ],
-     "why": "The kind of goal follows from the task and the circumstances, not from how ambitious the manager wants to sound."
+     "why": "With known work people know how, so a number on the outcome helps. With an unknown approach you must find it first. Reaching far above today needs room to miss. And people who depend on each other help less when each has a goal of their own."
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Which facts speak for supporting a stretch goal? Choose all correct answers.",
+     "q": "A manager wants to give a team a goal far above what it can do today, a stretch goal. Which facts speak for doing so? Select all that apply.",
      "kind": "all",
      "options": [
       "Two people can be freed one day a week",
@@ -809,15 +809,15 @@ export default {
    "said": "What you hear in projects: “Fine, ninety percent. By what method?”",
    "recall": [
     {
-     "q": "A team delivers 85% of the orders on time; the target is 95%. With most late orders the material reached the machine too late. What will still get customers their orders on time more often in three months?",
+     "q": "A team delivers 85% of orders on time; the target is 95%. With most late orders the material was not yet at the machine when work had already started. What still helps in three months?",
      "options": [
       "Put on an extra shift until the late orders are gone",
       "Keep giving priority to the orders that are nearly late",
       "Fine the suppliers when they deliver late",
-      "Start an order once its material is lying ready"
+      "Start an order only once its material is lying ready"
      ],
-     "answer": "Start an order once its material is lying ready",
-     "why": "This takes away what makes orders stand still, and it still works in three months. An extra shift helps to clear a backlog, but after that it comes back. Giving priority makes other orders late. And whether it goes wrong at the supplier or in your own warehouse, you do not know yet."
+     "answer": "Start an order only once its material is lying ready",
+     "why": "The order then does not sit half done, waiting, and that still works in three months. An extra shift clears a backlog, but it comes back. Giving priority makes other orders late. Why the material is late, at the supplier or in your own warehouse, you find out next."
     },
     {
      "q": "Monthly on-time delivery is stable: it varies around 88% with no trend and no change in method. The target is set at exactly 88%. Over the next 12 months, about how many months do you expect below the target?",
@@ -853,23 +853,23 @@ export default {
    ],
    "practice": [
     {
-     "q": "Match each response to a target with Joiner’s name for it.",
+     "q": "Quality expert Joiner says an organisation can respond to a target in three ways: improve the work, distort the work or distort the figures. Which is each case?",
      "kind": "match",
      "pairs": [
       [
        "A new material check before the start",
-       "Improving the system"
+       "Improving the work"
       ],
       [
        "Pushing hard jobs into next month",
-       "Distorting the system"
+       "Distorting the work to fit the figure"
       ],
       [
        "Counting late orders differently",
-       "Distorting the data"
+       "Distorting the figures"
       ]
      ],
-     "why": "Only the first changes the work in a way that really improves the result."
+     "why": "A material check makes the work itself better. Pushing jobs on changes what happens when, to save the figure, not the performance. Counting differently only changes what is on paper."
     },
     {
      "lintOk": "select-all: the absolute word is in a right answer, there is no single key",
@@ -890,15 +890,15 @@ export default {
      "why": "Ordinary variation belongs to real work, and a tested new way of working is improvement. The other three change the number without improving the work."
     },
     {
-     "q": "A client asks for a target for next year. Put your questions in a logical order.",
+     "q": "A client asks you to pick next year’s number for their scrap rate. First you ask four questions. Put them in a logical order.",
      "kind": "order",
      "items": [
-      "Is the process stable, and at what level?",
-      "What is in the hands of the people who get the target?",
-      "By what method will it get better?",
-      "Which level fits the effect of that method?"
+      "Does the figure just vary around a steady level, and which one?",
+      "Who controls what determines that figure?",
+      "By what method can those people improve it?",
+      "Which number fits what that method delivers?"
      ],
-     "why": "First know what the system does now, then who can influence it, then how, and only then the number."
+     "why": "First know what the process does now, then who can influence it, then by what method those people can improve it. Only then can you pick a number that fits that method; a number chosen first is a wish."
     }
    ],
    "situation": {
@@ -1062,7 +1062,7 @@ export default {
      "why": "It links the team’s own work to the plant result. Knowing the plant goal is a start, but it does not say what this team adds."
     },
     {
-     "q": "Match each name to its short description.",
+     "q": "Four methods link a company’s goal to the work on the floor. Match each name to what you see of it.",
      "kind": "match",
      "pairs": [
       [
@@ -1082,20 +1082,20 @@ export default {
        "A top goal or two and a scoreboard"
       ]
      ],
-     "why": "The names differ, but each links a goal to work closer to the floor."
+     "why": "The difference is in what you see: with MBO each manager has goals of their own, OGSM fits it all on one page, OKR puts countable results under a goal, and 4DX keeps to very few goals with a visible score."
     },
     {
-     "q": "A team goal gets better every month, but nobody can say what it does for the plant goal. What is the best next step?",
+     "q": "A team’s figure gets better every month, but nobody can say what it does for the whole plant’s goal. What is the best next step?",
      "kind": "best",
      "options": [
       "Keep the goal, since a rising number motivates the team",
-      "Trace the link upwards, and change the goal if there is none",
+      "Check how it affects the plant goal, and if it does not, change it",
       "Add the plant goal to the team board next to their number",
       "Raise the team goal so that its effect shows up more clearly"
      ],
-     "answer": "Trace the link upwards, and change the goal if there is none",
+     "answer": "Check how it affects the plant goal, and if it does not, change it",
      "close": "Add the plant goal to the team board next to their number",
-     "why": "A goal that cannot be traced upwards may cost effort and help nothing. Showing both numbers side by side does not create a link."
+     "why": "A figure that does not act on the goal above may cost effort and help nothing. So find the link, and change the goal if there is none. Putting two figures side by side on a board does not create a link."
     }
    ],
    "practice": [
@@ -1285,7 +1285,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Why does “every team minus 20%” usually fail as a way to cascade a scrap goal?",
+     "q": "A plant wants 20% less scrap. So every team gets “20% less scrap” as its own goal too. Why does that usually fail?",
      "options": [
       "Percentages are too hard for operators to follow each week",
       "The scrap does not come from all teams in equal measure",
@@ -1297,7 +1297,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "A team leader has six goals from the cascade. What is the best advice?",
+     "q": "The plant’s goals have been broken down step by step to the teams, and one team leader ends up with six. What is the best advice?",
      "kind": "best",
      "options": [
       "Keep the six, but review them two at a time in the weekly meeting",
@@ -1345,7 +1345,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Which belong in a well-written team goal from a cascade? Choose all correct answers.",
+     "q": "A plant goal has been translated into a goal for one team. What belongs in that team goal? Select all that apply.",
      "kind": "all",
      "options": [
       "The bonus of the plant manager",
@@ -1362,12 +1362,12 @@ export default {
      "why": "A start, an end, a date and an owner make it workable. Bonuses and equal percentages add nothing to that."
     },
     {
-     "q": "Put the steps of one cascade step in a logical order.",
+     "q": "The plant has a goal to cut scrap. Together with one team you turn it into a team goal. Put the steps in a logical order.",
      "kind": "order",
      "items": [
       "Find where the plant figure comes from",
       "Mark what this team controls",
-      "Agree one or two goals and their means",
+      "Agree one or two goals and how the team will reach them",
       "Add up whether the goal above is met"
      ],
      "why": "First the source of the problem, then the team’s grip on it, then the goal, then the test of the whole."
@@ -1547,12 +1547,12 @@ export default {
      "why": "This back and forth (catchball) is there to hear this now, and not in December. So something changes: the means or the target, and people can see it. Trying for a quarter first sounds reasonable, but the department has already said it cannot be done with these people."
     },
     {
-     "q": "A plant has fifteen breakthrough objectives for next year. What is the most likely result?",
+     "q": "A breakthrough objective calls for a real change in how work is done this year. A plant picks fifteen for next year. What is the most likely result?",
      "options": [
       "The departments find an objective they feel responsible for",
       "Attention spreads so thin that few of them really change",
       "The plant improves faster because more topics are covered",
-      "The X-matrix becomes the main report for the group board"
+      "The overview of objectives and owners becomes the board’s main report"
      ],
      "answer": "Attention spreads so thin that few of them really change",
      "why": "A breakthrough takes people, time and attention from the leaders. With fifteen at once each goal gets a little, and at the end of the year you have started everything and finished nothing. Better to pick a few."
@@ -1560,7 +1560,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "A bottling plant wants 10% more output. Match each of its means to the objective it becomes one level down.",
+     "q": "A bottling plant wants 10% more output and picks three ways to get there. Each way becomes an objective for the team below. Which team objective goes with which way?",
      "kind": "match",
      "pairs": [
       [
@@ -1579,7 +1579,7 @@ export default {
      "why": "What the level above means to do becomes what the level below has to achieve."
     },
     {
-     "q": "Put one round of catchball in order.",
+     "q": "In the Japanese method hoshin kanri an objective goes back and forth between two levels until both agree (catchball). Put one round in order.",
      "kind": "order",
      "items": [
       "A draft objective goes down",
@@ -1591,20 +1591,20 @@ export default {
     },
     {
      "lintOk": "select-all: the absolute word is in a right answer, there is no single key",
-     "q": "Which signs show hoshin has gone hollow? Choose all correct answers.",
+     "q": "Hoshin kanri shares yearly goals over departments, back and forth (catchball), with an overview of goals and owners (the X-matrix). Which signs show it has become an empty form? Select all that apply.",
      "kind": "all",
      "options": [
       "The monthly check leads to a changed plan",
       "The X-matrix is never opened after January",
       "A department states what it cannot do",
-      "The answer to catchball was fixed beforehand",
-      "There are fifteen breakthroughs",
+      "What the department answers was fixed beforehand",
+      "There are fifteen big yearly goals at once",
       "The X-matrix links the objectives to owners"
      ],
      "answers": [
       "The X-matrix is never opened after January",
-      "The answer to catchball was fixed beforehand",
-      "There are fifteen breakthroughs"
+      "What the department answers was fixed beforehand",
+      "There are fifteen big yearly goals at once"
      ],
      "why": "A stated limit, a changed plan and a named owner are the method working. The other three leave it on paper."
     }
@@ -1658,7 +1658,7 @@ export default {
    "pre": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "A meta-analysis of management by objectives found larger productivity gains under one condition. Which?",
+     "q": "Researchers compared 70 studies of managing by objectives (MBO). Under which condition were the productivity gains clearly larger?",
      "options": [
       "Goals were linked to a yearly bonus per manager",
       "Top management was strongly committed to the approach",
@@ -1775,21 +1775,21 @@ export default {
      "why": "Neither side can give up its own number alone. The level above can order the goals or set a floor."
     },
     {
-     "q": "A client says: “Research proves cascading works, 68 out of 70.” What is the best reply?",
+     "q": "A client says: “Research proves that breaking goals down to teams works, 68 out of 70 studies.” Those studies were about managing by objectives (MBO). What is the best reply?",
      "kind": "best",
      "options": [
       "“That settles it, so we can roll the cascade out this month.”",
-      "“MBO studies; gains were larger with a committed top.”",
+      "“It was MBO; gains were larger where the top was committed.”",
       "“That research is rather old, so we can simply ignore its result.”",
       "“Deming showed that goals do harm, so drop the cascade.”"
      ],
-     "answer": "“MBO studies; gains were larger with a committed top.”",
+     "answer": "“It was MBO; gains were larger where the top was committed.”",
      "close": "“That research is rather old, so we can simply ignore its result.”",
      "why": "It says what was studied and what went with larger gains, without claiming cause. Age is a fair caution, but no reason to throw the finding away."
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Which is the best question to ask before cascading a group target?",
+     "q": "Head office gives a target that must be broken down step by step to the teams. What is the best question to ask first?",
      "kind": "best",
      "options": [
       "Which template shall we use so the pages look alike?",
@@ -1804,7 +1804,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Which signs suggest a cascade has removed ownership? Choose all correct answers.",
+     "q": "Company goals have been broken down step by step to the teams. Which signs suggest the teams no longer see them as their own? Select all that apply.",
      "kind": "all",
      "options": [
       "A team asks for help to close a gap",
@@ -1821,32 +1821,32 @@ export default {
      "why": "Asking for help and proposing a better measure are what owners do."
     },
     {
-     "q": "Match each claim about the MBO meta-analysis to how you should treat it.",
+     "q": "A review of 70 studies on managing by goals (MBO): 68 found productivity gains, more where top management was committed. A colleague says three things. How do you treat each?",
      "kind": "match",
      "pairs": [
       [
-       "Most pooled studies showed gains",
+       "“Most studies showed gains”",
        "Reported finding"
       ],
       [
-       "Commitment causes the larger gains",
+       "“Top commitment causes the larger gains”",
        "Not proven by a link alone"
       ],
       [
-       "OKR therefore works",
+       "“So OKR, a newer goal method, works”",
        "Not what was studied"
       ]
      ],
      "why": "Keep the finding, the explanation and the leap to another method apart."
     },
     {
-     "q": "Put the steps for a group target that is “not for discussion” in order.",
+     "q": "Group head office imposes a target on a plant that is “not for discussion”. You are going to translate it with the teams. Put the steps in order.",
      "kind": "order",
      "items": [
       "Say which part is fixed and which is open",
-      "Check it against neighbouring departments’ goals",
-      "Run catchball on the means",
-      "Report any gap upwards with options"
+      "Set what is open against neighbouring departments’ goals",
+      "Go back and forth on means to resolve the clashes",
+      "Report upwards what still cannot be done, with options"
      ],
      "why": "First be honest about the room there is, then look for clashes, then work on the means, and bring back what does not fit."
     }
@@ -1988,7 +1988,7 @@ export default {
    "said": "What you hear in projects: “We have an OGSM. Which of these lines did you actually choose?”",
    "recall": [
     {
-     "q": "Which question does the S of OGSM answer?",
+     "q": "OGSM is a year plan on one page with four parts, one per letter. Which question does the part S answer?",
      "options": [
       "How will we know that we got there?",
       "Which way do we choose to get there?",
@@ -2000,7 +2000,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Which line works best as the Objective of a plant’s page?",
+     "q": "A year plan on one page starts with the Objective: where the plant wants to go, in words. Which line is best for it?",
      "kind": "best",
      "options": [
       "Deliver 92% of orders on the promised day in December",
@@ -2014,7 +2014,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Which line is a Strategy in the OGSM sense?",
+     "q": "On a year plan on one page (OGSM), a Strategy is a chosen route: you do this and not something else. Which line is one?",
      "options": [
       "Make sure that we deliver good quality to our customers",
       "Raise orders on time from 82% to 92% by next December",
@@ -2025,7 +2025,7 @@ export default {
      "why": "It picks one route over another that a sensible firm could also take."
     },
     {
-     "q": "Match each part of the page to what it holds.",
+     "q": "A year plan on one page (OGSM) has four parts. Match each part to what it holds.",
      "kind": "match",
      "pairs": [
       [
@@ -2051,7 +2051,7 @@ export default {
    "practice": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Which lines could stand under Goals? Choose all correct answers.",
+     "q": "On a year plan on one page, “Goals” holds the figures that show whether the aim was reached. Which lines could stand there? Select all that apply.",
      "kind": "all",
      "options": [
       "Scrap from 5% to 3% of parts by December",
@@ -2068,24 +2068,24 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "A page lists “work safely” as a Strategy. Why does the authors’ test reject it?",
+     "q": "A year plan lists “work safely” among its chosen routes (Strategies). The authors test each route for a real choice. Why does this one fail?",
      "options": [
       "It has no number, so it cannot be put on the page",
       "Nobody would pick the opposite, so it chooses nothing",
-      "Safety is a daily KPI, so it does not belong on the page",
+      "Safety is tracked daily, so it does not belong on the page",
       "It is too short to tell the operators what they must do"
      ],
      "answer": "Nobody would pick the opposite, so it chooses nothing",
-     "why": "Strategies need no number. They need a real alternative."
+     "why": "A route picks one thing over another. No sensible firm chooses “work unsafely”, so there is nothing to choose. A route needs no number, and safety may well be on the page if a choice comes with it."
     },
     {
-     "q": "Put these lines in the order of the page: O, G, S, M.",
+     "q": "OGSM is a year plan on one page: first the aim in words (O), then the figures (G), the chosen routes (S) and the actions (M). Put the lines in that order.",
      "kind": "order",
      "items": [
       "Be the supplier customers trust",
       "Orders on time from 82% to 92% by December",
       "Stabilise two machines before buying a third",
-      "Maintenance lead: tackle the top fault by March"
+      "Maintenance lead tackles the biggest fault before March"
      ],
      "why": "Direction, proof, route, then who acts."
     }
@@ -2134,11 +2134,11 @@ export default {
    "title": "Filling in an OGSM with a client",
    "pre": [
     {
-     "q": "A team starts its OGSM by listing all current projects and adding them up. What is the main risk?",
+     "q": "A team is making a year plan on one page and starts by listing all its current projects. What is the main risk?",
      "options": [
       "The page will have too little text to be understood",
       "The plan describes current work instead of the aim",
-      "The team will set its Goals far too high to reach",
+      "The team will set its goals far too high to reach",
       "The projects cannot be given a budget on one page"
      ],
      "answer": "The plan describes current work instead of the aim",
@@ -2238,20 +2238,20 @@ export default {
    "recall": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "The Objective reads “a plant where people want to work”. What is the best way to find its Goals?",
+     "q": "A year plan states its aim in words: “a plant where people want to work”. What is the best way to find figures for it?",
      "kind": "best",
      "options": [
-      "Copy the Goals that another plant in the group has written",
+      "Copy the figures that another plant in the group has chosen",
       "List the running projects and count how many are finished",
       "Ask how you would see it, then choose a few dated figures",
       "Leave it in words, since a wish like this cannot be counted"
      ],
      "answer": "Ask how you would see it, then choose a few dated figures",
-     "close": "Copy the Goals that another plant in the group has written",
+     "close": "Copy the figures that another plant in the group has chosen",
      "why": "Staff leaving and absence are possible signs. Another plant’s figures may answer another aim."
     },
     {
-     "q": "A team has nine good Strategies and wants them all. What is the best next step?",
+     "q": "A year plan on one page picks the routes to a goal (Strategies). A team has thought of nine good ones and wants them all. What is the best next step?",
      "kind": "best",
      "options": [
       "Keep the nine, with a smaller budget per Strategy",
@@ -2265,7 +2265,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Strategy: “prevent repeat faults”. Which dashboard number tells you soonest whether it works?",
+     "q": "A year plan has chosen the route “prevent repeat faults”. Which figure tells you soonest whether that route works?",
      "options": [
       "Yearly complaints from customers",
       "Faults that return within a week",
@@ -2276,35 +2276,35 @@ export default {
      "why": "It sits close to the Strategy and moves early. Meetings and spend show activity, not effect."
     },
     {
-     "q": "All actions under a Strategy are done, but its number has not moved. What is the best response?",
+     "q": "A year plan lists a few actions under a chosen route. All are done, but the figure for that route has not moved. What is the best response?",
      "kind": "best",
      "options": [
-      "Report the Strategy as completed, since the list is done",
+      "Report the route as completed, since the list is done",
       "Add more actions of the same kind to push harder",
-      "Ask why, and then change the actions or the Strategy",
+      "Ask why, and then change the actions or the route",
       "Replace the number with one that did move this month"
      ],
-     "answer": "Ask why, and then change the actions or the Strategy",
+     "answer": "Ask why, and then change the actions or the route",
      "close": "Add more actions of the same kind to push harder",
      "why": "Done actions without an effect are information about the route. More of the same assumes the route is right."
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "How does a plant page connect to a maintenance page?",
+     "q": "A plant has its year plan on one page, with chosen routes. The maintenance department makes a page like it too. How does it connect to the plant’s page?",
      "options": [
-      "Maintenance copies the plant Objective and Goals word for word",
+      "Maintenance copies the plant’s goals word for word",
       "Maintenance turns a route chosen by the plant into its own aim",
       "Maintenance writes its page first and the plant adds it up",
       "The two pages stay separate and meet in the yearly budget"
      ],
      "answer": "Maintenance turns a route chosen by the plant into its own aim",
-     "why": "The route chosen above becomes the aim below, with its own Goals and Strategies."
+     "why": "The route the plant chose becomes the aim for maintenance, with its own figures and routes. So maintenance works on what the plant needs. Copying gives maintenance nothing of its own, and adding up pages only works once a link exists."
     }
    ],
    "practice": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Which belong to a Goal that is ready to use? Choose all correct answers.",
+     "q": "A year plan on one page holds numerical goals (Goals). What must be stated with such a goal before you can use it? Select all that apply.",
      "kind": "all",
      "options": [
       "The last meeting’s minutes",
@@ -2322,7 +2322,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Which is the clearest entry for a “no” list?",
+     "q": "A year plan also names what the firm deliberately will not do this year, the “no” list. Which entry is clearest?",
      "options": [
       "We will not waste money this year",
       "We will not add a night shift this year",
@@ -2333,7 +2333,7 @@ export default {
      "why": "It rules out a route someone might well have proposed."
     },
     {
-     "q": "Match each line of a warehouse page to the part of the page it belongs to.",
+     "q": "A warehouse puts its year plan on one page with four parts: Objective (aim in words), Goals (figures), Strategies (routes) and Measures (actions and tracking). Where does each line belong?",
      "kind": "match",
      "pairs": [
       [
@@ -2400,14 +2400,14 @@ export default {
    "title": "Does an OGSM fit here?",
    "pre": [
     {
-     "q": "A team has one stubborn fault and nobody knows the cause. Which page helps most to start?",
+     "q": "A team has one stubborn fault and nobody knows the cause. You pick a sheet to start with. Which helps most?",
      "options": [
-      "An OGSM, to set the direction for the team’s year",
-      "A strategy map, to link the aims of the firm",
-      "An A3, to work through that one problem in steps",
-      "A KPI board, to show the daily fault count"
+      "An OGSM (year plan), to set the direction for the team’s year",
+      "A strategy map, a diagram that links the firm’s aims together",
+      "An A3, a single sheet to work through that one problem in steps",
+      "A KPI board, to show the daily number of faults"
      ],
-     "answer": "An A3, to work through that one problem in steps",
+     "answer": "An A3, a single sheet to work through that one problem in steps",
      "why": "With an unknown cause, the first job is to find it. A plan of strategies would be guessing."
     }
    ],
@@ -2492,20 +2492,20 @@ export default {
    "said": "What you hear in projects: “Which question are you stuck on? That decides which page we use.”",
    "recall": [
     {
-     "q": "Managers argue whether staff training really leads to fewer complaints. Which page fits the argument best?",
+     "q": "Managers disagree on whether staff training really leads to fewer complaints. Which sheet is best for finding out?",
      "kind": "best",
      "options": [
       "An action plan, so the training gets a date and a name",
-      "A strategy map, to draw and test the assumed links",
-      "An OGSM, with both views listed as separate Strategies",
+      "A strategy map, a diagram of what leads to what, to test",
+      "An OGSM (year plan), with both views as separate routes",
       "A KPI board, to show the training hours weekly"
      ],
-     "answer": "A strategy map, to draw and test the assumed links",
-     "close": "An OGSM, with both views listed as separate Strategies",
+     "answer": "A strategy map, a diagram of what leads to what, to test",
+     "close": "An OGSM (year plan), with both views as separate routes",
      "why": "The open question is cause and effect. Listing both views on a plan leaves the argument where it was."
     },
     {
-     "q": "A department of 50 asks for an OGSM. Its real trouble is one defect that keeps returning. What is the best advice?",
+     "q": "A department of 50 asks for an OGSM, a year plan on one page. Its real trouble is one defect that keeps returning. What is the best advice?",
      "kind": "best",
      "options": [
       "“With 50 people an OGSM is the right size, so let’s fill it in.”",
@@ -2518,72 +2518,72 @@ export default {
      "why": "The kind of question picks the page. Headcount alone does not."
     },
     {
-     "q": "A page has clear Goals and actions, but the team had no say and thinks the Goals are absurd. Which condition from goal-setting research is missing?",
+     "q": "A year plan has clear numerical goals and actions, but the team had no say and thinks the goals are absurd. Which condition for a goal to work is missing?",
      "options": [
-      "Specific wording of the Goals",
-      "Acceptance of the Goal by the team",
+      "Specific wording of the goals",
+      "Acceptance of the goal by the team",
       "A deadline for the actions",
       "A second number on the dashboard"
      ],
-     "answer": "Acceptance of the Goal by the team",
+     "answer": "Acceptance of the goal by the team",
      "why": "Difficult goals help when people are committed to them. A clear number that nobody accepts does not give that."
     },
     {
-     "q": "A packing department chose “pack right the first time” as Strategy 2. Which figure belongs on its page?",
+     "q": "A packing department chose “pack right the first time” as a route in its year plan. Which figure belongs with that route on the page?",
      "options": [
       "The safety and quality figures the team already tracks",
-      "The count of damaged boxes Strategy 2 aims to bring down",
+      "The count of damaged boxes this route aims to bring down",
       "The figures that head office has ever asked this team for",
       "Whichever figure has looked the best over the last quarter"
      ],
-     "answer": "The count of damaged boxes Strategy 2 aims to bring down",
+     "answer": "The count of damaged boxes this route aims to bring down",
      "why": "The page shows the change you chose. Routine figures stay on their boards."
     }
    ],
    "practice": [
     {
-     "q": "Match each client question to the page to start with.",
+     "q": "A client comes with a question and you pick the sheet to start with. Match each question to the sheet that fits.",
      "kind": "match",
      "pairs": [
       [
        "“What do we go for next year?”",
-       "OGSM"
+       "OGSM (year plan on one page)"
       ],
       [
        "“Does skill really drive our margin?”",
-       "Strategy map"
+       "Strategy map (what leads to what)"
       ],
       [
        "“Why does this seal keep failing?”",
-       "A3"
+       "A3 (work out one problem)"
       ],
       [
        "“Do all departments’ priorities line up?”",
-       "X-matrix"
+       "X-matrix (goals across departments)"
       ]
      ],
      "why": "Direction, cause between aims, one problem, and alignment across departments."
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Which observations support a Goal, going by goal-setting research? Choose all correct answers.",
+     "q": "A team gets a hard numerical goal. Which things that you observe make it more likely to work, according to research? Select all that apply.",
      "kind": "all",
      "options": [
-      "The team was heard before the Goal was set",
-      "There are as many Goals as Strategies",
+      "The team was heard before the goal was set",
+      "There are as many goals as ways to reach them",
       "The crew has the tools and training for it",
       "The page is printed in the official house colours",
       "A weekly figure shows them how far they are"
      ],
      "answers": [
-      "The team was heard before the Goal was set",
+      "The team was heard before the goal was set",
       "The crew has the tools and training for it",
       "A weekly figure shows them how far they are"
      ],
      "why": "Commitment, ability and feedback come from the research. Layout and equal counts do not."
     },
     {
-     "q": "A Strategy asks a team to use a method that is new to everyone. What is the best first Goal?",
+     "q": "A year plan picks a route that asks a team to use a method that is new to everyone. What is the best first numerical goal?",
      "kind": "best",
      "options": [
       "A hard output figure from the first week on",
@@ -2593,7 +2593,7 @@ export default {
      ],
      "answer": "Find out by June which way of working works",
      "close": "No goal until the method is fully known",
-     "why": "As in level 3 of the first topic, a learning goal suits a new task. It still has a date and a result you can check."
+     "why": "For a new task a goal to learn helps more than a goal on the outcome. It still has a date and a result you can check. An experienced team’s figure assumes a method this team does not have yet."
     }
    ],
    "situation": {
@@ -2640,12 +2640,12 @@ export default {
    "title": "Where a one-pager fails",
    "pre": [
     {
-     "q": "A consultant writes a client’s OGSM alone and it looks excellent. What is the biggest risk?",
+     "q": "A consultant writes a client’s year plan on one page on their own, and it looks excellent. What is the biggest risk?",
      "options": [
       "The page is too short for head office to approve",
       "The people who must act do not treat it as theirs",
       "The page will be judged on layout instead of content",
-      "The Objective will use different words than usual"
+      "The aim in words sounds different from what people are used to"
      ],
      "answer": "The people who must act do not treat it as theirs",
      "why": "Goals work better when people are committed to them. A page handed over gives little reason to be."
@@ -2745,7 +2745,7 @@ export default {
    "said": "What you hear in projects: “Which figure would make you change this page, and who would say so?”",
    "recall": [
     {
-     "q": "A page says Strategy: “roll out 5S training”. What is the best question?",
+     "q": "A year plan lists, among the routes the firm chose (Strategies), “roll out 5S training”, a course on keeping a tidy workplace. What is the best question?",
      "kind": "best",
      "options": [
       "“How many people will attend the training this year?”",
@@ -2759,32 +2759,32 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Every Goal on a page is owned by “the management team”. What is the best advice?",
+     "q": "On a year plan on one page, every goal has “the management team” as its owner. What is the best advice?",
      "kind": "best",
      "options": [
-      "Agree with them who takes each Goal and has room to act",
+      "Agree with them who takes each goal and has room to act",
       "Leave it, since managers are jointly responsible anyway",
-      "Give all Goals to the quality manager, who keeps the page",
-      "Add a column showing which meeting will discuss each Goal"
+      "Give all goals to the quality manager, who keeps the page",
+      "Add a column showing which meeting will discuss each goal"
      ],
-     "answer": "Agree with them who takes each Goal and has room to act",
-     "close": "Add a column showing which meeting will discuss each Goal",
-     "why": "A meeting discusses but does not act. A keeper of the page usually cannot move the Goals."
+     "answer": "Agree with them who takes each goal and has room to act",
+     "close": "Add a column showing which meeting will discuss each goal",
+     "why": "With one name you know who acts when the number falls behind, provided that person is allowed to act. A meeting discusses but does not act, and a keeper of the page usually cannot move the goals."
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "All figures on a dashboard have been green for months while customers complain more. What should you check first?",
+     "q": "A company’s figure overview has been all green for months while customers complain more. What do you check first?",
      "options": [
       "Whether a red figure can be reported without being blamed",
       "Whether the targets were set too low at the start",
       "Whether customers now expect more than they did before",
-      "Whether the Objective can be worded in a more inspiring way"
+      "Whether the aim in words can be made more inspiring"
      ],
      "answer": "Whether a red figure can be reported without being blamed",
      "why": "Constant green beside a worsening result suggests the figures or the reporting. Fear of blame is one possible cause to rule out."
     },
     {
-     "q": "A client says: “OGSM is proven, big firms all use it.” What is the best reply?",
+     "q": "OGSM is a year plan on one page. A client says: “It is proven, big firms all use it.” What is the best reply?",
      "kind": "best",
      "options": [
       "“Agreed, so we can safely expect better results this year.”",
@@ -2798,7 +2798,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "A plant page has been on the wall for a year. Which question tests best whether it can still steer?",
+     "q": "A plant’s year plan has been on the wall for a year. Which question best tests whether it still steers decisions?",
      "kind": "best",
      "options": [
       "“Do the boxes on the page have some text in them?”",
@@ -2814,7 +2814,7 @@ export default {
    "practice": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Which lines are activities posing as Strategies? Choose all correct answers.",
+     "q": "In a year plan, routes should be choices: this and not that. Which lines are just activities written down as routes? Select all that apply.",
      "kind": "all",
      "options": [
       "Introduce the new planning software",
@@ -2832,7 +2832,7 @@ export default {
     },
     {
      "lintOk": "select-all, no single key: the absolute word is in a right answer; the other options are plausible ideas",
-     "q": "Which signs show a page has become a poster? Choose all correct answers.",
+     "q": "A team has put its year plan on one page. Which signs show that the page has become a poster that no longer steers anything? Select all that apply.",
      "kind": "all",
      "options": [
       "A figure turned red last week",
@@ -2849,13 +2849,13 @@ export default {
      "why": "A red figure and a request to drop an action show the page is in use."
     },
     {
-     "q": "Put your work on a client’s weak page in a sensible order.",
+     "q": "A client has a year plan on one page that is full of loose activities and steers nothing. You help to improve it. Put the steps in a sensible order.",
      "kind": "order",
      "items": [
       "Ask what the writers meant to change",
       "Turn activities back into chosen routes",
       "Agree an owner for each line with them",
-      "Fix when the figures are reviewed"
+      "Fix when those owners review the figures"
      ],
      "why": "Intent first, then the choice, then who carries it, then how it is followed."
     }
@@ -3008,7 +3008,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "A key result reads “introduce 5S in the warehouse”. What is the best improvement?",
+     "q": "Under a goal, the measurable result reads “introduce 5S in the warehouse”, a method for a tidy workplace. What is the best improvement?",
      "kind": "best",
      "options": [
       "Add a date by which the 5S training must be complete",
@@ -3021,7 +3021,7 @@ export default {
      "why": "It names what should be different for the work. An audit score shows that 5S is followed, not that it helps."
     },
     {
-     "q": "Why do many organisations set OKRs for a quarter rather than only for a year?",
+     "q": "An OKR is a goal in words with a few measurable results. Why do many organisations set them for a quarter rather than only for a year?",
      "options": [
       "So that the key results are small enough to finish in one go",
       "Because an improvement ought to be done within three months",
@@ -3084,7 +3084,7 @@ export default {
      "why": "A direction in words, a measured outcome, and something you do to get there."
     },
     {
-     "q": "Put these in the order in which they appeared.",
+     "q": "Goals with measurable results (OKRs) have a history: Drucker, Intel, Google and a book. Put these events in the order in which they happened.",
      "kind": "order",
      "items": [
       "Drucker writes about management by objectives",
@@ -3254,11 +3254,11 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "What is the weekly check-in on OKRs mainly for?",
+     "q": "A team has quarterly goals with measurable results and holds a short weekly check-in. What is that check-in mainly for?",
      "hint": "Think of how it differs from a report to the boss.",
      "options": [
       "Reporting to the managers which tasks have been ticked off",
-      "Giving the key results a score while they are still fresh",
+      "Giving the results a final score while they are fresh",
       "Steering: checking the figures and changing course in time",
       "Adding new objectives when the team finds spare hours"
      ],
@@ -3266,7 +3266,7 @@ export default {
      "why": "It is the moment to steer. A list of ticked tasks says nothing about the figures."
     },
     {
-     "q": "A team scores 0.4 on a key result. What is the best thing to do with that score?",
+     "q": "At the end of the quarter a team scores each measurable result from 0 to 1. One result gets 0.4. What is the best thing to do with that score?",
      "kind": "best",
      "options": [
       "Put it in the team members’ appraisals as a partial result",
@@ -3305,7 +3305,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Which belong in a weekly check-in? Choose all correct answers.",
+     "q": "A team with quarterly goals and measurable results holds a short check-in each week. What belongs in it? Select all that apply.",
      "kind": "all",
      "options": [
       "What the team tried last week",
@@ -3322,10 +3322,10 @@ export default {
      "why": "The check-in steers the work. Grading people and changing the objective weekly do not."
     },
     {
-     "q": "Put the life of one OKR set in order.",
+     "q": "A team sets a goal with measurable results for one quarter (an OKR). Put the steps in order from start to end.",
      "kind": "order",
      "items": [
-      "Find the level now",
+      "Measure where the figure stands now",
       "Agree the level to reach and a date",
       "Check in and adjust actions",
       "Score and talk about why"
@@ -3374,7 +3374,7 @@ export default {
    "pre": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "A key result is meant as a bold reach. What should the team agree beforehand?",
+     "q": "A team deliberately sets a goal far above what it can do today, to make itself look for new ways. What should the team agree beforehand?",
      "options": [
       "That the members must reach the full number",
       "That reaching only part of it can be a good outcome",
@@ -3467,7 +3467,7 @@ export default {
    "recall": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "A key result must be met because a customer contract depends on it. How is it best treated?",
+     "q": "A team has two kinds of quarterly goals: committed (must be met) and aspirational (reach far, partly met is fine). A customer contract depends on one result. How do you best treat it?",
      "kind": "best",
      "options": [
       "As aspirational, so the team feels free to try new things",
@@ -3480,7 +3480,7 @@ export default {
      "why": "A committed line is expected to be met in full. Accepting 0.7 turns it back into a reach."
     },
     {
-     "q": "A plant keeps its safety figures on the board and also writes OKRs. What is the best split?",
+     "q": "A plant tracks safety figures on the board (KPIs). It also writes OKRs: goals in words with measurable results. What is the best split between the two?",
      "kind": "best",
      "options": [
       "The figures move into the OKRs, so there is one list",
@@ -3518,7 +3518,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Match each situation to the way you would write the goal.",
+     "q": "A team sets quarterly goals. Some must be met (committed), some may reach far (aspirational), and ordinary work you watch with a standing figure. How do you write each case?",
      "kind": "match",
      "pairs": [
       [
@@ -3531,13 +3531,13 @@ export default {
       ],
       [
        "Daily deliveries that run well",
-       "Keep watching as a KPI"
+       "Watch with a standing figure (KPI)"
       ]
      ],
      "why": "A must is committed, a reach needs room, and steady work needs watching."
     },
     {
-     "q": "Which signs show that a committed key result is being treated as aspirational? Choose all correct answers.",
+     "q": "A result is “committed”: it must be met this quarter. Which signs say it is still being treated as an optional stretch? Select all that apply.",
      "kind": "all",
      "options": [
       "It was labelled before the quarter began",
@@ -3610,7 +3610,7 @@ export default {
    "title": "Linking OKRs to pay",
    "pre": [
     {
-     "q": "A company pays a bonus on the OKR score. What is the likeliest effect on next quarter’s key results?",
+     "q": "A firm gives teams measurable results to hit each quarter and pays a bonus on the score. What is the likeliest effect on what teams write down next quarter?",
      "options": [
       "People write bolder ones, hoping for a bigger bonus",
       "People write safer ones that they are sure to reach",
@@ -3721,7 +3721,7 @@ export default {
    "said": "What you hear in projects: “What would you write down if your bonus depended on it?”",
    "recall": [
     {
-     "q": "Why does removing the bonus not end all gaming of key results?",
+     "q": "A team sets quarterly goals with measurable results. After complaints about gaming the scores, management removes the bonus on them. Why does that not end all gaming?",
      "options": [
       "Because teams then hide their scores from management",
       "Because missing a goal stings without money too",
@@ -3732,7 +3732,7 @@ export default {
      "why": "Lab work found overstating near a missed goal with and without a reward. Pay is one pressure among several."
     },
     {
-     "q": "A manager says: “Then OKRs may never be mentioned in an appraisal talk.” What is the best reply?",
+     "q": "You advise against linking pay to the scores of quarterly goals. A manager says: “Then those goals may never be mentioned in an appraisal talk.” What is the best reply?",
      "kind": "best",
      "options": [
       "“Right, goals do not belong in that talk.”",
@@ -3745,7 +3745,7 @@ export default {
      "why": "What someone did and learned is relevant. The risk is the automatic link between score and money."
     },
     {
-     "q": "After the quarter you look at a team’s OKRs. Which is the best sign of OKR theatre?",
+     "q": "A team set goals with measurable results (OKRs) each quarter. You look back. What is the best sign that it was only done for show?",
      "kind": "best",
      "options": [
       "A key result ended at 0.5 and the team then openly discussed why",
@@ -3758,7 +3758,7 @@ export default {
      "why": "A goal written after the result steers nothing. The others show a set that is being used."
     },
     {
-     "q": "A site runs OKRs on four layers and teams call it paperwork. What is the best first move?",
+     "q": "A site runs goals with measurable results (OKRs) on four layers, from plant to employee. The teams call it paperwork. What is the best first move?",
      "kind": "best",
      "options": [
       "Add OKR coaches to the layers to improve how they are worded",
@@ -3772,7 +3772,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "What can you fairly say about the study by Microsoft researchers of OKRs in software teams?",
+     "q": "Microsoft researchers interviewed and surveyed software teams about their use of goals with measurable results (OKRs). What can you fairly conclude from it?",
      "options": [
       "It shows that teams using OKRs deliver more than other teams",
       "It describes practice and does not prove an OKR effect",
@@ -3786,7 +3786,7 @@ export default {
    "practice": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Which would you expect once OKR scores set bonuses? Choose all correct answers.",
+     "q": "A team gets a bonus that depends on the scores of its quarterly goals. What do you expect? Select all that apply.",
      "kind": "all",
      "options": [
       "Lower levels proposed at the start",
@@ -3803,7 +3803,7 @@ export default {
      "why": "Money on the score rewards a safe goal and a generous count. It gives no reason to share a miss."
     },
     {
-     "q": "Match each remark to what it tells you.",
+     "q": "A team works with quarterly goals. You hear three remarks. What does each remark tell you about how those goals are going?",
      "kind": "match",
      "pairs": [
       [
@@ -3815,14 +3815,14 @@ export default {
        "A ritual without steering"
       ],
       [
-       "“We stopped the second report to free an afternoon.”",
-       "The set is changing the work"
+       "“We stopped the second report, which freed an afternoon.”",
+       "The goals are changing the work"
       ]
      ],
      "why": "Listen for how the number was chosen and whether anything is done differently."
     },
     {
-     "q": "A client asks you to confirm that OKR is “scientifically proven”. What do you say?",
+     "q": "A client wants to start using goals with measurable results (OKRs) and asks you to confirm that the method is “scientifically proven”. What do you say?",
      "options": [
       "“Yes, because goal setting research covers the method.”",
       "“Parts rest on goal research; the whole is untested.”",
@@ -3968,7 +3968,7 @@ export default {
    "recall": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "A bakery starts 4DX. Which of these belongs to its whirlwind?",
+     "q": "4DX calls a team’s daily work the whirlwind. A bakery starts using it. Which of these belongs to its whirlwind?",
      "options": [
       "A fire that stops the whole bakery for a week or more",
       "Getting today’s orders baked and out of the door",
@@ -3980,7 +3980,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Which line is best written as a wildly important goal?",
+     "q": "4DX asks for a “wildly important goal”: the one goal above the rest, with a start, an end and a date. Which line is best written?",
      "kind": "best",
      "options": [
       "Deliver much better than we did last year",
@@ -4006,7 +4006,7 @@ export default {
      "why": "The lag says how it ended. The lead comes earlier and should both predict the lag and be within reach."
     },
     {
-     "q": "Match each of the four disciplines to what you would see in a team.",
+     "q": "4DX is a method with four disciplines for reaching one goal alongside daily work. Match each discipline to what you would see in a team.",
      "kind": "match",
      "pairs": [
       [
@@ -4032,12 +4032,12 @@ export default {
    "practice": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Which are things the daily whirlwind does? Choose all correct answers.",
+     "q": "The method 4DX calls a team’s daily work the whirlwind. What does that whirlwind do? Select all that apply.",
      "kind": "all",
      "options": [
       "It is a sign of poor leadership",
       "It asks for attention right now",
-      "It disappears once a WIG is set",
+      "It disappears once a top goal is set",
       "It keeps the business running",
       "It can push new work aside"
      ],
@@ -4049,7 +4049,7 @@ export default {
      "why": "The whirlwind stays. 4DX makes room for one improvement inside it."
     },
     {
-     "q": "A team wants five wildly important goals. What would the authors of 4DX say?",
+     "q": "4DX works with “wildly important goals” (WIGs): top goals that get priority next to daily work. A team wants five. What do the authors say?",
      "options": [
       "Five is fine with a scoreboard per goal",
       "Bring it down to two at the very most",
@@ -4060,13 +4060,13 @@ export default {
      "why": "Their rule is that no team works on more than two WIGs at the same time."
     },
     {
-     "q": "Put the four disciplines in the order of the book.",
+     "q": "4DX has four disciplines: habits with which a team reaches one goal. The book runs from choosing the goal to keeping it going. Put them in that order.",
      "kind": "order",
      "items": [
-      "Focus on the wildly important",
-      "Act on the lead measures",
-      "Keep a compelling scoreboard",
-      "Create a cadence of accountability"
+      "Focus on the most important goal",
+      "Work on the actions that predict that goal",
+      "Keep score on a board that motivates",
+      "Account to one another every week"
      ],
      "why": "Choose the goal, find what drives it, make the score visible, then keep the rhythm."
     }
@@ -4115,7 +4115,7 @@ export default {
    "title": "Running 4DX with one team",
    "pre": [
     {
-     "q": "A team starts 4DX. Its leader wants to announce the goal, the measures and the board in one email. What is the main risk?",
+     "q": "A team is starting 4DX: one goal, a few figures and a board. The leader wants to announce them all in one email. What is the main risk?",
      "options": [
       "The email will be too long to read on a phone",
       "The team treats it as the leader’s project, not theirs",
@@ -4203,7 +4203,7 @@ export default {
    "recall": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "A dispatch team hesitates between late trucks and slow paperwork. Which question helps it best to choose its WIG?",
+     "q": "A dispatch team may pick just one improvement goal and hesitates between late trucks and slow paperwork. Which question helps it best to choose?",
      "kind": "best",
      "options": [
       "“Which of those two jobs takes up most of our hours now?”",
@@ -4242,7 +4242,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "A member says in the session: “I will try to pay more attention to quality.” What is the best response?",
+     "q": "In a weekly meeting on an improvement goal everyone says what they will do that week. A member says: “I will try to pay more attention to quality.” What is the best response?",
      "kind": "best",
      "options": [
       "“Good, attention is what we need. Next person, please.”",
@@ -4258,7 +4258,7 @@ export default {
    "practice": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Which of these are one-off actions rather than lead measures? Choose all correct answers.",
+     "q": "A team looks for something to count each week that predicts its goal (a lead measure). Some suggestions are done just once. Which are those? Select all that apply.",
      "kind": "all",
      "options": [
       "Buy a second label scanner",
@@ -4275,7 +4275,7 @@ export default {
      "why": "They can be good promises for a week, but once done there is nothing left to follow."
     },
     {
-     "q": "Put the three steps of a weekly WIG session in order.",
+     "q": "A team holds a short weekly meeting on its one top goal, with a board of figures and a promise per person. Put the three steps in order.",
      "kind": "order",
      "items": [
       "Report on the promises of last week",
@@ -4285,7 +4285,7 @@ export default {
      "why": "First account, then review, then plan."
     },
     {
-     "q": "Halfway through the session someone raises a machine that broke this morning. What do you do?",
+     "q": "A team holds a twenty-minute weekly session on its one improvement goal. Halfway through, someone raises a machine that broke this morning. What do you do?",
      "options": [
       "Solve it now, since the whole team is present anyway",
       "Note it for the daily meeting and carry on",
@@ -4340,14 +4340,14 @@ export default {
    "title": "When 4DX fits",
    "pre": [
     {
-     "q": "A process has a recurring fault and nobody knows its cause. A manager proposes 4DX with two lead measures. What is the main problem?",
+     "q": "A process keeps making the same fault and nobody knows the cause. A manager still wants to start counting two weekly actions meant to prevent it. What is the main problem?",
      "options": [
       "A fault does not fit the form “from X to Y”",
-      "The actions that would predict it are still a guess",
-      "A fault belongs to maintenance and not to a WIG",
+      "Which actions would help is still a guess",
+      "A fault belongs to maintenance, not to a team goal",
       "The goal should first be split over several more teams"
      ],
-     "answer": "The actions that would predict it are still a guess",
+     "answer": "Which actions would help is still a guess",
      "why": "Without a known cause a lead measure is a guess. Find the cause first, for example with an A3."
     }
    ],
@@ -4436,7 +4436,7 @@ export default {
    "recall": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "You can help one of four teams start with 4DX. Which case suits the method best?",
+     "q": "4DX is a method in which a team takes fixed actions each week to reach one goal. You can help one of four teams with it. Which team does it suit best?",
      "kind": "best",
      "options": [
       "A service desk whose delays depend mostly on a supplier",
@@ -4449,20 +4449,20 @@ export default {
      "why": "Known drivers and control. The others lack control, a known method or a known cause."
     },
     {
-     "q": "A team already meets daily at its board. It adopts a WIG. What is the best set-up?",
+     "q": "A team already meets every day at its board. Now it picks one improvement goal that gets priority. What is the best set-up?",
      "kind": "best",
      "options": [
       "Replace the daily meeting with one long WIG session",
       "Add a short weekly slot for promises, with its own agenda",
-      "Discuss the WIG daily, whenever there is time left at the end",
+      "Discuss the goal daily, when there is time left at the end",
       "Start a second board with the same figures in another room"
      ],
      "answer": "Add a short weekly slot for promises, with its own agenda",
-     "close": "Discuss the WIG daily, whenever there is time left at the end",
+     "close": "Discuss the goal daily, when there is time left at the end",
      "why": "Time “left at the end” rarely exists. A fixed, separate slot protects the WIG without a second system."
     },
     {
-     "q": "What can you fairly say about research and a 4DX scoreboard?",
+     "q": "4DX puts the team’s score on a scoreboard. A client asks what research says about it. What can you fairly say?",
      "options": [
       "Many experiments have shown that 4DX scoreboards raise results",
       "Noting progress helps; 4DX as a whole lacks a controlled test",
@@ -4473,7 +4473,7 @@ export default {
      "why": "The findings are about monitoring, goals and feedback in general. Some feedback even lowers performance."
     },
     {
-     "q": "A lead measure is at target for weeks, the lag measure has not moved. What do you check first?",
+     "q": "A team counts each week how often it does a fixed check (the lead measure). The count has been on target for weeks, but complaints (the lag measure) are not falling. What do you look into first?",
      "options": [
       "Whether the target for the action should be set higher",
       "Whether the action is done properly and drives the result",
@@ -4486,7 +4486,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Which signs argue against starting 4DX for this goal now? Choose all correct answers.",
+     "q": "4DX works with weekly actions that the team already knows bring the goal closer. A team wants to use it now for its goal. What argues against it? Select all that apply.",
      "kind": "all",
      "options": [
       "The team already meets daily",
@@ -4503,30 +4503,30 @@ export default {
      "why": "A daily meeting and a clear goal help rather than hinder."
     },
     {
-     "q": "Match each situation to where the WIG work should go.",
+     "q": "You introduce 4DX, a method with a weekly slot for one improvement goal. Each team’s situation differs. What fits which situation?",
      "kind": "match",
      "pairs": [
       [
-       "Daily meeting follows the goal well",
-       "Add just the weekly promise"
+       "The daily meeting already follows the goal well",
+       "Add just a weekly promise"
       ],
       [
-       "Plant breakthrough on lead time",
-       "Make the WIG the team’s share"
+       "As its big leap the plant wants a much shorter lead time",
+       "Each team takes its share as its own goal"
       ],
       [
-       "Leaders write all goals for every crew",
-       "Set the highest, veto when needed"
+       "So far leaders write every goal for every crew",
+       "Leaders set the top goal, crews the rest; leaders may reject it"
       ],
       [
-       "Morning stand-up always overruns",
-       "Give the improvement its own slot"
+       "The morning meeting keeps running over",
+       "A weekly slot of its own for the improvement"
       ]
      ],
      "why": "Use what already works, link to the line above, leave teams their choice and protect the time."
     },
     {
-     "q": "A board shows each operator’s name with a red or green dot. What is the best advice?",
+     "q": "A team board shows a red or green dot next to each operator’s name: that person did or did not reach their own count. What is the best advice?",
      "kind": "best",
      "options": [
       "Keep it, since seeing names on a board makes people try harder",
@@ -4691,7 +4691,7 @@ export default {
    "said": "What you hear in projects: “The boards are all green, so why do we still miss the year target?”",
    "recall": [
     {
-     "q": "A team member reports a missed promise. What is the best first reaction of the leader?",
+     "q": "In a weekly team meeting everyone promises what they will do that week. A member reports that their promise was not kept. What is the best first reaction of the leader?",
      "kind": "best",
      "options": [
       "“Who else was supposed to make very sure that this happened?”",
@@ -4705,7 +4705,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "A director wants to add a third WIG to a team that has two. What is the best thing to say?",
+     "q": "A team works on two top goals alongside its daily work (WIGs). A director wants to add a third. What is the best thing to say?",
      "kind": "best",
      "options": [
       "“Add it, and lengthen the weekly session to fit it in.”",
@@ -4718,7 +4718,7 @@ export default {
      "why": "It hands the leader a real choice and keeps the focus. Quoting a rule ends the talk without solving it."
     },
     {
-     "q": "You coach team leader Nadia and leave in June. Which plan gives her weekly session the best chance?",
+     "q": "Team leader Nadia holds a short weekly team meeting on one improvement goal. You coach her and leave in June. Which plan gives that meeting the best chance of lasting?",
      "options": [
       "You chair until June and she takes over on your last day",
       "She chairs from week two, you coach, and you both judge in May",
@@ -4730,7 +4730,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "A sales brochure says: “4DX is proven, look at these results.” What is the best reply?",
+     "q": "4DX is a method for reaching one improvement goal. A seller’s brochure says: “Proven, look at these results at our clients.” What is the best reply?",
      "kind": "best",
      "options": [
       "“These are the seller’s client cases, not a controlled test.”",
@@ -4743,7 +4743,7 @@ export default {
      "why": "The cases may well be true. They do not show what the method caused, or what happened where it failed."
     },
     {
-     "q": "A client says the team’s week is full and still wants 4DX. Which question is best to ask first?",
+     "q": "A client wants to start 4DX, a method with a weekly meeting on one goal. They say the team’s week is already full. Which question is best to ask first?",
      "kind": "best",
      "options": [
       "“How many measures will the team boards be able to show?”",
@@ -4758,13 +4758,13 @@ export default {
    ],
    "practice": [
     {
-     "q": "Which signs suggest that a board is used to blame? Choose all correct answers.",
+     "q": "A team board shows green or red for each goal every week. What suggests that the board is used to blame people? Select all that apply.",
      "kind": "all",
      "options": [
       "Goals are set at what is sure to succeed",
       "A team reports red and explains why",
       "Updates arrive after the bad week",
-      "A team changes one of its lead measures",
+      "A team changes the weekly action that it counts",
       "Nobody asks for help in sessions"
      ],
      "answers": [
@@ -4775,7 +4775,7 @@ export default {
      "why": "Open red and a changed bet show a team that dares to use its board. The other three are signals, not proof: check them."
     },
     {
-     "q": "Which belong in an honest answer about the evidence? Choose all correct answers.",
+     "q": "4DX is a method for achieving one improvement alongside the daily work. A client asks whether it is proven to work. What belongs in an honest answer? Select all that apply.",
      "kind": "all",
      "options": [
       "The publisher’s cases settle the matter",
@@ -4792,13 +4792,13 @@ export default {
      "why": "A local trial informs without proving much. Seller cases settle nothing, and a missing study is not proof of failure."
     },
     {
-     "q": "Put your handover to a team leader in a sensible order.",
+     "q": "You currently chair the weekly team meeting on an improvement goal. A team leader is taking it over from you. Put the steps in a sensible order.",
      "kind": "order",
      "items": [
-      "You chair while the leader watches",
-      "The leader chairs and you give feedback",
-      "The leader chairs without you there",
-      "Together you decide on the review date whether to go on"
+      "You chair while the team leader watches",
+      "The team leader chairs and you give feedback",
+      "The team leader chairs without you there",
+      "Together you review how it went and decide whether to go on"
      ],
      "why": "Show, coach, let go, then judge."
     }

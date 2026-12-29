@@ -118,7 +118,7 @@ export default {
         quote: 'Spreek af wanneer je overschakelt, bijvoorbeeld als de beste aanpak is gekozen.'
       },
       kind: 'order',
-      q: 'Een ploeg moet korter leren omstellen en niemand weet nog hoe. Zet de stappen van het doel in de juiste volgorde.',
+      q: 'Een ploeg moet sneller leren omstellen en niemand weet nog hoe. Er komt eerst een doel om manieren te leren, later een doel op de omsteltijd. Zet de stappen in de juiste volgorde.',
       items: [
         'Een leerdoel stellen: manieren zoeken om korter om te stellen',
         'De gevonden manieren in het werk uitproberen',
@@ -171,14 +171,14 @@ export default {
         lesson: 'perf.goals.deming',
         quote: 'Locke en Latham antwoordden in hetzelfde nummer, in “Has goal setting gone wild, or have its attackers abandoned good scholarship?”, dat de schade werd overdreven.'
       },
-      q: 'Een directeur heeft “Goals gone wild” gelezen en wil alle streefwaarden in de fabriek schrappen: “Doelen doen aantoonbaar kwaad.” Wat zeg je?',
+      q: 'Een directeur las het artikel “Goals gone wild” over de schade van doelen en wil alle streefwaarden in de fabriek schrappen. Er kwam een wetenschappelijk weerwoord op. Wat zeg je?',
       options: [
-        '“Er kwam een weerwoord. Houd de doelen dus en let goed op valsspelen.”',
-        '“Er kwam een weerwoord. Toets per doel de grip en de methode.”',
-        '“Beide kanten hebben een punt: houd de doelen, maar zet ze lager.”',
-        '“Eens, maar schrap ze een voor een en kijk of het resultaat zakt.”'
+        '“Houd de doelen dus en let vooral goed op valsspelen.”',
+        '“Toets per doel of mensen het in de hand hebben en weten hoe.”',
+        '“Beide kanten hebben een punt: houd ze, maar zet ze lager.”',
+        '“Schrap ze een voor een en kijk of het resultaat zakt.”'
       ],
-      answer: '“Er kwam een weerwoord. Toets per doel de grip en de methode.”',
+      answer: '“Toets per doel of mensen het in de hand hebben en weten hoe.”',
       why: 'Het artikel noemt echte bijwerkingen, en Locke en Latham vonden de schade overdreven. Ken beide kanten. Of een doel helpt, hangt ervan af of mensen het resultaat in de hand hebben en de methode kennen. Scherper opletten of lager mikken verandert dat niet.'
     },
     {
@@ -232,13 +232,13 @@ export default {
       },
       q: 'In een wasserij kan iedereen zeggen waarom het sorteren om tien uur moet starten: dan krijgen de afdelingen op tijd linnen. Hoe dat starten om tien uur gaat lukken, weet niemand. Wat ontbreekt?',
       options: [
-        'De lijn omlaag: een doel of actie voor hoe het sorteren op tijd start',
-        'De lijn omhoog: wat de afdelingen eraan hebben als het sorteren op tijd is',
+        'Een doel of actie een niveau lager: hoe het sorteren op tijd start',
+        'Een reden een niveau hoger: wat de afdelingen eraan hebben',
         'Een streefwaarde: het tijdstip waarop het sorteren moet beginnen',
-        'Zichtlijn: mensen weten niet wat hun werk aan het geheel bijdraagt'
+        'Zicht op de bijdrage: mensen weten niet waarvoor ze sorteren'
       ],
-      answer: 'De lijn omlaag: een doel of actie voor hoe het sorteren op tijd start',
-      why: 'Een cascade lees je in twee richtingen. Omhoog beantwoordt waarom je het doet, en dat kunnen ze hier. Omlaag beantwoordt hoe je er komt: welk doel of welke actie zorgt dat het sorteren om tien uur start. Het tijdstip is al bekend.'
+      answer: 'Een doel of actie een niveau lager: hoe het sorteren op tijd start',
+      why: 'Een doel heeft twee kanten: waarom je het doet, en hoe je er komt. Het waarom kunnen ze hier zeggen en het tijdstip is bekend. Er is geen doel of actie die zorgt dat het sorteren om tien uur ook echt start.'
     },
     {
       id: 'b7',
@@ -271,7 +271,7 @@ export default {
         lesson: 'perf.goals.translate',
         quote: 'Toets hem nu als maker: als alle teamdoelen eronder gehaald zijn, is het doel erboven dan ook gehaald?'
       },
-      q: 'Onder een fabrieksdoel hangen drie teamdoelen. Elk heeft een niveau, een datum, een eigenaar en een aanpak. Wat controleer je nog als maker van de cascade?',
+      q: 'Onder een doel van de fabriek hangen drie teamdoelen. Elk heeft een niveau, een datum, een eigenaar en een aanpak. Wat controleer je nog als degene die ze heeft verdeeld?',
       options: [
         'Of de drie doelen samen genoeg zijn voor het fabrieksdoel',
         'Of de drie teams een even groot percentage hebben gekregen',
@@ -323,7 +323,7 @@ export default {
         quote: 'een paar doorbraakdoelen die dit jaar een echte verandering vragen'
       },
       kind: 'all',
-      q: 'Een logistiek bedrijf werkt volgend jaar met hoshin kanri. Welke van deze horen bij de doorbraakdoelen? Kies alle juiste antwoorden.',
+      q: 'Een logistiek bedrijf kiest voor volgend jaar een paar doorbraakdoelen: doelen die een echte verandering in het werk vragen. De rest is dagelijks werk. Welke horen bij de doorbraakdoelen? Kies alle juiste antwoorden.',
       options: [
         'Een nieuwe klant aansluiten in de helft van de huidige tijd',
         'De bezorging bij de eerste poging weer op de vaste 94% krijgen',
@@ -346,7 +346,7 @@ export default {
         lesson: 'perf.goals.hoshin',
         quote: 'De middelen van het ene niveau worden de doelen van het niveau eronder.'
       },
-      q: 'Een fabriek wil dit jaar 10% lagere energiekosten per ton. Een afgesproken middel is warmte terugwinnen uit de rookgassen. Wat doet hoshin kanri hiermee een niveau lager?',
+      q: 'Hoshin kanri is een Japanse methode om jaardoelen niveau voor niveau te verdelen. Een fabriek wil 10% lagere energiekosten per ton, met als middel warmte terugwinnen uit de rookgassen. Wat wordt dat middel een niveau lager?',
       options: [
         'Het blijft een actie van de plantmanager, die het doel bezit',
         'Het wordt een tweede doel van de fabriek, met cijfer en eigenaar',
@@ -362,11 +362,11 @@ export default {
       level: 3,
       source: { lesson: 'perf.goals.hoshin', quote: 'en een nieuw plan waar het afwijkt' },
       kind: 'best',
-      q: 'In mei ligt “verzendfouten halveren” ver achter op plan: de handscanners die als middel waren afgesproken, zijn niet geleverd. Wat is de beste stap voor de plantmanager?',
+      q: 'Een fabriek heeft als jaardoel “verzendfouten halveren”, met handscanners als afgesproken middel. In mei ligt het doel ver achter: de scanners zijn niet geleverd. Wat is de beste stap voor de plantmanager?',
       options: [
         'Tot de levering extra handcontroles inzetten en het plan zo laten',
         'In het maandoverleg het middel of de planning openlijk aanpassen',
-        'Het doel openlijk uit de X-matrix halen tot de scanners er zijn',
+        'Het doel openlijk uit het jaarplan halen tot de scanners er zijn',
         'Het plan laten staan en de jaarevaluatie afwachten voor meer bewijs'
       ],
       answer: 'In het maandoverleg het middel of de planning openlijk aanpassen',
@@ -381,7 +381,7 @@ export default {
         lesson: 'perf.goals.ownership',
         quote: 'Staan ook de middelen vast, zeg dan eerlijk dat het een opdracht is, en noem het geen catchball.'
       },
-      q: 'Het concern legt een fabriek het doel én de werkwijze vast. De plantmanager wil de teamsessie toch “catchball” noemen. Wat raad je aan?',
+      q: 'Catchball is: een doel gaat heen en weer tot beide niveaus het eens zijn. Het concern legt een fabriek het doel én de werkwijze vast, en de plantmanager wil zijn teamsessie toch zo noemen. Wat raad je aan?',
       options: [
         'Noem het catchball, en vraag de teams hoe ze zich erbij voelen',
         'Noem het geen catchball, en sla de sessie met de teams dus over',
@@ -400,7 +400,7 @@ export default {
         quote: 'Wie aan de top vraagt er elke maand naar, en wat geeft die ervoor op?'
       },
       kind: 'all',
-      q: 'Een vestigingsdirecteur vraagt waaraan de teams zullen merken dat de cascade voor hem echt voorgaat. Wat noem je? Kies alle juiste antwoorden.',
+      q: 'Doelen van een vestiging worden stap voor stap naar de teams vertaald. De directeur vraagt waaraan de teams zullen merken dat dit voor hem echt voorgaat. Wat noem je? Kies alle juiste antwoorden.',
       options: [
         'Hij stuurt maandelijks zijn assistent langs om de cijfers op te halen',
         'Hij licht de doelen toe in een videoboodschap aan de vestiging',
@@ -422,7 +422,7 @@ export default {
         lesson: 'perf.goals.onepage',
         quote: 'Het dashboard bevat cijfers die onderweg tonen of elke Strategy op koers ligt.'
       },
-      q: 'Een bottelarij vult zijn OGSM in. Welke regel hoort op het dashboard en niet in het actieplan?',
+      q: 'Een bottelarij maakt een jaarplan op één pagina, met een dashboard (cijfers om onderweg te volgen) en een actieplan (wie doet wat). Welke regel hoort op het dashboard?',
       options: [
         'Uren ongeplande stilstand van de vulmachine per week',
         'Sanne reinigt op vrijdag de spuitkoppen van beide machines',
@@ -440,11 +440,11 @@ export default {
         lesson: 'perf.goals.onepage',
         quote: 'Ga na of de betrokkenen met elk woord hetzelfde bedoelen, zoals “betrouwbaar”.'
       },
-      q: 'De Objective is “een betrouwbare leverancier zijn”. De ene manager denkt aan leverdata, de andere aan productkwaliteit. Wat doe je eerst?',
+      q: 'Een jaarplan op één pagina noemt als doel in woorden: “een betrouwbare leverancier zijn”. De ene manager denkt aan leverdata, de andere aan productkwaliteit. Wat doe je eerst?',
       options: [
         'De brede term houden, zodat beide managers erachter staan',
-        'Samen afspreken dat beide lezingen een Strategy worden',
-        'Samen een percentage met een datum als Objective kiezen',
+        'Samen afspreken dat beide lezingen een eigen route worden',
+        'Samen een percentage met een datum als doelzin kiezen',
         'Samen afspreken wat “betrouwbaar” hier betekent'
       ],
       answer: 'Samen afspreken wat “betrouwbaar” hier betekent',
@@ -458,7 +458,7 @@ export default {
         lesson: 'perf.goals.ogsmrun',
         quote: 'Ons advies is één naam per actie, geen afdeling.'
       },
-      q: 'Onder de Strategy “labels op de lijn controleren” moet een actie komen. Welke regel is klaar voor het actieplan?',
+      q: 'In een jaarplan is de route “labels op de lijn controleren” gekozen. Daaronder moet een actie komen. Welke regel is klaar voor het actieplan?',
       options: [
         'De afdeling planning plaatst de scanner voor 1 mei',
         'Femke en Omar bekijken de scanner bij de lijn voor 1 mei',
@@ -476,15 +476,15 @@ export default {
         lesson: 'perf.goals.ogsmrun',
         quote: 'Vind je geen cijfer, dan is de Strategy waarschijnlijk nog te vaag.'
       },
-      q: 'Voor de Strategy “slimmer samenwerken” vindt een team geen enkel dashboardcijfer. Wat vertelt dat je?',
+      q: 'Een jaarplan kiest de route “slimmer samenwerken”. Het team vindt geen enkel cijfer waaraan het onderweg kan zien of die route werkt. Wat vertelt dat je?',
       options: [
-        'Sommige strategieën kun je niet tellen: stuur op de actielijst',
-        'Gebruik het jaarlijkse Goal ook als cijfer voor deze Strategy',
-        'De Strategy is nog te vaag: vraag wat er moet veranderen',
-        'Tel de afgeronde acties onder de Strategy als dashboardcijfer'
+        'Sommige routes kun je niet tellen: stuur op de actielijst',
+        'Gebruik het jaarlijkse doelcijfer ook voor deze route',
+        'De route is nog te vaag: vraag wat er moet veranderen',
+        'Tel de afgeronde acties onder de route als cijfer'
       ],
-      answer: 'De Strategy is nog te vaag: vraag wat er moet veranderen',
-      why: 'Geef elke Strategy een eigen cijfer dat eerder beweegt dan het Goal. Vind je er geen, dan is de Strategy waarschijnlijk te vaag. Afgeronde acties laten alleen zien dat er gewerkt is, en het jaarcijfer reageert te laat.'
+      answer: 'De route is nog te vaag: vraag wat er moet veranderen',
+      why: 'Een route die iets verandert, zie je ergens aan, eerder dan aan het jaarcijfer. Vind je niets, dan is de route waarschijnlijk te vaag. Afgeronde acties laten alleen zien dat er gewerkt is, en het jaarcijfer reageert te laat.'
     },
     {
       id: 'b27',
@@ -494,12 +494,12 @@ export default {
         lesson: 'perf.goals.ogsmrun',
         quote: 'Laat de afdeling antwoorden, zoals in catchball, voor de pagina vaststaat.'
       },
-      q: 'De plantmanager heeft de OGSM van onderhoud al ingevuld, met eigen Goals en Strategies, onder de fabrieksstrategie. Wat ontbreekt?',
+      q: 'De fabriek heeft haar jaarplan op één pagina. De plantmanager heeft zelf die van de afdeling onderhoud ingevuld, met cijfers en routes onder de fabrieksstrategie. Wat ontbreekt?',
       options: [
-        'Dat de Goals van de fabriek woord voor woord overgenomen zijn',
+        'Dat de doelen van de fabriek woord voor woord overgenomen zijn',
         'Dat onderhoud mag reageren voordat de pagina vastligt',
         'Dat de plantmanager de regels van de pagina ondertekent',
-        'Dat de pagina evenveel Strategies heeft als die van de fabriek'
+        'Dat de pagina evenveel routes heeft als die van de fabriek'
       ],
       answer: 'Dat onderhoud mag reageren voordat de pagina vastligt',
       why: 'Een afdeling neemt een Strategy als eigen Objective en schrijft een eigen pagina, en mag reageren voordat die vastligt. Zo komt boven tafel wat het niveau erboven niet kon zien. Kopiëren en tekenen geven die reactie niet.'
@@ -512,7 +512,7 @@ export default {
         lesson: 'perf.goals.ogsmfit',
         quote: 'past bij een fabriek die doelen al over meerdere afdelingen doorvertaalt'
       },
-      q: 'Een zelfstandig team van acht monteurs wil een X-matrix, omdat de plantmanager er ook een heeft. Wat zeg je?',
+      q: 'Een X-matrix is een groot vel dat meerjarendoelen, jaardoelen en eigenaars over afdelingen heen koppelt. Een zelfstandig team van acht monteurs wil er een, omdat de plantmanager er ook een heeft. Wat zeg je?',
       options: [
         '“Die koppelt doelen over afdelingen heen; jullie kunnen met minder.”',
         '“Prima, hetzelfde blad als de plantmanager houdt de lijn zichtbaar.”',
@@ -531,7 +531,7 @@ export default {
         quote: 'Vraag dus bij elk Goal: is het helder, staan de mensen erachter, kunnen ze het halen, zien ze voortgang?'
       },
       kind: 'match',
-      q: 'Je toetst vier Goals op een OGSM-pagina. Koppel elke waarneming aan het punt dat zwak is.',
+      q: 'Een moeilijk doel werkt alleen als het helder is, mensen erachter staan, ze het kunnen en ze voortgang zien. Je toetst vier doelen van een jaarplan. Koppel elke waarneming aan wat zwak is.',
       pairs: [
         [ 'De ploegchefs lezen “betere service” elk anders', 'Is het doel helder?' ],
         [ 'De monteurs noemen het getal “iets van boven”', 'Staan de mensen erachter?' ],
@@ -549,17 +549,17 @@ export default {
         quote: 'Spreek vooraf af wanneer het dashboard wordt besproken, door wie en wat mag veranderen.'
       },
       kind: 'all',
-      q: 'Een team rondt in januari zijn OGSM af. Wat spreek je vooraf af, zodat het geen poster wordt? Kies alle juiste antwoorden.',
+      q: 'Een team rondt in januari zijn jaarplan op één pagina af. Wat spreek je vooraf af, zodat het geen poster wordt die niemand meer gebruikt? Kies alle juiste antwoorden.',
       options: [
         'Dat de regels op de pagina tot januari ongewijzigd blijven',
-        'Op welke momenten het team de cijfers van het dashboard bespreekt',
+        'Op welke momenten het team de cijfers onderweg bespreekt',
         'Wie er bij die bespreking zitten en de cijfers meebrengen',
         'Dat de pagina zichtbaar in de teamruimte komt te hangen',
         'Dat de teamleden de pagina in januari ondertekenen',
         'Wat er bij zo’n bespreking aan de pagina veranderd mag worden'
       ],
       answers: [
-        'Op welke momenten het team de cijfers van het dashboard bespreekt',
+        'Op welke momenten het team de cijfers onderweg bespreekt',
         'Wie er bij die bespreking zitten en de cijfers meebrengen',
         'Wat er bij zo’n bespreking aan de pagina veranderd mag worden'
       ],
@@ -573,11 +573,11 @@ export default {
         lesson: 'perf.goals.ogsmtest',
         quote: 'Voor delen is er betere steun: onderzoek naar specifieke doelen met commitment en terugkoppeling.'
       },
-      q: 'Een controller vraagt wat er onder de OGSM van het team ligt. Koppel elk onderdeel aan wat je er eerlijk over zegt.',
+      q: 'Een team heeft een jaarplan op één pagina (OGSM). Een controller vraagt wat daarvan onderbouwd is. Koppel elk onderdeel aan wat je er eerlijk over zegt.',
       pairs: [
         [ 'Specifieke doelen met terugkoppeling', 'Daar is onderzoek voor' ],
         [ 'De OGSM-pagina als geheel', 'Geen getoetste studie gevonden' ],
-        [ 'Hooguit vijf strategieën', 'Advies van de auteurs' ],
+        [ 'Hooguit vijf gekozen routes', 'Advies van de auteurs' ],
         [ 'Grote bedrijven werken ermee', 'Zegt dat het populair is' ]
       ],
       kind: 'match',
@@ -668,7 +668,7 @@ export default {
         lesson: 'perf.goals.okrwrite',
         quote: 'Kijk dan goed: meer meldingen kan precies zijn wat je wilt, dus zeg welke richting goed is.'
       },
-      q: 'Een bezorgdienst schrijft: “schademeldingen door chauffeurs van 12 naar 3 per week”. Wat zeg je voordat dit in de set komt?',
+      q: 'Een bezorgdienst stelt als meetbaar doel voor het kwartaal: “schademeldingen door chauffeurs van 12 naar 3 per week”. Wat zeg je voordat dit wordt vastgesteld?',
       options: [
         'Een daling van 12 naar 3 is te groot voor één kwartaal: kies 8',
         'Zo loont minder melden: bij meldingen kan meer juist goed zijn',
@@ -704,12 +704,12 @@ export default {
         lesson: 'perf.goals.okrstretch',
         quote: 'verwachte score 1,0, planning en middelen schuiven mee, en een misser vraagt uitleg'
       },
-      q: 'In week 8 is duidelijk dat een toegezegd kernresultaat, waar een klant op wacht, niet wordt gehaald. Wat is nu de beste stap?',
+      q: 'Een team had een resultaat toegezegd waar een klant op wacht. In week 8 van het kwartaal is duidelijk dat het zo niet wordt gehaald. Wat is nu de beste stap?',
       options: [
-        'Het etiket in reikdoel veranderen, zodat de score eerlijk is',
+        'Het resultaat tot reikdoel maken, zodat de score eerlijk is',
         'Het plan laten staan en de misser aan het eind uitleggen',
         'Nu mensen of ander werk verschuiven en opnieuw plannen',
-        'Het niveau nu verlagen, zodat het nog op 1,0 kan uitkomen'
+        'Het niveau nu verlagen, zodat de volle score nog kan'
       ],
       answer: 'Nu mensen of ander werk verschuiven en opnieuw plannen',
       why: 'Bij een toegezegd kernresultaat schuiven planning en middelen mee om het te halen, en een misser vraagt uitleg. Van etiket of niveau veranderen verandert het werk niet, en wachten tot het eind laat de tijd om bij te sturen lopen.'
@@ -741,12 +741,12 @@ export default {
         quote: 'Zeg wat het nuttige deel vervangt, een korte lijst veranderingen, en sluit het openlijk af.'
       },
       kind: 'order',
-      q: 'Een fabriek twijfelt of ze met OKR moet doorgaan. Zet de stappen in een verstandige volgorde, als blijkt dat stoppen de keuze wordt.',
+      q: 'Een fabriek twijfelt of ze moet doorgaan met kwartaaldoelen met meetbare resultaten (OKR’s). Uiteindelijk blijkt stoppen de beste keuze. Zet de stappen in een verstandige volgorde.',
       items: [
-        'Eerst OKR kleiner maken: één doel waar verandering nodig is',
-        'Na een kwartaal klein draaien nagaan of KPI’s en dagbord dit werk al doen',
-        'Zeggen welke korte lijst veranderingen OKR vervangt',
-        'OKR openlijk afsluiten'
+        'Eerst klein maken: één doel waar verandering nodig is',
+        'Na een kwartaal nagaan of vaste cijfers en dagbord dit werk al doen',
+        'Zeggen welke korte lijst veranderingen de methode vervangt',
+        'De methode openlijk afsluiten'
       ],
       why: 'Eerst kleiner maken voor je afschaft. Doen de KPI’s, het dagbord en de doorbraken het werk al, dan is stoppen gezond: zeg wat het nuttige deel vervangt en sluit openlijk af.'
     },
@@ -758,7 +758,7 @@ export default {
         lesson: 'perf.goals.wig',
         quote: 'Daar zijn de disciplines niet voor. Ze beschermen één verbetering midden daarin.'
       },
-      q: 'Een manager wil met 4DX al het dagelijkse werk van zijn team organiseren. Wat zeg je?',
+      q: '4DX is een methode om één verbeterdoel te halen. Een manager wil er al het dagelijkse werk van zijn team mee gaan organiseren. Wat zeg je?',
       options: [
         '“Goed plan: de taken van het team krijgen een eigen voorlopend cijfer op het bord.”',
         '“4DX beschermt één verbetering; het gewone werk houdt zijn eigen opvolging.”',
@@ -776,15 +776,15 @@ export default {
         lesson: 'perf.goals.wig',
         quote: 'Het team houdt een scorebord bij met de voorlopende en achterlopende cijfers, zodat het in één blik ziet of het wint.'
       },
-      q: 'Op het 4DX-bord van een team staat alleen het aantal late orders van vorige maand. Wat ontbreekt?',
+      q: 'Een team gebruikt 4DX, een methode om één doel te halen. Op zijn scorebord staat alleen het aantal late orders van vorige maand. Wat ontbreekt?',
       options: [
         'De namen van wie in de vorige maand een late order had',
         'De volledige lijst met openstaande acties van het team',
         'De doelen van de andere teams in de fabriek ter vergelijking',
-        'De voorlopende cijfers waar het team deze week iets aan doet'
+        'De cijfers over wat het team deze week zelf kan doen'
       ],
-      answer: 'De voorlopende cijfers waar het team deze week iets aan doet',
-      why: 'Het bord toont de voorlopende en achterlopende cijfers, zodat het team ziet of het wint. Alleen het achterlopende cijfer zegt wat er al gebeurd is, niet wat je nu kunt doen.'
+      answer: 'De cijfers over wat het team deze week zelf kan doen',
+      why: 'Het bord toont ook de voorlopende cijfers: wat het team deze week doet en wat het resultaat voorspelt. Alleen het aantal late orders zegt wat al gebeurd is, niet of je wint of wat je nu kunt doen. Namen, actielijsten en andere teams helpen daarbij niet.'
     },
     {
       id: 'b43',
@@ -795,7 +795,7 @@ export default {
         quote: 'welke een of twee dingen kan ik deze week doen die het bord het meest bewegen?'
       },
       kind: 'all',
-      q: 'Een inpakteam heeft de WIG: meer zendingen compleet de deur uit. Welke toezeggingen horen in de wekelijkse sessie? Kies alle juiste antwoorden.',
+      q: 'Een inpakteam heeft één topdoel: meer zendingen compleet de deur uit. Elke week zegt ieder in een kort overleg toe wat hij zelf gaat doen. Welke toezeggingen horen daar? Kies alle juiste antwoorden.',
       options: [
         '“Ik maak vóór vrijdag het nieuwe schoonmaakrooster voor de hal.”',
         '“Ik tel dinsdag met Kim twintig dozen na voor ze dichtgaan.”',
@@ -807,7 +807,7 @@ export default {
         '“Ik tel dinsdag met Kim twintig dozen na voor ze dichtgaan.”',
         '“Ik vraag donderdag de inkoop waarom de handleidingen opraken.”'
       ],
-      why: 'Ieder kiest zelf een of twee dingen voor deze week die het bord het meest bewegen. Het schoonmaakrooster beweegt de WIG niet. Meer complete zendingen is de WIG zelf en zegt niet wat jij doet. Een uitgedeelde taak is geen eigen toezegging.'
+      why: 'Een toezegging is iets wat je zelf kiest, deze week doet en dat het topdoel dichterbij brengt. Het schoonmaakrooster doet dat niet. “Meer complete zendingen” is het doel zelf en zegt niet wat jij doet. Een uitgedeelde taak is geen eigen toezegging.'
     },
     {
       id: 'b44',
@@ -836,7 +836,7 @@ export default {
         quote: 'vond dat voortgang volgen helpt doelen te halen, meer als die werd genoteerd of openbaar gemaakt'
       },
       kind: 'all',
-      q: 'Een klant wil 4DX inkorten. Welke gewoontes houd je vast op grond van onderzoek naar doelen en voortgang? Kies alle juiste antwoorden.',
+      q: 'Een klant wil 4DX, een methode om één doel te halen, inkorten. Welke gewoontes houd je vast op grond van onderzoek naar doelen en voortgang? Kies alle juiste antwoorden.',
       options: [
         'Een maandelijkse vergelijking van de scores per persoon in het team',
         'Een sessie van hooguit twintig minuten',
@@ -878,15 +878,15 @@ export default {
         lesson: 'perf.goals.wiglast',
         quote: 'Dringende zaken zoals een veiligheidsprobleem pak je meteen op in het dagelijkse werk.'
       },
-      q: 'In de WIG-sessie meldt een monteur dat de afscherming van een zaag loszit. De teamleider wil er een derde WIG van maken. Wat zeg je?',
+      q: 'In het wekelijkse overleg over de twee topdoelen (WIG’s) meldt een monteur dat de afscherming van een zaag loszit. De teamleider wil er een derde topdoel van maken. Wat zeg je?',
       options: [
-        '“Geen WIG van maken: zaag stil, en nu de chef op de vloer erbij.”',
-        '“Zet het als derde WIG op het bord, dan krijgt het wekelijks aandacht.”',
-        '“Geen WIG van maken: noteer het voor het dagoverleg en ga door.”',
-        '“Vervang de zwakste van de twee WIG’s door deze afscherming.”'
+        '“Geen derde doel van maken: zaag stil, en nu de chef op de vloer erbij.”',
+        '“Zet het als derde doel op het bord, dan krijgt het wekelijks aandacht.”',
+        '“Geen derde doel van maken: noteer het voor het dagoverleg en ga door.”',
+        '“Vervang het zwakste van de twee doelen door deze afscherming.”'
       ],
-      answer: '“Geen WIG van maken: zaag stil, en nu de chef op de vloer erbij.”',
-      why: 'Een losse afscherming kan iemand verwonden. De zaag gaat stil en je meldt het direct aan de chef op de vloer. Het wordt geen WIG, en het wacht ook niet op het dagoverleg.'
+      answer: '“Geen derde doel van maken: zaag stil, en nu de chef op de vloer erbij.”',
+      why: 'Een losse afscherming kan iemand verwonden. De zaag gaat stil en je meldt het direct aan de chef op de vloer. Het wordt geen verbeterdoel, en het wacht ook niet op het dagoverleg.'
     },
     {
       id: 'b48',
@@ -896,10 +896,10 @@ export default {
         lesson: 'perf.goals.wiglast',
         quote: 'Kijk eerst naar de achterlopende cijfers achter de groene borden.'
       },
-      q: 'Een distributiebedrijf werkt een jaar met 4DX. De teamborden staan op groen, maar er gaan niet minder zendingen te laat weg. De directeur wil uitrollen naar een tweede hal. Wat doe je eerst?',
+      q: 'Een distributiebedrijf werkt een jaar met 4DX. Op de teamborden staat alles groen, maar er gaan niet minder zendingen te laat weg. De directeur wil de methode in een tweede hal invoeren. Wat doe je eerst?',
       options: [
-        'Uitrollen, want groene borden tonen dat de teams hun acties doen',
-        'De teams een derde WIG geven, gericht op de late zendingen',
+        'Invoeren, want groene borden tonen dat de teams hun acties doen',
+        'De teams een derde topdoel geven, gericht op de late zendingen',
         'De directeur wekelijks de borden laten nalopen op valse groene scores',
         'Nagaan of rood melden veilig is en of de acties nog iets doen'
       ],

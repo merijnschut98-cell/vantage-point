@@ -181,13 +181,13 @@ export default {
      "why": "Het doel zegt waarom, de KPI is het cijfer, de streefwaarde het niveau en de deadline het moment."
     },
     {
-     "q": "Een teamleider schrijft: “Minder vergeten logboekregels.” Zet de stappen om hier een sterk doel van te maken in een logische volgorde.",
+     "q": "Een teamleider schrijft als doel alleen “Minder vergeten logboekregels”. Zet de stappen om er een sterk doel van te maken in een logische volgorde.",
      "kind": "order",
      "items": [
       "Kies het cijfer en meet het huidige niveau",
       "Zet de streefwaarde, de datum en de eigenaar erbij",
       "Voeg de eerste acties toe",
-      "Voeg een bewaker toe die niet mag zakken"
+      "Bepaal wat door die acties niet slechter mag worden"
      ],
      "why": "Zonder cijfer en nulmeting kun je geen niveau kiezen. Pas als je weet waarheen, kies je de acties en wat intussen niet slechter mag worden."
     }
@@ -393,18 +393,18 @@ export default {
      "why": "Acceptatie, vaardigheid en feedback zijn de voorwaarden. Een bonus of een aankondiging vervangt die niet."
     },
     {
-     "q": "Een klantenservice wil een doel voor de afhandeltijd. Zet de stappen in een logische volgorde.",
+     "q": "Een klantenservice wil een doel voor de tijd die een gesprek afhandelen kost. Zet de stappen in een logische volgorde.",
      "kind": "order",
      "items": [
       "Meet het huidige niveau over de laatste weken",
       "Zoek de beste weken en wat ze anders maakte",
-      "Spreek met het team een bandbreedte af",
+      "Spreek met het team een boven- en ondergrens af",
       "Spreek een evaluatiemoment af"
      ],
      "why": "Eerst het vertrekpunt, dan wat al haalbaar bleek, dan het doel met het team, en daarna kijken of het werkt."
     },
     {
-     "q": "Koppel elk begrip aan wat het doet.",
+     "q": "Een team spreekt een doel af als een bandbreedte, bijvoorbeeld 83 tot 87% op tijd. Koppel elk begrip aan wat het doet.",
      "kind": "match",
      "pairs": [
       [
@@ -424,7 +424,7 @@ export default {
        "Geeft de richting binnen de band"
       ]
      ],
-     "why": "Elk van de vier heeft een eigen taak. Houd vooral doel en actiegrens uit elkaar."
+     "why": "Zonder nulmeting weet je niet of het beter gaat. De band vangt gewone schommeling op en het mikpunt houdt de richting. De actiegrens zegt wanneer wachten niet meer kan; verwar je die met het mikpunt, dan grijp je bij elke zwakke week in."
     }
    ],
    "situation": {
@@ -586,7 +586,7 @@ export default {
      "why": "De aanpak is nog onbekend, dus eerst leren. Het oude doel lijkt veilig, maar trekt aandacht naar het getal voor iemand weet hoe het moet."
     },
     {
-     "q": "Welke organisatie kan volgens Sitkin en collega’s een stretchdoel het best dragen?",
+     "q": "Een stretchdoel ligt zo ver boven wat nu lukt dat je niet weet hoe je het haalt. Welke organisatie kan zo’n doel volgens onderzoekers het best dragen?",
      "options": [
       "Een organisatie die het de laatste tijd goed deed en ruimte over heeft",
       "Een organisatie die verlies maakt en snel een ommekeer nodig heeft",
@@ -622,31 +622,31 @@ export default {
    ],
    "practice": [
     {
-     "q": "Koppel elke situatie aan het soort doel dat het best past.",
+     "q": "Een manager wil vier teams een doel geven, maar niet elk soort doel past overal. Koppel elke situatie aan het soort doel dat het best past.",
      "kind": "match",
      "pairs": [
       [
-       "Bekend werk, aandacht zakt weg",
-       "Prestatiedoel"
+       "Het team kent het werk goed, maar de aandacht zakt weg",
+       "Prestatiedoel (op de uitkomst)"
       ],
       [
-       "Nieuwe taak, aanpak onbekend",
-       "Leerdoel"
+       "Het team krijgt een nieuwe taak en kent de aanpak niet",
+       "Leerdoel (manieren vinden)"
       ],
       [
-       "Reserves over, ruimte om te experimenteren",
-       "Stretchdoel"
+       "Het team heeft tijd en mensen over om te proberen",
+       "Stretchdoel (ver boven nu)"
       ],
       [
-       "Werk dat van elkaar afhangt",
-       "Teamdoel"
+       "De teamleden zijn voor hun werk van elkaar afhankelijk",
+       "Teamdoel (samen)"
       ]
      ],
-     "why": "Het soort doel volgt uit de taak en de omstandigheden, niet uit hoe ambitieus de manager wil klinken."
+     "why": "Bij bekend werk weet men hoe, dus een getal op de uitkomst helpt. Is de aanpak onbekend, dan moet je die eerst vinden. Ver boven nu reiken kan alleen met ruimte om te missen. En wie van elkaar afhangt, helpt elkaar minder met ieder een eigen doel."
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Welke feiten pleiten ervoor een stretchdoel te steunen? Kies alle juiste antwoorden.",
+     "q": "Een manager wil een team een doel geven dat ver boven wat nu lukt ligt, een stretchdoel. Welke feiten pleiten daarvoor? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Twee mensen kunnen een dag per week vrij worden gemaakt",
@@ -809,15 +809,15 @@ export default {
    "said": "Wat je hoort in projecten: “Prima, negentig procent. Met welke methode?”",
    "recall": [
     {
-     "q": "Een team levert 85% van de orders op tijd; het doel is 95%. Bij de meeste late orders kwam het materiaal te laat bij de machine. Waardoor krijgen klanten ook over drie maanden hun order vaker op tijd?",
+     "q": "Een team levert 85% van de orders op tijd; het doel is 95%. Bij de meeste late orders was het materiaal nog niet bij de machine toen het werk al begonnen was. Wat helpt ook over drie maanden nog?",
      "options": [
       "Een extra ploeg inzetten tot de late orders weg zijn",
       "De orders die bijna te laat zijn, telkens voor laten gaan",
       "De leveranciers een boete geven bij een late levering",
-      "Een order starten zodra het materiaal ervoor klaarligt"
+      "Een order pas starten als het materiaal ervoor klaarligt"
      ],
-     "answer": "Een order starten zodra het materiaal ervoor klaarligt",
-     "why": "Zo haal je weg waardoor orders stilliggen, en dat werkt over drie maanden nog. Een extra ploeg helpt om een achterstand in te lopen, maar daarna komt die terug. Voorrang geven maakt andere orders laat. En of het bij de leverancier misgaat of in het eigen magazijn, weet je nog niet."
+     "answer": "Een order pas starten als het materiaal ervoor klaarligt",
+     "why": "De order blijft dan niet halverwege liggen wachten, en dat werkt over drie maanden nog. Een extra ploeg loopt een achterstand in, maar daarna komt die terug. Voorrang geven maakt andere orders laat. Waarom het materiaal laat is, bij de leverancier of in eigen magazijn, zoek je daarna uit."
     },
     {
      "q": "De maandelijkse leverbetrouwbaarheid is stabiel: ze schommelt rond 88%, zonder trend en zonder verandering in de werkwijze. Het doel wordt op precies 88% gezet. Hoeveel maanden verwacht je ongeveer onder het doel in de komende 12 maanden?",
@@ -853,23 +853,23 @@ export default {
    ],
    "practice": [
     {
-     "q": "Koppel elke reactie op een doel aan de juiste naam van Joiner.",
+     "q": "Volgens kwaliteitsdeskundige Joiner reageert een organisatie op een doel op drie manieren: het werk verbeteren, het werk verbuigen of de cijfers verbuigen. Wat is elk geval?",
      "kind": "match",
      "pairs": [
       [
        "Een nieuwe materiaalcheck voor de start",
-       "Het systeem verbeteren"
+       "Het werk verbeteren"
       ],
       [
        "Lastige klussen naar volgende maand schuiven",
-       "Het systeem vervormen"
+       "Het werk verbuigen om het cijfer"
       ],
       [
        "Te late orders anders tellen",
-       "De data vervormen"
+       "De cijfers verbuigen"
       ]
      ],
-     "why": "Alleen de eerste verandert het werk zo dat het resultaat echt beter wordt."
+     "why": "Een materiaalcheck maakt het werk zelf beter. Klussen doorschuiven verandert wat er wanneer gebeurt om het cijfer te redden, niet de prestatie. Anders tellen verandert alleen wat op papier staat."
     },
     {
      "lintOk": "select-all: the absolute word is in a right answer, there is no single key",
@@ -890,15 +890,15 @@ export default {
      "why": "Gewone schommeling hoort bij echt werk, en een getest nieuwe werkwijze is verbetering. De andere drie veranderen het cijfer zonder het werk te verbeteren."
     },
     {
-     "q": "Een klant vraagt een doel voor volgend jaar. Zet je vragen in een logische volgorde.",
+     "q": "Een klant vraagt je om voor volgend jaar een getal te kiezen voor zijn uitvalcijfer. Jij stelt eerst vier vragen. Zet ze in een logische volgorde.",
      "kind": "order",
      "items": [
-      "Is het proces stabiel, en op welk niveau?",
-      "Wat ligt in handen van de mensen die het doel krijgen?",
-      "Met welke methode gaat het beter?",
-      "Welk niveau past bij het effect van die methode?"
+      "Wisselt het cijfer gewoon rond een vast niveau, en welk?",
+      "Wie heeft in de hand wat dat cijfer bepaalt?",
+      "Met welke methode kunnen die mensen het verbeteren?",
+      "Welk getal past bij wat die methode oplevert?"
      ],
-     "why": "Eerst weten wat het systeem nu doet, dan wie er invloed op heeft, dan hoe, en pas dan het getal."
+     "why": "Eerst weten wat het proces nu doet, dan wie er invloed op heeft, dan met welke methode die mensen het beter kunnen doen. Pas dan kun je een getal kiezen dat bij die methode past; een getal vooraf is een wens."
     }
    ],
    "situation": {
@@ -1062,7 +1062,7 @@ export default {
      "why": "Het verbindt het eigen werk met het resultaat van de fabriek. Het fabrieksdoel kennen is een begin, maar zegt niet wat dit team toevoegt."
     },
     {
-     "q": "Koppel elke naam aan de korte omschrijving.",
+     "q": "Vier methoden verbinden het doel van een bedrijf met het werk op de vloer. Koppel elke naam aan wat je ervan ziet.",
      "kind": "match",
      "pairs": [
       [
@@ -1082,20 +1082,20 @@ export default {
        "Een of twee topdoelen en een scorebord"
       ]
      ],
-     "why": "De namen verschillen, maar elk verbindt een doel met werk dichter bij de vloer."
+     "why": "Het verschil zit in wat je ziet: bij MBO heeft elke manager eigen doelen, OGSM past alles op één pagina, OKR zet bij een doel resultaten die je kunt tellen, en 4DX houdt het bij weinig doelen met een zichtbare stand."
     },
     {
-     "q": "Een teamdoel wordt elke maand beter, maar niemand kan zeggen wat het voor het fabrieksdoel doet. Wat is de beste volgende stap?",
+     "q": "Het cijfer van een team wordt elke maand beter, maar niemand kan zeggen wat het voor het doel van de hele fabriek doet. Wat is de beste volgende stap?",
      "kind": "best",
      "options": [
       "Het doel houden, want een stijgend cijfer motiveert het team",
-      "De lijn omhoog natrekken, en het doel aanpassen als die ontbreekt",
+      "Nagaan hoe het aan het fabrieksdoel raakt, en anders het teamdoel aanpassen",
       "Het fabrieksdoel duidelijk op het teambord zetten, naast hun eigen cijfer",
       "Het teamdoel verhogen, zodat het effect beter zichtbaar wordt"
      ],
-     "answer": "De lijn omhoog natrekken, en het doel aanpassen als die ontbreekt",
+     "answer": "Nagaan hoe het aan het fabrieksdoel raakt, en anders het teamdoel aanpassen",
      "close": "Het fabrieksdoel duidelijk op het teambord zetten, naast hun eigen cijfer",
-     "why": "Een doel zonder lijn omhoog kan moeite kosten en niets helpen. Twee cijfers naast elkaar maken nog geen verband."
+     "why": "Een cijfer dat niet op het doel erboven inwerkt, kan moeite kosten zonder iets te helpen. Zoek dus het verband en pas het doel aan als dat er niet is. Twee cijfers naast elkaar op een bord zetten maakt nog geen verband."
     }
    ],
    "practice": [
@@ -1285,7 +1285,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Waarom mislukt “elk team min 20%” meestal als manier om een uitvaldoel te cascaderen?",
+     "q": "Een fabriek wil 20% minder uitval. Elk team krijgt daarom zelf ook “20% minder uitval” als doel. Waarom mislukt dat meestal?",
      "options": [
       "Percentages zijn voor operators te lastig om elke week te volgen",
       "De uitval komt niet in gelijke mate uit alle teams",
@@ -1297,7 +1297,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Een teamleider heeft zes doelen uit de cascade. Wat is het beste advies?",
+     "q": "De doelen van de fabriek zijn stap voor stap naar de teams vertaald, en één teamleider houdt er zes over. Wat is het beste advies?",
      "kind": "best",
      "options": [
       "Zes houden, maar er per weekoverleg om de beurt twee bespreken",
@@ -1345,7 +1345,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Wat hoort in een goed geschreven teamdoel uit een cascade? Kies alle juiste antwoorden.",
+     "q": "Een doel van de fabriek is vertaald naar een doel voor één team. Wat hoort in dat teamdoel te staan? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "De bonus van de plantmanager",
@@ -1362,12 +1362,12 @@ export default {
      "why": "Een begin, een eind, een datum en een eigenaar maken het werkbaar. Een bonus of gelijke percentages voegen daar niets aan toe."
     },
     {
-     "q": "Zet de stappen van één cascadestap in een logische volgorde.",
+     "q": "De fabriek heeft een doel voor minder uitval. Je maakt daar samen met één team een teamdoel van. Zet de stappen in een logische volgorde.",
      "kind": "order",
      "items": [
       "Zoek uit waar het fabriekscijfer vandaan komt",
       "Markeer wat dit team in de hand heeft",
-      "Spreek een of twee doelen en hun middelen af",
+      "Spreek een of twee doelen af, met hoe het team ze haalt",
       "Tel na of het doel erboven gehaald wordt"
      ],
      "why": "Eerst de bron van het probleem, dan de grip van het team, dan het doel en daarna de toets van het geheel."
@@ -1547,12 +1547,12 @@ export default {
      "why": "Dit heen-en-weer (catchball) is er om dit nu te horen, en niet in december. Er verandert dus iets: de middelen of het doel, en iedereen ziet dat. Eerst een kwartaal proberen klinkt redelijk, maar de afdeling heeft al gezegd dat het met deze mensen niet lukt."
     },
     {
-     "q": "Een fabriek heeft vijftien doorbraakdoelen voor volgend jaar. Wat is het meest waarschijnlijke gevolg?",
+     "q": "Een doorbraakdoel vraagt dit jaar een echte verandering in hoe het werk gaat. Een fabriek kiest er vijftien voor volgend jaar. Wat is het meest waarschijnlijke gevolg?",
      "options": [
       "Iedere afdeling vindt een doel waar ze zich verantwoordelijk voor voelt",
       "De aandacht wordt zo dun verdeeld dat er weinig echt verandert",
       "De fabriek verbetert sneller omdat er meer onderwerpen gedekt zijn",
-      "De X-matrix wordt de belangrijkste rapportage voor de raad van bestuur"
+      "Het overzicht van doelen en eigenaars wordt het hoofdrapport van de directie"
      ],
      "answer": "De aandacht wordt zo dun verdeeld dat er weinig echt verandert",
      "why": "Een doorbraak vraagt mensen, tijd en aandacht van de leiding. Met vijftien tegelijk krijgt elk doel een beetje, en ben je aan het eind van het jaar met alles begonnen en met niets klaar. Kies er liever een paar."
@@ -1560,7 +1560,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Een bottelfabriek wil 10% meer productie. Koppel elk middel van de fabriek aan het doel dat het een niveau lager wordt.",
+     "q": "Een bottelfabriek wil 10% meer productie en kiest daarvoor drie manieren. Elke manier wordt een doel voor het team eronder. Welk teamdoel hoort bij welke manier?",
      "kind": "match",
      "pairs": [
       [
@@ -1579,7 +1579,7 @@ export default {
      "why": "Wat het niveau erboven wil doen, wordt wat het niveau eronder moet bereiken."
     },
     {
-     "q": "Zet één ronde catchball in volgorde.",
+     "q": "Bij de Japanse methode hoshin kanri gaat een doel tussen twee niveaus heen en weer, tot beide het eens zijn (catchball). Zet één ronde in volgorde.",
      "kind": "order",
      "items": [
       "Een conceptdoel gaat omlaag",
@@ -1591,20 +1591,20 @@ export default {
     },
     {
      "lintOk": "select-all: the absolute word is in a right answer, there is no single key",
-     "q": "Welke signalen laten zien dat hoshin hol is geworden? Kies alle juiste antwoorden.",
+     "q": "Hoshin kanri verdeelt jaardoelen over afdelingen, heen en weer (catchball), met een overzicht van doelen en eigenaars (de X-matrix). Wat toont dat het een lege vorm is geworden? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "De maandcheck leidt tot een aangepast plan",
       "De X-matrix gaat na januari nooit meer open",
       "Een afdeling zegt wat ze niet kan",
-      "Het antwoord in catchball stond vooraf vast",
-      "Er zijn vijftien doorbraken",
+      "Wat de afdeling terugzegt, stond vooraf al vast",
+      "Er zijn vijftien grote jaardoelen tegelijk",
       "De X-matrix koppelt de doelen aan eigenaren"
      ],
      "answers": [
       "De X-matrix gaat na januari nooit meer open",
-      "Het antwoord in catchball stond vooraf vast",
-      "Er zijn vijftien doorbraken"
+      "Wat de afdeling terugzegt, stond vooraf al vast",
+      "Er zijn vijftien grote jaardoelen tegelijk"
      ],
      "why": "Een uitgesproken grens, een aangepast plan en een genoemde eigenaar zijn juist de methode die werkt. De andere drie laten haar op papier staan."
     }
@@ -1658,7 +1658,7 @@ export default {
    "pre": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Een meta-analyse van sturen op doelstellingen vond grotere productiviteitswinst onder één voorwaarde. Welke?",
+     "q": "Onderzoekers legden 70 studies naar sturen op doelen (MBO) naast elkaar. Onder welke voorwaarde was de productiviteitswinst duidelijk groter?",
      "options": [
       "De doelen waren gekoppeld aan een jaarbonus per manager",
       "De top van de organisatie zette zich sterk voor de aanpak in",
@@ -1775,21 +1775,21 @@ export default {
      "why": "Geen van beide kan zijn eigen cijfer alleen opgeven. Het niveau erboven kan de doelen rangschikken of een ondergrens zetten."
     },
     {
-     "q": "Een klant zegt: “Onderzoek bewijst dat cascaderen werkt, 68 van de 70.” Wat is het beste antwoord?",
+     "q": "Een klant zegt: “Onderzoek bewijst dat doelen naar teams doorvertalen werkt, 68 van de 70 studies.” Die studies gingen over sturen op doelen (MBO). Wat is het beste antwoord?",
      "kind": "best",
      "options": [
       "“Dan is het beslist, we rollen de cascade deze maand uit.”",
-      "“MBO-studies; met een betrokken top was de winst groter.”",
+      "“Het ging om MBO; de winst was groter met een betrokken top.”",
       "“Dat onderzoek is oud, dus wat het vond kunnen we negeren.”",
       "“Deming liet zien dat doelen schaden, dus schrap de cascade.”"
      ],
-     "answer": "“MBO-studies; met een betrokken top was de winst groter.”",
+     "answer": "“Het ging om MBO; de winst was groter met een betrokken top.”",
      "close": "“Dat onderzoek is oud, dus wat het vond kunnen we negeren.”",
      "why": "Het zegt wat er onderzocht is en wat samenging met grotere winst, zonder een oorzaak te claimen. De leeftijd is een terechte kanttekening, maar geen reden om de uitkomst weg te gooien."
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Wat is de beste vraag om te stellen voor je een concerndoel gaat cascaderen?",
+     "q": "Het concern geeft een doel dat stap voor stap naar de teams moet worden vertaald. Wat is de beste vraag om vooraf te stellen?",
      "kind": "best",
      "options": [
       "Welk sjabloon gebruiken we, zodat de pagina’s er gelijk uitzien?",
@@ -1804,7 +1804,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Welke signalen wijzen erop dat een cascade het eigenaarschap heeft weggenomen? Kies alle juiste antwoorden.",
+     "q": "Bedrijfsdoelen zijn stap voor stap naar de teams vertaald. Welke signalen wijzen erop dat de teams ze niet meer als hun eigen doel zien? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Een team vraagt hulp om een gat te dichten",
@@ -1821,32 +1821,32 @@ export default {
      "why": "Om hulp vragen en een betere maat voorstellen is wat eigenaars doen."
     },
     {
-     "q": "Koppel elke uitspraak over de MBO-meta-analyse aan hoe je ermee omgaat.",
+     "q": "Een overzicht van 70 studies naar sturen op doelen (MBO): 68 vonden productiviteitswinst, meer waar de top zich inzette. Een collega zegt drie dingen. Hoe behandel je elk?",
      "kind": "match",
      "pairs": [
       [
-       "De meeste studies lieten winst zien",
+       "“De meeste studies lieten winst zien”",
        "Gerapporteerde uitkomst"
       ],
       [
-       "Inzet veroorzaakt de grotere winst",
+       "“Inzet van de top veroorzaakt de grotere winst”",
        "Niet bewezen door een verband alleen"
       ],
       [
-       "Dus werkt OKR",
+       "“Dus werkt OKR, een nieuwere doelenmethode”",
        "Niet wat er onderzocht is"
       ]
      ],
      "why": "Houd de uitkomst, de verklaring en de sprong naar een andere methode uit elkaar."
     },
     {
-     "q": "Zet de stappen bij een concerndoel dat “niet ter discussie” staat in volgorde.",
+     "q": "Het concern legt een fabriek een doel op dat “niet ter discussie” staat. Jij gaat het met de teams vertalen. Zet de stappen in volgorde.",
      "kind": "order",
      "items": [
       "Zeg welk deel vaststaat en welk open is",
-      "Leg het naast de doelen van buurafdelingen",
-      "Doe catchball op de middelen",
-      "Meld een gat omhoog, met opties"
+      "Leg wat open is naast de doelen van buurafdelingen",
+      "Praat heen en weer over middelen om botsingen op te lossen",
+      "Meld omhoog wat dan nog niet lukt, met opties"
      ],
      "why": "Eerst eerlijk zijn over de ruimte, dan de botsingen zoeken, dan aan de middelen werken en terugbrengen wat niet past."
     }
@@ -1988,7 +1988,7 @@ export default {
    "said": "Wat je hoort in projecten: “We hebben een OGSM. Welke van deze regels heb je echt gekozen?”",
    "recall": [
     {
-     "q": "Welke vraag beantwoordt de S van OGSM?",
+     "q": "OGSM is een jaarplan op één pagina met vier delen, een per letter. Welke vraag beantwoordt het deel S?",
      "options": [
       "Hoe weten we dat we er zijn?",
       "Welke weg kiezen we om er te komen?",
@@ -2000,7 +2000,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Wat is de beste Objective voor de pagina van een fabriek?",
+     "q": "Een jaarplan op één pagina begint met de Objective: waar de fabriek heen wil, in woorden. Welke regel is daarvoor het beste?",
      "kind": "best",
      "options": [
       "In december 92% van de orders op de beloofde dag leveren",
@@ -2014,7 +2014,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Welke regel is een Strategy in de zin van OGSM?",
+     "q": "In een jaarplan op één pagina (OGSM) is een Strategy een gekozen route: je doet dit en niet iets anders. Welke regel is er zo een?",
      "options": [
       "Zorgen dat we aan onze klanten goede kwaliteit leveren",
       "Orders op tijd van 82% naar 92% brengen voor december",
@@ -2025,7 +2025,7 @@ export default {
      "why": "Ze kiest de ene route boven een andere die een verstandig bedrijf ook zou kunnen nemen."
     },
     {
-     "q": "Koppel elk deel van de pagina aan wat erin staat.",
+     "q": "Een jaarplan op één pagina (OGSM) heeft vier delen. Koppel elk deel aan wat erin staat.",
      "kind": "match",
      "pairs": [
       [
@@ -2051,7 +2051,7 @@ export default {
    "practice": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Welke regels kunnen onder Goals staan? Kies alle juiste antwoorden.",
+     "q": "In een jaarplan op één pagina staan onder “Goals” de cijfers waaraan je ziet of het doel gehaald is. Welke regels kunnen daar staan? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Uitval van 5% naar 3% van de delen voor december",
@@ -2068,24 +2068,24 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Op een pagina staat “veilig werken” als Strategy. Waarom zakt die bij de toets van de auteurs?",
+     "q": "In een jaarplan staat bij de gekozen routes (Strategies) “veilig werken”. De auteurs toetsen elke route op een echte keuze. Waarom zakt deze?",
      "options": [
       "Er staat geen cijfer bij, dus kan het niet op de pagina",
       "Niemand zou het tegendeel kiezen, dus ze kiest niets",
-      "Veiligheid is een dag-KPI en hoort daarom niet op de pagina",
+      "Veiligheid volg je elke dag en hoort daarom niet op de pagina",
       "Ze is te kort om de operators te zeggen wat ze moeten doen"
      ],
      "answer": "Niemand zou het tegendeel kiezen, dus ze kiest niets",
-     "why": "Strategies hebben geen cijfer nodig. Ze hebben een echt alternatief nodig."
+     "why": "Een route kiest iets boven een ander. Geen verstandig bedrijf kiest “onveilig werken”, dus valt hier niets te kiezen. Een cijfer hoeft een route niet, en veiligheid mag best op de pagina als er een keuze bij staat."
     },
     {
-     "q": "Zet deze regels in de volgorde van de pagina: O, G, S, M.",
+     "q": "OGSM is een jaarplan op één pagina: eerst het doel in woorden (O), dan de cijfers (G), de gekozen routes (S) en de acties (M). Zet de regels in die volgorde.",
      "kind": "order",
      "items": [
       "De leverancier zijn die klanten vertrouwen",
       "Orders op tijd van 82% naar 92% voor december",
       "Twee machines stabiel krijgen voor een derde",
-      "Onderhoudsleider: topstoring aanpakken voor maart"
+      "Onderhoudsleider pakt voor maart de grootste storing aan"
      ],
      "why": "Richting, bewijs, route en dan wie handelt."
     }
@@ -2134,11 +2134,11 @@ export default {
    "title": "Een OGSM invullen met de klant",
    "pre": [
     {
-     "q": "Een team begint zijn OGSM met alle lopende projecten op een rij te zetten. Wat is het grootste risico?",
+     "q": "Een team maakt een jaarplan op één pagina en begint met alle lopende projecten op een rij te zetten. Wat is het grootste risico?",
      "options": [
       "De pagina krijgt te weinig tekst om te snappen",
       "Het plan beschrijft het werk van nu, niet het doel",
-      "Het team stelt zijn Goals veel te hoog om te halen",
+      "Het team stelt zijn doelen veel te hoog om te halen",
       "De projecten passen niet met budget op één pagina"
      ],
      "answer": "Het plan beschrijft het werk van nu, niet het doel",
@@ -2238,20 +2238,20 @@ export default {
    "recall": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "De Objective luidt “een fabriek waar mensen willen werken”. Wat is de beste manier om de Goals te vinden?",
+     "q": "In een jaarplan staat als doel in woorden: “een fabriek waar mensen willen werken”. Wat is de beste manier om er cijfers bij te vinden?",
      "kind": "best",
      "options": [
-      "De Goals overnemen die een andere fabriek uit dezelfde groep schreef",
+      "De cijfers overnemen die een andere fabriek uit dezelfde groep koos",
       "De lopende projecten opsommen en tellen hoeveel er af zijn",
       "Vragen hoe je het zou zien en een paar cijfers met datum kiezen",
       "Het in woorden laten, want zo’n wens kun je niet in cijfers vangen"
      ],
      "answer": "Vragen hoe je het zou zien en een paar cijfers met datum kiezen",
-     "close": "De Goals overnemen die een andere fabriek uit dezelfde groep schreef",
+     "close": "De cijfers overnemen die een andere fabriek uit dezelfde groep koos",
      "why": "Vertrek en verzuim zijn mogelijke signalen. Cijfers van een andere fabriek beantwoorden misschien een ander doel."
     },
     {
-     "q": "Een team heeft negen goede Strategies en wil ze allemaal. Wat is de beste volgende stap?",
+     "q": "Een jaarplan op één pagina kiest de routes naar een doel (Strategies). Een team heeft er negen goede bedacht en wil ze allemaal. Wat is de beste volgende stap?",
      "kind": "best",
      "options": [
       "Negen houden, met een kleiner budget per Strategy",
@@ -2265,7 +2265,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Strategy: “herhaalstoringen voorkomen”. Welk dashboardcijfer vertelt het snelst of die werkt?",
+     "q": "In een jaarplan is als route gekozen: “herhaalstoringen voorkomen”. Welk cijfer vertelt het snelst of die route werkt?",
      "options": [
       "Klachten van klanten per jaar",
       "Storingen die binnen een week terugkomen",
@@ -2276,35 +2276,35 @@ export default {
      "why": "Het zit dicht bij de Strategy en beweegt vroeg. Overleggen en uitgaven tonen drukte, geen effect."
     },
     {
-     "q": "Alle acties onder een Strategy zijn gedaan, maar het cijfer beweegt niet. Wat is de beste reactie?",
+     "q": "In een jaarplan staan onder een gekozen route een paar acties. Ze zijn allemaal gedaan, maar het cijfer van die route beweegt niet. Wat is de beste reactie?",
      "kind": "best",
      "options": [
-      "De Strategy als afgerond melden, want de lijst is klaar",
+      "De route als afgerond melden, want de lijst is klaar",
       "Meer acties van dezelfde soort toevoegen om harder te duwen",
-      "Vragen waarom en de acties of de Strategy aanpassen",
+      "Vragen waarom en de acties of de route aanpassen",
       "Het cijfer vervangen door een dat deze maand wel bewoog"
      ],
-     "answer": "Vragen waarom en de acties of de Strategy aanpassen",
+     "answer": "Vragen waarom en de acties of de route aanpassen",
      "close": "Meer acties van dezelfde soort toevoegen om harder te duwen",
      "why": "Gedane acties zonder effect zeggen iets over de route. Meer van hetzelfde neemt aan dat de route klopt."
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Hoe hangt een fabriekspagina samen met een onderhoudspagina?",
+     "q": "Een fabriek heeft haar jaarplan op één pagina, met gekozen routes. De afdeling onderhoud maakt ook zo’n pagina. Hoe sluit die aan op de pagina van de fabriek?",
      "options": [
-      "Onderhoud neemt Objective en Goals van de fabriek woord voor woord over",
+      "Onderhoud neemt de doelen van de fabriek woord voor woord over",
       "Onderhoud maakt van een gekozen route van de fabriek zijn eigen doel",
       "Onderhoud schrijft eerst zijn pagina en de fabriek telt ze op",
       "De twee pagina’s blijven los en komen samen in de jaarbegroting"
      ],
      "answer": "Onderhoud maakt van een gekozen route van de fabriek zijn eigen doel",
-     "why": "De route die boven is gekozen wordt beneden het doel, met eigen Goals en Strategies."
+     "why": "De route die de fabriek koos, wordt voor onderhoud het doel, met eigen cijfers en eigen routes. Zo werkt onderhoud aan wat de fabriek nodig heeft. Kopiëren geeft onderhoud niets eigens, en pagina’s optellen kan pas als er al een lijn is."
     }
    ],
    "practice": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Wat hoort bij een Goal dat klaar is voor gebruik? Kies alle juiste antwoorden.",
+     "q": "In een jaarplan op één pagina staan cijferdoelen (Goals). Wat moet bij zo’n doel staan, voordat je het kunt gebruiken? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "De notulen van het laatste overleg",
@@ -2322,7 +2322,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Wat is de duidelijkste regel voor een “nee”-lijst?",
+     "q": "Een jaarplan noemt ook wat het bedrijf dit jaar bewust niet doet, de “nee”-lijst. Welke regel is daar het duidelijkst?",
      "options": [
       "We gaan dit jaar geen geld verspillen",
       "We voeren dit jaar geen nachtploeg in",
@@ -2333,7 +2333,7 @@ export default {
      "why": "Ze sluit een route uit die iemand best had kunnen voorstellen."
     },
     {
-     "q": "Koppel elke regel van een magazijnpagina aan het deel van de pagina waar hij hoort.",
+     "q": "Een magazijn zet zijn jaarplan op één pagina met vier delen: Objective (doel in woorden), Goals (cijfers), Strategies (routes) en Measures (acties en volgen). Waar hoort elke regel?",
      "kind": "match",
      "pairs": [
       [
@@ -2400,14 +2400,14 @@ export default {
    "title": "Past een OGSM hier?",
    "pre": [
     {
-     "q": "Een team heeft één hardnekkige storing en niemand weet de oorzaak. Welke pagina helpt het best om te beginnen?",
+     "q": "Een team heeft één hardnekkige storing en niemand weet de oorzaak. Je kiest een vel om mee te beginnen. Wat helpt het best?",
      "options": [
-      "Een OGSM, om de richting voor het teamjaar te bepalen",
-      "Een strategy map, om de doelen van het bedrijf te koppelen",
-      "Een A3, om dat ene probleem in stappen uit te zoeken",
-      "Een KPI-bord, om dagelijks de storingen te tellen"
+      "Een OGSM (jaarplan), om de richting voor het teamjaar te bepalen",
+      "Een strategy map, een schema dat bedrijfsdoelen aan elkaar koppelt",
+      "Een A3, één vel om dat ene probleem in stappen uit te zoeken",
+      "Een KPI-bord, om dagelijks het aantal storingen te tellen"
      ],
-     "answer": "Een A3, om dat ene probleem in stappen uit te zoeken",
+     "answer": "Een A3, één vel om dat ene probleem in stappen uit te zoeken",
      "why": "Is de oorzaak onbekend, dan moet je die eerst vinden. Strategieën plannen is dan gokken."
     }
    ],
@@ -2492,20 +2492,20 @@ export default {
    "said": "Wat je hoort in projecten: “Op welke vraag zitten jullie vast? Dat bepaalt welke pagina we gebruiken.”",
    "recall": [
     {
-     "q": "Managers twisten of opleiding van personeel echt tot minder klachten leidt. Wat is de beste pagina voor die twist?",
+     "q": "Managers zijn het oneens of opleiding van personeel echt tot minder klachten leidt. Welk vel is het beste om dat uit te zoeken?",
      "kind": "best",
      "options": [
-      "Een actieplan, zodat de opleiding een datum en naam krijgt",
-      "Een strategy map, om de vermoede verbanden te toetsen",
-      "Een OGSM, met beide meningen als aparte Strategies erop",
-      "Een KPI-bord, om wekelijks de opleidingsuren te tonen"
+      "Een actieplan, zodat de opleiding een datum en een naam krijgt",
+      "Een strategy map, een schema van wat tot wat leidt, om te toetsen",
+      "Een OGSM (jaarplan), met beide meningen als aparte routes erop",
+      "Een KPI-bord, om wekelijks de uren opleiding te laten zien"
      ],
-     "answer": "Een strategy map, om de vermoede verbanden te toetsen",
-     "close": "Een OGSM, met beide meningen als aparte Strategies erop",
+     "answer": "Een strategy map, een schema van wat tot wat leidt, om te toetsen",
+     "close": "Een OGSM (jaarplan), met beide meningen als aparte routes erop",
      "why": "De open vraag is oorzaak en gevolg. Beide meningen op een plan zetten laat de twist waar ze was."
     },
     {
-     "q": "Een afdeling van 50 mensen vraagt om een OGSM. Het echte probleem is één fout die steeds terugkomt. Wat is het beste advies?",
+     "q": "Een afdeling van 50 mensen vraagt om een OGSM, een jaarplan op één pagina. Het echte probleem is één fout die steeds terugkomt. Wat is het beste advies?",
      "kind": "best",
      "options": [
       "“Met 50 mensen is een OGSM op maat, dus we vullen er een in.”",
@@ -2518,72 +2518,72 @@ export default {
      "why": "Het soort vraag bepaalt de pagina. Het aantal mensen alleen niet."
     },
     {
-     "q": "Een pagina heeft heldere Goals en acties, maar het team had geen inbreng en vindt de Goals onzinnig. Welke voorwaarde uit goal-setting onderzoek ontbreekt?",
+     "q": "Een jaarplan heeft heldere cijferdoelen en acties, maar het team had geen inbreng en vindt de doelen onzinnig. Welke voorwaarde om een doel te laten werken ontbreekt?",
      "options": [
-      "Een specifieke formulering van de Goals",
-      "Dat het team het Goal accepteert",
+      "Een specifieke formulering van de doelen",
+      "Dat het team het doel accepteert",
       "Een deadline bij de acties",
       "Een tweede cijfer op het dashboard"
      ],
-     "answer": "Dat het team het Goal accepteert",
+     "answer": "Dat het team het doel accepteert",
      "why": "Moeilijke doelen helpen als mensen erachter staan. Een helder cijfer dat niemand accepteert geeft dat niet."
     },
     {
-     "q": "Een inpakafdeling koos “in één keer goed inpakken” als Strategy 2. Welk cijfer hoort op haar pagina?",
+     "q": "Een inpakafdeling koos als route in haar jaarplan “in één keer goed inpakken”. Welk cijfer hoort bij die route op de pagina?",
      "options": [
       "De veiligheids- en kwaliteitscijfers die het team al volgt",
-      "Het aantal beschadigde dozen dat Strategy 2 moet verlagen",
+      "Het aantal beschadigde dozen dat deze route moet verlagen",
       "De cijfers die het hoofdkantoor dit team ooit heeft gevraagd",
       "Het cijfer dat er het afgelopen kwartaal het best uitzag"
      ],
-     "answer": "Het aantal beschadigde dozen dat Strategy 2 moet verlagen",
+     "answer": "Het aantal beschadigde dozen dat deze route moet verlagen",
      "why": "De pagina toont de verandering die je koos. Routinecijfers blijven op hun eigen borden."
     }
    ],
    "practice": [
     {
-     "q": "Koppel elke vraag van een klant aan de pagina om mee te beginnen.",
+     "q": "Een klant komt met een vraag en jij kiest het vel om mee te beginnen. Koppel elke vraag aan het vel dat erbij past.",
      "kind": "match",
      "pairs": [
       [
        "“Waar gaan we volgend jaar voor?”",
-       "OGSM"
+       "OGSM (jaarplan op één pagina)"
       ],
       [
        "“Levert vakmanschap echt marge op?”",
-       "Strategy map"
+       "Strategy map (wat leidt tot wat)"
       ],
       [
        "“Waarom gaat deze afdichting steeds stuk?”",
-       "A3"
+       "A3 (één probleem uitzoeken)"
       ],
       [
        "“Sluiten de prioriteiten van afdelingen aan?”",
-       "X-matrix"
+       "X-matrix (doelen over afdelingen)"
       ]
      ],
      "why": "Richting, oorzaak tussen doelen, één probleem en afstemming tussen afdelingen."
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Welke waarnemingen steunen een Goal, volgens goal-setting onderzoek? Kies alle juiste antwoorden.",
+     "q": "Een team krijgt een moeilijk cijferdoel. Welke dingen die je ziet, maken volgens onderzoek de kans groter dat het werkt? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
-      "Het team is gehoord voor het Goal werd vastgesteld",
-      "Er zijn evenveel Goals als Strategies",
+      "Het team is gehoord voor het doel werd vastgesteld",
+      "Er zijn evenveel doelen als manieren om ze te halen",
       "De ploeg heeft er de middelen en opleiding voor",
       "De pagina is netjes in de huisstijlkleuren gedrukt",
       "Een weekcijfer laat hen zien hoe ver ze zijn"
      ],
      "answers": [
-      "Het team is gehoord voor het Goal werd vastgesteld",
+      "Het team is gehoord voor het doel werd vastgesteld",
       "De ploeg heeft er de middelen en opleiding voor",
       "Een weekcijfer laat hen zien hoe ver ze zijn"
      ],
      "why": "Acceptatie, kunnen en terugkoppeling komen uit het onderzoek. Opmaak en gelijke aantallen niet."
     },
     {
-     "q": "Een Strategy vraagt een team een werkwijze die voor iedereen nieuw is. Wat is het beste eerste Goal?",
+     "q": "Een jaarplan kiest een route die een team een werkwijze vraagt die voor iedereen nieuw is. Wat is het beste eerste cijferdoel?",
      "kind": "best",
      "options": [
       "Een hard productiecijfer vanaf de eerste week",
@@ -2593,7 +2593,7 @@ export default {
      ],
      "answer": "Voor juni uitzoeken welke werkwijze werkt",
      "close": "Geen doel tot de werkwijze helemaal bekend is",
-     "why": "Zoals in niveau 3 van het eerste onderwerp past een leerdoel bij een nieuwe taak. Het heeft nog steeds een datum en een resultaat dat je kunt controleren."
+     "why": "Bij een nieuwe taak helpt een doel om te leren meer dan een doel op de uitkomst. Het heeft nog steeds een datum en een resultaat dat je kunt controleren. Een cijfer van een ervaren team veronderstelt een methode die dit team nog niet heeft."
     }
    ],
    "situation": {
@@ -2640,12 +2640,12 @@ export default {
    "title": "Waar een pagina stukloopt",
    "pre": [
     {
-     "q": "Een adviseur schrijft alleen de OGSM van een klant en die ziet er uitstekend uit. Wat is het grootste risico?",
+     "q": "Een adviseur schrijft in zijn eentje het jaarplan op één pagina van een klant, en het ziet er uitstekend uit. Wat is het grootste risico?",
      "options": [
       "De pagina is te kort voor het hoofdkantoor om goed te keuren",
       "Wie ermee aan de slag moet, ziet het niet als eigen plan",
       "De pagina wordt op opmaak beoordeeld in plaats van inhoud",
-      "De Objective gebruikt andere woorden dan men gewend is"
+      "Het doel in woorden klinkt anders dan men gewend is"
      ],
      "answer": "Wie ermee aan de slag moet, ziet het niet als eigen plan",
      "why": "Doelen werken beter als mensen erachter staan. Een pagina die je overhandigt geeft daar weinig reden toe."
@@ -2745,7 +2745,7 @@ export default {
    "said": "Wat je hoort in projecten: “Bij welk cijfer pas je deze pagina aan, en wie zegt dat dan?”",
    "recall": [
     {
-     "q": "Op een pagina staat als Strategy: “5S-training uitrollen”. Wat is de beste vraag?",
+     "q": "In een jaarplan staan bij de routes die het bedrijf kiest (Strategies) de woorden “5S-training uitrollen”, een cursus over een opgeruimde werkplek. Wat is de beste vraag?",
      "kind": "best",
      "options": [
       "“Hoeveel mensen volgen dit jaar de training?”",
@@ -2759,32 +2759,32 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Elk Goal op een pagina is van “het managementteam”. Wat is het beste advies?",
+     "q": "In een jaarplan op één pagina staat bij elk doel als eigenaar “het managementteam”. Wat is het beste advies?",
      "kind": "best",
      "options": [
-      "Spreek met hen af wie elk Goal neemt, met ruimte om te handelen",
+      "Spreek met hen af wie elk doel neemt, met ruimte om te handelen",
       "Laat het zo, managers zijn toch samen verantwoordelijk",
-      "Geef alle Goals aan de kwaliteitsmanager, die de pagina bewaart",
-      "Voeg een kolom toe met welk overleg elk Goal bespreekt"
+      "Geef alle doelen aan de kwaliteitsmanager, die de pagina bewaart",
+      "Voeg een kolom toe met welk overleg elk doel bespreekt"
      ],
-     "answer": "Spreek met hen af wie elk Goal neemt, met ruimte om te handelen",
-     "close": "Voeg een kolom toe met welk overleg elk Goal bespreekt",
-     "why": "Een overleg bespreekt maar handelt niet. Wie de pagina bewaart kan de Goals meestal niet bewegen."
+     "answer": "Spreek met hen af wie elk doel neemt, met ruimte om te handelen",
+     "close": "Voeg een kolom toe met welk overleg elk doel bespreekt",
+     "why": "Met één naam weet je wie iets doet als het cijfer achterloopt, mits die persoon ook mag handelen. Een overleg bespreekt maar handelt niet, en wie de pagina bewaart, kan de doelen meestal niet bewegen."
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Alle dashboardcijfers staan al maanden op groen, terwijl klanten vaker klagen. Wat controleer je eerst?",
+     "q": "Op het cijferoverzicht van een bedrijf staat al maanden alles op groen, terwijl klanten vaker klagen. Wat ga je eerst na?",
      "options": [
       "Of een rood cijfer gemeld kan worden zonder verwijten",
       "Of de doelen bij de start te laag zijn gesteld",
       "Of klanten nu meer verwachten dan ze eerder deden",
-      "Of de Objective inspirerender geformuleerd kan worden"
+      "Of het doel in woorden inspirerender geformuleerd kan worden"
      ],
      "answer": "Of een rood cijfer gemeld kan worden zonder verwijten",
      "why": "Altijd groen naast een slechter resultaat wijst op de cijfers of de rapportage. Angst voor verwijten is een mogelijke oorzaak om uit te sluiten."
     },
     {
-     "q": "Een klant zegt: “OGSM is bewezen, grote bedrijven gebruiken het.” Wat is het beste antwoord?",
+     "q": "OGSM is een jaarplan op één pagina. Een klant zegt: “Het is bewezen, grote bedrijven gebruiken het.” Wat is het beste antwoord?",
      "kind": "best",
      "options": [
       "“Mee eens, dus dit jaar kunnen we betere cijfers verwachten.”",
@@ -2798,7 +2798,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Een fabriekspagina hangt al een jaar aan de muur. Wat is de beste vraag om te toetsen of ze nog stuurt?",
+     "q": "Het jaarplan van een fabriek hangt al een jaar aan de muur. Wat is de beste vraag om te toetsen of het nog beslissingen stuurt?",
      "kind": "best",
      "options": [
       "“Staat er in de vakjes van de pagina wel tekst?”",
@@ -2814,7 +2814,7 @@ export default {
    "practice": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Welke regels zijn activiteiten die zich voordoen als Strategies? Kies alle juiste antwoorden.",
+     "q": "In een jaarplan horen de routes keuzes te zijn: wel dit, niet dat. Welke regels zijn gewoon activiteiten die als route zijn opgeschreven? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "De nieuwe planningssoftware invoeren",
@@ -2832,7 +2832,7 @@ export default {
     },
     {
      "lintOk": "select-all, no single key: the absolute word is in a right answer; the other options are plausible ideas",
-     "q": "Welke signalen tonen dat een pagina een poster is geworden? Kies alle juiste antwoorden.",
+     "q": "Een team heeft zijn jaarplan op één pagina gezet. Welke signalen tonen dat die pagina een poster is geworden, die niets meer stuurt? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Vorige week werd een cijfer rood",
@@ -2849,13 +2849,13 @@ export default {
      "why": "Een rood cijfer en een verzoek om een actie te schrappen tonen dat de pagina in gebruik is."
     },
     {
-     "q": "Zet je werk aan een zwakke pagina van een klant in een zinnige volgorde.",
+     "q": "Een klant heeft een jaarplan op één pagina dat vol losse activiteiten staat en niets stuurt. Je helpt het te verbeteren. Zet de stappen in een zinnige volgorde.",
      "kind": "order",
      "items": [
       "Vragen wat de schrijvers wilden veranderen",
       "Activiteiten terugbrengen tot gekozen routes",
       "Met hen een eigenaar per regel afspreken",
-      "Vastleggen wanneer cijfers worden besproken"
+      "Vastleggen wanneer die eigenaars de cijfers bespreken"
      ],
      "why": "Eerst de bedoeling, dan de keuze, dan wie het draagt, dan hoe het wordt gevolgd."
     }
@@ -3008,7 +3008,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Een kernresultaat luidt “5S invoeren in het magazijn”. Wat is de beste verbetering?",
+     "q": "Onder een doel staat als meetbaar resultaat: “5S invoeren in het magazijn”, een methode voor een opgeruimde werkplek. Wat is de beste verbetering?",
      "kind": "best",
      "options": [
       "Een datum toevoegen waarop de 5S-training klaar moet zijn",
@@ -3021,7 +3021,7 @@ export default {
      "why": "Dit zegt wat er in het werk anders moet zijn. Een auditscore laat zien dat 5S gevolgd wordt, niet dat het helpt."
     },
     {
-     "q": "Waarom stellen veel organisaties OKR’s per kwartaal en niet alleen per jaar?",
+     "q": "Een OKR is een doel in woorden met een paar meetbare resultaten. Waarom stellen veel organisaties die per kwartaal en niet alleen per jaar?",
      "options": [
       "Zodat de kernresultaten klein genoeg zijn om in een keer af te ronden",
       "Omdat een verbetering na drie maanden klaar hoort te zijn",
@@ -3084,7 +3084,7 @@ export default {
      "why": "Een richting in woorden, een gemeten uitkomst en iets wat je doet om er te komen."
     },
     {
-     "q": "Zet deze in de volgorde waarin ze kwamen.",
+     "q": "Doelen met meetbare resultaten (OKR’s) hebben een geschiedenis: Drucker, Intel, Google en een boek. Zet deze gebeurtenissen in de volgorde waarin ze gebeurden.",
      "kind": "order",
      "items": [
       "Drucker schrijft over management by objectives",
@@ -3254,11 +3254,11 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Waarvoor is de wekelijkse check-in op OKR’s vooral bedoeld?",
+     "q": "Een team heeft kwartaaldoelen met meetbare resultaten en houdt elke week een korte check-in. Waarvoor is die check-in vooral bedoeld?",
      "hint": "Denk aan het verschil met een verslag aan de baas.",
      "options": [
       "De manager melden welke taken zijn afgevinkt",
-      "De kernresultaten een eindscore geven nu het nog vers is",
+      "De resultaten een eindscore geven nu het nog vers is",
       "Sturen: cijfers bekijken en bijdraaien nu het nog kan",
       "Nieuwe doelen toevoegen als het team uren over heeft"
      ],
@@ -3266,7 +3266,7 @@ export default {
      "why": "Het is het moment om te sturen. Een lijst met vinkjes zegt niets over de cijfers."
     },
     {
-     "q": "Een team scoort 0,4 op een kernresultaat. Wat is het beste om met die score te doen?",
+     "q": "Aan het eind van het kwartaal geeft een team elk meetbaar resultaat een score van 0 tot 1. Eén resultaat krijgt 0,4. Wat is het beste om met die score te doen?",
      "kind": "best",
      "options": [
       "Als deelresultaat in de beoordeling van de teamleden zetten",
@@ -3305,7 +3305,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Wat hoort in een wekelijkse check-in? Kies alle goede antwoorden.",
+     "q": "Een team met kwartaaldoelen en meetbare resultaten houdt elke week een korte check-in. Wat hoort daarin? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Wat het team vorige week probeerde",
@@ -3322,10 +3322,10 @@ export default {
      "why": "De check-in stuurt het werk. Mensen beoordelen en elke week de objective wisselen doen dat niet."
     },
     {
-     "q": "Zet het leven van één OKR-set in volgorde.",
+     "q": "Een team maakt voor een kwartaal een doel met meetbare resultaten (een OKR). Zet de stappen van begin tot eind in volgorde.",
      "kind": "order",
      "items": [
-      "Het niveau nu vinden",
+      "Meten waar het cijfer nu staat",
       "Het niveau om te halen en een datum afspreken",
       "Inchecken en acties aanpassen",
       "Scoren en bespreken waarom"
@@ -3374,7 +3374,7 @@ export default {
    "pre": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Een kernresultaat is bedoeld als gewaagd reikdoel. Wat moet het team vooraf afspreken?",
+     "q": "Een team stelt met opzet een doel dat veel hoger ligt dan wat nu lukt, om nieuwe wegen te zoeken. Wat moet het team vooraf afspreken?",
      "options": [
       "Dat de teamleden het helemaal moeten halen",
       "Dat een deel ervan halen al goed kan zijn",
@@ -3467,7 +3467,7 @@ export default {
    "recall": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Een kernresultaat moet lukken omdat er een klantcontract van afhangt. Wat is de beste manier om het te behandelen?",
+     "q": "Een team werkt met twee soorten kwartaaldoelen: toegezegd (moet lukken) en reikdoel (ver reiken, deels halen is goed). Van één resultaat hangt een klantcontract af. Hoe behandel je dat het beste?",
      "kind": "best",
      "options": [
       "Als reikdoel, zodat het team vrij nieuwe dingen kan proberen",
@@ -3480,7 +3480,7 @@ export default {
      "why": "Een toegezegde regel hoort volledig gehaald te worden. Met 0,7 genoegen nemen maakt er weer een reikdoel van."
     },
     {
-     "q": "Een fabriek houdt veiligheidscijfers op het bord en schrijft ook OKR’s. Wat is de beste verdeling?",
+     "q": "Een fabriek volgt veiligheidscijfers op het bord (KPI’s). Ze schrijft ook OKR’s: doelen in woorden met meetbare resultaten. Wat is de beste verdeling tussen die twee?",
      "kind": "best",
      "options": [
       "De cijfers gaan in de OKR’s, zodat er één lijst is",
@@ -3518,7 +3518,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Koppel elke situatie aan de manier waarop je het doel zou schrijven.",
+     "q": "Een team zet kwartaaldoelen. Sommige moeten lukken (toegezegd), sommige mogen ver reiken (reikdoel), en gewoon werk volg je met een vast cijfer. Hoe schrijf je elk geval?",
      "kind": "match",
      "pairs": [
       [
@@ -3531,13 +3531,13 @@ export default {
       ],
       [
        "Dagelijkse leveringen die goed lopen",
-       "Als KPI blijven volgen"
+       "Volgen met een vast cijfer (KPI)"
       ]
      ],
      "why": "Wat moet, is toegezegd; een reikdoel vraagt ruimte en stabiel werk vraagt volgen."
     },
     {
-     "q": "Welke signalen zeggen dat een toegezegd kernresultaat als reikdoel wordt behandeld? Kies alle goede antwoorden.",
+     "q": "Een resultaat is “toegezegd”: het moet dit kwartaal lukken. Welke signalen zeggen dat het toch als vrijblijvend reikdoel wordt behandeld? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Het etiket is voor het kwartaal gegeven",
@@ -3610,7 +3610,7 @@ export default {
    "title": "OKR’s aan beloning koppelen",
    "pre": [
     {
-     "q": "Een bedrijf betaalt een bonus op de OKR-score. Wat is het waarschijnlijkste effect op de kernresultaten van volgend kwartaal?",
+     "q": "Een bedrijf geeft teams elk kwartaal meetbare resultaten om te halen en betaalt een bonus op de score. Wat is het waarschijnlijkste effect op wat de teams volgend kwartaal opschrijven?",
      "options": [
       "Mensen schrijven gewaagdere, voor een hogere bonus",
       "Mensen schrijven veiligere die ze zeker kunnen halen",
@@ -3721,7 +3721,7 @@ export default {
    "said": "Wat je in projecten hoort: “Wat zou jij opschrijven als je bonus ervan afhing?”",
    "recall": [
     {
-     "q": "Waarom stopt het afschaffen van de bonus niet al het spelen met kernresultaten?",
+     "q": "Een team zet kwartaaldoelen met meetbare resultaten. Na klachten over gesjoemel met de scores schaft de directie de bonus erop af. Waarom stopt dat niet al het sjoemelen?",
      "options": [
       "Omdat teams hun scores dan verborgen houden voor het management",
       "Omdat een gemist doel ook zonder geld op het spel pijn doet",
@@ -3732,7 +3732,7 @@ export default {
      "why": "Labonderzoek vond opschroeven bij een gemist doel met en zonder beloning. Geld is een van meerdere soorten druk."
     },
     {
-     "q": "Een manager zegt: “Dan mogen OKR’s nooit in een beoordelingsgesprek ter sprake komen.” Wat is het beste antwoord?",
+     "q": "Je raadt aan geen loon te koppelen aan de scores van kwartaaldoelen. Een manager zegt: “Dan mogen die doelen nooit in een beoordelingsgesprek ter sprake komen.” Wat is het beste antwoord?",
      "kind": "best",
      "options": [
       "“Klopt, doelen horen niet thuis in dat gesprek.”",
@@ -3745,7 +3745,7 @@ export default {
      "why": "Wat iemand deed en leerde doet ertoe. Het risico zit in de automatische koppeling tussen score en geld."
     },
     {
-     "q": "Je bekijkt na het kwartaal de OKR’s van een team. Wat is het beste bewijs voor OKR-toneel?",
+     "q": "Een team zette per kwartaal doelen met meetbare resultaten (OKR’s). Je kijkt terug. Wat is het beste bewijs dat het alleen voor de vorm gebeurde?",
      "kind": "best",
      "options": [
       "Een kernresultaat eindigde op 0,5 en het team besprak toen waarom",
@@ -3758,7 +3758,7 @@ export default {
      "why": "Een doel dat na de uitkomst is geschreven, stuurt niets. De andere drie laten een set zien die gebruikt wordt."
     },
     {
-     "q": "Een locatie werkt met OKR’s op vier lagen en teams noemen het papierwerk. Wat is de beste eerste zet?",
+     "q": "Een locatie werkt met doelen en meetbare resultaten (OKR’s) op vier lagen, van fabriek tot medewerker. De teams noemen het papierwerk. Wat is de beste eerste zet?",
      "kind": "best",
      "options": [
       "Per laag een OKR-coach zetten om de formuleringen te verbeteren",
@@ -3772,7 +3772,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Wat kun je redelijkerwijs zeggen over het onderzoek van Microsoft-onderzoekers naar OKR’s in softwareteams?",
+     "q": "Onderzoekers van Microsoft interviewden en ondervroegen softwareteams over hun gebruik van doelen met meetbare resultaten (OKR’s). Wat kun je daar eerlijk uit opmaken?",
      "options": [
       "Het laat zien dat teams met OKR’s meer leveren",
       "Het beschrijft de praktijk en bewijst geen effect van OKR",
@@ -3786,7 +3786,7 @@ export default {
    "practice": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Wat verwacht je zodra OKR-scores de bonus bepalen? Kies alle goede antwoorden.",
+     "q": "Een team krijgt een bonus die afhangt van de scores op zijn kwartaaldoelen. Wat verwacht je? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Lagere niveaus in de eerste voorstellen",
@@ -3803,7 +3803,7 @@ export default {
      "why": "Geld op de score beloont een veilig doel en ruim tellen. Het geeft geen reden om een misser te delen."
     },
     {
-     "q": "Koppel elke uitspraak aan wat ze je vertelt.",
+     "q": "Een team werkt met kwartaaldoelen. Je hoort drie opmerkingen. Wat vertelt elke opmerking over hoe het met die doelen gaat?",
      "kind": "match",
      "pairs": [
       [
@@ -3815,14 +3815,14 @@ export default {
        "Een ritueel zonder sturing"
       ],
       [
-       "“We zijn met het tweede rapport gestopt voor een vrije middag.”",
-       "De set verandert het werk"
+       "“We zijn met het tweede rapport gestopt, dat gaf een middag tijd.”",
+       "De doelen veranderen het werk"
       ]
      ],
      "why": "Luister hoe het getal gekozen is en of er iets anders wordt gedaan."
     },
     {
-     "q": "Een klant vraagt je te bevestigen dat OKR “wetenschappelijk bewezen” is. Wat zeg je?",
+     "q": "Een klant wil met doelen en meetbare resultaten (OKR’s) gaan werken en vraagt je te bevestigen dat de methode “wetenschappelijk bewezen” is. Wat zeg je?",
      "options": [
       "“Ja, want het doelenonderzoek dekt de methode.”",
       "“Delen rusten op doelenonderzoek; het geheel is niet getest.”",
@@ -3968,7 +3968,7 @@ export default {
    "recall": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Een bakkerij start met 4DX. Wat hoort bij haar wervelwind?",
+     "q": "4DX noemt het dagelijkse werk van een team de wervelwind. Een bakkerij start ermee. Wat hoort bij haar wervelwind?",
      "options": [
       "Een brand die de hele bakkerij een week of langer stillegt",
       "De orders van vandaag gebakken de deur uit krijgen",
@@ -3980,7 +3980,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Welke regel is het beste geschreven als wildly important goal?",
+     "q": "4DX vraagt om een “wildly important goal”: het ene doel boven de rest, met een begin, een eind en een datum. Welke regel is het beste geschreven?",
      "kind": "best",
      "options": [
       "Veel beter gaan leveren dan we vorig jaar deden",
@@ -4006,7 +4006,7 @@ export default {
      "why": "Het achterlopende cijfer zegt hoe het afliep. Het voorlopende komt eerder, voorspelt dat en ligt binnen bereik."
     },
     {
-     "q": "Koppel elk van de vier disciplines aan wat je in een team zou zien.",
+     "q": "4DX is een methode met vier disciplines om één doel naast het gewone werk te halen. Koppel elke discipline aan wat je in een team zou zien.",
      "kind": "match",
      "pairs": [
       [
@@ -4032,12 +4032,12 @@ export default {
    "practice": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Wat doet de dagelijkse wervelwind? Kies alle juiste antwoorden.",
+     "q": "De methode 4DX noemt het dagelijkse werk van een team de wervelwind. Wat doet die wervelwind? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Hij wijst op slecht leiderschap",
       "Hij vraagt nu meteen aandacht",
-      "Hij verdwijnt zodra er een WIG is",
+      "Hij verdwijnt zodra er een topdoel is",
       "Hij houdt het bedrijf draaiende",
       "Hij kan nieuw werk verdringen"
      ],
@@ -4049,7 +4049,7 @@ export default {
      "why": "De wervelwind blijft. 4DX maakt daarbinnen ruimte voor één verbetering."
     },
     {
-     "q": "Een team wil vijf wildly important goals. Wat zouden de auteurs van 4DX zeggen?",
+     "q": "4DX werkt met “wildly important goals” (WIG’s): topdoelen die naast het gewone werk voorrang krijgen. Een team wil er vijf. Wat zeggen de auteurs?",
      "options": [
       "Vijf kan, met een eigen scorebord per doel",
       "Breng het terug tot hooguit twee doelen",
@@ -4060,13 +4060,13 @@ export default {
      "why": "Hun regel is dat geen team aan meer dan twee WIG’s tegelijk werkt."
     },
     {
-     "q": "Zet de vier disciplines in de volgorde van het boek.",
+     "q": "4DX heeft vier disciplines: gewoontes waarmee een team één doel haalt. In het boek staan ze van doel kiezen tot volhouden. Zet ze in die volgorde.",
      "kind": "order",
      "items": [
-      "Richt je op het allerbelangrijkste",
-      "Werk aan de voorlopende cijfers",
-      "Houd een scorebord bij dat motiveert",
-      "Maak een vast ritme van verantwoording"
+      "Richt je op het allerbelangrijkste doel",
+      "Werk aan de acties die dat doel voorspellen",
+      "Houd de stand bij op een bord dat motiveert",
+      "Leg wekelijks verantwoording af aan elkaar"
      ],
      "why": "Kies het doel, zoek wat het aandrijft, maak de stand zichtbaar en houd dan het ritme vast."
     }
@@ -4115,7 +4115,7 @@ export default {
    "title": "Met één team door 4DX",
    "pre": [
     {
-     "q": "Een team start met 4DX. De leider wil het doel, de cijfers en het bord in één mail aankondigen. Wat is het grootste risico?",
+     "q": "Een team gaat met 4DX aan de slag: één doel, een paar cijfers en een bord. De leider wil die in één mail aankondigen. Wat is het grootste risico?",
      "options": [
       "De mail wordt te lang om op een telefoon te lezen",
       "Het team ziet het niet als zijn eigen project",
@@ -4203,7 +4203,7 @@ export default {
    "recall": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Een expeditieteam twijfelt tussen te late vrachtwagens en traag papierwerk. Wat is de beste vraag om zijn WIG te kiezen?",
+     "q": "Een expeditieteam mag maar één verbeterdoel kiezen, en twijfelt tussen te late vrachtwagens en traag papierwerk. Wat is de beste vraag om te kiezen?",
      "kind": "best",
      "options": [
       "“Welke van die twee klussen kost ons nu de meeste uren?”",
@@ -4242,7 +4242,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Een teamlid zegt in de sessie: “Ik ga proberen beter op de kwaliteit te letten.” Wat is de beste reactie?",
+     "q": "In een wekelijks overleg over een verbeterdoel zegt ieder wat hij die week gaat doen. Een teamlid zegt: “Ik ga proberen beter op de kwaliteit te letten.” Wat is de beste reactie?",
      "kind": "best",
      "options": [
       "“Goed, aandacht is wat we nodig hebben. Volgende, graag.”",
@@ -4258,7 +4258,7 @@ export default {
    "practice": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Welke zijn eenmalige acties en geen voorlopende cijfers? Kies alle juiste antwoorden.",
+     "q": "Een team zoekt iets om elke week te tellen dat het doel voorspelt (een voorlopend cijfer). Sommige voorstellen doe je maar één keer. Welke zijn dat? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Een tweede etikettenscanner kopen",
@@ -4275,7 +4275,7 @@ export default {
      "why": "Het kunnen goede weektoezeggingen zijn, maar eenmaal gedaan valt er niets meer te volgen."
     },
     {
-     "q": "Zet de drie stappen van een wekelijkse WIG-sessie in volgorde.",
+     "q": "Een team heeft elke week een kort overleg over zijn ene topdoel, met een bord met cijfers en een toezegging (belofte) per persoon. Zet de drie stappen in volgorde.",
      "kind": "order",
      "items": [
       "Melden hoe de toezeggingen van vorige week gingen",
@@ -4285,14 +4285,14 @@ export default {
      "why": "Eerst verantwoorden, dan terugkijken, dan plannen."
     },
     {
-     "q": "Halverwege de sessie begint iemand over een machine die vanochtend stuk ging. Wat doe je?",
+     "q": "Een team houdt een wekelijks overleg van twintig minuten over zijn ene verbeterdoel. Halverwege begint iemand over een machine die vanochtend stuk ging. Wat doe je?",
      "options": [
       "Nu oplossen, het hele team zit er toch al bij elkaar",
-      "Noteren voor het dagoverleg en doorgaan",
+      "Noteren voor het dagoverleg en gewoon doorgaan",
       "De sessie stoppen en volgende week opnieuw beginnen",
       "De sessie eraan besteden en volgende week inhalen"
      ],
-     "answer": "Noteren voor het dagoverleg en doorgaan",
+     "answer": "Noteren voor het dagoverleg en gewoon doorgaan",
      "why": "Het doet ertoe, en het hoort bij de wervelwind. De sessie blijft bij de WIG."
     }
    ],
@@ -4340,14 +4340,14 @@ export default {
    "title": "Wanneer 4DX past",
    "pre": [
     {
-     "q": "Een proces heeft een terugkerende fout en niemand kent de oorzaak. Een manager stelt 4DX voor met twee voorlopende cijfers. Wat is het grootste probleem?",
+     "q": "Een proces maakt steeds dezelfde fout en niemand kent de oorzaak. Een manager wil toch wekelijks twee acties gaan tellen die de fout moeten voorkomen. Wat is het grootste probleem?",
      "options": [
       "Een fout past niet in de vorm “van X naar Y”",
-      "Welke acties hem voorspellen is nog een gok",
-      "Een fout is iets voor onderhoud en niet voor een WIG",
+      "Welke acties gaan helpen, is nog een gok",
+      "Een fout is iets voor onderhoud, niet voor een teamdoel",
       "Het doel moet eerst over meer teams worden verdeeld"
      ],
-     "answer": "Welke acties hem voorspellen is nog een gok",
+     "answer": "Welke acties gaan helpen, is nog een gok",
      "why": "Zonder bekende oorzaak is een voorlopend cijfer een gok. Zoek eerst de oorzaak, bijvoorbeeld met een A3."
     }
    ],
@@ -4436,7 +4436,7 @@ export default {
    "recall": [
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Je kunt één van vier teams helpen met 4DX. Welke situatie past het beste bij die aanpak?",
+     "q": "4DX is een methode waarin een team wekelijks vaste acties doet om één doel te halen. Je kunt er één van vier teams mee helpen. Bij welk team past het het beste?",
      "kind": "best",
      "options": [
       "Een servicedesk waarvan de vertraging vooral aan een leverancier ligt",
@@ -4449,20 +4449,20 @@ export default {
      "why": "Bekende oorzaken en zeggenschap. De andere missen zeggenschap, een bekende werkwijze of een bekende oorzaak."
     },
     {
-     "q": "Een team overlegt al dagelijks bij zijn bord en neemt een WIG aan. Wat is de beste opzet?",
+     "q": "Een team overlegt al elke dag bij zijn bord. Nu kiest het één verbeterdoel dat voorrang krijgt. Wat is de beste opzet?",
      "kind": "best",
      "options": [
       "Het dagoverleg vervangen door één lange WIG-sessie",
       "Een kort weekmoment voor toezeggingen, met een eigen agenda",
-      "De WIG dagelijks bespreken als er aan het eind nog tijd over is",
+      "Het doel dagelijks bespreken als er aan het eind tijd over is",
       "Een tweede bord met dezelfde cijfers ophangen in een andere ruimte"
      ],
      "answer": "Een kort weekmoment voor toezeggingen, met een eigen agenda",
-     "close": "De WIG dagelijks bespreken als er aan het eind nog tijd over is",
+     "close": "Het doel dagelijks bespreken als er aan het eind tijd over is",
      "why": "Tijd “over aan het eind” is er zelden. Een vast, apart moment beschermt de WIG zonder tweede systeem."
     },
     {
-     "q": "Wat kun je eerlijk zeggen over onderzoek en een 4DX-scorebord?",
+     "q": "4DX zet de stand van het team op een scorebord. Een klant vraagt wat onderzoek daarover zegt. Wat kun je eerlijk zeggen?",
      "options": [
       "Experimenten hebben laten zien dat 4DX-borden resultaten verhogen",
       "Voortgang noteren helpt; 4DX als geheel mist een gecontroleerde toets",
@@ -4473,7 +4473,7 @@ export default {
      "why": "De bevindingen gaan over voortgang volgen, doelen en feedback in het algemeen. Sommige feedback verlaagt zelfs de prestatie."
     },
     {
-     "q": "Een voorlopend cijfer haalt wekenlang de norm, het achterlopende beweegt niet. Wat controleer je eerst?",
+     "q": "Een team telt wekelijks hoe vaak het een vaste controle doet (voorlopend cijfer). Die telling haalt al weken de norm, maar de klachten (achterlopend cijfer) dalen niet. Wat ga je eerst na?",
      "options": [
       "Of de norm voor de actie niet hoger moet",
       "Of de actie goed wordt gedaan en het resultaat aandrijft",
@@ -4486,7 +4486,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Wat pleit ertegen om nu voor dit doel met 4DX te starten? Kies alle juiste antwoorden.",
+     "q": "4DX werkt met wekelijkse acties waarvan het team al weet dat ze het doel dichterbij brengen. Een team wil het nu voor zijn doel gebruiken. Wat pleit ertegen? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Het team overlegt al dagelijks",
@@ -4503,30 +4503,30 @@ export default {
      "why": "Een dagoverleg en een helder doel helpen juist."
     },
     {
-     "q": "Koppel elke situatie aan de plek die het werk aan de WIG krijgt.",
+     "q": "Je voert 4DX in, een methode met een wekelijks moment voor één verbeterdoel. De situatie per team verschilt. Wat past bij welke situatie?",
      "kind": "match",
      "pairs": [
       [
-       "Dagoverleg volgt het doel al goed",
-       "Alleen een weektoezegging erbij"
+       "Het dagoverleg volgt het doel al goed",
+       "Alleen een wekelijkse toezegging erbij"
       ],
       [
-       "Doorbraak van de fabriek op doorlooptijd",
-       "De WIG wordt het teamaandeel"
+       "De fabriek wil als grote sprong een veel kortere doorlooptijd",
+       "Elk team neemt zijn deel als eigen doel"
       ],
       [
-       "Leiders schrijven alle doelen voor elke ploeg",
-       "Zelf het topniveau kiezen, verder veto"
+       "Leiders schrijven tot nu toe alle doelen voor elke ploeg",
+       "Leiding kiest het topdoel, ploegen de rest; leiding mag afkeuren"
       ],
       [
-       "Ochtendbespreking loopt steeds uit",
-       "De verbetering een eigen moment geven"
+       "Het ochtendoverleg loopt steeds uit",
+       "Een eigen wekelijks moment voor de verbetering"
       ]
      ],
      "why": "Benut wat al werkt, sluit aan op de lijn erboven, laat teams kiezen en bescherm de tijd."
     },
     {
-     "q": "Op een bord staat bij de naam van elke operator een rode of groene stip. Wat is het beste advies?",
+     "q": "Op een bord van een team staat bij de naam van elke operator een rode of groene stip: die haalde zijn eigen aantal wel of niet. Wat is het beste advies?",
      "kind": "best",
      "options": [
       "Zo laten, want met namen op een bord gaan mensen harder werken",
@@ -4691,7 +4691,7 @@ export default {
    "said": "Wat je hoort in projecten: “Alle borden staan op groen, waarom halen we het jaardoel dan niet?”",
    "recall": [
     {
-     "q": "Een teamlid meldt een gemiste toezegging. Wat is de beste eerste reactie van de leider?",
+     "q": "In een wekelijks teamoverleg zegt iedereen toe wat hij die week doet. Een teamlid meldt dat zijn toezegging niet gelukt is. Wat is de beste eerste reactie van de leider?",
      "kind": "best",
      "options": [
       "“Wie had er nog meer voor moeten zorgen dat dit gebeurde?”",
@@ -4705,7 +4705,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Een directeur wil een derde WIG geven aan een team dat er twee heeft. Wat zeg je het beste?",
+     "q": "Een team werkt aan twee topdoelen naast zijn gewone werk (WIG’s). Een directeur wil er een derde bij. Wat zeg je het beste?",
      "kind": "best",
      "options": [
       "“Voeg hem toe en maak de weeksessie langer om hem in te passen.”",
@@ -4718,7 +4718,7 @@ export default {
      "why": "Zo krijgt de leider een echte keuze en blijft de focus. Een regel aanhalen stopt het gesprek zonder iets op te lossen."
     },
     {
-     "q": "Je coacht teamleider Nadia en vertrekt in juni. Welk plan geeft haar weeksessie de beste kans?",
+     "q": "Teamleider Nadia houdt elke week een kort teamoverleg over één verbeterdoel. Jij coacht haar en vertrekt in juni. Welk plan geeft dat overleg de beste kans om te blijven bestaan?",
      "options": [
       "Jij zit voor tot juni en zij neemt het op je laatste dag over",
       "Zij zit vanaf week twee voor, jij coacht, samen oordeel je in mei",
@@ -4730,7 +4730,7 @@ export default {
     },
     {
      "lintOk": "offtopic false positive: a plausible idea that the lesson words differently",
-     "q": "Een folder zegt: “4DX is bewezen, kijk naar deze resultaten.” Wat is het beste antwoord?",
+     "q": "4DX is een methode om één verbeterdoel te halen. Een folder van de verkoper zegt: “Bewezen, kijk naar deze resultaten bij klanten.” Wat is het beste antwoord?",
      "kind": "best",
      "options": [
       "“Dit zijn klantverhalen van de verkoper, geen gecontroleerde toets.”",
@@ -4743,7 +4743,7 @@ export default {
      "why": "De verhalen kunnen best kloppen. Ze tonen niet wat de methode veroorzaakte, of wat er gebeurde waar ze mislukte."
     },
     {
-     "q": "Een klant zegt dat de week van het team vol zit en wil toch 4DX. Welke vraag kun je het beste eerst stellen?",
+     "q": "Een klant wil met 4DX aan de slag, een methode met een wekelijks overleg over één doel. Hij zegt dat de week van het team al vol zit. Welke vraag is het beste om eerst te stellen?",
      "kind": "best",
      "options": [
       "“Hoeveel cijfers kunnen de teamborden straks tegelijk tonen?”",
@@ -4758,13 +4758,13 @@ export default {
    ],
    "practice": [
     {
-     "q": "Wat wijst erop dat een bord voor verwijten wordt gebruikt? Kies alle juiste antwoorden.",
+     "q": "Een teambord toont elke week groen of rood per doel. Wat wijst erop dat het bord wordt gebruikt om mensen de schuld te geven? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Doelen staan op wat zeker lukt",
       "Een team meldt rood en zegt waarom",
       "Cijfers komen pas na de slechte week",
-      "Een team wijzigt een voorlopend cijfer",
+      "Een team wijzigt de wekelijkse actie die het telt",
       "Niemand vraagt hulp in de sessie"
      ],
      "answers": [
@@ -4775,7 +4775,7 @@ export default {
      "why": "Open rood en een gewijzigde gok tonen een team dat zijn bord durft te gebruiken. De andere drie zijn signalen, geen bewijs: ga ze na."
     },
     {
-     "q": "Wat hoort in een eerlijk antwoord over het bewijs? Kies alle juiste antwoorden.",
+     "q": "4DX is een methode om één verbetering naast het gewone werk te halen. Een klant vraagt of bewezen is dat ze werkt. Wat hoort in een eerlijk antwoord? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "De verhalen van de uitgever beslissen de zaak",
@@ -4792,13 +4792,13 @@ export default {
      "why": "Een eigen proef geeft informatie zonder veel te bewijzen. Verhalen van de verkoper beslissen niets, en een ontbrekende studie bewijst geen mislukking."
     },
     {
-     "q": "Zet je overdracht aan een teamleider in een zinvolle volgorde.",
+     "q": "Jij zit nu het wekelijkse teamoverleg over een verbeterdoel voor. Een teamleider neemt het van je over. Zet de stappen in een zinvolle volgorde.",
      "kind": "order",
      "items": [
-      "Jij zit voor en de leider kijkt mee",
-      "De leider zit voor en jij geeft feedback",
-      "De leider zit voor zonder dat jij er bent",
-      "Op de toetsdatum beslissen jullie samen over doorgaan"
+      "Jij zit voor en de teamleider kijkt mee",
+      "De teamleider zit voor en jij geeft feedback",
+      "De teamleider zit voor zonder dat jij erbij bent",
+      "Samen kijken hoe het ging en beslissen over doorgaan"
      ],
      "why": "Voordoen, coachen, loslaten en dan oordelen."
     }
