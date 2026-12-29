@@ -22,6 +22,7 @@ export default {
       parts: [
         {
           id: 'speeds',
+          model: { id: 'perf.rhythm.decidemonth.speeds', after: 1 },
           title: 'Faster and slower',
           teach: [
             'A daily start and a weekly meeting are fast: they deal with what has to happen today or this week.\n\nSome questions cannot be answered that way. Has the maintenance crew been too small for months? Are completions slowly dropping? You only see that in the trend: the direction of a number over several months.',
@@ -62,6 +63,7 @@ export default {
         },
         {
           id: 'example',
+          model: { id: 'perf.rhythm.decidemonth.example', after: 'example' },
           title: 'An example',
           example: {
             kind: 'worked',
@@ -184,6 +186,7 @@ export default {
       parts: [
         {
           id: 'chart',
+          model: { id: 'perf.rhythm.monthly.chart', after: 1 },
           title: 'The bowling chart in brief',
           teach: [
             'The monthly performance review is where the plant manager and his department heads look at the slow numbers and the breakthrough objectives, often in 60 to 90 minutes. It deals with trends and with decisions about people and money, not with yesterday.\n\nIn hoshin kanri this is the monthly check on each objective (lesson “Hoshin kanri and catchball”).',
@@ -195,6 +198,7 @@ export default {
         },
         {
           id: 'exceptions',
+          model: { id: 'perf.rhythm.monthly.exceptions', after: 1 },
           title: 'Only the exceptions',
           teach: [
             'Management by exception means: discuss the red rows, plus green rows that look too good to be true. Skip the rest.',
@@ -206,6 +210,7 @@ export default {
         },
         {
           id: 'signal',
+          model: { id: 'perf.rhythm.monthly.signal', after: 1 },
           title: 'First: is there a signal?',
           teach: [
             'Anything serious, such as a safety incident, is always looked into, red or not. That does not wait for this meeting.\n\nFor any other red row:\n1. Is the action line crossed? Do what was agreed.\n2. If not: is there a chart with limits and about ten points? No: “too early to tell”, with who arranges the chart and when you look again.\n3. Is there a signal? Yes: check the count, then find the cause. No: “within normal variation”.\n\nLevel not good enough, signal or not: improvement project.',
@@ -223,6 +228,7 @@ export default {
         },
         {
           id: 'counter',
+          model: { id: 'perf.rhythm.monthly.counter', after: 1 },
           title: 'The one-page countermeasure',
           teach: [
             'For a red row that needs action the owner brings a countermeasure on one page: the gap, the cause as far as known, the action, the owner, the date and the result expected. Some plants use an A3, a single sheet of A3 paper.\n\nOther red rows get a short note.',
@@ -381,6 +387,7 @@ export default {
       parts: [
         {
           id: 'ways',
+          model: { id: 'perf.rhythm.adjust.ways', after: 1 },
           title: 'Four ways',
           teach: [
             'June. A grid operator wants to deliver 1200 new connections this year. It has 460. At this pace it won’t make it.\n\nThere are then four ways: work differently (another countermeasure), move people or money, say openly that you expect less, or change the goal.',
@@ -404,6 +411,7 @@ export default {
         },
         {
           id: 'change',
+          model: { id: 'perf.rhythm.adjust.change', after: 0 },
           title: 'When the goal may change',
           teach: [
             'A goal may change when something it rested on is no longer true: a new rule from the council, a big customer leaving, a supplier going under. Not because it is hard.\n\nAgree that only whoever set the goal, or is in charge of it now, changes it. That is a way of working from practice. It happens openly: the old number stays visible, with the new one next to it, the reason and the date. Quietly adjusting is the expensive way.',
@@ -415,6 +423,7 @@ export default {
         },
         {
           id: 'shift',
+          model: { id: 'perf.rhythm.adjust.shift', after: 0 },
           title: 'Moving people or money',
           teach: [
             'Moving something takes it away somewhere else. Have three things ready with each proposal: what it is estimated to bring, what is left undone because of it and until when, and who is in charge of those people or that money.\n\nIn the example: an extra crew from maintenance from August adds about 100 connections, so 1040 instead of 940. Maintenance that crew would have done is put back. The goal of 1200 stays out of reach.\n\nSafety inspections stay. Ask the head of maintenance which ones those are.',
@@ -592,6 +601,7 @@ export default {
         },
         {
           id: 'again',
+          model: { id: 'perf.rhythm.quarter.again', after: 0 },
           title: 'Would we do it again?',
           teach: [
             'For each decision the managers ask: would we decide this again like this, with what we knew then? The answers: yes, no, yes but differently, or too early to say, with a date.\n\nA good decision can turn out badly. More about that is in Variation and decisions (Deciding under pressure).',

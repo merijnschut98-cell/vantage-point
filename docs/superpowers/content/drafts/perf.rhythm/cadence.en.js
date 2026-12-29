@@ -53,6 +53,7 @@ export default {
         },
         {
           id: 'wrong',
+          model: { id: 'perf.rhythm.meetings.wrong', after: 1 },
           title: 'In the wrong meeting',
           teach: [
             'A problem in the wrong meeting goes wrong in two ways. If today’s shortage only shows up in the monthly review, the order is already late. If a big choice lands at the board, the team talks about something it cannot decide.',
@@ -199,6 +200,7 @@ export default {
       parts: [
         {
           id: 'often',
+          model: { id: 'perf.rhythm.cadence.often', after: 0 },
           title: 'How often?',
           teach: [
             'Build a review cascade: a chain of short meetings that feed each other.\n• Daily or weekly at team level, about 15 minutes standing at the board\n• Weekly or every two weeks at department level\n• Monthly for management.\nThe same definitions all the way up.\n\nEscalation is how the levels connect: a problem a team can’t solve goes up one level, with a date by which a decision comes back down. The daily ladder in a plant is in Land (Tiered meetings and escalation).',
@@ -216,6 +218,7 @@ export default {
         },
         {
           id: 'agenda',
+          model: { id: 'perf.rhythm.cadence.agenda', after: 0 },
           title: 'Fixed agenda, one action list',
           teach: [
             'Use a fixed agenda, the same short order every time: actions from last time, the numbers against target, one or two problems in depth, new actions. Same time, same place.\n\nKeep one action list: who does what by when. Make it visible, so anyone walking past sees where the team stands. An action list nobody looks at the next time is how a rhythm dies.',
@@ -230,6 +233,7 @@ export default {
         },
         {
           id: 'chair',
+          model: { id: 'perf.rhythm.cadence.chair', after: 1 },
           title: 'Who chairs?',
           teach: [
             'Design for your exit from day one. A line manager chairs as early as possible, preferably from the first meeting; you open the first few at most. You coach from the side, then step back. That gradual handover to the people who run the work is the real deliverable.\n\nA line manager runs the daily work, such as a production chief. Coaching means watching along and talking afterwards about what can go better.',
@@ -399,6 +403,7 @@ export default {
       parts: [
         {
           id: 'done',
+          model: { id: 'perf.rhythm.followup.done', after: 0 },
           title: 'Done is not worked',
           teach: [
             'An action is done when the work is carried out: the instruction is written, the parts are ordered. Worked is something else: the problem you did it for has become smaller.\n\nSo write next to each action which number or complaint should change, and when you will look.',
@@ -441,6 +446,7 @@ export default {
         },
         {
           id: 'choose',
+          model: { id: 'perf.rhythm.followup.choose', after: 0 },
           title: 'Keep, renew, drop or hand over',
           teach: [
             'Go through the list and choose one of four for each action:\n• Keep: still needed, with an owner and a date.\n• Renew: the problem is still there, but this step does not work. New step, new date.\n• Drop: no longer needed. Write why.\n• Hand over: too big for an action list, so to a project with an owner.',
@@ -455,6 +461,7 @@ export default {
         },
         {
           id: 'hours',
+          model: { id: 'perf.rhythm.followup.hours', after: 1 },
           title: 'How much fits in a week?',
           teach: [
             'Before you add an action, count how many hours people have for it next to their normal work. Say: five people with two hours a week each. That is ten hours. If actions worth forty hours are already open, those alone take four weeks.',
@@ -640,6 +647,7 @@ export default {
         },
         {
           id: 'proposal',
+          model: { id: 'perf.rhythm.calendar.proposal', after: 0 },
           title: 'One proposal',
           teach: [
             'Propose one change, not five. There are two forms:\n• Move a meeting to after the moment the numbers are there.\n• Take the decision in a meeting that already exists, on the right day.\n\nThe second form usually asks the least extra time, so look there first.',

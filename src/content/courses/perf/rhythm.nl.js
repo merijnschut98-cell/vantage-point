@@ -66,6 +66,10 @@ export default {
     },
     {
      "id": "wrong",
+     "model": {
+      "id": "perf.rhythm.meetings.wrong",
+      "after": 1
+     },
      "title": "In het verkeerde overleg",
      "teach": [
       "Een probleem in het verkeerde overleg loopt op twee manieren mis. Komt het tekort van vandaag pas in het maandoverleg, dan is de order al te laat. Komt een grote keuze aan het bord, dan praat de ploeg over iets wat ze niet kan beslissen.",
@@ -260,6 +264,10 @@ export default {
    "parts": [
     {
      "id": "often",
+     "model": {
+      "id": "perf.rhythm.cadence.often",
+      "after": 0
+     },
      "title": "Hoe vaak?",
      "teach": [
       "Bouw een overlegstructuur (review cascade): een keten van korte overleggen die elkaar voeden.\n• Dagelijks of wekelijks op teamniveau, zo’n 15 minuten staand aan het bord\n• Wekelijks of tweewekelijks op afdelingsniveau\n• Maandelijks voor het management.\nDezelfde definities van onder tot boven.\n\nEscaleren verbindt de niveaus: een probleem dat een team niet kan oplossen gaat een niveau omhoog, met een datum waarop er een besluit terugkomt. De dagelijkse ladder in een fabriek staat in Landen (Getrapt overleg en escaleren).",
@@ -280,6 +288,10 @@ export default {
     },
     {
      "id": "agenda",
+     "model": {
+      "id": "perf.rhythm.cadence.agenda",
+      "after": 0
+     },
      "title": "Vaste agenda, één actielijst",
      "teach": [
       "Werk met een vaste agenda, elke keer dezelfde korte volgorde: acties van de vorige keer, de cijfers tegen het doel, een of twee problemen in de diepte, nieuwe acties. Zelfde tijd, zelfde plek.\n\nHoud één actielijst bij: wie doet wat voor wanneer. Maak het zichtbaar, zodat iedereen die langsloopt ziet waar het team staat. Een actielijst waar de volgende keer niemand naar kijkt, is hoe een ritme doodgaat.",
@@ -300,6 +312,10 @@ export default {
     },
     {
      "id": "chair",
+     "model": {
+      "id": "perf.rhythm.cadence.chair",
+      "after": 1
+     },
      "title": "Wie zit voor?",
      "teach": [
       "Ontwerp vanaf dag één voor je vertrek. Een lijnmanager zit zo vroeg mogelijk voor, liefst vanaf het eerste overleg; jij opent hooguit de eerste keren. Je coacht vanaf de zijlijn en stapt dan terug. Die geleidelijke overdracht aan de mensen die het werk draaien, is het echte resultaat.\n\nEen lijnmanager stuurt het dagelijkse werk aan, zoals een productiechef. Coachen is meekijken en na afloop bespreken wat beter kan.",
@@ -517,6 +533,10 @@ export default {
    "parts": [
     {
      "id": "done",
+     "model": {
+      "id": "perf.rhythm.followup.done",
+      "after": 0
+     },
      "title": "Klaar is niet gelukt",
      "teach": [
       "Een actie is klaar als het werk gedaan is: de instructie is geschreven, de onderdelen zijn besteld. Gelukt is iets anders: het probleem waarvoor je het deed, is kleiner geworden.\n\nSchrijf daarom bij elke actie welk cijfer of welke klacht moet veranderen, en wanneer je kijkt.",
@@ -576,6 +596,10 @@ export default {
     },
     {
      "id": "choose",
+     "model": {
+      "id": "perf.rhythm.followup.choose",
+      "after": 0
+     },
      "title": "Houden, vernieuwen, schrappen of overdragen",
      "teach": [
       "Loop de lijst na en kies per actie één van vier:\n• Houden: nog nodig, met eigenaar en datum.\n• Vernieuwen: het probleem staat er nog, maar deze stap werkt niet. Nieuwe stap, nieuwe datum.\n• Schrappen: niet meer nodig. Schrijf waarom.\n• Overdragen: te groot voor een actielijst, dus naar een project met een eigenaar.",
@@ -595,6 +619,10 @@ export default {
     },
     {
      "id": "hours",
+     "model": {
+      "id": "perf.rhythm.followup.hours",
+      "after": 1
+     },
      "title": "Hoeveel past er in een week?",
      "teach": [
       "Tel voor je een actie toevoegt hoeveel uur mensen er naast hun gewone werk voor hebben. Stel: vijf mensen met elk twee uur per week. Dat is tien uur. Staan er al acties voor veertig uur open, dan duurt alleen dat al vier weken.",
@@ -841,6 +869,10 @@ export default {
     },
     {
      "id": "proposal",
+     "model": {
+      "id": "perf.rhythm.calendar.proposal",
+      "after": 0
+     },
      "title": "Eén voorstel",
      "teach": [
       "Stel één verandering voor, niet vijf. Er zijn twee vormen:\n• Verplaats een overleg naar na het moment dat de cijfers er zijn.\n• Neem het besluit in een overleg dat al bestaat, op de goede dag.\n\nDe tweede vorm vraagt meestal de minste extra tijd, dus kijk daar eerst.",
@@ -1274,6 +1306,10 @@ export default {
    "parts": [
     {
      "id": "first",
+     "model": {
+      "id": "perf.rhythm.leadstart.first",
+      "after": 1
+     },
      "title": "Je eerste zin",
      "teach": [
       "Begin op de afgesproken tijd, met wie er staat. Wie later komt, sluit aan. Herhaal niets voor hem in de kring.\n\nHeeft hij iets gemist wat hij moet weten, zoals een gevaar, dan vertel je dat hem meteen na de start.",
@@ -1294,6 +1330,10 @@ export default {
     },
     {
      "id": "silent",
+     "model": {
+      "id": "perf.rhythm.leadstart.silent",
+      "after": 0
+     },
      "title": "Als het stil blijft",
      "teach": [
       "Stel je de groep een vraag en blijft het stil, tel dan in je hoofd rustig tot vijf. Vaak begint er dan iemand.\n\nGebeurt er niets, vraag dan één persoon bij naam iets kleins over zijn eigen werk: “Farid, wat heb jij vandaag nodig bij de kraan?” Vraag niet waarom iets niet af is. Zegt hij “niks”, bedank hem dan en ga door. Dat is ook een antwoord.\n\nMeer over wachten staat in Hoe je het zegt (Stilte als instrument)."
@@ -1310,6 +1350,10 @@ export default {
     },
     {
      "id": "long",
+     "model": {
+      "id": "perf.rhythm.leadstart.long",
+      "after": 1
+     },
      "title": "Als iemand blijft praten",
      "teach": [
       "Praat iemand te lang, onderbreek dan bij een adempauze. Komt die niet, zeg dan rustig zijn naam en wacht tot hij je aankijkt. Doe drie dingen achter elkaar:\n• erken het: “Goed punt.”\n• zeg waar het heen gaat: “Blijven jij en Lotte hierna even staan?”\n• ga door: “Wie heeft er vandaag hulp nodig?”\n\nDat heet parkeren: het onderwerp krijgt een eigen moment met de mensen die het aangaat.",
@@ -1350,6 +1394,10 @@ export default {
     },
     {
      "id": "close",
+     "model": {
+      "id": "perf.rhythm.leadstart.close",
+      "after": 1
+     },
      "title": "Hardop afsluiten",
      "teach": [
       "Sluit af door de acties hardop te herhalen: wie, wat, wanneer. “Sem helpt Noor om kwart over zeven. Ans belt om half acht over het staal.”\n\n“We kijken ernaar” is geen actie. Vraag dan: “Wie kijkt, en wanneer horen we het?”",
@@ -1607,6 +1655,10 @@ export default {
     },
     {
      "id": "all",
+     "model": {
+      "id": "perf.rhythm.triage.all",
+      "after": 1
+     },
      "title": "Als alles omhooggaat",
      "teach": [
       "Gaat bijna alles omhoog, dan mag het team waarschijnlijk te weinig zelf beslissen, of weet het niet wat mag.\n\nSpreek dat af met de leidinggevende: wat beslist het team zelf, tot welk bedrag of hoeveel tijd? Schrijf het op het bord.",
@@ -1864,6 +1916,10 @@ export default {
     },
     {
      "id": "same",
+     "model": {
+      "id": "perf.rhythm.moreteams.same",
+      "after": 1
+     },
      "title": "Wat gelijk blijft",
      "teach": [
       "Gelijk voor alle teams:\n• voor elk team een vaste begintijd, en tien tot vijftien minuten;\n• dezelfde volgorde, met veiligheid eerst;\n• dezelfde manier om een probleem een laag hoger te brengen.\n\nHet team vult zelf in welke cijfers op het bord komen, wie leidt en waar het bord hangt. Cijfers kiezen staat in de les Kiezen en schrappen.",
@@ -2114,6 +2170,10 @@ export default {
    "parts": [
     {
      "id": "speeds",
+     "model": {
+      "id": "perf.rhythm.decidemonth.speeds",
+      "after": 1
+     },
      "title": "Sneller en langzamer",
      "teach": [
       "Een dagstart en een weekoverleg zijn snel: ze gaan over wat vandaag of deze week moet gebeuren.\n\nSommige vragen kun je zo niet beantwoorden. Is de onderhoudsploeg al maanden te klein? Lopen de opleveringen langzaam terug? Dat zie je alleen aan de trend: de richting van een cijfer over meerdere maanden.",
@@ -2181,6 +2241,10 @@ export default {
     },
     {
      "id": "example",
+     "model": {
+      "id": "perf.rhythm.decidemonth.example",
+      "after": "example"
+     },
      "title": "Een voorbeeld",
      "example": {
       "kind": "worked",
@@ -2343,6 +2407,10 @@ export default {
    "parts": [
     {
      "id": "chart",
+     "model": {
+      "id": "perf.rhythm.monthly.chart",
+      "after": 1
+     },
      "title": "De bowlingkaart kort",
      "teach": [
       "Het maandelijks prestatieoverleg, ook maandreview, is waar de plantmanager en zijn afdelingshoofden kijken naar de trage cijfers en de doorbraakdoelen, vaak in 60 tot 90 minuten. Het gaat over trends en over besluiten over mensen en geld, niet over de dag van gisteren.\n\nIn hoshin kanri is dit de maandelijkse check op elk doel (les “Hoshin kanri en catchball”).",
@@ -2362,6 +2430,10 @@ export default {
     },
     {
      "id": "exceptions",
+     "model": {
+      "id": "perf.rhythm.monthly.exceptions",
+      "after": 1
+     },
      "title": "Alleen de uitzonderingen",
      "teach": [
       "Sturen op uitzonderingen (management by exception) betekent: bespreek de rode regels, plus groene regels die te mooi lijken om waar te zijn. Sla de rest over.",
@@ -2382,6 +2454,10 @@ export default {
     },
     {
      "id": "signal",
+     "model": {
+      "id": "perf.rhythm.monthly.signal",
+      "after": 1
+     },
      "title": "Eerst: is er een signaal?",
      "teach": [
       "Een ernstig voorval, zoals een veiligheidsincident, wordt altijd uitgezocht, rood of niet. Dat wacht niet op dit overleg.\n\nVraag bij elke andere rode regel:\n1. Is de actiegrens overschreden? Doe wat is afgesproken.\n2. Zo niet: is er een grafiek met grenzen en zo’n tien punten? Nee: “nog te vroeg om te zeggen”, met wie de grafiek regelt en wanneer je weer kijkt.\n3. Is er een signaal? Ja: controleer eerst de telling, zoek dan de oorzaak. Nee: “binnen de gewone schommeling”.\n\nNiveau niet goed genoeg, signaal of niet: verbeterproject.",
@@ -2402,6 +2478,10 @@ export default {
     },
     {
      "id": "counter",
+     "model": {
+      "id": "perf.rhythm.monthly.counter",
+      "after": 1
+     },
      "title": "De tegenmaatregel op één pagina",
      "teach": [
       "Voor een rode regel die actie vraagt brengt de eigenaar een tegenmaatregel (countermeasure) op één pagina: het gat, de oorzaak voor zover bekend, de actie, de eigenaar, de datum en het verwachte resultaat. Sommige fabrieken gebruiken een A3, één vel A3-papier.\n\nAndere rode regels krijgen een korte notitie.",
@@ -2633,6 +2713,10 @@ export default {
    "parts": [
     {
      "id": "ways",
+     "model": {
+      "id": "perf.rhythm.adjust.ways",
+      "after": 1
+     },
      "title": "Vier wegen",
      "teach": [
       "Juni. Een netbeheerder wil dit jaar 1200 nieuwe aansluitingen opleveren. Er zijn er 460. In dit tempo halen ze het niet.\n\nDan zijn er vier wegen: anders werken (een andere tegenmaatregel), mensen of geld verschuiven, openlijk zeggen dat je minder verwacht, of het doel veranderen.",
@@ -2678,6 +2762,10 @@ export default {
     },
     {
      "id": "change",
+     "model": {
+      "id": "perf.rhythm.adjust.change",
+      "after": 0
+     },
      "title": "Wanneer het doel wél mag",
      "teach": [
       "Een doel mag veranderen als iets waar het op rustte niet meer klopt: een nieuwe regel van de gemeente, een grote klant die vertrekt, een leverancier die omvalt. Niet omdat het zwaar is.\n\nSpreek af dat alleen wie het doel stelde, of wie er nu over gaat, het wijzigt. Dat is een werkwijze uit de praktijk. Het gebeurt openlijk: het oude getal blijft zichtbaar, met het nieuwe ernaast, de reden en de datum. Stil bijstellen is de dure weg.",
@@ -2698,6 +2786,10 @@ export default {
     },
     {
      "id": "shift",
+     "model": {
+      "id": "perf.rhythm.adjust.shift",
+      "after": 0
+     },
      "title": "Mensen of geld verschuiven",
      "teach": [
       "Een verschuiving haalt ergens iets weg. Neem bij elk voorstel drie dingen mee: wat het naar schatting oplevert, wat daardoor blijft liggen en tot wanneer, en wie over die mensen of dat geld gaat.\n\nIn het voorbeeld: een extra ploeg van onderhoud vanaf augustus geeft ongeveer 100 aansluitingen erbij, dus 1040 in plaats van 940. Onderhoud dat die ploeg zou doen, schuift op. Het doel van 1200 blijft buiten bereik.\n\nVeiligheidskeuringen gaan gewoon door. Vraag het hoofd onderhoud welke dat zijn."
@@ -2951,6 +3043,10 @@ export default {
     },
     {
      "id": "again",
+     "model": {
+      "id": "perf.rhythm.quarter.again",
+      "after": 0
+     },
      "title": "Zouden we het weer doen?",
      "teach": [
       "Per besluit vraagt het management: zouden we dit weer zo besluiten, met wat we toen wisten? De antwoorden: ja, nee, ja maar anders, of nog niet te zeggen, met een datum.\n\nEen goed besluit kan slecht aflopen. Meer daarover in Spreiding en besluiten (Beslissen onder druk).",

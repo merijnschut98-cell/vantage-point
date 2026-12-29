@@ -66,6 +66,10 @@ export default {
     },
     {
      "id": "wrong",
+     "model": {
+      "id": "perf.rhythm.meetings.wrong",
+      "after": 1
+     },
      "title": "In the wrong meeting",
      "teach": [
       "A problem in the wrong meeting goes wrong in two ways. If today’s shortage only shows up in the monthly review, the order is already late. If a big choice lands at the board, the team talks about something it cannot decide.",
@@ -260,6 +264,10 @@ export default {
    "parts": [
     {
      "id": "often",
+     "model": {
+      "id": "perf.rhythm.cadence.often",
+      "after": 0
+     },
      "title": "How often?",
      "teach": [
       "Build a review cascade: a chain of short meetings that feed each other.\n• Daily or weekly at team level, about 15 minutes standing at the board\n• Weekly or every two weeks at department level\n• Monthly for management.\nThe same definitions all the way up.\n\nEscalation is how the levels connect: a problem a team can’t solve goes up one level, with a date by which a decision comes back down. The daily ladder in a plant is in Land (Tiered meetings and escalation).",
@@ -280,6 +288,10 @@ export default {
     },
     {
      "id": "agenda",
+     "model": {
+      "id": "perf.rhythm.cadence.agenda",
+      "after": 0
+     },
      "title": "Fixed agenda, one action list",
      "teach": [
       "Use a fixed agenda, the same short order every time: actions from last time, the numbers against target, one or two problems in depth, new actions. Same time, same place.\n\nKeep one action list: who does what by when. Make it visible, so anyone walking past sees where the team stands. An action list nobody looks at the next time is how a rhythm dies.",
@@ -300,6 +312,10 @@ export default {
     },
     {
      "id": "chair",
+     "model": {
+      "id": "perf.rhythm.cadence.chair",
+      "after": 1
+     },
      "title": "Who chairs?",
      "teach": [
       "Design for your exit from day one. A line manager chairs as early as possible, preferably from the first meeting; you open the first few at most. You coach from the side, then step back. That gradual handover to the people who run the work is the real deliverable.\n\nA line manager runs the daily work, such as a production chief. Coaching means watching along and talking afterwards about what can go better.",
@@ -517,6 +533,10 @@ export default {
    "parts": [
     {
      "id": "done",
+     "model": {
+      "id": "perf.rhythm.followup.done",
+      "after": 0
+     },
      "title": "Done is not worked",
      "teach": [
       "An action is done when the work is carried out: the instruction is written, the parts are ordered. Worked is something else: the problem you did it for has become smaller.\n\nSo write next to each action which number or complaint should change, and when you will look.",
@@ -576,6 +596,10 @@ export default {
     },
     {
      "id": "choose",
+     "model": {
+      "id": "perf.rhythm.followup.choose",
+      "after": 0
+     },
      "title": "Keep, renew, drop or hand over",
      "teach": [
       "Go through the list and choose one of four for each action:\n• Keep: still needed, with an owner and a date.\n• Renew: the problem is still there, but this step does not work. New step, new date.\n• Drop: no longer needed. Write why.\n• Hand over: too big for an action list, so to a project with an owner.",
@@ -595,6 +619,10 @@ export default {
     },
     {
      "id": "hours",
+     "model": {
+      "id": "perf.rhythm.followup.hours",
+      "after": 1
+     },
      "title": "How much fits in a week?",
      "teach": [
       "Before you add an action, count how many hours people have for it next to their normal work. Say: five people with two hours a week each. That is ten hours. If actions worth forty hours are already open, those alone take four weeks.",
@@ -841,6 +869,10 @@ export default {
     },
     {
      "id": "proposal",
+     "model": {
+      "id": "perf.rhythm.calendar.proposal",
+      "after": 0
+     },
      "title": "One proposal",
      "teach": [
       "Propose one change, not five. There are two forms:\n• Move a meeting to after the moment the numbers are there.\n• Take the decision in a meeting that already exists, on the right day.\n\nThe second form usually asks the least extra time, so look there first.",
@@ -1274,6 +1306,10 @@ export default {
    "parts": [
     {
      "id": "first",
+     "model": {
+      "id": "perf.rhythm.leadstart.first",
+      "after": 1
+     },
      "title": "Your first sentence",
      "teach": [
       "Start at the agreed time, with whoever is there. Whoever comes later joins in. Do not repeat anything for him in the circle.\n\nIf he missed something he needs to know, such as a danger, tell him right after the start.",
@@ -1294,6 +1330,10 @@ export default {
     },
     {
      "id": "silent",
+     "model": {
+      "id": "perf.rhythm.leadstart.silent",
+      "after": 0
+     },
      "title": "When it stays silent",
      "teach": [
       "If you ask the group a question and it stays silent, count calmly to five in your head. Often someone starts then.\n\nIf nothing happens, ask one person by name something small about their own work: “Farid, what do you need at the crane today?” Do not ask why something is not finished. If he says “nothing”, thank him and move on. That is an answer too.\n\nMore about waiting is in How you say it (Silence as an instrument)."
@@ -1310,6 +1350,10 @@ export default {
     },
     {
      "id": "long",
+     "model": {
+      "id": "perf.rhythm.leadstart.long",
+      "after": 1
+     },
      "title": "When someone keeps talking",
      "teach": [
       "If someone talks too long, interrupt at a breath. If none comes, calmly say his name and wait until he looks at you. Do three things in a row:\n• acknowledge it: “Good point.”\n• say where it goes: “Will you and Lotte stay behind after this?”\n• move on: “Who needs help today?”\n\nThis is called parking: the subject gets its own moment with the people it concerns.",
@@ -1350,6 +1394,10 @@ export default {
     },
     {
      "id": "close",
+     "model": {
+      "id": "perf.rhythm.leadstart.close",
+      "after": 1
+     },
      "title": "Close out loud",
      "teach": [
       "Close by repeating the actions out loud: who, what, when. “Sem helps Noor at 7:15. Ans calls about the steel at 7:30.”\n\n“We will look into it” is not an action. Then ask: “Who looks, and when do we hear?”",
@@ -1607,6 +1655,10 @@ export default {
     },
     {
      "id": "all",
+     "model": {
+      "id": "perf.rhythm.triage.all",
+      "after": 1
+     },
      "title": "When everything goes up",
      "teach": [
       "If almost everything goes up, the team probably may decide too little itself, or does not know what it may.\n\nAgree that with the manager: what does the team decide itself, up to what amount or how much time? Write it on the board.",
@@ -1864,6 +1916,10 @@ export default {
     },
     {
      "id": "same",
+     "model": {
+      "id": "perf.rhythm.moreteams.same",
+      "after": 1
+     },
      "title": "What stays the same",
      "teach": [
       "The same for all teams:\n• for each team a fixed start time, and ten to fifteen minutes;\n• the same order, with safety first;\n• the same way to take a problem up a level.\n\nThe team fills in itself which numbers go on the board, who leads and where the board hangs. Choosing numbers is in the lesson Choosing and retiring numbers.",
@@ -2114,6 +2170,10 @@ export default {
    "parts": [
     {
      "id": "speeds",
+     "model": {
+      "id": "perf.rhythm.decidemonth.speeds",
+      "after": 1
+     },
      "title": "Faster and slower",
      "teach": [
       "A daily start and a weekly meeting are fast: they deal with what has to happen today or this week.\n\nSome questions cannot be answered that way. Has the maintenance crew been too small for months? Are completions slowly dropping? You only see that in the trend: the direction of a number over several months.",
@@ -2181,6 +2241,10 @@ export default {
     },
     {
      "id": "example",
+     "model": {
+      "id": "perf.rhythm.decidemonth.example",
+      "after": "example"
+     },
      "title": "An example",
      "example": {
       "kind": "worked",
@@ -2343,6 +2407,10 @@ export default {
    "parts": [
     {
      "id": "chart",
+     "model": {
+      "id": "perf.rhythm.monthly.chart",
+      "after": 1
+     },
      "title": "The bowling chart in brief",
      "teach": [
       "The monthly performance review is where the plant manager and his department heads look at the slow numbers and the breakthrough objectives, often in 60 to 90 minutes. It deals with trends and with decisions about people and money, not with yesterday.\n\nIn hoshin kanri this is the monthly check on each objective (lesson “Hoshin kanri and catchball”).",
@@ -2362,6 +2430,10 @@ export default {
     },
     {
      "id": "exceptions",
+     "model": {
+      "id": "perf.rhythm.monthly.exceptions",
+      "after": 1
+     },
      "title": "Only the exceptions",
      "teach": [
       "Management by exception means: discuss the red rows, plus green rows that look too good to be true. Skip the rest.",
@@ -2382,6 +2454,10 @@ export default {
     },
     {
      "id": "signal",
+     "model": {
+      "id": "perf.rhythm.monthly.signal",
+      "after": 1
+     },
      "title": "First: is there a signal?",
      "teach": [
       "Anything serious, such as a safety incident, is always looked into, red or not. That does not wait for this meeting.\n\nFor any other red row:\n1. Is the action line crossed? Do what was agreed.\n2. If not: is there a chart with limits and about ten points? No: “too early to tell”, with who arranges the chart and when you look again.\n3. Is there a signal? Yes: check the count, then find the cause. No: “within normal variation”.\n\nLevel not good enough, signal or not: improvement project.",
@@ -2402,6 +2478,10 @@ export default {
     },
     {
      "id": "counter",
+     "model": {
+      "id": "perf.rhythm.monthly.counter",
+      "after": 1
+     },
      "title": "The one-page countermeasure",
      "teach": [
       "For a red row that needs action the owner brings a countermeasure on one page: the gap, the cause as far as known, the action, the owner, the date and the result expected. Some plants use an A3, a single sheet of A3 paper.\n\nOther red rows get a short note.",
@@ -2633,6 +2713,10 @@ export default {
    "parts": [
     {
      "id": "ways",
+     "model": {
+      "id": "perf.rhythm.adjust.ways",
+      "after": 1
+     },
      "title": "Four ways",
      "teach": [
       "June. A grid operator wants to deliver 1200 new connections this year. It has 460. At this pace it won’t make it.\n\nThere are then four ways: work differently (another countermeasure), move people or money, say openly that you expect less, or change the goal.",
@@ -2678,6 +2762,10 @@ export default {
     },
     {
      "id": "change",
+     "model": {
+      "id": "perf.rhythm.adjust.change",
+      "after": 0
+     },
      "title": "When the goal may change",
      "teach": [
       "A goal may change when something it rested on is no longer true: a new rule from the council, a big customer leaving, a supplier going under. Not because it is hard.\n\nAgree that only whoever set the goal, or is in charge of it now, changes it. That is a way of working from practice. It happens openly: the old number stays visible, with the new one next to it, the reason and the date. Quietly adjusting is the expensive way.",
@@ -2698,6 +2786,10 @@ export default {
     },
     {
      "id": "shift",
+     "model": {
+      "id": "perf.rhythm.adjust.shift",
+      "after": 0
+     },
      "title": "Moving people or money",
      "teach": [
       "Moving something takes it away somewhere else. Have three things ready with each proposal: what it is estimated to bring, what is left undone because of it and until when, and who is in charge of those people or that money.\n\nIn the example: an extra crew from maintenance from August adds about 100 connections, so 1040 instead of 940. Maintenance that crew would have done is put back. The goal of 1200 stays out of reach.\n\nSafety inspections stay. Ask the head of maintenance which ones those are."
@@ -2951,6 +3043,10 @@ export default {
     },
     {
      "id": "again",
+     "model": {
+      "id": "perf.rhythm.quarter.again",
+      "after": 0
+     },
      "title": "Would we do it again?",
      "teach": [
       "For each decision the managers ask: would we decide this again like this, with what we knew then? The answers: yes, no, yes but differently, or too early to say, with a date.\n\nA good decision can turn out badly. More about that is in Variation and decisions (Deciding under pressure).",

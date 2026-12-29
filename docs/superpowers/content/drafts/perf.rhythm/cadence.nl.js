@@ -53,6 +53,7 @@ export default {
         },
         {
           id: 'wrong',
+          model: { id: 'perf.rhythm.meetings.wrong', after: 1 },
           title: 'In het verkeerde overleg',
           teach: [
             'Een probleem in het verkeerde overleg loopt op twee manieren mis. Komt het tekort van vandaag pas in het maandoverleg, dan is de order al te laat. Komt een grote keuze aan het bord, dan praat de ploeg over iets wat ze niet kan beslissen.',
@@ -198,6 +199,7 @@ export default {
       parts: [
         {
           id: 'often',
+          model: { id: 'perf.rhythm.cadence.often', after: 0 },
           title: 'Hoe vaak?',
           teach: [
             'Bouw een overlegstructuur (review cascade): een keten van korte overleggen die elkaar voeden.\n• Dagelijks of wekelijks op teamniveau, zo’n 15 minuten staand aan het bord\n• Wekelijks of tweewekelijks op afdelingsniveau\n• Maandelijks voor het management.\nDezelfde definities van onder tot boven.\n\nEscaleren verbindt de niveaus: een probleem dat een team niet kan oplossen gaat een niveau omhoog, met een datum waarop er een besluit terugkomt. De dagelijkse ladder in een fabriek staat in Landen (Getrapt overleg en escaleren).',
@@ -215,6 +217,7 @@ export default {
         },
         {
           id: 'agenda',
+          model: { id: 'perf.rhythm.cadence.agenda', after: 0 },
           title: 'Vaste agenda, één actielijst',
           teach: [
             'Werk met een vaste agenda, elke keer dezelfde korte volgorde: acties van de vorige keer, de cijfers tegen het doel, een of twee problemen in de diepte, nieuwe acties. Zelfde tijd, zelfde plek.\n\nHoud één actielijst bij: wie doet wat voor wanneer. Maak het zichtbaar, zodat iedereen die langsloopt ziet waar het team staat. Een actielijst waar de volgende keer niemand naar kijkt, is hoe een ritme doodgaat.',
@@ -229,6 +232,7 @@ export default {
         },
         {
           id: 'chair',
+          model: { id: 'perf.rhythm.cadence.chair', after: 1 },
           title: 'Wie zit voor?',
           teach: [
             'Ontwerp vanaf dag één voor je vertrek. Een lijnmanager zit zo vroeg mogelijk voor, liefst vanaf het eerste overleg; jij opent hooguit de eerste keren. Je coacht vanaf de zijlijn en stapt dan terug. Die geleidelijke overdracht aan de mensen die het werk draaien, is het echte resultaat.\n\nEen lijnmanager stuurt het dagelijkse werk aan, zoals een productiechef. Coachen is meekijken en na afloop bespreken wat beter kan.',
@@ -401,6 +405,7 @@ export default {
       parts: [
         {
           id: 'done',
+          model: { id: 'perf.rhythm.followup.done', after: 0 },
           title: 'Klaar is niet gelukt',
           teach: [
             'Een actie is klaar als het werk gedaan is: de instructie is geschreven, de onderdelen zijn besteld. Gelukt is iets anders: het probleem waarvoor je het deed, is kleiner geworden.\n\nSchrijf daarom bij elke actie welk cijfer of welke klacht moet veranderen, en wanneer je kijkt.',
@@ -440,6 +445,7 @@ export default {
         },
         {
           id: 'choose',
+          model: { id: 'perf.rhythm.followup.choose', after: 0 },
           title: 'Houden, vernieuwen, schrappen of overdragen',
           teach: [
             'Loop de lijst na en kies per actie één van vier:\n• Houden: nog nodig, met eigenaar en datum.\n• Vernieuwen: het probleem staat er nog, maar deze stap werkt niet. Nieuwe stap, nieuwe datum.\n• Schrappen: niet meer nodig. Schrijf waarom.\n• Overdragen: te groot voor een actielijst, dus naar een project met een eigenaar.',
@@ -454,6 +460,7 @@ export default {
         },
         {
           id: 'hours',
+          model: { id: 'perf.rhythm.followup.hours', after: 1 },
           title: 'Hoeveel past er in een week?',
           teach: [
             'Tel voor je een actie toevoegt hoeveel uur mensen er naast hun gewone werk voor hebben. Stel: vijf mensen met elk twee uur per week. Dat is tien uur. Staan er al acties voor veertig uur open, dan duurt alleen dat al vier weken.',
@@ -639,6 +646,7 @@ export default {
         },
         {
           id: 'proposal',
+          model: { id: 'perf.rhythm.calendar.proposal', after: 0 },
           title: 'Eén voorstel',
           teach: [
             'Stel één verandering voor, niet vijf. Er zijn twee vormen:\n• Verplaats een overleg naar na het moment dat de cijfers er zijn.\n• Neem het besluit in een overleg dat al bestaat, op de goede dag.\n\nDe tweede vorm vraagt meestal de minste extra tijd, dus kijk daar eerst.',

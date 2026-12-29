@@ -176,6 +176,7 @@ export default {
       parts: [
         {
           id: 'first',
+          model: { id: 'perf.rhythm.leadstart.first', after: 1 },
           title: 'Your first sentence',
           teach: [
             'Start at the agreed time, with whoever is there. Whoever comes later joins in. Do not repeat anything for him in the circle.\n\nIf he missed something he needs to know, such as a danger, tell him right after the start.',
@@ -193,6 +194,7 @@ export default {
         },
         {
           id: 'silent',
+          model: { id: 'perf.rhythm.leadstart.silent', after: 0 },
           title: 'When it stays silent',
           teach: [
             'If you ask the group a question and it stays silent, count calmly to five in your head. Often someone starts then.\n\nIf nothing happens, ask one person by name something small about their own work: “Farid, what do you need at the crane today?” Do not ask why something is not finished. If he says “nothing”, thank him and move on. That is an answer too.\n\nMore about waiting is in How you say it (Silence as an instrument).',
@@ -207,6 +209,7 @@ export default {
         },
         {
           id: 'long',
+          model: { id: 'perf.rhythm.leadstart.long', after: 1 },
           title: 'When someone keeps talking',
           teach: [
             'If someone talks too long, interrupt at a breath. If none comes, calmly say his name and wait until he looks at you. Do three things in a row:\n• acknowledge it: “Good point.”\n• say where it goes: “Will you and Lotte stay behind after this?”\n• move on: “Who needs help today?”\n\nThis is called parking: the subject gets its own moment with the people it concerns.',
@@ -241,6 +244,7 @@ export default {
         },
         {
           id: 'close',
+          model: { id: 'perf.rhythm.leadstart.close', after: 1 },
           title: 'Close out loud',
           teach: [
             'Close by repeating the actions out loud: who, what, when. “Sem helps Noor at 7:15. Ans calls about the steel at 7:30.”\n\n“We will look into it” is not an action. Then ask: “Who looks, and when do we hear?”',
@@ -418,6 +422,7 @@ export default {
         },
         {
           id: 'all',
+          model: { id: 'perf.rhythm.triage.all', after: 1 },
           title: 'When everything goes up',
           teach: [
             'If almost everything goes up, the team probably may decide too little itself, or does not know what it may.\n\nAgree that with the manager: what does the team decide itself, up to what amount or how much time? Write it on the board.',
@@ -596,6 +601,7 @@ export default {
         },
         {
           id: 'same',
+          model: { id: 'perf.rhythm.moreteams.same', after: 1 },
           title: 'What stays the same',
           teach: [
             'The same for all teams:\n• for each team a fixed start time, and ten to fifteen minutes;\n• the same order, with safety first;\n• the same way to take a problem up a level.\n\nThe team fills in itself which numbers go on the board, who leads and where the board hangs. Choosing numbers is in the lesson Choosing and retiring numbers.',

@@ -176,6 +176,7 @@ export default {
       parts: [
         {
           id: 'first',
+          model: { id: 'perf.rhythm.leadstart.first', after: 1 },
           title: 'Je eerste zin',
           teach: [
             'Begin op de afgesproken tijd, met wie er staat. Wie later komt, sluit aan. Herhaal niets voor hem in de kring.\n\nHeeft hij iets gemist wat hij moet weten, zoals een gevaar, dan vertel je dat hem meteen na de start.',
@@ -193,6 +194,7 @@ export default {
         },
         {
           id: 'silent',
+          model: { id: 'perf.rhythm.leadstart.silent', after: 0 },
           title: 'Als het stil blijft',
           teach: [
             'Stel je de groep een vraag en blijft het stil, tel dan in je hoofd rustig tot vijf. Vaak begint er dan iemand.\n\nGebeurt er niets, vraag dan één persoon bij naam iets kleins over zijn eigen werk: “Farid, wat heb jij vandaag nodig bij de kraan?” Vraag niet waarom iets niet af is. Zegt hij “niks”, bedank hem dan en ga door. Dat is ook een antwoord.\n\nMeer over wachten staat in Hoe je het zegt (Stilte als instrument).',
@@ -207,6 +209,7 @@ export default {
         },
         {
           id: 'long',
+          model: { id: 'perf.rhythm.leadstart.long', after: 1 },
           title: 'Als iemand blijft praten',
           teach: [
             'Praat iemand te lang, onderbreek dan bij een adempauze. Komt die niet, zeg dan rustig zijn naam en wacht tot hij je aankijkt. Doe drie dingen achter elkaar:\n• erken het: “Goed punt.”\n• zeg waar het heen gaat: “Blijven jij en Lotte hierna even staan?”\n• ga door: “Wie heeft er vandaag hulp nodig?”\n\nDat heet parkeren: het onderwerp krijgt een eigen moment met de mensen die het aangaat.',
@@ -241,6 +244,7 @@ export default {
         },
         {
           id: 'close',
+          model: { id: 'perf.rhythm.leadstart.close', after: 1 },
           title: 'Hardop afsluiten',
           teach: [
             'Sluit af door de acties hardop te herhalen: wie, wat, wanneer. “Sem helpt Noor om kwart over zeven. Ans belt om half acht over het staal.”\n\n“We kijken ernaar” is geen actie. Vraag dan: “Wie kijkt, en wanneer horen we het?”',
@@ -418,6 +422,7 @@ export default {
         },
         {
           id: 'all',
+          model: { id: 'perf.rhythm.triage.all', after: 1 },
           title: 'Als alles omhooggaat',
           teach: [
             'Gaat bijna alles omhoog, dan mag het team waarschijnlijk te weinig zelf beslissen, of weet het niet wat mag.\n\nSpreek dat af met de leidinggevende: wat beslist het team zelf, tot welk bedrag of hoeveel tijd? Schrijf het op het bord.',
@@ -596,6 +601,7 @@ export default {
         },
         {
           id: 'same',
+          model: { id: 'perf.rhythm.moreteams.same', after: 1 },
           title: 'Wat gelijk blijft',
           teach: [
             'Gelijk voor alle teams:\n• voor elk team een vaste begintijd, en tien tot vijftien minuten;\n• dezelfde volgorde, met veiligheid eerst;\n• dezelfde manier om een probleem een laag hoger te brengen.\n\nHet team vult zelf in welke cijfers op het bord komen, wie leidt en waar het bord hangt. Cijfers kiezen staat in de les Kiezen en schrappen.',
