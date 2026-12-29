@@ -440,7 +440,7 @@ export default {
           id: 'dutch',
           title: 'The Dutch part',
           teach: [
-            'Dutchbat, a lightly armed Dutch UN battalion, guarded the area. The State is not liable for the fall of the town, the Supreme Court ruled in 2019: the battalion was under the UN.\n\nAbout 350 men were on the base. Dutchbat knew their danger but did not give them the choice to stay. That was unlawful. They were sent away and then murdered by Bosnian Serb troops. The court put the chance that staying would have saved them at 10 percent. The State is liable for that part of the damage.',
+            'Dutchbat, a lightly armed Dutch UN battalion, guarded the area. The State is not liable for the fall of the town, the Supreme Court ruled in 2019: the battalion was under the UN.\n\nAbout 350 men were on the base. Dutchbat knew their danger but did not give them the choice to stay. That was unlawful. They were sent away, then murdered by Bosnian Serb troops. The court put the chance that staying would have saved them at 10 percent. The State is liable for that part of the damage.',
             'Two reactions to that ruling. Munira Subašić of the Mothers of Srebrenica: “We were under protection, and they are responsible, however much they think they are not. There is no eraser with which they can wipe out their responsibility.” (translated from Bosnian)\n\nRaymond Braat, a Dutchbat veteran: “Dutchbat has zero point zero blame for this tragedy. We were abandoned at the time by other countries and by Dutch politics.” (translated from Dutch)',
           ],
           why: ['The State itself says that, as part of the international community, it shares responsibility for the situation in which this could happen. In 2002 the cabinet resigned after a research report. A judge asks: which act, towards whom, was unlawful?', 'Two people who both stand close to it judge very differently. That a court has established something does not take that difference away.'],
@@ -555,8 +555,8 @@ export default {
         {
           q: 'Take a guess: why did the Cold War end? Four causes are often named. Which one does this belong to: Lithuanians, Latvians and Estonians demanded their countries’ independence back from the Soviet Union?',
           hint: 'Who is taking action here?',
-          options: ['Pressure from outside, from America and the west', 'Reforms by the leadership in Moscow', 'Protest by the people in the countries themselves', 'An economy that could not carry the weapons'],
-          answer: 'Protest by the people in the countries themselves',
+          options: ['Pressure from outside, from America and the west', 'Reforms by the leadership in Moscow', 'Protest by the people who were living there', 'An economy that could not carry the weapons'],
+          answer: 'Protest by the people who were living there',
           why: 'Here people take action themselves. The Soviet Union had annexed their countries in 1940, and they wanted to restore their independence. The other three causes are named too; in this lesson you lay them side by side.',
         },
       ],
