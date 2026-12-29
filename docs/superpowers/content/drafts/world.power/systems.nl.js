@@ -366,7 +366,7 @@ export default {
           id: 'count',
           title: 'Wat de telling zegt',
           teach: [
-            'Volgens het V-Dem-rapport van 2026 waren er eind 2025 92 autocratieën en 87 democratieën. Naar mensen gerekend is het verschil groter: 74 procent leefde in een autocratie en 7 procent in een liberale democratie. Een paar heel grote landen tellen zwaar: volgens V-Dem waren eind 2025 vier van de vijf volkrijkste landen, waaronder India en China, autocratieën. 44 landen schoven richting autocratie, 18 richting democratie.',
+            'Eind 2025 waren er volgens het V-Dem-rapport van 2026 in totaal 92 autocratieën en 87 democratieën. Naar mensen gerekend is het verschil groter: 74 procent leefde in een autocratie en 7 procent in een liberale democratie. Een paar heel grote landen tellen zwaar: volgens V-Dem waren eind 2025 vier van de vijf volkrijkste landen, waaronder India en China, autocratieën. 44 landen schoven richting autocratie, 18 richting democratie.',
           ],
           why: ['Wie mensen telt, weegt grote landen zwaarder dan kleine. Beide tellingen kloppen, ze beantwoorden een andere vraag.'],
           simpler: ['In een bedrijf met drie kleine vestigingen en één heel grote zegt “drie van de vier vestigingen” iets anders dan “de meeste medewerkers”.'],

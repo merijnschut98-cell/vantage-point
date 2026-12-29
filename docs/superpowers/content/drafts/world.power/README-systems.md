@@ -1,19 +1,21 @@
 # world.power, onderwerp systems: Staatsvormen en verkiezingen / Forms of government and elections (concept)
 
-Bestanden: `systems.nl.js`, `systems.en.js`, `systems.openers.js`. Nog niet aangesloten in `src/`. Geschreven op 29 december 2026; alle feiten op die dag op een geopende pagina nagekeken. Nog niet door een tweede lezer gelezen en niet blind geraden.
+Bestanden: `systems.nl.js`, `systems.en.js`, `systems.openers.js`. Nog niet aangesloten in `src/`. Geschreven op 29 december 2026; alle feiten op die dag op een geopende pagina nagekeken. Nagekeken op 29 december 2026: zie `review-systems.md`. De koude lezing door een nieuwe lezer moet nog.
 
 ## Lessen
 
 | Les | Titel | Voegt toe | Delen | Vragen (pre + recall + practice) |
 |---|---|---|---|---|
 | world.power.regimes (Basis) | Wie heeft de macht, en wie controleert / Who holds power, and who checks it | democratie, autocratie, trias, staatshoofd en regeringsleider, bouwvormen; uitgewerkt voorbeeld | 5 | 1 + 6 + 3 |
-| world.power.voting (Werkkennis) | Stemmen tellen, zetels verdelen / Counting votes, sharing seats | evenredig met restzetels, districten, drempel, kiesmannen, de prijs van elk stelsel; uitgewerkt voorbeeld | 5 | 1 + 6 + 3 |
-| world.power.backslide (Gevorderd) | Hoe een democratie verzwakt of herstelt / How a democracy weakens or recovers | Bermeo, signalen, meting en vakjes, telling, vijf landen met antwoord, critici, herstel; half uitgewerkt voorbeeld; twee best-vragen | 8 | 1 + 8 + 3 |
+| world.power.voting (Werkkennis) | Stemmen tellen, zetels verdelen / Counting votes, sharing seats | evenredig met restzetels, districten, drempel, kiesmannen, de prijs van elk stelsel; één uitgewerkt voorbeeld (in `price`) dat beide stelsels op dezelfde stemmen toont | 5 | 1 + 6 + 3 |
+| world.power.backslide (Gevorderd) | Hoe een democratie verzwakt of herstelt / How a democracy weakens or recovers | Bermeo, signalen, meting en vakjes, telling, vijf landen met antwoord, critici, herstel; half uitgewerkt voorbeeld; twee best-vragen | 7 | 1 + 7 + 3 |
 | world.power.polls (Expert) | Peilingen, uitslagen en het partijlandschap / Polls, results and the party landscape | steekproef, marge, uitslag, Duverger, de prijs van veel of weinig partijen, vragen bij een getal; half uitgewerkt voorbeeld; twee best-vragen | 6 | 1 + 6 + 3 |
 
 Afwijkingen van het plan in `backslide`:
-- Een extra deel `named2` (na `named`). Een deel mag twee leerblokken hebben, en de vier landenblokken met klasse en antwoord passen niet in twee.
-- Acht recallvragen in plaats van zes: elk deel moet minstens één recallvraag voeden.
+- Een extra deel `named2` (na `named`): een deel mag twee leerblokken hebben, en de vier landenblokken passen niet in twee.
+- `signs` is het tweede blok van `slow` geworden, zodat de les zeven delen en elf blokken heeft.
+- Zeven recallvragen in plaats van zes: elk deel moet minstens één recallvraag voeden.
+- Het Hongaarse voorbeeld in `critics` is eruit; de uitslag van april 2026 staat als één feit in het blok over Hongarije.
 - `Rechtsstaat` staat alleen in de begrippen van `regimes`: de validator weigert een begrip in twee lessen.
 
 ## Gedateerde cijfers
@@ -21,9 +23,9 @@ Afwijkingen van het plan in `backslide`:
 | Cijfer | Les | Periode | checkBy | Waar kijken |
 |---|---|---|---|---|
 | 538 kiesmannen, 270; verdeling voor 2024 en 2028; Maine en Nebraska | voting | stand december 2026 | 2031-01-15 | archives.gov, electoral college |
-| Duitse drempel 5 procent, uitzondering 3 districten | voting | stand december 2026 | 2027-12-01 | bundeswahlleiterin.de, Sperrklausel |
+| Duitse drempel 5 procent, uitzondering 3 districten | voting | verkiezing van 2025 (de pagina is van 21 januari 2025; een nieuwere wet niet gevonden) | 2027-12-01 | bundeswahlleiterin.de, Sperrklausel |
 | Britse uitslag 2024: 412 zetels, 33,7; derde 72, 12,2 | voting | gesloten | geen | bbc.com/news/election/2024/uk/results |
-| 92/87, 74 en 7 procent, 44/18, 10 U-turns, 70 procent, 21 landen onzeker | backslide | eind 2025 | 2027-04-01, jaarlijks | V-Dem Democracy Report |
+| 92/87, 74 en 7 procent, 44/18, 10 landen in herstel, 70 procent, 21 landen onzeker | backslide | eind 2025 | 2027-04-01, jaarlijks | V-Dem Democracy Report |
 | Klasse, score, plaats van NL, VS, Hongarije, India, China; hoogste score 0,88 | backslide | eind 2025 | 2027-04-01, de hele tabel tegelijk vervangen | idem |
 | Antwoorden van de regeringen | backslide | 2021 tot 2026 | 2027-04-01 | bronnen hieronder |
 | Peilingwijzer: grootste partij 27 tot 31 zetels, 17,1 tot 19,6 procent | polls | 25 november 2026 | 2027-12-01 | peilingwijzer.tomlouwerse.nl |
@@ -36,13 +38,13 @@ Voorstel `checkBy` van dit onderwerp: 2027-04-01.
 - `voting`, deel `price`: evenredig en districten krijgen elk een zin voor en een zin tegen, de drempel ook. De recallvraag over de prijs is een koppelvraag met alle vier de argumenten, zodat de app niet alleen het bezwaar tegen één stelsel overhoort.
 - `polls`, deel `cost`: veel partijen en twee blokken elk een zin voor en een zin tegen. De verwijzing naar de les over coalities staat bij `result`, niet achter het bezwaar.
 - Landen: alleen Nederland, de Verenigde Staten, Hongarije, India, China en Polen, in volgorde van score. Elke klasse en score staat met “volgens V-Dem” en “eind 2025” in dezelfde zin. Antwoord op dezelfde kaart, niet weerlegd en niet onderschreven. Geen namen van leiders of woordvoerders. Nederland heeft geen antwoord op de kaart.
-- Hongarije staat los: blok twee van `named` en blok twee van `critics`, plus de terms en vragen die het niet noemen. Vervangen kan zonder de rest te raken (in `named` en `critics` één blok met zijn `why` en `simpler`).
+- Hongarije staat los: alleen blok twee van `named`, met zijn `why` en `simpler`. Geen vraag, voorbeeld of begrip noemt het. Eruit halen of vervangen raakt verder niets.
 - Geen vraag vraagt of een genoemd land een democratie is. “Dictatuur” staat alleen in de mond van de collega.
 - Geen Nederlandse partijen, geen zetels van een partij, geen huidige peilstand behalve “de grootste partij” met datum.
 
 Ruiltoets (gelezen met de ander in gedachten):
-- `voting` (les 10): een voorstander van districten vindt zijn punt (eigen lid, regering wegsturen) en een voorstander van evenredig ook (bijna elke stem telt, nieuwe ideeën). Beide krijgen één bezwaar. Het uitgewerkte voorbeeld en de openingsvraag laten de scheefheid van districten zien; daar staat geen voorbeeld van een nadeel van evenredig tegenover. Dat is het gevolg van de opdracht (zelfde stemmen, andere zetels) en iets voor de reviewer.
-- `backslide` (les 11): wie een genoemde regering steunt, vindt haar antwoord op dezelfde kaart met ongeveer evenveel woorden als de indeling. Wissel India en de Verenigde Staten om: dezelfde zinsbouw (volgens V-Dem, jaar, wie antwoordde, wat). Little en Meng krijgen drie zinnen, het weerwoord één lange zin; iets meer ruimte voor de critici. Het Hongaarse voorbeeld geeft criticus en verdediger elk één zin.
+- `voting` (les 10): een voorstander van districten vindt zijn punt (eigen lid, regering wegsturen) en een voorstander van evenredig ook (bijna elke stem telt, nieuwe ideeën). Beide krijgen één bezwaar. Het uitgewerkte voorbeeld telt dezelfde stemmen op beide manieren en noemt van elk één winst en één prijs. De openingsvraag toont de scheefheid van districten, `c2` de prijs van evenredig (niemand heeft een meerderheid).
+- `backslide` (les 11): wie een genoemde regering steunt, vindt haar antwoord op dezelfde kaart met ongeveer evenveel woorden als de indeling. Wissel India en de Verenigde Staten om: dezelfde zinsbouw (volgens V-Dem, jaar, wie antwoordde, wat). Little en Meng en het weerwoord krijgen elk drie zinnen.
 - `polls` (les 12): wie veel partijen waardeert en wie twee blokken waardeert, vindt elk één argument en één bezwaar. De best-vraag over minder partijen heeft als sleutel de zin met beide kanten.
 
 ## Bronnen (geopend 2026-12-29)
@@ -58,7 +60,7 @@ Ruiltoets (gelezen met de ander in gedachten):
 | Britse koning zonder politieke rol | regimes | https://www.royal.uk/the-role-of-the-monarchy |
 | Zetelverdeling: kiesdeler, grootste gemiddelden, alleen wie de kiesdeler haalt | voting | https://www.kiesraad.nl/verkiezingen/tweede-kamer/uitslagen/zetelverdeling-over-partijen |
 | Britse uitslag 2024 | voting | https://www.bbc.com/news/election/2024/uk/results |
-| Districten met één lid, argumenten voor en tegen | voting | https://www.ucl.ac.uk/social-historical-sciences/constitution-unit/constitution-unit-publications/constitution-unit-explainers/what-first-past-post |
+| Districten met één lid, argumenten voor en tegen | voting | (bij de review: 403, niet opnieuw geopend; het argument staat in de les als “voorstanders zeggen”) https://www.ucl.ac.uk/social-historical-sciences/constitution-unit/constitution-unit-publications/constitution-unit-explainers/what-first-past-post |
 | Duitsland: twee stemmen; drempel en uitzondering (uitspraak 30 juli 2024) | voting | https://www.bundeswahlleiterin.de/en/bundestagswahlen/2025/informationen-waehler/wahlsystem.html ; https://www.bundeswahlleiterin.de/en/service/glossar/s/sperrklausel.html |
 | Kiesmannen, 270, per staat, 2000 en 2016 | voting | https://www.archives.gov/electoral-college/about , /allocation , /faq |
 | Tellingen, klassen, scores, 21 landen in de grijze zone, 4.200 experts, 600 kenmerken, herberekening, U-turns, 70 procent | backslide | https://www.v-dem.net/documents/75/V-Dem_Institute_Democracy_Report_2026_lowres.pdf (maart 2026, data t/m 2025) |
@@ -99,16 +101,16 @@ De `why`- en `simpler`-teksten en de beelden daarin, de verzonnen voorbeelden (d
 ## Begrippen per niveau
 
 - Basis: democratie, autocratie, rechtsstaat, staatshoofd, regeringsleider, constitutionele monarchie.
-- Werkkennis: evenredige vertegenwoordiging, kiesdeler, restzetel, districtenstelsel, kiesdrempel, kiesmannen.
+- Werkkennis: evenredige vertegenwoordiging, restzetel, districtenstelsel, kiesdrempel, kiesmannen.
 - Gevorderd: democratische erosie, index, expertoordeel, grijze zone.
 - Expert: steekproef, onzekerheidsmarge, opkomst, uitslag, tweepartijenstelsel.
 
-`Kiesdeler` staat ook in `netherlands` (les `hague`): daar 150 zetels, hier algemeen. Bij het aansluiten kijken of de validator een dubbel begrip over onderwerpen heen weigert.
+`Kiesdeler` is een begrip van `hague` (onderwerp `netherlands`): daar staat het idee, op het laagste niveau dat het gebruikt (plan, hoofdstuk 5). Hier staat het woord met een halve zin uitleg in `share`, niet in de begrippenlijst.
 
 ## Gewenste modelkaarten (niet getekend)
 
 1. regimes: “Trias politica” (Montesquieu, De l'esprit des lois, 1748). Driehoek, in het midden “niemand heeft alles”; achterop: Nederland spreidt meer dan het scheidt.
-2. voting: “Zelfde stemmen, andere zetels / Same votes, other seats” (eigen, 2026), het verzonnen voorbeeld van drie districten.
+2. voting: “Zelfde stemmen, andere zetels / Same votes, other seats” (eigen, 2026), dezelfde stemmen als het voorbeeld in `price` (42, 38, 20): één rij stemmen, twee rijen zetels (districten, evenredig), even groot. Achterop van elk één winst en één prijs.
 3. backslide: “Vier soorten bestuur / Four kinds of regime” (Regimes of the World, Lührmann, Tannenberg en Lindberg, 2018); achterop: oordeel van experts, dicht bij de grens kan het fout zijn.
 4. backslide: “Een score met zijn marge / A score with its margin”: lijn van 0 tot 1, alleen Nederland (0,77, SD 0,049); achterop: overlappende banden kun je niet rangschikken.
 5. polls: “De band om een peiling / The band around a poll” (eigen).
@@ -127,14 +129,7 @@ Scratchscript met een verzonnen index voor dit onderwerp (29 december 2026):
 - `validateModule`: alleen “needs 2–8 topics” en “topic systems needs a title” (komen van de verzonnen index).
 - `checkOpeners`: schoon. `checkLesson`, `checkParts`: schoon, nl en en.
 - `lintModule` nl en en: niets, geen `lintOk`.
-- Langste vraag 33 woorden, langste uitleg 34, langste vraag met opties 76, leerblok hooguit 78 woorden.
-- Sleutelpositie recall (meerkeuze) 6/6/7/6. Sleutellengte binnen ongeveer 12 procent van de andere opties.
-- Raadtest: alleen de opties herlezen door de schrijver zelf; daarna zes foute opties met een slag om de arm herschreven, omdat de sleutel de enige voorzichtige was. Geen onafhankelijke blinde lezer. Vragen waar de voorzichtige optie nog steeds opvalt: `backslide` r3 en r4, `polls` openingsvraag, r1 en de beide best-vragen.
+- Na de review opnieuw gedraaid: `validateModule` geeft alleen “needs 2–8 topics” (verzonnen index); `checkOpeners` schoon; `lintModule` geeft alleen `offtopic` (de verzonnen index heeft geen echte titels; opnieuw draaien bij het aansluiten).
+- Sleutelpositie recall 6/6/6/6, nl en en. Leerblok hooguit 90 woorden, vraag hooguit 45, uitleg hooguit 60.
+- Raadtest: zie `review-systems.md`.
 - Niet gedraaid: `npm test` en de browsersuites (alleen conceptbestanden onder `docs/`).
-
-## Voor de reviewer
-
-1. `polls` r4 en r5 en `backslide` r4: is de tweede optie verdedigbaar en de sleutel duidelijk beter?
-2. `backslide`: antwoorden van de regeringen zijn parafrases; vergelijk ze met de bron.
-3. `backslide` heeft acht delen en veel tekst: te zwaar voor een les?
-4. Het Hongaarse voorbeeld in `critics`: helpt het, of weegt het te veel op een land?
