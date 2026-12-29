@@ -164,12 +164,12 @@ export default {
     alt: L('Vier stappen: instapvraag, hoe diep je gaat, waar je beeld ophoudt, laten toepassen.', 'Four steps: opening question, how deep you go, where your picture stops, letting them apply it.'),
     draw: { steps: [{ label: L('Instapvraag', 'Opening question'), ask: L('wat de ander al kent', 'what they know') }, { label: L('Hoe diep', 'How deep'), ask: L('overslaan of beeld', 'skip or use a picture') }, { label: L('Waar stopt het', 'Where it stops'), ask: L('zeg het zelf', 'say it yourself') }, { label: L('Toepassing', 'Application'), ask: L('laat iets doen', 'let them do something') }] },
     parts: [
-      [L('Instapvraag', 'Opening question'), L('Luister echt: wat de ander al kent, bepaalt je uitleg.', 'Really listen: what they know shapes your explanation.')],
-      [L('Hoe diep', 'How deep'), L('Overslaan of beeld? Sla over wat bekend is. Nooit gezien? Begin met een beeld.', 'Skip or use a picture? Skip what is familiar. Never seen it? Start with a picture.')],
+      [L('Instapvraag', 'Opening question'), L('Vraag wat de ander al kent. Dat bepaalt je uitleg.', 'Ask what they know. That shapes your explanation.')],
+      [L('Hoe diep', 'How deep'), L('Overslaan of beeld? Bekend sla je over, nieuw begint met een beeld.', 'Skip or use a picture? Skip the familiar, picture the new.')],
       [L('Waar stopt het', 'Where it stops'), L('Waar je beeld niet meer klopt, zeg het zelf.', 'Where your picture no longer holds, say it yourself.')],
       [L('Toepassing', 'Application'), L('Vraag niet “snap je?”, maar laat iets doen.', 'Don’t ask “clear?”, let them do something.')],
     ],
-    work: L('“Heb je eerder met dit rooster gewerkt?” Na je uitleg: “Kees wil vrijdag vrij. Laat eens zien wat je doet.”', '“Have you used this roster before?” After explaining: “Kees wants Friday off. Show me what you do.”'),
+    work: L('“Ken je dit rooster al?” Daarna: “Kees wil vrijdag vrij. Laat zien wat je doet.”', '“Do you know this roster?” Then: “Kees wants Friday off. Show me what you do.”'),
   },
   'speak.structure.tradeoff.advice': {
     shape: 'steps',
