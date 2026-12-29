@@ -199,10 +199,10 @@ export function ties(m, L) {
     out.push(rect(2, y, 296, 154, 'mc-cell'), ...text(150, y + 20, L(p.head), { width: 280, cls: 'mc-big' }));
     out.push(line(74, y + 70, 224, y + 70, i ? 'mc-lost' : 'mc-spine'));
     if (i) out.push(line(138, y + 58, 162, y + 82, 'mc-stop'), line(138, y + 82, 162, y + 58, 'mc-stop'));
-    else out.push(line(70, y + 82, 226, y + 112, 'mc-arc'), arrow(228, y + 112, 1, 0.2, 'mc-head', 9));
+    else out.push(line(70, y + 82, 226, y + 116, 'mc-arc'), arrow(228, y + 116, 1, 0.2, 'mc-head', 9));
     out.push(dot(52, y + 70, 28, 'mc-node-on'), ...text(52, y + 70, L(m.you), { width: 50, cls: 'mc-b mc-on' }));
     out.push(dot(248, y + 70, 28, 'mc-node'), ...text(248, y + 70, L(m.them), { width: 50, cls: 'mc-b' }));
-    if (!i) out.push(dot(248, y + 118, 22, 'mc-node'), ...text(248, y + 118, L(m.other), { width: 40, cls: 'mc-s', ...S }));
+    if (!i) out.push(dot(248, y + 122, 22, 'mc-node'), ...text(248, y + 122, L(m.other), { width: 40, cls: 'mc-s', ...S }));
     out.push(...text(14, y + 134, L(p.note), { width: i ? 270 : 200, anchor: 'start', cls: 'mc-b' }));
   });
   return [out, 322];
