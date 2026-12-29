@@ -2,7 +2,7 @@
 
 Bestanden: `bank.nl.js`, `bank.en.js`, `blueprint.js`, `bank.charts.js`. Nog niet aangesloten in `src/`.
 
-Status: geschreven en op 29 december 2026 door een reviewer gemaakt, nagekeken en hersteld (`review-bank.md`). De herschreven items zijn nog niet koud gelezen door een nieuwe lezer; de raadtest is niet gedaan.
+Status: geschreven, op 29 december 2026 door een reviewer hersteld (`review-bank.md`), daarna koud gelezen door een nieuwe lezer (41 van 48 in één keer duidelijk, elke sleutel gelijk) en nog eens hersteld. De laatste herstelronde heeft geen nieuwe lezer gehad.
 
 ## Verdeling
 
@@ -35,10 +35,10 @@ Status: geschreven en op 29 december 2026 door een reviewer gemaakt, nagekeken e
 | b14 | empire | 1 | mc | handelspost wordt kolonie | Een handelspost is iets anders: je mag er kopen en verkopen, maar de vorst van het land beslist (colony) | colony: wie handelt, bestuurt |
 | b15 | empire | 1 | all | 1863 aanvullen: Azië en verzet | Zij, de marrons, vochten lang tegen de kolonisten (colony) | colony: alleen in het westen |
 | b16 | empire | 2 | mc | wat “schonk” weglaat | Twee dagen later riep de nationalistische leider Soekarno in Jakarta de onafhankelijkheid van Indonesië uit (ending) | ending: volgorde 1945 tot 1949 |
-| b17 | empire | 2 | order | Suriname: van wet tot vertrek | In Suriname moesten vrijgemaakten van 15 tot 60 jaar na 1863 nog tien jaar op de plantages werken (ending) | ending: wie betaald werd |
-| b18 | empire | 2 | mc | op papier en in de praktijk | Op papier kwam dat in plaats van belasting (ending) | ending: cultuurstelsel |
-| b19 | empire | 3 | mc | wat 5,2 procent meet | Het is een cijfer over geld in één jaar (reckoning) | reckoning: cijfer over de eeuw |
-| b20 | empire | 3 | match | standpunt en houder | Niemand die nu leeft draagt persoonlijk schuld, zei hij, maar de staat blijft verantwoordelijk (reckoning) | reckoning: reacties (les koppelt zinnen aan meningen) |
+| b17 | empire | 2 | order | Suriname: van bezit tot vertrek | In Suriname moesten vrijgemaakten van 15 tot 60 jaar na 1863 nog tien jaar op de plantages werken (ending) | ending: wie betaald werd |
+| b18 | empire | 2 | mc | gedwongen teelt is geen ruil | Op papier kwam dat in plaats van belasting (ending) | ending: cultuurstelsel |
+| b19 | empire | 3 | mc | wat het cijfer over 1770 niet laat zien | Het is een cijfer over geld in één jaar (reckoning) | reckoning: cijfer over de eeuw |
+| b20 | empire | 3 | match | standpunt over de excuses en de gedachte erachter | Niemand die nu leeft draagt persoonlijk schuld, zei hij, maar de staat blijft verantwoordelijk (reckoning) | reckoning: reacties (les koppelt zinnen aan meningen) |
 | b21 | empire | 3 | best | wat de excuses over soldaten zeggen | Wie zelf een misdaad beging, blijft daar volgens de premier wel schuldig aan (reckoning) | reckoning: elke soldaat schuldig |
 | b22 | empire | 4 | mc | prijs is geen bewijs | Ook de Nobeljury schreef: dat goede regels en welvaart samengaan, betekent nog niet dat het een het ander veroorzaakt (legacy) | legacy: een prijs bewijst |
 | b23 | empire | 4 | best | patroon en één geval | Het bewijst niet waardoor één bepaalde oorlog begon (legacy) | legacy: patroon verklaart het geval |
@@ -57,12 +57,12 @@ Status: geschreven en op 29 december 2026 door een reviewer gemaakt, nagekeken e
 | b36 | wars | 4 | best | correctie tegen ontkenning | Historici wegen bronnen en twisten over oorzaken en details (analogy) | analogy: elke correctie is ontkenning |
 | b37 | coldwar | 1 | mc | lidmaatschap Warschaupact | Het Warschaupact was het bondgenootschap van de Sovjet-Unie en communistische landen in Oost-Europa, van 1955 tot 1991 (blocs) | blocs: elk communistisch land in één blok |
 | b38 | coldwar | 1 | mc | wat “achter het Gordijn” zegt | De gesloten grens dwars door Europa heette het IJzeren Gordijn (blocs) | blocs: hetzelfde |
-| b39 | coldwar | 1 | all | wie aan de Sovjetkant | De Verenigde Staten en de Sovjet-Unie voerden nooit rechtstreeks oorlog met elkaar (blocs) | blocs |
+| b39 | coldwar | 1 | all | wie aan Amerikaanse kant | Ook Duitsland werd gesplitst: de Bondsrepubliek in het westen en de DDR in het oosten (blocs) | blocs |
 | b40 | coldwar | 2 | mc | geheime toezegging Cuba | Amerika beloofde Cuba niet binnen te vallen, en zei in het geheim toe dat ook zijn eigen raketten uit Turkije zouden verdwijnen (proxy) | proxy: Cuba ging alleen om Cuba (les vraagt wat Chroesjtsjov vroeg) |
 | b41 | coldwar | 2 | mc | eigen belang van Vietnam | Tot 1954 vochten zij tegen Frankrijk, dat Vietnam weer als kolonie wilde besturen (proxy) | proxy: poppen |
-| b42 | coldwar | 2 | mc | waarom vijanden een directe lijn wilden | Ze spraken ook grenzen voor hun wapens af, en vanaf 1963 hadden hun regeringen een directe verbinding (proxy) | proxy: afschrikking |
+| b42 | coldwar | 2 | mc | gedeeld belang van vijanden | Ze spraken ook grenzen voor hun wapens af, en vanaf 1963 hadden hun regeringen een directe verbinding (proxy) | proxy: afschrikking |
 | b43 | coldwar | 3 | mc | gezegd, genoteerd, getekend | Dat staat in het verslag van het gesprek (nineties) | nineties: verslag is verdrag |
-| b44 | coldwar | 3 | match | vier standpunten en hun houder | De NAVO noemt die belofte een mythe (nineties) | nineties: vier lezingen |
+| b44 | coldwar | 3 | match | standpunt over de NAVO en de gedachte erachter | De NAVO noemt die belofte een mythe (nineties) | nineties: vier lezingen |
 | b45 | coldwar | 3 | best | één bron, twee vragen | De Duitse veiligheidsonderzoeker Hannes Adomeit leest dezelfde verslagen anders (nineties) | nineties: gezegd of getekend |
 | b46 | coldwar | 4 | mc | wat protest niet verklaart | Protest verklaart waarom regeringen zo snel vielen, maar niet waarom het leger meestal in de kazerne bleef (whoended) | whoended: één held |
 | b47 | coldwar | 4 | best | “nieuwe Koude Oorlog” testen | Wat is anders, en zou dat de uitkomst veranderen (whoended) | whoended: dezelfde rivalen |
@@ -75,24 +75,22 @@ b7, b10 en b11 dragen een grafiek uit `bank.charts.js`. De grafiek met percentag
 - b7: https://ourworldindata.org/grapher/gdp-per-capita-maddison-project-database (dollars van 2011).
 - b10: https://raw.githubusercontent.com/owid/co2-data/master/owid-co2-data.csv (jaar 2025).
 - b11: https://ourworldindata.org/grapher/global-energy-substitution (1800 en 2025; hout en ander oud staat er sinds 2015 op hetzelfde getal, dus een ruwe schatting).
-- b42 (geen grafiek): dat berichten in 1962 uren onderweg waren, https://en.wikipedia.org/wiki/Moscow–Washington_hotline.
 
 Bekeken op 360x740 licht (nl) en 412x820 donker (en): leesbaar, niets overlapt.
 
 ## Controles
 
 - `checkBank` (lessen platgeslagen met `flatLesson`, met blueprint en grafieken): 0 fouten. Waarschuwing: geen `num` en geen `gap` (keuze).
-- `lintBank` nl en en: "offtopic" (heuristiek) op enkele items; "absolute" op b33 en b42 (en).
-- Goed antwoord op plek 1 tot 4: 9, 9, 9, 10. Strikt langste optie bij 22 van 74 (nl en en samen), strikt kortste bij 15.
+- `lintBank` nl en en: alleen "offtopic" (heuristiek) op enkele items.
+- Goed antwoord op plek 1 tot 4: 9, 9, 9, 10. Strikt langste optie bij 26 van 74 (nl en en samen), strikt kortste bij 13.
 
 ## Verzonnen en eigen
 
-Collega's, klanten, Noordland, het eiland in b2, het ziekenhuis in b35 en de leverancier in b47 zijn verzonnen. De feiten komen uit de lessen; b42 heeft een eigen bron.
+Collega's, klanten, Noordland, het eiland in b2, het ziekenhuis in b35 en de leverancier in b47 zijn verzonnen. De feiten komen uit de lessen.
 
 ## Twijfels
 
-- b29 noemt regeren met noodbesluiten; dat helpt een beetje bij b30.
-- b23 en b45 zitten met hun hele kaart rond of iets boven 90 woorden.
+- b8 (nl en en), b20 en b23 (en) zitten net boven 90 woorden per kaart.
 - Geen speelse items: een niveautoets en een gemengde toets trekken uit alle onderwerpen, dus elk item kan naast massageweld staan.
 
 ## Bij het aansluiten
