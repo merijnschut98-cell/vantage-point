@@ -39,4 +39,74 @@ export default {
     ],
     work: L('Een insteller draait uit gewoonte heel rustig: links op de dikke lijn. Vraag wat een snijkant kost en hoe lang wisselen duurt. Daarmee rekent de engineer uit of sneller goedkoper is.', 'A setter runs very gently out of habit: on the left of the thick line. Ask what an edge costs and how long a change takes. The engineer then works out whether faster is cheaper.'),
   },
+
+  'eng.machining.holequality.tol': {
+    shape: 'tolzone',
+    name: L('De ronde tolerantiezone', 'The round tolerance zone'),
+    own: true,
+    alt: L('Een vierkant met daarin een cirkel rond de exacte plek; een gat in de hoek zit binnen het vierkant maar buiten de cirkel.', 'A square with a circle inside around the exact spot; a hole in the corner is inside the square but outside the circle.'),
+    draw: { square: L('losse ± maten', 'separate ± dimensions'), round: L('cirkel Ø0,1', 'circle Ø0.1'), exact: L('exacte plek', 'exact spot'), hole: L('gat in de hoek', 'hole in the corner') },
+    parts: [
+      P('Exacte plek', 'Exact spot', 'Staat op de tekening als maat in een rechthoekje, zonder eigen tolerantie.', 'Shown on the drawing as a boxed dimension, without a tolerance of its own.'),
+      P('Cirkel Ø0,1', 'Circle Ø0.1', 'De as van het gat moet binnen deze cilinder liggen, gemeten vanaf de referentievlakken.', 'The hole axis must lie inside this cylinder, measured from the datums.'),
+      P('Vierkant', 'Square', 'Met losse ± maten zou een gat in de hoek goed lijken, terwijl de cirkel het afkeurt.', 'With separate ± dimensions a hole in the corner looks fine, while the circle rejects it.'),
+    ],
+    work: L('Zie je ±0,05 naast een positietolerantie op de tekening, vraag dan welke geldt en waar de datums zitten.', 'If you see ±0.05 beside a position tolerance on the drawing, ask which one applies and where the datums are.'),
+  },
+
+  'eng.machining.toolbasics.material': {
+    shape: 'hothard',
+    name: L('Hard blijven als het heet is', 'Staying hard when hot'),
+    own: true,
+    alt: L('Twee lijnen van hardheid tegen temperatuur: HSS zakt eerder weg dan hardmetaal.', 'Two lines of hardness against temperature: HSS gives way sooner than carbide.'),
+    draw: { x: L('hitte', 'heat'), y: L('hardheid', 'hardness'), hss: L('HSS', 'HSS'), carbide: L('hardmetaal', 'carbide') },
+    parts: [
+      P('HSS', 'HSS', 'Taai en makkelijk te slijpen, maar verliest zijn hardheid als de snijkant heet wordt.', 'Tough and easy to grind, but loses hardness when the edge gets hot.'),
+      P('Hardmetaal', 'Carbide', 'Blijft langer hard bij hitte, dus je kunt veel sneller snijden.', 'Stays hard longer in heat, so you can cut much faster.'),
+      P('Keerzijde', 'Downside', 'Hardmetaal is bros: bij een onstabiele opspanning brokkelt de rand af.', 'Carbide is brittle: with a shaky setup the edge chips.'),
+    ],
+    work: L('Wil iemand HSS vervangen door hardmetaal? Vraag of de machine en opspanning stijf genoeg zijn voor die hogere snelheid.', 'Someone wants carbide instead of HSS? Ask whether machine and clamping are stiff enough for the higher speed.'),
+  },
+
+  'eng.machining.quality.ra': {
+    shape: 'profile',
+    name: L('Ra: de gemiddelde oneffenheid', 'Ra: the average roughness'),
+    own: true,
+    alt: L('Twee zaagtandachtige oppervlakken met een middellijn: ruw na voordraaien, glad na slijpen.', 'Two jagged surfaces with a mean line: rough after rough turning, smooth after grinding.'),
+    draw: { heights: [0, 3, -2, 4, -3, 2, -4, 3, -1, 4, -3, 1], fine: 0.25, rough: L('na voordraaien', 'after rough turning'), smooth: L('na slijpen', 'after grinding'), mean: L('middellijn', 'mean line') },
+    parts: [
+      P('Middellijn', 'Mean line', 'De lijn midden door de pieken en dalen.', 'The line through the middle of the peaks and valleys.'),
+      P('Ra', 'Ra', 'De gemiddelde afstand van het oppervlak tot die lijn, in µm.', 'The average distance from the surface to that line, in µm.'),
+      P('Kosten', 'Cost', 'Na voordraaien 3,2 tot 6,3; na slijpen 0,2 tot 0,8. Een lage Ra vraagt een extra bewerking.', 'After rough turning 3.2 to 6.3; after grinding 0.2 to 0.8. A low Ra needs an extra operation.'),
+    ],
+    work: L('Staat er Ra 0,8 op een vlak waar niets afdicht of draait? Vraag de ontwerper of 1,6 of 3,2 ook mag.', 'Ra 0.8 on a face that seals and turns nothing? Ask the designer whether 1.6 or 3.2 will do.'),
+  },
+
+  'eng.machining.metrology.res': {
+    shape: 'repeats',
+    name: L('Fijn aflezen, breed spreiden', 'Fine reading, wide spread'),
+    own: true,
+    alt: L('Acht metingen van hetzelfde stuk als stippen: de uitlezing heeft fijne stappen, maar de stippen liggen ver uiteen.', 'Eight readings of the same piece as dots: the display has fine steps, but the dots lie far apart.'),
+    draw: { values: [-2, -1, -1, 0, 0, 1, 1, 2], title: L('zelfde stuk, 8 keer gemeten', 'same piece, measured 8 times'), spread: L('tot 0,005 mm', 'up to 0.005 mm'), step: L('0,001 mm', '0.001 mm') },
+    parts: [
+      P('De stippen', 'The dots', 'Elke stip is een meting van hetzelfde stuk, zelfde stuk, 8 keer gemeten.', 'Each dot is a reading of the same piece, measured 8 times.'),
+      P('Resolutie', 'Resolution', 'De stap van de uitlezing is 0,001 mm: zo klein is het kleinste verschil dat de meter toont.', 'The display step is 0.001 mm: the smallest difference the gauge shows.'),
+      P('Spreiding', 'Spread', 'De metingen liggen tot 0,005 mm uit elkaar. Dat zegt veel meer dan de cijfers.', 'The readings lie up to 0.005 mm apart. That says far more than the digits.'),
+    ],
+    work: L('Toont een meter drie decimalen? Vraag hem vijf keer hetzelfde stuk te meten voor je de waarde gelooft.', 'Gauge shows three decimals? Have someone measure the same piece five times before you trust the value.'),
+  },
+
+  'eng.machining.fixtures.error': {
+    shape: 'tiltchip',
+    name: L('Een spaan onder het werkstuk', 'A chip under the part'),
+    own: true,
+    alt: L('Een werkstuk dat door een spaan scheef ligt, wordt vlak afgefreesd en is na het lossen aan de onderkant gerekend scheef.', 'A part lying askew on a chip is milled flat and comes out askew relative to its base after unclamping.'),
+    draw: { in: L('in de mal', 'in the fixture'), chip: L('spaan', 'chip'), out: L('na het lossen', 'after unclamping'), skew: L('gefreesde vlak', 'milled face') },
+    parts: [
+      P('Spaan', 'Chip', 'Een spaan onder één kant tilt het werkstuk op, dus het ligt scheef in de mal.', 'A chip under one side lifts the part, so it lies askew in the fixture.'),
+      P('Frees', 'Cutter', 'De machine snijdt recht ten opzichte van zichzelf, niet ten opzichte van de onderkant.', 'The machine cuts level with itself, not with the part base.'),
+      P('Resultaat', 'Result', 'Na het lossen is het gefreesde vlak scheef ten opzichte van de onderkant. Dat verschilt per opspanning.', 'After unclamping the milled face is askew to the base. It differs per setup.'),
+    ],
+    work: L('Verschilt een maat tussen opspanningen maar niet binnen één? Vraag naar spanen, aanslagen en bekken.', 'A dimension differs between setups but not within one? Ask about chips, stops and jaws.'),
+  },
 };

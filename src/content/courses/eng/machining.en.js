@@ -1694,6 +1694,7 @@ export default {
         {
           id: 'tol',
           title: 'Position tolerance',
+          model: { id: 'eng.machining.holequality.tol', after: 0 },
           teach: [
             'A hole can have the right size and still sit in the wrong place. For that the drawing has a position tolerance following ISO 1101, the standard for geometrical tolerances: a frame with the symbol ⌖, for example Ø0.1, and the datums A, B and C: the reference faces you measure from.\n\nThe exact place is given as a theoretically exact dimension: a dimension in a small box, with no tolerance of its own. The axis of the hole must lie inside a cylinder of Ø0.1 around that exact place.',
           ],
@@ -2500,6 +2501,7 @@ export default {
         {
           id: 'material',
           title: 'HSS, carbide and coating',
+          model: { id: 'eng.machining.toolbasics.material', after: 0 },
           teach: [
             'A cutting tool is a hard, sharp edge that peels a chip off a softer workpiece. The edge gets very hot, so the tool material must stay hard when hot.\n\nHSS (high-speed steel) is a tough tool steel: cheap, easy to grind sharp, used for small drills, taps and special tools. Cemented carbide is tiny grains of tungsten carbide bound with cobalt: much harder, and it stays hard when hot, so it cuts at least three to four times faster. But it is brittle.',
             'Most carbide tools carry a coating: a layer of a few thousandths of a millimetre that resists heat and wear. You see it as a colour: gold, grey-violet, black.\n\nThin coatings (PVD, about 1 to 7 µm) keep the edge sharp and suit milling, where the cut keeps starting and stopping. Thicker ones (CVD, about 5 to 20 µm) resist heat and suit continuous turning of steel.',
@@ -3186,6 +3188,7 @@ export default {
         {
           id: 'error',
           title: 'Clamping errors',
+          model: { id: 'eng.machining.fixtures.error', after: 0 },
           teach: [
             'Workholding errors are a big source of scrap: a chip under the part (it tilts), too much clamping force, a part not pushed fully against its stops (the fixed points it should rest against), worn jaws.\n\nTelltale: a size that varies between clampings but not within one, or one fixture position always worse than the others. A good question: does the scrap follow the fixture position, the operator or the time of day?',
           ],
@@ -3309,6 +3312,7 @@ export default {
         {
           id: 'ra',
           title: 'Surface roughness',
+          model: { id: 'eng.machining.quality.ra', after: 0 },
           teach: [
             'Surface finish is given as Ra: the average height of the tiny peaks and valleys on the surface, in µm (thousandths of a millimetre). Rough turning gives Ra 3.2 to 6.3, fine turning 0.8 to 1.6, grinding 0.2 to 0.8.\n\nSeal faces (faces where a gasket or seal sits) and bearing seats need a low Ra. A note like “Ra 0.8” on a drawing means a finishing pass or grinding, so extra cost.',
           ],
@@ -3485,6 +3489,7 @@ export default {
         {
           id: 'res',
           title: 'Resolution and uncertainty',
+          model: { id: 'eng.machining.metrology.res', after: 0 },
           teach: [
             'Every measurement has a measurement uncertainty: a range around the reading in which the true value lies. It comes from the instrument, the person, the part, the temperature and the method.\n\nThe quality lesson gave the ladder of instruments and the rule that an instrument reads ten times finer than the tolerance. That rule is about resolution: the smallest step the instrument shows. The 10 % rule: resolution at most a tenth of the tolerance band. But a gauge can show 0.001 mm and still scatter by 0.005.',
           ],
