@@ -1179,7 +1179,7 @@ test('a micro lesson done plays its two notes only with the sound of a celebrati
       const { app } = fakeApp({ ...state, settings: { ...state.settings, sound: true, cheer } });
       const root = await open(app);
       cur(root).querySelector('.opt').click();
-      for (let i = 0; i < 6 && !frontQ(cur(root)); i++) key('ArrowRight');
+      for (let i = 0; i < 6 && !cur(root).classList.contains('quiz-pane'); i++) key('ArrowRight');
       answerAll(cur(root));
       assert.ok(app.state.courses.eng.lessons[LESSON_ID].parts, 'the micro lesson is done');
       assert.equal(notes > 0, cheer, `cheer ${cheer}`);
