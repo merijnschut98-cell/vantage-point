@@ -9,7 +9,7 @@ function card(x, y, w, parts, cls = 'mc-cell', on = false) {
   let h = 8;
   for (const [label, style] of parts) {
     if (!label) continue;
-    const [t, th] = block(x + w / 2, y + h, label, { width: w - 10, anchor: 'middle', cls: on ? `${style} mc-on` : style });
+    const [t, th] = block(x + w / 2, y + h, label, { width: w - 6, anchor: 'middle', cls: on ? `${style} mc-on` : style, font: style === 'mc-s' ? 13 : 14 });
     nodes.push(...t);
     h += th + 2;
   }
@@ -88,7 +88,7 @@ export function whroutes(m, L) {
 export function whcamps(m, L) {
   need(m.camps.length === 2 && m.camps.every((c) => c.members.length >= 1), 'camps: two');
   const out = [];
-  const [boxes, h] = row(2, m.camps.map((c, i) => [2 + i * 154, 142, [[L(c.name), 'mc-b'], ...c.members.map((x) => [L(x), ''])], i ? 'mc-cell' : 'mc-node']));
+  const [boxes, h] = row(2, m.camps.map((c, i) => [i * 153, 147, [[c.name && L(c.name), 'mc-b'], ...c.members.map((x) => [L(x), 'mc-s'])], i ? 'mc-cell' : 'mc-node']));
   out.push(...boxes, line(150, 4, 150, h, 'mc-stop'));
   let y = h + 8;
   const [mid, mh] = block(150, y, L(m.between), { width: 280, anchor: 'middle', cls: 'mc-m' });

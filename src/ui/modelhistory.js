@@ -129,7 +129,7 @@ export function whbars(m, L) {
     y += h + 34;
   }
   out.push(line(6, y, 294, y, 'mc-axis'));
-  for (const year of m.ticks) out.push(line(X(year), y - 4, X(year), y + 4, 'mc-axis'), ...text(X(year), y + 18, String(year), { width: 40, cls: 'mc-s', font: 13 }));
+  for (const year of m.ticks) out.push(line(X(year), y - 4, X(year), y + 4, 'mc-axis'), ...text(X(year), y + 18, String(year), { width: 40, anchor: year === y0 ? 'start' : 'middle', cls: 'mc-s', font: 13 }));
   const [mark, h] = [X(m.mark.at), y];
   out.splice(0, 0, line(mark, 4, mark, h, 'mc-thin'));
   const [note, nh] = block(150, y + 34, L(m.mark.label), { width: 290, anchor: 'middle', cls: 'mc-m' });

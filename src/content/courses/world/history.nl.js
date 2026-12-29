@@ -1521,6 +1521,7 @@ export default {
         {
           id: 'neutral',
           title: 'Nederland blijft neutraal',
+          model: { id: 'world.history.twowars.neutral', after: 0 },
           teach: [
             'Nederland was neutraal: het koos geen kant en vocht niet mee. Dat lukte mede omdat Duitsland en Groot-Brittannië daar allebei iets aan hadden. België werd wel binnengevallen, en in 1914 vluchtten rond een miljoen Belgen naar Nederland.\n\nDe oorlog was toch te voelen: de handel liep vast, honderden Nederlandse schepen vergingen door mijnen en torpedo’s, en eten ging op de bon.',
           ],
@@ -1567,6 +1568,7 @@ export default {
         {
           id: 'asia',
           title: 'De oorlog in Azië',
+          model: { id: 'world.history.twowars.asia', after: 0 },
           teach: [
             'In Azië was Japan al sinds 1937 met China in oorlog; daar stierven volgens schattingen van historici 14 tot 20 miljoen Chinezen. In 1942 viel Japan Nederlands-Indië binnen. Nederlanders, en later ook Indische Nederlanders, kwamen in kampen. Veel Indonesiërs leden en stierven, onder meer door dwangarbeid.\n\nJapan capituleerde op 15 augustus 1945, drie maanden na de bevrijding van Nederland. Voor mensen in Indië kwam er toen nog geen vrede: er volgde een oorlog om de onafhankelijkheid van Indonesië, tot 1949.',
           ],
@@ -1720,6 +1722,7 @@ export default {
         {
           id: 'decree',
           title: 'Regeren met noodbesluiten',
+          model: { id: 'world.history.weimar.decree', after: 0 },
           teach: [
             'Artikel 48 van de grondwet liet de president in nood een noodbesluit nemen: een regel zonder het parlement vooraf. Vanaf 1930 regeerden rijkskanseliers daarmee, in plaats van met een meerderheid.\n\nIn november 1932 zakte de partij van Hitler van 37 naar 33 procent. Zij bleef de grootste, maar had geen meerderheid. Op 30 januari 1933 benoemde president Hindenburg hem toch tot rijkskanselier, op aandringen van conservatieve politici die dachten hem te kunnen sturen.',
             'Een maand later brandde het parlementsgebouw. Hitler haalde de president over tot een noodbesluit dat burgerrechten voor onbepaalde tijd opschortte. Met diezelfde regel voor noodgevallen bouwde hij de dictatuur op.',
@@ -1731,6 +1734,7 @@ export default {
         {
           id: 'choice',
           title: 'Was het onvermijdelijk?',
+          model: { id: 'world.history.weimar.choice', after: 'example' },
           teach: [
             'Sommigen zeggen achteraf dat de republiek vanaf het begin kansloos was. Volgens het US Holocaust Memorial Museum zeg je dat alleen met de kennis van later: de opkomst van de nazi’s was niet onvermijdelijk.\n\nEr speelden veel factoren mee, ook timing, omstandigheden en puur toeval. Bij elke stap konden mensen iets anders kiezen, en de druk van het verdrag, het geld en de crisis was wel echt.',
           ],
@@ -1881,6 +1885,7 @@ export default {
         {
           id: 'clark',
           title: 'Clark: geen ene schuldige',
+          model: { id: 'world.history.debates.clark', after: 1 },
           teach: [
             'In 2012 schreef de historicus Christopher Clark, die in Engeland lesgeeft, dat de oorlog “een tragedie, geen misdaad” was. Volgens hem droegen alle grote mogendheden eraan bij, en hij vindt het zoeken naar één schuldige niet zinnig.\n\nDe Duitse historicus Gerd Krumeich is het daar niet mee eens. Duitsland droeg volgens hem de grootste verantwoordelijkheid, omdat het de ruzie gebruikte om uit te proberen of Rusland oorlog zou durven voeren. Dit debat wordt altijd ook gevoed door de politiek van het moment, schrijft Mombauer.',
             'In Servië wordt het anders verteld. Vladimir Ćorović, een van de bekendste Servische historici van tussen de wereldoorlogen, schreef dat leiders in Wenen Servië wilden breken. De moord op de troonopvolger in Sarajevo was volgens hem een voorwendsel, en Servië had er niets mee te maken.\n\nOok de meeste Servische schoolboeken van nu noemen de moord een voorwendsel. De oorzaak was de strijd om macht tussen de grote landen (onderzoek van Dedović en Sindbæk Andersen, 2017).',
@@ -2053,6 +2058,7 @@ export default {
         {
           id: 'test',
           title: 'Twee kolommen',
+          model: { id: 'world.history.analogy.test', after: 0 },
           teach: [
             'Zet twee kolommen naast elkaar: toen en nu. Zet elke voorwaarde die de vergelijking nodig heeft op een eigen rij, bijvoorbeeld “geld verliest snel zijn waarde”.\n\nBij elke rij vraag je: is dit toen waar, en is het nu waar? Eén rij die niet klopt, kan de hele vergelijking onderuit halen, als juist die rij de kern is.',
           ],
@@ -2074,6 +2080,7 @@ export default {
         {
           id: 'know',
           title: 'Hoe weten we het?',
+          model: { id: 'world.history.analogy.know', after: 0 },
           teach: [
             'Over de Holocaust is veel bewaard: documenten van de daders zelf, vonnissen van rechtbanken, en verklaringen van overlevenden en daders. De aanklagers in Neurenberg legden duizenden Duitse documenten voor, naast foto’s, films en getuigen.\n\nVolgens het US Holocaust Memorial Museum is het de best gedocumenteerde genocide.',
           ],

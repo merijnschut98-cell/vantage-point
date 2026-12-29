@@ -1519,6 +1519,7 @@ export default {
         {
           id: 'neutral',
           title: 'The Netherlands stays neutral',
+          model: { id: 'world.history.twowars.neutral', after: 0 },
           teach: [
             'The Netherlands was neutral: it took no side and did not fight. That worked partly because Germany and Britain both gained from it. Belgium was invaded, and in 1914 around a million Belgians fled to the Netherlands.\n\nThe war was still felt: trade seized up, hundreds of Dutch ships were lost to mines and torpedoes, and food was rationed.',
           ],
@@ -1565,6 +1566,7 @@ export default {
         {
           id: 'asia',
           title: 'The war in Asia',
+          model: { id: 'world.history.twowars.asia', after: 0 },
           teach: [
             'In Asia, Japan had been at war with China since 1937; historians estimate that 14 to 20 million Chinese died there. In 1942 Japan invaded the Dutch East Indies. Dutch people, and later also Indo-Dutch people, were put into camps. Many Indonesians suffered and died, among other things from forced labour.\n\nJapan surrendered on 15 August 1945, three months after the Netherlands was freed. For people in the Indies peace had not come yet: a war over the independence of Indonesia followed, until 1949.',
           ],
@@ -1718,6 +1720,7 @@ export default {
         {
           id: 'decree',
           title: 'Ruling by decree',
+          model: { id: 'world.history.weimar.decree', after: 0 },
           teach: [
             'Article 48 of the constitution let the president issue an emergency decree: a rule without asking parliament first. From 1930 chancellors governed that way, instead of with a majority.\n\nIn November 1932 Hitler’s party fell from 37 to 33 percent. It was still the largest, but had no majority. On 30 January 1933 President Hindenburg appointed him chancellor all the same, urged on by conservative politicians who thought they could steer him.',
             'A month later the parliament building burned. Hitler talked the president into an emergency decree that suspended civil liberties indefinitely. With that same rule for emergencies he built his dictatorship.',
@@ -1729,6 +1732,7 @@ export default {
         {
           id: 'choice',
           title: 'Was it bound to happen?',
+          model: { id: 'world.history.weimar.choice', after: 'example' },
           teach: [
             'Some say afterwards that the republic was doomed from the start. According to the US Holocaust Memorial Museum you can only say that with hindsight: the rise of the Nazis was not inevitable.\n\nMany factors played a part, including timing, circumstances and sheer luck. At each step people could choose otherwise, and the pressure of the treaty, the money and the crisis was real.',
           ],
@@ -1879,6 +1883,7 @@ export default {
         {
           id: 'clark',
           title: 'Clark: no single culprit',
+          model: { id: 'world.history.debates.clark', after: 1 },
           teach: [
             'In 2012 the historian Christopher Clark, who teaches in England, wrote that the war was “a tragedy, not a crime”. In his view all the great powers contributed to it, and he sees no point in searching for one guilty party.\n\nThe German historian Gerd Krumeich disagrees. He holds that Germany bore the greatest responsibility, because it used the quarrel to try out whether Russia would dare to go to war. This debate is always fed by the politics of the moment too, writes Mombauer.',
             'In Serbia it is told differently. Vladimir Ćorović, one of the best-known Serbian historians between the world wars, wrote that leaders in Vienna wanted to break Serbia. In his view the murder of the heir to the throne in Sarajevo was a pretext, and Serbia had nothing to do with it.\n\nMost Serbian school books today also call the murder a pretext. The cause was the struggle for power between the great powers (study by Dedović and Sindbæk Andersen, 2017).',
@@ -2053,6 +2058,7 @@ export default {
         {
           id: 'test',
           title: 'Two columns',
+          model: { id: 'world.history.analogy.test', after: 0 },
           teach: [
             'Put two columns side by side: then and now. Give every condition that the comparison needs its own row, for instance “money loses its value fast”.\n\nFor each row ask: was it true then, and is it true now? One row that fails can bring down the whole comparison, if that row is the core.',
           ],
@@ -2074,6 +2080,7 @@ export default {
         {
           id: 'know',
           title: 'How do we know?',
+          model: { id: 'world.history.analogy.know', after: 0 },
           teach: [
             'Much about the Holocaust has been kept: documents by the perpetrators themselves, court judgments, and statements by survivors and perpetrators. The prosecutors at Nuremberg presented thousands of German documents, along with photographs, films and witnesses.\n\nAccording to the US Holocaust Memorial Museum it is the best documented genocide.',
           ],
