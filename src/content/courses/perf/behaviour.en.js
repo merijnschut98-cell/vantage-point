@@ -2008,7 +2008,7 @@ export default {
       "He thinks the daily meeting is not meant for that"
      ],
      "answer": "He hopes to catch up before anyone notices it",
-     "why": "Silence often has an ordinary reason. Bad will is usually not the first place to look."
+     "why": "He is phoning and reshuffling, so he is still trying to solve it. Silence often has an ordinary reason like that; do not look for bad will first."
     }
    ],
    "parts": [

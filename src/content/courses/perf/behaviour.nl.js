@@ -2008,7 +2008,7 @@ export default {
       "Hij denkt dat het dagoverleg daar niet voor is"
      ],
      "answer": "Hij hoopt het nog in te halen voordat iemand het ziet",
-     "why": "Zwijgen heeft vaak een gewone reden. Kwade wil is meestal niet de eerste plek om te zoeken."
+     "why": "Hij belt en schuift: hij doet dus zijn best om het nog op te lossen. Zwijgen heeft vaak zo’n gewone reden; zoek niet als eerste naar kwade wil."
     }
    ],
    "parts": [

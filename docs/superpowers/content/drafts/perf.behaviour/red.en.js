@@ -12,7 +12,7 @@ export default {
           q: 'A planner has known for a week that an order will be late, but does not report it. He does phone suppliers himself and reshuffles the sequence. What is probably behind his silence?',
           options: ['He does not mind if the customer has to wait longer', 'He does not want to get a colleague into trouble', 'He hopes to catch up before anyone notices it', 'He thinks the daily meeting is not meant for that'],
           answer: 'He hopes to catch up before anyone notices it',
-          why: 'Silence often has an ordinary reason. Bad will is usually not the first place to look.',
+          why: 'He is phoning and reshuffling, so he is still trying to solve it. Silence often has an ordinary reason like that; do not look for bad will first.',
         },
       ],
       parts: [

@@ -12,7 +12,7 @@ export default {
           q: 'Een planner weet al een week dat een order te laat komt, maar meldt het niet. Wel belt hij zelf leveranciers en schuift hij met de volgorde. Wat zit er waarschijnlijk achter zijn zwijgen?',
           options: ['Hij vindt het niet erg als de klant langer moet wachten', 'Hij wil een collega niet in de problemen brengen', 'Hij hoopt het nog in te halen voordat iemand het ziet', 'Hij denkt dat het dagoverleg daar niet voor is'],
           answer: 'Hij hoopt het nog in te halen voordat iemand het ziet',
-          why: 'Zwijgen heeft vaak een gewone reden. Kwade wil is meestal niet de eerste plek om te zoeken.',
+          why: 'Hij belt en schuift: hij doet dus zijn best om het nog op te lossen. Zwijgen heeft vaak zo’n gewone reden; zoek niet als eerste naar kwade wil.',
         },
       ],
       parts: [
