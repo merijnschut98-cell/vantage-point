@@ -328,9 +328,9 @@ export default {
   },
   'world.power': {
     nl: ['Een wet, een richtlijn of een veto: iemand beslist, en dat raakt ook het werk van je klant. Deze module laat zien wie dat is en hoe zo\'n besluit tot stand komt, zonder partij te kiezen.',
-      'Eerst Nederland bestuurd: Kamer, kabinet en coalitie. Dan De Europese Unie: wie daar wat doet en hoe een regel de fabriek bereikt. Daarna Staatsvormen en verkiezingen: hoe landen hun leiders kiezen. Tot slot Internationale orde en conflict: waar de VN en de NAVO voor zijn.'],
+      'Eerst Nederland bestuurd: Kamer, kabinet en coalitie. Dan De Europese Unie: wie daar wat doet en hoe een regel de fabriek bereikt. Daarna Staatsvormen en verkiezingen: hoe landen hun leiders kiezen. Vervolgens Internationale orde en conflict: waar de VN en de NAVO voor zijn. Tot slot Oorlog toen en nu: hoe je oorlogsnieuws leest.'],
     en: ['A law, a directive or a veto: someone decides, and it reaches your client\'s work too. This module shows who that is and how such a decision comes about, without taking sides.',
-      'First Governing the Netherlands: parliament, cabinet and coalition. Then The European Union: who does what there and how a rule reaches the factory. Next Forms of government and elections: how countries choose their leaders. Last World order and conflict: what the UN and NATO are for.'],
+      'First Governing the Netherlands: parliament, cabinet and coalition. Then The European Union: who does what there and how a rule reaches the factory. Next Forms of government and elections: how countries choose their leaders. After that World order and conflict: what the UN and NATO are for. Last War then and now: how to read news about war.'],
   },
   'world.business': {
     nl: ['Elke klant moet geld verdienen en heeft eigenaren, leveranciers en concurrenten. Met deze module begrijp je beter waarom een bedrijf doet wat het doet.',

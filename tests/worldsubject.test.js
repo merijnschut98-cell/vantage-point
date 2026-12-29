@@ -1,4 +1,4 @@
-// World knowledge, the fifth subject: on the subject bar since it opened, with How things work, Earth and map and Money written and three modules to come.
+// World knowledge, the fifth subject: on the subject bar since it opened, with How things work, Earth and map, Money and Power and politics written and two modules to come.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
@@ -40,15 +40,17 @@ test('no other file in the app keeps its own list of the subjects', () => {
   assert.deepEqual(chain.sort(), ['content/courses/validate.js', 'core/tour.js'], 'validate: which subjects need a pushback; tour: the two that are always listed');
 });
 
-const WRITTEN = ['world.how', 'world.earth', 'world.money'];
+const WRITTEN = ['world.how', 'world.earth', 'world.money', 'world.power'];
+// Power and politics has a fifth topic (war then and now), the others four.
+const TOPICS = { 'world.power': 5 };
 
-test('How things work, Earth and map and Money are written, the other three are coming, four topics and 16 lessons each', () => {
+test('How things work, Earth and map, Money and Power are written, the other two are coming, four lessons to each topic', () => {
   assert.deepEqual(world.map((m) => m.id), ['how', 'earth', 'money', 'power', 'business', 'history'].map((x) => `world.${x}`));
   for (const m of world) {
     if (WRITTEN.includes(m.id)) {
       assert.ok(!isComing(m) && !m.comingTopics);
-      assert.equal(m.topics.length, 4);
-      assert.equal(m.lessons.length, 16);
+      assert.equal(m.topics.length, TOPICS[m.id] || 4);
+      assert.equal(m.lessons.length, 4 * m.topics.length);
       assert.match(m.checkBy, /^\d{4}-\d{2}-\d{2}$/);
     } else {
       assert.ok(isComing(m), m.id);
@@ -58,7 +60,7 @@ test('How things work, Earth and map and Money are written, the other three are 
     assert.ok(TRACKS.world.includes(m.track), m.id);
     for (const lang of ['nl', 'en']) assert.ok(m.title[lang] && m.blurb[lang] && STRINGS[lang][`track_${m.track}`], `${m.id} ${lang}`);
   }
-  assert.equal(world.reduce((n, m) => n + lessonTotal(m), 0), 96);
+  assert.equal(world.reduce((n, m) => n + lessonTotal(m), 0), 100);
   const fields = FIELDS.filter((f) => f.subject === 'world');
   assert.deepEqual(fields.flatMap((f) => f.modules).sort(), world.map((m) => m.id).sort());
   for (const lang of ['nl', 'en']) {
@@ -79,6 +81,18 @@ test('Earth and map has its four topics in the order of the design', () => {
   assert.deepEqual(e.lessons, e.topics.flatMap((t) => t.levels));
 });
 
+test('Power and politics has its five topics in the order of the design, war then and now last', () => {
+  const p = world.find((m) => m.id === 'world.power');
+  assert.deepEqual(p.topics.map((t) => [t.id, t.title.nl, t.title.en]), [
+    ['netherlands', 'Nederland bestuurd', 'Governing the Netherlands'],
+    ['eu', 'De Europese Unie', 'The European Union'],
+    ['systems', 'Staatsvormen en verkiezingen', 'Forms of government and elections'],
+    ['order', 'Internationale orde en conflict', 'World order and conflict'],
+    ['conflict', 'Oorlog toen en nu', 'War then and now'],
+  ]);
+  assert.deepEqual(p.lessons, p.topics.flatMap((t) => t.levels));
+});
+
 // Design 2026-12-23 (world history): the module sits after Companies and markets, in the zone Money, power and business.
 test('history has its four topics and stands last, in the second zone', () => {
   const h = world.find((m) => m.id === 'world.history');
@@ -94,13 +108,13 @@ test('history has its four topics and stands last, in the second zone', () => {
 });
 
 test('a coming world module loads empty, the openers are of the written modules only, and each has an intro text', async () => {
-  assert.deepEqual(await loadModule('world', 'world.power', 'nl'), { lessons: [] });
-  for (const id of WRITTEN) for (const lang of ['nl', 'en']) assert.equal((await loadModule('world', id, lang)).lessons.length, 16, `${id} ${lang}`);
-  assert.deepEqual(Object.keys(await loadOpeners('world')).sort(), [...['debt', 'growth', 'inflation', 'trade'].map((t) => `world.money/${t}`), ...['fire', 'weather', 'body', 'chips'].map((t) => `world.how/${t}`), ...['map', 'climate', 'resources', 'people'].map((t) => `world.earth/${t}`)].sort());
+  assert.deepEqual(await loadModule('world', 'world.business', 'nl'), { lessons: [] });
+  for (const id of WRITTEN) for (const lang of ['nl', 'en']) assert.equal((await loadModule('world', id, lang)).lessons.length, 4 * (TOPICS[id] || 4), `${id} ${lang}`);
+  assert.deepEqual(Object.keys(await loadOpeners('world')).sort(), [...['debt', 'growth', 'inflation', 'trade'].map((t) => `world.money/${t}`), ...['fire', 'weather', 'body', 'chips'].map((t) => `world.how/${t}`), ...['map', 'climate', 'resources', 'people'].map((t) => `world.earth/${t}`), ...['netherlands', 'eu', 'systems', 'order', 'conflict'].map((t) => `world.power/${t}`)].sort());
   const texts = await loadIntroTexts();
   for (const m of world) for (const lang of ['nl', 'en']) assert.equal(texts[m.id][lang].length, 2, `${m.id} ${lang}`);
   const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-  for (const f of ['maps/world.js', 'openers.world.js', 'world/money.nl.js', 'world/money.en.js', 'pictures/world.money.js', 'world/how.nl.js', 'world/how.en.js', 'models/world.how.js', 'banks/world.how.nl.js', 'banks/world.how.en.js', 'banks/world.how.blueprint.js', 'world/earth.nl.js', 'world/earth.en.js']) assert.ok(sw.includes(`'src/content/courses/${f}'`), f);
+  for (const f of ['maps/world.js', 'openers.world.js', 'world/money.nl.js', 'world/money.en.js', 'pictures/world.money.js', 'world/how.nl.js', 'world/how.en.js', 'models/world.how.js', 'banks/world.how.nl.js', 'banks/world.how.en.js', 'banks/world.how.blueprint.js', 'world/earth.nl.js', 'world/earth.en.js', 'world/power.nl.js', 'world/power.en.js', 'banks/world.power.nl.js', 'banks/world.power.en.js', 'banks/world.power.blueprint.js']) assert.ok(sw.includes(`'src/content/courses/${f}'`), f);
 });
 
 test('it is on screen: bar, start screen, tour, shown subjects and a remembered choice', () => {
@@ -108,7 +122,7 @@ test('it is on screen: bar, start screen, tour, shown subjects and a remembered 
   assert.deepEqual(shownTabs().at(-1), ['world', 'globe']);
   assert.deepEqual(SUBJECT_TABS.at(-1), ['world', 'globe']);
   assert.equal(today.SUBJECTS.at(-1), 'world');
-  assert.deepEqual(tourModel(null).at(-1), { id: 'world', modules: 6, lessons: 48, films: null, drills: 0, hasMap: true, firstModule: 'world.how' });
+  assert.deepEqual(tourModel(null).at(-1), { id: 'world', modules: 6, lessons: 68, films: null, drills: 0, hasMap: true, firstModule: 'world.how' });
   assert.equal(homeSubject({ subject: 'world' }), 'world');
 });
 
@@ -154,9 +168,9 @@ test('every zone of the World map has a colour, on the map and on the tour', () 
 // While modules are still to come, the line under the name promises only what is open and says that more follows.
 test('the line of World knowledge on the welcome and the tour names what is open and says more is coming', () => {
   if (!world.some(isComing)) return;
-  assert.match(STRINGS.nl.welcomeSubject_world, /hoe dingen werken.*kaart.*klimaat.*geld.*Er komt meer/i);
-  assert.match(STRINGS.en.welcomeSubject_world, /how things work.*map.*climate.*money.*More is coming/i);
-  for (const lang of ['nl', 'en']) assert.doesNotMatch(STRINGS[lang].welcomeSubject_world, /macht|power|plekken|places|geschiedenis|history/i);
+  assert.match(STRINGS.nl.welcomeSubject_world, /hoe dingen werken.*kaart.*klimaat.*geld.*macht en politiek.*Er komt meer/i);
+  assert.match(STRINGS.en.welcomeSubject_world, /how things work.*map.*climate.*money.*power and politics.*More is coming/i);
+  for (const lang of ['nl', 'en']) assert.doesNotMatch(STRINGS[lang].welcomeSubject_world, /bedrijven|companies|plekken|places|geschiedenis|history/i);
 });
 
 test('every subject on the bar has its icon, its name and its words; a picture where this version has pictures', async () => {
@@ -272,8 +286,8 @@ test('opening changes no level, medal, title, badge or streak of an existing lea
   }
 });
 
-// How things work and Earth and map came after Money: what somebody earned in Money stays as it is, to the last field.
-for (const opened of ['world.how', 'world.earth']) test(`a learner who did Money keeps his record, medals, title, badges and reviews when ${opened} opens`, async () => {
+// How things work, Earth and map and Power and politics came after Money: what somebody earned in Money stays as it is, to the last field.
+for (const opened of ['world.how', 'world.earth', 'world.power']) test(`a learner who did Money keeps his record, medals, title, badges and reviews when ${opened} opens`, async () => {
   const { newBadges } = await import('../src/core/badges.js');
   const before = MODULES.map((m) => (m.id === opened ? { ...m, coming: true, topics: [], lessons: [], questions: {}, parts: undefined } : m));
   const money = MODULES.find((m) => m.id === 'world.money');

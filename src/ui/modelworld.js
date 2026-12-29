@@ -23,7 +23,7 @@ export function triangle(m, L) {
   };
   const f = (x, y) => `${150 + x} ${top + y}`;
   const out = [side(A, B), side(B, C), side(C, A)];
-  out.push(path(`M${f(2, 58)}C${f(8, 84)} ${f(36, 96)} ${f(36, 128)}A36 36 0 0 1 ${f(-36, 128)}C${f(-36, 110)} ${f(-24, 102)} ${f(-20, 86)}C${f(-14, 98)} ${f(-8, 96)} ${f(-6, 90)}C${f(-2, 80)} ${f(-3, 70)} ${f(2, 58)}Z`, 'mc-flame'));
+  if (!m.plain) out.push(path(`M${f(2, 58)}C${f(8, 84)} ${f(36, 96)} ${f(36, 128)}A36 36 0 0 1 ${f(-36, 128)}C${f(-36, 110)} ${f(-24, 102)} ${f(-20, 86)}C${f(-14, 98)} ${f(-8, 96)} ${f(-6, 90)}C${f(-2, 80)} ${f(-3, 70)} ${f(2, 58)}Z`, 'mc-flame'));
   out.push(...text(150, top + 130, L(m.inside), { width: 66, cls: 'mc-b' }));
   [[84, 52, 'end', 88], [216, 52, 'start', 88], [150, base + 28, 'middle', 280]].forEach(([x, y, anchor, width], i) => {
     out.push(...text(x, y, L(m.sides[i]), { width, anchor, cls: 'mc-b', from: 'top' }));

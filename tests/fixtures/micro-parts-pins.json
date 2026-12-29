@@ -6043,6 +6043,164 @@
       "places",
       "births",
       "forecast"
+    ],
+    "world.power.hague": [
+      "chamber",
+      "cabinet",
+      "coalition",
+      "vote",
+      "words"
+    ],
+    "world.power.law": [
+      "bill",
+      "chambers",
+      "sign",
+      "senate",
+      "layers"
+    ],
+    "world.power.cabinet": [
+      "form",
+      "long",
+      "accord",
+      "fall",
+      "after",
+      "why"
+    ],
+    "world.power.polder": [
+      "polder",
+      "advisers",
+      "weight",
+      "lobby",
+      "route",
+      "sector",
+      "ask"
+    ],
+    "world.power.union": [
+      "why",
+      "members",
+      "euro",
+      "borders",
+      "circles"
+    ],
+    "world.power.brussels": [
+      "commission",
+      "parliament",
+      "council",
+      "summit",
+      "route",
+      "court"
+    ],
+    "world.power.rules": [
+      "two",
+      "late",
+      "same",
+      "differ",
+      "watch",
+      "read"
+    ],
+    "world.power.enlarge": [
+      "majority",
+      "veto",
+      "join",
+      "widen",
+      "power",
+      "weigh"
+    ],
+    "world.power.regimes": [
+      "democracy",
+      "autocracy",
+      "trias",
+      "head",
+      "president"
+    ],
+    "world.power.voting": [
+      "share",
+      "district",
+      "threshold",
+      "college",
+      "price"
+    ],
+    "world.power.backslide": [
+      "slow",
+      "measure",
+      "count",
+      "named",
+      "named2",
+      "critics",
+      "recover"
+    ],
+    "world.power.polls": [
+      "sample",
+      "band",
+      "result",
+      "landscape",
+      "cost",
+      "ask"
+    ],
+    "world.power.un": [
+      "un",
+      "organs",
+      "nato",
+      "differ",
+      "limits"
+    ],
+    "world.power.council": [
+      "fifteen",
+      "nine",
+      "bind",
+      "why",
+      "five",
+      "pay"
+    ],
+    "world.power.war": [
+      "puzzle",
+      "bluff",
+      "trust",
+      "dilemma",
+      "deter",
+      "tools",
+      "end"
+    ],
+    "world.power.lenses": [
+      "realism",
+      "liberal",
+      "construct",
+      "same",
+      "blind",
+      "use"
+    ],
+    "world.power.wartypes": [
+      "words",
+      "kinds",
+      "count",
+      "stop",
+      "rules"
+    ],
+    "world.power.closed": [
+      "five",
+      "falklands",
+      "iraniraq",
+      "bosnia",
+      "ends",
+      "open"
+    ],
+    "world.power.today": [
+      "two",
+      "ukraine",
+      "sudan",
+      "more",
+      "hands",
+      "tools",
+      "same"
+    ],
+    "world.power.warnews": [
+      "fog",
+      "counts",
+      "words",
+      "whyua",
+      "endua",
+      "whosd",
+      "ask"
     ]
   }
 }

@@ -44,6 +44,8 @@ const { stepBack } = await import('../src/ui/backnav.js');
 
 const t = translator('nl');
 const tick = (ms = 5) => new Promise((r) => setTimeout(r, ms));
+// On a busy computer 15 ms can be too short for the recorder to stop: wait for the thing itself, not for the clock.
+const until = async (ok) => { for (let i = 0; i < 1000 && !ok(); i++) await tick(2); };
 const TURN = 150 + 360 + 360 + 60;
 const EIGHT = 'een twee drie vier vijf zes zeven acht';
 
@@ -183,7 +185,7 @@ test('counted once: Done pressed twice, back in the middle of the turn, and Next
   done.click(); done.click();
   document.visibilityState = 'hidden'; document.dispatchEvent('visibilitychange'); // a call in the very moment of the end
   document.visibilityState = 'visible';
-  await tick(15);
+  await until(() => w.screens().includes('feedback'));
   assert.deepEqual(w.screens(), ['round', 'feedback']);
   assert.equal(w.app.state.history.length, 0, 'not counted by the turn itself');
   const next = w.root.querySelector('[data-back]');
@@ -196,7 +198,7 @@ test('counted once: Done pressed twice, back in the middle of the turn, and Next
   const lesson = await take({ lessonRound: { subject: 'speak', lessonId: 'speak.words.ask', back: true } });
   recs.at(-1).say(EIGHT);
   lesson.press(t('done'));
-  await tick(15);
+  await until(() => lesson.screens().includes('feedback'));
   lesson.leave(); // a round of a lesson counts however he leaves, also halfway the turn
   await tick(TURN);
   assert.equal(lesson.app.state.history.length, 1);
