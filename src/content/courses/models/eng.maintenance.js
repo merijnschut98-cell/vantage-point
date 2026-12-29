@@ -20,7 +20,7 @@ export default {
       [L('Slijtage', 'Wear-out'), L('Het onderdeel wordt oud. Nu helpt vervangen wel.', 'The part gets old. Now replacing does help.')],
       [L('Let op', 'Note'), L('Lang niet elke machine volgt deze lijn.', 'Many machines do not follow this line.')],
     ],
-    work: L('Na elke grote onderhoudsbeurt valt de pomp in week één uit. Dat is vroege uitval, het begin van de badkuip: kijk naar de montage, niet naar de leeftijd.', 'After every major service the pump fails in week one. That is infant mortality, the start of the bathtub: look at the assembly, not at the age.'),
+    work: L('De remblokken van een heftruck zijn na jaren steeds vaker op. Dat is het eind van de badkuip: slijtage. Hier helpt het om ze op tijd te vervangen.', 'After some years the brake pads of a forklift run out more and more often. That is the end of the bathtub: wear-out. Here replacing them in time helps.'),
   },
   'eng.maintenance.failure.patterns': {
     shape: 'smallcurves',
@@ -35,7 +35,7 @@ export default {
       [L('F', 'F'), L('Veel storingen kort na montage of revisie, daarna gelijk. Verreweg het grootste deel.', 'Many failures shortly after fitting or overhaul, then level. By far the largest share.')],
       [L('Let op', 'Note'), L('Deze percentages komen uit de luchtvaart. In jouw fabriek moet de eigen data het zeggen.', 'These percentages come from aviation. In your plant your own data has to say it.')],
     ],
-    work: L('Een besturingskaart gaat op een willekeurig moment stuk. Elk jaar vervangen koopt niets: de nieuwe heeft dezelfde kans, plus een kans op een montagefout.', 'A control board fails at a random moment. Replacing it yearly buys nothing: the new one has the same chance, plus a chance of a fitting error.'),
+    work: L('Het mes van een snijmachine wordt bot door het snijden: dat slijt. De besturing ernaast volgt een ander patroon. Eén vast schema voor allebei past dus niet.', 'The knife of a cutting machine gets blunt from cutting: that is wear. The controls beside it follow another pattern. So one fixed schedule for both does not fit.'),
   },
   'eng.maintenance.failure.weibull': {
     shape: 'smallcurves',
@@ -81,7 +81,7 @@ export default {
       [L('Omzetten', 'Convert'), L('Bijvoorbeeld vast vervangen wordt meten, of een controle gaat naar de CILT-ronde.', 'For example, fixed replacing becomes measuring, or a check moves to the CILT round.')],
       [L('Let op', 'Note'), L('Vraag bij elke taak: welke faalwijze? Een wettelijke keuring blijft, wat ze ook vond.', 'Ask of each task: which failure mode? A statutory inspection stays, whatever it found.')],
     ],
-    work: L('Een drukvat heeft een wettelijke keuring die nooit iets vond. Die blijft; kijk liever naar de twaalf visuele checks die niemand kan uitleggen.', 'A pressure vessel has a statutory inspection that never found anything. It stays; look instead at the twelve visual checks nobody can explain.'),
+    work: L('Elke maand vervangt iemand een filter dat er nog schoon uitziet. De faalwijze is echt: het filter raakt vol. Alleen het ritme klopt niet, dus je past het interval aan.', 'Every month someone replaces a filter that still looks clean. The failure mode is real: the filter clogs. Only the rhythm is wrong, so you change the interval.'),
   },
   'eng.maintenance.tpm.pillars': {
     shape: 'cilt',
@@ -96,7 +96,7 @@ export default {
       [L('Lubricate', 'Lubricate'), L('Het juiste vet of de juiste olie, op de afgesproken punten.', 'The right grease or oil, at the agreed points.')],
       [L('Tighten', 'Tighten'), L('Losse bouten vastzetten voordat ze gaan trillen en breken.', 'Fasten loose bolts before they shake and break.')],
     ],
-    work: L('Bij een vulmachine veegt een operator de sensoren schoon en ziet een gescheurde slang. Hij hangt er een label aan voor de monteur.', 'At a filling machine an operator wipes the sensors and spots a cracked hose. He tags it for the mechanic.'),
+    work: L('Aan een vulmachine, stil en vergrendeld: sensoren afvegen, slangen bekijken, twee nippels smeren, een losse beugel aandraaien. Een lager vervangen hoort er niet bij: dat doet de monteur.', 'At a filling machine, stopped and locked out: wipe sensors, look over hoses, grease two nipples, tighten a loose bracket. Replacing a bearing is not part of it: the mechanic does that.'),
   },
   'eng.maintenance.cilt.standard': {
     shape: 'onepage',
@@ -152,7 +152,7 @@ export default {
       [L('Pijlers', 'Pillars'), L('Acht teams naast elkaar, elk met een eigen onderwerp en een eigenaar.', 'Eight teams side by side, each with its own subject and an owner.')],
       [L('Fundament', 'Foundation'), L('Zonder orde en netheid zie je afwijkingen niet.', 'Without order and cleanliness you do not see what is wrong.')],
     ],
-    work: L('Een fabriek start acht werkgroepen met mooie namen. Vraag aan elke pijlereigenaar welk verlies zijn team dit jaar kleiner maakt.', 'A plant starts eight working groups with fine names. Ask every pillar owner which loss their team will shrink this year.'),
+    work: L('Operators hangen labels, maar niemand plant de reparaties. Dan staat de pijler autonoom onderhoud er wel en gepland onderhoud niet. Eén pijler draagt het dak niet.', 'Operators hang tags, but nobody plans the repairs. Then the pillar of autonomous maintenance stands and planned maintenance does not. One pillar does not carry the roof.'),
   },
   'eng.maintenance.pillars.losses': {
     shape: 'treerows',
@@ -194,7 +194,7 @@ export default {
       [L('Wachten', 'Waiting'), L('Op mensen, vergunningen en onderdelen: meestal het grootste stuk.', 'For people, permits and parts: usually the largest piece.')],
       [L('Winst', 'Gain'), L('Kort eerst het wachten in; sneller sleutelen levert minder op.', 'Cut the waiting first; faster spanner work gains less.')],
     ],
-    work: L('Bij een pers duurt een storing twee uur, waarvan twintig minuten sleutelen. Leg de vaak gebruikte zekeringen en riemen naast de pers.', 'A press breakdown takes two hours, twenty minutes of it with tools. Put the much-used fuses and belts next to the press.'),
+    work: L('Bij een oven duurt een storing twee uur, waarvan twintig minuten sleutelen. Een half uur gaat op aan bellen en lopen. Spreek per ploeg af wie je belt, op één nummer.', 'An oven breakdown takes two hours, twenty minutes of it with tools. Half an hour goes into calling and walking. Agree per shift whom to call, on one number.'),
   },
   'eng.maintenance.cmms.flow': {
     shape: 'ordered',
@@ -207,7 +207,7 @@ export default {
       [L('Op de vloer', 'On the floor'), L('Met een datum in de planning voert de monteur het uit.', 'With a date in the schedule the mechanic does it.')],
       [L('Erna', 'After'), L('Wat gevonden, wat gedaan, hoeveel tijd. Dat is de historie waar je later op zoekt.', 'What was found, what was done, how long. That is the history you search later.')],
     ],
-    work: L('Een transportband valt elke maand uit. Alleen als monteurs een storingscode kiezen, zie je na een jaar dat het steeds dezelfde rol is.', 'A conveyor fails every month. Only if mechanics pick a failure code do you see after a year that it is always the same roller.'),
+    work: L('Een klus is uitgevoerd, maar de order staat na drie weken nog open. Niemand schreef op hoeveel tijd het kostte. De volgende planning is dus weer een gok.', 'A job is done, but after three weeks the order is still open. Nobody wrote down how long it took. So the next plan is a guess again.'),
   },
   'eng.maintenance.cmms.criticality': {
     shape: 'funnel',
@@ -232,9 +232,9 @@ export default {
     draw: { unit: L('weken', 'weeks'), low: L('werk niet in beeld?', 'not finding the work?'), good: L('gezond', 'healthy'), high: L('stapelt zich op', 'piling up') },
     parts: [
       [L('Rekenen', 'Working it out'), L('Uren goedgekeurd werk dat nog wacht, gedeeld door de uren van de ploeg per week.', 'Hours of approved work still waiting, divided by the crew’s hours per week.')],
-      [L('Weinig', 'Little'), L('Onder de twee weken: is er werk niet in beeld? Misschien vind je niet alles.', 'Under two weeks: are you not finding the work? Look for it.')],
+      [L('Weinig', 'Little'), L('Onder de twee weken: is er werk niet in beeld? Kijk of je klussen mist.', 'Under two weeks: are you not finding the work? Check whether jobs are missing.')],
       [L('Veel', 'Much'), L('Boven de zes: preventieve taken gaan schuiven.', 'Above six: preventive tasks start slipping.')],
-      [L('Ernaast', 'Next to it'), L('Lees hem met de PM-compliance: het deel van de PM op tijd.', 'Read it with PM compliance: the share of PM done on time.')],
+      [L('Ernaast', 'Next to it'), L('Kijk ook naar de PM-compliance: het deel van de preventieve taken dat op tijd is gedaan.', 'Read it with PM compliance: the share of preventive tasks done on time.')],
     ],
     work: L('Een ploeg van 5 monteurs van 40 uur heeft 500 uur wachten: 2,5 week. Dat is gezond, tenzij het elke maand oploopt.', 'A crew of 5 mechanics at 40 hours has 500 hours waiting: 2.5 weeks. Healthy, unless it grows every month.'),
   },
@@ -251,7 +251,7 @@ export default {
       [L('Direct', 'Immediate'), L('Meteen, want de fout kan niet wachten.', 'At once, because the fault cannot wait.')],
       [L('Uitgesteld', 'Deferred'), L('Naar een later moment, zodat je het kunt voorbereiden.', 'To a later moment, so it can be prepared.')],
     ],
-    work: L('Een deurrubber van een koelcel scheurt een beetje. De monteur zet het voor volgende week op de lijst: correctief, uitgesteld.', 'A cold-store door seal tears a little. The mechanic puts it on next week’s list: corrective, deferred.'),
+    work: L('Elke zomer krijgt een koelcel een nieuw deurrubber, ook als het oude nog goed sluit. Er is geen fout gevonden, dus dit is preventief werk.', 'Every summer a cold store gets a new door seal, even if the old one still closes well. No fault has been found, so this is preventive work.'),
   },
   'eng.maintenance.workmix.planned': {
     shape: 'quad',
@@ -261,7 +261,7 @@ export default {
     draw: { y: L('gepland', 'planned'), x: L('correctief', 'corrective'), on: 3, cells: [L('gepland preventief', 'planned preventive'), L('gepland correctief', 'planned corrective'), L('ongepland preventief', 'unplanned preventive'), L('ongepland correctief', 'unplanned corrective')] },
     parts: [
       [L('As 1', 'Axis 1'), L('Preventief of correctief. Zo krijg je bijvoorbeeld gepland correctief of ongepland preventief.', 'Preventive or corrective. So you get, say, planned corrective or unplanned preventive.')],
-      [L('As 2', 'Axis 2'), L('Gepland: vóór de start lag alles klaar. Gepland preventief is de routine, ongepland correctief de brand.', 'Planned: a job plan and parts ready first. Planned preventive is routine, unplanned corrective is firefighting.')],
+      [L('As 2', 'Axis 2'), L('Gepland: vóór de start lag alles klaar. Gepland preventief is de routine, ongepland correctief is brandjes blussen.', 'Planned: a job plan and parts ready first. Planned preventive is routine, unplanned corrective is firefighting.')],
       [L('Reactief', 'Reactive'), L('Is niet hetzelfde als correctief: uitgesteld herstel kan prima gepland zijn.', 'Is not the same as corrective: a deferred repair can well be planned.')],
     ],
     work: L('Een klant zegt dat veel correctief werk slecht is. Vraag hoeveel ervan klaarlag voordat de monteur begon.', 'A client says a lot of corrective work is bad. Ask how much of it was ready before the mechanic started.'),
@@ -274,7 +274,7 @@ export default {
     draw: { steps: [L('scope verzamelen', 'collect the scope'), L('plannen', 'plan'), L('voorbereiden', 'prepare'), L('uitvoeren', 'execute'), L('opstarten', 'start up'), L('afsluiten', 'close out')], on: [3] },
     parts: [
       [L('Scope', 'Scope'), L('Eerst scope verzamelen en kritisch bekijken: moet dit echt in de stop?', 'First collect the scope and challenge it: does this really need the stop?')],
-      [L('Vooraf', 'Before'), L('Plannen en klaarzetten bepalen hoeveel de stilstand zelf kan lijden.', 'Planning and preparing decide how much the stop itself can take.')],
+      [L('Vooraf', 'Before'), L('Plannen en voorbereiden: wat klaarligt voor de stop, kost tijdens de stop geen tijd meer.', 'Plan and prepare: what is ready before the stop costs no time during it.')],
       [L('Erna', 'After'), L('Opstarten is een risico apart; daarna leg je de geleerde lessen vast.', 'Start-up is its own risk; afterwards you record the lessons learnt.')],
     ],
     work: L('Een projectleider begint in de week van de stop aan de klussenlijst. Dan zijn onderdelen met lange levertijd al te laat.', 'A project lead starts the job list in the week of the stop. By then long lead parts are already too late.'),
@@ -304,6 +304,6 @@ export default {
       [L('Achterlopend', 'Lagging'), L('Laat zien wat het opleverde. Dan is het al gebeurd.', 'Shows what it delivered. By then it has happened.')],
       [L('Samen', 'Together'), L('Een kleine set van beide, elk met definitie, eigenaar en trigger.', 'A small set of both, each with definition, owner and trigger.')],
     ],
-    work: L('Een bord toont alleen onderhoudskosten. Zet er het aandeel gepland werk naast, dan zie je al deze maand of er iets schuift.', 'A board shows only maintenance cost. Put the planned-work share beside it, and this month already shows whether something slips.'),
+    work: L('Een bord toont alleen onderhoudskosten: dat is achteraf. Zet er de backlog in weken naast. Loopt die op, dan kun je bijsturen voordat de storingen komen.', 'A board shows only maintenance cost: that is afterwards. Put the backlog in weeks beside it. If it grows, you can act before the failures come.'),
   },
 };

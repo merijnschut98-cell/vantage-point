@@ -1539,7 +1539,7 @@ export default {
           id: 'stoptime',
           title: 'Stoptijd en veiligheidsafstand',
           teach: [
-            'Waar een beveiliging de machine op tijd moet stoppen, volgt haar plek uit de veiligheidsafstand van ISO 13855, S = K × T + C (uitgave 2010; de nieuwere splitst C verder op), waarin S de afstand is, K de naderingssnelheid van een hand, T de totale stoptijd en C een toeslag. Het punt voor een beoordeling: T, de totale stoptijd (stopping time), ligt niet vast.\n\nRemmen slijten, lasten en snelheden veranderen. Voor een hand die met de 2.000 mm/s uit de norm beweegt, vraagt elke 0,1 s extra stoptijd 200 mm meer afstand.',
+            'Waar een beveiliging de machine op tijd moet stoppen, volgt haar plek uit de veiligheidsafstand van ISO 13855, S = K × T + C (uitgave 2010; de nieuwere splitst C op), waarin S de afstand is, K de naderingssnelheid van een hand, T de totale stoptijd en C een toeslag. Let op: T, de totale stoptijd (stopping time), ligt niet vast.\n\nRemmen slijten, lasten en snelheden veranderen. Voor een hand die met de 2.000 mm/s uit de norm beweegt, vraagt elke 0,1 s extra stoptijd 200 mm meer afstand.',
           ],
           why: ['Een rem remt met de tijd minder goed, dus dezelfde machine heeft later meer afstand nodig om te stoppen. Een scherm op een catalogusgetal beschermt dan op papier, niet in de praktijk.'],
           simpler: ['Denk aan een slee op een besneeuwde helling. Op verse sneeuw stop je snel, maar wordt de baan gladder, dan schuif je verder door. De afstand die vorige week genoeg was, geldt vandaag niet meer.'],
@@ -1860,7 +1860,7 @@ export default {
           id: 'substantial',
           title: 'Substantiële wijziging',
           teach: [
-            'De verordening definieert een substantiële wijziging (substantial modification): een wijziging, fysiek of digitaal, die de maker niet voorzag, die een nieuw gevaar geeft of een risico vergroot, en die daarom vraagt om afschermingen of beveiligingen waarvoor de veiligheidsbesturing moet veranderen, of om extra maatregelen voor stabiliteit of sterkte. Wie hem uitvoert, geldt als fabrikant van de gewijzigde machine, met alle plichten: risicobeoordeling, technisch dossier, verklaring en CE-markering.\n\nDe snelheid van een robot verhogen, een functie aan een pers toevoegen of veiligheidssoftware herschrijven kan eronder vallen; een onderdeel één op één vervangen meestal niet.',
+            'De verordening definieert een substantiële wijziging (substantial modification): een wijziging, fysiek of digitaal, die de maker niet voorzag, die een nieuw gevaar geeft of een risico vergroot, en die daarom vraagt om afschermingen of beveiligingen waarvoor de veiligheidsbesturing moet veranderen, of om extra maatregelen voor stabiliteit of sterkte. Wie hem uitvoert, geldt als fabrikant, met alle plichten: risicobeoordeling, technisch dossier, verklaring en CE-markering.\n\nDe snelheid van een robot verhogen, een functie aan een pers toevoegen of veiligheidssoftware herschrijven kan eronder vallen; een onderdeel één op één vervangen meestal niet.',
           ],
           why: ['Wie een machine verandert op een manier die de maker niet voorzag, brengt nieuwe gevaren in die de maker nooit heeft beoordeeld. Daarom neemt de uitvoerder de plichten van de maker over voor het gewijzigde deel.'],
           simpler: ['Denk aan iemand die een keukenkastje ombouwt tot trapje om op te klimmen. De timmerman die het kastje maakte, dacht niet aan klimmen. Wie het kastje zo omvormt, moet nu zelf zorgen dat het veilig is.'],

@@ -686,7 +686,7 @@ export default {
           id: 'steps',
           title: 'The order of lockout',
           teach: [
-            'The order: tell the people affected; stop the machine normally; isolate every source at its isolation point; lock it, each person with their own lock and tag. With many people, the isolation keys go into a group lockbox and every worker puts a personal lock on the box.\n\nThen release or block stored energy: bleed air and oil pressure, prop up raised parts. Then verify zero energy: everyone clear of the machine, try to start it, measure, read the gauges. Then return the controls to off. Only then start work.',
+            'The order: tell the people affected; stop the machine normally; isolate every source at its isolation point; lock it, each person with their own lock and tag. With many people, the isolation keys go into a group lockbox and every worker puts a personal lock on the box.\n\nThen release or block stored energy: bleed air and oil pressure, prop up raised parts. Then verify zero energy: everyone clear of the machine, try to start it, measure, read the gauges. Set the controls back to off. Only then start work.',
           ],
           why: ['The order makes sure nothing can start while you work. Isolate and lock first, then remove the stored energy, and then prove with a measurement that everything is truly dead.'],
           simpler: ['Think of replacing a lamp in the living room. You tell the household, switch off the group in the meter cupboard and keep the cupboard key in your pocket. You try the switch, and then check the fitting with a voltage tester. Only when it shows dead do you touch it.'],
@@ -1526,7 +1526,7 @@ export default {
           id: 'stoptime',
           title: 'Stopping time and safety distance',
           teach: [
-            'Where a safety device must stop the machine in time, its position follows from the safety distance in ISO 13855, S = K × T + C (2010 edition; the newer one splits C up further), where S is the distance, K the approach speed of a hand, T the total stopping time and C an allowance. The point for an assessment: T, the total stopping time, is not fixed.\n\nBrakes wear, loads and speeds change. For a hand moving at the standard’s 2,000 mm/s, every extra 0.1 s of stopping time needs another 200 mm of distance.',
+            'Where a safety device must stop the machine in time, its position follows from the safety distance in ISO 13855, S = K × T + C (2010 edition; the newer splits C up), where S is the distance, K the hand’s approach speed, T the total stopping time and C an allowance. Note: T, the total stopping time, is not fixed.\n\nBrakes wear, loads and speeds change. For a hand moving at the standard’s 2,000 mm/s, every extra 0.1 s of stopping time needs another 200 mm of distance.',
           ],
           why: ['A brake brakes less well over time, so the same machine later needs more distance to stop. A curtain placed on a catalogue figure then protects on paper, not in practice.'],
           simpler: ['Think of a sled on a snowy slope. On fresh snow you stop quickly, but if the track gets slicker, you slide further. The distance that was enough last week does not hold today.'],
@@ -1847,7 +1847,7 @@ export default {
           id: 'substantial',
           title: 'Substantial modification',
           teach: [
-            'The Regulation defines a substantial modification: a change, physical or digital, that the maker did not foresee, that creates a new hazard or increases a risk, and that therefore needs guards or protective devices that change the safety control system, or extra measures for stability or strength. Whoever makes it is treated as the manufacturer of the modified machine, with the full duties: risk assessment, technical file, declaration and CE marking.\n\nRaising a robot’s speed, adding a function to a press or rewriting safety software can qualify; replacing a part like for like usually does not.',
+            'The Regulation defines a substantial modification: a physical or digital change the maker did not foresee, that creates a new hazard or increases a risk, and that therefore needs guards or protective devices that change the safety control system, or extra measures for stability or strength. Whoever makes it is treated as the manufacturer, with full duties: risk assessment, technical file, declaration and CE marking.\n\nRaising a robot’s speed, adding a function to a press or rewriting safety software can qualify; replacing a part like for like usually does not.',
           ],
           why: ['Whoever changes a machine in a way the maker did not foresee brings in new hazards the maker never assessed. So the one who does it takes over the maker’s duties for the changed part.'],
           simpler: ['Think of somebody who converts a kitchen cabinet into a step to climb on. The carpenter who made the cabinet never thought of climbing. Whoever turns the cabinet into that now has to make sure it is safe.'],
