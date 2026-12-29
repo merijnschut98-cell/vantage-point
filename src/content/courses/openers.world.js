@@ -189,8 +189,8 @@ export default {
       en: 'At Working knowledge you look at who does what in the EU. You see who proposes, who decides and why there are three councils. Afterwards you can ask of a news item who decided something.',
     },
     3: {
-      nl: 'Met Gevorderd volg je een EU-regel tot op de fabrieksvloer. Je ziet waarom dezelfde regel soms per land anders is en soms niet. Daarna weet je welke tekst voor je klant geldt.',
-      en: 'With Advanced you follow an EU rule down to the factory floor. You see why the same rule sometimes differs by country and sometimes not. Afterwards you know which text binds your client.',
+      nl: 'Een EU-regel volg je bij Gevorderd tot op de fabrieksvloer. Je ziet waarom dezelfde regel soms per land anders is en soms niet. Daarna weet je welke tekst voor je klant geldt.',
+      en: 'An EU rule can be followed down to the factory floor, and Advanced does that. You see why the same rule sometimes differs by country and sometimes not. Afterwards you know which text binds your client.',
     },
     4: {
       nl: 'Bij Expert vraag je wie het laatste woord heeft. Je weegt meerderheid tegen veto, ziet hoe een land lid wordt en hoort wie wat vindt over meer of minder EU. Daarna kun je het aan tafel uitleggen zonder kant te kiezen.',
@@ -241,16 +241,16 @@ export default {
   },
   'world.history/accel': {
     2: {
-      nl: 'Op Werkkennis kijk je waarom machines op de ene plek loonden en op de andere niet, en wat dat met werk deed. Daarna kun je zeggen hoe lang het duurde voor werkenden het merkten.',
-      en: 'At Working knowledge you look at why machines paid in one place and not in another, and what that did to work. Afterwards you can say how long it took before workers noticed.',
+      nl: 'Waarom loonden machines op de ene plek en op de andere niet, en wat deed dat met werk? Dat is Werkkennis. Aan het eind kun je zeggen hoe lang het duurde voor werkenden het merkten.',
+      en: 'Why did machines pay in one place and not in another, and what did that do to work? That is Working knowledge. By the end you can say how long it took before workers noticed.',
     },
     3: {
-      nl: 'Met Gevorderd leg je vier verklaringen voor de voorsprong van Europa naast elkaar. Bij elke uitleg leer je een vraag die laat zien wat ze niet verklaart.',
-      en: 'With Advanced you put four explanations of Europe’s head start side by side. For each you learn a question that shows what it does not explain.',
+      nl: 'Vier verklaringen voor de voorsprong van Europa liggen bij Gevorderd naast elkaar. Bij elke uitleg leer je een vraag die laat zien wat ze niet verklaart.',
+      en: 'Four explanations of Europe’s head start lie side by side at Advanced. For each you learn a question that shows what it does not explain.',
     },
     4: {
-      nl: 'Bij Expert kijk je hoe we oude cijfers kennen, hoe je uitstoot op drie manieren telt en wat de cijfers zeggen over het tempo van nieuwe energie. Daarna kun je bij een stellige zin vragen wat er precies is geteld.',
-      en: 'With Expert you look at how old figures are known, how emissions can be counted in three ways and what the figures say about the pace of new energy. Afterwards you can ask what exactly was counted when someone sounds sure.',
+      nl: 'Hoe kennen we oude cijfers? Dat zie je bij Expert, net als drie manieren om uitstoot te tellen en wat de cijfers zeggen over het tempo van nieuwe energie. Daarna kun je bij een stellige zin vragen wat er precies is geteld.',
+      en: 'How are old figures known? Expert shows that, along with three ways to count emissions and what the figures say about the pace of new energy. Afterwards you can ask what exactly was counted when someone sounds sure.',
     },
   },
   'world.history/empire': {
@@ -283,16 +283,16 @@ export default {
   },
   'world.history/coldwar': {
     2: {
-      nl: 'Op Werkkennis kijk je waarom Amerika en de Sovjet-Unie elkaar niet rechtstreeks aanvielen en toch in andere landen vochten. Daarna kun je bij het woord “proxy-oorlog” vragen wie er vocht en waarom.',
-      en: 'At Working knowledge you look at why America and the Soviet Union did not attack each other directly and yet fought in other countries. Afterwards you can ask, at the words “proxy war”, who was fighting and why.',
+      nl: 'Waarom vielen Amerika en de Sovjet-Unie elkaar niet rechtstreeks aan, en vochten ze toch in andere landen? Dat is Werkkennis. Aan het eind kun je bij het woord “proxy-oorlog” vragen wie er vocht en waarom.',
+      en: 'Why did America and the Soviet Union not attack each other directly, and yet fight in other countries? That is Working knowledge. By the end you can ask, at the words “proxy war”, who was fighting and why.',
     },
     3: {
       nl: 'Met Gevorderd leg je naast elkaar wat in 1990 gezegd is, wat getekend is en hoe vier lezers dat uitleggen, en wat er in Srebrenica gebeurde. Daarna kun je bij een stellige zin vragen om welk stuk het gaat.',
       en: 'With Advanced you lay side by side what was said in 1990, what was signed and how four readers explain it, and what happened at Srebrenica. Afterwards you can ask, at a firm statement, which paper it rests on.',
     },
     4: {
-      nl: 'Bij Expert weeg je vier antwoorden op de vraag wie de Koude Oorlog beëindigde en toets je de vergelijking met vandaag. Daarna kun je zeggen wat past en wat niet.',
-      en: 'With Expert you weigh four answers to who ended the Cold War and test the comparison with today. Afterwards you can say what fits and what does not.',
+      nl: 'Vier verschillende antwoorden over het einde van de Koude Oorlog weeg je bij Expert, en ook de vergelijking met vandaag. Daarna kun je zeggen wat past en wat niet.',
+      en: 'Four different answers about how the Cold War ended are weighed at Expert, and so is the comparison with today. Then you can say what fits and what does not.',
     },
   },
 };

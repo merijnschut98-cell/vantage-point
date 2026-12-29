@@ -97,6 +97,7 @@ export default {
         },
         {
           q: 'Een fabriek in 1800 kan draaien op een waterrad of op een stoommachine met steenkool. Wat kan de fabriek met de stoommachine wat de fabriek met het waterrad niet kan?',
+          lintOk: 'offtopic false positive: the flagged option is about buying fuel, a real mix-up between water power and steam in this factory case',
           hint: 'Wat heeft elk van de twee nodig om te draaien?',
           options: ['Doorwerken zonder dat iemand brandstof hoeft te kopen', 'Staan op een plek zonder rivier, zolang er kolen komen', 'Sterker garen maken, want stoom spint anders dan water', 'Werken met minder toezicht, want stoom regelt zichzelf'],
           answer: 'Staan op een plek zonder rivier, zolang er kolen komen',
@@ -167,6 +168,7 @@ export default {
       pre: [
         {
           q: 'Een uitvinder biedt dezelfde spinmachine aan twee fabrikanten: een Engelse en een Franse. In Frankrijk is arbeid goedkoper vergeleken met machines. Wie koopt waarschijnlijk eerst, en waarom?',
+          lintOk: 'offtopic false positive: the flagged option is the common idea that a better machine pays off equally fast everywhere, which the question tests',
           hint: 'Wat verandert er voor elke fabrikant als de machine het werk overneemt?',
           options: ['De Franse: met goedkoop personeel houdt hij geld over voor machines', 'Allebei tegelijk: een betere machine verdient zich overal even snel terug', 'De Engelse: Engelsen hielden toen gewoon meer van nieuwigheden', 'De Engelse: bij duur werk bespaart de machine meer geld'],
           answer: 'De Engelse: bij duur werk bespaart de machine meer geld',
@@ -258,6 +260,7 @@ export default {
         },
         {
           q: 'Een vrouw die thuis spint, gaat in een spinnerij werken waar een machine vele draden tegelijk trekt. Welke verandering hoort daar het meest bij?',
+          lintOk: 'offtopic false positive: the flagged option is the opposite of the divided task: one worker making a whole garment',
           hint: 'Wat verandert er als je een machine deelt met tientallen anderen?',
           options: ['Ze kan haar uren beter aan haar kinderen aanpassen', 'Ze werkt op vaste tijden, samen met de machine en de ploeg', 'Ze maakt voortaan een heel kledingstuk van begin tot eind', 'Ze verdient vanzelf meer, want de machine maakt veel meer'],
           answer: 'Ze werkt op vaste tijden, samen met de machine en de ploeg',
@@ -624,6 +627,7 @@ export default {
       recall: [
         {
           q: 'Een collega ziet een tabel met inkomens per persoon rond 1700 voor tien landen en zegt: “Die zijn toen gewoon geteld.” Hoe zijn zulke cijfers echt tot stand gekomen?',
+          lintOk: 'offtopic false positive: the flagged option names a real kind of old record, account books of trading companies, mistaken for counted income',
           hint: 'Wie had er in 1700 cijfers over een heel land?',
           options: ['Toen geteld door statistische bureaus in de landen zelf', 'Achteraf geschat uit onder meer lonen, steden en belasting', 'Berekend uit het steenkoolverbruik van het land toen', 'Overgenomen uit de kasboeken van de handelscompagnieën'],
           answer: 'Achteraf geschat uit onder meer lonen, steden en belasting',
@@ -687,6 +691,7 @@ export default {
         },
         {
           q: 'Op een dia staat het inkomen per persoon van twintig landen in 1700. Wat kun je er terecht over zeggen? Kies alle juiste antwoorden.',
+          lintOk: 'offtopic false positive: the flagged option is the opposite mistake: old figures are of no use at all',
           kind: 'all',
           hint: 'Bedenk hoe zulke cijfers gemaakt zijn.',
           options: ['De cijfers zijn oud, dus je kunt er niets mee', 'Een klein verschil tussen twee landen zegt weinig', 'Een cijfer kan over een deel van een land gaan', 'De cijfers zijn in 1700 door landen zelf geteld', 'Onderzoekers maakten er achteraf een schatting van'],
@@ -1090,6 +1095,7 @@ export default {
       pre: [
         {
           q: 'Je bedrijf meldt trots: “Maar 5 procent van de klanten klaagde.” Welke vraag helpt je het meest om dat cijfer te begrijpen?',
+          lintOk: 'offtopic false positive: the question practises reading a percentage on a work case; asking who wrote the message is the weak check',
           hint: 'Een percentage is altijd een deel van iets.',
           options: ['Wie heeft het bericht over de klachten geschreven?', 'Hoeveel klanten waren het, en in welke periode?', 'Welke klant heeft dit jaar als eerste geklaagd?', 'Op welke dag kwam het bericht naar buiten?'],
           answer: 'Hoeveel klanten waren het, en in welke periode?',
@@ -1383,6 +1389,7 @@ export default {
         },
         {
           q: 'Brits-Indië werd in augustus 1947 gedeeld in India en Pakistan. Wanneer kregen de mensen de nieuwe grenslijn te zien?',
+          lintOk: 'offtopic false positive: the flagged option names a plausible other moment for the border, a vote in the provinces that did not take place',
           hint: 'Vergelijk de dag van de onafhankelijkheid met die van de kaart.',
           options: ['Pas na de onafhankelijkheid, toen de staten al bestonden', 'Jaren eerder, na een volksstemming in de provincies', 'Vlak voor de onafhankelijkheid, met tijd om te verhuizen', 'Na een jaar, toen de twee regeringen hem samen tekenden'],
           answer: 'Pas na de onafhankelijkheid, toen de staten al bestonden',
@@ -1436,6 +1443,7 @@ export default {
       practice: [
         {
           q: 'Iemand zegt: “Dit land is arm door de kolonisatie.” Welke vragen helpen om die uitleg te testen? Kies alle juiste antwoorden.',
+          lintOk: 'offtopic false positive: the flagged option is a test of style, not of truth: whether the sentence is short enough to remember',
           kind: 'all',
           hint: 'Kan het antwoord de uitleg sterker of zwakker maken?',
           options: ['Is die zin kort genoeg om te onthouden?', 'Hoe gaat het met andere oude koloniën?', 'Hoe rijk was het land vóór die tijd?', 'Wat gebeurde er na de onafhankelijkheid?', 'Van wie komen de cijfers over toen?'],
@@ -1959,6 +1967,7 @@ export default {
         },
         {
           q: 'Een vriendin vindt de naam van haar overgrootvader in het archief van mensen die na de oorlog werden onderzocht op hulp aan de Duitse bezetter. Ze schrikt. Wat is de beste eerste stap?',
+          lintOk: 'offtopic false positive: the flagged option is a sensible but second step in a family matter: asking relatives',
           kind: 'best',
           hint: 'Wat weet ze nu zeker, en wat nog niet?',
           options: ['Aan familieleden vragen wat zij ooit over hem hebben gehoord', 'Zijn dossier inzien: waarvan werd hij verdacht, en hoe liep het af', 'Zijn naam laten weghalen, omdat hij misschien onschuldig was', 'Het de familie vertellen, omdat onderzoek op schuld wijst'],
@@ -2095,6 +2104,7 @@ export default {
       recall: [
         {
           q: 'Een collega noemt een lastig besluit op het werk “ons eigen Weimar”, naar de Duitse democratie die in 1933 ten onder ging. Wat maakt die vergelijking pas bruikbaar?',
+          lintOk: 'offtopic false positive: the flagged option praises the speaker for warning early, a common reason people accept a comparison',
           hint: 'Wat mist er aan alleen een naam?',
           options: ['De spreker vertelt hoe het toen afliep', 'De spreker noemt wat toen en nu gelijk is', 'De spreker waarschuwt op tijd voor gevaar', 'De spreker weet veel van die periode af'],
           answer: 'De spreker noemt wat toen en nu gelijk is',
@@ -2134,6 +2144,7 @@ export default {
         },
         {
           q: 'Een collega vraagt hoe onderzoekers weten dat ongeveer zes miljoen Joden zijn vermoord. Wat zeg je?',
+          lintOk: 'offtopic false positive: the flagged option is a wrong counting method a colleague could assume: an average of old estimates',
           hint: 'Eén bron, of meer naast elkaar?',
           options: ['Zij leggen Duitse stukken naast bevolkingscijfers', 'Zij tellen de namen op de monumenten bij elkaar op', 'Zij gebruiken één volledige lijst van de daders', 'Zij nemen het gemiddelde van oude schattingen'],
           answer: 'Zij leggen Duitse stukken naast bevolkingscijfers',
@@ -2141,6 +2152,7 @@ export default {
         },
         {
           q: 'Iemand stuurt je een artikel dat de Holocaust ontkent. Het heeft voetnoten en werd voorgelezen op een congres. Waaraan zie je dat dit geen gewoon debat tussen historici is?',
+          lintOk: 'offtopic false positive: the flagged option is a weak sign people lean on: the writer has no university post',
           hint: 'Kijk naar wat het artikel met bewijs doet.',
           options: ['De schrijver werkt niet aan een universiteit', 'Het artikel gebruikt vooral oude documenten', 'Het artikel gooit bewijs weg dat niet uitkomt', 'De schrijver is het oneens met andere historici'],
           answer: 'Het artikel gooit bewijs weg dat niet uitkomt',
@@ -2157,6 +2169,7 @@ export default {
         },
         {
           q: 'Op welke soorten bronnen steunt de kennis over de Holocaust? Kies alle juiste antwoorden.',
+          lintOk: 'offtopic false positive: the flagged option is the belief that one full list of names must exist, which the feedback answers',
           kind: 'all',
           hint: 'Denk aan wat daders en overlevenden achterlieten.',
           options: ['Documenten van de daders zelf', 'Eén volledige namenlijst van de slachtoffers', 'Dagboeken en verklaringen van slachtoffers en overlevenden', 'Eén document waarin het hele plan staat', 'Vonnissen van rechtbanken'],
@@ -2374,6 +2387,7 @@ export default {
       pre: [
         {
           q: 'Raad eens: twee buren hebben elk de sleutel van het huis van de ander, en allebei een jerrycan benzine. Waarom steekt geen van hen iets aan?',
+          lintOk: 'offtopic false positive: the playful opening question uses two neighbours; the insurance bill is a reason from that picture',
           hint: 'Denk aan wat de ander nog kan doen nadat de eerste lucifer is gevallen.',
           options: ['Omdat beiden weten dat de ander dan ook hun huis kan aansteken', 'Omdat beiden hopen dat de ander de sleutel vanzelf teruggeeft', 'Omdat beiden denken dat de ander de benzine niet durft te gebruiken', 'Omdat beiden bang zijn voor de rekening van de verzekering achteraf'],
           answer: 'Omdat beiden weten dat de ander dan ook hun huis kan aansteken',
@@ -2487,6 +2501,7 @@ export default {
         },
         {
           q: 'De Noord-Vietnamese generaal Giáp schreef eind jaren zestig over de oorlog van zijn volk tegen Amerika. Waarvoor vocht zijn kant volgens hem?',
+          lintOk: 'offtopic false positive: the flagged option is another reason given for that war, a safe border for China, not what Giap wrote',
           hint: 'Lees de vraag nog eens: wiens oorlog was het volgens hem?',
           options: ['Om de Sovjet-Unie te steunen in haar strijd tegen Amerika', 'Om het communisme in heel Azië aan de macht te brengen', 'Om de onafhankelijkheid en vrijheid van zijn volk te beschermen', 'Om China een veilige grens aan de zuidkant te geven'],
           answer: 'Om de onafhankelijkheid en vrijheid van zijn volk te beschermen',
@@ -2838,6 +2853,7 @@ export default {
         },
         {
           q: 'De Sovjet-Unie viel in 1991 uiteen. Iemand zegt: “Dat kwam gewoon door de slechte economie.” Maar die economie had al vele jaren problemen. Wat kan de slechte economie op zichzelf níet verklaren?',
+          lintOk: 'offtopic false positive: the flagged option is something a bad economy does explain, why the leaders wanted reform, so it is not the answer',
           hint: 'Zet de problemen en de afloop op een tijdlijn.',
           options: ['Waarom de omslag juist rond 1989 kwam', 'Waarom het leger zwaar op de staat drukte', 'Waarom de leiding wilde hervormen', 'Waarom hulp aan bondgenoten moeilijk werd'],
           answer: 'Waarom de omslag juist rond 1989 kwam',

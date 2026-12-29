@@ -97,6 +97,7 @@ export default {
         },
         {
           q: 'A factory in 1800 can run on a water wheel or on a coal-fired steam engine. What can the factory with the steam engine do that the one with the water wheel cannot?',
+          lintOk: 'offtopic false positive: the flagged option is about fuel costs, a real mix-up between water power and steam in this factory case',
           hint: 'What does each of the two need to run?',
           options: ['Keep running without anyone having to buy fuel', 'Stand somewhere without a river, as long as coal arrives', 'Make stronger yarn, as steam spins differently from water', 'Work with less supervision, as steam controls itself'],
           answer: 'Stand somewhere without a river, as long as coal arrives',
@@ -478,6 +479,7 @@ export default {
         },
         {
           q: 'A colleague says: “India is the great power of old again.” Around 2022 income per person in India was about 7,800 dollars and in Britain 38,400. What is the best reaction?',
+          lintOk: 'offtopic false positive: the flagged option is the shrug answer a colleague could give: nothing can be known about the past',
           hint: '“Great” can mean more than one thing. Which thing do these figures measure?',
           options: ['Not true: for centuries India was far poorer than Europe', 'True: per person India is almost as rich again', 'It depends: as a whole perhaps, per person not by a long way', 'It depends: we know nothing of the past, so who can say'],
           answer: 'It depends: as a whole perhaps, per person not by a long way',
@@ -1090,6 +1092,7 @@ export default {
       pre: [
         {
           q: 'Your company proudly reports: “Only 5 percent of customers complained.” Which question helps you most to understand that figure?',
+          lintOk: 'offtopic false positive: the question practises reading a percentage on a work case; asking who wrote the message is the weak check',
           hint: 'A percentage is always a part of something.',
           options: ['Who wrote the message about the complaints?', 'How many customers were there, and over what period?', 'Which customer was first to complain this year?', 'On which day did the message come out?'],
           answer: 'How many customers were there, and over what period?',
@@ -1383,6 +1386,7 @@ export default {
         },
         {
           q: 'British India was divided in August 1947 into India and Pakistan. When did people get to see the new border?',
+          lintOk: 'offtopic false positive: the flagged option names a plausible other moment for the border, a vote in the provinces that did not take place',
           hint: 'Compare the day of independence with that of the map.',
           options: ['Only after independence, when the states already existed', 'Years earlier, after a vote in every province', 'Just before independence, with time to move', 'After a year, when the two governments signed it together'],
           answer: 'Only after independence, when the states already existed',
@@ -1397,6 +1401,7 @@ export default {
         },
         {
           q: 'A film about the partition of British India in 1947 only shows Hindus and Sikhs fleeing from Pakistan to India. Which large group is missing?',
+          lintOk: 'offtopic false positive: the flagged option names another group on the move in those years, soldiers coming home from the war',
           hint: 'A new border has two sides.',
           options: ['British families who moved to London', 'Hindus who fled from India to Pakistan', 'Muslims who fled from India to Pakistan', 'Soldiers who came back from the war in Europe'],
           answer: 'Muslims who fled from India to Pakistan',
@@ -1436,6 +1441,7 @@ export default {
       practice: [
         {
           q: 'Someone says: “This country is poor because of colonisation.” Which questions help to test that explanation? Select all that apply.',
+          lintOk: 'offtopic false positive: the flagged option is a test of style, not of truth: whether the sentence is short enough to remember',
           kind: 'all',
           hint: 'Can the answer make the explanation stronger or weaker?',
           options: ['Is that sentence short enough to remember?', 'How are other former colonies doing?', 'How rich was the country before that time?', 'What happened after independence?', 'Who do the figures from then come from?'],
@@ -1915,6 +1921,7 @@ export default {
       recall: [
         {
           q: 'Historians put the number of Jews murdered at 5.1 to 6 million. Online, someone uses that range as a reason to doubt the Holocaust. Where does the range come from?',
+          lintOk: 'offtopic false positive: the flagged option is a plausible wrong source of a range: later studies redone with computers',
           hint: 'How do you count such a thing years later?',
           options: ['Researchers use different sources and counting methods', 'Some researchers also count soldiers killed in battle', 'Countries gave their own estimates after the war ended', 'Older studies were later done again with computers'],
           answer: 'Researchers use different sources and counting methods',
@@ -1922,6 +1929,7 @@ export default {
         },
         {
           q: 'By the early 1930s the usual verdict was that the countries had “slid” into the war of 1914 together. Why is it useful to know that the German government paid for research on this?',
+          lintOk: 'offtopic false positive: the flagged option is the overreaction the question guards against: that studies from those years cannot be used',
           hint: 'What had the treaty of 1919 said about Germany?',
           options: ['So the studies from those years are not usable', 'The government alone knew how the war had begun', 'So nobody else could write about the war', 'The government wanted Germany to be freed of blame'],
           answer: 'The government wanted Germany to be freed of blame',
@@ -1950,6 +1958,7 @@ export default {
         },
         {
           q: 'In the Netherlands about one in four Jews survived the persecution by Nazi Germany, in France about three in four. A colleague asks: “Was that because fewer people helped here?” What is the best answer?',
+          lintOk: 'absolute word is intended: the question compares survival between two countries, and one wrong answer overclaims on purpose',
           kind: 'best',
           hint: 'Look for the answer that explains most and is true.',
           options: ['Yes: for most people, help with going into hiding came too late here, only in 1943', 'No: the French police refused to arrest people, and the Dutch police did not refuse', 'No: the Netherlands had more Jewish residents, so there were more victims as well', 'Partly: the German police were in charge, Dutch people assisted, help came late'],
@@ -2102,6 +2111,7 @@ export default {
         },
         {
           q: 'Five years ago a plan failed because the money ran out. An adviser warns that a new plan will fail too, because four other things are the same. This time there is enough money. How strong is his comparison?',
+          lintOk: 'absolute word is intended: the wrong answers overclaim about the comparison on purpose; offtopic false positive too: "not at all alike" is the opposite overreaction',
           hint: 'What made it go wrong last time?',
           options: ['Weak: the cause of that time is absent now', 'Strong: four matching points are enough', 'Strong: plans do sometimes fail, after all', 'Weak: the two plans are not at all alike'],
           answer: 'Weak: the cause of that time is absent now',
@@ -2125,6 +2135,7 @@ export default {
         },
         {
           q: 'A student asks how you can be sure that the Holocaust happened, if you were not there yourself. What is the best answer?',
+          lintOk: 'offtopic false positive: the flagged option is trust in school books, a weaker ground than the sources themselves',
           kind: 'best',
           hint: 'What makes evidence strong?',
           options: ['Judges convicted perpetrators on the basis of evidence', 'Many kinds of sources, even perpetrators’, show the same', 'It is in school books that have been read by experts', 'There is one document that sets out the whole plan'],
@@ -2134,6 +2145,7 @@ export default {
         },
         {
           q: 'A colleague asks how researchers know that about six million Jews were murdered. What do you say?',
+          lintOk: 'offtopic false positive: the flagged option is a wrong counting method a colleague could assume: adding names on monuments',
           hint: 'One source, or several side by side?',
           options: ['They lay German records beside population figures', 'They add up the names on the monuments', 'They use one complete list by the perpetrators', 'They take the average of a set of old estimates'],
           answer: 'They lay German records beside population figures',
@@ -2157,6 +2169,7 @@ export default {
         },
         {
           q: 'Which kinds of sources does knowledge of the Holocaust rest on? Choose all the right answers.',
+          lintOk: 'offtopic false positive: the flagged option is the belief that one full list of names must exist, which the feedback answers',
           kind: 'all',
           hint: 'Think of what perpetrators and survivors left behind.',
           options: ['Documents by the perpetrators themselves', 'One complete list of the victims’ names', 'Diaries and statements by victims and survivors', 'One document that sets out the whole plan', 'Judgments by courts'],

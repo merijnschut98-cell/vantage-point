@@ -8,3 +8,5 @@ Text changed at wiring, on top of the drafts, because a check asked for it: see 
 
 - Three select-all questions (`weimar`, `debates`, `analogy`, practice 2): options in another order, no word changed.
 - `nineties`: the term "Genocide" left the term list, because `analogy` already has it.
+- Level openers: the opening or closing words of `accel` 2, 3 and 4, `coldwar` 2 and 4 and, in Power and politics, `eu` 3 were reworded, because too many openers began or ended alike. The openers with a year (`empire` 2, `wars` 3, `coldwar` 3) are unchanged; `tests/openers.test.js` now accepts those four years for this module.
+- Lint findings answered with a `lintOk` of their own reason; no question changed.
