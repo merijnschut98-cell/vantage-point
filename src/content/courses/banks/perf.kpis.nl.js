@@ -403,7 +403,7 @@ export default {
         lesson: 'perf.kpis.activity',
         quote: 'De voorbeelden in het boek komen uit het eigen klantwerk van de schrijvers; bij het schrijven van deze les is geen onafhankelijke evaluatie gevonden.',
       },
-      q: '4DX is een methode uit een managementboek die stuurt op voorlopende cijfers. Een directeur zegt: “4DX is wetenschappelijk bewezen, dus onze voorlopende cijfers gaan werken.” Wat is het juiste antwoord?',
+      q: '4DX is een methode uit een managementboek die stuurt op voorlopende cijfers: cijfers die eerder bewegen dan het resultaat. Een directeur zegt: “4DX is wetenschappelijk bewezen, dus onze voorlopende cijfers gaan werken.” Wat is het juiste antwoord?',
       options: [
         'Klopt: de voorbeelden in het boek laten zien dat het werkt',
         'Het is praktijkadvies, dus stuur liever op het resultaat',
@@ -710,16 +710,16 @@ export default {
         'Of de actiegrens op 80% of op 85% van de gesprekken ligt',
         'Of het doel voor volgend jaar op 90% of op 95% komt',
         'Of de 30 seconden bij het overgaan of na het keuzemenu starten',
-        'Welk van de twee telefoonsystemen de tijdstippen levert',
+        'Of de tijden op de seconde komen of afgerond op hele minuten',
         'Of een doorverbonden gesprek als beantwoord telt',
       ],
       answers: [
         'Of bellers die ophangen voor het antwoord blijven meetellen',
         'Of de 30 seconden bij het overgaan of na het keuzemenu starten',
-        'Welk van de twee telefoonsystemen de tijdstippen levert',
+        'Of de tijden op de seconde komen of afgerond op hele minuten',
         'Of een doorverbonden gesprek als beantwoord telt',
       ],
-      why: 'Wie meetelt, wanneer de klok start, wat als beantwoord telt en uit welke bron de tijden komen, veranderen de uitkomst. Doel en actiegrens staan ook op de kaart, maar veranderen wat je van het cijfer vindt en niet het cijfer.',
+      why: 'Wie meetelt, wanneer de klok start, wat als beantwoord telt en hoe precies de bron de tijden vastlegt, veranderen de uitkomst. Doel en actiegrens staan ook op de kaart, maar veranderen wat je van het cijfer vindt en niet het cijfer.',
     },
     {
       id: 'b37',

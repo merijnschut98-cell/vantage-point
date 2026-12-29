@@ -449,11 +449,11 @@ export default {
      "q": "Je bekijkt per cijfer of het op het teambord hoort. Bij sommige cijfers ontbreekt iets. Wat doe je in elke situatie met het cijfer?",
      "pairs": [
       [
-       "Het team kan het deze week niet bewegen",
+       "Het team kan het niet bewegen, maar een andere afdeling stuurt erop",
        "Naar het rapport"
       ],
       [
-       "Er verandert geen beslissing als het beweegt",
+       "Niemand, binnen of buiten het team, beslist erdoor iets anders",
        "Schrappen"
       ],
       [
@@ -716,7 +716,7 @@ export default {
       "Vraag hoe dat cijfer kan verbeteren zonder beter werk",
       "Kies een tweede cijfer waaraan je dat kunt zien",
       "Laat iemand buiten het team dat tweede cijfer meten",
-      "Spreek af wanneer dat tweede cijfer op rood staat"
+      "Spreek met die persoon af wanneer de uitkomst op rood staat"
      ],
      "why": "Eerst het cijfer waar je op duwt, dan de vraag hoe het verkeerd kan verbeteren, dan het tweede cijfer dat dat laat zien, de bewaker. Daarna de onafhankelijke teller en tot slot de regel voor rood."
     },
@@ -990,7 +990,7 @@ export default {
        "Op het bord houden"
       ],
       [
-       "“We bespraken het in het overleg”",
+       "“We hebben het besproken, zodat iedereen het wist”",
        "Een kwartaal in het rapport, dan opnieuw kijken"
       ],
       [
@@ -1009,10 +1009,10 @@ export default {
      "q": "Je erft een overvol teambord van je voorganger en ruimt het op. Zet de stappen in de juiste volgorde.",
      "items": [
       "Beoordeel elk cijfer: stuurt iemand erop, hoort het in een rapport of kan het weg?",
-      "Praat apart met elke eigenaar",
-      "Leg het voorstel voor aan wie over het bord beslist",
-      "Zet verplaatste cijfers een kwartaal in het rapport",
-      "Schrap wat niemand heeft opgevraagd"
+      "Bespreek je oordeel apart met elke eigenaar",
+      "Leg je voorstel, met wat de eigenaars zeiden, voor aan wie over het bord beslist",
+      "Zet wat van het bord mag een kwartaal in het rapport",
+      "Schrap wat daar niemand heeft opgevraagd"
      ],
      "why": "Eerst weet je welk cijfer wat doet, dan hoort elke eigenaar het apart, dan beslist wie over het bord gaat. Daarna volgt de proef van een kwartaal en pas dan het schrappen."
     },
@@ -1078,15 +1078,15 @@ export default {
    "title": "Van inzet tot effect",
    "pre": [
     {
-     "q": "Een netbeheerder meldt: “Deze maand zijn 40 klussen uitgevoerd.” Waar in de keten van inzet naar effect zit dat cijfer?",
+     "q": "Een netbeheerder meldt: “Onze monteurs hebben deze maand 40 keer bij klanten aan de kabels gewerkt.” Waar in de keten van inzet naar effect zit dat cijfer?",
      "options": [
       "Input, want het is werk dat de ploegen erin steken",
       "Output, want het is iets dat je achteraf kunt tellen",
       "Activiteit, want het telt wat de ploegen in het veld doen",
-      "Outcome, want klussen zijn waar de klant om vroeg"
+      "Outcome, want om dat werk hadden de klanten gevraagd"
      ],
      "answer": "Activiteit, want het telt wat de ploegen in het veld doen",
-     "why": "Uitgevoerde klussen zijn wat mensen doen. Output is wat eruit komt, zoals een aansluiting die in bedrijf is, en outcome is het effect voor de klant."
+     "why": "Aan de kabels werken is wat mensen doen. Output is wat eruit komt, zoals een aansluiting die in bedrijf is, en outcome is het effect voor de klant."
     }
    ],
    "parts": [
@@ -1769,12 +1769,12 @@ export default {
       "Beide cijfers per week verzamelen",
       "Ze onder elkaar in één grafiek zetten",
       "Kijken of de lijnen samen bewegen",
-      "De ploeg vragen waarom het zou werken"
+      "De ploeg vragen wat het gevonden verband kan verklaren"
      ],
      "why": "Zonder cijfers per week is er niets te tekenen, pas in de grafiek zie je of ze samen bewegen, en dan vraag je naar de verklaring. Die maakt van een aanwijzing iets wat je kunt toetsen."
     },
     {
-     "q": "Je zet een voorlopend cijfer en de leverbetrouwbaarheid in één grafiek. Je verwacht dat de levering ongeveer twee weken later meebeweegt. Wat hoort bij een eerlijke toets? Kies alle juiste antwoorden.",
+     "q": "Je zet een voorlopend cijfer, dat eerder hoort te bewegen dan het resultaat, met de leverbetrouwbaarheid in één grafiek. Je verwacht dat de levering ongeveer twee weken later meebeweegt. Wat hoort bij een eerlijke toets? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Je schat de vertraging eerst uit hoe het werk loopt",
@@ -2016,9 +2016,9 @@ export default {
      "q": "Je denkt dat een cijfer van nu iets zegt over een resultaat dat pas over jaren zichtbaar is. Je legt dat eerlijk uit aan de directie. Zet de stappen in de goede volgorde.",
      "kind": "order",
      "items": [
-      "Zeggen wat je weet",
-      "Zeggen wat je vermoedt",
-      "Zeggen wat je toetst en wanneer",
+      "Zeggen wat je nu al in de cijfers ziet",
+      "Zeggen welke oorzaak je daarachter vermoedt",
+      "Zeggen hoe en wanneer je dat vermoeden toetst",
       "Na de toetsperiode vertellen wat je vond"
      ],
      "why": "Eerst wat zeker is, dan de aanname, dan het plan om het te toetsen en tot slot wat de toets liet zien."
@@ -2772,9 +2772,9 @@ export default {
      "kind": "order",
      "items": [
       "Teken het eerste niveau en zet de data erbij",
-      "Zoek de tak die het verst achterblijft en het minst duidelijk is",
+      "Zoek in die data de tak die het verst achterblijft en het minst duidelijk is",
       "Deel die tak op tot een team er iets mee kan doen",
-      "Laat de kleine takken op hun niveau en controleer dat elk niveau data en een eigenaar heeft"
+      "Laat de kleine takken zo en controleer of ook de nieuwe, diepere vakjes data en een eigenaar hebben"
      ],
      "why": "De data bepalen waar je dieper gaat, dus die komen eerst. Pas dan deel je op, en alleen onder de tak die dat nodig heeft. Als laatste controleer je dat elk niveau te meten en te beheren is."
     }
@@ -3267,9 +3267,9 @@ export default {
      "kind": "order",
      "items": [
       "Vraag beide hoe ze het hebben uitgerekend",
-      "Leg naast elkaar wat ze tellen, hoe, wanneer en uit welke bron",
-      "Zoek het punt waarop ze het anders doen",
-      "Kies samen één regel en schrijf die op"
+      "Leg hun uitleg naast elkaar: wat ze tellen, hoe, wanneer en uit welke bron",
+      "Zoek in dat overzicht het punt waarop ze het anders doen",
+      "Kies voor dat punt samen één regel en schrijf die op"
      ],
      "why": "Eerst haal je de manieren van rekenen boven tafel, dan zoek je het verschil, en pas daarna kies je. Wie meteen kiest, discussieert over uitkomsten in plaats van over regels."
     }
@@ -3996,12 +3996,12 @@ export default {
     {
      "q": "De directie gaat beslissen op een cijfer. De definitie, de bron, de versie en de eigenaar heb je gecontroleerd. Wat zet je er nog bij, zodat de directie niet te veel uit het cijfer afleidt?",
      "options": [
-      "Een tweede cijfer dat hetzelfde meet, ter bevestiging",
+      "Een tweede cijfer dat hetzelfde meet",
       "Een grafiek met de scores van de drie fabrieken",
-      "Eén zin over wat het cijfer verbergt",
+      "Eén zin over wat het cijfer niet laat zien",
       "Een goedkeuring van de controller van het concern"
      ],
-     "answer": "Eén zin over wat het cijfer verbergt",
+     "answer": "Eén zin over wat het cijfer niet laat zien",
      "why": "Een cijfer laat altijd iets niet zien, bijvoorbeeld een paar grote orders die ver te laat zijn. Eén zin daarover voorkomt een verkeerde conclusie. Een tweede cijfer, een fabrieksgrafiek of een handtekening doet dat niet."
     }
    ],
@@ -4049,9 +4049,9 @@ export default {
      "kind": "order",
      "items": [
       "Een voorstel noemt het besluit dat nu fout gaat",
-      "De eigenaar van de definitie meet oud en nieuw naast elkaar",
-      "De gebruikers van het cijfer worden gewaarschuwd",
-      "Het woordenboek krijgt een nieuwe versie met ingangsdatum"
+      "De eigenaar van de definitie meet de voorgestelde regel naast de oude",
+      "De gebruikers horen hoe groot het verschil is en vanaf wanneer de regel geldt",
+      "De aangekondigde versie komt met haar ingangsdatum in het woordenboek"
      ],
      "why": "Eerst de reden, dan het effect meten, dan de gebruikers waarschuwen, en pas dan de nieuwe versie laten ingaan. Zo is de sprong uitgelegd voordat iemand hem ziet."
     }

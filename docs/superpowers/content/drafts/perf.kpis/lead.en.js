@@ -7,10 +7,10 @@ export default {
       title: 'From input to outcome',
       pre: [
         {
-          q: 'A grid operator reports: “40 jobs were done this month.” Where in the chain from input to outcome does that number sit?',
-          options: ['Input, because it is work the crews put in', 'Output, because it is something you can count afterwards', 'Activity, because it counts what the crews do in the field', 'Outcome, because jobs are what the customer asked for'],
+          q: 'A grid operator reports: “This month our technicians worked on cables at customers’ homes 40 times.” Where in the chain from input to outcome does that number sit?',
+          options: ['Input, because it is work the crews put in', 'Output, because it is something you can count afterwards', 'Activity, because it counts what the crews do in the field', 'Outcome, because that work is what the customers asked for'],
           answer: 'Activity, because it counts what the crews do in the field',
-          why: 'Jobs done are what people do. Output is what comes out, such as a connection that is live, and outcome is the effect for the customer.',
+          why: 'Working on cables is what people do. Output is what comes out, such as a connection that is live, and outcome is the effect for the customer.',
         },
       ],
       parts: [
@@ -473,10 +473,10 @@ export default {
           options: [
             'The number of meetings held, because the crew has it fully in its own hands',
             'Both in one combined number, so the crew does not have to miss an angle',
-            'The share of orders with material present, even though planner and purchasing steer it together',
+            'The share of orders with material present, though it is steered jointly',
             'Neither, because leading numbers are too uncertain to steer a crew on',
           ],
-          answer: 'The share of orders with material present, even though planner and purchasing steer it together',
+          answer: 'The share of orders with material present, though it is steered jointly',
           close: 'The number of meetings held, because the crew has it fully in its own hands',
           why: 'The material number really moves delivery, and steering together can be arranged. The meetings number is easy, but can rise without effect; it wins only if it is proven that meetings improve delivery.',
         },
@@ -527,11 +527,11 @@ export default {
         {
           q: 'You want to know whether a crew’s leading number predicts the result. You do that with two lines in a chart. Put the steps in the right order.',
           kind: 'order',
-          items: ['Collect both numbers per week', 'Put them one under the other in one chart', 'Look whether the lines move together', 'Ask the crew why it would work'],
+          items: ['Collect both numbers per week', 'Put them one under the other in one chart', 'Look whether the lines move together', 'Ask the crew what could explain the link you found'],
           why: 'Without weekly numbers there is nothing to draw, only in the chart do you see whether they move together, and then you ask for the explanation. That turns a pointer into something you can test.',
         },
         {
-          q: 'You put a leading number and delivery reliability in one chart. You expect delivery to follow about two weeks later. What belongs to a fair test? Select the correct answers.',
+          q: 'You put a leading number, one that should move before the result does, in one chart with delivery reliability. You expect delivery to follow about two weeks later. What belongs to a fair test? Select all that apply.',
           kind: 'all',
           options: [
             'You first estimate the delay from how the work runs',
@@ -726,7 +726,7 @@ export default {
         {
           q: 'You think a number you track now says something about a result that only shows in years. You explain this honestly to management. Put the steps in the right order.',
           kind: 'order',
-          items: ['Say what you know', 'Say what you suspect', 'Say what you are testing and when', 'After the test period, report what you found'],
+          items: ['Say what you can already see in the figures', 'Say which cause you suspect behind it', 'Say how and when you will test that suspicion', 'After the test period, report what you found'],
           why: 'First what is certain, then the assumption, then the plan to test it and finally what the test showed.',
         },
         {

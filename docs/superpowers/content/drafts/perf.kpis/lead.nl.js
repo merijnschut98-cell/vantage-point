@@ -7,10 +7,10 @@ export default {
       title: 'Van inzet tot effect',
       pre: [
         {
-          q: 'Een netbeheerder meldt: “Deze maand zijn 40 klussen uitgevoerd.” Waar in de keten van inzet naar effect zit dat cijfer?',
-          options: ['Input, want het is werk dat de ploegen erin steken', 'Output, want het is iets dat je achteraf kunt tellen', 'Activiteit, want het telt wat de ploegen in het veld doen', 'Outcome, want klussen zijn waar de klant om vroeg'],
+          q: 'Een netbeheerder meldt: “Onze monteurs hebben deze maand 40 keer bij klanten aan de kabels gewerkt.” Waar in de keten van inzet naar effect zit dat cijfer?',
+          options: ['Input, want het is werk dat de ploegen erin steken', 'Output, want het is iets dat je achteraf kunt tellen', 'Activiteit, want het telt wat de ploegen in het veld doen', 'Outcome, want om dat werk hadden de klanten gevraagd'],
           answer: 'Activiteit, want het telt wat de ploegen in het veld doen',
-          why: 'Uitgevoerde klussen zijn wat mensen doen. Output is wat eruit komt, zoals een aansluiting die in bedrijf is, en outcome is het effect voor de klant.',
+          why: 'Aan de kabels werken is wat mensen doen. Output is wat eruit komt, zoals een aansluiting die in bedrijf is, en outcome is het effect voor de klant.',
         },
       ],
       parts: [
@@ -527,11 +527,11 @@ export default {
         {
           q: 'Je wilt weten of een voorlopend cijfer van een ploeg het resultaat voorspelt. Je doet dat met twee lijnen in een grafiek. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Beide cijfers per week verzamelen', 'Ze onder elkaar in één grafiek zetten', 'Kijken of de lijnen samen bewegen', 'De ploeg vragen waarom het zou werken'],
+          items: ['Beide cijfers per week verzamelen', 'Ze onder elkaar in één grafiek zetten', 'Kijken of de lijnen samen bewegen', 'De ploeg vragen wat het gevonden verband kan verklaren'],
           why: 'Zonder cijfers per week is er niets te tekenen, pas in de grafiek zie je of ze samen bewegen, en dan vraag je naar de verklaring. Die maakt van een aanwijzing iets wat je kunt toetsen.',
         },
         {
-          q: 'Je zet een voorlopend cijfer en de leverbetrouwbaarheid in één grafiek. Je verwacht dat de levering ongeveer twee weken later meebeweegt. Wat hoort bij een eerlijke toets? Kies alle juiste antwoorden.',
+          q: 'Je zet een voorlopend cijfer, dat eerder hoort te bewegen dan het resultaat, met de leverbetrouwbaarheid in één grafiek. Je verwacht dat de levering ongeveer twee weken later meebeweegt. Wat hoort bij een eerlijke toets? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Je schat de vertraging eerst uit hoe het werk loopt',
@@ -726,7 +726,7 @@ export default {
         {
           q: 'Je denkt dat een cijfer van nu iets zegt over een resultaat dat pas over jaren zichtbaar is. Je legt dat eerlijk uit aan de directie. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Zeggen wat je weet', 'Zeggen wat je vermoedt', 'Zeggen wat je toetst en wanneer', 'Na de toetsperiode vertellen wat je vond'],
+          items: ['Zeggen wat je nu al in de cijfers ziet', 'Zeggen welke oorzaak je daarachter vermoedt', 'Zeggen hoe en wanneer je dat vermoeden toetst', 'Na de toetsperiode vertellen wat je vond'],
           why: 'Eerst wat zeker is, dan de aanname, dan het plan om het te toetsen en tot slot wat de toets liet zien.',
         },
         {

@@ -403,7 +403,7 @@ export default {
         lesson: 'perf.kpis.activity',
         quote: 'The examples in the book come from the authors’ own client work; when this lesson was written, no independent evaluation was found.',
       },
-      q: '4DX is a method from a management book that steers on leading numbers. A director says: “4DX is scientifically proven, so our leading numbers will work.” What is the right answer?',
+      q: '4DX is a method from a management book that steers on leading numbers, numbers that move before the result does. A director says: “4DX is scientifically proven, so our leading numbers will work.” What is the right answer?',
       options: [
         'True: the examples in the book show that it works',
         'It is practitioner advice, so steer on the result instead',
@@ -710,16 +710,16 @@ export default {
         'Whether the action trigger sits at 80% or at 85% of calls',
         'Whether next year’s target is set at 90% or at 95%',
         'Whether the 30 seconds start at the ring or after the menu',
-        'Which of the two phone systems supplies the timestamps',
+        'Whether the times come to the second or rounded to whole minutes',
         'Whether a transferred call counts as answered',
       ],
       answers: [
         'Whether callers who hang up before an answer still count',
         'Whether the 30 seconds start at the ring or after the menu',
-        'Which of the two phone systems supplies the timestamps',
+        'Whether the times come to the second or rounded to whole minutes',
         'Whether a transferred call counts as answered',
       ],
-      why: 'Who counts, when the clock starts, what counts as answered and which source gives the times change the result. Target and trigger are on the card too, but they change what you make of the number, not the number.',
+      why: 'Who counts, when the clock starts, what counts as answered and how exactly the source records the times change the result. Target and trigger are on the card too, but they change what you make of the number, not the number.',
     },
     {
       id: 'b37',

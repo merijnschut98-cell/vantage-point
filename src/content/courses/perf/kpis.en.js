@@ -449,11 +449,11 @@ export default {
      "q": "You check for each number whether it belongs on the team board. Some numbers lack something. What do you do with the number in each situation?",
      "pairs": [
       [
-       "The team cannot move it this week",
+       "The team cannot move it, but another department steers on it",
        "To the report"
       ],
       [
-       "No decision changes when it moves",
+       "Nobody, in or outside the team, decides anything differently because of it",
        "Drop it"
       ],
       [
@@ -716,7 +716,7 @@ export default {
       "Ask how that number can improve without better work",
       "Choose a second number that would show that",
       "Let someone outside the team measure that second number",
-      "Agree when that second number is red"
+      "Agree with that person when the outcome counts as red"
      ],
      "why": "First the number you push, then the question of how it can improve the wrong way, then the second number that shows it, the guard. After that the independent counter and finally the rule for red."
     },
@@ -990,7 +990,7 @@ export default {
        "Keep it on the board"
       ],
       [
-       "“We discussed it in the meeting”",
+       "“We discussed it, so that everyone was informed”",
        "A quarter in the report, then look again"
       ],
       [
@@ -1009,10 +1009,10 @@ export default {
      "q": "You inherit an overfull team board from your predecessor and clean it up. Put the steps in the right order.",
      "items": [
       "Judge each number: does someone steer on it, does it belong in a report or can it go?",
-      "Talk separately to each owner",
-      "Put the proposal to whoever decides about the board",
-      "Move relocated numbers to the report for a quarter",
-      "Drop what nobody asked for"
+      "Talk through your judgement separately with each owner",
+      "Put your proposal, with what the owners said, to whoever decides about the board",
+      "Move what may leave the board to the report for a quarter",
+      "Drop what nobody asked for there"
      ],
      "why": "First you know what each number does, then each owner hears it separately, then whoever is in charge of the board decides. After that comes the quarter trial and only then the dropping."
     },
@@ -1078,15 +1078,15 @@ export default {
    "title": "From input to outcome",
    "pre": [
     {
-     "q": "A grid operator reports: “40 jobs were done this month.” Where in the chain from input to outcome does that number sit?",
+     "q": "A grid operator reports: “This month our technicians worked on cables at customers’ homes 40 times.” Where in the chain from input to outcome does that number sit?",
      "options": [
       "Input, because it is work the crews put in",
       "Output, because it is something you can count afterwards",
       "Activity, because it counts what the crews do in the field",
-      "Outcome, because jobs are what the customer asked for"
+      "Outcome, because that work is what the customers asked for"
      ],
      "answer": "Activity, because it counts what the crews do in the field",
-     "why": "Jobs done are what people do. Output is what comes out, such as a connection that is live, and outcome is the effect for the customer."
+     "why": "Working on cables is what people do. Output is what comes out, such as a connection that is live, and outcome is the effect for the customer."
     }
    ],
    "parts": [
@@ -1684,10 +1684,10 @@ export default {
      "options": [
       "The number of meetings held, because the crew has it fully in its own hands",
       "Both in one combined number, so the crew does not have to miss an angle",
-      "The share of orders with material present, even though planner and purchasing steer it together",
+      "The share of orders with material present, though it is steered jointly",
       "Neither, because leading numbers are too uncertain to steer a crew on"
      ],
-     "answer": "The share of orders with material present, even though planner and purchasing steer it together",
+     "answer": "The share of orders with material present, though it is steered jointly",
      "close": "The number of meetings held, because the crew has it fully in its own hands",
      "why": "The material number really moves delivery, and steering together can be arranged. The meetings number is easy, but can rise without effect; it wins only if it is proven that meetings improve delivery."
     },
@@ -1769,12 +1769,12 @@ export default {
       "Collect both numbers per week",
       "Put them one under the other in one chart",
       "Look whether the lines move together",
-      "Ask the crew why it would work"
+      "Ask the crew what could explain the link you found"
      ],
      "why": "Without weekly numbers there is nothing to draw, only in the chart do you see whether they move together, and then you ask for the explanation. That turns a pointer into something you can test."
     },
     {
-     "q": "You put a leading number and delivery reliability in one chart. You expect delivery to follow about two weeks later. What belongs to a fair test? Select the correct answers.",
+     "q": "You put a leading number, one that should move before the result does, in one chart with delivery reliability. You expect delivery to follow about two weeks later. What belongs to a fair test? Select all that apply.",
      "kind": "all",
      "options": [
       "You first estimate the delay from how the work runs",
@@ -2016,9 +2016,9 @@ export default {
      "q": "You think a number you track now says something about a result that only shows in years. You explain this honestly to management. Put the steps in the right order.",
      "kind": "order",
      "items": [
-      "Say what you know",
-      "Say what you suspect",
-      "Say what you are testing and when",
+      "Say what you can already see in the figures",
+      "Say which cause you suspect behind it",
+      "Say how and when you will test that suspicion",
       "After the test period, report what you found"
      ],
      "why": "First what is certain, then the assumption, then the plan to test it and finally what the test showed."
@@ -2772,9 +2772,9 @@ export default {
      "kind": "order",
      "items": [
       "Draw the first level and put the data on it",
-      "Find the branch that lags most and is least clear",
+      "Find in that data the branch that lags most and is least clear",
       "Split that branch until a team can act on it",
-      "Leave the small branches at their level and check that each level has data and an owner"
+      "Leave the small branches as they are and check that the new, deeper boxes also have data and an owner"
      ],
      "why": "The data decide where to go deeper, so they come first. Only then do you split, and only under the branch that needs it. Last you check that every level can be measured and owned."
     }
@@ -3267,9 +3267,9 @@ export default {
      "kind": "order",
      "items": [
       "Ask both how they calculated it",
-      "Set side by side what they count, how, when and from which source",
-      "Find the point where they do it differently",
-      "Choose one rule together and write it down"
+      "Set their explanations side by side: what they count, how, when and from which source",
+      "Find in that overview the point where they do it differently",
+      "Choose one rule for that point together and write it down"
      ],
      "why": "First you bring the ways of calculating to the table, then you find the difference, and only then do you choose. Choosing straight away means arguing about outcomes instead of rules."
     }
@@ -3996,7 +3996,7 @@ export default {
     {
      "q": "Management is going to decide on a number. You have checked its definition, source, version and owner. What do you add, so that management does not read too much into the number?",
      "options": [
-      "A second number that measures the same thing, as confirmation",
+      "A second number that measures the same thing",
       "A chart with the scores of the three plants",
       "One sentence about what the number hides",
       "An approval from the group controller"
@@ -4049,9 +4049,9 @@ export default {
      "kind": "order",
      "items": [
       "A proposal names the decision that goes wrong",
-      "The owner of the definition measures old and new side by side",
-      "The users of the number are warned",
-      "The dictionary gets a new version with an effective date"
+      "The owner of the definition measures the proposed rule next to the old one",
+      "The users hear how big the difference is and from when the rule applies",
+      "The announced version goes into the dictionary with its effective date"
      ],
      "why": "First the reason, then measuring the effect, then warning the users, and only then letting the new version start. That way the jump is explained before anyone sees it."
     }

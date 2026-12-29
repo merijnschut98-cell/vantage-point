@@ -329,9 +329,9 @@ export default {
           kind: 'order',
           items: [
             'Draw the first level and put the data on it',
-            'Find the branch that lags most and is least clear',
+            'Find in that data the branch that lags most and is least clear',
             'Split that branch until a team can act on it',
-            'Leave the small branches at their level and check that each level has data and an owner',
+            'Leave the small branches as they are and check that the new, deeper boxes also have data and an owner',
           ],
           why: 'The data decide where to go deeper, so they come first. Only then do you split, and only under the branch that needs it. Last you check that every level can be measured and owned.',
         },

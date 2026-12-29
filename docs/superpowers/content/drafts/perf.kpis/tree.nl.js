@@ -329,9 +329,9 @@ export default {
           kind: 'order',
           items: [
             'Teken het eerste niveau en zet de data erbij',
-            'Zoek de tak die het verst achterblijft en het minst duidelijk is',
+            'Zoek in die data de tak die het verst achterblijft en het minst duidelijk is',
             'Deel die tak op tot een team er iets mee kan doen',
-            'Laat de kleine takken op hun niveau en controleer dat elk niveau data en een eigenaar heeft',
+            'Laat de kleine takken zo en controleer of ook de nieuwe, diepere vakjes data en een eigenaar hebben',
           ],
           why: 'De data bepalen waar je dieper gaat, dus die komen eerst. Pas dan deel je op, en alleen onder de tak die dat nodig heeft. Als laatste controleer je dat elk niveau te meten en te beheren is.',
         },
