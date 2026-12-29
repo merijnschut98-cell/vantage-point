@@ -53,14 +53,14 @@ test('statusLine: the due sentence names the count, clear and goal are their own
 
 test('guideLine picks from the pool seeded by day and never repeats the last line', () => {
   const t = translator('nl');
-  const pool = t('guideWrong');
-  const a = guideLine(t, 'guideWrong', '2026-11-02');
+  const pool = t('guideDone');
+  const a = guideLine(t, 'guideDone', '2026-11-02');
   assert.ok(pool.includes(a));
-  assert.equal(guideLine(t, 'guideWrong', '2026-11-02'), a, 'same day, same line');
+  assert.equal(guideLine(t, 'guideDone', '2026-11-02'), a, 'same day, same line');
   for (let i = 0; i < 10; i++) {
     const day = `2026-11-${String(i + 1).padStart(2, '0')}`;
-    const first = guideLine(t, 'guideWrong', day);
-    assert.notEqual(guideLine(t, 'guideWrong', day, first), first);
+    const first = guideLine(t, 'guideDone', day);
+    assert.notEqual(guideLine(t, 'guideDone', day, first), first);
   }
   const days = new Set(Array.from({ length: 12 }, (_, i) => guideLine(t, 'guideDone', `2026-12-${String(i + 1).padStart(2, '0')}`)));
   assert.ok(days.size > 1, 'rotates across days');
@@ -77,54 +77,16 @@ test('guide is not rendered when settings.guide is false', () => {
   assert.equal(el.tagName, 'IMG');
 });
 
-// ---- The guide in the quiz review and on the course home (task 20) ----
-const { renderQuiz } = await import('../src/ui/quiz.js');
+// ---- The guide on the course home (task 20) ----
 const { goalLeftText } = await import('../src/ui/flairui.js');
 const { defaultState } = await import('../src/core/storage.js');
 const tNl = translator('nl');
-const qs = [{ id: 'x#r0', q: 'q0', options: ['a', 'b', 'c', 'd'], answer: 'a', why: 'w' }, { id: 'x#r1', q: 'q1', options: ['a', 'b', 'c', 'd'], answer: 'a', why: 'w' }];
-const quizApp = (settings = {}) => ({ t: tNl, lang: 'nl', today: () => '2026-11-02', state: { ...defaultState(), settings: { ...defaultState().settings, ...settings } } });
-
-test('quiz review: all right shows Ken with no line; a miss shows him with one bubble, once per quiz', () => {
-  const box = document.createElement('div');
-  renderQuiz(quizApp(), { questions: qs, onDone() {} }, box);
-  box.querySelectorAll('.opt')[0].click();
-  box.querySelectorAll('.opt')[0].click();
-  const clean = box.querySelector('.quiz-review img.guide');
-  assert.ok(clean, 'all right: the wolf sits beside the heading');
-  assert.equal(box.querySelector('.quiz-review .bubble'), null, 'right answers need no praise');
-
-  const b2 = document.createElement('div');
-  renderQuiz(quizApp(), { questions: qs, onDone() {} }, b2);
-  b2.querySelectorAll('.opt')[1].click();
-  b2.querySelectorAll('.opt')[1].click();
-  assert.ok(b2.querySelector('.quiz-review img.guide'));
-  const say = b2.querySelectorAll('.quiz-review .bubble');
-  assert.equal(say.length, 1);
-  assert.equal(b2.querySelectorAll('.quiz-review img.guide').length, 1, 'one wolf with the bubble');
-  assert.ok(tNl('guideWrong').includes(say[0].textContent));
-  assert.equal(say[0].getAttribute('aria-live'), null, 'the review already says right and wrong');
-  b2.querySelector('.quiz-review .btn-primary').click(); // second pass: the two misses
-  b2.querySelectorAll('.opt')[1].click();
-  b2.querySelectorAll('.opt')[0].click();
-  assert.ok(b2.querySelector('.quiz-review img.guide'));
-  assert.equal(b2.querySelector('.quiz-review .bubble'), null, 'the line comes once per quiz');
-});
 
 test('goalLeft only after the first lesson of the day and while the goal is open', () => {
   const app = (xpDays) => ({ t: tNl, lang: 'nl', today: () => '2026-11-02', state: { ...defaultState(), xpDays } });
   assert.equal(goalLeftText(app({})), null, 'nothing done today yet');
   assert.equal(goalLeftText(app({ '2026-11-02': 18 })), 'Nog 12 XP tot je dagdoel.');
   assert.equal(goalLeftText(app({ '2026-11-02': 30 })), null, 'goal reached');
-});
-
-test('settings guide off: no guide anywhere, the done card keeps its mark', () => {
-  const box = document.createElement('div');
-  renderQuiz(quizApp({ guide: false }), { questions: qs, onDone() {} }, box);
-  box.querySelectorAll('.opt')[1].click();
-  box.querySelectorAll('.opt')[1].click();
-  assert.equal(box.querySelector('.guide'), null);
-  assert.equal(box.querySelector('.bubble'), null);
 });
 
 // ---- Andon visible (v17 Task 8): the greeting on the homes, the presenter on the module screen ----
@@ -203,14 +165,13 @@ test('guide sizes 48, 72 and 124 have styles', async () => {
 
 // ---- Review (Task 8): the start screen greets too, and no home shows two guide lines ----
 const { renderHome } = await import('../src/ui/home.js');
-const { DECK_OFF } = await import('../src/core/reel.js');
 const promptsNl = (await import('../src/content/prompts.nl.js')).default;
 const homeApp = (subject, state) => ({
   t: tNl, lang: 'nl', today: () => '2026-11-02', state, subject, content: promptsNl, session: null,
   setState(s) { this.state = s; }, go() {}, setSubject() {}, openModule: () => new Promise(() => {}), dueReviews: () => [],
 });
-// These tests are about the Ken card, which serves whatever has no deck: every deck is switched off here.
-DECK_OFF.push(...MODULES.filter((m) => m.parts).map((m) => m.id));
+// These tests are about the Ken card, which serves a module without micro lessons: here no module has them.
+for (const m of MODULES) delete m.parts;
 const renderHomeOf = (subject, state) => { const root = document.createElement('div'); renderHome(homeApp(subject, state), {}, root); return root; };
 const guideCount = (root) => ({
   andons: root.querySelectorAll('.guide').length,
@@ -393,7 +354,7 @@ test('Ken is introduced as the guide and the name is not explained; Andon is not
     assert.match(intro, /Ken/, who);
     assert.doesNotMatch(intro, /!/);
     assert.doesNotMatch(intro, /ken is|betekent|means|beyond my ken/i, `${who}: the meaning waits for the medal`);
-    for (const key of ['guideShow', 'guideHelp', 'guideWrong', 'kenIntro', 'andonDue', 'andonClear', 'andonGoal', 'guideStatusOk', 'guideStatusDue']) {
+    for (const key of ['guideShow', 'guideHelp', 'guideDone', 'kenIntro', 'andonDue', 'andonClear', 'andonGoal', 'guideStatusOk', 'guideStatusDue']) {
       const v = [].concat(t(key, 3)).join(' ');
       assert.doesNotMatch(v, /andon/i, `${who} ${key}`);
     }

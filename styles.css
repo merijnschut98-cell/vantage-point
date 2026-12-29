@@ -895,9 +895,6 @@ button.term:focus-visible { outline: 2px solid var(--primary); outline-offset: 2
 .teach-text .term-def { margin: -0.4em 0 0.8em; padding: 8px 12px; background: var(--tint); border-radius: 6px; }
 /* Quotes and what people say: a hairline box in Fraunces italic, no coloured edge. */
 .said { margin: 12px 0 0; padding: 12px 16px; border: 1px solid var(--border-subtle); background: var(--tint); border-radius: var(--radius-sm); font-family: var(--font-display); font-style: italic; color: var(--heading); }
-.dots { display: flex; gap: 8px; margin: 8px 0; }
-.dots i { width: 22px; height: 4px; border-radius: 2px; background: var(--line); }
-.dots i.on { background: var(--accent); }
 .quiz-q { font-weight: 500; font-size: var(--text-md); line-height: var(--leading-snug); margin: 8px 0 8px; color: var(--heading); }
 .quiz-opts { display: flex; flex-direction: column; gap: 8px; }
 .opt {
@@ -909,11 +906,6 @@ button.term:focus-visible { outline: 2px solid var(--primary); outline-offset: 2
 .quiz-num-row { display: flex; align-items: center; gap: 8px; margin-bottom: 8px; }
 .quiz-num { max-width: 180px; margin: 0; }
 .quiz-unit { font-family: var(--font-mono); font-weight: 500; color: var(--muted); }
-.quiz-progress { font-family: var(--font-mono); margin: 0 0 4px; }
-.review-row { border-top: 1px solid var(--border-subtle); padding: 8px 0; }
-.review-row .quiz-q { margin: 0 0 4px; }
-.review-row.ok .mark { color: var(--good); }
-.review-row.miss .mark { color: var(--bad); }
 /* v16: the guess back as the last question: guess → now → right answer */
 .quiz-guess { margin: 0 0 8px; }
 .guess-steps { list-style: none; margin: 4px 0; padding: 0; display: grid; gap: 4px; }
@@ -953,7 +945,6 @@ details.explain-back > summary { font-family: var(--font-display); font-weight: 
 .figure-wrap { margin: var(--space-4, 16px) 0 0; }
 .figure-frame { display: block; width: 100%; aspect-ratio: 1 / 1.05; border: 1px solid var(--line); border-radius: var(--radius-md, 6px); background: var(--card); }
 .figure-wrap figcaption { margin-top: 8px; }
-.example-card .said ~ .btn { margin-top: var(--space-4, 16px); } /* a faded example: the way on under what closes the lesson */
 .figure-wrap { position: relative; }
 .figure-close { position: absolute; top: calc(env(safe-area-inset-top, 0px) + 4px); left: 4px; z-index: 2; min-width: 44px; min-height: 44px; padding: 0; background: var(--card); }
 .figure-close[hidden] { display: none; }
@@ -1042,19 +1033,7 @@ html.figure-full-open, html.figure-full-open body { overflow: hidden; }
   .start-tile { font-size: var(--text-xs); }
 }
 
-/* Lesson step indicator: Guess · Read · Example · Check. */
-.steps { list-style: none; margin: 0 0 12px; padding: 0; display: flex; gap: 4px; }
 .lesson-place { margin: 0 0 8px; font-family: var(--font-read, var(--font-body)); font-size: var(--text-sm); color: var(--muted); }
-.step {
-  flex: 1; min-width: 0; display: flex; align-items: center; justify-content: center; gap: 4px; padding: 8px 4px 8px; text-align: center;
-  font-size: var(--text-sm); font-weight: 500; color: var(--muted);
-  border-bottom: 3px solid var(--line);
-}
-.step span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
-.step-done { color: var(--accent-dark); border-bottom-color: var(--accent); }
-.step-jump { all: unset; cursor: pointer; display: flex; align-items: center; justify-content: center; gap: 4px; min-width: 0; min-height: 44px; width: 100%; }
-.step-jump:focus-visible { outline: 2px solid var(--primary); outline-offset: 2px; border-radius: 4px; }
-.guess-review { margin-top: 12px; }
 
 /* Use it this week: the plan on the done card, and the check-back. */
 .plan-card { margin-top: 12px; }
@@ -1085,9 +1064,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .quiz-hint .hint-title { font-family: var(--font-read); font-size: var(--text-sm); color: var(--muted); }
 .quiz-hint .hint-step { font-family: var(--font-mono); font-size: var(--text-base); color: var(--heading); overflow-wrap: anywhere; }
 .opt.struck, .opt.struck:disabled { text-decoration: line-through; color: var(--muted); opacity: 0.6; cursor: default; border-color: var(--border-subtle); background: var(--card); }
-.hint-mark { margin: 0 0 4px; color: var(--accent-dark); font-weight: 600; }
 .mono-line { font-family: var(--font-mono); font-size: var(--text-xs); color: var(--muted); margin: 8px 0 0; }
-.step-current { color: var(--heading); font-weight: 600; border-bottom-color: var(--primary); }
 
 /* Settings groups. */
 .settings-group { display: flex; flex-direction: column; gap: 8px; }
@@ -1115,7 +1092,6 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .quiz-actions .btn-primary { width: 100%; }
 .quiz-actions .quiet-row { margin-top: 0; }
 .quiz-actions .quiz-flag { margin-left: 0; }
-.quiz-picked { margin: 8px 0 0; }
 .plan-foot { display: flex; justify-content: space-between; align-items: flex-start; gap: 8px; }
 .plan-saved { color: var(--good); font-weight: 500; white-space: nowrap; display: inline-flex; align-items: center; gap: 4px; margin-top: 8px; min-height: 1.2em; }
 .sticky-cta { position: sticky; bottom: 0; z-index: 5; margin: 0 -16px; padding: 8px 16px calc(10px + env(safe-area-inset-bottom)); background: var(--bg); }
@@ -1145,23 +1121,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .listen-calib { display: block; }
 .rec-row { margin-top: 4px; }
 
-/* The finish moment: 900 ms in all (sweep, pop with a slight overshoot, the XP rises). */
-@keyframes part-rise { 0% { transform: scale(0.6); opacity: 0; } 70% { transform: scale(1.08); opacity: 1; } 100% { transform: scale(1); } }
-@keyframes part-xp { from { opacity: 0; transform: translateY(14px); } 30% { opacity: 1; } to { opacity: 1; transform: none; } }
-.part-finish { text-align: center; }
-.part-finish:focus { outline: none; }
-.part-ring { position: relative; width: 72px; height: 72px; margin: 4px auto 8px; }
-.part-ring-wrap { display: block; line-height: 0; }
-.part-ring-svg { width: 72px; height: 72px; }
-.part-count { position: absolute; inset: 0; display: grid; place-items: center; font-size: var(--text-base); font-weight: 500; color: var(--heading); }
-.part-xp { margin: 4px 0; }
-.part-title { margin: 4px 0; }
-.part-next { margin: 4px 0 12px; }
 .part-goal { margin: 0 0 8px; }
-.part-actions { margin-top: 8px; }
-.part-finish.animating .part-ring { animation: part-rise 300ms cubic-bezier(0.2, 0.9, 0.3, 1.3) 250ms both; }
-.part-finish.animating .ring-arc.grow { animation: vp-draw 250ms var(--ease-entrance) both; }
-.part-finish.animating .part-xp { animation: part-xp 600ms var(--ease-entrance) 150ms both; }
 
 /* Lesson reel: full-height cards that page one at a time (src/ui/reelpager.js). */
 .reel { position: relative; height: calc(100vh - var(--reel-offset, 160px)); height: calc(100dvh - var(--reel-offset, 160px)); overflow: hidden; touch-action: pan-y; overscroll-behavior: contain; }
@@ -1656,7 +1616,6 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 .test-extra .test-extra-btn { margin: 8px 0; }
 .test-extra-sets { margin-top: 8px; }
 .quiz-flag { margin-left: auto; }
-.review-row.flagged { opacity: 0.7; }
 .flag-list { list-style: none; margin: 8px 0; padding: 0; }
 .flag-item { border-top: 1px solid var(--line); padding: 8px 0; }
 .flag-text { white-space: pre-wrap; overflow-wrap: anywhere; margin: 0 0 8px; }
@@ -1733,11 +1692,9 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 .result-bar .result-mark { position: absolute; top: -4px; bottom: -4px; width: 2px; margin-left: -1px; background: var(--heading); }
 .result-count { margin: 0 0 4px; }
 /* A result is a sentence, not a label (F5): the headline of a done card is Fraunces in sentence case. */
-.lesson-done > .card-title:not(.topic-title), .part-finish > .part-title { font-family: var(--font-display); font-size: var(--text-md); font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--heading); margin: 4px 0; }
+.lesson-done > .card-title:not(.topic-title) { font-family: var(--font-display); font-size: var(--text-md); font-weight: 500; text-transform: none; letter-spacing: 0; color: var(--heading); margin: 4px 0; }
 .test-done.missed .card-title { margin-top: 4px; }
 .guide-say { margin: 8px 0 0; }
-.review-head { display: flex; align-items: center; gap: 8px; }
-.review-head .card-title { margin: 0; }
 .goal-left { margin: -4px 0 0; }
 
 /* v17: the subject map. One isometric picture per subject; every fill is a class, so both themes work.
@@ -2341,8 +2298,6 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 @media (max-width: 399px) {
   .screen.progress .stats { grid-template-columns: 1fr 1fr; }
 }
-/* The jump controls reach 44 px: the done step fills its tab with the button; a part segment stays thin and grows a hit area. */
-.step-done { padding-block: 0; }
 
 /* Look Task 4: part line */
 .part-bar-wrap { --fill: var(--accent); position: relative; margin: 0 0 12px; }
@@ -2381,7 +2336,6 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .guide-intro .bubble, .opener-guide .bubble { margin-top: 8px; }
 .guide-intro .guide, .opener-guide .guide { align-self: flex-start; }
 .celebrate-head.has-bubble { justify-content: stretch; margin: 8px 0; }
-.review-head + .guide-says { margin: 8px 0 12px; }
 .test-intro > .guide-says { margin: 8px 0 12px; }
 /* On a card the bubble takes the page ground, so it still reads as a bubble. */
 .card .guide-says .bubble { background: var(--bg); }
@@ -2538,7 +2492,7 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .reel-card .reply-live-controls { position: sticky; bottom: 40px; z-index: 1; padding: 8px 0; margin: 0; background: var(--card); }
 
 /* Step 12 of the cards plan: the opener, new week, listening back and the look back after a moment as cards. */
-.screen.weekly.reel-on, .screen.listenback.reel-on, .screen.lesson.opener-only { padding-bottom: 16px; }
+.screen.weekly.reel-on, .screen.listenback.reel-on { padding-bottom: 16px; }
 .reel-card.opener-card, .reel-card.week-card-look, .reel-card.week-card-pick, .reel-card.lb-card { overflow-wrap: break-word; }
 .reel-card.opener-card > *, .reel-card.week-card-look > *, .reel-card.week-card-pick > *, .reel-card.lb-card > * { flex: none; }
 .week-card-look p, .week-card-look h2, .week-card-look h3, .week-card-pick p, .week-card-pick h2, .lb-card p, .lb-card h2 { margin: 0; }

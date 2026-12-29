@@ -32,88 +32,6 @@ const PREP_MIN = 3;
 // a Dutch decimal comma and always use the tolerance.
 export { judge };
 
-// One pass asks every question; review shows them all; the next pass asks only
-// the misses, until every question has been right once. hints holds the
-// questions he asked a hint for in this pass. sure records, on the first pass,
-// whether he answered without a hint (true) or with one (false); it feeds the
-// box scheduling the way "I'm guessing" used to.
-export function startQuiz(questions) {
-  return { order: questions.map((_, i) => i), i: 0, pass: 1, answers: {}, firstTry: {}, sure: {}, hints: {}, misses: [], phase: 'ask', prev: null };
-}
-
-// One hint for the question on screen; once only, and it can't be taken back.
-export function hintQuiz(state, questions) {
-  if (state.phase !== 'ask') return state;
-  const id = questions[state.order[state.i]].id;
-  if ((state.hints || {})[id]) return state;
-  return { ...state, hints: { ...(state.hints || {}), [id]: true } };
-}
-
-export function answerQuiz(state, questions, value, sure = true) {
-  if (state.phase !== 'ask') return state;
-  const idx = state.order[state.i];
-  const q = questions[idx];
-  const ok = judge(q, value);
-  const next = {
-    ...state,
-    answers: { ...state.answers, [q.id]: value },
-    firstTry: state.pass === 1 ? { ...state.firstTry, [q.id]: ok } : state.firstTry,
-    sure: state.pass === 1 ? { ...(state.sure || {}), [q.id]: sure !== false && !(state.hints || {})[q.id] } : (state.sure || {}),
-    misses: ok ? state.misses : [...state.misses, idx],
-    i: state.i + 1,
-    last: { ...(state.last || {}), [q.id]: ok },
-    prev: null,
-  };
-  return next.i >= state.order.length ? { ...next, phase: 'review' } : next;
-}
-
-// Take back the last answer in this pass (an accidental tap), so the
-// question is asked again. Not once the review with the answers is shown.
-// prev keeps what he picked (and whether it was hinted), so the screen can
-// show it; the hint itself stays in hints, so it is shown again.
-export function backQuiz(state, questions) {
-  if (state.phase !== 'ask' || state.i === 0) return state;
-  const i = state.i - 1;
-  const idx = state.order[i];
-  const id = questions[idx].id;
-  const drop = (o) => { const c = { ...(o || {}) }; delete c[id]; return c; };
-  const at = state.misses.lastIndexOf(idx);
-  return {
-    ...state,
-    i,
-    answers: drop(state.answers),
-    last: drop(state.last),
-    firstTry: state.pass === 1 ? drop(state.firstTry) : state.firstTry,
-    sure: state.pass === 1 ? drop(state.sure) : (state.sure || {}),
-    misses: at < 0 ? state.misses : state.misses.filter((_, k) => k !== at),
-    prev: { id, value: (state.answers || {})[id], sure: state.pass === 1 ? (state.sure || {})[id] !== false : true },
-  };
-}
-
-// "Overslaan" on a due question (v18 F3): to the end of the pass; skipped again, or
-// when nothing else is left to ask, it is left out: not an answer, not a miss, still
-// due. Only in the first pass. Nothing is ever recorded for it.
-export function skipQuiz(state, questions) {
-  if (state.phase !== 'ask' || state.pass !== 1) return state;
-  const idx = state.order[state.i];
-  const id = questions[idx].id;
-  const again = (state.skipped || []).includes(id) || state.i === state.order.length - 1;
-  const rest = state.order.filter((_, k) => k !== state.i);
-  const order = again ? rest : [...rest, idx];
-  const next = { ...state, order, prev: null, skipped: [...(state.skipped || []), id], left: [...(state.left || []), ...(again ? [id] : [])] };
-  if (next.i >= order.length) return { ...next, phase: Object.keys(state.answers).length ? 'review' : 'done' };
-  return next;
-}
-
-export function continueQuiz(state) {
-  if (state.phase !== 'review') return state;
-  if (!state.misses.length) return { ...state, phase: 'done' };
-  return { ...state, order: state.misses, misses: [], i: 0, pass: state.pass + 1, last: {}, hints: {}, phase: 'ask' };
-}
-
-// The questions answered in the pass that just ended (for the review screen).
-export const passQuestions = (state, questions) => Object.keys(state.last || {}).map((id) => questions.find((q) => q.id === id)).filter(Boolean);
-
 function withSubject(state, subject, fn) {
   const courses = state.courses || {};
   const c = courses[subject] || { lessons: {}, sessions: [] };
@@ -655,14 +573,11 @@ export function glossary(modules) {
     .sort((a, b) => a.term.localeCompare(b.term, undefined, { sensitivity: 'base' }));
 }
 
-// The steps of a lesson; a lesson without prequestions starts reading.
-// A lesson with a film (v14b): the film replaces the reading. The films show
-// the worked example too, so a film lesson skips Voorbeeld (v16): Raden · Film
-// · Check. Without a film: Raden · Lezen · Voorbeeld · Check.
-// A text-first film (films/textfirst.js, 17 Nov) does not replace the reading:
-// the lesson keeps Lezen · Voorbeeld and offers the film inside the reading.
+// A lesson with a film (v14b): the film replaces the reading. The films show the worked example too, so a film lesson
+// skips Voorbeeld (v16): Raden · Film · Check. Without a film: Raden · Lezen · Voorbeeld · Check.
+// A text-first film (films/textfirst.js, 17 Nov) does not replace the reading: the lesson keeps Lezen · Voorbeeld and
+// offers the film inside the reading.
 export const filmIsMain = (lesson) => typeof lesson.film === 'string' && !TEXT_FIRST_FILMS.has(lesson.film.split('#')[0]);
-export const lessonPhases = (lesson) => [...((lesson.pre || []).length ? ['pre'] : []), ...(filmIsMain(lesson) ? ['film'] : ['teach', 'example']), 'quiz'];
 
 // v18 G1 (Q9 A): a lesson whose text-first film is replaced by pictures keeps the
 // film as a small link at the end of the reading, not as the button on the first
@@ -853,36 +768,6 @@ export function courseSummary(state, subject, lang, today, modules = MODULES, wa
   const situations = sessions.filter((x) => x && x.kind === 'situation').map((x) => ({ lessonId: canonical(waves, x.lessonId), pts: x.correct, ts: x.ts }))
     .filter((x) => open.has(x.lessonId)).slice(0, 5);
   return { tracks, due: dueNow(state, subject, lang, today, modules), strip, situations };
-}
-
-// The step indicator at the top of a lesson: Guess · Read · Example · Check.
-const STEP_OF = { pre: 'guess', teach: 'read', film: 'film', example: 'example', quiz: 'check' };
-export function lessonSteps(phases, current) {
-  const at = current === 'done' ? phases.length : phases.indexOf(current);
-  return phases.map((p, i) => ({ id: STEP_OF[p], state: i < at ? 'done' : i === at ? 'current' : 'todo' }));
-}
-
-// The guesses from the start of a lesson, each next to the right answer and
-// why: the gap between guess and answer is what makes the lesson stick.
-export function guessFeedback(lesson, guesses) {
-  return (lesson.pre || []).flatMap((q, i) => {
-    const g = guesses[i];
-    if (g == null) return [];
-    return [{ q: q.q, guess: valueText(q, g), answer: answerText(q), ok: judge(q, g), why: q.why }];
-  });
-}
-
-// One step back in a lesson: previous guess, read block, example or check.
-// Null when there is nothing before.
-export function lessonBack({ p, block, pre }, phases, lesson) {
-  const here = phases[p];
-  if (here === 'pre' && pre > 0) return { p, block: 0, pre: pre - 1 };
-  if (here === 'teach' && block > 0) return { p, block: block - 1, pre };
-  if (p === 0) return null;
-  const prev = phases[p - 1];
-  if (prev === 'teach') return { p: p - 1, block: lesson.teach.length - 1, pre };
-  if (prev === 'pre') return { p: p - 1, block: 0, pre: Math.max(0, (lesson.pre || []).length - 1) };
-  return { p: p - 1, block: 0, pre };
 }
 
 // "Use it this week": an if-then plan at the end of a lesson, and one
