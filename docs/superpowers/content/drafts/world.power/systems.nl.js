@@ -173,7 +173,7 @@ export default {
           hint: 'In Groot-Brittannië telt men per district, niet landelijk.',
           options: ['Ongeveer een derde', 'Ongeveer de helft', 'Bijna twee derde', 'Meer dan drie kwart'],
           answer: 'Bijna twee derde',
-          why: 'Die partij won 412 van de 650 zetels, ongeveer 63 procent. In elk district wint de kandidaat met de meeste stemmen, dus een smalle voorsprong op veel plekken levert veel zetels op.',
+          why: 'Die partij won 412 van de 650 zetels, ongeveer 63 procent. In elk district wint de kandidaat met de meeste stemmen, dus een smalle voorsprong op veel plekken levert veel zetels op. Evenredig tellen kent een andere prijs: daar heeft vaak niemand een meerderheid.',
         },
       ],
       parts: [
@@ -181,11 +181,11 @@ export default {
           id: 'share',
           title: 'Evenredig',
           teach: [
-            'Bij evenredige verkiezingen volgen de zetels het aandeel stemmen. Nederland telt het hele land als één geheel: één zetel is een honderdvijftigste van de stemmen, minder dan 1 procent. Er zijn 150 zetels.\n\nElke partij krijgt een volle zetel voor elke keer dat zij die kiesdeler haalt. De zetels die overblijven, gaan een voor een naar de partij die dan gemiddeld de meeste stemmen per zetel heeft.',
+            'Bij evenredige verkiezingen volgen de zetels het aandeel stemmen. Nederland telt het hele land als één geheel: één zetel is een honderdvijftigste van de stemmen, minder dan 1 procent. Er zijn 150 zetels.\n\nDat aantal stemmen heet de kiesdeler, en elke keer dat een partij die haalt, krijgt zij een volle zetel. De zetels die overblijven, gaan een voor een naar de partij die dan gemiddeld de meeste stemmen per zetel heeft.',
           ],
           why: ['Er moet een afspraak zijn voor wat overblijft, want stemmen gaan zelden precies op in hele zetels.'],
           simpler: ['Stel je 150 stoelen voor. Elke partij krijgt eerst een stoel per volle portie stemmen. De losse stoelen gaan naar wie dan de drukste stoelen heeft.'],
-          ask: ['r1', 'r5'],
+          ask: ['r1', 'r5', 'c1'],
         },
         {
           id: 'district',
@@ -194,18 +194,14 @@ export default {
             'In het Britse Lagerhuis is het land verdeeld in 650 districten met elk één zetel. De kandidaat met de meeste stemmen wint die, ook zonder meerderheid. De andere stemmen leveren in dat district niets op.\n\nIn 2024 haalde de grootste partij zo 412 zetels met 33,7 procent van de stemmen. De partij die derde werd in zetels haalde er 72 met 12,2 procent.',
           ],
           why: ['Alleen winnen telt, niet hoe ruim. Een partij die overal net tweede wordt, houdt niets over.'],
-          simpler: ['Zie elk district als een aparte wedstrijd om één beker. Wie met één punt verschil wint, krijgt de hele beker, en de tweede gaat met lege handen naar huis.'],
-          example: {
-            kind: 'worked',
-            text: 'Drie districten, 100 kiezers elk, twee partijen.\n\nDistrict 1: A 51, B 49. District 2: A 51, B 49. District 3: A 10, B 90.\n\nA wint twee zetels, B één. Toch kreeg A 112 stemmen en B 188. Bij evenredig tellen was B de grootste geweest, met ongeveer twee van de drie zetels.',
-          },
+          simpler: ['Teken drie even grote districten. A wint er twee heel nipt, B wint het derde met een enorme voorsprong. A heeft dan de meeste zetels, terwijl B in totaal de meeste stemmen kreeg.'],
           ask: ['r0'],
         },
         {
           id: 'threshold',
           title: 'De drempel',
           teach: [
-            'Een kiesdrempel houdt kleine partijen buiten het parlement. In Duitsland heeft elke kiezer twee stemmen: één voor een kandidaat in het district, en een tweede die bepaalt hoeveel zetels een partij krijgt.\n\nEen partij met minder dan 5 procent van die tweede stemmen deelt niet mee, tenzij zij in minstens drie districten wint (stand december 2026).',
+            'Een kiesdrempel houdt kleine partijen buiten het parlement. In Duitsland heeft elke kiezer twee stemmen: één voor een kandidaat in het district, en een tweede die bepaalt hoeveel zetels een partij krijgt.\n\nEen partij met minder dan 5 procent van die tweede stemmen deelt niet mee, tenzij zij in minstens drie districten wint. Zo gold het bij de verkiezing van 2025.',
           ],
           why: ['De drempel moet voorkomen dat heel veel kleine fracties het regeren lastig maken. De uitzondering laat partijen met een sterke regio toch meedoen.'],
           simpler: ['Het is een ondergrens om mee te tellen: wie er niet overheen komt, krijgt niets. Alleen wie op een paar plekken echt de sterkste is, mag toch binnen.'],
@@ -219,7 +215,7 @@ export default {
           ],
           why: ['Een grote voorsprong in een staat levert niets extra op. Extra stemmen tellen alleen als ze een andere staat omdraaien.'],
           simpler: ['Zie elke staat als een set in een tenniswedstrijd: je kunt meer punten halen en toch de partij verliezen omdat de sets anders vallen.'],
-          ask: ['r3', 'c2'],
+          ask: ['r3', 'c0'],
         },
         {
           id: 'price',
@@ -230,7 +226,11 @@ export default {
           ],
           why: ['Wie de prijs kent, kan uitleggen waarom een land een stelsel houdt, ook als hij zelf iets anders zou kiezen.', 'Een drempel is een knop die je hoger of lager kunt zetten. Elke stand schuift wat op tussen ruimte voor kleine partijen en gemak van regeren.'],
           simpler: ['Het is als een keuze tussen een klein, snel team en een breed overleg: het een is sneller klaar, het ander hoort meer mensen.', 'Een drempel is als een minimum aantal deelnemers voor een werkgroep: er zijn er dan minder, en niet ieders onderwerp krijgt een eigen plek.'],
-          ask: ['r4', 'c0', 'c1'],
+          example: {
+            kind: 'worked',
+            text: 'Een verzonnen land kiest 100 zetels. Overal in het land krijgt partij A 42 procent van de stemmen, B 38 en C 20.\n\nMet 100 districten wint A ze alle 100. Het is meteen duidelijk wie regeert, maar 58 procent van de kiezers krijgt geen zetel.\n\nEvenredig krijgt A 42 zetels, B 38 en C 20. Dat volgt de stemmen, maar niemand heeft er 51. Wie regeert, blijkt pas na onderhandelen, en de kleinste partij kan de doorslag geven.',
+          },
+          ask: ['r4', 'c2'],
         },
       ],
       said: 'Wat je hoort: “Meer stemmen en toch verloren, dat klopt niet.” Vraag: hoe worden de stemmen omgezet in zetels?',
@@ -250,11 +250,11 @@ export default {
           why: 'De restzetel gaat naar de partij met het hoogste gemiddelde per zetel. Het aantal volle zetels of het totaal beslist niet, al hangt het gemiddelde daar wel van af.',
         },
         {
-          q: 'Een Duitse partij haalt 4 procent van de tweede stemmen, maar wint vier districten. De drempel is 5 procent, met een uitzondering voor drie districtszeges. Wat gebeurt er?',
-          hint: 'Lees de uitzondering in de laatste zin nog eens.',
-          options: ['Zij deelt mee in de zetels, vanwege die districten', 'Zij deelt niet mee, want 4 procent is onder de drempel', 'Zij krijgt die vier districtszetels en daar blijft het bij', 'Zij deelt mee na een nieuwe stemming in die districten'],
-          answer: 'Zij deelt mee in de zetels, vanwege die districten',
-          why: 'Wie in minstens drie districten wint, valt onder de uitzondering. Het percentage onder de 5 is dan geen beletsel, en er komt geen nieuwe stemming.',
+          q: 'In Duitsland krijgt een partij onder de 5 procent geen deel van de zetels, tenzij zij in minstens drie districten wint. Een partij haalt 4 procent en wint vier districten. Wat gebeurt er?',
+          hint: 'Er is een regel en een uitzondering. Welke geldt voor deze partij?',
+          options: ['Zij deelt mee naar haar aandeel stemmen, dankzij de districten', 'Zij krijgt geen zetels, want 4 procent is te weinig', 'Zij krijgt vier zetels, één voor ieder gewonnen district', 'Zij deelt mee alsof zij 5 procent had, de hoogte van de drempel'],
+          answer: 'Zij deelt mee naar haar aandeel stemmen, dankzij de districten',
+          why: 'Vier districten is meer dan drie, dus de uitzondering geldt en de drempel telt niet. De partij deelt dan gewoon mee naar haar aandeel tweede stemmen. De districten openen de deur; ze bepalen niet het aantal zetels.',
         },
         {
           q: 'In de Verenigde Staten wint kandidaat A een paar grote staten met grote marges. Kandidaat B wint veel staten nipt. A heeft landelijk meer stemmen, B meer kiesmannen. Wie wordt president?',
@@ -264,7 +264,7 @@ export default {
           why: 'De kiesmannen beslissen, mits iemand er 270 heeft. Een grote marge in een staat levert geen extra kiesmannen op. Het Congres komt pas in beeld als niemand 270 haalt.',
         },
         {
-          q: 'Een vriendin zet de twee stelsels naast elkaar en wil eerlijk zijn voor beide. Welk argument hoort bij wie?',
+          q: 'Een vriendin vergelijkt evenredig tellen met een stelsel van districten en wil beide kanten laten horen. Welk argument hoort bij wie?',
           kind: 'match',
           hint: 'Zoek per stelsel één pluspunt en één bezwaar.',
           pairs: [
@@ -304,11 +304,11 @@ export default {
           why: 'Eerst het totaal, dan de kiesdeler, dan de volle zetels. Pas wat overblijft, wordt via de gemiddelden verdeeld.',
         },
         {
-          q: 'Aan tafel zegt iemand: “De verliezer kreeg in Amerika meer stemmen, dat kan toch niet?” Wat is een goede uitleg?',
-          hint: 'Hoe worden de stemmen per staat omgezet?',
-          options: ['De uitslag wordt per staat in kiesmannen omgezet', 'De uitslag wordt door de kiesmannen zelf bedacht', 'De uitslag wordt per staat evenredig opgeteld', 'De uitslag wordt door het Congres gewogen en bepaald'],
-          answer: 'De uitslag wordt per staat in kiesmannen omgezet',
-          why: 'Omdat in de meeste staten de winnaar alle kiesmannen krijgt, kan het landelijke totaal de andere kant op wijzen. Zo gebeurde het in 2000 en 2016.',
+          q: 'In een verzonnen land met evenredige zetels haalt partij A 45 van de 100 zetels, partij B 40 en partij C 15. Het is verkiezingsavond. Wie gaat er regeren?',
+          hint: 'Hoeveel zetels heb je nodig voor een meerderheid?',
+          options: ['Dat weet je pas na onderhandelen, want niemand heeft er 51', 'Partij A, want zij heeft de meeste zetels van de drie', 'Partij A met B, want dat zijn samen de twee grootste', 'Partij B met C, want samen hebben zij meer zetels dan A'],
+          answer: 'Dat weet je pas na onderhandelen, want niemand heeft er 51',
+          why: 'Geen partij heeft een meerderheid, en meerdere combinaties komen boven de 50. Dat is een prijs van evenredig tellen: de zetels volgen de stemmen, maar de kiezer weet op de avond zelf nog niet welke regering er komt.',
         },
       ],
       situation: {
@@ -320,7 +320,6 @@ export default {
       sayIt: 'Hoe worden hier de stemmen in zetels omgezet?',
       terms: [
         { term: 'Evenredige vertegenwoordiging', def: 'Zetels volgen het aandeel stemmen.' },
-        { term: 'Kiesdeler', def: 'De geldige stemmen gedeeld door het aantal zetels.' },
         { term: 'Restzetel', def: 'Een zetel die overblijft na de volle zetels.' },
         { term: 'Districtenstelsel', def: 'Elk gebied kiest apart wie het vertegenwoordigt.' },
         { term: 'Kiesdrempel', def: 'Het minimum aandeel om zetels te krijgen.' },
