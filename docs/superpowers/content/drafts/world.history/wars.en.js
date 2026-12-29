@@ -447,8 +447,8 @@ export default {
         {
           q: 'By the early 1930s the usual verdict was that the countries had “slid” into the war of 1914 together. Why is it useful to know that the German government paid for research on this?',
           hint: 'Who had an interest in that outcome?',
-          options: ['So the studies from those years are not usable', 'The government alone knew how the war had begun', 'So nobody else could write about the war', 'The government had an interest in disproving the guilt'],
-          answer: 'The government had an interest in disproving the guilt',
+          options: ['So the studies from those years are not usable', 'The government alone knew how the war had begun', 'So nobody else could write about the war', 'The government stood to gain by disproving guilt'],
+          answer: 'The government stood to gain by disproving guilt',
           why: 'The treaty had held Germany responsible, and the German government wanted that verdict changed. That does not make the research false, but it is something to read critically.',
         },
         {
