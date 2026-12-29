@@ -334,13 +334,13 @@ export default {
       kind: "best",
       q: "Operators kunnen met een knop om hulp vragen. Sinds kort verschijnt die oproep alleen op een scherm aan de muur, en de teamleider loopt meestal ergens anders. Hulp komt nu twee keer zo laat. Wat is de beste oplossing?",
       options: [
-        "Na vijf minuten zonder reactie het afdelingshoofd een bericht sturen",
+        "Na vijf minuten zonder reactie op de oproep het afdelingshoofd een bericht sturen",
         "Het scherm groter maken en op een drukkere plek hangen",
         "De teamleider vragen om vaker op het scherm te kijken",
         "Bij de lijn een lamp en een geluid zetten, naast het scherm",
       ],
       answer: "Bij de lijn een lamp en een geluid zetten, naast het scherm",
-      close: "Na vijf minuten zonder reactie het afdelingshoofd een bericht sturen",
+      close: "Na vijf minuten zonder reactie op de oproep het afdelingshoofd een bericht sturen",
       why: "De teamleider merkt een geluid ook als hij niet naar een scherm kijkt. Het scherm blijft handig om te zien hoe vaak er hulp nodig is. Een bericht na vijf minuten is de beste stap als de oproep wel aankomt, maar soms niemand reageert. Hier komt de oproep niet eens aan.",
     },
     {
