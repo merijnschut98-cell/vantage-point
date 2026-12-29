@@ -1101,7 +1101,7 @@ export default {
    "said": "Wat je hoort bij de klant: “Zet er een boete op, dan is het zo opgelost.”",
    "recall": [
     {
-     "q": "Een collega zegt: “Boetes werken averechts, kijk maar naar de crèche.” Wat zeg je?",
+     "q": "Een collega zegt: “Boetes werken averechts. Bij een crèche kwamen na een boete juist meer ouders te laat.” Wat zeg je?",
      "options": [
       "“Nee, bij volwassenen op het werk is juist het omgekeerde bewezen.”",
       "“Klopt, dus bij onze klant moeten we de boete zeker niet invoeren.”",
@@ -1109,7 +1109,7 @@ export default {
       "“Dat was één studie in één stad; het kan gebeuren, het hoeft niet.”"
      ],
      "answer": "“Dat was één studie in één stad; het kan gebeuren, het hoeft niet.”",
-     "why": "De studie is echt, maar smal. Een vragenlijst vond het effect niet terug; dat is geen weerlegging en ook geen bewijs voor het omgekeerde."
+     "why": "De studie is echt, maar smal. Later zeiden mensen in een vragenlijst juist dat een boete hen vaker op tijd zou brengen. Dat weerlegt de studie niet en bewijst ook het omgekeerde niet."
     },
     {
      "q": "Voor een onderzoek ging een crèche een kleine boete vragen aan ouders die hun kind te laat ophaalden. Daarna kwamen juist meer ouders te laat. Wat was volgens de onderzoekers een mogelijke reden?",

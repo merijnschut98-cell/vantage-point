@@ -1101,7 +1101,7 @@ export default {
    "said": "What you hear at the client: “Put a fine on it, then it is solved.”",
    "recall": [
     {
-     "q": "A colleague says: “Fines backfire, just look at the day care.” What do you say?",
+     "q": "A colleague says: “Fines backfire. At a day care centre, more parents came late after a fine.” What do you say?",
      "options": [
       "“No, for adults at work it is in fact the reverse that was proven.”",
       "“True, so at our client we should certainly not bring in the fine.”",
@@ -1109,7 +1109,7 @@ export default {
       "“That was one study in one city; it can happen, but it need not.”"
      ],
      "answer": "“That was one study in one city; it can happen, but it need not.”",
-     "why": "The study is real but narrow. A questionnaire did not find the effect; that does not disprove it, nor does it prove the reverse."
+     "why": "The study is real but narrow. Later, people said in a questionnaire that a fine would in fact get them there on time more often. That does not disprove the study, nor does it prove the reverse."
     },
     {
      "q": "For a study, a day care centre started charging a small fine to parents who picked up their child late. After that, more parents came late. What was a possible reason, according to the researchers?",
