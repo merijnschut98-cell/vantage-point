@@ -76,7 +76,7 @@ Voorstel `checkBy` van het onderwerp: 2027-05-01.
 
 - Basis: neutraal, bezetting, Holocaust, capituleren.
 - Werkkennis: hyperinflatie, rijkskanselier, noodbesluit, onvermijdelijk.
-- Gevorderd: deportatie, verantwoordelijkheid, percentage, onderduiken.
+- Gevorderd: deportatie, verantwoordelijkheid, voorwendsel, onderduiken.
 - Expert: vergelijking, voorwaarde, genocide, antisemitisme.
 
 ## Modelkaarten (gewenst, niet getekend)
