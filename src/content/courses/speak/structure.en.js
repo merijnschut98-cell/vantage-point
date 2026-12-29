@@ -58,10 +58,6 @@ export default {
     {
      "id": "unknown",
      "title": "When you don’t know yet",
-     "model": {
-      "id": "speak.structure.first.unknown",
-      "after": 0
-     },
      "teach": [
       "You don’t know yet if Friday will work. Then that is your answer: “I don’t know yet. I’m ringing the supplier at three, and I’ll tell you right after.”\n\nDon’t say yes because she would like to hear it. And don’t start with everything you do know. She would listen for a minute to an answer that never comes."
      ],
@@ -953,7 +949,7 @@ export default {
       "after": 0
      },
      "teach": [
-      "Tap a well-known song on the table. You hear the tune in your head; the other person hears tapping.\n\nElizabeth Newton had people do this at Stanford in 1990: of 120 songs, listeners guessed 3. The tappers expected about half.\n\n“Lead time” works the same way. You hear a whole process behind it, your colleague hears a word. This is called the curse of knowledge."
+      "Tap a well-known song on the table. You hear the tune in your head; the other person hears tapping.\n\nElizabeth Newton had people do this at Stanford in 1990: songs were tapped 120 times, and listeners guessed 3. The tappers expected about half.\n\n“Lead time” works the same way. You hear a whole process behind it, your colleague hears a word. This is called the curse of knowledge."
      ],
      "why": [
       "You can’t switch off what you know. That is why your own explanation feels clear. Ask someone outside your trade to listen to it."

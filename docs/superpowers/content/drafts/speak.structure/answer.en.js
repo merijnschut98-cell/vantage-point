@@ -50,7 +50,6 @@ export default {
         {
           id: 'unknown',
           title: 'When you don’t know yet',
-          model: { id: 'speak.structure.first.unknown', after: 0 },
           teach: [
             'You don’t know yet if Friday will work. Then that is your answer: “I don’t know yet. I’m ringing the supplier at three, and I’ll tell you right after.”\n\nDon’t say yes because she would like to hear it. And don’t start with everything you do know. She would listen for a minute to an answer that never comes.',
           ],

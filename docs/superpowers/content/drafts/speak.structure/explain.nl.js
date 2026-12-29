@@ -52,7 +52,7 @@ export default {
           title: 'Waarom kennis in de weg zit',
           model: { id: 'speak.structure.picture.curse', after: 0 },
           teach: [
-            'Tik eens een bekend liedje op tafel. Jij hoort de melodie in je hoofd, de ander hoort alleen getik.\n\nElizabeth Newton liet dat in 1990 op Stanford doen: van 120 liedjes raadden de luisteraars er 3. De tikkers dachten dat het er de helft zou zijn.\n\nZo gaat het ook met “doorlooptijd”. Jij hoort er een heel proces bij, je collega hoort een woord. Dit heet de vloek van kennis.',
+            'Tik eens een bekend liedje op tafel. Jij hoort de melodie in je hoofd, de ander hoort alleen getik.\n\nElizabeth Newton liet dat in 1990 op Stanford doen: er werd 120 keer een liedje getikt, en de luisteraars raadden er 3. De tikkers dachten dat het de helft zou zijn.\n\nZo gaat het ook met “doorlooptijd”. Jij hoort er een heel proces bij, je collega hoort een woord. Dit heet de vloek van kennis.',
           ],
           why: [
             'Wat je weet, kun je niet even uitzetten. Daarom voelt je eigen uitleg duidelijk aan. Vraag liever iemand die het vak niet kent om hem te horen.',

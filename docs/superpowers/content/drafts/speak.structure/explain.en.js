@@ -52,7 +52,7 @@ export default {
           title: 'Why knowing gets in the way',
           model: { id: 'speak.structure.picture.curse', after: 0 },
           teach: [
-            'Tap a well-known song on the table. You hear the tune in your head; the other person hears tapping.\n\nElizabeth Newton had people do this at Stanford in 1990: of 120 songs, listeners guessed 3. The tappers expected about half.\n\n“Lead time” works the same way. You hear a whole process behind it, your colleague hears a word. This is called the curse of knowledge.',
+            'Tap a well-known song on the table. You hear the tune in your head; the other person hears tapping.\n\nElizabeth Newton had people do this at Stanford in 1990: songs were tapped 120 times, and listeners guessed 3. The tappers expected about half.\n\n“Lead time” works the same way. You hear a whole process behind it, your colleague hears a word. This is called the curse of knowledge.',
           ],
           why: [
             'You can’t switch off what you know. That is why your own explanation feels clear. Ask someone outside your trade to listen to it.',

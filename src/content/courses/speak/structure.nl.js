@@ -58,10 +58,6 @@ export default {
     {
      "id": "unknown",
      "title": "Als je het nog niet weet",
-     "model": {
-      "id": "speak.structure.first.unknown",
-      "after": 0
-     },
      "teach": [
       "Je weet nog niet of vrijdag lukt. Dan is dat je antwoord: “Dat weet ik nog niet. Ik bel de leverancier om drie uur, daarna hoor je het.”\n\nZeg geen ja omdat ze dat graag hoort. Begin ook niet met alles wat je wél weet. Dan luistert ze een minuut lang naar een antwoord dat niet komt."
      ],
@@ -953,7 +949,7 @@ export default {
       "after": 0
      },
      "teach": [
-      "Tik eens een bekend liedje op tafel. Jij hoort de melodie in je hoofd, de ander hoort alleen getik.\n\nElizabeth Newton liet dat in 1990 op Stanford doen: van 120 liedjes raadden de luisteraars er 3. De tikkers dachten dat het er de helft zou zijn.\n\nZo gaat het ook met “doorlooptijd”. Jij hoort er een heel proces bij, je collega hoort een woord. Dit heet de vloek van kennis."
+      "Tik eens een bekend liedje op tafel. Jij hoort de melodie in je hoofd, de ander hoort alleen getik.\n\nElizabeth Newton liet dat in 1990 op Stanford doen: er werd 120 keer een liedje getikt, en de luisteraars raadden er 3. De tikkers dachten dat het de helft zou zijn.\n\nZo gaat het ook met “doorlooptijd”. Jij hoort er een heel proces bij, je collega hoort een woord. Dit heet de vloek van kennis."
      ],
      "why": [
       "Wat je weet, kun je niet even uitzetten. Daarom voelt je eigen uitleg duidelijk aan. Vraag liever iemand die het vak niet kent om hem te horen."

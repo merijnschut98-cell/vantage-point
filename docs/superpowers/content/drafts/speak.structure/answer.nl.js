@@ -50,7 +50,6 @@ export default {
         {
           id: 'unknown',
           title: 'Als je het nog niet weet',
-          model: { id: 'speak.structure.first.unknown', after: 0 },
           teach: [
             'Je weet nog niet of vrijdag lukt. Dan is dat je antwoord: “Dat weet ik nog niet. Ik bel de leverancier om drie uur, daarna hoor je het.”\n\nZeg geen ja omdat ze dat graag hoort. Begin ook niet met alles wat je wél weet. Dan luistert ze een minuut lang naar een antwoord dat niet komt.',
           ],
