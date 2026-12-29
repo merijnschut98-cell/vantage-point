@@ -1,5 +1,5 @@
-// Drawings for the model cards of perf.kpis: a balanced scorecard, three tests, a push number and its guard, dual
-// assurance, driver trees, a strategy map, three dates, a break in a series and a dictionary entry.
+// Drawings for the model cards of perf.kpis: a balanced scorecard, three tests, a push number and its guard, a common core
+// under three teams, dual assurance, driver trees, a strategy map, three dates, a break in a series and a dictionary entry.
 // Same pencil and same rules as modelshapes.js: data in, plain nodes out, colours through the mc- classes.
 import { need, el, path, line, rect, arrow, poly, text, down, dot } from './modeldraw.js';
 
@@ -47,8 +47,23 @@ export function guardpair(m, L) {
   return [out, 266];
 }
 
+// Three teams side by side with one bar through all of them, the common core; below it each team its own numbers and guards.
+export function sharedcore(m, L) {
+  need(m.teams.length === 3, 'three teams');
+  const out = [];
+  m.teams.forEach((t, i) => {
+    const x = 2 + i * 101;
+    out.push(rect(x, 2, 94, 272, 'mc-frame'), ...text(x + 47, 20, L(t), { width: 88, cls: 'mc-b' }));
+    out.push(...box(x + 6, 130, 82, 62, L(m.own)), line(x + 47, 192, x + 47, 212, 'mc-link'), rect(x + 6, 212, 82, 50, 'mc-ext'), ...text(x + 47, 237, L(m.guards), { width: 78 }));
+  });
+  out.push(rect(2, 40, 296, 70, 'mc-cell-on'), ...text(150, 64, L(m.core), { width: 280, cls: 'mc-b mc-on' }), ...text(150, 87, L(m.compare), { width: 280, cls: 'mc-on' }));
+  out.push(...text(150, 294, L(m.steer), { width: 280, cls: 'mc-m' }));
+  return [out, 306];
+}
+
 // One risk control, watched from two sides: is it carried out, and where did it fail.
 export function dualcheck(m, L) {
+  need(m.lead && m.lag, 'a leading and a lagging number');
   const out = [...box(40, 134, 220, 64, L(m.control), true)];
   const side = (y, s, on) => [rect(2, y, 296, 92, 'mc-cell'), ...text(150, y + 24, L(s.name), { width: 280, cls: 'mc-b' }), ...text(150, y + 62, L(s.ask), { width: 272 })];
   out.push(...side(2, m.lead), ...side(238, m.lag));
@@ -109,6 +124,7 @@ export function stratmap(m, L) {
 
 // Objectives and measures side by side: one objective without a measure, one measure without an objective.
 export function orphans(m, L) {
+  need(m.goal && m.measure && m.gap && m.orphan, 'a goal, a measure, a gap and an orphan');
   const out = [...text(70, 12, L(m.goal), { width: 130, cls: 'mc-m' }), ...text(230, 12, L(m.measure), { width: 130, cls: 'mc-m' })];
   const y = [30, 98, 166];
   for (const i of [0, 1]) {
@@ -118,8 +134,8 @@ export function orphans(m, L) {
   out.push(...box(2, y[2], 136, 54, `${L(m.goal)} 3`), rect(162, y[2], 136, 54, 'mc-ext'), ...text(230, y[2] + 27, '?', { width: 20, cls: 'mc-big' }));
   out.push(...text(150, 240, L(m.gap), { width: 290, cls: 'mc-b' }));
   out.push(rect(2, 270, 136, 54, 'mc-ext'), ...text(70, 297, '?', { width: 20, cls: 'mc-big' }), ...box(162, 270, 136, 54, `${L(m.measure)} 3`, true));
-  out.push(...text(150, 344, L(m.orphan), { width: 290, cls: 'mc-b' }));
-  return [out, 358];
+  out.push(...text(150, 348, L(m.orphan), { width: 290, cls: 'mc-b' }));
+  return [out, 368];
 }
 
 // Three dates on one line of time and the day the order arrives: late against two of them, on time against the third.
@@ -139,6 +155,7 @@ export function threedates(m, L) {
 
 // A series that jumps where the rule changes: the old rule runs on dashed for a while.
 export function seriesbreak(m, L) {
+  need(m.old && m.fresh && m.both && m.note, 'the old rule, the new rule, both and a note');
   const out = [line(10, 250, 292, 250, 'mc-axis'), line(10, 40, 10, 250, 'mc-axis')];
   out.push(path('M14 98L44 92L74 104L104 96L134 100L162 94', 'mc-curve'), path('M162 94L192 100L222 92L252 98', 'mc-dash'));
   out.push(path('M162 172L192 166L222 178L252 170L286 176', 'mc-run'));
@@ -148,7 +165,7 @@ export function seriesbreak(m, L) {
   return [out, 300];
 }
 
-// Old and new side by side: a steady difference, or one that swings.
+// Old (thin) and new (thick) side by side: a steady difference, or one that swings.
 export function sidebyside(m, L) {
   need(m.panels.length === 2, 'two panels');
   const lines = [['M16 56L56 44L96 62L136 46L176 58L216 48L256 60L286 52', 'M16 96L56 84L96 102L136 86L176 98L216 88L256 100L286 92'], ['M16 56L56 44L96 62L136 46L176 58L216 48L256 60L286 52', 'M16 76L56 108L96 74L136 112L176 80L216 116L256 82L286 104']];
@@ -157,7 +174,8 @@ export function sidebyside(m, L) {
     const y = 2 + i * 176;
     out.push(rect(2, y, 296, 162, 'mc-zone', 4), ...text(14, y + 16, L(p.head), { width: 276, anchor: 'start', cls: 'mc-b' }));
     out.push(el('g', { transform: `translate(0 ${y})` }, [path(lines[i][0], 'mc-run'), path(lines[i][1], 'mc-curve')]));
-    out.push(...text(150, y + 138, L(p.then), { width: 276 }));
+    out.push(...small(14, y + 37, L(m.old), { anchor: 'start' }), ...small(14, y + 119, L(m.fresh), { anchor: 'start', cls: 'mc-b mc-s' }));
+    out.push(...text(150, y + 143, L(p.then), { width: 276 }));
   });
   return [out, 342];
 }

@@ -457,6 +457,7 @@ All text is L(nl, en). Each drawing follows from its data and refuses data that 
 | `bsc` | The strategy in the middle, four views around it, each with a question | `core` L; `views` (4 of { `name`, `ask` L }: top, left, right, bottom) | `perf.kpis.steer.views` |
 | `threetests` | Three questions down, each leaves to the right on "no"; the end below | `ask` (3 L), `out` (4 L), `yes`, `no` L | `perf.kpis.choose.tests` |
 | `guardpair` | Two numbers on a seesaw, three fixed pairs below | `push`, `guard` L; `pairs` (3 of [push, guard]) | `perf.kpis.basket.guard` |
+| `sharedcore` | Three teams side by side, one bar through all three, own numbers and guards below | `teams` (3 L); `core`, `compare`, `own`, `guards`, `steer` L | `perf.kpis.basket.standard` |
 | `dualcheck` | One control, a leading number from above and a lagging one from below | `control` L; `lead`, `lag` { `name`, `ask` L } | `perf.kpis.activity.slow` |
 | `drivertree` | Result on top, three branches down the left, two leaves beside each | `top` L; `branches` (3 of { `name` L, `leaves` (2 L) }) | `perf.kpis.drivers.read` |
 | `twotrees` | A tree that adds up above, a tree without a formula below | `sum`, `logic` { `head`, `top` L, `parts` (3 L) } | `perf.kpis.tree.kinds` |
@@ -464,5 +465,5 @@ All text is L(nl, en). Each drawing follows from its data and refuses data that 
 | `orphans` | Objectives and measures side by side, one of each left alone | `goal`, `measure`, `gap`, `orphan` L | `perf.kpis.strategymap.gaps` |
 | `threedates` | A line of time with three dates, the arrival and a verdict per date | `dates` (3 L; the first two are late, the third on time); `arrives`, `late`, `ontime` L | `perf.kpis.meaning.late` |
 | `seriesbreak` | A line that jumps at the change, the old rule dashed on | `old`, `fresh`, `both`, `note` L | `perf.kpis.kpicard.break` |
-| `sidebyside` | Two charts of old and new: a steady gap and a swinging one | `panels` (2 of { `head`, `then` L }) | `perf.kpis.change.parallel` |
+| `sidebyside` | Two charts of old and new: a steady gap and a swinging one | `old`, `fresh` L; `panels` (2 of { `head`, `then` L }) | `perf.kpis.change.parallel` |
 | `entrysheet` | A card with two rows and three added ones, the old version behind | `head` L; `card` (2 L); `added` (3 L) | `perf.kpis.dictionary.book` |

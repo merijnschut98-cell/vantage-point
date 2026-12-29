@@ -382,6 +382,35 @@ test('a model card has no perspective of its own: Chrome painted the back askew 
   assert.match(fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8'), /\n\.fc\.mc \{[^}]*perspective: none;/);
 });
 
+// ---- perf.kpis (modelkpi.js)
+test('modelkpi: every shape refuses data with a part missing or a part too few', async () => {
+  const kpi = await import('../src/ui/modelkpi.js');
+  const cards = Object.values((await import('../src/content/courses/models/perf.kpis.js')).default);
+  const refused = (m, draw) => { const errs = []; checkModelData({ ...m, draw }, 'card', errs); return /does not fit shape/.test(errs.join()); };
+  for (const name of Object.keys(kpi)) {
+    const m = cards.find((c) => c.shape === name);
+    assert.ok(m, `a card for ${name}`);
+    for (const [k, v] of Object.entries(m.draw)) {
+      const rest = { ...m.draw };
+      delete rest[k];
+      assert.ok(refused(m, rest), `${name} without ${k}`);
+      if (Array.isArray(v)) {
+        assert.ok(refused(m, { ...rest, [k]: v.slice(1) }), `${name}: ${k} one too few`);
+        assert.ok(refused(m, { ...rest, [k]: [...v, v[0]] }), `${name}: ${k} one too many`);
+      }
+    }
+  }
+});
+
+test('modelkpi: no other drawing file has a shape of the same name, which would quietly win', async () => {
+  const names = Object.keys(await import('../src/ui/modelkpi.js'));
+  const dir = new URL('../src/ui/', import.meta.url);
+  for (const f of fs.readdirSync(dir).filter((n) => /^model\w+\.js$/.test(n) && n !== 'modelkpi.js')) {
+    const src = fs.readFileSync(new URL(f, dir), 'utf8');
+    for (const n of names) assert.doesNotMatch(src, new RegExp(`function ${n}\\(|\\b${n}: \\w+\\.`), `${n} in ${f}`);
+  }
+});
+
 test('the drawing files stay small', () => {
   for (const f of ['modelshapes', 'modelscenes', 'modelcharts', 'modellean', 'modelworld', 'modelproject', 'modelquality', 'modeltalk', 'modelplan', 'modelspc', 'modelagile', 'modelrun', 'modeldevops', 'modelit', 'modelrel', 'modelportfolio', 'modelplant', 'modelcost', 'modelfluids', 'modelsecure', 'modelshop', 'modelspeak', 'modelstation', 'modelrecords', 'modelmoney', 'modeltrade', 'modelpower', 'modelpower2', 'modelupkeep', 'modelguard', 'modelwords', 'modelintake', 'modelkpi']) assert.ok(fs.statSync(new URL(`../src/ui/${f}.js`, import.meta.url)).size <= 25 * 1024, f);
 });
