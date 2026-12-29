@@ -399,12 +399,14 @@ test('the go-live case has a card with two roads in its review: the front what h
   const card = top(root);
   const { roads } = file.debrief;
   const face = (side) => card.querySelector(`.fc-${side}`);
-  const has = (el, road) => [road.title, road.cost, roads.note, ...roads.when, ...road.then].every((x) => el.textContent.includes(x));
+  const has = (el, road) => [road.title, road.cost, ...roads.when, ...road.then].every((x) => el.textContent.includes(x));
   assert.ok(has(face('front'), roads.went), 'the front: what happened');
   assert.ok(!card.textContent.includes(roads.other.title));
+  assert.ok(!face('front').textContent.includes(roads.note), 'what happened is not called a likely course');
   face('front').querySelector('.answer-turn').click();
   await tick();
   assert.ok(has(face('back'), roads.other), 'the back: if she had waited');
+  assert.ok(face('back').textContent.includes(roads.note), 'the back says it is one likely course');
   face('back').querySelector('.answer-turn').click();
   await tick();
   assert.ok(has(face('front'), roads.went), 'and back again');

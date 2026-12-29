@@ -189,12 +189,12 @@ export default {
           'Het etiket is na twee weken gerepareerd, niet op woensdag. Pas dan stopt het plakken met de hand.',
           'Het systeem is ruim vijf weken oud. Na vier weken waren twee van de drie criteria om de nazorg te stoppen nog niet gehaald.',
         ],
-        cost: 'Gaan kostte twee weken etiketten plakken, wachtende vrachtwagens en een veel latere reparatie.',
+        cost: 'Gaan kostte het magazijn twee weken etiketten plakken met de hand, wachtende vrachtwagens en onzekere leveringen aan de grootste klant.',
       },
       other: {
         title: 'Als Ingrid had gewacht',
         then: [
-          'Het oude systeem draait door. Niemand plakt etiketten met de hand.',
+          'Het oude systeem draait door. Niemand plakt etiketten met de hand en de leveringen lopen gewoon door.',
           'Het etiket is na twee weken gerepareerd, vóór de start. Er is tijd om de weg terug te oefenen. Eind deze week start het systeem.',
           'Het systeem is pas zo’n tweeënhalve week oud. De nazorg loopt nog, in de drukste tijd.',
         ],

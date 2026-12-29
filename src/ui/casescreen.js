@@ -281,13 +281,13 @@ export function renderCase(app, params, root) {
     // What followed, and on the other side what would have, moment by moment. A tap turns it either way.
     function roadsCard() {
       const { roads } = reviewOf(c, run);
-      const face = (road, cls) => h('div', { class: `fc-face ${cls}` },
+      const face = (road, cls, note) => h('div', { class: `fc-face ${cls}` },
         h('h2', { class: 'case-head fc-title', tabindex: '-1' }, road.title),
-        h('p', { class: 'muted small' }, roads.note),
+        note ? h('p', { class: 'muted small' }, note) : null, // only the road not taken is a guess
         roads.when.map((when, k) => h('div', {}, h('h3', { class: 'case-sub' }, when), h('p', {}, road.then[k]))),
         h('p', { class: 'case-road-cost' }, road.cost));
       const host = h('div', { class: 'fc' });
-      twoSides(t, { host, near: els[kinds.indexOf('roads')], turnable: true, front: face(roads.went, 'fc-front'), back: () => face(roads.other, 'fc-back') });
+      twoSides(t, { host, near: els[kinds.indexOf('roads')], turnable: true, front: face(roads.went, 'fc-front'), back: () => face(roads.other, 'fc-back', roads.note) });
       return [host];
     }
     function afterCard() {

@@ -225,7 +225,7 @@ export function checkCase(c, lang, app, errs, warns) {
       for (const k of ['title', 'cost']) if (!str(road[k])) err(`roads.${side}: no ${k}`);
       if (then.length !== when.length) err(`roads.${side}: ${then.length} lines for ${when.length} moments`);
       if (!then.every(str)) err(`roads.${side}: an empty line`);
-      card(`roads.${side}`, words([road.title, r.note, ...when, ...then, road.cost].join(' ')));
+      card(`roads.${side}`, words([road.title, side === 'other' ? r.note : '', ...when, ...then, road.cost].join(' '))); // the note stands on the back
     }
   }
 }

@@ -189,12 +189,12 @@ export default {
           'The label is repaired after two weeks, not on Wednesday. Only then does the hand labelling stop.',
           'The system is a good five weeks old. After four weeks, two of the three criteria for ending the aftercare were still not met.',
         ],
-        cost: 'Going cost two weeks of sticking labels, waiting lorries and a much later repair.',
+        cost: 'Going cost the warehouse two weeks of labelling by hand, waiting lorries and shaky deliveries to the biggest customer.',
       },
       other: {
         title: 'If Ingrid had waited',
         then: [
-          'The old system carries on. Nobody sticks labels by hand.',
+          'The old system carries on. Nobody sticks labels by hand, and deliveries run as normal.',
           'The label is repaired after two weeks, before the start. There is time to rehearse going back. The system starts this weekend.',
           'The system is only two and a half weeks old. Aftercare is still running, at the busiest time.',
         ],
