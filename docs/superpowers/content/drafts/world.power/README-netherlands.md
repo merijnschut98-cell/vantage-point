@@ -119,6 +119,8 @@ De vragen die de lezer met S merkte en de opties die hij op formulering raadde z
 
 Nieuw feit in `cabinet#r2` (“bij veel subsidies krijg je niets als je vóór je aanvraag bestelt”), geopend op 29 december 2026: RVO, Handleiding VEKI, https://www.rvo.nl/sites/default/files/2026-04/Handleiding%20VEKI.pdf, en Handleiding DEI+ 2026, https://www.rvo.nl/sites/default/files/2026-06/Handleiding%20DEI+.pdf (niet starten vóór de aanvraag; het geven van een opdracht geldt als starten). Niet elke regeling werkt zo, daarom “bij veel”.
 
+Tweede ronde (29 december 2026): een tweede lezer raadde nog uit de vorm van de opties. De genoemde vragen zijn herschreven, met foute opties die even precies en lang zijn als het antwoord. Een verse lezer heeft die nieuwe opties nog niet geraden.
+
 ## Controles
 
 validateModule (eigen index met alleen dit onderwerp): alleen "needs 2–8 topics" (verwacht; de module-intro wordt met de andere onderwerpen geschreven). checkOpeners: geen meldingen. selectAllOrderFindings: geen. lintModule (nl en en): alleen "offtopic"-meldingen. Kaartlengtes, vraaglengtes (max 45 woorden), uitleg (max 60 woorden) en sleutellengtes: geen meldingen. Na de review opnieuw gedaan, met hetzelfde resultaat. Nog niet: koude lezing, en raden op opties door een verse lezer.
