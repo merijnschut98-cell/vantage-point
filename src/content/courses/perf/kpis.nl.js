@@ -41,6 +41,10 @@ export default {
     {
      "id": "leadlag",
      "title": "Voor en achter, kort",
+     "model": {
+      "id": "perf.kpis.steer.leadlag",
+      "after": 1
+     },
      "teach": [
       "Een achterlopende indicator meet het resultaat achteraf, zoals de leverbetrouwbaarheid van vorige maand. Een voorlopende indicator beweegt vóór dat resultaat en laat zien wat je nu kunt doen, zoals materiaal dat twee dagen voor de start klaarligt.\n\nAchterlopend zegt of je gewonnen hebt. Voorlopend laat zien of je op koers ligt.",
       "Bij een netbeheerder lopen verloren klantminuten (minuten zonder stroom, opgeteld over alle klanten) achter. Preventief onderhoud (onderhoud voordat iets kapotgaat) dat op tijd is gedaan, loopt voor.\n\nEen weekcijfer dat je vaak ziet is de planningsrealisatie: het aandeel van de geplande klussen dat in die week klaar is gekomen."
@@ -84,6 +88,10 @@ export default {
     {
      "id": "views",
      "title": "Vier invalshoeken",
+     "model": {
+      "id": "perf.kpis.steer.views",
+      "after": 1
+     },
      "teach": [
       "Een bedrijf kan op één punt goed scoren en op een ander achterop raken. Daarom publiceerden Robert Kaplan en David Norton in 1992 de balanced scorecard: een kleine set cijfers die een bedrijfsonderdeel vanuit vier invalshoeken bekijkt, zoals een piloot meerdere meters nodig heeft.\n\nElke invalshoek is een vraag. Klant: hoe zien klanten ons? Interne processen: waarin moeten we uitblinken? Leren en groeien: kunnen we blijven verbeteren en waarde maken? Financieel: hoe zien aandeelhouders ons? In 1992 heette leren en groeien nog innovatie en leren.",
       "Een voorbeeld voor een onderdelenfabrikant met het doel betrouwbaar leveren. Financieel: marge per order. Klant: leverbetrouwbaarheid tegen de gevraagde datum. Interne processen: uitval in de perslijn, dus stuks die weg moeten. Leren en groeien: het aandeel operators dat zelfstandig kan omstellen, dus de pers klaarmaken voor een ander product.\n\nDe cijfers zijn niet nieuw. Nieuw is de vraag: staat er onder elke invalshoek iets? Een invalshoek is een manier van kijken, geen afdeling: interne processen is niet “productie”."
@@ -95,12 +103,6 @@ export default {
      "simpler": [
       "Denk aan een bezoek aan de huisarts. Alleen je gewicht meten zegt weinig. Met bloeddruk, bloedwaarden en conditie erbij zie je hoe het met je gaat.",
       "Denk aan een schoolrapport met alleen een cijfer voor rekenen. Je weet dan niet hoe taal, sport of samenwerken gaan. De vier invalshoeken zijn de vakken op het rapport."
-     ],
-     "pictures": [
-      {
-       "id": "perf.kpis.steer.four",
-       "alt": "Een doel, betrouwbaar leveren, met eronder de vier invalshoeken van de scorecard, elk met een voorbeeldcijfer."
-      }
      ],
      "ask": [
       "r4",
@@ -303,6 +305,10 @@ export default {
     {
      "id": "tests",
      "title": "Drie toetsen per cijfer",
+     "model": {
+      "id": "perf.kpis.choose.tests",
+      "after": 1
+     },
      "teach": [
       "Op het Basis-niveau leerde je dat een cijfer waar niemand iets mee doet een rapportagecijfer is. Nu ga je kiezen. Een persteam van een onderdelenfabrikant heeft een lange lijst en jij haalt er de paar uit die sturen. Gebruik drie toetsen per cijfer. Eén: kan dit team het deze week bewegen? Twee: verandert er een beslissing als het stijgt of daalt? Drie: staat er een naam bij van iemand die ervoor antwoordt?",
       "Slaagt een cijfer voor alle drie, dan is het een stuurcijfer voor dit team. Zakt het op de eerste toets, dan stuurt iemand anders erop en gaat het naar het rapport. Zakt het op de tweede, dan mist niemand het en kan het weg. Heeft het geen eigenaar, zoek er dan eerst een. De tweede toets past bij het idee van Hubbard (2014): een meting doet ertoe omdat ze een beslissing kan veranderen."
@@ -556,6 +562,10 @@ export default {
     {
      "id": "guard",
      "title": "Elk duwcijfer een bewaker",
+     "model": {
+      "id": "perf.kpis.basket.guard",
+      "after": 1
+     },
      "teach": [
       "Een cijfer waar een team op wordt gestuurd noem je een duwcijfer: het trekt het werk één kant op. Stel bij elk duwcijfer de vraag: hoe verbeter ik dit cijfer zonder het werk te verbeteren? Bij stuks per uur is dat sneller werken met meer uitval. Het cijfer dat dat laat zien is de bewaker. Vaste paren zijn output met kwaliteit, snelheid met veiligheid en kosten met service. Je kiest de bewaker dus bij het duwcijfer, niet andersom.",
       "Een bewaker is betrouwbaarder als iemand anders hem meet dan wie op het duwcijfer wordt beoordeeld: laat de volgende stap of de kwaliteitsdienst de uitval tellen. Spreek ook vooraf af wat rood bij de bewaker betekent: een groen duwcijfer met een rode bewaker telt niet als groen. In een project heet dit een tegenmaat (Projecten, Meten). Op een teambord blijft hij staan en heeft hij een eigenaar."
@@ -603,6 +613,10 @@ export default {
     {
      "id": "standard",
      "title": "Standaard of lokaal",
+     "model": {
+      "id": "perf.kpis.basket.standard",
+      "after": 1
+     },
      "teach": [
       "Een standaardset voor alle teams maakt vergelijken en optellen makkelijk, en je bouwt hem maar één keer. Het nadeel: een team kan sturen op cijfers die het niet kan bewegen en voelt ze niet als eigen. Een lokale set is eigen en beweegbaar, maar je legt de teams niet naast elkaar en de sets groeien weer uit tot een lang bord. Je kiest dus tussen vergelijkbaar en van het team zelf.",
       "Een gebruikelijke middenweg: een kleine gemeenschappelijke kern van twee of drie cijfers voor de vergelijking, en daarnaast een paar lokale cijfers met hun bewakers. Vraag eerst wat het bord erboven nodig heeft om op te tellen en wat het team zelf kan bewegen. Wat optelbaar moet zijn wordt kern. De rest mag lokaal."
@@ -629,6 +643,10 @@ export default {
     {
      "id": "test",
      "title": "Hoe je een set toetst",
+     "model": {
+      "id": "perf.kpis.basket.test",
+      "after": 1
+     },
      "teach": [
       "Neely, Gregory en Platts (1995) bekijken een meetsysteem op drie niveaus: de losse maat, de set als geheel en hoe die set past bij de omgeving waarin hij werkt. Een lijst goede losse cijfers is dus nog geen goede set. Toets de set zelf. Eén: kan het team alles groen krijgen terwijl het doel erboven niet beweegt? Dan mist er een cijfer. Twee: kan een duwcijfer verbeteren zonder dat een bewaker het merkt? Dan mist er een bewaker.",
       "Drie: wordt een beslissing slechter als je een cijfer weghaalt? Zo niet, dan kan het weg. Doe deze toetsen na een kwartaal opnieuw, want teams leren een set te bespelen. Hoe dat bespelen werkt, hoort bij Gedrag en prikkels. Een toets die je één keer doet, houdt niet lang stand."
@@ -1093,6 +1111,10 @@ export default {
     {
      "id": "words",
      "title": "Vier woorden in een keten",
+     "model": {
+      "id": "perf.kpis.chain.words",
+      "after": 1
+     },
      "teach": [
       "Een netbeheerder wil dat klanten snel een aansluiting krijgen. Tussen inzet en effect zitten vier stappen. Input is wat je erin steekt: ingeplande ploegen en materiaal. Activiteit is wat mensen doen: klussen uitvoeren. Output is wat eruit komt: aansluitingen die in bedrijf zijn. Outcome is het effect voor de klant: klanten die tevreden zijn.",
       "Bij een onderdelenfabrikant loopt dezelfde keten. Input: grondstof en een bezette persenlijn. Activiteit: de pers draait. Output: goede onderdelen, klaar voor verzending. Outcome: de klant krijgt de bestelling op tijd en bestelt opnieuw. Een volle verzendhal is dus nog geen tevreden klant."
@@ -1104,12 +1126,6 @@ export default {
      "simpler": [
       "Denk aan koken voor gasten. De boodschappen zijn de input, het koken is de activiteit en de gedekte tafel met eten is de output. Of de gasten het lekker vonden en terugkomen, is de outcome.",
       "Denk aan een bakker die veel brood bakt. Het brood in de winkel is de output. Of mensen het kopen en terugkomen, is de outcome. Een vol schap zegt nog niet dat de klant blij is."
-     ],
-     "pictures": [
-      {
-       "id": "perf.kpis.chain",
-       "alt": "Tabel met de vier stappen van boven naar beneden: input, activiteit, output, outcome, met per stap een voorbeeld van een netbeheerder en een onderdelenfabrikant."
-      }
      ],
      "ask": [
       "r0",
@@ -1586,6 +1602,10 @@ export default {
     {
      "id": "two",
      "title": "Twee eisen aan een voorlopend cijfer",
+     "model": {
+      "id": "perf.kpis.predict.two",
+      "after": 1
+     },
      "teach": [
       "Een voorlopend cijfer moet aan twee eisen voldoen. Het ligt in de handen van het team: zij kunnen het deze week bewegen. En het is voorspellend: stijgt het, dan volgt het resultaat later. Mist één eis, dan houd je een bordcijfer over.",
       "De twee eisen trekken aan elkaar. Wat een team makkelijk kan bewegen, zoals het aantal gehouden overleggen, voorspelt vaak weinig. Wat veel voorspelt, zoals de leverbetrouwbaarheid van een leverancier, ligt niet in de handen van het team. Kies daarom het cijfer dat zo dicht mogelijk bij het resultaat ligt en dat het team nog zelf kan bewegen."
@@ -1870,6 +1890,10 @@ export default {
     {
      "id": "slow",
      "title": "Uitkomsten die te traag zijn",
+     "model": {
+      "id": "perf.kpis.activity.slow",
+      "after": 1
+     },
      "teach": [
       "Sommige uitkomsten komen te laat om mee te sturen. Veiligheid: een zwaar ongeval is zeldzaam en komt achteraf. Klantloyaliteit: die zie je pas jaren later. Een net dat over tien jaar nog houdt: daar kun je niet op wachten. Wachten op het resultaat is dan geen optie.",
       "Gebruik dan twee soorten cijfers naast elkaar. De Britse toezichthouder HSE adviseert in zijn gids voor procesveiligheid (HSG254, 2006) bij elk belangrijk risicobeheersingssysteem een voorlopend én een achterlopend cijfer: dubbele zekerheid. Het voorlopende cijfer laat zien of de maatregel wordt uitgevoerd zoals bedoeld, zoals inspecties op tijd. Het achterlopende telt waar de maatregel faalde, ook bij bijna-ongevallen. Je wacht dus niet op het zware ongeval."
@@ -2144,6 +2168,10 @@ export default {
     {
      "id": "read",
      "title": "Een boom lezen",
+     "model": {
+      "id": "perf.kpis.drivers.read",
+      "after": "example"
+     },
      "teach": [
       "Lees een boom van boven naar beneden met de vraag “waar hangt dit van af?”, en van onder naar boven met “wat verandert er bovenaan als dit beter wordt?”. De onderste takken zijn de plekken waar een team iets kan doen. Daarna geef je zo’n tak een eigenaar en een cijfer per week. Hier gaat het om de vorm."
      ],
@@ -2152,12 +2180,6 @@ export default {
      ],
      "simpler": [
       "Denk aan een routekaart met een eindbestemming bovenaan. Van boven naar beneden zie je welke wegen erheen leiden, van onder naar boven zie je welke bestemming een weg bereikt."
-     ],
-     "pictures": [
-      {
-       "id": "perf.kpis.drivers.tree",
-       "alt": "Driverboom met bovenaan de doorlooptijd van een nieuwe aansluiting, daaronder voorbereiding, wachten op een ploeg en uitvoeren, elk met twee takken eronder."
-      }
      ],
      "example": {
       "kind": "worked",
@@ -2329,6 +2351,10 @@ export default {
     {
      "id": "kinds",
      "title": "Rekenboom of logische boom",
+     "model": {
+      "id": "perf.kpis.tree.kinds",
+      "after": 1
+     },
      "teach": [
       "Een driverboom heet ook wel een KPI-boom. Nu bouw je hem door tot cijfers die een team elke week kan bewegen.\n\nEr zijn twee soorten. Een rekenboom telt op of vermenigvuldigt exact, dus de takken rekenen de top na. Een logische boom noemt alleen de belangrijkste drivers, zonder formule, zoals “klanttevredenheid hangt af van snelheid, kwaliteit en contact”.",
       "Gebruik een formule waar het resultaat echt zo ontstaat. Lopen de stappen van een aansluiting na elkaar, dan is de doorlooptijd hun som.\n\nVoor klanttevredenheid ken je zo’n formule niet. Dan is een logische boom eerlijker."
@@ -2843,6 +2869,10 @@ export default {
     {
      "id": "arrow",
      "title": "Een pijl is een gok",
+     "model": {
+      "id": "perf.kpis.strategymap.arrow",
+      "after": 1
+     },
      "teach": [
       "In de les Een paar indicatoren die sturen zag je de vier invalshoeken van de balanced scorecard. Kaplan en Norton verbonden ze tot een strategiekaart (artikel in de Harvard Business Review, 2000; boek Strategy Maps, 2004): leren en groeien maakt betere interne processen mogelijk, die klanten geven wat ze waarderen, wat de financiële resultaten drijft.\n\nElke pijl is een oorzaak-gevolghypothese: een gok dat als het vak aan het begin verbetert, het vak aan het eind volgt.",
       "Hanne Nørreklit bekritiseerde in 2000 de balanced scorecard, waar de kaart op voortbouwt. Volgens haar zijn veel verbanden logisch en geen bewezen oorzaken, en wordt de vertraging genegeerd. Ons eigen voorbeeld: “lagere kosten geven meer marge” klopt door de rekensom, niet door wat er op de vloer gebeurt. En training van dit kwartaal zie je misschien pas een jaar later.\n\nKaplan en Norton schreven zelf in 1996 dat een strategie bestaat uit hypothesen over oorzaak en gevolg, en dat je die moet kunnen toetsen."
@@ -2909,6 +2939,10 @@ export default {
     {
      "id": "gaps",
      "title": "Gaten en eigen vakken",
+     "model": {
+      "id": "perf.kpis.strategymap.gaps",
+      "after": 1
+     },
      "teach": [
       "Loop de kaart ook andersom na: begin bij de doelen in plaats van bij de maatstaven. Een doel zonder enige maatstaf heet een gat.\n\nEen gat valt minder op dan een weescijfer. Een weescijfer komt elke maand langs in het overleg. Wat niet gemeten wordt, staat op geen enkele lijst.",
       "Wat misgaat: een kaart voor de jaarlijkse kick-off die nooit wordt getoetst, en elke directeur die een eigen vak eist. Bouw de kaart vanuit de strategie met het managementteam, niet vanuit de afdelingen. Een afdeling kan eigenaar zijn van een vak; haar andere cijfers blijven in de rapportage."
@@ -3127,6 +3161,10 @@ export default {
     {
      "id": "fourq",
      "title": "Vier vragen",
+     "model": {
+      "id": "perf.kpis.meaning.fourq",
+      "after": 1
+     },
      "teach": [
       "Een definitie die twee mensen op hetzelfde cijfer laat uitkomen heet een operationele definitie. Ze beantwoordt vier vragen. Wat telt er mee en wat niet? Hoe tel je: aantallen, uren, een percentage van wat? Wanneer: welke week, en wanneer start en stopt de klok? Uit welke bron komen de gegevens?\n\nBij Anna en Bas ontbrak het antwoord op “wanneer”: waar stopt de klok?",
       "De toets die je overal kunt gebruiken: geef de definitie aan twee mensen die elkaar niet spreken en laat ze dezelfde week uitrekenen. Komen ze op hetzelfde cijfer uit, dan is de definitie klaar. Zo niet, dan ontbreekt er nog een antwoord op een van de vier vragen.\n\nDe Amerikaanse kwaliteitsdenker W. Edwards Deming gaf dit idee een hoofdstuk in zijn boek Out of the Crisis (1986)."
@@ -3148,6 +3186,10 @@ export default {
     {
      "id": "late",
      "title": "Wat “te laat” betekent",
+     "model": {
+      "id": "perf.kpis.meaning.late",
+      "after": 1
+     },
      "teach": [
       "Veel bedrijven meten leverbetrouwbaarheid: het aandeel orders dat op tijd aankomt. “Op tijd” heeft drie mogelijke antwoorden. Tegen de datum die de klant vroeg? Tegen de datum die je eerst bevestigde? Of tegen de laatste nieuwe toezegging, nadat je de order al had opgeschoven?\n\nAlle drie zijn verdedigbaar. Maar ze geven een heel ander cijfer, en ze vertellen een ander verhaal over de klant.",
       "Een goede keuze begint bij de vraag welk besluit het cijfer ondersteunt. Wil de directie weten of klanten hun onderdelen krijgen wanneer ze erom vroegen? Meet dan tegen de gevraagde datum. Wil de planning weten of de eigen belofte wordt nagekomen? Dan tegen de eerst bevestigde datum. De nieuwe toezegging is vooral een planningsgegeven."
@@ -3405,6 +3447,10 @@ export default {
     {
      "id": "break",
      "title": "Een breuk in de reeks",
+     "model": {
+      "id": "perf.kpis.kpicard.break",
+      "after": 1
+     },
      "teach": [
       "Verandert een definitie, schrijf dan de nieuwe regel en de datum op de kaart en zet een breuk in de reeks op de grafiek: een notitie op de plek waar de regel veranderde. Zo leest niemand de sprong als beter of slechter werk. Laat een tijd beide versies zien.",
       "Wat ook misgaat: niemand weet meer wie bepaalde wat er meetelt. Zet daarom op de kaart wie een keuze maakte en wanneer.\n\nOf je een definitie wilt veranderen en hoe je de oude reeks leesbaar houdt, leer je op het volgende niveau."
@@ -3595,6 +3641,10 @@ export default {
     {
      "id": "parallel",
      "title": "Twee definities naast elkaar",
+     "model": {
+      "id": "perf.kpis.change.parallel",
+      "after": 1
+     },
      "teach": [
       "De veiligste weg is naast elkaar meten: een tijd lang met beide definities. Reken elke week het oude en het nieuwe cijfer uit en zet ze in één grafiek. Zo zie je hoe groot het verschil is en of het stabiel is.\n\nIs het verschil elke week ongeveer even groot, dan is het een verschuiving en kun je oud en nieuw naar elkaar vertalen. Wisselt het verschil sterk, dan meten de twee regels iets anders en is vertalen riskant.",
       "Houd de parallelle periode lang genoeg om de gewone schommelingen te zien, bijvoorbeeld een paar maanden in plaats van een paar weken. Zet het nieuwe doel op basis van die gegevens: neem het oude doel niet over, want dat hoort bij de oude regel.\n\nSluit de oude reeks af met een datum en een notitie, zodat niemand haar later nog bijwerkt."
@@ -3614,6 +3664,10 @@ export default {
     {
      "id": "restate",
      "title": "De geschiedenis herschrijven of niet",
+     "model": {
+      "id": "perf.kpis.change.restate",
+      "after": 1
+     },
      "teach": [
       "Er zijn drie manieren om de reeks leesbaar te houden. Herberekenen: je rekent de oude jaren opnieuw uit met de nieuwe regel, uit de ruwe gegevens. Een nieuwe reeks: je begint opnieuw en zegt eerlijk dat oud en nieuw niet te vergelijken zijn. Of beide reeksen laten lopen tot het oude doel is afgerond.\n\nJe kiest naar wat je nog hebt en wat je ermee wilt.",
       "Herberekenen kan alleen als de ruwe gegevens nog bestaan, zoals de tijdstippen van melding en herstel, en niet alleen de uitkomst per week. Pas cijfers uit het verleden nooit met de hand aan. Zet bij herberekende cijfers “herberekend met de nieuwe regel” en de datum.\n\nZijn de ruwe gegevens weg, begin dan een nieuwe reeks en zeg dat erbij."
@@ -3845,6 +3899,10 @@ export default {
     {
      "id": "book",
      "title": "Een woordenboek van cijfers",
+     "model": {
+      "id": "perf.kpis.dictionary.book",
+      "after": 1
+     },
      "teach": [
       "Zodra een bedrijf meerdere fabrieken, rapporten en dashboards heeft, krijgt dezelfde naam meerdere betekenissen. “Leverbetrouwbaarheid” in het rapport van fabriek 1 is niet die van fabriek 2, en het maandrapport voor de directie van het concern rekent het weer anders. Een KPI-woordenboek is één plek waar elk cijfer dat verder gaat dan één team staat opgeschreven, met zijn definitie.",
       "Een regel in het woordenboek is de KPI-kaart (naam, formule, wat telt, bron, eigenaar, doel en actiegrens) met drie dingen erbij: een versienummer, de datum vanaf wanneer het geldt, en wat er veranderd is ten opzichte van de vorige versie. Het woordenboek is dus de kaart met geschiedenis.\n\nZet er cijfers in die buiten één team worden gebruikt: in het directierapport, in een vergelijking tussen fabrieken of in een doel. Een woordenboek met alle vierhonderd cijfers wordt niet bijgehouden, en een verouderd woordenboek is erger dan geen."
@@ -3864,6 +3922,10 @@ export default {
     {
      "id": "who",
      "title": "Wie mag wijzigen",
+     "model": {
+      "id": "perf.kpis.dictionary.who",
+      "after": 1
+     },
      "teach": [
       "Twee rollen lopen vaak door elkaar. De eigenaar van het cijfer moet het laten bewegen, zoals de plantmanager. De eigenaar van de definitie beheert wat het cijfer betekent: iemand die het besluit kent waarvoor het dient en zelf geen baat heeft bij een mooier cijfer. Zijn het dezelfde mensen, dan kan een tegenvallend cijfer worden opgelost met een soepelere regel in plaats van met beter werk.",
       "Een wijziging verloopt in vaste stappen. Een voorstel noemt het besluit dat nu fout gaat door de oude regel. De eigenaar van de definitie laat oud en nieuw naast elkaar meten. De gebruikers van het cijfer worden gewaarschuwd vóór de ingangsdatum. Het woordenboek krijgt een nieuwe versie en de oude blijft staan.\n\nWat niet mag: een rapportbouwer die de formule in één rapport aanpast zonder dat het woordenboek verandert. Dan bestaan er twee cijfers met één naam."
@@ -3904,6 +3966,10 @@ export default {
     {
      "id": "model",
      "title": "Eén berekening op één plek",
+     "model": {
+      "id": "perf.kpis.dictionary.model",
+      "after": 0
+     },
      "teach": [
       "Een voorbeeld uit Power BI. Bevat elk rapport zijn eigen berekening van leverbetrouwbaarheid, dan heeft elke fabriek met haar eigen rapport een eigen cijfer. Beter is de berekening één keer te zetten als measure in het semantisch model, de laag onder de rapporten. Elk rapport dat op dat model aansluit gebruikt dezelfde measure, en een wijziging werkt door in al die rapporten. Een wijziging van die measure loopt via de eigenaar van de definitie.\n\nHet gaat om het principe, niet om het pakket."
      ],

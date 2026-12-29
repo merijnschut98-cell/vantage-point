@@ -41,6 +41,10 @@ export default {
     {
      "id": "leadlag",
      "title": "Leading and lagging, briefly",
+     "model": {
+      "id": "perf.kpis.steer.leadlag",
+      "after": 1
+     },
      "teach": [
       "A lagging indicator measures the result after the fact, such as last month’s on-time delivery. A leading indicator moves before that result and shows what you can do now, such as materials ready two days before the start.\n\nLagging tells you whether you won. Leading shows whether you are on course.",
       "At a grid operator, customer minutes lost (minutes without power, added up over all customers) lag behind. Preventive maintenance (servicing before something breaks) done on time leads.\n\nA weekly number you often see is schedule completion: the share of the planned jobs that was finished in that week."
@@ -84,6 +88,10 @@ export default {
     {
      "id": "views",
      "title": "Four views",
+     "model": {
+      "id": "perf.kpis.steer.views",
+      "after": 1
+     },
      "teach": [
       "A company can score well on one point and fall behind on another. So in 1992 Robert Kaplan and David Norton published the balanced scorecard: a small set of numbers that views a business unit from four views, as a pilot needs several dials.\n\nEach view is a question. Customer: how do customers see us? Internal processes: what must we excel at? Learning and growth: can we keep improving and create value? Financial: how do shareholders see us? In 1992 learning and growth was still called innovation and learning.",
       "An example for a parts manufacturer with the goal of delivering reliably. Financial: margin per order. Customer: delivery reliability against the requested date. Internal processes: scrap on the press line, so parts that are thrown away. Learning and growth: the share of operators who can change over on their own, so make the press ready for another product.\n\nThe numbers are not new. The new thing is the question: is there something under every view? A view is a way of looking, not a department: internal processes is not “production”."
@@ -95,12 +103,6 @@ export default {
      "simpler": [
       "Think of a visit to the family doctor. Measuring only your weight says little. With blood pressure, blood values and fitness added, you see how you are doing.",
       "Think of a school report with a grade for maths only. You would not know how language, sport or teamwork are going. The four views are the subjects on the report."
-     ],
-     "pictures": [
-      {
-       "id": "perf.kpis.steer.four",
-       "alt": "A goal, delivering reliably, with under it the four views of the scorecard, each with one example number."
-      }
      ],
      "ask": [
       "r4",
@@ -303,6 +305,10 @@ export default {
     {
      "id": "tests",
      "title": "Three tests for each number",
+     "model": {
+      "id": "perf.kpis.choose.tests",
+      "after": 1
+     },
      "teach": [
       "At Basis level you learned that a number nobody acts on is a reporting number. Now you choose. A press team at a parts manufacturer has a long list and you pick the few that steer. Use three tests per number. One: can this team move it this week? Two: does a decision change when it rises or falls? Three: does someone with a name answer for it?",
       "If a number passes all three, it is a steering number for this team. If it fails the first test, someone else steers on it and it goes to the report. If it fails the second, nobody would miss it and it can go. If it has no owner, find one first. The second test fits Hubbard’s (2014) idea: a measurement matters because it can change a decision."
@@ -556,6 +562,10 @@ export default {
     {
      "id": "guard",
      "title": "Every push number a guard",
+     "model": {
+      "id": "perf.kpis.basket.guard",
+      "after": 1
+     },
      "teach": [
       "A number a team is steered on is a push number: it pulls the work one way. For each push number ask: how can I improve this number without improving the work? With parts per hour that is working faster with more scrap. The number that shows it is the guard. Standard pairs are output with quality, speed with safety and cost with service. So you choose the guard for the push number, not the other way round.",
       "A guard is more reliable if someone other than the person judged on the push number measures it: let the next step or the quality department count the scrap. Also agree beforehand what red means for the guard: a green push number with a red guard does not count as green. In a project this is called a balancing measure (Projects, Measure). On a team board it stays and has an owner."
@@ -603,6 +613,10 @@ export default {
     {
      "id": "standard",
      "title": "Standard or local",
+     "model": {
+      "id": "perf.kpis.basket.standard",
+      "after": 1
+     },
      "teach": [
       "A standard set for all teams makes comparing and adding up easy, and you build it only once. The drawback: a team may steer on numbers it cannot move and does not feel them as its own. A local set is owned and movable, but you cannot lay the teams side by side and the sets grow back into a long board. So you choose between comparable and the team’s own.",
       "A common middle way: a small common core of two or three numbers for comparison, plus a few local numbers with their guards. First ask what the board above needs in order to add up and what the team can move itself. What must add up becomes the core. The rest may be local."
@@ -629,6 +643,10 @@ export default {
     {
      "id": "test",
      "title": "How to test a set",
+     "model": {
+      "id": "perf.kpis.basket.test",
+      "after": 1
+     },
      "teach": [
       "Neely, Gregory and Platts (1995) look at a measurement system on three levels: the single measure, the set as a whole and how that set fits the environment it works in. A list of good single numbers is therefore not yet a good set. Test the set itself. One: can the team turn everything green while the goal above does not move? Then a number is missing. Two: can a push number improve without a guard noticing? Then a guard is missing.",
       "Three: does a decision get worse if you remove a number? If not, it can go. Repeat these tests after a quarter, because teams learn to play a set. How that works belongs to Behaviour and incentives. A test you do only once does not last long."
@@ -1093,6 +1111,10 @@ export default {
     {
      "id": "words",
      "title": "Four words in a chain",
+     "model": {
+      "id": "perf.kpis.chain.words",
+      "after": 1
+     },
      "teach": [
       "A grid operator wants customers to get a connection quickly. Between effort and effect there are four steps. Input is what you put in: crews that are scheduled and materials. Activity is what people do: carrying out jobs. Output is what comes out: connections that are live. Outcome is the effect for the customer: customers who are satisfied.",
       "A parts manufacturer has the same chain. Input: raw material and a press line that is booked. Activity: the press runs. Output: good parts, ready to ship. Outcome: the customer gets the order on time and orders again. A full shipping hall is not yet a satisfied customer."
@@ -1104,12 +1126,6 @@ export default {
      "simpler": [
       "Think of cooking for guests. The groceries are the input, the cooking is the activity and the laid table with food is the output. Whether the guests liked it and come back is the outcome.",
       "Think of a baker who bakes a lot of bread. The bread in the shop is the output. Whether people buy it and come back is the outcome. A full shelf does not yet say the customer is happy."
-     ],
-     "pictures": [
-      {
-       "id": "perf.kpis.chain",
-       "alt": "Table with the four steps from top to bottom: input, activity, output, outcome, each with an example from a grid operator and a parts manufacturer."
-      }
      ],
      "ask": [
       "r0",
@@ -1586,6 +1602,10 @@ export default {
     {
      "id": "two",
      "title": "Two requirements for a leading number",
+     "model": {
+      "id": "perf.kpis.predict.two",
+      "after": 1
+     },
      "teach": [
       "A leading number must meet two requirements. It is in the team’s hands: they can move it this week. And it is predictive: if it rises, the result follows later. Miss one, and you are left with a board number.",
       "The two requirements pull against each other. What a team can easily move, such as the number of meetings held, often predicts little. What predicts a lot, such as a supplier’s delivery reliability, is not in the team’s hands. So choose the number that sits as close to the result as possible while the team can still move it itself."
@@ -1870,6 +1890,10 @@ export default {
     {
      "id": "slow",
      "title": "Outcomes that are too slow",
+     "model": {
+      "id": "perf.kpis.activity.slow",
+      "after": 1
+     },
      "teach": [
       "Some outcomes come too late to steer on. Safety: a serious accident is rare and comes afterwards. Customer loyalty: you see that only years later. A grid that still holds in ten years: you cannot wait for that. Waiting for the result is then not an option.",
       "Then use two kinds of numbers side by side. The British regulator HSE advises in its guide to process safety (HSG254, 2006) a leading and a lagging number for each key risk control system: dual assurance. The leading one shows whether the control is carried out as intended, such as inspections on time. The lagging one counts where the control failed, near misses included. So you do not wait for the serious accident."
@@ -2144,6 +2168,10 @@ export default {
     {
      "id": "read",
      "title": "Reading a tree",
+     "model": {
+      "id": "perf.kpis.drivers.read",
+      "after": "example"
+     },
      "teach": [
       "Read a tree from top to bottom with the question “what does this depend on?”, and from bottom to top with “what changes at the top if this gets better?”. The lowest branches are the places where a team can do something. Next you give such a branch an owner and a number per week. Here the point is the shape."
      ],
@@ -2152,12 +2180,6 @@ export default {
      ],
      "simpler": [
       "Think of a route map with the destination at the top. From top to bottom you see which roads lead there, from bottom to top you see which destination a road reaches."
-     ],
-     "pictures": [
-      {
-       "id": "perf.kpis.drivers.tree",
-       "alt": "Driver tree with the lead time of a new connection at the top, below it preparation, waiting for a crew and execution, each with two branches underneath."
-      }
      ],
      "example": {
       "kind": "worked",
@@ -2329,6 +2351,10 @@ export default {
     {
      "id": "kinds",
      "title": "Math tree or logic tree",
+     "model": {
+      "id": "perf.kpis.tree.kinds",
+      "after": 1
+     },
      "teach": [
       "A driver tree is also called a KPI tree. Now you build it down to numbers a team can move every week.\n\nThere are two kinds. A math tree adds or multiplies exactly, so the branches recompute the top. A logic tree only lists the main drivers, without a formula, like “customer satisfaction depends on speed, quality and contact”.",
       "Use a formula where it is how the result is made. If the steps of a new connection run one after another, lead time is their sum.\n\nFor customer satisfaction you know no such formula. A logic tree is then the more honest one."
@@ -2843,6 +2869,10 @@ export default {
     {
      "id": "arrow",
      "title": "An arrow is a bet",
+     "model": {
+      "id": "perf.kpis.strategymap.arrow",
+      "after": 1
+     },
      "teach": [
       "In the lesson A few indicators that steer you saw the four views of the balanced scorecard. Kaplan and Norton linked them into a strategy map (a 2000 Harvard Business Review article; their book Strategy Maps, 2004): learning and growth enables better internal processes, which give customers what they value, which drives the financial results.\n\nEach arrow is a cause-and-effect hypothesis: a bet that if the box at the start improves, the box at the end follows.",
       "In 2000 Hanne Nørreklit criticised the balanced scorecard, which the map builds on. In her view many links are logical rather than proven causes, and the time lag is ignored. Our own example: “lower costs give more margin” is true because of the sum, not because of what happens on the floor. And this quarter’s training may show only a year later.\n\nKaplan and Norton themselves wrote in 1996 that a strategy consists of hypotheses about cause and effect, and that you should be able to test them."
@@ -2909,6 +2939,10 @@ export default {
     {
      "id": "gaps",
      "title": "Gaps and boxes of their own",
+     "model": {
+      "id": "perf.kpis.strategymap.gaps",
+      "after": 1
+     },
      "teach": [
       "Go through the map the other way round too: start from the objectives instead of the measures. An objective with no measure at all is called a gap.\n\nA gap is harder to notice than an orphan. An orphan comes up in the meeting every month. What is not measured is on no list at all.",
       "What goes wrong: a map made for the annual kick-off and never tested, and every director demanding a box of their own. Build the map from the strategy with the management team, not from the departments. A department can own a box; its other numbers stay in the report."
@@ -3127,6 +3161,10 @@ export default {
     {
      "id": "fourq",
      "title": "Four questions",
+     "model": {
+      "id": "perf.kpis.meaning.fourq",
+      "after": 1
+     },
      "teach": [
       "A definition that lets two people arrive at the same number is called an operational definition. It answers four questions. What counts and what does not? How do you count: numbers, hours, a percentage of what? When: which week, and when does the clock start and stop? From which source does the data come?\n\nAnna and Bas were missing the answer to “when”: where does the clock stop?",
       "The test you can use anywhere: give the definition to two people who do not talk to each other and have them calculate the same week. If they get the same number, the definition is done. If not, one of the four answers is still missing.\n\nThe American quality thinker W. Edwards Deming gave this idea a chapter in his book Out of the Crisis (1986)."
@@ -3148,6 +3186,10 @@ export default {
     {
      "id": "late",
      "title": "What “late” means",
+     "model": {
+      "id": "perf.kpis.meaning.late",
+      "after": 1
+     },
      "teach": [
       "Many companies measure delivery reliability: the share of orders that arrive on time. “On time” has three possible answers. Against the date the customer asked for? Against the date you first confirmed? Or against the latest new promise, after you had already pushed the order back?\n\nAll three are defensible. But they give very different numbers, and they tell a different story about the customer.",
       "A good choice starts with the decision the number supports. Does senior management want to know whether customers get their parts when they asked for them? Then measure against the asked date. Does planning want to know whether the company keeps its own promise? Then against the first confirmed date. The new promise is mostly a planning figure."
@@ -3405,6 +3447,10 @@ export default {
     {
      "id": "break",
      "title": "A break in the series",
+     "model": {
+      "id": "perf.kpis.kpicard.break",
+      "after": 1
+     },
      "teach": [
       "When a definition changes, write the new rule and the date on the card and mark a break in the series on the chart: a note at the point where the rule changed. Then nobody reads the jump as better or worse work. Show both versions for a while.",
       "Something else goes wrong too: nobody can find out who decided what counts. So write on the card who made a choice and when.\n\nWhether to change a definition at all, and how to keep the old series readable, comes at the next level."
@@ -3595,6 +3641,10 @@ export default {
     {
      "id": "parallel",
      "title": "Two definitions side by side",
+     "model": {
+      "id": "perf.kpis.change.parallel",
+      "after": 1
+     },
      "teach": [
       "The safest way is measuring side by side: both definitions, for a while. Calculate the old and the new number every week and put them in one chart. That shows how big the difference is and whether it is stable.\n\nIf the difference is about the same every week, it is a shift and you can translate between old and new. If the difference swings widely, the two rules measure something different and translating is risky.",
       "Keep the parallel period long enough to see the normal swings, for example a few months instead of a few weeks. Set the new target on that data: do not carry over the old target, because it belongs to the old rule.\n\nClose the old series with a date and a note, so nobody keeps updating it later."
@@ -3614,6 +3664,10 @@ export default {
     {
      "id": "restate",
      "title": "Rewriting history or not",
+     "model": {
+      "id": "perf.kpis.change.restate",
+      "after": 1
+     },
      "teach": [
       "There are three ways to keep the series readable. Restating: you recalculate the old years with the new rule, from the raw data. A new series: you start over and say honestly that old and new cannot be compared. Or let both series run until the old target is finished.\n\nYou choose by what you still have and what you want to do with it.",
       "Restating is only possible if the raw data still exists, such as the times of the call and the restoration, and not just the result per week. Never adjust past numbers by hand. Label restated numbers “restated with the new rule” and add the date.\n\nIf the raw data is gone, start a new series and say so."
@@ -3845,6 +3899,10 @@ export default {
     {
      "id": "book",
      "title": "A dictionary of numbers",
+     "model": {
+      "id": "perf.kpis.dictionary.book",
+      "after": 1
+     },
      "teach": [
       "As soon as a company has several plants, reports and dashboards, the same name gets several meanings. “Delivery reliability” in the report of plant 1 is not that of plant 2, and the monthly management report calculates it in yet another way. A KPI dictionary is one place where every number that goes beyond one team is written down, with its definition.",
       "An entry in the dictionary is the KPI card (name, formula, what counts, source, owner, target and action limit) with three things added: a version number, the date from which it applies, and what changed since the previous version. So the dictionary is the card with a history.\n\nPut in the numbers that are used beyond one team: in the management report, in a comparison between plants or in a target. A dictionary with all four hundred numbers does not get maintained, and an outdated dictionary is worse than none."
@@ -3864,6 +3922,10 @@ export default {
     {
      "id": "who",
      "title": "Who may change it",
+     "model": {
+      "id": "perf.kpis.dictionary.who",
+      "after": 1
+     },
      "teach": [
       "Two roles often get mixed up. The owner of the number has to make it move, such as the plant manager. The owner of the definition manages what the number means: someone who knows the decision it serves and has no stake in a nicer number. If they are the same person, a disappointing number can be fixed with a softer rule instead of with better work.",
       "A change goes through fixed steps. A proposal names the decision that goes wrong because of the old rule. The owner of the definition has old and new measured side by side. The users of the number are warned before the effective date. The dictionary gets a new version and the old one stays.\n\nWhat is not allowed: a report builder who changes the formula in one report without the dictionary changing. Then two numbers exist under one name."
@@ -3904,6 +3966,10 @@ export default {
     {
      "id": "model",
      "title": "One calculation in one place",
+     "model": {
+      "id": "perf.kpis.dictionary.model",
+      "after": 0
+     },
      "teach": [
       "An example from Power BI. If every report holds its own calculation of delivery reliability, every plant with its own report has its own number. Better is to put the calculation once as a measure in the semantic model, the layer under the reports. Every report that connects to that model uses the same measure, and a change carries through to them. A change to that measure goes through the owner of the definition.\n\nThe point is the principle, not the package."
      ],
