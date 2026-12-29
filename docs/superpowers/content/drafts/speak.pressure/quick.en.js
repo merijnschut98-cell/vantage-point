@@ -45,6 +45,7 @@ export default {
         {
           id: 'enough',
           title: 'Good enough, or not',
+          model: { id: 'speak.pressure.choice.enough', after: 0 },
           teach: [
             'For a walk round, a date or a font, good enough really is enough. You can change it tomorrow.\n\nMoney or someone’s job is different. You don’t choose those off the top of your head. Do say when you will: “I want to check the figures first. You’ll have it Friday at ten.”\n\nIf you see a danger, there is nothing to choose: you report it to the shift leader straight away.',
           ],
@@ -211,6 +212,7 @@ export default {
         {
           id: 'praise',
           title: 'No compliment for the question',
+          model: { id: 'speak.pressure.holding.praise', after: 0 },
           teach: [
             '“Good question.” Everyone knows that sentence, and the other person knows you’re buying time. By the third time it sounds like a tic. And once you call one question good, it’s hard to call the next one anything else.\n\nSay what you’re doing instead: “Let me find the right example.” Or name the core. If the question really is new to you, say why: “I hadn’t thought of that yet.”',
           ],
@@ -380,6 +382,7 @@ export default {
         {
           id: 'word',
           title: 'One word picks your peg',
+          model: { id: 'speak.pressure.hanger.word', after: 0 },
           teach: [
             'A peg is a fixed order to hang your words on. You know a few from Structures already. Under pressure you pick one from a single word in the question.\n\n“Why” asks for a reason: point, reason, example. “How did it go” or “since” asks for time: then, now, next. “What does it mean for us” asks for what, so what, now what. “Or” asks for two options side by side.',
           ],
@@ -391,6 +394,7 @@ export default {
         {
           id: 'two',
           title: 'Two that nearly always work',
+          model: { id: 'speak.pressure.hanger.two', after: 0 },
           teach: [
             'Remembering six pegs won’t work while your heart is thumping. Keep two ready that nearly always fit.\n\nThen, now, next: for anything that changes. “Last month the cardboard stood by the door, now it’s at the tables, next week we measure whether that helps.”\n\nTwo sides: for anything someone is unsure about. “On one hand it saves walking, on the other it takes space.” End with what you would do.',
           ],
@@ -586,6 +590,7 @@ export default {
         {
           id: 'yours',
           title: 'Is this your moment?',
+          model: { id: 'speak.pressure.impromptu.yours', after: 0 },
           teach: [
             'Someone calls your name. One quick question: do I have something true to say here?\n\nWere you there, or do you know something nobody else saw? Then yes. Is someone far closer to him standing by and hasn’t spoken? Then pass it on: “Marleen has known him longer, she goes first.” You don’t have to refuse.\n\nIf it doesn’t fit because you know nothing about it, just say: “Cheers to Wim.”',
           ],
@@ -608,6 +613,7 @@ export default {
         {
           id: 'wish',
           title: 'One wish',
+          model: { id: 'speak.pressure.impromptu.wish', after: 0 },
           teach: [
             'End with one wish that fits the moment. Not three, not “all the very best”.\n\n“Wim, I wish your grandson a teacher like that in the shed.” Or simpler: “I hope they let you look first in your new job too.”\n\nA wish looks ahead and is the last sentence. Then you raise your glass or step back. No “well, that’s all I wanted to say”.',
           ],

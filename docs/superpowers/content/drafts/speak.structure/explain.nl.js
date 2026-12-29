@@ -34,6 +34,7 @@ export default {
         {
           id: 'term',
           title: 'Noem daarna het woord',
+          model: { id: 'speak.structure.picture.term', after: 0 },
           teach: [
             'Heeft ze de pont gezien, geef haar dan het woord erbij: “Die stukken die samen wachten, noemen we een serie.” Ze hoort het volgende week toch.\n\nHet woord uit je vak is de vakterm. Noem hem één keer en gebruik daarna steeds hetzelfde woord. Wissel je af met “batch” en “lot”, dan denkt ze dat het drie dingen zijn.',
           ],
@@ -49,8 +50,9 @@ export default {
         {
           id: 'curse',
           title: 'Waarom kennis in de weg zit',
+          model: { id: 'speak.structure.picture.curse', after: 0 },
           teach: [
-            'Tik eens een bekend liedje op tafel. Jij hoort de melodie in je hoofd, de ander hoort alleen getik.\n\nElizabeth Newton liet dat in 1990 op Stanford doen: van 120 liedjes raadden de luisteraars er 3. De tikkers dachten dat het er de helft zou zijn.\n\nZo gaat het ook met “doorlooptijd”. Jij hoort er een heel proces bij, je collega hoort een woord. Dit heet de vloek van kennis.',
+            'Tik eens een bekend liedje op tafel. Jij hoort de melodie in je hoofd, de ander hoort alleen getik.\n\nElizabeth Newton liet dat in 1990 op Stanford doen: er werd 120 keer een liedje getikt, en de luisteraars raadden er 3. De tikkers dachten dat het de helft zou zijn.\n\nZo gaat het ook met “doorlooptijd”. Jij hoort er een heel proces bij, je collega hoort een woord. Dit heet de vloek van kennis.',
           ],
           why: [
             'Wat je weet, kun je niet even uitzetten. Daarom voelt je eigen uitleg duidelijk aan. Vraag liever iemand die het vak niet kent om hem te horen.',
@@ -216,6 +218,7 @@ export default {
         {
           id: 'length',
           title: 'Houd het bij een minuut',
+          model: { id: 'speak.structure.floor.length', after: 0 },
           teach: [
             'Op de vloer staat de lijn niet stil voor jou. Drie korte stukjes passen in een minuut: wat, waar, vandaag.\n\nLaat weg wat niet helpt: waar de methode vandaan komt, de Japanse naam, je eigen project. Wil hij dat weten, dan vraagt hij het.\n\nMerk je dat je toch begint over de theorie? Zeg dan: “Kom, ik laat het je zien.”',
           ],
@@ -392,6 +395,7 @@ export default {
         {
           id: 'apply',
           title: 'Laat haar het gebruiken',
+          model: { id: 'speak.structure.check.apply', after: 0 },
           teach: [
             '“Is dat duidelijk?” Bijna iedereen zegt ja. Laat haar iets doen met wat je zei: “Stel dat morgen een punt boven de bovenste lijn ligt. Wat zou jij dan doen?” Zo’n vraag is een toepassingsvraag.\n\nDoet ze het verkeerd, dan is dat jouw signaal. Zeg: “Dan heb ik het niet goed gezegd”, en probeer het anders.',
           ],
@@ -588,6 +592,7 @@ export default {
         {
           id: 'advice',
           title: 'Geef je advies',
+          model: { id: 'speak.structure.tradeoff.advice', after: 0 },
           teach: [
             'Na de vergelijking komt je advies, in één zin met de reden en wat je ervoor inlevert: “Ik adviseer twee ploegen, omdat klanten dan eerder stroom hebben. Dat kost ons twee monteurs extra.”\n\nWeet de directeur al dat er gekozen moet worden, dan mag het advies voorop. Weet je iets nog niet, zeg dan wat je advies zou veranderen.\n\nDat je met opties én een advies komt, ken je uit “Besluiten voor elkaar krijgen” in Projecten.',
           ],

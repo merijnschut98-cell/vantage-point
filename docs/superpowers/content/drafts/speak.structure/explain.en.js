@@ -34,6 +34,7 @@ export default {
         {
           id: 'term',
           title: 'Then name the word',
+          model: { id: 'speak.structure.picture.term', after: 0 },
           teach: [
             'Once she has seen the ferry, give her the word too: “The parts that wait together, we call a batch.” She will hear it next week anyway.\n\nThe word from your trade is the technical term. Say it once and then stick to it. Switch between “batch”, “lot” and “run”, and she thinks they are three different things.',
           ],
@@ -49,8 +50,9 @@ export default {
         {
           id: 'curse',
           title: 'Why knowing gets in the way',
+          model: { id: 'speak.structure.picture.curse', after: 0 },
           teach: [
-            'Tap a well-known song on the table. You hear the tune in your head; the other person hears tapping.\n\nElizabeth Newton had people do this at Stanford in 1990: of 120 songs, listeners guessed 3. The tappers expected about half.\n\n“Lead time” works the same way. You hear a whole process behind it, your colleague hears a word. This is called the curse of knowledge.',
+            'Tap a well-known song on the table. You hear the tune in your head; the other person hears tapping.\n\nElizabeth Newton had people do this at Stanford in 1990: songs were tapped 120 times, and listeners guessed 3. The tappers expected about half.\n\n“Lead time” works the same way. You hear a whole process behind it, your colleague hears a word. This is called the curse of knowledge.',
           ],
           why: [
             'You can’t switch off what you know. That is why your own explanation feels clear. Ask someone outside your trade to listen to it.',
@@ -216,6 +218,7 @@ export default {
         {
           id: 'length',
           title: 'Keep it to a minute',
+          model: { id: 'speak.structure.floor.length', after: 0 },
           teach: [
             'On the floor the line doesn’t stop for you. Three short pieces fit in a minute: what, where, today.\n\nLeave out what doesn’t help: where the method comes from, the Japanese name, your own project. If he wants to know, he asks.\n\nCatch yourself starting on the theory anyway? Say: “Come on, I’ll show you.”',
           ],
@@ -392,6 +395,7 @@ export default {
         {
           id: 'apply',
           title: 'Let her use it',
+          model: { id: 'speak.structure.check.apply', after: 0 },
           teach: [
             '“Is that clear?” Nearly everyone says yes. Let her do something with what you said: “Say a point lands above the top line tomorrow. What would you do?” A question like that is an application question.\n\nIf she gets it wrong, that is your signal. Say: “Then I didn’t put that well”, and try another way.',
           ],
@@ -588,6 +592,7 @@ export default {
         {
           id: 'advice',
           title: 'Give your advice',
+          model: { id: 'speak.structure.tradeoff.advice', after: 0 },
           teach: [
             'After the comparison comes your advice, in one sentence with the reason and what you give up: “I advise two crews, because customers get power back sooner. It costs us two more fitters.”\n\nIf the director already knows a choice has to be made, the advice may go first. If you don’t know something yet, say what would change your advice.\n\nOptions plus advice you know from “Getting decisions made” in Projects.',
           ],

@@ -45,6 +45,7 @@ export default {
         {
           id: 'enough',
           title: 'Goed genoeg, of niet',
+          model: { id: 'speak.pressure.choice.enough', after: 0 },
           teach: [
             'Voor een rondleiding, een dag of een lettertype is goed genoeg echt genoeg. Je kunt het morgen nog omdraaien.\n\nAnders is het bij geld of iemands baan. Dan kies je niet uit je hoofd. Zeg wel wanneer je kiest: “Dat wil ik eerst narekenen. Vrijdag om tien uur hoor je het.”\n\nZiet iemand gevaar, dan is er niets te kiezen: je meldt het meteen aan de ploegchef.',
           ],
@@ -211,6 +212,7 @@ export default {
         {
           id: 'praise',
           title: 'Geen compliment voor de vraag',
+          model: { id: 'speak.pressure.holding.praise', after: 0 },
           teach: [
             '“Goede vraag.” Iedereen kent die zin, en de ander weet dat je tijd koopt. Na de derde keer klinkt hij als een tic. En wie de vraag eerst goed noemt, kan de volgende vraag moeilijk anders noemen.\n\nZeg liever wat je doet: “Ik zoek even het juiste voorbeeld.” Of noem de kern. Is de vraag echt iets nieuws voor je, zeg dan waarom: “Daar had ik nog niet aan gedacht.”',
           ],
@@ -380,6 +382,7 @@ export default {
         {
           id: 'word',
           title: 'Eén woord kiest je kapstok',
+          model: { id: 'speak.pressure.hanger.word', after: 0 },
           teach: [
             'Een kapstok is een vaste volgorde om je woorden aan op te hangen. Je kent er al een paar van Structuren. Onder druk kies je er een aan één woord in de vraag.\n\n“Waarom” vraagt om een reden: punt, reden, voorbeeld. “Hoe is het gegaan” of “sinds” vraagt om tijd: toen, nu, straks. “Wat betekent dat voor ons” vraagt om wat, dus wat, wat nu. “Of” vraagt om twee opties naast elkaar.',
           ],
@@ -391,6 +394,7 @@ export default {
         {
           id: 'two',
           title: 'Twee die altijd meekunnen',
+          model: { id: 'speak.pressure.hanger.two', after: 0 },
           teach: [
             'Zes kapstokken onthouden lukt niet als je hart bonst. Zet er twee klaar, die bijna altijd passen.\n\nToen, nu, straks: voor alles wat verandert. “Vorige maand stond het karton bij de deur, nu bij de tafels, volgende week meten we of dat scheelt.”\n\nTwee kanten: voor alles waar iemand over twijfelt. “Aan de ene kant scheelt het lopen, aan de andere kost het ruimte.” Sluit af met wat jij zou doen.',
           ],
@@ -586,6 +590,7 @@ export default {
         {
           id: 'yours',
           title: 'Is dit jouw moment?',
+          model: { id: 'speak.pressure.impromptu.yours', after: 0 },
           teach: [
             'Iemand roept je naam. Eén vraag, heel kort: heb ik hier iets te zeggen wat klopt?\n\nWas je erbij, of ken je iets wat niemand anders heeft gezien? Dan ja. Staat er iemand die veel dichter bij hem staat en nog niets zei? Dan geef je het door: “Marleen kent hem langer, zij eerst.” Je hoeft niet te weigeren.\n\nPast het niet, omdat je er niets van weet, zeg dan alleen: “Proost op Wim.”',
           ],
@@ -608,6 +613,7 @@ export default {
         {
           id: 'wish',
           title: 'Eén wens',
+          model: { id: 'speak.pressure.impromptu.wish', after: 0 },
           teach: [
             'Sluit af met één wens die bij het moment past. Niet drie, niet “het allerbeste”.\n\n“Wim, ik wens je kleinzoon zo’n leraar in de schuur.” Of simpeler: “Ik hoop dat ze je op je nieuwe werk ook eerst laten kijken.”\n\nEen wens kijkt vooruit en is de laatste zin. Daarna hef je je glas of je stapt terug. Geen “nou ja, dat wilde ik even zeggen”.',
           ],

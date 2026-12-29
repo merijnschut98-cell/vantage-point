@@ -23,6 +23,10 @@ export default {
     {
      "id": "inside",
      "title": "Van binnen harder dan van buiten",
+     "model": {
+      "id": "speak.pressure.visible.inside",
+      "after": 0
+     },
      "teach": [
       "Je eerste update voor het MT van een grote wasserij. Je hart bonst, je mond is droog, en je denkt: dit ziet iedereen.\n\nDat valt mee. Jij voelt je hart. Zij zien alleen wat naar buiten komt: een snelle zin, een hand die beweegt. Dat jij denkt dat ze alles zien, heet de transparantie-illusie.\n\nMinder zichtbaar is niet onzichtbaar. Soms ziet iemand het wel. Je nieuws over de lakens blijft daarmee hetzelfde."
      ],
@@ -49,6 +53,10 @@ export default {
     {
      "id": "them",
      "title": "Van jezelf naar de ander",
+     "model": {
+      "id": "speak.pressure.visible.them",
+      "after": 0
+     },
      "teach": [
       "“Hoe kom ik over?” Zolang je dat denkt, luister je met een half oor naar jezelf. Geef je hoofd een andere vraag: wat moet de ander nu van mij weten?\n\nDat heet je aandacht verleggen. Kies één persoon en maak je zin voor hem. Theo van de expeditie wil weten hoe laat zijn wagens klaarstaan. Daar heb je een antwoord op."
      ],
@@ -255,6 +263,10 @@ export default {
     {
      "id": "stand",
      "title": "Eerst staan, dan praten",
+     "model": {
+      "id": "speak.pressure.start.stand",
+      "after": 0
+     },
      "teach": [
       "Veel mensen beginnen al onderweg: ze praten tegen de kabel van de beamer. Neem liever elke keer dezelfde vaste start:\n\n1. Ga op je plek staan, met je handen leeg.\n2. Adem rustig uit.\n3. Kijk één iemand aan, het liefst iemand die vriendelijk kijkt.\n4. Zeg je eerste zin.\n\nHet duurt een paar tellen. Voor jou voelt dat lang. Voor hen begint er iemand."
      ],
@@ -513,6 +525,10 @@ export default {
     {
      "id": "choose",
      "title": "Welke past bij deze zaal?",
+     "model": {
+      "id": "speak.pressure.blank.choose",
+      "after": 0
+     },
      "teach": [
       "Kijk eerst wat je nog hebt, en dan wie er zit.\n\nJe weet je laatste punt nog: terugpakken. Dat kan overal.\nJe weet niets meer, en ze moeten zo iets beslissen: je kernzin.\nHet is al een poos stil en iedereen ziet het: je noodzin. Doen alsof kost dan meer dan één eerlijke zin.\n\nMet drie collega’s kun je ook vragen: “Waar was ik?” In een directiekamer pak je liever eerst je eigen blad."
      ],
@@ -740,6 +756,10 @@ export default {
     {
      "id": "fixed",
      "title": "Wat ligt vast, wat blijft los?",
+     "model": {
+      "id": "speak.pressure.longday.fixed",
+      "after": 0
+     },
      "teach": [
       "Drie verhalen woord voor woord leren lukt niet in een uur. Het hoeft ook niet.\n\nSchrijf per moment twee zinnen uit: je eerste, en de zin waarin je om iets vraagt. Daartussen zijn een paar woorden genoeg.\n\nLaat los wat van de ander afhangt. Antwoorden op vragen die nog niemand heeft gesteld, klinken als een band. En een praatje voor je team mag best kraken."
      ],
@@ -753,6 +773,10 @@ export default {
     {
      "id": "close",
      "title": "Zet er een punt achter",
+     "model": {
+      "id": "speak.pressure.longday.close",
+      "after": 0
+     },
      "teach": [
       "Het MT is voorbij, maar in je hoofd loopt het nog door. Had ik dat anders moeten zeggen? Straks zit je bij de klant met een half hoofd.\n\nPak een minuut en schrijf een sluitbriefje, drie regels:\n1. Wat moet ik hier nog doen?\n2. Wanneer doe ik dat?\n3. Waar begin ik dan?\n\nVouw het op, stop het weg, en lees de eerste zin van het volgende moment."
      ],
@@ -766,6 +790,10 @@ export default {
     {
      "id": "repair",
      "title": "Moet dit nu, of vanavond?",
+     "model": {
+      "id": "speak.pressure.longday.repair",
+      "after": 0
+     },
      "teach": [
       "Een slecht moment vraagt twee dingen, en die haal je makkelijk door elkaar.\n\nIets rechtzetten voor een ander kan haast hebben. Rekent er vandaag iemand met jouw foute getal, dan bel je nu: één zin, het goede getal, klaar.\n\nIets rechtzetten voor jezelf kan wachten: hoe je overkwam, wat je had willen zeggen. Doe dat vanavond of morgen. Hoe, staat in Projecten, in “Jezelf leiden”."
      ],
@@ -1030,6 +1058,10 @@ export default {
     {
      "id": "enough",
      "title": "Goed genoeg, of niet",
+     "model": {
+      "id": "speak.pressure.choice.enough",
+      "after": 0
+     },
      "teach": [
       "Voor een rondleiding, een dag of een lettertype is goed genoeg echt genoeg. Je kunt het morgen nog omdraaien.\n\nAnders is het bij geld of iemands baan. Dan kies je niet uit je hoofd. Zeg wel wanneer je kiest: “Dat wil ik eerst narekenen. Vrijdag om tien uur hoor je het.”\n\nZiet iemand gevaar, dan is er niets te kiezen: je meldt het meteen aan de ploegchef."
      ],
@@ -1224,6 +1256,10 @@ export default {
     {
      "id": "praise",
      "title": "Geen compliment voor de vraag",
+     "model": {
+      "id": "speak.pressure.holding.praise",
+      "after": 0
+     },
      "teach": [
       "“Goede vraag.” Iedereen kent die zin, en de ander weet dat je tijd koopt. Na de derde keer klinkt hij als een tic. En wie de vraag eerst goed noemt, kan de volgende vraag moeilijk anders noemen.\n\nZeg liever wat je doet: “Ik zoek even het juiste voorbeeld.” Of noem de kern. Is de vraag echt iets nieuws voor je, zeg dan waarom: “Daar had ik nog niet aan gedacht.”"
      ],
@@ -1413,6 +1449,10 @@ export default {
     {
      "id": "word",
      "title": "Eén woord kiest je kapstok",
+     "model": {
+      "id": "speak.pressure.hanger.word",
+      "after": 0
+     },
      "teach": [
       "Een kapstok is een vaste volgorde om je woorden aan op te hangen. Je kent er al een paar van Structuren. Onder druk kies je er een aan één woord in de vraag.\n\n“Waarom” vraagt om een reden: punt, reden, voorbeeld. “Hoe is het gegaan” of “sinds” vraagt om tijd: toen, nu, straks. “Wat betekent dat voor ons” vraagt om wat, dus wat, wat nu. “Of” vraagt om twee opties naast elkaar."
      ],
@@ -1426,6 +1466,10 @@ export default {
     {
      "id": "two",
      "title": "Twee die altijd meekunnen",
+     "model": {
+      "id": "speak.pressure.hanger.two",
+      "after": 0
+     },
      "teach": [
       "Zes kapstokken onthouden lukt niet als je hart bonst. Zet er twee klaar, die bijna altijd passen.\n\nToen, nu, straks: voor alles wat verandert. “Vorige maand stond het karton bij de deur, nu bij de tafels, volgende week meten we of dat scheelt.”\n\nTwee kanten: voor alles waar iemand over twijfelt. “Aan de ene kant scheelt het lopen, aan de andere kost het ruimte.” Sluit af met wat jij zou doen."
      ],
@@ -1657,6 +1701,10 @@ export default {
     {
      "id": "yours",
      "title": "Is dit jouw moment?",
+     "model": {
+      "id": "speak.pressure.impromptu.yours",
+      "after": 0
+     },
      "teach": [
       "Iemand roept je naam. Eén vraag, heel kort: heb ik hier iets te zeggen wat klopt?\n\nWas je erbij, of ken je iets wat niemand anders heeft gezien? Dan ja. Staat er iemand die veel dichter bij hem staat en nog niets zei? Dan geef je het door: “Marleen kent hem langer, zij eerst.” Je hoeft niet te weigeren.\n\nPast het niet, omdat je er niets van weet, zeg dan alleen: “Proost op Wim.”"
      ],
@@ -1683,6 +1731,10 @@ export default {
     {
      "id": "wish",
      "title": "Eén wens",
+     "model": {
+      "id": "speak.pressure.impromptu.wish",
+      "after": 0
+     },
      "teach": [
       "Sluit af met één wens die bij het moment past. Niet drie, niet “het allerbeste”.\n\n“Wim, ik wens je kleinzoon zo’n leraar in de schuur.” Of simpeler: “Ik hoop dat ze je op je nieuwe werk ook eerst laten kijken.”\n\nEen wens kijkt vooruit en is de laatste zin. Daarna hef je je glas of je stapt terug. Geen “nou ja, dat wilde ik even zeggen”."
      ],
@@ -1896,6 +1948,10 @@ export default {
     {
      "id": "check",
      "title": "Vraag of het genoeg is",
+     "model": {
+      "id": "speak.pressure.abc.check",
+      "after": 0
+     },
      "teach": [
       "Na je antwoord weet je niet of je haar vraag had. Dus vraag je het: “Is dat genoeg voor nu?” of “Helpt dat?” Dan ben je stil.\n\nZegt ze ja, dan ga je met één zin terug: “Goed, de tweede tafel dus.” Zegt ze nee, dan hoor je wat er nog ontbreekt.\n\nDit heet checken. “Snap je?” doet het niet: dat klinkt alsof jij haar overhoort."
      ],
@@ -2097,6 +2153,10 @@ export default {
     {
      "id": "back",
      "title": "Neem het daarna terug",
+     "model": {
+      "id": "speak.pressure.floor.back",
+      "after": 0
+     },
      "teach": [
       "Niels is klaar. Wacht je nu, dan gaat het gesprek zijn kant op.\n\nZeg zijn punt in een paar woorden terug, en dan waar je was: “De inkt neem ik mee. Ik was bij de tweede oorzaak.” Dat heet het woord terugnemen.\n\nGeen “zoals ik al zei” en geen “mag ik nu”. Het eerste klinkt als een verwijt, het tweede als een leerling."
      ],
@@ -2368,6 +2428,10 @@ export default {
     {
      "id": "dodge",
      "title": "Niet ontwijken",
+     "model": {
+      "id": "speak.pressure.loaded.dodge",
+      "after": 0
+     },
      "teach": [
       "Na de aanname komt er een antwoord. Ontwijken kan op drie manieren: over iets anders beginnen, een vraag terugwerpen, of alleen zeggen dat de aanname niet klopt en dan stoppen.\n\n“Zo zit het niet” is geen antwoord. “Zo zit het niet: de oude scanner blijft er tot april naast staan” wel.\n\nKlopt de aanname gewoon? Sla het rechtzetten dan over en antwoord."
      ],
@@ -2598,6 +2662,10 @@ export default {
     {
      "id": "split",
      "title": "Weten, denken, niet weten",
+     "model": {
+      "id": "speak.pressure.dontknow.split",
+      "after": 0
+     },
      "teach": [
       "Jaap, de lekexpert van het waterbedrijf, vraagt wat er in West speelt. Zet voor elke zin het label: “We zien dat de meter drie nachten meer aangeeft. Ik denk aan een lek. Waar, weet ik niet.”\n\nWeten en denken zeg je met verschillende woorden, zodat niemand ze hoeft te raden. In “Professioneel tijd kopen”, bij Projecten, zag je dat voor één vraag. Hier zit een zaal mee te luisteren."
      ],
@@ -2624,6 +2692,10 @@ export default {
     {
      "id": "trust",
      "title": "Gaat het nog om het lek?",
+     "model": {
+      "id": "speak.pressure.dontknow.trust",
+      "after": 0
+     },
      "teach": [
       "Soms is de vraag geen vraag naar een feit: “Hebben jullie dit wel goed gemeten?” Of dezelfde twijfel komt terug in andere woorden. Dan is het een vertrouwensvraag.\n\nEen getal erbij helpt dan weinig. Laat zien hoe je weet wat je weet: wie mat, waarmee, wat er mis kan zijn. En vraag hun expert mee te kijken. Neemt de vraag iets aan wat niet klopt, zeg dat rustig."
      ],
@@ -2833,6 +2905,10 @@ export default {
     {
      "id": "three",
      "title": "Drie verschillende dingen",
+     "model": {
+      "id": "speak.pressure.claim.three",
+      "after": 0
+     },
      "teach": [
       "Dagstart bij een bedrijf dat liften onderhoudt. Je zegt: “De bussen moeten ’s avonds al worden klaargezet.” Arjan haalt zijn schouders op: “Vind jij.”\n\nHij heeft gelijk. Je gaf alleen een bewering: wat jij vindt. Daar horen er twee bij.\n\nDe reden: waarom. “Dan hoeven de monteurs niet terug naar het magazijn.”\n\nHet bewijs: waaraan hij het kan zien. “Dinsdag reed er een twee keer terug voor een deurrol.”",
       "Een nee over je eigen tijd, zoals “Ik kan er geen klant bij hebben”, hoef je niet te bewijzen. Een mening over hoe anderen moeten werken wel.\n\nDe vorm om dit in dertig seconden te zeggen staat in “Dertig seconden met PREP”. Hier gaat het om wat erin zit: welke reden en welk bewijs kunnen je punt dragen."
@@ -3042,6 +3118,10 @@ export default {
     {
      "id": "nod",
      "title": "Tot hij knikt",
+     "model": {
+      "id": "speak.pressure.both.nod",
+      "after": 0
+     },
      "teach": [
       "Inpakhal van een webwinkel. Jij wilt elke tafel hetzelfde indelen. Ruben schudt zijn hoofd: “Mijn mensen pakken ’s avonds andere dingen in dan ’s ochtends.”\n\nReageer nog niet. Zeg eerst zijn kant: “Eén indeling past bij de ochtend en zit ’s avonds in de weg. Heb ik dat goed?”\n\nZegt hij nee, dan weet je nog niet waar het om gaat. Pas aan tot hij knikt. Laat motieven weg: “Jij houdt niet van verandering” is zijn kant niet."
      ],
@@ -3074,6 +3154,10 @@ export default {
     {
      "id": "weak",
      "title": "En waar wankel jij zelf?",
+     "model": {
+      "id": "speak.pressure.both.weak",
+      "after": 0
+     },
      "teach": [
       "Kijk nu met zijn ogen naar je eigen verhaal. Welk stuk staat het minst stevig: je bewering, je reden of je bewijs? Dat is je zwakke plek.\n\nVaak is het je bewijs: één ploeg gezien, één rustige dag geteld.\n\nZoek het vóór het overleg op. Meet bij, vraag na, of bedenk wat je eerlijk zegt als het ter sprake komt. Verstoppen helpt niet: de ander vindt de plek ook."
      ],
@@ -3244,6 +3328,10 @@ export default {
     {
      "id": "which",
      "title": "Toegeven of weerleggen?",
+     "model": {
+      "id": "speak.pressure.concede.which",
+      "after": 0
+     },
      "teach": [
       "Ziekenhuiskeuken. Jij wilt dat patiënten hun lunch op de dag zelf kiezen. De bezwaren komen snel.\n\nKijk per bezwaar of het waar is.\n\nWaar, en je plan kan ertegen: toegeven.\nNiet waar, en jij kunt dat laten zien: weerleggen.\nWaar, en je plan gaat eraan stuk: dan past je voorstel niet meer, en pas je het aan.\nWeet je het niet: zeg wat je gaat nakijken.\n\nToegeven om aardig te zijn telt niet."
      ],
@@ -3511,6 +3599,10 @@ export default {
     {
      "id": "bend",
      "title": "Buigen zonder krimpen",
+     "model": {
+      "id": "speak.pressure.yield.bend",
+      "after": 0
+     },
      "teach": [
       "Komt je omslagpunt in zicht, zeg het dan hardop en rechtop: “Dat verandert mijn advies.” Dan wat het veranderde, en wat je nu voorstelt.\n\nGeen lange sorry, geen “dan zat ik er helemaal naast”. Je had vooraf gezegd wat je zou overtuigen, en dat is gebeurd.\n\nEn is het niet gebeurd? Dan verander je je advies ook niet een beetje om van het gezeur af te zijn."
      ],
@@ -3531,6 +3623,10 @@ export default {
     {
      "id": "truth",
      "title": "Wat niet weg kan",
+     "model": {
+      "id": "speak.pressure.yield.truth",
+      "after": 0
+     },
      "teach": [
       "Een klant vraagt: “Haal die bevinding eruit.” Over veel kun je praten: de woorden, de plek in het rapport, de toon, wat zij er al aan doet, wat wél goed gaat.\n\nNiet over de vraag of het gebeurd is. Is het waar, dan blijft het staan, met het getal erbij.\n\nHoudt de klant vol, beslis dat dan niet alleen. Zeg dat je het met je eigen projectleider bespreekt, en doe dat."
      ],

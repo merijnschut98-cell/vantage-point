@@ -49,6 +49,7 @@ export default {
         {
           id: 'close',
           title: 'Een slot dat iets vraagt',
+          model: { id: 'speak.structure.shape.close', after: 0 },
           teach: [
             '“Nou, dat was het wel. Nog vragen?” Zo loopt een presentatie leeg. Je slot zegt wat er nu gebeurt, wie iets doet en wanneer.\n\n“Schrijf deze week op waar je vastloopt. Dinsdag kijken we samen.”\n\nWil je vragen ophalen? Doe dat vóór je slot. Dan is de laatste zin van de middag van jou.',
           ],
@@ -214,6 +215,7 @@ export default {
         {
           id: 'why',
           title: 'Laat het verband horen',
+          model: { id: 'speak.structure.bridge.why', after: 0 },
           teach: [
             '“En punt twee” mag, maar een brug met een verband zegt meer: “De dozen zijn dus gesorteerd. Alleen: hoe laat moeten ze weg?”\n\nZo houd je een rode draad: elk punt hangt aan het vorige of aan je opening.\n\nVind je geen verband tussen twee punten, kijk dan of het ene wel in dit praatje hoort.',
           ],
@@ -414,6 +416,7 @@ export default {
         {
           id: 'step',
           title: 'Vraag één volgende stap',
+          model: { id: 'speak.structure.pitch.step', after: 0 },
           teach: [
             'Tom zegt: “Interessant.” En er gebeurt niets, want je vroeg niets.\n\nVraag één volgende stap, klein genoeg om nu ja op te zeggen, met wat en wanneer: “Mag ik het twee weken op tafel drie proberen, vanaf maandag?”\n\nDe geschreven versie ken je uit Projecten, uit “Het voorstel schrijven”. Hier heb je twee minuten en geen papier.',
           ],
@@ -425,6 +428,7 @@ export default {
         {
           id: 'objection',
           title: 'Als hij tegenwerpt',
+          model: { id: 'speak.structure.pitch.objection', after: 0 },
           teach: [
             'Tom zegt: “Nog een maat? Dan moeten mijn mensen weer kiezen.” Dat is nog geen nee. Het is wat hij moet horen voor hij ja zegt.\n\nGeef hem gelijk waar het klopt, zeg wat je ermee doet en vraag je stap opnieuw: “Klopt. Daarom proberen we één extra maat, op één tafel. Mag dat?”',
           ],
@@ -580,6 +584,7 @@ export default {
         {
           id: 'stays',
           title: 'Wat blijft er staan',
+          model: { id: 'speak.structure.cut.stays', after: 0 },
           teach: [
             '“We hebben uitloop: jij krijgt drie minuten in plaats van tien.” Je had acht slides.\n\nWat blijft: je vraag, de sterkste reden en het ene getal of voorbeeld dat die reden draagt. Dat is je kernversie. Maak die vooraf, op een half kaartje, ook als niemand erom vraagt.\n\nDe achtergrond, de meting en het tweede idee gaan niet mee.',
           ],

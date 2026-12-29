@@ -45,6 +45,7 @@ export default {
         {
           id: 'start',
           title: 'Start just before the turn',
+          model: { id: 'speak.structure.turn.start', after: 0 },
           teach: [
             'Don’t start with how the project began. Start in a place and at a moment, just before something happens: “On Tuesday I was in the warehouse when a box came back.”\n\nThen the turn, and after that your point in one sentence.',
           ],
@@ -190,6 +191,7 @@ export default {
         {
           id: 'steps',
           title: 'Situation, task, action, result',
+          model: { id: 'speak.structure.star.steps', after: 'example' },
           teach: [
             '“What did you do there?” For a question like that there is STAR, four pieces in a fixed order.\n\nSituation: where you were and what was going on, in one or two sentences. Task: what you had to do. Action: what you did, step by step. Result: what was different afterwards.\n\nMost of the time goes to the action. That’s where the other person hears how you work.',
           ],
@@ -382,6 +384,7 @@ export default {
         {
           id: 'cut',
           title: 'What can go?',
+          model: { id: 'speak.structure.detail.cut', after: 0 },
           teach: [
             'Test each detail: take it out and say your point. If it stands just as well, that was a side detail.\n\nOften the one you liked most is what goes, such as everything you had to do yourself to find it out.',
           ],
@@ -600,6 +603,7 @@ export default {
         {
           id: 'ask',
           title: 'Ask permission',
+          model: { id: 'speak.structure.move.ask', after: 0 },
           teach: [
             'Ask beforehand and in private: “On Thursday I’d like to tell them about Saturday. Is that all right, with your name? No is fine too.”\n\nAlso tell him what you’re going to say. Permission for “something about Saturday” is not permission for his grumbling about someone else.\n\nIf it’s no, you don’t tell it, not even half.',
           ],
