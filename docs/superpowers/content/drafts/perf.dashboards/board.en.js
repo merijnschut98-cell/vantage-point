@@ -454,7 +454,7 @@ export default {
         model: 'I’d keep the screens, but cut what the team sees to four or five numbers, with plan against actual for today and a trend. I’d ask the team leaders what they use the paper list for and build that in. Then add what the screens lack: a place for the reason and the action next to every red, filled in by the team. Test it on one line for four weeks and ask the team leaders whether it helps.',
         rubric: [
           'Builds on the investment instead of dismissing it',
-          'Cuts the content to what the team steers on and adds reasons and actions',
+          'Cuts the content to what the team steers by and adds reasons and actions',
           'Involves the team leaders and tests on one line',
         ],
         pushback: {

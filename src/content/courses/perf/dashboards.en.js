@@ -2728,10 +2728,10 @@ export default {
      "options": [
       "The plus and minus on the variances, because the colour says enough",
       "The names by the series, because the looks are familiar",
-      "The bars from two years ago, because he does not steer on those",
+      "The bars from two years ago, because he does not steer by those",
       "The period, because everyone knows which month it is about"
      ],
-     "answer": "The bars from two years ago, because he does not steer on those",
+     "answer": "The bars from two years ago, because he does not steer by those",
      "why": "Without those bars he can take the same decision. A reader needs signs, names and period to read the number properly."
     },
     {
@@ -3631,7 +3631,7 @@ export default {
     "model": "I’d keep the screens, but cut what the team sees to four or five numbers, with plan against actual for today and a trend. I’d ask the team leaders what they use the paper list for and build that in. Then add what the screens lack: a place for the reason and the action next to every red, filled in by the team. Test it on one line for four weeks and ask the team leaders whether it helps.",
     "rubric": [
      "Builds on the investment instead of dismissing it",
-     "Cuts the content to what the team steers on and adds reasons and actions",
+     "Cuts the content to what the team steers by and adds reasons and actions",
      "Involves the team leaders and tests on one line"
     ],
     "pushback": {

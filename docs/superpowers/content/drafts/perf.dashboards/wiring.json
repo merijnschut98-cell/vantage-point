@@ -328,7 +328,7 @@
   },
   "src/content/courses/perf/dashboards.en.js": {
    "raw": 220177,
-   "gzip": 61066
+   "gzip": 61063
   },
   "src/content/courses/pictures/perf.dashboards.js": {
    "raw": 52071,
@@ -349,6 +349,6 @@
  },
  "total": {
   "raw": 579951,
-  "gzip": 157570
+  "gzip": 157567
  }
 }

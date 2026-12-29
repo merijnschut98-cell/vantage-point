@@ -533,10 +533,10 @@ export default {
           options: [
             'The plus and minus on the variances, because the colour says enough',
             'The names by the series, because the looks are familiar',
-            'The bars from two years ago, because he does not steer on those',
+            'The bars from two years ago, because he does not steer by those',
             'The period, because everyone knows which month it is about',
           ],
-          answer: 'The bars from two years ago, because he does not steer on those',
+          answer: 'The bars from two years ago, because he does not steer by those',
           why: 'Without those bars he can take the same decision. A reader needs signs, names and period to read the number properly.',
         },
         {
