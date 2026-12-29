@@ -455,7 +455,7 @@ export default {
         {
           q: 'Volgens V-Dem was India eind 2025 een electorale autocratie, en de minister van Buitenlandse Zaken noemde die indeling in 2021 hypocrisie. Wat weet je nu?',
           hint: 'Geeft een van de twee zinnen een bewijs voor de andere?',
-          options: ['Wat beide zeggen, maar niet wie van de twee gelijk heeft', 'Dat V-Dem gelijk heeft, omdat de minister geen cijfers geeft', 'Dat de indeling niet klopt, omdat het land zelf haar afwijst', 'Dat India geen verkiezingen houdt, omdat het een autocratie is'],
+          options: ['Wat beide zeggen, maar niet wie van de twee gelijk heeft', 'Dat het oordeel wellicht klopt, omdat veel experts het gaven', 'Dat de indeling niet klopt, omdat het land zelf haar afwijst', 'Dat India geen verkiezingen houdt, omdat het een autocratie is'],
           answer: 'Wat beide zeggen, maar niet wie van de twee gelijk heeft',
           why: 'Een oordeel en een antwoord zijn allebei informatie, geen bewijs. En een electorale autocratie houdt wel verkiezingen met meer partijen.',
         },
@@ -463,7 +463,7 @@ export default {
           kind: 'best',
           q: 'Aan tafel vraagt iemand of de wereld democratisch achteruitgaat. Wat is de beste samenvatting van wat onderzoekers daarover zeggen?',
           hint: 'Doe allebei de soorten meting recht.',
-          options: ['Experts zien een daling, en hun maat kijkt naar meer dan verkiezingen', 'Telbare uitslagen tonen weinig, dus de daling is van tafel', 'Experts zien een daling, telbare uitslagen weinig, en dat debat loopt', 'Experts en tellers zien hetzelfde, in andere woorden'],
+          options: ['Experts zien een daling, en hun maat kijkt naar meer dan verkiezingen', 'Telbare uitslagen tonen weinig, dus de daling lijkt vooral indruk', 'Experts zien een daling, telbare uitslagen weinig, en dat debat loopt', 'Experts en tellers zien hetzelfde, in andere woorden'],
           answer: 'Experts zien een daling, telbare uitslagen weinig, en dat debat loopt',
           close: 'Experts zien een daling, en hun maat kijkt naar meer dan verkiezingen',
           why: 'Alleen de eerste zegt wat beide kanten zien en dat het open is. Dat de expertmaat breder kijkt, klopt ook, en is het beste antwoord als iemand vraagt waarom de maten verschillen.',
@@ -541,7 +541,7 @@ export default {
         {
           q: 'Raad eens: een peiling geeft een partij 28 zetels, twee weken later 29. Wat weet je dan?',
           hint: 'Denk aan hoe precies een steekproef kan zijn.',
-          options: ['Dat de partij echt aan het winnen is', 'Dat de partij bij de verkiezing 29 zetels haalt', 'Bijna niets: het verschil kan door toeval komen', 'Dat de eerste peiling verkeerd was uitgevoerd'],
+          options: ['Dat de partij waarschijnlijk iets aan het groeien is', 'Dat de partij bij de verkiezing 29 zetels haalt', 'Bijna niets: het verschil kan door toeval komen', 'Dat de eerste peiling verkeerd was uitgevoerd'],
           answer: 'Bijna niets: het verschil kan door toeval komen',
           why: 'Een peiling vraagt maar een deel van de kiezers, dus de uitkomst schommelt. Eén zetel verschil valt meestal ruim binnen die onzekerheid.',
         },
@@ -626,7 +626,7 @@ export default {
         {
           q: 'Peiling een geeft een partij 16 zetels met een band van 14 tot 18. Peiling twee geeft 18 met een band van 16 tot 20. Wat kun je zeggen?',
           hint: 'Liggen de twee banden helemaal los van elkaar?',
-          options: ['De partij is zeker gegroeid, want 18 is meer dan 16', 'Peiling twee is beter, omdat zij een hoger getal geeft', 'De banden overlappen, dus het verschil kan toeval zijn', 'Peiling een was fout, want 16 ligt in de tweede band niet'],
+          options: ['De partij is vermoedelijk gegroeid, want de band schoof op', 'Peiling twee is beter, omdat zij een hoger getal geeft', 'De banden overlappen, dus het verschil kan toeval zijn', 'Peiling een was fout, want 16 ligt in de tweede band niet'],
           answer: 'De banden overlappen, dus het verschil kan toeval zijn',
           why: 'Beide banden bevatten 16, 17 en 18, dus een echte groei is niet aangetoond. Dat 18 hoger is dan 16 zegt zonder marge niets.',
         },

@@ -455,7 +455,7 @@ export default {
         {
           q: 'According to V-Dem India was an electoral autocracy at the end of 2025, and the minister of foreign affairs called that classification hypocrisy in 2021. What do you now know?',
           hint: 'Does either sentence prove the other?',
-          options: ['What both of them say, but not which of the two is right', 'That V-Dem is right, because the minister gives no figures', 'That the class is wrong, because the country itself rejects it', 'That India holds no elections, because it is an autocracy'],
+          options: ['What both of them say, but not which of the two is right', 'That the judgement is likely right, since many experts gave it', 'That the class is wrong, because the country itself rejects it', 'That India holds no elections, because it is an autocracy'],
           answer: 'What both of them say, but not which of the two is right',
           why: 'A judgement and a reply are both information, not proof. And an electoral autocracy does hold elections with several parties.',
         },
@@ -463,7 +463,7 @@ export default {
           kind: 'best',
           q: 'At the table someone asks whether the world is becoming less democratic. What is the best summary of what researchers say about it?',
           hint: 'Do justice to both kinds of measure.',
-          options: ['Experts see a decline, and their measure looks at more than elections', 'Countable results show little, so the decline is off the table', 'Experts see a decline, countable results little, and the debate goes on', 'Experts and counters see the same, in other words'],
+          options: ['Experts see a decline, and their measure looks at more than elections', 'Countable results show little, so the decline seems mostly a feeling', 'Experts see a decline, countable results little, and the debate goes on', 'Experts and counters see the same, in other words'],
           answer: 'Experts see a decline, countable results little, and the debate goes on',
           close: 'Experts see a decline, and their measure looks at more than elections',
           why: 'Only the first says what both sides see and that it is open. That the expert measure looks wider is true too, and is the best answer when someone asks why the measures differ.',
@@ -541,7 +541,7 @@ export default {
         {
           q: 'Have a guess: a poll gives a party 28 seats, and two weeks later 29. What do you know then?',
           hint: 'Think of how precise a sample can be.',
-          options: ['That the party is really gaining', 'That the party will take 29 seats at the election', 'Almost nothing: the gap can come from chance', 'That the first poll was carried out wrongly'],
+          options: ['That the party is probably growing a little', 'That the party will take 29 seats at the election', 'Almost nothing: the gap can come from chance', 'That the first poll was carried out wrongly'],
           answer: 'Almost nothing: the gap can come from chance',
           why: 'A poll asks only part of the voters, so the outcome wobbles. One seat of difference is usually well inside that uncertainty.',
         },
@@ -626,7 +626,7 @@ export default {
         {
           q: 'Poll one gives a party 16 seats with a band of 14 to 18. Poll two gives 18 with a band of 16 to 20. What can you say?',
           hint: 'Do the two bands lie wholly apart?',
-          options: ['The party surely grew, since 18 is more than 16', 'Poll two is better, as it gives a higher number', 'The bands overlap, so the gap may be chance', 'Poll one was wrong, as 16 is not in the second band'],
+          options: ['The party probably grew, since the band moved up', 'Poll two is better, as it gives a higher number', 'The bands overlap, so the gap may be chance', 'Poll one was wrong, as 16 is not in the second band'],
           answer: 'The bands overlap, so the gap may be chance',
           why: 'Both bands contain 16, 17 and 18, so a real gain is not shown. That 18 is higher than 16 says nothing without the margin.',
         },
