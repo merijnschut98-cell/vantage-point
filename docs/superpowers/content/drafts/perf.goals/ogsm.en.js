@@ -641,7 +641,7 @@ export default {
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'A company’s figure overview has been all green for months while customers complain more. What do you check first?',
-          options: ['Whether a red figure can be reported without being blamed', 'Whether the targets were set too low at the start', 'Whether customers now expect more than they did before', 'Whether the aim in words can be made more inspiring'],
+          options: ['Whether a red figure can be reported without being blamed', 'Whether all targets can go up ten percent next year', 'Whether customers now expect more than they did before', 'Whether the aim in words can be made more inspiring'],
           answer: 'Whether a red figure can be reported without being blamed',
           why: 'Constant green beside a worsening result suggests the figures or the reporting. Fear of blame is one possible cause to rule out.',
         },

@@ -2776,7 +2776,7 @@ export default {
      "q": "A company’s figure overview has been all green for months while customers complain more. What do you check first?",
      "options": [
       "Whether a red figure can be reported without being blamed",
-      "Whether the targets were set too low at the start",
+      "Whether all targets can go up ten percent next year",
       "Whether customers now expect more than they did before",
       "Whether the aim in words can be made more inspiring"
      ],

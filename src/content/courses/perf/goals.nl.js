@@ -2776,7 +2776,7 @@ export default {
      "q": "Op het cijferoverzicht van een bedrijf staat al maanden alles op groen, terwijl klanten vaker klagen. Wat ga je eerst na?",
      "options": [
       "Of een rood cijfer gemeld kan worden zonder verwijten",
-      "Of de doelen bij de start te laag zijn gesteld",
+      "Of alle doelen volgend jaar tien procent hoger kunnen",
       "Of klanten nu meer verwachten dan ze eerder deden",
       "Of het doel in woorden inspirerender geformuleerd kan worden"
      ],

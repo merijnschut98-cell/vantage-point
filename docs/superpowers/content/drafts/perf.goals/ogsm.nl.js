@@ -641,7 +641,7 @@ export default {
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
           q: 'Op het cijferoverzicht van een bedrijf staat al maanden alles op groen, terwijl klanten vaker klagen. Wat ga je eerst na?',
-          options: ['Of een rood cijfer gemeld kan worden zonder verwijten', 'Of de doelen bij de start te laag zijn gesteld', 'Of klanten nu meer verwachten dan ze eerder deden', 'Of het doel in woorden inspirerender geformuleerd kan worden'],
+          options: ['Of een rood cijfer gemeld kan worden zonder verwijten', 'Of alle doelen volgend jaar tien procent hoger kunnen', 'Of klanten nu meer verwachten dan ze eerder deden', 'Of het doel in woorden inspirerender geformuleerd kan worden'],
           answer: 'Of een rood cijfer gemeld kan worden zonder verwijten',
           why: 'Altijd groen naast een slechter resultaat wijst op de cijfers of de rapportage. Angst voor verwijten is een mogelijke oorzaak om uit te sluiten.',
         },
