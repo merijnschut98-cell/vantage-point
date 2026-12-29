@@ -2384,12 +2384,12 @@ export default {
           why: 'A vote against by a permanent member blocks, however large the majority. A vote against by another member does not block. Without nine votes in favour nothing passes.',
         },
         {
-          q: 'According to NATO, which sentences about its Article 5 are right? Choose all the right answers.',
+          q: 'NATO’s Article 5 is about help when a member is attacked. Which sentences are right, according to NATO itself? Choose all the right answers.',
           kind: 'all',
-          hint: 'Go through who must, what it may be and how often it has happened.',
-          options: ['A veto can stop the help', 'Each member chooses what action is needed', 'Each member must help the one attacked', 'Each member then has to fight too', 'An attack on one is an attack on all', 'The help can also be without weapons'],
+          hint: 'Go through who must help, what the help may be, and who decides on that.',
+          options: ['One member can forbid the help with a veto', 'Each member chooses what action is needed', 'Each member must help the one attacked', 'Each member then has to fight too', 'An attack on one is an attack on all', 'The help can also be without weapons'],
           answers: ['Each member must help the one attacked', 'Each member chooses what action is needed', 'The help can also be without weapons', 'An attack on one is an attack on all'],
-          why: 'Help is a duty, and each country chooses the form: fighting is not required. NATO has no veto by that name.',
+          why: 'Each country must help and chooses how, so it does not have to fight. A joint NATO decision needs everyone to agree, but no member can forbid another to help.',
         },
         {
           q: 'At the table you hear four sentences about NATO (as of December 2026). Which one is a fixed rule and not a forecast?',

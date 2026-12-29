@@ -2386,12 +2386,12 @@ export default {
           why: 'Een tegenstem van een permanent lid blokkeert, hoe groot de meerderheid ook is. Een tegenstem van een ander lid blokkeert niet. Zonder negen stemmen voor gaat niets door.',
         },
         {
-          q: 'Welke zinnen over artikel 5 van de NAVO kloppen, volgens de NAVO zelf? Kies alle juiste antwoorden.',
+          q: 'Artikel 5 van de NAVO gaat over hulp als een lid wordt aangevallen. Welke zinnen kloppen, volgens de NAVO zelf? Kies alle juiste antwoorden.',
           kind: 'all',
-          hint: 'Loop na: wie moet, wat mag het zijn en hoe vaak is het gebeurd.',
-          options: ['Een veto kan de hulp stoppen', 'Elk lid kiest zelf welke actie nodig is', 'Elk lid moet de aangevallene helpen', 'Elk lid moet dan militair meevechten', 'Een aanval op één is een aanval op allen', 'De hulp kan ook zonder wapens zijn'],
+          hint: 'Loop na: wie moet helpen, wat mag de hulp zijn, en wie beslist daarover?',
+          options: ['Eén lid kan de hulp met een veto verbieden', 'Elk lid kiest zelf welke actie nodig is', 'Elk lid moet de aangevallene helpen', 'Elk lid moet dan militair meevechten', 'Een aanval op één is een aanval op allen', 'De hulp kan ook zonder wapens zijn'],
           answers: ['Elk lid moet de aangevallene helpen', 'Elk lid kiest zelf welke actie nodig is', 'De hulp kan ook zonder wapens zijn', 'Een aanval op één is een aanval op allen'],
-          why: 'Helpen moet, de vorm kiest elk land: meevechten is niet verplicht. Een veto met die naam kent de NAVO niet.',
+          why: 'Elk land moet helpen en kiest zelf hoe, dus meevechten hoeft niet. Een gezamenlijk NAVO-besluit vraagt instemming van iedereen, maar geen lid kan een ander verbieden om te helpen.',
         },
         {
           q: 'Aan tafel hoor je vier zinnen over de NAVO (stand december 2026). Welke is een vaste regel en geen voorspelling?',
