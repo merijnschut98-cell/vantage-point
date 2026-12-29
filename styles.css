@@ -1091,7 +1091,7 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
   .welcome-slide .brand-mark { width: 52px; height: 52px; }
   .welcome-slide .welcome-count { margin-top: 8px; }
   .welcome-list { margin-top: 8px; }
-  .welcome-list li { padding: 2px 0; }
+  .welcome-list li { padding: 0; }
 }
 .mastery + .mastery::before, .pill + .mastery::before, .mastery + .muted::before, .pill + .muted::before { content: '· '; color: var(--muted); }
 
