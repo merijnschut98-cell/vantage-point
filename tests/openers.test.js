@@ -4,14 +4,15 @@ import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { spawnSync } from 'node:child_process';
-import { MODULES, SUBJECTS, loadModule } from '../src/content/courses/index.js';
+import { MODULES, ALL_SUBJECTS as SUBJECTS, loadModule } from '../src/content/courses/index.js';
 import { checkOpeners, openerKey, openerSentences, OPENER_MAX_CHARS, OPENER_LEVEL_WORDS } from '../src/content/courses/validate.js';
 import engOpeners from '../src/content/courses/openers.eng.js';
 import pmOpeners from '../src/content/courses/openers.pm.js';
 import speakOpeners from '../src/content/courses/openers.speak.js';
 import perfOpeners from '../src/content/courses/openers.perf.js';
+import worldOpeners from '../src/content/courses/openers.world.js';
 
-const OPENERS = { eng: engOpeners, pm: pmOpeners, speak: speakOpeners, perf: perfOpeners };
+const OPENERS = { eng: engOpeners, pm: pmOpeners, speak: speakOpeners, perf: perfOpeners, world: worldOpeners };
 const mods = (subject) => MODULES.filter((m) => m.subject === subject);
 const topicsOf = (subject) => mods(subject).flatMap((m) => (m.topics || []).map((t) => ({ m, t, key: openerKey(m.id, t.id) })));
 
@@ -104,8 +105,8 @@ for (const subject of SUBJECTS) {
     }
   });
 
-  test(`${subject}: no numbers from the lessons, only names such as N-1, SF6, A3, 8D, 3D, 5 whys or ISA-95`, () => {
-    const names = /\b(?:N-1|SF6|A3|8D|3D|ISA-95)\b|5 whys/g;
+  test(`${subject}: no numbers from the lessons, only names such as N-1, SF6, CO2, A3, 8D, 3D, 5 whys, Article 5 or ISA-95`, () => {
+    const names = /\b(?:N-1|SF6|CO2|A3|8D|3D|ISA-95)\b|5 whys|artikel 5|Article 5/g;
     for (const [key, levels] of Object.entries(OPENERS[subject])) {
       for (const level of [2, 3, 4]) for (const lang of ['nl', 'en']) {
         assert.ok(!/\d/.test(levels[level][lang].replace(names, '')), `${key} ${level} ${lang}: has a number`);

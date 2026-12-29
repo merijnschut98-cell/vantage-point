@@ -10,7 +10,7 @@ const reload = (s) => { const b = mem(); save(b, s); return load(b); };
 const A = 'nl|pm.perform.tree#r2>nl|perf.kpis.tree#r2', B = 'en|pm.perform.tree#r0>en|perf.kpis.tree#r3';
 
 test('perf state: record, ledger and title survive a load by shape', () => {
-  assert.deepEqual(Object.keys(load(mem()).courses), ['eng', 'pm', 'speak', 'perf']);
+  assert.deepEqual(Object.keys(load(mem()).courses), ['eng', 'pm', 'speak', 'perf', 'world']);
   assert.equal('folded' in load(mem()).courses.perf, false);
   assert.equal('title' in load(mem()).courses.eng, false);
   const many = Object.fromEntries(Array.from({ length: 300 }, (_, i) => [`nl|pm.perform.x${i}#r0>nl|perf.zzz.x${i}#r0`, '2027-01-20|3']));
@@ -37,7 +37,7 @@ test('perf state: record, ledger and title survive a load by shape', () => {
 });
 
 test('perf state: a perf title is stored in both places with one ts', () => {
-  assert.deepEqual(SUBJECTS_TITLED, ['eng', 'pm', 'speak', 'perf']);
+  assert.deepEqual(SUBJECTS_TITLED, ['eng', 'pm', 'speak', 'perf', 'world']);
   const mods = [{ id: 'perf.kpis', subject: 'perf', track: 'direction', level: 1, title: { en: 'x', nl: 'x' }, blurb: { en: 'x', nl: 'x' },
     lessons: ['perf.kpis.tree', 'perf.kpis.steer'], questions: { 'perf.kpis.tree': 4, 'perf.kpis.steer': 4 } }];
   const start = reload({ ...defaultState(), courses: { ...defaultState().courses, perf: { lessons: { 'perf.kpis.tree': { passed: 5 } }, sessions: [], plans: [], prepped: [] } } });

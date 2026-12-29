@@ -89,6 +89,8 @@ export function createRecordings(adapter) {
   const store = {
     available: !!adapter,
     list: safe(async () => (await adapter.allMeta()).sort(newestFirst), []),
+    // As list, but null when it cannot be read: a clean-up must not take that for "nothing here".
+    read: safe(() => adapter.allMeta(), null),
     get: safe((id) => adapter.getMeta(id), null),
     audio: safe(async (id) => (await adapter.getAudio(id)) || null, null),
     // Meta and audio, then trim to the newest KEEP.

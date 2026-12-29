@@ -7,6 +7,7 @@ import {
   clampScene, beatStarts, beatIndexAt, holdLimit, parseParams, fmtClock, ease, span, searchOf, stageU,
 } from '../films/_kit/timeline.mjs';
 import { parseFilmRef, filmSrc, filmMessage, filmBridge, mutedPref, loadFilm } from '../src/ui/film.js';
+import { hashesOf } from '../src/core/framecsp.js';
 
 test('reading pace: a scene lasts at least words / 2.5 + 2 seconds', () => {
   assert.equal(wordsOf('  De snijsnelheid is  hoe snel '), 5);
@@ -980,6 +981,36 @@ test('loadFilm: the page is fetched (the service worker answers offline) and han
   const offline = {};
   assert.equal(await loadFilm(offline, 'a', async () => { throw new TypeError('Failed to fetch'); }), false);
   assert.equal('srcdoc' in offline, false);
+});
+
+// Task 9 of the security plan: a page whose scripts the policy does not list is fetched once more, and if it is
+// still not listed it never reaches the frame.
+const LISTED = '<script>ok()</script>';
+const UNLISTED = '<script>ok()</script><script>extra()</script>';
+async function underPolicy(answers, run) {
+  const hashes = (await hashesOf(LISTED)).map((x) => `'${x}'`).join(' ');
+  const before = globalThis.document;
+  globalThis.document = { querySelector: () => ({ getAttribute: () => `script-src 'self' ${hashes}` }) };
+  const seen = { fetches: 0, waited: [], writes: 0, shown: undefined };
+  const frame = { get srcdoc() { return seen.shown; }, set srcdoc(v) { seen.writes += 1; seen.shown = v; } };
+  const fetchFn = async () => { const body = answers[seen.fetches]; seen.fetches += 1; return { ok: true, text: async () => body }; };
+  const wait = async (ms) => { seen.waited.push(ms); };
+  try { return { ...seen, result: await run(frame, fetchFn, wait), after: seen }; } finally { globalThis.document = before; }
+}
+
+test('loadFilm: a page out of step is fetched once more and then shown', async () => {
+  const { result, after } = await underPolicy([UNLISTED, LISTED], (frame, fetchFn, wait) => loadFilm(frame, 'a.html', fetchFn, wait));
+  assert.equal(result, true);
+  assert.equal(after.shown, LISTED);
+  assert.deepEqual(after.waited, [1500]);
+  assert.equal(after.fetches, 2);
+});
+
+test('loadFilm: a page still out of step is never put in the frame', async () => {
+  const { result, after } = await underPolicy([UNLISTED, UNLISTED], (frame, fetchFn, wait) => loadFilm(frame, 'a.html', fetchFn, wait));
+  assert.equal(result, false);
+  assert.equal(after.writes, 0);
+  assert.equal(after.fetches, 2);
 });
 
 test('the bridge accepts only well-formed messages from its own frame', () => {

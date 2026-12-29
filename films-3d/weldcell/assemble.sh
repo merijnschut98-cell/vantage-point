@@ -9,8 +9,9 @@
 # Writes films-out/films-3d/eng.joining.weldcell/<lang>.mp4
 # It refuses to encode while a frame is missing or empty, and names the first missing ones.
 #
-# Encoding: CRF 20, preset slow, no "-tune animation" (the flat film uses CRF 34 with that tune: flat colour compresses
-# well; grain, haze and soft shadows do not, and at CRF 34 they band and smear). FILM_CRF overrides it.
+# Encoding: CRF 28, preset slow, no "-tune animation" (the flat film uses CRF 34 with that tune: flat colour compresses
+# well; grain, haze and soft shadows do not, and at CRF 34 they band and smear). EN measured: CRF 20 61 MB, CRF 28
+# 20 MB, no visible difference on a phone. FILM_CRF overrides it (keep a CRF 20 master before deleting frames).
 set -euo pipefail
 LANG_="${1:?usage: assemble.sh en|nl}"
 ID=eng.joining.weldcell
@@ -20,7 +21,7 @@ FRAMES="$DIR/$LANG_/frames"
 WAV="$ROOT/films-out/$ID/$LANG_.wav"
 TIMING="$ROOT/films-out/$ID/$LANG_.timing.json"
 OUT="$DIR/$LANG_.mp4"
-CRF="${FILM_CRF:-20}"
+CRF="${FILM_CRF:-28}"
 [ -f "$WAV" ] && [ -f "$TIMING" ] || { echo "missing $WAV or $TIMING: run  node films/_kit/narrate.mjs $ID --lang $LANG_ --local  first" >&2; exit 1; }
 N=$(node -e "const a=JSON.parse(require('fs').readFileSync(process.argv[1],'utf8')).atl; console.log(Math.ceil(a.total*30))" "$TIMING")
 missing=$(node -e "

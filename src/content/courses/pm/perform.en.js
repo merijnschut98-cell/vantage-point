@@ -7,10 +7,10 @@ export default {
       title: 'SMART goals and their limits',
       pre: [
         {
-          q: 'Which of these goals meets all the SMART criteria?',
-          options: ['Improve quality on press line 2 this year, together with the whole team', 'Make press line 2 the best line in the group by the end of the year', 'Cut scrap on press line 2 from 4% to 3% by 30 June; owner: line leader', 'Reduce scrap on press line 2 as much as possible, starting this month'],
-          answer: 'Cut scrap on press line 2 from 4% to 3% by 30 June; owner: line leader',
-          why: 'It names what, how much, who and by when. The others miss a number, an owner or a date.',
+          q: 'With SMART you write a goal so that you can check later exactly whether it worked. Which of these goals is SMART?',
+          options: ['Improve quality on press line 2 this year, together with the whole team', 'Make press line 2 the best line in the group by the end of the year', 'The line leader cuts scrap on press line 2 from 4% to 3% by 30 June', 'Reduce scrap on press line 2 as much as possible, starting this month'],
+          answer: 'The line leader cuts scrap on press line 2 from 4% to 3% by 30 June',
+          why: 'On 30 June you can check whether it worked, and you know who is working on it. With “improve”, “reduce as far as possible” and “the best line” you can keep arguing afterwards whether the goal was met, because there is no number.',
         },
       ],
       teach: [
@@ -27,16 +27,16 @@ export default {
       said: 'What you hear in projects: “That’s SMART, fine. But how are we going to get there?”',
       recall: [
         {
-          q: 'In Doran’s original 1981 version, what does the A in SMART stand for?',
+          q: 'In SMART the A now often stands for “achievable”. Doran, who came up with SMART in 1981, meant something else. He wanted to prevent a goal from being left undone because nobody feels responsible. What did his A stand for?',
           options: ['Achievable: it can be reached with effort', 'Agreed: the team has signed off on it', 'Ambitious: it stretches the team a little', 'Assignable: someone is named to do it'],
           answer: 'Assignable: someone is named to do it',
-          why: 'Doran wrote Assignable. Achievable came in later versions.',
+          why: 'If there is a name next to a goal, everyone knows who will work on it. “Achievable” and “ambitious” are about how hard it is, and even a goal the team agrees with can be left undone. Those meanings came later.',
         },
         {
-          q: 'What is the main limit of SMART?',
-          options: ['It doesn’t work for goals that can’t be expressed in money or hours', 'It can’t be used for goals that last less than a full year', 'It checks the form of a goal, not whether it is the right goal', 'It needs software to track the progress of a goal'],
-          answer: 'It checks the form of a goal, not whether it is the right goal',
-          why: 'A goal can be perfectly SMART and still push the wrong thing.',
+          q: 'A factory writes down: “Line 3 makes 10% more parts by 1 July, and the team leader arranges it.” That goal is SMART: clear, measurable and with a name and a date. What do you still need to check?',
+          options: ['Whether the goal is also written in money or hours', 'Whether the goal runs long enough, such as a full year', 'Whether the factory can sell those extra parts', 'Whether there is software to count the parts on line 3'],
+          answer: 'Whether the factory can sell those extra parts',
+          why: 'SMART looks at how you write a goal, not at whether it is any use to you. If nobody wants to buy those extra parts, they sit in the warehouse and cost money. So first ask why you want something, and make it SMART afterwards. “10% more complaints by 1 July” is perfectly SMART too.',
         },
         {
           q: 'Scrap on a press line is 4.0% of parts made. The target is 3.0% by the end of June. The line makes 50,000 parts a month. How many fewer scrapped parts per month does reaching the target mean?',
@@ -47,10 +47,10 @@ export default {
           why: '4.0% − 3.0% = 1 percentage point; 1% × 50,000 = 500 fewer scrapped parts per month.',
         },
         {
-          q: 'Which addition turns a SMART target into a plan?',
-          options: ['A second deadline halfway through the period', 'A stricter rule about who owns the target', 'The first actions that will move the number', 'A higher number, so the team really stretches'],
+          q: 'A team has a SMART target: scrap from 4% to 2% by 1 July. Everyone nods, but nothing changes. What is still missing?',
+          options: ['A second deadline halfway through the period', 'A stricter rule about who owns the target', 'The first actions that will move the number', 'A sharper number, so the team really stretches'],
           answer: 'The first actions that will move the number',
-          why: 'A target says where; the actions say how. Without them, it is a wish with a date.',
+          why: 'A target says where you want to end up, but not what will be different on Monday. Without actions, everyone just carries on and the same number comes out. A sharper number or an extra deadline adds pressure, but still doesn’t say how to do it.',
         },
       ],
       situation: {
@@ -77,7 +77,7 @@ export default {
       },
       sayIt: 'Explain in 60 seconds what SMART checks and what it doesn’t, with one goal from a production floor.',
       terms: [
-        { term: 'SMART', def: 'Doran’s 1981 criteria for writing a goal: specific, measurable, assignable, realistic and time-related.' },
+        { term: 'SMART', def: 'Doran’s five criteria (1981) for a well-written goal: it is clear, you can measure it, someone owns it, it can be reached and it has a date.' },
         { term: 'Assignable', def: 'The A in Doran’s original SMART: a named person is responsible for the goal.' },
         { term: 'Goal', def: 'What you want to achieve and why, such as fewer customer complaints.' },
         { term: 'Target', def: 'The level of a KPI you aim for by a set date, often shown as the green line on a board.' },
@@ -89,10 +89,10 @@ export default {
       title: 'Targets people believe',
       pre: [
         {
-          q: 'According to goal-setting research, which kind of target usually leads to the best performance?',
-          options: ['“Do your best”, so nobody feels limited by a number', 'An easy target, so everyone succeeds and stays motivated', 'A specific, challenging target that people accept', 'A target set as high as possible, to stretch people'],
-          answer: 'A specific, challenging target that people accept',
-          why: 'Locke and Latham found that specific, difficult goals beat vague ones, as long as people accept them and get feedback.',
+          q: 'A team finishes 78% of its jobs on time. The team leader wants it to go better and is looking for a target. Which target usually works best, according to research?',
+          options: ['“Do your best”, because a number puts people under pressure', '79%, because they will surely make it and that builds trust', '85%: hard but feasible, and the team stands behind it', '99%, because the higher the target, the harder people work'],
+          answer: '85%: hard but feasible, and the team stands behind it',
+          why: 'With “do your best” nobody knows when it is good enough, and you reach 79% without changing anything. At 99% people often give up, because it feels out of reach. A clear and difficult target that the team supports makes people look for what can be better.',
         },
       ],
       teach: [
@@ -104,21 +104,21 @@ export default {
       ],
       example: {
         kind: 'worked',
-        text: 'A parts manufacturer. Scrap (parts thrown away because they are out of spec) on one machining cell, in % of parts made, over the last eight weeks: 4.1, 3.6, 5.2, 3.9, 4.4, 3.3, 4.8, 3.7. The average is about 4.1%. Nothing in the process has changed yet. Management wants a target of 1% from next month.\n\nStep 1: compare with the data. 1% is far below any week ever seen, and nothing in the method has changed, so nobody will believe it.\n\nStep 2: propose a first target close to the best weeks (3.3 and 3.6): a range of 3.0 to 4.0%, aiming for 3.5, reviewed after eight weeks. A week above 5% is the trigger to look into it.\n\nStep 3: keep the ambition visible. Root-cause work on the biggest defect (finding what really causes it) is what could make 1% realistic later. Say that out loud.',
+        text: 'A parts manufacturer. Scrap (parts thrown away because they are out of spec) on one machining cell, in % of parts made, over the last eight weeks: 4.1, 3.6, 5.2, 3.9, 4.4, 3.3, 4.8, 3.7. The average is about 4.1%. Management wants a target of 1% from next month.\n\nStep 1: compare with the data. 1% is far below any week ever seen, so nobody will believe it.\n\nStep 2: find out what was different in the best weeks (3.3 and 3.6). The tool was replaced on time then. Do that every week from now on, with a first target of 3.0 to 4.0%, aiming for 3.5. Look again after eight weeks. A week above 5% is the trigger to look into it.\n\nStep 3: keep the ambition visible. Finding the cause of the biggest defect could make 1% realistic later.',
       },
       said: 'What you hear in projects: “Your best weeks were at 86. What would we need to change to make that a normal week?”',
       recall: [
         {
-          q: 'According to Locke and Latham, a difficult target improves performance only when three things are in place. Which three?',
-          options: ['A big bonus, a tight deadline and a clear goal', 'Acceptance, ability and feedback on progress', 'Approval from HR, the works council and the board for the target', 'A range, a trigger and an owner'],
-          answer: 'Acceptance, ability and feedback on progress',
-          why: 'Without acceptance people don’t try, without skills they can’t, and without feedback they don’t know where they stand.',
+          q: 'You give a team a difficult target. According to the researchers Locke and Latham, people only work better because of it when three things are in place. Which three?',
+          options: ['There is a big bonus, a tight deadline and a clear goal', 'They support it, are able to do it and see how far they are', 'HR, the works council and the board have approved it', 'There is a range, a trigger for action and an owner'],
+          answer: 'They support it, are able to do it and see how far they are',
+          why: 'If they do not want it, they will not try. If they are not able to, trying does not help. And if they cannot see how it is going, they do not know whether to change anything. A bonus or signature solves none of those three.',
         },
         {
-          q: 'Why use a target range instead of a single point?',
+          q: 'You agree a target with a team: 83 to 87% of the jobs on time each week. Why is a range like this more useful than exactly 85%?',
           options: ['So normal variation isn’t read as failure or success', 'Because a range is easier to reach than a single point', 'So the team can choose its own number inside it from week to week', 'Because a single point can’t be measured precisely enough'],
           answer: 'So normal variation isn’t read as failure or success',
-          why: 'Results vary. A range shows when a change is real and worth acting on.',
+          why: 'A week of 84% and a week of 86% may have been worked equally well. With a single target of 85% one week is then wrong and the other right. With a range you react only when the number really falls outside it.',
         },
         {
           q: 'A team’s on-time completion (the share of its jobs finished by the planned date) over its last 10 weeks was, week by week: 78, 81, 84, 79, 86, 80, 83, 85, 82 and 82%. What is the average over those 10 weeks, in %?',
@@ -129,10 +129,10 @@ export default {
           why: 'The ten values add up to 820; 820 / 10 = 82%.',
         },
         {
-          q: 'A team’s weekly on-time completion ranged from 78% to 86% over the last 10 weeks, with an average of 82%. Nothing in their way of working changes next quarter. Which target for next quarter is the most defensible?',
+          q: 'Over the last ten weeks a team finished 78 to 86% of its work on time, 82% on average. In the best weeks the material was ready a day early. The team will now do that each week. Which target for next quarter can you defend best?',
           options: ['95%', 'Between 83 and 87%, aiming for 85%', '“Do your best”', 'Equal to the current average, 82%'],
           answer: 'Between 83 and 87%, aiming for 85%',
-          why: 'It is near the best weeks they already achieved, so it is a stretch people can believe. 95% needs a changed method, 82% asks for no improvement, and “do your best” is not specific.',
+          why: 'The team will work each week as it did in its best weeks, so 85% is believable. Without that change it would simply be about 82% again. 95% has never been reached, not even with the material on time. And with “do your best” nobody knows when it is good enough.',
         },
       ],
       situation: {
@@ -172,10 +172,10 @@ export default {
       title: 'Hoshin kanri and catchball',
       pre: [
         {
-          q: 'In hoshin kanri, what is catchball?',
-          options: ['An annual meeting where management presents the objectives', 'Scoring departments against their targets on a monthly basis', 'Splitting the plant’s target equally over the departments', 'Passing draft targets up and down until both levels agree'],
-          answer: 'Passing draft targets up and down until both levels agree',
-          why: 'The draft goes down, the level below answers with what it can do and what it needs, and the draft goes up again.',
+          q: 'A plant divides its yearly objectives over the departments with a Japanese method, hoshin kanri. A fixed step in it is called “catchball”, after throwing a ball back and forth. What happens in that step?',
+          options: ['Management presents the objectives at a yearly meeting', 'The departments are scored on their targets on a monthly basis', 'The plant’s target is divided equally over the departments', 'A proposal goes back and forth until management and department agree'],
+          answer: 'A proposal goes back and forth until management and department agree',
+          why: 'Management makes a proposal, and the department says what it can do and what it needs for that. Then it goes back to management. That way you hear early that a target is impossible. If you only present or divide, you notice when it goes wrong.',
         },
       ],
       teach: [
@@ -194,7 +194,7 @@ export default {
       said: 'What you hear in projects: “That’s the target. Now tell me by what means you’ll get there.”',
       recall: [
         {
-          q: 'A plant’s cost of poor quality (scrap, rework and complaints) is €2.5 million a year. The group asks for 20% less. After catchball, three departments commit to savings of €220,000, €150,000 and €80,000. How much of the requested saving is still uncovered, in thousands of euros?',
+          q: 'A plant loses €2.5 million a year on scrap, rework and complaints, and the group wants that 20% lower. Three departments commit to savings of €220,000, €150,000 and €80,000. How many thousands of euros are still uncovered?',
           number: 50,
           tolerance: 0.5,
           unit: 'thousand euros',
@@ -202,22 +202,22 @@ export default {
           why: '20% × €2,500,000 = €500,000 requested; 220 + 150 + 80 = €450,000 committed; €50,000 still uncovered.',
         },
         {
-          q: 'What sets a breakthrough objective in the annual plan apart from daily management at the board?',
-          options: ['It is owned by the plant manager rather than by the team leaders', 'It is measured in money, while daily management uses quantities', 'It needs a new way of working, not only keeping to standard', 'It is reviewed daily at the tier 1 board rather than monthly'],
-          answer: 'It needs a new way of working, not only keeping to standard',
-          why: 'Daily management keeps the normal work at its standard; a breakthrough needs the method itself to change.',
+          q: 'A factory picks one breakthrough objective for this year: deliver orders in 5 days instead of 15. The team also discusses the normal work at the board each morning. What is different about the breakthrough objective?',
+          options: ['The plant manager is in charge of it, not the team leaders', 'It is measured in money, the normal work in quantities', 'The team really has to start working differently for it', 'It is discussed daily, the normal work once a month'],
+          answer: 'The team really has to start working differently for it',
+          why: 'Fifteen days don’t become five by doing the same work a bit better. For that you have to work in smaller batches, for example, and that takes time and people. At the board you do something else: there you fix what deviates, so the normal work keeps going well.',
         },
         {
-          q: 'A department says in catchball that a target can’t be reached with its current people. What is the best response?',
-          options: ['Keep the target; catchball is there to inform the level below', 'Lower the target quietly so the department stays motivated', 'Report the department head to the plant manager for resisting the plan', 'Treat it as information: find the means or adjust the target openly'],
-          answer: 'Treat it as information: find the means or adjust the target openly',
-          why: 'Catchball exists to surface exactly this. Either the means change or the target does, visibly.',
+          q: 'The plant manager discusses the annual targets back and forth with the departments. One department says a target cannot be reached with its current people. What is the best response?',
+          options: ['Keep the target, as it belongs to the target of the plant', 'Divide the shortfall over the other departments', 'Have the department try it for a quarter first', 'Look together: more means, or a different target after all'],
+          answer: 'Look together: more means, or a different target after all',
+          why: 'This back and forth (catchball) is there to hear this now, and not in December. So something changes: the means or the target, and people can see it. Trying for a quarter first sounds reasonable, but the department has already said it cannot be done with these people.',
         },
         {
           q: 'A plant has fifteen breakthrough objectives for next year. What is the most likely result?',
           options: ['The departments find an objective they feel responsible for', 'Attention spreads so thin that few of them really change', 'The plant improves faster because more topics are covered', 'The X-matrix becomes the main report for the group board'],
           answer: 'Attention spreads so thin that few of them really change',
-          why: 'Breakthroughs need people and attention. Fifteen at once usually means none get enough.',
+          why: 'A breakthrough takes people, time and attention from the leaders. With fifteen at once each goal gets a little, and at the end of the year you have started everything and finished nothing. Better to pick a few.',
         },
       ],
       situation: {
@@ -256,10 +256,10 @@ export default {
       title: 'Targets and variation: Deming’s challenge',
       pre: [
         {
-          q: 'One of W. Edwards Deming’s 14 points for management is about numerical goals. What does it say?',
-          options: ['Set any numerical goal at least ten percent above last year', 'Eliminate numerical quotas and goals; substitute leadership', 'Link any numerical goal to a bonus for the person who owns it', 'Review numerical goals daily instead of monthly'],
-          answer: 'Eliminate numerical quotas and goals; substitute leadership',
-          why: 'Point 11 calls for removing work quotas and management by objective and by numbers, and replacing them with leadership.',
+          q: 'A supervisor gives his operators a target: 2 percent scrap at most. It has been around 4 percent for a year, in all shifts, because of play in an old machine. What would quality thinker Deming have advised him?',
+          options: ['“Set the target at 3 percent, then it is achievable.”', '“Take the target away and have the machine repaired.”', '“Link the target to a bonus, then it comes alive.”', '“Discuss the target daily, then it will drop by itself.”'],
+          answer: '“Take the target away and have the machine repaired.”',
+          why: 'The operators can do nothing about the play, so a target only adds pressure. Then people start to rush or shift the figures. A more achievable target does not change the machine either. Deming kept asking: by what method? In his 14 points he wanted to abolish numerical targets on the floor.',
         },
       ],
       teach: [
@@ -278,10 +278,10 @@ export default {
       said: 'What you hear in projects: “Fine, ninety percent. By what method?”',
       recall: [
         {
-          q: 'Under pressure to meet a target, people can respond in three ways, according to Brian Joiner. Which one actually helps?',
-          options: ['Distorting the system, for example by shifting work out of the period', 'Distorting the data, for example by redefining what counts', 'Working harder within the same system and the same method', 'Improving the system itself'],
-          answer: 'Improving the system itself',
-          why: 'Distorting the system or the data moves the number, not the result. Working harder inside the same system rarely lasts.',
+          q: 'A team delivers 85% of the orders on time; the target is 95%. With most late orders the material reached the machine too late. What will still get customers their orders on time more often in three months?',
+          options: ['Put on an extra shift until the late orders are gone', 'Keep giving priority to the orders that are nearly late', 'Fine the suppliers when they deliver late', 'Start an order once its material is lying ready'],
+          answer: 'Start an order once its material is lying ready',
+          why: 'This takes away what makes orders stand still, and it still works in three months. An extra shift helps to clear a backlog, but after that it comes back. Giving priority makes other orders late. And whether it goes wrong at the supplier or in your own warehouse, you do not know yet.',
         },
         {
           q: 'Monthly on-time delivery is stable: it varies around 88% with no trend and no change in method. The target is set at exactly 88%. Over the next 12 months, about how many months do you expect below the target?',
@@ -292,16 +292,17 @@ export default {
           why: 'In a stable process about half the values fall below the average: half of 12 is about 6 months.',
         },
         {
-          q: 'What did Ordóñez and colleagues argue in “Goals gone wild” (2009)?',
-          options: ['Goals belong at team level, not with individuals', 'Specific goals did worse than “do your best” in the studies they discussed', 'Goals should be linked to an individual bonus', 'Goal setting has side effects, like narrow focus and cheating'],
-          answer: 'Goal setting has side effects, like narrow focus and cheating',
-          why: 'They argued the harm of goals had been underplayed. Locke and Latham disputed how big it is.',
+          lintOk: 'De opties zijn vier dingen om na te kijken; 500 en 510 komen uit de vraag, een extra vakwoord maakt ze niet duidelijker',
+          q: 'A warehouse gets one goal: pack 500 orders a day. After a month it manages 510. Researcher Lisa Ordóñez warns that such a goal can also do harm. So what do you check?',
+          options: ['Whether 500 is still high enough for this team', 'Whether the team expects a reward for reaching 510', 'Whether the shifts find the goal equally important', 'Whether more wrongly packed orders are coming back'],
+          answer: 'Whether more wrongly packed orders are coming back',
+          why: 'With one number in mind people watch less for what is not counted, such as mistakes. Sometimes they even cheat with the count. A higher goal seems logical after 510, but first you must know where that gain comes from. Put a second figure next to it, such as the number of mistakes.',
         },
         {
-          q: 'When do specific, hard targets most likely help rather than hurt?',
-          options: ['When the most senior manager announces them in person', 'When the result is mostly set by the system around people', 'When a person’s bonus is linked to the target', 'When people control the means and the method is known'],
-          answer: 'When people control the means and the method is known',
-          why: 'Then effort can turn into results. If the system sets the result, pressure mostly produces distortion.',
+          q: 'A director wants to give one team a hard, precise target, to see whether that works. He chooses from four teams. With which team is it most likely to help?',
+          options: ['A team that had a bad year and wants to prove itself', 'A team that often waits for work from another department', 'A team that has just started with a new machine', 'A team that has its own schedule and a fixed way of working'],
+          answer: 'A team that has its own schedule and a fixed way of working',
+          why: 'A hard target helps when people know how to do it and control the means themselves. The team that wants to prove itself is motivated, but after a bad year there is little room for misses. Waiting for others or a new machine is not something you solve by trying harder.',
         },
       ],
       situation: {
@@ -328,7 +329,7 @@ export default {
       },
       sayIt: 'Explain in 60 seconds Deming’s objection to numerical targets, and when targets do help.',
       terms: [
-        { term: 'Management by objective', def: 'Managing by numerical goals set for each level or person; Deming’s point 11 called for eliminating it.' },
+        { term: 'Management by objective', def: 'Leading with a number that each department or person has to reach; Deming (point 11) wanted to get rid of it.' },
         { term: 'Stable process', def: 'A process whose results vary only around a steady average, so the system, not the week, sets the result.' },
         { term: 'Distorting the data', def: 'Meeting a target by changing how the number is counted or recorded, not by changing the work.' },
         { term: 'Stretch goal', def: 'A target far beyond anything achieved so far; it needs resources and room to learn.' },
@@ -360,7 +361,7 @@ export default {
       said: 'What you hear in projects: “Before we talk about why, are we agreed on what the numbers say?”',
       recall: [
         {
-          q: 'What is the order of the three steps in a performance conversation?',
+          q: 'A team leader has missed the target. In the conversation you discuss the facts, the cause and a commitment. Which order works best?',
           options: ['Cause, facts, commitment', 'Facts, cause, commitment', 'Commitment, facts, cause', 'Facts, commitment, cause'],
           answer: 'Facts, cause, commitment',
           why: 'You agree on what happened, then why, then what you will do. Skipping the cause gives actions that don’t fix anything.',
@@ -369,13 +370,13 @@ export default {
           q: 'Which of these is a good commitment at the end of a performance conversation?',
           options: ['“We’ll try harder next week and keep a close eye on the planning”', '“Mark checks materials with the warehouse on Thursdays; we review next week”', '“People pay more attention to the planning, starting with tomorrow’s shift”', '“We’ll discuss it again at next month’s review, with the whole team there”'],
           answer: '“Mark checks materials with the warehouse on Thursdays; we review next week”',
-          why: 'It has an owner, a date and a way to check whether it worked. The others have none of these.',
+          why: 'You know who does something, what he does and when, and next week you see whether it helped. “Everyone pays more attention” sounds good, but nobody feels responsible. And “we will discuss it again next month” is not an action.',
         },
         {
           q: 'A team lead blames a missed target entirely on something outside the team’s control. What is the best response?',
-          options: ['Accept it and move on quickly to the next number on the board', 'Tell him it sounds like an excuse and ask him to try harder next time', 'Accept the outside part, and ask which part the team could influence', 'Escalate it to his manager, who can judge whether it holds'],
+          options: ['Accept it, because he cannot do anything about it himself', 'Ask whether the team can work harder next time', 'Accept the outside part, and ask which part the team could influence', 'Agree on a lower target together for the coming weeks'],
           answer: 'Accept the outside part, and ask which part the team could influence',
-          why: 'Denying a real outside cause costs trust. Asking about the inside part keeps the conversation on what the team can change.',
+          why: 'If the material really came late, it is unfair to wave that away. But perhaps the team could have reported it sooner. That is what you talk about, because they can do that differently themselves. If you accept it all or lower the target, it happens again next week.',
         },
         {
           q: 'Last week 40 jobs were planned and 30 started on the planned day. Of the 10 jobs that didn’t, 4 were held up by the weather and 6 by missing materials. What share of the missed jobs was due to missing materials, in %?',
@@ -443,22 +444,22 @@ export default {
       said: 'What you hear in projects: “That number got a lot better very fast. What did people have to do to make it green?”',
       recall: [
         {
-          q: 'What does Goodhart’s law say, in the phrasing most people quote?',
-          options: ['What gets measured gets done, so measure everything that matters', 'When a measure becomes a target, it ceases to be a good measure', 'Most of the results come from a small number of the causes', 'Work expands to fill whatever time is available for doing it'],
-          answer: 'When a measure becomes a target, it ceases to be a good measure',
-          why: 'Pressure on a number changes behaviour towards the number, and it stops reflecting the thing it was meant to show.',
+          q: 'The British economist Goodhart warned about what happens when people are judged on one number. Which example fits his warning?',
+          options: ['A team does not measure its mistakes, so nobody works on them', 'Salespeople visit just anyone, so that their number of visits rises', 'A few machines cause most of the breakdowns in the plant', 'A two-day job takes a week, because that much time is available'],
+          answer: 'Salespeople visit just anyone, so that their number of visits rises',
+          why: 'The number of visits was meant to show how well selling goes. Once it is a target it no longer says that: it rises while nothing extra is sold. In the other examples something goes wrong too, but the number still simply shows what is happening.',
         },
         {
-          q: 'Which pattern is a warning sign of gaming?',
+          q: 'A team is judged on a figure for which a minimum has been set. Which pattern warns you that people are playing the figure?',
           options: ['Results vary randomly around the average', 'Results cluster just above the threshold', 'The number improves slowly over several months', 'Two paired numbers improve together'],
           answer: 'Results cluster just above the threshold',
-          why: 'Natural results spread out. A pile-up just above the line suggests people are steering on the line itself.',
+          why: 'Real results are spread out: sometimes well above the limit, sometimes below. If a striking number of people only just make it, they may be moving work to the next week or rounding up. It is not proof, so first look at how the counting is done.',
         },
         {
-          q: 'You suspect a team is gaming a KPI. Which response addresses the cause?',
-          options: ['Warn the team in writing that any gaming will be punished from now on', 'Redesign the measure and pair it with one that shows the side effect', 'Add a second bonus that rewards honest reporting of the number', 'Stop measuring this number altogether until the team behaves'],
-          answer: 'Redesign the measure and pair it with one that shows the side effect',
-          why: 'Gaming is usually a reasonable response to a badly designed system. Changing the system removes the reason for it.',
+          q: 'Technicians get a bonus per completed job. The number of jobs is rising, but the difficult jobs are left longer and longer. What addresses the cause?',
+          options: ['Speaking to the technicians about the jobs that are left', 'Letting a difficult job count for more than an easy one', 'Raising the bonus, so that more jobs get done', 'Having the planner put the difficult jobs first'],
+          answer: 'Letting a difficult job count for more than an easy one',
+          why: 'The technicians do just what the bonus rewards. Speaking to them or a list helps for a while, but an easy job still brings in more. In Hanoi in 1902 you got money per rat tail, and soon rats without tails were running around. So change what you count, and track what is left behind.',
         },
         {
           q: 'Before a bonus was linked to restoration time, 6 of every 100 restored outages came back at the same address within 30 days. After the bonus, 14 of every 100 did. By how many percentage points did this repeat rate rise?',
@@ -493,7 +494,7 @@ export default {
       },
       sayIt: 'Explain Goodhart’s law to a plant manager in 60 seconds, with one example of how a KPI can be gamed.',
       terms: [
-        { term: 'Goodhart’s law', def: 'When a measure becomes a target, it ceases to be a good measure (Goodhart 1975, in Strathern’s 1997 phrasing).' },
+        { term: 'Goodhart’s law', def: 'Once you judge people by a number, that number says less and less about how things really are, because everyone starts to steer on the number.' },
         { term: 'Gaming', def: 'Moving a number in a way that doesn’t improve what it was meant to show.' },
         { term: 'Cherry-picking', def: 'Doing the easy cases to hit a count, and leaving the hard ones.' },
         { term: 'Perverse incentive', def: 'A reward that encourages behaviour opposite to what was intended.' },
@@ -528,30 +529,30 @@ export default {
       said: 'What you hear in projects: “Since the bonus came in, our safety numbers have never been better. Strange, the floor doesn’t feel any safer.”',
       recall: [
         {
-          q: 'Goodhart’s law says a number loses its meaning under pressure. What does Campbell’s law add to that?',
-          options: ['Numbers should be reported once a year to stay reliable', 'Social numbers can’t be measured reliably inside a plant', 'A number becomes more reliable once it is linked to pay', 'The pressure also corrupts the work the number was meant to monitor'],
-          answer: 'The pressure also corrupts the work the number was meant to monitor',
-          why: 'Goodhart: the number loses its meaning. Campbell: the work it watches gets distorted too.',
+          q: 'A police team is judged on its number of fines. Goodhart already said: then that number says less about how safe the area is. Campbell added a second kind of damage. Which one?',
+          options: ['It takes too much time to count the fines', 'The numbers of two teams cannot be compared', 'The best officers move on to another team', 'The police work itself gets worse because of it'],
+          answer: 'The police work itself gets worse because of it',
+          why: 'Officers then stand where fines are easy to write, and a burglary has to wait. Then it is not just the number that is less true: the police work itself gets worse. That is worse than a number that says nothing, because the area suffers.',
         },
         {
-          q: 'A plant reported 120 near misses last year and 40 this year, with the same people and hours. By what percentage did near-miss reporting fall?',
+          q: 'A plant reported 120 near misses last year and 40 this year, with the same people and hours. By what percentage did the number of reports fall? Round to one decimal place.',
           number: 66.7,
           tolerance: 0.5,
           unit: '%',
           hint: 'Divide the drop by last year’s count, not by this year’s.',
-          why: '120 − 40 = 80 fewer reports; 80 / 120 = 0.667, a fall of about 66.7%.',
+          why: '120 − 40 = 80 fewer reports, and 80 ÷ 120 = 66.7%. You divide by last year’s number, because that is where you started. Do not cheer too soon: perhaps not less happens, but people no longer dare to report it.',
         },
         {
-          q: 'A manager uses a number to learn about the process and improve it, not to reward or punish people. Which use of measurement is this in Austin’s terms?',
-          options: ['Motivational measurement', 'Benchmarking measurement', 'Informational measurement', 'Supervisory measurement'],
-          answer: 'Informational measurement',
-          why: 'The other use, motivational measurement, rewards or punishes people with the number.',
+          q: 'The researcher Robert Austin says you can use a number to learn from, or to reward and punish people with. Which manager uses it to learn from?',
+          options: ['He links a bonus to the number of breakdowns per shift', 'He makes a ranking that shows the number per shift', 'He uses the breakdowns to find where the machine jams', 'He calls in a shift that has many breakdowns'],
+          answer: 'He uses the breakdowns to find where the machine jams',
+          why: 'He finds out how the work runs, and nobody suffers when the number is bad. Then people stay honest. If a bonus, a ranking or a talk depends on it, they start making the number look better. Austin calls the first informational measurement.',
         },
         {
-          q: 'Which number should stay away from bonuses so that people keep reporting?',
-          options: ['Parts produced per shift by the team', 'Near misses reported by the teams', 'Energy cost per tonne of product for the team', 'Order lines shipped on time'],
-          answer: 'Near misses reported by the teams',
-          why: 'You want more of these reported. Any penalty or bonus on the count teaches people to stay quiet.',
+          q: 'A company gives teams a bonus on their numbers. With which number is that the most dangerous?',
+          options: ['The number of parts a team makes per shift', 'The number of near misses in a team', 'The energy cost of a team per tonne of product', 'The share of orders a team ships on time'],
+          answer: 'The number of near misses in a team',
+          why: 'You only see a near miss if someone tells you. If that costs the team a bonus, everyone keeps quiet, and you only hear of it when someone really gets hurt. The other three numbers come from measurements, not from what someone reports.',
         },
       ],
       situation: {
@@ -591,10 +592,10 @@ export default {
       title: 'Coaching the leader in the review',
       pre: [
         {
-          q: 'In Amy Edmondson’s study of hospital nursing teams, the better teams reported more medication errors. What was her explanation?',
-          options: ['The better teams had more new nurses on their wards', 'The better teams worked longer shifts with more patients', 'Their managers counted errors more strictly than others', 'They felt safe to speak up, so more errors came to light'],
-          answer: 'They felt safe to speak up, so more errors came to light',
-          why: 'They probably didn’t make more errors; they reported more, because it was safe to.',
+          q: 'Two hospital wards have equally serious patients and equally experienced nurses. Ward A works together better, but reports far more medication errors than ward B. What is the most likely explanation, following researcher Amy Edmondson?',
+          options: ['On A trust is greater, so people look less for errors', 'On A the management is stricter, so it counts more errors', 'On A it is busier, so more goes wrong as well', 'On A it is safer to speak, so you hear about more'],
+          answer: 'On A it is safer to speak, so you hear about more',
+          why: 'Probably B makes as many errors, but there they stay under the table. In Edmondson’s study it was the better teams that reported more. Strict management often works the other way: people report less. So do not be pleased too soon with a ward that reports nothing.',
         },
       ],
       teach: [
@@ -621,19 +622,19 @@ export default {
           why: '42 + 6 = 48 contributions; 6 / 48 = 0.125, so 12.5% were questions.',
         },
         {
-          q: 'You want to judge a team’s climate using the idea of psychological safety. How did Edmondson define it?',
-          options: ['A plant record of a full year without a lost-time injury in the team', 'An agreement that nobody in the team is judged on results', 'A shared belief that the team is safe for interpersonal risk-taking', 'An agreement that targets are not raised during the year'],
-          answer: 'A shared belief that the team is safe for interpersonal risk-taking',
-          why: 'It is about speaking up, admitting mistakes and raising problems, not about lower standards.',
+          q: 'You visit four teams and want to know where it is “psychologically safe”: where people dare to say what goes wrong. In which meeting do you see that most clearly?',
+          options: ['The meeting where people quickly agree with one another', 'The meeting where a mistake is forgiven and they move on', 'The meeting where someone brings up their own mistake', 'The meeting where the mood is good and people laugh a lot'],
+          answer: 'The meeting where someone brings up their own mistake',
+          why: 'Naming your own mistake takes courage, and you only do it if it is not held against you. A good mood or quick agreement may mean that nobody dares to say anything difficult. Forgiving a mistake is kind, but if you move on at once, you learn nothing from it. Safe is not the same as easy.',
         },
         {
-          q: 'When do you give a plant manager feedback on how he ran the review?',
-          options: ['Privately and soon, about specific behaviour and its effect', 'In the meeting itself, so that everyone sees the standard is high', 'At the end of the project, as a section in the final report', 'Not until he asks for it himself, so it isn’t pushy'],
-          answer: 'Privately and soon, about specific behaviour and its effect',
-          why: 'Private keeps his face; soon keeps the memory fresh; specific makes it usable.',
+          q: 'A plant manager cut off a team leader three times. After that nobody said anything, while he wants people to report problems. An hour later you talk to him in private. How do you begin?',
+          options: ['“You cut Jan off three times. After that it went quiet.”', '“Your meeting did not feel safe for people today.”', '“A few team leaders think you are a poor listener.”', '“Next time, let your people finish what they are saying.”'],
+          answer: '“You cut Jan off three times. After that it went quiet.”',
+          why: 'This is what you saw and what happened next, and there is no arguing about that. Then ask what he wanted to achieve with the meeting. A tip can come after that: if it comes first, he does not know why. With a judgement, or what others think, he starts to defend himself.',
         },
         {
-          q: 'You agree one behaviour with a plant manager for the next review. Which first question at a red number keeps people bringing problems?',
+          q: 'You help a plant manager to start differently at a red number, so that people keep reporting problems. Which first question helps?',
           options: ['“Who was on that shift?”', '“Why didn’t anyone catch this?”', '“Who will fix this red number by Friday?”', '“What do we know so far?”'],
           answer: '“What do we know so far?”',
           why: 'A question about facts invites information. “Who?” and “why didn’t anyone?” teach people to hide the next red.',
@@ -678,7 +679,7 @@ export default {
           q: 'What should a passer-by be able to see on a team’s performance board within about a minute?',
           options: ['The team’s full set of KPIs, for full transparency on the board', 'The team’s ranking against the other teams in the plant this month', 'Whether the team is on plan today, and what is being done where it isn’t', 'The full monthly report, printed and pinned up for anyone to read'],
           answer: 'Whether the team is on plan today, and what is being done where it isn’t',
-          why: 'A board steers when it shows the gap and the action at a glance. Everything else belongs in a report.',
+          why: 'If you see that the team is twelve pieces behind and who will solve that this afternoon, the board works. If everything is on it, nobody can read it in a minute.',
         },
       ],
       teach: [
@@ -703,22 +704,22 @@ export default {
           why: '60 − 10 = 50 working minutes; 50 / 2 = 25 parts.',
         },
         {
-          q: 'What does SQDC stand for on a performance board?',
-          options: ['Speed, quantity, downtime, cost', 'Safety, quantity, demand, capacity', 'Safety, quality, delivery, cost', 'Schedule, quality, delivery, customers'],
+          q: 'A crew’s board carries the letters SQDC: four topics it goes through every day, the most important one first. What do the letters stand for?',
+          options: ['Speed, quality, delivery, cost', 'Safety, quantity, delivery, cost', 'Safety, quality, delivery, cost', 'Safety, quality, downtime, cost'],
           answer: 'Safety, quality, delivery, cost',
-          why: 'Four areas in a fixed order, with safety first.',
+          why: 'Safety comes first, because no order is worth an accident. Then comes what the customer notices: is the product good, and is it on time? Quantities and downtime fall under delivery. Cost comes last. So a crew sees at once what takes priority when there is too little time.',
         },
         {
-          q: 'A board shows a red day with no note or action next to it. What does that tell you?',
-          options: ['The team had a bad day and will catch up tomorrow', 'The target on the board is set too high for this team', 'The data on the board was probably entered wrongly', 'The board is being filled in, but nobody is steering on it'],
-          answer: 'The board is being filled in, but nobody is steering on it',
-          why: 'The rule is that every red gets an action or a note. Without one, the board is only a record.',
+          q: 'On a team’s board eight days were red this month: the target was missed then. The box “cause and action” stayed empty. The team leader now wants to lower the target. What do you advise him first?',
+          options: ['Wait a month, because the team will make up for a bad one', 'Lower the target, because eight red days discourage people', 'Have the figures checked, because so much red cannot be right', 'Write down for each red day what went wrong and who acts on it'],
+          answer: 'Write down for each red day what went wrong and who acts on it',
+          why: 'Red means that something went wrong. If nobody asks what, it comes back tomorrow and the board is just paperwork. Whether the target really is too high, you know only once you know the causes. Lower it now, and the board turns green while nothing changes on the floor.',
         },
         {
-          q: 'Why do many practitioners want the hour-by-hour chart filled in by hand at the line?',
-          options: ['Auditors require a paper record of the hours on the chart', 'A handwritten chart is more accurate than the machine count', 'It is cheaper than buying a screen for the line', 'The person writing it sees the miss and can react that hour'],
-          answer: 'The person writing it sees the miss and can react that hour',
-          why: 'Writing the number makes the gap personal and immediate, so the reaction comes within the hour.',
+          q: 'A board at the line shows for each hour how many parts were planned and how many were made. A computer could keep track of that too. Why do many factories still have an operator write it down himself?',
+          options: ['Auditors want to see a paper list, hour by hour', 'A handwritten number is more accurate than the count', 'It is cheaper than buying a screen for the line', 'He sees at once what is missing and can still adjust'],
+          answer: 'He sees at once what is missing and can still adjust',
+          why: 'If you write down 34 yourself where 40 was planned, you wonder what caused it. You can still do something about it that hour, or ask for help. A screen fills itself in, and then sometimes nobody looks for a whole shift. The machine does usually count more accurately.',
         },
       ],
       situation: {
@@ -758,10 +759,10 @@ export default {
       title: 'A review rhythm that lasts',
       pre: [
         {
-          q: 'Six months after a consultant leaves, what most often kills a new performance review routine?',
-          options: ['The KPIs turn out to be the wrong ones once the consultant is gone', 'The licence for the dashboard software expires and nobody renews it', 'Nobody in the line owns the meeting, so it slowly slips away', 'The targets were set too low, so the team loses interest in the meeting'],
-          answer: 'Nobody in the line owns the meeting, so it slowly slips away',
-          why: 'A routine run by an outsider stops when the outsider stops. Ownership by a line manager, someone who runs the daily work, is what keeps it alive.',
+          q: 'A consultant set up a weekly meeting about the figures at a client. Half a year after he left, nobody comes any more. What is the most likely cause?',
+          options: ['The figures turned out to be the wrong ones when he was gone', 'The licence for the dashboard software expired and nobody renewed it', 'No manager at the client felt like the owner of the meeting', 'The targets were too low, so the team lost interest'],
+          answer: 'No manager at the client felt like the owner of the meeting',
+          why: 'If the meeting ran on the consultant, there is nobody afterwards to call people together. First it is skipped once, and then every time. So let a line manager lead it while you are still there.',
         },
       ],
       teach: [
@@ -778,22 +779,22 @@ export default {
       said: 'What you hear in projects: “If this meeting only happens when the consultant is here, we haven’t built anything.”',
       recall: [
         {
-          q: 'Who should chair a new review meeting from the start?',
-          options: ['The consultant, until the meeting runs smoothly on its own', 'A line manager who will own it after the consultant leaves', 'The most senior person who can attend weekly', 'Whoever in the team happens to have the most time that week'],
-          answer: 'A line manager who will own it after the consultant leaves',
-          why: 'Ownership has to be built while you are still there to coach. Handing over at the end is too late.',
+          q: 'Next week a new meeting about the figures starts at your client. You leave in three months. Who do you let chair it from the first time?',
+          options: ['Yourself, until the meeting runs smoothly on its own', 'The department manager, who will keep doing it after you', 'The most senior person who is able to be there weekly', 'Whoever in the team has the most time that week'],
+          answer: 'The department manager, who will keep doing it after you',
+          why: 'If the consultant runs the meeting, it stops when he leaves. A line manager is still there next year and can decide about his own people. So let him chair it himself from week one, and you can still help him while you are there.',
         },
         {
-          q: 'Which of these numbers fits a monthly review rather than a daily one?',
-          options: ['Jobs started today', 'Breakdowns on the bottleneck in the last shift', 'Cost per completed connection', 'Crews available for tomorrow’s review'],
+          q: 'A grid operator has a short daily meeting and a monthly one. The manager wants four figures in the daily meeting. Which figure do you move to the monthly meeting?',
+          options: ['Jobs started today', 'Breakdowns on the bottleneck in the last shift', 'Cost per completed connection', 'People available in the crews tomorrow'],
           answer: 'Cost per completed connection',
-          why: 'Cost per connection moves slowly and needs a month of data to mean something. The others change every day.',
+          why: 'One expensive connection says nothing yet; over a month you see whether costs are really rising. A breakdown last night or a crew missing tomorrow you need to know about today. After a month there is nothing you can do about it.',
         },
         {
-          q: 'What comes first on the agenda of a good review meeting?',
-          options: ['The actions agreed last time', 'The new numbers', 'Announcements from management', 'A round on how the team is doing'],
-          answer: 'The actions agreed last time',
-          why: 'Starting with last time’s actions shows they matter. Skip them and people stop closing them.',
+          q: 'A team discusses the numbers each week and comes up with new actions. After two months there are thirty actions on the list, and the numbers are still the same. What do you start the next meeting with?',
+          options: ['With the actions from last time: have they been done?', 'With the new numbers: are they better than last week?', 'With the worst number: what causes it?', 'With a round: who has an idea for a new action?'],
+          answer: 'With the actions from last time: have they been done?',
+          why: 'Thirty actions and no change: probably they are not being carried out. If people know you ask about them first, they do them more often. If you start with the numbers, the team adds a few more actions and time runs out.',
         },
         {
           q: 'A team holds a 15-minute review every working day, 5 days a week. All 8 team members attend every meeting. How many person-hours per week does the review take?',
@@ -830,7 +831,7 @@ export default {
       terms: [
         { term: 'Review cascade', def: 'A chain of short meetings at team, department and management level, each feeding the next.' },
         { term: 'Escalation', def: 'Moving a problem a team can’t solve to the next level, with a decision coming back.' },
-        { term: 'Fixed agenda', def: 'The same short order every meeting: last actions, numbers against target, problems, new actions.' },
+        { term: 'Fixed agenda', def: 'A short fixed list of points for every meeting: last actions, numbers against target, problems, new actions.' },
         { term: 'Action list', def: 'One visible list of who does what by when, opened at the start of every review.' },
         { term: 'Handover', def: 'Moving ownership of a routine to the line in steps, while the consultant can still coach.' },
       ],
@@ -841,10 +842,10 @@ export default {
       title: 'The plant manager’s monthly review',
       pre: [
         {
-          q: 'What is a bowling chart, in a monthly performance review?',
-          options: ['A league table that ranks the teams on their monthly scores', 'A Pareto chart of the year’s biggest losses, largest first', 'A table of plan against actual per objective and month', 'A chart of the daily output per shift over the last month'],
-          answer: 'A table of plan against actual per objective and month',
-          why: 'One row per objective, twelve monthly columns, like the score sheet in bowling.',
+          q: 'In bowling the score sheet has a row per player and a box per turn. In its monthly meeting a plant uses a “bowling chart” that looks just the same. What is on it?',
+          options: ['Per team its place in this month’s ranking', 'Per machine the biggest loss of the year', 'Per objective and month the plan and the result', 'Per day what a shift at the plant produced'],
+          answer: 'Per objective and month the plan and the result',
+          why: 'A row per objective, a box per month, with green or red in it. So you see at once whether an objective is missed more often, and you do not see that if you look only at this month. A chart of days or losses does not show the plan next to it.',
         },
       ],
       teach: [
@@ -863,30 +864,30 @@ export default {
       said: 'What you hear in projects: “We’re green this month, so let’s move on to the next item.”',
       recall: [
         {
-          q: 'The scrap plan is 3.0% every month. Actual: January 3.4%, February 3.1%, March 3.6%, April 2.9%, with the same volume each month. What is year-to-date scrap through April, in %?',
+          q: 'A plant wants to throw away no more than 3.0% of its parts. In January it was 3.4%, in February 3.1%, in March 3.6% and in April 2.9%. It made the same number of parts each month. What percentage is it over these four months together?',
           number: 3.25,
           tolerance: 0.01,
           unit: '%',
           hint: 'With equal volumes each month, take the plain average of the monthly values.',
-          why: '3.4 + 3.1 + 3.6 + 2.9 = 13.0; 13.0 / 4 = 3.25%, still above the 3.0% plan.',
+          why: '3.4 + 3.1 + 3.6 + 2.9 = 13.0, and 13.0 ÷ 4 = 3.25%. So April was good, but over the year so far the plant is still above 3.0%. That is called year-to-date. You may take the plain average because it made the same number each month.',
         },
         {
           q: 'A monthly review has twenty rows on the board and you have forty-five minutes. What does management by exception mean then?',
           options: ['Briefly discussing the rows one by one so nothing is missed', 'Discussing the red rows, and greens that look too good', 'Discussing the rows the plant manager picks', 'Handling exceptions once a quarter instead of monthly'],
           answer: 'Discussing the red rows, and greens that look too good',
-          why: 'Time goes where action is needed; suspicious greens are checked too.',
+          why: 'That way your time goes to the lines you can do something about. Also look at green that seems too good, because someone may count differently or leave something out. If you discuss all twenty lines, you have some two minutes for each and solve nothing.',
         },
         {
-          q: 'A problem appears in the monthly review that no tier meeting raised during the month. What does that suggest?',
+          q: 'A problem appears in the monthly review that no daily or weekly meeting raised all month. What does that suggest?',
           options: ['The monthly review is doing its job of finding problems', 'The problem was too small for the daily meetings', 'Escalation between the daily meetings isn’t working', 'The plant manager should review this KPI weekly'],
           answer: 'Escalation between the daily meetings isn’t working',
-          why: 'Problems should travel up within days. Reaching the monthly review first means they got stuck.',
+          why: 'A crew that can’t solve something itself should pass it on the same day to someone who can. Passing it on is called escalating. If you hear about it only after a month, someone saw it and didn’t report it, or reported it and heard nothing back. Find out where it got stuck.',
         },
         {
-          q: 'The monthly review looks at a red scrap row on line 2. Which countermeasure is usable?',
-          options: ['“Change the die-cleaning standard on line 2; Ana; by 15 May”', '“Monitor scrap closely on line 2 in the coming weeks and report back”', '“Raise awareness of scrap among the operators in the shifts”', '“Discuss scrap again in next month’s review with the whole team”'],
-          answer: '“Change the die-cleaning standard on line 2; Ana; by 15 May”',
-          why: 'It names an action, an owner and a date. The others promise attention, not change.',
+          q: 'In the monthly review, line 2 is red because too many parts are thrown away. The team thinks about what to do. Which agreement really helps?',
+          options: ['“Ana will change the cleaning rules for the line 2 mould by 15 May”', '“We will follow scrap on line 2 extra closely in the coming weeks”', '“We will make the operators in the shifts more aware of the scrap”', '“We will discuss scrap again next month with the whole team there”'],
+          answer: '“Ana will change the cleaning rules for the line 2 mould by 15 May”',
+          why: 'You know what changes, who does it and when it is finished, so you can check whether fewer parts are thrown away afterwards. Following, discussing again and raising awareness sound active, but nothing on the line changes because of them.',
         },
       ],
       situation: {
@@ -929,7 +930,7 @@ export default {
           q: 'A weekly KPI went from 86% to 83%. What do you need to know before calling it a real change?',
           options: ['Who was in charge of the team in the week of the drop', 'What the annual target is for this KPI', 'What the number was in the same week last year', 'How much the number normally moves each week'],
           answer: 'How much the number normally moves each week',
-          why: 'A drop of three points means nothing if the number routinely moves by five.',
+          why: 'If the number goes up and down about five points every week, three points off is quite normal. If it hardly ever moves, something has probably happened. The annual goal only tells you whether you are satisfied, not whether something changed.',
         },
       ],
       teach: [
@@ -948,30 +949,30 @@ export default {
       said: 'What you hear in projects: “Before anyone explains this week, is it a signal or just a normal week for this process?”',
       recall: [
         {
-          q: 'A weekly KPI has an average of 85 and an average moving range of 4.0. What is its upper natural process limit?',
+          q: 'A weekly number is 85 on average. From week to week it differs by 4.0 points on average. The upper limit for normal variation is the average plus 2.66 times that difference. How high is that limit?',
           number: 95.64,
           tolerance: 0.1,
           unit: '',
-          hint: 'Multiply the average moving range by the XmR scaling factor, then add the result to the average.',
-          why: '2.66 × 4.0 = 10.64; 85 + 10.64 = 95.64.',
+          hint: 'First multiply the difference from week to week by 2.66, then add that to the average.',
+          why: '2.66 × 4.0 = 10.64, and 85 + 10.64 = 95.64. If a week goes above that limit, something has probably really changed and you look for the cause. A week of 92 may just be chance. The number 2.66 is a fixed factor for this kind of chart (XmR chart).',
         },
         {
-          q: 'Weekly values stay inside the natural process limits, but the average is below target. What does that call for?',
-          options: ['Explaining the weeks below target in the review', 'Recomputing the limits weekly to keep them current', 'Changing the system: it is stable but not good enough', 'Narrowing the target range until more weeks turn green'],
-          answer: 'Changing the system: it is stable but not good enough',
-          why: 'There is no special cause to find. Only a change in the system moves a stable process.',
+          q: 'A weekly figure has moved around 82% for half a year, without strange outliers. The target is 90%. The team faithfully discusses the bad weeks, but keeps finding a different cause. What brings the target closer?',
+          options: ['Look into the bad weeks more thoroughly, with more time', 'Raise the target in steps: first 84%, then 87%', 'Set up the work itself differently, for good and bad weeks', 'Compare the bad weeks with the best weeks of the year'],
+          answer: 'Set up the work itself differently, for good and bad weeks',
+          why: 'Without outliers a bad week is simply chance, and there you will not find a cause. This work delivers about 82%, so the work must change. Looking into a bad week is good when the figure falls outside its normal limits. Another target does not change the work.',
         },
         {
-          q: 'By the usual rules, which pattern is a signal on an XmR chart?',
-          options: ['One week below the target line', 'Two weeks in a row lower than the week before', 'Nine weeks in a row above the average', 'The lowest week of the last month'],
-          answer: 'Nine weeks in a row above the average',
-          why: 'A long run on one side is unlikely by chance. The others happen routinely in a stable process.',
+          q: 'A weekly figure averages 85 and normally moves between 74 and 96. From week to week it differs by 13 points at most. The target is 90. Which pattern tells you that something has really changed?',
+          options: ['One week at 76, the lowest of the year', 'Three weeks in a row below the target of 90', 'Nine weeks in a row between 86 and 89', 'A drop from 90 to 80 in one week'],
+          answer: 'Nine weeks in a row between 86 and 89',
+          why: 'Without a change a week falls above 85 as easily as below it. Nine times on the same side is then very unlikely. The drop of ten points is alarming, but falls within the ordinary variation, just like 76. The target says what you want, not what has changed.',
         },
         {
-          q: 'You calculate natural process limits from a team’s weekly data. What do those limits tell you about the process?',
-          options: ['The range this process produces by itself', 'The range of values the customer accepts from the plant', 'The target range the management team has agreed', 'The range the best plant in the group achieves'],
-          answer: 'The range this process produces by itself',
-          why: 'They are computed from the process’s own data: its voice, not the customer’s wish or the target.',
+          q: 'With a team’s weekly numbers you work out between which limits the number normally moves up and down. What do you know then?',
+          options: ['What to expect if the work stays as it is', 'What the customer still finds good enough', 'What management agreed with this team', 'What the company’s best team can achieve'],
+          answer: 'What to expect if the work stays as it is',
+          why: 'You use only what the team really achieved, so the limits show what the work produces now. What the customer or management wants is not in those numbers. If the target lies outside the limits, something about the work has to change.',
         },
       ],
       situation: {

@@ -5,6 +5,7 @@ import { ico } from './icons.js';
 import { guide } from './guide.js';
 import { partIdsOf, partsDone, partDone, nextPart } from '../core/micro.js';
 import { reelCards, firstCardOf } from '../core/reel.js';
+import { isDone } from '../core/known.js';
 import { hasBank } from '../content/courses/index.js';
 
 const SVGNS = 'http://www.w3.org/2000/svg';
@@ -24,7 +25,7 @@ export function trailModel(state, meta, lesson, { filmMain = false, pending = 0 
   const cards = reelCards(lesson, { filmMain });
   const counted = cards.filter((c) => c.kind !== 'again').length; // the repeat card is not a card a learner counts
   const doneN = partsDone(lessons, lesson.id, ids);
-  const finished = !!rec.passed || (ids.length > 0 && doneN >= ids.length);
+  const finished = isDone(rec) || (ids.length > 0 && doneN >= ids.length);
   const now = finished ? -1 : nextPart(lessons, lesson.id, ids);
   const stops = parts.map((p, i) => ({
     title: p.title,
@@ -33,7 +34,9 @@ export function trailModel(state, meta, lesson, { filmMain = false, pending = 0 
     cards: counted,
   }));
   if (meta && hasBank(meta.id)) stops.push({ title: '', state: 'test', card: -1, cards: counted });
-  let start = now > 0 ? stops[now].card : 0;
+  // Finished by the level check, and he is doing it himself after all: on from the part he had reached.
+  const own = finished ? nextPart(lessons, lesson.id, ids) : now;
+  let start = own > 0 ? stops[own].card : 0;
   if (finished && pending > 0) {
     const card = cards.findIndex((c) => c.kind === 'again');
     if (card >= 0) {
@@ -42,7 +45,7 @@ export function trailModel(state, meta, lesson, { filmMain = false, pending = 0 
       start = card;
     }
   }
-  return { stops, nowIndex: now, start };
+  return { stops, nowIndex: now, start, ...(finished && own > 0 && start === stops[own].card ? { goOn: own } : {}) };
 }
 
 const svg = (tag, attrs = {}) => {
@@ -67,7 +70,7 @@ const subParts = (text) => text.split(' \u00b7 ').flatMap((part, i, all) => [h('
 
 export function lessonTrail(app, { lesson, model, onStart }) {
   const t = app.t;
-  const { stops, nowIndex, start } = model;
+  const { stops, nowIndex, start, goOn } = model;
   const last = stops.length - 1;
   const doneTo = nowIndex < 0 ? stops.filter((x) => x.state !== 'test').length - 1 : nowIndex; // the drawn stretch ends at the stop he is on
   const w = XS[1] + 40;
@@ -94,7 +97,7 @@ export function lessonTrail(app, { lesson, model, onStart }) {
   });
 
   const againStop = stops.some((x) => x.again);
-  const goLabel = againStop ? t('trailAgainGo') : nowIndex < 0 || !started ? t('trailStart') : t('trailGo', nowIndex + 1);
+  const goLabel = againStop ? t('trailAgainGo') : goOn ? t('trailGo', goOn + 1) : nowIndex < 0 || !started ? t('trailStart') : t('trailGo', nowIndex + 1);
   return h('section', { class: 'lesson-trail' },
     h('div', { class: 'trail' }, map, h('ol', { class: 'trail-stops' }, items)),
     h('button', { type: 'button', class: 'btn btn-chunky trail-go', onclick: () => onStart(start) }, goLabel));

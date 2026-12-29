@@ -67,8 +67,8 @@ export default {
       2: L(
         ["Bepalen of een bedrijf eronder valt met sector én omvang: genoemde maakindustrie en levensmiddelen (ook groothandel) boven de drempel vallen eronder, niet-genoemde sectoren niet, en grote bedrijven in bijlage II zijn belangrijk."],
         ["Decide whether a company is covered by sector and size: listed manufacturing and food (wholesale too) above the threshold are covered, unlisted sectors are not, and large companies in Annex II are important."],
-        ["Alleen naar omvang kijken en de sector vergeten.", "Papier, kunststof, drukwerk of bouw zien als genoemde sector.", "Een groot bedrijf in bijlage II een essentiële entiteit noemen.", "Een groothandel in levensmiddelen buiten de wet plaatsen omdat hij niet zelf produceert."],
-        ["Looking at size only and forgetting the sector.", "Seeing paper, plastics, printing or construction as a listed sector.", "Calling a large company in Annex II an essential entity.", "Placing a food wholesaler outside the act because it does not produce itself."],
+        ["Alleen naar omvang kijken en de sector vergeten.", "Bouw, schoonmaak of machinereparatie zien als genoemde sector.", "Een groot bedrijf in bijlage II een essentiële entiteit noemen.", "Een groothandel in levensmiddelen buiten de wet plaatsen omdat hij niet zelf produceert."],
+        ["Looking at size only and forgetting the sector.", "Seeing construction, cleaning or machine repair as a listed sector.", "Calling a large company in Annex II an essential entity.", "Placing a food wholesaler outside the act because it does not produce itself."],
       ),
       3: L(
         ["De zorgplicht begrijpen en onderbouwen: ze is breed (ook uitval zonder kwade opzet), een oefening met afgeronde acties toont meer dan beleid, en het toezicht verschilt tussen essentiële (controle zonder aanleiding, in het uiterste geval schorsing van een bestuurder) en belangrijke entiteiten."],

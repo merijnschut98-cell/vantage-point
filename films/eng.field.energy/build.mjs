@@ -87,9 +87,9 @@ import { hallWorld, HALL_CSS } from '../pm.plan.intro/hall.mjs';
 import { FIELDS, MODULES } from '../../src/content/courses/index.js';
 import engMap from '../../src/content/courses/maps/eng.js';
 import { pathBox } from '../../src/content/courses/validate.js';
+import { anatomySkill } from '../../scripts/anatomy-skill.mjs';
 
-const SKILL = process.env.ANATOMY_SKILL
-  ?? '/root/.claude/skills/synced/59baa0b0-2d6e-4f06-b18f-f0d55a7a3cd1_1e0d6f08-7fe3-4a9a-a188-69ec2a55ed01/anatomy';
+const SKILL = anatomySkill();
 const k = await import(pathToFileURL(join(SKILL, 'kit/iso-kit.mjs')).href);
 const G = await import(pathToFileURL(join(SKILL, 'kit/lathe.mjs')).href);
 const { kitScript } = await import(pathToFileURL(join(SKILL, 'scripts/inline-kit.mjs')).href);

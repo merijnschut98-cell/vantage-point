@@ -435,7 +435,7 @@ const STAGE = (() => {
       const a = span(p, i * 0.14, i * 0.14 + 0.12);
       return a <= 0.001 ? '' : `<g style="opacity:${a.toFixed(2)}">${cardText(x + 16, y + 84 + 34 * i, s, 20, 'start', 'fp-small')}</g>`;
     }).join('');
-    return `<rect class="fp-card" x="${f1(x)}" y="${f1(y)}" width="${f1(w)}" height="${f1(h)}" rx="10"/>${cardText(x + 16, y + 36, title, 22, 'start', 'fp-label')}${lines}`;
+    return `${card(x, y, w, h, 10)}${cardText(x + 16, y + 36, title, 22, 'start', 'fp-label')}${lines}`;
   }
 
 

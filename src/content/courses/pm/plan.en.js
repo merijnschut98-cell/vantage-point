@@ -7,7 +7,7 @@ export default {
       title: 'Breaking the work down',
       pre: [
         {
-          q: 'You start the breakdown of a project with your team. Which question gives the best starting list for the WBS?',
+          q: 'With your team you start drawing a tree of all the work in your project: a work breakdown structure (WBS). You first want a list for the top branches. Which question do you ask?',
           options: [
             '“Which tasks must we carry out next week?”',
             '“How many hours a week can everyone give to the work?”',
@@ -42,6 +42,7 @@ export default {
         {
           id: 'tree',
           title: 'A tree of the work',
+          model: { id: 'pm.plan.wbs.tree', after: 1 },
           teach: [
             'You hang the deliverables in a tree: the project at the top, the deliverables below it, and at the bottom the work packages, the small pieces of work that make them. Such a tree is called a WBS (work breakdown structure). It is not a schedule: it has no order or dates yet.',
             'One rule helps you check that the tree is complete: the 100% rule of the PMI (the Project Management Institute, the large professional body for project managers). Together, the branches must cover all the work, and nothing outside the project. If something has to happen and it is not in the tree, nobody does it.',
@@ -75,7 +76,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At a grid operator, clients or planners often cancel jobs on the medium-voltage grid (the lines between the main grid and the neighbourhood), in the last week before the date. The goal: cut cancellations from 18% to under 8% in six months. With two planners and a team leader you put four deliverables on the wall: (1) a baseline of cancellations per cause, (2) a readiness check that tests whether permit, materials and crew are ready, agreed with planning and with the operations control centre (the control room that runs the grid remotely), (3) a pilot of six weeks in one region, (4) handover to all regional planners.\n\nUnder (1) hang work packages: “pull 3 months of cancellations from the planning system” (16 hours, the data analyst), “sort by cause with two planners” (12 hours), “discuss with the planning manager” (4 hours: under the 8, but the 8–80 rule is a rule of thumb, not a law; you could also add it to the sorting). Under (3) someone adds “brief the switching engineers”, the engineers who switch the grid off and on safely. You had forgotten that one.',
+            text: 'At a grid operator, jobs on the medium-voltage grid (the lines between the main grid and the neighbourhood) are often cancelled in the last week before the date, by clients or planners. The goal: cut cancellations from 18% to under 8% in six months. With two planners and a team leader you put four deliverables on the wall: (1) a baseline of cancellations per cause, (2) a readiness check on permit, materials and crew, agreed with planning and the operations control centre (the control room that runs the grid remotely), (3) a six-week pilot in one region, (4) handover to all regional planners.\n\nUnder deliverable (1), the baseline of cancellations, hang work packages: “pull 3 months of cancellations from the planning system” (16 hours, the data analyst), “sort by cause with two planners” (12 hours), “discuss with the planning manager” (4 hours: under the 8, but the 8–80 rule is a rule of thumb; you could also add it to the sorting). Under (3), the pilot, someone adds “brief the switching engineers”, the engineers who switch the grid off and on safely. You had forgotten that one.',
+            split: 'Under deliverable (1)',
           },
           ask: [
             'r1',
@@ -124,18 +126,18 @@ export default {
       said: 'What you hear in projects: “Do we really need a whole breakdown? We know what has to happen.”',
       recall: [
         {
-          q: 'A food factory wants to reduce unplanned downtime on its filling lines. Which line in the WBS is a deliverable rather than an activity?',
+          q: 'A food factory wants less unplanned downtime on its filling lines. You make a tree of the work (WBS) and want results at the top, not activities. Which line is a result?',
           options: [
-            'An overview of downtime per line',
+            'An overview of the downtime for each filling line',
             'Observing the filling lines for a week',
             'Discussing breakdowns with the shift leaders',
             'Getting the maintenance team to join in',
           ],
-          answer: 'An overview of downtime per line',
+          answer: 'An overview of the downtime for each filling line',
           why: 'An overview can be pointed at and checked. Observing, discussing and joining in are work to get there; they only become a deliverable once you write down what they produce.',
         },
         {
-          q: 'Your WBS contains the work package “Analyse breakdown data”: one analyst, estimated at 200 hours. What do you do according to the 8–80 rule?',
+          q: 'Your project’s work breakdown has a package “Analyse breakdown data”: one analyst, 200 hours. A rule of thumb says a package holds 8 to 80 hours of work. What do you do?',
           options: [
             'Leave it: one analyst can finish the whole package',
             'Add a second analyst and split the hours',
@@ -143,20 +145,20 @@ export default {
             'Merge it with the package “Discuss causes”',
           ],
           answer: 'Split it into at least three smaller packages',
-          why: 'Above roughly 80 hours a package hides surprises and you can’t track progress; 200 hours therefore becomes at least three packages (200 / 80 = 2.5), each with its own “done when”. A second analyst doesn’t change that: it stays one package of 200 hours of work. Merging makes it even bigger.',
+          why: 'With 200 hours you only hear after five weeks that it is going badly. If you cut it up, you see something finished every week or two: 200 divided by 80 is 2.5, so at least three pieces. With a second analyst it stays one big block.',
         },
         {
           kind: 'best',
-          q: 'You build the breakdown with your team instead of alone. What is the best reason?',
+          q: 'You break the work of your project into packages with your team rather than alone. What is the best reason?',
           options: [
             'The breakdown is finished sooner, because the team writes out the packages',
             'The team estimates the hours itself, so the estimates become more realistic',
             'The sponsor no longer has to approve the deliverables afterwards',
-            'People feel bound to it and see work that you forgot',
+            'People feel committed to it and spot work that you would have forgotten',
           ],
-          answer: 'People feel bound to it and see work that you forgot',
+          answer: 'People feel committed to it and spot work that you would have forgotten',
           close: 'The team estimates the hours itself, so the estimates become more realistic',
-          why: 'Commitment and completeness: people carry out what they helped break down, and they spot packages such as data access or training the night shift. More realistic estimates is also true, but it belongs to estimating itself; it would be the best reason if the breakdown already existed and you asked the team for hours.',
+          why: 'Whoever thought along feels responsible. And a mechanic knows that the night shift needs training too, something you may have forgotten. Better estimates are a gain too. That is the best reason when the breakdown is already done and you only ask for hours.',
         },
         {
           kind: 'best',
@@ -169,39 +171,39 @@ export default {
           ],
           answer: '“Agreed, we start this week. First one hour to see what we’re signing up for.”',
           close: '“Fine, start with what you’re surest about; we’ll do the breakdown later.”',
-          why: 'You go with their drive to do and still get the overview, for one hour. Starting with what they are surest about is also defensible and wins when the work is small and reversible, but then you postpone seeing what the team is signing up for.',
+          why: 'He wants to get going, and he may. That one hour prevents you from running into something big next month. Starting at once with what he is sure of is better for small work you can easily undo. With a whole project you first want to see all of it.',
         },
         {
           kind: 'all',
-          q: 'A project must cut the cancellations of jobs. Which lines in the WBS are a deliverable? Select all that apply.',
+          q: 'Your project has to make sure jobs get cancelled less often. You list the results: things that will exist and that you can check. Which lines belong on that list? Select all that apply.',
           options: [
             'Discuss cancellations with the planners',
-            'A baseline of cancellations per cause',
+            'An overview of the number of cancellations now, per cause',
             'Pull data from the planning system',
-            'A pilot of six weeks in one region',
-            'A readiness check the planners agree with',
+            'A completed pilot of six weeks in one region',
+            'A checklist for each job that the planners agree with',
           ],
           answers: [
-            'A baseline of cancellations per cause',
-            'A pilot of six weeks in one region',
-            'A readiness check the planners agree with',
+            'An overview of the number of cancellations now, per cause',
+            'A completed pilot of six weeks in one region',
+            'A checklist for each job that the planners agree with',
           ],
-          why: 'A deliverable is something that exists at the end and can be checked: a baseline, a pilot, a check. Discussing and pulling data is work to get there, not a deliverable.',
+          why: 'You can show an overview, a completed pilot and a checklist. Discussing and pulling data is work you do to get there. If you put that on the list, you can have been busy without anything to show for it.',
         },
         {
-          q: 'Your WBS is done. A team member says: “We also have to arrange the works council’s consent, but it is nowhere.” What does the 100% rule say?',
+          q: 'You have put all the work of your project in a tree. A team member says: “We also have to get the works council’s consent, but it is nowhere.” The 100% rule says the tree covers all the work. What do you do?',
           hint: 'Ask yourself what the 100 in the rule refers to: 100% of what?',
           options: [
-            'That consent belongs in the schedule rather than in the tree, because the tree shows deliverables',
-            'That consent belongs in the tree as a work package under a deliverable, otherwise nobody does it',
-            'The tree is fine: 100% means the packages are about the same size',
-            'That consent stays out of the tree, because the works council is not part of the project',
+            'Put that consent in the schedule rather than in the tree, because the tree shows results',
+            'Put that consent in the tree as work under a result, otherwise nobody does it',
+            'Leave the tree as it is: 100% means the packages are about the same size',
+            'Keep that consent out of the tree, because the works council is not part of the project',
           ],
-          answer: 'That consent belongs in the tree as a work package under a deliverable, otherwise nobody does it',
+          answer: 'Put that consent in the tree as work under a result, otherwise nobody does it',
           why: 'The branches must together cover all the work. What has to happen and is not in the tree has no owner and no hours. The schedule only comes after the tree.',
         },
         {
-          q: 'Put the steps of a breakdown in the right order.',
+          q: 'You want to put all the work of a project in a tree, so that nothing gets forgotten. Put the steps in the right order.',
           kind: 'order',
           items: [
             'Write down what exists at the end: the deliverables',
@@ -209,7 +211,7 @@ export default {
             'Split each deliverable into work packages',
             'Give each package an owner and a “done when”',
           ],
-          why: 'You start from what exists in the end, hang it in a tree, split each deliverable into packages and only then give each package an owner and a check.',
+          why: 'In the tree you see whether a deliverable is missing; after that it makes sense to split them. A whole deliverable is too big for one owner and one check. A work package is small enough, so that is where you put the name.',
         },
       ],
       situation: {
@@ -264,7 +266,7 @@ export default {
       title: 'Fixing the scope: what’s in and what’s out',
       pre: [
         {
-          q: 'Your project must shorten the lead time of the CNC department. Which line on the scope page is well written?',
+          q: 'On one page you set the limits of your project. It must shorten the lead time of the CNC department. Which line on that page is well written?',
           options: [
             '“Goal: improve the department’s lead time considerably”',
             '“Out of scope: the paint line, the warehouse and new machines”',
@@ -279,6 +281,7 @@ export default {
         {
           id: 'a4',
           title: 'The scope on one page',
+          model: { id: 'pm.plan.scope.a4', after: 1 },
           teach: [
             'A director hears you will shorten the lead time and thinks of the whole factory. You meant only the CNC department, where computer-controlled machines work metal. As long as that is not on paper, you are talking about two different projects.',
             'The scope is what the project delivers and what it does to get there. Anything not in it is not part of the project. A scope statement puts that on one page: the goal, the deliverables, what is out of scope, the assumptions and how you will know it’s done. The breakdown into work packages, small pieces of work, follows afterwards.',
@@ -370,7 +373,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A metalworking company with 120 people wants shorter delivery times. Together with the operations manager you write the page.\n\nGoal: the lead time from order release to finished product in the CNC department from an average of 15 to 8 working days, within four months. Deliverables: baseline, value stream map (a drawing of the flow of material and information), new planning rules, trained planners. Out of scope: paint line, warehouse, new machines. Assumptions: MES data usable from January; the planner has one day a week. Acceptance: an average of at most 8 working days, four weeks in a row, measured in the MES, accepted by the operations manager.\n\nIn week 5 the director asks: “What about the paint line?” You point to the line and note it as a follow-up.',
+            text: 'A 120-person metalworking company wants shorter delivery times. You write the page with the operations manager.\n\nGoal: the lead time from order release to finished product in CNC from an average of 15 to 8 working days, within four months. Deliverables: baseline, value stream map (a drawing of material and information flow), new planning rules, trained planners. Out of scope: paint line, warehouse, new machines. Assumptions: MES data usable from January; the planner has one day a week. Acceptance: average at most 8 working days, four weeks running, measured in the MES, accepted by the operations manager.\n\nIn week 5 the director asks: “What about the paint line?” You point to the line and note it as a follow-up.',
           },
           ask: [
             'r2',
@@ -389,92 +392,92 @@ export default {
             '“The weekly plan is fixed Friday 12:00, used three weeks in a row”',
           ],
           answer: '“The weekly plan is fixed Friday 12:00, used three weeks in a row”',
-          why: 'An acceptance criterion must be checkable: a time and a number of weeks. “Clear and workable” is an opinion, the Lean principles are a way of working, and “as soon as possible” is no criterion.',
+          why: 'On Friday at 12:00 you look whether the plan is fixed: yes or no. Do that for three weeks and it is done. Whether something is “clear” is different for everyone, and you can keep arguing about “as soon as possible”.',
         },
         {
           kind: 'best',
-          q: 'In week 5 the director asks: “And the paint line?” Your scope page says nothing about it. Which line on the page would have best prevented the question?',
+          q: 'One page says what you are working on: shorten the lead time of the CNC department. In week 5 the director asks when you will start on the paint line. That was never the plan. Which line on the page would have best prevented this question?',
           options: [
-            'A sharper goal, naming the department and a number',
+            'A sharper goal, with a number and a date',
             'An exclusion: what the project won’t do',
             'An acceptance criterion with a date',
             'An assumption about the available time',
           ],
           answer: 'An exclusion: what the project won’t do',
-          close: 'A sharper goal, naming the department and a number',
-          why: 'An exclusion fixes the expectation in advance: the question already has an answer on paper. A sharper goal helps too and would win if the confusion were about the goal itself (what “lead time” measures), but it doesn’t say what you exclude; the director has to infer it.',
+          close: 'A sharper goal, with a number and a date',
+          why: 'If it had said that the paint line is not included, the director would have read that at the start. A sharper goal is best when people do not know what exactly you want to achieve. But then the director still has to work out what is left out.',
         },
         {
-          q: 'Your sponsor signed your improvement project’s scope page the middle way: some of it fixed, some of it open. Halfway, the team has learned a lot. Which change can it make without going back to the sponsor?',
+          q: 'Your sponsor signed for a goal (at most 5% of orders late) and for what is not part of the project. How to get there was left open. Halfway, the team knows much more. Which change can it make on its own?',
           options: [
-            'Swap the planned software for a new shift handover, as that tackles the cause better',
+            'Change the shift handover instead of building the planned software, as that works better',
             'Tighten the target from 5% to 3% late orders, as the first results are ahead of plan',
             'Add the warehouse to the project, as most of the delay turns out to start over there',
             'Measure average days late instead of late orders, as that shows the progress better',
           ],
-          answer: 'Swap the planned software for a new shift handover, as that tackles the cause better',
-          why: 'The middle way fixes the goal and what is out of scope, not the solution. A tighter target, another measure or taking in the warehouse all change what was signed, however sensible they sound.',
+          answer: 'Change the shift handover instead of building the planned software, as that works better',
+          why: 'The sponsor signed for the goal and the limits, not for the software. Within those the team may choose a better way. A tighter target, another measure or taking in the warehouse change the agreement itself, so the sponsor decides about those.',
         },
         {
-          q: 'The planner says: “The MES data is reliable from January, I’m counting on that.” What do you do with it on the page?',
+          q: 'The planner says: “The data from the production system is right from January on, I am counting on that.” You are making one page with what belongs to your project. How do you put this on it?',
           options: [
-            'Include it as a deliverable and give it an owner in the WBS',
-            'Write it down as a constraint, because data quality can’t be changed by the project',
-            'Write it down as an acceptance criterion, so the sponsor signs for it',
-            'Write it down as an assumption and put the important ones on the risk register',
+            'As a result of your project, with an owner',
+            'As a constraint, because it is not up to you',
+            'As a fact, because the planner knows that system',
+            'As an assumption, and on the risk list too',
           ],
-          answer: 'Write it down as an assumption and put the important ones on the risk register',
-          why: 'It isn’t proven yet, so it is an assumption; if it’s wrong it is a risk that has already happened. A constraint is fixed (budget, end date); data quality isn’t.',
+          answer: 'As an assumption, and on the risk list too',
+          why: 'The planner counts on it, but nobody has checked it. If you write it down that way, your sponsor knows it may still disappoint. A constraint is already fixed, such as the budget or the summer shutdown. Even someone who knows the system well can be wrong.',
         },
         {
-          q: 'Which of these are constraints: limits that are already fixed? Select all that apply.',
+          q: 'You list what your project has to deal with. Constraints are limits that are already fixed. Assumptions are things you count on, but which can still go wrong. Which are constraints? Select all that apply.',
           kind: 'all',
           options: [
             'The budget the board has released',
             'The data is correct from January',
             'The summer shutdown of the factory',
-            'The shift leaders have 4 hours a week',
+            'The shift leaders will be able to free up 4 hours a week',
             'The supplier delivers on time',
           ],
           answers: [
             'The budget the board has released',
             'The summer shutdown of the factory',
           ],
-          why: 'Budget and shutdown are fixed, even if the project finds that awkward. That the data is right, the shift leaders have time and the supplier delivers on time is not yet proven: those are assumptions.',
+          why: 'The budget has been released and the summer shutdown is in the calendar: you have to plan around those. The data, the shift leaders and the supplier may still disappoint. You write those down as assumptions, so that someone checks them.',
         },
         {
-          q: 'Match each line to the part of the scope page where it belongs.',
+          q: 'On one page you set the limits of your project: what you won’t do, what is fixed, what you assume and when it is good enough. Where does each line belong?',
           kind: 'match',
           pairs: [
             [
-              'We do not do the paint line',
+              'We do not take on the paint line',
               'Out of scope',
             ],
             [
-              'The planner has one day a week',
+              'We count on the planner freeing up one day a week',
               'Assumption',
             ],
             [
-              'An average of at most 8 working days, four weeks in a row',
+              'Orders are done in 8 working days or less on average, four weeks in a row',
               'Acceptance criterion',
             ],
             [
-              'The summer shutdown starts in week 29',
+              'The factory’s summer shutdown starts in week 29',
               'Constraint',
             ],
           ],
-          why: 'What the project does not do is an exclusion, what is not yet proven an assumption, what you can check an acceptance criterion and what is fixed a constraint.',
+          why: 'Nobody can be surprised about the paint line later. Whether the planner has time remains to be seen. The 8 working days show whether the project succeeded. And you cannot change the summer shutdown, so you plan around it.',
         },
         {
-          q: 'A director hears “we shorten the lead time” and thinks of the whole factory. You mean one department. What is the best way to find that difference before the project starts?',
+          q: 'You tell a director: “We are going to shorten the lead time.” He is keen and thinks of the whole factory. You mean one department, but neither of you notices. How do you best discover that before the start?',
           options: [
-            'Send the director a progress email once the project is running',
-            'Wait until the director asks questions about the scope',
-            'Put the goal and the department on one page and have it read',
-            'Write a detailed plan for the whole project',
+            'Ask him whether he agrees with the goal',
+            'Send him a weekly message about the progress',
+            'Have him read one page on what is in and out',
+            'Have him approve a complete project plan',
           ],
-          answer: 'Put the goal and the department on one page and have it read',
-          why: 'On paper you see at once that you mean different things, before work and money are in it. A progress email comes too late, and nobody reads a long plan.',
+          answer: 'Have him read one page on what is in and out',
+          why: 'As soon as he reads which departments are not included, he will say so. If you just ask whether he agrees with the goal, he says yes, and you still mean different things. He probably won’t read a thick plan, and a weekly message comes after the start.',
         },
       ],
       situation: {
@@ -529,7 +532,7 @@ export default {
       title: 'Product-based planning (PRINCE2)',
       pre: [
         {
-          q: 'You are a project manager at a grid operator that uses PRINCE2. Your team starts with a weekly schedule of tasks, but the steering group asks what the project delivers. Where does product-based planning start?',
+          q: 'You lead a project at a grid operator. Your team starts with a weekly schedule of tasks, but the steering group asks what the project delivers. You choose to plan from the products first. Where do you start?',
           options: [
             'With the team’s tasks, grouped per week',
             'With the budget the steering group releases for the project',
@@ -537,7 +540,7 @@ export default {
             'With the team’s availability over the coming weeks',
           ],
           answer: 'With the end product and its acceptance by the customer',
-          why: 'Product-based planning starts from the end product: what it is and when the customer accepts it. Tasks, budget and staffing come after.',
+          why: 'If you know when the customer accepts the end product, you also know what work it takes. If you start with tasks, budget or people, you plan work without knowing whether it is any use to the customer.',
         },
       ],
       parts: [
@@ -602,6 +605,7 @@ export default {
         {
           id: 'external',
           title: 'Products from outside',
+          model: { id: 'pm.plan.products.external', after: 1 },
           teach: [
             'An external product is something the project needs but does not make itself: the drawing from the machine builder, IT access, the advice of the works council (the elected group of employees that has a say in decisions). In the diagram it gets a different shape, usually an oval.',
             'Precisely those products from outside often decide the schedule, and nobody in the team controls them. Put an owner on each, and the date by which you need it at the latest.',
@@ -648,39 +652,39 @@ export default {
       said: 'What you hear in projects: “A product description for a training? We just give the training, don’t we?”',
       recall: [
         {
-          q: 'Put the four steps of product-based planning in the right order.',
+          q: 'PRINCE2 has you plan a project starting from what has to be delivered, not from the tasks. Put the four steps in the right order.',
           kind: 'order',
           items: [
             'Describe the end product and when the client accepts it',
             'Draw the tree of all products',
-            'Write a product description for each important product',
-            'Draw the product flow diagram with the order',
+            'Write a product description for the most important products in that tree',
+            'Draw the order in which the products follow one another',
           ],
           why: 'First you know what the end product is, then which products belong to it, then what each must achieve. Only when you know all products can you put them in order.',
         },
         {
-          q: 'The pilot depends on a template for switching plans that the control centre makes itself. How do you put it in the product flow diagram and the schedule?',
+          q: 'For the trial in your project a new form is needed. Another department makes it, not your team. You keep a list of what the project needs, with a schedule. How do you put the form in it?',
           options: [
-            'Not separately: it is already in the pilot’s product description',
-            'As a work package of the team, with hours and an owner from the team',
-            'As a management product of the steering group, with a decision date',
-            'As an external product, with an owner at the control room and a date',
+            'Not separately, since it is already in the description of the trial',
+            'As work of the team, with hours and an owner from the team',
+            'As a document of the steering group, with a decision date',
+            'As something from outside, with a name in that department and a latest date',
           ],
-          answer: 'As an external product, with an owner at the control room and a date',
-          why: 'The project doesn’t make the template itself, so it is an external product: an ellipse with an owner outside the team and the latest date you need it. As a work package you would suggest you control it.',
+          answer: 'As something from outside, with a name in that department and a latest date',
+          why: 'You do not control the making of it, but your trial does wait for it. With a name you know whom to call, and with a date that department knows when it is really needed. If you put it with your own team, nobody watches it.',
         },
         {
           kind: 'best',
-          q: 'You write the product description of “trained work planners”. Where is it best to put extra time?',
+          q: 'One of the results of your project is “trained work planners”. You describe in advance on one page what that product is. Where is it best to put extra time?',
           options: [
             'The purpose of the product: why we train them',
             'The composition: which parts the training consists of',
             'Who gives the training and what it costs',
-            'The quality criteria: what the team lead checks',
+            'How the team lead can tell that it is good enough',
           ],
-          answer: 'The quality criteria: what the team lead checks',
+          answer: 'How the team lead can tell that it is good enough',
           close: 'The purpose of the product: why we train them',
-          why: 'A large part of a product description is about quality: without a criterion nobody knows when it is done, and this is where you answer “who says this is good, and how can they tell?”. The purpose is useful too and wins when nobody knows why the product is needed; for trained work planners the purpose is clear, the checkable end point is not.',
+          why: 'Without a check nobody knows when the training is done. Write down who judges it and what they look at. Describing the purpose is the runner-up: choose it when nobody remembers why the training is needed.',
         },
         {
           q: 'The pilot of a new packing method cannot start without a test report from an outside lab. Your team needs that report first, to set up the packing machine. The lab asks what date you need it by. What do you answer?',
@@ -691,10 +695,10 @@ export default {
             'The first day your lab can manage, as an early report leaves us the most room',
           ],
           answer: 'The day the team starts on the machine, as that work cannot go ahead without it',
-          why: 'For something from outside you name the date by which you need it at the latest: when the first work that needs it starts. The pilot date is too late for setting up the machine, and the lab’s own date or “as early as you can” say nothing about when you need it.',
+          why: 'On that day your team is standing at the machine and can’t go on without the report. If it only comes at the start of the pilot, the machine isn’t set up yet. If you say “as early as possible”, the lab doesn’t know what is really needed.',
         },
         {
-          q: 'A team writes down what the project makes. Which line is a product in product-based planning?',
+          q: 'Your team writes down what the project delivers. A product is something that will exist and that someone can judge. Which line is a product?',
           options: [
             'Train the job preparers',
             'Meet weekly with the steering group',
@@ -705,28 +709,28 @@ export default {
           why: 'A product is something that will exist and that someone can judge. Training, meeting and running the pilot are activities, work to arrive at a product.',
         },
         {
-          q: 'Which of these belong in the product tree of the project? Select all that apply.',
+          q: 'You draw a tree of all the products your project has to make, including the documents and decisions for running the project. Which lines belong in it? Select all that apply.',
           kind: 'all',
           options: [
             'An approved measuring method',
             'Running the pilot with the job preparers',
-            'The steering group’s rollout decision',
+            'The steering group’s decision about the rollout',
             'Trained job preparers',
             'The project plan',
           ],
           answers: [
             'An approved measuring method',
-            'The steering group’s rollout decision',
+            'The steering group’s decision about the rollout',
             'Trained job preparers',
             'The project plan',
           ],
-          why: 'A measuring method and trained job preparers are products, the decision and the plan are management products: they also have to be made. Running the pilot is an activity, not a product.',
+          why: 'Ask for each line: can you show it later? A method, trained people, a decision and a plan, yes. “Running the pilot” is something you do. The product of that is, for example, a report with the outcome.',
         },
         {
-          q: 'Your team works on five products. For which product in a small improvement project do you write the full product description?',
+          q: 'Your improvement project delivers four things. A full description with requirements per product takes time. For which product do you do that for sure?',
           options: [
             'The new switching plan template, which the control room must approve',
-            'The agenda of the weekly meeting with the team',
+            'The agenda of the weekly meeting with the team about the progress',
             'The team’s list of hours worked on the project',
             'A note with the outcome of the baseline measurement',
           ],
@@ -865,6 +869,7 @@ export default {
         {
           id: 'rolling',
           title: 'Planning in waves',
+          model: { id: 'pm.plan.control.rolling', after: 1 },
           teach: [
             'Rolling wave planning is the opposite of fixing everything up front: you only detail what is close. The coming six to eight weeks are work packages with an owner and an estimate; further away are rough blocks.',
             'Such a planning package has a goal, rough size and budget, but no tasks yet. At a fixed moment, such as a phase change, you work out the next wave. That is not a scope change: only the detail comes later.',
@@ -905,18 +910,18 @@ export default {
       said: 'What you hear in projects: “I want to know now what happens in month eight. Down to the week.”',
       recall: [
         {
-          q: 'Your tolerance on the end date is one week and your project buffer is used up. You forecast that a supplier delay moves the end date three weeks. What do you do first according to PRINCE2?',
+          q: 'The steering group lets the end date slip one week at most. A supplier is late, and you expect three weeks’ delay. Your reserve is used up. The supplier will know its final date on Friday. What do you do?',
           options: [
-            'You report it once the tolerance has actually been exceeded, so you don’t raise a false alarm',
-            'You report the forecast breach now as an exception to the steering group',
-            'You adjust the baseline and let the sponsor know afterwards',
-            'You ask the team to catch up the three weeks with overtime',
+            'Wait for the date on Friday, and then report it with certainty',
+            'Tell the steering group today that you expect three weeks’ delay',
+            'Arrange overtime today, and report what then remains',
+            'Make a new schedule today, and present that on Friday',
           ],
-          answer: 'You report the forecast breach now as an exception to the steering group',
-          why: 'If you forecast that a tolerance will be exceeded, you report it straight away as an exception, not once it has happened. You can’t adjust the baseline yourself outside your margin; catching up with overtime is an option to put to the steering group, not a replacement for the report.',
+          answer: 'Tell the steering group today that you expect three weeks’ delay',
+          why: 'You expect to pass the agreed limit, and then it is up to the steering group. Each day sooner gives it more choice. You sort out the date and the overtime while it already knows. Waiting first is fine as long as you think you will stay within that one week.',
         },
         {
-          q: 'A change request adds 9 weeks of work on the critical path. The project buffer is 4 weeks. The steering group says yes and nothing else moves. How far does the end date move?',
+          q: 'The steering group approves a change: 9 weeks of extra work on tasks that set the end date. At the end of your schedule there are 4 weeks of reserve time, the project buffer. You may use all of it for this. How far does the end date move?',
           options: [
             '4 weeks',
             '5 weeks',
@@ -924,22 +929,22 @@ export default {
             '13 weeks',
           ],
           answer: '5 weeks',
-          why: 'Extra work on the critical path moves the end date, minus the buffer that is left: 9 − 4 = 5 weeks.',
+          why: 'The reserve time takes up the first 4 weeks. The other 9 − 4 = 5 weeks are added to the end date. Also say that the reserve is now gone: any further setback on these tasks moves the end.',
           hint: 'What does the buffer take up, and what is left over?',
         },
         {
-          q: 'In week 8 you work out the planning package “roll-out to line 4” into work packages with an owner and an estimate. A manager says: “This is a scope change, so it goes to the steering group.” What is your answer?',
+          q: 'Your approved schedule has a rough block “roll-out to line 4”, with goal and budget. In week 8 you break it down into tasks. A manager says: “That is a change, so it goes to the steering group.” What do you say?',
           options: [
-            'Agreed: new tasks in the schedule are a change to the baseline',
-            'No, planning packages sit outside the baseline and may change freely',
-            'Agreed, because working out a package requires an impact analysis',
+            'Agreed: new tasks mean that the agreement with the steering group has changed',
+            'No, rough blocks fall outside the approved schedule and are free',
+            'Agreed, because adding tasks first needs an estimate of the effects',
             'No: the content was already agreed, only the detail is added',
           ],
           answer: 'No: the content was already agreed, only the detail is added',
-          why: 'The planning package already had a goal, size and budget; working out its tasks doesn’t change the scope. Planning packages are in the baseline, so “change freely” is wrong too.',
+          why: 'The steering group already said yes to the goal and the money for line 4. Now you only write down who does what. If it gets more expensive or bigger than agreed, you do go back. So you may not change everything yourself.',
         },
         {
-          q: 'A change adds two weeks of work to a task off the critical path, which has three weeks of total float. The same task also starts a week late because of a late supplier. What happens to the end date?',
+          q: 'A task in your schedule has three weeks of float: that is how far it can slip before the project finishes later. A change adds two weeks of work to the task. It also starts a week late, because of a late supplier. What happens to the end date?',
           options: [
             'It moves 3 weeks: two weeks of work and a week of delay',
             'It moves 2 weeks: the late start disappears against the float',
@@ -947,21 +952,21 @@ export default {
             'It moves 1 week: the float covers two of the three weeks',
           ],
           answer: 'It stays the same: the float covers both, and is then used up',
-          why: 'The float is 3 weeks and 2 + 1 = 3 weeks go into it: the end date stays the same, but the task now has no float left and the next setback does move the end.',
+          why: 'Two weeks of extra work and a week’s later start make three weeks together. That just fits. The task now has no room left: if it slips one more day, the end does move. So watch it closely.',
         },
         {
           q: 'In week 6 a sponsor wants an extra part added. Your team says: “Wasn’t that already in?” What helps you most to settle this?',
           options: [
-            'The signed scope baseline from week 2, which does not include the part',
+            'The signed agreement from week 2 on what the project delivers',
             'The progress report of the past weeks, with the planned work',
             'The risk list, because it holds the changes that may come',
             'The conversation with the sponsor, because they know best what they meant',
           ],
-          answer: 'The signed scope baseline from week 2, which does not include the part',
-          why: 'The baseline is the approved version with a date. With it you see whether something is really extra. A report or a conversation mostly gives memories, and those differ.',
+          answer: 'The signed agreement from week 2 on what the project delivers',
+          why: 'On paper you see whether the part was agreed. Such a signed version with a date is called a scope baseline. In a conversation people say what they remember, and that is not always the same.',
         },
         {
-          q: 'Match each situation to what you do.',
+          q: 'With the steering group you agreed a tolerance: how far the end date may move without asking them. Match each situation to what you do.',
           kind: 'match',
           pairs: [
             [
@@ -977,28 +982,28 @@ export default {
               'You adjust yourself and keep the steering group informed',
             ],
             [
-              'You work out the tasks of a planning package',
+              'You work out an approved block of the schedule into tasks',
               'That is not a scope change: only the detail is added',
             ],
           ],
-          why: 'Within the margin you adjust yourself; if you expect to go outside it, you report at once. If the content changes, the steering group decides. The detail of a package was already agreed.',
+          why: 'Within the agreed room you decide yourself. If you expect to go beyond it, the steering group wants to hear that now, while they can still choose. They also decide about different content. Just filling in details does not change the agreement.',
         },
         {
-          q: 'A team member explains rolling wave planning to the steering group. Which statements fit it? Select all that apply.',
+          q: 'On your project you plan only the coming weeks in detail and the rest roughly. A team member explains this to the steering group. Which statements fit it? Select all that apply.',
           kind: 'all',
           options: [
             'The coming weeks are work packages with an owner and an estimate',
             'The tasks up to the end are fixed on day one',
             'Far ahead there are rough blocks with goal, size and budget',
-            'The steering group gets an end date at the end',
-            'At a phase change you work out the next wave',
+            'The steering group gets an end date when the work is finished',
+            'At the start of a new phase you work it out',
           ],
           answers: [
             'The coming weeks are work packages with an owner and an estimate',
             'Far ahead there are rough blocks with goal, size and budget',
-            'At a phase change you work out the next wave',
+            'At the start of a new phase you work it out',
           ],
-          why: 'Rolling wave details only what is close and works out the rest as you get closer. Fixing everything up front is the opposite, and a rough end date still exists.',
+          why: 'About the coming weeks you know enough to plan tasks. About later you do not know enough yet, so there you work with blocks. That is called rolling wave. The steering group does get an end date at once; it becomes more accurate along the way.',
         },
       ],
       situation: {
@@ -1054,7 +1059,7 @@ export default {
       title: 'Critical path and the one-page plan',
       pre: [
         {
-          q: 'A task off the critical path has three weeks of slack and runs one week late. What does that mean for the end date?',
+          q: 'A task in your schedule runs one week late. Between the end of this task and the work that waits for it there were three weeks of room: the slack. What does that mean for the end date of the project?',
           options: [
             'It moves one week, because the project is as late as its last task',
             'It moves three weeks, because the slack disappears once a task slips',
@@ -1062,7 +1067,7 @@ export default {
             'It stays the same: the slip fits within that task’s slack',
           ],
           answer: 'It stays the same: the slip fits within that task’s slack',
-          why: 'Slack is exactly the room to slip without moving the end. Only when the slip is bigger than the slack does the end date move.',
+          why: 'Of the three weeks of room one is now used up. The work that follows can still start on time. The next work has to wait once this task runs more than three weeks late.',
         },
       ],
       parts: [
@@ -1179,18 +1184,18 @@ export default {
             '“Analysis phase of the project”',
           ],
           answer: '“Go/no-go on the roll-out decided”',
-          why: 'A milestone is a moment with a decision or a visible result. A meeting, a running pilot and a phase last a while; you can’t tick them off on one day.',
+          why: 'On one day you can say: the decision has been taken, yes or no. “The pilot is running” can be true for weeks, and a meeting happens every week. They don’t show you whether you are on schedule.',
         },
         {
-          q: 'You must finish the project two weeks earlier. The schedule shows two chains: one critical and one with three weeks of slack. Where do you look for gains first?',
+          q: 'Your project has to finish two weeks earlier. The schedule shows two chains of tasks side by side. One is the longest. The other can slip three weeks without moving the end. Where do you look for gains first?',
           options: [
-            'In the critical chain, because it sets the end date',
-            'In the chain with slack, because gains cost least there',
+            'In the longest chain, because it sets the end date',
+            'In the chain with room, because gains cost least there',
             'In the cheapest tasks, whatever the chain',
             'In the chain with the longest task, as it has the most give',
           ],
-          answer: 'In the critical chain, because it sets the end date',
-          why: 'Only the critical chain sets the end date: gaining time in the chain with slack doesn’t change the end. The cheapest task only helps if it lies on the critical path, and shortening a long task off the critical path gains nothing either.',
+          answer: 'In the longest chain, because it sets the end date',
+          why: 'The project is done when the longest chain is done. If you make the other one shorter, it just waits longer. A cheap or a long task also helps you if it is in the longest chain, and not otherwise.',
         },
         {
           q: 'You want to find a project’s dependencies at a client. Which question to each owner works best?',
@@ -1201,7 +1206,7 @@ export default {
             '“Who on the team can take over your tasks?”',
           ],
           answer: '“What do you need from someone else before you can start?”',
-          why: 'A dependency is what you need from someone else to be able to start. The other questions are about duration, progress and staffing; they help with other parts of the schedule.',
+          why: 'Then someone says, for example: “I am waiting for the drawing from Design.” That is exactly the dependency that has to go in the plan. How long something takes or who can take it over, you ask after that.',
         },
         {
           q: 'You make a Gantt chart for the client. What goes on it? Select all that apply.',
@@ -1219,10 +1224,10 @@ export default {
             'The weeks as columns',
             'Bars for the work',
           ],
-          why: 'A Gantt chart shows time running left to right: rows with an owner, weeks, bars and diamonds for milestones. Budget and likelihood belong on other lists, otherwise the page fills up.',
+          why: 'The client wants to see at a glance what is finished when, and who does it. If you add money and risks too, he can’t see the plan for the numbers. Those belong in the budget and the risk list.',
         },
         {
-          q: 'Match each situation to what happens to the end date.',
+          q: 'Tasks in a schedule sometimes slip. The critical path is the longest chain of tasks, float is how much a task can slip without consequence. Match each situation to the consequence.',
           kind: 'match',
           pairs: [
             [
@@ -1238,7 +1243,7 @@ export default {
               'Both are critical',
             ],
             [
-              'You shorten the critical chain too far',
+              'You make the longest chain shorter than the second longest',
               'Another chain becomes critical',
             ],
           ],
@@ -1365,7 +1370,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At a grid operator you lead a project to introduce a readiness check (a check that permits, materials and crew are arranged) before jobs enter the weekly schedule. Nobody knows exactly which checks matter.\n\nSchedule for the steering group: baseline ready week 4, pilot live week 8, go/no-go for rollout (the decision to continue or stop) week 16. Inside that: rounds of two weeks.\n\nRound 1: a paper checklist with five checks, used by two planners. Review: “check 4 takes too much time and never drops anything”, so it goes. Round 2: the switching plan check added, which the operations control centre (the control room that runs the grid remotely) asked for.\n\nBy week 8 the checklist has been tested on 60 real jobs, and the planners helped shape it, so they defend it.',
+            text: 'At a grid operator you lead a project to introduce a readiness check (a check that permits, materials and crew are arranged) before jobs enter the weekly schedule. Nobody knows exactly which checks matter.\n\nSchedule for the steering group: baseline ready week 4, pilot live week 8, go/no-go for rollout (the decision to continue or stop) week 16. Inside that: rounds of two weeks.\n\nRound 1 of the readiness check: a paper checklist with five checks, used by two planners. Review: “check 4 takes too much time and never drops anything”, so it goes. Round 2: the switching plan check added, which the operations control centre (the control room that runs the grid remotely) asked for.\n\nBy week 8 the checklist has been tested on 60 real jobs, and the planners helped shape it, so they defend it.',
+            split: 'Round 1 of the readiness',
           },
           ask: [
             'r2',
@@ -1433,7 +1439,7 @@ export default {
             'A signed-off phase with fixed requirements',
           ],
           answer: 'Something working that users react to',
-          why: 'A round ends with something working that users react to; that provides the feedback you steer by. Reports and signed-off phases belong to another way of working.',
+          why: 'A shift leader who uses the dashboard himself sees at once that a figure is missing. You hear that after two weeks and not after half a year. He can’t try out a report or a schedule.',
         },
         {
           q: 'The management of a factory wants a full plan with dates for a four-month improvement project. You want to work in rounds because the solution is still open. What is the best response?',
@@ -1457,46 +1463,46 @@ export default {
           ],
           answer: '“How sure are we about what the solution looks like?”',
           close: '“What does the sponsor expect from the approach?”',
-          why: 'Certainty about the solution decides whether planning up front works or whether you must learn in rounds. The sponsor’s expectation decides how you report (milestones), but not whether phases or rounds work; that question wins once the choice is made and what remains is how to present the approach.',
+          why: 'If you already know what has to come, you can plan it beforehand. If you don’t, you learn it in rounds. What the sponsor expects is the better question when the approach is already fixed and you want to know how to keep him informed.',
         },
         {
-          q: 'A colleague describes what a pilot is. Which statements are right? Select all that apply.',
+          q: 'You want to try out a new checklist before the whole company works with it: a pilot. What do you agree about that? Select all that apply.',
           kind: 'all',
           options: [
-            'It is a small trial in one place',
-            'It is the first rollout, with no way back',
-            'It has an end date',
-            'It has a way back if it does not work',
+            'We try it in one region',
+            'We introduce it everywhere right after that date',
+            'We agree an end date',
+            'We go back to the old way if it does not work',
           ],
           answers: [
-            'It is a small trial in one place',
-            'It has an end date',
-            'It has a way back if it does not work',
+            'We try it in one region',
+            'We agree an end date',
+            'We go back to the old way if it does not work',
           ],
-          why: 'A pilot is small and bounded and has an end date and a way back. A rollout with no way back is no longer a trial.',
+          why: 'You want to learn without the whole company suffering. So you keep it small, agree when it stops and can go back. Whether it goes everywhere afterwards, you decide once you know the outcome. If that is fixed now, it is no longer a trial.',
         },
         {
-          q: 'Match each situation to the method that fits best.',
+          q: 'For each project you choose how to work. Match each project to the method that fits it best.',
           kind: 'match',
           pairs: [
             [
-              'Replacing an MV station to a fixed design',
-              'Waterfall',
+              'Replacing a medium-voltage station to a fixed design',
+              'Waterfall: first design it all, then build',
             ],
             [
               'A dashboard for shift leaders whose figures are still unknown',
-              'Agile in short rounds',
+              'Agile: short rounds, adjusting after each round',
             ],
             [
               'A fixed end date for the steering group and an open solution',
-              'Hybrid',
+              'Hybrid: fixed milestones, with short rounds in between',
             ],
             [
               'Try first on one line, with a way back',
-              'Pilot',
+              'Pilot: a small trial in one place',
             ],
           ],
-          why: 'Fixed, predictable things fit waterfall, an open solution fits rounds. Hybrid combines a fixed date with rounds, a pilot is a small trial with a way out.',
+          why: 'If the design is fixed, you can plan it all up front. If you do not know yet what is needed, you learn that in rounds. If the date is fixed and the solution open, you need both. And if you want a way back, start small.',
         },
       ],
       situation: {
@@ -1608,6 +1614,7 @@ export default {
         {
           id: 'backward',
           title: 'Backward pass and total float',
+          model: { id: 'pm.plan.network.backward', after: 1 },
           teach: [
             'The backward pass goes from right to left. The latest finish of the last activity is the project duration; the latest start is the latest finish minus the duration. If an activity has more successors, you take the smallest latest start.',
             'Total float is the latest start minus the earliest start: how much an activity may slip without moving the end date. Activities with zero total float form the critical path.',
@@ -1674,7 +1681,7 @@ export default {
       said: 'What you hear in projects: “According to MS Project we still have two weeks of float. On which task, actually?”',
       recall: [
         {
-          q: 'In a network, A (3 weeks) comes before B (9 weeks) and C (4 weeks). D (6 weeks) only starts when B and C are done. What is the total float of C?',
+          q: 'Task A takes 3 weeks. Then B (9 weeks) and C (4 weeks) start at the same time. D (6 weeks) starts once both B and C are done. How many weeks can C slip without the project finishing later, so how much float does C have?',
           options: [
             '5 weeks',
             '8 weeks',
@@ -1682,45 +1689,45 @@ export default {
             '13 weeks',
           ],
           answer: '5 weeks',
-          why: 'A-B-D takes 3 + 9 + 6 = 18 weeks, A-C-D 3 + 4 + 6 = 13 weeks. So C may slip 18 − 13 = 5 weeks without moving the end.',
+          why: 'D waits for B, and that takes 9 weeks. C is done after 4 weeks and can therefore slip 9 − 4 = 5 weeks. A and D take equally long for both, so they make no difference.',
           hint: 'How much room does the chain through C have compared with the longest one?',
         },
         {
-          q: 'You calculate the network and see that activity F has zero total float. The planner still wants to start F a week later because the team lead is on holiday. What does that mean for the project?',
+          q: 'Float is how much a task can slip before the whole project finishes later. In your schedule task F has zero float. The planner wants to start F a week later, because the team lead is on holiday. What does that mean for the project?',
           hint: 'Suppose F is done a week later. Follow the chain to the end: what happens there?',
           options: [
             'The end date stays the same: zero float means F is independent',
             'The end date holds unless F also takes longer than planned',
             'The end date moves a week, unless you gain a week elsewhere',
-            'It stays with F; F’s successors are not affected',
+            'It stays with F; the tasks after F are not affected',
           ],
           answer: 'The end date moves a week, unless you gain a week elsewhere',
-          why: 'Zero total float means F is on the critical path: starting a week later moves the end a week, unless you win that week back elsewhere. Starting late is enough: with zero float any later start moves the end, even if F itself takes no longer.',
+          why: 'Zero float means there is not a day to spare: the next task waits for F, and so on until the end. If F starts a week later, the rest is a week later too. You can prevent that by making another task in that row shorter.',
         },
         {
-          q: 'Two tasks in a row in the same chain share 3 weeks of total float. The first task runs two weeks late. The owner of the second task thinks they still have three weeks of float. What do you say?',
+          q: 'Two tasks in a row may slip 3 weeks together before the project finishes later: their float. The first task runs two weeks late. The owner of the second thinks they still have three weeks of float. What do you say?',
           options: [
             'They are right: float belongs to the task itself, not to the chain',
-            'They have no float left: the first task has made the chain critical',
+            'They have no float left: the first task has used it up',
             'The end date moves two weeks, because the second task now starts late',
             'They have only one week left: they share the float with the first task',
           ],
           answer: 'They have only one week left: they share the float with the first task',
-          why: 'Total float is shared along the chain: the first task used 2 of the 3 weeks, so 1 is left for the second. The end hasn’t moved yet; the chain becomes critical once the three weeks are used up.',
+          why: 'The three weeks are for the two tasks together. The first used two of them, so there is one left. The end date does not move yet, but it will if the second task slips more than a week. So tell them in time.',
         },
         {
-          q: 'A planner shows a network from MS Project with a critical path of 14 weeks. You suspect the path is wrong. What do you check first?',
+          q: 'A planner had MS Project calculate which tasks set the end date: 14 weeks together. The program works with the links and dates the planner entered. You do not trust the outcome. What do you check first?',
           options: [
-            'Whether the tasks are roughly equal in length, so the path is reasonable',
-            'Whether it contains tasks without predecessor or successor, and fixed dates',
-            'Whether the durations were set with three-point estimates',
-            'Whether the tasks with the least float have an owner',
+            'Whether the tasks are roughly equal in length, so that 14 weeks is reasonable',
+            'Whether there are loose tasks, with nothing before or after, and dates that are fixed',
+            'Whether the durations of the tasks were estimated with a best and a worst case',
+            'Whether the tasks with the least room have an owner',
           ],
-          answer: 'Whether it contains tasks without predecessor or successor, and fixed dates',
-          why: 'The software calculates the path; your job is to check the logic. Tasks without predecessor or successor and fixed dates that override the logic give a critical path that looks nice but is wrong. Three-point estimates and owners improve the schedule, but they leave an error in the logic in place.',
+          answer: 'Whether there are loose tasks, with nothing before or after, and dates that are fixed',
+          why: 'If a task is not linked to anything, the program does not see that other work waits for it. If someone fixes a date, that task does not move along when the work before it runs late. In both cases the outcome is wrong, however well the rest was estimated.',
         },
         {
-          q: 'Match each relation between two activities to what it means.',
+          q: 'In a schedule task B depends on task A. That can happen in four ways. Match each way to what it means.',
           kind: 'match',
           pairs: [
             [
@@ -1740,24 +1747,24 @@ export default {
               'Time has to pass between A and B first, such as concrete curing',
             ],
           ],
-          why: 'Finish-to-start is the ordinary order. With start-to-start two tasks run together, with finish-to-finish the second cannot finish earlier. A lag is time in which nobody works, as when curing.',
+          why: 'Most tasks follow each other: first A done, then B. Sometimes B can run alongside, or they have to finish together. If you choose the wrong way, the end date is wrong. And if you forget that concrete has to cure, everyone stands waiting.',
         },
         {
-          q: 'In a network activity C has a total float of 3 weeks. Which statements are right? Select all that apply.',
+          q: 'The owner of task C wants to start two weeks later. C has 3 weeks of float: it may slip that much before the whole project finishes later. What do you answer? Select all that apply.',
           kind: 'all',
           options: [
-            'C may slip 3 weeks without the end date moving',
-            'C is on the critical path',
-            'The latest start of C is 3 weeks after its earliest start',
-            'Activities with total float 0 are on the critical path, C is not',
-            'The earliest start of C equals its latest start',
+            '“Fine, the end date does not move then”',
+            '“No, because C is on the critical path”',
+            '“Your latest start is 3 weeks after your earliest start”',
+            '“If C had no float, I would say no”',
+            '“No, your earliest and your latest start are the same”',
           ],
           answers: [
-            'C may slip 3 weeks without the end date moving',
-            'The latest start of C is 3 weeks after its earliest start',
-            'Activities with total float 0 are on the critical path, C is not',
+            '“Fine, the end date does not move then”',
+            '“Your latest start is 3 weeks after your earliest start”',
+            '“If C had no float, I would say no”',
           ],
-          why: 'Total float is latest start minus earliest start, so 3 weeks of room before the end moves. Only float 0 means critical; C has room, so it is not on the path and does not start at a single moment.',
+          why: 'C can start up to three weeks later without affecting the end. That is the difference between the earliest and the latest start. Tasks on the critical path, the longest chain of tasks, do not have that room: their float is 0. So C does not belong there.',
         },
         {
           q: 'Activity E has two predecessors: F is finished after 6 weeks at the earliest and G after 8 weeks. E takes 3 weeks. When is E finished at the earliest?',
@@ -1823,9 +1830,9 @@ export default {
       title: 'Speeding up and tracking the schedule',
       pre: [
         {
-          q: 'You gain two weeks by letting the operator training overlap with the last changes to the machine. What do you mainly pay for that?',
+          q: 'You want to gain two weeks by starting the operator training while the machine is still being changed. What do you mainly pay for that?',
           options: [
-            'Extra money for overtime and extra technicians',
+            'Extra money for overtime and extra technicians on the machine',
             'The risk of rework if the machine still changes',
             'A longer critical path, because two tasks now run together',
             'Nothing: the order changes, the content doesn’t',
@@ -1838,6 +1845,7 @@ export default {
         {
           id: 'two',
           title: 'Two ways to speed up',
+          model: { id: 'pm.plan.compress.two', after: 1 },
           teach: [
             'The preparation for moving a packing line takes 20 weeks, but the summer shutdown already starts in 17. You have to win three weeks. You then have two classic levers, both only useful on the critical path. Crashing: putting extra people, overtime or money into making an activity shorter. Fast-tracking: doing activities that were planned one after the other partly at the same time.',
             'Crashing costs mostly money. Fast-tracking mainly costs risk, because you start something before its input is final. For example training the operators while the last changes to the machine are still going on, or ordering a part before the drawing is fixed. So always ask: “What has to be redone if the input still changes, and what does that cost?”',
@@ -1924,7 +1932,7 @@ export default {
       said: 'What you hear in projects: “Just put two more people on it and we’ll be done in no time.”',
       recall: [
         {
-          q: 'The critical path of your preparation is 20 weeks, the summer shutdown starts in 17. Which of these measures is fast-tracking rather than crashing?',
+          q: 'You are setting up a new production line. The preparation takes 20 weeks, but the summer shutdown starts in 17. You can do tasks partly at the same time (fast-tracking) or add people and money (crashing). Which measure is fast-tracking?',
           options: [
             'Ordering the conveyor before the last drawing revision',
             'Adding an extra trainer for the operators of the new line',
@@ -1935,7 +1943,7 @@ export default {
           why: 'Fast-tracking is doing activities partly at the same time: ordering while the drawing may still change. A trainer, extra technicians and overtime are crashing: they mainly cost money.',
         },
         {
-          q: 'The critical path must be 1 week shorter, and each option can only be taken whole. X, on the critical path: 3 weeks shorter for €15,000. Y, on the critical path: 1 week for €6,000. Z, not on it: 1 week for €2,000. What is the least you pay to bring the end forward by a week?',
+          q: 'Your project must get 1 week shorter. You take each option whole or not at all: X saves 3 weeks on the longest chain for €15,000, Y 1 week on it for €6,000, Z 1 week outside it for €2,000. What is the least you pay?',
           options: [
             '€2,000',
             '€5,000',
@@ -1943,67 +1951,67 @@ export default {
             '€8,000',
           ],
           answer: '€6,000',
-          why: 'Z is not on the critical path, so it gains nothing for the end date. Y gains 1 week for €6,000. X costs €5,000 per week, but can only be bought whole, for €15,000.',
+          why: 'Z is not on the longest chain, so it does not move the end. Y gains the week for €6,000. X looks cheaper per week (€5,000), but can only be bought whole, for €15,000.',
           hint: 'Which options move the end date at all?',
         },
         {
-          q: 'A software project is two months behind. The manager wants to add four developers to hit the date. What does Brooks’s law predict?',
+          q: 'A software project is two months behind. The manager wants to add four developers to hit the date. They do not know the project yet. What is the most likely result?',
           hint: 'Think about what happens in the first weeks after the four arrive.',
           options: [
             'A smaller effect than expected, because the new people work in parallel',
             'The same pace, because the training time cancels their extra hours',
-            'Possibly a later delivery, because of training and coordination',
+            'A later delivery, because of the training and extra coordination',
             'A faster delivery, if they work on the critical path',
           ],
-          answer: 'Possibly a later delivery, because of training and coordination',
-          why: 'Brooks: adding people to a late software project makes it later, because of training and coordination. Working in parallel or sitting on the critical path doesn’t remove that effect.',
+          answer: 'A later delivery, because of the training and extra coordination',
+          why: 'The experienced people have to train the new ones and get less work done themselves. And with more people there is more to coordinate. That is called Brooks’s law: adding people to a late software project makes it later.',
         },
         {
-          q: 'In the milestone trend analysis the expected date of “pilot live” rises by a week four reports in a row, while the team reports “green” every week. What does that mean?',
+          q: 'The start of a pilot has moved by a week four reports in a row, each time for a different reason. The team reports “green”, because the project’s end date is still achievable. What do you do with the report?',
           hint: 'Ask what four reports in a row say that one report cannot.',
           options: [
-            'Normal: the date moves along with small, expected deviations in the work done',
-            'The baseline adjusts itself, so the trend on the chart stays flat',
-            'No problem as long as the baseline end date stays achievable',
-            'An early alarm: the milestone slips structurally, even with nobody reporting red',
+            'Leave it green, and keep a close eye on the end date',
+            'Leave it green, and give the pilot two extra weeks of room',
+            'Make it amber, and hold the team to the first start date',
+            'Make it amber, and look for what is behind the reasons',
           ],
-          answer: 'An early alarm: the milestone slips structurally, even with nobody reporting red',
-          why: 'A line that keeps rising is an early alarm, even if nobody reports “red”. You don’t move the baseline at every setback; you show the difference and discuss the cause. Waiting until the end date is at risk wastes the very time the alarm gives you.',
+          answer: 'Make it amber, and look for what is behind the reasons',
+          why: 'One week later once can be bad luck. Four times in a row has a cause that is still there, whatever the reason was each time. Giving extra room fits when you know that cause; now it simply keeps moving. Such an overview of expected dates is called a milestone trend analysis.',
         },
         {
           q: 'A sponsor wants a fixed date and the full scope and the original budget, while the schedule is three weeks too long. What is the best response?',
           options: [
-            'You ask which of the three matters least, because holding all three is not possible',
-            'You promise all three and have the team work overtime until it is done',
-            'You move the baseline three weeks and report that later',
-            'You ask for extra people and promise that it will then work',
+            'You ask which of the three may move, as all three do not fit',
+            'You have the team work overtime and see after a month',
+            'You choose a later date yourself, as quality comes first',
+            'You ask money for extra people, so that the date stands',
           ],
-          answer: 'You ask which of the three matters least, because holding all three is not possible',
-          why: 'Time, scope and budget are tied together: you can hold two, the third has to move. Overtime and extra people buy time for money or risk, but do not settle the choice.',
+          answer: 'You ask which of the three may move, as all three do not fit',
+          why: 'Time, scope and budget are tied together: you can hold two, the third has to move. Which one it is, the sponsor chooses and not you. Extra people cost money, so then the budget moves. Trying for a month just makes the choice later.',
         },
         {
-          q: 'You want to gain a week with crashing. What do you watch for? Select all that apply.',
+          q: 'You want to gain a week by putting extra people or money somewhere. What do you watch for? Select all that apply.',
           kind: 'all',
           options: [
             'That the activity is on the critical path',
             'That you take the cheapest week, even off the critical path',
             'That you pick the activity that costs least per week gained',
             'That extra people on a late knowledge-work project make it faster at once',
-            'Whether a parallel chain becomes critical through the gain',
+            'Whether another chain of tasks becomes the longest',
           ],
           answers: [
             'That the activity is on the critical path',
             'That you pick the activity that costs least per week gained',
-            'Whether a parallel chain becomes critical through the gain',
+            'Whether another chain of tasks becomes the longest',
           ],
-          why: 'Only gains on the critical path move the end, and there you pick the cheapest week; watch for a second chain becoming critical. Cheap gains off the path yield nothing, and adding people can slow things down.',
+          why: 'Only gains on the longest chain bring the end closer, and there you pick the cheapest week. Check whether another chain then becomes the longest. More people on knowledge work that is late can slow it down.',
         },
         {
-          q: 'Match each measure to the lever it belongs to.',
+          q: 'Your project is likely to finish late. Three of these measures make it shorter, and with one you track whether it is going the right way. Match each measure to its name.',
           kind: 'match',
           pairs: [
             [
-              'Putting two extra fitters on the critical path',
+              'Putting two extra fitters on the tasks that set the end date',
               'Crashing',
             ],
             [
@@ -2015,11 +2023,11 @@ export default {
               'Reducing scope',
             ],
             [
-              'Plotting the expected date of a milestone at each report',
+              'Tracking the expected date of a milestone at each report',
               'Trend analysis',
             ],
           ],
-          why: 'Extra people or money on the critical path is crashing. Overlapping before the input is fixed is fast-tracking. Reducing scope is the third lever, and the trend measures whether you are on course.',
+          why: 'Crashing costs money. Fast-tracking costs risk: if the drawing still changes, you have ordered the wrong conveyor. Doing less costs part of the result. The trend shows whether the action was enough.',
         },
       ],
       situation: {
@@ -2089,6 +2097,7 @@ export default {
         {
           id: 'range',
           title: 'A range, not a point',
+          model: { id: 'pm.plan.estimate.range', after: 1 },
           teach: [
             'A maintenance engineer says: “That data analysis takes three days.” One figure sounds certain, but it is not. Give a range, not a point: “six to ten weeks” is more honest than “eight weeks”, and shows where the uncertainty is.',
             'A three-point estimate asks for three figures: optimistic (O, everything goes well), most likely (M, an ordinary course of events) and pessimistic (P, things go against you). The PERT average (Program Evaluation and Review Technique), from 1958, is (O + 4M + P) / 6. For O = 4, M = 6, P = 14 days that gives 7 days, more than the “most likely” 6, because far more can go wrong than right.',
@@ -2111,7 +2120,7 @@ export default {
           title: 'Why we estimate too low',
           teach: [
             'In a 1994 study by Buehler, Griffin and Ross, students thought they would finish their thesis in about 34 days; on average it took 56. Kahneman and Tversky gave that tendency a name in 1979: the planning fallacy, underestimating time by assuming the best case.',
-            'People picture the work running smoothly and forget waiting for others and their ordinary job. A remedy: ask how long comparable jobs really took, not how long this one should take.',
+            'People picture the work running smoothly and forget waiting for others and their ordinary job. A remedy: ask how long comparable jobs really took, not how long this one should take.\n\nThe best-known example stands in Sydney. The Opera House was due in 1963 for about 7 million Australian dollars. It opened in October 1973, having cost 102 million.',
           ],
           why: [
             'When estimating you picture the work as a smooth story. Waiting, breakdowns and other tasks are not part of that story, so they are missing from your estimate.',
@@ -2142,7 +2151,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'You plan a data analysis of breakdowns at a packaging company. The maintenance engineer says: “Three days.” You ask for the best and worst case.\n\nBest: 2 days, if the export works. Worst: 10 days, because the maintenance system was migrated (all data moved to a new system) and the old data may be messy.\n\nThree-point: (2 + 4 × 3 + 10) / 6 = 4 days of work. Next to their normal work they can spend one day a week on it, so the duration is about 4 weeks, not 3 days. You put “data analysis: 2 to 10 weeks, probably about 4” in the plan and tell the sponsor, the manager who pays for the project, that after the first export you will know which side it lands on.',
+            text: 'You plan a data analysis of breakdowns at a packaging company. The maintenance engineer says: “Three days.” You ask for the best and worst case.\n\nBest: 2 days, if the export works. Worst: 10 days, because the maintenance system was migrated (all data moved to a new system) and the old data may be messy.\n\nThe three-point estimate for the breakdown analysis: (2 + 4 × 3 + 10) / 6 = 4 days of work. Next to their normal work the engineer can spend one day a week on it, so the duration is about 4 weeks, not 3 days. You put “data analysis: 2 to 10 weeks, probably about 4” in the plan and tell the sponsor, the manager who pays for the project, that after the first export you will know which side it lands on.',
+            split: 'The three-point estimate',
           },
           ask: [
             'r1',
@@ -2194,7 +2204,7 @@ export default {
       said: 'What you hear in projects: “That’s two days of work, tops. I’ll do it next week.”',
       recall: [
         {
-          q: 'You estimate the clean-up of supplier data with three points: optimistic 5 days, most likely 8, pessimistic 23. What is the PERT average?',
+          q: 'You estimate the clean-up of supplier data: 5 days at best, probably 8, 23 at worst. In the PERT average the likely case counts four times and the other two once. How many days do you arrive at?',
           options: [
             '6 days',
             '8 days',
@@ -2202,7 +2212,7 @@ export default {
             '12 days',
           ],
           answer: '10 days',
-          why: '(5 + 4 × 8 + 23) / 6 = 60 / 6 = 10 days: more than the “most likely” 8, because far more can go wrong than right.',
+          why: '(5 + 4 × 8 + 23) / 6 = 60 / 6 = 10 days. That is more than the likely 8, because it can turn out much worse (15 days) than better (3 days).',
           hint: 'The most likely figure counts more heavily than the other two.',
         },
         {
@@ -2226,7 +2236,7 @@ export default {
             'A buffer at the end doesn’t count towards the duration',
           ],
           answer: 'Reserve inside a task usually gets used up, even if it could finish sooner',
-          why: 'Hidden reserve disappears into the work (Parkinson’s law, student syndrome). One visible buffer you can track and spend where it is needed. That buffer does count towards the duration; it is visible instead of hidden.',
+          why: 'People with extra time often start later or keep working on it longer. Then that time is gone, even if nothing went wrong. Everyone sees a buffer at the end, and you use it where it is really needed. It does count towards the duration.',
         },
         {
           q: 'The sponsor asks on day one how long the data analysis takes. You don’t yet know how good the data is. What is the best answer?',
@@ -2237,7 +2247,7 @@ export default {
             '“About six weeks, like the previous project”',
           ],
           answer: '“Four to eight weeks; after the data check in week 2 I’ll know more”',
-          why: 'A range plus the moment you narrow it is honest and usable. One number creates false certainty, “I don’t know” gives the sponsor nothing, and the previous project isn’t an estimate of this work.',
+          why: 'You are honest about what you don’t know yet, and he knows when he will hear more. If you say “four weeks”, he remembers it as a promise. And “I don’t know” doesn’t help him, because he has to plan too.',
         },
         {
           q: 'Students thought they would finish their thesis in 34 days; on average it took 56. What explains it best?',
@@ -2248,10 +2258,10 @@ export default {
             'Their supervisor gave them too little time and attention',
           ],
           answer: 'They assumed the best case and forgot the waiting and their ordinary work',
-          why: 'This is the planning fallacy: you picture the work running smoothly and forget waiting and other tasks. It applies to experienced people too; it is about how you estimate, not who does.',
+          why: 'Everyone pictures themselves working straight through. You don’t think of the week you wait for an answer or are ill. Experienced people do this too. It is called the planning fallacy. So look at how long it really took last time.',
         },
         {
-          q: 'Match each situation to what you do with it.',
+          q: 'You turn hours of work into a schedule in weeks. Match each situation to what you do with it.',
           kind: 'match',
           pairs: [
             [
@@ -2271,40 +2281,40 @@ export default {
               'You ask for the best case and what could lengthen it',
             ],
           ],
-          why: 'You divide effort by the hours per week to get the duration; holidays fall under the duration. And with “two weeks” you ask on for the range.',
+          why: 'Sixteen hours of work sounds like two days, but at 4 hours a week it takes four weeks. So calculate with the time someone really has. And “two weeks” can be work or waiting: always ask on.',
         },
         {
-          q: 'A team member discusses buffers with you. Which statements are right? Select all that apply.',
+          q: 'Your project lasts 20 weeks. At the end there are four weeks of reserve, a buffer. After five weeks half of it is already gone. The team talks about it. Who is right? Select all that apply.',
           kind: 'all',
           options: [
-            'Reserve that sits in the tasks is usually used up',
-            'A buffer does not count towards the duration',
-            'One visible buffer at the end can be followed',
-            'A buffer that is half gone after a quarter of the project is an early signal',
-            'A task is best given 20% extra time for safety',
+            '“Inside the tasks that time would have gone too, but unnoticed”',
+            '“A buffer doesn’t count towards the duration, so this doesn’t matter”',
+            '“Because the buffer stands apart, we see this in time”',
+            '“This is an early sign that something is not going well”',
+            '“A buffer is there to be used, so we need not do anything”',
           ],
           answers: [
-            'Reserve that sits in the tasks is usually used up',
-            'One visible buffer at the end can be followed',
-            'A buffer that is half gone after a quarter of the project is an early signal',
+            '“Inside the tasks that time would have gone too, but unnoticed”',
+            '“Because the buffer stands apart, we see this in time”',
+            '“This is an early sign that something is not going well”',
           ],
-          why: 'Hidden reserve disappears into the work, a visible buffer can be followed, and a buffer that runs down too fast warns early. A buffer does count towards the duration.',
+          why: 'A quarter of the time has passed and half of the reserve is gone. If that goes on, the buffer is empty halfway. If reserve is hidden in the tasks, people usually use it too, but nobody sees it. A buffer is ordinary time, so it does count.',
         },
         {
-          q: 'The sponsor asks how long a task takes. Put what you do in the right order.',
+          q: 'The sponsor asks how long a task takes. A colleague does the work. Put what you do to give an honest answer in the right order.',
           kind: 'order',
           items: [
-            'Ask the owner for the best and worst case',
-            'Work out the average from the three points',
-            'Ask how many hours a week they can really spend and convert to calendar weeks',
+            'Ask the owner for the best, likely and worst case',
+            'Work out the average from those three cases',
+            'Ask their hours per week and turn the average into calendar weeks',
             'Give a range, plus when you will narrow it',
           ],
-          why: 'First the three points, then the average in hours, then the conversion to calendar weeks, and only then do you give the range to the sponsor.',
+          why: 'Without the three cases you have nothing to average. That average is working time, and your colleague does not spend the whole week on this task. That is why you convert it. Then you can answer the sponsor in weeks, and say honestly how uncertain it still is.',
         },
       ],
       practice: [
         {
-          q: 'You estimate a task with three points: optimistic 3 days, most likely 4, pessimistic 11. What is the PERT average in days?',
+          q: 'You estimate a task: 3 days at best, probably 4, 11 at worst. What is the PERT average, in which the likely case counts four times?',
           options: [
             '4 days',
             '5 days',
@@ -2312,7 +2322,7 @@ export default {
             '7 days',
           ],
           answer: '5 days',
-          why: '(3 + 4 × 4 + 11) / 6 = 30 / 6 = 5 days. More than the most likely 4, because the pessimistic case lies further away.',
+          why: '(3 + 4 × 4 + 11) / 6 = 30 / 6 = 5 days. You divide by 6 because you added up six numbers. The task can turn out much worse than better, and that is why you end up above 4.',
         },
         {
           q: 'An analyst has 30 hours of work to do and has 10 hours a week for the project. How many weeks of duration, without holidays?',
@@ -2421,6 +2431,7 @@ export default {
         {
           id: 'bottomup',
           title: 'Bottom-up: adding it all up',
+          model: { id: 'pm.plan.techniques.bottomup', after: 1 },
           teach: [
             'Bottom-up estimating: have each work package from the breakdown (the tree from deliverables to small pieces of work) estimated by whoever does it, and add up. It is the most accurate, but takes time and can only be done once the breakdown exists.',
             'Pitfall: everyone quietly puts reserve into their own package, and added up the project becomes too heavy. Or everyone estimates the best case and forgets the waiting between packages, and then it becomes too light. So ask for a range per package.',
@@ -2481,7 +2492,7 @@ export default {
       said: 'What you hear in projects: “We did that last year too, it was done in six weeks.” Was it, really?',
       recall: [
         {
-          q: 'The norm for a new way of working is 6 hours of coaching per workplace. There are 20 workplaces, and a coach works 8 hours a day. How many coaching days do you estimate parametrically?',
+          q: 'From earlier projects you know that a new way of working takes about 6 hours of coaching per workplace. There are now 20 workplaces, and a coach works 8 hours a day. How many coaching days do you estimate?',
           options: [
             '5 days',
             '15 days',
@@ -2489,11 +2500,11 @@ export default {
             '120 days',
           ],
           answer: '15 days',
-          why: 'Parametric is a norm figure times a quantity: 6 × 20 = 120 hours. At 8 hours a day that is 15 coaching days.',
+          why: '6 hours × 20 workplaces = 120 hours. Divided by 8 hours a day that is 15 days. Calculating with a fixed number per unit is called parametric estimating. It works well when the workplaces are alike.',
           hint: 'Check which unit the norm is in and which unit is asked.',
         },
         {
-          q: 'Your team estimates a roll-out bottom-up at 120 days. An earlier, comparable roll-out took 170 days. What is the most likely cause of the difference?',
+          q: 'Your team estimates each work package of a roll-out separately and adds it all up (bottom-up): 120 days. An earlier, comparable roll-out took 170 days. What is the most likely cause of the difference?',
           options: [
             'The team members don’t yet know their own work well enough to estimate it properly',
             'Bottom-up estimating turns out too optimistic on larger projects',
@@ -2501,21 +2512,21 @@ export default {
             'The sum misses the waiting between packages and everyone estimated the best case',
           ],
           answer: 'The sum misses the waiting between packages and everyone estimated the best case',
-          why: 'Bottom-up often misses the waiting between packages, and everyone estimates the best case. That’s why you put a second method next to it, such as analogous, and discuss the difference.',
+          why: 'Between two packages work often lies waiting, and that belongs to no package at all. And whoever estimates one job thinks of how it goes when nothing goes wrong. That is why you compare the sum with a project that was really carried out.',
         },
         {
-          q: 'An expert estimates a changeover project at 10 weeks. You find eight comparable, finished ones: they overran by 40% on average. What do you do according to the outside view?',
+          q: 'An experienced colleague estimates a changeover project at 10 weeks. You find eight comparable, finished ones: they overran by 40% on average. What do you do?',
           options: [
-            'Ask them for a three-point estimate and take the PERT average',
+            'Ask them for the best, likely and worst case and average those',
             'Have them work out their own plan step by step again and explain it',
             'Ask an external consultant to make an independent estimate of their own',
-            'Place their estimate in the spread of those projects and plan with an overrun',
+            'Look at how far those projects overran and count on an overrun here too',
           ],
-          answer: 'Place their estimate in the spread of those projects and plan with an overrun',
-          why: 'The outside view looks at how comparable projects actually went: you place the estimate in the reference class. Working their plan out step by step again is exactly the inside view, and a three-point estimate from them is still their own plan.',
+          answer: 'Look at how far those projects overran and count on an overrun here too',
+          why: 'In their own plan they do not see what goes wrong unexpectedly. Eight real projects do include that. With a 40% overrun you arrive at about 14 weeks. If you have them calculate again, they look at the same plan again.',
         },
         {
-          q: 'An earlier rollout across 8 clusters really took 20 days (15 had been planned). How many days do you estimate analogously for 12 comparable clusters, if the work grows in proportion?',
+          q: 'An earlier rollout across 8 clusters was planned at 15 days and really took 20. Now there is a rollout across 12 comparable clusters. How many days do you estimate from that earlier rollout, if the work grows in proportion?',
           options: [
             '22.5 days',
             '30 days',
@@ -2523,27 +2534,27 @@ export default {
             '40 days',
           ],
           answer: '30 days',
-          why: 'Analogous means using what it really cost: 20 / 8 = 2.5 days per cluster, so 12 × 2.5 = 30 days. The planned figure (15) is not the yardstick.',
+          why: 'You look at what it really cost: 20 / 8 = 2.5 days per cluster, so 12 × 2.5 = 30 days. With the planned 15 days you would repeat last time’s mistake. Estimating from an earlier project is called analogous estimating.',
         },
         {
-          q: 'Which mistakes are often in a bottom-up estimate? Select all that apply.',
+          q: 'A team estimates each work package separately and adds it all up (bottom-up). What can go wrong because of that way of working? It need not all happen at once. Select all that apply.',
           kind: 'all',
           options: [
-            'Everyone quietly puts reserve into their own package',
-            'The estimate is too rough because it is done quickly',
-            'The waiting between packages is forgotten',
-            'Packages without an owner are not estimated',
-            'Everyone estimates the best case',
+            'Some quietly put extra time into their own package',
+            'The estimate is too rough, because it is done quickly',
+            'The waiting between the packages is forgotten',
+            'The estimate leans on one earlier, similar project',
+            'Some calculate as if everything goes well',
           ],
           answers: [
-            'Everyone quietly puts reserve into their own package',
-            'The waiting between packages is forgotten',
-            'Everyone estimates the best case',
+            'Some quietly put extra time into their own package',
+            'The waiting between the packages is forgotten',
+            'Some calculate as if everything goes well',
           ],
-          why: 'Bottom-up is slow and accurate, not rough. It goes wrong through hidden reserve per package, through the best case and through forgetting the waiting between packages.',
+          why: 'People look at their own package and no further. Then nobody sees the waiting in between. Some are too hopeful, others quietly add extra time. It is not quick, because you estimate package by package. Leaning on one earlier project belongs to another method.',
         },
         {
-          q: 'Put the steps of the reference class method in the right order.',
+          q: 'You want to test your own estimate against how earlier, similar projects actually went. Put the steps in the right order.',
           kind: 'order',
           items: [
             'Pick a group of comparable finished projects',
@@ -2551,18 +2562,18 @@ export default {
             'Place your own estimate in that distribution',
             'Plan with the overrun that fits',
           ],
-          why: 'First you decide which projects to compare with, then how much they overran, then you place your own estimate in it and only then do you plan with the overrun.',
+          why: 'First you need projects to compare with. Their overrun shows what is normal. Then you know whether your estimate is too rosy, and how much extra time you have to plan.',
         },
         {
-          q: 'Your team estimates 60 days bottom-up for a rollout. The last three comparable rollouts took 85, 90 and 95 days. What is the best next step?',
+          q: 'Your team estimates each work package of a rollout separately and adds it all up: 60 days. The last three comparable rollouts took 85, 90 and 95 days. What is the best next step?',
           options: [
-            'Keep the bottom-up estimate, because the team knows this project best',
+            'Keep the estimate of 60 days, because the team knows this project best',
             'Discuss the difference and look for what work or waiting is missing from the sum',
-            'Average the bottom-up estimate with the three earlier rollouts',
+            'Take the average of the 60 days and the three earlier rollouts',
             'Raise the estimate to 90 days and stop searching',
           ],
           answer: 'Discuss the difference and look for what work or waiting is missing from the sum',
-          why: 'The difference points to a blind spot in the sum: often a forgotten package or the waiting between packages. Simply adding or averaging does not look for the cause.',
+          why: 'Three projects in a row took much longer, so something is probably missing from the sum. If you find it, you can plan it in or prevent it. If you just take a higher number, you still do not know where those extra days are.',
         },
       ],
       situation: {
@@ -2617,7 +2628,7 @@ export default {
       title: 'Adding up uncertainty: spread and confidence',
       pre: [
         {
-          q: 'An activity has an optimistic estimate (O) of 3, a most likely (M) of 5 and a pessimistic (P) of 15 days. What is the standard deviation according to PERT, (P − O) / 6?',
+          q: 'A task takes 3 days at best, probably 5 and 15 at worst. You want to know how far the duration can vary: the standard deviation. By the PERT method that is the worst minus the best case, divided by 6. How many days is that?',
           options: [
             '1.7 days',
             '4 days',
@@ -2625,7 +2636,7 @@ export default {
             '2 days',
           ],
           answer: '2 days',
-          why: '(15 − 3) / 6 = 2 days. The most likely value doesn’t take part, and dividing by 3 or 2 is not the PERT convention.',
+          why: '(15 − 3) / 6 = 2 days. You do not use the 5 days here: it is about the distance between the best and the worst case. The larger that distance, the more uncertain the task.',
         },
       ],
       parts: [
@@ -2666,6 +2677,7 @@ export default {
         {
           id: 'confidence',
           title: 'A date with a confidence',
+          model: { id: 'pm.plan.spread.confidence', after: 0 },
           teach: [
             'With an average and a spread you can state a confidence level. If you assume the project duration is roughly normally distributed, you have about a 50% chance at the average, and about 84% at the average plus one standard deviation.\n\nMany organisations plan at P80: the date you meet in about 80% of cases. A P50 date you miss as often as you meet it.',
           ],
@@ -2722,7 +2734,7 @@ export default {
       said: 'What you hear in projects: “Eighteen weeks. How sure? Well, just, eighteen weeks.”',
       recall: [
         {
-          q: 'An activity has O = 6, M = 9 and P = 24 days. What is the standard deviation according to PERT, (P − O) / 6?',
+          q: 'A task takes 6 days at best, probably 9 and 24 at worst. The standard deviation says how far the duration can vary. By PERT that is (P − O) / 6, with P the worst and O the best case. How many days is that?',
           options: [
             '6 days',
             '18 days',
@@ -2730,10 +2742,10 @@ export default {
             '3 days',
           ],
           answer: '3 days',
-          why: '(24 − 6) / 6 = 18 / 6 = 3 days. The most likely figure M plays no part in this formula.',
+          why: '(24 − 6) / 6 = 18 / 6 = 3 days. The likely 9 days play no part. So this says something about how uncertain the task is, not about how long it takes on average.',
         },
         {
-          q: 'Two independent activities on the critical path have a standard deviation of 6 and 8 days. What is the standard deviation of the two together?',
+          q: 'Two tasks in a row set the end date, and are otherwise unrelated. The duration of one varies by 6 days, that of the other by 8 (the standard deviation). By how many days do they vary together?',
           options: [
             '7 days',
             '10 days',
@@ -2741,19 +2753,19 @@ export default {
             '100 days',
           ],
           answer: '10 days',
-          why: 'You add variances: 6² + 8² = 36 + 64 = 100, and the square root is 10 days. Adding the spreads (14) would be too much.',
+          why: 'Sometimes one turns out worse and the other better, so together they vary less than 6 + 8 = 14 days. You add up the squares, 36 + 64 = 100, and take the square root: 10 days.',
           hint: 'Spreads themselves cannot simply be added.',
         },
         {
-          q: 'A colleague adds the standard deviations of three critical activities (2 + 2 + 2 = 6 days) and calls that the spread of the path. What is wrong with that sum?',
+          q: 'Three tasks in a row each vary by 2 days (the standard deviation). They are unrelated. A colleague adds it up: the whole varies by 6 days. What is wrong with that sum?',
           options: [
-            'For independent activities you add variances; that gives about 3.5 days',
+            'Setbacks and windfalls partly cancel each other out: you arrive at about 3.5 days',
             'Nothing: you simply add the spreads of a chain, just like the durations',
             'They should multiply the spreads by one another instead of adding them up together',
             'They should first take the square root of the standard deviations one by one and then add',
           ],
-          answer: 'For independent activities you add variances; that gives about 3.5 days',
-          why: 'Not everything goes wrong at once: you add variances (4 + 4 + 4 = 12) and the square root is about 3.5. This holds only if the activities are independent.',
+          answer: 'Setbacks and windfalls partly cancel each other out: you arrive at about 3.5 days',
+          why: 'It is not likely that all three tasks turn out badly at the same time. That is why you add up the squares, 4 + 4 + 4 = 12, and take the square root: about 3.5 days. This does not hold if they share a cause, such as one supplier.',
         },
         {
           q: 'A schedule gives a P80 date of 21 weeks for the project. Which explanation is right?',
@@ -2764,21 +2776,21 @@ export default {
             'In about 80% of cases the project is still not finished after that date',
           ],
           answer: 'In about 80% of cases the project is finished by then at the latest',
-          why: 'P80 is the date you meet in about 80% of cases. A P50 date you miss as often as you meet it.',
+          why: 'If you do such a project five times, you are on time four times and late once. That one time is part of it, so tell the sponsor that too. It is about the chance of making that date, not about how much work is finished.',
         },
         {
-          q: 'Why do you divide the difference between P and O by 6 to get the standard deviation?',
+          q: 'For a task you estimate the best and the worst case. You divide the difference by 6, and call that the spread. A colleague thinks that sounds very precise. Where does that 6 come from?',
           options: [
-            'The total of three estimates is six times the standard deviation',
-            'Six is the average number of activities on a critical path',
-            'That way you get the difference between P and M',
-            'It is a PERT convention, based on an assumed distribution, not a measurement',
+            'The three estimates together are six times as large as the spread',
+            'Six is the average number of tasks that set the end date of a project',
+            'That way you get the gap between the worst case and the likely case',
+            'It is a convention of the PERT method, resting on an assumption',
           ],
-          answer: 'It is a PERT convention, based on an assumed distribution, not a measurement',
-          why: 'The six comes from an assumption about the shape of the distribution. So the result is a guideline, not a measured value.',
+          answer: 'It is a convention of the PERT method, resting on an assumption',
+          why: 'The makers of PERT assumed how outcomes usually lie around the middle. Dividing by 6 goes with that. The result helps you compare tasks, but do not count on it to the day.',
         },
         {
-          q: 'Match each term to the right explanation.',
+          q: 'Nobody knows exactly when your project will be done. With these four terms you say how uncertain that is. Match each term to its explanation.',
           kind: 'match',
           pairs: [
             [
@@ -2798,35 +2810,35 @@ export default {
               'The standard deviation squared',
             ],
           ],
-          why: 'P50 and P80 are chances of meeting a date; standard deviation and variance are measures of spread, the second being the square of the first.',
+          why: 'P50 and P80 belong to a date: the higher the number, the bigger the chance that you meet it. The other two say how far the duration can vary. You use the variance to calculate with, the standard deviation you can tell people in days.',
         },
         {
-          q: 'Three activities on a path depend on the same supplier. What is true? Select all that apply.',
+          q: 'Three tasks in a row wait for the same supplier. Your colleague works out how much the whole can overrun, but treats the tasks as unrelated. What do you say to him? Select all that apply.',
           kind: 'all',
           options: [
-            'The activities cancel out one another’s setbacks on their own',
-            'The real spread is larger than the sum of variances says',
-            'A setback at the supplier hits the activities at the same time',
-            'A Monte Carlo simulation with separate durations fixes this',
-            'Adding variances gives too rosy a picture',
+            '“A setback in one of the tasks gets made up by another”',
+            '“The whole can overrun more than you calculate”',
+            '“If the supplier is late, that hits the three tasks at once”',
+            '“A simulation that also treats the tasks as unrelated solves this”',
+            '“The spare time you choose this way is too tight”',
           ],
           answers: [
-            'The real spread is larger than the sum of variances says',
-            'A setback at the supplier hits the activities at the same time',
-            'Adding variances gives too rosy a picture',
+            '“The whole can overrun more than you calculate”',
+            '“If the supplier is late, that hits the three tasks at once”',
+            '“The spare time you choose this way is too tight”',
           ],
-          why: 'A shared cause makes activities overrun together, so nothing cancels. Adding variances then underestimates the overrun, and separate durations in a simulation do not repair that.',
+          why: 'With unrelated tasks one turns out worse and another better, and that helps. Here one late supplier affects all three. So the setbacks come together. A simulation that does not know that makes the same mistake.',
         },
         {
-          q: 'A colleague gives only a date for a four-month improvement project, with no probability. What do you do best?',
+          q: 'A colleague says about a four-month improvement project: “Done on 1 July.” You are making the schedule for the steering group. What is the best thing to do?',
           options: [
-            'Ask what chance they give that date and have them state a P80',
-            'Demand that a full simulation comes first',
-            'Accept the date, because a probability is superfluous on small projects',
-            'Extend the date by two weeks without explanation',
+            'Ask them which date they will make with 80% certainty',
+            'Have them make a full simulation of the project first',
+            'Take over the date, because they know the work best',
+            'Add two weeks to it yourself, because projects overrun',
           ],
-          answer: 'Ask what chance they give that date and have them state a P80',
-          why: 'A date without a probability says little; on a small project a three-point estimate with a P80 suffices and a simulation is overkill.',
+          answer: 'Ask them which date they will make with 80% certainty',
+          why: 'With 1 July one person thinks “certain” and another “if everything goes well”. If you ask for the date with 80% certainty, the steering group knows what is being promised. Adding weeks yourself is guessing, and for four months of work a simulation is too much trouble.',
         },
       ],
       situation: {
@@ -2881,7 +2893,7 @@ export default {
       title: 'Critical chain and managing buffers',
       pre: [
         {
-          q: 'Four tasks in a chain each have two weeks of hidden reserve, but in practice they are not finished earlier than planned. What is the most likely explanation according to Goldratt?',
+          q: 'Four tasks in a row each quietly contain two weeks of extra time. Yet none of them finishes earlier than planned. What is, according to Goldratt, who devised the critical chain, the most likely explanation?',
           options: [
             'People use up the room, for example by starting late',
             'The reserves are too small to absorb the slippage in the tasks',
@@ -2889,7 +2901,7 @@ export default {
             'The tasks slipped together because of one shared cause',
           ],
           answer: 'People use up the room, for example by starting late',
-          why: 'Hidden reserve gets used up: Parkinson’s law and student syndrome. That’s why you take the reserve out of the tasks and put it at the end as one buffer. A shared cause explains slipping together, not that no task finishes early.',
+          why: 'People who know they have plenty of time start later or keep working on it longer. If something then goes wrong, the extra time is already gone. That is why you take that room out of the tasks and put it together at the end, where everyone sees it.',
         },
       ],
       parts: [
@@ -2912,6 +2924,7 @@ export default {
         {
           id: 'buffer',
           title: 'One shared project buffer',
+          model: { id: 'pm.plan.chain.buffer', after: 1 },
           teach: [
             'Goldratt’s idea: remove the hidden reserve from every task. Estimate each task at a duration you meet about half the time, and put the removed reserve together at the end as a project buffer. A common rule of thumb is half of the time removed; others calculate it statistically.',
             'Pooled reserve can be smaller than separate reserves together, for the same reason as with variances: not everything overruns at once. A setback in one task is absorbed by the shared buffer, while a windfall elsewhere does not drain it.',
@@ -2952,6 +2965,7 @@ export default {
         {
           id: 'fever',
           title: 'Steering with the fever chart',
+          model: { id: 'pm.plan.chain.fever', after: 1 },
           teach: [
             'You steer with a fever chart: on one axis the percentage of the critical chain that is done, on the other the percentage of the project buffer used. Green, amber and red tell you to do nothing, make a plan or act.',
             'A buffer that runs out faster than the work progresses is the signal. Many organisations also keep a management reserve apart for the unforeseen, outside the project manager’s control.',
@@ -2994,7 +3008,7 @@ export default {
       said: 'What you hear in projects: “We’ve built in a bit of margin everywhere, so it’ll be fine.”',
       recall: [
         {
-          q: 'With everyone’s own reserve a chain was estimated at 50 weeks. At durations you meet about half the time, the tasks add up to 34 weeks. The project buffer is half of the time removed. How long are chain and buffer together?',
+          q: 'Four tasks in a row were planned at 50 weeks, because everyone built in margin. Without margin they take 34 weeks. You put half of the time removed as one buffer at the end. How many weeks do you plan in total?',
           options: [
             '8 weeks',
             '34 weeks',
@@ -3002,81 +3016,81 @@ export default {
             '50 weeks',
           ],
           answer: '42 weeks',
-          why: 'Removed: 50 − 34 = 16 weeks; the buffer is half of that, 8 weeks. Chain plus buffer: 34 + 8 = 42 weeks.',
+          why: '50 − 34 = 16 weeks came out of the tasks. Half of it, 8 weeks, goes at the end as a buffer: 34 + 8 = 42 weeks.',
           hint: 'First work out how much time was taken out of the tasks.',
         },
         {
-          q: 'A side chain joins your critical chain after task 3: a 5-week delivery from the supplier. Where do you place buffer, so the critical chain doesn’t have to wait?',
+          q: 'A side branch joins the longest chain of your project after task 3: a delivery of 5 weeks. You want a delay there not to hold up the chain. Where do you put reserve time?',
           options: [
-            'At the end of the whole project, with the project buffer',
-            'At the end of the side chain, where it joins the critical chain',
-            'In the supplier order itself, as extra margin on the five weeks of lead time',
-            'In task 4, as extra duration for the task that waits for the delivery',
+            'After the whole project, with the reserve you already have there',
+            'At the end of the side branch, where it joins the chain',
+            'In the order itself, as extra margin on the five weeks of delivery',
+            'In task 4, as extra duration for the task waiting for the delivery',
           ],
-          answer: 'At the end of the side chain, where it joins the critical chain',
-          why: 'A feeding buffer sits where the side chain joins the critical chain and absorbs delays in the delivery. Extra margin in the order is exactly the hidden reserve you want to avoid, and so is extra duration in task 4, even inside the critical chain.',
+          answer: 'At the end of the side branch, where it joins the chain',
+          why: 'Reserve time where the side branch meets the chain absorbs a late delivery. Extra margin in the order or in task 4 is hidden reserve that gets used up unnoticed, and in task 4 it even sits in the longest chain.',
         },
         {
-          q: 'On the fever chart 30% of the critical chain is done and 60% of the project buffer is used. The team lead says: “Buffers get used up, that’s what they are for.” What is your reaction?',
+          q: 'Your project has one shared reserve at the end. Of that 60% is used, while 30% of the work is done. The team lead says: “That is what the reserve is for, isn’t it?” What do you do?',
           options: [
-            'They are right: buffer use is normal during execution',
-            'The buffer was estimated too large and can be reduced',
-            'You top up the buffer from the management reserve and carry on',
-            'The buffer is used faster than the work progresses: act now',
+            'Carry on, and look again when 80% of the reserve is used',
+            'Carry on, and estimate the coming tasks a bit tighter',
+            'Ask the sponsor to top up the reserve again now',
+            'Find out where the reserve is going, and step in there',
           ],
-          answer: 'The buffer is used faster than the work progresses: act now',
-          why: 'A buffer that runs out faster than the work progresses is the signal. Using buffer is normal, but 60% used at 30% done means you must act now, not when the buffer is empty. The sponsor holds the management reserve, not you, and topping up doesn’t fix the cause.',
+          answer: 'Find out where the reserve is going, and step in there',
+          why: 'Using reserve is normal, and with 60% of the work done this would have been fine. Now it runs out before you are halfway. Topping up may be needed later, but without the cause that drains away too. Estimating tighter makes the schedule look better, not the work faster.',
         },
         {
-          q: 'Two tasks are unrelated in content, but both need the only senior work planner. In the critical path they run in parallel. How does the critical chain treat them?',
+          q: 'Two tasks have nothing to do with each other in content and sit side by side in the schedule. But both need the same single specialist. How do you treat them when you also look at people?',
           options: [
-            'As parallel tasks, the way the critical path shows them',
-            'As external tasks, with a feeding buffer where they join the chain',
-            'In the same chain, because one specialist can’t do both at once',
-            'As two chains, with a project buffer of its own per chain',
+            'As tasks side by side, the way the schedule shows them now',
+            'As outside work, with reserve time where they meet the chain',
+            'One after the other in one chain, as they can only do one at a time',
+            'As two separate chains, each with its own reserve at the end',
           ],
-          answer: 'In the same chain, because one specialist can’t do both at once',
-          why: 'The critical chain takes shared people and machines into account: tasks that need the same specialist belong in the same chain, even if they are unrelated in content.',
+          answer: 'One after the other in one chain, as they can only do one at a time',
+          why: 'A schedule that looks only at content misses that one person cannot do two things at once. So tasks that need them belong in the same chain. That is the critical chain.',
         },
         {
-          q: 'A colleague says: “The critical chain is just the critical path under another name.” What is the best counter?',
+          q: 'The critical path is the longest row of tasks that wait for each other. A colleague says: “The critical chain is just another name for that.” What is the best reply?',
           hint: 'Why can a plan that is right on paper still slip, even if nobody starts late?',
           options: [
-            'The chain also takes shared people and machines into account, and works with one shared buffer',
-            'The chain contains the tasks that depend on one another in content',
-            'The chain drops the buffers and calculates with the pessimistic estimate',
+            'The chain also counts shared people and machines, with one shared buffer',
+            'The chain counts the tasks whose content depends on one another',
+            'The chain leaves out reserve time and calculates with the worst case',
             'The chain is shorter because it counts the quick tasks',
           ],
-          answer: 'The chain also takes shared people and machines into account, and works with one shared buffer',
-          why: 'The path looks at dependencies between tasks; the chain adds the limit that a specialist or machine can do only one thing at a time, and pools the reserve.',
+          answer: 'The chain also counts shared people and machines, with one shared buffer',
+          why: 'Two tasks can be unrelated in content and still wait for the same specialist. The critical path does not see that, the critical chain does. With the chain you also pool the reserve time, as one buffer at the end.',
         },
         {
-          q: 'Which statements about the critical chain are right according to Goldratt? Select all that apply.',
+          q: 'A row of tasks sets when your project is done. You take the hidden reserve out of those tasks and put it at the end as one buffer: the critical chain method. What else belongs to it? Select all that apply.',
           kind: 'all',
           options: [
-            'Tasks without their own reserve are estimated at a duration you meet about half the time',
+            'Tasks are estimated at a duration you meet about half the time',
             'Tasks now get a tight end date on which they are judged',
-            'A side chain gets a feeding buffer where it joins the chain',
-            'People hand work on directly when it is done',
+            'Where other work joins the row, you also put a small buffer',
+            'People hand work on directly when it is done, even if that is early',
             'The project buffer is divided over the tasks so that the tasks keep some slack',
           ],
           answers: [
-            'Tasks without their own reserve are estimated at a duration you meet about half the time',
-            'A side chain gets a feeding buffer where it joins the chain',
-            'People hand work on directly when it is done',
+            'Tasks are estimated at a duration you meet about half the time',
+            'Where other work joins the row, you also put a small buffer',
+            'People hand work on directly when it is done, even if that is early',
           ],
-          why: 'Tasks are estimated tightly, the side chain gets a feeding buffer and work is handed on at once. Judging on a task’s own date and dividing the buffer over tasks are exactly what the method removes.',
+          why: 'Without hidden reserve a task overruns more often, and that is fine: that is what the buffer is for. If you judge people on their own date, they add extra time again. And a task that finishes early helps if the next one starts at once.',
         },
         {
-          q: 'Put the steps for setting up a critical chain with buffers in the right order.',
+          q: 'A row of tasks sets when your project is done. Each person has quietly put extra time into their task. You want to bring that time together in a few visible places. Put the steps in the right order.',
           kind: 'order',
           items: [
-            'Estimate each task at a duration you meet half the time',
-            'Add up the reserve that was removed',
-            'Put a project buffer at the end of the chain',
-            'Place feeding buffers where side chains come in',
+            'Estimate each task again, at a duration you meet half the time',
+            'Add up how much time comes out of the tasks that way',
+            'Put part of that time as a project buffer at the end of the row',
+            'Then also put reserve time where other work joins the row',
           ],
-          why: 'First you take the reserve out of the tasks, then you pool it into a project buffer at the end, and after that you protect the places where side chains come in.',
+          why: 'First the hidden time has to come out of the tasks, otherwise you count it twice. Then you know how much you have to divide. The buffer at the end protects the end date. The smaller buffers make sure a late side task does not hold up the row.',
         },
       ],
       situation: {
@@ -3131,7 +3145,7 @@ export default {
       title: 'A risk register that gets used',
       pre: [
         {
-          q: 'You are starting a project and want to find risks early. A colleague proposes a pre-mortem. What do you do in such a session?',
+          q: 'You are starting a project and want to find risks early. A colleague proposes a premortem. What do you do in such a session?',
           hint: 'Compare it with a post-mortem and ask what has to change when you hold it at the start.',
           options: [
             'You look back with the team at what went wrong in the previous project',
@@ -3140,7 +3154,7 @@ export default {
             'You let the team vote on which risks are the biggest',
           ],
           answer: 'You imagine the project has failed and write down why',
-          why: 'In a pre-mortem you assume the project has already failed and write down why; that makes it safe to name things people would not otherwise say. Looking back at a previous project is an evaluation.',
+          why: 'If you ask “what can go wrong?”, it is often quiet. If you say “it has failed, how did that happen?”, people dare to name their doubts: that was the task. Looking back at a previous project is useful, but that is an evaluation.',
         },
       ],
       parts: [
@@ -3185,7 +3199,7 @@ export default {
           id: 'alive',
           title: 'Keeping the list alive',
           teach: [
-            'Most registers die after the kick-off, the opening meeting. Keep yours alive: only the top five are discussed in each steering group (the managers who oversee the project), each with its owner saying what happened since.\n\nRisks that came true become issues: problems that are happening now and need handling, not watching. Add new risks as you hear them, often in the coffee machine conversation.',
+            'Most registers die after the kick-off, the opening meeting. Keep yours alive: only the top five are discussed in each steering group (the managers who oversee the project), each with its owner saying what happened since.\n\nRisks that came true become issues: problems that are happening now and need handling, not watching. Add new risks as you hear them, often in the coffee machine conversation.\n\nThat machine sometimes holds a more up-to-date risk register than the project folder.',
           ],
           why: [
             'A list without a fixed moment to look at it quietly goes out of date. Discussing only five risks and their owners each time costs little time and keeps the list current.',
@@ -3199,9 +3213,9 @@ export default {
         },
         {
           id: 'premortem',
-          title: 'The pre-mortem',
+          title: 'The premortem',
           teach: [
-            'The pre-mortem, described by Gary Klein in 2007: “Imagine it’s six months from now and this project has failed. Write down, alone, why.” Then collect one reason per person per round.',
+            'The premortem, described by Gary Klein in 2007: “Imagine it’s six months from now and this project has failed. Write down, alone, why.” Then collect one reason per person per round.',
             'Because the failure is imagined as fact, people name things they would not say otherwise: the sponsor might leave, the night shift won’t accept it, the IT change isn’t budgeted. Klein cites Mitchell, Russo and Pennington (1989): by Klein’s account, this “prospective hindsight” (looking back from an imagined future) increases the ability to identify the right reasons by 30%.',
           ],
           why: [
@@ -3214,7 +3228,7 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At the kick-off of a downtime project at a bakery, you run a 20-minute pre-mortem with six people. Reasons that come up: “maintenance never had time because of the summer peak” (three people), “operators stopped logging stops after two weeks”, “the new manager cancelled it”. You turn the top ones into register lines.\n\nSummer peak: likelihood high, impact high, owner the maintenance manager, action: plan the analysis before June and reserve 4 hours a week per technician. Logging: owner the shift lead, action: one-tap logging on the line terminal (the screen at the line) by week 3. Each steering group starts with the top five of the register.',
+            text: 'At the kick-off of a downtime project at a bakery, you run a 20-minute premortem with six people. Reasons that come up: “maintenance never had time because of the summer peak” (three people), “operators stopped logging stops after two weeks”, “the new manager cancelled it”. You turn the top ones into register lines.\n\nSummer peak: likelihood high, impact high, owner the maintenance manager, action: plan the analysis before June and reserve 4 hours a week per technician. Logging: owner the shift lead, action: one-tap logging on the line terminal (the screen at the line) by week 3. Each steering group starts with the top five of the register.',
           },
           ask: [
             'r3',
@@ -3243,7 +3257,7 @@ export default {
       said: 'What you hear in projects: “The risk register? Somewhere in the project folder, I think.”',
       recall: [
         {
-          q: 'Which line in a risk register is useful?',
+          q: 'From a risk list you should be able to read what can go wrong, who watches it and what they do. Which line is usable in that way?',
           options: [
             '“Data quality may be a problem; owner: the team; action: keep monitoring the data”',
             '“Maintenance data from before 2023 may be unusable; owner: Pieter; test export in week 1”',
@@ -3251,7 +3265,7 @@ export default {
             '“IT risks: medium, impact 3, likelihood 4, score 12; owner to follow”',
           ],
           answer: '“Maintenance data from before 2023 may be unusable; owner: Pieter; test export in week 1”',
-          why: 'A useful line names a concrete event, an owner with a name and an action with a date. “The team” or “the department” is not an owner, “monitor” and “communicate” are not mitigations, and a score without an event says nothing.',
+          why: 'Pieter knows what to do in week 1, and after that you know whether the data is any good. With “the team” everyone thinks someone else is doing it. And “monitor” or “communicate” doesn’t say what happens tomorrow.',
         },
         {
           q: 'Nobody has looked at your risk register since the kick-off. What is the best way to keep it alive?',
@@ -3262,21 +3276,21 @@ export default {
             'Discuss the top five in the steering group, with the owners speaking',
           ],
           answer: 'Discuss the top five in the steering group, with the owners speaking',
-          why: 'A register stays alive when it has a fixed moment: the top five in the steering group, with the owner telling what has happened since. A quarterly round or an email is too far away, and a complete list at the start goes stale.',
+          why: 'If an owner has to tell every time what he did, he will do something. And with five risks that takes ten minutes. Hardly anyone reads a list in an email, and after three months a lot has already changed.',
         },
         {
           q: 'A risk on your list: the plant manager doesn’t really believe in the project. The plant manager reads the register. What do you do?',
           options: [
             'You write it literally in the register, because a register must be honest',
             'You leave it out of the register and watch it yourself',
-            'You list it as a theme and discuss the real point one-on-one',
+            'You word it neutrally in the register and discuss the real point one-on-one',
             'You tell the sponsor, so they convince the plant manager themselves',
           ],
-          answer: 'You list it as a theme and discuss the real point one-on-one',
-          why: 'Word it as a theme (“sponsorship and visible support”) and discuss the real point one-on-one with whoever can act. Writing it literally costs you their support; leaving it out makes the risk invisible. Having the sponsor persuade them can be part of that conversation, but then the risk is recorded nowhere.',
+          answer: 'You word it neutrally in the register and discuss the real point one-on-one',
+          why: 'If he reads “plant manager doesn’t believe in it”, you have lost him. Write, for example, “support from management”, and ask him yourself what holds him back. If you leave it out, nobody watches it.',
         },
         {
-          q: 'In a pre-mortem you say: “Imagine it’s six months from now and this project has failed. Write down why.” Why does that yield more than asking what could go wrong?',
+          q: 'In a premortem you say: “Imagine it’s six months from now and this project has failed. Write down why.” Why does that yield more than asking what could go wrong?',
           options: [
             'Once failure is a fact, people name what they would otherwise keep quiet',
             'Looking back is quicker, so the whole list is done in twenty minutes',
@@ -3284,7 +3298,7 @@ export default {
             'People then mostly name the risks that came true in the previous project',
           ],
           answer: 'Once failure is a fact, people name what they would otherwise keep quiet',
-          why: 'Because the failure is imagined as fact, people name things they would not say otherwise, such as a sponsor who might leave; by Klein’s account they name 30% more of the right reasons. Speed is a side issue, likelihood and impact are scored afterwards, and a pre-mortem looks ahead at this project, not back at the previous one.',
+          why: 'Because the failure is imagined as fact, people name things they would not say otherwise, such as a sponsor who might leave; by Klein’s account they name 30% more of the right reasons. Speed is a side issue, likelihood and impact are scored afterwards, and a premortem looks ahead at this project, not back at the previous one.',
         },
         {
           q: 'The risk: the machine data from before 2023 may be unusable. Which actions are good mitigations? Select all that apply.',
@@ -3301,10 +3315,10 @@ export default {
             'Arrange a second source, such as the shift leads’ logbooks',
             'A fallback plan with manual logging for the first two weeks',
           ],
-          why: 'A mitigation does something now to make the risk smaller: testing, a second source, a fallback. “Monitoring” and “communicating” change nothing about the likelihood or the damage.',
+          why: 'After the test export you know whether the data is right, and with a second source or paper notes you can always go on. If you only keep watching or talking about it, the data is just as bad in week 5.',
         },
         {
-          q: 'Match each term to the right explanation.',
+          q: 'Every week your team talks about what can go wrong in the project. These four terms come up. Match each term to its explanation.',
           kind: 'match',
           pairs: [
             [
@@ -3320,30 +3334,30 @@ export default {
               'A risk that has come true and is happening now',
             ],
             [
-              'Pre-mortem',
+              'Premortem',
               'You imagine the project has failed and write down why',
             ],
           ],
-          why: 'The owner is a person, the mitigation an action now, an issue is a risk that came true and the pre-mortem is a session of looking back from an imagined failure.',
+          why: 'A risk without an owner and a measure is just a worry on paper. If it happens, it is called an issue and you have to solve it now. With a premortem you find risks people would otherwise not say out loud.',
         },
         {
-          q: 'Risk A scores 12 (likelihood 3, impact 4), risk B scores 10 (likelihood 2, impact 5). How do you handle that difference?',
+          q: 'You give each risk a score: the likelihood times the impact, both estimated from 1 to 5. Risk A gets 3 × 4 = 12 and risk B 2 × 5 = 10. What do you do with that difference?',
           options: [
-            'You treat the score as a way to sort and discuss both, because 12 is not really worse than 10',
+            'Use the score to sort them, and discuss both of the risks',
             'Risk B drops off, because the score is lower and so the risk is smaller',
             'You convert the scores to a percentage before you discuss them',
             'You give risk A an owner and leave risk B without an owner',
           ],
-          answer: 'You treat the score as a way to sort and discuss both, because 12 is not really worse than 10',
-          why: 'Likelihood and impact are estimates, so a difference of two points is noise. Both should get an owner and an action.',
+          answer: 'Use the score to sort them, and discuss both of the risks',
+          why: 'The figures are estimates. If someone had put the likelihood of B one point higher, B would be at the top with 15. So use the score to see what to discuss first, and give both an owner and an action.',
         },
       ],
       situation: {
         scene: 'You’re at the kick-off of a project at a grid operator to speed up work preparation (getting permits, materials and crews ready before a job). The atmosphere is polite. Nobody raises any concerns, but you heard from a planner last week that “this has been tried twice before”.',
         ask: 'How do you surface the real risks?',
-        model: 'I’d run a short pre-mortem: “Imagine it’s a year from now and this project failed, just like the earlier two. Write down alone why.” Then collect one reason per person per round. I’d also ask openly: “What happened with the earlier attempts?” and turn the top reasons into risks with an owner and an action.',
+        model: 'I’d run a short premortem: “Imagine it’s a year from now and this project failed, just like the earlier two. Write down alone why.” Then collect one reason per person per round. I’d also ask openly: “What happened with the earlier attempts?” and turn the top reasons into risks with an owner and an action.',
         rubric: [
-          'Uses a pre-mortem or similar to make it safe to name risks',
+          'Uses a premortem or similar to make it safe to name risks',
           'Asks about the earlier attempts openly',
           'Turns reasons into risks with an owner and an action',
         ],
@@ -3360,7 +3374,7 @@ export default {
           ],
         },
       },
-      sayIt: 'Explain to a client team lead in 60 seconds how a pre-mortem works and why it helps.',
+      sayIt: 'Explain to a client team lead in 60 seconds how a premortem works and why it helps.',
       terms: [
         {
           term: 'Risk register',
@@ -3375,7 +3389,7 @@ export default {
           def: 'An action taken now to make a risk less likely or less harmful.',
         },
         {
-          term: 'Pre-mortem',
+          term: 'Premortem',
           def: 'Imagining the project has failed and writing down why, to find risks early.',
         },
         {
@@ -3390,7 +3404,7 @@ export default {
       title: 'Roles and the sponsor',
       pre: [
         {
-          q: 'You start an improvement project at a client. Which agreement stays vague most often in such projects?',
+          q: 'You start an improvement project at a client and agree on who does what. Which agreement stays vague most often in such projects?',
           options: [
             'What the sponsor will concretely do',
             'Who does the work on the client side',
@@ -3405,9 +3419,10 @@ export default {
         {
           id: 'letters',
           title: 'The four letters of RACI',
+          model: { id: 'pm.plan.raci.letters', after: 1 },
           teach: [
             'At a cable manufacturer you improve the weekly production planning. Who does what, and who decides? RACI is a table of roles per deliverable, with four letters.\n\nResponsible: who does the work. Accountable: who owns the result and says “this is done”, exactly one person. Consulted: who gives input before, in a two-way talk. Informed: who hears after, one way.',
-            'Two names under A means nobody is accountable. A table with ten names that are all C means decisions will be slow.',
+            'Two names under A means nobody is accountable. A table with ten names that are all C means decisions will be slow.\n\nAnd “the team” under A? Ask “the team” to bring the balls in after training, and count how many stay on the pitch.',
           ],
           why: [
             'With work that touches several people, each assumes someone else decides whether it is done. Fixed letters per deliverable show who does it, who decides, who thinks along and who is told.',
@@ -3501,18 +3516,18 @@ export default {
       said: 'What you hear in projects: “The sponsor? Formally that’s the plant manager, but I haven’t seen him since the kick-off.”',
       recall: [
         {
-          q: 'In your RACI the deliverable “capacity model” has two names under A: the planner and the shift lead. What is the problem, and what do you do?',
+          q: 'In your overview of roles, the result “capacity model” has two people as accountable: the planner and the shift lead. What is the problem and what do you do?',
           options: [
             'No problem: two owners give a back-up',
-            'Nobody is really accountable; ask who decides and pick one A',
-            'Too many As: move the shift lead to C yourself and keep the planner as A',
-            'The As should become R: ownership belongs to whoever does the work',
+            'Nobody is really accountable; ask who decides and write down one name',
+            'Too many: move the shift lead to “consulted” yourself and keep the planner',
+            'Remove both: accountable is whoever does the work',
           ],
-          answer: 'Nobody is really accountable; ask who decides and pick one A',
-          why: 'Two names under A means nobody is accountable: in a disagreement nobody decides. One A per deliverable, from the client side where possible, and the sponsor if they disagree. Picking the A yourself looks quick, but then you decide what the client must decide.',
+          answer: 'Nobody is really accountable; ask who decides and write down one name',
+          why: 'If the two disagree, nobody can settle it. There should be one name, preferably of someone at the client. If they cannot work it out, the sponsor decides. If you choose yourself, you decide something that belongs to the client.',
         },
         {
-          q: 'In your RACI you, the consultant, are accountable for the new planning process. What is the risk of that?',
+          q: 'As the consultant you are listed in the overview of roles as accountable for the client’s new planning process. What is the biggest risk of that?',
           options: [
             'The result gets more expensive, because the client pays your hours for longer',
             'The result comes slower, because you decide on the scope',
@@ -3520,51 +3535,51 @@ export default {
             'The steering group can no longer approve your deliverable',
           ],
           answer: 'Once you leave, nobody runs and guards the process',
-          why: 'A client person must be accountable because they have to run it after you leave. Otherwise you have a project the client watches instead of does. Paying for longer may play a part, but the real risk is that the process stops once you leave.',
+          why: 'The client has to run it themselves later, so someone there must already decide about it now. If you are the owner, nobody learns that. Paying for longer is unpleasant too, but a process that stops when you leave is worse.',
         },
         {
-          q: 'While drawing up the RACI, two managers both turn out to think they decide the shift pattern. What do you do?',
+          q: 'With the client you write down who decides about which subject. Two managers both turn out to think they are in charge of the shift pattern. What do you do?',
           options: [
             'Decide yourself, as a neutral party with the overview of the project',
-            'Note the most senior manager as A and the other as C',
-            'Leave both as A and let it sort itself out in practice',
-            'Ask who decides if they disagree, and otherwise go to the sponsor',
+            'Write down the most senior manager and ask the other for input',
+            'Write down both and let practice show who it will be',
+            'Ask them who decides if they disagree, and otherwise let the sponsor choose',
           ],
-          answer: 'Ask who decides if they disagree, and otherwise go to the sponsor',
-          why: 'Don’t solve it yourself: ask who decides if they disagree, and let it go to the sponsor if they can’t agree. Better to find out in week 2 than in week 12.',
+          answer: 'Ask them who decides if they disagree, and otherwise let the sponsor choose',
+          why: 'Who is in charge of the shift pattern is the client’s choice and not yours. If you leave it open, they clash as soon as the pattern really changes. Now it costs one conversation, later it holds up your project.',
         },
         {
           kind: 'best',
-          q: 'You want to make the sponsor’s role explicit. What is the best way?',
+          q: 'Your sponsor said yes to the project, but not to what they will do themselves. You want to make their role clear. What is the best way?',
           options: [
             'Write down with them what they do, such as deciding on scope within a week',
             'Invite them to the meetings, so they stay informed about progress',
-            'Copy a sponsor’s tasks from the method into the plan and have them read it',
+            'Copy a sponsor’s tasks from a handbook and have them read it',
             'Have the team write down what the sponsor should do and then put that to them',
           ],
           answer: 'Write down with them what they do, such as deciding on scope within a week',
           close: 'Have the team write down what the sponsor should do and then put that to them',
-          why: 'Concrete tasks with a deadline, written down together with them: then the role is checkable and they have said yes to it themselves. Having the team write down its expectations is good too and wins when you can’t meet them for weeks, but without their own commitment it stays a wish. Having them read a role from the method is generic and asks them to commit to nothing.',
+          why: 'Written together, with a deadline, the role can be checked and they have said yes to it themselves. Having your team write down what it expects is the runner-up: choose it when you cannot see the sponsor for weeks, but it stays a wish until they commit.',
         },
         {
-          q: 'Which statements about a RACI are right? Select all that apply.',
+          q: 'In your project’s role overview (RACI) it says for “new weekly plan”: Kim is Responsible, Bas is Accountable, Jan is Consulted and Els is Informed. What can you expect then? Select all that apply.',
           kind: 'all',
           options: [
-            'Whoever is under R also decides on the result',
-            'A deliverable has one person under A',
-            'Whoever is under C gives input beforehand in a conversation',
-            'The sponsor does the work on the deliverables, under R',
-            'Whoever is under I hears about it afterwards',
+            'Kim decides whether the weekly plan is good enough',
+            'Bas approves the weekly plan when it is finished',
+            'Jan gives advice before the decision falls',
+            'Bas makes the weekly plan, because he is accountable',
+            'Els hears what has been decided',
           ],
           answers: [
-            'A deliverable has one person under A',
-            'Whoever is under C gives input beforehand in a conversation',
-            'Whoever is under I hears about it afterwards',
+            'Bas approves the weekly plan when it is finished',
+            'Jan gives advice before the decision falls',
+            'Els hears what has been decided',
           ],
-          why: 'A is exactly one owner, C thinks along beforehand and I hears about it afterwards. R does the work, but the decision on the result lies with A.',
+          why: 'Responsible is who does the work: Kim makes the plan. Accountable is who owns the result and says that it is finished, and that is one person: Bas. Jan thinks along beforehand in a talk, Els is told afterwards.',
         },
         {
-          q: 'Match each letter to what that person does.',
+          q: 'In the overview of roles of a project (RACI), each person gets a letter per result. Match each letter to what that person does.',
           kind: 'match',
           pairs: [
             [
@@ -3584,18 +3599,18 @@ export default {
               'Hears about it afterwards',
             ],
           ],
-          why: 'R stands for Responsible, A for Accountable, C for Consulted and I for Informed.',
+          why: 'The letters stand for Responsible, Accountable, Consulted and Informed. Watch the A in particular. That is one person who may decide that it is done. If there are two, everyone waits for the other.',
         },
         {
-          q: 'In your RACI, nine people are under C for one deliverable. What is the likely consequence?',
+          q: 'In your overview of roles, one result has nine people who may be consulted beforehand. What is the likely consequence?',
           options: [
             'Every choice waits for a round of opinions, so decisions become slow',
-            'Nobody owns the result, because Cs count as As',
-            'The sponsor now has to make the result themselves',
-            'The result is finished sooner, because more people think along',
+            'Nobody owns the result, because nine people who are consulted count as owners',
+            'The sponsor gets nine pieces of advice and has to choose from them',
+            'The result gets better, so the approval goes faster',
           ],
           answer: 'Every choice waits for a round of opinions, so decisions become slow',
-          why: 'Cs give input beforehand in a conversation. With nine Cs you must hear nine people before you can decide.',
+          why: 'With nine to consult you must hear nine people before you can decide. Keep the number small and let the others hear afterwards what was decided.',
         },
       ],
       situation: {
@@ -3662,7 +3677,7 @@ export default {
             'As many as the project needs that week',
           ],
           answer: 'What they really have free: often 4 to 8 hours',
-          why: 'Availability is rarely 40 hours: after meetings, breakdowns and normal work often 4 to 8 hours are left. Ask them and plan with that number.',
+          why: 'His crew goes first when there is a breakdown, whatever the agreement says. If you plan 40 hours, you are behind after a week. So ask him how many hours he really had left last week.',
         },
       ],
       parts: [
@@ -3685,6 +3700,7 @@ export default {
         {
           id: 'histogram',
           title: 'The resource histogram',
+          model: { id: 'pm.plan.capacity.histogram', after: 1 },
           teach: [
             'A resource histogram is a bar chart with the planned hours of a person or role per week, with a line for what they have available. Bars above the line are overallocation: more work planned than there are hours.',
             'Availability is rarely 40 hours a week. After meetings, breakdowns and normal work a shift leader often has only 4 to 8 hours left for the project. Ask, and plan with that number.',
@@ -3782,18 +3798,18 @@ export default {
           hint: 'First work out what is really left for the project.',
         },
         {
-          q: 'The histogram shows the engineer has twelve hours too many in week 4. The end date may not move, and the overloaded task has 2 weeks of float. Which approach do you choose?',
+          q: 'In your schedule the engineer has twelve hours too much work in week 4. Overtime is fine with her, and a colleague has time. The end date may not move. One of her tasks is not due until the end of week 6. What do you do first?',
           options: [
-            'Resource leveling: move the task until nobody is overloaded, even if the end moves',
-            'Add an extra engineer and split the task between them',
-            'Resource smoothing: move the task within its float to weeks 5 and 6',
-            'Agree overtime in week 4 with the engineer directly',
+            'Move the engineer’s tasks back by a week',
+            'Bring in the colleague and split the tasks',
+            'Plan that one task later, in weeks 5 and 6',
+            'Agree on twelve hours of overtime with the engineer',
           ],
-          answer: 'Resource smoothing: move the task within its float to weeks 5 and 6',
-          why: 'Smoothing moves within the float, so the peaks flatten without changing the end date. Leveling may move the end, which is ruled out here; extra people cost money and learning time. Agreeing overtime with the engineer directly bypasses their line manager and doesn’t fix the peak in the plan.',
+          answer: 'Plan that one task later, in weeks 5 and 6',
+          why: 'That task has room, so moving it removes the peak, costs nothing and leaves the end date alone. Overtime costs money and goes through her manager, and a colleague has to learn the work first. Keep that for a week in which no task has room. If you move all the tasks, the end moves too.',
         },
         {
-          q: 'An engineer of 40 hours a week works on two projects. With Weinberg’s rule of thumb of about 20% lost to switching: how many hours a week are left for real work?',
+          q: 'An engineer works 40 hours a week, divided over two projects. By a rule of thumb from Weinberg about 20% of that time goes to switching between them. How many hours a week are left in total for the work itself?',
           options: [
             '32 hours',
             '20 hours',
@@ -3801,7 +3817,7 @@ export default {
             '16 hours',
           ],
           answer: '32 hours',
-          why: '20% of 40 hours goes to switching: 40 − 8 = 32 hours. You then still have to split that over two projects.',
+          why: '20% of 40 hours is 8 hours, so 40 − 8 = 32 hours are left for the two projects together. That is at most 16 hours per project, and not 20. After each switch it takes a while to get back into the work, and no schedule shows that.',
         },
         {
           q: 'You need a scarce PLC programmer for six weeks and they say yes straight away. With whom do you make the real agreement about their time?',
@@ -3812,27 +3828,27 @@ export default {
             'With their line manager, who decides what is left undone',
           ],
           answer: 'With their line manager, who decides what is left undone',
-          why: 'The employee says yes too easily; the line manager decides what is left undone in those weeks. Without their agreement the arrangement is worth nothing.',
+          why: 'He is happy to help, but his manager gives him other work too. If that manager says “this first” for six weeks, you are at a standstill. So agree with him what won’t get done in the meantime.',
         },
         {
-          q: 'Which statements about resource leveling and smoothing are right? Select all that apply.',
+          q: 'An engineer has three tasks at once in one week. Some tasks have float: they may run a little later. You start moving them. The sponsor asks what that does to the end date. What do you answer? Select all that apply.',
           kind: 'all',
           options: [
-            'Smoothing moves tasks within their float',
-            'Leveling leaves the critical path as it is',
-            'Leveling can make the end date later',
-            'A task that waits for the same engineer can become critical',
-            'Smoothing usually solves an overload when there is no float',
+            '“If I move within the float, the end date holds”',
+            '“The longest chain of tasks stays the same in any case”',
+            '“If I move further than the float, the end date can get later”',
+            '“A task that waits for this engineer can start to set the end date”',
+            '“Even without float I can move tasks and make the end date”',
           ],
           answers: [
-            'Smoothing moves tasks within their float',
-            'Leveling can make the end date later',
-            'A task that waits for the same engineer can become critical',
+            '“If I move within the float, the end date holds”',
+            '“If I move further than the float, the end date can get later”',
+            '“A task that waits for this engineer can start to set the end date”',
           ],
-          why: 'Smoothing stays within the float; leveling moves until nobody is overloaded and so can change the end date and the critical path. Without float, smoothing solves nothing.',
+          why: 'Moving within the float is called smoothing: the end date holds. Moving further until nobody has too much is called leveling. Then a task can wait so long for the same person that the whole project waits with it. Without float there is no room to move.',
         },
         {
-          q: 'Match each term to the right explanation.',
+          q: 'You check that nobody in your project has too much work in the same week. You come across four terms. Match each term to its explanation.',
           kind: 'match',
           pairs: [
             [
@@ -3852,7 +3868,7 @@ export default {
               'Moving tasks until nobody is overloaded, even if the end comes later',
             ],
           ],
-          why: 'The histogram shows the load, overallocation is the shortage of hours, availability is what is really left, and leveling is the solution by moving tasks.',
+          why: 'The bar chart shows per week whether someone’s work exceeds their available hours. If so, they are overallocated. You can then move tasks, but the project may finish later because of it.',
         },
         {
           q: 'Your schedule is right on dependencies, but the execution still gets stuck. What is the most likely cause?',
@@ -3926,7 +3942,7 @@ export default {
             '€25,000',
           ],
           answer: '€10,000',
-          why: 'Expected value is probability times impact: 0.25 × 40,000 = €10,000. You don’t really lose that amount; it is a measure to compare risks and to size a reserve.',
+          why: 'A quarter of €40,000 is €10,000. You never really pay that: it goes well, or it costs €40,000. But with such an amount you can compare risks and decide how much money to put aside.',
         },
       ],
       parts: [
@@ -3949,6 +3965,7 @@ export default {
         {
           id: 'respons',
           title: 'Five responses to threats',
+          model: { id: 'pm.plan.riskvalue.respons', after: 1 },
           teach: [
             'For each risk you choose a risk response. For threats, PMI’s PMBOK Guide (6th edition, 2017) names five: avoid (change the plan so the risk disappears), transfer (for example through a contract or insurance), mitigate, accept and escalate.',
             'To escalate means the risk is outside your authority and goes to the sponsor or the programme, because only they can do something about it.',
@@ -4035,7 +4052,7 @@ export default {
       said: 'What you hear in projects: “We’ve mapped the risks, everything is amber.” What does amber cost?',
       recall: [
         {
-          q: 'There is a 15% chance that a permit comes late; that would cost €80,000 extra. What is the expected monetary value of this risk?',
+          q: 'There is a 15% chance that a permit comes late, and that would cost €80,000 extra. You want to set aside the expected value for this: the chance times the damage. How much is that?',
           options: [
             '€1,200',
             '€12,000',
@@ -4043,7 +4060,7 @@ export default {
             '€80,000',
           ],
           answer: '€12,000',
-          why: 'Probability times impact: 0.15 × 80,000 = €12,000.',
+          why: '0.15 × 80,000 = €12,000. That amount alone does not pay for the damage if it really goes wrong. But if you have more of these risks, they usually do not all happen, and then the sum is about enough.',
           hint: 'The amount counts only as far as the risk is likely.',
         },
         {
@@ -4055,10 +4072,10 @@ export default {
             'The risk with the highest score on the list, whoever can act on it',
           ],
           answer: 'Access that only comes after a board decision of the client, which you can’t influence',
-          why: 'You escalate a risk outside your authority, where only the sponsor or the programme can act. You can manage the other risks yourself; a high score alone is no reason to escalate.',
+          why: 'Only the board can give that access, and the sponsor can call them. With the supplier and the team member you can arrange something yourself. If you bring him those too, he no longer sees what you really need him for.',
         },
         {
-          q: 'You accept three risks: 30% chance of €20,000 extra cost, 10% chance of €25,000 and 50% chance of €5,000. How large do you make the contingency reserve based on the expected values?',
+          q: 'You accept three risks: 30% chance of €20,000 extra cost, 10% chance of €25,000 and 50% chance of €5,000. For each risk you set aside the chance times the amount, the expected value. How large does your contingency reserve become?',
           options: [
             '€11,000',
             '€50,000',
@@ -4066,21 +4083,21 @@ export default {
             '€25,000',
           ],
           answer: '€11,000',
-          why: '0.3 × 20,000 = 6,000; 0.1 × 25,000 = 2,500; 0.5 × 5,000 = 2,500; together €11,000. Adding the amounts without their probability (50,000) overstates the reserve.',
+          why: '0.3 × 20,000 = 6,000, 0.1 × 25,000 = 2,500 and 0.5 × 5,000 = 2,500. Together that is €11,000. If you set aside the full amounts (€50,000), you act as if all three risks are certain to happen.',
         },
         {
-          q: 'The sponsor asks: “Can I use the project’s contingency reserve for unexpected costs we don’t know about yet?” What do you say?',
+          q: 'A bridge closes unexpectedly, costing your project € 8,000 in extra transport; nobody foresaw it. Your contingency reserve holds € 11,000, for three open risks on your list. The sponsor manages a separate management reserve. What do you pay from?',
           options: [
-            'Yes: the contingency reserve is one pot for the whole project, whether the risk is known or not',
-            'Yes, provided you record the use of the reserve afterwards',
-            'No: the contingency reserve is for unknown risks, the management reserve for known ones',
-            'No: it covers known risks; the unforeseen is the sponsor’s management reserve',
+            'From the contingency reserve, because it holds enough',
+            'From the contingency reserve, and you note what for',
+            'From the ordinary budget, because that covers transport',
+            'From the management reserve, if the sponsor agrees',
           ],
-          answer: 'No: it covers known risks; the unforeseen is the sponsor’s management reserve',
-          why: 'The contingency reserve is for known, accepted risks and belongs to the project; the unforeseen falls under the management reserve, which the sponsor holds. Keep them apart, or nobody knows what the margin was for.',
+          answer: 'From the management reserve, if the sponsor agrees',
+          why: 'The contingency reserve was calculated for the three risks on your list. If you take € 8,000 out, you are empty-handed when one of them happens. Had the bridge been on your list, that reserve would have been the right place. The management reserve is for what nobody saw coming.',
         },
         {
-          q: 'Match each response to the situation it fits.',
+          q: 'There are different ways of dealing with a risk. Match each way to the example that fits it.',
           kind: 'match',
           pairs: [
             [
@@ -4089,57 +4106,61 @@ export default {
             ],
             [
               'Transfer',
-              'A penalty clause in the contract with the supplier',
+              'You agree a penalty with the supplier for late delivery',
             ],
             [
               'Mitigate',
-              'Two night-shift operators think along in the design',
+              'You involve operators in the design, so they are less likely to reject it',
             ],
             [
               'Escalate',
-              'Access depends on a board decision of the client',
+              'Only the client’s board can give access; you ask the sponsor for help',
             ],
           ],
-          why: 'Avoiding removes the risk from the plan, transferring puts it with someone else through a contract, mitigating makes it smaller and escalating is for what only the sponsor or the programme can solve.',
+          why: 'If you can plan around the risk, it is gone. With a penalty someone else pays part of the damage. Involving operators makes the chance of resistance smaller. And if you cannot do anything about it yourself, you take it to someone who can.',
         },
         {
-          q: 'Which statements about the contingency reserve are right? Select all that apply.',
+          q: 'You draw up the budget of your project. Some risks you know, such as a late delivery. Something nobody sees coming can go wrong too. How do you arrange the money for setbacks? Select all that apply.',
           kind: 'all',
           options: [
-            'The contingency reserve is for known risks you accept',
-            'The management reserve is managed by the project manager',
-            'You size the reserve by adding up expected values',
-            'The contingency reserve is part of the project',
-            'The reserve for unknown and for known risks go into one pot',
+            'Make a reserve for risks that you know and accept',
+            'Manage the reserve for unknown risks yourself as well',
+            'Take chance times amount for the known risks, and add that up',
+            'Put the money for known risks in your project budget',
+            'Pay known and unknown risks from the same pot',
           ],
           answers: [
-            'The contingency reserve is for known risks you accept',
-            'You size the reserve by adding up expected values',
-            'The contingency reserve is part of the project',
+            'Make a reserve for risks that you know and accept',
+            'Take chance times amount for the known risks, and add that up',
+            'Put the money for known risks in your project budget',
           ],
-          why: 'The contingency reserve is for known, accepted risks, follows from the sum of the expected values and belongs to the project. The sponsor manages the management reserve, and you keep the two apart.',
+          why: 'You can estimate a known risk, so you put money for it in your project budget: the contingency reserve. You cannot do that for what nobody saw coming; the sponsor keeps separate money for that, the management reserve. In one pot nobody knows any more what the money was for.',
         },
         {
-          q: 'In the risk session someone mentions that the supplier may deliver a week early. What is the best reaction?',
+          kind: 'best',
+          q: 'In a risk session someone says: “Maybe the supplier will deliver a week early.” That would help a lot, but your assembly crew will still be busy with something else then. It is not certain. What is the best reaction?',
           options: [
-            'Discuss it once the supplier really delivers early',
-            'Leave it for now, because the supplier has not confirmed a date',
-            'Note it as a threat to the night-shift schedule',
-            'Write it down as a positive risk and ask how to make that chance bigger',
+            'Bring the schedule forward by a week already',
+            'Ask the supplier for a date in writing',
+            'Put the week in the schedule as an extra reserve',
+            'Put it on the risk list, with what is needed for it',
           ],
-          answer: 'Write it down as a positive risk and ask how to make that chance bigger',
-          why: 'A positive risk is an uncertainty that could help the project. You give it a response, such as exploit or enhance, instead of leaving it to chance.',
+          answer: 'Put it on the risk list, with what is needed for it',
+          close: 'Ask the supplier for a date in writing',
+          why: 'You can prepare for a windfall too: is there someone to assemble, and can you help the supplier? Without that the delivery stands idle for a week. Asking for a written date is best when the crew is free already. Planning around it is too early: it is a chance, not a fact. This is called a positive risk.',
         },
         {
-          q: 'For a large project the sponsor asks for a precise EMV on every risk. What is a workable middle way?',
+          kind: 'best',
+          q: 'Your list holds twenty risks. The sponsor wants to know how much money to set aside, and wants an answer tomorrow. The chances are mostly estimates from your team. What is the best approach?',
           options: [
-            'Express only the top five in money and keep the rest qualitative',
-            'Calculate all risks to the euro, otherwise the list is not usable',
-            'Express no risk in money, because the probabilities are guesses',
-            'Remove any risk with a score under 10 from the list',
+            'Put the five biggest in money, and rate the rest low to high',
+            'Put the twenty in money, with a low and a high amount',
+            'Rate the twenty low, medium or high, and give no amount',
+            'Put the five biggest in money, and take the rest off the list',
           ],
-          answer: 'Express only the top five in money and keep the rest qualitative',
-          why: 'Probabilities and impacts are often guesses, so a precise EMV suggests false certainty. Calculating where the money really matters keeps the work limited and the picture honest.',
+          answer: 'Put the five biggest in money, and rate the rest low to high',
+          close: 'Put the twenty in money, with a low and a high amount',
+          why: 'The five biggest determine the amount, so careful thought pays off there. Working out all twenty is best for a large project with real figures; now you would mostly be calculating with guesses. Without an amount the sponsor cannot set anything aside, and taking a risk off the list does not make it go away.',
         },
       ],
       situation: {

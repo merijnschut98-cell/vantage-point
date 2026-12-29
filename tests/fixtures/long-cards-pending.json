@@ -1,0 +1,5 @@
+{
+ "about": "Cards with more words than fit about one phone screen (scripts/cardwords.mjs: read card over 90 words, example and its answer over 120, explanation after an answer over 60), as \"<lang> <key>\". A ratchet: an entry leaves this list in the commit that shortens or splits it; none is ever added. The validator warns for a new one.",
+ "texts": [
+ ]
+}
