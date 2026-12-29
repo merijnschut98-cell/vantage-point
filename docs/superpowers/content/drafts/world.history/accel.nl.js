@@ -620,7 +620,7 @@ export default {
             'De historicus Fressoz zegt dat er tot nu toe alleen opstapeling was en dat “transitie” daarom misleidt. De historicus Tooze vindt dat het boek begin jaren negentig stopt, vooral naar Groot-Brittannië kijkt en zo Azië mist, waar volgens hem nu veel verandert.',
             'De energiewetenschapper Smil schreef in 2020 dat de overgang geleidelijk en lang zal duren, door de enorme omvang van wat vervangen moet worden.\n\nHij schreef over de hele wereld. Over wat één bedrijf kan doen, zegt dat weinig.',
           ],
-          why: ['Drie serieuze onderzoekers leggen elk iets anders vooraan. Dat is een teken dat niemand het tempo zeker weet.', 'Een aandeel en een hoeveelheid kunnen tegelijk verschillende kanten op gaan. Daarom vraag je welke van de twee wordt bedoeld.'],
+          why: ['Drie serieuze onderzoekers leggen elk iets anders vooraan. Dat is een teken dat niemand het tempo zeker weet.', 'Een uitspraak over de hele wereld is nog geen plan voor één bedrijf. Kijk dus eerst op welke schaal iemand spreekt.'],
           simpler: ['De een kijkt naar wat er tot nu toe gebeurde, de ander naar wat er nu in Azië gebeurt, de derde naar hoeveel er nog vervangen moet worden.', null],
           ask: ['r6', 'c0'],
         },

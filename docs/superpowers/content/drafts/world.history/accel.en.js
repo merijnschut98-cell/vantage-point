@@ -620,7 +620,7 @@ export default {
             'The historian Fressoz says that so far there has only been piling up, and that “transition” therefore misleads. The historian Tooze finds that the book stops in the early 1990s, looks mainly at Britain and so misses Asia, where he says much is changing now.',
             'The energy scholar Smil wrote in 2020 that the change will be gradual and long, because of the sheer size of what must be replaced.\n\nHe wrote about the whole world. It says little about what one company can do.',
           ],
-          why: ['Three serious researchers each put something else first. That is a sign that nobody knows the pace for sure.', 'A share and an amount can move in opposite directions at the same time. So you ask which of the two is meant.'],
+          why: ['Three serious researchers each put something else first. That is a sign that nobody knows the pace for sure.', 'A statement about the whole world is not yet a plan for one company. So first see at what scale someone speaks.'],
           simpler: ['One looks at what has happened so far, the second at what is happening in Asia now, the third at how much still has to be replaced.', null],
           ask: ['r6', 'c0'],
         },
