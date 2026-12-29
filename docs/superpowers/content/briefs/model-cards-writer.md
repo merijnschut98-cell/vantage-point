@@ -466,5 +466,5 @@ All text is L(nl, en). Each drawing follows from its data and refuses data that 
 | `rankgroups` | A ranking of six beside three groups | `sites` (6 short names); `ranking`, `grouped` L; `groups` (3 L: better, ordinary, worse) | `perf.variation.smallcounts.group` |
 | `costscales` | A pair of scales: costs of waiting against costs of a wrong choice | `weigh`, `waitName`, `wrongName` L; `wait`, `wrong` (2 or 3 L each); `note` L | `perf.variation.nextdata.wait` |
 | `ifthen` | What is counted and by whom, beside every outcome what will be done | `ask`, `who` L; `rows` (3 or 4 of { `when`, `then` L }) | `perf.variation.nextdata.rule` |
-| `lineplan` | A chart whose last week crosses the action line, an arrow to four agreements | `values` (at least 10), `line` (between the lower limit and the average, only the last week under it); `name` L, `rows` (4 L) | `perf.variation.threshold.who` |
+| `lineplan` | A chart whose last week crosses the action line, an arrow to four agreements | `values` (at least 10), `line` (between the lower limit and the average, only the last week under it); `name`, `average` L, `rows` (4 L) | `perf.variation.threshold.who` |
 | `jumpback` | A timeline; from now an arrow over the outcome to then, one to the outcome, one ahead | `points` (4 L: then, outcome, now, next), `asks` (3 L) | `perf.variation.pressure.lookback` |

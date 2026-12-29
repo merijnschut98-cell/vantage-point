@@ -131,7 +131,7 @@ export function baselines(m, L) {
   need(!signalIn(m.months, base), 'the worst month is chance: no signal by the limits of the months before');
   const X = across(k, 14, 244);
   const Y = scale([...m.months, usual + 6], 40, 210);
-  const out = [flat(Y(usual), 'mc-dash', 8, 250), ...muted(8, Y(usual) - 34, L(m.usual), { anchor: 'start', width: 200 })];
+  const out = [flat(Y(usual), 'mc-dash', 8, 250), ...key(8, 226, L(m.usual), 'mc-dash')];
   out.push(...run(m.months, X, Y, (v, i) => i >= k - 2));
   out.push(...muted(X(k - 2), Y(worst) + 20, L(m.worst), { width: 90 }), ...muted(X(k - 1) + 4, Y(after) - 30, L(m.after), { width: 90 }));
   out.push(line(268, Y(worst), 268, Y(after), 'mc-arc'), line(260, Y(worst), 276, Y(worst), 'mc-arc'), line(260, Y(after), 276, Y(after), 'mc-arc'));
@@ -227,7 +227,7 @@ export function lineplan(m, L) {
   const Y = scale([...m.values, base.ucl], 4, 112);
   const y = Y(m.values[last]);
   const out = [line(8, Y(base.c), 292, Y(base.c), 'mc-frame'), flat(Y(m.line), 'mc-dash'), ...run(m.values, X, Y, (v, i) => i === last), ...down(262, y + 9, 138)];
-  out.push(...key(8, 124, L(m.name), 'mc-dash'));
+  out.push(...key(8, 124, L(m.name), 'mc-dash'), ...key(130, 124, L(m.average), 'mc-frame'));
   m.rows.forEach((r, i) => {
     const top = 140 + i * 48;
     out.push(rect(2, top, 296, 42, 'mc-cell'), dot(24, top + 21, 12, 'mc-head'), ...bold(24, top + 21, String(i + 1), { width: 20, cls: 'mc-on' }), ...say(48, top + 21, L(r), { width: 240, anchor: 'start' }));

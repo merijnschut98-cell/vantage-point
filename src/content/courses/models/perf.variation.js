@@ -62,13 +62,13 @@ export default {
       upper: L('bovengrens van het bewegend bereik', 'upper range limit'),
     },
     parts: [
-      P('De bovenste grafiek (X)', 'The top chart (X)', 'Hier staan de waarden op volgorde van tijd. De grenzen laten zien wat het proces uit zichzelf doet.', 'This shows the values in time order. The limits show what the process does by itself.'),
+      P('De bovenste grafiek (X)', 'The top chart (X)', 'Hier staan de waarden op volgorde van tijd, tussen hun grenzen.', 'This shows the values in time order, between their limits.'),
       P('De onderste grafiek (mR)', 'The bottom chart (mR)', 'Elke staaf is het verschil met de waarde ervoor, omhoog of omlaag.', 'Each bar is the difference from the value before it, up or down.'),
-      P('De grenzen', 'The limits', 'Een analist berekent ze uit het gemiddelde bewegend bereik. Kleine sprongen geven dus smalle grenzen.', 'An analyst works them out from the average moving range. So small jumps give narrow limits.'),
+      P('De grenzen', 'The limits', 'Ze laten zien wat het proces uit zichzelf doet. Een analist rekent ze uit.', 'They show what the process does by itself. An analyst works them out.'),
       P('De gekleurde staaf', 'The coloured bar', 'Deze sprong is groter dan de bovengrens. Ook dat is een signaal.', 'This jump is above the upper limit. That is a signal too.'),
     ],
-    work: L('Een apotheek verkoopt per week rond de 43 doosjes van een middel. Van week 7 op week 8 gaat het van 38 naar 55. De apotheker kijkt eerst of er goed is geteld.', 'A pharmacy sells about 43 boxes of a medicine a week. From week 7 to week 8 it goes from 38 to 55. The pharmacist first checks the count.'),
-    by: L('W.J. Jennett, rond 1942 (volgens Donald Wheeler), naar de regelkaart van Walter Shewhart.', 'W.J. Jennett, about 1942 (according to Donald Wheeler), after Walter Shewhart’s control chart.'),
+    work: L('Een apotheek verkoopt rond de 43 doosjes van een middel per week. Van week 7 op week 8 gaat het van 38 naar 55. De apotheker kijkt eerst of er goed is geteld.', 'A pharmacy sells about 43 boxes of a medicine a week. From week 7 to week 8 it goes from 38 to 55. The pharmacist first checks the count.'),
+    by: L('W.J. Jennett, rond 1942 (volgens Wheeler), naar Walter Shewhart.', 'W.J. Jennett, about 1942 (says Wheeler), after Walter Shewhart.'),
     source: 'https://michelbaudin.com/2019/03/12/more-about-the-math-of-the-process-behavior-chart/',
   },
 
@@ -84,12 +84,12 @@ export default {
       end: L('Noteren, geen actie', 'Note it, no action'),
     },
     parts: [
-      P('Ernstig geval', 'Serious case', 'Altijd uitzoeken, ook als niets rood is. Bij gevaar ga je meteen naar de leidinggevende op de vloer.', 'Always look into it, even if nothing is red. If there is danger, go straight to the supervisor.'),
-      P('Over de actiegrens', 'Action line crossed', 'Het team koos vooraf een waarde waarbij iemand iets doet. Dan moet je ook doen wat is afgesproken.', 'The team chose a value in advance at which someone acts. Then you do what was agreed.'),
-      P('Signaal', 'Signal', 'Controleer de telling en zoek daarna de oorzaak. Zonder grafiek met grenzen is het nog te vroeg.', 'Check the count, then look for the cause. Without a chart with limits, it is too early.'),
-      P('Noteren, geen actie', 'Note it, no action', 'Dit geldt voor deze ene week. Is het gemiddelde te laag, dan is een verbeterproject nodig.', 'This is about this one week. If the average is not good enough, start an improvement project.'),
+      P('Ernstig geval', 'Serious case', 'Altijd uitzoeken, rood of niet. Bij gevaar ga je meteen naar de leidinggevende op de vloer.', 'Always look into it, red or not. If there is danger, go straight to the supervisor.'),
+      P('Over de actiegrens', 'Action line crossed', 'Doen wat is afgesproken, want daar is vooraf al over nagedacht.', 'Do what was agreed, because it was thought through in advance.'),
+      P('Signaal', 'Signal', 'Dat zie je in een grafiek met grenzen. Controleer de telling en zoek dan de oorzaak.', 'You see that in a chart with limits. Check the count, then look for the cause.'),
+      P('Noteren, geen actie', 'Note it, no action', 'Is het gemiddelde niet goed genoeg, dan is er wel een verbeterproject nodig.', 'If the average is not good enough, you do need an improvement project.'),
     ],
-    work: L('Een schoolkantine gooide deze week te veel eten weg en staat op rood. De chef vraagt de koks niet meteen om uitleg, maar loopt eerst de drie vragen na.', 'A school canteen threw away too much food this week, so the number is red. The manager does not ask the cooks to explain yet, but goes through the three questions first.'),
+    work: L('In een schoolkantine is het cijfer voor weggegooid eten rood. De chef loopt eerst de drie vragen na, voordat ze de koks om uitleg vraagt.', 'In a school canteen the number for wasted food is red. The manager goes through the three questions before she asks the cooks to explain.'),
   },
 
   'perf.variation.signals.redraw': {
@@ -205,7 +205,7 @@ export default {
     },
     parts: [
       P('Aantal erbij', 'Show the count', 'In januari was de helft te laat, maar het ging om maar twee orders. Zet dat aantal erbij.', 'In January half were late, but there were only two orders. Show that count too.'),
-      P('Samennemen', 'Pooling', 'Eerst alles optellen, dan delen. Van de 40 orders waren er 4 te laat, dus 10 procent.', 'So first add everything, then divide. Of the 40 orders 4 were late, which is 10 percent.'),
+      P('Samennemen', 'Pooling', 'Eerst alles optellen, dan delen. Van de 40 orders waren er 4 te laat, dus 10 procent.', 'First add everything, then divide. Of the 40 orders 4 were late, which is 10 percent.'),
       P('Waarom niet middelen', 'Why not average', 'In het gemiddelde van de percentages telt januari even zwaar als maart, met vijftien keer zoveel orders.', 'In the average of the percentages January counts as much as March, which had fifteen times the orders.'),
     ],
     work: L('Een fietsverhuur had in januari en februari samen maar twee ritten, en over één daarvan kwam een klacht. Dat is de helft, maar bij zo weinig ritten zegt dat percentage bijna niets.', 'A bike rental had only two rides in January and February together, and one of them brought a complaint. That is half, but with so few rides the percentage says almost nothing.'),
@@ -304,6 +304,7 @@ export default {
       values: [90, 93, 89, 92, 94, 90, 91, 93, 89, 92, 90, 86],
       line: 88,
       name: L('actiegrens', 'action line'),
+      average: L('gemiddelde', 'average'),
       rows: [L('Wie kijkt', 'Who looks'), L('Wat hij eerst doet', 'What they do first'), L('Voor wanneer', 'By when'), L('Aan wie hij het meldt', 'Who they report to')],
     },
     parts: [
@@ -324,7 +325,7 @@ export default {
       asks: [L('Welke keuzes waren er?', 'Which choices were there?'), L('Hoe liep het af?', 'How did it turn out?'), L('Moet de afspraak anders?', 'Should the agreement change?')],
     },
     parts: [
-      P('Van nu eerst naar toen', 'From now first to then', 'Welke keuzes waren er? Kijk ook wat men wist en wat er was afgesproken.', 'Which choices were there? Also see what people knew and what had been agreed.'),
+      P('Van nu eerst naar toen', 'From now first to then', 'Welke keuzes waren er? Kijk alsof je de afloop nog niet kent.', 'Which choices were there? Look as if you do not know the outcome yet.'),
       P('Dan de afloop', 'Then the outcome', 'Hoe liep het af? Begin je hiermee, dan lijkt de keuze van toen al snel goed of fout.', 'How did it turn out? If you start here, the choice soon looks good or bad.'),
       P('Dan de volgende keer', 'Then next time', 'Moet de afspraak anders? Soms was de keuze goed en was het gewoon pech.', 'Should the agreement change? Sometimes the choice was good and it was just bad luck.'),
     ],
