@@ -502,7 +502,7 @@ export default {
         {
           q: 'Onderzoekers berekenden dat in 1770 5,2 procent van de Nederlandse economie met slavernij samenhing. Wat telden zij daarvoor mee?',
           hint: 'Denk aan de hele weg van de suiker, van plantage tot winkel.',
-          options: ['De winst die schippers op de handel in mensen maakten', 'Het geld in de hele keten, van schip tot doorverkoop', 'Het aantal Nederlanders dat zelf slavenhouder was', 'De belasting die de staat op suiker en koffie hief'],
+          options: ['De winst van scheepseigenaren op de handel in mensen', 'Het geld in de hele keten, van schip tot doorverkoop', 'Het aantal Nederlanders dat zelf slavenhouder was', 'De belasting die de staat op suiker en koffie hief'],
           answer: 'Het geld in de hele keten, van schip tot doorverkoop',
           why: 'Zij telden schepen, de handel in mensen, plantages, vervoer, verwerking en doorverkoop. Wie alleen naar de winst op schepen kijkt, komt veel lager uit. Hoeveel mensen er gedwongen werkten, staat niet in dit cijfer.',
         },
