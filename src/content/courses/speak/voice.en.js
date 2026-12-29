@@ -22,6 +22,7 @@ export default {
       parts: [
         {
           id: 'words',
+          model: { id: 'speak.voice.pace.words', after: 0 },
           title: 'Pace in words and syllables',
           teach: [
             'Pace is how much you say per unit of time. You can count words per minute, but Dutch words are often long, so syllables per second are fairer. Count the pauses in and it is the speaking rate. Leave the pauses out and you measure the articulation rate: how fast you talk while you are talking.\n\nThere is no norm you have to meet. You compare yourself with yourself: first your own baseline, then every new take.',
@@ -200,6 +201,7 @@ export default {
         },
         {
           id: 'keypoint',
+          model: { id: 'speak.voice.pause.keypoint', after: 0 },
           title: 'Pauses around your key point',
           teach: [
             'Your key point is the sentence the listener must remember afterwards: the date, the decision, the request. Put a pause before it and a pause after it.\n\nThe silence before it signals that something important is coming. The silence after gives it time to land. That is how you show what counts without talking louder. In the text that follows, each silence is a bar: hold it for a count.',
@@ -351,6 +353,7 @@ export default {
         },
         {
           id: 'vary',
+          model: { id: 'speak.voice.chunk.vary', after: 0 },
           title: 'Slow for what counts, brisk context',
           teach: [
             'Vary your pace on purpose. Context and familiar things can go briskly: what happened, who was there. The number, the decision and the request you say more slowly, with a short silence before it.\n\nSlower is not dragging. You give the vowels a little more time and let the silence do the work. If you say everything slowly, everything sounds equally important, and then nothing stands out.',
@@ -709,6 +712,7 @@ export default {
         },
         {
           id: 'flat',
+          model: { id: 'speak.voice.pitch.flat', after: 0 },
           title: 'Flat or lively',
           teach: [
             'A flat voice stays almost on one note. It sounds calm, but the listener cannot hear what matters and drifts off sooner. A lively voice moves: higher on what is new or important, lower on what is finished.\n\nLively is not overdone. When you tell a friend something, your voice moves by itself. In front of a group we often do not dare, and we start reading aloud.',
@@ -854,6 +858,7 @@ export default {
       parts: [
         {
           id: 'meaning',
+          model: { id: 'speak.voice.stress.meaning', after: 0 },
           title: 'One sentence, four meanings',
           teach: [
             'Take the sentence: “I am sending the report tomorrow.” Stress “I” and it sounds as if someone else is not doing it. Stress “sending”: not bringing it. “Report”: not the quote. “Tomorrow”: not today.\n\nThe same words, a different message. The listener hears the stress as the answer to a silent question: who, what, when.',
@@ -865,6 +870,7 @@ export default {
         },
         {
           id: 'how',
+          model: { id: 'speak.voice.stress.how', after: 0 },
           title: 'Stress with pitch, length and volume',
           teach: [
             'You can make a word stand out in three ways. You put it on a different note, usually higher or with a jump. You stretch it slightly. Or you say it a little louder.\n\nUse mostly the first two. Going louder alone can quickly sound like getting angry, and it costs your voice more effort. A slight rise on the vowel of the key word, a fraction longer: that is usually enough.',
@@ -1035,6 +1041,7 @@ export default {
         },
         {
           id: 'rise',
+          model: { id: 'speak.voice.endings.rise', after: 0 },
           title: 'Rising sounds like a question',
           teach: [
             'A rising end belongs to a question, to a list where more is coming, and to doubt. If you use it on a decision or a request, the listener hears: are you sure?\n\nA small word like “I think” or “okay?” tacked on does the same. That can happen when you are nervous or want to please someone. A rise is not wrong: it belongs with a real question. What matters is that you choose it.',
@@ -1212,6 +1219,7 @@ export default {
         },
         {
           id: 'weight',
+          model: { id: 'speak.voice.melody.weight', after: 0 },
           title: 'Lower and slower for weight',
           teach: [
             'There are two kinds of melody. For weight, such as a decision, bad news or an agreement, you go a little lower, slower and with less movement. For energy, such as a kick-off or a compliment, you move more and speak a little faster and higher.\n\nBoth are good. It goes wrong when the melody does not fit the message: bad news in a cheerful voice sounds false, a kick-off on one low note sounds like a funeral.',
@@ -1375,6 +1383,7 @@ export default {
       parts: [
         {
           id: 'machine',
+          model: { id: 'speak.voice.breath.machine', after: 0 },
           title: 'Lungs, vocal folds, mouth',
           teach: [
             'Your voice has three parts. Your lungs supply the air. Your vocal folds, two folds of tissue in your larynx, vibrate as that air flows past them and make the sound. Your throat, mouth and nose give the sound colour and shape, and your tongue and lips turn it into words.\n\nSo forcing more air through does not make your voice stronger by itself. A calm, even stream of air works better.',
@@ -1386,6 +1395,7 @@ export default {
         },
         {
           id: 'lowhigh',
+          model: { id: 'speak.voice.breath.lowhigh', after: 0 },
           title: 'Low and high breathing',
           teach: [
             'With low breathing your diaphragm moves down as you breathe in. Your belly and lower ribs move out a little and your shoulders stay calm. With high breathing you lift your shoulders and chest, and you take less air in a shorter breath.\n\nPut one hand on your belly and one on your chest and breathe in calmly. Which hand moves the most? For speaking, low breathing usually works better: it is calmer and more economical.',
@@ -1578,6 +1588,7 @@ export default {
         },
         {
           id: 'places',
+          model: { id: 'speak.voice.breathpoints.places', after: 0 },
           title: 'Breathing places in a text',
           teach: [
             'Mark in your text where you breathe. Good places are after a full stop, after a comma that closes off a stretch, and before a new idea. Bad places are in the middle of a group, such as between an article and its noun, or just before the last word of a sentence.\n\nPut a bar there and read aloud. Does a stretch not fit in one breath? Make the stretch shorter or choose an extra breathing place.',
@@ -1765,6 +1776,7 @@ export default {
         },
         {
           id: 'exhale',
+          model: { id: 'speak.voice.calm.exhale', after: 0 },
           title: 'A long exhale before a meeting',
           teach: [
             'Sit or stand upright. Breathe in calmly through your nose, as you always do, and then breathe out slowly through slightly pursed lips, for longer than you breathed in. Do this for about a minute and take your time.\n\nDo not breathe deeper or faster than normal: it is about the calm exhale. If you feel light-headed or your hands tingle, simply go back to normal breathing.',
@@ -2126,6 +2138,7 @@ export default {
       parts: [
         {
           id: 'loud',
+          model: { id: 'speak.voice.volume.loud', after: 0 },
           title: 'Volume is not shouting',
           teach: [
             'Volume is how loud you sound. Projection is your voice reaching the listener without you having to force it. With projection you aim your voice at the place where your listener sits, you breathe out calmly and evenly and you speak clearly.\n\nSo you do not need to get louder than your body finds comfortable. A voice aimed at the back row also carries without shouting.',
@@ -2368,6 +2381,7 @@ export default {
         },
         {
           id: 'strong',
+          model: { id: 'speak.voice.finish.strong', after: 0 },
           title: 'Reading with strong endings',
           teach: [
             'Read the text. Hold still for a count at each bar. Say the last word of each sentence as clearly as the first: breathe on, finish the last consonant and do not let your volume fade. Your pitch may fall, which sounds finished.\n\nThe app compares the volume of the last 0.3 seconds of each stretch with the rest of the stretch. That is an estimate of how strong your endings are, not a verdict.',
@@ -2718,6 +2732,7 @@ export default {
       parts: [
         {
           id: 'together',
+          model: { id: 'speak.voice.presence.together', after: 0 },
           title: 'Pace, pitch and volume together',
           teach: [
             'Listeners do not hear separate parts, they hear one voice. Pace, pitch and volume influence each other: speaking faster often makes you higher and flatter too, and speaking loudly often makes your pace rushed. Presence arises when they fit together with what you want to say.\n\nFor an important point: a little slower, a little lower, a bit more volume and a pause. For energy: a bit faster, more movement and a little variation in volume. It is a choice per moment, not a fixed pattern.',

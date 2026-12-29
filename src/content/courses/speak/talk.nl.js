@@ -48,6 +48,10 @@ export default {
     },
     {
      "id": "wrong",
+     "model": {
+      "id": "speak.talk.summary.wrong",
+      "after": 0
+     },
      "title": "Ernaast zitten mag",
      "teach": [
       "“Nee, dat zagen vind ik niet erg. Maar niemand vertelt me waarom ze niet passen.”\n\nJe zat ernaast, en nu weet je het. Geef ook dit terug: “Ah, je wilt weten hoe het komt.” Sorry zeggen hoeft niet.\n\nHier gaat het vaker mis:\n1. Je zegt iets wat hij niet zei. “Dus de tekening deugt niet.” Dat is jouw conclusie.\n2. Je herhaalt alles letterlijk, als een papegaai.\n3. Je vraagt “klopt dat?” en praat zelf door."
@@ -255,6 +259,10 @@ export default {
    "parts": [
     {
      "id": "two",
+     "model": {
+      "id": "speak.talk.feeling.two",
+      "after": 0
+     },
      "title": "Twee boodschappen in één zin",
      "teach": [
       "Gerrit, operator in een chipsfabriek, zegt: “De snijmachine is gemaakt.” Of hij zegt: “Nou, die ellendige snijmachine is dan toch gemaakt.”\n\nHet nieuws is hetzelfde. Toch weet je bij de tweede zin meer. Een boodschap heeft vaak twee helften, inhoud en gevoel: wat er gebeurde, en wat het met hem doet.\n\nZeg je alleen “Mooi, dan kunnen we door”, dan blijft de helft liggen waar hij net zijn best op deed."
@@ -521,6 +529,10 @@ export default {
     },
     {
      "id": "under",
+     "model": {
+      "id": "speak.talk.worry.under",
+      "after": 0
+     },
      "title": "Vraag ernaar, raad niet",
      "teach": [
       "“Jij bent bang dat je monteurs worden afgerekend.” Misschien klopt het. Maar je vertelt Rianne nu wat zij denkt.\n\nVraag liever één laag dieper. MORE PIES noemt dat inquiry: “Stel dat het bord er hangt. Wat mag er dan niet gebeuren?” Heb je een vermoeden, leg het dan als vraag op tafel: “Speelt het mee dat iedereen de vertraging ziet?”\n\nEn dan stil. Wat er komt, geef je terug. Over je bord praat je daarna."
@@ -782,6 +794,10 @@ export default {
     },
     {
      "id": "invite",
+     "model": {
+      "id": "speak.talk.room.invite",
+      "after": 0
+     },
      "title": "Een uitnodiging met een uitweg",
      "teach": [
       "“Omar, jij zegt niets. Wat vind jij?” Vijf hoofden draaien. Omar vindt het prima, zegt hij.\n\nDoe het zo: noem waarom je hem vraagt, vraag iets kleins, en geef hem een uitweg. “Omar, jij liep de route gisteren. Is er iets wat wij moeten weten? Mag ook straks bij de koffie.”\n\nZegt hij nee, dan is het nee. Loop later eens langs. Vertelt hij daar iets, vraag dan eerst: “Mag ik dat doorgeven, zonder je naam?”"
@@ -1016,6 +1032,10 @@ export default {
     },
     {
      "id": "make",
+     "model": {
+      "id": "speak.talk.open.make",
+      "after": 0
+     },
      "title": "Ombouwen met wat of hoe",
      "teach": [
       "Je hebt de gesloten vraag al in je hoofd. Bouw hem om: haal het antwoord eruit en zet wat of hoe ervoor.\n\n“Kwam het door de file?” wordt: “Wat hield hem op?”\n\nOf zo: “Ben je er tevreden over?” wordt “Wat vind je ervan?”\n\nNiet elke vraag hoeft open. Wil je iets controleren of beslissen, dan is gesloten goed: “Zijn de koppelingen geteld?” of “Laden we om zeven of om acht?”"
@@ -1254,6 +1274,10 @@ export default {
     },
     {
      "id": "which",
+     "model": {
+      "id": "speak.talk.hook.which",
+      "after": 0
+     },
      "title": "Welk woord heeft het meest",
      "teach": [
       "In één zin zitten vaak meerdere haken. Kies het woord waar nog iets achter zit.\n\nLet op: een oordeel (ramp, gedoe), een herhaling (alweer, steeds), of iets dat niet af is (eigenlijk, eerlijk gezegd, als het maar…).\n\nGetallen en namen zijn meestal minder. Die kun je later nog vragen."
@@ -1480,6 +1504,10 @@ export default {
     },
     {
      "id": "precise",
+     "model": {
+      "id": "speak.talk.funnel.precise",
+      "after": 0
+     },
      "title": "Precies, en dan controleren",
      "teach": [
       "Nu kies je één stuk: “Welk lijstje miste er?” Dat is precies.\n\n“Dat van de flamingo’s. En de nieuwe collega gaf ze wat van de pinguïns.”\n\nTot slot controleer je: zeg in één zin wat je hoorde en vraag of het klopt. “Dus de flamingo’s kregen vanochtend pinguïnvoer, omdat het lijstje er niet was. Klopt dat?”\n\nBreed, precies, controle: zo ziet de trechter eruit."
@@ -1732,6 +1760,10 @@ export default {
     },
     {
      "id": "quiet",
+     "model": {
+      "id": "speak.talk.upward.quiet",
+      "after": 0
+     },
      "title": "Eén vraag, en dan niets",
      "teach": [
       "Je hebt het gevraagd. Nu komt de moeilijkste tel.\n\nVul de stilte niet op met: “…of misschien is het nog te vroeg, dat snap ik ook.” Daarmee geef je haar de uitweg die ze niet nodig had.\n\nKijk haar aan en wacht. In “Stilte als instrument” oefen je die stilte met je stem."
@@ -1965,6 +1997,10 @@ export default {
     },
     {
      "id": "detail",
+     "model": {
+      "id": "speak.talk.opener.detail",
+      "after": 0
+     },
      "title": "Eén ding van jezelf, dan terug",
      "teach": [
       "Na de opener geef je iets kleins van jezelf, je eigen detail: “Ik kwam op de fiets, dat was een vergissing.” Dan één vraag terug: “Jij ook nat geworden?”\n\nHet detail geeft haar iets om op te reageren. De vraag laat zien dat het niet alleen over jou gaat.\n\nHoud het klein. Eén detail is genoeg; je levensverhaal bewaar je voor een lange treinreis. En één vraag, geen rijtje."
@@ -2195,6 +2231,10 @@ export default {
     },
     {
      "id": "stop",
+     "model": {
+      "id": "speak.talk.exit.stop",
+      "after": 0
+     },
      "title": "Eén slotzin, met een echte reden",
      "teach": [
       "Een praatje mag op. Sluit het zelf af met een slotzin: iets aardigs over wat hij vertelde, plus waarom je gaat. “Ik moet om één uur aan de testbank staan. Succes met je caravan.”\n\nNeem de echte reden. Wie “even koffie halen” zegt en aan zijn bureau gaat zitten, wordt gezien. Niets bijzonders te doen? “Ik ga weer aan de slag” is waar genoeg.\n\nEn dan ga je ook echt."
@@ -2424,6 +2464,10 @@ export default {
     },
     {
      "id": "curious",
+     "model": {
+      "id": "speak.talk.floor.curious",
+      "after": 0
+     },
      "title": "Nieuwsgierig, niet wroeten",
      "teach": [
       "Vraag naar wat voor je neus gebeurt: “Waar kijk je naar, bij zo’n fles?” Daar weet hij alles van en jij niets, en dat mag je laten merken.\n\nLaat nog weg: wie er slordig werkt, wat hij verdient, hoe het thuis is, en wat hij van zijn baas vindt. Schrijf je iets op, zeg dan waarvoor en of zijn naam erbij staat. Weet je dat niet, zeg dat ook, en zoek het uit."
@@ -2714,6 +2758,10 @@ export default {
     },
     {
      "id": "tactic",
+     "model": {
+      "id": "speak.talk.business.tactic",
+      "after": 0
+     },
      "title": "Als gezelligheid een truc wordt",
      "teach": [
       "Belangstelling wordt een truc als er een bijbedoeling achter zit die je niet hardop zou zeggen.\n\nToets jezelf. Had je naar het examen van haar zoon gevraagd als er nooit een opdracht in zat? Zou je kunnen zeggen waarom je het vraagt?\n\nAlarmbellen: je onthoudt privézaken om ze te gebruiken, je bent het ineens met alles eens, of elk gezellig gesprek eindigt bij jullie diensten.\n\nBetrap je jezelf? Laat het aanbod vandaag zitten."
@@ -2929,6 +2977,10 @@ export default {
     },
     {
      "id": "and",
+     "model": {
+      "id": "speak.talk.yesand.and",
+      "after": 0
+     },
      "title": "Ja, en",
      "teach": [
       "“Ja, en” heeft twee helften. Met “ja” neem je haar idee serieus. Met “en” komt er iets van jou bij: een eerste stap, een persoon, een voorbeeld.\n\n“Ja, en de nachtploeg mag beginnen, die proeft toch al alles.”\n\nDat toevoegen heet aanvullen. Alleen “ja, leuk” is te weinig: dan moet zij het weer alleen dragen. Eén ding erbij is genoeg. Vijf dingen, en het is jouw plan geworden."
@@ -3182,6 +3234,10 @@ export default {
     },
     {
      "id": "problem",
+     "model": {
+      "id": "speak.talk.build.problem",
+      "after": 0
+     },
      "title": "Dan het probleem, als vraag",
      "teach": [
       "Nu mag het probleem. Zeg het als iets wat jullie samen moeten oplossen: “Een deel van de gasten heeft geen telefoon bij de hand. Hoe doen we het met hen?”\n\nDat heet samen oplossen. Vraag het echt: hij kent de camping beter dan jij.\n\n“Heb je daar wel over nagedacht?” is geen vraag maar een oordeel met een vraagteken."
@@ -3455,6 +3511,10 @@ export default {
     },
     {
      "id": "stop",
+     "model": {
+      "id": "speak.talk.cool.stop",
+      "after": 0
+     },
      "title": "Waar kalmeren stopt",
      "teach": [
       "Dreigt iemand, of kan iemand gewond raken, dan ga je niet bemiddelen. Stop het overleg, ga niet zelf tussen ze in staan, en haal direct de leidinggevende op de vloer. Is er direct gevaar, bel 112.\n\nIs iemand gepest of lastiggevallen, dan is dat geen ruzie om te sussen: de vertrouwenspersoon, of HR."
@@ -3712,6 +3772,10 @@ export default {
     },
     {
      "id": "question",
+     "model": {
+      "id": "speak.talk.steer.question",
+      "after": 0
+     },
      "title": "Noem de vraag van nu",
      "teach": [
       "Sluit af met de vraag waar het om ging, in één zin: “De vraag nu: welk rek krijgt de grootste kist?” Stel hem aan iemand, dan is er direct een beurt.\n\nZonder die zin blijft er stilte, en de eerste die daarin praat, begint weer over de rolpoort."

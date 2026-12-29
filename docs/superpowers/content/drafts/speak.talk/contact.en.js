@@ -44,6 +44,7 @@ export default {
         },
         {
           id: 'detail',
+          model: { id: 'speak.talk.opener.detail', after: 0 },
           title: 'One thing about you, then back',
           teach: [
             'After the opener you give something small of yourself, a detail of your own: “I came by bike, which was a mistake.” Then one question back: “Did you get caught too?”\n\nThe detail gives her something to react to. The question shows that this is not only about you.\n\nKeep it small. One detail is enough; save your life story for a long train ride. And one question, not a list.',
@@ -236,6 +237,7 @@ export default {
         },
         {
           id: 'stop',
+          model: { id: 'speak.talk.exit.stop', after: 0 },
           title: 'One closing line, true reason',
           teach: [
             'A chat is allowed to run out. End it yourself with a closing line: something kind about what he told you, plus why you are going. “I have to be at the test bench at one. Good luck with that caravan.”\n\nUse the real reason. Someone who says “just getting coffee” and sits down at his desk gets seen. Nothing special to do? “I’d better get back to it” is true enough.\n\nThen actually go.',
@@ -438,6 +440,7 @@ export default {
         },
         {
           id: 'curious',
+          model: { id: 'speak.talk.floor.curious', after: 0 },
           title: 'Curious without prying',
           teach: [
             'Ask about what is happening in front of you: “What are you looking for in a bottle like that?” He knows all about it and you know nothing, and you may let that show.\n\nLeave out for now: who does sloppy work, what he earns, how things are at home, and what he thinks of his boss. If you write something down, say what it is for and whether his name goes with it. If you do not know, say so, and find out.',
@@ -684,6 +687,7 @@ export default {
         },
         {
           id: 'tactic',
+          model: { id: 'speak.talk.business.tactic', after: 0 },
           title: 'When friendliness becomes a trick',
           teach: [
             'Interest turns into a trick when there is a hidden aim behind it that you would not say out loud.\n\nTest yourself. Would you have asked about her son’s exam if there could never be an assignment in it? Could you say why you are asking?\n\nWarning signs: you note private things in order to use them, you suddenly agree with everything, or every pleasant chat ends at your services.\n\nCaught yourself? Leave the offer for today.',
