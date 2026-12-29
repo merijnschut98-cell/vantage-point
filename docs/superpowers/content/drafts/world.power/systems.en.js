@@ -528,7 +528,6 @@ export default {
       sayIt: 'Who counted that, countries or people, and where is the line?',
       terms: [
         { term: 'Democratic backsliding', def: 'A democracy weakening step by step.' },
-        { term: 'Rule of law', def: 'Those in power are bound by the law too.' },
         { term: 'Index', def: 'One figure that sums up many features.' },
         { term: 'Expert judgement', def: 'A score given by someone who knows the subject.' },
         { term: 'Grey zone', def: 'Countries where it is uncertain which side of the line they are on.' },
@@ -632,11 +631,11 @@ export default {
           why: 'Both bands contain 16, 17 and 18, so a real gain is not shown. That 18 is higher than 16 says nothing without the margin.',
         },
         {
-          q: 'In a country with proportional counting the largest party takes 30 of 150 seats. A colleague says: “Then it forms the government.” What is right?',
-          hint: 'How many seats does a majority need?',
-          options: ['It governs alone, because it got the most votes', 'It may not take part, because 30 is too few seats', 'It picks the head of state, who appoints the government', 'It usually needs partners to reach a majority'],
-          answer: 'It usually needs partners to reach a majority',
-          why: '30 of 150 is a fifth. It is the largest, but not the majority, so it usually has to work with others.',
+          q: 'A result reads: “Party C got 20 percent of the votes and 35 percent of the seats.” What can you work out from this?',
+          hint: 'Are the two percentages about the same thing?',
+          options: ['That the count is wrong, since the two ought to be equal', 'That the poll beforehand had put this party’s seats too high', 'That the party won over a third of the voters', 'That the rules gave it more seats than its share of votes'],
+          answer: 'That the rules gave it more seats than its share of votes',
+          why: 'Votes and seats are two different counts. Under a district system the gap can be large. These figures say nothing about a poll or an error.',
         },
         {
           q: 'A country swaps proportional counting for one winner per district. Which effect does Duverger’s rule of thumb expect for the parties over time?',
@@ -669,9 +668,9 @@ export default {
           q: 'You are discussing a poll with a colleague. Which facts do you need before you draw anything from it? Choose all the correct answers.',
           kind: 'all',
           hint: 'What decides how certain the figure is?',
-          options: ['How wide the margin is', 'When the fieldwork was', 'Whether it is votes or seats', 'How often the party was in the news', 'Whether the poll made the front page'],
-          answers: ['How wide the margin is', 'When the fieldwork was', 'Whether it is votes or seats'],
-          why: 'Margin, date and kind of figure decide what the poll says. How much attention a party gets does not change the measurement.',
+          options: ['How wide the margin is', 'When the fieldwork was', 'Whether it is votes or seats', 'How the people were chosen', 'How often the party was in the news', 'Whether the poll made the front page'],
+          answers: ['How wide the margin is', 'When the fieldwork was', 'Whether it is votes or seats', 'How the people were chosen'],
+          why: 'Margin, date, kind of figure and way of choosing decide what the poll says. How much attention a party gets does not change the measurement.',
         },
         {
           q: 'Match each word of an election night to its meaning.',

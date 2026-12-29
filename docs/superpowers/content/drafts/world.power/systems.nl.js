@@ -528,7 +528,6 @@ export default {
       sayIt: 'Wie telde dat, telt het landen of mensen, en waar ligt de grens?',
       terms: [
         { term: 'Democratische erosie', def: 'Een democratie die stap voor stap verzwakt, ook wel backsliding.' },
-        { term: 'Rechtsstaat', def: 'Ook machthebbers zijn aan de wet gebonden.' },
         { term: 'Index', def: 'Eén cijfer dat veel kenmerken samenvat.' },
         { term: 'Expertoordeel', def: 'Een score die een deskundige geeft.' },
         { term: 'Grijze zone', def: 'Landen waarvan onzeker is aan welke kant van de lijn ze horen.' },
@@ -632,11 +631,11 @@ export default {
           why: 'Beide banden bevatten 16, 17 en 18, dus een echte groei is niet aangetoond. Dat 18 hoger is dan 16 zegt zonder marge niets.',
         },
         {
-          q: 'In een land met evenredig tellen haalt de grootste partij 30 van de 150 zetels. Een collega zegt: “Dan vormt zij de regering.” Wat klopt er?',
-          hint: 'Hoeveel zetels heeft een meerderheid nodig?',
-          options: ['Zij regeert zelf, omdat zij de meeste stemmen kreeg', 'Zij mag niet meedoen, omdat 30 te weinig zetels zijn', 'Zij kiest zelf het staatshoofd, dat de regering benoemt', 'Zij heeft meestal partners nodig voor een meerderheid'],
-          answer: 'Zij heeft meestal partners nodig voor een meerderheid',
-          why: '30 van de 150 is een vijfde. Zij is de grootste, maar niet de meerderheid, en moet dus meestal samenwerken.',
+          q: 'Een uitslag meldt: “Partij C kreeg 20 procent van de stemmen en 35 procent van de zetels.” Wat kun je hieruit afleiden?',
+          hint: 'Gaan de twee percentages over hetzelfde?',
+          options: ['Dat de telling niet klopt, want de twee horen gelijk te zijn', 'Dat de peiling vooraf de zetels van deze partij te hoog had', 'Dat de partij een derde van de kiezers achter zich kreeg', 'Dat de regels haar meer zetels gaven dan haar stemaandeel'],
+          answer: 'Dat de regels haar meer zetels gaven dan haar stemaandeel',
+          why: 'Stemmen en zetels zijn twee verschillende tellingen. In een districtenstelsel kan het verschil groot zijn. Over de peiling of een fout zeggen deze getallen niets.',
         },
         {
           q: 'Een land vervangt evenredig tellen door één winnaar per district. Welk gevolg verwacht Duvergers vuistregel voor de partijen op de lange duur?',
@@ -669,9 +668,9 @@ export default {
           q: 'Je bespreekt een peiling met een collega. Welke gegevens heb je nodig voordat je er iets uit trekt? Kies alle juiste antwoorden.',
           kind: 'all',
           hint: 'Wat bepaalt hoe zeker het getal is?',
-          options: ['Hoe breed de marge is', 'Wanneer het veldwerk was', 'Of het om stemmen of zetels gaat', 'Hoe vaak de partij in het nieuws was', 'Of de peiling op de voorpagina stond'],
-          answers: ['Hoe breed de marge is', 'Wanneer het veldwerk was', 'Of het om stemmen of zetels gaat'],
-          why: 'Marge, datum en soort getal bepalen wat de peiling zegt. Hoe veel aandacht een partij krijgt, verandert de meting niet.',
+          options: ['Hoe breed de marge is', 'Wanneer het veldwerk was', 'Of het om stemmen of zetels gaat', 'Hoe de mensen zijn gekozen', 'Hoe vaak de partij in het nieuws was', 'Of de peiling op de voorpagina stond'],
+          answers: ['Hoe breed de marge is', 'Wanneer het veldwerk was', 'Of het om stemmen of zetels gaat', 'Hoe de mensen zijn gekozen'],
+          why: 'Marge, datum, soort getal en manier van kiezen bepalen wat de peiling zegt. Hoe veel aandacht een partij krijgt, verandert de meting niet.',
         },
         {
           q: 'Koppel elk woord van een verkiezingsavond aan wat het betekent.',
