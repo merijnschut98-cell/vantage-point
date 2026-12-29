@@ -267,7 +267,7 @@ export default {
       id: "b26",
       topic: "machine",
       level: 2,
-      source: { lesson: "eng.safety.machinerisk", quote: "The minimum distance between a protective device and the danger point, from ISO 13855: S = K × T + C." },
+      source: { lesson: "eng.safety.machinerisk", quote: "The minimum distance between a protective device and the danger point, from ISO 13855 (2010 edition): S = K × T + C." },
       kind: "order",
       q: "A light curtain stops a press as soon as your hand goes through it. It has to be far enough away for the press to stop in time. With a new brake it stops faster. May the curtain come closer? Put the steps in order.",
       items: ["Measure how long the press now needs to stop","Use that time to calculate the smallest safe distance","Move the curtain, no closer than that distance","Check with a test rod whether the press stops in time"],

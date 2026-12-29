@@ -57,6 +57,7 @@ export default {
           ],
           why: ['A score combines probability, exposure and effect into one number, so risks can be set side by side. People chose the table values, so the result is an opinion expressed in numbers.'],
           simpler: ['Think of an emergency room. A nurse quickly judges how serious and how urgent each patient is and puts everyone in order. That order says who is at the front, not who is healthy. A risk score does the same with risks.'],
+          model: { id: 'eng.safety.risk.ranking', after: 0 },
           ask: ['r3', 'c1'],
         },
         {
@@ -365,6 +366,7 @@ export default {
             'Think of a stack of curtains in front of a window. Each curtain has a little hole, but light only gets through if the holes sit right behind each other. The more curtains and the further the holes are apart, the darker the room stays.',
             'Think of a canal lock. On the left the boats come sailing in and on the right they sail away. The lock gate in the middle is the moment everything turns on: before the gate you prevent problems, behind it you limit the damage.',
           ],
+          model: { id: 'eng.safety.bowtie.bowtie', after: 1 },
           ask: ['r0'],
         },
         {
@@ -375,6 +377,7 @@ export default {
           ],
           why: ['A barrier that depends on another one or belongs to nobody fails unnoticed. Being independent, testable and having an owner is what makes a barrier dependable.'],
           simpler: ['Think of a spare key under the flowerpot. If nobody has agreed to keep it up and try it out, you only find out at the locked door that it does not fit. A real barrier has such a person and can be tested.'],
+          model: { id: 'eng.safety.bowtie.barrier', after: 0 },
           ask: ['r3', 'c0', 'c1'],
         },
         {
@@ -385,6 +388,7 @@ export default {
           ],
           why: ['Multiplying small failure chances gives a much smaller chance, but only if the barriers do not fail together. One shared part makes the sum too optimistic.'],
           simpler: ['Think of a raincoat and an umbrella. Sometimes you forget the coat, sometimes the umbrella, but you rarely leave them at home together, so you rarely get wet. If they hang on the same hook behind the door, they stay hanging there together on the same day.'],
+          model: { id: 'eng.safety.bowtie.numbers', after: 0 },
           ask: ['r1'],
         },
         {
@@ -526,6 +530,7 @@ export default {
           ],
           why: ['A short check beforehand costs little, and only changes that touch something get a full review. The start-up review proves that agreed actions are really done, not just written down.'],
           simpler: ['Think of a new kitchen. Beforehand the fitter measures whether everything fits and you discuss the connections. Just before hand-over you walk past taps and cupboards together to see that everything was done as agreed.'],
+          model: { id: 'eng.safety.change.routine', after: 0 },
           ask: ['r2', 'c0'],
         },
         {
@@ -674,16 +679,18 @@ export default {
           ],
           why: ['A machine can be set moving through several channels at once: power, air, oil, a spring, a heavy weight. As long as a source is on or full, the machine can move.'],
           simpler: ['Think of a bath that is draining. You close the tap, but the water in the boiler and in the pipes stays there and can still come out of the shower. You must know every source, also what has been stored up.'],
+          model: { id: 'eng.safety.loto.sources', after: 0 },
           ask: ['r1', 'c1'],
         },
         {
           id: 'steps',
           title: 'The order of lockout',
           teach: [
-            'The order: tell the people affected; stop the machine normally; isolate every source at its isolation point; lock it, each person with their own lock and tag. With many people, the isolation keys go into a group lockbox and every worker puts a personal lock on the box.\n\nThen release or block stored energy: bleed air and oil pressure, prop up raised parts. Then verify zero energy: try to start the machine, measure, read the gauges. Only then start work.',
+            'The order: tell the people affected; stop the machine normally; isolate every source at its isolation point; lock it, each person with their own lock and tag. With many people, the isolation keys go into a group lockbox and every worker puts a personal lock on the box.\n\nThen release or block stored energy: bleed air and oil pressure, prop up raised parts. Then verify zero energy: everyone clear of the machine, try to start it, measure, read the gauges. Set the controls back to off. Only then start work.',
           ],
           why: ['The order makes sure nothing can start while you work. Isolate and lock first, then remove the stored energy, and then prove with a measurement that everything is truly dead.'],
           simpler: ['Think of replacing a lamp in the living room. You tell the household, switch off the group in the meter cupboard and keep the cupboard key in your pocket. You try the switch, and then check the fitting with a voltage tester. Only when it shows dead do you touch it.'],
+          model: { id: 'eng.safety.loto.steps', after: 0 },
           ask: ['r2', 'r3', 'c0'],
         },
         {
@@ -839,6 +846,7 @@ export default {
           ],
           why: ['A role ties responsibility to a place: who oversees the whole installation, who leads the job and who does the work. So when something is wrong, everybody knows who to go to.'],
           simpler: ['Think of a theatre production. The theatre decides whether a play may run, the director leads the evening on the spot, the lighting technician may work on the lighting rig and an extra stands only on the stage. Everybody has their own task and permission.'],
+          model: { id: 'eng.safety.nen3140.roles', after: 0 },
           ask: ['r1', 'c0'],
         },
         {
@@ -873,7 +881,7 @@ export default {
           title: 'Shadowing a cable repair',
           example: {
             kind: 'worked',
-            text: 'A consultant at a grid operator wants to time a cable repair at a substation, a small building where the medium-voltage grid is switched and transformed down. Before the day, she asks the planner who the WV for the job is and calls him: may she observe, and what does she need?\n\nOn the day, at the substation, the WV briefs the consultant: she stays outside the marked area, wears the helmet and arc-rated clothing he gives her, and touches nothing. The crew disconnects the cable, locks it, tests that it is dead and earths it (connects it to earth, so that if voltage comes back by mistake it flows to earth, not through a person) under a switching programme approved by the IV. She writes down times and asks her questions during the breaks, not while they are switching.',
+            text: 'A consultant at a grid operator wants to time a cable repair at a substation, a small building where the medium-voltage grid is switched and transformed down. Before the day, she asks the planner who the WV for the job is and calls him: may she observe, and what does she need?\n\nOn the day, at the substation, the WV briefs the consultant: she stays outside the marked area, wears the helmet and arc-rated clothing he gives her, and touches nothing. The crew disconnects the cable, locks it, tests that it is dead, and earths and short-circuits it (connects the conductors to each other and to earth, so that if voltage comes back by mistake it flows to earth, not through a person) under a switching programme approved by the IV. She writes down times and asks her questions during the breaks, not while they are switching.',
             split: 'On the day, at the substation, the WV briefs the consultant:',
           },
           ask: ['r5'],
@@ -1172,7 +1180,7 @@ export default {
           id: 'clothing',
           title: 'Clothing is the last line',
           teach: [
-            'Arc-rated clothing carries a rating in cal/cm², from fabric tests. It must be at least the calculated incident energy for the task; ordinary cotton or polyester can ignite or melt and make burns worse. Face shields and gloves are rated too.\n\nBut clothing is PPE, the bottom of the hierarchy. Above it: work dead under the five safety rules (isolate, lock out, test dead, earth, shield), switch remotely from outside the room, and use switchgear built to contain an internal arc.',
+            'Arc-rated clothing carries a rating in cal/cm², from fabric tests. It must be at least the calculated incident energy for the task; ordinary cotton or polyester can ignite or melt and make burns worse. Face shields and gloves are rated too.\n\nBut clothing is PPE, the bottom of the hierarchy. Above it: work dead under the five safety rules (isolate, lock out, test dead, earth and short-circuit, shield), switch remotely from outside the room, and use switchgear built to contain an internal arc.',
           ],
           why: ['Clothing absorbs energy at the person, but the arc stays just as violent. Measures that remove the hazard or prevent the arc work for everybody, also for people who wear no suit.'],
           simpler: ['Think of a helmet below a rock face where small stones break off. The helmet catches a stone, but the rockfall goes on. Better is to secure the face with a net. The helmet is what is left when that is not possible.'],
@@ -1193,6 +1201,7 @@ export default {
             'Think of a field with a bull. Only the farmer, who knows the animal, steps inside the fence. Close along the fence you do not just stroll either. The zones around live parts work that way: the innermost for trained crews, the next only with precautions.',
             'Think of a deep pit on a building site. Best is to fill it in. If you cannot, you put a fence around it, and a visitor walks with a guide. If a fence is impossible too, only people who know the pit come near, and they stay well away from the edge.',
           ],
+          model: { id: 'eng.safety.arcflash.zones', after: 1 },
           ask: ['r2', 'c0'],
         },
         {
@@ -1337,6 +1346,7 @@ export default {
             'Think of the fixed mesh around a fan in an office. It is held with screws, you do not just push a finger in, and nobody needs to think about it while the fan runs. That is how a fixed guard works.',
             'Think of a washing machine with a locked door. While the drum turns, the door will not open, and only once the wash has stopped can you reach in. That is how a door with a safety switch works.',
           ],
+          model: { id: 'eng.safety.guarding.guards', after: 1 },
           ask: ['r0', 'c0'],
         },
         {
@@ -1347,6 +1357,7 @@ export default {
           ],
           why: ['Pressing both buttons keeps both hands of the operator out of the danger zone. A colleague on the other side is not covered, so for them the danger remains.'],
           simpler: ['Think of a toy train that only runs while you press the button on the controller. Your own hand is safe at the controller, but a child standing by the track is not protected by that.'],
+          model: { id: 'eng.safety.guarding.twohand', after: 0 },
           ask: ['r1'],
         },
         {
@@ -1498,6 +1509,7 @@ export default {
             'Think of planning a trip. You decide where you are going and with whom, look for what can go wrong, such as a closed pass or a strike, weigh how bad it is and arrange an alternative.',
             'Think of a playground. Strongest is to build the slide lower, so a fall stays small. Then comes a fence around the edge. A sign saying watch out is weakest. What is left after all those measures is the residual risk.',
           ],
+          model: { id: 'eng.safety.machinerisk.steps', after: 1 },
           ask: ['r0', 'r1', 'c0'],
         },
         {
@@ -1514,10 +1526,11 @@ export default {
           id: 'stoptime',
           title: 'Stopping time and safety distance',
           teach: [
-            'Where a safety device must stop the machine in time, its position follows from the safety distance in ISO 13855, S = K × T + C, where S is the distance, K the approach speed of a hand, T the total stopping time and C an allowance. The point for an assessment: T, the total stopping time, is not fixed.\n\nBrakes wear, loads and speeds change. For a hand moving at the standard’s 2,000 mm/s, every extra 0.1 s of stopping time needs another 200 mm of distance.',
+            'Where a safety device must stop the machine in time, its position follows from the safety distance in ISO 13855, S = K × T + C (2010 edition; the newer splits C up), where S is the distance, K the hand’s approach speed, T the total stopping time and C an allowance. Note: T, the total stopping time, is not fixed.\n\nBrakes wear, loads and speeds change. For a hand moving at the standard’s 2,000 mm/s, every extra 0.1 s of stopping time needs another 200 mm of distance.',
           ],
           why: ['A brake brakes less well over time, so the same machine later needs more distance to stop. A curtain placed on a catalogue figure then protects on paper, not in practice.'],
           simpler: ['Think of a sled on a snowy slope. On fresh snow you stop quickly, but if the track gets slicker, you slide further. The distance that was enough last week does not hold today.'],
+          model: { id: 'eng.safety.machinerisk.stoptime', after: 0 },
           ask: ['r2', 'c1'],
         },
         {
@@ -1631,7 +1644,7 @@ export default {
         },
         {
           term: 'Safety distance',
-          def: 'The minimum distance between a protective device and the danger point, from ISO 13855: S = K × T + C.',
+          def: 'The minimum distance between a protective device and the danger point, from ISO 13855 (2010 edition): S = K × T + C.',
         },
       ],
     },
@@ -1666,6 +1679,7 @@ export default {
           ],
           why: ['A safety function is as strong as its weakest side: structure, reliability, detecting faults and protection against one cause for everything. Only together do they set the achieved level.'],
           simpler: ['Think of the lock on a front door. How well it protects depends on how sturdy the lock is, how good the hinges are, whether you notice that someone has tried to break in and whether a broken window also opens the door.'],
+          model: { id: 'eng.safety.safetyfunction.four', after: 0 },
           ask: ['r1', 'c0'],
         },
         {
@@ -1676,6 +1690,7 @@ export default {
           ],
           why: ['With two channels the function does not disappear when one channel fails, and the relay sees that they disagree. So a single fault is noticed before a second one really breaks the function.'],
           simpler: ['Think of a court case in which witnesses are heard side by side. If they say the same, the case goes on. If the stories differ, the judge knows something is wrong and the case does not continue.'],
+          model: { id: 'eng.safety.safetyfunction.cat3', after: 0 },
           ask: ['r0'],
         },
         {
@@ -1832,7 +1847,7 @@ export default {
           id: 'substantial',
           title: 'Substantial modification',
           teach: [
-            'The Regulation defines a substantial modification: a change, physical or digital, that the maker did not foresee, that creates a new hazard or increases a risk, and that needs new protective measures. Whoever makes it is treated as the manufacturer of the modified machine, with the full duties: risk assessment, technical file, declaration and CE marking.\n\nRaising a robot’s speed, adding a function to a press or rewriting safety software can qualify; replacing a part like for like usually does not.',
+            'The Regulation defines a substantial modification: a physical or digital change the maker did not foresee, that creates a new hazard or increases a risk, and that therefore needs guards or protective devices that change the safety control system, or extra measures for stability or strength. Whoever makes it is treated as the manufacturer, with full duties: risk assessment, technical file, declaration and CE marking.\n\nRaising a robot’s speed, adding a function to a press or rewriting safety software can qualify; replacing a part like for like usually does not.',
           ],
           why: ['Whoever changes a machine in a way the maker did not foresee brings in new hazards the maker never assessed. So the one who does it takes over the maker’s duties for the changed part.'],
           simpler: ['Think of somebody who converts a kitchen cabinet into a step to climb on. The carpenter who made the cabinet never thought of climbing. Whoever turns the cabinet into that now has to make sure it is safe.'],
@@ -1955,7 +1970,7 @@ export default {
         },
         {
           term: 'Substantial modification',
-          def: 'A change to a machine, physical or digital, not foreseen by the maker, that creates a new hazard or raises a risk and needs new protective measures; whoever makes it becomes the manufacturer.',
+          def: 'A change to a machine, physical or digital, not foreseen by the maker, that creates a new hazard or raises a risk, so that the safety control system must change for new protective devices, or extra measures for stability or strength are needed; whoever makes it becomes the manufacturer.',
         },
         {
           term: 'Assembly of machinery',
@@ -1984,6 +1999,7 @@ export default {
           ],
           why: ['A near miss has the same causes as an accident but costs nobody anything. Reporting it gives you the lesson without the harm.'],
           simpler: ['Think of a roof tile that blows off in a storm and lands next to the pavement. Nobody is hurt, but now you know the tiles are loose. You get the lesson for free, before the next tile does hit somebody.'],
+          model: { id: 'eng.safety.incidents.nearmiss', after: 0 },
           ask: ['r0'],
         },
         {
@@ -2154,6 +2170,7 @@ export default {
           ],
           why: ['A timeline puts events in order next to what people saw and knew at the time. Only then do you see which task, equipment, surroundings and organisation factors played a part, instead of stopping at the person.'],
           simpler: ['Think of a photo album of a trip. The photos are in the order of the day, with a note on what you saw and thought at the time. Only by paging through the album from the start do you understand why you took a wrong turn that day.'],
+          model: { id: 'eng.safety.investigate.timeline', after: 0 },
           ask: ['r3'],
         },
         {
@@ -2164,6 +2181,7 @@ export default {
           ],
           why: ['People act on what seems logical to them at that moment. Anyone who knows the outcome sees the warnings more sharply than those involved did and judges too harshly, so you miss what pushed them that way.'],
           simpler: ['Think of a thriller whose ending you already know. All the clues suddenly look obvious and the characters seem to make foolish choices. But those characters did not know the ending, so their choices simply looked logical at the time.'],
+          model: { id: 'eng.safety.investigate.reason', after: 0 },
           ask: ['r0', 'r1'],
         },
         {
@@ -2327,6 +2345,7 @@ export default {
           ],
           why: ['A leading indicator measures what you do before anything goes wrong, such as tested safeguards. That shows whether the protection against serious risks works, while it still costs nobody anything.'],
           simpler: ['Think of your teeth. The number of cavities only shows when it has gone wrong, but whether you brush daily and clean between your teeth can be seen beforehand. You can act on that before the dentist has to do anything.'],
+          model: { id: 'eng.safety.indicators.leading', after: 0 },
           ask: ['r2', 'c0'],
         },
         {
@@ -2480,6 +2499,7 @@ export default {
           ],
           why: ['Learning only from what goes wrong leaves out the many times the work did succeed. If you also look at how people adjust and succeed day by day, you learn what keeps things safe.'],
           simpler: ['Think of a football match. You can count the goals against, but you can also study how the defence usually stops attacks. The ways of looking complete each other, and you do not sack the keeper because the defence plays well.'],
+          model: { id: 'eng.safety.culture.safety2', after: 0 },
           ask: ['r3'],
         },
         {
@@ -2490,6 +2510,7 @@ export default {
           ],
           why: ['A procedure describes work as it was imagined, while practice varies with tools, time and disturbances. The gap is therefore normal and often points to a design problem you can solve with the crew.'],
           simpler: ['Think of a lawn with a paved path along the edge and a bare track trodden across the grass. The track shows where people really walk, so the path does not fit their route. Look at the route and fix the design, instead of blaming walkers. If the shortcut crosses a danger, fence that part off first.'],
+          model: { id: 'eng.safety.culture.gap', after: 0 },
           ask: ['r0', 'c0'],
         },
         {
@@ -2500,6 +2521,7 @@ export default {
           ],
           why: ['A ladder with rungs makes the talk about culture concrete: where are we, and what is the next rung? It is not a measurement, because departments can stand on different rungs.'],
           simpler: ['Think of learning a foreign language. You start with no words, then you react to what happens to you, later you explain it with rules, and in the end you think in it. That ladder is handy to talk about, but not a precise test.'],
+          model: { id: 'eng.safety.culture.ladder', after: 0 },
           ask: ['r1', 'c1'],
         },
         {
