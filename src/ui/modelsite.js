@@ -132,12 +132,12 @@ export function parkfeed(m, L) {
 // The boundary between the grid operator's cable and the customer's own installation.
 export function ownline(m, L) {
   const out = [rect(146, 34, 152, 226, 'mc-zone', 10), line(140, 30, 140, 268, 'mc-hop')];
-  out.push(...text(64, 16, L(m.grid), { width: 126, cls: 'mc-b' }), ...text(222, 16, L(m.customer), { width: 150, cls: 'mc-b' }));
-  out.push(rect(24, 62, 80, 52, 'mc-cell', 6), line(64, 114, 64, 150, 'mc-spine'), line(64, 150, 222, 150, 'mc-spine'), line(222, 150, 222, 190, 'mc-spine'));
-  out.push(rect(206, 134, 32, 32, 'mc-cell-on', 4), dot(222, 196, 11, 'mc-node'), dot(222, 210, 11, 'mc-node'));
-  out.push(rect(170, 232, 104, 24, 'mc-cell', 3), line(222, 221, 222, 232, 'mc-spine'));
-  out.push(...small(64, 88, L(m.station), { width: 76 }), ...small(222, 116, L(m.breaker), { width: 140 }), ...small(178, 203, L(m.trafo), { anchor: 'end', width: 74 }));
-  out.push(...small(222, 244, L(m.factory), { width: 100 }), ...small(132, 286, L(m.line), { width: 260, cls: 'mc-m' }));
+  out.push(...text(64, 16, L(m.grid), { width: 126, cls: 'mc-b' }), ...text(232, 16, L(m.customer), { width: 150, cls: 'mc-b' }));
+  out.push(rect(24, 62, 80, 52, 'mc-cell', 6), line(64, 114, 64, 150, 'mc-spine'), line(64, 150, 232, 150, 'mc-spine'), line(232, 150, 232, 190, 'mc-spine'));
+  out.push(rect(216, 134, 32, 32, 'mc-cell-on', 4), dot(232, 196, 11, 'mc-node'), dot(232, 210, 11, 'mc-node'));
+  out.push(rect(180, 232, 104, 24, 'mc-cell', 3), line(232, 221, 232, 232, 'mc-spine'));
+  out.push(...small(64, 88, L(m.station), { width: 76 }), ...small(232, 116, L(m.breaker), { width: 140 }), ...small(218, 203, L(m.trafo), { anchor: 'end', width: 80 }));
+  out.push(...small(232, 244, L(m.factory), { width: 100 }), ...small(132, 286, L(m.line), { width: 260, cls: 'mc-m' }));
   return [out, 300];
 }
 

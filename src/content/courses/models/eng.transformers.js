@@ -100,7 +100,7 @@ export default {
     parts: [
       P('D', 'D', 'De MS-kant is in driehoek geschakeld. Op de klok staat de MS-kant op 12.', 'The MV side is connected in delta. The clock always has the MV side at 12.'),
       P('y en n', 'y and n', 'De LS-kant is in ster geschakeld, en de nul is naar buiten gebracht.', 'The LV side is connected in star, and the neutral is brought out.'),
-      P('5', '5', 'Hier staat de LS-kant op 5. Een uur is 30°, dus 5 × 30° = 150° achter.', 'Here the LV side at 5. An hour is 30°, so 5 × 30° = 150° behind.'),
+      P('5', '5', 'Hier staat de LS-kant op 5. Een uur is 30°, dus 5 × 30° = 150° achter.', 'That puts the LV side at 5. An hour is 30°, so 5 × 30° = 150° behind.'),
     ],
     work: L('Twee transformatoren moeten samen gaan draaien. Leg eerst hun twee codes en verhoudingen naast elkaar voordat je verder praat.', 'Two transformers are to run together. Put their two codes and ratios side by side before talking further.'),
   },
@@ -219,12 +219,12 @@ export default {
     shape: 'duo',
     name: L('De spanningsband langs de straat', 'The voltage band along the street'),
     own: true,
-    alt: L('Een band van 207 tot 253 volt. Langs de straat daalt de lijn van de winteravond en stijgt die van de zonnige middag.', 'A band from 207 to 253 volts. Along the street the winter evening line falls and the sunny noon line rises.'),
+    alt: L('Een band van 207 tot 253 volt. Langs de straat daalt de lijn van de winteravond en stijgt die van de zonnige middag.', 'A band from 207 to 253 volts. Along the street the winter evening line falls and the sunny afternoon line rises.'),
     draw: {
       x: L('straat', 'street'), y: L('spanning', 'voltage'),
       lines: [
         { name: L('winteravond', 'winter evening'), pts: [[0, 62], [25, 50], [50, 40], [75, 33], [100, 29]] },
-        { name: L('zonnige middag', 'sunny noon'), pts: [[0, 62], [25, 70], [50, 76], [75, 80], [100, 82]] },
+        { name: L('zonnige middag', 'sunny afternoon'), pts: [[0, 62], [25, 70], [50, 76], [75, 80], [100, 82]] },
       ],
       level: { y: 90, label: L('253 V', '253 V'), right: true },
       floor: { y: 14, label: L('207 V', '207 V'), right: true, below: true },
@@ -232,10 +232,10 @@ export default {
     parts: [
       P('Spanningsband', 'Voltage band', 'Van 207 V tot 253 V, voor gemiddelden van tien minuten. Hoogstens 5% van de week mag eronder.', 'From 207 V to 253 V, for ten-minute averages. At most 5% of the week may be below.'),
       P('Winteravond', 'Winter evening', 'Huizen nemen veel af, en onderweg gaat er spanning verloren.', 'Homes take a lot, and voltage is lost on the way.'),
-      P('Zonnige middag', 'Sunny noon', 'Panelen leveren terug, en de lijn loopt de andere kant op.', 'Panels feed back, and the line runs the other way.'),
+      P('Zonnige middag', 'Sunny afternoon', 'Panelen leveren terug, en de lijn loopt de andere kant op.', 'Panels feed back, and the line runs the other way.'),
       P('Bij de transformator', 'At the transformer', 'Beide lijnen beginnen iets boven de 230 V. Die startwaarde kiest de netbeheerder. De lijnen zijn een schets.', 'Both lines start a little above 230 V. The operator chooses that value. The lines are a sketch.'),
     ],
-    work: L('Een omvormer in de straat valt ’s middags uit. Vraag hoe hoog de spanning daar dan is, en waar het huis in de straat ligt.', 'An inverter in the street trips at noon. Ask how high the voltage is there then, and where along the street the house is.'),
+    work: L('Een omvormer in de straat valt ’s middags uit. Vraag hoe hoog de spanning daar dan is, en waar het huis in de straat ligt.', 'An inverter in the street trips in the afternoon. Ask how high the voltage is there then, and where along the street the house is.'),
   },
 
   // The four reaches are the example of this lesson: 240 V at the station, 20 V fall (later 30 V), 14 V rise, a step of 6 V.
