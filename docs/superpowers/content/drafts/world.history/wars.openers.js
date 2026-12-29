@@ -6,8 +6,8 @@ export default {
       en: 'At Working knowledge you look at how the first German democracy turned into a dictatorship within fourteen years. Afterwards you can say which pressures there were and which choices were still open.',
     },
     3: {
-      nl: 'Met Gevorderd zie je waarover historici nog twisten, zoals wie 1914 veroorzaakte en waarom zo veel Joden uit Nederland omkwamen. Bij elke uitleg leer je wat vaststaat en wie iets beweert.',
-      en: 'With Advanced you see what historians still argue about, such as who caused 1914 and why so many Jews from the Netherlands died. For each explanation you learn what is settled and who claims what.',
+      nl: 'Met Gevorderd zie je waarover historici nog twisten, zoals wie 1914 veroorzaakte en waarom zo veel Joden uit Nederland de vervolging niet overleefden. Bij elke uitleg leer je wat vaststaat en wie iets beweert.',
+      en: 'With Advanced you see what historians still argue about, such as who caused 1914 and why so many Jews from the Netherlands did not survive the persecution. For each explanation you learn what is settled and who claims what.',
     },
     4: {
       nl: 'Bij Expert test je een vergelijking met de jaren dertig en zie je hoe we het aantal slachtoffers kennen. Daarna kun je zeggen waar twisten ophoudt en ontkennen begint.',
