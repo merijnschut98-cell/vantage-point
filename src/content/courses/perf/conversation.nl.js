@@ -81,7 +81,8 @@ export default {
      "title": "Voorbeeld: “Je loopt weer achter”",
      "example": {
       "kind": "worked",
-      "text": "Dit voorbeeld is verzonnen. Je helpt een fabriek met keukenkasten. Bij het dagbord hoor je jezelf bijna tegen ploegleider Ron zeggen: “Je loopt weer achter.” Haal die zin uit elkaar. In de tabel staat per soort wat je kunt zeggen.\n\nFeit: vorige week gingen 7 van de 10 orders op de geplande dag weg.\nVerklaring: het plaatmateriaal komt te laat.\nOordeel: Ron plant slecht.\n\nHet woord “weer” klinkt als een oordeel over Ron, en “loopt achter” zegt niet hoeveel.\n\nJe hebt vooraf nagekeken dat dit geen gewone week is. Hoe je dat doet, komt in de volgende les.\n\nWelk soort gesprek is dit? Je wilt het resultaat verbeteren, niet Ron beoordelen. Dan klinkt het zo: “Ron, vorige week gingen 7 van de 10 orders op de geplande dag weg. Ik wil met je kijken wat de andere 3 tegenhield. Heb je nu tien minuten?”"
+      "text": "Dit voorbeeld is verzonnen. Je helpt een fabriek met keukenkasten. Bij het dagbord hoor je jezelf bijna tegen ploegleider Ron zeggen: “Je loopt weer achter.” Haal die zin uit elkaar. In de tabel staat per soort wat je kunt zeggen.\n\nFeit: vorige week gingen 7 van de 10 orders op de geplande dag weg.\nVerklaring: het plaatmateriaal komt te laat.\nOordeel: Ron plant slecht.\n\nHet woord “weer” klinkt als een oordeel over Ron, en “loopt achter” zegt niet hoeveel.\n\nVoor je met Ron praat, heb je nagekeken dat 7 van de 10 orders op tijd geen gewone week is. Hoe je dat doet, komt in de volgende les.\n\nWelk soort gesprek is dit? Je wilt het resultaat verbeteren, niet Ron beoordelen. Dan klinkt het zo: “Ron, vorige week gingen 7 van de 10 orders op de geplande dag weg. Ik wil met je kijken wat de andere 3 tegenhield. Heb je nu tien minuten?”",
+      "split": "Voor je met Ron praat, heb"
      },
      "pictures": [
       {
@@ -355,7 +356,7 @@ export default {
    "said": "Wat je hoort in projecten: “Voordat we het over het waarom hebben: zijn we het eens over wat de cijfers zeggen?”",
    "recall": [
     {
-     "q": "Wat is de volgorde van de drie stappen in een prestatiegesprek?",
+     "q": "Een teamleider heeft zijn doel niet gehaald. In het gesprek bespreken jullie de feiten, de oorzaak en een afspraak. Welke volgorde werkt het best?",
      "options": [
       "Oorzaak, feiten, afspraak",
       "Feiten, oorzaak, afspraak",
@@ -368,24 +369,24 @@ export default {
     {
      "q": "Welke van deze is een goede afspraak aan het eind van een prestatiegesprek?",
      "options": [
-      "“We gaan volgende week allemaal beter ons best doen en letten goed op de hele planning”",
+      "“We gaan volgende week allemaal beter ons best doen en letten goed op de planning”",
       "“Mark checkt op donderdag het materiaal met het magazijn; volgende week evalueren we”",
       "“Iedereen let vanaf de dienst van morgen beter op de planning van de klussen”",
-      "“We hebben het er in het maandoverleg nog eens over, met het hele team erbij”"
+      "“We hebben het er in het maandoverleg weer over, met het hele team erbij”"
      ],
      "answer": "“Mark checkt op donderdag het materiaal met het magazijn; volgende week evalueren we”",
-     "why": "Er zit een eigenaar, een moment en een manier om te checken of het werkt in. De andere noemen geen eigenaar en niets wat je kunt nakijken."
+     "why": "Je weet wie iets doet, wat hij doet en wanneer, en volgende week zie je of het hielp. “Iedereen let beter op” klinkt goed, maar niemand voelt zich aangesproken. En “volgende maand weer over hebben” is geen actie."
     },
     {
      "q": "Een teamleider schuift een gemist doel helemaal af op iets buiten de invloed van zijn team. Wat is de beste reactie?",
      "options": [
-      "Het accepteren en snel doorgaan naar het volgende cijfer op het bord",
-      "Zeggen dat het als een smoes klinkt en vragen of hij beter zijn best doet",
+      "Het accepteren, want hij kan er zelf niets aan doen",
+      "Vragen of het team de volgende keer harder kan werken",
       "Het deel van buiten accepteren, en vragen welk deel het team kon beïnvloeden",
-      "Escaleren naar zijn leidinggevende, die kan beoordelen of die oorzaak echt klopt"
+      "Samen een lager doel afspreken voor de komende weken"
      ],
      "answer": "Het deel van buiten accepteren, en vragen welk deel het team kon beïnvloeden",
-     "why": "Een echte oorzaak van buiten ontkennen kost vertrouwen. Vragen naar het deel van binnen houdt het gesprek bij wat het team kan veranderen."
+     "why": "Kwam het materiaal echt te laat, dan is het oneerlijk om dat weg te wuiven. Maar misschien had het team het eerder kunnen melden. Daarover praat je dan, want dat kunnen ze zelf anders doen. Accepteer je alles of verlaag je het doel, dan gebeurt het volgende week weer."
     },
     {
      "q": "Vorige week stonden er 40 klussen gepland en startten er 30 op de geplande dag. Van de 10 klussen die dat niet deden, werden er 4 opgehouden door het weer en 6 door ontbrekend materiaal. Welk deel van de gemiste klussen kwam door ontbrekend materiaal, in %?",
@@ -1861,15 +1862,15 @@ export default {
    "title": "De leidinggevende coachen in het overleg",
    "pre": [
     {
-     "q": "In de studie van Amy Edmondson naar verpleegteams in ziekenhuizen meldden de betere teams meer medicatiefouten. Wat vermoedde zij als verklaring?",
+     "q": "Twee afdelingen van een ziekenhuis hebben even zware patiënten en even ervaren verpleegkundigen. Afdeling A werkt beter samen, maar meldt veel meer fouten met medicijnen dan afdeling B. Wat is de waarschijnlijkste verklaring, als je onderzoeker Amy Edmondson volgt?",
      "options": [
-      "De betere teams hadden meer nieuwe verpleegkundigen op hun afdeling",
-      "De betere teams draaiden langere diensten met meer patiënten",
-      "Hun leidinggevenden telden fouten strenger dan anderen",
-      "Ze praatten er eerder over, dus kwamen er meer in beeld"
+      "Op A is het vertrouwen groter, dus let men minder op fouten",
+      "Op A is de leiding strenger, dus telt ze meer fouten mee",
+      "Op A is het drukker, dus gaat er ook meer mis",
+      "Op A is het veiliger om te praten, dus hoor je meer"
      ],
-     "answer": "Ze praatten er eerder over, dus kwamen er meer in beeld",
-     "why": "Het aantal gevonden fouten hangt af van hoeveel er misgaat en van hoeveel er gemeld wordt. Ze vermoedde dat betere teams niet meer fouten maken, maar er eerder over praten. Bewezen is dat niet."
+     "answer": "Op A is het veiliger om te praten, dus hoor je meer",
+     "why": "Waarschijnlijk maakt B evenveel fouten, maar blijven ze daar onder tafel. In Edmondsons onderzoek meldden juist de betere teams er meer. Een strenge leiding werkt vaak andersom: dan melden mensen minder. Wees dus niet meteen blij met een afdeling die niets meldt."
     }
    ],
    "parts": [
@@ -1960,31 +1961,31 @@ export default {
      "why": "42 + 6 = 48 bijdragen; 6 / 48 = 0,125, dus 12,5% waren vragen."
     },
     {
-     "q": "Je wilt het teamklimaat beoordelen met het begrip psychologische veiligheid. Hoe definieerde Edmondson dat begrip?",
+     "q": "Je bezoekt vier teams en wilt weten waar het “psychologisch veilig” is: waar mensen durven zeggen wat er misgaat. In welk overleg zie je dat het duidelijkst?",
      "options": [
-      "Een record van een heel jaar zonder verzuimongeval in het team",
-      "Een afspraak dat niemand in het team op zijn resultaten wordt beoordeeld",
-      "De gedeelde overtuiging dat het team veilig is voor interpersoonlijk risico",
-      "Een afspraak dat doelen halverwege het jaar niet worden verhoogd voor het team"
+      "Het overleg waar mensen het snel met elkaar eens zijn",
+      "Het overleg waar een fout wordt vergeven en men doorgaat",
+      "Het overleg waar iemand een eigen fout op tafel legt",
+      "Het overleg waar de sfeer goed is en men veel lacht"
      ],
-     "answer": "De gedeelde overtuiging dat het team veilig is voor interpersoonlijk risico",
-     "why": "Het gaat om je uitspreken, fouten toegeven en problemen aankaarten, niet om lagere normen."
+     "answer": "Het overleg waar iemand een eigen fout op tafel legt",
+     "why": "Een eigen fout noemen kost moed, en doe je alleen als het je niet wordt nagedragen. Een goede sfeer of snel eens zijn kan juist betekenen dat niemand iets lastigs durft te zeggen. Een fout vergeven is mooi, maar wie meteen doorgaat, leert er niets van. Veilig is iets anders dan makkelijk."
     },
     {
-     "q": "Wanneer geef je een plantmanager feedback op hoe hij het overleg leidde?",
+     "q": "Een plantmanager viel een teamleider drie keer in de rede. Daarna zei niemand meer iets, terwijl hij juist wil dat mensen problemen melden. Een uur later spreek je hem onder vier ogen. Hoe begin je?",
      "options": [
-      "Onder vier ogen en snel, over specifiek gedrag en het effect",
-      "In het overleg zelf, zodat iedereen ziet dat de lat hoog ligt",
-      "Aan het eind van het project, als hoofdstuk in het eindrapport",
-      "Pas als hij er zelf om vraagt, zodat het niet opdringerig is"
+      "“Je viel Jan drie keer in de rede. Daarna werd het stil.”",
+      "“Je overleg voelde vandaag niet veilig voor de mensen.”",
+      "“Een paar teamleiders vinden dat je slecht luistert.”",
+      "“Laat je mensen de volgende keer eerst uitpraten.”"
      ],
-     "answer": "Onder vier ogen en snel, over specifiek gedrag en het effect",
-     "why": "Onder vier ogen spaart zijn gezicht; kort erna houdt het geheugen vers; specifiek maakt het bruikbaar."
+     "answer": "“Je viel Jan drie keer in de rede. Daarna werd het stil.”",
+     "why": "Dit is wat je zag en wat er daarna gebeurde, en daar valt niet over te twisten. Vraag dan wat hij met het overleg wilde bereiken. Een tip geven kan daarna: komt die eerst, dan weet hij niet waarom. Bij een oordeel, of wat anderen vinden, gaat hij zich verdedigen."
     },
     {
-     "q": "Je spreekt met een plantmanager één gedrag af voor het volgende overleg. Welke eerste vraag bij een rood cijfer zorgt dat mensen problemen blijven melden?",
+     "q": "Je helpt een plantmanager om bij een rood cijfer anders te beginnen, zodat mensen problemen blijven melden. Welke eerste vraag helpt daarbij?",
      "options": [
-      "“Wie had er dienst?”",
+      "“Wie stond er op die dienst?”",
       "“Waarom heeft niemand dit probleem gezien?”",
       "“Wie lost dit rode cijfer voor vrijdag op?”",
       "“Wat weten we tot nu toe?”"

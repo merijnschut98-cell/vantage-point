@@ -81,7 +81,8 @@ export default {
      "title": "Example: “You’re behind again”",
      "example": {
       "kind": "worked",
-      "text": "This example is made up. You help a factory that makes kitchen cabinets. At the daily board you catch yourself about to tell crew lead Ron: “You’re behind again.” Take that sentence apart. The table shows what you can say for each kind.\n\nFact: last week 7 of the 10 orders left on the planned day.\nExplanation: the sheet material arrives too late.\nJudgement: Ron plans badly.\n\nThe word “again” sounds like a verdict on Ron, and “behind” does not say by how much.\n\nYou checked beforehand that this is not a normal week. How you do that comes in the next lesson.\n\nWhich kind of talk is this? You want to improve the result, not judge Ron. Then it sounds like this: “Ron, last week 7 of the 10 orders left on the planned day. I want to look with you at what held up the other 3. Do you have ten minutes now?”"
+      "text": "This example is made up. You help a factory that makes kitchen cabinets. At the daily board you catch yourself about to tell crew lead Ron: “You’re behind again.” Take that sentence apart. The table shows what you can say for each kind.\n\nFact: last week 7 of the 10 orders left on the planned day.\nExplanation: the sheet material arrives too late.\nJudgement: Ron plans badly.\n\nThe word “again” sounds like a verdict on Ron, and “behind” does not say by how much.\n\nBefore you talk to Ron you checked that 7 of the 10 orders on time is not a normal week. How you do that comes in the next lesson.\n\nWhich kind of talk is this? You want to improve the result, not judge Ron. Then it sounds like this: “Ron, last week 7 of the 10 orders left on the planned day. I want to look with you at what held up the other 3. Do you have ten minutes now?”",
+      "split": "Before you talk to Ron you checked"
      },
      "pictures": [
       {
@@ -355,7 +356,7 @@ export default {
    "said": "What you hear in projects: “Before we talk about why, are we agreed on what the numbers say?”",
    "recall": [
     {
-     "q": "What is the order of the three steps in a performance conversation?",
+     "q": "A team leader has missed the target. In the conversation you discuss the facts, the cause and a commitment. Which order works best?",
      "options": [
       "Cause, facts, commitment",
       "Facts, cause, commitment",
@@ -368,24 +369,24 @@ export default {
     {
      "q": "Which of these is a good commitment at the end of a performance conversation?",
      "options": [
-      "“We’ll try much harder next week and keep a close eye on the planning”",
+      "“We’ll try harder next week and keep a close eye on the planning”",
       "“Mark checks materials with the warehouse on Thursdays; we review next week”",
       "“People pay more attention to the planning, starting with tomorrow’s shift”",
-      "“We’ll discuss it once more at next month’s review, with the whole team there”"
+      "“We’ll discuss it again at next month’s review, with the whole team there”"
      ],
      "answer": "“Mark checks materials with the warehouse on Thursdays; we review next week”",
-     "why": "It has an owner, a date and a way to check whether it worked. The others name no owner and nothing you can check."
+     "why": "You know who does something, what he does and when, and next week you see whether it helped. “Everyone pays more attention” sounds good, but nobody feels responsible. And “we will discuss it again next month” is not an action."
     },
     {
      "q": "A team lead blames a missed target entirely on something outside the team’s control. What is the best response?",
      "options": [
-      "Accept it and move on quickly to the next number on the board",
-      "Tell him it sounds like an excuse and ask him to try harder next time",
+      "Accept it, because he cannot do anything about it himself",
+      "Ask whether the team can work harder next time",
       "Accept the outside part, and ask which part the team could influence",
-      "Escalate it to his manager, who can judge whether that cause holds"
+      "Agree on a lower target together for the coming weeks"
      ],
      "answer": "Accept the outside part, and ask which part the team could influence",
-     "why": "Denying a real outside cause costs trust. Asking about the inside part keeps the conversation on what the team can change."
+     "why": "If the material really came late, it is unfair to wave that away. But perhaps the team could have reported it sooner. That is what you talk about, because they can do that differently themselves. If you accept it all or lower the target, it happens again next week."
     },
     {
      "q": "Last week 40 jobs were planned and 30 started on the planned day. Of the 10 jobs that didn’t, 4 were held up by the weather and 6 by missing materials. What share of the missed jobs was due to missing materials, in %?",
@@ -1861,15 +1862,15 @@ export default {
    "title": "Coaching the leader in the review",
    "pre": [
     {
-     "q": "In Amy Edmondson’s study of hospital nursing teams, the better teams reported more medication errors. What did she suspect was behind it?",
+     "q": "Two hospital wards have equally serious patients and equally experienced nurses. Ward A works together better, but reports far more medication errors than ward B. What is the most likely explanation, following researcher Amy Edmondson?",
      "options": [
-      "The better teams had more new nurses on their wards",
-      "The better teams worked longer shifts with more patients",
-      "Their managers counted errors more strictly than others",
-      "They were readier to talk about them, so more showed up"
+      "On A trust is greater, so people look less for errors",
+      "On A the management is stricter, so it counts more errors",
+      "On A it is busier, so more goes wrong as well",
+      "On A it is safer to speak, so you hear about more"
      ],
-     "answer": "They were readier to talk about them, so more showed up",
-     "why": "The number of errors found depends on how many happen and on how many get reported. She suspected that better teams do not make more mistakes but talk about them more readily. It is not proven."
+     "answer": "On A it is safer to speak, so you hear about more",
+     "why": "Probably B makes as many errors, but there they stay under the table. In Edmondson’s study it was the better teams that reported more. Strict management often works the other way: people report less. So do not be pleased too soon with a ward that reports nothing."
     }
    ],
    "parts": [
@@ -1960,32 +1961,32 @@ export default {
      "why": "42 + 6 = 48 contributions; 6 / 48 = 0.125, so 12.5% were questions."
     },
     {
-     "q": "You want to judge a team’s climate using the idea of psychological safety. How did Edmondson define it?",
+     "q": "You visit four teams and want to know where it is “psychologically safe”: where people dare to say what goes wrong. In which meeting do you see that most clearly?",
      "options": [
-      "A plant record of a full year without a lost-time injury in the team",
-      "An agreement that nobody in the team is judged on results",
-      "A shared belief that the team is safe for interpersonal risk-taking",
-      "An agreement that targets are not raised during the year"
+      "The meeting where people quickly agree with one another",
+      "The meeting where a mistake is forgiven and they move on",
+      "The meeting where someone brings up their own mistake",
+      "The meeting where the mood is good and people laugh a lot"
      ],
-     "answer": "A shared belief that the team is safe for interpersonal risk-taking",
-     "why": "It is about speaking up, admitting mistakes and raising problems, not about lower standards."
+     "answer": "The meeting where someone brings up their own mistake",
+     "why": "Naming your own mistake takes courage, and you only do it if it is not held against you. A good mood or quick agreement may mean that nobody dares to say anything difficult. Forgiving a mistake is kind, but if you move on at once, you learn nothing from it. Safe is not the same as easy."
     },
     {
-     "q": "When do you give a plant manager feedback on how he ran the review?",
+     "q": "A plant manager cut off a team leader three times. After that nobody said anything, while he wants people to report problems. An hour later you talk to him in private. How do you begin?",
      "options": [
-      "Privately and soon, about specific behaviour and its effect",
-      "In the meeting itself, so that everyone sees the standard is high",
-      "At the end of the project, as a section in the final report",
-      "Not until he asks for it himself, so it isn’t pushy"
+      "“You cut Jan off three times. After that it went quiet.”",
+      "“Your meeting did not feel safe for people today.”",
+      "“A few team leaders think you are a poor listener.”",
+      "“Next time, let your people finish what they are saying.”"
      ],
-     "answer": "Privately and soon, about specific behaviour and its effect",
-     "why": "Private keeps his face; soon keeps the memory fresh; specific makes it usable."
+     "answer": "“You cut Jan off three times. After that it went quiet.”",
+     "why": "This is what you saw and what happened next, and there is no arguing about that. Then ask what he wanted to achieve with the meeting. A tip can come after that: if it comes first, he does not know why. With a judgement, or what others think, he starts to defend himself."
     },
     {
-     "q": "You agree one behaviour with a plant manager for the next review. Which first question at a red number keeps people bringing problems?",
+     "q": "You help a plant manager to start differently at a red number, so that people keep reporting problems. Which first question helps?",
      "options": [
       "“Who was on that shift?”",
-      "“Why didn’t anyone catch this problem?”",
+      "“Why didn’t anyone catch this?”",
       "“Who will fix this red number by Friday?”",
       "“What do we know so far?”"
      ],

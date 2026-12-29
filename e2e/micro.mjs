@@ -1,7 +1,7 @@
 // Lessons in a real browser at phone widths. The lesson reel runs the sample split lesson (tests/fixtures/micro-sample.js)
 // under eng.gridbasics (reelSection): no horizontal scroll or page scroll, a forward swipe or key on an unanswered question
 // card stays on it, a reload after part 1 resumes on part 2's first card with one segment filled, reduced motion changes
-// cards without a transition. A lesson without micro lessons (wholeSection) runs a real one of pm.perform to its end.
+// cards without a transition. A lesson without micro lessons (wholeSection) runs one whose parts are taken off to its end.
 // The flashcards (flashSection and its reduced-motion and dark siblings) play the real eng.gridbasics.balance lesson from a fresh state at
 // 320, 360 and 390 px: buzz and lock, the flip, the repeat series, a reload mid-series, the end screen.
 // Run: node e2e/micro.mjs [outDir] (MICRO_ONLY=<regex> runs the matching sections only). e2e/smoke.mjs runs the same sections as steps (microSections).
@@ -74,17 +74,17 @@ const drillSection = async ({ browser, server }) => {
   return errors;
 };
 
-// A lesson without micro lessons (pm.perform): one deck from the guess to the end. Every card fits the screen, only the card
+// A lesson without micro lessons (none is left; the parts are taken off a loaded one): one deck from the guess to the end. Every card fits the screen, only the card
 // itself scrolls, a locked card stays, the steps above it fill and lead back, what is stored is one passed lesson, and the
 // phone's back button leaves the lesson.
-const WHOLE = 'pm.perform.dialogue';
+const WHOLE = 'perf.conversation.dialogue';
 const wholeSection = ({ width, height = width > 400 ? 820 : 740, scheme = 'light', lang = 'nl', reduced = false, big = 1 }) => async ({ browser, server, out }) => {
   const errors = [];
   const tag = `whole-${width}-${scheme}-${lang}${big > 1 ? `-${Math.round(big * 100)}` : ''}${reduced ? '-still' : ''}`;
   const check = (ok, msg) => { if (!ok) errors.push(`${tag}: ${msg}`); };
   const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, colorScheme: scheme, reducedMotion: reduced ? 'reduce' : 'no-preference', serviceWorkers: 'block' });
   try {
-    await ctx.addInitScript(`try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'pm', swipeSeen: true, andonIntro: true }, settings: { lang: '${lang}' } })); } catch {}`);
+    await ctx.addInitScript(`try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'perf', swipeSeen: true, andonIntro: true }, settings: { lang: '${lang}' } })); } catch {}`);
     const page = await ctx.newPage();
     page.on('pageerror', (e) => errors.push(`${tag}: ${e.message}`));
     await page.goto(server.base);
@@ -96,7 +96,8 @@ const wholeSection = ({ width, height = width > 400 ? 820 : 740, scheme = 'light
         if (v) root.style.setProperty(`--text-${k}`, `${v * by}px`);
       }
     }, big);
-    const go = () => page.evaluate((id) => window.__app.go('lesson', { subject: 'pm', moduleId: 'pm.perform', lessonId: id }), WHOLE);
+    await page.evaluate(async (id) => { for (const l of ['nl', 'en']) delete (await window.__app.openModule('perf', 'perf.conversation', l)).lessons.find((x) => x.id === id).parts; }, WHOLE);
+    const go = () => page.evaluate((id) => window.__app.go('lesson', { subject: 'perf', moduleId: 'perf.conversation', lessonId: id }), WHOLE);
     const card = page.locator('.screen.lesson .reel-card.deck-top');
     const screen = () => page.evaluate(() => document.getElementById('app').dataset.screen);
     await go();
@@ -130,7 +131,7 @@ const wholeSection = ({ width, height = width > 400 ? 820 : 740, scheme = 'light
     const kind = () => card.evaluate((c) => (c.classList.contains('reel-done') ? 'done' : c.classList.contains('opener-card') ? 'opener' : c.querySelector('.fc-turn') ? 'turn' : c.classList.contains('pre-card') ? (c.querySelector('.fc-front') ? 'guess' : 'guessed') : c.querySelector('.fc-front .quiz-q') ? 'question' : c.querySelector('.fc-back') ? 'back' : c.classList.contains('example-card') ? 'example' : 'read'));
     const answer = (wrong) => page.evaluate(async ([id, l, miss]) => {
       const { quizFor } = await import('/src/ui/lesson.js');
-      const mod = await window.__app.openModuleTerms('pm', 'pm.perform');
+      const mod = await window.__app.openModuleTerms('perf', 'perf.conversation');
       const lesson = mod.lessons.find((x) => x.id === id);
       const face = document.querySelector('.screen.lesson .deck-top .fc-front');
       const text = face.querySelector('.quiz-q').textContent;
@@ -166,7 +167,7 @@ const wholeSection = ({ width, height = width > 400 ? 820 : 740, scheme = 'light
     }
     check(seen.at(-1) === 'done', `the lesson does not end: ${seen.join(' ')}`);
     check(await segs() === 'done done done done', `the steps at the end: ${await segs()}`);
-    const rec = await page.evaluate((id) => ({ ...window.__app.state.courses.pm.lessons[id], xp: window.__app.state.xp }), WHOLE);
+    const rec = await page.evaluate((id) => ({ ...window.__app.state.courses.perf.lessons[id], xp: window.__app.state.xp }), WHOLE);
     check(rec.passed && rec.read && !rec.parts && !rec.again && rec.xp === 20, `stored: ${JSON.stringify(rec)}`);
     // back to a step from the end, and out with the cross
     await page.locator('.part-bar .part-jump').nth(1).click();

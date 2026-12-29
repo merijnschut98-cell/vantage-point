@@ -73,7 +73,8 @@ export default {
           title: 'Voorbeeld: “Je loopt weer achter”',
           example: {
             kind: 'worked',
-            text: 'Dit voorbeeld is verzonnen. Je helpt een fabriek met keukenkasten. Bij het dagbord hoor je jezelf bijna tegen ploegleider Ron zeggen: “Je loopt weer achter.” Haal die zin uit elkaar. In de tabel staat per soort wat je kunt zeggen.\n\nFeit: vorige week gingen 7 van de 10 orders op de geplande dag weg.\nVerklaring: het plaatmateriaal komt te laat.\nOordeel: Ron plant slecht.\n\nHet woord “weer” klinkt als een oordeel over Ron, en “loopt achter” zegt niet hoeveel.\n\nJe hebt vooraf nagekeken dat dit geen gewone week is. Hoe je dat doet, komt in de volgende les.\n\nWelk soort gesprek is dit? Je wilt het resultaat verbeteren, niet Ron beoordelen. Dan klinkt het zo: “Ron, vorige week gingen 7 van de 10 orders op de geplande dag weg. Ik wil met je kijken wat de andere 3 tegenhield. Heb je nu tien minuten?”',
+            text: 'Dit voorbeeld is verzonnen. Je helpt een fabriek met keukenkasten. Bij het dagbord hoor je jezelf bijna tegen ploegleider Ron zeggen: “Je loopt weer achter.” Haal die zin uit elkaar. In de tabel staat per soort wat je kunt zeggen.\n\nFeit: vorige week gingen 7 van de 10 orders op de geplande dag weg.\nVerklaring: het plaatmateriaal komt te laat.\nOordeel: Ron plant slecht.\n\nHet woord “weer” klinkt als een oordeel over Ron, en “loopt achter” zegt niet hoeveel.\n\nVoor je met Ron praat, heb je nagekeken dat 7 van de 10 orders op tijd geen gewone week is. Hoe je dat doet, komt in de volgende les.\n\nWelk soort gesprek is dit? Je wilt het resultaat verbeteren, niet Ron beoordelen. Dan klinkt het zo: “Ron, vorige week gingen 7 van de 10 orders op de geplande dag weg. Ik wil met je kijken wat de andere 3 tegenhield. Heb je nu tien minuten?”',
+            split: 'Voor je met Ron praat, heb',
           },
           pictures: [
             {
@@ -272,22 +273,22 @@ export default {
       said: 'Wat je hoort in projecten: “Voordat we het over het waarom hebben: zijn we het eens over wat de cijfers zeggen?”',
       recall: [
         {
-          q: 'Wat is de volgorde van de drie stappen in een prestatiegesprek?',
+          q: 'Een teamleider heeft zijn doel niet gehaald. In het gesprek bespreken jullie de feiten, de oorzaak en een afspraak. Welke volgorde werkt het best?',
           options: ['Oorzaak, feiten, afspraak', 'Feiten, oorzaak, afspraak', 'Afspraak, feiten, oorzaak', 'Feiten, afspraak, oorzaak'],
           answer: 'Feiten, oorzaak, afspraak',
           why: 'Je wordt het eens over wat er gebeurde, dan waarom, dan wat je gaat doen. Sla je de oorzaak over, dan krijg je acties die niks oplossen.',
         },
         {
           q: 'Welke van deze is een goede afspraak aan het eind van een prestatiegesprek?',
-          options: ['“We gaan volgende week allemaal beter ons best doen en letten goed op de hele planning”', '“Mark checkt op donderdag het materiaal met het magazijn; volgende week evalueren we”', '“Iedereen let vanaf de dienst van morgen beter op de planning van de klussen”', '“We hebben het er in het maandoverleg nog eens over, met het hele team erbij”'],
+          options: ['“We gaan volgende week allemaal beter ons best doen en letten goed op de planning”', '“Mark checkt op donderdag het materiaal met het magazijn; volgende week evalueren we”', '“Iedereen let vanaf de dienst van morgen beter op de planning van de klussen”', '“We hebben het er in het maandoverleg weer over, met het hele team erbij”'],
           answer: '“Mark checkt op donderdag het materiaal met het magazijn; volgende week evalueren we”',
-          why: 'Er zit een eigenaar, een moment en een manier om te checken of het werkt in. De andere noemen geen eigenaar en niets wat je kunt nakijken.',
+          why: 'Je weet wie iets doet, wat hij doet en wanneer, en volgende week zie je of het hielp. “Iedereen let beter op” klinkt goed, maar niemand voelt zich aangesproken. En “volgende maand weer over hebben” is geen actie.',
         },
         {
           q: 'Een teamleider schuift een gemist doel helemaal af op iets buiten de invloed van zijn team. Wat is de beste reactie?',
-          options: ['Het accepteren en snel doorgaan naar het volgende cijfer op het bord', 'Zeggen dat het als een smoes klinkt en vragen of hij beter zijn best doet', 'Het deel van buiten accepteren, en vragen welk deel het team kon beïnvloeden', 'Escaleren naar zijn leidinggevende, die kan beoordelen of die oorzaak echt klopt'],
+          options: ['Het accepteren, want hij kan er zelf niets aan doen', 'Vragen of het team de volgende keer harder kan werken', 'Het deel van buiten accepteren, en vragen welk deel het team kon beïnvloeden', 'Samen een lager doel afspreken voor de komende weken'],
           answer: 'Het deel van buiten accepteren, en vragen welk deel het team kon beïnvloeden',
-          why: 'Een echte oorzaak van buiten ontkennen kost vertrouwen. Vragen naar het deel van binnen houdt het gesprek bij wat het team kan veranderen.',
+          why: 'Kwam het materiaal echt te laat, dan is het oneerlijk om dat weg te wuiven. Maar misschien had het team het eerder kunnen melden. Daarover praat je dan, want dat kunnen ze zelf anders doen. Accepteer je alles of verlaag je het doel, dan gebeurt het volgende week weer.',
         },
         {
           q: 'Vorige week stonden er 40 klussen gepland en startten er 30 op de geplande dag. Van de 10 klussen die dat niet deden, werden er 4 opgehouden door het weer en 6 door ontbrekend materiaal. Welk deel van de gemiste klussen kwam door ontbrekend materiaal, in %?',

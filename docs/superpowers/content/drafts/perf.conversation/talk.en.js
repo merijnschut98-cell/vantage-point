@@ -73,7 +73,8 @@ export default {
           title: 'Example: “You’re behind again”',
           example: {
             kind: 'worked',
-            text: 'This example is made up. You help a factory that makes kitchen cabinets. At the daily board you catch yourself about to tell crew lead Ron: “You’re behind again.” Take that sentence apart. The table shows what you can say for each kind.\n\nFact: last week 7 of the 10 orders left on the planned day.\nExplanation: the sheet material arrives too late.\nJudgement: Ron plans badly.\n\nThe word “again” sounds like a verdict on Ron, and “behind” does not say by how much.\n\nYou checked beforehand that this is not a normal week. How you do that comes in the next lesson.\n\nWhich kind of talk is this? You want to improve the result, not judge Ron. Then it sounds like this: “Ron, last week 7 of the 10 orders left on the planned day. I want to look with you at what held up the other 3. Do you have ten minutes now?”',
+            text: 'This example is made up. You help a factory that makes kitchen cabinets. At the daily board you catch yourself about to tell crew lead Ron: “You’re behind again.” Take that sentence apart. The table shows what you can say for each kind.\n\nFact: last week 7 of the 10 orders left on the planned day.\nExplanation: the sheet material arrives too late.\nJudgement: Ron plans badly.\n\nThe word “again” sounds like a verdict on Ron, and “behind” does not say by how much.\n\nBefore you talk to Ron you checked that 7 of the 10 orders on time is not a normal week. How you do that comes in the next lesson.\n\nWhich kind of talk is this? You want to improve the result, not judge Ron. Then it sounds like this: “Ron, last week 7 of the 10 orders left on the planned day. I want to look with you at what held up the other 3. Do you have ten minutes now?”',
+            split: 'Before you talk to Ron you checked',
           },
           pictures: [
             {
@@ -272,22 +273,22 @@ export default {
       said: 'What you hear in projects: “Before we talk about why, are we agreed on what the numbers say?”',
       recall: [
         {
-          q: 'What is the order of the three steps in a performance conversation?',
+          q: 'A team leader has missed the target. In the conversation you discuss the facts, the cause and a commitment. Which order works best?',
           options: ['Cause, facts, commitment', 'Facts, cause, commitment', 'Commitment, facts, cause', 'Facts, commitment, cause'],
           answer: 'Facts, cause, commitment',
           why: 'You agree on what happened, then why, then what you will do. Skipping the cause gives actions that don’t fix anything.',
         },
         {
           q: 'Which of these is a good commitment at the end of a performance conversation?',
-          options: ['“We’ll try much harder next week and keep a close eye on the planning”', '“Mark checks materials with the warehouse on Thursdays; we review next week”', '“People pay more attention to the planning, starting with tomorrow’s shift”', '“We’ll discuss it once more at next month’s review, with the whole team there”'],
+          options: ['“We’ll try harder next week and keep a close eye on the planning”', '“Mark checks materials with the warehouse on Thursdays; we review next week”', '“People pay more attention to the planning, starting with tomorrow’s shift”', '“We’ll discuss it again at next month’s review, with the whole team there”'],
           answer: '“Mark checks materials with the warehouse on Thursdays; we review next week”',
-          why: 'It has an owner, a date and a way to check whether it worked. The others name no owner and nothing you can check.',
+          why: 'You know who does something, what he does and when, and next week you see whether it helped. “Everyone pays more attention” sounds good, but nobody feels responsible. And “we will discuss it again next month” is not an action.',
         },
         {
           q: 'A team lead blames a missed target entirely on something outside the team’s control. What is the best response?',
-          options: ['Accept it and move on quickly to the next number on the board', 'Tell him it sounds like an excuse and ask him to try harder next time', 'Accept the outside part, and ask which part the team could influence', 'Escalate it to his manager, who can judge whether that cause holds'],
+          options: ['Accept it, because he cannot do anything about it himself', 'Ask whether the team can work harder next time', 'Accept the outside part, and ask which part the team could influence', 'Agree on a lower target together for the coming weeks'],
           answer: 'Accept the outside part, and ask which part the team could influence',
-          why: 'Denying a real outside cause costs trust. Asking about the inside part keeps the conversation on what the team can change.',
+          why: 'If the material really came late, it is unfair to wave that away. But perhaps the team could have reported it sooner. That is what you talk about, because they can do that differently themselves. If you accept it all or lower the target, it happens again next week.',
         },
         {
           q: 'Last week 40 jobs were planned and 30 started on the planned day. Of the 10 jobs that didn’t, 4 were held up by the weather and 6 by missing materials. What share of the missed jobs was due to missing materials, in %?',
