@@ -8,10 +8,10 @@ Writer: brief E of `briefs/world-power.md`. All pages below opened on **29 Decem
 |---|---|---|---|---|---|---|---|
 | 17 | `world.power.wartypes` | Basis | Wat we oorlog noemen / What we call a war | 5 | 6 | 1 | 1 |
 | 18 | `world.power.closed` | Werkkennis | Drie oorlogen die voorbij zijn / Three wars that are over | 6 | 6 | 0 | 1 |
-| 19 | `world.power.today` | Gevorderd | De oorlogen van nu / The wars of today | 7 | 7 | 2 | 1 |
+| 19 | `world.power.today` | Gevorderd | De oorlogen van nu / The wars of today | 7 | 7 | 1 | 1 |
 | 20 | `world.power.warnews` | Expert | Oorlogsnieuws lezen / Reading war news | 7 | 7 | 2 | 1 |
 
-Titles as in the files. Each level adds: the words (kinds, ceasefire/armistice/treaty, law of war); three closed endings and what stayed open; what differs today and what did not; weighing numbers, legal words and disputed causes.
+Titles as in the files. Each level adds: the words (kinds, ceasefire against peace agreement, law of war); three closed endings and what stayed open; what differs today and what did not; weighing numbers, legal words and disputed causes.
 
 ## Dated figures and checkBy (section 4)
 
@@ -38,7 +38,7 @@ Titles as in the files. Each level adds: the words (kinds, ceasefire/armistice/t
 - "Denazification" is Russia's word, in quotes inside Russia's view.
 - Sudan: no side is called the aggressor. "Who started": each blamed the other. Arms: one supplier per side, each with who reports it and who denies it. Harm to civilians: the mission's findings on the RSF and on the army, and how each side answered. The genocide finding has no counterpart for the army, and the card does not pretend it has.
 - No leader by name; scholars by name. No death toll in a question or a playful touch. The `pre` of lesson 19 asks a share, as the brief does.
-- Israel and Palestine nowhere. Five wars only; Korea once as an armistice example in lesson 17; totals include others.
+- Israel and Palestine nowhere. Five wars only; totals include others.
 - Not used: satellite and phone pictures (R-W10, no source), "cheap" drones, "more outside backers than before", "most who die away from the front are civilians", "a long war is decided by who keeps supplying" (the last four unsupported), "only three endings" (Kreutz: many conflicts just fade).
 
 ## Swap test (every part on a war)
@@ -99,7 +99,7 @@ Titles as in the files. Each level adds: the words (kinds, ceasefire/armistice/t
 | Geneva Conventions | icrc.org law-and-policy page |
 | Charter Art 2(4), 51 | un.org full text |
 | Ceasefire has no single definition | peacemaker.un.org ceasefire guidance 2022 |
-| Cease-fire suspends; armistice ends the war without restoring peace; treaty restores (Dinstein) | lieber.westpoint.edu "Negotiating an end to the fighting"; Korea 1953 |
+| Cease-fire suspends the fighting; a treaty restores peace (Dinstein). His third term, armistice, and Korea 1953 are no longer in the lesson | lieber.westpoint.edu "Negotiating an end to the fighting" |
 | Falklands: dates, 74 days, 907 dead | iwm.org.uk (party) |
 | Resolution 502 text and vote | documents.un.org S/RES/502 (1982) |
 | Argentina's position | cancilleria.gob.ar question of the Malvinas |
@@ -123,11 +123,11 @@ Basis: the terms list of `wartypes`. Werkkennis: overgave, waarnemers, bemiddela
 
 ## Links to other lessons (by name in the text)
 
-Lesson 19 `ukraine`: "de les over de Raad" (`world.power.council`, veto). Lesson 17: the history lesson on the blocs (`world.history.blocs`). Lesson 19 scene model: "de les over schokken" (`world.money.shocks`). The 5 percent of lesson 14 is not mentioned in the text.
+Lesson 19 `ukraine`: "de les over de Raad" (`world.power.council`, veto). Lesson 19 scene model: "de les over schokken" (`world.money.shocks`). The 5 percent of lesson 14 is not mentioned in the text.
 
 ## Model cards wanted (not drawn)
 
-1. `wartypes`: three words for stopping (ceasefire, armistice, peace treaty), our own, after Dinstein's distinction.
+1. `wartypes`: two ways to stop (ceasefire, peace agreement), our own: what each settles and what it leaves open.
 2. `closed`: three endings side by side plus "fades out" (Kreutz 2010), our own; back: one closed war per block (between states: Falklands, Iran-Iraq; inside a state with others involved: Bosnia, with its kind disputed; a purely internal war: none of the three).
 3. `today`: "Oorlog toen en nu / War then and now", own, 2026, two equal columns (how many at once, who fights, who backs, how it stops), back: "wat gelijk bleef". No arrow.
 4. `warnews`: "Drie soorten dodental / Three kinds of death toll", own, 2026, blocks: counted and checked, estimated, claimed; back: a low checked number and a high estimate can both be honest.
@@ -160,3 +160,13 @@ Format 3:2 landscape, stored 960x640 under 120 kB, style block of the look-and-f
 De opties van 21 vragen zijn herschreven; de les `whyua` opent met het vaststaande feit (inval op 24 februari 2022). Geen “Raad eens” meer in dit onderwerp. `wartypes#r2` gebruikt nu verzonnen getallen, `closed#p0` vraagt naar de duur van de Falklandoorlog (74 dagen, de lestekst). Een verse lezer heeft de nieuwe opties nog niet geraden.
 
 Geopend op 29 december 2026: John Mearsheimer, hoogleraar politicologie, University of Chicago, https://www.mearsheimer.com/ ; Serhii Plokhy, hoogleraar Oekraïense geschiedenis, Harvard, https://www.harvardmagazine.com/2023/09/features-serhii-plokhy-ukriaine
+
+## Third repair round (29 December 2026)
+
+- All 42 questions read as a whole and rewritten in nl and en; `closed#r2`, `closed#r3`, `today#r0`, `today#r2`, `warnews#r3` and `wartypes#r4` ask something new about the same card. Position of keys and `ask` lists unchanged; `today#r0` and `warnews#r3` are now plain multiple choice, `warnews#r0` is a best-answer question, `warnews#c2` went from gap to multiple choice (the English gap gave unnatural court names).
+- **Ceasefire and armistice:** the module does not need the difference. Out of the questions and the term list; one sentence on the card `stop` says the words get mixed. The Korea example went with it.
+- **Why the war in Ukraine began:** no longer "what is the best answer". The question gives the settled fact and asks who at the table names a fact that can be looked up (the vote of 2 March 2022); each explanation gets its holder in the feedback, Ukraine's view included.
+- Nobody is called the winner or loser of Iran and Iraq any more: "neither surrendered and the border did not move".
+- "Gereedschap / tools" for weapons became "wapens / weapons".
+- Opened on 29 December 2026: Charter Article 51, https://www.un.org/en/about-us/un-charter/full-text ; the Criminal Court tries individuals, https://www.icc-cpi.int/about/the-court ; the Court of Justice settles disputes between states, https://www.icj-cij.org/court . The other claims rest on the cards and their sources above.
+- Guessing from the wording: the last reader had 25 of 30 right in this topic (`guesses.md` against the key), not near half. The new options have not been guessed by a fresh reader.
