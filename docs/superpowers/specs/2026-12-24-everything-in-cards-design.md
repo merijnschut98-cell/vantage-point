@@ -16,7 +16,7 @@ Played on 24 Dec in Chromium at 412 x 892, Dutch, from a seeded state (four Basi
 | # | Screen | File | State now | What it becomes |
 |---|---|---|---|---|
 | 1 | Lesson, modules with micro lessons (50 of 65) | `lesson.js` | **Cards.** Read cards, question cards that turn, model cards, the repeat series. | Stays. The pattern for everything below. |
-| 2 | Lesson, modules without micro lessons (15 of 65) | `lesson.js` (old flow) | **Old.** One block per screen with a big "Verder", questions through `renderQuiz`, answers in a list at the end. | Cards when the module is split (existing rule). Until then its questions run through the shared card run (step 10). |
+| 2 | Lesson, modules without micro lessons (15 of 65 on 24 Dec; on 29 Dec one, `pm.perform`) | `lesson.js` (old flow) | **Old.** One block per screen with a big "Verder", questions through `renderQuiz`, answers in a list at the end. | Cards when the module is split (existing rule). Until then its questions run through the shared card run (step 10). |
 | 3 | Opener ("Wat verandert op Gevorderd") | `opener.js` | **Partly.** One card, then a filled "Begin". | The first card of the lesson's deck. A swipe begins; the arrow is small. |
 | 4 | "Dit ken ik al" | `levelcheck.js` | **Old here**; being rebuilt in branch `known-full` (cards, `once`). | As built there. Its three-card frame becomes the shared card run (step 1). |
 | 5 | Ophalen (spaced review) | `due.js` | **Old.** A box with the question and answers; a tap goes straight to the next question; right and wrong only in a list at the end; then the misses again. | Cards. A right answer turns the card to the why; a swipe goes on. Section 3.1. |
@@ -246,7 +246,7 @@ Only where he really has to choose. In plain Dutch, as they will be asked.
 3. **The round card** (step 6) has the most ways to go wrong: a turn while the recogniser is still closing, the wake lock, a phone call in the middle. The step is written so that the microphone code is not edited, but the e2e voice run on a real Samsung is the only real proof, and that is Merijn's phone.
 4. **The conversation that moves on by itself** after two seconds is the one place where a card moves without his gesture. It keeps the pace of talking; under reduced motion it waits for the swipe. If it feels pushy, the swipe only.
 5. **"Wereld nu" and the hard cases were read from the code**, not played to the end: no pack is live today and a case opens only after its module. Their rows in the inventory say "partly" on that basis.
-6. **Fifteen modules have no micro lessons yet.** Step 13 gives them question cards, but their reading is still one block per screen with a big button until each is split; that is content work per module, outside this plan.
+6. **One module has no micro lessons yet** (29 Dec: only `pm.perform`, 16 lessons; the ten others without parts are announced and empty). Step 13 put its reading on cards too, one block per card. Splitting it is content work, outside this design.
 7. **The glossary** stays a list by my reading of the rule (looking up is not a lesson or a question). If Merijn means it literally for every screen, question 2 A is the way.
 
 ## 9. For the builder of step 3 (after the review of steps 1 and 2)
@@ -365,3 +365,15 @@ Only where he really has to choose. In plain Dutch, as they will be asked.
 7. What is stored at the tap and put right after it is stored twice, so a sync can carry the first version to another device. The look back therefore has a moment (`reflection.ts`), and the later one wins in the merge.
 8. A lock that waits for a "play" must also open on the "error" of the audio: a recording that cannot be read never plays.
 9. The pager shows its swipe hint when a card or a lock changes. A deck without locks calls `lock(0, false)` once, or the first card has no hint.
+
+**From step 13 (built): a lesson without micro lessons**
+
+1. Only `pm.perform` still used the old flow. It is not on the "reel" list (`reelOn`), and must stay off it: `reelOn` also decides the level-up moment and the module cards on home, so switching it on would store a new level-up. The deck now runs for every lesson; `reelOn` only says whether a module has micro lessons.
+2. Such a lesson runs as one part that exists only while it is played (`wholePart` in `core/reel.js`). It is recorded with `applyLesson`, once and whole (20 XP, nothing on a retake). `applyPart` would store `parts` and `again`.
+3. Three things of the deck are left out for it, because each stores or promises something new: "Snap ik niet" (kept per micro lesson), the repeat card at the end, and the XP on a question card.
+4. The line above the cards shows the steps (Guess, Read, Example, Check). A step he had is a way back. There is no trail: the deck opens at its first card and the cross leaves the lesson.
+5. Two differences for him, both meant. The lesson counts when the last question is answered; before, it counted only after the list with answers and a second round of the misses. And a wrong tap counts: "Vorige vraag" took it back, a card cannot.
+6. Record first, then build. `tests/lessonstored.test.js` was recorded with the old screen (all 16 lessons; right, wrong, with hints, a retake, half finished). A badge depends on the hour of the clock, so the test fixes the time zone.
+7. The old question machine lives on as `tests/fixtures/oldquiz.js`, frozen: the tests of Ophalen and the practice tests compare with it. It is not in the app.
+8. `partfinish.js` (the moment between two micro lessons) was reachable only through the old flow and is gone. So is the switch that turned a deck off (`DECK_OFF`): a deck with a fault can no longer be switched off per module, it has to be put right.
+9. The browser scripts used that switch, so a large part of them tested a screen that only one module still showed. They now play the cards (`playDeck` in `e2e/smoke.mjs`), and `e2e/micro.mjs` plays a lesson in one piece at 360, 412 and 200 percent text.
