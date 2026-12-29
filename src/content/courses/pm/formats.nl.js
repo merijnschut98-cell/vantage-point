@@ -2582,7 +2582,7 @@ export default {
     },
     {
       id: 'pm.formats.decide',
-      gist: 'Kies het besluitformat naar wie het besluit bezit, en naar gewicht en tempo; vraag niet om ideeën als de keuze al vaststaat.',
+      gist: 'Kies de vorm naar wie beslist en hoe zwaar het is. Staat de keuze al vast, vraag dan geen ideeën.',
       title: 'Wie beslist, en hoe',
       pre: [
         {
@@ -2602,7 +2602,7 @@ export default {
           id: 'forms',
           title: 'Vier besluitvormen',
           teach: [
-            'Kies het besluitformat naar wie het besluit bezit. Er zijn vier vormen.\n\nAdviesbesluit (advice process): de eigenaar vraagt advies aan wie het raakt en wie er verstand van heeft, en besluit dan zelf; de eigenaar moet luisteren, niet volgen.\n\nConsent: het besluit gaat door als niemand een beargumenteerd bezwaar heeft; de term komt uit de sociocratie.\n\nMeerderheid (majority): meer dan de helft kiest.\n\nConsensus: iedereen kan ermee leven.',
+            'Adviesbesluit: de eigenaar vraagt advies en beslist. Luisteren moet, volgen niet.\n\nConsent: het besluit gaat door als niemand een beargumenteerd bezwaar heeft.\n\nMeerderheid: meer dan de helft kiest.\n\nConsensus: ieder kan ermee leven.',
           ],
           why: [
             'Elke vorm legt het besluit ergens anders neer: bij de eigenaar, bij de groep zonder bezwaar, bij meer dan de helft of bij iedereen. Hoe breder de steun die je eist, hoe meer tijd het kost.',

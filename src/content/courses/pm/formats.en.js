@@ -2582,7 +2582,7 @@ export default {
     },
     {
       id: 'pm.formats.decide',
-      gist: 'Choose the decision format by who owns the decision, and by weight and pace; do not ask for ideas when the choice is already made.',
+      gist: 'Choose the format by who decides and how much is at stake. If the choice is made, do not ask for ideas.',
       title: 'Who decides, and how',
       pre: [
         {
@@ -2602,7 +2602,7 @@ export default {
           id: 'forms',
           title: 'Four decision rules',
           teach: [
-            'Choose the decision format by who owns the decision. There are four forms.\n\nAdvice process: the owner asks advice from those it affects and those who know, and then decides alone; the owner must listen, not follow.\n\nConsent: the decision goes ahead if nobody has a reasoned objection; the term comes from sociocracy.\n\nMajority: more than half choose.\n\nConsensus: everyone can live with it.',
+            'Advice process: the owner asks for advice and decides; they must listen, not follow.\n\nConsent: the decision goes ahead if nobody has a reasoned objection.\n\nMajority: more than half choose.\n\nConsensus: everyone can live with it.',
           ],
           why: [
             'Each form puts the decision somewhere else: with the owner, with the group without objection, with more than half or with everyone. The wider the support you demand, the more time it costs.',
