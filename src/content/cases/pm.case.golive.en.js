@@ -195,7 +195,7 @@ export default {
         title: 'If Ingrid had waited',
         then: [
           'The old system carries on. Nobody sticks labels by hand.',
-          'The label is repaired after two weeks, before the start. There is time to rehearse going back. It goes live this weekend.',
+          'The label is repaired after two weeks, before the start. There is time to rehearse going back. The system starts this weekend.',
           'The system is only two and a half weeks old. Aftercare is still running, at the busiest time.',
         ],
         cost: 'Waiting costs some 25,000 euros, three more weeks of the old system and aftercare in the peak.',

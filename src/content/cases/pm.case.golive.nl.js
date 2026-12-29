@@ -195,7 +195,7 @@ export default {
         title: 'Als Ingrid had gewacht',
         then: [
           'Het oude systeem draait door. Niemand plakt etiketten met de hand.',
-          'Het etiket is na twee weken gerepareerd, vóór de start. Er is tijd om de weg terug te oefenen. Eind deze week gaat het live.',
+          'Het etiket is na twee weken gerepareerd, vóór de start. Er is tijd om de weg terug te oefenen. Eind deze week start het systeem.',
           'Het systeem is pas zo’n tweeënhalve week oud. De nazorg loopt nog, in de drukste tijd.',
         ],
         cost: 'Wachten kost zo’n 25.000 euro, drie weken langer het oude systeem en nazorg tijdens de piek.',
