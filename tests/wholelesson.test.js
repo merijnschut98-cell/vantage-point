@@ -10,6 +10,7 @@ installFakeDom();
 window.matchMedia = (q) => ({ matches: /reduce/.test(q) }); // a card turns at once
 const { renderLesson } = await import('../src/ui/lesson.js');
 const { reelOn } = await import('../src/core/reel.js');
+const { applyLesson } = await import('../src/core/course.js');
 
 const t = translator('nl');
 const ID = 'eng.plain.a';
@@ -147,4 +148,42 @@ test('text is shown as text, also when it looks like HTML', async () => {
   key('ArrowRight');
   assert.ok(w.top().textContent.includes(bad));
   assert.equal([...w.root.querySelectorAll('img')].some((i) => i.getAttribute('onerror')), false);
+});
+
+// tests/lessonstored.test.js holds this against the old screen with the real lessons of pm.perform; this one stays when
+// that module has gone.
+test('what is stored is applyLesson with his first tries, once, at the last answer; fields it does not know stay', async () => {
+  const realNow = Date.now;
+  Date.now = () => Date.UTC(2026, 11, 29, 10);
+  try {
+    for (const [name, rec] of [['new', { opened: Date.now() }], ['an older record', { opened: 1, passed: 5, read: 5, perfect: 5, later: { x: 1 } }]]) {
+      const state = defaultState();
+      state.courses.eng.lessons = { [ID]: rec };
+      const w = await open({ state });
+      guess(w);
+      for (let i = 0; i < 3; i++) key('ArrowRight');
+      const before = w.app.state;
+      const firstTry = {};
+      const sure = {};
+      for (let n = 0; n < 12 && w.top().querySelector('.fc-front .quiz-q'); n++) {
+        assert.deepEqual(w.app.state, before, `${name}: nothing is stored before the last answer`);
+        const text = w.top().querySelector('.fc-front .quiz-q').textContent;
+        const r = lessonOf().recall.findIndex((q) => q.q === text);
+        const id = r < 0 ? `${ID}#p0` : `${ID}#r${r}`;
+        firstTry[id] = r !== 1;
+        sure[id] = true;
+        if (r === 1) opt(w.top(), 'fout een').click();
+        opt(w.top(), 'goed').click();
+        if (w.app.state === before) key('ArrowRight');
+      }
+      const want = applyLesson(before, { subject: 'eng', lessonId: ID, firstTry, sure, lang: 'nl' }, '2026-12-29', Date.now()).state;
+      assert.deepEqual(w.app.state, want, `${name}: stored while the last card still turns`);
+      assert.deepEqual(w.app.state.courses.eng.lessons[ID].later, rec.later);
+      const stored = w.app.state;
+      for (let i = 0; i < 3; i++) key('ArrowRight');
+      for (let i = 0; i < 4; i++) key('ArrowLeft');
+      for (let i = 0; i < 4; i++) key('ArrowRight');
+      assert.equal(w.app.state, stored, `${name}: going back and on adds nothing`);
+    }
+  } finally { Date.now = realNow; }
 });

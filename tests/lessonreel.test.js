@@ -1166,3 +1166,23 @@ test('split example: its pictures stand on the second card, once', async () => {
   key('PageDown');
   assert.equal(cur(root).querySelectorAll('.picture').length, 1);
 });
+
+test('a micro lesson done plays its two notes only with the sound of a celebration on', async () => {
+  let notes = 0;
+  const node = () => ({ frequency: {}, gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect: (n) => n, start() { notes += 1; }, stop() {} });
+  const had = window.AudioContext;
+  window.AudioContext = class { constructor() { this.state = 'running'; this.currentTime = 0; } createOscillator() { return node(); } createGain() { return node(); } };
+  try {
+    for (const cheer of [false, true]) {
+      notes = 0;
+      const state = defaultState();
+      const { app } = fakeApp({ ...state, settings: { ...state.settings, sound: true, cheer } });
+      const root = await open(app);
+      cur(root).querySelector('.opt').click();
+      for (let i = 0; i < 6 && !frontQ(cur(root)); i++) key('ArrowRight');
+      answerAll(cur(root));
+      assert.ok(app.state.courses.eng.lessons[LESSON_ID].parts, 'the micro lesson is done');
+      assert.equal(notes > 0, cheer, `cheer ${cheer}`);
+    }
+  } finally { window.AudioContext = had; }
+});
