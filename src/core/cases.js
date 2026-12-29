@@ -244,6 +244,7 @@ export function reviewOf(c, run) {
     people: c.cast.map((p) => ({ id: p.id, name: p.name, text: c.debrief.people[p.id] })),
     work: c.debrief.work,
     takeaways: c.debrief.takeaways,
+    roads: c.debrief.roads || null, // the other road beside the one that was taken (optional)
   };
 }
 

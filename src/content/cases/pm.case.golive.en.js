@@ -178,6 +178,29 @@ export default {
       s4: 'When you can no longer go back, you solve it in the new system. An owner, extra hands and a customer who hears it from you all help. Paper gives you two stock figures that do not match, and a pallet without a good code moves the problem to the customer.',
       s5: 'Aftercare stops on criteria, not on a date. That need not cost a whole team: one named consultant can do, if the month-end close is covered. Closing with two of the three not met puts the risk on people who do not know the process yet.',
     },
+    // The other road, on one card in the review: the same moments on both sides.
+    roads: {
+      note: 'One likely course, not a certainty.',
+      when: ['That Monday', 'The third week', 'The peak'],
+      went: {
+        title: 'Ingrid went live',
+        then: [
+          'There is no going back. Labelling by hand falls behind and two lorries are waiting.',
+          'The label is repaired after two weeks, not on Wednesday. Only then does the hand labelling stop.',
+          'The system is a good five weeks old. After four weeks, two of the three criteria for ending the aftercare were still not met.',
+        ],
+        cost: 'Going cost the warehouse two weeks of labelling by hand, waiting lorries and shaky deliveries to the biggest customer.',
+      },
+      other: {
+        title: 'If Ingrid had waited',
+        then: [
+          'The old system carries on. Nobody sticks labels by hand, and deliveries run as normal.',
+          'The label is repaired after two weeks, before the start. There is time to rehearse going back. The system starts this weekend.',
+          'The system is only two and a half weeks old. Aftercare is still running, at the busiest time.',
+        ],
+        cost: 'Waiting costs some 25,000 euros, three more weeks of the old system and aftercare in the peak.',
+      },
+    },
     split: [
       'At step 3 some project leads choose the conditional yes: in three weeks the support runs into the peak, and that is a risk too. For others any blocking defect is a no.',
       'At step 4 an experienced warehouse manager might rather start with fewer orders. At step 5 some find one consultant enough, certainly if he is there every day of the month-end close.',
