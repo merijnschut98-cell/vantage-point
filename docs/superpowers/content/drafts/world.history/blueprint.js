@@ -118,10 +118,10 @@ export default {
    "2": {
     "aims": {
      "nl": [
-      "Zeggen wie betaald werd en wie bleef werken; 1945 tot 1949 op volgorde zetten."
+      "Zeggen wie betaald werd en wie bleef werken; de stappen na de wet van 1863 op volgorde zetten."
      ],
      "en": [
-      "Say who was paid and who went on working; put 1945 to 1949 in order."
+      "Say who was paid and who went on working; put the steps after the law of 1863 in order."
      ]
     },
     "traps": {
@@ -240,12 +240,12 @@ export default {
      "nl": [
       "Historici betwijfelen dat het gebeurde",
       "Het nieuwste boek heeft gelijk",
-      "Een percentage is een oordeel over een volk"
+      "Een oordeel over schuld is een feit"
      ],
      "en": [
       "Historians doubt that it happened",
       "The newest book is right",
-      "A rate is a verdict on a people"
+      "A judgement of guilt is a fact"
      ]
     }
    },
@@ -308,22 +308,22 @@ export default {
      "nl": [
       "Wie vecht is een pion",
       "Cuba ging alleen om Cuba",
-      "Een staatsgreep houdt een rijk bij elkaar"
+      "Vijanden overleggen niet"
      ],
      "en": [
       "Those who fight are puppets",
       "Cuba was about Cuba alone",
-      "A coup holds an empire together"
+      "Enemies do not talk"
      ]
     }
    },
    "3": {
     "aims": {
      "nl": [
-      "Zeggen hoe hard een toezegging is: gezegd, genoteerd, getekend; vier lezers koppelen."
+      "Zeggen hoe hard een toezegging is: gezegd, genoteerd, getekend; een standpunt aan zijn houder koppelen."
      ],
      "en": [
-      "Say how firm an assurance is: said, noted, signed; match four readers."
+      "Say how firm an assurance is: said, noted, signed; match a position to its holder."
      ]
     },
     "traps": {
