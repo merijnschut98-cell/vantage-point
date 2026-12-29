@@ -61,3 +61,9 @@ b22 (stemdrempels), b31 en b33 (V-Dem eind 2025), b41 (NAVO, 32 leden), b55 (tel
 ## Bij het aansluiten
 
 - `banklist.js`, de drie bestanden naar `src/content/courses/banks/world.power.*`, `SHELL`.
+
+## Sources for the review of the model cards (29 December 2026)
+
+Opened: enlargement.ec.europa.eu (steps towards joining), home-affairs.ec.europa.eu (Schengen area), avalon.law.yale.edu (UN Charter, articles 23 and 27), archives.gov (electoral college allocation), bundeswahlleiterin.de (Sperrklausel), rijksoverheid.nl (how a law is made), https://www.parlement.com/bestuurlijke-indeling and the trias politica page, ourworldindata.org/regimes-of-the-world-data, https://ideas.repec.org/a/sae/joupea/v47y2010i2p243-250.html (Kreutz), Bermeo in Journal of Democracy 27(1), https://en.wikipedia.org/wiki/Security_dilemma (Herz, 1950).
+
+Seen only in search results, because the page did not open: the blocking minority in the Council (article 238 TFEU, more than 35 percent), Thorbecke as chairman of the constitution committee of 1848 and minister only from November 1849 (https://www.parlement.com/id/vg09llalluyf), Duverger 1951, UCDP on conflicts inside states.
