@@ -373,7 +373,7 @@ export default {
           q: 'Een fabriek schrijft op: “Lijn 3 maakt voor 1 juli 10% meer stuks, en de teamleider regelt dat.” Dat doel is SMART: duidelijk, meetbaar en met een naam en een datum. Wat moet je dan nog nagaan?',
           options: ['Of het doel ook in geld of uren is opgeschreven', 'Of het doel lang genoeg duurt, zoals een heel jaar', 'Of de fabriek die extra stuks ook kan verkopen', 'Of er software is om de stuks op lijn 3 te tellen'],
           answer: 'Of de fabriek die extra stuks ook kan verkopen',
-          why: 'SMART kijkt hoe je een doel opschrijft, niet of je er iets aan hebt. Wil niemand die extra stuks kopen, dan liggen ze in het magazijn en kosten ze geld. Vraag dus eerst waarom je iets wilt, en maak het daarna SMART.',
+          why: 'SMART kijkt hoe je een doel opschrijft, niet of je er iets aan hebt. Wil niemand die extra stuks kopen, dan liggen ze in het magazijn en kosten ze geld. Vraag dus eerst waarom je iets wilt, en maak het daarna SMART. Ook “10% meer klachten voor 1 juli” is keurig SMART.',
         },
         {
           q: 'De uitval op een perslijn is 4,0% van de gemaakte stuks. De streefwaarde is 3,0% eind juni. De lijn maakt 50.000 stuks per maand. Hoeveel uitvalstuks per maand minder betekent het halen van de streefwaarde?',

@@ -373,7 +373,7 @@ export default {
           q: 'A factory writes down: “Line 3 makes 10% more parts by 1 July, and the team leader arranges it.” That goal is SMART: clear, measurable and with a name and a date. What do you still need to check?',
           options: ['Whether the goal is also written in money or hours', 'Whether the goal runs long enough, such as a full year', 'Whether the factory can sell those extra parts', 'Whether there is software to count the parts on line 3'],
           answer: 'Whether the factory can sell those extra parts',
-          why: 'SMART looks at how you write a goal, not at whether it is any use to you. If nobody wants to buy those extra parts, they sit in the warehouse and cost money. So first ask why you want something, and make it SMART afterwards.',
+          why: 'SMART looks at how you write a goal, not at whether it is any use to you. If nobody wants to buy those extra parts, they sit in the warehouse and cost money. So first ask why you want something, and make it SMART afterwards. “10% more complaints by 1 July” is perfectly SMART too.',
         },
         {
           q: 'Scrap on a press line is 4.0% of parts made. The target is 3.0% by the end of June. The line makes 50,000 parts a month. How many fewer scrapped parts per month does reaching the target mean?',

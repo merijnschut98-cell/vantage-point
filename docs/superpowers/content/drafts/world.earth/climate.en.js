@@ -142,7 +142,7 @@ export default {
           ],
           answer: 'Air mostly sinks there, and then few clouds form',
           lintOk: 'offtopic: aannemelijke misvattingen',
-          why: 'Around that latitude, air sinks after losing its water near the equator. Sinking air warms up and forms few clouds.',
+          why: 'Around that latitude, air sinks after losing its water near the equator. Sinking air warms up and forms few clouds. By the way, the largest desert is not the Sahara but Antarctica: a desert is about little rain or snow, not about heat.',
         },
         {
           q: 'A supplier in India says that from June the roads are often flooded and his delivery will be late. What brings all that rain there?',

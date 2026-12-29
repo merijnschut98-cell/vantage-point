@@ -77,7 +77,7 @@ export default {
           hint: 'Kijk in gedachten naar de Stille Oceaan. Wat zit daar tussen?',
           options: ['Ongeveer de helft is land en de helft water', 'Ongeveer een derde is water, vooral bij de polen', 'Ruim twee derde van de aarde is water', 'Het meeste is land, de kaart maakt de zee groter'],
           answer: 'Ruim twee derde van de aarde is water',
-          why: 'Ongeveer 71 procent is water. Een platte kaart vertekent wel de vormen, maar het water blijft verreweg het grootste deel.',
+          why: 'Ongeveer 71 procent is water. Een platte kaart vertekent wel de vormen, maar het water blijft verreweg het grootste deel. Voor een planeet die vooral water is, is “Aarde” een optimistische naam.',
         },
         {
           q: 'Bij de lunch telt je collega vijf werelddelen en jij telt er zeven. Jullie hebben allebei goed opgelet op school. Hoe kan dat?',

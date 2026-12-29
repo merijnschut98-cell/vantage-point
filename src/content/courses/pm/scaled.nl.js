@@ -356,7 +356,7 @@ export default {
       recall: [
         {
           q: 'Zestig mensen maakten samen een plan voor tien weken. Aan het eind steekt iedereen één tot vijf vingers op: hoeveel vertrouwen heb je erin? Gemiddeld is het 3,4, maar één persoon steekt er twee op. Wat gebeurt er nu?',
-          why: 'Die ene persoon ziet misschien iets wat de rest mist, zoals een leverancier die niet op tijd is. Nu kun je het plan nog aanpassen. Het gemiddelde verbergt zo’n zorg. In SAFe heet dit vingers opsteken de confidence vote.',
+          why: 'Die ene persoon ziet misschien iets wat de rest mist, zoals een leverancier die niet op tijd is. Nu kun je het plan nog aanpassen. Het gemiddelde verbergt zo’n zorg. In SAFe heet dit vingers opsteken de confidence vote. Steken alle zestig meteen vijf vingers op, dan wil de zaal misschien vooral naar huis.',
           options: [
             'De directie beslist of het plan zo door kan gaan',
             'Die persoon vertelt de groep waarover hij zich zorgen maakt',

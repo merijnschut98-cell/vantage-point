@@ -1812,7 +1812,7 @@ export default {
             "Leave out points that lie on a straight line",
             "Let the controller report when something changes"
           ],
-          "why": "Three of these ideas skip what tells you nothing new. They are called deadband (a threshold), compression and report by exception (report only on a change). Reading more often gives more values instead. Storing whether the sensor worked well is useful, but does not save a single value."
+          "why": "Three of these ideas skip what tells you nothing new. They are called deadband (a threshold), compression and report by exception (report only on a change). Reading more often gives more values instead. Storing whether the sensor worked well is useful, but does not save a single value. Every second means noting “still warm” 31 million times a year."
         },
         {
           hint: 'A steady temperature still wobbles a little. What would you rather not do with those small wobbles?',

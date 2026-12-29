@@ -3051,7 +3051,7 @@ export default {
             "At the shift change, to be sure about the shafts"
           ],
           "answer": "When the chart gives an alarm, or as planned for wear",
-          "why": "On a quiet chart the difference between shafts is chance. If you adjust after one shaft, you chase chance and the spread gets bigger. An alarm points to a real change. And if you know that the tool wears a little every hundred shafts, you may correct that as planned."
+          "why": "On a quiet chart the difference between shafts is chance. If you adjust after one shaft, you chase chance and the spread gets bigger. An alarm points to a real change. And if you know that the tool wears a little every hundred shafts, you may correct that as planned. Leaving the machine alone is sometimes skilled work."
         },
         {
           "q": "A point on the control chart falls outside the limits. You check every hour, and the previous point was fine. What do you do with the parts made since that good point, and why?",

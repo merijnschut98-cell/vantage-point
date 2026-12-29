@@ -3067,7 +3067,7 @@ export default {
             'Replacing the bearings once a year, even without use',
           ],
           answer: 'Turning the shaft now and then to protect the bearings',
-          why: 'Standing still, especially with vibration nearby, can damage bearings; turning spreads the grease and moves the load to a fresh spot.',
+          why: 'Standing still, especially with vibration nearby, can damage bearings; turning spreads the grease and moves the load to a fresh spot. A cheese on a shelf gets turned now and then too.',
         },
         {
           q: 'A factory sends worn motors to a workshop and then puts them back on the shelf. Which group of spares do they belong to?',

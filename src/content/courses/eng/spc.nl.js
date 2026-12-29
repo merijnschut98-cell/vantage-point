@@ -3051,7 +3051,7 @@ export default {
             "Bij de ploegwissel, voor zekerheid over de assen"
           ],
           "answer": "Als de kaart alarm geeft, of volgens plan bij slijtage",
-          "why": "Op een rustige kaart is het verschil tussen assen toeval. Stel je na één as bij, dan jaag je het toeval na en wordt de spreiding groter. Een alarm wijst op een echte verandering. En weet je dat de beitel per honderd assen iets slijt, dan mag je dat volgens plan corrigeren."
+          "why": "Op een rustige kaart is het verschil tussen assen toeval. Stel je na één as bij, dan jaag je het toeval na en wordt de spreiding groter. Een alarm wijst op een echte verandering. En weet je dat de beitel per honderd assen iets slijt, dan mag je dat volgens plan corrigeren. Van de machine afblijven is soms vakwerk."
         },
         {
           "q": "Een punt op de regelkaart valt buiten de grenzen. Je controleert elk uur, en het vorige punt was goed. Wat doe je met de onderdelen die sinds dat goede punt zijn gemaakt, en waarom?",

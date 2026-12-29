@@ -1640,7 +1640,7 @@ export default {
             "Verzonken kosten: doorgaan om wat er al in gestoken is"
           ],
           "answer": "De planningsdrogreden: je eigen taak te rooskleurig inschatten",
-          "why": "Benoemd door Kahneman en Tversky (1979); experts zijn er niet immuun voor. Je herkent hem hieraan: vergelijkbare taken liepen uit, en toch valt de schatting voor de eigen taak laag uit."
+          "why": "Benoemd door Kahneman en Tversky (1979); experts zijn er niet immuun voor. Je herkent hem hieraan: vergelijkbare taken liepen uit, en toch valt de schatting voor de eigen taak laag uit. Douglas Hofstadter maakte er een wet van: het duurt altijd langer dan je verwacht, ook als je rekening houdt met de wet van Hofstadter."
         },
         {
           "q": "Een expert geeft drie schattingen: 4 weken als het meezit, 6 weken als meest waarschijnlijk en 14 weken als het tegenzit. Je neemt een gewogen gemiddelde (PERT), waarin de middelste vier keer telt. Hoeveel weken is dat?",
