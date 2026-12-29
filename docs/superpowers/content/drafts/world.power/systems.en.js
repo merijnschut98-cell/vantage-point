@@ -264,11 +264,16 @@ export default {
           why: 'The electors decide, provided someone has 270. A wide margin in one state brings no extra electors. Congress only comes in if nobody reaches 270.',
         },
         {
-          q: 'A friend likes that in a district system you know your own member of parliament. Which objection to that system do its opponents raise?',
-          hint: 'Think of what happens to votes for the second and third placed.',
-          options: ['That you learn who governs after long talks', 'That votes for smaller parties often bring nothing', 'That voters do not know who their own member is', 'That a threshold keeps the small parties outside'],
-          answer: 'That votes for smaller parties often bring nothing',
-          why: 'In a district only the winner counts, so votes for others bring nothing there. Long talks are what opponents name for proportional counting.',
+          q: 'A friend puts the two systems side by side and wants to be fair to both. Which argument belongs to whom?',
+          kind: 'match',
+          hint: 'For each system find one point for and one against.',
+          pairs: [
+            ['Supporters of proportional', 'Almost each vote counts'],
+            ['Opponents of proportional', 'The government only shows after talks'],
+            ['Supporters of districts', 'You know your own member'],
+            ['Opponents of districts', 'Votes for smaller parties bring little'],
+          ],
+          why: 'Each system has an argument for and an objection. Which price you would rather pay is a choice.',
         },
         {
           q: 'A new party gets 0.4 percent of the votes in the Netherlands. The lower house has 150 seats and votes are counted for the country as a whole. Does it get a seat?',
@@ -360,7 +365,7 @@ export default {
           id: 'measure',
           title: 'How it is measured',
           teach: [
-            'V-Dem, a project at the University of Gothenburg, asks over 4,200 scholars and country experts to score more than 600 features. Much cannot be seen directly: the law may let parliament investigate the government, but whether it does needs someone’s judgement. A model combines the scores and gives an uncertainty. Each year V-Dem also recalculates earlier years.',
+            'V-Dem, with an institute at the University of Gothenburg, asks over 4,200 scholars and country experts to score more than 600 features. Much cannot be seen directly: the law may let parliament investigate the government, but whether it does needs someone’s judgement. A model combines the scores and gives an uncertainty. Each year V-Dem also recalculates earlier years.',
             'The report uses four boxes, from Regimes of the World (2018): closed autocracy (no elections with several parties), electoral autocracy (there are, but not free enough), electoral democracy (free elections) and liberal democracy (judges and parliament also rein in the government). For 21 countries it is uncertain which side of the line they are on. Freedom House counts differently: points for political rights and civil liberties.',
           ],
           why: ['You cannot weigh a free press or free courts on a scale. Someone has to judge, and the question is how carefully.', 'Boxes make a complex picture readable. Close to a line a small difference can flip the whole label.'],
@@ -403,7 +408,7 @@ export default {
           id: 'critics',
           title: 'What the critics say',
           teach: [
-            'Andrew Little and Anne Meng (2024) look at countable facts, such as how often governing parties lose elections. They find little evidence of a worldwide decline in the past decade. In their view experts may have become stricter, or leaders work more subtly. Researchers, among them makers of V-Dem, reply that countable measures also rest on human choices and that they find no such shifting judgement.',
+            'Andrew Little and Anne Meng (2024) look at countable facts, such as how often governing parties lose elections. They find little evidence of a worldwide decline in the past decade. In their view experts may have become stricter, or leaders work more subtly. Researchers, among them makers of V-Dem, reply that countable measures also rest on human choices and that they find no such shifting judgement and that measures differ partly through their definitions.',
             'An example to weigh. According to V-Dem Hungary was an electoral autocracy at the end of 2025. On 12 April 2026 the parties that had governed for sixteen years lost the election to an opposition party that won two thirds of the seats.\n\nA critic says: the class was too low. A defender says: the class is about free elections and fair chances, not about who wins.',
           ],
           why: ['Two kinds of measure find different things. If you know that, you read a headline with a percentage more carefully.', 'One event does not settle a debate about measuring. It does show which question an index answers and which it does not.'],
@@ -571,7 +576,7 @@ export default {
           id: 'result',
           title: 'The result',
           teach: [
-            'A result counts what people did, not what they said. At the Dutch lower house election of 2025 the turnout was 78.3 percent, in 2023 it was 77.7 percent.\n\nThe largest party does not have a government just like that: under proportional counting it usually has to work with others. And under a district system votes and seats are two different things. So read whether a number is about votes or seats.',
+            'A result counts what people did, not what they said. At the Dutch lower house election of 2025 the turnout was 78.3 percent, in 2023 it was 77.7 percent.\n\nThe largest party does not have a government just like that: under proportional counting it usually has to work with others, as the lesson on coalitions shows. And under a district system votes and seats are two different things. So read whether a number is about votes or seats.',
           ],
           why: ['A result and a poll measure different things: one counts the vote held, the other estimates what people say now.'],
           simpler: ['A result is the final score of the match, a poll is a forecast halfway. Only the final score counts.'],
@@ -591,7 +596,7 @@ export default {
           id: 'cost',
           title: 'What both cost',
           teach: [
-            'More parties or fewer: each has a price.\n\nMany parties: supporters say voters have more choice and new worries get a voice. Opponents say forming and running a government takes long.\n\nTwo large blocs: supporters say it is clear who governs and whom you vote out. Opponents say many voters find no party that fits. The lesson on coalitions shows how long forming can take.',
+            'More parties or fewer: each has a price.\n\nMany parties: supporters say voters have more choice and new worries get a voice. Opponents say forming and running a government takes long.\n\nTwo large blocs: supporters say it is clear who governs and whom you vote out. Opponents say many voters find no party that fits.',
           ],
           why: ['No number of parties is better without you choosing what matters most to you.'],
           simpler: ['A long menu gives plenty of choice but takes time to read. A short menu is quicker to order from, but it will not suit each taste.'],

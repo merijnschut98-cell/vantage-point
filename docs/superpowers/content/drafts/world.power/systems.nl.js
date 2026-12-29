@@ -264,11 +264,16 @@ export default {
           why: 'De kiesmannen beslissen, mits iemand er 270 heeft. Een grote marge in een staat levert geen extra kiesmannen op. Het Congres komt pas in beeld als niemand 270 haalt.',
         },
         {
-          q: 'Een vriendin vindt het fijn dat je in een districtenstelsel je eigen parlementslid kent. Welk bezwaar tegen dat stelsel noemen de tegenstanders ervan?',
-          hint: 'Denk aan wat er met de stemmen op de nummer twee en drie gebeurt.',
-          options: ['Dat je pas na lang onderhandelen weet wie er regeert', 'Dat stemmen op kleinere partijen vaak niets opleveren', 'Dat kiezers niet weten wie hun eigen parlementslid is', 'Dat een drempel de kleine partijen buiten de deur houdt'],
-          answer: 'Dat stemmen op kleinere partijen vaak niets opleveren',
-          why: 'In een district telt alleen de winnaar, dus stemmen op anderen leveren daar niets op. Lang onderhandelen noemen tegenstanders juist bij evenredig tellen.',
+          q: 'Een vriendin zet de twee stelsels naast elkaar en wil eerlijk zijn voor beide. Welk argument hoort bij wie?',
+          kind: 'match',
+          hint: 'Zoek per stelsel één pluspunt en één bezwaar.',
+          pairs: [
+            ['Voorstanders van evenredig', 'Bijna elke stem telt mee'],
+            ['Tegenstanders van evenredig', 'De regering blijkt pas na onderhandelen'],
+            ['Voorstanders van districten', 'Je kent je eigen parlementslid'],
+            ['Tegenstanders van districten', 'Stemmen op kleinere partijen leveren weinig op'],
+          ],
+          why: 'Elk stelsel heeft een argument voor en een bezwaar. Welke prijs je liever betaalt, is een keuze.',
         },
         {
           q: 'Een nieuwe partij haalt in Nederland 0,4 procent van de stemmen. De Tweede Kamer heeft 150 zetels en de stemmen worden voor het hele land samen geteld. Krijgt zij een zetel?',
@@ -360,7 +365,7 @@ export default {
           id: 'measure',
           title: 'Hoe men meet',
           teach: [
-            'V-Dem, een project van de universiteit van Göteborg, vraagt ruim 4.200 wetenschappers en landenexperts om scores op meer dan 600 kenmerken. Veel is niet direct te zien: dat een parlement de regering mag onderzoeken staat in de wet, of het dat doet moet iemand beoordelen. Een rekenmodel voegt de scores samen, met een onzekerheid. Elk jaar rekent V-Dem ook oudere jaren opnieuw uit.',
+            'V-Dem, met een instituut aan de universiteit van Göteborg, vraagt ruim 4.200 wetenschappers en landenexperts om scores op meer dan 600 kenmerken. Veel is niet direct te zien: dat een parlement de regering mag onderzoeken staat in de wet, of het dat doet moet iemand beoordelen. Een rekenmodel voegt de scores samen, met een onzekerheid. Elk jaar rekent V-Dem ook oudere jaren opnieuw uit.',
             'Het rapport gebruikt vier hokjes, uit Regimes of the World (2018): gesloten autocratie (geen verkiezingen met meer partijen), electorale autocratie (wel, maar niet vrij genoeg), electorale democratie (vrije verkiezingen) en liberale democratie (ook rechters en parlement houden de regering in toom). Bij 21 landen is onzeker aan welke kant van de lijn ze horen. Freedom House telt anders: punten voor politieke rechten en burgerlijke vrijheden.',
           ],
           why: ['Vrijheid van pers of rechtspraak kun je niet wegen op een weegschaal. Iemand moet oordelen, en dan is de vraag hoe zorgvuldig.', 'Vakjes maken een ingewikkeld beeld leesbaar. Vlak bij een grens kan een klein verschil het hele etiket omdraaien.'],
@@ -403,7 +408,7 @@ export default {
           id: 'critics',
           title: 'Wat de critici zeggen',
           teach: [
-            'Andrew Little en Anne Meng (2024) kijken naar telbare feiten, zoals hoe vaak regerende partijen verkiezingen verliezen. Zij zien weinig bewijs voor een wereldwijde achteruitgang in het afgelopen decennium. Volgens hen kunnen experts strenger zijn gaan oordelen, of werken leiders subtieler. Onderzoekers, onder wie V-Dem-makers, antwoorden dat ook telbare maten keuzes van mensen bevatten en dat zij zo’n verschuivend oordeel niet vinden.',
+            'Andrew Little en Anne Meng (2024) kijken naar telbare feiten, zoals hoe vaak regerende partijen verkiezingen verliezen. Zij zien weinig bewijs voor een wereldwijde achteruitgang in het afgelopen decennium. Volgens hen kunnen experts strenger zijn gaan oordelen, of werken leiders subtieler. Onderzoekers, onder wie V-Dem-makers, antwoorden dat ook telbare maten keuzes van mensen bevatten en dat zij zo’n verschuivend oordeel niet vinden en dat maten deels verschillen door hun definities.',
             'Een voorbeeld om te wegen. Volgens V-Dem was Hongarije eind 2025 een electorale autocratie. Op 12 april 2026 verloren de partijen die zestien jaar regeerden de verkiezingen aan een oppositiepartij die twee derde van de zetels won.\n\nEen criticus zegt dan: de klasse was te laag. Een verdediger zegt: de klasse gaat over vrije verkiezingen en eerlijke kansen, niet over wie wint.',
           ],
           why: ['Twee soorten meting vinden verschillende dingen. Wie dat weet, leest een kop met een percentage voorzichtiger.', 'Eén gebeurtenis beslist een meetdiscussie niet. Zij laat wel zien welke vraag een index wel en niet beantwoordt.'],
@@ -571,7 +576,7 @@ export default {
           id: 'result',
           title: 'De uitslag',
           teach: [
-            'Een uitslag telt wat mensen deden, niet wat zij zeiden. Bij de Tweede Kamerverkiezing van 2025 stemde 78,3 procent, in 2023 was het 77,7 procent.\n\nDe grootste partij heeft daarmee nog geen regering: in een evenredig stelsel moet zij meestal samenwerken. En bij een districtenstelsel zijn stemmen en zetels twee verschillende dingen. Lees dus of een getal over stemmen of over zetels gaat.',
+            'Een uitslag telt wat mensen deden, niet wat zij zeiden. Bij de Tweede Kamerverkiezing van 2025 stemde 78,3 procent, in 2023 was het 77,7 procent.\n\nDe grootste partij heeft daarmee nog geen regering: in een evenredig stelsel moet zij meestal samenwerken; dat zie je in de les over coalities. En bij een districtenstelsel zijn stemmen en zetels twee verschillende dingen. Lees dus of een getal over stemmen of over zetels gaat.',
           ],
           why: ['Uitslag en peiling meten iets anders: de een telt de gehouden stemming, de ander schat wat mensen nu zeggen.'],
           simpler: ['Een uitslag is de eindstand van de wedstrijd, een peiling is een voorspelling halverwege. Voor wie er wint, telt alleen de eindstand.'],
@@ -591,7 +596,7 @@ export default {
           id: 'cost',
           title: 'Wat beide kosten',
           teach: [
-            'Meer partijen of minder: elk heeft een prijs.\n\nVeel partijen: voorstanders zeggen dat kiezers meer keus hebben en nieuwe zorgen een stem krijgen. Tegenstanders zeggen dat vormen en besturen lang duren.\n\nTwee grote blokken: voorstanders zeggen dat duidelijk is wie regeert en wie je wegstuurt. Tegenstanders zeggen dat veel kiezers geen partij vinden die past. De les over coalities laat zien hoe lang vormen kan duren.',
+            'Meer partijen of minder: elk heeft een prijs.\n\nVeel partijen: voorstanders zeggen dat kiezers meer keus hebben en nieuwe zorgen een stem krijgen. Tegenstanders zeggen dat vormen en besturen lang duren.\n\nTwee grote blokken: voorstanders zeggen dat duidelijk is wie regeert en wie je wegstuurt. Tegenstanders zeggen dat veel kiezers geen partij vinden die past.',
           ],
           why: ['Er is geen aantal partijen dat beter is zonder dat je kiest wat je belangrijk vindt.'],
           simpler: ['Een menukaart met veel gerechten geeft keus maar vraagt tijd. Een korte kaart is sneller, maar niet voor iedere smaak.'],
