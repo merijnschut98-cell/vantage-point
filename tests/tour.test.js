@@ -11,9 +11,9 @@ installFakeDom();
 const { tourModel, FEATURED_FILM } = await import('../src/core/tour.js');
 const manifest = JSON.parse(readFileSync(new URL('../src/content/courses/films/manifest.json', import.meta.url), 'utf8'));
 
-test('tourModel: the four subjects in order, counts computed from the data', () => {
+test('tourModel: the five subjects in order, counts computed from the data', () => {
   const m = tourModel(manifest);
-  assert.deepEqual(m.map((s) => s.id), ['speak', 'eng', 'pm', 'perf']);
+  assert.deepEqual(m.map((s) => s.id), ['speak', 'eng', 'pm', 'perf', 'world']);
   for (const id of ['eng', 'pm']) {
     const s = m.find((x) => x.id === id);
     const mods = MODULES.filter((x) => x.subject === id);
@@ -97,4 +97,15 @@ test('tour: Engineering, Projecten and Prestaties list the map zones in the map 
     assert.ok(rows[0].textContent.includes(zones[0].label.nl));
   }
   assert.equal(root.querySelectorAll('.tour-speak .tour-zone').length, mapFor('speak').zones.length);
+});
+
+test('a level check alone counts as having started: the tour is no longer offered', async () => {
+  const { neverWorked } = await import('../src/core/today.js');
+  const { defaultState } = await import('../src/core/storage.js');
+  const s = defaultState();
+  assert.equal(neverWorked(s), true);
+  s.courses.eng = { ...(s.courses.eng || {}), lessons: {}, levelChecks: { 'eng.gridbasics/1': { day: '2026-12-23', n: 1, items: [] } } };
+  assert.equal(neverWorked(s), false);
+  s.courses.eng.levelChecks = { junk: {} };
+  assert.equal(neverWorked(s), true, 'a damaged record is no start');
 });

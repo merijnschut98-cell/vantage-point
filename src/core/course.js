@@ -14,6 +14,7 @@ import { creditXp, isPerfect, goalJustReached } from './xp.js';
 import { awardFlair } from './flair.js';
 import { judge, answerText, valueText } from './questionkinds.js';
 import { testPick, freshTestPick } from './testrules.js';
+import { isDone, byCheck } from './known.js';
 import { LESSON_TOTAL_XP, LESSON_BONUS_XP, PARTS_XP, partXp, partDone, partsDone, nextPart, partIdsOf, lastPartTs, anyPart, settleParts, validPart, CARD_XP, CARD_HALF, AGAIN_ID, cleanAgain, pendingAgain } from './micro.js';
 
 const LESSON_XP = LESSON_TOTAL_XP;
@@ -30,88 +31,6 @@ const PREP_MIN = 3;
 // Judging lives in questionkinds.js (one rule per kind); numeric answers accept
 // a Dutch decimal comma and always use the tolerance.
 export { judge };
-
-// One pass asks every question; review shows them all; the next pass asks only
-// the misses, until every question has been right once. hints holds the
-// questions he asked a hint for in this pass. sure records, on the first pass,
-// whether he answered without a hint (true) or with one (false); it feeds the
-// box scheduling the way "I'm guessing" used to.
-export function startQuiz(questions) {
-  return { order: questions.map((_, i) => i), i: 0, pass: 1, answers: {}, firstTry: {}, sure: {}, hints: {}, misses: [], phase: 'ask', prev: null };
-}
-
-// One hint for the question on screen; once only, and it can't be taken back.
-export function hintQuiz(state, questions) {
-  if (state.phase !== 'ask') return state;
-  const id = questions[state.order[state.i]].id;
-  if ((state.hints || {})[id]) return state;
-  return { ...state, hints: { ...(state.hints || {}), [id]: true } };
-}
-
-export function answerQuiz(state, questions, value, sure = true) {
-  if (state.phase !== 'ask') return state;
-  const idx = state.order[state.i];
-  const q = questions[idx];
-  const ok = judge(q, value);
-  const next = {
-    ...state,
-    answers: { ...state.answers, [q.id]: value },
-    firstTry: state.pass === 1 ? { ...state.firstTry, [q.id]: ok } : state.firstTry,
-    sure: state.pass === 1 ? { ...(state.sure || {}), [q.id]: sure !== false && !(state.hints || {})[q.id] } : (state.sure || {}),
-    misses: ok ? state.misses : [...state.misses, idx],
-    i: state.i + 1,
-    last: { ...(state.last || {}), [q.id]: ok },
-    prev: null,
-  };
-  return next.i >= state.order.length ? { ...next, phase: 'review' } : next;
-}
-
-// Take back the last answer in this pass (an accidental tap), so the
-// question is asked again. Not once the review with the answers is shown.
-// prev keeps what he picked (and whether it was hinted), so the screen can
-// show it; the hint itself stays in hints, so it is shown again.
-export function backQuiz(state, questions) {
-  if (state.phase !== 'ask' || state.i === 0) return state;
-  const i = state.i - 1;
-  const idx = state.order[i];
-  const id = questions[idx].id;
-  const drop = (o) => { const c = { ...(o || {}) }; delete c[id]; return c; };
-  const at = state.misses.lastIndexOf(idx);
-  return {
-    ...state,
-    i,
-    answers: drop(state.answers),
-    last: drop(state.last),
-    firstTry: state.pass === 1 ? drop(state.firstTry) : state.firstTry,
-    sure: state.pass === 1 ? drop(state.sure) : (state.sure || {}),
-    misses: at < 0 ? state.misses : state.misses.filter((_, k) => k !== at),
-    prev: { id, value: (state.answers || {})[id], sure: state.pass === 1 ? (state.sure || {})[id] !== false : true },
-  };
-}
-
-// "Overslaan" on a due question (v18 F3): to the end of the pass; skipped again, or
-// when nothing else is left to ask, it is left out: not an answer, not a miss, still
-// due. Only in the first pass. Nothing is ever recorded for it.
-export function skipQuiz(state, questions) {
-  if (state.phase !== 'ask' || state.pass !== 1) return state;
-  const idx = state.order[state.i];
-  const id = questions[idx].id;
-  const again = (state.skipped || []).includes(id) || state.i === state.order.length - 1;
-  const rest = state.order.filter((_, k) => k !== state.i);
-  const order = again ? rest : [...rest, idx];
-  const next = { ...state, order, prev: null, skipped: [...(state.skipped || []), id], left: [...(state.left || []), ...(again ? [id] : [])] };
-  if (next.i >= order.length) return { ...next, phase: Object.keys(state.answers).length ? 'review' : 'done' };
-  return next;
-}
-
-export function continueQuiz(state) {
-  if (state.phase !== 'review') return state;
-  if (!state.misses.length) return { ...state, phase: 'done' };
-  return { ...state, order: state.misses, misses: [], i: 0, pass: state.pass + 1, last: {}, hints: {}, phase: 'ask' };
-}
-
-// The questions answered in the pass that just ended (for the review screen).
-export const passQuestions = (state, questions) => Object.keys(state.last || {}).map((id) => questions.find((q) => q.id === id)).filter(Boolean);
 
 function withSubject(state, subject, fn) {
   const courses = state.courses || {};
@@ -140,7 +59,7 @@ function finishLesson(state, { subject, lessonId, before, perfect, results, now 
 
 // Spaced recall of a lesson's own #r answers. Only these are spaced; term questions,
 // the guess, practice (#c) and earlier-level questions are practice in this quiz (v16).
-function scheduleRecall(reviews, { firstTry, sure, lessonId, subject, lang }, today) {
+export function scheduleRecall(reviews, { firstTry, sure, lessonId, subject, lang }, today) {
   let out = reviews;
   for (const [questionId, ok] of Object.entries(firstTry || {})) {
     if (!questionId.startsWith(`${lessonId}#r`)) continue;
@@ -222,13 +141,21 @@ export function applyTopUp(state, { subject, lessonId, qid, ok }, today, now) {
   return { state: next, xp: ok ? CARD_HALF : 0, goalReached: goalJustReached(state, next, today) };
 }
 
-export function applyDue(state, { subject, results, sure = {}, lang, maintenance = false, prep = null }, today, now) {
+// A finished session is one call. done: false = he left halfway: the answers count for the boxes, the streak and the day's
+// limit, and each right one is 1 XP; the XP for a whole session and the round come only with a finished one, so stopping
+// and starting again never pays more. after: the `run` an earlier call of this same session returned (the app went to the
+// background, he came back and went on): pass only the new answers, and together the calls give what one call gives.
+export function applyDue(state, { subject, results, sure = {}, lang, maintenance = false, prep = null, done = true, after = null }, today, now) {
   const entries = Object.entries(results || {});
   const correct = entries.filter(([, ok]) => ok).length;
   // A repeat refresh for the same event is practice only: no XP, no round.
+  // Asked at every call: a part never marks it, so only another device that finished it in between can change the answer.
   const repeat = !!prep && ((((state.courses || {})[subject] || {}).prepped) || []).includes(prep);
-  const xp = repeat ? 0 : Math.min(DUE_XP_MAX, DUE_XP + correct);
-  let next = repeat ? state : countRound(state, today, xp);
+  const right = (after ? after.correct : 0) + correct;
+  // A refresh left halfway is still offered, from the start: its XP waits for the end.
+  const total = repeat || (prep && !done) ? 0 : Math.min(DUE_XP_MAX, (done ? DUE_XP : 0) + right);
+  const xp = total - (after ? after.xp : 0);
+  let next = repeat ? state : (done ? countRound : countPart)(state, today, xp);
   let reviews = next.courseReviews || {};
   for (const [questionId, ok] of entries) {
     // Spacing: a right answer before the question is due never climbs a box.
@@ -239,12 +166,13 @@ export function applyDue(state, { subject, results, sure = {}, lang, maintenance
   next = { ...next, courseReviews: reviews };
   const [y, m, d] = today.split('-').map(Number);
   // A refresh before a real event: remembered, so it is offered once.
-  const marked = (c) => (prep ? { ...c, prepped: [prep, ...(c.prepped || []).filter((x) => x !== prep)].slice(0, PREPPED_CAP) } : c);
-  next = withSubject(next, subject, (c) => logSession(
-    marked(maintenance ? { ...c, lastMaintenance: isoWeekKey(new Date(y, m - 1, d)) } : c),
-    { day: today, kind: 'due', correct, total: entries.length, ts: now, ...(maintenance || prep ? { extra: true } : {}) },
-  ));
-  return { state: next, xp, goalReached: goalJustReached(state, next, today) };
+  const marked = (c) => (prep && done ? { ...c, prepped: [prep, ...(c.prepped || []).filter((x) => x !== prep)].slice(0, PREPPED_CAP) } : c);
+  next = withSubject(next, subject, (c0) => {
+    const c = marked(maintenance ? { ...c0, lastMaintenance: isoWeekKey(new Date(y, m - 1, d)) } : c0);
+    if (after && !entries.length) return c; // nothing new to log
+    return logSession(c, { day: today, kind: 'due', correct, total: entries.length, ts: now, ...(maintenance || prep ? { extra: true } : {}) });
+  });
+  return { state: next, xp, goalReached: goalJustReached(state, next, today), run: { correct: right, xp: total } };
 }
 
 // A situation is practice on top of a lesson: XP the first time, no round.
@@ -337,11 +265,11 @@ export function markSayIt(state, subject, lessonId, now) {
   });
 }
 
-// Mastery per module: learn → practise (every lesson passed) → own (every
+// Mastery per module: learn → practise (every lesson finished) → own (every
 // recall question owned in this language).
 export function moduleMastery(state, meta, lang) {
   const lessons = (((state.courses || {})[meta.subject]) || { lessons: {} }).lessons;
-  if (!meta.lessons.every((id) => lessons[id] && lessons[id].passed)) return 'learn';
+  if (!meta.lessons.every((id) => isDone(lessons[id]))) return 'learn';
   const reviews = state.courseReviews || {};
   const owned = meta.lessons.every((id) => Array.from({ length: (meta.questions || {})[id] || 0 },
     (_, i) => ((reviews[`${lang}|${id}#r${i}`] || {}).box || 0) >= 4).every(Boolean));
@@ -365,13 +293,13 @@ function mostRecent(lessons, ids) {
   return recent;
 }
 
-// A lesson he opened and left before passing it, when that is the last thing
+// A lesson he opened and left before finishing it, when that is the last thing
 // he did in this subject: the course home brings him straight back (v16).
 export function resumeLesson(state, subject, modules = MODULES) {
   const lessons = passedIn(state, subject);
   const ids = modules.filter((m) => m.subject === subject).flatMap((m) => m.lessons);
   const id = mostRecent(lessons, ids);
-  if (!id || lessons[id].passed || !started(lessons[id])) return null;
+  if (!id || isDone(lessons[id]) || !started(lessons[id])) return null;
   return { moduleId: moduleOf(id), lessonId: id };
 }
 
@@ -424,17 +352,17 @@ export function breadthOrder(subject, modules = MODULES) {
 // index order; a module without topics: the first lesson not passed.
 export function nextLesson(state, meta) {
   const lessons = passedIn(state, meta.subject);
-  const done = (id) => !!(lessons[id] && lessons[id].passed);
+  const done = (id) => isDone(lessons[id]);
   const recent = mostRecent(lessons, meta.lessons);
   if (recent && !done(recent) && started(lessons[recent])) return recent;
   return moduleBreadth(meta).find((id) => !done(id)) || null;
 }
 
-// One level of a topic: todo (not passed), passed, or owned (passed and every
-// recall question at the owned box in this language).
+// One level of a topic: todo (not finished), passed (finished), or owned (finished and
+// every recall question at the owned box in this language).
 export function levelState(state, subject, lessonId, count, lang) {
   const p = passedIn(state, subject)[lessonId];
-  if (!(p && p.passed)) return 'todo';
+  if (!isDone(p)) return 'todo';
   const reviews = state.courseReviews || {};
   const owned = count > 0 && Array.from({ length: count }, (_, i) => ((reviews[`${lang}|${lessonId}#r${i}`] || {}).box || 0) >= OWNED_BOX).every(Boolean);
   return owned ? 'owned' : 'passed';
@@ -452,7 +380,7 @@ export function topicRows(state, meta, lang) {
   const metaTopics = topicsOf(meta);
   if (!metaTopics) return null;
   const lessons = passedIn(state, meta.subject);
-  const passed = (id) => !!(lessons[id] && lessons[id].passed);
+  const passed = (id) => isDone(lessons[id]);
   return metaTopics.map((t) => {
     const levels = t.levels.map((lessonId, i) => ({ lessonId, level: i + 1, state: levelState(state, meta.subject, lessonId, (meta.questions || {})[lessonId] || 0, lang) }));
     return { id: t.id, title: t.title, passed: levels.filter((l) => l.state !== 'todo').length, levels: levels.filter((_, i) => levelVisible(t.levels, i, passed)) };
@@ -462,7 +390,7 @@ export function topicRows(state, meta, lang) {
 // Lessons passed in a module, for "5/24 levels".
 export function levelsDone(state, meta) {
   const lessons = passedIn(state, meta.subject);
-  return { done: meta.lessons.filter((id) => lessons[id] && lessons[id].passed).length, total: meta.lessons.length };
+  return { done: meta.lessons.filter((id) => isDone(lessons[id])).length, total: meta.lessons.length };
 }
 
 // A lesson pick in a topic module says where it sits, for labels.
@@ -480,7 +408,7 @@ function withPart(state, pick, modules) {
   if (!ids) return pick;
   const lessons = passedIn(state, meta.subject);
   const index = nextPart(lessons, pick.lessonId, ids);
-  return { ...pick, part: { index, total: ids.length, partId: ids[index], resume: partsDone(lessons, pick.lessonId, ids) > 0 && !(lessons[pick.lessonId] || {}).passed } };
+  return { ...pick, part: { index, total: ids.length, partId: ids[index], resume: partsDone(lessons, pick.lessonId, ids) > 0 && !isDone(lessons[pick.lessonId]) } };
 }
 
 // The module of the subject's next lesson, breadth-first by level (see
@@ -488,7 +416,10 @@ function withPart(state, pick, modules) {
 // Werkkennis. Null when every lesson of the subject is passed.
 export function recommendedModule(state, subject, modules = MODULES) {
   const lessons = passedIn(state, subject);
-  const id = breadthOrder(subject, modules).find((l) => !(lessons[l] && lessons[l].passed));
+  // Speaking: a module he has begun is finished before the next one is proposed.
+  const begun = subject === 'speak' && roadOrder(subject, modules).find((m) => m.lessons.some((l) => isDone(lessons[l])) && !m.lessons.every((l) => isDone(lessons[l])));
+  if (begun) return begun.id;
+  const id = breadthOrder(subject, modules).find((l) => !isDone(lessons[l]));
   return id ? moduleOf(id) : null;
 }
 
@@ -565,7 +496,7 @@ export function courseTodayPick(state, subject, lang, today, modules = MODULES, 
   if (test) return test;
   const lessons = passedIn(state, subject);
   const all = modules.filter((m) => m.subject === subject).flatMap((m) => m.lessons.map((lessonId) => ({ moduleId: m.id, lessonId })));
-  const done = all.filter((x) => lessons[x.lessonId] && lessons[x.lessonId].passed);
+  const done = all.filter((x) => isDone(lessons[x.lessonId]));
   const sit = done.find((x) => !lessons[x.lessonId].situation);
   if (sit) return { reason: 'situation', ...sit };
   const say = done.find((x) => !lessons[x.lessonId].sayIt);
@@ -577,7 +508,29 @@ export function courseTodayPick(state, subject, lang, today, modules = MODULES, 
   return { reason: 'done' };
 }
 
-// Recall questions from passed lessons of the event's modules: lowest box
+// The subject's next LESSON, whatever courseTodayPick would put first (the start screen never opens a
+// recall round or a test): the one he left, else a lesson for a coming event, else the next by level.
+// Null when every lesson is passed.
+export function nextLessonPick(state, subject, lang, today, modules = MODULES, waves = ALIAS_WAVES) {
+  const back = resumeLesson(state, subject, modules);
+  const prep = back ? null : prepPick(state, subject, lang, today, modules, waves);
+  const rec = back || (prep && prep.reason === 'lesson' ? { moduleId: prep.moduleId, lessonId: prep.lessonId } : null) || nextCourseLesson(state, subject, modules);
+  return rec ? withPart(state, placed({ reason: 'lesson', ...rec }, modules), modules) : null;
+}
+
+// When he last worked in a subject: a lesson opened, read, passed or practised, or a finished session. 0 for never.
+export function lastWorkedIn(state, subject, modules = MODULES) {
+  const lessons = passedIn(state, subject);
+  const sessions = ((((state.courses || {})[subject]) || {}).sessions) || [];
+  return Math.max(0, ...modules.filter((m) => m.subject === subject).flatMap((m) => m.lessons).map((id) => lastTouched(lessons[id])),
+    ...sessions.map((x) => Number(x && x.ts) || 0));
+}
+
+// Has he done anything in this lesson yet (opened it, or a micro lesson of it)?
+export const lessonStarted = (state, subject, lessonId) => started(passedIn(state, subject)[lessonId]);
+
+// Recall questions from finished lessons of the event's modules (of a lesson he finished by the level check
+// only the questions he has met: the others may lean on a text he never read): lowest box
 // first (owned last), then soonest due, then id. None when fewer than three.
 export function prepQuestions(state, event, lang, today, max = 5, modules = MODULES) {
   const reviews = state.courseReviews || {};
@@ -587,9 +540,9 @@ export function prepQuestions(state, event, lang, today, max = 5, modules = MODU
     const meta = modules.find((m) => m.id === mid);
     if (!meta) return [];
     const lessons = passedIn(state, meta.subject);
-    return meta.lessons.filter((id) => lessons[id] && lessons[id].passed)
+    return meta.lessons.filter((id) => isDone(lessons[id]))
       .filter((id) => isLive({ lessonId: id }, meta.subject, modules, live(meta.subject)))
-      .flatMap((id) => Array.from({ length: (meta.questions || {})[id] || 0 }, (_, i) => `${id}#r${i}`));
+      .flatMap((id) => Array.from({ length: (meta.questions || {})[id] || 0 }, (_, i) => `${id}#r${i}`).filter((q) => !byCheck(lessons[id]) || reviews[`${lang}|${q}`]));
   });
   if (ids.length < PREP_MIN) return [];
   const at = (id) => reviews[`${lang}|${id}`] || {};
@@ -608,7 +561,7 @@ function prepPick(state, subject, lang, today, modules, waves = ALIAS_WAVES) {
     if (questionIds.length) return { reason: 'prep', eventId: ev.id, moduleId: topics[0], questionIds, eventText: ev.text };
     // Nothing learned yet for this topic: its first lesson, for this event.
     const lessons = passedIn(state, subject);
-    const fresh = topics.map((id) => modules.find((m) => m.id === id)).find((m) => !m.lessons.some((id) => lessons[id] && lessons[id].passed));
+    const fresh = topics.map((id) => modules.find((m) => m.id === id)).find((m) => !m.lessons.some((id) => isDone(lessons[id])));
     if (fresh) return placed({ reason: 'lesson', moduleId: fresh.id, lessonId: nextLesson(state, fresh), why: 'prepLesson', eventId: ev.id }, modules);
   }
   return null;
@@ -620,14 +573,11 @@ export function glossary(modules) {
     .sort((a, b) => a.term.localeCompare(b.term, undefined, { sensitivity: 'base' }));
 }
 
-// The steps of a lesson; a lesson without prequestions starts reading.
-// A lesson with a film (v14b): the film replaces the reading. The films show
-// the worked example too, so a film lesson skips Voorbeeld (v16): Raden · Film
-// · Check. Without a film: Raden · Lezen · Voorbeeld · Check.
-// A text-first film (films/textfirst.js, 17 Nov) does not replace the reading:
-// the lesson keeps Lezen · Voorbeeld and offers the film inside the reading.
+// A lesson with a film (v14b): the film replaces the reading. The films show the worked example too, so a film lesson
+// skips Voorbeeld (v16): Raden · Film · Check. Without a film: Raden · Lezen · Voorbeeld · Check.
+// A text-first film (films/textfirst.js, 17 Nov) does not replace the reading: the lesson keeps Lezen · Voorbeeld and
+// offers the film inside the reading.
 export const filmIsMain = (lesson) => typeof lesson.film === 'string' && !TEXT_FIRST_FILMS.has(lesson.film.split('#')[0]);
-export const lessonPhases = (lesson) => [...((lesson.pre || []).length ? ['pre'] : []), ...(filmIsMain(lesson) ? ['film'] : ['teach', 'example']), 'quiz'];
 
 // v18 G1 (Q9 A): a lesson whose text-first film is replaced by pictures keeps the
 // film as a small link at the end of the reading, not as the button on the first
@@ -654,6 +604,14 @@ function seedHash(s) {
   return x;
 }
 const byHash = (seed) => (a, b) => seedHash(`${seed}|${a}`) - seedHash(`${seed}|${b}`);
+// The order the options are shown in. Not byHash: the wrong terms are picked by the lowest hash, so ordered by the
+// same hash the answer came last far too often.
+const scatter = (x) => {
+  let y = Math.imul(x ^ (x >>> 16), 0x85ebca6b);
+  y = Math.imul(y ^ (y >>> 13), 0xc2b2ae35);
+  return (y ^ (y >>> 16)) >>> 0;
+};
+const byScatter = (seed) => (a, b) => scatter(seedHash(`${seed}|${a}`)) - scatter(seedHash(`${seed}|${b}`));
 const namesTerm = (def, name) => new RegExp(`(?<![\\p{L}\\p{N}])${escapeRe(name)}(?![\\p{L}\\p{N}])`, 'iu').test(String(def));
 
 // One term question, or null when the definition gives the term away or there
@@ -669,7 +627,7 @@ function termQuestion(lesson, i, pool, ask) {
     .sort(byHash(id));
   const wrong = [...others(lesson.terms), ...others(pool || [])].slice(0, 3);
   if (wrong.length < 3) return null;
-  return { id, q: ask(String(x.def).trim()), options: [name, ...wrong].sort(byHash(id)), answer: name, why: `${name}: ${String(x.def).trim()}` };
+  return { id, q: ask(String(x.def).trim()), options: [name, ...wrong].sort(byScatter(id)), answer: name, why: `${name}: ${String(x.def).trim()}` };
 }
 
 export function lessonQuiz(lesson, { level = null, ask = (d) => d, pool = [], earlier = [], guesses = [] } = {}) {
@@ -812,36 +770,6 @@ export function courseSummary(state, subject, lang, today, modules = MODULES, wa
   return { tracks, due: dueNow(state, subject, lang, today, modules), strip, situations };
 }
 
-// The step indicator at the top of a lesson: Guess · Read · Example · Check.
-const STEP_OF = { pre: 'guess', teach: 'read', film: 'film', example: 'example', quiz: 'check' };
-export function lessonSteps(phases, current) {
-  const at = current === 'done' ? phases.length : phases.indexOf(current);
-  return phases.map((p, i) => ({ id: STEP_OF[p], state: i < at ? 'done' : i === at ? 'current' : 'todo' }));
-}
-
-// The guesses from the start of a lesson, each next to the right answer and
-// why: the gap between guess and answer is what makes the lesson stick.
-export function guessFeedback(lesson, guesses) {
-  return (lesson.pre || []).flatMap((q, i) => {
-    const g = guesses[i];
-    if (g == null) return [];
-    return [{ q: q.q, guess: valueText(q, g), answer: answerText(q), ok: judge(q, g), why: q.why }];
-  });
-}
-
-// One step back in a lesson: previous guess, read block, example or check.
-// Null when there is nothing before.
-export function lessonBack({ p, block, pre }, phases, lesson) {
-  const here = phases[p];
-  if (here === 'pre' && pre > 0) return { p, block: 0, pre: pre - 1 };
-  if (here === 'teach' && block > 0) return { p, block: block - 1, pre };
-  if (p === 0) return null;
-  const prev = phases[p - 1];
-  if (prev === 'teach') return { p: p - 1, block: lesson.teach.length - 1, pre };
-  if (prev === 'pre') return { p: p - 1, block: 0, pre: Math.max(0, (lesson.pre || []).length - 1) };
-  return { p: p - 1, block: 0, pre };
-}
-
 // "Use it this week": an if-then plan at the end of a lesson, and one
 // check-back on a working day at least two days later. No XP, no round.
 const PLAN_MAX = 160;
@@ -897,9 +825,12 @@ export function commitPlanDraft(state, today, id) {
   return addPlan({ ...state, ui }, d, today, id);
 }
 
+// His answer: the choice, and later the same choice with his line. Answer and line are one thing with one time, never his
+// line under the choice of another device. The time only goes up, also past an answer from a device whose clock is ahead,
+// so what he did last wins the sync (mergePlans). Nothing on screen reads that time.
 export function answerPlan(state, { subject, id, used, note }, now) {
   if (!PLAN_USED.includes(used) || !plansOf(state, subject).some((p) => p.id === id)) return state;
-  return withPlans(state, subject, (list) => list.map((p) => (p.id === id ? { ...p, outcome: { used, note: collapse(note, PLAN_MAX), ts: now } } : p)));
+  return withPlans(state, subject, (list) => list.map((p) => (p.id === id ? { ...p, outcome: { used, note: collapse(note, PLAN_MAX), ts: Math.max(now, p.outcome ? p.outcome.ts + 1 : 0) } } : p)));
 }
 
 // "Ask me later": two days on; the second time it expires, so it never nags a third time.

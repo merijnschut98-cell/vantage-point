@@ -91,9 +91,10 @@ test('moved functions are exported and storage re-exports the plan cleaners', ()
   assert.deepEqual(cleanPlans('x'), []);
 });
 
-test('joins.js is a leaf: its only import is ./micro.js', () => {
+test('joins.js is a leaf: it imports only ./micro.js and ./known.js, and known.js imports nothing', () => {
   const specs = [...src.matchAll(/(?:^|[\s;])(?:import|export)\s*(?:[^'"`;]*?\sfrom\s*)?['"]([^'"]+)['"]/g)].map((m) => m[1]);
-  assert.deepEqual(specs, ['./micro.js']);
+  assert.deepEqual(specs, ['./micro.js', './known.js']);
+  assert.equal(/^\s*(import|export)\b[^\n]*\bfrom\b/m.test(fs.readFileSync(new URL('../src/core/known.js', import.meta.url), 'utf8')), false);
   assert.equal(/\bimport\s*\(/.test(src), false);
   assert.equal(/\brequire\s*\(/.test(src), false);
 });

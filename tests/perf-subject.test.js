@@ -5,8 +5,8 @@ import assert from 'node:assert/strict';
 import { installFakeDom } from './fixtures/fakedom.js';
 installFakeDom();
 const { defaultState, load, save } = await import('../src/core/storage.js');
-const { shownSubjects, loadModule, lessonTotal, isComing, MODULES, FIELDS, SUBJECTS, TRACKS } = await import('../src/content/courses/index.js');
-const { homeSubject, startCards } = await import('../src/core/today.js');
+const { shownSubjects, loadModule, lessonTotal, isComing, MODULES, FIELDS, ALL_SUBJECTS: SUBJECTS, TRACKS } = await import('../src/content/courses/index.js');
+const { homeSubject, startNext } = await import('../src/core/today.js');
 const { subjectBar, shownTabs } = await import('../src/ui/subjectbar.js');
 const { tourModel } = await import('../src/core/tour.js');
 const { translator, STRINGS } = await import('../src/i18n.js');
@@ -19,24 +19,23 @@ const load1 = (s) => { const b = mem(); save(b, s); return load(b, modulesAt(1),
 const TODAY = BEFORE.today, NOW = BEFORE.now;
 
 test('Task 14: shown subjects come from course modules only', () => {
-  assert.deepEqual(SUBJECTS, ['eng', 'pm', 'speak', 'perf']);
+  assert.deepEqual(SUBJECTS, ['eng', 'pm', 'speak', 'perf', 'world']);
   assert.deepEqual(TRACKS.perf, ['direction', 'data', 'people']);
-  assert.deepEqual(shownSubjects(), ['eng', 'pm', 'speak', 'perf']);
+  assert.deepEqual(shownSubjects(), ['eng', 'pm', 'speak', 'perf', 'world']);
   assert.deepEqual(shownSubjects(modulesAt(1)), ['pm', 'perf']);
   assert.equal(homeSubject({ subject: 'perf' }), 'perf');
   assert.equal(homeSubject({ subject: 'perf' }, modulesAt(1)), 'perf');
   assert.equal(homeSubject({ subject: 'speak' }, modulesAt(1)), 'speak');
 });
 
-test('Task 14: start cards, tabs and tour show only what is shown', () => {
-  assert.deepEqual(startCards(defaultState(), TODAY, nl, 'nl', NOW).map((c) => c.subject), ['speak', 'eng', 'pm', 'perf']);
-  const four = startCards(load1(BEFORE.state), BEFORE.today, nl, 'nl', BEFORE.now, modulesAt(1));
-  assert.deepEqual(four.map((c) => c.subject), ['speak', 'pm', 'perf']);
-  assert.deepEqual(shownTabs().map(([id]) => id), ['speak', 'eng', 'pm', 'perf']);
+test('Task 14: the next lesson, tabs and tour show only what is shown', () => {
+  const four = startNext(load1(BEFORE.state), BEFORE.today, nl, 'nl', BEFORE.now, modulesAt(1));
+  assert.notEqual(four.subject, 'eng', 'a subject that is not shown is never the next step');
+  assert.deepEqual(shownTabs().map(([id]) => id), ['speak', 'eng', 'pm', 'perf', 'world']);
   assert.deepEqual(shownTabs(modulesAt(1)).map(([id]) => id), ['speak', 'pm', 'perf']);
   const bar = subjectBar({ t: translator('nl'), subject: 'pm', setSubject() {} });
-  assert.equal(Array.from(bar.querySelectorAll('.subject-tab')).length, 4);
-  assert.deepEqual(tourModel(null).map((s) => s.id), ['speak', 'eng', 'pm', 'perf']);
+  assert.equal(Array.from(bar.querySelectorAll('.subject-tab')).length, 5);
+  assert.deepEqual(tourModel(null).map((s) => s.id), ['speak', 'eng', 'pm', 'perf', 'world']);
   assert.deepEqual(tourModel(null, modulesAt(1)).map((s) => s.id), ['speak', 'eng', 'pm', 'perf']);
 });
 
@@ -102,5 +101,5 @@ test('Task 14: a perf lesson needs a pushback like a pm one', () => {
 
 test('Task 14: realweek and the guide treat perf as a course subject', () => {
   assert.match(src('src/ui/realweek.js'), /shownSubjects/);
-  assert.match(src('src/ui/flairui.js'), /subject === 'pm' \|\| subject === 'perf'/);
+  assert.match(src('src/ui/flairui.js'), /ALL_SUBJECTS\.includes\(subject\)/);
 });

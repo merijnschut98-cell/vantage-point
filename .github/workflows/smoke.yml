@@ -25,3 +25,6 @@ jobs:
           key: playwright-1.63.0-chromium
       - run: npx playwright install --with-deps chromium
       - run: E2E_SET=app node e2e/smoke.mjs
+      # the phone's back button; also when the steps above failed
+      - run: node e2e/back.mjs
+        if: success() || failure()

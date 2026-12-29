@@ -8,7 +8,7 @@ import { questsForDay, currentQuests, applyQuests } from '../src/core/quests.js'
 import { programmeWeek } from '../src/core/programme.js';
 import { todayPick } from '../src/core/today.js';
 import { isoWeekKey } from '../src/core/boss.js';
-import { pickableModules, addEvent, reflect, setShare } from '../src/core/realweek.js';
+import { pickableModules, addEvent, reflect, setShare, cleanEvents } from '../src/core/realweek.js';
 import { seededRng } from '../src/core/lesson.js';
 import nl from '../src/content/prompts.nl.js';
 
@@ -522,4 +522,17 @@ test('no single bad value anywhere in a row makes the merge throw or empties the
       if (path[0] !== 'xp') assert.equal(mergeStates(defaultState(), row).xp, full.xp, where);
     }
   }
+});
+
+test('a look back put right later wins over its first tap, on both devices and in either order', () => {
+  const base = { ...defaultState(), events: [{ id: 'a', type: 'client', date: '2026-11-01', text: 'x', reflection: null }] };
+  const at = (v, ts) => ({ ...base, events: reflect(base.events, 'a', v, ts) });
+  const first = at({ rating: 1, next: '', skills: [] }, 1000);
+  const then = at({ rating: 4, next: 'eerst vragen', skills: ['pause'] }, 2000);
+  for (const m of [mergeStates(first, then), mergeStates(then, first)]) assert.deepEqual(m.events, then.events);
+  // from an app that stores no moment yet: the one with a moment is the later one
+  const old = at({ rating: 2, next: 'oud', skills: [] });
+  assert.ok(!('ts' in old.events[0].reflection));
+  for (const m of [mergeStates(old, then), mergeStates(then, old)]) assert.deepEqual(m.events, then.events);
+  for (const bad of ['x', -1, 1e300]) assert.ok(!('ts' in cleanEvents([{ ...then.events[0], reflection: { ...then.events[0].reflection, ts: bad } }])[0].reflection));
 });

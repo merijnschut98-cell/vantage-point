@@ -8,6 +8,7 @@ import {
 } from '../figures/_kit/phone-core.mjs';
 import { finishFigure, SEARCH, phoneScript } from '../figures/_kit/phone.mjs';
 import { loadFigure, figureMessage, figureHeight } from '../src/ui/figure.js';
+import { hashesOf } from '../src/core/framecsp.js';
 
 test('isPhone: below 480 px only', () => {
   assert.equal(PHONE_MAX, 480);
@@ -139,6 +140,35 @@ test('loadFigure: fetched without the query (the service worker answers offline)
   const offline = {};
   assert.equal(await loadFigure(offline, 'a.html', async () => { throw new TypeError('Failed to fetch'); }), false);
   assert.equal('srcdoc' in offline, false);
+});
+
+const LISTED = '<script>ok()</script>';
+const UNLISTED = '<script>ok()</script><script>extra()</script>';
+async function underPolicy(answers, run) {
+  const hashes = (await hashesOf(LISTED)).map((x) => `'${x}'`).join(' ');
+  const before = globalThis.document;
+  globalThis.document = { querySelector: () => ({ getAttribute: () => `script-src 'self' ${hashes}` }) };
+  const seen = { fetches: 0, waited: [], writes: 0, shown: undefined };
+  const frame = { get srcdoc() { return seen.shown; }, set srcdoc(v) { seen.writes += 1; seen.shown = v; } };
+  const fetchFn = async () => { const body = answers[seen.fetches]; seen.fetches += 1; return { ok: true, text: async () => body }; };
+  const wait = async (ms) => { seen.waited.push(ms); };
+  try { return { result: await run(frame, fetchFn, wait), seen, frame }; } finally { globalThis.document = before; }
+}
+
+test('loadFigure: a page out of step is fetched once more and then shown', async () => {
+  const { result, seen, frame } = await underPolicy([UNLISTED, LISTED], (f, fetchFn, wait) => loadFigure(f, 'a.html?theme=dark', fetchFn, wait));
+  assert.equal(result, true);
+  assert.equal(seen.shown, LISTED);
+  assert.equal(frame.name, '?theme=dark');
+  assert.deepEqual(seen.waited, [1500]);
+  assert.equal(seen.fetches, 2);
+});
+
+test('loadFigure: a page still out of step is never put in the frame', async () => {
+  const { result, seen } = await underPolicy([UNLISTED, UNLISTED], (f, fetchFn, wait) => loadFigure(f, 'a.html', fetchFn, wait));
+  assert.equal(result, false);
+  assert.equal(seen.writes, 0);
+  assert.equal(seen.fetches, 2);
 });
 
 test('figureMessage: only well-formed messages from its own frame', () => {

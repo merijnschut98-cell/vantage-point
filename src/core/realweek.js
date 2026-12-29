@@ -54,7 +54,7 @@ export const needsReflection = (events, today) => (events || []).filter((e) => e
 
 // Events from another device (sync) are untrusted: kept by shape, every string capped. A field this version
 // does not know survives when it is a plain value, so what a newer version adds is not lost.
-// The shape of `reflection` is exact: unknown fields inside it are dropped (as are objects and lists on the event),
+// The shape of `reflection` is exact (ts: when it was said): unknown fields inside it are dropped (as are objects and lists on the event),
 // so a newer version that adds data there must widen this cleaner first.
 const EVENTS_CAP = 200;
 const ID_MAX = 40;
@@ -64,9 +64,10 @@ const isPlain = (v) => v === null || typeof v === 'boolean' || typeof v === 'str
 const cut = (v, max) => (typeof v === 'string' ? v.slice(0, max) : v);
 const rate = (v) => Math.min(5, Math.max(1, Math.round((typeof v === 'number' || typeof v === 'string' ? Number(v) : 0) || 3)));
 
+const isTime = (v) => typeof v === 'number' && v >= 0 && v <= 8.64e15;
 function cleanReflection(v) {
   if (!isRecord(v)) return null;
-  return { rating: rate(v.rating), next: typeof v.next === 'string' ? v.next.slice(0, NOTE_MAX) : '', skills: Array.isArray(v.skills) ? [...new Set(v.skills.filter((s) => SKILLS.includes(s)))] : [] };
+  return { rating: rate(v.rating), next: typeof v.next === 'string' ? v.next.slice(0, NOTE_MAX) : '', skills: Array.isArray(v.skills) ? [...new Set(v.skills.filter((s) => SKILLS.includes(s)))] : [], ...(isTime(v.ts) ? { ts: v.ts } : {}) };
 }
 
 function cleanEvent(e) {
@@ -98,10 +99,19 @@ export const SKILLS = ['frame', 'followUp', 'pressure', 'pause', 'other'];
 export const SKILL_DRILL = { frame: 'frame', followUp: 'followUp', pressure: 'pressure', pause: 'pause' };
 const DAY = 86400000;
 
-export function reflect(events, id, { rating, next, skills }) {
+// now: when he said it. It is stored at the tap and can be put right after that, so the sync has to know which came
+// last (laterReflection); without it the first tap on one device would win from the correction on the other.
+export function reflect(events, id, { rating, next, skills }, now = null) {
   const r = Math.min(5, Math.max(1, Math.round(Number(rating) || 3)));
   const sk = [...new Set((Array.isArray(skills) ? skills : []).filter((s) => SKILLS.includes(s)))];
-  return events.map((e) => (e.id === id ? { ...e, reflection: { rating: r, next: clean(next, NOTE_MAX), skills: sk } } : e));
+  return events.map((e) => (e.id === id ? { ...e, reflection: { rating: r, next: clean(next, NOTE_MAX), skills: sk, ...(isTime(now) ? { ts: now } : {}) } } : e));
+}
+// The same event on two devices: the one with a look back, and of two the later one. A tie keeps a.
+const saidAt = (e) => (isTime(e.reflection.ts) ? e.reflection.ts : -1);
+export function laterReflection(a, b) {
+  if (!b.reflection) return a;
+  if (!a.reflection) return b;
+  return saidAt(b) > saidAt(a) ? { ...a, reflection: b.reflection } : a;
 }
 
 // Last 7 days: rounds of the matching drill vs real events where he used the

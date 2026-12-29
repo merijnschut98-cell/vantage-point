@@ -4,7 +4,7 @@
   "description": "Builds src/vendor/*.js. A build tool only: nothing here is a runtime dependency.",
   "devDependencies": {
     "@anthropic-ai/sdk": "0.133.0",
-    "@supabase/supabase-js": "2.45.4",
+    "@supabase/supabase-js": "2.119.2",
     "esbuild": "0.28.2"
   }
 }

@@ -60,7 +60,7 @@ const textOf = ({ id, pictures = [], parts = [], ...lesson }) => {
   const walk = (v) => { if (typeof v === 'string') out.push(v); else if (Array.isArray(v)) v.forEach(walk); else if (v && typeof v === 'object') Object.values(v).forEach(walk); };
   walk(lesson);
   walk(pictures.map(({ id: _pid, ...p }) => p)); // a picture id is a key, not shown text
-  walk(parts.map(({ pictures: pp = [], ...p }) => [p, pp.map(({ id: _pid, ...q }) => q)])); // a split lesson keeps its pictures in its parts
+  walk(parts.map(({ pictures: pp = [], model: _card, ...p }) => [p, pp.map(({ id: _pid, ...q }) => q)])); // a split lesson keeps its pictures in its parts; a model card id is a key too
   return out;
 };
 

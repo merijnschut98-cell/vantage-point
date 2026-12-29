@@ -72,7 +72,8 @@ async function framed() {
   const host = document.createElement('div');
   const wrap = figureFrame(app, 'x', 2);
   host.append(wrap);
-  for (let i = 0; i < 5; i++) await Promise.resolve();
+  // the first figure also loads the page check (a dynamic import), which takes more than microtasks
+  for (let i = 0; i < 100 && !wrap.querySelector('iframe'); i++) await new Promise((r) => setImmediate(r));
   const frame = wrap.querySelector('iframe');
   assert.ok(frame, 'the frame is in once the page is there');
   return { host, wrap, frame, added };
@@ -125,9 +126,7 @@ test('F11: the progress tiles go 2 by 2 under 400 px', () => {
   assert.equal(val(m[1], '.screen.progress .stats', 'grid-template-columns'), '1fr 1fr');
 });
 
-test('the step and part jumps reach 44 px', () => {
-  assert.equal(val(CSS, '.step-jump', 'min-height'), '44px');
-  assert.equal(val(BLOCK, '.step-done', 'padding-block'), '0', 'the done step has no padding of its own: the button fills it');
+test('the jumps in the bar reach 44 px', () => {
   // the part bar keeps its thin segments: the button grows a hit area, 32 px plus 6 px above and below (44 px)
   assert.equal(val(BLOCK, '.part-jump', 'min-height'), '32px');
   assert.equal(val(BLOCK, '.part-jump', 'position'), 'relative');

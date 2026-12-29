@@ -83,8 +83,10 @@ Claude renders films in its cloud container and sends them as `films-out.zip` (f
 Windows (PowerShell):
 
 ```
-Get-ChildItem films-out -Recurse -Filter *.mp4 | ForEach-Object { npx wrangler r2 object put "vantage-films/$($_.Directory.Name)/$($_.Name)" --file $_.FullName --content-type video/mp4 --remote }
+if (Test-Path .\films-out) { Get-ChildItem -LiteralPath .\films-out -Recurse -Filter *.mp4 | ForEach-Object { npx wrangler r2 object put "vantage-films/$($_.Directory.Name)/$($_.Name)" --file $_.FullName --content-type video/mp4 --remote } } else { "films-out is not in this folder: nothing done" }
 ```
+
+The check on `films-out` stays in: without it, PowerShell in the wrong folder searches every subfolder (24 Dec: it went through his whole user folder). The bucket is public.
 
 Mac or Linux:
 

@@ -29,7 +29,8 @@ try {
     await page.waitForFunction(() => window.__app);
     for (const id of MODULES) {
       await page.evaluate((m) => window.__app.go('module', { subject: 'pm', moduleId: m }), id);
-      await page.locator('.module-screen-title').waitFor();
+      await page.locator('.module-about .ch-head').click();
+      await page.locator('.module-phase').waitFor({ timeout: 2000 }).catch(() => {});
       const m = await page.evaluate(() => {
         const pill = document.querySelector('.module-phase');
         const head = document.querySelector('.module-head').getBoundingClientRect();

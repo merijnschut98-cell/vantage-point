@@ -158,51 +158,22 @@ test('loadOpeners: the subject file loads and gives the shipped shape; an unknow
 const { installFakeDom } = await import('./fixtures/fakedom.js');
 installFakeDom();
 const { translator } = await import('../src/i18n.js');
-const { openerCard, openerInline } = await import('../src/ui/opener.js');
-const { topicPath, pathModel } = await import('../src/ui/pathmap.js');
+const { openerCard } = await import('../src/ui/opener.js');
 const appFor = (state, lang = 'nl') => ({ t: translator(lang), lang, state, today: () => '2026-11-02' });
-const wrap = (nodes) => { const d = document.createElement('div'); nodes.forEach((n) => d.append(n)); return d; };
+const wrap = (node) => { const d = document.createElement('div'); d.append(node); return d; };
 
-test('openerCard: Ken says the text, one filled button; with the guide off the card stays without him', () => {
-  let began = 0;
-  const on = wrap(openerCard(appFor(defaultState()), { subject: 'pm', level: 2, text: 'Tekst twee.', onBegin: () => { began += 1; } }));
+test('openerCard: Ken says the text and there is no button on it; with the guide off the card stays without him', () => {
+  const on = wrap(openerCard(appFor(defaultState()), { subject: 'pm', level: 2, text: 'Tekst twee.' }));
   assert.equal(on.querySelectorAll('img.guide').length, 1, 'one Ken');
   assert.equal(on.querySelectorAll('.bubble').length, 1, 'one bubble');
   assert.equal(on.querySelector('.guide-say').textContent, 'Tekst twee.');
   assert.equal(on.querySelector('.opener-title').textContent, 'Wat verandert op Werkkennis');
-  assert.equal(on.querySelectorAll('.btn-primary').length, 1);
-  assert.equal(on.querySelector('.btn-primary').textContent, 'Begin', 'nl: Begin');
-  on.querySelector('.btn-primary').click();
-  assert.equal(began, 1);
-  const off = wrap(openerCard(appFor({ ...defaultState(), settings: { ...defaultState().settings, guide: false } }, 'en'), { subject: 'pm', level: 4, text: 'Text four.', onBegin: () => {} }));
+  assert.equal(on.querySelectorAll('button').length, 0, 'the deck around it has the arrow');
+  const off = wrap(openerCard(appFor({ ...defaultState(), settings: { ...defaultState().settings, guide: false } }, 'en'), { subject: 'pm', level: 4, text: 'Text four.' }));
   assert.equal(off.querySelector('.guide'), null);
   assert.equal(off.querySelector('.guide-say'), null);
   assert.equal(off.querySelector('.opener-text').textContent, 'Text four.');
   assert.equal(off.querySelector('.opener-title').textContent, 'What changes at Expert');
-  assert.equal(off.querySelector('.btn-primary').textContent, 'Start', 'en: Start');
 });
 
-test('openerInline has no Ken, a heading and a close button', () => {
-  let closed = 0;
-  const { el } = openerInline(translator('en'), { level: 3, text: 'Text three.', onClose: () => { closed += 1; } });
-  assert.equal(el.querySelector('.guide'), null);
-  assert.equal(el.querySelector('.opener-text').textContent, 'Text three.');
-  el.querySelector('.opener-close').click();
-  assert.equal(closed, 1);
-});
 
-test('topicPath: an info button on levels 2 to 4 only, named "What changes at <level>", and it does not open the lesson', () => {
-  const meta = MODULES.find((m) => m.id === 'eng.flow');
-  const all = { ...defaultState(), courses: { ...defaultState().courses, eng: { ...defaultState().courses.eng, lessons: Object.fromEntries(meta.topics[0].levels.map((id, i) => [id, { passed: 10 + i }])) } } };
-  const m = pathModel(all, meta, 'nl');
-  const opened = []; const info = [];
-  const el = topicPath(translator('nl'), 'Takt', m.topics[0], (id) => opened.push(id), (level) => info.push(level));
-  const btns = [...el.querySelectorAll('button.path-info')];
-  // The topic is in the name: every topic has the same three buttons.
-  assert.deepEqual([...btns].map((b) => b.getAttribute('aria-label')), ['Wat verandert op Werkkennis (Takt)', 'Wat verandert op Gevorderd (Takt)', 'Wat verandert op Expert (Takt)']);
-  btns[1].click();
-  assert.deepEqual(info, [3]);
-  assert.deepEqual(opened, []);
-  assert.equal(topicPath(translator('en'), 'Takt', m.topics[0], () => {}, () => {}).querySelectorAll('button.path-info')[0].getAttribute('aria-label'), 'What changes at Working knowledge (Takt)');
-  assert.equal(topicPath(translator('nl'), 'Takt', m.topics[0], () => {}).querySelectorAll('button.path-info').length, 0, 'no handler: no buttons');
-});

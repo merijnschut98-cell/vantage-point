@@ -29,22 +29,20 @@ try {
     await page.waitForFunction(() => window.__app);
     for (const [subject, id] of CASES) {
       await page.evaluate(([s, m]) => window.__app.go('module', { subject: s, moduleId: m }), [subject, id]);
-      await page.locator('.module-screen-title').waitFor();
+      await page.locator('.module-about .ch-head').click();
       const film = id === 'eng.machining';
       if (!film) await page.locator('.module-intro-start').waitFor({ state: 'attached', timeout: 5000 });
       const m = await page.evaluate(() => ({
         paras: document.querySelectorAll('.module-intro-p').length,
         film: !!document.querySelector('.module-intro:not(.module-intro-text)'),
         over: document.documentElement.scrollWidth - innerWidth,
-        // UI phase 5 (F8): one paragraph open, the rest behind "Read more"; the continue button right under the intro and on the first screen
-        fold: (() => { const d = document.querySelector('.intro-more'); const ps = [...document.querySelectorAll('.module-intro-p')]; return d ? { closed: !d.open, firstShown: ps[0].getBoundingClientRect().height > 0, restHidden: ps.slice(1).every((p) => !p.checkVisibility()) } : null; })(),
-        cont: (() => { const c = document.querySelector('.module-continue'); const t = document.querySelector('.module-screen .topics'); return c ? { bottom: c.getBoundingClientRect().bottom, beforeTopics: !!(c.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING) } : null; })(),
+        // the card of the next lesson above the chapters and on the first screen
+        next: (() => { const c = document.querySelector('.module-next'); const t = document.querySelector('.module-screen .topics'); return c && c.getBoundingClientRect().bottom <= 800 && !!(c.compareDocumentPosition(t) & Node.DOCUMENT_POSITION_FOLLOWING); })(),
       }));
       const tag = `${id} ${lang} ${width}`;
       if (film) { if (m.paras) problems.push(`${tag}: text paragraphs on a film module`); if (!m.film) problems.push(`${tag}: kept film not shown`); }
       else if (m.paras !== 3) problems.push(`${tag}: ${m.paras} paragraphs, want 3`);
-      if (!film && !(m.fold && m.fold.closed && m.fold.firstShown && m.fold.restHidden)) problems.push(`${tag}: the intro does not fold after its first paragraph: ${JSON.stringify(m.fold)}`);
-      if (!film && !(m.cont && m.cont.beforeTopics && m.cont.bottom <= 800)) problems.push(`${tag}: the continue button is not up under the intro: ${JSON.stringify(m.cont)}`);
+      if (!m.next) problems.push(`${tag}: the next lesson is not on the first screen above the chapters`);
       if (m.over > 0) problems.push(`${tag}: sideways scroll ${m.over}px`);
       if (width === 320 && id === 'eng.flow') await page.screenshot({ path: `${out}/${id}-${lang}-${width}.png` });
     }
@@ -70,7 +68,7 @@ try {
     await page.goto(server.base);
     await page.waitForFunction(() => window.__app);
     await page.evaluate(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.flow' }));
-    await page.locator('.module-screen-title').waitFor();
+    await page.locator('.module-about .ch-head').click();
     await page.waitForTimeout(600);
     const failed = await page.evaluate(() => ({ blurb: !!document.querySelector('.module-intro-text .module-blurb-text'), start: !!document.querySelector('.module-intro-start') }));
     if (!failed.blurb || failed.start) problems.push(`failed load: blurb ${failed.blurb}, start line ${failed.start}`);
@@ -79,7 +77,7 @@ try {
     await page.goto(server.base);
     await page.waitForFunction(() => window.__app);
     await page.evaluate(() => window.__app.go('module', { subject: 'pm', moduleId: 'pm.plan' }));
-    await page.locator('.module-screen-title').waitFor();
+    await page.locator('.module-about .ch-head').click();
     await page.evaluate(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.machining' }));
     await page.waitForTimeout(1500);
     const raced = await page.evaluate(() => ({ title: document.querySelector('.module-screen-title').textContent, paras: document.querySelectorAll('.module-intro-p').length }));
