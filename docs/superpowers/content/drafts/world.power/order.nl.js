@@ -61,7 +61,7 @@ export default {
           id: 'limits',
           title: 'Wat ze niet zijn',
           teach: [
-            'De VN is geen wereldregering. Ze is gebouwd op gelijke, soevereine staten en mengt zich in beginsel niet in binnenlandse zaken.\n\nEen eigen leger heeft ze niet. Blauwhelmen, de vredessoldaten van de VN, komen uit de legers van lidstaten. Ze gaan pas op pad als de Veiligheidsraad dat heeft besloten.',
+            'De VN is geen wereldregering. Ze is gebouwd op gelijke, soevereine staten en mengt zich in beginsel niet in binnenlandse zaken.\n\nEen eigen leger heeft ze niet. Blauwhelmen, de vredessoldaten van de VN, komen uit de legers van lidstaten. In de regel besluit de Veiligheidsraad of ze op pad gaan.',
           ],
           why: ['“Waarom doet de VN niets?” is vaak de vraag: welke lidstaten willen iets doen, en hebben ze dat besloten?'],
           simpler: ['De VN lijkt meer op een vereniging dan op een overheid: zonder geld, mensen en medewerking van de leden kan ze weinig beginnen.'],
@@ -112,9 +112,9 @@ export default {
         {
           q: 'Aan tafel zegt iemand: “Laat de VN er een leger heen sturen.” Stel dat de Veiligheidsraad dat besluit. Waar komen de soldaten dan vandaan?',
           hint: 'Heeft de VN zelf mensen in dienst om te vechten?',
-          options: ['Uit een eigen VN-leger dat klaarstaat bij New York', 'Uit de legers van lidstaten die soldaten uitlenen', 'Uit de NAVO, die optreedt als het leger van de VN', 'Uit de vijftien landen die in de Veiligheidsraad zitten'],
+          options: ['Uit een vaste VN-macht die de Raad kan inzetten', 'Uit de legers van lidstaten die soldaten uitlenen', 'Uit de NAVO, die voor de VN het vechtwerk doet', 'Uit de landen die in de Raad voor het besluit stemden'],
           answer: 'Uit de legers van lidstaten die soldaten uitlenen',
-          why: 'De VN heeft geen eigen leger. Blauwhelmen komen uit de legers van lidstaten. Die hoeven niet in de Veiligheidsraad te zitten.',
+          why: 'De VN heeft geen eigen leger. Blauwhelmen komen uit de legers van lidstaten. Ook landen die niet in de Veiligheidsraad zitten, kunnen soldaten leveren.',
         },
       ],
       practice: [

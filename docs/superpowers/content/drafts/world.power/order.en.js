@@ -61,7 +61,7 @@ export default {
           id: 'limits',
           title: 'What they are not',
           teach: [
-            'The UN is not a world government. It is built on equal, sovereign states and in principle does not step into their domestic affairs.\n\nIt has no army of its own. Blue Helmets, the UN’s peacekeepers, come from the armies of member states. They only go once the Security Council has decided on it.',
+            'The UN is not a world government. It is built on equal, sovereign states and in principle does not step into their domestic affairs.\n\nIt has no army of its own. Blue Helmets, the UN’s peacekeepers, come from the armies of member states. As a rule the Security Council decides whether they go.',
           ],
           why: ['“Why does the UN do nothing?” often means: which member states want to act, and have they decided to?'],
           simpler: ['The UN is more like a club than a government: without money, people and cooperation from its members it can do very little.'],
@@ -112,9 +112,9 @@ export default {
         {
           q: 'At the table someone says: “Let the UN send an army in.” Suppose the Security Council decides to do that. Where do the soldiers come from?',
           hint: 'Does the UN employ its own fighting force?',
-          options: ['From a UN army that stands ready near New York', 'From the armies of member states that lend soldiers', 'From NATO, which acts as the army of the UN', 'From the fifteen countries that sit on the Security Council'],
+          options: ['From a standing UN force that the Council can use', 'From the armies of member states that lend soldiers', 'From NATO, which does the fighting for the UN', 'From the countries that voted for it in the Council'],
           answer: 'From the armies of member states that lend soldiers',
-          why: 'The UN has no army of its own. Blue Helmets come from the armies of member states. Those states do not have to sit on the Security Council.',
+          why: 'The UN has no army of its own. Blue Helmets come from the armies of member states. Countries that do not sit on the Security Council can provide soldiers too.',
         },
       ],
       practice: [
