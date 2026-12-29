@@ -1,14 +1,8 @@
 // The drawings of world.power, first half: The Hague and the EU. The second half (forms of government, votes, war and the
 // news) is in modelpower2.js. Same pencil and rules as modelshapes.js: data in, plain nodes out. No flags, no faces.
-import { need, r1, el, path, line, rect, arrow, wrap, text } from './modeldraw.js';
+import { need, path, line, rect, arrow, text, dot, person, down } from './modeldraw.js';
 
-export const S = { font: 13 };
-export const dot = (cx, cy, r, cls) => el('circle', { class: cls, cx: r1(cx), cy: r1(cy), r });
-// A person without a face: a head and shoulders.
-export const person = (x, y, cls = 'mc-head-m') => [dot(x, y - 8, 5, cls), path(`M${x - 9} ${y + 10}q0 -13 9 -13t9 13Z`, cls)];
-// A tick as a filled shape, light on a filled seat or block.
-export const tick = (x, y) => path(`M${x - 9} ${y}l3 -3l4 4l9 -10l3 3l-12 13Z`, 'mc-head-bone');
-export const down = (x, y1, y2, cls = 'mc-arc', head = 'mc-head') => [line(x, y1, x, y2 - 7, cls), arrow(x, y2, 0, 1, head, 10)];
+const S = { font: 13 };
 const paper = (x, y, w, h, rows) => [rect(x, y, w, h, 'mc-gap', 3), rect(x, y, w, h, 'mc-frame', 3), ...rows.map((n, i) => line(x + 6, y + 9 + i * 8, x + 6 + (w - 12) * n, y + 9 + i * 8, 'mc-rule'))];
 
 // The seats of a parliament as a half circle, the coalition in colour, between the voters and the cabinet.
@@ -130,7 +124,7 @@ export function pwwindow(m, L) {
 }
 
 // Three rings: who is in the Union, who pays with the euro, who has no passport control. The euro ring lies in the Union.
-export const RINGS = { eu: [112, 150, 108], euro: [92, 128, 72], schengen: [196, 196, 100] };
+const RINGS = { eu: [112, 150, 108], euro: [92, 128, 72], schengen: [196, 196, 100] };
 export function pwcircles(m, L) {
   const inside = (p, [x, y, r]) => Math.hypot(p[0] - x, p[1] - y) - r;
   const out = [];

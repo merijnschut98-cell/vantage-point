@@ -267,7 +267,7 @@ export default {
       id: "b26",
       topic: "machine",
       level: 2,
-      source: { lesson: "eng.safety.machinerisk", quote: "De minimale afstand tussen een beveiliging en het gevaarlijke punt, volgens ISO 13855: S = K × T + C." },
+      source: { lesson: "eng.safety.machinerisk", quote: "De minimale afstand tussen een beveiliging en het gevaarlijke punt, volgens ISO 13855 (uitgave 2010): S = K × T + C." },
       kind: "order",
       q: "Een lichtscherm stopt een pers zodra je hand erdoor gaat. Het moet zo ver weg staan dat de pers op tijd stilstaat. Door een nieuwe rem stopt de pers nu sneller. Mag het scherm dichterbij? Zet de stappen op volgorde.",
       items: ["Meten hoelang de pers nu nodig heeft om te stoppen","Met die tijd de kleinste veilige afstand berekenen","Het scherm verplaatsen, niet dichterbij dan die afstand","Met een teststaaf controleren of de pers op tijd stopt"],

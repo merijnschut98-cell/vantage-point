@@ -36,6 +36,7 @@ export default {
         {
           id: 'meaning',
           title: 'Wat het voor de ander betekent',
+          model: { id: 'speak.words.core.meaning', after: 0 },
           teach: [
             'Zet achter je punt wat het voor deze luisteraar betekent: “De omsteltijd is gehalveerd, dus je kunt vrijdag een extra order inplannen.”\n\nZo kort mogelijk is niet het doel: aan drie woorden zonder gevolg heeft niemand iets. “Conclusie eerst” ken je misschien al uit Projecten, uit de les “Communiceren met stakeholders”. Hier oefen je het hardop.',
           ],
@@ -198,6 +199,7 @@ export default {
         {
           id: 'shape',
           title: 'Kernzin, drie punten, stop',
+          model: { id: 'speak.words.trim.shape', after: 0 },
           teach: [
             'Een update is niet meer dan je kernzin, dan hooguit drie punten die hem onderbouwen of die iemand vandaag raken, en dan stoppen.\n\nDrie is een vuistregel uit de praktijk, geen wetenschap. De winst zit in het kiezen. Moet je van vijf punten naar drie, dan beslis jij wat telt en niet je luisteraar.',
           ],
@@ -209,6 +211,7 @@ export default {
         {
           id: 'cut',
           title: 'Aanloop, herhaling, voorgeschiedenis',
+          model: { id: 'speak.words.trim.cut', after: 0 },
           teach: [
             'Drie dingen kunnen bijna altijd weg. De aanloop: “Ja, dus, even over gisteren...” De herhaling: hetzelfde nog een keer in andere woorden. De voorgeschiedenis: wat je allemaal deed voor je iets vond.\n\nLet op: korter is niet vanzelf beter; wij vonden geen goed onderzoek dat dat laat zien. Een reden die de ander nodig heeft om te geloven of te beslissen, blijft staan.',
           ],
@@ -394,6 +397,7 @@ export default {
         {
           id: 'keep',
           title: 'Drie dingen blijven staan',
+          model: { id: 'speak.words.leaveout.keep', after: 0 },
           teach: [
             'Hoe kort ook, drie dingen schrap je niet. Gevaar: kan iemand gewond raken, dan zeg je dat als losse zin, meteen, ook tegen de leidinggevende op de vloer.\n\nOok je besluitvraag blijft: wat je van de ander nodig hebt. Net als je voorbehoud bij cijfers: “Dit is op zes metingen.” Dat rijtje van drie komt uit de praktijk, niet uit onderzoek.',
           ],
@@ -581,6 +585,7 @@ export default {
         {
           id: 'name',
           title: 'Zeg wat je weglaat',
+          model: { id: 'speak.words.nuance.name', after: 0 },
           teach: [
             'Je hoeft niet alles te vertellen om eerlijk te zijn. Zeg in drie korte stukken wat je nu niet vertelt, waarom niet, en wanneer de ander het hoort. Dat noemen we hier open weglaten.\n\n“Bij de avonddienst speelt nog iets. Ik wil het eerst met hen nalopen. Donderdag hoort u het.” Wat iemand je in vertrouwen zei, geef je niet door zonder te vragen.',
           ],
@@ -951,6 +956,7 @@ export default {
         {
           id: 'question',
           title: 'Wie, wat, wanneer',
+          model: { id: 'speak.words.ask.question', after: 0 },
           teach: [
             'Een verzoek in één zin lukt als er drie dingen in zitten: wie, wat en wanneer.\n\n“Kunnen we eens naar de storingslijst kijken?” klinkt vriendelijk, maar niemand hoeft iets te doen. “Karin, vul jij de storingslijst van lijn 2 voor donderdag twaalf uur aan?” is net zo vriendelijk, en nu kan Karin ja of nee zeggen. Bij allebei weet je of de lijst er donderdag ligt.',
           ],
@@ -962,6 +968,7 @@ export default {
         {
           id: 'refuse',
           title: 'Een nee dat je hoort',
+          model: { id: 'speak.words.ask.refuse', after: 0 },
           teach: [
             'Ook een hoorbaar nee past in één zin: iets vriendelijks dat waar is, een duidelijk niet, en hooguit één reden. “Leuk dat je mij vraagt, maar ik doe dit niet, want vrijdag moet mijn rapport af.”\n\n“Dat wordt lastig” is voor jou een nee en voor de ander een misschien.\n\nWaarom één reden genoeg is en hoe je iets anders aanbiedt, staat in Projecten, in de les “Nee zeggen en een ruil aanbieden”.',
           ],
@@ -1134,6 +1141,7 @@ export default {
         {
           id: 'repeat',
           title: 'Erken, herhaal, stop',
+          model: { id: 'speak.words.hold.repeat', after: 0 },
           teach: [
             'Iemand dringt aan. Dan doe je drie dingen. Je erkent één ding dat hij zegt: “Ik hoor dat je ermee zit.” Je herhaalt je grens in andere woorden: “Deze maand komt er bij mij niets bij.” En je stopt.\n\nErkennen is niet hetzelfde als toegeven. Je laat merken dat het is aangekomen.\n\nGeef geen nieuwe reden. En let op je toon: die blijft net zo vriendelijk als de eerste keer. Dit is ervaring uit de praktijk, geen getest recept.',
           ],
@@ -1148,6 +1156,7 @@ export default {
         {
           id: 'choose',
           title: 'Blijven, ruilen of aanpassen',
+          model: { id: 'speak.words.hold.choose', after: 0 },
           teach: [
             'Blijven staan is niet altijd goed. Vraag jezelf af: hoor ik iets nieuws, of hetzelfde met meer druk?\n\nHetzelfde met meer druk, zoals een compliment, “toe nou” of “iedereen doet het”: blijf staan.\nEr kan iets anders weg of schuiven: ruil.\nEr komt een nieuw feit bij waardoor je reden of je plan niet meer klopt: pas je antwoord aan.\n\nHoe je een ruil opbouwt, staat in Projecten, in de les “Nee zeggen en een ruil aanbieden”. Hier gaat het om de keuze.',
           ],
@@ -1319,6 +1328,7 @@ export default {
         {
           id: 'friend',
           title: 'Je vriend op de bank',
+          model: { id: 'speak.words.rank.friend', after: 0 },
           teach: [
             'Je vriend hoort twee mensen tegelijk: de captain en zijn maat. De boodschap is voor hem even duidelijk als voor ieder ander. De rest pas je aan: de plek, de tijd die je neemt, hoe je hem aanspreekt.\n\nDus voor zondag, onder vier ogen, en met het besluit in je eerste zin: “Bas, je begint zondag op de bank. Ik wilde dat je het van mij hoorde.”\n\nVraagt hij waarom? Geef dan één eerlijke reden. En begin niet met tien minuten over iets anders: hij merkt het toch.',
           ],
@@ -1515,6 +1525,7 @@ export default {
         {
           id: 'kinds',
           title: 'Vier soorten',
+          model: { id: 'speak.words.spot.kinds', after: 0 },
           teach: [
             'Vier soorten om te herkennen:\n\n- Voorbehoud: ‘misschien’, ‘volgens mij’, ‘eigenlijk’.\n- Kleinmaker: ‘even’, ‘een beetje’, ‘een ideetje’.\n- Aanhangvraag: ‘toch?’ of ‘of niet?’ achter je eigen punt.\n- Onnodige sorry: excuses terwijl je niets verkeerd deed.\n\nNiet elk geval stoort. Het gaat erom of je boodschap er kleiner van wordt.',
           ],
@@ -1777,6 +1788,7 @@ export default {
         {
           id: 'once',
           title: 'Eén keer, met reden',
+          model: { id: 'speak.words.fair.once', after: 0 },
           teach: [
             'Zeg je voorbehoud één keer, op de plek van de twijfel, met ernaast wat je wel weet.\n\nGestapeld: ‘Ik denk dat het misschien een beetje aan de aanvoer ligt?’ Gericht: ‘Dinsdag wachtte de lijn twee uur op materiaal. Of dat vaker zo is, weet ik nog niet.’\n\nIn elf studies over voorspellingen scoorde een adviseur die zei dat hij het niet zeker wist lager. Gaf hij een bereik of een kans, dan rekenden mensen hem dat niet aan (Gaertig en Simmons, 2018).',
           ],
@@ -1915,6 +1927,7 @@ export default {
         {
           id: 'build',
           title: 'Bereik, voorwaarde, moment',
+          model: { id: 'speak.words.range.build', after: 0 },
           teach: [
             'Zeg in één keer drie dingen:\n\n1. Het bereik: ‘tussen 20 en 35 duizend per jaar’.\n2. Waar het van afhangt: ‘of de nachtploeg de volgorde ook gebruikt’.\n3. Wat je beeld verandert: ‘na drie weken meten in de nacht kan ik het smaller maken’.\n\nDit is praktijk, geen bewezen formule.',
           ],
@@ -2051,6 +2064,7 @@ export default {
         {
           id: 'two',
           title: 'Twee zinnen',
+          model: { id: 'speak.words.differ.two', after: 0 },
           teach: [
             'Oneens zijn past in twee zinnen. Eerst wat je van de ander begreep of met hem deelt. Dan jouw kijk, met één reden.\n\n“Ja, maar” doet het eerste in één woord en haalt het meteen weer weg: de ander hoort vooral wat na ‘maar’ komt. Dit is vakwijsheid.\n\nMaak er dus twee losse zinnen van, met een korte stilte ertussen.\n\nIn een kort nee kan ‘maar’ prima. Hier wil je dat de ander met je verder praat.',
           ],
@@ -2261,6 +2275,7 @@ export default {
         {
           id: 'rest',
           title: 'Effect en verzoek',
+          model: { id: 'speak.words.feedback.rest', after: 0 },
           teach: [
             'Het effect is iets wat jij zag gebeuren of zelf merkte, niet wat ‘iedereen’ ervan vindt. Het verzoek is één ding, met een moment erbij.\n\nWarmte mag, als het waar is en over hem gaat: “Je uitleg over lijn 2 hielp de nieuwe operator vorige week echt.” Gebruik zo’n zin niet als verpakking. Zeg hem omdat je hem meent.',
           ],
@@ -2433,6 +2448,7 @@ export default {
         {
           id: 'choose',
           title: 'Kies per persoon en moment',
+          model: { id: 'speak.words.askortell.choose', after: 0 },
           teach: [
             'Vragen of zeggen kies je per persoon en per moment.\n\nVraag als de ander iets weet wat jij niet weet, als hij het zelf moet leren kunnen, en als er tijd is. Zeg het als jij een feit hebt dat hij mist, als de tijd krap is, of als hij om je mening vraagt. Kan iemand zich bezeren, dan zeg je het meteen.\n\nWelke stijl bij wie past, staat in Projecten, in de les “Coachen, instrueren of delegeren”. Dit is vakwijsheid.',
           ],
@@ -2651,6 +2667,7 @@ export default {
         {
           id: 'silence',
           title: 'En dan stil',
+          model: { id: 'speak.words.badnews.silence', after: 0 },
           teach: [
             'Na het nieuws stop je. Niet meteen de oorzaak, niet meteen je herstelplan, geen “maar het goede nieuws is”.\n\nDe ander is bezig: met zijn agenda, zijn baas, de klant aan wie hij iets beloofde. Wat je nu zegt, hoort hij half. Tel in je hoofd tot vijf. Komt er niets, vraag dan: “Wil je eerst de oorzaak horen, of wat ik voorstel?”',
           ],

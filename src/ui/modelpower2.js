@@ -1,9 +1,9 @@
 // The drawings of world.power, second half: forms of government, votes and polls, the UN, war and the news. The first
 // half is in modelpower.js. Same pencil and rules as modelshapes.js: data in, plain nodes out. No flags, no weapons,
 // no faces, no map, no figures of victims.
-import { need, r1, el, path, line, rect, arrow, text } from './modeldraw.js';
-import { S, dot, person, down, tick } from './modelpower.js';
+import { need, r1, path, line, rect, arrow, text, dot, person, tick, down } from './modeldraw.js';
 
+const S = { font: 13 };
 const side = (x1, x2, y, cls = 'mc-arc', head = 'mc-head') => [line(x1, y, x2 - Math.sign(x2 - x1) * 7, y, cls), arrow(x2, y, x2 - x1, 0, head, 10)];
 const box = (x, y, w, h, label, cls, on = false) => [rect(x, y, w, h, cls), ...text(x + w / 2, y + h / 2, label, { width: w - 6, cls: on ? 'mc-b mc-on' : 'mc-b' })];
 const paper = (x, y, w, h) => [rect(x, y, w, h, 'mc-gap', 3), rect(x, y, w, h, 'mc-frame', 3), ...[1, 0.7, 1, 0.8].map((n, i) => line(x + 6, y + 10 + i * 8, x + 6 + (w - 12) * n, y + 10 + i * 8, 'mc-rule'))];
