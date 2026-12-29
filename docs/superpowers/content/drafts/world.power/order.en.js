@@ -203,7 +203,7 @@ export default {
           id: 'bind',
           title: 'What the Council may do',
           teach: [
-            'UN members have promised to carry out the Council’s decisions. The Council can ask them to cut economic ties: sanctions. If that falls short, it can decide on military action, with troops of member states.\n\nWithout countries’ troops and money the Council cannot do that itself. Whether sanctions work is in the lesson When the chain breaks (module Money and the economy).',
+            'UN members have promised to carry out the Council’s decisions. The Council can order them to cut economic ties: sanctions. If that falls short, it can decide on military action, with troops of member states.\n\nWithout countries’ troops and money the Council cannot do that itself. Whether sanctions work is in the lesson When the chain breaks (module Money and the economy).',
           ],
           why: ['A Council decision is more than an opinion: member states have promised to carry it out. The means do stay with the countries.'],
           simpler: ['It is like a board that may decide the club will do something, while the members have to supply the work and the money.'],
@@ -213,7 +213,7 @@ export default {
           id: 'why',
           title: 'Why a veto',
           teach: [
-            'In 1945 the five great powers made clear that without a veto there would be no UN. Supporters, such as the researchers Alex Bellamy and Sara Davies, hold that it can also keep a crisis from getting out of hand.\n\nCritics call it a right from another age: five countries of that time can stop the rest. In 2024 the UN Secretary-General called it unacceptable that Africa has no permanent voice.',
+            'At the founding in 1945 the great powers held one line: no veto, no UN.\n\nSupporters, such as the researchers Alex Bellamy and Sara Davies, say the veto can keep a crisis from getting out of hand. Without the backing of the large countries the UN would mean little.\n\nCritics say it is a right from another age. Five countries of that time can stop the rest, and Africa has no permanent voice.',
             'Since April 2022 the General Assembly meets automatically after each veto, within ten days. There all members can discuss the veto and respond to it. The veto itself stays in place.',
           ],
           why: ['To understand the veto, hear both sides: what was at stake in 1945, and who is outside today.', 'Talking after a veto is not the same as lifting it. It does show who thinks what.'],
@@ -267,10 +267,10 @@ export default {
         },
         {
           q: 'A colleague calls the veto in the Security Council a mistake of 1945. You want to say why it came all the same. What do you say?',
-          hint: 'What did the five great powers want before they would join?',
-          options: ['The small countries preferred not to have a say themselves', 'Without a veto the five great powers wanted no UN', 'Africa got a permanent voice of its own that way', 'The General Assembly had itself asked for a veto'],
-          answer: 'Without a veto the five great powers wanted no UN',
-          why: 'The veto was the great powers’ condition for taking part. Africa in fact got no permanent voice. Whether it still works well is another question, on which people differ.',
+          hint: 'Think of the negotiations about the founding.',
+          options: ['Small countries demanded it, as protection against large ones', 'Great powers would not set up a UN without a veto', 'It was meant to be temporary, until all countries had joined', 'It had to let the Council decide faster in a crisis'],
+          answer: 'Great powers would not set up a UN without a veto',
+          why: 'The veto was the great powers’ condition for taking part. Smaller countries in fact asked hard questions about it in 1945. Whether it still works well is another question, on which people differ.',
         },
         {
           q: 'A NATO member is attacked with weapons and asks for help. A housemate says: “Now all the other members have to go to war.” What is right?',

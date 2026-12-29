@@ -203,7 +203,7 @@ export default {
           id: 'bind',
           title: 'Wat de Raad mag',
           teach: [
-            'Leden van de VN hebben beloofd de besluiten van de Raad uit te voeren. De Raad kan vragen economische banden te verbreken: sancties. Schiet dat tekort, dan kan hij tot militair optreden besluiten, met troepen van lidstaten.\n\nZonder troepen en geld van landen kan de Raad dat niet zelf. Of sancties werken, staat in de les Als de keten breekt (module Geld en economie).',
+            'Leden van de VN hebben beloofd de besluiten van de Raad uit te voeren. De Raad kan landen opdragen economische banden te verbreken: sancties. Schiet dat tekort, dan kan hij tot militair optreden besluiten, met troepen van lidstaten.\n\nZonder troepen en geld van landen kan de Raad dat niet zelf. Of sancties werken, staat in de les Als de keten breekt (module Geld en economie).',
           ],
           why: ['Een besluit van de Raad is meer dan een mening: lidstaten hebben beloofd het uit te voeren. De middelen blijven wel van de landen.'],
           simpler: ['Het is als een bestuur dat mag beslissen dat de club iets doet, terwijl de leden het werk en het geld moeten leveren.'],
@@ -213,7 +213,7 @@ export default {
           id: 'why',
           title: 'Waarom een veto',
           teach: [
-            'In 1945 maakten de vijf grote mogendheden duidelijk dat er zonder veto geen VN zou komen. Voorstanders, zoals de onderzoekers Alex Bellamy en Sara Davies, vinden dat het ook kan voorkomen dat een crisis uit de hand loopt.\n\nCritici vinden het een recht uit een andere tijd: vijf landen van toen kunnen de rest tegenhouden. De secretaris-generaal van de VN noemde het in 2024 onaanvaardbaar dat Afrika geen permanente stem heeft.',
+            'Bij de oprichting in 1945 hielden de grote mogendheden één lijn aan: geen veto, geen VN.\n\nVoorstanders, zoals de onderzoekers Alex Bellamy en Sara Davies, zeggen dat het veto kan voorkomen dat een crisis uit de hand loopt. Zonder steun van de grote landen zou de VN weinig betekenen.\n\nCritici zeggen dat het een recht uit een andere tijd is. Vijf landen van toen kunnen de rest tegenhouden, en Afrika heeft geen permanente stem.',
             'Sinds april 2022 komt de Algemene Vergadering na elk veto automatisch bijeen, binnen tien dagen. Daar kunnen alle leden het veto bespreken en erop reageren. Het veto zelf blijft gewoon staan.',
           ],
           why: ['Wie het veto wil snappen, hoort beide kanten: wat er in 1945 op het spel stond, en wie er nu buiten staat.', 'Praten na een veto is iets anders dan het veto opheffen. Het maakt wel zichtbaar wie wat vindt.'],
@@ -267,10 +267,10 @@ export default {
         },
         {
           q: 'Een collega vindt het veto in de Veiligheidsraad een vergissing van 1945. Je wilt zeggen waarom het er toen toch kwam. Wat zeg je?',
-          hint: 'Wat wilden de vijf grote mogendheden voor ze meededen?',
-          options: ['De kleine landen wilden zelf liever niet meebeslissen', 'Zonder veto wilden de vijf grote mogendheden geen VN', 'Afrika kreeg op die manier een eigen permanente stem', 'De Algemene Vergadering had zelf om een veto gevraagd'],
-          answer: 'Zonder veto wilden de vijf grote mogendheden geen VN',
-          why: 'Het veto was de voorwaarde van de grote mogendheden om mee te doen. Afrika kreeg juist geen permanente stem. Of het nu nog goed werkt, is een andere vraag, waarover men verschilt.',
+          hint: 'Denk aan de onderhandelingen over de oprichting.',
+          options: ['Kleine landen eisten het, als bescherming tegen grote', 'Grote mogendheden wilden zonder veto geen VN oprichten', 'Het was tijdelijk bedoeld, tot alle landen lid waren', 'Het moest de Raad sneller laten besluiten in een crisis'],
+          answer: 'Grote mogendheden wilden zonder veto geen VN oprichten',
+          why: 'Het veto was de voorwaarde van de grote mogendheden om mee te doen. Kleinere landen stelden er in 1945 juist lastige vragen over. Of het nu nog goed werkt, is een andere vraag, waarover men verschilt.',
         },
         {
           q: 'Een land dat lid is van de NAVO wordt met wapens aangevallen en vraagt hulp. Een huisgenoot zegt: “Nu moeten alle andere leden oorlog gaan voeren.” Wat klopt wel?',
