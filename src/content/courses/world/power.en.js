@@ -224,7 +224,7 @@ export default {
           title: 'More than The Hague',
           model: { id: 'world.power.law.layers', after: 0 },
           teach: [
-            'The Netherlands has the national government, 12 provinces, 341 municipalities (from 1 January 2027; in 2026 there were 342) and 21 water boards. A water board looks after dykes, sluices, water levels and treating waste water. Most of its board is elected.\n\nState, provinces and municipalities are also called the House of Thorbecke, after the minister who laid its base in 1848. Water boards are not a floor of that house: see them as the pumping station beside it.',
+            'The Netherlands has the national government, 12 provinces, 341 municipalities (from 1 January 2027; in 2026 there were 342) and 21 water boards. A water board looks after dykes, sluices, water levels and treating waste water. Most of its board is elected.\n\nState, provinces and municipalities are also called the House of Thorbecke, after the statesman who laid its base in 1848. Water boards are not a floor of that house: see them as the pumping station beside it.',
           ],
           why: ['Each level of government has its own tasks. Knock at the wrong counter and you lose time, however good your question is.'],
           simpler: ['Think of a large company: head office, region, site and a separate water service. A complaint about the dyke does not belong with the site manager.'],
@@ -1220,7 +1220,7 @@ export default {
           title: 'Two thresholds',
           model: { id: 'world.power.enlarge.majority', after: 0 },
           teach: [
-            'In the Council of the EU many decisions use the qualified majority. At least 55 percent of the countries must then be in favour, so 15 of the 27. Together they must have at least 65 percent of the EU’s population (as of December 2026).\n\nFour countries that together have at least 35 percent of the population can block a decision.',
+            'In the Council of the EU many decisions use the qualified majority. At least 55 percent of the countries must then be in favour, so 15 of the 27. Together they must have at least 65 percent of the EU’s population (as of December 2026).\n\nFour countries that together have more than 35 percent of the population can block a decision.',
           ],
           why: ['With two thresholds both the countries and the people count. A few large or many small countries cannot decide it alone.'],
           simpler: ['You count twice, one after the other: first the raised hands of the countries, and then how many people stand together behind those raised hands.'],

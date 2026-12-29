@@ -224,7 +224,7 @@ export default {
           title: 'Meer dan Den Haag',
           model: { id: 'world.power.law.layers', after: 0 },
           teach: [
-            'Nederland kent het Rijk, 12 provincies, 341 gemeenten (vanaf 1 januari 2027, in 2026 waren het er 342) en 21 waterschappen. Een waterschap zorgt voor dijken, sluizen, het waterpeil en het zuiveren van afvalwater. Het grootste deel van het bestuur wordt gekozen.\n\nRijk, provincie en gemeente heten ook wel het Huis van Thorbecke, naar de minister die in 1848 de basis legde. De waterschappen zijn daarin geen eigen verdieping: zie ze als het gemaal naast het huis.',
+            'Nederland kent het Rijk, 12 provincies, 341 gemeenten (vanaf 1 januari 2027, in 2026 waren het er 342) en 21 waterschappen. Een waterschap zorgt voor dijken, sluizen, het waterpeil en het zuiveren van afvalwater. Het grootste deel van het bestuur wordt gekozen.\n\nRijk, provincie en gemeente heten ook wel het Huis van Thorbecke, naar de staatsman die in 1848 de basis legde. De waterschappen zijn daarin geen eigen verdieping: zie ze als het gemaal naast het huis.',
           ],
           why: ['Elke laag heeft eigen taken. Wie aan het verkeerde loket klopt, verliest tijd, hoe goed de vraag ook is.'],
           simpler: ['Denk aan een groot bedrijf: hoofdkantoor, regio, vestiging en een aparte dienst voor het water. Een klacht over de dijk hoort niet bij de vestigingsmanager.'],
@@ -1221,7 +1221,7 @@ export default {
           title: 'Twee drempels',
           model: { id: 'world.power.enlarge.majority', after: 0 },
           teach: [
-            'In de Raad van de EU geldt voor veel besluiten de gekwalificeerde meerderheid. Minstens 55 procent van de landen moet dan voor zijn, dus 15 van de 27. Samen moeten die minstens 65 procent van de inwoners van de EU hebben (stand december 2026).\n\nVier landen die samen minstens 35 procent van de inwoners hebben, kunnen een besluit tegenhouden.',
+            'In de Raad van de EU geldt voor veel besluiten de gekwalificeerde meerderheid. Minstens 55 procent van de landen moet dan voor zijn, dus 15 van de 27. Samen moeten die minstens 65 procent van de inwoners van de EU hebben (stand december 2026).\n\nVier landen die samen meer dan 35 procent van de inwoners hebben, kunnen een besluit tegenhouden.',
           ],
           why: ['Met twee drempels tellen zowel de landen als de mensen. Een paar grote of veel kleine landen kunnen het niet alleen beslissen.'],
           simpler: ['Je telt twee keer na elkaar: eerst de opgestoken handen van de landen, en daarna hoeveel inwoners er samen achter die opgestoken handen staan.'],

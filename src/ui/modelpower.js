@@ -137,7 +137,7 @@ export function pwcircles(m, L) {
       if (c.partly === ring) need(Math.abs(d) < 6, `${L(c.name)}: on the border of ${ring}`);
       else need(c.in.includes(ring) ? d < -4 : d > 4, `${L(c.name)}: wrong side of ${ring}`);
     }
-    out.push(dot(p[0], p[1], 4, 'mc-run-dot'), ...text(p[0], p[1] + 14, L(c.name), { width: 90, cls: 'mc-s', ...S }));
+    out.push(dot(p[0], p[1], 4, 'mc-run-dot'), ...(c.left ? text(p[0] - 9, p[1], L(c.name), { width: 90, anchor: 'end', cls: 'mc-s', ...S }) : text(p[0], p[1] + 14, L(c.name), { width: 90, cls: 'mc-s', ...S })));
   }
   return [out, 302];
 }
@@ -162,10 +162,10 @@ export function pwlaw(m, L) {
   const box = (x, y, w, h, label, cls, on) => [rect(x, y, w, h, cls), ...text(x + w / 2, y + h / 2, L(label), { width: w - 10, cls: on ? 'mc-b mc-on' : 'mc-b' })];
   const out = [...box(40, 2, 220, 48, m.commission, 'mc-cell-on', true)];
   out.push(...down(78, 52, 86), ...down(222, 52, 86), ...text(150, 68, L(m.proposes), { width: 100, cls: 'mc-m' }));
-  out.push(...box(2, 88, 144, 52, m.parliament, 'mc-node'), ...box(154, 88, 144, 52, m.council, 'mc-node'));
+  out.push(...box(2, 88, 136, 52, m.parliament, 'mc-node'), ...box(146, 88, 136, 52, m.council, 'mc-node'));
   out.push(path('M74 140v14H226v-14', 'mc-arc'), ...down(150, 154, 184), ...text(160, 170, L(m.agree), { width: 130, anchor: 'start', cls: 'mc-m' }));
   out.push(...box(70, 186, 160, 40, m.law, 'mc-ext-solid'), ...down(150, 228, 254), ...box(20, 256, 260, 48, m.countries, 'mc-cell'));
-  out.push(path('M282 280H292V26H270', 'mc-dash'), arrow(262, 26, -1, 0, 'mc-head-on', 10), ...text(150, 328, L(m.watches), { width: 280, cls: 'mc-m' }));
+  out.push(path('M262 26H292V280H290', 'mc-dash'), arrow(282, 280, -1, 0, 'mc-head-on', 10), ...text(150, 328, L(m.watches), { width: 280, cls: 'mc-m' }));
   return [out, 346];
 }
 
@@ -206,7 +206,7 @@ export function pwmajority(m, L) {
 
 // A path with locks: where every member has to agree, one of them can stop it.
 export function pwgates(m, L) {
-  need(m.steps.length === 5 && m.steps.filter((s) => s.lock).length === 2, 'five steps, two locks');
+  need(m.steps.length === 5 && m.steps.filter((s) => s.lock).length === 3, 'five steps, three locks');
   const out = [line(28, 20, 28, 284, 'mc-arc')];
   m.steps.forEach((s, i) => {
     const y = 4 + i * 62;

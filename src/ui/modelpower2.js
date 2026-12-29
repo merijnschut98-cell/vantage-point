@@ -286,8 +286,8 @@ export function pwkinds(m, L) {
   out.push(...text(150, 14, L(m.heads[0]), { width: 290, cls: 'mc-b' }), ...box(14, 32, 90, 46, `${L(m.state)} A`, 'mc-cell-on', true), ...box(196, 32, 90, 46, `${L(m.state)} B`, 'mc-cell-on', true), ...clash(108, 192, 55));
   out.push(line(2, 96, 298, 96, 'mc-thin'), ...text(150, 116, L(m.heads[1]), { width: 290, cls: 'mc-b' }), rect(30, 132, 240, 62, 'mc-frame', 14), ...gov(40, 143), ...group(182, 143), ...clash(142, 178, 163));
   out.push(line(2, 208, 298, 208, 'mc-thin'), ...text(150, 228, L(m.heads[2]), { width: 290, cls: 'mc-b' }), rect(30, 246, 240, 62, 'mc-frame', 14), ...gov(40, 257), ...group(182, 257), ...clash(142, 178, 277));
-  out.push(...box(34, 326, 110, 34, L(m.other), 'mc-node'), line(89, 324, 89, 305, 'mc-arc'), arrow(89, 298, 0, -1, 'mc-head', 10));
-  return [out, 362];
+  out.push(...box(50, 330, 200, 32, L(m.other), 'mc-node'), line(89, 328, 89, 307, 'mc-dash'), arrow(89, 299, 0, -1, 'mc-head-on', 10), line(221, 328, 221, 307, 'mc-dash'), arrow(221, 299, 0, -1, 'mc-head-on', 10));
+  return [out, 364];
 }
 
 // From fighting to a ceasefire to a peace agreement, on one line downwards.
@@ -300,15 +300,19 @@ export function pwstop(m, L) {
   return [out, 362];
 }
 
-// Three kinds of figure as three shapes on one height: a floor that was counted, a range, and a figure someone states.
+// Three kinds of figure on the same line from low to high: a floor with everything above it open, a range, and one point
+// that somebody states. No amounts and nothing piled up: with war news the figures are people.
 export function pwcounts(m, L) {
-  const y0 = 260;
-  const out = [line(20, y0, 296, y0, 'mc-axis'), line(20, y0, 20, 30, 'mc-axis'), arrow(20, 22, 0, -1, 'mc-head-m', 8), ...text(32, 20, L(m.y), { width: 120, anchor: 'start', cls: 'mc-m' })];
-  for (let i = 0; i < 5; i++) out.push(rect(36, y0 - 20 - i * 20, 56, 18, 'mc-cell-on', 2), tick(64, y0 - 12 - i * 20));
-  out.push(rect(132, 66, 56, 140, 'mc-band', 8), line(160, 66, 160, 206, 'mc-stop'), line(146, 66, 174, 66, 'mc-stop'), line(146, 206, 174, 206, 'mc-stop'));
-  out.push(path('M222 70h60q8 0 8 8v30q0 8 -8 8h-28l-12 16v-16h-20q-8 0 -8 -8v-30q0 -8 8 -8Z', 'mc-ext'), ...text(252, 94, '?', { cls: 'mc-big' }));
-  [[64, m.checked], [160, m.estimate], [252, m.claim]].forEach(([x, name]) => out.push(...text(x, 288, L(name), { width: 90, cls: 'mc-b' })));
-  return [out, 326];
+  const out = [];
+  [[m.checked, m.least], [m.estimate, m.about], [m.claim, m.says]].forEach(([name, what], i) => {
+    const y = 72 + i * 100;
+    out.push(...text(2, y - 56, L(name), { width: 290, anchor: 'start', cls: 'mc-b' }), line(6, y, 294, y, 'mc-axis'));
+    if (i === 0) out.push(rect(82, y - 22, 8, 44, 'mc-head', 2), line(94, y, 270, y, 'mc-arc'), arrow(280, y, 1, 0, 'mc-head', 12), ...text(184, y - 18, L(what), { width: 180, cls: 'mc-m' }));
+    if (i === 1) out.push(rect(126, y - 13, 116, 26, 'mc-band', 10), dot(184, y, 6, 'mc-run-dot'), ...text(184, y - 28, L(what), { width: 180, cls: 'mc-m' }));
+    if (i === 2) out.push(path(`M194 ${y - 42}h84q8 0 8 8v12q0 8 -8 8h-32l-10 9v-9h-42q-8 0 -8 -8v-12q0 -8 8 -8Z`, 'mc-ext'), dot(236, y, 6, 'mc-run-dot'), ...text(236, y - 28, L(what), { width: 92 }));
+  });
+  out.push(...text(6, 304, L(m.low), { width: 100, anchor: 'start', cls: 'mc-m' }), arrow(168, 304, 1, 0, 'mc-head-m', 9), line(132, 304, 160, 304, 'mc-axis'), ...text(294, 304, L(m.high), { width: 100, anchor: 'end', cls: 'mc-m' }));
+  return [out, 320];
 }
 
 // Three things that belong together, in a ring of arrows both ways: none stands above the others.
@@ -325,6 +329,5 @@ export function pwthree(m, L) {
   });
   at.forEach(([x, y], i) => out.push(dot(x, y, 52, 'mc-node'), ...text(x, y, L(m.three[i].name), { width: 98, cls: 'mc-b' })));
   out.push(...text(150, 160, L(m.middle), { width: 90, cls: 'mc-m' }));
-  if (m.three[0].under) m.three.forEach((t, i) => out.push(...text(2, 296 + i * 22, `${L(t.name)}: ${L(t.under)}`, { width: 296, anchor: 'start', cls: 'mc-s', ...S })));
-  return [out, m.three[0].under ? 352 : 272];
+  return [out, 272];
 }
