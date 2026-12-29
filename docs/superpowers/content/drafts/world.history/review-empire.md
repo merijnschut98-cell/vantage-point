@@ -1,6 +1,6 @@
 # Review of topic empire (world.history), 29 December 2026
 
-Reviewer: a fresh agent, not the writer. Dutch and English read whole. Repairs are in the drafts. My own new options have not been scored by a fresh reader; that round still has to happen.
+Reviewer: a fresh agent, not the writer. Dutch and English read whole. Repairs are in the drafts. A cold reading followed; see below.
 
 ## For the next writers
 
@@ -63,6 +63,10 @@ No key contradicted its feedback. Not one defensible order: `ending#c0`, since t
 18. Within the limits, by the repo's own counter.
 19. One model card wished for: three questions for an explanation. Not drawn.
 20. The prompts show no flags, people or weapons.
+
+## After the cold reading
+
+A cold reader found 40 questions clear and 6 in a second reading; every key matched. Rewritten or replaced: `colony#p0`, `#r2`, `#r6`, `#c0`, `#c1`, `#c2`; `ending#r2`, `#r4`, `#r5`, `#c1`, `#c2`; `reckoning#r0`, `#r6`, `#c0`, `#c1`; `legacy#r2`, `#r4`, `#c1`, `#c2`. Runners-up now lose on a fact in the stem. Out: percentages, study years and the order of a debate as answers, the Moluccan state and war as wrong options, "it was legal then". The Banda card names murder, starvation, enslavement and deportation. `ending#c1` (euphemisms at work) and `legacy#c1` (doctors and tall people) are new and light, with no violence in them. No reader has seen these last versions.
 
 ## Doubts
 

@@ -1,6 +1,6 @@
 # world.history, onderwerp empire: Rijken en hun einde / Empires and their end (concept)
 
-Bestanden: `empire.nl.js`, `empire.en.js`, `empire.openers.js`. Niet aangesloten in `src/`. Geschreven op 29 december 2026. Nagekeken en hersteld op 29 december 2026 (`review-empire.md`). Nog niet koud gelezen.
+Bestanden: `empire.nl.js`, `empire.en.js`, `empire.openers.js`. Niet aangesloten in `src/`. Geschreven op 29 december 2026. Nagekeken en hersteld op 29 december 2026 (`review-empire.md`). Koud gelezen en daarna nog een keer hersteld op 29 december 2026.
 
 ## Lessen
 
@@ -38,6 +38,7 @@ In `reckoning` is het deel `settled` (een samenvatting) vervangen door `moluccan
 | Bewering | Les | Bron |
 |---|---|---|
 | VOC 1602, rechten, Batavia 1619, Banda 1621 (15.000, onder duizend), Deshima 1641, WIC 1621, Nieuw-Nederland, Brazilië | colony | https://www.canonvannederland.nl/nl/voc |
+| Banda 1621: vermoord, uitgehongerd, tot slaaf gemaakt; minstens 789 mensen naar Batavia gevoerd | colony | https://en.wikipedia.org/wiki/Dutch_conquest_of_the_Banda_Islands (naar Straver en Lape), naast de Canon |
 | Slavernij in Atlantisch gebied en Azië (honderdduizenden), Elmina en Ashanti, grootste slavenhandelaar, 600.000 op Nederlandse schepen, Tula, 1860 en 1863, Keti Koti, woordkeus | colony | https://www.canonvannederland.nl/nl/slavernij |
 | 12,5 miljoen ingescheept, 10,7 miljoen aangekomen | colony | https://legacy.slavevoyages.org/blog/methodology-trans-atlantic |
 | In delen van Indië pas tot 1910; 300 en 200 gulden; bijna 12 miljoen, 10 procent; staatstoezicht; gebruik van "slaven" (2013) | colony, ending | https://www.cbs.nl/nl-nl/achtergrond/2013/27/op-1-juli-1863-47-duizend-slaven-vrijgemaakt-in-suriname-en-op-de-antillen |
