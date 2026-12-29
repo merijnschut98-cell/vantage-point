@@ -464,7 +464,7 @@ export default {
           options: ['The record of the talk between Baker and Gorbachev, February 1990', 'The speech by the head of NATO on Germany in May 1990', 'The treaty on Germany that was concluded in September 1990', 'The speech by the Russian president in Munich in 2007'],
           answer: 'The treaty on Germany that was concluded in September 1990',
           close: 'The record of the talk between Baker and Gorbachev, February 1990',
-          why: 'The colleague says “signed”, so look in the treaty: it says nothing about Poland. The memo is useful for seeing what was said, but does not show what was signed.',
+          why: 'The colleague says “signed”, so look in the treaty: it says nothing about Poland. The record is useful for seeing what was said, but does not show what was signed.',
         },
         {
           q: 'In 1990 talks and a treaty left something on paper about NATO and the east of Europe. A relative wants to know in one sentence what those papers show. Which sentence is best?',
@@ -711,9 +711,9 @@ export default {
           q: 'You are reading a book about the talks of 1990 between America, West Germany and the Soviet Union. It rests on records of the talks and on memoirs, recollections of those present. Which reasons to read critically are right? Choose all the right answers.',
           kind: 'all',
           hint: 'Think about who wrote something, when and to what end.',
-          options: ['Whoever writes memoirs can make their own part look better', 'A memo from the time binds countries just like a treaty', 'A memo of a talk comes from one side of the table', 'Papers are sometimes released only years later', 'Memoirs cannot be used as a source', 'Whoever looks back already knows how the story ended'],
-          answers: ['Whoever writes memoirs can make their own part look better', 'A memo of a talk comes from one side of the table', 'Papers are sometimes released only years later', 'Whoever looks back already knows how the story ended'],
-          why: 'Every source has a maker and a moment. A memo binds nobody as a treaty does, and memoirs can be used if you test them.',
+          options: ['Whoever writes memoirs can make their own part look better', 'A record from the time binds countries just like a treaty', 'A record of a talk comes from one side of the table', 'Papers are sometimes released only years later', 'Memoirs cannot be used as a source', 'Whoever looks back already knows how the story ended'],
+          answers: ['Whoever writes memoirs can make their own part look better', 'A record of a talk comes from one side of the table', 'Papers are sometimes released only years later', 'Whoever looks back already knows how the story ended'],
+          why: 'Every source has a maker and a moment. A record binds nobody as a treaty does, and memoirs can be used if you test them.',
         },
       ],
       situation: {
