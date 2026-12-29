@@ -30,7 +30,19 @@ De overige items zijn verduidelijkt; vaak zijn ook de foute opties geloofwaardig
 - b21: de optie die geweld een uitzondering noemde is weg.
 - b11: de tweede keus is nu waar (het aandeel daalde) en wint als iemand naar het aandeel vraagt.
 
+## Na de koude lezing
+
+Een nieuwe lezer koos bij elk item de sleutel; 7 van 48 vroegen een tweede lezing.
+
+- Duidelijker: b6, b8, b15, b19, b20, b21, b33.
+- b19 hangt niet meer aan het jaartal 1770 en de uitleg zegt dat het niet klein was. b20 gaat alleen nog over de slavernij-excuses.
+- b33: alle opties gaan uit van een bewezen Holocaust. b36 noemt de moord op miljoenen Joden. b18 noemt de dwang zelf.
+- b17, b20 en b44 vragen naar het idee, niet naar wie iets in welk jaar zei.
+- Een feit beslist nu: b11, b13, b48.
+- Verklapt niet meer: b37 en b38 bij b39, b28 en b30 bij b29, b5 bij b6, b20 bij b16, b12 bij b1.
+- b42 gebruikt alleen nog wat de les leert.
+
 ## Twijfels
 
-- De herschreven items zijn door de reviewer zelf geschreven. Ze hebben nog een koude lezer nodig, en een raadtest.
+- De laatste herstelronde heeft geen nieuwe lezer gehad.
 - De hoeveelheid hout in b11 is een ruwe schatting. Het verschil is groot genoeg voor de vraag.
