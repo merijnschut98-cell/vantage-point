@@ -198,6 +198,7 @@ Second round, with the four checks and a written proof per question (24 December
 | eng.drawings | 129 | 60 | 76 | 51 |
 | eng.mechanics | 126 | 48 | 59 | 38 |
 | perf.data | 128 | 24 | 41 | 18 |
+| perf.goals (with its bank of 48) | 211 | 134 | 134 | - |
 | world.money | 146 | 29 | 39 | 33 |
 | eng.fluids | 128 | 33 | - | 46 |
 | eng.power | 117 | 26 | - | 43 |

@@ -133,9 +133,9 @@ export default {
           why: 'Het doel zegt waarom, de KPI is het cijfer, de streefwaarde het niveau en de deadline het moment.',
         },
         {
-          q: 'Een teamleider schrijft: “Minder vergeten logboekregels.” Zet de stappen om hier een sterk doel van te maken in een logische volgorde.',
+          q: 'Een teamleider schrijft als doel alleen “Minder vergeten logboekregels”. Zet de stappen om er een sterk doel van te maken in een logische volgorde.',
           kind: 'order',
-          items: ['Kies het cijfer en meet het huidige niveau', 'Zet de streefwaarde, de datum en de eigenaar erbij', 'Voeg de eerste acties toe', 'Voeg een bewaker toe die niet mag zakken'],
+          items: ['Kies het cijfer en meet het huidige niveau', 'Zet de streefwaarde, de datum en de eigenaar erbij', 'Voeg de eerste acties toe', 'Bepaal wat door die acties niet slechter mag worden'],
           why: 'Zonder cijfer en nulmeting kun je geen niveau kiezen. Pas als je weet waarheen, kies je de acties en wat intussen niet slechter mag worden.',
         },
       ],
@@ -290,13 +290,13 @@ export default {
           why: 'Acceptatie, vaardigheid en feedback zijn de voorwaarden. Een bonus of een aankondiging vervangt die niet.',
         },
         {
-          q: 'Een klantenservice wil een doel voor de afhandeltijd. Zet de stappen in een logische volgorde.',
+          q: 'Een klantenservice wil een doel voor de tijd die een gesprek afhandelen kost. Zet de stappen in een logische volgorde.',
           kind: 'order',
-          items: ['Meet het huidige niveau over de laatste weken', 'Zoek de beste weken en wat ze anders maakte', 'Spreek met het team een bandbreedte af', 'Spreek een evaluatiemoment af'],
+          items: ['Meet het huidige niveau over de laatste weken', 'Zoek de beste weken en wat ze anders maakte', 'Spreek met het team een boven- en ondergrens af', 'Spreek een evaluatiemoment af'],
           why: 'Eerst het vertrekpunt, dan wat al haalbaar bleek, dan het doel met het team, en daarna kijken of het werkt.',
         },
         {
-          q: 'Koppel elk begrip aan wat het doet.',
+          q: 'Een team spreekt een doel af als een bandbreedte, bijvoorbeeld 83 tot 87% op tijd. Koppel elk begrip aan wat het doet.',
           kind: 'match',
           pairs: [
             ['Nulmeting', 'Laat zien waar je nu staat'],
@@ -304,7 +304,7 @@ export default {
             ['Actiegrens', 'Zegt wanneer je stopt en een oorzaak zoekt'],
             ['Mikpunt', 'Geeft de richting binnen de band'],
           ],
-          why: 'Elk van de vier heeft een eigen taak. Houd vooral doel en actiegrens uit elkaar.',
+          why: 'Zonder nulmeting weet je niet of het beter gaat. De band vangt gewone schommeling op en het mikpunt houdt de richting. De actiegrens zegt wanneer wachten niet meer kan; verwar je die met het mikpunt, dan grijp je bij elke zwakke week in.',
         },
       ],
       situation: {
@@ -434,7 +434,7 @@ export default {
           why: 'De aanpak is nog onbekend, dus eerst leren. Het oude doel lijkt veilig, maar trekt aandacht naar het getal voor iemand weet hoe het moet.',
         },
         {
-          q: 'Welke organisatie kan volgens Sitkin en collega’s een stretchdoel het best dragen?',
+          q: 'Een stretchdoel ligt zo ver boven wat nu lukt dat je niet weet hoe je het haalt. Welke organisatie kan zo’n doel volgens onderzoekers het best dragen?',
           options: ['Een organisatie die het de laatste tijd goed deed en ruimte over heeft', 'Een organisatie die verlies maakt en snel een ommekeer nodig heeft', 'Een organisatie waar de afdelingen al volgepland zijn', 'Een organisatie die net een reeks projecten heeft zien mislukken'],
           answer: 'Een organisatie die het de laatste tijd goed deed en ruimte over heeft',
           why: 'Die kan proberen en missen zonder om te vallen. Juist organisaties in nood grijpen er vaker naar, en dat is de paradox.',
@@ -455,19 +455,19 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke situatie aan het soort doel dat het best past.',
+          q: 'Een manager wil vier teams een doel geven, maar niet elk soort doel past overal. Koppel elke situatie aan het soort doel dat het best past.',
           kind: 'match',
           pairs: [
-            ['Bekend werk, aandacht zakt weg', 'Prestatiedoel'],
-            ['Nieuwe taak, aanpak onbekend', 'Leerdoel'],
-            ['Reserves over, ruimte om te experimenteren', 'Stretchdoel'],
-            ['Werk dat van elkaar afhangt', 'Teamdoel'],
+            ['Het team kent het werk goed, maar de aandacht zakt weg', 'Prestatiedoel (op de uitkomst)'],
+            ['Het team krijgt een nieuwe taak en kent de aanpak niet', 'Leerdoel (manieren vinden)'],
+            ['Het team heeft tijd en mensen over om te proberen', 'Stretchdoel (ver boven nu)'],
+            ['De teamleden zijn voor hun werk van elkaar afhankelijk', 'Teamdoel (samen)'],
           ],
-          why: 'Het soort doel volgt uit de taak en de omstandigheden, niet uit hoe ambitieus de manager wil klinken.',
+          why: 'Bij bekend werk weet men hoe, dus een getal op de uitkomst helpt. Is de aanpak onbekend, dan moet je die eerst vinden. Ver boven nu reiken kan alleen met ruimte om te missen. En wie van elkaar afhangt, helpt elkaar minder met ieder een eigen doel.',
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Welke feiten pleiten ervoor een stretchdoel te steunen? Kies alle juiste antwoorden.',
+          q: 'Een manager wil een team een doel geven dat ver boven wat nu lukt ligt, een stretchdoel. Welke feiten pleiten daarvoor? Kies alle juiste antwoorden.',
           kind: 'all',
           options: ['Twee mensen kunnen een dag per week vrij worden gemaakt', 'Het doel staat al op een poster in de hal', 'Het team mag proberen en missen zonder verwijt', 'De resultaten waren het afgelopen jaar goed', 'Er is een bonus voor de snelste persoon'],
           answers: ['Twee mensen kunnen een dag per week vrij worden gemaakt', 'Het team mag proberen en missen zonder verwijt', 'De resultaten waren het afgelopen jaar goed'],
@@ -594,10 +594,10 @@ export default {
       said: 'Wat je hoort in projecten: “Prima, negentig procent. Met welke methode?”',
       recall: [
         {
-          q: 'Een team levert 85% van de orders op tijd; het doel is 95%. Bij de meeste late orders kwam het materiaal te laat bij de machine. Waardoor krijgen klanten ook over drie maanden hun order vaker op tijd?',
-          options: ['Een extra ploeg inzetten tot de late orders weg zijn', 'De orders die bijna te laat zijn, telkens voor laten gaan', 'De leveranciers een boete geven bij een late levering', 'Een order starten zodra het materiaal ervoor klaarligt'],
-          answer: 'Een order starten zodra het materiaal ervoor klaarligt',
-          why: 'Zo haal je weg waardoor orders stilliggen, en dat werkt over drie maanden nog. Een extra ploeg helpt om een achterstand in te lopen, maar daarna komt die terug. Voorrang geven maakt andere orders laat. En of het bij de leverancier misgaat of in het eigen magazijn, weet je nog niet.',
+          q: 'Een team levert 85% van de orders op tijd; het doel is 95%. Bij de meeste late orders lag het werk halverwege stil omdat er materiaal ontbrak. Welke maatregel helpt ook over drie maanden nog?',
+          options: ['Een extra ploeg inzetten tot de late orders weg zijn', 'De orders die bijna te laat zijn, telkens voor laten gaan', 'De leveranciers een boete geven bij een late levering', 'Een order pas starten als het materiaal ervoor klaarligt'],
+          answer: 'Een order pas starten als het materiaal ervoor klaarligt',
+          why: 'De order blijft dan niet halverwege liggen wachten, en dat werkt over drie maanden nog. Een extra ploeg loopt een achterstand in, maar daarna komt die terug. Voorrang geven maakt andere orders laat. Waarom het materiaal laat is, bij de leverancier of in eigen magazijn, zoek je daarna uit.',
         },
         {
           q: 'De maandelijkse leverbetrouwbaarheid is stabiel: ze schommelt rond 88%, zonder trend en zonder verandering in de werkwijze. Het doel wordt op precies 88% gezet. Hoeveel maanden verwacht je ongeveer onder het doel in de komende 12 maanden?',
@@ -623,14 +623,14 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke reactie op een doel aan de juiste naam van Joiner.',
+          q: 'Volgens kwaliteitsdeskundige Joiner reageert een organisatie op een doel op drie manieren: het werk verbeteren, het werk verbuigen of de cijfers verbuigen. Wat is elk geval?',
           kind: 'match',
           pairs: [
-            ['Een nieuwe materiaalcheck voor de start', 'Het systeem verbeteren'],
-            ['Lastige klussen naar volgende maand schuiven', 'Het systeem vervormen'],
-            ['Te late orders anders tellen', 'De data vervormen'],
+            ['Een nieuwe materiaalcheck voor de start', 'Het werk verbeteren'],
+            ['Lastige klussen naar volgende maand schuiven', 'Het werk verbuigen om het cijfer'],
+            ['Te late orders anders tellen', 'De cijfers verbuigen'],
           ],
-          why: 'Alleen de eerste verandert het werk zo dat het resultaat echt beter wordt.',
+          why: 'Een materiaalcheck maakt het werk zelf beter. Klussen doorschuiven verandert wat er wanneer gebeurt om het cijfer te redden, niet de prestatie. Anders tellen verandert alleen wat op papier staat.',
         },
         {
           lintOk: 'select-all: the absolute word is in a right answer, there is no single key',
@@ -641,10 +641,10 @@ export default {
           why: 'Gewone schommeling hoort bij echt werk, en een getest nieuwe werkwijze is verbetering. De andere drie veranderen het cijfer zonder het werk te verbeteren.',
         },
         {
-          q: 'Een klant vraagt een doel voor volgend jaar. Zet je vragen in een logische volgorde.',
+          q: 'Een klant vraagt je om voor volgend jaar een getal te kiezen voor zijn uitvalcijfer. Jij stelt eerst vier vragen. Zet ze in een logische volgorde.',
           kind: 'order',
-          items: ['Is het proces stabiel, en op welk niveau?', 'Wat ligt in handen van de mensen die het doel krijgen?', 'Met welke methode gaat het beter?', 'Welk niveau past bij het effect van die methode?'],
-          why: 'Eerst weten wat het systeem nu doet, dan wie er invloed op heeft, dan hoe, en pas dan het getal.',
+          items: ['Wisselt het cijfer gewoon rond een vast niveau, en welk?', 'Wie heeft in de hand wat dat cijfer bepaalt?', 'Met welke methode kunnen die mensen het verbeteren?', 'Welk getal past bij wat die methode oplevert?'],
+          why: 'Eerst weten wat het proces nu doet, dan wie er invloed op heeft, dan met welke methode die mensen het beter kunnen doen. Pas dan kun je een getal kiezen dat bij die methode past; een getal vooraf is een wens.',
         },
       ],
       situation: {

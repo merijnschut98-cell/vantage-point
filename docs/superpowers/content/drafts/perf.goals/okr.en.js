@@ -92,7 +92,7 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'A key result reads “introduce 5S in the warehouse”. What is the best improvement?',
+          q: 'Under a goal, the measurable result reads “introduce 5S in the warehouse”, a method for a tidy workplace. What is the best improvement?',
           kind: 'best',
           options: ['Add a date by which the 5S training must be complete', '“Time to find a part down from 6 to 3 minutes”', '“Introduce 5S in the warehouse and in the workshop”', '“Score at least 80% on the monthly 5S audit”'],
           answer: '“Time to find a part down from 6 to 3 minutes”',
@@ -100,7 +100,7 @@ export default {
           why: 'It names what should be different for the work. An audit score shows that 5S is followed, not that it helps.',
         },
         {
-          q: 'Why do many organisations set OKRs for a quarter rather than only for a year?',
+          q: 'An OKR is a goal in words with a few measurable results. Why do many organisations set them for a quarter rather than only for a year?',
           options: ['So that the key results are small enough to finish in one go', 'Because an improvement ought to be done within three months', 'So that a wrong choice shows up early and can be corrected', 'So that managers can rate their people four times a year'],
           answer: 'So that a wrong choice shows up early and can be corrected',
           why: 'A shorter cycle gives more moments to learn and adjust. It does not promise that the work is finished.',
@@ -134,7 +134,7 @@ export default {
           why: 'A direction in words, a measured outcome, and something you do to get there.',
         },
         {
-          q: 'Put these in the order in which they appeared.',
+          q: 'Goals with measurable results (OKRs) were not invented in one go. Put these events in the order in which they happened.',
           kind: 'order',
           items: ['Drucker writes about management by objectives', 'Grove describes objectives with key results', 'Doerr brings the approach to Google', 'Measure What Matters is published'],
           why: 'From 1954, to Intel and the 1983 book, to 1999, to 2018.',
@@ -266,13 +266,13 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'What is the weekly check-in on OKRs mainly for?', hint: 'Think of how it differs from a report to the boss.',
-          options: ['Reporting to the managers which tasks have been ticked off', 'Giving the key results a score while they are still fresh', 'Steering: checking the figures and changing course in time', 'Adding new objectives when the team finds spare hours'],
+          q: 'A team has quarterly goals with measurable results and holds a short weekly check-in. What is that check-in mainly for?', hint: 'Think of how it differs from a report to the boss.',
+          options: ['Reporting to the managers which tasks have been ticked off', 'Giving the results a final score while they are fresh', 'Steering: checking the figures and changing course in time', 'Adding new objectives when the team finds spare hours'],
           answer: 'Steering: checking the figures and changing course in time',
           why: 'It is the moment to steer. A list of ticked tasks says nothing about the figures.',
         },
         {
-          q: 'A team scores 0.4 on a key result. What is the best thing to do with that score?',
+          q: 'At the end of the quarter a team scores each measurable result from 0 to 1. One result gets 0.4. What is the best thing to do with that score?',
           kind: 'best',
           options: ['Put it in the team members’ appraisals as a partial result', 'Raise the score, since the team clearly worked very hard', 'Ask what got in the way and use that for the next set', 'Copy the same key result unchanged into the next quarter'],
           answer: 'Ask what got in the way and use that for the next set',
@@ -294,16 +294,16 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Which belong in a weekly check-in? Choose all correct answers.',
+          q: 'A team with quarterly goals and measurable results holds a short check-in each week. What belongs in it? Select all that apply.',
           kind: 'all',
           options: ['What the team tried last week', 'A final grade per person', 'Where the figures stand now', 'Picking a new objective weekly', 'Who needs help, and from whom'],
           answers: ['What the team tried last week', 'Where the figures stand now', 'Who needs help, and from whom'],
           why: 'The check-in steers the work. Grading people and changing the objective weekly do not.',
         },
         {
-          q: 'Put the life of one OKR set in order.',
+          q: 'A team sets a goal with measurable results for one quarter (an OKR). Put the steps in order from start to end.',
           kind: 'order',
-          items: ['Find the level now', 'Agree the level to reach and a date', 'Check in and adjust actions', 'Score and talk about why'],
+          items: ['Measure where the figure stands now', 'Agree the level to reach and a date', 'Check in and adjust actions', 'Score and talk about why'],
           why: 'You cannot set a level without a start, and you score only after following it.',
         },
       ],
@@ -343,7 +343,7 @@ export default {
       pre: [
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'A key result is meant as a bold reach. What should the team agree beforehand?',
+          q: 'A team deliberately sets a goal far above what it can do today, to make itself look for new ways. What should the team agree beforehand?',
           options: ['That the members must reach the full number', 'That reaching only part of it can be a good outcome', 'That the number will be lowered in the last month', 'That the number is also promised to the customer'],
           answer: 'That reaching only part of it can be a good outcome',
           why: 'Without that agreement a reach is read as a promise, and people either give up or play safe.',
@@ -422,7 +422,7 @@ export default {
       recall: [
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'A key result must be met because a customer contract depends on it. How is it best treated?',
+          q: 'A team has two kinds of quarterly goals: committed (must be met) and aspirational (reach far, partly met is fine). A customer contract depends on one result. How do you best treat it?',
           kind: 'best',
           options: ['As aspirational, so the team feels free to try new things', 'As committed, with people and time planned in order to meet it', 'As committed, but accepting that 0.7 would count as met', 'As a plain KPI, so that it is left out of this quarter’s review'],
           answer: 'As committed, with people and time planned in order to meet it',
@@ -430,7 +430,7 @@ export default {
           why: 'A committed line is expected to be met in full. Accepting 0.7 turns it back into a reach.',
         },
         {
-          q: 'A plant keeps its safety figures on the board and also writes OKRs. What is the best split?',
+          q: 'A plant tracks safety figures on the board (KPIs). It also writes OKRs: goals in words with measurable results. What is the best split between the two?',
           kind: 'best',
           options: ['The figures move into the OKRs, so there is one list', 'Keep watch through KPIs; use OKRs for the change you picked', 'KPIs are for managers; OKRs are for the teams in the plant', 'OKRs replace the KPIs that were on target last quarter'],
           answer: 'Keep watch through KPIs; use OKRs for the change you picked',
@@ -453,19 +453,19 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each situation to the way you would write the goal.',
+          q: 'A team sets quarterly goals. Some must be met (committed), some may reach far (aspirational), and ordinary work you watch with a standing figure. How do you write each case?',
           kind: 'match',
           pairs: [
             ['An auditor requires all lifting gear checked by June', 'Committed'],
             ['A strong team with free time wants to halve lead time', 'Aspirational'],
-            ['Daily deliveries that run well', 'Keep watching as a KPI'],
+            ['Daily deliveries that run well', 'Watch with a standing figure (KPI)'],
           ],
           why: 'A must is committed, a reach needs room, and steady work needs watching.',
         },
         {
-          q: 'Which signs show that a committed key result is being treated as aspirational? Choose all correct answers.',
+          q: 'A result is “committed”: it must be met this quarter. Which signs say it is still being treated as an optional stretch? Select all that apply.',
           kind: 'all',
-          options: ['It was labelled before the quarter began', 'No people or time were planned for it', 'The team reports on it weekly', 'No other work was moved to make room', 'Its date passed and nobody replanned', 'Resources were shifted to get it done'],
+          options: ['It was called committed before the quarter began', 'No people or time were planned for it', 'The team reports on it weekly', 'No other work was moved to make room', 'Its date passed and nobody replanned', 'Resources were shifted to get it done'],
           answers: ['No people or time were planned for it', 'No other work was moved to make room', 'Its date passed and nobody replanned'],
           why: 'A committed line gets people, time and a new plan when it slips. Without these it is only a hope.',
         },
@@ -512,7 +512,7 @@ export default {
       title: 'Linking OKRs to pay',
       pre: [
         {
-          q: 'A company pays a bonus on the OKR score. What is the likeliest effect on next quarter’s key results?',
+          q: 'A firm gives teams measurable results to hit each quarter and pays a bonus on the score. What is the likeliest effect on what teams write down next quarter?',
           options: ['People write bolder ones, hoping for a bigger bonus', 'People write safer ones that they are sure to reach', 'People write more of them, to spread their chances', 'People write the same ones, as pay plays no part'],
           answer: 'People write safer ones that they are sure to reach',
           why: 'When money hangs on the score, the person who sets the goal has a reason to set it low.',
@@ -606,13 +606,13 @@ export default {
       said: 'What you hear in projects: “What would you write down if your bonus depended on it?”',
       recall: [
         {
-          q: 'Why does removing the bonus not end all gaming of key results?',
-          options: ['Because teams then hide their scores from management', 'Because missing a goal stings without money too', 'Because scores cannot be checked once pay is left out', 'Because gaming sits mainly with the committed key results'],
+          q: 'A team sets quarterly goals with measurable results. After complaints about gaming the scores, management removes the bonus on them. Why does that not end all gaming?',
+          options: ['Because teams then hide their scores from management', 'Because missing a goal stings without money too', 'Because scores cannot be checked once pay is left out', 'Because people mostly game the results that must be met'],
           answer: 'Because missing a goal stings without money too',
-          why: 'Lab work found overstating near a missed goal with and without a reward. Pay is one pressure among several.',
+          why: 'Lab work found that people just short of a goal overstate more often, with and without a reward. Pay is one pressure among several.',
         },
         {
-          q: 'A manager says: “Then OKRs may never be mentioned in an appraisal talk.” What is the best reply?',
+          q: 'A manager says: “Quarterly goals with a score must never be mentioned in an appraisal talk.” What is the best reply?',
           kind: 'best',
           options: ['“Right, goals do not belong in that talk.”', '“Discuss what was done and learned; keep money off the score.”', '“They can set pay, if it is the bold ones that count.”', '“They can set pay, provided the team writes them itself.”'],
           answer: '“Discuss what was done and learned; keep money off the score.”',
@@ -620,7 +620,7 @@ export default {
           why: 'What someone did and learned is relevant. The risk is the automatic link between score and money.',
         },
         {
-          q: 'After the quarter you look at a team’s OKRs. Which is the best sign of OKR theatre?',
+          q: 'A team set goals with measurable results (OKRs) each quarter. You look back. What is the best sign that it was only done for show?',
           kind: 'best',
           options: ['A key result ended at 0.5 and the team then openly discussed why', 'Key results were only written once the figures were known', 'A team changed its actions halfway through the quarter', 'An objective was dropped openly when the plan changed'],
           answer: 'Key results were only written once the figures were known',
@@ -628,7 +628,7 @@ export default {
           why: 'A goal written after the result steers nothing. The others show a set that is being used.',
         },
         {
-          q: 'A site runs OKRs on four layers and teams call it paperwork. What is the best first move?',
+          q: 'A site runs goals with measurable results (OKRs) on four layers, from plant to employee. The teams call it paperwork. What is the best first move?',
           kind: 'best',
           options: ['Add OKR coaches to the layers to improve how they are worded', 'Shrink to where real change is wanted, then judge again', 'Make the check-ins compulsory and report who is absent', 'Stop goal setting so that the teams can get on with work'],
           answer: 'Shrink to where real change is wanted, then judge again',
@@ -637,7 +637,7 @@ export default {
         },
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'What can you fairly say about the study by Microsoft researchers of OKRs in software teams?',
+          q: 'Microsoft researchers interviewed and surveyed software teams about their use of goals with measurable results (OKRs). What can you fairly conclude from it?',
           options: ['It shows that teams using OKRs deliver more than other teams', 'It describes practice and does not prove an OKR effect', 'It proves that middle managers are why OKRs tend to fail', 'It shows that OKRs work in software and not elsewhere'],
           answer: 'It describes practice and does not prove an OKR effect',
           why: 'Interviews and a survey give a picture of practice. Correlations in self-reports do not show a cause.',
@@ -646,24 +646,24 @@ export default {
       practice: [
         {
           lintOk: 'offtopic false positive: a plausible idea that the lesson words differently',
-          q: 'Which would you expect once OKR scores set bonuses? Choose all correct answers.',
+          q: 'A team gets a bonus that depends on the scores of its quarterly goals. What do you expect? Select all that apply.',
           kind: 'all',
           options: ['Lower levels proposed at the start', 'More open talk about misses', 'Arguments about what counts', 'Fewer bold key results', 'Teams helping one another more'],
           answers: ['Lower levels proposed at the start', 'Arguments about what counts', 'Fewer bold key results'],
           why: 'Money on the score rewards a safe goal and a generous count. It gives no reason to share a miss.',
         },
         {
-          q: 'Match each remark to what it tells you.',
+          q: 'A team works with quarterly goals. You hear three remarks. What does each remark tell you about how those goals are going?',
           kind: 'match',
           pairs: [
             ['“Put 80, we did 85 last month anyway.”', 'Aiming low on purpose'],
             ['“All green again, next slide.”', 'A ritual without steering'],
-            ['“We stopped the second report to free an afternoon.”', 'The set is changing the work'],
+            ['“We stopped the second report, which freed an afternoon.”', 'The goals are changing the work'],
           ],
           why: 'Listen for how the number was chosen and whether anything is done differently.',
         },
         {
-          q: 'A client asks you to confirm that OKR is “scientifically proven”. What do you say?',
+          q: 'A client wants to start using goals with measurable results (OKRs) and asks you to confirm that the method is “scientifically proven”. What do you say?',
           options: ['“Yes, because goal setting research covers the method.”', '“Parts rest on goal research; the whole is untested.”', '“No, research shows that OKR does more harm than good.”', '“Yes, large firms that use it have shown that.”'],
           answer: '“Parts rest on goal research; the whole is untested.”',
           why: 'It separates what is supported from what is not. Saying it is harmful would also go beyond the evidence.',
