@@ -89,8 +89,8 @@ export default {
         {
           q: 'Onderzoekers telden in een verzonnen werelddeel 12 gewapende conflicten, in 7 landen. Een collega zegt: “Dus er wordt in 12 landen gevochten.” Dat klopt niet. Wat kun je wel uit die twee getallen opmaken?',
           hint: 'Probeer 12 conflicten over 7 landen te verdelen.',
-          options: ['In 5 conflicten vochten twee landen tegen elkaar', 'In 5 landen was het vechten al weer voorbij', 'In minstens één land liepen er meer tegelijk', 'In de 7 landen vocht de regering tegen rebellen'],
-          answer: 'In minstens één land liepen er meer tegelijk',
+          options: ['In 5 conflicten vochten twee landen tegen elkaar', 'In 5 landen was het vechten intussen alweer voorbij', 'In minstens één land waren er meerdere tegelijk', 'In de 7 landen vocht de regering tegen rebellen'],
+          answer: 'In minstens één land waren er meerdere tegelijk',
           why: 'Twaalf conflicten passen alleen in zeven landen als minstens één land er meer dan één heeft. Een regering kan met verschillende groepen tegelijk vechten. Wie tegen wie vocht, vertellen deze twee getallen niet.',
         },
         {
@@ -105,7 +105,7 @@ export default {
         {
           q: 'Twee landen hebben een bestand getekend, dus het schieten is gestopt. Nu praten ze over een vredesakkoord. Wat regelt zo’n vredesakkoord wat een bestand nog niet regelt?',
           hint: 'Het schieten was al gestopt. Wat is er dan nog niet geregeld?',
-          options: ['Vanaf welk uur de landen stoppen met schieten', 'Waar de soldaten blijven zolang het schieten stopt', 'Wie er bij het front toeziet op het stoppen', 'Hoe de landen na de oorlog met elkaar omgaan'],
+          options: ['Vanaf welk uur de landen stoppen met schieten', 'Waar de soldaten blijven zolang er niet geschoten wordt', 'Wie er bij het front toeziet op het stoppen', 'Hoe de landen na de oorlog met elkaar omgaan'],
           answer: 'Hoe de landen na de oorlog met elkaar omgaan',
           why: 'Een bestand gaat over het stoppen: wanneer, waar en wie erop toeziet. Een vredesakkoord maakt een einde aan de oorlog en regelt hoe het daarna verdergaat. Hoor je “ze hebben getekend”, vraag dan welke van de twee het is.',
         },
@@ -256,16 +256,16 @@ export default {
           why: 'De zin gaat over het einde: er kwam een bestand en de legers gingen terug. Waarom ze vochten, wie er hielp en wat er openbleef, moet je nog opzoeken. Zo zie je snel wat een artikel je niet vertelt.',
         },
         {
-          q: 'In april 1982 landden Argentijnse troepen op de Falklandeilanden (in Argentinië: Malvinas), die Argentinië en het Verenigd Koninkrijk allebei van zich noemen. Een dag later kwam de Veiligheidsraad van de VN met een eis aan Argentinië. Welke?',
+          q: 'Argentinië en het Verenigd Koninkrijk zeggen allebei dat de Falklandeilanden (in Argentinië: Malvinas) van hen zijn. In april 1982 landden er Argentijnse troepen. Een dag later kwam de Veiligheidsraad van de VN met een eis aan Argentinië. Welke?',
           hint: 'De Raad keek eerst naar het vechten, niet naar de eigenaar.',
-          options: ['Haal je troepen meteen van de eilanden weg', 'Laat de bewoners over hun toekomst stemmen', 'Zet je troepen op de eilanden onder de VN', 'Erken dat de eilanden van de Britten zijn'],
+          options: ['Haal je troepen meteen van de eilanden weg', 'Laat de bewoners over hun toekomst stemmen', 'Stel je troepen daar onder gezag van de VN', 'Erken dat de eilanden van de Britten zijn'],
           answer: 'Haal je troepen meteen van de eilanden weg',
           why: 'De Raad eiste dat het vechten stopte en dat de Argentijnse troepen meteen vertrokken. Van wie de eilanden zijn, besliste hij niet. Hij riep beide landen op er met diplomatie uit te komen.',
         },
         {
           q: 'In 1987 eiste de Veiligheidsraad van de VN dat Iran en Irak zouden stoppen met vechten. Het bestand kwam er pas ruim een jaar later. Hoe kan dat, als de Raad het al had geëist?',
           hint: 'Wie moet er na de eis nog iets doen?',
-          options: ['Zo’n eis is een advies, dat een land gerust mag negeren', 'Zo’n eis geldt pas als er waarnemers aan de grens staan', 'Zo’n eis geldt pas als de Raad de dader aanwijst', 'Zo’n eis werkt pas als beide landen hem aanvaarden'],
+          options: ['Zo’n eis is een advies, dat een land gerust mag negeren', 'Zo’n eis geldt pas als er waarnemers aan de grens staan', 'Zo’n eis geldt pas als de Raad een schuldige aanwijst', 'Zo’n eis werkt pas als beide landen hem aanvaarden'],
           answer: 'Zo’n eis werkt pas als beide landen hem aanvaarden',
           why: 'De Raad kan iets eisen, maar daarmee zwijgen de wapens nog niet. In augustus 1988 ging het bestand in. Pas daarna zagen VN-waarnemers erop toe dat beide legers achter de grens teruggingen.',
         },
@@ -341,11 +341,11 @@ export default {
       title: 'De oorlogen van nu',
       pre: [
         {
-          q: 'Onderzoekers van de universiteit van Uppsala telden voor 2025 de doden door gevechten in de hele wereld. Welk deel viel in één oorlog, die tussen Rusland en Oekraïne?',
+          q: 'Onderzoekers van de universiteit van Uppsala telden hoeveel mensen er in 2025 wereldwijd door gevechten stierven. Welk deel van hen stierf in de oorlog tussen Rusland en Oekraïne?',
           hint: 'Bedenk hoe groot één oorlog kan zijn naast tientallen andere.',
           options: ['Ongeveer een op de tien', 'Ongeveer een kwart', 'Ongeveer vier op de tien', 'Ongeveer zes op de tien'],
           answer: 'Ongeveer zes op de tien',
-          why: 'Het waren ongeveer 62 van de 100. Zo kan één oorlog het wereldbeeld van een jaar sterk bepalen, terwijl er tegelijk tientallen andere conflicten zijn.',
+          why: 'Het waren ongeveer 62 van de 100. Zo kan één oorlog het beeld van een heel jaar bepalen, terwijl er tegelijk tientallen andere conflicten zijn.',
         },
       ],
       parts: [
@@ -431,8 +431,8 @@ export default {
         {
           q: 'Over de oorlog in Oekraïne hoor je veel, over die in Soedan weinig. Toch lijken de meeste oorlogen van nu meer op die in Soedan. Waarin?',
           hint: 'Kijk wie er tegen wie vecht.',
-          options: ['Er komen geen wapens uit andere landen', 'Er vechten kanten uit hetzelfde land', 'Er doet geen gewoon leger aan mee', 'Er is al na een paar maanden een bestand'],
-          answer: 'Er vechten kanten uit hetzelfde land',
+          options: ['Er komen geen wapens uit andere landen', 'Beide kanten komen uit hetzelfde land', 'Er doet geen gewoon leger aan mee', 'Er is al na een paar maanden een bestand'],
+          answer: 'Beide kanten komen uit hetzelfde land',
           why: 'In Soedan vecht het leger tegen een gewapende groep uit hetzelfde land. Dat soort oorlog komt het meest voor. Een oorlog tussen twee landen, zoals tussen Rusland en Oekraïne, was lang zeldzaam, ook al vult hij het nieuws.',
         },
         {
@@ -459,14 +459,14 @@ export default {
         {
           q: 'Een kennis zegt: “Dat grote landen zich met wapens en geld in een burgeroorlog mengen, is iets van deze tijd.” Hoe was dat in de Koude Oorlog, toen de VS en de Sovjet-Unie tegenover elkaar stonden?',
           hint: 'De twee grootmachten vochten niet rechtstreeks tegen elkaar.',
-          options: ['Toen hielden ze zich daar allebei buiten', 'Toen steunden ze vaak elk een andere kant', 'Toen steunden ze meestal samen de regering', 'Toen deed alleen de Sovjet-Unie dat'],
+          options: ['Toen hielden ze zich daar allebei buiten', 'Toen steunden ze vaak elk een andere kant', 'Toen steunden ze meestal samen de regering', 'Toen deed de Sovjet-Unie dat, de VS niet'],
           answer: 'Toen steunden ze vaak elk een andere kant',
           why: 'De VS en de Sovjet-Unie steunden in veel burgeroorlogen elk een kant. Hulp van buiten is dus niet nieuw. Wat wel verandert, is wie er helpt en langs welke weg. Vraag dus bij elke oorlog ook wie er betaalt en levert.',
         },
         {
           q: 'In Soedan vecht het leger tegen de RSF, een gewapende groep. Een klant zegt: “Drones zijn te ingewikkeld voor zo’n groep, die heeft alleen een echt leger.” Wat zagen VN-onderzoekers in Soedan in 2026?',
           hint: 'Ga voor allebei de kanten na wat ze inzetten.',
-          options: ['Alleen het leger viel aan met drones', 'Alleen de RSF viel aan met drones', 'Geen van beide viel aan met drones', 'Beide kanten vielen aan met drones'],
+          options: ['Het leger viel aan met drones, de RSF niet', 'De RSF viel aan met drones, het leger niet', 'Geen van beide viel aan met drones', 'Beide kanten vielen aan met drones'],
           answer: 'Beide kanten vielen aan met drones',
           why: 'Volgens VN-onderzoekers vielen het leger en de RSF allebei aan met drones. Een drone is dus niet meer iets voor alleen een staat. Daardoor raakt een oorlog ook plekken ver van het front, waar gewone mensen wonen.',
         },
@@ -506,7 +506,7 @@ export default {
           q: 'Niet alles aan de oorlogen van nu is nieuw. Wat kwam ook al voor in oorlogen van vóór 2000? Kies alles wat klopt.',
           kind: 'all',
           hint: 'Denk aan waarover gevochten wordt, wie het treft en hoe het stopt.',
-          options: ['Er werd gevochten om gebied of om de macht', 'Burgers werden met opzet aangevallen', 'Een bestand legde het schieten stil', 'Beide kanten vielen elke dag aan met drones'],
+          options: ['Er werd gevochten om gebied of om de macht', 'Burgers werden met opzet aangevallen', 'Een bestand legde het schieten stil', 'Beide kanten vielen aan met honderden drones'],
           answers: ['Er werd gevochten om gebied of om de macht', 'Burgers werden met opzet aangevallen', 'Een bestand legde het schieten stil'],
           why: 'Gebied en macht, aanvallen op burgers en een bestand als einde: het hoort bij oorlogen van vroeger en van nu. Drones aan beide kanten zijn wel iets van nu.',
         },
@@ -665,13 +665,13 @@ export default {
           q: 'Je ziet een kop over een oorlog: “Tientallen vijandelijke tanks vernietigd.” Meer staat er niet bij. Wat is de beste eerste vraag?',
           kind: 'best',
           hint: 'Voor wie zijn die tanks “vijandelijk”?',
-          options: ['Hoeveel tanks waren er vorige week vernietigd?', 'Hoe zijn die vernietigde tanks precies geteld?', 'Staat dit bericht ook op andere nieuwssites?', 'Wie meldt dit, en vecht die soms zelf mee?'],
+          options: ['Hoeveel tanks waren er vorige week vernietigd?', 'Hoe zijn die vernietigde tanks dan geteld?', 'Staat dit bericht ook op andere nieuwssites?', 'Wie meldt dit, en vecht die soms zelf mee?'],
           answer: 'Wie meldt dit, en vecht die soms zelf mee?',
-          close: 'Hoe zijn die vernietigde tanks precies geteld?',
+          close: 'Hoe zijn die vernietigde tanks dan geteld?',
           why: 'Het woord “vijandelijke” laat zien dat waarschijnlijk een van de legers spreekt. Pas als je weet wie het zegt, kun je het bericht wegen. Hoe er is geteld, is de beste vraag zodra je de afzender kent. Andere sites nemen vaak hetzelfde bericht over.',
         },
         {
-          q: 'Volgens een onderzoeksmissie van de VN (2026) heeft wat de RSF, een gewapende groep in Soedan, in de stad El Fasher deed, kenmerken van genocide. Een vriend vraagt: “Is dat nu bewezen voor een rechter?” Wat zeg je?',
+          q: 'Een missie van de VN onderzocht wat de RSF, een gewapende groep in Soedan, in de stad El Fasher deed. In 2026 schreef zij dat het kenmerken van genocide heeft. Een vriend vraagt: “Is dat nu bewezen voor een rechter?” Wat zeg je?',
           hint: 'Een missie doet onderzoek. Wat doet een rechter?',
           options: ['Ja, want zo’n missie van de VN is zelf een rechtbank', 'Nee, maar wat de missie vond, is wel serieus te nemen', 'Ja, want een rechtbank neemt zo’n rapport gewoon over', 'Nee, en dus is het rapport niet meer dan een mening'],
           answer: 'Nee, maar wat de missie vond, is wel serieus te nemen',

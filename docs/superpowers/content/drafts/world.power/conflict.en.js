@@ -7,7 +7,7 @@ export default {
       title: 'What we call a war',
       pre: [
         {
-          q: 'Researchers at Uppsala University, in Sweden, count the armed conflicts in which a government is fighting every year. How many were there worldwide in 2025, do you think?',
+          q: 'Every year researchers at Uppsala University, in Sweden, count the armed conflicts in which a government is fighting. How many were there worldwide in 2025, do you think?',
           hint: 'They also count smaller fighting, not only large wars.',
           options: ['About 15', 'About 35', 'About 65', 'About 150'],
           answer: 'About 65',
@@ -89,7 +89,7 @@ export default {
         {
           q: 'Researchers counted 12 armed conflicts in an invented part of the world, in 7 countries. A colleague says: “So there is fighting in 12 countries.” That is not right. What can you tell from those two numbers?',
           hint: 'Try to spread 12 conflicts over 7 countries.',
-          options: ['In 5 conflicts two countries fought each other', 'In 5 countries the fighting was already over', 'At least one country had several at the same time', 'In those 7 countries the government fought rebels'],
+          options: ['In 5 conflicts two countries fought one another', 'In 5 countries the fighting was already over', 'At least one country had several at the same time', 'In those 7 countries the government fought rebels'],
           answer: 'At least one country had several at the same time',
           why: 'Twelve conflicts fit into seven countries only if at least one country has more than one. A government can be fighting several groups at once. Who fought whom, these two numbers do not tell you.',
         },
@@ -256,9 +256,9 @@ export default {
           why: 'The sentence is about the ending: there was a ceasefire and the armies went back. Why they fought, who helped and what stayed open you still have to look up. That is a quick way to see what an article does not tell you.',
         },
         {
-          q: 'In April 1982 Argentine troops landed on the Falkland Islands (in Argentina: Malvinas), which Argentina and the United Kingdom both call theirs. A day later the UN Security Council made a demand of Argentina. Which one?',
+          q: 'Argentina and the United Kingdom both say that the Falkland Islands (in Argentina: Malvinas) are theirs. In April 1982 Argentine troops landed there. A day later the UN Security Council made a demand of Argentina. Which one?',
           hint: 'The Council looked first at the fighting, not at the owner.',
-          options: ['Take your troops off the islands at once', 'Let the islanders vote on their future', 'Put your troops on the islands under the UN', 'Accept that the islands belong to the British'],
+          options: ['Take your troops off the islands at once', 'Let the islanders vote on their future', 'Put your troops there under UN command', 'Accept that the islands belong to the British'],
           answer: 'Take your troops off the islands at once',
           why: 'The Council demanded that the fighting stop and the Argentine troops leave at once. Whose islands they are, it did not decide. It called on both countries to settle that through diplomacy.',
         },
@@ -341,7 +341,7 @@ export default {
       title: 'The wars of today',
       pre: [
         {
-          q: 'Researchers at Uppsala University counted the deaths in fighting across the whole world for 2025. What share fell in one war, the one between Russia and Ukraine?',
+          q: 'Researchers at Uppsala University counted how many people worldwide were killed in fighting in 2025. What share of them were killed in the war between Russia and Ukraine?',
           hint: 'Think how large one war can be next to dozens of others.',
           options: ['About one in ten', 'About a quarter', 'About four in ten', 'About six in ten'],
           answer: 'About six in ten',
@@ -431,8 +431,8 @@ export default {
         {
           q: 'You hear a lot about the war in Ukraine and little about the one in Sudan. Yet most wars of today are more like the one in Sudan. In what way?',
           hint: 'Look at who is fighting whom.',
-          options: ['No weapons come in from other countries', 'The sides fighting are from the same country', 'There is no regular army taking part in it', 'There is a ceasefire after only a few months'],
-          answer: 'The sides fighting are from the same country',
+          options: ['No weapons come in from other countries', 'Both sides come from that same country', 'There is no regular army taking part in it', 'There is a ceasefire after the first few months'],
+          answer: 'Both sides come from that same country',
           why: 'In Sudan the army is fighting an armed group from the same country. That kind of war is the most common. A war between two countries, like the one between Russia and Ukraine, was rare for a long time, even if it fills the news.',
         },
         {
@@ -459,25 +459,25 @@ export default {
         {
           q: 'Someone says: “Big countries getting mixed up in a civil war with weapons and money is something of our time.” How was that in the Cold War, when the US and the Soviet Union faced each other?',
           hint: 'The two great powers did not fight each other directly.',
-          options: ['Back then they both kept out of it', 'Back then they often backed opposite sides', 'Back then they mostly backed the government together', 'Back then only the Soviet Union did so'],
+          options: ['Back then they both kept out of it', 'Back then they often backed opposite sides', 'Back then they mostly backed the government together', 'Back then the Soviet Union did so, the US did not'],
           answer: 'Back then they often backed opposite sides',
           why: 'The US and the Soviet Union each backed a side in many civil wars. So outside help is not new. What does change is who helps and by which route. So with every war, also ask who pays and who supplies.',
         },
         {
           q: 'In Sudan the army is fighting the RSF, an armed group. A client says: “Drones are too complicated for a group like that, only a real army has them.” What did UN investigators see in Sudan in 2026?',
           hint: 'Check for both sides what they used.',
-          options: ['Only the army attacked with drones', 'Only the RSF attacked with drones', 'Neither of them attacked with drones', 'Both of them attacked with drones'],
-          answer: 'Both of them attacked with drones',
+          options: ['The army attacked with drones, the RSF did not', 'The RSF attacked with drones, the army did not', 'Neither of them attacked with drones', 'Both of the sides attacked with drones'],
+          answer: 'Both of the sides attacked with drones',
           why: 'According to UN investigators, the army and the RSF both attacked with drones. So a drone is no longer something only a state has. That way a war also reaches places far from the front, where ordinary people live.',
         },
         {
           q: 'A colleague says: “Since drones came, everything about war is different.” What is the best answer?',
           kind: 'best',
           hint: 'Your colleague is partly right.',
-          options: ['“The weapons are, but it is still about territory and power.”', '“The weapons are, and so it is no longer about territory.”', '“It’s not that bad, since it is still about territory and power.”', '“That’s right, so there is little left to learn from old wars.”'],
+          options: ['“The weapons are, but it is still about territory and power.”', '“The weapons are, and so it is no longer about territory.”', '“Less than you think, it is still about territory and power.”', '“That’s right, so there is little left to learn from old wars.”'],
           answer: '“The weapons are, but it is still about territory and power.”',
-          close: '“It’s not that bad, since it is still about territory and power.”',
-          why: 'You agree with your colleague where you can, and also name what stayed the same. “It’s not that bad” is true as well, and fits if someone is afraid that everything is new. Here it skips what drones did change.',
+          close: '“Less than you think, it is still about territory and power.”',
+          why: 'You agree with your colleague where you can, and also name what stayed the same. “Less than you think” is true as well, and fits if someone is afraid that everything is new. Here it skips what drones did change.',
         },
       ],
       practice: [
@@ -506,7 +506,7 @@ export default {
           q: 'Not everything about the wars of today is new. What also happened in wars before 2000? Choose all that apply.',
           kind: 'all',
           hint: 'Think of what is fought over, whom it hits and how it stops.',
-          options: ['There was fighting over territory or over power', 'Civilians were attacked on purpose', 'A ceasefire brought the shooting to a halt', 'Both sides attacked with drones every day'],
+          options: ['There was fighting over territory or over power', 'Civilians were attacked on purpose', 'A ceasefire brought the shooting to a halt', 'Both sides attacked with hundreds of drones'],
           answers: ['There was fighting over territory or over power', 'Civilians were attacked on purpose', 'A ceasefire brought the shooting to a halt'],
           why: 'Territory and power, attacks on civilians and a ceasefire as an ending: they belong to the wars of the past and of today. Drones on both sides are something of today.',
         },
@@ -643,8 +643,8 @@ export default {
         {
           q: 'A newspaper calls an attack on a hospital a war crime. No judge has looked at it yet. How do you pass this news on honestly?',
           hint: 'Who said it, and who has not said anything yet?',
-          options: ['“It was a war crime, a newspaper calls it that for a reason.”', '“It was not a war crime, because there is no verdict yet.”', '“It was a war crime, because what was hit was a hospital.”', '“The newspaper calls it a war crime, a judge has not yet.”'],
-          answer: '“The newspaper calls it a war crime, a judge has not yet.”',
+          options: ['“It was a war crime, a newspaper calls it that for a reason.”', '“It was not a war crime, because there is no verdict yet.”', '“It was a war crime, because what was hit was a hospital.”', '“The newspaper calls it a war crime, no judge has done so yet.”'],
+          answer: '“The newspaper calls it a war crime, no judge has done so yet.”',
           why: 'Whether something is a war crime is for a judge to establish. Without a verdict you do not know yet: not that it was one, and not that it wasn’t. So say who is using the word. The newspaper may have good reasons.',
         },
         {
@@ -665,13 +665,13 @@ export default {
           q: 'You see a headline about a war: “Dozens of enemy tanks destroyed.” It says nothing more. What is the best first question?',
           kind: 'best',
           hint: 'Whose “enemy” do those tanks belong to?',
-          options: ['How many tanks were destroyed the week before?', 'How exactly were those destroyed tanks counted?', 'Is this report on other news sites as well?', 'Who reports this, and are they fighting too?'],
+          options: ['How many tanks were destroyed the week before?', 'How were those destroyed tanks counted?', 'Is this report on other news sites as well?', 'Who reports this, and are they fighting too?'],
           answer: 'Who reports this, and are they fighting too?',
-          close: 'How exactly were those destroyed tanks counted?',
+          close: 'How were those destroyed tanks counted?',
           why: 'The word “enemy” shows that one of the armies is probably speaking. Only when you know who says it can you weigh the report. How the tanks were counted is the best question once you know the sender. Other sites often copy the same report.',
         },
         {
-          q: 'In 2026 a UN fact-finding mission wrote that what the RSF, an armed group in Sudan, did in the city of El Fasher bears the marks of genocide. A friend asks: “So is that proven in court?” What do you say?',
+          q: 'A UN mission investigated what the RSF, an armed group in Sudan, did in the city of El Fasher. In 2026 it wrote that this bears the marks of genocide. A friend asks: “So is that proven in court?” What do you say?',
           hint: 'A mission investigates. What does a judge do?',
           options: ['Yes, because a UN mission like that is itself a court', 'No, but what the mission found should be taken seriously', 'Yes, because a court will simply take over such a report', 'No, and so the report is no more than an opinion'],
           answer: 'No, but what the mission found should be taken seriously',

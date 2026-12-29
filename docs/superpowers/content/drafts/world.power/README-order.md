@@ -129,3 +129,7 @@ Ruiltoets (gelezen met de ander in gedachten):
 ## Na de koude lezing (29 december 2026)
 
 Negen onduidelijke vragen zijn herschreven, en vragen die elkaar het antwoord gaven zijn uit elkaar gehaald (artikel 5, de zetel van het Internationaal Gerechtshof, Kreutz). `war#r6` vraagt nu naar korte conflicten (Kreutz, [O14]). Een verse lezer heeft de nieuwe teksten nog niet gezien.
+
+## Derde herstelronde (29 december 2026)
+
+`war#p0`, `war#r0`, `war#r3` en `lenses#c2` herschreven na de koude lezing. `war#c2` vroeg hetzelfde als `closed#c0` in `conflict` en koppelt nu verzonnen nieuwsberichten aan het soort einde. De kaart `end` zegt over Iran en Irak “zonder dat een van beide zich overgaf” in plaats van “zonder winnaar”. Engels: “comes under armed attack”.
