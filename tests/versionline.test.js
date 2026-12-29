@@ -59,7 +59,7 @@ test('offline state: ready, not ready, installing and the refusals', async () =>
 });
 
 test('app.js keeps the name of a failed registration', () => {
-  assert.match(src('src/app.js'), /register\('\.\/sw\.js'\)[^\n]*\.catch\(\(err\) => \{ app\.swError = err && err\.name; \}\);/);
+  assert.match(src('src/app.js'), /register\('\.\/sw\.js'\)[^\n]*\.catch\(\(err\) => \{ app\.swError = err && err\.name; \}\)\)?;/);
 });
 
 const tick = async () => { for (let i = 0; i < 30; i++) await Promise.resolve(); };
@@ -68,7 +68,7 @@ async function draw(lang, navigatorStub, cachesStub, extra, run) {
   Object.defineProperty(globalThis, 'navigator', { value: navigatorStub, configurable: true });
   Object.defineProperty(globalThis, 'caches', { value: cachesStub, configurable: true, writable: true });
   try {
-    const app = { t: translator(lang), lang, state: defaultState(), today: () => '2026-12-23', go() {}, toast() {}, setState() {}, updateSettings() {}, ...extra };
+    const app = { t: translator(lang), lang, state: defaultState(), today: () => '2026-12-23', accounts: { kept: () => [], unclaimed: () => false, staying: () => '' }, go() {}, toast() {}, setState() {}, updateSettings() {}, ...extra };
     const root = document.createElement('div');
     renderSettings(app, {}, root);
     const line = root.querySelector('.version-line');

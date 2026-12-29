@@ -2,13 +2,16 @@
 // either device survives. Device settings (API key, theme, language) and ui
 // state never leave the device. Pure.
 import { cleanVoiceLog } from './voicelog.js';
+import { cleanSpoken, mergeSpoken } from './spoken.js';
 import { mergeUnclear, cleanUnclear } from './unclear.js';
 import { BADGES, FILMS_SEEN_CAP } from './badges.js';
-import { cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanKenMedal, cleanChecks, cleanTests, cleanFolded, cleanCourseTitle, MEDAL_TIERS } from './storage.js';
-import { isObject as isObj, obj, UNSAFE_KEYS, perKey, minDefined, maxDefined, mergeLesson, mergePlans, higher, pickReview, mergeFolded, higherTitle, isDay, validProgramme } from './joins.js';
+import { cleanLessons, strings, cleanXpDays, cleanGoal, cleanMedals, cleanSpeakMedals, cleanTitles, cleanKenMedal, cleanChecks, cleanTests, cleanFolded, cleanCourseTitle, cleanXp, cleanFreezes, cleanStreak, validRound, validQuests, isMoment, MEDAL_TIERS, mergesOnRestore } from './storage.js';
+import { isObject as isObj, obj, UNSAFE_KEYS, perKey, minDefined, maxDefined, mergeLesson, mergePlans, higher, pickReview, mergeFolded, higherTitle, isDay, validProgramme, defuse } from './joins.js';
 import { DRILLS } from './progress.js';
+import { cleanLevelChecks, mergeLevelChecks } from './known.js';
+import { cleanCases, mergeCases } from './caserecord.js';
 import { foldAliases } from './idalias.js';
-import { cleanEvents } from './realweek.js';
+import { cleanEvents, laterReflection } from './realweek.js';
 import { cleanFriendAsks, cleanFriendRatings } from './friend.js';
 import { ALIAS_WAVES } from '../content/courses/aliases.js';
 
@@ -31,9 +34,9 @@ export function stripUnsafeKeys(value, depth = 1) {
   return Object.fromEntries(Object.entries(value).filter(([k]) => !UNSAFE_KEYS.has(k)).map(([k, v]) => [k, stripUnsafeKeys(v, depth + 1)]));
 }
 
-// Badges: { id: ts } for known ids only, ts a finite number >= 0. The merge keeps the earlier ts, so an unlock never goes away.
+// Badges: { id: ts } for known ids only, ts a moment (isMoment). The merge keeps the earlier ts, so an unlock never goes away.
 const BADGE_IDS = new Set(BADGES.map((b) => b.id));
-const cleanBadges = (v) => Object.fromEntries(Object.entries(obj(v)).filter(([k, t]) => BADGE_IDS.has(k) && typeof t === 'number' && Number.isFinite(t) && t >= 0));
+const cleanBadges = (v) => Object.fromEntries(Object.entries(obj(v)).filter(([k, t]) => BADGE_IDS.has(k) && isMoment(t)));
 const mergeBadges = (a, b) => {
   const out = cleanBadges(a);
   for (const [k, t] of Object.entries(cleanBadges(b))) out[k] = k in out ? Math.min(out[k], t) : t;
@@ -103,6 +106,15 @@ function mergeCourses(a, b) {
       // v17 Task 19: topic levels whose opener he has seen; the same union.
       seenLevels: [...new Set([...strings(cx.seenLevels), ...strings(cy.seenLevels)])].sort().slice(0, SEEN_LEVELS_CAP),
     };
+    // The spoken check for gold (spoken.js): the higher rating wins.
+    delete out.spoken;
+    if ('spoken' in cx || 'spoken' in cy) out.spoken = mergeSpoken(cx.spoken, cy.spoken);
+    // "Dit ken ik al": the attempts of the level checks (known.js).
+    delete out.levelChecks;
+    if ('levelChecks' in cx || 'levelChecks' in cy) out.levelChecks = mergeLevelChecks(cx.levelChecks, cy.levelChecks);
+    // The hard cases: the records of both sides (caserecord.js).
+    delete out.cases;
+    if ('cases' in cx || 'cases' in cy) out.cases = mergeCases(cx.cases, cy.cases);
     // v18 F3: the day he skipped the reviews; the later day wins, a malformed one is dropped.
     delete out.dueSkip;
     const ds = [cx.dueSkip, cy.dueSkip].filter((v) => typeof v === 'string' && /^\d{4}-\d{2}-\d{2}$/.test(v)).sort().pop();
@@ -144,24 +156,8 @@ function laterStreak(a, b) {
   return (a.count || 0) >= (b.count || 0) ? a : b;
 }
 
-const num = (v) => (typeof v === 'number' && Number.isFinite(v) ? v : 0);
-const validEntry = (e) => isObj(e) && typeof e.ts === 'number' && isObj(e.metrics);
-
-// An object with its own `toString` or `valueOf` (plain JSON can) throws as soon as it is compared, sorted or
-// made a number, which would stop every sync. It becomes null. The row and its direct fields are only read by
-// name (a map such as days may hold any key), so this starts one level below them.
-function defuse(v, depth = 0) {
-  if (v === null || typeof v !== 'object') return v;
-  if (depth > 1 && (Object.hasOwn(v, 'toString') || Object.hasOwn(v, 'valueOf'))) return null;
-  if (Array.isArray(v)) return v.map((x) => defuse(x, depth + 1));
-  return Object.fromEntries(Object.entries(v).map(([k, x]) => [k, defuse(x, depth + 1)]));
-}
-
 const finiteOnly = (v) => Object.fromEntries(Object.entries(obj(v)).filter(([, n]) => Number.isFinite(n)));
 
-// The home screen reads these without looking: a wrong shape would crash it on every start, and the merge would
-// push it on to every other device.
-const validQuests = (q) => isObj(q) && (q.day === null || isDay(q.day)) && Array.isArray(q.items) && q.items.every((x) => isObj(x) && typeof x.id === 'string');
 // null when the week is unreadable. A focus this version does not know (a newer app's drill) becomes null and the
 // week stays, so he is not asked again.
 function cleanWeekly(w) {
@@ -184,11 +180,11 @@ function clean(row, eventsCap) {
   if (!validQuests(r.quests)) delete out.quests;
   const weekly = cleanWeekly(r.weekly);
   if (weekly) out.weekly = weekly; else delete out.weekly;
-  out.xp = num(r.xp);
-  out.freezes = num(r.freezes);
+  out.xp = cleanXp(r.xp);
+  out.freezes = cleanFreezes(r.freezes);
   out.days = Object.fromEntries(Object.entries(obj(r.days)).filter(([, v]) => typeof v === 'number' && Number.isFinite(v)));
-  out.streak = isObj(r.streak) && typeof r.streak.lastDay === 'string' ? { count: num(r.streak.count), lastDay: r.streak.lastDay } : null;
-  out.history = arr(r.history).filter(validEntry);
+  out.streak = isObj(r.streak) && isDay(r.streak.lastDay) ? cleanStreak(r.streak) : null;
+  out.history = arr(r.history).filter(validRound);
   // Course review boxes run 1–6, as load() enforces locally.
   out.courseReviews = Object.fromEntries(Object.entries(obj(r.courseReviews)).filter(([, v]) => isObj(v)).map(([k, v]) => {
     const box = Math.round(Number(v.box));
@@ -204,10 +200,12 @@ function clean(row, eventsCap) {
   if (isObj(r.courses)) {
     out.courses = Object.fromEntries(Object.entries(r.courses).map(([k, c]) => {
       if (!isObj(c)) return [k, c];
-      const { folded, title, ...rest } = c;
+      const { folded, title, levelChecks, cases, spoken, ...rest } = c;
       const ct = 'title' in c ? cleanCourseTitle(title) : null;
       return [k, { ...rest, ...(isObj(c.lessons) ? { lessons: cleanLessons(c.lessons) } : {}), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests),
-        ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...(ct ? { title: ct } : {}) }];
+        ...('levelChecks' in c ? { levelChecks: cleanLevelChecks(levelChecks) } : {}),
+        ...('cases' in c ? { cases: cleanCases(cases) } : {}),
+        ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...('spoken' in c ? { spoken: cleanSpoken(spoken) } : {}), ...(ct ? { title: ct } : {}) }];
     }));
   }
   return out;
@@ -237,7 +235,7 @@ export function mergeStates(local, remote, waves = ALIAS_WAVES) {
     for (const e of [...arr(l.events), ...arr(r.events)]) {
       if (!e || !e.id) continue;
       const prev = byId.get(e.id);
-      if (!prev || (!prev.reflection && e.reflection)) byId.set(e.id, e);
+      byId.set(e.id, prev ? laterReflection(prev, e) : e);
     }
     return [...byId.values()];
   })();
@@ -265,10 +263,14 @@ export function mergeStates(local, remote, waves = ALIAS_WAVES) {
   return foldAliases(m, waves);
 }
 
+// What this tab holds, with what another tab of the same person stored since. Settings, ui and plan stay this tab's.
+export const joinTabs = (mine, stored) => mergeStates(clean(mine, Infinity), stored);
+
 // The state after a restore, from the phone's state and the parsed backup (both untrusted). The backup is cleaned
-// like a cloud row, so its damaged parts never stop a later sync. With sync on it is merged with what is on the
-// phone, which is cleaned too: nothing done here is dropped. Settings, ui and plan come from the backup.
+// like a cloud row, so its damaged parts never stop a later sync. With sync on, a backup of the same owner is merged
+// with what is on the phone, which is cleaned too: nothing done here is dropped. A backup of somebody else, or of
+// nobody we can name, replaces: nothing of this phone goes into it. Settings, ui and plan come from the backup.
 export function restoreState(device, backup) {
   const { settings, ui, plan } = backup;
-  return { ...(settings.syncOn ? mergeStates(clean(device, Infinity), backup) : clean(backup, Infinity)), settings, ui, plan };
+  return { ...(mergesOnRestore(device, backup) ? mergeStates(clean(device, Infinity), backup) : clean(backup, Infinity)), settings, ui, plan };
 }

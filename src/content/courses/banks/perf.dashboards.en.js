@@ -363,14 +363,14 @@ export default {
     // ---- board ----
     q('b32', 'board', 1, 'readboard', 'often sorted as SQDC (safety, quality, delivery, cost)', {
       kind: 'match',
-      q: 'The emergency department of a hospital sorts its tier 1 board into safety, quality, delivery and cost. Match each number to the row where it belongs.',
+      q: 'The emergency department has a team board with four rows. This week four things stood out. In which row do you write each thing?',
       pairs: [
-        ['Needle-stick injuries among staff this week', 'Safety'],
-        ['Prescriptions corrected after the pharmacist’s check', 'Quality'],
-        ['Discharge letters finished later than agreed', 'Delivery'],
-        ['Overtime hours of the nurses this week', 'Cost'],
+        ['A nurse pricked herself with a needle', 'Safety'],
+        ['A pharmacist took an error out of a prescription', 'Quality'],
+        ['Patients waited four hours for a doctor', 'Delivery'],
+        ['The team worked a lot of overtime', 'Cost'],
       ],
-      why: 'Injuries to staff are safety. A corrected prescription is a quality problem caught in time. A letter finished late was not delivered on time, and overtime is what the department spends on getting the work done.',
+      why: 'The prescription can also seem to be about safety. But the error was taken out before anybody got the medicine, so this is about work that was not right the first time. The needle did injure somebody. Delivery here means that patients are helped on time, and overtime costs money.',
     }),
     q('b33', 'board', 1, 'readboard', 'Start at the top, with safety.', {
       q: 'On a team board one box is red today: overtime, under Cost. Safety, Quality and Delivery are green. With which row do you start reading it out?',
@@ -395,16 +395,15 @@ export default {
       why: 'Bas picks it up, so his name goes next to the action. Putting Sam there turns the action into blame. Eva reported it and Noor leads the team, but they are not the ones you ask whether the printer is clean.',
     }),
     q('b35', 'board', 2, 'board', 'it works only if leaders look at it at fixed times and follow up the actions', {
-      kind: 'mc',
-      q: 'A plant manager says they value the team boards, but visit them only “when there is time”, and actions on the boards often stay open for weeks. What is the best change for them?',
+      q: 'A plant manager walks past the team boards “when there is time”. Actions on those boards stay open for weeks. He wants them done sooner. What do you advise him?',
       options: [
-        'Ask each team leader to email them a photo of the board every week, which they can look at when they have time',
-        'Plan fixed times at each board in their week and ask owners what became of the open actions',
-        'Add a trend chart to every number on the board, so that the development is easier to see',
-        'Ask team leaders to present every red number to them in a short talk',
+        '“Have photos of the boards mailed to you on Friday.”',
+        '“Be there at fixed times and ask how the actions are going.”',
+        '“Put a line with the figures, so that you see the trend.”',
+        '“Let teams write fewer actions on the board.”',
       ],
-      answer: 'Plan fixed times at each board in their week and ask owners what became of the open actions',
-      why: 'A board is only a visual control; it steers when leaders look at it at fixed times and follow up the actions. Photos and presentations put the leader further from the work, and a trend chart makes the board richer but does nothing about the follow-up that is missing.',
+      answer: '“Be there at fixed times and ask how the actions are going.”',
+      why: 'Actions stay open because nobody asks about them. If people know that you come and ask on Tuesday at nine, the action is done more often. With a photo you do see the board, but nobody has to explain anything. A trend line is handy to see what is going on, but nothing has been done yet.',
     }),
     q('b36', 'board', 2, 'board', 'Missed hour or day: write the reason next to it; if it keeps coming back, it becomes an action with an owner.', {
       chart: 'perf.dashboards.test.hours',

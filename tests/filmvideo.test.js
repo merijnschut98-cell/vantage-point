@@ -12,7 +12,8 @@ import { listenGuard, werLimit } from '../films/_kit/listen-guard.mjs';
 import { glossCase } from '../films/_kit/build-film.mjs';
 import { NARRATION_MIN, NARRATION_WPS } from '../films/_kit/assert.mjs';
 import { videoOf, readAlong, filmDataOf } from '../src/ui/film.js';
-import { lessonPhases, lessonSteps, lessonBack } from '../src/core/course.js';
+import { filmIsMain } from '../src/core/course.js';
+import { reelCards } from '../src/core/reel.js';
 
 // ------------------------------------------------------------ the audio timeline
 test('audio timeline: lines follow each other with a breath, scenes open with a look and hold after the last line', () => {
@@ -706,16 +707,12 @@ test('filmDataOf: the data block of a film page, or null', () => {
 });
 
 // ------------------------------------------------------------ the app: the steps
-test('a lesson with a film: Raden · Film · Check (the film covers the worked example, v16); without one it keeps Lezen · Voorbeeld', () => {
-  const withFilm = { pre: [{}], teach: ['a', 'b'], film: 'eng.machining.turning', example: { kind: 'worked', text: 'x' } };
-  assert.deepEqual(lessonPhases(withFilm), ['pre', 'film', 'quiz']);
-  assert.deepEqual(lessonSteps(lessonPhases(withFilm), 'film').map((s) => `${s.id}:${s.state}`), ['guess:done', 'film:current', 'check:todo']);
-  assert.deepEqual(lessonPhases({ pre: [{}], teach: ['a'] }), ['pre', 'teach', 'example', 'quiz']);
-  assert.deepEqual(lessonPhases({ teach: ['a'], film: 'eng.x.y' }), ['film', 'quiz']);
-  // back from the check goes to the film; back from the film to the last guess
-  const phases = lessonPhases(withFilm);
-  assert.deepEqual(lessonBack({ p: 2, block: 0, pre: 0 }, phases, withFilm), { p: 1, block: 0, pre: 0 });
-  assert.deepEqual(lessonBack({ p: 1, block: 0, pre: 0 }, phases, { ...withFilm, pre: [{}, {}] }), { p: 0, block: 0, pre: 1 });
+test('a lesson with a film: guess, film, check (the film covers the worked example, v16); without one it keeps the reading and the example', () => {
+  const kinds = (l) => reelCards({ title: 'T', ...l }, { filmMain: filmIsMain(l) }).map((c) => c.kind);
+  const ex = { kind: 'worked', text: 'x' };
+  assert.deepEqual(kinds({ pre: [{}], teach: ['a', 'b'], film: 'eng.machining.turning', example: ex }), ['pre', 'film', 'quiz', 'done']);
+  assert.deepEqual(kinds({ pre: [{}], teach: ['a'], example: ex }), ['pre', 'teach', 'example', 'quiz', 'done']);
+  assert.deepEqual(kinds({ teach: ['a'], film: 'eng.x.y' }), ['film', 'quiz', 'done']);
 });
 
 // ------------------------------------------------------------ the service worker: byte ranges

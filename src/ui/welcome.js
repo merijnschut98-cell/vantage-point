@@ -9,6 +9,8 @@ import { shownTabs } from './subjectbar.js';
 export function renderWelcome(app, _params, root) {
   let i = 0;
   const main = h('main', { class: 'screen welcome' });
+  // The phone's back: the slide before this one; from the first slide it leaves the app (ui/backnav.js).
+  main.vpBack = () => { if (i > 0) { i -= 1; show(); } };
   root.append(main);
 
   const done = (screen = 'home') => {
@@ -28,6 +30,8 @@ export function renderWelcome(app, _params, root) {
     ];
     const s = slides[i];
     const last = i === slides.length - 1;
+    main.setAttribute('data-step', String(i));
+    if (i > 0) main.setAttribute('data-back', ''); else main.removeAttribute('data-back');
     main.replaceChildren(
       h('div', { class: 'welcome-top' },
         i === 0

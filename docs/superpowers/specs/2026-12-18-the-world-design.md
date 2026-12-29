@@ -66,7 +66,7 @@ Changes from the first proposal, with reasons:
 - **"Hoe we hier kwamen" (turning points of history) is not in v1.** It is the hardest to keep neutral and the furthest from his daily conversations. Each module already teaches the history its topics need (why the EU exists, why the euro came). It can come later as a sixth module (`world.history`, a `coming` place on the map). D2.
 - **Overlap with Engineering is avoided on purpose.** "Hoe dingen werken" teaches everyday phenomena (fire, weather, the body, chips), not plant technology. Energy markets, grid and cost engineering stay in Engineering and are cross-linked, not repeated.
 
-Each module has four topics, so 16 lessons each, 80 in total, plus a bank per module.
+Each module has four topics, so 16 lessons each, 80 in total, plus a bank per module. (29 December: `world.power` got a fifth topic, war then and now, so 20 lessons and 60 test items.)
 
 ### 2.3 The topics per module (the level proposal)
 
@@ -109,6 +109,7 @@ Calculations: at most two simple one-step items per bank (a percentage, a compar
 | De Europese Unie | What the EU is, its members, the euro | Commission, Parliament, Council: who does what | How an EU law reaches a factory: directive versus regulation (links to NIS2 and the Machinery Regulation in Engineering) | Majority versus unanimity, enlargement, and the tension between national and European power |
 | Staatsvormen en verkiezingen | Democracy, autocracy, monarchy; president versus prime minister | Electoral systems: proportional, first past the post, the US electoral college | How democracies weaken or recover, and how indices such as V-Dem measure it (with their critics) | Reading polls and results; why each system produces its own party landscape |
 | Internationale orde en conflict | The UN, NATO and what they are for | The Security Council and the veto; NATO Article 5 | Why wars start and end: deterrence, the security dilemma, sanctions | Three lenses (realism, liberalism, constructivism) to read the same news in more than one way |
+| Oorlog toen en nu (added 29 December) | What we call a war: conflict, war, ceasefire, peace, and the two rules | Three wars that are over, and three ways the fighting stopped | The wars of today (Ukraine, Sudan) and how they differ from the past | Reading war news: death counts, legal terms, disputed causes and ends, each with its holders |
 
 Lasting lessons name institutions and rules, never current office holders or current poll numbers (section 4).
 
@@ -206,7 +207,7 @@ export default {
 
 ### 3.4 Pack validator (`src/content/courses/validatenow.js`, run by `validate.js`)
 
-Fails on: a missing nl or en string; word counts outside the limits; `module` or `topic` that does not exist; `asOf` after `published`, or more than 21 days before it; `expires` after `published` plus 12 weeks, or before `published`; a source without an https URL, a date, or a tier; a source dated after `asOf`; fewer than one tier-A or two tier-B sources; `contested: true` without 2 to 4 views; a question that is not a tap kind (except a gap of one word); fewer than 8 or more than 12 items; fewer than four modules covered; a pack in `index.js` that is not in `SHELL`, or an expired pack still in the index.
+Fails on: a missing nl or en string; word counts outside the limits; `module` or `topic` that does not exist; `asOf` after `published`, or more than 21 days before it; `expires` after `published` plus 12 weeks, or before `published`; a source without an https URL, a date, or a tier; a source dated after `asOf`; fewer than one tier-A or two tier-B sources; `contested: true` without 2 to 4 views; a question that is not a tap kind (except a gap of one word); fewer than 8 or more than 12 items; fewer than four modules covered; a pack in `index.js` that is not in `SHELL`. An expired pack still in the index is a warning (ruling of 23 Dec): the app hides it, and it must not hold up another push.
 
 ### 3.5 How it appears in the app
 
@@ -215,7 +216,7 @@ Fails on: a missing nl or en string; word counts outside the limits; `module` or
 - **The pack screen** is the lesson reel (16 Dec): each item is one card (part) with title, text, the views when contested, the source line ("Bron: CBS, 12 dec 2026"), and a fold "Waarom het ertoe doet" with the `why` and a link to the lasting lesson. Then its one or two questions. XP per item as for a micro part.
 - **Progress**: a pack is stored as a lesson record in `courses.world.lessons['world.now.d20261228']`, with its done parts. The record stays after expiry (history); the pack screen does not.
 - **Review pile (D5)**: "Wereld nu" questions do **not** enter the spaced review. Their intervals (up to 120 days) outlive the news. What lasts is the topic: finishing an item offers the linked lesson. No medal, no title and no bank for `world.now`; it does not count toward the module or subject standing.
-- **Offline**: the index and the live packs are precached in `SHELL`.
+- **Offline**: the index and the live packs are precached in `SHELL`. For these files the service worker asks the network first (3 seconds, then the kept copy), so a corrected or withdrawn item is right at the next look (review of 23 Dec).
 - **Feedback**: the existing unclear tap ("Snap ik niet") on an item is read in the help-ladder report; an item Merijn flags is checked in the next pack session and corrected or withdrawn by a push.
 
 **If D5 = b:** pack questions go into the pile with `subject: 'world'`, and `dueCourseQuestions` and `dueCount` must skip boxes whose pack is not in the live index (an expired box must not count as due). Sync never deletes, so the filter, not a cleanup, is what keeps them out.
@@ -341,6 +342,12 @@ Antwoord per letter. De aanbevolen optie staat steeds eerst.
 9. **Rekenen in dit vak**
    a. Zoals Engineering: hooguit twee eenvoudige rekenvragen per oefentoets, getallen vooral vergelijken en lezen (aanbevolen)
    b. Zoals Projecten: eenvoudige sommen overal toegestaan
+
+### Merijn's answers (23 Dec 2026)
+
+D1 b: Wereldkennis / World knowledge. D2 b: six modules, history from the start (96 lessons). D3 a: pilot Money and the economy. D4 b: a "Wereld nu" pack every week, 8 to 12 items; how it is made is ours to choose ("We can also do that with an AI call if that's better. But I leave that up to you"). D5 a: not in the review pile. D6 a: tap questions first, a map question later. D7 a: a review agent checks every source, then we publish. D8: he was asked anew when to build; his answer: as soon as the card stacks are live, before Speaking continues. D9 b: simple sums allowed everywhere, as in Projecten.
+
+Ruling on D4: a scheduled session every week writes and checks the pack, not an AI call from the app. Every number is checked against its source before he sees it, it works offline, it needs no key, and it costs the app nothing. An AI call in the app would show unchecked news. The scheduled task is made when the pack mechanism and the first pack are approved.
 
 ## 8. Build order once Merijn decides
 

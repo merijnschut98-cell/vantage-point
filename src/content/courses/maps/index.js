@@ -4,8 +4,9 @@ import pm from './pm.js';
 import eng from './eng.js';
 import speak from './speak.js';
 import perf from './perf.js';
+import world from './world.js';
 
-const MAPS = { pm, eng, speak, perf };
+const MAPS = { pm, eng, speak, perf, world };
 export const mapFor = (subject) => MAPS[subject] || null;
 
 // D2 (DMAIC road): the phase of a module on its subject's map: the phase it is in

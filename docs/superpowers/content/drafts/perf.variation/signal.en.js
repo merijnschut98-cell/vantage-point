@@ -373,14 +373,9 @@ export default {
       pre: [
         {
           q: 'A weekly KPI went from 86% to 83%. What do you need to know before calling it a real change?',
-          options: [
-            'Who was in charge of the team in the week of the drop',
-            'What the annual target is for this KPI',
-            'What the number was in the same week last year',
-            'How much the number normally moves each week',
-          ],
+          options: ['Who was in charge of the team in the week of the drop', 'What the annual target is for this KPI', 'What the number was in the same week last year', 'How much the number normally moves each week'],
           answer: 'How much the number normally moves each week',
-          why: 'A drop of three points means nothing if the number routinely moves by five.',
+          why: 'If the number goes up and down about five points every week, three points off is quite normal. If it hardly ever moves, something has probably happened. The annual goal only tells you whether you are satisfied, not whether something changed.',
         },
       ],
       parts: [
@@ -487,32 +482,23 @@ export default {
           why: 'The limits follow from the average moving range. Small jumps give narrow limits, so at A 78 falls outside them. At B such a week is ordinary noise.',
         },
         {
-          q: 'Weekly values stay inside the natural process limits, but the average is below target. What does that call for?',
-          options: [
-            'Explaining the weeks below target in the review',
-            'Recomputing the limits weekly to keep them current',
-            'Changing the system: it is stable but not good enough',
-            'Narrowing the target range until more weeks turn green',
-          ],
-          answer: 'Changing the system: it is stable but not good enough',
-          why: 'There is no special cause to find. Only a change in the system moves a stable process.',
+          q: 'A weekly figure has moved around 82% for half a year, without strange outliers. The target is 90%. The team faithfully discusses the bad weeks, but keeps finding a different cause. What brings the target closer?',
+          options: ['Look into the bad weeks more thoroughly, with more time', 'Raise the target in steps: first 84%, then 87%', 'Set up the work itself differently, for good and bad weeks', 'Compare the bad weeks with the best weeks of the year'],
+          answer: 'Set up the work itself differently, for good and bad weeks',
+          why: 'Without outliers a bad week is simply chance, and there you will not find a cause. This work delivers about 82%, so the work must change. Looking into a bad week is good when the figure falls outside its normal limits. Another target does not change the work.',
         },
         {
-          q: 'By the usual rules, which pattern is a signal on an XmR chart?',
-          options: ['One week below the target line', 'Two weeks in a row lower than the week before', 'Nine weeks in a row above the average', 'The lowest week of the last month'],
-          answer: 'Nine weeks in a row above the average',
-          why: 'A long run on one side is unlikely by chance. The others happen routinely in a stable process.',
+          q: 'A weekly figure averages 85 and normally moves between 74 and 96. From week to week it differs by 13 points at most. The target is 90. Which pattern tells you that something has really changed?',
+          options: ['One week at 76, the lowest of the year', 'Three weeks in a row below the target of 90', 'Nine weeks in a row between 86 and 89', 'A drop from 90 to 80 in one week'],
+          answer: 'Nine weeks in a row between 86 and 89',
+          why: 'Without a change a week falls above 85 as easily as below it. Nine times on the same side is then very unlikely. The drop of ten points is alarming, but falls within the ordinary variation, just like 76. The target says what you want, not what has changed.',
         },
         {
-          q: 'You calculate natural process limits from a team’s weekly data. What do those limits tell you about the process?', hint: 'Think of the difference between what a process does and what you want from it.',
-          options: [
-            'The range this process produces by itself',
-            'The range of values the customer accepts from the plant',
-            'The target range the management team has agreed',
-            'The range the best plant in the group achieves',
-          ],
-          answer: 'The range this process produces by itself',
-          why: 'They are computed from the process’s own data: its voice, not the customer’s wish or the target.',
+          q: 'With a team’s weekly numbers you work out between which limits the number normally moves up and down. What do you know then?',
+          hint: 'Think of the difference between what a process does and what you want from it.',
+          options: ['What to expect if the work stays as it is', 'What the customer still finds good enough', 'What management agreed with this team', 'What the company’s best team can achieve'],
+          answer: 'What to expect if the work stays as it is',
+          why: 'You use only what the team really achieved, so the limits show what the work produces now. What the customer or management wants is not in those numbers. If the target lies outside the limits, something about the work has to change.',
         },
         {
           q: 'A manager says: “This week was red, so something has changed.” What is wrong with that reasoning?',

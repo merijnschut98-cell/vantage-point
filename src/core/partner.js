@@ -61,7 +61,7 @@ export function parsePartnerReply(message) {
   return { ok: true, reply, end: !!res.data.end_conversation };
 }
 
-export async function runPartner(apiKey, args, loadSdk) {
-  const res = await callClaude(apiKey, buildPartnerRequest(args), loadSdk);
+export async function runPartner(apiKey, args, loadSdk, signal) {
+  const res = await callClaude(apiKey, buildPartnerRequest(args), loadSdk, signal);
   return res.ok ? parsePartnerReply(res.message) : res;
 }

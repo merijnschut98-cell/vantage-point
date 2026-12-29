@@ -8,7 +8,7 @@ import { MODULES, loadModule } from '../src/content/courses/index.js';
 import {
   kindOf, judge, grade, normalizeWord, editDistance, shuffled, answerText, valueText, SELECT_ALL_PROGRESS,
 } from '../src/core/questionkinds.js';
-import { judge as courseJudge, startQuiz, answerQuiz, guessCompare } from '../src/core/course.js';
+import { judge as courseJudge, guessCompare } from '../src/core/course.js';
 
 const mc = { q: 'Wat?', options: ['a', 'b', 'c', 'd'], answer: 'b', why: 'w' };
 const best = { kind: 'best', q: 'Wat is de beste eerste stap?', options: ['a', 'b', 'c', 'd'], answer: 'b', close: 'c', why: 'b, omdat; c ook verdedigbaar' };
@@ -221,19 +221,6 @@ test('course: the guess comparison works for the old and the new kinds', () => {
   const n = guessCompare({ q: 'n', number: 2, tolerance: 0.1, unit: 'm', why: 'w', guess: '3' }, '2');
   assert.deepEqual(n, { guess: '3 m', now: '2 m', answer: '2 m', guessOk: false, nowOk: true });
   assert.equal(guessCompare({ ...all, guess: ['a'] }, ['a', 'c', 'd']).nowOk, true);
-});
-
-test('quiz flow: the new kinds go through answerQuiz and the retry pass', () => {
-  const qs = [{ ...all, id: 'x#r0' }, { ...gap, id: 'x#r1' }, { ...order, id: 'x#r2' }, { ...match, id: 'x#r3' }, { ...best, id: 'x#r4' }];
-  let st = startQuiz(qs);
-  st = answerQuiz(st, qs, ['a', 'c']); // wrong
-  st = answerQuiz(st, qs, 'kritieke');
-  st = answerQuiz(st, qs, ['d', 'm', 'a', 'i', 'c']);
-  st = answerQuiz(st, qs, [['l1', 'r1'], ['l2', 'r2'], ['l3', 'r3']]);
-  st = answerQuiz(st, qs, 'c'); // the runner-up: wrong
-  assert.equal(st.phase, 'review');
-  assert.deepEqual(st.firstTry, { 'x#r0': false, 'x#r1': true, 'x#r2': true, 'x#r3': true, 'x#r4': false });
-  assert.deepEqual(st.misses, [0, 4]);
 });
 
 // Content written before the kinds engine has no kind field. A synthetic legacy
