@@ -80,6 +80,7 @@ export default {
         {
           id: 'lift',
           title: 'Lifting gear and working load',
+          model: { id: 'eng.mechanics.forces.lift', after: 0 },
           teach: [
             'Lifting gear such as slings, shackles (U-shaped links closed by a pin) and hoists carries a working load limit (WLL): the maximum load it may lift in normal use, on a tag or stamped on the part. The breaking load is several times higher, typically 4 to 7 times, but that margin is not yours to use.\n\nA common mistake: forgetting the sling angle: with two legs spread 120° apart, each leg carries the full load. On the floor, ask: where is the WLL tag, and who checked the angle?',
           ],
@@ -497,6 +498,7 @@ export default {
         {
           id: 'section',
           title: 'Bending stress and section modulus',
+          model: { id: 'eng.mechanics.bending.section', after: 0 },
           teach: [
             'Bending stress is σ = M / W: the bending moment divided by the section modulus W, a number that says how well a cross-section resists bending. For a rectangle W = b × h² / 6 (b the width, h the height in the load direction); for a solid round shaft W ≈ 0.1 × d³.\n\nWork in N and mm: a moment in Nm × 1,000 gives Nmm, and Nmm / mm³ gives MPa. Most hand calculation errors are unit errors.',
           ],
@@ -732,6 +734,7 @@ export default {
         {
           id: 'singular',
           title: 'Singularity: a false peak',
+          model: { id: 'eng.mechanics.calccheck.singular', after: 0 },
           teach: [
             'A singularity is a spot where the model shows a stress that isn’t real: usually a perfectly sharp inside corner, or a point load. Refine the mesh and the peak keeps climbing, 300, 450, 700 MPa, without settling.\n\nEngineers handle it by modelling the real radius, or by reading the stress a small distance away. A peak that settles when the mesh is refined is real; one that keeps climbing is the model.',
           ],
@@ -1566,6 +1569,7 @@ export default {
         {
           id: 'docs',
           title: 'Types of certificates',
+          model: { id: 'eng.mechanics.traceability.docs', after: 0 },
           teach: [
             'EN 10204 defines the types of inspection documents. A 2.1 is only a declaration that the product meets the order. A 2.2 test report gives results of the maker’s routine tests, not necessarily from your batch. An inspection certificate 3.1 gives test results of the actual delivered batch, signed by the maker’s inspector, independent of production. A 3.2 is also signed by an inspector of the buyer or a third party.\n\nSafety-critical parts usually ask for 3.1; pressure equipment and offshore often 3.2.',
           ],
@@ -2045,6 +2049,7 @@ export default {
         {
           id: 'fatigue',
           title: 'Reading fatigue',
+          model: { id: 'eng.mechanics.fracture.fatigue', after: 0 },
           teach: [
             'A fatigue fracture shows beach marks spreading from the start, and a rough final zone where the rest broke at once. The size of that final zone shows the load: small means a low nominal stress and a long life; large means a high stress.\n\nRatchet marks, small steps on the edge between several crack starts, point to several origins: a high stress or a sharp stress concentration all around, such as a sharp shoulder on a shaft.',
           ],
@@ -2236,6 +2241,7 @@ export default {
         {
           id: 'range',
           title: 'Range, amplitude and mean',
+          model: { id: 'eng.mechanics.snlife.range', after: 0 },
           teach: [
             'A fatigue calculation starts with the stress cycle. The stress range Δσ is the difference between the highest and lowest stress: σmax − σmin. The stress amplitude is half of that, and the mean stress is the middle: (σmax + σmin) / 2.\n\nA shaft that swings from −100 to +100 MPa has a range of 200, an amplitude of 100 and a mean of 0. A bolt swinging from 400 to 460 has a range of only 60 but a high mean.',
           ],
@@ -2455,6 +2461,7 @@ export default {
         {
           id: 'weak',
           title: 'Why welds are weak',
+          model: { id: 'eng.mechanics.weldfatigue.weak', after: 0 },
           teach: [
             'Welds are the weak spots of a structure in fatigue. The weld toe, where weld metal meets the plate, is a notch; welding leaves residual stress, stress locked in by cooling, often near yield; and small flaws act as ready-made cracks.\n\nSo welded details are designed by stress range alone, with S-N curves from codes such as EN 1993-1-9 (Eurocode 3) or the IIW recommendations of the International Institute of Welding.',
           ],
@@ -2724,6 +2731,7 @@ export default {
         {
           id: 'galvanic',
           title: 'Galvanic corrosion',
+          model: { id: 'eng.mechanics.materials.galvanic', after: 0 },
           teach: [
             'Galvanic corrosion: put two different metals in contact in a wet environment and they form a battery. The less noble metal, the one that gives up electrons more easily, corrodes fast: aluminium or zinc against stainless steel, for example.\n\nOn site you see white powder around stainless bolts in an aluminium frame. The fix is to break the circuit: insulating washers and sleeves, sealant, or keeping it dry. The sharp question: which metals touch here, and does it get wet?',
           ],
@@ -3317,6 +3325,7 @@ export default {
         {
           id: 'function',
           title: 'Choosing by function and cost',
+          model: { id: 'eng.mechanics.selection.function', after: 0 },
           teach: [
             'Material choice starts from the function: strength, stiffness, wear, corrosion, temperature, weight. Then the process: can it be machined, welded, formed and heat treated in your shop? Then supply: standard sizes, lead time, more than one source. Then cost per part, not per kg.\n\nMichael Ashby’s method, from his book on materials selection, ranks materials on such combinations, for example strength per kg or stiffness per euro.',
           ],
