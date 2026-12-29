@@ -23,6 +23,7 @@ export default {
         {
           id: 'three',
           title: 'Drie verschillende dingen',
+          model: { id: 'speak.pressure.claim.three', after: 0 },
           teach: [
             'Dagstart bij een bedrijf dat liften onderhoudt. Je zegt: “De bussen moeten ’s avonds al worden klaargezet.” Arjan haalt zijn schouders op: “Vind jij.”\n\nHij heeft gelijk. Je gaf alleen een bewering: wat jij vindt. Daar horen er twee bij.\n\nDe reden: waarom. “Dan hoeven de monteurs niet terug naar het magazijn.”\n\nHet bewijs: waaraan hij het kan zien. “Dinsdag reed er een twee keer terug voor een deurrol.”',
             'Een nee over je eigen tijd, zoals “Ik kan er geen klant bij hebben”, hoef je niet te bewijzen. Een mening over hoe anderen moeten werken wel.\n\nDe vorm om dit in dertig seconden te zeggen staat in “Dertig seconden met PREP”. Hier gaat het om wat erin zit: welke reden en welk bewijs kunnen je punt dragen.',
@@ -200,6 +201,7 @@ export default {
         {
           id: 'nod',
           title: 'Tot hij knikt',
+          model: { id: 'speak.pressure.both.nod', after: 0 },
           teach: [
             'Inpakhal van een webwinkel. Jij wilt elke tafel hetzelfde indelen. Ruben schudt zijn hoofd: “Mijn mensen pakken ’s avonds andere dingen in dan ’s ochtends.”\n\nReageer nog niet. Zeg eerst zijn kant: “Eén indeling past bij de ochtend en zit ’s avonds in de weg. Heb ik dat goed?”\n\nZegt hij nee, dan weet je nog niet waar het om gaat. Pas aan tot hij knikt. Laat motieven weg: “Jij houdt niet van verandering” is zijn kant niet.',
           ],
@@ -226,6 +228,7 @@ export default {
         {
           id: 'weak',
           title: 'En waar wankel jij zelf?',
+          model: { id: 'speak.pressure.both.weak', after: 0 },
           teach: [
             'Kijk nu met zijn ogen naar je eigen verhaal. Welk stuk staat het minst stevig: je bewering, je reden of je bewijs? Dat is je zwakke plek.\n\nVaak is het je bewijs: één ploeg gezien, één rustige dag geteld.\n\nZoek het vóór het overleg op. Meet bij, vraag na, of bedenk wat je eerlijk zegt als het ter sprake komt. Verstoppen helpt niet: de ander vindt de plek ook.',
           ],
@@ -382,6 +385,7 @@ export default {
         {
           id: 'which',
           title: 'Toegeven of weerleggen?',
+          model: { id: 'speak.pressure.concede.which', after: 0 },
           teach: [
             'Ziekenhuiskeuken. Jij wilt dat patiënten hun lunch op de dag zelf kiezen. De bezwaren komen snel.\n\nKijk per bezwaar of het waar is.\n\nWaar, en je plan kan ertegen: toegeven.\nNiet waar, en jij kunt dat laten zien: weerleggen.\nWaar, en je plan gaat eraan stuk: dan past je voorstel niet meer, en pas je het aan.\nWeet je het niet: zeg wat je gaat nakijken.\n\nToegeven om aardig te zijn telt niet.',
           ],
@@ -607,6 +611,7 @@ export default {
         {
           id: 'bend',
           title: 'Buigen zonder krimpen',
+          model: { id: 'speak.pressure.yield.bend', after: 0 },
           teach: [
             'Komt je omslagpunt in zicht, zeg het dan hardop en rechtop: “Dat verandert mijn advies.” Dan wat het veranderde, en wat je nu voorstelt.\n\nGeen lange sorry, geen “dan zat ik er helemaal naast”. Je had vooraf gezegd wat je zou overtuigen, en dat is gebeurd.\n\nEn is het niet gebeurd? Dan verander je je advies ook niet een beetje om van het gezeur af te zijn.',
           ],
@@ -624,6 +629,7 @@ export default {
         {
           id: 'truth',
           title: 'Wat niet weg kan',
+          model: { id: 'speak.pressure.yield.truth', after: 0 },
           teach: [
             'Een klant vraagt: “Haal die bevinding eruit.” Over veel kun je praten: de woorden, de plek in het rapport, de toon, wat zij er al aan doet, wat wél goed gaat.\n\nNiet over de vraag of het gebeurd is. Is het waar, dan blijft het staan, met het getal erbij.\n\nHoudt de klant vol, beslis dat dan niet alleen. Zeg dat je het met je eigen projectleider bespreekt, en doe dat.',
           ],

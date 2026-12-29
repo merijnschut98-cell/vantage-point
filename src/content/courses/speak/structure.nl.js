@@ -40,6 +40,10 @@ export default {
     {
      "id": "behind",
      "title": "De vraag achter de vraag",
+     "model": {
+      "id": "speak.structure.first.behind",
+      "after": 0
+     },
      "teach": [
       "“Heb je het druk?” Dat klinkt als belangstelling. Vaak wil je collega weten of er nog iets bij kan.\n\nHoor je zo’n vraag achter de vraag, geef dan daar antwoord op: “Deze week kan er nog één kleine klus bij.” Twijfel je, zeg dan wat je denkt te horen: “Bedoel je of ik iets kan overnemen?”\n\nGa niet te lang zitten raden. Vraagt iemand ja of nee, zeg dan eerst ja of nee."
      ],
@@ -230,6 +234,10 @@ export default {
     {
      "id": "steps",
      "title": "Punt, reden, voorbeeld, punt",
+     "model": {
+      "id": "speak.structure.prep.steps",
+      "after": 0
+     },
      "teach": [
       "“Moeten nieuwe planners eerst een week op de vloer meelopen?” Iedereen kijkt naar jou. Eén zin is nu wat weinig.\n\nPREP geeft je een volgorde: punt, reden, voorbeeld, punt (point, reason, example, point). Je zegt wat je vindt en waarom. Dan iets wat echt gebeurd is. En je eindigt waar je begon.\n\nDe stappen zelf noem je niet. Niemand zegt in een overleg: “En nu mijn reden.”"
      ],
@@ -433,6 +441,10 @@ export default {
     {
      "id": "four",
      "title": "Wat wil de ander weten?",
+     "model": {
+      "id": "speak.structure.pick.four",
+      "after": 0
+     },
      "teach": [
       "PREP past als iemand vraagt wat je vindt. Vaak wil hij iets anders weten, en dan past een ander raamwerk (frame): een vaste volgorde voor je verhaal.\n\nWat heb je meegemaakt? STAR, uit “Vertel wat jij deed”: situatie, taak, actie, resultaat.\nWat is er aan de hand? Wat, dus wat, wat nu.\nWat stel je voor? Probleem, oplossing, voordeel.\n\nLuister dus eerst naar de vraag. Je favoriete volgorde komt daarna pas."
      ],
@@ -446,6 +458,10 @@ export default {
     {
      "id": "news",
      "title": "Wat, dus wat, wat nu",
+     "model": {
+      "id": "speak.structure.pick.news",
+      "after": 0
+     },
      "teach": [
       "“Er stonden vanochtend vier vrachtwagens voor de poort.” En dan? Met nieuws alleen kan niemand iets.\n\nDus wat: wat merkt deze luisteraar ervan? Voor het magazijn is het drukte om half acht. Voor de planner is het een rit die te laat vertrekt. Hier kies je, per persoon.\n\nWat nu: wat ga jij doen, of wat vraag je van hem?"
      ],
@@ -644,6 +660,10 @@ export default {
     {
      "id": "build",
      "title": "Van bekend naar besluit",
+     "model": {
+      "id": "speak.structure.mt.build",
+      "after": 1
+     },
      "teach": [
       "Voor een collega is wat, dus wat, wat nu genoeg. In het MT moet er ook gekozen worden, en dan helpt SCQA: situatie, complicatie, vraag, antwoord (situation, complication, question, answer).\n\nDe eerste drie zijn van Barbara Minto. Je kent ze uit Projecten, uit “Het voorstel schrijven”. Op papier leg je de situatie uit. Hier krijgt ze één zin, want ze weten het al.",
       "“In mei keurde het lab een partij binnen drie dagen goed. Met de nieuwe sauzen duurt het weer vijf dagen. Wachten we tot het lab eraan gewend is, of helpen we nu? Ik adviseer helpen: vier weken lang twee dagen een extra analist, vanaf maandag.”\n\nDe tweede zin is de complicatie: daardoor valt er vandaag iets te kiezen. In de laatste zin hoor je wie, hoeveel en vanaf wanneer. Daar kunnen ze ja op zeggen."
@@ -660,6 +680,10 @@ export default {
     {
      "id": "order",
      "title": "Het besluit eerst of laatst?",
+     "model": {
+      "id": "speak.structure.mt.order",
+      "after": 0
+     },
      "teach": [
       "Met SCQA komt je advies als laatste. In Projecten, in “Voor de directie”, begin je juist met het besluit. Wat doe je?\n\nWeten ze dat er iets te kiezen valt, begin dan met het besluit: “Ik heb vandaag een extra analist nodig, vier weken lang.” Daarna pas waarom.\n\nKomt je vraag uit de lucht vallen, geef dan eerst één zin situatie en één zin complicatie. Bij twijfel gaat het besluit voorop: wie de aanloop mist, vraagt ernaar."
      ],
@@ -898,6 +922,10 @@ export default {
     {
      "id": "term",
      "title": "Noem daarna het woord",
+     "model": {
+      "id": "speak.structure.picture.term",
+      "after": 0
+     },
      "teach": [
       "Heeft ze de pont gezien, geef haar dan het woord erbij: “Die stukken die samen wachten, noemen we een serie.” Ze hoort het volgende week toch.\n\nHet woord uit je vak is de vakterm. Noem hem één keer en gebruik daarna steeds hetzelfde woord. Wissel je af met “batch” en “lot”, dan denkt ze dat het drie dingen zijn."
      ],
@@ -916,8 +944,12 @@ export default {
     {
      "id": "curse",
      "title": "Waarom kennis in de weg zit",
+     "model": {
+      "id": "speak.structure.picture.curse",
+      "after": 0
+     },
      "teach": [
-      "Tik eens een bekend liedje op tafel. Jij hoort de melodie in je hoofd, de ander hoort alleen getik.\n\nElizabeth Newton liet dat in 1990 op Stanford doen: van 120 liedjes raadden de luisteraars er 3. De tikkers dachten dat het er de helft zou zijn.\n\nZo gaat het ook met “doorlooptijd”. Jij hoort er een heel proces bij, je collega hoort een woord. Dit heet de vloek van kennis."
+      "Tik eens een bekend liedje op tafel. Jij hoort de melodie in je hoofd, de ander hoort alleen getik.\n\nElizabeth Newton liet dat in 1990 op Stanford doen: er werd 120 keer een liedje getikt, en de luisteraars raadden er 3. De tikkers dachten dat het de helft zou zijn.\n\nZo gaat het ook met “doorlooptijd”. Jij hoort er een heel proces bij, je collega hoort een woord. Dit heet de vloek van kennis."
      ],
      "why": [
       "Wat je weet, kun je niet even uitzetten. Daarom voelt je eigen uitleg duidelijk aan. Vraag liever iemand die het vak niet kent om hem te horen."
@@ -1111,6 +1143,10 @@ export default {
     {
      "id": "length",
      "title": "Houd het bij een minuut",
+     "model": {
+      "id": "speak.structure.floor.length",
+      "after": 0
+     },
      "teach": [
       "Op de vloer staat de lijn niet stil voor jou. Drie korte stukjes passen in een minuut: wat, waar, vandaag.\n\nLaat weg wat niet helpt: waar de methode vandaan komt, de Japanse naam, je eigen project. Wil hij dat weten, dan vraagt hij het.\n\nMerk je dat je toch begint over de theorie? Zeg dan: “Kom, ik laat het je zien.”"
      ],
@@ -1308,6 +1344,10 @@ export default {
     {
      "id": "apply",
      "title": "Laat haar het gebruiken",
+     "model": {
+      "id": "speak.structure.check.apply",
+      "after": 0
+     },
      "teach": [
       "“Is dat duidelijk?” Bijna iedereen zegt ja. Laat haar iets doen met wat je zei: “Stel dat morgen een punt boven de bovenste lijn ligt. Wat zou jij dan doen?” Zo’n vraag is een toepassingsvraag.\n\nDoet ze het verkeerd, dan is dat jouw signaal. Zeg: “Dan heb ik het niet goed gezegd”, en probeer het anders."
      ],
@@ -1537,6 +1577,10 @@ export default {
     {
      "id": "advice",
      "title": "Geef je advies",
+     "model": {
+      "id": "speak.structure.tradeoff.advice",
+      "after": 0
+     },
      "teach": [
       "Na de vergelijking komt je advies, in één zin met de reden en wat je ervoor inlevert: “Ik adviseer twee ploegen, omdat klanten dan eerder stroom hebben. Dat kost ons twee monteurs extra.”\n\nWeet de directeur al dat er gekozen moet worden, dan mag het advies voorop. Weet je iets nog niet, zeg dan wat je advies zou veranderen.\n\nDat je met opties én een advies komt, ken je uit “Besluiten voor elkaar krijgen” in Projecten."
      ],
@@ -1791,6 +1835,10 @@ export default {
     {
      "id": "start",
      "title": "Begin vlak voor de draai",
+     "model": {
+      "id": "speak.structure.turn.start",
+      "after": 0
+     },
      "teach": [
       "Begin niet bij hoe het project startte. Begin op een plek en een moment, vlak voor er iets gebeurt: “Dinsdag stond ik in het magazijn toen er een doos terugkwam.”\n\nDan de draai, en daarna je punt in één zin."
      ],
@@ -1950,6 +1998,10 @@ export default {
     {
      "id": "steps",
      "title": "Situatie, taak, actie, resultaat",
+     "model": {
+      "id": "speak.structure.star.steps",
+      "after": "example"
+     },
      "teach": [
       "“Wat heb jij daar gedaan?” Voor zo’n vraag is er STAR, vier stukken op een vaste volgorde.\n\nSituatie: waar en wat speelde er, in een of twee zinnen. Taak: wat jij moest doen. Actie: wat je deed, stap voor stap. Resultaat: wat er daarna anders was.\n\nDe meeste tijd gaat naar de actie. Daar hoort de ander hoe jij werkt."
      ],
@@ -2169,6 +2221,10 @@ export default {
     {
      "id": "cut",
      "title": "Wat kan eruit?",
+     "model": {
+      "id": "speak.structure.detail.cut",
+      "after": 0
+     },
      "teach": [
       "Doe de proef per detail: haal het weg en zeg je punt. Klopt het nog net zo goed, dan was het bijzaak.\n\nVaak sneuvelt juist wat jij het leukst vond, zoals wat jij zelf allemaal moest doen om het te ontdekken."
      ],
@@ -2429,6 +2485,10 @@ export default {
     {
      "id": "ask",
      "title": "Vraag toestemming",
+     "model": {
+      "id": "speak.structure.move.ask",
+      "after": 0
+     },
      "teach": [
       "Vraag het vooraf en onder vier ogen: “Donderdag wil ik vertellen over zaterdag. Mag dat, met je naam? Nee is ook goed.”\n\nZeg er ook bij wat je gaat zeggen. Toestemming voor “iets over zaterdag” is geen toestemming voor zijn gemopper over een ander.\n\nBij nee vertel je het niet, ook niet half."
      ],
@@ -2643,6 +2703,10 @@ export default {
     {
      "id": "close",
      "title": "Een slot dat iets vraagt",
+     "model": {
+      "id": "speak.structure.shape.close",
+      "after": 0
+     },
      "teach": [
       "“Nou, dat was het wel. Nog vragen?” Zo loopt een presentatie leeg. Je slot zegt wat er nu gebeurt, wie iets doet en wanneer.\n\n“Schrijf deze week op waar je vastloopt. Dinsdag kijken we samen.”\n\nWil je vragen ophalen? Doe dat vóór je slot. Dan is de laatste zin van de middag van jou."
      ],
@@ -2841,6 +2905,10 @@ export default {
     {
      "id": "why",
      "title": "Laat het verband horen",
+     "model": {
+      "id": "speak.structure.bridge.why",
+      "after": 0
+     },
      "teach": [
       "“En punt twee” mag, maar een brug met een verband zegt meer: “De dozen zijn dus gesorteerd. Alleen: hoe laat moeten ze weg?”\n\nZo houd je een rode draad: elk punt hangt aan het vorige of aan je opening.\n\nVind je geen verband tussen twee punten, kijk dan of het ene wel in dit praatje hoort."
      ],
@@ -3082,6 +3150,10 @@ export default {
     {
      "id": "step",
      "title": "Vraag één volgende stap",
+     "model": {
+      "id": "speak.structure.pitch.step",
+      "after": 0
+     },
      "teach": [
       "Tom zegt: “Interessant.” En er gebeurt niets, want je vroeg niets.\n\nVraag één volgende stap, klein genoeg om nu ja op te zeggen, met wat en wanneer: “Mag ik het twee weken op tafel drie proberen, vanaf maandag?”\n\nDe geschreven versie ken je uit Projecten, uit “Het voorstel schrijven”. Hier heb je twee minuten en geen papier."
      ],
@@ -3095,6 +3167,10 @@ export default {
     {
      "id": "objection",
      "title": "Als hij tegenwerpt",
+     "model": {
+      "id": "speak.structure.pitch.objection",
+      "after": 0
+     },
      "teach": [
       "Tom zegt: “Nog een maat? Dan moeten mijn mensen weer kiezen.” Dat is nog geen nee. Het is wat hij moet horen voor hij ja zegt.\n\nGeef hem gelijk waar het klopt, zeg wat je ermee doet en vraag je stap opnieuw: “Klopt. Daarom proberen we één extra maat, op één tafel. Mag dat?”"
      ],
@@ -3273,6 +3349,10 @@ export default {
     {
      "id": "stays",
      "title": "Wat blijft er staan",
+     "model": {
+      "id": "speak.structure.cut.stays",
+      "after": 0
+     },
      "teach": [
       "“We hebben uitloop: jij krijgt drie minuten in plaats van tien.” Je had acht slides.\n\nWat blijft: je vraag, de sterkste reden en het ene getal of voorbeeld dat die reden draagt. Dat is je kernversie. Maak die vooraf, op een half kaartje, ook als niemand erom vraagt.\n\nDe achtergrond, de meting en het tweede idee gaan niet mee."
      ],

@@ -1,5 +1,6 @@
 // A hard case as a stack of cards (design 2026-12-18, rulings of 23 December). Loaded on demand (caseloader.js).
-// The cards: the situation, the people, one card per step, three months later, the outcome, and the review.
+// The cards: the situation, the people, one card per step, three months later, the outcome, and the review (with,
+// in a case that has `debrief.roads`, one card that turns from what happened to what would have happened).
 // A choice can be changed until the card is turned: the swipe (or the small arrow, or an arrow key) confirms it, and
 // the card turns to what happened. The next swipe goes on; a tap turns an answered card back and forth.
 // A step card is drawn from stepView() only, so nothing on it tells how good an option is; everything about quality
@@ -81,7 +82,7 @@ export function renderCase(app, params, root) {
     const STORY = FIRST_STEP + n;
     const OUTCOME = STORY + 1;
     const REVIEW = OUTCOME + 1;
-    const kinds = ['open', 'cast', ...stepIds.map(() => 'step'), 'story', 'outcome', ...stepIds.map(() => 'review'), 'after', 'people', 'take'];
+    const kinds = ['open', 'cast', ...stepIds.map(() => 'step'), 'story', 'outcome', ...stepIds.map(() => 'review'), ...(c.debrief.roads ? ['roads'] : []), 'after', 'people', 'take'];
     const els = kinds.map((k) => h('section', { class: `card case-card case-${k}-card`, tabindex: '-1' }));
     const built = new Set();
     const pending = {}; // step card index -> { take(), hint }
@@ -277,6 +278,18 @@ export function renderCase(app, params, root) {
         rest.length ? h('details', { class: 'case-rest' }, h('summary', {}, t('caseOthers', rest.length)), rest.map(option)) : null];
     }
 
+    // What followed, and on the other side what would have, moment by moment. A tap turns it either way.
+    function roadsCard() {
+      const { roads } = reviewOf(c, run);
+      const face = (road, cls, note) => h('div', { class: `fc-face ${cls}` },
+        h('h2', { class: 'case-head fc-title', tabindex: '-1' }, road.title),
+        note ? h('p', { class: 'muted small' }, note) : null, // front: what the other side holds; back: that it is a guess
+        roads.when.map((when, k) => h('div', {}, h('h3', { class: 'case-sub' }, when), h('p', {}, road.then[k]))),
+        h('p', { class: 'case-road-cost' }, road.cost));
+      const host = h('div', { class: 'fc' });
+      twoSides(t, { host, near: els[kinds.indexOf('roads')], turnable: true, front: face(roads.went, 'fc-front', t('caseOtherRoad', roads.other.title)), back: () => face(roads.other, 'fc-back', roads.note) });
+      return [host];
+    }
     function afterCard() {
       const r = reviewOf(c, run);
       return [h('h2', { class: 'case-head' }, t('caseUnknowable')), ...lines('', r.unknowable),
@@ -312,7 +325,7 @@ export function renderCase(app, params, root) {
 
     const bodyOf = (i, nextBtn) => (i === 0 ? openCard() : i === 1 ? castCard() : i < STORY ? stepCard(i, nextBtn)
       : i === STORY ? storyCard() : i === OUTCOME ? outcomeCard() : i < REVIEW + n ? reviewCard(i - REVIEW)
-        : kinds[i] === 'after' ? afterCard() : kinds[i] === 'people' ? peopleCard() : takeCard());
+        : kinds[i] === 'roads' ? roadsCard() : kinds[i] === 'after' ? afterCard() : kinds[i] === 'people' ? peopleCard() : takeCard());
 
     // A card is built when it is first turned to; a step card again each time, so its dossier and marks are current.
     function build(i) {

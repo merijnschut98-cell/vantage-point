@@ -45,6 +45,7 @@ export default {
         {
           id: 'check',
           title: 'Vraag of het genoeg is',
+          model: { id: 'speak.pressure.abc.check', after: 0 },
           teach: [
             'Na je antwoord weet je niet of je haar vraag had. Dus vraag je het: “Is dat genoeg voor nu?” of “Helpt dat?” Dan ben je stil.\n\nZegt ze ja, dan ga je met één zin terug: “Goed, de tweede tafel dus.” Zegt ze nee, dan hoor je wat er nog ontbreekt.\n\nDit heet checken. “Snap je?” doet het niet: dat klinkt alsof jij haar overhoort.',
           ],
@@ -215,6 +216,7 @@ export default {
         {
           id: 'back',
           title: 'Neem het daarna terug',
+          model: { id: 'speak.pressure.floor.back', after: 0 },
           teach: [
             'Niels is klaar. Wacht je nu, dan gaat het gesprek zijn kant op.\n\nZeg zijn punt in een paar woorden terug, en dan waar je was: “De inkt neem ik mee. Ik was bij de tweede oorzaak.” Dat heet het woord terugnemen.\n\nGeen “zoals ik al zei” en geen “mag ik nu”. Het eerste klinkt als een verwijt, het tweede als een leerling.',
           ],
@@ -444,6 +446,7 @@ export default {
         {
           id: 'dodge',
           title: 'Niet ontwijken',
+          model: { id: 'speak.pressure.loaded.dodge', after: 0 },
           teach: [
             'Na de aanname komt er een antwoord. Ontwijken kan op drie manieren: over iets anders beginnen, een vraag terugwerpen, of alleen zeggen dat de aanname niet klopt en dan stoppen.\n\n“Zo zit het niet” is geen antwoord. “Zo zit het niet: de oude scanner blijft er tot april naast staan” wel.\n\nKlopt de aanname gewoon? Sla het rechtzetten dan over en antwoord.',
           ],
@@ -640,6 +643,7 @@ export default {
         {
           id: 'split',
           title: 'Weten, denken, niet weten',
+          model: { id: 'speak.pressure.dontknow.split', after: 0 },
           teach: [
             'Jaap, de lekexpert van het waterbedrijf, vraagt wat er in West speelt. Zet voor elke zin het label: “We zien dat de meter drie nachten meer aangeeft. Ik denk aan een lek. Waar, weet ik niet.”\n\nWeten en denken zeg je met verschillende woorden, zodat niemand ze hoeft te raden. In “Professioneel tijd kopen”, bij Projecten, zag je dat voor één vraag. Hier zit een zaal mee te luisteren.',
           ],
@@ -662,6 +666,7 @@ export default {
         {
           id: 'trust',
           title: 'Gaat het nog om het lek?',
+          model: { id: 'speak.pressure.dontknow.trust', after: 0 },
           teach: [
             'Soms is de vraag geen vraag naar een feit: “Hebben jullie dit wel goed gemeten?” Of dezelfde twijfel komt terug in andere woorden. Dan is het een vertrouwensvraag.\n\nEen getal erbij helpt dan weinig. Laat zien hoe je weet wat je weet: wie mat, waarmee, wat er mis kan zijn. En vraag hun expert mee te kijken. Neemt de vraag iets aan wat niet klopt, zeg dat rustig.',
           ],

@@ -23,6 +23,7 @@ export default {
         {
           id: 'three',
           title: 'Three different things',
+          model: { id: 'speak.pressure.claim.three', after: 0 },
           teach: [
             'Morning stand-up at a firm that maintains lifts. You say: “The vans should be loaded the evening before.” Arjan shrugs: “Says you.”\n\nHe is right. You only gave a claim: what you think. Two things go with it.\n\nThe reason: why. “Then the engineers don’t drive back to the stores.”\n\nThe evidence: how he can see it. “On Tuesday one of them went back twice for a door roller.”',
             'A no about your own time, such as “I can’t take on another client”, needs no proof. A view on how others should work does.\n\nFor the shape to say this in thirty seconds, see “Thirty seconds with PREP”. Here it is about what goes inside: which reason and which evidence can carry your point.',
@@ -200,6 +201,7 @@ export default {
         {
           id: 'nod',
           title: 'Until he nods',
+          model: { id: 'speak.pressure.both.nod', after: 0 },
           teach: [
             'The packing hall of a web shop. You want every table laid out the same way. Ruben shakes his head: “My people pack different things in the evening than in the morning.”\n\nDon’t respond yet. Say his side first: “One layout suits the morning and gets in the way in the evening. Have I got that right?”\n\nIf he says no, you don’t know yet what it is about. Adjust until he nods. Leave out motives: “You don’t like change” is not his side.',
           ],
@@ -226,6 +228,7 @@ export default {
         {
           id: 'weak',
           title: 'And where are you shaky?',
+          model: { id: 'speak.pressure.both.weak', after: 0 },
           teach: [
             'Now look at your own case through their eyes. Which piece stands least firmly: your claim, your reason or your evidence? That is your weak spot.\n\nOften it is the evidence: you saw one shift, or counted one quiet day.\n\nFind it before the meeting. Measure more, ask around, or work out what you will honestly say if it comes up. Hiding it does not help: they will find it too.',
           ],
@@ -382,6 +385,7 @@ export default {
         {
           id: 'which',
           title: 'Concede or rebut?',
+          model: { id: 'speak.pressure.concede.which', after: 0 },
           teach: [
             'A hospital kitchen. You want patients to choose lunch on the day itself. The objections come fast.\n\nFor each one, check whether it is true.\n\nTrue, and your plan can cope: concede.\nNot true, and you can show it: rebut.\nTrue, and it breaks your plan: the proposal no longer works, so change it.\nYou don’t know: say what you will check.\n\nConceding just to be nice does not count.',
           ],
@@ -607,6 +611,7 @@ export default {
         {
           id: 'bend',
           title: 'Bend without shrinking',
+          model: { id: 'speak.pressure.yield.bend', after: 0 },
           teach: [
             'When your tipping point is reached, say so out loud and sitting up: “That changes my advice.” Then what changed it, and what you propose now.\n\nNo long sorry, no “I got that completely wrong”. You said in advance what would convince you, and it happened.\n\nAnd if it did not happen? Then don’t change your advice a little either, just to stop the nagging.',
           ],
@@ -624,6 +629,7 @@ export default {
         {
           id: 'truth',
           title: 'What cannot come out',
+          model: { id: 'speak.pressure.yield.truth', after: 0 },
           teach: [
             'A client asks: “Take that finding out.” A lot is open to discussion: the words, the place in the report, the tone, what they are already doing about it, what does go well.\n\nWhether it happened is not. If it is true, it stays in, number and all.\n\nIf the client insists, don’t decide that on your own. Say you will take it to your own project lead, and do.',
           ],

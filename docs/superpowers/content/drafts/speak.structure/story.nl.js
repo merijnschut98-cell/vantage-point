@@ -45,6 +45,7 @@ export default {
         {
           id: 'start',
           title: 'Begin vlak voor de draai',
+          model: { id: 'speak.structure.turn.start', after: 0 },
           teach: [
             'Begin niet bij hoe het project startte. Begin op een plek en een moment, vlak voor er iets gebeurt: “Dinsdag stond ik in het magazijn toen er een doos terugkwam.”\n\nDan de draai, en daarna je punt in één zin.',
           ],
@@ -190,6 +191,7 @@ export default {
         {
           id: 'steps',
           title: 'Situatie, taak, actie, resultaat',
+          model: { id: 'speak.structure.star.steps', after: 'example' },
           teach: [
             '“Wat heb jij daar gedaan?” Voor zo’n vraag is er STAR, vier stukken op een vaste volgorde.\n\nSituatie: waar en wat speelde er, in een of twee zinnen. Taak: wat jij moest doen. Actie: wat je deed, stap voor stap. Resultaat: wat er daarna anders was.\n\nDe meeste tijd gaat naar de actie. Daar hoort de ander hoe jij werkt.',
           ],
@@ -382,6 +384,7 @@ export default {
         {
           id: 'cut',
           title: 'Wat kan eruit?',
+          model: { id: 'speak.structure.detail.cut', after: 0 },
           teach: [
             'Doe de proef per detail: haal het weg en zeg je punt. Klopt het nog net zo goed, dan was het bijzaak.\n\nVaak sneuvelt juist wat jij het leukst vond, zoals wat jij zelf allemaal moest doen om het te ontdekken.',
           ],
@@ -600,6 +603,7 @@ export default {
         {
           id: 'ask',
           title: 'Vraag toestemming',
+          model: { id: 'speak.structure.move.ask', after: 0 },
           teach: [
             'Vraag het vooraf en onder vier ogen: “Donderdag wil ik vertellen over zaterdag. Mag dat, met je naam? Nee is ook goed.”\n\nZeg er ook bij wat je gaat zeggen. Toestemming voor “iets over zaterdag” is geen toestemming voor zijn gemopper over een ander.\n\nBij nee vertel je het niet, ook niet half.',
           ],

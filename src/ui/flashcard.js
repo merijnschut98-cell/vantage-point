@@ -69,8 +69,9 @@ export function flipTo(host, back, { confirm = true, onShown = null, inPlace = f
 // An answered question as a card with two sides: the front with what he saw, the back with what came of it. answer()
 // turns it over, once; from then on a tap on the card or the quiet "Draai om" turns it either way. `answered`: it was
 // answered before, so it lies on its back from the start. `back` makes the back face, when it is first needed. `near`:
-// focus inside it counts as focus on the card. onShown({ side, focused }) after every turn.
-export function twoSides(t, { host, front, back, answered = false, near = host, inPlace = false, onShown = null }) {
+// focus inside it counts as focus on the card. onShown({ side, focused }) after every turn. `turnable`: a card with
+// nothing to answer, which starts on its front and turns from the start.
+export function twoSides(t, { host, front, back, answered = false, turnable = false, near = host, inPlace = false, onShown = null }) {
   let behind = null;
   let side = 'front';
   let open = false; // answered: it turns on a tap
@@ -116,6 +117,7 @@ export function twoSides(t, { host, front, back, answered = false, near = host, 
   }
   host.replaceChildren(front);
   if (answered) { start(); side = 'back'; host.replaceChildren(backOf()); }
+  else if (turnable) start();
   // A tap anywhere on the card, but not on something that has its own (a button, a link, a fold), nor to select text.
   host.addEventListener('click', (e) => {
     for (let n = e.target; n && n !== host; n = n.parentNode) if (['BUTTON', 'A', 'SUMMARY', 'INPUT'].includes(n.tagName)) return;
