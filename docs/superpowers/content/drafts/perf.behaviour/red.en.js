@@ -19,7 +19,7 @@ export default {
         {
           id: 'reasons',
           title: 'Four ordinary reasons',
-          model: { id: 'perf.behaviour.hidden.reasons', after: 1 },
+          model: { id: 'perf.behaviour.hidden.reasons', after: 0 },
           teach: [
             'Red is a number or status that falls outside what was agreed. When someone does not tell you about it, you quickly think: he is hiding something. Often it is simpler.\n\nFour reasons come up a lot: fear of the reaction, the feeling that reporting changes nothing, loyalty to a colleague, and hoping to fix it first.',
             'These four are a handy way to sort what you meet in practice, not a law. Someone can have two at once. In a small interview study (Milliken and colleagues, 2003, 40 employees), the reason named most often was fear of being seen in a bad light.',
@@ -51,6 +51,7 @@ export default {
         {
           id: 'fix',
           title: 'Fix it myself first',
+          model: { id: 'perf.behaviour.hidden.fix', after: 0 },
           teach: [
             'Someone who wants to fix it first means well. The price is time: the later the news, the less can still be done. Above all he needs to be allowed to report while he works on it: “Report it and carry on.”\n\nLoyalty to a colleague is different: someone does not want to get another person into trouble. He wants to know what will happen to his colleague.',
             'What can you do yourself? Ask the person privately what makes it hard, and look together at what the team leader needs to know. Go along if he wants. Deciding is not yours. If in doubt, talk to your own project lead.',
@@ -206,7 +207,6 @@ export default {
         {
           id: 'call',
           title: 'Phone when in doubt',
-          model: { id: 'perf.behaviour.askred.call', after: 0 },
           teach: [
             'Help the team leader agree beforehand when his people phone him: as soon as they have doubts, not only once they are certain. He can say: “If you think you may not make it, phone me.”\n\nHe also says that a call for nothing now and then is no problem. Otherwise they still wait until it has certainly gone wrong.',
           ],

@@ -56,7 +56,7 @@ export default {
      "title": "What gets less?",
      "model": {
       "id": "perf.behaviour.attention.less",
-      "after": 1
+      "after": 0
      },
      "teach": [
       "A new number does not make the working day longer. Time for the counted work comes from somewhere. Often from work nobody counts: helping a colleague, tidying up, reporting a small fault.\n\nThat is not cheating. People do their jobs and follow what management seems to care about.",
@@ -508,10 +508,6 @@ export default {
     {
      "id": "work",
      "title": "What Campbell adds",
-     "model": {
-      "id": "perf.behaviour.campbell.work",
-      "after": 1
-     },
      "teach": [
       "With gaming the number loses its meaning. Something worse can happen: the work itself gets worse. The social scientist Donald T. Campbell described this in a paper published in 1979: the more a number is used for important decisions, the more it is open to corruption pressures, and the more it distorts the very work it was meant to monitor. He wrote about government figures, such as test scores and crime figures. That it works the same way in a company is plausible.",
       "Say a supervisor is judged on the number of jobs closed. Jobs can then be half done and closed quickly. The number rises, and later the machine stops again. This is called Campbell’s law. It is a pattern he argued with examples, not a law of nature."
@@ -532,6 +528,10 @@ export default {
     {
      "id": "safety",
      "title": "Safety as the example",
+     "model": {
+      "id": "perf.behaviour.campbell.safety",
+      "after": 1
+     },
      "teach": [
       "Safety shows it sharply. A bonus for months without injury can lead people to hide injuries or record them as first aid, that is, as minor injuries outside the accident register. The American regulator OSHA warned in a 2012 memo that incentives which stop people from reporting can be unlawful under American law. In 2018 OSHA added that rewarding a low injury count is allowed, as long as it does not discourage reporting.",
       "Near misses, events in which someone could have been hurt, then get reported less too. In the made-up chart, recordable injuries and reported near misses fall together. That may be safer work, but it may also be silence. So ask what happens when someone reports something. A workplace where people report problems and near misses early has a good reporting culture. More is in Safety on the floor and in the substation (Safety indicators: LTIF, leading indicators and Campbell’s law)."
@@ -560,7 +560,7 @@ export default {
      "title": "Learn or judge",
      "model": {
       "id": "perf.behaviour.campbell.use",
-      "after": 1
+      "after": 0
      },
      "teach": [
       "You can use the same number in two ways; Robert Austin (1996) wrote about this. Informational measurement is for getting to know the process and improving it. Motivational measurement is meant to steer what the measured people do, for instance by rewarding or punishing them. If a number does not cover everything that matters and you steer on it anyway, people may start serving the number instead of the work.",
@@ -814,10 +814,6 @@ export default {
     {
      "id": "trial",
      "title": "The trial and the stop rule",
-     "model": {
-      "id": "perf.behaviour.redesign.trial",
-      "after": 1
-     },
      "teach": [
       "Do not introduce a number for ever. Start with a trial in one team, with an end date on which you decide together: keep, change or stop. Then someone can say it does not work without losing face.",
       "Agree a stop rule too: when do you stop early? Make it something you can observe, known beforehand, such as: “If more than one order in ten changes date, we stop and adjust.” Also name who takes that decision."
@@ -858,6 +854,10 @@ export default {
     {
      "id": "page",
      "title": "The plan on one page",
+     "model": {
+      "id": "perf.behaviour.redesign.page",
+      "after": 0
+     },
      "teach": [
       "Put the plan on one page, so the team sees what is coming and can argue back. Five lines, and for each line what goes in it:\n\nThe number: what you count.\nThe second number: which side effect it shows.\nThe spot check: who checks what.\nThe end date: when you decide.\nThe stop rule: when you stop early.\n\nOn the end date you take out the page and choose: keep, change or stop. If the second number got worse, you do not know whether the work is better."
      ],
@@ -1058,6 +1058,10 @@ export default {
     {
      "id": "daycare",
      "title": "The day-care centre",
+     "model": {
+      "id": "perf.behaviour.fine.daycare",
+      "after": 0
+     },
      "teach": [
       "In Haifa, parents sometimes picked up their child late from day care. Then a teacher had to stay. Researchers had six of ten centres bring in a fine: a small sum for ten minutes late or more.\n\nThen more parents came late, in the end almost twice as many. The fine was scrapped again, but in the four weeks after it stayed that way.",
       "This is one study in one city. Later researchers put the situation to people in a questionnaire. There people said a fine would make them late less often. A questionnaire is not a real-life trial, but do not turn the day care into a law."
@@ -1077,10 +1081,6 @@ export default {
     {
      "id": "price",
      "title": "What a fine tells people",
-     "model": {
-      "id": "perf.behaviour.fine.price",
-      "after": 1
-     },
      "teach": [
       "The researchers give two possible explanations and do not choose between them. The first: a fine tells you what kind of deal this is. Coming late had been unkind to a teacher. With the fine it looked like an extra service with a price: you pay and it is allowed.\n\nThe second: parents learned that a fine was the worst that could happen. Neither is proven.",
       "So ask of any fine or bonus: what does this say about what we expect of each other?"
@@ -1272,10 +1272,6 @@ export default {
     {
      "id": "five",
      "title": "Five questions",
-     "model": {
-      "id": "perf.behaviour.bonusread.five",
-      "after": 1
-     },
      "teach": [
       "A bonus scheme is the agreement on who gets extra money, and for what. Read it with five questions:\n1. What does the scheme pay for?\n2. From which limit?\n3. Over which period?\n4. Can these people do anything about it?\n5. What is not in it?",
       "These five questions are a way of working from practice, not a research finding.\n\nIf a client ties money to OKRs, a way of setting goals, that is in Goals and targets (Linking OKRs to pay)."
@@ -1297,7 +1293,7 @@ export default {
      "title": "From which limit?",
      "model": {
       "id": "perf.behaviour.bonusread.threshold",
-      "after": 1
+      "after": 0
      },
      "teach": [
       "The payout threshold is the point above which money comes. Often it is all or nothing, for example at 95 percent. Then every extra order counts for a crew just below it. For a crew well above it, it does not.",
@@ -1850,10 +1846,6 @@ export default {
     {
      "id": "existing",
      "title": "A bonus that already exists",
-     "model": {
-      "id": "perf.behaviour.payround.existing",
-      "after": 1
-     },
      "teach": [
       "You do not simply take away an existing bonus. People count on it. In a factory output fell below the old level after a one-day money bonus. That study says nothing about a bonus that has run for years.",
       "Propose steps, for example: first get the number right, then shift a small part, and look back together on a fixed date. Whether and how the scheme may change is for the employer and HR. The works council can have a say in changing or ending it too."
@@ -2073,7 +2065,7 @@ export default {
      "title": "Four ordinary reasons",
      "model": {
       "id": "perf.behaviour.hidden.reasons",
-      "after": 1
+      "after": 0
      },
      "teach": [
       "Red is a number or status that falls outside what was agreed. When someone does not tell you about it, you quickly think: he is hiding something. Often it is simpler.\n\nFour reasons come up a lot: fear of the reaction, the feeling that reporting changes nothing, loyalty to a colleague, and hoping to fix it first.",
@@ -2111,6 +2103,10 @@ export default {
     {
      "id": "fix",
      "title": "Fix it myself first",
+     "model": {
+      "id": "perf.behaviour.hidden.fix",
+      "after": 0
+     },
      "teach": [
       "Someone who wants to fix it first means well. The price is time: the later the news, the less can still be done. Above all he needs to be allowed to report while he works on it: “Report it and carry on.”\n\nLoyalty to a colleague is different: someone does not want to get another person into trouble. He wants to know what will happen to his colleague.",
       "What can you do yourself? Ask the person privately what makes it hard, and look together at what the team leader needs to know. Go along if he wants. Deciding is not yours. If in doubt, talk to your own project lead."
@@ -2337,10 +2333,6 @@ export default {
     {
      "id": "call",
      "title": "Phone when in doubt",
-     "model": {
-      "id": "perf.behaviour.askred.call",
-      "after": 0
-     },
      "teach": [
       "Help the team leader agree beforehand when his people phone him: as soon as they have doubts, not only once they are certain. He can say: “If you think you may not make it, phone me.”\n\nHe also says that a call for nothing now and then is no problem. Otherwise they still wait until it has certainly gone wrong."
      ],

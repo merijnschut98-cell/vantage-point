@@ -47,7 +47,7 @@ export default {
         {
           id: 'less',
           title: 'Wat krijgt minder?',
-          model: { id: 'perf.behaviour.attention.less', after: 1 },
+          model: { id: 'perf.behaviour.attention.less', after: 0 },
           teach: [
             'De werkdag wordt niet langer van een nieuw cijfer. Tijd voor het getelde werk komt ergens vandaan. Vaak van werk dat niemand telt: een collega helpen, opruimen, een klein mankement melden.\n\nDat is geen vals spelen. Mensen doen hun werk en volgen wat de leiding belangrijk lijkt te vinden.',
             'Stel daarom vóór de start één vraag: “Wat krijgt hierdoor minder tijd?” Kun je dat missen, prima. Kun je het niet missen, spreek dan af hoe je het in de gaten houdt. Soms is zelf op de vloer kijken genoeg.',
@@ -351,7 +351,6 @@ export default {
         {
           id: 'work',
           title: 'Wat Campbell toevoegt',
-          model: { id: 'perf.behaviour.campbell.work', after: 1 },
           teach: [
             'Bij gaming verliest het cijfer zijn betekenis. Er kan iets ergers gebeuren: het werk zelf wordt slechter. Sociaal wetenschapper Donald T. Campbell beschreef dat in een artikel dat in 1979 verscheen: hoe meer een cijfer wordt gebruikt voor belangrijke besluiten, hoe meer het bloot staat aan druk om het te vervalsen, en hoe meer het juist het werk verstoort dat het moest volgen. Hij schreef over cijfers van de overheid, zoals toetsscores en misdaadcijfers. Dat het in een bedrijf net zo werkt, is aannemelijk.',
             'Stel dat een leidinggevende wordt beoordeeld op het aantal gesloten klussen. Dan kunnen klussen half worden gedaan en snel gesloten. Het getal stijgt, en de machine staat later weer stil. Dit heet de wet van Campbell. Het is een patroon dat hij met voorbeelden onderbouwde, geen natuurwet.',
@@ -369,6 +368,7 @@ export default {
         {
           id: 'safety',
           title: 'Veiligheid als voorbeeld',
+          model: { id: 'perf.behaviour.campbell.safety', after: 1 },
           teach: [
             'Veiligheid laat het scherp zien. Een bonus voor maanden zonder ongeval kan mensen ertoe brengen letsel te verzwijgen of als EHBO-geval te noteren, dus als klein letsel buiten de ongevallenregistratie. De Amerikaanse toezichthouder OSHA waarschuwde in een memo uit 2012 dat beloningen die mensen van melden weerhouden, onder de Amerikaanse wet onrechtmatig kunnen zijn. In 2018 schreef OSHA erbij dat een beloning voor weinig ongevallen mag, zolang die het melden niet ontmoedigt.',
             'Ook een bijna-ongeval, een voorval waarbij iemand gewond had kunnen raken, wordt dan minder vaak gemeld. In de verzonnen grafiek dalen de registreerbare ongevallen en de gemelde bijna-ongevallen samen. Dat kan veiliger werk zijn, maar ook stilte. Vraag dus wat er gebeurt als iemand iets meldt. Een werkplek waar mensen problemen en bijna-ongevallen vroeg melden, heet een goede meldcultuur. Meer hierover staat in Veilig werken op de vloer en in het station (Veiligheidsindicatoren: LTIF, voorlopende indicatoren en de wet van Campbell).',
@@ -387,7 +387,7 @@ export default {
         {
           id: 'use',
           title: 'Leren of oordelen',
-          model: { id: 'perf.behaviour.campbell.use', after: 1 },
+          model: { id: 'perf.behaviour.campbell.use', after: 0 },
           teach: [
             'Je kunt hetzelfde cijfer op twee manieren gebruiken; Robert Austin (1996) schreef daarover. Informatief meten is om het proces te leren kennen en te verbeteren. Motiverend meten is bedoeld om te sturen wat de gemeten mensen doen, bijvoorbeeld door ze te belonen of te straffen. Dekt een cijfer niet alles wat telt en stuur je er toch op, dan gaan mensen soms het cijfer dienen in plaats van het werk.',
             'Kies dus vóór de start welke toepassing een cijfer heeft, en zeg het hardop: “Dit is om te leren; niemand wordt hierop afgerekend.” Zeg het alleen als het klopt. Komt het cijfer later toch in een beoordeling, dan gelooft niemand je de volgende keer. Deskundigen zijn het er niet over eens of één cijfer beide toepassingen kan dienen. Twijfel je, houd het dan bij leren.',
@@ -566,7 +566,6 @@ export default {
         {
           id: 'trial',
           title: 'De proef en de stopregel',
-          model: { id: 'perf.behaviour.redesign.trial', after: 1 },
           teach: [
             'Voer een cijfer niet in voor altijd. Begin met een proef bij één team, met een einddatum waarop je samen beslist: houden, aanpassen of stoppen. Zo kan iemand zeggen dat het niet werkt zonder gezichtsverlies.',
             'Spreek ook een stopregel af: wanneer stop je eerder? Maak die waarneembaar en vooraf bekend, zoals: “Verschuift meer dan een op de tien orders van datum, dan stoppen we en passen we aan.” Noem ook wie dat besluit neemt.',
@@ -601,6 +600,7 @@ export default {
         {
           id: 'page',
           title: 'Het plan op één pagina',
+          model: { id: 'perf.behaviour.redesign.page', after: 0 },
           teach: [
             'Zet het plan op één pagina, zodat het team ziet wat er komt en kan tegenspreken. Vijf regels, met per regel wat erin staat:\n\nHet cijfer: wat je telt.\nHet tweede cijfer: welke bijwerking het laat zien.\nDe steekproef: wie wat nakijkt.\nDe einddatum: wanneer je beslist.\nDe stopregel: wanneer je eerder stopt.\n\nOp de einddatum leg je de pagina erbij en kies je: houden, aanpassen of stoppen. Is het tweede cijfer slechter geworden, dan weet je niet of het werk beter is.',
           ],

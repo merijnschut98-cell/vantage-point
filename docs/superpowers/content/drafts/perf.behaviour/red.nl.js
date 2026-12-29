@@ -19,7 +19,7 @@ export default {
         {
           id: 'reasons',
           title: 'Vier gewone redenen',
-          model: { id: 'perf.behaviour.hidden.reasons', after: 1 },
+          model: { id: 'perf.behaviour.hidden.reasons', after: 0 },
           teach: [
             'Rood is een cijfer of status die buiten de afspraak valt. Vertelt iemand dat niet, dan denk je snel: die verbergt iets. Vaak is het gewoner.\n\nVier redenen kom je veel tegen: bang voor de reactie, het gevoel dat melden niets verandert, trouw aan een collega, en hopen het eerst zelf op te lossen.',
             'Deze vier zijn een handige indeling uit de praktijk, geen wet. Iemand kan er twee tegelijk hebben. In een kleine interviewstudie (Milliken en collega’s, 2003, 40 medewerkers) werd het vaakst genoemd: bang om in een slecht daglicht te komen.',
@@ -51,6 +51,7 @@ export default {
         {
           id: 'fix',
           title: 'Eerst zelf oplossen',
+          model: { id: 'perf.behaviour.hidden.fix', after: 0 },
           teach: [
             'Wie het eerst zelf wil oplossen, bedoelt het goed. De prijs is tijd: hoe later het nieuws komt, hoe minder er nog kan. Hij heeft vooral nodig dat hij mag melden terwijl hij eraan werkt: “Meld het en ga door.”\n\nTrouw aan een collega is anders: iemand wil een ander niet in de problemen brengen. Die wil weten wat er met zijn collega gebeurt.',
             'Wat kun jij zelf? Vraag iemand onder vier ogen wat het lastig maakt, en kijk samen wat de teamleider moet weten. Ga mee als hij dat wil. Besluiten is niet aan jou. Twijfel je, overleg dan met je eigen projectleider.',
@@ -206,7 +207,6 @@ export default {
         {
           id: 'call',
           title: 'Bellen bij twijfel',
-          model: { id: 'perf.behaviour.askred.call', after: 0 },
           teach: [
             'Help de teamleider om vooraf af te spreken wanneer zijn mensen hem bellen: zodra ze twijfelen, niet pas als ze het zeker weten. Hij kan zeggen: “Denk je: dit haal ik misschien niet? Bel me dan.”\n\nHij zegt er ook bij dat een keer voor niets bellen prima is. Anders wachten ze toch tot het zeker misgaat.',
           ],

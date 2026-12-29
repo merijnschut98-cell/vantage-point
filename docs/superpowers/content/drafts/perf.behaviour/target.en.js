@@ -47,7 +47,7 @@ export default {
         {
           id: 'less',
           title: 'What gets less?',
-          model: { id: 'perf.behaviour.attention.less', after: 1 },
+          model: { id: 'perf.behaviour.attention.less', after: 0 },
           teach: [
             'A new number does not make the working day longer. Time for the counted work comes from somewhere. Often from work nobody counts: helping a colleague, tidying up, reporting a small fault.\n\nThat is not cheating. People do their jobs and follow what management seems to care about.',
             'So ask one question before the start: “What will get less time because of this?” If you can do without it, no problem. If you cannot, agree how you will keep an eye on it. Sometimes looking on the floor yourself is enough.',
@@ -351,7 +351,6 @@ export default {
         {
           id: 'work',
           title: 'What Campbell adds',
-          model: { id: 'perf.behaviour.campbell.work', after: 1 },
           teach: [
             'With gaming the number loses its meaning. Something worse can happen: the work itself gets worse. The social scientist Donald T. Campbell described this in a paper published in 1979: the more a number is used for important decisions, the more it is open to corruption pressures, and the more it distorts the very work it was meant to monitor. He wrote about government figures, such as test scores and crime figures. That it works the same way in a company is plausible.',
             'Say a supervisor is judged on the number of jobs closed. Jobs can then be half done and closed quickly. The number rises, and later the machine stops again. This is called Campbell’s law. It is a pattern he argued with examples, not a law of nature.',
@@ -369,6 +368,7 @@ export default {
         {
           id: 'safety',
           title: 'Safety as the example',
+          model: { id: 'perf.behaviour.campbell.safety', after: 1 },
           teach: [
             'Safety shows it sharply. A bonus for months without injury can lead people to hide injuries or record them as first aid, that is, as minor injuries outside the accident register. The American regulator OSHA warned in a 2012 memo that incentives which stop people from reporting can be unlawful under American law. In 2018 OSHA added that rewarding a low injury count is allowed, as long as it does not discourage reporting.',
             'Near misses, events in which someone could have been hurt, then get reported less too. In the made-up chart, recordable injuries and reported near misses fall together. That may be safer work, but it may also be silence. So ask what happens when someone reports something. A workplace where people report problems and near misses early has a good reporting culture. More is in Safety on the floor and in the substation (Safety indicators: LTIF, leading indicators and Campbell’s law).',
@@ -387,7 +387,7 @@ export default {
         {
           id: 'use',
           title: 'Learn or judge',
-          model: { id: 'perf.behaviour.campbell.use', after: 1 },
+          model: { id: 'perf.behaviour.campbell.use', after: 0 },
           teach: [
             'You can use the same number in two ways; Robert Austin (1996) wrote about this. Informational measurement is for getting to know the process and improving it. Motivational measurement is meant to steer what the measured people do, for instance by rewarding or punishing them. If a number does not cover everything that matters and you steer on it anyway, people may start serving the number instead of the work.',
             'So choose before the start which use a number has, and say it out loud: “This is for learning; nobody is judged on it.” Say it only if it is true. If the number turns up in an appraisal later, nobody will believe you next time. Experts disagree on whether one number can serve both uses. If in doubt, keep it for learning.',
@@ -566,7 +566,6 @@ export default {
         {
           id: 'trial',
           title: 'The trial and the stop rule',
-          model: { id: 'perf.behaviour.redesign.trial', after: 1 },
           teach: [
             'Do not introduce a number for ever. Start with a trial in one team, with an end date on which you decide together: keep, change or stop. Then someone can say it does not work without losing face.',
             'Agree a stop rule too: when do you stop early? Make it something you can observe, known beforehand, such as: “If more than one order in ten changes date, we stop and adjust.” Also name who takes that decision.',
@@ -601,6 +600,7 @@ export default {
         {
           id: 'page',
           title: 'The plan on one page',
+          model: { id: 'perf.behaviour.redesign.page', after: 0 },
           teach: [
             'Put the plan on one page, so the team sees what is coming and can argue back. Five lines, and for each line what goes in it:\n\nThe number: what you count.\nThe second number: which side effect it shows.\nThe spot check: who checks what.\nThe end date: when you decide.\nThe stop rule: when you stop early.\n\nOn the end date you take out the page and choose: keep, change or stop. If the second number got worse, you do not know whether the work is better.',
           ],

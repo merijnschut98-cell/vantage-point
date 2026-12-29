@@ -23,6 +23,7 @@ export default {
         {
           id: 'daycare',
           title: 'The day-care centre',
+          model: { id: 'perf.behaviour.fine.daycare', after: 0 },
           teach: [
             'In Haifa, parents sometimes picked up their child late from day care. Then a teacher had to stay. Researchers had six of ten centres bring in a fine: a small sum for ten minutes late or more.\n\nThen more parents came late, in the end almost twice as many. The fine was scrapped again, but in the four weeks after it stayed that way.',
             'This is one study in one city. Later researchers put the situation to people in a questionnaire. There people said a fine would make them late less often. A questionnaire is not a real-life trial, but do not turn the day care into a law.',
@@ -40,7 +41,6 @@ export default {
         {
           id: 'price',
           title: 'What a fine tells people',
-          model: { id: 'perf.behaviour.fine.price', after: 1 },
           teach: [
             'The researchers give two possible explanations and do not choose between them. The first: a fine tells you what kind of deal this is. Coming late had been unkind to a teacher. With the fine it looked like an extra service with a price: you pay and it is allowed.\n\nThe second: parents learned that a fine was the worst that could happen. Neither is proven.',
             'So ask of any fine or bonus: what does this say about what we expect of each other?',
@@ -185,7 +185,6 @@ export default {
         {
           id: 'five',
           title: 'Five questions',
-          model: { id: 'perf.behaviour.bonusread.five', after: 1 },
           teach: [
             'A bonus scheme is the agreement on who gets extra money, and for what. Read it with five questions:\n1. What does the scheme pay for?\n2. From which limit?\n3. Over which period?\n4. Can these people do anything about it?\n5. What is not in it?',
             'These five questions are a way of working from practice, not a research finding.\n\nIf a client ties money to OKRs, a way of setting goals, that is in Goals and targets (Linking OKRs to pay).',
@@ -200,7 +199,7 @@ export default {
         {
           id: 'threshold',
           title: 'From which limit?',
-          model: { id: 'perf.behaviour.bonusread.threshold', after: 1 },
+          model: { id: 'perf.behaviour.bonusread.threshold', after: 0 },
           teach: [
             'The payout threshold is the point above which money comes. Often it is all or nothing, for example at 95 percent. Then every extra order counts for a crew just below it. For a crew well above it, it does not.',
             'A crew far below the limit may give up. This follows from the rule itself. What people really do, you have to check on the floor.',
@@ -586,7 +585,6 @@ export default {
         {
           id: 'existing',
           title: 'A bonus that already exists',
-          model: { id: 'perf.behaviour.payround.existing', after: 1 },
           teach: [
             'You do not simply take away an existing bonus. People count on it. In a factory output fell below the old level after a one-day money bonus. That study says nothing about a bonus that has run for years.',
             'Propose steps, for example: first get the number right, then shift a small part, and look back together on a fixed date. Whether and how the scheme may change is for the employer and HR. The works council can have a say in changing or ending it too.',

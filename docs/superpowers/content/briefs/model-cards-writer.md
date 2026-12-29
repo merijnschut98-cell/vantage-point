@@ -450,23 +450,23 @@ All text is L(nl, en). Each drawing follows from its data and refuses data that 
 
 ## Data of the shapes in `modelbehaviour.js`
 
-All text is L(nl, en). All drawings are our own; where a study or a maker is named, the card says so in `by`.
+All text is L(nl, en). All drawings are our own; where a study or a maker is named, the card says so in `by`. Averages are worked out by the shape; every shape refuses wrong data.
 
 | Shape | Picture | Data | Card |
 |---|---|---|---|
 | `behaveday` | The same day twice, the counted part grows | `before`, `after` (shares, rising); `first`, `then`, `counted`, `rest`, `note` | `perf.behaviour.attention.less` |
-| `behavesplit` | Two panels: number and work together, then apart | `panels` (2), `number`, `work` | `perf.behaviour.gaming.goodhart` |
-| `behaveways` | Four ways, each with a small sketch, under one heading | `top`, `ways` (exactly 4: shift, pick, recount, invent; the sketches are fixed) | `perf.behaviour.gaming.forms` |
-| `behavechain` | Three boxes downwards, arrows between | `steps` (3) | `perf.behaviour.campbell.work` |
-| `behavetwouses` | One number, two uses (a lens and people) | `number`; `left`, `right` { `name`, `aim` } | `perf.behaviour.campbell.use` |
-| `behaveguards` | Number with two boxes beside it | `number`, `second`, `shows`, `spot`, `sees` | `perf.behaviour.redesign.beside` |
-| `behavetrial` | Timeline with a stop rule and three choices at the end | `start`, `end`, `stop`, `early`, `choices` (3) | `perf.behaviour.redesign.trial` |
-| `behaveprice` | Two readings: something owed, something bought | `panels` (2 of { `head`, `means` }) | `perf.behaviour.fine.price` |
-| `behaverows` | Rows with a number or a dot | `rows` (3 to 5); `head`, `numbered` may be left out | `perf.behaviour.bonusread.five` |
-| `behavethreshold` | Money against score with one jump | `money`, `score`, `limit`, `far`, `near`, `above` | `perf.behaviour.bonusread.threshold` |
-| `behavepredict` | Two things, each with an arrow to what it predicts | `note`, `pairs` (2 of [from, to]) | `perf.behaviour.recognise.work` |
-| `behavechoice` | Four cases, each with a choice | `rows` (4 of [case, choice]) | `perf.behaviour.recognise.choose` |
-| `behavesides` | Two columns of three | `left`, `right` { `head`, `items` (3) } | `perf.behaviour.payround.yours` |
-| `behavebubbles` | Two questions, each with its answer | `pairs` (2 of { `ask`, `gets` }) | `perf.behaviour.askred.worry` |
-| `behaveroom` | Room to act shrinking from doubt to certainty | `room`, `doubt`, `sure`, `early`, `late` | `perf.behaviour.askred.call` |
-| `behavelevels` | Three people in a column, what goes down | `who` (3), `arrows` (2) | `perf.behaviour.blame.middle` |
+| `behavesplit` | Two panels: number and work together, then apart (fixed lines, a sketch) | `panels` (2), `number`, `work` | `perf.behaviour.gaming.goodhart` |
+| `behaveways` | Four ways with a sketch each, under one heading | `top`, `ways` (exactly 4 in this order: shift, pick, change what counts, make up) | `perf.behaviour.gaming.forms` |
+| `behavepress` | A light and a heavy weight on the number and on the work under it | `light`, `heavy`, `number`, `work` | `perf.behaviour.campbell.safety` |
+| `behavetwouses` | One number, two uses: a lens on a gear, an arrow under people | `number`; `left`, `right` { `name`, `aim` } | `perf.behaviour.campbell.use` |
+| `behavecheck` | The same eight jobs three times: all, some marked, a lens on a few | `side` (which of the jobs 0 to 7 have the side effect); `number`, `counts`, `second`, `shows`, `spot`, `sees` | `perf.behaviour.redesign.beside` |
+| `behavetrial` | Timeline with a stop rule and three choices at the end | `start`, `end`, `stop`, `early`, `choices` (3) | `perf.behaviour.redesign.page` |
+| `behaveweeks` | Two groups counted week by week, one with a measure for a while | `from`, `to` (weeks); `y`, `x`, `before`, `during`, `after`; `fined`, `free` { `name`, `of` (size of the group), `sums` (count of the whole group a week) }, averages 0 to 25 | `perf.behaviour.fine.daycare` |
+| `behavethreshold` | Money against score with one jump, two points | `money`, `score`, `limit`, `near`, `above` | `perf.behaviour.bonusread.threshold` |
+| `behavelinks` | Two things that both predict two others, the stronger arrow thick | `from` (2: coin, smile), `to` (2: many, good); the first is stronger for the first; `strong` | `perf.behaviour.recognise.work` |
+| `behavefour` | Four choices as pictures | `choices` (4 in this order: money, a compliment, fixing, nothing) | `perf.behaviour.recognise.choose` |
+| `behavehandover` | Your page crosses a line to those who decide | `you`, `lines` (3), `they`, `decide` | `perf.behaviour.payround.yours` |
+| `behavethoughts` | Four people, each with a thought | `reasons` (4 in this order: the reaction, no effect, a colleague, fix it) | `perf.behaviour.hidden.reasons` |
+| `behaveroom` | What can still be done shrinks over time, two moments (a sketch) | `room`, `early`, `late`, `time` | `perf.behaviour.hidden.fix` |
+| `behaveasked` | Three questions, a bar with the share under each | `head`, `rows` (3 of { `ask`, `share` 0 to 100 }) | `perf.behaviour.askred.worry` |
+| `behavetop` | Boss, team leader and team twice: what goes down | `who` (3); `left`, `right` (2 each) | `perf.behaviour.blame.middle` |

@@ -23,6 +23,7 @@ export default {
         {
           id: 'daycare',
           title: 'De crèche',
+          model: { id: 'perf.behaviour.fine.daycare', after: 0 },
           teach: [
             'In Haifa haalden ouders hun kind soms te laat van de crèche. Dan moest een leidster blijven. Onderzoekers lieten zes van tien crèches een boete invoeren: een klein bedrag bij tien minuten te laat of meer.\n\nToen kwamen er juist meer ouders te laat, op den duur bijna twee keer zoveel. De boete werd weer afgeschaft, maar in de vier weken daarna bleef het zo.',
             'Dit is één studie in één stad. Latere onderzoekers legden de situatie voor in een vragenlijst. Daar zeiden mensen juist dat ze door een boete minder vaak te laat zouden komen. Een vragenlijst is geen proef in het echt, maar maak van de crèche geen wet.',
@@ -40,7 +41,6 @@ export default {
         {
           id: 'price',
           title: 'Wat een boete vertelt',
-          model: { id: 'perf.behaviour.fine.price', after: 1 },
           teach: [
             'De onderzoekers geven twee mogelijke verklaringen en kiezen er niet tussen. De eerste: een boete vertelt wat voor afspraak dit is. Te laat komen was vervelend tegenover een leidster. Met de boete leek het een extra dienst met een prijs: je betaalt en het mag.\n\nDe tweede: ouders leerden dat een boete het ergste was dat kon gebeuren. Geen van beide is bewezen.',
             'Vraag daarom bij een boete of bonus: wat zegt dit over wat wij van elkaar verwachten?',
@@ -185,7 +185,6 @@ export default {
         {
           id: 'five',
           title: 'Vijf vragen',
-          model: { id: 'perf.behaviour.bonusread.five', after: 1 },
           teach: [
             'Een bonusregeling is de afspraak wie extra geld krijgt, en waarvoor. Lees hem met vijf vragen:\n1. Waarvoor betaalt de regeling?\n2. Vanaf welke grens?\n3. Over welke periode?\n4. Kunnen deze mensen er iets aan doen?\n5. Wat staat er niet in?',
             'Deze vijf vragen zijn een werkwijze uit de praktijk, geen uitkomst van onderzoek.\n\nHangt een klant geld aan OKR’s, een manier van doelen stellen, dan staat dat in Doelen en targets (OKR’s aan beloning koppelen).',
@@ -200,7 +199,7 @@ export default {
         {
           id: 'threshold',
           title: 'Vanaf welke grens?',
-          model: { id: 'perf.behaviour.bonusread.threshold', after: 1 },
+          model: { id: 'perf.behaviour.bonusread.threshold', after: 0 },
           teach: [
             'De uitbetaalgrens is het punt waarboven geld komt. Vaak is het alles of niets, bijvoorbeeld bij 95 procent. Dan telt voor een ploeg die er net onder staat elke extra order. Voor een ploeg die er al ruim boven zit niet.',
             'Staat een ploeg ver onder de grens, dan kan ze het opgeven. Dit volgt uit de regel zelf. Wat mensen echt doen, moet je op de vloer nakijken.',
@@ -601,7 +600,6 @@ export default {
         {
           id: 'existing',
           title: 'Een bonus die er al is',
-          model: { id: 'perf.behaviour.payround.existing', after: 1 },
           teach: [
             'Een bestaande bonus haal je niet zomaar weg. Mensen rekenen erop. In een fabriek zakte de productie na een geldbonus van één dag onder het oude niveau. Over een bonus die al jaren loopt, zegt die studie niets.',
             'Stel stappen voor, bijvoorbeeld: eerst het cijfer op orde, dan een klein deel verschuiven, en op een vaste datum samen terugkijken. Of en hoe de regeling mag veranderen, is aan de werkgever en HR. Ook bij wijzigen of stoppen kan de ondernemingsraad iets te zeggen hebben.',
