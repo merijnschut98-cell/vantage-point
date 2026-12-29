@@ -545,7 +545,7 @@ Module `checkBy` in `index.js`: **`2027-03-31`** (the first date below that chan
 | 21 water boards, 12 provinces | `law` | Rarely | 2028-01-15 | kiesraad.nl/verkiezingen/waterschappen |
 | Next regular Tweede Kamer election 15 May 2030 | `hague` | If a cabinet falls | 2027-12-01, and at any fall | kiesraad.nl/verkiezingen/tweede-kamer |
 | Formation lengths (average 114 days, record 299, latest 118) | `cabinet` | After each formation | at any new formation; else 2028-01-15 | parlement.com, "Duur kabinetsformaties" [N11] |
-| The "four routes" examples end at 2021 | `cabinet` | A newer fall does not make it wrong; no change needed | none | |
+| The examples of the four routes end at June 2025 | `cabinet` | A newer fall does not make it wrong; it may be added by year and subject | at any fall; else none | parlement.com, "Kabinetscrises" [N12] |
 | SER: 36 members, 12/12/12 | `polder` | Rarely | 2028-01-15 | ser.nl, "Wie zitten er in de SER" |
 | Lobby register of the Tweede Kamer; any new Dutch lobby law | `polder` | A law is under discussion **(check)** | 2027-12-01 | tweedekamer.nl, "Lobbyisten" |
 | EU: 27 members, more than 451 million people | `union` | A country joins or leaves; yearly figure | 2027-12-01 | european-union.europa.eu, "Key facts and figures" |
@@ -629,16 +629,23 @@ Inside the module, who owns what:
 
 ## 6. The practice-test bank
 
-48 items: 12 per topic, 3 per level, as in `world.earth` and `world.money`. Ids `b1` to `b48` in topic order: `netherlands` b1 to b12, `eu` b13 to b24, `systems` b25 to b36, `order` b37 to b48. Written after all four topics have passed review, by one writer who did not write a topic. No lesson question in the bank; no `variant:` (a new question is preferred); short cards as in `briefs/short-banks.md` (question 20 to 35 words in whole sentences, whole card 55 to 75 words). Sums: D9 allows simple ones; here at most three in the bank, all one step (a majority of 150, 15 of 27, a seat share).
+60 items: 12 per topic, 3 per level, as in `world.earth` and `world.money`. Ids `b1` to `b60` in topic order: `netherlands` b1 to b12, `eu` b13 to b24, `systems` b25 to b36, `order` b37 to b48, `conflict` b49 to b60. Written after all five topics have passed review, by one writer who did not write a topic. No lesson question in the bank; no `variant:` (a new question is preferred); short cards as in `briefs/short-banks.md` (question 20 to 35 words in whole sentences, whole card 55 to 75 words). Sums: D9 allows simple ones; here at most three in the bank, all one step (a majority of 150, 15 of 27, a seat share).
 
-| Level | netherlands | eu | systems | order |
-|---|---|---|---|---|
-| 1 | b1 mc, b2 mc, b3 all | b13 mc, b14 mc, b15 match | b25 mc, b26 mc, b27 mc | b37 mc, b38 all, b39 mc |
-| 2 | b4 mc, b5 order, b6 mc | b16 mc, b17 mc, b18 match | b28 mc, b29 mc, b30 mc | b40 mc, b41 mc, b42 mc |
-| 3 | b7 mc, b8 mc, b9 best | b19 mc, b20 mc, b21 best | b31 mc, b32 all, b33 best | b43 mc, b44 match, b45 best |
-| 4 | b10 mc, b11 best, b12 best | b22 mc, b23 all, b24 best | b34 mc, b35 best, b36 best | b46 mc, b47 best, b48 best |
+| Level | netherlands | eu | systems | order | conflict |
+|---|---|---|---|---|---|
+| 1 | b1 mc, b2 mc, b3 all | b13 mc, b14 mc, b15 match | b25 mc, b26 mc, b27 mc | b37 mc, b38 all, b39 mc | b49 mc, b50 mc, b51 match |
+| 2 | b4 mc, b5 order, b6 mc | b16 mc, b17 mc, b18 match | b28 mc, b29 mc, b30 mc | b40 mc, b41 mc, b42 mc | b52 mc, b53 order, b54 mc |
+| 3 | b7 mc, b8 mc, b9 best | b19 mc, b20 mc, b21 best | b31 mc, b32 all, b33 best | b43 mc, b44 match, b45 best | b55 mc, b56 all, b57 best |
+| 4 | b10 mc, b11 best, b12 best | b22 mc, b23 all, b24 best | b34 mc, b35 best, b36 best | b46 mc, b47 best, b48 best | b58 mc, b59 best, b60 best |
 
-Kinds: 29 mc, 11 best, 4 all, 3 match, 1 order. The key stands about equally often on each of the four places (mc and best).
+Kinds: 35 mc, 14 best, 5 all, 4 match, 2 order. The key stands about equally often on each of the four places (mc and best).
+
+What the answers of 29 December change in the bank:
+
+- **Cabinets** (b7 to b9): a real cabinet may stand in a stem by year and subject; the key is what its fall did to a file at a given stage, never the year or the subject itself.
+- **The grid sector** (b10 to b12): the real organisations may stand in a stem with what they are; the key is a step, a role (party or referee) or a route, never what an organisation "really" wanted.
+- **Named countries** (b31 to b33): at most one item names a country, with "volgens V-Dem, eind 2025" in the stem. The key is what the number or the reply does or does not tell. A class or a score is never the key: it is replaced every March.
+- **Wars** (b43 to b45, b49 to b60): the closed wars may be the case of any item. A running war stands in at most three items (in b55 to b60), with its dated facts in the stem and a key that stays true when the war ends. The kind of a war, the kind of a number, the step of an ending and the holder of a view can be keys; a cause, a guilt and an outcome cannot.
 
 What each cell aims at (the blueprint file repeats this in nl and en, with the traps):
 
@@ -658,8 +665,12 @@ What each cell aims at (the blueprint file repeats this in nl and en, with the t
 | systems 4 | Judge a poll shift and a result; tie system to landscape | A one-seat move is news; the largest party "won the election" means it governs |
 | order 1 | Which organisation can do what | The UN has an army; NATO is part of the UN or of the EU |
 | order 2 | Decide whether a vote passes; say what Article 5 obliges | Nine votes are always enough; Article 5 is automatic war |
-| order 3 | Name the mechanism in a described step between two invented countries | Wars start because leaders are mad; arming for defence cannot be read as a threat |
+| order 3 | Name the mechanism in a described step between two invented countries, or in a named scholar's reading of a closed war | Wars start because leaders are mad; arming for defence cannot be read as a threat |
 | order 4 | Name the lens behind a sentence and the question another lens asks | One lens is "realistic" and so true; a lens tells what will happen |
+| conflict 1 | Tell conflict from war, the kinds of conflict, and ceasefire from peace | A ceasefire is peace; every conflict in a count is a war between two countries |
+| conflict 2 | Place a fact of a closed war under one of the five questions; name how its fighting stopped | Every war ends with a winner; a signed agreement means nothing stayed open |
+| conflict 3 | Say which difference with the past a described fact shows, and what stayed the same | Wars today are all between states, or all civil wars; a new weapon makes every old rule void |
+| conflict 4 | Name the kind of number or word in a quoted line, and the holder of a view | The lowest number is the honest one; a word such as "genocide" in a headline is a court's finding |
 
 **Traps for this subject, for the bank writer and for the lesson writers:**
 
@@ -669,10 +680,11 @@ What each cell aims at (the blueprint file repeats this in nl and en, with the t
 4. **The number gives it away.** Four options, one with an exact figure. Give all four a figure, or none.
 5. **Trivia.** A year, a count of seats or a place as the key, with no why. Allowed only as a guess-first `pre` whose feedback explains something; at most two in the bank, at level 1.
 6. **The stem that expires.** "Hoeveel landen zijn kandidaat?" is wrong after the next summit. Ask the mechanism ("wat moet er gebeuren voordat ..."), and keep volatile numbers in the scene with their date, never in the key.
-7. **A recognisable present case under an invented name.** "Een groot land valt zijn buurland binnen" is the war in the news. Invented countries get a situation that fits no present one: two small states, a river, a dam.
+7. **A recognisable present case under an invented name.** "Een groot land valt zijn buurland binnen" is the war in the news. Invented countries get a situation that fits no present one: two small states, a river, a dam. A running war is named openly, in topic `conflict` only, or not used at all; never half hidden.
 8. **Mirror options.** "De Tweede Kamer mag wijzigen, de Eerste niet" against "De Eerste Kamer mag wijzigen, de Tweede niet": two options that differ by a swap make the rest filler.
 9. **Loaded words in a wrong option** ("omdat Brussel alles bepaalt"). A wrong option is a mistake a decent colleague makes, in neutral words.
-10. **The guessing test.** Before the last review: `node scripts/guess-sheet.mjs make` on the lesson questions and on the bank, a fresh `haiku` reader fills the sheets, and what it picks surely and rightly goes back to the writer. Aim: at most one in four sure and right (`question-standard.md`, 3a).
+10. **The side as the giveaway.** In an item on a running war or a named country, three options that blame one side and one that does not, or one option in a party's own loaded words, give the key away or teach a view. All options in the app's neutral words, and none wrong "because it is the other side's".
+11. **The guessing test.** Before the last review: `node scripts/guess-sheet.mjs make` on the lesson questions and on the bank, a fresh `haiku` reader fills the sheets, and what it picks surely and rightly goes back to the writer. Aim: at most one in four sure and right (`question-standard.md`, 3a).
 
 ## 7. Order of work, the four briefs, and the review
 
@@ -680,18 +692,18 @@ What each cell aims at (the blueprint file repeats this in nl and en, with the t
 
 | Step | What | Who (model) | Depends on |
 |---|---|---|---|
-| 0 | Merijn answers section 8 | Merijn | |
-| 1 | **Source run**: open every **(check)** of section 2 and every "the writer opens" of section 3; report per source: opens or not, the sentence that carries the fact, the date on the page. Read-only, writes no file | `haiku`, one run per topic, four at once | step 0 for choices 1 to 3 |
-| 2 | Wave 1: writers `netherlands` and `eu`, each in its own worktree | `sonnet` x 2 | step 1 |
-| 3 | Review wave 1; then a cold reading of the questions | `opus` for `netherlands` (first topic of the module, elections) and for lesson 8; `sonnet` for the rest of `eu`; cold reader `haiku` (reads only, with the key hidden) | step 2 |
-| 4 | Wave 2: writers `systems` and `order`. They get the review of wave 1 as an extra page | `sonnet` x 2 | step 3 |
-| 5 | Review wave 2; cold reading | `opus` for lessons 11, 14, 15, 16; `sonnet` for 9, 10, 12, 13; cold reader `haiku` | step 4 |
+| 0 | Merijn answered section 8 on 29 December | done | |
+| 1 | **Source run**: the run list at the end of section 9, one run per topic. Per item: opens or not, the sentence that carries the fact, the date on the page. Read-only, writes no file. Items R-W6 to R-W8 and R-S9 (the views on the running wars, a government's reply) ask for a party's own words: the runner copies the sentence and judges nothing | `haiku`, five at once | nothing |
+| 2 | Wave 1: writers `netherlands`, `eu` and `systems`, each in its own worktree, at once | `sonnet` x 3 | step 1 for their topics |
+| 3 | Review wave 1; then a cold reading of the questions | `opus` for `netherlands` (first topic of the module, real cabinets, real organisations), for lesson 8 and for lesson 11 (named countries); `sonnet` for the rest of `eu` and for lessons 9, 10 and 12; cold reader `haiku` (reads only, with the key hidden) | step 2 |
+| 4 | Wave 2: writers `order` and `conflict`, at once. They get the reviews of wave 1 as an extra page. Both work from section 2.1 and may not change a case; a doubt about a case goes to the integrator, who settles it for both | `sonnet` x 2 | step 3; step 1 for their topics |
+| 5 | Review wave 2; cold reading | `opus` for lessons 14, 15, 16 and all of `conflict` (one reviewer for lesson 15 and the four of `conflict`, so that the cases are read as one whole); `sonnet` for 13; cold reader `haiku` | step 4 |
 | 6 | Guessing test on all lesson questions; one repair round | `haiku` reader, the topic's writer repairs | step 5 |
-| 7 | Bank: 48 items and the blueprint; review; cold reading; guessing test | `sonnet` writer who wrote no topic, `sonnet` review, `haiku` reader | step 6 |
-| 8 | Wiring into `src/` (index, openers, SHELL, pins, model cards, banklist), paintings asked from Merijn | integrator, `sonnet` | step 7 |
+| 7 | Bank: 60 items and the blueprint; review; cold reading; guessing test | `sonnet` writer who wrote no topic, `sonnet` review (`opus` for b49 to b60 and the item that names a country), `haiku` reader | step 6 |
+| 8 | Wiring into `src/` (index with the fifth topic, openers, SHELL, pins, model cards, banklist), the fifth row in the table of the world design 2.3, paintings asked from Merijn | integrator, `sonnet` | step 7 |
 | 9 | Final review of the branch | `opus` | step 8 |
 
-Two waves and not four writers at once: the second pair learns from the first review of these neutrality rules, and at most six agents may run at once anyway. A point that comes back a third time goes one model tier up (`CLAUDE.md`).
+What can be written at once. `netherlands`, `eu` and `systems` do not lean on each other's text: who owns which idea is fixed in section 5, so three writers start together and none waits for an answer of Merijn any more. `order` and `conflict` share their cases and lean on each other (lesson 15 reads the wars that lesson 18 tells), so they go together in a second wave, after the first reviews have shown how the neutrality rules hold up in real drafts. That is at most five agents at once in step 1 and three or four in the waves, under the limit of six. A point that comes back a third time goes one model tier up (`CLAUDE.md`).
 
 What a writer delivers, as on `world-earth-app` (`docs/superpowers/content/drafts/world.earth/`): in `docs/superpowers/content/drafts/world.power/` the files `<topic>.nl.js`, `<topic>.en.js`, `<topic>.openers.js` (levels 2 to 4) and `README-<topic>.md` with: the lessons table; the dated figures with `checkBy`; the neutrality decisions taken; a table "claim, lesson, source, date opened"; own reasoning marked as such; terms per level; the model cards wanted (not drawn); one painting prompt per lesson in the form of `briefs/world-paintings.md`; the checks run. Nothing in `src/`.
 
@@ -700,14 +712,14 @@ What a writer delivers, as on `world-earth-app` (`docs/superpowers/content/draft
 **Brief A, topic `netherlands`**
 
 1. Write the four lessons of topic `netherlands` of `world.power` in Dutch and English: `world.power.hague`, `world.power.law`, `world.power.cabinet`, `world.power.polder`, exactly as section 2 of `docs/superpowers/content/briefs/world-power.md` gives them (part ids fixed).
-2. Read first: `CLAUDE.md`, `docs/superpowers/content/writing-checklist.md`, `docs/superpowers/content/question-standard.md` (3a twice), that brief (sections 0, 2, 3, 4, 5), and as the model of a finished topic `git show world-earth-app:docs/superpowers/content/drafts/world.earth/map.nl.js` and its `README-map.md`.
+2. Read first: `CLAUDE.md`, `docs/superpowers/content/writing-checklist.md`, `docs/superpowers/content/question-standard.md` (3a twice), that brief (sections 0, 2, 3, 4, 5), and as the model of a finished topic `git show world-earth-app:docs/superpowers/content/drafts/world.earth/map.nl.js` and its `README-map.md`. For lesson 4 also the five grid lessons named in section 5 (`src/content/courses/eng/gridbasics.nl.js`, `gridplanning.nl.js`), to see what is already taught.
 3. Own worktree; write only in `docs/superpowers/content/drafts/world.power/`: `netherlands.nl.js`, `netherlands.en.js`, `netherlands.openers.js`, `README-netherlands.md`. No `src/`, no push, no subagents.
 4. Every fact from a page you open in this session, with address and date in the README. A **(check)** that does not open: claim less or leave it out, and say so. Nothing from memory.
-5. No living politician, no party, no seat count of a party, no poll. Cabinets and formations by year. Israel and Palestine nowhere.
-6. Rows 1 and 6 of the neutrality table are yours: follow the wording rule to the letter, and write the swap test for each in the README.
+5. No living politician, no party, no seat count of a party, no poll. Real cabinets by year and subject, in the words of the naming rule of lesson 3; never a prime minister's name or a cabinet's official name; the crises of October 2002 and August 2025 are not used. Israel and Palestine nowhere.
+6. Rows 1 and 6 of the neutrality table are yours: follow the wording rule to the letter, and write the swap test for each in the README. In lesson 4 the grid sector is the running example with its real organisations: only what the table of lesson 4 holds or what you open on an organisation's own page or in the Senate's report, each organisation in the same sentence form, no speaker by name, nobody's motive, no outcome credited to anyone, nothing that reads as a client.
 7. Per lesson: 1 `pre`, 6 `recall`, 3 `practice`; tap answers, at most one `gap`; at Gevorderd and Expert at least two `best` with a truly defensible runner-up and feedback that says when the runner-up would be right. Every part has a `why` and a `simpler`.
 8. Every question stands on its own card (who, where, what is the problem, one thing asked), at most 45 words; options say what someone does or what happens, never only a name; keys spread over places 1 to 4; a card at most 90 words.
-9. Do not teach what section 5 gives to another module (the grid law and the ACM, NIS2, the 2002 report): one sentence and the lesson id.
+9. Do not teach what section 5 gives to another module (what the Energy Act says, the codes and the ACM's decisions, NIS2, Srebrenica): one sentence and the lesson id. Lesson 4 tells how the Energy Act was made and who was heard, not one rule of it.
 10. Before you report: a scratch script as in `README-map.md` ("Controles") for `validateModule`, `checkOpeners`, `lintModule` nl and en, card lengths and key lengths; then report the lessons table, what you left out and why, and your doubts for the reviewer.
 
 **Brief B, topic `eu`**
@@ -729,7 +741,7 @@ What a writer delivers, as on `world-earth-app` (`docs/superpowers/content/draft
 2. Read first: the same files as in brief A, line 2; the review of wave 1 pasted below; the drafts of `netherlands` (so that votes-to-seats and coalitions are not told twice); and the history design, rows "wars Werkkennis" and "How democracies weaken" (`docs/superpowers/specs/2026-12-23-world-history-design.md`, sections 4 and 7).
 3. Own worktree; write only `systems.nl.js`, `systems.en.js`, `systems.openers.js`, `README-systems.md` in `docs/superpowers/content/drafts/world.power/`. No `src/`, no push, no subagents.
 4. Every fact from a page you open in this session. For V-Dem open the report itself (v-dem.net, Democracy Report 2026) and read the numbers there; for the critics open the article of Little and Meng itself.
-5. Rows 2 and 5 of the neutrality table are yours. Every class of a country carries "volgens V-Dem" and the year in the same sentence. No present government and no present leader is classed; the report's chapter on the United States is not used. No list of "bad" countries.
+5. Rows 2 and 5 of the neutrality table are yours. In lesson 11 five countries and Poland are named, no others: the table "Five countries on the index". Read each class, score and rank again in the report itself and each reply at its source. Every class and score carries "volgens V-Dem" and "eind 2025" in the same sentence; the country's own reply stands on the same card at about the same length, as a reply, not rebutted and not endorsed. No leader, minister or spokesperson by name; nothing of what the report says about a person. A reply that does not open again goes out together with that country.
 6. Election results only as closed results without party names ("de grootste partij"). No Dutch party, no seat count of a party, no present poll standing; the poll band is "the largest party", with its date.
 7. In `voting` and `polls` the two sides of each trade get the same number of lines; the words "eerlijk", "stabiel" and "versplinterd" stand only inside a view with its holder.
 8. Questions as in brief A, lines 7 and 8. A `best` asks for the fairest summary, the best next question or what a number does and does not say; never which system or country is better.
@@ -739,15 +751,28 @@ What a writer delivers, as on `world-earth-app` (`docs/superpowers/content/draft
 **Brief D, topic `order`**
 
 1. Write the four lessons of topic `order` of `world.power` in Dutch and English: `world.power.un`, `world.power.council`, `world.power.war`, `world.power.lenses`, exactly as section 2 of `docs/superpowers/content/briefs/world-power.md` gives them.
-2. Read first: the same files as in brief A, line 2; the review of wave 1 pasted below; on `world-earth-app` the lessons `world.money.shocks`, `world.money.geo` and `world.earth.lens`; and the history design, section 4 and the lessons of topic `coldwar`.
+2. Read first: the same files as in brief A, line 2, and section 2.1 of the brief; the reviews of wave 1 pasted below; on `world-earth-app` the lessons `world.money.shocks`, `world.money.geo` and `world.earth.lens`; and the history design, section 4 and the lessons of topic `coldwar`.
 3. Own worktree; write only `order.nl.js`, `order.en.js`, `order.openers.js`, `README-order.md` in `docs/superpowers/content/drafts/world.power/`. No `src/`, no push, no subagents.
 4. Every fact from a page you open in this session: the UN Charter on un.org for the Council, nato.int for Article 5 and the spending promise (a party's page: "volgens de NAVO zelf"), the articles themselves for Fearon, Jervis, Wendt and Kreutz.
-5. No present war: not by name, not as a description anyone recognises, not as "you see this today". Israel and Palestine nowhere. No living leader. No death tolls.
-6. `world.power.war` runs on two invented countries that you name once and keep; their situation fits no war in the news. Real cases only as a link to a history lesson by id.
+5. No running war in your four lessons: not by name, not as a description anyone recognises, not as "you see this today"; the running wars belong to topic `conflict`. Israel and Palestine nowhere. No living leader. No death tolls.
+6. `world.power.war` shows each mechanism first on two invented countries that you name once and keep (their situation fits no war in the news), then on one of the three closed wars of section 2.1, and only as the reading of a named scholar or inquiry whose text you opened: "X (jaar) leest de Falklandoorlog zo". No opened reading: the mechanism keeps the invented countries, and you say so. The closed wars are told in `world.power.closed` by another writer: give each one line, take every fact from the settled column of section 2.1, and change no case; a doubt goes to the integrator.
 7. Rows 7, 8, 9 and 10 of the neutrality table are yours. Each lens gets the same number of words and opens with "wie zo kijkt, zegt". Explaining is not excusing: say it once.
 8. Do not teach whether sanctions work (`world.money.shocks`), NATO's growth and 1990 (`world.history.nineties`) or geography as a lens (`world.earth.lens`): one sentence and the lesson id.
-9. Questions as in brief A, lines 7 and 8. The worked vote in `council` uses invented votes. No playful touch in `war`.
+9. Questions as in brief A, lines 7 and 8. The worked vote in `council` uses invented votes.
 10. Before you report: the checks of brief A, line 10; the swap test in writing for lessons 14, 15 and 16; then the lessons table, what you left out and why, and your doubts.
+
+**Brief E, topic `conflict`**
+
+1. Write the four lessons of topic `conflict` of `world.power` in Dutch and English: `world.power.wartypes`, `world.power.closed`, `world.power.today`, `world.power.warnews`, exactly as section 2 of `docs/superpowers/content/briefs/world-power.md` gives them (part ids fixed).
+2. Read first: the same files as in brief A, line 2; sections 0 (rule 4) and 2.1 twice; rows 9, 11 and 12 of the neutrality table; the reviews of wave 1 pasted below; `briefs/world-now-weekly.md` for how "Wereld nu" treats a running war; and the history design, the lessons of topic `coldwar`.
+3. Own worktree; write only `conflict.nl.js`, `conflict.en.js`, `conflict.openers.js`, `README-conflict.md` in `docs/superpowers/content/drafts/world.power/`. No `src/`, no push, no subagents.
+4. Five wars and no others: the Falklands (1982), Iran and Iraq (1980 to 1988), Bosnia (1992 to 1995), Russia and Ukraine (since 2022), Sudan (since 2023). Israel and Palestine nowhere, and no other war from your sources, not as an aside and not as "elsewhere too". A total that counts them may be used as a total.
+5. What section 2.1 calls settled you may write in the app's own voice, from the source you open again. What it calls disputed you write as a view with its holder, in words that holder would accept, taken from that holder's own text. A disputed cell whose source does not open shrinks to "hierover verschillen de partijen" or goes out; nothing from memory, and nothing from an opponent's summary of a view.
+6. The two running wars: past tense and dates only; one sentence that the war went on in December 2026 and that the state of today is in "Wereld nu"; no forecast, no advice, no sentence a ceasefire would make false. No leader by name. Sudan gets the same care as Ukraine.
+7. Every number of dead stands in one sentence with who counted, how and for which period ("minstens", "naar schatting", "volgens"). A legal word (agressie, oorlogsmisdaad, genocide) stands with the body that used it. No ranking of wars by suffering, and no death toll as a guessing game.
+8. No key is a view. A question may ask what kind of war, number, word or ending something is, which holder a view belongs to, what a dated fact still tells; never who began, who is to blame, who should give in or how it will end. At least two `best` in lessons 19 and 20, with the runner-up rule of brief A, line 7.
+9. Do not teach what section 5 gives elsewhere: the veto (lesson 14, one line and a link), what was promised in 1990 and Srebrenica (`world.history.nineties`), sanctions and prices (`world.money.shocks`), the mechanisms (lesson 15: here they return as questions he can ask). Your README lists the dated figures with `checkBy` as section 4 gives them, and the sentence in each lesson that must change the day a war stops.
+10. Before you report: the checks of brief A, line 10; the swap test in writing for every part on a war, swapping the two sides; a list of every sentence on a running war with its source and date; then the lessons table, what you left out and why, and your doubts.
 
 ### 7.3 Questions for the reviewer (a fresh agent, never the writer)
 
@@ -764,7 +789,11 @@ The review goes to `docs/superpowers/content/reviews/world.power-<topic>-review.
 4. For each row of section 3 that belongs to the topic: is the wording rule followed in every card, option, hint and feedback? Quote what is not.
 5. Run the swap test in writing on each contested part: swap the parties, countries or systems. Does it read the same?
 6. Read each contested card as each named side would. Would that side say: this is my view, in my words, at my strength? Are the views about equal in length, and does none get the last word?
-7. Is there a living politician, a party, a seat count of a party, a poll standing, a present war or Israel and Palestine anywhere, also in an example, an option or a painting prompt?
+7. Is there a living politician or official by name, a party, a seat count of a party, a poll standing, or Israel and Palestine anywhere, also in an example, an option or a painting prompt? Is a running war named outside lessons 19 and 20, or hinted at under an invented name? Is any war used that is not one of the five of section 2.1?
+7a. Cabinets: is each one named by year and subject, in neutral words that [N12] carries, and never by a name?
+7b. The grid sector: is every sentence about an organisation something it said in public, at the step named, in the same form as the others? Is a motive, a result or a client anywhere?
+7c. Named countries: does every class carry "volgens V-Dem" and the year, with the reply on the same card at about the same length? Read each reply as that government's press office would: is it its own point, or only its rudest words?
+7d. The wars: lay each sentence next to section 2.1. Is anything from the disputed column told in the app's own voice? Is each view in words its holder would sign? Which sentence on a running war would be false the day after a ceasefire? Does every death toll carry its counter, and every legal word the body that used it?
 8. Does any key state a view? Does any `best` ask for the best policy, system or country?
 9. Is there a loaded word of the list in the app's own voice?
 
@@ -786,7 +815,7 @@ The review goes to `docs/superpowers/content/reviews/world.power-<topic>-review.
 
 18. Is every card within 90 words (120 for an example), with one idea per paragraph and the why before the number?
 19. For each model card wanted: is the maker and year confirmed by an opened source, or is it our own? Does the example on the back differ from the cases in that part's questions? Would the drawing take a side (two columns of unequal size, an arrow of "progress")?
-20. Does any painting prompt show a flag, a recognisable building of one party or country in a contested role, a person, or text?
+20. Does any painting prompt show a flag, a recognisable building of one party or country in a contested role, a person, a weapon, a uniform, ruins, or text?
 
 ## 8. Open choices for Merijn
 
