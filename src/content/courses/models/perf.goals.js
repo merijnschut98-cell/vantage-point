@@ -150,7 +150,7 @@ export default {
   'perf.goals.stretch.fit': {
     shape: 'quad',
     name: L('Wie een stretchdoel kan dragen', 'Who can carry a stretch goal'),
-    by: L('Naar Sim Sitkin en collega’s, 2011; de indeling in vakken is van ons', 'After Sim Sitkin and colleagues, 2011; the four boxes are our arrangement'),
+    by: L('Naar Sim Sitkin en collega’s, 2011; de vakken zijn van ons', 'After Sim Sitkin and colleagues, 2011; the boxes are ours'),
     source: 'https://scholars.duke.edu/publication/798525',
     alt: L('Vier vakken: recent succes omhoog, reserves naar rechts. Rechtsboven kan het dragen; linksonder grijpt er vaak naar.', 'Four boxes: recent success upwards, spare people and money to the right. Top right can carry it; bottom left often reaches for it.'),
     draw: {
@@ -161,7 +161,6 @@ export default {
       [L('Kan het dragen', 'Can carry it'), L('Het ging goed en er zijn mensen en geld over. Toch kiest zo’n organisatie het zelden.', 'Things went well and there are people and money to spare. Yet such an organisation rarely chooses it.')],
       [L('Grijpt er vaak naar', 'Often reaches for it'), L('Wie het moeilijk heeft, kiest het vaakst een stretchdoel en loopt het meeste risico.', 'Those who struggle choose a stretch goal most often and run the most risk.')],
       [L('Gewoon doel', 'Ordinary goal'), L('Ontbreekt een van de twee, stel dan een gewoon doel of een leerdoel voor.', 'If one of the two is missing, propose an ordinary goal or a learning goal.')],
-      [L('Mogen missen', 'Room to miss'), L('Vraag ook of het team mag experimenteren en onderweg mag missen.', 'Also ask whether the team may experiment and miss along the way.')],
     ],
     work: L('Een sportclub met geld en een goed seizoen durft geen groot doel te stellen. Een club die bijna failliet is, roept dat ze kampioen wordt.', 'A sports club with money and a good season does not dare to set a big goal. A club that is nearly bankrupt shouts that it will win the league.'),
   },
@@ -197,15 +196,15 @@ export default {
       [L('Stabiel proces', 'Stable process'), L('De resultaten schommelen rond een vast gemiddelde.', 'The results vary around a steady average.')],
       [L('Doel op het gemiddelde', 'Target at the average'), L('Ongeveer de helft van de weken valt er dan vanzelf onder.', 'About half of the weeks then fall below it by themselves.')],
       [L('Rode week', 'Red week'), L('Iedereen zoekt een verklaring, terwijl zo’n week gewoon bij het schommelen hoort.', 'Everyone looks for an explanation, while such a week is just part of the variation.')],
-      [L('Met welke methode?', 'By what method?'), L('Dat vroeg Deming. Een doel zonder methode verandert de druk en niet het resultaat.', 'That was Deming’s question. A target without a method changes the pressure and not the result.')],
+      [L('Met welke methode?', 'By what method?'), L('Dat vroeg Deming. Zonder methode verandert alleen de druk.', 'That was Deming’s question. Without a method only the pressure changes.')],
     ],
     work: L('Gooi twintig keer met twee dobbelstenen en leg de norm op 7. Een deel van de worpen valt eronder, hoe hard je ook je best doet.', 'Throw two dice twenty times and set the target at 7. Some of the throws fall below it, however hard you try.'),
   },
 
   'perf.goals.deming.ways': {
     shape: 'blocks',
-    name: L('Drie manieren om een doel te halen', 'Three ways to meet a target'),
-    by: L('Naar Brian Joiner, Fourth Generation Management (1994)', 'After Brian Joiner, Fourth Generation Management (1994)'),
+    name: L('Een doel op drie manieren', 'Three ways to meet a target'),
+    by: L('Naar Brian Joiner, 1994', 'After Brian Joiner, 1994'),
     source: 'https://deming.org/distorting-the-system-distorting-the-data-or-improving-the-system/',
     alt: L('Een doel halen splitst in drie: het systeem verbeteren, het systeem vervormen of de data vervormen.', 'Meeting a target splits in three: improving the system, distorting the system or distorting the data.'),
     draw: {
@@ -220,7 +219,7 @@ export default {
       [L('Data vervormen', 'Distorting the data'), L('Hier verandert alleen het cijfer. Het werk blijft zoals het was.', 'Here only the number changes. The work stays as it was.')],
       [L('Waaraan je het merkt', 'How you notice it'), L('Een team dat maand na maand precies het doel haalt, vervormt waarschijnlijk de data.', 'A team that hits the target exactly, month after month, is probably distorting the data.')],
     ],
-    work: L('Je wilt 8.000 stappen per dag zetten. Een wandeling in je pauze helpt. Rondjes lopen terwijl je hoort te slapen kost je nachtrust, en met de teller schudden verandert alleen de teller.', 'You want to walk 8,000 steps a day. A walk in your break helps. Laps when you should be asleep cost you your rest, and shaking the counter changes only the counter.'),
+    work: L('Je wilt 8.000 stappen per dag. Een wandeling helpt. Nachtelijke rondjes kosten slaap, en de teller schudden verandert alleen de teller.', 'You want 8,000 steps a day. A walk in your break helps. Laps at night cost you sleep, and shaking the counter changes only the counter.'),
   },
 
   'perf.goals.linesight.example': {
@@ -325,7 +324,7 @@ export default {
   'perf.goals.hoshin.matrix': {
     shape: 'xmatrix',
     name: L('De X-matrix', 'The X-matrix'),
-    by: L('Uit de praktijk van hoshin kanri, door ons vereenvoudigd; de bedenker is niet bekend', 'From hoshin kanri practice, simplified by us; the originator is unknown'),
+    by: L('Uit hoshin kanri, door ons vereenvoudigd', 'From hoshin kanri, simplified by us'),
     source: 'https://asana.com/resources/hoshin-kanri.md',
     alt: L('Een X verdeelt een vierkant in vier lijsten: doorbraakdoelen, jaardoelen, verbeterprioriteiten en maatstaven, met stippen en eigenaren.', 'An X splits a square into four lists: breakthrough objectives, annual objectives, improvement priorities and measures, with dots and owners.'),
     draw: {
@@ -363,12 +362,12 @@ export default {
     alt: L('Eén vel: Objective bovenaan, dan Goals en Strategies, onderaan de Measures als dashboard en actieplan.', 'One sheet: Objective on top, then Goals and Strategies, the Measures at the bottom as dashboard and action plan.'),
     draw: { objective: L('Objective'), goals: L('Goals'), strategies: L('Strategies'), dash: L('dashboard'), action: L('actieplan', 'action plan') },
     parts: [
-      [L('Objective'), L('Dit is de richting, opgeschreven in gewone woorden.', 'This is the direction, written in plain words.')],
+      [L('Objective'), L('Dit is de richting in gewone woorden.', 'This is the direction, written in plain words.')],
       [L('Goals'), L('Aan deze cijfers zie je aan het eind of de Objective bereikt is.', 'These numbers tell you at the end whether the Objective was reached.')],
       [L('Strategies'), L('Dit zijn de routes die je kiest, terwijl je ook serieus anders had gekund.', 'These are the routes you choose, although you had serious alternatives.')],
-      [L('Measures'), L('Het dashboard laat zien of elke route werkt. Het actieplan zegt wie wat wanneer doet.', 'The dashboard shows whether each route works. The action plan says who does what by when.')],
+      [L('Measures'), L('Het dashboard toont of een route werkt, het actieplan wie wat wanneer doet.', 'The dashboard shows if a route works, the action plan who does what by when.')],
     ],
-    work: L('Een zwemclub wil dat elk kind hier veilig leert zwemmen (O), met 60 diploma’s in juni (G). Ze kiest voor meer lesuren en niet voor een tweede bad (S).', 'A swimming club wants every child to learn to swim safely here (O), with 60 certificates by June (G). It chooses more lesson hours and not a second pool (S).'),
+    work: L('Een zwemclub wil dat elk kind hier veilig leert zwemmen (O), met 60 diploma’s in juni (G). Ze kiest voor meer lesuren en niet voor een tweede bad (S).', 'A swimming club wants every child to swim safely (O), with 60 certificates by June (G). It chooses more lessons and not a second pool (S).'),
   },
 
   'perf.goals.ogsmrun.lower': {
@@ -386,7 +385,7 @@ export default {
     parts: [
       [L('De pijl', 'The arrow'), L('De afdeling neemt een Strategy van de pagina erboven als eigen Objective.', 'The department takes a Strategy from the page above as its own Objective.')],
       [L('Eigen keuzes', 'Its own choices'), L('Op de pagina van de afdeling staan eigen Goals, Strategies en Measures.', 'On the department’s page are its own Goals, Strategies and Measures.')],
-      [L('Eerst antwoorden', 'Answering first'), L('Laat de afdeling reageren voordat haar pagina vaststaat, zoals bij catchball.', 'Let the department respond before its page is fixed, as in catchball.')],
+      [L('Heen en weer', 'Back and forth'), L('Net als bij catchball praten beide niveaus samen over de pagina, en kan ze nog veranderen.', 'As in catchball, both levels talk about the page together, and it can still change.')],
     ],
     work: L('Een school kiest als Strategy: eerst goed leren lezen. De leerkrachten van groep 3 maken daar hun Objective van en bedenken zelf hoe ze dat aanpakken.', 'A school chooses as a Strategy: reading comes first. The Year 1 teachers make that their Objective and work out for themselves how to do it.'),
   },
@@ -423,11 +422,11 @@ export default {
     },
     parts: [
       [L('1. Activiteit als Strategy', '1. Activity as a Strategy'), L('Een activiteit kun je afronden zonder dat er iets beter wordt.', 'You can finish an activity without anything getting better.')],
-      [L('2. Geen eigenaar', '2. No owner'), L('Als een Goal van “het team” is, slaat niemand alarm wanneer het misgaat.', 'When a Goal belongs to “the team”, nobody raises the alarm when it goes wrong.')],
+      [L('2. Geen eigenaar', '2. No owner'), L('Als een Goal van “het team” is, slaat niemand alarm wanneer het misgaat.', 'When a Goal belongs to “the team”, nobody raises the alarm.')],
       [L('3. Geen ritme', '3. No rhythm'), L('Wie het dashboard niet geregeld bespreekt, kan ook niet op tijd bijsturen.', 'If you do not discuss the dashboard regularly, you cannot adjust in time either.')],
       [L('4. “Bewezen”', '4. “Proven”'), L('Dat zeggen sommigen over de hele pagina. Vraag dan welk onderzoek ze bedoelen.', 'Some people say this about the whole page. Then ask which study they mean.')],
     ],
-    work: L('Een roeivereniging heeft een mooie Objective. Als Strategy staat er “een nieuwe website”, achter de Goals staat “iedereen”, en sinds januari keek niemand meer op de pagina. Welke zwakke plekken zie je?', 'A rowing club has a fine Objective. As a Strategy it says “a new website”, the Goals belong to “everyone”, and nobody has opened the page since January. Which weak spots do you see?'),
+    work: L('De Objective van een roeivereniging klinkt mooi. Maar de Strategy is “een nieuwe website”, de Goals zijn van “iedereen” en sinds januari keek niemand meer. Wat is hier zwak?', 'A rowing club has a fine Objective. But its Strategy is “a new website”, its Goals belong to “everyone” and nobody has looked since January. What is weak here?'),
   },
 
   'perf.goals.okrbasics.outcome': {
@@ -520,18 +519,17 @@ export default {
   'perf.goals.wig.board': {
     shape: 'fourdx',
     name: L('4DX: vier disciplines', '4DX: four disciplines'),
-    by: L('McChesney, Covey en Huling (FranklinCovey), 2012', 'McChesney, Covey and Huling (FranklinCovey), 2012'),
+    by: L('McChesney, Covey en Huling, 2012', 'McChesney, Covey and Huling, 2012'),
     source: FOURDX.source,
     alt: L('Vier genummerde disciplines onder elkaar, omgeven door de wervelwind van het dagelijkse werk.', 'Four numbered disciplines, surrounded by the whirlwind of daily work.'),
     draw: { wind: L('de wervelwind', 'the whirlwind'), four: [L('het allerbelangrijkste', 'the wildly important'), L('voorlopende cijfers', 'lead measures'), L('scorebord', 'scoreboard'), L('vast ritme', 'fixed rhythm')] },
     parts: [
-      [L('De wervelwind', 'The whirlwind'), L('Dit is al het dagelijkse werk. De vier disciplines beschermen daarin één verbetering.', 'This is all the daily work. The four disciplines protect one improvement inside it.')],
       [L('1. Het allerbelangrijkste', '1. The wildly important'), L('Kies een doel dat je met alleen het dagelijkse werk niet haalt.', 'Choose a goal that daily work alone will not reach.')],
       [L('2. Voorlopende cijfers', '2. Lead measures'), L('Werk aan cijfers die het resultaat voorspellen en die het team zelf kan beïnvloeden.', 'Work on numbers that predict the result and that the team can influence.')],
       [L('3. Scorebord', '3. Scoreboard'), L('Hierop ziet het team in één blik of het wint.', 'Here the team sees at a glance whether it is winning.')],
       [L('4. Vast ritme', '4. Fixed rhythm'), L('Elke week vertelt ieder hoe zijn toezegging uitpakte en doet hij een nieuwe.', 'Every week each person says how their promise turned out and makes a new one.')],
     ],
-    work: L('Een voetbalclub heeft het druk en kiest toch één doel: elk team begint op tijd. Elke dinsdag kijkt het bestuur naar de stand.', 'A football club is busy and still picks one goal: every team starts on time. Every Tuesday the committee looks at the score.'),
+    work: L('Een voetbalclub heeft het druk: dat is de wervelwind. Toch kiest ze één doel: elk team begint op tijd. Elke dinsdag kijkt het bestuur naar de stand.', 'A football club is busy: that is the whirlwind. Still it picks one goal: every team starts on time. Every Tuesday the committee looks at the score.'),
   },
 
   'perf.goals.wigrun.scoreboard': {
