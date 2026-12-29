@@ -48,10 +48,10 @@ export default {
       yes: L('ja', 'yes'), no: L('nee', 'no'),
     },
     parts: [
-      [L('Bewegen', 'Move it'), L('Is het antwoord nee, dan stuurt iemand anders op dit cijfer. Het gaat naar het rapport.', 'If the answer is no, someone else steers on this number. It goes to the report.')],
+      [L('Bewegen', 'Move it'), L('Is het antwoord nee, dan stuurt iemand anders op dit cijfer. Het gaat naar het rapport.', 'If the answer is no, someone else steers by this number. It goes to the report.')],
       [L('Beslissing', 'Decision'), L('Verandert er een beslissing? Als dat niet zo is, mist niemand het cijfer. Het kan weg.', 'Does a decision change? If not, nobody would miss the number and it can go.')],
       [L('Naam', 'Name'), L('Er hoort iemand bij die op het cijfer let. Is die er niet, zoek een eigenaar.', 'Does someone answer for it? If nobody does, find an owner before you use the number.')],
-      [L('Stuurcijfer', 'Steering number'), L('Is het antwoord drie keer ja, dan kan dit team op het cijfer sturen.', 'If the answer is yes three times, this team can steer on the number.')],
+      [L('Stuurcijfer', 'Steering number'), L('Is het antwoord drie keer ja, dan kan dit team op het cijfer sturen.', 'If the answer is yes three times, this team can steer by the number.')],
     ],
     work: L('Een wasserij telt de hemden die nog een vlek hebben. De ploeg kan vlekken beter voorbehandelen, doet dat langer als het aantal stijgt, en de ploegleider let erop.', 'A laundry counts the shirts that still have a stain. The crew can treat stains better beforehand, does so for longer when the number rises, and the shift lead answers for it.'),
   },
@@ -63,7 +63,7 @@ export default {
     alt: L('Een wip met links het duwcijfer en rechts de bewaker. Daaronder drie vaste paren: output en kwaliteit, snelheid en veiligheid, kosten en service.', 'A seesaw with the push number on the left and the guard on the right. Below, three standard pairs: output and quality, speed and safety, cost and service.'),
     draw: { push: L('duwcijfer', 'push number'), guard: L('bewaker', 'guard'), pairs: [[L('output', 'output'), L('kwaliteit', 'quality')], [L('snelheid', 'speed'), L('veiligheid', 'safety')], [L('kosten', 'cost'), L('service', 'service')]] },
     parts: [
-      [L('Duwcijfer', 'Push number'), L('Dit is het cijfer waar het team op stuurt. Het trekt het werk één kant op.', 'This is the number the team is steered on. It pulls the work one way.')],
+      [L('Duwcijfer', 'Push number'), L('Dit is het cijfer waar het team op stuurt. Het trekt het werk één kant op.', 'This is the number the team is steered by. It pulls the work one way.')],
       [L('Bewaker', 'Guard'), L('Dit controlecijfer laat zien of het duwcijfer steeg zonder dat het werk beter werd.', 'This check number shows whether the push number rose without the work getting better.')],
       [L('Wie meet', 'Who measures'), L('Laat de bewaker meten door iemand die niet op het duwcijfer wordt beoordeeld.', 'Have the guard measured by someone who is not judged on the push number.')],
       [L('Vooraf afspreken', 'Agree first'), L('Spreek vooraf af dat een groen duwcijfer met een rode bewaker niet als groen telt.', 'Agree beforehand that a green push number with a red guard does not count as green.')],
@@ -74,16 +74,16 @@ export default {
   'perf.kpis.basket.standard': {
     shape: 'sharedcore',
     own: true,
-    name: L('Een kern en eigen cijfers', 'A core and own numbers'),
+    name: L('Een kern en eigen cijfers', 'A core and local numbers'),
     alt: L('Drie teams naast elkaar. Eén balk loopt door alle drie: de gemeenschappelijke kern. Daaronder heeft elk team eigen cijfers met bewakers.', 'Three teams side by side. One bar runs through all three: the common core. Below it each team has its own numbers with guards.'),
     draw: {
       teams: [L('Team A', 'Team A'), L('Team B', 'Team B'), L('Team C', 'Team C')],
       core: L('gemeenschappelijke kern', 'common core'), compare: L('om te vergelijken', 'to compare'),
-      own: L('eigen cijfers', 'own numbers'), guards: L('bewakers', 'guards'), steer: L('om zelf te sturen', 'to steer their own work'),
+      own: L('eigen cijfers', 'local numbers'), guards: L('bewakers', 'guards'), steer: L('om zelf te sturen', 'to steer their own work'),
     },
     parts: [
       [L('Gemeenschappelijke kern', 'Common core'), L('Team A, Team B en Team C meten twee of drie cijfers precies hetzelfde, om te vergelijken.', 'Team A, Team B and Team C measure two or three numbers in the same way, to compare.')],
-      [L('Eigen cijfers', 'Own numbers'), L('Daarnaast kiest elk team een paar cijfers, met bewakers, om zelf te sturen.', 'Each team also picks a few own numbers, with guards, to steer their own work.')],
+      [L('Eigen cijfers', 'Local numbers'), L('Daarnaast kiest elk team een paar cijfers, met bewakers, om zelf te sturen.', 'Each team also picks a few local numbers, with guards, to steer their own work.')],
       [L('De ruil', 'The trade-off'), L('Hoe groter de kern, hoe makkelijker je vergelijkt, maar hoe minder de cijfers van het team zelf zijn.', 'A larger core makes comparing easier, but the numbers belong less to the team itself.')],
     ],
     work: L('Drie winkels meten alle drie de derving en het oordeel van klanten. Daarnaast kiest elke winkel een eigen cijfer, zoals de rij bij de kassa op zaterdag.', 'Three shops all measure waste and what customers say. Each shop also picks a number of its own, such as the queue at the till on Saturday.'),

@@ -10,7 +10,7 @@ export default {
         lesson: 'perf.kpis.steer',
         quote: 'So use paired indicators: two numbers that guard each other, such as output with quality, speed with safety, cost with service.',
       },
-      q: 'A warehouse starts steering on “order lines picked per hour” and the figure rises fast. Which second number do you put next to it?',
+      q: 'A warehouse starts steering by “order lines picked per hour” and the figure rises fast. Which second number do you put next to it?',
       options: [
         'Number of orders that leave the warehouse per day',
         'Share of orders that are shipped the same day',
@@ -58,7 +58,7 @@ export default {
         lesson: 'perf.kpis.steer',
         quote: 'If nobody would do anything different when it moves, it is a reporting number for that team, not a KPI.',
       },
-      q: 'At a haulier the planner changes routes when the load factor (how full the trucks are) drops. The drivers see the number too, but do nothing with it. For whom is it a KPI, a number to steer on, and for whom a reporting number?',
+      q: 'At a haulier the planner changes routes when the load factor (how full the trucks are) drops. The drivers see the number too, but do nothing with it. For whom is it a KPI, a number to steer by, and for whom a reporting number?',
       options: [
         'A KPI for the planner, a reporting number for the drivers',
         'A reporting number for the planner, a KPI for the drivers',
@@ -145,7 +145,7 @@ export default {
         'A separate monthly meeting on damage, apart from the speed board',
       ],
       answer: 'What a bad damage score does to the verdict on the week',
-      why: 'The number you steer on is the push number, the one that shows the damage is the guard. Without an agreement on red for the guard, the push number wins as soon as it gets busy. Green speed with red damage does not count as green. An average hides the damage, and a higher target or a separate meeting leaves the green report standing.',
+      why: 'The number you steer by is the push number, the one that shows the damage is the guard. Without an agreement on red for the guard, the push number wins as soon as it gets busy. Green speed with red damage does not count as green. An average hides the damage, and a higher target or a separate meeting leaves the green report standing.',
     },
     {
       id: 'b16',
@@ -163,7 +163,7 @@ export default {
         'Do not add it: it will not make any decision a better one',
       ],
       answer: 'Do not add it: it will not make any decision a better one',
-      why: 'A guard is a second number that shows what goes wrong if you steer only on the first. Damage to parcels is already visible. A number without which no decision gets worse can go, so you do not add it. There is no fixed limit of two guards: what counts is whether a number shows something new.',
+      why: 'A guard is a second number that shows what goes wrong if you steer only by the first. Damage to parcels is already visible. A number without which no decision gets worse can go, so you do not add it. There is no fixed limit of two guards: what counts is whether a number shows something new.',
     },
     {
       id: 'b17',
@@ -174,7 +174,7 @@ export default {
         quote: 'Each team number explains part of the number above it.',
       },
       kind: 'all',
-      q: 'A bus company steers on trips that arrive on time. Which team numbers explain part of that number above? Select all that apply.',
+      q: 'A bus company steers by trips that arrive on time. Which team numbers explain part of that number above? Select all that apply.',
       options: [
         'Workshop: cost of repairs per bus',
         'Depot: buses that leave at the planned time',
@@ -217,12 +217,12 @@ export default {
       },
       q: 'Six months after the cleanup a hotel board has grown from 9 back to 16 numbers. After every complaint one was added. What would best have prevented this?',
       options: [
-        'A keeper of the board, with a limit on the number',
+        'A board manager, with a limit on the number',
         'A big cleanup of the board twice a year',
         'Approval by management for the next number',
         'New numbers first on the board for a trial quarter',
       ],
-      answer: 'A keeper of the board, with a limit on the number',
+      answer: 'A board manager, with a limit on the number',
       why: 'Adding costs nothing and removing feels risky, so without someone who goes over the whole and guards a limit, a board grows. A new cleanup comes afterwards, one approval does not stop the next numbers and a trial on the board makes it fuller first.',
     },
     {
@@ -267,7 +267,7 @@ export default {
       level: 2,
       source: {
         lesson: 'perf.kpis.findlead',
-        quote: 'A leading number for delivery you look for to the left of delivery.',
+        quote: 'For a leading number for delivery, look to the left of delivery.',
       },
       kind: 'order',
       q: 'A bakery chain wants to see early whether the shelves will still be full at the end of the day. Put these four figures in order, from the earliest warning to the latest result.',
@@ -369,7 +369,7 @@ export default {
       options: [
         'Keep it and follow it thirty more weeks for a wider test',
         'Raise the number’s target until the result comes along',
-        'Keep it until the result moves along at some point',
+        'Keep it until the result moves with it at some point',
         'Drop it or redefine it, and record the reason',
       ],
       answer: 'Drop it or redefine it, and record the reason',
@@ -403,10 +403,10 @@ export default {
         lesson: 'perf.kpis.activity',
         quote: 'The examples in the book come from the authors’ own client work; when this lesson was written, no independent evaluation was found.',
       },
-      q: '4DX is a method from a management book that steers on leading numbers, numbers that move before the result does. A director says: “4DX is scientifically proven, so our leading numbers will work.” What is the right answer?',
+      q: '4DX is a method from a management book that steers by leading numbers, numbers that move before the result does. A director says: “4DX is scientifically proven, so our leading numbers will work.” What is the right answer?',
       options: [
         'True: the examples in the book show that it works',
-        'It is practitioner advice, so steer on the result instead',
+        'It is practitioner advice, so steer by the result instead',
         'The evidence is thin: test here whether your number predicts',
         'True, provided the number is chosen to be predictive and influenceable',
       ],
@@ -835,7 +835,7 @@ export default {
           'Group definition with version and start date',
         ],
         [
-          '“Occupancy without rooms under repair”, on which one hotel steers',
+          '“Occupancy without rooms under repair”, by which one hotel steers',
           'Local variant with its own name and rule',
         ],
         [
