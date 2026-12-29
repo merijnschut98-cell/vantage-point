@@ -64,7 +64,7 @@ export default {
           q: 'Bij een bottelarij wordt een pallet met eindproduct naar het magazijn gereden, dan terug naar de inpakhal en dan naar de laaddock. De klant krijgt niets van deze ritjes. Welke verspilling is dit?',
           options: ['Beweging: mensen lopen meer dan het werk nodig heeft', 'Transport: de pallet wordt verplaatst zonder dat het iets oplevert', 'Voorraad: eindproduct hoopt zich op voordat het door de klant gevraagd wordt', 'Wachten: de pallet staat stil voor de volgende stap'],
           answer: 'Transport: de pallet wordt verplaatst zonder dat het iets oplevert',
-          why: 'Dingen van plek naar plek brengen is transport. Beweging gaat over mensen die lopen of reiken, dus dat past bij een monteur die een sleutel gaat halen, niet bij een pallet op een truck.',
+          why: 'Dingen van plek naar plek brengen is transport. Beweging gaat over mensen die lopen of reiken, dus dat past bij een monteur die een sleutel gaat halen, niet bij een pallet op een truck. Die pallet ziet wel veel van het bedrijf.',
         },
         {
           q: 'Een planner typt de gegevens van een aanvraag over in het ontwerpsysteem, terwijl ze al in een ander systeem staan. In Lean heet werk waar de klant niets aan heeft verspilling. Welke soort verspilling is dit vooral?',

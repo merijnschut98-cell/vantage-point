@@ -1941,7 +1941,7 @@ export default {
             "Dat de formulieren de oorzaak zijn, zodra twee collega’s het bevestigen"
           ],
           "answer": "Dat de formulieren de oorzaak kunnen zijn, en hoe je dat gaat nakijken",
-          "why": "Ervaring wijst vaak de goede kant op, maar bewijst niets. Schrijf het dus op als mogelijke oorzaak, met een manier om het te controleren. Twee collega’s die knikken, zijn nog steeds meningen."
+          "why": "Ervaring wijst vaak de goede kant op, maar bewijst niets. Schrijf het dus op als mogelijke oorzaak, met een manier om het te controleren. Twee collega’s die knikken, zijn nog steeds meningen. Twintig jaar is wel lang om iets niet te tellen."
         },
         {
           "q": "In je onderzoek houd je drie lijsten bij: feiten, vermoedens en open vragen. Uit het systeem blijkt dat vorig kwartaal 100 van de 300 aanvragen te laat waren. Op welke lijst zet je dat?",

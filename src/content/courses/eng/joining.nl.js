@@ -450,6 +450,7 @@ export default {
         {
           id: 'range',
           title: 'Waar een LMK voor geldt',
+          model: { id: 'eng.joining.wps.range', after: 0 },
           teach: [
             'Een LMK geldt niet voor alles. Elke essentiële variabele, zoals proces, materiaalgroep, toevoegmateriaal, gas, positie, dikte en voorwarmen, heeft een geldigheidsgebied rond de geteste waarde. Ga je erbuiten, dan moet er een nieuwe test komen.\n\nVoorbeelden uit ISO 15614-1 (2017): een stompe proeflas in meerdere lagen dekt tot twee keer de proefdikte; een plaat van 12 mm dekt 3 tot 24 mm. Zijn er kerfslageisen, dan mag de warmte-inbreng tot 25% boven de test; met hardheidseisen tot 25% eronder.',
           ],
@@ -464,8 +465,9 @@ export default {
         {
           id: 'welder',
           title: 'De gekwalificeerde lasser',
+          model: { id: 'eng.joining.wps.welder', after: 0 },
           teach: [
-            'De lasser wordt apart gekwalificeerd volgens ISO 9606-1: per proces, materiaalgroep, plaat of pijp, positie en diktebereik. Het certificaat blijft alleen geldig als hij binnen dat bereik blijft lassen: elke zes maanden bevestigt de werkgever of de examinator dat, en ligt hij langer dan zes maanden stil, dan vervalt het. Om de twee of drie jaar volgt een verlenging, afhankelijk van de gekozen route.\n\nWie een lasrobot bedient, is een lasoperator (welding operator) en wordt gekwalificeerd volgens ISO 14732.',
+            'De lasser wordt apart gekwalificeerd volgens ISO 9606-1: per proces, materiaalgroep, plaat of pijp, positie en diktebereik. Het certificaat blijft alleen geldig als hij binnen dat bereik blijft lassen: elke zes maanden bevestigt de werkgever of de examinator dat, en ligt hij langer dan zes maanden stil, dan vervalt het. Verlengen: nieuwe test (3 jaar), bewijs (2 jaar) of doorlopend, bij dezelfde werkgever met een getoetst kwaliteitssysteem.\n\nWie een lasrobot bedient, is een lasoperator (welding operator) en wordt gekwalificeerd volgens ISO 14732.',
           ],
           why: [
             'Een lasser is alleen bewezen goed voor het proces, materiaal en de positie waarin hij examen deed. Blijft hij lang weg van dat werk, dan is dat bewijs verouderd en moet het opnieuw worden bevestigd.',
@@ -1913,6 +1915,7 @@ export default {
         {
           id: 'inside',
           title: 'Ultrasoon en röntgen: binnenin',
+          model: { id: 'eng.joining.inspection.inside', after: 0 },
           teach: [
             'Ultrasoon onderzoek (UT): een meetkop (taster) op het staal stuurt geluidspulsen naar binnen en luistert naar echo’s van fouten binnenin, zoals bindingsfouten. Er is een getrainde operator nodig die het echobeeld kan lezen.\n\nRadiografie (RT) maakt een röntgenfoto door de las heen; goed voor poriën, maar traag, en het gebied moet ontruimd worden vanwege de straling. Vraag welke methode past bij de fout die je vreest: platte fouten zie je het best met UT, ronde poriën met RT.',
           ],
@@ -2120,6 +2123,7 @@ export default {
         {
           id: 'rt',
           title: 'Radiografie en magnetisch',
+          model: { id: 'eng.joining.ndt.rt', after: 0 },
           teach: [
             'Radiografie (RT) maakt een opname door de las heen, op film of een digitale plaat. Goed voor ronde fouten zoals poriën en slakinsluitingen, en je hebt een blijvend bewijs. Maar platte fouten die niet in de straalrichting liggen, mis je, en de ruimte moet ontruimd worden; daarom gebeurt het vaak ’s nachts.\n\nMagnetisch onderzoek (MT) werkt met een magneetjuk en ijzerpoeder in vloeistof, alleen op magnetisch staal. Het vindt scheuren aan en net onder het oppervlak, en is snel op hoeklassen.',
           ],
@@ -2336,6 +2340,7 @@ export default {
         {
           id: 'overweld',
           title: 'Overlassen: de stille kostenpost',
+          model: { id: 'eng.joining.weldrca.overweld', after: 0 },
           teach: [
             'Overlassen, een las groter maken dan de tekening vraagt, is de stille kostenpost. Het lasmetaal in een hoeklas groeit met de keel in het kwadraat: een iets grotere keel kost dus veel meer draad en tijd, en geeft meer warmte en vervorming.\n\nDe vragen die je stelt: wat is ons reparatiepercentage per product, wat zijn de drie grootste fouten, wat kost één reparatie inclusief uitgutsen en opnieuw testen, en hoeveel overlassen we?',
           ],
@@ -2504,6 +2509,7 @@ export default {
         {
           id: 'names',
           title: 'Wat de boutnaam zegt',
+          model: { id: 'eng.joining.bolts.names', after: 0 },
           teach: [
             'Een boutverbinding heeft drie delen: de bout met kop en schroefdraad, de moer, en meestal een sluitring (washer) onder de moer. Draai je de bout in een gat met schroefdraad in het onderdeel zelf, dan heet hij een tapbout (screw).\n\nDe maat staat in de naam. M10 × 1,5 × 40 is een metrische draad van 10 mm doorsnede, met een spoed van 1,5 mm, en 40 mm lang. De spoed is de afstand tussen twee draadtoppen: zoveel schuift de moer op per omwenteling.',
           ],
@@ -2538,6 +2544,7 @@ export default {
         {
           id: 'stress',
           title: 'De spanningsdoorsnede',
+          model: { id: 'eng.joining.bolts.stress', after: 0 },
           teach: [
             'Een bout breekt niet over zijn volle doorsnede, maar in de schroefdraad, waar minder materiaal zit. Daarom rekenen engineers met de spanningsdoorsnede: de doorsnede die de draad werkelijk draagt, uit een tabel.\n\nKracht is spanning maal doorsnede. Een M10 in klasse 8.8 gaat vloeien bij zo’n 37 kN: het gewicht van bijna vier ton.',
           ],
@@ -2999,6 +3006,7 @@ export default {
         {
           id: 'why',
           title: 'Waarom spreiding een dikkere bout kost',
+          model: { id: 'eng.joining.tightening.why', after: 0 },
           teach: [
             'Waarom dit telt: de ontwerper heeft de laagste voorspanning nodig om de verbinding dicht te houden, terwijl de bout de hoogste moet overleven. De hoogste is de aanhaalfactor maal de laagste. Een grove methode dwingt dus een dikkere of sterkere bout af.\n\nBij aandraaien op moment bepaalt de wrijvingscoëfficiënt µ het meest: hoe stroef draad en kop lopen. Vraag welke µ in de specificatie zit, en of de coating van de bouten die waarde echt geeft.',
           ],
@@ -3386,6 +3394,7 @@ export default {
         {
           id: 'peel',
           title: 'Afschuiven is sterk, afpellen zwak',
+          model: { id: 'eng.joining.bonding.peel', after: 0 },
           teach: [
             'Lijm is sterk op afschuiving en zwak op afpellen. Afschuiving: de delen schuiven langs elkaar en het hele lijmvlak draagt mee. Afpellen: één rand wordt opengetrokken, zoals je een sticker lostrekt, en de belasting zit op een dun lijntje.\n\nEn je kunt niet in een lijmnaad kijken. Daar gaat de discussie over: zit hij er, is hij uitgehard, hecht hij? Een goede vraag: hoe controleren we elke lijmnaad in productie?',
           ],
@@ -4664,6 +4673,7 @@ export default {
         {
           id: 'factor',
           title: 'De bedrijfsfactor',
+          model: { id: 'eng.joining.arcon.factor', after: 0 },
           teach: [
             'De boogbrandtijd is de tijd dat de boog echt brandt. De rest van de dag gaat naar onderdelen pakken, hechten, slijpen, draad wisselen, wachten op de kraan en lopen. De bedrijfsfactor is de boogbrandtijd gedeeld door de betaalde tijd.\n\nBij handlassen ligt die vaak tussen 10 en 30%. Een robotcel in serie haalt veel meer; leveranciers noemen tot zo’n 90%. Verwar het niet met de inschakelduur: hoe lang een stroombron op een bepaalde stroom mag lassen, per 10 minuten, voordat hij moet afkoelen.',
           ],
@@ -4952,7 +4962,7 @@ export default {
             kind: 'faded',
             text: 'Een staalbouwer met 14 lassers werkt in EXC2, met ISO 3834-3 en een lascoördinator op specifiek niveau. Een klant vraagt een loopbrug in EXC3. Elk lassercertificaat volgens ISO 9606-1 moet elke 6 maanden door de coördinator bevestigd worden.',
             ask: 'Wat verandert er in het systeem, en hoeveel bevestigingen tekent de coördinator per jaar?',
-            reveal: 'Het systeem moet naar ISO 3834-2, met een nieuwe audit door de certificerende instantie. De lassen gaan in de regel naar kwaliteitsniveau B, met meer NDO. Voor dikke of sterke staalsoorten is een coördinator op uitgebreid niveau nodig, een IWE, in dienst of ingehuurd. Bevestigingen: 14 lassers × 2 per jaar = 28 handtekeningen, plus de hernieuwing van de certificaten om de twee of drie jaar. Reken dat mee in de offerte voor de brug.',
+            reveal: 'Het systeem moet naar ISO 3834-2, met een nieuwe audit door de certificerende instantie. De lassen gaan in de regel naar kwaliteitsniveau B, met meer NDO. Voor dikke of sterke staalsoorten is een coördinator op uitgebreid niveau nodig, een IWE, in dienst of ingehuurd. Bevestigingen: 14 lassers × 2 per jaar = 28 handtekeningen, plus de certificaten die aan verlenging toe zijn. Reken dat mee in de offerte voor de brug.',
           },
           ask: ['r5', 'c0'],
         },

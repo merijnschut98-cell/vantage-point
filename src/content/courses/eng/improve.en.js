@@ -1679,7 +1679,7 @@ export default {
             "The prediction was too ambitious for this team",
           ],
           answer: "Your picture of the cause was incomplete",
-          why: "A surprise shows where your understanding was wrong. That is what the next cycle builds on.",
+          why: "A surprise shows where your understanding was wrong. That is what the next cycle builds on. A prediction that always comes true feels nice, but teaches you little.",
         },
         {
           q: "A team improves in four steps: plan, do, check, act. The quality thinker Deming preferred to call the third step “study”. Why?",

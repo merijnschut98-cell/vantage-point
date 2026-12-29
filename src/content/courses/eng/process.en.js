@@ -1602,7 +1602,7 @@ export default {
           options: ['Right: yield counts the kilos that leave the batch, waste included', 'Yield is the output per hour, compared with what the line can do', 'Yield is the share of the raw material that you cannot account for', 'Yield counts good product, and the waste is not part of that'],
           answer: 'Yield counts good product, and the waste is not part of that',
           hint: 'Yield is about what you can sell. Does waste count as output?',
-          why: 'Yield is good product divided by raw material: here 900 of 1,000, so 90%. Being able to account for all the kilos means that the mass balance closes. That says where everything went, not whether you can sell it.',
+          why: 'Yield is good product divided by raw material: here 900 of 1,000, so 90%. Being able to account for all the kilos means that the mass balance closes. That says where everything went, not whether you can sell it. Waste weighs something too; you just cannot find a customer for it.',
         },
         {
           q: 'Over a week, the mass balance of a mixing tank does not close: 6% of the input is missing. What is the right first step?',

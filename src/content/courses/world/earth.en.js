@@ -78,7 +78,7 @@ export default {
           hint: 'Think of the Pacific Ocean. What lies between its shores?',
           options: ['About half is land and half is water', 'About a third is water, mostly near the poles', 'More than two thirds of the Earth is water', 'Most is land, the map makes the sea bigger'],
           answer: 'More than two thirds of the Earth is water',
-          why: 'About 71 percent is water. A flat map does distort shapes, but water remains by far the largest part.',
+          why: 'About 71 percent is water. A flat map does distort shapes, but water remains by far the largest part. For a planet that is mostly water, “Earth” is an optimistic name.',
         },
         {
           q: 'At lunch your colleague counts five continents and you count seven. You both paid attention at school. How can that be?',
@@ -840,7 +840,7 @@ export default {
           ],
           answer: 'Air mostly sinks there, and then few clouds form',
           lintOk: 'offtopic: aannemelijke misvattingen',
-          why: 'Around that latitude, air sinks after losing its water near the equator. Sinking air warms up and forms few clouds.',
+          why: 'Around that latitude, air sinks after losing its water near the equator. Sinking air warms up and forms few clouds. By the way, the largest desert is not the Sahara but Antarctica: a desert is about little rain or snow, not about heat.',
         },
         {
           q: 'A supplier in India says that from June the roads are often flooded and his delivery will be late. What brings all that rain there?',

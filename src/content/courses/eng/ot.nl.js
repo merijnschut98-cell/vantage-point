@@ -1814,7 +1814,7 @@ export default {
             "Punten weglaten die op een rechte lijn liggen",
             "De besturing laten melden als er iets verandert"
           ],
-          "why": "Drie van deze ideeën slaan over wat niets nieuws zegt. Ze heten deadband (een drempel), compressie en report by exception (alleen melden bij verandering). Vaker uitlezen geeft juist meer waarden. Opslaan of de sensor goed werkte is nuttig, maar scheelt geen enkele waarde."
+          "why": "Drie van deze ideeën slaan over wat niets nieuws zegt. Ze heten deadband (een drempel), compressie en report by exception (alleen melden bij verandering). Vaker uitlezen geeft juist meer waarden. Opslaan of de sensor goed werkte is nuttig, maar scheelt geen enkele waarde. Elke seconde bewaren is ruim 31 miljoen keer per jaar “nog warm” noteren."
         },
         {
           hint: 'Een temperatuur die stil staat, trilt toch een beetje. Wat wil je met die kleine schommelingen niet hoeven doen?',

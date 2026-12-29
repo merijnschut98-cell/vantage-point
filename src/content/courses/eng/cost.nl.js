@@ -339,7 +339,7 @@ export default {
           ],
           answer: "Fout, want zo wordt dezelfde operator twee keer doorberekend",
           hint: "Volg één minuut loon van de operator door de hele berekening.",
-          why: "Een tarief met operator rekent die tijd al door, dus een arbeidsregel voor hetzelfde werk telt hem dubbel. Zit de operator niet in het tarief, dan is de arbeidsregel juist nodig: vraag welke van de twee het is.",
+          why: "Een tarief met operator rekent die tijd al door, dus een arbeidsregel voor hetzelfde werk telt hem dubbel. Zit de operator niet in het tarief, dan is de arbeidsregel juist nodig: vraag welke van de twee het is. Een goede operator is veel waard, maar niet twee keer op dezelfde offerte.",
         },
         {
           q: "Twee machines kosten evenveel in aanschaf en gaan even lang mee. Machine B is aan het eind van de levensduur naar verwachting veel meer waard dan machine A. Hoe verhouden hun afschrijvingen per jaar zich?",
