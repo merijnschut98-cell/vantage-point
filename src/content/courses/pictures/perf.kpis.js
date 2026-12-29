@@ -372,7 +372,7 @@ export default {
    ],
    [
     {
-     "en": "target and trigger",
+     "en": "target and action limit",
      "nl": "doel en actiegrens"
     },
     {
