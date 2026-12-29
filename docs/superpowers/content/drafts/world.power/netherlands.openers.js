@@ -3,7 +3,7 @@ export default {
   'world.power/netherlands': {
     2: {
       nl: 'Op Werkkennis volg je een wet van ministerie tot Staatsblad. Je ziet wie wat mag en welke laag over een probleem gaat. Daarna kun je vragen in welke stap iets zit.',
-      en: 'At Working knowledge you follow a law from ministry to gazette. You see who may do what and which layer handles a problem. Afterwards you can ask which step something is at.',
+      en: 'At Working knowledge you follow a law from ministry to gazette. You see who may do what and which level of government handles a problem. Afterwards you can ask which step something is at.',
     },
     3: {
       nl: 'Met Gevorderd kijk je hoe een kabinet ontstaat en eindigt. Je leert vier manieren van vallen en wat een demissionair kabinet nog doet. Daarna weeg je wat een akkoord of een val voor een dossier betekent.',
