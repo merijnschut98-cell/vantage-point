@@ -33,6 +33,7 @@ export default {
         {
           id: 'words',
           title: 'Noise and signal',
+          model: { id: 'perf.variation.normal.words', after: 0 },
           teach: [
             'The ordinary ups and downs of a number are called noise. They come from many small things that are always there.\n\nA signal is a change bigger or different from that ordinary noise. Something happened, and it is worth going to look.',
           ],
@@ -217,6 +218,7 @@ export default {
         {
           id: 'rules',
           title: 'Two rules for a signal',
+          model: { id: 'perf.variation.readchart.rules', after: 1 },
           teach: [
             'Rule one: a point outside the limits is a signal. Below, in the top chart, week 17 lies under the lower limit, with a ring and the words “outside the limits”. Something probably happened that week that is not part of normal work.',
             'Rule two: a long run, eight weeks on one side of the average, is a signal too, even within the limits. In the bottom chart weeks 13 to 20 sit above it: the bracket “eight above the average”. Some plants use seven or nine; follow the plant’s rule.\n\nA run chart is a different chart: it has no limits, and its middle line is the median, the middle value. There a run often counts from six. See “Seeing the data: check sheet, Pareto and run chart”.',
@@ -399,6 +401,7 @@ export default {
         {
           id: 'limits',
           title: 'Where the limits come from',
+          model: { id: 'perf.variation.signals.limits', after: 1 },
           teach: [
             'The analyst makes the chart, as an XmR chart: X for the values, mR for the moving range (the difference between a value and the one before). The natural process limits are the average plus and minus 2.66 times the average moving range. That factor is fixed. See also “Where control limits come from”.',
             'The limits say what this process does by itself, not what the customer wants. Signals: a point outside them, or eight in a row on one side (some plants use seven or nine). A jump above the upper range limit (3.268 times the average moving range) counts too.',
@@ -427,6 +430,7 @@ export default {
         {
           id: 'redweek',
           title: 'The rule for red: weekly numbers',
+          model: { id: 'perf.variation.signals.redweek', after: 1 },
           teach: [
             'For any other weekly or monthly KPI, and when the line is not crossed: first ask whether there is a signal. Signal: check the count first, then look for the cause in the work. No signal: the note reads “within normal variation, no action this week” (or: this month). No chart with limits yet, or fewer than about ten points (weeks, or months for a monthly KPI): the note reads “too early to tell”, with the name of who arranges the chart and the date you look again.',
             'If the level is not good enough, with or without a signal, it goes to an improvement project. The level is the average over the weeks or months, not this one figure. So every red still has an action or a note. For checking the count, see the lesson “Two systems, two numbers”.',
@@ -460,6 +464,7 @@ export default {
         {
           id: 'redraw',
           title: 'When to redraw the limits',
+          model: { id: 'perf.variation.signals.redraw', after: 0 },
           teach: [
             'Have the limits worked out again only after a real, explainable change, such as a new way of working that lasts. Not every week, and not to make red disappear. What goes wrong: limits from too few points, limits mistaken for targets or for the customer’s specification.',
           ],
@@ -617,6 +622,7 @@ export default {
         {
           id: 'why',
           title: 'Why “why red?” stays',
+          model: { id: 'perf.variation.culture.why', after: 0 },
           teach: [
             'Asking “why red?” feels like steering. The one who asks seems on top of things. The one who answers seems to understand. An explanation always turns up, even when the week was plain noise. So the habit lasts, although nothing changes in the work.',
           ],

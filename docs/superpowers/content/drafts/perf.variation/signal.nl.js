@@ -33,6 +33,7 @@ export default {
         {
           id: 'words',
           title: 'Ruis en signaal',
+          model: { id: 'perf.variation.normal.words', after: 0 },
           teach: [
             'Het gewone op en neer van een cijfer heet ruis. Het komt uit veel kleine dingen die er altijd zijn.\n\nEen signaal is een verandering die groter of anders is dan die gewone ruis. Er is dan iets gebeurd, en het loont om te gaan kijken.',
           ],
@@ -217,6 +218,7 @@ export default {
         {
           id: 'rules',
           title: 'Twee regels voor een signaal',
+          model: { id: 'perf.variation.readchart.rules', after: 1 },
           teach: [
             'Regel één: een punt buiten de grenzen is een signaal. Hieronder, in de bovenste grafiek, ligt week 17 onder de ondergrens, met een ring en de woorden “buiten de grenzen”. Er is die week waarschijnlijk iets gebeurd dat niet bij het gewone werk hoort.',
             'Regel twee: acht weken op rij aan dezelfde kant van het gemiddelde is ook een signaal, ook binnen de grenzen. In de onderste grafiek liggen week 13 tot en met 20 erboven: het haakje “acht boven het gemiddelde”. Sommige fabrieken nemen zeven of negen; volg de regel van de fabriek.\n\nEen verloopgrafiek (run chart) is een andere grafiek: zonder grenzen, en met de mediaan, de middelste waarde, als middellijn. Daar telt een reeks vaak al vanaf zes. Zie “Data in beeld: turflijst, pareto en verloopgrafiek”.',
@@ -401,6 +403,7 @@ export default {
         {
           id: 'limits',
           title: 'Waar de grenzen vandaan komen',
+          model: { id: 'perf.variation.signals.limits', after: 1 },
           teach: [
             'De analist maakt de grafiek, als XmR-kaart: X voor de waarden, mR voor het bewegend bereik (het verschil tussen een waarde en de waarde ervoor). De natuurlijke procesgrenzen zijn het gemiddelde plus en min 2,66 keer het gemiddelde bewegend bereik. Die factor is vast. Zie ook “Waar regelgrenzen vandaan komen”.',
             'De grenzen zeggen wat dit proces uit zichzelf doet, niet wat de klant wil. Signalen: een punt erbuiten, of acht op rij aan één kant (sommige fabrieken nemen zeven of negen). Ook een sprong boven de bovengrens van het bewegend bereik (3,268 keer het gemiddelde bewegend bereik) telt.',
@@ -429,6 +432,7 @@ export default {
         {
           id: 'redweek',
           title: 'De regel voor rood: weekcijfers',
+          model: { id: 'perf.variation.signals.redweek', after: 1 },
           teach: [
             'Bij elk ander week- of maandcijfer, en als de actiegrens niet is overschreden, vraag je eerst of er een signaal is. Signaal: eerst de telling controleren, dan de oorzaak in het werk zoeken. Geen signaal: noteer “binnen de gewone schommeling, deze week geen actie” (of: deze maand). Nog geen grafiek met grenzen, of minder dan ongeveer tien punten (weken, of maanden bij een maandcijfer): noteer “nog te vroeg om te zeggen”, met wie de grafiek regelt en wanneer je weer kijkt.',
             'Is het niveau niet goed genoeg, met of zonder signaal, dan gaat het naar een verbeterproject. Het niveau is het gemiddelde over de weken of maanden, niet dit ene cijfer. Zo heeft elk rood cijfer nog steeds een actie of een notitie. Voor het controleren van de telling: zie de les “Twee systemen, twee cijfers”.',
@@ -462,6 +466,7 @@ export default {
         {
           id: 'redraw',
           title: 'Wanneer je grenzen vernieuwt',
+          model: { id: 'perf.variation.signals.redraw', after: 0 },
           teach: [
             'Laat de grenzen alleen opnieuw berekenen na een echte, verklaarbare verandering, zoals een nieuwe werkwijze die blijft. Niet elke week, en niet om rood weg te werken. Wat misgaat: grenzen uit te weinig punten, grenzen verward met doelen of met de specificatie van de klant.',
           ],
@@ -619,6 +624,7 @@ export default {
         {
           id: 'why',
           title: 'Waarom “waarom rood?” blijft',
+          model: { id: 'perf.variation.culture.why', after: 0 },
           teach: [
             'Vragen “waarom rood?” voelt als sturen. Wie vraagt, lijkt erbovenop te zitten. Wie antwoordt, lijkt het te begrijpen. Er komt altijd wel een verklaring, ook als de week gewoon ruis was. Zo blijft de gewoonte bestaan, ook al verandert er niets in het werk.',
           ],

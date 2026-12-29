@@ -23,6 +23,7 @@ export default {
         {
           id: 'three',
           title: 'Three reactions',
+          model: { id: 'perf.variation.react.three', after: 1 },
           teach: [
             'When a number is on the table, you can do three things.\n\nAct: you change something in the work now. That fits when you know what is wrong and what helps.\n\nLook further: you first ask what is going on, with a name and a date. That fits when something seems to be there, but you do not know what.\n\nLeave it: you change nothing. That fits when you see nothing unusual and the level is good enough.',
             'This is about ordinary numbers. One serious case, such as a safety incident, is always looked into, red or not.',
@@ -51,6 +52,7 @@ export default {
         {
           id: 'leave',
           title: 'Leaving it is also choosing',
+          model: { id: 'perf.variation.react.leave', after: 1 },
           teach: [
             'Changing nothing can be a good decision. Then you say it. Say four things: what you see, that you are changing nothing, when you will look again and what would still make you look into it.\n\n“On-time delivery is 83. Over the last twenty weeks it was between 82 and 88. We change nothing. I will look again on Monday. If it drops below 82, I will look into it.”',
             'Say nothing, and one person thinks it is arranged and another thinks nobody cares. Is there no chart with limits yet, one that shows how far the number normally moves? Then note “too early to tell”, and who arranges that chart.\n\nIf the number has not been good enough for a long time, do not leave it: that belongs in an improvement project.',
@@ -216,6 +218,7 @@ export default {
         {
           id: 'wait',
           title: 'What waiting costs',
+          model: { id: 'perf.variation.nextdata.wait', after: 0 },
           teach: [
             'Waiting for a number is not free. Count what happens meanwhile: late orders that keep piling up, an offer that lapses, people who do not know where they stand. Also count the work of making the number.\n\nPut the price of waiting next to what a wrong choice costs. If the choice is small and easy to undo, deciding now is often better. If waiting costs less, ask for the number. See “Acting under uncertainty”. How much proof a large choice needs is in “Defending the analysis at the tollgate”.',
           ],
@@ -226,6 +229,7 @@ export default {
         {
           id: 'rule',
           title: 'The rule first, then the number',
+          model: { id: 'perf.variation.nextdata.rule', after: 0 },
           teach: [
             'Before the number arrives, write down an if-then rule: if this comes out, we do that, otherwise this. Add who delivers the number, when, and what you do if it falls in between or is late.\n\nHow to collect it is in “By hand, from the system or a sample?”.\n\nWith a trial you agree a stop criterion beforehand. This is the same idea for a single number: the answer points to the choice.',
           ],
@@ -374,6 +378,7 @@ export default {
         {
           id: 'who',
           title: 'Who does what at the line',
+          model: { id: 'perf.variation.threshold.who', after: 0 },
           teach: [
             'A line without an agreement does nothing. Write beside it: who looks, what they do first, by when, and who they report to. With an early line the first step is small, such as checking the count, because many alarms are noise.\n\nIf the action line is crossed, do what was agreed. If it is not crossed, you still ask whether there is a signal. A late line only postpones the costly step, not the search for the cause.\n\nFor a project budget with tolerances, see “Management by exception”.',
           ],
@@ -541,6 +546,7 @@ export default {
         {
           id: 'lookback',
           title: 'Look back fairly',
+          model: { id: 'perf.variation.pressure.lookback', after: 0 },
           teach: [
             'Look back in this order. First: what was known then, what had been agreed and which choices were there? Only then the outcome. Finally: should the line or the agreement change for next time?\n\nFor this you need the note from then. From memory it seems afterwards as if you could have seen it coming. Agreeing beforehand and looking back this way come from practice; we found no study for them.',
           ],

@@ -37,6 +37,10 @@ export default {
     {
      "id": "words",
      "title": "Ruis en signaal",
+     "model": {
+      "id": "perf.variation.normal.words",
+      "after": 0
+     },
      "teach": [
       "Het gewone op en neer van een cijfer heet ruis. Het komt uit veel kleine dingen die er altijd zijn.\n\nEen signaal is een verandering die groter of anders is dan die gewone ruis. Er is dan iets gebeurd, en het loont om te gaan kijken."
      ],
@@ -276,6 +280,10 @@ export default {
     {
      "id": "rules",
      "title": "Twee regels voor een signaal",
+     "model": {
+      "id": "perf.variation.readchart.rules",
+      "after": 1
+     },
      "teach": [
       "Regel één: een punt buiten de grenzen is een signaal. Hieronder, in de bovenste grafiek, ligt week 17 onder de ondergrens, met een ring en de woorden “buiten de grenzen”. Er is die week waarschijnlijk iets gebeurd dat niet bij het gewone werk hoort.",
       "Regel twee: acht weken op rij aan dezelfde kant van het gemiddelde is ook een signaal, ook binnen de grenzen. In de onderste grafiek liggen week 13 tot en met 20 erboven: het haakje “acht boven het gemiddelde”. Sommige fabrieken nemen zeven of negen; volg de regel van de fabriek.\n\nEen verloopgrafiek (run chart) is een andere grafiek: zonder grenzen, en met de mediaan, de middelste waarde, als middellijn. Daar telt een reeks vaak al vanaf zes. Zie “Data in beeld: turflijst, pareto en verloopgrafiek”."
@@ -527,6 +535,10 @@ export default {
     {
      "id": "limits",
      "title": "Waar de grenzen vandaan komen",
+     "model": {
+      "id": "perf.variation.signals.limits",
+      "after": 1
+     },
      "teach": [
       "De analist maakt de grafiek, als XmR-kaart: X voor de waarden, mR voor het bewegend bereik (het verschil tussen een waarde en de waarde ervoor). De natuurlijke procesgrenzen zijn het gemiddelde plus en min 2,66 keer het gemiddelde bewegend bereik. Die factor is vast. Zie ook “Waar regelgrenzen vandaan komen”.",
       "De grenzen zeggen wat dit proces uit zichzelf doet, niet wat de klant wil. Signalen: een punt erbuiten, of acht op rij aan één kant (sommige fabrieken nemen zeven of negen). Ook een sprong boven de bovengrens van het bewegend bereik (3,268 keer het gemiddelde bewegend bereik) telt."
@@ -567,6 +579,10 @@ export default {
     {
      "id": "redweek",
      "title": "De regel voor rood: weekcijfers",
+     "model": {
+      "id": "perf.variation.signals.redweek",
+      "after": 1
+     },
      "teach": [
       "Bij elk ander week- of maandcijfer, en als de actiegrens niet is overschreden, vraag je eerst of er een signaal is. Signaal: eerst de telling controleren, dan de oorzaak in het werk zoeken. Geen signaal: noteer “binnen de gewone schommeling, deze week geen actie” (of: deze maand). Nog geen grafiek met grenzen, of minder dan ongeveer tien punten (weken, of maanden bij een maandcijfer): noteer “nog te vroeg om te zeggen”, met wie de grafiek regelt en wanneer je weer kijkt.",
       "Is het niveau niet goed genoeg, met of zonder signaal, dan gaat het naar een verbeterproject. Het niveau is het gemiddelde over de weken of maanden, niet dit ene cijfer. Zo heeft elk rood cijfer nog steeds een actie of een notitie. Voor het controleren van de telling: zie de les “Twee systemen, twee cijfers”."
@@ -616,6 +632,10 @@ export default {
     {
      "id": "redraw",
      "title": "Wanneer je grenzen vernieuwt",
+     "model": {
+      "id": "perf.variation.signals.redraw",
+      "after": 0
+     },
      "teach": [
       "Laat de grenzen alleen opnieuw berekenen na een echte, verklaarbare verandering, zoals een nieuwe werkwijze die blijft. Niet elke week, en niet om rood weg te werken. Wat misgaat: grenzen uit te weinig punten, grenzen verward met doelen of met de specificatie van de klant."
      ],
@@ -824,6 +844,10 @@ export default {
     {
      "id": "why",
      "title": "Waarom “waarom rood?” blijft",
+     "model": {
+      "id": "perf.variation.culture.why",
+      "after": 0
+     },
      "teach": [
       "Vragen “waarom rood?” voelt als sturen. Wie vraagt, lijkt erbovenop te zitten. Wie antwoordt, lijkt het te begrijpen. Er komt altijd wel een verklaring, ook als de week gewoon ruis was. Zo blijft de gewoonte bestaan, ook al verandert er niets in het werk."
      ],
@@ -1095,6 +1119,10 @@ export default {
     {
      "id": "same",
      "title": "Vergelijk je hetzelfde?",
+     "model": {
+      "id": "perf.variation.fair.same",
+      "after": 0
+     },
      "teach": [
       "Voor je twee teams of fabrieken vergelijkt, stel je drie vragen.\n\nTellen ze op dezelfde manier? Zie Een definitie veranderen, onder Fabrieken vergelijken.\n\nGaat het om dezelfde periode? Een vakantieweek naast een gewone week zegt weinig.\n\nDoen ze hetzelfde soort werk? Een team met veel spoedklussen scoort anders. Waarom een totaal dan misleidt, staat in Als het totaal iets anders zegt dan de delen."
      ],
@@ -1318,6 +1346,10 @@ export default {
     {
      "id": "action",
      "title": "Heeft de actie geholpen?",
+     "model": {
+      "id": "perf.variation.regress.action",
+      "after": 0
+     },
      "teach": [
       "Na de slechtste maand start iemand een actie. De volgende maand is beter, en de actie krijgt de eer. Maar vergeleken met de slechtste maand lijkt bijna alles een verbetering.\n\nVergelijk daarom met het gewone niveau van de maanden ervoor. Ligt de maand na de actie daar ongeveer, dan is er nog niets bewezen."
      ],
@@ -1335,6 +1367,10 @@ export default {
     {
      "id": "checks",
      "title": "Drie controles",
+     "model": {
+      "id": "perf.variation.regress.checks",
+      "after": 0
+     },
      "teach": [
       "Drie controles kun je zelf doen.\n\n1. Vergelijk met het gewone niveau over meer weken of maanden, niet met de slechtste.\n2. Kijk naar een team waar niets gedaan is, liefst ook na een slechte maand. Gaat dat net zo omhoog, dan komt de stijging niet per se door de actie.\n3. Wacht en kijk of het hoger blijft.\n\nOnderzoekers gebruiken een vergelijkingsgroep om dezelfde reden."
      ],
@@ -1522,6 +1558,10 @@ export default {
     {
      "id": "count",
      "title": "Aantal naast percentage",
+     "model": {
+      "id": "perf.variation.smallcounts.count",
+      "after": 0
+     },
      "teach": [
       "Toon het aantal naast het percentage, zoals 3 van 5. Dan ziet de lezer hoeveel het cijfer kan dragen. Perioden samennemen helpt bij kleine aantallen. Tel alle orders van die maanden op, tel ook alle orders op tijd op, en deel dan pas.\n\nBij ongevallencijfers speelt hetzelfde: zie Veiligheidsindicatoren: LTIF, voorlopende indicatoren en de wet van Campbell."
      ],
@@ -1538,6 +1578,10 @@ export default {
     {
      "id": "group",
      "title": "Rangschikken of groeperen",
+     "model": {
+      "id": "perf.variation.smallcounts.group",
+      "after": 0
+     },
      "teach": [
       "Een ranglijst geeft plek 1 tot 6, ook als het verschil toeval is. Groeperen is eerlijker: duidelijk beter, gewoon, duidelijk slechter, met de meeste in “gewoon”. Wat “duidelijk” is, bepaal je met grenzen; die staan in de volgende stap. Heeft een vestiging te weinig orders, zeg dat dan.\n\nWat een ranglijst met mensen doet, hoort bij de module Gedrag en prikkels. Grenzen voor aantallen staan in De juiste regelkaart kiezen."
      ],
@@ -1975,6 +2019,10 @@ export default {
     {
      "id": "three",
      "title": "Drie reacties",
+     "model": {
+      "id": "perf.variation.react.three",
+      "after": 1
+     },
      "teach": [
       "Ligt er een cijfer op tafel, dan kun je drie dingen doen.\n\nIngrijpen: je verandert nu iets in het werk. Dat past als je weet wat er mis is en wat helpt.\n\nUitzoeken: je vraagt eerst wat er speelt, met een naam en een datum. Dat past als er iets lijkt te zijn, maar je weet niet wat.\n\nBewust laten: je verandert niets. Dat past als je niets bijzonders ziet en het niveau goed genoeg is.",
       "Dit gaat over gewone cijfers. Eén ernstig geval, zoals een veiligheidsincident, wordt altijd uitgezocht, rood of niet."
@@ -2017,6 +2065,10 @@ export default {
     {
      "id": "leave",
      "title": "Laten is ook kiezen",
+     "model": {
+      "id": "perf.variation.react.leave",
+      "after": 1
+     },
      "teach": [
       "Niets veranderen kan een goed besluit zijn. Dan zeg je het ook. Zeg vier dingen: wat je ziet, dat je niets verandert, wanneer je weer kijkt en wat voor jou reden is om het toch uit te zoeken.\n\n“Levering op tijd is 83. De laatste twintig weken lag het tussen 82 en 88. We veranderen niets. Maandag kijk ik weer. Zakt het onder de 82, dan zoek ik het uit.”",
       "Zeg je niets, dan denkt de een dat het geregeld is en de ander dat het niemand kan schelen. Is er nog geen grafiek met grenzen, die laat zien hoe ver het cijfer normaal beweegt? Noteer dan “nog te vroeg om te zeggen”, en wie die grafiek regelt.\n\nIs het cijfer al lang niet goed genoeg, laat het dan niet: dat hoort in een verbeterproject."
@@ -2257,6 +2309,10 @@ export default {
     {
      "id": "wait",
      "title": "Wat wachten kost",
+     "model": {
+      "id": "perf.variation.nextdata.wait",
+      "after": 0
+     },
      "teach": [
       "Wachten op een cijfer is niet gratis. Tel wat er intussen gebeurt: te late orders die erbij komen, een aanbod dat vervalt, mensen die niet weten waar ze aan toe zijn. Tel ook het werk voor het cijfer.\n\nZet de prijs van wachten naast wat een verkeerde keuze kost. Is de keuze klein en makkelijk terug te draaien, dan is nu beslissen vaak beter. Kost wachten minder, vraag het cijfer dan. Zie “Handelen onder onzekerheid”. Hoeveel bewijs een grote keuze vraagt, staat in “De analyse verdedigen aan de fasepoort”."
      ],
@@ -2273,6 +2329,10 @@ export default {
     {
      "id": "rule",
      "title": "Eerst de regel, dan het cijfer",
+     "model": {
+      "id": "perf.variation.nextdata.rule",
+      "after": 0
+     },
      "teach": [
       "Schrijf voor het cijfer binnen is een als-danregel op: komt er dit uit, dan doen we dat, anders dat. Zet erbij wie het cijfer levert, wanneer, en wat je doet als het er tussenin valt of niet op tijd is.\n\nHoe je het verzamelt, staat in “Met de hand, uit het systeem of een steekproef?”.\n\nBij een proef spreek je vooraf een stopcriterium af. Dit is hetzelfde idee voor één cijfer: de uitkomst wijst de keuze aan."
      ],
@@ -2469,6 +2529,10 @@ export default {
     {
      "id": "who",
      "title": "Wie doet wat bij de grens",
+     "model": {
+      "id": "perf.variation.threshold.who",
+      "after": 0
+     },
      "teach": [
       "Een lijn zonder afspraak doet niets. Schrijf erbij: wie kijkt, wat hij eerst doet, voor wanneer, en aan wie hij het meldt. Bij een vroege lijn is de eerste stap klein, zoals de telling controleren, want veel alarmen zijn ruis.\n\nWordt de actiegrens overschreden, dan doe je wat is afgesproken. Wordt hij niet overschreden, dan vraag je nog steeds of er een signaal is. Een late lijn stelt alleen de dure stap uit, niet het zoeken naar de oorzaak.\n\nVoor een projectbudget met toleranties: zie “Sturen op uitzondering”."
      ],
@@ -2709,6 +2773,10 @@ export default {
     {
      "id": "lookback",
      "title": "Eerlijk terugkijken",
+     "model": {
+      "id": "perf.variation.pressure.lookback",
+      "after": 0
+     },
      "teach": [
       "Doe de terugblik in deze volgorde. Eerst: wat wist men toen, wat was er afgesproken en welke keuzes waren er? Pas daarna de afloop. Tot slot: moet de lijn of de afspraak anders voor de volgende keer?\n\nDaarvoor heb je de notitie van toen nodig. Uit het geheugen lijkt het achteraf alsof je het had kunnen zien aankomen. Vooraf afspreken en zo terugkijken komen uit de praktijk; een studie ervoor vonden we niet."
      ],

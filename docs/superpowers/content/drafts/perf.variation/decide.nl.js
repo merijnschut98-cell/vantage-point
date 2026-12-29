@@ -23,6 +23,7 @@ export default {
         {
           id: 'three',
           title: 'Drie reacties',
+          model: { id: 'perf.variation.react.three', after: 1 },
           teach: [
             'Ligt er een cijfer op tafel, dan kun je drie dingen doen.\n\nIngrijpen: je verandert nu iets in het werk. Dat past als je weet wat er mis is en wat helpt.\n\nUitzoeken: je vraagt eerst wat er speelt, met een naam en een datum. Dat past als er iets lijkt te zijn, maar je weet niet wat.\n\nBewust laten: je verandert niets. Dat past als je niets bijzonders ziet en het niveau goed genoeg is.',
             'Dit gaat over gewone cijfers. Eén ernstig geval, zoals een veiligheidsincident, wordt altijd uitgezocht, rood of niet.',
@@ -51,6 +52,7 @@ export default {
         {
           id: 'leave',
           title: 'Laten is ook kiezen',
+          model: { id: 'perf.variation.react.leave', after: 1 },
           teach: [
             'Niets veranderen kan een goed besluit zijn. Dan zeg je het ook. Zeg vier dingen: wat je ziet, dat je niets verandert, wanneer je weer kijkt en wat voor jou reden is om het toch uit te zoeken.\n\n“Levering op tijd is 83. De laatste twintig weken lag het tussen 82 en 88. We veranderen niets. Maandag kijk ik weer. Zakt het onder de 82, dan zoek ik het uit.”',
             'Zeg je niets, dan denkt de een dat het geregeld is en de ander dat het niemand kan schelen. Is er nog geen grafiek met grenzen, die laat zien hoe ver het cijfer normaal beweegt? Noteer dan “nog te vroeg om te zeggen”, en wie die grafiek regelt.\n\nIs het cijfer al lang niet goed genoeg, laat het dan niet: dat hoort in een verbeterproject.',
@@ -216,6 +218,7 @@ export default {
         {
           id: 'wait',
           title: 'Wat wachten kost',
+          model: { id: 'perf.variation.nextdata.wait', after: 0 },
           teach: [
             'Wachten op een cijfer is niet gratis. Tel wat er intussen gebeurt: te late orders die erbij komen, een aanbod dat vervalt, mensen die niet weten waar ze aan toe zijn. Tel ook het werk voor het cijfer.\n\nZet de prijs van wachten naast wat een verkeerde keuze kost. Is de keuze klein en makkelijk terug te draaien, dan is nu beslissen vaak beter. Kost wachten minder, vraag het cijfer dan. Zie “Handelen onder onzekerheid”. Hoeveel bewijs een grote keuze vraagt, staat in “De analyse verdedigen aan de fasepoort”.',
           ],
@@ -226,6 +229,7 @@ export default {
         {
           id: 'rule',
           title: 'Eerst de regel, dan het cijfer',
+          model: { id: 'perf.variation.nextdata.rule', after: 0 },
           teach: [
             'Schrijf voor het cijfer binnen is een als-danregel op: komt er dit uit, dan doen we dat, anders dat. Zet erbij wie het cijfer levert, wanneer, en wat je doet als het er tussenin valt of niet op tijd is.\n\nHoe je het verzamelt, staat in “Met de hand, uit het systeem of een steekproef?”.\n\nBij een proef spreek je vooraf een stopcriterium af. Dit is hetzelfde idee voor één cijfer: de uitkomst wijst de keuze aan.',
           ],
@@ -374,6 +378,7 @@ export default {
         {
           id: 'who',
           title: 'Wie doet wat bij de grens',
+          model: { id: 'perf.variation.threshold.who', after: 0 },
           teach: [
             'Een lijn zonder afspraak doet niets. Schrijf erbij: wie kijkt, wat hij eerst doet, voor wanneer, en aan wie hij het meldt. Bij een vroege lijn is de eerste stap klein, zoals de telling controleren, want veel alarmen zijn ruis.\n\nWordt de actiegrens overschreden, dan doe je wat is afgesproken. Wordt hij niet overschreden, dan vraag je nog steeds of er een signaal is. Een late lijn stelt alleen de dure stap uit, niet het zoeken naar de oorzaak.\n\nVoor een projectbudget met toleranties: zie “Sturen op uitzondering”.',
           ],
@@ -541,6 +546,7 @@ export default {
         {
           id: 'lookback',
           title: 'Eerlijk terugkijken',
+          model: { id: 'perf.variation.pressure.lookback', after: 0 },
           teach: [
             'Doe de terugblik in deze volgorde. Eerst: wat wist men toen, wat was er afgesproken en welke keuzes waren er? Pas daarna de afloop. Tot slot: moet de lijn of de afspraak anders voor de volgende keer?\n\nDaarvoor heb je de notitie van toen nodig. Uit het geheugen lijkt het achteraf alsof je het had kunnen zien aankomen. Vooraf afspreken en zo terugkijken komen uit de praktijk; een studie ervoor vonden we niet.',
           ],

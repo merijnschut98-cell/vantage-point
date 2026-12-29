@@ -34,6 +34,7 @@ export default {
         {
           id: 'same',
           title: 'Are you comparing like with like?',
+          model: { id: 'perf.variation.fair.same', after: 0 },
           teach: [
             'Before you compare two teams or plants, ask three questions.\n\nDo they count in the same way? See Changing a definition, under Comparing plants.\n\nIs it the same period? A holiday week next to a normal week says little.\n\nDo they do the same kind of work? A team with many urgent jobs scores differently. Why a total can then mislead is in When the total tells a different story.',
           ],
@@ -193,6 +194,7 @@ export default {
         {
           id: 'action',
           title: 'Did the action help?',
+          model: { id: 'perf.variation.regress.action', after: 0 },
           teach: [
             'After the worst month someone starts an action. The next month is better, and the action gets the credit. But compared with the worst month almost anything looks like an improvement.\n\nSo compare with the usual level of the months before. If the month after the action is about there, nothing has been shown yet.',
           ],
@@ -203,6 +205,7 @@ export default {
         {
           id: 'checks',
           title: 'Three checks',
+          model: { id: 'perf.variation.regress.checks', after: 0 },
           teach: [
             'You can run three checks yourself.\n\n1. Compare with the usual level over more weeks or months, not with the worst one.\n2. Look at a team where nothing was done, preferably after a bad month too. If it rises just as much, the rise is not necessarily due to the action.\n3. Wait and see whether it stays higher.\n\nResearchers use a comparison group for the same reason.',
           ],
@@ -339,6 +342,7 @@ export default {
         {
           id: 'count',
           title: 'Count next to percentage',
+          model: { id: 'perf.variation.smallcounts.count', after: 0 },
           teach: [
             'Show the number next to the percentage, such as 3 of 5. Then the reader sees how much the figure can carry. Pooling periods helps with small numbers. Add up all orders of those months, add up all orders on time, and only then divide.\n\nAccident figures work the same way: see Safety indicators: LTIF, leading indicators and Campbell’s law.',
           ],
@@ -349,6 +353,7 @@ export default {
         {
           id: 'group',
           title: 'Rank or group',
+          model: { id: 'perf.variation.smallcounts.group', after: 0 },
           teach: [
             'A ranking gives places 1 to 6, even when the gap is chance. Grouping is fairer: clearly better, ordinary, clearly worse, with most sites in “ordinary”. Limits decide what “clearly” means; they are in the next step. If a site has too few orders, say so.\n\nWhat a ranking does to people belongs to the module Behaviour and incentives. Limits for counts are in Choosing the right control chart.',
           ],

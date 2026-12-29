@@ -37,6 +37,10 @@ export default {
     {
      "id": "words",
      "title": "Noise and signal",
+     "model": {
+      "id": "perf.variation.normal.words",
+      "after": 0
+     },
      "teach": [
       "The ordinary ups and downs of a number are called noise. They come from many small things that are always there.\n\nA signal is a change bigger or different from that ordinary noise. Something happened, and it is worth going to look."
      ],
@@ -276,6 +280,10 @@ export default {
     {
      "id": "rules",
      "title": "Two rules for a signal",
+     "model": {
+      "id": "perf.variation.readchart.rules",
+      "after": 1
+     },
      "teach": [
       "Rule one: a point outside the limits is a signal. Below, in the top chart, week 17 lies under the lower limit, with a ring and the words “outside the limits”. Something probably happened that week that is not part of normal work.",
       "Rule two: a long run, eight weeks on one side of the average, is a signal too, even within the limits. In the bottom chart weeks 13 to 20 sit above it: the bracket “eight above the average”. Some plants use seven or nine; follow the plant’s rule.\n\nA run chart is a different chart: it has no limits, and its middle line is the median, the middle value. There a run often counts from six. See “Seeing the data: check sheet, Pareto and run chart”."
@@ -527,6 +535,10 @@ export default {
     {
      "id": "limits",
      "title": "Where the limits come from",
+     "model": {
+      "id": "perf.variation.signals.limits",
+      "after": 1
+     },
      "teach": [
       "The analyst makes the chart, as an XmR chart: X for the values, mR for the moving range (the difference between a value and the one before). The natural process limits are the average plus and minus 2.66 times the average moving range. That factor is fixed. See also “Where control limits come from”.",
       "The limits say what this process does by itself, not what the customer wants. Signals: a point outside them, or eight in a row on one side (some plants use seven or nine). A jump above the upper range limit (3.268 times the average moving range) counts too."
@@ -567,6 +579,10 @@ export default {
     {
      "id": "redweek",
      "title": "The rule for red: weekly numbers",
+     "model": {
+      "id": "perf.variation.signals.redweek",
+      "after": 1
+     },
      "teach": [
       "For any other weekly or monthly KPI, and when the line is not crossed: first ask whether there is a signal. Signal: check the count first, then look for the cause in the work. No signal: the note reads “within normal variation, no action this week” (or: this month). No chart with limits yet, or fewer than about ten points (weeks, or months for a monthly KPI): the note reads “too early to tell”, with the name of who arranges the chart and the date you look again.",
       "If the level is not good enough, with or without a signal, it goes to an improvement project. The level is the average over the weeks or months, not this one figure. So every red still has an action or a note. For checking the count, see the lesson “Two systems, two numbers”."
@@ -616,6 +632,10 @@ export default {
     {
      "id": "redraw",
      "title": "When to redraw the limits",
+     "model": {
+      "id": "perf.variation.signals.redraw",
+      "after": 0
+     },
      "teach": [
       "Have the limits worked out again only after a real, explainable change, such as a new way of working that lasts. Not every week, and not to make red disappear. What goes wrong: limits from too few points, limits mistaken for targets or for the customer’s specification."
      ],
@@ -824,6 +844,10 @@ export default {
     {
      "id": "why",
      "title": "Why “why red?” stays",
+     "model": {
+      "id": "perf.variation.culture.why",
+      "after": 0
+     },
      "teach": [
       "Asking “why red?” feels like steering. The one who asks seems on top of things. The one who answers seems to understand. An explanation always turns up, even when the week was plain noise. So the habit lasts, although nothing changes in the work."
      ],
@@ -1095,6 +1119,10 @@ export default {
     {
      "id": "same",
      "title": "Are you comparing like with like?",
+     "model": {
+      "id": "perf.variation.fair.same",
+      "after": 0
+     },
      "teach": [
       "Before you compare two teams or plants, ask three questions.\n\nDo they count in the same way? See Changing a definition, under Comparing plants.\n\nIs it the same period? A holiday week next to a normal week says little.\n\nDo they do the same kind of work? A team with many urgent jobs scores differently. Why a total can then mislead is in When the total tells a different story."
      ],
@@ -1318,6 +1346,10 @@ export default {
     {
      "id": "action",
      "title": "Did the action help?",
+     "model": {
+      "id": "perf.variation.regress.action",
+      "after": 0
+     },
      "teach": [
       "After the worst month someone starts an action. The next month is better, and the action gets the credit. But compared with the worst month almost anything looks like an improvement.\n\nSo compare with the usual level of the months before. If the month after the action is about there, nothing has been shown yet."
      ],
@@ -1335,6 +1367,10 @@ export default {
     {
      "id": "checks",
      "title": "Three checks",
+     "model": {
+      "id": "perf.variation.regress.checks",
+      "after": 0
+     },
      "teach": [
       "You can run three checks yourself.\n\n1. Compare with the usual level over more weeks or months, not with the worst one.\n2. Look at a team where nothing was done, preferably after a bad month too. If it rises just as much, the rise is not necessarily due to the action.\n3. Wait and see whether it stays higher.\n\nResearchers use a comparison group for the same reason."
      ],
@@ -1522,6 +1558,10 @@ export default {
     {
      "id": "count",
      "title": "Count next to percentage",
+     "model": {
+      "id": "perf.variation.smallcounts.count",
+      "after": 0
+     },
      "teach": [
       "Show the number next to the percentage, such as 3 of 5. Then the reader sees how much the figure can carry. Pooling periods helps with small numbers. Add up all orders of those months, add up all orders on time, and only then divide.\n\nAccident figures work the same way: see Safety indicators: LTIF, leading indicators and Campbell’s law."
      ],
@@ -1538,6 +1578,10 @@ export default {
     {
      "id": "group",
      "title": "Rank or group",
+     "model": {
+      "id": "perf.variation.smallcounts.group",
+      "after": 0
+     },
      "teach": [
       "A ranking gives places 1 to 6, even when the gap is chance. Grouping is fairer: clearly better, ordinary, clearly worse, with most sites in “ordinary”. Limits decide what “clearly” means; they are in the next step. If a site has too few orders, say so.\n\nWhat a ranking does to people belongs to the module Behaviour and incentives. Limits for counts are in Choosing the right control chart."
      ],
@@ -1975,6 +2019,10 @@ export default {
     {
      "id": "three",
      "title": "Three reactions",
+     "model": {
+      "id": "perf.variation.react.three",
+      "after": 1
+     },
      "teach": [
       "When a number is on the table, you can do three things.\n\nAct: you change something in the work now. That fits when you know what is wrong and what helps.\n\nLook further: you first ask what is going on, with a name and a date. That fits when something seems to be there, but you do not know what.\n\nLeave it: you change nothing. That fits when you see nothing unusual and the level is good enough.",
       "This is about ordinary numbers. One serious case, such as a safety incident, is always looked into, red or not."
@@ -2017,6 +2065,10 @@ export default {
     {
      "id": "leave",
      "title": "Leaving it is also choosing",
+     "model": {
+      "id": "perf.variation.react.leave",
+      "after": 1
+     },
      "teach": [
       "Changing nothing can be a good decision. Then you say it. Say four things: what you see, that you are changing nothing, when you will look again and what would still make you look into it.\n\n“On-time delivery is 83. Over the last twenty weeks it was between 82 and 88. We change nothing. I will look again on Monday. If it drops below 82, I will look into it.”",
       "Say nothing, and one person thinks it is arranged and another thinks nobody cares. Is there no chart with limits yet, one that shows how far the number normally moves? Then note “too early to tell”, and who arranges that chart.\n\nIf the number has not been good enough for a long time, do not leave it: that belongs in an improvement project."
@@ -2257,6 +2309,10 @@ export default {
     {
      "id": "wait",
      "title": "What waiting costs",
+     "model": {
+      "id": "perf.variation.nextdata.wait",
+      "after": 0
+     },
      "teach": [
       "Waiting for a number is not free. Count what happens meanwhile: late orders that keep piling up, an offer that lapses, people who do not know where they stand. Also count the work of making the number.\n\nPut the price of waiting next to what a wrong choice costs. If the choice is small and easy to undo, deciding now is often better. If waiting costs less, ask for the number. See “Acting under uncertainty”. How much proof a large choice needs is in “Defending the analysis at the tollgate”."
      ],
@@ -2273,6 +2329,10 @@ export default {
     {
      "id": "rule",
      "title": "The rule first, then the number",
+     "model": {
+      "id": "perf.variation.nextdata.rule",
+      "after": 0
+     },
      "teach": [
       "Before the number arrives, write down an if-then rule: if this comes out, we do that, otherwise this. Add who delivers the number, when, and what you do if it falls in between or is late.\n\nHow to collect it is in “By hand, from the system or a sample?”.\n\nWith a trial you agree a stop criterion beforehand. This is the same idea for a single number: the answer points to the choice."
      ],
@@ -2469,6 +2529,10 @@ export default {
     {
      "id": "who",
      "title": "Who does what at the line",
+     "model": {
+      "id": "perf.variation.threshold.who",
+      "after": 0
+     },
      "teach": [
       "A line without an agreement does nothing. Write beside it: who looks, what they do first, by when, and who they report to. With an early line the first step is small, such as checking the count, because many alarms are noise.\n\nIf the action line is crossed, do what was agreed. If it is not crossed, you still ask whether there is a signal. A late line only postpones the costly step, not the search for the cause.\n\nFor a project budget with tolerances, see “Management by exception”."
      ],
@@ -2709,6 +2773,10 @@ export default {
     {
      "id": "lookback",
      "title": "Look back fairly",
+     "model": {
+      "id": "perf.variation.pressure.lookback",
+      "after": 0
+     },
      "teach": [
       "Look back in this order. First: what was known then, what had been agreed and which choices were there? Only then the outcome. Finally: should the line or the agreement change for next time?\n\nFor this you need the note from then. From memory it seems afterwards as if you could have seen it coming. Agreeing beforehand and looking back this way come from practice; we found no study for them."
      ],

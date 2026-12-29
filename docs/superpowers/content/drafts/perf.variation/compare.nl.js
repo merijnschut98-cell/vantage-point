@@ -34,6 +34,7 @@ export default {
         {
           id: 'same',
           title: 'Vergelijk je hetzelfde?',
+          model: { id: 'perf.variation.fair.same', after: 0 },
           teach: [
             'Voor je twee teams of fabrieken vergelijkt, stel je drie vragen.\n\nTellen ze op dezelfde manier? Zie Een definitie veranderen, onder Fabrieken vergelijken.\n\nGaat het om dezelfde periode? Een vakantieweek naast een gewone week zegt weinig.\n\nDoen ze hetzelfde soort werk? Een team met veel spoedklussen scoort anders. Waarom een totaal dan misleidt, staat in Als het totaal iets anders zegt dan de delen.',
           ],
@@ -193,6 +194,7 @@ export default {
         {
           id: 'action',
           title: 'Heeft de actie geholpen?',
+          model: { id: 'perf.variation.regress.action', after: 0 },
           teach: [
             'Na de slechtste maand start iemand een actie. De volgende maand is beter, en de actie krijgt de eer. Maar vergeleken met de slechtste maand lijkt bijna alles een verbetering.\n\nVergelijk daarom met het gewone niveau van de maanden ervoor. Ligt de maand na de actie daar ongeveer, dan is er nog niets bewezen.',
           ],
@@ -203,6 +205,7 @@ export default {
         {
           id: 'checks',
           title: 'Drie controles',
+          model: { id: 'perf.variation.regress.checks', after: 0 },
           teach: [
             'Drie controles kun je zelf doen.\n\n1. Vergelijk met het gewone niveau over meer weken of maanden, niet met de slechtste.\n2. Kijk naar een team waar niets gedaan is, liefst ook na een slechte maand. Gaat dat net zo omhoog, dan komt de stijging niet per se door de actie.\n3. Wacht en kijk of het hoger blijft.\n\nOnderzoekers gebruiken een vergelijkingsgroep om dezelfde reden.',
           ],
@@ -339,6 +342,7 @@ export default {
         {
           id: 'count',
           title: 'Aantal naast percentage',
+          model: { id: 'perf.variation.smallcounts.count', after: 0 },
           teach: [
             'Toon het aantal naast het percentage, zoals 3 van 5. Dan ziet de lezer hoeveel het cijfer kan dragen. Perioden samennemen helpt bij kleine aantallen. Tel alle orders van die maanden op, tel ook alle orders op tijd op, en deel dan pas.\n\nBij ongevallencijfers speelt hetzelfde: zie Veiligheidsindicatoren: LTIF, voorlopende indicatoren en de wet van Campbell.',
           ],
@@ -349,6 +353,7 @@ export default {
         {
           id: 'group',
           title: 'Rangschikken of groeperen',
+          model: { id: 'perf.variation.smallcounts.group', after: 0 },
           teach: [
             'Een ranglijst geeft plek 1 tot 6, ook als het verschil toeval is. Groeperen is eerlijker: duidelijk beter, gewoon, duidelijk slechter, met de meeste in “gewoon”. Wat “duidelijk” is, bepaal je met grenzen; die staan in de volgende stap. Heeft een vestiging te weinig orders, zeg dat dan.\n\nWat een ranglijst met mensen doet, hoort bij de module Gedrag en prikkels. Grenzen voor aantallen staan in De juiste regelkaart kiezen.',
           ],
