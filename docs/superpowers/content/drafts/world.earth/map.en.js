@@ -269,7 +269,7 @@ export default {
           hint: 'The sun rises earlier in the east than in the west. What does the clock do?',
           options: ['The whole of China officially uses the same clock time', 'China puts the clock forward an hour in winter', 'In the west the sun rises earlier than in Beijing', 'The west lies so far north that the sun hardly rises'],
           answer: 'The whole of China officially uses the same clock time',
-          why: 'The official time is that of Beijing. Far in the west the sun rises hours later than in the east, but the clock says the same everywhere. So at 9.00 in winter it is still dark there. Some residents keep their own time, two hours earlier. So when you make a date there, ask: whose ten o’clock?',
+          why: 'The official time is that of Beijing. Far in the west the sun rises hours later than in the east, but the clock says the same everywhere. So at 9.00 in winter it is still dark there.',
         },
         {
           q: 'The dead straight borders in Africa lie mostly in deserts such as the Sahara. What is the main reason for that?',
