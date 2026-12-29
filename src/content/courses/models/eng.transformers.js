@@ -87,4 +87,178 @@ export default {
     ],
     work: L('Vraag bij een vervangingsplan in welke jaren vervanging en uitbreiding samen boven de streep komen, en welk werk dan eerder of later kan.', 'Ask of a replacement plan in which years replacement and build-out together cross the line, and which work can then be done earlier or later.'),
   },
+
+  // Vector group clock notation: capital for the high-voltage winding, n for a brought-out neutral, the digit times 30
+  // degrees. https://en.wikipedia.org/wiki/Vector_group opened 2026-12-29.
+  'eng.transformers.station.vector': {
+    shape: 'clockface',
+    name: L('De kloknotatie van Dyn5', 'The clock notation of Dyn5'),
+    by: L('IEC-kloknotatie', 'IEC clock notation'),
+    source: 'https://en.wikipedia.org/wiki/Vector_group',
+    alt: L('Een wijzerplaat met een wijzer op twaalf voor de hoogspanningskant en een wijzer op vijf voor de laagspanningskant.', 'A clock face with one hand at twelve for the high-voltage side and one at five for the low-voltage side.'),
+    draw: { digit: 5, high: L('MS-kant op 12', 'MV side at 12'), low: L('LS-kant op 5', 'LV side at 5'), turn: L('5 × 30° = 150° achter', '5 × 30° = 150° behind') },
+    parts: [
+      P('D', 'D', 'De MS-kant is in driehoek geschakeld. Op de klok staat de MS-kant op 12.', 'The MV side is connected in delta. The clock always has the MV side at 12.'),
+      P('y en n', 'y and n', 'De LS-kant is in ster geschakeld, en de nul is naar buiten gebracht.', 'The LV side is connected in star, and the neutral is brought out.'),
+      P('5', '5', 'Hier staat de LS-kant op 5. Een uur is 30°, dus 5 × 30° = 150° achter.', 'That puts the LV side at 5. An hour is 30°, so 5 × 30° = 150° behind.'),
+    ],
+    work: L('Twee transformatoren moeten samen gaan draaien. Leg eerst hun twee codes en verhoudingen naast elkaar voordat je verder praat.', 'Two transformers are to run together. Put their two codes and ratios side by side before talking further.'),
+  },
+
+  // Oil time constant 180 minutes for a distribution transformer, winding 4 to 10 minutes: IS 2026-7 (IEC 60076-7),
+  // https://law.resource.org/pub/in/bis/S05/is.2026.7.2009.pdf opened 2026-12-29. The peak lasts about an hour and a half; the dashed line is that exponential.
+  'eng.transformers.ageing.inertia': {
+    shape: 'duo',
+    name: L('Warmte loopt achter', 'Heat lags behind'),
+    own: true,
+    alt: L('Een scherpe piek in de belasting en daaronder een gestippelde lijn van de olie, die traag stijgt en veel lager blijft.', 'A sharp load peak with a dashed oil line below it that rises slowly and stays much lower.'),
+    draw: {
+      x: L('uren', 'hours'), y: L('belasting en warmte', 'load and heat'),
+      lines: [
+        { name: L('belasting', 'load'), pts: [[0, 32], [30, 32], [30, 88], [46, 88], [46, 32], [100, 32]] },
+        { name: L('warmte van de olie', 'heat of the oil'), pts: [[0, 32], [30, 32], [34, 39], [38, 45.1], [42, 50.5], [46, 55.1], [50, 52.3], [56, 48.6], [62, 45.6], [70, 42.4], [80, 39.5], [90, 37.3], [100, 35.8]] },
+      ],
+    },
+    parts: [
+      P('Belasting', 'Load', 'Kan in minuten omhoog en omlaag. Belasting en warmte zijn hier een schets.', 'Goes up and down within minutes. Load and heat are a sketch here.'),
+      P('Warmte van de olie', 'Heat of the oil', 'Volgt traag. Olie en staal zijn zwaar en slaan warmte op, over uren.', 'Follows slowly. Oil and steel are heavy and store heat, over hours.'),
+      P('Korte piek', 'Short peak', 'Is voorbij voordat de olie warm is. De wikkeling warmt wel binnen minuten op: de hoogte telt ook.', 'Is over before the oil is really warm. The winding does warm within minutes: height matters too.'),
+    ],
+    work: L('Een klant vraagt of een uur extra kan. Vraag hoe vaak dat uur per week terugkomt en hoe warm de dagen dan zijn.', 'A customer asks whether one hour of extra load is fine. Ask how often that hour returns each week and how warm those days are.'),
+  },
+
+  // GPLK and XLPE cable layers. https://en.wikipedia.org/wiki/High-voltage_cable (paper, lead sheath, screen, jacket)
+  // opened 2026-12-29; armour as in the lesson text.
+  'eng.transformers.cables.families': {
+    shape: 'cablecut',
+    name: L('Twee kabelfamilies', 'Two cable families'),
+    own: true,
+    alt: L('Twee doorgesneden kabels. GPLK heeft pantser, lood, papier met olie en de geleider. XLPE heeft mantel, scherm, kunststof en de geleider.', 'Two cables cut through. GPLK has armour, lead, oiled paper and the conductor. XLPE has jacket, screen, plastic and conductor.'),
+    draw: { cables: [
+      { name: L('GPLK', 'GPLK'), layers: [{ kind: 'armour', name: L('stalen pantser', 'steel armour') }, { kind: 'lead', name: L('loodmantel', 'lead sheath') }, { kind: 'paper', name: L('papier met olie', 'oiled paper') }, { kind: 'core', name: L('geleider', 'conductor') }] },
+      { name: L('XLPE', 'XLPE'), layers: [{ kind: 'jacket', name: L('buitenmantel', 'outer jacket') }, { kind: 'screen', name: L('aardscherm', 'earth screen') }, { kind: 'plastic', name: L('kunststof isolatie', 'plastic insulation') }, { kind: 'core', name: L('geleider', 'conductor') }] },
+    ] },
+    parts: [
+      P('GPLK', 'GPLK', 'De oude familie: in een stalen pantser en loodmantel, met om elke geleider papier met olie.', 'The old family: inside steel armour and a lead sheath, with oiled paper around each conductor.'),
+      P('XLPE', 'XLPE', 'De nieuwe familie: kunststof isolatie, een aardscherm en een buitenmantel. Droog en lichter.', 'The new family: plastic insulation, an earth screen and an outer jacket. Dry and lighter.'),
+      P('Schematisch', 'Schematic', 'Getekend met één geleider. Echte kabels hebben er vaak drie, en nog dunne tussenlagen.', 'Drawn with one conductor. Real cables often have three, and thin extra layers.'),
+    ],
+    work: L('Op een tekening staat een kabel van vijftig jaar oud met een loden mantel. Vraag of de moffen op dat tracé bekend zijn.', 'A drawing shows a fifty-year-old cable with a lead sheath. Ask whether the joints on that route are known.'),
+  },
+
+  // Pulse echo location: the echo time covers the distance twice (lesson text).
+  // https://en.wikipedia.org/wiki/Time-domain_reflectometer opened 2026-12-29.
+  'eng.transformers.faults.locate': {
+    shape: 'echo',
+    name: L('De echo in de kabel', 'The echo in the cable'),
+    own: true,
+    alt: L('Een meter stuurt een puls de kabel in. Bij de fout kaatst die terug. Eronder de afstand van de meter tot de fout.', 'A meter sends a pulse into the cable. At the fault it bounces back. Below, the distance from meter to fault.'),
+    draw: { tool: L('reflectiemeter', 'reflectometer'), fault: L('fout', 'fault'), out: L('puls heen', 'pulse out'), back: L('echo terug', 'echo back'), distance: L('afstand tot de fout', 'distance to the fault'), rule: L('de klok loopt tot de echo weer binnen is', 'the clock runs until the echo is back') },
+    parts: [
+      P('Puls heen', 'Pulse out', 'De reflectiemeter stuurt een korte puls de kabel in.', 'The reflectometer sends a short pulse into the cable.'),
+      P('Echo terug', 'Echo back', 'Bij de fout verandert de kabel, en daar kaatst een deel terug.', 'At the fault the cable changes, and part of the pulse bounces back.'),
+      P('Afstand tot de fout', 'Distance to the fault', 'Volgt uit echotijd en snelheid. De klok loopt tot de echo weer binnen is.', 'Follows from echo time and speed. The clock runs until the echo is back.'),
+      P('Daarna', 'Then', 'De meter geeft een schatting langs de kabel. Op straat zoek je de plek nog op.', 'The meter gives an estimate along the cable. In the street you still have to find the spot.'),
+    ],
+    work: L('De meter geeft 600 meter. Vraag hoe de kabel echt loopt: bochten en lussen maken de afstand over straat korter.', 'The meter says 600 metres. Ask how the cable really runs: bends and loops make the distance along the street shorter.'),
+  },
+
+  // Two sensors, one at each end, locate a discharge from the difference in arrival time (lesson text; the two-ended
+  // method, Smart Cable Guard as the lesson describes it). Our own picture.
+  'eng.transformers.diagnostics.online': {
+    shape: 'twoends',
+    name: L('Twee oren aan één kabel', 'Two ears on one cable'),
+    own: true,
+    alt: L('Een kabel met een sensor aan elk eind. Een vonkje dichter bij het rechtereind stuurt pulsen naar beide kanten.', 'A cable with a sensor at each end. A spark nearer the right end sends pulses both ways.'),
+    draw: { at: 72, spark: L('vonkje in de isolatie', 'spark in the insulation'), first: L('hoort het eerst', 'hears it first'), later: L('hoort het later', 'hears it later'), rule: L('het tijdsverschil verraadt de plek', 'the time difference gives away the spot') },
+    parts: [
+      P('Twee sensoren', 'Two sensors', 'Aan elk eind van de kabelverbinding één, terwijl de kabel gewoon in bedrijf is.', 'One at each end of the cable link, while the cable simply stays in service.'),
+      P('Vonkje', 'Spark', 'Een vonkje in de isolatie stuurt een puls beide kanten op.', 'A spark in the insulation sends a pulse both ways.'),
+      P('Tijdsverschil', 'Time difference', 'De ene kant hoort het eerst, de andere hoort het later. Het tijdsverschil verraadt de plek.', 'One end hears it first, the other hears it later. The time difference gives away the spot.'),
+    ],
+    work: L('Het systeem meldt week na week vonkjes op dezelfde plek. Vraag of daar volgens de tekening een mof ligt.', 'Week after week the system reports sparks in the same spot. Ask whether the drawing shows a joint there.'),
+  },
+
+  // Drying out of the soil around a loaded cable and derating at crossings: lesson text. Our own picture.
+  'eng.transformers.rating.drying': {
+    shape: 'trench',
+    name: L('Warmte moet door de grond', 'Heat has to pass the soil'),
+    own: true,
+    alt: L('Een kabel in de grond die warmte afgeeft, met een uitgedroogde rand eromheen en een tweede kabel ernaast.', 'A cable in the ground giving off heat, with a dried-out ring around it and a second cable nearby.'),
+    draw: { ground: L('grond', 'soil'), dry: L('droge rand', 'dry ring'), heat: L('warmte', 'heat'), neighbour: L('andere kabel', 'other cable'), cable: L('kabel', 'cable') },
+    parts: [
+      P('Warmte', 'Heat', 'De stroom maakt de kabel warm, en die warmte moet door de grond weg.', 'The current warms the cable, and that heat has to leave through the soil.'),
+      P('Droge rand', 'Dry ring', 'Droogt de grond vlak om de kabel uit, dan komt de warmte nog slechter weg. Dat versterkt zichzelf.', 'If the soil right around the cable dries, heat gets out even worse. It feeds itself.'),
+      P('Andere kabel', 'Other cable', 'Een buur die ook warm is, neemt ruimte voor warmte in. Dan krijg je een reductiefactor.', 'A warm neighbour takes up room for heat. Then you get a derating factor.'),
+    ],
+    work: L('Een gemeente wil een warmteleiding dwars over jouw kabel leggen. Vraag om de kruising opnieuw te laten doorrekenen.', 'A council wants to lay a heat pipe across your cable. Ask to have the crossing calculated again.'),
+  },
+
+  'eng.transformers.health.index': {
+    shape: 'quad',
+    name: L('Conditie en gevolg samen', 'Condition and consequence together'),
+    own: true,
+    alt: L('Vier vakken: kans op falen omhoog, gevolg naar rechts. Rechtsboven is eerst aan de beurt.', 'Four boxes: chance of failure upwards, consequence to the right. Top right comes first.'),
+    draw: {
+      y: L('kans op falen', 'chance of failure'), x: L('gevolg', 'consequence'), on: 1,
+      cells: [L('vaker kijken', 'look more often'), L('eerst aanpakken', 'deal with first'), L('laten draaien', 'leave running'), L('reserve regelen', 'arrange a spare')],
+    },
+    parts: [
+      P('Kans op falen', 'Chance of failure', 'Dit is waar de health index over gaat.', 'This is what the health index is about.'),
+      P('Gevolg', 'Consequence', 'Een apart gegeven: hoeveel klanten er zonder stroom zitten en wie dat zijn.', 'A separate input: how many customers lose power and who they are.'),
+      P('Rechtsboven', 'Top right', 'Eerst aanpakken: grote kans en groot gevolg samen.', 'Deal with first: high chance and high consequence together.'),
+      P('De andere vakken', 'The other boxes', 'Vaker kijken, reserve regelen of laten draaien. Het zijn voorbeelden, geen vaste regel.', 'Look more often, arrange a spare or leave running. These are examples, not a fixed rule.'),
+    ],
+    work: L('Een lijst zet de oudste transformator bovenaan. Vraag wat erop aangesloten is: een iets jongere bij een zorgcentrum kan vóórgaan.', 'A list puts the oldest transformer on top. Ask what is connected to it: a younger one at a care home may come first.'),
+  },
+
+  // Systeemcode elektriciteit 2026, article 8.3 (up to 1 kV): 95 percent of the ten-minute means of a week within 10 percent,
+  // all of them between +10 and -15 percent. https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0052336/
+  // opened 2026-12-29. Rise and fall along an LV cable: lesson text. Our own picture.
+  'eng.transformers.voltage.band': {
+    shape: 'duo',
+    name: L('De spanningsband langs de straat', 'The voltage band along the street'),
+    own: true,
+    alt: L('Een band van 207 tot 253 volt. Langs de straat daalt de lijn van de winteravond en stijgt die van de zonnige middag.', 'A band from 207 to 253 volts. Along the street the winter evening line falls and the sunny afternoon line rises.'),
+    draw: {
+      x: L('straat', 'street'), y: L('spanning', 'voltage'),
+      lines: [
+        { name: L('winteravond', 'winter evening'), pts: [[0, 62], [25, 50], [50, 40], [75, 33], [100, 29]] },
+        { name: L('zonnige middag', 'sunny afternoon'), pts: [[0, 62], [25, 70], [50, 76], [75, 80], [100, 82]] },
+      ],
+      level: { y: 90, label: L('253 V', '253 V'), right: true },
+      floor: { y: 14, label: L('207 V', '207 V'), right: true, below: true },
+    },
+    parts: [
+      P('Spanningsband', 'Voltage band', 'Van 207 V tot 253 V, voor gemiddelden van tien minuten. Hoogstens 5% van de week mag eronder.', 'From 207 V to 253 V, for ten-minute averages. At most 5% of the week may be below.'),
+      P('Winteravond', 'Winter evening', 'Huizen nemen veel af, en onderweg gaat er spanning verloren.', 'Homes take a lot, and voltage is lost on the way.'),
+      P('Zonnige middag', 'Sunny afternoon', 'Panelen leveren terug, en de lijn loopt de andere kant op.', 'Panels feed back, and the line runs the other way.'),
+      P('Bij de transformator', 'At the transformer', 'Beide lijnen beginnen iets boven de 230 V. Die startwaarde kiest de netbeheerder. De lijnen zijn een schets.', 'Both lines start a little above 230 V. The operator chooses that value. The lines are a sketch.'),
+    ],
+    work: L('Een omvormer in de straat valt ’s middags uit. Vraag hoe hoog de spanning daar dan is, en waar het huis in de straat ligt.', 'An inverter in the street trips in the afternoon. Ask how high the voltage is there then, and where along the street the house is.'),
+  },
+
+  // The four reaches are the example of this lesson: 240 V at the station, 20 V fall (later 30 V), 14 V rise, a step of 6 V.
+  'eng.transformers.voltage.tapfit': {
+    shape: 'tapfit',
+    name: L('Past de straat nog in de band?', 'Does the street still fit the band?'),
+    own: true,
+    alt: L('Vier balken van de laagste tot de hoogste spanning aan het eind van een straat. Alleen de tweede past helemaal tussen 207 en 253 volt.', 'Four bars from the lowest to the highest voltage at the end of a street. Only the second fits between 207 and 253 volts.'),
+    draw: {
+      lo: 207, hi: 253, top: L('zonnige middag', 'sunny afternoon'), bottom: L('winteravond', 'winter evening'),
+      bars: [
+        { lo: 220, hi: 254, name: L('nu', 'now') },
+        { lo: 214, hi: 248, name: L('stap lager', 'step lower') },
+        { lo: 204, hi: 248, name: L('later, stap lager', 'later, step lower') },
+        { lo: 210, hi: 254, name: L('later, stap terug', 'later, step up') },
+      ],
+    },
+    parts: [
+      P('Elke balk', 'Each bar', 'Loopt van de laagste tot de hoogste spanning aan het eind: van een winteravond tot een zonnige middag.', 'Runs from the lowest to the highest voltage at the end: a winter evening to a sunny afternoon.'),
+      P('Nu, en een stap lager', 'Now, and a step lower', 'Een stap lager schuift de hele balk omlaag. Vandaag past hij dan.', 'A step lower slides the whole bar down. Today it then fits.'),
+      P('Later, stap lager', 'Later, step lower', 'Met warmtepompen is de balk langer, en steekt hij er aan de onderkant uit.', 'With heat pumps the bar is longer, and it sticks out at the bottom.'),
+      P('Later, stap terug', 'Later, step up', 'Dan steekt hij er boven weer uit. Een vaste stand maakt de balk niet korter.', 'Then it sticks out at the top again. A fixed setting does not make the bar shorter.'),
+    ],
+    work: L('Iemand wil een klacht oplossen met de aftakschakelaar. Vraag hoe lang de balk in deze straat over vijf jaar is, en wat hem korter maakt.', 'Someone wants to solve a complaint with the tap changer. Ask how long the bar in this street will be in five years, and what makes it shorter.'),
+  },
 };

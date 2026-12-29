@@ -501,7 +501,7 @@ export default {
           title: 'De spanningsband',
           teach: [
             'Apparaten zijn gebouwd voor 230 V, maar kunnen wat speling aan. Daarom is er een afgesproken marge: de spanningsband (voltage band). Bij elke klant moet de spanning tussen 207 en 253 V blijven. Dat is 230 V met 10% speling naar boven of naar beneden.\n\nZakt de spanning eronder, dan kan een warmtepomp of motor gaan haperen. Komt hij erboven, dan slijten apparaten sneller en schakelen omvormers van zonnepanelen zichzelf uit.',
-            'De ACM, de toezichthouder op de energiemarkt, legt die band vast voor elke netbeheerder. Een korte uitschieter is geen overtreding: de spanning wordt beoordeeld in gemiddelden van tien minuten, en een klein deel daarvan mag buiten de band vallen.\n\nDe ruimte van 207 tot 253 V moet het hele net delen. De MS-kabel, de transformator en de LS-kabel nemen elk een stukje. Een lange straatkabel aan de dorpsrand houdt dus het minst over.',
+            'De ACM, de toezichthouder op de energiemarkt, legt die band vast voor elke netbeheerder. Een korte uitschieter is geen overtreding: de spanning wordt beoordeeld in gemiddelden van tien minuten, en per week mag 5% daarvan onder de band liggen. Boven 253 V mag zo’n gemiddelde nooit komen.\n\nDe ruimte van 207 tot 253 V moet het hele net delen. De MS-kabel, de transformator en de LS-kabel nemen elk een stukje. Een lange straatkabel aan de dorpsrand houdt dus het minst over.',
           ],
           why: [
             'Apparaten hebben onderdelen die voor één spanning zijn berekend. Te laag, en motoren trekken extra stroom en worden warm; te hoog, en isolatie en elektronica slijten sneller. Daarom is er een grens aan beide kanten.',
