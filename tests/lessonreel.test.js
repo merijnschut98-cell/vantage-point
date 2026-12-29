@@ -1069,7 +1069,7 @@ test('deck: the gesture is shown once per phone, on the first card that can turn
   assert.equal(tip.hidden, true, 'the guess comes first: nothing to swipe yet');
   cur(root).querySelector('.opt').click();
   assert.equal(tip.hidden, false);
-  assert.equal(tip.textContent, 'Veeg voor verder');
+  assert.equal(tip.textContent, 'Veeg verder');
   assert.ok(cur(root).classList.contains('deck-nudge'), 'the card moves a little');
   touch(root.querySelector('.reel'), 300, 200);
   assert.equal(at(root), 1);
