@@ -21,6 +21,7 @@ export default {
           teach: [
             'Bij de kassa houd je je pas voor het apparaat en de winkel is tevreden. Geld werkt omdat iedereen het aanneemt.\n\nHet doet drie dingen. Je betaalt ermee: betaalmiddel. Je vergelijkt er prijzen mee, want alles staat in euro’s: rekeneenheid. En je bewaart het voor later: spaarmiddel. Vooral dat laatste gaat minder goed als de prijzen stijgen.',
           ],
+          model: { id: 'world.money.money.use', after: 0 },
           why: ['Zonder geld moet je iemand vinden die precies jouw spullen wil ruilen. Iets wat iedereen aanneemt, haalt dat zoekwerk weg.'],
           simpler: ['Denk aan de muntjes op een festival. Iedere bar neemt ze aan, je ziet aan de borden hoeveel iets kost, en wat je overhoudt kun je later op de dag gebruiken.'],
           ask: ['r0'],
@@ -31,6 +32,7 @@ export default {
           teach: [
             'Het meeste geld is geen munt of biljet, maar een getal op een bankrekening. Dat heet giraal geld.\n\nEen groot deel daarvan ontstaat als een bank leent. Krijgt je buurman een autolening, dan schrijft de bank het bedrag op zijn rekening bij. Dat geld is nieuw. Betaalt hij de lening terug, dan verdwijnt het weer. Banken kunnen dit niet onbeperkt: ze moeten buffers aanhouden.',
           ],
+          model: { id: 'world.money.money.bank', after: 0 },
           why: ['De bank boekt de lening en het bedrag op de rekening tegelijk. Daardoor komt er geld bij zonder dat iemand anders het eerst hoeft in te leveren.'],
           simpler: ['Zie het als een afspraak in een schrift. De bank schrijft bij je buurman op dat hij geld heeft en ook dat hij het terug moet betalen. Is alles terugbetaald, dan worden beide regels doorgestreept.'],
           ask: ['r1', 'c0'],
@@ -67,6 +69,7 @@ export default {
           teach: [
             'Wat je met je loon kunt kopen, heet je koopkracht. Die hangt af van twee dingen: hoeveel je verdient en hoe duur alles is.\n\nStijgt je loon met 3 procent terwijl prijzen met 5 procent stijgen, dan krijg je meer euro’s en kun je toch minder kopen. Vergelijk loonsverhoging dus altijd met de inflatie.',
           ],
+          model: { id: 'world.money.money.power', after: 0 },
           why: ['Je leeft van spullen en diensten, niet van het bedrag zelf. Daarom telt de verhouding tussen je loon en de prijzen.'],
           simpler: ['Terug naar het festival. Je hebt dit jaar een paar muntjes meer op zak, maar de bar vraagt er voor elk biertje flink meer. Je telt meer muntjes en drinkt toch minder. Zo gaat het ook met loon en prijzen.'],
           ask: ['r5', 'c1'],
@@ -215,6 +218,7 @@ export default {
             'Prijzen kunnen stijgen door meer vraag: veel mensen willen iets kopen en het aanbod komt niet mee. Of door een schok in het aanbod: maken of aanleveren wordt duurder.\n\nIn 2022 speelden beide mee. In Nederland sprong energie eruit, zeker na de Russische inval in Oekraïne. In september van dat jaar was de inflatie 14,5 procent, en zonder energie en motorbrandstoffen 6,5.',
             'Zo’n energieschok blijft niet bij de pomp. Energie zit in vrijwel alles, van vervoer tot brood. Een dure liter diesel komt daarom later in andere prijzen terug, soms nog als de diesel zelf alweer goedkoper is.',
           ],
+          model: { id: 'world.money.measure.causes', after: 1 },
           why: [
             'Bij te veel vraag kunnen verkopers meer vragen zonder klanten te verliezen. Bij dure inkoop moeten ze vaak wel, ook als er geen klant bij komt.',
             'Bijna elk bedrijf gebruikt energie om te maken of te vervoeren. Daardoor werkt één dure grondstof door in veel andere prijzen.',
@@ -231,6 +235,7 @@ export default {
           teach: [
             'Huur, loon en onderhoudscontracten stijgen vaak elk jaar mee met de inflatie. Een bedrag zo laten meestijgen heet indexeren.\n\nDrie dingen moeten in de afspraak staan: welke maat, van welke maand, en wanneer de nieuwe prijs ingaat. Ontbreekt er één, dan kunnen twee mensen eerlijk rekenen en toch elk op een ander bedrag uitkomen.',
           ],
+          model: { id: 'world.money.measure.index', after: 0 },
           why: ['Zonder index levert de verkoper elk jaar iets in. Met een index hoef je niet elk jaar opnieuw te onderhandelen, maar alleen het juiste cijfer op te zoeken.'],
           simpler: ['Je spreekt met je huisgenoot af dat zijn deel van de boodschappen elk jaar meestijgt met de prijzen. Leg dan ook vast welk lijstje je daarvoor gebruikt, anders heb je er in januari gedoe over.'],
           example: {
@@ -363,6 +368,7 @@ export default {
           teach: [
             'Gaat de rente omhoog, dan worden leningen en hypotheken duurder en levert sparen meer op. Huishoudens en bedrijven kopen en investeren minder, en verkopers kunnen hun prijzen moeilijker verhogen. Die weg heet transmissie.\n\nHet werkt ook via verwachtingen: wie gelooft dat de inflatie terugkomt naar 2 procent, vraagt een kleinere loonsverhoging en verhoogt zijn prijzen minder. En vaak stijgt de wisselkoers van de euro, waardoor spullen uit het buitenland goedkoper worden.',
           ],
+          model: { id: 'world.money.ecb.chain', after: 0 },
           why: ['Prijzen volgen de vraag. Kopen mensen minder, dan raakt een verkoper met een hoge prijs sneller klanten kwijt.'],
           simpler: ['Denk aan een drukke markt. Komen er minder kopers, dan durft de kraamhouder zijn prijs niet meer te verhogen. Zo werkt een hogere rente: minder geld om uit te geven.'],
           ask: ['r2', 'c1'],
@@ -531,6 +537,7 @@ export default {
             'Over 2021 en 2022 zijn economen het niet eens. Eén studie bij de ECB wijst vooral naar schokken in het aanbod, met energie en voedsel voorop. Een andere, gemaakt voor een congres van diezelfde ECB, wijst juist vooral naar onverwacht sterke vraag.\n\nIMF-onderzoekers keken naar iets anders: waar het extra geld terechtkwam. Bijna de helft van de prijsstijging in de eurozone sinds begin 2022 ging naar hogere winsten, de rest vooral naar duurdere invoer en naar lonen.',
             'Een tweederonde-effect is als de eerste schok doorwerkt: hogere prijzen leiden tot hogere looneisen, en die weer tot hogere prijzen. Blijft dat rondgaan, dan heet het een loon-prijsspiraal. Ook de inflatieverwachting, wat mensen denken dat prijzen gaan doen, telt mee. Of en hoe snel dit gebeurt, is per periode anders.',
           ],
+          model: { id: 'world.money.tradeoffs.cause', after: 1 },
           why: [
             'Wie de oorzaak anders ziet, kiest een ander middel: rente, prijsplafond, loonafspraken of wachten.',
             'Komt de schok in lonen en prijzen terecht, dan blijft de inflatie hangen, ook als energie weer goedkoper wordt.',
@@ -679,6 +686,7 @@ export default {
           teach: [
             'Laat je de rente op je rekening staan, dan krijg je volgend jaar ook rente over die rente. Dat heet rente-op-rente, een sneeuwbal die bij het rollen meer sneeuw pakt.\n\nBij 5 procent per jaar is een bedrag na ongeveer veertien jaar verdubbeld. Bij een schuld waar je niets op aflost, werkt dezelfde sneeuwbal tegen je.',
           ],
+          model: { id: 'world.money.loan.compound', after: 0 },
           why: ['Elk jaar wordt het percentage over een groter bedrag genomen. Daardoor groeit de toename zelf ook, en dat merk je vooral na lange tijd.'],
           simpler: ['Laat je alles staan, dan krijg je volgend jaar rente over een groter bedrag, ook over de rente van vorig jaar. Zo komt er elke keer iets meer bij dan de keer ervoor.'],
           ask: ['r1'],
@@ -689,6 +697,7 @@ export default {
           teach: [
             'Terugbetalen heet aflossen. Bij een annuïteit is je maandbedrag aan rente plus aflossing steeds gelijk. In het begin is dat vooral rente, later vooral aflossing.\n\nBij een lineaire lening los je elke maand evenveel af. De rente daalt dan mee, dus je maandbedrag begint hoger en wordt steeds lager.',
           ],
+          model: { id: 'world.money.loan.repay', after: 0 },
           why: ['Rente wordt berekend over wat er nog openstaat. Hoe eerder de schuld krimpt, hoe minder je in totaal betaalt.'],
           whyMore: ['Minder rente in euro’s is niet vanzelf voordeliger. Door inflatie wordt een schuld relatief minder waard, en volgens de Consumentenbond kan de annuïteit bij een inflatie van rond de 3 procent of hoger iets gunstiger uitpakken.'],
           simpler: ['Denk aan een emmer die je leegschept. Schep je bij het begin veel, dan staat er het grootste deel van de tijd weinig water in en kost het dus minder.'],
@@ -834,6 +843,7 @@ export default {
           teach: [
             'Geef je meer uit dan je ontvangt, dan is er een tekort. In 2025 was dat €18,9 miljard. De overheidsschuld is iets anders: alles wat er nog openstaat, eind 2025 €524 miljard.\n\nDenk aan een badkuip. Het tekort is het water dat dit jaar uit de kraan komt, de schuld is hoe vol het bad staat. Een overschot laat water weglopen.',
           ],
+          model: { id: 'world.money.budget.gap', after: 0 },
           why: ['Een tekort is gemeten over een periode, een schuld op een moment. Door ze te verwarren klinkt nieuws vaak erger of rooskleuriger dan het is.'],
           simpler: ['Je kunt in januari meer uitgeven dan je verdient: dat is het tekort van die maand. Wat je daarna nog moet betalen op je rekening, is je schuld.'],
           ask: ['r1', 'c0'],
@@ -970,6 +980,7 @@ export default {
           teach: [
             'Een staat leent bij beleggers met obligaties. Nederland noemt ze staatsleningen. Je koopt er een, krijgt elk jaar rente, de coupon, en aan het einde van de looptijd je inleg terug.\n\nBureaus die zulke leningen beoordelen, geven Nederland de hoogste score, AAA: ze verwachten dat het betaalt.',
           ],
+          model: { id: 'world.money.bonds.bond', after: 0 },
           why: ['De staat leent liever in veel kleine stukken aan veel beleggers dan bij één bank. Zo is er altijd wel iemand die wil instappen.'],
           simpler: ['Stel dat een vereniging van veel mensen een klein bedrag leent, met een briefje: jaarlijks wat rente, en na een paar jaar het geld terug. Zo werkt een obligatie.'],
           ask: ['r0'],
@@ -980,6 +991,7 @@ export default {
           teach: [
             'Een obligatie mag je doorverkopen, zoals een cadeaubon. De prijs op die markt heet de koers.\n\nStel dat een obligatie €100 aflost en €2 rente geeft. Wil de markt nu meer, dan zakt de koers, bijvoorbeeld naar €95. De koper krijgt dezelfde €2 plus €5 winst bij aflossen, dus zijn rendement, wat hij er per jaar aan verdient, stijgt. Koers omlaag betekent rendement omhoog; het nieuws noemt dat ‘de rente stijgt’.',
           ],
+          model: { id: 'world.money.bonds.price', after: 0 },
           why: ['De coupon ligt vast. Wil een nieuwe koper meer rendement, dan kan dat alleen door minder te betalen voor hetzelfde papier.'],
           simpler: ['Een cadeaubon van €100 die je voor €95 overneemt, is in de winkel nog steeds €100 waard. Hoe minder je voor de bon betaalt, hoe meer hij je oplevert. Zo is het ook bij een obligatie.'],
           ask: ['r1'],
@@ -1002,6 +1014,7 @@ export default {
           teach: [
             'In 2011 liep de rente van Italië op tot gemiddeld 5,4 procent, die van Duitsland was 2,6. In Griekenland kwam het gemiddelde van 2012 boven de 22.\n\nHoe kwam dat? Sommige onderzoekers zien vooral de cijfers van een land, waar markten sinds de crisis strenger op letten. Anderen, zoals De Grauwe en Ji, vonden dat een flink deel van de sprong door paniek kwam, en ook dat beleggers ineens wel op hoge schulden gingen letten. Zakt een lijn in de grafiek onder nul, dan kostte uitlenen aan dat land geld.',
           ],
+          model: { id: 'world.money.bonds.panic', after: 0 },
           why: ['Vragen beleggers meer rente uit angst, dan wordt de schuld duurder en de angst lijkt terecht. Zo kan een verwachting zichzelf waarmaken.'],
           simpler: ['Stel dat mensen denken dat een bank omvalt en massaal geld halen. Dan kan die bank omvallen, ook als ze eerst gezond was.'],
           example: {
@@ -1035,6 +1048,7 @@ export default {
           teach: [
             'De EU-landen spraken af: het tekort hoort niet boven 3 procent van het bbp, de schuld niet boven 60. Sinds 2024 krijgt een land daarvoor een meerjarenplan dat de groei van de uitgaven begrenst, rente niet meegerekend. Boven 90 procent moet de schuld gemiddeld een punt per jaar dalen.\n\nIn juli 2024 begon de Raad, de ministers van alle EU-landen samen, een tekortprocedure tegen zeven landen, waaronder Italië en Frankrijk.',
           ],
+          model: { id: 'world.money.bonds.rules', after: 0 },
           why: ['Zeker met één munt raakt een probleem in het ene land ook de anderen. De afspraken proberen dat vooraf te beperken.'],
           simpler: ['In een flat met een gedeeld dak mag niemand zijn deel laten verrotten. Daarom zijn er regels over wat iedereen moet doen.'],
           ask: ['r5'],
@@ -1139,6 +1153,7 @@ export default {
           teach: [
             'Een staat betaalt oude leningen meestal met nieuwe: herfinancieren. De houdbaarheid van een schuld gaat over de vraag of dat kan doorgaan zonder dat ze uit de hand loopt. Een vuistregel: kijk naar de rente naast de groei.\n\nGroeit de economie in geld harder dan de rente, dan kan de schuldquote dalen, ook met een klein tekort. Is de rente hoger, dan rolt de sneeuwbal de andere kant op. In Griekenland bleef de schuld in euro’s van 2020 tot 2025 ongeveer gelijk, terwijl de schuldquote flink daalde.',
           ],
+          model: { id: 'world.money.burden.growth', after: 0 },
           why: ['De rente vergroot de teller, de groei de noemer. Wat harder gaat, bepaalt of de breuk kleiner of groter wordt.'],
           simpler: ['Je studieschuld weegt minder zwaar als je salaris sneller stijgt dan de rente. Zo werkt het ook bij een land.'],
           ask: ['r0'],
@@ -1334,6 +1349,7 @@ export default {
           teach: [
             'Het bruto binnenlands product, het bbp, telt op wat er in een land in een jaar wordt gemaakt aan goederen en diensten.\n\nHet telt alleen wat ieder bedrijf toevoegt. Dat heet de toegevoegde waarde. Een bakker verkoopt voor €100 brood en kocht daarvoor voor €40 meel en energie in. Zijn bijdrage is €60. Wat de molenaar toevoegde, telt bij de molenaar.',
           ],
+          model: { id: 'world.money.gdp.value', after: 0 },
           why: ['Tel je alle verkopen bij elkaar op, dan telt het meel twee keer: bij de molenaar en nog eens in de prijs van het brood.'],
           simpler: ['Denk aan een estafette. Je telt niet bij elke loper de afstand vanaf de start, maar alleen het stuk dat hij zelf liep. Samen is dat precies de baan.'],
           ask: ['r0'],
@@ -1369,6 +1385,7 @@ export default {
           teach: [
             'Kook je zelf, dan telt je werk niet mee. Eet je in een restaurant, dan telt het koken wel. Het bbp meet vooral wat via een markt loopt en een prijs in geld heeft.\n\nEr zijn uitzonderingen. Politie en onderwijs worden niet verkocht, maar tellen mee tegen wat ze kosten. En woon je in een eigen huis, dan telt er een soort huur mee die je aan jezelf betaalt.',
           ],
+          model: { id: 'world.money.gdp.outside', after: 0 },
           why: ['Voor het werk dat je thuis doet, is er geen prijs en geen loon om van uit te gaan. Meetellen zou vooral schatten worden.'],
           simpler: ['Stel dat twee buren elkaars tuin gaan doen en elkaar daarvoor betalen. Het bbp gaat omhoog, terwijl de tuinen er niet anders uitzien dan toen ieder zijn eigen tuin deed.'],
           ask: ['r3', 'r4'],
@@ -1485,6 +1502,7 @@ export default {
           teach: [
             'Als de economie krimpt, hoor je al snel het woord recessie. Een veelgebruikte regel: het bbp daalt twee kwartalen achter elkaar, telkens vergeleken met het kwartaal ervoor.\n\nEconomen zijn het over die regel niet eens, schrijft het CBS. Het omschrijft een recessie zelf ruimer: de groei loopt terug of zakt onder wat op lange termijn gewoon is.',
           ],
+          model: { id: 'world.money.cycle.recession', after: 0 },
           why: ['Eén slecht kwartaal kan toeval zijn. Twee op rij wijst eerder op een lijn, al zegt de regel niets over hoe diep de krimp is.'],
           simpler: ['Denk aan je conditie. Eén trage ronde zegt weinig. Twee trage rondes achter elkaar en je vraagt je af wat er aan de hand is.'],
           ask: ['r0'],
@@ -1506,6 +1524,7 @@ export default {
           teach: [
             'Een werkloze is volgens het CBS iemand die geen betaald werk heeft, er kort geleden naar zocht en meteen kan beginnen. Eén uur betaald werk per week is al werk.\n\nWie niet zoekt, telt niet als werkloos, ook al zit hij thuis. De beroepsbevolking is iedereen die werkt of werkloos is. Daarvan was in 2025 3,9 procent werkloos.',
           ],
+          model: { id: 'world.money.cycle.jobless', after: 0 },
           why: ['Het cijfer meet wie nu beschikbaar is voor werk en nog geen plek vond. Niet wie een uitkering krijgt of meer uren zou willen.'],
           simpler: ['Denk aan de rij bij een loket. Je telt wie in de rij staat en meteen geholpen kan worden, niet iedereen die thuis ook iets had willen vragen.'],
           ask: ['r2', 'r3'],
@@ -1530,6 +1549,7 @@ export default {
           teach: [
             'Een economie groeit door meer uren te werken, of door per uur meer te maken.\n\nDie tweede knop draait in Nederland langzaam. Tussen 2013 en 2023 steeg de productie per uur gemiddeld met zo’n 0,3 procent per jaar. In de tien jaar daarvoor was dat nog bijna 0,9.',
           ],
+          model: { id: 'world.money.cycle.growth', after: 0 },
           why: ['Meer uren houdt ergens op, want er zijn maar zoveel mensen. Per uur meer maken kan de welvaart blijven verhogen.'],
           simpler: ['Twee knoppen in een fabriek: een extra ploeg draaien, of dezelfde ploeg slimmer laten werken. Aan de eerste knop kom je snel aan het eind.'],
           ask: ['r5'],
@@ -1679,6 +1699,7 @@ export default {
           teach: [
             'Een strijkkwartet heeft voor een stuk van Beethoven nog steeds vier mensen en evenveel tijd nodig. Toch verdienen musici nu meer dan toen.\n\nWerkgevers vissen in dezelfde vijver. Stijgen de lonen waar de productiviteit groeit, dan moet de rest mee, anders vertrekt het personeel. Daardoor worden knippen, zorg en concerten relatief duurder. Dit heet het Baumol-effect. Hoeveel het verklaart, vooral in zorg en onderwijs, is betwist.',
           ],
+          model: { id: 'world.money.wages.barber', after: 0 },
           why: ['Mensen kunnen kiezen waar ze werken. Een beroep waar je niet sneller wordt, moet toch een loon bieden dat de moeite waard is.'],
           simpler: ['Stel dat de fabriek naast de kapsalon de lonen verhoogt. De kapper kan niet harder knippen, maar zijn personeel kan wel naar de fabriek. Dus gaat de knipbeurt omhoog.'],
           ask: ['r4'],
@@ -1821,6 +1842,7 @@ export default {
           teach: [
             'Het CBS brengt daarom de Monitor Brede Welvaart uit. Brede welvaart gaat over wat telt voor de kwaliteit van leven: gezondheid, werk, inkomen, sociale relaties, wonen, schone lucht, veiligheid.\n\nDe monitor kijkt drie kanten op: hier en nu, later (wat we achterlaten voor de volgende generatie) en elders (wat ons leven betekent voor de rest van de wereld).',
           ],
+          model: { id: 'world.money.broad.broad', after: 0 },
           why: ['Je kunt het nu goed hebben door iets op te maken dat later of elders nodig is. Eén blik laat dat niet zien.'],
           simpler: ['Denk aan een huishouden. Niet alleen wat er deze maand binnenkomt telt, ook het onderhoud dat je uitstelt en de overlast voor de buren.'],
           ask: ['r1', 'c0'],
@@ -1842,6 +1864,7 @@ export default {
             'Een samengestelde indicator telt meerdere dingen op tot één getal, zoals de Human Development Index van de VN: levensverwachting, onderwijs en inkomen. Zo’n getal trekt aandacht en vergelijkt snel.\n\nEen dashboard houdt de onderdelen apart: je ziet wat beter en slechter gaat, al leest een groot dashboard lastig. In een open enquête uit 2021 koos ongeveer de helft van de Nederlandse economen een dashboard, 6 procent één getal en 45 procent beide.',
             'Econoom Jeroen van den Bergh noemde het bbp in 2019 een slechte maat voor welzijn, maar een nieuw totaalcijfer vond hij niet nodig: een rijk land kan beter sturen op problemen als ongelijkheid en milieu.\n\nDaartegenover staat dat het bbp veel zegt over productie en werkgelegenheid. De commissie-Stiglitz wilde het niet afdanken, wel meer nadruk leggen op welzijn.',
           ],
+          model: { id: 'world.money.broad.one', after: 1 },
           why: [
             'In elk totaalcijfer zit een weging: hoeveel gezondheid is een euro inkomen waard? Dat is een keuze, geen meting.',
             'Een cijfer stuurt gedrag. Daarom gaat de strijd ook over welke cijfers bovenaan staan.',
@@ -1995,6 +2018,7 @@ export default {
           teach: [
             'David Ricardo liet in 1817 zien dat ruilen ook loont als één partij in alles beter is. Het draait om het comparatieve voordeel: niet wie het snelst is, maar wie voor een taak het minst andere werk laat liggen. Dit comparatief voordeel heb je dus ook als niet-snelste.\n\nPaul Samuelson, een bekende econoom, noemde dit een idee dat waar is en toch niet vanzelfsprekend.',
           ],
+          model: { id: 'world.money.swap.compare', after: 0 },
           why: ['Een uur kun je maar één keer besteden. De echte prijs van een taak is daarom wat je in dat uur niet doet.'],
           simpler: ['Ben jij de beste in koken en in afwassen, dan nog kook jij en wast je huisgenoot af, als jij met koken veel verder voorligt dan met de borstel.'],
           example: {
@@ -2009,6 +2033,7 @@ export default {
           teach: [
             'Met wie handel je het meest? Jan Tinbergen beschreef in 1962 een patroon dat het zwaartekrachtmodel is gaan heten: twee landen handelen meer naarmate hun economieën groter zijn, en minder naarmate ze verder van elkaar liggen.\n\nDaarom staat Duitsland voor Nederland bovenaan, met ruim een vijfde van de goederenuitvoer in 2025. Deze Nederlander won in 1969, samen met een Noor, de eerste Nobelprijs voor economie, voor ander werk.',
           ],
+          model: { id: 'world.money.swap.near', after: 0 },
           why: ['Een grote economie heeft veel kopers en veel aanbod. Afstand kost vervoer en tijd, en vaak ook moeite met taal en regels.'],
           simpler: ['Je gaat vaker naar de grote supermarkt om de hoek dan naar een winkeltje aan de andere kant van het land. Landen doen ongeveer hetzelfde.'],
           ask: ['r3'],
@@ -2126,6 +2151,7 @@ export default {
           teach: [
             'Een invoerrecht, of tarief, is een heffing op goederen die de grens overkomen. De importeur maakt het over aan de douane.\n\nDaarna is de vraag wie het echt draagt: de buitenlandse verkoper die zijn prijs verlaagt, de importeur of de koper in de winkel. Van de Amerikaanse tarieven van 2018 kwam het volgens onderzoek grotendeels bij Amerikaanse kopers en bedrijven terecht.',
           ],
+          model: { id: 'world.money.tariffs.duty', after: 0 },
           why: ['Zakt de prijs van de buitenlandse verkoper niet, dan komt de heffing bovenop de inkoopprijs en draagt iemand binnen de grens die.'],
           whyMore: ['Onderzoek naar winkelprijzen liet ook zien dat winkels soms een deel zelf slikten door met minder marge te verkopen.'],
           simpler: ['Stel je betaalt een toeslag aan de deur van een feest. De taxichauffeur betaalt die niet voor je, tenzij hij zijn ritprijs verlaagt.'],
@@ -2138,6 +2164,7 @@ export default {
             'De EU is sinds 1968 een douane-unie. Tussen de lidstaten zijn geen invoerrechten, en aan de buitengrens geldt overal hetzelfde tarief. Een onderdeel uit China kost in Rotterdam en in Hamburg hetzelfde percentage.\n\nVan wat de douane int gaat driekwart naar de EU-begroting. Het land van binnenkomst houdt een kwart.',
             'Een vrijhandelszone is losser: de leden heffen onderling niets, maar ieder kiest zelf zijn tarief voor de rest. Daarom moet daar worden gecontroleerd waar een product echt vandaan komt.\n\nDe interne markt van de EU gaat verder: ook regels worden gelijkgetrokken.',
           ],
+          model: { id: 'world.money.tariffs.block', after: 1 },
           why: [
             'Met één buitentarief maakt het niet uit waar iets binnenkomt. Binnen de EU hoeft de grens dan niet te controleren op herkomst.',
             'Zonder gezamenlijk buitentarief zou alles via het land met het laagste tarief binnenkomen. Herkomstregels moeten dat tegenhouden.',
@@ -2171,6 +2198,7 @@ export default {
           teach: [
             'In 2025 gingen er 14,2 miljoen standaardcontainers door de haven van Rotterdam. Veel daarvan is niet voor Nederland bedoeld.\n\nDoor de ligging aan zee en rivier komt hier binnen wat verder Europa in gaat. Bij doorvoer blijft het goed in buitenlandse handen. Bij wederuitvoer koopt een Nederlands bedrijf het en verkoopt het vrijwel onbewerkt door.',
           ],
+          model: { id: 'world.money.tariffs.hub', after: 0 },
           why: ['Een havenland verdient aan overslag, opslag en handel, ook als het product hier niet gemaakt is.'],
           simpler: ['Denk aan een groothandel langs de snelweg. De dozen komen binnen, krijgen een nieuw etiket en gaan er weer uit, naar een ander adres.'],
           ask: ['r3'],
@@ -2307,6 +2335,7 @@ export default {
           teach: [
             'Je kunt een schok opvangen met meer voorraad, met een tweede leverancier of door dichterbij te kopen. Dat laatste heet reshoring als het terug naar eigen land gaat, nearshoring als het dichtbij gaat en friendshoring als het naar bondgenoten gaat.\n\nElk middel is een premie: je betaalt nu om later minder schade te hebben.',
           ],
+          model: { id: 'world.money.shocks.buffer', after: 0 },
           why: ['Voorraad koopt tijd, een tweede leverancier koopt keus en dichterbij koopt een kortere weg. Alle drie kosten geld, ook in een rustig jaar.'],
           simpler: ['Zoals een reserveband. Meestal ligt hij voor niets in je kofferbak, maar bij een lekke band ben je blij dat je hem hebt.'],
           ask: ['r1'],
@@ -2317,6 +2346,7 @@ export default {
           teach: [
             'Niet elk onderdeel vraagt om hetzelfde: dat toont de Kraljic-matrix. Peter Kraljic stelde in 1983 voor inkoop in te delen op twee assen: hoeveel het voor je winst betekent en hoe groot het leveringsrisico is.\n\nHoog op allebei: strategisch, samen met de leverancier plannen. Alleen het risico hoog: knelpunt, zorg voor zekerheid. Alleen de winst hoog: hefboom, onderhandelen. Allebei laag: routine, eenvoudig houden.',
           ],
+          model: { id: 'world.money.shocks.kraljic', after: 0 },
           why: ['Een goedkoop onderdeel met één leverancier kan meer schade doen dan een duur onderdeel dat je overal koopt.'],
           simpler: ['Twee vragen per onderdeel: maakt het veel uit voor het geld, en raak ik het makkelijk kwijt? Het antwoord op beide bepaalt hoeveel aandacht het krijgt.'],
           ask: ['r2', 'c0'],
@@ -2458,6 +2488,7 @@ export default {
           teach: [
             'Voor de meest geavanceerde chips zijn EUV-machines nodig, en ASML is de enige die ze levert (stand december 2026). Zo’n schakel heet een chokepoint: wie hem beheerst, kan anderen de toegang ontzeggen.\n\nHenry Farrell en Abraham Newman noemden dit in 2019 gewapende onderlinge afhankelijkheid. Het werkt in netwerken waar een paar knooppunten veel meer verbonden zijn dan de rest.',
           ],
+          model: { id: 'world.money.geo.chokepoint', after: 0 },
           why: ['Is er een alternatief, dan loopt de ander gewoon eromheen. Zonder alternatief wordt een leveringsvoorwaarde een drukmiddel.'],
           whyMore: ['De twee noemen ook een tweede effect: wie het knooppunt beheert, kan ook meekijken wie wat doorstuurt.'],
           simpler: ['Stel dat één sluis de enige weg naar een dorp is. De sluiswachter bepaalt dan wie erdoor komt, zonder iets te hoeven bouwen.'],
@@ -2490,6 +2521,7 @@ export default {
           teach: [
             'Commissievoorzitter Von der Leyen zei in 2023 dat de EU voor 98 procent van haar zeldzame aardmetalen op China leunt. Een Europese wet mikt erop dat in 2030 van elke strategische grondstof hooguit 65 procent van het EU-verbruik uit één land buiten de EU komt.\n\nDe Commissie noemde haar koers de-risking: het risico verkleinen zonder de banden door te knippen. Wel doorknippen heet ontkoppeling.',
           ],
+          model: { id: 'world.money.geo.depend', after: 0 },
           why: ['Afhankelijkheid is een risico als de ander het als drukmiddel kan inzetten en je niet snel kunt uitwijken. Beide moeten kloppen.'],
           simpler: ['Je ruilt je enige huisarts niet in voor geen huisarts. Je zorgt wel dat er een tweede is die je dossier kent.'],
           ask: ['r3'],

@@ -36,7 +36,11 @@ export default {
      "ask": [
       "r0",
       "c0"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.record.rows",
+      "after": 1
+     }
     },
     {
      "id": "one",
@@ -349,7 +353,11 @@ export default {
      "ask": [
       "r4",
       "c2"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.routine.back",
+      "after": 0
+     }
     }
    ],
    "said": "What you hear in projects: “We kept that up for three weeks, and then it died.”",
@@ -545,7 +553,11 @@ export default {
      "ask": [
       "r0",
       "c0"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.method.ways",
+      "after": 1
+     }
     },
     {
      "id": "sample",
@@ -854,7 +866,11 @@ export default {
      "ask": [
       "r3",
       "c2"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.burden.drop",
+      "after": 1
+     }
     }
    ],
    "said": "What you hear on the floor: “Another form. Who actually reads that?”",
@@ -1076,7 +1092,11 @@ export default {
       "r2",
       "r3",
       "c1"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.error.spots",
+      "after": 0
+     }
     }
    ],
    "said": "What you hear on the floor: “I just put in a quarter of an hour or so.”",
@@ -1503,7 +1523,11 @@ export default {
      "ask": [
       "r1",
       "c1"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.goodenough.choices",
+      "after": 0
+     }
     },
     {
      "id": "note",
@@ -1558,7 +1582,11 @@ export default {
      "ask": [
       "r4",
       "c3"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.goodenough.five",
+      "after": 0
+     }
     }
    ],
    "said": "What you hear on projects: “The figures aren’t quite right, but they’re what we have.”",
@@ -2215,7 +2243,11 @@ export default {
      ],
      "ask": [
       "r0"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.extract.ask",
+      "after": 1
+     }
     },
     {
      "id": "total",
@@ -2255,7 +2287,11 @@ export default {
      "ask": [
       "r2",
       "c1"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.extract.edges",
+      "after": 1
+     }
     },
     {
      "id": "original",
@@ -2443,17 +2479,15 @@ export default {
       "ask": "Which pile do you take first, what do you suspect and how do you check it?",
       "reveal": "Start with the 22 that are only in B: there are many and they have something in common. One suspicion is that no work order is made at night. Take five and ask the night crew. Then come the 14 with another end time. The totals, 197 against 216, would not have told you where to look."
      },
-     "pictures": [
-      {
-       "id": "perf.data.reconcile.piles",
-       "alt": "Table of the four piles and what you do with each one: in both and equal, in both but different, only in A, only in B."
-      }
-     ],
      "ask": [
       "r1",
       "c0",
       "c2"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.reconcile.piles",
+      "after": 0
+     }
     },
     {
      "id": "leads",
@@ -3113,7 +3147,11 @@ export default {
      "ask": [
       "r0",
       "c0"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.summary.three",
+      "after": 1
+     }
     },
     {
      "id": "open",

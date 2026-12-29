@@ -428,61 +428,6 @@ export default {
    }
   ]
  },
- "perf.data.reconcile.piles": {
-  "kind": "table",
-  "head": [
-   {
-    "en": "pile",
-    "nl": "stapel"
-   },
-   {
-    "en": "what you do",
-    "nl": "wat je doet"
-   }
-  ],
-  "rows": [
-   [
-    {
-     "en": "in both and equal",
-     "nl": "in beide en gelijk"
-    },
-    {
-     "en": "done",
-     "nl": "klaar"
-    }
-   ],
-   [
-    {
-     "en": "in both but different",
-     "nl": "in beide, maar verschillend"
-    },
-    {
-     "en": "find the cause",
-     "nl": "zoek de oorzaak"
-    }
-   ],
-   [
-    {
-     "en": "only in A",
-     "nl": "alleen in A"
-    },
-    {
-     "en": "find the cause",
-     "nl": "zoek de oorzaak"
-    }
-   ],
-   [
-    {
-     "en": "only in B",
-     "nl": "alleen in B"
-    },
-    {
-     "en": "find the cause",
-     "nl": "zoek de oorzaak"
-    }
-   ]
-  ]
- },
  "perf.data.corrections.trace": {
   "kind": "table",
   "head": [
