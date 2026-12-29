@@ -218,7 +218,6 @@ export default {
         },
         {
           id: 'agenda',
-          model: { id: 'perf.rhythm.cadence.agenda', after: 0 },
           title: 'Fixed agenda, one action list',
           teach: [
             'Use a fixed agenda, the same short order every time: actions from last time, the numbers against target, one or two problems in depth, new actions. Same time, same place.\n\nKeep one action list: who does what by when. Make it visible, so anyone walking past sees where the team stands. An action list nobody looks at the next time is how a rhythm dies.',
@@ -256,6 +255,7 @@ export default {
         },
         {
           id: 'stops',
+          model: { id: 'perf.rhythm.cadence.stops', after: 0 },
           title: 'How you see it stopping',
           teach: [
             'What you see when it fails:\n• Meetings cancelled “just this once” in busy weeks, then for good\n• The same action carried over for six weeks\n• A board kept up by one enthusiast who then goes on holiday.\n\nCount the cost honestly: minutes, people and times a week. The meeting must bring more than that time is worth.\n\nA sharp question for the owner: “If I don’t show up next week, will this meeting happen?”',

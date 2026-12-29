@@ -22,7 +22,7 @@ export default {
       parts: [
         {
           id: 'speeds',
-          model: { id: 'perf.rhythm.decidemonth.speeds', after: 1 },
+          model: { id: 'perf.rhythm.decidemonth.speeds', after: 0 },
           title: 'Faster and slower',
           teach: [
             'A daily start and a weekly meeting are fast: they deal with what has to happen today or this week.\n\nSome questions cannot be answered that way. Has the maintenance crew been too small for months? Are completions slowly dropping? You only see that in the trend: the direction of a number over several months.',

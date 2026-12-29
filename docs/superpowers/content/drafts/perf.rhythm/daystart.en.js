@@ -422,7 +422,7 @@ export default {
         },
         {
           id: 'all',
-          model: { id: 'perf.rhythm.triage.all', after: 1 },
+          model: { id: 'perf.rhythm.triage.all', after: 0 },
           title: 'When everything goes up',
           teach: [
             'If almost everything goes up, the team probably may decide too little itself, or does not know what it may.\n\nAgree that with the manager: what does the team decide itself, up to what amount or how much time? Write it on the board.',
@@ -601,7 +601,7 @@ export default {
         },
         {
           id: 'same',
-          model: { id: 'perf.rhythm.moreteams.same', after: 1 },
+          model: { id: 'perf.rhythm.moreteams.same', after: 0 },
           title: 'What stays the same',
           teach: [
             'The same for all teams:\n• for each team a fixed start time, and ten to fifteen minutes;\n• the same order, with safety first;\n• the same way to take a problem up a level.\n\nThe team fills in itself which numbers go on the board, who leads and where the board hangs. Choosing numbers is in the lesson Choosing and retiring numbers.',

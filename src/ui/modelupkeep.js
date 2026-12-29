@@ -83,7 +83,7 @@ export function fourway(m, L) {
     out.push(rect(x, y, 146, 96, 'mc-cell'), ...text(x + 73, y + 24, L(t.name), { width: 138, cls: 'mc-b' }), ...text(x + 73, y + 68, L(t.note), { width: 132, cls: 'mc-s', font: 13 }));
   });
   out.push(path(`M150 104V122M75 136V122H225V136`, 'mc-link'));
-  return [out, boxes + 200];
+  return [out, boxes + 202];
 }
 
 // The four jobs of an operator around one machine, each with its tool.

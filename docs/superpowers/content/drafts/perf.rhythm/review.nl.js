@@ -22,7 +22,7 @@ export default {
       parts: [
         {
           id: 'speeds',
-          model: { id: 'perf.rhythm.decidemonth.speeds', after: 1 },
+          model: { id: 'perf.rhythm.decidemonth.speeds', after: 0 },
           title: 'Sneller en langzamer',
           teach: [
             'Een dagstart en een weekoverleg zijn snel: ze gaan over wat vandaag of deze week moet gebeuren.\n\nSommige vragen kun je zo niet beantwoorden. Is de onderhoudsploeg al maanden te klein? Lopen de opleveringen langzaam terug? Dat zie je alleen aan de trend: de richting van een cijfer over meerdere maanden.',

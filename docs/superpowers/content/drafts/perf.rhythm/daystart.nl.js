@@ -422,7 +422,7 @@ export default {
         },
         {
           id: 'all',
-          model: { id: 'perf.rhythm.triage.all', after: 1 },
+          model: { id: 'perf.rhythm.triage.all', after: 0 },
           title: 'Als alles omhooggaat',
           teach: [
             'Gaat bijna alles omhoog, dan mag het team waarschijnlijk te weinig zelf beslissen, of weet het niet wat mag.\n\nSpreek dat af met de leidinggevende: wat beslist het team zelf, tot welk bedrag of hoeveel tijd? Schrijf het op het bord.',
@@ -601,7 +601,7 @@ export default {
         },
         {
           id: 'same',
-          model: { id: 'perf.rhythm.moreteams.same', after: 1 },
+          model: { id: 'perf.rhythm.moreteams.same', after: 0 },
           title: 'Wat gelijk blijft',
           teach: [
             'Gelijk voor alle teams:\n• voor elk team een vaste begintijd, en tien tot vijftien minuten;\n• dezelfde volgorde, met veiligheid eerst;\n• dezelfde manier om een probleem een laag hoger te brengen.\n\nHet team vult zelf in welke cijfers op het bord komen, wie leidt en waar het bord hangt. Cijfers kiezen staat in de les Kiezen en schrappen.',

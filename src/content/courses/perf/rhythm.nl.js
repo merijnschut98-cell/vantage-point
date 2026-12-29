@@ -288,10 +288,6 @@ export default {
     },
     {
      "id": "agenda",
-     "model": {
-      "id": "perf.rhythm.cadence.agenda",
-      "after": 0
-     },
      "title": "Vaste agenda, één actielijst",
      "teach": [
       "Werk met een vaste agenda, elke keer dezelfde korte volgorde: acties van de vorige keer, de cijfers tegen het doel, een of twee problemen in de diepte, nieuwe acties. Zelfde tijd, zelfde plek.\n\nHoud één actielijst bij: wie doet wat voor wanneer. Maak het zichtbaar, zodat iedereen die langsloopt ziet waar het team staat. Een actielijst waar de volgende keer niemand naar kijkt, is hoe een ritme doodgaat.",
@@ -342,6 +338,10 @@ export default {
     },
     {
      "id": "stops",
+     "model": {
+      "id": "perf.rhythm.cadence.stops",
+      "after": 0
+     },
      "title": "Waaraan je ziet dat het stopt",
      "teach": [
       "Wat je ziet als het misgaat:\n• Overleggen die in drukke weken “één keertje” vervallen, en dan voorgoed\n• Dezelfde actie die zes weken wordt doorgeschoven\n• Een bord dat één enthousiasteling bijhoudt, die dan op vakantie gaat.\n\nReken de kosten eerlijk uit: minuten, mensen en keren per week. Het overleg moet meer opleveren dan die tijd waard is.\n\nEen scherpe vraag aan de eigenaar: “Als ik volgende week niet kom, gaat dit overleg dan door?”"
@@ -1657,7 +1657,7 @@ export default {
      "id": "all",
      "model": {
       "id": "perf.rhythm.triage.all",
-      "after": 1
+      "after": 0
      },
      "title": "Als alles omhooggaat",
      "teach": [
@@ -1918,7 +1918,7 @@ export default {
      "id": "same",
      "model": {
       "id": "perf.rhythm.moreteams.same",
-      "after": 1
+      "after": 0
      },
      "title": "Wat gelijk blijft",
      "teach": [
@@ -2172,7 +2172,7 @@ export default {
      "id": "speeds",
      "model": {
       "id": "perf.rhythm.decidemonth.speeds",
-      "after": 1
+      "after": 0
      },
      "title": "Sneller en langzamer",
      "teach": [

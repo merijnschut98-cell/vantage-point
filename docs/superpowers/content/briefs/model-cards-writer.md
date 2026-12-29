@@ -454,18 +454,25 @@ The pictures of the meeting rhythm (perf.rhythm). All text is L(nl, en).
 
 | Shape | Picture | Data | Card |
 |---|---|---|---|
-| `rhythmmove` | two cases in the wrong meeting, then the move | `cases` (2 of `{what, where, so}`), `move` | meetings.wrong |
+| `rhythmmove` | four rhythms; each case leaves the wrong one for the right one | `rhythms` (4), `cases` (2 of `{what, at, to, so}`, `at` and `to` 0 to 3 and different) | meetings.wrong |
 | `rhythmcascade` | three levels; problem up, decision back | `levels` (3 of `{name, when}`, top first), `up`, `back` | cadence.often |
 | `rhythmfade` | the manager chairs all along while your part shrinks | `times` (3), `manager`, `you`, `mine` (3) | cadence.chair |
-| `rhythmdone` | action, done, later, worked | `action`, `done` and `worked` (`{name, note}`), `wait` | followup.done |
-| `rhythmhours` | open hours spread over weeks, and a new action | `per`, `open` (`open/per` a whole 2 to 5), `unit`, `week`, `openName`, `newName`, `ask` | followup.hours |
-| `rhythmwindow` | the window between figures ready and the last day | `ready`, `last`, `here`, `late`, `ways` (2 of `{name, note}`) | calendar.proposal |
-| `rhythmopen` | a speech balloon of three pieces | `pieces` (3 of `{name, say}`), `voice` | leadstart.first |
-| `rhythmaction` | who, what, when; what is no action | `slots` (3), `vague`, `no`, `next` | leadstart.close |
-| `rhythmends` | two extremes on one line, with what to do | `ends` (2 of `{head, maybe, act}`) | triage.all |
-| `rhythmtrend` | a jumpy week inside a falling trend | `values` (12 or more, 0 to 100, falling), `week`, `x`, `trend`, `speeds` (2) | decidemonth.speeds |
+| `rhythmdone` | counts per week; done halfway, worked later | `y`, `before` and `after` (4 numbers of 1 to 8 each, lower after the first week), `done` and `worked` (`{name, note}`), `wait` | followup.done |
+| `rhythmlist` | an action list: one line stays, one gets a new step, one is struck out, one leaves | `title`, `items` (4 of `{name, note}`, in that order), `away` | followup.choose |
+| `rhythmhours` | open hours cut into weeks, and a new action after them | `per`, `open` (`open/per` a whole 2 to 4), `unit`, `week`, `openName`, `newName` | followup.hours |
+| `rhythmwindow` | the room between numbers and latest day, reached in two ways | `ready`, `last`, `early`, `here`, `late`, `ways` (2: moved, existing) | calendar.proposal |
+| `rhythmopen` | a speech balloon of three pieces; the voice falls at the second | `pieces` (3 of `{name, say}`), `voice` | leadstart.first |
+| `rhythmsilence` | a question, five counts, one person, on | `ask`, `count`, `one`, `on` | leadstart.silent |
+| `rhythmpark` | a subject leaves the circle; an urgent one goes at once | `start`, `topic`, `moment`, `urgent`, `now` | leadstart.long |
+| `rhythmaction` | who, what, when filled in, and a vague line with a gap | `slots` (3), `good` (3), `vague` (2), `no` | leadstart.close |
+| `rhythmends` | two teams with as many problems; none or all go up | `up`, `team`, `ends` (2 of `{head, maybe}`, first none, then all) | triage.all |
+| `rhythmspan` | bars across two teams are the same, loose boxes their own | `teams` (2), `same` (3), `own` (2 pairs) | moreteams.same |
+| `rhythmtrend` | a better last week in a falling trend | `values` (12 or more, 0 to 100, falling, the last above the one before), `y`, `week`, `x`, `trend` | decidemonth.speeds |
+| `rhythmrun` | each month against plan, and the running total | `goal`, `target`, `actual` (3 to 6; last month above, total below plan), `month`, `year`, `green`, `red` | decidemonth.example |
 | `rhythmbowl` | a bowling chart, two rows of six months | `goal`, `target`, `actual` (1 to 6 numbers), `plan`, `real`, `ytd`, `of`, `red`, `green` | monthly.chart |
 | `rhythmsieve` | rows you discuss and rows you skip | `rows` (`'red'`, `'green'` or `'odd'`), `red`, `green`, `odd`, `talk`, `skip` | monthly.exceptions |
-| `rhythmred` | three questions for a red line | `asks` (3), `does` (3), `yes`, `no`, `none`, `level`; the second question leaves on "no" | monthly.signal |
-| `rhythmrevise` | old goal beside new, with reason, date and who | `oldName`, `was`, `newName`, `now`, `reason`, `date`, `who` | adjust.change |
-| `rhythmshift` | what a move brings against what is left | `gain`, `lies`, `until`, `who` | adjust.shift |
+| `rhythmsignals` | three charts: too few points, within the limits, one outside | `limits` ([low, high]), `charts` (3 of `{values, name, note}`), `limit` | monthly.signal |
+| `rhythmways` | goal line and pace line, with what each of four ways moves | `goal`, `pace`, `now`, `ways` (4: 1 and 2 lift the pace, 3 names the end point, 4 lowers the goal) | adjust.ways |
+| `rhythmrevise` | the goal line steps; the old one runs on dashed | `oldName`, `was`, `newName`, `now` (1 to 60, now lower, 8 or more apart), `why`, `x` | adjust.change |
+| `rhythmshift` | two people move; what is undone here, what it brings there | `from`, `to`, `lies`, `until`, `gain` | adjust.shift |
+| `rhythmback` | the question looks back to what was known then | `line` (3), `ask`, `answers` (4) | quarter.again |
