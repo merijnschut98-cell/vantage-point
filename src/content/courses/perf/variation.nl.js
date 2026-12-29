@@ -2065,10 +2065,6 @@ export default {
     {
      "id": "leave",
      "title": "Laten is ook kiezen",
-     "model": {
-      "id": "perf.variation.react.leave",
-      "after": 1
-     },
      "teach": [
       "Niets veranderen kan een goed besluit zijn. Dan zeg je het ook. Zeg vier dingen: wat je ziet, dat je niets verandert, wanneer je weer kijkt en wat voor jou reden is om het toch uit te zoeken.\n\n“Levering op tijd is 83. De laatste twintig weken lag het tussen 82 en 88. We veranderen niets. Maandag kijk ik weer. Zakt het onder de 82, dan zoek ik het uit.”",
       "Zeg je niets, dan denkt de een dat het geregeld is en de ander dat het niemand kan schelen. Is er nog geen grafiek met grenzen, die laat zien hoe ver het cijfer normaal beweegt? Noteer dan “nog te vroeg om te zeggen”, en wie die grafiek regelt.\n\nIs het cijfer al lang niet goed genoeg, laat het dan niet: dat hoort in een verbeterproject."

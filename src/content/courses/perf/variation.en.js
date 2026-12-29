@@ -2065,10 +2065,6 @@ export default {
     {
      "id": "leave",
      "title": "Leaving it is also choosing",
-     "model": {
-      "id": "perf.variation.react.leave",
-      "after": 1
-     },
      "teach": [
       "Changing nothing can be a good decision. Then you say it. Say four things: what you see, that you are changing nothing, when you will look again and what would still make you look into it.\n\n“On-time delivery is 83. Over the last twenty weeks it was between 82 and 88. We change nothing. I will look again on Monday. If it drops below 82, I will look into it.”",
       "Say nothing, and one person thinks it is arranged and another thinks nobody cares. Is there no chart with limits yet, one that shows how far the number normally moves? Then note “too early to tell”, and who arranges that chart.\n\nIf the number has not been good enough for a long time, do not leave it: that belongs in an improvement project."

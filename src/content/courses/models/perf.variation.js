@@ -1,27 +1,30 @@
 // Model cards of perf.variation: the picture that belongs to a model a lesson explains (src/ui/modelcard.js). Loaded with the lesson.
-// All but the XmR chart are our own way of drawing the lesson's own words; every number in a picture is ours.
+// Every number in a picture is ours. By the module's own rules (a point outside the limits, eight in a row on one side, a jump above
+// the range limit) a calm line shows no signal and a drawn signal is one: the shapes in modelvariation.js refuse anything else.
 const L = (nl, en) => ({ nl, en });
 const P = (a, b, c, d) => [L(a, b), L(c, d)];
 
 export default {
+  // Shewhart's distinction, 1924: opened 29 Dec 2026. The words noise and signal, the drawing and the numbers are the lesson's and ours.
   'perf.variation.normal.words': {
     shape: 'hiss',
-    own: true,
     name: L('Ruis en signaal', 'Noise and signal'),
     alt: L('Twee lijnen: boven alleen het gewone op en neer, onder hetzelfde op en neer dat na een tijdje blijvend hoger ligt.', 'Two lines: on top only the usual ups and downs, below the same ups and downs that later stay higher.'),
     draw: {
       from: 8,
       panels: [
-        { label: L('Ruis', 'Noise'), values: [20, 22, 19, 21, 23, 20, 18, 22, 21, 19, 22, 20, 21, 19] },
-        { label: L('Signaal', 'Signal'), values: [21, 19, 22, 20, 23, 18, 21, 20, 28, 30, 27, 29, 31, 28] },
+        { label: L('Ruis', 'Noise'), values: [20, 22, 19, 21, 23, 20, 18, 22, 21, 19, 22, 20, 21, 19, 22, 20] },
+        { label: L('Signaal', 'Signal'), values: [21, 19, 22, 20, 23, 18, 21, 20, 28, 30, 27, 29, 31, 28, 30, 29] },
       ],
     },
     parts: [
-      P('Ruis', 'Noise', 'Het gewone op en neer van een cijfer. Het komt uit veel kleine dingen die er altijd zijn.', 'The ordinary ups and downs of a number. They come from many small things that are always there.'),
-      P('Signaal', 'Signal', 'Een verandering die groter of anders is dan die ruis. Dan is er iets gebeurd.', 'A change bigger or different from that noise. Something has happened.'),
-      P('Wat je doet', 'What you do', 'Ruis vraagt geen uitleg per week. Bij een signaal ga je in het werk kijken.', 'Noise needs no explanation each week. With a signal you go and look at the work.'),
+      P('Ruis', 'Noise', 'Elk cijfer gaat gewoon op en neer, door veel kleine dingen die er altijd zijn.', 'Every number goes up and down a little, because of many small things that are always there.'),
+      P('Signaal', 'Signal', 'Het cijfer verandert meer of anders dan die ruis. Dan is er iets gebeurd.', 'The number changes more than that noise, or in another way. Then something has happened.'),
+      P('Wat je doet', 'What you do', 'Bij ruis hoeft niemand een losse week uit te leggen. Bij een signaal kijk je in het werk.', 'With noise, nobody has to explain one week. With a signal, you go and see the work.'),
     ],
-    work: L('Een zwembad telt per dag zo’n 200 bezoekers, soms iets meer of minder. Sinds de nieuwe glijbaan komen er elke dag ruim 300.', 'A swimming pool counts about 200 visitors a day, sometimes a few more or less. Since the new slide, well over 300 come every day.'),
+    work: L('Een zwembad telt zo’n 200 bezoekers per dag, de ene dag iets meer dan de andere. Sinds de nieuwe glijbaan komen er elke dag ruim 300.', 'A swimming pool counts about 200 visitors a day, a few more on one day than on another. Since the new slide opened, more than 300 come every day.'),
+    by: L('Het onderscheid komt van Walter Shewhart (1924). De tekening is van ons.', 'The distinction comes from Walter Shewhart (1924). The drawing is ours.'),
+    source: 'https://www.leanblog.org/2025/06/two-kinds-of-mistakes-and-the-wisdom-of-shewhart-100-years-later/',
   },
 
   'perf.variation.readchart.rules': {
@@ -38,13 +41,15 @@ export default {
       limits: L('grenzen', 'limits'),
     },
     parts: [
-      P('Met grenzen', 'With limits', 'De middellijn is het gemiddelde. Twee grenzen laten zien hoe ver de gewone ruis gaat.', 'On a chart with limits the middle line is the average. The limits show how far noise reaches.'),
-      P('Verloopgrafiek', 'Run chart', 'Geen grenzen, en de mediaan, de middelste waarde, als middellijn.', 'No limits, and the median, the middle value, as middle line.'),
-      P('Reeksen', 'Runs', 'In de grafiek met grenzen tellen vaak acht weken aan één kant. In een verloopgrafiek vaak al zes.', 'With limits a run often counts from eight weeks, on a run chart from six.'),
+      P('Grafiek met grenzen', 'Chart with limits', 'De middellijn is het gemiddelde. De twee grenzen laten zien hoe ver de gewone ruis gaat.', 'The middle line is the average. The two limits show how far ordinary noise goes.'),
+      P('Verloopgrafiek', 'Run chart', 'Deze grafiek heeft geen grenzen. De middellijn is de mediaan, de middelste van alle waarden.', 'This chart has no limits. Its middle line is the median, the middle one of all the values.'),
+      P('Een reeks weken', 'A run of weeks', 'Met grenzen is een reeks vaak een signaal vanaf acht weken, in een verloopgrafiek vaak al vanaf zes.', 'With limits, a run of eight weeks is often a signal. In a run chart, often six.'),
     ],
-    work: L('Een bibliotheek zet de wachttijd per week in beide grafieken. Een paar drukke weken trekken het gemiddelde omhoog, de mediaan bijna niet.', 'A library plots its weekly waiting time in both charts. A few busy weeks pull the average up, but hardly the median.'),
+    work: L('Een bibliotheek zet de wachttijd per week in beide grafieken. Twee heel drukke weken trekken het gemiddelde omhoog, maar de mediaan blijft bijna gelijk.', 'A library puts its weekly waiting time in both charts. Two very busy weeks pull the average up, but the median hardly moves.'),
   },
 
+  // Opened 29 Dec 2026: Baudin reports that Wheeler names W.J. Jennett, United Kingdom, 1942, as the maker of the XmR chart. Other
+  // columns by Wheeler are said to give 1941, hence "about". The control chart itself is Shewhart's (1924, source of the first card).
   'perf.variation.signals.limits': {
     shape: 'xmr',
     name: L('De XmR-kaart', 'The XmR chart'),
@@ -57,13 +62,14 @@ export default {
       upper: L('bovengrens van het bewegend bereik', 'upper range limit'),
     },
     parts: [
-      P('X', 'X', 'Elke waarde op volgorde. De grenzen zijn het gemiddelde plus en min 2,66 keer het gemiddelde bewegend bereik.', 'Every value in order. The limits are the average plus and minus 2.66 times the average moving range.'),
-      P('mR', 'mR', 'Het verschil tussen een waarde en de waarde ervoor, zonder op het teken te letten.', 'The difference between a value and the one before, ignoring the sign.'),
-      P('Signaal', 'Signal', 'Een punt buiten de grenzen, een lange reeks of een te grote sprong.', 'A point outside the limits, a long run or too big a jump.'),
+      P('De bovenste grafiek (X)', 'The top chart (X)', 'Hier staan de waarden op volgorde van tijd. De grenzen laten zien wat het proces uit zichzelf doet.', 'This shows the values in time order. The limits show what the process does by itself.'),
+      P('De onderste grafiek (mR)', 'The bottom chart (mR)', 'Elke staaf is het verschil met de waarde ervoor, omhoog of omlaag.', 'Each bar is the difference from the value before it, up or down.'),
+      P('De grenzen', 'The limits', 'Een analist berekent ze uit het gemiddelde bewegend bereik. Kleine sprongen geven dus smalle grenzen.', 'An analyst works them out from the average moving range. So small jumps give narrow limits.'),
+      P('De gekleurde staaf', 'The coloured bar', 'Deze sprong is groter dan de bovengrens. Ook dat is een signaal.', 'This jump is above the upper limit. That is a signal too.'),
     ],
-    work: L('Een apotheek telt per week rond de 43 recepten voor een nieuw middel. In één week springt het van 38 naar 55. Eerst de telling controleren.', 'A pharmacy counts about 43 prescriptions a week for a new medicine. In one week it jumps from 38 to 55. First check the count.'),
-    by: L('Walter Shewhart; waarden van ons.', 'Walter Shewhart; values ours.'),
-    source: 'https://en.wikipedia.org/wiki/Shewhart_individuals_control_chart',
+    work: L('Een apotheek verkoopt per week rond de 43 doosjes van een middel. Van week 7 op week 8 gaat het van 38 naar 55. De apotheker kijkt eerst of er goed is geteld.', 'A pharmacy sells about 43 boxes of a medicine a week. From week 7 to week 8 it goes from 38 to 55. The pharmacist first checks the count.'),
+    by: L('W.J. Jennett, rond 1942 (volgens Donald Wheeler), naar de regelkaart van Walter Shewhart.', 'W.J. Jennett, about 1942 (according to Donald Wheeler), after Walter Shewhart’s control chart.'),
+    source: 'https://michelbaudin.com/2019/03/12/more-about-the-math-of-the-process-behavior-chart/',
   },
 
   'perf.variation.signals.redweek': {
@@ -73,19 +79,17 @@ export default {
     alt: L('Drie vragen onder elkaar: ernstig geval, actiegrens over, signaal. Bij ja staat ernaast wat je doet, bij drie keer nee noteer je.', 'Three questions down: serious case, action line crossed, signal. Beside each yes what you do; after three times no you note it.'),
     draw: {
       start: L('Een rood cijfer', 'A red number'),
-      asks: [L('Ernstig geval', 'Serious case'), L('Actiegrens', 'Action line'), L('Signaal', 'Signal')],
-      does: [L('Altijd uitzoeken', 'Always look into it'), L('Doen wat is afgesproken', 'Do what was agreed'), L('Telling controleren, dan de oorzaak', 'Check the count, then the cause')],
-      yes: L('ja', 'yes'), no: L('nee', 'no'),
+      asks: [L('Ernstig geval', 'Serious case'), L('Over de actiegrens', 'Action line crossed'), L('Signaal', 'Signal')],
+      does: [L('Altijd uitzoeken', 'Always look into it'), L('Doen wat is afgesproken', 'Do what was agreed'), L('Controleer de telling', 'Check the count')],
       end: L('Noteren, geen actie', 'Note it, no action'),
     },
     parts: [
-      P('Ernstig geval', 'Serious case', 'Altijd uitzoeken, rood of niet. Direct gevaar? Meteen naar de vloer.', 'Always look into it, red or not. Danger now? Straight to the floor.'),
-      P('Actiegrens', 'Action line', 'Is hij overschreden: doen wat is afgesproken.', 'If it is crossed: do what was agreed.'),
-      P('Signaal', 'Signal', 'Ja: telling controleren, dan de oorzaak zoeken. Nee: noteren, geen actie.', 'Yes: check the count, then the cause. No: note it, no action.'),
-      P('Tijdens de dienst', 'During the shift', 'Schrijf bij een gemist uur meteen de reden op.', 'For a missed hour, write the reason down at once.'),
-      P('Niet goed genoeg', 'Not good enough', 'Te laag niveau? Een verbeterproject, ook zonder signaal.', 'Level too low? An improvement project, even without a signal.'),
+      P('Ernstig geval', 'Serious case', 'Altijd uitzoeken, ook als niets rood is. Bij gevaar ga je meteen naar de leidinggevende op de vloer.', 'Always look into it, even if nothing is red. If there is danger, go straight to the supervisor.'),
+      P('Over de actiegrens', 'Action line crossed', 'Het team koos vooraf een waarde waarbij iemand iets doet. Dan moet je ook doen wat is afgesproken.', 'The team chose a value in advance at which someone acts. Then you do what was agreed.'),
+      P('Signaal', 'Signal', 'Controleer de telling en zoek daarna de oorzaak. Zonder grafiek met grenzen is het nog te vroeg.', 'Check the count, then look for the cause. Without a chart with limits, it is too early.'),
+      P('Noteren, geen actie', 'Note it, no action', 'Dit geldt voor deze ene week. Is het gemiddelde te laag, dan is een verbeterproject nodig.', 'This is about this one week. If the average is not good enough, start an improvement project.'),
     ],
-    work: L('Een schoolkantine verspilt deze week te veel. Niets ernstigs, geen grens over, geen signaal: noteren.', 'A school canteen wastes too much this week. Nothing serious, no line crossed, no signal: note it.'),
+    work: L('Een schoolkantine gooide deze week te veel eten weg en staat op rood. De chef vraagt de koks niet meteen om uitleg, maar loopt eerst de drie vragen na.', 'A school canteen threw away too much food this week, so the number is red. The manager does not ask the cooks to explain yet, but goes through the three questions first.'),
   },
 
   'perf.variation.signals.redraw': {
@@ -95,50 +99,51 @@ export default {
     alt: L('Een lijn die na een nieuwe werkwijze hoger ligt, met oude grenzen over de weken ervoor en nieuwe over de weken erna.', 'A line that runs higher after a new way of working, with old limits over the weeks before and new ones after.'),
     draw: {
       before: [72, 75, 73, 76, 74, 72, 75, 73, 77, 74, 73, 75],
-      after: [84, 86, 83, 85, 87, 84, 85, 86],
+      after: [84, 86, 83, 85, 87, 84, 85, 86, 83, 85, 84, 86],
       change: L('nieuwe werkwijze', 'new way of working'),
       old: L('oude grenzen', 'old limits'),
       fresh: L('nieuwe grenzen', 'new limits'),
     },
     parts: [
-      P('Alleen na een echte verandering', 'Only after a real change', 'Laat opnieuw rekenen na een verklaarbare verandering die blijft, zoals een nieuwe werkwijze.', 'Recalculate after an explainable change that lasts, such as a new way of working.'),
-      P('Vanaf de verandering', 'From the change on', 'De oude grenzen horen bij de weken ervoor, de nieuwe grenzen bij de weken sinds de verandering.', 'The old limits belong to the weeks before, the new limits to the weeks since the change.'),
-      P('Niet om rood weg te werken', 'Not to remove red', 'Grenzen die steeds meeschuiven, maken elke verandering onzichtbaar.', 'Limits that keep moving make every change invisible.'),
+      P('Links van de streep', 'Left of the line', 'De oude grenzen blijven staan. Zij laten zien hoe het werk eerst ging.', 'The old limits stay where they are. They show how the work used to go.'),
+      P('Rechts van de streep', 'Right of the line', 'Door de nieuwe werkwijze ligt het cijfer blijvend hoger. Daar passen de oude grenzen niet meer bij.', 'The new way of working keeps the number higher. The old limits no longer fit it.'),
+      P('Wanneer niet', 'When not to', 'Schuif de grenzen niet op om rood weg te werken. Dan zie je geen enkele verandering meer.', 'Do not move the limits to get rid of red. Then you no longer see any change.'),
     ],
-    work: L('Een tandarts laat patiënten voortaan online boeken, en het aantal afspraken per week blijft hoger. Na genoeg weken laat hij nieuwe grenzen uitrekenen.', 'A dentist lets patients book online, and the number of appointments per week stays higher. After enough weeks he has new limits calculated.'),
+    work: L('Een tandarts wil elke maand nieuwe grenzen voor haar aantal afspraken. In haar praktijk is niets veranderd, dus laat ze de grenzen staan.', 'A dentist would like new limits every month for her number of appointments. Nothing has changed in her practice, so she leaves the limits alone.'),
   },
 
   'perf.variation.culture.why': {
     shape: 'loop',
     own: true,
     name: L('Waarom “waarom rood?” blijft', 'Why “why red?” stays'),
-    alt: L('Vier stappen in een ring: rood, de vraag waarom, een uitleg, het gevoel van sturen, en weer rood.', 'Four steps in a ring: red, the question why, an explanation, the feeling of steering, and red again.'),
-    draw: { steps: [L('Rood', 'Red'), L('Waarom rood?', 'Why red?'), L('Uitleg', 'Explanation'), L('Voelt als sturen', 'Feels like steering')] },
+    alt: L('Vier stappen in een ring: weer rood, de vraag waarom, een uitleg, het gevoel van sturen, en dan is het weer rood.', 'Four steps in a ring: red again, the question why, an explanation, the feeling of steering, and then it is red again.'),
+    draw: { steps: [L('Weer rood', 'Red again'), L('Waarom rood?', 'Why red?'), L('Uitleg', 'Explanation'), L('Voelt als sturen', 'Feels like steering')] },
     parts: [
-      P('De vraag', 'The question', 'Wie vraagt, lijkt erbovenop te zitten. Wie antwoordt, lijkt het te begrijpen.', 'The one who asks seems on top of things. The one who answers seems to understand.'),
-      P('De uitleg', 'The explanation', 'Er komt altijd wel een verklaring, ook als de week gewoon ruis was.', 'An explanation always turns up, even when the week was plain noise.'),
-      P('De ring', 'The ring', 'De gewoonte blijft bestaan, ook al verandert er niets in het werk.', 'The habit lasts, although nothing changes in the work.'),
+      P('Waarom rood?', 'Why red?', 'Wie dat vraagt, lijkt erbovenop te zitten.', 'The one who asks this seems to be on top of things.'),
+      P('Uitleg', 'Explanation', 'Er is altijd wel een verklaring te vinden, ook als de week gewoon ruis was.', 'Someone always finds an explanation, even when the week was plain noise.'),
+      P('Voelt als sturen', 'Feels like steering', 'Vraag en antwoord geven iedereen het gevoel dat er iets is gedaan. In het werk is niets veranderd.', 'Question and answer make everyone feel that something was done. In the work nothing has changed.'),
+      P('Weer rood', 'Red again', 'Door de ruis komt er vanzelf weer een rode week. Dan begint de ring opnieuw.', 'Noise brings another red week sooner or later. Then the ring starts again.'),
     ],
-    work: L('Een bioscoop had weinig bezoekers op dinsdag. De chef vraagt waarom, iemand noemt het weer, en de week erna heeft dinsdag weer een andere verklaring.', 'A cinema had few visitors on Tuesday. The manager asks why, someone blames the weather, and next week Tuesday gets another explanation.'),
+    work: L('Een bioscoop had op dinsdag weinig bezoekers. De chef vraagt waarom, en iemand noemt het weer. Een week later is het weer stil, en nu ligt het aan een voetbalwedstrijd.', 'A cinema had few visitors on Tuesday. The manager asks why, and someone blames the weather. A week later it is quiet again, and now it is because of a football match.'),
   },
 
   'perf.variation.fair.same': {
-    shape: 'blocks',
+    shape: 'unlike',
     own: true,
     name: L('Drie vragen voor je vergelijkt', 'Three questions before you compare'),
-    alt: L('Vergelijken splitst in drie vragen: dezelfde telling, dezelfde periode, hetzelfde soort werk.', 'Comparing splits into three questions: the same counting, the same period, the same kind of work.'),
-    draw: {
-      note: L('drie vragen', 'three questions'), top: L('Vergelijken', 'Comparing'),
-      points: [L('Telling', 'Counting'), L('Periode', 'Period'), L('Werk', 'Work')],
-      under: [L('op dezelfde manier', 'in the same way'), L('dezelfde periode', 'the same period'), L('hetzelfde soort werk', 'the same kind of work')],
-    },
+    alt: L('Drie paren die niet gelijk zijn: twee manieren van tellen, twee soorten weken en twee soorten werk.', 'Three pairs that are not equal: two ways of counting, two kinds of week and two kinds of work.'),
+    draw: { rows: [
+      { name: L('Dezelfde telling?', 'Counted the same way?'), pair: [L('alleen hele orders', 'whole orders only'), L('ook halve orders', 'part orders too')] },
+      { name: L('Dezelfde periode?', 'The same period?'), pair: [L('een vakantieweek', 'a holiday week'), L('een gewone week', 'a normal week')] },
+      { name: L('Hetzelfde soort werk?', 'The same kind of work?'), pair: [L('veel spoed', 'many urgent jobs'), L('weinig spoed', 'few urgent jobs')] },
+    ] },
     parts: [
-      P('Telling', 'Counting', 'Tellen ze op dezelfde manier, met dezelfde definitie?', 'Do they count in the same way, with the same definition?'),
-      P('Periode', 'Period', 'Gaat het om dezelfde tijd? Een vakantieweek naast een gewone week zegt weinig.', 'Is it the same time? A holiday week next to a normal week says little.'),
-      P('Werk', 'Work', 'Doen ze hetzelfde soort werk? Een team met veel spoed scoort anders.', 'Do they do the same kind of work? A team with many urgent jobs scores differently.'),
-      P('Eén keer nee', 'One no', 'Dan meet het verschil iets anders dan hoe goed een team werkt.', 'Then the gap measures something other than how well a team works.'),
+      P('Dezelfde telling?', 'Counted the same way?', 'Het ene team telt alleen hele orders mee, het andere ook halve orders.', 'One team counts whole orders only, the other counts part orders too.'),
+      P('Dezelfde periode?', 'The same period?', 'Het ene cijfer komt uit een vakantieweek, het andere uit een gewone week.', 'One figure comes from a holiday week, the other from a normal week.'),
+      P('Hetzelfde soort werk?', 'The same kind of work?', 'Het ene team krijgt veel spoed, het andere weinig spoed.', 'One team gets many urgent jobs, the other few urgent jobs.'),
+      P('Eén keer nee', 'One no', 'Dan zegt het verschil niet meer welk team beter werkt.', 'Then the gap no longer tells you which team works better.'),
     ],
-    work: L('Twee zwembaden vergelijken hun bezoekers: het ene over de zomer, het andere over de winter. Dat is niet dezelfde periode.', 'Two swimming pools compare their visitors: one over summer, the other over winter. That is not the same period.'),
+    work: L('Twee zwembaden vergelijken hun bezoekers. Het ene telde in de zomer, het andere in de winter. Het verschil zegt dan vooral iets over het seizoen.', 'Two swimming pools compare their visitors. One counted in summer, the other in winter. The gap then mostly tells you something about the season.'),
   },
 
   'perf.variation.regress.action': {
@@ -147,7 +152,7 @@ export default {
     name: L('Waarmee vergelijk je?', 'What do you compare with?'),
     alt: L('Maanden rond een gewoon niveau, dan de slechtste maand, dan een maand die terug is bij gewoon. Twee metingen geven verschillende winst.', 'Months around a usual level, then the worst month, then one back to usual. Two ways of measuring give different gains.'),
     draw: {
-      months: [72, 75, 70, 74, 73, 76, 71, 73, 60, 74],
+      months: [72, 78, 69, 75, 71, 77, 70, 72, 63, 74],
       usual: L('gewone niveau', 'usual level'),
       worst: L('slechtste maand', 'worst month'),
       after: L('na de actie', 'after the action'),
@@ -155,29 +160,34 @@ export default {
       fromUsual: L('Tegen het gewone niveau', 'Against the usual level'),
     },
     parts: [
-      P('Slechtste maand', 'Worst month', 'Tegen de slechtste maand lijkt bijna alles een verbetering. Dat bewijst niets.', 'Against the worst month almost anything looks like an improvement. That proves nothing.'),
-      P('Gewone niveau', 'Usual level', 'Waar het cijfer eerder rond bewoog. Tegen het gewone niveau vergelijk je eerlijk.', 'Where the number moved before. Against the usual level you compare fairly.'),
-      P('Na de actie', 'After the action', 'Ligt die maand rond het gewone niveau, dan is er nog niets bewezen.', 'If that month sits near the usual level, nothing has been shown yet.'),
+      P('Tegen de slechtste maand', 'Against the worst month', 'Zo lijkt bijna elke volgende maand een grote stap vooruit. Dat bewijst dus niets.', 'Seen this way, almost any next month looks like a big step forward. So it proves nothing.'),
+      P('Tegen het gewone niveau', 'Against the usual level', 'Rond deze lijn bewoog het cijfer in de maanden ervoor. Zo zie je of er iets is bijgekomen.', 'The number moved around this line in the months before. Now you see whether anything was gained.'),
+      P('Na de actie', 'After the action', 'Deze maand ligt weer rond het gewone niveau. Of de actie hielp, weet je dus nog niet.', 'This month is back near the usual level. So you do not know yet whether the action helped.'),
     ],
-    work: L('Een sportschool had in januari haar stilste maand en begon een welkomstactie. Februari was weer gewoon. Tegen januari lijkt de actie geweldig.', 'A gym had its quietest month in January and started a welcome offer. February was ordinary again. Against January the offer looks great.'),
+    work: L('Een sportschool had in januari haar stilste maand en begon toen een welkomstactie. In februari kwamen er weer net zoveel mensen als anders. De eigenaar denkt dat de actie werkt.', 'A gym had its quietest month in January and then started a welcome offer. In February as many people came as usual. The owner thinks the offer works.'),
   },
 
   'perf.variation.regress.checks': {
-    shape: 'blocks',
+    shape: 'bothback',
     own: true,
     name: L('Drie controles na een actie', 'Three checks after an action'),
-    alt: L('Een actie splitst in drie controles: vergelijken met het gewone niveau, een team zonder actie en wachten.', 'An action splits into three checks: compare with the usual level, a team without the action, and waiting.'),
+    alt: L('Twee teams met een slechte maand. Eén krijgt een actie, het andere niet, en beide komen terug op hun gewone niveau.', 'Two teams with a bad month. One gets an action, the other does not, and both come back to their usual level.'),
     draw: {
-      note: L('drie controles', 'three checks'), top: L('Actie', 'Action'),
-      points: [L('Niveau', 'Level'), L('Team', 'Team'), L('Wachten', 'Wait')],
-      under: [L('gewone niveau', 'usual level'), L('waar niets gedaan is', 'nothing was done'), L('hoger blijft', 'stays higher')],
+      acted: [85, 90, 80, 88, 82, 87, 74, 84, 88, 83, 86],
+      left: [84, 80, 89, 83, 88, 85, 75, 85, 82, 87, 84],
+      worst: 6,
+      actedName: L('Met actie', 'With the action'),
+      leftName: L('Zonder actie', 'Without the action'),
+      action: L('actie', 'action'),
+      usual: L('gewone niveau', 'usual level'),
+      wait: L('wachten', 'wait'),
     },
     parts: [
-      P('Niveau', 'Level', 'Vergelijk met het gewone niveau over meer weken of maanden, niet met de slechtste.', 'Compare with the usual level over more weeks or months, not with the worst one.'),
-      P('Team', 'Team', 'Kijk naar een team waar niets is gedaan, liefst ook na een slechte maand.', 'Look at a team where nothing was done, preferably after a bad month too.'),
-      P('Wachten', 'Wait', 'Kijk of het hoger blijft. Eén goede maand zegt weinig.', 'See whether it stays higher. One good month says little.'),
+      P('Het gewone niveau', 'The usual level', 'Vergelijk met de streepjeslijn, het gewone niveau over meer maanden, en niet met de slechtste maand.', 'Compare with the dashed line, the usual level over several months, and not with the worst month.'),
+      P('Zonder actie', 'Without the action', 'Met actie herstelt een team, maar zonder actie ook. Het komt dus niet per se door de actie.', 'With the action a team recovers, but without it too. So the action is not necessarily the cause.'),
+      P('Wachten', 'Wait', 'Eén goede maand zegt weinig. Pas na een tijd wachten zie je of het cijfer hoger blijft.', 'One good month says little. You have to wait to see whether the number stays higher.'),
     ],
-    work: L('Een museum hing na een stille maand een nieuwe poster op en verkocht meer kaartjes. Een museum zonder poster zag dezelfde stijging.', 'After a quiet month a museum put up a new poster and sold more tickets. A museum without one saw the same rise.'),
+    work: L('Een museum hing na een stille maand een nieuwe poster op en verkocht daarna meer kaartjes. Een museum in een andere stad deed niets en verkocht ook weer meer.', 'After a quiet month a museum put up a new poster and then sold more tickets. A museum in another town did nothing and also sold more again.'),
   },
 
   'perf.variation.smallcounts.count': {
@@ -186,6 +196,7 @@ export default {
     name: L('Perioden samennemen', 'Pooling periods'),
     alt: L('Drie maanden met hun aantallen, eerst opgeteld en dan gedeeld. Het gemiddelde van de percentages geeft een heel ander getal.', 'Three months with their counts, added up and then divided. The average of the percentages gives a very different number.'),
     draw: {
+      what: L('Te laat', 'Late'),
       months: [L('Januari', 'January'), L('Februari', 'February'), L('Maart', 'March')],
       counts: [[1, 2], [1, 8], [2, 30]],
       no: L('niet', 'not'),
@@ -193,11 +204,11 @@ export default {
       wrong: L('het gemiddelde van de percentages', 'the average of the percentages'),
     },
     parts: [
-      P('Aantal erbij', 'Show the count', 'Zet het aantal naast het percentage, zoals 3 van 5. Dan ziet de lezer wat het draagt.', 'Put the count next to the percentage, such as 3 of 5. Readers see what it carries.'),
-      P('Samennemen', 'Pooling', 'Eerst alles optellen, dan delen: alle gevallen en alle te late gevallen.', 'First add everything, then divide: all cases and all late ones.'),
-      P('Niet middelen', 'Do not average', 'Het gemiddelde van de percentages laat een maand met weinig gevallen te zwaar meetellen.', 'The average of the percentages lets a month with few cases weigh too heavily.'),
+      P('Aantal erbij', 'Show the count', 'In januari was de helft te laat, maar het ging om maar twee orders. Zet dat aantal erbij.', 'In January half were late, but there were only two orders. Show that count too.'),
+      P('Samennemen', 'Pooling', 'Eerst alles optellen, dan delen. Van de 40 orders waren er 4 te laat, dus 10 procent.', 'So first add everything, then divide. Of the 40 orders 4 were late, which is 10 percent.'),
+      P('Waarom niet middelen', 'Why not average', 'In het gemiddelde van de percentages telt januari even zwaar als maart, met vijftien keer zoveel orders.', 'In the average of the percentages January counts as much as March, which had fifteen times the orders.'),
     ],
-    work: L('Een fietsverhuur telt januari, februari en maart. Eén klacht bij twee ritten is de helft, maar over veertig ritten valt dat weg.', 'A bike rental counts January, February and March. One complaint in two rides is half, but over forty rides it fades.'),
+    work: L('Een fietsverhuur had in januari en februari samen maar twee ritten, en over één daarvan kwam een klacht. Dat is de helft, maar bij zo weinig ritten zegt dat percentage bijna niets.', 'A bike rental had only two rides in January and February together, and one of them brought a complaint. That is half, but with so few rides the percentage says almost nothing.'),
   },
 
   'perf.variation.smallcounts.group': {
@@ -212,48 +223,32 @@ export default {
       groups: [L('duidelijk beter', 'clearly better'), L('gewoon', 'ordinary'), L('duidelijk slechter', 'clearly worse')],
     },
     parts: [
-      P('Ranglijst', 'Ranking', 'Geeft plek 1 tot 6, ook als het verschil toeval is.', 'Gives places 1 to 6, even when the gap is chance.'),
-      P('Groepen', 'Groups', 'Alleen wie duidelijk afwijkt, staat apart. De meeste zijn gewoon.', 'Only the ones that clearly differ stand apart. Most are ordinary.'),
-      P('Duidelijk', 'Clearly', 'Wat duidelijk is, bepaal je met grenzen voor het aantal orders.', 'Limits for the number of orders decide what clearly means.'),
-      P('Te weinig', 'Too few', 'Heeft een vestiging te weinig orders, zeg dat dan in plaats van haar in te delen.', 'If a site has too few orders, say so instead of placing it.'),
+      P('Ranglijst', 'Ranking', 'Vestiging B staat boven C. Dat lijkt beter, maar het verschil kan toeval zijn.', 'Site B is placed above C. That looks better, but the gap can be chance.'),
+      P('Groepen', 'Groups', 'B, C, D en E doen het allemaal gewoon. Alleen A en F wijken duidelijk af.', 'B, C, D and E are all ordinary. Only A and F clearly stand out.'),
+      P('Wanneer is het duidelijk?', 'When is it clear?', 'Dat lees je af aan grenzen, die een analist voor elke vestiging berekent.', 'Limits show you that. An analyst works them out for each site.'),
+      P('Te weinig orders', 'Too few orders', 'Soms is het aantal orders te klein om iets over een vestiging te zeggen. Zeg dat dan ook.', 'Sometimes a site has too few orders to say anything about it. Then say exactly that.'),
     ],
-    work: L('Bij zes filialen van een bibliotheek ligt één duidelijk boven zijn grens en één eronder. De andere vier zijn gewoon, welke plek ze ook hebben.', 'Of six library branches one lies clearly above its limit and one below. The other four are ordinary, whatever their place.'),
+    work: L('Een bibliotheek heeft zes filialen. Filiaal vier wil weten waarom het lager staat dan filiaal drie. Het eerlijke antwoord is dat ze allebei gewoon zijn.', 'A library has six branches. Branch four wants to know why it is placed below branch three. The honest answer is that both are ordinary.'),
   },
 
   'perf.variation.react.three': {
-    shape: 'blocks',
+    shape: 'redroute',
     own: true,
     name: L('Drie reacties op een cijfer', 'Three reactions to a number'),
-    alt: L('Een cijfer op tafel splitst in drie: ingrijpen, uitzoeken en bewust laten, elk met wanneer het past.', 'A number on the table splits into three: act, look further and leave it, each with when it fits.'),
+    alt: L('Twee vragen onder elkaar. Weet je wat er mis is: ingrijpen. Lijkt er iets te zijn: uitzoeken. Twee keer nee: bewust laten.', 'Two questions down. You know what is wrong: act. Something seems to be there: look further. Twice no: leave it on purpose.'),
     draw: {
-      note: L('drie dingen', 'three things'), top: L('Een cijfer', 'A number'),
-      points: [L('Ingrijpen', 'Act'), L('Uitzoeken', 'Look further'), L('Laten', 'Leave it')],
-      under: [L('je weet wat er mis is', 'you know what is wrong'), L('je weet niet wat', 'you do not know what'), L('niets bijzonders', 'nothing unusual')],
+      start: L('Een cijfer', 'A number'),
+      asks: [L('Weet je wat er mis is', 'Do you know what is wrong'), L('Lijkt er iets te zijn', 'Does something seem to be there')],
+      does: [L('Ingrijpen', 'Act'), L('Uitzoeken', 'Look further')],
+      end: L('Bewust laten', 'Leave it on purpose'),
     },
     parts: [
-      P('Ingrijpen', 'Act', 'Je verandert nu iets in het werk. Dat past als je weet wat er mis is.', 'You change something in the work now. That fits when you know what is wrong.'),
-      P('Uitzoeken', 'Look further', 'Je vraagt eerst wat er speelt, met een naam en een datum.', 'You first ask what is going on, with a name and a date.'),
-      P('Bewust laten', 'Leave it on purpose', 'Je verandert niets, omdat er niets bijzonders is en het niveau goed genoeg is.', 'You change nothing, because nothing is unusual and the level is good enough.'),
-      P('Ernstig geval', 'Serious case', 'Een veiligheidsincident zoek je altijd uit, rood of niet.', 'A safety incident is always looked into, red or not.'),
+      P('Ingrijpen', 'Act', 'Weet je wat er mis is, en ook wat helpt? Dan verander je nu iets in het werk.', 'Do you know what is wrong, and what helps? Then you change something in the work now.'),
+      P('Uitzoeken', 'Look further', 'Lijkt er iets te zijn, maar weet je niet wat? Spreek af wie het nagaat, en wanneer.', 'Does something seem to be there, but you do not know what? Agree who will check, and when.'),
+      P('Bewust laten', 'Leave it on purpose', 'Zie je niets bijzonders en is het niveau goed genoeg, dan verander je niets.', 'If you see nothing unusual and the level is good enough, you change nothing.'),
+      P('Ernstig geval', 'Serious case', 'Een veiligheidsincident zoek je altijd uit, wat het cijfer ook zegt.', 'You always look into a safety incident, whatever the number says.'),
     ],
-    work: L('Een kapsalon had drie boekingen minder dan vorige week, iets wat vaker voorkomt. De eigenaar verandert niets en zegt wanneer ze weer kijkt.', 'A hair salon had three bookings fewer than last week, as happens often. The owner changes nothing and says when she will look again.'),
-  },
-
-  'perf.variation.react.leave': {
-    shape: 'noted',
-    own: true,
-    name: L('Laten, maar zeg het', 'Leave it, but say so'),
-    alt: L('Vier regels onder “Zeg vier dingen”: wat je ziet, dat je niets verandert, wanneer je weer kijkt en wat reden tot uitzoeken is.', 'Four lines under “Say four things”: what you see, no change, when you look again and what would make you look.'),
-    draw: {
-      head: L('Zeg vier dingen', 'Say four things'),
-      rows: [L('Wat je ziet', 'What you see'), L('Dat je niets verandert', 'That you are changing nothing'), L('Wanneer je weer kijkt', 'When you will look again'), L('Wat voor jou reden is om het toch uit te zoeken', 'What would still make you look into it')],
-    },
-    parts: [
-      P('Hardop', 'Aloud', 'Een uitgesproken keuze kan iemand tegenspreken of aanvullen.', 'A choice said aloud can be challenged or added to.'),
-      P('Zonder woord', 'Saying nothing', 'Dan denkt de een dat het geregeld is, de ander dat het niemand kan schelen.', 'Then one person thinks it is arranged, another that nobody cares.'),
-      P('Te lang niet goed', 'Poor for long', 'Is het al lang niet goed genoeg, laat het dan niet: dat hoort in een verbeterproject.', 'If it has been poor for long, do not leave it: it belongs in an improvement project.'),
-    ],
-    work: L('“Deze week 31 nieuwe leden, meestal 25 tot 40. We veranderen niets. Vrijdag kijk ik weer. Onder de 25 zoek ik het uit.”', '“31 new members this week, usually 25 to 40. We change nothing. I will look again on Friday. Below 25 I will look into it.”'),
+    work: L('Een kapsalon had deze week drie boekingen minder dan vorige week, en dat gebeurt vaker. De eigenaar verandert niets en zegt wanneer ze weer kijkt.', 'A hair salon had three bookings fewer this week than last week, and that happens often. The owner changes nothing and says when she will look again.'),
   },
 
   'perf.variation.nextdata.wait': {
@@ -262,70 +257,77 @@ export default {
     name: L('Wachten of nu kiezen', 'Wait or choose now'),
     alt: L('Een weegschaal: links de prijs van wachten, rechts de prijs van een verkeerde keuze, elk met wat erbij hoort.', 'A pair of scales: on the left the price of waiting, on the right the price of a wrong choice, each with what belongs to it.'),
     draw: {
-      weigh: L('naast elkaar', 'side by side'),
-      waitName: L('Wachten', 'Waiting'),
-      wrongName: L('Fout kiezen', 'Choosing wrong'),
-      wait: [L('te late orders', 'late orders'), L('aanbod dat vervalt', 'an offer that lapses'), L('het werk voor het cijfer', 'the work of making the number')],
-      wrong: [L('wat het kost', 'what it costs'), L('lastig terug te draaien', 'hard to undo')],
+      weigh: L('Wat weegt zwaarder?', 'Which weighs more?'),
+      waitName: L('Prijs van wachten', 'Price of waiting'),
+      wrongName: L('Prijs van een verkeerde keuze', 'Price of a wrong choice'),
+      wait: [L('wat er intussen misgaat', 'what goes wrong meanwhile'), L('het werk voor het cijfer', 'the work of making the number')],
+      wrong: [L('de schade', 'the damage'), L('het terugdraaien', 'undoing it')],
       note: L('Is de keuze klein en makkelijk terug te draaien, dan is nu beslissen vaak beter.', 'If the choice is small and easy to undo, deciding now is often better.'),
     },
     parts: [
-      P('Wachten', 'Waiting', 'Is niet gratis: intussen loopt er iets door, en het cijfer kost werk.', 'Is not free: something goes on meanwhile, and the number takes work.'),
-      P('Fout kiezen', 'Choosing wrong', 'Wat het kost als de keuze verkeerd uitvalt, zeker als die lastig terug te draaien is.', 'What it costs if the choice turns out wrong, above all if it is hard to undo.'),
-      P('Besluit', 'Decide', 'Zet ze naast elkaar. Kost wachten minder dan fout kiezen, vraag dan het cijfer.', 'Put them side by side. If waiting costs less than choosing wrong, ask for the number.'),
+      P('Prijs van wachten', 'Price of waiting', 'Hierbij tel je wat er intussen misgaat, en ook het werk voor het cijfer.', 'Here you count what goes wrong meanwhile, and also the work of making the number.'),
+      P('Prijs van een verkeerde keuze', 'Price of a wrong choice', 'Hierbij tel je de schade als het anders uitpakt, en de moeite die het terugdraaien kost.', 'Here you count the damage if it turns out badly, and the trouble of undoing it.'),
+      P('Wat weegt zwaarder?', 'Which weighs more?', 'Is wachten goedkoper dan een verkeerde keuze, vraag dan het cijfer. Beslis anders nu.', 'If waiting is cheaper than a wrong choice, ask for the number. Otherwise decide now.'),
     ],
-    work: L('Welke bekers koopt een kantine? Klein en terug te draaien: nu kiezen en na een maand kijken.', 'Which cups should a canteen buy? Small and easy to undo: choose now and look again after a month.'),
+    work: L('Een kantine twijfelt tussen twee soorten bekers. Een verkeerde keuze kost weinig en is volgende maand hersteld. De beheerder bestelt ze dus vandaag.', 'A canteen cannot decide between two kinds of cups. A wrong choice costs little and can be put right next month. So the manager orders them today.'),
   },
 
   'perf.variation.nextdata.rule': {
-    shape: 'noted',
+    shape: 'ifthen',
     own: true,
     name: L('De als-danregel', 'The if-then rule'),
-    alt: L('Vier regels onder “Als-danregel”: wat eruit komt, wie levert, ertussenin en te laat.', 'Four lines under “If-then rule”: what comes out, who delivers, in between and late.'),
+    alt: L('Een regel over een wasmachine: bij elke uitkomst van de telling staat wat er gebeurt, ook als de telling er niet op tijd is.', 'A rule about a washing machine: beside every result of the count stands what will happen, also when the count is late.'),
     draw: {
-      head: L('Als-danregel', 'If-then rule'),
-      rows: [L('Komt er dit uit, dan doen we dat', 'If this comes out, we do that'), L('Wie het cijfer levert, wanneer', 'Who delivers the number, when'), L('Wat je doet als het er tussenin valt', 'What you do if it falls in between'), L('En als het niet op tijd is', 'And if it is late')],
+      ask: L('Hoe vaak gaat de wasmachine stuk?', 'How often does the washer break?'),
+      who: L('Fleur telt tot 1 april', 'Fleur counts until 1 April'),
+      rows: [
+        { when: L('drie keer of vaker', 'three times or more'), then: L('een nieuwe kopen', 'buy a new one') },
+        { when: L('twee keer', 'twice'), then: L('repareren', 'repair it') },
+        { when: L('anders', 'otherwise'), then: L('niets doen', 'do nothing') },
+        { when: L('geen telling', 'no count'), then: L('toch kiezen', 'choose anyway') },
+      ],
     },
     parts: [
-      P('Vooraf', 'Beforehand', 'Schrijf de regel op voor het cijfer er is, als niemand nog iets te verdedigen heeft.', 'Write the rule before the number arrives, while nobody has anything to defend yet.'),
-      P('Als en dan', 'If and then', 'De uitkomst wijst de keuze aan.', 'The answer points to the choice.'),
-      P('Noodplan', 'Fallback', 'En als het niet op tijd is? Spreek ook dat vooraf af.', 'And if it is late? Agree that beforehand too.'),
+      P('Vooraf', 'Beforehand', 'Schrijf de regel op voor het cijfer er is. Dan hoeft niemand zijn keuze nog te verdedigen.', 'Write the rule before the number arrives. At that point nobody has a choice to defend yet.'),
+      P('Elke uitkomst', 'Every outcome', 'Ze gaan een nieuwe kopen bij drie keer of vaker, repareren bij twee keer en anders niets doen.', 'They buy a new one after three times or more, repair it after twice, and otherwise do nothing.'),
+      P('Wie en wanneer', 'Who and when', 'Fleur telt tot 1 april. Is er dan geen telling, dan moet het huis toch kiezen.', 'Fleur counts until 1 April. If there is no count by then, the house has to choose anyway.'),
     ],
-    work: L('“Gaat de wasmachine dit kwartaal drie keer of vaker stuk, dan een nieuwe.” Fleur telt en meldt het op 1 april.', '“If the washing machine breaks down three times or more this quarter, we buy a new one.” Fleur counts and reports on 1 April.'),
+    work: L('Hoe vaak gaat de wasmachine stuk? Een studentenhuis hangt in januari de regel erbij op. In maart is hij al drie keer stuk, en niemand hoeft meer te overleggen.', 'How often does the washer break? In January a student house puts the rule up beside it. By March it has broken three times, and nobody needs to discuss it.'),
   },
 
   'perf.variation.threshold.who': {
-    shape: 'noted',
+    shape: 'lineplan',
     own: true,
     name: L('Een lijn met een afspraak', 'A line with an agreement'),
-    alt: L('Vier regels onder “De actiegrens”: wie kijkt, wat hij eerst doet, voor wanneer en aan wie hij meldt.', 'Four lines under “The action line”: who looks, what they do first, by when and who they report to.'),
+    alt: L('Een grafiek waarin de laatste week onder de actiegrens zakt. Een pijl loopt van die week naar vier afspraken.', 'A chart in which the last week drops below the action line. An arrow runs from that week to four agreements.'),
     draw: {
-      head: L('De actiegrens', 'The action line'),
+      values: [90, 93, 89, 92, 94, 90, 91, 93, 89, 92, 90, 86],
+      line: 88,
+      name: L('actiegrens', 'action line'),
       rows: [L('Wie kijkt', 'Who looks'), L('Wat hij eerst doet', 'What they do first'), L('Voor wanneer', 'By when'), L('Aan wie hij het meldt', 'Who they report to')],
     },
     parts: [
-      P('Naam en stap', 'Name and step', 'Zonder naam en eerste stap overlegt het team pas bij het alarm wie aan zet is.', 'Without a name and a first step the team only works out who acts when the alarm sounds.'),
-      P('Vroege lijn', 'Early line', 'Houd de eerste stap klein, zoals de telling controleren, want veel alarmen zijn ruis.', 'Keep the first step small, such as checking the count, since many alarms are noise.'),
-      P('Niet over de lijn', 'Not crossed', 'Je vraagt nog steeds of er een signaal is.', 'You still ask whether there is a signal.'),
+      P('De afspraak', 'The agreement', 'Zakt een week onder de lijn, dan ligt al vast wie wat doet. Niemand hoeft nog te overleggen.', 'When a week drops below the line, everyone already knows who does what. Nobody has to discuss it.'),
+      P('Een vroege lijn', 'An early line', 'Deze lijn ligt dicht bij het gemiddelde. Veel alarmen zijn dan ruis, dus houd de eerste stap klein.', 'This line is close to the average. Many alarms are then noise, so keep the first step small.'),
+      P('Boven de lijn', 'Above the line', 'Ook dan kan er iets veranderd zijn. Vraag dus nog steeds of er een signaal is.', 'Something may have changed even then. So you still ask whether there is a signal.'),
     ],
-    work: L('Lege schappen in een winkel: Noor kijkt, telt eerst na, voor dinsdag, en meldt het aan de filiaalleider.', 'Empty shelves in a shop: Noor looks, counts first, by Tuesday, and reports to the branch manager.'),
+    work: L('In een winkel zijn te veel schappen leeg. Noor telt ze eerst na. Voor dinsdag vertelt ze de filiaalleider wat ze heeft gezien.', 'Too many shelves in a shop are empty. Noor first counts them again. By Tuesday she tells the branch manager what she has seen.'),
   },
 
   'perf.variation.pressure.lookback': {
-    shape: 'steps',
+    shape: 'jumpback',
     own: true,
     name: L('Eerlijk terugkijken', 'Looking back fairly'),
-    alt: L('Drie stappen omlaag: eerst wat toen bekend was, dan pas de afloop, dan de afspraak voor de volgende keer.', 'Three steps down: first what was known then, only then the outcome, then the agreement for next time.'),
-    draw: { steps: [
-      { label: L('Toen', 'Then'), ask: L('Wat wist men toen, wat was er afgesproken?', 'What was known then, what had been agreed?') },
-      { label: L('Afloop', 'Outcome'), ask: L('Pas daarna de afloop', 'Only then the outcome') },
-      { label: L('Volgende keer', 'Next time'), ask: L('Moet de lijn of de afspraak anders voor de volgende keer?', 'Should the line or the agreement change for next time?') },
-    ] },
+    alt: L('Een tijdlijn. Vanaf nu springt de eerste pijl over de afloop heen naar toen. De tweede gaat naar de afloop, de derde vooruit.', 'A timeline. From now, the first arrow jumps over the outcome back to then. The second goes to the outcome, the third ahead.'),
+    draw: {
+      points: [L('Toen', 'Then'), L('Afloop', 'Outcome'), L('Nu', 'Now'), L('Volgende keer', 'Next time')],
+      asks: [L('Welke keuzes waren er?', 'Which choices were there?'), L('Hoe liep het af?', 'How did it turn out?'), L('Moet de afspraak anders?', 'Should the agreement change?')],
+    },
     parts: [
-      P('Toen', 'Then', 'Wat wist men toen, wat was er afgesproken? Pak daarvoor de notitie van toen.', 'What was known then, what had been agreed? Take the note from then.'),
-      P('Afloop', 'Outcome', 'Die komt pas daarna, zodat hij niet herschrijft wat redelijk was.', 'It comes only afterwards, so it cannot rewrite what was reasonable.'),
-      P('Volgende keer', 'Next time', 'Pas de lijn of de afspraak aan als daar reden voor is.', 'Change the line or the agreement if there is reason to.'),
+      P('Van nu eerst naar toen', 'From now first to then', 'Welke keuzes waren er? Kijk ook wat men wist en wat er was afgesproken.', 'Which choices were there? Also see what people knew and what had been agreed.'),
+      P('Dan de afloop', 'Then the outcome', 'Hoe liep het af? Begin je hiermee, dan lijkt de keuze van toen al snel goed of fout.', 'How did it turn out? If you start here, the choice soon looks good or bad.'),
+      P('Dan de volgende keer', 'Then next time', 'Moet de afspraak anders? Soms was de keuze goed en was het gewoon pech.', 'Should the agreement change? Sometimes the choice was good and it was just bad luck.'),
     ],
-    work: L('Een huisartsenpost roosterde om een verwachte griepgolf een extra assistent in. De golf bleef uit. Eerst: wat wist men toen?', 'A doctors’ post rostered an extra assistant for an expected flu wave. It never came. First: what did they know then?'),
+    work: L('Een huisartsenpost verwachtte griep en zette een extra assistent in. Bijna niemand werd ziek. Of dat rooster goed was, zie je aan de verwachting van toen, niet aan de lege wachtkamer.', 'A doctors’ post expected flu and put an extra assistant on duty. Hardly anyone fell ill. To judge that schedule, look at the forecast of the time, not at the empty waiting room.'),
   },
 };

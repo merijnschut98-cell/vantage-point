@@ -450,18 +450,21 @@ All text is L(nl, en). Each drawing follows from its data and refuses data that 
 
 ## Data of the shapes in `modelvariation.js`
 
-`L` is a pair `{ nl, en }`. Averages, medians, limits, moving ranges and sums are worked out by the shape; a shape refuses numbers that would not show its point.
+`L` is a pair `{ nl, en }`. Averages, medians, limits, moving ranges and sums are worked out by the shape. A line that has to look calm is refused when it holds a signal by the rules of the module (a point outside the limits, a jump above the range limit, eight in a row on one side of the average), and a line that has to show a signal is refused without one.
 
 | Shape | Picture | Data | Card |
 |---|---|---|---|
-| `hiss` | Two strips on one scale: noise only, and noise with a lasting change | `panels` (2 of { `label` L, `values` at least 12 }), `from` (where the change begins) | `perf.variation.normal.words` |
-| `middles` | The same weeks with average and limits, and with the median only | `values` (at least 12, mean and median apart, all inside the limits); `limitName`, `runName`, `average`, `median`, `limits` L | `perf.variation.readchart.rules` |
+| `hiss` | Two strips on one scale: noise only, and noise with a lasting change | `panels` (2 of { `label` L, `values` at least 12 }), `from` (where the change begins, eight or more left) | `perf.variation.normal.words` |
+| `middles` | The same weeks with average and limits, and with the median only | `values` (at least 12, mean and median apart, no signal); `limitName`, `runName`, `average`, `median`, `limits` L | `perf.variation.readchart.rules` |
 | `xmr` | Values with natural process limits, below them the moving ranges with their upper limit | `values` (at least 10, all inside the limits, one jump above the range limit); `x`, `natural`, `jumps`, `upper` L | `perf.variation.signals.limits` |
-| `redroute` | Three questions down, the action beside each yes, the end after three noes | `start`, `asks` (3 L, without "?"), `does` (3 L), `yes`, `no`, `end` L | `perf.variation.signals.redweek` |
-| `newlimits` | A step up, old limits before it and new ones after | `before` (at least 10), `after` (at least 8, above the old upper limit); `change`, `old`, `fresh` L | `perf.variation.signals.redraw` |
-| `baselines` | Months, the worst one, the one after; the gain from the worst and from the usual level | `months` (at least 8, the last but one the worst); `usual`, `worst`, `after`, `fromWorst`, `fromUsual` L | `perf.variation.regress.action` |
-| `addup` | Three months of late against all, added then divided, and the average of percentages | `months` (3 L), `counts` (3 of [late, all]); `no`, `add`, `wrong` L | `perf.variation.smallcounts.count` |
+| `redroute` | Two or three questions down, the action beside each yes, the end after every no | `start`, `asks` (2 or 3 L, without "?"), `does` (as many L), `end` L; yes and no are written by the shape | `perf.variation.signals.redweek`, `perf.variation.react.three` |
+| `newlimits` | A step up, old limits before it and new ones after | `before` and `after` (at least 12 each, `after` above the old upper limit); `change`, `old`, `fresh` L | `perf.variation.signals.redraw` |
+| `unlike` | Three questions, each with a pair that is not equal | `rows` (3 of { `name` L, `pair` 2 L }) | `perf.variation.fair.same` |
+| `baselines` | Months, the worst one, the one after; the gain from the worst and from the usual level | `months` (at least 8, the last but one the worst, by chance); `usual`, `worst`, `after`, `fromWorst`, `fromUsual` L | `perf.variation.regress.action` |
+| `bothback` | Two teams with the same bad month, one gets an action, both come back | `acted`, `left` (at least 9 months each), `worst` (place from 0); `actedName`, `leftName`, `action`, `usual`, `wait` L | `perf.variation.regress.checks` |
+| `addup` | Three months of late against all, added then divided, and the average of percentages | `what` L, `months` (3 L), `counts` (3 of [late, all]); `no`, `add`, `wrong` L | `perf.variation.smallcounts.count` |
 | `rankgroups` | A ranking of six beside three groups | `sites` (6 short names); `ranking`, `grouped` L; `groups` (3 L: better, ordinary, worse) | `perf.variation.smallcounts.group` |
-| `noted` | A head and four numbered lines to write down | `head` L, `rows` (4 L) | `perf.variation.react.leave` |
-| `costscales` | A pair of scales: costs of waiting against costs of a wrong choice | `weigh`, `waitName`, `wrongName` L; `wait` (3 L), `wrong` (2 or 3 L); `note` L | `perf.variation.nextdata.wait` |
-
+| `costscales` | A pair of scales: costs of waiting against costs of a wrong choice | `weigh`, `waitName`, `wrongName` L; `wait`, `wrong` (2 or 3 L each); `note` L | `perf.variation.nextdata.wait` |
+| `ifthen` | What is counted and by whom, beside every outcome what will be done | `ask`, `who` L; `rows` (3 or 4 of { `when`, `then` L }) | `perf.variation.nextdata.rule` |
+| `lineplan` | A chart whose last week crosses the action line, an arrow to four agreements | `values` (at least 10), `line` (between the lower limit and the average, only the last week under it); `name` L, `rows` (4 L) | `perf.variation.threshold.who` |
+| `jumpback` | A timeline; from now an arrow over the outcome to then, one to the outcome, one ahead | `points` (4 L: then, outcome, now, next), `asks` (3 L) | `perf.variation.pressure.lookback` |
