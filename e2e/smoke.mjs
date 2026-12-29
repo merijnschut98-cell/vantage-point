@@ -346,6 +346,17 @@ await step('home renders', async () => { await openPage(); await page.locator('.
 
 // Exactly one filled button in view on a screen (the one next thing).
 const SPEAK_TALL = 2.6; // screens of 390x844 with every drill group closed (as before the module cards, 24 Dec)
+// The card on top of a lesson's deck: the only one that can be tapped.
+const TOP = '.screen.lesson .reel-card:not([aria-hidden])';
+// What it is: 'done', 'guess', 'question', 'back' (of a question or a guess), 'turn' (a faded example) or 'read'.
+const topIs = (pg) => pg.evaluate((sel) => {
+  const c = document.querySelector(sel);
+  if (c.classList.contains('reel-done')) return 'done';
+  if (c.querySelector('.fc-turn')) return 'turn';
+  if (c.classList.contains('pre-card')) return c.querySelector('.fc-front') ? 'guess' : 'back';
+  if (c.querySelector('.fc-front .quiz-q')) return 'question';
+  return c.querySelector('.fc-back') ? 'back' : 'read';
+}, TOP);
 const onePrimary = async (pg, where, scope = '') => {
   const n = await pg.locator(`${scope} .btn-primary:visible`).count();
   if (n !== 1) throw new Error(`${where}: ${n} visible .btn-primary, expected 1`);
@@ -852,7 +863,6 @@ async function dueNext(pg) {
   await pg.locator('.screen.due .deck-top .reel-next').click();
 }
 // ---- a lesson on its deck of cards (ui/lesson.js) ----
-const TOP = '.screen.lesson .reel-card:not([aria-hidden])';
 // From the trail (a lesson with micro lessons) and past a level opener to the first card.
 async function openDeck(pg) {
   await pg.locator(`.lesson .trail-go, ${TOP}`).first().waitFor();
@@ -865,15 +875,6 @@ async function nextCard(pg) {
   await pg.locator(`${TOP} .reel-next`).click();
   await cardStill(pg);
 }
-// What lies on top: 'done', 'guess', 'question', 'back' (of a question or a guess), 'turn' (a faded example) or 'read'.
-const topIs = (pg) => pg.evaluate((sel) => {
-  const c = document.querySelector(sel);
-  if (c.classList.contains('reel-done')) return 'done';
-  if (c.querySelector('.fc-turn')) return 'turn';
-  if (c.classList.contains('pre-card')) return c.querySelector('.fc-front') ? 'guess' : 'back';
-  if (c.querySelector('.fc-front .quiz-q')) return 'question';
-  return c.querySelector('.fc-back') ? 'back' : 'read';
-}, TOP);
 // The guess at the start: the first option, or 1. The card turns to his guess.
 async function giveGuess(pg) {
   const num = pg.locator(`${TOP} .quiz-num`);
@@ -1450,9 +1451,11 @@ await step('films: the film is the watch step of its own micro lesson, plays the
   const said = await p.evaluate(() => window.__spoken[0]);
   if (!/^Een CNC-draaibank van dichtbij\./.test(said)) throw new Error(`fallback narration: ${said}`);
   await shotF('119-lesson-film-fallback');
-  // leaving the step closes the frame
-  await p.locator('.lesson > .film-next').click();
-  if (await p.locator('.film-frame').count()) throw new Error('film frame left open on the next step');
+  // on the next card the film is silent: nothing more is read out
+  await nextCard(p);
+  const saidNow = await p.evaluate(() => window.__spoken.length);
+  await p.waitForTimeout(1500);
+  if (await p.evaluate(() => window.__spoken.length) !== saidNow) throw new Error('the film talks on under the next card');
   // no film page either: the lesson's own text, so he is never stuck
   await cf.route(/films\/eng\.machining\.cutting\.html/, (r) => r.fulfill({ status: 404, body: '' }));
   await open();
@@ -3301,7 +3304,7 @@ await step('use it this week: plan at lesson end, check back two days later', as
   st = await p.evaluate(() => JSON.parse(localStorage.getItem('spraakwater:v1')));
   const plan = st.courses.eng.plans[0];
   if (!plan.outcome || plan.outcome.used !== 'partly' || plan.outcome.note !== 'Gevraagd, bleek bruto tijd.') throw new Error(`outcome: ${JSON.stringify(plan.outcome)}`);
-  if (st.xp !== 20) throw new Error(`the check-back gave XP: ${st.xp}`);
+  if (st.xp !== xpDone) throw new Error(`the check-back gave XP: ${st.xp}, was ${xpDone}`);
   await p.evaluate(() => window.__app.setSubject('eng'));
   await p.locator('.course-today').waitFor();
   if ((await p.locator('.course-today').innerText()).includes('Je wilde dit gebruiken')) throw new Error('Today is still the plan');
@@ -3940,6 +3943,9 @@ await step('level openers: the card before the first lesson at a level, once; "W
   const { c, p, shotP } = await topicContext(seed);
   const seenLevels = () => p.evaluate(() => (JSON.parse(localStorage.getItem('spraakwater:v1')).courses.eng.seenLevels || []));
   const text = (lang, level) => p.evaluate(async ([l, n]) => (await import('./src/content/courses/openers.eng.js')).default['eng.machining/turning'][n][l], [lang, level]);
+  // The trail comes first; the opener is the first card of the deck behind it. The cross goes from a card to the trail, then out.
+  const start = async (pg = p) => { await pg.locator('.trail-go').click(); await pg.locator(TOP).waitFor(); await cardStill(pg); };
+  const leave = async () => { await p.locator('.round-top .icon-btn').click(); await p.locator('.lesson-trail').waitFor(); await p.locator('.round-top .icon-btn').click(); await p.locator('.module-screen').waitFor(); };
   // A slow load (here 5 s, the lesson waits 2.5 s) starts the lesson without the card, and the
   // late answer does not draw it over the lesson. The opener stays unseen for next time.
   await c.route('**/openers.eng.js*', async (r) => { await new Promise((res) => setTimeout(res, 5000)); await r.continue(); });
@@ -3947,19 +3953,19 @@ await step('level openers: the card before the first lesson at a level, once; "W
   const row = mod.locator('.topic-row').first();
   const slowStart = Date.now();
   await row.locator('.ls-row').nth(1).click();
-  await p.locator('.lesson .part-bar').waitFor({ timeout: 4500 });
+  await p.locator('.lesson-trail').waitFor({ timeout: 4500 });
+  await start();
   if (await p.locator('.opener-card').count()) throw new Error('slow load: the card shows');
   await p.waitForTimeout(Math.max(0, 5600 - (Date.now() - slowStart)));
-  if (await p.locator('.opener-card').count() || !(await p.locator('.lesson .part-bar').count())) throw new Error('slow load: the late openers replaced the lesson');
+  if (await p.locator('.opener-card').count() || !(await p.locator(`${TOP}.pre-card`).count())) throw new Error('slow load: the late openers replaced the lesson');
   if ((await seenLevels()).length) throw new Error('slow load: marked seen');
   await c.unroute('**/openers.eng.js*');
-  await p.locator('.round-top .icon-btn').click();
-  await p.locator('.module-screen').waitFor();
+  await leave();
   // Opening a lesson at level 2 the first time: the opener card first, Andon says it.
   await row.locator('.ls-row').nth(1).click();
-  const card = p.locator('.opener-card');
-  await card.waitFor();
-  if (await p.locator('.lesson .part-bar').count()) throw new Error('the lesson started before the opener');
+  const card = p.locator(`${TOP}.opener-card`);
+  await start();
+  if (!(await card.count())) throw new Error('the lesson started before the opener');
   if (await card.locator('.guide').count() !== 1) throw new Error('Andon missing on the opener card');
   if ((await card.locator('.guide-say').innerText()).trim() !== await text('nl', 2)) throw new Error('opener text differs from the data');
   if ((await card.locator('.opener-title').innerText()).trim() !== 'Wat verandert op Werkkennis') throw new Error('opener title');
@@ -3976,15 +3982,16 @@ await step('level openers: the card before the first lesson at a level, once; "W
   await p.setViewportSize({ width: 390, height: 844 });
   if ((await seenLevels()).length) throw new Error('marked seen before the button');
   // Leaving without pressing does not mark it: it shows again.
-  await p.locator('.round-top .icon-btn').click();
-  await p.locator('.module-screen').waitFor();
+  await leave();
   if ((await seenLevels()).length) throw new Error('marked seen by leaving');
   await (await openChapter(p.locator('.module-screen'))).locator('.ls-row').nth(1).click();
-  await p.locator('.opener-card').waitFor();
+  await start();
+  await p.locator(`${TOP}.opener-card`).waitFor();
   // Dark and English.
   await p.evaluate(() => { window.__app.updateSettings({ theme: 'dark', lang: 'en' }); window.__app.go('module', { subject: 'eng', moduleId: 'eng.machining' }); });
   await p.waitForFunction(() => document.documentElement.dataset.theme === 'dark');
   await (await openChapter(p.locator('.module-screen'))).locator('.ls-row').nth(1).click();
+  await start();
   await p.locator('.opener-title', { hasText: 'What changes at Working knowledge' }).waitFor();
   if ((await p.locator('.opener-card .guide-say').innerText()).trim() !== await text('en', 2)) throw new Error('English opener text differs from the data');
   if ((await p.locator('.opener-card .reel-next').getAttribute('aria-label')) !== 'Next card') throw new Error('arrow label (en)');
@@ -3994,7 +4001,8 @@ await step('level openers: the card before the first lesson at a level, once; "W
   await p.evaluate(() => window.__app.updateSettings({ guide: false }));
   await p.evaluate(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.machining' }));
   await (await openChapter(p.locator('.module-screen'))).locator('.ls-row').nth(1).click();
-  await p.locator('.opener-card').waitFor();
+  await start();
+  await p.locator(`${TOP}.opener-card`).waitFor();
   if (await p.locator('.opener-card .guide, .opener-card .guide-name').count()) throw new Error('Andon shows with the guide off');
   if ((await p.locator('.opener-card .opener-text').innerText()).trim() !== await text('nl', 2)) throw new Error('guide off: text');
   await shotP('opener-card-noguide-nl');
@@ -4002,16 +4010,17 @@ await step('level openers: the card before the first lesson at a level, once; "W
   // A swipe or the arrow keys begin: marked seen, the first step starts.
   await p.evaluate(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.machining' }));
   await (await openChapter(p.locator('.module-screen'))).locator('.ls-row').nth(1).click();
-  await p.locator('.opener-card').waitFor();
+  await start();
+  await p.locator(`${TOP}.opener-card`).waitFor();
   await p.keyboard.press('ArrowRight');
-  await p.locator('.lesson .part-bar').waitFor();
-  if (await p.locator('.opener-card').count()) throw new Error('the card stays after the swipe');
+  await cardStill(p);
+  if (await p.locator(`${TOP}.opener-card`).count()) throw new Error('the card stays after the swipe');
   const after = await seenLevels();
   if (JSON.stringify(after) !== JSON.stringify(['eng.machining/turning#2'])) throw new Error(`seenLevels: ${JSON.stringify(after)}`);
   // Second time: no card, straight to the lesson.
   await p.evaluate(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.machining' }));
   await (await openChapter(p.locator('.module-screen'))).locator('.ls-row').nth(1).click();
-  await p.locator('.lesson .part-bar').waitFor();
+  await start();
   if (await p.locator('.opener-card').count()) throw new Error('the card shows a second time');
   // "What you learn here" in the open chapter reads the texts of levels 2 to 4 again, without touching what is seen.
   await p.evaluate(() => window.__app.go('module', { subject: 'eng', moduleId: 'eng.machining' }));
@@ -4034,14 +4043,14 @@ await step('level openers: the card before the first lesson at a level, once; "W
   if (await box.isVisible()) throw new Error('second tap did not fold the texts away');
   // A level 1 lesson never shows an opener.
   await (await openChapter(ms)).locator('.ls-row').first().click();
-  await p.locator('.lesson .part-bar').waitFor();
+  await start();
   if (await p.locator('.opener-card').count()) throw new Error('an opener at level 1');
   await c.close();
   // A learner who passed Werkkennis before the openers existed has been at that level: no card.
   const old = await topicContext({ courses: { eng: { lessons: { 'eng.machining.processes': { read: 1000, passed: 1000 }, 'eng.machining.cutting': { read: 2000, passed: 2000 } }, sessions: [] } } });
   const oms = await openTopicModule(old.p);
   await (await openChapter(oms)).locator('.ls-row').nth(1).click();
-  await old.p.locator('.lesson .part-bar').waitFor();
+  await start(old.p);
   if (await old.p.locator('.opener-card').count()) throw new Error('an opener on a level passed before');
   await old.c.close();
 });
