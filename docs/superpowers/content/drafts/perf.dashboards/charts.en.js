@@ -254,7 +254,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each choice with the mistake it prevents.',
+          q: 'When you make a chart you choose four things. Match each choice with the mistake it prevents.',
           pairs: [
             ['The form', 'A line runs between separate teams'],
             ['The axis', 'A small difference looks very large'],
@@ -315,8 +315,8 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'Put the choices for a new chart in the order of the lesson.',
-          items: ['Which question does it answer', 'Which form suits that', 'Where does the axis start', 'Which title and labels go with it'],
+          q: 'You are making a new chart and have four things to choose. In which order do you answer these questions?',
+          items: ['Which question must the chart answer', 'Which form suits that question', 'Where does the axis start for that form', 'Which title and labels finish the drawn chart'],
           why: 'The question decides the form, the form decides how the axis works, and the words come when the rest stands.',
         },
         {
@@ -444,7 +444,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A sparkline without an axis stands next to a team name. What can you get out of it? Choose all that apply.',
+          q: 'Next to a team name stands a sparkline: a tiny line with the number over the last weeks, without an axis or figures. What can you get out of it? Choose all that apply.',
           options: [
             'Whether the line rose or fell in the last weeks',
             'Whether the number moved more than five points',
@@ -457,18 +457,18 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each wish with the form that loses least for it.',
+          q: 'For a report you choose a display for each of four wishes. Which form suits which wish?',
           pairs: [
-            ['Judge one number against target and limits', 'A bullet graph'],
-            ['See which of eight depots is slowly sliding', 'Small multiples'],
-            ['Show inside a sentence that sales are rising', 'Sparklines'],
-            ['Look up the exact value of one week', 'A table'],
+            ['Judge one number against target and limits', 'A bullet graph: one bar with a mark and shaded zones'],
+            ['See which of eight depots is slowly sliding', 'Small multiples: the same small chart, one per group'],
+            ['Show inside a sentence that sales are rising', 'Sparklines: tiny lines without axes'],
+            ['Look up the exact value of one week', 'A table: rows and columns of figures'],
           ],
           why: 'Each form keeps just the piece the wish needs.',
         },
         {
           kind: 'best',
-          q: 'A production manager says: “I don’t get those little bars, give me my gauges back.” What is the best reaction?',
+          q: 'In a report you replaced round gauges, like those in a car, with slim bars that carry a target mark. A production manager says: “I don’t get those little bars, give me my gauges back.” What is the best reaction?',
           options: [
             '“Let me explain how to read such a bar, then you will be fine.”',
             '“Fine, I will put the gauges back and we drop the bars.”',
@@ -648,7 +648,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each mistake with what you hand back.',
+          q: 'Colleagues send you four charts that give a wrong picture. Match each mistake with the improved version you hand back.',
           pairs: [
             ['Bars with an axis from 70', 'Bars that start at zero'],
             ['Two axes on top of each other', 'Two panels with one scale each'],

@@ -136,7 +136,7 @@ export default {
           why: 'Afwijking van het plan is werkelijk min plan: 52 en 60 verschillen 8. Vorig jaar is een andere vergelijking en die zeg je apart.',
         },
         {
-          q: 'De afspraak: werkelijk gevuld, plan omlijnd, vorig jaar vaag, verwachting gearceerd. Pagina 1 toont werkelijk gevuld en plan omlijnd. Pagina 2: werkelijk gevuld, verwachting gearceerd. Pagina 3: plan omlijnd, verwachting gevuld. Welke pagina meld je bij de maker?',
+          q: 'In jullie rapporten is een staaf gevuld voor werkelijk, omlijnd voor plan, vaag voor vorig jaar en gearceerd voor de verwachting. Pagina 1 tekent werkelijk gevuld en plan omlijnd. Pagina 2 werkelijk gevuld en verwachting gearceerd. Pagina 3 plan omlijnd en verwachting gevuld. Welke pagina moet de maker aanpassen?',
           options: [
             'Pagina 1, want daar ontbreekt de verwachting',
             'Pagina 2, want daar ontbreekt het plan',
@@ -481,7 +481,7 @@ export default {
       recall: [
         {
           kind: 'all',
-          q: 'Je legt de klant voor wat een huisregel op één pagina kost. Wat noem je? Kies alle juiste.',
+          q: 'Een klant wil zijn eigen afspraken over grafieken op één pagina zetten, een huisregel, in plaats van een internationale norm te volgen. Je legt uit wat die eigen pagina kost. Wat noem je? Kies alle juiste.',
           options: [
             'De medewerkers moeten er een cursus voor volgen',
             'Iemand moet hem bijhouden als er iets verandert',
@@ -503,7 +503,7 @@ export default {
           why: 'Bij weinig lezers en weinig rapporten is een korte eigen afspraak genoeg. De norm kost veel tijd, en niets afspreken laat de vormen blijven wisselen.',
         },
         {
-          q: 'De directeur vraagt: “Lezen onze mensen met IBCS sneller?” Welk antwoord is eerlijk?',
+          q: 'IBCS is een set vaste afspraken over hoe je grafieken in rapporten tekent. De directeur vraagt: “Lezen onze mensen daarmee sneller?” Welk antwoord is eerlijk?',
           options: [
             '“Ja, in een studie met 90 studenten is dat duidelijk bewezen.”',
             '“Nee, een studie met twaalf medewerkers laat juist zien dat het trager is.”',
@@ -537,7 +537,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Je twijfelt tussen een gepubliceerde standaard en een huisregel. De klant heeft weinig tijd en vraagt jou om een voorstel. Wat is de beste eerste stap?',
+          q: 'Een klant wil vastleggen hoe zijn grafieken eruitzien. Je twijfelt tussen een gepubliceerde standaard en een eigen huisregel van één pagina. De klant heeft weinig tijd en vraagt jou om een voorstel. Wat is de beste eerste stap?',
           options: [
             'Vragen wie de afspraak na jouw vertrek gaat bijhouden',
             'De huisregel alvast schrijven en die daarna aan de klant sturen',
@@ -551,9 +551,9 @@ export default {
       ],
       practice: [
         {
-          q: 'Een collega zegt tegen de klant: “Wij werken volgens ISO 24896.” De rapporten volgen alleen de vaste vormen uit jullie huisregel. Wat is het probleem?',
+          q: 'ISO 24896 is een internationale norm voor grafieken in rapporten. Jullie rapporten volgen een paar vormen daaruit, vastgelegd in jullie eigen huisregel. Een collega zegt tegen de klant: “Wij werken volgens ISO 24896.” Wat is het probleem?',
           options: [
-            'De norm bestaat niet en mag dus niet worden genoemd',
+            'De klant kent die norm niet, dus het noemen zegt hem niets',
             'Jullie beloven meer dan wat de huisregel werkelijk doet',
             'Het noemen van een norm is een zaak van de directie',
             'De huisregel is beter en de norm hoeft niet genoemd te worden',
@@ -563,7 +563,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke klant aan de keuze die er het beste bij past.',
+          q: 'Drie klanten willen vastleggen hoe hun grafieken eruitzien, bijvoorbeeld hoe je plan en werkelijk tekent. Koppel elke klant aan de aanpak die het best bij hem past.',
           pairs: [
             ['Rapporten voor banken in vijf landen, met een team dat ze bijhoudt', 'Een gepubliceerde standaard'],
             ['Drie afdelingen, alleen intern, met een controller die het bijhoudt', 'Een huisregel op één pagina'],
@@ -597,7 +597,7 @@ export default {
       title: 'De rapporten van één afdeling omzetten',
       pre: [
         {
-          q: 'Een afdeling heeft twaalf rapporten en wil ze naar de nieuwe stijl. Je projectleider vraagt met welke je zou beginnen. Wat stel je voor?',
+          q: 'Een afdeling wil haar twaalf rapporten voortaan met dezelfde vaste vormen voor plan en werkelijk tekenen. Je projectleider vraagt met welk rapport je zou beginnen. Wat stel je voor?',
           options: [
             'Het grootste rapport, want daar valt de meeste winst te halen',
             'Een wekelijks rapport met een eigenaar die het graag wil',
@@ -675,7 +675,7 @@ export default {
       said: 'Wat je hoort bij de klant: “Vroeger zag ik het in één keer, nu moet ik zoeken.”',
       recall: [
         {
-          q: 'Twee weekrapporten komen in aanmerking. Het eerste heeft de meeste lezers, maar de eigenaar ziet niets in de nieuwe stijl. Het tweede heeft er minder, en de eigenaar wil graag. Wat stel je voor?',
+          q: 'Als proef ga je één weekrapport overzetten op vaste vormen voor plan en werkelijk. Twee rapporten komen in aanmerking. Het eerste heeft de meeste lezers, maar de eigenaar ziet niets in de verandering. Het tweede heeft er minder, en de eigenaar wil graag. Wat stel je voor?',
           options: [
             'Met het eerste beginnen, want daar zien de meeste mensen het verschil',
             'Met het eerste beginnen, want de eigenaar draait wel bij als het er staat',
@@ -697,7 +697,7 @@ export default {
           why: 'Zonder einddatum is er geen reden om te wisselen. Stil weghalen wekt wantrouwen, en direct intrekken weet je niet, want niemand heeft het echt geprobeerd.',
         },
         {
-          q: 'In het nieuwe weekrapport zijn alle orders samengevat in staven per week. Een ervaren planner zoekt er elke ochtend één order in op en zegt: “Dit werkt niet.” Wat past bij zijn klacht?',
+          q: 'Je hebt een weekrapport vernieuwd: de orders staan nu samengevat in staven per week. Een ervaren planner zoekt er elke ochtend één order in op en zegt: “Dit werkt niet.” Wat stel je voor?',
           options: [
             'De orderlijst weer toevoegen, naast de staven',
             'Hem een paar weken laten wennen aan de staven',
@@ -709,7 +709,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een teamleider wil één grafiek in het rapport anders, voor een klant. Wat hoort erbij? Kies alle juiste.',
+          q: 'In jullie rapporten hebben grafieken vaste, afgesproken vormen. Een teamleider wil voor een klant één grafiek anders tekenen. Wat hoort daarbij? Kies alle juiste.',
           options: [
             'Vragen wie een uitzondering mag toestaan en het daar voorleggen',
             'De uitzondering zelf goedkeuren omdat het maar om één grafiek gaat',
@@ -721,7 +721,7 @@ export default {
           why: 'Een uitzondering is mogelijk, maar vraagt iemand die mag besluiten, een reden en een datum. Zelf goedkeuren of stil invoeren maakt de regel waardeloos.',
         },
         {
-          q: 'Het afdelingshoofd vraagt: “Wat kun je me beloven als we omzetten?” Wat zeg je?',
+          q: 'Jullie overwegen de rapporten van een afdeling over te zetten op vaste vormen voor plan en werkelijk. Het afdelingshoofd vraagt: “Wat kun je me beloven als we dat doen?” Wat zeg je?',
           options: [
             '“Dat uw mensen in ongeveer de helft van de tijd beslissen.”',
             '“Dat er minder fouten worden gemaakt bij het lezen van de cijfers.”',
@@ -732,20 +732,20 @@ export default {
           why: 'Dat heb je zelf in de hand. Sneller beslissen, minder fouten of prettiger lezen heeft niemand bij deze mensen gemeten.',
         },
         {
-          q: 'Je wilt weten of de nieuwe stijl helpt. Wat is een eerlijke, kleine proef?',
+          q: 'Jullie willen rapporten voortaan in een nieuwe stijl tekenen: gevuld voor werkelijk, omlijnd voor plan. Je wilt weten of lezers daar iets aan hebben. Wat is een eerlijke, kleine proef?',
           options: [
             'Vragen of de lezers de nieuwe stijl mooier vinden dan de oude',
-            'Dezelfde lezers echte vragen laten doen met oud en nieuw',
+            'Dezelfde lezers echte vragen laten beantwoorden met oud en nieuw',
             'Een studie van een verkoper aanhalen als bewijs voor deze afdeling',
             'Tellen hoeveel minder pagina’s het rapport nu heeft',
           ],
-          answer: 'Dezelfde lezers echte vragen laten doen met oud en nieuw',
+          answer: 'Dezelfde lezers echte vragen laten beantwoorden met oud en nieuw',
           why: 'Zo zie je wat er met hun taken gebeurt. Mooi vinden of het aantal pagina’s zegt niets over lezen, en een studie van een ander is geen meting bij hen.',
         },
       ],
       practice: [
         {
-          q: 'Een lezer vindt de nieuwe stijl “moeilijker”, maar beantwoordt jouw vragen er even snel en goed mee. Wat doe je?',
+          q: 'Je hebt een rapport in een nieuwe stijl getekend, met vaste vormen voor plan en werkelijk. Een lezer vindt die stijl “moeilijker”, maar beantwoordt jouw testvragen ermee even snel en goed als met de oude. Wat doe je?',
           options: [
             'Zijn oordeel negeren, want de meting zegt dat hij even snel is',
             'De meting herhalen tot hij het makkelijker vindt',
@@ -768,7 +768,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Drie notities op de huisregel over een uitzondering. Koppel elke notitie aan wat er ontbreekt.',
+          q: 'Jullie vaste vormen voor grafieken staan op één pagina, de huisregel. Wijkt een grafiek daarvan af, dan schrijf je dat erbij. Drie van die notities zijn niet compleet. Koppel elke notitie aan wat eraan ontbreekt.',
           pairs: [
             ['“Grafiek 4 wijkt af. Het afdelingshoofd zei ja. In juni kijken we weer.”', 'De reden'],
             ['“Grafiek 4 wijkt af, de klant leest hem zo. In juni kijken we weer.”', 'Wie ja zei'],

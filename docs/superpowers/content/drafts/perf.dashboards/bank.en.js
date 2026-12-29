@@ -42,7 +42,7 @@ export default {
       why: 'An open shift today is a place where someone is missing today: other words, the same answer. Who can step in is another question for the same decision. Tomorrow and last month are about other days.',
     }),
     q('b4', 'decisions', 2, 'sketch', 'Only when he can name a decision does anyone build.', {
-      q: 'You show a work planner your second sketch and ask what he would do now. He says: “Then I move Friday’s order back.” What do you do?',
+      q: 'You are designing a screen for a work planner. You show him the second sketch and ask what he would do now. He says: “Then I move Friday’s order back.” What do you do?',
       options: [
         'Have it built like this, as he can now name a decision',
         'Draw a third sketch first, as two rounds are too few',
@@ -54,7 +54,7 @@ export default {
     }),
     q('b5', 'decisions', 2, 'sketch', 'Only now do you choose numbers: for each question the number that answers it, preferably with something beside it, such as the plan.', {
       kind: 'best',
-      q: 'The question on your sketch is: “Are today’s shipments leaving on time?” Which number is best to put with it?',
+      q: 'You are designing a screen that has to answer this question: “Are today’s shipments leaving on time?” Which number is best to put on it?',
       options: [
         'The share that left on time today, with yesterday beside it',
         'The number of shipments that have left on time since January',
@@ -66,7 +66,7 @@ export default {
       why: 'The number has to answer the question about today, with something to compare with. Yesterday beside it shows whether things are better, but not whether they are good enough; the plan shows that. A count since January or the stock answers another question.',
     }),
     q('b6', 'decisions', 3, 'layers', 'Always show when the data was last updated.', {
-      q: 'A dispatch screen loads new data every night. At ten the planner decides on it which trips to move. What must be on it?',
+      q: 'A dispatch screen loads new data every night. At ten the planner decides on it which trips to move. What does he certainly need on that screen?',
       options: [
         'A button that lets the planner refresh the data by the minute',
         'The time at which the data was last brought up to date',
@@ -216,7 +216,7 @@ export default {
     }),
     q('b19', 'charts', 3, 'dense', 'A bullet graph is a slim bar that shows one number: the value, a mark at the target and bands behind it such as poor, fair and good.', {
       kind: 'best',
-      q: 'A manager wants a bullet graph for a new number: hours spent waiting for parts. No target or limit has been agreed yet. What is best to say?',
+      q: 'A bullet graph is a bar with a target mark and zones for poor, fair and good. A manager wants one for a new number: hours spent waiting for parts. No target or limit has been agreed yet. What is best to say?',
       options: [
         '“I will show the number large, with last month’s position beside it.”',
         '“I will draw the bar now and we fill in the bands once we have experience.”',
@@ -316,11 +316,11 @@ export default {
     }),
     q('b28', 'notation', 3, 'standard', 'You prepare the choice, with pros and cons; the client decides, and your project lead reviews it with you.', {
       kind: 'order',
-      q: 'You help a client choose between a published standard, a house rule and the tool defaults. Put the steps in order.',
+      q: 'A client is choosing how their charts will look: by a published standard, a house rule of their own or the tool defaults. You help. Put the steps in order.',
       items: [
         'Ask who reads the reports, who maintains them and what the tool can do',
-        'Put the options on paper with their pros and cons',
-        'Go through the proposal with your project lead',
+        'Using that, put the options on paper with pros and cons',
+        'Go through that paper with your project lead',
         'The client takes the decision',
       ],
       why: 'Without answers you cannot weigh pros and cons. Your project lead reviews it before the client chooses, and the choice is the client’s.',
@@ -349,7 +349,7 @@ export default {
       why: 'Old and new must show the same numbers, but team East has 39 and 44. As long as you do not know why, you do not know which number is right. Copying it over or saying the new one counts better is then a guess. Only team West is the same in both.',
     }),
     q('b31', 'notation', 4, 'convert', 'Keep to one department. If it works there, you have something to show.', {
-      q: 'Halfway through converting the purchasing reports, the head of sales asks you to take on his reports at once. What do you do?',
+      q: 'As a trial you are moving the purchasing department’s reports to fixed looks for plan and actual. Halfway, the head of sales asks you to take on his reports at once. What do you do?',
       options: [
         'Say yes and tell your project lead when it is done',
         'Convert his most used report in between, as a start',

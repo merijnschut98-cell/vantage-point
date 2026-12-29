@@ -95,7 +95,7 @@ export default {
      "why": "This screen has a reader, a moment and something he does next. The other three show data without it being clear who decides anything."
     },
     {
-     "q": "You write down: “The maintenance team lead decides which machine is serviced first, on its running hours.” You do not know the meeting. What do you do?",
+     "q": "For a new screen you note who decides what, in which meeting and on which number. So far you have: “The maintenance team lead decides which machine is serviced first, on its running hours.” You do not know the meeting. What do you do?",
      "options": [
       "Fill in the weekly meeting, as he is usually there",
       "Leave the sentence, it will become clear once the screen is up",
@@ -107,7 +107,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Match each question with the kind of use.",
+     "q": "You use a dashboard in different ways. Match each question with what you are doing then.",
      "pairs": [
       [
        "Are we on schedule today?",
@@ -136,7 +136,7 @@ export default {
      "why": "She is looking up one thing. A count or a colour is for watching and does not give her the part."
     },
     {
-     "q": "An office team handles applications. Four colleagues write a decision sentence. Which one is complete?",
+     "q": "For a new screen you ask an office team that handles applications for a decision sentence: one sentence on the decision they take with the screen. Four colleagues write one. Which one is complete?",
      "options": [
       "The team lead shares out the applications in the morning meeting, on the number of days each is open",
       "The team lead looks in the morning meeting at the number of days each application is open",
@@ -148,7 +148,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "A planner gives you these answers. Which belong in a decision sentence? Choose all that are right.",
+     "q": "For a new screen you write a decision sentence with a planner: one sentence on the decision he takes with the screen. Which of his answers belong in that sentence? Choose all that are right.",
      "options": [
       "If needed, I move a mechanic to another job",
       "The screen has to be easy to read on my phone",
@@ -390,7 +390,7 @@ export default {
      "why": "Counts do not say how long someone waits. An estimate or an adjusted question hides that the number is missing."
     },
     {
-     "q": "A colleague fills his sketch with good weeks only, “it looks tidier”. What goes wrong in the test?",
+     "q": "Before anything is built, you test a sketch of a new screen with its reader. A colleague fills that sketch with numbers from good weeks, “it looks tidier”. What then goes wrong in the test?",
      "options": [
       "The reader cannot see how much work the building will take",
       "The reader has nothing to decide, so you learn little",
@@ -402,7 +402,7 @@ export default {
     },
     {
      "kind": "best",
-     "q": "The reader looks at the sketch and says: “Looks nice.” What is the best next step?",
+     "q": "You are testing a sketch of a new screen with the man who will use it. He looks at the sketch and says: “Looks nice.” What is the best next step?",
      "options": [
       "“Good, then I will have it built just as it is here.”",
       "“Do you see this bar going up in week three?”",
@@ -417,19 +417,19 @@ export default {
    "practice": [
     {
      "kind": "order",
-     "q": "Put the steps from wish to sketch in order.",
+     "q": "Someone wants a new dashboard. Put the steps from that wish to a tested sketch in order.",
      "items": [
       "Draw the decisions out of the wish",
       "Turn each decision into a question",
       "Choose a number for each question",
-      "Draw the sketch with made-up values",
-      "Ask the reader what he would do now"
+      "Draw a sketch with those numbers, using made-up values",
+      "Ask the reader, with that sketch, what he would do now"
      ],
      "why": "Each step builds on the one before: no question, no number, and without a sketch there is nothing to test."
     },
     {
      "kind": "all",
-     "q": "In the test the reader says: “I would ring someone first.” What do you do? Choose all that are right.",
+     "q": "You are testing a sketch of a new screen and ask the reader what he would do now. He says: “I would ring someone first.” What do you do? Choose all that are right.",
      "options": [
       "Ask whom he would ring and what he wants to know",
       "Explain how he should have read the sketch",
@@ -626,7 +626,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Match each case with the place that fits best.",
+     "q": "A dashboard has a first screen and details one click deeper. Besides that there are reports and alerts on someone’s phone. Where does each case belong?",
      "pairs": [
       [
        "A cooler fails and the stock is at risk now",
@@ -686,7 +686,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "A team wants a live screen. Which drawbacks do you mention? Choose all that are right.",
+     "q": "A team looks every morning at a screen that is updated at night. Now it wants a live screen that follows the system all day. Which drawbacks do you mention? Choose all that are right.",
      "options": [
       "It costs more to build and maintain",
       "The screen can no longer be read on a phone",
@@ -1351,7 +1351,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Match each choice with the mistake it prevents.",
+     "q": "When you make a chart you choose four things. Match each choice with the mistake it prevents.",
      "pairs": [
       [
        "The form",
@@ -1427,12 +1427,12 @@ export default {
    "practice": [
     {
      "kind": "order",
-     "q": "Put the choices for a new chart in the order of the lesson.",
+     "q": "You are making a new chart and have four things to choose. In which order do you answer these questions?",
      "items": [
-      "Which question does it answer",
-      "Which form suits that",
-      "Where does the axis start",
-      "Which title and labels go with it"
+      "Which question must the chart answer",
+      "Which form suits that question",
+      "Where does the axis start for that form",
+      "Which title and labels finish the drawn chart"
      ],
      "why": "The question decides the form, the form decides how the axis works, and the words come when the rest stands."
     },
@@ -1634,7 +1634,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "A sparkline without an axis stands next to a team name. What can you get out of it? Choose all that apply.",
+     "q": "Next to a team name stands a sparkline: a tiny line with the number over the last weeks, without an axis or figures. What can you get out of it? Choose all that apply.",
      "options": [
       "Whether the line rose or fell in the last weeks",
       "Whether the number moved more than five points",
@@ -1650,30 +1650,30 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Match each wish with the form that loses least for it.",
+     "q": "For a report you choose a display for each of four wishes. Which form suits which wish?",
      "pairs": [
       [
        "Judge one number against target and limits",
-       "A bullet graph"
+       "A bullet graph: one bar with a mark and shaded zones"
       ],
       [
        "See which of eight depots is slowly sliding",
-       "Small multiples"
+       "Small multiples: the same small chart, one per group"
       ],
       [
        "Show inside a sentence that sales are rising",
-       "Sparklines"
+       "Sparklines: tiny lines without axes"
       ],
       [
        "Look up the exact value of one week",
-       "A table"
+       "A table: rows and columns of figures"
       ]
      ],
      "why": "Each form keeps just the piece the wish needs."
     },
     {
      "kind": "best",
-     "q": "A production manager says: “I don’t get those little bars, give me my gauges back.” What is the best reaction?",
+     "q": "In a report you replaced round gauges, like those in a car, with slim bars that carry a target mark. A production manager says: “I don’t get those little bars, give me my gauges back.” What is the best reaction?",
      "options": [
       "“Let me explain how to read such a bar, then you will be fine.”",
       "“Fine, I will put the gauges back and we drop the bars.”",
@@ -1926,7 +1926,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Match each mistake with what you hand back.",
+     "q": "Colleagues send you four charts that give a wrong picture. Match each mistake with the improved version you hand back.",
      "pairs": [
       [
        "Bars with an axis from 70",
@@ -2173,7 +2173,7 @@ export default {
      "why": "The variance from plan is actual minus plan: 52 and 60 differ by 8. Last year is a different comparison, and you say that separately."
     },
     {
-     "q": "The agreement: actual filled, plan outlined, last year faint, forecast hatched. Page 1 shows actual filled and plan outlined. Page 2: actual filled, forecast hatched. Page 3: plan outlined, forecast filled. Which page do you report to the maker?",
+     "q": "In your reports a bar is filled for actual, outlined for plan, faint for last year and hatched for the forecast. Page 1 draws actual filled and plan outlined. Page 2 actual filled and forecast hatched. Page 3 plan outlined and forecast filled. Which page must the maker change?",
      "options": [
       "Page 1, because the forecast is missing there",
       "Page 2, because the plan is missing there",
@@ -2629,7 +2629,7 @@ export default {
    "recall": [
     {
      "kind": "all",
-     "q": "You tell the client what a one-page house rule costs. What do you name? Choose all correct answers.",
+     "q": "A client wants to put their own chart agreements on one page, a house rule, instead of following an international standard. You explain what that page of their own costs. What do you name? Choose all correct answers.",
      "options": [
       "The employees have to take a course for it",
       "Someone has to update it when something changes",
@@ -2654,7 +2654,7 @@ export default {
      "why": "With few readers and few reports a short agreement of your own is enough. The standard costs a lot of time, and agreeing nothing lets the looks keep changing."
     },
     {
-     "q": "The director asks: “Will our people read faster with IBCS?” Which answer is honest?",
+     "q": "IBCS is a set of fixed agreements on how to draw charts in reports. The director asks: “Will our people read faster with it?” Which answer is honest?",
      "options": [
       "“Yes, a study with 90 students proved that clearly.”",
       "“No, a study with twelve employees shows that it is slower.”",
@@ -2688,7 +2688,7 @@ export default {
     },
     {
      "kind": "best",
-     "q": "You are torn between a published standard and a house rule. The client has little time and asks you for a proposal. What is the best first step?",
+     "q": "A client wants to fix how their charts look. You are torn between a published standard and a house rule of one page. The client has little time and asks you for a proposal. What is the best first step?",
      "options": [
       "Ask who will keep the agreement up to date after you leave",
       "Write the house rule already and send it to the client afterwards",
@@ -2702,9 +2702,9 @@ export default {
    ],
    "practice": [
     {
-     "q": "A colleague tells the client: “We work to ISO 24896.” The reports only follow the fixed looks from your house rule. What is the problem?",
+     "q": "ISO 24896 is an international standard for charts in reports. Your reports follow a few looks from it, written down in your own house rule. A colleague tells the client: “We work to ISO 24896.” What is the problem?",
      "options": [
-      "The standard does not exist, so it must not be named",
+      "The client does not know it, so naming it tells him nothing",
       "You promise more than what the house rule really does",
       "Naming a standard is a matter for senior management",
       "The house rule is better, so the standard need not be named"
@@ -2714,7 +2714,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Match each client with the choice that fits best.",
+     "q": "Three clients want to fix how their charts look, for instance how plan and actual are drawn. Match each client with the approach that suits them best.",
      "pairs": [
       [
        "Reports for banks in five countries, with a team that maintains them",
@@ -2780,7 +2780,7 @@ export default {
    "title": "Converting one department’s reports",
    "pre": [
     {
-     "q": "A department has twelve reports and wants them in the new style. Your project lead asks which you would start with. What do you propose?",
+     "q": "A department wants to draw its twelve reports with the same fixed looks for plan and actual from now on. Your project lead asks which report you would start with. What do you propose?",
      "options": [
       "The biggest report, because there is the most to gain there",
       "A report used weekly whose owner wants the new style",
@@ -2892,7 +2892,7 @@ export default {
    "said": "What you hear at the client: “I used to see it in one go, now I have to search.”",
    "recall": [
     {
-     "q": "Two weekly reports are candidates. The first has the most readers, but its owner sees nothing in the new style. The second has fewer, and its owner is keen. What do you propose?",
+     "q": "As a trial you will move one weekly report to fixed looks for plan and actual. Two reports are candidates. The first has the most readers, but its owner sees nothing in the change. The second has fewer, and its owner is keen. What do you propose?",
      "options": [
       "Start with the first, because most people see the difference there",
       "Start with the first, because the owner will come round once it is there",
@@ -2914,7 +2914,7 @@ export default {
      "why": "Without an end date there is no reason to switch. Removing it quietly breeds distrust, and you do not know enough to withdraw, since nobody really tried."
     },
     {
-     "q": "In the new weekly report all orders are summed up in bars per week. An experienced planner looks up one order in it every morning and says: “This does not work.” What fits his complaint?",
+     "q": "You have renewed a weekly report: the orders are now summed up in bars per week. An experienced planner looks up one order in it every morning and says: “This does not work.” What do you propose?",
      "options": [
       "Add the order list again, next to the bars",
       "Give him a few weeks to get used to the bars",
@@ -2926,7 +2926,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "A team lead wants one chart in the report to look different, for a customer. What belongs to it? Choose all correct answers.",
+     "q": "Charts in your reports have fixed, agreed looks. A team lead wants to draw one chart differently for a customer. What belongs to that? Choose all correct answers.",
      "options": [
       "Ask who may allow an exception and put it to that person",
       "Approve the exception yourself because it is just one chart",
@@ -2942,7 +2942,7 @@ export default {
      "why": "An exception is possible, but it needs someone who may decide, a reason and a date. Approving it yourself or slipping it in makes the rule worthless."
     },
     {
-     "q": "The department head asks: “What can you promise me if we convert?” What do you say?",
+     "q": "You are considering moving a department’s reports to fixed looks for plan and actual. The department head asks: “What can you promise me if we do that?” What do you say?",
      "options": [
       "“That your people will take decisions in about half the time.”",
       "“That fewer errors will be made when reading the numbers.”",
@@ -2953,7 +2953,7 @@ export default {
      "why": "That is in your own hands. Nobody has measured faster decisions, fewer errors or nicer reading with these people."
     },
     {
-     "q": "You want to know whether the new style helps. What is an honest, small trial?",
+     "q": "You want to draw reports in a new style from now on: filled for actual, outlined for plan. You want to know whether readers gain anything. What is an honest, small trial?",
      "options": [
       "Ask whether readers find the new style nicer than the old one",
       "Let the same readers answer real questions with old and new",
@@ -2966,7 +2966,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "A reader finds the new style “harder”, but answers your questions just as fast and well with it. What do you do?",
+     "q": "You have drawn a report in a new style, with fixed looks for plan and actual. A reader finds that style “harder”, but answers your test questions with it just as fast and well as with the old one. What do you do?",
      "options": [
       "Set his view aside, since the measurement shows he is just as fast",
       "Repeat the measurement until he finds it easier",
@@ -2989,7 +2989,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Three notes on the house rule about an exception. Match each note with what is missing.",
+     "q": "Your fixed looks for charts are written on one page, the house rule. When a chart differs from it, you note that there. Three of those notes are not complete. Match each note with what is missing.",
      "pairs": [
       [
        "“Chart 4 differs. The department head said yes. We look again in June.”",
@@ -3173,7 +3173,7 @@ export default {
      "why": "What came out is the number, what was agreed is the plan, the direction over weeks is the trend, and who does what is the action."
     },
     {
-     "q": "A team has orders on time, rejects and overtime on its board. Which of the four areas is missing?",
+     "q": "A team tracks on its board: orders on time, rejected items and overtime. Which subject that belongs on a team board is missing?",
      "options": [
       "Safety: nothing is about injury or danger",
       "Cost: there is no amount in euros anywhere",
@@ -3185,18 +3185,18 @@ export default {
     },
     {
      "kind": "order",
-     "q": "At a grid operator you read the delivery row aloud. Put the sentences in the reading order of the lesson.",
+     "q": "At a grid operator you read the delivery row on the team board aloud, about installing meters. Put your sentences in an order that someone without the board can follow.",
      "items": [
       "“31 meters were installed yesterday.”",
-      "“35 had been agreed.”",
-      "“That has been slipping for three weeks.”",
-      "“Daan picks up the missing meters at 10:00.”"
+      "“That is four fewer than the 35 that had been agreed.”",
+      "“That shortfall has been growing a little for three weeks.”",
+      "“Because the shortfall is growing, Daan finds out why at 10:00.”"
      ],
-     "why": "First the number, then the plan, then the trend and last the action."
+     "why": "First the number, then the plan beside it, then the trend of the gap and last the action that follows from it."
     },
     {
      "kind": "all",
-     "q": "Which things at a packing table are abnormal? Choose all that are right.",
+     "q": "You walk past a packing table and look for anything that is not as it should be. Which things are abnormal? Choose all that are right.",
      "options": [
       "30 boxes were packed and the plan was 40",
       "40 boxes were packed and the plan was 40",
@@ -3214,7 +3214,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "A forklift nearly hit someone, so a load left late. Under delivery the team lead writes: “load late, near collision”. What do you suggest?",
+     "q": "A team board has fixed rows, such as safety, delivery and cost. A forklift nearly hit someone, so a load left late. In the delivery row the team lead writes: “load late, near collision”. What do you suggest?",
      "options": [
       "“Leave it like that, the late load came from that event.”",
       "“Put it under cost, because late delivery costs money.”",
@@ -3423,7 +3423,7 @@ export default {
    "said": "What you hear in projects: “If you have to explain the board, it isn’t working yet.”",
    "recall": [
     {
-     "q": "A cell runs to a takt of 2 minutes per part. The hour from 9:00 to 10:00 includes a 10-minute break. How many parts should the hour-by-hour chart plan for that hour?",
+     "q": "In a work cell one part has to be ready every 2 minutes to keep up with the customer, the takt. The board shows the planned parts for each hour. From 9:00 to 10:00 there is a 10-minute break. How many parts do you plan for that hour?",
      "number": 25,
      "tolerance": 0.5,
      "unit": "parts",
@@ -3465,7 +3465,7 @@ export default {
      "why": "If you write down 34 yourself where 40 was planned, you wonder what caused it. You can still do something about it that hour, or ask for help. A screen fills itself in, and then sometimes nobody looks for a whole shift. The machine does usually count more accurately."
     },
     {
-     "q": "On a board, a missed hour has the note “within normal variation”. The red weekly complaints figure has the note “it was a busy week”. That figure shows no signal, the action line was not crossed and the level is good enough. What do you tell the team?",
+     "q": "A missed hour on the team board has the note “within normal variation”. The red weekly complaints figure says “it was a busy week”. That figure is not unusual, is not over the agreed action line and is good enough. What do you tell the team?",
      "options": [
       "“Well done, because both misses have a note next to them.”",
       "“Put an action with an owner next to the weekly figure too.”",
@@ -3473,7 +3473,7 @@ export default {
       "“Turn it round: a reason for the hour, not for the week.”"
      ],
      "answer": "“Turn it round: a reason for the hour, not for the week.”",
-     "why": "The team still knows why it missed an hour, so you write that down. For a weekly figure without a signal, “busy week” is a guess. The note there is: “within normal variation, no action this week”."
+     "why": "The team still knows why it missed an hour, so you write that down. When a weekly figure is not unusual, “busy week” is a guess. The note there is: “within normal variation, no action this week”."
     },
     {
      "q": "A manager comes to the board at a fixed time every morning, reads the reasons, nods and walks on. At first the team wrote down exactly what went wrong. Now it only says “breakdown”. What do you suggest to the manager?",
@@ -3514,7 +3514,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "A packing team has red boxes. No action line was crossed. Which of these have a note that will do? Choose all that are right.",
+     "q": "A packing team writes a note next to every red box, a target that was missed. No number crossed the line where action is required. A signal is an outlier or pattern that chance does not explain. Which notes will do? Choose all that are right.",
      "options": [
       "Hour 9–10 red: “out of tape, Sam gets new rolls at 10:00”",
       "Tuesday: “we should pay more attention next time”",
@@ -3531,7 +3531,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Match what you see in a factory to the element of lean management.",
+     "q": "Lean also asks something of the way managers lead. This is called lean management and it has four elements. Match what you see in a factory to the element it shows.",
      "pairs": [
       [
        "The manager’s card says: 8:30 line 2, 8:45 warehouse",
@@ -3795,7 +3795,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Three boards have stalled. Match each board to the proposal that you and your project lead put to the team and its team lead.",
+     "q": "Three team boards no longer work as intended. Match each board to what you and your project lead propose to the team and its team lead.",
      "pairs": [
       [
        "The team still shares out work at the board, but nobody has filled it in since Ria left",
@@ -4076,7 +4076,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "While rehearsing, your project lead asks whether the other three charts should go in after all, “so they see how hard we worked”. What do you suggest?",
+     "q": "You are presenting to senior management with one chart that carries your message, and you have made three more. While you rehearse, your project lead asks whether those should go in too, “so they see how hard we worked”. What do you suggest?",
      "options": [
       "The four on one slide, small and side by side, to be complete",
       "Four slides in a row, with the most important one first",

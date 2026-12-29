@@ -75,7 +75,7 @@ export default {
           why: 'Bij dit scherm is er een lezer, een moment en iets wat hij daarna doet. De andere drie tonen gegevens zonder dat duidelijk is wie er iets mee beslist.',
         },
         {
-          q: 'Je schrijft op: “De teamleider onderhoud beslist welke machine eerst een beurt krijgt, op het aantal draaiuren.” Het overleg ken je niet. Wat doe je?',
+          q: 'Voor een nieuw scherm noteer je wie wat beslist, in welk overleg en op welk cijfer. Tot nu toe heb je: “De teamleider onderhoud beslist welke machine eerst een beurt krijgt, op het aantal draaiuren.” Welk overleg het is, weet je niet. Wat doe je?',
           options: [
             'Het weekoverleg invullen, want daar zit hij meestal bij',
             'De zin zo laten, want dat blijkt wel als het scherm er is',
@@ -87,7 +87,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke vraag aan het soort gebruik.',
+          q: 'Een dashboard gebruik je op verschillende manieren. Koppel elke vraag aan wat je dan aan het doen bent.',
           pairs: [
             ['Liggen we vandaag op schema?', 'Kijken'],
             ['Waardoor liep lijn 3 gisteren achter?', 'Uitzoeken'],
@@ -107,7 +107,7 @@ export default {
           why: 'Ze zoekt één ding op. Een aantal of een kleur is om te kijken en geeft haar het onderdeel niet.',
         },
         {
-          q: 'Een kantoorteam verwerkt aanvragen. Vier collega’s schrijven een besluitzin. Welke is compleet?',
+          q: 'Voor een nieuw scherm vraag je een kantoorteam, dat aanvragen verwerkt, om een besluitzin: één zin over het besluit dat ze met het scherm nemen. Vier collega’s schrijven er een. Welke is compleet?',
           options: [
             'De teamleider verdeelt in het ochtendoverleg de aanvragen, op het aantal open dagen per aanvraag',
             'De teamleider bekijkt in het ochtendoverleg hoeveel dagen de aanvragen al openstaan',
@@ -119,7 +119,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een planner geeft je deze antwoorden. Welke horen in een besluitzin? Kies alle juiste.',
+          q: 'Voor een nieuw scherm schrijf je met een planner een besluitzin: één zin over het besluit dat hij met het scherm neemt. Welke van zijn antwoorden horen in die zin? Kies alle juiste.',
           options: [
             'Ik verschuif zo nodig een monteur naar een andere klus',
             'Het scherm moet op mijn telefoon goed leesbaar zijn',
@@ -300,7 +300,7 @@ export default {
           why: 'Aantallen zeggen niet hoe lang iemand wacht. Een schatting of een bijgestelde vraag verbergt dat het cijfer ontbreekt.',
         },
         {
-          q: 'Een collega vult zijn schets alleen met goede weken, “dat oogt netter”. Wat gaat er mis bij de proef?',
+          q: 'Voordat er iets gebouwd wordt, test je bij een lezer een schets van zijn nieuwe scherm. Een collega vult die schets met cijfers van goede weken, “dat oogt netter”. Wat gaat er dan mis bij de test?',
           options: [
             'De lezer ziet niet hoeveel werk het bouwen nog gaat kosten',
             'De lezer hoeft niets te beslissen, dus je leert weinig',
@@ -312,7 +312,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'De lezer bekijkt de schets en zegt: “Mooi, hoor.” Wat is de beste volgende stap?',
+          q: 'Je test een schets van een nieuw scherm bij de man die het gaat gebruiken. Hij bekijkt de schets en zegt: “Mooi, hoor.” Wat is de beste volgende stap?',
           options: [
             '“Fijn, dan laat ik het bouwen zoals het hier staat.”',
             '“Zie je dat deze balk in week drie omhoog gaat?”',
@@ -327,13 +327,13 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'Zet de stappen van wens naar schets op volgorde.',
-          items: ['Haal de besluiten uit de wens', 'Maak van elk besluit een vraag', 'Kies per vraag een cijfer', 'Teken de schets met verzonnen waarden', 'Vraag de lezer wat hij nu zou doen'],
+          q: 'Iemand wil een nieuw dashboard. Zet de stappen van die wens naar een geteste schets op volgorde.',
+          items: ['Haal de besluiten uit de wens', 'Maak van elk besluit een vraag', 'Kies per vraag een cijfer', 'Teken een schets met die cijfers, met verzonnen waarden', 'Vraag de lezer bij die schets wat hij nu zou doen'],
           why: 'Elke stap bouwt op de vorige: zonder vraag geen cijfer, en zonder schets valt er niets te testen.',
         },
         {
           kind: 'all',
-          q: 'Bij de proef zegt de lezer: “Ik zou eerst even bellen.” Wat doe je? Kies alle juiste.',
+          q: 'Je test een schets van een nieuw scherm en vraagt de lezer wat hij nu zou doen. Hij zegt: “Ik zou eerst even bellen.” Wat doe jij? Kies alle juiste.',
           options: [
             'Vragen wie hij zou bellen en wat hij dan wil weten',
             'Uitleggen hoe hij de schets had moeten lezen',
@@ -475,7 +475,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elk geval aan de plek die het beste past.',
+          q: 'Een dashboard heeft een eerste scherm en details een klik dieper. Daarnaast zijn er rapporten en meldingen op iemands telefoon. Waar hoort elk geval?',
           pairs: [
             ['Een koeling valt uit en de voorraad loopt nu gevaar', 'Melding aan de dienstdoende technicus'],
             ['De stand van de orders die het ochtendoverleg verdeelt', 'Eerste scherm'],
@@ -523,7 +523,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een team wil een live scherm. Welke nadelen noem je erbij? Kies alle juiste.',
+          q: 'Een team kijkt elke ochtend naar een scherm dat ’s nachts wordt bijgewerkt. Nu wil het een live scherm, dat de hele dag met het systeem meeloopt. Welke nadelen noem je erbij? Kies alle juiste.',
           options: [
             'Het bouwen en onderhouden kost meer',
             'Het scherm is dan niet meer op een telefoon te lezen',

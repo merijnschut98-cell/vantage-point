@@ -254,7 +254,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke keuze aan de fout die je ermee voorkomt.',
+          q: 'Bij het maken van een grafiek kies je vier dingen. Koppel elke keuze aan de fout die je ermee voorkomt.',
           pairs: [
             ['De vorm', 'Een lijn loopt tussen losse teams'],
             ['De as', 'Een klein verschil lijkt heel groot'],
@@ -315,8 +315,8 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'Zet de keuzes voor een nieuwe grafiek in de volgorde van de les.',
-          items: ['Welke vraag beantwoordt hij', 'Welke vorm past daarbij', 'Waar begint de as', 'Welke titel en labels horen erbij'],
+          q: 'Je maakt een nieuwe grafiek en moet vier dingen kiezen. In welke volgorde beantwoord je deze vragen?',
+          items: ['Welke vraag moet de grafiek beantwoorden', 'Welke vorm past bij die vraag', 'Waar begint de as bij die vorm', 'Welke titel en labels maken de getekende grafiek af'],
           why: 'De vraag bepaalt de vorm, de vorm bepaalt hoe de as moet, en de woorden komen als de rest staat.',
         },
         {
@@ -444,7 +444,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een sparkline staat zonder as naast een teamnaam. Wat kun je er wel uit halen? Kies alle juiste.',
+          q: 'Naast een teamnaam staat een sparkline: een heel klein lijntje met het cijfer van de laatste weken, zonder as en zonder getallen. Wat kun je er wel uit halen? Kies alle juiste.',
           options: [
             'Of de lijn de laatste weken steeg of daalde',
             'Of het cijfer meer dan vijf punten schommelde',
@@ -457,18 +457,18 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke wens aan de vorm die er het minste voor verliest.',
+          q: 'Voor een rapport kies je bij vier wensen een weergave. Welke vorm past bij welke wens?',
           pairs: [
-            ['Eén cijfer beoordelen tegen doel en grenzen', 'Een bulletgrafiek'],
-            ['Zien welk van acht depots langzaam wegzakt', 'Small multiples'],
-            ['In een lopende zin tonen dat de omzet stijgt', 'Sparklines'],
-            ['De precieze waarde van één week nazoeken', 'Een tabel'],
+            ['Eén cijfer beoordelen tegen doel en grenzen', 'Een bulletgrafiek: één balk met een streep en gekleurde vakken'],
+            ['Zien welk van acht depots langzaam wegzakt', 'Small multiples: dezelfde kleine grafiek, één per groep'],
+            ['In een lopende zin tonen dat de omzet stijgt', 'Sparklines: piepkleine lijntjes zonder assen'],
+            ['De precieze waarde van één week nazoeken', 'Een tabel: rijen en kolommen met getallen'],
           ],
           why: 'Elke vorm bewaart precies dat onderdeel dat de wens nodig heeft.',
         },
         {
           kind: 'best',
-          q: 'Een productieleider zegt: “Die balkjes snap ik niet, geef me mijn meters terug.” Wat is de beste reactie?',
+          q: 'In een rapport heb je ronde meters, zoals in een auto, vervangen door smalle balken met een doelstreep. Een productieleider zegt: “Die balkjes snap ik niet, geef me mijn meters terug.” Wat is de beste reactie?',
           options: [
             '“Ik leg je even uit hoe je zo’n balk leest, dan kom je er wel uit.”',
             '“Prima, ik zet de meters terug en dan laten we de balken vallen.”',
@@ -648,7 +648,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Koppel elke fout aan wat je teruggeeft.',
+          q: 'Van collega’s krijg je vier grafieken die een verkeerd beeld geven. Koppel elke fout aan de verbeterde versie die je teruggeeft.',
           pairs: [
             ['Staven met een as vanaf 70', 'Staven die bij nul beginnen'],
             ['Twee assen over elkaar heen', 'Twee panelen met elk een schaal'],
