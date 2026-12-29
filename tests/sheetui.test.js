@@ -141,6 +141,33 @@ test('the loader brings the screen on demand and its cleanup works before it has
   assert.equal(root.textContent, '');
 });
 
+test('the screen is there after the route has set the focus, so it takes the focus itself: the name first, then each card by its name', async () => {
+  const proto = Object.getPrototypeOf(document.createElement('h1'));
+  const was = proto.focus;
+  const focused = [];
+  proto.focus = function focus() { focused.push(this); };
+  const s = await open().finally(() => { proto.focus = was; });
+  assert.ok(focused.length === 1 && focused[0] === s.root.querySelector('h1'));
+  assert.equal(s.root.querySelector('h1').getAttribute('tabindex'), '-1');
+  assert.deepEqual(s.cards().map((c) => c.getAttribute('aria-label')), [STRINGS.nl.sheetCore, ...meta.topics.map((x) => x.title.nl)]);
+  s.stop();
+});
+
+test('back while the screen is still loading goes to the module, not home', async () => {
+  const calls = [];
+  const app = { t: translator('nl'), lang: 'nl', state: defaultState(), navSeq: 0, loadSheet: async () => real, go: (...x) => calls.push(x) };
+  const root = document.createElement('div');
+  const stop = loadSheetScreen(app, { subject: 'eng', moduleId: 'eng.flow' }, root);
+  const way = root.querySelector('[data-back]');
+  assert.ok(way && way.hidden);
+  way.click();
+  assert.deepEqual(calls, [['module', { subject: 'eng', moduleId: 'eng.flow' }]]);
+  await tick(30);
+  assert.equal(root.querySelectorAll('[data-back]').length, 1, 'only the cross is left');
+  assert.ok(root.querySelector('.sheet-close'));
+  stop();
+});
+
 test('the words exist in both languages', () => {
   for (const lang of ['en', 'nl']) for (const k of ['sheet', 'sheetCore', 'sheetAsk', 'sheetNum', 'sheetWarn', 'sheetTerms', 'sheetTurn', 'sheetFront', 'sheetLocked', 'sheetAfter', 'sheetToLesson', 'sheetCount']) assert.ok(STRINGS[lang][k], `${lang}: ${k}`);
 });

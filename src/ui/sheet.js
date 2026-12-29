@@ -37,10 +37,13 @@ export function renderSheet(app, { subject, moduleId, topicId } = {}, root) {
   const said = h('span', { class: 'sr' });
   const header = h('header', { class: 'sheet-head' },
     h('button', { type: 'button', class: 'icon-btn sheet-close', 'data-back': '', 'aria-label': t('close'), onclick: leave }, ico('x')),
-    h('h1', { class: 'sheet-names' }, h('span', { class: 'sheet-kind' }, t('sheet')), h('span', { class: 'sr' }, ': '), h('span', { class: 'sheet-module' }, meta.title[app.lang] || meta.title.en)),
+    h('h1', { class: 'sheet-names', tabindex: '-1' }, h('span', { class: 'sheet-kind' }, t('sheet')), h('span', { class: 'sr' }, ': '), h('span', { class: 'sheet-module' }, meta.title[app.lang] || meta.title.en)),
     h('p', { class: 'sheet-count' }, see, said));
   const main = h('main', { class: 'screen sheet-screen' }, header);
   root.append(main);
+  // This file loads after app.go has looked for a heading to focus.
+  const name = header.querySelector('h1');
+  if (name && typeof name.focus === 'function') name.focus({ preventScroll: true });
   document.addEventListener('keydown', onKey);
 
   // The card fills the screen under the header, also after the phone is turned (the name may wrap).
@@ -90,7 +93,7 @@ export function renderSheet(app, { subject, moduleId, topicId } = {}, root) {
   }
 
   function coreCard(c, i, n) {
-    return h('section', { class: 'card sheet-card sheet-core', tabindex: '-1' },
+    return h('section', { class: 'card sheet-card sheet-core', tabindex: '-1', 'aria-label': t('sheetCore') },
       h('h2', { class: 'sheet-h sheet-h-core' }, t('sheetCore')),
       h('div', { class: 'sheet-lines' }, c.lines.map((line, k) => h('button', { type: 'button', class: 'sheet-line', onclick: () => pager.go(k + 1) },
         h('span', { class: 'sheet-lab' }, line.title),
@@ -134,7 +137,7 @@ export function renderSheet(app, { subject, moduleId, topicId } = {}, root) {
       } });
     }
     const host = h('div', { class: 'fc sheet-fc' }, face());
-    const card = h('section', { class: `card sheet-card${c.open ? ' can-turn' : ''}`, tabindex: '-1' }, host, arrows(i, n));
+    const card = h('section', { class: `card sheet-card${c.open ? ' can-turn' : ''}`, tabindex: '-1', 'aria-label': c.title }, host, arrows(i, n));
     // click only: the pager eats the click that ends a drag, so a swipe never turns the card
     card.addEventListener('click', (e) => {
       if (OWN.some((sel) => e.target && typeof e.target.closest === 'function' && e.target.closest(sel))) return;
