@@ -1588,3 +1588,37 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-29 | Review of the last lesson format change (step 13) | opus | 56 | 99 min | 330k | two broken deploy gates repaired, full smoke green |
 | 2026-12-29 | Cold reading of world.history accel | sonnet | 8 | 1 min | 119k | 34 clear, 8 second reading, 1 vague |
 | 2026-12-29 | Model cards for eng.maintenance and eng.safety | sonnet | 162 | 76 min | 311k | 42 cards; review by opus because of safety |
+| 2026-12-29 | Last repairs of world.history accel after the cold reading | opus | ? | ? | ? | 20 questions |
+| 2026-12-29 | world.history topic wars, 4 lessons | sonnet | ? | ? | ? | drafted |
+| 2026-12-29 | Review of world.history wars | opus | ? | ? | ? | Armenian genocide card added, Serbian president replaced by a historian |
+| 2026-12-29 | Cold reading of world.history wars | sonnet | ? | ? | ? | 33 clear, 9 second reading |
+| 2026-12-29 | world.history topic coldwar, 4 lessons | sonnet | ? | ? | ? | drafted, all missing sources found, both Srebrenica voices in |
+| 2026-12-29 | Last repairs of world.history wars | opus | ? | ? | ? | 20 questions, card texts follow |
+| 2026-12-29 | Review of world.history coldwar | opus | ? | ? | ? | Korea and Vietnam as wars of their own, the 10 percent liability in |
+| 2026-12-29 | Cold reading of world.history coldwar | sonnet | ? | ? | ? | 34 clear, 10 second reading |
+| 2026-12-29 | Blind guess, live money lessons against History | sonnet | 4 | 12 s | 97k | live 23/24, wars 27/30, coldwar 30/32: guess step says little, dropped from cold readings |
+| 2026-12-29 | world.power wired into the app | sonnet | ? | ~95 min | ? | 20 lessons, 60 items |
+| 2026-12-29 | Last repairs of world.history coldwar | opus | ? | ? | ? | 13 questions, Srebrenica card more exact |
+| 2026-12-29 | world.history topic empire, 4 lessons | sonnet | ? | ? | ? | drafted |
+| 2026-12-29 | Review of model cards batch 28 (speak.talk, speak.voice) | sonnet | 75 | 128 min | 300k | ready, breathing picture and hook picture repaired |
+| 2026-12-29 | Model cards batch 30 (speak.words 17, pm.intake 20) | sonnet | 127 | 137 min | 248k | built |
+| 2026-12-29 | Review of world.history empire | opus | ? | ? | ? | two thirds of the questions rewritten, violence of 1945-46 and the Moluccans in |
+| 2026-12-29 | Cold reading of world.history empire | sonnet | ? | ? | ? | 40 clear, 6 second reading |
+| 2026-12-29 | Final review of world.power in the app | opus | ? | ? | ? | can go live; five questions shortened, municipalities ready for 1 Jan |
+| 2026-12-29 | Review of model cards batch 29 (eng.maintenance, eng.safety) | opus | 103 | 81 min | 238k | ready; five safety sentences in the lessons corrected |
+| 2026-12-29 | Model cards batch 31 (moulding, joining, machining, 23) | sonnet | ? | ? | ? | built |
+| 2026-12-29 | Last repairs of world.history empire | opus | ? | ? | ? | six questions replaced, Banda told in full |
+| 2026-12-29 | Review of model cards batch 30 (speak.words, pm.intake) | sonnet | 113 | 20 min | 224k | ready; 3 cards added |
+| 2026-12-29 | world.history bank, 48 items | sonnet | ? | ? | ? | written; one wrong key found in its own last pass |
+| 2026-12-29 | Model cards batch 32 (gridops, mechanics, switchgear, transformers, 31) | sonnet | ? | ? | ? | built |
+| 2026-12-29 | Model cards batch 33 (world.power, 34) | sonnet | ? | ? | ? | built |
+| 2026-12-29 | Review of model cards batch 31 | sonnet | 97 | 23 min | 360k | chip drawn the wrong way, certificate route added; 3 cards added |
+| 2026-12-29 | Review of world.history bank | opus | ? | ? | ? | no wrong keys; 7 items new, survival chart and playful item out |
+| 2026-12-29 | Playful touches, fifth batch (22) | sonnet | 50 | 10 min | 277k | reviewed by the integrator, 21 kept, 1 cut |
+| 2026-12-29 | Cold reading of world.history bank | sonnet | 4 | 2 min | 120k | 41 clear, 7 second reading |
+| 2026-12-29 | world.history wired into the app | sonnet | ? | 35 min | ? | 16 lessons; Ken in sober lessons still to solve |
+| 2026-12-29 | Last repairs of the History test | opus | ? | ? | ? | done, 48 items |
+| 2026-12-29 | Model cards batch 34 (pm.approach 17, pm.formats 17) | sonnet | ? | ? | ? | built |
+| 2026-12-29 | Review of model cards batch 32 | opus | ? | ? | ? | voltage band, blinding, compensation corrected in lessons too |
+| 2026-12-29 | Review of model cards batch 33 (world.power, 34) | opus | 112 | 33 min | 188k | all stay; EU blocking, Thorbecke, thresholds corrected |
+| 2026-12-29 | Review of model cards batch 34 | sonnet | ? | ? | ? | 26 stay, 8 cut |
