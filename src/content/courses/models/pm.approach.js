@@ -301,7 +301,7 @@ export default {
     by: L('Eigen tekening van deze les. Geen optelsom van punten.', 'Our own drawing of this lesson. No adding up of points.'),
     alt: L('Tabel met vier eisen als rijen en twee tools als kolommen, met vinkjes en kruisjes. De rij dataregels is gemarkeerd als beslissend.', 'Table with four requirements as rows and two tools as columns, with ticks and crosses. The data rules row is marked as deciding.'),
     draw: {
-      options: [L('Tool A', 'Tool A'), L('Tool B', 'Tool B')],
+      tools: [L('Tool A', 'Tool A'), L('Tool B', 'Tool B')],
       rows: [
         { label: L('afhankelijkheden', 'dependencies'), fits: [true, false] },
         { label: L('externe gasten', 'external guests'), fits: [true, true] },

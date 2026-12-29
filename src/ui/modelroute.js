@@ -158,7 +158,7 @@ export function taskcard(m, L) {
 // Requirements down, two options across, ticks and crosses, and the row that decides in colour.
 export function tickgrid(m, L) {
   need(m.rows.every((r) => r.fits.length === 2), 'two options a row');
-  const out = [...text(182, 18, L(m.options[0]), { width: 70, cls: B }), ...text(260, 18, L(m.options[1]), { width: 70, cls: B })];
+  const out = [...text(182, 18, L(m.tools[0]), { width: 70, cls: B }), ...text(260, 18, L(m.tools[1]), { width: 70, cls: B })];
   m.rows.forEach((r, i) => {
     const y = 36 + i * 54;
     out.push(rect(2, y, 296, 48, r.decides ? 'mc-ext' : 'mc-cell', 4), ...text(10, y + 24, L(r.label), { width: 138, anchor: 'start', cls: r.decides ? B : '' }));
