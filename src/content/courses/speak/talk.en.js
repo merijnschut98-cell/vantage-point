@@ -48,6 +48,10 @@ export default {
     },
     {
      "id": "wrong",
+     "model": {
+      "id": "speak.talk.summary.wrong",
+      "after": 0
+     },
      "title": "You may get it wrong",
      "teach": [
       "“No, I don’t mind the trimming. But nobody tells me why they don’t fit.”\n\nYou were off, and now you know. Give this back too: “Ah, you want to know what’s causing it.” No need to say sorry.\n\nThis is where it goes wrong more often:\n1. You say something he didn’t say. “So the drawing is no good.” That is your conclusion.\n2. You repeat everything word for word, like a parrot.\n3. You ask “is that it?” and go on talking yourself."
@@ -255,6 +259,10 @@ export default {
    "parts": [
     {
      "id": "two",
+     "model": {
+      "id": "speak.talk.feeling.two",
+      "after": 0
+     },
      "title": "Two messages in one sentence",
      "teach": [
       "Gerrit, an operator in a crisps factory, says: “The slicer has been fixed.” Or he says: “Well, that miserable slicer has finally been fixed.”\n\nThe news is the same. Yet the second sentence tells you more. A message often has two halves, content and feeling: what happened, and what it does to him.\n\nIf all you say is “Good, then we can carry on”, you leave the half lying there that he just took trouble over."
@@ -521,6 +529,10 @@ export default {
     },
     {
      "id": "under",
+     "model": {
+      "id": "speak.talk.worry.under",
+      "after": 0
+     },
      "title": "Ask about it, don’t guess",
      "teach": [
       "“You’re afraid your mechanics will be judged.” Perhaps it’s true. But you are telling Rianne what she thinks.\n\nBetter to ask one layer deeper. MORE PIES calls that inquiry: “Suppose the board is up. What must not happen then?” If you have a hunch, put it on the table as a question: “Does it play a part that everyone sees the delays?”\n\nAnd then silence. What comes, you give back. You talk about your board after that."
@@ -782,6 +794,10 @@ export default {
     },
     {
      "id": "invite",
+     "model": {
+      "id": "speak.talk.room.invite",
+      "after": 0
+     },
      "title": "An invitation with a way out",
      "teach": [
       "“Omar, you’re not saying anything. What do you think?” Five heads turn. Omar thinks it’s fine, he says.\n\nDo it like this: say why you ask him, ask something small, and give him a way out. “Omar, you walked the route yesterday. Is there anything we should know? Later over coffee is fine too.”\n\nIf he says no, it is no. Drop by later. If he tells you something there, first ask: “May I pass that on, without your name?”"
@@ -1016,6 +1032,10 @@ export default {
     },
     {
      "id": "make",
+     "model": {
+      "id": "speak.talk.open.make",
+      "after": 0
+     },
      "title": "Rebuild with what or how",
      "teach": [
       "You already have the closed question in your head. Turn it round: take the answer out and put what or how in front.\n\n“Was it the traffic?” becomes: “What held him up?”\n\nOften this works: “Are you happy with it?” becomes “What do you make of it?”\n\nNot every question has to be open. To check or to decide, closed is fine: “Have the couplers been counted?” or “Do we load at seven or at eight?”"
@@ -1254,6 +1274,10 @@ export default {
     },
     {
      "id": "which",
+     "model": {
+      "id": "speak.talk.hook.which",
+      "after": 0
+     },
      "title": "Which word holds most",
      "teach": [
       "One sentence often has several hooks. Pick the word with something still behind it.\n\nWatch for: a judgement (disaster, hassle), a repeat (again, always), or something unfinished (actually, to be honest, as long as…).\n\nNumbers and names usually hold less. You can ask those later."
@@ -1480,6 +1504,10 @@ export default {
     },
     {
      "id": "precise",
+     "model": {
+      "id": "speak.talk.funnel.precise",
+      "after": 0
+     },
      "title": "Narrow, then check",
      "teach": [
       "Now you pick one piece: “Which list was missing?” That is narrow.\n\n“The flamingos’. And the new colleague gave them some of the penguins’.”\n\nLast, you check: say in one sentence what you heard and ask if it is right. “So the flamingos got penguin feed this morning, because the list wasn’t there. Is that right?”\n\nWide, narrow, check: that is the funnel."
@@ -1732,6 +1760,10 @@ export default {
     },
     {
      "id": "quiet",
+     "model": {
+      "id": "speak.talk.upward.quiet",
+      "after": 0
+     },
      "title": "One question, then nothing",
      "teach": [
       "You have asked it. Now comes the hardest count.\n\nDon’t fill the silence with: “…or maybe it’s too early, I understand that too.” That hands her the way out she didn’t need.\n\nLook at her and wait. In “Silence as an instrument” you practise that silence with your voice."
@@ -1963,6 +1995,10 @@ export default {
     },
     {
      "id": "detail",
+     "model": {
+      "id": "speak.talk.opener.detail",
+      "after": 0
+     },
      "title": "One thing about you, then back",
      "teach": [
       "After the opener you give something small of yourself, a detail of your own: “I came by bike, which was a mistake.” Then one question back: “Did you get caught too?”\n\nThe detail gives her something to react to. The question shows that this is not only about you.\n\nKeep it small. One detail is enough; save your life story for a long train ride. And one question, not a list."
@@ -2191,6 +2227,10 @@ export default {
     },
     {
      "id": "stop",
+     "model": {
+      "id": "speak.talk.exit.stop",
+      "after": 0
+     },
      "title": "One closing line, true reason",
      "teach": [
       "A chat is allowed to run out. End it yourself with a closing line: something kind about what he told you, plus why you are going. “I have to be at the test bench at one. Good luck with that caravan.”\n\nUse the real reason. Someone who says “just getting coffee” and sits down at his desk gets seen. Nothing special to do? “I’d better get back to it” is true enough.\n\nThen actually go."
@@ -2420,6 +2460,10 @@ export default {
     },
     {
      "id": "curious",
+     "model": {
+      "id": "speak.talk.floor.curious",
+      "after": 0
+     },
      "title": "Curious without prying",
      "teach": [
       "Ask about what is happening in front of you: “What are you looking for in a bottle like that?” He knows all about it and you know nothing, and you may let that show.\n\nLeave out for now: who does sloppy work, what he earns, how things are at home, and what he thinks of his boss. If you write something down, say what it is for and whether his name goes with it. If you do not know, say so, and find out."
@@ -2710,6 +2754,10 @@ export default {
     },
     {
      "id": "tactic",
+     "model": {
+      "id": "speak.talk.business.tactic",
+      "after": 0
+     },
      "title": "When friendliness becomes a trick",
      "teach": [
       "Interest turns into a trick when there is a hidden aim behind it that you would not say out loud.\n\nTest yourself. Would you have asked about her son’s exam if there could never be an assignment in it? Could you say why you are asking?\n\nWarning signs: you note private things in order to use them, you suddenly agree with everything, or every pleasant chat ends at your services.\n\nCaught yourself? Leave the offer for today."
@@ -2924,6 +2972,10 @@ export default {
     },
     {
      "id": "and",
+     "model": {
+      "id": "speak.talk.yesand.and",
+      "after": 0
+     },
      "title": "Yes, and",
      "teach": [
       "“Yes, and” has two halves. With “yes” you take her idea seriously. With “and” you bring something of your own: a first step, a person, an example.\n\n“Yes, and the night shift can go first, they taste everything anyway.”\n\nThat is adding to it. “Yes, nice” alone is too little: she has to carry it by herself again. One thing is enough. Five things, and it has become your plan."
@@ -3177,6 +3229,10 @@ export default {
     },
     {
      "id": "problem",
+     "model": {
+      "id": "speak.talk.build.problem",
+      "after": 0
+     },
      "title": "Then the problem, as a question",
      "teach": [
       "Now the problem may come. Say it as something you have to solve together: “Some guests don’t have a phone to hand. What do we do for them?”\n\nThat is solving it together. Ask it for real: he knows the campsite better than you do.\n\n“Have you even thought about that?” is not a question but a verdict with a question mark."
@@ -3451,6 +3507,10 @@ export default {
     },
     {
      "id": "stop",
+     "model": {
+      "id": "speak.talk.cool.stop",
+      "after": 0
+     },
      "title": "Where calming stops",
      "teach": [
       "If someone makes a threat, or someone can get hurt, you don’t mediate. Stop the meeting, don’t step between them yourself, and get the manager on site at once. If there is immediate danger, call 112.\n\nIf someone has been bullied or harassed, that is no quarrel to smooth over: the confidential adviser, or HR."
@@ -3708,6 +3768,10 @@ export default {
     },
     {
      "id": "question",
+     "model": {
+      "id": "speak.talk.steer.question",
+      "after": 0
+     },
      "title": "Name the question at hand",
      "teach": [
       "Close with the question you were on, in one sentence: “The question now: which rack takes the biggest crate?” Put it to someone, so that a turn starts straight away.\n\nWithout that sentence there is silence, and the first to speak in it is back on the roller door."

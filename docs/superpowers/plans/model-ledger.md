@@ -1547,3 +1547,44 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-27 | Review of cards plan step 12, the small screens | opus | 91 | 4 h 09 | 344k | approved after repairs; a corrected look back survives sync, a recording that cannot play no longer locks |
 | 2026-12-27 | Review of twelve grid planning, switchgear and transformer cards | opus | 104 | 2 h 07 | 193k | approved after repairs; three lesson faults corrected, Duval's borders tested against the 2002 article |
 | 2026-12-27 | Cold reading of three changed grid questions | opus | 1 | 1 min | 92k | one fact wrong (sparks do give acetylene), repaired; two wordings clearer |
+| 2026-12-29 | Proposals for two extra modules (interviews, data model) | opus | 52 | 11 min | 311k | both smaller than sketched; summary for Merijn, three questions |
+| 2026-12-29 | Plan for world.power after the answers of 29 December | fable | 73 | 19 min | 323k | fifth topic conflict, five wars, index of five countries, grid sector; three questions |
+| 2026-12-29 | Design for the sharper speaking practice, with six screens | fable | 59 | 24 min | 335k | variant of debate, own pace lines, tone apart from scores; four questions |
+| 2026-12-29 | Two roads at the end of the case Live op maandag | sonnet | ? | 45 min | ? | a turning card, optional data for every case; in review |
+| 2026-12-29 | world.power topic netherlands, four lessons | sonnet | 95 | 17 min | 216k | written, in review |
+| 2026-12-29 | world.power topic systems, four lessons | sonnet | 75 | 14 min | 216k | written, reviewed |
+| 2026-12-29 | Model cards speak.structure and speak.pressure | sonnet | 107 | 45 min | 227k | 45 cards, in review |
+| 2026-12-29 | Review of world.power systems | opus | ? | ? | ? | six facts corrected, voting example both ways, backslide lighter |
+| 2026-12-29 | Review of the two-roads card | sonnet | 18 | 18 min | 142k | merge; one false cost line corrected |
+| 2026-12-29 | Review of world.power netherlands | opus | 55 | 23 min | 353k | six facts corrected, 19 questions with new options, ten lessons for next writers |
+| 2026-12-29 | Cold reading of netherlands and systems | opus | 8 | 2 min | 132k | 61 clear, 21 second reading, 0 vague; one key in doubt (cabinet r2) |
+| 2026-12-29 | world.power topic order, four lessons | sonnet | ? | ~45 min | ? | written; reviewed together with conflict |
+| 2026-12-29 | Repair of 21 questions, netherlands and systems | sonnet | ? | ~15 min | ? | done, cabinet r2 rebuilt on two RVO guides |
+| 2026-12-29 | Second cold reading and blind guess, three topics | sonnet | 11 | 2 min | 141k | 110 clear, 12 second reading; guess netherlands 5/12, systems 18/26, eu 17/19 |
+| 2026-12-29 | world.power topic conflict, four lessons | sonnet | ? | ~50 min | ? | written; in review with order |
+| 2026-12-29 | Model cards perf.data and world.money | sonnet | ? | ~100 min | ? | 43 cards, in review |
+| 2026-12-29 | Cards plan step 13, the old lesson flow (pm.perform) | opus | ? | ~90 min | ? | built, stored results proven equal; in review |
+| 2026-12-29 | Second repair round, eu, systems, netherlands | sonnet | ? | ~15 min | ? | 42 questions with new options |
+| 2026-12-29 | Third cold reading and blind guess, eu and systems | sonnet | 9 | 2 min | 133k | 70 clear, 11 second reading; every key confirmed; guess eu 12/17, systems 17/23 |
+| 2026-12-29 | Review of world.power order and conflict | opus | ? | ~40 min | ? | five facts corrected, both sides in Sudan, Falklands and the veto, 21 questions with new options |
+| 2026-12-29 | Cold reading of order and conflict | sonnet | 8 | 2 min | 138k | 64 clear, 15 second reading, 4 vague; fairness remarks |
+| 2026-12-29 | History design to the 29 Dec rulings and writing plan | opus | ? | ~25 min | ? | 16 lessons, five sources of trouble named, 22 facts to check |
+| 2026-12-29 | Repair of order and conflict | sonnet | ? | ~15 min | ? | 46 questions, Ukraine question starts with the settled fact |
+| 2026-12-29 | Review of the speaking model cards | sonnet | ? | ~100 min | ? | 44 of 45 kept, one wrong figure corrected |
+| 2026-12-29 | Fifth cold reading, order and conflict | sonnet | 11 | 2 min | 131k | order 37/41 clear; conflict 30/42 |
+| 2026-12-29 | Practice-test bank of world.power, 60 items | sonnet | ? | ? | ? | 0 variants; blind guess still to do |
+| 2026-12-29 | Review of the data and money model cards | sonnet | ? | ? | ? | all 43 kept, sources tightened |
+| 2026-12-29 | Blind reading of the world.power bank | sonnet | 9 | 1 min | 124k | 46 clear, 14 second reading; 34 of 49 guessed as answered |
+| 2026-12-29 | Final round on the war questions | opus | ? | ? | ? | 42 questions rewritten, ceasefire/armistice distinction out |
+| 2026-12-29 | Sixth cold reading, order and conflict | sonnet | ? | ? | ? | conflict 39/42 clear, order 34/41 clear; conflict options still give the key away |
+| 2026-12-29 | Model cards for speak.talk and speak.voice | sonnet | ? | ? | ? | 31 cards |
+| 2026-12-29 | Review and repair of the world.power bank | opus | ? | ? | ? | four wrong keys found, 50 of 60 changed |
+| 2026-12-29 | Second blind reading of the world.power bank | sonnet | ? | ? | ? | 47 clear, 13 second reading, no key wrong |
+| 2026-12-29 | Blind guess on two live banks, as a comparison | sonnet | 2 | 8 s | 92k | 72 and 83 percent on live banks against 76 percent for politics |
+| 2026-12-29 | Last options round on the war questions; last clarity round on the bank | opus | ? | ? | ? | 29 questions, 13 items |
+| 2026-12-29 | Source run for world.history | haiku | ? | ? | ? | 8 found, 4 partly, 12 not found |
+| 2026-12-29 | world.history topic accel, 4 lessons | sonnet | ? | ? | ? | drafted, all sources opened after all |
+| 2026-12-29 | Review of world.history accel | opus | ? | ~12 min | ? | 25 of 43 questions replaced; India and China causes corrected |
+| 2026-12-29 | Review of the last lesson format change (step 13) | opus | 56 | 99 min | 330k | two broken deploy gates repaired, full smoke green |
+| 2026-12-29 | Cold reading of world.history accel | sonnet | 8 | 1 min | 119k | 34 clear, 8 second reading, 1 vague |
+| 2026-12-29 | Model cards for eng.maintenance and eng.safety | sonnet | 162 | 76 min | 311k | 42 cards; review by opus because of safety |

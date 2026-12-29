@@ -19,7 +19,7 @@ Afwijkingen van het plan: polder heeft 7 recallvragen (de validator wil per deel
 |---|---|---|---|---|
 | Provinciale Staten en waterschappen 17 maart 2027 | law | wet | 2027-03-31 | kiesraad.nl/verkiezingen/provinciale-staten |
 | Eerste Kamer 24 mei 2027 | law | wet | 2027-06-15 | kiesraad.nl/verkiezingen/eerste-kamer |
-| 342 gemeenten | law | stand januari 2026 | 2027-01-15, dan jaarlijks | cbs.nl, gemeentelijke indeling |
+| 341 gemeenten (342 in 2026) | law | vanaf 1 januari 2027 | jaarlijks, volgende 2028-01-01 | cbs.nl, gemeentelijke indeling |
 | 21 waterschappen, 12 provincies | law | stand december 2026 | 2028-01-15 | kiesraad.nl/verkiezingen/waterschappen |
 | Volgende Tweede Kamerverkiezing 15 mei 2030 | hague | wet | 2027-12-01 en bij elke val | kiesraad.nl/verkiezingen/tweede-kamer |
 | Formatie: gemiddeld ruim honderd, record 299, laatste 118 dagen | cabinet | stand december 2026 | bij een nieuwe formatie, anders 2028-01-15 | parlement.com/duur-kabinetsformaties |
@@ -55,7 +55,8 @@ Netsectortabel: alleen wat een organisatie publiek zei, met de stap; nooit waaro
 | Amendement, Senaat ja/nee | law | https://www.houseofrepresentatives.nl/how-parliament-works/how-bill-becomes-law |
 | 75 senatoren, kiescolleges, drie maanden | law | https://www.eerstekamer.nl/begrip/english_2 en /begrip/eerste_kamerverkiezingen |
 | Data 2027, 21 waterschappen, taken | law | https://www.kiesraad.nl/verkiezingen/provinciale-staten, /waterschappen, /eerste-kamer, /gemeenteraden |
-| 342 gemeenten | law | https://www.cbs.nl/nl-nl/onze-diensten/methoden/classificaties/overig/gemeentelijke-indelingen-per-jaar/indeling-per-jaar/gemeentelijke-indeling-op-1-januari-2026 |
+| 342 gemeenten in 2026 | law | https://www.cbs.nl/nl-nl/onze-diensten/methoden/classificaties/overig/gemeentelijke-indelingen-per-jaar/indeling-per-jaar/gemeentelijke-indeling-op-1-januari-2026 |
+| 341 vanaf 2027: alleen Wijdemeren wordt opgeheven | law | https://www.cbs.nl/nl-nl/onze-diensten/methoden/classificaties/overig/gemeentelijke-indelingen-per-jaar/indeling-per-jaar/gemeentelijke-indeling-op-1-januari-2027 (geopend 2026-12-29) |
 | Huis van Thorbecke, waterschap geen eigen laag | law | https://www.parlement.com/bestuurlijke-indeling |
 | Omgevingsplan, grote verbindingen | law | https://iplo.nl/thema/toepassing-regels-praktijk/hoogspanningsverbinding/ruimtelijke-inpassing/ |
 | Formatie, demissionair | cabinet | https://www.rijksoverheid.nl/regering/over-de-regering/kabinetsformatie |

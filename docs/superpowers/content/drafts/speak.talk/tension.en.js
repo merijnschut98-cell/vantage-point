@@ -33,6 +33,7 @@ export default {
         },
         {
           id: 'and',
+          model: { id: 'speak.talk.yesand.and', after: 0 },
           title: 'Yes, and',
           teach: [
             '“Yes, and” has two halves. With “yes” you take her idea seriously. With “and” you bring something of your own: a first step, a person, an example.\n\n“Yes, and the night shift can go first, they taste everything anyway.”\n\nThat is adding to it. “Yes, nice” alone is too little: she has to carry it by herself again. One thing is enough. Five things, and it has become your plan.',
@@ -256,6 +257,7 @@ export default {
         },
         {
           id: 'problem',
+          model: { id: 'speak.talk.build.problem', after: 0 },
           title: 'Then the problem, as a question',
           teach: [
             'Now the problem may come. Say it as something you have to solve together: “Some guests don’t have a phone to hand. What do we do for them?”\n\nThat is solving it together. Ask it for real: he knows the campsite better than you do.\n\n“Have you even thought about that?” is not a question but a verdict with a question mark.',
@@ -489,6 +491,7 @@ export default {
         },
         {
           id: 'stop',
+          model: { id: 'speak.talk.cool.stop', after: 0 },
           title: 'Where calming stops',
           teach: [
             'If someone makes a threat, or someone can get hurt, you don’t mediate. Stop the meeting, don’t step between them yourself, and get the manager on site at once. If there is immediate danger, call 112.\n\nIf someone has been bullied or harassed, that is no quarrel to smooth over: the confidential adviser, or HR.',
@@ -709,6 +712,7 @@ export default {
         },
         {
           id: 'question',
+          model: { id: 'speak.talk.steer.question', after: 0 },
           title: 'Name the question at hand',
           teach: [
             'Close with the question you were on, in one sentence: “The question now: which rack takes the biggest crate?” Put it to someone, so that a turn starts straight away.\n\nWithout that sentence there is silence, and the first to speak in it is back on the roller door.',

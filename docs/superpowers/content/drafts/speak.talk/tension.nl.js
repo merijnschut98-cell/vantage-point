@@ -33,6 +33,7 @@ export default {
         },
         {
           id: 'and',
+          model: { id: 'speak.talk.yesand.and', after: 0 },
           title: 'Ja, en',
           teach: [
             '“Ja, en” heeft twee helften. Met “ja” neem je haar idee serieus. Met “en” komt er iets van jou bij: een eerste stap, een persoon, een voorbeeld.\n\n“Ja, en de nachtploeg mag beginnen, die proeft toch al alles.”\n\nDat toevoegen heet aanvullen. Alleen “ja, leuk” is te weinig: dan moet zij het weer alleen dragen. Eén ding erbij is genoeg. Vijf dingen, en het is jouw plan geworden.',
@@ -256,6 +257,7 @@ export default {
         },
         {
           id: 'problem',
+          model: { id: 'speak.talk.build.problem', after: 0 },
           title: 'Dan het probleem, als vraag',
           teach: [
             'Nu mag het probleem. Zeg het als iets wat jullie samen moeten oplossen: “Een deel van de gasten heeft geen telefoon bij de hand. Hoe doen we het met hen?”\n\nDat heet samen oplossen. Vraag het echt: hij kent de camping beter dan jij.\n\n“Heb je daar wel over nagedacht?” is geen vraag maar een oordeel met een vraagteken.',
@@ -488,6 +490,7 @@ export default {
         },
         {
           id: 'stop',
+          model: { id: 'speak.talk.cool.stop', after: 0 },
           title: 'Waar kalmeren stopt',
           teach: [
             'Dreigt iemand, of kan iemand gewond raken, dan ga je niet bemiddelen. Stop het overleg, ga niet zelf tussen ze in staan, en haal direct de leidinggevende op de vloer. Is er direct gevaar, bel 112.\n\nIs iemand gepest of lastiggevallen, dan is dat geen ruzie om te sussen: de vertrouwenspersoon, of HR.',
@@ -708,6 +711,7 @@ export default {
         },
         {
           id: 'question',
+          model: { id: 'speak.talk.steer.question', after: 0 },
           title: 'Noem de vraag van nu',
           teach: [
             'Sluit af met de vraag waar het om ging, in één zin: “De vraag nu: welk rek krijgt de grootste kist?” Stel hem aan iemand, dan is er direct een beurt.\n\nZonder die zin blijft er stilte, en de eerste die daarin praat, begint weer over de rolpoort.',

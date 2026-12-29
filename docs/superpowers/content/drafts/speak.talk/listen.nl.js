@@ -44,6 +44,7 @@ export default {
         },
         {
           id: 'wrong',
+          model: { id: 'speak.talk.summary.wrong', after: 0 },
           title: 'Ernaast zitten mag',
           teach: [
             '“Nee, dat zagen vind ik niet erg. Maar niemand vertelt me waarom ze niet passen.”\n\nJe zat ernaast, en nu weet je het. Geef ook dit terug: “Ah, je wilt weten hoe het komt.” Sorry zeggen hoeft niet.\n\nHier gaat het vaker mis:\n1. Je zegt iets wat hij niet zei. “Dus de tekening deugt niet.” Dat is jouw conclusie.\n2. Je herhaalt alles letterlijk, als een papegaai.\n3. Je vraagt “klopt dat?” en praat zelf door.',
@@ -228,6 +229,7 @@ export default {
       parts: [
         {
           id: 'two',
+          model: { id: 'speak.talk.feeling.two', after: 0 },
           title: 'Twee boodschappen in één zin',
           teach: [
             'Gerrit, operator in een chipsfabriek, zegt: “De snijmachine is gemaakt.” Of hij zegt: “Nou, die ellendige snijmachine is dan toch gemaakt.”\n\nHet nieuws is hetzelfde. Toch weet je bij de tweede zin meer. Een boodschap heeft vaak twee helften, inhoud en gevoel: wat er gebeurde, en wat het met hem doet.\n\nZeg je alleen “Mooi, dan kunnen we door”, dan blijft de helft liggen waar hij net zijn best op deed.',
@@ -454,6 +456,7 @@ export default {
         },
         {
           id: 'under',
+          model: { id: 'speak.talk.worry.under', after: 0 },
           title: 'Vraag ernaar, raad niet',
           teach: [
             '“Jij bent bang dat je monteurs worden afgerekend.” Misschien klopt het. Maar je vertelt Rianne nu wat zij denkt.\n\nVraag liever één laag dieper. MORE PIES noemt dat inquiry: “Stel dat het bord er hangt. Wat mag er dan niet gebeuren?” Heb je een vermoeden, leg het dan als vraag op tafel: “Speelt het mee dat iedereen de vertraging ziet?”\n\nEn dan stil. Wat er komt, geef je terug. Over je bord praat je daarna.',
@@ -676,6 +679,7 @@ export default {
         },
         {
           id: 'invite',
+          model: { id: 'speak.talk.room.invite', after: 0 },
           title: 'Een uitnodiging met een uitweg',
           teach: [
             '“Omar, jij zegt niets. Wat vind jij?” Vijf hoofden draaien. Omar vindt het prima, zegt hij.\n\nDoe het zo: noem waarom je hem vraagt, vraag iets kleins, en geef hem een uitweg. “Omar, jij liep de route gisteren. Is er iets wat wij moeten weten? Mag ook straks bij de koffie.”\n\nZegt hij nee, dan is het nee. Loop later eens langs. Vertelt hij daar iets, vraag dan eerst: “Mag ik dat doorgeven, zonder je naam?”',
