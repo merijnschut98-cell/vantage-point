@@ -306,7 +306,8 @@ async function openLesson(page) {
     window.__app.openModule = () => Promise.resolve(mod);
     window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.sample', lessonId: 'eng.sample.grid' });
   });
-  await page.locator('.teach-card').waitFor();
+  await page.locator('.trail-go').click(); // into the deck: a lesson he is in the middle of
+  await page.locator('.screen.lesson .deck-top.teach-card').waitFor();
 }
 
 // A version waits (a second window holds it back). The page is loaded again, a lesson opens at once, and the second

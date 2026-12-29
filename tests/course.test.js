@@ -1,6 +1,6 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
-import { judge, startQuiz, answerQuiz, continueQuiz, applyLesson, applyDue, applySituation, markSayIt, applyPart, applyTopUp, lessonCards, seriesOf } from '../src/core/course.js';
+import { judge, applyLesson, applyDue, applySituation, markSayIt, applyPart, applyTopUp, lessonCards, seriesOf } from '../src/core/course.js';
 import { defaultState } from '../src/core/storage.js';
 import { sampleLesson } from './fixtures/micro-sample.js';
 
@@ -19,25 +19,6 @@ test('judge: choice by exact option; numeric within tolerance, never exact float
   assert.equal(judge(n, ''), false);
   assert.equal(judge(n, 'abc'), false);
   assert.equal(judge({ ...n, number: 0.3, tolerance: 0.0001 }, 0.1 + 0.2), true);
-});
-
-test('quiz: one miss goes ask → review → ask (misses only) → review → done; firstTry keeps the first result', () => {
-  const qs = [choice('l#r0'), choice('l#r1'), choice('l#r2')];
-  let s = startQuiz(qs);
-  assert.equal(s.phase, 'ask');
-  s = answerQuiz(s, qs, 'b');
-  s = answerQuiz(s, qs, 'a');
-  s = answerQuiz(s, qs, 'b');
-  assert.equal(s.phase, 'review');
-  assert.deepEqual(s.misses, [1]);
-  s = continueQuiz(s);
-  assert.deepEqual([s.phase, s.order, s.pass], ['ask', [1], 2]);
-  s = answerQuiz(s, qs, 'b');
-  assert.equal(s.phase, 'review');
-  assert.deepEqual(s.misses, []);
-  s = continueQuiz(s);
-  assert.equal(s.phase, 'done');
-  assert.deepEqual(s.firstTry, { 'l#r0': true, 'l#r1': false, 'l#r2': true });
 });
 
 test('applyLesson: 20 XP the first time, 0 on a retake; passed stays the first time; days and streak count each session', () => {
@@ -165,13 +146,8 @@ test('glossary: every term with its lesson, sorted without regard to case', () =
   assert.equal(g[1].moduleId, 'eng.flow');
 });
 
-import { lessonPhases, recallQuestions, questionById } from '../src/core/course.js';
+import { recallQuestions, questionById } from '../src/core/course.js';
 import { isRebuildableId } from '../src/core/share.js';
-
-test('lesson phases: pre only when there are prequestions', () => {
-  assert.deepEqual(lessonPhases({ pre: [{}], teach: ['a'] }), ['pre', 'teach', 'example', 'quiz']);
-  assert.deepEqual(lessonPhases({ pre: [], teach: ['a'] }), ['teach', 'example', 'quiz']);
-});
 
 test('recall questions get stable ids; questionById resolves them', () => {
   const lesson = { id: 'eng.flow.takt', recall: [choice('x'), choice('y'), choice('z', 'c')] };
@@ -215,66 +191,6 @@ test('retaking a passed lesson never moves a question up without spacing (only a
   assert.equal(s.courseReviews['nl|eng.flow.takt#r0'].box, 2, 'still box 2 after same-day retakes');
   s = applyLesson(s, { subject: 'eng', lessonId: 'eng.flow.takt', firstTry: { 'eng.flow.takt#r0': false }, lang: 'nl' }, TODAY, NOW + 3).state;
   assert.equal(s.courseReviews['nl|eng.flow.takt#r0'].box, 1, 'a miss still resets');
-});
-
-import { backQuiz } from '../src/core/course.js';
-
-test('quiz: back undoes the previous answer within a pass, so it can be answered again', () => {
-  const qs = [choice('l#r0'), choice('l#r1'), choice('l#r2')];
-  let s = startQuiz(qs);
-  assert.equal(backQuiz(s, qs), s, 'nothing to undo on the first question');
-  s = answerQuiz(s, qs, 'a'); // wrong by accident
-  s = backQuiz(s, qs);
-  assert.equal(s.i, 0);
-  assert.equal('l#r0' in s.firstTry, false);
-  assert.deepEqual(s.misses, []);
-  s = answerQuiz(s, qs, 'b');
-  s = answerQuiz(s, qs, 'b');
-  s = answerQuiz(s, qs, 'b');
-  assert.equal(s.phase, 'review');
-  assert.equal(backQuiz(s, qs), s, 'no going back once the answers are shown');
-  assert.deepEqual(s.firstTry, { 'l#r0': true, 'l#r1': true, 'l#r2': true });
-});
-
-// Polish: going back shows what he picked the first time.
-test('quiz: back keeps the taken-back answer and its guess flag as prev, for that question only', () => {
-  const qs = [choice('l#r0'), choice('l#r1'), { id: 'l#r2', q: 'n?', number: 50, tolerance: 0, unit: 's', why: 'w' }];
-  let s = startQuiz(qs);
-  assert.equal(s.prev, null, 'nothing picked before the first answer');
-  s = answerQuiz(s, qs, 'a', false);
-  s = backQuiz(s, qs);
-  assert.deepEqual(s.prev, { id: 'l#r0', value: 'a', sure: false });
-  s = answerQuiz(s, qs, 'b');
-  assert.equal(s.prev, null, 'answering again clears it');
-  s = answerQuiz(s, qs, 'c');
-  s = answerQuiz(s, qs, '49,5');
-  assert.equal(s.phase, 'review');
-  s = continueQuiz(s);
-  s = answerQuiz(s, qs, 'b', true);
-  s = backQuiz(s, qs);
-  assert.deepEqual(s.prev, { id: 'l#r1', value: 'b', sure: true }, 'a later pass keeps the value too');
-});
-
-import { guessFeedback, lessonBack } from '../src/core/course.js';
-
-test('guess feedback: each guess next to the right answer and the why; unanswered ones are skipped', () => {
-  const lesson = { pre: [{ q: 'A?', options: ['x', 'y'], answer: 'y', why: 'wy' }, { q: 'N?', number: 50, tolerance: 0, unit: 's', why: 'wn' }, { q: 'C?', options: ['p', 'q'], answer: 'p', why: 'wc' }] };
-  const fb = guessFeedback(lesson, ['x', '50', undefined]);
-  assert.equal(fb.length, 2);
-  assert.deepEqual(fb[0], { q: 'A?', guess: 'x', answer: 'y', ok: false, why: 'wy' });
-  assert.deepEqual(fb[1], { q: 'N?', guess: '50 s', answer: '50 s', ok: true, why: 'wn' });
-});
-
-test('lesson back: one step back at a time, through guesses, read blocks, example and check', () => {
-  const lesson = { pre: [{}, {}], teach: ['a', 'b', 'c'], example: {}, recall: [] };
-  const phases = ['pre', 'teach', 'example', 'quiz'];
-  const b = (p, block = 0, pre = 0) => lessonBack({ p, block, pre }, phases, lesson);
-  assert.equal(b(0, 0, 0), null, 'nothing before the first guess');
-  assert.deepEqual(b(0, 0, 1), { p: 0, block: 0, pre: 0 });
-  assert.deepEqual(b(1, 0, 1), { p: 0, block: 0, pre: 1 }, 'from the first read block to the last guess');
-  assert.deepEqual(b(1, 2, 1), { p: 1, block: 1, pre: 1 });
-  assert.deepEqual(b(2, 0, 1), { p: 1, block: 2, pre: 1 }, 'from the example to the last read block');
-  assert.deepEqual(b(3, 0, 1), { p: 2, block: 0, pre: 1 });
 });
 
 import { prepQuestions } from '../src/core/course.js';
@@ -338,47 +254,6 @@ test('a prep session counts once, like a due session', () => {
   assert.equal(r.state.courses.eng.sessions.length, 1);
   const again = applyDue(r.state, { subject: 'eng', results: {}, lang: 'nl', prep: 'ev1' }, PDAY, NOW + 1);
   assert.deepEqual(again.state.courses.eng.prepped, ['ev1']);
-});
-
-import { hintQuiz } from '../src/core/course.js';
-
-// A hint instead of "I know it / I'm guessing": sure is !hinted.
-test('quiz: a hint is taken once per question; on the first pass the answer then counts as not sure', () => {
-  const qs = [choice('l#r0'), choice('l#r1')];
-  let s = startQuiz(qs);
-  assert.deepEqual(s.hints, {});
-  s = hintQuiz(s, qs);
-  assert.deepEqual(s.hints, { 'l#r0': true });
-  assert.equal(hintQuiz(s, qs), s, 'a second tap changes nothing');
-  s = answerQuiz(s, qs, 'b');
-  s = answerQuiz(s, qs, 'a');
-  assert.deepEqual(s.sure, { 'l#r0': false, 'l#r1': true }, 'hinted → not sure; no hint → sure');
-  assert.deepEqual(s.firstTry, { 'l#r0': true, 'l#r1': false });
-  assert.equal(hintQuiz(s, qs), s, 'no hint once the answers are shown');
-  s = continueQuiz(s);
-  assert.deepEqual(s.hints, {}, 'a new pass starts without hints');
-  s = hintQuiz(s, qs);
-  assert.deepEqual(s.hints, { 'l#r1': true }, 'a hint on a retry is allowed');
-  s = answerQuiz(s, qs, 'b');
-  assert.deepEqual(s.sure, { 'l#r0': false, 'l#r1': true }, 'later passes do not change it');
-});
-
-test('quiz: back remembers the hint per question, and answering again keeps it', () => {
-  const qs = [choice('l#r0'), choice('l#r1'), choice('l#r2')];
-  let s = startQuiz(qs);
-  s = hintQuiz(s, qs);
-  s = answerQuiz(s, qs, 'a');
-  s = answerQuiz(s, qs, 'b');
-  s = backQuiz(s, qs);
-  assert.deepEqual(s.hints, { 'l#r0': true }, 'no hint on r1, the hint on r0 stays');
-  s = backQuiz(s, qs);
-  assert.equal(s.i, 0);
-  assert.equal(s.hints['l#r0'], true, 'back on the hinted question: the hint is still shown');
-  assert.deepEqual(s.prev, { id: 'l#r0', value: 'a', sure: false });
-  s = answerQuiz(s, qs, 'b');
-  assert.deepEqual(s.sure, { 'l#r0': false }, 'a hint can’t be taken back');
-  s = answerQuiz(s, qs, 'b');
-  assert.deepEqual(s.sure, { 'l#r0': false, 'l#r1': true });
 });
 
 test('applyLesson / applyDue: correct after a hint keeps the box (a new one starts at 1); without a hint it climbs', () => {

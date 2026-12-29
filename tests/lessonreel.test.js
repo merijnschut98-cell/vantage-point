@@ -231,23 +231,6 @@ test('the last part ends in the lesson card with the bonus', async () => {
   assert.equal(root.querySelector('.part-finish'), null);
 });
 
-test('a module that is not in the pilot keeps the old flow with its finish moment', async () => {
-  const { app } = fakeApp();
-  const root = await openTrail(app, 'eng.sample');
-  assert.equal(root.querySelector('.lesson-trail'), null, 'no trail outside the pilot');
-  assert.equal(root.querySelector('.reel'), null);
-  assert.ok(root.querySelector('.pre-card'));
-  for (let i = 0; i < 40 && !root.querySelector('.part-finish'); i++) {
-    if (root.querySelector('.quiz-card')) { const q = all.find((x) => x.q === root.querySelector('.quiz-q').textContent); [...root.querySelectorAll('.opt')].find((o) => o.textContent === q.answer).click(); }
-    else if (root.querySelector('.quiz-review')) root.querySelector('.quiz-review .btn-primary').click();
-    else if (root.querySelector('.pre-card') && root.querySelector('.opt')) root.querySelector('.opt').click();
-    else [...root.querySelectorAll('.btn-primary')].at(-1).click();
-    await tick();
-  }
-  assert.ok(root.querySelector('.part-finish'));
-  assert.ok(!root.querySelector('.part-bar-label').classList.contains('sr'));
-});
-
 test('XP comes once per part: swiping back and forth over an answered question card adds nothing', async () => {
   const { app } = fakeApp();
   const root = await open(app);
@@ -644,20 +627,6 @@ test('a micro lesson left halfway starts over clean: a missed card gets a fresh 
   assert.equal(app.state.courses.eng.lessons[LESSON_ID].again, undefined);
 });
 
-test('a module outside the pilot never gets cards', async () => {
-  const { app } = fakeApp();
-  const root = await openTrail(app, 'eng.sample');
-  for (let i = 0; i < 40 && !root.querySelector('.part-finish'); i++) {
-    if (root.querySelector('.quiz-card')) { const q = all.find((x) => x.q === root.querySelector('.quiz-q').textContent); [...root.querySelectorAll('.opt')].find((o) => o.textContent === q.answer).click(); }
-    else if (root.querySelector('.quiz-review')) { assert.ok(root.querySelector('.quiz-review')); root.querySelector('.quiz-review .btn-primary').click(); }
-    else if (root.querySelector('.pre-card') && root.querySelector('.opt')) root.querySelector('.opt').click();
-    else [...root.querySelectorAll('.btn-primary')].at(-1).click();
-    await tick();
-  }
-  assert.equal(app.state.xp, 4);
-  assert.equal(app.state.courses.eng.lessons[LESSON_ID].again, undefined);
-});
-
 test('deck: no word buttons on a card: two arrows named for a screen reader; the done card keeps its primary button', async () => {
   const { app } = fakeApp(); const root = await open(app);
   cur(root).querySelector('.opt').click(); key('PageDown');
@@ -742,15 +711,6 @@ test('flash: the open card shows what he typed as text and stores none of it', a
   assert.ok(!JSON.stringify(app.state).includes('mijn zet'));
   assert.equal(app.state.xp, xp);
   assert.equal(app.state.courses.eng.lessons[LESSON_ID].again, undefined);
-});
-test('flash: outside the pilot the faded example keeps its reveal button', async () => {
-  const { app } = fakeApp(withParts(done('push', 'kwh', 'phases')), fadedMod());
-  const root = document.createElement('div');
-  stops.push(renderLesson(app, params('eng.sample'), root));
-  await tick();
-  for (let i = 0; i < 6 && !root.querySelector('.reveal-btn'); i++) { const b = [...root.querySelectorAll('.btn-primary')].at(-1); if (!b) break; b.click(); await tick(); }
-  assert.ok(root.querySelector('.reveal-btn'));
-  assert.equal(root.querySelector('.fc'), null);
 });
 test('flash: a number guess flips on the Gok button; an empty field is stored as a question mark', async () => {
   const numMod = normaliseModule(sampleModule('nl', (l) => { l.pre = [{ q: 'Hoeveel volt?', number: 230, unit: 'V', why: 'w' }]; }));
@@ -1205,4 +1165,24 @@ test('split example: its pictures stand on the second card, once', async () => {
   assert.equal(cur(root).querySelectorAll('.picture').length, 0);
   key('PageDown');
   assert.equal(cur(root).querySelectorAll('.picture').length, 1);
+});
+
+test('a micro lesson done plays its two notes only with the sound of a celebration on', async () => {
+  let notes = 0;
+  const node = () => ({ frequency: {}, gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect: (n) => n, start() { notes += 1; }, stop() {} });
+  const had = window.AudioContext;
+  window.AudioContext = class { constructor() { this.state = 'running'; this.currentTime = 0; } createOscillator() { return node(); } createGain() { return node(); } };
+  try {
+    for (const cheer of [false, true]) {
+      notes = 0;
+      const state = defaultState();
+      const { app } = fakeApp({ ...state, settings: { ...state.settings, sound: true, cheer } });
+      const root = await open(app);
+      cur(root).querySelector('.opt').click();
+      for (let i = 0; i < 6 && !cur(root).classList.contains('quiz-pane'); i++) key('ArrowRight');
+      answerAll(cur(root));
+      assert.ok(app.state.courses.eng.lessons[LESSON_ID].parts, 'the micro lesson is done');
+      assert.equal(notes > 0, cheer, `cheer ${cheer}`);
+    }
+  } finally { window.AudioContext = had; }
 });

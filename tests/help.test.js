@@ -117,23 +117,24 @@ test('no help for a part without teach blocks', () => {
 
 // ---- on the screen ----
 const t = translator('nl');
-const primary = (root) => [...root.querySelectorAll('.btn-primary')].at(-1);
-async function toTeach(root) {
-  for (let i = 0; i < 6 && root.querySelector('.pre-card'); i++) { const o = root.querySelector('.opt'); if (o) o.click(); else primary(root).click(); await tick(); }
-}
+const top = (root) => root.querySelector('.deck-top');
+const key = (k) => document.dispatchEvent('keydown', { key: k });
 test('every teach screen has the help after the teach text, and no other screen has it', async () => {
   const app = { t, lang: 'nl', state: defaultState(), navSeq: 1, today: () => '2026-12-12', go() {}, setSubject() {}, setState(s) { this.state = s; }, openModule: () => Promise.resolve(mod), openModuleTerms: () => Promise.resolve(mod), startSayIt() {} };
   const root = document.createElement('div');
-  renderLesson(app, { subject: 'eng', moduleId: 'eng.sample', lessonId: LESSON_ID }, root);
+  const stop = renderLesson(app, { subject: 'eng', moduleId: 'eng.sample', lessonId: LESSON_ID }, root);
   await tick();
-  assert.equal(root.querySelector('.help'), null, 'not on the guess question');
-  await toTeach(root);
-  const card = root.querySelector('.teach-card');
-  assert.ok(card, 'a teach screen');
+  root.querySelector('.trail-go').click();
+  assert.equal(top(root).querySelector('.help'), null, 'not on the guess question');
+  top(root).querySelector('.opt').click();
+  key('ArrowRight');
+  const card = top(root);
+  assert.ok(card.classList.contains('teach-card'), 'a teach screen');
   const kids = [...card.children].flatMap((c) => (c.className === 'folds' ? [...c.children] : [c])).map((c) => c.className.split(' ')[0]);
   assert.ok(kids.indexOf('help') > kids.indexOf('teach-text'), `help after the teach text: ${kids}`);
-  assert.equal(root.querySelectorAll('.help').length, 1);
-  primary(root).click();
-  await tick();
-  assert.equal(root.querySelector('.help'), null, 'not on the questions');
+  assert.equal(card.querySelectorAll('.help').length, 1);
+  key('ArrowRight');
+  assert.ok(top(root).querySelector('.quiz-q'));
+  assert.equal(top(root).querySelector('.help'), null, 'not on the questions');
+  stop();
 });
