@@ -106,7 +106,7 @@ export default {
       bottom: L('Prijzen stijgen minder hard', 'Prices rise more slowly'),
     },
     parts: [
-      [L('Lenen en sparen', 'Borrowing and saving'), L('Bij een hogere rente is lenen duurder en loont sparen meer. Er wordt minder gekocht.', 'Rate up: that makes loans dearer and saving pays more, so there is less bought.')],
+      [L('Lenen en sparen', 'Borrowing and saving'), L('Bij een hogere rente is lenen duurder en loont sparen meer. Er wordt minder gekocht.', 'Rate up: that makes loans dearer and saving pays more. The result: less bought.')],
       [L('Verwachtingen', 'Expectations'), L('Bij een lage verwachting van de inflatie zijn kleinere verhogingen van loon en prijs genoeg.', 'With a low expectation of inflation, smaller rises in pay and prices are enough.')],
       [L('Wisselkoers', 'Exchange rate'), L('De rente maakt de euro vaak sterker, en dat maakt invoer goedkoper.', 'A higher rate leaves the euro often stronger, and that makes imports cheaper.')],
       [L('Gevolg', 'Result'), L('Prijzen stijgen minder hard, al duurt dat lang en is het niet zeker.', 'Prices rise more slowly, though it takes long and is not certain.')],
