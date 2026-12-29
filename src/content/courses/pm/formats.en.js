@@ -98,6 +98,7 @@ export default {
         },
         {
           id: 'output',
+          model: { id: 'pm.formats.catalogue.output', after: 0 },
           title: 'Every meeting an output',
           teach: [
             'Every meeting has a meeting output you can point to: a decision, a list, a map or an agreement. If you cannot name the output, the meeting is a candidate to drop or to replace with a message.',
@@ -327,6 +328,7 @@ export default {
         },
         {
           id: 'preread',
+          model: { id: 'pm.formats.kickoff.preread', after: 0 },
           title: 'The pre-read',
           teach: [
             'Send a one-page pre-read two days ahead: the goal in one sentence, the scope, who is invited and why, and the agenda. Whoever reads it does not need to hear in the room what is already there. That lets you shorten blocks: the pre-read replaces the explanation, the kick-off is for agreements.',
@@ -345,6 +347,7 @@ export default {
         },
         {
           id: 'result',
+          model: { id: 'pm.formats.kickoff.result', after: 1 },
           title: 'What is settled at the end',
           teach: [
             'At the end five things are fixed. A goal sentence everyone agrees with. The roles. The meeting rhythm. The working agreements: a few agreements on how to work together, such as replying within a day and putting decisions in one list. The first three actions, each with an owner and a date.',
@@ -561,6 +564,7 @@ export default {
         },
         {
           id: 'cadence',
+          model: { id: 'pm.formats.system.cadence', after: 0 },
           title: 'The rhythm of each meeting',
           teach: [
             'The cadence is the rhythm of a meeting. As a rule of thumb it follows how fast the work changes: daily or weekly for coordination, monthly for decisions, at milestones for learning. A milestone is a checkpoint with a date, such as “pilot ready”.',
@@ -822,6 +826,7 @@ export default {
       parts: [
         {
           id: 'invite',
+          model: { id: 'pm.formats.governance.invite', after: 0 },
           title: 'The invite list is power',
           teach: [
             'Whoever is in the room shapes the decision. An invite list is a power decision: whoever is there counts, whoever is not there can block it later. Ask for every meeting: who has to be there, who is there now, and who should have been there?\n\nSuch a meeting is then governance: the agreement on who decides what and how it gets settled.',
@@ -874,6 +879,7 @@ export default {
         },
         {
           id: 'audit',
+          model: { id: 'pm.formats.governance.audit', after: 0 },
           title: 'The meeting audit',
           teach: [
             'Questions for a meeting audit: how many hours a week does this team spend in meetings, what does each produce, who is in without a role, and what happens if it stops for four weeks? Add: who is the owner?',
@@ -1095,6 +1101,7 @@ export default {
         },
         {
           id: 'design',
+          model: { id: 'pm.formats.workshop.design', after: 0 },
           title: 'Four questions for the design',
           teach: [
             'You design a session with four questions. Purpose: why now, and what changes through the session? Output: what is there at the end? Participants: who has the knowledge or has to accept it later? Agenda: blocks with minutes.\n\nAnswer them in that order. Whoever starts with the agenda picks formats without knowing what for.',
@@ -1129,6 +1136,7 @@ export default {
         },
         {
           id: 'roles',
+          model: { id: 'pm.formats.workshop.roles', after: 1 },
           title: 'Three roles in the room',
           teach: [
             'Three roles. The facilitator leads the process and does not steer the content. The outcome owner is whoever will use the result and decide about it; they are present at the opening and the close. The scribe writes visibly and photographs the result.',
@@ -1856,6 +1864,7 @@ export default {
       parts: [
         {
           id: 'contract',
+          model: { id: 'pm.formats.facilitation.contract', after: 0 },
           title: 'First a contract',
           teach: [
             'Facilitating begins before the session, with a contract. Agree with the sponsor what the session is about; that is called contracting the outcome: what is fixed, what is open, what happens to the output and who decides. Put it on one page. If everything is fixed, it is not a workshop but a presentation, and you call it that.',
@@ -2139,6 +2148,7 @@ export default {
         },
         {
           id: 'blocking',
+          model: { id: 'pm.formats.diverge.blocking', after: 0 },
           title: 'Why an open round fails',
           teach: [
             'An open brainstorm has a problem: only one person speaks at a time. The others wait for their turn, hold on to their idea, forget it or let it go. That is called production blocking. Diehl and Stroebe (1987) found in their experiments that this explained most of why groups produce fewer ideas than as many people working apart. Fear of being judged and free riding played a smaller part. Still say “often” and not “always”: it depends on the group and the task.',
@@ -2155,6 +2165,7 @@ export default {
         },
         {
           id: 'silent',
+          model: { id: 'pm.formats.diverge.silent', after: 0 },
           title: 'Silent writing and clustering',
           teach: [
             'Silent writing (also brainwriting) solves that. Everyone writes ideas alone on sticky notes for five minutes. Then you share them, group similar ideas and name the groups: affinity grouping. Quiet people count and a high position steers less.',
@@ -2642,6 +2653,7 @@ export default {
         },
         {
           id: 'crowd',
+          model: { id: 'pm.formats.decide.crowd', after: 1 },
           title: 'Dominant voices and decision notes',
           teach: [
             'A dominant voice and hierarchy in the room call for an approach. Let people write silently first and vote simultaneously, so nobody follows the others. Let the highest in rank speak last. Invite quiet people by name. Anonymous votes help if people depend on each other’s judgment.',
@@ -2899,6 +2911,7 @@ export default {
         },
         {
           id: 'loop',
+          model: { id: 'pm.formats.legitimacy.loop', after: 0 },
           title: 'Feedback after the session',
           teach: [
             'Make sure of closing the loop: the output reaches the owner within an agreed time and the owner comes back with an answer within, say, two weeks. What was adopted, what not and why? Not adopting is allowed, if explained. Without closing the loop the session has cost a lot of time and produced no trust.',
@@ -3346,6 +3359,7 @@ export default {
       parts: [
         {
           id: 'who',
+          model: { id: 'pm.formats.interviews.who', after: 0 },
           title: 'Whom you interview',
           teach: [
             'An interview round at the start of a project produces themes you find nowhere in documents. Choose eight to ten people across levels and roles, a sample across levels: operators, planners, a team lead, a manager, someone from the process before or after. Ask the sponsor for a list and add two yourself. A common practice in consulting assignments; there is no fixed standard. An interview round belongs in Define and Measure.',
@@ -3362,6 +3376,7 @@ export default {
         },
         {
           id: 'guide',
+          model: { id: 'pm.formats.interviews.guide', after: 0 },
           title: 'The interview guide',
           teach: [
             'Make an interview guide with five open questions. For example: What does a normal week look like? What do you run into? What goes well and should stay? What would you change first? Whom else should I talk to? Duration: 45 minutes. Listen, ask follow-up questions and do not propose solutions yourself.',
@@ -3399,6 +3414,7 @@ export default {
         },
         {
           id: 'theme',
+          model: { id: 'pm.formats.interviews.theme', after: 0 },
           title: 'Theming',
           teach: [
             'Then theming: put each point on a note, group them into about five themes, count how many people named each theme and pick one quote per theme.',
@@ -3896,6 +3912,7 @@ export default {
         },
         {
           id: 'follow',
+          model: { id: 'pm.formats.kaizenevent.follow', after: 0 },
           title: 'The follow-up list',
           teach: [
             'The follow-up list makes or breaks the event: every action with an owner and a date, a quarter of an hour together every week for the first 30 days. One person owns the list afterwards. No owner, and the improvements stay on the shelf and the department learns that events are a lot of effort without results.',

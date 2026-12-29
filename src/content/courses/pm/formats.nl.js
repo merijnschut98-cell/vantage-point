@@ -98,6 +98,7 @@ export default {
         },
         {
           id: 'output',
+          model: { id: 'pm.formats.catalogue.output', after: 0 },
           title: 'Elk overleg een opbrengst',
           teach: [
             'Elk overleg heeft een opbrengst van een overleg (meeting output) die je kunt aanwijzen: een besluit, een lijst, een kaart of een afspraak. Kun je de opbrengst niet noemen, dan is het overleg een kandidaat om te schrappen of te vervangen door een bericht.',
@@ -327,6 +328,7 @@ export default {
         },
         {
           id: 'preread',
+          model: { id: 'pm.formats.kickoff.preread', after: 0 },
           title: 'Het voorleesstuk',
           teach: [
             'Stuur twee dagen vooraf een voorleesstuk (pre-read) van één pagina: het doel in één zin, de scope, wie er is uitgenodigd en waarom, en de agenda. Wie het leest, hoeft in de zaal niet meer te horen wat er al staat. Zo kun je blokken korter maken: het voorleesstuk vervangt de uitleg, de kick-off is voor afspraken.',
@@ -345,6 +347,7 @@ export default {
         },
         {
           id: 'result',
+          model: { id: 'pm.formats.kickoff.result', after: 1 },
           title: 'Wat er aan het eind ligt',
           teach: [
             'Aan het eind liggen er vijf dingen vast. Een doelzin waar iedereen het mee eens is. De rollen. Het overlegritme. De werkafspraken (working agreements): een paar afspraken over samenwerken, zoals binnen een dag reageren en besluiten in één lijst zetten. De eerste drie acties, elk met een eigenaar en een datum.',
@@ -561,6 +564,7 @@ export default {
         },
         {
           id: 'cadence',
+          model: { id: 'pm.formats.system.cadence', after: 0 },
           title: 'Het ritme van elk overleg',
           teach: [
             'De cadans (cadence) is het ritme van een overleg. Als vuistregel volgt hij de snelheid waarmee het werk verandert: dagelijks of wekelijks voor afstemming, maandelijks voor besluiten, bij mijlpalen voor leren. Een mijlpaal is een controlepunt met een datum, zoals “pilot klaar”.',
@@ -822,6 +826,7 @@ export default {
       parts: [
         {
           id: 'invite',
+          model: { id: 'pm.formats.governance.invite', after: 0 },
           title: 'De uitnodigingslijst is macht',
           teach: [
             'Wie er in de zaal zit, bepaalt het besluit. Een uitnodigingslijst is een machtsbesluit: wie erbij zit telt, wie er niet bij zit kan het later blokkeren. Vraag bij elk overleg: wie moet erbij zitten, wie zit er nu, en wie had er moeten zitten?\n\nZo’n overleg is dan governance: de afspraak wie wat besluit en hoe dat wordt afgedaan.',
@@ -874,6 +879,7 @@ export default {
         },
         {
           id: 'audit',
+          model: { id: 'pm.formats.governance.audit', after: 0 },
           title: 'De overlegaudit',
           teach: [
             'Vragen voor een overlegaudit (meeting audit): hoeveel uur per week zit dit team in overleg, wat levert elk overleg op, wie zit erin zonder rol, en wat gebeurt er als het vier weken stopt? Voeg toe: wie is de eigenaar?',
@@ -1095,6 +1101,7 @@ export default {
         },
         {
           id: 'design',
+          model: { id: 'pm.formats.workshop.design', after: 0 },
           title: 'Vier vragen voor het ontwerp',
           teach: [
             'Een sessie ontwerp je met vier vragen. Doel: waarom nu, en wat verandert er door de sessie? Uitkomst: wat ligt er aan het eind? Deelnemers: wie heeft de kennis of moet het straks accepteren? Agenda: blokken met minuten.\n\nBeantwoord ze in die volgorde. Wie met de agenda begint, kiest werkvormen zonder te weten waarvoor.',
@@ -1129,6 +1136,7 @@ export default {
         },
         {
           id: 'roles',
+          model: { id: 'pm.formats.workshop.roles', after: 1 },
           title: 'Drie rollen in de zaal',
           teach: [
             'Drie rollen. De facilitator leidt het proces en stuurt niet op de inhoud. De eigenaar van de uitkomst (outcome owner) is wie de uitkomst straks gebruikt en erover beslist; die is bij de opening en het slot aanwezig. De scribent (scribe) schrijft zichtbaar op en fotografeert het resultaat.',
@@ -1856,6 +1864,7 @@ export default {
       parts: [
         {
           id: 'contract',
+          model: { id: 'pm.formats.facilitation.contract', after: 0 },
           title: 'Eerst een contract',
           teach: [
             'Faciliteren begint voor de sessie met een contract. Spreek met de sponsor af waar de sessie over gaat; dat heet uitkomst contracteren (contracting the outcome): wat staat vast, wat is open, wat gebeurt er met de uitkomst en wie beslist. Leg het op een pagina vast. Staat alles vast, dan is het geen werksessie maar een presentatie, en noem je het zo.',
@@ -2139,6 +2148,7 @@ export default {
         },
         {
           id: 'blocking',
+          model: { id: 'pm.formats.diverge.blocking', after: 0 },
           title: 'Waarom een open ronde faalt',
           teach: [
             'Een open brainstorm heeft een probleem: er praat er maar één tegelijk. De anderen wachten op hun beurt, houden hun idee vast, vergeten het of laten het varen. Dat heet productieblokkade (production blocking). Diehl en Stroebe (1987) vonden in hun experimenten dat dit het grootste deel verklaarde van waarom groepen minder ideeën opleveren dan even veel mensen die apart werken. Angst voor een oordeel en meeliften speelden een kleinere rol. Zeg toch “vaak” en niet “altijd”: het hangt af van de groep en de taak.',
@@ -2155,6 +2165,7 @@ export default {
         },
         {
           id: 'silent',
+          model: { id: 'pm.formats.diverge.silent', after: 0 },
           title: 'Stil schrijven en clusteren',
           teach: [
             'Stil schrijven (silent writing, ook brainwriting) lost dat op. Iedereen schrijft vijf minuten alleen ideeën op geeltjes. Daarna deel je ze, groepeer je gelijke ideeën en geef je de groepen een naam: clusteren (affinity grouping). Stille mensen tellen mee en een hoge functie stuurt minder.',
@@ -2642,6 +2653,7 @@ export default {
         },
         {
           id: 'crowd',
+          model: { id: 'pm.formats.decide.crowd', after: 1 },
           title: 'Dominante stemmen en besluitnotities',
           teach: [
             'Een dominante stem en hiërarchie in de zaal vragen om een aanpak. Laat eerst stil schrijven en simultaan stemmen, zodat niemand de anderen volgt. Laat de hoogste in rang als laatste spreken. Nodig stille mensen bij naam uit. Anonieme stemmen helpen als mensen afhankelijk zijn van elkaars oordeel.',
@@ -2899,6 +2911,7 @@ export default {
         },
         {
           id: 'loop',
+          model: { id: 'pm.formats.legitimacy.loop', after: 0 },
           title: 'Terugkoppeling na de sessie',
           teach: [
             'Zorg voor terugkoppeling (closing the loop): de uitkomst bereikt de eigenaar binnen een afgesproken tijd en die komt binnen bijvoorbeeld twee weken terug met een antwoord. Wat is overgenomen, wat niet en waarom? Niet overnemen mag, mits uitgelegd. Zonder terugkoppeling heeft de sessie wel veel tijd gekost en geen vertrouwen opgeleverd.',
@@ -3346,6 +3359,7 @@ export default {
       parts: [
         {
           id: 'who',
+          model: { id: 'pm.formats.interviews.who', after: 0 },
           title: 'Wie je interviewt',
           teach: [
             'Een interviewronde aan het begin van een project levert thema’s op die je nergens in documenten vindt. Kies acht tot tien mensen over lagen en rollen heen, een steekproef over lagen (sample across levels): uitvoerders, planners, een teamleider, een manager, iemand uit het proces ervoor of erna. Vraag de sponsor om een lijst en voeg er twee zelf aan toe. Een gangbare werkwijze in adviesopdrachten; er is geen vaste norm. Een interviewronde hoort in Define en Measure.',
@@ -3362,6 +3376,7 @@ export default {
         },
         {
           id: 'guide',
+          model: { id: 'pm.formats.interviews.guide', after: 0 },
           title: 'De interviewleidraad',
           teach: [
             'Maak een interviewleidraad (interview guide) met vijf open vragen. Bijvoorbeeld: Hoe ziet een gewone week eruit? Waar loop je tegenaan? Wat gaat goed en moet blijven? Wat zou je als eerste veranderen? Met wie moet ik nog praten? Duur: 45 minuten. Luister, stel vervolgvragen en stel zelf geen oplossingen voor.',
@@ -3399,6 +3414,7 @@ export default {
         },
         {
           id: 'theme',
+          model: { id: 'pm.formats.interviews.theme', after: 0 },
           title: 'Thematiseren',
           teach: [
             'Daarna thematiseren (theming): zet elk punt op een geeltje, groepeer ze in ongeveer vijf thema’s, tel hoeveel mensen elk thema noemden en kies bij elk thema één citaat.',
@@ -3896,6 +3912,7 @@ export default {
         },
         {
           id: 'follow',
+          model: { id: 'pm.formats.kaizenevent.follow', after: 0 },
           title: 'De opvolglijst',
           teach: [
             'De opvolglijst (follow-up list) maakt of breekt het event: elke actie met eigenaar en datum, in de eerste 30 dagen elke week een kwartier bij elkaar. Eén persoon bezit de lijst na afloop. Geen eigenaar, dan blijven de verbeteringen liggen en leert de afdeling dat events een hoop moeite zonder resultaat zijn.',
