@@ -154,7 +154,8 @@ export default {
   },
 
   // Coffele, Booth, Dysko and Burt, "Quantitative analysis of network protection blinding for systems incorporating
-  // distributed generation" (2012). https://strathprints.strath.ac.uk/42922/ opened 2026-12-29. Picture our own.
+  // distributed generation" (2012). https://strathprints.strath.ac.uk/42922/ opened 2026-12-29: it studies the effect and
+  // finds it unlikely for phase faults in its rural network. The card shows the mechanism of the lesson; picture our own.
   'eng.switchgear.studies.blinding': {
     shape: 'parkfeed',
     name: L('Verblinding van de beveiliging', 'Protection blinding'),
