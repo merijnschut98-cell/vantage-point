@@ -25,13 +25,13 @@ function row(y, boxes) {
 
 // A question on top, four answers below it in two rows of two.
 export function whfour(m, L) {
-  need(m.answers.length === 4, 'answers: four');
+  need(m.takes.length === 4, 'takes: four');
   const [top, th] = card(20, 2, 260, [[L(m.question), 'mc-b']], 'mc-cell-on', true);
   const out = [...top];
   let y = th + 22;
   out.push(line(150, th + 2, 150, th + 14, 'mc-arc'), arrow(150, th + 20, 0, 1, 'mc-head', 8));
   for (let i = 0; i < 4; i += 2) {
-    const [nodes, h] = row(y, [0, 1].map((k) => [2 + k * 150, 146, [[L(m.answers[i + k].name), 'mc-b'], [L(m.answers[i + k].says), '']], 'mc-node']));
+    const [nodes, h] = row(y, [0, 1].map((k) => [2 + k * 150, 146, [[L(m.takes[i + k].name), 'mc-b'], [L(m.takes[i + k].says), '']], 'mc-node']));
     out.push(...nodes);
     y += h + 6;
   }

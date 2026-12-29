@@ -71,7 +71,7 @@ export default {
     alt: L('De vraag waarom Europa eerst, met vier antwoorden in even grote vakken: prijzen, ideeën, staat en cultuur, kolen en koloniën.', 'The question why Europe first, with four answers in boxes of equal size: prices, ideas, state and culture, coal and colonies.'),
     draw: {
       question: L('Waarom Europa eerst?', 'Why Europe first?'),
-      answers: [
+      takes: [
         { name: L('Prijzen', 'Prices'), says: L('arbeid duur, energie goedkoop', 'labour dear, energy cheap') },
         { name: L('Ideeën', 'Ideas'), says: L('kennis als gereedschap', 'knowledge as a tool') },
         { name: L('Staat en cultuur', 'State and culture'), says: L('wat remde of hielp', 'what held back or helped') },
@@ -550,7 +550,7 @@ export default {
     alt: L('De vraag wie de Koude Oorlog beëindigde, met vier antwoorden in even grote vakken en wie ze gaf.', 'The question who ended the Cold War, with four answers in boxes of equal size and who gave them.'),
     draw: {
       question: L('Wie beëindigde de Koude Oorlog?', 'Who ended the Cold War?'),
-      answers: [
+      takes: [
         { name: L('Druk van buiten', 'Pressure from outside'), says: L('de Amerikaanse president', 'the American president') },
         { name: L('Hervormingen', 'Reforms'), says: L('Gorbatsjov', 'Gorbachev') },
         { name: L('Protest', 'Protest'), says: L('Lech Wałęsa', 'Lech Wałęsa') },
