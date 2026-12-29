@@ -1,6 +1,6 @@
 # world.history, toetsbank / practice bank (concept)
 
-Bestanden: `bank.nl.js`, `bank.en.js`, `blueprint.js`, `bank.charts.js`. Nog niet aangesloten in `src/`.
+Bestanden: `bank.nl.js`, `bank.en.js`, `blueprint.js`, `bank.charts.js`. Aangesloten op 29 december 2026: deze bestanden staan in `src/content/courses/banks/` (grafieken in `pictures/world.history.js`), en de kopieën daar zijn nu leidend.
 
 Status: geschreven, op 29 december 2026 door een reviewer hersteld (`review-bank.md`), daarna koud gelezen door een nieuwe lezer (41 van 48 in één keer duidelijk, elke sleutel gelijk) en nog eens hersteld. De laatste herstelronde heeft geen nieuwe lezer gehad.
 

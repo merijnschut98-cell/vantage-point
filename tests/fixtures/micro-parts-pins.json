@@ -6297,6 +6297,139 @@
       "endua",
       "whosd",
       "ask"
+    ],
+    "world.history.takeoff": [
+      "flat",
+      "bend",
+      "steam",
+      "spread",
+      "words"
+    ],
+    "world.history.factory": [
+      "pay",
+      "works",
+      "city",
+      "law",
+      "wait",
+      "news"
+    ],
+    "world.history.whyeurope": [
+      "puzzle",
+      "prices",
+      "ideas",
+      "state",
+      "colony",
+      "fell",
+      "catch"
+    ],
+    "world.history.count": [
+      "rebuild",
+      "slide",
+      "now",
+      "sum",
+      "head",
+      "added",
+      "pace"
+    ],
+    "world.history.colony": [
+      "empire",
+      "dutch",
+      "trade",
+      "east",
+      "end",
+      "words"
+    ],
+    "world.history.ending": [
+      "profit",
+      "paid",
+      "year",
+      "claim",
+      "transfer",
+      "wave"
+    ],
+    "world.history.reckoning": [
+      "research",
+      "cabinet",
+      "moluccans",
+      "date",
+      "sorry",
+      "number",
+      "three"
+    ],
+    "world.history.legacy": [
+      "sentence",
+      "india",
+      "accounts",
+      "africa",
+      "claim",
+      "doubt",
+      "archive"
+    ],
+    "world.history.twowars": [
+      "first",
+      "neutral",
+      "second",
+      "occupied",
+      "shoah",
+      "asia"
+    ],
+    "world.history.weimar": [
+      "treaty",
+      "money",
+      "calm",
+      "crash",
+      "decree",
+      "choice"
+    ],
+    "world.history.debates": [
+      "notabout",
+      "verdict",
+      "fischer",
+      "clark",
+      "rates",
+      "why",
+      "archive"
+    ],
+    "world.history.analogy": [
+      "use",
+      "test",
+      "munich",
+      "know",
+      "count",
+      "denial"
+    ],
+    "world.history.blocs": [
+      "two",
+      "wall",
+      "asia",
+      "cold",
+      "end",
+      "words"
+    ],
+    "world.history.proxy": [
+      "terror",
+      "proxy",
+      "cuba",
+      "reform",
+      "out",
+      "read"
+    ],
+    "world.history.nineties": [
+      "said",
+      "treaty",
+      "readers",
+      "witness",
+      "joiners",
+      "fell",
+      "dutch"
+    ],
+    "world.history.whoended": [
+      "four",
+      "explain",
+      "papers",
+      "new",
+      "misfit",
+      "ask"
     ]
   }
 }

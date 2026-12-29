@@ -14,6 +14,7 @@ export const DEPTH = {
   module: 2, tour: 2, glossary: 2, due: 2, apply: 2, weekly: 2, realweek: 2, conversation: 2, round: 2, feedback: 2, done: 2, now: 2,
   lesson: 3, badges: 3, listenback: 3, known: 3, test: 3, piece: 3, situation: 3,
   case: 3, // the hard cases, opened from a subject or a module
+  sheet: 3, // the cheat sheet, opened from its module
 };
 const DEEPEST = 20; // no screen comes near; a larger number in an entry is not ours
 const LESSON_ROUND = 5; // above the lesson's card stack, which the round goes back to

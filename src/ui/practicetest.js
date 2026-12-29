@@ -9,6 +9,7 @@ import { h, aiErrorText } from './dom.js';
 import { ico } from './icons.js';
 import { cardRun } from './cardrun.js';
 import { answerCard } from './answercard.js';
+import { isSober } from '../core/micro.js';
 import { guideSays } from './guide.js';
 import { celebration } from './flairui.js';
 import { goldSteps, storedMedal } from '../core/flair.js';
@@ -97,16 +98,16 @@ function goldLine(app, res, meta) {
 // The result card (UI phase 3, F2): the score leads (one large figure with a thin bar that marks the
 // pass line), then the sentence and the count; Ken follows the result, never the goal: a miss shows
 // he sits, a pass celebrates. XP and the daily goal are quiet lines under him.
-function resultParts(app, res, { meta, spec, subject }) {
+function resultParts(app, res, { meta, spec, subject, sober = false }) {
   const t = app.t;
-  const c = celebration(app, { ...res, xp: res.xp || 0 }, { mark: h('p', { class: 'done-mark' }, ico('notebook-pen')), subject, outcome: res.passed ? 'pass' : 'miss', say: false });
+  const c = celebration(app, { ...res, xp: res.xp || 0 }, { mark: h('p', { class: 'done-mark' }, ico('notebook-pen')), subject, outcome: res.passed ? 'pass' : 'miss', say: false, sober });
   const topics = topicsOf(meta) || [];
   const rows = spec.type === 'topic'
     ? [1, 2, 3, 4].filter((l) => res.byLevel[l]).map((l) => ({ label: t(`level_${l}`), ...res.byLevel[l] }))
     : topics.filter((tp) => res.byTopic[tp.id]).map((tp) => ({ label: tp.title[app.lang] || tp.title.en, ...res.byTopic[tp.id] }));
   const weakId = spec.type === 'level' ? weakestTopic(res.byTopic) : null;
   const pct = Math.max(0, Math.min(100, res.pct));
-  const classes = ['lesson-done', 'test-done', res.passed ? 'passed' : 'missed', res.passed && c.big ? 'celebrate' : null].filter(Boolean);
+  const classes = ['lesson-done', 'test-done', res.passed ? 'passed' : 'missed', res.passed && c.big && !sober ? 'celebrate' : null].filter(Boolean);
   return { classes, nodes: [
     h('div', { class: 'result-score', 'aria-hidden': 'true' },
       h('p', { class: 'result-figure mono' }, `${res.pct}%`),
@@ -158,6 +159,7 @@ export function renderTest(app, params, root) {
   // ---- one run: the questions, the hand-in card, the result, the answer cards
   let asked = []; // the questions of the run on screen
   let was = false; // finished an earlier time
+  let lessons = []; // of the module, once loaded: which questions are sober
   function run(intro, result) {
     if (deck) deck.stop();
     const mine = cardRun(app, {
@@ -180,7 +182,7 @@ export function renderTest(app, params, root) {
     const groups = [['testMissedN', given.filter((x) => !x.ok && !x.skipped)], ['testRightN', given.filter((x) => x.ok && !x.skipped)], ['testFlaggedN', given.filter((x) => x.skipped)]];
     return groups.flatMap(([key, list]) => list.map((x, k) => {
       const count = t(key, k + 1, list.length);
-      return { name: count, fill: (el) => answerCard(app, { ...x, count, quiet: quiet ? (face) => quiet(x.q, face) : undefined }, el) };
+      return { name: count, fill: (el) => answerCard(app, { ...x, count, sober: isSober(lessons, x.q.id), quiet: quiet ? (face) => quiet(x.q, face) : undefined }, el) };
     }));
   };
   const seeAnswers = (missed) => h('p', { class: 'small muted test-see' }, t(missed ? 'testSeeMissed' : 'testSeeAll'));
@@ -226,6 +228,8 @@ export function renderTest(app, params, root) {
       intro.textContent = introText(questions.length);
       if (seq !== app.navSeq || deck !== own) return; // he left, or an extra test took its place
       asked = questions;
+      lessons = mod.lessons;
+      if (asked.some((q) => isSober(lessons, q.id))) { const ken = own.cards.intro.querySelector('.guide-says'); if (ken) ken.remove(); }
       const kept = readKept(storage(), testId, questions);
       was = !!kept;
       own.open({
@@ -233,6 +237,7 @@ export function renderTest(app, params, root) {
         kept,
         onStart: () => { begun = true; },
         onKeep: (values) => keepTest(storage(), testId, questions, values),
+        sober: (q) => isSober(lessons, q.id),
         onDone: ({ firstTry }) => {
           scored = applyTest(app.state, { subject, testId, questions, results: firstTry, lang: app.lang }, app.today(), Date.now());
           app.setState(scored.state);
@@ -249,7 +254,7 @@ export function renderTest(app, params, root) {
   }
 
   function showDone(el, res) {
-    const { classes, nodes } = resultParts(app, res, { meta, spec, subject });
+    const { classes, nodes } = resultParts(app, res, { meta, spec, subject, sober: asked.some((q) => isSober(lessons, q.id)) });
     el.classList.add(...classes);
     const weakId = spec.type === 'level' ? weakestTopic(res.byTopic) : null;
     const weakSpec = weakId ? specOf(meta, `${meta.id}/topic/${weakId}`) : null;
@@ -317,7 +322,8 @@ export function renderTest(app, params, root) {
   // "Gemelde vragen"). The result is applied when he hands in, like the bank tests. A question flagged later, on its
   // answer card, still leaves the score shown on the result; the lesson it pointed at may already be due today, which
   // costs one extra review at most.
-  function beginExtra(set, lessons) {
+  function beginExtra(set, ownLessons) {
+    lessons = ownLessons;
     // Select-all options are shuffled as in a bank test; a set keeps its order when it is taken again.
     const questions = set.items.map((q) => shownOrder(q, `${set.ts}|${q.id}`));
     asked = questions;

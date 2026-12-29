@@ -156,7 +156,7 @@ export default {
             'You say first that you still find this a bit scary',
           ],
           answer: 'You slow your first sentence and leave the rest',
-          why: 'The rest was fine, so leave it alone. Slowing the whole update sounds thorough, but then you’re listening to yourself again while you talk. And waiting until you’re calm won’t be possible in real life either.',
+          why: 'The rest was fine, so leave it alone. Slowing the whole update sounds thorough, but then you’re listening to yourself again while you talk. And waiting until you’re calm won’t be possible in real life either. In one study students in an embarrassing T-shirt thought half the room had noticed it. It was a quarter at most.',
         },
       ],
       practice: [

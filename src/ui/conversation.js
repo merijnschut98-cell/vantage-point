@@ -3,7 +3,7 @@
 // reply turns that card to his own words; the next card comes by a swipe, or by itself once he has had time to read them,
 // when he sent by finger or mouse and has not touched anything since. The last line ends the deck, and the way on goes
 // to the feedback, where the round is counted and the coach sums it up. Nothing is stored here.
-import { h, aiErrorText } from './dom.js';
+import { h, aiErrorText, clearOfButtons } from './dom.js';
 import { ico } from './icons.js';
 import { makePrompt } from '../core/lesson.js';
 import { runPartner, MAX_USER_TURNS } from '../core/partner.js';
@@ -52,6 +52,7 @@ export function renderConversation(app, _params, root) {
     askedAt = Date.now();
     leave.hidden = false;
     leave.textContent = t('recLeave');
+    clearOfButtons(leave, main);
     leaveTimer = setTimeout(quiet, LEAVE_MS);
   };
 

@@ -179,7 +179,7 @@ export default {
       "Je zegt er eerst bij dat je dit nog spannend vindt"
      ],
      "answer": "Je zegt je eerste zin trager en laat de rest zo",
-     "why": "De rest was goed, dus dat laat je staan. De hele update trager klinkt grondig, maar dan luister je tijdens het praten weer naar jezelf. En wachten tot je rustig bent, kan in het echt ook niet."
+     "why": "De rest was goed, dus dat laat je staan. De hele update trager klinkt grondig, maar dan luister je tijdens het praten weer naar jezelf. En wachten tot je rustig bent, kan in het echt ook niet. In een onderzoek dacht wie een gênant T-shirt droeg dat de halve zaal het zag. Het was hooguit een kwart."
     }
    ],
    "practice": [
@@ -1628,7 +1628,7 @@ export default {
       "“Daardoor weten we niet welke pallets al geladen zijn.”",
       "“Vandaag schrijft de chauffeur ze op papier, IT komt om twee uur.”"
      ],
-     "why": "Eerst wat er is, dan wat het betekent, dan wat er nu gebeurt. Begin je bij de oplossing, dan weet hij niet welk probleem die oplost."
+     "why": "Eerst wat er is, dan wat het betekent, dan wat er nu gebeurt. Begin je bij de oplossing, dan weet hij niet welk probleem die oplost. “En dat zeg ik al weken” is geen vierde zin."
     }
    ],
    "practice": [

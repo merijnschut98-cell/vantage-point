@@ -19,6 +19,26 @@ export function h(tag, attrs = {}, ...children) {
   return el;
 }
 
+// A note fixed at the foot of the screen (the question of the phone's back) goes under the header when it would lie over
+// a button of the card there: with large text it is high enough to cover Stop. Not over the header, which lies above it
+// and holds the cross. No free place: where it covers least, an arrow of the deck before any other button.
+// Called once its text is in.
+export function clearOfButtons(note, screen) {
+  note.classList.remove('rec-leave-top');
+  const card = [...screen.querySelectorAll('.reel-card')].find((c) => !c.getAttribute('aria-hidden'));
+  const reel = screen.querySelector('.reel');
+  if (!card || !reel || typeof note.getBoundingClientRect !== 'function' || typeof reel.getBoundingClientRect !== 'function') return;
+  const a = note.getBoundingClientRect();
+  const seen = card.getBoundingClientRect(); // a button scrolled out of the card is not on screen
+  const buttons = [...card.querySelectorAll('button')].map((b) => [b.getBoundingClientRect(), b.closest('.reel-row') ? 1 : 10])
+    .filter(([r]) => r.width > 0 && r.top < seen.bottom && r.bottom > seen.top && r.left < a.right && r.right > a.left);
+  const covers = (top, bottom) => buttons.reduce((sum, [r, weight]) => sum + (r.top < bottom && r.bottom > top ? weight : 0), 0);
+  const under = Math.round(reel.getBoundingClientRect().top) + 8;
+  if (covers(under, under + a.bottom - a.top) >= covers(a.top, a.bottom)) return;
+  note.style.setProperty('--rec-top', `${under}px`);
+  note.classList.add('rec-leave-top');
+}
+
 // A start button disables itself on tap; if what it started reports failure
 // (resolves false or rejects), it can be tapped again.
 export function enableOnFail(btn, started) {

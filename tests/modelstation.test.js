@@ -381,7 +381,7 @@ test('the live cards: every figure on a back follows from its own drawing', asyn
   assert.equal(loss.parts[2][0].nl, `Gelijk bij ${Math.round(100 * Math.sqrt(loss.draw.iron / loss.draw.copper))}%`);
   const gas = trafo['eng.transformers.dga.duval'];
   assert.deepEqual([40, 60, 100].map((v) => (100 * v) / 200), gas.draw.point);
-  says(gas, '40, 60 en 100 ppm', `valt in ${zoneOf(...gas.draw.point)}`, `${gas.draw.point[0]}% methaan, ${gas.draw.point[1]}% etheen, ${gas.draw.point[2]}% acetyleen`);
+  says(gas, '40, 60 en 100 ppm', `valt in ${zoneOf(...gas.draw.point)}`, `${gas.draw.point[0]}% methaan, ${gas.draw.point[1]}% etheen en ${gas.draw.point[2]}% acetyleen`);
   // two waves: over the line only in the two middle columns, as the picture's description says
   const wave = trafo['eng.transformers.wave.waves'].draw;
   assert.deepEqual(wave.columns.map((_, i) => wave.layers[0].values[i] + wave.layers[1].values[i] > wave.limit), [false, true, true, false]);
