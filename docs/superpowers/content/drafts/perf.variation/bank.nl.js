@@ -25,14 +25,14 @@ export default {
     }),
     q('b3', 'signal', 1, 'normal', 'Een signaal is een verandering die groter of anders is dan die gewone ruis.', {
       chart: 'perf.variation.test.odd',
-      q: 'Bij een wasserij wil de chef uitleg over week 14: die zakte van 90 naar 85. De as begint bij 70, niet bij nul. Wat zeg je?',
+      q: 'Een wasserij houdt per week bij welk deel van de orders op tijd klaar is. De chef wil uitleg over week 14: die zakte van 90 naar 85. De as begint bij 70, niet bij nul. Wat zeg je?',
       options: [
         '“Vijf punten in één week is veel, dus zoek uit wat er in week 14 gebeurde.”',
         '“Er valt niets op, want het cijfer gaat de hele tijd op en neer.”',
-        '“Week 14 past in de rij. Wil je iets uitzoeken, neem dan week 6.”',
+        '“Week 14 past bij de andere weken. Zoek je iets, neem dan week 6.”',
         '“Week 13 was de beste, dus zoek uit wat we toen beter deden.”',
       ],
-      answer: '“Week 14 past in de rij. Wil je iets uitzoeken, neem dan week 6.”',
+      answer: '“Week 14 past bij de andere weken. Zoek je iets, neem dan week 6.”',
       why: 'Waarden rond 85 komen vaker voor, ook al was week 13 hoger. Week 6, met 72, ligt ver onder alle andere weken: daar is waarschijnlijk iets gebeurd.',
     }),
     q('b4', 'signal', 1, 'normal', 'In een rij zie je welke waarden gewoon zijn voor dit cijfer.', {
@@ -51,7 +51,7 @@ export default {
     }),
     q('b6', 'signal', 2, 'readchart', 'Zo’n twintig weken, als die er zijn, is beter.', {
       chart: 'perf.variation.test.five',
-      q: 'Een teamleider maakte zelf deze grafiek. In het systeem staan dertig weken. De as begint bij 50, niet bij nul. Wat verander je als eerste?',
+      q: 'Een teamleider tekende zelf een grafiek van klussen op tijd, met gemiddelde en grenzen waartussen het cijfer gewoonlijk blijft. In het systeem staan dertig weken. De as begint bij 50, niet bij nul. Wat verander je als eerste?',
       options: [
         'De as bij nul laten beginnen, zodat de weken rustiger ogen',
         'Het doel van de ploeg invullen als nieuwe bovengrens',
@@ -63,17 +63,17 @@ export default {
     }),
     q('b7', 'signal', 2, 'readchart', 'De grenzen komen uit de eerste twaalf weken.', {
       kind: 'match',
-      q: 'Je stelt een grafiek samen die moet laten zien of de reparatietijd bij een fietsenmaker anders is geworden. Koppel elk onderdeel aan zijn taak.',
+      q: 'Een fietsenmaker wil weten of zijn reparaties tegenwoordig langer duren. Je maakt een grafiek van de reparatietijd per week, met grenslijnen. Koppel elk onderdeel van de grafiek aan zijn taak.',
       pairs: [
         ['Weken van links naar rechts in de tijd', 'Laten zien wanneer iets begon'],
-        ['Grenzen uit de eigen eerdere weken', 'Laten zien hoe ver het cijfer gewoonlijk gaat'],
-        ['Het woord “voorlopig” bij de grenzen', 'Zeggen dat er nog weinig weken onder liggen'],
+        ['Grenslijnen, berekend uit de eigen eerdere weken', 'Laten zien hoe ver het cijfer gewoonlijk gaat'],
+        ['Het woord “voorlopig” bij de grenslijnen', 'Waarschuwen dat de lijnen op weinig weken rusten'],
       ],
       why: 'De tijd op de as laat het moment zien, de grenzen laten zien wat gewoon is en “voorlopig” waarschuwt dat de lijnen nog kunnen schuiven.',
     }),
     q('b35', 'signal', 2, 'readchart', 'een punt buiten de grenzen is een signaal', {
       chart: 'perf.variation.test.high',
-      q: 'Een glashandel laat grenzen zetten uit de eerste twaalf weken. De as begint bij 70, niet bij nul. Welke zin past bij deze grafiek?',
+      q: 'Een glashandel meet welk deel van de ruiten op tijd is geleverd. De grenzen, waartussen dat cijfer gewoonlijk blijft, komen uit de eerste twaalf weken. Een signaal is een teken van verandering. De as begint bij 70. Welke zin past bij deze grafiek?',
       options: [
         '“Geen signaal, want week 15 is juist een goede week.”',
         '“Week 15 is een signaal, ook al is het een goede week.”',
@@ -84,7 +84,7 @@ export default {
       why: 'Week 15 ligt boven de bovengrens, en ook naar de goede kant is dat een signaal: zoek uit wat er hielp. Week 17 is laag, maar ligt binnen de grenzen.',
     }),
     q('b8', 'signal', 3, 'signals', 'Ook een sprong boven de bovengrens van het bewegend bereik (3,268 keer het gemiddelde bewegend bereik) telt.', {
-      q: 'Klachten per week: gemiddeld 60, grenzen ongeveer 44 en 76, bovengrens van het bewegend bereik ongeveer 20. Week 13 telt 50 klachten, week 14 telt er 73, dus 23 meer. Is dat een signaal?',
+      q: 'Klachten per week: gemiddeld 60, grenzen ongeveer 44 en 76. Voor de sprong van week op week ligt de grens op ongeveer 20. Week 13 telt 50 klachten, week 14 telt er 73. Is dat een signaal, een teken van verandering?',
       options: [
         'Ja: van 50 naar 73 is een grotere sprong dan hier gewoon is',
         'Nee: 50 en 73 liggen allebei binnen de grenzen van 44 en 76',
@@ -92,10 +92,10 @@ export default {
         'Nee: een signaal vraagt acht weken op rij aan één kant',
       ],
       answer: 'Ja: van 50 naar 73 is een grotere sprong dan hier gewoon is',
-      why: 'De sprong van 23 ligt boven de bovengrens van ongeveer 20. Dat is een eigen regel, ook als beide weken binnen de grenzen liggen. Boven het gemiddelde liggen is op zichzelf geen signaal.',
+      why: 'De sprong van 23 ligt boven de grens van ongeveer 20 voor sprongen. Dat is een eigen regel, ook als beide weken binnen 44 en 76 liggen. Boven het gemiddelde liggen is op zichzelf geen signaal.',
     }),
     q('b9', 'signal', 3, 'signals', 'Ligt het doel erbinnen, dan haal en mis je het bij toeval.', {
-      q: 'De klachten van een callcentrum zijn stabiel rond 42 per week, met grenzen van 30 en 54. Het doel is hoogstens 60. Na twaalf groene weken noemt de directeur het probleem opgelost. Wat is de beste reactie?',
+      q: 'Een callcentrum krijgt rond 42 klachten per week; volgens de grafiek blijft dat gewoonlijk tussen 30 en 54. Het doel is hoogstens 60. Na twaalf groene weken noemt de directeur het probleem opgelost. Wat is de beste reactie?',
       options: [
         '“Mee eens: twaalf weken onder het doel laat zien dat het beter gaat.”',
         '“Zullen we het doel op 50 zetten, dan zegt de kleur weer iets?”',
@@ -103,10 +103,10 @@ export default {
         '“Laat eerst nieuwe grenzen uitrekenen over juist deze twaalf groene weken.”',
       ],
       answer: '“Groen zegt hier niets. Is zo’n 42 per week goed genoeg voor klanten?”',
-      why: 'Het doel ligt boven de bovengrens, dus groen komt vanzelf. Er is niets veranderd. Een doel van 50 ligt midden in de ruis. Is 42 te veel, dan moet het werk zelf veranderen.',
+      why: 'Het doel ligt boven de bovengrens van 54, dus groen komt vanzelf en er is niets veranderd. Een doel van 50 ligt midden in het gewone op en neer. Zijn 42 klachten te veel, dan moet het werk zelf veranderen.',
     }),
     q('b10', 'signal', 3, 'signals', 'Laat de grenzen alleen opnieuw berekenen na een echte, verklaarbare verandering', {
-      q: 'De levering op tijd van een fabriek ligt al tien weken boven het oude gemiddelde. Niemand weet waardoor. De directeur wil meteen nieuwe grenzen. Wat adviseer je?',
+      q: 'Een fabriek meet welk deel van de leveringen op tijd is. Al tien weken ligt dat boven het gemiddelde van daarvoor, en niemand weet waardoor. De directeur wil meteen nieuwe grenzen: de lijnen die laten zien wat gewoon is. Wat adviseer je?',
       options: [
         'Meteen doen, want tien hoge weken zijn een nieuw niveau',
         'Eerst de telling nagaan en zoeken wat er veranderd is',
@@ -114,13 +114,13 @@ export default {
         'Grenzen over het hele jaar nemen, oud en nieuw samen',
       ],
       answer: 'Eerst de telling nagaan en zoeken wat er veranderd is',
-      why: 'Tien weken boven het gemiddelde zijn een signaal, en dat onderzoek je eerst. Nieuwe grenzen passen bij een echte, verklaarbare verandering die blijft. Oud en nieuw mengen verbergt die juist.',
+      why: 'Tien weken op rij boven het gemiddelde wijzen erop dat er iets veranderd is, en dat zoek je eerst uit. Nieuwe grenzen passen bij een verklaarbare verandering die blijft. Oud en nieuw mengen verbergt die juist.',
     }),
     q('b11', 'signal', 4, 'culture', 'Houd het rood-groenrapport van het concern ernaast, zodat niemand iets hoeft op te geven.', {
       chart: 'perf.variation.test.green',
-      q: 'Een hoteldirecteur zegt: “Twintig weken groen. Wat moet ik met een grafiek ernaast?” Gemiddelde en ondergrens komen uit de eerste twaalf weken. De as begint bij 70. Wat antwoord je?',
+      q: 'Een hotel toont al twintig weken groen voor kamers die op tijd klaar zijn. De directeur zegt: “Wat moet ik met een grafiek ernaast?” Gemiddelde en ondergrens komen uit de eerste twaalf weken. De as begint bij 70. Wat antwoord je?',
       options: [
-        '“Weinig: geen week ligt onder de ondergrens, dus het is allemaal gewone ruis.”',
+        '“Weinig: geen week ligt onder de ondergrens, dus dit is gewoon op en neer.”',
         '“Die laat zien dat uw groene rapport niet klopt en beter weg kan.”',
         '“Die laat zien dat week 20 om uitleg vraagt, want 86 ligt onder 88.”',
         '“Die laat zien dat de laatste acht weken onder het gemiddelde liggen.”',
@@ -129,7 +129,7 @@ export default {
       why: 'Acht weken op rij onder het gemiddelde is een signaal, ook boven het doel. Het rapport klopt en mag blijven; het beantwoordt alleen niet of er iets is veranderd. Eén week apart uitleggen is niet nodig. De bovengrens, rond 97, staat hier niet in beeld.',
     }),
     q('b12', 'signal', 4, 'culture', 'Kies één cijfer dat vaak rood is en waarvan de weken in het systeem staan.', {
-      q: 'Een zorgverzekeraar wil met één cijfer proberen anders naar rood te kijken. Welk cijfer stel je voor?',
+      q: 'Een zorgverzekeraar wil anders naar rode cijfers leren kijken: eerst zien of een cijfer echt is veranderd, voor iemand het moet uitleggen. Ze beginnen met één cijfer. Welk stel je voor?',
       options: [
         'Het jaarresultaat, dat de directie het belangrijkst vindt',
         'De wachttijd aan de telefoon, vaak rood en twee jaar per week geteld',
@@ -141,7 +141,7 @@ export default {
     }),
     q('b13', 'signal', 4, 'culture', 'Die proef was te klein om een verschil uit te sluiten.', {
       kind: 'all',
-      q: 'Een directeur zegt: “In een ziekenhuisproef steeg het gebruik van regelkaarten ook zonder training. Trainen is dus zinloos.” Wat kun je naar waarheid zeggen? Kies alle juiste antwoorden.',
+      q: 'In een proef met ziekenhuizen ging men regelkaarten, grafieken met grenzen, vaker gebruiken, ook zonder training. Een directeur zegt: “Trainen is dus zinloos.” Wat kun je naar waarheid zeggen? Kies alle juiste antwoorden.',
       options: [
         '“Met zestien ziekenhuizen kun je een verschil gemist hebben.”',
         '“Er is gekeken naar het gebruik van kaarten, niet naar de besluiten.”',
@@ -155,7 +155,7 @@ export default {
 
     q('b14', 'compare', 1, 'fair', 'Gaat het om dezelfde periode? Een vakantieweek naast een gewone week zegt weinig.', {
       chart: 'perf.variation.test.periods',
-      q: 'Een chef van een bezorgdienst wil met deze grafiek aantonen dat ploeg Zuid slechter werkt. Wat verander je als eerste?',
+      q: 'Een chef van een bezorgdienst wil met deze grafiek van pakketten op tijd aantonen dat ploeg Zuid slechter werkt dan ploeg Noord. Wat verander je als eerste aan de grafiek?',
       options: [
         'De as bij 70 laten beginnen, zodat het verschil goed zichtbaar wordt',
         'Een streep voor het doel erbij zetten, dan zie je welke ploeg eronder zit',
@@ -185,11 +185,11 @@ export default {
         'De winkels leren zo welk deel van hun werk blijvend achterloopt',
       ],
       answer: 'Telkens moet een winkel zich verantwoorden voor iets wat toeval was',
-      why: 'Bij even goede winkels wisselt de laatste plaats. Wie dan uitleg moet geven, krijgt die voor ruis. Er komt geen zwakste winkel boven en de ranglijst houdt altijd een onderkant.',
+      why: 'Bij even goede winkels wisselt de laatste plaats. Wie dan uitleg moet geven, krijgt die voor toeval. Er komt geen zwakste winkel boven en de ranglijst houdt altijd een onderkant.',
     }),
     q('b17', 'compare', 2, 'regress', 'Vergelijk met het gewone niveau over meer weken of maanden, niet met de slechtste.', {
       chart: 'perf.variation.test.rota',
-      q: 'Een werkplaats startte in week 15 een nieuw rooster. De chef zegt met deze grafiek: “Sindsdien zakken we, weg ermee.” De as begint bij 70. Wat verander je eerst?',
+      q: 'Een werkplaats startte in week 15 een nieuw rooster. De grafiek toont vanaf week 14 de reparaties die op tijd klaar waren. De chef zegt: “Sindsdien zakken we, weg met dat rooster.” De as begint bij 70. Wat verander je eerst aan de grafiek?',
       options: [
         'De weken van vóór week 14 erbij zetten, om het gewone niveau te zien',
         'Week 14 weglaten, zodat de grafiek begint waar het rooster begint',
@@ -224,7 +224,7 @@ export default {
     }),
     q('b20', 'compare', 3, 'smallcounts', 'Hoe klein een vestiging is, bepaalt hoe ver toeval haar cijfer kan duwen.', {
       chart: 'perf.variation.test.sites',
-      q: 'Vier van de dertig vestigingen van een keten. Achter elke naam staat het aantal orders, en tussen haakjes welk percentage daar bij toeval past. Welke vestiging ga je als eerste na?',
+      q: 'Een grafiek toont vier van de dertig vestigingen van een keten, met het percentage op tijd. Achter elke naam staan het aantal orders en tussen haakjes de percentages die bij dat aantal door toeval kunnen voorkomen. Welke vestiging ga je als eerste na?',
       options: [
         'Lochem, want met 65 procent staat die het verst onder het gemiddelde',
         'Rijssen, want 92 procent is zo hoog dat je er iets van kunt leren',
@@ -236,7 +236,7 @@ export default {
     }),
     q('b21', 'compare', 3, 'smallcounts', 'Ligt een vestiging binnen haar grenzen, dan zegt haar plek op een ranglijst niets.', {
       kind: 'order',
-      q: 'Je leest een trechterplot om te zien of één vestiging echt afwijkt. Zet de stappen op volgorde.',
+      q: 'Een trechterplot toont elke vestiging als stip, verder naar rechts naarmate ze meer orders had, met twee grenslijnen voor wat toeval kan geven. Je wilt weten of één vestiging echt afwijkt. Zet de stappen op volgorde.',
       items: [
         'Zoek de stip van de vestiging en zie hoeveel orders ze had',
         'Kijk waar de twee grenzen bij dat aantal liggen',
@@ -306,7 +306,7 @@ export default {
       pairs: [
         ['De deur van de koelcel sluit niet en de monteur kan vandaag komen', 'Ingrijpen'],
         ['Al drie weken veel meer dode planten, en niemand weet waarom', 'Uitzoeken'],
-        ['Negen klachten, waar het 6 tot 12 is en dat goed genoeg is', 'Laten'],
+        ['Negen klachten, gewoonlijk zijn het er 6 tot 12, en dat is goed genoeg', 'Laten'],
       ],
       why: 'Weet je wat er mis is en wat helpt, dan grijp je in. Is er iets maar weet je niet wat, dan zoek je uit. Is er niets bijzonders en is het goed genoeg, dan laat je het.',
     }),
@@ -335,7 +335,7 @@ export default {
     q('b30', 'decide', 3, 'threshold', 'Voor een cijfer dat hoog moet zijn, ligt hij onder het gemiddelde; voor klachten erboven.', {
       kind: 'all',
       chart: 'perf.variation.test.complaints',
-      q: 'Een helpdesk kiest een actiegrens voor deze klachten. Welke voorstellen kloppen? Kies alle juiste antwoorden.',
+      q: 'Een helpdesk wil een actiegrens: een aantal klachten per week waarboven iemand iets doet. De grafiek toont de weken tot nu toe. Welke voorstellen kloppen? Kies alle juiste antwoorden.',
       options: [
         '“Rond 26, als een week te laat reageren klanten kost.”',
         '“Rond 14, als een week te laat reageren klanten kost.”',
@@ -347,9 +347,9 @@ export default {
     }),
     q('b31', 'decide', 3, 'threshold', 'Een late lijn stelt alleen de dure stap uit, niet het zoeken naar de oorzaak.', {
       chart: 'perf.variation.test.leadtime',
-      q: 'Afgesproken: boven de actiegrens komt een externe expert. Het is nu week 14. De as begint bij 5 dagen. Wat doe je?',
+      q: 'Een bedrijf meet de doorlooptijd, de dagen van order tot levering. Afgesproken is dat er een externe expert komt als de doorlooptijd boven de actiegrens komt. Het is nu week 14. De as begint bij 5 dagen. Wat doe je?',
       options: [
-        'Niets, want zolang de actiegrens niet is gehaald, is het gewone ruis',
+        'Niets, want onder de actiegrens is het gewoon op en neer',
         'De expert bellen, want 19 dagen ligt ver boven wat gewoon is',
         'Geen expert, wel de telling controleren en zelf de oorzaak zoeken',
         'De actiegrens op 17 zetten en week 14 alsnog als alarm tellen',
@@ -358,7 +358,7 @@ export default {
       why: 'De actiegrens is niet overschreden, dus de dure stap hoeft niet. Week 14 ligt wel boven de bovengrens: dat is een signaal en dat zoek je uit. De lijn achteraf verzetten breekt de afspraak.',
     }),
     q('b32', 'decide', 3, 'threshold', 'Bij een vroege lijn is de eerste stap klein, zoals de telling controleren, want veel alarmen zijn ruis.', {
-      q: 'Een laboratorium telt per week hoeveel uitslagen op tijd zijn. Een gemiste daling is erg, dus de actiegrens ligt dicht bij het gemiddelde. Welke eerste stap spreek je af bij een alarm?',
+      q: 'Een laboratorium telt per week de uitslagen die op tijd zijn. Omdat een daling missen erg is, ligt de actiegrens, de waarde waaronder iemand iets doet, dicht bij het gemiddelde. Welke eerste stap spreek je af bij een alarm?',
       options: [
         'Dezelfde dag extra mensen inhuren tot het cijfer weer boven de lijn ligt',
         'De analist van dienst kijkt of de telling klopt en wat er openstaat',
@@ -370,7 +370,7 @@ export default {
     }),
     q('b33', 'decide', 4, 'pressure', 'Leg daarom voor het overleg vast wat hij doet als het cijfer de actiegrens overschrijdt of een signaal geeft', {
       chart: 'perf.variation.test.run',
-      q: 'Vooraf afgesproken: onder 70, of bij een signaal, huurt de sponsor een tweede bus. Hij zegt: “Ruim boven 70, dus niets.” De as begint bij 65. Wat zeg je?',
+      q: 'Een sponsor huurt volgens afspraak een tweede bus als de levering op tijd onder 70 komt, of bij een signaal: een teken van verandering in de grafiek. Hij zegt: “Ruim boven 70, dus niets.” De as begint bij 65. Wat zeg je?',
       options: [
         '“Klopt, geen week ligt onder de ondergrens, dus er is geen signaal.”',
         '“Zet de lijn nu op 82, dan gaat hij deze week alsnog gewoon af.”',

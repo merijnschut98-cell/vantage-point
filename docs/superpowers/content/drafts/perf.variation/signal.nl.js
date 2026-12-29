@@ -33,6 +33,7 @@ export default {
         {
           id: 'words',
           title: 'Ruis en signaal',
+          model: { id: 'perf.variation.normal.words', after: 0 },
           teach: [
             'Het gewone op en neer van een cijfer heet ruis. Het komt uit veel kleine dingen die er altijd zijn.\n\nEen signaal is een verandering die groter of anders is dan die gewone ruis. Er is dan iets gebeurd, en het loont om te gaan kijken.',
           ],
@@ -82,7 +83,7 @@ export default {
             'De ploeg pakt de orders minder zorgvuldig en moet worden aangesproken',
           ],
           answer: 'Zo’n verschil kan gewone ruis zijn; bekijk eerst meer weken',
-          why: 'Uit twee getallen weet je niet hoeveel dit cijfer normaal beweegt. Ook een gelijke werkwijze sluit niet uit dat er iets anders is gebeurd, dus je kijkt naar de rij.',
+          why: 'Uit twee getallen weet je niet hoeveel dit cijfer normaal beweegt. Ook een gelijke werkwijze sluit niet uit dat er iets anders is gebeurd, dus je kijkt naar de weken op volgorde.',
         },
         {
           kind: 'all',
@@ -98,17 +99,17 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Een manager belt over een slechte week. Zet je stappen in de juiste volgorde.',
+          q: 'Een manager belt dat het cijfer van vorige week slecht was. Je wilt nagaan of dat ongewoon is. Zet je stappen in de juiste volgorde.',
           items: [
             'Vraag de weekwaarden van de afgelopen maanden op',
-            'Zet ze op volgorde van tijd in een grafiek',
-            'Vergelijk de laatste week met wat je in die rij ziet',
-            'Zeg of je iets ongewoons ziet',
+            'Zet die waarden in een grafiek, in de volgorde van de tijd',
+            'Vergelijk in die grafiek de laatste week met de weken ervoor',
+            'Zeg tegen de manager of je iets ongewoons ziet',
           ],
           why: 'Zonder de waarden is er geen grafiek, en zonder grafiek valt er niets te vergelijken. Pas na het vergelijken heb je iets te zeggen.',
         },
         {
-          q: 'Waarom kijk je niet alleen naar deze week en vorige week?',
+          q: 'Een manager vergelijkt het cijfer van deze week met dat van vorige week en schrikt. Waarom zegt die vergelijking op zichzelf te weinig?',
           options: [
             'Omdat je het doel dan niet meer kunt gebruiken om te sturen',
             'Omdat vorige week meestal slechter is gemeten dan deze week',
@@ -127,19 +128,19 @@ export default {
             'Lager dan vorige week, dus de ploeg moet het uitleggen',
           ],
           answer: 'Tien punten lager, maar 42 past nog in wat dit cijfer doet',
-          why: 'De rij laat zien dat waarden rond 42 gewoon voorkomen. Een groot verschil met vorige week is dan nog geen signaal.',
+          why: 'De weken ervoor laten zien dat waarden rond 42 gewoon voorkomen. Een groot verschil met vorige week is dan nog geen teken dat er iets is veranderd.',
         },
       ],
       practice: [
         {
           kind: 'match',
-          q: 'Koppel elk begrip aan wat het betekent.',
+          q: 'Je bekijkt een cijfer dat elke week wordt gemeten. Koppel elk woord aan wat het betekent.',
           pairs: [
             ['Ruis', 'Het gewone op en neer van een cijfer'],
-            ['Signaal', 'Een verandering die niet bij dat gewone past'],
+            ['Signaal', 'Een verandering die niet past bij het gewone op en neer'],
             ['De rij', 'De waarden van de weken, op volgorde van tijd'],
           ],
-          why: 'Ruis is er altijd, een signaal vraagt om kijken en de rij is wat je nodig hebt om ze te onderscheiden.',
+          why: 'Ruis is er altijd en vraagt niets. Bij een signaal ga je kijken wat er is gebeurd. De rij weken heb je nodig om te zien welke van de twee je hebt.',
         },
         {
           kind: 'best',
@@ -152,7 +153,7 @@ export default {
           ],
           answer: '“Laat me eerst een paar maanden op een rij zetten.”',
           close: '“Nee, een paar procent verschil is gewoon toeval.”',
-          why: 'Zonder de rij weet je niet of dit gewoon is. Ja of nee zeggen op twee getallen is gokken, en een naam zoeken slaat die vraag over.',
+          why: 'Zonder de maanden ervoor weet je niet of dit gewoon is. Ja of nee zeggen op twee getallen is gokken, en een naam zoeken slaat die vraag over.',
         },
       ],
       situation: {
@@ -217,6 +218,7 @@ export default {
         {
           id: 'rules',
           title: 'Twee regels voor een signaal',
+          model: { id: 'perf.variation.readchart.rules', after: 1 },
           teach: [
             'Regel één: een punt buiten de grenzen is een signaal. Hieronder, in de bovenste grafiek, ligt week 17 onder de ondergrens, met een ring en de woorden “buiten de grenzen”. Er is die week waarschijnlijk iets gebeurd dat niet bij het gewone werk hoort.',
             'Regel twee: acht weken op rij aan dezelfde kant van het gemiddelde is ook een signaal, ook binnen de grenzen. In de onderste grafiek liggen week 13 tot en met 20 erboven: het haakje “acht boven het gemiddelde”. Sommige fabrieken nemen zeven of negen; volg de regel van de fabriek.\n\nEen verloopgrafiek (run chart) is een andere grafiek: zonder grenzen, en met de mediaan, de middelste waarde, als middellijn. Daar telt een reeks vaak al vanaf zes. Zie “Data in beeld: turflijst, pareto en verloopgrafiek”.',
@@ -265,7 +267,7 @@ export default {
       said: 'Wat je hoort bij de klant: “Is dat rood nu erg, of is het gewoon een weekje?”',
       recall: [
         {
-          q: 'Een grafiek van levering op tijd heeft grenzen op 77 en 93. Deze week staat op 79. Alle weken liggen om het gemiddelde heen. Wat lees je?',
+          q: 'Een grafiek van de levering op tijd van een fabriek heeft berekende grenzen op 77 en 93 procent. Deze week staat op 79. De weken ervoor lagen soms boven en soms onder het gemiddelde. Wat lees je: is er een signaal, een echte verandering?',
           options: [
             'Niets, want de grenzen zijn pas na een jaar te vertrouwen',
             'Een signaal, want 79 ligt onder het gemiddelde van deze fabriek',
@@ -273,10 +275,10 @@ export default {
             'Geen signaal: 79 ligt binnen de grenzen en er is geen lange reeks',
           ],
           answer: 'Geen signaal: 79 ligt binnen de grenzen en er is geen lange reeks',
-          why: 'De twee regels zijn een punt buiten de grenzen en een reeks van acht. Onder het gemiddelde of laag zijn is geen van beide.',
+          why: 'Een signaal is er bij een punt buiten de grenzen, of bij acht weken op rij aan één kant van het gemiddelde. Onder het gemiddelde liggen of laag zijn is geen van beide.',
         },
         {
-          q: 'De grenzen van een cijfer zijn 77 en 93. In week 9 staat het op 74, de andere weken liggen rond 85. Wat is week 9?',
+          q: 'Een grafiek van een weekcijfer heeft grenzen op 77 en 93. In week 9 staat het op 74, de weken ervoor en erna liggen rond 85. Is week 9 ruis, het gewone op en neer, of een signaal dat er iets is gebeurd?',
           options: [
             'Ruis: een lage week overkomt een proces weleens',
             'Een signaal: het punt ligt buiten de grenzen',
@@ -284,10 +286,10 @@ export default {
             'Onduidelijk: je wacht op acht lage weken',
           ],
           answer: 'Een signaal: het punt ligt buiten de grenzen',
-          why: 'Een punt buiten de grenzen is op zich al een signaal, ook als de weken eromheen gewoon zijn. Acht op een rij is een andere regel.',
+          why: 'Een punt buiten de grenzen is op zich al een signaal, ook als de weken eromheen gewoon zijn. Acht weken op rij aan één kant is een aparte regel: daar hoef je niet op te wachten.',
         },
         {
-          q: 'De doorlooptijd ligt acht weken op rij onder het gemiddelde, steeds binnen de grenzen. De fabriek volgt de regel van acht. Wat lees je?',
+          q: 'De doorlooptijd, de tijd van order tot levering, ligt acht weken op rij onder het gemiddelde, maar binnen de grenzen in de grafiek. De fabriek let ook op reeksen van acht weken aan één kant. Wat lees je?',
           options: [
             'Een fout: de grenzen moeten dan breder worden gemaakt',
             'Geen signaal: er ligt geen punt buiten de grenzen',
@@ -295,39 +297,39 @@ export default {
             'Een signaal: er is waarschijnlijk iets verschoven',
           ],
           answer: 'Een signaal: er is waarschijnlijk iets verschoven',
-          why: 'Een lange reeks is een signaal, ook in de goede richting. Goed nieuws of niet: iets is anders dan voorheen.',
+          why: 'Acht weken op rij aan één kant van het gemiddelde is een signaal, ook binnen de grenzen en ook als het de goede kant op gaat. Er is waarschijnlijk iets anders dan voorheen.',
         },
         {
           kind: 'all',
-          q: 'Je vraagt een analist om een grafiek met grenzen. Wat vraag je erbij? Kies alle juiste antwoorden.',
+          q: 'Je wilt weten of de levering op tijd is veranderd en vraagt een analist om een grafiek met grenzen: lijnen waartussen het cijfer gewoonlijk blijft. Wat vraag je erbij? Kies alle juiste antwoorden.',
           options: [
             'De weekwaarden op volgorde van tijd',
             'Uit welke weken de grenzen zijn berekend',
             'De beste drie weken bovenaan',
-            'Grenzen uit het verschil van week tot week',
+            'Grenzen berekend uit de verschillen van week tot week',
             'Het doel voor dit cijfer als bovenste grens',
           ],
-          answers: ['De weekwaarden op volgorde van tijd', 'Uit welke weken de grenzen zijn berekend', 'Grenzen uit het verschil van week tot week'],
-          why: 'Volgorde, periode en de juiste manier van grenzen horen erbij. Sorteren op de beste weken haalt de tijd weg, en een doel is geen grens van het proces.',
+          answers: ['De weekwaarden op volgorde van tijd', 'Uit welke weken de grenzen zijn berekend', 'Grenzen berekend uit de verschillen van week tot week'],
+          why: 'De weken op volgorde van tijd, de periode van de grenzen en grenzen uit de verschillen van week tot week horen erbij. Sorteren haalt de tijd weg. Een doel zegt wat je wilt, niet hoe het cijfer beweegt.',
         },
         {
           kind: 'best',
-          q: 'Een teamleider vraagt wat jij in de grafiek ziet. Alle weken liggen binnen de grenzen en er is geen lange reeks. Wat is de beste zin?',
+          q: 'Een teamleider vraagt wat jij ziet in de grafiek van zijn weekcijfer, met grenzen die uit zijn eigen weken zijn berekend. Geen week ligt erbuiten en nergens liggen acht weken op rij aan één kant van het gemiddelde. Wat is de beste zin?',
           options: [
             '“Het cijfer is goed, want niets ligt buiten de lijnen.”',
             '“Het cijfer is redelijk stabiel, al zou ik blijven opletten.”',
-            '“Dit is de gewone ruis, ik zie geen signaal.”',
+            '“Dit is het gewone op en neer, ik zie geen verandering.”',
             '“Er valt pas iets te zeggen na een jaar aan weken.”',
           ],
-          answer: '“Dit is de gewone ruis, ik zie geen signaal.”',
+          answer: '“Dit is het gewone op en neer, ik zie geen verandering.”',
           close: '“Het cijfer is redelijk stabiel, al zou ik blijven opletten.”',
-          why: 'De zin noemt wat je zag en wat dat betekent. Stabiel zegt nog niet dat het goed genoeg is, en opletten zonder regel zegt niets.',
+          why: 'De zin zegt wat je zag en wat dat betekent: geen teken van verandering. “Stabiel” zegt nog niet dat het goed genoeg is. Blijven opletten is pas nuttig als je erbij zegt waarop.',
         },
       ],
       practice: [
         {
           kind: 'match',
-          q: 'Koppel wat je in de grafiek ziet aan wat het betekent.',
+          q: 'Je bekijkt een weekcijfer in een grafiek met grenzen. Een signaal is een teken dat er echt iets is veranderd. Koppel wat je ziet aan wat het betekent.',
           pairs: [
             ['Lange streepjeslijn', 'Het gemiddelde'],
             ['Stippellijnen', 'De bovengrens en de ondergrens'],
@@ -338,9 +340,9 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Een klant wil weten of een cijfer is veranderd, maar heeft geen grafiek. Zet de stappen op volgorde.',
-          items: ['Vraag de analist om een grafiek met grenzen', 'Lees de grafiek met de twee regels', 'Zeg in één zin wat je ziet'],
-          why: 'Eerst moet de grafiek er zijn. Pas dan kun je de twee regels gebruiken, en pas daarna zeg je iets.',
+          q: 'Een klant wil weten of een cijfer echt is veranderd, maar er is nog geen grafiek. Zet je stappen op volgorde.',
+          items: ['Vraag de analist om een grafiek met grenzen', 'Zoek in de grafiek een punt buiten de grenzen of een lange reeks', 'Vertel de klant in één zin wat je daar ziet'],
+          why: 'Eerst moet de grafiek er zijn. Pas dan kun je kijken naar een punt buiten de grenzen of acht weken op rij aan één kant, en pas daarna zeg je iets.',
         },
       ],
       situation: {
@@ -401,6 +403,7 @@ export default {
         {
           id: 'limits',
           title: 'Waar de grenzen vandaan komen',
+          model: { id: 'perf.variation.signals.limits', after: 1 },
           teach: [
             'De analist maakt de grafiek, als XmR-kaart: X voor de waarden, mR voor het bewegend bereik (het verschil tussen een waarde en de waarde ervoor). De natuurlijke procesgrenzen zijn het gemiddelde plus en min 2,66 keer het gemiddelde bewegend bereik. Die factor is vast. Zie ook “Waar regelgrenzen vandaan komen”.',
             'De grenzen zeggen wat dit proces uit zichzelf doet, niet wat de klant wil. Signalen: een punt erbuiten, of acht op rij aan één kant (sommige fabrieken nemen zeven of negen). Ook een sprong boven de bovengrens van het bewegend bereik (3,268 keer het gemiddelde bewegend bereik) telt.',
@@ -429,6 +432,7 @@ export default {
         {
           id: 'redweek',
           title: 'De regel voor rood: weekcijfers',
+          model: { id: 'perf.variation.signals.redweek', after: 1 },
           teach: [
             'Bij elk ander week- of maandcijfer, en als de actiegrens niet is overschreden, vraag je eerst of er een signaal is. Signaal: eerst de telling controleren, dan de oorzaak in het werk zoeken. Geen signaal: noteer “binnen de gewone schommeling, deze week geen actie” (of: deze maand). Nog geen grafiek met grenzen, of minder dan ongeveer tien punten (weken, of maanden bij een maandcijfer): noteer “nog te vroeg om te zeggen”, met wie de grafiek regelt en wanneer je weer kijkt.',
             'Is het niveau niet goed genoeg, met of zonder signaal, dan gaat het naar een verbeterproject. Het niveau is het gemiddelde over de weken of maanden, niet dit ene cijfer. Zo heeft elk rood cijfer nog steeds een actie of een notitie. Voor het controleren van de telling: zie de les “Twee systemen, twee cijfers”.',
@@ -462,6 +466,7 @@ export default {
         {
           id: 'redraw',
           title: 'Wanneer je grenzen vernieuwt',
+          model: { id: 'perf.variation.signals.redraw', after: 0 },
           teach: [
             'Laat de grenzen alleen opnieuw berekenen na een echte, verklaarbare verandering, zoals een nieuwe werkwijze die blijft. Niet elke week, en niet om rood weg te werken. Wat misgaat: grenzen uit te weinig punten, grenzen verward met doelen of met de specificatie van de klant.',
           ],
@@ -473,7 +478,7 @@ export default {
       said: 'Wat je hoort in projecten: “Voordat iemand deze week uitlegt: is het een signaal, of gewoon een normale week voor dit proces?”',
       recall: [
         {
-          q: 'Twee fabrieken leveren gemiddeld 85 procent op tijd. Fabriek A springt van week tot week zo’n 2 punten, fabriek B zo’n 6. Deze week staan ze allebei op 78. Waar is dat het eerst een signaal?',
+          q: 'Twee fabrieken leveren gemiddeld 85 procent op tijd. Fabriek A gaat van week tot week zo’n 2 punten op en neer, fabriek B zo’n 6. Voor elke fabriek zijn uit haar eigen weken grenzen berekend. Deze week staan ze allebei op 78. Bij welke fabriek wijst dat op een echte verandering?',
           options: [
             'Bij B, want daar gaat het cijfer het hardst op en neer',
             'Bij A, want daar liggen de grenzen dichter bij de 85',
@@ -481,7 +486,7 @@ export default {
             'Bij geen van beide, want één week is nog geen reeks',
           ],
           answer: 'Bij A, want daar liggen de grenzen dichter bij de 85',
-          why: 'De grenzen volgen uit het gemiddelde bewegend bereik. Kleine sprongen geven smalle grenzen, dus bij A valt 78 erbuiten. Bij B hoort zo’n week bij de gewone ruis.',
+          why: 'Kleine sprongen van week tot week geven smalle grenzen, dus bij A valt 78 erbuiten: een signaal. Bij B zijn de grenzen wijder en hoort zo’n week bij het gewone op en neer.',
         },
         {
           q: 'Een weekcijfer schommelt al een half jaar rond 82%, zonder vreemde uitschieters. Het doel is 90%. Het team bespreekt trouw de slechte weken, maar vindt steeds een andere oorzaak. Wat brengt het doel dichterbij?',
@@ -511,32 +516,32 @@ export default {
             'Rood is pas betekenisvol wanneer het twee weken achter elkaar duurt',
           ],
           answer: 'Rood zegt dat het doel is gemist, niet dat er iets anders is gegaan',
-          why: 'Goed genoeg en veranderd zijn twee verschillende vragen. Voor verandering kijk je naar de grenzen en naar reeksen.',
+          why: 'Goed genoeg en veranderd zijn twee verschillende vragen. Voor verandering kijk je naar de grenzen en naar een lange reeks weken aan één kant van het gemiddelde.',
         },
         {
-          q: 'Bij het dagbord mist de lijn vandaag haar uurdoel doordat een pallet te laat was. Wat doe je volgens de regel voor rood?',
+          q: 'Jullie ploeg houdt op een dagbord per uur bij of het doel is gehaald. Dit uur is rood: de lijn haalde het niet, omdat een pallet te laat kwam. Wat doe je?',
           options: [
             'Meteen een verbeterproject starten met een eigenaar en einddatum',
-            'De reden noteren nu mensen het nog weten, zonder oorzaken te gaan zoeken',
+            'De reden noteren nu men die nog weet, zonder oorzaken te zoeken',
             'Niets noteren, want één uur is niet genoeg om over te praten',
             'Wachten tot het weekoverleg en dan een analyse vragen',
           ],
-          answer: 'De reden noteren nu mensen het nog weten, zonder oorzaken te gaan zoeken',
-          why: 'Opschrijven kost een minuut en helpt later. Pas een reden die steeds terugkomt, wordt een actie met een eigenaar.',
+          answer: 'De reden noteren nu men die nog weet, zonder oorzaken te zoeken',
+          why: 'Een reden opschrijven kost een minuut, en nu weet men die nog en kan iemand helpen. Eén gemist uur start geen zoektocht naar oorzaken. Een reden die steeds terugkomt, wordt een actie met een eigenaar.',
         },
         {
-          q: 'Een maandcijfer is rood. Er is nog geen grafiek met grenzen en er zijn zes maanden aan waarden. Wat noteer je?',
+          q: 'Een maandcijfer staat rood: het doel is niet gehaald. Er zijn pas zes maanden aan waarden en nog geen grafiek met grenzen, die laat zien hoe ver het cijfer gewoonlijk op en neer gaat. Wat noteer je?',
           options: [
             '“Nog te vroeg om te zeggen”, met wie de grafiek maakt en een datum',
             '“Binnen de gewone schommeling”, want zes maanden is genoeg',
-            '“Signaal”, want het cijfer is rood en niemand kan het verklaren',
+            '“Er is iets veranderd”, want het is rood en niemand weet waarom',
             '“Actie: de ploeg let beter op tot de volgende maand”',
           ],
           answer: '“Nog te vroeg om te zeggen”, met wie de grafiek maakt en een datum',
-          why: 'Zes maanden zijn maar zes punten, en zonder grenzen kun je niet zeggen of het ruis is. De regel vraagt om een naam en een datum, zodat de vraag niet blijft liggen.',
+          why: 'Zes maanden zijn maar zes punten, en zonder grenzen kun je niet zeggen of dit gewoon op en neer is of een verandering. Met een naam en een datum blijft de vraag niet liggen.',
         },
         {
-          q: 'Halverwege het jaar verandert een team blijvend zijn werkwijze en de weken liggen hoger. Wat doe je met de grenzen?',
+          q: 'Een team verandert halverwege het jaar blijvend zijn werkwijze en sindsdien liggen de weekcijfers hoger. De grenzen in de grafiek, die laten zien wat gewoon is, komen nog van daarvoor. Wat doe je ermee?',
           options: [
             'Breder maken zodat de nieuwe weken erbinnen vallen',
             'Wekelijks opnieuw berekenen, zodat ze actueel blijven',
@@ -544,26 +549,26 @@ export default {
             'Laten uitrekenen over de weken sinds die verandering',
           ],
           answer: 'Laten uitrekenen over de weken sinds die verandering',
-          why: 'Een echte, verklaarbare verandering geeft een nieuw normaal. Elke week herberekenen of handmatig breder maken verbergt veranderingen.',
+          why: 'Een blijvende, verklaarde verandering geeft een nieuw normaal, en daar horen nieuwe grenzen bij. Elke week herberekenen of ze breder maken verbergt juist dat er iets verandert.',
         },
       ],
       practice: [
         {
           kind: 'order',
-          q: 'Een weekcijfer zonder actiegrens is rood. Later blijkt dat het een signaal is. Zet de stappen van de regel voor rood op volgorde.',
-          items: ['Kijk in de grafiek of er een signaal is', 'Controleer of de telling klopt', 'Zoek de oorzaak in het werk'],
-          why: 'Eerst weten of er iets te zoeken valt, dan of het cijfer klopt, en pas dan de oorzaak.',
+          q: 'Een weekcijfer is rood: het doel is niet gehaald. Er is een grafiek met grenzen, en er is geen vaste actie afgesproken. Zet de stappen in volgorde.',
+          items: ['Ga in de grafiek na of er iets ongewoons aan de hand is', 'Is dat zo, controleer dan of het cijfer goed geteld is', 'Klopt de telling, zoek dan in het werk wat er anders ging'],
+          why: 'Eerst weten of er iets bijzonders is (een signaal), dan of het cijfer klopt, en pas dan de oorzaak. Zo jaag je niet op gewoon op en neer of op een telfout.',
         },
         {
           kind: 'match',
-          q: 'Koppel elk geval aan wat je doet volgens de regel voor rood.',
+          q: 'Niet elk geval in het overleg vraagt dezelfde aanpak. Koppel elk geval aan wat je doet.',
           pairs: [
             ['Een veiligheidsincident, cijfer niet rood', 'Altijd uitzoeken'],
-            ['Actiegrens overschreden', 'Doen wat is afgesproken'],
-            ['Geen signaal, niveau goed', 'Noteren, geen actie'],
-            ['Niveau niet goed genoeg', 'Naar een verbeterproject'],
+            ['Het cijfer zakt onder de waarde waarbij een actie is afgesproken', 'Doen wat is afgesproken'],
+            ['Een rode week die bij het gewone op en neer past, gemiddeld goed genoeg', 'Noteren, geen actie'],
+            ['Het gemiddelde is al maanden niet goed genoeg', 'Naar een verbeterproject'],
           ],
-          why: 'Ernst gaat voor, een afspraak kom je na, ruis laat je liggen met een notitie en een te laag niveau is een project.',
+          why: 'Een ernstig geval wordt uitgezocht, een afspraak kom je na, gewoon op en neer noteer je alleen, en een niveau dat al lang te laag is vraagt een project.',
         },
       ],
       situation: {
@@ -619,6 +624,7 @@ export default {
         {
           id: 'why',
           title: 'Waarom “waarom rood?” blijft',
+          model: { id: 'perf.variation.culture.why', after: 0 },
           teach: [
             'Vragen “waarom rood?” voelt als sturen. Wie vraagt, lijkt erbovenop te zitten. Wie antwoordt, lijkt het te begrijpen. Er komt altijd wel een verklaring, ook als de week gewoon ruis was. Zo blijft de gewoonte bestaan, ook al verandert er niets in het werk.',
           ],
@@ -698,68 +704,68 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Een managementteam wil stoppen met uitleg per rode week. Wat is de beste eerste stap die jij voorstelt?',
+          q: 'Een managementteam wil niet meer elke rode week laten uitleggen en denkt aan grafieken met grenzen, die laten zien wat gewoon op en neer is. Wat is de beste eerste stap die jij voorstelt?',
           options: [
             'Het hele bord tegelijk ombouwen naar grafieken met grenzen',
-            'Eén vaak rood cijfer met grenzen, naast het rapport van het concern',
+            'Eén vaak rood cijfer met grenzen, naast het huidige rapport',
             'Het rood-groenrapport afschaffen, zodat niemand erop kan terugvallen',
             'De teamleiders een dag training in statistiek aanbieden',
           ],
-          answer: 'Eén vaak rood cijfer met grenzen, naast het rapport van het concern',
+          answer: 'Eén vaak rood cijfer met grenzen, naast het huidige rapport',
           close: 'Het hele bord tegelijk ombouwen naar grafieken met grenzen',
-          why: 'Klein beginnen houdt de discussie bij het werk. Alles tegelijk, of het oude afschaffen, maakt van de grafiek zelf het onderwerp.',
+          why: 'Klein beginnen houdt de discussie bij het werk, en niemand hoeft iets op te geven. Alles tegelijk ombouwen kan later, als de eerste grafiek vertrouwen heeft gewonnen. Nu zou de grafiek zelf het onderwerp worden.',
         },
         {
-          q: 'De directeur heeft maandenlang ruis laten uitleggen. Hoe breng je dat het beste, zonder hem voor schut te zetten?',
+          q: 'Een directeur vraagt al maanden bij elke rode week om uitleg, ook als het cijfer gewoon op en neer ging. Je wilt hem dat met een grafiek laten zien zonder hem voor schut te zetten. Hoe pak je dat aan?',
           options: [
             'Onder vier ogen, met de grafiek als hulpmiddel bij zijn vraag',
             'In het overleg, zodat de groep meteen begrijpt wat er misging',
-            'Niet, want hij zal vanzelf zien dat de grafiek anders kijkt',
-            'Met een overzicht van de keren dat de uitleg over ruis ging',
+            'Niet, want uit de grafiek zal hij dat vanzelf wel opmaken',
+            'Met een lijst van de keren dat zijn vraag om niets ging',
           ],
           answer: 'Onder vier ogen, met de grafiek als hulpmiddel bij zijn vraag',
-          why: 'Eerst alleen en zonder verwijt houdt hij de ruimte om zelf de nieuwe vraag te stellen.',
+          why: 'Onder vier ogen en zonder verwijt houdt hij de ruimte om zelf een andere vraag te gaan stellen. In de groep, of met een lijst van zijn missers, moet hij zich verdedigen.',
         },
         {
           kind: 'all',
-          q: 'Een statisticus vraagt wat open ligt bij deze grafieken. Wat noem je? Kies alle juiste antwoorden uit de lijst.',
+          q: 'Je stelt grafieken met grenzen voor, die gewoon op en neer van echte verandering scheiden. Een statisticus vraagt waarover vakmensen het bij deze methode niet eens zijn. Wat noem je? Kies alle juiste antwoorden.',
           options: [
-            'Hoeveel weken je nodig hebt',
-            'Of de grenzen passen als de cijfers niet klokvormig zijn',
-            'Of een rij in volgorde van tijd moet staan',
-            'Hoeveel weken op rij een signaal zijn',
-            'Of de grenzen uit het proces zelf komen',
+            'Uit hoeveel weken je de grenzen moet berekenen',
+            'Of de grenzen kloppen als de cijfers niet klokvormig verdeeld zijn',
+            'Of de weken in volgorde van tijd moeten staan',
+            'Hoeveel weken op rij aan één kant een verandering betekenen',
+            'Of de grenzen uit de eigen cijfers moeten komen',
           ],
-          answers: ['Hoeveel weken je nodig hebt', 'Of de grenzen passen als de cijfers niet klokvormig zijn', 'Hoeveel weken op rij een signaal zijn'],
-          why: 'Over het aantal weken, de vorm van de verdeling en de lengte van de reeks verschillen vakmensen. Volgorde in de tijd en grenzen uit het eigen proces zijn de kern van de methode.',
+          answers: ['Uit hoeveel weken je de grenzen moet berekenen', 'Of de grenzen kloppen als de cijfers niet klokvormig verdeeld zijn', 'Hoeveel weken op rij aan één kant een verandering betekenen'],
+          why: 'Over het aantal weken, cijfers die niet klokvormig verdeeld zijn en de lengte van een reeks verschillen vakmensen. Volgorde in de tijd en grenzen uit de eigen cijfers zijn de kern van de methode.',
         },
         {
-          q: 'Een manager vraagt of de grafieken bewezen leiden tot betere besluiten. Wat antwoord je naar waarheid?',
+          q: 'Een manager overweegt bij zijn weekcijfers grenzen te zetten, lijnen die uit eerdere weken worden berekend. Hij vraagt of bewezen is dat je daar beter door besluit. Wat antwoord je naar waarheid?',
           options: [
             'Dat een training in de grafieken de besluiten zeker verbetert',
             'Dat onderzoek in ziekenhuizen aantoont dat besluiten beter worden',
-            'Dat ze ruis en signaal scheiden; betere besluiten zijn niet aangetoond',
+            'Dat ze laten zien wat gewoon is; betere besluiten zijn niet aangetoond',
             'Dat ze in ziekenhuizen goed werken, en dus hier vast ook',
           ],
-          answer: 'Dat ze ruis en signaal scheiden; betere besluiten zijn niet aangetoond',
-          why: 'De ziekenhuisstudies keken naar gebruik van de grafieken, niet naar de besluiten. Zeg wat je weet en niet meer.',
+          answer: 'Dat ze laten zien wat gewoon is; betere besluiten zijn niet aangetoond',
+          why: 'Onderzoek in ziekenhuizen keek of de grafieken werden gebruikt, niet of men er beter door besloot. Zeg wat je weet en niet meer, anders verlies je vertrouwen als iemand doorvraagt.',
         },
       ],
       practice: [
         {
           kind: 'match',
-          q: 'Koppel elk risico aan wat je ertegen doet.',
+          q: 'Je wilt dat een managementteam rode cijfers gaat bekijken met grafieken met grenzen. Koppel elke hobbel aan wat je ertegen doet.',
           pairs: [
             ['Een team krijgt te veel grafieken tegelijk', 'Begin met één cijfer'],
             ['De baas verdedigt de oude gewoonte', 'Bespreek het eerst met hem alleen'],
-            ['Een expert vraagt door op de details', 'Zeg wat open ligt'],
+            ['Een statisticus vraagt door naar de methode', 'Zeg waarover vakmensen nog twisten'],
           ],
-          why: 'Klein beginnen, gezicht behouden en eerlijk zijn over de discussie houden het gesprek bij het werk.',
+          why: 'Klein beginnen, de baas zijn gezicht laten houden en eerlijk zijn over wat onzeker is, houden het gesprek bij het werk.',
         },
         {
           kind: 'order',
-          q: 'Je wilt een managementteam anders naar rood laten kijken. Zet de stappen op volgorde.',
-          items: ['Kies één cijfer dat vaak rood is', 'Laat de analist er grenzen bij zetten', 'Bespreek de grafiek eerst met de baas alleen', 'Stel daarna in het overleg de nieuwe vraag'],
+          q: 'Je wilt dat een managementteam niet meer bij elk rood cijfer om uitleg vraagt. Zet de stappen op volgorde.',
+          items: ['Kies één cijfer dat vaak rood is', 'Laat een analist bij dat cijfer berekenen wat gewoon op en neer is', 'Bespreek die grafiek eerst met de baas alleen', 'Laat in het overleg vragen of het cijfer echt is veranderd'],
           why: 'Zonder cijfer geen grafiek, zonder grafiek geen gesprek met de baas, en pas met zijn steun werkt de vraag in de groep.',
         },
       ],

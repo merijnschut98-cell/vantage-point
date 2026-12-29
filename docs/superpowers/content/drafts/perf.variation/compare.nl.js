@@ -34,6 +34,7 @@ export default {
         {
           id: 'same',
           title: 'Vergelijk je hetzelfde?',
+          model: { id: 'perf.variation.fair.same', after: 0 },
           teach: [
             'Voor je twee teams of fabrieken vergelijkt, stel je drie vragen.\n\nTellen ze op dezelfde manier? Zie Een definitie veranderen, onder Fabrieken vergelijken.\n\nGaat het om dezelfde periode? Een vakantieweek naast een gewone week zegt weinig.\n\nDoen ze hetzelfde soort werk? Een team met veel spoedklussen scoort anders. Waarom een totaal dan misleidt, staat in Als het totaal iets anders zegt dan de delen.',
           ],
@@ -68,7 +69,7 @@ export default {
             '“Stonden ze de weken ervoor ook onderaan? Dat zoek ik eerst uit.”',
           ],
           answer: '“Stonden ze de weken ervoor ook onderaan? Dat zoek ik eerst uit.”',
-          why: 'Eén laatste plaats kan ruis zijn. De weken ervoor laten zien of er een blijvend verschil is. Alle zes aanspreken lost niets op, en wie om een oorzaak vraagt, krijgt er een, ook als het ruis was.',
+          why: 'Eén laatste plaats kan toeval zijn. De weken ervoor laten zien of er een blijvend verschil is. Alle zes aanspreken lost niets op, en wie om een oorzaak vraagt, krijgt er een, ook als het toeval was.',
         },
         {
           kind: 'all',
@@ -84,11 +85,11 @@ export default {
           why: 'Telling, periode en soort werk bepalen of de cijfers te vergelijken zijn. Het aantal mensen en het doel zeggen niet of de cijfers hetzelfde meten.',
         },
         {
-          q: 'Team Oost ligt in elf van de twaalf weken onder team West. Ze tellen hetzelfde en doen hetzelfde soort werk. Wat zeg je?',
+          q: 'Team Oost heeft in elf van de twaalf weken een lager percentage op tijd dan team West. Ze tellen op dezelfde manier en doen hetzelfde soort werk. De manager vraagt wat je ervan vindt. Wat zeg je?',
           options: [
             '“Oost werkt slechter, dus Oost moet een plan maken.”',
             '“Dit lijkt geen toeval meer. Ik zoek uit hoe het komt.”',
-            '“Bij twee teams staat er één onder, dus dit is ruis.”',
+            '“Bij twee teams staat er één onder, dus dit is toeval.”',
             '“West lag één week onder, dus het wisselt gewoon.”',
           ],
           answer: '“Dit lijkt geen toeval meer. Ik zoek uit hoe het komt.”',
@@ -193,6 +194,7 @@ export default {
         {
           id: 'action',
           title: 'Heeft de actie geholpen?',
+          model: { id: 'perf.variation.regress.action', after: 0 },
           teach: [
             'Na de slechtste maand start iemand een actie. De volgende maand is beter, en de actie krijgt de eer. Maar vergeleken met de slechtste maand lijkt bijna alles een verbetering.\n\nVergelijk daarom met het gewone niveau van de maanden ervoor. Ligt de maand na de actie daar ongeveer, dan is er nog niets bewezen.',
           ],
@@ -203,6 +205,7 @@ export default {
         {
           id: 'checks',
           title: 'Drie controles',
+          model: { id: 'perf.variation.regress.checks', after: 0 },
           teach: [
             'Drie controles kun je zelf doen.\n\n1. Vergelijk met het gewone niveau over meer weken of maanden, niet met de slechtste.\n2. Kijk naar een team waar niets gedaan is, liefst ook na een slechte maand. Gaat dat net zo omhoog, dan komt de stijging niet per se door de actie.\n3. Wacht en kijk of het hoger blijft.\n\nOnderzoekers gebruiken een vergelijkingsgroep om dezelfde reden.',
           ],
@@ -229,7 +232,7 @@ export default {
           why: 'Na een uitschieter naar boven volgt meestal iets gewoners. Of het compliment iets deed, kun je aan deze twee weken niet zien.',
         },
         {
-          q: 'Een manager zegt: “Sinds mijn uitbrander is team B weer beter.” Wat zeg je?',
+          q: 'Team B had een slechte week en kreeg van de manager een uitbrander. De week erna ging het beter. De manager zegt: “Zie je, dat helpt.” Wat zeg je?',
           options: [
             '“Dan weten we dat een uitbrander werkt, doe dat vaker.”',
             '“Uitbranders werken niet, dat is bewezen.”',
@@ -267,26 +270,26 @@ export default {
       practice: [
         {
           kind: 'best',
-          q: 'De directeur wil de actie na de slechtste maand meteen in alle teams invoeren. Wat is het beste advies?',
+          q: 'Na de slechtste maand van het jaar voerde één team een nieuwe controlelijst in. De maand erna ging het beter. De directeur wil de lijst meteen in alle teams invoeren. Wat is het beste advies?',
           options: [
             '“Goed idee, hoe sneller de andere teams meedoen, hoe beter.”',
             '“Niet doen, de verbetering was vast gewoon toeval.”',
-            '“Eerst een paar maanden kijken, ook bij een team zonder actie.”',
-            '“Eerst vragen wie de actie leuk vindt, dan beslissen.”',
+            '“Eerst een paar maanden kijken, ook bij een team zonder lijst.”',
+            '“Eerst vragen wie de lijst prettig vindt, dan beslissen.”',
           ],
-          answer: '“Eerst een paar maanden kijken, ook bij een team zonder actie.”',
+          answer: '“Eerst een paar maanden kijken, ook bij een team zonder lijst.”',
           close: '“Goed idee, hoe sneller de andere teams meedoen, hoe beter.”',
-          why: 'Of de actie werkt, weet je nog niet, en ook niet dat ze niets doet. Kijken met een team zonder actie kost weinig en voorkomt dat je niets invoert op gezag van één maand.',
+          why: 'Na een heel slechte maand komt meestal vanzelf een betere. Je weet dus nog niet of de lijst helpt, en ook niet dat ze niets doet. Kijken kost weinig. Invoeren past als het verschil blijft.',
         },
         {
           kind: 'match',
-          q: 'Koppel elke uitspraak aan wat er waarschijnlijk speelt.',
+          q: 'Drie leidinggevenden vertellen wat er met hun weekcijfer gebeurde nadat ze iets deden. Koppel elke uitspraak aan wat er waarschijnlijk speelt.',
           pairs: [
-            ['“Na mijn praatje ging het meteen beter.”', 'Een gewonere week na een slechte'],
-            ['“Sinds ik ze prees, zakken ze weg.”', 'Een gewonere week na een goede'],
-            ['“Sinds we meten, blijft het hoger, ook na maanden.”', 'Er lijkt echt iets veranderd'],
+            ['“Ik sprak ze streng toe en de week erna ging het beter.”', 'Een gewonere week na een slechte'],
+            ['“Ik gaf ze een compliment en de week erna ging het minder.”', 'Een gewonere week na een goede'],
+            ['“Sinds we elke dag meten, ligt het al maanden hoger.”', 'Er lijkt echt iets veranderd'],
           ],
-          why: 'Eén week na een uitschieter zegt weinig. Een verschil dat maanden blijft, vraagt een andere verklaring dan toeval.',
+          why: 'Wie streng toespreekt of complimenteert, doet dat meestal na een uitschieter, en daarna volgt een gewonere week. Een verschil dat maanden blijft, vraagt een andere verklaring dan toeval.',
         },
       ],
       situation: {
@@ -339,6 +342,7 @@ export default {
         {
           id: 'count',
           title: 'Aantal naast percentage',
+          model: { id: 'perf.variation.smallcounts.count', after: 0 },
           teach: [
             'Toon het aantal naast het percentage, zoals 3 van 5. Dan ziet de lezer hoeveel het cijfer kan dragen. Perioden samennemen helpt bij kleine aantallen. Tel alle orders van die maanden op, tel ook alle orders op tijd op, en deel dan pas.\n\nBij ongevallencijfers speelt hetzelfde: zie Veiligheidsindicatoren: LTIF, voorlopende indicatoren en de wet van Campbell.',
           ],
@@ -349,6 +353,7 @@ export default {
         {
           id: 'group',
           title: 'Rangschikken of groeperen',
+          model: { id: 'perf.variation.smallcounts.group', after: 0 },
           teach: [
             'Een ranglijst geeft plek 1 tot 6, ook als het verschil toeval is. Groeperen is eerlijker: duidelijk beter, gewoon, duidelijk slechter, met de meeste in “gewoon”. Wat “duidelijk” is, bepaal je met grenzen; die staan in de volgende stap. Heeft een vestiging te weinig orders, zeg dat dan.\n\nWat een ranglijst met mensen doet, hoort bij de module Gedrag en prikkels. Grenzen voor aantallen staan in De juiste regelkaart kiezen.',
           ],
@@ -389,7 +394,7 @@ export default {
           why: 'Bij weinig orders is 100 procent snel gehaald. Over een jaar zie je of het blijft. Weglaten of de grootste belonen lost niet op dat je het nog niet weet.',
         },
         {
-          q: 'Je hebt voor drie maanden per vestiging te late en alle orders. Hoe neem je de maanden samen?',
+          q: 'Een vestiging heeft weinig orders, dus je neemt drie maanden samen tot één percentage te late orders. Van elke maand weet je hoeveel orders er waren en hoeveel te laat kwamen. Hoe reken je dat uit?',
           options: [
             'Het gemiddelde nemen van de drie maandpercentages',
             'De maand met de meeste orders als cijfer gebruiken',
@@ -397,31 +402,31 @@ export default {
             'Te late orders en alle orders optellen en dan delen',
           ],
           answer: 'Te late orders en alle orders optellen en dan delen',
-          why: 'Een maand met weinig orders mag niet even zwaar wegen als een drukke maand. Optellen en dan delen regelt dat.',
+          why: 'Zo telt een drukke maand zwaarder mee dan een stille. Bij het gemiddelde van drie percentages weegt een maand met weinig orders even zwaar, en dat vertekent het beeld.',
         },
         {
           kind: 'all',
-          q: 'De manager vraagt om een ranglijst van acht depots. Wat kun je beter voorstellen? Kies alle juiste antwoorden.',
+          q: 'De manager wil acht depots op een ranglijst naar het percentage orders dat op tijd was. Sommige depots hebben maar weinig orders. Wat kun je beter voorstellen? Kies alle juiste antwoorden.',
           options: [
             'Een ranglijst met één cijfer achter de komma erbij',
-            'De depots met hun percentage en aantal ernaast',
+            'De depots met hun percentage en aantal orders ernaast',
             'Het gemiddelde van de acht percentages als één cijfer',
             'Drie groepen: duidelijk beter, gewoon, duidelijk slechter',
             'Een lijst van de depots met het laagste percentage',
           ],
-          answers: ['De depots met hun percentage en aantal ernaast', 'Drie groepen: duidelijk beter, gewoon, duidelijk slechter'],
-          why: 'Het aantal en de groepen laten zien wat je kunt weten. Een ranglijst of een lijst met de laagste doet alsof de volgorde iets zegt, en een gemiddelde verbergt welk depot afwijkt.',
+          answers: ['De depots met hun percentage en aantal orders ernaast', 'Drie groepen: duidelijk beter, gewoon, duidelijk slechter'],
+          why: 'Het aantal orders en de groepen laten zien wat je echt weet. Een ranglijst doet alsof elk verschil iets betekent, en één gemiddelde verbergt welk depot afwijkt.',
         },
         {
-          q: 'Alle vestigingen samen halen 85 procent. Een kleine haalt 70; bij haar aantal orders liggen de grenzen op 55 en 100. Wat zeg je?',
+          q: 'Alle vestigingen samen leveren 85 procent op tijd, een kleine vestiging 70. Een analist rekent uit dat een vestiging die even goed werkt als de rest, met zo weinig orders tussen 55 en 100 procent kan uitkomen. Dat zijn haar grenzen. Wat zeg je?',
           options: [
             'Ze zit 15 punten lager, dus daar is iets mis',
             'Ze doet het prima, want ze zit binnen de grenzen',
-            'Met zo weinig orders kan 70 gewoon toeval zijn',
+            'Die 70 kan hier gewoon door toeval komen',
             'De grenzen zijn te ruim om iets te kunnen zien',
           ],
-          answer: 'Met zo weinig orders kan 70 gewoon toeval zijn',
-          why: 'Binnen de grenzen past het verschil bij toeval. Dat bewijst niet dat ze het goed doet: met meer maanden samen weet je meer. De grenzen zijn zo ruim omdat er zo weinig orders zijn.',
+          answer: 'Die 70 kan hier gewoon door toeval komen',
+          why: '70 ligt binnen wat toeval kan geven. Dat bewijst niet dat ze het goed doet: met meer maanden samen weet je meer. Bij weinig orders telt elke order zwaar, daarom zijn de grenzen zo ruim.',
         },
       ],
       practice: [
@@ -546,15 +551,15 @@ export default {
       said: 'Wat je hoort in projecten: “We zijn elf punten gezakt ten opzichte van vorig jaar.”',
       recall: [
         {
-          q: 'De directie zegt: “Elf punten lager dan vorig jaar.” Je weet dat die maand vorig jaar een uitschieter was. Wat zeg je?',
+          q: 'De directie zegt: “De levering op tijd ligt elf punten lager dan in dezelfde maand vorig jaar.” Jij weet dat die maand van vorig jaar ver boven de maanden eromheen lag. Wat zeg je?',
           options: [
             '“De daling klopt, maar die ene maand vorig jaar was ongewoon hoog.”',
-            '“Dat is gewoon ruis, zo’n daling hoort bij dit cijfer.”',
+            '“Dat is gewoon toeval, zo’n daling hoort bij dit cijfer.”',
             '“Vergelijk liever met vorige maand, dat geeft een eerlijker beeld.”',
             '“Daar hebt u gelijk in, we moeten direct iets doen aan levering.”',
           ],
           answer: '“De daling klopt, maar die ene maand vorig jaar was ongewoon hoog.”',
-          why: 'Je begint bij wat klopt en voegt toe wat ontbreekt. Dat het ruis is, weet je niet zonder de andere maanden. Vorige maand is weer maar één maand. En meteen handelen lost niets op als deze maand gewoon is.',
+          why: 'Je begint bij wat klopt en voegt toe wat ontbreekt. Dat het toeval is, weet je niet zonder de andere maanden. Vorige maand is weer maar één maand. En meteen handelen lost niets op als deze maand gewoon is.',
         },
         {
           q: 'De kosten liggen 8 procent boven het budget. Welke vraag stel je als eerste?',
@@ -568,7 +573,7 @@ export default {
           why: 'Een budget is een schatting. Eerst weten of de schatting of het werk afweek, dan pas een oordeel.',
         },
         {
-          q: 'Het jaar tot nu toe staat op groen, de laatste drie maanden lagen onder het doel. Wat toon je erbij?',
+          q: 'Je maakt een overzicht voor de directie. Alle maanden van dit jaar bij elkaar halen het doel, maar de laatste drie maanden lagen er elk onder. Wat toon je?',
           options: [
             'Het jaarcijfer, want dat vat de maanden samen',
             'De drie maanden apart, naast het jaar tot nu toe',
@@ -579,9 +584,9 @@ export default {
           why: 'Zo ziet de lezer de goede start én wat er daarna gebeurde. Het doel verlagen verbergt het probleem.',
         },
         {
-          q: 'Je vindt een vergelijking van de directeur misleidend. Wat neem je mee als je hem spreekt?',
+          q: 'Een directeur vergelijkt deze maand met een uitzonderlijk goede maand en schrikt van de daling. Je vindt die vergelijking misleidend en gaat met hem praten. Wat neem je mee?',
           options: [
-            'Een uitleg over ruis en signaal, om de vergelijking te beoordelen',
+            'Een uitleg over statistiek, zodat hij de vergelijking kan beoordelen',
             'Een betere vergelijking op één pagina, met bron en periode',
             'De mening van collega’s dat zijn vergelijking niet klopt',
             'Een voorstel om de dia’s voortaan zelf te maken',
@@ -591,7 +596,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'In de vergadering laat de directeur een vergelijking zien die misleidt. Er wordt vandaag niets besloten. Wat kun je het beste doen?',
+          q: 'In de vergadering vergelijkt de directeur deze maand met een uitzonderlijk goede maand, zodat het slecht lijkt. Jij weet dat de andere maanden ongeveer net zo waren als deze. Er wordt vandaag niets besloten. Wat kun je het beste doen?',
           options: [
             'Ik zeg het in de vergadering, rustig en beleefd, waar de anderen bij zijn',
             'Ik mail na afloop de betere grafiek aan iedereen die erbij was',
@@ -606,24 +611,24 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'Je wilt een directeur laten zien dat zijn vergelijking misleidt. Zet de stappen in volgorde.',
+          q: 'Een directeur heeft een dia klaar die deze maand vergelijkt met een uitzonderlijk goede maand. Je wilt hem laten zien dat dat misleidt. Zet de stappen in volgorde.',
           items: [
             'Vraag hem kort apart, vóór de vergadering',
             'Begin met wat aan zijn cijfer klopt',
-            'Leg de betere vergelijking ernaast als vraag',
-            'Laat hem die zelf aan de anderen vertellen',
+            'Leg je eigen vergelijking ernaast, met een vraag erbij',
+            'Laat hem jouw vergelijking zelf aan de anderen tonen',
           ],
-          why: 'Eerst alleen en veilig, dan instemmen met wat klopt, dan het betere beeld, en het blijft van hem.',
+          why: 'Eerst onder vier ogen, dan instemmen met wat klopt, daarna het betere beeld. Vertelt hij het zelf, dan blijft het zijn verhaal.',
         },
         {
           kind: 'match',
-          q: 'Koppel elke vergelijking aan wat ze kan verbergen.',
+          q: 'Een overzicht zet een cijfer op drie manieren naast iets anders. Koppel elke vergelijking aan wat ze kan verbergen.',
           pairs: [
-            ['Tegen dezelfde maand vorig jaar', 'Dat die ene maand een uitschieter was'],
-            ['Tegen het budget', 'Een schatting die niet klopte'],
-            ['Het jaar tot nu toe', 'Een slecht kwartaal na een goede start'],
+            ['Tegen dezelfde maand vorig jaar', 'Dat die maand van toen ongewoon hoog of laag was'],
+            ['Tegen het budget', 'Dat de schatting vooraf niet klopte'],
+            ['Het jaar tot nu toe', 'Dat de laatste maanden slecht waren na een goede start'],
           ],
-          why: 'Elke maat heeft een eigen blinde vlek. Wie die kent, weet welke vraag erbij hoort.',
+          why: 'Elke maat heeft een eigen blinde vlek. Wie die kent, weet welke vraag erbij hoort: was die maand gewoon, hoe is de schatting gemaakt, en hoe liep het de laatste maanden?',
         },
       ],
       situation: {
