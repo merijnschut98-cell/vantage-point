@@ -268,7 +268,7 @@ export default {
         {
           q: 'Een collega vindt het veto in de Veiligheidsraad een vergissing van 1945. Je wilt zeggen waarom het er toen toch kwam. Wat zeg je?',
           hint: 'Denk aan de onderhandelingen over de oprichting.',
-          options: ['Kleine landen eisten het, als bescherming tegen grote', 'Grote mogendheden wilden zonder veto geen VN oprichten', 'Het was tijdelijk bedoeld, tot alle landen lid waren', 'Het moest de Raad sneller laten besluiten in een crisis'],
+          options: ['Kleine landen eisten het, als bescherming tegen grote', 'Grote mogendheden wilden zonder veto geen VN oprichten', 'Het was tijdelijk bedoeld, tot meer landen lid waren', 'Het moest de Raad sneller laten besluiten in een crisis'],
           answer: 'Grote mogendheden wilden zonder veto geen VN oprichten',
           why: 'Het veto was de voorwaarde van de grote mogendheden om mee te doen. Kleinere landen stelden er in 1945 juist lastige vragen over. Of het nu nog goed werkt, is een andere vraag, waarover men verschilt.',
         },
@@ -628,7 +628,7 @@ export default {
         {
           q: 'Land A slaapt rustig naast het grote leger van buurland B, maar maakt zich zorgen over het kleine leger van land C. Wie met de constructivistische bril kijkt, zoekt de verklaring vooral waar?',
           hint: 'Legergrootte kan het verschil niet verklaren. Wat wel?',
-          options: ['In wie de meeste tanks en schepen heeft staan', 'In het beeld dat A van beide en van zichzelf heeft', 'In welke handelsregels A met beide heeft', 'In hoe ver de hoofdsteden van elkaar liggen'],
+          options: ['In de vraag wie de meeste tanks en schepen heeft', 'In het beeld dat A van beide en van zichzelf heeft', 'In welke handelsregels A met beide heeft', 'In hoe ver de hoofdsteden van elkaar liggen'],
           answer: 'In het beeld dat A van beide en van zichzelf heeft',
           why: 'Wie zo kijkt, zegt dat hetzelfde wapen van een vriend anders voelt dan van een vijand. Het beeld van elkaar bepaalt wat dreigend is.',
         },
@@ -652,8 +652,8 @@ export default {
           kind: 'best',
           q: 'Een collega zegt: “Die twee landen vertrouwen elkaar, dus ruzie komt er niet.” Je wilt toetsen of dat vertrouwen het houdt als de verhoudingen veranderen. Wat is de beste vraag?',
           hint: 'Welke vraag zet het vertrouwen onder druk?',
-          options: ['Waarom zou vertrouwen tussen landen ooit tellen?', 'Welke handel en regels hebben ze nu samen?', 'Wat gebeurt er als een van de twee veel sterker wordt?', 'Sinds wanneer vertrouwen ze elkaar al zo?'],
-          answer: 'Wat gebeurt er als een van de twee veel sterker wordt?',
+          options: ['Waarom zou vertrouwen tussen landen ooit tellen?', 'Welke handel en regels hebben ze nu samen?', 'Wat gebeurt er als een van beide veel sterker wordt?', 'Sinds wanneer vertrouwen ze elkaar al zo?'],
+          answer: 'Wat gebeurt er als een van beide veel sterker wordt?',
           close: 'Welke handel en regels hebben ze nu samen?',
           why: 'Die vraag test het vertrouwen bij een verschuiving van macht: de blik van het realisme. Vragen naar handel en regels is beter als je wilt weten wat hen verder nog bindt.',
         },

@@ -1,6 +1,6 @@
 # world.power, onderwerp order: Internationale orde en conflict / World order and conflict (concept)
 
-Bestanden: `order.nl.js`, `order.en.js`, `order.openers.js`. Nog niet aangesloten in `src/`. Geschreven op 29 december 2026; de pagina's hieronder zijn op die dag geopend. Nog niet nagekeken; koude lezing en raadtest moeten nog.
+Bestanden: `order.nl.js`, `order.en.js`, `order.openers.js`. Nog niet aangesloten in `src/`. Geschreven op 29 december 2026; de pagina's hieronder zijn op die dag geopend. Nagekeken op 29 december 2026 (`review-order-conflict.md`); koude lezing moet nog.
 
 ## Lessen
 
@@ -23,7 +23,7 @@ Afwijkingen van het plan:
 - Waltz en Keohane: niet uit het boek, maar via Stanford Encyclopedia en Wikipedia.
 - `dilemma`: geen geopende lezing van een afgesloten oorlog; alleen de verzonnen landen.
 - `trust`: geen geopende lezing over Bosnië (Walter gaat over burgeroorlogen 1940 tot 1990 in het algemeen). Niet als lezing van Bosnië gebracht.
-- Lezingen van een afgesloten oorlog staan alleen bij `bluff` en `deter` (rapport-Franks, Falklands).
+- Lezingen van een afgesloten oorlog staan alleen bij `bluff` en `deter` (rapporten Rattenbach en Franks, Falklands).
 - Geen veto van de Volkenbond (bronnen spreken elkaar tegen). Geen lijst van veto's. Geen standpunt van een permanent lid.
 - Korea: alleen de verwijzing naar de geschiedenismodule, zonder naam.
 
@@ -42,12 +42,12 @@ Voorstel `checkBy` van dit onderwerp: 2027-07-01.
 
 - Rij 7 (veto): regel als feit; voorstanders (Bellamy en Davies) en critici elk een alinea van gelijke lengte; alleen verzonnen stemmingen; geen telling per land.
 - Rij 8 (NAVO): "volgens de NAVO zelf"; "belofte, niet wat nu wordt uitgegeven"; niets over groei of 1990; geen uitspraak over bedoelingen van een land.
-- Rij 9 (oorlog): mechanisme eerst op Noordland en Zuidland; op een echte oorlog alleen als lezing van het rapport-Franks; één regel per afgesloten oorlog; geen doden; geen lopende oorlog; "uitleggen is niet goedpraten" staat in `puzzle`.
+- Rij 9 (oorlog): mechanisme eerst op Noordland en Zuidland; op een echte oorlog alleen als lezing van de rapporten Rattenbach en Franks; één regel per afgesloten oorlog; geen doden; geen lopende oorlog; "uitleggen is niet goedpraten" staat in `puzzle`.
 - Rij 10 (brillen): vaste volgorde; elk "wie zo kijkt, zegt"; leerblok 54 tot 61 woorden (nl) en 56 tot 59 (en); een bril keurt niet goed; "liberaal" als partijwoord één keer uitgesloten.
 
 Ruiltoets (gelezen met de ander in gedachten):
-- `council` (les 14): wie het veto wil houden vindt het argument van 1945 en dat het escalatie kan voorkomen; wie het wil veranderen vindt "recht uit een andere tijd", vijf tegen de rest en de uitspraak over Afrika. Wissel de volgorde om en het leest hetzelfde; de critici hebben één zin meer (de uitspraak van 2024). Welk land een veto gebruikt, staat nergens, dus er valt geen land te wisselen. Bij het geld staat alleen de belofte, geen oordeel wie te weinig betaalt.
-- `war` (les 15): Noordland en Zuidland omwisselen verandert niets aan de uitleg; in `dilemma` doet elk hetzelfde. Bij de Falklands zegt de les alleen wat Londen wist en deed, omdat het rapport daarover gaat; de les zegt dat erbij. Een Argentijnse lezing ontbreekt: een reviewer moet wegen of dat scheef is. Wie het eiland toekomt, komt niet voor.
+- `council` (les 14): wie het veto wil houden vindt het argument van 1945 en dat het escalatie kan voorkomen; wie het wil veranderen vindt "recht uit een andere tijd", vijf tegen de rest en Afrika zonder permanente stem. Twee zinnen elk. Welk land een veto gebruikt, staat nergens, dus er valt geen land te wisselen. Bij het geld staat alleen de belofte, geen oordeel wie te weinig betaalt.
+- `war` (les 15): Noordland en Zuidland omwisselen verandert niets aan de uitleg; in `dilemma` doet elk hetzelfde. Bij de Falklands staan het Argentijnse en het Britse onderzoek naast elkaar. Wie het eiland toekomt, komt niet voor.
 - `lenses` (les 16): wie realist is en wie liberaal vindt zijn bril met evenveel plaats, één gemis en één vraag. De best-vraag over vertrouwen heeft een realistische sleutel, de vraag over de directeur in de stuurgroep en `c1` geven de liberale vraag. Constructivisme heeft een eigen recallsleutel (r2). Realist en constructivist omgewisseld: zelfde zinsbouw.
 
 ## Bronnen (geopend 2026-12-29)
@@ -64,9 +64,9 @@ Ruiltoets (gelezen met de ander in gedachten):
 | Strafhof: personen | un | https://www.icc-cpi.int/about/the-court |
 | Blauwhelmen uit nationale legers, geen staande reserve | un | https://peacekeeping.un.org/en/military |
 | Algemene Vergadering na elk veto (april 2022) | council | https://news.un.org/en/story/2022/04/1116982 |
-| Geen VN zonder veto (San Francisco); critici; voorstellen tot beperking | council | https://en.wikipedia.org/wiki/United_Nations_Security_Council_veto_power |
+| Geen VN zonder veto (San Francisco), vragen van kleinere landen | council | Journal of National Security Law & Policy 14, p. 113-114: https://nationalsecurity.law.georgetown.edu/wp-content/uploads/2024/01/The_San_Francisco_Conference_and_the_Evitable_UN_Vetoes.pdf |
 | Voorstanders: veto kan escalatie voorkomen | council | https://theconversation.com/dont-be-too-quick-to-condemn-the-un-security-council-power-of-veto-29980 |
-| Secretaris-generaal over Afrika (12-08-2024) | council | https://news.un.org/en/story/2024/08/1153091 |
+| Afrika heeft geen permanente stem | council | https://news.un.org/en/story/2024/08/1153091 |
 | Artikel 5, één keer ingeroepen, elk kiest de actie | council | https://www.nato.int/cps/en/natohq/topics_110496.htm |
 | 1949, twaalf landen, 32 leden, Nederland en Noorwegen wel, Ierland niet | un | https://www.nato.int/cps/en/natohq/topics_52044.htm , topics_67656.htm |
 | Consensus, geen stemming | council | https://www.nato.int/cps/en/natohq/topics_49178.htm |
@@ -77,9 +77,10 @@ Ruiltoets (gelezen met de ander in gedachten):
 | Afschrikking: middelen, geloof, boodschap | war | https://en.wikipedia.org/wiki/Deterrence_theory |
 | Kreutz 2010: hoe conflicten eindigen | war | https://ideas.repec.org/a/sae/joupea/v47y2010i2p243-250.html |
 | Walter 1997: derde partij die afdwingt | war | https://ideas.repec.org/a/cup/intorg/v51y1997i03p335-364_44.html |
+| Rapport-Rattenbach 1983 (commissie van de junta, openbaar sinds 2012): diplomatieke reactie als "premisa cierta", geen militair antwoord verwacht, fout genoemd | war | https://www.iri.edu.ar/publicaciones_iri/anuario/CD%20Anuario%202007/Historia/05-%20Rattenbach.pdf |
 | Rapport-Franks 1983 (par. 324 tot 339): geen waarschuwing vooraf, breder overwegen begin maart, waarschuwingen aan Argentinië, effect niet te zeggen | war | https://archive.margaretthatcher.org/doc02/E415E0802DAA482297D889B9B43B70DE.pdf ; https://api.parliament.uk/historic-hansard/commons/1983/jan/18/falkland-islands-franks-report |
 | Falklands, overgave 14 juni 1982 (Brits museum: partij) | war | https://www.iwm.org.uk/history/a-short-history-of-the-falklands-war |
-| Wapenstilstand 20 augustus 1988 | war | https://peacekeeping.un.org/mission/past/uniimogbackgr.html |
+| Bestand 20 augustus 1988 | war | https://peacekeeping.un.org/mission/past/uniimogbackgr.html |
 | Dayton, getekend in Parijs 14-12-1995 | war | https://www.ohr.int/dayton-peace-agreement/ |
 | Bosnië april 1992 tot november 1995 | war | https://www.icty.org/en/about/what-former-yugoslavia/conflicts |
 | EGKS 1951, zes landen | lenses | https://european-union.europa.eu/principles-countries-history/history-eu/1945-59_en |
