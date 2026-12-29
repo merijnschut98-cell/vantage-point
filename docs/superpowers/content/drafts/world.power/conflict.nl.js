@@ -89,7 +89,7 @@ export default {
         {
           q: 'Een nieuwsbericht zegt: onderzoekers telden 65 gewapende conflicten in 35 landen. Een collega concludeert dat er in 65 landen gevochten werd. Wat klopt er wel?',
           hint: 'Vergelijk de twee getallen.',
-          options: ['Dat de helft van de conflicten in werkelijkheid oorlogen waren', 'Dat er in minstens 65 landen gevochten werd', 'Dat sommige landen er meer dan één tegelijk hadden', 'Dat 30 van die conflicten tussen twee staten werden uitgevochten'],
+          options: ['Dat ongeveer de helft van die conflicten een oorlog was', 'Dat er in minstens 65 landen gevochten werd', 'Dat sommige landen er meer dan één tegelijk hadden', 'Dat 30 van die conflicten tussen twee staten werden uitgevochten'],
           answer: 'Dat sommige landen er meer dan één tegelijk hadden',
           why: '65 conflicten in 35 landen kan alleen als sommige landen er meerdere hadden. Over het aantal oorlogen of het aantal tussen staten zegt deze zin niets.',
         },
@@ -97,7 +97,7 @@ export default {
           q: 'Het journaal meldt dat een leger en een rebellengroep een staakt-het-vuren hebben getekend. Je huisgenoot zegt: “Mooi, die oorlog is voorbij.” Wat kun je het beste antwoorden?',
           kind: 'best',
           hint: 'Vraag je af wat er precies stilligt.',
-          options: ['Niet per se: het vechten ligt stil, de oorlog niet', 'Klopt: wie tekent, geeft de strijd daarmee op', 'Dat weet je pas als een rechtbank het heeft bevestigd', 'Klopt, zolang er waarnemers komen om toe te zien'],
+          options: ['Niet per se: het vechten ligt stil, de oorlog niet', 'Klopt: met die handtekening eindigt een oorlog officieel', 'Bijna: hij is voorbij zodra de rebellen hun wapens inleveren', 'Klopt, zolang er waarnemers komen om toe te zien'],
           answer: 'Niet per se: het vechten ligt stil, de oorlog niet',
           close: 'Klopt, zolang er waarnemers komen om toe te zien',
           why: 'Een bestand legt het vechten stil, de oorlog niet. Waarnemers helpen het te houden, maar maken er geen vrede van. Zij zouden het beste argument zijn als de vraag was of het bestand zal standhouden.',
@@ -112,7 +112,7 @@ export default {
         {
           q: 'Een staat wordt door een ander leger aangevallen en schiet terug. De Veiligheidsraad heeft nog niets besloten. Wat zegt het Handvest van de VN daarover?',
           hint: 'Denk aan de twee uitzonderingen op het verbod.',
-          options: ['Dat eerst de Raad toestemming moet geven, anders mag het niet', 'Dat het niet mag: het Handvest verbiedt geweld', 'Dat het mag, want jezelf verdedigen is een uitzondering', 'Dat het pas mag nadat een rechtbank de aanval heeft vastgesteld'],
+          options: ['Dat eerst de Raad toestemming moet geven, anders mag het niet', 'Dat het niet mag: het Handvest verbiedt geweld tussen staten', 'Dat het mag, want jezelf verdedigen is een uitzondering', 'Dat het pas mag nadat een rechtbank de aanval heeft vastgesteld'],
           answer: 'Dat het mag, want jezelf verdedigen is een uitzondering',
           why: 'Artikel 51 noemt het recht op zelfverdediging na een gewapende aanval, tot de Raad maatregelen neemt. Toestemming vooraf is daarvoor niet nodig, en een rechtbank hoeft er niet eerst over te oordelen.',
         },

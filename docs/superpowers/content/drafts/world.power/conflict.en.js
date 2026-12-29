@@ -89,7 +89,7 @@ export default {
         {
           q: 'A news item says researchers counted 65 armed conflicts in 35 countries. A colleague concludes that there was fighting in 65 countries. What does follow from the item?',
           hint: 'Compare the two numbers.',
-          options: ['That half of those conflicts were in fact wars', 'That there was fighting in at least 65 countries of the world', 'That some countries had more than one of them at once', 'That 30 of those conflicts were fought between two states'],
+          options: ['That about half of those conflicts were wars', 'That there was fighting in at least 65 countries', 'That some countries had more than one of them at once', 'That 30 of those conflicts were fought between two states'],
           answer: 'That some countries had more than one of them at once',
           why: '65 conflicts in 35 countries is only possible if some countries had several. The sentence says nothing about how many were wars or were between states.',
         },
@@ -97,7 +97,7 @@ export default {
           q: 'The news says an army and a rebel group have signed a ceasefire. Your housemate says: “Good, that war is over.” What is the best thing to answer?',
           kind: 'best',
           hint: 'Ask yourself what exactly has been halted.',
-          options: ['Not necessarily: the fighting has stopped, the war has not', 'True: whoever signs is giving up the struggle', 'You can know that once a court has officially confirmed it', 'True, as long as observers come to keep an eye on it'],
+          options: ['Not necessarily: the fighting has stopped, the war has not', 'True: with that signature a war officially ends', 'Almost: it is over once the rebels hand in their weapons', 'True, as long as observers come to keep an eye on it'],
           answer: 'Not necessarily: the fighting has stopped, the war has not',
           close: 'True, as long as observers come to keep an eye on it',
           why: 'A ceasefire halts the fighting, not the war. Observers help it hold but do not turn it into peace. They would be your best point if the question were whether the ceasefire will last.',
@@ -112,7 +112,7 @@ export default {
         {
           q: 'A state is attacked by another army and fires back. The Security Council has not decided anything yet. What does the UN Charter say about that?',
           hint: 'Think of the two exceptions to the ban.',
-          options: ['That the Council must give permission first, or it is not allowed', 'That it is forbidden, because the Charter bans force without exception', 'That it is allowed, because defending yourself is an exception', 'That it is allowed once a court has established the attack'],
+          options: ['That the Council must give permission first, or it is not allowed', 'That it is not allowed: the Charter bans force between states', 'That it is allowed, because defending yourself is an exception', 'That it is allowed once a court has established the attack'],
           answer: 'That it is allowed, because defending yourself is an exception',
           why: 'Article 51 names the right of self-defence after an armed attack, until the Council takes measures. No permission is needed first, and no court has to rule before it.',
         },
