@@ -70,6 +70,7 @@ export default {
             kind: 'worked',
             text: 'A stamping plant has two candidates. First, the main gearbox of the bottleneck press: €60,000 new, 10 weeks delivery. Running it to failure would stop the plant for weeks: unacceptable.\n\nA preventive overhaul (taking it apart and rebuilding it) every 2 years costs €25,000 and opens a healthy gearbox. A monthly vibration route (a technician measuring each machine on a fixed round, €3,000 a year) plus quarterly oil analysis (€400 a year) spots bearing damage months early; a bearing swap in a planned weekend costs €4,000. Choice: condition-based.\n\nSecond, the conveyor motors on the packing line: €400, spares in stock, 15 minutes to swap. Choice: run to failure.',
           },
+          model: { id: 'eng.maintenance.strategies.choose', after: 0 },
           ask: ['r0'],
         },
       ],
@@ -183,6 +184,7 @@ export default {
           ],
           why: ['Parts that rub, cut or carry load lose material at a steady pace, so age predicts their end. Electronics and complex assemblies fail from sudden causes, so an old one is no likelier to fail than a young one.'],
           simpler: ['Think of a pencil and a ceramic mug. A pencil gets shorter with every line you write, so its age tells you when it will be finished. A mug can crack on any day, new or old, from a knock, so its age says little.'],
+          model: { id: 'eng.maintenance.failure.patterns', after: 0 },
           ask: ['r3', 'c0'],
         },
         {
@@ -209,6 +211,7 @@ export default {
               alt: 'Table: a Weibull β below, around and above 1 means early failure, random failure or wear-out, each with its own approach.',
             },
           ],
+          model: { id: 'eng.maintenance.failure.weibull', after: 0 },
           ask: ['r1'],
         },
         {
@@ -482,6 +485,7 @@ export default {
           ],
           why: ['How a part fails decides which check can catch it: wear shows up over time, a hidden fault needs a test. So the right interval follows the failure, not the habit.'],
           simpler: ['Think of the subscriptions on your phone. You look at each and keep some, cancel others, move some to a cheaper plan, or swap them for an app that does the job better.'],
+          model: { id: 'eng.maintenance.pmreview.outcomes', after: 0 },
           ask: ['r1'],
         },
         {
@@ -648,6 +652,7 @@ export default {
           ],
           why: ['An operator is at the machine all day and notices what changes, while a technician only visits now and then. Cleaning, inspecting, lubricating and tightening are simple enough to hand over, and cleaning forces a close look at every surface.'],
           simpler: ['Think of a pilot who walks around the aeroplane before every flight, looking at the wheels, the wings and the fuel. The workshop sees the plane only at the big check. The pilot notices a loose or leaking part in time.'],
+          model: { id: 'eng.maintenance.tpm.pillars', after: 0 },
           ask: ['r2'],
         },
         {
@@ -781,6 +786,7 @@ export default {
           ],
           why: ['A vague instruction like “take care of it” leaves each person to decide what it means. A sheet that names the check, the place, the method and the limit makes the result the same for everyone.'],
           simpler: ['Think of a knitting pattern with the number of stitches, the steps and a photo of the finished jumper. Anyone can knit the same jumper, instead of guessing from a vague “make something warm”.'],
+          model: { id: 'eng.maintenance.cilt.standard', after: 0 },
           ask: ['r4'],
         },
         {
@@ -791,6 +797,7 @@ export default {
           ],
           why: ['A check that needs a tool or a trained eye gets skipped. A line, a mark or a coloured zone turns normal into something you can see in a second, so anyone can tell when something has changed.'],
           simpler: ['Think of an aquarium thermometer with a green band. You do not read a number. You see at a glance that the needle has left the band and the water is too warm or too cold.'],
+          model: { id: 'eng.maintenance.cilt.visual', after: 0 },
           ask: ['r2'],
         },
         {
@@ -925,6 +932,7 @@ export default {
           ],
           why: ['A big change holds better in small, ordered steps. Each step builds on the one before: cleaning shows the faults, then the sources get fixed, then standards are set, then the skill to inspect is built.'],
           simpler: ['Think of climbing a ladder. You cannot reach the top rung without standing on the rungs below, and each rung only carries you once the rung under it holds.'],
+          model: { id: 'eng.maintenance.amsteps.steps', after: 0 },
           ask: ['r4'],
         },
         {
@@ -1078,6 +1086,7 @@ export default {
           ],
           why: ['Each pillar covers a different side of the machine’s life, from daily care to design and training. A tidy workplace beneath them makes problems visible, so every pillar has something solid to build on.'],
           simpler: ['Think of a table. The tabletop only stays level when all the legs are there and stand on a flat floor, so the legs and the floor under them matter more than the top.'],
+          model: { id: 'eng.maintenance.pillars.pillars', after: 0 },
           ask: ['r4'],
         },
         {
@@ -1088,6 +1097,7 @@ export default {
           ],
           why: ['Tools only show what people did. A loss counted in hours or euros shows what the machine failed to deliver, so effort goes to the biggest gap and progress can be checked later.'],
           simpler: ['Think of a bucket with holes. Before pouring in more water, you look at where it runs out and how fast. That way you plug the biggest hole and not some tiny crack.'],
+          model: { id: 'eng.maintenance.pillars.losses', after: 0 },
           ask: ['r0', 'r1'],
         },
         {
@@ -1254,6 +1264,7 @@ export default {
           ],
           why: ['Each stage shows who is waiting on whom and where jobs get stuck. Feedback and failure codes turn a closed job into data, so repeat failures and their causes show up instead of vanishing behind the word fixed.'],
           simpler: ['Think of tracking a parcel. Each stage is logged, from handed in to delivered, and a note at the end about what happened shows where parcels go astray again and again.'],
+          model: { id: 'eng.maintenance.cmms.flow', after: 0 },
           ask: ['r3', 'c0', 'c1'],
         },
         {
@@ -1264,6 +1275,7 @@ export default {
           ],
           why: ['Care and spares cost money, so they go where a failure hurts most: safety, quality, output and no second machine. Scoring asset by asset replaces the loudest voice with a ranking that can be compared.'],
           simpler: ['Think of triage in an emergency room. The nurse sorts arrivals by how serious the condition is and how fast it gets worse, so the scarce doctors go to the cases where waiting does the most harm.'],
+          model: { id: 'eng.maintenance.cmms.criticality', after: 0 },
           ask: ['r2'],
         },
         {
@@ -1274,6 +1286,7 @@ export default {
           ],
           why: ['Dividing by the crew’s weekly hours turns a pile of hours into the time the crew would need to clear it. PM compliance adds the other half: whether the planned preventive jobs are actually getting done.'],
           simpler: ['Think of a laundry basket. A basket that is always empty means some clothes are not being collected, while a basket that overflows means the washing cannot keep up.'],
+          model: { id: 'eng.maintenance.cmms.backlog', after: 0 },
           ask: ['r0', 'r1'],
         },
         {
@@ -1712,6 +1725,7 @@ export default {
           ],
           why: ['Output is lost while a line stands still, so work that can only be done in a stop is gathered into one planned window. Phases force the job list to be challenged and prepared before the line stops.'],
           simpler: ['Think of a shop closed for refurbishment. Every day shut costs the takings and the builders’ wages, so the work is planned to the hour.'],
+          model: { id: 'eng.maintenance.shutdown.scope', after: 0 },
           ask: ['r4', 'c0'],
         },
         {
@@ -1732,6 +1746,7 @@ export default {
           ],
           why: ['Some growth cannot be frozen away: emergent work breaks beforehand and discovery work hides until equipment is opened. A contingency covers it, and the longest chain of dependent jobs sets the end date.'],
           simpler: ['Think of a tailor altering an old coat. Some moth holes only show once the lining is opened, so the quote leaves room for surprises.'],
+          model: { id: 'eng.maintenance.shutdown.growth', after: 0 },
           ask: ['r1', 'r2'],
         },
         {
@@ -1872,6 +1887,7 @@ export default {
           ],
           why: ['Dividing time by the number of failures turns a long log into a typical gap between failures or a typical repair. Reliability and maintainability become separate numbers, so a team sees which of the two to improve.'],
           simpler: ['Think of an office printer that jams now and then. The printing time divided by the jams says how long it usually runs between jams, and the average time to clear a jam is the other measure.'],
+          model: { id: 'eng.maintenance.metrics.defs', after: 0 },
           ask: ['r0'],
         },
         {
@@ -1882,6 +1898,7 @@ export default {
           ],
           why: ['Repair time is more than the repair itself: the clock runs while people notice, call, walk, wait and test. Most of it is usually waiting, so shortening the wait often beats working faster.'],
           simpler: ['Think of an ambulance call. Of the whole time from the call until the patient is treated, only a small part is the treatment itself; the rest is driving, finding the address and getting in.'],
+          model: { id: 'eng.maintenance.metrics.repair', after: 0 },
           ask: ['r2', 'c0'],
         },
         {
@@ -2024,6 +2041,7 @@ export default {
           ],
           why: ['The standard splits work by when it is done relative to a fault, so everyone uses the same words. Splitting corrective work by urgency separates the repair that cannot wait from the one that can.'],
           simpler: ['Think of a lift in an office building. A service visit before it breaks is a kind of work, and a repair after it gets stuck is another. After it gets stuck, the engineer fixes it at once, or it stays out of order until the weekend.'],
+          model: { id: 'eng.maintenance.workmix.kinds', after: 0 },
           ask: ['r6'],
         },
         {
@@ -2034,6 +2052,7 @@ export default {
           ],
           why: ['Preparation is a separate question from timing. Work can be corrective and still prepared, or preventive and still not prepared, so planned against unplanned hours shows how much firefighting is hidden.'],
           simpler: ['Think of a cracked window. You can book a glazier for next week, who measures the pane and brings it on the day, or you can tape a plastic sheet over it in a hurry tonight. Both are repairs, but only the first is prepared work.'],
+          model: { id: 'eng.maintenance.workmix.planned', after: 0 },
           ask: ['r2', 'r4'],
         },
         {
@@ -2203,6 +2222,7 @@ export default {
           ],
           why: ['Measures that move first let a team steer, while measures that show the result prove whether steering worked. A small set of both, each with a card, keeps attention on what matters.'],
           simpler: ['Think of a hiker. The compass shows which way you are heading now, while the step counter shows how far you have come. A good set of measures needs both kinds.'],
+          model: { id: 'eng.maintenance.kpiset.set', after: 0 },
           ask: ['r2', 'c1'],
         },
         {
