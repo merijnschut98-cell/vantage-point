@@ -63,7 +63,7 @@ export function sandwich(m, L) {
 // Tapping a song on the table: in one head the tune, in the other only the taps.
 export function heard(m, L) {
   const out = [];
-  const head = (x, y) => [dot(x, y, 30, 'mc-bank'), path(`M${x - 38} ${y + 86}a38 46 0 0 1 76 0z`, 'mc-bank')];
+  const head = (x, y) => [dot(x, y, 30, 'mc-cell'), path(`M${x - 38} ${y + 86}a38 46 0 0 1 76 0z`, 'mc-cell')];
   out.push(...head(66, 122), ...head(234, 122));
   for (const [x, y] of [[24, 56], [62, 34], [104, 56]]) out.push(dot(x, y, 7, 'mc-head'), path(`M${x + 6} ${y}V${y - 28}q10 4 12 14`, 'mc-ladder'));
   for (const x of [196, 216, 236, 256, 276]) out.push(dot(x - 4, 62, 4, 'mc-head-m'));
@@ -109,9 +109,9 @@ export function spotlight(m, L) {
   const person = (x, y, cls) => [dot(x, y, 15, cls), path(`M${x - 20} ${y + 44}a20 24 0 0 1 40 0z`, cls)];
   // a shade on a stem with the beam under it, so that it never reads as one more head
   const lamp = (x, y, tx, ty) => [poly([[x, y], [tx - 36, ty], [tx + 36, ty]], 'mc-wait'), line(x, y - 20, x, y - 10, 'mc-arc'), path(`M${x - 18} ${y + 4}Q${x - 16} ${y - 12} ${x} ${y - 12}Q${x + 16} ${y - 12} ${x + 18} ${y + 4}Z`, 'mc-node-on')];
-  const out = [...lamp(52, 22, 52, 132), ...person(52, 88, 'mc-head'), ...person(236, 88, 'mc-bank')];
+  const out = [...lamp(52, 22, 52, 132), ...person(52, 88, 'mc-head'), ...person(236, 88, 'mc-cell')];
   out.push(...text(150, 158, L(m.before), { width: 280, cls: 'mc-m' }), arrow(150, 196, 0, 1, 'mc-head', 16), line(150, 172, 150, 182, 'mc-arc'));
-  out.push(...lamp(52, 218, 236, 328), ...person(52, 284, 'mc-bank'), ...person(236, 284, 'mc-head'));
+  out.push(...lamp(52, 218, 236, 328), ...person(52, 284, 'mc-cell'), ...person(236, 284, 'mc-head'));
   out.push(...text(150, 350, L(m.after), { width: 280, cls: 'mc-b' }));
   return [out, 366];
 }
