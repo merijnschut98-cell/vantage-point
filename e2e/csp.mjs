@@ -157,6 +157,7 @@ async function openLesson(page, { film = null, figure = null }) {
     window.__app.openModule = () => Promise.resolve(mod);
     window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.sample', lessonId: 'eng.sample.grid' });
   }, [film, figure]);
+  await page.locator('.trail-go').click();
   await page.locator(film ? '.film-step' : '.teach-card').waitFor();
 }
 
@@ -205,9 +206,10 @@ async function origins(browser, tag) {
 }
 
 async function goesOn(page, tag) {
-  await page.locator('.screen.lesson .btn-primary').last().click();
-  await page.locator('.quiz-card').waitFor({ timeout: 5000 }).catch(() => {});
-  check(await page.locator('.quiz-card').count() === 1, `${tag}: the lesson did not go on`);
+  await page.locator('.screen.lesson .deck-top .reel-next').click();
+  const question = page.locator('.screen.lesson .deck-top .fc-front .quiz-q');
+  await question.waitFor({ timeout: 5000 }).catch(() => {});
+  check(await question.count() === 1, `${tag}: the lesson did not go on`);
 }
 
 async function skew(browser, tag) {

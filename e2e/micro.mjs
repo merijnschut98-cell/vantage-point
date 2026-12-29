@@ -1,12 +1,7 @@
-// Micro lessons in a real browser at phone widths (320, 360 and 390 px): the sample split lesson
-// (tests/fixtures/micro-sample.js) is handed to the lesson screen, since no real lesson is split yet.
-// Checks: no horizontal scroll, part bar segments fit and are tappable, the finish moment shows with
-// its two buttons and does not move on by itself, a reload resumes at the next part, reduced motion
-// shows the end state at once.
-// The old flow runs under moduleId eng.sample (not in REEL_MODULES); the lesson reel runs the same sample lesson under
-// eng.gridbasics (reelSection): no horizontal scroll or page scroll, a forward swipe or key on an unanswered question card
-// stays on it, a reload after part 1 resumes on part 2's first card with one segment filled, reduced motion changes cards
-// without a transition.
+// Lessons in a real browser at phone widths. The lesson reel runs the sample split lesson (tests/fixtures/micro-sample.js)
+// under eng.gridbasics (reelSection): no horizontal scroll or page scroll, a forward swipe or key on an unanswered question
+// card stays on it, a reload after part 1 resumes on part 2's first card with one segment filled, reduced motion changes
+// cards without a transition. A lesson without micro lessons (wholeSection) runs a real one of pm.perform to its end.
 // The flashcards (flashSection and its reduced-motion and dark siblings) play the real eng.gridbasics.balance lesson from a fresh state at
 // 320, 360 and 390 px: buzz and lock, the flip, the repeat series, a reload mid-series, the end screen.
 // Run: node e2e/micro.mjs [outDir] (MICRO_ONLY=<regex> runs the matching sections only). e2e/smoke.mjs runs the same sections as steps (microSections).
@@ -19,54 +14,9 @@ import { fileURLToPath } from 'node:url';
 
 const SKIP_WELCOME = `try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'eng' }, settings: { lang: 'nl' } })); } catch {}`;
 
-async function openSample(page) {
-  await page.waitForFunction(() => window.__app);
-  await page.evaluate(async () => {
-    const { sampleModule } = await import('/tests/fixtures/micro-sample.js');
-    const { normaliseModule } = await import('/src/content/courses/index.js');
-    const mod = normaliseModule(sampleModule('nl'));
-    window.__app.openModuleTerms = () => Promise.resolve(mod);
-    window.__app.openModule = () => Promise.resolve(mod);
-    window.__app.go('lesson', { subject: 'eng', moduleId: 'eng.sample', lessonId: 'eng.sample.grid' });
-  });
-  await page.locator('.part-bar').waitFor();
-}
-
 async function noOverflow(page, where, check) {
   const o = await page.evaluate(() => ({ sw: document.documentElement.scrollWidth, cw: document.documentElement.clientWidth }));
   check(o.sw <= o.cw, `${where}: horizontal scroll (${o.sw} > ${o.cw})`);
-}
-
-// Answers whatever screen is up with the right answer (the sample's questions are mc/best/order/match/gap/all).
-async function playPart(page) {
-  for (let i = 0; i < 60; i++) {
-    if (await page.locator('.part-finish, .lesson-done').count()) return;
-    const step = await page.evaluate(async () => {
-      const { sampleLesson } = await import('/tests/fixtures/micro-sample.js');
-      const l = sampleLesson('nl');
-      const all = [...l.recall, ...l.practice, ...l.pre];
-      const qEl = document.querySelector('.quiz-card .quiz-q, .pre-card .quiz-q');
-      const sheetBtn = document.querySelector('.sheet .btn-chunky');
-      if (sheetBtn) { sheetBtn.click(); return 'sheet'; }
-      if (document.querySelector('.quiz-review')) { document.querySelector('.quiz-review .btn-primary').click(); return 'review'; }
-      if (qEl) {
-        const q = all.find((x) => x.q === qEl.textContent);
-        const opts = [...document.querySelectorAll('.opt')];
-        if (q && q.answer && opts.length) { const o = opts.find((b) => b.textContent === q.answer) || opts[0]; o.click(); return 'mc'; }
-        return 'other:' + (q ? (q.kind || 'mc') : '?');
-      }
-      const btns = [...document.querySelectorAll('.screen.lesson .btn-primary')];
-      if (btns.length) { btns.at(-1).click(); return 'next'; }
-      return 'none';
-    });
-    if (step.startsWith('other')) {
-      // a puzzle kind: the quiz has a "skip"/"give up" path? use the show-answer route via Verder
-      const next = page.locator('.screen.lesson .btn-primary').last();
-      if (await next.count()) await next.click(); else throw new Error(`cannot answer ${step}`);
-    }
-    await page.waitForTimeout(60);
-  }
-  throw new Error('part did not finish');
 }
 
 // A lesson part that starts a drill, through the real app: every way out of the round leads back to the lesson, an
@@ -124,69 +74,107 @@ const drillSection = async ({ browser, server }) => {
   return errors;
 };
 
-const widthSection = (width) => async ({ browser, server, out }) => {
+// A lesson without micro lessons (pm.perform): one deck from the guess to the end. Every card fits the screen, only the card
+// itself scrolls, a locked card stays, the steps above it fill and lead back, what is stored is one passed lesson, and the
+// phone's back button leaves the lesson.
+const WHOLE = 'pm.perform.kpis';
+const wholeSection = ({ width, height = width > 400 ? 820 : 740, scheme = 'light', lang = 'nl', reduced = false, big = 1 }) => async ({ browser, server, out }) => {
   const errors = [];
-  const check = (ok, msg) => { if (!ok) errors.push(msg); };
-  const ctx = await browser.newContext({ viewport: { width, height: 700 }, deviceScaleFactor: 2, serviceWorkers: 'block' });
-  await ctx.addInitScript(SKIP_WELCOME);
-  const page = await ctx.newPage();
-  page.on('pageerror', (e) => errors.push(`[${width}] ${e.message}`));
-  await page.goto(server.base);
-  await openSample(page);
-  await noOverflow(page, `${width} first screen`, check);
-  const segs = await page.locator('.part-bar li').evaluateAll((els) => els.map((e) => { const r = e.getBoundingClientRect(); return { w: r.width, h: r.height, right: r.right }; }));
-  check(segs.length === 4, `${width}: ${segs.length} segments`);
-  check(segs.every((s) => s.h >= 24 && s.right <= width - 8), `${width}: segments ${JSON.stringify(segs)}`);
-  await page.screenshot({ path: `${out}/micro-${width}-start.png`, fullPage: true });
-  // the first read card goes back to the guess: kept, not asked again
-  const guess = await page.locator('.pre-card .opt').first().innerText();
-  await page.locator('.pre-card .opt').first().click();
-  await page.locator('.lesson > .pre-next').click();
-  await page.locator('.teach-card').waitFor();
-  const wayBack = page.locator('.lesson > .lesson-back');
-  check(await wayBack.count() === 1, `${width}: a way back from the first read card`);
-  if (await wayBack.count()) {
-    await wayBack.click();
-    await page.locator('.pre-card').waitFor();
-    check((await page.locator('.pre-card').innerText()).includes(guess), `${width}: going back shows the kept guess`);
-    check(await page.locator('.pre-card .opt').count() === 0, `${width}: going back asked the guess again`);
-    await page.locator('.lesson > .pre-next').click();
-  }
+  const tag = `whole-${width}-${scheme}-${lang}${big > 1 ? `-${Math.round(big * 100)}` : ''}${reduced ? '-still' : ''}`;
+  const check = (ok, msg) => { if (!ok) errors.push(`${tag}: ${msg}`); };
+  const ctx = await browser.newContext({ viewport: { width, height }, deviceScaleFactor: 2, colorScheme: scheme, reducedMotion: reduced ? 'reduce' : 'no-preference', serviceWorkers: 'block' });
   try {
-    await playPart(page);
-  } catch (e) { errors.push(`${width}: ${e.message}`); await page.screenshot({ path: `${out}/micro-${width}-FAIL.png`, fullPage: true }); await ctx.close(); return errors; }
-  await page.locator('.part-finish').waitFor();
-  check(!/(?<![A-Za-z])(null|undefined|NaN)/.test(await page.locator('.part-finish').innerText()), `${width}: stray null/undefined/NaN on the finish moment`);
-  await noOverflow(page, `${width} finish moment`, check);
-  check(await page.locator('.part-next-btn').count() === 1 && await page.locator('.part-later-btn').count() === 1, `${width}: finish buttons`);
-  const box = await page.locator('.part-next-btn').boundingBox();
-  check(box && box.height >= 44 && box.x >= 0 && box.x + box.width <= width, `${width}: next button ${JSON.stringify(box)}`);
-  await page.waitForTimeout(1300);
-  check(await page.locator('.part-finish.settled').count() === 1, `${width}: settles by itself`);
-  check(await page.locator('.part-finish').count() === 1, `${width}: nothing starts by itself`);
-  await page.screenshot({ path: `${out}/micro-${width}-finish.png`, fullPage: true });
-  // the bar now shows part 1 done; a reload opens at part 2
-  await page.reload();
-  await openSample(page);
-  const lab = await page.locator('.part-bar-label').textContent();
-  check(/1 van 4|1\/4|1 of 4/.test(lab), `${width}: after reload the label counts 1 done, got "${lab}"`);
-  check(await page.locator('.part-bar .part-done').count() === 1, `${width}: one done segment after reload`);
-  await ctx.close();
-  return errors;
-};
-
-const reducedSection = async ({ browser, server, out }) => {
-  const errors = [];
-  const check = (ok, msg) => { if (!ok) errors.push(msg); };
-  const ctx = await browser.newContext({ viewport: { width: 360, height: 700 }, reducedMotion: 'reduce', serviceWorkers: 'block' });
-  await ctx.addInitScript(SKIP_WELCOME);
-  const page = await ctx.newPage();
-  page.on('pageerror', (e) => errors.push(`[reduced] ${e.message}`));
-  await page.goto(server.base);
-  await openSample(page);
-  await playPart(page);
-  check(await page.locator('.part-finish.settled').count() === 1, 'reduced motion: settled at once');
-  await ctx.close();
+    await ctx.addInitScript(`try { if (!localStorage.getItem('spraakwater:v1')) localStorage.setItem('spraakwater:v1', JSON.stringify({ onboarded: true, ui: { subject: 'pm', swipeSeen: true, andonIntro: true }, settings: { lang: '${lang}' } })); } catch {}`);
+    const page = await ctx.newPage();
+    page.on('pageerror', (e) => errors.push(`${tag}: ${e.message}`));
+    await page.goto(server.base);
+    await page.waitForFunction(() => window.__app);
+    if (big > 1) await page.evaluate((by) => {
+      const root = document.documentElement;
+      for (const k of ['2xs', 'xs', 'sm', 'base', 'md', 'lg', 'xl', '2xl', '3xl']) {
+        const v = parseFloat(getComputedStyle(root).getPropertyValue(`--text-${k}`));
+        if (v) root.style.setProperty(`--text-${k}`, `${v * by}px`);
+      }
+    }, big);
+    const go = () => page.evaluate((id) => window.__app.go('lesson', { subject: 'pm', moduleId: 'pm.perform', lessonId: id }), WHOLE);
+    const card = page.locator('.screen.lesson .reel-card.deck-top');
+    const screen = () => page.evaluate(() => document.getElementById('app').dataset.screen);
+    await go();
+    await card.waitFor();
+    check(await page.locator('.lesson-trail').count() === 0, 'a trail for a lesson in one piece');
+    await page.goBack();
+    await page.waitForFunction(() => document.getElementById('app').dataset.screen !== 'lesson', null, { timeout: 5000 });
+    await go();
+    await card.waitFor();
+    const segs = () => page.locator('.part-bar li').evaluateAll((els) => els.map((e) => e.className.replace('part part-', '')).join(' '));
+    const seen = [];
+    let shots = 0;
+    const look = async (what) => {
+      await cardStill(page);
+      await noOverflow(page, `${tag} ${what}`, check);
+      const o = await card.evaluate((e) => {
+        const head = document.querySelector('.round-head, .round-top').getBoundingClientRect();
+        const r = e.getBoundingClientRect();
+        const small = [...e.querySelectorAll('button')].filter((b) => b.offsetParent && b.getBoundingClientRect().height && !b.classList.contains('term')).filter((b) => b.getBoundingClientRect().height < 43.5).map((b) => b.className);
+        return { side: e.scrollWidth - e.clientWidth, page: document.documentElement.scrollHeight - innerHeight, under: head.bottom - r.top, bottom: r.bottom - innerHeight, small, text: e.innerText };
+      });
+      check(o.side <= 1, `${what}: the card scrolls sideways by ${o.side}px`);
+      check(o.page <= 1, `${what}: the page scrolls by ${o.page}px, the card should fill the screen`);
+      check(o.under <= 1, `${what}: the header lies ${Math.round(o.under)}px over the card`);
+      check(o.bottom <= 1, `${what}: the card runs ${Math.round(o.bottom)}px off the screen`);
+      check(!o.small.length, `${what}: lower than 44 px: ${o.small.join(' | ')}`);
+      check(!/(?<![A-Za-z])(null|undefined|NaN)/.test(o.text), `${what}: stray null/undefined/NaN`);
+      shots += 1;
+      await page.screenshot({ path: `${out}/${tag}-${String(shots).padStart(2, '0')}-${what}.png` });
+    };
+    const kind = () => card.evaluate((c) => (c.classList.contains('reel-done') ? 'done' : c.classList.contains('opener-card') ? 'opener' : c.querySelector('.fc-turn') ? 'turn' : c.classList.contains('pre-card') ? (c.querySelector('.fc-front') ? 'guess' : 'guessed') : c.querySelector('.fc-front .quiz-q') ? 'question' : c.querySelector('.fc-back') ? 'back' : c.classList.contains('example-card') ? 'example' : 'read'));
+    const answer = (wrong) => page.evaluate(async ([id, l, miss]) => {
+      const { quizFor } = await import('/src/ui/lesson.js');
+      const mod = await window.__app.openModuleTerms('pm', 'pm.perform');
+      const lesson = mod.lessons.find((x) => x.id === id);
+      const face = document.querySelector('.screen.lesson .deck-top .fc-front');
+      const text = face.querySelector('.quiz-q').textContent;
+      const q = [...quizFor(window.__app.t, lesson, mod, mod.lessons.flatMap((x) => x.terms || [])), ...mod.lessons.flatMap((x) => x.recall), ...lesson.pre].find((x) => x.q === text);
+      if (!q) throw new Error(`unknown question ${text}`);
+      const num = face.querySelector('.quiz-num');
+      if (num) { num.value = String(miss ? q.number + 1000 : q.number); num.dispatchEvent(new Event('input', { bubbles: true })); face.querySelector('.btn-primary').click(); } else [...face.querySelectorAll('.opt')].find((o) => (o.textContent === q.answer) !== miss && !o.disabled).click();
+    }, [WHOLE, lang, wrong]);
+    let missed = false;
+    for (let i = 0; i < 60; i++) {
+      const k = await kind();
+      seen.push(k);
+      if (!seen.slice(0, -1).includes(k) || k === 'done') await look(k); else { await cardStill(page); await noOverflow(page, `${tag} ${k} ${i}`, check); }
+      if (k === 'done') break;
+      if (k === 'guess' || k === 'question' || k === 'turn') { // locked: a swipe and a key leave him where he is
+        await swipeLeft(page);
+        await page.keyboard.press('ArrowRight');
+        check(await kind() === k, `the ${k} card let him past without an answer`);
+      }
+      if (k === 'guess') { const o = card.locator('.opt').first(); if (await o.count()) await o.click(); else { await card.locator('.quiz-num').fill('1'); await card.locator('.pre-next').click(); } await card.locator('.fc-guess').waitFor(); await look('guess-back'); }
+      if (k === 'turn') { await card.locator('.fc-turn').click(); await card.locator('.fc-back').waitFor(); await look('example-back'); }
+      if (k === 'question') {
+        if (!missed) { missed = true; await answer(true); await page.waitForTimeout(500); check(await kind() === 'question', 'a wrong answer turned the card'); await look('question-miss'); }
+        await answer(false);
+        await card.locator('.fc-back').waitFor();
+        if (!seen.includes('back')) { await look('back'); seen.push('back'); }
+      }
+      if (i % 2) await swipeLeft(page); else await card.locator('.reel-next').click();
+      await page.waitForTimeout(700);
+      if ((k === 'read' || k === 'example') && await kind() === k && big > 1) { // a long card scrolls first
+        await card.evaluate((e) => { e.scrollTop = e.scrollHeight; });
+      }
+    }
+    check(seen.at(-1) === 'done', `the lesson does not end: ${seen.join(' ')}`);
+    check(await segs() === 'done done done done', `the steps at the end: ${await segs()}`);
+    const rec = await page.evaluate((id) => ({ ...window.__app.state.courses.pm.lessons[id], xp: window.__app.state.xp }), WHOLE);
+    check(rec.passed && rec.read && !rec.parts && !rec.again && rec.xp === 20, `stored: ${JSON.stringify(rec)}`);
+    // back to a step from the end, and out with the cross
+    await page.locator('.part-bar .part-jump').nth(1).click();
+    await page.waitForTimeout(700);
+    check(await card.evaluate((c) => c.classList.contains('teach-card')), 'the second step leads back to the reading');
+    await page.locator('.round-top .icon-btn').first().click();
+    check(await screen() !== 'lesson', 'the cross leaves the lesson');
+  } catch (e) { check(false, e.message.split('\n')[0]); } finally { await ctx.close(); }
   return errors;
 };
 
@@ -653,7 +641,6 @@ const reelSection = (width) => async ({ browser, server, out }) => {
   };
   await fits('first card');
   check(await page.locator('.part-bar li').count() === 4 && await page.locator('.dots').count() === 0, 'one part bar of four segments and no dots');
-  check(await page.locator('.part-finish').count() === 0, 'no .part-finish in the reel');
   await cardStill(page);
   await page.screenshot({ path: `${out}/reel-${width}-pre.png` });
   // a forward swipe (a sideways mouse drag: the deck) and a key on the unanswered guess card stay on it
@@ -1163,6 +1150,7 @@ const pitchSection = (width) => async ({ browser, server }) => {
   await page.goto(server.base);
   await page.waitForFunction(() => window.__app);
   await page.evaluate((id) => window.__app.go('lesson', { subject: 'speak', moduleId: 'speak.voice', lessonId: id }), LESSON);
+  await page.locator('.trail-go').click();
   await page.locator('.part-bar').waitFor();
   check(await page.locator('.part-bar li').count() === 5, 'five parts in the bar');
   check(await page.locator('.part-bar .part-done').count() === 2, 'two parts are done');
@@ -1178,8 +1166,8 @@ const pitchSection = (width) => async ({ browser, server }) => {
   return errors;
 };
 
-// The said line and the figure close a split lesson outside the reel, whatever its last read screen is: a worked
-// example, a faded one (after the reveal) or a main film. Real lessons, opened on their last part.
+// The said line and the figure close a split lesson, whatever its last read card is: a worked example, a faded one
+// (on its back) or a main film. Real lessons, opened on their last part.
 const END_CASES = [
   { kind: 'worked', moduleId: 'eng.flow', lessonId: 'eng.flow.bottleneck' },
   { kind: 'faded', moduleId: 'eng.maintenance', lessonId: 'eng.maintenance.condition' },
@@ -1208,35 +1196,40 @@ const endExtrasSection = (width) => async ({ browser, server, out }) => {
         app.go('lesson', { subject: 'eng', moduleId: m, lessonId: id });
         return lesson.said;
       }, { moduleId, lessonId });
-      const card = page.locator(kind === 'film' ? '.film-card' : '.example-card');
-      for (let i = 0; i < 6; i++) { // over the last part's blocks to its last read screen
-        await page.locator('.teach-card, .example-card, .film-card').first().waitFor();
-        if (await card.count()) break;
-        await page.locator('.lesson > .btn-primary').click();
+      await page.locator('.trail-go').click();
+      const top = page.locator('.screen.lesson .reel-card.deck-top');
+      const card = page.locator(`.screen.lesson .reel-card.deck-top${kind === 'film' ? '.film-card' : '.example-card'}`);
+      for (let i = 0; i < 6; i++) { // over the last part's blocks to its last read card
+        await cardStill(page);
+        if (await card.count() && (kind !== 'worked' || await card.locator('.said').count())) break;
+        if (await card.locator('.fc-turn').count()) break;
+        await top.locator('.reel-next').click();
       }
       if (kind === 'faded') {
-        check(await page.locator('.said, .figure-frame').count() === 0, 'nothing is given away before the reveal');
-        await page.locator('.reveal-btn').click();
+        check(await top.locator('.said, .figure-frame').count() === 0, 'nothing is given away before the card turns');
+        await card.locator('.fc-turn').click();
+        await card.locator('.fc-back').waitFor();
       }
       const frame = card.locator('iframe.figure-frame');
       await card.locator('.figure-wrap:not(.film-box):not(.is-loading)').waitFor({ timeout: 10000 });
       check(await frame.count() === 1, 'the figure is there, once');
       check(await card.locator('.said').allTextContents().then((x) => x.length === 1 && x[0] === said), 'the said line is there, once');
-      check(await page.locator('.btn-primary:visible').count() === 1, 'one filled button');
+      check(await card.locator('.btn-primary:visible').count() === 0, 'no filled button where a swipe goes on');
       await noOverflow(page, `${tag} last read screen`, check);
+      await top.evaluate((e) => { e.scrollTop = e.scrollHeight; }); // the arrows stay at the bottom edge, over the text until its end
       const boxes = await page.evaluate(() => {
         const r = (el) => { const b = el.getBoundingClientRect(); return { l: b.left, r: b.right, t: b.top, b: b.bottom }; };
-        return { said: r(document.querySelector('.said')), fig: r(document.querySelector('.figure-frame')), cap: r(document.querySelector('.figure-wrap:not(.film-box) figcaption')), btn: r([...document.querySelectorAll('.lesson .btn-primary')].at(-1)), w: innerWidth };
+        return { said: r(document.querySelector('.deck-top .said')), fig: r(document.querySelector('.deck-top .figure-frame')), cap: r(document.querySelector('.deck-top .figure-wrap:not(.film-box) figcaption')), btn: r(document.querySelector('.deck-top .reel-row')), w: innerWidth };
       });
       check(boxes.fig.l >= 0 && boxes.fig.r <= boxes.w, `the figure runs off the screen (${boxes.fig.l} to ${boxes.fig.r})`);
-      check(boxes.said.b <= boxes.fig.t && boxes.fig.b <= boxes.btn.t, 'said line, figure and button stand under each other');
-      check(boxes.btn.t - boxes.cap.b >= 12, `the button sticks to the figure's caption (${boxes.btn.t - boxes.cap.b}px)`);
+      check(boxes.said.b <= boxes.fig.t && boxes.fig.b <= boxes.btn.t, 'said line, figure and the arrows stand under each other');
+      check(boxes.btn.t - boxes.cap.b >= 0, `the row of arrows lies over the figure's caption (${boxes.btn.t - boxes.cap.b}px)`);
       await frame.scrollIntoViewIfNeeded(); // a frame off screen is not painted
       await card.frameLocator('iframe.figure-frame').locator('svg:visible, canvas:visible').first().waitFor({ timeout: 10000 });
       await page.waitForTimeout(300);
       await page.screenshot({ path: `${out}/micro-end-${kind}-${width}.png` });
-      await page.locator('.lesson .btn-primary').last().click();
-      await page.locator('.quiz-card').waitFor({ timeout: 5000 });
+      await top.locator('.reel-next').click();
+      await page.locator('.deck-top .fc-front .quiz-q').waitFor({ timeout: 5000 });
     } catch (e) { check(false, e.message.split('\n')[0]); } finally { await ctx.close(); }
     return errors;
   }));
@@ -2279,9 +2272,10 @@ export const caseListSection = ({ width, scheme = 'light', lang = 'nl', big = fa
 
 export const microSections = [
   { name: 'a drill in a lesson: every way out of the round, a reload, a link', run: drillSection },
-  ...[320, 360, 390].map((w) => ({ name: `micro lessons at ${w} px: split lesson, finish moment, reload resumes`, run: widthSection(w) })),
-  ...[320, 390].map((w) => ({ name: `the last read screen of a split lesson at ${w} px: said line and figure after an example or a film`, run: endExtrasSection(w) })),
-  { name: 'micro lessons: reduced motion shows the finish moment settled', run: reducedSection },
+  { name: 'a lesson in one piece at 360 x 740: guess, read, example, questions, end', run: wholeSection({ width: 360 }) },
+  { name: 'a lesson in one piece at 412 x 820, dark, English, reduced motion', run: wholeSection({ width: 412, scheme: 'dark', lang: 'en', reduced: true }) },
+  { name: 'a lesson in one piece at 360 x 740 with all text at 200 percent', run: wholeSection({ width: 360, big: 2 }) },
+  ...[320, 390].map((w) => ({ name: `the last read card of a split lesson at ${w} px: said line and figure after an example or a film`, run: endExtrasSection(w) })),
   ...[320, 360, 390].map((w) => ({ name: `lesson reel at ${w} px: no scroll, the question card locks forward, the strip, reload resumes`, run: reelSection(w) })),
   { name: 'lesson reel: reduced motion changes cards without a slide', run: reelReducedSection },
   ...[320, 360, 390].map((w) => ({ name: `deck at ${w} px: swiped left through eng.gridbasics.basics, painting and Ken on the first read card, a flipped card takes a swipe`, run: deckSection(w) })),
@@ -2334,7 +2328,6 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
   const out = process.argv[2] || 'e2e/out';
   fs.mkdirSync(out, { recursive: true });
   const server = await startServer();
-  server.deckOnly(['eng.gridbasics']); // the step-by-step sections need it, the deck sections use this module
   const browser = await playwright.chromium.launch();
   const errors = [];
   const only = process.env.MICRO_ONLY ? new RegExp(process.env.MICRO_ONLY) : null; // MICRO_ONLY=flashcards: run the matching sections only
