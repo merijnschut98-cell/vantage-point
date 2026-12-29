@@ -136,15 +136,15 @@ export function reach(m, L) {
   return [out, 310];
 }
 
-// A door with two switches on two roads to one relay, which compares them.
+// A door with two switches on two roads to one relay, which compares them. Drawn with the door open: one contact open, the other closed.
 export function twochannels(m, L) {
   const out = [rect(2, 76, 50, 128, 'mc-frame'), ...text(27, 222, L(m.door), { width: 60, cls: 'mc-b' })];
-  const road = (y, label) => {
-    out.push(path(`M52 ${y}H82M142 ${y}H176`, 'mc-arc'), rect(82, y - 17, 60, 34, 'mc-cell'), path(`M94 ${y + 6}H106L128 ${y - 8}M130 ${y + 6}H136`, 'mc-ladder'));
+  const road = (y, label, closed) => {
+    out.push(path(`M52 ${y}H82M142 ${y}H176`, 'mc-arc'), rect(82, y - 17, 60, 34, 'mc-cell'), path(closed ? `M94 ${y + 6}H136` : `M94 ${y + 6}H106L128 ${y - 8}M130 ${y + 6}H136`, 'mc-ladder'));
     out.push(...text(112, y + (y < 140 ? -34 : 34), L(label), { width: 130, cls: 'mc-b' }));
   };
   road(100, m.one);
-  road(180, m.two);
+  road(180, m.two, true);
   out.push(rect(176, 72, 62, 136, 'mc-cell-on'), ...text(207, 140, L(m.relay), { width: 60, cls: 'mc-b mc-on' }));
   out.push(path('M238 140H250', 'mc-arc'), arrow(258, 140, 1, 0, 'mc-head', 10), rect(260, 116, 38, 48, 'mc-cell'), ...text(279, 182, L(m.robot), { width: 42, cls: 'mc-b' }));
   out.push(...text(150, 260, L(m.note), { width: 290, cls: 'mc-b' }));

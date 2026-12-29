@@ -96,7 +96,7 @@ export default {
       [L('Opstartcontrole', 'Pre-startup review'), L('Rondgang vlak voor de start: zijn de acties echt gedaan? Vaak PSSR genoemd.', 'A walk-through just before go-live: are the actions really done? Often called PSSR.')],
       [L('Ook software', 'Software too'), L('Een aanpassing in de besturing van een machine is ook een wijziging.', 'A change to a machine’s control software counts as a change too.')],
     ],
-    work: L('Een leanteam wil twee werkbanken omwisselen. Toets het eerst: verandert het looproutes en de plek van de noodstop, dan volgt de bespreking.', 'A lean team wants to swap two benches. Screen it first: if walking routes and the emergency stop move, a review follows.'),
+    work: L('Een leanteam wil twee werkbanken omwisselen. Toets het eerst: verandert het de looproutes of de plek van de noodstop, dan volgt de bespreking.', 'A lean team wants to swap two benches. Screen it first: if walking routes or the emergency stop move, a review follows.'),
   },
   'eng.safety.loto.sources': {
     shape: 'sources',
@@ -238,7 +238,7 @@ export default {
     parts: [
       [L('Twee kanalen', 'Two channels'), L('Eén schakelaar opent, de andere sluit als de deur opengaat.', 'One switch opens, the other closes when the door opens.')],
       [L('Relais', 'Relay'), L('Een veiligheidsrelais controleert of ze het eens zijn. Oneens: geen herstart.', 'A safety relay checks they agree. A mismatch: no restart.')],
-      [L('Categorie 3', 'Category 3'), L('Eén fout neemt de functie niet weg en wordt ontdekt waar dat redelijkerwijs kan. Sommige fouten stapelen op.', 'One fault does not remove the function and is detected where reasonably practicable. Some faults can build up.')],
+      [L('Categorie 3', 'Category 3'), L('Eén fout neemt de functie niet weg en wordt waar redelijkerwijs kan ontdekt. Fouten kunnen zich wel opstapelen.', 'One fault does not remove the function and is detected where reasonably practicable. Some faults can build up.')],
       [L('Categorie 4', 'Category 4'), L('Ontdekt een fout op tijd. Lukt dat niet, dan nemen ook opgestapelde fouten de functie niet weg.', 'Detects a fault in time. Where it cannot, even faults that build up do not remove the function.')],
     ],
     work: L('Aan de deur van een robotcel blijft een schakelaar hangen. Het relais weigert de herstart; dat is geen storing om weg te klikken, maar een fout om te repareren.', 'At a robot cell door one switch sticks. The relay refuses the restart; that is a fault to repair, not a nuisance to reset.'),
@@ -249,7 +249,7 @@ export default {
     source: 'https://en.wikipedia.org/wiki/Accident_triangle',
     by: L('H.W. Heinrich, 1931. Zijn onderliggende gegevens zijn verloren en de verhouding is omstreden.', 'H.W. Heinrich, 1931. His underlying data are lost and the ratio is disputed.'),
     alt: L('Piramide met van onder naar boven: 300 voorvallen zonder letsel, 29 lichte letsels en 1 ernstig letsel.', 'Pyramid from bottom to top: 300 events without injury, 29 minor injuries and 1 serious injury.'),
-    draw: { up: true, note: L('Heinrich (1931)', 'Heinrich pyramid (1931)'), layers: [L('1 ernstig', '1 serious'), L('29 lichte', '29 minor ones'), L('300 voorvallen zonder letsel', '300 events without injury')] },
+    draw: { up: true, note: L('ernstig letsel', 'serious injury'), layers: [L('1 ernstig', '1 serious'), L('29 lichte', '29 minor ones'), L('300 voorvallen zonder letsel', '300 events without injury')] },
     parts: [
       [L('Heinrich', 'Heinrich'), L('Op elk ernstig letsel 29 lichte en 300 voorvallen zonder letsel.', 'For every serious injury 29 minor ones and 300 events without injury.')],
       [L('Bird', 'Bird'), L('Later: 1 : 10 : 30 : 600, met 30 gevallen met alleen materiële schade.', 'Later: 1 : 10 : 30 : 600, with 30 cases of property damage only.')],
