@@ -133,3 +133,7 @@ Negen onduidelijke vragen zijn herschreven, en vragen die elkaar het antwoord ga
 ## Derde herstelronde (29 december 2026)
 
 `war#p0`, `war#r0`, `war#r3` en `lenses#c2` herschreven na de koude lezing. `war#c2` vroeg hetzelfde als `closed#c0` in `conflict` en koppelt nu verzonnen nieuwsberichten aan het soort einde. De kaart `end` zegt over Iran en Irak “zonder dat een van beide zich overgaf” in plaats van “zonder winnaar”. Engels: “comes under armed attack”.
+
+## Laatste ronde: de opties (29 december 2026)
+
+De opties van `war#p0`, `r0`, `r1`, `r2`, `r4` en `lenses#r1`, `r2`, `r4`, `r5`, `c1` zijn herschreven omdat de sleutel zonder vraag te raden was. `war#r2`, `r6`, `c1` en `lenses#r0`, `r3`, `c1` zijn ook duidelijker gemaakt. In `lenses#c2` staat “uitleggen”: “een oorlog verklaren” betekent iets anders.
