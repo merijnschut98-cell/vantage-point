@@ -56,6 +56,8 @@ const at = (root) => cardsOf(root).findIndex((c) => c.getAttribute('aria-hidden'
 const cur = (root) => cardsOf(root)[at(root)];
 const key = (k) => document.dispatchEvent('keydown', { key: k });
 const hint = (root) => root.querySelector('.reel-hint').textContent;
+// A voice or drill card turns at once for the rest of the test (afterEach puts the motion back).
+function turnsAtOnce() { const mm = window.matchMedia; window.matchMedia = (q) => ({ matches: /reduce/.test(q) }); stops.push(() => { window.matchMedia = mm; }); }
 // Every direct .opt click on a question card runs under reduced motion: the flip is then immediate.
 const still = (fn) => { const mm = window.matchMedia; window.matchMedia = (q) => ({ matches: /reduce/.test(q) }); try { return fn(); } finally { window.matchMedia = mm; } };
 const frontQ = (card) => { const n = card.querySelector('.fc-front .quiz-q'); return n ? all.find((x) => x.q === n.textContent) : null; };
@@ -164,6 +166,7 @@ test('Focus 2: a passed lesson starts at the top and its question cards can be a
 });
 
 test('Focus 3: leaving a voice card ends it; coming back gives a fresh one', async () => {
+  turnsAtOnce();
   const voiced = normaliseModule(sampleModule('nl', (l) => {
     l.parts[0].voice = { kind: 'read', text: 'Hallo | wereld', seconds: 30, measure: ['pauses'], check: ['pauseAtMarks'], compare: 'none' };
   }));
@@ -183,6 +186,22 @@ test('Focus 3: leaving a voice card ends it; coming back gives a fresh one', asy
   assert.equal(at(root), 2);
   assert.ok(say(), 'a fresh voice card after leaving the old one');
   assert.equal(cur(root), voice);
+});
+
+test('a voice card of a micro lesson he already did never locks, also when he records again and stops halfway', async () => {
+  turnsAtOnce();
+  const voiced = normaliseModule(sampleModule('nl', (l) => {
+    l.parts[0].voice = { kind: 'read', text: 'Hallo | wereld', seconds: 30, measure: ['pauses'], check: ['pauseAtMarks'], compare: 'none' };
+  }));
+  const { app } = fakeApp(withParts(done('push', 'kwh', 'phases', 'peak'), { read: 1, passed: 2 }), voiced);
+  const root = await open(app);
+  cur(root).querySelector('.opt').click();
+  key('PageDown'); key('PageDown');
+  const say = [...cur(root).querySelectorAll('button')].find((b) => b.textContent === t('voiceSaidIt'));
+  say.click(); // said it, the self-check still open
+  assert.equal(cur(root).querySelector('.reel-next').hidden, false);
+  key('PageDown');
+  assert.equal(at(root), 3);
 });
 
 test('the last part ends in the lesson card with the bonus', async () => {
@@ -210,23 +229,6 @@ test('the last part ends in the lesson card with the bonus', async () => {
   assert.ok(app.state.courses.eng.lessons[LESSON_ID].passed);
   assert.equal(app.state.courses.eng.lessons[LESSON_ID].again, undefined);
   assert.equal(root.querySelector('.part-finish'), null);
-});
-
-test('a module that is not in the pilot keeps the old flow with its finish moment', async () => {
-  const { app } = fakeApp();
-  const root = await openTrail(app, 'eng.sample');
-  assert.equal(root.querySelector('.lesson-trail'), null, 'no trail outside the pilot');
-  assert.equal(root.querySelector('.reel'), null);
-  assert.ok(root.querySelector('.pre-card'));
-  for (let i = 0; i < 40 && !root.querySelector('.part-finish'); i++) {
-    if (root.querySelector('.quiz-card')) { const q = all.find((x) => x.q === root.querySelector('.quiz-q').textContent); [...root.querySelectorAll('.opt')].find((o) => o.textContent === q.answer).click(); }
-    else if (root.querySelector('.quiz-review')) root.querySelector('.quiz-review .btn-primary').click();
-    else if (root.querySelector('.pre-card') && root.querySelector('.opt')) root.querySelector('.opt').click();
-    else [...root.querySelectorAll('.btn-primary')].at(-1).click();
-    await tick();
-  }
-  assert.ok(root.querySelector('.part-finish'));
-  assert.ok(!root.querySelector('.part-bar-label').classList.contains('sr'));
 });
 
 test('XP comes once per part: swiping back and forth over an answered question card adds nothing', async () => {
@@ -453,7 +455,7 @@ test('deck: the reel is a sideways stack; a left swipe goes on, a right swipe go
   assert.equal(at(root), 1, 'up and down scroll the card, they do not page');
 });
 
-test('deck: a read card always shows Verder; a question card only on a back', async () => {
+test('deck: a read card always has its way on; a question card only on a back', async () => {
   const { app } = fakeApp();
   const root = await open(app);
   cur(root).querySelector('.opt').click();
@@ -468,7 +470,7 @@ test('deck: a read card always shows Verder; a question card only on a back', as
   assert.equal(q.hidden, false);
 });
 
-test('deck: the painting and Ken with one line on the first read card of the lesson only', async () => {
+test('deck: the painting and Ken on the first read card of the lesson only', async () => {
   const { app } = fakeApp();
   const root = await open(app);
   assert.equal(cur(root).querySelector('.deck-scene'), null, 'not on the guess card');
@@ -484,7 +486,7 @@ test('deck: the painting and Ken with one line on the first read card of the les
   assert.ok(peek.querySelector('img.guide'));
   assert.match(peek.querySelector('img.guide').getAttribute('src'), /peek\.webp$/);
   assert.ok(!peek.querySelector('img.guide').classList.contains('flip'), 'never flip with motion');
-  assert.equal(peek.querySelector('.guide-say').textContent, t('deckPeek'));
+  assert.equal(peek.textContent, '', 'no line: the gesture is shown once per phone, not on every lesson');
   key('ArrowRight');
   answerAll(cur(root));
   key('ArrowRight');
@@ -625,27 +627,15 @@ test('a micro lesson left halfway starts over clean: a missed card gets a fresh 
   assert.equal(app.state.courses.eng.lessons[LESSON_ID].again, undefined);
 });
 
-test('a module outside the pilot never gets cards', async () => {
-  const { app } = fakeApp();
-  const root = await openTrail(app, 'eng.sample');
-  for (let i = 0; i < 40 && !root.querySelector('.part-finish'); i++) {
-    if (root.querySelector('.quiz-card')) { const q = all.find((x) => x.q === root.querySelector('.quiz-q').textContent); [...root.querySelectorAll('.opt')].find((o) => o.textContent === q.answer).click(); }
-    else if (root.querySelector('.quiz-review')) { assert.ok(root.querySelector('.quiz-review')); root.querySelector('.quiz-review .btn-primary').click(); }
-    else if (root.querySelector('.pre-card') && root.querySelector('.opt')) root.querySelector('.opt').click();
-    else [...root.querySelectorAll('.btn-primary')].at(-1).click();
-    await tick();
-  }
-  assert.equal(app.state.xp, 4);
-  assert.equal(app.state.courses.eng.lessons[LESSON_ID].again, undefined);
-});
-
-test('deck: Terug and Verder are quiet text buttons on every card; the done card keeps its primary button', async () => {
+test('deck: no word buttons on a card: two arrows named for a screen reader; the done card keeps its primary button', async () => {
   const { app } = fakeApp(); const root = await open(app);
   cur(root).querySelector('.opt').click(); key('PageDown');
   const row = cur(root).querySelector('.reel-row');
   for (const b of [...row.querySelectorAll('button')]) { assert.ok(b.classList.contains('btn-quiet')); assert.ok(!b.classList.contains('btn-chunky')); }
   assert.equal(root.querySelectorAll('.reel-card .reel-row .btn-chunky').length, 0);
-  assert.match(row.querySelector('.reel-next').textContent, /Verder/);
+  assert.equal(row.textContent, '', 'no word on the arrows');
+  assert.equal(row.querySelector('.reel-next').getAttribute('aria-label'), 'Volgende kaart');
+  assert.equal(row.querySelector('.reel-prev').getAttribute('aria-label'), 'Vorige kaart');
   const last = await finishLast(fakeApp(withParts(done('push', 'kwh', 'phases'))).app);
   assert.ok(cur(last).classList.contains('reel-done'), 'reached the done card');
   assert.equal(cur(last).querySelectorAll('.reel-row').length, 0);
@@ -721,15 +711,6 @@ test('flash: the open card shows what he typed as text and stores none of it', a
   assert.ok(!JSON.stringify(app.state).includes('mijn zet'));
   assert.equal(app.state.xp, xp);
   assert.equal(app.state.courses.eng.lessons[LESSON_ID].again, undefined);
-});
-test('flash: outside the pilot the faded example keeps its reveal button', async () => {
-  const { app } = fakeApp(withParts(done('push', 'kwh', 'phases')), fadedMod());
-  const root = document.createElement('div');
-  stops.push(renderLesson(app, params('eng.sample'), root));
-  await tick();
-  for (let i = 0; i < 6 && !root.querySelector('.reveal-btn'); i++) { const b = [...root.querySelectorAll('.btn-primary')].at(-1); if (!b) break; b.click(); await tick(); }
-  assert.ok(root.querySelector('.reveal-btn'));
-  assert.equal(root.querySelector('.fc'), null);
 });
 test('flash: a number guess flips on the Gok button; an empty field is stored as a question mark', async () => {
   const numMod = normaliseModule(sampleModule('nl', (l) => { l.pre = [{ q: 'Hoeveel volt?', number: 230, unit: 'V', why: 'w' }]; }));
@@ -1059,11 +1040,9 @@ test('the film card of the last part closes the lesson: said line and figure, ea
 
 // picturesOf gives a list per block; the reel appends its card body with replaceChildren, which would print a list as text.
 test('a picture on a reel card is a figure, not the text of a list', async () => {
-  const { REEL_MODULES } = await import('../src/core/reel.js');
   const picture = { id: 'pm.approach.families.map', alt: 'A table of method families.', after: 0 };
   const withPicture = { ...mod, lessons: [{ ...lessonNl, pictures: [picture] }, ...mod.lessons.slice(1)] };
-  REEL_MODULES.push('pm.approach'); // a module with a picture file
-  try {
+  { // pm.approach: a module with a picture file
     const { app } = fakeApp(withParts(done(), {}), withPicture);
     const root = document.createElement('div');
     stops.push(renderLesson(app, params('pm.approach'), root));
@@ -1074,5 +1053,136 @@ test('a picture on a reel card is a figure, not the text of a list', async () =>
     if (!figures().length) { const pre = cur(root); tap(pre, lessonNl.pre[0].options[0]); key('PageDown'); }
     for (const card of cardsOf(root)) assert.ok(!card.textContent.includes('[object'), 'no list printed as text');
     assert.equal(figures().length, 1);
-  } finally { REEL_MODULES.pop(); }
+  }
+});
+
+// ---- Minimal buttons (Merijn, 23 Dec): a swipe turns the card, nothing else to press on a read card ----
+const phone = (fn) => { const mm = window.matchMedia; window.matchMedia = (q) => ({ matches: /coarse/.test(q) }); return Promise.resolve().then(fn).finally(() => { window.matchMedia = mm; }); };
+const touch = (el, x0, x1, target = el) => {
+  el.dispatch('touchstart', { target, touches: [{ clientX: x0, clientY: 300 }] });
+  el.dispatch('touchmove', { target, touches: [{ clientX: x1, clientY: 300 }] });
+  el.dispatch('touchend', { target, touches: [], changedTouches: [{ clientX: x1, clientY: 300 }] });
+};
+test('deck: the gesture is shown once per phone, on the first card that can turn, and goes with the first swipe', () => phone(async () => {
+  const { app } = fakeApp(); const root = await open(app);
+  const tip = root.querySelector('.swipe-tip');
+  assert.equal(tip.hidden, true, 'the guess comes first: nothing to swipe yet');
+  cur(root).querySelector('.opt').click();
+  assert.equal(tip.hidden, false);
+  assert.equal(tip.textContent, 'Veeg voor de volgende kaart');
+  assert.ok(cur(root).classList.contains('deck-nudge'), 'the card moves a little');
+  touch(root.querySelector('.reel'), 300, 200);
+  assert.equal(at(root), 1);
+  assert.equal(tip.hidden, true);
+  assert.equal(app.state.ui.swipeSeen, true);
+  const again = await open(fakeApp(app.state).app);
+  cur(again).querySelector('.opt').click();
+  assert.equal(again.querySelector('.swipe-tip').hidden, true, 'never again on this phone');
+}));
+test('deck: with a mouse there is no hint of a swipe', async () => {
+  const { app } = fakeApp(); const root = await open(app);
+  cur(root).querySelector('.opt').click();
+  assert.equal(root.querySelector('.swipe-tip').hidden, true);
+});
+test('deck: a tap on a read card does nothing (kept free for turning)', async () => {
+  const { app } = fakeApp(); const root = await open(app);
+  cur(root).querySelector('.opt').click(); key('ArrowRight');
+  const before = app.state;
+  const text = cur(root).querySelector('.teach-text');
+  for (const el of [text, cur(root)]) { touch(root.querySelector('.reel'), 300, 301, el); el.click(); }
+  assert.equal(at(root), 1);
+  assert.equal(app.state, before);
+});
+test('deck: a swipe that starts on the header turns the card, once; leaving the lesson takes that away', async () => {
+  const { app } = fakeApp(); const root = await open(app);
+  cur(root).querySelector('.opt').click();
+  const title = root.querySelector('.round-title');
+  touch(root, 300, 200, title);
+  assert.equal(at(root), 1);
+  touch(root, 200, 300, title);
+  assert.equal(at(root), 0);
+  touch(root, 300, 200, cur(root)); // it bubbled up from the reel, where it was heard already
+  assert.equal(at(root), 0);
+  root.querySelector('header .icon-btn').click(); // back to the trail
+  touch(root, 300, 200, title);
+  assert.equal(root.querySelector('.reel'), null);
+});
+
+// ---- A long example on two cards (split:) ----
+const splitMod = (extra = {}) => normaliseModule(sampleModule('nl', (l) => {
+  l.parts[3].example = { kind: 'worked', text: 'Een gezin kookt om zes uur. Dan piekt het net.', split: 'Dan piekt', ...extra };
+}));
+test('split example: two cards in a row, then the question; the first holds only its half', async () => {
+  const root = await open(fakeApp(withParts(done('push', 'kwh', 'phases')), splitMod()).app);
+  const first = cur(root);
+  const i = at(root);
+  assert.equal(first.querySelector('.teach-text').textContent, 'Een gezin kookt om zes uur.');
+  assert.ok(!first.textContent.includes(lessonNl.said));
+  key('PageDown');
+  assert.equal(at(root), i + 1);
+  assert.equal(cur(root).querySelector('.teach-text').textContent, 'Dan piekt het net.');
+  assert.ok(cur(root).textContent.includes(lessonNl.said), 'the second closes the lesson');
+  key('PageDown');
+  assert.ok(cur(root).querySelector('.fc-front .quiz-q'));
+});
+test('split faded example: the first card turns freely, the second asks and locks', async () => {
+  const root = await open(fakeApp(withParts(done('push', 'kwh', 'phases')), splitMod({ kind: 'faded', ask: 'Wat vraag je?', reveal: 'Vraag naar de piek.' })).app);
+  const i = at(root);
+  assert.equal(cur(root).querySelector('textarea'), null);
+  key('PageDown');
+  assert.equal(at(root), i + 1);
+  assert.ok(cur(root).querySelector('textarea.fc-grow'));
+  key('PageDown');
+  assert.equal(at(root), i + 1, 'locked');
+  still(() => cur(root).querySelector('.fc-turn').click());
+  assert.ok(cur(root).querySelector('.fc-open-back').textContent.includes('Vraag naar de piek.'));
+});
+test('split example: a swipe back goes to the first half; a micro lesson done before the split resumes and replays without a lock', async () => {
+  const faded = splitMod({ kind: 'faded', ask: 'Wat vraag je?', reveal: 'Vraag naar de piek.' });
+  const root = await open(fakeApp(withParts(done('push', 'kwh', 'phases')), faded).app);
+  const i = at(root);
+  key('PageDown');
+  key('PageUp');
+  assert.equal(at(root), i);
+  assert.equal(cur(root).querySelector('.teach-text').textContent, 'Een gezin kookt om zes uur.');
+  // passed when the example was still one card: the record knows micro lessons, not cards
+  const old = await open(fakeApp(withParts(done('push', 'kwh', 'phases', 'peak'), { read: 200, passed: 200 }), faded).app);
+  old.querySelectorAll('.part-bar li')[3].querySelector('button').click();
+  assert.equal(at(old), i);
+  key('PageDown');
+  assert.equal(at(old), i + 1);
+  key('PageDown');
+  assert.equal(at(old), i + 2, 'the faded half does not lock a micro lesson that is done');
+});
+test('split example: its pictures stand on the second card, once', async () => {
+  const withPicture = splitMod();
+  withPicture.lessons[0] = { ...withPicture.lessons[0], pictures: [{ id: 'pm.approach.families.map', alt: 'A table of method families.', after: 'example' }] };
+  const root = document.createElement('div');
+  stops.push(renderLesson(fakeApp(withParts(done('push', 'kwh', 'phases')), withPicture).app, params('pm.approach'), root));
+  for (let i = 0; i < 20 && !root.querySelector('.trail-go'); i++) await tick();
+  root.querySelector('.trail-go').click();
+  assert.equal(cur(root).querySelector('.teach-text').textContent, 'Een gezin kookt om zes uur.');
+  assert.equal(cur(root).querySelectorAll('.picture').length, 0);
+  key('PageDown');
+  assert.equal(cur(root).querySelectorAll('.picture').length, 1);
+});
+
+test('a micro lesson done plays its two notes only with the sound of a celebration on', async () => {
+  let notes = 0;
+  const node = () => ({ frequency: {}, gain: { setValueAtTime() {}, exponentialRampToValueAtTime() {} }, connect: (n) => n, start() { notes += 1; }, stop() {} });
+  const had = window.AudioContext;
+  window.AudioContext = class { constructor() { this.state = 'running'; this.currentTime = 0; } createOscillator() { return node(); } createGain() { return node(); } };
+  try {
+    for (const cheer of [false, true]) {
+      notes = 0;
+      const state = defaultState();
+      const { app } = fakeApp({ ...state, settings: { ...state.settings, sound: true, cheer } });
+      const root = await open(app);
+      cur(root).querySelector('.opt').click();
+      for (let i = 0; i < 6 && !cur(root).classList.contains('quiz-pane'); i++) key('ArrowRight');
+      answerAll(cur(root));
+      assert.ok(app.state.courses.eng.lessons[LESSON_ID].parts, 'the micro lesson is done');
+      assert.equal(notes > 0, cheer, `cheer ${cheer}`);
+    }
+  } finally { window.AudioContext = had; }
 });

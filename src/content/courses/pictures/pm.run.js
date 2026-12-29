@@ -1,8 +1,7 @@
 // Pictures of the Run module (v18 G2, in the pm.run pass). Plain data, drawn by
 // src/ui/picture.js; every label is { nl, en } and occurs in the text of the lesson
-// that shows it (tests/picture.test.js). Eight static structures: two tables of
-// definitions, a tree of reserves, two flows of steps, a cascade of tolerances and
-// two escalation ladders. The films of pm.run stay as they are; nothing is replaced.
+// that shows it (tests/picture.test.js). Six static structures: two tables of
+// definitions, a tree of reserves, a flow of steps and two escalation ladders. The films of pm.run stay as they are; nothing is replaced.
 const L = (en, nl) => ({ en, nl });
 
 export default {
@@ -14,26 +13,6 @@ export default {
       [L('Green', 'Groen'), L('on track for the next milestone', 'op koers voor de volgende mijlpaal')],
       [L('Amber', 'Oranje'), L('at risk, but the team can recover with its own actions', 'risico, maar het team kan het met eigen acties herstellen')],
       [L('Red', 'Rood'), L('will miss unless the steering group acts', 'we halen het niet tenzij de stuurgroep ingrijpt')],
-    ],
-  },
-
-  // pm.run.earned: the two indices, what they divide and what below 1 says
-  'pm.run.earned.indices': {
-    kind: 'table',
-    head: [L('Index', 'Index'), L('EV divided by', 'EV gedeeld door')],
-    rows: [
-      [L('SPI', 'SPI'), [L('PV', 'PV'), L('below 1 you are behind schedule', 'onder 1 loop je achter op schema')]],
-      [L('CPI', 'CPI'), [L('AC', 'AC'), L('below 1 the work costs more than budgeted', 'onder 1 kost het werk meer dan begroot')]],
-    ],
-  },
-
-  // pm.run.exception: tolerances cascade from management to the work package
-  'pm.run.exception.cascade': {
-    kind: 'flow',
-    steps: [
-      { label: L('Management above the project', 'Het management boven het project'), note: L('project tolerance', 'projecttolerantie') },
-      { label: L('Steering group', 'Stuurgroep'), note: L('a tolerance per stage', 'per fase een tolerantie') },
-      { label: L('Project manager', 'Projectleider'), note: L('a smaller one per work package', 'per werkpakket een kleinere') },
     ],
   },
 

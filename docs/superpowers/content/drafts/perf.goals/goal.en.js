@@ -8,10 +8,10 @@ export default {
       title: 'SMART goals and their limits',
       pre: [
         {
-          q: 'Which of these goals meets all the SMART criteria?',
-          options: ['Improve quality on press line 2 this year, together with the whole team', 'Make press line 2 the best line in the group by the end of the year', 'Cut scrap on press line 2 from 4% to 3% by 30 June; owner: line leader', 'Reduce scrap on press line 2 as much as possible, starting this month'],
-          answer: 'Cut scrap on press line 2 from 4% to 3% by 30 June; owner: line leader',
-          why: 'It names what, how much, who and by when. The others miss a number, an owner or a date.',
+          q: 'With SMART you write a goal so that you can check later exactly whether it worked. Which of these goals is SMART?',
+          options: ['Improve quality on press line 2 this year, together with the whole team', 'Make press line 2 the best line in the group by the end of the year', 'The line leader cuts scrap on press line 2 from 4% to 3% by 30 June', 'Reduce scrap on press line 2 as much as possible, starting this month'],
+          answer: 'The line leader cuts scrap on press line 2 from 4% to 3% by 30 June',
+          why: 'On 30 June you can check whether it worked, and you know who is working on it. With “improve”, “reduce as far as possible” and “the best line” you can keep arguing afterwards whether the goal was met, because there is no number.',
         },
       ],
       parts: [
@@ -74,7 +74,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A team leader on a packaging line writes as his goal: “Improve OEE on line 4.” You rewrite it with him in four steps.\n\nThe KPI and its baseline: OEE (overall equipment effectiveness, the share of planned time that became good packs at full speed), last eight weeks averaging 58%. The target and deadline: 63% as a four-week average by the end of September. The owner: the team leader. The method: halve the changeover time on the labeller, the largest loss on the downtime list.\n\nThe guard: the share of packs rejected at the checkweigher must not rise. The final line on the board reads: “OEE line 4 from 58% to 63% by end of September, by halving labeller changeovers; rejects must not rise. Owner: Joris.”',
+            text: 'A team leader on a packaging line writes as his goal: “Improve OEE on line 4.” You rewrite it with him in four steps.\n\nThe KPI and its baseline: OEE (overall equipment effectiveness, the share of planned time that became good packs at full speed), last eight weeks averaging 58%. The target and deadline: 63% as a four-week average by the end of September. The owner: the team leader. The method: halve the changeover time on the labeller, the largest loss on the downtime list.\n\nThe guard next to the OEE target: the share of packs rejected at the checkweigher must not rise. The final line on the board reads: “OEE line 4 from 58% to 63% by end of September, by halving labeller changeovers; rejects must not rise. Owner: Joris.”',
+            split: 'The guard next to',
           },
           ask: ['r3', 'c2'],
         },
@@ -82,16 +83,17 @@ export default {
       said: 'What you hear in projects: “That’s SMART, fine. But how are we going to get there?”',
       recall: [
         {
-          q: 'In Doran’s original 1981 version, what does the A in SMART stand for?', hint: 'It is not “achievable”: that word only came in later versions.',
+          q: 'In SMART the A now often stands for “achievable”. Doran, who came up with SMART in 1981, meant something else. He wanted to prevent a goal from being left undone because nobody feels responsible. What did his A stand for?',
+          hint: 'Read again what he wanted to prevent.',
           options: ['Achievable: it can be reached with effort', 'Agreed: the team has signed off on it', 'Ambitious: it stretches the team a little', 'Assignable: someone is named to do it'],
           answer: 'Assignable: someone is named to do it',
-          why: 'Doran wrote Assignable. Achievable came in later versions.',
+          why: 'If there is a name next to a goal, everyone knows who will work on it. “Achievable” and “ambitious” are about how hard it is, and even a goal the team agrees with can be left undone. Those meanings came later.',
         },
         {
-          q: 'What is the main limit of SMART?',
-          options: ['It doesn’t work for goals that can’t be expressed in money or hours', 'It can’t be used for goals that last less than a full year', 'It checks the form of a goal, not whether it is the right goal', 'It needs software to track the progress of a goal'],
-          answer: 'It checks the form of a goal, not whether it is the right goal',
-          why: 'A goal can be perfectly SMART and still push the wrong thing.',
+          q: 'A factory writes down: “Line 3 makes 10% more parts by 1 July, and the team leader arranges it.” That goal is SMART: clear, measurable and with a name and a date. What do you still need to check?',
+          options: ['Whether the goal is also written in money or hours', 'Whether the goal runs long enough, such as a full year', 'Whether the factory can sell those extra parts', 'Whether there is software to count the parts on line 3'],
+          answer: 'Whether the factory can sell those extra parts',
+          why: 'SMART looks at how you write a goal, not at whether it is any use to you. If nobody wants to buy those extra parts, they sit in the warehouse and cost money. So first ask why you want something, and make it SMART afterwards. “10% more complaints by 1 July” is perfectly SMART too.',
         },
         {
           q: 'Scrap on a press line is 4.0% of parts made. The target is 3.0% by the end of June. The line makes 50,000 parts a month. How many fewer scrapped parts per month does reaching the target mean?',
@@ -102,10 +104,10 @@ export default {
           why: '4.0% − 3.0% = 1 percentage point; 1% × 50,000 = 500 fewer scrapped parts per month.',
         },
         {
-          q: 'Which addition turns a SMART target into a plan?',
-          options: ['A second deadline halfway through the period', 'A stricter rule about who owns the target', 'The first actions that will move the number', 'A higher number, so the team really stretches'],
+          q: 'A team has a SMART target: scrap from 4% to 2% by 1 July. Everyone nods, but nothing changes. What is still missing?',
+          options: ['A second deadline halfway through the period', 'A stricter rule about who owns the target', 'The first actions that will move the number', 'A sharper number, so the team really stretches'],
           answer: 'The first actions that will move the number',
-          why: 'A target says where; the actions say how. Without them, it is a wish with a date.',
+          why: 'A target says where you want to end up, but not what will be different on Monday. Without actions, everyone just carries on and the same number comes out. A sharper number or an extra deadline adds pressure, but still doesn’t say how to do it.',
         },
       ],
       practice: [
@@ -158,7 +160,7 @@ export default {
       },
       sayIt: 'Explain in 60 seconds what SMART checks and what it doesn’t, with one goal from a production floor.',
       terms: [
-        { term: 'SMART', def: 'Doran’s 1981 criteria for writing a goal: specific, measurable, assignable, realistic and time-related.' },
+        { term: 'SMART', def: 'Doran’s five criteria (1981) for a well-written goal: it is clear, you can measure it, someone owns it, it can be reached and it has a date.' },
         { term: 'Assignable', def: 'The A in Doran’s original SMART: a named person is responsible for the goal.' },
         { term: 'Goal', def: 'What you want to achieve and why, such as fewer customer complaints. In OGSM, the Goals are the Objective in numbers.' },
         { term: 'Target', def: 'The level of a KPI you aim for by a set date, often shown as the green line on a board.' },
@@ -170,10 +172,10 @@ export default {
       title: 'Targets people believe',
       pre: [
         {
-          q: 'According to goal-setting research, which kind of target usually leads to the best performance?',
-          options: ['“Do your best”, so nobody feels limited by a number', 'An easy target, so everyone succeeds and stays motivated', 'A specific, challenging target that people accept', 'A target set as high as possible, to stretch people'],
-          answer: 'A specific, challenging target that people accept',
-          why: 'Locke and Latham found that specific, difficult goals beat vague ones, as long as people accept them and get feedback.',
+          q: 'A team finishes 78% of its jobs on time. The team leader wants it to go better and is looking for a target. Which target usually works best, according to research?',
+          options: ['“Do your best”, because a number puts people under pressure', '79%, because they will surely make it and that builds trust', '85%: hard but feasible, and the team stands behind it', '99%, because the higher the target, the harder people work'],
+          answer: '85%: hard but feasible, and the team stands behind it',
+          why: 'With “do your best” nobody knows when it is good enough, and you reach 79% without changing anything. At 99% people often give up, because it feels out of reach. A clear and difficult target that the team supports makes people look for what can be better.',
         },
       ],
       parts: [
@@ -208,7 +210,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A parts manufacturer. Scrap (parts thrown away because they are out of spec) on one machining cell, in % of parts made, over the last eight weeks: 4.1, 3.6, 5.2, 3.9, 4.4, 3.3, 4.8, 3.7. The average is about 4.1%. Nothing in the process has changed yet. Management wants a target of 1% from next month.\n\nStep 1: compare with the data. 1% is far below any week ever seen, and nothing in the method has changed, so nobody will believe it.\n\nStep 2: propose a first target close to the best weeks (3.3 and 3.6): a range of 3.0 to 4.0%, aiming for 3.5, reviewed after eight weeks. A week above 5% is the trigger to look into it.\n\nStep 3: keep the ambition visible. Root-cause work on the biggest defect (finding what really causes it) is what could make 1% realistic later. Say that out loud.',
+            text: 'A parts manufacturer. Scrap (parts thrown away because they are out of spec) on one machining cell, in % of parts made, over the last eight weeks: 4.1, 3.6, 5.2, 3.9, 4.4, 3.3, 4.8, 3.7. The average is about 4.1%. Management wants a target of 1% from next month.\n\nStep 1: compare with the data. 1% is far below any week ever seen, so nobody will believe it.\n\nStep 2: find out what was different on the machining cell in the best weeks (3.3 and 3.6% scrap). The tool was replaced on time then. Do that every week from now on, with a first target of 3.0 to 4.0%, aiming for 3.5. Look again after eight weeks. A week above 5% is the trigger to look into it.\n\nStep 3: keep the ambition visible. Finding the cause of the biggest defect could make 1% realistic later.',
+            split: 'Step 2: find out what',
           },
           ask: ['r2', 'c1'],
         },
@@ -244,16 +247,17 @@ export default {
       said: 'What you hear in projects: “Your best weeks were at 86. What would we need to change to make that a normal week?”',
       recall: [
         {
-          q: 'According to Locke and Latham, a difficult target improves performance only when three things are in place. Which three?',
-          options: ['A big bonus, a tight deadline and a clear goal', 'Acceptance, ability and feedback on progress', 'Approval from HR, the works council and the board for the target', 'A range, a trigger and an owner'],
-          answer: 'Acceptance, ability and feedback on progress',
-          why: 'Without acceptance people don’t try, without skills they can’t, and without feedback they don’t know where they stand.',
+          q: 'You give a team a difficult target. According to the researchers Locke and Latham, people only work better because of it when three things are in place. Which three?',
+          options: ['There is a big bonus, a tight deadline and a clear goal', 'They support it, are able to do it and see how far they are', 'HR, the works council and the board have approved it', 'There is a range, a trigger for action and an owner'],
+          answer: 'They support it, are able to do it and see how far they are',
+          why: 'If they do not want it, they will not try. If they are not able to, trying does not help. And if they cannot see how it is going, they do not know whether to change anything. A bonus or signature solves none of those three.',
         },
         {
-          q: 'Why use a target range instead of a single point?', hint: 'Think of what a number does when nothing about the work changes.',
+          q: 'You agree a target with a team: 83 to 87% of the jobs on time each week. Why is a range like this more useful than exactly 85%?',
+          hint: 'Think of what a number does when nothing about the work changes.',
           options: ['So normal variation isn’t read as failure or success', 'Because a range is easier to reach than a single point', 'So the team can choose its own number inside it from week to week', 'Because a single point can’t be measured precisely enough'],
           answer: 'So normal variation isn’t read as failure or success',
-          why: 'Results vary. A range shows when a change is real and worth acting on.',
+          why: 'A week of 84% and a week of 86% may have been worked equally well. With a single target of 85% one week is then wrong and the other right. With a range you react only when the number really falls outside it.',
         },
         {
           q: 'A team’s on-time completion (the share of its jobs finished by the planned date) over its last 10 weeks was, week by week: 78, 81, 84, 79, 86, 80, 83, 85, 82 and 82%. What is the average over those 10 weeks, in %?',
@@ -264,10 +268,10 @@ export default {
           why: 'The ten values add up to 820; 820 / 10 = 82%.',
         },
         {
-          q: 'A team’s weekly on-time completion ranged from 78% to 86% over the last 10 weeks, with an average of 82%. Nothing in their way of working changes next quarter. Which target for next quarter is the most defensible?',
+          q: 'Over the last ten weeks a team finished 78 to 86% of its work on time, 82% on average. In the best weeks the material was ready a day early. The team will now do that each week. Which target for next quarter can you defend best?',
           options: ['95%', 'Between 83 and 87%, aiming for 85%', '“Do your best”', 'Equal to the current average, 82%'],
           answer: 'Between 83 and 87%, aiming for 85%',
-          why: 'It is near the best weeks they already achieved, so it is a stretch people can believe. 95% needs a changed method, 82% asks for no improvement, and “do your best” is not specific.',
+          why: 'The team will work each week as it did in its best weeks, so 85% is believable. Without that change it would simply be about 82% again. 95% has never been reached, not even with the material on time. And with “do your best” nobody knows when it is good enough.',
         },
       ],
       practice: [
@@ -497,10 +501,10 @@ export default {
       title: 'Targets and variation: Deming’s challenge',
       pre: [
         {
-          q: 'One of W. Edwards Deming’s 14 points for management is about numerical goals. What does it say?',
-          options: ['Set any numerical goal at least ten percent above last year', 'Eliminate numerical quotas and goals; substitute leadership', 'Link any numerical goal to a bonus for the person who owns it', 'Review numerical goals daily instead of monthly'],
-          answer: 'Eliminate numerical quotas and goals; substitute leadership',
-          why: 'Point 11 calls for removing work quotas and management by objective and by numbers, and replacing them with leadership.',
+          q: 'A supervisor gives his operators a target: 2 percent scrap at most. It has been around 4 percent for a year, in all shifts, because of play in an old machine. What would quality thinker Deming have advised him?',
+          options: ['“Set the target at 3 percent, then it is achievable.”', '“Take the target away and have the machine repaired.”', '“Link the target to a bonus, then it comes alive.”', '“Discuss the target daily, then it will drop by itself.”'],
+          answer: '“Take the target away and have the machine repaired.”',
+          why: 'The operators can do nothing about the play, so a target only adds pressure. Then people start to rush or shift the figures. A more achievable target does not change the machine either. Deming kept asking: by what method? In his 14 points he wanted to abolish numerical targets on the floor.',
         },
       ],
       parts: [
@@ -579,10 +583,10 @@ export default {
       said: 'What you hear in projects: “Fine, ninety percent. By what method?”',
       recall: [
         {
-          q: 'Under pressure to meet a target, people can respond in three ways, according to Brian Joiner. Which one actually helps?',
-          options: ['Distorting the system, for example by shifting work out of the period', 'Distorting the data, for example by redefining what counts', 'Working harder within the same system and the same method', 'Improving the system, so that the result itself changes'],
-          answer: 'Improving the system, so that the result itself changes',
-          why: 'Distorting the system or the data moves the number, not the result. Working harder inside the same system rarely lasts.',
+          q: 'A team delivers 85% of the orders on time; the target is 95%. With most late orders the material reached the machine too late. What will still get customers their orders on time more often in three months?',
+          options: ['Put on an extra shift until the late orders are gone', 'Keep giving priority to the orders that are nearly late', 'Fine the suppliers when they deliver late', 'Start an order once its material is lying ready'],
+          answer: 'Start an order once its material is lying ready',
+          why: 'This takes away what makes orders stand still, and it still works in three months. An extra shift helps to clear a backlog, but after that it comes back. Giving priority makes other orders late. And whether it goes wrong at the supplier or in your own warehouse, you do not know yet.',
         },
         {
           q: 'Monthly on-time delivery is stable: it varies around 88% with no trend and no change in method. The target is set at exactly 88%. Over the next 12 months, about how many months do you expect below the target?',
@@ -593,16 +597,17 @@ export default {
           why: 'In a stable process about half the values fall below the average: half of 12 is about 6 months.',
         },
         {
-          q: 'What did Ordóñez and colleagues argue in “Goals gone wild” (2009)?',
-          options: ['Goals belong at team level, not with individuals', 'Specific goals did worse than “do your best” in the studies they discussed', 'Goals should be linked to an individual bonus', 'Goal setting has side effects, like narrow focus and cheating'],
-          answer: 'Goal setting has side effects, like narrow focus and cheating',
-          why: 'They argued the harm of goals had been underplayed. Locke and Latham disputed how big it is.',
+          q: 'A warehouse gets one goal: pack 500 orders a day. After a month it manages 510. Researcher Lisa Ordóñez warns that such a goal can also do harm. So what do you check?',
+          lintOk: 'De opties zijn vier dingen om na te kijken; 500 en 510 komen uit de vraag, een extra vakwoord maakt ze niet duidelijker',
+          options: ['Whether 500 is still high enough for this team', 'Whether the team expects a reward for reaching 510', 'Whether the shifts find the goal equally important', 'Whether more wrongly packed orders are coming back'],
+          answer: 'Whether more wrongly packed orders are coming back',
+          why: 'With one number in mind people watch less for what is not counted, such as mistakes. Sometimes they even cheat with the count. A higher goal seems logical after 510, but first you must know where that gain comes from. Put a second figure next to it, such as the number of mistakes.',
         },
         {
-          q: 'When do specific, hard targets most likely help rather than hurt?',
-          options: ['When the most senior manager announces them in person', 'When the result is mostly set by the system around people', 'When a person’s bonus is linked to the target', 'When people control the means and the method is known'],
-          answer: 'When people control the means and the method is known',
-          why: 'Then effort can turn into results. If the system sets the result, pressure mostly produces distortion.',
+          q: 'A director wants to give one team a hard, precise target, to see whether that works. He chooses from four teams. With which team is it most likely to help?',
+          options: ['A team that had a bad year and wants to prove itself', 'A team that often waits for work from another department', 'A team that has just started with a new machine', 'A team that has its own schedule and a fixed way of working'],
+          answer: 'A team that has its own schedule and a fixed way of working',
+          why: 'A hard target helps when people know how to do it and control the means themselves. The team that wants to prove itself is motivated, but after a bad year there is little room for misses. Waiting for others or a new machine is not something you solve by trying harder.',
         },
       ],
       practice: [
@@ -655,7 +660,7 @@ export default {
       },
       sayIt: 'Explain in 60 seconds Deming’s objection to numerical targets, and when targets do help.',
       terms: [
-        { term: 'Management by objective', def: 'Managing by numerical goals set for each level or person; Deming’s point 11 called for eliminating it.' },
+        { term: 'Management by objective', def: 'Leading with a number that each department or person has to reach; Deming (point 11) wanted to get rid of it.' },
         { term: 'Stable process', def: 'A process whose results vary only around a steady average, so the system, not the week, sets the result.' },
         { term: 'Distorting the data', def: 'Meeting a target by changing how the number is counted or recorded, not by changing the work.' },
       ],

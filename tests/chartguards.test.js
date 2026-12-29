@@ -16,6 +16,7 @@ import { buildGenRequest } from '../src/core/testgen.js';
 installFakeDom();
 const { renderFlashQuiz } = await import('../src/ui/flashquiz.js');
 const { renderLesson } = await import('../src/ui/lesson.js');
+const { CONFIRM_MS, FLIP_MS } = await import('../src/ui/flashcard.js');
 const pictures = { 'm.x.cut': CHARTS.mislead, 'm.x.fore': CHARTS.fore, 'm.x.table': { kind: 'table' } };
 const q = { q: 'x', why: 'w', options: ['a1', 'b1', 'c1', 'd1'], answer: 'a1', chart: 'm.x.cut' };
 const errs = (x, lang = 'en', pics = pictures) => { const out = []; checkChartQuestion(x, pics, lang, 'q', out); return out; };
@@ -61,7 +62,7 @@ test('the card: letters of a select-all stay in order in the series, and the bac
   renderFlashQuiz(app, { questions: [all], series: true, onDone() {} }, box);
   assert.deepEqual([...box.querySelectorAll('.opt-text')].map((b) => b.textContent), ['A', 'B', 'C', 'D']);
   box.querySelectorAll('.opt')[0].click(); box.querySelectorAll('.opt')[2].click(); box.querySelector('.quiz-check').click();
-  await new Promise((r) => setTimeout(r, 500));
+  await new Promise((r) => setTimeout(r, CONFIRM_MS + FLIP_MS + 60));
   assert.ok(box.querySelector('.fc-back .chart-again'));
 });
 test('the bank command reads the picture file of the module', async () => {
@@ -75,7 +76,8 @@ test('the bank command reads the picture file of the module', async () => {
     assert.deepEqual((await bankProblems(MODULES.find((m) => m.id === id))).filter((e) => e.includes('is not a chart in the module')), []);
   } finally { delete pics[`${id}.guard`]; for (const x of items) delete x.chart; }
 });
-test('a lesson with a chart only in a question loads the picture file', async () => {
+
+test('a lesson with a chart only in a question loads the picture file; the question card shows it', async () => {
   const id = 'eng.power';
   const pics = await loadPictures(id);
   pics[`${id}.guard`] = CHARTS.fore;
@@ -85,7 +87,9 @@ test('a lesson with a chart only in a question loads the picture file', async ()
   const stop = renderLesson(app, { subject: 'eng', moduleId: id, lessonId: LESSON_ID }, root);
   try {
     await new Promise((r) => setTimeout(r, 50));
-    for (let i = 0; i < 6 && !root.querySelector('.quiz-card'); i += 1) [...root.querySelectorAll('.btn-primary')].at(-1).click();
-    assert.ok(root.querySelector('.quiz-card svg.chart-svg'), 'the question is asked, with its chart');
+    root.querySelector('.trail-go').click();
+    const cur = () => [...root.querySelectorAll('.reel-card')].find((c) => c.getAttribute('aria-hidden') == null);
+    for (let i = 0; i < 8 && !cur().classList.contains('quiz-pane'); i += 1) cur().querySelector('.reel-next').click();
+    assert.ok(cur().querySelector('.quiz-card svg.chart-svg'));
   } finally { delete pics[`${id}.guard`]; if (typeof stop === 'function') stop(); }
 });

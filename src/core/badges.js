@@ -24,6 +24,7 @@ export const BADGES = [
   open('flawless'), open('comeback'), open('summit'), open('fullMoon'),
   { id: 'bilingual', kind: 'secret', source: 'badge' },
   { id: 'curious', kind: 'secret', source: 'badge' },
+  open('caseFirst'), open('caseStrong'), // the hard cases (caseplay.js): the first one played, and a strong first try
   ...MILESTONES.map((m) => open(m.id, 'milestone')),
 ];
 const IDS = new Set(BADGES.map((b) => b.id));
@@ -31,7 +32,7 @@ const MILESTONE_IDS = new Set(MILESTONES.map((m) => m.id));
 
 const storedTs = (state, id) => {
   const v = state && state.badges && typeof state.badges === 'object' ? state.badges[id] : undefined;
-  return typeof v === 'number' && Number.isFinite(v) && v >= 0 ? v : null;
+  return typeof v === 'number' && v >= 0 && v <= 8.64e15 ? v : null; // a moment a Date can hold
 };
 
 // When the badge was earned: a ts, 0 for a milestone with no date, null when not earned.

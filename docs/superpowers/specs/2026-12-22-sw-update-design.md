@@ -139,6 +139,21 @@ One small fix on the way: a page that has been open since a first visit ignores 
 
 One exception: the first worker of this design on a phone takes over at once, because the page that is open there is old and does not know the message. That is exactly what today's worker does on every update.
 
+An open app also looks for a new version by itself: every 15 minutes while it is on screen (`LOOK_MS` in `src/core/swupdate.js`), and a version that still waits is asked again at the same moment.
+
+### News files ("Wereld nu", added 23 Dec)
+
+The packs under `src/content/courses/world/now/` came after this design, with a rule of their own in the worker of that day: network first, three seconds, then the stored copy, so that a withdrawn item disappears. That rule cannot stay as it was: a fresher copy has no hash in the list, so it would be used unchecked, and just after a deploy the CDN could give an older copy than the phone already has.
+
+**Decision: a news change is a release.** The packs are shell files like any other: in `SHELL`, in the list, checked before they are stored and each time they are served. There is no news rule in `sw.js`. A correction or withdrawal is a push, as the weekly manual already asked, and costs a phone about 0.1 MB.
+
+How a withdrawn item leaves an open phone, counted from the end of the deploy: at most 10 minutes in which the CDN can hold the old copy, one look that fails on such a copy, and one that succeeds. With a look every 15 minutes that is about 45 minutes at most. The new version may reload the page on home and on the list of "Wereld nu". An item that is being read stays until he leaves it.
+
+What this gives up compared with network first:
+
+- An app that was closed shows its stored news for the first moments after opening, until the update is in and the page reloads. Network first had the fresh copy at that first look.
+- A phone on which no update can install (no room, or two windows on screen all the time) keeps the withdrawn item until that is over or the item expires. Network first did not depend on it.
+
 ### First visit (requirement 3)
 
 Everything at once. There is no small core first.
@@ -236,9 +251,11 @@ Each line: the choice, the reason, and what it costs if it is wrong.
 14. **The work lands as one merge commit.** That makes "one git revert" true. Cost: none.
 15. **Old caches are deleted at activation, not before.** The old version must stay whole until the new one is in use. Cost: about 145 MB for a moment during the move.
 16. **`e2e/swupdate.mjs` joins the deploy gate.** A broken update path would lock every phone on its version. Cost: about two minutes more per deploy (to be measured in Task 5; over four minutes: see the task).
-17. **Updates apply on the home screen only, not on welcome or the weekly screen.** As today.
+17. **Updates apply on the home screen only, not on welcome or the weekly screen.** As today. Since 23 Dec also on the list of "Wereld nu" (ruling 20).
 18. **`npm run serve` runs `e2e/serve.mjs` on port 8080.** So a developer gets the real worker. Cost: needs Node instead of Python.
 19. **The release waits for Merijn's phone check.** Build and review go ahead now; the push happens when he has his phone and ten minutes. The move of a real phone from today's worker is the one thing no test here can show. Cost if wrong: phones keep downloading the whole shell at every update for a few more days, as they do now.
+20. **A news change is a release; no separate rule for the news files** (23 Dec). One way in for every file, always checked. Cost if wrong: a withdrawn item can show for up to about 45 minutes in an open app, and for a moment in an app just opened. The way back is a news rule in the worker that uses the network copy without storing it.
+21. **An open app looks for a new version every 15 minutes, only while it is on screen** (23 Dec). Cost: one conditional request for `sw.js` each time.
 
 ## For Merijn
 

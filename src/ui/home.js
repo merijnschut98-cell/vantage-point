@@ -1,28 +1,31 @@
 import { weakestDrill } from '../core/lesson.js';
 import { weekFocus } from '../core/weekly.js';
 import { masteryOf, ownedDrills } from '../core/mastery.js';
-import { todayPick, startCards, homeNotices } from '../core/today.js';
+import { todayPick, startNext, neverWorked, homeNotices, SUBJECTS } from '../core/today.js';
 import { speakLayout, toggleSpeak, speakOpen, DRILL_GROUPS, groupProgress, openGroups, toggleGroup } from '../core/layout.js';
 import { programmeWeek, PROGRAMME, startProgramme, stopProgramme, baselineDue } from '../core/programme.js';
 import { challengePrompt } from '../core/share.js';
-import { MODULES, isComing } from '../content/courses/index.js';
+import { MODULES, shownSubjects } from '../content/courses/index.js';
 import TIPS from '../content/tips.js';
 import { upcoming, needsReflection, unusedSkill } from '../core/realweek.js';
 import { EVENT_ICON, fmtDay, startRehearsal } from './realweek.js';
-import { startHead, kenMedalNode, subjectTitle, guideGreeting, goalLine, dueFor } from './flairui.js';
-import { guide, guideOn, statusModel } from './guide.js';
+import { startHead, kenMedalNode, subjectTitle, guideGreeting, goalLine, dueFor, stepName } from './flairui.js';
+import { guide, guideOn, statusModel, leaveAndonIntro } from './guide.js';
 import { goalProgress } from '../core/flair.js';
-import { h, DRILL_ICON, enableOnFail, rowCard } from './dom.js';
+import { h, DRILL_ICON, rowCard } from './dom.js';
 import { ico } from './icons.js';
-import { levelFromXp, isStreakAlive, daysPractised } from '../core/progress.js';
+import { isStreakAlive, daysPractised } from '../core/progress.js';
 import { currentQuests, questTarget } from '../core/quests.js';
 import { bossAvailable } from '../core/boss.js';
 import { makePrompt } from '../core/lesson.js';
 import { subjectBar, SUBJECT_TABS } from './subjectbar.js';
-import { levelsDone, dueSignal } from '../core/course.js';
-import { courseHome, openPick, pickWhy, placeLabel, modSummary, moduleMeta } from './coursehome.js';
+import { dueSignal } from '../core/course.js';
+import { planRow } from './coursehome.js';
+import { courseHome, subjectHead, stripCard, moduleCard, cardGrid, keepPlace, leavePlace } from './subjectpage.js';
 import { listenEntry } from './listenback.js';
-import { streakFlame } from './deckhome.js';
+import { streakFlame, sceneImg } from './deckhome.js';
+import { SUBJECT_PICTURES } from '../core/scenes.js';
+import { minutesLeft } from '../core/micro.js';
 import { levelUpAtHome } from './levelup.js';
 
 // The Vantage mark (one image per theme, CSS shows the right one) and the wordmark.
@@ -124,31 +127,32 @@ function realWeekCard(app) {
   return rowCard({ cls: 'rw-invite', icon: 'calendar', label: t('rwTitle'), meta: t('rwEntry'), onclick: open });
 }
 
-// "One next thing": the single round recommended now, and why.
+// "One next thing" as the strip of the subject page: the single round recommended now, and why.
 function todayCard(app) {
   const t = app.t;
   const pick = todayPick(app.state, app.today(), app.content, app.lang);
   const d = pick.prompt.drill;
   const why = pick.reason === 'event' ? t('todayWhy_event', pick.event.text) : t(`todayWhy_${pick.reason}`);
-  const go = (ev) => {
-    ev.currentTarget.disabled = true;
+  const go = () => {
     if (pick.reason === 'event') { startRehearsal(app, pick.event); return; }
     app.session = null;
     app.go('round', { prompt: pick.prompt });
   };
   const week = programmeWeek(app.state, app.today());
-  return h('section', { class: 'card action-card today-card' },
-    h('p', { class: 'today-label' }, week ? `${t('todayNext')} · ${t('progWeek', week, t(`progTheme_${PROGRAMME[week - 1].id}`))}` : t('todayNext')),
-    h('h3', { class: 'action-title today-what' }, ico(DRILL_ICON[d]), ' ', t(`drill_${d}`)),
-    h('p', { class: 'action-line muted' }, why),
-    nudgeLine(app),
-    h('button', { class: 'btn btn-primary today-go', onclick: go }, ico('play'), ' ', pick.reason === 'event' ? t('todayRehearse') : t('todayGo')));
+  const { el, titleEl } = stripCard(app, {
+    cls: 'today-card', scene: ['speak'], onOpen: go,
+    kicker: week ? `${t('todayNext')} · ${t('progWeek', week, t(`progTheme_${PROGRAMME[week - 1].id}`))}` : t('todayNext'),
+    title: pick.reason === 'event' ? t('todayRehearse') : t(`drill_${d}`),
+    line: [h('span', { class: 'strip-line today-why-line' }, why), nudgeLine(app)],
+  });
+  titleEl.classList.add('today-what');
+  return el;
 }
 
 // One line toward the real-life skill he hasn't used lately; the pick itself stays the same.
 function nudgeLine(app) {
   const skill = unusedSkill(app.state.events, Date.now());
-  return skill ? h('p', { class: 'muted small today-nudge' }, app.t('todayNudge', app.t(`skill_${skill}`))) : null;
+  return skill ? h('span', { class: 'strip-line today-nudge' }, app.t('todayNudge', app.t(`skill_${skill}`))) : null;
 }
 
 // "What's coming up?": real situations, each mapped to the drills that train it.
@@ -234,21 +238,6 @@ function drillGroup(app, g, open) {
   h('div', { class: 'drill-grid' }, g.drills.map((d) => drillTile(app, d))));
 }
 
-// The speaking modules, first on the practise band: one row per module. An open module opens its
-// screen; a module still to come is a quiet row with a label, never a dead button.
-function speakModules(app) {
-  const t = app.t;
-  const rows = MODULES.filter((m) => m.subject === 'speak').map((meta) => (isComing(meta)
-    ? h('div', { class: 'module topic-module module-coming' },
-      modSummary(app, meta, 'div', { class: 'module-row', 'aria-disabled': 'true' }, h('span', { class: 'pill tier' }, t('moduleComing'))))
-    : h('div', { class: 'module topic-module' },
-      modSummary(app, meta, 'button', {
-        type: 'button', class: 'module-row module-link',
-        onclick: () => app.go('module', { subject: 'speak', moduleId: meta.id }),
-      }, ...moduleMeta(app, meta, t('moduleLevels', ...((m) => [m.done, m.total])(levelsDone(app.state, meta))))))));
-  return h('section', { class: 'card row-group speak-modules', 'aria-label': t('speakModules') }, rows);
-}
-
 // The speaking home below the header: four bands (speakLayout), one primary button; quests and practice fold shut.
 function speakBands(app) {
   const t = app.t;
@@ -260,7 +249,6 @@ function speakBands(app) {
   const courseDue = dueSignal(s, 'speak', app.lang, today);
   const open = openGroups(s.ui);
   const ITEMS = {
-    next: () => todayCard(app),
     quests: (o) => questCard(app, o),
     lesson: () => rowCard({
       cls: 'btn-hero', icon: 'layers', label: doneToday ? t('lessonDone') : t('todayLesson'),
@@ -270,9 +258,9 @@ function speakBands(app) {
     reviews: () => [
       dueCount ? rowCard({ cls: 'review-card', icon: 'repeat', label: t('reviewTitle'), meta: t('reviewSub', Math.min(3, dueCount)), onclick: () => app.startReviews() }) : null,
       courseDue ? rowCard({ cls: 'review-card course-due-card', icon: 'repeat', label: t('dueTitle'), meta: t('dueCard', courseDue), onclick: () => app.go('due', { subject: 'speak' }) }) : null,
+      planRow(app, 'speak'),
     ].filter(Boolean),
     quick: () => rowCard({ cls: 'quick-btn', icon: 'timer', label: t('quickRound'), onclick: () => app.startQuick() }),
-    modules: () => speakModules(app),
     allDrills: (o) => speakFold(app, 'practice', 'card practice-fold', o,
       [h('h2', { class: 'card-title' }, t('speakPractice')),
         h('span', { class: 'muted small' }, t('speakPracticeCount', DRILL_GROUPS.reduce((n, g) => n + g.drills.length, 0)))],
@@ -306,42 +294,6 @@ function speakBands(app) {
   });
 }
 
-// One compact card per subject: its next step and why. Tapping opens that subject's home.
-function startCard(app, card) {
-  const t = app.t;
-  const icon = Object.fromEntries(SUBJECT_TABS)[card.subject];
-  let what;
-  let why;
-  if (card.subject === 'speak') {
-    what = h('span', { class: 'start-what' }, t(`drill_${card.drill}`));
-    why = card.reason === 'event' ? t('todayWhy_event', card.eventText) : t(`todayWhy_${card.reason}`);
-  } else {
-    const meta = card.moduleId ? MODULES.find((m) => m.id === card.moduleId) : null;
-    const modTitle = meta ? (meta.title[app.lang] || meta.title.en) : '';
-    what = h('span', { class: 'start-what' }, modTitle || t(`courseWhat_${card.reason}`, card.count || 0));
-    // a next lesson needs no "Je volgende les ·": the card already shows it; topic · level is enough
-    const place = card.reason === 'lesson' && card.topicId && card.lessonId ? placeLabel(t, app.lang, card.lessonId) : '';
-    why = place || pickWhy(t, app.lang, card, meta);
-    // The lesson title lives in the module file: fill it in once it is loaded.
-    if (card.lessonId && meta) {
-      app.openModule(card.subject, meta.id).then((mod) => {
-        const l = mod.lessons.find((x) => x.id === card.lessonId);
-        if (l && what.isConnected) what.replaceChildren(l.title);
-      }).catch(() => {});
-    }
-  }
-  return h('button', {
-    class: `btn start-card start-${card.subject}${card.suggested ? ' suggested' : ''}`,
-    onclick: () => app.setSubject(card.subject),
-  },
-  h('span', { class: 'start-head' },
-    h('span', { class: 'start-subject' }, ico(icon), ' ', t(`subject_${card.subject}`),
-      subjectTitle(t, app.state, card.subject) ? [h('span', { class: 'muted' }, ' · '), subjectTitle(t, app.state, card.subject)] : null),
-    card.done ? h('span', { class: 'start-done' }, ico('check'), ' ', t('startDone')) : null),
-  what,
-  h('span', { class: 'start-why' }, why));
-}
-
 function breakCard(app, show) {
   if (!show) return null;
   return h('section', { class: 'card break-card' },
@@ -357,67 +309,95 @@ function flairNote(app, note) {
   return h('p', { class: 'muted small flair-note' }, ico('award'), ' ', app.t('titleSoFar', note.medals, title));
 }
 
-// The start screen: under the Vantage Point name, one today card per subject,
-// and the streak and level in one quiet line.
+// The start screen (design B): the painting of the next lesson over the top half, one card over its lower
+// edge with that lesson's subject, and the subjects as round pictures. No recall rounds here.
 function renderStart(app, root, showBreak, note, ken = false) {
   const t = app.t;
   const s = app.state;
-  const today = app.today();
-  const cards = startCards(s, today, app.content, app.lang);
-  const begin = cards.find((c) => c.suggested) || cards[0];
+  const next = startNext(s, app.today(), app.content, app.lang);
+  // Ken's medal takes the introduction's place that once.
+  const intro = ken ? null : guideGreeting(app);
+  const extra = showBreak || note || ken || intro;
   root.append(
-    h('header', { class: 'top' }, brandLockup()),
-    h('main', { class: 'screen home start' },
+    h('main', { class: `screen home start${extra ? ' has-extra' : ''}` },
+      h('h1', { class: 'sr' }, t('startTitle')),
+      startHero(app, next),
+      startCard(app, next),
       breakCard(app, showBreak),
-      startHead(app),
-      tourEntry(app),
       flairNote(app, note),
-      // Ken right above the one begin button: "the one below" is that button.
-      // One Ken bubble per screen: the one-time name medal takes the greeting's place that once.
-      ken ? h('section', { class: 'card ken-medal-card' }, kenMedalNode(app.t, app.state))
-        : guideGreeting(app, { subject: 'start', goal: true, pick: begin.subject === 'speak' ? null : begin }),
-      beginButton(app, begin),
-      h('p', { class: 'start-or muted small' }, t('startOr')),
-      h('div', { class: 'start-cards' }, cards.map((c) => startCard(app, c))),
-      realWeekEntry(app),
+      ken ? h('section', { class: 'card ken-medal-card' }, kenMedalNode(app.t, app.state)) : null,
+      subjectTiles(app),
+      intro,
+      neverWorked(s) ? tourEntry(app) : null,
       navigator.onLine ? null : h('p', { class: 'note' }, t('offline'))),
     navBar(app, 'home'));
 }
 
-// A modest way into the tour page, for a visitor and for anyone: one quiet line
-// under the greeting, well below "Begin today" in weight.
+// The painting of the next lesson (a speaking drill: the hall), with the name, the daily ring and the
+// streak over its top. The painting is the first thing the screen asks for.
+function startHero(app, next) {
+  // A drill has no module: the subject's own painting.
+  const art = sceneImg(`start-art start-art-${next.subject || 'done'}`, next.kind === 'drill' ? next.subject : next.moduleId, next.lessonId, { fetchpriority: 'high' });
+  return h('div', { class: 'start-hero' }, art, h('header', { class: 'start-bar' }, brandLockup(), startHead(app)));
+}
+
+// The next lesson: its subject as the largest word, its title, its module and the time left, and one button
+// that opens the lesson itself (back from it comes home).
+function startCard(app, next) {
+  const t = app.t;
+  if (next.kind === 'done') {
+    return h('section', { class: 'card start-next start-done-card' },
+      h('h2', { class: 'start-subject' }, ico('circle-check'), ' ', t('startDoneTitle')),
+      h('p', { class: 'muted' }, t('startDoneText')));
+  }
+  const drill = next.kind === 'drill';
+  const meta = drill ? null : MODULES.find((m) => m.id === next.moduleId);
+  const title = h('p', { class: 'start-lesson' }, drill ? t(`drill_${next.drill}`) : stepName(app, next));
+  // The lesson's title lives in the module file: the topic's name holds its place until it is there.
+  if (!drill) {
+    app.openModule(next.subject, meta.id).then((mod) => {
+      const l = mod.lessons.find((x) => x.id === next.lessonId);
+      if (l && title.isConnected) title.textContent = l.title;
+    }).catch(() => {});
+  }
+  const name = meta ? (meta.title[app.lang] || meta.title.en) : '';
+  // Minutes only where the deck has an estimate (a split lesson). A rehearsal says which real moment it is for.
+  let line = '';
+  if (meta) line = next.part ? t('startModuleLeft', name, minutesLeft(next.part)) : t('startModule', name);
+  else if (next.reason === 'event') line = t('todayWhy_event', next.event.text);
+  const open = (ev) => {
+    ev.currentTarget.disabled = true;
+    if (!drill) { app.go('lesson', { subject: next.subject, moduleId: next.moduleId, lessonId: next.lessonId }); return; }
+    if (next.reason === 'event') { startRehearsal(app, next.event); return; }
+    app.session = null;
+    app.go('round', { prompt: next.prompt });
+  };
+  return h('section', { class: 'card start-next', 'data-subject': next.subject, 'data-kind': next.kind, 'data-lesson': next.lessonId || null },
+    h('h2', { class: 'start-subject' }, ico(Object.fromEntries(SUBJECT_TABS)[next.subject]), ' ', t(`subject_${next.subject}`)),
+    // A lesson's title arrives later and may need two lines: an unseen twin holds that room, so nothing below
+    // moves, and a one-line title still sits close under the subject.
+    h('div', { class: 'start-text' },
+      h('div', { class: 'start-what' }, title, line ? h('p', { class: 'start-module muted small' }, line) : null),
+      drill ? null : h('div', { class: 'start-what start-room', 'aria-hidden': 'true' },
+        h('p', { class: 'start-room-title' }, 'x\nx'), h('p', { class: 'start-room-line small' }, line))),
+    h('button', { class: 'btn btn-primary btn-big start-go', onclick: open }, ico('play'), ' ', next.started ? t('startContinue') : t('startBegin')));
+}
+
+// The subjects: a round picture and one word each, to the subject's home. More than fit slide sideways.
+function subjectTiles(app) {
+  const t = app.t;
+  const shown = shownSubjects(MODULES);
+  return h('nav', { class: 'start-subjects', 'aria-label': t('subjectsLabel') },
+    SUBJECTS.filter((id) => id === 'speak' || shown.includes(id)).map((id) => h('button', {
+      type: 'button', class: `start-tile start-tile-${id}`, onclick: () => app.setSubject(id),
+    },
+    h('img', { src: SUBJECT_PICTURES[id], alt: '', width: 64, height: 64 }),
+    h('span', {}, t(`subject_${id}`)))));
+}
+
+// A modest way into the tour page, for a visitor: offered until he has done anything.
 function tourEntry(app) {
   return h('button', { class: 'btn btn-ghost small tour-entry', onclick: () => app.go('tour') }, ico('compass'), ' ', app.t('tourEntry'));
-}
-
-// A quiet way into "My real week" from the start screen and the course homes.
-export function realWeekEntry(app, compact = false) {
-  const t = app.t;
-  return h('button', { class: `btn btn-ghost rw-entry${compact ? ' small' : ''}`, onclick: () => app.go('realweek') },
-    h('span', { class: 'rw-entry-title' }, ico('calendar'), ' ', t('rwTitle')),
-    compact ? null : h('span', { class: 'muted small' }, t('rwEntry')));
-}
-
-// The one primary action of the app: start the recommended next step now.
-function beginButton(app, card) {
-  const t = app.t;
-  const begin = (ev) => {
-    const btn = ev.currentTarget;
-    btn.disabled = true;
-    if (card.subject === 'speak') {
-      const pick = todayPick(app.state, app.today(), app.content, app.lang);
-      if (pick.reason === 'event') { startRehearsal(app, pick.event); return; }
-      app.session = null;
-      app.go('round', { prompt: pick.prompt });
-      return;
-    }
-    if (card.reason === 'done') { app.setSubject(card.subject); return; }
-    // A say-it whose module fails to load: the button works again.
-    enableOnFail(btn, openPick(app, card.subject, card));
-  };
-  return h('button', { class: 'btn btn-primary btn-big begin-btn', onclick: begin },
-    h('span', { class: 'begin-main' }, ico('play'), ' ', t('startBegin')),
-    h('span', { class: 'begin-sub' }, t(`subject_${card.subject}`)));
 }
 
 // Inside a subject: a labelled way back to the overview, and the streak.
@@ -425,11 +405,11 @@ function subjectHeader(app) {
   const t = app.t;
   const s = app.state;
   const streak = isStreakAlive(s.streak, app.today()) ? s.streak.count : 0;
-  return h('header', { class: 'top' },
+  return h('header', { class: 'top subject-top' },
     h('button', { class: 'back-btn', onclick: () => app.setSubject('start') }, ico('chevron-left'), h('span', {}, t('overview'))),
     subjectTitle(t, s, app.subject),
     h('div', { class: `streak${streak ? ' on' : ''}`, title: t('streak', streak) },
-      streakFlame(app), h('span', { class: 'streak-label' }, t('streak', streak)),
+      streakFlame(app), ' ', h('span', { class: 'streak-label' }, t('streak', streak)),
       s.freezes ? h('span', { class: 'freezes', title: t('freezesTitle') }, ico('snowflake'), ` ${s.freezes}`) : null));
 }
 
@@ -449,29 +429,32 @@ export function renderHome(app, _params, root) {
   const s = app.state;
   const today = app.today();
   // A level-up he left without seeing (the cross on the done card, back, the app closed) shows once, first.
-  if (levelUpAtHome(app, root)) return;
+  if (levelUpAtHome(app, root)) return undefined;
   // Gentle, once a day: the streak broke, but the total never resets. And,
   // on the start screen, the one-time flair line. Decided before drawing.
   const once = homeNotices(s, today, { broke: app.broke, onStart: app.subject === 'start' });
   const { showBreak, note, ken } = once;
   if (once.state !== s) app.setState(once.state);
 
-  if (app.subject === 'start') { renderStart(app, root, showBreak, note, ken); return; }
+  if (app.subject === 'start') { app.subjectView = null; renderStart(app, root, showBreak, note, ken); return undefined; }
+  leaveAndonIntro(app); // into a subject: the start screen's introduction is over
   // A course subject: its own home under the same header and bar.
   if (app.subject !== 'speak') {
     root.append(subjectHeader(app), subjectBar(app), courseHome(app, app.subject), navBar(app, 'home'));
-    return;
+    return leavePlace(app, app.subject);
   }
-  // Speaking: four bands, Vandaag first.
-  root.append(
-    subjectHeader(app),
-    subjectBar(app),
-    h('main', { class: 'screen home speak-home' },
-      h('h1', { class: 'sr' }, t('subject_speak')),
-      breakCard(app, showBreak),
-      speakGreeting(app),
-      h('div', { class: 'bands' }, ...speakBands(app)),
-      navigator.onLine ? null : h('p', { class: 'note' }, t('offline'))),
-    navBar(app, 'home'),
-  );
+  // Speaking, as the other subject pages: the next round as the strip, the modules as cards, then the bands.
+  const main = h('main', { class: 'screen home subject-page speak-home' });
+  keepPlace(app, 'speak');
+  main.append(...[
+    subjectHead(app, 'speak'),
+    breakCard(app, showBreak),
+    speakGreeting(app),
+    todayCard(app),
+    h('div', { class: 'theme-stage' }, cardGrid(app, MODULES.filter((m) => m.subject === 'speak').map((m) => moduleCard(app, m)))),
+    h('div', { class: 'bands' }, ...speakBands(app)),
+    navigator.onLine ? null : h('p', { class: 'note' }, t('offline')),
+  ].filter(Boolean));
+  root.append(subjectHeader(app), subjectBar(app), main, navBar(app, 'home'));
+  return leavePlace(app, 'speak');
 }
