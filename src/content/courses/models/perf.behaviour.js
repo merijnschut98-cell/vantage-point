@@ -183,7 +183,7 @@ export default {
       [L('Wat je niet weet', 'What you do not know'), L('Dan kan iemand anders het uitzoeken.', 'Then someone else can find it out.')],
       [L('De werkgever en HR', 'The employer and HR'), L('Zij beslissen over het loon. De cao en de ondernemingsraad kunnen daar grenzen aan stellen.', 'They decide on pay. The collective agreement and the works council can set limits to that.')],
     ],
-    work: L('Een bedrijf in zonnepanelen denkt aan een bonus op klussen zonder herbezoek. Jij vertelt dat een herbezoek soms als nieuwe klus geboekt wordt. Hoe vaak, weet je niet.', 'A solar panel firm is considering a bonus on jobs without a return visit. You tell them that a return visit is sometimes booked as a new job. How often, you do not know.'),
+    work: L('Een woningcorporatie denkt aan een bonus op korte wachttijd aan de telefoon. Jij vertelt dat bellers die ophangen niet in het cijfer zitten. Hoeveel dat er zijn, weet je niet.', 'A housing association is considering a bonus on short waiting times on the phone. You tell them that callers who hang up are not in the number. How many there are, you do not know.'),
   },
 
   'perf.behaviour.hidden.reasons': {
