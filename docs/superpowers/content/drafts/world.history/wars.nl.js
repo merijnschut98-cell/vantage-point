@@ -271,9 +271,9 @@ export default {
         {
           q: 'Iemand zegt: “Vanaf 1919 ging de republiek alleen maar achteruit.” Welk feit uit de jaren 1924 tot 1928 spreekt dat tegen?',
           hint: 'Zoek iets dat beter ging, niet iets dat fout bleef.',
-          options: ['Het Verdrag van Versailles bleef gewoon van kracht', 'De economie kwam op orde en de nazipartij bleef klein', 'De president mocht nog steeds noodbesluiten nemen', 'Het leger mocht nog maar 100.000 man tellen'],
-          answer: 'De economie kwam op orde en de nazipartij bleef klein',
-          why: 'Na 1923 werden de schulden opnieuw geregeld en kwam de economie op orde. In 1928 kreeg de nazipartij 2,6 procent. De andere feiten zijn waar, maar laten geen verbetering zien.',
+          options: ['Het Verdrag van Versailles bleef gewoon van kracht', 'De schulden werden opnieuw geregeld en de economie kwam op orde', 'De president mocht nog steeds noodbesluiten nemen', 'Het leger mocht nog maar 100.000 man tellen'],
+          answer: 'De schulden werden opnieuw geregeld en de economie kwam op orde',
+          why: 'Na 1923 werden de schulden opnieuw geregeld en kwam de economie weer op orde. De andere feiten zijn waar, maar laten geen verbetering zien.',
         },
         {
           q: 'Rijkskanselier Brüning koos in 1930, midden in de crisis, voor bezuinigen. Een collega vraagt wat dat betekende. Wat zeg je?',

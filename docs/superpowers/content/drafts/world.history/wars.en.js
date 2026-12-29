@@ -271,9 +271,9 @@ export default {
         {
           q: 'Someone says: “From 1919 the republic only went downhill.” Which fact from 1924 to 1928 speaks against that?',
           hint: 'Look for something that got better, not something that stayed wrong.',
-          options: ['The Treaty of Versailles simply stayed in force', 'The economy recovered and the Nazi party stayed small', 'The president could still issue emergency decrees', 'The army could still count only 100,000 men'],
-          answer: 'The economy recovered and the Nazi party stayed small',
-          why: 'After 1923 the debts were rearranged and the economy got back under control. In 1928 the Nazi party won 2.6 percent. The other facts are true but show no improvement.',
+          options: ['The Treaty of Versailles simply stayed in force', 'The debts were rearranged and the economy got back in order', 'The president could still issue emergency decrees', 'The army could still count only 100,000 men'],
+          answer: 'The debts were rearranged and the economy got back in order',
+          why: 'After 1923 the debts were rearranged and the economy got back under control. The other facts are true but show no improvement.',
         },
         {
           q: 'In 1930, in the middle of the crisis, Chancellor Brüning chose austerity. A colleague asks what that meant. What do you say?',
