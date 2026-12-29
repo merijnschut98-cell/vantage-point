@@ -315,7 +315,7 @@ export default {
       [L('Kolommen', 'Columns'), L('Hier Tool A en Tool B; het kunnen ook drie opties zijn.', 'Here Tool A and Tool B; there can also be three options.')],
       [L('Beslissende eis', 'Deciding requirement'), L('A wint op de meeste rijen, maar deze eis beslist: A mag de data niet bewaren.', 'A wins on most rows, but this requirement decides: A may not hold the data.')],
     ],
-    work: L('Een zorginstelling kiest een planningstool. De grid laat de directeur zien waarom de goedkoopste afvalt: cliëntgegevens mogen niet buiten de EU staan.', 'A care provider chooses a scheduling tool. The grid shows the director why the cheapest drops out: client data may not sit outside the EU.'),
+    work: L('Een zorginstelling kiest een planningstool. De matrix laat de directeur zien waarom de goedkoopste afvalt: cliëntgegevens mogen niet buiten de EU staan.', 'A care provider chooses a scheduling tool. The grid shows the director why the cheapest drops out: client data may not sit outside the EU.'),
   },
 
   'pm.approach.recordof.home': {
