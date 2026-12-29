@@ -126,9 +126,7 @@ export function whsources(m, L) {
     out.push(...nodes);
     y += h + 12;
   }
-  // a spine between the two columns carries every line down
-  out.unshift(line(150, 26, 150, y + 20, 'mc-arc'), line(146, 26, 154, 26, 'mc-arc'));
-  out.push(arrow(150, y + 30, 0, 1, 'mc-head', 11));
+  out.push(line(150, y - 8, 150, y + 24, 'mc-arc'), arrow(150, y + 30, 0, 1, 'mc-head', 11));
   const [end, eh] = card(30, y + 34, 240, [[L(m.to), 'mc-b']], 'mc-cell-on', true);
   out.push(...end);
   const [note, nh] = block(150, y + 34 + eh + 8, L(m.note), { width: 290, anchor: 'middle', cls: 'mc-m' });

@@ -122,7 +122,7 @@ export default {
       [L('Welk gebied?', 'Which area?'), L('Soms is alleen een deel van een land geteld.', 'Sometimes only part of a country has been counted.')],
       [L('Hoeveel punten?', 'How many points?'), L('Hoe minder echte punten, hoe voorzichtiger met de vorm van de lijn.', 'The fewer real points, the more careful you are about the shape of the line.')],
     ],
-    work: L('Een grafiek van huizenprijzen over driehonderd jaar: stel de drie vragen bij zo’n lijn voordat je een bocht erin uitlegt.', 'A chart of house prices over three hundred years: ask the three questions for such a line before explaining a bend in it.'),
+    work: L('Een grafiek van huizenprijzen over driehonderd jaar: stel de drie vragen bij zo’n lijn voordat je een bocht uitlegt.', 'A chart of house prices over three hundred years: ask the three questions for such a line before explaining a bend.'),
   },
   'world.history.count.head': {
     shape: 'whcounts',
@@ -208,7 +208,7 @@ export default {
     alt: L('Tijdlijn: 1945 Indonesië roept de onafhankelijkheid uit, 1947 India en Pakistan, 1949 de overdracht, 1960 zeventien nieuwe VN-leden.', 'Timeline: 1945 Indonesia declares independence, 1947 India and Pakistan, 1949 the transfer, 1960 seventeen new UN members.'),
     draw: {
       items: [
-        { when: L('1945', '1945'), label: L('Indonesië roept zich uit', 'Indonesia declares itself') },
+        { when: L('1945', '1945'), label: L('onafhankelijkheid uitgeroepen', 'independence declared') },
         { when: L('1947', '1947'), label: L('India en Pakistan', 'India and Pakistan') },
         { when: L('1949', '1949'), label: L('Nederland draagt over', 'the Netherlands hands over') },
         { when: L('1960', '1960'), label: L('17 landen bij de VN', '17 countries join the UN'), on: true },
@@ -216,7 +216,7 @@ export default {
       note: L('de staat is jong, de volken niet', 'the state is young, the peoples are not'),
     },
     parts: [
-      [L('1945 en 1949', '1945 and 1949'), L('Indonesië roept zich uit; Nederland draagt over, maar pas vier jaar later.', 'Indonesia declares itself; the Netherlands hands over, but only four years later.')],
+      [L('1945 en 1949', '1945 and 1949'), L('Indonesië: onafhankelijkheid uitgeroepen. Nederland draagt over, maar pas vier jaar later.', 'Indonesia: independence declared. The Netherlands hands over, but only four years later.')],
       [L('1947', '1947'), L('India en Pakistan worden onafhankelijk van Groot-Brittannië.', 'India and Pakistan become independent of Britain.')],
       [L('1960', '1960'), L('In één jaar 17 landen bij de VN, de meeste uit Afrika.', 'In one year 17 countries join the UN, most of them from Africa.')],
       [L('Jong en oud', 'Young and old'), L('De staat is jong, de volken niet: talen en steden zijn vaak veel ouder.', 'The state is young, the peoples are not: languages and cities are often much older.')],
@@ -364,14 +364,13 @@ export default {
         { when: L('november 1932', 'November 1932'), label: L('de nazi’s verliezen stemmen', 'the Nazis lose votes') },
         { when: L('januari 1933', 'January 1933'), label: L('president benoemt Hitler', 'president appoints Hitler'), on: true },
       ],
-      note: L('druk en keuzes, geen vaste afloop', 'choices, no fixed outcome'),
+      note: L('druk en keuzes, geen vaste afloop', 'choices, no fixed ending'),
     },
     parts: [
       [L('Bezuinigen', 'Cuts'), L('Brüning kiest bezuinigen: toen gangbaar, maar de armoede werd er groter door.', 'Brüning chooses cuts: usual at the time, but they made poverty worse.')],
       [L('Verkiezingen', 'Elections'), L('Het noodbesluit weggestemd door het parlement; de president ontbond het en liet stemmen.', 'The decree voted down by parliament; the president dissolved it and called elections.')],
       [L('Verlies', 'Loss'), L('De nazi’s verliezen stemmen: van 37 naar 33 procent, nog wel de grootste.', 'The Nazis lose votes: from 37 to 33 percent, still the largest.')],
       [L('Benoeming', 'Appointment'), L('De president benoemt Hitler, op aandringen van conservatieven die dachten hem te sturen.', 'The president appoints Hitler, urged by conservatives who thought they could steer him.')],
-      [L('Les', 'Lesson'), L('Er waren druk en keuzes, geen vaste afloop.', 'There was pressure and there were choices, no fixed outcome.')],
     ],
     work: L('Een project dat “vanaf het begin kansloos” heet: loop de momenten na waarop iemand ook anders had kunnen kiezen.', 'A project said to be “doomed from the start”: go through the moments when someone could have chosen otherwise.'),
   },

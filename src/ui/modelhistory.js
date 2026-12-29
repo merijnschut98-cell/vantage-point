@@ -20,13 +20,14 @@ export function whbend(m, L) {
   need(rate(1) > rate(0), 'the line has to bend upward');
   const out = [...text(2, 14, `${L(m.y)} ↑`, { width: 280, anchor: 'start', cls: 'mc-m', from: 'top' })];
   out.push(line(8, 278, 292, 278, 'mc-axis'), line(X(m.start), 278, X(m.start), 236, 'mc-dash'));
-  out.push(path(`M${r1(X(m.start))} ${r1(Y(p[0].value) + 12)}Q${r1(X(p[0].year) - 16)} ${r1(Y(p[0].value) + 8)} ${r1(X(p[0].year))} ${r1(Y(p[0].value))}C${r1(X(p[0].year) + 50)} ${r1(Y(p[0].value) - 16)} ${r1(X(p[1].year) - 40)} ${r1(Y(p[1].value) + 18)} ${r1(X(p[1].year))} ${r1(Y(p[1].value))}S${r1(X(p[2].year) - 16)} ${r1(Y(p[2].value) + 30)} ${r1(X(p[2].year))} ${r1(Y(p[2].value))}`, 'mc-curve'));
+  const [a, b, c] = p.map((q) => [X(q.year), Y(q.value)]);
+  out.push(path(`M${r1(X(m.start))} ${r1(a[1] + 12)}Q${r1(a[0] - 18)} ${r1(a[1] + 8)} ${r1(a[0])} ${r1(a[1])}C${r1(a[0] + 50)} ${r1(a[1] - 17)} ${r1(b[0] - 40)} ${r1(b[1] + 18)} ${r1(b[0])} ${r1(b[1])}C${r1(b[0] + 18)} ${r1(b[1] - 14)} ${r1(c[0] - 13)} ${r1(c[1] + 32)} ${r1(c[0])} ${r1(c[1])}`, 'mc-curve'));
   p.forEach((q, i) => {
     const [x, y] = [X(q.year), Y(q.value)];
     out.push(dot(x, y, 5, 'mc-dot-on'), ...text(x - (i === 2 ? 8 : 6), y - 14, L(q.text), { width: 60, anchor: 'end', cls: 'mc-b' }));
     out.push(...text(x, 296, String(q.year), { width: 40, cls: 'mc-s', font: 13 }));
   });
-  out.push(...text(X(m.start), 220, L(m.grows), { width: 100, anchor: 'start', cls: 'mc-s', font: 13 }));
+  out.push(...text(X(m.start) + 5, 252, L(m.grows), { width: 100, anchor: 'start', cls: 'mc-s', font: 13 }));
   out.push(...text(150, 326, L(m.note), { width: 290, cls: 'mc-m mc-s', font: 13 }));
   return [out, 350];
 }
@@ -38,7 +39,7 @@ export function whwait(m, L) {
   const [a, b] = [X(m.low), X(m.high)];
   const out = [rect(a, 34, b - a, 236, 'mc-zone', 0), line(14, 270, 292, 270, 'mc-axis')];
   out.push(path(`M14 228C90 208 190 140 284 56`, 'mc-curve'), arrow(286, 54, 8, -7, 'mc-head', 10));
-  out.push(path(`M14 232H${r1(a)}C${r1(a + 24)} 232 ${r1(b)} 214 ${r1(b + 8)} 204L284 160`, 'mc-arc'), arrow(286, 158, 8, -6, 'mc-head', 10));
+  out.push(path(`M14 232H${r1(a)}C${r1(a + 36)} 232 ${r1(b)} 214 284 160`, 'mc-arc'), arrow(286, 158, 8, -6, 'mc-head', 10));
   out.push(...text(14, 100, L(m.output), { width: 130, anchor: 'start', cls: 'mc-b' }));
   out.push(...text(14, 254, L(m.wage), { width: 120, anchor: 'start', cls: 'mc-b' }));
   out.push(...text((a + b) / 2, 22, L(m.rise), { width: 150, cls: 'mc-b' }));
@@ -55,7 +56,7 @@ export function whpoints(m, L) {
   pts.forEach((p) => out.push(dot(p[0], p[1], 7, 'mc-dot-on')));
   out.push(dot(24, 20, 7, 'mc-dot-on'), ...text(38, 20, L(m.point), { width: 110, anchor: 'start', cls: 'mc-b' }));
   out.push(line(152, 20, 180, 20, 'mc-dash'), ...text(188, 20, L(m.between), { width: 110, anchor: 'start', cls: 'mc-b' }));
-  out.push(...text(146, 98, L(m.ask), { width: 130, cls: 'mc-m' }), line(146, 122, 146, 160, 'mc-thin'), arrow(146, 168, 0, 1, 'mc-head-m'));
+  out.push(...text(100, 90, L(m.ask), { width: 130, cls: 'mc-m' }));
   m.questions.forEach((q, i) => out.push(rect(2 + i * 101, 256, 94, 58, 'mc-node'), ...text(49 + i * 101, 285, L(q), { width: 88, cls: 'mc-b' })));
   return [out, 318];
 }
