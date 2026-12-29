@@ -1,5 +1,5 @@
 // The quiet line of a lesson that grew, on the screens: the lesson's first card and the module's lesson list.
-import { test } from 'node:test';
+import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import { installFakeDom } from './fixtures/fakedom.js';
 import { defaultState } from '../src/core/storage.js';
@@ -32,7 +32,9 @@ const fakeApp = (state, module = mod) => ({
   setState(s) { this.state = s; },
   openModule: () => Promise.resolve(module), openModuleTerms: () => Promise.resolve(module),
 });
-const open = async (state) => { const app = fakeApp(state); const root = document.createElement('div'); renderLesson(app, params, root); await tick(); return { app, root }; };
+const stops = [];
+afterEach(() => { while (stops.length) stops.pop()(); });
+const open = async (state, module) => { const app = fakeApp(state, module); const root = document.createElement('div'); stops.push(renderLesson(app, params, root)); await tick(); return { app, root }; };
 const line = (root) => root.querySelector('.lesson-grown')?.textContent ?? null;
 
 test('grown ui: the words, one and more, in both languages', () => {
@@ -44,16 +46,26 @@ test('grown ui: the words, one and more, in both languages', () => {
   assert.equal(translator('en')('grownNew', 2), '2 new questions');
 });
 
-test('grown ui: the first card says it, the next one does not', async () => {
+test('grown ui: the trail says it, the cards do not', async () => {
   const { root } = await open(passed(2));
   assert.equal(line(root), LINE(2));
-  assert.ok(root.querySelector('.pre-card'));
-  root.querySelector('.opt').click();
-  await tick();
-  assert.equal(line(root), LINE(2), 'the guess is still the first card');
-  [...root.querySelectorAll('.btn-primary')].at(-1).click();
-  await tick();
+  root.querySelector('.trail-go').click();
+  assert.ok(root.querySelector('.reel-card'));
   assert.equal(line(root), null);
+});
+
+test('grown ui: a lesson without micro lessons has no trail: its first card says it, the next one does not', async () => {
+  const { parts, ...rest } = lesson; // the same texts and questions, in one stretch
+  const { root } = await open(passed(2), { ...mod, lessons: [rest] });
+  const top = () => root.querySelector('.deck-top');
+  assert.ok(top().classList.contains('pre-card'));
+  assert.equal(line(top()), LINE(2));
+  top().querySelector('.opt').click();
+  assert.equal(line(top()), LINE(2), 'the guess is still the first card');
+  document.dispatchEvent('keydown', { key: 'ArrowRight' });
+  assert.ok(top().classList.contains('teach-card'));
+  assert.equal(line(top()), null);
+  assert.equal(root.querySelectorAll('.lesson-grown').length, 1);
 });
 
 test('grown ui: no line for a lesson passed with every question, or not passed', async () => {

@@ -123,6 +123,12 @@ De `why`- en `simpler`-teksten en de beelden daarin, de verzonnen voorbeelden (d
 3. backslide: "Scene - world.power.backslide. Landscape 3:2. A wide stone courthouse stair in winter light with one lamp still burning beside the door, thin snow on the steps. The top third is calm, pale sky. Opaque gouache on warm paper, a muted palette of slate, blue-grey and warm amber. No people, no flags, no recognisable landmark, no legible text, no signature, no frame."
 4. polls: "Scene - world.power.polls. Landscape 3:2. A kitchen table with a folded newspaper, a pencil and two coffee cups, a paper napkin with two overlapping soft bands drawn on it, morning light from the left. The top third is calm. Opaque gouache on warm paper, a muted palette of warm brown, cream and slate. No people, no legible text or numbers, no signature, no frame."
 
+## Na de koude lezing (29 december 2026)
+
+De vragen die de lezer met S merkte en de opties die hij op formulering raadde zijn herschreven (nl en en). In het Engels is “premier” nu “prime minister”, “band” nu “range” en “margin of uncertainty” nu “margin of error”, ook op de kaarten. Nog niet opnieuw koud gelezen of geraden.
+
+Tweede ronde (29 december 2026): een tweede lezer raadde nog uit de vorm van de opties. De genoemde vragen zijn herschreven, met foute opties die even precies en lang zijn als het antwoord. Een verse lezer heeft die nieuwe opties nog niet geraden.
+
 ## Controles
 
 Scratchscript met een verzonnen index voor dit onderwerp (29 december 2026):

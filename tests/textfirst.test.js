@@ -5,7 +5,10 @@
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
-import { lessonPhases, filmIsMain } from '../src/core/course.js';
+import { filmIsMain } from '../src/core/course.js';
+import { reelCards } from '../src/core/reel.js';
+
+const kinds = (lesson) => reelCards({ title: 'T', ...lesson }, { filmMain: filmIsMain(lesson) }).map((c) => c.kind);
 import { TEXT_FIRST_FILMS } from '../src/content/courses/films/textfirst.js';
 
 test('a text-first film keeps the reading as the main path', (t) => {
@@ -13,14 +16,14 @@ test('a text-first film keeps the reading as the main path', (t) => {
   if (!id) return t.skip('the list is empty: every remaining lesson film is the main step');
   const lesson = { pre: [{}], teach: ['a'], film: id, example: { kind: 'worked', text: 'x' } };
   assert.equal(filmIsMain(lesson), false);
-  assert.deepEqual(lessonPhases(lesson), ['pre', 'teach', 'example', 'quiz']);
-  assert.deepEqual(lessonPhases({ ...lesson, film: `${id}#2` }), ['pre', 'teach', 'example', 'quiz']);
+  assert.deepEqual(kinds(lesson), ['pre', 'teach', 'example', 'quiz', 'done']);
+  assert.deepEqual(kinds({ ...lesson, film: `${id}#2` }), ['pre', 'teach', 'example', 'quiz', 'done']);
 });
 
 test('any other film stays the main step', () => {
   const lesson = { teach: ['a'], film: 'eng.machining.turning' };
   assert.equal(filmIsMain(lesson), true);
-  assert.deepEqual(lessonPhases(lesson), ['film', 'quiz']);
+  assert.deepEqual(kinds(lesson), ['film', 'quiz', 'done']);
   assert.equal(filmIsMain({ teach: ['a'] }), false);
 });
 

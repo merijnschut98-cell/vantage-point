@@ -14,7 +14,7 @@ import { seededRng } from '../src/core/lesson.js';
 
 installFakeDom();
 const { renderTest, testResultCard } = await import('../src/ui/practicetest.js');
-const { renderQuiz } = await import('../src/ui/quiz.js');
+const { renderQuiz } = await import('./fixtures/oldquiz.js');
 let still = true; // less motion: no timers between the cards
 window.matchMedia = (q) => ({ matches: still && /reduce/.test(q) });
 
