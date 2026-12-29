@@ -330,10 +330,7 @@ export default {
       },
       sayIt: 'What does the work the machine takes over cost, and who notices the gain when?',
       terms: [
-        { term: 'Pays', def: 'Brings in more than it costs.' },
-        { term: 'Split job', def: 'A small piece of the work done again and again by the same person.' },
         { term: 'Kinderwetje', def: 'The Dutch law of 1874 that banned factory work under twelve.' },
-        { term: 'Compulsory schooling', def: 'The duty to send children to school, in the Netherlands since 1901.' },
         { term: 'Trade union', def: 'An association of workers that bargains together.' },
       ],
     },
@@ -525,8 +522,6 @@ export default {
       terms: [
         { term: 'Gap', def: 'The large difference in income between parts of the world that grew.' },
         { term: 'Enlightenment', def: 'The time just before the industrial revolution when thinkers in Europe put their trust in reason and research.' },
-        { term: 'Colony', def: 'A territory governed by another country.' },
-        { term: 'Domination', def: 'That another country decides on government and trade.' },
       ],
     },
     {
@@ -715,8 +710,6 @@ export default {
       },
       sayIt: 'Which count do you mean: one year, added up or per person?',
       terms: [
-        { term: 'Cumulative emissions', def: 'Everything emitted since a starting date, added up.' },
-        { term: 'Per person', def: 'A country’s total divided by the number of inhabitants.' },
         { term: 'Terawatt-hour', def: 'A billion kilowatt-hours.' },
         { term: 'Transition', def: 'The change from one kind of energy to another.' },
       ],
@@ -1079,7 +1072,6 @@ export default {
       sayIt: 'Over for whom, and what really changed?',
       terms: [
         { term: 'Cultivation System', def: 'Compulsory growing of products for the Dutch government on Java, from 1830.' },
-        { term: 'State supervision', def: 'The ten years after 1863 in which people who were freed in Suriname had to go on working.' },
         { term: 'Sovereignty', def: 'The right of a state to decide for itself.' },
         { term: 'Bersiap', def: 'Dutch name for the violent months after the Japanese surrender in 1945.' },
       ],
@@ -1274,9 +1266,7 @@ export default {
       },
       sayIt: 'Five percent of what, when, and what does it leave out?',
       terms: [
-        { term: 'Structural violence', def: 'Violence that happens often and fits the way of working.' },
         { term: 'Republic', def: 'The Netherlands from the sixteenth to the late eighteenth century; Holland was its richest province.' },
-        { term: 'Reparation payment', def: 'Money meant to help make up for damage from the past.' },
         { term: 'Government in exile', def: 'A group that says it governs a country but is not there itself.' },
       ],
     },
@@ -1476,10 +1466,8 @@ export default {
       },
       sayIt: 'Does that hold elsewhere, what else explains it, and who wrote it down?',
       terms: [
-        { term: 'Institutions', def: 'The rules and bodies of a country, such as laws and courts.' },
-        { term: 'Correlation', def: 'Two things that occur together, without it being settled that one causes the other.' },
         { term: 'Neo-colonialism', def: 'Outside influence on a country that is independent on paper.' },
-        { term: 'Partition of British India', def: 'The split in 1947 into India and Pakistan, with millions of refugees.' },
+        { term: 'Partition', def: 'The split in 1947 into India and Pakistan, with millions of refugees.' },
       ],
     },
     {
@@ -1648,9 +1636,7 @@ export default {
       sayIt: 'Which war do you mean, the first or the second?',
       terms: [
         { term: 'Neutral', def: 'Taking no side and not fighting.' },
-        { term: 'Occupation', def: 'Another country rules your country with its army.' },
         { term: 'Holocaust', def: 'The systematic murder of six million European Jews by Nazi Germany and its helpers.' },
-        { term: 'Surrender', def: 'Giving up.' },
       ],
     },
     {
@@ -2015,7 +2001,6 @@ export default {
         { term: 'Deportation', def: 'Taking people away by force.' },
         { term: 'Responsibility', def: 'That something happened partly through your choices.' },
         { term: 'Pretext', def: 'A reason you give when you really want something else.' },
-        { term: 'Going into hiding', def: 'Concealing yourself so as not to be seized.' },
       ],
     },
     {

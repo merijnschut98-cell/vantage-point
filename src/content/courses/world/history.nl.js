@@ -332,10 +332,7 @@ export default {
       },
       sayIt: 'Wat kost het werk dat de machine overneemt, en wie merkt de winst wanneer?',
       terms: [
-        { term: 'Loont', def: 'Levert meer op dan het kost.' },
-        { term: 'Deeltaak', def: 'Een klein stuk van het werk dat steeds dezelfde persoon doet.' },
         { term: 'Kinderwetje', def: 'De wet van 1874 die fabriekswerk onder de twaalf verbood.' },
-        { term: 'Leerplicht', def: 'De plicht om kinderen naar school te laten gaan, sinds 1901.' },
         { term: 'Vakbond', def: 'Een vereniging van werkenden die samen onderhandelt.' },
       ],
     },
@@ -526,8 +523,6 @@ export default {
       terms: [
         { term: 'Kloof', def: 'Het grote verschil in inkomen tussen werelddelen dat ontstond.' },
         { term: 'Verlichting', def: 'De tijd vlak voor de industriële revolutie waarin denkers in Europa vertrouwden op rede en onderzoek.' },
-        { term: 'Kolonie', def: 'Een gebied dat door een ander land wordt bestuurd.' },
-        { term: 'Overheersing', def: 'Dat een ander land beslist over bestuur en handel.' },
       ],
     },
     {
@@ -718,8 +713,6 @@ export default {
       },
       sayIt: 'Welke telling bedoel je: één jaar, opgeteld of per persoon?',
       terms: [
-        { term: 'Cumulatieve uitstoot', def: 'Alles wat vanaf een begindatum is uitgestoten, opgeteld.' },
-        { term: 'Per persoon', def: 'Het totaal van een land gedeeld door het aantal inwoners.' },
         { term: 'Terawattuur', def: 'Een miljard kilowattuur.' },
         { term: 'Transitie', def: 'De overgang van de ene soort energie naar een andere.' },
       ],
@@ -1082,7 +1075,6 @@ export default {
       sayIt: 'Voor wie was het voorbij, en wat veranderde er echt?',
       terms: [
         { term: 'Cultuurstelsel', def: 'Verplichte teelt van producten voor de Nederlandse overheid op Java, vanaf 1830.' },
-        { term: 'Staatstoezicht', def: 'De tien jaar na 1863 waarin vrijgemaakten in Suriname verplicht moesten werken.' },
         { term: 'Soevereiniteit', def: 'Het recht van een staat om zelf te beslissen.' },
         { term: 'Bersiap', def: 'Nederlandse naam voor de gewelddadige maanden na de Japanse overgave in 1945.' },
       ],
@@ -1277,9 +1269,7 @@ export default {
       },
       sayIt: 'Vijf procent waarvan, wanneer, en wat telt het niet mee?',
       terms: [
-        { term: 'Structureel geweld', def: 'Geweld dat vaak voorkomt en past in de manier van werken.' },
         { term: 'Republiek', def: 'Nederland van de zestiende tot eind achttiende eeuw; Holland was de rijkste provincie.' },
-        { term: 'Herstelbetaling', def: 'Geld dat schade uit het verleden moet helpen goedmaken.' },
         { term: 'Regering in ballingschap', def: 'Een groep die zegt een land te besturen, maar er zelf niet zit.' },
       ],
     },
@@ -1478,10 +1468,8 @@ export default {
       },
       sayIt: 'Geldt dat ook elders, wat verklaart het nog meer, en wie schreef het op?',
       terms: [
-        { term: 'Instituties', def: 'De regels en instellingen van een land, zoals wetten en rechtbanken.' },
-        { term: 'Correlatie', def: 'Twee dingen die samen voorkomen, zonder dat vaststaat dat het een het ander veroorzaakt.' },
         { term: 'Neokolonialisme', def: 'Invloed van buiten op een land dat op papier onafhankelijk is.' },
-        { term: 'Deling van Brits-Indië', def: 'De splitsing in 1947 in India en Pakistan, met miljoenen vluchtelingen.' },
+        { term: 'Deling', def: 'De splitsing in 1947 in India en Pakistan, met miljoenen vluchtelingen.' },
       ],
     },
     {
@@ -1650,9 +1638,7 @@ export default {
       sayIt: 'Welke oorlog bedoel je, de eerste of de tweede?',
       terms: [
         { term: 'Neutraal', def: 'Geen kant kiezen en niet meevechten.' },
-        { term: 'Bezetting', def: 'Een ander land heeft de baas over je land met zijn leger.' },
         { term: 'Holocaust', def: 'De systematische moord op zes miljoen Europese Joden door nazi-Duitsland en zijn helpers.' },
-        { term: 'Capituleren', def: 'Zich overgeven.' },
       ],
     },
     {
@@ -2015,7 +2001,6 @@ export default {
         { term: 'Deportatie', def: 'Mensen met geweld wegvoeren.' },
         { term: 'Verantwoordelijkheid', def: 'Dat iets mede door jouw keuzes is gebeurd.' },
         { term: 'Voorwendsel', def: 'Een reden die je noemt terwijl je eigenlijk iets anders wilt.' },
-        { term: 'Onderduiken', def: 'Je verstoppen om niet te worden opgepakt.' },
       ],
     },
     {
