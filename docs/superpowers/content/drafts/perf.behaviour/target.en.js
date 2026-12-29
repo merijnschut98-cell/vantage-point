@@ -102,7 +102,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each new number to the work that will most quickly get less time because of it.',
+          q: 'A company is going to count three things that were not counted before. Match each count to the work that will probably get less time because of it.',
           kind: 'match',
           pairs: [
             ['Phone calls per hour', 'Patiently drawing a customer out'],
@@ -291,14 +291,14 @@ export default {
           why: 'The peak is a clue, not yet proof of fiddling. First you hear how the time comes about.',
         },
         {
-          q: 'Match each goal to the second number that shows its side effect.',
+          q: 'A second number shows whether people reach the first one at the cost of something else. Which second number goes with which goal?',
           kind: 'match',
           pairs: [
             ['Repair faults fast', 'How often the fault returns'],
-            ['Low purchase price', 'Stoppages due to that supplier'],
+            ['Buying cheaply', 'Stoppages due to poorly delivered material'],
             ['Many orders per hour', 'Share of orders delivered wrongly'],
           ],
-          why: 'Each second number looks at the easiest way to hit the first one.',
+          why: 'Each second number looks at the easiest way to hit the first one without the work getting better.',
         },
       ],
       situation: {
@@ -424,10 +424,10 @@ export default {
       said: 'What you hear in projects: “Since the bonus came in, our safety numbers have never been better. Strange, the floor doesn’t feel any safer.”',
       recall: [
         {
-          q: 'A police team is judged on its number of fines. Goodhart already said: then that number says less about how safe the area is. Campbell added a second kind of damage. Which one?',
+          q: 'A police team is judged on its number of fines. That number then soon says less about how safe the area is. Something worse can happen too. What?',
           options: ['It takes too much time to count the fines', 'The numbers of two teams cannot be compared', 'The best officers move on to another team', 'The police work itself gets worse because of it'],
           answer: 'The police work itself gets worse because of it',
-          why: 'Officers then stand where fines are easy to write, and a burglary has to wait. Then it is not just the number that is less true: the police work itself gets worse. That is worse than a number that says nothing, because the area suffers.',
+          why: 'Officers then stand where fines are easy to write, and a burglary has to wait. Then the police work itself gets worse, and the area suffers for it. The social scientist Campbell described this second kind of damage.',
         },
         {
           q: 'A plant reported 120 near misses last year and 40 this year, with the same people and hours. By what percentage did the number of reports fall? Round to one decimal place.',
@@ -473,9 +473,9 @@ export default {
           why: 'Being honest is good, but an appraisal makes the logging suspect. You then lose the minutes you needed for learning.',
         },
         {
-          q: 'A company wants teams to report faults they find themselves. Put the steps in a logical order.',
+          q: 'A company wants teams to report the faults they find themselves, and is going to count those reports. Put the steps in a logical order.',
           kind: 'order',
-          items: ['Agree with management that it stays out of rewards', 'Tell the teams out loud what the number is for', 'Thank them for the first reports and act on them', 'Check after a few weeks whether teams keep reporting'],
+          items: ['Agree with management that the count stays out of rewards', 'Then tell the teams out loud that the counting is only for learning', 'Thank them for the reports that then come in and act on them', 'Check after a few weeks whether the teams keep reporting then'],
           why: 'First make sure your promise holds, then say it, then keep it, and only then can you see whether it works.',
         },
       ],
@@ -616,13 +616,13 @@ export default {
       said: 'What you hear in projects: “Before we put this up: how would you get it green if it wasn’t working out?”',
       recall: [
         {
-          q: 'In your talk a planner says: “Then I just move the promised date a week later.” The team leader wants to tell him off. What do you do?',
+          q: 'Before a trial starts, you ask planners how they could get round the new number, orders ready on the promised day. One says: “Then I just move that date a week later.” The team leader wants to tell him off. What do you do?',
           options: ['Explain to him that this is not allowed and that the system will record it', 'Drop the number, since it is clearly far too easy to get round it', 'Write the answer down and keep track of date changes in the trial', 'Ask the team leader to collect the answers himself from now on, with names'],
           answer: 'Write the answer down and keep track of date changes in the trial',
-          why: 'This is the answer you asked for. Tell him off and nobody names the next back door.',
+          why: 'This is the answer you asked for. Tell him off and nobody will say again how the number can be got round.',
         },
         {
-          q: 'The technicians name as a back door that a job is reported ready when half done. Which check shows that soonest?',
+          q: 'Technicians are about to get a number for how many jobs they report ready. They tell you how to get round it: report a half finished job as ready anyway. Which check shows that soonest?',
           options: ['Checking a few orders reported ready on the floor every week', 'Comparing the monthly total of orders reported ready with last year', 'Having the crew itself report when an order is not finished yet', 'Setting the target for orders reported ready a good deal lower'],
           answer: 'Checking a few orders reported ready on the floor every week',
           why: 'Half work called ready cannot be seen in the system. Looking on the floor shows it; totals and self-reports do not.',
@@ -643,7 +643,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'On the end date the number has risen, but the count of moved dates has doubled. What is the best proposal?',
+          q: 'A crew tried a new number for six weeks, orders ready on the promised day. The number rose, but that date was moved twice as often as before. The trial has now ended. What is the best proposal?',
           options: ['Roll it out to the other crews, as the number is up as intended', 'Roll it out to the other crews and deal with the moved dates separately later', 'Adjust and run one more trial, with the moving sorted out first', 'Drop the numbers in planning, since people get round them anyway'],
           answer: 'Adjust and run one more trial, with the moving sorted out first',
           close: 'Roll it out to the other crews and deal with the moved dates separately later',
@@ -652,27 +652,27 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each back door to what you put beside it.',
+          q: 'For three new numbers you already know how people can get round them. Match each trick to the check that shows it.',
           kind: 'match',
           pairs: [
             ['Moving a date later', 'Number of moved dates'],
             ['Reporting half work ready', 'Spot check on the floor'],
             ['Splitting one large order', 'Counting the order lines'],
           ],
-          why: 'Each check looks at exactly the way out you expect.',
+          why: 'Each check looks at exactly the trick you expect.',
         },
         {
-          q: 'What has to be settled about a stop rule for you to be able to use it? Choose all that apply.',
+          q: 'You are trying out a new number and agree a stop rule, to stop early if it goes wrong. What has to be settled for you to be able to use that rule? Select all that apply.',
           kind: 'all',
           options: ['Who takes the decision', 'At which observation you stop', 'An appeal to record the number honestly', 'A higher number for the weeks after', 'That everyone knows it beforehand'],
           answers: ['Who takes the decision', 'At which observation you stop', 'That everyone knows it beforehand'],
           why: 'Without an observation, a decider and prior knowledge, stopping becomes an argument afterwards. An appeal or a higher number decides nothing.',
         },
         {
-          q: 'You find figures that do not add up, and there is no sign of fraud or danger. Put the steps in order.',
+          q: 'You find figures that do not add up. Nothing points to fraud or danger. Put the steps in the right order.',
           kind: 'order',
-          items: ['Check whether it is a mistake', 'Ask the person who recorded it what happened', 'Inform the owner of the number', 'Agree what changes in the measure'],
-          why: 'First rule out that it is harmless, then listen, then tell whoever owns the number, and only then repair the cause.',
+          items: ['First check whether another definition or a double count explains it', 'If it is no mistake, ask whoever filled it in what happened', 'Tell the owner of the number what you heard from that person', 'Agree with that owner what changes about the number'],
+          why: 'First rule out that it is harmless, then hear whoever filled it in, then go to the owner of the number, and only then change it.',
         },
       ],
       situation: {

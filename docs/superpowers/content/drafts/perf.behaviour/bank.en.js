@@ -196,7 +196,7 @@ export default {
       ],
       answer: 'On an independent test pupils now score lower than they used to',
       close: 'Teachers say they give less time to topics outside the exam',
-      why: 'Campbell predicts that the work itself gets distorted too. Lower scores on an independent test show that pupils learned less while the number rose. What teachers say points the same way, but does not yet show what it does to pupils.'
+      why: 'Lower scores on an independent test show that pupils learned less while the number rose: the work itself got distorted. What teachers say points the same way, but does not yet show what it does to pupils.'
     },
     {
       id: 'b12',
@@ -240,7 +240,7 @@ export default {
         lesson: 'perf.behaviour.redesign',
         quote: 'Make it something you can observe, known beforehand'
       },
-      q: 'A linen rental firm is going to trial counting folded sets per hour, per crew. The fear is that stains get missed. Which stop rule can you best use?',
+      q: 'A linen rental firm is going to trial counting folded sets per hour, per crew. The fear is that stains get missed. You agree beforehand when the trial stops early. Which agreement is best?',
       options: [
         'If the team leader thinks too many stains are missed, he stops the trial',
         'If sets per hour have not risen after two weeks, the team leader stops the trial',
@@ -261,13 +261,13 @@ export default {
       kind: 'order',
       q: 'A cheese maker wants cheeses turned per hour on the board. You may guide the introduction. Put the steps in order.',
       items: [
-        'Ask the cheese makers how the number could be got round',
-        'Choose what to set against the worst ways round',
-        'Put the plan on one page and let the crew argue back',
+        'Ask the cheese makers which tricks could reach the number',
+        'Choose which check to set against the worst tricks',
+        'Put number and check on one page and let the crew argue back',
         'Run the trial with one crew up to the end date',
-        'Choose together: keep, change or stop'
+        'After the trial, choose together: keep, change or stop'
       ],
-      why: 'The ways round decide what you put beside the number. That goes on the page, which the crew can challenge before the start. Only after the trial is there something to choose.'
+      why: 'The tricks decide which check you put beside the number. It goes on the page, which the crew can challenge before the start. Only after the trial is there something to choose.'
     },
     {
       id: 'b15',
@@ -295,7 +295,7 @@ export default {
         lesson: 'perf.behaviour.fine',
         quote: 'About half of that came from more able people joining and staying.'
       },
-      q: 'A client read about the windscreen company: “Piece rate gave 44% more. So my present crew will soon do 44% more.” What do you say?',
+      q: 'At a windscreen company, paying per windscreen placed gave 44% more work per fitter. A client reads that and says: “So my present crew will soon do 44% more.” What do you say?',
       options: [
         '“Don’t count on it: about half came from a change in who worked.”',
         '“That holds, as long as you pick work that is easy to count.”',
@@ -313,7 +313,7 @@ export default {
         lesson: 'perf.behaviour.fine',
         quote: 'whoever fitted a windscreen badly had to redo it in his own time'
       },
-      q: 'A builder wants to pay carpenters per door fitted. He points to the success at the windscreen company. Which question helps most to see whether that applies here?',
+      q: 'A windscreen company started paying per windscreen, and more work got done. So a builder wants to pay his carpenters per door fitted. Which question helps most to see whether that can work here too?',
       options: [
         'Who redoes a crooked door, and in whose time is that done?',
         'Do the carpenters think the sum per door is high enough?',
@@ -364,14 +364,14 @@ export default {
         lesson: 'perf.behaviour.bonusread',
         quote: 'This follows from the rule itself. What people really do, you have to check on the floor.'
       },
-      q: 'You predicted that a brewery crew just under the limit would push awkward kegs into next month. The manager says: “So they already do. I’ll have it out with them.” What do you say?',
+      q: 'A brewery crew gets a bonus for enough kegs per month. You predict they will push awkward kegs into next month when just under the limit. The manager says: “So they already do. I’ll have it out with them.” What do you say?',
       options: [
-        '“It is a hunch from the rule. Let’s go and look first.”',
+        '“It is a hunch based on the scheme. Let’s go and look first.”',
         '“Do it quickly, then it stops before the month is over.”',
-        '“It is a hunch from the rule. Change the limit right away.”',
+        '“It is a hunch based on the scheme. Change the limit right away.”',
         '“Wait until the quarter ends and you’ll see it in the figures.”'
       ],
-      answer: '“It is a hunch from the rule. Let’s go and look first.”',
+      answer: '“It is a hunch based on the scheme. Let’s go and look first.”',
       why: 'Your prediction comes from the scheme, not from the floor. Confronting someone about something you have not seen is unfair. First you look at what really happens.'
     },
     {
@@ -400,15 +400,15 @@ export default {
         lesson: 'perf.behaviour.recognise',
         quote: 'A reward mostly predicts how much someone does.'
       },
-      q: 'A clinic wants to pay cleaners per room cleaned, to get fewer infections. What does the pattern from the research predict?',
+      q: 'A clinic wants to start paying cleaners per room cleaned, to get fewer infections. What can you expect, based on research into rewards?',
       options: [
         'It drives cleaner rooms, as money makes people more careful',
         'It does little, as enjoyment of work weighs most in cleaning',
         'It mostly drives more rooms, not by itself cleaner rooms',
-        'It lowers quality, as money and enjoyment must clash'
+        'It lowers quality, as being paid makes the work less fun'
       ],
       answer: 'It mostly drives more rooms, not by itself cleaner rooms',
-      why: 'In the overview of studies a reward mostly predicts how much someone does. The clinic wants quality, and that does not follow. Nor does it say that money and enjoyment have to clash.'
+      why: 'Many studies together show that a reward mostly predicts how much someone does. The clinic wants quality, and that does not follow. Nor does it say that money and enjoyment have to clash.'
     },
     {
       id: 'b23',
@@ -482,7 +482,7 @@ export default {
         '“That says what is common, not what holds him back. Ask him.”'
       ],
       answer: '“That says what is common, not what holds him back. Ask him.”',
-      why: 'It was a small interview study: it says what was named often there, not what holds this welder back. He may also have given up, want to spare someone, or want to put it right himself first.'
+      why: 'That research was a small set of interviews: it says what was named often there, not what holds this welder back. He may also have given up, want to spare someone, or want to put it right himself first.'
     },
     {
       id: 'b27',
@@ -554,7 +554,7 @@ export default {
         lesson: 'perf.behaviour.askred',
         quote: 'When someone asked about something rare, the asker was liked less.'
       },
-      q: 'At a meat processor a colleague wants to open with: “Do you ever fill in the temperature list afterwards?” He says: “Assume a problem, right?” What do you advise?',
+      q: 'You are helping a meat processor with its temperature lists. A colleague wants to open with: “Do you ever fill in the temperature list afterwards?” He says: “That assumes a problem, which works, right?” What do you advise?',
       options: [
         'Keep the question, as a sharper one gets a more honest answer',
         'Better ask whether he thinks the list is being filled in well',
@@ -652,7 +652,7 @@ export default {
         lesson: 'perf.behaviour.blame',
         quote: 'start with one team and a leader who says beforehand what happens at red'
       },
-      q: 'At a firm that punishes red, a team leader wants to start with one crew: the reason next to each missed day, who helps, and a look back after six weeks. What is mainly missing?',
+      q: 'At a firm where red figures are punished, a team leader still wants to start a daily board with one crew. Each missed day gets the reason and who helps, and after six weeks they look back. What is mainly missing?',
       options: [
         'That a missed day is traced right down to its cause',
         'That he says first that nobody is taken to task in the group',
@@ -670,15 +670,15 @@ export default {
         lesson: 'perf.behaviour.blame',
         quote: 'with no chart with limits, or fewer than about ten points in it, it is too early to tell'
       },
-      q: 'A packing crew’s weekly figure is red. It is usually good enough, there is no action line and there are seven weeks of points. The boss wants a cause from each shift leader. What do you advise?',
+      q: 'A packing crew’s weekly figure is red. It is usually good enough. Only seven weeks have been measured and nobody has agreed at which level someone must act. The boss wants a cause from each shift leader. What do you advise?',
       options: [
         'Let the shift leaders find the cause, so they learn from the red',
         'Start an improvement project, as red calls for a lasting fix',
-        'Note the week and seek no cause yet; there are too few points',
+        'Note the week and seek no cause yet; too little has been measured',
         'Turn the week green with a note, so that calm is kept'
       ],
-      answer: 'Note the week and seek no cause yet; there are too few points',
-      why: 'With seven points you cannot say whether this is more than ordinary variation, and the level is good enough. Demanding a cause turns it into an interrogation; colouring red green hides it.'
+      answer: 'Note the week and seek no cause yet; too little has been measured',
+      why: 'With seven weeks you cannot say whether this is more than ordinary variation, and the level is good enough. Demanding a cause turns it into an interrogation; colouring red green hides it.'
     },
   ],
 };

@@ -86,7 +86,7 @@ export default {
           why: 'The study is real but narrow. A questionnaire did not find the effect; that does not disprove it, nor does it prove the reverse.',
         },
         {
-          q: 'More parents came late after the fine. Which explanation do the researchers give for that?',
+          q: 'For a study, a day care centre started charging a small fine to parents who picked up their child late. After that, more parents came late. What was a possible reason, according to the researchers?',
           options: [
             'Coming late now looked like something you could simply buy',
             'The parents were angry and wanted to get back at the centre',
@@ -97,7 +97,7 @@ export default {
           why: 'The fine turned an unkind habit into a service with a price. This is one of their two explanations; neither was proven separately.',
         },
         {
-          q: 'A client wants to pay fitters for each windscreen placed. What may you take from the research?',
+          q: 'A client wants to pay his fitters for each windscreen placed instead of by the hour. What may he expect from that, according to research at a windscreen company?',
           options: [
             'In the end it brings nothing, because people get used to it',
             'Quality goes up because people earn more money from it',
@@ -105,7 +105,7 @@ export default {
             'It works mainly in teams that already work well together',
           ],
           answer: 'More work can come out of it if the work is easy to count',
-          why: 'The study was about how much work got done, on work that is easy to count. It does not follow that earning more raises quality, that people get used to it, or that teamwork is what matters.',
+          why: 'At an American windscreen company output rose by 44 percent, partly because other people came in. Windscreens are easy to count, and a fitter redid a mistake in his own time. It does not follow that earning more raises quality.',
         },
         {
           kind: 'all',
@@ -130,7 +130,7 @@ export default {
             ['A sum for each windscreen fitted', 'Is this work easy to count?'],
             ['A fine that may be dropped again later', 'Does the behaviour then go back?'],
           ],
-          why: 'With timesheets something may already work that a fine removes. Pay per piece needs countable work. And at the day care the behaviour did not go back.',
+          why: 'With a fine on timesheets, the uneasy feeling that works now may vanish. Pay per piece needs work that is easy to count. And at a day care centre parents kept coming late after the fine was dropped again.',
         },
         {
           kind: 'best',
@@ -143,7 +143,7 @@ export default {
           ],
           answer: '“Hold on: first ask why they are late, then choose.”',
           close: '“Bring it in for a month, then we will see whether it helps.”',
-          why: 'A month’s trial sounds careful, but at the day care the behaviour stayed high after the fine. Asking for the cause first costs little.',
+          why: 'Trying it for a month sounds careful, but at a day care centre parents kept coming late even after the fine was gone. Asking for the cause first costs little.',
         },
       ],
       situation: {
@@ -254,10 +254,10 @@ export default {
       recall: [
         {
           kind: 'all',
-          q: 'A manager puts a bonus scheme on the table. Which questions belong to the five? Choose all the right answers.',
+          q: 'A manager shows you his bonus scheme. You want to know what it does to how people behave. Which questions help with that? Select all that apply.',
           options: ['What does the scheme pay for?', 'Over which period is it measured?', 'What wage does the fitter get now?', 'What is not in the scheme?', 'Who once came up with the scheme?'],
           answers: ['What does the scheme pay for?', 'Over which period is it measured?', 'What is not in the scheme?'],
-          why: 'The questions are about what the scheme does to behaviour. The current wage and the author say nothing about that.',
+          why: 'Look at what it pays for, from which limit, over which period, whether people can influence it and what is left out. The current wage and the author say nothing about behaviour.',
         },
         {
           q: 'A crew gets the whole sum at 95 percent and nothing below it. Halfway it stands at 78. What is likely?',
@@ -282,7 +282,7 @@ export default {
           why: 'If the result comes from outside, the bonus steers no behaviour. A higher sum or more frequent measuring does not change that.',
         },
         {
-          q: 'It is the last week of the quarter and the crew is just under the limit. Which question do you ask?',
+          q: 'A crew gets a bonus if enough orders leave on time this quarter. It is the last week and they are just under that limit. You want to know what the bonus does to their work. What do you ask?',
           options: [
             '“How many orders still have to leave on time this week?”',
             '“Who can lend a hand this week, so that the crew still reaches the limit?”',
@@ -294,20 +294,20 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each piece of a scheme to the question it answers.',
+          q: 'A warehouse crew gets a bonus for orders that leave on time. Match each fact to the question about the scheme that it answers.',
           pairs: [
-            ['Money only from 96 percent', 'From which limit?'],
-            ['Measured over three months', 'Over which period?'],
-            ['Wrong orders are not counted', 'What is not in it?'],
-            ['Supply comes from a supplier', 'Can they do anything about it?'],
+            ['Money only from 96 percent on time', 'From which limit?'],
+            ['The result is measured over three months', 'Over which period?'],
+            ['Mistakes in the order are not counted', 'What is not in it?'],
+            ['The parts come from a supplier who is sometimes late', 'Can the people do anything about it themselves?'],
           ],
-          why: 'Limit, period, what is missing and influence. The first question, what is paid for, is not among these.',
+          why: 'Limit, period, what is missing and influence. Add the question what is paid for, and you see what the scheme probably does to behaviour.',
         },
       ],
       practice: [
         {
           kind: 'best',
-          q: 'Your page is done. The manager asks: “Should the scheme go ahead or not?” What is the best answer?',
+          q: 'As a consultant you have looked at a bonus scheme for a manager, on one page. Now he asks: “Should the scheme go ahead or not?” What is the best answer?',
           options: [
             '“I would do it, and look after a quarter at whether it worked.”',
             '“You decide that with HR. This is what I expect people to do.”',
@@ -433,14 +433,14 @@ export default {
       said: 'What you hear at the client: “Give them a voucher, then they feel seen.”',
       recall: [
         {
-          q: 'A client wants to put money on something: typing in data or solving faults. Where does that make more sense?',
+          q: 'A client wants a bonus for one of two kinds of work: typing in data or tracking down faults. Where does a bonus fit better?',
           options: [
             'On neither, because money spoils the enjoyment of the work',
             'On the faults, because money makes people a lot more careful there',
             'On both equally, because money works on any kind of work alike',
-            'On typing in data, because there the amount is easy to count',
+            'On the typing, because there the amount is easy to count',
           ],
-          answer: 'On typing in data, because there the amount is easy to count',
+          answer: 'On the typing, because there the amount is easy to count',
           why: 'A reward goes more strongly with amount. In solving faults quality counts. That money spoils all enjoyment has not been shown.',
         },
         {
@@ -461,7 +461,7 @@ export default {
           why: 'That researchers disagree, that output fell in one factory and that reward and enjoyment need not clash are in the research, with its limits. That money destroys motivation, or that a compliment works better, nobody knows that firmly.',
         },
         {
-          q: 'A manager has heard about that trial with cards: “So a card for my best fitters every month.” What do you say?',
+          q: 'In a trial, people typed in data for three hours, once. Those who got a thank-you card they did not expect did better afterwards. A manager says: “So a card for my best fitters every month.” What do you say?',
           options: [
             '“Good plan, the trial showed that this keeps working in a permanent team.”',
             '“Rather give everyone a card, that worked best in the trial.”',
@@ -484,7 +484,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each situation to the advice that fits best.',
+          q: 'You are advising a manager. He can give money, pay a compliment, fix a nuisance or do nothing. What fits which situation?',
           pairs: [
             ['Packing boxes, with a backlog to clear', 'Money per piece can raise the amount'],
             ['A colleague found a clever solution nobody expected', 'A concrete compliment'],
@@ -506,7 +506,7 @@ export default {
           ],
           answer: '“Bear in mind that output may drop when the money stops.”',
           close: '“Keep the bonus short, then the crew will hardly notice anything when it stops.”',
-          why: 'Keeping it short sounds safe, but the drop was seen after rewards that lasted one day. Say it beforehand, so the manager chooses with open eyes.',
+          why: 'Keeping it short sounds safe, but in one factory output fell below the old level after a reward of just one day. Say so beforehand, and the manager chooses with open eyes.',
         },
         {
           q: 'A team leader says: “I give everyone the same compliment, then nobody is jealous.” What do you answer?',
@@ -633,7 +633,7 @@ export default {
           why: 'He hears that you help and where your limit lies. Name a sum and he will hold you to it. Refuse the talk and he decides without what you know. Arrange it yourself and you are doing HR’s job.',
         },
         {
-          q: 'He presses on. “First time right” is the share of jobs finished without rework. The fitters fill it in themselves, and rework after handover does not count. “Can we put a bonus on it?” What do you say?',
+          q: 'A director wants a bonus on “first time right”, the share of jobs finished without rework. The fitters fill it in themselves, and rework after handover does not count. He asks: “Can we put a bonus on it?” What do you say?',
           options: [
             '“Nobody can know that beforehand, so I would not dare to say anything.”',
             '“Yes, you can, as long as the bonus stays small and you look back after a year.”',
@@ -655,7 +655,7 @@ export default {
           why: 'He hears the risk and a way forward. Scrapping in one go stays one go, even after a month of measuring. Going along or blocking closes the talk.',
         },
         {
-          q: 'He reacts to your proposal for steps with: “Steps? That will cost me a year.” What do you answer?',
+          q: 'A company has paid a bonus on a weak number for years. You propose changing it in steps. The manager says: “Steps? That will cost me a year.” What do you answer?',
           options: [
             '“The first step can happen now: we check whether the number is really right.”',
             '“A year is quite normal with pay, you can count on that.”',
@@ -666,7 +666,7 @@ export default {
           why: 'A small first step shows it need not drag. Moving the whole bonus at once or not looking back makes a mistake costly, and “a year is normal” confirms his worry.',
         },
         {
-          q: 'The manager says of your proposal: “A trial without money proves nothing at all.” What do you answer?',
+          q: 'You propose putting a new number on the board for a few months first, without a bonus. The manager says: “A trial without money proves nothing at all.” What do you answer?',
           options: [
             '“It does: what goes well without money will go well with money too.”',
             '“Not what money does. But whether the number is right, and you need that first.”',
@@ -678,7 +678,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'You write the half page about the bonus. Which points belong on it? Choose all the right answers from the list.',
+          q: 'A client is considering a bonus and you write half a page of advice on it. Which points belong on it? Select all that apply.',
           options: [
             'What you expect people to do with the bonus',
             'What you do not know and who can find out',

@@ -196,7 +196,7 @@ export default {
       ],
       answer: 'Op een onafhankelijke toets scoren leerlingen nu lager dan vroeger',
       close: 'Docenten zeggen dat ze minder tijd geven aan de stof buiten het examen',
-      why: 'Campbell voorspelt dat ook het werk zelf vervormt. Lagere scores op een onafhankelijke toets tonen dat leerlingen minder leerden, terwijl het cijfer steeg. Wat docenten zeggen wijst dezelfde kant op, maar laat nog niet zien wat het met leerlingen doet.'
+      why: 'Lagere scores op een onafhankelijke toets tonen dat leerlingen minder leerden terwijl het cijfer steeg: het werk zelf is vervormd. Wat docenten zeggen wijst dezelfde kant op, maar laat nog niet zien wat het met leerlingen doet.'
     },
     {
       id: 'b12',
@@ -237,7 +237,7 @@ export default {
       topic: 'target',
       level: 4,
       source: { lesson: 'perf.behaviour.redesign', quote: 'Maak die waarneembaar en vooraf bekend' },
-      q: 'Een linnenverhuurder gaat per ploeg de gevouwen setjes per uur tellen, als proef. De angst is dat vlekken gemist worden. Welke stopregel kun je het beste gebruiken?',
+      q: 'Een linnenverhuurder gaat als proef per ploeg de gevouwen setjes per uur tellen. De angst is dat vlekken gemist worden. Vooraf spreek je af wanneer de proef eerder stopt. Welke afspraak is het beste?',
       options: [
         'Vindt de ploegchef dat er te veel vlekken gemist worden, dan stopt hij de proef',
         'Is het aantal setjes per uur na twee weken niet gestegen, dan stopt de ploegchef de proef',
@@ -258,13 +258,13 @@ export default {
       kind: 'order',
       q: 'Een kaasmakerij wil de gekeerde kazen per uur op het bord. Jij mag de invoering begeleiden. Zet de stappen in volgorde.',
       items: [
-        'Vraag de kaasmakers hoe het cijfer te omzeilen is',
-        'Kies wat je tegenover de ergste uitwegen zet',
-        'Zet het plan op één pagina en laat de ploeg tegenspreken',
+        'Vraag de kaasmakers met welke trucs het cijfer te halen is',
+        'Kies welke controle je tegen de ergste trucs zet',
+        'Zet cijfer en controle op één pagina en laat de ploeg tegenspreken',
         'Draai de proef met één ploeg tot de einddatum',
-        'Kies samen: houden, aanpassen of stoppen'
+        'Kies na de proef samen: houden, aanpassen of stoppen'
       ],
-      why: 'De uitwegen bepalen wat je ernaast zet. Dat komt op de pagina, die de ploeg vóór de start kan aanvechten. Pas na de proef valt er iets te kiezen.'
+      why: 'De trucs bepalen welke controle je ernaast zet. Die komt op de pagina, die de ploeg vóór de start kan aanvechten. Pas na de proef valt er iets te kiezen.'
     },
     {
       id: 'b15',
@@ -292,7 +292,7 @@ export default {
         lesson: 'perf.behaviour.fine',
         quote: 'Ongeveer de helft daarvan kwam doordat er bekwamere mensen kwamen en bleven.'
       },
-      q: 'Een klant las over het autoruitenbedrijf: “Stukloon gaf 44% meer. Dus mijn huidige ploeg gaat straks 44% meer doen.” Wat zeg je?',
+      q: 'Bij een bedrijf dat autoruiten vervangt gaf betalen per geplaatste ruit 44% meer werk per monteur. Een klant leest dat en zegt: “Dus mijn huidige ploeg gaat straks 44% meer doen.” Wat zeg je?',
       options: [
         '“Reken daar niet op: zowat de helft kwam doordat de ploeg veranderde.”',
         '“Dat klopt wel, zolang je werk kiest dat goed te tellen is.”',
@@ -310,7 +310,7 @@ export default {
         lesson: 'perf.behaviour.fine',
         quote: 'wie een ruit fout plaatste, moest hem in eigen tijd overdoen'
       },
-      q: 'Een aannemer wil timmerlieden per geplaatste deur gaan betalen. Hij wijst op het succes bij het autoruitenbedrijf. Welke vraag helpt het meest om te zien of dat hier opgaat?',
+      q: 'Een bedrijf dat autoruiten vervangt ging per ruit betalen, en er kwam meer werk uit. Een aannemer wil daarom zijn timmerlieden per geplaatste deur betalen. Welke vraag helpt het meest om te zien of dat hier ook kan?',
       options: [
         'Wie doet een scheve deur over, en in wiens tijd gebeurt dat?',
         'Vinden de timmerlieden het bedrag per deur hoog genoeg?',
@@ -364,14 +364,14 @@ export default {
         lesson: 'perf.behaviour.bonusread',
         quote: 'Dit volgt uit de regel zelf. Wat mensen echt doen, moet je op de vloer nakijken.'
       },
-      q: 'Je voorspelde dat een brouwerij-ploeg vlak onder de grens lastige vaten naar volgende maand schuift. De manager zegt: “Dus dat doen ze al. Ik spreek ze erop aan.” Wat zeg je?',
+      q: 'Een brouwerijploeg krijgt een bonus bij genoeg vaten per maand. Jij voorspelt dat ze lastige vaten naar de volgende maand schuiven als ze net onder de grens staan. De manager zegt: “Dus dat doen ze al. Ik spreek ze erop aan.” Wat zeg je?',
       options: [
-        '“Het is een vermoeden uit de regel. Laten we eerst gaan kijken.”',
+        '“Het is een vermoeden op basis van de regeling. Laten we eerst gaan kijken.”',
         '“Doe dat vooral snel, dan stopt het nog voor de maand om is.”',
-        '“Het is een vermoeden uit de regel. Pas de grens alvast aan.”',
+        '“Het is een vermoeden op basis van de regeling. Pas de grens alvast aan.”',
         '“Wacht tot het kwartaal om is, dan zie je het in de cijfers.”'
       ],
-      answer: '“Het is een vermoeden uit de regel. Laten we eerst gaan kijken.”',
+      answer: '“Het is een vermoeden op basis van de regeling. Laten we eerst gaan kijken.”',
       why: 'Je voorspelling komt uit de regeling, niet van de vloer. Iemand aanspreken op iets wat je niet zag, is onterecht. Eerst kijk je wat er echt gebeurt.'
     },
     {
@@ -400,7 +400,7 @@ export default {
         lesson: 'perf.behaviour.recognise',
         quote: 'Een beloning voorspelt vooral hoeveel iemand doet.'
       },
-      q: 'Een kliniek wil schoonmakers per gereinigde kamer betalen, voor minder infecties. Wat voorspelt het patroon uit het onderzoek?',
+      q: 'Een kliniek wil schoonmakers per gereinigde kamer gaan betalen, om minder infecties te krijgen. Wat kun je verwachten, op grond van onderzoek naar belonen?',
       options: [
         'Het stuurt op schonere kamers, want geld maakt zorgvuldiger',
         'Het doet weinig, want werkplezier weegt bij schoonmaken het zwaarst',
@@ -408,7 +408,7 @@ export default {
         'Het verlaagt de kwaliteit, want betalen maakt het werk minder leuk'
       ],
       answer: 'Het stuurt vooral op meer kamers, niet vanzelf op schonere kamers',
-      why: 'In het overzicht van studies voorspelt een beloning vooral hoeveel iemand doet. De kliniek wil kwaliteit, en die volgt daar niet uit. Dat geld en plezier elkaar moeten bijten, is niet gezegd.'
+      why: 'Veel studies samen laten zien dat een beloning vooral voorspelt hoeveel iemand doet. De kliniek wil kwaliteit, en die volgt daar niet uit. Dat geld en plezier elkaar moeten bijten, is niet gezegd.'
     },
     {
       id: 'b23',
@@ -482,7 +482,7 @@ export default {
         '“Dat zegt wat vaak speelt, niet wat hém tegenhoudt. Vraag het.”'
       ],
       answer: '“Dat zegt wat vaak speelt, niet wat hém tegenhoudt. Vraag het.”',
-      why: 'Het was een kleine interviewstudie: die zegt wat daar vaak werd genoemd, niet wat deze lasser tegenhoudt. Hij kan ook moedeloos zijn, iemand willen sparen of het eerst zelf willen rechtzetten.'
+      why: 'Dat onderzoek was een kleine reeks interviews: het zegt wat daar vaak werd genoemd, niet wat deze lasser tegenhoudt. Hij kan ook moedeloos zijn, iemand willen sparen of het eerst zelf willen rechtzetten.'
     },
     {
       id: 'b27',
@@ -554,7 +554,7 @@ export default {
         lesson: 'perf.behaviour.askred',
         quote: 'Vroeg iemand naar iets zeldzaams, dan vond men de vrager minder prettig.'
       },
-      q: 'Een collega wil bij een vleesverwerker beginnen met: “Vul je de temperatuurlijst weleens achteraf in?” Hij zegt: “Ga uit van een probleem, toch?” Wat raad je aan?',
+      q: 'Je helpt een vleesverwerker met de temperatuurlijsten. Een collega wil het gesprek openen met: “Vul je de temperatuurlijst weleens achteraf in?” Hij zegt: “Dan ga je uit van een probleem, dat werkt toch?” Wat raad je aan?',
       options: [
         'Houd de vraag, want hoe scherper, hoe eerlijker het antwoord',
         'Vraag liever of de lijst naar zijn idee goed wordt ingevuld',
@@ -613,7 +613,7 @@ export default {
         'Hem helpen het lek te dichten en het daarna samen melden',
         'Hem en anderen weghouden en bhv en chef waarschuwen',
         'Eerst je projectleider bellen en wachten op wat hij zegt',
-        'Hem eerst vragen of zijn naam bij de melding erbij mag'
+        'Hem eerst vragen of zijn naam in de melding mag'
       ],
       answer: 'Hem en anderen weghouden en bhv en chef waarschuwen',
       why: 'Dit is een noodgeval: iemand kan gewond raken. Jij en Milan blijven allebei uit de buurt, met of zonder doek. Zeg hem dat je waarschuwt. Zelf dichtmaken is gevaarlijk, en wachten of eerst over zijn naam praten kost tijd.'
@@ -652,7 +652,7 @@ export default {
         lesson: 'perf.behaviour.blame',
         quote: 'begin met één team en een leidinggevende die vooraf zegt wat er bij rood gebeurt'
       },
-      q: 'In een bedrijf dat rood straft, wil een teamleider met één ploeg beginnen: de reden naast elke gemiste dag, wie er helpt, en na zes weken terugkijken. Wat mist er vooral?',
+      q: 'In een bedrijf waar rode cijfers worden afgestraft, wil een teamleider toch met één ploeg een dagbord beginnen. Naast elke gemiste dag komen de reden en wie helpt, en na zes weken kijken ze terug. Wat mist er vooral?',
       options: [
         'Dat een gemiste dag tot op de oorzaak wordt uitgezocht',
         'Dat hij belooft niemand in de groep op rood aan te spreken',
@@ -670,15 +670,15 @@ export default {
         lesson: 'perf.behaviour.blame',
         quote: 'zonder grafiek met grenzen, of met minder dan ongeveer tien punten erin, is het te vroeg om dat te zeggen'
       },
-      q: 'Het weekcijfer van een verpakkingsploeg is rood. Meestal is het goed genoeg, er is geen actiegrens en er zijn zeven weken aan punten. De baas wil per ploegchef een oorzaak. Wat raad je aan?',
+      q: 'Het weekcijfer van een verpakkingsploeg is rood. Meestal is het goed genoeg. Er zijn pas zeven weken gemeten en er is niet afgesproken bij welke stand iemand iets moet doen. De baas wil van elke ploegchef een oorzaak. Wat raad je aan?',
       options: [
         'Laat de ploegchefs de oorzaak zoeken, dan leren ze van het rood',
         'Start een verbeterproject, want rood vraagt om een vaste oplossing',
-        'Noteer de week en zoek nog geen oorzaak; er zijn te weinig punten',
+        'Noteer de week en zoek nog geen oorzaak; er is te weinig gemeten',
         'Zet de week op groen met een toelichting, dan blijft de rust bewaard'
       ],
-      answer: 'Noteer de week en zoek nog geen oorzaak; er zijn te weinig punten',
-      why: 'Met zeven punten kun je niet zeggen of dit meer is dan schommeling, en het niveau is goed genoeg. Een oorzaak eisen maakt er een verhoor van; rood groen kleuren verbergt het.'
+      answer: 'Noteer de week en zoek nog geen oorzaak; er is te weinig gemeten',
+      why: 'Met zeven weken kun je niet zeggen of dit meer is dan gewone schommeling, en het niveau is goed genoeg. Een oorzaak eisen maakt er een verhoor van; rood groen kleuren verbergt het.'
     },
   ],
 };
