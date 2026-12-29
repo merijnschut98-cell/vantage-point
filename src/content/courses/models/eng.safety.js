@@ -189,7 +189,7 @@ export default {
     source: 'https://www.keyence.com/ss/products/safetyknowledge/about/method/',
     by: L('ISO 12100:2010, de driestappenmethode.', 'ISO 12100:2010, the three-step method.'),
     alt: L('Een omgekeerde piramide: bovenaan inherent veilig ontwerp, dan beveiligen, onderaan informatie voor gebruik.', 'An inverted pyramid: inherently safe design on top, then safeguarding, information for use at the bottom.'),
-    draw: { note: L('volgorde', 'order'), layers: [L('inherent veilig ontwerp', 'safe design'), L('beveiligen', 'safeguarding'), L('informatie', 'information')] },
+    draw: { note: L('volgorde', 'order'), layers: [L('inherent veilig ontwerp', 'inherently safe design'), L('beveiligen', 'safeguarding'), L('informatie voor gebruik', 'information for use')] },
     parts: [
       [L('Ontwerp', 'Design'), L('Inherent veilig ontwerp: het gevaar weghalen of kleiner maken, zoals minder kracht of geen knelpunten.', 'Inherently safe design: remove or shrink the hazard, such as less force or no crushing points.')],
       [L('Beveiligen', 'Safeguarding'), L('Dan pas afschermingen en beveiligingen, plus aanvullende maatregelen zoals een noodstop.', 'Only then guards and safeguards, plus extra measures such as an emergency stop.')],
@@ -249,7 +249,7 @@ export default {
     source: 'https://en.wikipedia.org/wiki/Accident_triangle',
     by: L('H.W. Heinrich, 1931. Zijn onderliggende gegevens zijn verloren en de verhouding is omstreden.', 'H.W. Heinrich, 1931. His underlying data are lost and the ratio is disputed.'),
     alt: L('Piramide met van onder naar boven: 300 voorvallen zonder letsel, 29 lichte letsels en 1 ernstig letsel.', 'Pyramid from bottom to top: 300 events without injury, 29 minor injuries and 1 serious injury.'),
-    draw: { up: true, note: L('Heinrich (1931)', 'pyramid (1931)'), layers: [L('1 ernstig', '1 serious'), L('29 lichte', '29 minor ones'), L('300 voorvallen zonder letsel', '300 events without injury')] },
+    draw: { up: true, note: L('Heinrich (1931)', 'Heinrich pyramid (1931)'), layers: [L('1 ernstig', '1 serious'), L('29 lichte', '29 minor ones'), L('300 voorvallen zonder letsel', '300 events without injury')] },
     parts: [
       [L('Heinrich', 'Heinrich'), L('Op elk ernstig letsel 29 lichte en 300 voorvallen zonder letsel.', 'For every serious injury 29 minor ones and 300 events without injury.')],
       [L('Bird', 'Bird'), L('Later: 1 : 10 : 30 : 600, met 30 gevallen met alleen materiële schade.', 'Later: 1 : 10 : 30 : 600, with 30 cases of property damage only.')],
