@@ -214,7 +214,7 @@ export default {
           id: 'voltage',
           title: 'Spanning en de spanningsband',
           teach: [
-            'Spanning. Stroom door de weerstand van een kabel kost onderweg spanning (voltage drop). Lange, zwaarbelaste strengen eindigen op een winteravond laag; straten vol zonnepanelen lopen op een zonnige middag op.\n\nBij de klant moet LS (laagspanning) binnen 230 V ±10% blijven, dus 207 tot 253 V: dat is de spanningsband. Per week moet 95% van de tienminutengemiddelden daarin liggen; boven 253 V mag nooit. Bij te hoge spanning schakelen omvormers (inverters) van zonnepanelen zichzelf af. De planner verdeelt de band over het MS- en het LS-deel van het net.',
+            'Spanning. Stroom door een kabel kost onderweg spanning (voltage drop). Lange, zwaarbelaste strengen eindigen op een winteravond laag; straten vol zonnepanelen lopen op een zonnige middag op.\n\nBij de klant moet LS (laagspanning) binnen 230 V ±10% blijven, dus 207 tot 253 V: dat is de spanningsband (EN 50160). Per week moet 95% van de tienminutengemiddelden daarin liggen; boven 253 V mag nooit. Bij te hoge spanning schakelen omvormers (inverters) van zonnepanelen zichzelf af. De planner verdeelt de band over het MS- en het LS-deel van het net.',
           ],
           why: [
             'Elke meter kabel heeft weerstand, en stroom door weerstand kost spanning. Bij verbruik is de spanning aan het eind lager; bij invoeding duwt de stroom de andere kant op en loopt de spanning aan het eind op.',
