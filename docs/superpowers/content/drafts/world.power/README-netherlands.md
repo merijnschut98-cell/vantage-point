@@ -1,6 +1,6 @@
 # world.power, onderwerp netherlands: Nederland bestuurd / Governing the Netherlands (concept)
 
-Bestanden: `netherlands.nl.js`, `netherlands.en.js`, `netherlands.openers.js`. Nog niet aangesloten in `src/`. Nog niet gereviewd en nog niet koud gelezen.
+Bestanden: `netherlands.nl.js`, `netherlands.en.js`, `netherlands.openers.js`. Nog niet aangesloten in `src/`. Gereviewd en hersteld op 29 december 2026 (`review-netherlands.md`); nog niet koud gelezen en de nieuwe opties zijn nog niet door een verse lezer geraden.
 
 ## Lessen
 
@@ -8,7 +8,7 @@ Bestanden: `netherlands.nl.js`, `netherlands.en.js`, `netherlands.openers.js`. N
 |---|---|---|---|---|
 | world.power.hague (Basis) | Wie beslist in Den Haag / Who decides in The Hague | Kamer, kabinet en regering, coalitie, stem naar zetel, de woorden; uitgewerkt voorbeeld | 5 | 1 + 6 + 3 |
 | world.power.law (Werkkennis) | Van idee tot wet / From idea to law | de weg van een wet, Eerste Kamer, ingang, provincies, gemeenten, waterschappen | 5 | 1 + 6 + 3 |
-| world.power.cabinet (Gevorderd) | Formeren, regeren, vallen / Forming, governing, falling | formatie, akkoord, vier eindes, demissionair, verklaringen met houders; drie best-vragen | 6 | 1 + 6 + 3 |
+| world.power.cabinet (Gevorderd) | Formeren, regeren, vallen / Forming, governing, falling | formatie, akkoord, vier eindes, demissionair, verklaringen met houders; twee best-vragen | 6 | 1 + 6 + 3 |
 | world.power.polder (Expert) | Polder, adviseurs en lobby / Polder, advisers and lobbying | polder, drie adviseurs, gewicht van advies, lobby, route, Energiewet en netsector, vier vragen; drie best-vragen | 7 | 1 + 7 + 3 |
 
 Afwijkingen van het plan: polder heeft 7 recallvragen (de validator wil per deel een recallvraag en er zijn 7 delen) en 6 begrippen (maximum van de validator; "belangenbehartiging" is geen apart begrip, het staat in de tekst naast "lobby"). De volgorde-vraag van law heeft 5 stappen (maximum op de telefoon; de ministerraad staat alleen in de tekst). Titel van deel `sector` in het Engels is "The grid sector and the Act" (maximaal 6 woorden).
@@ -22,7 +22,7 @@ Afwijkingen van het plan: polder heeft 7 recallvragen (de validator wil per deel
 | 342 gemeenten | law | stand januari 2026 | 2027-01-15, dan jaarlijks | cbs.nl, gemeentelijke indeling |
 | 21 waterschappen, 12 provincies | law | stand december 2026 | 2028-01-15 | kiesraad.nl/verkiezingen/waterschappen |
 | Volgende Tweede Kamerverkiezing 15 mei 2030 | hague | wet | 2027-12-01 en bij elke val | kiesraad.nl/verkiezingen/tweede-kamer |
-| Formatie: gemiddeld 114, record 299, laatste 118 dagen | cabinet | stand december 2026 | bij een nieuwe formatie, anders 2028-01-15 | parlement.com/duur-kabinetsformaties |
+| Formatie: gemiddeld ruim honderd, record 299, laatste 118 dagen | cabinet | stand december 2026 | bij een nieuwe formatie, anders 2028-01-15 | parlement.com/duur-kabinetsformaties |
 | Voorbeelden van kabinetseindes tot juni 2025 | cabinet | tot 2025 | bij elke val | parlement.com/kabinetscrises |
 | SER 36 leden, 12/12/12 | polder | stand december 2026 | 2028-01-15 | ser.nl |
 | Lobbyregister sinds 2012 | polder | stand december 2026 | 2027-12-01 | tweedekamer.nl/contact_en_bezoek/lobbyisten |
@@ -34,11 +34,11 @@ Voorstel `checkBy` van dit onderwerp: 2027-01-15 (gemeenten). Het plan noemt 202
 
 ## Neutraliteit (rij 1 en 6)
 
-**Kabinetten (cabinet).** Feiten: datum, route en aanleiding zoals parlement.com ze indeelt, formatieduur. Kabinetten staan als jaar (maand) plus onderwerp, nooit met premier, partij of officiële naam. Verklaringen altijd met houder en jaar (Van der Meer 2026, Voermans 2025), ongeveer even lang, en geen vraag vraagt wie schuld had. Oktober 2002 en augustus 2025 zijn niet gebruikt.
-Ruiltest: verwissel de twee verklaringen in `why`. Beide blijven een uitspraak van een onderzoeker, geen van beide krijgt van de app een "maar". De best-vraag (r5) zegt dat er een verschil is maar dat ook andere dingen tellen; de reviewer kijkt of dat niet toch Voermans' kant kiest.
+**Kabinetten (cabinet).** Feiten: datum, route en aanleiding zoals parlement.com ze indeelt, formatieduur. Kabinetten staan als jaar (maand) plus onderwerp, nooit met premier, partij of officiële naam. Verklaringen altijd met houder en jaar (Voermans 2025, Van der Meer 2026, in volgorde van tijd), ongeveer even lang, en geen vraag vraagt wie schuld had. Oktober 2002 en augustus 2025 zijn niet gebruikt.
+Ruiltest: verwissel de twee verklaringen in `why`. Beide blijven een uitspraak van een onderzoeker, geen van beide krijgt van de app een "maar". De best-vraag (r5) en het voorbeeld zeggen alleen wat het cijfer meet (hoe lang) en wat niet (waarom); zij kiezen geen van beide onderzoekers.
 
-**Polder en lobby (polder).** Feiten: wie waar zit, dat er registers zijn en wat erin staat, dat advies niet bindt. Voor en tegen de polder uit Keune (2016); voor lobby: besluitvormers hebben kennis nodig; tegen: een pas of register laat weinig zien en toegang kan geld volgen (Transparency International Nederland). Geen organisatie staat als koper van een uitkomst of als de goede; ACM staat apart als toezichthouder.
-Ruiltest: lees als iemand die lobby wantrouwt: zijn punt staat er (register toont weinig, geld). Lees als lobbyist: zijn punt staat er (kennis, gewoon onderdeel). Lees als vakbondslid: "wie een regel uitvoert weet wat werkt"; als iemand buiten de tafel: "wie niet aan tafel zit betaalt".
+**Polder en lobby (polder).** Feiten: wie waar zit, dat er registers zijn en wat erin staat, dat advies niet bindt. Voor en tegen de polder uit Keune (2016). Lobby: Timmermans (2013, met erbij dat de beroepsvereniging zijn leerstoel instelde) en Transparency International Nederland (2024, met erbij dat het strengere regels wil). Dat toegang geld volgt, staat er niet: geen geopende bron met een houder zegt het. Geen organisatie staat als koper van een uitkomst of als de goede; ACM staat apart als toezichthouder.
+Ruiltest: lees als iemand die lobby wantrouwt: zijn punt staat er (register toont weinig). Lees als lobbyist: zijn punt staat er (kennis, gewoon onderdeel). Lees als vakbondslid: "brengen kennis en steun mee"; als iemand buiten de tafel: "buitenstaanders zien weinig, geen kiezer koos deze groepen".
 Netsectortabel: alleen wat een organisatie publiek zei, met de stap; nooit waarom, of zij het kreeg, of wie won.
 
 ## Bronnen (alle geopend op 29 december 2026)
@@ -63,7 +63,7 @@ Netsectortabel: alleen wat een organisatie publiek zei, met de stap; nooit waaro
 | Vier eindes en voorbeelden, verkiezingen sinds 1972 | cabinet | https://www.parlement.com/kabinetscrises |
 | Motie van wantrouwen | cabinet | https://www.parlement.com/motie-van-afkeuring-wantrouwen |
 | Van der Meer | cabinet | https://nos.nl/nieuwsuur/artikel/2601831-kleine-partijen-fel-over-kiesdrempel-juist-wij-houden-parlement-overeind |
-| Voermans, 65/59/54 procent | cabinet | https://www.universiteitleiden.nl/in-de-media/2025/11/meer-partijen-meer-polderen---zo-blijft-nederland-bestuurbaar |
+| Voermans, 65/59/54 procent, "niet dramatisch" (de pagina weigert curl met een captcha; WebFetch opent haar) | cabinet | https://www.universiteitleiden.nl/in-de-media/2025/11/meer-partijen-meer-polderen---zo-blijft-nederland-bestuurbaar |
 | SER samenstelling, advies, drie maanden, 1950 | polder | https://www.ser.nl/nl/ser/over-ser/wie-zitten-er-in-de-ser, /wat-doet-de-ser, https://www.ser.nl/-/media/ser/downloads/brochure/publieksbrochure.pdf |
 | CPB | polder | https://www.cpb.nl/over-het-cpb |
 | Raad van State twee afdelingen | polder | https://www.raadvanstate.nl/overrvs/ |
@@ -74,7 +74,8 @@ Netsectortabel: alleen wat een organisatie publiek zei, met de stap; nooit waaro
 | Wie spreekt voor wie | polder | https://www.vemw.nl/overvemw, https://www.netbeheernederland.nl/, https://www.energie-nederland.nl/over-ons/, https://energiesamen.nu/over-ons/, https://www.fme.nl/missie-fme |
 | Lobbyregister | polder | https://www.tweedekamer.nl/contact_en_bezoek/lobbyisten |
 | EU Transparantieregister | polder | https://transparency-register.europa.eu/index_en |
-| Kritiek op lobbyopenheid | polder | https://www.accountant.nl/nieuws/2025/3/onvrede-transparency-international-over-uitblijven-lobbyregister/ |
+| Transparency International Nederland over het Kamerregister (13 februari 2024) | polder | https://www.transparency.nl/nieuws/2024/02/gebrekkige-lobbywetgeving-houdt-europa-kwetsbaar-voor-beinvloeding/ |
+| Timmermans over lobby en kennis, en zijn leerstoel (2013) | polder | https://www.montesquieu-instituut.nl/id/vjdajx845mq4/negatieve_klank_lobby_onterecht |
 | Voor en tegen de polder | polder | https://pure.uva.nl/ws/files/17063848/inleiding_Nog_steeds_een_mirakel.pdf |
 
 ## Weggelaten of minder geclaimd
@@ -85,11 +86,11 @@ Netsectortabel: alleen wat een organisatie publiek zei, met de stap; nooit waaro
 - VNG sprak bij de hoorzitting uitdrukkelijk niet namens IPO: provincies staan er dus niet in.
 - VEMOBIN, TenneT, TU Delft, TNO en FME staan niet in de lestekst (FME alleen als idee voor de situatie, niet gebruikt).
 - Mei 1999: ontslag aangeboden, kabinet bleef; niet als gevallen kabinet beschreven. 1955 en 1960 niet gebruikt.
-- Gemiddelde formatieduur: parlement.com geeft 114 (na verkiezingen) en elders 94; 114 gebruikt met "vanaf de verkiezingen".
+- Gemiddelde formatieduur: beide getallen van parlement.com tellen formaties na verkiezingen sinds 1946, zonder tussenkabinetten. 94 is een oude stand: het is precies het gemiddelde van de tabel op de pagina "Duur kabinetsformaties" tot en met 2017 (22 formaties), vanaf de verkiezingsdag. 114 staat boven diezelfde tabel, maar de tabel zelf geeft nu 108 (25 formaties; 102 vanaf de eerste informateur). Daarom zegt de les "ruim honderd dagen", wat met beide klopt.
 
 ## Eigen redenering (niet uit een bron)
 
-76 van 150; ongeveer 70.000 als som; waarom een akkoord tijd kost; advies van belanghebbenden is een compromis; een rekenmodel beantwoordt wat je erin stopt; "vroeg is goedkoop, laat is luid"; de vier vragen; alle vergelijkingen in `simpler`; alle scènes en verzonnen voorbeelden.
+76 van 150; ongeveer 70.000 als som; 108 dagen als gemiddelde van de tabel; waarom een akkoord tijd kost; advies van belanghebbenden is een compromis; een rekenmodel beantwoordt wat je erin stopt; "vroeg is goedkoop, laat is luid"; de vier vragen; alle vergelijkingen in `simpler`; alle scènes en verzonnen voorbeelden.
 
 ## Begrippen per niveau
 
@@ -99,7 +100,7 @@ Basis: Tweede Kamer, kabinet, regering, coalitie, oppositie, kiesdeler. Werkkenn
 
 1. hague: "Kamer en kabinet" (eigen, 2026).
 2. law: "De weg van een wet" (eigen; ministerie, Raad van State, Tweede Kamer, Eerste Kamer, Staatsblad, met een woord eronder).
-3. law: "Het huis van Thorbecke" (bekend beeld; achterkant: het is een bijnaam; waterschappen als schuurtje ernaast).
+3. law: "Het huis van Thorbecke" (bekend beeld; achterkant: het is een bijnaam; waterschappen als gemaal ernaast).
 4. cabinet: "Van uitslag tot bordes" (eigen; verkenner, informateur, akkoord, formateur, beëdiging).
 5. cabinet: "Vier manieren waarop een kabinet eindigt" (vierkant: januari 2021, juni 2025, mei 1989, mei 1999 aanbod).
 6. polder: "De driehoek van de SER".
@@ -114,4 +115,4 @@ Basis: Tweede Kamer, kabinet, regering, coalitie, oppositie, kiesdeler. Werkkenn
 
 ## Controles
 
-validateModule (eigen index met alleen dit onderwerp): alleen "needs 2–8 topics" (verwacht; de module-intro wordt met de andere onderwerpen geschreven). checkOpeners: geen meldingen. selectAllOrderFindings: geen. lintModule (nl en en): alleen "offtopic"-meldingen. Kaartlengtes, vraaglengtes (max 45 woorden), uitleg (max 60 woorden) en sleutellengtes: geen meldingen. Nog niet: review, koude lezing, blind raden op opties.
+validateModule (eigen index met alleen dit onderwerp): alleen "needs 2–8 topics" (verwacht; de module-intro wordt met de andere onderwerpen geschreven). checkOpeners: geen meldingen. selectAllOrderFindings: geen. lintModule (nl en en): alleen "offtopic"-meldingen. Kaartlengtes, vraaglengtes (max 45 woorden), uitleg (max 60 woorden) en sleutellengtes: geen meldingen. Na de review opnieuw gedaan, met hetzelfde resultaat. Nog niet: koude lezing, en raden op opties door een verse lezer.
