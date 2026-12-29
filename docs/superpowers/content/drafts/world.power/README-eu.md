@@ -119,6 +119,10 @@ De `why`- en `simpler`-teksten (beelden en gevolgtrekkingen), "wie een regel wil
 3. rules: "Scene - world.power.rules. Landscape 3:2. A factory hall seen from a raised walkway, one new machine in the foreground with a small blank metal plate on its side, morning light falling through roof windows onto a clean concrete floor. The top third is calm. Opaque gouache on warm paper, a muted palette of grey-green, slate and warm brown. No people, no legible text or marks, no signature, no frame."
 4. enlarge: "Scene - world.power.enlarge. Landscape 3:2. A large round wooden table seen from above at an angle, many identical chairs around it, one chair pulled back, papers without writing, a quiet room in afternoon light. Opaque gouache on warm paper, a muted palette of warm brown, slate and grey-green. No people, no flags, no legible text, no signature, no frame."
 
+## Na de koude lezing (29 december 2026)
+
+Tweede ronde (29 december 2026): een tweede lezer raadde nog uit de vorm van de opties. De genoemde vragen zijn herschreven, met foute opties die even precies en lang zijn als het antwoord. Een verse lezer heeft die nieuwe opties nog niet geraden. Ook het Engels uit die lezing is verbeterd.
+
 ## Controles
 
 Scratchscript met een verzonnen index voor dit onderwerp: `validateModule` (alleen "needs 2-8 topics" en de intro van de module), `checkOpeners` en `lintModule` nl en en (niets open, geen `lintOk`), kaartlengtes, vraaglengte (hooguit 40 woorden), vraag met opties (hooguit 90), uitleg (hooguit 60), sleutellengte (binnen 12 procent boven of onder de rest). Sleutelpositie recall 5/7/6/6.
