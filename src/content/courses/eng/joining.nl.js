@@ -467,7 +467,7 @@ export default {
           title: 'De gekwalificeerde lasser',
           model: { id: 'eng.joining.wps.welder', after: 0 },
           teach: [
-            'De lasser wordt apart gekwalificeerd volgens ISO 9606-1: per proces, materiaalgroep, plaat of pijp, positie en diktebereik. Het certificaat blijft alleen geldig als hij binnen dat bereik blijft lassen: elke zes maanden bevestigt de werkgever of de examinator dat, en ligt hij langer dan zes maanden stil, dan vervalt het. Verlengen: nieuwe test (3 jaar), bewijs (2 jaar) of doorlopend bij dezelfde werkgever.\n\nWie een lasrobot bedient, is een lasoperator (welding operator) en wordt gekwalificeerd volgens ISO 14732.',
+            'De lasser wordt apart gekwalificeerd volgens ISO 9606-1: per proces, materiaalgroep, plaat of pijp, positie en diktebereik. Het certificaat blijft alleen geldig als hij binnen dat bereik blijft lassen: elke zes maanden bevestigt de werkgever of de examinator dat, en ligt hij langer dan zes maanden stil, dan vervalt het. Verlengen: nieuwe test (3 jaar), bewijs (2 jaar) of doorlopend, bij dezelfde werkgever met een getoetst kwaliteitssysteem.\n\nWie een lasrobot bedient, is een lasoperator (welding operator) en wordt gekwalificeerd volgens ISO 14732.',
           ],
           why: [
             'Een lasser is alleen bewezen goed voor het proces, materiaal en de positie waarin hij examen deed. Blijft hij lang weg van dat werk, dan is dat bewijs verouderd en moet het opnieuw worden bevestigd.',

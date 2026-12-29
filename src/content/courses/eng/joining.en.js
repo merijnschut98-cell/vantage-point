@@ -457,7 +457,7 @@ export default {
           title: 'The qualified welder',
           model: { id: 'eng.joining.wps.welder', after: 0 },
           teach: [
-            'The welder is qualified separately, to ISO 9606-1: per process, material group, plate or pipe, position and thickness range. The certificate stays valid only if he keeps welding within that range: every six months the employer or examiner confirms it, and if he stops for more than six months it lapses. Revalidation: new test (3 years), evidence (2 years) or open-ended with the same employer.\n\nWhoever runs a welding robot is a welding operator, qualified to ISO 14732.',
+            'The welder is qualified separately, to ISO 9606-1: per process, material group, plate or pipe, position and thickness range. The certificate stays valid only if he keeps welding within that range: every six months the employer or examiner confirms it, and if he stops for more than six months it lapses. Revalidation: new test (3 years), evidence (2 years) or open-ended, with the same employer and a verified quality system.\n\nWhoever runs a welding robot is a welding operator, qualified to ISO 14732.',
           ],
           why: [
             'A welder has only been proven for the process, material and position of his test. If he stays away from that work for long, the proof is out of date and has to be confirmed again.',
