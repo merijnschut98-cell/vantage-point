@@ -2,7 +2,7 @@
 
 **Verdict:** ready for the cold reading. Every source in the README was opened again.
 
-**Guessing test**, Dutch options only, before reading the lessons: 25 of 30 single-answer questions right (chance: about 8), and 4 of 4 select-all questions. The reader knows Dutch politics, so part of that is knowledge. The options of 19 of the 25 recall questions changed (13 of them completely, among them all five best-answer questions), plus one `pre` question and two wrong options in `practice`. The reviewer wrote the new options and so cannot score them; a fresh reader must.
+**Guessing test**, Dutch options only, before reading the lessons: 25 of 30 single-answer questions right (chance: about 8), and 4 of 4 select-all questions. The reader knows Dutch politics, so part of that is knowledge. The options of 19 of the 25 recall questions changed (15 of them completely, among them all five best-answer questions), plus one `pre` question and two wrong options in `practice`. The reviewer wrote the new options and so cannot score them; a fresh reader must.
 
 ## Changed
 
