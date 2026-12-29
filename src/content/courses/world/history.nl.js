@@ -5,7 +5,6 @@ export default {
       id: 'world.history.takeoff',
       gist: 'Eeuwenlang werd een gewoon mens nauwelijks rijker, tot de lijn omboog, eerst in Groot-Brittannië en later elders.',
       title: 'De knik in de lijn',
-      noModel: 'De lijn zelf laat de knik zien; een aparte kaart met een model voegt niets toe.',
       pre: [
         {
           q: 'Raad eens: een tijdmachine zet je in de veertiende eeuw neer. Je mag een dorp kiezen in Engeland, China of India. Hoeveel maakt die keuze uit voor hoe rijk je leeft?',
@@ -29,6 +28,7 @@ export default {
         {
           id: 'bend',
           title: 'De knik',
+          model: { id: 'world.history.takeoff.bend', after: 0 },
           teach: [
             'Groot-Brittannië was het eerst. In de meest gebruikte reconstructie, een schatting achteraf, was het inkomen per persoon ongeveer 2.400 dollar rond 1700, 4.300 rond 1850 en 7.600 rond 1900 (dollars van 2011). Dat is ruim drie keer zoveel in tweehonderd jaar.\n\nDe knik is minder scherp dan een grafiek doet denken: de groei begon daar al rond 1650. Hoe ouder het cijfer, hoe ruwer de schatting.',
           ],
@@ -179,6 +179,7 @@ export default {
         {
           id: 'pay',
           title: 'Wanneer loont een machine',
+          model: { id: 'world.history.factory.pay', after: 0 },
           teach: [
             'Volgens de economisch historicus Robert Allen kwamen machines eerst waar arbeid duur was en energie goedkoop. In Engeland waren de lonen hoog en lag er veel steenkool. Allens antwoord is een van vier; de andere komen in de volgende les.',
             'De Indiër Romesh Dutt, oud-bestuurder in Brits-Indië, schreef in 1904: door goedkope Britse stof kregen Indiërs goedkopere kleding, maar miljoenen wevers werden landarbeider, want er kwam geen nieuwe nijverheid voor in de plaats. Hij wijt dat aan een Brits beleid dat India’s nijverheid terugdrong.',
@@ -224,6 +225,7 @@ export default {
         {
           id: 'wait',
           title: 'Wanneer werkenden het merkten',
+          model: { id: 'world.history.factory.wait', after: 0 },
           teach: [
             'Meer maken per persoon betekende eerst niet meer loon. Volgens het lesboek CORE bleef het loon van vaklieden in Londen vlak vanaf ongeveer 1750. Pas ergens tussen 1830 en 1850 ging het duidelijk omhoog. Dat is tachtig tot honderd jaar: drie of vier generaties.\n\nToen vroegen fabrieken meer mensen en werd kinderarbeid beperkt. Later kregen werkenden stemrecht en vakbonden, en een groter stuk van de koek.',
           ],
@@ -394,6 +396,7 @@ export default {
         {
           id: 'colony',
           title: 'Kolen en koloniën',
+          model: { id: 'world.history.whyeurope.colony', after: 0 },
           teach: [
             'Kenneth Pomeranz, historicus: Groot-Brittannië had veel steenkool, en zijn koloniën in Amerika leverden eten voor de arbeiders, vooral suiker. Die suiker werd gemaakt door tot slaaf gemaakte mensen uit Afrika.\n\nWat blijft open, en dat bedenken wij zelf: Spanje en Portugal hadden al veel eerder koloniën, maar industrialiseerden niet eerst.',
           ],
@@ -421,6 +424,7 @@ export default {
         {
           id: 'catch',
           title: 'Inhalen',
+          model: { id: 'world.history.whyeurope.catch', after: 0 },
           teach: [
             'Japan ging na 1870 snel groeien, China en India veel later. “China keert alleen terug naar zijn oude plek” bevat iets waars: het gat met Europa was lang klein.\n\nMaar de zin zegt niet wat “plek” betekent: het totaal, een rangorde, of het inkomen per persoon? Rond 2022 zat China per persoon op ongeveer 19.200 dollar, Groot-Brittannië op 38.400.',
           ],
@@ -553,6 +557,7 @@ export default {
         {
           id: 'slide',
           title: 'De dia sinds het jaar 1000',
+          model: { id: 'world.history.count.slide', after: 0 },
           teach: [
             'Een dia met “bbp sinds het jaar 1000” ziet er stevig uit. Stel drie vragen: wiens reconstructie is het, welk gebied wordt geteld, en hoeveel echte meetpunten zitten erachter?\n\nBij oude jaren is de lijn tussen twee punten vaak een aanname van de maker.',
           ],
@@ -583,6 +588,7 @@ export default {
         {
           id: 'head',
           title: 'Per persoon',
+          model: { id: 'world.history.count.head', after: 0 },
           teach: [
             'Telling drie: per inwoner, in ton CO2 per jaar (2025, stand december 2026). Verenigde Staten 14,5, China 8,8, Nederland 6,3, de EU 5,4, India 2,2, wereld 4,7.\n\nWelke telling moet beslissen wie betaalt, is een politieke keuze. Deze les beslist dat niet.',
             'De Indiase premier zei op de klimaattop van 2021 dat India 17 procent van de wereldbevolking heeft, en maar 5 procent van de verantwoordelijkheid voor de uitstoot. Hij sprak namens een land dat zelf meeonderhandelt. In de telling van deze les, opgeteld sinds 1750, is het aandeel van India net geen 4 procent.',
@@ -594,6 +600,7 @@ export default {
         {
           id: 'added',
           title: 'Bovenop, niet in plaats van',
+          model: { id: 'world.history.count.added', after: 'example' },
           teach: [
             'Een terawattuur (TWh) is een miljard kilowattuur. Steenkool: ongeveer 97 TWh in 1800, 5.700 in 1900 en 46.100 in 2025, het hoogste van de reeks. Hout en andere oude brandstoffen: ongeveer 5.600 in 1800 en 11.100 nu (een grove schatting).\n\nTot nu toe kwam de nieuwe bron vooral bovenop de oude.',
           ],
@@ -610,6 +617,7 @@ export default {
         {
           id: 'pace',
           title: 'Hoe snel kan het',
+          model: { id: 'world.history.count.pace', after: 1 },
           teach: [
             'De Franse historicus Fressoz zegt dat oude energiebronnen nooit verdwenen: ze bleven in gebruik naast de nieuwe. Daarom vindt hij “transitie” een misleidend woord.\n\nDe historicus Tooze prijst zijn boek, maar vindt dat het te vroeg stopt, begin jaren negentig, en vooral naar het Westen kijkt. Volgens hem gebeurt de grootste verandering nu juist in Azië.',
             'De energiewetenschapper Smil schreef in 2020 dat de overgang geleidelijk en lang zal duren, door de enorme omvang van wat vervangen moet worden.\n\nHij schreef over de hele wereld. Over wat één bedrijf kan doen, zegt dat weinig.',
@@ -723,7 +731,6 @@ export default {
       sober: true,
       gist: 'Nederland handelde en bestuurde overzee, in Azië en rond de Atlantische Oceaan, en hield daar mensen in slavernij.',
       title: 'Wat een koloniaal rijk was',
-      noModel: 'Twee wereldkaarten als plaatje volstaan; er is geen model of kader voor een aparte kaart.',
       pre: [
         {
           q: 'In de zeventiende eeuw had Nederland forten en kolonies, gebieden die het zelf bestuurde, op veel plekken in de wereld. Op één van deze vier plekken waren Nederlanders alleen te gast: ze mochten er handelen, maar hadden er niets te zeggen. Welke plek?',
@@ -737,6 +744,7 @@ export default {
         {
           id: 'empire',
           title: 'Kolonie en rijk',
+          model: { id: 'world.history.colony.empire', after: 0 },
           teach: [
             'Een kolonie is een gebied dat door een ander land, of door een bedrijf uit dat land, van ver weg wordt bestuurd. De mensen die er wonen, beslissen niet zelf. Een rijk is een staat met alle gebieden die hij beheerst. Rond 1914 was Nederlands-Indië een kolonie van Nederland en India van Groot-Brittannië.\n\nEen handelspost is iets anders: je mag er kopen en verkopen, maar de vorst van het land beslist.',
           ],
@@ -909,7 +917,7 @@ export default {
       sober: true,
       gist: 'Nederland verdiende aan zijn koloniën, betaalde in 1863 de slavenhouders en droeg na een oorlog (1945-1949) de macht in Indonesië over.',
       title: 'Hoe het werkte en hoe het eindigde',
-      noModel: 'Een tijdlijn van 1945 tot 1949 als plaatje volstaat; er is geen model of kader voor een aparte kaart.',
+      noModel: 'Een rij jaartallen voegt niets toe, en slavernij en oorlog worden hier geen schema.',
       pre: [
         {
           q: 'Op pakken koffie en chocola staat soms het keurmerk Max Havelaar. Waar komt die naam vandaan?',
@@ -1087,7 +1095,6 @@ export default {
       sober: true,
       gist: 'De staat bood excuses aan voor geweld in Indonesië, voor slavernij en aan Molukkers; of dat genoeg is, blijft een debat.',
       title: 'Nederland kijkt terug',
-      noModel: 'Een staafje met 5,2 procent als plaatje volstaat; er is geen model of kader voor een aparte kaart.',
       pre: [
         {
           q: 'Je bedrijf meldt trots: “Maar 5 procent van de klanten klaagde.” Welke vraag helpt je het meest om dat cijfer te begrijpen?',
@@ -1132,6 +1139,7 @@ export default {
         {
           id: 'date',
           title: 'Wanneer begon Indonesië?',
+          model: { id: 'world.history.reckoning.date', after: 0 },
           teach: [
             'Indonesië viert zijn onafhankelijkheid op 17 augustus 1945. Nederland hield lang 27 december 1949 aan, de dag van de overdracht. In juni 2023 zei de premier dat Nederland 17 augustus “volledig en zonder voorbehoud” erkent.\n\nJuridisch veranderde er niets, zei zijn woordvoerder: contracten uit 1945-1949 blijven gelden.',
             'De Indonesische historicus Bonnie Triyana zegt: ik ben er blij mee, maar zonder juridische gevolgen is het niet echt anders dan eerdere Nederlandse uitspraken.\n\nDe RMS, een Molukse regering in ballingschap, zegt: dit is een aanval op ons bestaansrecht. Zij riep in 1950 een eigen staat uit en beroept zich op de overdracht van 1949.',
@@ -1295,6 +1303,7 @@ export default {
         {
           id: 'sentence',
           title: 'Drie vragen',
+          model: { id: 'world.history.legacy.sentence', after: 'example' },
           teach: [
             '“Dat land is arm door de kolonisatie.” “Dat land is rijk door goede regels.” Zulke zinnen kun je testen met drie vragen.\n\nGeldt het ook ergens anders? Wat zou het ook kunnen verklaren? En wie schreef op wat wij ervan weten?',
           ],
@@ -1352,6 +1361,7 @@ export default {
         {
           id: 'doubt',
           title: 'Twijfel en antwoord',
+          model: { id: 'world.history.legacy.doubt', after: 1 },
           teach: [
             'Ook de Nobeljury schreef: dat goede regels en welvaart samengaan, betekent nog niet dat het een het ander veroorzaakt. De onderzoekers gebruikten daarom oude sterftecijfers van kolonisten als extra bewijs.\n\nEconoom David Albouy zegt: die cijfers zijn te zwak. Van de 64 landen kregen er 36 het cijfer van een ander land. Verbeter je de gegevens, dan is het verband niet meer stevig.',
             'De onderzoekers zeggen: onze uitkomst blijft staan. Ze wordt zelfs sterker als je de meest extreme cijfers afzwakt. En wie bijna 60 procent van de gegevens weglaat, kiest willekeurig.\n\nZo gaat dat vaker: een prijs is geen eindpunt, en een kritiek ook niet.',
@@ -1482,7 +1492,6 @@ export default {
       sober: true,
       gist: 'Er waren twee wereldoorlogen: in de eerste bleef Nederland neutraal, in de tweede was het bezet, en daarin viel de Holocaust.',
       title: 'Twee oorlogen in grote lijnen',
-      noModel: 'Twee tijdlijnen als plaatje volstaan; er is geen model of kader om op een aparte kaart te zetten.',
       pre: [
         {
           q: 'Raad eens: je krijgt vier verzonnen krantenkoppen uit 1916, midden in de Eerste Wereldoorlog. Nederland is dan neutraal. Welke kop kan niet uit dat jaar komen?',
@@ -1507,6 +1516,7 @@ export default {
         {
           id: 'neutral',
           title: 'Nederland blijft neutraal',
+          model: { id: 'world.history.twowars.neutral', after: 0 },
           teach: [
             'Nederland was neutraal: het koos geen kant en vocht niet mee. Dat lukte mede omdat Duitsland en Groot-Brittannië daar allebei iets aan hadden. België werd wel binnengevallen, en in 1914 vluchtten rond een miljoen Belgen naar Nederland.\n\nDe oorlog was toch te voelen: de handel liep vast, honderden Nederlandse schepen vergingen door mijnen en torpedo’s, en eten ging op de bon.',
           ],
@@ -1553,6 +1563,7 @@ export default {
         {
           id: 'asia',
           title: 'De oorlog in Azië',
+          model: { id: 'world.history.twowars.asia', after: 0 },
           teach: [
             'In Azië was Japan al sinds 1937 met China in oorlog; daar stierven volgens schattingen van historici 14 tot 20 miljoen Chinezen. In 1942 viel Japan Nederlands-Indië binnen. Nederlanders, en later ook Indische Nederlanders, kwamen in kampen. Veel Indonesiërs leden en stierven, onder meer door dwangarbeid.\n\nJapan capituleerde op 15 augustus 1945, drie maanden na de bevrijding van Nederland. Voor mensen in Indië kwam er toen nog geen vrede: er volgde een oorlog om de onafhankelijkheid van Indonesië, tot 1949.',
           ],
@@ -1706,6 +1717,7 @@ export default {
         {
           id: 'decree',
           title: 'Regeren met noodbesluiten',
+          model: { id: 'world.history.weimar.decree', after: 1 },
           teach: [
             'Artikel 48 van de grondwet liet de president in nood een noodbesluit nemen: een regel zonder het parlement vooraf. Vanaf 1930 regeerden rijkskanseliers daarmee, in plaats van met een meerderheid.\n\nIn november 1932 zakte de partij van Hitler van 37 naar 33 procent. Zij bleef de grootste, maar had geen meerderheid. Op 30 januari 1933 benoemde president Hindenburg hem toch tot rijkskanselier, op aandringen van conservatieve politici die dachten hem te kunnen sturen.',
             'Een maand later brandde het parlementsgebouw. Hitler haalde de president over tot een noodbesluit dat burgerrechten voor onbepaalde tijd opschortte. Met diezelfde regel voor noodgevallen bouwde hij de dictatuur op.',
@@ -1717,6 +1729,7 @@ export default {
         {
           id: 'choice',
           title: 'Was het onvermijdelijk?',
+          model: { id: 'world.history.weimar.choice', after: 'example' },
           teach: [
             'Sommigen zeggen achteraf dat de republiek vanaf het begin kansloos was. Volgens het US Holocaust Memorial Museum zeg je dat alleen met de kennis van later: de opkomst van de nazi’s was niet onvermijdelijk.\n\nEr speelden veel factoren mee, ook timing, omstandigheden en puur toeval. Bij elke stap konden mensen iets anders kiezen, en de druk van het verdrag, het geld en de crisis was wel echt.',
           ],
@@ -1867,6 +1880,7 @@ export default {
         {
           id: 'clark',
           title: 'Clark: geen ene schuldige',
+          model: { id: 'world.history.debates.clark', after: 1 },
           teach: [
             'In 2012 schreef de historicus Christopher Clark, die in Engeland lesgeeft, dat de oorlog “een tragedie, geen misdaad” was. Volgens hem droegen alle grote mogendheden eraan bij, en hij vindt het zoeken naar één schuldige niet zinnig.\n\nDe Duitse historicus Gerd Krumeich is het daar niet mee eens. Duitsland droeg volgens hem de grootste verantwoordelijkheid, omdat het de ruzie gebruikte om uit te proberen of Rusland oorlog zou durven voeren. Dit debat wordt altijd ook gevoed door de politiek van het moment, schrijft Mombauer.',
             'In Servië wordt het anders verteld. Vladimir Ćorović, een van de bekendste Servische historici van tussen de wereldoorlogen, schreef dat leiders in Wenen Servië wilden breken. De moord op de troonopvolger in Sarajevo was volgens hem een voorwendsel, en Servië had er niets mee te maken.\n\nOok de meeste Servische schoolboeken van nu noemen de moord een voorwendsel. De oorzaak was de strijd om macht tussen de grote landen (onderzoek van Dedović en Sindbæk Andersen, 2017).',
@@ -2039,6 +2053,7 @@ export default {
         {
           id: 'test',
           title: 'Twee kolommen',
+          model: { id: 'world.history.analogy.test', after: 0 },
           teach: [
             'Zet twee kolommen naast elkaar: toen en nu. Zet elke voorwaarde die de vergelijking nodig heeft op een eigen rij, bijvoorbeeld “geld verliest snel zijn waarde”.\n\nBij elke rij vraag je: is dit toen waar, en is het nu waar? Eén rij die niet klopt, kan de hele vergelijking onderuit halen, als juist die rij de kern is.',
           ],
@@ -2201,7 +2216,6 @@ export default {
       id: 'world.history.blocs',
       gist: 'Na 1945 stonden twee blokken tegenover elkaar, zonder dat de twee leiders rechtstreeks vochten, tot het tussen 1989 en 1991 snel eindigde.',
       title: 'Twee blokken',
-      noModel: 'Het gaat om een volgorde en een kaart van Europa; een model voegt niets toe.',
       pre: [
         {
           q: 'Raad eens: in oktober 1945, kort na de eerste atoombommen, schrijft de Britse schrijver George Orwell al over een “koude oorlog”. Waar is hij bang voor?',
@@ -2261,6 +2275,7 @@ export default {
         {
           id: 'end',
           title: 'Het snelle einde',
+          model: { id: 'world.history.blocs.end', after: 0 },
           teach: [
             'Het einde ging snel. In november 1989 viel de Berlijnse Muur. In oktober 1990 werden de twee Duitslanden weer één. Eind 1991 hield de Sovjet-Unie op te bestaan: ze viel uiteen in losse staten, waaronder Rusland en Oekraïne.',
           ],
@@ -2271,6 +2286,7 @@ export default {
         {
           id: 'words',
           title: 'Vier woorden',
+          model: { id: 'world.history.blocs.words', after: 0 },
           teach: [
             'De NAVO is het bondgenootschap van het westen. Het Warschaupact was het bondgenootschap van de Sovjet-Unie en communistische landen in Oost-Europa, van 1955 tot 1991. Het IJzeren Gordijn was de gesloten grens dwars door Europa. Het Oostblok waren de Sovjet-Unie en de landen in Oost-Europa die haar volgden.',
           ],
@@ -2403,6 +2419,7 @@ export default {
         {
           id: 'proxy',
           title: 'Vechten via anderen',
+          model: { id: 'world.history.proxy.proxy', after: 0 },
           teach: [
             'Rechtstreeks vechten deden de twee niet, elkaar tegenwerken wel. In andere landen steunden ze elk een kant, met geld en wapens, soms ook met eigen soldaten. Dat heet een proxy-oorlog: een oorlog via anderen. In Vietnam stuurde Amerika een groot leger naar het zuiden; de Sovjet-Unie hielp het noorden. In Afghanistan vochten vanaf 1979 Sovjettroepen, en Amerika steunde hun tegenstanders. Alleen al in de oorlog in Vietnam kwamen naar schatting één tot ruim drie miljoen mensen om.',
             'Voor veel Vietnamezen ging het om hun eigen land. Tot 1954 vochten zij tegen Frankrijk, dat Vietnam weer als kolonie wilde besturen. Daarna werd het land voorlopig in noord en zuid verdeeld. In 1956 zouden er verkiezingen voor heel Vietnam komen, maar die kwamen er niet.\n\nDe Noord-Vietnamese generaal Võ Nguyên Giáp noemde de oorlog tegen Amerika eind jaren zestig een rechtvaardige oorlog, om de onafhankelijkheid en vrijheid van zijn volk te beschermen. Ook in het leger van het zuiden vochten Vietnamezen.',
@@ -2581,6 +2598,7 @@ export default {
         {
           id: 'treaty',
           title: 'Wat er getekend is',
+          model: { id: 'world.history.nineties.treaty', after: 0 },
           teach: [
             'Op 12 september 1990 tekenden de twee Duitslanden, Amerika, de Sovjet-Unie, Groot-Brittannië en Frankrijk een verdrag over Duitsland. Artikel 5 gaat over het oosten van dat land. Zodra de Sovjettroepen weg zijn, mogen er Duitse NAVO-eenheden staan, zonder kernwapens. Buitenlandse troepen en kernwapens komen er niet.\n\nArtikel 6: Duitsland mag bij een bondgenootschap horen. Over nieuwe NAVO-leden zegt het verdrag niets: niet dat ze mogen komen, en ook niet dat het verboden is.',
           ],
@@ -2597,6 +2615,7 @@ export default {
         {
           id: 'readers',
           title: 'Vier lezers',
+          model: { id: 'world.history.nineties.readers', after: 1 },
           teach: [
             'De Russische president zei in 2007 dat er garanties zijn gegeven die niet worden nagekomen. Hij haalde de NAVO-chef aan, die in mei 1990 zei dat er geen NAVO-leger buiten Duits gebied zou komen.\n\nDe NAVO noemt die belofte een mythe. Het idee is in 1990 kort geopperd en daarna losgelaten, geen verdrag met Rusland verbiedt nieuwe leden, en landen kiezen zelf of ze lid willen worden.',
             'Het National Security Archive, een Amerikaans onderzoeksarchief, bracht de gespreksverslagen bij elkaar. Het ziet een reeks toezeggingen die over meer gingen dan Oost-Duitsland, vastgelegd in verslagen en niet in verdragen. De latere Russische klachten hebben volgens het archief dus een grond.\n\nDe Duitse veiligheidsonderzoeker Hannes Adomeit leest dezelfde verslagen anders. Bakers woorden gingen over Oost-Duitsland, en verkennende gesprekken zijn volgens hem iets anders dan toezeggingen of garanties.',
@@ -2763,6 +2782,7 @@ export default {
         {
           id: 'four',
           title: 'Vier antwoorden',
+          model: { id: 'world.history.whoended.four', after: 1 },
           teach: [
             'Wie beëindigde de Koude Oorlog? Daar bestaan verschillende antwoorden op.\n\nDe Amerikaanse president zei in 1992 dat Amerika de Koude Oorlog had gewonnen. Gorbatsjov zei in 2014 dat de hervormingen en de democratisering in zijn land de weg hadden gebaand. Zonder die was Europa volgens hem nog tientallen jaren verdeeld gebleven.',
             'Lech Wałęsa leidde de Poolse vakbond Solidariteit. In 2009 zei hij dat de eerste muur al in 1980 omviel, op de Poolse scheepswerven. CFR Education, lesmateriaal van een Amerikaanse denktank, wijst op geld: de Sovjeteconomie had grote gebreken en moest toch een groot leger en veel bondgenoten betalen.\n\nDe historicus Michael Gehler combineert. Zonder de politiek van Gorbatsjov waren de omwentelingen volgens hem niet mogelijk geweest, maar sturen kon Gorbatsjov ze niet.',

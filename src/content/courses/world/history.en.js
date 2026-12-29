@@ -5,7 +5,6 @@ export default {
       id: 'world.history.takeoff',
       gist: 'For centuries an ordinary person barely got richer, until the line bent upward, first in Britain and later elsewhere.',
       title: 'The bend in the line',
-      noModel: 'The line itself shows the bend; a separate model card adds nothing.',
       pre: [
         {
           q: 'Take a guess: a time machine drops you in the fourteenth century. You may pick a village in England, China or India. How much does that choice matter for how well off you will be?',
@@ -29,6 +28,7 @@ export default {
         {
           id: 'bend',
           title: 'The bend',
+          model: { id: 'world.history.takeoff.bend', after: 0 },
           teach: [
             'Britain came first. In the most used reconstruction, an estimate made afterwards, income per person was about 2,400 dollars a year around 1700, 4,300 around 1850 and 7,600 around 1900 (dollars of 2011). That is more than three times as much in two hundred years.\n\nThe bend is less sharp than a chart suggests: growth there began around 1650. The older the figure, the rougher the estimate.',
           ],
@@ -178,6 +178,7 @@ export default {
         {
           id: 'pay',
           title: 'When a machine pays',
+          model: { id: 'world.history.factory.pay', after: 0 },
           teach: [
             'According to the economic historian Robert Allen, machines came first where labour was dear and energy cheap. In England wages were high and there was plenty of coal. Allen’s answer is one of four; the others are in the next lesson.',
             'The Indian Romesh Dutt, a former official in British India, wrote in 1904 that cheap British cloth gave Indians cheaper clothing, but that millions of weavers became farm labourers, because no new industry took the place of the old one. He blames a British policy that held back India’s industry.',
@@ -223,6 +224,7 @@ export default {
         {
           id: 'wait',
           title: 'When workers noticed',
+          model: { id: 'world.history.factory.wait', after: 0 },
           teach: [
             'Making more per person did not at first mean higher pay. According to the textbook CORE, the pay of craftsmen in London stayed flat from about 1750. Only somewhere between 1830 and 1850 did it clearly start to rise. That is eighty to a hundred years: three or four generations.\n\nBy then factories needed more people and child labour was limited. Later workers got the vote and trade unions, and a bigger slice of the pie.',
           ],
@@ -392,6 +394,7 @@ export default {
         {
           id: 'colony',
           title: 'Coal and colonies',
+          model: { id: 'world.history.whyeurope.colony', after: 0 },
           teach: [
             'Kenneth Pomeranz, historian: Britain had plenty of coal, and its colonies in the Americas supplied food for the workers, above all sugar. That sugar was made by enslaved people from Africa.\n\nWhat stays open, and this is our own point: Spain and Portugal had colonies much earlier, yet did not industrialise first.',
           ],
@@ -419,6 +422,7 @@ export default {
         {
           id: 'catch',
           title: 'Catching up',
+          model: { id: 'world.history.whyeurope.catch', after: 0 },
           teach: [
             'Japan began to grow fast after 1870, China and India much later. “China is only returning to its old place” has something true in it: the gap with Europe was small for a long time.\n\nBut the sentence does not say what “place” means: the total, a ranking, or income per person? Around 2022 China stood at about 19,200 dollars per person, Britain at 38,400.',
           ],
@@ -552,6 +556,7 @@ export default {
         {
           id: 'slide',
           title: 'The slide since the year 1000',
+          model: { id: 'world.history.count.slide', after: 0 },
           teach: [
             'A slide with “GDP since the year 1000” looks solid. Ask three questions: whose reconstruction is it, which area is counted, and how many real data points lie behind it?\n\nFor old years the line between two points is often an assumption by its maker.',
           ],
@@ -582,6 +587,7 @@ export default {
         {
           id: 'head',
           title: 'Per person',
+          model: { id: 'world.history.count.head', after: 0 },
           teach: [
             'Count three: per inhabitant, in tonnes of CO2 a year (2025, as of December 2026). United States 14.5, China 8.8, the Netherlands 6.3, the EU 5.4, India 2.2, world 4.7.\n\nWhich count should decide who pays is a political choice. This lesson does not decide it.',
             'At the climate summit of 2021 the Indian prime minister said that India has 17 percent of the world’s population and only 5 percent of the responsibility for emissions. He spoke for a country that takes part in the negotiations itself. In the count added up since 1750, India’s share is just under 4 percent.',
@@ -593,6 +599,7 @@ export default {
         {
           id: 'added',
           title: 'On top, not instead',
+          model: { id: 'world.history.count.added', after: 'example' },
           teach: [
             'A terawatt-hour (TWh) is a billion kilowatt-hours. Coal: about 97 TWh in 1800, 5,700 in 1900 and 46,100 in 2025, the highest of the series. Wood and other old fuels: about 5,600 in 1800 and 11,100 now (a rough estimate).\n\nSo far the new source has mostly come on top of the old ones.',
           ],
@@ -609,6 +616,7 @@ export default {
         {
           id: 'pace',
           title: 'How fast can it go',
+          model: { id: 'world.history.count.pace', after: 1 },
           teach: [
             'The French historian Fressoz says old energy sources never went away: they stayed in use beside the new ones. So he finds “transition” a misleading word.\n\nThe historian Tooze praises his book, but finds that it stops too early, in the early 1990s, and looks mainly at the West. According to him the biggest change is now happening in Asia.',
             'The energy scholar Smil wrote in 2020 that the change will be gradual and long, because of the sheer size of what must be replaced.\n\nHe wrote about the whole world. It says little about what one company can do.',
@@ -720,7 +728,6 @@ export default {
       sober: true,
       gist: 'The Netherlands traded and governed overseas, in Asia and around the Atlantic, and held people in slavery there.',
       title: 'What a colonial empire was',
-      noModel: 'Two world maps as a picture are enough; there is no model or framework for a separate card.',
       pre: [
         {
           q: 'In the seventeenth century the Netherlands had forts and colonies, areas it governed itself, in many places. In one of these four places the Dutch were only guests: they could trade there, but had no say. Which place?',
@@ -734,6 +741,7 @@ export default {
         {
           id: 'empire',
           title: 'Colony and empire',
+          model: { id: 'world.history.colony.empire', after: 0 },
           teach: [
             'A colony is an area that another country, or a company from that country, governs from far away. The people who live there do not decide for themselves. An empire is a state with all the areas it controls. Around 1914 the Dutch East Indies was a colony of the Netherlands, and India of Britain.\n\nA trading post is something else: you may buy and sell there, but the ruler of the country decides.',
           ],
@@ -906,7 +914,7 @@ export default {
       sober: true,
       gist: 'The Netherlands made money from its colonies, paid the slaveholders in 1863 and, after a war (1945-1949), handed over power in Indonesia.',
       title: 'How it worked and how it ended',
-      noModel: 'A timeline from 1945 to 1949 as a picture is enough; there is no model or framework for a separate card.',
+      noModel: 'A row of years adds nothing, and slavery and war are not turned into a diagram here.',
       pre: [
         {
           q: 'In the Netherlands, coffee and chocolate often carry a fair trade label called Max Havelaar. Where does that name come from?',
@@ -1084,7 +1092,6 @@ export default {
       sober: true,
       gist: 'The state apologised for violence in Indonesia, for slavery and to Moluccans; whether that is enough is still debated.',
       title: 'The Netherlands looks back',
-      noModel: 'A bar showing 5.2 percent is enough as a picture; there is no model or framework for a separate card.',
       pre: [
         {
           q: 'Your company proudly reports: “Only 5 percent of customers complained.” Which question helps you most to understand that figure?',
@@ -1129,6 +1136,7 @@ export default {
         {
           id: 'date',
           title: 'When did Indonesia begin?',
+          model: { id: 'world.history.reckoning.date', after: 0 },
           teach: [
             'Indonesia celebrates its independence on 17 August 1945. For a long time the Netherlands kept to 27 December 1949, the day of the transfer. In June 2023 the prime minister said that the Netherlands recognises 17 August “fully and without reservation”.\n\nLegally nothing changed, his spokesperson said: contracts from 1945-1949 remain valid.',
             'The Indonesian historian Bonnie Triyana says: I am glad about it, but without legal consequences it is not really different from earlier Dutch statements.\n\nThe RMS, a Moluccan government in exile, says: this is an attack on our right to exist. It proclaimed a state of its own in 1950 and relies on the transfer of 1949.',
@@ -1292,6 +1300,7 @@ export default {
         {
           id: 'sentence',
           title: 'Three questions',
+          model: { id: 'world.history.legacy.sentence', after: 'example' },
           teach: [
             '“That country is poor because of colonisation.” “That country is rich because of good rules.” You can test sentences like these with three questions.\n\nDoes it hold elsewhere too? What else could explain it? And who wrote down what we know about it?',
           ],
@@ -1349,6 +1358,7 @@ export default {
         {
           id: 'doubt',
           title: 'Doubt and reply',
+          model: { id: 'world.history.legacy.doubt', after: 1 },
           teach: [
             'The Nobel jury, too, wrote: that good rules and prosperity go together does not yet mean that one causes the other. So the researchers used old death rates of settlers as extra evidence.\n\nEconomist David Albouy says: those figures are too weak. Of the 64 countries, 36 were given another country’s figure. Correct the data and the link is no longer firm.',
             'The researchers say: our result stands. It even gets stronger if you tone down the most extreme figures. And leaving out almost 60 percent of the data is an arbitrary choice.\n\nThat is how it often goes: a prize is not the end point, and neither is a criticism.',
@@ -1480,7 +1490,6 @@ export default {
       sober: true,
       gist: 'There were two world wars: the Netherlands stayed neutral in the first and was occupied in the second, the war of the Holocaust.',
       title: 'Two wars in outline',
-      noModel: 'Two timelines in a picture are enough; there is no model or framework to put on a separate card.',
       pre: [
         {
           q: 'Take a guess: here are four made-up newspaper headlines from 1916, in the middle of the First World War. The Netherlands is neutral. Which headline cannot come from that year?',
@@ -1505,6 +1514,7 @@ export default {
         {
           id: 'neutral',
           title: 'The Netherlands stays neutral',
+          model: { id: 'world.history.twowars.neutral', after: 0 },
           teach: [
             'The Netherlands was neutral: it took no side and did not fight. That worked partly because Germany and Britain both gained from it. Belgium was invaded, and in 1914 around a million Belgians fled to the Netherlands.\n\nThe war was still felt: trade seized up, hundreds of Dutch ships were lost to mines and torpedoes, and food was rationed.',
           ],
@@ -1551,6 +1561,7 @@ export default {
         {
           id: 'asia',
           title: 'The war in Asia',
+          model: { id: 'world.history.twowars.asia', after: 0 },
           teach: [
             'In Asia, Japan had been at war with China since 1937; historians estimate that 14 to 20 million Chinese died there. In 1942 Japan invaded the Dutch East Indies. Dutch people, and later also Indo-Dutch people, were put into camps. Many Indonesians suffered and died, among other things from forced labour.\n\nJapan surrendered on 15 August 1945, three months after the Netherlands was freed. For people in the Indies peace had not come yet: a war over the independence of Indonesia followed, until 1949.',
           ],
@@ -1704,6 +1715,7 @@ export default {
         {
           id: 'decree',
           title: 'Ruling by decree',
+          model: { id: 'world.history.weimar.decree', after: 1 },
           teach: [
             'Article 48 of the constitution let the president issue an emergency decree: a rule without asking parliament first. From 1930 chancellors governed that way, instead of with a majority.\n\nIn November 1932 Hitler’s party fell from 37 to 33 percent. It was still the largest, but had no majority. On 30 January 1933 President Hindenburg appointed him chancellor all the same, urged on by conservative politicians who thought they could steer him.',
             'A month later the parliament building burned. Hitler talked the president into an emergency decree that suspended civil liberties indefinitely. With that same rule for emergencies he built his dictatorship.',
@@ -1715,6 +1727,7 @@ export default {
         {
           id: 'choice',
           title: 'Was it bound to happen?',
+          model: { id: 'world.history.weimar.choice', after: 'example' },
           teach: [
             'Some say afterwards that the republic was doomed from the start. According to the US Holocaust Memorial Museum you can only say that with hindsight: the rise of the Nazis was not inevitable.\n\nMany factors played a part, including timing, circumstances and sheer luck. At each step people could choose otherwise, and the pressure of the treaty, the money and the crisis was real.',
           ],
@@ -1865,6 +1878,7 @@ export default {
         {
           id: 'clark',
           title: 'Clark: no single culprit',
+          model: { id: 'world.history.debates.clark', after: 1 },
           teach: [
             'In 2012 the historian Christopher Clark, who teaches in England, wrote that the war was “a tragedy, not a crime”. In his view all the great powers contributed to it, and he sees no point in searching for one guilty party.\n\nThe German historian Gerd Krumeich disagrees. He holds that Germany bore the greatest responsibility, because it used the quarrel to try out whether Russia would dare to go to war. This debate is always fed by the politics of the moment too, writes Mombauer.',
             'In Serbia it is told differently. Vladimir Ćorović, one of the best-known Serbian historians between the world wars, wrote that leaders in Vienna wanted to break Serbia. In his view the murder of the heir to the throne in Sarajevo was a pretext, and Serbia had nothing to do with it.\n\nMost Serbian school books today also call the murder a pretext. The cause was the struggle for power between the great powers (study by Dedović and Sindbæk Andersen, 2017).',
@@ -2039,6 +2053,7 @@ export default {
         {
           id: 'test',
           title: 'Two columns',
+          model: { id: 'world.history.analogy.test', after: 0 },
           teach: [
             'Put two columns side by side: then and now. Give every condition that the comparison needs its own row, for instance “money loses its value fast”.\n\nFor each row ask: was it true then, and is it true now? One row that fails can bring down the whole comparison, if that row is the core.',
           ],
@@ -2201,7 +2216,6 @@ export default {
       id: 'world.history.blocs',
       gist: 'After 1945 two blocs faced each other, without the two leaders fighting directly, until it ended quickly between 1989 and 1991.',
       title: 'Two blocs',
-      noModel: 'This is about an order of events and a map of Europe; a model adds nothing.',
       pre: [
         {
           q: 'Take a guess: in October 1945, soon after the first atomic bombs, the British writer George Orwell already writes about a “cold war”. What is he afraid of?',
@@ -2261,6 +2275,7 @@ export default {
         {
           id: 'end',
           title: 'The quick end',
+          model: { id: 'world.history.blocs.end', after: 0 },
           teach: [
             'The end came fast. In November 1989 the Berlin Wall fell. In October 1990 the two Germanys became one again. At the end of 1991 the Soviet Union stopped existing: it broke up into separate states, among them Russia and Ukraine.',
           ],
@@ -2271,6 +2286,7 @@ export default {
         {
           id: 'words',
           title: 'Four words',
+          model: { id: 'world.history.blocs.words', after: 0 },
           teach: [
             'NATO is the alliance of the west. The Warsaw Pact was the alliance of the Soviet Union and communist countries in Eastern Europe, from 1955 to 1991. The Iron Curtain was the closed border right across Europe. The Eastern Bloc was the Soviet Union and the countries in Eastern Europe that followed it.',
           ],
@@ -2402,6 +2418,7 @@ export default {
         {
           id: 'proxy',
           title: 'Fighting through others',
+          model: { id: 'world.history.proxy.proxy', after: 0 },
           teach: [
             'The two did not fight each other directly, but they did work against each other. In other countries each backed a side, with money and weapons, sometimes with its own soldiers too. This is called a proxy war: a war through others. In Vietnam America sent a large army to the south; the Soviet Union helped the north. In Afghanistan Soviet troops fought from 1979, and America backed their opponents. In the war in Vietnam alone, an estimated one to over three million people died.',
             'For many Vietnamese it was about their own country. Until 1954 they fought France, which wanted to rule Vietnam as a colony again. Then the country was provisionally divided into north and south. Elections for the whole of Vietnam were due in 1956, but they never came.\n\nIn the late 1960s the North Vietnamese general Võ Nguyên Giáp called the war against America a just war, to protect the independence and freedom of his people. Vietnamese fought in the army of the south as well.',
@@ -2579,6 +2596,7 @@ export default {
         {
           id: 'treaty',
           title: 'What was signed',
+          model: { id: 'world.history.nineties.treaty', after: 0 },
           teach: [
             'On 12 September 1990 the two Germanys, America, the Soviet Union, Britain and France signed a treaty on Germany. Article 5 is about the east of that country. Once the Soviet troops have left, German NATO units may be stationed there, without nuclear weapons. Foreign troops and nuclear weapons may not.\n\nArticle 6: Germany may belong to an alliance. On new NATO members the treaty says nothing: not that they may come, and not that it is forbidden.',
           ],
@@ -2595,6 +2613,7 @@ export default {
         {
           id: 'readers',
           title: 'Four readers',
+          model: { id: 'world.history.nineties.readers', after: 1 },
           teach: [
             'The Russian president said in 2007 that guarantees were given that are not being observed. He quoted the head of NATO, who said in May 1990 that there would be no NATO army outside German territory.\n\nNATO calls that promise a myth. The idea was floated briefly in 1990 and then dropped, no treaty with Russia forbids new members, and countries choose for themselves whether they want to join.',
             'The National Security Archive, an American research archive, brought the records of the talks together. It sees a series of assurances that covered more than East Germany, written down in records and not in treaties. So the later Russian complaints have a basis, the archive says.\n\nThe German security scholar Hannes Adomeit reads the same records differently. Baker’s words were about East Germany, and exploratory talks are, in his view, something other than commitments or guarantees.',
@@ -2761,6 +2780,7 @@ export default {
         {
           id: 'four',
           title: 'Four answers',
+          model: { id: 'world.history.whoended.four', after: 1 },
           teach: [
             'Who ended the Cold War? There are different answers to that.\n\nThe American president said in 1992 that America had won the Cold War. Gorbachev said in 2014 that the reforms and democratisation in his country had paved the way. Without them, he said, Europe would have stayed divided for decades longer.',
             'Lech Wałęsa led the Polish trade union Solidarity. In 2009 he said that the first wall had already fallen in 1980, in the Polish shipyards. CFR Education, teaching material from an American think tank, points to money: the Soviet economy had serious flaws and still had to pay for a large army and many allies.\n\nThe historian Michael Gehler combines. Without Gorbachev’s policy, he writes, the upheavals would not have been possible, but Gorbachev could not steer them.',
