@@ -541,6 +541,7 @@ export default {
         {
           id: 'isisnot',
           title: 'Is/is-not: making the problem smaller',
+          model: { id: 'pm.intake.problemstatement.isisnot', after: 1 },
           teach: [
             'An is/is-not analysis makes the problem smaller. You set side by side where the problem does and doesn’t occur: which line yes, which no; which shift yes, which no; since when yes, before it no.',
             'The differences are your clues: if it only happens on the night shift, you look for what is different at night. You do not have to know why yet. The method comes from Kepner and Tregoe, two management advisers from the 1960s.',
@@ -2814,6 +2815,7 @@ export default {
         {
           id: 'payback',
           title: 'The payback period',
+          model: { id: 'pm.intake.value.payback', after: 1 },
           teach: [
             'If a project costs €30,000 and yields €2,500 a month net, it has paid for itself after 12 months. The simplest measure is the payback period: one-off costs divided by the net benefits per month or per year (benefits minus the costs that stay). This is how you work it out: first add up the one-off costs, then the benefits per month, subtract the costs that stay, and divide.',
             'Many companies use a rule of thumb, such as “under two years”, but that differs by company and sector. Ask the controller, the company’s finance specialist: “What payback period do you consider good?”',
@@ -3493,6 +3495,7 @@ export default {
         {
           id: 'npv',
           title: 'Bringing later euros back',
+          model: { id: 'pm.intake.sensitivity.npv', after: 1 },
           teach: [
             'Say you get a hundred euros today or in three years. Today is better: you can invest it now, or borrowing costs money. That is why finance people often calculate with net present value (NPV): you divide future benefits by (1 + r) to the power of the year. The r is the discount rate: the minimum return the company expects. It differs by company; 8 to 10% is common, but ask the controller.',
             'An example: investment €100,000, benefits €50,000 a year, three years, 8%. Year 1: 50,000 / 1.08 = €46,296. Year 2: 50,000 / 1.08² = €42,867. Year 3: €39,692. Together €128,855, minus the investment: NPV about €28,855. Positive means: more than the minimum return. Let the controller do the sums; you need to understand what the number says.',

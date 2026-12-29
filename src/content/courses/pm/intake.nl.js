@@ -540,6 +540,7 @@ export default {
         {
           id: 'isisnot',
           title: 'Is/is-niet: het probleem kleiner maken',
+          model: { id: 'pm.intake.problemstatement.isisnot', after: 1 },
           teach: [
             'Een is/is-niet-analyse (is/is-not analysis) maakt het probleem kleiner. Je zet naast elkaar waar het probleem wel en niet optreedt: welke lijn wel, welke niet; welke dienst wel, welke niet; sinds wanneer wel, daarvoor niet.',
             'De verschillen zijn je aanwijzingen: gebeurt het alleen in de nachtdienst, dan zoek je naar wat er ’s nachts anders is. Je hoeft nog niet te weten waarom. De methode komt van Kepner en Tregoe, twee managementadviseurs uit de jaren zestig.',
@@ -2816,6 +2817,7 @@ export default {
         {
           id: 'payback',
           title: 'De terugverdientijd',
+          model: { id: 'pm.intake.value.payback', after: 1 },
           teach: [
             'Kost een project €30.000 en levert het netto €2.500 per maand op, dan is het na 12 maanden terugverdiend. De eenvoudigste maat is de terugverdientijd (payback period): eenmalige kosten gedeeld door de netto baten per maand of per jaar (baten min de kosten die blijven). Zo reken je: eerst de eenmalige kosten optellen, dan de baten per maand, dan de blijvende kosten daarvan aftrekken, en delen.',
             'Veel bedrijven hanteren een vuistregel, zoals “onder de twee jaar”, maar dat verschilt per bedrijf en sector. Vraag het de controller, de financiële specialist van het bedrijf: “Welke terugverdientijd vinden jullie goed?”',
@@ -3500,6 +3502,7 @@ export default {
         {
           id: 'npv',
           title: 'Euro’s van later terugrekenen',
+          model: { id: 'pm.intake.sensitivity.npv', after: 1 },
           teach: [
             'Stel, je krijgt honderd euro vandaag of over drie jaar. Vandaag is beter: je kunt het nu beleggen, of lenen kost geld. Daarom rekenen financiële mensen vaak met netto contante waarde (net present value, NPV): toekomstige baten deel je door (1 + r) tot de macht van het jaar. De r is de disconteringsvoet (discount rate): het rendement dat het bedrijf minimaal verwacht. Die verschilt per bedrijf; 8 tot 10% is gangbaar, maar vraag het de controller.',
             'Een voorbeeld: investering €100.000, baten €50.000 per jaar, drie jaar, 8%. Jaar 1: 50.000 / 1,08 = €46.296. Jaar 2: 50.000 / 1,08² = €42.867. Jaar 3: €39.692. Samen €128.855, min de investering: NPV ongeveer €28.855. Positief betekent: meer dan het minimale rendement. Laat de controller rekenen; jij moet snappen wat het getal zegt.',

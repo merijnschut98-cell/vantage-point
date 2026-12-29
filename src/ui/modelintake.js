@@ -77,7 +77,7 @@ export function gap(m, L) {
   out.push(...text(53, base + 20, L(m.normName), { width: 90, cls: 'mc-m' }), ...text(155, base + 20, L(m.nowName), { width: 90, cls: 'mc-m' }));
   m.tags.forEach((t, i) => out.push(rect(2 + i * 101, 2, 94, 36, 'mc-node'), ...text(49 + i * 101, 20, L(t), { width: 92, cls: b() })));
   out.push(line(49, 40, 155, top, 'mc-line'), line(150, 40, 155, top, 'mc-line'), line(251, 40, 155, top, 'mc-line'));
-  out.push(rect(2, 288, 296, 40, 'mc-lost'), line(14, 308, 60, 308, 'mc-line'), ...text(178, 308, L(m.leftout), { width: 220, cls: 'mc-m' }));
+  out.push(rect(2, 288, 296, 40, 'mc-lost'), line(24, 300, 40, 316, 'mc-arc'), line(40, 300, 24, 316, 'mc-arc'), ...text(178, 308, L(m.leftout), { width: 220, cls: 'mc-m' }));
   return [out, 330];
 }
 

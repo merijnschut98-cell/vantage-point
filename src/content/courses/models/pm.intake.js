@@ -120,6 +120,29 @@ export default {
     work: L('“Aan de inpaktafel zijn sinds mei bij 5 van de 100 dozen de labels fout; de norm is 2.” Waarom dat zo is, komt later.', '“At the packing table, 5 in 100 boxes have had wrong labels since May; the norm is 2.” Why that is comes later.'),
   },
 
+  'pm.intake.problemstatement.isisnot': {
+    shape: 'contrast',
+    name: L('Is / is niet', 'Is / is not'),
+    by: L('Naar Charles Kepner en Benjamin Tregoe, The Rational Manager, 1965. Eigen tekening.', 'After Charles Kepner and Benjamin Tregoe, The Rational Manager, 1965. Own drawing.'),
+    source: 'https://umbrex.com/resources/frameworks/problem-solving-frameworks/kepner-tregoe-problem-analysis/',
+    alt: L('Tabel met kolommen is, is niet en verschil. Bij waar: klanten in het zuiden, niet in het noorden, andere vervoerder.', 'Table with columns is, is not and difference. At where: customers in the south, not in the north, other haulier.'),
+    draw: {
+      columns: [L('is', 'is'), L('is niet', 'is not'), L('verschil', 'difference')],
+      rows: [
+        { label: L('wat', 'what') },
+        { label: L('waar', 'where'), cells: [L('het zuiden', 'the south'), L('het noorden', 'the north'), L('andere vervoerder', 'other haulier')] },
+        { label: L('wanneer', 'when') },
+        { label: L('hoeveel', 'how much') },
+      ],
+    },
+    parts: [
+      [L('Is', 'Is'), L('Waar en wanneer het probleem wel optreedt.', 'Where and when the problem does occur.')],
+      [L('Is niet', 'Is not'), L('Waar het niet optreedt, terwijl dat wel had gekund.', 'Where it does not occur, although it could have.')],
+      [L('Verschil', 'Difference'), L('Wat alleen aan de “is”-kant zo is. Een aanwijzing, nog geen oorzaak.', 'What is true only on the “is” side. A clue, not yet a cause.')],
+    ],
+    work: L('Gedeukte dozen komen aan bij klanten in het zuiden, niet in het noorden. Het zuiden heeft sinds augustus een andere vervoerder. Kijk daar eerst; bewezen is nog niets.', 'Dented boxes reach customers in the south, not in the north. The south has had another haulier since August. Look there first; nothing is proven yet.'),
+  },
+
   'pm.intake.issuetree.tree': {
     shape: 'blocks',
     by: L('MECE: Barbara Minto (McKinsey), eind jaren zestig. Eigen tekening.', 'MECE: Barbara Minto (McKinsey), late 1960s. Own drawing.'),
@@ -144,7 +167,7 @@ export default {
     parts: [
       [L('Welke data', 'Which data'), L('Een lijst of export die echt bestaat.', 'A list or export that really exists.')],
       [L('Van wie', 'From whom'), L('Een naam, met een datum erbij.', 'A name, with a date.')],
-      [L('Welke periode', 'Which period'), L('Lang genoeg om toeval uit te sluiten.', 'Long enough to rule out chance.')],
+      [L('Welke periode', 'Which period'), L('Bijvoorbeeld acht weken, zodat één rare week niet alles bepaalt.', 'For example eight weeks, so one odd week does not decide everything.')],
       [L('De grens', 'The line'), L('Vooraf de grens: bij welke uitkomst geldt tak weg of tak houden.', 'Set the line first: which result means drop the branch or keep the branch.')],
     ],
     work: L('Vermoeden: klachten komen door verkeerde adressen. Vraag de klantenservice om de klachtenlijst van twee maanden. Minder dan 30% adresfouten? Dan tak weg.', 'Hunch: complaints come from wrong addresses. Ask customer service for two months of complaints. Under 30% address errors? Drop the branch.'),
@@ -197,7 +220,7 @@ export default {
   'pm.intake.coalition.core': {
     shape: 'threerings',
     by: L('Guiding coalition: John Kotter, Leading Change, 1996. Eigen tekening.', 'Guiding coalition: John Kotter, Leading Change, 1996. Own drawing.'),
-    source: 'https://www.kotterinc.com/methodology/8-steps/',
+    source: 'https://www.kotterinc.com/bookshelf/leading-change/',
     name: L('De coalitie die draagt', 'The coalition that carries it'),
     alt: L('Drie cirkels die elkaar overlappen, positie, kennis en geloofwaardigheid, met de verandering in het midden.', 'Three overlapping circles, position, knowledge and credibility, with the change in the middle.'),
     draw: { inside: L('verandering', 'change'), sides: [L('positie', 'position'), L('kennis', 'knowledge'), L('geloofwaardigheid', 'credibility')], note: L('met een kleine groep', 'as a small group') },
@@ -297,10 +320,27 @@ export default {
     work: L('“Kun je de nachtploeg ook trainen?” Vier regels op een half A4: twee sessies, twee dagen extra, minder fouten ’s nachts, pilot een week later.', '“Could you train the night shift too?” Four lines on half a page: two sessions, two extra days, fewer night errors, pilot a week later.'),
   },
 
+  'pm.intake.value.payback': {
+    shape: 'cashline',
+    own: true, by: OWN,
+    name: L('Terugverdientijd', 'Payback period'),
+    alt: L('De stand van het geld begint op min € 20.000, gaat na 2,5 jaar door nul en eindigt na 4 jaar op plus € 12.000.', 'The cash starts at minus €20,000, crosses zero after 2.5 years and ends at plus €12,000 after 4 years.'),
+    draw: {
+      invest: 20000, saving: 8000, years: 4,
+      back: L('terug na', 'paid back after'), yearsName: L('jaar', 'years'), y: L('stand van het geld', 'cash so far'), x: L('jaar', 'year'),
+    },
+    parts: [
+      [L('Eenmalige kosten', 'One-off costs'), L('Wat je één keer betaalt. De stand van het geld begint dus onder nul.', 'What you pay once, so the cash so far starts below zero.')],
+      [L('Netto baten', 'Net benefits'), L('Baten per jaar min de kosten die blijven.', 'Yearly benefits minus the costs that stay.')],
+      [L('Terugverdientijd', 'Payback period'), L('Eenmalige kosten gedeeld door netto baten: waar de lijn door nul gaat.', 'One-off costs divided by net benefits: where the line crosses zero.')],
+    ],
+    work: L('Een etikettenprinter kost eenmalig € 20.000. Hij levert € 10.000 per jaar op, de licentie kost € 2.000 per jaar. Netto € 8.000, dus terug na 2,5 jaar.', 'A label printer costs €20,000 once. It brings in €10,000 a year and the licence costs €2,000 a year. €8,000 net, so paid back after 2.5 years.'),
+  },
+
   'pm.intake.proposal.scq': {
     shape: 'scqline',
     by: L('SCQ: Barbara Minto, The Pyramid Principle. Eigen tekening.', 'SCQ: Barbara Minto, The Pyramid Principle. Own drawing.'),
-    source: 'https://slidemodel.com/scqa-framework-guide/',
+    source: 'https://barbaraminto.com/',
     name: L('SCQ: eerst hun verhaal', 'SCQ: their story first'),
     alt: L('Rustige lijn (situatie) die breekt (complicatie), dan een vraagteken en daaronder het antwoord.', 'A calm line (situation) that breaks (complication), then a question mark and below it the answer.'),
     draw: { situation: L('situatie', 'situation'), complication: L('complicatie', 'complication'), question: L('vraag', 'question'), reply: L('jouw antwoord', 'your answer') },
@@ -340,5 +380,23 @@ export default {
       [L('Jaren', 'Years'), L('Onderaan lees je de terugverdientijd in jaren af.', 'Along the bottom you read the payback time in years.')],
     ],
     work: L('Een investering van €30.000, baten €15.000 per jaar. De breedste balk zegt: zoek eerst uit of de baten kloppen.', 'An investment of €30,000, benefits of €15,000 a year. The widest bar says: check the benefits first.'),
+  },
+
+  'pm.intake.sensitivity.npv': {
+    shape: 'discount',
+    own: true, by: OWN,
+    name: L('Netto contante waarde', 'Net present value'),
+    alt: L('Drie keer € 20.000 is bij 10% vandaag zo’n € 18.200, € 16.500 en € 15.000. Samen min € 40.000 investering blijft € 9.700 over.', 'Three times €20,000 at 10% is worth about €18,200, €16,500 and €15,000 today. Together, minus the €40,000 investment, €9,700 is left.'),
+    draw: {
+      rate: 10, amount: 20000, years: 3, invest: 40000,
+      got: L('wat je later krijgt', 'what you get later'), worth: L('wat het vandaag waard is', 'what it is worth today'), year: L('jaar', 'year'),
+      sumName: L('samen, afgerond', 'together, rounded'), paid: L('investering', 'investment'), npv: L('NPV', 'NPV'),
+    },
+    parts: [
+      [L('Later geld', 'Later money'), L('Het stippelvak is wat je later krijgt: drie jaar elk jaar € 20.000.', 'The dotted box is what you get later: €20,000 a year for three years.')],
+      [L('Vandaag waard', 'Worth today'), L('Wat het vandaag waard is: minder, want geld van nu kan hier 10% per jaar opbrengen.', 'What it is worth today: less, because money you have now can earn 10% a year here.')],
+      [L('NPV', 'NPV'), L('De drie bedragen samen, afgerond op honderden, min de investering.', 'The three amounts together, rounded to hundreds, minus the investment.')],
+    ],
+    work: L('Een palletwikkelaar kost € 40.000 en bespaart drie jaar lang elk jaar € 20.000. Dat lijkt € 20.000 winst, in geld van vandaag is het € 9.700. Vraag de controller welk percentage hij gebruikt.', 'A pallet wrapper costs €40,000 and saves €20,000 a year for three years. That looks like €20,000 profit, in today’s money it is €9,700. Ask the controller which percentage they use.'),
   },
 };
