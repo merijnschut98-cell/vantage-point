@@ -312,7 +312,7 @@ export default {
           why: 'Eerst verdween er werk, dus konden werkenden weinig eisen. Toen fabrieken meer mensen zochten, ging het loon omhoog. Stemrecht en vakbonden kwamen daarna, en zorgden dat werkenden bleven meedelen.',
         },
         {
-          q: 'Toen machines het spinnen en weven overnamen, merkte de een dat heel anders dan de ander. Koppel elke persoon aan wat de machines voor hem of haar betekenden.',
+          q: 'Machines namen het spinnen en weven over. Koppel elke persoon aan wat dat voor die persoon betekende.',
           kind: 'match',
           hint: 'Vraag bij elke persoon: koopt, maakt of bezit die iets?',
           pairs: [
@@ -321,7 +321,7 @@ export default {
             ['De eigenaar van een vroege Engelse fabriek', 'Meer winst, omdat de lonen vlak bleven'],
             ['Een achterkleinkind van een vakman in Londen', 'Een loon dat eindelijk meestijgt'],
           ],
-          why: 'Wat de wever overkwam, beschreef de Indiër Romesh Dutt in 1904. Vraag bij nieuwe techniek dus niet alleen of ze iets oplevert, maar ook voor wie en wanneer. Dezelfde machine kan voor de een winst zijn en voor de ander verlies.',
+          why: 'Wat de wever overkwam, beschreef de Indiër Romesh Dutt in 1904. Vraag bij nieuwe techniek dus niet alleen of ze iets oplevert, maar ook voor wie en wanneer.',
         },
       ],
       situation: {
@@ -487,7 +487,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Vier gasten aan tafel leggen uit waarom de industrie in Europa begon. Koppel elke zin aan het soort uitleg.',
+          q: 'Vier gasten leggen uit waarom de industrie in Europa begon. Koppel elke zin aan het soort uitleg.',
           kind: 'match',
           hint: 'Zoek in elke zin wat het verschil maakte.',
           pairs: [
@@ -496,7 +496,7 @@ export default {
             ['“In China hield een sterke overheid nieuwe dingen tegen.”', 'Staat en cultuur'],
             ['“Er lagen kolen dichtbij, en tot slaaf gemaakte mensen maakten overzee de suiker.”', 'Kolen en koloniën'],
           ],
-          why: 'Elke uitleg wordt door serieuze historici verdedigd. Ze sluiten elkaar niet uit; de vraag is wat het zwaarst woog. Vraag dus bij elke zin ook wat die niet verklaart.',
+          why: 'Elke uitleg wordt door serieuze historici verdedigd. Ze sluiten elkaar niet uit. Vraag dus bij elke zin ook wat die niet verklaart.',
         },
         {
           q: 'Een Indiase politicus schreef in 1901 over India onder Brits bestuur. Een historicus uit Guyana schreef in 1972 over Afrika en Europa. Wat wilden ze allebei laten zien?',
@@ -1046,7 +1046,7 @@ export default {
           kind: 'order',
           hint: 'Begin met de vraag wie het land bestuurde voordat iemand de onafhankelijkheid kon uitroepen.',
           items: ['Japan bezet Nederlands-Indië', 'Japan geeft zich over', 'Soekarno roept de onafhankelijkheid uit', 'Nederland voert twee grote militaire operaties uit', 'Nederland draagt de soevereiniteit over'],
-          why: 'Japan bezette het gebied in 1942 en gaf zich op 15 augustus 1945 over. Twee dagen later sprak Soekarno. De operaties waren in 1947 en 1948-1949, de overdracht op 27 december 1949.',
+          why: 'Japan bezette het gebied in 1942 en gaf zich op 15 augustus 1945 over. Twee dagen later sprak Soekarno. De operaties waren in 1947 en 1948-1949, de overdracht in 1949.',
         },
         {
           q: 'Ook bedrijven kiezen soms een woord dat netter klinkt dan wat er gebeurt. Koppel elke zin aan wat er echt aan de hand is.',
@@ -1245,16 +1245,16 @@ export default {
           why: 'Vanaf 1969 hield de regering vol dat het om uitzonderingen ging. In 2016 besloot zij het onderzoek te betalen. In februari 2022 kwam de conclusie, en dezelfde dag bood het kabinet excuses aan.',
         },
         {
-          q: 'De Nederlandse staat bood excuses aan voor onder meer slavernij, geweld in Indonesië en de behandeling van Molukkers. Vier mensen reageren. Koppel elke reactie aan wat die persoon vindt.',
+          q: 'De Nederlandse staat bood excuses aan voor onder meer slavernij, geweld in Indonesië en de behandeling van Molukkers. Koppel elke reactie aan wat die persoon vindt.',
           kind: 'match',
           hint: 'Let op: vindt iemand excuses niet nodig, niet genoeg, te laat of te breed?',
           pairs: [
-            ['“Dit is eeuwen geleden, daar kan niemand van nu iets aan doen.”', 'Excuses zijn niet nodig'],
-            ['“Woorden zijn mooi, maar er moet ook geld komen.”', 'Excuses zijn niet genoeg'],
-            ['“Mijn ouders hadden dit moeten horen, maar zij leven niet meer.”', 'Excuses hadden eerder moeten komen'],
+            ['“Dit is eeuwen geleden, daar kan niemand van nu iets aan doen.”', 'Niet nodig'],
+            ['“Woorden zijn mooi, maar er moet ook geld komen.”', 'Niet genoeg'],
+            ['“Mijn ouders hadden dit moeten horen, maar zij leven niet meer.”', 'Hadden eerder moeten komen'],
             ['“Nu lijkt het of elke soldaat van toen een misdadiger was.”', 'Een hele groep krijgt de schuld'],
           ],
-          why: 'Alle vier praten over excuses, maar over iets anders: of ze nodig zijn, wat erna komt, wanneer ze kwamen en wie zich beschuldigd voelt. Vraag dus eerst wat iemand dwarszit, voor je antwoord geeft.',
+          why: 'Alle vier praten over excuses, maar over iets anders. Vraag dus eerst wat iemand dwarszit, voor je antwoord geeft.',
         },
         {
           q: 'Welke zinnen kun je nazoeken, en zijn dus geen mening? Kies alle juiste antwoorden.',
@@ -1446,7 +1446,7 @@ export default {
           why: 'Elders kijken, vroeger en later vergelijken en de bron nagaan kunnen de uitleg allemaal sterker of zwakker maken. Of een zin lekker klinkt, zegt niets over of hij klopt.',
         },
         {
-          q: 'Vier uitspraken klinken overtuigend, maar bij elke moet je iets vragen. Koppel elke uitspraak aan de beste vraag.',
+          q: 'Vier uitspraken klinken overtuigend. Koppel elke uitspraak aan de beste vraag.',
           kind: 'match',
           hint: 'Zoek bij elke uitspraak de zwakke plek.',
           pairs: [
@@ -1455,7 +1455,7 @@ export default {
             ['“Volgens het koloniale bestuur was de bevolking tevreden.”', 'Wie schreef dat op?'],
             ['“Dit plan werkte in Zwolle, dus het werkt overal.”', 'Lijken andere plaatsen daar wel op?'],
           ],
-          why: 'Oorzaak en gevolg omdraaien, van een gemiddelde naar één geval springen, de schrijver vergeten en van één plek naar overal gaan: deze vier fouten kom je op het werk net zo vaak tegen als in de geschiedenis.',
+          why: 'Oorzaak en gevolg omdraaien, van een gemiddelde naar één geval springen, de schrijver vergeten en van één plek naar overal gaan: deze vier fouten kom je ook op het werk tegen.',
         },
         {
           q: 'Hoe kan een oude grens in Afrika nog steeds gevolgen hebben? Zet de stappen van vroeg naar laat.',
@@ -1497,7 +1497,7 @@ export default {
           id: 'first',
           title: 'De eerste oorlog',
           teach: [
-            'De Eerste Wereldoorlog duurde van 1914 tot 1918. Hij begon nadat een Bosnische Serviër in Sarajevo de troonopvolger van Oostenrijk-Hongarije had doodgeschoten. Dat land, Duitsland en het Ottomaanse (Turkse) Rijk vochten tegen onder meer Frankrijk, Groot-Brittannië en Rusland, en later ook de Verenigde Staten.\n\nEr werd ook gevochten in Afrika, Azië en het Midden-Oosten, en koloniën leverden soldaten: vrijwilligers, dienstplichtigen en gedwongen mannen. Ongeveer tien miljoen soldaten en minstens evenveel burgers kwamen om (Canon van Nederland).',
+            'De Eerste Wereldoorlog duurde van 1914 tot 1918. Hij begon nadat een Bosnische Serviër de troonopvolger van Oostenrijk-Hongarije had doodgeschoten. Dat land, Duitsland en het Ottomaanse (Turkse) Rijk vochten tegen onder meer Frankrijk, Groot-Brittannië, Rusland en later de Verenigde Staten.\n\nEr werd ook gevochten in Afrika, Azië en het Midden-Oosten. Koloniën leverden soldaten: vrijwilligers, dienstplichtigen en gedwongen mannen. Ongeveer tien miljoen soldaten en minstens evenveel burgers kwamen om (Canon van Nederland).',
             'Tijdens die oorlog, in 1915 en 1916, liet de Ottomaanse regering Armeniërs, een christelijke minderheid, wegvoeren en vermoorden. Minstens 664.000 en mogelijk 1,2 miljoen mensen kwamen om (US Holocaust Memorial Museum). Dit is de Armeense genocide: een poging een heel volk te vernietigen.\n\nDe Tweede Kamer erkent haar zo. Het Nederlandse kabinet zegt “de kwestie van de Armeense genocide” (stand april 2026). De Turkse regering zegt dat Armeniërs, Turken en anderen toen zwaar leden, en wijst het woord genocide af.',
           ],
           why: ['De naam “wereldoorlog” zegt iets: miljoenen mensen op meerdere werelddelen werden meegetrokken in een ruzie die in Europa begon.', 'Wie een misdaad een naam geeft, zegt ook iets over schuld. Daarom letten regeringen zo op dat ene woord, meer dan honderd jaar later.'],
@@ -1616,10 +1616,10 @@ export default {
           why: 'In de eerste oorlog bleef Nederland neutraal en vluchtten veel Belgen erheen. De Duitse bezetting, de hongerwinter en de Japanse bezetting van Indië horen bij de Tweede Wereldoorlog.',
         },
         {
-          q: 'Zet deze momenten uit de twee wereldoorlogen in de volgorde van de tijd, van vroeg naar laat.',
+          q: 'Zet deze momenten uit de twee wereldoorlogen in volgorde, van vroeg naar laat.',
           kind: 'order',
           hint: 'Begin bij de oorlog waarin Nederland neutraal bleef.',
-          items: ['Belgen vluchten naar het neutrale Nederland', 'Nazi-Duitsland valt Polen aan', 'Het Duitse leger valt Nederland binnen', 'Nederland wordt bevrijd', 'Japan capituleert'],
+          items: ['Belgen vluchten naar Nederland', 'Nazi-Duitsland valt Polen aan', 'Het Duitse leger valt Nederland binnen', 'Nederland wordt bevrijd', 'Japan capituleert'],
           why: 'De vluchtelingen horen bij 1914, Polen bij 1939, de inval in Nederland bij mei 1940, de bevrijding bij mei 1945 en de capitulatie van Japan bij augustus 1945.',
         },
         {
@@ -1778,11 +1778,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Tussen 1930 en 1933 veranderde Duitsland van een democratie in een dictatuur. Zet deze stappen in de volgorde van de tijd.',
+          q: 'Tussen 1930 en 1933 veranderde Duitsland van een democratie in een dictatuur. Zet deze stappen in volgorde.',
           kind: 'order',
           hint: 'Eerst werd het parlement minder belangrijk. Hitler regeerde toen nog niet.',
-          items: ['Regeringen besturen met noodbesluiten van de president, buiten het parlement om', 'De partij van Hitler verliest stemmen, maar blijft de grootste', 'De president benoemt Hitler tot regeringsleider', 'Na een brand in het parlementsgebouw worden burgerrechten opgeschort'],
-          why: 'Vanaf 1930 regeerde men met noodbesluiten. In november 1932 verloor de nazipartij stemmen, in januari 1933 werd Hitler regeringsleider, en in februari 1933, na de brand, verloren burgers hun rechten.',
+          items: ['Regeringen besturen met noodbesluiten, buiten het parlement om', 'De partij van Hitler verliest stemmen, maar blijft de grootste', 'De president benoemt Hitler tot regeringsleider', 'Na een brand in het parlementsgebouw worden burgerrechten opgeschort'],
+          why: 'Vanaf 1930 regeerde men met noodbesluiten. In november 1932 verloor de nazipartij stemmen, in januari 1933 werd Hitler regeringsleider, en in februari 1933 verloren burgers hun rechten.',
         },
         {
           q: 'Welke problemen had de Duitse republiek al vóór de wereldcrisis van 1929? Kies alle juiste antwoorden.',
@@ -2887,7 +2887,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Links staan vier antwoorden op de vraag wie of wat de Koude Oorlog beëindigde. Rechts staat wat vier mensen aan tafel zeggen. Welke uitspraak hoort bij welk antwoord?',
+          q: 'Wie of wat beëindigde de Koude Oorlog? Koppel elk antwoord aan de uitspraak die erbij hoort.',
           kind: 'match',
           hint: 'Vraag bij elke uitspraak: wie doet hier iets, of wat ging er mis?',
           pairs: [
@@ -2896,7 +2896,7 @@ export default {
             ['Protest op straat', '“De pleinen stroomden vol, en toen gaf de regering op.”'],
             ['Een zwakke economie', '“De fabrieken en boerderijen brachten te weinig op.”'],
           ],
-          why: 'Elke uitspraak kan een stukje van het verhaal zijn. Hoor je er een, dan kun je vragen welke van de andere drie erbij hoort. Dat brengt een gesprek verder dan kiezen wie er won.',
+          why: 'Elke uitspraak kan een stukje van het verhaal zijn. Vraag welke andere erbij hoort. Dat brengt een gesprek verder dan kiezen wie er won.',
         },
         {
           q: 'Sommigen noemen de ruzie van nu tussen Amerika en China een nieuwe Koude Oorlog. Welke dingen kloppen voor Amerika en China van nu, en passen bij die vergelijking? Kies alle juiste antwoorden.',

@@ -310,7 +310,7 @@ export default {
           why: 'First work disappeared, so workers could demand little. When factories looked for more people, pay went up. The vote and unions came after that, and made sure workers kept sharing in the gains.',
         },
         {
-          q: 'When machines took over spinning and weaving, people noticed it in very different ways. Match each person with what the machines meant for them.',
+          q: 'Machines took over spinning and weaving. Match each person with what that meant for them.',
           kind: 'match',
           hint: 'For each person ask: do they buy, make or own something?',
           pairs: [
@@ -319,7 +319,7 @@ export default {
             ['The owner of an early English factory', 'More profit, as wages stayed flat'],
             ['A great-grandchild of a craftsman in London', 'Pay that at last begins to rise'],
           ],
-          why: 'What happened to the weaver was described by the Indian Romesh Dutt in 1904. So with new technology ask not only whether it brings gains, but also for whom and when. The same machine can be a gain for one and a loss for another.',
+          why: 'What happened to the weaver was described by the Indian Romesh Dutt in 1904. So with new technology ask not only whether it brings gains, but also for whom and when.',
         },
       ],
       situation: {
@@ -486,7 +486,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Four guests at the table explain why industry began in Europe. Match each sentence with the kind of explanation.',
+          q: 'Four guests explain why industry began in Europe. Match each sentence with the kind of explanation.',
           kind: 'match',
           hint: 'In each sentence, look for what made the difference.',
           pairs: [
@@ -495,7 +495,7 @@ export default {
             ['“In China a strong government held back new things.”', 'State and culture'],
             ['“There was coal nearby, and enslaved people overseas made the sugar.”', 'Coal and colonies'],
           ],
-          why: 'Each explanation is defended by serious historians. They do not rule each other out; the question is what weighed most. So for each sentence also ask what it does not explain.',
+          why: 'Each explanation is defended by serious historians. They do not rule each other out. So for each sentence also ask what it does not explain.',
         },
         {
           q: 'An Indian politician wrote in 1901 about India under British rule. A historian from Guyana wrote in 1972 about Africa and Europe. What did both want to show?',
@@ -1043,7 +1043,7 @@ export default {
           kind: 'order',
           hint: 'Start by asking who ruled the country before anyone could proclaim independence.',
           items: ['Japan occupies the Dutch East Indies', 'Japan surrenders', 'Sukarno proclaims independence', 'The Netherlands carries out two large military operations', 'The Netherlands transfers sovereignty'],
-          why: 'Japan occupied the area in 1942 and surrendered on 15 August 1945. Sukarno spoke two days later. The operations were in 1947 and 1948-1949, the transfer on 27 December 1949.',
+          why: 'Japan occupied the area in 1942 and surrendered on 15 August 1945. Sukarno spoke two days later. The operations were in 1947 and 1948-1949, the transfer in 1949.',
         },
         {
           q: 'Companies, too, sometimes choose words that sound nicer than what is happening. Match each sentence to what is really going on.',
@@ -1242,16 +1242,16 @@ export default {
           why: 'From 1969 the government held that these were exceptions. In 2016 it decided to pay for the study. In February 2022 came the conclusion, and the cabinet apologised the same day.',
         },
         {
-          q: 'The Dutch state apologised for slavery, violence in Indonesia and the treatment of Moluccans, among other things. Four people respond. Match each response to what that person thinks.',
+          q: 'The Dutch state apologised for slavery, violence in Indonesia and the treatment of Moluccans, among other things. Match each response to what that person thinks.',
           kind: 'match',
           hint: 'Does someone find the apologies unnecessary, not enough, too late or too broad?',
           pairs: [
-            ['“This was centuries ago; nobody today can help that.”', 'Apologies are not needed'],
-            ['“Words are nice, but there must be money too.”', 'Apologies are not enough'],
-            ['“My parents should have heard this, but they are no longer alive.”', 'Apologies should have come sooner'],
+            ['“This was centuries ago; nobody today can help that.”', 'Not needed'],
+            ['“Words are nice, but there must be money too.”', 'Not enough'],
+            ['“My parents should have heard this, but they are no longer alive.”', 'Should have come sooner'],
             ['“Now it seems as if every soldier back then was a criminal.”', 'A whole group gets the blame'],
           ],
-          why: 'All four are talking about apologies, but about different things: whether they are needed, what comes next, when they came and who feels accused. So first ask what is bothering someone, before you answer.',
+          why: 'All four are talking about apologies, but about different things. So first ask what is bothering someone, before you answer.',
         },
         {
           q: 'Which sentences can you look up, so that they are not opinions? Select all that apply.',
@@ -1444,7 +1444,7 @@ export default {
           why: 'Looking elsewhere, comparing before and after, and checking the source can all make the explanation stronger or weaker. Whether a sentence sounds good says nothing about whether it is true.',
         },
         {
-          q: 'Four statements sound convincing, but each one needs a question. Match each statement to the best question.',
+          q: 'Four statements sound convincing. Match each statement to the best question.',
           kind: 'match',
           hint: 'Look for the weak spot in each statement.',
           pairs: [
@@ -1453,7 +1453,7 @@ export default {
             ['“According to the colonial government, the people were content.”', 'Who wrote that down?'],
             ['“This plan worked in Zwolle, so it will work everywhere.”', 'Are other places really like that one?'],
           ],
-          why: 'Swapping cause and effect, jumping from an average to one case, forgetting the writer and going from one place to everywhere: you meet these four mistakes at work as often as in history.',
+          why: 'Swapping cause and effect, jumping from an average to one case, forgetting the writer and going from one place to everywhere: you meet these four mistakes at work too.',
         },
         {
           q: 'How can an old border in Africa still have effects? Put the steps in order, from early to late.',
@@ -1495,7 +1495,7 @@ export default {
           id: 'first',
           title: 'The first war',
           teach: [
-            'The First World War lasted from 1914 to 1918. It began after a Bosnian Serb shot the heir to the throne of Austria-Hungary in Sarajevo. That country, Germany and the Ottoman (Turkish) Empire fought France, Britain and Russia, among others, and later the United States too.\n\nThere was also fighting in Africa, Asia and the Middle East, and the colonies supplied soldiers: volunteers, conscripts and men who were forced. About ten million soldiers and at least as many civilians died (Canon of the Netherlands).',
+            'The First World War lasted from 1914 to 1918. It began after a Bosnian Serb shot the heir to the throne of Austria-Hungary. That country, Germany and the Ottoman (Turkish) Empire fought France, Britain, Russia and later the United States, among others.\n\nThere was also fighting in Africa, Asia and the Middle East. The colonies supplied soldiers: volunteers, conscripts and men who were forced. About ten million soldiers and at least as many civilians died (Canon of the Netherlands).',
             'During that war, in 1915 and 1916, the Ottoman government had Armenians, a Christian minority, deported and murdered. At least 664,000 and possibly 1.2 million people died (US Holocaust Memorial Museum). This is the Armenian genocide: an attempt to destroy a whole people.\n\nThe Dutch lower house recognises it as such. The Dutch cabinet says “the question of the Armenian genocide” (as of April 2026). The Turkish government says that Armenians, Turks and others suffered greatly then, and rejects the word genocide.',
           ],
           why: ['The name “world war” says something: millions of people on several continents were pulled into a quarrel that began in Europe.', 'To give a crime a name is also to say something about guilt. That is why governments watch that one word so closely, more than a hundred years later.'],
@@ -1614,10 +1614,10 @@ export default {
           why: 'In the first war the Netherlands stayed neutral and many Belgians fled there. The German occupation, the hunger winter and the Japanese occupation of the Indies belong to the Second World War.',
         },
         {
-          q: 'Put these moments from the two world wars in order of time, earliest first.',
+          q: 'Put these moments from the two world wars in order, earliest first.',
           kind: 'order',
           hint: 'Start with the war in which the Netherlands stayed neutral.',
-          items: ['Belgians flee to the neutral Netherlands', 'Nazi Germany attacks Poland', 'The German army invades the Netherlands', 'The Netherlands is liberated', 'Japan surrenders'],
+          items: ['Belgians flee to the Netherlands', 'Nazi Germany attacks Poland', 'The German army invades the Netherlands', 'The Netherlands is liberated', 'Japan surrenders'],
           why: 'The refugees belong to 1914, Poland to 1939, the invasion of the Netherlands to May 1940, the liberation to May 1945 and Japan’s surrender to August 1945.',
         },
         {
@@ -1776,11 +1776,11 @@ export default {
       ],
       practice: [
         {
-          q: 'Between 1930 and 1933 Germany changed from a democracy into a dictatorship. Put these steps in order of time.',
+          q: 'Between 1930 and 1933 Germany changed from a democracy into a dictatorship. Put these steps in order.',
           kind: 'order',
           hint: 'First parliament became less important. Hitler was not yet in power then.',
-          items: ['Governments rule by the president’s emergency decrees, bypassing parliament', 'Hitler’s party loses votes but is still the largest', 'The president appoints Hitler head of government', 'After a fire in the parliament building, civil liberties are suspended'],
-          why: 'From 1930 governments ruled by emergency decree. In November 1932 the Nazi party lost votes, in January 1933 Hitler became head of government, and in February 1933, after the fire, citizens lost their rights.',
+          items: ['Governments rule by emergency decrees, bypassing parliament', 'Hitler’s party loses votes but is still the largest', 'The president appoints Hitler head of government', 'After a fire in the parliament building, civil liberties are suspended'],
+          why: 'From 1930 governments ruled by emergency decree. In November 1932 the Nazi party lost votes, in January 1933 Hitler became head of government, and in February 1933 citizens lost their rights.',
         },
         {
           q: 'Which problems did the German republic already have before the world crisis of 1929? Choose all the right answers.',
@@ -2884,7 +2884,7 @@ export default {
       ],
       practice: [
         {
-          q: 'On the left are four answers to the question of who or what ended the Cold War. On the right is what four people at the table say. Which remark goes with which answer?',
+          q: 'Who or what ended the Cold War? Match each answer with the remark that goes with it.',
           kind: 'match',
           hint: 'With each remark ask: who is doing something here, or what went wrong?',
           pairs: [
@@ -2893,7 +2893,7 @@ export default {
             ['Protest in the streets', '“The squares filled up, and then the government gave in.”'],
             ['A weak economy', '“The factories and farms produced too little.”'],
           ],
-          why: 'Each remark can be a piece of the story. When you hear one, you can ask which of the other three belongs with it. That takes a conversation further than choosing who won.',
+          why: 'Each remark can be a piece of the story. Ask which other one belongs with it. That takes a conversation further than choosing who won.',
         },
         {
           q: 'Some call today’s quarrel between America and China a new Cold War. Which things are true of America and China today, and fit that comparison? Choose all the right answers.',
