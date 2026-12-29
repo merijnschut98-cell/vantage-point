@@ -169,6 +169,7 @@ export default {
       pre: [
         {
           q: 'Raad eens: een wetsvoorstel is door de Tweede Kamer. Wat mag de Eerste Kamer er nog aan veranderen?',
+          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
           hint: 'Denk aan wat de Eerste Kamer wel en niet mag doen met een tekst.',
           options: ['Kleine fouten, als de minister en de Tweede Kamer het goedvinden', 'De delen over uitvoering, want daar let zij vooral op', 'Niets, zij kan het voorstel alleen aannemen of verwerpen', 'Niets, zij mag alleen advies geven aan de Tweede Kamer'],
           answer: 'Niets, zij kan het voorstel alleen aannemen of verwerpen',
@@ -256,6 +257,7 @@ export default {
         },
         {
           q: 'Een collega zegt over de provinciale verkiezingen: “Dat gaat alleen over de provincie, dus mij maakt het niet uit.” Wat vertel je hem?',
+          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
           hint: 'Wie kiest de 75 leden van de senaat?',
           options: ['De Statenleden geven ook advies over wetsvoorstellen uit Den Haag', 'De Statenleden kiezen ook wie er in de Eerste Kamer komt', 'De Statenleden keuren ook landelijke wetten goed voordat die ingaan', 'De Statenleden stemmen ook mee over wie er informateur wordt'],
           answer: 'De Statenleden kiezen ook wie er in de Eerste Kamer komt',
@@ -1123,6 +1125,7 @@ export default {
         },
         {
           q: 'Een klant met fabrieken in Nederland en Duitsland ziet dat dezelfde EU-richtlijn in Nederland strengere eisen geeft dan in Duitsland. Zijn directeur wil weten waar dat verschil vandaan komt. Wat is de beste eerste stap?',
+          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
           kind: 'best',
           hint: 'Welke twee teksten moet je naast elkaar zien om de vraag van de directeur te beantwoorden?',
           options: ['De ingangsdatum van de Nederlandse wet naast die van de Duitse leggen', 'De Nederlandse toezichthouder naast de Duitse leggen: wie is strenger?', 'In de EU-richtlijn nalezen welk doel de landen moeten halen', 'De Nederlandse eisen naast die uit de EU-richtlijn leggen'],
@@ -1532,6 +1535,7 @@ export default {
       pre: [
         {
           q: 'Raad eens: bij de Britse verkiezingen van 2024 kreeg de grootste partij 33,7 procent van de stemmen. Welk deel van de zetels kreeg zij?',
+          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
           hint: 'In Groot-Brittannië telt men per district, niet landelijk.',
           options: ['Ongeveer een derde', 'Ongeveer de helft', 'Bijna twee derde', 'Meer dan drie kwart'],
           answer: 'Bijna twee derde',
@@ -2064,6 +2068,7 @@ export default {
       pre: [
         {
           q: 'Raad eens: de Verenigde Naties (VN) hebben zes hoofdorganen. Vijf zitten in New York. Waar zit de zesde?',
+          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
           hint: 'Het is het orgaan dat juridische uitspraken doet.',
           options: ['In de Zwitserse stad Genève', 'In de Oostenrijkse stad Wenen', 'In de Nederlandse stad Den Haag', 'In de Belgische stad Brussel'],
           answer: 'In de Nederlandse stad Den Haag',
@@ -2138,6 +2143,7 @@ export default {
         },
         {
           q: 'In de Algemene Vergadering van de VN stemmen een land met ruim een miljard inwoners en een eilandstaat met honderdduizend inwoners over hetzelfde voorstel. Hoe zwaar tellen hun stemmen?',
+          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
           hint: 'De VN rekent in staten.',
           options: ['Naar inwoners, dus die van het grote land zwaarder', 'Naar betaling, dus die van de grootste betaler zwaarder', 'Even zwaar, maar het eiland mag alleen adviseren', 'Even zwaar, want elk lid heeft daar één stem'],
           answer: 'Even zwaar, want elk lid heeft daar één stem',
@@ -2392,6 +2398,7 @@ export default {
       pre: [
         {
           q: 'Een onderzoeker keek hoe gewapende conflicten tussen 1946 en 2005 eindigden. Wat gebeurde het vaakst, denk je?',
+          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
           hint: 'Het gebeurt vaak zonder dat het groot in het nieuws komt.',
           options: ['Een van de partijen won, maar pas na jaren', 'De partijen tekenden een vredesakkoord', 'Het vechten hield gewoon op', 'Een buitenlands leger greep in'],
           answer: 'Het vechten hield gewoon op',
@@ -2675,6 +2682,7 @@ export default {
         },
         {
           q: 'Twee landen richten samen een instantie op die hun wapenvoorraden controleert. Iemand die met de liberale bril van de internationale theorie kijkt, zou vooral wat benadrukken?',
+          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
           hint: 'Denk aan wat deze bril van instellingen verwacht.',
           options: ['Dat de een de ander zo klein houdt', 'Dat ze dezelfde waarden delen, al wisten ze dat niet', 'Dat bedrog eerder opvalt, al kan het nog wel', 'Dat een rechter nu niet meer nodig is'],
           answer: 'Dat bedrog eerder opvalt, al kan het nog wel',
@@ -2690,7 +2698,7 @@ export default {
         {
           q: 'In 1951 brachten zes Europese landen hun kolen en staal onder gezamenlijk bestuur. Drie mensen verklaren waarom dat hielp om de vrede te bewaren, elk met een andere bril. Welke uitleg is die van de realist?',
           hint: 'Zoek eerst welke drie bij de andere brillen horen.',
-          options: ['Oorlog werd zo te duur voor alle zes', 'De leiders gingen zich meer Europeaan voelen', 'Door regels en informatie werd het wantrouwen kleiner', 'Een buurland bleef zo onder controle'],
+          options: ['Oorlog werd zo te duur voor de zes landen', 'De leiders gingen zich meer Europeaan voelen', 'Door regels en informatie werd het wantrouwen kleiner', 'Een buurland bleef zo onder controle'],
           answer: 'Een buurland bleef zo onder controle',
           why: 'Een buurland onder controle houden gaat over macht en veiligheid: dat is realisme. Dat oorlog te duur wordt en dat regels wantrouwen verkleinen, is de liberale uitleg. Je meer Europeaan voelen is constructivisme.',
         },
@@ -2698,16 +2706,16 @@ export default {
           q: 'Een analist zegt achteraf dat een samenwerking tussen twee landen “puur uit eigenbelang” ontstond. Je wilt testen of die verklaring ook iets kan voorspellen. Wat is de beste vraag?',
           kind: 'best',
           hint: 'Waaraan zie je of een verklaring iets kan voorspellen?',
-          options: ['Wat had je dan vooraf verwacht?', 'Welk belang bedoel je precies, en van wie?', 'Kijk je als realist, of toch als liberaal?', 'Wie zegt dat nog meer?'],
+          options: ['Wat had je dan vooraf verwacht?', 'Welk belang bedoel je, en van wie?', 'Kijk je als realist, of toch als liberaal?', 'Wie zegt dat nog meer?'],
           answer: 'Wat had je dan vooraf verwacht?',
-          close: 'Welk belang bedoel je precies, en van wie?',
+          close: 'Welk belang bedoel je, en van wie?',
           why: 'Een verklaring die vooraf iets verwachtte, kun je toetsen. Vragen naar het belang maakt de uitleg concreet en is goed als die vaag is, maar ze blijft achteraf gegeven.',
         },
         {
           q: 'Een collega zegt: “Die twee landen vertrouwen elkaar, dus ruzie komt er niet.” Je wilt toetsen of dat vertrouwen het houdt als de verhoudingen veranderen. Wat is de beste vraag?',
           kind: 'best',
           hint: 'Welke vraag zet het vertrouwen onder druk?',
-          options: ['Welke handel en regels delen ze nu?', 'Hoe lang vertrouwen ze elkaar al?', 'En als een van de twee veel sterker wordt?', 'Vertrouwen hun inwoners elkaar ook, of alleen de leiders?'],
+          options: ['Welke handel en regels delen ze nu?', 'Hoe lang vertrouwen ze elkaar al?', 'En als een van de twee veel sterker wordt?', 'Vertrouwen hun inwoners elkaar ook, net als de leiders?'],
           answer: 'En als een van de twee veel sterker wordt?',
           close: 'Welke handel en regels delen ze nu?',
           why: 'Die vraag test het vertrouwen bij een verschuiving van macht: de blik van het realisme. Vragen naar handel en regels is beter als je wilt weten wat hen verder nog bindt.',
@@ -2727,6 +2735,7 @@ export default {
         },
         {
           q: 'Een land verkoopt een belangrijke technologie niet langer aan andere landen. Een collega zegt: “Het wil gewoon voorblijven.” Welke vraag zou iemand met de liberale bril van de internationale theorie erbij stellen?',
+          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
           hint: 'Deze bril kijkt naar wat afspraken en handel veranderen.',
           options: ['Wat loopt dat land daardoor zelf mis?', 'Wie is nu de sterkste, en hoe lang nog?', 'Zien die landen elkaar als vriend of als rivaal?', 'Welke partij regeert daar nu?'],
           answer: 'Wat loopt dat land daardoor zelf mis?',
@@ -2851,6 +2860,7 @@ export default {
         },
         {
           q: 'Op het journaal hoor je dat een leger en een rebellengroep een bestand hebben getekend. Je huisgenoot zegt: “Mooi, die oorlog is voorbij.” Wat kun je het beste antwoorden?',
+          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
           kind: 'best',
           hint: 'Vraag je af wat ze precies hebben afgesproken.',
           options: ['Nog niet, want ze stoppen alleen met schieten', 'Nog niet, maar wel als waarnemers zien dat ze zich eraan houden', 'Klopt, want ze hebben allebei getekend', 'Klopt, al moet er later nog wel een vredesakkoord komen'],
@@ -2860,6 +2870,7 @@ export default {
         },
         {
           q: 'Twee landen hebben een bestand getekend, dus het schieten is gestopt. Nu praten ze over een vredesakkoord. Wat regelt zo’n vredesakkoord wat een bestand nog niet regelt?',
+          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
           hint: 'Het schieten was al gestopt. Wat is er dan nog niet geregeld?',
           options: ['Hoe lang er niet geschoten mag worden', 'Tot welke lijn de soldaten teruggaan', 'Wie er op het stoppen blijft toezien', 'Hoe het na de oorlog verdergaat'],
           answer: 'Hoe het na de oorlog verdergaat',
@@ -2867,6 +2878,7 @@ export default {
         },
         {
           q: 'Een land wordt aangevallen door het leger van een ander land en schiet terug. De Veiligheidsraad van de VN heeft nog niets besloten. Mag dat terugschieten volgens het Handvest, de basisregels van de VN?',
+          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
           hint: 'Op het verbod op geweld bestaan twee uitzonderingen.',
           options: ['Nee, want ook een aangevallen land mag niet schieten', 'Nee, want de Raad moet eerst toestemming geven', 'Ja, want een aangevallen land mag zich verdedigen', 'Ja, want zonder besluit van de Raad geldt er geen regel'],
           answer: 'Ja, want een aangevallen land mag zich verdedigen',
@@ -2926,6 +2938,7 @@ export default {
       pre: [
         {
           q: 'In 1982 vochten Argentinië en het Verenigd Koninkrijk om de Falklandeilanden. Hoe lang duurde die oorlog, denk je?',
+          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
           hint: 'Een oorlog kan ook kort zijn.',
           options: ['Ongeveer twee weken', 'Ongeveer een maand', 'Ongeveer tien weken', 'Ongeveer acht maanden'],
           answer: 'Ongeveer tien weken',
@@ -3020,6 +3033,7 @@ export default {
         },
         {
           q: 'In 1987 eiste de Veiligheidsraad van de VN dat Iran en Irak zouden stoppen met vechten. Het bestand kwam er pas ruim een jaar later. Hoe kan dat, als de Raad het al had geëist?',
+          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
           hint: 'Wie moet er na de eis nog iets doen?',
           options: ['De eis was maar een advies, al klonk hij streng', 'De eis gold pas als er waarnemers waren', 'De Raad gaf ze een jaar, maar dat bleek te kort', 'De landen moesten er zelf nog mee instemmen'],
           answer: 'De landen moesten er zelf nog mee instemmen',
@@ -3027,6 +3041,7 @@ export default {
         },
         {
           q: 'In 1995 maakte een akkoord een einde aan de oorlog in Bosnië. Niet alleen Bosnië en Herzegovina tekende, ook de buurlanden Kroatië en Joegoslavië. Waarom moesten die erbij zijn?',
+          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
           hint: 'Wat deden die landen tijdens de oorlog?',
           options: ['Ze gingen daarna op de vrede toezien', 'Ze waren zelf bij de oorlog betrokken', 'Ze hadden samen met de VN bemiddeld', 'Ze waren neutraal in de oorlog, maar vingen veel vluchtelingen op'],
           answer: 'Ze waren zelf bij de oorlog betrokken',
@@ -3405,7 +3420,7 @@ export default {
         {
           q: 'Op 24 februari 2022 viel Rusland Oekraïne binnen. Dat staat vast. Aan tafel zeggen vier mensen er nog iets over. Wie noemt een feit dat je kunt nazoeken, en geen verklaring voor het waarom?',
           hint: 'Een verklaring geeft een reden, een feit kun je opzoeken.',
-          options: ['“Het kwam door de NAVO, die steeds dichterbij kwam.”', '“In de VN noemden 141 landen het agressie.”', '“Het ging om de mensen in de Donbas.”', '“Het kwam door leiders die in een groot rijk geloven.”'],
+          options: ['“Het kwam door de NAVO, die dichter naar de grens kwam.”', '“In de VN noemden 141 landen het agressie.”', '“Het ging om de mensen in de Donbas.”', '“Het kwam door leiders die in een groot rijk geloven.”'],
           answer: '“In de VN noemden 141 landen het agressie.”',
           why: 'De stemming van 2 maart 2022 kun je nazoeken. De andere drie zijn verklaringen, en daarover verschilt men. De NAVO en de Donbas noemt Rusland. Het rijk noemt historicus Serhii Plokhy. Oekraïne zegt: Rusland koos hier zelf voor. Zeg er dus bij van wie een verklaring komt.',
         },
@@ -3427,6 +3442,7 @@ export default {
         },
         {
           q: 'Een missie van de VN onderzocht wat de RSF, een gewapende groep in Soedan, in de stad El Fasher deed. In 2026 schreef zij dat het kenmerken van genocide heeft. Een vriend vraagt: “Is dat nu bewezen voor een rechter?” Wat zeg je?',
+          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
           hint: 'Een missie doet onderzoek. Wat doet een rechter?',
           options: ['Ja, want zo’n missie spreekt recht namens de VN', 'Nee, al weegt wat zo’n missie schrijft wel zwaar', 'Ja, al kan de RSF nog wel in beroep gaan', 'Nee, dus je hoeft het rapport niet serieus te nemen'],
           answer: 'Nee, al weegt wat zo’n missie schrijft wel zwaar',
@@ -3456,6 +3472,7 @@ export default {
         },
         {
           q: 'Een soldaat wordt verdacht van een oorlogsmisdaad. Welke internationale instelling in Den Haag kan zo iemand vervolgen?',
+          lintOk: 'offtopic false positive: de foute antwoorden zijn gewone vergissingen over dezelfde vraag, in andere woorden dan de les',
           hint: 'Het gaat om één persoon, niet om een ruzie tussen landen.',
           options: ['Het Internationaal Strafhof', 'Het Internationaal Gerechtshof', 'Het Permanent Hof van Arbitrage', 'Het hoofdkantoor van Europol'],
           answer: 'Het Internationaal Strafhof',

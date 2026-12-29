@@ -169,6 +169,7 @@ export default {
       pre: [
         {
           q: 'Have a guess: a bill has passed the Tweede Kamer, the lower house. What may the Eerste Kamer, the Senate, still change in it?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
           hint: 'Think of what the Senate may and may not do with a text.',
           options: ['Small errors, if the minister and the lower house agree', 'The parts about carrying it out, since that is what it watches', 'Nothing, it can only adopt the bill or reject it', 'Nothing, it may only give advice to the lower house'],
           answer: 'Nothing, it can only adopt the bill or reject it',
@@ -614,6 +615,7 @@ export default {
         },
         {
           q: 'A colleague wants to know how people lobbied on a new Dutch law. He opens the public lobby register of the lower house. What does he find there?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
           hint: 'The register belongs to the door of the building, not to a law.',
           options: ['Who has a fixed access pass, and for which organisation', 'Who spoke with which member, and on which day that was', 'Who sent a letter about the law, and what was in it', 'Which organisation lobbies, and how much money it spends on that'],
           answer: 'Who has a fixed access pass, and for which organisation',
@@ -2064,6 +2066,7 @@ export default {
       pre: [
         {
           q: 'Take a guess: the United Nations (UN) has six main bodies. Five of them are in New York. Where is the sixth?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
           hint: 'It is the body that gives legal rulings.',
           options: ['In the Swiss city of Geneva', 'In the Austrian city of Vienna', 'In the Dutch city of The Hague', 'In the Belgian city of Brussels'],
           answer: 'In the Dutch city of The Hague',
@@ -2222,6 +2225,7 @@ export default {
       pre: [
         {
           q: 'Take a guess: NATO has Article 5, about help after an attack on a member. How often has it been invoked in more than 75 years?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
           hint: 'Count only the times NATO itself put the article into effect.',
           options: ['Not once', 'Once', 'Four times', 'Eleven times'],
           answer: 'Once',
@@ -2392,8 +2396,9 @@ export default {
       pre: [
         {
           q: 'A researcher looked at how armed conflicts between 1946 and 2005 ended. What happened most often, do you think?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
           hint: 'It often happens without making big news.',
-          options: ['One of the sides won, but only after years', 'The sides signed a peace agreement', 'The fighting simply stopped', 'A foreign army stepped in'],
+          options: ['One of the sides won, but after several years', 'The sides signed a peace agreement', 'The fighting simply stopped', 'A foreign army stepped in'],
           answer: 'The fighting simply stopped',
           why: 'According to Joakim Kreutz (2010), conflicts more often ended with the fighting simply stopping than with a victory or a peace agreement.',
         },
@@ -2500,7 +2505,7 @@ export default {
         {
           q: 'Northland and Southland (invented) both fish in the same lake. Northland offers a fair split of the fish. In a few years Northland will be far stronger than Southland. Why might Southland still refuse the offer?',
           hint: 'Look at the years after the signing.',
-          options: ['Southland does not know how strong Northland is now', 'Southland may sign only if the UN agrees as well', 'Northland can change its mind later', 'Northland means it, but asks for too much fish'],
+          options: ['Southland does not know how strong Northland is now', 'Southland also needs the UN to agree before it signs', 'Northland can change its mind later', 'Northland means it, but asks for too much fish'],
           answer: 'Northland can change its mind later',
           why: 'Once Northland is far stronger, nobody can force it to keep the deal. Southland already knows that now. Even a fair and sincere offer is then not enough. It helps if another country promises to watch over the deal.',
         },
@@ -2675,6 +2680,7 @@ export default {
         },
         {
           q: 'Two countries set up a joint body that checks their arms stocks. What would someone using the liberal lens of international theory stress most?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
           hint: 'Think of what this lens expects from institutions.',
           options: ['That one keeps the other small this way', 'That they share the same values, though they did not know it', 'That cheating is noticed sooner, though it can still happen', 'That a court is no longer needed now'],
           answer: 'That cheating is noticed sooner, though it can still happen',
@@ -2682,6 +2688,7 @@ export default {
         },
         {
           q: 'Country A sleeps soundly next to the large army of neighbour B, but worries about the small army of country C. Where does a constructivist look for the explanation?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
           hint: 'Army size cannot explain the difference. What can?',
           options: ['In the strength of their armies', 'In how A sees the two countries', 'In the deals A has with B, but not with C', 'In the location, if C lies closer than B'],
           answer: 'In how A sees the two countries',
@@ -2690,7 +2697,7 @@ export default {
         {
           q: 'In 1951 six European countries put their coal and steel under joint authority. Three people explain why that helped to keep the peace, each through a different lens. Which is the realist’s explanation?',
           hint: 'First find which three belong to the other lenses.',
-          options: ['It made war too costly for all six', 'Leaders came to feel more European', 'Rules and information reduced the distrust', 'It kept a neighbour under control'],
+          options: ['It made war too costly for the six countries', 'Leaders came to feel more European', 'Rules and information reduced the distrust', 'It kept a neighbour under control'],
           answer: 'It kept a neighbour under control',
           why: 'Keeping a neighbour under control is about power and security: that is realism. That war becomes too costly and that rules reduce distrust is the liberal explanation. Feeling more European is constructivism.',
         },
@@ -2698,16 +2705,16 @@ export default {
           q: 'An analyst says afterwards that cooperation between two countries arose “purely from self-interest”. You want to test whether that explanation can also predict something. What is the best question?',
           kind: 'best',
           hint: 'How can you tell whether an explanation can predict something?',
-          options: ['What would you have expected beforehand?', 'Which interest do you mean exactly, and whose?', 'Are you looking as a realist, or rather as a liberal?', 'Who else says so?'],
+          options: ['What would you have expected beforehand?', 'Which interest do you mean, and whose?', 'Are you looking as a realist, or rather as a liberal?', 'Who else says so?'],
           answer: 'What would you have expected beforehand?',
-          close: 'Which interest do you mean exactly, and whose?',
+          close: 'Which interest do you mean, and whose?',
           why: 'An explanation that expected something beforehand can be tested. Asking about the interest makes it concrete and is good if it is vague, but it stays an explanation given afterwards.',
         },
         {
           q: 'A colleague says: “Those two countries trust each other, so there will be no quarrel.” You want to test whether that trust holds when the balance shifts. What is your best question?',
           kind: 'best',
           hint: 'Which question puts the trust under pressure?',
-          options: ['Which trade and rules do they share now?', 'How long have they trusted each other?', 'And if one of the two becomes much stronger?', 'Do their people trust each other too, or only the leaders?'],
+          options: ['Which trade and rules do they share now?', 'How long has that trust been there?', 'And if one of the two becomes much stronger?', 'Do their people share that trust, as the leaders do?'],
           answer: 'And if one of the two becomes much stronger?',
           close: 'Which trade and rules do they share now?',
           why: 'This tests the trust against a shift of power: the realist’s view. Asking about trade and rules is better if you want to know what else binds them.',
@@ -2728,7 +2735,7 @@ export default {
         {
           q: 'A country no longer sells a key technology to other countries. A colleague says: “It just wants to stay ahead.” Which question would someone using the liberal lens of international theory add?',
           hint: 'This lens looks at what agreements and trade change.',
-          options: ['What does that country itself lose by it?', 'Who is strongest now, and for how long?', 'Do those countries see each other as friend or as rival?', 'Which party governs there now?'],
+          options: ['What does that country itself lose by it?', 'Who is strongest now, and for how long?', 'Do those countries see one another as friend or as rival?', 'Which party governs there now?'],
           answer: 'What does that country itself lose by it?',
           why: 'The liberal lens looks at what trade and agreements make worthwhile, and so also at what stopping costs. “Who is strongest?” belongs to realism, “friend or rival?” to constructivism. This lens has nothing to do with a liberal party.',
         },
@@ -2837,8 +2844,9 @@ export default {
         },
         {
           q: 'In Veldria, an invented country, the army is fighting an armed group from that same country. A neighbouring country sends soldiers to help the government. Has it now become a war between two countries?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
           hint: 'Look at who is facing whom.',
-          options: ['Yes, armies of two countries are now fighting in it', 'No, though a foreign army is now taking part', 'Yes, even though the neighbour only joined in later', 'No, unless the neighbour officially declares war'],
+          options: ['Yes, armies of two countries are now fighting in it', 'No, though a foreign army is now taking part', 'Yes, even though the neighbour joined in later', 'No, unless the neighbour officially declares war'],
           answer: 'No, though a foreign army is now taking part',
           why: 'It is a war between countries only when two governments fight each other. Here the government is fighting a group from its own country, with help from outside. A declaration of war makes no difference to the kind.',
         },
@@ -3006,6 +3014,7 @@ export default {
       recall: [
         {
           q: 'In an article about a war you read one sentence: “After the ceasefire both armies pulled back, watched by the UN.” What do you now know about that war?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
           hint: 'Which moment of the war does the sentence describe?',
           options: ['Which countries supplied weapons', 'What the quarrel was really about', 'How the fighting came to a stop', 'Which side had won the war'],
           answer: 'How the fighting came to a stop',
@@ -3020,6 +3029,7 @@ export default {
         },
         {
           q: 'In 1987 the UN Security Council demanded that Iran and Iraq stop fighting. The ceasefire did not come until more than a year later. How is that possible, if the Council had already demanded it?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
           hint: 'After the demand, who still has to do something?',
           options: ['The demand was just advice, though it sounded strict', 'The demand did not count until observers were there', 'The Council gave them a year, but that was too short', 'The countries themselves still had to agree'],
           answer: 'The countries themselves still had to agree',
@@ -3027,6 +3037,7 @@ export default {
         },
         {
           q: 'In 1995 an agreement put an end to the war in Bosnia. Not only Bosnia and Herzegovina signed it, but also its neighbours Croatia and Yugoslavia. Why did they have to be there?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
           hint: 'What did those countries do during the war?',
           options: ['They were going to oversee the peace', 'They were involved in the war themselves', 'They had mediated together with the UN', 'They were neutral in the war, but took in many refugees'],
           answer: 'They were involved in the war themselves',
@@ -3193,6 +3204,7 @@ export default {
         },
         {
           q: 'You find an old article from March 2022: “The UN General Assembly calls the Russian attack on Ukraine aggression.” What does that tell you for certain about that attack?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
           hint: 'In the General Assembly all UN countries vote.',
           options: ['What most UN countries think of it today', 'What the Security Council decided on it then', 'What an international judge said about it then', 'What most UN countries thought of it then'],
           answer: 'What most UN countries thought of it then',
@@ -3200,8 +3212,9 @@ export default {
         },
         {
           q: 'Since April 2023 two sides have been fighting each other in Sudan: the army and the RSF, an armed group. What did those two have to do with each other before that war?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
           hint: 'Look at who held power in Sudan before the fighting began.',
-          options: ['They held power in the country together', 'They were enemies, though there was a ceasefire', 'They were the armies of two neighbours', 'They had nothing to do with each other'],
+          options: ['They held power in the country together', 'They were enemies, though there was a ceasefire', 'They were the armies of two neighbours', 'They had no ties before the war'],
           answer: 'They held power in the country together',
           why: 'The army and the RSF (Rapid Support Forces) used to be two parts of the same military government. So the fight is between former partners in one country. As for who began in April 2023, each blames the other.',
         },
@@ -3456,6 +3469,7 @@ export default {
         },
         {
           q: 'A soldier is suspected of a war crime. Which international body in The Hague can prosecute someone like that?',
+          lintOk: 'offtopic false positive: the wrong options are everyday ideas about the same question, in words other than the lesson',
           hint: 'It is about one person, not about a quarrel between countries.',
           options: ['The International Criminal Court', 'The International Court of Justice', 'The Permanent Court of Arbitration', 'The headquarters of Europol'],
           answer: 'The International Criminal Court',
