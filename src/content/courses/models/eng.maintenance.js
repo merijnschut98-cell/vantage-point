@@ -58,7 +58,7 @@ export default {
     own: true,
     by: L('Onze eigen tekening van de vier manieren uit de les.', 'Our own drawing of the four ways in the lesson.'),
     alt: L('Trap met vier treden, van onder naar boven: correctief, preventief, toestandsafhankelijk en predictief.', 'Stairs with four steps, bottom to top: corrective, preventive, condition-based and predictive.'),
-    draw: { note: L('meer meten en voorspellen', 'more measuring and predicting'), steps: [{ label: L('correctief', 'corrective') }, { label: L('preventief', 'preventive') }, { label: L('toestandsafhankelijk', 'condition-based') }, { label: L('predictief', 'predictive') }] },
+    draw: { steps: [{ label: L('correctief', 'corrective') }, { label: L('preventief', 'preventive') }, { label: L('toestandsafhankelijk', 'condition-based') }, { label: L('predictief', 'predictive') }] },
     parts: [
       [L('Correctief', 'Corrective'), L('Repareren als het stuk is. Alleen bij goedkope, veilige uitval buiten de bottleneck.', 'Repair when broken. Only where failing is cheap, safe and off the bottleneck.')],
       [L('Preventief', 'Preventive'), L('Vast interval op tijd of gebruik. Voor wat duidelijk slijt.', 'Fixed interval on time or use. For what clearly wears.')],
@@ -150,7 +150,7 @@ export default {
     parts: [
       [L('Dak', 'Roof'), L('Minder verlies, door zorg voor de machines van iedereen.', 'Less loss, by making care of the machines everyone’s job.')],
       [L('Pijlers', 'Pillars'), L('Acht teams naast elkaar, elk met een eigen onderwerp en een eigenaar.', 'Eight teams side by side, each with its own subject and an owner.')],
-      [L('Fundament', 'Foundation'), L('Zonder orde en schoonheid zie je afwijkingen niet.', 'Without order and cleanliness you do not see what is wrong.')],
+      [L('Fundament', 'Foundation'), L('Zonder orde en netheid zie je afwijkingen niet.', 'Without order and cleanliness you do not see what is wrong.')],
     ],
     work: L('Een fabriek start acht werkgroepen met mooie namen. Vraag aan elke pijlereigenaar welk verlies zijn team dit jaar kleiner maakt.', 'A plant starts eight working groups with fine names. Ask every pillar owner which loss their team will shrink this year.'),
   },
@@ -160,9 +160,9 @@ export default {
     own: true,
     by: L('Een vorm uit de TPM-praktijk, door ons getekend.', 'A form from TPM practice, drawn by us.'),
     alt: L('Boom van boven naar beneden: het totale verlies splitst in lijnen, een lijn in machines, een machine in soorten verlies.', 'Tree from top to bottom: total loss splits into lines, one line into machines, one machine into kinds of loss.'),
-    draw: { levels: [{ boxes: [L('totaal verlies', 'total loss')], on: 0 }, { name: L('lijn', 'line'), boxes: ['1', '2', '3'], on: 1 }, { name: L('machine', 'machine'), boxes: ['A', 'B'], on: 0 }, { name: L('soort verlies', 'loss type'), boxes: [L('storing', 'breakdown'), L('omstellen', 'changeover'), L('afkeur', 'scrap')] }] },
+    draw: { levels: [{ boxes: [L('alle verlies', 'total loss')], on: 0 }, { name: L('lijn', 'line'), boxes: ['1', '2', '3'], on: 1 }, { name: L('machine', 'machine'), boxes: ['A', 'B'], on: 0 }, { name: L('soort verlies', 'loss type'), boxes: [L('storing', 'breakdown'), L('omstellen', 'changeover'), L('afkeur', 'scrap')] }] },
     parts: [
-      [L('Boven', 'Top'), L('Het totaal verlies: alles wat verloren gaat, in uren of euro’s.', 'The total loss: everything that is lost, in hours or euros.')],
+      [L('Boven', 'Top'), L('Alle verlies bij elkaar, in uren of euro’s.', 'The total loss: everything that is lost, in hours or euros.')],
       [L('Takken', 'Branches'), L('Splits steeds verder: lijn, machine, soort verlies. Volg de dikste tak.', 'Split further each time: line, machine, kind of loss. Follow the biggest branch.')],
       [L('Onder', 'Bottom'), L('Een verlies dat klein genoeg is om aan één pijler te geven.', 'A loss small enough to give to one pillar.')],
     ],

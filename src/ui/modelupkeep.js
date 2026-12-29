@@ -3,7 +3,8 @@
 import { need, el, path, line, poly, rect, arrow, wrap, text } from './modeldraw.js';
 
 const dot = (cx, cy, r, cls) => el('circle', { class: cls, cx, cy, r });
-const no = (n, x, y) => [dot(x, y, 10, 'mc-node-on'), ...text(x, y, String(n), { cls: 'mc-b mc-s mc-on', font: 13 })];
+// lit: the number stands on a box of the accent colour, so it turns round.
+const no = (n, x, y, lit) => [dot(x, y, 10, lit ? 'mc-gap' : 'mc-node-on'), ...text(x, y, String(n), { cls: lit ? 'mc-b mc-s' : 'mc-b mc-s mc-on', font: 13 })];
 const route = (pts) => `M${pts.map((p) => p.join(' ')).join('L')}`;
 
 // Small charts of one line each over age, in one or two columns. `marked` panels get a tint that the note names.
@@ -33,7 +34,7 @@ export function ordered(m, L) {
   const k = m.steps.length;
   need(k >= 3 && k <= 7, 'a chain has 3 to 7 steps');
   const out = [];
-  const w = m.back ? 240 : 294;
+  const w = m.back ? 220 : 294;
   const pitch = k > 6 ? 46 : 50;
   let y = 2;
   const tops = [];
@@ -45,7 +46,7 @@ export function ordered(m, L) {
     tops.push(y);
     const on = (m.on || []).includes(i);
     const h = pitch - 12;
-    out.push(rect(4, y, w, h, on ? 'mc-cell-on' : 'mc-cell'), ...no(i + 1, 20, y + h / 2));
+    out.push(rect(4, y, w, h, on ? 'mc-cell-on' : 'mc-cell'), ...no(i + 1, 20, y + h / 2, on));
     out.push(...text(38, y + h / 2, L(s), { width: w - 40, anchor: 'start', cls: on ? 'mc-b mc-on' : 'mc-b' }));
     y += pitch;
     if (i < k - 1) out.push(arrow(20, y - 1, 0, 1, 'mc-head-m', 9));
@@ -54,7 +55,7 @@ export function ordered(m, L) {
     const [a, b] = [tops[k - 1] + 19, tops[m.back.to] + 19];
     out.push(path(`M${w + 4} ${a}H264V${b}H${w + 12}`, 'mc-dash'), arrow(w + 5, b, -1, 0, 'mc-head-on'));
     const ls = wrap(L(m.back.label), 80);
-    out.push(rect(228, (a + b) / 2 - ls.length * 9 - 2, 72, ls.length * 18 + 4, 'mc-gap'), ...text(264, (a + b) / 2, L(m.back.label), { width: 80, cls: 'mc-s', font: 13 }));
+    out.push(rect(230, (a + b) / 2 - ls.length * 9 - 2, 68, ls.length * 18 + 4, 'mc-gap'), ...text(264, (a + b) / 2, L(m.back.label), { width: 80, cls: 'mc-s', font: 13 }));
   }
   return [out, y - 10];
 }
@@ -81,7 +82,7 @@ export function fourway(m, L) {
     const [x, y] = [2 + (i % 2) * 150, boxes + Math.floor(i / 2) * 104];
     out.push(rect(x, y, 146, 96, 'mc-cell'), ...text(x + 73, y + 24, L(t.name), { width: 138, cls: 'mc-b' }), ...text(x + 73, y + 68, L(t.note), { width: 132, cls: 'mc-s', font: 13 }));
   });
-  out.push(path(`M150 104V122M75 136V122H225V136M150 122V232M140 232H160`, 'mc-link'));
+  out.push(path(`M150 104V122M75 136V122H225V136`, 'mc-link'));
   return [out, boxes + 200];
 }
 

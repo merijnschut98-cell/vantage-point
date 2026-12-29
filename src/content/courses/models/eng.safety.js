@@ -34,7 +34,7 @@ export default {
     parts: [
       [L('Waarschijnlijkheid', 'Probability'), L('Hoe groot de kans is dat het misgaat, uit een vaste tabel.', 'How likely it is to go wrong, from a fixed table.')],
       [L('Blootstelling', 'Exposure'), L('Hoe vaak mensen erbij zijn, uit een vaste tabel.', 'How often people are near, from a fixed table.')],
-      [L('Effect', 'Effect'), L('Hoe erg de schade zou zijn: hoe groot de kans ook is, dit telt mee.', 'How bad the harm would be, taken from a fixed table as well.')],
+      [L('Effect', 'Effect'), L('Hoe erg de schade zou zijn als het gebeurt, uit een vaste tabel.', 'How bad the harm would be if it happens, from a fixed table.')],
       [L('Let op', 'Note'), L('Twee mensen scoren vaak heel anders. Gebruik de score om te rangschikken, geen bewijs dat iets veilig is.', 'Two people often score very differently. Use it to rank, not proof that something is safe.')],
     ],
     work: L('In een lasserij krijgt de lasrook een hogere risicoscore dan een scherpe rand. Dan pak je de rook eerst aan, maar de rand blijft op de lijst.', 'In a welding shop the fumes get a higher risk score than a sharp edge. You tackle the fumes first, but the edge stays listed.'),
@@ -49,10 +49,10 @@ export default {
     parts: [
       [L('Top event', 'Top event'), L('Het moment dat je de controle verliest. Eén blad, één risico.', 'The moment control is lost. One page, one risk.')],
       [L('Oorzaak', 'Threat'), L('Kan het top event veroorzaken. Barrières op de lijn erheen werken preventief.', 'Can cause the top event. Preventive barriers stand on the line towards it.')],
-      [L('Gevolg', 'Consequence'), L('De harm, de schade erna. Op de lijn erheen staan herstelbarrières die haar beperken.', 'The harm afterwards. Recovery barriers on the line towards it limit it.')],
+      [L('Gevolg', 'Consequence'), L('Wat er daarna aan schade komt. Op de lijn erheen staan herstelbarrières die haar beperken.', 'The harm afterwards. Recovery barriers on the line towards it limit it.')],
       [L('Barrière', 'Barrier'), L('Een maatregel die echt tegenhoudt of beperkt, en die je kunt testen.', 'A measure that really stops or limits, and that you can test.')],
     ],
-    work: L('Bij een heftruck in een magazijn: top event “vorkheftruck raakt de stelling”. Teken links wat dat veroorzaakt, rechts wat er dan kan vallen.', 'For a forklift in a warehouse: top event “forklift hits the racking”. Draw on the left what causes it, on the right what may then fall.'),
+    work: L('Bij een heftruck in een magazijn: top event “heftruck raakt de stelling”. Teken links wat dat veroorzaakt, rechts wat er dan kan vallen.', 'For a forklift in a warehouse: top event “forklift hits the racking”. Draw on the left what causes it, on the right what may then fall.'),
   },
   'eng.safety.bowtie.barrier': {
     shape: 'escalation',
@@ -117,12 +117,12 @@ export default {
     source: 'https://www.osha.gov/etools/lockout-tagout/tutorial/application-energy-control',
     by: L('Dezelfde volgorde beschrijft OSHA, de Amerikaanse arbeidsinspectie. Volg op je werk de procedure van de machine.', 'OSHA, the US workplace safety agency, describes the same order. At work, follow the machine’s own procedure.'),
     alt: L('Zeven genummerde stappen: melden, stoppen, scheiden, vergrendelen, ontladen, controleren en pas dan beginnen. Controleren is uitgelicht.', 'Seven numbered steps: tell, stop, isolate, lock, release, verify and only then start. Verifying is highlighted.'),
-    draw: { steps: [L('laat de betrokkenen weten', 'tell the people affected'), L('stop de machine normaal', 'stop the machine normally'), L('scheid elke bron', 'isolate every source'), L('eigen slot en label', 'own lock and tag'), L('ontlaad of blokkeer', 'release or block'), L('controleer: energieloos', 'verify zero energy'), L('pas dan begin je', 'only then start work')], on: [5] },
+    draw: { steps: [L('laat de betrokkenen weten', 'tell the people affected'), L('stop de machine normaal', 'stop the machine normally'), L('scheid elke bron', 'isolate every source'), L('eigen slot en label', 'own lock and tag'), L('ontlaad of blokkeer', 'release or block'), L('controleren', 'verify zero energy'), L('pas dan begin je', 'only then start work')], on: [5] },
     parts: [
       [L('Scheiden', 'Isolate'), L('Elke bron op zijn scheidingspunt, niet alleen de stroom.', 'Every source at its isolation point, not just the power.')],
       [L('Slot', 'Lock'), L('Ieder een eigen slot en label; met veel mensen gaat elk slot op de groepsslotkast.', 'Each person their own lock and tag; with many, every lock goes on the group box.')],
       [L('Ontladen', 'Release'), L('Druk aflaten en opgeheven delen ondersteunen: ontlaad of blokkeer wat is opgeslagen.', 'Bleed pressure and prop raised parts: release or block what is stored.')],
-      [L('Controleren', 'Verify'), L('Controleer: energieloos? Probeer te starten, meet en lees manometers af.', 'Verify zero energy: try to start, measure and read the gauges.')],
+      [L('Controleren', 'Verify'), L('Controleer of alles energieloos is: probeer te starten, meet en lees manometers af.', 'Verify zero energy: try to start, measure and read the gauges.')],
     ],
     work: L('Aan een pers met een cilinder is de stroom op slot, maar de meter toont nog druk. Dan is de controle niet geslaagd en begin je niet.', 'On a press with a cylinder the power is locked, but the gauge still shows pressure. The check has failed, so you do not start.'),
   },
@@ -322,7 +322,7 @@ export default {
     parts: [
       [L('Werk zoals bedacht', 'Work-as-imagined'), L('Hoe planners, managers en procedures denken dat het werk gaat.', 'How planners, managers and procedures think the work goes.')],
       [L('Werk zoals gedaan', 'Work-as-done'), L('Hoe het echt gaat, ook als een onderdeel mist of bij tijdsdruk. Dat verschil is normaal.', 'How it really goes, even with a missing part or time pressure. That gap is normal.')],
-      [L('Grens', 'Limit'), L('Veiligheidsstap overslaan: niet acceptabel. Zoek welk risico hij beheerste en verbeter hem.', 'Skipping a safety step: unacceptable. Find the risk it controlled and fix the step.')],
+      [L('Grens', 'Limit'), L('Een veiligheidsstap overslaan: niet acceptabel. Zoek welk risico de stap beheerste en verbeter hem.', 'Skipping a safety step: unacceptable. Find the risk it controlled and fix the step.')],
     ],
     work: L('Operators starten de vulmachine anders dan beschreven, omdat de klep in de instructie niet bestaat. Pas de instructie aan, en toets dat het veilig is.', 'Operators start the filler differently because the valve in the instruction does not exist. Fix the instruction and check it is safe.'),
   },
@@ -332,7 +332,7 @@ export default {
     source: 'https://skybrary.aero/sites/default/files/bookshelf/2417.pdf',
     by: L('Patrick Hudson, voortbouwend op de indeling van Ron Westrum.', 'Patrick Hudson, building on Ron Westrum’s types.'),
     alt: L('Trap met vijf treden van onder naar boven: pathologisch, reactief, calculatief, proactief en generatief.', 'Stairs with five rungs from bottom to top: pathological, reactive, calculative, proactive and generative.'),
-    draw: { note: L('hoger', 'higher'), steps: [{ mark: '1', label: L('pathologisch', 'pathological') }, { mark: '2', label: L('reactief', 'reactive') }, { mark: '3', label: L('calculatief', 'calculative') }, { mark: '4', label: L('proactief', 'proactive') }, { mark: '5', label: L('generatief', 'generative') }] },
+    draw: { steps: [{ mark: '1', label: L('pathologisch', 'pathological') }, { mark: '2', label: L('reactief', 'reactive') }, { mark: '3', label: L('calculatief', 'calculative') }, { mark: '4', label: L('proactief', 'proactive') }, { mark: '5', label: L('generatief', 'generative') }] },
     parts: [
       [L('1 en 2', '1 and 2'), L('Pathologisch: men wil niet betrapt worden. Reactief: actie komt na iets ergs.', 'Pathological: avoid getting caught. Reactive: action follows something bad.')],
       [L('3', '3'), L('Calculatief: er zijn systemen en getallen, en daar leunt men op.', 'Calculative: there are systems and numbers, and people lean on them.')],

@@ -29,8 +29,8 @@ export function knot(m, L) {
     const mid = (y + 154) / 2;
     out.push(wall(84, (y * 66 + 154 * 34) / 100), wall(216, (y * 66 + 154 * 34) / 100));
     need(Number.isFinite(mid), 'a line without an end');
-    out.push(rect(2, y - 24, 66, 48, 'mc-cell'), ...text(35, y, L(m.cause), { width: 66, cls: 'mc-b' }));
-    out.push(rect(232, y - 24, 66, 48, 'mc-cell'), ...text(265, y, L(m.effect), { width: 66, cls: 'mc-b' }));
+    out.push(rect(2, y - 24, 66, 48, 'mc-gap'), rect(2, y - 24, 66, 48, 'mc-cell'), ...text(35, y, L(m.cause), { width: 66, cls: 'mc-b' }));
+    out.push(rect(232, y - 24, 66, 48, 'mc-gap'), rect(232, y - 24, 66, 48, 'mc-cell'), ...text(265, y, L(m.effect), { width: 66, cls: 'mc-b' }));
   }
   out.push(dot(150, 154, 46, 'mc-node-on'), ...text(150, 154, L(m.top), { width: 70, cls: 'mc-b mc-on' }));
   out.push(...text(2, 16, L(m.prevent), { width: 140, anchor: 'start', cls: 'mc-b' }), ...text(298, 16, L(m.recover), { width: 140, anchor: 'end', cls: 'mc-b' }));
@@ -75,7 +75,7 @@ export function sources(m, L) {
   out.push(rect(104, 112, 92, 56, 'mc-cell-on'), ...text(150, 140, L(m.machine), { width: 90, cls: 'mc-b mc-on' }));
   m.list.forEach((s, i) => {
     const [x, y] = at[i];
-    out.push(rect(x - 50, y - 22, 100, 44, 'mc-cell'), ...text(x, y, L(s), { width: 98, cls: 'mc-b' }));
+    out.push(rect(x - 50, y - 22, 100, 44, 'mc-gap'), rect(x - 50, y - 22, 100, 44, 'mc-cell'), ...text(x, y, L(s), { width: 98, cls: 'mc-b' }));
   });
   return [out, 282];
 }
@@ -167,7 +167,7 @@ export function levels(m, L) {
 // The same road seen from above, with the end known, and from inside, with only the next bit in sight.
 export function tunnel(m, L) {
   const out = [...text(2, 12, L(m.outside), { width: 290, anchor: 'start', cls: 'mc-b' })];
-  out.push(...person(22, 36), path('M60 76H96L124 46H160L192 76H252', 'mc-spine'), dot(266, 76, 14, 'mc-warn'), path('M260 70l12 12M272 70l-12 12', 'mc-ladder'), ...text(266, 40, L(m.end), { width: 66, cls: 'mc-b' }));
+  out.push(...person(22, 36), path('M60 76H96L124 46H160L192 76H252', 'mc-arc'), dot(266, 76, 14, 'mc-warn'), path('M260 70l12 12M272 70l-12 12', 'mc-ladder'), ...text(266, 40, L(m.end), { width: 66, cls: 'mc-b' }));
   out.push(line(2, 112, 298, 112, 'mc-thin'), ...text(2, 134, L(m.inside), { width: 290, anchor: 'start', cls: 'mc-b' }));
   out.push(path('M20 302V220A130 72 0 0 1 280 220V302', 'mc-frame'), path('M80 302V236A70 46 0 0 1 220 236V302', 'mc-frame'), rect(122, 228, 56, 50, 'mc-cell-on', 26), ...text(150, 254, '?', { cls: 'mc-big mc-on' }));
   out.push(path('M96 302L140 278M204 302L160 278', 'mc-line'), ...person(56, 256));
@@ -195,8 +195,8 @@ export function roadsdone(m, L) {
   const out = [...text(150, 18, L(m.imagined), { width: 290, cls: 'mc-b' })];
   out.push(line(34, 118, 260, 118, 'mc-dash'), dot(24, 118, 11, 'mc-node-on'), dot(274, 118, 11, 'mc-node-on'));
   out.push(path('M24 118C46 190 72 210 96 178S118 74 150 82S178 206 208 200S250 150 274 118', 'mc-arc'));
-  const block = (x, y, label, ty) => [rect(x - 13, y - 13, 26, 26, 'mc-warn', 4), ...text(x, y, '!', { cls: 'mc-big' }), ...text(x, ty, label, { width: 104, cls: 'mc-s', font: 13 })];
-  out.push(...block(92, 118, L(m.a), 84), ...block(188, 134, L(m.b), 62));
+  const block = (x, y, label, ty) => [rect(x - 13, y - 13, 26, 26, 'mc-warn', 4), ...text(x, y, '!', { cls: 'mc-big' }), ...text(x - 20, ty, label, { width: 104, cls: 'mc-s', font: 13 })];
+  out.push(...block(92, 118, L(m.a), 70), ...block(188, 134, L(m.b), 62));
   out.push(...text(150, 232, L(m.done), { width: 290, cls: 'mc-b' }), rect(4, 250, 292, 50, 'mc-warn'), ...text(150, 275, L(m.rule), { width: 280, cls: 'mc-b' }));
   return [out, 302];
 }
