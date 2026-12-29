@@ -187,7 +187,7 @@ export function threeways(m, L) {
   need(['conduction', 'convection', 'radiation', 'inside'].every((k) => m[k]), 'the names of the three ways and of what is inside');
   const out = [];
   const [cx, cy] = [104, 190];
-  out.push(el('circle', { class: 'mc-node', cx, cy, r: 72 }), el('circle', { class: 'mc-rich-fill', cx, cy, r: 46 }), el('circle', { class: 'mc-frame', cx, cy, r: 72 }));
+  out.push(el('circle', { class: 'mc-node', cx, cy, r: 72 }), el('circle', { class: 'mc-halt', cx, cy, r: 46 }), el('circle', { class: 'mc-frame', cx, cy, r: 72 }));
   out.push(...text(cx, cy - 4, L(m.inside), { width: 80, cls: 'mc-b' }));
   // conduction: from the steam to the outside, straight through the wall (45 degrees down)
   out.push(...shaft(cx - 34, cy + 34, cx - 58, cy + 58, 'mc-head-rich', 'mc-rich'));
