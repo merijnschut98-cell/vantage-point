@@ -565,7 +565,7 @@ export default {
           id: 'construct',
           title: 'Lens three: images',
           teach: [
-            'Constructivism. Seen this way: what a country wants is not fixed. It depends on how countries see themselves and each other, and on norms: what they find fitting.\n\nThe political scientist Alexander Wendt summed this up in 1992 in the title of his article: “Anarchy is what states make of it”. So the same situation can turn out differently.',
+            'Constructivism. Seen this way: what a country wants is not fixed. It depends on how countries see themselves and each other, and on norms: what they find fitting.\n\nThe political scientist Alexander Wendt summed this up in 1992 in the title of his article: “Anarchy is what states make of it”. Going by that title, anarchy has no fixed outcome: states make something of it themselves.',
           ],
           why: ['This lens explains why one neighbour’s army feels frightening and an equally large one of another does not.'],
           simpler: ['A stranger walking fast towards you feels different from a friend doing the same. The muscles are equal, the image is not.'],
@@ -575,10 +575,10 @@ export default {
           id: 'same',
           title: 'One fact, three lenses',
           teach: [
-            'In 1951 six countries signed the European Coal and Steel Community, to run those two industries together.\n\nThe same fact, three readings. Each begins with “seen this way”.',
-            'A realist would say: this keeps a recovering neighbour tied down and makes you stronger together against a third power.\n\nA liberal would say: producing together makes war materially impossible, as the French plan of 1950 put it.\n\nA constructivist would say: leaders came to see themselves more as Europeans, and each other’s countries as partners.',
+            'In 1951 six countries signed the European Coal and Steel Community, to run those two industries together.\n\nThe same fact, three readings. We apply each lens ourselves; these are not quotations. For each reading, see what it watches.',
+            'A realist would say: this keeps a recovering neighbour tied down and makes you stronger together against a third power.\n\nA liberal would say: producing together makes war materially impossible, as the French plan of 1950 put it.\n\nA constructivist would say: leaders came to see themselves more as Europeans, and each other’s countries more and more as partners.',
           ],
-          why: ['Placing the readings side by side shows what each adds and that they need not exclude each other.', 'Hearing one explanation at a time makes it easy to think there is only one.'],
+          why: ['Placing the readings side by side shows what each adds and that they need not exclude each other.', 'Hearing just one explanation each time makes it easy to think there is only one.'],
           simpler: ['Three people look at the same new agreement at work: one sees power, one a contract, the third a new bond.', 'You do not have to decide at once who is right. Rather ask for each reading separately which facts support it and which do not.'],
           ask: ['r3'],
         },
@@ -589,7 +589,7 @@ export default {
             'Realism says little about why countries often keep rules that bring little right now. Liberalism says little about why a good trading partner can still become an enemy. Constructivism says little about when images change.\n\nA lens explains a choice; it does not approve of it. And explaining afterwards is easier than predicting beforehand.',
           ],
           why: ['If you know what a lens does not see, you need not throw it away. You know which question to add.'],
-          simpler: ['Each torch lights one corner of the room. If you only see that corner, you think the rest is empty.'],
+          simpler: ['Each torch lights one corner of the room. If you only look at that corner, you soon think the rest of the room is empty.'],
           ask: ['r4', 'c2'],
         },
         {
@@ -620,7 +620,7 @@ export default {
         },
         {
           q: 'Two countries set up a joint body that checks their arms stocks. What would someone using the liberal lens of international theory stress most?',
-          hint: 'What does a joint institution do with information?',
+          hint: 'Think of what this lens expects from institutions.',
           options: ['That both are trying to weaken the other this way', 'That the two turn out to share the same values', 'That cheating now becomes visible to the other sooner', 'That this way they can avoid the court in The Hague'],
           answer: 'That cheating now becomes visible to the other sooner',
           why: 'Seen this way, institutions give information, so promises become more believable. Shared values is the question of another lens, constructivism.',
@@ -634,7 +634,7 @@ export default {
         },
         {
           q: 'In 1951 six European countries put their coal and steel under joint authority. Three people explain it, each through a different lens. Which is the realist’s explanation?',
-          hint: 'The realist looks at strength and safety.',
+          hint: 'First find which three belong to the other lenses.',
           options: ['Producing together makes war materially impossible', 'Leaders came to see themselves more as Europeans', 'Rules and information make distrust smaller', 'It ties down a neighbour and makes you stronger together'],
           answer: 'It ties down a neighbour and makes you stronger together',
           why: 'Tying down and being stronger are about power and safety. Making war impossible and information are liberal; seeing oneself as European is constructivism.',

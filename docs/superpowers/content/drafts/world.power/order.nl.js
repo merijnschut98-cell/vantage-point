@@ -565,7 +565,7 @@ export default {
           id: 'construct',
           title: 'Bril drie: beelden',
           teach: [
-            'Constructivisme. Wie zo kijkt, zegt: wat een land wil, staat niet vast. Het hangt af van hoe landen zichzelf en elkaar zien, en van normen: wat ze gepast vinden.\n\nDe politicoloog Alexander Wendt vatte dat in 1992 kort samen in de titel van zijn artikel: “Anarchy is what states make of it”. Anarchie is dus wat staten er zelf van maken.',
+            'Constructivisme. Wie zo kijkt, zegt: wat een land wil, staat niet vast. Het hangt af van hoe landen zichzelf en elkaar zien, en van normen: wat ze gepast vinden.\n\nDe politicoloog Alexander Wendt vatte dat in 1992 kort samen in de titel van zijn artikel: “Anarchy is what states make of it”. Anarchie heeft volgens die titel dus geen vaste uitkomst: staten maken er zelf iets van.',
           ],
           why: ['Deze bril verklaart waarom een even groot leger van de ene buur eng voelt en van de andere niet.'],
           simpler: ['Een vreemde die hard op je afloopt voelt anders dan een vriend die dat doet. De spieren zijn gelijk, het beeld niet.'],
@@ -575,10 +575,10 @@ export default {
           id: 'same',
           title: 'Eén feit, drie brillen',
           teach: [
-            'In 1951 tekenden zes landen de Europese Gemeenschap voor Kolen en Staal, over gezamenlijk bestuur van die industrieën.\n\nHetzelfde feit, drie lezingen. Elk begint met “wie zo kijkt, zegt”.',
+            'In 1951 tekenden zes landen de Europese Gemeenschap voor Kolen en Staal, over gezamenlijk bestuur van die industrieën.\n\nHetzelfde feit, drie lezingen. Wij passen elke bril zelf toe; het zijn geen citaten. Kijk bij elke lezing waar ze op let.',
             'Wie realistisch kijkt, zegt: zo houd je een herstellende buur vast en sta je samen sterker tegenover een derde.\n\nWie liberaal kijkt, zegt: samen produceren maakt oorlog materieel onmogelijk, zoals het Franse plan van 1950 het noemde.\n\nWie constructivistisch kijkt, zegt: leiders gingen zich meer als Europeanen zien, en elkaars landen steeds meer als partners.',
           ],
-          why: ['Zet je de lezingen naast elkaar, dan zie je wat elk toevoegt en dat ze niet per se uitsluiten.', 'Eén verklaring tegelijk horen maakt het makkelijk om te denken dat er maar één is.'],
+          why: ['Zet je de lezingen naast elkaar, dan zie je wat elk toevoegt en dat ze niet per se uitsluiten.', 'Steeds één verklaring horen maakt het makkelijk om te denken dat er maar één is.'],
           simpler: ['Drie mensen bekijken dezelfde nieuwe afspraak op het werk: de een ziet macht, de ander een contract, de derde een nieuwe band.', 'Je hoeft niet meteen te kiezen wie er gelijk heeft. Vraag liever bij iedere lezing apart welke feiten haar steunen en welke niet.'],
           ask: ['r3'],
         },
@@ -620,7 +620,7 @@ export default {
         },
         {
           q: 'Twee landen richten samen een instantie op die hun wapenvoorraden controleert. Iemand die met de liberale bril van de internationale theorie kijkt, zou vooral wat benadrukken?',
-          hint: 'Wat doet een gezamenlijke instelling met informatie?',
+          hint: 'Denk aan wat deze bril van instellingen verwacht.',
           options: ['Dat beide de ander zo proberen te verzwakken', 'Dat de twee nu dezelfde waarden blijken te delen', 'Dat bedrog zo eerder zichtbaar wordt voor de ander', 'Dat ze zo de rechter in Den Haag kunnen ontlopen'],
           answer: 'Dat bedrog zo eerder zichtbaar wordt voor de ander',
           why: 'Wie zo kijkt, zegt dat instellingen informatie geven, zodat beloftes geloofwaardiger worden. Gedeelde waarden is de vraag van een andere bril, constructivisme.',
@@ -634,7 +634,7 @@ export default {
         },
         {
           q: 'In 1951 brachten zes Europese landen hun kolen en staal onder gezamenlijk bestuur. Drie mensen leggen het uit, elk met een andere bril. Welke uitleg is die van de realist?',
-          hint: 'De realist kijkt naar kracht en veiligheid.',
+          hint: 'Zoek eerst welke drie bij de andere brillen horen.',
           options: ['Samen produceren maakt oorlog materieel onmogelijk', 'Leiders gingen zich meer als Europeanen zien', 'Regels en informatie maken wantrouwen kleiner', 'Zo houd je een buur vast en sta je samen sterker'],
           answer: 'Zo houd je een buur vast en sta je samen sterker',
           why: 'Vasthouden en sterker staan gaat over macht en veiligheid. Onmogelijk maken van oorlog en informatie zijn liberaal; zich als Europeanen zien is constructivisme.',
