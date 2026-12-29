@@ -339,7 +339,7 @@ export default {
           ],
           answer: "Wrong, as the part is now charged twice for the same operator",
           hint: "Follow one minute of the operator’s pay through the whole sheet.",
-          why: "A rate that includes the operator already charges that person’s time, so a labour line for the same work counts it twice. Where the rate leaves the operator out, the labour line is needed: ask which it is.",
+          why: "A rate that includes the operator already charges that person’s time, so a labour line for the same work counts it twice. Where the rate leaves the operator out, the labour line is needed: ask which it is. A good operator is worth a lot, but not twice on the same quote.",
         },
         {
           q: "Two machines cost the same to buy and last the same number of years. Machine B is expected to be worth much more at the end of its life than machine A. How do their yearly depreciations compare?",
