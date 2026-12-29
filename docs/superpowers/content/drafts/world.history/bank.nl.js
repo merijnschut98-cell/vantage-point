@@ -375,7 +375,7 @@ export default {
       source: { lesson: 'world.history.analogy', quote: 'Zo’n naam zegt pas iets als je het kenmerk noemt waarom het lijkt, en ook wat er niet lijkt' },
       kind: 'mc',
       q: 'Een collega zegt: “Een ander bedrijf hield te lang vast aan een oude lijn en ging failliet. Dus moeten wij onze oude lijn nu sluiten.” Sluiten lijkt jou ook verstandig. Wat moet je nagaan om te weten of zijn vergelijking klopt?',
-      options: ['Of sluiten voor jullie nu ook echt de verstandigste keuze is', 'Of het andere bedrijf ongeveer even groot was als het jullie', 'Of het andere bedrijf toen door iemand is gewaarschuwd', 'Of het probleem van die oude lijn ook bij jullie speelt'],
+      options: ['Of sluiten voor jullie nu ook echt de verstandigste keuze is', 'Of het andere bedrijf ongeveer even groot was als dat van jullie', 'Of het andere bedrijf toen door iemand is gewaarschuwd', 'Of het probleem van die oude lijn ook bij jullie speelt'],
       answer: 'Of het probleem van die oude lijn ook bij jullie speelt',
       why: 'De vergelijking steunt op de oorzaak: waardoor kostte die oude lijn het andere bedrijf de kop? Speelt dat bij jullie niet, dan bewijst zijn voorbeeld niets, ook al is sluiten om een andere reden verstandig. Een goede conclusie maakt een zwakke vergelijking niet sterk.',
     },
