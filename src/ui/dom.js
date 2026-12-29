@@ -19,6 +19,17 @@ export function h(tag, attrs = {}, ...children) {
   return el;
 }
 
+// A note fixed at the foot of the screen (the question of the phone's back) goes to the top when it would lie over a
+// button of the card there: with large text it is high enough to cover Stop. Called once its text is in.
+export function clearOfButtons(note, screen) {
+  note.classList.remove('rec-leave-top');
+  if (typeof note.getBoundingClientRect !== 'function') return;
+  const a = note.getBoundingClientRect();
+  const covers = (b) => { const r = b.getBoundingClientRect ? b.getBoundingClientRect() : null; return !!r && r.width > 0 && r.top < a.bottom && r.bottom > a.top && r.left < a.right && r.right > a.left; };
+  const buttons = [...screen.querySelectorAll('.reel-card')].filter((c) => !c.getAttribute('aria-hidden')).flatMap((c) => [...c.querySelectorAll('button')]);
+  if (buttons.some(covers)) note.classList.add('rec-leave-top');
+}
+
 // A start button disables itself on tap; if what it started reports failure
 // (resolves false or rejects), it can be tapped again.
 export function enableOnFail(btn, started) {
