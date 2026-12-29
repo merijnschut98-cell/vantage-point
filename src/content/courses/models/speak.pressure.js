@@ -204,7 +204,7 @@ export default {
     name: L('Persoon, moment, wens', 'Person, moment, wish'),
     by: OWN,
     alt: L('Drie stappen: één persoon, één moment, één wens.', 'Three steps: one person, one moment, one wish.'),
-    draw: { steps: [{ label: L('Persoon', 'Person'), ask: L('één', 'one') }, { label: L('Moment', 'Moment'), ask: L('zelf gezien', 'seen yourself') }, { label: L('Wens', 'Wish'), ask: L('kijkt vooruit', 'looks ahead') }] },
+    draw: { steps: [{ label: L('Persoon', 'Person'), ask: L('over één persoon', 'talk about one person') }, { label: L('Moment', 'Moment'), ask: L('zelf gezien', 'seen yourself') }, { label: L('Wens', 'Wish'), ask: L('kijkt vooruit', 'looks ahead') }] },
     parts: [
       [L('Persoon', 'Person'), L('Praat over één persoon, niet de hele loopbaan.', 'Talk about one person, not the whole career.')],
       [L('Moment', 'Moment'), L('Eén moment, zelf gezien, waar die zich niet voor schaamt.', 'One moment, seen yourself, that they won’t be embarrassed by.')],

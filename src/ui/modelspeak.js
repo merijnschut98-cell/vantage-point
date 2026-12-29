@@ -16,7 +16,7 @@ export function bubbles(m, L) {
     const h = height(L(s.text), 228) + 22;
     const x = s.me ? 46 : 2;
     const tip = s.me ? [[x + 236, y + h - 2], [x + 252, y + h + 8], [x + 222, y + h - 2]] : [[x + 16, y + h - 2], [x, y + h + 8], [x + 30, y + h - 2]];
-    out.push(rect(x, y, 252, h, s.me ? 'mc-cell-on' : 'mc-cell', 14), poly(tip, s.me ? 'mc-cell-on' : 'mc-bank'));
+    out.push(rect(x, y, 252, h, s.me ? 'mc-cell-on' : 'mc-cell', 14), poly(tip, s.me ? 'mc-cell-on' : 'mc-cell'));
     out.push(...text(x + 126, y + h / 2, L(s.text), { width: 228, cls: s.me ? 'mc-b mc-on' : '' }));
     y += h + 14;
   }
@@ -76,7 +76,7 @@ export function heard(m, L) {
 
 // A story as a road that turns: the start, the bend and the point where it ends.
 export function turnline(m, L) {
-  const out = [path('M28 280H150Q196 280 196 234V60', 'mc-spine'), arrow(196, 44, 0, -1, 'mc-head', 20)];
+  const out = [path('M28 280H150Q196 280 196 234V60', 'mc-arc'), arrow(196, 44, 0, -1, 'mc-head', 20)];
   out.push(dot(28, 280, 12, 'mc-node-on'), dot(182, 266, 16, 'mc-node-on'), ...text(182, 266, '!', { cls: 'mc-big mc-on' }), dot(196, 24, 12, 'mc-dot-on'));
   out.push(...text(4, 308, L(m.start), { width: 280, anchor: 'start', cls: 'mc-b', from: 'top' }));
   out.push(...text(176, 190, L(m.turn), { width: 164, anchor: 'end', cls: 'mc-b' }));
@@ -107,7 +107,8 @@ export function keepdrop(m, L) {
 // The lamp that was on you, turned towards them.
 export function spotlight(m, L) {
   const person = (x, y, cls) => [dot(x, y, 15, cls), path(`M${x - 20} ${y + 44}a20 24 0 0 1 40 0z`, cls)];
-  const lamp = (x, y, tx, ty) => [poly([[x, y], [tx - 36, ty], [tx + 36, ty]], 'mc-wait'), dot(x, y, 12, 'mc-node-on')];
+  // a shade on a stem with the beam under it, so that it never reads as one more head
+  const lamp = (x, y, tx, ty) => [poly([[x, y], [tx - 36, ty], [tx + 36, ty]], 'mc-wait'), line(x, y - 20, x, y - 10, 'mc-arc'), path(`M${x - 18} ${y + 4}Q${x - 16} ${y - 12} ${x} ${y - 12}Q${x + 16} ${y - 12} ${x + 18} ${y + 4}Z`, 'mc-node-on')];
   const out = [...lamp(52, 22, 52, 132), ...person(52, 88, 'mc-head'), ...person(236, 88, 'mc-bank')];
   out.push(...text(150, 158, L(m.before), { width: 280, cls: 'mc-m' }), arrow(150, 196, 0, 1, 'mc-head', 16), line(150, 172, 150, 182, 'mc-arc'));
   out.push(...lamp(52, 218, 236, 328), ...person(52, 284, 'mc-bank'), ...person(236, 284, 'mc-head'));
