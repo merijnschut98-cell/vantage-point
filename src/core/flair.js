@@ -2,13 +2,15 @@
 // one big moment of a done screen. Pure. Earned by real learning only;
 // nothing earned is ever taken away, and nothing here gates content.
 // Spec: docs/superpowers/specs/2026-11-11-v16-flair-design.md.
-import { MODULES, SUBJECTS as COURSE_SUBJECTS, lessonTotal, unfinished, isRetiring, isComing } from '../content/courses/index.js';
+import { MODULES, ALL_SUBJECTS, TITLE_IN_COURSE, lessonTotal, unfinished, isRetiring, isComing } from '../content/courses/index.js';
 import { masteryOf } from './mastery.js';
 import { DRILL_GROUPS } from './layout.js';
 import { finalTestId, GOLD_PCT } from './testrules.js';
 import { settleParts } from './micro.js';
 import { kenMedalEarned } from './lookback.js';
 import { newBadges, hasKenMedal } from './badges.js';
+import { spokenRating, SPOKEN_GOLD } from './spoken.js';
+import { isDone, byCheck } from './known.js';
 
 export { hasKenMedal };
 
@@ -23,19 +25,31 @@ const rankOf = (tier) => TIERS.indexOf(tier) + 1; // 0 for none
 const courseOf = (state, subject) => ((state && state.courses) || {})[subject] || {};
 
 // The tier the rules give a course module now, or null. Bronze: every level
-// passed. Silver: bronze and a perfect quiz on ceil(75%) of the levels. Gold:
+// finished, by doing it or by the level check. Silver: bronze and a perfect quiz (his own, in the lesson) on ceil(75%) of the levels. Gold:
 // silver and the final test (the Expert level test) at 90 percent or more (v18),
-// or a perfect module check (one done earlier still counts: nobody loses a medal).
+// or a perfect module check (one done earlier still counts: nobody loses a medal). A Speaking module with a set
+// piece (meta.spokenCheck) also needs a recording of it that he rates 4 or higher, except with that old perfect check:
+// nothing makes one any more, so it keeps the gold it gave. A stored gold is never taken away.
+export function goldSteps(state, meta) {
+  const c = courseOf(state, meta.subject);
+  const check = (c.checks || {})[meta.id];
+  const old = !!(check && check.perfect);
+  const final = (c.tests || {})[finalTestId(meta.id)];
+  return {
+    test: !(old || (final && final.best >= GOLD_PCT)),
+    spoken: !!meta.spokenCheck && !old && spokenRating(state, meta.id) < SPOKEN_GOLD,
+  };
+}
+
 export function medalFor(state, meta) {
   if (isRetiring(meta)) return null;
   const c = courseOf(state, meta.subject);
   const lessons = c.lessons || {};
-  if (!meta.lessons.length || unfinished(meta) || !meta.lessons.every((id) => lessons[id] && lessons[id].passed)) return null;
+  if (!meta.lessons.length || unfinished(meta) || !meta.lessons.every((id) => isDone(lessons[id]))) return null;
   const perfect = meta.lessons.filter((id) => lessons[id].perfect).length;
   if (perfect < Math.ceil(meta.lessons.length * SILVER_SHARE)) return 'bronze';
-  const check = (c.checks || {})[meta.id];
-  const final = (c.tests || {})[finalTestId(meta.id)];
-  return (check && check.perfect) || (final && final.best >= GOLD_PCT) ? 'gold' : 'silver';
+  const open = goldSteps(state, meta);
+  return open.test || open.spoken ? 'silver' : 'gold';
 }
 
 // The stored medal of a module (what the screens show), or null.
@@ -100,14 +114,14 @@ export const TITLE_RULES = {
     { rank: 4, owned: 10, bosses: 3 },
   ],
 };
-export const SUBJECTS_TITLED = ['eng', 'pm', 'speak', 'perf'];
+export const SUBJECTS_TITLED = ALL_SUBJECTS;
 
-// Levels passed and medals (stored or by the rules, whichever is higher).
+// Levels finished and medals (stored or by the rules, whichever is higher).
 function courseStanding(state, subject, modules) {
   const mods = modules.filter((m) => m.subject === subject && !isRetiring(m));
   const lessons = courseOf(state, subject).lessons || {};
   const total = mods.reduce((a, m) => a + lessonTotal(m), 0); // lessons still to come count: a half-written module earns no rank early
-  const passed = mods.reduce((a, m) => a + m.lessons.filter((id) => lessons[id] && lessons[id].passed).length, 0);
+  const passed = mods.reduce((a, m) => a + m.lessons.filter((id) => isDone(lessons[id])).length, 0);
   const tiers = mods.map((m) => Math.max(rankOf(storedMedal(state, subject, m.id)), rankOf(medalFor(state, m))));
   const atLeast = (tier) => tiers.filter((r) => r >= rankOf(tier)).length;
   // What the open modules can still give: lessons to pass, and modules whose medal can reach a tier.
@@ -157,11 +171,11 @@ export const storedTitle = (state, subject) => {
   return t && Number.isInteger(t.rank) && t.rank >= 1 && t.rank <= 4 ? t.rank : 0;
 };
 
-// A perf title is also kept inside courses.perf (same { rank, ts }), so it travels with that record.
-function withPerfTitle(state, titles, now) {
-  const t = titles.find((x) => x.subject === 'perf');
-  const courses = state.courses || {};
-  return t ? { ...courses, perf: { ...(courses.perf || {}), title: { rank: t.rank, ts: now } } } : courses;
+// A perf or world title is also kept inside courses.<subject> (same { rank, ts }), so it travels with that record.
+function withCourseTitles(state, titles, now) {
+  return titles.filter((t) => TITLE_IN_COURSE.includes(t.subject)).reduce(
+    (courses, t) => ({ ...courses, [t.subject]: { ...(courses[t.subject] || {}), title: { rank: t.rank, ts: now } } }),
+    state.courses || {});
 }
 
 // Subjects whose rules now give a higher rank than the stored one.
@@ -177,7 +191,7 @@ export function newTitles(state, now, modules = MODULES) {
 export function awardFlair(state, now, modules = MODULES, { finished = false } = {}) {
   let next = state;
   const medals = [];
-  for (const subject of COURSE_SUBJECTS) {
+  for (const subject of ALL_SUBJECTS) {
     const found = newMedals(next, subject, modules);
     if (!found.length) continue;
     const c = courseOf(next, subject);
@@ -191,7 +205,7 @@ export function awardFlair(state, now, modules = MODULES, { finished = false } =
   }
   const titles = newTitles(next, now, modules);
   if (titles.length) {
-    next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) }, courses: withPerfTitle(next, titles, now) };
+    next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) }, courses: withCourseTitles(next, titles, now) };
   }
   // Ken's name medal: a one-off, earned with the first passed level test, told once.
   const ken = !hasKenMedal(next) && kenMedalEarned(next, modules);
@@ -221,10 +235,10 @@ export function backfillFlair(state, now, modules = MODULES) {
   const owed = newBadges(state, now, { modules });
   if (owed.length) state = { ...state, badges: { ...(state.badges && typeof state.badges === 'object' ? state.badges : {}), ...Object.fromEntries(owed.map((id) => [id, now])) } };
   const ui = state.ui || {};
-  if (ui.flairBackfilled) return { state, summary: null };
+  if (ui.flairBackfilled) return backfillKnown(state, now, modules);
   let next = state;
   let count = 0;
-  for (const subject of COURSE_SUBJECTS) {
+  for (const subject of ALL_SUBJECTS) {
     const add = Object.fromEntries(modules.filter((m) => m.subject === subject && medalFor(next, m) && !storedMedal(next, subject, m.id))
       .map((m) => [m.id, { tier: 'bronze', ts: now }]));
     const n = Object.keys(add).length;
@@ -239,10 +253,23 @@ export function backfillFlair(state, now, modules = MODULES) {
     next = { ...next, speakMedals: { ...(next.speakMedals || {}), ...speak } };
   }
   const titles = newTitles(next, now, modules);
-  if (titles.length) next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) }, courses: withPerfTitle(next, titles, now) };
+  if (titles.length) next = { ...next, titles: { ...(next.titles || {}), ...Object.fromEntries(titles.map((t) => [t.subject, { rank: t.rank, ts: now }])) }, courses: withCourseTitles(next, titles, now) };
   const top = titles.reduce((best, t) => (!best || t.rank > best.rank ? t : best), null);
   const summary = count || top ? { medals: count, subject: top ? top.subject : null, rank: top ? top.rank : 0 } : null;
   return { state: { ...next, ui: { ...(next.ui || {}), flairBackfilled: true, ...(summary ? { flairNote: summary } : {}) } }, summary };
+}
+
+// Lessons finished by the level check count as finished since 24 Dec: what earlier marks now give is stored at the
+// first start after that and told in the same one quiet line. Once per device (ui.knownBackfilled); from then on
+// the check itself gives it.
+function backfillKnown(state, now, modules) {
+  const marked = Object.values(state.courses || {}).some((c) => Object.values((c && c.lessons) || {}).some(byCheck));
+  if (!marked || state.ui.knownBackfilled === true) return { state, summary: null };
+  const won = awardFlair(state, now, modules);
+  const top = won.titles.reduce((best, x) => (!best || x.rank > best.rank ? x : best), null);
+  const medals = won.medals.length + won.speakMedals.length;
+  const summary = medals || top ? { medals, subject: top ? top.subject : null, rank: top ? top.rank : 0, known: true } : null;
+  return { state: { ...won.state, ui: { ...won.state.ui, knownBackfilled: true, ...(summary ? { flairNote: summary } : {}) } }, summary };
 }
 
 // One big moment per screen: Ken's name medal, then title, then medal, then the daily goal, then

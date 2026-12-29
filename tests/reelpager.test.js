@@ -53,6 +53,8 @@ test('Focus 4: a locked card does not move, shows the hint and calls nothing els
   assert.equal(hint.getAttribute('aria-live'), 'polite');
   assert.equal(hint.textContent, 'Beantwoord eerst de vraag');
   pager.lock(1, false);
+  assert.equal(hint.textContent, '', 'answered: the hint is gone at once, not over what the card says now');
+  assert.ok(!pager.el.querySelectorAll('.reel-card')[1].classList.contains('reel-blocked'));
   pager.next();
   assert.equal(pager.index(), 2);
   pager.destroy();
@@ -315,6 +317,39 @@ test('axis x: a drag that pages flings the card from where the finger left it', 
   pager.destroy();
 });
 
+test('axis x: swiping on at once, the card before is still seen going; a jump or a later change puts it away', () => {
+  const { pager, cards } = makeX();
+  const real = Date.now;
+  let t = 5000000; Date.now = () => t;
+  try {
+    pager.next(); t += 200; pager.next();
+    assert.ok(!cards[0].classList.contains('deck-gone') && !cards[1].classList.contains('deck-gone'));
+    t += 700; pager.prev();
+    assert.ok(cards[0].classList.contains('deck-gone'), 'it is out');
+    pager.next(); pager.go(0, { instant: true }); pager.go(2, { instant: true });
+    assert.ok(cards[0].classList.contains('deck-gone') && cards[1].classList.contains('deck-gone'), 'a jump shows no card leaving');
+  } finally { Date.now = real; }
+  pager.destroy();
+});
+
+test('axis x: a finger takes a card over halfway a move, from where the card is', () => {
+  const { pager, cards } = makeX();
+  const had = [globalThis.getComputedStyle, globalThis.DOMMatrixReadOnly];
+  globalThis.getComputedStyle = () => ({ transform: 'matrix(1, 0, 0, 1, -90, 0)' });
+  globalThis.DOMMatrixReadOnly = class { constructor(v) { this.m41 = v ? Number(v.split(',')[4]) : 0; } };
+  try {
+    pager.next(); pager.prev();
+    assert.ok(cards[0].classList.contains('deck-back'));
+    pager.el.dispatch('touchstart', { touches: [{ clientX: 100, clientY: 300 }] });
+    pager.el.dispatch('touchmove', { touches: [{ clientX: 80, clientY: 300 }] });
+    assert.ok(!cards[0].classList.contains('deck-back'), 'a running animation would hide the follow');
+    assert.match(cards[0].style.transform, /translateX\(-110px\)/);
+    pager.el.dispatch('touchend', { changedTouches: [{ clientX: 80, clientY: 300 }] });
+    assert.equal(cards[0].style.transform, '');
+  } finally { [globalThis.getComputedStyle, globalThis.DOMMatrixReadOnly] = had; }
+  pager.destroy();
+});
+
 test('axis x: ArrowRight and PageDown go forward, ArrowLeft and PageUp go back, ArrowDown and ArrowUp are left to the card', () => {
   const { pager } = makeX();
   key('ArrowRight');
@@ -391,7 +426,7 @@ test('axis x under reduced motion: no follow, no timers, the card still pages', 
   } finally { globalThis.setTimeout = set; globalThis.window.matchMedia = real; }
 });
 
-test('the Deck pager CSS block: before the flair marker, deck-pg-* keyframes, one easing, radius on a token', () => {
+test('the Deck pager CSS block: before the flair marker, deck-pg-* keyframes, the known easings, radius on a token', () => {
   const css = fs.readFileSync(new URL('../styles.css', import.meta.url), 'utf8');
   const at = css.indexOf('/* Deck pager */');
   const flair = css.indexOf('/* ---- v16 flair');
@@ -400,9 +435,10 @@ test('the Deck pager CSS block: before the flair marker, deck-pg-* keyframes, on
   const block = css.slice(at, flair);
   for (const c of ['.reel-x', '.deck-top', '.deck-under', '.deck-sheet', '.deck-drag', '.deck-flung', '.deck-back']) assert.ok(block.includes(c), c);
   for (const m of block.matchAll(/@keyframes ([\w-]+)/g)) assert.match(m[1], /^deck-pg-/);
-  for (const m of block.matchAll(/cubic-bezier\([^)]*\)/g)) assert.equal(m[0], 'cubic-bezier(.2,.8,.2,1)');
+  for (const line of block.split('\n')) for (const m of line.matchAll(/cubic-bezier\([^)]*\)/g)) assert.equal(m[0], /\.deck-(flung|back) /.test(line) ? 'cubic-bezier(.25,.4,.3,1)' : 'cubic-bezier(.2,.8,.2,1)');
   assert.match(block, /rotate\(3deg\)/);
   assert.match(block, /touch-action: pan-y/);
+  assert.doesNotMatch(block.match(/@keyframes deck-pg-back [^\n]*/)[0], /shadow/, 'only transform moves: a shadow would take the whole animation off the compositor');
   assert.doesNotMatch(block, /infinite|\b(forwards|both)\b|#[0-9a-f]{3,6}\b/i);
   for (const m of block.matchAll(/border-radius: ([^;]+);/g)) assert.match(m[1], /var\(--radius|50%/);
 });
@@ -688,4 +724,82 @@ test('skip: the stack shows the next card that is not skipped under the top one'
   pager.go(0);
   assert.ok(cards[1].classList.contains('deck-under'), 'reachable again: it waits under the top one');
   pager.destroy();
+});
+
+// Deck everywhere: a sideways drag that starts on a film or a figure is not a swipe to the next card; the rest of
+// the card still is. A picture, a chart and an order question are only tapped: without word buttons (23 Dec) a swipe
+// there turns the card, or a card full of picture would be a dead end.
+test('axis x: a swipe on a picture, a chart or an order question turns the card', () => {
+  for (const cls of ['picture chart', 'picture', 'kind-order']) {
+    const { pager, cards } = makeX();
+    const box = h('div', { class: cls }, h('span', { class: 'inner' }, 'x'));
+    cards[0].append(box);
+    const target = box.querySelector('.inner');
+    pager.el.dispatch('touchstart', { target, touches: [{ clientX: 300, clientY: 300 }] });
+    pager.el.dispatch('touchend', { target, changedTouches: [{ clientX: 100, clientY: 300 }] });
+    assert.equal(pager.index(), 1, cls);
+    pager.destroy();
+  }
+});
+test('axis x: a drag on a film or a figure does not turn the card', () => {
+  for (const cls of ['film-stage', 'figure-wrap']) {
+    const { pager, cards } = makeX();
+    const box = h('div', { class: cls }, h('span', { class: 'inner' }, 'x'));
+    cards[0].append(box);
+    const target = box.querySelector('.inner');
+    pager.el.dispatch('touchstart', { target, touches: [{ clientX: 300, clientY: 300 }] });
+    pager.el.dispatch('touchmove', { target, touches: [{ clientX: 200, clientY: 300 }] });
+    pager.el.dispatch('touchend', { target, changedTouches: [{ clientX: 100, clientY: 300 }] });
+    assert.equal(pager.index(), 0, cls);
+    assert.equal(cards[0].classList.contains('deck-drag'), false, cls);
+    pager.destroy();
+  }
+});
+
+// Review 23 Dec: two fingers are a pinch, and a long press that selects text and then slides is a selection.
+test('axis x: a second finger ends the drag: a pinch turns no card, whichever finger lifts first', () => {
+  const { pager, cards } = makeX();
+  const at = (x, id) => ({ identifier: id, clientX: x, clientY: 300 });
+  pager.el.dispatch('touchstart', { touches: [at(300, 0)] });
+  pager.el.dispatch('touchmove', { touches: [at(280, 0)] });
+  assert.ok(cards[0].classList.contains('deck-drag'));
+  pager.el.dispatch('touchstart', { touches: [at(280, 0), at(60, 1)] });
+  assert.equal(cards[0].style.transform || '', '', 'the card is back');
+  pager.el.dispatch('touchmove', { touches: [at(200, 0), at(140, 1)] });
+  pager.el.dispatch('touchend', { touches: [at(140, 1)], changedTouches: [at(200, 0)] });
+  pager.el.dispatch('touchend', { touches: [], changedTouches: [at(140, 1)] });
+  assert.equal(pager.index(), 0);
+  drag(pager, 300, 240);
+  assert.equal(pager.index(), 1, 'the next one-finger swipe works again');
+  pager.destroy();
+});
+
+test('axis x: a finger that made a text selection in this touch extends it, turns no card and keeps the selection', () => {
+  const { pager } = makeX();
+  const had = window.getSelection;
+  const sel = { isCollapsed: true, removed: 0, removeAllRanges() { this.removed += 1; this.isCollapsed = true; }, toString: () => 'woord' };
+  window.getSelection = () => sel;
+  try {
+    pager.el.dispatch('touchstart', { touches: [{ clientX: 300, clientY: 300 }] });
+    sel.isCollapsed = false; // the long press
+    pager.el.dispatch('touchmove', { touches: [{ clientX: 220, clientY: 300 }] });
+    pager.el.dispatch('touchend', { changedTouches: [{ clientX: 200, clientY: 300 }] });
+    assert.equal(pager.index(), 0);
+    assert.equal(sel.removed, 0, 'his selection stays');
+    drag(pager, 300, 240, { steps: [260] }); // the selection was there before this touch: a swipe is a swipe
+    assert.equal(pager.index(), 1);
+  } finally { window.getSelection = had; }
+  pager.destroy();
+});
+
+test('axis x: a swipe may start at the very side of the screen; one the phone takes over for its back gesture turns nothing', () => {
+  const { pager } = makeX();
+  pager.el.dispatch('touchstart', { touches: [{ clientX: 356, clientY: 300 }] });
+  pager.el.dispatch('touchmove', { touches: [{ clientX: 330, clientY: 300 }] });
+  pager.el.dispatch('touchcancel', {});
+  assert.equal(pager.index(), 0);
+  drag(pager, 358, 200);
+  assert.equal(pager.index(), 1);
+  drag(pager, 2, 200);
+  assert.equal(pager.index(), 0);
 });

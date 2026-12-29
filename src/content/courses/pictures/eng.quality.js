@@ -1,20 +1,11 @@
 // Pictures of the Quality module (film split, 11 Dec 2026): the lesson that lost its film and became a text lesson.
 // Plain data, drawn by src/ui/picture.js; every label is { nl, en } and occurs in the text of the lesson that shows it
-// (tests/picture.test.js). Tolerance: the two kinds of tolerance as limits, and what a nonconforming part costs at each step.
+// (tests/picture.test.js). Tolerance: what a nonconforming part costs at each step.
+// The limits of a tolerance are a model card now (models/eng.quality.js).
 // The SPC module (eng.spc) keeps its pictures in pictures/eng.spc.js.
 const L = (en, nl) => ({ en, nl });
 
 const PICTURES = {
-  // tolerance: the limits of an equal and an unequal tolerance
-  'eng.quality.tolerance.limits': {
-    kind: 'table',
-    head: [L('Nominal', 'Nominale maat'), L('Lower spec limit', 'Ondergrens'), L('Upper spec limit', 'Bovengrens')],
-    rows: [
-      [L('Ø20 ±0.05', 'Ø20 ±0,05'), L('19.95', '19,95'), L('20.05', '20,05')],
-      [L('Ø12 +0.018/0', 'Ø12 +0,018/0'), L('12.000', '12,000'), L('12.018', '12,018')],
-    ],
-  },
-
   // tolerance: the 1-10-100 rule, what the same fault costs at each step
   'eng.quality.tolerance.cost': {
     kind: 'flow',

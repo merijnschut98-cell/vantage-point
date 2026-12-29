@@ -189,15 +189,10 @@ export default {
       title: 'Een ritme dat blijft draaien',
       pre: [
         {
-          q: 'Wat is zes maanden nadat een consultant is vertrokken de meest voorkomende reden dat een nieuw prestatieoverleg doodbloedt?',
-          options: [
-            'De KPI’s blijken de verkeerde te zijn zodra de consultant weg is',
-            'De licentie van de dashboardsoftware verloopt en niemand verlengt hem',
-            'Niemand in de lijn is eigenaar van het overleg, dus het verwatert',
-            'De doelen waren te laag, dus het team verliest de interesse in het overleg',
-          ],
-          answer: 'Niemand in de lijn is eigenaar van het overleg, dus het verwatert',
-          why: 'Een overleg dat een buitenstaander draait, stopt als de buitenstaander stopt. Eigenaarschap bij een lijnmanager, iemand die het dagelijkse werk aanstuurt, houdt het in leven.',
+          q: 'Een consultant zette bij een klant een wekelijks overleg over de cijfers op. Een half jaar na zijn vertrek komt niemand meer. Wat is de waarschijnlijkste oorzaak?',
+          options: ['De cijfers bleken de verkeerde te zijn toen hij weg was', 'De licentie van de dashboardsoftware verliep en niemand verlengde hem', 'Geen manager van de klant voelde zich eigenaar van het overleg', 'De doelen waren te laag, dus het team verloor zijn interesse'],
+          answer: 'Geen manager van de klant voelde zich eigenaar van het overleg',
+          why: 'Liep het overleg op de consultant, dan is er daarna niemand die de mensen bij elkaar roept. Eerst valt het een keer uit, en dan steeds. Laat dus een manager uit de lijn het leiden terwijl je er nog bent.',
         },
       ],
       parts: [
@@ -249,7 +244,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Verzonnen voorbeeld van herstellen. Bij een onderdelenfabrikant heb je een wekelijks KPI-overleg opgezet. Je zit het zelf al acht weken voor en werkt elke maandagochtend de spreadsheet bij. Zo hoort het niet: de productiemanager had vanaf het begin moeten voorzitten. Hij is erbij en vindt het wel goed zo. Over vier weken loopt je opdracht af.\n\nJe draagt in stappen over.\n• Week 1: de productiemanager zit voor en jij zit naast hem.\n• Week 2: je bent er alleen bij.\n• Week 3 en 4: je blijft weg en vraagt achteraf hoe het ging.\n\nJe legt het verversen van de data bij een automatische export, of bij de planner die eigenaar is van de bron, en test dat terwijl je er nog bent. Je schrijft de beschrijving van één pagina. En je spreekt met de sponsor een check af vier en twaalf weken na je vertrek. Hoe je resultaten na een project vasthoudt, staat in Landen (Resultaten vasthouden).',
+            text: 'Verzonnen voorbeeld van herstellen. Bij een onderdelenfabrikant heb je een wekelijks KPI-overleg opgezet. Je zit het zelf al acht weken voor en werkt elke maandagochtend de spreadsheet bij. Zo hoort het niet: de productiemanager had vanaf het begin moeten voorzitten. Hij is erbij en vindt het wel goed zo. Over vier weken loopt je opdracht af.\n\nJe draagt in stappen over.\n• Week 1: de productiemanager zit voor en jij zit naast hem.\n• Week 2: je bent er alleen bij.\n• Week 3 en 4: je blijft weg en vraagt achteraf hoe het ging.\n\nVoor je vertrek regel je ook de data van het KPI-overleg. Je legt het verversen bij een automatische export, of bij de planner die eigenaar is van de bron, en test dat terwijl je er nog bent. Je schrijft de beschrijving van één pagina. En je spreekt met de sponsor een check af vier en twaalf weken na je vertrek. Hoe je resultaten na een project vasthoudt, staat in Landen (Resultaten vasthouden).',
+            split: 'Voor je vertrek regel je',
           },
           ask: ['r0', 'c2', 'c4'],
         },
@@ -267,32 +263,22 @@ export default {
       said: 'Wat je hoort in projecten: “Als dit overleg alleen doorgaat als de consultant er is, hebben we niks opgebouwd.”',
       recall: [
         {
-          q: 'Wie hoort een nieuw prestatieoverleg vanaf het begin voor te zitten?',
-          options: [
-            'De consultant, tot het overleg vanzelf soepel loopt',
-            'Een lijnmanager die er eigenaar van blijft als de consultant weg is',
-            'De hoogste manager die er iedere week zonder uitzondering bij kan zijn',
-            'Wie er in het team die week toevallig het meeste tijd heeft',
-          ],
-          answer: 'Een lijnmanager die er eigenaar van blijft als de consultant weg is',
-          why: 'Eigenaarschap moet groeien terwijl jij er nog bent om te coachen. Pas aan het eind overdragen is te laat.',
+          q: 'Volgende week start bij je klant een nieuw overleg over de cijfers. Jij vertrekt over drie maanden. Wie laat je het vanaf de eerste keer voorzitten?',
+          options: ['Jijzelf, tot het overleg vanzelf soepel loopt', 'De manager van de afdeling, die het ook na jou blijft doen', 'De hoogste in rang die iedere week aanwezig kan zijn', 'Wie er in het team die week het meeste tijd heeft'],
+          answer: 'De manager van de afdeling, die het ook na jou blijft doen',
+          why: 'Leidt de consultant het overleg, dan stopt het als hij weggaat. Een lijnmanager is er volgend jaar ook nog en kan beslissen over zijn eigen mensen. Laat hem dus vanaf week één zelf voorzitten, dan kun jij hem nog helpen zolang je er bent.',
         },
         {
-          q: 'Welk van deze cijfers past bij een maandoverleg in plaats van een dagelijks overleg?',
-          options: ['Klussen die vandaag gestart zijn', 'Storingen op de bottleneck in de laatste dienst', 'Kosten per opgeleverde aansluiting', 'Beschikbare ploegen voor het overleg van morgen'],
+          q: 'Een netbeheerder heeft een kort dagelijks overleg en een maandoverleg. De manager wil vier cijfers in het dagelijkse overleg. Welk cijfer verplaats je naar het maandoverleg?',
+          options: ['Klussen die vandaag gestart zijn', 'Storingen op de bottleneck in de laatste dienst', 'Kosten per opgeleverde aansluiting', 'Beschikbare mensen in de ploegen van morgen'],
           answer: 'Kosten per opgeleverde aansluiting',
-          why: 'Kosten per aansluiting bewegen langzaam en hebben een maand data nodig om iets te zeggen. De andere veranderen elke dag.',
+          why: 'Eén dure aansluiting zegt nog niets; over een maand zie je of de kosten echt stijgen. Een storing van vannacht of een ploeg die morgen ontbreekt, moet je vandaag weten. Na een maand kun je daar niets meer aan doen.',
         },
         {
-          q: 'Wat komt als eerste op de agenda van een goed prestatieoverleg?',
-          options: [
-            'De acties die de vorige keer zijn afgesproken',
-            'De nieuwe cijfers van de periode sinds het vorige overleg',
-            'Mededelingen van het management aan het team',
-            'Een rondje hoe het met iedereen gaat',
-          ],
-          answer: 'De acties die de vorige keer zijn afgesproken',
-          why: 'Beginnen met de acties van de vorige keer laat zien dat ze ertoe doen. Sla je ze over, dan stoppen mensen met afronden.',
+          q: 'Een team bespreekt elke week de cijfers en bedenkt nieuwe acties. Na twee maanden staan er dertig acties op de lijst, en zijn de cijfers nog hetzelfde. Waar begin je het volgende overleg mee?',
+          options: ['Met de acties van de vorige keer: zijn ze gedaan?', 'Met de nieuwe cijfers: zijn ze beter dan vorige week?', 'Met het slechtste cijfer: waardoor komt dat?', 'Met een rondje: wie heeft een idee voor een nieuwe actie?'],
+          answer: 'Met de acties van de vorige keer: zijn ze gedaan?',
+          why: 'Dertig acties en geen verandering: waarschijnlijk worden ze niet uitgevoerd. Weten mensen dat je er als eerste naar vraagt, dan doen ze het vaker. Begin je met de cijfers, dan bedenkt het team er weer een paar acties bij en is de tijd op.',
         },
         {
           q: 'Een team houdt elke werkdag een overleg van 15 minuten, 5 dagen per week. Alle 8 teamleden zijn bij elk overleg aanwezig. Hoeveel manuren per week kost het overleg?',
@@ -390,10 +376,7 @@ export default {
       terms: [
         { term: 'Overlegstructuur', def: 'Een keten van korte overleggen op team-, afdelings- en managementniveau die elkaar voeden.' },
         { term: 'Escaleren', def: 'Een probleem dat een team niet kan oplossen een niveau hoger leggen, met een besluit dat terugkomt.' },
-        {
-          term: 'Vaste agenda',
-          def: 'Elk overleg dezelfde korte volgorde: acties van vorige keer, cijfers tegen het doel, problemen, nieuwe acties.',
-        },
+        { term: 'Vaste agenda', def: 'Een vast lijstje punten voor elk overleg: acties van vorige keer, cijfers tegen het doel, problemen, nieuwe acties.' },
         { term: 'Actielijst', def: 'Eén zichtbare lijst van wie wat voor wanneer doet, die elk overleg als eerste opengaat.' },
         { term: 'Overdracht', def: 'Het eigenaarschap van een overleg in stappen naar de lijn brengen, terwijl de consultant nog kan coachen.' },
       ],

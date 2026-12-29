@@ -369,14 +369,9 @@ export default {
       pre: [
         {
           q: 'Een wekelijkse KPI ging van 86% naar 83%. Wat moet je weten voordat je het een echte verandering noemt?',
-          options: [
-            'Wie er in de week van de daling de leiding over het team had',
-            'Wat het jaardoel voor deze KPI is',
-            'Wat het cijfer in dezelfde week vorig jaar was',
-            'Hoeveel dit cijfer normaal per week schommelt',
-          ],
+          options: ['Wie er in de week van de daling de leiding over het team had', 'Wat het jaardoel voor deze KPI is', 'Wat het cijfer in dezelfde week vorig jaar was', 'Hoeveel dit cijfer normaal per week schommelt'],
           answer: 'Hoeveel dit cijfer normaal per week schommelt',
-          why: 'Een daling van drie punten zegt niks als het cijfer gewoonlijk vijf punten beweegt.',
+          why: 'Gaat het cijfer elke week zo’n vijf punten op en neer, dan is drie punten eraf heel gewoon. Beweegt het bijna nooit, dan is er waarschijnlijk iets gebeurd. Het jaardoel zegt alleen of je tevreden bent, niet of er iets veranderd is.',
         },
       ],
       parts: [
@@ -489,32 +484,23 @@ export default {
           why: 'De grenzen volgen uit het gemiddelde bewegend bereik. Kleine sprongen geven smalle grenzen, dus bij A valt 78 erbuiten. Bij B hoort zo’n week bij de gewone ruis.',
         },
         {
-          q: 'De weekwaarden blijven binnen de natuurlijke procesgrenzen, maar het gemiddelde ligt onder het doel. Waar vraagt dat om?',
-          options: [
-            'Iedere week onder het doel in het overleg laten uitleggen',
-            'De grenzen iedere week herberekenen zodat ze actueel blijven',
-            'Het systeem veranderen: het is stabiel maar niet goed genoeg',
-            'De bandbreedte van het doel versmallen tot meer weken groen zijn',
-          ],
-          answer: 'Het systeem veranderen: het is stabiel maar niet goed genoeg',
-          why: 'Er is geen speciale oorzaak te vinden. Alleen een verandering in het systeem beweegt een stabiel proces.',
+          q: 'Een weekcijfer schommelt al een half jaar rond 82%, zonder vreemde uitschieters. Het doel is 90%. Het team bespreekt trouw de slechte weken, maar vindt steeds een andere oorzaak. Wat brengt het doel dichterbij?',
+          options: ['De slechte weken grondiger uitzoeken, met meer tijd', 'Het doel in stappen verhogen: eerst 84%, dan 87%', 'Het werk zelf anders inrichten, voor goede en slechte weken', 'De slechte weken vergelijken met de beste weken van het jaar'],
+          answer: 'Het werk zelf anders inrichten, voor goede en slechte weken',
+          why: 'Zonder uitschieters is een slechte week gewoon toeval, en daar vind je geen oorzaak. Dit werk levert zo’n 82% op, dus moet het werk veranderen. Een slechte week uitzoeken is goed als het cijfer buiten zijn normale grenzen valt. Een ander doel verandert niets aan het werk.',
         },
         {
-          q: 'Welk patroon is volgens de gangbare regels een signaal op een XmR-kaart?',
-          options: ['Eén week onder de doellijn', 'Twee weken op rij lager dan de week ervoor', 'Negen weken op rij boven het gemiddelde', 'De laagste week van de afgelopen maand'],
-          answer: 'Negen weken op rij boven het gemiddelde',
-          why: 'Een lange reeks aan één kant is bij toeval onwaarschijnlijk. De andere gebeuren gewoon in een stabiel proces.',
+          q: 'Een weekcijfer is gemiddeld 85 en schommelt normaal tussen 74 en 96. Van week op week verschilt het hooguit 13 punten. Het doel is 90. Welk patroon vertelt je dat er echt iets is veranderd?',
+          options: ['Eén week op 76, de laagste van het jaar', 'Drie weken op rij onder het doel van 90', 'Negen weken op rij tussen 86 en 89', 'Een daling van 90 naar 80 in één week'],
+          answer: 'Negen weken op rij tussen 86 en 89',
+          why: 'Zonder verandering valt een week even makkelijk boven als onder 85. Negen keer dezelfde kant is dan heel onwaarschijnlijk. De daling van tien punten schrikt af, maar valt binnen de gewone schommeling, net als 76. Het doel zegt wat je wilt, niet wat er veranderd is.',
         },
         {
-          q: 'Je berekent natuurlijke procesgrenzen uit de weekdata van een team. Wat vertellen die grenzen je over het proces?', hint: 'Denk aan het verschil tussen wat een proces doet en wat je ervan wilt.',
-          options: [
-            'De bandbreedte die dit proces uit zichzelf levert',
-            'De bandbreedte aan waarden die de klant van de fabriek accepteert',
-            'De bandbreedte van het doel die het managementteam heeft afgesproken',
-            'De bandbreedte die de beste fabriek van het concern haalt',
-          ],
-          answer: 'De bandbreedte die dit proces uit zichzelf levert',
-          why: 'Ze worden berekend uit de eigen data van het proces: de stem van het proces, niet de wens van de klant of het doel.',
+          q: 'Je rekent met de weekcijfers van een team uit tussen welke grenzen het cijfer normaal op en neer gaat. Wat weet je dan?',
+          hint: 'Denk aan het verschil tussen wat een proces doet en wat je ervan wilt.',
+          options: ['Wat je kunt verwachten als het werk zo blijft', 'Wat de klant van dit team nog goed genoeg vindt', 'Wat de directie met dit team heeft afgesproken', 'Wat het beste team van het bedrijf kan halen'],
+          answer: 'Wat je kunt verwachten als het werk zo blijft',
+          why: 'Je gebruikt alleen wat het team echt heeft gehaald, dus de grenzen laten zien wat het werk nu oplevert. Wat de klant of de directie wil, zit niet in die cijfers. Ligt het doel buiten de grenzen, dan moet er iets aan het werk veranderen.',
         },
         {
           q: 'Een manager zegt: “Deze week was rood, dus er is iets veranderd.” Wat is het probleem met die redenering?',

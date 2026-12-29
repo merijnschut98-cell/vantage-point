@@ -1,8 +1,7 @@
 // Pictures of the Analyse module (D3b). Plain data, drawn by src/ui/picture.js; every label is
-// { nl, en } and occurs in the text of the lesson that shows it (tests/picture.test.js). Four static
+// { nl, en } and occurs in the text of the lesson that shows it (tests/picture.test.js). Three static
 // structures (rule 5.2 of the v18 design): the fishbone headings of the late requests as a tree, the
-// cause-and-effect matrix with three candidates, the pareto of 200 late requests as a table and the
-// seven steps of a request sorted by value. The film candidates (the queue that explodes as utilisation
+// pareto of 200 late requests as a table and the seven steps of a request sorted by value. The film candidates (the queue that explodes as utilisation
 // rises) are left for the film pass.
 const L = (en, nl) => ({ en, nl });
 
@@ -19,17 +18,6 @@ export default {
         { label: L('place', 'plaats'), children: [{ label: L('files go by courier to the second office', 'dossiers gaan per koerier naar het tweede kantoor') }] },
       ],
     },
-  },
-
-  // pm.analyse.choose: three candidate causes scored on two outputs (weights 10 and 5)
-  'pm.analyse.choose.matrix': {
-    kind: 'table',
-    head: [L('Cause', 'Oorzaak'), L('Lead time', 'Doorlooptijd'), L('Complaints', 'Klachten'), L('Total', 'Totaal')],
-    rows: [
-      [L('incomplete paper forms', 'onvolledige papieren formulieren'), L('9', '9'), L('3', '3'), L('105', '105')],
-      [L('understaffed design team', 'onderbezet ontwerpteam'), L('9', '9'), L('1', '1'), L('95', '95')],
-      [L('wording of the quote template', 'woordkeus in de offertesjabloon'), L('1', '1'), L('3', '3'), L('25', '25')],
-    ],
   },
 
   // pm.analyse.split: the pareto of 200 late requests of family A

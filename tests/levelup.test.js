@@ -60,7 +60,7 @@ test('levelUpStep: shown once per module, only on the visit that reached the lev
   // pending, but this visit did not reach it (a retake of another lesson): home shows it, not this done card
   assert.equal(levelUpStep(mk(pending).app, ctx(meta, 'eng.gridbasics', false)), null);
   // not in the reel
-  assert.equal(levelUpStep(mk(markLevelUpPending(full, 'eng.switchgear')).app, ctx(metaOf('eng.switchgear'), 'eng.switchgear')), null);
+  assert.equal(levelUpStep(mk(markLevelUpPending(full, 'pm.perform')).app, ctx(metaOf('pm.perform'), 'pm.perform')), null);
   const { app, calls } = mk(pending);
   const step = levelUpStep(app, ctx());
   assert.ok(step);
@@ -99,7 +99,7 @@ test('noteLevelUp: pending only when this answer passed the last open lesson of 
   assert.equal(noteLevelUp(base, early, ctx), early, 'lessons left');
   assert.equal(pendingLevelUp(noteLevelUp(before, after, ctx)), 'eng.gridbasics');
   assert.equal(pendingLevelUp(base), null);
-  assert.equal(pendingLevelUp(markLevelUpPending(base, 'eng.switchgear')), null, 'a module out of the reel never shows');
+  assert.equal(pendingLevelUp(markLevelUpPending(base, 'pm.perform')), null, 'a module without a deck never shows');
 });
 
 test('storage: levelUpPending is cleaned like levelUpSeen', async () => {

@@ -1,11 +1,15 @@
 // Versioned persistence on a localStorage-like backend ({getItem, setItem}).
-import { DRILLS } from './progress.js';
+import { DRILLS, dayKey } from './progress.js';
 import { cleanOpenGroups, cleanSpeakOpen } from './layout.js';
 import { cleanParts, cleanAgain, settleParts } from './micro.js';
 import { cleanUnclear } from './unclear.js';
 import { cleanVoiceLog } from './voicelog.js';
-import { MODULES } from '../content/courses/index.js';
-import { isObject, isDay, validPlan, cleanPlans, validProgramme } from './joins.js';
+import { cleanVisit } from './lessondrill.js';
+import { cleanKnown, cleanLevelChecks, cleanRuns } from './known.js';
+import { cleanCases } from './caserecord.js';
+import { MODULES, ALL_SUBJECTS } from '../content/courses/index.js';
+import { cleanSpoken } from './spoken.js';
+import { isObject, isDay, validPlan, cleanPlans, validProgramme, defuse } from './joins.js';
 import { foldAliases, foldPlanDraft } from './idalias.js';
 import { ALIAS_WAVES } from '../content/courses/aliases.js';
 
@@ -41,7 +45,7 @@ export function defaultState() {
     programme: null,
     friendAsks: {}, // nonce -> { promptId, drill, ts }: links sent to a friend
     friendRatings: {}, // nonce -> { clear, structured, confident, line, ts }
-    courses: { eng: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] }, pm: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] }, speak: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] }, perf: { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] } }, // per subject: lessonId -> progress, session log, plans to use a lesson, events refreshed for
+    courses: Object.fromEntries(ALL_SUBJECTS.map((s) => [s, { lessons: {}, sessions: [], plans: [], prepped: [], medals: {}, checks: {}, tests: {}, seenIntros: [], seenLevels: [] }])), // per subject: lessonId -> progress, session log, plans to use a lesson,
     xpDays: {}, // v16: 'YYYY-MM-DD' -> XP earned that day (last 60 days)
     dailyGoal: { xp: 30, ts: 0 }, // v16: daily goal in XP (20, 30 or 50), synced, later ts wins
     titles: {}, // v16: subject -> { rank 1..4, ts }, never lowered
@@ -56,13 +60,27 @@ export function defaultState() {
 export const MEDAL_TIERS = ['bronze', 'silver', 'gold'];
 const GOAL_XP = [20, 30, 50];
 const SPEAK_GROUPS = ['basics', 'structure', 'conversation', 'pressure'];
-const isTs = (v) => typeof v === 'number' && Number.isFinite(v);
+// A moment a Date can hold: a larger number throws as soon as it is written as a date, and takes the screen down.
+export const isMoment = (v) => typeof v === 'number' && v >= 0 && v <= 8.64e15;
+const isTs = isMoment;
+// Numbers and days the app counts with at every start. A damaged one would stop the app each time it opens: an XP
+// total beyond counting never ends, a day that is no day throws. The caps are far above anything real.
+const XP_MAX = 1e9;
+const FREEZES_MAX = 100;
+const count = (v, max) => (typeof v === 'number' && Number.isFinite(v) ? Math.min(max, Math.max(0, v)) : 0);
+export const cleanXp = (v) => count(v, XP_MAX);
+export const cleanFreezes = (v) => count(v, FREEZES_MAX);
+export const cleanStreak = (v) => (isObject(v) && isDay(v.lastDay) ? { count: count(v.count, XP_MAX), lastDay: v.lastDay } : { count: 0, lastDay: null });
+export const validRound = (e) => isObject(e) && isMoment(e.ts) && isObject(e.metrics) && (e.transcript == null || typeof e.transcript === 'string');
+// The home screen reads the quests without looking: a wrong shape would crash it on every start, and a merge would
+// push it on to every other device.
+export const validQuests = (q) => isObject(q) && (q.day === null || isDay(q.day)) && Array.isArray(q.items) && q.items.every((x) => isObject(x) && typeof x.id === 'string');
 export const cleanXpDays = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([d, n]) => isDay(d) && typeof n === 'number' && Number.isFinite(n) && n >= 0));
 export const cleanGoal = (v) => (isObject(v) && GOAL_XP.includes(v.xp) && isTs(v.ts) ? { xp: v.xp, ts: v.ts } : { xp: 30, ts: 0 });
 const validMedal = (m) => isObject(m) && MEDAL_TIERS.includes(m.tier) && isTs(m.ts);
 export const cleanMedals = (v, keys = null) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([k, m]) => (!keys || keys.includes(k)) && validMedal(m)).map(([k, m]) => [k, { tier: m.tier, ts: m.ts }]));
 export const cleanSpeakMedals = (v) => cleanMedals(v, SPEAK_GROUPS);
-export const cleanTitles = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([k, t]) => ['eng', 'pm', 'speak', 'perf'].includes(k) && isObject(t) && Number.isInteger(t.rank) && t.rank >= 1 && t.rank <= 4 && isTs(t.ts)).map(([k, t]) => [k, { rank: t.rank, ts: t.ts }]));
+export const cleanTitles = (v) => Object.fromEntries(Object.entries(isObject(v) ? v : {}).filter(([k, t]) => ALL_SUBJECTS.includes(k) && isObject(t) && Number.isInteger(t.rank) && t.rank >= 1 && t.rank <= 4 && isTs(t.ts)).map(([k, t]) => [k, { rank: t.rank, ts: t.ts }]));
 // Perf id move, release 0: the ledger of copied boxes (courses.<subject>.folded) and the course title copy.
 // Both are untrusted input; only the shape is checked, never a table, and nothing is capped.
 export const FOLDED_KEY = /^(nl|en)\|[a-z0-9._-]{1,80}#r\d{1,2}>(nl|en)\|[a-z0-9._-]{1,80}#r\d{1,2}$/;
@@ -83,7 +101,8 @@ export const cleanTests = (v) => Object.fromEntries(Object.entries(isObject(v) ?
 
 // A lesson record with its micro-lesson parts and its `again` field cleaned: malformed entries are dropped, a
 // non-object `parts` or an empty/invalid `again` is removed. A record with neither comes back as the same object.
-export function cleanLessonParts(rec) {
+export function cleanLessonParts(input) {
+  const rec = cleanKnown(input);
   if (!isObject(rec) || !('parts' in rec || 'again' in rec)) return rec;
   const { parts, again, ...rest } = rec;
   const out = { ...rest };
@@ -111,6 +130,7 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
   try {
     parsed = JSON.parse(raw);
     if (!isObject(parsed)) throw new Error('not an object');
+    parsed = defuse(parsed);
   } catch {
     try {
       backend.setItem(`spraakwater:corrupt:${Date.now()}`, raw);
@@ -124,20 +144,26 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
   // Retired colour themes (default, ocean, forest, night) follow the system now.
   if (!THEMES.includes(merged.settings.theme)) merged.settings.theme = 'auto';
   merged.settings.context = typeof merged.settings.context === 'string' ? merged.settings.context.slice(0, 400) : '';
-  if (!Array.isArray(merged.history)) merged.history = [];
-  if (!Array.isArray(merged.events)) merged.events = [];
+  if (!['nl', 'en'].includes(merged.settings.lang)) merged.settings.lang = base.settings.lang;
+  merged.xp = cleanXp(merged.xp);
+  merged.freezes = cleanFreezes(merged.freezes);
+  merged.streak = cleanStreak(merged.streak);
+  if (!validQuests(merged.quests)) merged.quests = base.quests;
+  if (typeof merged.plan.cue !== 'string') merged.plan.cue = '';
+  merged.history = (Array.isArray(merged.history) ? merged.history : []).filter(validRound);
+  merged.events = (Array.isArray(merged.events) ? merged.events : []).filter(isObject);
   // Course topics on an event (v9): a list of module ids; old events stay as they were.
   merged.events = merged.events.map((e) => (isObject(e) && 'topics' in e ? { ...e, topics: strings(e.topics) } : e));
-  if (!isObject(merged.reviews)) merged.reviews = {};
+  merged.reviews = Object.fromEntries(Object.entries(isObject(merged.reviews) ? merged.reviews : {}).filter(([, r]) => isObject(r)));
   merged.voiceLog = cleanVoiceLog(merged.voiceLog);
   if (!isObject(merged.friendAsks)) merged.friendAsks = {};
   if (!isObject(merged.friendRatings)) merged.friendRatings = {};
   const courses = isObject(parsed.courses) ? parsed.courses : {};
   merged.courses = Object.fromEntries(Object.keys(base.courses).map((k) => {
     const c = isObject(courses[k]) ? courses[k] : {};
-    const { dueSkip, folded, title, ...rest } = c;
+    const { dueSkip, folded, title, levelChecks, cases, spoken, ...rest } = c;
     const ct = cleanCourseTitle(title);
-    return [k, { ...rest, ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...(ct ? { title: ct } : {}), lessons: cleanLessons(c.lessons), sessions: Array.isArray(c.sessions) ? c.sessions : [], plans: cleanPlans(c.plans), prepped: strings(c.prepped), seenIntros: strings(c.seenIntros).slice(-200), seenLevels: strings(c.seenLevels).slice(-1200), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests), ...(isDay(dueSkip) ? { dueSkip } : {}) }];
+    return [k, { ...rest, ...('levelChecks' in c ? { levelChecks: cleanLevelChecks(levelChecks) } : {}), ...('cases' in c ? { cases: cleanCases(cases) } : {}), ...('folded' in c ? { folded: cleanFolded(folded) } : {}), ...('spoken' in c ? { spoken: cleanSpoken(spoken) } : {}), ...(ct ? { title: ct } : {}), lessons: cleanLessons(c.lessons), sessions: (Array.isArray(c.sessions) ? c.sessions : []).filter(isObject), plans: cleanPlans(c.plans), prepped: strings(c.prepped), seenIntros: strings(c.seenIntros).slice(-200), seenLevels: strings(c.seenLevels).slice(-1200), medals: cleanMedals(c.medals), checks: cleanChecks(c.checks), tests: cleanTests(c.tests), ...(isDay(dueSkip) ? { dueSkip } : {}) }];
   }));
   merged.unclear = cleanUnclear(parsed.unclear);
   merged.xpDays = cleanXpDays(parsed.xpDays);
@@ -156,9 +182,13 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
     const fixed = Number.isFinite(box) ? Math.min(6, Math.max(1, box)) : 1;
     if (fixed !== r.box) merged.courseReviews[k] = { ...r, box: fixed };
   }
-  if ('subject' in merged.ui && !['start', 'speak', 'eng', 'pm', 'perf'].includes(merged.ui.subject)) delete merged.ui.subject;
+  if ('subject' in merged.ui && !['start', ...ALL_SUBJECTS].includes(merged.ui.subject)) delete merged.ui.subject;
   // Andon has introduced himself on this device (device only: it is about this screen, not the learner).
   if ('andonIntro' in merged.ui && merged.ui.andonIntro !== true) delete merged.ui.andonIntro;
+  // He has swiped a card of the deck on this device: the hint of the gesture is not shown again (device only).
+  if ('swipeSeen' in merged.ui && merged.ui.swipeSeen !== true) delete merged.ui.swipeSeen;
+  // He has turned a model card on this device: the hint to tap is not shown again (device only).
+  if ('turnSeen' in merged.ui && merged.ui.turnSeen !== true) delete merged.ui.turnSeen;
   // The look-back sheets already shown on this device: a list of "<moduleId>:<level>" (device only).
   if ('lookBack' in merged.ui) merged.ui.lookBack = Array.isArray(merged.ui.lookBack) ? merged.ui.lookBack.filter((x) => typeof x === 'string').slice(-400) : [];
   // Modules whose level-up moment was shown on this device: { moduleId: true } (device only).
@@ -183,9 +213,19 @@ export function load(backend, modules = MODULES, waves = ALIAS_WAVES) {
     const o = cleanSpeakOpen(merged.ui.speakOpen);
     if (o) merged.ui.speakOpen = o; else delete merged.ui.speakOpen;
   }
+  // The way back from a drill to the lesson that started it (device only).
+  if ('drillVisit' in merged.ui) {
+    const v = cleanVisit(merged.ui.drillVisit);
+    if (v) merged.ui.drillVisit = v; else delete merged.ui.drillVisit;
+  }
+  // "Dit ken ik al", checks left halfway today (device only); those of an earlier day are void (known.js).
+  if ('knownRuns' in merged.ui) {
+    const runs = cleanRuns(merged.ui.knownRuns, dayKey(new Date()));
+    if (Object.keys(runs).length) merged.ui.knownRuns = runs; else delete merged.ui.knownRuns;
+  }
   // A plan typed on the lesson-done card, not yet turned into a plan (device only).
   const pd = merged.ui.planDraft;
-  if ('planDraft' in merged.ui && !(isObject(pd) && ['eng', 'pm', 'speak', 'perf'].includes(pd.subject) && typeof pd.lessonId === 'string' && typeof pd.text === 'string' && pd.text.trim())) delete merged.ui.planDraft;
+  if ('planDraft' in merged.ui && !(isObject(pd) && ALL_SUBJECTS.includes(pd.subject) && typeof pd.lessonId === 'string' && typeof pd.text === 'string' && pd.text.trim())) delete merged.ui.planDraft;
   if (!validProgramme(merged.programme)) merged.programme = null;
   // Micro lessons: a lesson whose parts are all done on this device (or came together from two) is passed.
   return settleParts(foldPlanDraft(foldAliases(merged, waves), waves), modules);
@@ -200,6 +240,16 @@ export function save(backend, state) {
   }
 }
 
+// The text of the backup file: everything, without the API key (Merijn, 24 Dec). A file gets mailed, shared or lost.
+// raw is what is stored, which may hold fields of a newer version; damaged, the state in memory is used.
+export function exportText(state, raw = null) {
+  let all = state;
+  try { const stored = JSON.parse(raw); if (isObject(stored)) all = stored; } catch { /* the state in memory */ }
+  if (!isObject(all.settings)) return JSON.stringify(all);
+  const { apiKey: _key, ...settings } = all.settings;
+  return JSON.stringify({ ...all, settings });
+}
+
 // Checks an exported backup. Returns the state load() would make of it, folded with the same table.
 export function parseBackup(text, modules = MODULES, waves = ALIAS_WAVES) {
   let parsed;
@@ -211,12 +261,12 @@ export function parseBackup(text, modules = MODULES, waves = ALIAS_WAVES) {
   if (!isObject(parsed) || !Array.isArray(parsed.history) || typeof parsed.xp !== 'number' || !Number.isFinite(parsed.xp)) {
     return { ok: false, error: 'shape' };
   }
-  // Damage that load() cannot even read (an object with its own toString where a number belongs) is refused.
+  // Damage that load() cannot even read is refused.
   try {
     const loaded = load({ getItem: () => text, setItem() {} }, modules, waves);
-    // Keep only rounds that look like rounds: an object with a timestamp and metrics. A new object: the loaded
-    // state may be the fold's result, which is never changed in place.
-    const state = { ...loaded, history: loaded.history.filter((e) => isObject(e) && typeof e.ts === 'number' && isObject(e.metrics)) };
+    // load() keeps only rounds that look like rounds. A new object: the loaded state may be the fold's result,
+    // which is never changed in place.
+    const state = { ...loaded };
     const days = Object.values(state.days).filter((n) => n > 0).length;
     return { ok: true, state, summary: { rounds: state.history.length, days, xp: state.xp } };
   } catch {
@@ -224,19 +274,44 @@ export function parseBackup(text, modules = MODULES, waves = ALIAS_WAVES) {
   }
 }
 
-// A backup file does not decide whether this device syncs or for which account: these stay as they are here.
+// ---- Whose progress a state is (shared phones; the rules are in syncer.js) ----
+
+// Progress is there, but whose is not certain. Never equal to an address.
+export const UNKNOWN = '?';
+export const address = (v) => (typeof v === 'string' ? v.trim().toLowerCase() : '');
+const isAddress = (v) => /^[^\s@]+@[^\s@]+$/.test(v);
+
+// An address, UNKNOWN, or '' (nobody signed in here yet). A state from before syncOwner: a device that syncs belongs
+// to that address; with sync off the address proves nothing, older versions stored it when the mail was asked for.
+export function ownerOf(state) {
+  const s = state.settings || {};
+  if (typeof s.syncOwner === 'string') { const v = address(s.syncOwner); return v === '' || isAddress(v) ? v : UNKNOWN; }
+  const email = address(s.syncEmail);
+  if (s.syncOn) return isAddress(email) ? email : UNKNOWN;
+  return email ? UNKNOWN : '';
+}
+
+// Two states that are certainly of the same person: only then may a restored backup be merged with what is here.
+export const sameOwner = (a, b) => ownerOf(a) !== UNKNOWN && ownerOf(a) === ownerOf(b);
+export const mergesOnRestore = (device, backup) => !!device.settings.syncOn && sameOwner(device, backup);
+
+// A backup file does not decide whether this device syncs or for which account: these stay as they are here. It does
+// bring whose progress it holds. That is read from the file and written down first: an older backup has no owner, and
+// with this device's sync switch on it ownerOf() would call the file this device's, and A's backup would land in B's
+// row. The API key is this device's too: a file never brings one and never takes it away. A backup also never starts a clean-up here (leftovers), and never stops one that is not done yet.
 function keepSyncChoice(state, device) {
   const keep = (from, to, keys) => {
     const out = { ...to };
     for (const k of keys) { if (k in from) out[k] = from[k]; else delete out[k]; }
     return out;
   };
-  return { ...state, settings: keep(device.settings, state.settings, ['syncOn', 'syncEmail']), ui: keep(device.ui, state.ui, ['syncPending']) };
+  return { ...state, settings: keep(device.settings, { ...state.settings, syncOwner: ownerOf(state) }, ['syncOn', 'syncEmail', 'leftovers', 'leaving', 'apiKey']), ui: keep(device.ui || {}, state.ui, ['syncPending']) };
 }
 
 // Replaces the stored state with a backup, keeping the previous value aside. finish(backup) gives the state to
-// store (restoreState in sync.js), so one write holds the end result.
-export function importBackup(backend, text, finish = (backup) => backup) {
+// store (restoreState in sync.js), so one write holds the end result. handed: the moment of this change of hands
+// (syncer.js).
+export function importBackup(backend, text, finish = (backup) => backup, handed) {
   const read = parseBackup(text);
   if (!read.ok) return read;
   const res = { ...read, state: finish(keepSyncChoice(read.state, load(backend))) };
@@ -245,7 +320,8 @@ export function importBackup(backend, text, finish = (backup) => backup) {
   if (prev != null) {
     try { backend.setItem(`${KEY}:backup`, prev); } catch { /* best effort */ }
   }
-  if (!save(backend, res.state)) return { ok: false, error: 'save' };
+  const state = handed ? { ...res.state, settings: { ...res.state.settings, handed } } : res.state;
+  if (!save(backend, state)) return { ok: false, error: 'save' };
   return res;
 }
 

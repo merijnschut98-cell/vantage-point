@@ -61,25 +61,34 @@ export function buildQueue(rows, questions, find, { learners = 0 } = {}) {
     const current = !!info && unclearKey(key.lang, key.lessonId, key.partId, key.k, info.text) === r.block;
     if (n < threshold(total, num(r.opened))) continue;
     let status = 'Watch';
-    if (current && (after > 0 || asked >= QUESTIONS_REWRITE)) status = 'Rewrite block';
+    if (info && info.news) status = 'Check news item';
+    else if (current && (after > 0 || asked >= QUESTIONS_REWRITE)) status = 'Rewrite block';
     else if (current && !info.simpler) status = 'Write simpler';
     out.push({ block: r.block, ...key, status, current, learners: n, after, asked, first: r.first_tap || '', words: info ? firstWords(info.text) : '(block no longer exists)', module: info ? info.module : '', lesson: info ? info.lesson : key.lessonId, part: info ? info.part : key.partId });
   }
-  const rank = { 'Rewrite block': 0, 'Write simpler': 1, Watch: 2 };
+  const rank = { 'Check news item': 0, 'Rewrite block': 1, 'Write simpler': 2, Watch: 3 };
   return out.sort((a, b) => rank[a.status] - rank[b.status] || b.learners - a.learners || a.first.localeCompare(b.first) || a.block.localeCompare(b.block));
 }
 
 export function renderQueue(items, { date = '' } = {}) {
   const cell = (s) => String(s).replace(/\|/g, '/').replace(/\s+/g, ' ');
-  const lines = [`# Unclear queue${date ? ` (${date})` : ''}`, '', 'From the "Snap ik niet" taps. Write simpler: add `simpler` nl/en to the block. Rewrite block: rewrite the teach text (new version). Watch: nothing yet. Design: `docs/superpowers/specs/2026-12-12-help-ladder-design.md`, section 6.', ''];
+  const lines = [`# Unclear queue${date ? ` (${date})` : ''}`, '', 'From the "Snap ik niet" taps. Write simpler: add `simpler` nl/en to the block. Rewrite block: rewrite the teach text (new version). Check news item: open the sources of the item again and correct or withdraw it (`docs/superpowers/content/briefs/world-now-weekly.md`). Watch: nothing yet. Design: `docs/superpowers/specs/2026-12-12-help-ladder-design.md`, section 6.', ''];
   if (!items.length) return `${lines.join('\n')}No blocks in the queue.\n`;
   lines.push('| Status | Module | Lesson | Part | Block | Starts with | Learners | After simpler | AI questions | Current text |', '|---|---|---|---|---|---|---|---|---|---|');
   for (const i of items) lines.push(`| ${i.status} | ${cell(i.module)} | ${cell(i.lesson)} | ${cell(i.part)} | ${i.k + 1} | ${cell(i.words)} | ${i.learners} | ${i.after} | ${i.asked} | ${i.current ? 'yes' : 'no'} |`);
   return `${lines.join('\n')}\n`;
 }
 
+// The live "Wereld nu" packs.
+async function livePacks() {
+  const dir = new URL('../src/content/courses/world/now/', import.meta.url);
+  const index = (await import(new URL('index.js', dir).href)).default;
+  return Promise.all(index.map(async (e) => (await import(new URL(`${e.id.slice(10)}.js`, dir).href)).default));
+}
+
 // Reads the real content once per module and language.
-export async function contentFinder() {
+export async function contentFinder(packs = null) {
+  const news = new Map((packs || await livePacks()).map((p) => [p.id, p]));
   const cache = new Map();
   const loaded = new Map();
   for (const m of MODULES.filter((x) => !x.coming)) for (const l of m.lessons || []) loaded.set(l, m);
@@ -93,6 +102,8 @@ export async function contentFinder() {
   const found = new Map();
   await Promise.all([...lessons.entries()].map(async ([k, [lang, meta]]) => { const mod = await get(lang, meta); const lesson = (mod.lessons || []).find((l) => `${lang}|${l.id}` === k); if (lesson) found.set(k, { lesson, meta }); }));
   return (lang, lessonId, partId, k) => {
+    const item = news.has(lessonId) && k === 0 ? news.get(lessonId).items.find((i) => i.id === partId) : null;
+    if (item) return { text: item.text[lang], simpler: false, news: true, module: 'Wereld nu', lesson: lessonId, part: item.title[lang] };
     const hit = found.get(`${lang}|${lessonId}`);
     const part = hit && Array.isArray(hit.lesson.parts) ? hit.lesson.parts.find((p) => p && p.id === partId) : null;
     if (!part || !Array.isArray(part.teach) || typeof part.teach[k] !== 'string') return null;

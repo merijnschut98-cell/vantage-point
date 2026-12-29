@@ -9,7 +9,7 @@ const pages = read('pages.yml');
 const ci = read('ci.yml');
 const smoke = read('smoke.yml');
 const sweeps = read('sweeps.yml');
-const GATE = ['npm test', 'node src/content/courses/validate.js', 'node e2e/micro.mjs', 'node e2e/look.mjs', 'node e2e/account.mjs', 'node e2e/framed.mjs', 'node e2e/chart.mjs'];
+const GATE = ['npm test', 'node src/content/courses/validate.js', 'node e2e/micro.mjs', 'node e2e/look.mjs', 'node e2e/account.mjs', 'node e2e/sync.mjs', 'node e2e/framed.mjs', 'node e2e/csp.mjs', 'node e2e/swupdate.mjs', 'node e2e/chart.mjs'];
 const esc = (s) => s.replace(/[.*+?^${}()|[\]\\]/g, '\\$&');
 
 // the text of one top-level job: from "  name:" to the next two-space key or the end
@@ -77,11 +77,25 @@ test('the deploy still starts from the same branches and nothing else', () => {
   assert.equal(on.trim(), 'on:\n  push:\n    branches: [main, claude/improvisation-practice-game-voon91]\n  workflow_dispatch:');
 });
 
+// The list of shell files is made from the files that are uploaded, and read back, before the upload.
+test('the deploy lists and verifies the shell files before it uploads them', () => {
+  const build = job(pages, 'build');
+  const at = (s) => build.indexOf(s);
+  assert.ok(at('cp -r index.html') > 0);
+  assert.ok(at('node scripts/shell.mjs _site') > at('cp -r index.html'), 'the list is built after the files are collected');
+  assert.ok(at('node scripts/shell.mjs --verify _site') > at('node scripts/shell.mjs _site'), 'and then verified');
+  assert.ok(at('actions/upload-pages-artifact') > at('node scripts/shell.mjs --verify _site'), 'before the upload');
+  assert.ok(!fs.existsSync('shell.json'), 'shell.json is never committed');
+});
+
 test('the smoke test runs its app steps on every push, the sweeps when a film or figure changes; neither can publish', () => {
   assert.match(smoke, /^on:\n  push:\n  workflow_dispatch:\n/m);
   assert.match(job(smoke, 'smoke'), /^      - run: E2E_SET=app node e2e\/smoke\.mjs$/m);
   assert.match(job(sweeps, 'sweeps'), /^      - run: E2E_SET=sweeps node e2e\/smoke\.mjs$/m);
-  for (const p of ['src/content/courses/films/**', 'src/content/courses/figures/**', 'src/ui/film.js', 'src/ui/figure.js']) assert.ok(sweeps.includes(`      - ${p}\n`), p);
+  // what is swept, and what the sweeps load to do it: the app they boot, its styles and the script's own files
+  for (const p of ['src/content/courses/films/**', 'src/content/courses/figures/**', 'src/ui/**', 'src/core/**', 'src/app.js', 'index.html', 'styles.css', 'brand/tokens.css',
+    'e2e/smoke.mjs', 'e2e/micro.mjs', 'e2e/serve.mjs', 'e2e/workers.mjs', 'e2e/fixtures/**']) assert.ok(sweeps.includes(`      - ${p}\n`), p);
+  assert.ok(sweeps.indexOf("      - '!src/core/version.js'\n") > sweeps.indexOf('      - src/core/**\n'), 'a push that only bumps the version does not run the sweeps');
   for (const text of [smoke, sweeps]) {
     assert.match(text, /^permissions:\n  contents: read\n/m);
     assert.ok(!/write|continue-on-error|\|\| true/.test(text), 'read-only, and a failure shows as one');

@@ -246,15 +246,15 @@ export default {
    "title": "Een ritme dat blijft draaien",
    "pre": [
     {
-     "q": "Wat is zes maanden nadat een consultant is vertrokken de meest voorkomende reden dat een nieuw prestatieoverleg doodbloedt?",
+     "q": "Een consultant zette bij een klant een wekelijks overleg over de cijfers op. Een half jaar na zijn vertrek komt niemand meer. Wat is de waarschijnlijkste oorzaak?",
      "options": [
-      "De KPI’s blijken de verkeerde te zijn zodra de consultant weg is",
-      "De licentie van de dashboardsoftware verloopt en niemand verlengt hem",
-      "Niemand in de lijn is eigenaar van het overleg, dus het verwatert",
-      "De doelen waren te laag, dus het team verliest de interesse in het overleg"
+      "De cijfers bleken de verkeerde te zijn toen hij weg was",
+      "De licentie van de dashboardsoftware verliep en niemand verlengde hem",
+      "Geen manager van de klant voelde zich eigenaar van het overleg",
+      "De doelen waren te laag, dus het team verloor zijn interesse"
      ],
-     "answer": "Niemand in de lijn is eigenaar van het overleg, dus het verwatert",
-     "why": "Een overleg dat een buitenstaander draait, stopt als de buitenstaander stopt. Eigenaarschap bij een lijnmanager, iemand die het dagelijkse werk aanstuurt, houdt het in leven."
+     "answer": "Geen manager van de klant voelde zich eigenaar van het overleg",
+     "why": "Liep het overleg op de consultant, dan is er daarna niemand die de mensen bij elkaar roept. Eerst valt het een keer uit, en dan steeds. Laat dus een manager uit de lijn het leiden terwijl je er nog bent."
     }
    ],
    "parts": [
@@ -315,7 +315,8 @@ export default {
      ],
      "example": {
       "kind": "worked",
-      "text": "Verzonnen voorbeeld van herstellen. Bij een onderdelenfabrikant heb je een wekelijks KPI-overleg opgezet. Je zit het zelf al acht weken voor en werkt elke maandagochtend de spreadsheet bij. Zo hoort het niet: de productiemanager had vanaf het begin moeten voorzitten. Hij is erbij en vindt het wel goed zo. Over vier weken loopt je opdracht af.\n\nJe draagt in stappen over.\n• Week 1: de productiemanager zit voor en jij zit naast hem.\n• Week 2: je bent er alleen bij.\n• Week 3 en 4: je blijft weg en vraagt achteraf hoe het ging.\n\nJe legt het verversen van de data bij een automatische export, of bij de planner die eigenaar is van de bron, en test dat terwijl je er nog bent. Je schrijft de beschrijving van één pagina. En je spreekt met de sponsor een check af vier en twaalf weken na je vertrek. Hoe je resultaten na een project vasthoudt, staat in Landen (Resultaten vasthouden)."
+      "text": "Verzonnen voorbeeld van herstellen. Bij een onderdelenfabrikant heb je een wekelijks KPI-overleg opgezet. Je zit het zelf al acht weken voor en werkt elke maandagochtend de spreadsheet bij. Zo hoort het niet: de productiemanager had vanaf het begin moeten voorzitten. Hij is erbij en vindt het wel goed zo. Over vier weken loopt je opdracht af.\n\nJe draagt in stappen over.\n• Week 1: de productiemanager zit voor en jij zit naast hem.\n• Week 2: je bent er alleen bij.\n• Week 3 en 4: je blijft weg en vraagt achteraf hoe het ging.\n\nVoor je vertrek regel je ook de data van het KPI-overleg. Je legt het verversen bij een automatische export, of bij de planner die eigenaar is van de bron, en test dat terwijl je er nog bent. Je schrijft de beschrijving van één pagina. En je spreekt met de sponsor een check af vier en twaalf weken na je vertrek. Hoe je resultaten na een project vasthoudt, staat in Landen (Resultaten vasthouden).",
+      "split": "Voor je vertrek regel je"
      },
      "ask": [
       "r0",
@@ -344,37 +345,37 @@ export default {
    "said": "Wat je hoort in projecten: “Als dit overleg alleen doorgaat als de consultant er is, hebben we niks opgebouwd.”",
    "recall": [
     {
-     "q": "Wie hoort een nieuw prestatieoverleg vanaf het begin voor te zitten?",
+     "q": "Volgende week start bij je klant een nieuw overleg over de cijfers. Jij vertrekt over drie maanden. Wie laat je het vanaf de eerste keer voorzitten?",
      "options": [
-      "De consultant, tot het overleg vanzelf soepel loopt",
-      "Een lijnmanager die er eigenaar van blijft als de consultant weg is",
-      "De hoogste manager die er iedere week zonder uitzondering bij kan zijn",
-      "Wie er in het team die week toevallig het meeste tijd heeft"
+      "Jijzelf, tot het overleg vanzelf soepel loopt",
+      "De manager van de afdeling, die het ook na jou blijft doen",
+      "De hoogste in rang die iedere week aanwezig kan zijn",
+      "Wie er in het team die week het meeste tijd heeft"
      ],
-     "answer": "Een lijnmanager die er eigenaar van blijft als de consultant weg is",
-     "why": "Eigenaarschap moet groeien terwijl jij er nog bent om te coachen. Pas aan het eind overdragen is te laat."
+     "answer": "De manager van de afdeling, die het ook na jou blijft doen",
+     "why": "Leidt de consultant het overleg, dan stopt het als hij weggaat. Een lijnmanager is er volgend jaar ook nog en kan beslissen over zijn eigen mensen. Laat hem dus vanaf week één zelf voorzitten, dan kun jij hem nog helpen zolang je er bent."
     },
     {
-     "q": "Welk van deze cijfers past bij een maandoverleg in plaats van een dagelijks overleg?",
+     "q": "Een netbeheerder heeft een kort dagelijks overleg en een maandoverleg. De manager wil vier cijfers in het dagelijkse overleg. Welk cijfer verplaats je naar het maandoverleg?",
      "options": [
       "Klussen die vandaag gestart zijn",
       "Storingen op de bottleneck in de laatste dienst",
       "Kosten per opgeleverde aansluiting",
-      "Beschikbare ploegen voor het overleg van morgen"
+      "Beschikbare mensen in de ploegen van morgen"
      ],
      "answer": "Kosten per opgeleverde aansluiting",
-     "why": "Kosten per aansluiting bewegen langzaam en hebben een maand data nodig om iets te zeggen. De andere veranderen elke dag."
+     "why": "Eén dure aansluiting zegt nog niets; over een maand zie je of de kosten echt stijgen. Een storing van vannacht of een ploeg die morgen ontbreekt, moet je vandaag weten. Na een maand kun je daar niets meer aan doen."
     },
     {
-     "q": "Wat komt als eerste op de agenda van een goed prestatieoverleg?",
+     "q": "Een team bespreekt elke week de cijfers en bedenkt nieuwe acties. Na twee maanden staan er dertig acties op de lijst, en zijn de cijfers nog hetzelfde. Waar begin je het volgende overleg mee?",
      "options": [
-      "De acties die de vorige keer zijn afgesproken",
-      "De nieuwe cijfers van de periode sinds het vorige overleg",
-      "Mededelingen van het management aan het team",
-      "Een rondje hoe het met iedereen gaat"
+      "Met de acties van de vorige keer: zijn ze gedaan?",
+      "Met de nieuwe cijfers: zijn ze beter dan vorige week?",
+      "Met het slechtste cijfer: waardoor komt dat?",
+      "Met een rondje: wie heeft een idee voor een nieuwe actie?"
      ],
-     "answer": "De acties die de vorige keer zijn afgesproken",
-     "why": "Beginnen met de acties van de vorige keer laat zien dat ze ertoe doen. Sla je ze over, dan stoppen mensen met afronden."
+     "answer": "Met de acties van de vorige keer: zijn ze gedaan?",
+     "why": "Dertig acties en geen verandering: waarschijnlijk worden ze niet uitgevoerd. Weten mensen dat je er als eerste naar vraagt, dan doen ze het vaker. Begin je met de cijfers, dan bedenkt het team er weer een paar acties bij en is de tijd op."
     },
     {
      "q": "Een team houdt elke werkdag een overleg van 15 minuten, 5 dagen per week. Alle 8 teamleden zijn bij elk overleg aanwezig. Hoeveel manuren per week kost het overleg?",
@@ -484,7 +485,7 @@ export default {
     },
     {
      "term": "Vaste agenda",
-     "def": "Elk overleg dezelfde korte volgorde: acties van vorige keer, cijfers tegen het doel, problemen, nieuwe acties."
+     "def": "Een vast lijstje punten voor elk overleg: acties van vorige keer, cijfers tegen het doel, problemen, nieuwe acties."
     },
     {
      "term": "Actielijst",
@@ -2327,16 +2328,16 @@ export default {
    "title": "Een maandreview die beslist",
    "pre": [
     {
-     "q": "Wat is een bowlingkaart in een maandelijks prestatieoverleg?",
+     "q": "Bij bowlen heeft het scoreblad een rij per speler en een vakje per beurt. Een fabriek gebruikt in het maandoverleg een “bowlingkaart” die er net zo uitziet. Wat staat daarop?",
      "hint": "Bij bowlen vul je het formulier het hele spel lang in, beurt voor beurt. Wat zou een bedrijf op die manier willen bijhouden?",
      "options": [
-      "Een ranglijst die de teams rangschikt op hun maandscores",
-      "Een pareto van de grootste verliezen van het jaar, de grootste eerst",
-      "Een tabel met plan tegen werkelijk per doel en maand",
-      "Een grafiek van de dagproductie per dienst over de laatste maand"
+      "Per team de plek in de ranglijst van de maand",
+      "Per machine het grootste verlies van het jaar",
+      "Per doel en maand het plan en wat het werd",
+      "Per dag de productie van een ploeg"
      ],
-     "answer": "Een tabel met plan tegen werkelijk per doel en maand",
-     "why": "Eén regel per doel, twaalf maandkolommen, zoals het scoreformulier bij bowlen."
+     "answer": "Per doel en maand het plan en wat het werd",
+     "why": "Een rij per doel, een vakje per maand, met groen of rood erin. Zo zie je in één keer of een doel vaker wordt gemist, en dat zie je niet als je alleen naar deze maand kijkt. Een grafiek van dagen of verliezen laat het plan er niet naast zien."
     }
    ],
    "parts": [
@@ -2453,12 +2454,12 @@ export default {
    "said": "Wat je hoort in projecten: “We zijn deze maand groen, dus door naar het volgende punt.”",
    "recall": [
     {
-     "q": "Het plan voor de uitval is elke maand 3,0%. Werkelijk: januari 3,4%, februari 3,1%, maart 3,6%, april 2,9%, bij hetzelfde volume per maand. Wat is de uitval year-to-date tot en met april, in %?",
+     "q": "Een fabriek wil hooguit 3,0% van de stukken weggooien. In januari was het 3,4%, in februari 3,1%, in maart 3,6% en in april 2,9%. Iedere maand maakte ze evenveel stuks. Hoeveel procent is het over deze vier maanden samen?",
+     "hint": "Bij gelijke volumes per maand neem je gewoon het gemiddelde van de maandwaarden.",
      "number": 3.25,
      "tolerance": 0.01,
      "unit": "%",
-     "hint": "Bij gelijke volumes per maand neem je gewoon het gemiddelde van de maandwaarden.",
-     "why": "3,4 + 3,1 + 3,6 + 2,9 = 13,0; 13,0 / 4 = 3,25%, nog boven het plan van 3,0%."
+     "why": "3,4 + 3,1 + 3,6 + 2,9 = 13,0, en 13,0 ÷ 4 = 3,25%. April was dus goed, maar over het hele jaar tot nu toe zit de fabriek nog boven de 3,0%. Dat heet year-to-date. Je mag het gewone gemiddelde nemen omdat er iedere maand evenveel is gemaakt."
     },
     {
      "q": "In een maandoverleg staan twintig regels op het bord en je hebt drie kwartier. Wat betekent sturen op uitzonderingen dan?",
@@ -2470,10 +2471,10 @@ export default {
       "Uitzonderingen één keer per kwartaal behandelen in plaats van maandelijks"
      ],
      "answer": "De rode regels bespreken, en groene die te mooi lijken",
-     "why": "De tijd gaat naar waar actie nodig is; verdachte groene regels worden ook gecheckt."
+     "why": "Zo gaat je tijd naar de regels waar je iets aan kunt doen. Kijk ook naar groen dat te mooi lijkt, want misschien telt iemand anders of meldt hij iets niet. Bespreek je alle twintig regels, dan heb je er ruim twee minuten voor en los je niets op."
     },
     {
-     "q": "In het maandoverleg duikt een probleem op dat in de hele maand in geen enkel tier-overleg is genoemd. Wat zegt dat?",
+     "q": "In het maandoverleg duikt een probleem op dat de hele maand in geen enkel dag- of weekoverleg is genoemd. Wat zegt dat?",
      "options": [
       "Het maandoverleg doet zijn werk door problemen te vinden",
       "Het probleem was te klein voor de dagelijkse overleggen",
@@ -2481,19 +2482,19 @@ export default {
       "De plantmanager moet deze KPI iedere week bekijken"
      ],
      "answer": "Het escaleren tussen de dagoverleggen werkt niet",
-     "why": "Problemen horen binnen dagen omhoog te gaan. Als ze eerst in het maandoverleg opduiken, zijn ze ergens blijven hangen."
+     "why": "Een ploeg die iets niet zelf kan oplossen, hoort dat dezelfde dag nog door te geven aan wie dat wel kan. Dat doorgeven heet escaleren. Hoor je het pas na een maand, dan heeft iemand het gezien en niet gemeld, of gemeld en niets teruggehoord. Zoek uit waar het bleef liggen."
     },
     {
-     "q": "Het maandoverleg bekijkt een rode regel voor uitval op lijn 2. Welke tegenmaatregel is bruikbaar?",
+     "q": "In het maandoverleg staat lijn 2 op rood, omdat er te veel stukken worden weggegooid. Het team bedenkt wat het daaraan gaat doen. Welke afspraak helpt echt?",
      "hint": "Denk aan wat je een paar weken later kunt nakijken.",
      "options": [
-      "“Reinigingsstandaard matrijs lijn 2 aanpassen; Ana; voor 15 mei”",
-      "“Uitval op lijn 2 de komende weken nauwlettend volgen en terugkoppelen”",
-      "“Het bewustzijn rond uitval vergroten bij de operators in de diensten”",
-      "“Uitval volgende maand opnieuw bespreken in het overleg met het hele team”"
+      "“Ana past voor 15 mei de schoonmaakregels voor de mal van lijn 2 aan”",
+      "“We volgen de uitval op lijn 2 de komende weken extra nauwlettend”",
+      "“We maken de operators in de diensten meer bewust van de uitval”",
+      "“We bespreken de uitval volgende maand opnieuw met het hele team”"
      ],
-     "answer": "“Reinigingsstandaard matrijs lijn 2 aanpassen; Ana; voor 15 mei”",
-     "why": "Het noemt een actie, een eigenaar en een datum. De andere beloven aandacht, geen verandering."
+     "answer": "“Ana past voor 15 mei de schoonmaakregels voor de mal van lijn 2 aan”",
+     "why": "Je weet wat er verandert, wie het doet en wanneer het klaar is, dus je kunt nagaan of er daarna minder wordt weggegooid. Volgen, opnieuw bespreken en bewust maken klinken actief, maar aan de lijn verandert er niets door."
     },
     {
      "q": "Het is mei. Levering op tijd was in april voor het eerst dit jaar rood. De eigenaar heeft vier maandcijfers en vraagt wat hij nog mee moet nemen. Wat zeg je?",

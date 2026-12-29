@@ -363,14 +363,14 @@ export default {
     // ---- board ----
     q('b32', 'board', 1, 'readboard', 'vaak ingedeeld als SQDC (safety, quality, delivery, cost: veiligheid, kwaliteit, levering, kosten)', {
       kind: 'match',
-      q: 'De spoedeisende hulp van een ziekenhuis deelt zijn niveau-1-bord in naar veiligheid, kwaliteit, levering en kosten. Koppel elk cijfer aan de rij waar het thuishoort.',
+      q: 'Op de spoedeisende hulp hangt een teambord met vier rijen. Deze week vielen vier dingen op. In welke rij schrijf je elk ding?',
       pairs: [
-        ['Prikaccidenten onder personeel deze week', 'Veiligheid'],
-        ['Recepten die na de controle van de apotheker zijn gecorrigeerd', 'Kwaliteit'],
-        ['Ontslagbrieven die later klaar waren dan afgesproken', 'Levering'],
-        ['Overuren van de verpleegkundigen deze week', 'Kosten'],
+        ['Een verpleegkundige prikte zich aan een naald', 'Veiligheid'],
+        ['Een apotheker haalde een fout uit een recept', 'Kwaliteit'],
+        ['Patiënten wachtten vier uur op een arts', 'Levering'],
+        ['Het team maakte veel overuren', 'Kosten'],
       ],
-      why: 'Verwondingen bij personeel zijn veiligheid. Een gecorrigeerd recept is een kwaliteitsprobleem dat op tijd is opgevangen. Een brief die te laat klaar is, is niet op tijd geleverd, en overuren zijn wat de afdeling uitgeeft om het werk gedaan te krijgen.',
+      why: 'Het recept kan ook over veiligheid lijken te gaan. Maar de fout is eruit gehaald voordat iemand het middel kreeg, dus het gaat om werk dat niet in één keer goed was. De prik verwondde wel iemand. Levering betekent hier dat patiënten op tijd geholpen worden, en overuren kosten geld.',
     }),
     q('b33', 'board', 1, 'readboard', 'Begin bovenaan, bij veiligheid. Lees dan per rij in een vaste volgorde: eerst het cijfer, dan het plan, dan de trend, dan de actie.', {
       q: 'Op een teambord is vandaag één vak rood: overuren, onder Kosten. Veiligheid, Kwaliteit en Levering zijn groen. Bij welke rij begin je met voorlezen?',
@@ -395,16 +395,15 @@ export default {
       why: 'Bas pakt het op, dus zijn naam staat bij de actie. Sam erbij zetten maakt van de actie een verwijt. Eva meldde het en Noor leidt het team, maar aan hen vraag je niet of de printer schoon is.',
     }),
     q('b35', 'board', 2, 'board', 'het werkt alleen als leidinggevenden er op vaste tijden naar kijken en de acties opvolgen', {
-      kind: 'mc',
-      q: 'Een plantmanager zegt de teambordjes belangrijk te vinden, maar hij loopt er alleen langs “als er tijd is”, en acties op de borden blijven vaak weken openstaan. Wat is de beste verandering voor hem?',
+      q: 'Een plantmanager loopt langs de teamborden “als er tijd is”. Acties op die borden blijven weken openstaan. Hij wil dat ze sneller klaar zijn. Wat raad je hem aan?',
       options: [
-        'Elke teamleider vragen hem wekelijks een foto van het bord te mailen, die hij kan bekijken wanneer hij tijd heeft',
-        'Vaste momenten plannen om bij elk bord te staan en eigenaren te vragen wat er van openstaande acties is geworden',
-        'Elk cijfer op het bord aanvullen met een trendgrafiek, zodat de ontwikkeling beter zichtbaar wordt',
-        'Teamleiders vragen elk rood cijfer kort aan hem te presenteren',
+        '“Laat je op vrijdag foto’s van de borden mailen.”',
+        '“Sta er op vaste tijden en vraag hoe het met de acties gaat.”',
+        '“Zet bij de cijfers een lijn, zodat je de trend ziet.”',
+        '“Laat teams minder acties op het bord schrijven.”',
       ],
-      answer: 'Vaste momenten plannen om bij elk bord te staan en eigenaren te vragen wat er van openstaande acties is geworden',
-      why: 'Een bord is alleen visuele sturing; het stuurt als leidinggevenden er op vaste tijden naar kijken en de acties opvolgen. Foto’s en presentaties zetten de leider verder van het werk af, en een trendgrafiek maakt het bord rijker maar doet niets aan de ontbrekende opvolging.',
+      answer: '“Sta er op vaste tijden en vraag hoe het met de acties gaat.”',
+      why: 'Acties blijven liggen omdat niemand ernaar vraagt. Weten mensen dat je dinsdag om negen uur komt vragen, dan is de actie vaker klaar. Met een foto zie je het bord wel, maar niemand hoeft iets uit te leggen. Een trendlijn is handig om te zien wat er speelt, maar daarmee is er nog niets gedaan.',
     }),
     q('b36', 'board', 2, 'board', 'Gemist uur of gemiste dag: schrijf de reden erbij; komt die steeds terug, dan wordt het een actie met een eigenaar.', {
       chart: 'perf.dashboards.test.hours',

@@ -8,11 +8,11 @@ export default {
       title: 'Programme or project',
       pre: [
         {
-          q: 'What turns a set of projects into a programme, rather than just a list of projects?',
-          hint: 'Ask why an organisation would bother to manage them as one.',
-          options: ['They share one budget, approved once by the board for all of them', 'They share one sponsor who signs off all of them', 'Together they deliver an outcome none of them achieves alone', 'They are similar in content and use the same method'],
-          answer: 'Together they deliver an outcome none of them achieves alone',
-          why: 'A shared budget or sponsor is administration. A programme exists because the goal needs the projects together.',
+          q: 'Four projects are running at a plant. The director wants to steer them as one programme from now on, with a meeting of its own. When is that worth the trouble?',
+          hint: 'Steering together costs a meeting every month. When do you get something back for that?',
+          options: ['If they are paid from the same budget', 'If they have the same sponsor, who approves them', 'If together they achieve what they cannot separately', 'If they are similar and use the same method'],
+          answer: 'If together they achieve what they cannot separately',
+          why: 'Take “92% of orders on time”: that needs a new system and a different way of working. Then someone has to match the projects to each other. If they share a sponsor, a budget or a method, that is handy, but each project can still do its work separately.',
         },
       ],
       parts: [
@@ -36,6 +36,7 @@ export default {
         {
           id: 'dependencies',
           title: 'Dependencies',
+          model: { id: 'pm.portfolio.programme.dependencies', after: 0 },
           teach: [
             'A dependency is something one project needs from another by a certain date. For example: B needs A’s data definition by week 10. Or: B and C need the same two planners in the second quarter.\n\nKeep one list. Every line has an owner, a date and what happens if it slips. Without those three, a dependency is only an observation.',
             'Dependencies stack up risk. Four independent projects each have a 90% chance of delivering on time. That sounds safe. But all four must make it, so you multiply: 0.9 × 0.9 × 0.9 × 0.9 = 0.66. The chance that everything is on time is only 66%.\n\nIf projects share people it is worse still: they are no longer independent.',
@@ -67,7 +68,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Vantage is brought in by a regional director at a grid operator. Three projects started separately in her region: a readiness check for planned jobs (team A), a new materials-kit process (team B) and a planning-tool upgrade (IT). All three report green. Cancellations are still at 14%; her target is 8%. The readiness check reads material data that team B is redesigning, and the IT release in Q3 changes the field the readiness check uses.\n\nWhat you do: make it a programme with one number, cancellations from 14% to 8%. Put the dependencies on one page: the material-data definition, the tool field change, and the planners all three teams need. Team B owns the material-data definition and freezes it by week 6; IT tests its Q3 release against the readiness check before go-live, the day it goes into use. A monthly programme board with her, the three project owners and the planning manager reports the outcome number, with an estimate of what each project contributes.',
+            text: 'A regional director at a grid operator brings in Vantage. Three separate projects run in her region: a readiness check for planned jobs (team A), a new materials-kit process (team B) and a planning-tool upgrade (IT). All three report green, but cancellations are still at 14%; her target is 8%. The check reads material data that team B is redesigning, and the IT release in Q3 changes the field the check uses.\n\nYou turn the three projects (readiness check, materials kits, planning tool) into a programme with one number: cancellations from 14% to 8%. The dependencies go on one page: the material-data definition, the tool field, and the planners all three teams need. Team B owns the definition and freezes it by week 6; IT tests the Q3 release against the check before go-live, the day it goes into use. A monthly programme board with her, the three project owners and the planning manager looks at the outcome number, with an estimate of each project’s contribution.',
+            split: 'You turn',
           },
           ask: ['r0', 'c1'],
         },
@@ -78,13 +80,14 @@ export default {
           q: 'The programme board spends 40 minutes on one project’s test plan. What is wrong?',
           options: ['The board is too small to follow the projects properly', 'The board is doing project work that belongs in that project’s steering group', 'The test plan should have gone to finance and quality before the board saw it', 'Nothing, because this level of detail shows commitment'],
           answer: 'The board is doing project work that belongs in that project’s steering group',
-          why: 'The board decides on the seams between projects; project detail drowns that out.',
+          why: 'The programme board has to decide on matters that touch several projects. If the time goes to the test plan of one project, those decisions are left. It feels involved, but the steering group of that project can do this better and has the people for it.',
         },
         {
-          q: 'Where do most programme failures happen?',
-          options: ['Inside the largest project of the programme', 'In the teams that are given too few people', 'At the seams between projects', 'At the kick-off, when the goals are set'],
-          answer: 'At the seams between projects',
-          why: 'Each project manages itself; nobody manages what passes between them unless the programme does.',
+          lintOk: 'Losing the goals at the kick-off is a common belief about why programmes fail; the lesson points to the seams between projects.',
+          q: 'Five projects work together on one goal. Each project has a good project leader and is on schedule. Where do things still often go wrong?',
+          options: ['In the largest project, because it is the hardest to steer', 'In the teams, because they often get too few people', 'In what one project needs from another project', 'At the start, because the goals are chosen too vaguely'],
+          answer: 'In what one project needs from another project',
+          why: 'Project A delivers a list of customer data, for example, that project B cannot read. Both are on time, and still it does not work together. Each project leader watches his own project, so someone has to watch what happens between the projects.',
         },
         {
           q: 'Three independent projects have a 95%, 85% and 75% chance of delivering on time. What is the chance that all three do?',
@@ -93,16 +96,16 @@ export default {
           why: 'Multiply the three chances: 0.95 × 0.85 × 0.75 = 0.61. The weakest project alone (75%) or the average (85%) forgets that all three must make it, and subtracting the three risks from 100% is not how chances combine.',
         },
         {
-          q: 'What does each line of a dependency list need?',
+          q: 'Your project is waiting for work from another team, and that team for a third. You put such dependencies in a list. What does each line need?',
           hint: 'Think of the last time you waited on another team. What would you have liked to know beforehand?',
           options: ['An owner, a date, and what happens if it slips', 'Mainly the items on the critical path (the chain of tasks that sets the end date)', 'A risk score from the programme’s standard matrix', 'The names of both teams and their project leads'],
           answer: 'An owner, a date, and what happens if it slips',
-          why: 'Without an owner and a consequence, a dependency is just an observation.',
+          why: 'Without a name nobody calls, without a date you do not know when it is late, and without a consequence nobody sees how bad that is. If the line just lists two teams, each team thinks the other is watching it.',
         },
       ],
       practice: [
         {
-          q: 'A grid operator wants 92% of orders on time and has five projects running. Which belong in a programme for this goal? Select all that apply.',
+          q: 'A factory wants 92% of orders on time at the customer; now it is 82%. Five projects are running. Which belong in a programme for this goal? Select all that apply.',
           kind: 'all',
           options: ['A new process that has materials ready for production in time', 'A change in the planning tool, so orders show up earlier', 'A project that lowers the energy use of the presses', 'A change in how sales promise delivery dates, so promises match what planning can deliver', 'A new leave system for the planners'],
           answers: ['A new process that has materials ready for production in time', 'A change in the planning tool, so orders show up earlier', 'A change in how sales promise delivery dates, so promises match what planning can deliver'],
@@ -156,7 +159,7 @@ export default {
           hint: 'Ask for each role what you could blame that person for if the benefits never came.',
           options: ['The Senior Responsible Owner, a senior manager from the business', 'The programme manager, who runs the day-to-day work and the plan', 'The project managers jointly, per project for their own share of it', 'The programme office, which collects the reports and figures'],
           answer: 'The Senior Responsible Owner, a senior manager from the business',
-          why: 'MSP puts accountability with one senior person from the business, because benefits only appear when the business changes how it works.',
+          why: 'The benefits only come when people in the factory start working differently, often after the programme has finished. A manager from the business itself is in charge of that. The programme manager makes sure everything is finished on time, but is gone afterwards. And if four people share this, nobody feels responsible.',
         },
       ],
       parts: [
@@ -214,6 +217,7 @@ export default {
         {
           id: 'benefits',
           title: 'Benefits per tranche',
+          model: { id: 'pm.portfolio.msp.benefits', after: 0 },
           teach: [
             'You count benefits from go-live: the day a tranche goes into use. If tranche 1 delivers €300k a year, that is €25k a month. If it goes live in month 9 and the programme runs to month 24, that is 15 months: €375k in before the programme is finished.',
             'MSP is thorough and paper-heavy. Critics say it suits government better than a factory of 300 people. Many practitioners use the ideas (vision, tranches, the three roles) without all the paperwork.\n\nA sharp question for any programme: “Who is the SRO, and how much of their time do they really give it?”',
@@ -228,7 +232,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A metal parts manufacturer with three plants starts an ERP programme: budget €2.4M, 24 months. Merijn helps set it up.\n\nVision statement, one sentence for the shop floor: “Every order planned in one system, with live stock, in all three plants.” Target operating model: weekly planning in the system, buyers ordering on system proposals, one item master (the central list of all parts and materials). Tranches: 1, finance and purchasing in plant A (months 1–9, €900k); 2, planning and production in plant A (months 10–16); 3, plants B and C (months 17–24).\n\nRoles: the COO is SRO, an experienced IT project director is programme manager, and in each plant the operations manager is business change manager. Tranche 1 is expected to save €300k a year from month 9 on, through less manual invoice checking and fewer rush orders. By month 24 that is 15 months × €25k = €375k already earned, before the programme ends.',
+            text: 'A metal parts manufacturer with three plants starts an ERP programme: budget €2.4M, 24 months. Merijn helps set it up.\n\nVision statement, one sentence for the shop floor: “Every order planned in one system, with live stock, in all three plants.” Target operating model: weekly planning in the system, buyers ordering on system proposals, one item master (the central list of all parts and materials). Tranches: 1, finance and purchasing in plant A (months 1–9, €900k); 2, planning and production in plant A (months 10–16); 3, plants B and C (months 17–24).\n\nRoles in the ERP programme: the COO is SRO, an experienced IT project director is programme manager, and in each plant the operations manager is business change manager. Tranche 1 is expected to save €300k a year from month 9 on, through less manual invoice checking and fewer rush orders. By month 24 that is 15 months × €25k = €375k already earned, before the programme ends.',
+            split: 'Roles in',
           },
           ask: ['r0', 'c1'],
         },
@@ -242,39 +247,39 @@ export default {
           why: '€480k a year is €40k a month, and the tranche is in use for 14 months: €560k. €40k is one month, €480k one year, and €1,200k counts all 30 months, including the time before go-live.',
         },
         {
-          q: 'Which MSP role makes sure the plant actually uses the new capabilities and the benefits come in?',
+          q: 'A programme delivers a new planning system, but the planners keep using their old lists. According to MSP, a British programme method, who has to make sure they really start working differently?',
           options: ['The Senior Responsible Owner, who chairs the programme board', 'The business change manager, who comes from the line', 'The programme manager, who runs the projects and the plan', 'The supplier’s implementation lead, who configures the system'],
           answer: 'The business change manager, who comes from the line',
-          why: 'The business change manager prepares the business and embeds the new way of working, so the outputs turn into benefits.',
+          why: 'He knows the planners and the work, and they listen sooner to someone from their own company. The programme manager makes sure the system arrives, but that does not mean anyone uses it. It pays off when people work differently.',
         },
         {
-          q: 'What is a tranche in MSP?',
+          q: 'A three-year programme is cut into tranches. That way management can stop along the way without the money so far being wasted. What is such a tranche?',
           hint: 'Tranche is French for a slice. Check what each option cuts into slices.',
-          options: ['A part of the budget that finance releases per quarter', 'A team of specialists shared by the projects in the programme', 'A phase of one project with its own stage plan and tolerances', 'A block of projects ending in a usable step change and a review'],
-          answer: 'A block of projects ending in a usable step change and a review',
-          why: 'Each tranche delivers something the business can use, and the board then decides whether to continue.',
+          options: ['A part of the budget that finance releases per quarter', 'A fixed team of experts that works for several projects', 'A phase of one project with its own planning', 'A block of projects that together deliver something useful'],
+          answer: 'A block of projects that together deliver something useful',
+          why: 'After each block the company can use something it did not have before, even if the programme then stops. If you cut just the budget or the team into pieces, stopping may leave you with three half systems and nothing that works.',
         },
         {
-          q: 'What does the target operating model (earlier called the blueprint) describe?',
-          hint: 'The older name is blueprint. Ask what a builder could do with each option.',
-          options: ['How the business will work afterwards: processes, people, systems, data', 'The order, dates and milestones of the projects, tranche by tranche', 'The budget per tranche and the managers who approve the parts', 'The risks of the programme, with an owner and a response per risk'],
-          answer: 'How the business will work afterwards: processes, people, systems, data',
-          why: 'It is the detailed picture of the future state; the gap with today defines the programme.',
+          q: 'A factory starts a large programme with ten projects. Beforehand, the management has a target operating model made. What does it say?',
+          hint: 'Think of the drawing of a house: what do you see on it?',
+          options: ['How people will work later: who does it, with which steps and systems', 'When the projects start and have to be finished, with milestones', 'How much money there is per stage and which managers approve it', 'Which risks the programme has, with an owner and a response'],
+          answer: 'How people will work later: who does it, with which steps and systems',
+          why: 'This used to be called the blueprint: as with a house, you see beforehand what it will look like. If you compare that with how the company works now, you know which projects you need. The planning, the risks and the budget come after that.',
         },
       ],
       practice: [
         {
-          q: 'An ERP programme runs across three factories. What belongs in a well-designed tranche? Select all that apply.',
+          q: 'A programme introduces a new system in three factories. You cut it into blocks, called tranches, so that management can still adjust or stop after a block. What belongs to a good block? Select all that apply.',
           kind: 'all',
-          options: ['It runs on until the whole programme is finished', 'It ends in a step the business can use', 'It holds the projects of the whole programme, so one review is enough', 'A review follows in which the board decides whether to continue', 'It delivers benefits once the whole programme is finished'],
-          answers: ['It ends in a step the business can use', 'A review follows in which the board decides whether to continue'],
-          why: 'A tranche ends in a usable step and a review, so you can decide with value in hand. Putting everything in one block or delivering benefits only at the end removes the point of tranches.',
+          options: ['It runs on until the whole programme is finished', 'It ends with something a factory can really use', 'It holds the work for the three factories at once', 'At the end management decides whether you continue', 'It delivers something once the programme is finished'],
+          answers: ['It ends with something a factory can really use', 'At the end management decides whether you continue'],
+          why: 'If the first factory has really switched after block one, you have something that works and can calmly decide about the second. If you put everything in one block or the benefits come only at the end, there is nothing to choose along the way.',
         },
         {
-          q: 'A director asks you what the parts of an MSP programme are. Match each term to its description.',
+          q: 'A factory runs a large programme by MSP, a British method for programmes. A director asks you what four words from it mean. Which description goes with which word?',
           kind: 'match',
-          pairs: [['Vision', 'Short picture of the future, written for the people on the shop floor'], ['Target operating model', 'Detailed description of how the business will work'], ['SRO', 'Senior business manager, accountable for the benefits'], ['Tranche', 'Block of projects ending in a usable step and a review']],
-          why: 'The vision says where you want to go and the target operating model what it looks like then. The SRO is the accountable business owner, and a tranche is a block with a usable end point.',
+          pairs: [['Vision', 'Short picture of the future, written for the people on the shop floor'], ['Target operating model', 'Detailed description of how the business will work'], ['SRO (Senior Responsible Owner)', 'Senior manager who has to make sure the programme delivers something'], ['Tranche', 'Block of projects ending in a usable step and a review']],
+          why: 'You need all four. Without a vision people don’t know why it is needed, and without a target operating model they don’t know how their work changes. Without an SRO, nobody watches the benefits afterwards. And by working in blocks you can stop or adjust before all the money is gone.',
         },
       ],
       situation: {
@@ -316,9 +321,9 @@ export default {
       pre: [
         {
           q: 'Three projects must all be ready before a new line can start up. Each is 80% likely to be on time, independently of the others. What is the chance the start-up date holds?',
-          options: ['80%, the same as one project on its own', 'About 65%, because a late project can be made up by the others', 'About 70%, a little less than one project', 'About 50%, because three projects must be on time'],
+          options: ['80%, the same as one project on its own', 'About 65%, because the other two can make up for one late project', 'About 70%, a little less than one project', 'About 50%, because three projects must be on time'],
           answer: 'About 50%, because three projects must be on time',
-          why: '0.8 × 0.8 × 0.8 = 0.51. When paths merge, any single late path makes the merge point late.',
+          why: '0.8 × 0.8 × 0.8 = 0.51. The line can only start when the last one is ready. If one is late, the start is late, even if the other two are neatly on time. Being early does not help here: that project simply waits for the rest.',
         },
       ],
       parts: [
@@ -342,6 +347,7 @@ export default {
         {
           id: 'merge',
           title: 'Converging paths',
+          model: { id: 'pm.portfolio.dependencies.merge', after: 1 },
           teach: [
             'When several paths converge on one milestone (an important checkpoint in the plan), it is late as soon as one path is late. Three paths of 80% each make the date together in only about 50% of cases: 0.8 × 0.8 × 0.8 = 0.51. This is called merge bias. You work it out by multiplying all the chances. A plan that shows each path’s most likely date hides it.',
             'Shared people make it worse, in a hidden way. If two paths need the same engineer in the same weeks, they are not two independent paths. One person cannot work in two places at once, so it is one queue. Plan them one after the other, or find a second engineer. Otherwise the plan is already wrong before it starts.',
@@ -383,10 +389,10 @@ export default {
       said: 'What you hear in programmes: “Our part was on time. We were waiting for them.”',
       recall: [
         {
-          q: 'Which type of dependency can you not steer, only watch early and buffer?',
-          options: ['A deliverable from another project in your own programme', 'A shared planner who works for two of your own projects', 'An external one, such as a grid connection or a supplier delivery', 'A data interface between two systems your own programme builds itself'],
-          answer: 'An external one, such as a grid connection or a supplier delivery',
-          why: 'You have no authority over outside parties, so you monitor them closely and protect the plan with time.',
+          q: 'Four things have to be ready in time, or your programme overruns. With three you can step in yourself. With which one can you only ask often how it is going and plan extra time?',
+          options: ['The design that another project in your programme makes', 'The work of a planner who works for two of your projects', 'The power connection that the grid operator comes to install', 'The link between two systems that your programme builds itself'],
+          answer: 'The power connection that the grid operator comes to install',
+          why: 'A grid operator or supplier does not take orders from your programme, so you cannot make him work faster. Do ask often how it is going, and keep spare time in your planning. Work inside your own programme you can move or give extra people.',
         },
         {
           q: 'Three independent paths meet at one handover milestone. Their chances of being on time are 95%, 75% and 60%. What is the chance that the milestone is late?',
@@ -398,13 +404,13 @@ export default {
           q: 'Two paths into a milestone need the same engineer in the same weeks. What does that mean for your plan?',
           options: ['Nothing, as long as both paths have a buffer of two weeks', 'They are really one queue, so plan them in sequence or find a second engineer', 'The milestone becomes more likely, because one person keeps an eye on both paths', 'The paths should be merged into one project to save on reporting'],
           answer: 'They are really one queue, so plan them in sequence or find a second engineer',
-          why: 'One person cannot do two things in the same week; the paths are not independent.',
+          why: 'One engineer cannot finish two things in the same week, so one of the paths waits. If the first runs late, the second runs late too. A buffer on both paths helps little, because those buffers are used up by the same person.',
         },
         {
-          q: 'What belongs in the written agreement for an interface between two projects?',
-          options: ['The names of the project leads on both sides and their deputies', 'The budget the projects reserve for fixing interface problems', 'The full programme plan with the milestones of both projects', 'What passes, in which format, and how and when it is tested'],
-          answer: 'What passes, in which format, and how and when it is tested',
-          why: 'An interface fails on details: content, format and testing. The agreement pins those down.',
+          q: 'Project A builds a web shop and project B a warehouse system. Orders have to go from A to B by themselves. What do the two projects put in writing about that?',
+          options: ['Who leads project A and project B, and who replaces them', 'How much money they set aside for problems with the orders', 'The whole programme planning, with the milestones of A and B', 'Which data passes, in which form, and how and when they test'],
+          answer: 'Which data passes, in which form, and how and when they test',
+          why: 'If A sends the date as 03-04 and B reads it as 4 March, the order arrives on the wrong day. You prevent such mistakes by agreeing this beforehand and testing it. Names and budgets are handy, but they do not make the link work.',
         },
       ],
       practice: [
@@ -416,10 +422,10 @@ export default {
           why: 'Every extra chance that must come off and every lower chance shrinks the product, and shared people turn two paths into one queue. A path finishing early does not help, and the plan itself does not change the chance: it only hides it.',
         },
         {
-          q: 'You need to get a link between two projects under control. Put the steps in a sensible order.',
+          q: 'Two systems from two projects have to pass data to each other. Nobody is watching that now. Put the steps to arrange it in order.',
           kind: 'order',
-          items: ['Give the interface one owner', 'Write down what passes over and in which format', 'Agree how and when it is tested', 'Put the test date in the integrated plan as a milestone'],
-          why: 'First someone who can be held to it, then what passes over, then how you test it, and only then can the test date go in the plan as a milestone the board follows.',
+          items: ['Make one person responsible for the link', 'Have him write down which data passes over in which form', 'Agree how and when you test whether that works', 'Put that test date in the planning of the programme'],
+          why: 'Without an owner nobody starts on it. He writes down what passes over, and only then do you know what to test. Once the test is agreed, you can put the date in the planning, so that everyone sees when it is getting late.',
         },
       ],
       situation: {
@@ -462,7 +468,7 @@ export default {
           q: 'A plant has five improvement projects and an ERP go-live all landing on the shop floor in the same quarter. What is the most likely result?',
           options: ['Everything goes live together and the benefits simply arrive sooner', 'Supervisors cannot absorb it all, and several changes don’t stick', 'The projects share training sessions and so save money', 'Only the ERP slips, and the improvement projects go fine'],
           answer: 'Supervisors cannot absorb it all, and several changes don’t stick',
-          why: 'Each plan looks fine on its own, but the same people carry all of them while still running production.',
+          why: 'Per project it looks feasible, but the same shift leaders have to learn something new six times while production goes on. Then they choose what to drop, and people go back to their old way. So spread the changes over a few quarters.',
         },
       ],
       parts: [
@@ -486,6 +492,7 @@ export default {
         {
           id: 'review',
           title: 'Designing and reviewing tranches',
+          model: { id: 'pm.portfolio.tranches.review', after: 0 },
           teach: [
             'Design tranches with that limit in mind. Each tranche delivers a new capability: something new the business can do, like planning in one system. It stays within what the hardest-hit group can handle and delivers benefits early.\n\nThen comes the transition: the period in which the business moves from the old way to the new, with support on the floor and old and new side by side for a while. The business change manager leads it.',
             'At the end-of-tranche review the SRO (the accountable business owner) and the board look: are the capabilities delivered, are they used, are the benefits starting, does the business case still hold, and is the next tranche still the right one? The choices: continue, adjust, pause or stop.\n\nA programme that skips this review drifts. Tranches become dates in a plan instead of decisions.',
@@ -531,13 +538,13 @@ export default {
           hint: 'Look at what is limited in the question, and who feels that.',
           options: ['More change hitting one group than it can absorb while running production', 'More projects in the portfolio than this year’s capex budget can pay for', 'The point at which a project has fully realised its benefits', 'A workforce that resists change on principle'],
           answer: 'More change hitting one group than it can absorb while running production',
-          why: 'Saturation is about one group’s absorption limit, not about budget or attitude.',
+          why: 'Each project may be fine on its own, but the shift leads get all four at once, on top of their normal work. Then nothing sticks. It isn’t their attitude: even people who like change can only learn a few things at a time. So spread the projects out.',
         },
         {
-          q: 'A tranche has finished and users have worked with it for a month. What does the end-of-tranche review then decide?',
-          options: ['Continue, change, pause or stop, based on capabilities, use and benefits', 'Which supplier gets the contract for the next tranche of work', 'How the remaining budget is split across the project teams and suppliers', 'Who gets a bonus for delivering the tranche on time and within budget'],
-          answer: 'Continue, change, pause or stop, based on capabilities, use and benefits',
-          why: 'The review turns a tranche end into a real decision about the rest of the programme.',
+          q: 'The first block of a programme was finished a month ago, but half the people still work the old way. Shift leaders are short of time. Block two starts next week on the same floor. What can management best decide?',
+          options: ['Let block two wait until block one is really being used', 'Start block two as planned, with extra training added', 'Make block two smaller, and still begin next week', 'Stop the programme, because block one is not being used'],
+          answer: 'Let block two wait until block one is really being used',
+          why: 'Ready is not the same as in use, and the shift leaders cannot take on more now. Extra training or a smaller block costs them time too. Making it smaller fits when block one is running well. Stopping is too early after a month. You take such a decision at the end-of-tranche review, between two blocks.',
         },
         {
           q: 'A site allows at most 4 points of change per group per quarter. In one quarter the planners get a new planning system (score 3), a new shift roster (score 2) and a new report tool (score 1). By how many points, if any, is the limit exceeded?',
@@ -549,7 +556,7 @@ export default {
           q: 'A programme has run for two years and the vision is partly achieved. When do you close it, in MSP thinking?',
           options: ['Not before the projects in the original plan have delivered their outputs', 'When the budget runs out, whatever has been achieved by that point', 'When the vision is reached far enough, or the rest no longer pays', 'Not really: it stays as the umbrella for future change in the business'],
           answer: 'When the vision is reached far enough, or the rest no longer pays',
-          why: 'A programme is temporary; it ends when its purpose is met or no longer worth the cost.',
+          why: 'A programme exists for a goal. If that has been reached far enough, or the rest costs more than it yields, people and money are better used elsewhere. Going on because the plan is not finished yet just costs money.',
         },
       ],
       practice: [
@@ -561,10 +568,10 @@ export default {
           why: 'You see saturation in what a group stops absorbing: missed training, falling back and fatigue. A late supplier and a budget overrun are project problems, not a sign that the group is full.',
         },
         {
-          q: 'An SRO wants to know how you get from a tranche to a decision. Put the steps in a sensible order.',
+          q: 'A large programme changes the work in the plant in blocks, called tranches. Put the steps of such a block in order, up to the decision on what follows.',
           kind: 'order',
-          items: ['Use a heatmap to see what the hardest-hit group can handle', 'Design the tranche to stay within that and deliver a new capability', 'Set up the transition, with support on the floor and old and new side by side', 'Let the board decide at the end-of-tranche review: continue, adjust, pause or stop'],
-          why: 'First the group’s limit, then a tranche within it, then the move over with support, and only after use does the board decide on what follows.',
+          items: ['Check how much change the hardest-hit group can handle', 'Design the tranche to stay within that and deliver a new capability', 'Set up the transition, with support on the floor and old and new side by side', 'Let the board decide at the end-of-tranche review: continue, adjust, pause or stop'],
+          why: 'You start with the people who have to change most, because if they can’t cope, the block fails. Only when people on the floor have really worked with it does the board know whether it pays off. If it decides earlier, it does so on a plan and not on what happened.',
         },
       ],
       situation: {
@@ -607,9 +614,9 @@ export default {
       pre: [
         {
           q: 'A plant has 12 improvement projects and capacity for about 6. Nobody says no. What usually happens?',
-          options: ['The 6 best projects get done', 'All 12 move slowly and few finish', 'People work harder and finish 10', 'The sponsor quietly stops the weakest ones'],
+          options: ['The 6 key projects get priority by themselves', 'All 12 move slowly and few finish', 'Most finish, but some months later', 'The 6 smallest are finished, the big ones are left'],
           answer: 'All 12 move slowly and few finish',
-          why: 'Without a hard line, everything starts and the scarce people are spread over all of it.',
+          why: 'If nobody chooses, everything starts and each project gets a little time. The people who are needed everywhere run from one to the other, and that switching costs time too. So it is not just finished a bit later. And nobody gives priority to the most important or the smallest by itself.',
         },
       ],
       parts: [
@@ -650,6 +657,7 @@ export default {
         {
           id: 'saynot',
           title: 'Saying no at portfolio level',
+          model: { id: 'pm.portfolio.prioritise.saynot', after: 0 },
           teach: [
             'Saying no at portfolio level is never a bare no. It is “not now, and this is what it would push out.” For example: “We can start this. With the people we have, that means project B stops or slips three months. What do you prefer?” The choice lies with whoever is in charge of both.\n\nKeep a visible waiting list, so “not now” does not become “never”. For every new request, ask: what do we stop to make room for this?',
           ],
@@ -661,7 +669,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Management team (MT) of a food producer. Two process engineers have 240 project days between them this year. On the table: A, energy saving, €200k a year, 80 days. B, changeover reduction, €180k, 40 days. C, a new MES (manufacturing execution system: software that steers and records the production orders on the floor), €400k but only 50% confidence, 200 days. D, packaging waste, €90k, 30 days. E, the plant director’s dashboard, value not stated, 40 days. Everyone wants all five.\n\nThe working: value per engineer day is B €4.5k, D €3k, A €2.5k, and C €1k after the 50% risk adjustment; E is unknown. B, D and A together take 150 days: start those. C does not fit and is the most uncertain, so propose a 60-day first phase that tests the big assumption before committing 200 days. That makes 210 days and leaves 30 as a buffer. For E, ask the plant director for a number: “If it beats €2.5k per day, it goes ahead of A.” Then the MT chooses, not you.',
+            text: 'Management team (MT) of a food producer. Two process engineers have 240 project days between them this year. A, energy saving: €200k a year, 80 days. B, changeover reduction: €180k, 40 days. C, a new MES (manufacturing execution system: software that steers and records the production orders on the floor): €400k but only 50% confidence, 200 days. D, packaging waste: €90k, 30 days. E, the plant director’s dashboard: value not stated, 40 days. Everyone wants all five.\n\nValue per engineer day of the projects: B (changeovers) €4.5k, D (packaging waste) €3k, A (energy) €2.5k, C (MES) €1k after the 50% risk adjustment; E (dashboard) unknown. Start B, D and A, 150 of the 240 days together. C does not fit and is the most uncertain: propose a 60-day first phase that tests the big assumption before committing 200 days. That makes 210 days, with 30 as a buffer. For E, ask the plant director for a number: “If it beats €2.5k per day, it goes ahead of A.” Then the MT chooses, not you.',
+            split: 'Value per engineer day',
           },
           ask: ['r2'],
         },
@@ -675,37 +684,38 @@ export default {
           why: 'Correct the value first: 60% of €480k is €288k, and €288k over 32 days is €9k a day. €15k ignores the risk, €6k uses the 40% chance of failure, and €25k applies the 60% to the days.',
         },
         {
-          q: 'Why rank by value per scarce day rather than by total value?',
-          options: ['It shows what each day of your bottleneck people buys', 'It favours the biggest projects, which carry the strategy', 'It shows which department gets the largest share of the budget', 'It makes the risk of each project irrelevant'],
-          answer: 'It shows what each day of your bottleneck people buys',
-          why: 'The scarce people are the constraint, so their days are the currency.',
+          q: 'All your projects need the same few engineers. Why then rank by what each day of those engineers yields, rather than by total value?',
+          options: ['Those days run out first, so each one has to yield a lot', 'It favours the biggest projects, which carry the strategy', 'It puts the smallest projects first, as they finish soonest', 'It makes the risk of each project irrelevant'],
+          answer: 'Those days run out first, so each one has to yield a lot',
+          why: 'A project of €500,000 that costs 100 days yields less per day than one of €200,000 that costs 10 days. So in those 100 days you had better do other projects. If you look just at the total value, you do not see that.',
         },
         {
-          q: 'The CEO wants a new project started now. How do you say no at portfolio level?',
-          options: ['“No, we don’t have the capacity for it this year, sorry about that.”', '“We’ll try to squeeze it in next to the other projects.”', '“Yes, if the team is willing to work some weekends for it.”', '“We can start it; then project B slips three months. Your choice?”'],
-          answer: '“We can start it; then project B slips three months. Your choice?”',
-          why: 'It makes the trade-off visible and gives the choice to the person who owns both.',
+          q: 'The CEO decides on all projects and wants to add a new one now. The people who could do it are already fully booked. What do you answer?',
+          options: ['“No, the capacity for this year is already divided over the projects.”', '“We can, as soon as one of the other projects is finished.”', '“We can, if we hire a few people from outside for it.”', '“We can; then project B slips three months. Which do you choose?”'],
+          answer: '“We can; then project B slips three months. Which do you choose?”',
+          why: 'This is how you say no at portfolio level: the CEO sees what the new project costs and makes the choice. If you say there is no room or that it has to wait, you choose for the CEO, who then looks for a way round. People from outside have to be trained by the same busy colleagues.',
         },
         {
+          lintOk: 'Budgets spread too thin is what a colleague would say first; the lesson says scarce people are the limit and switching eats time.',
           q: 'Why do twelve projects at half speed deliver less than six at full speed?',
-          options: ['The budgets get split into pieces too small to use', 'The project managers are overloaded by the extra reporting', 'Switching and waiting eat the time', 'They don’t; the total output is the same'],
-          answer: 'Switching and waiting eat the time',
-          why: 'Each project waits for people who are busy elsewhere, so everything takes longer.',
+          options: ['The budgets get split into pieces too small to use', 'The project managers are overloaded by the extra reporting', 'People lose time switching and waiting for each other', 'They don’t; the total output is the same'],
+          answer: 'People lose time switching and waiting for each other',
+          why: 'Someone who switches projects has to work out again where he was. Meanwhile each project waits until the right person has time. With six projects that happens less, so a few are finished sooner, and a project yields something once it is finished.',
         },
       ],
       practice: [
         {
-          q: 'An MT wants to rank five projects for two scarce process engineers. What do you need for each project? Select all that apply.',
+          q: 'An MT has five projects and just two process engineers. It wants to do first what yields most for the days of those two, and what fits the direction of the company. What do you need to know per project? Select all that apply.',
           kind: 'all',
-          options: ['The number of people in the department (the headcount)', 'The value per year, in euros or in a KPI', 'The days of the scarce engineers it costs', 'The chance that the project does not deliver', 'The fit with the strategy'],
-          answers: ['The value per year, in euros or in a KPI', 'The days of the scarce engineers it costs', 'The chance that the project does not deliver', 'The fit with the strategy'],
-          why: 'You score on value, effort in scarce days, risk and fit with the strategy. The department’s headcount says nothing about the days of the two engineers who are the limit.',
+          options: ['How many people work in the department', 'How much the project yields per year', 'How many days it costs the two engineers', 'How big the chance is that it fails', 'How well it fits what the company wants'],
+          answers: ['How much the project yields per year', 'How many days it costs the two engineers', 'How big the chance is that it fails', 'How well it fits what the company wants'],
+          why: 'You divide what a project will probably yield by the days it costs. For that you need the value, the chance of failure and the days. The direction says whether you want the project at all. How big the department is changes nothing about that.',
         },
         {
-          q: 'You have to draw the capacity line for the two process engineers. Put the steps in a sensible order.',
+          q: 'There are more projects than your two process engineers can handle. Put the steps for deciding which ones still fit in order.',
           kind: 'order',
-          items: ['Count the project days of the scarce people: that is your capacity', 'Work out the value per scarce day of each project', 'Rank the list from high to low', 'Draw the line where the running total reaches the capacity'],
-          why: 'First you know how many days there are and what each project yields per day, then you rank, and only then can you draw the line where the days run out.',
+          items: ['First count how many project days they have together', 'Work out what each project yields per such day', 'Rank the list from high to low', 'Draw the line where the running total reaches the capacity'],
+          why: 'The engineers’ days are scarce, so you look at what each project brings in per day. A big project can bring in a lot and still score badly, because it takes so many days. If you draw the line before you have done the sums, you go by feel or by who shouts loudest.',
         },
       ],
       situation: {
@@ -748,7 +758,7 @@ export default {
           q: 'A key engineer is booked for a quarter of their time on each of four projects. What usually happens?',
           options: ['Each project waits for them, and switching eats much of their week', 'They deliver full value on all four, as long as they are senior enough', 'The projects finish sooner, because they run in parallel', 'Nothing changes, as long as they keep a good personal plan'],
           answer: 'Each project waits for them, and switching eats much of their week',
-          why: 'Spreading one expert thin turns them into the bottleneck of four projects at once.',
+          why: 'He can work on just one project at a time, so the other three wait. And after each switch he has to get going again. If he is also ill for a day, four projects run late. Experience or good weekly planning does not solve that.',
         },
       ],
       parts: [
@@ -769,6 +779,7 @@ export default {
         {
           id: 'availability',
           title: 'Real availability',
+          model: { id: 'pm.portfolio.capacity.availability', after: 0 },
           teach: [
             'Real availability is lower than people think. Of about 260 working days a year, roughly 50 go on holiday, public holidays, illness and training, and general meetings and admin take another 20 or so. About 190 real days remain.\n\nIf someone spends 70% on their own work, 30% of those 190 is left: 57 project days a year, about five a month. Planning that person “two days a week” on your project is planning fiction.',
           ],
@@ -814,7 +825,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At a grid operator, the senior planner Fatima is named on four projects, including yours. Each project lead assumed one day a week from her. Her manager says she has about four project days a month next to her normal planning work. Your project’s pilot needs her for 8 days in March, and two other leads are planning on her in March as well.\n\nThe working: four projects at one day a week is four days a week, about 16 to 17 days a month; she has 4. You build the matrix for her and the two or three other scarce people, ask Fatima first what she thinks is realistic, and take it to the person who owns all four projects, not to Fatima. You bring options: “March goes to the pilot and the others move her work to April and May; or the regional office lends a second planner for 10 days; or the pilot moves a month.” Then everyone plans on the decision, not on hope.',
+            text: 'At a grid operator, the senior planner Fatima is named on four projects, including yours. Each project lead assumed one day a week from her. Her manager says she has about four project days a month next to her normal planning work. Your project’s pilot needs her for 8 days in March, and two other leads are planning on her in March as well.\n\nThe working for senior planner Fatima: four projects at one day a week is four days a week, about 16 to 17 days a month; she has 4 for projects. You build the matrix for her and the two or three other scarce people, ask Fatima first what she thinks is realistic, and take it to the person who owns all four projects, not to Fatima. You bring options: “March goes to the pilot and the others move her work to April and May; or the regional office lends a second planner for 10 days; or the pilot moves a month.” Then everyone plans on the decision, not on hope.',
+            split: 'The working',
           },
           ask: ['r2', 'c1'],
         },
@@ -828,23 +840,23 @@ export default {
           why: '240 − 45 − 15 = 180 real days, and 40% of 180 is 72. 78 forgets the meetings, 96 takes 40% of the days on paper, and 108 is the share of her normal job.',
         },
         {
-          q: 'What do you put in a capacity matrix?',
+          q: 'You want to see whether your key experts are booked on too many projects at once. For that you make a table, a capacity matrix. What do you put in it?',
           hint: 'A matrix has rows, columns and cells. What do you want to see at a glance before you say yes to one more project?',
           options: ['The total headcount of the departments involved in the projects', 'The scarce people, their days per project and their real availability', 'The budget per project and how much of it has already been spent so far', 'The hours booked on projects last year, per person per month'],
           answer: 'The scarce people, their days per project and their real availability',
-          why: 'Conflicts live in a few named people, not in the totals.',
+          why: 'A department can have enough people on paper while that one engineer is booked twice. You see that when you look per person. Count the days he really has left, so without holidays and his normal work.',
         },
         {
-          q: 'Which way of solving a resource conflict hides the real cost?',
+          q: 'Two projects need the same expert in the same month, and he has too little time. With which solution does management not see what it really costs?',
           options: ['Showing the owner two options with their consequences', 'Delaying the start of one of the projects', 'Asking the expert to work evenings', 'Hiring a contractor for part of the work'],
           answer: 'Asking the expert to work evenings',
-          why: 'The cost becomes invisible and lands on your best people.',
+          why: 'On paper the planning is right, so nobody steps in. Meanwhile your best person gets tired, makes mistakes or leaves. Delaying, hiring or showing two options costs something too, but then everyone sees it and someone can decide about it.',
         },
         {
-          q: 'Why run fewer projects in parallel with the same experts?',
-          options: ['The experts spend less travel time between sites', 'Most managers simply prefer a shorter list', 'It mainly saves meetings, and lead times stay the same', 'Less switching and waiting, so each finishes sooner'],
-          answer: 'Less switching and waiting, so each finishes sooner',
-          why: 'Focused blocks of time cut lead times for every project.',
+          q: 'The same three experts now work on six projects at once. You propose doing two at a time and starting the rest later. What is the best argument for that?',
+          options: ['The experts spend less travel time between sites', 'Most managers find a short list more pleasant', 'It saves meetings, though the projects take just as long', 'Less switching and waiting, so projects finish sooner'],
+          answer: 'Less switching and waiting, so projects finish sooner',
+          why: 'If an expert finishes project A first and then B, A is ready much sooner, and B usually no later. He also has to work out less often where he was. That it saves some meetings is pleasant, but not the main reason.',
         },
       ],
       practice: [
@@ -859,7 +871,7 @@ export default {
           q: 'A project lead asks what the terms you use around the capacity matrix mean. Match each term to its description.',
           kind: 'match',
           pairs: [['Capacity matrix', 'Names down the side, projects across, days in each cell'], ['Resource conflict', 'Someone has promised more days than they have'], ['Context switching', 'Losing time by jumping from one project to another'], ['Lead time', 'The calendar time from start to finish']],
-          why: 'The matrix shows who spends how much on which project, a conflict is an overbooked row, a context switch costs time when changing, and lead time is the calendar time from start to finish.',
+          why: 'If you put all names and projects in one table, you see at once who has promised too much. You don’t see that if each project leader only looks at his own plan. And someone who jumps between five projects finishes later everywhere, even if he works just as hard.',
         },
       ],
       situation: {
@@ -899,16 +911,17 @@ export default {
       title: 'Cost of delay: what waiting costs',
       pre: [
         {
-          q: 'Two capex projects each need 3 months of the same engineering team. Project A saves €40k a month once live, project B €10k a month. Which order loses the least money?',
-          options: ['B first, because it is the smaller and safer project', 'Either order, because the total savings end up the same', 'A first, because waiting costs the most per month there', 'Both at half speed, so both start earning sooner'],
-          answer: 'A first, because waiting costs the most per month there',
-          why: 'Whatever waits loses its monthly saving for 3 months: B waiting costs €30k, A waiting costs €120k.',
+          q: 'One team has two projects to do, each three months of work. Project A then saves € 40,000 a month. Project B saves € 10,000 a month, but the sponsor has been waiting for it for a year. What is the cheapest approach?',
+          options: ['B first, because the sponsor has waited a year for it', 'It does not matter, because in the end they both save', 'A first, because there each month later costs the most', 'Both at once, because then neither project has to wait'],
+          answer: 'A first, because there each month later costs the most',
+          why: 'If A waits three months, you miss € 120,000. If B waits, you miss € 30,000. How long the sponsor has been waiting changes nothing about that. If one team does both at once, A is finished later too. This is called cost of delay.',
         },
       ],
       parts: [
         {
           id: 'cod',
           title: 'What waiting costs',
+          model: { id: 'pm.portfolio.costofdelay.cod', after: 0 },
           teach: [
             'Cost of delay is the value you lose per unit of time while something is not yet live. A press project that will save €40k a month costs €40k for every month it waits. A portfolio of investment projects (capex: money for machines and buildings) usually already has the savings in euros, so you can use real money.\n\nDon Reinertsen, a writer on product development, calls this the one number to quantify if you quantify only one.',
             'The urgency profile shows how the cost of delay changes over time. Standard: about the same cost every month. Fixed date: little cost until a deadline, then suddenly a lot, like a customer’s production start or a new legal requirement. Expedite: very high right now, like a line that has stopped.\n\nThe profile decides whether “later” is cheap or expensive.',
@@ -967,43 +980,43 @@ export default {
       said: 'What you hear in capex meetings: “It’s been waiting a year already, so another quarter won’t matter.”',
       recall: [
         {
-          q: 'A plant project will save €168k a year once live and needs 2 months of the engineering team. What is its CD3, with the cost of delay in thousands of euros per month?',
+          q: 'A project saves €168,000 a year once it is finished, and it takes 2 months. To compare projects, you divide what a month of waiting costs by the number of months of work (CD3). How many thousand euros is that here?',
           options: ['14', '28', '84', '7'],
           answer: '7',
-          why: '€168k a year is €14k a month, and 14 ÷ 2 = 7. 14 leaves out the duration, 28 multiplies by it, and 84 divides the yearly figure.',
+          why: '€168,000 a year is €14,000 a month, and 14 ÷ 2 = 7. If you forget the duration, you get 14. If you divide the yearly amount by 2, you get 84. A higher number means the project gets its turn sooner.',
         },
         {
-          q: 'A plant must have a new system running by a legal cut-off date. What does the urgency profile of that fixed date look like?',
+          q: 'A plant must have a new system running before a legal cut-off date. How does the cost of waiting then develop over time?',
           options: ['A cost of delay that stays about the same every month', 'A cost of delay that is highest now and then fades quickly', 'A value that grows slowly the longer you wait for it', 'Little cost until a deadline, then a large cost all at once'],
           answer: 'Little cost until a deadline, then a large cost all at once',
-          why: 'Before the deadline waiting is cheap; after it, the whole value or a penalty is at stake.',
+          why: 'A month before the deadline, waiting costs almost nothing. A day after it the plant may no longer be allowed to run, or there is a fine. So plan back from that date, and start in time.',
         },
         {
-          q: 'One team, two projects. A: €20k a month, 2 months. B: €20k a month, 4 months. Which order costs less in total delay, and why?',
+          q: 'One team does two projects one after the other. Each costs €20k a month while unfinished. A takes 2 months, B takes 4. Which order loses least to waiting, and why?',
           options: ['B first, because the bigger project carries more value', 'A first: with equal cost of delay, the shorter job goes first', 'It makes no difference, because the monthly values are equal', 'Both in parallel at half speed, so that neither of them waits'],
           answer: 'A first: with equal cost of delay, the shorter job goes first',
-          why: 'A first: B waits 2 months, €40k. B first: A waits 4 months, €80k.',
+          why: 'If you do A first, B waits 2 months: that costs €40k. If you do B first, A waits 4 months: €80k. So when they cost the same per month, the shortest goes first. If you work on both at once, A finishes later too.',
         },
         {
-          q: 'Your team is discussing how to use CD3. What is CD3 not meant for?',
+          q: 'Your team is going to use CD3, the cost of waiting divided by how long the work takes. What is that number not meant for?',
           options: ['Deciding whether a project is worth doing at all', 'Ordering a queue of ready work for one team', 'Comparing projects whose savings are in euros', 'Making the price of waiting visible in a meeting'],
           answer: 'Deciding whether a project is worth doing at all',
-          why: 'CD3 orders work that is already worth doing; whether to do it is a business-case question.',
+          why: 'The number says which project goes first, not whether you should start it. A project that loses money can also get a high number if it is short. So first see in the business case whether the project brings in enough, and set the order after that.',
         },
       ],
       practice: [
         {
-          q: 'An investment committee sees four projects. Which have a fixed date as urgency profile? Select all that apply.',
+          q: 'An investment committee looks at four projects. For which does the urgency hang on a fixed date? Select all that apply.',
           kind: 'all',
           options: ['An energy saving that yields about the same per month', 'A packing line that must be ready for a new customer’s production start', 'A line that has stopped and must run again right now', 'A system change due to a new legal requirement with a deadline'],
           answers: ['A packing line that must be ready for a new customer’s production start', 'A system change due to a new legal requirement with a deadline'],
           why: 'With a fixed date the cost is low until a deadline and then suddenly high, as with a customer start or a legal requirement. An even saving is standard and a stopped line is expedite.',
         },
         {
-          q: 'You need to put two projects for one team in order. Put the steps in a sensible order.',
+          q: 'One team has two projects and you decide the order. Put the steps in order.',
           kind: 'order',
-          items: ['Work out the cost of delay per month for each project', 'Divide that cost by the duration in months (CD3)', 'Calculate the total waiting cost for each order', 'Choose the order with the lowest total'],
-          why: 'First the cost per month, then CD3 to suggest an order, then you check the totals for each order and choose the lowest.',
+          items: ['Work out the cost of delay per month for each project', 'Divide that cost by the duration, for a first order (CD3)', 'Check that order against the reverse, in total waiting cost', 'Choose the order with the lowest total'],
+          why: 'While the team works on one project, the other costs money because it is waiting. A short project with high waiting costs therefore usually goes first. If you work out both orders, you are sure, and you can also show it to whoever has to wait.',
         },
       ],
       situation: {
@@ -1044,9 +1057,9 @@ export default {
       pre: [
         {
           q: 'A plant’s list has 22 open projects. Seven have not moved in six months, but nobody stopped them. What are they costing?',
-          options: ['Attention and time, and they hide how full the portfolio is', 'Nothing, because nobody is actually working on them now', 'The budget that was already spent on them before', 'They save money, because they are officially on hold'],
-          answer: 'Attention and time, and they hide how full the portfolio is',
-          why: 'Stalled projects still take meeting time, reporting and people’s attention, and make the list look like work that will happen.',
+          options: ['Meeting time and attention, as they are still on the agenda', 'Hardly anything: nobody works on them, so people are free', 'Mainly the money already put in, as that is now lost', 'Mainly the later benefits, as the projects can restart any time'],
+          answer: 'Meeting time and attention, as they are still on the agenda',
+          why: 'Stalled projects still take a line in the reports and time in the meetings. They also make the list look fuller than the work is. The money that was already spent does not come back, and keeping them on the list does not change that.',
         },
       ],
       parts: [
@@ -1087,6 +1100,7 @@ export default {
         {
           id: 'zombies',
           title: 'Clearing out zombie projects',
+          model: { id: 'pm.portfolio.balance.zombies', after: 'example' },
           teach: [
             'Hold a portfolio review every quarter: is every running project still in line with the strategy, still worth it, still feasible? Stop zombie projects: officially still alive, but they do not move or no longer have a realistic business case. Signs: three months without progress, no sponsor in sight, a team “waiting for” something.\n\nEvery stop frees capacity.',
             'The best test: “If we had not yet started this, would we start it today?” That question ignores the money already spent, because you do not get it back anyway. A board that never stops anything has no portfolio management, only a list.',
@@ -1111,17 +1125,17 @@ export default {
       said: 'What you hear at portfolio reviews: “We can’t stop it now, we’ve already put so much into it.”',
       recall: [
         {
-          q: 'Why take mandatory projects off the top before ranking the rest?',
-          options: ['They have the highest value per scarce day on the whole list', 'Finance books them in a separate budget anyway, outside the capex', 'They must happen whatever their score, so they use capacity first', 'The board prefers not to see them in the ranking next to the rest'],
-          answer: 'They must happen whatever their score, so they use capacity first',
-          why: 'Ranking them would be pointless; what matters is to keep their scope to what is really required.',
+          q: 'You have too few people for your projects. One project is required by law. You set it apart before you rank the rest by value. Why?',
+          options: ['It has the highest value per scarce day on the whole list', 'Finance books it separately anyway, outside the investment budget', 'It must happen whatever its score, so it uses capacity first', 'The board prefers not to see it in the ranking next to the rest'],
+          answer: 'It must happen whatever its score, so it uses capacity first',
+          why: 'You do a legally required project even if it yields little. Comparing it with other projects then makes no sense. First take away the days and money for it, and you see what is really left to divide. Do keep it as small as allowed.',
         },
         {
-          q: 'You want to stop small, safe projects from crowding out strategic work. How do strategic buckets work?',
-          hint: 'Look at the word bucket. What goes into one, and what keeps it from spilling over?',
-          options: ['Groups of projects that share one sponsor and one budget line', 'Capacity split in advance across types of work, ranked within each', 'The three largest projects that together carry the strategy', 'Reserves kept back for urgent projects that come up during the year'],
-          answer: 'Capacity split in advance across types of work, ranked within each',
-          why: 'Buckets protect strategic work from being crowded out by small, safe projects.',
+          q: 'You divide 1,000 project hours by score. Small, safe projects win, and they use up the hours. Work the company needs in five years scores low and never gets its turn. Which agreement solves that?',
+          hint: 'What makes sure that small projects can no longer use up that time?',
+          options: ['“Per group of projects, one sponsor sets the order.”', '“Of the 1,000 hours, 200 go to work for later.”', '“A large project gets an extra point on the score.”', '“Of the 1,000 hours, 200 stay free for urgent work.”'],
+          answer: '“Of the 1,000 hours, 200 go to work for later.”',
+          why: 'Nobody can spend those 200 hours on small jobs any more, and within that part you compare work for later with its own kind. This is called working with strategic buckets. An extra point helps large projects, and large is not the same as important for later. Hours for urgent work go to today’s work.',
         },
         {
           q: 'A plant has €5.2M of capex, and mandatory projects take €1.2M of it. The rest is split 45% run, 35% improve and 20% grow. How much goes to improve?',
@@ -1133,7 +1147,7 @@ export default {
           q: 'You are at a portfolio review and one project has been dragging on for years. Which question best exposes a zombie project?',
           options: ['How much have we spent on it so far?', 'Who sponsors it now, and how often does the steering group still meet?', 'Is it still on the strategy slide the board saw this year?', 'If we hadn’t started this, would we start it today?'],
           answer: 'If we hadn’t started this, would we start it today?',
-          why: 'It ignores money already spent and asks whether the project earns its place now.',
+          why: 'What has already been spent you don’t get back, not even if you go on. Still, that is why people keep such a project alive. If you pretend you have yet to start, you only look at what it costs and brings in from now on. If the answer is no, stop it.',
         },
       ],
       practice: [
@@ -1145,10 +1159,10 @@ export default {
           why: 'Mandatory is what must happen to keep safety, legal compliance or a permit. A board preference or a sponsor’s label without a law or customer requirement is not: there you ask for the smallest scope and simply rank it.',
         },
         {
-          q: 'You are preparing a quarterly review. Put the steps in a sensible order.',
+          q: 'Once a quarter you discuss the running projects. Some have dragged on for years and keep people busy. Put the steps in order.',
           kind: 'order',
-          items: ['Look at every running project: still in line with the strategy and feasible?', 'Ask the question: would we start it today?', 'Stop the zombie projects that do not survive it', 'Use the freed capacity for what is waiting'],
-          why: 'First you look at each project, then you test them with the question of whether you would start today, then you stop what does not hold, and only then does capacity free up for the work that waits.',
+          items: ['Look per project whether it still fits and is still feasible', 'Ask about the doubtful ones: would we start this today?', 'Stop the projects where the answer is no', 'Put the people this frees up on a project that is waiting'],
+          why: 'First you know how each project stands. The question whether you would start it today takes the money of the past out of the discussion. People become free for the next project once you stop something.',
         },
       ],
       situation: {
@@ -1193,7 +1207,7 @@ export default {
           q: 'A steering group of ten, the managers who oversee the project, meets monthly. The discussions are good, but decisions keep ending with “let’s take it offline”, meaning later, outside the meeting. What is the most likely cause?',
           options: ['They meet too rarely to keep track', 'The status reports are too short to decide on', 'The meeting is at the wrong time of day', 'Nobody knows who has the right to decide what'],
           answer: 'Nobody knows who has the right to decide what',
-          why: 'Groups talk instead of decide when decision rights were never made explicit.',
+          why: 'This group is good at talking, but when it comes to the decision they all look at someone else. So write down beforehand who decides what, and up to which amount. More meetings or longer reports do not help, because still nobody knows who may say yes.',
         },
       ],
       parts: [
@@ -1256,7 +1270,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A grid operator’s steering group has eleven members. For two months it has deferred three decisions: an 18% overrun on contractor costs, whether the second region is in scope this year, and who supplies the two planners. Each meeting has a 15-slide status update and ends with “let’s take it offline”. The sponsor asks Vantage what is going on.\n\nWhat you do: tell the sponsor plainly, “This group isn’t deciding because nobody knows who may decide what.” Propose a one-page decision-rights table with tolerances, and reduce the group to six voting members, with the others as advisers. Rebuild the next agenda around the three decisions, each with options, costs and a recommendation, sent three days before. Pre-meet the two members who have blocked before and ask whether they have the mandate. Open the meeting with: “Today we need three decisions.” Log them, with owners and dates.',
+            text: 'A grid operator’s steering group has eleven members. For two months it has deferred three decisions: an 18% overrun on contractor costs, whether the second region is in scope this year, and who supplies the two planners. Each meeting has a 15-slide status update and ends with “let’s take it offline”. The sponsor asks Vantage what is going on.\n\nWhat you do with this steering group of eleven: tell the sponsor plainly, “This group isn’t deciding because nobody knows who may decide what.” Propose a one-page decision-rights table with tolerances, and reduce the group to six voting members, with the others as advisers. Rebuild the next agenda around the three decisions, each with options, costs and a recommendation, sent three days before. Pre-meet the two members who have blocked before and ask whether they have the mandate. Open the meeting with: “Today we need three decisions.” Log them, with owners and dates.',
+            split: 'What you do',
           },
           ask: ['r3', 'c1'],
         },
@@ -1270,22 +1285,22 @@ export default {
           why: '€50k on €400k is 12.5%, beyond the lead’s 10% but within the steering group’s range.',
         },
         {
-          q: 'What makes steering group minutes useful?',
+          q: 'A month after the steering group you want to look up what was decided. What kind of minutes help you most then?',
           options: ['A decision log: what, who, by when', 'A near-verbatim record of the discussion, in order of speakers', 'An overview of who presented which slides', 'The slides attached as an appendix'],
           answer: 'A decision log: what, who, by when',
-          why: 'Decisions with owners and dates can be followed up; discussions cannot.',
+          why: 'A month later you want to know what was agreed and who is working on it, so that you can ask about it. A verbatim report is complete, but nobody searches through it to find what the decision was.',
         },
         {
-          q: 'When should a project lead escalate?',
-          options: ['Once the tolerance has actually been breached, with the figures in hand', 'Whenever the sponsor asks for news on how the project is going', 'When a tolerance is breached or will be within two weeks, with options', 'At the monthly meeting, so the whole group sees it at once'],
-          answer: 'When a tolerance is breached or will be within two weeks, with options',
-          why: 'Early escalation with options leaves room to act; late escalation only reports damage.',
+          q: 'A project leader may decide himself as long as his project becomes no more than 10% more expensive. Above that the steering group decides. He expects to pass that limit next week. What is best for him to do?',
+          options: ['Wait until he has passed it, because then he has the real figures', 'Mention it when the sponsor asks how things are going', 'Report it now, with a few options to choose from', 'Save it for the monthly meeting, with the whole group present'],
+          answer: 'Report it now, with a few options to choose from',
+          why: 'The steering group can still choose now, for example to cut something or give extra money. If he waits until it happens or until the meeting, the money has already been spent and he can only report that it went wrong.',
         },
         {
-          q: 'One steering group member never commits to anything. What is the most likely reason?',
-          options: ['They are not interested', 'The papers arrive too late and are too unclear', 'They quietly disagree with the project goal', 'They lack a mandate from their own boss'],
-          answer: 'They lack a mandate from their own boss',
-          why: 'People who cannot commit their department avoid deciding; fix the mandate, not the person.',
+          q: 'One steering group member never commits to anything, not even to proposals they like. They then say: “I will take it back to my department.” What is the most likely reason?',
+          options: ['They have not read the papers and do not dare to say so', 'They want to see first what the other members think', 'They doubt whether the project will reach its goal', 'Their own boss does not allow them to commit'],
+          answer: 'Their own boss does not allow them to commit',
+          why: 'They like the proposal, and still they take it back first. Probably their boss does not allow them to commit to anything, and they do not want to say so aloud. If they were waiting for the others, they would have said yes after them. Agree with that boss what they may decide.',
         },
       ],
       practice: [
@@ -1300,7 +1315,7 @@ export default {
           q: 'A new project lead asks what the key words in governance mean. Match each term to its description.',
           kind: 'match',
           pairs: [['Decision rights', 'Agreed in advance who may decide what'], ['Tolerance', 'The margin within which the project lead decides alone'], ['Escalation', 'Passing a problem on to the level that may decide on it'], ['Mandate', 'Your own boss’s authority to commit your department']],
-          why: 'Decision rights and tolerances set down who is in charge of what and up to which margin. Escalation is passing it up, and a mandate is the room someone gets from their own boss.',
+          why: 'Without these agreements, everything goes to the boss, or people just decide whatever they like. With a margin, a project lead knows what he may solve himself. If it goes beyond that, he passes it on. And someone who says yes in a meeting must be allowed to by his own boss.',
         },
       ],
       situation: {
@@ -1368,6 +1383,7 @@ export default {
         {
           id: 'authority',
           title: 'Approval authority',
+          model: { id: 'pm.portfolio.gates.authority', after: 0 },
           teach: [
             'The approval authority sets down who may approve how much. For example: the plant manager up to €50k, site management up to €250k, group management above that. The highest level approves at the main gate; after that the factory steers within tolerances.\n\nWatch for salami slicing: cutting one €400k investment into eight requests of €50k to stay under someone’s limit.',
           ],
@@ -1410,7 +1426,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'At a packaging plant the engineering manager proposes a palletising robot for €320k. Approval authority: plant manager up to €50k, site management team up to €250k, the group board above that. So this goes to the board.\n\nGate check. Must-meet: the safety risk assessment for the robot cell is done, and the project fits the automation theme in the strategy. Should-meet: the robot saves two operators per shift on the end-of-line work, which the controller values at €110k a year after maintenance costs. Payback is 320 ÷ 110 = 2.9 years, within the plant’s hurdle of 3 years.\n\nOne item is open: a floor-load study for the new position. Decision: conditional go. The board approves the €320k; the order is only released once the study is in, by week 12. A review 12 months after start-up compares the actual saving with the €110k.',
+            text: 'At a packaging plant the engineering manager proposes a palletising robot for €320k. Approval authority: plant manager up to €50k, site management team up to €250k, the group board above that. So this goes to the board.\n\nGate check for the robot. Must-meet: the safety risk assessment for the robot cell is done, and the project fits the automation theme in the strategy. Should-meet: the robot saves two operators per shift on the end-of-line work, which the controller values at €110k a year after maintenance costs. Payback is 320 ÷ 110 = 2.9 years, within the plant’s hurdle of 3 years.\n\nOne item is open: a floor-load study for the new position. Decision: conditional go. The board approves the €320k; the order is only released once the study is in, by week 12. A review 12 months after start-up compares the actual saving with the €110k.',
+            split: 'Gate check for the robot',
           },
           ask: ['r3'],
         },
@@ -1418,10 +1435,10 @@ export default {
       said: 'What you hear before a gate: “It’s already ordered, we just need the signature.”',
       recall: [
         {
-          q: 'What does “hold” mean as a gate decision?',
+          q: 'At a fixed moment, a gate, management decides whether a project may continue. About your project it says: “hold”. What does that mean?',
           options: ['The project is good, but there is no money or capacity for it now', 'The team must redo the stage, because important work is missing', 'The project stops, and the remaining budget goes back to finance', 'The project continues, but with a smaller team and less budget'],
           answer: 'The project is good, but there is no money or capacity for it now',
-          why: 'Hold keeps a sound project on the shelf until resources free up; recycle is for missing work.',
+          why: 'Hold means the project waits until there is money or people, and then goes on. There is nothing wrong with your work. If something is missing, you have to redo the stage, and that is called recycle. With kill the project really stops.',
         },
         {
           q: 'A robot cell costs €585k plus €45k to install, and saves €15k a month. What is the simple payback period?',
@@ -1430,31 +1447,32 @@ export default {
           why: 'The investment is €585k + €45k = €630k and the yearly saving 12 × €15k = €180k: 630 ÷ 180 = 3.5 years. 0.3 divides the wrong way round, 3.25 leaves out the installation, and 42 counts the months as years.',
         },
         {
-          q: 'A manager splits a €400k investment into eight requests of €50k, each within their own approval limit. What is this called?',
-          options: ['Rolling wave planning', 'Fast-tracking', 'Salami slicing', 'Capacity allocation'],
-          answer: 'Salami slicing',
-          why: 'Cutting one investment into slices hides it from the level that should decide on it.',
+          lintOk: 'Fast-tracking is a real planning term (tasks partly in parallel) that sounds like getting round a slow approval.',
+          q: 'A manager may approve up to €50,000 himself. He wants a machine of €400,000 and turns it into eight requests of €50,000. What is he doing here?',
+          options: ['Phased investment: management decides again at each step', 'Fast-tracking: doing steps at the same time to save time', 'Salami slicing: cutting the amount so that it is not noticed', 'Managing within tolerance: solving a small deviation himself'],
+          answer: 'Salami slicing: cutting the amount so that it is not noticed',
+          why: 'Management should decide on €400,000, but now sees small amounts or nothing at all. Like salami, one whole is cut into slices. With phased investment, management does know the full amount and decides step by step.',
         },
         {
-          q: 'Why should gatekeepers be the people who own the money and the people?',
+          q: 'At fixed moments a group decides whether a project may go on. Why should it consist of the people who own the money and the staff?',
           options: ['They know the technical details better than anyone', 'Only then does a go actually release the resources', 'The method says the most senior people must attend', 'They are ultimately accountable for the project’s technical quality'],
           answer: 'Only then does a go actually release the resources',
-          why: 'A go from people who can’t commit resources is a decision that nothing follows.',
+          why: 'If a group without a budget says yes, the project leader still has to ask others for money and people. So the project simply stands still after the decision. Technical knowledge is needed too, but an expert can contribute that beforehand.',
         },
       ],
       practice: [
         {
-          q: 'A factory wants to run a new investment through the gates. Which things are knock-out requirements? Select all that apply.',
+          q: 'A factory tests a new investment. With a knock-out requirement the project stops if the answer is no, however good the rest is. Management also does not want to spend money on what does not fit its direction. Which are knock-out requirements here? Select all that apply.',
           kind: 'all',
-          options: ['The project has a short payback', 'The project complies with legislation', 'The project has a high value per year', 'The project fits the strategy', 'Safety is in order'],
-          answers: ['The project complies with legislation', 'The project fits the strategy', 'Safety is in order'],
-          why: 'Knock-out requirements are safety, legislation and strategic fit: if they are not met, the project is out. Payback and value are wish requirements you score.',
+          options: ['The money is earned back quickly', 'It is allowed by law', 'It yields a lot per year', 'It fits the strategy', 'It is safe for people'],
+          answers: ['It is allowed by law', 'It fits the strategy', 'It is safe for people'],
+          why: 'An unsafe or illegal project is not allowed, even if it yields a lot. Management does not want a project outside its direction. You can have more or less of payback and value: you give those points, to compare projects.',
         },
         {
-          q: 'Put the gates of a capex project in the order in which they occur.',
+          q: 'A factory wants to buy a new packaging line. Such a large investment (capex) passes fixed decision points, called gates. There the management decides whether the project may go on. Put them in order.',
           kind: 'order',
           items: ['Idea', 'Feasibility', 'Business case and approval', 'Execution', 'Review after start-up'],
-          why: 'An idea is first tested for feasibility, then comes the business case with approval, then execution, and after start-up you check whether it delivered what was promised.',
+          why: 'Each step costs more than the one before, so you want to be able to stop early. First you see whether it can be done, then whether it brings in enough, and only then do you spend the big money. After start-up you check whether the line does what was promised. Many companies forget that, and then they learn nothing.',
         },
       ],
       situation: {
@@ -1496,9 +1514,9 @@ export default {
       pre: [
         {
           q: 'You have 20 minutes on the management team (MT) agenda. When do you say which decision you need?',
-          options: ['At the end, after the evidence, so the conclusion follows logically', 'When someone asks, so as not to steer', 'In the first minute, before you show the evidence', 'In the middle, once you have shown the core of the evidence'],
+          options: ['At the end, after the evidence, so the conclusion follows logically', 'During the questions, so you first notice what they think', 'In the first minute, before you show the evidence', 'In the middle, once you have shown the core of the evidence'],
           answer: 'In the first minute, before you show the evidence',
-          why: 'Boards listen differently once they know what they are being asked to decide.',
+          why: 'If the MT knows what it is about, it listens with that question in mind and asks better questions. If you save the decision for the end, people guess what you want, and time sometimes runs out before you ask.',
         },
       ],
       parts: [
@@ -1522,6 +1540,7 @@ export default {
         {
           id: 'prewire',
           title: 'Pre-wiring',
+          model: { id: 'pm.portfolio.boardroom.prewire', after: 0 },
           teach: [
             'Pre-wiring: the week before, you walk through the paper one-to-one with the two or three people whose opinion weighs heavily. Nothing in the meeting should surprise them.\n\nMany board decisions are in effect settled before the meeting; the meeting confirms them. If someone is going to obstruct, you want to know now, not in the room. A test of whether you go too far: would you be fine with the whole board knowing who you spoke to?',
           ],
@@ -1560,10 +1579,11 @@ export default {
       said: 'What you hear in projects: “What exactly are you asking us to decide?”',
       recall: [
         {
+          lintOk: 'Opening with method or progress is how many papers really start; the lesson puts the decision needed at the top.',
           q: 'You are writing a paper for the board that may only be one page. What goes at the top?',
           options: ['The background of the project', 'The decision you need', 'Your method and approach', 'A summary of the progress so far'],
           answer: 'The decision you need',
-          why: 'Readers stop after the first paragraph; it must contain the ask.',
+          why: 'A management team member often reads only the first lines. If the decision you need is there, he reads the rest with that question in mind. If you start with the background, he doesn’t know why he is reading it.',
         },
         {
           q: 'A colleague is unhappy: the board started asking questions a few minutes in, and she never finished her slides. What do you advise for next time?',
@@ -1572,16 +1592,16 @@ export default {
           why: 'The board decides in the discussion, so early questions are part of the work. Holding them back or talking faster saves the slides and loses the discussion, and pausing between the same slides still leaves too much talk.',
         },
         {
-          q: 'You walk a board paper past a few board members before it reaches the agenda. Why do you do that?',
-          options: ['So you don’t have to present it in the meeting', 'To collect their signatures, so the paper counts as formally approved', 'So that the paper itself can be shorter and a lot less detailed', 'Decisions are largely made before the meeting; avoid surprises'],
-          answer: 'Decisions are largely made before the meeting; avoid surprises',
-          why: 'Surprised board members defend themselves; prepared ones decide.',
+          q: 'Next week the board decides on your proposal. This week you already discuss it with two board members, each separately. What is the main reason to do that?',
+          options: ['Then they know the content, and the meeting is shorter', 'Then they promise you their vote, and the decision is certain', 'Then the board members notice you take them seriously', 'Then you hear their objections while you can still adapt'],
+          answer: 'Then you hear their objections while you can still adapt',
+          why: 'If a board member hears something unpleasant for the first time in the meeting, he starts defending himself. Beforehand he simply says his objection, and you can still improve your proposal. So you do not ask for his vote, but for an honest conversation. A shorter meeting is a bonus.',
         },
         {
-          q: 'A board member asks: “Is this really the priority right now?” What is the best response?',
-          options: ['Name the hidden comparison: “You’re asking if this beats X. Here’s how.”', 'Repeat the main benefits of your project once more, and say them more firmly', 'Say that the sponsor has already agreed to the proposal', 'Promise to come back next quarter with a fuller analysis'],
-          answer: 'Name the hidden comparison: “You’re asking if this beats X. Here’s how.”',
-          why: 'It answers the real objection instead of the words.',
+          q: 'You ask the board for money for your project. A board member says: “Is this really the priority right now?” You know he would rather have a new ERP system. What do you say?',
+          options: ['“You’re asking if this beats the ERP. Let me put the two side by side.”', '“Yes, this project is the priority. Let me repeat the main benefits.”', '“The sponsor of this project already approved it last week.”', '“Good point. I’ll come back next quarter with more analysis.”'],
+          answer: '“You’re asking if this beats the ERP. Let me put the two side by side.”',
+          why: 'He isn’t asking whether your project is good, but whether it is better than his. If you put the two side by side, he can choose. If you only repeat your advantages, his doubt remains. And more analysis of your project still doesn’t tell him which of the two.',
         },
       ],
       practice: [
@@ -1590,13 +1610,13 @@ export default {
           kind: 'all',
           options: ['The full project history in chronological order', 'At the top, the decision you need', 'Two or three options with cost, benefit and risk', 'The details of execution, down to the test plan', 'What happens if they do not decide'],
           answers: ['At the top, the decision you need', 'Two or three options with cost, benefit and risk', 'What happens if they do not decide'],
-          why: 'A board paper opens with the decision and gives options, your recommendation and the consequences of not deciding. History and execution details belong in an appendix.',
+          why: 'The board has to choose, so it wants to know about what, from which options and what happens if it waits. That fits on one A4. If you start with the history, time is up before they know what you are asking. Anyone who does want to see the test plan finds it in an appendix.',
         },
         {
-          q: 'You need to get a decision out of the MT next week. Put the steps in a sensible order.',
+          q: 'Next week the MT has to decide on your proposal. Put the steps in a sensible order.',
           kind: 'order',
-          items: ['Walk through the paper one-to-one with the people whose opinion weighs heavily', 'Open the meeting with the decision you need and your recommendation', 'Let a difficult question finish and repeat the core', 'Answer in one sentence and then give the evidence'],
-          why: 'First pre-wire, then open with the decision, and with a difficult question first listen and repeat the core before you answer and give evidence.',
+          items: ['Discuss your paper beforehand with the people who have much influence', 'Open the meeting with the decision you need', 'Let someone with a difficult question finish and repeat their point', 'Answer that in one sentence and then give your evidence'],
+          why: 'By talking beforehand you already know the objections. If you open with the decision, the group knows what it is about. If a difficult question comes, listen first: otherwise you answer something that was not asked.',
         },
       ],
       situation: {
@@ -1636,10 +1656,10 @@ export default {
       title: 'Independent assurance and the PMO',
       pre: [
         {
-          q: 'A €6M ERP programme has reported green for nine months. Who is best placed to tell the board whether that green is real?',
-          options: ['The programme manager, who knows the details of the programme best', 'The ERP supplier, whose consultants are on site daily', 'Someone independent of the programme, such as a reviewer', 'The finance department, which checks the programme’s invoices'],
-          answer: 'Someone independent of the programme, such as a reviewer',
-          why: 'Those who run and report on the work have a stake in the outcome; an independent view tests whether the green holds.',
+          q: 'An ERP programme (new business software) has reported green for nine months. On the shop floor the director hears other stories. Next month a decision about the start is due. Who should look at the status now?',
+          options: ['The project office, which puts the monthly reports together', 'The supplier, who has introduced the system thirty times', 'A manager from a sister company, who does not know the programme', 'The finance department, which pays the programme’s invoices'],
+          answer: 'A manager from a sister company, who does not know the programme',
+          why: 'This manager has no stake in green and so dares to bring bad news too. The supplier has the most experience, but a red status costs them money. The project office would be judging its own report. Finance sees the invoices, not whether the system works. Do ask the supplier to explain what the reviewer finds.',
         },
       ],
       parts: [
@@ -1704,24 +1724,24 @@ export default {
       said: 'What you hear before go-live: “It’s green. The data will be fine by cutover.”',
       recall: [
         {
-          q: 'In the Three Lines Model, where does a PMO that checks and challenges project reports usually sit?',
+          q: 'The Three Lines Model divides tasks into three lines. The first does the work, the third checks independently of management. A project office (PMO) falls under management, checks reports and asks critical questions. Where does it belong?',
           hint: 'Ask how close this PMO stands to the work it comments on.',
-          options: ['First line, because it runs the projects itself', 'Third line, because it reports to the board directly', 'Outside the model, because it is a temporary unit', 'Second line, supporting and challenging management'],
-          answer: 'Second line, supporting and challenging management',
-          why: 'Support and challenge is the second line; independent assurance is internal audit’s role.',
+          options: ['In the first line, because it works with projects daily', 'In the third line, because it asks critical questions', 'Outside the model, because it is not a fixed department', 'In the second line, because it helps and looks on critically'],
+          answer: 'In the second line, because it helps and looks on critically',
+          why: 'The PMO does not do the project work itself, so it is not the first line. Nor is it independent of management, so it is not the third: that is internal audit. The second line sits in between and helps the first by looking on.',
         },
         {
-          q: 'What is the main purpose of a gateway review or health check?',
-          hint: 'For each option, ask whether the project team could just as well do it itself.',
-          options: ['To replace the steering group for one important meeting', 'To give decision makers an independent view before a key decision', 'To audit the supplier’s invoices and hours against the signed contract', 'To prepare the programme’s monthly progress report'],
-          answer: 'To give decision makers an independent view before a key decision',
-          why: 'It tests readiness and confidence from outside, at the moment it matters.',
+          q: 'A large programme faces an important decision. Management first has someone from outside look at it. Such a check is called a gateway review or health check. What does management want to achieve with it?',
+          hint: 'Look at the moment: why just before a decision?',
+          options: ['Hear how well the programme manager does the job', 'Get an honest picture before it decides', 'Have the programme’s invoices checked', 'Get a progress report for this month'],
+          answer: 'Get an honest picture before it decides',
+          why: 'People who work on the programme often see it too brightly. Someone from outside can say that it is not ready yet, while there is still something to choose. It is not a rating of the programme manager: he would then start hiding problems.',
         },
         {
-          q: 'Why is a programme manager’s own green status not enough assurance?',
-          options: ['Whoever does the work and reports on it has a stake in the outcome', 'Programme managers are not allowed to report on status themselves', 'Programme managers do not know the details well enough to judge the programme', 'The board wants the status in a fixed format from the finance team'],
-          answer: 'Whoever does the work and reports on it has a stake in the outcome',
-          why: 'Independence is the point: the reporter should not be the only judge.',
+          q: 'A programme manager has reported for three months that everything is green. Still, the board has someone from outside the programme take a look. Why is that wise?',
+          options: ['Whoever judges their own work has a stake in good news', 'A programme manager may not report on status himself', 'Three months of green proves that he is hiding problems', 'Someone from outside knows the content better than he does'],
+          answer: 'Whoever judges their own work has a stake in good news',
+          why: 'If he says it is going badly, he gets awkward questions, so he hopes a little longer that it will be fine. That is human and not bad intent. So green proves nothing, good or bad. That is why someone with nothing to gain also looks, even if they know the content less well. He can simply keep reporting.',
         },
         {
           q: 'A data-migration test checks 8,000 customer records and 1,100 of them fail. The go-live criterion is at most 3% failing. How many records, at minimum, must be fixed?',
@@ -1739,10 +1759,10 @@ export default {
           why: 'Assurance must come from someone with no stake in the result: a reviewer from outside or internal audit. The programme manager, the programme office and the sponsor are in or close to the programme itself.',
         },
         {
-          q: 'A director asks you about the Three Lines Model. Match each line to its role.',
+          q: 'The Three Lines Model divides who watches the risks in a company. The higher the number of the line, the further it is from the daily work. Match each line to its role.',
           kind: 'match',
           pairs: [['First line', 'Runs the work and owns the risks'], ['Second line', 'Supports and challenges, like risk, quality and finance'], ['Third line', 'Internal audit, which gives independent assurance']],
-          why: 'The first line does the work, the second line supports and challenges, and only the third line, internal audit, is independent of management.',
+          why: 'The person who runs a machine is the first to watch the risks. A quality department helps and asks questions, but falls under the same management. Internal audit is independent of that, so it can also say that management does something wrong.',
         },
       ],
       situation: {
@@ -1784,10 +1804,10 @@ export default {
       title: 'From output to benefit',
       pre: [
         {
-          q: 'When are most project benefits lost?',
-          options: ['During the design, when the scope is adjusted', 'In the year after the project closes', 'During the pilot, when the first setbacks appear', 'When the business case (costs and benefits on paper) is written'],
-          answer: 'In the year after the project closes',
-          why: 'The team leaves, attention moves, and the old way creeps back while nobody watches the number.',
+          q: 'A project brings better planning and overtime drops by a fifth. A year after the project closed, overtime is almost as high as it used to be. What is the most likely cause?',
+          options: ['During the design the project’s scope was changed too much', 'Once the team was gone, nobody followed the figure any more', 'The pilot was too small to prove the benefits', 'The gain had been estimated too high on paper beforehand'],
+          answer: 'Once the team was gone, nobody followed the figure any more',
+          why: 'The drop was real, so the design, the trial and the sums were not the problem. But once the team was gone, nobody asked about it any more and people went back to what they were used to. So agree before the project closes who keeps watching, and when you measure again.',
         },
       ],
       parts: [
@@ -1842,7 +1862,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'A changeover project at a manufacturer closed in March. Average changeover went from 90 to 45 minutes; the business case promised €300k a year. In September the CFO (chief financial officer) asks where the €300k is. You find two things: changeovers have crept back to 70 minutes, and the freed capacity was never used, because sales did not add volume and the weekend shift kept running.\n\nWhat you do: separate the two problems. The outcome slipped: that is for the operations manager, who restores the standard with a short audit and a monthly review. And even at 45 minutes there was no benefit, because freed capacity is only money when someone turns it into money. You put the choice to the MT: cut the weekend shift, or sell more volume, each with a number. Then you name one benefit owner, agree the measure with the controller, and book the €300k only once that decision is made. You tell the CFO this directly, without defending the old business case.',
+            text: 'A changeover project at a manufacturer closed in March. Average changeover went from 90 to 45 minutes; the business case promised €300k a year. In September the CFO (chief financial officer) asks where the €300k is. You find two things: changeovers have crept back to 70 minutes, and the freed capacity was never used, because sales added no volume and the weekend shift kept running.\n\nSeparate the two problems: changeovers crept back from 45 to 70 minutes and the freed capacity was never used. The outcome slipped: the operations manager restores the standard with a short audit and a monthly review. And even at 45 minutes there was no benefit, because freed capacity is only money when someone turns it into money. Put the choice to the MT: cut the weekend shift or sell more volume, each with a number. Name one benefit owner, agree the measure with the controller and book the €300k only after that decision. Tell the CFO this directly, without defending the old business case.',
+            split: 'Separate the two',
           },
           ask: ['r3', 'c1'],
         },
@@ -1850,10 +1871,11 @@ export default {
       said: 'What you hear in projects: “The project is closed. So who is watching the number now?”',
       recall: [
         {
-          q: 'Who should own the benefit of a project?',
-          options: ['The project lead who delivered the change', 'The consultant who designed the solution', 'The line manager whose KPI or budget carries it', 'The finance department that books the result monthly'],
-          answer: 'The line manager whose KPI or budget carries it',
-          why: 'The benefit happens in the line after the project ends, so the line must own it.',
+          lintOk: 'Seeing the consultant who designed it as owner is a real mistake, especially for a consultant; the lesson puts it in the line.',
+          q: 'A new planning tool should give a factory less overtime. In a month the project is finished. Who can best make sure after that that the overtime really falls?',
+          options: ['The project leader, because he knows the tool and the plan', 'The planner, because he works with it every day', 'The production manager, because he pays for the overtime', 'The finance department, because it sees the costs per month'],
+          answer: 'The production manager, because he pays for the overtime',
+          why: 'He notices it in his own budget and can divide the work differently. The project leader is gone in a month. The planner uses the tool, but does not decide on overtime. Finance can count the money, but change nothing about the work. Such a person is called the benefit owner.',
         },
         {
           q: 'A readiness check brings wasted crew-days down from 130 to 80 a month. A crew-day costs €650. What is the yearly benefit?',
@@ -1862,31 +1884,31 @@ export default {
           why: 'The check saves 50 crew-days a month: 50 × €650 × 12 = €390k. €32.5k is one month, €624k counts the 80 days that are still wasted, and €1,014k counts the old 130.',
         },
         {
-          q: '“The new planning tool is live.” What is this?',
-          options: ['An outcome', 'A benefit', 'A baseline', 'An output'],
-          answer: 'An output',
-          why: 'It is something the project delivered; it says nothing yet about performance or money.',
+          q: 'A project reports: “The new planning tool is live.” What does the company have at that moment?',
+          options: ['An outcome: the work goes noticeably better than before', 'Benefits: the company gains money or time from it', 'A baseline: you know how things went before the start', 'An output: something has been delivered that you can use'],
+          answer: 'An output: something has been delivered that you can use',
+          why: 'The tool is there, but perhaps nobody uses it yet. Something changes once planners work with it, such as fewer late orders: that is the outcome. What that saves in money or time are the benefits. So do not celebrate going live as the final result.',
         },
         {
-          q: 'Cancellations fell while another change also happened. How do you report it?',
-          options: ['An estimated share with the reasoning, such as 60–70%', 'Claim the whole drop, since the project caused most of it', 'Claim nothing, to be on the safe side', 'Let finance decide what to say about the result'],
-          answer: 'An estimated share with the reasoning, such as 60–70%',
-          why: 'A defended range is credible; a full claim gets picked apart.',
+          q: 'Your project makes sure jobs are checked better beforehand. The number of cancelled jobs halves, but the weather was also much better in those months. How do you report that to management?',
+          options: ['“Some 60 to 70% of the drop is down to us, and this is why.”', '“Our project has halved the number of cancelled jobs.”', '“Because of the weather we can’t say anything about our project.”', '“Finance may decide what we say about the project.”'],
+          answer: '“Some 60 to 70% of the drop is down to us, and this is why.”',
+          why: 'You show that you are honest about the weather, and still say what the project did. If you claim the whole drop, someone will see through it and nobody believes your next number. If you claim nothing, the project seems useless.',
         },
       ],
       practice: [
         {
-          q: 'A project for a new planning tool starts next month. What belongs to be fixed before the start? Select all that apply.',
+          q: 'Next month a project starts for a new planning tool, which should save overtime. What do you fix now, so you can see later whether it worked? Select all that apply.',
           kind: 'all',
-          options: ['A bonus for the project lead if the project finishes on time', 'A benefit owner whose budget or KPI carries the benefit', 'The final figure of the benefits, which becomes known after go-live', 'The baseline, with how you measure the starting value', 'A check-in after 3 and after 6 months'],
-          answers: ['A benefit owner whose budget or KPI carries the benefit', 'The baseline, with how you measure the starting value', 'A check-in after 3 and after 6 months'],
-          why: 'Benefit owner, baseline and follow-up moments are fixed in advance. The project lead’s bonus says nothing about benefits, and the final figure can only be measured after go-live.',
+          options: ['A bonus for the project leader if he finishes on time', 'Which manager makes sure that the overtime really falls', 'How much overtime the tool has saved in the end', 'How much overtime there is now, and how you measure it', 'That you will check after 3 and after 6 months how it stands'],
+          answers: ['Which manager makes sure that the overtime really falls', 'How much overtime there is now, and how you measure it', 'That you will check after 3 and after 6 months how it stands'],
+          why: 'If you don’t measure now how much overtime there is, you have nothing to compare later. Without a manager who watches it, people stop using the tool. How much was really saved, you only know later. And a bonus for finishing on time says nothing about less overtime.',
         },
         {
           q: 'A manager sums up what a readiness check delivers. Match each example to the right term.',
           kind: 'match',
           pairs: [['The readiness check goes live', 'Output'], ['Cancellations drop from 14% to 8%', 'Outcome'], ['800 fewer wasted crew-days a year, worth €400k', 'Benefit'], ['The number of cancellations per month before the start', 'Baseline']],
-          why: 'Going live is what the project delivers, the drop in cancellations is the change in performance, the crew-days in money are the benefit, and the figure beforehand is the baseline.',
+          why: 'That the check exists doesn’t bring in anything yet. First there have to be fewer cancellations, and only then do you have crew days left that are worth money. If you don’t know how many cancellations there were before, you can’t show that the check made the difference.',
         },
       ],
       situation: {
@@ -1930,7 +1952,7 @@ export default {
           q: 'An ERP system with a planning module goes live. Why does that alone not cut stock?',
           options: ['Because ERP systems affect stock after two years at the earliest', 'Because finance books the gain after a full year', 'Because stock depends on suppliers, not on the plant', 'Because planners must also change how they plan and order'],
           answer: 'Because planners must also change how they plan and order',
-          why: 'A system is an enabler; the benefit only appears when people work differently with it.',
+          why: 'The system works out how much is needed, but a planner who doesn’t trust it still orders too much to be safe. Then the warehouse stays full. So take time to help the planners with the new way of working, and not just with the buttons.',
         },
       ],
       parts: [
@@ -1938,7 +1960,7 @@ export default {
           id: 'read',
           title: 'What a benefits map is',
           teach: [
-            'A benefits map shows how what a programme delivers leads to its goals. John Ward and Elizabeth Daniel of Cranfield call it a benefits dependency network.\n\nRead it from right to left: goals (why), benefits (measurable gain), business changes (new ways of working) and enablers (what the projects deliver, such as a system module or a training).',
+            'A benefits map shows how what a programme delivers leads to its goals. Joe Peppard, John Ward and Elizabeth Daniel, three researchers of IT projects, call it a benefits dependency network.\n\nRead it from right to left: goals (why), benefits (measurable gain), business changes (new ways of working) and enablers (what the projects deliver, such as a system module or a training).',
           ],
           why: [
             'A system on its own changes nothing. Only when people work differently does a benefit arise, so between what you build and what you want to achieve there is always a change in behaviour.',
@@ -1982,6 +2004,7 @@ export default {
         {
           id: 'phases',
           title: 'Interim and end benefits',
+          model: { id: 'pm.portfolio.benefitsmap.phases', after: 1 },
           teach: [
             'Tell interim benefits, which show early (more orders planned on time), from end benefits, which come later (lower stock, better delivery reliability). Follow the interim benefits to learn early whether the chain works.\n\nA drop in stock from €3.0 to €2.5 million is €0.5 million of cash, one-off. If the controller puts the cost of holding stock at 10% a year, the factory also saves 10% × €0.5 million = €50k a year.',
             'Where experts disagree: maps can grow into wall-sized posters that nobody reads. Many practitioners keep them to one A4, with three to five end benefits.\n\nA sharp question for each benefit: “Which business change does this depend on, and who has to make it?”',
@@ -1996,7 +2019,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'An ERP programme at a metal parts plant has the objective “free up more than €1M of cash”. Merijn builds the map with the supply chain manager, from right to left.\n\nEnd benefits: stock from €6.0M to €4.8M, and on-time delivery from 82% to 92%. Business changes: planners plan weekly on the system’s material proposals, the warehouse counts a part of the stock every day (cycle counting) instead of once a year, and buyers order on system proposals. Enablers: the planning module, a cleaned item master, training and a new planning procedure. Dis-benefits: buyers lose some freedom, and operators scan every pallet.\n\nThe working: the stock drop is €1.2M of cash, once. The controller puts the yearly cost of holding stock at 15% of its value, so the plant also saves 0.15 × €1.2M = €180k a year. The supply chain manager owns both end benefits.',
+            text: 'An ERP programme at a metal parts plant has the objective “free up more than €1M of cash”. Merijn builds the map with the supply chain manager, from right to left.\n\nEnd benefits: stock from €6.0M to €4.8M, and on-time delivery from 82% to 92%. Business changes: planners plan weekly on the system’s material proposals, the warehouse counts a part of the stock every day (cycle counting) instead of once a year, and buyers order on system proposals. Enablers: the planning module, a cleaned item master, training and a new planning procedure. Dis-benefits: buyers lose some freedom, and operators scan every pallet.\n\nThe working: the stock drop from €6.0M to €4.8M is €1.2M of cash, once. The controller puts the yearly cost of holding stock at 15% of its value, so the plant also saves 0.15 × €1.2M = €180k a year. The supply chain manager owns both end benefits.',
+            split: 'The working',
           },
           ask: ['r1'],
         },
@@ -2004,10 +2028,10 @@ export default {
       said: 'What you hear in IT-led programmes: “The benefit is real-time data.”',
       recall: [
         {
-          q: 'In a benefits map, what is a business change?',
+          q: 'A benefits map is a diagram of how projects lead to benefits. What on it is a business change?',
           options: ['A deliverable from a project, such as a new system module', 'A new way of working people must adopt for the benefit to appear', 'A measurable gain for the organisation, such as lower stock', 'A formal change request that alters the scope of one of the projects'],
           answer: 'A new way of working people must adopt for the benefit to appear',
-          why: 'Business changes sit between enablers and benefits: people working differently.',
+          why: 'A new system does nothing if everyone keeps working in the old way. That is why the map shows, between project and benefit, what people have to do differently, such as ordering what the system says. If you forget that step, you end up with a system and no saving.',
         },
         {
           q: 'Stock falls from €8.5M to €7.1M. The controller puts the yearly cost of holding stock at 20% of its value. What is the yearly saving in holding costs?',
@@ -2016,29 +2040,29 @@ export default {
           why: 'The drop is €1.4M and 20% of that is €280k a year. €1,400k is the one-off cash, €1,420k is the holding cost of the stock that remains, and €1,700k that of the old stock.',
         },
         {
-          q: 'You find an enabler on the map with no line to any benefit. What does that suggest?',
-          options: ['It is the most important enabler, because the other enablers rely on it', 'It needs a bigger budget so that it can reach a benefit later', 'It may be a candidate to cut, or a link is missing', 'It should be moved to the objectives column of the map'],
-          answer: 'It may be a candidate to cut, or a link is missing',
-          why: 'Every enabler should feed a benefit through a business change; if not, ask why it is there.',
+          q: 'You draw a diagram with what the projects deliver on the left and what the company gains on the right. Lines connect the two. One new software package has no line to the right. What does that suggest?',
+          options: ['The package matters most, because the rest leans on it', 'The package needs more budget in order to deliver something', 'The package may not be needed, or you forgot something', 'The package is a goal itself and so belongs on the right'],
+          answer: 'The package may not be needed, or you forgot something',
+          why: 'You are spending money on something nobody can say the use of. Perhaps you forgot a line, and otherwise it can go. Extra budget does not solve that. So first ask who will use the software and what will then go better.',
         },
         {
-          q: 'What is a dis-benefit?',
-          hint: 'Take the word dis-benefit apart, and check each option against both halves.',
-          options: ['A negative effect of the change that someone feels', 'A benefit that turned out smaller than planned', 'A cost line of the project in the business case', 'A benefit claimed by two projects at the same time'],
-          answer: 'A negative effect of the change that someone feels',
-          why: 'Dis-benefits are real consequences for people; owning them early reduces resistance.',
+          q: 'A change can also have a downside for some people. That is called a dis-benefit. A factory introduces a new planning system. Which example fits?',
+          hint: 'Look for the example in which someone loses something, even if the project succeeds.',
+          options: ['Planners may no longer organise their work in their own way', 'The factory’s stock falls by 5%, while 10% was promised', 'The new system costs the factory €80,000 to introduce', 'Two projects count the same saving on stock'],
+          answer: 'Planners may no longer organise their work in their own way',
+          why: 'For the planners this is a real loss, even if the project succeeds. If you say so honestly and someone arranges something for them, they resist less. The other examples are about money or counting, and not about what someone loses because of the change.',
         },
       ],
       practice: [
         {
-          q: 'You are making the benefits map for a programme. What belongs on it? Select all that apply.',
+          q: 'You draw a benefits map: a diagram that shows how projects lead to the goal, and what people will notice along the way. What belongs on it? Select all that apply.',
           kind: 'all',
-          options: ['The detailed planning of the projects', 'The business changes between enablers and benefits', 'The budget of the projects per quarter', 'The dis-benefits, with an owner'],
-          answers: ['The business changes between enablers and benefits', 'The dis-benefits, with an owner'],
-          why: 'A benefits map shows how enablers lead through business changes to benefits and goals, and includes the dis-benefits. Day planning and quarterly budget belong in the projects’ plan.',
+          options: ['The planning of the project, worked out per week', 'What people will do differently once a project is finished', 'The costs of a project, next to what it yields', 'Which downsides people get, and who looks after them'],
+          answers: ['What people will do differently once a project is finished', 'Which downsides people get, and who looks after them'],
+          why: 'A new system yields something once people work with it differently, so that step must not be missing. The downsides belong on it because otherwise people start to resist. The planning is already in the project plan, and the costs are in the business case.',
         },
         {
-          q: 'Put the steps for building a benefits map in the right order.',
+          q: 'You and your team build a benefits map, the diagram that links projects to the goal. You work backwards. Put the steps in order.',
           kind: 'order',
           items: ['The goal', 'The benefits that show you are there', 'The business changes needed for them', 'The enablers that make that possible'],
           why: 'You build it backwards: first the goal, then which benefit shows it, which change that benefit needs, and only then which enablers are needed for it.',
@@ -2081,10 +2105,10 @@ export default {
       title: 'Tracking benefits across the portfolio',
       pre: [
         {
-          q: 'Three projects at one plant each claim the same €200k saving in overtime. What is the most likely problem?',
-          options: ['Double counting: the same saving is claimed more than once', 'The saving is too small to be worth tracking', 'The projects should have been merged into one project', 'Overtime cannot be measured reliably enough in a plant like this'],
-          answer: 'Double counting: the same saving is claimed more than once',
-          why: 'Several projects working on the same cost line tend to claim the same euro.',
+          q: 'Three projects at one plant each report a saving of €200k in overtime. Management counts on €600k. In the books, overtime is €200k lower than last year. What is most likely?',
+          options: ['The three projects count the same overtime', 'The saving is there, but has not been booked yet', 'Two of the three projects made up their saving', 'The overtime is measured too roughly in the books'],
+          answer: 'The three projects count the same overtime',
+          why: 'The overtime can only fall once. Each team sees the same drop of €200k and calls it its own work. So it looks like €600k, without anyone making anything up. That is called double counting. So agree which project may count which part.',
         },
       ],
       parts: [
@@ -2156,36 +2180,36 @@ export default {
         },
         {
           q: 'After go-live of an ERP planning module you want to see early whether the benefits are coming. Which indicator is a leading one?',
-          options: ['The total stock value at the end of the financial year', 'On-time delivery to customers over the full year', 'The fall in total stock holding cost over the year', 'The share of orders planned in the system each week'],
+          options: ['The stock value at the end of each month', 'On-time delivery to customers, measured every week', 'The fall in stock holding cost per quarter', 'The share of orders planned in the system each week'],
           answer: 'The share of orders planned in the system each week',
-          why: 'It moves early and shows whether the business change happens; the others are end results.',
+          why: 'If people still plan their orders outside the system, you see that in week one. Stock and delivery only change months later, even if you measure them every week. Then you are too late to steer.',
         },
         {
-          q: 'All projects together claim €2M in savings; the cost lines in the P&L moved €0.8M. What do you check first?',
-          options: ['Whether the P&L is wrong, since the projects measured carefully', 'Whether savings were double counted or never turned into money', 'Whether the projects simply need more time to deliver the rest', 'Whether the controller used the right exchange rates this year'],
-          answer: 'Whether savings were double counted or never turned into money',
-          why: 'The gap between claims and the P&L usually comes from overlap and from freed capacity that was not used.',
+          q: 'Your projects say they save €2 million together. In the profit and loss account (P&L), costs fell by only €0.8 million. What do you check first?',
+          options: ['Whether the accounts are right, as the projects measured well', 'Whether savings were counted twice, or never turned into money', 'Whether the projects simply need a bit more time for the rest', 'Whether the controller used the right exchange rates this year'],
+          answer: 'Whether savings were counted twice, or never turned into money',
+          why: 'Often two projects claim the same saving. Or a job takes fewer hours, but the people are still on the payroll, and then no money has been saved. Look at that first, before you say the accounts are wrong or that it will still come.',
         },
         {
-          q: 'How do you prevent double counting when two projects work on the same presses?',
-          options: ['Let the larger of the two projects claim the whole saving', 'Report both claims and let the board decide afterwards', 'Agree before the start who owns the benefit, or a split key', 'Count the project that happened to finish first'],
-          answer: 'Agree before the start who owns the benefit, or a split key',
-          why: 'Deciding the home of a benefit in advance avoids arguments and inflated totals afterwards.',
+          q: 'Two projects improve the same presses. Soon each project will put the whole saving to its own name, and the company counts it twice. How do you prevent that?',
+          options: ['Let the larger of the two projects claim the whole saving', 'Report both claims and let the board decide afterwards', 'Agree beforehand who counts the saving, or how to divide it', 'Count the project that happened to finish first'],
+          answer: 'Agree beforehand who counts the saving, or how to divide it',
+          why: 'Beforehand there is nothing to divide yet, so nobody argues about it. Afterwards each project wants the saving. Giving it all to the biggest or fastest project sounds simple, but then it is not clear who really looks after it.',
         },
       ],
       practice: [
         {
-          q: 'You set up a benefits register for a factory portfolio. What fits? Select all that apply.',
+          q: 'Ten projects together promise €3 million in savings. You keep a list of whether that money really comes in. What belongs to a list you can trust? Select all that apply.',
           kind: 'all',
-          options: ['Adding the claims of the projects together without a check', 'One home per benefit in the register', 'Testing the sum of the claims against the P&L', 'Tracking against the ramp-up instead of the full amount', 'Having the controller sign off the definitions'],
-          answers: ['One home per benefit in the register', 'Testing the sum of the claims against the P&L', 'Tracking against the ramp-up instead of the full amount', 'Having the controller sign off the definitions'],
-          why: 'A reliable register gives each benefit one home, has the controller sign the definitions, tracks the ramp-up and tests the sum against the P&L. Adding up unchecked leads to double counting.',
+          options: ['Adding up the promises of the projects and reporting that total', 'Entering a saving once, with one owner', 'Comparing the total with the figures in the accounts', 'Checking per quarter how much should have come in by then', 'Having the controller approve what counts as a saving'],
+          answers: ['Entering a saving once, with one owner', 'Comparing the total with the figures in the accounts', 'Checking per quarter how much should have come in by then', 'Having the controller approve what counts as a saving'],
+          why: 'This way you do not count a saving twice, and do not expect the full amount too soon. The controller makes sure there is one way of counting, and in the accounts you see whether the money is there. If you just add up promises, the total is rarely right.',
         },
         {
-          q: 'Match each term from following up benefits to what it means.',
+          q: 'You track for your projects whether the promised benefits really arrive. Which example goes with which term?',
           kind: 'match',
           pairs: [['Several projects claim the same euro', 'Double counting'], ['Benefits build up: a quarter of the full amount in the first quarter', 'Ramp-up'], ['The share of orders planned in the system', 'Leading indicator'], ['Delivery reliability over the whole year', 'Lagging indicator']],
-          why: 'Claiming the same euro twice is double counting, growing benefits are tracked against the ramp-up, what moves first is leading, and what shows the end result is lagging.',
+          why: 'You want to know early whether the money will come. If people plan in the new system, better delivery usually follows later. Don’t expect the full amount in the first quarter yet. And if you count the same euro in three projects, it looks like more than there really is.',
         },
       ],
       situation: {
@@ -2225,16 +2249,18 @@ export default {
       title: 'Realistic business cases',
       pre: [
         {
-          q: 'Flyvbjerg and Gardner looked at about 16,000 projects. Roughly what share came in on budget, on time and with the promised benefits?',
-          options: ['About a third', 'About 0.5%', 'About half', 'About 10%'],
-          answer: 'About 0.5%',
-          why: 'In their database about 8.5% met budget and time, and about 0.5% met budget, time and benefits.',
+          lintOk: 'De opties zijn gesproken antwoorden aan de sponsor; “het” is het project uit de vraag',
+          q: 'Your project is finished, within budget and time. The sponsor says: “Then it is a success.” From research you know this figure: of every 17 projects that manage this, just one also delivers what was promised. What do you answer?',
+          options: ['“True. Let us write down how we managed to do that.”', '“We will know that once we have measured the savings.”', '“True, if the users are satisfied when we start.”', '“We will know that once the steering group has approved it.”'],
+          answer: '“We will know that once we have measured the savings.”',
+          why: 'Finishing on time is not the same as getting something out of it. So keep measuring after delivery, and agree who does that. Satisfied users are a good sign, but that does not bring in the savings yet. The figures come from Flyvbjerg’s database: 8.5% meets budget and time, 0.5% the benefits as well.',
         },
       ],
       parts: [
         {
           id: 'iron',
           title: 'The iron law',
+          model: { id: 'pm.portfolio.realism.iron', after: 0 },
           teach: [
             'Business cases for big investments often promise more than they deliver. The database of Bent Flyvbjerg (How Big Things Get Done, 2023, with Dan Gardner) counts some 16,000 projects: roughly 8.5% stayed within budget and schedule, and about 0.5% within budget, schedule and benefits. He calls this the iron law: over budget, over time, under benefits, again and again.',
             'There are two explanations. Optimism bias: people sincerely expect things to go better than they do. Strategic misrepresentation: deliberately rosy figures, to win approval when departments compete for the same capex. The remedies differ: better methods against the first, incentives and accountability against the second.',
@@ -2293,16 +2319,16 @@ export default {
       said: 'What you hear at capex committees: “This one is different. We’ve thought it through really carefully.”',
       recall: [
         {
-          q: 'A manager inflates the benefits on purpose to win capex against other departments. What is this called?',
-          options: ['Strategic misrepresentation', 'Optimism bias', 'Anchoring on last year’s figures', 'Sunk-cost thinking'],
-          answer: 'Strategic misrepresentation',
-          why: 'Deliberate inflation to win approval; optimism bias is the honest version.',
+          q: 'A manager asks for money for a project and promises €2 million profit. He tells a colleague: “It will be more like €1 million, but then another department gets the money.” What is going on here?',
+          options: ['Strategic misrepresentation: he exaggerates on purpose', 'Optimism bias: he himself believes it will go that well', 'Anchoring: he holds on too much to an earlier number', 'Sunk-cost thinking: he goes on because money is already in it'],
+          answer: 'Strategic misrepresentation: he exaggerates on purpose',
+          why: 'He knows the real amount and still names a higher one. That is called strategic misrepresentation. With optimism someone still believes his own number. The difference matters: optimism improves with experience from other projects, but here someone has to ask for proof.',
         },
         {
-          q: 'You are estimating the duration of a new capex project. What does reference class forecasting then ask you to look at?',
-          options: ['The detailed plan of this project, task by task', 'The judgement of the most experienced engineer on site', 'How a group of similar past projects actually turned out', 'The reference customers the supplier puts forward'],
-          answer: 'How a group of similar past projects actually turned out',
-          why: 'It replaces the inside view of this project with the track record of similar ones.',
+          q: 'You must estimate today how long a new project will take. You can look closely at one thing. What gives the most honest estimate?',
+          options: ['The plan of this project, worked out task by task', 'The judgement of the engineer with the most experience', 'The real duration of projects that resemble this one', 'The projects of customers that the supplier mentions'],
+          answer: 'The real duration of projects that resemble this one',
+          why: 'The setbacks are already in the real duration, and you forget those in your own plan, however precise. This is called reference class forecasting. Researcher Daniel Kahneman and his team expected a draft textbook in 18 to 30 months. It took some 8 years.',
         },
         {
           q: 'A case promises €640k a year from packing automation. Your last comparable projects promised €2.0M between them and delivered €1.5M. Which yearly benefit should the case use?',
@@ -2311,26 +2337,26 @@ export default {
           why: 'The earlier projects delivered 1.5 ÷ 2.0 = 75%, and 75% of €640k is €480k. €640k keeps the promise, €160k is the part that fell short, and €853k divides by 75% instead of multiplying.',
         },
         {
-          q: 'Why hold a post-investment review 12–18 months after start-up?',
+          q: 'After a year a new machine saves just half of what was promised. Technically it runs well, and the project is closed. Now another hall requests a similar machine. What do you do with this result?',
           hint: 'Ask what is known after a year that was not known at approval.',
-          options: ['To decide on the bonus of the project manager', 'To assess the supplier for the next tender', 'To restart the project if the benefits come in too low', 'To compare actual with promised and feed future cases'],
-          answer: 'To compare actual with promised and feed future cases',
-          why: 'It builds the reference class that makes the next business cases more realistic.',
+          options: ['Ask the project leader why they promised too much', 'Reopen the old project until the savings do come in', 'Turn down the new request, because the last one disappointed', 'Recalculate the new request with the savings of today'],
+          answer: 'Recalculate the new request with the savings of today',
+          why: 'Even with lower savings the second machine may be worthwhile, and you see that when you do the sums. Turning it down can be the outcome, but not the start. If you hold the gap against people, they will make the next figures look better. Such a look back is called a post-investment review.',
         },
       ],
       practice: [
         {
-          q: 'You test a business case for a new line at the gate. What is a good approach? Select all that apply.',
+          q: 'A manager asks for money for a new production line and promises a high saving. You check whether that amount is right before management decides. What do you do? Select all that apply.',
           kind: 'all',
-          options: ['Approve the case because the manager believes in it', 'Ask who wrote the case and who gains from approval', 'Skip the reference class because this project is unique', 'Ask what happens if the benefit comes out 30% lower', 'Have a benefit owner sign'],
-          answers: ['Ask who wrote the case and who gains from approval', 'Ask what happens if the benefit comes out 30% lower', 'Have a benefit owner sign'],
-          why: 'A good test looks at who gains from approval, tests how sensitive the benefit is and requires a benefit owner. The manager’s belief and “this project is unique” are exactly why cases get too rosy.',
+          options: ['Approve it if the manager really believes in it', 'Ask who worked out the amount and who gains from it', 'Skip earlier projects, because this line is unique', 'Work out whether it still holds if the saving is 30% lower', 'Have someone sign who makes sure the saving comes in'],
+          answers: ['Ask who worked out the amount and who gains from it', 'Work out whether it still holds if the saving is 30% lower', 'Have someone sign who makes sure the saving comes in'],
+          why: 'You look for who gains from a rosy figure, and what is left after a setback. Someone who signs for the saving is less quick to promise too much. That the manager believes in it or finds the project unique is no proof: almost everyone thinks so of their own plan.',
         },
         {
-          q: 'Put the steps of a correction with the outside view in the right order.',
+          q: 'You want to correct the promise in a new business case with experience from outside the project. Put the steps in order.',
           kind: 'order',
           items: ['Find comparable earlier projects, the reference class', 'Work out how much of the promise they delivered on average', 'Correct the new case with that percentage', 'Hold a review after start-up and feed the result back'],
-          why: 'You start with comparable projects, work out the average they delivered, correct the new case with it, and after the review feed the result back into the reference class.',
+          why: 'Your own promise is usually too rosy, and you don’t see that yourself. If similar projects reached 60% of what they promised on average, you count on that too. If you check after start-up how much your project reached, the next estimate gets better again.',
         },
       ],
       situation: {

@@ -227,14 +227,9 @@ export default {
       pre: [
         {
           q: 'Wat moet een voorbijganger binnen ongeveer een minuut op het prestatiebord van een team kunnen zien?',
-          options: [
-            'Iedere KPI van het team, voor volledige transparantie op het bord',
-            'De plek van het team op de ranglijst van de teams in de fabriek deze maand',
-            'Of het team vandaag op schema ligt, en wat er gebeurt waar dat niet zo is',
-            'Het volledige maandrapport, geprint en opgehangen zodat iedereen het kan lezen',
-          ],
+          options: ['Iedere KPI van het team, voor volledige transparantie op het bord', 'De plek van het team op de ranglijst van de teams in de fabriek deze maand', 'Of het team vandaag op schema ligt, en wat er gebeurt waar dat niet zo is', 'Het volledige maandrapport, geprint en opgehangen zodat iedereen het kan lezen'],
           answer: 'Of het team vandaag op schema ligt, en wat er gebeurt waar dat niet zo is',
-          why: 'Een bord stuurt als het in één oogopslag het gat en de actie laat zien. De rest hoort in een rapportage.',
+          why: 'Zie je dat het team twaalf stuks achterloopt en wie dat vanmiddag oplost, dan werkt het bord. Hangt alles erop, dan leest niemand het in een minuut.',
         },
       ],
       parts: [
@@ -295,7 +290,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Verzonnen voorbeeld. Een assemblagecel werkt met een takt van 1,5 minuut per stuk. De teamleider vult per uur in: plan, werkelijk en reden.\n\nUur 7–8, geen pauze: plan 60 / 1,5 = 40, werkelijk 38. Reden: “mal gewisseld”.\nUur 8–9: plan 40, werkelijk 29. Reden: “wachten op behuizingen”, deze week voor de derde keer. Om 8:45 staat de cel stil en belt de teamleider logistiek; om 9:04 zijn de behuizingen er.\nUur 9–10, 15 minuten pauze: plan 45 / 1,5 = 30, werkelijk 27. Reden: “pas om 9:04 gestart”.\n\nPer uur, plan en werkelijk: 40 en 38, 40 en 29, 30 en 27. Samen 94 van 110, dus 16 achter. In het overleg van 10:00 komt op de actielijst: “Behuizingen om 6:45 bij de cel, een week lang controleren. Eigenaar: teamleider logistiek.”',
+            text: 'Verzonnen voorbeeld. Een assemblagecel werkt met een takt van 1,5 minuut per stuk. De teamleider vult per uur in: plan, werkelijk en reden.\n\nUur 7–8, geen pauze: plan 60 / 1,5 = 40, werkelijk 38. Reden: “mal gewisseld”.\nUur 8–9: plan 40, werkelijk 29. Reden: “wachten op behuizingen”, deze week voor de derde keer. Om 8:45 staat de cel stil en belt de teamleider logistiek; om 9:04 zijn de behuizingen er.\nUur 9–10, 15 minuten pauze: plan 45 / 1,5 = 30, werkelijk 27. Reden: “pas om 9:04 gestart”.\n\nDe assemblagecel per uur, plan en werkelijk: 40 en 38, 40 en 29, 30 en 27. Samen 94 van 110, dus 16 achter. In het overleg van 10:00 komt op de actielijst: “Behuizingen om 6:45 bij de cel, een week lang controleren. Eigenaar: teamleider logistiek.”',
+            split: 'De assemblagecel per uur, plan',
           },
           ask: ['r0', 'r3'],
         },
@@ -345,37 +341,23 @@ export default {
           why: '60 − 10 = 50 werkminuten; 50 / 2 = 25 stuks.',
         },
         {
-          q: 'Waar staat SQDC voor op een prestatiebord?', hint: 'Elke letter is een rij op het bord. Waar kijkt een team elke dag naar, van boven naar beneden?',
-          options: [
-            'Speed, quantity, downtime, cost: snelheid, aantal, stilstand, kosten',
-            'Safety, quantity, demand, capacity: veiligheid, aantal, vraag, capaciteit',
-            'Safety, quality, delivery, cost: veiligheid, kwaliteit, levering, kosten',
-            'Schedule, quality, delivery, customers: planning, kwaliteit, levering, klanten',
-          ],
+          q: 'Op het bord van een ploeg staan de letters SQDC: vier onderwerpen die ze elke dag langsloopt, het belangrijkste eerst. Waar staan de letters voor?',
+          hint: 'Elke letter is een rij op het bord. Waar kijkt een team elke dag naar, van boven naar beneden?',
+          options: ['Speed, quality, delivery, cost: snelheid, kwaliteit, levering, kosten', 'Safety, quantity, delivery, cost: veiligheid, aantal, levering, kosten', 'Safety, quality, delivery, cost: veiligheid, kwaliteit, levering, kosten', 'Safety, quality, downtime, cost: veiligheid, kwaliteit, stilstand, kosten'],
           answer: 'Safety, quality, delivery, cost: veiligheid, kwaliteit, levering, kosten',
-          why: 'Vier gebieden in een vaste volgorde, met veiligheid voorop.',
+          why: 'Safety gaat voor, want een order is nooit een ongeluk waard. Daarna komt wat de klant merkt: is het product goed, en is het op tijd? Aantallen en stilstand vallen onder levering. De kosten komen als laatste. Zo ziet een ploeg meteen wat voorgaat als er te weinig tijd is.',
         },
         {
-          q: 'Een bord laat een rode dag zien zonder notitie of actie ernaast. Wat zegt dat?',
-          options: [
-            'Het team had een slechte dag en haalt het morgen wel in',
-            'Het doel op het bord is te hoog gezet voor dit team',
-            'De data op het bord is waarschijnlijk verkeerd ingevoerd',
-            'Het bord wordt ingevuld, maar niemand stuurt erop',
-          ],
-          answer: 'Het bord wordt ingevuld, maar niemand stuurt erop',
-          why: 'De regel is dat elk rood een actie of notitie krijgt. Zonder dat is het bord alleen een registratie.',
+          q: 'Op het bord van een team waren deze maand acht dagen rood: het doel is toen niet gehaald. Het vakje “oorzaak en actie” bleef leeg. De teamleider wil het doel nu verlagen. Wat raad je hem als eerste aan?',
+          options: ['Een maand wachten, want een slechte maand haalt het team weer in', 'Het doel verlagen, want acht keer rood maakt mensen moedeloos', 'De cijfers laten nakijken, want zo vaak rood kan niet kloppen', 'Bij rood opschrijven wat er misging en wie er iets aan doet'],
+          answer: 'Bij rood opschrijven wat er misging en wie er iets aan doet',
+          why: 'Rood betekent dat er iets misging. Vraagt niemand wat, dan komt het morgen weer en is het bord alleen administratie. Of het doel echt te hoog is, weet je pas als je de oorzaken kent. Verlaag je het nu, dan wordt het bord groen terwijl er op de vloer niets verandert.',
         },
         {
-          q: 'Waarom willen veel praktijkmensen het uur-per-uurbord met de hand aan de lijn ingevuld zien?',
-          options: [
-            'Auditors eisen een papieren registratie van ieder uur op het bord',
-            'Een handgeschreven bord is nauwkeuriger dan de machinetelling',
-            'Het is goedkoper dan een scherm voor iedere lijn kopen',
-            'Wie het opschrijft, ziet de misser en stuurt dat uur nog bij',
-          ],
-          answer: 'Wie het opschrijft, ziet de misser en stuurt dat uur nog bij',
-          why: 'Het getal opschrijven maakt het gat persoonlijk en direct, dus de reactie komt binnen het uur.',
+          q: 'Op een bord aan de lijn staat voor ieder uur hoeveel stuks er gepland waren en hoeveel er zijn gemaakt. Een computer kan dat ook bijhouden. Waarom laten veel fabrieken een operator het toch zelf opschrijven?',
+          options: ['Auditors willen een papieren lijst van ieder uur zien', 'Een handgeschreven getal klopt beter dan de telling', 'Het is goedkoper dan een scherm kopen voor de lijn', 'Hij ziet meteen wat er mist en kan nog bijsturen'],
+          answer: 'Hij ziet meteen wat er mist en kan nog bijsturen',
+          why: 'Schrijf je zelf 34 op waar 40 gepland was, dan vraag je je af waar het aan lag. Je kunt er dat uur nog iets aan doen of hulp vragen. Een scherm vult zichzelf in, en dan kijkt soms de hele dienst niemand. De machine telt meestal wel nauwkeuriger.',
         },
         {
           q: 'Op een bord staat naast een gemist uur: “binnen de gewone schommeling”. Naast het rode weekcijfer klachten staat: “het was een drukke week”. Dat weekcijfer heeft geen signaal, de actiegrens is niet overschreden en het niveau is goed genoeg. Wat zeg je tegen het team?',
@@ -494,10 +476,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wat ervoor zorgt dat het prestatiebord van een team stuurt in plaats van versiert.',
       terms: [
-        {
-          term: 'Dagelijkse sturing',
-          def: 'Het gewone werk elke dag op standaard houden: plannen, checken, bijsturen, aan het bord van het team (daily management).',
-        },
+        { term: 'Dagelijkse sturing', def: 'Het gewone werk elke dag op standaard houden: plannen, checken en bijsturen, aan het bord van het team.' },
         {
           term: 'Prestatiebord',
           def: 'Een bord bij de werkplek van het team met een paar cijfers, plan tegenover werkelijk, trends en acties.',

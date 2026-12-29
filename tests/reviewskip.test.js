@@ -1,10 +1,10 @@
 // v18 F3: review load. Three controls, none of which touches a box or a streak:
 // "Vandaag overslaan" (dueSkip), the daily limit (settings.reviewCap), and
-// "Overslaan" on one question inside a session (skipQuiz).
+// "Overslaan" on one question inside a session (tests/due.test.js).
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import {
-  courseTodayPick, applyDue, skipDueToday, dueSkipped, dueNow, dueSignal, dueWaiting, reviewsToday, reviewsLeftToday, startQuiz, answerQuiz, skipQuiz, courseSummary,
+  courseTodayPick, applyDue, skipDueToday, dueSkipped, dueNow, dueSignal, dueWaiting, reviewsToday, reviewsLeftToday, courseSummary,
 } from '../src/core/course.js';
 import { dueCount, dueSession, reviewCapOf, reviewsLeft, REVIEW_CAPS } from '../src/core/coursereview.js';
 import { defaultState, load, save } from '../src/core/storage.js';
@@ -92,48 +92,6 @@ test('no limit (0) shows everything; a refresh before an event or a keep-sharp q
   s = applyDue(s, { subject: 'eng', results: { 'eng.flow.a#r0': true }, lang: 'nl', maintenance: true }, DAY, NOW).state;
   s = applyDue(s, { subject: 'eng', results: { 'eng.flow.a#r1': true }, lang: 'nl', prep: 'ev1' }, DAY, NOW).state;
   assert.equal(reviewsToday(s, 'eng', DAY), 0);
-});
-
-test('quiz skip: to the end once, left out the second time, never an answer', () => {
-  const qs = [choice('a#r0'), choice('a#r1'), choice('a#r2')];
-  let s = startQuiz(qs);
-  s = skipQuiz(s, qs);
-  assert.deepEqual(s.order, [1, 2, 0]);
-  assert.equal(s.i, 0);
-  assert.deepEqual(s.firstTry, {});
-  s = answerQuiz(s, qs, 'b'); // a#r1
-  s = answerQuiz(s, qs, 'b'); // a#r2
-  assert.equal(s.order[s.i], 0, 'the skipped one is asked at the end');
-  s = skipQuiz(s, qs);
-  assert.equal(s.phase, 'review');
-  assert.deepEqual(Object.keys(s.firstTry).sort(), ['a#r1', 'a#r2']);
-  assert.deepEqual(s.misses, [], 'not a miss');
-  assert.deepEqual(s.left, ['a#r0']);
-});
-
-test('quiz skip: skipping the last remaining question leaves it out; skipping everything ends with nothing answered', () => {
-  const qs = [choice('a#r0'), choice('a#r1')];
-  let s = startQuiz(qs);
-  s = answerQuiz(s, qs, 'b');
-  s = skipQuiz(s, qs);
-  assert.equal(s.phase, 'review');
-  s = startQuiz(qs);
-  s = skipQuiz(s, qs);
-  s = skipQuiz(s, qs); // a#r1 goes to the end
-  s = skipQuiz(s, qs); // a#r0 again: left out
-  s = skipQuiz(s, qs); // a#r1 is the last one left: left out
-  assert.equal(s.phase, 'done');
-  assert.deepEqual(s.firstTry, {});
-  assert.deepEqual(s.left.sort(), ['a#r0', 'a#r1']);
-});
-
-test('quiz skip works only in the first pass', () => {
-  const qs = [choice('a#r0'), choice('a#r1')];
-  let s = startQuiz(qs);
-  s = answerQuiz(s, qs, 'a');
-  s = answerQuiz(s, qs, 'b');
-  s = { ...s, phase: 'ask', pass: 2, order: [0], i: 0 };
-  assert.equal(skipQuiz(s, qs), s);
 });
 
 test('a skipped question stays due and keeps its box when the rest of the session is applied', () => {
