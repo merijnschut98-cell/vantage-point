@@ -97,8 +97,8 @@ export default {
   'speak.structure.mt.build': {
     shape: 'steps',
     name: L('SCQA voor het MT', 'SCQA for a management team'),
-    by: L('Barbara Minto, The Pyramid Principle', 'Barbara Minto, The Pyramid Principle'),
-    source: 'https://www.mckinsey.com/alumni/news-and-insights/global-news/alumni-news/barbara-minto-mece-i-invented-it-so-i-get-to-say-how-to-pronounce-it',
+    by: L('Barbara Minto, The Pyramid Principle (1985)', 'Barbara Minto, The Pyramid Principle (1985)'),
+    source: 'https://en.wikipedia.org/wiki/Barbara_Minto',
     alt: L('Vier stappen onder elkaar: situatie, complicatie, vraag en antwoord.', 'Four steps in a column: situation, complication, question and answer.'),
     draw: { steps: [{ label: L('Situatie', 'Situation'), ask: L('wat ze al weten', 'what they know already') }, { label: L('Complicatie', 'Complication'), ask: L('waarom je nu kiest', 'why choose today') }, { label: L('Vraag', 'Question'), ask: L('wat je kiest', 'what to choose') }, { label: L('Antwoord', 'Answer'), ask: L('wie, hoeveel, wanneer', 'who, how much, when') }] },
     parts: [
