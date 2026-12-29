@@ -17,7 +17,7 @@ Titles as in the files. Each level adds: the words (kinds, ceasefire against pea
 
 | Figure | Lesson | checkBy | Where |
 |---|---|---|---|
-| 2025 counts: 65 conflicts, 35 countries, 8 between states (2 in 2023), 76,500, 62 percent, at least 94,700 | wartypes, today | 2027-06-30, then yearly | Uppsala press release; PRIO "Conflict trends" |
+| 2025 counts: 65 conflicts, 35 countries, 8 between states (2 in 2023), 76,500, at least 94,700 | wartypes, today | 2027-06-30, then yearly | Uppsala press release; PRIO "Conflict trends" |
 | "Toen deze les werd geschreven (december 2026) werd er nog gevochten" | today (`two`), warnews (`ask`) | 2027-03-31, then every three months, and at once on a signed text | "Wereld nu"; news.un.org |
 | Sudan: more than 11.5 million displaced, about 6.5 million inside the country (21 Dec 2026); famine in parts | today (`sudan`) | 2027-03-31 | unhcr.org; news.un.org/en/focus/sudan-conflict |
 | Terms of Russia (9 Nov 2026) and Ukraine (14 Dec 2026), China and the US | warnews (`endua`) | 2027-03-31 | transcripts.un.org; press.un.org |
@@ -37,7 +37,7 @@ Titles as in the files. Each level adds: the words (kinds, ceasefire against pea
 - Ukraine order: by country name in each language (nl: Oekraïne, Rusland; en: Russia, Ukraine), then third states, then scholars. "speciale militaire operatie" only as Russia's name. "Agressie" only with the General Assembly.
 - "Denazification" is Russia's word, in quotes inside Russia's view.
 - Sudan: no side is called the aggressor. "Who started": each blamed the other. Arms: one supplier per side, each with who reports it and who denies it. Harm to civilians: the mission's findings on the RSF and on the army, and how each side answered. The genocide finding has no counterpart for the army, and the card does not pretend it has.
-- No leader by name; scholars by name. No death toll in a question or a playful touch. The `pre` of lesson 19 asks a share, as the brief does.
+- No leader by name; scholars by name. No death toll in a question or a playful touch. The `pre` of lesson 19 asks about a vote.
 - Israel and Palestine nowhere. Five wars only; totals include others.
 - Not used: satellite and phone pictures (R-W10, no source), "cheap" drones, "more outside backers than before", "most who die away from the front are civilians", "a long war is decided by who keeps supplying" (the last four unsupported), "only three endings" (Kreutz: many conflicts just fade).
 
@@ -170,3 +170,10 @@ Geopend op 29 december 2026: John Mearsheimer, hoogleraar politicologie, Univers
 - "Gereedschap / tools" for weapons became "wapens / weapons".
 - Opened on 29 December 2026: Charter Article 51, https://www.un.org/en/about-us/un-charter/full-text ; the Criminal Court tries individuals, https://www.icc-cpi.int/about/the-court ; the Court of Justice settles disputes between states, https://www.icj-cij.org/court . The other claims rest on the cards and their sources above.
 - Guessing from the wording: the last reader had 25 of 30 right in this topic (`guesses.md` against the key), not near half. The new options have not been guessed by a fresh reader.
+
+## Last round: the options (29 December 2026)
+
+- After the cold reading 39 of 42 questions were clear, but 19 of 25 keys could be guessed without the question. In those questions a wrong option now carries the same nuance as the key, and about a third of the keys are short, flat sentences.
+- `today#p0` no longer asks for a share of the war dead; it asks how many UN members voted for the text of 2 March 2022 (141 of 193). The brief gives way here.
+- `warnews#c0`: the feedback says who besides Ukraine calls Russia the attacker: the 141 UN members, and NATO ("entirely unjustified and unprovoked", statement of 24 February 2022, https://www.nato.int/cps/en/natohq/official_texts_192404.htm , a party to the dispute). Opened 29 December 2026.
+- `closed#r3`: the neighbours were "involved in the war". Source: the tribunal's page (reopened 29 December 2026), Serbia and Croatia both "attempting to assert dominance over large chunks of its territory" and backing the Bosnian Serbs and Croats. It does not say there that their own troops fought, so the lesson does not either.
