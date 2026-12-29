@@ -212,7 +212,7 @@ export default {
           id: 'voltage',
           title: 'Voltage and the voltage band',
           teach: [
-            'Voltage. Current through a cable’s resistance costs voltage along the way (voltage drop). Long, heavily loaded feeders end low on a winter evening; streets full of solar panels rise on a sunny afternoon.\n\nAt the customer, LV (low voltage) must stay within 230 V ±10%, measured as 10-minute averages (EN 50160), so 207 to 253 V: that is the voltage band. If the voltage gets too high, solar inverters switch themselves off. The planner splits the band between the MV and the LV part of the grid.',
+            'Voltage. Current through a cable’s resistance costs voltage along the way (voltage drop). Long, heavily loaded feeders end low on a winter evening; streets full of solar panels rise on a sunny afternoon.\n\nAt the customer, LV (low voltage) must stay within 230 V ±10%, so 207 to 253 V: that is the voltage band. Each week 95% of ten-minute averages must be inside it, and none above 253 V. Too high, and solar inverters switch off. The planner splits the band between the MV and LV grid.',
           ],
           why: [
             'Every metre of cable has resistance, and current through resistance costs voltage. With consumption the voltage at the end is lower; with feed-in the current pushes the other way and the voltage at the end rises.',

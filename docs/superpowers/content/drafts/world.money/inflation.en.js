@@ -89,7 +89,7 @@ export default {
           hint: 'Look at what the bank itself writes in its books at the moment of lending.',
           options: ['The bank adds it to the account, which creates new money', 'The central bank prints new banknotes for that loan', 'The bank takes it from another customer’s savings account', 'It comes from the vault, out of the stock of notes and coins'],
           answer: 'The bank adds it to the account, which creates new money',
-          why: 'A bank does not first need to collect someone else’s savings: it records the loan and the balance at once. Savings and buffers are still required.',
+          why: 'A bank does not first need to collect someone else’s savings: it records the loan and the balance at once. Savings and buffers are still required. On the island of Yap large stone discs served as money. Sometimes they simply stayed put: only the agreement about who owned them changed.',
         },
         {
           q: 'At a party someone says: “Coffee is a lot more expensive, so this is inflation.” What is the best reply?',

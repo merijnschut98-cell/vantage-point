@@ -375,6 +375,7 @@ export default {
         {
           id: 'fit',
           title: 'Past de matrijs fysiek?',
+          model: { id: 'eng.moulding.clamp.fit', after: 0 },
           teach: [
             'Daarna moet de matrijs fysiek passen. Hij moet tussen de geleidekolommen door, de vier kolommen van de sluitunit. Zijn inbouwhoogte, de dikte van de gesloten matrijs, moet tussen het minimum en maximum van de pers liggen.\n\nDe openingsslag, hoe ver de bewegende plaat kan openen, moet het product laten vallen of een robot erbij laten: een gangbare vuistregel is twee keer de diepte van het product plus ruimte voor de grijper. Diepe emmers vragen een lange slag, niet alleen meer ton.',
           ],
@@ -541,6 +542,7 @@ export default {
         {
           id: 'multi',
           title: '2K en omspuiten',
+          model: { id: 'eng.moulding.electric.multi', after: 0 },
           teach: [
             'Tweecomponenten-spuitgieten, op de vloer 2K, gebruikt twee spuitunits op één pers om twee kunststoffen tot één product te spuiten: een harde PP-greep met een zachte laag TPE, een rubberachtige kunststof, bijvoorbeeld. Vaak draait de matrijs tussen de twee shots op een draaitafel. Eén pers vervangt twee matrijzen en een montagestap.\n\nBij omspuiten gaat er een metalen deel in de matrijs, zoals een draadbus of een contactpen (insert), en wordt de kunststof eromheen gespoten, vaak op een verticale pers waar de inserts blijven liggen.',
           ],
@@ -1351,6 +1353,7 @@ export default {
         {
           id: 'regrind',
           title: 'Maalgoed maakt zwakker',
+          model: { id: 'eng.moulding.materials.regrind', after: 0 },
           teach: [
             'Maalgoed is kunststof die vermalen wordt en terug de trechter in gaat: aanspuitingen, de kanaaltjes kunststof die de holtes voedden, en afgekeurde producten. Dat bespaart materiaal, maar elke keer door de hete cilinder worden de lange moleculen wat korter, en wordt de kunststof zwakker.\n\nKlanten staan vaak een maximum toe, bijvoorbeeld 10 tot 25%, en sommige veiligheids- of medische producten niks. Een maalmolen naast de pers is normaal; een onduidelijke mengverhouding is een kwaliteitsrisico.',
           ],
@@ -1662,6 +1665,7 @@ export default {
         {
           id: 'damage',
           title: 'Water knipt ketens door',
+          model: { id: 'eng.moulding.drying.damage', after: 0 },
           teach: [
             'Water doet in elke kunststof andere schade. In PC, PET en PBT geeft het hydrolyse in de hete smelt: het water knipt de lange moleculen door. Producten zien er perfect uit maar zijn bros, en geen instelling lost dat achteraf op.\n\nIn PA maakt wat te veel vocht vooral de smelt dunner, met splay en spreiding; ver boven de grens knipt het ook moleculen. Ook overdrogen is een risico: PA dat te lang of te heet droogt, vergeelt door oxidatie. Daarom draaien PA-drogers op zo’n 80 °C, niet op 120.',
           ],
@@ -2167,6 +2171,7 @@ export default {
         {
           id: 'fillstudy',
           title: 'Een vulstudie maken',
+          model: { id: 'eng.moulding.diagnose.fillstudy', after: 0 },
           teach: [
             'Een short shot vertelt het meest als je hem expres maakt. Bij een vulstudie doseert de insteller minder en voegt hij in stappen kunststof toe, bijvoorbeeld tot 50, 70, 90 en 95 % vol, en bewaart hij van elke stap één product.\n\nOp een rij laten de producten zien hoe het vloeifront, de voorkant van de stromende kunststof, door de holte loopt: waar het aarzelt, waar twee stromen samenkomen in een bindnaad, en waar lucht opgesloten raakt.',
           ],
@@ -2513,6 +2518,7 @@ export default {
         {
           id: 'sensor',
           title: 'Druk in de holte meten',
+          model: { id: 'eng.moulding.defectdata.sensor', after: 0 },
           teach: [
             'Een holtedruksensor zit in de matrijs en meet de druk van de kunststof in de holte, shot na shot. Zijn curve laat vullen, nadrukken en koelen zien zoals het product ze ervaart.\n\nDe eigen signalen van de machine, hydraulische druk en schroefpositie, staan een stap verder weg: een lekkende terugslagring of een koude spuitmond kan veranderen wat de holte bereikt, terwijl die signalen nauwelijks bewegen. Een sensor aan het eind van de vulling ziet een short shot direct, voordat iemand naar het product kijkt.',
           ],
@@ -3034,6 +3040,7 @@ export default {
         {
           id: 'viscosity',
           title: 'De viscositeitscurve',
+          model: { id: 'eng.moulding.scientific.viscosity', after: 0 },
           teach: [
             'Voor de viscositeitscurve spuit de engineer producten zonder nadruk, zo’n 95 % vol, op 10 tot 12 snelheden, en noteert ze vultijd en piek van de hydraulische druk.\n\nRelatieve viscositeit = piekdruk × drukverhouding × vultijd. De drukverhouding rekent de hydraulische druk op het scherm om naar de kunststofdruk aan de schroefpunt; vaak zo’n 10, en 1 als het scherm al de kunststofdruk toont. Bij lage snelheden daalt de viscositeit steil, daarna loopt de curve vlak. Ze kiest een snelheid op het vlakke deel, waar materiaalschommelingen het vullen nauwelijks veranderen.',
           ],
@@ -3048,6 +3055,7 @@ export default {
         {
           id: 'pressure',
           title: 'De drukvalstudie',
+          model: { id: 'eng.moulding.scientific.pressure', after: 0 },
           teach: [
             'De drukvalstudie meet hoeveel druk elk deel kost: spuitmond, verdeelkanaal (runner), aanspuitpunt en product, met short shots die op elk punt stoppen. Komt de benodigde druk dicht bij het maximum van de pers, dan is het proces drukbegrensd: de pers kan de ingestelde snelheid niet halen, en elke verandering in het materiaal geeft short shots.\n\nEen gangbare regel (Kulkarni): de benodigde druk blijft onder zo’n 80 % van de beschikbare druk.',
           ],
@@ -3062,6 +3070,7 @@ export default {
         {
           id: 'gate',
           title: 'De gate-freeze-studie',
+          model: { id: 'eng.moulding.scientific.gate', after: 0 },
           teach: [
             'Voor de gate-freeze-studie houdt de engineer de nadruk vast en verlengt ze de nadruktijd in stappen van bijvoorbeeld één seconde, terwijl ze de producten per holte weegt. Het gewicht stijgt, en loopt dan vlak: vanaf dat punt is het aanspuitpunt bevroren.\n\nZe zet de nadruktijd er iets boven, vaak een halve tot een hele seconde. Dan een vensterstudie rond nadruk en smelttemperatuur, en tot slot de koeltijd inkorten tot de maten gaan verschuiven.',
           ],
@@ -3855,6 +3864,7 @@ export default {
         {
           id: 'dfm',
           title: 'DFM en de vulsimulatie',
+          model: { id: 'eng.moulding.newmould.dfm', after: 0 },
           teach: [
             'DFM, design for manufacturing, is de review van het productontwerp met matrijzenmaker en spuitgieter voordat er staal bewerkt wordt. Ze kijken naar gelijke wanden, ribben van zo’n 40 tot 60 % van de wand waarop ze staan om inzakken te voorkomen, genoeg lossingshoek zodat het product loskomt, ondersnijdingen die misschien niet nodig zijn, en een aanspuitpunt dat de klant accepteert.\n\nEen vulsimulatie, een computermodel van het vullen, voorspelt de stroming, de plek van bindnaden, de druk en het kromtrekken voordat het staal er is.',
           ],

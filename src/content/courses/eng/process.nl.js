@@ -1602,7 +1602,7 @@ export default {
           options: ['Klopt: opbrengst telt de kilo’s die de batch verlaten, ook afval', 'Opbrengst is de output per uur, vergeleken met wat de lijn aankan', 'Opbrengst is het deel van de grondstof dat je niet terugvindt', 'Opbrengst telt goed product, en het afval hoort daar niet bij'],
           answer: 'Opbrengst telt goed product, en het afval hoort daar niet bij',
           hint: 'Opbrengst gaat over wat je kunt verkopen. Telt afval mee als output?',
-          why: 'Opbrengst is goed product gedeeld door grondstof: hier 900 van 1.000, dus 90%. Dat alle kilo’s terug te vinden zijn, betekent dat de massabalans sluit. Die zegt waar alles heen ging, niet of je het kunt verkopen.',
+          why: 'Opbrengst is goed product gedeeld door grondstof: hier 900 van 1.000, dus 90%. Dat alle kilo’s terug te vinden zijn, betekent dat de massabalans sluit. Die zegt waar alles heen ging, niet of je het kunt verkopen. Ook afval weegt mee, alleen krijg je er geen klant voor.',
         },
         {
           q: 'Over een week sluit de massabalans van een mengtank niet: 6% van de input mist. Wat is de juiste eerste stap?',

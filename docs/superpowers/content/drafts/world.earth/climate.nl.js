@@ -144,7 +144,7 @@ export default {
           ],
           answer: 'De lucht daalt er, en dan vormen zich weinig wolken',
           lintOk: 'offtopic: aannemelijke misvattingen',
-          why: 'Rond die breedte daalt lucht die eerder bij de evenaar haar water is kwijtgeraakt. Dalende lucht warmt op en vormt weinig wolken.',
+          why: 'Rond die breedte daalt lucht die eerder bij de evenaar haar water is kwijtgeraakt. Dalende lucht warmt op en vormt weinig wolken. De grootste woestijn is trouwens niet de Sahara maar Antarctica: een woestijn draait om weinig neerslag, niet om hitte.',
         },
         {
           q: 'Een leverancier in India zegt dat vanaf juni de wegen vaak onder water staan en zijn levering later komt. Wat brengt daar dan al die regen?',

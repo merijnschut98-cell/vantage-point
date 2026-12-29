@@ -356,7 +356,7 @@ export default {
       recall: [
         {
           q: 'Sixty people made a plan for ten weeks together. At the end everyone holds up one to five fingers: how much confidence do you have in it? The average is 3.4, but one person holds up two. What happens now?',
-          why: 'That one person may see something the others miss, such as a supplier who will be late. Now you can still adjust the plan. The average hides such a worry. In SAFe this show of fingers is called the confidence vote.',
+          why: 'That one person may see something the others miss, such as a supplier who will be late. Now you can still adjust the plan. The average hides such a worry. In SAFe this show of fingers is called the confidence vote. If all sixty show five fingers at once, the room may mostly want to go home.',
           options: [
             'Management decides whether the plan can go ahead as it is',
             'That person tells the group what they are worried about',

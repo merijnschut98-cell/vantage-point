@@ -699,7 +699,7 @@ export default {
           hint: 'Follow the air just above the warm ground. Where does it go, and what does it meet there?',
           options: ['Cool air from the sea stayed hanging over the meadows', 'The sun evaporated water, and you see that vapour as cloud', 'Cold air sank, warmed up and gave off its water', 'Warm air rose, cooled and the vapour became drops'],
           answer: 'Warm air rose, cooled and the vapour became drops',
-          why: 'Warm air is light and rises. Higher up it cools and can hold less water vapour. You cannot see vapour itself: a cloud is made of droplets or ice. Air that sinks gets warmer and drier instead.',
+          why: 'Warm air is light and rises. Higher up it cools and can hold less water vapour. You cannot see vapour itself: a cloud is made of droplets or ice. Air that sinks gets warmer and drier instead. “Light as a cloud” is relative: a cumulus cloud of 1 km³ holds about 500,000 kilos of water, says the US Geological Survey.',
         },
         {
           q: 'You are repairing a roof under a sheet. After hours of drizzle it is dry and milder. On the weather map the warm front has passed, but the cold front has not. A colleague wants to take the sheet away. What do you say?',
@@ -2265,7 +2265,7 @@ export default {
           hint: 'Think about the form a file has while it is on its way.',
           options: ['The server sends it as one piece, which stalls for a moment', 'It comes in pieces, and what is missing is sent again', 'Your phone guesses the missing lines from the rest of the text', 'The mast keeps the whole file until you have signal again'],
           answer: 'It comes in pieces, and what is missing is sent again',
-          why: 'A file travels in numbered packets. That shows what is missing, and only that is sent once more. The mast passes things on and guesses nothing.',
+          why: 'A file travels in numbered packets. That shows what is missing, and only that is sent once more. The mast passes things on and guesses nothing. The packets do not care how they travel. On 1 April 1990 a joke appeared in engineering language: a standard for sending them by bird.',
         },
         {
           q: 'You are on a moving train and a photo with a news story loads very slowly. All around you passengers are watching video. What can be causing it? Select all that apply.',
@@ -2417,7 +2417,7 @@ export default {
           hint: 'By which route does the signal reach you in a square like that?',
           options: ['The signal bounces off walls and arrives by a detour', 'The satellites stand still and you turn along with the earth', 'The saved map is out of date and shifts your position', 'Too many people are using the same satellite at once'],
           answer: 'The signal bounces off walls and arrives by a detour',
-          why: 'A bounced signal is on its way longer, so the calculated distance is wrong. Crowding plays no part, because the satellites only broadcast.',
+          why: 'A bounced signal is on its way longer, so the calculated distance is wrong. Crowding plays no part, because the satellites only broadcast. Timing is fussy: because of relativity the satellite clocks gain 38 millionths of a second a day. Uncorrected, the error would grow by about 10 km a day.',
         },
         {
           q: 'In a large covered shopping centre your phone receives the satellites badly. Still it shows roughly where you are. What can it get that from? Select all that apply.',
@@ -2564,7 +2564,7 @@ export default {
           hint: 'What decides how thin a line drawn with light can be?',
           options: ['The light on the silicon has to be much brighter', 'The waves of the light have to be shorter', 'It has to shine on the silicon for longer', 'The waves of the light have to be longer'],
           answer: 'The waves of the light have to be shorter',
-          why: 'A short wave can draw smaller details. Brighter or longer light exposes more strongly, but does not make the lines finer.',
+          why: 'A short wave can draw smaller details. Brighter or longer light exposes more strongly, but does not make the lines finer. And then the mirrors: scaled up to the size of Germany, the biggest bump would be about 0.1 millimetre, says their maker Zeiss.',
         },
         {
           q: 'A factory makes simple chips for washing machines, with coarse patterns. The directors want to keep the cost per chip low. A colleague suggests buying an EUV machine, which makes the finest patterns. What is the best advice?',

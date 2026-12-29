@@ -3082,7 +3082,7 @@ export default {
             'De lagers jaarlijks vervangen, ook zonder gebruik',
           ],
           answer: 'Af en toe de as ronddraaien om de lagers te sparen',
-          why: 'Stilstaan, zeker met trillingen in de buurt, kan lagers beschadigen; ronddraaien verdeelt het vet en verplaatst de belasting naar een vers punt.',
+          why: 'Stilstaan, zeker met trillingen in de buurt, kan lagers beschadigen; ronddraaien verdeelt het vet en verplaatst de belasting naar een vers punt. Een kaas op de plank draai je ook af en toe om.',
         },
         {
           q: 'Een fabriek stuurt versleten motoren naar een werkplaats en legt ze daarna weer op de plank. Bij welke groep reservedelen horen ze?',

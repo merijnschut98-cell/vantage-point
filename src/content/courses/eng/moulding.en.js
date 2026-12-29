@@ -375,6 +375,7 @@ export default {
         {
           id: 'fit',
           title: 'Does the mould physically fit?',
+          model: { id: 'eng.moulding.clamp.fit', after: 0 },
           teach: [
             'Then the mould must physically fit. It must pass between the tie bars, the four columns of the clamp unit. Its mould height, the thickness of the closed mould, must lie between the press’s minimum and maximum.\n\nThe opening stroke, how far the moving platen can travel, must let the part drop out or a robot reach in: a common rule of thumb is twice the part’s depth plus room for the gripper. Deep buckets need presses with a long stroke, not just more tonnes.',
           ],
@@ -541,6 +542,7 @@ export default {
         {
           id: 'multi',
           title: '2K and overmoulding',
+          model: { id: 'eng.moulding.electric.multi', after: 0 },
           teach: [
             'Two-component moulding, 2K on the floor, uses two injection units on one press to mould two plastics into one part: a hard PP grip with a soft TPE layer, a rubbery plastic, for example. Often the mould turns on a rotary table between the two shots. One press replaces two moulds and an assembly step.\n\nInsert moulding places a metal part, such as a threaded brass insert or a contact pin, in the mould and moulds plastic around it, often on a vertical press where the inserts stay put.',
           ],
@@ -1350,6 +1352,7 @@ export default {
         {
           id: 'regrind',
           title: 'Regrind weakens plastic',
+          model: { id: 'eng.moulding.materials.regrind', after: 0 },
           teach: [
             'Regrind is plastic that is ground up and fed back into the hopper: runners, the plastic channels that fed the cavities, and rejected parts. It saves material, but each pass through the hot barrel shortens the long molecules a little, so the plastic gets weaker.\n\nCustomers often allow a maximum, for example 10 to 25%, and some safety or medical parts none. A grinder next to the press is normal; an unclear mixing ratio is a quality risk.',
           ],
@@ -1661,6 +1664,7 @@ export default {
         {
           id: 'damage',
           title: 'Water cuts the chains',
+          model: { id: 'eng.moulding.drying.damage', after: 0 },
           teach: [
             'Water does different damage in different plastics. In PC, PET and PBT it causes hydrolysis in the hot melt: the water cuts the long molecules. Parts look perfect but are brittle, and no setting can fix that afterwards.\n\nIn PA a little extra moisture mainly makes the melt runnier and gives splay and variation; well above the limit it cuts molecules too. Over-drying is a risk too: PA dried too long or too hot turns yellow from oxidation, which is why PA dryers run at about 80 °C, not 120.',
           ],
@@ -2166,6 +2170,7 @@ export default {
         {
           id: 'fillstudy',
           title: 'Making a fill study',
+          model: { id: 'eng.moulding.diagnose.fillstudy', after: 0 },
           teach: [
             'A short shot tells you most when you make it on purpose. In a fill study, the setter doses less and adds plastic in steps, for example to 50, 70, 90 and 95 % full, keeping one part per step.\n\nIn a row, the parts show how the flow front, the leading edge of the plastic, travels through the cavity: where it hesitates, where two flows meet in a weld line, and where air gets trapped.',
           ],
@@ -2512,6 +2517,7 @@ export default {
         {
           id: 'sensor',
           title: 'Measuring pressure in the cavity',
+          model: { id: 'eng.moulding.defectdata.sensor', after: 0 },
           teach: [
             'A cavity pressure sensor sits in the mould and measures the plastic pressure inside the cavity, shot after shot. Its curve shows filling, packing and cooling as the part experiences them.\n\nThe machine’s own signals, hydraulic pressure and screw position, are one step removed: a leaking check ring or a cold nozzle can change what reaches the cavity while those signals barely move. A sensor near the end of fill sees a short shot directly, before anyone looks at the part.',
           ],
@@ -3032,6 +3038,7 @@ export default {
         {
           id: 'viscosity',
           title: 'The viscosity curve',
+          model: { id: 'eng.moulding.scientific.viscosity', after: 0 },
           teach: [
             'For the viscosity curve, the engineer shoots parts without holding pressure, about 95 % full, at 10 to 12 speeds, noting fill time and peak hydraulic pressure.\n\nRelative viscosity = peak pressure × intensification ratio × fill time. The intensification ratio converts the hydraulic pressure on the screen to plastic pressure at the screw tip; often about 10, or 1 if the screen shows plastic pressure. At low speeds viscosity drops steeply, then the curve flattens. She picks a speed on the flat part, where material changes hardly affect filling.',
           ],
@@ -3046,6 +3053,7 @@ export default {
         {
           id: 'pressure',
           title: 'The pressure drop study',
+          model: { id: 'eng.moulding.scientific.pressure', after: 0 },
           teach: [
             'The pressure drop study measures how much pressure each section takes: nozzle, runner, gate and part, with short shots that stop at each point. If the pressure needed comes close to the maximum the press can give, the process is pressure-limited: the press cannot hold the set speed, and every change in the material shows up as short shots.\n\nA common rule (Kulkarni): the pressure needed should stay below about 80 % of the pressure available.',
           ],
@@ -3060,6 +3068,7 @@ export default {
         {
           id: 'gate',
           title: 'The gate freeze study',
+          model: { id: 'eng.moulding.scientific.gate', after: 0 },
           teach: [
             'For the gate freeze study, the engineer keeps holding pressure fixed and raises holding time in steps of, say, one second, weighing the parts of each cavity. The weight rises, then stays flat: from that point the gate has frozen.\n\nShe sets the holding time a little beyond it, often half a second to a second. Then a window study around holding pressure and melt temperature, and finally shortening the cooling time until the dimensions start to move.',
           ],
@@ -3854,6 +3863,7 @@ export default {
         {
           id: 'dfm',
           title: 'DFM and the fill simulation',
+          model: { id: 'eng.moulding.newmould.dfm', after: 0 },
           teach: [
             'DFM, design for manufacturing, is the review of the part design with the toolmaker and moulder before steel is cut. They check even walls, ribs of about 40 to 60 % of the wall they stand on to avoid sink, enough draft angle so the part releases, undercuts that may not be needed, and a gate position the customer accepts.\n\nA fill simulation, a computer model of the filling, predicts flow, weld line positions, pressure and warpage before the steel exists.',
           ],

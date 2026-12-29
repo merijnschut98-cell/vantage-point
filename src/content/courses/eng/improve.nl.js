@@ -1676,7 +1676,7 @@ export default {
             "De voorspelling was te ambitieus voor dit team",
           ],
           answer: "Je beeld van de oorzaak was onvolledig",
-          why: "Een verrassing laat zien waar je begrip niet klopte. Daar bouwt de volgende cyclus op.",
+          why: "Een verrassing laat zien waar je begrip niet klopte. Daar bouwt de volgende cyclus op. Een voorspelling die altijd uitkomt voelt fijn, maar je leert er weinig van.",
         },
         {
           q: "Een team verbetert in vier stappen: plannen, doen, checken, bijsturen. De kwaliteitsdenker Deming noemde de derde stap liever “bestuderen”. Waarom?",

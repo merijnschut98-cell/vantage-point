@@ -1971,7 +1971,7 @@ export default {
           q: 'Production is stopped, but the compressor still runs loaded regularly. What does that tell you?',
           options: ['The compressor is set to too high a pressure for this plant', 'The dryer asks for extra air at the weekend', 'Air is escaping through leaks, because nobody is using it', 'The compressor is too small for the plant'],
           answer: 'Air is escaping through leaks, because nobody is using it',
-          why: 'If nothing uses air, what the compressor still delivers equals what leaks away. The more often it runs loaded, the bigger the leak.',
+          why: 'If nothing uses air, what the compressor still delivers equals what leaks away. The more often it runs loaded, the bigger the leak. And a leak does not take weekends off.',
         },
         {
           q: 'In a plant’s compressed air system the pressure is lowered from 8 to 6 bar. What happens, roughly, to the compressor’s energy use?',

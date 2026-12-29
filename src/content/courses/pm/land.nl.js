@@ -331,7 +331,7 @@ export default {
             'Omdat een standaard operators ervan weerhoudt zelf nog iets te veranderen',
           ],
           answer: 'Omdat je anders niet kunt zien of een verandering echt een verbetering is',
-          why: 'Een verbetering is beter dan iets; zonder vastgelegd uitgangspunt kun je niet vergelijken. De standaard is juist het vertrekpunt voor kaizen, geen rem erop en geen ranglijst van mensen.',
+          why: 'Een verbetering is beter dan iets; zonder vastgelegd uitgangspunt kun je niet vergelijken. De standaard is juist het vertrekpunt voor kaizen, geen rem erop en geen ranglijst van mensen. Vraag drie ploegen hoe het moet, en je krijgt zomaar vier antwoorden.',
         },
         {
           q: 'Klanten vragen om de 45 seconden een product. Een operator doet over één product telkens zo’n 50 seconden, ook al werkt hij netjes volgens het blad. Wat doe je?',
