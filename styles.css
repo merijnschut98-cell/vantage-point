@@ -1084,6 +1084,15 @@ details.rw-topic > summary { cursor: pointer; min-height: 44px; display: flex; a
 .welcome-list .muted { font-size: var(--text-base); }
 .welcome-list-icon { color: var(--accent-dark); font-size: var(--text-lg); line-height: 1; padding-top: 4px; }
 .welcome-slide .welcome-list .muted { color: var(--muted); }
+/* A short phone (360x740): the first screen with all subjects keeps its button in view. */
+@media (max-height: 760px) {
+  .welcome { padding-bottom: 16px; }
+  .welcome-slide .brand { gap: 8px; }
+  .welcome-slide .brand-mark { width: 52px; height: 52px; }
+  .welcome-slide .welcome-count { margin-top: 8px; }
+  .welcome-list { margin-top: 8px; }
+  .welcome-list li { padding: 0; }
+}
 .mastery + .mastery::before, .pill + .mastery::before, .mastery + .muted::before, .pill + .muted::before { content: '· '; color: var(--muted); }
 
 /* Polish round: first-time-user fixes. Hover styles above sit in @media (hover: hover), so a tap leaves no sticky hover. */
