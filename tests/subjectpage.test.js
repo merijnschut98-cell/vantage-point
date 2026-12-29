@@ -213,7 +213,17 @@ test('screens under an open card are one deeper, so back comes through the card'
   assert.equal(depthOf(app, root, doc), 1);
 });
 
-test('a theme that is all still to come says so and its modules are muted, not buttons, with their topics', () => {
+// The two modules of the theme Richting, put back to "still to come" for one test, whatever is live by now.
+const asComing = (ids) => {
+  const undo = ids.map((id) => {
+    const m = MODULES.find((x) => x.id === id), was = { ...m };
+    if (!m.coming) Object.assign(m, { coming: true, comingTopics: m.topics.map(({ id: topic, title }) => ({ id: topic, title })), topics: [], lessons: [], questions: {} });
+    return () => { for (const k of Object.keys(m)) delete m[k]; Object.assign(m, was); };
+  });
+  return () => undo.forEach((f) => f());
+};
+test('a theme that is all still to come says so and its modules are muted, not buttons, with their topics', (t) => {
+  t.after(asComing(['perf.goals', 'perf.kpis']));
   const el = courseHome(mkApp(defaultState(), 'perf'), 'perf');
   const [direction, data] = cardsOf(el);
   assert.match(direction.textContent, /Still to come/);

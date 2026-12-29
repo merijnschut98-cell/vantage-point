@@ -9,6 +9,7 @@ import { installFakeDom } from './fixtures/fakedom.js';
 import { translator } from '../src/i18n.js';
 import { defaultState } from '../src/core/storage.js';
 import { loadModule, loadOpeners, placeOf } from '../src/content/courses/index.js';
+import { flatLesson } from '../src/core/micro.js';
 import { markLevelSeen, markOpened } from '../src/core/course.js';
 import { chooseFocus } from '../src/core/weekly.js';
 import { reflect } from '../src/core/realweek.js';
@@ -521,17 +522,20 @@ test('the opener is card 0 of the deck and counts for nothing: the next card is 
 });
 
 test('a lesson without micro lessons: the opener is card 0 of its deck, and a swipe begins', async () => {
-  const perf = await loadModule('pm', 'pm.perform', 'nl');
-  const lesson = perf.lessons.find((l) => placeOf(l.id) && placeOf(l.id).level === 2 && !(l.parts || []).length);
+  // No lesson in the app has both an opener and one piece any more (pm.perform lost its topics): a real lesson, made one piece.
+  const mod = await loadModule('eng', 'eng.flow', 'nl');
+  const real = mod.lessons.find((l) => placeOf(l.id) && placeOf(l.id).level === 2);
+  const { parts, ...lesson } = flatLesson(real);
+  const whole = async () => ({ ...mod, lessons: mod.lessons.map((l) => (l.id === lesson.id ? lesson : l)) });
   const p = placeOf(lesson.id);
-  await loadOpeners('pm');
+  await loadOpeners('eng');
   let listeners = 0;
   const [add, remove] = [window.addEventListener, window.removeEventListener];
   window.addEventListener = (type) => { if (type === 'resize') listeners += 1; };
   window.removeEventListener = (type) => { if (type === 'resize') listeners -= 1; };
   stops.push(() => { window.addEventListener = add; window.removeEventListener = remove; });
-  const w = world(defaultState());
-  stops.push(renderLesson(w.app, { subject: 'pm', moduleId: 'pm.perform', lessonId: lesson.id }, w.root));
+  const w = world(defaultState(), { openModule: whole, openModuleTerms: whole });
+  stops.push(renderLesson(w.app, { subject: 'eng', moduleId: 'eng.flow', lessonId: lesson.id }, w.root));
   await ticks(12);
   assert.ok(openerShown(w));
   assert.equal(listeners, 1);
@@ -539,5 +543,5 @@ test('a lesson without micro lessons: the opener is card 0 of its deck, and a sw
   key('ArrowRight');
   assert.equal(listeners, 1, 'the same deck goes on');
   assert.ok(!w.root.querySelector('.deck-top .opener-title'));
-  assert.equal((w.app.state.courses.pm.seenLevels || []).includes(`${p.moduleId}/${p.topicId}#${p.level}`), true);
+  assert.equal((w.app.state.courses.eng.seenLevels || []).includes(`${p.moduleId}/${p.topicId}#${p.level}`), true);
 });

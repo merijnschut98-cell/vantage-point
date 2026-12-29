@@ -1612,7 +1612,7 @@ export const dueSection = (width, { scheme = 'light', reduced = false, big = fal
     await page.evaluate(async (seed) => {
       const { loadModule, loadPictures } = await import('/src/content/courses/index.js');
       const get = async (id) => { const [l, n] = id.split('#r'); const m = l.split('.').slice(0, 2).join('.'); const mod = await loadModule(m.split('.')[0], m, 'nl'); return mod.lessons.find((x) => x.id === l).recall[n]; };
-      const recall = await Promise.all(['eng.flow.takt#r0', 'eng.flow.takt#r4', 'eng.quality.tolerance#r5', 'eng.quality.gauges#r1', 'eng.transformers.rating#r5', 'pm.perform.kpis#r3', 'eng.quality.variation#r5'].map(get));
+      const recall = await Promise.all(['eng.flow.takt#r0', 'eng.flow.takt#r4', 'eng.quality.tolerance#r5', 'eng.quality.gauges#r1', 'eng.transformers.rating#r5', 'perf.kpis.steer#r3', 'eng.quality.variation#r5'].map(get));
       const pics = await loadPictures('world.money');
       const chart = Object.keys(pics).find((k) => pics[k].kind === 'chart');
       recall.push({ ...recall[0], q: 'Wat lees je uit deze grafiek?', chart });

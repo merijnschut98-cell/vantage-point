@@ -73,7 +73,8 @@ export default {
      ],
      "example": {
       "kind": "worked",
-      "text": "A parts manufacturer gets customer complaints about late deliveries. The plant manager wants one KPI on the board: on-time delivery, in % of order lines (one product on one customer order), reported at the monthly meeting.\n\nStep 1: keep on-time delivery as the lagging result and write down when a line counts as late. One owner: the planning lead.\n\nStep 2: add one or two leading numbers the teams can move every week: schedule adherence at the bottleneck (the share of the planned work the slowest machine actually did that day) and the share of orders released with all materials in stock.\n\nStep 3: pair it with first-pass yield (on the floor often called first time right), the share of parts right the first time without rework, so on-time delivery isn’t bought by rushing parts out."
+      "text": "A parts manufacturer gets customer complaints about late deliveries. The plant manager wants one KPI on the board: on-time delivery, in % of order lines (one product on one customer order), reported at the monthly meeting.\n\nStep 1: keep on-time delivery as the lagging result and write down when a line counts as late. One owner: the planning lead.\n\nStep 2: next to on-time delivery, put one or two leading numbers the teams can move every week: schedule adherence at the bottleneck (the share of the planned work the slowest machine actually did that day) and the share of orders released with all materials in stock.\n\nStep 3: pair it with first-pass yield (on the floor often called first time right), the share of parts right the first time without rework, so on-time delivery isn’t bought by rushing parts out.",
+      "split": "Step 2: next to"
      },
      "ask": [
       "r2",
@@ -110,40 +111,39 @@ export default {
    "said": "What you hear in projects: “That’s a lagging number. What can the team move this week that tells us where it’s heading?”",
    "recall": [
     {
-     "q": "Which of these is a leading indicator for on-time delivery?",
+     "q": "A plant wants to know whether next month’s orders will be delivered on time. Which number shows you a problem coming, before any order is late?",
      "hint": "Look for the number that moves before anything is late.",
      "options": [
       "On-time delivery in % of order lines, last month",
       "Number of customer complaints about lateness, last quarter",
-      "Share of orders released with all materials in stock",
+      "Share of orders that start with all materials in stock",
       "Revenue per month from the orders that were delivered"
      ],
-     "answer": "Share of orders released with all materials in stock",
-     "why": "Missing materials cause late orders later on, so this number moves before the delivery result does. The others are measured after the fact."
+     "answer": "Share of orders that start with all materials in stock",
+     "why": "If material is missing at the start, the order will probably be late. So you see it while you can still do something. Such a number is called a leading indicator. The others tell you only afterwards what went wrong."
     },
     {
-     "q": "What turns a figure into a KPI?",
+     "q": "A dashboard shows twenty figures. The manager wants to know which of them are really KPIs. How do you recognise a KPI?",
      "hint": "Think of the difference between a number in a list and a number that steers.",
      "options": [
-      "It has been on the director’s dashboard for years",
-      "Someone acts on it when it moves",
-      "It is measured daily and recorded as a number",
-      "It comes straight from the ERP system (the central system for orders and stock)"
+      "It has been on the management’s dashboard for years",
+      "Someone does something when the figure changes",
+      "The figure is measured and recorded daily",
+      "It comes straight from the system for orders"
      ],
-     "answer": "Someone acts on it when it moves",
-     "lintOk": "pinned text of pm.perform.kpis: the recall slot keeps its wording",
-     "why": "A KPI exists to steer. A figure that triggers no action is information, however often it is measured."
+     "answer": "Someone does something when the figure changes",
+     "why": "Suppose a figure appears neatly on the dashboard each day, but nobody does anything when it drops. Then it only makes work for you. So ask with each figure: who does what if this changes? If there is no answer, it is information and not a KPI."
     },
     {
-     "q": "Why do you pair an output indicator with a quality indicator?",
+     "q": "A production line gets a target for the number of parts per shift. Why do you put the number of rejected parts next to it straight away?",
      "options": [
-      "To have more KPIs on the board",
-      "So output isn’t raised at the cost of quality",
-      "Because auditors require two indicators per team",
-      "To make the dashboard look balanced"
+      "Then there are more figures on the board for the overview",
+      "Then you see it when people work faster but less carefully",
+      "Then you meet the auditors’ demand: two figures per team",
+      "Then the board looks more balanced and calmer"
      ],
-     "answer": "So output isn’t raised at the cost of quality",
-     "why": "A single number gets pushed at the expense of what isn’t measured. The pair shows the side effect."
+     "answer": "Then you see it when people work faster but less carefully",
+     "why": "People pay attention to the number you ask about. If only the quantity counts, rushing is smart, even if more goes wrong. With the second number next to it, that shows. So next to a number for how much, always put one for how good."
     },
     {
      "q": "A grid team planned 240 jobs for one week, all fixed on the Monday of that week. By Friday it had completed 180 of those 240 jobs. What was its schedule completion for that week (the share of planned jobs completed in that week), in %?",
@@ -334,7 +334,8 @@ export default {
      ],
      "example": {
       "kind": "worked",
-      "text": "The press team of a parts manufacturer has twelve numbers on its board. Each week a quarter of an hour of the meeting goes on reading them out.\n\nSteer, five numbers: unplanned downtime in minutes per day, first-time-right in percent, the share of jobs that start with material and tooling ready, adherence to the press schedule and changeover time per tool change. The team can move them this week, they change a decision and a shift lead owns each one.\n\nReport, four numbers: delivery reliability to the customer, energy use, complaints per quarter and revenue. Planning, facilities and sales steer on these. The team sees them in the report.\n\nDrop, three numbers: total run hours, number of meetings and average hall temperature. Nobody does anything differently when they move.\n\nFive steering numbers sit within the rule of thumb, and the weekly meeting now covers what there is to do."
+      "text": "The press team of a parts manufacturer has twelve numbers on its board. Each week a quarter of an hour of the meeting goes on reading them out.\n\nSteer, five numbers: unplanned downtime in minutes per day, first-time-right in percent, the share of jobs that start with material and tooling ready, adherence to the press schedule and changeover time per tool change. The team can move them this week, they change a decision and a shift lead owns each one.\n\nReport, four of the twelve numbers: delivery reliability to the customer, energy use, complaints per quarter and revenue. Planning, facilities and sales steer on these. The team sees them in the report.\n\nDrop, three numbers: total run hours, number of meetings and average hall temperature. Nobody does anything differently when they move.\n\nFive steering numbers sit within the rule of thumb, and the weekly meeting now covers what there is to do.",
+      "split": "Report, four of"
      },
      "ask": [
       "r1",
@@ -2407,7 +2408,8 @@ export default {
      ],
      "example": {
       "kind": "worked",
-      "text": "A grid operator wants to shorten the time from a customer’s request to a working connection for small users, such as homes and small shops. The average is 26 weeks. The steps run one after another, and the data shows how long each step takes on average: intake 3 weeks, design and permits 9 weeks, waiting for a crew 10 weeks, execution 1 week, meter placement 3 weeks.\n\nStep 1: because the steps run one after another, lead time is their sum: 3 + 9 + 10 + 1 + 3 = 26 weeks. That is a math tree.\n\nStep 2: find the big branches: waiting for a crew (10) and design and permits (9). Execution (1) has little to win.\n\nStep 3: break “waiting for a crew” down further: is it crew capacity, or jobs bounced back because they weren’t ready? Give each step one owner and one weekly team number, such as the share of jobs that pass the readiness check, a check that design, permit and materials are in place before a crew is booked."
+      "text": "A grid operator wants to shorten the time from a customer’s request to a working connection for small users, such as homes and small shops. The average is 26 weeks. The steps run one after another, and the data shows how long each step takes on average: intake 3 weeks, design and permits 9 weeks, waiting for a crew 10 weeks, execution 1 week, meter placement 3 weeks.\n\nStep 1: because the steps run one after another, lead time is their sum: 3 + 9 + 10 + 1 + 3 = 26 weeks. That is a math tree.\n\nStep 2: find the big branches in those 26 weeks: waiting for a crew (10) and design and permits (9). Execution (1) has little to win.\n\nStep 3: break “waiting for a crew” down further: is it crew capacity, or jobs bounced back because they weren’t ready? Give each step one owner and one weekly team number, such as the share of jobs that pass the readiness check, a check that design, permit and materials are in place before a crew is booked.",
+      "split": "Step 2: find the big"
      },
      "ask": [
       "r2",
@@ -2442,7 +2444,7 @@ export default {
      "why": "In a sum tree the top moves by exactly what one branch gains or loses. Half of ten weeks comes off the total, no more and no less. It does not halve, because the other four steps stay as they are."
     },
     {
-     "q": "When do you stop breaking a KPI tree further down?",
+     "q": "You break a big goal down into ever smaller figures, which together form a KPI tree. When have you gone deep enough?",
      "options": [
       "After exactly three levels, whatever the goal is",
       "When you reach a number a team can act on every week",
@@ -2450,18 +2452,18 @@ export default {
       "When every department has a branch of its own"
      ],
      "answer": "When you reach a number a team can act on every week",
-     "why": "The point of the tree is to connect the goal to something a team can move. Going deeper adds detail nobody steers on."
+     "why": "A goal like “lower costs” is too big for a team. You split it until you reach something the team can act on this week, such as wasted material per shift. If you go further, you get numbers nobody does anything with."
     },
     {
-     "q": "Why is “cut lead time by 20%” a weak target for a single field crew?",
+     "q": "Management wants a connection to be ready 20% faster, from request to delivery. One field crew gets exactly that as its target. Why does that not work well?",
      "options": [
       "20% is too low to make a field crew change the way it works",
-      "A slice of the board number, not a driver the crew controls",
+      "The crew has influence on just a small part of that time",
       "Lead time can’t be measured reliably for a single field crew",
       "Field crews should not get targets of their own; the region does"
      ],
-     "answer": "A slice of the board number, not a driver the crew controls",
-     "why": "A crew influences part of the lead time. Its target should be its own driver, such as jobs started on the planned day."
+     "answer": "The crew has influence on just a small part of that time",
+     "why": "The crew digs and connects, but has no say over the request or the permit. If things go wrong there, it misses its target however well it works. Better give it a number from its own work, such as jobs started on the planned day."
     }
    ],
    "practice": [
@@ -2656,7 +2658,7 @@ export default {
       "kind": "faded",
       "text": "The management team of a grid operator wants shorter outages. You draw a tree: duration = detecting the fault + travel + finding the cause + repair + switching back, a sum because the steps follow each other. Last year’s average is 96 minutes: 6, 24, 41, 19 and 6. The director wants every box measured weekly, down to five levels. The planning manager says travel is “just traffic”.",
       "ask": "What do you propose about the type of tree and the depth?",
-      "reveal": "Keep the math tree at the top, because the steps really follow each other and the sum is honest. Check that finding the cause and repair do not overlap.\n\nGo deeper only under finding the cause, the biggest step at 41 minutes. There no formula is known, so make it a logic tree: information from the control room, remote diagnosis and the crew on site. Travel gets one more level at most, such as dispatch time, which a team can move. Detecting and switching back stay as they are.\n\nShow the director the top two levels and the red branch, and the crews their own branches. Put a guard next to a faster diagnosis, such as the share of repairs done right the first time."
+      "reveal": "Keep the math tree at the top, because the steps really follow each other. Check that finding the cause and repair do not overlap.\n\nGo deeper only under finding the cause, the biggest step at 41 minutes. There no formula is known, so make it a logic tree: information from the control room, remote diagnosis and the crew on site. Travel gets one more level at most, such as dispatch time, which a team can move. Detecting and switching back stay as they are.\n\nShow the director the top two levels and the red branch, and the crews their own branches. Put a guard next to a faster diagnosis, such as the share of repairs done right the first time."
      },
      "ask": [
       "r3",
@@ -2825,16 +2827,16 @@ export default {
    "title": "Strategy maps and testing the links",
    "pre": [
     {
-     "q": "How does Kaplan and Norton’s strategy map connect the four perspectives of the balanced scorecard?",
+     "q": "A board draws its strategy as a map with four layers: learning, processes, customers and money, with arrows between them. The financial director wants to drop a training: “It brings in nothing.” What does the map show him?",
      "hint": "Ask yourself: if one objective succeeds, what does that do for the others?",
      "options": [
-      "As four separate lists, owned by four different directors",
-      "As a ranking that shows which perspective matters most this year",
-      "As a table listing the department behind a perspective",
-      "As a chain of cause and effect, from learning to finance"
+      "How much the training costs next to what it brings in",
+      "Which processes must improve before the training",
+      "Which employees need the training the most",
+      "Through which steps the training should earn money"
      ],
-     "answer": "As a chain of cause and effect, from learning to finance",
-     "why": "Skills and systems enable better processes, which give customers what they value, which drives financial results."
+     "answer": "Through which steps the training should earn money",
+     "why": "The arrows run from learning to money: better trained people make fewer mistakes, the customer gets his order on time and buys more often. Whether that really happens here you still have to measure. What the training costs is in the budget. Kaplan and Norton call this a strategy map."
     }
    ],
    "parts": [
@@ -2945,37 +2947,37 @@ export default {
      "why": "An objective without a measure is a gap in the story: nobody sees whether it moves. Orphans are the reverse, measures without an objective."
     },
     {
-     "q": "Nørreklit wrote a well-known critique of the balanced scorecard. Which point did it make?",
+     "q": "On a company’s strategy map an arrow runs from “more training” to “more profit”. This year both went up. “You see, the map is right,” says the director. Which objection fits the criticism of researcher Hanne Nørreklit?",
      "options": [
-      "It has too few financial measures for listed companies",
-      "It does not allow measures outside the four perspectives",
-      "It was designed for service firms and fails in plants",
-      "Its arrows are assumed to be causes, and time lags are ignored"
+      "“Training belongs under processes on a map like that.”",
+      "“Profit is not a good figure to follow a strategy.”",
+      "“A map like that needs more arrows between the goals.”",
+      "“The profit may have risen because of something else.”"
      ],
-     "answer": "Its arrows are assumed to be causes, and time lags are ignored",
-     "why": "Many arrows are logical links, not proven causes, and the effect can take a year to show."
+     "answer": "“The profit may have risen because of something else.”",
+     "why": "An arrow is an expectation, not proof. Perhaps the market picked up. Training may also take a year to have an effect, and then this profit does not belong to it. So look at what happens between the two: did the trained people really make fewer mistakes?"
     },
     {
-     "q": "Changeover time on the bottleneck fell by a third over six months, but lead time didn’t move. What is the best first conclusion?",
+     "q": "You expected orders to be finished sooner if you changed over the busiest machine faster. After six months changeovers are a third shorter, but orders still take as long. What do you do first?",
      "options": [
-      "Lead time is a weak measure and should leave the map",
-      "Check the arrow: batch size may block the effect",
-      "The bottleneck data is wrong, so measure changeover time again",
-      "Six months is too short, so just wait another year"
+      "Stop measuring the lead time of orders, because it reacts too slowly",
+      "Check whether your expectation holds: batches may still be too large",
+      "Measure changeover time again, because that data must be wrong",
+      "Wait another year, because six months is too short for this"
      ],
-     "answer": "Check the arrow: batch size may block the effect",
-     "why": "Shorter changeovers only shorten lead time if batches get smaller too. The arrow is a hypothesis to test."
+     "answer": "Check whether your expectation holds: batches may still be too large",
+     "why": "Faster changeovers help an order only if you also run smaller batches because of them. If batches stay large, an order waits just as long for its turn. Your expectation was an assumption. Waiting or measuring differently does not change that."
     },
     {
-     "q": "For a measure on the scorecard you can’t draw an arrow to any strategic objective. What do you say about it?",
+     "q": "Your client has a scorecard: one sheet with the figures that show whether his strategy is working. One figure on it fits none of the objectives in that strategy. What do you advise him?",
      "options": [
-      "It is a lagging figure and belongs in the financial perspective",
-      "It is an orphan measure: keep it in reporting, but off the scorecard",
-      "It is a figure without an owner: assign an owner first",
-      "The arrow appears by itself after a year; leave the figure on the scorecard"
+      "Put it with the figures about money, because it belongs there",
+      "Follow it in an ordinary report and take it off this sheet",
+      "First appoint someone who will keep an eye on this figure",
+      "Leave it, because the link will show by itself after a year"
      ],
-     "answer": "It is an orphan measure: keep it in reporting, but off the scorecard",
-     "why": "It may still be reported, but it doesn’t tell the strategy’s story, so it doesn’t belong on the scorecard."
+     "answer": "Follow it in an ordinary report and take it off this sheet",
+     "why": "On this sheet you want to see quickly whether the strategy is working, and a loose figure distracts from that. It may be useful for the daily work, so don’t throw it away. If you appoint someone for it, it still belongs to nothing. Such a figure is called an orphan measure."
     }
    ],
    "practice": [
@@ -3349,7 +3351,8 @@ export default {
      ],
      "example": {
       "kind": "worked",
-      "text": "A parts manufacturer reports 96% on-time delivery, but customers complain about late orders. You read the query behind the number, the instruction the system uses to work it out. Order lines are measured against the last re-promised date, so the date after the delay. And they count as on time as soon as the first part has shipped. With sales and planning you fill in the card. Each field shows what was filled in.\n\nName and decision: on-time delivery: must planning step in?\nFormula: order lines complete and on time, divided by all order lines that were due\nIncluded: customer order lines, against the first confirmed date\nExcluded: internal orders\nSource: the ERP system\nFrequency: every week\nOwner: the planning lead\nTarget and trigger: target 92%; below 85% we look for the cause\nDirection: higher is better\n\nRecompute last quarter this way and the number will probably come out much lower. That is the honest starting point."
+      "text": "A parts manufacturer reports 96% on-time delivery, but customers complain about late orders. You read the query behind the number, the instruction the system uses to work it out. Order lines are measured against the last re-promised date, so the date after the delay. And they count as on time as soon as the first part has shipped. With sales and planning you fill in the KPI card for on-time delivery. Each field shows what was filled in.\n\nName and decision: on-time delivery: must planning step in?\nFormula: order lines complete and on time, divided by all order lines that were due\nIncluded: customer order lines, against the first confirmed date\nExcluded: internal orders\nSource: the ERP system\nFrequency: every week\nOwner: the planning lead\nTarget and trigger: target 92%; below 85% we look for the cause\nDirection: higher is better\n\nRecompute last quarter this way and the number will probably come out much lower. That is the honest starting point.",
+      "split": "With sales and planning you"
      },
      "pictures": [
       {
@@ -3430,7 +3433,7 @@ export default {
      "why": "340 / 400 = 0.85. The 44 re-promised lines stay late against the first confirmed date."
     },
     {
-     "q": "A KPI figure is disputed in the review every time. What does an operational definition make possible?",
+     "q": "A KPI figure is disputed in every review. So you write down exactly what counts and how you measure it. How can you tell that this description works?",
      "options": [
       "The target can be set before the baseline is measured",
       "The KPI can be calculated automatically in the ERP system",
@@ -3438,21 +3441,21 @@ export default {
       "Departments can use the version that suits their work"
      ],
      "answer": "Two people measuring the same week get the same number",
-     "why": "It fixes what counts, how and from where, so the number no longer depends on who calculates it."
+     "why": "Such an operational definition fixes what counts, how and from where, so the number no longer depends on who calculates it."
     },
     {
-     "q": "Average order lead time is 10 days, but some customers wait more than 30. What do you add to the board?",
+     "q": "An order takes 10 days on average, but some customers wait more than 30. The board now shows only the average. What do you add, so that you see those long waits?",
      "options": [
       "The same average, recalculated daily instead of weekly",
-      "The 90th percentile of lead time, next to the average",
+      "Within how many days nine out of ten orders are finished",
       "A second average, worked out per customer instead of per order",
       "The lead time of the fastest order shipped in the week"
      ],
-     "answer": "The 90th percentile of lead time, next to the average",
-     "why": "The average hides the long waits; the 90th percentile shows how long the slow orders take."
+     "answer": "Within how many days nine out of ten orders are finished",
+     "why": "Say it shows 28 days: then one in ten orders takes even longer than 28 days. An average does not show you that, however often you work it out. This number is called the 90th percentile."
     },
     {
-     "q": "From March, planned changeovers count as lost time in OEE. What do you do on the trend chart?",
+     "q": "A chart shows OEE each month, the share of planned time in which a machine makes good parts. From March, planned changeover time counts as a loss. What do you do on the chart?",
      "options": [
       "Mark a break in the series and show both versions for a while",
       "Nothing; the trend will settle by itself within a few months",
@@ -3535,7 +3538,7 @@ export default {
    "terms": [
     {
      "term": "KPI card",
-     "def": "One page per KPI with its decision, formula, inclusions and exclusions, source, frequency, owner, target, trigger and direction."
+     "def": "One page that says why you measure a number, how you calculate it, what counts, where it comes from, who owns it and at which value you act."
     },
     {
      "term": "Denominator",
