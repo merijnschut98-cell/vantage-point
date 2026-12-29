@@ -285,19 +285,19 @@ Every name is a label `{ nl, en }` unless it says otherwise. Each shape refuses 
 
 | Shape | Picture | Data | Card |
 |---|---|---|---|
-| `talktable` | Two people at a table with the number on it, two thought clouds above one of them | `fact`, `guess`, `view`, `you`, `other` L | `perf.conversation.purpose.split` |
+| `talktable` | Two people at a table with the number on it, one thought cloud above you | `fact`, `guess`, `view`, `you`, `other` L | `perf.conversation.purpose.split` |
 | `talkround` | Three steps in a ring, a dashed way back to the first | `facts`, `factsAsk`, `cause`, `causeAsk`, `deal`, `dealAsk`, `next` L | `perf.conversation.dialogue.agreement` |
-| `talkrepeat` | Two rows of weeks: one coloured, all coloured | `once`, `note`, `again`, `agree`, `weeks` L | `perf.conversation.dialogue.cause` |
+| `talkrepeat` | Two rows of eight weeks: one coloured, five coloured | `once`, `note`, `again`, `agree`, `weeks` L | `perf.conversation.dialogue.cause` |
 | `talkfork` | A stuck talk in the middle, four signed ways out | `stuck` L; `ways` (4 L: on, look, stop, two of you) | `perf.conversation.stuck.boss` |
-| `talkline` | A dashed line between your side and theirs, health below both | `you`, `them`, `work`, `person`, `over`, `health` L; `asks` (3 L) | `perf.conversation.person.handover` |
-| `talkfocus` | A falling line from the task to the person, a sentence at each end | `help`, `attention`, `task`, `self`, `taskSay`, `selfSay` L | `perf.conversation.task.work` |
+| `talksign` | Five signposts, a dashed line under the first (yours) | `signs` (5 of [subject L, who L]) | `perf.conversation.person.handover` |
+| `talkfocus` | A falling line from the task to the person, a sentence at each end | `help`, `note`, `attention`, `task`, `self`, `taskSay`, `selfSay` L | `perf.conversation.task.work` |
 | `talkpast` | Six weeks before and six now of one crew, another crew crossed out | `title`, `before`, `now`, `other` L; `values` (12, the last six all above the first six) | `perf.conversation.teamnumbers.past` |
-| `talkloop` | Ring of number, crew and action with four numbered breaks | `number`, `crew`, `act` L; `breaks` (4 L: late, what, influence, league) | `perf.conversation.nohelp.reasons` |
-| `talktally` | A sheet on a clipboard with three things to note | `title` L; `rows` (3 L) | `perf.conversation.coach.look` |
-| `talkaction` | A vague action line, then three fields filled in | `vague` L; `fields`, `filled` (3 L) | `perf.conversation.owner.example` |
+| `talkloop` | Ring of number, crew and action with four numbered breaks | `number`, `crew`, `act` L; `breaks` (4 L, along the ring: to the crew, at the crew, to action, back to the number) | `perf.conversation.nohelp.reasons` |
+| `talktally` | An observation sheet, filled in: strokes, first words, yes or no | `title`, `quote`, `yes`, `no` L; `rows` (3 L); `who` (2 L, the first talks most) | `perf.conversation.coach.look` |
+| `talkaction` | A vague action, three open questions, and what was filled in behind each | `vague` L; `fields`, `filled` (3 L) | `perf.conversation.owner.arrange` |
 | `talkstool` | A stool: a yes on three legs | `seat` L; `legs` (3 of [name L, question L]) | `perf.conversation.agree.no` |
 | `talkdetour` | A road with a block and a dotted way round | `now`, `goal`, `block`, `detour` L | `perf.conversation.agree.if` |
-| `talknet` | All lines from you, against lines between the team | `chase`, `each`, `you` L | `perf.conversation.peers.back` |
+| `talknet` | All lines from you, against a line between each pair of the team | `chase`, `each`, `you` L | `perf.conversation.peers.back` |
 
 ## Data of the shapes in `modelagile.js`
 

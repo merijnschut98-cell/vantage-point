@@ -24,11 +24,11 @@ test('every talk drawing is a shape and is used by a card', () => {
   }
 });
 
-test('talkrepeat: a one-off fills one week, a pattern more than half of them', () => {
+test('talkrepeat: a one-off fills one week, a pattern more than half of them but not all', () => {
   const on = ofClass(drawn('dialogue.cause'), 'mc-cell-on', 'rect');
   const top = Math.min(...on.map((r) => r.attrs.y));
   assert.equal(on.filter((r) => r.attrs.y === top).length, 1);
-  assert.ok(on.filter((r) => r.attrs.y > top).length > 4);
+  assert.equal(on.filter((r) => r.attrs.y > top).length, 5);
 });
 
 test('talkfocus: the help runs down from the task to the person', () => {
@@ -46,13 +46,15 @@ test('talkpast: these weeks lie above the weeks before, and weeks that overlap a
   refused('teamnumbers.past', (d) => ({ values: [...d.values].reverse() }), /above/);
 });
 
-test('talkfork, talkstool, talkloop, talktally, talkline and talkaction refuse another number of parts', () => {
+test('talkfork, talkstool, talkloop, talktally, talksign and talkaction refuse another number of parts', () => {
   refused('stuck.boss', (d) => ({ ways: d.ways.slice(1) }), /four/);
   refused('agree.no', (d) => ({ legs: d.legs.slice(1) }), /three/);
   refused('nohelp.reasons', (d) => ({ breaks: d.breaks.slice(1) }), /four/);
   refused('coach.look', (d) => ({ rows: d.rows.slice(1) }), /three/);
-  refused('person.handover', (d) => ({ asks: d.asks.slice(1) }), /three/);
-  refused('owner.example', (d) => ({ filled: d.filled.slice(1) }), /three/);
+  refused('coach.look', (d) => ({ who: d.who.slice(1) }), /two/);
+  refused('person.handover', (d) => ({ signs: d.signs.slice(1) }), /five/);
+  refused('person.handover', (d) => ({ signs: d.signs.map((s) => s.slice(1)) }), /five/);
+  refused('owner.arrange', (d) => ({ filled: d.filled.slice(1) }), /three/);
 });
 
 test('talknet: above every line starts at you, below each pair of the team has one', () => {
@@ -60,6 +62,23 @@ test('talknet: above every line starts at you, below each pair of the team has o
   const star = lines.filter((l) => l.attrs.x1 === 150 && l.attrs.y1 === 50);
   assert.equal(star.length, 4);
   assert.equal(lines.length - star.length, 6);
+});
+
+test('talksign: only the first sign is yours, and it stands above the dashed line', () => {
+  const nodes = drawn('person.handover');
+  const [dash] = ofClass(nodes, 'mc-dash', 'line');
+  const [mine, ...more] = ofClass(nodes, 'mc-cell-on', 'polygon');
+  assert.equal(more.length, 0);
+  const ys = (n) => n.attrs.points.split(' ').map((p) => Number(p.split(',')[1]));
+  assert.ok(Math.max(...ys(mine)) < dash.attrs.y1);
+  for (const n of ofClass(nodes, 'mc-ext-solid', 'polygon')) assert.ok(Math.min(...ys(n)) > dash.attrs.y1);
+});
+
+test('talktally: the leader has more strokes than the others', () => {
+  const strokes = ofClass(drawn('coach.look'), 'mc-bone', 'line').filter((l) => l.attrs.x1 >= 150);
+  const boss = strokes.filter((l) => l.attrs.y1 < 116).length;
+  assert.equal(boss, 15);
+  assert.equal(strokes.length - boss, 3);
 });
 
 test('the file stays small and is in the shell', () => {

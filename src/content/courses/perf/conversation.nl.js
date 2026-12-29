@@ -361,7 +361,7 @@ export default {
      ],
      "model": {
       "id": "perf.conversation.dialogue.agreement",
-      "after": 1
+      "after": 0
      }
     }
    ],
@@ -963,7 +963,7 @@ export default {
      ],
      "model": {
       "id": "perf.conversation.person.handover",
-      "after": "example"
+      "after": 1
      }
     }
    ],
@@ -2215,7 +2215,11 @@ export default {
       "r2",
       "c0",
       "c1"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.owner.arrange",
+      "after": 1
+     }
     },
     {
      "id": "example",
@@ -2232,11 +2236,7 @@ export default {
      ],
      "ask": [
       "r3"
-     ],
-     "model": {
-      "id": "perf.conversation.owner.example",
-      "after": "example"
-     }
+     ]
     }
    ],
    "said": "Wat je hoort in projecten: “Daar hadden we het toch over? Ik dacht dat jij het deed.”",
@@ -3128,7 +3128,7 @@ export default {
      ],
      "model": {
       "id": "perf.conversation.peers.back",
-      "after": "example"
+      "after": 1
      }
     }
    ],
