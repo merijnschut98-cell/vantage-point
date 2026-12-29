@@ -138,7 +138,7 @@ export default {
           why: 'Monarchie of republiek gaat over het staatshoofd, niet over vrijheid. Een stembus is niet genoeg, en hoeveel macht een president heeft verschilt per land.',
         },
         {
-          q: 'In Duitsland leidt de bondskanselier de regering en is de bondspresident het staatshoofd. Welk woord past bij de taak van de kanselier?',
+          q: 'In Duitsland bestuurt de bondskanselier met zijn ministers het land en is de bondspresident het staatshoofd. Welk woord past bij de taak van de kanselier?',
           kind: 'gap',
           hint: 'Het gaat om het dagelijkse bestuur, niet om het vertegenwoordigen van het land.',
           text: 'De kanselier is het hoofd van de ___.',

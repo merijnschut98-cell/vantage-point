@@ -138,7 +138,7 @@ export default {
           why: 'Monarchy or republic is about the head of state, not about freedom. A ballot box is not enough, and how much power a president has differs per country.',
         },
         {
-          q: 'In Germany the federal chancellor leads the government and the federal president is head of state. Which term fits the chancellor’s job?',
+          q: 'In Germany the federal chancellor runs the country with ministers and the federal president is head of state. Which term fits the chancellor’s job?',
           kind: 'gap',
           hint: 'It is about the daily running of the country, not about representing it.',
           text: 'The chancellor is the head of ___.',
