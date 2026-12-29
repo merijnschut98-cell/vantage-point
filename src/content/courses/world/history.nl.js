@@ -321,7 +321,7 @@ export default {
             ['Iemand in India die kleding koopt', 'Dezelfde kleren voor minder geld'],
             ['Een wever in India', 'Vaak geen vak meer, wel werk als landarbeider'],
             ['De eigenaar van een vroege Engelse fabriek', 'Meer winst, omdat de lonen vlak bleven'],
-            ['Een achterkleinkind van een vakman in Londen', 'Een loon dat eindelijk meestijgt'],
+            ['Een achterkleinkind van een vakman in Londen', 'Een loon dat eindelijk stijgt'],
           ],
           why: 'Wat de wever overkwam, beschreef de Indiër Romesh Dutt in 1904. Vraag bij nieuwe techniek dus niet alleen of ze iets oplevert, maar ook voor wie en wanneer.',
         },
@@ -1257,7 +1257,7 @@ export default {
           kind: 'match',
           hint: 'Let op: vindt iemand excuses niet nodig, niet genoeg, te laat of te breed?',
           pairs: [
-            ['“Dit is eeuwen geleden, daar kan niemand iets aan doen.”', 'Niet nodig'],
+            ['“Slavernij is zo lang geleden, daar kan niemand van nu iets aan doen.”', 'Niet nodig'],
             ['“Woorden zijn mooi, maar er moet ook geld komen.”', 'Niet genoeg'],
             ['“Mijn ouders hebben dit niet meer mogen horen.”', 'Hadden eerder moeten komen'],
             ['“Nu lijkt het of elke soldaat een misdadiger was.”', 'Een hele groep krijgt de schuld'],
@@ -2913,7 +2913,7 @@ export default {
           hint: 'Vraag bij elke uitspraak: wie doet hier iets, of wat ging er mis?',
           pairs: [
             ['Druk vanuit het westen', '“Amerika bleef druk zetten met wapens en bondgenoten.”'],
-            ['Hervormingen in Moskou', '“Moskou stuurde in 1989 geen tanks. Vroeger deed het dat wel.”'],
+            ['Hervormingen in Moskou', '“De nieuwe leider liet meer toe en stuurde in 1989 geen tanks.”'],
             ['Protest op straat', '“De pleinen stroomden vol, en toen gaf de regering op.”'],
             ['Een zwakke economie', '“De fabrieken en boerderijen brachten te weinig op.”'],
           ],

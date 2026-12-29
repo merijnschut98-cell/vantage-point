@@ -319,7 +319,7 @@ export default {
             ['Someone in India who buys clothes', 'The same clothes for less money'],
             ['A weaver in India', 'Often no trade left, but work as a farm labourer'],
             ['The owner of an early English factory', 'More profit, as wages stayed flat'],
-            ['A great-grandchild of a craftsman in London', 'Pay that at last begins to rise'],
+            ['A great-grandchild of a craftsman in London', 'Pay that is rising at last'],
           ],
           why: 'What happened to the weaver was described by the Indian Romesh Dutt in 1904. So with new technology ask not only whether it brings gains, but also for whom and when.',
         },
@@ -495,7 +495,7 @@ export default {
           hint: 'In each sentence, look for what made the difference.',
           pairs: [
             ['“You only build a machine when people are expensive.”', 'Prices'],
-            ['“Inventors got scholars at their workbench.”', 'Knowledge'],
+            ['“Scholars came to help inventors in their workshops.”', 'Knowledge'],
             ['“In China a strong government held back new things.”', 'State and culture'],
             ['“There was coal nearby, and enslaved people overseas made the sugar.”', 'Coal and colonies'],
           ],
@@ -1254,7 +1254,7 @@ export default {
           kind: 'match',
           hint: 'Does someone find the apologies unnecessary, not enough, too late or too broad?',
           pairs: [
-            ['“This was centuries ago; nobody can help that.”', 'Not needed'],
+            ['“Slavery is so long ago; nobody alive today can help that.”', 'Not needed'],
             ['“Words are nice, but there must be money too.”', 'Not enough'],
             ['“My parents did not live to hear this.”', 'Should have come sooner'],
             ['“Now it seems as if every soldier was a criminal.”', 'A whole group gets the blame'],
@@ -2910,7 +2910,7 @@ export default {
           hint: 'With each remark ask: who is doing something here, or what went wrong?',
           pairs: [
             ['Pressure from the west', '“America kept up the pressure with weapons and allies.”'],
-            ['Reforms in Moscow', '“Moscow sent no tanks in 1989. In earlier years it did.”'],
+            ['Reforms in Moscow', '“The new leader allowed more, and sent no tanks in 1989.”'],
             ['Protest in the streets', '“The squares filled up, and then the government gave in.”'],
             ['A weak economy', '“The factories and farms produced too little.”'],
           ],

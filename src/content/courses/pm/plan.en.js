@@ -3582,9 +3582,9 @@ export default {
           q: 'The warehouse gets a new layout. In the overview of roles (RACI) everyone gets a letter. Which letter fits which person?',
           kind: 'match',
           pairs: [
-            ['R', 'Sofie draws the new place of every rack'],
+            ['R', 'Sofie draws where every rack will stand'],
             ['A', 'Henk, the manager, declares the layout finished or sends it back'],
-            ['C', 'Ali, on the forklift, says before the choice where it gets tight'],
+            ['C', 'Ali, on the forklift, says before the decision where space will be tight'],
             ['I', 'Noor in purchasing gets the drawing after the decision'],
           ],
           why: 'Sofie makes the drawing, so she is Responsible. Henk owns the result: Accountable, and there is exactly one. Ali has a say before the decision: Consulted. Noor only hears what was decided: Informed.',
