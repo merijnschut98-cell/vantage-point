@@ -47,11 +47,12 @@ export function pair(m, L) {
   return [out, y - 14];
 }
 
-// Words from one sentence, each on a hook; the marked one has the most behind it. words { word, big }, note.
+// Words from one sentence, each on a hook; the marked one has the most behind it. words { word, big }, note, said? (the sentence, above).
 export function hooks(m, L) {
   need(m.words.length >= 2 && m.words.length <= 4 && m.words.filter((w) => w.big).length === 1, 'words: two to four, one of them big');
-  const out = [line(36, 4, 36, 4 + m.words.length * 62, 'mc-axis')];
-  let y = 14;
+  const top = m.said ? tall(L(m.said), 280) + 14 : 0;
+  const out = [...(m.said ? text(150, 18, L(m.said), { width: 280, cls: 'mc-b', from: 'top' }) : []), line(36, top + 4, 36, top + 4 + m.words.length * 62, 'mc-axis')];
+  let y = top + 14;
   for (const w of m.words) {
     out.push(path(`M36 ${y + 12}H70q14 0 14 14a9 9 0 0 1 -18 2`, 'mc-ladder'));
     out.push(rect(96, y, 200, 44, w.big ? 'mc-cell-on' : 'mc-cell', 10), ...text(196, y + 22, L(w.word), { width: 186, cls: w.big ? 'mc-big mc-on' : 'mc-b' }));
@@ -152,7 +153,7 @@ export function torso(m, L) {
   const out = [];
   [[m.low, 75], [m.high, 225]].forEach(([s, cx], i) => {
     out.push(dot(cx, 60, 18, 'mc-node'), path(`M${cx - 44} 112Q${cx - 40} 88 ${cx} 86Q${cx + 40} 88 ${cx + 44} 112L${cx + 32} 232H${cx - 32}Z`, 'mc-cell'));
-    out.push(path(i ? `M${cx - 36} 150Q${cx} 126 ${cx + 36} 150` : `M${cx - 34} 176Q${cx} 188 ${cx + 34} 176`, 'mc-curve'));
+    out.push(path(i ? `M${cx - 36} 152Q${cx} 112 ${cx + 36} 152` : `M${cx - 34} 180Q${cx} 164 ${cx + 34} 180`, 'mc-curve'));
     if (i) for (const d of [-1, 1]) out.push(line(cx + d * 40, 88, cx + d * 40, 60, 'mc-hop'), arrow(cx + d * 40, 46, 0, -1, 'mc-head-on', 14));
     else for (const d of [-1, 1]) out.push(line(cx + d * 36, 206, cx + d * 52, 206, 'mc-hop'), arrow(cx + d * 66, 206, d, 0, 'mc-head-on', 14));
     out.push(...text(cx, 22, L(s.name), { width: 140, cls: 'mc-big' }), ...text(cx, 258, L(s.note), { width: 138, from: 'top' }));

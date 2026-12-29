@@ -12,11 +12,11 @@ export default {
     alt: L('Bovenaan spraak met pauzes: alles telt mee in de spreeksnelheid. Onderaan dezelfde spraak zonder pauzes: de articulatiesnelheid.', 'On top speech with pauses: all of it counts in the speaking rate. Below the same speech without pauses: the articulation rate.'),
     draw: {
       all: L('Spreeksnelheid', 'Speaking rate'), talk: L('pauzes tellen mee', 'pauses count'), pause: L('pauze', 'pause'),
-      bare: L('Articulatiesnelheid', 'Articulation rate'), only: L('alleen het praten', 'the talking only'),
+      bare: L('Articulatiesnelheid', 'Articulation rate'), only: L('alleen het praten', 'only the talking'),
     },
     parts: [
       [L('Spreeksnelheid', 'Speaking rate'), L('Lettergrepen per seconde. De pauzes tellen mee.', 'Syllables per second. Here the pauses count.')],
-      [L('Articulatiesnelheid', 'Articulation rate'), L('Hoe snel je praat: alleen het praten telt.', 'How fast you talk: the talking only.')],
+      [L('Articulatiesnelheid', 'Articulation rate'), L('Hoe snel je praat: alleen het praten telt.', 'How fast you talk: only the talking counts.')],
       [L('Vergelijk met jezelf', 'Compare with yourself'), L('Er is geen norm waaraan je moet voldoen.', 'There is no norm you have to meet.')],
     ],
     work: L('Je maakt meer pauzes en praat verder even snel. Je spreeksnelheid gaat omlaag, je articulatiesnelheid blijft gelijk.', 'You pause more and otherwise talk as fast as before. Your speaking rate drops, your articulation rate stays the same.'),
@@ -97,14 +97,14 @@ export default {
     alt: L('Dezelfde zin vier keer, steeds met nadruk op een ander woord en met wat het dan betekent.', 'The same sentence four times, each time stressing another word, with what it then means.'),
     draw: {
       words: [L('Wij', 'We'), L('testen', 'test'), L('vrijdag', 'Friday'), L('pomp 2', 'pump 2')],
-      means: [L('niet de leverancier', 'not the supplier'), L('nog niet vervangen', 'not replacing yet'), L('niet eerder', 'not any earlier'), L('niet pomp 1', 'not pump 1')],
+      means: [L('niet de leverancier', 'not the supplier'), L('nog niet vervangen', 'not replacing yet'), L('niet op een andere dag', 'not on another day'), L('niet pomp 1', 'not pump 1')],
     },
     parts: [
       [L('Nadruk', 'Stress'), L('Het woord met nadruk zegt wat het niet is.', 'The stressed word says what it is not.')],
       [L('Zelfde woorden', 'Same words'), L('De zin verandert niet, de boodschap wel.', 'The sentence stays, the message changes.')],
       [L('Kies vooraf', 'Choose first'), L('Vraag je af wat de ander nu verkeerd zou kunnen denken.', 'Ask yourself what the other might get wrong now.')],
     ],
-    work: L('“Wij testen vrijdag pomp 2.” Met nadruk op steeds een ander woord hoor je: niet de leverancier, nog niet vervangen, niet eerder, niet pomp 1.', '“We test pump 2 on Friday.” Stress another word each time and you hear: not the supplier, not replacing yet, not any earlier, not pump 1.'),
+    work: L('“Wij testen vrijdag pomp 2.” Met nadruk op steeds een ander woord hoor je: niet de leverancier, nog niet vervangen, niet op een andere dag, niet pomp 1.', '“We test pump 2 on Friday.” Stress another word each time and you hear: not the supplier, not replacing yet, not on another day, not pump 1.'),
   },
 
   'speak.voice.stress.how': {
@@ -242,9 +242,9 @@ export default {
       zones: [{ to: 30, label: L('in', 'in') }, { to: 100, label: L('uit, langer', 'out, longer') }],
     },
     parts: [
-      [L('In', 'In'), L('Rustig door je neus, zo komt er lucht in je longen.', 'Calmly through your nose: that puts air in your lungs.')],
+      [L('In', 'In'), L('Rustig door je neus, zoals altijd: zo komt er lucht in je longen. Niet dieper.', 'Calmly through your nose, as always: that puts air in your lungs. No deeper.')],
       [L('Uit', 'Out'), L('Langzaam door licht getuite lippen, langer dan in.', 'Slowly through lightly pursed lips, longer than in.')],
-      [L('Hoe lang', 'How long'), L('Ongeveer een minuut, in je eigen tempo. Duizelig? Adem weer gewoon.', 'About a minute, at your own pace. Dizzy? Breathe normally again.')],
+      [L('Hoe lang', 'How long'), L('Ongeveer een minuut, in je eigen tempo. Licht in je hoofd of tintelende handen? Adem weer gewoon.', 'About a minute, at your own pace. Light-headed or tingling hands? Breathe normally again.')],
     ],
     work: L('In de lift naar een klant: twee of drie rustige keren uit, langer dan in. Niemand ziet het.', 'In the lift up to a client: two or three calm breaths out, longer than in. Nobody sees it.'),
   },
@@ -285,7 +285,7 @@ export default {
       [L('Toon', 'Pitch'), L('Je toon mag wel dalen, dat klinkt afgerond. Je volume niet.', 'Your pitch may drop, that sounds finished. Your volume should not.')],
       [L('Verschil', 'Difference'), L('Volume zakt weg: het laatste woord verdwijnt. Volume blijft: het laatste woord komt aan.', 'Volume fades: the last word is lost. Volume holds: the last word arrives.')],
     ],
-    work: L('“De keuring is donderdag.” Hoort de ander “donder…”, dan was je lucht op. Zeg de zin opnieuw en haal de g.', '“The inspection is on Thursday.” If they hear “Thurs…”, you ran out of air. Say it again and finish the word.'),
+    work: L('“De keuring is donderdag.” Hoort de ander “donder…”, dan was je lucht op. Zeg de zin opnieuw, tot en met de g.', '“The inspection is on Thursday.” If they hear “Thurs…”, you ran out of air. Say it again, to the end of the word.'),
   },
 
   'speak.voice.presence.together': {
@@ -296,13 +296,14 @@ export default {
     alt: L('Een driehoek met tempo, toonhoogte en volume als zijden en uitstraling in het midden.', 'A triangle with pace, pitch and volume as its sides and presence in the middle.'),
     draw: {
       sides: [L('Tempo', 'Pace'), L('Toonhoogte', 'Pitch'), L('Volume', 'Volume')],
+      plain: true,
       inside: L('Uitstraling', 'Presence'),
       note: L('wie aan één trekt, beweegt alle drie', 'pull one and all three move'),
     },
     parts: [
       [L('Sneller', 'Faster'), L('Maakt je vaak ook hoger en vlakker.', 'Often makes you higher and flatter too.')],
       [L('Harder', 'Louder'), L('Maakt je tempo vaak gejaagd.', 'Often makes your pace rushed.')],
-      [L('Uitstraling', 'Presence'), L('De drie passen samen bij wat je wilt zeggen. Wie aan één trekt, beweegt alle drie.', 'The three together fit what you want to say. Remember: pull one and all three move.')],
+      [L('Uitstraling', 'Presence'), L('De drie passen samen bij wat je wilt zeggen. Wie aan één trekt, beweegt alle drie.', 'The three together fit what you want to say. Pull one and all three move.')],
     ],
     work: L('Je merkt dat je in een discussie harder gaat. Vertraag dan ook bewust, anders klinkt het gejaagd.', 'You notice you get louder in a discussion. Then slow down on purpose too, or it sounds rushed.'),
   },

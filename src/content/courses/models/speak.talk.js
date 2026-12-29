@@ -68,17 +68,17 @@ export default {
     alt: L('Drie stappen: zeg waarom je juist hem vraagt, vraag iets kleins, geef hem een uitweg.', 'Three steps: say why you ask this person, ask something small, give them a way out.'),
     draw: {
       steps: [
-        { label: L('Waarom hij', 'Why them'), ask: L('Jij liep de route gisteren.', 'You walked the route yesterday.') },
-        { label: L('Iets kleins', 'Something small'), ask: L('Is er iets wat wij moeten weten?', 'Is there anything we should know?') },
-        { label: L('Een uitweg', 'A way out'), ask: L('Mag ook straks bij de koffie.', 'Later over coffee is fine too.') },
+        { label: L('Waarom hij', 'Why them'), ask: L('Jij draaide vannacht de dienst.', 'You worked the night shift.') },
+        { label: L('Iets kleins', 'Something small'), ask: L('Viel je iets op aan de band?', 'Did you notice anything about the belt?') },
+        { label: L('Een uitweg', 'A way out'), ask: L('Een mailtje morgen mag ook.', 'An email tomorrow is fine too.') },
       ],
     },
     parts: [
       [L('Waarom hij', 'Why them'), L('Zo hoort hij dat hij iets weet wat de rest niet weet.', 'It tells them they know something the rest don’t.')],
       [L('Iets kleins', 'Something small'), L('Een kleine vraag over iets wat hij zag, niet zijn mening over alles.', 'A small question about something they saw, not their view on everything.')],
-      [L('Een uitweg', 'A way out'), L('Zonder uitweg is het een beurt. Zegt hij nee, dan is het nee.', 'Without a way out it is being picked on. If they say no, it is no.')],
+      [L('Een uitweg', 'A way out'), L('Zonder uitweg is het een beurt, en dan zeg je wat veilig is.', 'Without one it is a turn, and then people say what is safe.')],
     ],
-    work: L('“Noor, jij hebt de nieuwe scanner al een week. Is er iets wat we moeten weten? Na afloop mag ook.”', '“Noor, you have had the new scanner for a week. Anything we should know? After the meeting is fine too.”'),
+    work: L('Je vraagt Noor: “Jij draaide vannacht de dienst. Viel je iets op aan de band? Een mailtje morgen mag ook.”', 'You ask Noor: “You worked the night shift. Did you notice anything about the belt? An email tomorrow is fine too.”'),
   },
 
   'speak.talk.open.make': {
@@ -94,9 +94,9 @@ export default {
       ],
     },
     parts: [
-      [L('Gesloten', 'Closed'), L('Het antwoord zit er al in. De ander hoeft alleen ja of nee te zeggen.', 'The answer is already in it. The other only has to say yes or no.')],
+      [L('Gesloten', 'Closed'), L('De ander is klaar met ja of nee.', 'A yes or a no is all the other needs to say.')],
       [L('Ombouwen', 'Rebuild'), L('Haal je gok eruit: “Kwam het door de file?” wordt “Wat hield hem op?”', 'Drop your guess: “Was it traffic?” becomes “What held him up?”')],
-      [L('Toch gesloten', 'Still closed'), L('Goed als je iets wilt controleren of laten beslissen.', 'Fine when you want to check something or get a decision.')],
+      [L('Gesloten mag ook', 'Closed is fine too'), L('Goed als je iets wilt controleren of laten beslissen.', 'Fine when you want to check something or get a decision.')],
     ],
     work: L('“Ging de oplevering goed?” “Ja.” Maar: “Wat gebeurde er bij de oplevering?” “Nou, de klant kwam een uur te vroeg, en toen …”', '“Did the handover go well?” “Yes.” But: “What happened at the handover?” “Well, the client came an hour early, and then …”'),
   },
@@ -106,9 +106,10 @@ export default {
     own: true,
     name: L('Haken in een zin', 'Hooks in a sentence'),
     by: OURS,
-    alt: L('Drie woorden uit een zin, elk aan een haak: dinsdag, rek en weer. Aan weer hangt het meeste.', 'Three words from a sentence, each on a hook: Tuesday, rack and again. Most hangs on again.'),
+    alt: L('Eén zin met daaronder drie woorden, elk aan een haak: dinsdag, rek en weer. Aan weer hangt het meeste.', 'One sentence with three of its words below, each on a hook: Tuesday, rack and again. Most hangs on again.'),
     draw: {
-      words: [{ word: L('dinsdag', 'Tuesday') }, { word: L('weer', 'again'), big: true }, { word: L('rek', 'rack') }],
+      said: L('“Dinsdag stond het rek weer leeg.”', '“On Tuesday the rack was empty again.”'),
+      words: [{ word: L('dinsdag', 'Tuesday') }, { word: L('rek', 'rack') }, { word: L('weer', 'again'), big: true }],
       note: L('Kies de haak met het meeste eraan', 'Pick the hook with the most on it'),
     },
     parts: [
@@ -116,7 +117,7 @@ export default {
       [L('Weinig erachter', 'Little behind it'), L('Getallen en namen. Die kun je later nog vragen.', 'Numbers and names. You can ask about those later.')],
       [L('Jouw vraag', 'Your question'), L('Kies de haak met het meeste eraan: “Weer, zei je. Wat gebeurde er eerder?”', 'Pick the hook with the most on it: “Again, you said. What happened before?”')],
     ],
-    work: L('“Dinsdag stond het rek weer leeg.” Niet vragen welk rek. Wel: “Weer, zei je. Hoe ging het de vorige keer?”', '“On Tuesday the rack was empty again.” Don’t ask which rack. Ask: “Again, you said. How did it go last time?”'),
+    work: L('Een collega zegt: “Dinsdag stond het rek weer leeg.” Niet vragen welk rek. Wel: “Weer, zei je. Hoe ging het de vorige keer?”', 'A colleague says: “On Tuesday the rack was empty again.” Don’t ask which rack. Ask: “Again, you said. How did it go last time?”'),
   },
 
   'speak.talk.funnel.precise': {
@@ -127,7 +128,7 @@ export default {
     alt: L('Een trechter met drie lagen van breed naar smal: eerst breed, dan precies, dan controle.', 'A funnel with three layers from wide to narrow: first broad, then precise, then check.'),
     draw: { note: L('Van breed naar precies', 'From broad to precise'), layers: [L('Breed', 'Broad'), L('Precies', 'Precise'), L('Controle', 'Check')] },
     parts: [
-      [L('Breed', 'Broad'), L('Van breed naar precies: eerst kiest de ander waar hij begint. “Wat gaat er mis?”', 'From broad to precise: first the other chooses where to start. “What goes wrong?”')],
+      [L('Breed', 'Broad'), L('Van breed naar precies, zo hoor je eerst wat hij belangrijk vindt: “Wat gaat er mis?”', 'From broad to precise: first you hear what matters to them. “What goes wrong?”')],
       [L('Precies', 'Precise'), L('Kies één stuk uit zijn antwoord en vraag daarop door.', 'Pick one piece of their answer and ask about that.')],
       [L('Controle', 'Check'), L('Zeg in één zin wat je hoorde en vraag of het klopt.', 'Say in one sentence what you heard and ask if that is right.')],
     ],
@@ -183,13 +184,13 @@ export default {
       steps: [
         { label: L('Haakje', 'Hook'), ask: L('Geef iets waar de ander op door kan.', 'Give something the other can run with.') },
         { label: L('Oppakken', 'Pick up'), ask: L('Vraag door op wat hij aanbiedt.', 'Ask about what they offer.') },
-        { label: L('Slotzin', 'Last line'), ask: L('Iets aardigs en waarom je gaat.', 'Something kind, and why you go.') },
+        { label: L('Slotzin', 'Last line'), ask: L('Iets aardigs en waarom je gaat.', 'Something kind, and why you are leaving.') },
       ],
     },
     parts: [
       [L('Haakje', 'Hook'), L('Geef iets waar de ander op door kan. Dat is meer dan “prima”.', 'Give something the other can run with. That is more than “fine”.')],
       [L('Oppakken', 'Pick up'), L('Vraag door op wat hij aanbiedt.', 'Ask about what they offer.')],
-      [L('Slotzin', 'Last line'), L('Iets aardigs en waarom je gaat. Neem de echte reden, en ga dan ook echt.', 'Something kind, and why you go. Give the real reason, and then really go.')],
+      [L('Slotzin', 'Last line'), L('Iets aardigs en waarom je gaat. Neem de echte reden, en ga dan ook echt.', 'Something kind, and why you are leaving. Give the real reason, and then really go.')],
     ],
     work: L('“Leuk, die moestuin. Ik moet nu naar het overleg. Ik ben benieuwd of de courgettes het halen.”', '“Great, that vegetable plot. I have to get to the meeting now. I wonder if the courgettes will make it.”'),
   },
@@ -225,13 +226,13 @@ export default {
       ways: [
         { when: L('Je wilt helpen', 'You want to help'), then: L('Zeg dat je overstapt', 'Say you are switching') },
         { when: L('Het past nu niet', 'Not the moment'), then: L('Vandaag niet', 'Not today') },
-        { when: L('Reden niet hardop', 'Reason you would hide'), then: L('Vraag het niet', 'Don’t ask it') },
+        { when: L('Reden die je verzwijgt', 'Reason you would hide'), then: L('Vraag het niet', 'Don’t ask it') },
       ],
     },
     parts: [
       [L('Openlijk', 'Openly'), L('Je wilt helpen? Zeg dat je overstapt: “Mag ik even over werk?”', 'You want to help? Say you are switching: “May I talk shop for a moment?”')],
       [L('Vandaag niet', 'Not today'), L('Het past nu niet: een concurrent hoort mee, het is vertrouwelijk of jij kunt niet leveren.', 'Not the moment: a competitor is listening, it is confidential, or you can’t deliver.')],
-      [L('De toets', 'The test'), L('Reden niet hardop te zeggen? Vraag het niet.', 'A reason you would hide? Don’t ask it.')],
+      [L('De toets', 'The test'), L('Reden die je verzwijgt? Kun je niet hardop zeggen waarom je het vraagt, vraag het niet.', 'Reason you would hide? If you can’t say why you ask out loud, don’t ask it.')],
     ],
     work: L('Iemand klaagt over zijn voorraad, jullie kunnen helpen. “Mag ik over werk beginnen? Ik denk dat wij hier iets aan kunnen doen.”', 'Someone grumbles about their stock and you can help. “May I talk shop? I think we could do something about that.”'),
   },
@@ -285,7 +286,7 @@ export default {
     alt: L('Vijf regels: bij door elkaar praten vertragen, bij fel teruggeven, dan het gezamenlijk belang, bij herhaling schorsen, bij dreiging stoppen.', 'Five rows: talking over each other, slow down; heated, give it back; then shared aim; repeating, pause; threats, stop.'),
     draw: {
       ways: [
-        { when: L('Door elkaar', 'Talking over'), then: L('Vertraag', 'Slow down') },
+        { when: L('Door elkaar', 'Talking at once'), then: L('Vertraag', 'Slow down') },
         { when: L('Het wordt fel', 'It gets heated'), then: L('Geef terug', 'Give it back') },
         { when: L('Ze willen iets samen', 'They share an aim'), then: L('Noem het belang', 'Name the aim') },
         { when: L('Derde keer rond', 'Third time round'), then: L('Schors', 'Take a break') },
@@ -293,13 +294,13 @@ export default {
       ],
     },
     parts: [
-      [L('Vertraag', 'Slow down'), L('Door elkaar? Praat langzamer en geef om de beurt het woord.', 'Talking over: speak slower and give each a turn.')],
+      [L('Vertraag', 'Slow down'), L('Praten ze door elkaar? Praat zelf langzamer en geef om de beurt het woord.', 'Talking at once? Speak more slowly yourself and give each a turn.')],
       [L('Geef terug', 'Give it back'), L('Het wordt fel: zeg wat je van allebei hoort.', 'It gets heated: say what you hear from both.')],
-      [L('Noem het belang', 'Name the aim'), L('Ze willen iets samen? Zeg wat, verzin niets.', 'They share an aim? Say which, invent nothing.')],
-      [L('Schors', 'Take a break'), L('Derde keer rond: pauze, een tijd en een opdracht.', 'Third time round: a break, a time, a task.')],
+      [L('Noem het belang', 'Name the aim'), L('Ze willen iets samen? Zeg wat, als het echt waar is.', 'They share an aim? Say which, if it is really true.')],
+      [L('Schors', 'Take a break'), L('Gaat het voor de derde keer rond? Pauze, met een tijd en een opdracht.', 'Third time round? A break, with a time and a task.')],
       [L('Stop', 'Stop'), L('Dreiging of gevaar? Haal de leidinggevende. Direct gevaar: 112.', 'Threat or danger? Get the manager. Immediate danger: 112.')],
     ],
-    work: L('Twee teamleiders ruziën over wie de heftruck krijgt. Jij: “Eerst Bo, dan Mila.” Na de derde ronde: “Koffie. Om elf uur verder.”', 'Two team leads argue over who gets the forklift. You: “Bo first, then Mila.” After the third round: “Coffee. Back at eleven.”'),
+    work: L('Twee teamleiders praten door elkaar over de enige laadpaal. Jij: “Mila, maak je zin af. Daarna Bo.” Komt het voor de derde keer terug: “Koffie. Om half drie verder, met jullie ritten.”', 'Two team leads talk at once about the only charging point. You: “Mila, finish your sentence. Then Bo.” When it comes round a third time: “Coffee. Back at half past two, with your trips.”'),
   },
 
   'speak.talk.steer.question': {
@@ -322,6 +323,6 @@ export default {
       [L('Parkeer', 'Park'), L('Wie pakt het op, en wanneer? Zonder dat is het wegwuiven.', 'Who picks it up, and when? Without that it is brushing off.')],
       [L('Vraag van nu', 'Question now'), L('Stel hem aan iemand. Zonder die zin begint het zijspoor opnieuw.', 'Put it to someone. Without that the side track starts again.')],
     ],
-    work: L('“Ravi, die kantine is een punt. Ik vraag het donderdag na. Nu: wie neemt de nachtploeg over, Ilse?”', '“Ravi, the canteen is a fair point. I will ask on Thursday. Now: who takes over the night shift, Ilse?”'),
+    work: L('“Ravi, die lange rij in de kantine snap ik. Donderdag bel ik de kok, vrijdag hoor je wat hij zei. De vraag nu: Ilse, wie neemt de nachtploeg over?”', '“Ravi, I get it, that canteen queue is long. I’ll call the cook on Thursday and tell you on Friday what he said. The question now: Ilse, who takes over the night shift?”'),
   },
 };
