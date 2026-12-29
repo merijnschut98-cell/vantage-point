@@ -36,6 +36,7 @@ export default {
         },
         {
           id: 'make',
+          model: { id: 'speak.talk.open.make', after: 0 },
           title: 'Ombouwen met wat of hoe',
           teach: [
             'Je hebt de gesloten vraag al in je hoofd. Bouw hem om: haal het antwoord eruit en zet wat of hoe ervoor.\n\n“Kwam het door de file?” wordt: “Wat hield hem op?”\n\nOf zo: “Ben je er tevreden over?” wordt “Wat vind je ervan?”\n\nNiet elke vraag hoeft open. Wil je iets controleren of beslissen, dan is gesloten goed: “Zijn de koppelingen geteld?” of “Laden we om zeven of om acht?”',
@@ -241,6 +242,7 @@ export default {
         },
         {
           id: 'which',
+          model: { id: 'speak.talk.hook.which', after: 0 },
           title: 'Welk woord heeft het meest',
           teach: [
             'In één zin zitten vaak meerdere haken. Kies het woord waar nog iets achter zit.\n\nLet op: een oordeel (ramp, gedoe), een herhaling (alweer, steeds), of iets dat niet af is (eigenlijk, eerlijk gezegd, als het maar…).\n\nGetallen en namen zijn meestal minder. Die kun je later nog vragen.',
@@ -424,6 +426,7 @@ export default {
         },
         {
           id: 'precise',
+          model: { id: 'speak.talk.funnel.precise', after: 0 },
           title: 'Precies, en dan controleren',
           teach: [
             'Nu kies je één stuk: “Welk lijstje miste er?” Dat is precies.\n\n“Dat van de flamingo’s. En de nieuwe collega gaf ze wat van de pinguïns.”\n\nTot slot controleer je: zeg in één zin wat je hoorde en vraag of het klopt. “Dus de flamingo’s kregen vanochtend pinguïnvoer, omdat het lijstje er niet was. Klopt dat?”\n\nBreed, precies, controle: zo ziet de trechter eruit.',
@@ -646,6 +649,7 @@ export default {
         },
         {
           id: 'quiet',
+          model: { id: 'speak.talk.upward.quiet', after: 0 },
           title: 'Eén vraag, en dan niets',
           teach: [
             'Je hebt het gevraagd. Nu komt de moeilijkste tel.\n\nVul de stilte niet op met: “…of misschien is het nog te vroeg, dat snap ik ook.” Daarmee geef je haar de uitweg die ze niet nodig had.\n\nKijk haar aan en wacht. In “Stilte als instrument” oefen je die stilte met je stem.',

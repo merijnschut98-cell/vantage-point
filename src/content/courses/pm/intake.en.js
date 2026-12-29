@@ -22,6 +22,7 @@ export default {
         {
           id: 'layers',
           title: 'The ask and the real need',
+          model: { id: 'pm.intake.ask.layers', after: 1 },
           teach: [
             'A plant manager (the boss of the whole factory) says: “We need a new planning tool.” That sounds like a problem, but it is a solution he has already chosen. Clients rarely bring a problem. They bring a solution (“a dashboard”, a screen full of numbers) or a symptom (“orders are late”).',
             'So pull three layers apart. The symptom is what they see: orders are late. The problem is the cause underneath, the thing a project can really change. The goal is what should be measurably different once it’s solved.\n\nA project on the symptom fixes nothing. A project on the solution he picked may fix the wrong thing.',
@@ -259,6 +260,7 @@ export default {
         {
           id: 'shape',
           title: 'One hour, four steps',
+          model: { id: 'pm.intake.firsttalk.shape', after: 0 },
           teach: [
             'A first talk of an hour has four steps. Open (5 minutes): why you’re here and what you’d like to leave with. Explore (35): their story, the problem, the people. Check (10): summarise and ask what is missing. Close (10): the next step with a date.',
             'Say that shape at the start: “Today I mainly want to listen and end with a concrete next step. Is that okay?” It calms things. The client knows what is coming and that you are not there to sell.',
@@ -276,6 +278,7 @@ export default {
         {
           id: 'morepies',
           title: 'Listening with MORE PIES',
+          model: { id: 'pm.intake.firsttalk.morepies', after: 1 },
           teach: [
             'MORE PIES is a listening checklist: a memory aid of eight letters. Mood: read the atmosphere. Open questions: questions you cannot answer with yes or no, like “What does an ordinary Monday look like?”. Reflecting: naming the feeling you hear, “That sounds frustrating.”',
             'Empathy: show that you understand. Paraphrasing: repeating the core in your own words, “So the biggest problem is…”. Inquiry: dig into one thing. Experience: briefly share your own experience, only to build trust. Silence: wait three beats after an answer.',
@@ -331,6 +334,7 @@ export default {
         {
           id: 'leave',
           title: 'What you leave with',
+          model: { id: 'pm.intake.firsttalk.leave', after: 1 },
           teach: [
             'Leave with five things: the problem in their words, three names of people to talk to, which data you may see, what success is for the sponsor (the manager who pays and decides), and a date for the next step.',
             'Send an intake summary within 24 hours: one A4 with those five things. What you do not know yet goes in as an open question, not as an assumption. A sharp closing question: “When will you say in half a year: this was worth it?”',
@@ -502,6 +506,7 @@ export default {
         {
           id: 'strict',
           title: 'No cause, solution or culprit',
+          model: { id: 'pm.intake.problemstatement.strict', after: 0 },
           teach: [
             'Why so strict? As soon as a cause sits in the sentence, everyone sets out to prove that cause and nobody looks at others. Put a solution in and the project becomes “introduce the tool” instead of “make the plan”.',
             'Lean is the improvement approach that comes from Toyota’s production system. There the problem statement sits at the top of the A3 report: one sheet holding the problem, the causes and the plan. First the problem clear, only then the causes.',
@@ -536,6 +541,7 @@ export default {
         {
           id: 'isisnot',
           title: 'Is/is-not: making the problem smaller',
+          model: { id: 'pm.intake.problemstatement.isisnot', after: 1 },
           teach: [
             'An is/is-not analysis makes the problem smaller. You set side by side where the problem does and doesn’t occur: which line yes, which no; which shift yes, which no; since when yes, before it no.',
             'The differences are your clues: if it only happens on the night shift, you look for what is different at night. You do not have to know why yet. The method comes from Kepner and Tregoe, two management advisers from the 1960s.',
@@ -733,6 +739,7 @@ export default {
         {
           id: 'tree',
           title: 'An issue tree without overlap',
+          model: { id: 'pm.intake.issuetree.tree', after: 1 },
           teach: [
             'An issue tree breaks the main question into sub-questions. “Why does line 3 reach only 58% OEE?” (the share of planned time the machine makes good products at full speed) splits into availability, speed and quality. Each splits again, for example availability into breakdowns, changeovers and waiting.',
             'The branches must be MECE (mutually exclusive, collectively exhaustive): no overlap between branches, and together they cover everything. Breakdowns and machine problems overlap, so that is a bad split. The term comes from Barbara Minto, a McKinsey adviser.',
@@ -770,6 +777,7 @@ export default {
         {
           id: 'request',
           title: 'A data request that works',
+          model: { id: 'pm.intake.issuetree.request', after: 0 },
           teach: [
             'For each hypothesis you write a data request: which data, from whom, over which period, and what the outcome would be if your hunch is wrong. “Stop log line 3, 8 weeks, from the team leader; if waiting for material is under 15% of the downtime, we drop this branch.” A stop log is the list that says when and why a machine stood still.',
             'Work at the client’s pace. A data request on day one, with a name and a date, saves a week: IT often needs a few days to make an export. Also show the tree to the process owner: “Am I missing a branch?” People from the floor often see at once what is missing.',
@@ -937,6 +945,7 @@ export default {
         {
           id: 'roles',
           title: 'Four roles in a project',
+          model: { id: 'pm.intake.stakeholders.roles', after: 1 },
           teach: [
             'Say a grid operator wants to speed up connections. Who counts? A stakeholder is anyone who has influence on the project, or is burdened or helped by it. Four roles count most.',
             'Sponsor: owns the budget and the result, and can decide. Process owner: the manager who runs the process and has to live with the change. Users: the operators, planners or technicians whose work changes. Blockers: anyone whose interest, power or time is affected, often IT, the works council (OR) or a shift leader with twenty years of service. One person can hold two roles.',
@@ -1167,6 +1176,7 @@ export default {
         {
           id: 'twotracks',
           title: 'Quick wins and foundation',
+          model: { id: 'pm.intake.start.twotracks', after: 0 },
           teach: [
             'Start with two tracks at once. A quick win is a small, visible improvement that comes from the people themselves: a missing tool, a printer that jams every shift. Foundations are the slower groundwork: the data collection plan for the baseline (you measure the baseline itself in the Measure phase), clear roles, a fixed meeting rhythm.',
             'Only quick wins becomes a show: without a baseline, the starting number you compare against later, nothing stays and you cannot show it worked. Only foundation, and people see nothing for six weeks and drop out. Rough ratio: one or two quick wins in each of the first four weeks.',
@@ -1407,6 +1417,7 @@ export default {
         {
           id: 'wants',
           title: 'Wants and offers',
+          model: { id: 'pm.intake.contracting.wants', after: 1 },
           teach: [
             'The core is wants and offers. You say what you need from the client: “Two operators four hours a week, access to the stop data, and an hour every two weeks with you.” And what you offer: “A diagnosis in four weeks, and every Friday an update of half a page.”',
             'Then you ask the sponsor the same: “What do you want from me? How do you want me to work with you?” That way it is not an order but an agreement. Make your wants concrete in hours of the client: people times hours per week times weeks, plus separate meetings.',
@@ -1625,6 +1636,7 @@ export default {
         {
           id: 'core',
           title: 'A sponsor is not enough',
+          model: { id: 'pm.intake.coalition.core', after: 1 },
           teach: [
             'A sponsor alone is too little for a change that touches several departments. John Kotter (Leading Change, 1996) makes forming a guiding coalition the second of his eight steps: a small group with enough position, knowledge and credibility to carry the change.',
             'In a factory that is for example the plant manager, the manager of the technical department, a respected shift leader and someone from planning. Together they cover power, expertise and the floor.',
@@ -1642,6 +1654,7 @@ export default {
         {
           id: 'informal',
           title: 'The informal network',
+          model: { id: 'pm.intake.coalition.informal', after: 1 },
           teach: [
             'Look beyond the org chart. There is also an informal network: who goes to whom for advice, who trusts whom and whose opinion the shift follows. Ask on the floor: “Whom do you go to when something really does not work?” The same two or three names keep coming back.',
             'You bring those people in early. An operator with twenty years of service who thinks along convinces his colleagues faster than any presentation by the management.',
@@ -1844,6 +1857,7 @@ export default {
         {
           id: 'goal',
           title: 'The goal in one sentence',
+          model: { id: 'pm.intake.done.goal', after: 0 },
           teach: [
             'Say you want to know later whether the project succeeded. Then you must be able to check the goal with numbers. Write a one-sentence goal: from X to Y by when, measured how. “Reduce unplanned downtime on line 3 from 14 to 8 hours a week by 1 April, measured in the MES stop log.” (MES: manufacturing execution system, the software on the floor that records every stop.)',
             'If you cannot get that sentence on paper, you do not have a project yet but a wish. Write it together with the client, in their words, and read it back aloud.',
@@ -1878,6 +1892,7 @@ export default {
         {
           id: 'scope',
           title: 'In scope and out of scope',
+          model: { id: 'pm.intake.done.scope', after: 1 },
           teach: [
             'Scope is what the project covers. Write down what is in scope and what is out of scope. Out matters more: “Only line 3, not lines 1 and 2. Process and planning, no new ERP system (the company-wide software for orders, stock and finance). Do not touch the shift patterns.”',
             'Add what people will probably bring up. If it comes up later, you point at the list instead of having the discussion again.',
@@ -1912,6 +1927,7 @@ export default {
         {
           id: 'accept',
           title: 'Agreeing when it is done',
+          model: { id: 'pm.intake.done.accept', after: 0 },
           teach: [
             'Acceptance criteria: who signs off, on what evidence, and when. “The plant manager accepts if the average over four weeks in a row is 8 hours or less.” Four weeks protects against one lucky week. Agree this at the start: at the end everyone remembers the promise differently.',
             'On stretch targets (an extra ambitious goal) experts differ: an ambitious number motivates some teams, but a target nobody believes in is quietly ignored. The charter, the document that officially starts the project, is the product of Define; a tollgate is the moment the sponsor approves it.',
@@ -2081,6 +2097,7 @@ export default {
         {
           id: 'layout',
           title: 'The layout and the cost',
+          model: { id: 'pm.intake.charter.layout', after: 1 },
           teach: [
             'A good layout: background (why now), goal (from X to Y by when), scope (in and out), deliverables (what you hand over, for example a baseline, a new way of working, a training), milestones, roles, and assumptions and risks.',
             'A milestone is a moment in the plan when something must be done: “week 2: baseline ready”, “week 6: pilot on line 3 started”. Milestones make progress visible without planning every task. Plan for Measure: process map, data plan, baseline, each with a date and an owner. Also work out the cost: weeks times days per week times the day rate.',
@@ -2092,12 +2109,6 @@ export default {
           simpler: [
             'Think of an invitation to a party: where, when, who comes, what do you bring. If one of those questions is missing, you get a stream of messages. Each part of the charter answers a question like that.',
             'Think of a train trip with three changes. You do not plan every step to the minute, but you know: ten o’clock in Utrecht, eleven in Zwolle. If you hit a milestone, you know you are on course.',
-          ],
-          pictures: [
-            {
-              id: 'pm.intake.charter.layout',
-              alt: 'Table of the charter parts filled in with the press brake example: background, goal, scope, deliverables, milestones and assumptions.',
-            },
           ],
           example: {
             kind: 'worked',
@@ -2584,6 +2595,7 @@ export default {
         {
           id: 'change',
           title: 'The change request',
+          model: { id: 'pm.intake.phasing.change', after: 1 },
           teach: [
             'A change request is a recorded request to change scope, time or budget. Someone asks “line 2 as well?”: you write down what it is, what it costs in time and money, what it yields, and what it does to the rest.',
             'The sponsor decides. That makes scope creep (scope that grows unnoticed, one small request at a time) visible and a choice. Small and quick is fine: half a page, discussed in the weekly check.',
@@ -2803,6 +2815,7 @@ export default {
         {
           id: 'payback',
           title: 'The payback period',
+          model: { id: 'pm.intake.value.payback', after: 1 },
           teach: [
             'If a project costs €30,000 and yields €2,500 a month net, it has paid for itself after 12 months. The simplest measure is the payback period: one-off costs divided by the net benefits per month or per year (benefits minus the costs that stay). This is how you work it out: first add up the one-off costs, then the benefits per month, subtract the costs that stay, and divide.',
             'Many companies use a rule of thumb, such as “under two years”, but that differs by company and sector. Ask the controller, the company’s finance specialist: “What payback period do you consider good?”',
@@ -3029,6 +3042,7 @@ export default {
         {
           id: 'scq',
           title: 'The opening in three sentences',
+          model: { id: 'pm.intake.proposal.scq', after: 0 },
           teach: [
             'A good proposal does not start with yourself but with the client’s problem. For that you use SCQ: situation, complication, question; your answer follows. Barbara Minto describes this structure in The Pyramid Principle. Situation: “You deliver 92% of orders on time.” Complication: “Customers demand 98%, and two large customers threaten to leave.” Question: “How do you reach 98% within a year?”',
             'Use the words the client used in the intake. Then they recognise their own story and know you listened.',
@@ -3279,6 +3293,7 @@ export default {
         {
           id: 'pushback',
           title: 'Pushing back in three steps',
+          model: { id: 'pm.intake.no.pushback', after: 0 },
           teach: [
             'How to push back: start from their goal, name the risk, then offer an option. “You want shorter lead times by summer. Without anyone from planning involved, I expect we deliver a report, not shorter lead times. That’s not worth your money. What I can propose is…”',
             'Never say “that’s not possible” without an alternative. Experts differ on whether a junior should ever refuse alone; most firms want a partner (the most senior adviser of the firm) or manager in that decision.',
@@ -3445,6 +3460,7 @@ export default {
         {
           id: 'sens',
           title: 'What if it falls short',
+          model: { id: 'pm.intake.sensitivity.sens', after: 1 },
           teach: [
             'Say a business case states: benefits €20,000 a year, payback of exactly 3 years, the company’s limit. What if the benefits fall short? A sensitivity analysis shows how the outcome changes if an assumption turns out differently. What if the benefits are 25% lower? What if the project starts two months later?',
             'Pick the two or three assumptions that matter most and work them through. Often one assumption turns out decisive, for example whether the extra capacity can be sold. That is where your diagnosis should focus. In DMAIC you recalculate it at the Analyse tollgate, once the cause is known.',
@@ -3479,6 +3495,7 @@ export default {
         {
           id: 'npv',
           title: 'Bringing later euros back',
+          model: { id: 'pm.intake.sensitivity.npv', after: 1 },
           teach: [
             'Say you get a hundred euros today or in three years. Today is better: you can invest it now, or borrowing costs money. That is why finance people often calculate with net present value (NPV): you divide future benefits by (1 + r) to the power of the year. The r is the discount rate: the minimum return the company expects. It differs by company; 8 to 10% is common, but ask the controller.',
             'An example: investment €100,000, benefits €50,000 a year, three years, 8%. Year 1: 50,000 / 1.08 = €46,296. Year 2: 50,000 / 1.08² = €42,867. Year 3: €39,692. Together €128,855, minus the investment: NPV about €28,855. Positive means: more than the minimum return. Let the controller do the sums; you need to understand what the number says.',

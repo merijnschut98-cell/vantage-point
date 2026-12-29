@@ -17,6 +17,7 @@ export default {
       parts: [
         {
           id: 'words',
+          model: { id: 'speak.voice.pace.words', after: 0 },
           title: 'Tempo in woorden en lettergrepen',
           teach: [
             'Tempo is hoeveel je zegt per tijd. Je kunt het tellen in woorden per minuut, maar Nederlandse woorden zijn vaak lang, dus lettergrepen per seconde zijn eerlijker. Reken je de pauzes mee, dan heet het de spreeksnelheid. Laat je de pauzes weg, dan meet je de articulatiesnelheid: hoe snel je praat terwijl je praat.\n\nEr is geen norm waar jij aan moet voldoen. Je vergelijkt jezelf met jezelf: eerst je eigen basislijn, daarna elke nieuwe opname.',
@@ -204,6 +205,7 @@ export default {
         },
         {
           id: 'keypoint',
+          model: { id: 'speak.voice.pause.keypoint', after: 0 },
           title: 'Pauze voor en na je kernpunt',
           teach: [
             'Je kernpunt is de zin die de luisteraar na afloop moet onthouden: de datum, het besluit, het verzoek. Zet er een pauze vóór en een pauze ná.\n\nDe stilte ervoor laat horen dat er iets belangrijks aankomt. De stilte erna geeft het tijd om te landen. Zo maak je zonder harder te praten duidelijk wat telt. In de tekst hierna staat zo’n stilte als een streep: houd er een tel stil.',
@@ -363,6 +365,7 @@ export default {
         },
         {
           id: 'vary',
+          model: { id: 'speak.voice.chunk.vary', after: 0 },
           title: 'Langzaam wat telt, sneller de context',
           teach: [
             'Wissel je tempo bewust. Context en bekende dingen mogen vlot: wat er gebeurde, wie erbij was. Het getal, het besluit en het verzoek zeg je trager, met een korte stilte ervoor.\n\nTrager is niet slepen. Je neemt de klinkers wat meer tijd en laat de stilte het werk doen. Zeg je alles traag, dan klinkt alles even belangrijk, en dan valt niets meer op.',
@@ -721,6 +724,7 @@ export default {
         },
         {
           id: 'flat',
+          model: { id: 'speak.voice.pitch.flat', after: 0 },
           title: 'Vlak of levendig',
           teach: [
             'Een vlakke stem blijft bijna op één toon. Het klinkt rustig, maar de luisteraar hoort niet wat telt en haakt sneller af. Een levendige stem beweegt: hoger bij wat nieuw of belangrijk is, lager bij wat af is.\n\nLevendig is niet overdreven. Als je iets aan een vriend vertelt, beweegt je stem vanzelf. Voor een groep durven we dat vaak niet, en dan gaan we voorlezen.',
@@ -866,6 +870,7 @@ export default {
       parts: [
         {
           id: 'meaning',
+          model: { id: 'speak.voice.stress.meaning', after: 0 },
           title: 'Eén zin, vier betekenissen',
           teach: [
             'Neem de zin: “Ik stuur het rapport morgen.” Leg je de nadruk op “ik”, dan klinkt het alsof een ander het niet doet. Op “stuur”: niet brengen. Op “rapport”: niet de offerte. Op “morgen”: niet vandaag.\n\nDezelfde woorden, een andere boodschap. De luisteraar hoort de klemtoon als antwoord op een stille vraag: wie, wat, wanneer.',
@@ -877,6 +882,7 @@ export default {
         },
         {
           id: 'how',
+          model: { id: 'speak.voice.stress.how', after: 0 },
           title: 'Klemtoon met hoogte, lengte en volume',
           teach: [
             'Je kunt een woord op drie manieren laten opvallen. Je zet het op een andere toon, meestal hoger of met een sprong. Je rekt het iets uit. Of je zegt het iets luider.\n\nGebruik vooral de eerste twee. Alleen harder gaan kan snel klinken als boos worden, en kost je stem meer moeite. Een lichte stijging op de klinker van het kernwoord, een fractie langer: dat is meestal genoeg.',
@@ -1047,6 +1053,7 @@ export default {
         },
         {
           id: 'rise',
+          model: { id: 'speak.voice.endings.rise', after: 0 },
           title: 'Stijgen klinkt als een vraag',
           teach: [
             'Een stijgend einde hoort bij een vraag, bij een opsomming waarin nog iets komt, en bij twijfel. Gebruik je het bij een besluit of verzoek, dan hoort de luisteraar: weet je het zeker?\n\nOok een woordje als “denk ik” of “oké?” erachter maakt van een besluit een vraag. Dat kan gebeuren als je zenuwachtig bent of iemand wilt plezieren. Een stijging is niet fout: bij een echte vraag hoort ze juist. Het gaat erom dat je haar kiest.',
@@ -1224,6 +1231,7 @@ export default {
         },
         {
           id: 'weight',
+          model: { id: 'speak.voice.melody.weight', after: 0 },
           title: 'Lager en trager voor gewicht',
           teach: [
             'Er zijn twee soorten melodie. Voor gewicht, zoals een besluit, slecht nieuws of een afspraak, ga je wat lager, trager en met minder beweging. Voor energie, zoals een kick-off of een compliment, beweeg je meer en praat je wat sneller en hoger.\n\nBeide zijn goed. Fout gaat het als de melodie niet bij de boodschap past: een slecht bericht met een opgewekte stem klinkt vals, een kick-off op één lage toon klinkt als een begrafenis.',
@@ -1387,6 +1395,7 @@ export default {
       parts: [
         {
           id: 'machine',
+          model: { id: 'speak.voice.breath.machine', after: 0 },
           title: 'Longen, stembanden, mond',
           teach: [
             'Je stem heeft drie onderdelen. Je longen leveren de lucht. Je stembanden, twee plooien in je strottenhoofd, trillen als die lucht er langs stroomt en maken het geluid. Je keel, mond en neus geven dat geluid kleur en vorm, en je tong en lippen maken er woorden van.\n\nMeer lucht erdoorheen jagen maakt je stem dus niet vanzelf sterker. Een rustige, gelijkmatige luchtstroom werkt beter.',
@@ -1398,6 +1407,7 @@ export default {
         },
         {
           id: 'lowhigh',
+          model: { id: 'speak.voice.breath.lowhigh', after: 0 },
           title: 'Laag en hoog ademen',
           teach: [
             'Bij laag ademen zakt je middenrif naar beneden als je inademt. Je buik en onderste ribben komen een beetje naar buiten en je schouders blijven rustig. Bij hoog ademen til je schouders en borst op, en neem je minder lucht in een kortere adem.\n\nLeg een hand op je buik en een op je borst en adem rustig in. Welke hand beweegt het meest? Voor praten werkt laag ademen meestal beter: het is rustiger en zuiniger.',
@@ -1590,6 +1600,7 @@ export default {
         },
         {
           id: 'places',
+          model: { id: 'speak.voice.breathpoints.places', after: 0 },
           title: 'Ademplekken in een tekst',
           teach: [
             'Markeer in je tekst waar je ademt. Goede plekken zijn na een punt, na een komma die een stukje afsluit en voor een nieuw idee. Slechte plekken zijn midden in een groep, zoals tussen een lidwoord en zijn zelfstandig naamwoord, of vlak voor het laatste woord van een zin.\n\nZet er een streep bij en lees hardop. Past een stuk niet in één adem? Maak het stuk korter of kies een extra ademplek.',
@@ -1777,6 +1788,7 @@ export default {
         },
         {
           id: 'exhale',
+          model: { id: 'speak.voice.calm.exhale', after: 0 },
           title: 'Lang uitademen voor een overleg',
           teach: [
             'Zit of sta rechtop. Adem rustig in door je neus, zoals je altijd doet, en adem daarna langzaam uit door licht getuite lippen, langer dan je inademde. Doe dat ongeveer een minuut en neem de tijd.\n\nAdem niet dieper of sneller dan normaal: het gaat om de rustige uitademing. Word je licht in het hoofd of tintelen je handen, ga dan gewoon weer normaal ademen.',
@@ -2142,6 +2154,7 @@ export default {
       parts: [
         {
           id: 'loud',
+          model: { id: 'speak.voice.volume.loud', after: 0 },
           title: 'Volume is niet schreeuwen',
           teach: [
             'Volume is hoe hard je klinkt. Projectie is dat je stem de luisteraar bereikt zonder dat je hoeft te forceren. Bij projectie richt je je stem op de plek waar je luisteraar zit, adem je rustig en gelijkmatig uit en spreek je duidelijk.\n\nJe hoeft dus niet harder te worden dan je lichaam prettig vindt. Een stem die op de achterste rij is gericht, draagt ook zonder dat je schreeuwt.',
@@ -2380,6 +2393,7 @@ export default {
         },
         {
           id: 'strong',
+          model: { id: 'speak.voice.finish.strong', after: 0 },
           title: 'Lezen met sterke einden',
           teach: [
             'Lees de tekst. Houd na elke streep een tel stil. Zeg het laatste woord van elke zin even helder als het eerste: adem door, maak de laatste medeklinker af en laat je volume niet wegzakken. Je toon mag wel dalen, dat klinkt afgerond.\n\nDe app vergelijkt het volume van de laatste 0,3 seconde van elk stuk met de rest van het stuk. Dat is een schatting van hoe sterk je einden zijn, geen oordeel.',
@@ -2730,6 +2744,7 @@ export default {
       parts: [
         {
           id: 'together',
+          model: { id: 'speak.voice.presence.together', after: 0 },
           title: 'Tempo, hoogte en volume samen',
           teach: [
             'Luisteraars horen geen losse onderdelen, ze horen één stem. Tempo, toonhoogte en volume beïnvloeden elkaar: sneller praten maakt je vaak ook hoger en vlakker, en hard praten maakt je tempo vaak gejaagd. Uitstraling ontstaat als ze samen kloppen met wat je wilt zeggen.\n\nVoor een belangrijk punt: iets langzamer, iets lager, wat meer volume en een pauze. Voor energie: wat sneller, meer beweging en lichte afwisseling in volume. Het is een keuze per moment, geen vast patroon.',
