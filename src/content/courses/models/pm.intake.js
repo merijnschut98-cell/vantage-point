@@ -264,7 +264,7 @@ export default {
   },
 
   'pm.intake.done.scope': {
-    shape: 'fence',
+    shape: 'scopeFence',
     own: true, by: OWN,
     name: L('Binnen en buiten het hek', 'Inside and outside the fence'),
     alt: L('Een hek: binnen staat wat het project doet, buiten wat het uitdrukkelijk niet doet.', 'A fence: inside is what the project does, outside what it expressly does not.'),
