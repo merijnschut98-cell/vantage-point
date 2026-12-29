@@ -1,6 +1,6 @@
 # world.history, onderwerp wars: Twee wereldoorlogen / Two world wars (concept)
 
-Bestanden: `wars.nl.js`, `wars.en.js`, `wars.openers.js`. Niet aangesloten in `src/`. Geschreven op 29 december 2026. Nagekeken en hersteld op 29 december 2026 (`review-wars.md`); koude lezing en raadtest van de nieuwe vragen door een verse lezer moeten nog.
+Bestanden: `wars.nl.js`, `wars.en.js`, `wars.openers.js`. Niet aangesloten in `src/`. Geschreven op 29 december 2026. Nagekeken en hersteld op 29 december 2026 (`review-wars.md`); daarna koud gelezen (33 duidelijk, 9 tweede lezing) en nog eens hersteld. De vragen van die laatste ronde zijn niet meer door een verse lezer gelezen.
 
 ## Lessen
 
@@ -33,6 +33,8 @@ Bestanden: `wars.nl.js`, `wars.en.js`, `wars.openers.js`. Niet aangesloten in `s
 | Rond een miljoen Belgen (CBS telt bijna 900.000; Canon: ruim een miljoen) | twowars | https://www.cbs.nl/nl-nl/longread/diversen/2025/tijdlijn-migratie-1849-2025/2-1914-1945 |
 | Armeense genocide: 1915-1916, minstens 664.000, mogelijk 1,2 miljoen | twowars | https://encyclopedia.ushmm.org/content/en/article/the-armenian-genocide-1915-16-overview |
 | Doden WO II wereldwijd 60 tot 80 miljoen; China 14 tot 20 miljoen | twowars | https://www.history.com/articles/world-war-ii-deadliest-war |
+| Koloniale soldaten: vrijwilligers in India; dienstplicht en dwang in Frans West-Afrika, opstand in 1915 | twowars | https://en.wikipedia.org/wiki/Indian_Army_during_World_War_I ; https://en.wikipedia.org/wiki/Senegalese_Tirailleurs ; samenvatting: https://cambridge.org/core/journals/journal-of-african-history/article/france-africa-and-the-first-world-war/B675C5F9F65AD95C0379B4DCD6441E21 |
+| Indonesische onafhankelijkheidsoorlog na 1945, erkenning in 1949 | twowars | https://www.canonvannederland.nl/nl/indonesie |
 | Namenmonument, 102.000 namen | twowars | https://www.holocaustnamenmonument.nl/ |
 | Registratie door gemeenten in 1941 | twowars | https://www.annefrank.org/en/timeline/147/all-jews-need-to-register/ |
 | 10 mei 1940, Rotterdam, verzet/NSB/meerderheid, 20.000 in Duits leger, hongerwinter, dwangarbeid, deportaties, 15 augustus | twowars | https://www.canonvannederland.nl/nl/tweedewereldoorlog |
@@ -70,7 +72,7 @@ Voorstel `checkBy` van het onderwerp: 2027-05-01.
 - De twee kolommen en alle verzonnen zaken (project, geschil, plan), de stappen om te testen, "een etiket is geen argument".
 - "Buffer voor beide" bij neutraliteit volgt de Canon; "wie handel en buren heeft merkt een oorlog" is eigen.
 - "Een naam in een dossier is geen vonnis en geen vrijspraak"; de scène oom en tante.
-- "Echte dominostenen kun je niet stoppen"; wat een percentage niet zegt.
+- "De ene gebeurtenis leidde niet vanzelf tot de volgende"; wat een percentage niet zegt; de drie gasten over 1914 (opzet, gok, gedeeld).
 
 ## Begrippen per niveau
 
