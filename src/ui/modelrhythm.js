@@ -85,7 +85,7 @@ export function rhythmopen(m, L) {
     out.push(rect(10, y, 280, 74, i === 2 ? 'mc-cell-on' : 'mc-cell'), ...text(150, y + 20, L(p.name), { width: 260, cls: i === 2 ? 'mc-s mc-on' : 'mc-s', font: 13 }));
     out.push(...text(150, y + 48, `“${L(p.say)}”`, { width: 268, cls: i === 2 ? ON : B }));
   });
-  out.push(...text(288, 266, `${L(m.voice)} ↘`, { width: 200, anchor: 'end', cls: 'mc-m' }));
+  out.push(...text(288, 266, `${L(m.voice)} ↓`, { width: 200, anchor: 'end', cls: 'mc-m' }));
   return [out, 280];
 }
 
