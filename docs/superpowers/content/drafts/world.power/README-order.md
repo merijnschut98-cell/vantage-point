@@ -125,3 +125,7 @@ Ruiltoets (gelezen met de ander in gedachten):
 - `checkOpeners`: geen meldingen.
 - `lintModule` nl en en: alleen `offtopic`-meldingen (heuristiek op gewone afleiders).
 - Lengtes: leerblok, kaart, vraag en uitleg binnen de grenzen; drie korte sleutels of opties blijven iets ongelijk (council pre en, lenses r4 en, lenses r5 nl).
+
+## Na de koude lezing (29 december 2026)
+
+Negen onduidelijke vragen zijn herschreven, en vragen die elkaar het antwoord gaven zijn uit elkaar gehaald (artikel 5, de zetel van het Internationaal Gerechtshof, Kreutz). `war#r6` vraagt nu naar korte conflicten (Kreutz, [O14]). Een verse lezer heeft de nieuwe teksten nog niet gezien.
