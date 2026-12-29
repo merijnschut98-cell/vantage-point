@@ -338,6 +338,7 @@ export default {
     },
     {
       id: 'world.history.whyeurope',
+      sober: true,
       gist: 'Er zijn vier bekende antwoorden op “waarom Europa”, elk laat iets onverklaard, dus vraag wat elk niet uitlegt.',
       title: 'Waarom Europa, en niet China of India?',
       pre: [
@@ -719,6 +720,7 @@ export default {
     },
     {
       id: 'world.history.colony',
+      sober: true,
       gist: 'Nederland handelde en bestuurde overzee, in Azië en rond de Atlantische Oceaan, en hield daar mensen in slavernij.',
       title: 'Wat een koloniaal rijk was',
       noModel: 'Twee wereldkaarten als plaatje volstaan; er is geen model of kader voor een aparte kaart.',
@@ -904,6 +906,7 @@ export default {
     },
     {
       id: 'world.history.ending',
+      sober: true,
       gist: 'Nederland verdiende aan zijn koloniën, betaalde in 1863 de slavenhouders en droeg na een oorlog (1945-1949) de macht in Indonesië over.',
       title: 'Hoe het werkte en hoe het eindigde',
       noModel: 'Een tijdlijn van 1945 tot 1949 als plaatje volstaat; er is geen model of kader voor een aparte kaart.',
@@ -1081,6 +1084,7 @@ export default {
     },
     {
       id: 'world.history.reckoning',
+      sober: true,
       gist: 'De staat bood excuses aan voor geweld in Indonesië, voor slavernij en aan Molukkers; of dat genoeg is, blijft een debat.',
       title: 'Nederland kijkt terug',
       noModel: 'Een staafje met 5,2 procent als plaatje volstaat; er is geen model of kader voor een aparte kaart.',
@@ -1275,6 +1279,7 @@ export default {
     },
     {
       id: 'world.history.legacy',
+      sober: true,
       gist: 'Over wat rijken achterlieten zijn feiten en verklaringen; een verklaring in één zin kun je met drie vragen testen.',
       title: 'Wat rijken achterlieten',
       pre: [
@@ -1474,6 +1479,7 @@ export default {
     },
     {
       id: 'world.history.twowars',
+      sober: true,
       gist: 'Er waren twee wereldoorlogen: in de eerste bleef Nederland neutraal, in de tweede was het bezet, en daarin viel de Holocaust.',
       title: 'Twee oorlogen in grote lijnen',
       noModel: 'Twee tijdlijnen als plaatje volstaan; er is geen model of kader om op een aparte kaart te zetten.',
@@ -1643,6 +1649,7 @@ export default {
     },
     {
       id: 'world.history.weimar',
+      sober: true,
       gist: 'De Duitse democratie eindigde binnen veertien jaar in een dictatuur, maar niet omdat dat vanaf het begin vaststond.',
       title: 'Waarom ging de democratie ten onder?',
       pre: [
@@ -1814,6 +1821,7 @@ export default {
     },
     {
       id: 'world.history.debates',
+      sober: true,
       gist: 'Dat de Holocaust gebeurde staat vast, maar wie 1914 veroorzaakte en waarom zo weinig Joden in Nederland overleefden, daarover wordt nog gediscussieerd.',
       title: 'Waar historici over twisten',
       pre: [
@@ -2005,6 +2013,7 @@ export default {
     },
     {
       id: 'world.history.analogy',
+      sober: true,
       gist: 'Een vergelijking met de jaren dertig helpt pas als je kunt zeggen wat nu net zo moet zijn als toen.',
       title: 'Een vergelijking testen',
       pre: [
@@ -2545,6 +2554,7 @@ export default {
     },
     {
       id: 'world.history.nineties',
+      sober: true,
       gist: 'Over de NAVO is in 1990 iets gezegd wat niet in een verdrag kwam; over Srebrenica in 1995 hebben rechters wel geoordeeld.',
       title: 'De jaren negentig vanuit meerdere hoofdsteden',
       pre: [

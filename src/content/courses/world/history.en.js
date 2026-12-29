@@ -336,6 +336,7 @@ export default {
     },
     {
       id: 'world.history.whyeurope',
+      sober: true,
       gist: 'There are four well-known answers to “why Europe”, and each leaves something unexplained, so ask what each does not explain.',
       title: 'Why Europe, and not China or India?',
       pre: [
@@ -716,6 +717,7 @@ export default {
     },
     {
       id: 'world.history.colony',
+      sober: true,
       gist: 'The Netherlands traded and governed overseas, in Asia and around the Atlantic, and held people in slavery there.',
       title: 'What a colonial empire was',
       noModel: 'Two world maps as a picture are enough; there is no model or framework for a separate card.',
@@ -901,6 +903,7 @@ export default {
     },
     {
       id: 'world.history.ending',
+      sober: true,
       gist: 'The Netherlands made money from its colonies, paid the slaveholders in 1863 and, after a war (1945-1949), handed over power in Indonesia.',
       title: 'How it worked and how it ended',
       noModel: 'A timeline from 1945 to 1949 as a picture is enough; there is no model or framework for a separate card.',
@@ -1078,6 +1081,7 @@ export default {
     },
     {
       id: 'world.history.reckoning',
+      sober: true,
       gist: 'The state apologised for violence in Indonesia, for slavery and to Moluccans; whether that is enough is still debated.',
       title: 'The Netherlands looks back',
       noModel: 'A bar showing 5.2 percent is enough as a picture; there is no model or framework for a separate card.',
@@ -1272,6 +1276,7 @@ export default {
     },
     {
       id: 'world.history.legacy',
+      sober: true,
       gist: 'What empires left behind has facts and explanations; you can test a one-sentence explanation with three questions.',
       title: 'What empires left',
       pre: [
@@ -1472,6 +1477,7 @@ export default {
     },
     {
       id: 'world.history.twowars',
+      sober: true,
       gist: 'There were two world wars: the Netherlands stayed neutral in the first and was occupied in the second, the war of the Holocaust.',
       title: 'Two wars in outline',
       noModel: 'Two timelines in a picture are enough; there is no model or framework to put on a separate card.',
@@ -1641,6 +1647,7 @@ export default {
     },
     {
       id: 'world.history.weimar',
+      sober: true,
       gist: 'German democracy ended in dictatorship within fourteen years, but not because that outcome was fixed from the start.',
       title: 'Why did the democracy fall?',
       pre: [
@@ -1812,6 +1819,7 @@ export default {
     },
     {
       id: 'world.history.debates',
+      sober: true,
       gist: 'That the Holocaust happened is certain, but who caused 1914 and why so few Jews in the Netherlands survived is still argued about.',
       title: 'What historians argue about',
       pre: [
@@ -2005,6 +2013,7 @@ export default {
     },
     {
       id: 'world.history.analogy',
+      sober: true,
       gist: 'A comparison with the thirties only helps when you can say what must be the same now as it was then.',
       title: 'Testing a comparison',
       pre: [
@@ -2543,6 +2552,7 @@ export default {
     },
     {
       id: 'world.history.nineties',
+      sober: true,
       gist: 'In 1990 something was said about NATO that did not reach a treaty; on Srebrenica in 1995 judges did rule.',
       title: 'The 1990s from several capitals',
       pre: [
