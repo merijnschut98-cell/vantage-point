@@ -2,7 +2,7 @@
 
 Bestanden: `bank.nl.js`, `bank.en.js`, `bank.blueprint.js`. Nog niet aangesloten in `src/`.
 
-Status: geschreven, koud gelezen en nagekeken op 2026-12-29. Na de nakijkronde nog niet opnieuw koud gelezen of op alleen de opties geraden: dat moet een verse lezer doen.
+Status: geschreven, twee keer koud gelezen en nagekeken op 2026-12-29. De tweede lezer was het met elke sleutel eens; daarna zijn de onduidelijke vragen aangepast (zie "Laatste ronde").
 
 ## Verdeling
 
@@ -22,15 +22,23 @@ Status: geschreven, koud gelezen en nagekeken op 2026-12-29. Na de nakijkronde n
 - **Sleutel fout.** Bij b33, b57, b59 en b60 stond een ander antwoord als sleutel dan de uitleg verdedigde. De uitleg en de les hadden gelijk. Alle vier zijn herschreven, met een feit in de vraag dat beslist.
 - **Nieuwe vraag, omdat een lesvraag terugkwam of twee vragen elkaar verklapten:** b10, b11, b22, b23, b30, b32, b37, b38, b51, b52, b54, b55, b58.
 - **Situatie of alle opties herschreven:** b2, b4 tot b9, b16, b17, b19, b20, b24 tot b26, b28, b29, b31, b34 tot b36, b40 tot b50, b53, b56.
-- **Ongewijzigd:** b1, b3 (Engels: één woord), b12 tot b15, b18, b21, b27, b39.
+- **Ongewijzigd, ook na de laatste ronde:** b1, b3 (Engels: één woord), b13 tot b15, b27.
 - Foute opties zijn waar het kan het goede antwoord op een andere situatie; één feit in de vraag sluit ze uit.
+
+## Laatste ronde, alleen duidelijkheid
+
+- Woord of regel uitgelegd op de kaart: b5, b10, b12, b29, b35, b49. Situatie duidelijker: b18, b21, b31, b39, b54, b57.
+- Een feit in de vraag sluit de tweede keus nu uit: b24 (een jurist heeft de botsing bevestigd), b33 (de 18 landen staan in de vraag).
+- Vragen die elkaar verklapten: b4 en b10, b37 en b50, b49 en b55.
+- b22: de regel (15 van de 27 landen, 65 procent van de inwoners) staat met opzet niet op de kaart. Die kennen is wat het item toetst; de uitleg geeft hem.
+- Alleen Engels: b28, b43, b53, b56.
 
 ## Controles
 
 - `checkBank` op de concepten (lessen platgeslagen met `flatLesson`, na samenvoegen met de nieuwe lessen van `order` en `conflict`): 0 fouten, dus ook alle citaten kloppen en geen lesvraag is gekopieerd. Waarschuwing: geen `num` en geen `gap` (keuze).
 - `lintBank`: geen meldingen in nl en en. Plaats 1, 2, 3, 4: 12, 12, 12, 13.
-- Sleutel nergens meer dan 1,11 keer de langste foute optie, nergens korter dan 0,89 keer de kortste.
-- Vraag hooguit 47 woorden, uitleg hooguit 50. Vraag met opties: een paar komen op 86 tot 92 woorden.
+- Sleutel nergens meer dan 1,12 keer de langste foute optie, nergens korter dan 0,88 keer de kortste.
+- Vraag en uitleg hooguit ongeveer 50 woorden. Vraag met opties: een paar komen op 86 tot 92 woorden.
 
 ## Bronnen geopend op 29 december 2026
 
