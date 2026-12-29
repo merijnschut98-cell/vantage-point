@@ -1852,8 +1852,8 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 .sheet-terms dd { font-size: var(--text-base); line-height: 1.45; }
 .sheet-screen .sheet-locked { margin-top: 20px; font-size: var(--text-base); line-height: 1.45; color: var(--muted); }
 .sheet-tolesson { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--accent-dark); }
-.sheet-tolesson .ico { width: 16px; height: 16px; }
-.sheet-model { align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; font-size: var(--text-sm); color: var(--muted); border-radius: var(--radius-sm); }
+.sheet-tolesson .ico, .sheet-model .ico { flex: none; width: 16px; height: 16px; }
+.sheet-model { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; text-align: left; font: inherit; font-size: var(--text-sm); color: var(--muted); border-radius: var(--radius-sm); }
 .badge-sheet.sheet-model-box { align-items: stretch; text-align: left; gap: 0; padding: 4px 16px calc(24px + env(safe-area-inset-bottom)); }
 .sheet-model-close { flex: none; align-self: flex-start; margin-left: -12px; color: var(--muted); }
 .module-names { flex: 1; min-width: 0; min-height: 44px; display: flex; flex-direction: column; justify-content: center; }

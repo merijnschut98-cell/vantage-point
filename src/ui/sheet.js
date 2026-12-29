@@ -167,7 +167,7 @@ export function renderSheet(app, { subject, moduleId, topicId } = {}, root) {
           h('dl', { class: 'sheet-terms' }, c.terms.map((x) => h('div', {},
             h('dt', {}, x.term, x.en ? [' ', h('span', { class: 'sheet-en', lang: 'en' }, `· ${x.en}`)] : null),
             h('dd', {}, x.def)))),
-          c.model ? h('button', { type: 'button', class: 'sheet-model', onclick: (e) => openModel(c.model, e.currentTarget) }, t('sheetModel', models.cards[c.model].name[app.lang])) : null];
+          c.model ? h('button', { type: 'button', class: 'sheet-model', onclick: (e) => openModel(c.model, e.currentTarget) }, t('sheetModel', models.cards[c.model].name[app.lang]), ico('chevron-right')) : null];
       }
       return h('div', { class: `fc-face sheet-face sheet-${side}` }, head, body);
     };
