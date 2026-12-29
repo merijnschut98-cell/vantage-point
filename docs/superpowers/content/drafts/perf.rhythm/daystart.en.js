@@ -109,10 +109,10 @@ export default {
         {
           kind: 'best',
           q: 'Every morning your team meets briefly at a board, the daily start. For days it has said: “press 2 misses its hourly target”. What is the best thing to do in that meeting itself?',
-          options: ['Have one person check it afterwards and set a time to report', 'Note that it is known and move on to the next point', 'Spend ten minutes with the whole crew hunting for causes', 'Have the press 2 operator explain himself to the boss'],
-          answer: 'Have one person check it afterwards and set a time to report',
+          options: ['Have one person check it afterwards, with a date to report back', 'Note that it is known and move on to the next point', 'Spend ten minutes with the whole crew hunting for causes', 'Have the press 2 operator explain himself to the boss'],
+          answer: 'Have one person check it afterwards, with a date to report back',
           close: 'Spend ten minutes with the whole crew hunting for causes',
-          why: 'Only naming it changes nothing. Searching together seems useful but holds everyone for a job two people can do. One person and a time keep the meeting short and the problem moving.',
+          why: 'Only naming it changes nothing. Searching together seems useful but holds everyone for a job two people can do. One person and a date keep the meeting short and the problem moving.',
         },
         {
           kind: 'match',
@@ -514,9 +514,9 @@ export default {
         {
           kind: 'all',
           q: 'What can suggest that problems are not being reported? Select all that apply.',
-          options: ['A private list next to the system', 'A spare part that is in the system', 'A list with a name per action', 'A piece of cardboard under a wobbly table'],
+          options: ['A private list next to the system', 'A broken pump with a ticket in the system', 'A list with a name per action', 'A piece of cardboard under a wobbly table'],
           answers: ['A private list next to the system', 'A piece of cardboard under a wobbly table'],
-          why: 'A list of one’s own and a piece of cardboard are detours: people manage by themselves instead of reporting. A booked spare part and names on actions are simply good record keeping.',
+          why: 'A list of one’s own and a piece of cardboard are detours: people manage by themselves instead of reporting. A pump with a ticket in the system has already been reported, and names on actions are simply good record keeping.',
         },
       ],
       situation: {
@@ -673,7 +673,7 @@ export default {
           why: 'The subjects, the length and the route to management are the same. The team chooses its numbers and chair itself.',
         },
         {
-          q: 'You sit in on a team’s daily start, its short morning meeting. It takes a neat eight minutes, everyone is on time and for two weeks each has said “nothing to report”. What do you say to the manager?',
+          q: 'You sit in on a team’s daily start, its short morning meeting. It takes a neat eight minutes, everyone is on time and for two weeks each has said “nothing to report”. After it, everyone carries on as usual. What do you say to the manager?',
           options: ['“This daily start runs tight, we can copy it to other teams like this.”', '“The team is not motivated. Can you have a word with them?”', '“Two quiet weeks is quite normal. Let us just start the second team.”', '“I see little happening afterwards. Shall we find out first?”'],
           answer: '“I see little happening afterwards. Shall we find out first?”',
           why: 'Tight is not the same as useful. Copying spreads a meeting that does nothing, blaming the team makes it quieter, and calling two empty weeks normal skips finding out.',
@@ -712,9 +712,9 @@ export default {
         {
           kind: 'all',
           q: 'How do you see that a daily start is only for show? Select all that apply.',
-          options: ['The meeting is finished after ten minutes', 'No request for help has come for weeks', 'Nobody works differently after what was said', 'Someone does not stand in his usual place'],
+          options: ['The meeting is finished after ten minutes', 'No request for help has come for weeks', 'Nobody works differently after what was said', 'The agenda has been the same for weeks'],
           answers: ['No request for help has come for weeks', 'Nobody works differently after what was said'],
-          why: 'No questions and no follow-up point to a meeting that no longer does anything. Short is good, and a fixed spot makes no difference.',
+          why: 'No questions and no follow-up point to a meeting that no longer does anything. Short is good, and a fixed agenda is how it should be.',
         },
       ],
       situation: {

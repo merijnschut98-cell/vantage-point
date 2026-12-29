@@ -79,11 +79,11 @@ export default {
       recall: [
         {
           kind: 'match',
-          q: 'At a workshop four questions come in. Match each question to the meeting where it is decided.',
+          q: 'At a workshop four questions come in. Match each question to the meeting it belongs in.',
           pairs: [
             ['“The welder is ill, who takes over his job?”', 'Daily meeting'],
             ['“Why has the paint now been late three times?”', 'Weekly meeting'],
-            ['“Is our reject rate going down over the months?”', 'Monthly review'],
+            ['“Is the reject rate coming down fast enough?”', 'Monthly review'],
             ['“Do we buy a second oven?”', 'Quarterly review'],
           ],
           why: 'A sick colleague affects today. A cause that keeps returning is for the week. You look at a trend monthly and a big purchase quarterly.',
@@ -306,8 +306,8 @@ export default {
           kind: 'order',
           q: 'Four lines from a weekly meeting with a fixed agenda. Put them in the order in which they are said.',
           items: [
-            '“Noor’s action from last week is done. Now the numbers.”',
-            '“Lead time is 12 days and the target is 10.”',
+            '“Noor’s action from last week is done.”',
+            '“Still, lead time is 12 days, and the target is 10.”',
             '“Why does the final check take so long this time?”',
             '“Tom looks at the schedule for the check on Friday.”',
           ],
@@ -699,14 +699,14 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A client takes a decision too late and you look at which fixed moments in his month can move. Which can the manager usually move himself? Select all that apply.',
+          q: 'At a client, the manager keeps taking a decision too late. You look at which fixed moments in his month can move. Which can he usually move himself? Select all that apply.',
           options: [
-            'The item on the agenda of his weekly planning meeting',
+            'The item on the agenda of the weekly planning meeting',
             'The day of the month close at bookkeeping',
             'The deadline of the group report to the group',
             'The day on which he himself decides on extra shifts',
           ],
-          answers: ['The item on the agenda of his weekly planning meeting', 'The day on which he himself decides on extra shifts'],
+          answers: ['The item on the agenda of the weekly planning meeting', 'The day on which he himself decides on extra shifts'],
           why: 'His own agenda and his own moment of decision belong to the manager. The close and the group report follow someone else’s schedule.',
         },
         {

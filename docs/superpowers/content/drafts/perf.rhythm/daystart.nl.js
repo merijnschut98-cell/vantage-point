@@ -109,10 +109,10 @@ export default {
         {
           kind: 'best',
           q: 'Elke ochtend houdt je team een kort overleg bij een bord, de dagstart. Daar staat al dagen: “pers 2 haalt het uurdoel niet”. Wat is het beste om in dat overleg zelf te doen?',
-          options: ['Eén persoon na afloop laten uitzoeken, met een moment van terugkomst', 'Vaststellen dat het bekend is en naar het volgende punt gaan', 'Met de hele ploeg tien minuten naar mogelijke oorzaken zoeken', 'De operator van pers 2 zich tegenover de chef laten verantwoorden'],
-          answer: 'Eén persoon na afloop laten uitzoeken, met een moment van terugkomst',
+          options: ['Eén persoon het na afloop laten uitzoeken, met een datum erbij', 'Vaststellen dat het bekend is en naar het volgende punt gaan', 'Met de hele ploeg tien minuten naar mogelijke oorzaken zoeken', 'De operator van pers 2 zich tegenover de chef laten verantwoorden'],
+          answer: 'Eén persoon het na afloop laten uitzoeken, met een datum erbij',
           close: 'Met de hele ploeg tien minuten naar mogelijke oorzaken zoeken',
-          why: 'Alleen noemen verandert niets. Samen zoeken lijkt nuttig, maar houdt iedereen vast voor iets wat twee mensen kunnen doen. Eén persoon en een moment houden het overleg kort en het probleem in beweging.',
+          why: 'Alleen noemen verandert niets. Samen zoeken lijkt nuttig, maar houdt iedereen vast voor iets wat twee mensen kunnen doen. Eén persoon en een datum houden het overleg kort en het probleem in beweging.',
         },
         {
           kind: 'match',
@@ -514,9 +514,9 @@ export default {
         {
           kind: 'all',
           q: 'Wat kan erop wijzen dat problemen niet gemeld worden? Kies alle juiste antwoorden.',
-          options: ['Een eigen lijstje naast het systeem', 'Een reservedeel dat in het systeem staat', 'Een lijst met per actie een naam erbij', 'Een stuk karton onder een wiebeltafel'],
+          options: ['Een eigen lijstje naast het systeem', 'Een kapotte pomp met een bon in het systeem', 'Een lijst met per actie een naam erbij', 'Een stuk karton onder een wiebeltafel'],
           answers: ['Een eigen lijstje naast het systeem', 'Een stuk karton onder een wiebeltafel'],
-          why: 'Een eigen lijstje en een stuk karton zijn omwegen: mensen redden zich zelf in plaats van te melden. Een geboekt reservedeel en namen bij acties zijn gewoon goed bijhouden.',
+          why: 'Een eigen lijstje en een stuk karton zijn omwegen: mensen redden zich zelf in plaats van te melden. Een pomp met een bon in het systeem is al gemeld, en namen bij acties zijn gewoon goed bijhouden.',
         },
       ],
       situation: {
@@ -673,7 +673,7 @@ export default {
           why: 'De onderwerpen, de duur en de weg naar de leiding zijn gelijk. Cijfers en voorzitter kiest het team zelf.',
         },
         {
-          q: 'Je kijkt mee bij de dagstart, het korte ochtendoverleg van een team. Het duurt keurig acht minuten, iedereen is op tijd en al twee weken zegt elk “geen bijzonderheden”. Wat zeg je tegen de manager?',
+          q: 'Je kijkt mee bij de dagstart, het korte ochtendoverleg van een team. Het duurt keurig acht minuten, iedereen is op tijd en al twee weken zegt elk “geen bijzonderheden”. Daarna werkt iedereen verder zoals altijd. Wat zeg je tegen de manager?',
           options: ['“Deze dagstart loopt strak, die kunnen we zo naar andere teams kopiëren.”', '“Het team is niet gemotiveerd. Kun jij ze er eens op aanspreken?”', '“Twee rustige weken is heel normaal. Laten we het tweede team starten.”', '“Ik zie na afloop weinig gebeuren. Zullen we dat eerst uitzoeken?”'],
           answer: '“Ik zie na afloop weinig gebeuren. Zullen we dat eerst uitzoeken?”',
           why: 'Strak is niet hetzelfde als nuttig. Kopiëren verspreidt een overleg dat niets doet, het team de schuld geven maakt het stiller, en twee lege weken normaal noemen slaat het uitzoeken over.',
@@ -712,9 +712,9 @@ export default {
         {
           kind: 'all',
           q: 'Waaraan zie je dat een dagstart alleen nog voor de vorm is? Kies alle juiste antwoorden.',
-          options: ['Het overleg is na tien minuten klaar', 'Er komt al weken geen vraag om hulp', 'Niemand werkt anders na wat er is gezegd', 'Iemand staat niet op zijn vaste plek'],
+          options: ['Het overleg is na tien minuten klaar', 'Er komt al weken geen vraag om hulp', 'Niemand werkt anders na wat er is gezegd', 'De agenda is al weken dezelfde'],
           answers: ['Er komt al weken geen vraag om hulp', 'Niemand werkt anders na wat er is gezegd'],
-          why: 'Geen vragen en geen gevolg wijzen op een overleg dat niets meer doet. Kort is juist goed en een vaste plek doet er niet toe.',
+          why: 'Geen vragen en geen gevolg wijzen op een overleg dat niets meer doet. Kort is juist goed, en een vaste agenda hoort erbij.',
         },
       ],
       situation: {

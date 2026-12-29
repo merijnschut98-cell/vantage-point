@@ -84,7 +84,7 @@ export default {
           why: 'De maandreview is er voor de trend over maanden en voor keuzes die een ploeg niet zelf kan maken. Netter opschrijven, een rapport of gemiste dagen nalopen is daar niet het doel van.',
         },
         {
-          q: 'In de maandreview, het maandelijkse overleg over de cijfers, gaat het over opleveringen. In mei waren het er 23 bij een plan van 20 (groen). Van januari tot en met mei 91 bij een plan van 100 (rood). Wat zeg je?',
+          q: 'In de maandreview, het maandelijkse overleg over de cijfers, gaat het over opleveringen. In mei waren het er 23 bij een plan van 20 (groen). Van januari tot en met mei zijn het er 91, bij een plan van 100 (rood). Wat zeg je?',
           options: [
             '“Mei is groen, dus de achterstand van eerder dit jaar is ingelopen.”',
             '“Mei was goed, maar over het jaar staan we negen opleveringen achter.”',
@@ -107,7 +107,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'In de maandreview staat het aantal onderhoudsklussen. Maart en april waren rood. In mei: 45 gedaan, plan 40. Van januari tot en met mei: 201 gedaan, 200 gepland. Wat klopt? Kies alle juiste antwoorden.',
+          q: 'In de maandreview gaat het over het aantal onderhoudsklussen. Maart en april waren rood. In mei: 45 gedaan, plan 40. Van januari tot en met mei: 201 gedaan, 200 gepland. Wat klopt? Kies alle juiste antwoorden.',
           options: [
             'Ook maart en april zijn nu groen geworden',
             'Mei haalt het plan voor de maand',
@@ -131,7 +131,7 @@ export default {
           ],
           answer: '“Wat was het plan, en hoe staan we sinds januari?”',
           close: '“Hoeveel aanvragen waren het in april van vorig jaar?”',
-          why: 'Zonder plan en jaar tot nu toe weet je niet hoe ver het afwijkt. Vorig jaar kan later helpen, maar heb je nu niet het eerst nodig. Een naam zoeken helpt niet.',
+          why: 'Zonder plan en jaar tot nu toe weet je niet hoe ver het afwijkt. Vorig jaar kan later helpen, maar dat heb je nu niet als eerste nodig. Een naam zoeken helpt niet.',
         },
         {
           kind: 'all',
@@ -280,7 +280,7 @@ export default {
           why: 'Je weet wat er verandert, wie het doet en wanneer het klaar is, dus je kunt nagaan of er daarna minder wordt weggegooid. Volgen, opnieuw bespreken en bewust maken klinken actief, maar aan de lijn verandert er niets door.',
         },
         {
-          q: 'Levering op tijd was in april voor het eerst dit jaar rood. Voor hij een oorzaak zoekt, wil de eigenaar van dit cijfer weten of er echt iets veranderd is. Hij heeft vier maandcijfers en vraagt wat hij nog meeneemt. Wat zeg je?',
+          q: 'Levering op tijd was in april voor het eerst dit jaar rood. De eigenaar van dit cijfer heeft vier maandcijfers. Hij wil in de maandreview kunnen zeggen of april iets bijzonders is, en vraagt wat hij nog meeneemt. Wat zeg je?',
           options: [
             '“De oorzaak van april, met een actie en een datum erbij.”',
             '“Het cijfer van april vorig jaar, om het mee te vergelijken.”',
@@ -492,7 +492,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Je bespreekt in juni een jaardoel van 120 met degene die het stelde. Zet de zinnen van dat gesprek in de goede volgorde.',
+          q: 'Je bespreekt in juni een jaardoel van 120 opleveringen met degene die het stelde. Zet de zinnen van dat gesprek in de goede volgorde.',
           items: ['“Tot en met juni zijn het er 40, in dit tempo komen we op 80.”', '“Een extra medewerker en een andere werkwijze brengen ons op ongeveer 95.”', '“Dan ontbreken er nog 25 om aan 120 te komen.”', '“Jij stelde de 120: blijft die staan, met 95 als verwachting?”'],
           why: 'Eerst waar je staat en heen gaat, dan wat bijsturen oplevert, dan wat overblijft, en tot slot de keuze bij wie het doel stelde.',
         },

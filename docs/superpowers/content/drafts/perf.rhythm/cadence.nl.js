@@ -82,11 +82,11 @@ export default {
       recall: [
         {
           kind: 'match',
-          q: 'Bij een werkplaats komen vier vragen binnen. Koppel elke vraag aan het overleg waar hij besloten wordt.',
+          q: 'Bij een werkplaats komen vier vragen binnen. Koppel elke vraag aan het overleg waar hij thuishoort.',
           pairs: [
             ['“De lasser is ziek, wie neemt zijn klus over?”', 'Dagoverleg'],
             ['“Waarom is de verf nu drie keer te laat?”', 'Weekoverleg'],
-            ['“Gaat de afkeur over de maanden heen omlaag?”', 'Maandoverleg'],
+            ['“Daalt de afkeur snel genoeg?”', 'Maandoverleg'],
             ['“Kopen we een tweede oven?”', 'Kwartaaloverleg'],
           ],
           why: 'Een zieke collega raakt vandaag. Een oorzaak die terugkomt, is voor de week. Een trend bekijk je per maand en een grote aankoop per kwartaal.',
@@ -305,8 +305,8 @@ export default {
           kind: 'order',
           q: 'Vier zinnen uit een weekoverleg met een vaste agenda. Zet ze in de volgorde waarin ze vallen.',
           items: [
-            '“De actie van Noor van vorige week is klaar. Nu de cijfers.”',
-            '“De doorlooptijd is 12 dagen en het doel is 10.”',
+            '“De actie van Noor van vorige week is klaar.”',
+            '“Toch is de doorlooptijd nog 12 dagen, en het doel is 10.”',
             '“Waarom duurt de eindcontrole dit keer zo lang?”',
             '“Tom kijkt vrijdag naar de planning van de controle.”',
           ],
@@ -583,7 +583,7 @@ export default {
       title: 'Passen in de agenda van het bedrijf',
       pre: [
         {
-          q: 'Bij een klant wordt over extra diensten voor een maand pas besloten als die maand al loopt. Je wilt dat eerder krijgen. Wat wil je als eerste weten?',
+          q: 'Bij een klant wordt over extra diensten voor een maand pas besloten als die maand al loopt. Je wilt dat er eerder besloten wordt. Wat wil je als eerste weten?',
           options: [
             'Welk overleg in het hele bedrijf op dit moment het langst duurt',
             'Wanneer er uiterlijk besloten moet zijn en wanneer de cijfers er zijn',
@@ -698,14 +698,14 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een klant neemt een besluit te laat en je bekijkt welke vaste momenten in zijn maand kunnen schuiven. Welke kan de manager meestal zelf verschuiven? Kies alle juiste antwoorden.',
+          q: 'Bij een klant neemt de manager een besluit steeds te laat. Je bekijkt welke vaste momenten in zijn maand kunnen schuiven. Welke kan hij meestal zelf verschuiven? Kies alle juiste antwoorden.',
           options: [
-            'Het punt op de agenda van zijn wekelijkse planningsoverleg',
+            'Het punt op de agenda van het wekelijkse planningsoverleg',
             'De dag van de maandafsluiting bij de boekhouding',
             'De deadline van het groepsrapport aan de groep',
             'De dag waarop hij zelf over extra diensten beslist',
           ],
-          answers: ['Het punt op de agenda van zijn wekelijkse planningsoverleg', 'De dag waarop hij zelf over extra diensten beslist'],
+          answers: ['Het punt op de agenda van het wekelijkse planningsoverleg', 'De dag waarop hij zelf over extra diensten beslist'],
           why: 'De eigen agenda en het eigen besluitmoment zijn van de manager. De afsluiting en het groepsrapport volgen een schema van anderen.',
         },
         {
@@ -742,7 +742,7 @@ export default {
             'Teken de maand van dat besluit, met de dag van de cijfers en de uiterste dag',
             'Kijk in die tekening welke momenten niet kunnen schuiven',
             'Kies in de ruimte die overblijft één verandering',
-            'Praat over die verandering met wie ja moet zeggen en stel haar dan voor',
+            'Praat over die verandering met wie ja moet zeggen en stel die dan voor',
           ],
           why: 'Zonder besluit weet je niet wat je tekent, zonder tekening niet wat vaststaat. Pas dan kun je kiezen, en daarna haal je het ja.',
         },

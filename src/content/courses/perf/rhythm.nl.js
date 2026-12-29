@@ -100,7 +100,7 @@ export default {
    "recall": [
     {
      "kind": "match",
-     "q": "Bij een werkplaats komen vier vragen binnen. Koppel elke vraag aan het overleg waar hij besloten wordt.",
+     "q": "Bij een werkplaats komen vier vragen binnen. Koppel elke vraag aan het overleg waar hij thuishoort.",
      "pairs": [
       [
        "“De lasser is ziek, wie neemt zijn klus over?”",
@@ -111,7 +111,7 @@ export default {
        "Weekoverleg"
       ],
       [
-       "“Gaat de afkeur over de maanden heen omlaag?”",
+       "“Daalt de afkeur snel genoeg?”",
        "Maandoverleg"
       ],
       [
@@ -402,8 +402,8 @@ export default {
      "kind": "order",
      "q": "Vier zinnen uit een weekoverleg met een vaste agenda. Zet ze in de volgorde waarin ze vallen.",
      "items": [
-      "“De actie van Noor van vorige week is klaar. Nu de cijfers.”",
-      "“De doorlooptijd is 12 dagen en het doel is 10.”",
+      "“De actie van Noor van vorige week is klaar.”",
+      "“Toch is de doorlooptijd nog 12 dagen, en het doel is 10.”",
       "“Waarom duurt de eindcontrole dit keer zo lang?”",
       "“Tom kijkt vrijdag naar de planning van de controle.”"
      ],
@@ -764,7 +764,7 @@ export default {
    "title": "Passen in de agenda van het bedrijf",
    "pre": [
     {
-     "q": "Bij een klant wordt over extra diensten voor een maand pas besloten als die maand al loopt. Je wilt dat eerder krijgen. Wat wil je als eerste weten?",
+     "q": "Bij een klant wordt over extra diensten voor een maand pas besloten als die maand al loopt. Je wilt dat er eerder besloten wordt. Wat wil je als eerste weten?",
      "options": [
       "Welk overleg in het hele bedrijf op dit moment het langst duurt",
       "Wanneer er uiterlijk besloten moet zijn en wanneer de cijfers er zijn",
@@ -912,15 +912,15 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Een klant neemt een besluit te laat en je bekijkt welke vaste momenten in zijn maand kunnen schuiven. Welke kan de manager meestal zelf verschuiven? Kies alle juiste antwoorden.",
+     "q": "Bij een klant neemt de manager een besluit steeds te laat. Je bekijkt welke vaste momenten in zijn maand kunnen schuiven. Welke kan hij meestal zelf verschuiven? Kies alle juiste antwoorden.",
      "options": [
-      "Het punt op de agenda van zijn wekelijkse planningsoverleg",
+      "Het punt op de agenda van het wekelijkse planningsoverleg",
       "De dag van de maandafsluiting bij de boekhouding",
       "De deadline van het groepsrapport aan de groep",
       "De dag waarop hij zelf over extra diensten beslist"
      ],
      "answers": [
-      "Het punt op de agenda van zijn wekelijkse planningsoverleg",
+      "Het punt op de agenda van het wekelijkse planningsoverleg",
       "De dag waarop hij zelf over extra diensten beslist"
      ],
      "why": "De eigen agenda en het eigen besluitmoment zijn van de manager. De afsluiting en het groepsrapport volgen een schema van anderen."
@@ -959,7 +959,7 @@ export default {
       "Teken de maand van dat besluit, met de dag van de cijfers en de uiterste dag",
       "Kijk in die tekening welke momenten niet kunnen schuiven",
       "Kies in de ruimte die overblijft één verandering",
-      "Praat over die verandering met wie ja moet zeggen en stel haar dan voor"
+      "Praat over die verandering met wie ja moet zeggen en stel die dan voor"
      ],
      "why": "Zonder besluit weet je niet wat je tekent, zonder tekening niet wat vaststaat. Pas dan kun je kiezen, en daarna haal je het ja."
     },
@@ -1172,14 +1172,14 @@ export default {
      "kind": "best",
      "q": "Elke ochtend houdt je team een kort overleg bij een bord, de dagstart. Daar staat al dagen: “pers 2 haalt het uurdoel niet”. Wat is het beste om in dat overleg zelf te doen?",
      "options": [
-      "Eén persoon na afloop laten uitzoeken, met een moment van terugkomst",
+      "Eén persoon het na afloop laten uitzoeken, met een datum erbij",
       "Vaststellen dat het bekend is en naar het volgende punt gaan",
       "Met de hele ploeg tien minuten naar mogelijke oorzaken zoeken",
       "De operator van pers 2 zich tegenover de chef laten verantwoorden"
      ],
-     "answer": "Eén persoon na afloop laten uitzoeken, met een moment van terugkomst",
+     "answer": "Eén persoon het na afloop laten uitzoeken, met een datum erbij",
      "close": "Met de hele ploeg tien minuten naar mogelijke oorzaken zoeken",
-     "why": "Alleen noemen verandert niets. Samen zoeken lijkt nuttig, maar houdt iedereen vast voor iets wat twee mensen kunnen doen. Eén persoon en een moment houden het overleg kort en het probleem in beweging."
+     "why": "Alleen noemen verandert niets. Samen zoeken lijkt nuttig, maar houdt iedereen vast voor iets wat twee mensen kunnen doen. Eén persoon en een datum houden het overleg kort en het probleem in beweging."
     },
     {
      "kind": "match",
@@ -1761,7 +1761,7 @@ export default {
      "q": "Wat kan erop wijzen dat problemen niet gemeld worden? Kies alle juiste antwoorden.",
      "options": [
       "Een eigen lijstje naast het systeem",
-      "Een reservedeel dat in het systeem staat",
+      "Een kapotte pomp met een bon in het systeem",
       "Een lijst met per actie een naam erbij",
       "Een stuk karton onder een wiebeltafel"
      ],
@@ -1769,7 +1769,7 @@ export default {
       "Een eigen lijstje naast het systeem",
       "Een stuk karton onder een wiebeltafel"
      ],
-     "why": "Een eigen lijstje en een stuk karton zijn omwegen: mensen redden zich zelf in plaats van te melden. Een geboekt reservedeel en namen bij acties zijn gewoon goed bijhouden."
+     "why": "Een eigen lijstje en een stuk karton zijn omwegen: mensen redden zich zelf in plaats van te melden. Een pomp met een bon in het systeem is al gemeld, en namen bij acties zijn gewoon goed bijhouden."
     }
    ],
    "situation": {
@@ -1971,7 +1971,7 @@ export default {
      "why": "De onderwerpen, de duur en de weg naar de leiding zijn gelijk. Cijfers en voorzitter kiest het team zelf."
     },
     {
-     "q": "Je kijkt mee bij de dagstart, het korte ochtendoverleg van een team. Het duurt keurig acht minuten, iedereen is op tijd en al twee weken zegt elk “geen bijzonderheden”. Wat zeg je tegen de manager?",
+     "q": "Je kijkt mee bij de dagstart, het korte ochtendoverleg van een team. Het duurt keurig acht minuten, iedereen is op tijd en al twee weken zegt elk “geen bijzonderheden”. Daarna werkt iedereen verder zoals altijd. Wat zeg je tegen de manager?",
      "options": [
       "“Deze dagstart loopt strak, die kunnen we zo naar andere teams kopiëren.”",
       "“Het team is niet gemotiveerd. Kun jij ze er eens op aanspreken?”",
@@ -2047,13 +2047,13 @@ export default {
       "Het overleg is na tien minuten klaar",
       "Er komt al weken geen vraag om hulp",
       "Niemand werkt anders na wat er is gezegd",
-      "Iemand staat niet op zijn vaste plek"
+      "De agenda is al weken dezelfde"
      ],
      "answers": [
       "Er komt al weken geen vraag om hulp",
       "Niemand werkt anders na wat er is gezegd"
      ],
-     "why": "Geen vragen en geen gevolg wijzen op een overleg dat niets meer doet. Kort is juist goed en een vaste plek doet er niet toe."
+     "why": "Geen vragen en geen gevolg wijzen op een overleg dat niets meer doet. Kort is juist goed, en een vaste agenda hoort erbij."
     }
    ],
    "situation": {
@@ -2206,7 +2206,7 @@ export default {
      "why": "De maandreview is er voor de trend over maanden en voor keuzes die een ploeg niet zelf kan maken. Netter opschrijven, een rapport of gemiste dagen nalopen is daar niet het doel van."
     },
     {
-     "q": "In de maandreview, het maandelijkse overleg over de cijfers, gaat het over opleveringen. In mei waren het er 23 bij een plan van 20 (groen). Van januari tot en met mei 91 bij een plan van 100 (rood). Wat zeg je?",
+     "q": "In de maandreview, het maandelijkse overleg over de cijfers, gaat het over opleveringen. In mei waren het er 23 bij een plan van 20 (groen). Van januari tot en met mei zijn het er 91, bij een plan van 100 (rood). Wat zeg je?",
      "options": [
       "“Mei is groen, dus de achterstand van eerder dit jaar is ingelopen.”",
       "“Mei was goed, maar over het jaar staan we negen opleveringen achter.”",
@@ -2241,7 +2241,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "In de maandreview staat het aantal onderhoudsklussen. Maart en april waren rood. In mei: 45 gedaan, plan 40. Van januari tot en met mei: 201 gedaan, 200 gepland. Wat klopt? Kies alle juiste antwoorden.",
+     "q": "In de maandreview gaat het over het aantal onderhoudsklussen. Maart en april waren rood. In mei: 45 gedaan, plan 40. Van januari tot en met mei: 201 gedaan, 200 gepland. Wat klopt? Kies alle juiste antwoorden.",
      "options": [
       "Ook maart en april zijn nu groen geworden",
       "Mei haalt het plan voor de maand",
@@ -2268,7 +2268,7 @@ export default {
      ],
      "answer": "“Wat was het plan, en hoe staan we sinds januari?”",
      "close": "“Hoeveel aanvragen waren het in april van vorig jaar?”",
-     "why": "Zonder plan en jaar tot nu toe weet je niet hoe ver het afwijkt. Vorig jaar kan later helpen, maar heb je nu niet het eerst nodig. Een naam zoeken helpt niet."
+     "why": "Zonder plan en jaar tot nu toe weet je niet hoe ver het afwijkt. Vorig jaar kan later helpen, maar dat heb je nu niet als eerste nodig. Een naam zoeken helpt niet."
     },
     {
      "kind": "all",
@@ -2497,7 +2497,7 @@ export default {
      "why": "Je weet wat er verandert, wie het doet en wanneer het klaar is, dus je kunt nagaan of er daarna minder wordt weggegooid. Volgen, opnieuw bespreken en bewust maken klinken actief, maar aan de lijn verandert er niets door."
     },
     {
-     "q": "Levering op tijd was in april voor het eerst dit jaar rood. Voor hij een oorzaak zoekt, wil de eigenaar van dit cijfer weten of er echt iets veranderd is. Hij heeft vier maandcijfers en vraagt wat hij nog meeneemt. Wat zeg je?",
+     "q": "Levering op tijd was in april voor het eerst dit jaar rood. De eigenaar van dit cijfer heeft vier maandcijfers. Hij wil in de maandreview kunnen zeggen of april iets bijzonders is, en vraagt wat hij nog meeneemt. Wat zeg je?",
      "options": [
       "“De oorzaak van april, met een actie en een datum erbij.”",
       "“Het cijfer van april vorig jaar, om het mee te vergelijken.”",
@@ -2803,7 +2803,7 @@ export default {
     },
     {
      "kind": "order",
-     "q": "Je bespreekt in juni een jaardoel van 120 met degene die het stelde. Zet de zinnen van dat gesprek in de goede volgorde.",
+     "q": "Je bespreekt in juni een jaardoel van 120 opleveringen met degene die het stelde. Zet de zinnen van dat gesprek in de goede volgorde.",
      "items": [
       "“Tot en met juni zijn het er 40, in dit tempo komen we op 80.”",
       "“Een extra medewerker en een andere werkwijze brengen ons op ongeveer 95.”",

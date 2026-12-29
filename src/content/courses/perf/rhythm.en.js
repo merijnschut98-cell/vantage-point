@@ -100,7 +100,7 @@ export default {
    "recall": [
     {
      "kind": "match",
-     "q": "At a workshop four questions come in. Match each question to the meeting where it is decided.",
+     "q": "At a workshop four questions come in. Match each question to the meeting it belongs in.",
      "pairs": [
       [
        "“The welder is ill, who takes over his job?”",
@@ -111,7 +111,7 @@ export default {
        "Weekly meeting"
       ],
       [
-       "“Is our reject rate going down over the months?”",
+       "“Is the reject rate coming down fast enough?”",
        "Monthly review"
       ],
       [
@@ -402,8 +402,8 @@ export default {
      "kind": "order",
      "q": "Four lines from a weekly meeting with a fixed agenda. Put them in the order in which they are said.",
      "items": [
-      "“Noor’s action from last week is done. Now the numbers.”",
-      "“Lead time is 12 days and the target is 10.”",
+      "“Noor’s action from last week is done.”",
+      "“Still, lead time is 12 days, and the target is 10.”",
       "“Why does the final check take so long this time?”",
       "“Tom looks at the schedule for the check on Friday.”"
      ],
@@ -912,15 +912,15 @@ export default {
     },
     {
      "kind": "all",
-     "q": "A client takes a decision too late and you look at which fixed moments in his month can move. Which can the manager usually move himself? Select all that apply.",
+     "q": "At a client, the manager keeps taking a decision too late. You look at which fixed moments in his month can move. Which can he usually move himself? Select all that apply.",
      "options": [
-      "The item on the agenda of his weekly planning meeting",
+      "The item on the agenda of the weekly planning meeting",
       "The day of the month close at bookkeeping",
       "The deadline of the group report to the group",
       "The day on which he himself decides on extra shifts"
      ],
      "answers": [
-      "The item on the agenda of his weekly planning meeting",
+      "The item on the agenda of the weekly planning meeting",
       "The day on which he himself decides on extra shifts"
      ],
      "why": "His own agenda and his own moment of decision belong to the manager. The close and the group report follow someone else’s schedule."
@@ -1172,14 +1172,14 @@ export default {
      "kind": "best",
      "q": "Every morning your team meets briefly at a board, the daily start. For days it has said: “press 2 misses its hourly target”. What is the best thing to do in that meeting itself?",
      "options": [
-      "Have one person check it afterwards and set a time to report",
+      "Have one person check it afterwards, with a date to report back",
       "Note that it is known and move on to the next point",
       "Spend ten minutes with the whole crew hunting for causes",
       "Have the press 2 operator explain himself to the boss"
      ],
-     "answer": "Have one person check it afterwards and set a time to report",
+     "answer": "Have one person check it afterwards, with a date to report back",
      "close": "Spend ten minutes with the whole crew hunting for causes",
-     "why": "Only naming it changes nothing. Searching together seems useful but holds everyone for a job two people can do. One person and a time keep the meeting short and the problem moving."
+     "why": "Only naming it changes nothing. Searching together seems useful but holds everyone for a job two people can do. One person and a date keep the meeting short and the problem moving."
     },
     {
      "kind": "match",
@@ -1761,7 +1761,7 @@ export default {
      "q": "What can suggest that problems are not being reported? Select all that apply.",
      "options": [
       "A private list next to the system",
-      "A spare part that is in the system",
+      "A broken pump with a ticket in the system",
       "A list with a name per action",
       "A piece of cardboard under a wobbly table"
      ],
@@ -1769,7 +1769,7 @@ export default {
       "A private list next to the system",
       "A piece of cardboard under a wobbly table"
      ],
-     "why": "A list of one’s own and a piece of cardboard are detours: people manage by themselves instead of reporting. A booked spare part and names on actions are simply good record keeping."
+     "why": "A list of one’s own and a piece of cardboard are detours: people manage by themselves instead of reporting. A pump with a ticket in the system has already been reported, and names on actions are simply good record keeping."
     }
    ],
    "situation": {
@@ -1971,7 +1971,7 @@ export default {
      "why": "The subjects, the length and the route to management are the same. The team chooses its numbers and chair itself."
     },
     {
-     "q": "You sit in on a team’s daily start, its short morning meeting. It takes a neat eight minutes, everyone is on time and for two weeks each has said “nothing to report”. What do you say to the manager?",
+     "q": "You sit in on a team’s daily start, its short morning meeting. It takes a neat eight minutes, everyone is on time and for two weeks each has said “nothing to report”. After it, everyone carries on as usual. What do you say to the manager?",
      "options": [
       "“This daily start runs tight, we can copy it to other teams like this.”",
       "“The team is not motivated. Can you have a word with them?”",
@@ -2047,13 +2047,13 @@ export default {
       "The meeting is finished after ten minutes",
       "No request for help has come for weeks",
       "Nobody works differently after what was said",
-      "Someone does not stand in his usual place"
+      "The agenda has been the same for weeks"
      ],
      "answers": [
       "No request for help has come for weeks",
       "Nobody works differently after what was said"
      ],
-     "why": "No questions and no follow-up point to a meeting that no longer does anything. Short is good, and a fixed spot makes no difference."
+     "why": "No questions and no follow-up point to a meeting that no longer does anything. Short is good, and a fixed agenda is how it should be."
     }
    ],
    "situation": {
@@ -2497,7 +2497,7 @@ export default {
      "why": "You know what changes, who does it and when it is finished, so you can check whether fewer parts are thrown away afterwards. Following, discussing again and raising awareness sound active, but nothing on the line changes because of them."
     },
     {
-     "q": "On-time delivery was red in April for the first time this year. Before looking for a cause, the owner of this figure wants to know whether something really changed. He has four monthly figures and asks what else to bring. What do you say?",
+     "q": "On-time delivery was red in April for the first time this year. The owner of this figure has four monthly figures. In the monthly review he wants to be able to say whether April is something special, and asks what else to bring. What do you say?",
      "options": [
       "“The cause of April, with an action and a date next to it.”",
       "“The figure for April last year, to compare this one with.”",
@@ -2803,7 +2803,7 @@ export default {
     },
     {
      "kind": "order",
-     "q": "In June you discuss a year goal of 120 with the person who set it. Put the sentences of that conversation in the right order.",
+     "q": "In June you discuss a year goal of 120 completions with the person who set it. Put the sentences of that conversation in the right order.",
      "items": [
       "“Up to June there are 40, at this pace we reach 80.”",
       "“One extra person and another way of working get us to about 95.”",

@@ -280,7 +280,7 @@ export default {
           why: 'You know what changes, who does it and when it is finished, so you can check whether fewer parts are thrown away afterwards. Following, discussing again and raising awareness sound active, but nothing on the line changes because of them.',
         },
         {
-          q: 'On-time delivery was red in April for the first time this year. Before looking for a cause, the owner of this figure wants to know whether something really changed. He has four monthly figures and asks what else to bring. What do you say?',
+          q: 'On-time delivery was red in April for the first time this year. The owner of this figure has four monthly figures. In the monthly review he wants to be able to say whether April is something special, and asks what else to bring. What do you say?',
           options: [
             '“The cause of April, with an action and a date next to it.”',
             '“The figure for April last year, to compare this one with.”',
@@ -492,7 +492,7 @@ export default {
         },
         {
           kind: 'order',
-          q: 'In June you discuss a year goal of 120 with the person who set it. Put the sentences of that conversation in the right order.',
+          q: 'In June you discuss a year goal of 120 completions with the person who set it. Put the sentences of that conversation in the right order.',
           items: ['“Up to June there are 40, at this pace we reach 80.”', '“One extra person and another way of working get us to about 95.”', '“That still leaves us 25 short of 120.”', '“You set the 120: does it stand, with 95 as the forecast?”'],
           why: 'First where you stand and are heading, then what correcting brings, then what remains, and last the choice for whoever set the goal.',
         },
