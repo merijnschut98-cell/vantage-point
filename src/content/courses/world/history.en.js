@@ -2282,6 +2282,7 @@ export default {
         {
           id: 'end',
           title: 'The quick end',
+          model: { id: 'world.history.blocs.end', after: 0 },
           teach: [
             'The end came fast. In November 1989 the Berlin Wall fell. In October 1990 the two Germanys became one again. At the end of 1991 the Soviet Union stopped existing: it broke up into separate states, among them Russia and Ukraine.',
           ],
@@ -2292,6 +2293,7 @@ export default {
         {
           id: 'words',
           title: 'Four words',
+          model: { id: 'world.history.blocs.words', after: 0 },
           teach: [
             'NATO is the alliance of the west. The Warsaw Pact was the alliance of the Soviet Union and communist countries in Eastern Europe, from 1955 to 1991. The Iron Curtain was the closed border right across Europe. The Eastern Bloc was the Soviet Union and the countries in Eastern Europe that followed it.',
           ],
@@ -2422,6 +2424,7 @@ export default {
         {
           id: 'proxy',
           title: 'Fighting through others',
+          model: { id: 'world.history.proxy.proxy', after: 0 },
           teach: [
             'The two did not fight each other directly, but they did work against each other. In other countries each backed a side, with money and weapons, sometimes with its own soldiers too. This is called a proxy war: a war through others. In Vietnam America sent a large army to the south; the Soviet Union helped the north. In Afghanistan Soviet troops fought from 1979, and America backed their opponents.',
             'For many Vietnamese it was about their own country. Until 1954 they fought France, which wanted to rule Vietnam as a colony again. Then the country was provisionally divided into north and south. Elections for the whole of Vietnam were due in 1956, but they never came.\n\nIn the late 1960s the North Vietnamese general Võ Nguyên Giáp called the war against America a just war, to protect the independence and freedom of his people. Vietnamese fought in the army of the south as well.',
@@ -2599,6 +2602,7 @@ export default {
         {
           id: 'treaty',
           title: 'What was signed',
+          model: { id: 'world.history.nineties.treaty', after: 0 },
           teach: [
             'On 12 September 1990 the two Germanys, America, the Soviet Union, Britain and France signed a treaty on Germany. Article 5 is about the east of that country. Once the Soviet troops have left, German NATO units may be stationed there, without nuclear weapons. Foreign troops and nuclear weapons may not.\n\nArticle 6: Germany may belong to an alliance. On new NATO members the treaty says nothing: not that they may come, and not that it is forbidden.',
           ],
@@ -2615,6 +2619,7 @@ export default {
         {
           id: 'readers',
           title: 'Four readers',
+          model: { id: 'world.history.nineties.readers', after: 1 },
           teach: [
             'The Russian president said in 2007 that guarantees were given that are not being observed. He quoted the head of NATO, who said in May 1990 that there would be no NATO army outside German territory.\n\nNATO calls that promise a myth. The idea was floated briefly in 1990 and then dropped, no treaty with Russia forbids new members, and countries choose for themselves whether they want to join.',
             'The National Security Archive, an American research archive, brought the records of the talks together. It sees a series of assurances that covered more than East Germany, written down in records and not in treaties. So the later Russian complaints have a basis, the archive says.\n\nThe German security scholar Hannes Adomeit reads the same records differently. Baker’s words were about East Germany, and exploratory talks are, in his view, something other than commitments or guarantees.',
@@ -2781,6 +2786,7 @@ export default {
         {
           id: 'four',
           title: 'Four answers',
+          model: { id: 'world.history.whoended.four', after: 1 },
           teach: [
             'Who ended the Cold War? There are different answers to that.\n\nThe American president said in 1992 that America had won the Cold War. Gorbachev said in 2014 that the reforms and democratisation in his country had paved the way. Without them, he said, Europe would have stayed divided for decades longer.',
             'Lech Wałęsa led the Polish trade union Solidarity. In 2009 he said that the first wall had already fallen in 1980, in the Polish shipyards. CFR Education, teaching material from an American think tank, points to money: the Soviet economy had serious flaws and still had to pay for a large army and many allies.\n\nThe historian Michael Gehler combines. Without Gorbachev’s policy, he writes, the upheavals would not have been possible, but Gorbachev could not steer them.',

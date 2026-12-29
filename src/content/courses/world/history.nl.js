@@ -2282,6 +2282,7 @@ export default {
         {
           id: 'end',
           title: 'Het snelle einde',
+          model: { id: 'world.history.blocs.end', after: 0 },
           teach: [
             'Het einde ging snel. In november 1989 viel de Berlijnse Muur. In oktober 1990 werden de twee Duitslanden weer één. Eind 1991 hield de Sovjet-Unie op te bestaan: ze viel uiteen in losse staten, waaronder Rusland en Oekraïne.',
           ],
@@ -2292,6 +2293,7 @@ export default {
         {
           id: 'words',
           title: 'Vier woorden',
+          model: { id: 'world.history.blocs.words', after: 0 },
           teach: [
             'De NAVO is het bondgenootschap van het westen. Het Warschaupact was het bondgenootschap van de Sovjet-Unie en communistische landen in Oost-Europa, van 1955 tot 1991. Het IJzeren Gordijn was de gesloten grens dwars door Europa. Het Oostblok waren de Sovjet-Unie en de landen in Oost-Europa die haar volgden.',
           ],
@@ -2423,6 +2425,7 @@ export default {
         {
           id: 'proxy',
           title: 'Vechten via anderen',
+          model: { id: 'world.history.proxy.proxy', after: 0 },
           teach: [
             'Rechtstreeks vechten deden de twee niet, elkaar tegenwerken wel. In andere landen steunden ze elk een kant, met geld en wapens, soms ook met eigen soldaten. Dat heet een proxy-oorlog: een oorlog via anderen. In Vietnam stuurde Amerika een groot leger naar het zuiden; de Sovjet-Unie hielp het noorden. In Afghanistan vochten vanaf 1979 Sovjettroepen, en Amerika steunde hun tegenstanders.',
             'Voor veel Vietnamezen ging het om hun eigen land. Tot 1954 vochten zij tegen Frankrijk, dat Vietnam weer als kolonie wilde besturen. Daarna werd het land voorlopig in noord en zuid verdeeld. In 1956 zouden er verkiezingen voor heel Vietnam komen, maar die kwamen er niet.\n\nDe Noord-Vietnamese generaal Võ Nguyên Giáp noemde de oorlog tegen Amerika eind jaren zestig een rechtvaardige oorlog, om de onafhankelijkheid en vrijheid van zijn volk te beschermen. Ook in het leger van het zuiden vochten Vietnamezen.',
@@ -2601,6 +2604,7 @@ export default {
         {
           id: 'treaty',
           title: 'Wat er getekend is',
+          model: { id: 'world.history.nineties.treaty', after: 0 },
           teach: [
             'Op 12 september 1990 tekenden de twee Duitslanden, Amerika, de Sovjet-Unie, Groot-Brittannië en Frankrijk een verdrag over Duitsland. Artikel 5 gaat over het oosten van dat land. Zodra de Sovjettroepen weg zijn, mogen er Duitse NAVO-eenheden staan, zonder kernwapens. Buitenlandse troepen en kernwapens komen er niet.\n\nArtikel 6: Duitsland mag bij een bondgenootschap horen. Over nieuwe NAVO-leden zegt het verdrag niets: niet dat ze mogen komen, en ook niet dat het verboden is.',
           ],
@@ -2617,6 +2621,7 @@ export default {
         {
           id: 'readers',
           title: 'Vier lezers',
+          model: { id: 'world.history.nineties.readers', after: 1 },
           teach: [
             'De Russische president zei in 2007 dat er garanties zijn gegeven die niet worden nagekomen. Hij haalde de NAVO-chef aan, die in mei 1990 zei dat er geen NAVO-leger buiten Duits gebied zou komen.\n\nDe NAVO noemt die belofte een mythe. Het idee is in 1990 kort geopperd en daarna losgelaten, geen verdrag met Rusland verbiedt nieuwe leden, en landen kiezen zelf of ze lid willen worden.',
             'Het National Security Archive, een Amerikaans onderzoeksarchief, bracht de gespreksverslagen bij elkaar. Het ziet een reeks toezeggingen die over meer gingen dan Oost-Duitsland, vastgelegd in verslagen en niet in verdragen. De latere Russische klachten hebben volgens het archief dus een grond.\n\nDe Duitse veiligheidsonderzoeker Hannes Adomeit leest dezelfde verslagen anders. Bakers woorden gingen over Oost-Duitsland, en verkennende gesprekken zijn volgens hem iets anders dan toezeggingen of garanties.',
@@ -2783,6 +2788,7 @@ export default {
         {
           id: 'four',
           title: 'Vier antwoorden',
+          model: { id: 'world.history.whoended.four', after: 1 },
           teach: [
             'Wie beëindigde de Koude Oorlog? Daar bestaan verschillende antwoorden op.\n\nDe Amerikaanse president zei in 1992 dat Amerika de Koude Oorlog had gewonnen. Gorbatsjov zei in 2014 dat de hervormingen en de democratisering in zijn land de weg hadden gebaand. Zonder die was Europa volgens hem nog tientallen jaren verdeeld gebleven.',
             'Lech Wałęsa leidde de Poolse vakbond Solidariteit. In 2009 zei hij dat de eerste muur al in 1980 omviel, op de Poolse scheepswerven. CFR Education, lesmateriaal van een Amerikaanse denktank, wijst op geld: de Sovjeteconomie had grote gebreken en moest toch een groot leger en veel bondgenoten betalen.\n\nDe historicus Michael Gehler combineert. Zonder de politiek van Gorbatsjov waren de omwentelingen volgens hem niet mogelijk geweest, maar sturen kon Gorbatsjov ze niet.',
