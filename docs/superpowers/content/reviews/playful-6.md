@@ -36,3 +36,7 @@
 5. eng.joining.bolts: a side step from nuts and pitch to a bike pedal; the pedal is screwed into the crank, not into a nut.
 6. speak.talk.opener ("Cake is safe. Also tasty.") and speak.talk.yesand (sample cup) are light on substance.
 7. speak.talk.steer: "parking list" builds on "parking" a topic, which the module uses; the word list itself may not be in the lesson.
+
+## Review by the integrator, 29 December
+
+17 of 22 kept as written. Cut: `speak.talk.opener` and `speak.talk.yesand` (add nothing), `eng.machining.gcode` and `eng.maintenance.condition` (hang loose at the end of the explanation), `eng.quality.stackup` (works against the lesson: the worst case is nearly never reached).

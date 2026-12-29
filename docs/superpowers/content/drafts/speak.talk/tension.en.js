@@ -132,7 +132,7 @@ export default {
             '“Yes, and the night shift can try it first.”',
             '“Yes, and each shift picks its own colour.”',
           ],
-          why: 'A vote, a trial and a colour build on the cup. Asking who pays is fair, but it brakes. Stickers are a different idea with “yes, and” in front. Rarely has a sample cup had such a future.',
+          why: 'A vote, a trial and a colour build on the cup. Asking who pays is fair, but it brakes. Stickers are a different idea with “yes, and” in front.',
         },
         {
           q: 'After your “yes, and” Corrie says happily: “Great, I’ll tell my shift it’s on.” That isn’t yours to decide. You want to be honest, and she should not lose her pleasure in the idea. What do you say?',

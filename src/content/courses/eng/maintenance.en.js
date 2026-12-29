@@ -396,7 +396,7 @@ export default {
           q: 'In a noisy hall compressed air is leaking away somewhere. Such a leak hisses, but at a pitch people can hardly hear. What do you use to find the leak most easily?',
           options: ['A thermal camera', 'A sample of the oil', 'A meter for vibrations in the machine', 'A device that hears very high tones'],
           answer: 'A device that hears very high tones',
-          why: 'The noise of the hall is mostly low tones, the hissing is very high. The device listens above the noise and so points to the spot. This is called ultrasound. Compressed air is expensive to make, so closing a leak soon pays for itself. So the leak does whistle, just not for your ears.',
+          why: 'The noise of the hall is mostly low tones, the hissing is very high. The device listens above the noise and so points to the spot. This is called ultrasound. Compressed air is expensive to make, so closing a leak soon pays for itself.',
         },
         {
           q: 'Oil samples from a slow gearbox show wear metal rising for three months, while its vibration is still normal. What does that suggest?',

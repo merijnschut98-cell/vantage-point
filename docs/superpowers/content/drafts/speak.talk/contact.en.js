@@ -107,7 +107,7 @@ export default {
             '“Good, I’ve caught you by the cake. I’m here about the service desks.”',
           ],
           answer: '“That cake is not there for nothing. Do you know whose birthday it is?”',
-          why: 'The cake is on the table for both of you. You can see her wet hair too, but that is about her. The new system and your desks are about work that is not in sight: she has to switch her mind to it first. Cake is safe. Also tasty.',
+          why: 'The cake is on the table for both of you. You can see her wet hair too, but that is about her. The new system and your desks are about work that is not in sight: she has to switch her mind to it first.',
         },
         {
           q: 'Nel asks: “So, finding your way around here?” You are both waiting for hot water. Which answer turns it into a chat?',

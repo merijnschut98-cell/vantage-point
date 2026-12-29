@@ -2074,7 +2074,7 @@ export default {
       "“Goed dat ik u bij de taart tref. Ik ben hier voor de balies.”"
      ],
      "answer": "“Die taart staat er vast niet voor niets. Weet u wie er jarig is?”",
-     "why": "De taart ligt voor jullie allebei op tafel. Haar natte haren zie je ook, maar die gaan over haar. Bij het nieuwe systeem en bij jouw balies gaat het over werk dat hier niet te zien is: daar moet ze eerst voor gaan nadenken. Taart is veilig. En lekker."
+     "why": "De taart ligt voor jullie allebei op tafel. Haar natte haren zie je ook, maar die gaan over haar. Bij het nieuwe systeem en bij jouw balies gaat het over werk dat hier niet te zien is: daar moet ze eerst voor gaan nadenken."
     },
     {
      "q": "Nel vraagt: “En, kun je het hier een beetje vinden?” Jullie staan te wachten op heet water. Welk antwoord maakt er een praatje van?",
@@ -3099,7 +3099,7 @@ export default {
       "“Ja, en de eerste proef doen we met de nachtploeg.”",
       "“Ja, en de ploeg kiest zelf de kleur.”"
      ],
-     "why": "Een stem, een proef en een kleur bouwen verder op de beker. De vraag wie betaalt is terecht, maar remt. Stickers zijn een ander idee, met “ja, en” ervoor. Zelden had een proefbekertje zo’n toekomst."
+     "why": "Een stem, een proef en een kleur bouwen verder op de beker. De vraag wie betaalt is terecht, maar remt. Stickers zijn een ander idee, met “ja, en” ervoor."
     },
     {
      "q": "Na jouw “ja, en” zegt Corrie blij: “Mooi, dan vertel ik de ploeg dat het doorgaat.” Jij gaat daar niet over. Je wilt eerlijk zijn, en ze mag haar plezier in het idee houden. Wat zeg je?",

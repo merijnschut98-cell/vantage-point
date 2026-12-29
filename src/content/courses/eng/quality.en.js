@@ -790,7 +790,7 @@ export default {
             "They lapse, since the closing dimension is inspected separately",
           ],
           answer: "They become tight and expensive, just to cover a rare case",
-          why: "Worst case adds all tolerances, so with many parts each part has to be tight. That covers a chance that is almost zero for centred processes. Ten times “just a tenth” is still a whole millimetre.",
+          why: "Worst case adds all tolerances, so with many parts each part has to be tight. That covers a chance that is almost zero for centred processes.",
         },
         {
           q: "You stack ten parts of ±0.1 mm. Worked out statistically (RSS), the stack comes to ±0.32 mm. The processes are centred, and every tolerance is ±3σ. A colleague says: “Then not a single stack falls outside.” Is that right?",

@@ -785,7 +785,7 @@ export default {
             "Ze vervallen, want de sluitmaat wordt apart gekeurd",
           ],
           answer: "Ze worden nauw en duur, om een zeldzaam geval af te dekken",
-          why: "Worst case telt alle toleranties op, dus bij veel delen moet elk deel nauw zijn. Dat dekt een kans af die bij gecentreerde processen bijna nul is. Tien keer “ach, een tiende” is ook gewoon een hele millimeter.",
+          why: "Worst case telt alle toleranties op, dus bij veel delen moet elk deel nauw zijn. Dat dekt een kans af die bij gecentreerde processen bijna nul is.",
         },
         {
           q: "Je stapelt tien delen van ±0,1 mm. Statistisch gerekend (RSS) komt de stapel op ±0,32 mm. De processen liggen in het midden, en elke tolerantie is ±3σ. Een collega zegt: “Dan valt geen enkele stapel daarbuiten.” Klopt dat?",
