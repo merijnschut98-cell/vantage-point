@@ -102,16 +102,16 @@ Written 29 December, one per lesson, in the order of the module; not yet on Meri
 
 17. `world.power.wartypes`
 
-> "Scene - world.power.wartypes. A closed wooden gate across a country lane at dusk, two empty paths meeting at it, mist over fields beyond. Opaque gouache on warm paper, muted grey-green, slate and warm grey. No people, no weapons, no flags, no legible text, no frame."
+> "Scene - world.power.wartypes. Landscape 3:2. A closed wooden gate across a country lane at dusk, two empty paths meeting at it, mist over fields beyond. Opaque gouache on warm paper, muted grey-green, slate and warm grey. No people, no weapons, no flags, no legible text, no frame."
 
 18. `world.power.closed`
 
-> "Scene - world.power.closed. An old stone bridge repaired with visibly newer stones in the middle, a calm river, early morning. Opaque gouache, muted palette. No people, no flags, no legible text, no frame."
+> "Scene - world.power.closed. Landscape 3:2. An old stone bridge repaired with visibly newer stones in the middle, a calm river, early morning. Opaque gouache, muted palette. No people, no flags, no legible text, no frame."
 
 19. `world.power.today`
 
-> "Scene - world.power.today. A wheat field under a wide sky with one small quadcopter drone far off above a line of poplars. Opaque gouache, muted palette. No people, no vehicles, no smoke, no legible text, no frame."
+> "Scene - world.power.today. Landscape 3:2. A wheat field under a wide sky with one small quadcopter drone far off above a line of poplars. Opaque gouache, muted palette. No people, no vehicles, no smoke, no legible text, no frame."
 
 20. `world.power.warnews`
 
-> "Scene - world.power.warnews. A kitchen table at night with a phone lying face down, a folded newspaper and a cold cup of tea, a dark window behind. Opaque gouache, muted warm palette. No people, no legible text, no screen content, no frame."
+> "Scene - world.power.warnews. Landscape 3:2. A kitchen table at night with a phone lying face down, a folded newspaper and a cold cup of tea, a dark window behind. Opaque gouache, muted warm palette. No people, no legible text, no screen content, no frame."
