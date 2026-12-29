@@ -81,6 +81,8 @@ Ruiltest: lees als iemand die de EU te machtig vindt: zijn punt staat er (de Com
 | Subsidiariteit, art. 5 lid 3 | enlarge | https://europadecentraal.nl/praktijkvraag/wordt-er-bedoeld-subsidiariteit-en-evenredigheid-binnen-eu-wetgevingsproces/ |
 | Voorrang van Unierecht (arrest Costa/ENEL) | enlarge | https://europadecentraal.nl/onderwerp/europese-unie/decentrale-overheden/rechtstreekse-werking/ |
 
+- Richtlijn (EU) 2022/2555 (NIS2), artikel 41 lid 1: omzetten uiterlijk 17 oktober 2024, toepassen vanaf 18 oktober 2024. http://publications.europa.eu/resource/celex/32022L2555 (geopend 2026-12-29). Een richtlijn legt dus vaak ook de toepassingsdatum vast; in de praktijk verschilt hij doordat landen te laat zijn (`rules#c0`).
+
 ## Weggelaten of minder geclaimd
 
 - "Wat in één lidstaat verkocht mag worden, mag overal" (wederzijdse erkenning): geen pagina die opende.
@@ -118,6 +120,10 @@ De `why`- en `simpler`-teksten (beelden en gevolgtrekkingen), "wie een regel wil
 2. brussels: "Scene - world.power.brussels. Landscape 3:2. A wet city square between tall glass office buildings at dusk, a row of bare flagpoles with no flags, one tram crossing, warm light from a few windows. The top third is calm sky. Opaque gouache on warm paper, a muted palette of slate, blue-grey and warm amber. No people, no flags, no recognisable landmark, no legible text, no signature, no frame."
 3. rules: "Scene - world.power.rules. Landscape 3:2. A factory hall seen from a raised walkway, one new machine in the foreground with a small blank metal plate on its side, morning light falling through roof windows onto a clean concrete floor. The top third is calm. Opaque gouache on warm paper, a muted palette of grey-green, slate and warm brown. No people, no legible text or marks, no signature, no frame."
 4. enlarge: "Scene - world.power.enlarge. Landscape 3:2. A large round wooden table seen from above at an angle, many identical chairs around it, one chair pulled back, papers without writing, a quiet room in afternoon light. Opaque gouache on warm paper, a muted palette of warm brown, slate and grey-green. No people, no flags, no legible text, no signature, no frame."
+
+## Na de koude lezing (29 december 2026)
+
+Tweede ronde (29 december 2026): een tweede lezer raadde nog uit de vorm van de opties. De genoemde vragen zijn herschreven, met foute opties die even precies en lang zijn als het antwoord. Een verse lezer heeft die nieuwe opties nog niet geraden. Ook het Engels uit die lezing is verbeterd.
 
 ## Controles
 
