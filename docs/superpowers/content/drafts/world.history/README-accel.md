@@ -1,6 +1,6 @@
 # world.history, onderwerp accel: De grote versnelling / The great acceleration (concept)
 
-Bestanden: `accel.nl.js`, `accel.en.js`, `accel.openers.js`. Niet aangesloten in `src/`. Geschreven op 29 december 2026. Nagekeken op 29 december 2026 (`review-accel.md`); koude lezing en raadtest door een verse lezer moeten nog.
+Bestanden: `accel.nl.js`, `accel.en.js`, `accel.openers.js`. Niet aangesloten in `src/`. Geschreven op 29 december 2026. Nagekeken op 29 december 2026 (`review-accel.md`); daarna koud gelezen door een verse lezer en nog één keer hersteld; die laatste teksten heeft geen lezer meer gezien.
 
 ## Lessen
 
@@ -53,6 +53,9 @@ Toegevoegd bij de review (geopend 2026-12-29):
 | Arbeidsinspectie in 1890 | factory | CBS-pagina hierboven |
 | CO2 blijft 300 tot 1.000 jaar in de lucht | count | https://science.nasa.gov/earth/climate-change/greenhouse-gases/the-atmosphere-getting-a-handle-on-carbon-dioxide/ |
 | Groot-Brittannië: 0,8 procent in 2025, 4,3 opgeteld, 62 in 1850 | count | owid-co2-data.csv (hierboven) |
+| Suiker in de Caribische koloniën werd tot de afschaffing vooral door tot slaaf gemaakte Afrikanen gemaakt | whyeurope | https://en.wikipedia.org/wiki/Sugar_plantations_in_the_Caribbean |
+
+Namen die niet meer in de les staan (bron: CORE, hoofdstuk 2): de historicus van de techniek is Joel Mokyr (kennis als motor, prijzen als stuur), de historicus over staat en cultuur in China is David Landes, de economisch historicus over hard werken en sparen is Gregory Clark. Een citaat van "een historicus" in whyeurope r2 is Mokyrs beeld in onze woorden.
 
 De pagina van Princeton University Press gaf bij de review een 403; wat over Pomeranz in de les staat, rust op CORE, hoofdstuk 2.
 
