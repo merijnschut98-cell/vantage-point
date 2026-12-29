@@ -340,10 +340,11 @@ export default {
       title: 'Hoshin kanri and catchball',
       pre: [
         {
-          q: 'In hoshin kanri, what is catchball?', hint: 'Think of the name: what do you do with a ball after you catch it?',
-          options: ['An annual meeting where management presents the objectives', 'Scoring departments against their targets on a monthly basis', 'Splitting the plant’s target equally over the departments', 'Passing draft targets up and down until both levels agree'],
-          answer: 'Passing draft targets up and down until both levels agree',
-          why: 'The draft goes down, the level below answers with what it can do and what it needs, and the draft goes up again.',
+          q: 'A plant divides its yearly objectives over the departments with a Japanese method, hoshin kanri. A fixed step in it is called “catchball”, after throwing a ball back and forth. What happens in that step?',
+          hint: 'Think of the name: what do you do with a ball after you catch it?',
+          options: ['Management presents the objectives at a yearly meeting', 'The departments are scored on their targets on a monthly basis', 'The plant’s target is divided equally over the departments', 'A proposal goes back and forth until management and department agree'],
+          answer: 'A proposal goes back and forth until management and department agree',
+          why: 'Management makes a proposal, and the department says what it can do and what it needs for that. Then it goes back to management. That way you hear early that a target is impossible. If you only present or divide, you notice when it goes wrong.',
         },
       ],
       parts: [
@@ -422,30 +423,31 @@ export default {
       said: 'What you hear in projects: “That’s the target. Now tell me by what means you’ll get there.”',
       recall: [
         {
-          q: 'A plant’s cost of poor quality (scrap, rework and complaints) is €2.5 million a year. The group asks for 20% less. After catchball, three departments commit to savings of €220,000, €150,000 and €80,000. How much of the requested saving is still uncovered, in thousands of euros?',
+          q: 'A plant loses €2.5 million a year on scrap, rework and complaints, and the group wants that 20% lower. Three departments commit to savings of €220,000, €150,000 and €80,000. How many thousands of euros are still uncovered?',
+          hint: 'First work out the requested saving in euros, then subtract what the departments committed.',
           number: 50,
           tolerance: 0.5,
           unit: 'thousand euros',
-          hint: 'First work out the requested saving in euros, then subtract what the departments committed.',
           why: '20% × €2,500,000 = €500,000 requested; 220 + 150 + 80 = €450,000 committed; €50,000 still uncovered.',
         },
         {
-          q: 'What sets a breakthrough objective in the annual plan apart from daily management at the board?', hint: 'Think of what daily management does, and what does not fit in it.',
-          options: ['It is owned by the plant manager rather than by the team leaders', 'It is measured in money, while daily management uses quantities', 'It needs a new way of working, not only keeping to standard', 'It is reviewed daily at the tier 1 board rather than monthly'],
-          answer: 'It needs a new way of working, not only keeping to standard',
-          why: 'Daily management keeps the normal work at its standard; a breakthrough needs the method itself to change.',
+          q: 'A factory picks one breakthrough objective for this year: deliver orders in 5 days instead of 15. The team also discusses the normal work at the board each morning. What is different about the breakthrough objective?',
+          hint: 'Think of what daily management does, and what does not fit in it.',
+          options: ['The plant manager is in charge of it, not the team leaders', 'It is measured in money, the normal work in quantities', 'The team really has to start working differently for it', 'It is discussed daily, the normal work once a month'],
+          answer: 'The team really has to start working differently for it',
+          why: 'Fifteen days don’t become five by doing the same work a bit better. For that you have to work in smaller batches, for example, and that takes time and people. At the board you do something else: there you fix what deviates, so the normal work keeps going well.',
         },
         {
-          q: 'A department says in catchball that a target can’t be reached with its current people. What is the best response?',
-          options: ['Keep the target; catchball is there to inform the level below', 'Lower the target quietly so the department stays motivated', 'Report the department head to the plant manager for resisting the plan', 'Treat it as information: find the means or adjust the target openly'],
-          answer: 'Treat it as information: find the means or adjust the target openly',
-          why: 'Catchball exists to surface exactly this. Either the means change or the target does, visibly.',
+          q: 'The plant manager discusses the annual targets back and forth with the departments. One department says a target cannot be reached with its current people. What is the best response?',
+          options: ['Keep the target, as it belongs to the target of the plant', 'Divide the shortfall over the other departments', 'Have the department try it for a quarter first', 'Look together: more means, or a different target after all'],
+          answer: 'Look together: more means, or a different target after all',
+          why: 'This back and forth (catchball) is there to hear this now, and not in December. So something changes: the means or the target, and people can see it. Trying for a quarter first sounds reasonable, but the department has already said it cannot be done with these people.',
         },
         {
           q: 'A plant has fifteen breakthrough objectives for next year. What is the most likely result?',
           options: ['The departments find an objective they feel responsible for', 'Attention spreads so thin that few of them really change', 'The plant improves faster because more topics are covered', 'The X-matrix becomes the main report for the group board'],
           answer: 'Attention spreads so thin that few of them really change',
-          why: 'Breakthroughs need people and attention. Fifteen at once usually means none get enough.',
+          why: 'A breakthrough takes people, time and attention from the leaders. With fifteen at once each goal gets a little, and at the end of the year you have started everything and finished nothing. Better to pick a few.',
         },
       ],
       practice: [

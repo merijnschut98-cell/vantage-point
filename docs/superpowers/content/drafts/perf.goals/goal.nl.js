@@ -8,10 +8,10 @@ export default {
       title: 'SMART-doelen en hun grenzen',
       pre: [
         {
-          q: 'Welk van deze doelen voldoet aan alle SMART-criteria?',
-          options: ['Dit jaar de kwaliteit op perslijn 2 verbeteren, samen met het hele team', 'Perslijn 2 eind dit jaar de beste lijn van de groep maken', 'Uitval op perslijn 2 van 4% naar 3% voor 30 juni; eigenaar: lijnleider', 'De uitval op perslijn 2 zo veel mogelijk verlagen, vanaf deze maand'],
-          answer: 'Uitval op perslijn 2 van 4% naar 3% voor 30 juni; eigenaar: lijnleider',
-          why: 'Het noemt wat, hoeveel, wie en wanneer. De andere missen een getal, een eigenaar of een datum.',
+          q: 'Met SMART schrijf je een doel zo op dat je later precies kunt nakijken of het gelukt is. Welk van deze doelen is SMART?',
+          options: ['Dit jaar de kwaliteit op perslijn 2 verbeteren, samen met het hele team', 'Perslijn 2 eind dit jaar de beste lijn van de groep maken', 'De lijnleider brengt de uitval op perslijn 2 voor 30 juni van 4% naar 3%', 'De uitval op perslijn 2 zo veel mogelijk verlagen, vanaf deze maand'],
+          answer: 'De lijnleider brengt de uitval op perslijn 2 voor 30 juni van 4% naar 3%',
+          why: 'Je kunt op 30 juni nakijken of het gelukt is, en je weet wie ermee bezig is. Bij “verbeteren”, “zo veel mogelijk verlagen” en “de beste lijn” kun je achteraf blijven ruziën of het doel gehaald is, want er staat geen getal bij.',
         },
       ],
       parts: [
@@ -74,7 +74,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een teamleider op een verpakkingslijn schrijft als doel op: “OEE op lijn 4 verbeteren.” Jij herschrijft het samen met hem in vier stappen.\n\nDe KPI en de nulmeting: OEE (overall equipment effectiveness: het deel van de geplande tijd dat goede verpakkingen op volle snelheid opleverde), de laatste acht weken gemiddeld 58%. De streefwaarde en de deadline: 63% als gemiddelde over vier weken, eind september. De eigenaar: de teamleider. De methode: de omsteltijd op de etiketteermachine halveren, het grootste verlies op de stilstandlijst.\n\nDe bewaker: het aandeel verpakkingen dat de controleweger (checkweigher) afkeurt, mag niet stijgen. De regel op het bord wordt: “OEE lijn 4 van 58% naar 63% eind september, door omstellen etiketteerder te halveren; afkeur mag niet stijgen. Eigenaar: Joris.”',
+            text: 'Een teamleider op een verpakkingslijn schrijft als doel op: “OEE op lijn 4 verbeteren.” Jij herschrijft het samen met hem in vier stappen.\n\nDe KPI en de nulmeting: OEE (overall equipment effectiveness: het deel van de geplande tijd dat goede verpakkingen op volle snelheid opleverde), de laatste acht weken gemiddeld 58%. De streefwaarde en de deadline: 63% als gemiddelde over vier weken, eind september. De eigenaar: de teamleider. De methode: de omsteltijd op de etiketteermachine halveren, het grootste verlies op de stilstandlijst.\n\nDe bewaker bij het OEE-doel: het aandeel verpakkingen dat de controleweger (checkweigher) afkeurt, mag niet stijgen. De regel op het bord wordt: “OEE lijn 4 van 58% naar 63% eind september, door omstellen etiketteerder te halveren; afkeur mag niet stijgen. Eigenaar: Joris.”',
+            split: 'De bewaker bij het',
           },
           ask: ['r3', 'c2'],
         },
@@ -82,16 +83,17 @@ export default {
       said: 'Wat je hoort in projecten: “Dat is SMART, prima. Maar hoe gaan we daar komen?”',
       recall: [
         {
-          q: 'Waar staat de A van SMART voor in de oorspronkelijke versie van Doran uit 1981?', hint: 'Het is niet ‘achievable’: dat woord kwam pas in latere versies.',
+          q: 'Bij SMART staat de A nu vaak voor “haalbaar”. Doran, die SMART in 1981 bedacht, bedoelde iets anders. Hij wilde voorkomen dat een doel blijft liggen omdat niemand zich aangesproken voelt. Waar stond zijn A voor?',
+          hint: 'Lees nog eens wat hij wilde voorkomen.',
           options: ['Achievable: het is met inspanning te halen', 'Agreed: het team heeft ermee ingestemd', 'Ambitious: het rekt het team een beetje op', 'Assignable: er is iemand aangewezen die het doet'],
           answer: 'Assignable: er is iemand aangewezen die het doet',
-          why: 'Doran schreef Assignable. Achievable kwam pas in latere versies.',
+          why: 'Staat er een naam bij een doel, dan weet iedereen wie ermee aan de slag gaat. “Haalbaar” en “ambitieus” gaan over hoe moeilijk het is, en ook een doel waar het team het mee eens is kan blijven liggen. Die betekenissen kwamen pas later.',
         },
         {
-          q: 'Wat is de belangrijkste grens van SMART?',
-          options: ['Het werkt niet voor doelen die niet in geld of uren zijn uit te drukken', 'Het is niet te gebruiken voor doelen die korter dan een jaar duren', 'Het toetst de vorm van een doel, niet of het het juiste doel is', 'Je hebt software nodig om de voortgang van ieder doel bij te houden'],
-          answer: 'Het toetst de vorm van een doel, niet of het het juiste doel is',
-          why: 'Een doel kan volmaakt SMART zijn en toch het verkeerde opdrijven.',
+          q: 'Een fabriek schrijft op: “Lijn 3 maakt voor 1 juli 10% meer stuks, en de teamleider regelt dat.” Dat doel is SMART: duidelijk, meetbaar en met een naam en een datum. Wat moet je dan nog nagaan?',
+          options: ['Of het doel ook in geld of uren is opgeschreven', 'Of het doel lang genoeg duurt, zoals een heel jaar', 'Of de fabriek die extra stuks ook kan verkopen', 'Of er software is om de stuks op lijn 3 te tellen'],
+          answer: 'Of de fabriek die extra stuks ook kan verkopen',
+          why: 'SMART kijkt hoe je een doel opschrijft, niet of je er iets aan hebt. Wil niemand die extra stuks kopen, dan liggen ze in het magazijn en kosten ze geld. Vraag dus eerst waarom je iets wilt, en maak het daarna SMART. Ook “10% meer klachten voor 1 juli” is keurig SMART.',
         },
         {
           q: 'De uitval op een perslijn is 4,0% van de gemaakte stuks. De streefwaarde is 3,0% eind juni. De lijn maakt 50.000 stuks per maand. Hoeveel uitvalstuks per maand minder betekent het halen van de streefwaarde?',
@@ -102,10 +104,10 @@ export default {
           why: '4,0% − 3,0% = 1 procentpunt; 1% × 50.000 = 500 uitvalstuks per maand minder.',
         },
         {
-          q: 'Welke toevoeging maakt van een SMART-streefwaarde een plan?',
-          options: ['Een tweede deadline halverwege de periode', 'Een strengere regel over wie eigenaar is', 'De eerste acties die het cijfer gaan bewegen', 'Een hoger getal, zodat het team echt wordt opgerekt'],
+          q: 'Een team heeft een SMART-streefwaarde: de afkeur van 4% naar 2% voor 1 juli. Iedereen knikt, maar er verandert niets. Wat ontbreekt er nog?',
+          options: ['Een tweede deadline halverwege de periode', 'Een strengere regel over wie eigenaar is', 'De eerste acties die het cijfer gaan bewegen', 'Een scherper getal, zodat het team echt wordt opgerekt'],
           answer: 'De eerste acties die het cijfer gaan bewegen',
-          why: 'Een streefwaarde zegt waarheen; de acties zeggen hoe. Zonder die acties is het een wens met een datum.',
+          why: 'In een streefwaarde staat waar je wilt uitkomen, maar niet wat er maandag anders gaat. Zonder acties werkt iedereen gewoon door en komt hetzelfde cijfer eruit. Een scherper getal of een extra deadline maakt de druk groter, maar vertelt nog steeds niet hoe het moet.',
         },
       ],
       practice: [
@@ -158,7 +160,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden uit wat SMART toetst en wat niet, met één doel van een productievloer.',
       terms: [
-        { term: 'SMART', def: 'De criteria van Doran (1981) om een doel op te schrijven: specifiek, meetbaar, toewijsbaar, realistisch en tijdgebonden.' },
+        { term: 'SMART', def: 'Vijf eisen van Doran (1981) aan een goed opgeschreven doel: het is duidelijk, je kunt het meten, iemand is er verantwoordelijk voor, het is haalbaar en er hangt een datum aan.' },
         { term: 'Toewijsbaar', def: 'De A in Dorans oorspronkelijke SMART (assignable): er is een persoon verantwoordelijk voor het doel.' },
         { term: 'Doel', def: 'Wat je wilt bereiken en waarom, zoals minder klachten van klanten. In OGSM zijn de Goals de Objective in cijfers.' },
         { term: 'Streefwaarde', def: 'Het niveau van een KPI waar je op een bepaalde datum op mikt, vaak de groene lijn op een bord.' },
@@ -170,10 +172,10 @@ export default {
       title: 'Doelen waar mensen in geloven',
       pre: [
         {
-          q: 'Welk soort doel leidt volgens onderzoek naar doelen stellen meestal tot de beste prestaties?',
-          options: ['“Doe je best”, zodat niemand zich beperkt voelt door een getal', 'Een makkelijk doel, zodat iedereen het haalt en gemotiveerd blijft', 'Een specifiek, uitdagend doel dat mensen accepteren', 'Een doel zo hoog mogelijk, om mensen op te rekken'],
-          answer: 'Een specifiek, uitdagend doel dat mensen accepteren',
-          why: 'Locke en Latham vonden dat specifieke, moeilijke doelen beter werken dan vage, zolang mensen ze accepteren en feedback krijgen.',
+          q: 'Een team krijgt 78% van zijn klussen op tijd af. De teamleider wil dat het beter gaat en zoekt een doel. Welk doel werkt volgens onderzoek meestal het best?',
+          options: ['“Doe je best”, want een getal zet mensen onder druk', '79%, want dat halen ze zeker en dat geeft vertrouwen', '85%: lastig maar haalbaar, en het team staat erachter', '99%, want hoe hoger het doel, hoe harder mensen werken'],
+          answer: '85%: lastig maar haalbaar, en het team staat erachter',
+          why: 'Bij “doe je best” weet niemand wanneer het goed genoeg is, en 79% haal je zonder iets te veranderen. Bij 99% geven mensen het vaak op, want het voelt onhaalbaar. Een duidelijk en lastig doel waar het team achter staat, laat mensen zoeken naar wat er beter kan.',
         },
       ],
       parts: [
@@ -208,7 +210,8 @@ export default {
           ],
           example: {
             kind: 'worked',
-            text: 'Een onderdelenfabrikant. De uitval (scrap: stuks die weg moeten omdat ze buiten de maat zijn) op één verspaningscel, in % van de gemaakte stuks, over de laatste acht weken: 4,1, 3,6, 5,2, 3,9, 4,4, 3,3, 4,8, 3,7. Het gemiddelde is ongeveer 4,1%. Er is nog niks aan het proces veranderd. Het management wil vanaf volgende maand een doel van 1%.\n\nStap 1: vergelijk met de data. 1% ligt ver onder elke week die er ooit is geweest, en aan de werkwijze is niks veranderd, dus niemand gaat erin geloven.\n\nStap 2: stel een eerste doel voor dicht bij de beste weken (3,3 en 3,6): een bandbreedte van 3,0 tot 4,0%, mikpunt 3,5, na acht weken evalueren. Een week boven 5% is de actiegrens om erin te duiken.\n\nStap 3: houd de ambitie zichtbaar. Oorzakenonderzoek (root-cause analysis) naar het grootste defect is wat 1% later realistisch kan maken. Zeg dat hardop.',
+            text: 'Een onderdelenfabrikant. De uitval (scrap: stuks die weg moeten omdat ze buiten de maat zijn) op één verspaningscel, in % van de gemaakte stuks, over de laatste acht weken: 4,1, 3,6, 5,2, 3,9, 4,4, 3,3, 4,8, 3,7. Het gemiddelde is ongeveer 4,1%. Het management wil vanaf volgende maand een doel van 1%.\n\nStap 1: vergelijk met de data. 1% ligt ver onder elke week die er ooit is geweest, dus niemand gelooft erin.\n\nStap 2: zoek wat er in de beste weken (3,3 en 3,6% uitval) anders ging op de verspaningscel. Toen werd het gereedschap op tijd vervangen. Doe dat voortaan elke week, met als eerste doel 3,0 tot 4,0%, mikpunt 3,5. Kijk na acht weken. Een week boven 5% is de actiegrens om erin te duiken.\n\nStap 3: houd de ambitie zichtbaar. Onderzoek naar de oorzaak van het grootste defect kan 1% later haalbaar maken.',
+            split: 'Stap 2: zoek wat',
           },
           ask: ['r2', 'c1'],
         },
@@ -244,16 +247,17 @@ export default {
       said: 'Wat je hoort in projecten: “Jullie beste weken zaten op 86. Wat moeten we veranderen om dat een gewone week te maken?”',
       recall: [
         {
-          q: 'Volgens Locke en Latham werkt een moeilijk doel alleen als drie dingen geregeld zijn. Welke drie?',
-          options: ['Een hoge bonus, een strakke deadline en een duidelijk doel', 'Acceptatie, vermogen en feedback op de voortgang', 'Goedkeuring van HR, de ondernemingsraad en de directie voor het doel', 'Een bandbreedte, een actiegrens en een eigenaar'],
-          answer: 'Acceptatie, vermogen en feedback op de voortgang',
-          why: 'Zonder acceptatie proberen mensen het niet, zonder vaardigheden kunnen ze het niet, en zonder feedback weten ze niet waar ze staan.',
+          q: 'Je geeft een team een moeilijk doel. Volgens de onderzoekers Locke en Latham gaan mensen er alleen beter door werken als er drie dingen geregeld zijn. Welke drie?',
+          options: ['Er is een hoge bonus, een strakke deadline en een duidelijk doel', 'Ze staan erachter, kunnen het en zien hoe ver ze zijn', 'HR, de ondernemingsraad en de directie keuren het doel goed', 'Er is een bandbreedte, een grens voor actie en een eigenaar'],
+          answer: 'Ze staan erachter, kunnen het en zien hoe ver ze zijn',
+          why: 'Willen ze het niet, dan proberen ze het niet. Kunnen ze het niet, dan helpt proberen niet. En zien ze niet hoe het gaat, dan weten ze niet of ze iets moeten veranderen. Een bonus of handtekening lost geen van die drie op.',
         },
         {
-          q: 'Waarom werk je met een bandbreedte in plaats van één doelwaarde?', hint: 'Denk aan wat een cijfer doet als er aan het werk niets verandert.',
+          q: 'Je spreekt met een team een doel af: iedere week 83 tot 87% van de klussen op tijd. Waarom is zo’n bandbreedte handiger dan precies 85%?',
+          hint: 'Denk aan wat een cijfer doet als er aan het werk niets verandert.',
           options: ['Zodat gewone schommelingen niet als succes of falen tellen', 'Omdat een bandbreedte makkelijker te halen is dan één punt', 'Zodat het team iedere week zelf een getal erbinnen kan kiezen', 'Omdat één waarde niet nauwkeurig genoeg te meten is'],
           answer: 'Zodat gewone schommelingen niet als succes of falen tellen',
-          why: 'Resultaten schommelen. Een bandbreedte laat zien wanneer een verandering echt is en actie verdient.',
+          why: 'Een week van 84% en een week van 86% kunnen precies even goed gewerkt zijn. Met één doel van 85% is de ene week dan fout en de andere goed. Met een bandbreedte reageer je pas als het cijfer er echt buiten komt.',
         },
         {
           q: 'De wekelijkse realisatie op tijd van een team (het aandeel klussen dat op de geplande datum klaar was) was de laatste 10 weken, week voor week: 78, 81, 84, 79, 86, 80, 83, 85, 82 en 82%. Wat is het gemiddelde over die 10 weken, in %?',
@@ -264,10 +268,10 @@ export default {
           why: 'De tien waarden tellen op tot 820; 820 / 10 = 82%.',
         },
         {
-          q: 'De wekelijkse realisatie op tijd van een team lag de laatste 10 weken tussen 78% en 86%, gemiddeld 82%. Volgend kwartaal verandert er niks aan hun manier van werken. Welk doel voor volgend kwartaal is het best te verdedigen?',
+          q: 'Een team had de laatste tien weken 78 tot 86% van het werk op tijd klaar, gemiddeld 82%. In de beste weken lag het materiaal een dag eerder klaar. Dat gaat het team nu iedere week zo doen. Welk doel voor volgend kwartaal kun je het best verdedigen?',
           options: ['95%', 'Tussen 83 en 87%, mikpunt 85%', '“Doe je best”', 'Gelijk aan het gemiddelde, 82%'],
           answer: 'Tussen 83 en 87%, mikpunt 85%',
-          why: 'Het ligt bij de beste weken die ze al gehaald hebben, dus het is een stap waar mensen in kunnen geloven. 95% vraagt een andere werkwijze, 82% vraagt geen verbetering, en “doe je best” is niet specifiek.',
+          why: 'Het team gaat iedere week werken zoals in zijn beste weken, dus 85% is te geloven. Zonder die verandering kwam er gewoon weer zo’n 82% uit. 95% is nog nooit gelukt, ook niet met het materiaal op tijd. En bij “doe je best” weet niemand wanneer het goed genoeg is.',
         },
       ],
       practice: [
@@ -497,10 +501,10 @@ export default {
       title: 'Doelen en spreiding: de uitdaging van Deming',
       pre: [
         {
-          q: 'Een van de 14 punten voor management van W. Edwards Deming gaat over getalsdoelen. Wat zegt het?',
-          options: ['Zet ieder getalsdoel minstens tien procent boven vorig jaar', 'Schaf getalsquota en -doelen af; zet er leiderschap voor in de plaats', 'Koppel ieder getalsdoel aan een bonus voor wie er eigenaar van is', 'Bespreek getalsdoelen dagelijks in plaats van maandelijks'],
-          answer: 'Schaf getalsquota en -doelen af; zet er leiderschap voor in de plaats',
-          why: 'Punt 11 vraagt werkquota en sturen op doelstellingen en getallen af te schaffen, en er leiderschap voor in de plaats te zetten.',
+          q: 'Een chef geeft zijn operators een doel: hooguit 2 procent afkeur. Het is al een jaar rond de 4 procent, in alle ploegen, door speling in een oude machine. Wat had kwaliteitsdenker Deming de chef aangeraden?',
+          options: ['“Zet het doel op 3 procent, dan is het haalbaar.”', '“Haal het doel weg en laat de machine herstellen.”', '“Koppel het doel aan een bonus, dan gaat het leven.”', '“Bespreek het doel dagelijks, dan zakt het vanzelf.”'],
+          answer: '“Haal het doel weg en laat de machine herstellen.”',
+          why: 'De operators kunnen niets doen aan de speling, dus een doel geeft alleen druk. Dan gaan mensen haasten of met het cijfer schuiven. Ook een haalbaarder doel verandert de machine niet. Demings vraag was steeds: met welke methode? In zijn 14 punten wilde hij getalsdoelen op de vloer afschaffen.',
         },
       ],
       parts: [
@@ -579,10 +583,10 @@ export default {
       said: 'Wat je hoort in projecten: “Prima, negentig procent. Met welke methode?”',
       recall: [
         {
-          q: 'Onder druk om een doel te halen kunnen mensen volgens Brian Joiner op drie manieren reageren. Welke helpt echt?',
-          options: ['Het systeem vervormen, bijvoorbeeld door werk buiten de periode te schuiven', 'De data vervormen, bijvoorbeeld door te herdefiniëren wat meetelt', 'Harder werken binnen hetzelfde systeem en dezelfde methode', 'Het systeem zelf verbeteren'],
-          answer: 'Het systeem zelf verbeteren',
-          why: 'Het systeem of de data vervormen beweegt het cijfer, niet het resultaat. Harder werken binnen hetzelfde systeem houdt zelden stand.',
+          q: 'Een team levert 85% van de orders op tijd; het doel is 95%. Bij de meeste late orders kwam het materiaal te laat bij de machine. Waardoor krijgen klanten ook over drie maanden hun order vaker op tijd?',
+          options: ['Een extra ploeg inzetten tot de late orders weg zijn', 'De orders die bijna te laat zijn, telkens voor laten gaan', 'De leveranciers een boete geven bij een late levering', 'Een order starten zodra het materiaal ervoor klaarligt'],
+          answer: 'Een order starten zodra het materiaal ervoor klaarligt',
+          why: 'Zo haal je weg waardoor orders stilliggen, en dat werkt over drie maanden nog. Een extra ploeg helpt om een achterstand in te lopen, maar daarna komt die terug. Voorrang geven maakt andere orders laat. En of het bij de leverancier misgaat of in het eigen magazijn, weet je nog niet.',
         },
         {
           q: 'De maandelijkse leverbetrouwbaarheid is stabiel: ze schommelt rond 88%, zonder trend en zonder verandering in de werkwijze. Het doel wordt op precies 88% gezet. Hoeveel maanden verwacht je ongeveer onder het doel in de komende 12 maanden?',
@@ -593,16 +597,17 @@ export default {
           why: 'In een stabiel proces valt ongeveer de helft van de waarden onder het gemiddelde: de helft van 12 is ongeveer 6 maanden.',
         },
         {
-          q: 'Wat betoogden Ordóñez en collega’s in “Goals gone wild” (2009)?',
-          options: ['Doelen horen op teamniveau en niet bij individuen', 'Specifieke doelen deden het in de besproken studies slechter dan “doe je best”', 'Doelen moeten gekoppeld zijn aan een individuele bonus', 'Doelen stellen heeft bijwerkingen, zoals een smalle blik en valsspelen'],
-          answer: 'Doelen stellen heeft bijwerkingen, zoals een smalle blik en valsspelen',
-          why: 'Ze vonden dat de schade van doelen was onderschat. Locke en Latham betwistten hoe groot die is.',
+          q: 'Een magazijn krijgt één doel: 500 orders per dag inpakken. Na een maand haalt het er 510. Onderzoeker Lisa Ordóñez waarschuwt dat zo’n doel ook schade kan doen. Wat kijk je daarom na?',
+          lintOk: 'De opties zijn vier dingen om na te kijken; 500 en 510 komen uit de vraag, een extra vakwoord maakt ze niet duidelijker',
+          options: ['Of 500 nog wel hoog genoeg is voor dit team', 'Of het team bij 510 een beloning verwacht', 'Of de ploegen het doel even belangrijk vinden', 'Of er meer verkeerd ingepakte orders terugkomen'],
+          answer: 'Of er meer verkeerd ingepakte orders terugkomen',
+          why: 'Met één getal voor ogen letten mensen minder op wat niet geteld wordt, zoals fouten. Soms sjoemelen ze zelfs met de telling. Een hoger doel lijkt logisch na 510, maar eerst moet je weten waar die winst vandaan komt. Zet er een tweede cijfer naast, zoals het aantal fouten.',
         },
         {
-          q: 'Wanneer helpen specifieke, lastige doelen het meest waarschijnlijk in plaats van dat ze schaden?',
-          options: ['Als de hoogste manager ze persoonlijk aankondigt', 'Als het resultaat vooral door het systeem om mensen heen wordt bepaald', 'Als ieders bonus aan het doel is gekoppeld', 'Als mensen de middelen in de hand hebben en de methode bekend is'],
-          answer: 'Als mensen de middelen in de hand hebben en de methode bekend is',
-          why: 'Dan kan inspanning resultaat worden. Als het systeem het resultaat bepaalt, levert druk vooral vervorming op.',
+          q: 'Een directeur wil één team een lastig, precies doel geven, om te zien of dat werkt. Hij kiest uit vier teams. Bij welk team is de kans het grootst dat het helpt?',
+          options: ['Een team dat een slecht jaar had en zich wil bewijzen', 'Een team dat vaak wacht op werk van een andere afdeling', 'Een team dat net met een nieuwe machine is begonnen', 'Een team dat zijn eigen planning en vaste werkwijze heeft'],
+          answer: 'Een team dat zijn eigen planning en vaste werkwijze heeft',
+          why: 'Een lastig doel helpt als mensen weten hoe het moet en de middelen zelf in de hand hebben. Het team dat zich wil bewijzen is gemotiveerd, maar juist na een slecht jaar is er weinig ruimte voor missers. Wachten op anderen of een nieuwe machine kun je niet wegwerken met harder je best doen.',
         },
       ],
       practice: [
@@ -655,7 +660,7 @@ export default {
       },
       sayIt: 'Leg in 60 seconden het bezwaar van Deming tegen getalsdoelen uit, en wanneer doelen wel helpen.',
       terms: [
-        { term: 'Management by objective', def: 'Managen met getalsdoelen per niveau of persoon (sturen op doelstellingen); punt 11 van Deming vroeg om het af te schaffen.' },
+        { term: 'Management by objective', def: 'Leidinggeven met een getal dat elke afdeling of persoon moet halen (sturen op doelstellingen); Deming (punt 11) wilde ervan af.' },
         { term: 'Stabiel proces', def: 'Een proces waarvan de resultaten alleen rond een vast gemiddelde schommelen, zodat het systeem, niet de week, het resultaat bepaalt.' },
         { term: 'Data vervormen', def: 'Een doel halen door te veranderen hoe het cijfer wordt geteld of geregistreerd, niet door het werk te veranderen.' },
       ],

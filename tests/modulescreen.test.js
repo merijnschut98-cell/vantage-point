@@ -258,9 +258,9 @@ test('moduleModel: the field film of the module\'s field, or null for a field wi
 
 
 test('renderModule review: a module still to come never opens; it goes to the home of its subject', () => {
-  const a = fakeApp();
-  renderModule(a.app, { subject: 'perf', moduleId: 'perf.goals' }, fakeRoot());
-  assert.deepEqual(a.calls.map((c) => c.slice(0, 2)), [['setSubject', 'perf']]);
+  const a = fakeApp(), soon = MODULES.find((m) => m.coming); // whichever is still to come
+  renderModule(a.app, { subject: soon.subject, moduleId: soon.id }, fakeRoot());
+  assert.deepEqual(a.calls.map((c) => c.slice(0, 2)), [['setSubject', soon.subject]]);
 });
 
 // Badges (Task 3): opening the look back test unlocks lookBack and says so.
