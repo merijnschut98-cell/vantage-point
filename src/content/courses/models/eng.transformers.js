@@ -40,13 +40,13 @@ export default {
       ],
     },
     parts: [
-      P('Het punt', 'The point', '20% methaan, 30% etheen, 50% acetyleen. Hoe dichter bij een hoek, hoe meer van dat gas.', '20% methane, 30% ethylene, 50% acetylene. The closer to a corner, the more of that gas.'),
-      P('T1, T2 en T3', 'T1, T2 and T3', 'Hier wordt iets te heet. Hoe hoger het cijfer, hoe heter.', 'Here something is getting too hot. The higher the number, the hotter.'),
+      P('Het punt', 'The point', 'Dit punt staat voor 20% methaan, 30% etheen en 50% acetyleen. Een hoek is 100% van één gas.', 'This point means 20% methane, 30% ethylene and 50% acetylene. A corner is 100% of one gas.'),
+      P('T1, T2 en T3', 'T1, T2 and T3', 'Hier wordt iets te heet. T3 is het heetst.', 'Something overheats. T3 is the hottest.'),
       P('PD, D1 en D2', 'PD, D1 and D2', 'Hier slaat stroom over: kleine vonkjes, een zwakke vlamboog of een zware vlamboog.', 'Here current jumps across: tiny sparks, a weak arc or a heavy arc.'),
-      P('DT', 'DT', 'Dit is warmte en boog door elkaar.', 'This is heat and arc mixed.'),
-      P('Altijd een zone', 'Always a zone', 'Elk punt valt in een foutzone, ook zonder fout. Kijk dus eerst of er veel gas is.', 'Each point falls in a fault zone, even without a fault. First check whether gas levels are high.'),
+      P('DT', 'DT', 'Hier komen warmte en boog samen voor.', 'Here heat and arc occur together.'),
+      P('Altijd een zone', 'Always a zone', 'Elk punt valt in een foutzone, ook zonder fout. Kijk dus eerst of er veel gas is.', 'Every point has a fault zone, even without a fault. First check if there is much gas.'),
     ],
-    work: L('Een lab meet 40, 60 en 100 ppm: samen 200, dus 20, 30 en 50%. Het punt valt in D2. Vraag de assetengineer hoe snel het gas stijgt.', 'A lab measures 40, 60 and 100 ppm: 200 together, so 20, 30 and 50%. The point falls in D2. Ask the asset engineer how fast the gas is rising.'),
+    work: L('Een lab meet 40, 60 en 100 ppm. Het punt valt in D2, een zware vlamboog. Vraag de assetengineer hoe snel het gas stijgt.', 'A lab measures 40, 60 and 100 ppm. The point falls in D2, a heavy arc. Ask the asset engineer how fast the gas is rising.'),
   },
 
   'eng.transformers.ageing.paper': {

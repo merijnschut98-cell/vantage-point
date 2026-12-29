@@ -276,7 +276,7 @@ export default {
       id: 'b26',
       topic: 'ideas',
       level: 3,
-      source: { lesson: 'pm.formats.decide', quote: 'Consent: het besluit gaat door als niemand een beargumenteerd bezwaar heeft; de term komt uit de sociocratie.' },
+      source: { lesson: 'pm.formats.decide', quote: 'Consent: het besluit gaat door als niemand een beargumenteerd bezwaar heeft.' },
       kind: 'match',
       q: 'Een team moet een nieuw rooster kiezen. Op vier manieren kan het besluit vallen. Welke manier hoor je in elke zin?',
       pairs: [

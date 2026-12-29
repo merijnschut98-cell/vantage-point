@@ -19,11 +19,13 @@ A sheet is a short stack of cards: one card "De kern", then one card per topic (
 - **Twenty seconds** is the kern card: four rules, about 50 words. One topic front is about 45 words.
 - **Rule and question on the front** because that is what he says and judges by in the room. **The number** tells a good answer from a bad one; it is left out when the topic has none worth knowing. **The trap and the words** are one tap away: needed less often, and the front stays short.
 - **The question is the lesson's own where it has one**, word for word, between quotation marks: 145 of the 212 topics have a quoted question in a Basis or Werkkennis lesson. For the other 67 the writer forms one from what the micro lesson explains, without quotation marks, and the review checks that the lesson answers it.
-- **No model on the sheet.** When model cards are live, a topic whose lesson owns one gets the line "Model: ..." on the back (`seeModel` of the model cards design). Not before.
+- **The model card, by name.** On the back, a quiet line "Model: ..." opens it on a sheet from below, on the front; back and the cross return to the same card. The topic names one in `model` (may be left out): the id of a card that a Basis or Werkkennis micro lesson of that topic shows, checked by the validator. Only when the topic is open.
 - **Level: Basis and Werkkennis only.** That is what he needs to follow and spar; Gevorderd and Expert are for doing the work, and they do not fit in twenty seconds. It also means every line is something he has already retrieved in a lesson once the topic is open (section 3).
 - In Dutch a word shows its English name beside it, as the glossary does: he hears both at work.
 
 ### The two worked examples
+
+The review of 29 December changed several lines (rules of thumb that read as norms, lines that needed the lesson). The files in `src/content/courses/sheets/` are the current text; the tables below are the first version.
 
 Every line names the lesson (`lesson`, its gist) or micro lesson (`lesson#part`) it stands on. The data files are `cheat-sheet/eng.flow.js` and `cheat-sheet/pm.intake.js`; `node docs/superpowers/specs/cheat-sheet/check.mjs` checks them against the live lessons (numbers, quoted questions, terms, levels, word limits) and passes.
 
@@ -151,6 +153,7 @@ export default {
       num:  { src: 'eng.flow.takt#cycle',  at: '0171d5b5', t: L('...', '...') },   // may be left out
       warn: { src: 'eng.flow.balance#yamazumi', at: 'f70c9e54', t: L('...', '...') }, // required
       terms: [{ src: 'eng.flow.takt', i: 0, t: L('Takttijd', 'Takt time'), d: L('...', '...') }], // 2 or 3; i = place in the lesson's terms
+      model: 'eng.flow.takt.lead',                        // may be left out: a model card of the topic
     },
   ],
 };

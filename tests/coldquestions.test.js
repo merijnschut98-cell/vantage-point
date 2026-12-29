@@ -13,3 +13,11 @@ test('a bank makes a cold sheet with ids, levels and no answer or feedback', () 
   assert.doesNotMatch(sheet, /geheim/);
   assert.deepEqual(score(items, { 1: 'S' }).repair, ['S pm.x#b1']);
 });
+
+test('the kind of a question is printed in the language of the sheet', () => {
+  const q = (extra) => ({ id: 'pm.x#r0', q: 'Q?', options: ['a', 'b'], answer: 'a', ...extra });
+  const item = (extra) => [{ id: 'pm.x#r0', q: q(extra) }];
+  assert.match(render(item({ kind: 'best' }), 'a', 'en'), /^1\. \[best answer\] Q\?/);
+  assert.match(render(item({ kind: 'best' }), 'a', 'nl'), /^1\. \[beste antwoord\] Q\?/);
+  assert.match(render(item({ kind: 'best', picture: 'x' }), 'a', 'en'), /\[with picture\]/);
+});

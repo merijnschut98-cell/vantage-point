@@ -2474,7 +2474,7 @@ export default {
             '“Dat klopt, zolang beide teams even lange rondes hebben.”',
           ],
           answer: '“Dat zie je hier niet aan: een 5 bij A hoeft geen 5 bij B te zijn.”',
-          why: 'Elk team bepaalt zelf hoe groot een punt is, op grond van zijn eigen werk. Met 50 punten kan B dus net zoveel doen als A, of minder. Ga je teams zo vergelijken, dan gaan ze vooral ruimer schatten.',
+          why: 'Elk team bepaalt zelf hoe groot een punt is, op grond van zijn eigen werk. Met 50 punten kan B dus net zoveel doen als A, of minder. Ga je teams zo vergelijken, dan gaan ze vooral ruimer schatten. Het is als meten in passen: een lange collega heeft er minder nodig.',
         },
         {
           kind: 'match',

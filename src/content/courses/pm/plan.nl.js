@@ -200,7 +200,7 @@ export default {
             'Die toestemming buiten de boom houden, want de ondernemingsraad hoort niet bij het project',
           ],
           answer: 'Die toestemming als werk onder een resultaat in de boom zetten, anders doet niemand het',
-          why: 'De takken moeten samen al het werk dekken. Wat gebeuren moet en niet in de boom staat, heeft geen eigenaar en geen uren. De planning komt pas na de boom.',
+          why: 'De takken moeten samen al het werk dekken. Wat gebeuren moet en niet in de boom staat, heeft geen eigenaar en geen uren. De planning komt pas na de boom. Werk buiten de boom verdwijnt niet. Het wacht netjes tot de laatste week.',
         },
         {
           q: 'Je wilt al het werk van een project in een boom zetten, zodat niets wordt vergeten. Zet de stappen in de goede volgorde.',
@@ -1184,7 +1184,7 @@ export default {
             '“Analysefase van het project”',
           ],
           answer: '“Go/no-go voor de uitrol besloten”',
-          why: 'Op één dag kun je zeggen: het besluit is genomen, ja of nee. “De pilot loopt” kan weken waar zijn, en een overleg is er elke week. Daaraan zie je niet of je op schema ligt.',
+          why: 'Op één dag kun je zeggen: het besluit is genomen, ja of nee. “De pilot loopt” kan weken waar zijn, en een overleg is er elke week. Daaraan zie je niet of je op schema ligt. “Bijna klaar” is nog nooit een mijlpaal geweest.',
         },
         {
           q: 'Je project moet twee weken eerder klaar zijn. In de planning lopen twee ketens van taken naast elkaar. De ene is de langste. De andere kan drie weken uitlopen zonder dat het eind verschuift. Waar zoek je eerst winst?',
@@ -3579,27 +3579,15 @@ export default {
           why: 'Responsible is wie het werk doet: Kim maakt de planning. Accountable is wie eigenaar is van het resultaat en zegt dat het af is, en dat is één persoon: Bas. Jan denkt vooraf mee in een gesprek, Els krijgt het achteraf te horen.',
         },
         {
-          q: 'In het rollenoverzicht van een project (RACI) krijgt elke persoon per resultaat een letter. Koppel elke letter aan wat die persoon doet.',
+          q: 'Het magazijn krijgt een nieuwe indeling. In het rollenoverzicht (RACI) krijgt ieder een letter. Welke letter past bij welke persoon?',
           kind: 'match',
           pairs: [
-            [
-              'R',
-              'Doet het werk',
-            ],
-            [
-              'A',
-              'Is eigenaar en zegt “dit is af”',
-            ],
-            [
-              'C',
-              'Geeft vooraf input, in gesprek',
-            ],
-            [
-              'I',
-              'Hoort het achteraf',
-            ],
+            ['R', 'Sofie tekent de nieuwe plek van elk schap'],
+            ['A', 'Henk, de chef, verklaart de indeling klaar of stuurt haar terug'],
+            ['C', 'Ali, op de heftruck, zegt voor de keuze waar het krap wordt'],
+            ['I', 'Noor van inkoop krijgt na het besluit de tekening'],
           ],
-          why: 'De letters komen uit het Engels: Responsible, Accountable, Consulted en Informed. Let vooral op de A. Dat is één persoon die mag beslissen dat het af is. Staan er twee, dan wacht iedereen op de ander.',
+          why: 'Sofie maakt de tekening, dus zij is Responsible. Henk is eigenaar van het resultaat: Accountable, en dat is er precies één. Ali praat mee voor het besluit valt: Consulted. Noor hoort alleen wat er besloten is: Informed.',
         },
         {
           q: 'In je overzicht van rollen staan bij één resultaat negen mensen die vooraf mogen meedenken. Wat is het waarschijnlijke gevolg?',

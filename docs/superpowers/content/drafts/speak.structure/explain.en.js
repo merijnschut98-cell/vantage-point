@@ -96,7 +96,7 @@ export default {
             'Say it once with the picture and keep using that same word',
           ],
           answer: 'Say it once with the picture and keep using that same word',
-          why: 'He will hear it on the floor anyway, so give it to him. Leave it out, and he can’t join in there. Adding ‘set-up’ looks helpful, but two words for one thing sound like two things.',
+          why: 'He will hear it on the floor anyway, so give it to him. Leave it out, and he can’t join in there. Adding ‘set-up’ looks helpful, but two words for one thing sound like two things. Though your pit stop probably takes a bit longer than one in Formula 1.',
         },
         {
           q: 'You drew a diagram of the process and find it crystal clear. Your colleague in HR gets little from it. Why didn’t you see that coming?',
@@ -504,7 +504,7 @@ export default {
           ],
           lintOk: 'offtopic: the options are about hockey, the one question about his team',
           answer: '“You can only score once the ball has been outside the circle first.”',
-          why: 'A football corner can go straight in, this one can’t: that is where your picture stops. The other sentences are true too, but football is just the same. They make your explanation longer and don’t stop him getting it wrong.',
+          why: 'A football corner can go straight in, this one can’t: that is where your picture stops. The other sentences are true too, but football is just the same. They make your explanation longer and don’t stop him getting it wrong. Be glad he did not ask about cricket.',
         },
         {
           q: 'You are going to explain something new to a colleague. You use a comparison, such as “stock is a full freezer”. Put the steps in a good order.',

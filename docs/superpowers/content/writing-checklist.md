@@ -119,6 +119,10 @@ A model, framework or format that a lesson introduces gets its known picture, re
 - No picture twice: if the read card already draws the model, that drawing moves to the card.
 - No card on purpose? Say why in `noModel`. The checker only warns.
 
+## Cheat sheet lines (design: `docs/superpowers/specs/2026-12-24-cheat-sheet-design.md`)
+
+Some lesson texts carry a line of the module's cheat sheet (`src/content/courses/sheets/<moduleId>.js`). When you change such a text, `node src/content/courses/validate.js` names the sheet line and the new stamp. Read the line against the new lesson text in Dutch and English, correct it where it no longer holds, and only then set the stamp (`at`). Never set a stamp without reading: the check sees changed numbers, quoted questions and terms, not a rule that became slightly wrong, and it does not see numbers written as words. A line keeps the lesson's caution ("meestal", "vaak", "grofweg", "bijvoorbeeld"): short is no reason to turn a rule of thumb into a norm. And it is understood without the lesson beside it.
+
 ## When a wrong option is too weak (24 Dec, from the check of 94 Projecten questions)
 
 Read only the question and the option, not the lesson. An option is weak when it contradicts the question, gives itself away ("nog voordat je zelf rustig bent"), is about something else, or nobody would say it aloud in a meeting. One weak option in four is fine; two means a rewrite. "People really do this" is no reason for a `lintOk`: say why someone would think it answers this question (a `lintOk` switches off every lint rule for that question). Good wrong options are a neighbouring idea from the same lesson, the right step at the wrong moment, or the right thing for the wrong reason. Then try to defend the option to an expert: if you can, change it or add the missing fact to the question. The writer of an option does not judge it; a fresh reader does.

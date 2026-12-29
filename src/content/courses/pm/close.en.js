@@ -2226,7 +2226,7 @@ export default {
             "People think better when they have been silent for a quarter of an hour first"
           ],
           "answer": "So the quiet voices count and not just the first one who speaks",
-          "why": "If the first speaker says it was all down to IT, the others soon carry on about that. If everyone has already written their own notes, the other stories come to the table too."
+          "why": "If the first speaker says it was all down to IT, the others soon carry on about that. If everyone has already written their own notes, the other stories come to the table too. And a sticky note never interrupts anyone."
         },
         {
           "q": "The retro is turning into a blame session. What do you say?",

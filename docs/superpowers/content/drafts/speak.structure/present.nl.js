@@ -109,7 +109,7 @@ export default {
             'Dat de oordoppen in de hal in moeten',
             'Waar ze verzamelen als het alarm gaat',
           ],
-          why: 'Looproute, oordoppen en verzamelplek hebben ze binnen nodig. Aantallen, drukte en systeem zijn leuk om onderweg te vertellen, bij de machine zelf.',
+          why: 'Looproute, oordoppen en verzamelplek hebben ze binnen nodig. Aantallen, drukte en systeem zijn leuk om onderweg te vertellen, bij de machine zelf. Het bouwjaar van de sorteermachine kan ook later. Veel later.',
         },
         {
           q: 'Je hebt monteurs drie punten over de digitale werkbon verteld. Welk slot kunnen ze deze week uitvoeren?',

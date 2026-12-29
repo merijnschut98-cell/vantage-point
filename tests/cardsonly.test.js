@@ -27,7 +27,7 @@ const ON_DECK = ['voicepart.js', 'drillround.js'];
 // Cards that turn in place between the fields of a form (step 12: the look back after a real moment, in the planner).
 const IN_FORM = ['realweek.js'];
 // Overviews, forms with his own data, a page for somebody else, moments after a deck (section 4 of the design).
-const NOT_QUESTIONS = ['home.js', 'progress.js', 'settings.js', 'welcome.js', 'tour.js', 'friendrate.js', 'glossary.js', 'modulescreen.js', 'badges.js', 'caseloader.js'];
+const NOT_QUESTIONS = ['home.js', 'progress.js', 'settings.js', 'welcome.js', 'tour.js', 'friendrate.js', 'glossary.js', 'modulescreen.js', 'badges.js', 'caseloader.js', 'sheetloader.js'];
 // What the questions themselves are drawn with. quiz.js holds what they share (the answer, the lines of a hint, the guess).
 const PARTS = ['quiz.js', 'flashcard.js', 'flashquiz.js', 'quizkinds.js', 'cardrun.js', 'answercard.js'];
 

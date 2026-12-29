@@ -52,6 +52,8 @@ function roundCard(from) {
 const focusSoon = (el) => setTimeout(() => { if (el && typeof el.focus === 'function') el.focus({ preventScroll: true }); }, 0);
 
 const DOUBLE_MS = 500;
+// A say-it round of a sober lesson (core/micro.js isSober; app.startSayIt marks it): no Ken, no sound.
+const soberRound = (prompt) => !!(prompt && prompt.extra && prompt.extra.course && prompt.extra.course.sober === true);
 
 export function renderFeedback(app, params, root) {
   const t = app.t;
@@ -168,7 +170,7 @@ export function renderFeedback(app, params, root) {
     app.setState(state);
     // Left on a later day than the take: the days in between were waiting for this round.
     if (round.day !== app.today() && app.reconcile) app.reconcile();
-    if (newBests.length) play('best', app.state.settings);
+    if (soberRound(prompt)) { /* a say-it of a sober lesson: no sound */ } else if (newBests.length) play('best', app.state.settings);
     else if (completedQuests.length) play('quest', app.state.settings);
     completedQuests.forEach((id, i) => setTimeout(() => app.toast(`${t('questDone')}: ${t(`quest_${id}`)} · +15 XP`), i * 900));
     if (newMilestones.length) {
@@ -495,7 +497,7 @@ export function renderFeedback(app, params, root) {
   })() : null;
 
   // The back of the round's card: what he said, and the four numbers in one quiet row.
-  const back = backFace(app, { result: 'noted', heading: t('yourAnswer'), question: typeof prompt.body === 'string' ? prompt.body : '' });
+  const back = backFace(app, { result: 'noted', heading: t('yourAnswer'), question: typeof prompt.body === 'string' ? prompt.body : '', ken: !soberRound(prompt) });
   const wolf = back.querySelector('.guide');
   if (wolf) wolf.classList.add('ken-hop');
   back.append(...[
