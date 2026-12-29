@@ -699,7 +699,7 @@ export default {
           hint: 'Volg de lucht vlak boven de warme grond. Waar gaat die heen, en wat gebeurt er daar?',
           options: ['Koele lucht van zee bleef boven de weilanden hangen', 'De zon verdampte water, en die damp zie je als wolk', 'Koude lucht zakte, warmde op en gaf haar water af', 'Warme lucht steeg, koelde af en de damp werd druppels'],
           answer: 'Warme lucht steeg, koelde af en de damp werd druppels',
-          why: 'Warme lucht is licht en stijgt. Hogerop koelt ze af en kan ze minder waterdamp vasthouden. Waterdamp zelf zie je niet: een wolk bestaat uit druppeltjes of ijs. Lucht die zakt, wordt juist warmer en droger.',
+          why: 'Warme lucht is licht en stijgt. Hogerop koelt ze af en kan ze minder waterdamp vasthouden. Waterdamp zelf zie je niet: een wolk bestaat uit druppeltjes of ijs. Lucht die zakt, wordt juist warmer en droger. Licht als een wolk is betrekkelijk: in een stapelwolk van 1 km³ zit volgens de Amerikaanse geologische dienst zo’n 500.000 kilo water.',
         },
         {
           q: 'Je repareert een dak, en een zeil houdt de regen tegen. Na uren motregen is het droog en zachter. Op de weerkaart is het warmtefront voorbij, maar het koufront nog niet. Een collega wil het zeil weghalen. Wat zeg je?',
@@ -2286,7 +2286,7 @@ export default {
           hint: 'Denk aan de vorm waarin een bestand onderweg is.',
           options: ['De server stuurt het als één stuk, dat even blijft hangen', 'Het komt in stukjes, en wat ontbreekt wordt opnieuw gestuurd', 'Je telefoon raadt de ontbrekende regels uit de rest van de tekst', 'De zendmast bewaart het hele bestand tot je weer bereik hebt'],
           answer: 'Het komt in stukjes, en wat ontbreekt wordt opnieuw gestuurd',
-          why: 'Een bestand reist in pakketjes met een volgnummer. Zo is te zien wat er mist, en alleen dat wordt nog eens gestuurd. De mast geeft door en raadt niets.',
+          why: 'Een bestand reist in pakketjes met een volgnummer. Zo is te zien wat er mist, en alleen dat wordt nog eens gestuurd. De mast geeft door en raadt niets. Het maakt de pakketjes niet uit hoe ze reizen. Op 1 april 1990 verscheen zelfs een grap in vaktaal: een standaard om ze per vogel te versturen.',
         },
         {
           q: 'Je zit in een rijdende trein en een foto bij een nieuwsbericht laadt heel traag. Om je heen kijken veel reizigers video. Waardoor kan dat komen? Kies alle juiste antwoorden.',
@@ -2438,7 +2438,7 @@ export default {
           hint: 'Langs welke weg bereikt het signaal je op zo’n plein?',
           options: ['Het signaal kaatst tegen gevels en komt via een omweg binnen', 'De satellieten staan stil en jij draait met de aarde mee', 'De kaart in de app is verouderd en schuift de gebouwen op', 'Er gebruiken te veel mensen tegelijk dezelfde satelliet'],
           answer: 'Het signaal kaatst tegen gevels en komt via een omweg binnen',
-          why: 'Een weerkaatst signaal is langer onderweg, dus de berekende afstand klopt niet. Drukte speelt geen rol, want de satellieten zenden alleen uit.',
+          why: 'Een weerkaatst signaal is langer onderweg, dus de berekende afstand klopt niet. Drukte speelt geen rol, want de satellieten zenden alleen uit. Tijd luistert nauw: door relativiteit lopen de satellietklokken elke dag 38 miljoenste seconde voor. Zonder correctie zou de fout met zo’n 10 km per dag oplopen.',
         },
         {
           q: 'In een groot overdekt winkelcentrum ontvangt je telefoon de satellieten slecht. Toch toont hij ongeveer waar je bent. Waaruit kan hij dat halen? Kies alle juiste antwoorden.',
@@ -2585,7 +2585,7 @@ export default {
           hint: 'Wat bepaalt hoe dun een lijn kan zijn die je met licht tekent?',
           options: ['Het licht op het silicium moet veel feller', 'De golven van het licht moeten korter zijn', 'Het moet langer op het silicium schijnen', 'De golven van het licht moeten langer zijn'],
           answer: 'De golven van het licht moeten korter zijn',
-          why: 'Een korte golf kan kleinere details tekenen. Feller of langer licht belicht sterker, maar maakt de lijnen niet fijner.',
+          why: 'Een korte golf kan kleinere details tekenen. Feller of langer licht belicht sterker, maar maakt de lijnen niet fijner. En dan de spiegels: vergroot tot de grootte van Duitsland zou de grootste bult volgens maker Zeiss zo’n 0,1 millimeter zijn.',
         },
         {
           q: 'Een fabriek maakt simpele chips voor wasmachines, met grove patronen. De directie wil de kosten per chip laag houden. Een collega stelt voor een EUV-machine te kopen, die de fijnste patronen maakt. Wat is het beste advies?',

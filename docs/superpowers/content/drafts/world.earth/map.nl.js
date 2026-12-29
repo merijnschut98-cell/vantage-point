@@ -77,7 +77,7 @@ export default {
           hint: 'Kijk in gedachten naar de Stille Oceaan. Wat zit daar tussen?',
           options: ['Ongeveer de helft is land en de helft water', 'Ongeveer een derde is water, vooral bij de polen', 'Ruim twee derde van de aarde is water', 'Het meeste is land, de kaart maakt de zee groter'],
           answer: 'Ruim twee derde van de aarde is water',
-          why: 'Ongeveer 71 procent is water. Een platte kaart vertekent wel de vormen, maar het water blijft verreweg het grootste deel.',
+          why: 'Ongeveer 71 procent is water. Een platte kaart vertekent wel de vormen, maar het water blijft verreweg het grootste deel. Voor een planeet die vooral water is, is “Aarde” een optimistische naam.',
         },
         {
           q: 'Bij de lunch telt je collega vijf werelddelen en jij telt er zeven. Jullie hebben allebei goed opgelet op school. Hoe kan dat?',
@@ -269,7 +269,7 @@ export default {
           hint: 'De zon komt in het oosten eerder op dan in het westen. Wat doet de klok?',
           options: ['Heel China gebruikt officieel dezelfde kloktijd', 'China zet de klok in de winter een uur vooruit', 'In het westen komt de zon eerder op dan in Peking', 'Het westen ligt zo noordelijk dat de zon amper opkomt'],
           answer: 'Heel China gebruikt officieel dezelfde kloktijd',
-          why: 'De officiële tijd is die van Peking. Ver in het westen komt de zon uren later op dan in het oosten, maar de klok zegt overal hetzelfde. Daarom is het er om 9.00 uur in de winter nog donker.',
+          why: 'De officiële tijd is die van Peking. Ver in het westen komt de zon uren later op dan in het oosten, maar de klok zegt overal hetzelfde. Daarom is het er om 9.00 uur in de winter nog donker. Sommige inwoners houden een eigen tijd aan, twee uur vroeger. Vraag bij een afspraak dus even: welke tien uur?',
         },
         {
           q: 'De kaarsrechte grenzen in Afrika liggen vooral in woestijnen zoals de Sahara. Wat is daar de belangrijkste reden voor?',
