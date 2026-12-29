@@ -2,7 +2,7 @@
 
 Bestanden: `bank.nl.js`, `bank.en.js`, `bank.blueprint.js`. Nog niet aangesloten in `src/`.
 
-Status: geschreven op 2026-12-29. Nog niet koud gelezen en niet nagekeken. Nog niet door een verse lezer op alleen de opties geraden.
+Status: geschreven, koud gelezen en nagekeken op 2026-12-29. Na de nakijkronde nog niet opnieuw koud gelezen of op alleen de opties geraden: dat moet een verse lezer doen.
 
 ## Verdeling
 
@@ -17,22 +17,38 @@ Status: geschreven op 2026-12-29. Nog niet koud gelezen en niet nagekeken. Nog n
 
 35 mc, 14 best, 5 all, 4 match, 2 order. Geen `variant:`. Goed antwoord op plek 1, 2, 3, 4: 12, 12, 12, 13 keer (mc en best).
 
+## Nagekeken op 29 december 2026
+
+- **Sleutel fout.** Bij b33, b57, b59 en b60 stond een ander antwoord als sleutel dan de uitleg verdedigde. De uitleg en de les hadden gelijk. Alle vier zijn herschreven, met een feit in de vraag dat beslist.
+- **Nieuwe vraag, omdat een lesvraag terugkwam of twee vragen elkaar verklapten:** b10, b11, b22, b23, b30, b32, b37, b38, b51, b52, b54, b55, b58.
+- **Situatie of alle opties herschreven:** b2, b4 tot b9, b16, b17, b19, b20, b24 tot b26, b28, b29, b31, b34 tot b36, b40 tot b50, b53, b56.
+- **Ongewijzigd:** b1, b3 (Engels: één woord), b12 tot b15, b18, b21, b27, b39.
+- Foute opties zijn waar het kan het goede antwoord op een andere situatie; één feit in de vraag sluit ze uit.
+
 ## Controles
 
-- `checkBank` op de concepten (lessen platgeslagen met `flatLesson`): 0 fouten; alleen de waarschuwing dat er geen `num` en geen `gap` is (keuze).
-- `lintBank`: geen meldingen. `selectAllPrefix` op de bank: geen.
-- Sleutel strikt de langste: 6 van 49 (nl), 9 van 49 (en); nergens meer dan 1,2 keer de volgende.
-- Een paar kaarten komen op 86 tot 89 woorden in plaats van hooguit 85.
+- `checkBank` op de concepten (lessen platgeslagen met `flatLesson`, na samenvoegen met de nieuwe lessen van `order` en `conflict`): 0 fouten, dus ook alle citaten kloppen en geen lesvraag is gekopieerd. Waarschuwing: geen `num` en geen `gap` (keuze).
+- `lintBank`: geen meldingen in nl en en. Plaats 1, 2, 3, 4: 12, 12, 12, 13.
+- Sleutel nergens meer dan 1,11 keer de langste foute optie, nergens korter dan 0,89 keer de kortste.
+- Vraag hooguit 47 woorden, uitleg hooguit 50. Vraag met opties: een paar komen op 86 tot 92 woorden.
+
+## Bronnen geopend op 29 december 2026
+
+- b54: resolutie 502, tekst: https://digitallibrary.un.org/record/34455/files/S_RES_502%281982%29-EN.pdf . Drie punten: het vechten stopt, de Argentijnse troepen vertrekken, beide regeringen zoeken een diplomatieke oplossing.
+- b53: https://www.icty.org/en/about/what-former-yugoslavia/conflicts (schatting van doden en vluchtelingen, einde in Dayton), https://www.nato.int/cps/en/natohq/topics_52122.htm en https://www.nato.int/cps/en/natohq/news_126429.htm (getekend in Parijs op 14 december 1995, troepen op 20 december).
+- b6: https://www.rijksoverheid.nl/themas/klimaat-milieu-en-natuur/water/waterbeheer-in-nederland (gemeente: riool; waterschap: zuivering; Rijkswaterstaat: grote rivieren en kanalen). De provincie en grondwater: alleen gezien in zoekresultaten van iplo.nl.
+- De andere feiten komen uit de lessen; elk item heeft een citaat (`source`).
 
 ## Eigen redeneringen en verzonnen gevallen
 
-- Klanten, collega's, stagiairs, Noordland, Zuidland, Veldrië, Oostmark en de genoemde telgetallen in die verhalen zijn verzonnen.
-- De feiten komen uit de lessen; elk item heeft een citaat (`source`). Geen nieuwe bronnen geopend.
-- Lopende oorlogen in drie items: b55 (Soedan, VN-onderzoekers september 2026), b57 (Oekraïne: eerst wat vaststaat; stand december 2026), b59 (Soedan, VN-deskundigen januari 2024, de Emiraten ontkennen). Geen oorzaak, schuld of uitkomst als sleutel.
+- Klanten, collega's, Noordland, Zuidland en de getallen in die verhalen zijn verzonnen, ook de 312 burgers in b58 en de zes landen met 70 procent in b22.
+- Eigen redenering: b32 (zelfde vier vragen als de les, omgekeerd), b48 (een verklaring toetsen aan een feit dat haar zou tegenspreken), b55 (meer conflicten zegt niets over het aantal doden).
+- Lopende oorlogen in twee items: b57 (Oekraïne, stand december 2026) en b59 (Soedan, VN-deskundigen januari 2024, de Emiraten ontkennen). Geen oorzaak, schuld, uitkomst of dodental als sleutel. Eén land met een oordeel van V-Dem: b31.
+- Geen item toetst het verschil tussen bestand en wapenstilstand.
 
 ## Gedateerd, bij te houden
 
-b22 (stemdrempels), b31 en b33 (V-Dem eind 2025), b38 en b42 (NAVO, 32 leden), b55, b57, b59.
+b22 (stemdrempels), b31 en b33 (V-Dem eind 2025), b41 (NAVO, 32 leden), b55 (telling over 2025), b57, b59.
 
 ## Bij het aansluiten
 
