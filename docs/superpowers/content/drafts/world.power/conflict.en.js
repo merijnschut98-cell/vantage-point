@@ -196,7 +196,7 @@ export default {
             'According to the British war museum, a museum of one of the two states, 907 people died: 649 Argentines, 255 British and 3 islanders.\n\nSo the fighting stopped through victory on the battlefield: one side could not go on and surrendered.',
           ],
           why: ['It shows what a decision of the Council does and does not do. The demand was there on day two, the fighting went on for more than two months.', 'A surrender decides who is in charge on the ground at that moment. It does not decide who is right.'],
-          simpler: ['It is like a fight over a piece of land: one puts up a fence, the other removes it. Then there is a winner, but no agreement yet.', 'A match stops when one side gives up. The result of that match says nothing at all about who owns the pitch.'],
+          simpler: ['A decision of the Council says what must happen. Whether it does happen depends on what the countries do next.', 'One side could not go on fighting and surrendered. That ended the fighting, but not the disagreement about the islands.'],
           ask: ['r1'],
         },
         {
@@ -207,7 +207,7 @@ export default {
             'UN observers, often called blue helmets, watched over the ceasefire and the withdrawal. In February 1991 they reported that both armies were back behind the recognised border.\n\nNo winner and no moved border: the fighting stopped with a ceasefire.',
           ],
           why: ['A demand from the Council only works when the parties accept it. Here more than a year passed between demand and ceasefire.', 'A ceasefire on paper is not enough. Someone has to check on the spot that the troops really leave.'],
-          simpler: ['Think of two departments that, after a long fight over a room, each go back to their old office, with someone checking.', 'It is like handing over a job: you do not take it on trust that the work is done, you go and look.'],
+          simpler: ['The Council demanded that the fighting stop and both armies go back. That happened only once both countries had accepted the demand.', 'It is like handing over a job: you do not take it on trust that the work is done, you go and look.'],
           ask: ['r2', 'c1', 'c2'],
         },
         {
@@ -218,7 +218,7 @@ export default {
             'It ended at a negotiating table. An agreement was reached in Dayton on 21 November 1995 and signed in Paris on 14 December by Bosnia and Herzegovina, Croatia and Yugoslavia. The EU and five countries signed as witnesses.\n\nA NATO-led force came to oversee it, and an international High Representative was appointed for the civilian side.',
           ],
           why: ['In a war with three sides and neighbours involved, more than one government has to sign, or part of it simply goes on.', 'A signature forces nobody. That is why troops and oversight come with an agreement like this.'],
-          simpler: ['If three contractors on a rebuild are quarrelling and two clients are paying in, you need them all at the table.', 'It is like a mediated contract with a supervisor: the text on its own holds nobody to the deal they made.'],
+          simpler: ['Three groups fought in one country, and neighbours backed two of them. That is why an ending needed more signatures.', 'It is like a mediated contract with a supervisor: the text on its own holds nobody to the deal they made.'],
           ask: ['r3'],
         },
         {
@@ -266,7 +266,7 @@ export default {
         {
           q: 'In 1988 a ceasefire began between Iran and Iraq, and both armies had to go back behind the recognised border. A colleague asks who won, then. What do you say?',
           hint: 'Was there a surrender or a new border?',
-          options: ['Iran, because it accepted the resolution first', 'Iraq, because the Council’s demand came a year earlier', 'The UN, because its observers went to run the border', 'Nobody: the fighting stopped and the border stayed'],
+          options: ['Iran, because it chose when to accept the demand', 'Iraq, because Iran did agree more than a year later', 'The UN, because its observers then took over the border', 'Nobody: the fighting stopped and the border stayed'],
           answer: 'Nobody: the fighting stopped and the border stayed',
           why: 'Neither surrendered and the border did not move. Accepting a resolution is not a loss or a win, and the observers only watched.',
         },
@@ -280,7 +280,7 @@ export default {
         {
           q: 'In an invented war two armies stop shooting and return to their old positions. Nobody surrenders and there is no treaty. Which ending is this?',
           hint: 'Nothing has been signed that settles the quarrel.',
-          options: ['A victory: whoever goes back home has won the war', 'An agreement: pulling back is already a deal on the quarrel', 'A surrender: stopping shooting is the same as giving up', 'A ceasefire: halted without the question being decided'],
+          options: ['A victory: whoever pulls back admits the other is right', 'An agreement: pulling back together settles the dispute too', 'A surrender: both armies give up the fight at the same time', 'A ceasefire: halted without the question being decided'],
           answer: 'A ceasefire: halted without the question being decided',
           why: 'The shooting stops, nobody loses and the quarrel itself is not settled. An agreement also puts on paper what happens to the dispute.',
         },

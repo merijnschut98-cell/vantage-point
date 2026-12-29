@@ -196,7 +196,7 @@ export default {
             'Volgens het Britse oorlogsmuseum, een museum van een van de twee staten, kwamen 907 mensen om: 649 Argentijnen, 255 Britten en 3 eilandbewoners.\n\nHet vechten stopte dus door een overwinning op het slagveld: één kant kon niet verder en gaf zich over.',
           ],
           why: ['Zo zie je wat een besluit van de Raad wel en niet doet. De eis lag er op dag twee, het vechten duurde nog ruim twee maanden.', 'Een overgave beslist wie er op dat moment de baas is op de grond. Wie er gelijk heeft, beslist zij niet.'],
-          simpler: ['Het is als een ruzie om een stuk grond: de een zet er een hek, de ander haalt het weg. Dan is er een winnaar, maar nog geen akkoord.', 'Bij een wedstrijd stopt het spel als de een opgeeft. Over de vraag van wie het veld is, zegt de uitslag niets.'],
+          simpler: ['Een besluit van de Raad zegt wat er moet gebeuren. Of het ook gebeurt, hangt af van wat de landen daarna doen.', 'Eén kant kon niet verder vechten en gaf zich over. Daarmee was het vechten klaar, maar het meningsverschil over de eilanden niet.'],
           ask: ['r1'],
         },
         {
@@ -207,7 +207,7 @@ export default {
             'Waarnemers van de VN, vaak blauwhelmen genoemd, zagen toe op het bestand en op het terugtrekken. In februari 1991 meldden zij dat beide legers weer achter de erkende grens stonden.\n\nGeen winnaar en geen verschoven grens: het vechten hield op met een bestand.',
           ],
           why: ['Een eis van de Raad werkt pas als de partijen haar aanvaarden. Tussen de eis en het bestand zat hier ruim een jaar.', 'Een bestand op papier is niet genoeg. Iemand moet ter plekke nagaan of de troepen echt weggaan.'],
-          simpler: ['Denk aan twee afdelingen die na een lange strijd om een ruimte elk weer in hun oude kamer gaan zitten, met iemand die controleert.', 'Het is als een oplevering: je gelooft niet zomaar op iemands woord dat het werk klaar is, je gaat zelf kijken.'],
+          simpler: ['De Raad eiste dat het vechten stopte en dat beide legers teruggingen. Dat gebeurde pas toen beide landen de eis hadden aanvaard.', 'Het is als een oplevering: je gelooft niet zomaar op iemands woord dat het werk klaar is, je gaat zelf kijken.'],
           ask: ['r2', 'c1', 'c2'],
         },
         {
@@ -218,7 +218,7 @@ export default {
             'Het eindigde aan de onderhandelingstafel. In Dayton kwam er op 21 november 1995 een akkoord, op 14 december in Parijs getekend door Bosnië en Herzegovina, Kroatië en Joegoslavië. De EU en vijf landen tekenden als getuigen.\n\nEen door de NAVO geleide troepenmacht kwam toezien, en er kwam een internationale Hoge Vertegenwoordiger voor het burgerlijke deel.',
           ],
           why: ['Bij een oorlog met drie kanten en buren erbij moet meer dan één regering tekenen, anders gaat een deel gewoon door.', 'Een handtekening dwingt niemand. Daarom horen er troepen en toezicht bij een akkoord als dit.'],
-          simpler: ['Als bij een verbouwing drie aannemers ruzie hebben en twee opdrachtgevers meebetalen, moet je met ze allemaal samen aan tafel.', 'Het is als een contract na bemiddeling met een toezichthouder erbij: de tekst op zichzelf houdt niemand aan de afspraak.'],
+          simpler: ['Er vochten drie groepen in één land, en buurlanden steunden twee van hen. Daarom waren er voor een einde meer handtekeningen nodig.', 'Het is als een contract na bemiddeling met een toezichthouder erbij: de tekst op zichzelf houdt niemand aan de afspraak.'],
           ask: ['r3'],
         },
         {
@@ -266,7 +266,7 @@ export default {
         {
           q: 'In 1988 ging er tussen Iran en Irak een bestand in, en beide legers moesten terug achter de erkende grens. Een collega vraagt wie er dus gewonnen heeft. Wat zeg je?',
           hint: 'Was er een overgave of een nieuwe grens?',
-          options: ['Iran, omdat het als eerste ja zei', 'Irak, omdat de eis van de Raad van een jaar eerder was', 'De VN, omdat haar waarnemers de grens gingen besturen', 'Niemand: het vechten stopte, de grens bleef liggen'],
+          options: ['Iran, omdat het zelf bepaalde wanneer het de eis aanvaardde', 'Irak, omdat Iran ruim een jaar later toch instemde', 'De VN, omdat haar waarnemers daarna de grens overnamen', 'Niemand: het vechten stopte, de grens bleef liggen'],
           answer: 'Niemand: het vechten stopte, de grens bleef liggen',
           why: 'Geen van beide gaf zich over en de grens verschoof niet. Een resolutie aanvaarden is geen verlies of winst, en de waarnemers hielden alleen toezicht.',
         },
@@ -280,7 +280,7 @@ export default {
         {
           q: 'In een verzonnen oorlog stoppen twee legers met schieten en gaan terug naar hun oude stellingen. Niemand geeft zich over en er is geen verdrag. Welk einde is dit?',
           hint: 'Er is niets getekend dat de ruzie regelt.',
-          options: ['Een overwinning: wie naar huis gaat, heeft gewonnen', 'Een akkoord: terugtrekken is al een afspraak over de ruzie', 'Een overgave: ophouden met schieten is hetzelfde als opgeven', 'Een bestand: stilgelegd zonder dat de vraag beslist is'],
+          options: ['Een overwinning: wie terugtrekt, geeft de ander gelijk', 'Een akkoord: samen terugtrekken regelt ook het geschil', 'Een overgave: beide legers geven het vechten tegelijk op', 'Een bestand: stilgelegd zonder dat de vraag beslist is'],
           answer: 'Een bestand: stilgelegd zonder dat de vraag beslist is',
           why: 'Het schieten stopt, niemand verliest en de ruzie zelf is niet geregeld. Bij een akkoord staat ook op papier wat er met het geschil gebeurt.',
         },
