@@ -2,7 +2,10 @@
 // light and dark, both languages; nothing wider than the screen; the core and the fronts fit without scrolling at
 // normal text; a tap turns, a swipe pages and never turns; back ends on the module page; it opens without a network;
 // no content policy message; no way to it from a practice test, and a test left for it starts anew.
-// Run: node e2e/sheet.mjs   (SHOTS=<dir> also writes pictures)
+// Run: node e2e/sheet.mjs: the short run of the deploy gate. Its layout checks take two phones and two fixed sheets, so a
+// new sheet does not make them longer; the gestures, the practice test and the run without a network are the full ones.
+//      FULL=1 node e2e/sheet.mjs: every size, theme and language on every sheet (over 8 minutes);
+//      FULL=1 SHOTS=<dir> also writes pictures.
 import { startServer } from './serve.mjs';
 import { createRequire } from 'node:module';
 import { execSync } from 'node:child_process';
@@ -14,7 +17,8 @@ const require = createRequire(import.meta.url);
 let playwright;
 try { playwright = require('playwright'); } catch { playwright = require(`${execSync('npm root -g').toString().trim()}/playwright`); }
 
-const SHOTS = process.env.SHOTS || null;
+const FULL = !!process.env.FULL;
+const SHOTS = (FULL && process.env.SHOTS) || null;
 if (SHOTS) fs.mkdirSync(SHOTS, { recursive: true });
 const CSP = /content[- ]security[- ]policy/i;
 const metaOf = (id) => MODULES.find((m) => m.id === id);
@@ -78,12 +82,18 @@ const next = async (page) => { await page.locator('.sheet-card.deck-top .reel-ne
 const tapCard = async (page) => { await page.locator('.sheet-card.deck-top .sheet-h').tap(); await wait(page, 1000); };
 const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}.png` }); };
 
+// The layout checks: [width, height, text scale, theme, language].
+const LAYOUTS = FULL
+  ? [[412, 915, 1], [360, 740, 1], [360, 740, 1.3], [360, 740, 2]].flatMap((size) => ['light', 'dark'].flatMap((scheme) => ['nl', 'en'].map((lang) => [...size, scheme, lang])))
+  : [[360, 740, 1, 'dark', 'nl'], [412, 915, 1, 'light', 'en']];
+const LAID_OUT = FULL ? SHEETS : ['eng.flow', 'pm.intake'];
+
 try {
-  for (const [width, height, k] of [[412, 915, 1], [360, 740, 1], [360, 740, 1.3], [360, 740, 2]]) for (const scheme of ['light', 'dark']) for (const lang of ['nl', 'en']) {
+  for (const [width, height, k, scheme, lang] of LAYOUTS) {
     const { ctx, page, seen } = await open({ width, height, scheme, lang });
     await scale(page, k);
     const pictures = (width === 412 && scheme === 'light' && lang === 'nl') || (width === 360 && k === 1 && scheme === 'dark' && lang === 'nl');
-    for (const id of SHEETS) {
+    for (const id of LAID_OUT) {
       const tag = `${id} ${width} ${k} ${scheme} ${lang}`;
       const name = `${id}-${width}-${scheme}`;
       await toModule(page, id);
