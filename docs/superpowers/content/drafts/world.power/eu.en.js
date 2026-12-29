@@ -263,7 +263,7 @@ export default {
           why: 'The Council of the EU is made up of ministers, put together differently per subject. The heads of government form the European Council, and that adopts no laws.',
         },
         {
-          q: 'After a summit in Brussels a site headlines: “EU leaders want more energy-efficient factories, new law applies already.” You doubt the second part. Why?',
+          q: 'After a summit in Brussels a website’s headline reads: “EU leaders want more energy-efficient factories, new law applies already.” You doubt the second part. Why?',
           hint: 'What can be agreed at such a summit, and what cannot?',
           options: ['The leaders set the direction there, and Parliament adopts that as a law', 'The leaders set the direction there, and countries turn it into law themselves', 'The leaders set the direction there, and they do not adopt a law', 'The leaders adopt the law there, and the countries still have to apply it'],
           answer: 'The leaders set the direction there, and they do not adopt a law',
@@ -333,7 +333,7 @@ export default {
       title: 'From Brussels to the factory floor',
       pre: [
         {
-          q: 'Take a guess: the EU directive NIS2 on cybersecurity had to be in national laws by 17 October 2024 at the latest. When did the Dutch law start?',
+          q: 'Take a guess: the EU directive NIS2 on cybersecurity had to be in national laws by 17 October 2024 at the latest. When did the Dutch law come into force?',
           hint: 'Countries do not always meet such a deadline.',
           options: ['17 October 2024', '1 January 2025', '15 August 2026', '20 January 2027'],
           answer: '15 August 2026',
@@ -418,18 +418,18 @@ export default {
           why: 'A regulation applies directly and in its entirety, so with the same text. A directive becomes a law of its own per country, even when both are on time. A proposal binds nobody yet.',
         },
         {
-          q: 'A client asks in 2026 from when an EU directive puts duties on his Dutch factory. The transposition deadline has passed. What is the best place to check that?',
+          q: 'A client asks in 2026 from when an EU directive puts duties on his Dutch factory. The Netherlands has since turned it into a national law. What is the best place to check the date?',
           kind: 'best',
           hint: 'Where is the date that counts for a company in the Netherlands?',
-          options: ['In the directive itself, at the final date for the countries', 'In the directive itself, at the date on which it entered into force', 'In the Dutch law that transposes it, at the start date', 'In the Dutch bill, at the date that the minister mentions'],
-          answer: 'In the Dutch law that transposes it, at the start date',
+          options: ['In the directive itself, at the final date for the countries', 'In the directive itself, at the date on which it entered into force', 'In the Dutch law that transposed it, at the start date', 'In the Dutch bill, at the date that the minister mentions'],
+          answer: 'In the Dutch law that transposed it, at the start date',
           close: 'In the directive itself, at the final date for the countries',
-          why: 'The duty for your client runs through the Dutch law, with its own start date. The directive gives the deadline for the country. If there is no Dutch law yet, the directive does tell you what is coming.',
+          why: 'The duty for your client runs through the Dutch law, with its own start date. The directive gives the deadline for the country. If there were no Dutch law yet, the directive would only tell you what is coming.',
         },
         {
           q: 'A machine builder will sell a new type of press in the Netherlands and France for the first time in March 2027. He asks whether each country has its own EU machine rules. What do you say?',
           hint: 'Which kind of rule applies to machines from January 2027?',
-          options: ['No, the Machinery Regulation is one text for both countries', 'Yes, both countries turn the Machinery Regulation into a law of their own', 'Yes, the Machinery Regulation is one text, but the countries pick requirements', 'No, the Machinery Directive of 2006 is one text for both countries'],
+          options: ['No, the Machinery Regulation is one text for both countries', 'Yes, both countries turn the Machinery Regulation into a law of their own', 'Yes, the Machinery Regulation is one text, but the countries pick their own requirements', 'No, the Machinery Directive of 2006 is one text for both countries'],
           answer: 'No, the Machinery Regulation is one text for both countries',
           why: 'From 20 January 2027 the regulation applies to new machines, directly and with the same text. A separate law per country belonged to the directive of 2006. That one covered machines placed on the market before that day.',
         },
@@ -452,19 +452,19 @@ export default {
         {
           q: 'A client puts a cutting on the table: “New EU rule for factories.” It gives no date, no text and not who decided what. You want to go and find the right text. Which question do you answer first?',
           hint: 'Which answer tells you which text to look in?',
-          options: ['Is it about the environment, safety or working conditions?', 'Does it apply now, next year or a few years from now?', 'Is it a proposal, a regulation or a directive?', 'Is it checked here by the inspectorate, the Commission or a certifier?'],
+          options: ['What will it roughly cost the factory?', 'Does it apply now, next year or a few years from now?', 'Is it a proposal, a regulation or a directive?', 'Is it checked here by the inspectorate, the Commission or a certifier?'],
           answer: 'Is it a proposal, a regulation or a directive?',
           why: 'That tells you where to look. A proposal binds nobody yet. A regulation you read yourself, and for a directive you look for the Dutch law. Only then do you ask about the date: you know which text it is in.',
         },
       ],
       practice: [
         {
-          q: 'A client with sites in several member states asks what can differ per country with a directive. Choose all the correct answers.',
+          q: 'A client with sites in several member states asks what can in practice differ per country with a directive. Choose all the correct answers.',
           kind: 'all',
           hint: 'What does the EU fix, and what does a country fill in itself?',
-          options: ['The date on which the national law starts', 'The supervisor who checks the companies', 'Extra requirements a country puts on top', 'The goal the directive sets', 'The transposition deadline in the directive'],
-          answers: ['The date on which the national law starts', 'The supervisor who checks the companies', 'Extra requirements a country puts on top'],
-          why: 'The goal and the deadline are in the directive and are the same for all countries. Start date, supervisor and any extra requirements follow from the national law.',
+          options: ['The date on which the national law takes effect', 'The supervisor who checks the companies', 'Extra requirements a country puts on top', 'The goal the directive sets', 'The transposition deadline in the directive'],
+          answers: ['The date on which the national law takes effect', 'The supervisor who checks the companies', 'Extra requirements a country puts on top'],
+          why: 'Goal and transposition deadline are the same for all countries. The directive often also says from when the rules apply, but not every country is on time. Supervisor and extra requirements follow from the national law.',
         },
         {
           q: 'A directive will soon affect your client too. Put the steps from the EU to the factory floor in order.',

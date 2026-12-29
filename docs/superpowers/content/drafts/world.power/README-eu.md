@@ -81,6 +81,8 @@ Ruiltest: lees als iemand die de EU te machtig vindt: zijn punt staat er (de Com
 | Subsidiariteit, art. 5 lid 3 | enlarge | https://europadecentraal.nl/praktijkvraag/wordt-er-bedoeld-subsidiariteit-en-evenredigheid-binnen-eu-wetgevingsproces/ |
 | Voorrang van Unierecht (arrest Costa/ENEL) | enlarge | https://europadecentraal.nl/onderwerp/europese-unie/decentrale-overheden/rechtstreekse-werking/ |
 
+- Richtlijn (EU) 2022/2555 (NIS2), artikel 41 lid 1: omzetten uiterlijk 17 oktober 2024, toepassen vanaf 18 oktober 2024. http://publications.europa.eu/resource/celex/32022L2555 (geopend 2026-12-29). Een richtlijn legt dus vaak ook de toepassingsdatum vast; in de praktijk verschilt hij doordat landen te laat zijn (`rules#c0`).
+
 ## Weggelaten of minder geclaimd
 
 - "Wat in één lidstaat verkocht mag worden, mag overal" (wederzijdse erkenning): geen pagina die opende.
