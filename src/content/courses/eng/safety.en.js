@@ -686,7 +686,7 @@ export default {
           id: 'steps',
           title: 'The order of lockout',
           teach: [
-            'The order: tell the people affected; stop the machine normally; isolate every source at its isolation point; lock it, each person with their own lock and tag. With many people, the isolation keys go into a group lockbox and every worker puts a personal lock on the box.\n\nThen release or block stored energy: bleed air and oil pressure, prop up raised parts. Then verify zero energy: try to start the machine, measure, read the gauges. Only then start work.',
+            'The order: tell the people affected; stop the machine normally; isolate every source at its isolation point; lock it, each person with their own lock and tag. With many people, the isolation keys go into a group lockbox and every worker puts a personal lock on the box.\n\nThen release or block stored energy: bleed air and oil pressure, prop up raised parts. Then verify zero energy: everyone clear of the machine, try to start it, measure, read the gauges. Then return the controls to off. Only then start work.',
           ],
           why: ['The order makes sure nothing can start while you work. Isolate and lock first, then remove the stored energy, and then prove with a measurement that everything is truly dead.'],
           simpler: ['Think of replacing a lamp in the living room. You tell the household, switch off the group in the meter cupboard and keep the cupboard key in your pocket. You try the switch, and then check the fitting with a voltage tester. Only when it shows dead do you touch it.'],
@@ -881,7 +881,7 @@ export default {
           title: 'Shadowing a cable repair',
           example: {
             kind: 'worked',
-            text: 'A consultant at a grid operator wants to time a cable repair at a substation, a small building where the medium-voltage grid is switched and transformed down. Before the day, she asks the planner who the WV for the job is and calls him: may she observe, and what does she need?\n\nOn the day, at the substation, the WV briefs the consultant: she stays outside the marked area, wears the helmet and arc-rated clothing he gives her, and touches nothing. The crew disconnects the cable, locks it, tests that it is dead and earths it (connects it to earth, so that if voltage comes back by mistake it flows to earth, not through a person) under a switching programme approved by the IV. She writes down times and asks her questions during the breaks, not while they are switching.',
+            text: 'A consultant at a grid operator wants to time a cable repair at a substation, a small building where the medium-voltage grid is switched and transformed down. Before the day, she asks the planner who the WV for the job is and calls him: may she observe, and what does she need?\n\nOn the day, at the substation, the WV briefs the consultant: she stays outside the marked area, wears the helmet and arc-rated clothing he gives her, and touches nothing. The crew disconnects the cable, locks it, tests that it is dead, and earths and short-circuits it (connects the conductors to each other and to earth, so that if voltage comes back by mistake it flows to earth, not through a person) under a switching programme approved by the IV. She writes down times and asks her questions during the breaks, not while they are switching.',
             split: 'On the day, at the substation, the WV briefs the consultant:',
           },
           ask: ['r5'],
@@ -1180,7 +1180,7 @@ export default {
           id: 'clothing',
           title: 'Clothing is the last line',
           teach: [
-            'Arc-rated clothing carries a rating in cal/cm², from fabric tests. It must be at least the calculated incident energy for the task; ordinary cotton or polyester can ignite or melt and make burns worse. Face shields and gloves are rated too.\n\nBut clothing is PPE, the bottom of the hierarchy. Above it: work dead under the five safety rules (isolate, lock out, test dead, earth, shield), switch remotely from outside the room, and use switchgear built to contain an internal arc.',
+            'Arc-rated clothing carries a rating in cal/cm², from fabric tests. It must be at least the calculated incident energy for the task; ordinary cotton or polyester can ignite or melt and make burns worse. Face shields and gloves are rated too.\n\nBut clothing is PPE, the bottom of the hierarchy. Above it: work dead under the five safety rules (isolate, lock out, test dead, earth and short-circuit, shield), switch remotely from outside the room, and use switchgear built to contain an internal arc.',
           ],
           why: ['Clothing absorbs energy at the person, but the arc stays just as violent. Measures that remove the hazard or prevent the arc work for everybody, also for people who wear no suit.'],
           simpler: ['Think of a helmet below a rock face where small stones break off. The helmet catches a stone, but the rockfall goes on. Better is to secure the face with a net. The helmet is what is left when that is not possible.'],
@@ -1526,7 +1526,7 @@ export default {
           id: 'stoptime',
           title: 'Stopping time and safety distance',
           teach: [
-            'Where a safety device must stop the machine in time, its position follows from the safety distance in ISO 13855, S = K × T + C, where S is the distance, K the approach speed of a hand, T the total stopping time and C an allowance. The point for an assessment: T, the total stopping time, is not fixed.\n\nBrakes wear, loads and speeds change. For a hand moving at the standard’s 2,000 mm/s, every extra 0.1 s of stopping time needs another 200 mm of distance.',
+            'Where a safety device must stop the machine in time, its position follows from the safety distance in ISO 13855, S = K × T + C (2010 edition; the newer one splits C up further), where S is the distance, K the approach speed of a hand, T the total stopping time and C an allowance. The point for an assessment: T, the total stopping time, is not fixed.\n\nBrakes wear, loads and speeds change. For a hand moving at the standard’s 2,000 mm/s, every extra 0.1 s of stopping time needs another 200 mm of distance.',
           ],
           why: ['A brake brakes less well over time, so the same machine later needs more distance to stop. A curtain placed on a catalogue figure then protects on paper, not in practice.'],
           simpler: ['Think of a sled on a snowy slope. On fresh snow you stop quickly, but if the track gets slicker, you slide further. The distance that was enough last week does not hold today.'],
@@ -1644,7 +1644,7 @@ export default {
         },
         {
           term: 'Safety distance',
-          def: 'The minimum distance between a protective device and the danger point, from ISO 13855: S = K × T + C.',
+          def: 'The minimum distance between a protective device and the danger point, from ISO 13855 (2010 edition): S = K × T + C.',
         },
       ],
     },
@@ -1847,7 +1847,7 @@ export default {
           id: 'substantial',
           title: 'Substantial modification',
           teach: [
-            'The Regulation defines a substantial modification: a change, physical or digital, that the maker did not foresee, that creates a new hazard or increases a risk, and that needs new protective measures. Whoever makes it is treated as the manufacturer of the modified machine, with the full duties: risk assessment, technical file, declaration and CE marking.\n\nRaising a robot’s speed, adding a function to a press or rewriting safety software can qualify; replacing a part like for like usually does not.',
+            'The Regulation defines a substantial modification: a change, physical or digital, that the maker did not foresee, that creates a new hazard or increases a risk, and that therefore needs guards or protective devices that change the safety control system, or extra measures for stability or strength. Whoever makes it is treated as the manufacturer of the modified machine, with the full duties: risk assessment, technical file, declaration and CE marking.\n\nRaising a robot’s speed, adding a function to a press or rewriting safety software can qualify; replacing a part like for like usually does not.',
           ],
           why: ['Whoever changes a machine in a way the maker did not foresee brings in new hazards the maker never assessed. So the one who does it takes over the maker’s duties for the changed part.'],
           simpler: ['Think of somebody who converts a kitchen cabinet into a step to climb on. The carpenter who made the cabinet never thought of climbing. Whoever turns the cabinet into that now has to make sure it is safe.'],
@@ -1970,7 +1970,7 @@ export default {
         },
         {
           term: 'Substantial modification',
-          def: 'A change to a machine, physical or digital, not foreseen by the maker, that creates a new hazard or raises a risk and needs new protective measures; whoever makes it becomes the manufacturer.',
+          def: 'A change to a machine, physical or digital, not foreseen by the maker, that creates a new hazard or raises a risk, so that the safety control system must change for new protective devices, or extra measures for stability or strength are needed; whoever makes it becomes the manufacturer.',
         },
         {
           term: 'Assembly of machinery',

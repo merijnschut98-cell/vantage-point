@@ -55,7 +55,7 @@ export default {
           teach: [
             'Veel Nederlandse bedrijven scoren risico’s met de methode van Fine en Kinney: risicoscore = waarschijnlijkheid × blootstelling (hoe vaak mensen bij het gevaar zijn) × effect (hoe erg de schade zou zijn), elk uit een vaste tabel. In veel tabellen valt alles boven ongeveer 400 in de hoogste klasse: “overweeg het werk te stoppen”; veel bedrijven gebruiken eigen klassen.\n\nDeskundigen discussiëren over die scores. Ze lijken exact, maar twee mensen scoren dezelfde taak vaak ver uit elkaar. Gebruik ze om te rangschikken, nooit als bewijs dat iets veilig is.',
           ],
-          why: ['Een score telt waarschijnlijkheid, blootstelling en effect samen tot één getal, zodat risico’s naast elkaar gelegd kunnen worden. De tabelwaarden zijn door mensen gekozen, dus de uitkomst is een mening in cijfers.'],
+          why: ['Een score vermenigvuldigt waarschijnlijkheid, blootstelling en effect tot één getal, zodat risico’s naast elkaar gelegd kunnen worden. De tabelwaarden zijn door mensen gekozen, dus de uitkomst is een mening in cijfers.'],
           simpler: ['Denk aan de spoedeisende hulp. Daar kijkt een verpleegkundige snel hoe ernstig en hoe dringend elke patiënt is en zet iedereen op volgorde. Die volgorde zegt wie vooraan staat, niet wie gezond is. Een risicoscore doet hetzelfde met risico’s.'],
           model: { id: 'eng.safety.risk.ranking', after: 0 },
           ask: ['r3', 'c1'],
@@ -686,7 +686,7 @@ export default {
           id: 'steps',
           title: 'De volgorde van vergrendelen',
           teach: [
-            'De volgorde: laat de betrokkenen weten wat je gaat doen; stop de machine normaal; scheid elke bron op zijn scheidingspunt; vergrendel, iedereen met zijn eigen slot en label. Met veel mensen gaan de sleutels in een groepsslotkast en hangt elke werker een persoonlijk slot op de kast.\n\nOntlaad of blokkeer dan de opgeslagen energie: lucht- en oliedruk aflaten, opgeheven delen ondersteunen. Controleer daarna of alles energieloos is: proberen te starten, meten, manometers aflezen. Pas dan begin je.',
+            'De volgorde: laat de betrokkenen weten wat je gaat doen; stop de machine normaal; scheid elke bron op zijn scheidingspunt; vergrendel, iedereen met zijn eigen slot en label. Met veel mensen gaan de sleutels in een groepsslotkast en hangt elke werker een persoonlijk slot op de kast.\n\nOntlaad of blokkeer dan de opgeslagen energie: lucht- en oliedruk aflaten, opgeheven delen ondersteunen. Controleer daarna of alles energieloos is: iedereen weg van de machine, proberen te starten, meten, manometers aflezen. Zet de bediening daarna terug op uit. Pas dan begin je.',
           ],
           why: ['De volgorde zorgt dat niets kan starten terwijl je werkt. Eerst scheiden en vergrendelen, dan de opgeslagen energie weghalen, en dan met een meting bewijzen dat alles echt dood is.'],
           simpler: ['Denk aan een lamp vervangen in de huiskamer. Je zegt het aan het huishouden, zet de groep in de meterkast uit en houdt de sleutel van de kast zelf in je zak. Je test de schakelaar en controleert de fitting met een spanningszoeker. Pas als die spanningsloos aangeeft, pak je hem aan.'],
@@ -889,7 +889,7 @@ export default {
           title: 'Meelopen bij een kabelreparatie',
           example: {
             kind: 'worked',
-            text: 'Een consultant bij een netbeheerder wil de tijd opnemen van een kabelreparatie bij een netstation, een klein gebouwtje waar het middenspanningsnet wordt geschakeld en omlaag getransformeerd. Een dag van tevoren vraagt ze de planner wie de WV van de klus is en belt ze hem: mag ze meekijken, en wat heeft ze nodig?\n\nOp de dag zelf, bij het netstation, geeft de WV de consultant haar instructie: ze blijft buiten het afgezette gebied, draagt de helm en de vlamboogwerende kleding die hij haar geeft, en komt nergens aan. De ploeg schakelt de kabel vrij, vergrendelt hem, meet dat hij spanningsloos is en aardt hem (verbindt hem met aarde, zodat spanning die per ongeluk terugkomt naar de aarde wegvloeit en niet door iemand heen) volgens een schakelprogramma dat de IV heeft goedgekeurd. Zij noteert tijden en stelt haar vragen in de pauzes, niet tijdens het schakelen.',
+            text: 'Een consultant bij een netbeheerder wil de tijd opnemen van een kabelreparatie bij een netstation, een klein gebouwtje waar het middenspanningsnet wordt geschakeld en omlaag getransformeerd. Een dag van tevoren vraagt ze de planner wie de WV van de klus is en belt ze hem: mag ze meekijken, en wat heeft ze nodig?\n\nOp de dag zelf, bij het netstation, geeft de WV de consultant haar instructie: ze blijft buiten het afgezette gebied, draagt de helm en de vlamboogwerende kleding die hij haar geeft, en komt nergens aan. De ploeg schakelt de kabel vrij, vergrendelt hem, meet dat hij spanningsloos is en aardt hem en sluit hem kort (verbindt de aders met elkaar en met aarde, zodat spanning die per ongeluk terugkomt naar de aarde wegvloeit en niet door iemand heen) volgens een schakelprogramma dat de IV heeft goedgekeurd. Zij noteert tijden en stelt haar vragen in de pauzes, niet tijdens het schakelen.',
             split: 'Op de dag zelf, bij het netstation, geeft de WV de consultant haar instructie:',
           },
           ask: ['r5'],
@@ -1193,7 +1193,7 @@ export default {
           id: 'clothing',
           title: 'Kleding is de laatste lijn',
           teach: [
-            'Vlamboogwerende kleding (arc-rated clothing) heeft een waarde in cal/cm², uit stoftesten. Die moet minstens de berekende invallende energie voor de taak zijn; gewoon katoen of polyester kan vlam vatten of smelten en brandwonden erger maken. Gelaatsschermen en handschoenen hebben ook een waarde.\n\nMaar kleding is PBM, de onderkant van de strategie. Daarboven: spanningsloos werken volgens de vijf veiligheidsregels (vrijschakelen, vergrendelen, meten, aarden, afschermen), op afstand schakelen van buiten de ruimte, en installaties die een interne vlamboog binnen houden.',
+            'Vlamboogwerende kleding (arc-rated clothing) heeft een waarde in cal/cm², uit stoftesten. Die moet minstens de berekende invallende energie voor de taak zijn; gewoon katoen of polyester kan vlam vatten of smelten en brandwonden erger maken. Gelaatsschermen en handschoenen hebben ook een waarde.\n\nMaar kleding is PBM, de onderkant van de strategie. Daarboven: spanningsloos werken volgens de vijf veiligheidsregels (vrijschakelen, vergrendelen, meten, aarden en kortsluiten, afschermen), op afstand schakelen van buiten de ruimte, en installaties die een interne vlamboog binnen houden.',
           ],
           why: ['Kleding vangt energie op bij de persoon, maar de boog blijft even heftig. Maatregelen die het gevaar wegnemen of de boog voorkomen werken voor iedereen, ook voor wie geen pak draagt.'],
           simpler: ['Denk aan een helm bij een rotswand waar steentjes afbreken. De helm vangt een steen op, maar het steenvallen gaat door. Beter is de wand vastzetten met een net. De helm is wat overblijft als dat niet kan.'],
@@ -1539,7 +1539,7 @@ export default {
           id: 'stoptime',
           title: 'Stoptijd en veiligheidsafstand',
           teach: [
-            'Waar een beveiliging de machine op tijd moet stoppen, volgt haar plek uit de veiligheidsafstand van ISO 13855, S = K × T + C, waarin S de afstand is, K de naderingssnelheid van een hand, T de totale stoptijd en C een toeslag. Het punt voor een beoordeling: T, de totale stoptijd (stopping time), ligt niet vast.\n\nRemmen slijten, lasten en snelheden veranderen. Voor een hand die met de 2.000 mm/s uit de norm beweegt, vraagt elke 0,1 s extra stoptijd 200 mm meer afstand.',
+            'Waar een beveiliging de machine op tijd moet stoppen, volgt haar plek uit de veiligheidsafstand van ISO 13855, S = K × T + C (uitgave 2010; de nieuwere splitst C verder op), waarin S de afstand is, K de naderingssnelheid van een hand, T de totale stoptijd en C een toeslag. Het punt voor een beoordeling: T, de totale stoptijd (stopping time), ligt niet vast.\n\nRemmen slijten, lasten en snelheden veranderen. Voor een hand die met de 2.000 mm/s uit de norm beweegt, vraagt elke 0,1 s extra stoptijd 200 mm meer afstand.',
           ],
           why: ['Een rem remt met de tijd minder goed, dus dezelfde machine heeft later meer afstand nodig om te stoppen. Een scherm op een catalogusgetal beschermt dan op papier, niet in de praktijk.'],
           simpler: ['Denk aan een slee op een besneeuwde helling. Op verse sneeuw stop je snel, maar wordt de baan gladder, dan schuif je verder door. De afstand die vorige week genoeg was, geldt vandaag niet meer.'],
@@ -1657,7 +1657,7 @@ export default {
         },
         {
           term: 'Veiligheidsafstand',
-          def: 'De minimale afstand tussen een beveiliging en het gevaarlijke punt, volgens ISO 13855: S = K × T + C.',
+          def: 'De minimale afstand tussen een beveiliging en het gevaarlijke punt, volgens ISO 13855 (uitgave 2010): S = K × T + C.',
         },
       ],
     },
@@ -1860,7 +1860,7 @@ export default {
           id: 'substantial',
           title: 'Substantiële wijziging',
           teach: [
-            'De verordening definieert een substantiële wijziging (substantial modification): een wijziging, fysiek of digitaal, die de maker niet voorzag, die een nieuw gevaar geeft of een risico vergroot, en die nieuwe beschermende maatregelen vraagt. Wie hem uitvoert, geldt als fabrikant van de gewijzigde machine, met alle plichten: risicobeoordeling, technisch dossier, verklaring en CE-markering.\n\nDe snelheid van een robot verhogen, een functie aan een pers toevoegen of veiligheidssoftware herschrijven kan eronder vallen; een onderdeel één op één vervangen meestal niet.',
+            'De verordening definieert een substantiële wijziging (substantial modification): een wijziging, fysiek of digitaal, die de maker niet voorzag, die een nieuw gevaar geeft of een risico vergroot, en die daarom vraagt om afschermingen of beveiligingen waarvoor de veiligheidsbesturing moet veranderen, of om extra maatregelen voor stabiliteit of sterkte. Wie hem uitvoert, geldt als fabrikant van de gewijzigde machine, met alle plichten: risicobeoordeling, technisch dossier, verklaring en CE-markering.\n\nDe snelheid van een robot verhogen, een functie aan een pers toevoegen of veiligheidssoftware herschrijven kan eronder vallen; een onderdeel één op één vervangen meestal niet.',
           ],
           why: ['Wie een machine verandert op een manier die de maker niet voorzag, brengt nieuwe gevaren in die de maker nooit heeft beoordeeld. Daarom neemt de uitvoerder de plichten van de maker over voor het gewijzigde deel.'],
           simpler: ['Denk aan iemand die een keukenkastje ombouwt tot trapje om op te klimmen. De timmerman die het kastje maakte, dacht niet aan klimmen. Wie het kastje zo omvormt, moet nu zelf zorgen dat het veilig is.'],
@@ -1988,7 +1988,7 @@ export default {
         },
         {
           term: 'Substantiële wijziging',
-          def: 'Een wijziging aan een machine, fysiek of digitaal, die de maker niet voorzag, die een nieuw gevaar geeft of een risico vergroot en nieuwe beschermende maatregelen vraagt; wie hem uitvoert, wordt fabrikant.',
+          def: 'Een wijziging aan een machine, fysiek of digitaal, die de maker niet voorzag, die een nieuw gevaar geeft of een risico vergroot, zodat de veiligheidsbesturing moet veranderen voor nieuwe beveiligingen, of extra maatregelen voor stabiliteit of sterkte nodig zijn; wie hem uitvoert, wordt fabrikant.',
         },
         {
           term: 'Samenstel van machines',
