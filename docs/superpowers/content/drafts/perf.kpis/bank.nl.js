@@ -145,7 +145,7 @@ export default {
         'Een apart maandoverleg over schade, los van het snelheidsbord',
       ],
       answer: 'Wat een slechte schadescore doet met het oordeel over de week',
-      why: 'Zonder afspraak over rood bij de bewaker wint het duwcijfer zodra het druk is. Een groene snelheid met rode schade telt niet als groen. Een gemiddelde verbergt de schade juist, en een hoger doel of apart overleg laat de groene melding staan.',
+      why: 'Het cijfer waarop je stuurt heet het duwcijfer, het cijfer dat de schade laat zien de bewaker. Zonder afspraak over rood bij de bewaker wint het duwcijfer zodra het druk is. Een groene snelheid met rode schade telt niet als groen. Een gemiddelde verbergt de schade juist, en een hoger doel of apart overleg laat de groene melding staan.',
     },
     {
       id: 'b16',
@@ -163,7 +163,7 @@ export default {
         'Niet toevoegen: je gaat er geen besluit beter van nemen',
       ],
       answer: 'Niet toevoegen: je gaat er geen besluit beter van nemen',
-      why: 'Een bewaker is er om te laten zien wat het duwcijfer wegduwt. Schade aan pakketten zie je al. Een cijfer zonder welk geen besluit slechter wordt, kan weg, dus dat voeg je niet toe. Een vaste grens van twee bewakers bestaat niet: het gaat erom of een cijfer iets nieuws laat zien.',
+      why: 'Een bewaker is een tweede cijfer dat laat zien wat er misgaat als je alleen op het eerste stuurt. Schade aan pakketten zie je al. Een cijfer zonder welk geen besluit slechter wordt, kan weg, dus dat voeg je niet toe. Een vaste grens van twee bewakers bestaat niet: het gaat erom of een cijfer iets nieuws laat zien.',
     },
     {
       id: 'b17',

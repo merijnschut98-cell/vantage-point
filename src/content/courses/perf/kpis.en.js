@@ -3473,13 +3473,13 @@ export default {
      "options": [
       "The decision the number serves",
       "The chart of the past year",
-      "The trigger",
+      "The trigger: the level at which you step in",
       "The list of people who read the number",
       "Whether higher or lower is better"
      ],
      "answers": [
       "The decision the number serves",
-      "The trigger",
+      "The trigger: the level at which you step in",
       "Whether higher or lower is better"
      ],
      "why": "Without decision, trigger and direction nobody knows what the number is for, when to step in and which way is good. A chart and a list of readers are not fields of the card."

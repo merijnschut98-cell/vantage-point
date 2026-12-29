@@ -416,8 +416,8 @@ export default {
         {
           q: 'A KPI card records how a number works. The card for “maintenance on time” gives name, formula, what counts, source, frequency, owner and target. What is still missing? Choose all that apply.',
           kind: 'all',
-          options: ['The decision the number serves', 'The chart of the past year', 'The trigger', 'The list of people who read the number', 'Whether higher or lower is better'],
-          answers: ['The decision the number serves', 'The trigger', 'Whether higher or lower is better'],
+          options: ['The decision the number serves', 'The chart of the past year', 'The trigger: the level at which you step in', 'The list of people who read the number', 'Whether higher or lower is better'],
+          answers: ['The decision the number serves', 'The trigger: the level at which you step in', 'Whether higher or lower is better'],
           why: 'Without decision, trigger and direction nobody knows what the number is for, when to step in and which way is good. A chart and a list of readers are not fields of the card.',
         },
         {

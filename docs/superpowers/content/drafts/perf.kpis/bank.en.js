@@ -145,7 +145,7 @@ export default {
         'A separate monthly meeting on damage, apart from the speed board',
       ],
       answer: 'What a bad damage score does to the verdict on the week',
-      why: 'Without an agreement on red for the guard, the push number wins as soon as it gets busy. Green speed with red damage does not count as green. An average hides the damage, and a higher target or a separate meeting leaves the green report standing.',
+      why: 'The number you steer on is the push number, the one that shows the damage is the guard. Without an agreement on red for the guard, the push number wins as soon as it gets busy. Green speed with red damage does not count as green. An average hides the damage, and a higher target or a separate meeting leaves the green report standing.',
     },
     {
       id: 'b16',
@@ -163,7 +163,7 @@ export default {
         'Do not add it: it will not make any decision a better one',
       ],
       answer: 'Do not add it: it will not make any decision a better one',
-      why: 'A guard is there to show what the push number pushes aside. Damage to parcels is already visible. A number without which no decision gets worse can go, so you do not add it. There is no fixed limit of two guards: what counts is whether a number shows something new.',
+      why: 'A guard is a second number that shows what goes wrong if you steer only on the first. Damage to parcels is already visible. A number without which no decision gets worse can go, so you do not add it. There is no fixed limit of two guards: what counts is whether a number shows something new.',
     },
     {
       id: 'b17',
