@@ -168,7 +168,7 @@ So I did not find an honest outside range for Dutch at all, and none for a one-m
 - **Which of those are "clear".** The coach gave clarity 4 or 5; without a coach score, his own rating was 4 or 5.
 - **The lines.** The 20th and the 80th percentile of the words per minute in those clear rounds: the middle 60 percent. At least 20 words per minute apart, so the band is never a hair.
 - **Until he has 6 clear rounds:** the same two percentiles over all his counted rounds, and the key under the bar says "je gewone tempo" instead of "je duidelijkste rondes". **With fewer than 8 counted rounds: no lines.** The bar shows his value and one sentence: "Nog 5 rondes, dan staan hier je twee lijnen."
-- **His own usual pace:** the median of his last 20 counted rounds, drawn as a small open circle under the bar.
+- **His own usual pace:** the median of his last 20 counted rounds, drawn as a small open circle on the bar.
 
 Why this is better than a borrowed range, and not only the thing we can defend:
 
@@ -186,14 +186,15 @@ If Merijn still wants a fixed outside range, it is a choice for him (question 1 
 ### 4.3 How the bar looks (screen 5)
 
 - A track from 60 to 240 words per minute, the same for every round, so a value sits in the same place every time. A value outside it sits at the end, with its number.
-- **Two upright lines** through the track, each with its number under it (118, 150), and a light wash between them.
+- **Two upright lines** through the track, each with its number under it (118, 150), and the stretch between them filled a shade darker.
 - **This round:** a filled pointer above the track with the number on it (142). The number also stands large at the top right.
-- **His usual pace:** a small open circle under the track.
+- **His usual pace:** a small open circle on the track.
+- The track and the empty blocks have a hairline outline, so they stay visible on the dark card (in the first drawing they vanished there).
 - "langzamer" at the left end, "sneller" at the right.
 - **One sentence** that says it in words: "Binnen je twee lijnen. Iets sneller dan je gewone tempo (128)." / "Boven je twee lijnen." / "Onder je twee lijnen."
 - **A key** in one line: pointer = deze ronde, two lines = het tempo van je duidelijkste rondes, circle = je gewone tempo.
 
-Readable without colour: the three marks differ in shape and place (pointer above, lines through, circle below), each has its number, and the sentence carries the verdict. Nothing turns red or green. For a screen reader the bar is one image with that sentence and the numbers as its label.
+Readable without colour: the three marks differ in shape and place (pointer above, lines through, circle on the track), each has its number, and the sentence carries the verdict. Nothing turns red or green. For a screen reader the bar is one image with that sentence and the numbers as its label.
 
 ### 4.4 The sentence in `speak.voice`
 
