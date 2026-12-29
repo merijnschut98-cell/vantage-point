@@ -113,6 +113,12 @@ Basis: Tweede Kamer, kabinet, regering, coalitie, oppositie, kiesdeler. Werkkenn
 3. Scene - world.power.cabinet. Landscape 3:2. A long table late at night turning to first light at the window, empty chairs pushed back, stacks of paper and cold coffee cups. Opaque gouache on warm paper, a muted palette of deep blue, brown and pale gold. No people, no flags, no legible text, no signature, no frame.
 4. Scene - world.power.polder. Landscape 3:2. A flat green polder with a straight ditch and a small wooden footbridge where three paths meet, a windmill far away under a wide sky. Opaque gouache on warm paper, a muted palette of green, grey and soft blue. No people, no flags, no legible text, no signature, no frame.
 
+## Na de koude lezing (29 december 2026)
+
+De vragen die de lezer met S merkte en de opties die hij op formulering raadde zijn herschreven (nl en en). Nog niet opnieuw koud gelezen of geraden.
+
+Nieuw feit in `cabinet#r2` (“bij veel subsidies krijg je niets als je vóór je aanvraag bestelt”), geopend op 29 december 2026: RVO, Handleiding VEKI, https://www.rvo.nl/sites/default/files/2026-04/Handleiding%20VEKI.pdf, en Handleiding DEI+ 2026, https://www.rvo.nl/sites/default/files/2026-06/Handleiding%20DEI+.pdf (niet starten vóór de aanvraag; het geven van een opdracht geldt als starten). Niet elke regeling werkt zo, daarom “bij veel”.
+
 ## Controles
 
 validateModule (eigen index met alleen dit onderwerp): alleen "needs 2–8 topics" (verwacht; de module-intro wordt met de andere onderwerpen geschreven). checkOpeners: geen meldingen. selectAllOrderFindings: geen. lintModule (nl en en): alleen "offtopic"-meldingen. Kaartlengtes, vraaglengtes (max 45 woorden), uitleg (max 60 woorden) en sleutellengtes: geen meldingen. Na de review opnieuw gedaan, met hetzelfde resultaat. Nog niet: koude lezing, en raden op opties door een verse lezer.
