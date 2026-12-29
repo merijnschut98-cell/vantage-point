@@ -52,7 +52,7 @@ test('depth: home 0, subject 1, module 2, trail 3, card stack 4, a lesson’s dr
   assert.equal(depthOf(w.app, w.root, w.doc), 0);
   w.app.subject = 'eng';
   assert.equal(depthOf(w.app, w.root, w.doc), 1);
-  for (const [s, n] of [['module', 2], ['lesson', 3], ['glossary', 2], ['test', 3], ['settings', 1], ['welcome', 0]]) {
+  for (const [s, n] of [['module', 2], ['lesson', 3], ['glossary', 2], ['sheet', 3], ['test', 3], ['settings', 1], ['welcome', 0]]) {
     w.root.dataset.screen = s;
     assert.equal(depthOf(w.app, w.root, w.doc), n, s);
   }

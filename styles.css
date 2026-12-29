@@ -1808,6 +1808,42 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 .module-screen .seal-none { stroke: var(--mark-off); }
 .module-head { display: flex; align-items: flex-start; gap: 4px; }
 .module-head .lesson-back { flex: none; margin-left: -12px; }
+/* The cheat sheet (design 2026-12-24): one quiet line under the module's title, and its stack of cards. */
+.sheet-door { display: inline-flex; align-items: center; gap: 4px; min-height: 44px; margin: -4px 0 -12px; padding: 0 8px 0 0; border: 0; background: none; cursor: pointer; font: inherit; font-size: var(--text-sm); color: var(--muted); }
+.sheet-door .ico { width: 16px; height: 16px; }
+.sheet-head { display: flex; align-items: center; gap: 4px; margin: 0 -4px 0 -12px; padding-top: env(safe-area-inset-top); }
+.sheet-names { flex: 1; min-width: 0; margin: 0; display: flex; flex-direction: column; line-height: 1.25; overflow-wrap: anywhere; }
+.sheet-kind { font-family: var(--font-body); font-weight: 400; font-size: var(--text-xs); color: var(--muted); }
+.sheet-module { font-family: var(--font-display); font-weight: 500; font-size: var(--text-base); color: var(--heading); }
+.sheet-count { margin: 0 4px 0 0; font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.screen.sheet-screen.room { padding-top: 8px; gap: 0; }
+.sheet-screen .sheet-card p, .sheet-screen .sheet-card dl, .sheet-screen .sheet-card dd, .sheet-screen .sheet-card h2 { margin: 0; }
+.sheet-face { gap: 0; }
+.sheet-top { display: flex; align-items: flex-start; gap: 4px; margin: -4px -12px 0 0; }
+.sheet-h { flex: 1; min-width: 0; padding-top: 8px; font-family: var(--font-display); font-weight: 500; font-size: var(--text-lg); line-height: 1.25; color: var(--heading); }
+.sheet-h:focus:not(:focus-visible) { outline: none; }
+.sheet-h-core { flex: none; padding-top: 0; font-size: var(--text-md); }
+.sheet-turn { display: inline-flex; align-items: center; justify-content: center; flex: none; width: 44px; height: 44px; border: 0; background: none; padding: 0; color: var(--muted); cursor: pointer; border-radius: var(--radius-sm); }
+.sheet-turn .ico { width: 18px; height: 18px; }
+.sheet-screen .sheet-lab { display: block; margin-top: 16px; font-size: var(--text-sm); line-height: 1.4; color: var(--muted); }
+.sheet-screen .sheet-lab-warn { margin-top: 8px; font-weight: 600; color: var(--ok-text); }
+.sheet-rule, .sheet-ask, .sheet-num { font-size: var(--text-md); line-height: 1.45; }
+.sheet-screen .sheet-lead { margin-top: 12px; font-weight: 600; }
+.sheet-screen .sheet-ask, .sheet-screen .sheet-num { margin-top: 4px; }
+/* a rule of the core card is a way to its topic's card: tappable text, no button to see */
+.sheet-lines { display: flex; flex-direction: column; }
+.sheet-line { display: flex; flex-direction: column; align-items: flex-start; min-height: 44px; padding: 0 0 4px; border: 0; background: none; text-align: left; font: inherit; color: inherit; cursor: pointer; border-radius: var(--radius-sm); }
+.sheet-screen .sheet-line .sheet-lab { margin-top: 8px; }
+.sheet-line .sheet-rule { font-size: var(--text-base); line-height: 1.4; }
+.sheet-closed { color: var(--muted); }
+.sheet-terms > div { padding: 8px 0; border-top: 1px solid var(--hairline); }
+.sheet-terms > div:first-child { border-top: 0; padding-top: 4px; }
+.sheet-terms dt { font-weight: 600; font-size: var(--text-base); }
+.sheet-en { font-weight: 400; font-size: var(--text-sm); color: var(--muted); }
+.sheet-terms dd { font-size: var(--text-base); line-height: 1.45; }
+.sheet-screen .sheet-locked { margin-top: 20px; font-size: var(--text-base); line-height: 1.45; color: var(--muted); }
+.sheet-tolesson { display: inline-flex; align-items: center; gap: 4px; align-self: flex-start; min-height: 44px; padding: 0; border: 0; background: none; cursor: pointer; font: inherit; color: var(--accent-dark); }
+.sheet-tolesson .ico { width: 16px; height: 16px; }
 .module-names { flex: 1; min-width: 0; min-height: 44px; display: flex; flex-direction: column; justify-content: center; }
 .module-done { flex: none; margin: 0; min-height: 44px; display: flex; align-items: center; font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .module-side, .module-book { display: flex; flex-direction: column; min-width: 0; }
