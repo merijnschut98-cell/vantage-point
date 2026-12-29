@@ -3380,8 +3380,8 @@ export default {
      "id": "card",
      "title": "The card, field by field",
      "teach": [
-      "An operational definition fixes what counts, how, when and from which source, so that two people get the same number. You put it on a KPI card: one page per KPI.\n\nThe fields: name and decision (what you decide with the number), formula, what is included and excluded, source, frequency, owner, target and action limit, and direction: is higher or lower better?",
-      "A rule of thumb from practice: if you can’t fill in the card, the number isn’t ready for the board. The target is where you want to get to. The action limit is the level at which you stop and look for a cause.\n\nThe test: “If I give this card to two people, do they get the same number from the same week?”"
+      "An operational definition fixes what counts, how, when and from which source, so that two people get the same number. You put it on a KPI card: one page per KPI.\n\nThe fields: name and decision (what you decide with the number), formula, what is included and excluded, source, frequency, owner, target and action line, and direction: is higher or lower better?",
+      "A rule of thumb from practice: if you can’t fill in the card, the number isn’t ready for the board. The target is where you want to get to. The action line is the level at which you stop and look for a cause.\n\nThe test: “If I give this card to two people, do they get the same number from the same week?”"
      ],
      "why": [
       "One page forces you to write down every choice that would otherwise stay in someone’s head or in a query.",
@@ -3393,7 +3393,7 @@ export default {
      ],
      "example": {
       "kind": "worked",
-      "text": "A parts manufacturer reports 96% on-time delivery, but customers complain about late orders. You read the query behind the number, the instruction the system uses to work it out. Order lines are measured against the last re-promised date, so the date after the delay. And they count as on time as soon as the first part has shipped. With sales and planning you fill in the KPI card for on-time delivery. Each field shows what was filled in.\n\nName and decision: on-time delivery: must planning step in?\nFormula: order lines complete and on time, divided by all order lines that were due\nIncluded: customer order lines, against the first confirmed date\nExcluded: internal orders\nSource: the ERP system\nFrequency: every week\nOwner: the planning lead\nTarget and action limit: target 92%; below 85% we look for the cause\nDirection: higher is better\n\nRecompute last quarter this way and the number will probably come out much lower. That is the honest starting point.",
+      "text": "A parts manufacturer reports 96% on-time delivery, but customers complain about late orders. You read the query behind the number, the instruction the system uses to work it out. Order lines are measured against the last re-promised date, so the date after the delay. And they count as on time as soon as the first part has shipped. With sales and planning you fill in the KPI card for on-time delivery. Each field shows what was filled in.\n\nName and decision: on-time delivery: must planning step in?\nFormula: order lines complete and on time, divided by all order lines that were due\nIncluded: customer order lines, against the first confirmed date\nExcluded: internal orders\nSource: the ERP system\nFrequency: every week\nOwner: the planning lead\nTarget and action line: target 92%; below 85% we look for the cause\nDirection: higher is better\n\nRecompute last quarter this way and the number will probably come out much lower. That is the honest starting point.",
       "split": "With sales and planning you"
      },
      "pictures": [
@@ -3519,16 +3519,16 @@ export default {
      "options": [
       "The decision the number serves",
       "The chart of the past year",
-      "The action limit: the level at which you step in",
+      "The action line: the level at which you step in",
       "The list of people who read the number",
       "Whether higher or lower is better"
      ],
      "answers": [
       "The decision the number serves",
-      "The action limit: the level at which you step in",
+      "The action line: the level at which you step in",
       "Whether higher or lower is better"
      ],
-     "why": "Without decision, action limit and direction nobody knows what the number is for, when to step in and which way is good. A chart and a list of readers are not fields of the card."
+     "why": "Without decision, action line and direction nobody knows what the number is for, when to step in and which way is good. A chart and a list of readers are not fields of the card."
     },
     {
      "q": "A maintenance crew measures the share of work orders finished on time. Which choices change the denominator of that number? Choose all that apply.",
@@ -3563,7 +3563,7 @@ export default {
     "ask": "What do you propose to him before the number goes on the board?",
     "model": "I’d say it is a useful number and that we first fill in the KPI card together. What do you use it for? What is on time, for example within two working days? Does a ticket that comes back count as not yet solved? Who owns it, and below which level do we look for a cause? Next to the average I’d put the 90th percentile, so you see the long waits. As a test, two colleagues work out last week separately. If they get the same number, it can go on the board.",
     "rubric": [
-     "Fills in the open fields of the card, such as decision, on time, owner and action limit",
+     "Fills in the open fields of the card, such as decision, on time, owner and action line",
      "Asks for a choice about tickets that come back",
      "Tests the definition with two people and the same week"
     ],
@@ -3622,7 +3622,7 @@ export default {
      "id": "cost",
      "title": "What a change costs",
      "teach": [
-      "Changing a definition looks like a small step, but it costs something. The series of past years belongs to the old rule, so the trend breaks. Targets and action limits were chosen for the old rule and no longer fit. And a drop caused by the new rule is quickly read as worse work.\n\nThe gain has to outweigh that: a number that supports a decision better.",
+      "Changing a definition looks like a small step, but it costs something. The series of past years belongs to the old rule, so the trend breaks. Targets and action lines were chosen for the old rule and no longer fit. And a drop caused by the new rule is quickly read as worse work.\n\nThe gain has to outweigh that: a number that supports a decision better.",
       "So first ask: which decision goes wrong now because of the old rule? A good reason is a rule that misleads a decision, such as a clock that stops at partial restoration while customers still sit without power. A poor reason is taste, a new manager or a new system that does it differently. If you cannot name a decision, leave the definition alone."
      ],
      "why": [
@@ -3905,7 +3905,7 @@ export default {
      },
      "teach": [
       "As soon as a company has several plants, reports and dashboards, the same name gets several meanings. “Delivery reliability” in the report of plant 1 is not that of plant 2, and the monthly management report calculates it in yet another way. A KPI dictionary is one place where every number that goes beyond one team is written down, with its definition.",
-      "An entry in the dictionary is the KPI card (name, formula, what counts, source, owner, target and action limit) with three things added: a version number, the date from which it applies, and what changed since the previous version. So the dictionary is the card with a history.\n\nPut in the numbers that are used beyond one team: in the management report, in a comparison between plants or in a target. A dictionary with all four hundred numbers does not get maintained, and an outdated dictionary is worse than none."
+      "An entry in the dictionary is the KPI card (name, formula, what counts, source, owner, target and action line) with three things added: a version number, the date from which it applies, and what changed since the previous version. So the dictionary is the card with a history.\n\nPut in the numbers that are used beyond one team: in the management report, in a comparison between plants or in a target. A dictionary with all four hundred numbers does not get maintained, and an outdated dictionary is worse than none."
      ],
      "why": [
       "One name with several meanings makes every meeting start again with the question which number it is.",
@@ -4016,13 +4016,13 @@ export default {
      "q": "A KPI card records for a team how a number is measured. A company collects those definitions in a KPI dictionary. What extra does the dictionary hold for each number?",
      "hint": "Think of what you need when a definition changes later.",
      "options": [
-      "A target for next year and an action limit for the number",
+      "A target for next year and an action line for the number",
       "A version number, the effective date and what changed",
       "A chart of the last five years with the trend",
       "The names of the people who look at the number"
      ],
      "answer": "A version number, the effective date and what changed",
-     "why": "The dictionary is the card with a history. Target and action limit are already on the card, and a chart or a list of viewers does not belong there."
+     "why": "The dictionary is the card with a history. Target and action line are already on the card, and a chart or a list of viewers does not belong there."
     },
     {
      "q": "Why is it risky if the owner of a number can also change the definition alone, without a second look?",

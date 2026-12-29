@@ -319,7 +319,7 @@ export default {
     own: true,
     name: L('Een regel in het KPI-woordenboek', 'An entry in the KPI dictionary'),
     alt: L('Een blad met de KPI-kaart en drie extra velden: versienummer, ingangsdatum en wat er veranderde, met de oude versie erachter.', 'A sheet with the KPI card and three extra fields: version number, effective date and what changed, with the old version behind.'),
-    draw: { head: L('KPI-kaart', 'KPI card'), card: [L('naam, formule, wat telt', 'name, formula, what counts'), L('bron, eigenaar, doel en actiegrens', 'source, owner, target and action limit')], added: [L('versienummer', 'version number'), L('ingangsdatum', 'effective date'), L('wat er veranderde', 'what changed')] },
+    draw: { head: L('KPI-kaart', 'KPI card'), card: [L('naam, formule, wat telt', 'name, formula, what counts'), L('bron, eigenaar, doel en actiegrens', 'source, owner, target and action line')], added: [L('versienummer', 'version number'), L('ingangsdatum', 'effective date'), L('wat er veranderde', 'what changed')] },
     parts: [
       [L('De KPI-kaart', 'The KPI card'), L('Hierop staat hoe je het cijfer uitrekent en wie erover gaat.', 'It says how you calculate the number and who owns it.')],
       [L('Drie velden erbij', 'Three fields added'), L('Versienummer, ingangsdatum en wat er veranderde: zo weet je welke regel wanneer gold.', 'Version number, effective date and what changed: they tell you which rule applied when.')],
