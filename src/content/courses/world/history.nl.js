@@ -1253,14 +1253,14 @@ export default {
           why: 'Vanaf 1969 hield de regering vol dat het om uitzonderingen ging. In 2016 besloot zij het onderzoek te betalen. In februari 2022 kwam de conclusie, en dezelfde dag bood het kabinet excuses aan.',
         },
         {
-          q: 'De Nederlandse staat bood excuses aan voor onder meer slavernij, geweld in Indonesië en de behandeling van Molukkers. Koppel elke reactie aan wat die persoon vindt.',
+          q: 'De Nederlandse staat bood excuses aan voor onder meer slavernij, geweld in Indonesië en de behandeling van Molukkers. Koppel elke reactie aan wat iemand van die excuses vindt.',
           kind: 'match',
           hint: 'Let op: vindt iemand excuses niet nodig, niet genoeg, te laat of te breed?',
           pairs: [
-            ['“Dit is eeuwen geleden, daar kan niemand van nu iets aan doen.”', 'Niet nodig'],
+            ['“Dit is eeuwen geleden, daar kan niemand iets aan doen.”', 'Niet nodig'],
             ['“Woorden zijn mooi, maar er moet ook geld komen.”', 'Niet genoeg'],
-            ['“Mijn ouders hadden dit moeten horen, maar zij leven niet meer.”', 'Hadden eerder moeten komen'],
-            ['“Nu lijkt het of elke soldaat van toen een misdadiger was.”', 'Een hele groep krijgt de schuld'],
+            ['“Mijn ouders hebben dit niet meer mogen horen.”', 'Hadden eerder moeten komen'],
+            ['“Nu lijkt het of elke soldaat een misdadiger was.”', 'Een hele groep krijgt de schuld'],
           ],
           why: 'Alle vier praten over excuses, maar over iets anders. Vraag dus eerst wat iemand dwarszit, voor je antwoord geeft.',
         },
@@ -1506,7 +1506,7 @@ export default {
           id: 'first',
           title: 'De eerste oorlog',
           teach: [
-            'De Eerste Wereldoorlog duurde van 1914 tot 1918. Hij begon nadat een Bosnische Serviër de troonopvolger van Oostenrijk-Hongarije had doodgeschoten. Dat land, Duitsland en het Ottomaanse (Turkse) Rijk vochten tegen onder meer Frankrijk, Groot-Brittannië, Rusland en later de Verenigde Staten.\n\nEr werd ook gevochten in Afrika, Azië en het Midden-Oosten. Koloniën leverden soldaten: vrijwilligers, dienstplichtigen en gedwongen mannen. Ongeveer tien miljoen soldaten en minstens evenveel burgers kwamen om (Canon van Nederland).',
+            'De Eerste Wereldoorlog duurde van 1914 tot 1918. Hij begon nadat een Bosnische Serviër de troonopvolger van Oostenrijk-Hongarije had doodgeschoten. Dat land, Duitsland en het Ottomaanse (Turkse) Rijk vochten tegen onder meer Frankrijk, Groot-Brittannië, Rusland en later de Verenigde Staten.\n\nEr werd ook gevochten in Afrika, Azië en het Midden-Oosten, en koloniën leverden soldaten: vrijwilligers, dienstplichtigen en gedwongen mannen. Ongeveer tien miljoen soldaten en minstens evenveel burgers kwamen om (Canon van Nederland).',
             'Tijdens die oorlog, in 1915 en 1916, liet de Ottomaanse regering Armeniërs, een christelijke minderheid, wegvoeren en vermoorden. Minstens 664.000 en mogelijk 1,2 miljoen mensen kwamen om (US Holocaust Memorial Museum). Dit is de Armeense genocide: een poging een heel volk te vernietigen.\n\nDe Tweede Kamer erkent haar zo. Het Nederlandse kabinet zegt “de kwestie van de Armeense genocide” (stand april 2026). De Turkse regering zegt dat Armeniërs, Turken en anderen toen zwaar leden, en wijst het woord genocide af.',
           ],
           why: ['De naam “wereldoorlog” zegt iets: miljoenen mensen op meerdere werelddelen werden meegetrokken in een ruzie die in Europa begon.', 'Wie een misdaad een naam geeft, zegt ook iets over schuld. Daarom letten regeringen zo op dat ene woord, meer dan honderd jaar later.'],
@@ -1791,7 +1791,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Tussen 1930 en 1933 veranderde Duitsland van een democratie in een dictatuur. Zet deze stappen in volgorde.',
+          q: 'Tussen 1930 en 1933 werd Duitsland een dictatuur. Zet deze stappen in volgorde.',
           kind: 'order',
           hint: 'Eerst werd het parlement minder belangrijk. Hitler regeerde toen nog niet.',
           items: ['Regeringen besturen met noodbesluiten, buiten het parlement om', 'De partij van Hitler verliest stemmen, maar blijft de grootste', 'De president benoemt Hitler tot regeringsleider', 'Na een brand in het parlementsgebouw worden burgerrechten opgeschort'],
@@ -2392,6 +2392,7 @@ export default {
     },
     {
       id: 'world.history.proxy',
+      sober: true,
       gist: 'De twee konden elkaar vernietigen en vochten daarom via anderen; na hervormingen viel de Sovjet-Unie in 1991 uiteen.',
       title: 'Waarom het koud bleef, en waar niet',
       pre: [
@@ -2420,7 +2421,7 @@ export default {
           title: 'Vechten via anderen',
           model: { id: 'world.history.proxy.proxy', after: 0 },
           teach: [
-            'Rechtstreeks vechten deden de twee niet, elkaar tegenwerken wel. In andere landen steunden ze elk een kant, met geld en wapens, soms ook met eigen soldaten. Dat heet een proxy-oorlog: een oorlog via anderen. In Vietnam stuurde Amerika een groot leger naar het zuiden; de Sovjet-Unie hielp het noorden. In Afghanistan vochten vanaf 1979 Sovjettroepen, en Amerika steunde hun tegenstanders.',
+            'Rechtstreeks vechten deden de twee niet, elkaar tegenwerken wel. In andere landen steunden ze elk een kant, met geld en wapens, soms ook met eigen soldaten. Dat heet een proxy-oorlog: een oorlog via anderen. In Vietnam stuurde Amerika een groot leger naar het zuiden; de Sovjet-Unie hielp het noorden. In Afghanistan vochten vanaf 1979 Sovjettroepen, en Amerika steunde hun tegenstanders. Alleen al in de oorlog in Vietnam kwamen naar schatting één tot ruim drie miljoen mensen om.',
             'Voor veel Vietnamezen ging het om hun eigen land. Tot 1954 vochten zij tegen Frankrijk, dat Vietnam weer als kolonie wilde besturen. Daarna werd het land voorlopig in noord en zuid verdeeld. In 1956 zouden er verkiezingen voor heel Vietnam komen, maar die kwamen er niet.\n\nDe Noord-Vietnamese generaal Võ Nguyên Giáp noemde de oorlog tegen Amerika eind jaren zestig een rechtvaardige oorlog, om de onafhankelijkheid en vrijheid van zijn volk te beschermen. Ook in het leger van het zuiden vochten Vietnamezen.',
           ],
           why: ['Het woord legt de aandacht op de grootmachten die leveren. Wie vecht, doet dat vaak ook om eigen redenen.', 'Hetzelfde conflict heet in het ene land een stukje van de Koude Oorlog en in het andere een strijd om het eigen land.'],

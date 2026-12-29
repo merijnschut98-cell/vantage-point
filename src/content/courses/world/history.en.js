@@ -1250,14 +1250,14 @@ export default {
           why: 'From 1969 the government held that these were exceptions. In 2016 it decided to pay for the study. In February 2022 came the conclusion, and the cabinet apologised the same day.',
         },
         {
-          q: 'The Dutch state apologised for slavery, violence in Indonesia and the treatment of Moluccans, among other things. Match each response to what that person thinks.',
+          q: 'The Dutch state apologised for slavery, violence in Indonesia and the treatment of Moluccans, among other things. Match each response to what that person thinks of the apologies.',
           kind: 'match',
           hint: 'Does someone find the apologies unnecessary, not enough, too late or too broad?',
           pairs: [
-            ['“This was centuries ago; nobody today can help that.”', 'Not needed'],
+            ['“This was centuries ago; nobody can help that.”', 'Not needed'],
             ['“Words are nice, but there must be money too.”', 'Not enough'],
-            ['“My parents should have heard this, but they are no longer alive.”', 'Should have come sooner'],
-            ['“Now it seems as if every soldier back then was a criminal.”', 'A whole group gets the blame'],
+            ['“My parents did not live to hear this.”', 'Should have come sooner'],
+            ['“Now it seems as if every soldier was a criminal.”', 'A whole group gets the blame'],
           ],
           why: 'All four are talking about apologies, but about different things. So first ask what is bothering someone, before you answer.',
         },
@@ -1504,7 +1504,7 @@ export default {
           id: 'first',
           title: 'The first war',
           teach: [
-            'The First World War lasted from 1914 to 1918. It began after a Bosnian Serb shot the heir to the throne of Austria-Hungary. That country, Germany and the Ottoman (Turkish) Empire fought France, Britain, Russia and later the United States, among others.\n\nThere was also fighting in Africa, Asia and the Middle East. The colonies supplied soldiers: volunteers, conscripts and men who were forced. About ten million soldiers and at least as many civilians died (Canon of the Netherlands).',
+            'The First World War lasted from 1914 to 1918. It began after a Bosnian Serb shot the heir to the throne of Austria-Hungary. That country, Germany and the Ottoman (Turkish) Empire fought France, Britain, Russia and later the United States, among others.\n\nThere was also fighting in Africa, Asia and the Middle East, and the colonies supplied soldiers: volunteers, conscripts and men who were forced. About ten million soldiers and at least as many civilians died (Canon of the Netherlands).',
             'During that war, in 1915 and 1916, the Ottoman government had Armenians, a Christian minority, deported and murdered. At least 664,000 and possibly 1.2 million people died (US Holocaust Memorial Museum). This is the Armenian genocide: an attempt to destroy a whole people.\n\nThe Dutch lower house recognises it as such. The Dutch cabinet says “the question of the Armenian genocide” (as of April 2026). The Turkish government says that Armenians, Turks and others suffered greatly then, and rejects the word genocide.',
           ],
           why: ['The name “world war” says something: millions of people on several continents were pulled into a quarrel that began in Europe.', 'To give a crime a name is also to say something about guilt. That is why governments watch that one word so closely, more than a hundred years later.'],
@@ -1789,7 +1789,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Between 1930 and 1933 Germany changed from a democracy into a dictatorship. Put these steps in order.',
+          q: 'Between 1930 and 1933 Germany became a dictatorship. Put these steps in order.',
           kind: 'order',
           hint: 'First parliament became less important. Hitler was not yet in power then.',
           items: ['Governments rule by emergency decrees, bypassing parliament', 'Hitler’s party loses votes but is still the largest', 'The president appoints Hitler head of government', 'After a fire in the parliament building, civil liberties are suspended'],
@@ -2392,6 +2392,7 @@ export default {
     },
     {
       id: 'world.history.proxy',
+      sober: true,
       gist: 'The two could destroy each other and so fought through others; after reforms the Soviet Union broke up in 1991.',
       title: 'Why it stayed cold, and where it did not',
       pre: [
@@ -2419,7 +2420,7 @@ export default {
           title: 'Fighting through others',
           model: { id: 'world.history.proxy.proxy', after: 0 },
           teach: [
-            'The two did not fight each other directly, but they did work against each other. In other countries each backed a side, with money and weapons, sometimes with its own soldiers too. This is called a proxy war: a war through others. In Vietnam America sent a large army to the south; the Soviet Union helped the north. In Afghanistan Soviet troops fought from 1979, and America backed their opponents.',
+            'The two did not fight each other directly, but they did work against each other. In other countries each backed a side, with money and weapons, sometimes with its own soldiers too. This is called a proxy war: a war through others. In Vietnam America sent a large army to the south; the Soviet Union helped the north. In Afghanistan Soviet troops fought from 1979, and America backed their opponents. In the war in Vietnam alone, an estimated one to over three million people died.',
             'For many Vietnamese it was about their own country. Until 1954 they fought France, which wanted to rule Vietnam as a colony again. Then the country was provisionally divided into north and south. Elections for the whole of Vietnam were due in 1956, but they never came.\n\nIn the late 1960s the North Vietnamese general Võ Nguyên Giáp called the war against America a just war, to protect the independence and freedom of his people. Vietnamese fought in the army of the south as well.',
           ],
           why: ['The word puts the focus on the great powers that supply. Those who fight often do so for reasons of their own as well.', 'The same conflict is called a piece of the Cold War in one country and a fight for one’s own land in another.'],

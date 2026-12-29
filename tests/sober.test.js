@@ -156,3 +156,39 @@ test('the validator: sober is true or left out, and the same in both languages',
   for (const bad of [false, 'true', 1, null]) assert.ok(run(bad, bad).length, `${bad} is refused`);
   assert.ok(run(true, undefined).length, 'one language only');
 });
+
+test('a level-up reached in a sober lesson and left by the cross: no Ken on home; another module keeps him', async () => {
+  const { levelUpAtHome, markLevelUpPending, noteSoberLevel } = await import('../src/ui/levelup.js');
+  const home = (id) => {
+    const el = document.createElement('div');
+    assert.equal(levelUpAtHome(app(null, markLevelUpPending(defaultState(), id)), el), true);
+    return !!el.querySelector('.guide');
+  };
+  assert.equal(home('world.power'), true, 'control');
+  noteSoberLevel('world.power');
+  assert.equal(home('world.power'), false);
+  assert.equal(home('eng.gridbasics'), true);
+});
+
+test('the intro of a test with sober questions has no Ken; the other tests keep him', async () => {
+  const { renderTest } = await import('../src/ui/practicetest.js');
+  const { MODULES } = await import('../src/content/courses/index.js');
+  const { topicTestId } = await import('../src/core/practicetest.js');
+  const meta = MODULES.find((m) => m.id === 'world.history');
+  const passed = Object.fromEntries(meta.lessons.map((id) => [id, { passed: 1 }]));
+  const topic = meta.topics.find((x) => x.levels.includes('world.history.twowars')).id;
+  const { loadModule, loadBank } = await import('../src/content/courses/index.js');
+  const [real, bank] = [await loadModule('world', 'world.history', 'nl'), await loadBank('world.history', 'nl')];
+  for (const plain of [false, true]) {
+    const mod = plain ? { ...real, lessons: real.lessons.map(({ sober, ...l }) => l) } : real;
+    const d = defaultState();
+    const a = app(mod, { ...d, courses: { ...d.courses, world: { ...(d.courses.world || {}), lessons: passed } } });
+    a.loadBank = async () => bank; a.loadPictures = async () => ({});
+    const root = document.createElement('div');
+    const leave = renderTest(a, { subject: 'world', moduleId: 'world.history', testId: topicTestId('world.history', topic) }, root);
+    await tick(); await tick(); await tick();
+    const seen = !!root.querySelector('.test-intro .guide');
+    if (typeof leave === 'function') leave();
+    assert.equal(seen, plain, plain ? 'no sober lesson: Ken as before' : 'sober: no Ken');
+  }
+});

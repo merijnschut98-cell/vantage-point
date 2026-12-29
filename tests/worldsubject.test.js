@@ -115,7 +115,7 @@ test('a coming world module loads empty, the openers are of the written modules 
   const texts = await loadIntroTexts();
   for (const m of world) for (const lang of ['nl', 'en']) assert.equal(texts[m.id][lang].length, 2, `${m.id} ${lang}`);
   const sw = fs.readFileSync(new URL('../sw.js', import.meta.url), 'utf8');
-  for (const f of ['maps/world.js', 'openers.world.js', 'world/money.nl.js', 'world/money.en.js', 'pictures/world.money.js', 'world/how.nl.js', 'world/how.en.js', 'models/world.how.js', 'banks/world.how.nl.js', 'banks/world.how.en.js', 'banks/world.how.blueprint.js', 'world/earth.nl.js', 'world/earth.en.js', 'world/power.nl.js', 'world/power.en.js', 'banks/world.power.nl.js', 'banks/world.power.en.js', 'banks/world.power.blueprint.js', 'world/history.nl.js', 'world/history.en.js']) assert.ok(sw.includes(`'src/content/courses/${f}'`), f);
+  for (const f of ['maps/world.js', 'openers.world.js', 'world/money.nl.js', 'world/money.en.js', 'pictures/world.money.js', 'world/how.nl.js', 'world/how.en.js', 'models/world.how.js', 'banks/world.how.nl.js', 'banks/world.how.en.js', 'banks/world.how.blueprint.js', 'world/earth.nl.js', 'world/earth.en.js', 'world/power.nl.js', 'world/power.en.js', 'banks/world.power.nl.js', 'banks/world.power.en.js', 'banks/world.power.blueprint.js', 'world/history.nl.js', 'world/history.en.js', 'banks/world.history.nl.js', 'banks/world.history.en.js', 'banks/world.history.blueprint.js', 'pictures/world.history.js']) assert.ok(sw.includes(`'src/content/courses/${f}'`), f);
 });
 
 test('it is on screen: bar, start screen, tour, shown subjects and a remembered choice', () => {
