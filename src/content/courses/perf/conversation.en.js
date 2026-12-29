@@ -55,7 +55,11 @@ export default {
      ],
      "ask": [
       "r1"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.purpose.split",
+      "after": 1
+     }
     },
     {
      "id": "mix",
@@ -330,7 +334,11 @@ export default {
      "ask": [
       "r2",
       "r3"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.dialogue.cause",
+      "after": 1
+     }
     },
     {
      "id": "agreement",
@@ -350,7 +358,11 @@ export default {
      "ask": [
       "r1",
       "c4"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.dialogue.agreement",
+      "after": 1
+     }
     }
    ],
    "said": "What you hear in projects: “Before we talk about why, are we agreed on what the numbers say?”",
@@ -664,7 +676,11 @@ export default {
      "ask": [
       "r4",
       "c3"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.stuck.boss",
+      "after": "example"
+     }
     }
    ],
    "said": "What you hear in projects: “We’re going round in circles. Shall we go and look, or stop and set a time?”",
@@ -944,7 +960,11 @@ export default {
      "ask": [
       "r4",
       "c3"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.person.handover",
+      "after": "example"
+     }
     }
    ],
    "said": "What you hear in projects: “Before we say it is him: would someone else manage it under the same circumstances?”",
@@ -1147,7 +1167,11 @@ export default {
      ],
      "ask": [
       "r1"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.task.work",
+      "after": 1
+     }
     },
     {
      "id": "praise",
@@ -1377,7 +1401,11 @@ export default {
      ],
      "ask": [
       "r1"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.teamnumbers.past",
+      "after": 1
+     }
     },
     {
      "id": "see",
@@ -1623,7 +1651,11 @@ export default {
      ],
      "ask": [
       "r0"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.nohelp.reasons",
+      "after": 1
+     }
     },
     {
      "id": "influence",
@@ -1891,7 +1923,11 @@ export default {
      ],
      "ask": [
       "r1"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.coach.look",
+      "after": 1
+     }
     },
     {
      "id": "count",
@@ -2196,7 +2232,11 @@ export default {
      ],
      "ask": [
       "r3"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.owner.example",
+      "after": "example"
+     }
     }
    ],
    "said": "What you hear in projects: “But we talked about that? I thought you were doing it.”",
@@ -2419,7 +2459,11 @@ export default {
      "ask": [
       "r2",
       "c1"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.agree.no",
+      "after": 1
+     }
     },
     {
      "id": "if",
@@ -2438,7 +2482,11 @@ export default {
      ],
      "ask": [
       "r3"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.agree.if",
+      "after": 1
+     }
     },
     {
      "id": "repeat",
@@ -2776,7 +2824,11 @@ export default {
      ],
      "ask": [
       "r5"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.promise.older",
+      "after": 1
+     }
     }
    ],
    "said": "What you hear in projects: “I didn’t say anything, he’s been here twenty years.”",
@@ -3073,7 +3125,11 @@ export default {
       "c0",
       "c1",
       "r4"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.peers.back",
+      "after": "example"
+     }
     }
    ],
    "said": "What you hear in projects: “As long as you’re here it happens. After that, I don’t know.”",

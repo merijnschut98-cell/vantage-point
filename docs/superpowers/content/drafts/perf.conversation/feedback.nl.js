@@ -49,6 +49,7 @@ export default {
             'Denk aan een thuisgekookte maaltijd. Over de maaltijd kun je praten en iets veranderen. Over hoe goed iemand als kok is, ga je vooral ruzie maken.',
           ],
           ask: ['r1'],
+          model: { id: 'perf.conversation.task.work', after: 1 },
         },
         {
           id: 'praise',
@@ -210,6 +211,7 @@ export default {
             },
           ],
           ask: ['r1'],
+          model: { id: 'perf.conversation.teamnumbers.past', after: 1 },
         },
         {
           id: 'see',
@@ -378,6 +380,7 @@ export default {
             'Denk aan een lamp die niet brandt. Harder op de knop drukken helpt niet. Eerst kijk je of het de lamp, de zekering of de stroom is.',
           ],
           ask: ['r0'],
+          model: { id: 'perf.conversation.nohelp.reasons', after: 1 },
         },
         {
           id: 'influence',
@@ -564,6 +567,7 @@ export default {
             'Denk aan een trainer die eerst een hele wedstrijd kijkt voordat hij iets zegt over het verdedigen. Dan weet hij wat hij bedoelt.',
           ],
           ask: ['r1'],
+          model: { id: 'perf.conversation.coach.look', after: 1 },
         },
         {
           id: 'count',

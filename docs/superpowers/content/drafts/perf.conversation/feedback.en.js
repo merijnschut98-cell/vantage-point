@@ -49,6 +49,7 @@ export default {
             'Think of a home-cooked meal. You can talk about the meal and change something. Talk about how good a cook someone is, and you mostly get a quarrel.',
           ],
           ask: ['r1'],
+          model: { id: 'perf.conversation.task.work', after: 1 },
         },
         {
           id: 'praise',
@@ -210,6 +211,7 @@ export default {
             },
           ],
           ask: ['r1'],
+          model: { id: 'perf.conversation.teamnumbers.past', after: 1 },
         },
         {
           id: 'see',
@@ -378,6 +380,7 @@ export default {
             'Think of a lamp that will not light. Pressing the switch harder does not help. First you check whether it is the bulb, the fuse or the power.',
           ],
           ask: ['r0'],
+          model: { id: 'perf.conversation.nohelp.reasons', after: 1 },
         },
         {
           id: 'influence',
@@ -564,6 +567,7 @@ export default {
             'Think of a coach who watches a whole match before saying anything about the defending. Then he knows what he means.',
           ],
           ask: ['r1'],
+          model: { id: 'perf.conversation.coach.look', after: 1 },
         },
         {
           id: 'count',

@@ -55,7 +55,11 @@ export default {
      ],
      "ask": [
       "r1"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.purpose.split",
+      "after": 1
+     }
     },
     {
      "id": "mix",
@@ -330,7 +334,11 @@ export default {
      "ask": [
       "r2",
       "r3"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.dialogue.cause",
+      "after": 1
+     }
     },
     {
      "id": "agreement",
@@ -350,7 +358,11 @@ export default {
      "ask": [
       "r1",
       "c4"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.dialogue.agreement",
+      "after": 1
+     }
     }
    ],
    "said": "Wat je hoort in projecten: “Voordat we het over het waarom hebben: zijn we het eens over wat de cijfers zeggen?”",
@@ -664,7 +676,11 @@ export default {
      "ask": [
       "r4",
       "c3"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.stuck.boss",
+      "after": "example"
+     }
     }
    ],
    "said": "Wat je hoort in projecten: “We draaien rondjes. Gaan we kijken, of stoppen we en prikken we een tijd?”",
@@ -944,7 +960,11 @@ export default {
      "ask": [
       "r4",
       "c3"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.person.handover",
+      "after": "example"
+     }
     }
    ],
    "said": "Wat je hoort in projecten: “Voor we zeggen dat het aan hem ligt: zou een ander het onder dezelfde omstandigheden wel halen?”",
@@ -1147,7 +1167,11 @@ export default {
      ],
      "ask": [
       "r1"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.task.work",
+      "after": 1
+     }
     },
     {
      "id": "praise",
@@ -1377,7 +1401,11 @@ export default {
      ],
      "ask": [
       "r1"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.teamnumbers.past",
+      "after": 1
+     }
     },
     {
      "id": "see",
@@ -1623,7 +1651,11 @@ export default {
      ],
      "ask": [
       "r0"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.nohelp.reasons",
+      "after": 1
+     }
     },
     {
      "id": "influence",
@@ -1891,7 +1923,11 @@ export default {
      ],
      "ask": [
       "r1"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.coach.look",
+      "after": 1
+     }
     },
     {
      "id": "count",
@@ -2196,7 +2232,11 @@ export default {
      ],
      "ask": [
       "r3"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.owner.example",
+      "after": "example"
+     }
     }
    ],
    "said": "Wat je hoort in projecten: “Daar hadden we het toch over? Ik dacht dat jij het deed.”",
@@ -2419,7 +2459,11 @@ export default {
      "ask": [
       "r2",
       "c1"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.agree.no",
+      "after": 1
+     }
     },
     {
      "id": "if",
@@ -2438,7 +2482,11 @@ export default {
      ],
      "ask": [
       "r3"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.agree.if",
+      "after": 1
+     }
     },
     {
      "id": "repeat",
@@ -2776,7 +2824,11 @@ export default {
      ],
      "ask": [
       "r5"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.promise.older",
+      "after": 1
+     }
     }
    ],
    "said": "Wat je hoort in projecten: “Ik heb er maar niks van gezegd, hij is hier al twintig jaar.”",
@@ -3073,7 +3125,11 @@ export default {
       "c0",
       "c1",
       "r4"
-     ]
+     ],
+     "model": {
+      "id": "perf.conversation.peers.back",
+      "after": "example"
+     }
     }
    ],
    "said": "Wat je hoort in projecten: “Zolang jij erbij bent, gebeurt het. Daarna weet ik het niet.”",
