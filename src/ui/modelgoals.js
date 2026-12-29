@@ -13,6 +13,7 @@ const full = (n) => Number.isFinite(n);
 // A memory word, one row per letter: the letter, what it stands for and one line under it.
 export function letterrows(m, L) {
   need(m.rows.length >= 4 && m.rows.length <= 6, 'four to six letters');
+  need(m.rows.every((r) => L(r.word)[0] === r.letter), 'each word starts with its letter');
   const out = [];
   m.rows.forEach((r, i) => {
     const y = 2 + i * 58;
@@ -24,7 +25,7 @@ export function letterrows(m, L) {
 
 // One goal in words, the figure that shows it, the level aimed at and the date.
 export function goalchart(m, L) {
-  need(m.values.length >= 4 && m.values.every((v) => v >= 0 && v <= 100) && m.values[m.values.length - 1] > m.aim, 'a figure above its aim');
+  need(m.values.length >= 4 && m.values.every((v) => v >= 0 && v <= 100) && m.aim > 0 && m.values[m.values.length - 1] > m.aim, 'a figure above its aim');
   const [x0, x1, y0, y1, end] = [10, 292, 296, 102, 232];
   const Y = (v) => y0 - ((y0 - y1) * v) / 100;
   const X = (i) => x0 + 8 + ((150 - x0) * i) / (m.values.length - 1);
@@ -53,7 +54,7 @@ export function supports(m, L) {
 }
 
 // Weekly figures with level lines and, if asked, a band. mark: the dots that get the colour, "best" (the three highest
-// or, with low: true, the three lowest) or "below" (under the line of kind mean).
+// or, with low: true, the three lowest) or "below" (under the average).
 export function weeks(m, L) {
   need(m.values.length >= 8 && m.values.every(full) && m.max > m.min && m.values.every((v) => v >= m.min && v <= m.max), 'at least eight weeks inside the axis');
   const [x0, x1, y0, y1] = [10, 292, 268, 36];
@@ -61,7 +62,7 @@ export function weeks(m, L) {
   const X = (i) => x0 + 12 + ((x1 - x0 - 24) * i) / (m.values.length - 1);
   const out = [];
   if (m.band) {
-    need(m.band.from < m.band.to, 'a band from low to high');
+    need(m.min <= m.band.from && m.band.from < m.band.to && m.band.to <= m.max, 'a band from low to high, inside the axis');
     out.push(rect(x0, Y(m.band.to), x1 - x0, Y(m.band.from) - Y(m.band.to), 'mc-zone', 0));
   }
   const ranked = [...m.values.keys()].sort((a, b) => (m.low ? m.values[a] - m.values[b] : m.values[b] - m.values[a]));
@@ -70,7 +71,9 @@ export function weeks(m, L) {
   out.push(line(x0, y0, x1, y0, 'mc-axis'), line(x0, y0, x0, y1 - 8, 'mc-axis'));
   out.push(path(`M${m.values.map((v, i) => `${r1(X(i))} ${r1(Y(v))}`).join('L')}`, 'mc-line'));
   for (const k of m.lines || []) {
-    const y = Y(k.at === 'mean' ? mean : k.at);
+    const at = k.at === 'mean' ? mean : k.at;
+    need(at >= m.min && at <= m.max, 'a line inside the axis');
+    const y = Y(at);
     out.push(line(x0, y, x1, y, k.kind === 'stop' ? 'mc-stop' : k.kind === 'aim' ? 'mc-dash' : 'mc-link'));
   }
   m.values.forEach((v, i) => out.push(dot(X(i), Y(v), on(i) ? 6 : 4, on(i) ? 'mc-head-on' : 'mc-head')));
@@ -95,8 +98,12 @@ export function aims(m, L) {
     [0, 1, 2, 3].forEach((i) => {
       const x = 50 + i * 67;
       out.push(rect(x - 20, y + 118, 40, 40, 'mc-gap', 8), ...person(x, y + 140, 'mc-head'));
-      const [tx, ty] = k ? [150 + (x - 150) * 0.22, y + 74] : [x, y + 76];
-      out.push(line(x, y + 112, tx, ty + 6, 'mc-stop'), arrow(tx, ty, tx - x, ty - y - 112, 'mc-head-m', 9));
+      const [tx, ty] = k ? [150 + (x - 150) * 0.22, y + 78] : [x, y + 76];
+      const len = Math.hypot(tx - x, ty - y - 112);
+      const [ux, uy] = [(tx - x) / len, (ty - y - 112) / len];
+      const head = k ? 'mc-head-bone' : 'mc-head';
+      const [bx, by, sx, sy] = [tx - ux * 7, ty - uy * 7, uy * 1.2, ux * 1.2];
+      out.push(poly([[x - sx, y + 112 + sy], [bx - sx, by + sy], [bx + sx, by - sy], [x + sx, y + 112 - sy]], head), arrow(tx, ty, ux, uy, head, 9));
       if (!k) out.push(...flag(x - 8, y + 66));
     });
     if (k) out.push(rect(132, y + 34, 36, 38, 'mc-gap'), ...flag(142, y + 68));
@@ -124,7 +131,7 @@ export function whyhow(m, L) {
 // The goal above as a bar, the team goals under it on the same scale, and what is left over.
 export function rollup(m, L) {
   const sum = m.parts.reduce((a, p) => a + p.n, 0);
-  need(m.parts.length >= 2 && m.parts.length <= 3 && sum < m.goal.n, 'two or three parts that add up to less than the goal');
+  need(m.parts.length >= 2 && m.parts.length <= 3 && m.parts.every((p) => p.n > 0) && sum < m.goal.n, 'two or three parts that add up to less than the goal');
   const u = 292 / m.goal.n;
   const out = [...text(4, 14, `${L(m.goal.name)}: ${m.goal.n} ${L(m.unit)}`, { width: 290, anchor: 'start', cls: B }), rect(4, 28, 292, 44, 'mc-cell-on', 4)];
   let x = 4;
@@ -179,7 +186,7 @@ export function catchball(m, L) {
   const out = [rect(40, 2, 220, 48, 'mc-cell-on'), ...text(150, 26, L(m.top), { width: 210, cls: 'mc-b mc-on' }), rect(40, 292, 220, 48, 'mc-cell'), ...text(150, 316, L(m.bottom), { width: 210, cls: B })];
   out.push(path('M62 56Q6 170 62 280', 'mc-arc'), arrow(64, 286, 0.5, 1, 'mc-head', 12), path('M238 286Q294 170 238 62', 'mc-arc'), arrow(236, 56, -0.5, -1, 'mc-head', 12));
   out.push(dot(34, 172, 11, 'mc-head-on'));
-  out.push(...text(102, 112, L(m.down), { width: 110, cls: B }), ...text(202, 208, L(m.up), { width: 110, cls: B }), ...text(150, 260, L(m.again), { width: 130, cls: 'mc-m' }));
+  out.push(...text(102, 112, L(m.down), { width: 110, cls: B }), ...text(202, 208, L(m.up), { width: 110, cls: B }), ...text(150, 160, L(m.again), { width: 130, cls: 'mc-m' }));
   return [out, 342];
 }
 

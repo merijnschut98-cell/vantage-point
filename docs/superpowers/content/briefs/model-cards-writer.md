@@ -454,16 +454,16 @@ All text is L(nl, en). Heights follow from the data; names are unique over all s
 
 | Shape | Picture | Data | Card |
 |---|---|---|---|
-| `letterrows` | a letter, the word and its meaning per row | `rows` [{`letter`, `word`, `means`}] | SMART |
+| `letterrows` | a letter, the word and its meaning per row | `rows` (4 to 6, `letter`, `word` starting with that letter, `means`) | SMART |
 | `goalchart` | a goal above a falling KPI line with target line and deadline flag | `goal`, `kpi`, `target`, `deadline`, `values`, `aim` | goal, KPI, target, deadline |
 | `supports` | a result carried by a goal on three pillars | `result`, `goal`, `pillars` (3), `note` | what a hard goal rests on |
-| `weeks` | a run of weekly points with mean, aim or limit lines, a band and a key | `y`, `x`, `min`, `max`, `mark` (best, below, none), `low`, `values` (8 or more), `lines`, `band`, `keys` | baseline, range, goal at the average |
+| `weeks` | a run of weekly points with mean, aim or limit lines, a band and a key | `y`, `x`, `min`, `max`, `mark` (best, below, none), `low`, `values` (8 or more), `lines` and `band` (inside `min` and `max`), `keys` | baseline, range, goal at the average |
 | `aims` | two groups of people aiming: each at an own flag, or all at one | `panels` (2, `name`) | own result or own contribution |
 | `whyhow` | levels with "how?" downwards and "why?" upwards | `how`, `why`, `levels` (3 or 4) | cascade, line of sight |
-| `rollup` | a goal bar, what the teams promise and what is left over | `unit`, `goal` {`name`, `n`}, `teams`, `parts` (2 or 3), `gap` | adding it up |
+| `rollup` | a goal bar, what the teams promise and what is left over | `unit`, `goal` {`name`, `n`}, `teams`, `parts` (2 or 3, together less than the goal), `gap` | adding it up |
 | `stepline` | a level kept against a jump to a new level | `hold`, `holdNote`, `leap`, `leapNote` | daily management or breakthrough |
 | `handdown` | at each level the means above becomes the goal below | `levels` (2 or 3, `who`, `goal`, `means`) | means to goal |
-| `catchball` | a ball thrown down and back between two levels | `top`, `bottom`, `down`, `up`, `again` | catchball |
+| `catchball` | a ball thrown down and back between two levels | `top`, `bottom`, `down`, `up`, `again` (in the middle: back and forth) | catchball |
 | `xmatrix` | the X with four sides, owners and dots | `sides` (bottom, left, top, right), `owners`, `key` | X-matrix |
 | `ogsm` | the O, G, S, M page, with optional numbered marks | `objective`, `goals`, `strategies`, `dash`, `action`, `marks` (4) | OGSM |
 | `pages3` | three small pages, each with its question | `pages` (3, `kind` grid, map or a3, `name`, `ask`) | OGSM, strategy map, A3 |
