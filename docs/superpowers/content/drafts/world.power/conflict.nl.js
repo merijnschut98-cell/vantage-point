@@ -408,7 +408,7 @@ export default {
           id: 'tools',
           title: 'Waarmee gevochten wordt',
           teach: [
-            'Derde verschil: het gereedschap. Drones werden in 2026 in beide oorlogen door beide kanten ingezet. In Soedan waren ze volgens het VN-mensenrechtenkantoor goed voor bijna driekwart van de burgerdoden die het van januari tot eind oktober 2026 controleerde.\n\nIn Oekraïne meldde dat kantoor in december 2026 aanvallen op stroom en verwarming, door Rusland en in bezet gebied door Oekraïne.',
+            'Derde verschil: het gereedschap. Volgens meldingen uit 2026 zetten in beide oorlogen beide kanten drones in. In Soedan waren ze volgens het VN-mensenrechtenkantoor goed voor bijna driekwart van de burgerdoden die het van januari tot eind oktober 2026 controleerde.\n\nIn Oekraïne meldde dat kantoor in december 2026 aanvallen op stroom en verwarming, door Rusland en in bezet gebied door Oekraïne.',
           ],
           why: ['Wat je ver weg kunt sturen, raakt ook plekken ver van het front. Daardoor komt de oorlog vaker bij mensen die geen soldaat zijn.'],
           simpler: ['Een drone is een vliegtuigje zonder piloot aan boord, van klein tot groot. Iemand stuurt het op afstand, of het volgt vooraf een route.'],
@@ -614,7 +614,7 @@ export default {
           id: 'ask',
           title: 'Vijf vragen bij elke kop',
           teach: [
-            'Voor elke oorlogskop: wie zegt het? Kon die het weten? Hoe is er geteld? Welk woord gebruikt hij, en wie noemt het zo? Wat zou de andere kant zeggen?\n\nJe hoeft niet alle vijf te beantwoorden. Al de eerste twee maken duidelijk hoe stevig een bericht staat.',
+            'Voor elke oorlogskop: wie zegt het? Kon die het weten? Hoe is er geteld? Welk woord gebruikt hij, en wie noemt het zo? Wat zou de andere kant zeggen?\n\nJe hoeft niet alle vijf te beantwoorden. Al de eerste twee maken duidelijk hoe stevig een bericht staat.\n\nToen deze les werd geschreven (december 2026) werd er in Oekraïne en Soedan nog gevochten; hoe het er nu voor staat, lees je in Wereld nu.',
           ],
           why: ['Zo kun je iets doorvertellen met het juiste gewicht: als vaststaand, als schatting of als wat één partij zegt.'],
           simpler: ['Het is als bij een roddel op kantoor: wie zei het, was hij erbij, en wat zegt de ander? Met die drie ben je al een eind.'],

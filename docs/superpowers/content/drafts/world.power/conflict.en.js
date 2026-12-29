@@ -408,7 +408,7 @@ export default {
           id: 'tools',
           title: 'What it is fought with',
           teach: [
-            'Third difference: the tools. In 2026 drones were used by both sides in both wars. In Sudan, according to the UN human rights office, they caused nearly three-quarters of the civilian deaths it checked from January to the end of October 2026.\n\nIn Ukraine the office reported in December 2026 attacks on power and heating, by Russia and, in occupied territory, by Ukraine.',
+            'Third difference: the tools. According to reports from 2026, both sides used drones in both wars. In Sudan, according to the UN human rights office, they caused nearly three-quarters of the civilian deaths it checked from January to the end of October 2026.\n\nIn Ukraine the office reported in December 2026 attacks on power and heating, by Russia and, in occupied territory, by Ukraine.',
           ],
           why: ['What you can send far away also reaches places far from the front. So war more often comes to people who are not soldiers.'],
           simpler: ['A drone is an aircraft with no pilot on board, from small to large. Someone steers it from a distance, or it follows a route set in advance.'],
@@ -614,7 +614,7 @@ export default {
           id: 'ask',
           title: 'Five questions for any headline',
           teach: [
-            'For any war headline: who says it? Could they know? How was it counted? Which word do they use, and who calls it that? What would the other side say?\n\nYou do not need to answer all five. The first two alone show how solid a report is.',
+            'For any war headline: who says it? Could they know? How was it counted? Which word do they use, and who calls it that? What would the other side say?\n\nYou do not need to answer all five. The first two alone show how solid a report is.\n\nWhen this lesson was written (December 2026) there was still fighting in Ukraine and Sudan; how things stand now, you will find in World now.',
           ],
           why: ['That way you can pass something on with the right weight: as settled, as an estimate or as what one side says.'],
           simpler: ['It is like office gossip: who said it, were they there, and what does the other person say? With those three you are a long way.'],
