@@ -219,6 +219,7 @@ export default {
             'With plan and actual next to each other, the reader has to estimate the gap. So add the variance: actual minus plan, in units and in percent. 6 thousand euros above a plan of 50 thousand is 12 percent; you let the software work that out.\n\nThe chart shows plan and actual of the maintenance costs per month.',
             'A variance is not the same as variation. Variance: the gap between actual and plan. Variation: how much a number moves by itself. A variance can fall within the variation (“Reading a chart with limits”).',
           ],
+          model: { id: 'perf.dashboards.variance.show', after: 1 },
           why: [
             'A number for the gap takes the arithmetic off the reader, who sees at once which month is furthest off.',
             'Someone who mixes up the two words looks for a cause of something that just goes up and down.',
@@ -271,6 +272,7 @@ export default {
           teach: [
             'Besides the colour, add a sign and a word. Plus or minus gives the direction, “good” or “bad” the verdict. A plus alone is not enough: it is bad for costs and good for sales.\n\nAbout 1 in 12 men of European descent has trouble telling red from green. A black-and-white print or bright sun on a phone takes the colour away too.\n\nTest it: turn the screen grey. Can you still see what is good and what is not?',
           ],
+          model: { id: 'perf.dashboards.variance.notonly', after: 0 },
           why: ['Colour is fast, but not everyone sees it. A word works in any case.'],
           simpler: ['In some board games every player has a pawn with its own colour and its own shape. Then someone who cannot tell the colours apart can join in too.'],
           ask: ['r5', 'c1'],
@@ -446,6 +448,7 @@ export default {
           teach: [
             'Many companies want their brand colours in every chart. That clashes when a brand colour already means something: if the brand is red, red cannot also be “bad”.\n\nA workable split: brand style in the header and logo, numbers in calm tones, and colour for good or bad. Do not decide this yourself; put it to whoever looks after the brand style, together with your project lead.',
           ],
+          model: { id: 'perf.dashboards.standard.brand', after: 0 },
           why: ['A reader should learn something from a colour. Colour that mainly shows the brand asks for attention without saying anything.'],
           simpler: ['If a company put all its signs in its brand colours, the exit signs too, you would no longer know which sign to follow in a fire.'],
           ask: ['r3'],
@@ -456,6 +459,7 @@ export default {
           teach: [
             'A phone fits less. Keep what carries meaning: the fixed look of each kind, plus or minus with good or bad, the names by the series and the period.\n\nWhat may go: gridlines, decoration, older months and a second chart. If something needed for the decision has to go, that screen is not suited to the phone.',
           ],
+          model: { id: 'perf.dashboards.standard.phone', after: 0 },
           why: ['Using other looks or colours on the phone makes the reader learn something twice.'],
           simpler: ['A pocket-size travel guide leaves out the big photos, but the map, the symbols on it and the explanation of those symbols stay the same.'],
           ask: ['r4'],

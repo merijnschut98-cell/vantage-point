@@ -219,6 +219,7 @@ export default {
             'Staan plan en werkelijk naast elkaar, dan moet de lezer het verschil zelf schatten. Zet daarom de afwijking erbij: werkelijk min plan, in eenheden en in procenten. 6 duizend euro boven een plan van 50 duizend is 12 procent; dat laat je het programma uitrekenen.\n\nIn de grafiek staan per maand plan en werkelijk van de onderhoudskosten.',
             'Een afwijking is niet hetzelfde als spreiding. Afwijking: het gat tussen werkelijk en plan. Spreiding: hoeveel een cijfer uit zichzelf beweegt. Een afwijking kan binnen de spreiding vallen (“Een grafiek met grenzen lezen”).',
           ],
+          model: { id: 'perf.dashboards.variance.show', after: 1 },
           why: [
             'Een getal voor het verschil haalt het rekenwerk bij de lezer weg, en hij ziet meteen welke maand het grootst afwijkt.',
             'Wie de twee woorden verwart, zoekt een oorzaak voor iets wat gewoon op en neer gaat.',
@@ -271,6 +272,7 @@ export default {
           teach: [
             'Zet naast de kleur ook een teken en een woord. Plus of min zegt de richting, “goed” of “slecht” het oordeel. Alleen een plus is niet genoeg: die is bij kosten slecht en bij omzet goed.\n\nOngeveer 1 op de 12 mannen van Europese afkomst ziet rood en groen slecht uit elkaar. Ook een zwart-witte afdruk of felle zon op een telefoon haalt de kleur weg.\n\nTest het: maak het scherm grijs. Kun je nog zien wat goed is en wat niet?',
           ],
+          model: { id: 'perf.dashboards.variance.notonly', after: 0 },
           why: ['Kleur is snel, maar niet iedereen ziet haar. Een woord werkt in elk geval.'],
           simpler: ['Bij sommige bordspellen heeft elke speler een eigen kleur én een eigen vorm pion. Dan kan ook iemand meedoen die de kleuren niet uit elkaar houdt.'],
           ask: ['r5', 'c1'],
@@ -446,6 +448,7 @@ export default {
           teach: [
             'Veel bedrijven willen hun merkkleuren in elke grafiek. Dat botst als een merkkleur al betekenis heeft: is het merk rood, dan kan rood niet ook “slecht” zijn.\n\nEen werkbare verdeling: de huisstijl in kop en logo, de cijfers in rustige tinten, en kleur voor goed of slecht. Beslis dit niet zelf; leg het voor aan wie over de huisstijl gaat, samen met je projectleider.',
           ],
+          model: { id: 'perf.dashboards.standard.brand', after: 0 },
           why: ['Een lezer moet uit de kleur iets kunnen afleiden. Kleur die vooral het merk toont, vraagt aandacht zonder iets te zeggen.'],
           simpler: ['Als een bedrijf alle borden in zijn eigen merkkleuren zou zetten, ook die van de nooduitgang, dan wist je niet meer welk bord je bij brand moet volgen.'],
           ask: ['r3'],
@@ -456,6 +459,7 @@ export default {
           teach: [
             'Op een telefoon past minder. Houd wat de betekenis draagt: de vaste vorm van elke soort, plus of min met goed of slecht, de namen bij de reeksen en de periode.\n\nWat weg mag: rasterlijnen, versiering, oudere maanden en een tweede grafiek. Gaat er iets weg wat nodig is om te beslissen, dan is dat scherm niet geschikt voor de telefoon.',
           ],
+          model: { id: 'perf.dashboards.standard.phone', after: 0 },
           why: ['Wie op de telefoon andere vormen of kleuren gebruikt, moet de lezer twee keer iets laten leren.'],
           simpler: ['Een reisgids in zakformaat laat de grote foto’s weg, maar de plattegrond, de tekens erop en de uitleg van die tekens blijven gewoon hetzelfde.'],
           ask: ['r4'],

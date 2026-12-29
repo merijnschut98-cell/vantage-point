@@ -63,6 +63,7 @@ export default {
           teach: [
             'Sometimes only one number counts, such as the number of faults open right now. Then it may be shown large.\n\nA number on its own says little. Put something next to it to compare with: the plan, last month or an agreed limit. “26 open” is different from “26 open, agreed is at most 20”.\n\nIf you want to see movement or differences between names, one large number is too little.',
           ],
+          model: { id: 'perf.dashboards.question.number', after: 0 },
           why: ['The reader sees at a glance whether to act. Without a comparison that is impossible.'],
           simpler: ['If the doctor only gives you your blood pressure, you know nothing yet. You also want to hear what is normal. A number on a screen works the same way.'],
           ask: ['r2', 'r4', 'c0'],
@@ -179,6 +180,7 @@ export default {
           teach: [
             'People compare positions and lengths along the same line better than angles and areas. That came out of experiments by Cleveland and McGill (1986). A bar uses length, a pie slice an angle, a large and a small circle an area.\n\nSo bars or points on a shared axis are a safe first choice when someone has to see small differences.',
           ],
+          model: { id: 'perf.dashboards.clean.eye', after: 0 },
           why: ['Pick a form the eye judges badly and the reader has to read the numbers, so the chart does not help.'],
           simpler: ['Two sticks standing on the floor you compare in one glance. Which of two round cakes is bigger is a guess.'],
           ask: ['r0'],
@@ -189,6 +191,7 @@ export default {
           teach: [
             'Build a chart in five choices. 1, the question. 2, the form that suits it. 3, the axis: where does it start. 4, the order of the bars. 5, the title and the labels.\n\nThis is a working order from practice, not a law. The same list serves to improve an existing chart: walk through the five.',
           ],
+          model: { id: 'perf.dashboards.clean.five', after: 0 },
           why: ['With a fixed list you skip nothing. Start with colours and you find out late that the form does not fit.'],
           simpler: ['It is like cooking from a recipe: first know what you make, then pick the pan, and only at the end plate it up.'],
           ask: ['r1', 'c0'],
@@ -392,6 +395,7 @@ export default {
           teach: [
             'A sparkline is a tiny line the size of a word, next to a number in a table or a sentence. Edward Tufte made the name known. It has no axis.\n\nThink of the line of team A from the previous part, as tall as these letters, after “Team A 86%”. You see the direction, not the level. How wildly it swings depends on the chosen scale.\n\nTwenty medical students judged complicated test results faster with sparklines than with a table. That proves nothing for companies.',
           ],
+          model: { id: 'perf.dashboards.dense.spark', after: 0 },
           why: ['In forty rows every number then gets a direction, without the table getting bigger.'],
           simpler: ['It is like a little face after a message: in one second you see the mood, but not what exactly has happened to the person.'],
           ask: ['r2'],
@@ -554,6 +558,7 @@ export default {
           teach: [
             'Every chart shows a selection. Start it at a peak and you see a fall; start it in a dip and you see growth. So ask why the chart starts there and what came before.\n\nAlso check who is missing. When a branch, a shift or a product group has been left out, the total can look very different. Say what is missing and why.',
           ],
+          model: { id: 'perf.dashboards.mislead.period', after: 0 },
           why: ['The selection decides what the reader sees, and the reader does not know what is not shown.'],
           simpler: ['A holiday photo without the building pit next to the hotel: nothing is faked, and yet the picture is wrong.'],
           ask: ['r2', 'c0'],

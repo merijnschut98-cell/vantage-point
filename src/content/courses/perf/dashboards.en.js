@@ -69,6 +69,10 @@ export default {
      "teach": [
       "People use numbers in three ways.\nWatching: is it going as intended? Short, at a set moment.\nFinding out: why is it going this way? You click through or ask for more data, about one question.\nLooking up: where does this one thing stand? A list or a table.\n\nA dashboard is mainly for watching. Finding out and looking up often need their own screen or report.\n\nOn Monday the planner watches his late jobs. Asking why one is late is finding out. Checking one customer’s appointment is looking up."
      ],
+     "model": {
+      "id": "perf.dashboards.decide.uses",
+      "after": 0
+     },
      "why": [
       "Each use needs a different level of detail. Everything on one screen makes watching slow and searching hard."
      ],
@@ -523,6 +527,10 @@ export default {
      "teach": [
       "You drill down to find something out. A click deeper holds what you need for that: per line, per week, the reasons. For each number, write the next question: if this is off, what do you want to know? Then you design a path, not a pile of screens. A driver tree helps (“A driver tree in one picture”).\n\nA chart with limits also sits a click deeper (“Reading a chart with limits”). Hide nothing that the meeting needs every time."
      ],
+     "model": {
+      "id": "perf.dashboards.layers.down",
+      "after": 0
+     },
      "why": [
       "What sits behind a click is seen less easily. So you keep it for the moments when someone really asks further."
      ],
@@ -802,6 +810,10 @@ export default {
      "teach": [
       "Sometimes there is enough information and still nothing happens: people are not allowed to step in, there is no capacity, no meeting where the decision falls, or nobody dares to say it. A new screen does not fix that.\n\nTalk over your hunch with your project lead first. Then bring it to the client together, as a question. See also “Which helper are you? Roles per Block and Schein”."
      ],
+     "model": {
+      "id": "perf.dashboards.owner.not",
+      "after": 0
+     },
      "why": [
       "A dashboard shows something; it gives nobody time, authority or safety. That calls for a different kind of work."
      ],
@@ -1068,6 +1080,10 @@ export default {
      "teach": [
       "Sometimes only one number counts, such as the number of faults open right now. Then it may be shown large.\n\nA number on its own says little. Put something next to it to compare with: the plan, last month or an agreed limit. “26 open” is different from “26 open, agreed is at most 20”.\n\nIf you want to see movement or differences between names, one large number is too little."
      ],
+     "model": {
+      "id": "perf.dashboards.question.number",
+      "after": 0
+     },
      "why": [
       "The reader sees at a glance whether to act. Without a comparison that is impossible."
      ],
@@ -1233,6 +1249,10 @@ export default {
      "teach": [
       "People compare positions and lengths along the same line better than angles and areas. That came out of experiments by Cleveland and McGill (1986). A bar uses length, a pie slice an angle, a large and a small circle an area.\n\nSo bars or points on a shared axis are a safe first choice when someone has to see small differences."
      ],
+     "model": {
+      "id": "perf.dashboards.clean.eye",
+      "after": 0
+     },
      "why": [
       "Pick a form the eye judges badly and the reader has to read the numbers, so the chart does not help."
      ],
@@ -1249,6 +1269,10 @@ export default {
      "teach": [
       "Build a chart in five choices. 1, the question. 2, the form that suits it. 3, the axis: where does it start. 4, the order of the bars. 5, the title and the labels.\n\nThis is a working order from practice, not a law. The same list serves to improve an existing chart: walk through the five."
      ],
+     "model": {
+      "id": "perf.dashboards.clean.five",
+      "after": 0
+     },
      "why": [
       "With a fixed list you skip nothing. Start with colours and you find out late that the form does not fit."
      ],
@@ -1558,6 +1582,10 @@ export default {
      "teach": [
       "A sparkline is a tiny line the size of a word, next to a number in a table or a sentence. Edward Tufte made the name known. It has no axis.\n\nThink of the line of team A from the previous part, as tall as these letters, after “Team A 86%”. You see the direction, not the level. How wildly it swings depends on the chosen scale.\n\nTwenty medical students judged complicated test results faster with sparklines than with a table. That proves nothing for companies."
      ],
+     "model": {
+      "id": "perf.dashboards.dense.spark",
+      "after": 0
+     },
      "why": [
       "In forty rows every number then gets a direction, without the table getting bigger."
      ],
@@ -1808,6 +1836,10 @@ export default {
      "teach": [
       "Every chart shows a selection. Start it at a peak and you see a fall; start it in a dip and you see growth. So ask why the chart starts there and what came before.\n\nAlso check who is missing. When a branch, a shift or a product group has been left out, the total can look very different. Say what is missing and why."
      ],
+     "model": {
+      "id": "perf.dashboards.mislead.period",
+      "after": 0
+     },
      "why": [
       "The selection decides what the reader sees, and the reader does not know what is not shown."
      ],
@@ -2282,6 +2314,10 @@ export default {
       "With plan and actual next to each other, the reader has to estimate the gap. So add the variance: actual minus plan, in units and in percent. 6 thousand euros above a plan of 50 thousand is 12 percent; you let the software work that out.\n\nThe chart shows plan and actual of the maintenance costs per month.",
       "A variance is not the same as variation. Variance: the gap between actual and plan. Variation: how much a number moves by itself. A variance can fall within the variation (“Reading a chart with limits”)."
      ],
+     "model": {
+      "id": "perf.dashboards.variance.show",
+      "after": 1
+     },
      "why": [
       "A number for the gap takes the arithmetic off the reader, who sees at once which month is furthest off.",
       "Someone who mixes up the two words looks for a cause of something that just goes up and down."
@@ -2351,6 +2387,10 @@ export default {
      "teach": [
       "Besides the colour, add a sign and a word. Plus or minus gives the direction, “good” or “bad” the verdict. A plus alone is not enough: it is bad for costs and good for sales.\n\nAbout 1 in 12 men of European descent has trouble telling red from green. A black-and-white print or bright sun on a phone takes the colour away too.\n\nTest it: turn the screen grey. Can you still see what is good and what is not?"
      ],
+     "model": {
+      "id": "perf.dashboards.variance.notonly",
+      "after": 0
+     },
      "why": [
       "Colour is fast, but not everyone sees it. A word works in any case."
      ],
@@ -2574,6 +2614,10 @@ export default {
      "teach": [
       "Many companies want their brand colours in every chart. That clashes when a brand colour already means something: if the brand is red, red cannot also be “bad”.\n\nA workable split: brand style in the header and logo, numbers in calm tones, and colour for good or bad. Do not decide this yourself; put it to whoever looks after the brand style, together with your project lead."
      ],
+     "model": {
+      "id": "perf.dashboards.standard.brand",
+      "after": 0
+     },
      "why": [
       "A reader should learn something from a colour. Colour that mainly shows the brand asks for attention without saying anything."
      ],
@@ -2590,6 +2634,10 @@ export default {
      "teach": [
       "A phone fits less. Keep what carries meaning: the fixed look of each kind, plus or minus with good or bad, the names by the series and the period.\n\nWhat may go: gridlines, decoration, older months and a second chart. If something needed for the decision has to go, that screen is not suited to the phone."
      ],
+     "model": {
+      "id": "perf.dashboards.standard.phone",
+      "after": 0
+     },
      "why": [
       "Using other looks or colours on the phone makes the reader learn something twice."
      ],
@@ -3334,6 +3382,10 @@ export default {
       "Each day is marked red or green against the target. The rule that makes it work: every red has an action or a note next to it.\n\nAnything serious, such as a safety incident, is always looked into, red or not.\n\nMissed hour or day: write the reason next to it; if it keeps coming back, it becomes an action with an owner. Limits and signals are in “Where do you set the action line?” and “Signals and noise in the review”.",
       "Weekly or monthly KPI:\n• Action line crossed, do what was agreed.\n• Otherwise: is there a signal? Yes: check the count, then find the cause. No: note “within normal variation, no action this week” (or: this month).\n• No chart with limits yet, or fewer than about ten points: “too early to tell”, with who arranges the chart and when you look again.\n• Level not good enough, signal or not: improvement project."
      ],
+     "model": {
+      "id": "perf.dashboards.board.red",
+      "after": 1
+     },
      "why": [
       "You still know a reason when it has just happened, and someone can still help. A week later it is guesswork.",
       "One red week can be chance. Whoever still looks for a cause in it changes something that was not broken."
@@ -3386,6 +3438,10 @@ export default {
       "Mann names four elements of lean management: leader standard work, visual controls, daily accountability and leadership discipline. The board is a visual control: it shows normal against abnormal at a glance. On its own it is wallpaper; it works only if leaders look at it at fixed times and follow up the actions.\n\nThe other elements are in Land (Leader standard work and the gemba walk).",
       "In practice it looks like this.\n• Leader standard work: the manager has a fixed round.\n• Daily accountability: whoever has an action says where it stands.\n• Discipline: the round happens when it is busy too.\n\nAt the board the manager asks about the work and the actions, not about who got it wrong."
      ],
+     "model": {
+      "id": "perf.dashboards.board.leaders",
+      "after": 1
+     },
      "why": [
       "A team stops writing things down if nothing happens with the reasons. Following up shows that filling in is worth it.",
       "A manager who looks for a culprit at the board gets vague reasons next time."
@@ -3640,6 +3696,10 @@ export default {
       "Wall, screen or phone? Ask three questions first:\n1. Who has to see it, and where are they then?\n2. Who writes on it?\n3. How fast does it have to change?\n\nA team in one place that writes for itself is well served by a wall board. If a number changes every minute from a system, a screen is the obvious choice. If the team is out on the road, the phone becomes an option.",
       "Experts disagree about screens and whiteboards. A screen is current and saves writing. A board the team fills in itself gives ownership. Both come from experience, not from hard evidence. The difference from a management report is in “Shop-floor screen or management report”."
      ],
+     "model": {
+      "id": "perf.dashboards.alive.three",
+      "after": 1
+     },
      "why": [
       "The form follows from the use. Start with the device and you find out later that the people cannot get to it.",
       "Make the evidence bigger than it is and you cannot live up to it later with the client."
@@ -3709,6 +3769,10 @@ export default {
      "teach": [
       "There are three ways out.\n• Repair: the decision still exists, but a fixed moment or an owner is missing.\n• Shrink: a few numbers are needed, the rest are not.\n• Stop: nobody decides anything with it any more.\n\nYou do not choose that alone. The team and its team lead decide. You bring what you saw, together with your project lead. For a dashboard that can go, see “Whose dashboard is it?”."
      ],
+     "model": {
+      "id": "perf.dashboards.alive.repair",
+      "after": 0
+     },
      "why": [
       "They do the work and have to carry on with it. A board removed or done up from outside is once again not theirs."
      ],
@@ -4004,6 +4068,10 @@ export default {
      "teach": [
       "Say yourself what your chart cannot carry, before a director reads too much into it. Six monthly points are too few to say whether something is lasting (“Signals and noise in the review”). A line that rises does not say why either.\n\nIf you want to correct someone else’s figure, see “The comparison senior management makes”."
      ],
+     "model": {
+      "id": "perf.dashboards.story.cannot",
+      "after": 0
+     },
      "why": [
       "A director decides on what he thinks he sees. If nobody names the limit, policy gets built on chance."
      ],

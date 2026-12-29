@@ -257,6 +257,7 @@ export default {
             'Elke dag wordt rood of groen gekleurd tegenover het doel. De regel die het laat werken: bij elk rood staat een actie of een notitie.\n\nIets ernstigs, zoals een veiligheidsincident, wordt altijd uitgezocht, rood of niet.\n\nGemist uur of gemiste dag: schrijf de reden erbij; komt die steeds terug, dan wordt het een actie met een eigenaar. Grenzen en signalen leer je in “Waar leg je de actiegrens?” en “Signaal en ruis in het overleg”.',
             'Week- of maandcijfer:\n• Is de actiegrens overschreden, doe dan wat is afgesproken.\n• Anders: is er een signaal? Ja: controleer de telling, zoek dan de oorzaak. Nee: noteer “binnen de gewone schommeling, deze week geen actie” (of: deze maand).\n• Nog geen grafiek met grenzen of minder dan ongeveer tien punten: “nog te vroeg om te zeggen”, met wie de grafiek regelt en wanneer je weer kijkt.\n• Niveau niet goed genoeg, signaal of niet: verbeterproject.',
           ],
+          model: { id: 'perf.dashboards.board.red', after: 1 },
           why: [
             'Een reden weet je nog als het net gebeurd is, en dan kan iemand nog helpen. Een week later is het gokken.',
             'Eén rode week kan toeval zijn. Wie er toch een oorzaak bij zoekt, verandert iets wat niet kapot was.',
@@ -302,6 +303,7 @@ export default {
             'Mann noemt vier elementen van lean management: leiderstandaardwerk, visuele sturing, dagelijkse verantwoording en discipline van leidinggevenden. Het bord is visuele sturing (visual control): het laat in één oogopslag normaal tegenover afwijkend zien. Op zichzelf is het behang; het werkt alleen als leidinggevenden er op vaste tijden naar kijken en de acties opvolgen.\n\nDe andere elementen staan in Landen (Leiderstandaardwerk en de gembawalk).',
             'In de praktijk ziet dat er zo uit.\n• Leiderstandaardwerk: de chef heeft een vaste ronde.\n• Dagelijkse verantwoording: wie een actie heeft, zegt hoe het staat.\n• Discipline: de ronde gaat ook door als het druk is.\n\nBij het bord vraagt de chef naar het werk en de acties, niet naar wie het fout deed.',
           ],
+          model: { id: 'perf.dashboards.board.leaders', after: 1 },
           why: [
             'Het team stopt met opschrijven als er niets met de redenen gebeurt. Opvolgen laat zien dat invullen zin heeft.',
             'Wie bij het bord een schuldige zoekt, krijgt de volgende keer vage redenen.',
@@ -517,6 +519,7 @@ export default {
             'Muur, scherm of telefoon? Stel eerst drie vragen:\n1. Wie moet het zien, en waar is hij dan?\n2. Wie schrijft erop?\n3. Hoe snel moet het veranderen?\n\nEen team op één plek dat zelf schrijft, is goed geholpen met een muurbord. Verandert een cijfer elke minuut uit een systeem, dan ligt een scherm voor de hand. Is het team onderweg, dan komt de telefoon in beeld.',
             'Deskundigen zijn het niet eens over schermen en whiteboards. Een scherm is actueel en bespaart schrijven. Een bord dat het team zelf invult, geeft eigenaarschap. Beide komen uit ervaring, niet uit hard bewijs. Het verschil met een managementrapport staat in “Scherm op de vloer of managementrapport”.',
           ],
+          model: { id: 'perf.dashboards.alive.three', after: 1 },
           why: [
             'De vorm volgt uit het gebruik. Wie met het apparaat begint, ontdekt pas later dat de mensen er niet bij kunnen.',
             'Wie het bewijs groter maakt dan het is, kan het later niet waarmaken bij de klant.',
@@ -573,6 +576,7 @@ export default {
           teach: [
             'Er zijn drie uitwegen.\n• Repareren: het besluit bestaat nog, maar er mist een vast moment of een eigenaar.\n• Kleiner maken: een paar cijfers zijn nodig, de rest niet.\n• Stoppen: niemand beslist er nog iets mee.\n\nDat kies je niet alleen. Het team en zijn teamleider beslissen. Jij brengt wat je zag, samen met je projectleider. Voor een dashboard dat weg kan, zie “Van wie is dit dashboard?”.',
           ],
+          model: { id: 'perf.dashboards.alive.repair', after: 0 },
           why: [
             'Zij doen het werk en moeten ermee verder. Een bord dat van buiten is weggehaald of opgeknapt, is weer niet van hen.',
           ],
@@ -819,6 +823,7 @@ export default {
           teach: [
             'Zeg zelf wat je grafiek niet kan dragen, voordat een directeur er te veel in leest. Zes maandpunten zijn te weinig om te zeggen of iets blijvend is (“Signaal en ruis in het overleg”). Een lijn die stijgt, zegt ook niet waardoor.\n\nWil je een cijfer van iemand anders rechtzetten, zie dan “De vergelijking die de directie maakt”.',
           ],
+          model: { id: 'perf.dashboards.story.cannot', after: 0 },
           why: ['Een directeur besluit op wat hij denkt te zien. Noemt niemand die grens, dan wordt er beleid gemaakt op toeval.'],
           simpler: [
             'Denk aan een foto van een lachend kind. Je ziet dat het lacht, niet waarom, en ook niet of het de rest van de dag vrolijk was.',

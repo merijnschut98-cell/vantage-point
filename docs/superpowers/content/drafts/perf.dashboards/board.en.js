@@ -251,6 +251,7 @@ export default {
             'Each day is marked red or green against the target. The rule that makes it work: every red has an action or a note next to it.\n\nAnything serious, such as a safety incident, is always looked into, red or not.\n\nMissed hour or day: write the reason next to it; if it keeps coming back, it becomes an action with an owner. Limits and signals are in “Where do you set the action line?” and “Signals and noise in the review”.',
             'Weekly or monthly KPI:\n• Action line crossed, do what was agreed.\n• Otherwise: is there a signal? Yes: check the count, then find the cause. No: note “within normal variation, no action this week” (or: this month).\n• No chart with limits yet, or fewer than about ten points: “too early to tell”, with who arranges the chart and when you look again.\n• Level not good enough, signal or not: improvement project.',
           ],
+          model: { id: 'perf.dashboards.board.red', after: 1 },
           why: [
             'You still know a reason when it has just happened, and someone can still help. A week later it is guesswork.',
             'One red week can be chance. Whoever still looks for a cause in it changes something that was not broken.',
@@ -296,6 +297,7 @@ export default {
             'Mann names four elements of lean management: leader standard work, visual controls, daily accountability and leadership discipline. The board is a visual control: it shows normal against abnormal at a glance. On its own it is wallpaper; it works only if leaders look at it at fixed times and follow up the actions.\n\nThe other elements are in Land (Leader standard work and the gemba walk).',
             'In practice it looks like this.\n• Leader standard work: the manager has a fixed round.\n• Daily accountability: whoever has an action says where it stands.\n• Discipline: the round happens when it is busy too.\n\nAt the board the manager asks about the work and the actions, not about who got it wrong.',
           ],
+          model: { id: 'perf.dashboards.board.leaders', after: 1 },
           why: [
             'A team stops writing things down if nothing happens with the reasons. Following up shows that filling in is worth it.',
             'A manager who looks for a culprit at the board gets vague reasons next time.',
@@ -514,6 +516,7 @@ export default {
             'Wall, screen or phone? Ask three questions first:\n1. Who has to see it, and where are they then?\n2. Who writes on it?\n3. How fast does it have to change?\n\nA team in one place that writes for itself is well served by a wall board. If a number changes every minute from a system, a screen is the obvious choice. If the team is out on the road, the phone becomes an option.',
             'Experts disagree about screens and whiteboards. A screen is current and saves writing. A board the team fills in itself gives ownership. Both come from experience, not from hard evidence. The difference from a management report is in “Shop-floor screen or management report”.',
           ],
+          model: { id: 'perf.dashboards.alive.three', after: 1 },
           why: [
             'The form follows from the use. Start with the device and you find out later that the people cannot get to it.',
             'Make the evidence bigger than it is and you cannot live up to it later with the client.',
@@ -572,6 +575,7 @@ export default {
           teach: [
             'There are three ways out.\n• Repair: the decision still exists, but a fixed moment or an owner is missing.\n• Shrink: a few numbers are needed, the rest are not.\n• Stop: nobody decides anything with it any more.\n\nYou do not choose that alone. The team and its team lead decide. You bring what you saw, together with your project lead. For a dashboard that can go, see “Whose dashboard is it?”.',
           ],
+          model: { id: 'perf.dashboards.alive.repair', after: 0 },
           why: [
             'They do the work and have to carry on with it. A board removed or done up from outside is once again not theirs.',
           ],
@@ -816,6 +820,7 @@ export default {
           teach: [
             'Say yourself what your chart cannot carry, before a director reads too much into it. Six monthly points are too few to say whether something is lasting (“Signals and noise in the review”). A line that rises does not say why either.\n\nIf you want to correct someone else’s figure, see “The comparison senior management makes”.',
           ],
+          model: { id: 'perf.dashboards.story.cannot', after: 0 },
           why: ['A director decides on what he thinks he sees. If nobody names the limit, policy gets built on chance.'],
           simpler: [
             'Think of a photo of a laughing child. You see that it is laughing, not why, and not whether it was cheerful the rest of the day.',

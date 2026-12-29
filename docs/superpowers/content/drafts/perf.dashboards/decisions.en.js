@@ -56,6 +56,7 @@ export default {
           teach: [
             'People use numbers in three ways.\nWatching: is it going as intended? Short, at a set moment.\nFinding out: why is it going this way? You click through or ask for more data, about one question.\nLooking up: where does this one thing stand? A list or a table.\n\nA dashboard is mainly for watching. Finding out and looking up often need their own screen or report.\n\nOn Monday the planner watches his late jobs. Asking why one is late is finding out. Checking one customer’s appointment is looking up.',
           ],
+          model: { id: 'perf.dashboards.decide.uses', after: 0 },
           why: ['Each use needs a different level of detail. Everything on one screen makes watching slow and searching hard.'],
           simpler: ['Think of your bank account. A glance at the balance, working out where the money went and finding one payment are three different things.'],
           ask: ['r2', 'r3'],
@@ -401,6 +402,7 @@ export default {
           teach: [
             'You drill down to find something out. A click deeper holds what you need for that: per line, per week, the reasons. For each number, write the next question: if this is off, what do you want to know? Then you design a path, not a pile of screens. A driver tree helps (“A driver tree in one picture”).\n\nA chart with limits also sits a click deeper (“Reading a chart with limits”). Hide nothing that the meeting needs every time.',
           ],
+          model: { id: 'perf.dashboards.layers.down', after: 0 },
           why: ['What sits behind a click is seen less easily. So you keep it for the moments when someone really asks further.'],
           simpler: ['Think of a map: first the whole country, then the town, then the street. You take each step because you are looking for something.'],
           ask: ['r1'],
@@ -604,6 +606,7 @@ export default {
           teach: [
             'Sometimes there is enough information and still nothing happens: people are not allowed to step in, there is no capacity, no meeting where the decision falls, or nobody dares to say it. A new screen does not fix that.\n\nTalk over your hunch with your project lead first. Then bring it to the client together, as a question. See also “Which helper are you? Roles per Block and Schein”.',
           ],
+          model: { id: 'perf.dashboards.owner.not', after: 0 },
           why: ['A dashboard shows something; it gives nobody time, authority or safety. That calls for a different kind of work.'],
           simpler: ['Suppose the office is cold and nobody is allowed to touch the heating. Hanging up a second thermometer will not make it any warmer.'],
           ask: ['r2'],

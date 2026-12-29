@@ -69,6 +69,10 @@ export default {
      "teach": [
       "Mensen gebruiken cijfers op drie manieren.\nKijken: loopt het zoals bedoeld? Kort, op een vast moment.\nUitzoeken: waarom loopt het zo? Je klikt door of vraagt meer gegevens, over één vraag.\nOpzoeken: hoe staat het met dit ene ding? Een lijst of tabel.\n\nEen dashboard is vooral om te kijken. Uitzoeken en opzoeken hebben vaak een eigen scherm of rapport nodig.\n\nDe planner kijkt op maandag naar zijn late klussen. Wil hij weten waarom een klus te laat is, dan is dat uitzoeken. Eén klantafspraak nakijken is opzoeken."
      ],
+     "model": {
+      "id": "perf.dashboards.decide.uses",
+      "after": 0
+     },
      "why": [
       "Elk gebruik vraagt een ander detail. Alles op één scherm maakt kijken traag en zoeken lastig."
      ],
@@ -523,6 +527,10 @@ export default {
      "teach": [
       "Doorklikken doe je om iets uit te zoeken. Een klik dieper staat wat je daarvoor nodig hebt: per lijn, per week, de redenen. Schrijf bij elk cijfer de volgende vraag: als dit afwijkt, wat wil je dan weten? Zo ontwerp je een weg, geen stapel schermen. Een driverboom helpt daarbij (“Een driverboom in één plaatje”).\n\nEen grafiek met grenzen hoort ook een klik dieper (“Een grafiek met grenzen lezen”). Verstop niets wat het overleg elke keer nodig heeft."
      ],
+     "model": {
+      "id": "perf.dashboards.layers.down",
+      "after": 0
+     },
      "why": [
       "Wat onder een klik zit, wordt minder snel gezien. Daarom bewaar je het voor de momenten waarop iemand echt doorvraagt."
      ],
@@ -802,6 +810,10 @@ export default {
      "teach": [
       "Soms is er genoeg informatie en gebeurt er toch niets: mensen mogen niet ingrijpen, er is geen capaciteit, geen overleg waarin het besluit valt, of niemand durft het te zeggen. Een nieuw scherm lost dat niet op.\n\nBespreek je vermoeden eerst met je projectleider. Breng het dan samen aan de klant, als vraag. Zie ook “Wat voor helper ben je? Rollen volgens Block en Schein”."
      ],
+     "model": {
+      "id": "perf.dashboards.owner.not",
+      "after": 0
+     },
      "why": [
       "Een dashboard toont iets; het geeft niemand tijd, bevoegdheid of veiligheid. Daar moet een ander soort werk voor gebeuren."
      ],
@@ -1068,6 +1080,10 @@ export default {
      "teach": [
       "Soms is er maar één getal dat telt, zoals het aantal storingen dat nu open staat. Dan mag het groot in beeld.\n\nEen getal alleen zegt weinig. Zet er iets naast om mee te vergelijken: het plan, vorige maand of een afgesproken grens. “26 open” is iets anders dan “26 open, afgesproken is hooguit 20”.\n\nWil je verloop of verschillen tussen namen zien, dan is één groot cijfer te weinig."
      ],
+     "model": {
+      "id": "perf.dashboards.question.number",
+      "after": 0
+     },
      "why": [
       "De lezer ziet in één blik of hij iets moet doen. Zonder vergelijking weet hij dat niet."
      ],
@@ -1233,6 +1249,10 @@ export default {
      "teach": [
       "Mensen vergelijken plaatsen en lengtes langs dezelfde lijn beter dan hoeken en oppervlakten. Dat bleek uit proeven van Cleveland en McGill (1986). Een staaf gebruikt lengte, een taartpunt een hoek, een grote en een kleine cirkel een oppervlak.\n\nDaarom zijn staven of punten op een gedeelde as een veilige eerste keuze als iemand kleine verschillen moet zien."
      ],
+     "model": {
+      "id": "perf.dashboards.clean.eye",
+      "after": 0
+     },
      "why": [
       "Kies je een vorm die het oog slecht kan schatten, dan moet de lezer de getallen lezen en helpt de grafiek niet."
      ],
@@ -1249,6 +1269,10 @@ export default {
      "teach": [
       "Bouw een grafiek in vijf keuzes. 1, de vraag. 2, de vorm die erbij past. 3, de as: waar begint hij. 4, de volgorde van de staven. 5, de titel en de labels.\n\nDit is een werkvolgorde uit de praktijk, geen wet. Hetzelfde rijtje gebruik je ook om een bestaande grafiek te verbeteren: loop de vijf na."
      ],
+     "model": {
+      "id": "perf.dashboards.clean.five",
+      "after": 0
+     },
      "why": [
       "Met een vaste rij sla je niets over. Wie met kleuren begint, merkt laat dat de vorm niet past."
      ],
@@ -1558,6 +1582,10 @@ export default {
      "teach": [
       "Een sparkline is een lijntje ter grootte van een woord, naast een getal in een tabel of zin. Edward Tufte maakte de naam bekend. Er staat geen as bij.\n\nDenk aan de lijn van team A uit het vorige deel, zo hoog als deze letters, achter “Team A 86%”. Je ziet de richting, niet het niveau. Hoe heftig hij slingert, hangt af van de gekozen schaal.\n\nTwintig studenten geneeskunde beoordeelden lastige uitslagen met sparklines sneller dan met een tabel. Voor bedrijven bewijst dat niets."
      ],
+     "model": {
+      "id": "perf.dashboards.dense.spark",
+      "after": 0
+     },
      "why": [
       "In veertig regels past zo bij elk cijfer een richting, zonder dat de tabel groter wordt."
      ],
@@ -1808,6 +1836,10 @@ export default {
      "teach": [
       "Elke grafiek toont een uitsnede. Begint hij op een piek, dan zie je een daling; begint hij in een dal, dan zie je groei. Vraag daarom waarom de grafiek daar begint en wat er ervoor was.\n\nLet ook op wie ontbreekt. Als een vestiging, een ploeg of een productgroep is weggelaten, kan het totaal er heel anders uitzien. Zet erbij wat ontbreekt en waarom."
      ],
+     "model": {
+      "id": "perf.dashboards.mislead.period",
+      "after": 0
+     },
      "why": [
       "De uitsnede bepaalt wat de lezer ziet, en hij weet niet wat hij niet ziet."
      ],
@@ -2282,6 +2314,10 @@ export default {
       "Staan plan en werkelijk naast elkaar, dan moet de lezer het verschil zelf schatten. Zet daarom de afwijking erbij: werkelijk min plan, in eenheden en in procenten. 6 duizend euro boven een plan van 50 duizend is 12 procent; dat laat je het programma uitrekenen.\n\nIn de grafiek staan per maand plan en werkelijk van de onderhoudskosten.",
       "Een afwijking is niet hetzelfde als spreiding. Afwijking: het gat tussen werkelijk en plan. Spreiding: hoeveel een cijfer uit zichzelf beweegt. Een afwijking kan binnen de spreiding vallen (“Een grafiek met grenzen lezen”)."
      ],
+     "model": {
+      "id": "perf.dashboards.variance.show",
+      "after": 1
+     },
      "why": [
       "Een getal voor het verschil haalt het rekenwerk bij de lezer weg, en hij ziet meteen welke maand het grootst afwijkt.",
       "Wie de twee woorden verwart, zoekt een oorzaak voor iets wat gewoon op en neer gaat."
@@ -2351,6 +2387,10 @@ export default {
      "teach": [
       "Zet naast de kleur ook een teken en een woord. Plus of min zegt de richting, “goed” of “slecht” het oordeel. Alleen een plus is niet genoeg: die is bij kosten slecht en bij omzet goed.\n\nOngeveer 1 op de 12 mannen van Europese afkomst ziet rood en groen slecht uit elkaar. Ook een zwart-witte afdruk of felle zon op een telefoon haalt de kleur weg.\n\nTest het: maak het scherm grijs. Kun je nog zien wat goed is en wat niet?"
      ],
+     "model": {
+      "id": "perf.dashboards.variance.notonly",
+      "after": 0
+     },
      "why": [
       "Kleur is snel, maar niet iedereen ziet haar. Een woord werkt in elk geval."
      ],
@@ -2574,6 +2614,10 @@ export default {
      "teach": [
       "Veel bedrijven willen hun merkkleuren in elke grafiek. Dat botst als een merkkleur al betekenis heeft: is het merk rood, dan kan rood niet ook “slecht” zijn.\n\nEen werkbare verdeling: de huisstijl in kop en logo, de cijfers in rustige tinten, en kleur voor goed of slecht. Beslis dit niet zelf; leg het voor aan wie over de huisstijl gaat, samen met je projectleider."
      ],
+     "model": {
+      "id": "perf.dashboards.standard.brand",
+      "after": 0
+     },
      "why": [
       "Een lezer moet uit de kleur iets kunnen afleiden. Kleur die vooral het merk toont, vraagt aandacht zonder iets te zeggen."
      ],
@@ -2590,6 +2634,10 @@ export default {
      "teach": [
       "Op een telefoon past minder. Houd wat de betekenis draagt: de vaste vorm van elke soort, plus of min met goed of slecht, de namen bij de reeksen en de periode.\n\nWat weg mag: rasterlijnen, versiering, oudere maanden en een tweede grafiek. Gaat er iets weg wat nodig is om te beslissen, dan is dat scherm niet geschikt voor de telefoon."
      ],
+     "model": {
+      "id": "perf.dashboards.standard.phone",
+      "after": 0
+     },
      "why": [
       "Wie op de telefoon andere vormen of kleuren gebruikt, moet de lezer twee keer iets laten leren."
      ],
@@ -3334,6 +3382,10 @@ export default {
       "Elke dag wordt rood of groen gekleurd tegenover het doel. De regel die het laat werken: bij elk rood staat een actie of een notitie.\n\nIets ernstigs, zoals een veiligheidsincident, wordt altijd uitgezocht, rood of niet.\n\nGemist uur of gemiste dag: schrijf de reden erbij; komt die steeds terug, dan wordt het een actie met een eigenaar. Grenzen en signalen leer je in “Waar leg je de actiegrens?” en “Signaal en ruis in het overleg”.",
       "Week- of maandcijfer:\n• Is de actiegrens overschreden, doe dan wat is afgesproken.\n• Anders: is er een signaal? Ja: controleer de telling, zoek dan de oorzaak. Nee: noteer “binnen de gewone schommeling, deze week geen actie” (of: deze maand).\n• Nog geen grafiek met grenzen of minder dan ongeveer tien punten: “nog te vroeg om te zeggen”, met wie de grafiek regelt en wanneer je weer kijkt.\n• Niveau niet goed genoeg, signaal of niet: verbeterproject."
      ],
+     "model": {
+      "id": "perf.dashboards.board.red",
+      "after": 1
+     },
      "why": [
       "Een reden weet je nog als het net gebeurd is, en dan kan iemand nog helpen. Een week later is het gokken.",
       "Eén rode week kan toeval zijn. Wie er toch een oorzaak bij zoekt, verandert iets wat niet kapot was."
@@ -3386,6 +3438,10 @@ export default {
       "Mann noemt vier elementen van lean management: leiderstandaardwerk, visuele sturing, dagelijkse verantwoording en discipline van leidinggevenden. Het bord is visuele sturing (visual control): het laat in één oogopslag normaal tegenover afwijkend zien. Op zichzelf is het behang; het werkt alleen als leidinggevenden er op vaste tijden naar kijken en de acties opvolgen.\n\nDe andere elementen staan in Landen (Leiderstandaardwerk en de gembawalk).",
       "In de praktijk ziet dat er zo uit.\n• Leiderstandaardwerk: de chef heeft een vaste ronde.\n• Dagelijkse verantwoording: wie een actie heeft, zegt hoe het staat.\n• Discipline: de ronde gaat ook door als het druk is.\n\nBij het bord vraagt de chef naar het werk en de acties, niet naar wie het fout deed."
      ],
+     "model": {
+      "id": "perf.dashboards.board.leaders",
+      "after": 1
+     },
      "why": [
       "Het team stopt met opschrijven als er niets met de redenen gebeurt. Opvolgen laat zien dat invullen zin heeft.",
       "Wie bij het bord een schuldige zoekt, krijgt de volgende keer vage redenen."
@@ -3640,6 +3696,10 @@ export default {
       "Muur, scherm of telefoon? Stel eerst drie vragen:\n1. Wie moet het zien, en waar is hij dan?\n2. Wie schrijft erop?\n3. Hoe snel moet het veranderen?\n\nEen team op één plek dat zelf schrijft, is goed geholpen met een muurbord. Verandert een cijfer elke minuut uit een systeem, dan ligt een scherm voor de hand. Is het team onderweg, dan komt de telefoon in beeld.",
       "Deskundigen zijn het niet eens over schermen en whiteboards. Een scherm is actueel en bespaart schrijven. Een bord dat het team zelf invult, geeft eigenaarschap. Beide komen uit ervaring, niet uit hard bewijs. Het verschil met een managementrapport staat in “Scherm op de vloer of managementrapport”."
      ],
+     "model": {
+      "id": "perf.dashboards.alive.three",
+      "after": 1
+     },
      "why": [
       "De vorm volgt uit het gebruik. Wie met het apparaat begint, ontdekt pas later dat de mensen er niet bij kunnen.",
       "Wie het bewijs groter maakt dan het is, kan het later niet waarmaken bij de klant."
@@ -3709,6 +3769,10 @@ export default {
      "teach": [
       "Er zijn drie uitwegen.\n• Repareren: het besluit bestaat nog, maar er mist een vast moment of een eigenaar.\n• Kleiner maken: een paar cijfers zijn nodig, de rest niet.\n• Stoppen: niemand beslist er nog iets mee.\n\nDat kies je niet alleen. Het team en zijn teamleider beslissen. Jij brengt wat je zag, samen met je projectleider. Voor een dashboard dat weg kan, zie “Van wie is dit dashboard?”."
      ],
+     "model": {
+      "id": "perf.dashboards.alive.repair",
+      "after": 0
+     },
      "why": [
       "Zij doen het werk en moeten ermee verder. Een bord dat van buiten is weggehaald of opgeknapt, is weer niet van hen."
      ],
@@ -4004,6 +4068,10 @@ export default {
      "teach": [
       "Zeg zelf wat je grafiek niet kan dragen, voordat een directeur er te veel in leest. Zes maandpunten zijn te weinig om te zeggen of iets blijvend is (“Signaal en ruis in het overleg”). Een lijn die stijgt, zegt ook niet waardoor.\n\nWil je een cijfer van iemand anders rechtzetten, zie dan “De vergelijking die de directie maakt”."
      ],
+     "model": {
+      "id": "perf.dashboards.story.cannot",
+      "after": 0
+     },
      "why": [
       "Een directeur besluit op wat hij denkt te zien. Noemt niemand die grens, dan wordt er beleid gemaakt op toeval."
      ],

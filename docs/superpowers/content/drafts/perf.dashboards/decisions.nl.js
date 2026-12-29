@@ -56,6 +56,7 @@ export default {
           teach: [
             'Mensen gebruiken cijfers op drie manieren.\nKijken: loopt het zoals bedoeld? Kort, op een vast moment.\nUitzoeken: waarom loopt het zo? Je klikt door of vraagt meer gegevens, over één vraag.\nOpzoeken: hoe staat het met dit ene ding? Een lijst of tabel.\n\nEen dashboard is vooral om te kijken. Uitzoeken en opzoeken hebben vaak een eigen scherm of rapport nodig.\n\nDe planner kijkt op maandag naar zijn late klussen. Wil hij weten waarom een klus te laat is, dan is dat uitzoeken. Eén klantafspraak nakijken is opzoeken.',
           ],
+          model: { id: 'perf.dashboards.decide.uses', after: 0 },
           why: ['Elk gebruik vraagt een ander detail. Alles op één scherm maakt kijken traag en zoeken lastig.'],
           simpler: ['Denk aan je bankzaken. Een blik op het saldo, uitpluizen waar het geld bleef, en één betaling terugvinden zijn drie verschillende dingen.'],
           ask: ['r2', 'r3'],
@@ -401,6 +402,7 @@ export default {
           teach: [
             'Doorklikken doe je om iets uit te zoeken. Een klik dieper staat wat je daarvoor nodig hebt: per lijn, per week, de redenen. Schrijf bij elk cijfer de volgende vraag: als dit afwijkt, wat wil je dan weten? Zo ontwerp je een weg, geen stapel schermen. Een driverboom helpt daarbij (“Een driverboom in één plaatje”).\n\nEen grafiek met grenzen hoort ook een klik dieper (“Een grafiek met grenzen lezen”). Verstop niets wat het overleg elke keer nodig heeft.',
           ],
+          model: { id: 'perf.dashboards.layers.down', after: 0 },
           why: ['Wat onder een klik zit, wordt minder snel gezien. Daarom bewaar je het voor de momenten waarop iemand echt doorvraagt.'],
           simpler: ['Denk aan een kaart: eerst het hele land, dan de stad, dan de straat. Elke stap kies je omdat je iets zoekt.'],
           ask: ['r1'],
@@ -604,6 +606,7 @@ export default {
           teach: [
             'Soms is er genoeg informatie en gebeurt er toch niets: mensen mogen niet ingrijpen, er is geen capaciteit, geen overleg waarin het besluit valt, of niemand durft het te zeggen. Een nieuw scherm lost dat niet op.\n\nBespreek je vermoeden eerst met je projectleider. Breng het dan samen aan de klant, als vraag. Zie ook “Wat voor helper ben je? Rollen volgens Block en Schein”.',
           ],
+          model: { id: 'perf.dashboards.owner.not', after: 0 },
           why: ['Een dashboard toont iets; het geeft niemand tijd, bevoegdheid of veiligheid. Daar moet een ander soort werk voor gebeuren.'],
           simpler: ['Is het koud op kantoor en mag niemand aan de verwarming komen? Dan wordt het niet warmer als je een tweede thermometer ophangt.'],
           ask: ['r2'],
