@@ -194,7 +194,7 @@ export default {
      "why": "De klant wil het weten, dus rapporteren. Maar niemand handelt erop, dus het is geen KPI voor het team. Een doelwaarde maakt een cijfer nog niet tot iets waar iemand mee stuurt."
     },
     {
-     "q": "Koppel elk cijfer dat een team wil verbeteren aan het cijfer dat je ernaast zet.",
+     "q": "Een team wil een cijfer verbeteren. Je zet er een tweede cijfer naast, om te zien of de winst niet ten koste van iets anders gaat. Welk tweede cijfer hoort bij welk cijfer?",
      "kind": "match",
      "pairs": [
       [
@@ -288,7 +288,7 @@ export default {
    "title": "Kiezen en schrappen",
    "pre": [
     {
-     "q": "Een persteam heeft twaalf cijfers op het bord en de teamleider wil er vijf houden. Welke vraag helpt het meest om te kiezen?",
+     "q": "Een team aan de pers in een fabriek heeft twaalf cijfers op het bord en de teamleider wil er vijf houden. Welke vraag helpt het meest om te kiezen?",
      "options": [
       "Welk cijfer noemt de directie het vaakst in het overleg?",
       "Welk cijfer is het makkelijkst uit het systeem te halen en te tonen?",
@@ -386,7 +386,7 @@ export default {
    "said": "Wat je hoort in de fabriek: “Elk cijfer op dat bord heeft ooit iemand gevraagd. Welk wil je dan weghalen?”",
    "recall": [
     {
-     "q": "Het persteam krijgt het cijfer “leverbetrouwbaarheid naar de klant, % per maand”. Planning en transport bepalen het grootste deel ervan. Wat doe je met dit cijfer voor het teambord?",
+     "q": "Een team aan de pers in een fabriek krijgt het cijfer “leverbetrouwbaarheid naar de klant, % per maand”. De afdelingen planning en transport bepalen het grootste deel ervan. Wat doe je met dit cijfer voor het teambord?",
      "options": [
       "Op het bord houden, want het raakt direct de klant",
       "Naar het rapport, want het team beweegt het niet",
@@ -394,21 +394,21 @@ export default {
       "Op het bord houden en planning als eigenaar noemen"
      ],
      "answer": "Naar het rapport, want het team beweegt het niet",
-     "why": "Het cijfer zakt op de eerste toets: planning en transport sturen erop. In het rapport blijft het zichtbaar voor het team. Op het bord laten maakt het team verantwoordelijk voor iets dat het niet beweegt."
+     "why": "Het team kan dit cijfer niet bewegen: planning en transport sturen erop. In het rapport blijft het zichtbaar voor het team. Op het bord laten maakt het team verantwoordelijk voor iets waar het geen grip op heeft."
     },
     {
-     "q": "Je sorteert twaalf cijfers met de drie toetsen en tien blijven over als stuurcijfer. Wat is de verstandigste vervolgstap?",
+     "q": "Uit twaalf cijfers van een teambord heb je er tien gekozen als cijfers om op te sturen. Dat is te veel om in een weekoverleg echt te volgen. Wat is de verstandigste vervolgstap?",
      "options": [
-      "De tien houden, want ze slaagden allemaal voor de toetsen",
+      "De tien houden, want ze kwamen door je eerste selectie",
       "Er nog twee bij zoeken die het team kan bewegen",
       "Het bord in tweeën splitsen met vijf cijfers per bord",
-      "Opnieuw toetsen: welke geeft een andere beslissing?"
+      "Strenger kiezen: welk cijfer geeft echt een andere beslissing?"
      ],
-     "answer": "Opnieuw toetsen: welke geeft een andere beslissing?",
-     "why": "Tien stuurcijfers is veel voor één team: de toetsen waren waarschijnlijk te soepel. Opnieuw toetsen op beslissingen scherpt de keuze. Splitsen verbergt het probleem, en er nog bij zoeken maakt het erger."
+     "answer": "Strenger kiezen: welk cijfer geeft echt een andere beslissing?",
+     "why": "Tien cijfers om op te sturen is veel voor één team: je hebt waarschijnlijk te soepel gekozen. Strenger kijken bij welk cijfer iemand echt iets anders beslist, scherpt de keuze. Splitsen verbergt het probleem, en er nog bij zoeken maakt het erger."
     },
     {
-     "q": "Het cijfer “energiegebruik per maand” staat op het persbord. Facilitair rapporteert het al aan de directie en het team kan het niet bewegen. Wat doe je ermee?",
+     "q": "Het cijfer “energiegebruik per maand” staat op het bord van het team aan de pers. De afdeling facilitair rapporteert het al aan de directie en het team kan het niet bewegen. Wat doe je ermee?",
      "options": [
       "Van het bord naar het rapport, waar de directie het leest",
       "Van het bord én uit het rapport schrappen, want het team mist het niet",
@@ -420,19 +420,19 @@ export default {
     },
     {
      "kind": "best",
-     "q": "De ploegleider wil het cijfer “aantal overleggen per maand” houden: “Het hoort erbij.” Wat is de beste reactie?",
+     "q": "De ploegleider wil het cijfer “aantal overleggen per maand” op het teambord houden: “Het hoort erbij.” Wat is de beste reactie?",
      "options": [
-      "Uitleggen dat het cijfer voor de drie toetsen zakt",
+      "Uitleggen dat het cijfer niet aan de eisen voor het bord voldoet",
       "Vragen wat hij anders doet als het cijfer stijgt of daalt",
       "Zes weken van het bord halen en kijken of iemand het mist",
       "Het cijfer laten staan en een ander cijfer schrappen"
      ],
      "answer": "Vragen wat hij anders doet als het cijfer stijgt of daalt",
      "close": "Zes weken van het bord halen en kijken of iemand het mist",
-     "why": "De vraag laat hem zelf zien of er een beslissing aan hangt, zonder strijd over de toetsen. De proef van zes weken is bijna even goed en wint als hij bij zijn standpunt blijft."
+     "why": "De vraag laat hem zelf zien of er een beslissing aan dit cijfer hangt, zonder strijd over regels. De proef van zes weken is bijna even goed en wint als hij bij zijn standpunt blijft."
     },
     {
-     "q": "Welk van deze cijfers slaagt voor de drie toetsen voor het persteam, met de ploegleider als eigenaar?",
+     "q": "Een goed cijfer voor een team: het team kan het deze week bewegen, er hangt een beslissing aan en iemand is eigenaar. De ploegleider van het team aan de pers is eigenaar. Welk cijfer voldoet?",
      "options": [
       "Ongeplande stilstand van de pers per dag",
       "Klachten van klanten over de fabriek per kwartaal",
@@ -446,7 +446,7 @@ export default {
    "practice": [
     {
      "kind": "match",
-     "q": "Een cijfer zakt voor een toets. Koppel elke situatie aan wat je met het cijfer doet.",
+     "q": "Je bekijkt per cijfer of het op het teambord hoort. Bij sommige cijfers ontbreekt iets. Wat doe je in elke situatie met het cijfer?",
      "pairs": [
       [
        "Het team kan het deze week niet bewegen",
@@ -461,16 +461,16 @@ export default {
        "Eerst een eigenaar zoeken"
       ],
       [
-       "Het slaagt voor alle drie",
+       "Geen van die drie dingen ontbreekt",
        "Houden als stuurcijfer"
       ]
      ],
-     "why": "Elke toets heeft zijn eigen uitkomst: eerste toets naar het rapport, tweede toets weg, derde toets eerst een eigenaar, en slaagt het voor alle drie dan stuurt het."
+     "why": "Kan het team het niet bewegen, dan stuurt iemand anders erop en gaat het naar het rapport. Verandert er geen beslissing, dan kan het weg. Zonder naam kijkt niemand ernaar, dus eerst een eigenaar. Is alles in orde, dan kan het team erop sturen."
     },
     {
      "kind": "all",
      "lintOk": "select-all: elke optie wordt apart beoordeeld, de woorden verschillen met opzet",
-     "q": "Het persteam krijgt nog zes cijfers. Kies alle cijfers die een stuurcijfer kunnen zijn.",
+     "q": "Het team aan de pers in een fabriek krijgt nog zes cijfers. Op welke ervan kan het team zelf sturen? Kies alle juiste antwoorden.",
      "options": [
       "Aandeel opdrachten dat start met materiaal klaar",
       "Omzet per kwartaal",
@@ -541,7 +541,7 @@ export default {
    "title": "Een set die zichzelf bewaakt",
    "pre": [
     {
-     "q": "Een fabrieksdirecteur wil dat zijn tien teams dezelfde set van vijf cijfers krijgen. Wat is het grootste risico van die keuze?",
+     "q": "Een fabrieksdirecteur heeft tien teams die elk heel ander werk doen. Hij wil dat ze allemaal dezelfde set van vijf cijfers krijgen. Wat is het grootste risico van die keuze?",
      "options": [
       "De teams zijn onderling moeilijker te vergelijken",
       "De sets groeien snel weer uit tot een lang bord",
@@ -649,7 +649,7 @@ export default {
    "said": "Wat je hoort in het overleg: “Eén set voor alle teams, dan kan ik ze naast elkaar leggen.”",
    "recall": [
     {
-     "q": "Het planningsteam van een netbeheerder stuurt op “afspraken uitgevoerd per week” en de teamleider wil dat cijfer nog harder duwen. Welk cijfer kies je als bewaker?",
+     "q": "Het planningsteam van een netbeheerder stuurt op “afspraken uitgevoerd per week” en de teamleider wil dat cijfer nog hoger. Je wilt zien of dat ten koste van iets gaat. Welk tweede cijfer zet je ernaast?",
      "options": [
       "Het aantal afspraken dat voor volgende week is ingepland",
       "De gemiddelde reistijd van de monteurs per afspraak",
@@ -657,30 +657,30 @@ export default {
       "Het aantal monteurs dat in dienst is"
      ],
      "answer": "Het aantal herbezoeken omdat het werk niet af was",
-     "why": "Meer afspraken uitvoeren kan ten koste gaan van afgemaakt werk, en herbezoeken laten dat zien. De reistijd en het aantal monteurs zeggen daar niets over."
+     "why": "Meer afspraken uitvoeren kan ten koste gaan van afgemaakt werk, en herbezoeken laten dat zien. Reistijd en aantal monteurs zeggen daar niets over. Zo’n tweede cijfer heet een bewaker."
     },
     {
-     "q": "Een persteam duwt op stuks per uur, met uitval in procenten als bewaker. De operators tellen de uitval zelf en worden beoordeeld op stuks per uur. Wat is hier het probleem?",
+     "q": "Een team aan de pers wordt beoordeeld op stuks per uur. Als controlecijfer tegen slordig werk staat de uitval ernaast, de afgekeurde stuks in procenten. De operators tellen die uitval zelf. Wat is hier het probleem?",
      "hint": "Kijk wie wat telt, en wie daar belang bij heeft.",
      "options": [
-      "De bewaker wordt gemeten door wie op het duwcijfer wordt beoordeeld",
+      "Wie op stuks per uur wordt beoordeeld, telt zelf het controlecijfer",
       "Uitval is een te laat cijfer om er in dezelfde week mee te sturen",
-      "Een bewaker moet een gemiddelde zijn en geen percentage per dienst",
+      "Een controlecijfer moet een gemiddelde zijn en geen percentage per dienst",
       "Twee cijfers voor één team zijn te veel om in een weekoverleg te volgen"
      ],
-     "answer": "De bewaker wordt gemeten door wie op het duwcijfer wordt beoordeeld",
-     "why": "Zolang de operators hun eigen bewaker tellen, kan hij er mooier uitzien dan het werk is. Een andere meter, bijvoorbeeld de kwaliteitsdienst, lost dat op. Twee cijfers zijn juist nodig."
+     "answer": "Wie op stuks per uur wordt beoordeeld, telt zelf het controlecijfer",
+     "why": "Zolang de operators zelf de uitval tellen, kan die er mooier uitzien dan het werk is. Een andere teller, zoals de kwaliteitsdienst, lost dat op. Zo’n controlecijfer heet een bewaker, en dat is juist nodig."
     },
     {
      "kind": "best",
-     "q": "De regionale directeur stuurt op verloren klantminuten. Het storingsteam wil als enige cijfer ook verloren klantminuten, zodat iedereen dezelfde taal spreekt. Welk antwoord is het beste?",
+     "q": "De regionale directeur stuurt op verloren klantminuten: de minuten dat klanten zonder stroom zitten. Het storingsteam wil precies dat ene cijfer overnemen, zodat iedereen dezelfde taal spreekt. Welk antwoord is het beste?",
      "options": [
       "Hetzelfde cijfer nemen, zodat team en directeur dezelfde taal spreken",
-      "Een teamcijfer kiezen dat klantminuten verklaart, met een bewaker",
+      "Een eigen teamcijfer kiezen dat klantminuten verklaart, met een controlecijfer",
       "Het team een vrij cijfer laten kiezen dat het zelf prettig vindt",
       "Klantminuten per ploeg uitsplitsen en de ploegleiders erop beoordelen"
      ],
-     "answer": "Een teamcijfer kiezen dat klantminuten verklaart, met een bewaker",
+     "answer": "Een eigen teamcijfer kiezen dat klantminuten verklaart, met een controlecijfer",
      "close": "Hetzelfde cijfer nemen, zodat team en directeur dezelfde taal spreken",
      "why": "Klantminuten hangen af van weer, netbouw en andere ploegen. Een teamcijfer zoals de tijd tot de eerste monteur ter plaatse beweegt het team wel en verklaart een deel. Het gedeelde cijfer wint als het team klein is en de klantminuten grotendeels zelf bepaalt."
     },
@@ -696,29 +696,29 @@ export default {
      "why": "De kern geeft de directeur zijn vergelijking en de eigen cijfers houden de regio’s eigenaar van wat ze kunnen bewegen. Een standaardset negeert de verschillen, een volledig eigen set maakt vergelijken onmogelijk."
     },
     {
-     "q": "Een team haalt vier weken op rij groen op al zijn cijfers, maar het cijfer van de regio erboven verbetert niet. Wat is de eerste conclusie over de set?",
+     "q": "Een team haalt vier weken op rij groen op al zijn cijfers, maar het doel van de regio komt geen stap dichterbij. Wat is je eerste conclusie over de cijfers van het team?",
      "options": [
       "Het team werkt waarschijnlijk niet hard genoeg om het te halen",
       "De regio moet voor dit jaar een lager doel krijgen",
-      "De set mist een cijfer dat het doel erboven echt beweegt",
-      "De bewakers zijn te streng gekozen voor dit team"
+      "Er ontbreekt een cijfer dat het doel van de regio echt beweegt",
+      "De grenzen voor groen zijn te streng gekozen voor dit team"
      ],
-     "answer": "De set mist een cijfer dat het doel erboven echt beweegt",
-     "why": "Alles groen terwijl het doel stilstaat betekent dat de set het verkeerde meet. Meer inspanning, een lager doel of mildere bewakers lossen dat gat niet op."
+     "answer": "Er ontbreekt een cijfer dat het doel van de regio echt beweegt",
+     "why": "Alles groen terwijl het doel van de regio stilstaat, betekent dat het team de verkeerde dingen meet. Meer inspanning, een lager doel of andere grenzen dichten dat gat niet."
     }
    ],
    "practice": [
     {
      "kind": "order",
-     "q": "Zet de stappen om een bewaker te kiezen in de juiste volgorde.",
+     "q": "Een team duwt hard op één cijfer. Je kiest er een tweede cijfer bij dat laat zien of dat verkeerd uitpakt. Zet de stappen in de juiste volgorde.",
      "items": [
-      "Kies het duwcijfer waar het team op stuurt",
+      "Kies het cijfer waar het team op gaat duwen",
       "Vraag hoe dat cijfer kan verbeteren zonder beter werk",
-      "Kies het cijfer dat dat verschil zichtbaar maakt",
-      "Laat iemand buiten het team het meten",
-      "Spreek af wat rood bij de bewaker betekent"
+      "Kies een tweede cijfer waaraan je dat kunt zien",
+      "Laat iemand buiten het team dat tweede cijfer meten",
+      "Spreek af wanneer dat tweede cijfer op rood staat"
      ],
-     "why": "Eerst het duwcijfer, dan de vraag hoe het verkeerd kan verbeteren, dan de bewaker die dat laat zien. Daarna de onafhankelijke meter en tot slot de regel voor rood."
+     "why": "Eerst het cijfer waar je op duwt, dan de vraag hoe het verkeerd kan verbeteren, dan het tweede cijfer dat dat laat zien, de bewaker. Daarna de onafhankelijke teller en tot slot de regel voor rood."
     },
     {
      "kind": "match",
@@ -741,12 +741,12 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Je overweegt een gemeenschappelijke kern voor alle teams. Welke redenen pleiten daarvoor? Kies alle juiste antwoorden.",
+     "q": "Je overweegt een gemeenschappelijke kern: een paar cijfers die elk team op dezelfde manier meet. Welke redenen pleiten daarvoor? Kies alle juiste antwoorden.",
      "options": [
       "De directie wil teams naast elkaar kunnen leggen",
       "Een standaardcijfer voelt voor een team sterker als eigen",
       "Het cijfer moet naar het niveau erboven kunnen worden opgeteld",
-      "Met een kern zijn bewakers niet meer nodig",
+      "Met een kern heeft een team geen eigen controlecijfer meer nodig",
       "Eén vaste definitie maakt discussie over wat telt kleiner"
      ],
      "answers": [
@@ -754,7 +754,7 @@ export default {
       "Het cijfer moet naar het niveau erboven kunnen worden opgeteld",
       "Eén vaste definitie maakt discussie over wat telt kleiner"
      ],
-     "why": "Vergelijken, optellen en een gedeelde definitie zijn redenen voor een kern. Eigenaarschap is juist een voordeel van lokale cijfers, en bewakers blijven nodig bij elk duwcijfer."
+     "why": "Vergelijken, optellen en een gedeelde definitie zijn redenen voor een kern. Eigenaarschap is juist een voordeel van lokale cijfers, en een controlecijfer blijft nodig zodra een team op een cijfer duwt."
     }
    ],
    "situation": {
@@ -944,19 +944,19 @@ export default {
     },
     {
      "kind": "best",
-     "q": "De kwaliteitsmanager is eigenaar van vijf van de 46 cijfers en zegt dat schrappen kwaliteit uit beeld haalt. Wat is de beste eerste stap?",
+     "q": "Je stelt voor om een bord met 46 cijfers flink in te korten. De kwaliteitsmanager is eigenaar van vijf daarvan en zegt dat kwaliteit zo uit beeld raakt. Wat is de beste eerste stap?",
      "options": [
       "De vijf laten staan en bij de andere eigenaars beginnen",
       "Haar vragen welke van de vijf zij zelf zou schrappen",
       "Het voorstel eerst in het overleg voorleggen zodat het team meedenkt",
-      "Apart met haar praten en laten zien waar elk van de vijf blijft"
+      "Apart met haar praten en laten zien waar elk van de vijf te zien blijft"
      ],
-     "answer": "Apart met haar praten en laten zien waar elk van de vijf blijft",
+     "answer": "Apart met haar praten en laten zien waar elk van de vijf te zien blijft",
      "close": "Haar vragen welke van de vijf zij zelf zou schrappen",
      "why": "Apart praten en laten zien dat kwaliteit zichtbaar blijft pakt haar angst direct aan. Haar zelf laten kiezen is bijna even goed en wint als ze al openstaat voor schrappen."
     },
     {
-     "q": "Je wilt vijftien informatiecijfers van het bord halen zonder dat iemand iets kwijtraakt. Welke afspraak helpt daar het meest bij?",
+     "q": "Je wilt vijftien cijfers die alleen ter informatie op een bord staan eraf halen, zonder dat iemand iets kwijtraakt. Welke afspraak helpt daar het meest bij?",
      "options": [
       "Ze meteen niet meer meten, zodat het bord echt leeg is en blijft",
       "Ze een vaste periode in het rapport zetten en kijken wie ernaar vraagt",
@@ -983,7 +983,7 @@ export default {
    "practice": [
     {
      "kind": "match",
-     "q": "Je vraagt bij een cijfer wat er de vorige keer gebeurde. Koppel elk antwoord aan wat je ermee doet.",
+     "q": "Je ruimt een teambord op. Van elk cijfer vraag je: wat gebeurde er toen het de vorige keer slecht was? Wat doe je met het cijfer bij elk antwoord?",
      "pairs": [
       [
        "“Ik belde de ploegleider en we losten het dezelfde dag op”",
@@ -1002,13 +1002,13 @@ export default {
        "Kandidaat om te schrappen"
       ]
      ],
-     "why": "Een actie met een naam betekent dat het cijfer stuurt. Alleen bespreken wijst op een rapportagecijfer dat je een kwartaal test. Een eis van buiten blijft in het rapport en niemand weten betekent schrappen."
+     "why": "Een actie met een naam betekent dat het cijfer stuurt. Alleen bespreken wijst op een cijfer dat vooral informeert, en dat test je een kwartaal in het rapport. Een eis van buiten blijft in het rapport, en als niemand iets weet, kan het weg."
     },
     {
      "kind": "order",
-     "q": "Zet de stappen voor het schoonmaken van een geërfd bord in de juiste volgorde.",
+     "q": "Je erft een overvol teambord van je voorganger en ruimt het op. Zet de stappen in de juiste volgorde.",
      "items": [
-      "Sorteer elk cijfer met de vraag en de drie toetsen",
+      "Beoordeel elk cijfer: stuurt iemand erop, hoort het in een rapport of kan het weg?",
       "Praat apart met elke eigenaar",
       "Leg het voorstel voor aan wie over het bord beslist",
       "Zet verplaatste cijfers een kwartaal in het rapport",
@@ -1019,7 +1019,7 @@ export default {
     {
      "kind": "all",
      "lintOk": "select-all: elke optie wordt apart beoordeeld, de woorden verschillen met opzet",
-     "q": "De directeur wil een geschrapt cijfer terug op het bord. Welke redenen zijn goed genoeg? Kies alle juiste antwoorden.",
+     "q": "Je hebt een cijfer van het bord gehaald en de directeur wil het terug. Wat maakt dat het terug mag? Kies alle juiste antwoorden.",
      "options": [
       "Hij herinnert zich dat het ooit belangrijk was",
       "Er ligt nu een beslissing waarvoor het nodig is, met een eigenaar",
@@ -1197,7 +1197,7 @@ export default {
      "why": "Het cijfer voor de knik is op orde en het cijfer erna niet, dus het probleem zit ertussen. Meer ploegen helpen niet als de klus zelf niet leidt tot een aansluiting."
     },
     {
-     "q": "Een fabriek heeft een vol magazijn goede onderdelen, maar de klant klaagt. Welke uitleg past het best?",
+     "q": "Een fabriek heeft het magazijn vol goede onderdelen klaarliggen, en toch is de klant ontevreden over de leveringen. Welke uitleg past het best?",
      "options": [
       "Output is goed, maar de klant ervaart ook levertijd en kwaliteit bij aankomst",
       "De activiteit is onvoldoende, want er is te weinig geproduceerd voor de vraag",
@@ -1233,7 +1233,7 @@ export default {
      "why": "Van links naar rechts: wat je erin steekt, wat mensen doen, wat eruit komt en wat de klant ervan merkt."
     },
     {
-     "q": "Zet deze cijfers van een netbeheerder in de volgorde van voorop naar achteraan in de keten.",
+     "q": "Deze cijfers van een netbeheerder volgen elkaar op in het werk. Zet ze in de volgorde waarin ze gebeuren, van eerst naar laatst.",
      "kind": "order",
      "items": [
       "Ploegen ingepland",
@@ -1241,7 +1241,7 @@ export default {
       "Aansluitingen in bedrijf",
       "Klanten tevreden"
      ],
-     "why": "Elk cijfer loopt voor op het cijfer erna en achter op het cijfer ervoor."
+     "why": "Eerst worden ploegen ingepland, dan voeren ze klussen uit, daardoor komen aansluitingen in bedrijf en pas dan kan een klant tevreden zijn. Elk cijfer loopt voor op het cijfer erna."
     },
     {
      "q": "Welke van deze cijfers van een fabriek zijn output? Kies alle juiste antwoorden.",
@@ -1409,7 +1409,7 @@ export default {
    "said": "Wat je hoort in projecten: “We meten de uitkomst al maandelijks. Wat kunnen we eerder zien?”",
    "recall": [
     {
-     "q": "Een onderhoudsmanager noemt “storingsuren per maand” voorlopend voor leverbetrouwbaarheid en wil de ploeg erop laten sturen. Wat zeg je?",
+     "q": "Een fabriek levert te laat als de pers stilvalt. De onderhoudsmanager noemt “uren storing aan de pers per maand” voorlopend voor leverbetrouwbaarheid en wil de ploeg erop laten sturen. Wat zeg je?",
      "options": [
       "Nee, storingsuren zijn een resultaat van de pers en dus niet voorlopend",
       "Ja, en omdat het voorloopt, is het meteen een goed stuurcijfer",
@@ -1465,7 +1465,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Zet deze cijfers van een persenlijn in de volgorde van voorop naar achteraan in de keten.",
+     "q": "Deze cijfers van een persenlijn volgen elkaar op in het werk. Zet ze in de volgorde waarin ze gebeuren, van eerst naar laatst.",
      "kind": "order",
      "items": [
       "Grondstof tijdig besteld",
@@ -1473,7 +1473,7 @@ export default {
       "Goede onderdelen klaar",
       "Order op tijd afgeleverd"
      ],
-     "why": "Eerst de input, dan de activiteit, dan de output en tot slot de outcome bij de klant."
+     "why": "Zonder grondstof draaien de persen niet, het draaien levert goede onderdelen op en pas daarna kan de order op tijd weg. Zo loopt elk cijfer voor op het volgende."
     },
     {
      "q": "Koppel elk resultaat aan een voorlopend cijfer dat erbij past.",
@@ -1680,7 +1680,7 @@ export default {
    "recall": [
     {
      "kind": "best",
-     "q": "Een ploeg kiest voor leverbetrouwbaarheid tussen twee kandidaten: aantal gehouden overleggen (de ploeg bepaalt dat zelf volledig) en het aandeel orders dat met het materiaal erbij wordt vrijgegeven (planner en inkoop sturen het samen). Welk is het beste eerste voorlopende cijfer?",
+     "q": "Een ploeg zoekt een voorlopend cijfer voor leverbetrouwbaarheid. Kandidaat één: het aantal gehouden overleggen, dat de ploeg zelf bepaalt. Kandidaat twee: het aandeel orders dat met materiaal erbij wordt vrijgegeven, dat planner en inkoop samen sturen. Welke is de beste keuze?",
      "options": [
       "Het aantal gehouden overleggen, want de ploeg heeft het helemaal zelf in handen",
       "Beide in één samengesteld cijfer, zodat de ploeg geen invalshoek hoeft te missen",
@@ -1740,7 +1740,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Koppel elk cijfer aan wat er mis of goed is aan de twee eisen voor een voorlopend cijfer.",
+     "q": "Een voorlopend cijfer moet het resultaat echt voorspellen én het team moet het zelf kunnen bewegen. Wat is er per cijfer aan de hand?",
      "kind": "match",
      "pairs": [
       [
@@ -1763,7 +1763,7 @@ export default {
      "why": "Elk cijfer wordt langs de twee eisen gelegd: in de handen van het team en beweegt het resultaat echt."
     },
     {
-     "q": "Zet de stappen van de toets met twee lijnen in de goede volgorde.",
+     "q": "Je wilt weten of een voorlopend cijfer van een ploeg het resultaat voorspelt. Je doet dat met twee lijnen in een grafiek. Zet de stappen in de goede volgorde.",
      "kind": "order",
      "items": [
       "Beide cijfers per week verzamelen",
@@ -1771,10 +1771,10 @@ export default {
       "Kijken of de lijnen samen bewegen",
       "De ploeg vragen waarom het zou werken"
      ],
-     "why": "Eerst de data, dan het plaatje, dan lezen en tot slot de verklaring die een aanwijzing toetsbaar maakt."
+     "why": "Zonder cijfers per week is er niets te tekenen, pas in de grafiek zie je of ze samen bewegen, en dan vraag je naar de verklaring. Die maakt van een aanwijzing iets wat je kunt toetsen."
     },
     {
-     "q": "Je legt het voorlopende cijfer naast leverbetrouwbaarheid, met een verwachte vertraging van twee weken. Wat hoort bij een goede aanpak? Kies alle juiste antwoorden.",
+     "q": "Je zet een voorlopend cijfer en de leverbetrouwbaarheid in één grafiek. Je verwacht dat de levering ongeveer twee weken later meebeweegt. Wat hoort bij een eerlijke toets? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Je schat de vertraging eerst uit hoe het werk loopt",
@@ -1788,7 +1788,7 @@ export default {
       "Je noemt vooraf hoeveel weken je verwacht",
       "Je kijkt ook naar weken waarin het resultaat tegenviel"
      ],
-     "why": "Een vooraf genoemde vertraging uit het proces kan fout blijken en maakt de toets eerlijk. Schuiven tot het past vindt altijd iets."
+     "why": "Een vertraging die je vooraf uit het werk schat, kan fout blijken en maakt de toets eerlijk. Ook slechte weken horen erbij. Schuiven tot het past vindt altijd iets, en drie weken is te kort."
     }
    ],
    "situation": {
@@ -1959,15 +1959,15 @@ export default {
      "why": "Dubbele zekerheid: een voorlopend cijfer, zoals inspecties op tijd, naast een achterlopend cijfer dat ook bijna-ongevallen telt. Wachten op ongevallen komt te laat, en alleen inspecties tellen controleert niet of ze iets doen."
     },
     {
-     "q": "De directeur wil weten of het voorlopende cijfer “aantal inspecties” het net over tien jaar goed houdt. Wat is het eerlijke antwoord?",
+     "q": "Je stuurt bij een netbeheerder op “aantal inspecties”, als voorlopend cijfer voor een betrouwbaar stroomnet. De directeur vraagt of het net daarmee over tien jaar nog goed is. Wat is het eerlijke antwoord?",
      "options": [
-      "Dat weten we nog niet; we toetsen het verband met een achterlopend cijfer",
+      "Dat weten we nog niet; we toetsen het verband met cijfers over uitval",
       "Ja, want de inspecties worden al drie jaar gehaald en dat is een goed teken",
       "Nee, inspecties zijn een activiteit, en een activiteit voorspelt niets",
       "Dat is pas te zeggen als er een kabel uitvalt; tot dan volgen we het aantal"
      ],
-     "answer": "Dat weten we nog niet; we toetsen het verband met een achterlopend cijfer",
-     "why": "Eerlijk zijn over wat je niet weet, met een plan om het te toetsen, is geloofwaardiger dan een zeker ja of nee. Wachten op uitval haalt de toets weg, en een activiteit kan wel iets voorspellen als ze het werk verandert."
+     "answer": "Dat weten we nog niet; we toetsen het verband met cijfers over uitval",
+     "why": "Eerlijk zijn over wat je niet weet, met een plan om het te toetsen, is geloofwaardiger dan een zeker ja of nee. Wachten op uitval haalt de toets weg, en inspecties kunnen wel iets voorspellen als ze het werk veranderen."
     },
     {
      "kind": "best",
@@ -2013,7 +2013,7 @@ export default {
      "why": "Aantallen gedane dingen zijn makkelijk te vullen. Bevindingen die zijn opgelost en materiaal dat klaarligt tonen dat het werk verandert."
     },
     {
-     "q": "Zet de stappen om een voorlopend cijfer voor een traag resultaat eerlijk te presenteren in de goede volgorde.",
+     "q": "Je denkt dat een cijfer van nu iets zegt over een resultaat dat pas over jaren zichtbaar is. Je legt dat eerlijk uit aan de directie. Zet de stappen in de goede volgorde.",
      "kind": "order",
      "items": [
       "Zeggen wat je weet",
@@ -2024,27 +2024,27 @@ export default {
      "why": "Eerst wat zeker is, dan de aanname, dan het plan om het te toetsen en tot slot wat de toets liet zien."
     },
     {
-     "q": "Koppel elke vraag aan de zwakte die ze toetst.",
+     "q": "Iemand stelt een cijfer voor dat een resultaat moet voorspellen, maar alleen een activiteit telt. Je stelt vier vragen. Welke zwakte legt elke vraag bloot?",
      "kind": "match",
      "pairs": [
       [
        "Wat zou waar moeten zijn om het resultaat te bewegen?",
-       "Het ontbrekende verband"
+       "Misschien heeft het geen verband met het resultaat"
       ],
       [
        "Wat doet iemand anders als dit rood is?",
-       "Het ontbrekende gedrag"
+       "Misschien doet niemand er iets door"
       ],
       [
        "Hoe haal je het zonder dat het werk verandert?",
-       "Het gemakkelijke vullen"
+       "Het is te halen zonder beter werk"
       ],
       [
        "Welk resultaat meten we ernaast?",
-       "De ontbrekende controle"
+       "Winst hier kan ongemerkt elders schade geven"
       ]
      ],
-     "why": "Elke vraag legt een andere zwakte bloot van een voorlopend cijfer dat alleen een activiteit telt."
+     "why": "Elke vraag legt iets anders bloot: of het resultaat echt van het cijfer afhangt, of iemand erdoor handelt, of je het kunt halen zonder beter werk en of je ziet wat de winst elders kost."
     }
    ],
    "situation": {
@@ -2172,7 +2172,7 @@ export default {
    "said": "Wat je hoort in projecten: “Waar hangt dit eigenlijk van af? Laten we het eens opschrijven.”",
    "recall": [
     {
-     "q": "Je maakt een driverboom voor het wachten van klanten op een aansluiting. Wat zet je bovenaan?",
+     "q": "Klanten wachten lang op een aansluiting. Je maakt een driverboom: bovenaan één vak en daaronder, tak voor tak, waar dat van afhangt. Wat zet je bovenaan?",
      "options": [
       "De ploeg die in het veld het meeste aan het wachten kan doen",
       "Het resultaat dat je wilt laten bewegen, zoals doorlooptijd",
@@ -2194,7 +2194,7 @@ export default {
      "why": "Elke tak is een antwoord op “waar hangt dit van af?”. Eigenaar, omvang en kosten zijn goede vervolgvragen, maar ze leveren geen nieuwe takken."
     },
     {
-     "q": "In de boom van de aansluiting zijn “intake” en “ontwerp en vergunningen” samen de tak “voorbereiding”. Een collega voegt “vergunningen aanvragen” toe als aparte tak naast “ontwerp en vergunningen”. Wat is er mis?",
+     "q": "Een boom splitst de tijd voor een aansluiting op in delen. Onder “voorbereiding” staan de takken “intake” en “ontwerp en vergunningen”. Een collega zet daar “vergunningen aanvragen” als derde tak naast. Wat is er mis?",
      "hint": "Ga na onder welke tak een vergunningsaanvraag nu al valt.",
      "options": [
       "De boom wordt te diep om nog op één pagina te kunnen passen",
@@ -2207,7 +2207,7 @@ export default {
     },
     {
      "kind": "best",
-     "q": "Een teamleider vraagt waarom je een boom tekent: “We willen gewoon sneller werken.” Wat is je beste antwoord?",
+     "q": "Je tekent een boom: bovenaan de doorlooptijd, daaronder de dingen waar die van afhangt. Een teamleider vraagt waarom: “We willen gewoon sneller werken.” Wat is je beste antwoord?",
      "options": [
       "Zo zie je welke tak de meeste tijd kost en waar extra inzet loont",
       "Zo zie je dat de teams samen een deel van het resultaat dragen",
@@ -2221,7 +2221,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Koppel elk resultaat aan een driver die eronder hangt.",
+     "q": "Elk resultaat hangt van andere dingen af: de drivers. Welke driver hoort bij welk resultaat?",
      "kind": "match",
      "pairs": [
       [
@@ -2244,7 +2244,7 @@ export default {
      "why": "Elke driver is een onderdeel waar het resultaat erboven van afhangt: ontwerp en vergunningen bepalen mee de doorlooptijd, materiaalkosten de kosten per goed stuk, de aanrijtijd de duur van de storing en de voorraad de levering."
     },
     {
-     "q": "Je bouwt een driverboom. Zet de stappen in de goede volgorde.",
+     "q": "Je wilt een resultaat opsplitsen in een boom van dingen waar het van afhangt, een driverboom. Zet de stappen in de goede volgorde.",
      "kind": "order",
      "items": [
       "Kies het resultaat en zet het bovenaan",
@@ -2255,7 +2255,7 @@ export default {
      "why": "Je begint bij het resultaat en stelt dan steeds dezelfde vraag, tak voor tak. Wie eerst takken verzint, bouwt een boom zonder top."
     },
     {
-     "q": "Welke van deze zijn eisen aan de takken onder één punt in de boom? Kies alle juiste antwoorden.",
+     "q": "In een boom splits je een resultaat op in takken: de dingen waar het van afhangt. Waaraan moeten de takken onder hetzelfde vak voldoen? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "De takken zijn ongeveer even groot",
@@ -2468,7 +2468,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Welke van deze zijn teamcijfers uit een eigen tak, en geen plakje van het resultaat bovenaan? Kies alle juiste antwoorden.",
+     "q": "Een team wil cijfers over zijn eigen werk, niet gewoon een stukje van het bedrijfsdoel. Welke cijfers zijn dat? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Kosten van de fabriek 5% omlaag, op het teambord",
@@ -2481,32 +2481,32 @@ export default {
       "Minuten ongeplande stops per dienst op de eigen lijn",
       "Aandeel klussen met vergunning en materiaal rond vóór de planning"
      ],
-     "why": "Stops op de eigen lijn en de eigen klussen rond krijgen zijn dingen die een team kan bewegen. Kosten, doorlooptijd en winst van het geheel zijn plakjes van het resultaat."
+     "why": "Stops op de eigen lijn en de eigen klussen rond krijgen zijn dingen die een team kan bewegen. Kosten, doorlooptijd en winst van het geheel zijn gewoon het bedrijfsdoel, in stukjes verdeeld."
     },
     {
-     "q": "De goede output van een perslijn zakt in sommige weken flink. Over acht weken stonden de uren op 80, het draaiaandeel tussen 58 en 76%, de snelheid op 200 stuks per draaiuur en het aandeel goed op 97 of 98%. Welke tak splits je op om de slechte weken te verklaren?",
+     "q": "Goede output van een perslijn = uren × draaiaandeel × snelheid × aandeel goed. Acht weken lang waren er 80 uren. De lijn draaide 58 tot 76% daarvan, met 200 stuks per draaiuur en 97 of 98% goed. Waar zoek je de slechte weken?",
      "options": [
-      "De uren, want zonder beschikbare uren komt er niets van de lijn",
-      "Het draaiaandeel, want daar zit het verschil tussen de weken",
-      "De snelheid, want sneller draaien maakt een slechte week weer goed",
-      "Het aandeel goed, want slechte stuks zijn verspilde tijd"
+      "Bij de uren, want zonder beschikbare uren komt er niets van de lijn",
+      "Bij het draaiaandeel, want daar zit het verschil tussen de weken",
+      "Bij de snelheid, want sneller draaien maakt een slechte week weer goed",
+      "Bij het aandeel goed, want slechte stuks zijn verspilde tijd"
      ],
-     "answer": "Het draaiaandeel, want daar zit het verschil tussen de weken",
+     "answer": "Bij het draaiaandeel, want daar zit het verschil tussen de weken",
      "why": "De andere drie staan bijna stil, dus zij maken een week niet goed of slecht. Ze doen er wel toe: een vaste tak die laag staat, kan een goede plek zijn om winst te zoeken. Dat is een andere vraag."
     },
     {
-     "q": "Je hebt een eerste boom getekend. Zet de volgende stappen in de goede volgorde.",
+     "q": "Je hebt een boom getekend met bovenaan een resultaat en daaronder de eerste takken. Zet de volgende stappen in de goede volgorde.",
      "kind": "order",
      "items": [
       "Haal per tak de cijfers van de afgelopen weken op",
-      "Zoek de tak met het grootste gat tot een realistisch niveau",
+      "Zoek de tak die het verst achterblijft bij wat haalbaar is",
       "Splits die tak verder op",
       "Geef de onderste tak een eigenaar en een weekcijfer"
      ],
-     "why": "Zonder cijfers weet je niet waar het gat zit, en pas na het splitsen weet je wat de onderste tak is die een eigenaar krijgt."
+     "why": "Zonder cijfers weet je niet welke tak achterblijft, en pas na het splitsen weet je wat de onderste tak is die een eigenaar krijgt."
     },
     {
-     "q": "Een magazijn tekent twee bomen. De eerste gaat over de kosten per maand: lonen, huur en transport. De tweede gaat over de vraag waarom ervaren medewerkers vertrekken. Welke soort boom past bij welke vraag?",
+     "q": "Een magazijn tekent twee bomen: een over de maandkosten (lonen, huur, transport) en een over waarom ervaren mensen vertrekken. In een rekenboom tel of vermenigvuldig je de takken tot het getal erboven; in een logische boom zijn de takken redenen. Welke past waar?",
      "options": [
       "Voor beide een rekenboom, zodat je van de takken weet hoeveel ze wegen",
       "Voor beide een logische boom, omdat een formule er ook naast kan zitten",
@@ -2561,14 +2561,14 @@ export default {
    "title": "Het type en de diepte van een boom kiezen",
    "pre": [
     {
-     "q": "Een onderdelenfabrikant wil een boom voor “klanttevredenheid over leveringen”. Een collega stelt een formule voor: tevredenheid = aandeel op tijd × aandeel kwaliteit × prijscijfer. Wat is de beste reactie?",
+     "q": "Een onderdelenfabrikant wil “klanttevredenheid over leveringen” in een boom opsplitsen. Een collega stelt een formule voor: tevredenheid = aandeel op tijd × aandeel kwaliteit × prijscijfer. Wat is de beste reactie?",
      "options": [
-      "Prima: met een formule is de boom exact en kan de directie de vakjes controleren",
+      "Prima: met een formule is de boom exact en kan de directie hem narekenen",
       "Meer factoren toevoegen tot de formule maandelijks bij de enquêtescores past",
-      "Nagaan of tevredenheid zo vermenigvuldigt; zo niet, een logische boom tekenen",
+      "Nagaan of tevredenheid zo ontstaat; zo niet, mogelijke oorzaken opschrijven",
       "De boom laten vallen: tevredenheid is een gevoel en laat zich niet opdelen"
      ],
-     "answer": "Nagaan of tevredenheid zo vermenigvuldigt; zo niet, een logische boom tekenen",
+     "answer": "Nagaan of tevredenheid zo ontstaat; zo niet, mogelijke oorzaken opschrijven",
      "why": "Een formule is alleen eerlijk als het resultaat echt zo ontstaat. Niemand weet dat tevredenheid vermenigvuldigt, dus een logische boom met de belangrijkste drivers zegt wat je weet en niet meer."
     }
    ],
@@ -2669,7 +2669,7 @@ export default {
    "said": "Wat je hoort in projecten: “Kunnen we niet gewoon een formule op elk vakje zetten? Dan is het exact.”",
    "recall": [
     {
-     "q": "Welke van deze is een goede reden om een logische boom te tekenen in plaats van een rekenboom?",
+     "q": "Een rekenboom rekent met een formule het getal bovenaan na. Een logische boom zet alleen mogelijke oorzaken onder elkaar. Wat is een goede reden om een logische boom te kiezen?",
      "hint": "Denk aan wat een rekenboom nodig heeft voordat je hem kunt tekenen.",
      "options": [
       "Het resultaat hangt van meerdere dingen af en niemand weet hoe ze samenkomen",
@@ -2681,42 +2681,42 @@ export default {
      "why": "Een rekenboom heeft een formule nodig die echt is hoe het resultaat ontstaat. Zonder die formule is een logische boom eerlijker. Grootte, diepte en het soort cijfer bovenaan beslissen het niet."
     },
     {
-     "q": "Een perslijn verhoogt zijn snelheid per draaiuur met 10 procent, en het aandeel goede stuks daalt. Een collega zegt: “Dus de goede output gaat 10 procent omhoog.” Wat zeg je?",
+     "q": "Goede output = draaiuren × stuks per draaiuur × aandeel goed. Een perslijn gaat 10 procent sneller draaien en daarbij daalt het aandeel goede stuks. Een collega zegt: “Dus de goede output gaat 10 procent omhoog.” Wat zeg je?",
      "options": [
-      "Ja: in een rekenboom werkt een winst in een tak volledig door tot bovenaan",
+      "Ja: in zo’n formule werkt winst in één factor volledig door in de uitkomst",
       "Het is exact, zolang de snelheid wekelijks op de lijn wordt gemeten",
-      "De snelheid hoort niet in de boom, want hij schaadt het aandeel goed",
-      "Nee: de takken duwen elkaar, dus kijk met data naar het aandeel goed"
+      "De snelheid hoort niet in de formule, want ze schaadt het aandeel goed",
+      "Nee: de ene winst kost de andere, dus kijk in de cijfers naar het aandeel goed"
      ],
-     "answer": "Nee: de takken duwen elkaar, dus kijk met data naar het aandeel goed",
+     "answer": "Nee: de ene winst kost de andere, dus kijk in de cijfers naar het aandeel goed",
      "why": "De vermenigvuldiging klopt alleen als de andere factoren blijven waar ze zijn. Daalt er een mee met de snelheid, dan is de winst kleiner. Data laten zien hoeveel."
     },
     {
-     "q": "Een tak in de boom is klein en heeft geen data en geen eigenaar. Wat doe je ermee?",
+     "q": "Je splitst een resultaat in een boom op. Eén tak is klein en heeft geen data en geen eigenaar. Een collega wil hem nog verder opsplitsen. Wat doe je ermee?",
      "options": [
       "Verder opdelen, zodat de boom compleet is en er geen tak onverklaard overblijft",
-      "Laten op dit niveau: een opdeling is een vakje dat niemand kan meten of beheren",
+      "Laten op dit niveau: dieper geeft vakjes die niemand kan meten of beheren",
       "Aan de directeur geven, want die overziet het geheel en kan erover beslissen",
       "De tak weghalen, want een kleine tak doet er voor het resultaat niet toe"
      ],
-     "answer": "Laten op dit niveau: een opdeling is een vakje dat niemand kan meten of beheren",
+     "answer": "Laten op dit niveau: dieper geeft vakjes die niemand kan meten of beheren",
      "why": "Elk niveau kost een cijfer en een eigenaar. Een niveau zonder die twee is een gok. De tak weghalen maakt de boom onvolledig, want hij hoort nog steeds bij het resultaat."
     },
     {
      "kind": "best",
-     "q": "De directeur wil elke tak van de storingsboom wekelijks meten, tot vijf niveaus diep. Wat is je beste advies?",
+     "q": "Een boom splitst stroomstoringen op in oorzaken, en die weer in kleinere delen. De directeur wil elk vakje wekelijks meten, tot vijf lagen diep. Wat is je beste advies?",
      "options": [
       "Doen wat hij zegt: een volle boom geeft het beste beeld van waar de tijd zit",
-      "Overal bij drie niveaus stoppen, zodat de boom voor iedereen goed leesbaar blijft",
-      "Alleen dieper gaan onder de grootste tak, en hem de bovenste niveaus laten zien",
+      "Overal bij drie lagen stoppen, zodat de boom voor iedereen goed leesbaar blijft",
+      "Alleen dieper gaan onder de grootste tak, en hem de bovenste lagen laten zien",
       "Elk team zelf laten bepalen hoe diep het gaat, want zij kennen hun werk"
      ],
-     "answer": "Alleen dieper gaan onder de grootste tak, en hem de bovenste niveaus laten zien",
-     "close": "Overal bij drie niveaus stoppen, zodat de boom voor iedereen goed leesbaar blijft",
+     "answer": "Alleen dieper gaan onder de grootste tak, en hem de bovenste lagen laten zien",
+     "close": "Overal bij drie lagen stoppen, zodat de boom voor iedereen goed leesbaar blijft",
      "why": "Diepte hoort waar het gat groot is en de oorzaak onduidelijk, en elke lezer heeft de diepte nodig die bij zijn besluit past. Overal dezelfde diepte is voor sommige takken te diep en voor andere te ondiep. Een volle boom geeft veertig cijfers en teams die alleen kiezen geven geen gedeeld beeld."
     },
     {
-     "q": "Twee teams delen de tak “wachten op een ploeg”: planning en de ploegen in het veld. Wie is eigenaar van het cijfer?",
+     "q": "In een boom is “wachten op een ploeg” een tak met een eigen cijfer. Zowel de planning als de ploegen in het veld hebben er invloed op. Wie maak je eigenaar van het cijfer?",
      "options": [
       "Eén team als eigenaar, met een ondersteunend cijfer voor het andere team",
       "Beide teams evenveel, zodat beide zich verantwoordelijk voelen",
@@ -2724,12 +2724,12 @@ export default {
       "Niemand, want een gedeelde tak kan geen cijfer krijgen dat één team beheert"
      ],
      "answer": "Eén team als eigenaar, met een ondersteunend cijfer voor het andere team",
-     "why": "Een tak met twee halve eigenaren heeft geen eigenaar. Eén eigenaar en één ondersteunend cijfer houdt duidelijk wie handelt. De directeur kan niet wekelijks handelen, en zonder cijfer kan niemand sturen."
+     "why": "Met twee halve eigenaren heeft een cijfer geen eigenaar. Eén eigenaar en een ondersteunend cijfer voor het andere team houden duidelijk wie handelt. De directeur kan niet wekelijks handelen, en zonder cijfer kan niemand sturen."
     }
    ],
    "practice": [
     {
-     "q": "Koppel elk resultaat aan de boom die er het best bij past.",
+     "q": "Een rekenboom rekent het bovenste getal uit met een formule; een logische boom noemt mogelijke oorzaken. Welke boom past bij welk resultaat?",
      "kind": "match",
      "pairs": [
       [
@@ -2752,7 +2752,7 @@ export default {
      "why": "De eerste twee worden door een proces gemaakt met een formule die klopt. Voor tevredenheid en meldbereidheid is geen formule bekend, dus noem je de belangrijkste drivers en zeg je niet meer dan je weet."
     },
     {
-     "q": "Welke van deze zijn tekenen dat een formule in een boom schijnnauwkeurigheid geeft? Kies alle juiste antwoorden.",
+     "q": "Een boom rekent met een formule het cijfer bovenaan uit. Soms lijkt dat precies, maar klopt de som niet met het werk. Waaraan zie je dat? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "De eenheden van de takken passen niet bij de formule",
@@ -2765,15 +2765,15 @@ export default {
       "Stappen die naast elkaar lopen worden opgeteld alsof ze achter elkaar lopen",
       "Twee takken tellen dezelfde uren mee"
      ],
-     "why": "Eenheden die niet passen, parallelle stappen die worden opgeteld en dubbel tellen laten de formule iets zeggen wat het proces niet doet. Een percentage bovenaan is geen probleem."
+     "why": "Eenheden die niet passen, stappen naast elkaar die worden opgeteld en dubbel tellen laten de formule iets zeggen wat in het werk niet gebeurt. Een percentage bovenaan is geen probleem."
     },
     {
-     "q": "Je bepaalt hoe diep een boom gaat. Zet de stappen in de goede volgorde.",
+     "q": "Je splitst een resultaat op in een boom en wilt niet overal even diep gaan. Zet de stappen in de goede volgorde.",
      "kind": "order",
      "items": [
       "Teken het eerste niveau en zet de data erbij",
-      "Zoek de tak met het grootste gat en de minste duidelijkheid",
-      "Deel die tak op tot een team erop kan handelen",
+      "Zoek de tak die het verst achterblijft en het minst duidelijk is",
+      "Deel die tak op tot een team er iets mee kan doen",
       "Laat de kleine takken op hun niveau en controleer dat elk niveau data en een eigenaar heeft"
      ],
      "why": "De data bepalen waar je dieper gaat, dus die komen eerst. Pas dan deel je op, en alleen onder de tak die dat nodig heeft. Als laatste controleer je dat elk niveau te meten en te beheren is."
@@ -2936,9 +2936,9 @@ export default {
    "said": "Wat je hoort in projecten: “Die pijl ziet er logisch uit. Heeft iemand ooit gecheckt of het hier ook klopt?”",
    "recall": [
     {
-     "q": "Op de strategiekaart heeft één doel geen maatstaf op de scorecard. Wat zegt dat?",
+     "q": "Een strategiekaart tekent de doelen van een bedrijf; de scorecard zet bij elk doel een maatstaf, een cijfer. Eén doel op de kaart heeft geen maatstaf. Wat zegt dat?",
      "options": [
-      "Een weescijfer: verplaats het doel naar de maandrapportage",
+      "Het doel doet niet mee: verplaats het naar de maandrapportage",
       "Nog niets: een doel krijgt pas een maatstaf als het rood wordt",
       "Een gat: voeg er een maatstaf voor toe en spreek een eigenaar af",
       "Een fout in de kaart: haal het doel eraf tot het een maatstaf heeft"
@@ -2947,7 +2947,7 @@ export default {
      "why": "Een doel zonder maatstaf is een gat in het verhaal: niemand ziet of het beweegt. Weescijfers zijn het omgekeerde: maatstaven zonder doel."
     },
     {
-     "q": "Op de strategiekaart van een bedrijf loopt een pijl van “meer training” naar “meer winst”. Dit jaar stegen ze allebei. “Zie je wel, de kaart klopt,” zegt de directeur. Welk bezwaar past bij de kritiek van onderzoeker Hanne Nørreklit?",
+     "q": "Een bedrijf tekende zijn strategie met een pijl van “meer training” naar “meer winst”. Dit jaar stegen ze allebei. “Zie je wel, de pijl klopt,” zegt de directeur. Wat is het sterkste bezwaar?",
      "options": [
       "“Training hoort op zo’n kaart onder processen.”",
       "“Winst is geen goed cijfer om een strategie te volgen.”",
@@ -2955,7 +2955,7 @@ export default {
       "“De winst kan ook door iets anders gestegen zijn.”"
      ],
      "answer": "“De winst kan ook door iets anders gestegen zijn.”",
-     "why": "Een pijl is een verwachting, geen bewijs. Misschien trok de markt aan. Ook kan training pas na een jaar effect hebben, en dan hoort deze winst er niet bij. Kijk dus wat er tussen die twee gebeurt: maakten de getrainde mensen echt minder fouten?"
+     "why": "Een pijl is een verwachting, geen bewijs, en samen stijgen kan toeval of de markt zijn. Onderzoeker Hanne Nørreklit had die kritiek op zulke kaarten. Kijk wat er tussen de twee gebeurt: maakten de getrainde mensen echt minder fouten?"
     },
     {
      "q": "Je verwachtte dat orders sneller klaar zouden zijn als je de drukste machine sneller ombouwt. Na zes maanden is het ombouwen een derde korter, maar orders duren nog even lang. Wat doe je eerst?",
@@ -2998,7 +2998,7 @@ export default {
      "why": "Loonkosten en omzet volgen uit hoe ze worden uitgerekend. Of training, snelheid of reactietijd het gewenste effect hebben, hangt van mensen en omstandigheden af en moet je toetsen."
     },
     {
-     "q": "Je toetst de pijl van kortere omstellingen naar kortere doorlooptijd, met een verwachte vertraging van twee maanden. Koppel elk beeld aan de conclusie.",
+     "q": "Op een strategiekaart staat een pijl: kortere omsteltijden leiden tot kortere doorlooptijd, na ongeveer twee maanden. Je kijkt in de cijfers of dat klopt. Welke conclusie hoort bij elk beeld?",
      "kind": "match",
      "pairs": [
       [
@@ -3018,10 +3018,10 @@ export default {
        "Iets anders verklaart die daling"
       ]
      ],
-     "why": "Een toets vraagt eerst een verandering aan het begin van de pijl, en daarna een effect in de verwachte volgorde. Komt het effect eerder, dan kan de pijl het niet hebben veroorzaakt."
+     "why": "Een toets vraagt eerst een verandering aan het begin van de pijl, en daarna een effect in de verwachte volgorde. Daalde de doorlooptijd al eerder, dan kan de omsteltijd die daling niet hebben veroorzaakt."
     },
     {
-     "q": "De HR-directeur van een metaalbedrijf eist een eigen vak op de strategiekaart, met het aantal gehouden functioneringsgesprekken. Geen ander vak leunt daarop. Wat is je beste antwoord?",
+     "q": "Een strategiekaart tekent doelen als vakken, met pijlen van oorzaak naar gevolg. De HR-directeur eist een eigen vak met “aantal gehouden functioneringsgesprekken”. Geen ander doel hangt daarvan af. Wat is je beste antwoord?",
      "kind": "best",
      "options": [
       "Het vak toevoegen, zodat ook HR zich in de strategie herkent en blijft meedoen",
@@ -3034,7 +3034,7 @@ export default {
      "why": "De vraag naar het doel geeft HR een plek als die er is, met een cijfer dat iets zegt. Alleen verwijzen naar de rapportage klopt voor dit cijfer, maar laat liggen wat HR wel bijdraagt, en dat is pas het beste als er geen doel blijkt te zijn."
     },
     {
-     "q": "Het managementteam van een metaalbedrijf kan dit halfjaar één pijl van zijn strategiekaart toetsen. Welke stel je voor?",
+     "q": "Op een strategiekaart is elke pijl een verwacht verband tussen twee doelen. Het managementteam van een metaalbedrijf kan dit halfjaar één pijl nakijken met cijfers. Welke stel je voor?",
      "options": [
       "Lagere inkoopprijs naar meer marge: de cijfers liggen al klaar",
       "Kortere levertijd naar meer orders: vorig jaar twee keer bevestigd",
@@ -3263,15 +3263,15 @@ export default {
      "why": "Datum, telling en deelzendingen veranderen het cijfer zelf. Het doel en degene die het toelicht horen bij de KPI-kaart, maar veranderen niet wat er wordt geteld."
     },
     {
-     "q": "Twee afdelingen melden voor dezelfde week een ander cijfer. Zet de stappen in de goede volgorde.",
+     "q": "Twee afdelingen melden voor dezelfde week een ander percentage “op tijd geleverd”. Je wilt één afgesproken manier van rekenen. Zet de stappen in de goede volgorde.",
      "kind": "order",
      "items": [
       "Vraag beide hoe ze het hebben uitgerekend",
-      "Zet hun antwoorden op de vier vragen naast elkaar",
-      "Zoek de vraag waarop ze anders antwoorden",
-      "Kies samen één antwoord en schrijf het op"
+      "Leg naast elkaar wat ze tellen, hoe, wanneer en uit welke bron",
+      "Zoek het punt waarop ze het anders doen",
+      "Kies samen één regel en schrijf die op"
      ],
-     "why": "Eerst haal je de regels boven tafel, dan zoek je het verschil, en pas daarna kies je. Wie meteen kiest, discussieert over cijfers in plaats van over regels."
+     "why": "Eerst haal je de manieren van rekenen boven tafel, dan zoek je het verschil, en pas daarna kies je. Wie meteen kiest, discussieert over uitkomsten in plaats van over regels."
     }
    ],
    "situation": {
@@ -3468,7 +3468,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Een kaart voor “onderhoud op tijd” noemt de naam, de formule, wat telt, de bron, de frequentie, de eigenaar en het doel. Een collega zegt dat hij klaar is. Welke velden ontbreken nog? Kies alle juiste antwoorden.",
+     "q": "Op een KPI-kaart leg je vast hoe een cijfer werkt. De kaart voor “onderhoud op tijd” noemt naam, formule, wat telt, bron, frequentie, eigenaar en doel. Wat ontbreekt nog? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Het besluit dat het cijfer ondersteunt",
@@ -3688,7 +3688,7 @@ export default {
      "why": "Een wijziging kost reeks, doelen en vertrouwen en is alleen te verantwoorden als een besluit er beter van wordt. Smaak of gewenning is dat niet."
     },
     {
-     "q": "Je draait drie maanden de oude en de nieuwe regel naast elkaar. Het nieuwe cijfer ligt elke week ongeveer vier punten lager. Wat concludeer je?",
+     "q": "Je verandert de regel waarmee een cijfer wordt berekend. Drie maanden reken je op de oude én de nieuwe manier. De nieuwe uitkomst ligt elke week ongeveer vier punten lager. Wat concludeer je?",
      "options": [
       "Het werk is vier punten slechter geworden, want het verschil blijft bestaan",
       "De nieuwe regel is onbetrouwbaar, want hij wijkt af van de oude",
@@ -3700,7 +3700,7 @@ export default {
     },
     {
      "kind": "best",
-     "q": "De ruwe tijdstippen van melding en herstel zijn drie jaar bewaard. De directeur wil één lange, vergelijkbare reeks voor het jaarverslag. Wat is de beste aanpak?",
+     "q": "Je hebt de regel veranderd voor wanneer een stroomstoring “hersteld” is. De tijdstippen van melding en herstel zijn drie jaar bewaard. De directeur wil in het jaarverslag één vergelijkbare reeks. Wat is de beste aanpak?",
      "options": [
       "De drie jaar herberekenen met de nieuwe regel en dat vermelden",
       "Een nieuwe reeks beginnen en de oude afsluiten met een notitie",
@@ -3752,7 +3752,7 @@ export default {
      "why": "Een goede reden is dat het cijfer een besluit misleidt. Smaak, een nieuwe standaard van het systeem en een groen cijfer zijn geen reden op zich."
     },
     {
-     "q": "Koppel elke situatie aan de aanpak die erbij past.",
+     "q": "Je gaat de regel veranderen waarmee een cijfer wordt berekend, en er is al een reeks uitkomsten en een doel. Wat doe je in elke situatie?",
      "kind": "match",
      "pairs": [
       [
@@ -3775,13 +3775,13 @@ export default {
      "why": "Wat je nog hebt en wat je wilt bepaalt de weg: herberekenen vraagt ruwe gegevens, een nieuwe reeks past zonder gegevens, naast elkaar meten past bij onzekerheid, en samen laten lopen bij een lopend doel."
     },
     {
-     "q": "Een nieuw systeem gaat in gebruik. Zet de stappen voor een KPI in de goede volgorde.",
+     "q": "Een bedrijf neemt een nieuw systeem in gebruik. Hoe een cijfer wordt berekend, staat op zijn KPI-kaart, maar het systeem rekent misschien anders. Zet de stappen in de goede volgorde.",
      "kind": "order",
      "items": [
-      "Reken de KPI over dezelfde weken uit in het oude en het nieuwe systeem",
-      "Leg het verschil naast de KPI-kaart",
+      "Reken het cijfer over dezelfde weken uit in het oude en het nieuwe systeem",
+      "Leg het gevonden verschil naast de KPI-kaart",
       "Laat de eigenaar kiezen: de kaart of het systeem aanpassen",
-      "Zet een notitie op de grafiek bij de ingangsdatum"
+      "Zet bij de ingangsdatum een notitie op de grafiek"
      ],
      "why": "Eerst meet je het verschil, dan leg je het naast de regel, dan beslist de eigenaar en pas daarna markeer je de grafiek. Zo is de sprong uitgelegd voordat iemand hem ziet."
     }
@@ -3947,7 +3947,7 @@ export default {
    "said": "Wat je hoort in projecten: “Welk cijfer is nu het goede? Dat uit het directierapport of dat uit ons eigen dashboard?”",
    "recall": [
     {
-     "q": "Een regel in het KPI-woordenboek heeft iets extra’s boven de KPI-kaart van een team. Wat is dat?",
+     "q": "Een KPI-kaart legt voor een team vast hoe een cijfer wordt gemeten. Een bedrijf verzamelt die definities in een KPI-woordenboek. Wat staat daar extra bij elk cijfer?",
      "hint": "Denk aan wat je nodig hebt als een definitie later verandert.",
      "options": [
       "Een doel voor het komende jaar en een actiegrens bij het cijfer",
@@ -3971,7 +3971,7 @@ export default {
     },
     {
      "kind": "best",
-     "q": "Fabriek 2 meet leverbetrouwbaarheid tegen de eerst bevestigde datum en wil dat zo houden. Het concern rapporteert tegen de gevraagde datum. Wat is je beste advies?",
+     "q": "Van de drie fabrieken meet fabriek 2 leverbetrouwbaarheid tegen de eerst bevestigde datum en wil dat zo houden. Het concern rapporteert tegen de datum die de klant vroeg. Wat is je beste advies?",
      "options": [
       "Haar cijfer een eigen naam geven en in het woordenboek verwijzen naar het groepscijfer",
       "Haar cijfer dezelfde naam laten houden, met een voetnoot in het concernrapport over de andere regel",
@@ -3994,7 +3994,7 @@ export default {
      "why": "Staat de berekening op één plek, dan kunnen de rapporten niet uit elkaar lopen. Een notitie of een samenvoeging laat de drie formules bestaan, en een gemiddelde maakt er een vierde bij."
     },
     {
-     "q": "Een cijfer voor de directie heeft een definitie, een bron, een versie en een eigenaar. Wat ontbreekt er nog in de check?",
+     "q": "De directie gaat beslissen op een cijfer. De definitie, de bron, de versie en de eigenaar heb je gecontroleerd. Wat zet je er nog bij, zodat de directie niet te veel uit het cijfer afleidt?",
      "options": [
       "Een tweede cijfer dat hetzelfde meet, ter bevestiging",
       "Een grafiek met de scores van de drie fabrieken",
@@ -4002,12 +4002,12 @@ export default {
       "Een goedkeuring van de controller van het concern"
      ],
      "answer": "Eén zin over wat het cijfer verbergt",
-     "why": "De vijfde controle is wat de directie verkeerd kan lezen. Een tweede cijfer, een fabrieksgrafiek of een handtekening vervangt dat niet."
+     "why": "Een cijfer laat altijd iets niet zien, bijvoorbeeld een paar grote orders die ver te laat zijn. Eén zin daarover voorkomt een verkeerde conclusie. Een tweede cijfer, een fabrieksgrafiek of een handtekening doet dat niet."
     }
    ],
    "practice": [
     {
-     "q": "Koppel elke bevinding aan de controle voor de directie die het betreft.",
+     "q": "Voordat een cijfer naar de directie gaat, kijk je naar de bron, de eigenaar, de versie en wat het cijfer verbergt. Bij welk van die vier punten hoort elke bevinding?",
      "kind": "match",
      "pairs": [
       [
@@ -4030,7 +4030,7 @@ export default {
      "why": "Verouderde gegevens zijn een kwestie van de bron, een onbekend beheer van de eigenaar, een ongemarkeerde wijziging van de versie, en uitschieters die in het gemiddelde verdwijnen horen bij wat het cijfer verbergt."
     },
     {
-     "q": "Welke afspraken horen bij een groepsdefinitie met lokale varianten? Kies alle juiste antwoorden.",
+     "q": "Een concern legt vast hoe al zijn fabrieken een cijfer tellen, maar een fabriek mag een eigen variant hebben. Welke afspraken horen daarbij? Kies alle juiste antwoorden.",
      "kind": "all",
      "options": [
       "Dezelfde naam betekent dezelfde definitie",

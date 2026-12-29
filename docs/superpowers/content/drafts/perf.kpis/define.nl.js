@@ -129,15 +129,15 @@ export default {
           why: 'Datum, telling en deelzendingen veranderen het cijfer zelf. Het doel en degene die het toelicht horen bij de KPI-kaart, maar veranderen niet wat er wordt geteld.',
         },
         {
-          q: 'Twee afdelingen melden voor dezelfde week een ander cijfer. Zet de stappen in de goede volgorde.',
+          q: 'Twee afdelingen melden voor dezelfde week een ander percentage “op tijd geleverd”. Je wilt één afgesproken manier van rekenen. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
             'Vraag beide hoe ze het hebben uitgerekend',
-            'Zet hun antwoorden op de vier vragen naast elkaar',
-            'Zoek de vraag waarop ze anders antwoorden',
-            'Kies samen één antwoord en schrijf het op',
+            'Leg naast elkaar wat ze tellen, hoe, wanneer en uit welke bron',
+            'Zoek het punt waarop ze het anders doen',
+            'Kies samen één regel en schrijf die op',
           ],
-          why: 'Eerst haal je de regels boven tafel, dan zoek je het verschil, en pas daarna kies je. Wie meteen kiest, discussieert over cijfers in plaats van over regels.',
+          why: 'Eerst haal je de manieren van rekenen boven tafel, dan zoek je het verschil, en pas daarna kies je. Wie meteen kiest, discussieert over uitkomsten in plaats van over regels.',
         },
       ],
       situation: {
@@ -281,14 +281,14 @@ export default {
           why: 'Een wijziging kost reeks, doelen en vertrouwen en is alleen te verantwoorden als een besluit er beter van wordt. Smaak of gewenning is dat niet.',
         },
         {
-          q: 'Je draait drie maanden de oude en de nieuwe regel naast elkaar. Het nieuwe cijfer ligt elke week ongeveer vier punten lager. Wat concludeer je?',
+          q: 'Je verandert de regel waarmee een cijfer wordt berekend. Drie maanden reken je op de oude én de nieuwe manier. De nieuwe uitkomst ligt elke week ongeveer vier punten lager. Wat concludeer je?',
           options: ['Het werk is vier punten slechter geworden, want het verschil blijft bestaan', 'De nieuwe regel is onbetrouwbaar, want hij wijkt af van de oude', 'Een vaste verschuiving door de regel, dus oud en nieuw zijn te vertalen', 'Drie maanden zijn te weinig om iets te kunnen zeggen over de regel'],
           answer: 'Een vaste verschuiving door de regel, dus oud en nieuw zijn te vertalen',
           why: 'Een verschil dat elke week even groot is, komt door de regel en niet door het werk. Daardoor kun je het doel en de oude reeks omrekenen.',
         },
         {
           kind: 'best',
-          q: 'De ruwe tijdstippen van melding en herstel zijn drie jaar bewaard. De directeur wil één lange, vergelijkbare reeks voor het jaarverslag. Wat is de beste aanpak?',
+          q: 'Je hebt de regel veranderd voor wanneer een stroomstoring “hersteld” is. De tijdstippen van melding en herstel zijn drie jaar bewaard. De directeur wil in het jaarverslag één vergelijkbare reeks. Wat is de beste aanpak?',
           options: ['De drie jaar herberekenen met de nieuwe regel en dat vermelden', 'Een nieuwe reeks beginnen en de oude afsluiten met een notitie', 'Oude en nieuwe cijfers als één doorlopende lijn tonen', 'De nieuwe cijfers tonen en het verschil niet noemen'],
           answer: 'De drie jaar herberekenen met de nieuwe regel en dat vermelden',
           close: 'Een nieuwe reeks beginnen en de oude afsluiten met een notitie',
@@ -325,7 +325,7 @@ export default {
           why: 'Een goede reden is dat het cijfer een besluit misleidt. Smaak, een nieuwe standaard van het systeem en een groen cijfer zijn geen reden op zich.',
         },
         {
-          q: 'Koppel elke situatie aan de aanpak die erbij past.',
+          q: 'Je gaat de regel veranderen waarmee een cijfer wordt berekend, en er is al een reeks uitkomsten en een doel. Wat doe je in elke situatie?',
           kind: 'match',
           pairs: [
             ['De ruwe tijdstippen zijn bewaard', 'De geschiedenis herberekenen met de nieuwe regel'],
@@ -336,13 +336,13 @@ export default {
           why: 'Wat je nog hebt en wat je wilt bepaalt de weg: herberekenen vraagt ruwe gegevens, een nieuwe reeks past zonder gegevens, naast elkaar meten past bij onzekerheid, en samen laten lopen bij een lopend doel.',
         },
         {
-          q: 'Een nieuw systeem gaat in gebruik. Zet de stappen voor een KPI in de goede volgorde.',
+          q: 'Een bedrijf neemt een nieuw systeem in gebruik. Hoe een cijfer wordt berekend, staat op zijn KPI-kaart, maar het systeem rekent misschien anders. Zet de stappen in de goede volgorde.',
           kind: 'order',
           items: [
-            'Reken de KPI over dezelfde weken uit in het oude en het nieuwe systeem',
-            'Leg het verschil naast de KPI-kaart',
+            'Reken het cijfer over dezelfde weken uit in het oude en het nieuwe systeem',
+            'Leg het gevonden verschil naast de KPI-kaart',
             'Laat de eigenaar kiezen: de kaart of het systeem aanpassen',
-            'Zet een notitie op de grafiek bij de ingangsdatum',
+            'Zet bij de ingangsdatum een notitie op de grafiek',
           ],
           why: 'Eerst meet je het verschil, dan leg je het naast de regel, dan beslist de eigenaar en pas daarna markeer je de grafiek. Zo is de sprong uitgelegd voordat iemand hem ziet.',
         },
@@ -481,7 +481,7 @@ export default {
       said: 'Wat je hoort in projecten: “Welk cijfer is nu het goede? Dat uit het directierapport of dat uit ons eigen dashboard?”',
       recall: [
         {
-          q: 'Een regel in het KPI-woordenboek heeft iets extra’s boven de KPI-kaart van een team. Wat is dat?', hint: 'Denk aan wat je nodig hebt als een definitie later verandert.',
+          q: 'Een KPI-kaart legt voor een team vast hoe een cijfer wordt gemeten. Een bedrijf verzamelt die definities in een KPI-woordenboek. Wat staat daar extra bij elk cijfer?', hint: 'Denk aan wat je nodig hebt als een definitie later verandert.',
           options: ['Een doel voor het komende jaar en een actiegrens bij het cijfer', 'Een versienummer, de ingangsdatum en wat er veranderde', 'Een grafiek van de laatste vijf jaar met de trend', 'De namen van de mensen die het cijfer bekijken'],
           answer: 'Een versienummer, de ingangsdatum en wat er veranderde',
           why: 'Het woordenboek is de kaart met geschiedenis. Doel en actiegrens staan al op de kaart, en een grafiek of lijst van kijkers hoort er niet bij.',
@@ -494,7 +494,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Fabriek 2 meet leverbetrouwbaarheid tegen de eerst bevestigde datum en wil dat zo houden. Het concern rapporteert tegen de gevraagde datum. Wat is je beste advies?',
+          q: 'Van de drie fabrieken meet fabriek 2 leverbetrouwbaarheid tegen de eerst bevestigde datum en wil dat zo houden. Het concern rapporteert tegen de datum die de klant vroeg. Wat is je beste advies?',
           options: ['Haar cijfer een eigen naam geven en in het woordenboek verwijzen naar het groepscijfer', 'Haar cijfer dezelfde naam laten houden, met een voetnoot in het concernrapport over de andere regel', 'De regel van de fabriek met het hoogste cijfer als groepsregel nemen', 'De fabriek haar regel laten vervangen door het gemiddelde van de andere twee'],
           answer: 'Haar cijfer een eigen naam geven en in het woordenboek verwijzen naar het groepscijfer',
           close: 'Haar cijfer dezelfde naam laten houden, met een voetnoot in het concernrapport over de andere regel',
@@ -507,15 +507,15 @@ export default {
           why: 'Staat de berekening op één plek, dan kunnen de rapporten niet uit elkaar lopen. Een notitie of een samenvoeging laat de drie formules bestaan, en een gemiddelde maakt er een vierde bij.',
         },
         {
-          q: 'Een cijfer voor de directie heeft een definitie, een bron, een versie en een eigenaar. Wat ontbreekt er nog in de check?',
+          q: 'De directie gaat beslissen op een cijfer. De definitie, de bron, de versie en de eigenaar heb je gecontroleerd. Wat zet je er nog bij, zodat de directie niet te veel uit het cijfer afleidt?',
           options: ['Een tweede cijfer dat hetzelfde meet, ter bevestiging', 'Een grafiek met de scores van de drie fabrieken', 'Eén zin over wat het cijfer verbergt', 'Een goedkeuring van de controller van het concern'],
           answer: 'Eén zin over wat het cijfer verbergt',
-          why: 'De vijfde controle is wat de directie verkeerd kan lezen. Een tweede cijfer, een fabrieksgrafiek of een handtekening vervangt dat niet.',
+          why: 'Een cijfer laat altijd iets niet zien, bijvoorbeeld een paar grote orders die ver te laat zijn. Eén zin daarover voorkomt een verkeerde conclusie. Een tweede cijfer, een fabrieksgrafiek of een handtekening doet dat niet.',
         },
       ],
       practice: [
         {
-          q: 'Koppel elke bevinding aan de controle voor de directie die het betreft.',
+          q: 'Voordat een cijfer naar de directie gaat, kijk je naar de bron, de eigenaar, de versie en wat het cijfer verbergt. Bij welk van die vier punten hoort elke bevinding?',
           kind: 'match',
           pairs: [
             ['De gegevens zijn voor het laatst drie weken geleden bijgewerkt', 'Bron'],
@@ -526,7 +526,7 @@ export default {
           why: 'Verouderde gegevens zijn een kwestie van de bron, een onbekend beheer van de eigenaar, een ongemarkeerde wijziging van de versie, en uitschieters die in het gemiddelde verdwijnen horen bij wat het cijfer verbergt.',
         },
         {
-          q: 'Welke afspraken horen bij een groepsdefinitie met lokale varianten? Kies alle juiste antwoorden.',
+          q: 'Een concern legt vast hoe al zijn fabrieken een cijfer tellen, maar een fabriek mag een eigen variant hebben. Welke afspraken horen daarbij? Kies alle juiste antwoorden.',
           kind: 'all',
           options: [
             'Dezelfde naam betekent dezelfde definitie',

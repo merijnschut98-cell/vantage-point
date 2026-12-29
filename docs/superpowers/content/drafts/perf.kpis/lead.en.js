@@ -101,7 +101,7 @@ export default {
           why: 'The number before the kink is in order and the number after it is not, so the problem sits between them. More crews do not help if the job itself does not lead to a connection.',
         },
         {
-          q: 'A factory has a full warehouse of good parts, but the customer complains. Which explanation fits best?',
+          q: 'A factory has its warehouse full of good parts ready, and yet the customer is unhappy with the deliveries. Which explanation fits best?',
           options: ['Output is good, but delivery time and quality on arrival matter to the buyer too', 'The activity is too low, because too little was produced for the demand', 'The input is wrong, because the raw material was too cheap to be good', 'The outcome has already been measured and so can no longer be changed by the work'],
           answer: 'Output is good, but delivery time and quality on arrival matter to the buyer too',
           why: 'Good parts in the warehouse are output. The outcome arises at the customer: if the order arrives late or damaged, it disappoints. Too little activity does not fit a full warehouse.',
@@ -120,10 +120,10 @@ export default {
           why: 'From left to right: what you put in, what people do, what comes out and what the customer notices of it.',
         },
         {
-          q: 'Put these numbers of a grid operator in order from front to back in the chain.',
+          q: 'These numbers of a grid operator follow each other in the work. Put them in the order in which they happen, from first to last.',
           kind: 'order',
           items: ['Crews scheduled', 'Jobs done', 'Connections live', 'Customers satisfied'],
-          why: 'Each number leads the number after it and lags the number before it.',
+          why: 'First crews are scheduled, then they do jobs, that brings connections into use and only then can a customer be satisfied. Each number leads the number after it.',
         },
         {
           q: 'Which of these numbers of a factory are output? Select the correct answers.',
@@ -261,7 +261,7 @@ export default {
       said: 'What you hear in projects: “We already measure the outcome every month. What can we see earlier?”',
       recall: [
         {
-          q: 'A maintenance manager calls “breakdown hours per month” leading for delivery reliability and wants the crew to steer on it. What do you say?',
+          q: 'A plant delivers late when the press stops. The maintenance manager calls “press breakdown hours per month” leading for delivery reliability and wants the crew to steer on it. What do you say?',
           options: ['No, breakdown hours are a result of the press and so not leading', 'Yes, and because it leads, it is straight away a good steering number', 'It leads delivery, but itself follows maintenance; look one step earlier', 'No, because a leading number must be an input, and this is not one'],
           answer: 'It leads delivery, but itself follows maintenance; look one step earlier',
           why: 'Breakdowns come before the late delivery, so for delivery they lead. But they themselves follow maintenance that was missed, and the crew cannot push them down this week. Preventive maintenance on time sits one step earlier and can be steered. A leading number need not be an input.',
@@ -302,10 +302,10 @@ export default {
       ],
       practice: [
         {
-          q: 'Put these numbers of a press line in order from front to back in the chain.',
+          q: 'These numbers of a press line follow each other in the work. Put them in the order in which they happen, from first to last.',
           kind: 'order',
           items: ['Raw material ordered in time', 'Presses run', 'Good parts ready', 'Order delivered on time'],
-          why: 'First the input, then the activity, then the output and finally the outcome at the customer.',
+          why: 'Without raw material the presses do not run, running gives good parts and only then can the order leave on time. So each number leads the next.',
         },
         {
           q: 'Match each result to a leading number that fits it.',
@@ -469,7 +469,7 @@ export default {
       recall: [
         {
           kind: 'best',
-          q: 'For delivery reliability a crew chooses between two candidates: the number of meetings held (the crew fully controls it) and the share of orders released with the material present (planner and purchasing steer it together). Which is the best first leading number?',
+          q: 'A crew looks for a leading number for delivery reliability. Candidate one: the number of meetings held, which the crew controls itself. Candidate two: the share of orders released with material present, steered by planner and purchasing together. Which is the best choice?',
           options: [
             'The number of meetings held, because the crew has it fully in its own hands',
             'Both in one combined number, so the crew does not have to miss an angle',
@@ -514,7 +514,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each number to what is wrong or right about it against the two requirements for a leading number.',
+          q: 'A leading number has to really predict the result, and the team has to be able to move it. What is the case for each number?',
           kind: 'match',
           pairs: [
             ['Meetings the crew holds', 'Easy to move, predicts little'],
@@ -525,13 +525,13 @@ export default {
           why: 'Each number is held against the two requirements: in the team’s hands and really moves the result.',
         },
         {
-          q: 'Put the steps of the test with two lines in the right order.',
+          q: 'You want to know whether a crew’s leading number predicts the result. You do that with two lines in a chart. Put the steps in the right order.',
           kind: 'order',
           items: ['Collect both numbers per week', 'Put them one under the other in one chart', 'Look whether the lines move together', 'Ask the crew why it would work'],
-          why: 'First the data, then the picture, then reading and finally the explanation that makes a pointer testable.',
+          why: 'Without weekly numbers there is nothing to draw, only in the chart do you see whether they move together, and then you ask for the explanation. That turns a pointer into something you can test.',
         },
         {
-          q: 'You lay the leading number next to delivery reliability, with an expected delay of two weeks. What belongs to a good approach? Select the correct answers.',
+          q: 'You put a leading number and delivery reliability in one chart. You expect delivery to follow about two weeks later. What belongs to a fair test? Select the correct answers.',
           kind: 'all',
           options: [
             'You first estimate the delay from how the work runs',
@@ -545,7 +545,7 @@ export default {
             'You say beforehand how many weeks you expect',
             'You also look at weeks in which the result disappointed',
           ],
-          why: 'A delay named beforehand from the process can prove wrong and makes the test fair. Shifting until it fits will always find something.',
+          why: 'A delay you estimate from the work beforehand can prove wrong, which makes the test fair. Bad weeks belong in it too. Shifting until it fits always finds something, and three weeks is too short.',
         },
       ],
       situation: {
@@ -680,10 +680,10 @@ export default {
           why: 'Dual assurance: a leading number, such as inspections on time, next to a lagging number that also counts near misses. Waiting for accidents comes too late, and counting inspections alone does not check whether they do anything.',
         },
         {
-          q: 'The director wants to know whether the leading number “inspections” keeps the grid in good shape for ten years. What is the honest answer?',
-          options: ['We do not know that yet; we test the link against a lagging number', 'Yes, the inspections have hit the target for three years, a good sign', 'No, inspections are an activity, and an activity predicts nothing', 'That can be said once a cable fails; until then we follow the count'],
-          answer: 'We do not know that yet; we test the link against a lagging number',
-          why: 'Being honest about what you do not know, with a plan to test it, is more credible than a certain yes or no. Waiting for a failure removes the test, and an activity can predict something if it changes the work.',
+          q: 'At a grid operator you steer on “number of inspections”, as a leading number for a reliable power grid. The director asks whether this keeps the grid in good shape ten years from now. What is the honest answer?',
+          options: ['We do not know that yet; we test the link against outage figures', 'Yes, the inspections have hit the target for three years, a good sign', 'No, inspections are an activity, and an activity predicts nothing', 'That can be said once a cable fails; until then we follow the count'],
+          answer: 'We do not know that yet; we test the link against outage figures',
+          why: 'Being honest about what you do not know, with a plan to test it, is more credible than a certain yes or no. Waiting for a failure removes the test, and inspections can predict something if they change the work.',
         },
         {
           kind: 'best',
@@ -724,21 +724,21 @@ export default {
           why: 'Counts of things done are easy to fill. Findings that are resolved and material that is ready show that the work changes.',
         },
         {
-          q: 'Put the steps for presenting a leading number for a slow result honestly in the right order.',
+          q: 'You think a number you track now says something about a result that only shows in years. You explain this honestly to management. Put the steps in the right order.',
           kind: 'order',
           items: ['Say what you know', 'Say what you suspect', 'Say what you are testing and when', 'After the test period, report what you found'],
           why: 'First what is certain, then the assumption, then the plan to test it and finally what the test showed.',
         },
         {
-          q: 'Match each question to the weakness it tests.',
+          q: 'Someone proposes a number that should predict a result, but only counts an activity. You ask four questions. Which weakness does each question expose?',
           kind: 'match',
           pairs: [
-            ['What would have to be true to move the result?', 'The missing link'],
-            ['What does someone do differently when this is red?', 'The missing behaviour'],
-            ['How do you reach it without the work changing?', 'The easy filling'],
-            ['Which result do we measure next to it?', 'The missing check'],
+            ['What would have to be true to move the result?', 'It may have no link to the result'],
+            ['What does someone do differently when this is red?', 'Nobody may act on it'],
+            ['How do you reach it without the work changing?', 'It can be met without better work'],
+            ['Which result do we measure next to it?', 'A gain here may quietly harm something else'],
           ],
-          why: 'Each question exposes a different weakness of a leading number that only counts an activity.',
+          why: 'Each question exposes something else: whether the result really depends on the number, whether anyone acts on it, whether you can meet it without better work and whether you see what the gain costs elsewhere.',
         },
       ],
       situation: {

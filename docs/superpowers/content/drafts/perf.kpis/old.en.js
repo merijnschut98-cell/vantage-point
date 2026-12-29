@@ -125,7 +125,7 @@ export default {
           why: 'The customer wants to know, so report it. But nobody acts on it, so it is not a KPI for the team. A target does not turn a number into something people steer on.',
         },
         {
-          q: 'Match each number a team wants to improve with the number you put beside it.',
+          q: 'A team wants to improve a number. You put a second number beside it, to see whether the gain comes at the cost of something else. Which second number goes with which number?',
           kind: 'match',
           pairs: [
             ['Customer calls handled per hour', 'Customers who call again within a week'],
@@ -274,26 +274,26 @@ export default {
       ],
       practice: [
         {
-          q: 'Which of these are team numbers from a team’s own branch, rather than a slice of the result at the top? Choose all that apply.',
+          q: 'A team wants numbers about its own work, not just a piece of the company goal. Which numbers are those? Choose all that apply.',
           kind: 'all',
           options: ['Plant costs down 5%, on the team board', 'Minutes of unplanned stops per shift on the team’s own line', 'Lead time down 20%, for work preparation', 'Share of jobs with permit and materials ready before planning', 'Company profit growth as the number for the crews'],
           answers: ['Minutes of unplanned stops per shift on the team’s own line', 'Share of jobs with permit and materials ready before planning'],
-          why: 'Stops on its own line and getting its own jobs ready are things a team can move. The plant’s costs, lead time and profit are slices of the result.',
+          why: 'Stops on its own line and getting its own jobs ready are things a team can move. The plant’s costs, lead time and profit are just the company goal cut into pieces.',
         },
         {
-          q: 'Good output of a press line drops sharply in some weeks. Over eight weeks the hours stood at 80, the running share between 58 and 76%, the rate at 200 parts per running hour and the good share at 97 or 98%. Which branch do you split to explain the bad weeks?',
-          options: ['The hours, since nothing comes off the line without them', 'The running share, since the weeks differ on that one', 'The rate, since running faster makes up for a bad week', 'The good share, since bad parts are wasted time'],
-          answer: 'The running share, since the weeks differ on that one',
+          q: 'Good output = hours × running share × rate × good share. For eight weeks there were 80 hours. The line ran 58 to 76% of them, at 200 parts per running hour, and 97 or 98% were good. Where do you look for the bad weeks?',
+          options: ['At the hours, since nothing comes off the line without them', 'At the running share, since the weeks differ on that one', 'At the rate, since running faster makes up for a bad week', 'At the good share, since bad parts are wasted time'],
+          answer: 'At the running share, since the weeks differ on that one',
           why: 'The other three hardly move, so they do not make a week good or bad. They still matter: a steady branch that stands low can be a good place to look for gains. That is a different question.',
         },
         {
-          q: 'You have drawn a first tree. Put the next steps in the right order.',
+          q: 'You have drawn a tree with a result at the top and the first branches below. Put the next steps in the right order.',
           kind: 'order',
-          items: ['Collect the figures of the past weeks for each branch', 'Find the branch with the biggest gap to a realistic level', 'Split that branch further', 'Give the lowest branch an owner and a weekly number'],
-          why: 'Without figures you do not know where the gap is, and only after splitting do you know which lowest branch gets an owner.',
+          items: ['Collect the figures of the past weeks for each branch', 'Find the branch furthest behind what is achievable', 'Split that branch further', 'Give the lowest branch an owner and a weekly number'],
+          why: 'Without figures you do not know which branch is behind, and only after splitting do you know which lowest branch gets an owner.',
         },
         {
-          q: 'A warehouse draws two trees. The first is about costs per month: wages, rent and transport. The second is about why experienced staff leave. Which kind of tree fits which question?',
+          q: 'A warehouse draws two trees: one on monthly costs (wages, rent, transport) and one on why experienced people leave. In a math tree you add or multiply the branches into the number above; in a logic tree the branches are reasons. Which fits where?',
           options: ['A math tree for both, so you know how much the branches weigh', 'A logic tree for both, since a formula can turn out to be wrong', 'Costs: a math tree, as the items add up. Leaving: a logic tree', 'Costs: a logic tree, as the items differ. Leaving: a math tree'],
           answer: 'Costs: a math tree, as the items add up. Leaving: a logic tree',
           why: 'Wages, rent and transport together really are the costs. For leaving you can name reasons, but no sum turns those reasons into a number. A math tree would look more precise there than it is.',
@@ -414,7 +414,7 @@ export default {
       ],
       practice: [
         {
-          q: 'A card for “maintenance on time” gives the name, the formula, what counts, the source, the frequency, the owner and the target. A colleague says it is finished. Which fields are still missing? Choose all that apply.',
+          q: 'A KPI card records how a number works. The card for “maintenance on time” gives name, formula, what counts, source, frequency, owner and target. What is still missing? Choose all that apply.',
           kind: 'all',
           options: ['The decision the number serves', 'The chart of the past year', 'The trigger', 'The list of people who read the number', 'Whether higher or lower is better'],
           answers: ['The decision the number serves', 'The trigger', 'Whether higher or lower is better'],
@@ -542,16 +542,16 @@ export default {
       said: 'What you hear in projects: “That arrow looks logical. Has anyone ever checked whether it’s true here?”',
       recall: [
         {
-          q: 'On the strategy map, one objective has no measure on the scorecard. What does that tell you?',
-          options: ['An orphan: move the objective to the monthly report', 'Nothing yet: an objective needs a measure once it goes red', 'A gap: add a measure for it and decide who owns it', 'A map error: take the objective off until it has a measure'],
+          q: 'A strategy map draws a company’s objectives; the scorecard gives each objective a measure, a number. One objective on the map has no measure. What does that tell you?',
+          options: ['The objective does not count: move it to the monthly report', 'Nothing yet: an objective needs a measure once it goes red', 'A gap: add a measure for it and decide who owns it', 'A map error: take the objective off until it has a measure'],
           answer: 'A gap: add a measure for it and decide who owns it',
           why: 'An objective without a measure is a gap in the story: nobody sees whether it moves. Orphans are the reverse, measures without an objective.',
         },
         {
-          q: 'On a company’s strategy map an arrow runs from “more training” to “more profit”. This year both went up. “You see, the map is right,” says the director. Which objection fits the criticism of researcher Hanne Nørreklit?',
+          q: 'A company drew its strategy with an arrow from “more training” to “more profit”. This year both went up. “You see, the arrow is right,” says the director. What is the strongest objection?',
           options: ['“Training belongs under processes on a map like that.”', '“Profit is not a good figure to follow a strategy.”', '“A map like that needs more arrows between the goals.”', '“The profit may have risen because of something else.”'],
           answer: '“The profit may have risen because of something else.”',
-          why: 'An arrow is an expectation, not proof. Perhaps the market picked up. Training may also take a year to have an effect, and then this profit does not belong to it. So look at what happens between the two: did the trained people really make fewer mistakes?',
+          why: 'An arrow is an expectation, not proof, and rising together can be chance or the market. Researcher Hanne Nørreklit raised this criticism of such maps. Look at what happens in between: did the trained people really make fewer mistakes?',
         },
         {
           q: 'You expected orders to be finished sooner if you changed over the busiest machine faster. After six months changeovers are a third shorter, but orders still take as long. What do you do first?',
@@ -575,7 +575,7 @@ export default {
           why: 'Wage costs and revenue follow from how they are calculated. Whether training, speed or response time have the hoped-for effect depends on people and circumstances, and has to be tested.',
         },
         {
-          q: 'You test the arrow from shorter changeovers to shorter lead time, expecting a lag of two months. Match each picture to the conclusion.',
+          q: 'A strategy map has an arrow: shorter changeovers lead to shorter lead time, after about two months. You check in the numbers whether that holds. Which conclusion goes with each picture?',
           kind: 'match',
           pairs: [
             ['Changeover time falls, lead time follows after two months', 'The arrow gains support'],
@@ -583,10 +583,10 @@ export default {
             ['Changeover time stays as it was', 'The arrow has not been put to the test'],
             ['Lead time was already falling before changeover time', 'Something else explains that fall'],
           ],
-          why: 'A test needs a change at the start of the arrow first, and then an effect in the expected order. An effect that comes earlier cannot have been caused by the arrow.',
+          why: 'A test needs a change at the start of the arrow first, and then an effect in the expected order. If lead time was already falling, the changeover time cannot have caused that fall.',
         },
         {
-          q: 'The HR director of a metal company demands a box of their own on the strategy map, with the number of appraisal talks held. No other box depends on it. What is your best reply?',
+          q: 'A strategy map draws objectives as boxes, with arrows from cause to effect. The HR director demands a box of their own with “number of appraisal talks held”. No other objective depends on it. What is your best reply?',
           kind: 'best',
           options: ['Add the box, so that HR too recognises itself in the strategy and stays involved', 'Explain that HR is not a view and send the number to the report', 'Ask which strategic objective HR supports and choose a measure for that', 'Put the box under learning and growth, without arrows, until a link shows'],
           answer: 'Ask which strategic objective HR supports and choose a measure for that',
@@ -594,7 +594,7 @@ export default {
           why: 'Asking about the objective gives HR a place if there is one, with a number that says something. Only pointing to the report is right for this number, but leaves aside what HR does contribute, and is best only if no objective turns up.',
         },
         {
-          q: 'The management team of a metal company can test one arrow of its strategy map in the next six months. Which one do you propose?',
+          q: 'On a strategy map each arrow is an expected link between two objectives. The management team of a metal company can check one arrow with numbers in the next six months. Which one do you propose?',
           options: ['Lower purchase price to more margin: the figures are ready to use', 'Shorter delivery time to more orders: confirmed twice last year', 'Training to less scrap: a large budget, and nobody has checked it', 'New canteen to lower staff turnover: a small sum, not checked yet'],
           answer: 'Training to less scrap: a large budget, and nobody has checked it',
           why: 'A lot of money hangs on this arrow and there is no evidence for it. The margin follows from the sum, the delivery time is already confirmed, and little is at stake with the canteen.',

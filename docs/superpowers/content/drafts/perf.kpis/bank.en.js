@@ -58,7 +58,7 @@ export default {
         lesson: 'perf.kpis.steer',
         quote: 'If nobody would do anything different when it moves, it is a reporting number for that team, not a KPI.',
       },
-      q: 'At a haulier the planner changes routes when the trucks’ load factor drops. The drivers see the number too, but do nothing with it. What is the load factor, and for whom?',
+      q: 'At a haulier the planner changes routes when the load factor (how full the trucks are) drops. The drivers see the number too, but do nothing with it. For whom is it a KPI, a number to steer on, and for whom a reporting number?',
       options: [
         'A KPI for the planner, a reporting number for the drivers',
         'A reporting number for the planner, a KPI for the drivers',
@@ -137,7 +137,7 @@ export default {
         lesson: 'perf.kpis.basket',
         quote: 'Also agree beforehand what red means for the guard: a green push number with a red guard does not count as green.',
       },
-      q: 'A warehouse pushes orders per hour; the quality department counts damage as the guard. Speed meets its target, damage is far too high and the team leader reports a green week. What should have been settled beforehand?',
+      q: 'A warehouse wants more orders per hour. To see whether that leads to careless work, the quality department counts the damage. Speed meets its target, damage is far too high and the team leader reports a green week. What should have been settled beforehand?',
       options: [
         'A higher target for orders per hour, so that green says more',
         'What a bad damage score does to the verdict on the week',
@@ -155,10 +155,10 @@ export default {
         lesson: 'perf.kpis.basket',
         quote: 'Three: does a decision get worse if you remove a number? If not, it can go.',
       },
-      q: 'A courier firm pushes stops per driver, with damage and delivery to the wrong address as guards. A colleague wants “dents in roll cages” as a third guard. Parcels damaged that way already count under damage. What do you say?',
+      q: 'A courier firm wants more stops per driver and, as a check, watches damage and wrong deliveries. A colleague wants to track “dents in roll cages” as well. Parcels damaged that way already count under damage. What do you say?',
       options: [
-        'Add it: the more guards, the smaller the chance of missing something',
-        'Do not add it: a push number should have no more than two guards',
+        'Add it: the more check numbers, the smaller the chance of missing something',
+        'Do not add it: a goal like that should have at most two check numbers',
         'Add it, and call the stops green when the dents come down as well',
         'Do not add it: it will not make any decision a better one',
       ],
@@ -233,7 +233,7 @@ export default {
         lesson: 'perf.kpis.chain',
         quote: 'A number leads the number after it and lags the number before it.',
       },
-      q: 'A waste firm counts “containers emptied”. Which number comes earlier in the chain, so that the emptying lags it?',
+      q: 'A waste firm counts “containers emptied”. Which other number comes before the emptying in the work, and so warns earlier?',
       options: [
         'Clean material left after sorting',
         'Residents who are satisfied with the collection',
@@ -384,7 +384,7 @@ export default {
         quote: 'The lagging one counts where the control failed, near misses included.',
       },
       kind: 'best',
-      q: 'A brewery tests its glass detector before every batch. Leading number: tests done on time. You want double assurance. Which lagging number fits best next to it?',
+      q: 'Before every batch a brewery tests its glass detector and counts how often that test is done on time. You also want to see afterwards whether the protection works. Which number fits best next to it?',
       options: [
         'Times glass got past the detector, also when it was still caught',
         'Operators who have signed off the instruction for the test',
@@ -403,7 +403,7 @@ export default {
         lesson: 'perf.kpis.activity',
         quote: 'The examples in the book come from the authors’ own client work; when this lesson was written, no independent evaluation was found.',
       },
-      q: 'A director says: “4DX is scientifically proven, so our lead measures will work.” What is the right answer?',
+      q: '4DX is a method from a management book that steers on leading numbers. A director says: “4DX is scientifically proven, so our leading numbers will work.” What is the right answer?',
       options: [
         'True: the examples in the book show that it works',
         'It is practitioner advice, so steer on the result instead',
@@ -421,7 +421,7 @@ export default {
         lesson: 'perf.kpis.drivers',
         quote: 'And together they tell the whole story: if a piece is missing, the tree is not complete.',
       },
-      q: 'A pastry maker puts “time until the cake is ready” at the top, with the branches waiting for the baker, baking and decorating. Every cake also cools for two hours. What is wrong with the tree?',
+      q: 'A pastry maker draws a tree: “time until the cake is ready” at the top, below it waiting for the baker, baking and decorating. Every cake also cools for two hours. What is wrong with the tree?',
       options: [
         'The branches overlap, so the same time is counted twice',
         'A branch is missing, so part of the time appears nowhere',
@@ -440,7 +440,7 @@ export default {
         quote: 'from bottom to top with “what changes at the top if this gets better?”',
       },
       kind: 'order',
-      q: 'Read one branch of a hotel’s tree from bottom to top: from the lowest improvement to what changes at the top.',
+      q: 'A hotel wants guests to wait less for their room. Each improvement brings about the next. Put them in order, from cause to effect.',
       items: [
         'Room keys are ready before guests arrive',
         'Checking in at the desk takes less time per guest',
@@ -516,7 +516,7 @@ export default {
         lesson: 'perf.kpis.tree',
         quote: 'A branch without an owner is on paper, but nobody works on it.',
       },
-      q: 'In a print shop’s tree every branch has the same owner: the director. The branch “stops due to paper jams” has been red for three weeks and nobody has done anything. What do you change first?',
+      q: 'A print shop splits the causes of late orders into a tree and puts the director as owner on every branch. “Stops due to paper jams” has been red for three weeks and nobody has done anything. What do you change first?',
       options: [
         'Send the director a weekly report on this branch',
         'Sharpen the target at the top of the tree, so that pressure rises',
@@ -534,7 +534,7 @@ export default {
         lesson: 'perf.kpis.shape',
         quote: 'Stay shallow where it is small, or where you already know what to do.',
       },
-      q: 'In a laundry’s tree “waiting for drying” is by far the biggest branch. The waiting started on the day one of the three dryers broke down, and the part arrives on Friday. Do you split that branch further?',
+      q: 'A laundry splits the time per order into a tree. The branch “waiting for drying” is by far the biggest. That waiting started when one of the three dryers broke down, and the part arrives on Friday. Do you split that branch further?',
       options: [
         'Yes, as the biggest branch deserves the most detail in the tree',
         'Yes, a branch per dryer, so you see the waiting time per machine',
@@ -570,14 +570,14 @@ export default {
         lesson: 'perf.kpis.shape',
         quote: 'So use the scorecard for the overview and draw a tree under a number that turns red.',
       },
-      q: 'On a hotel chain’s balanced scorecard “guests who return” has turned red. The management team wants to know where the problem sits. What do you do?',
+      q: 'A hotel chain follows a balanced scorecard, one sheet with numbers in four views: money, customers, processes and learning. “Guests who return” has turned red. The management team wants to know what causes this. What do you do?',
       options: [
         'Add the numbers of the department trees to the scorecard',
-        'Put this number at the top and split out what it depends on',
+        'Draw a tree under this number of what it depends on',
         'Point to the view with the most red numbers as the cause',
         'Replace the scorecard with one big tree for the chain',
       ],
-      answer: 'Put this number at the top and split out what it depends on',
+      answer: 'Draw a tree under this number of what it depends on',
       why: 'The scorecard shows that something is off, the tree shows where to look. All tree numbers on the scorecard destroy the overview, counting red boxes names no cause, and the scorecard need not go.',
     },
     {
@@ -625,7 +625,7 @@ export default {
         quote: 'An orphan measure has no arrow to any strategic objective: move it to the report, or drop it.',
       },
       kind: 'all',
-      q: 'A solar installer’s strategy: fastest from signed contract to working installation. Which measures on its scorecard are orphan measures? Select all that apply.',
+      q: 'A solar installer’s strategy: fastest from signed contract to working installation. Its scorecard has numbers that add nothing to that: orphan measures. Which are they? Select all that apply.',
       options: [
         'Days from signed contract to the first installation visit',
         'Share of installations not yet working after the first visit',
@@ -872,7 +872,7 @@ export default {
         quote: 'The users of the number are warned before the effective date.',
       },
       kind: 'all',
-      q: 'A water company wants to change the rule for “meter replacements on time” in its KPI dictionary. Which of these plans go against the fixed steps? Select all that apply.',
+      q: 'A water company wants to change the rule for “meter replacements on time” in its KPI dictionary. Nobody should be caught out and old figures must stay traceable. Which of these plans are therefore a bad idea? Select all that apply.',
       options: [
         'The proposal names which decision now goes wrong under the old rule',
         'The report builder changes the formula in the management report now',

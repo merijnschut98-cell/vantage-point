@@ -58,7 +58,7 @@ export default {
         lesson: 'perf.kpis.steer',
         quote: 'Als niemand iets anders gaat doen wanneer het beweegt, is het voor dat team een rapportagecijfer, geen KPI.',
       },
-      q: 'Bij een vervoerder verlegt de planner ritten als de laadgraad van de wagens daalt. De chauffeurs zien het cijfer ook, maar doen er niets mee. Voor wie is de laadgraad wat?',
+      q: 'Bij een vervoerder verlegt de planner ritten als de laadgraad (hoe vol de wagens zijn) daalt. De chauffeurs zien het cijfer ook, maar doen er niets mee. Voor wie is het een KPI, een cijfer om op te sturen, en voor wie een rapportagecijfer?',
       options: [
         'Een KPI voor de planner, een rapportagecijfer voor de chauffeurs',
         'Een rapportagecijfer voor de planner, een KPI voor de chauffeurs',
@@ -137,7 +137,7 @@ export default {
         lesson: 'perf.kpis.basket',
         quote: 'Spreek ook vooraf af wat rood bij de bewaker betekent: een groen duwcijfer met een rode bewaker telt niet als groen.',
       },
-      q: 'Een magazijn duwt op orders per uur; de kwaliteitsdienst telt de schade als bewaker. De snelheid haalt het doel, de schade is ver te hoog en de teamleider meldt een groene week. Wat had vooraf geregeld moeten zijn?',
+      q: 'Een magazijn wil meer orders per uur. Om te zien of dat slordig werk geeft, telt de kwaliteitsdienst de schade. De snelheid haalt het doel, de schade is ver te hoog en de teamleider meldt een groene week. Wat had vooraf geregeld moeten zijn?',
       options: [
         'Een hoger doel voor orders per uur, zodat groen meer zegt',
         'Wat een slechte schadescore doet met het oordeel over de week',
@@ -155,10 +155,10 @@ export default {
         lesson: 'perf.kpis.basket',
         quote: 'Drie: wordt een beslissing slechter als je een cijfer weghaalt? Zo niet, dan kan het weg.',
       },
-      q: 'Een koeriersdienst duwt op stops per chauffeur, met schade en afgifte aan het verkeerde adres als bewakers. Een collega wil “deuken in rolcontainers” als derde bewaker. Pakketten die daardoor beschadigen, tellen al mee bij schade. Wat zeg je?',
+      q: 'Een koeriersdienst wil meer stops per chauffeur en houdt als controle schade en verkeerde afgiftes in de gaten. Een collega wil ook “deuken in rolcontainers” volgen. Pakketten die daardoor beschadigen, tellen al mee bij schade. Wat zeg je?',
       options: [
-        'Toevoegen: hoe meer bewakers, hoe kleiner de kans dat je iets mist',
-        'Niet toevoegen: naast een duwcijfer horen niet meer dan twee bewakers',
+        'Toevoegen: hoe meer controlecijfers, hoe kleiner de kans dat je iets mist',
+        'Niet toevoegen: bij zo’n doel horen hooguit twee controlecijfers',
         'Toevoegen, en de stops groen noemen als ook de deuken dalen',
         'Niet toevoegen: je gaat er geen besluit beter van nemen',
       ],
@@ -233,7 +233,7 @@ export default {
         lesson: 'perf.kpis.chain',
         quote: 'Een cijfer loopt voor op het cijfer erna en loopt achter op het cijfer ervoor.',
       },
-      q: 'Een afvalbedrijf telt “geleegde containers”. Welk cijfer komt eerder in de keten, zodat het legen daarop achterloopt?',
+      q: 'Een afvalbedrijf telt “geleegde containers”. Welk ander cijfer gaat in het werk aan het legen vooraf, en waarschuwt dus eerder?',
       options: [
         'Schoon materiaal dat na het sorteren overblijft',
         'Bewoners die tevreden zijn over de inzameling',
@@ -384,7 +384,7 @@ export default {
         quote: 'Het achterlopende telt waar de maatregel faalde, ook bij bijna-ongevallen.',
       },
       kind: 'best',
-      q: 'Een brouwerij laat vóór elke batch de glasdetector testen. Voorlopend cijfer: tests op tijd gedaan. Je wilt dubbele zekerheid. Welk achterlopend cijfer past er het beste naast?',
+      q: 'Een brouwerij laat vóór elke batch de glasdetector testen en telt hoe vaak die test op tijd is gedaan. Je wilt ook achteraf zien of de bescherming werkt. Welk cijfer past daar het beste naast?',
       options: [
         'Keren dat glas voorbij de detector kwam, ook als het nog is onderschept',
         'Operators die de instructie voor de test hebben afgetekend',
@@ -403,7 +403,7 @@ export default {
         lesson: 'perf.kpis.activity',
         quote: 'De voorbeelden in het boek komen uit het eigen klantwerk van de schrijvers; bij het schrijven van deze les is geen onafhankelijke evaluatie gevonden.',
       },
-      q: 'Een directeur zegt: “4DX is wetenschappelijk bewezen, dus onze lead measures gaan werken.” Wat is het juiste antwoord?',
+      q: '4DX is een methode uit een managementboek die stuurt op voorlopende cijfers. Een directeur zegt: “4DX is wetenschappelijk bewezen, dus onze voorlopende cijfers gaan werken.” Wat is het juiste antwoord?',
       options: [
         'Klopt: de voorbeelden in het boek laten zien dat het werkt',
         'Het is praktijkadvies, dus stuur liever op het resultaat',
@@ -421,7 +421,7 @@ export default {
         lesson: 'perf.kpis.drivers',
         quote: 'En samen vertellen ze het hele verhaal: ontbreekt er een stuk, dan is de boom niet compleet.',
       },
-      q: 'Een banketbakker zet “tijd tot de taart klaar is” bovenaan, met de takken wachten op de bakker, bakken en versieren. Elke taart koelt ook twee uur af. Wat is er mis met de boom?',
+      q: 'Een banketbakker tekent een boom: bovenaan “tijd tot de taart klaar is”, daaronder wachten op de bakker, bakken en versieren. Elke taart koelt ook twee uur af. Wat is er mis met de boom?',
       options: [
         'De takken overlappen, zodat dezelfde tijd dubbel wordt geteld',
         'Er mist een tak, zodat een deel van de tijd nergens staat',
@@ -440,7 +440,7 @@ export default {
         quote: 'van onder naar boven met “wat verandert er bovenaan als dit beter wordt?”',
       },
       kind: 'order',
-      q: 'Lees een tak van de boom van een hotel van onder naar boven: van de onderste verbetering tot wat er bovenaan verandert.',
+      q: 'Een hotel wil dat gasten korter op hun kamer wachten. Elke verbetering zorgt voor de volgende. Zet ze op volgorde, van oorzaak naar gevolg.',
       items: [
         'De kamersleutels liggen klaar voor de gasten aankomen',
         'Inchecken aan de balie duurt per gast korter',
@@ -516,7 +516,7 @@ export default {
         lesson: 'perf.kpis.tree',
         quote: 'Een tak zonder eigenaar staat wel op papier, maar niemand werkt eraan.',
       },
-      q: 'In de boom van een drukkerij staat bij elke tak dezelfde eigenaar: de directeur. De tak “stilstand door papierstoringen” is al drie weken rood en niemand heeft iets gedaan. Wat verander je eerst?',
+      q: 'Een drukkerij splitst de oorzaken van te late orders op in een boom en zet bij elke tak de directeur als eigenaar. “Stilstand door papierstoringen” is al drie weken rood en niemand heeft iets gedaan. Wat verander je eerst?',
       options: [
         'De directeur een weekverslag over deze tak sturen',
         'Het doel bovenaan de boom scherper stellen, zodat de druk toeneemt',
@@ -534,7 +534,7 @@ export default {
         lesson: 'perf.kpis.shape',
         quote: 'Blijf ondiep waar hij klein is, of waar je al weet wat te doen.',
       },
-      q: 'In de boom van een wasserij is “wachten op drogen” veruit de grootste tak. Het wachten begon op de dag dat een van de drie drogers uitviel, en het onderdeel komt vrijdag. Splits je die tak verder op?',
+      q: 'Een wasserij splitst de tijd per order op in een boom. De tak “wachten op drogen” is veruit de grootste. Dat wachten begon toen een van de drie drogers uitviel, en het onderdeel komt vrijdag. Splits je die tak verder op?',
       options: [
         'Ja, want de grootste tak verdient het meeste detail in de boom',
         'Ja, met een tak per droger, zodat je de wachttijd per machine ziet',
@@ -570,14 +570,14 @@ export default {
         lesson: 'perf.kpis.shape',
         quote: 'Gebruik de scorecard dus voor het overzicht en teken een boom onder een cijfer dat rood wordt.',
       },
-      q: 'Op de balanced scorecard van een hotelketen is “gasten die terugkomen” rood geworden. Het managementteam wil weten waar het zit. Wat doe je?',
+      q: 'Een hotelketen volgt een balanced scorecard, een blad met cijfers in vier invalshoeken: geld, klanten, processen en leren. “Gasten die terugkomen” is rood geworden. Het managementteam wil weten waar dat door komt. Wat doe je?',
       options: [
         'De cijfers van de afdelingsbomen aan de scorecard toevoegen',
-        'Dit cijfer bovenaan zetten en uitsplitsen waar het van afhangt',
+        'Onder dit cijfer in een boom uitsplitsen waar het van afhangt',
         'De invalshoek met de meeste rode cijfers als oorzaak aanwijzen',
         'De scorecard vervangen door één grote boom voor de keten',
       ],
-      answer: 'Dit cijfer bovenaan zetten en uitsplitsen waar het van afhangt',
+      answer: 'Onder dit cijfer in een boom uitsplitsen waar het van afhangt',
       why: 'De scorecard laat zien dát er iets niet klopt, de boom waar je moet kijken. Alle boomcijfers op de scorecard maken het overzicht kapot, rode vakken tellen wijst geen oorzaak aan, en de scorecard hoeft niet te verdwijnen.',
     },
     {
@@ -625,7 +625,7 @@ export default {
         quote: 'Een weescijfer heeft geen pijl naar een strategisch doel: verplaats het naar de rapportage, of schrap het.',
       },
       kind: 'all',
-      q: 'De strategie van een zonnepaneleninstallateur: het snelst van getekend contract tot werkende installatie. Welke maatstaven op de scorecard zijn weescijfers? Kies alle juiste antwoorden.',
+      q: 'De strategie van een zonnepaneleninstallateur: het snelst van getekend contract tot werkende installatie. Zijn scorecard heeft cijfers die daar niets aan bijdragen: weescijfers. Welke zijn dat? Kies alle juiste antwoorden.',
       options: [
         'Dagen van getekend contract tot het eerste installatiebezoek',
         'Aandeel installaties dat na het eerste bezoek nog niet werkt',
@@ -872,7 +872,7 @@ export default {
         quote: 'De gebruikers van het cijfer worden gewaarschuwd vóór de ingangsdatum.',
       },
       kind: 'all',
-      q: 'Een waterbedrijf wil de regel voor “meterwissels op tijd” in zijn KPI-woordenboek wijzigen. Welke voornemens gaan tegen de vaste stappen in? Kies alle juiste antwoorden.',
+      q: 'Een waterbedrijf wil de regel voor “meterwissels op tijd” in zijn KPI-woordenboek wijzigen. Niemand mag daarbij verrast worden en oude cijfers moeten te volgen blijven. Welke voornemens zijn daarom een slecht idee? Kies alle juiste antwoorden.',
       options: [
         'Het voorstel noemt welk besluit door de oude regel nu misgaat',
         'De rapportbouwer past de formule alvast aan in het directierapport',
