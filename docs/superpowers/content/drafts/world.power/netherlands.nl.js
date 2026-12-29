@@ -597,8 +597,8 @@ export default {
           why: 'Kroonleden zijn onafhankelijke deskundigen. Zij brengen kennis, denken aan het algemeen belang en slaan bruggen. Besluiten nemen zij niet; dat doet het kabinet met de Kamer.',
         },
         {
-          q: 'Een klant wil weten of een nieuwe wet uitvoerbaar is en niet botst met de Grondwet. Welke adviseur kijkt daar in eerste plaats naar?',
-          hint: 'Welke adviseur krijgt elk wetsvoorstel voor de Kamers langs?',
+          q: 'Een klant wil weten of een nieuwe wet uitvoerbaar is en niet botst met de Grondwet. Welke adviseur kijkt daar als eerste naar?',
+          hint: 'Denk aan de drie adviseurs en welke vraag elk stelt.',
           options: ['Het CPB', 'De SER', 'De Raad van State', 'De Nederlandsche Bank'],
           answer: 'De Raad van State',
           why: 'De Raad van State adviseert over elk voorstel dat naar de Kamers gaat en let op uitvoerbaarheid en Grondwet. Het CPB rekent aan kosten; de SER kijkt naar draagvlak bij werk en economie.',
@@ -630,7 +630,7 @@ export default {
         },
         {
           q: 'Bij een hoorzitting over een wet horen de senatoren VEMW, Netbeheer Nederland en de ACM. Een collega vraagt wie van de drie niet namens een achterban spreekt. Wat zeg je?',
-          hint: 'Wie houdt toezicht in plaats van belangen te behartigen?',
+          hint: 'Let op welke rol elk van de drie bij zo’n hoorzitting heeft.',
           options: ['VEMW, omdat die een kenniscentrum is', 'Netbeheer Nederland, als vereniging', 'De ACM, omdat die de toezichthouder is', 'Geen van drie, ze spreken voor leden'],
           answer: 'De ACM, omdat die de toezichthouder is',
           why: 'De ACM is de toezichthouder: zij spreekt als scheidsrechter, niet namens leden. VEMW spreekt voor zakelijke afnemers en Netbeheer Nederland voor netbeheerders.',

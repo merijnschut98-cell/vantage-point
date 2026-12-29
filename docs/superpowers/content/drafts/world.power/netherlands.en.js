@@ -598,7 +598,7 @@ export default {
         },
         {
           q: 'A client wants to know whether a new law can be carried out and does not clash with the constitution. Which adviser looks at that first?',
-          hint: 'Which adviser sees every bill on its way to parliament?',
+          hint: 'Think of the three advisers and the question each one asks.',
           options: ['The CPB', 'The SER', 'The Raad van State', 'The Dutch central bank'],
           answer: 'The Raad van State',
           why: 'The Raad van State advises on every bill going to parliament and checks feasibility and constitution. The CPB works out costs; the SER looks at support among employers and employees.',
@@ -630,7 +630,7 @@ export default {
         },
         {
           q: 'At a hearing on a law, the senators hear VEMW, Netbeheer Nederland and the ACM. A colleague asks which of the three does not speak for a group of members. What do you say?',
-          hint: 'Who supervises instead of representing interests?',
+          hint: 'Look at what role each of the three has at such a hearing.',
           options: ['VEMW, because it is a knowledge centre', 'Netbeheer Nederland, being an association', 'The ACM, because it is the regulator', 'Not one of them, they speak for members'],
           answer: 'The ACM, because it is the regulator',
           why: 'The ACM is the regulator: it speaks as referee, not for members. VEMW speaks for business users and Netbeheer Nederland for grid operators.',
