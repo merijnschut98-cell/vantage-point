@@ -483,7 +483,7 @@ export function renderLesson(app, params, root) {
         if (nextBtns[i] && (!a || a === document.body || !a.isConnected) && typeof nextBtns[i].focus === 'function') nextBtns[i].focus({ preventScroll: true });
         if (!passedAtOpen && !doneAtOpen.has(partIds[pidx]) && !res.lessonDone) {
           if (lives[i]) lives[i].textContent = t('partDoneLive', pidx + 1, parts.length);
-          try { if (cheerOn(app.state.settings)) playCue('part', app.state.settings); } catch { /* no sound */ }
+          try { if (cheerOn(app.state.settings, lesson.sober === true)) playCue('part', app.state.settings); } catch { /* no sound */ }
         }
         const badges = res.badges || [];
         if (cards[i + 1] && cards[i + 1].kind !== 'done' && cards[i + 1].kind !== 'again' && (badges.length || res.goalReached)) {
@@ -515,7 +515,7 @@ export function renderLesson(app, params, root) {
         if (c.kind === 'opener') {
           el.classList.add('opener-card');
           el.setAttribute('aria-labelledby', 'opener-title');
-          body.push(openerCard(app, { subject, level: opener.level, text: opener.text }));
+          body.push(openerCard(app, { subject, level: opener.level, text: opener.text, sober: lesson.sober === true }));
         } else if (c.kind === 'pre') {
           el.classList.add('pre-card');
           const box = h('div', { class: 'pre-box' });
@@ -639,7 +639,7 @@ export function renderLesson(app, params, root) {
           lives[i] = live;
           body.push(box, live);
           ctl[i] = renderFlashQuiz(app, {
-            questions, termsOf: () => terms,
+            questions, termsOf: () => terms, sober: () => lesson.sober === true,
             stakeOf: () => (first ? 'earn' : 'none'), comesBack: first,
             onCard: passedAtOpen ? (r) => { if (r.xp < CARD_XP) replayMisses.push(r.q); } : null,
             onFace: ({ face, first: firstTry }) => {
@@ -657,7 +657,7 @@ export function renderLesson(app, params, root) {
           const paid = new Set();
           body.push(box, live);
           ctl[i] = renderFlashQuiz(app, {
-            questions: list, termsOf: () => terms, series: true,
+            questions: list, termsOf: () => terms, series: true, sober: () => lesson.sober === true,
             intro: list.some((q) => owed.has(q.id)) ? t('againIntro') : t('againIntroPractice'),
             stakeOf: (q) => (owed.has(q.id) ? 'topup' : 'none'),
             onCard: (r) => {
@@ -674,7 +674,7 @@ export function renderLesson(app, params, root) {
           body.push(doneView(lastRes || { xp: 0, partXp: 0, bonusXp: 0, badges: [], medals: [], speakMedals: [], titles: [], goalReached: false }, runXp));
         }
         if (i === firstRead) {
-          const wolf = guide(app.state, { mood: 'peek', size: 72, motion: 'peek-up' }); // never with flip (guide.js)
+          const wolf = guide(app.state, { mood: 'peek', size: 72, motion: 'peek-up', sober: lesson.sober === true }); // never with flip (guide.js)
           body.unshift(sceneImg(), wolf ? h('div', { class: 'deck-peek' }, wolf) : null); // over the painting's lower edge: he takes no height
         }
         el.replaceChildren(...body.flat(Infinity).filter(Boolean), ...(row ? [row] : [])); // picturesOf gives lists
@@ -836,7 +836,7 @@ export function renderLesson(app, params, root) {
     // at most); a medal's bubble stays. Plan, explain back, situation and say-it sit behind More.
     // run: the XP of this visit. A light end screen: that XP and one medal line at most.
     function doneView(res, run) {
-      const c = celebration(app, { ...res, xp: run }, { mark: h('p', { class: 'done-mark' }, ico('graduation-cap')), subject, say: false });
+      const c = celebration(app, { ...res, xp: run }, { mark: h('p', { class: 'done-mark' }, ico('graduation-cap')), subject, say: false, sober: lesson.sober === true });
       const skip = /\b(celebrate-head|done-mark|quiet-line|sr)\b/;
       const medal = c.big && c.big.kind !== 'lesson' ? c.nodes.find((n) => n && !skip.test(n.className || '') && n !== c.goal) : null;
       const live = c.nodes.find((n) => n && /\bsr\b/.test(n.className || ''));

@@ -13,6 +13,7 @@ import { FROM_MODULE } from '../core/moduleexit.js';
 import {
   CHECK_LEVELS, CHECK_MIN, CHECK_XP, checkOpen, triedToday, eligibleCount, composeCheck, applyCheck, canUndo, undoCheck, runOf, resumeCheck, keepAnswer, xpGiven,
 } from '../core/levelcheck.js';
+import { isSober } from '../core/micro.js';
 
 const answered = (run) => Object.keys(run.given).length;
 
@@ -122,6 +123,7 @@ export function renderLevelCheck(app, params, root) {
     note.replaceChildren(...(at ? [h('p', { class: 'known-at' }, t('knownAt', at + 1, list.length))] : []));
     deck.open({
       questions, once: true, from: at, stakeOf: () => 'none',
+      sober: (q) => isSober(mod.lessons, q.id),
       onStart: () => { if (!day) day = app.today(); },
       onCard: ({ q, firstTry, last }) => {
         results = { ...results, [q.id]: firstTry };
@@ -151,9 +153,10 @@ export function renderLevelCheck(app, params, root) {
     const head = h('h2', { class: 'card-title', tabindex: '-1' }, !res ? t('knownClosed') : res.passed ? t('knownPassed') : t('knownFailed'));
     if (!res) { el.replaceChildren(head, back()); return head; }
     el.classList.add(res.passed ? 'passed' : 'missed');
-    const c = celebration(app, res, { subject: meta.subject, outcome: res.passed ? 'pass' : 'miss', say: false });
+    const sober = (questions || []).some((q) => isSober(mod.lessons, q.id)); // a check over a sober lesson ends soberly
+    const c = celebration(app, res, { subject: meta.subject, outcome: res.passed ? 'pass' : 'miss', say: false, sober });
     const up = levelUpStep(app, {
-      meta, subject: meta.subject, moduleId: meta.id, params: { from: FROM_MODULE }, reached: res.reached,
+      meta, subject: meta.subject, moduleId: meta.id, params: { from: FROM_MODULE }, reached: res.reached, lesson: { sober },
       show: (view) => { deck.stop(); main.replaceChildren(view); },
     });
     const through = (fn) => (up ? up.wrap(fn) : fn);

@@ -50,9 +50,9 @@ export function pendingLevelUp(state) {
   return Object.keys(all).find((id) => all[id] === true && reelOn(id) && metaOf(id)) || null;
 }
 
-export function levelUp(app, { moduleId, scene = sceneFor(moduleId), title = '', level = '', line = '', xp = 0, lessons = 0, streak = 0, streakGrew = false, onNext, onTest } = {}) {
+export function levelUp(app, { moduleId, scene = sceneFor(moduleId), title = '', level = '', line = '', xp = 0, lessons = 0, streak = 0, streakGrew = false, sober = false, onNext, onTest } = {}) {
   const t = app.t;
-  const wolf = guide(app.state, { mood: 'howl', size: 128, motion: 'rise' });
+  const wolf = guide(app.state, { mood: 'howl', size: 128, motion: 'rise', sober });
   const num = h('b', { class: 'levelup-xp-n mono' }, '0');
   countUp(num, lessons || xp);
   const heading = h('h2', { class: 'levelup-title', tabindex: '-1' }, title);
@@ -67,7 +67,7 @@ export function levelUp(app, { moduleId, scene = sceneFor(moduleId), title = '',
       line ? h('p', { class: 'levelup-line' }, line) : null,
       h('div', { class: 'levelup-stats' },
         h('p', { class: 'levelup-xp' }, num, lessons ? ` ${t('levelLessons')}` : ' XP ', lessons ? null : h('span', { class: 'muted' }, t('levelXp'))),
-        streak > 0 ? h('p', { class: 'levelup-streak' }, flame(streak, { grew: streakGrew }), ' ', h('span', { class: 'muted' }, t('levelStreak'))) : null),
+        streak > 0 ? h('p', { class: 'levelup-streak' }, flame(streak, { grew: streakGrew && !sober }), ' ', h('span', { class: 'muted' }, t('levelStreak'))) : null),
       h('button', { class: 'btn btn-chunky', onclick: onNext }, t('reelNext')),
       onTest ? h('button', { class: 'btn btn-chunky btn-ghost levelup-test', onclick: onTest }, t('levelTest')) : null));
   el.focusTarget = heading;
@@ -79,7 +79,7 @@ const has = (id) => typeof id === 'string' && Object.hasOwn(SCENES, id);
 export const moduleScene = (meta, lessonId) => sceneFor(meta.id, has(lessonId) ? lessonId : [...meta.lessons].reverse().find(has));
 
 // The moment for a module, built and marked seen (pending ends). onNext: where its Verder goes.
-function levelUpFor(app, { meta, subject, moduleId, lessonId = null, line = '', params = {}, onNext }) {
+function levelUpFor(app, { meta, subject, moduleId, lessonId = null, line = '', params = {}, sober = false, onNext }) {
   const st = app.state;
   const n = meta.lessons.filter((id) => isDone(recordOf(st, subject, id))).length;
   const testId = finalTestId(moduleId);
@@ -88,7 +88,7 @@ function levelUpFor(app, { meta, subject, moduleId, lessonId = null, line = '', 
   app.setState(markLevelUpSeen(app.state, moduleId));
   return levelUp(app, {
     moduleId, scene: moduleScene(meta, lessonId), title: meta.title[app.lang] || meta.title.en, line,
-    lessons: n, streak: s.count || 0, streakGrew: streakGrewToday(app),
+    lessons: n, streak: s.count || 0, streakGrew: streakGrewToday(app), sober,
     onNext,
     onTest: testOpen ? () => app.go('test', { subject, moduleId, testId, from: params.from }) : null,
   });
@@ -104,7 +104,7 @@ export function levelUpStep(app, { meta, subject, moduleId, params = {}, lesson 
   return {
     wrap: (fn) => () => {
       if (!levelUpPending(app.state, moduleId)) { fn(); return; }
-      const view = levelUpFor(app, { meta, subject, moduleId, lessonId: lesson.id, line: lesson.gist || '', params, onNext: () => fn() });
+      const view = levelUpFor(app, { meta, subject, moduleId, lessonId: lesson.id, line: lesson.gist || '', params, sober: lesson.sober === true, onNext: () => fn() });
       show(view);
       focusView(view);
     },
