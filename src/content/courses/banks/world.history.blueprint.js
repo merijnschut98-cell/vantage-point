@@ -6,7 +6,7 @@ export default {
    "1": {
     "aims": {
      "nl": [
-      "Zeggen wat er ombog, waar eerst, en wat “per persoon” doet."
+      "Zeggen wat er omboog, waar eerst, en wat “per persoon” doet."
      ],
      "en": [
       "Say what bent, where first, and what “per person” does."

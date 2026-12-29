@@ -1242,13 +1242,13 @@ export default {
           why: 'From 1969 the government held that these were exceptions. In 2016 it decided to pay for the study. In February 2022 came the conclusion, and the cabinet apologised the same day.',
         },
         {
-          q: 'The Dutch state apologised for slavery, violence in Indonesia and the treatment of Moluccans, among other things. Match each response to what that person thinks.',
+          q: 'The Dutch state apologised for slavery, violence in Indonesia and the treatment of Moluccans, among other things. Match each response to what that person thinks of the apologies.',
           kind: 'match',
           hint: 'Does someone find the apologies unnecessary, not enough, too late or too broad?',
           pairs: [
             ['“This was centuries ago; nobody can help that.”', 'Not needed'],
             ['“Words are nice, but there must be money too.”', 'Not enough'],
-            ['“My parents should have heard this.”', 'Should have come sooner'],
+            ['“My parents did not live to hear this.”', 'Should have come sooner'],
             ['“Now it seems as if every soldier was a criminal.”', 'A whole group gets the blame'],
           ],
           why: 'All four are talking about apologies, but about different things. So first ask what is bothering someone, before you answer.',
@@ -2376,6 +2376,7 @@ export default {
     },
     {
       id: 'world.history.proxy',
+      sober: true,
       gist: 'The two could destroy each other and so fought through others; after reforms the Soviet Union broke up in 1991.',
       title: 'Why it stayed cold, and where it did not',
       pre: [

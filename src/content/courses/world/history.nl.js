@@ -1245,13 +1245,13 @@ export default {
           why: 'Vanaf 1969 hield de regering vol dat het om uitzonderingen ging. In 2016 besloot zij het onderzoek te betalen. In februari 2022 kwam de conclusie, en dezelfde dag bood het kabinet excuses aan.',
         },
         {
-          q: 'De Nederlandse staat bood excuses aan voor onder meer slavernij, geweld in Indonesië en de behandeling van Molukkers. Koppel elke reactie aan wat die vindt.',
+          q: 'De Nederlandse staat bood excuses aan voor onder meer slavernij, geweld in Indonesië en de behandeling van Molukkers. Koppel elke reactie aan wat iemand van die excuses vindt.',
           kind: 'match',
           hint: 'Let op: vindt iemand excuses niet nodig, niet genoeg, te laat of te breed?',
           pairs: [
             ['“Dit is eeuwen geleden, daar kan niemand iets aan doen.”', 'Niet nodig'],
             ['“Woorden zijn mooi, maar er moet ook geld komen.”', 'Niet genoeg'],
-            ['“Mijn ouders hadden dit moeten horen.”', 'Hadden eerder moeten komen'],
+            ['“Mijn ouders hebben dit niet meer mogen horen.”', 'Hadden eerder moeten komen'],
             ['“Nu lijkt het of elke soldaat een misdadiger was.”', 'Een hele groep krijgt de schuld'],
           ],
           why: 'Alle vier praten over excuses, maar over iets anders. Vraag dus eerst wat iemand dwarszit, voor je antwoord geeft.',
@@ -2376,6 +2376,7 @@ export default {
     },
     {
       id: 'world.history.proxy',
+      sober: true,
       gist: 'De twee konden elkaar vernietigen en vochten daarom via anderen; na hervormingen viel de Sovjet-Unie in 1991 uiteen.',
       title: 'Waarom het koud bleef, en waar niet',
       pre: [

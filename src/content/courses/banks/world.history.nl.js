@@ -424,8 +424,8 @@ export default {
       source: { lesson: 'world.history.blocs', quote: 'De gesloten grens dwars door Europa heette het IJzeren Gordijn' },
       kind: 'mc',
       q: 'In een reisgids uit 1980 staat dat Warschau, de hoofdstad van Polen, “achter het IJzeren Gordijn” ligt. Wat vertelt dat over de stad in die tijd?',
-      options: ['Er liep een muur dwars door de stad, zoals in Berlijn', 'De stad hoorde bij geen van beide blokken in Europa', 'De stad was de zetel van het westerse bondgenootschap', 'De stad lag in het oostblok, achter een gesloten grens'],
-      answer: 'De stad lag in het oostblok, achter een gesloten grens',
+      options: ['Er liep een muur dwars door de stad, zoals in Berlijn', 'De stad hoorde bij geen van beide blokken in Europa', 'De stad was de zetel van het westerse bondgenootschap', 'De stad lag in het Oostblok, achter een gesloten grens'],
+      answer: 'De stad lag in het Oostblok, achter een gesloten grens',
       why: 'Het IJzeren Gordijn was de gesloten grens dwars door Europa, tussen oost en west. Wie in het westen woonde, zei “erachter” over het oosten. De Muur was alleen het stuk om West-Berlijn. Het woord vertelt dus ook waar de schrijver zelf stond.',
     },
     {
