@@ -154,3 +154,9 @@ Format 3:2 landscape, stored 960x640 under 120 kB, style block of the look-and-f
 5. Sources for drone use and for "who started" include press and rights groups, not UN bodies.
 6. The `why` of the Sudan and Ukraine cards claims little; check that none reads as blame.
 7. Lessons 19 and 20 have long best-answer keys in places; check nobody can guess by the careful wording.
+
+## Na de koude lezing (29 december 2026)
+
+De opties van 21 vragen zijn herschreven; de les `whyua` opent met het vaststaande feit (inval op 24 februari 2022). Geen “Raad eens” meer in dit onderwerp. `wartypes#r2` gebruikt nu verzonnen getallen, `closed#p0` vraagt naar de duur van de Falklandoorlog (74 dagen, de lestekst). Een verse lezer heeft de nieuwe opties nog niet geraden.
+
+Geopend op 29 december 2026: John Mearsheimer, hoogleraar politicologie, University of Chicago, https://www.mearsheimer.com/ ; Serhii Plokhy, hoogleraar Oekraïense geschiedenis, Harvard, https://www.harvardmagazine.com/2023/09/features-serhii-plokhy-ukriaine
