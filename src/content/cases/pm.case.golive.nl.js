@@ -178,6 +178,29 @@ export default {
       s4: 'Kun je niet meer terug, dan los je het op in het nieuwe systeem. Een eigenaar, extra handen en een klant die het van jou hoort helpen. Papier geeft je twee voorraden die niet kloppen, en een pallet zonder goede code verplaatst het probleem naar de klant.',
       s5: 'Nazorg stopt op criteria, niet op een datum. Dat hoeft geen heel team te kosten: één vaste consultant kan ook, als de maandafsluiting gedekt is. Afsluiten terwijl twee van de drie niet gehaald zijn, legt het risico bij mensen die het proces nog niet kennen.',
     },
+    // The other road, on one card in the review: the same moments on both sides.
+    roads: {
+      note: 'Eén waarschijnlijk verloop, geen zekerheid.',
+      when: ['Die maandag', 'De derde week', 'De piek'],
+      went: {
+        title: 'Ingrid ging live',
+        then: [
+          'Terug kan niet meer. Het plakken met de hand loopt achter en twee vrachtwagens wachten.',
+          'Het etiket is na twee weken gerepareerd, niet op woensdag. Pas dan stopt het plakken met de hand.',
+          'Het systeem is ruim vijf weken oud. Na vier weken waren twee van de drie criteria om de nazorg te stoppen nog niet gehaald.',
+        ],
+        cost: 'Gaan kostte twee weken etiketten plakken, wachtende vrachtwagens en een veel latere reparatie.',
+      },
+      other: {
+        title: 'Als Ingrid had gewacht',
+        then: [
+          'Het oude systeem draait door. Niemand plakt etiketten met de hand.',
+          'Het etiket is na twee weken gerepareerd, vóór de start. Er is tijd om de weg terug te oefenen. Eind deze week gaat het live.',
+          'Het systeem is pas zo’n tweeënhalve week oud. De nazorg loopt nog, in de drukste tijd.',
+        ],
+        cost: 'Wachten kost zo’n 25.000 euro, drie weken langer het oude systeem en nazorg tijdens de piek.',
+      },
+    },
     split: [
       'Bij stap 3 kiezen sommige projectleiders het voorwaardelijke ja: over drie weken loopt de nazorg de piek in, en dat is ook een risico. Voor anderen is elke blokkerende bevinding een nee.',
       'Bij stap 4 begint een ervaren magazijnchef misschien liever met minder orders. Bij stap 5 vinden sommigen één consultant genoeg, zeker als hij er bij de maandafsluiting elke dag is.',

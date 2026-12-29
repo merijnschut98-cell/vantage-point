@@ -162,3 +162,48 @@ test('the Dutch case speaks of the projectopdracht, as the lessons do', async ()
     assert.deepEqual(texts(c).filter((x) => /charter/i.test(x)), [], meta.id);
   }
 });
+
+// The two roads (optional): the same moments for what happened and for what would have happened.
+const gn = await loadCase('pm.case.golive', 'nl');
+const ge = await loadCase('pm.case.golive', 'en');
+const roadErrs = (change) => {
+  const c = copy(gn);
+  change(c.debrief.roads, c);
+  const errs = [];
+  const warns = [];
+  checkCase(c, 'nl', { texts: new Set(), lessons: new Set(c.debrief.takeaways.flatMap((t) => t.lessons)) }, errs, warns);
+  return { errs, warns };
+};
+
+test('rule: the two roads of the go-live case pass, and a case without them too', () => {
+  assert.ok(gn.debrief.roads, 'the go-live case has them');
+  assert.equal(nl.debrief.roads, undefined);
+  assert.deepEqual(roadErrs(() => {}), { errs: [], warns: [] });
+  assert.deepEqual(roadErrs((r, c) => { delete c.debrief.roads; }).errs, []);
+});
+
+for (const [name, change, expected] of [
+  ['a line that says it is one likely course', (r) => { r.note = ' '; }, /roads: no note/],
+  ['two to four moments', (r) => { r.when.length = 1; }, /roads: 1 moments/],
+  ['both roads', (r) => { delete r.other; }, /roads\.other: no title/],
+  ['the same moments on both sides', (r) => { r.other.then.pop(); }, /roads\.other: 2 lines for 3 moments/],
+  ['a text at every moment', (r) => { r.went.then[1] = ''; }, /roads\.went: an empty line/],
+  ['what each road costs', (r) => { delete r.went.cost; }, /roads\.went: no cost/],
+  ['known fields', (r) => { r.went.kost = 'x'; }, /roads\.went: unknown field kost/],
+]) test(`rule: ${name}`, () => {
+  const { errs } = roadErrs(change);
+  assert.ok(errs.some((e) => expected.test(e)), `${expected} not in ${JSON.stringify(errs)}`);
+});
+
+test('the two roads are compared between the languages', () => {
+  const e = copy(ge);
+  delete e.debrief.roads;
+  const errs = [];
+  checkCaseParity(gn, e, errs);
+  assert.ok(errs.some((x) => /differ in ids|roads/.test(x)), JSON.stringify(errs));
+  const extra = copy(gn);
+  delete extra.debrief.roads;
+  const more = [];
+  checkCaseParity(extra, ge, more);
+  assert.ok(more.length, 'roads only in en');
+});

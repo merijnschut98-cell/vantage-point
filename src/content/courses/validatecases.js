@@ -35,7 +35,9 @@ const FIELDS_OF = {
   ask: ['id', 'tier', 'sets', 'if', 'text', 'why', 'answer'],
   ending: ['variants', 'default'],
   variant: ['flag', 'month', 'text'],
-  debrief: ['steps', 'split', 'unknowable', 'people', 'work', 'takeaways'],
+  debrief: ['steps', 'split', 'unknowable', 'people', 'work', 'takeaways', 'roads'], // roads: optional
+  roads: ['note', 'when', 'went', 'other'],
+  road: ['title', 'then', 'cost'],
   takeaway: ['text', 'lessons'],
 };
 
@@ -206,7 +208,26 @@ export function checkCase(c, lang, app, errs, warns) {
     if (!str(t.text) || !arr(t.lessons).length) err(`takeaway ${i + 1}: needs a text and a lesson`);
   });
   for (const t of takeaways) for (const l of arr(t.lessons)) if (!app.lessons.has(l)) err(`takeaway: unknown lesson ${l}`);
+  if (debrief.roads !== undefined) roads();
   if (!arr(c.sources).length) err('has no sources');
+
+  // The two roads: what happened and what would have happened, at the same moments, each with what it cost.
+  function roads() {
+    const r = debrief.roads || {};
+    const when = arr(r.when);
+    known('roads', r, 'roads');
+    if (!str(r.note)) err('roads: no note that it is one likely course');
+    if (when.length < 2 || when.length > 4 || !when.every(str)) err(`roads: ${when.length} moments (2 to 4, each with a name)`);
+    for (const side of ['went', 'other']) {
+      const road = r[side] || {};
+      const then = arr(road.then);
+      known(`roads.${side}`, road, 'road');
+      for (const k of ['title', 'cost']) if (!str(road[k])) err(`roads.${side}: no ${k}`);
+      if (then.length !== when.length) err(`roads.${side}: ${then.length} lines for ${when.length} moments`);
+      if (!then.every(str)) err(`roads.${side}: an empty line`);
+      card(`roads.${side}`, words([road.title, r.note, ...when, ...then, road.cost].join(' ')));
+    }
+  }
 }
 
 const shape = (c) => ({
@@ -217,7 +238,7 @@ const shape = (c) => ({
     options: arr(s.options).map((o) => ({ id: o.id, tier: o.tier, sets: arr(o.sets), if: keys(o.if) })),
   })),
   ending: arr(c.ending?.variants).map((v) => [v.flag, v.month]),
-  debrief: { steps: keys(c.debrief?.steps), people: keys(c.debrief?.people), split: arr(c.debrief?.split).length, takeaways: arr(c.debrief?.takeaways).map((t) => t.lessons) },
+  debrief: { steps: keys(c.debrief?.steps), people: keys(c.debrief?.people), split: arr(c.debrief?.split).length, roads: arr(c.debrief?.roads?.when).length, takeaways: arr(c.debrief?.takeaways).map((t) => t.lessons) },
 });
 
 // What a saved letter stands for, in the Dutch file: the steps, their questions, and the options with their tier and flags.
