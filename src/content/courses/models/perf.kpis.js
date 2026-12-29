@@ -209,8 +209,7 @@ export default {
     draw: { floors: [L('leren en groeien', 'learning and growth'), L('interne processen', 'internal processes'), L('klant', 'customer'), L('financieel', 'financial')], note: L('elke pijl is een gok', 'each arrow is a bet') },
     parts: [
       [L('Van onder naar boven', 'From the bottom up'), L('Mensen leren, daardoor lopen processen beter. Klanten merken dat, en dat levert geld op.', 'People learn, so processes run better. Customers notice, and that brings in money.')],
-      [L('De pijlen', 'The arrows'), L('Elke pijl is een gok: je verwacht dat het vak erboven volgt als het vak eronder verbetert.', 'Each arrow is a bet: you expect the box above to follow when the box below improves.')],
-      [L('Toetsen', 'Testing'), L('Kijk in de cijfers of het vak erboven echt meebeweegt. Dat kan een tijd duren.', 'Look in the numbers whether the box above really changes too. That can take a while.')],
+      [L('De pijlen', 'The arrows'), L('Elke pijl is een gok. Kijk in de cijfers of het vak erboven later echt meebeweegt.', 'Each arrow is a bet. Look in the numbers whether the box above really changes later.')],
       [L('Kritiek', 'Criticism'), L('Volgens Hanne Nørreklit (2000) is niet elk verband in de scorecard erachter ook echt oorzaak en gevolg.', 'According to Hanne Nørreklit (2000), not every link in the scorecard behind it is really cause and effect.')],
     ],
     work: L('Een sportschool schoolt haar trainers bij. Ze verwacht dat de lessen daardoor beter worden, leden langer blijven en de omzet stijgt. Dat zijn drie pijlen, en elke pijl moet ze nog nakijken.', 'A gym trains its coaches. It expects better classes, members who stay longer and then more income. Those are three arrows, and it still has to check each one.'),
@@ -232,7 +231,7 @@ export default {
 
   'perf.kpis.meaning.fourq': {
     shape: 'fourl',
-    by: L('Het begrip: naar W. Edwards Deming, Out of the Crisis, 1986. De indeling in vier vragen is van ons.', 'The idea: after W. Edwards Deming, Out of the Crisis, 1986. The split into four questions is ours.'),
+    by: L('Naar W. Edwards Deming, Out of the Crisis, 1986. De vier vragen zijn van ons.', 'After W. Edwards Deming, Out of the Crisis, 1986. The four questions are ours.'),
     source: 'https://digestibledeming.substack.com/p/operational-definitions',
     name: L('Operationele definitie', 'Operational definition'),
     alt: L('Vier vakken met de vier vragen: wat, hoe, wanneer en uit welke bron.', 'Four boxes with the four questions: what, how, when and from which source.'),
@@ -243,13 +242,11 @@ export default {
       { word: L('Bron?', 'Source?'), ask: L('uit welke bron komen de gegevens', 'from which source does the data come') },
     ] },
     parts: [
-      [L('Wat?', 'What?'), L('Telt een museum alleen betalende bezoekers, of ook kinderen die gratis naar binnen mogen?', 'Does a museum count only paying visitors, or also children who get in free?')],
-      [L('Hoe?', 'How?'), L('Telt het elk bezoek, of telt iemand die twee keer komt maar één keer?', 'Does it count every visit, or does someone who comes twice count only once?')],
-      [L('Wanneer?', 'When?'), L('Begint de week op maandag, en hoort een avondopening bij die dag?', 'Does the week start on Monday, and does an evening opening belong to that day?')],
-      [L('Bron?', 'Source?'), L('Komt het aantal uit de kassa of van het poortje bij de ingang?', 'Does the number come from the till or from the gate at the entrance?')],
+      [L('Wat? en Hoe?', 'What? and How?'), L('Telt een museum ook kinderen die gratis binnenkomen? En telt het bezoeken of personen?', 'Does a museum also count children who get in free? And does it count visits or people?')],
+      [L('Wanneer? en Bron?', 'When? and Source?'), L('Hoort een avondopening bij die dag? En komt het aantal uit de kassa of van het poortje?', 'Does an evening opening belong to that day? Does the number come from the till or the gate?')],
       [L('De toets', 'The test'), L('Twee mensen rekenen los van elkaar dezelfde week uit. De definitie is klaar als ze hetzelfde cijfer krijgen.', 'Two people calculate the same week separately. The definition is done when they get the same number.')],
     ],
-    work: L('Twee medewerkers tellen de bezoekers van dezelfde week: 410 en 380. Het verschil is een schoolklas die gratis binnenkwam. Ze hadden dus nog niet afgesproken wat er meetelt.', 'Two employees count the visitors of the same week: 410 and 380. The difference is a school class that got in free. So they had not yet agreed what counts.'),
+    work: L('Twee medewerkers tellen in dezelfde week 410 en 380 bezoekers. Het verschil is een schoolklas die gratis binnenkwam. Ze moeten dus nog afspreken wat er meetelt.', 'Two employees count 410 and 380 visitors for the same week. The difference is a school class that got in free. So they still have to agree what counts.'),
   },
 
   'perf.kpis.meaning.late': {
@@ -292,9 +289,9 @@ export default {
     ] },
     parts: [
       [L('Zo meet je', 'How to measure'), L('Reken elke week het oude en het nieuwe cijfer uit en zet ze in één grafiek.', 'Calculate the old and the new number every week and put them in one chart.')],
-      [L('Verschuiving', 'Shift'), L('Steeds hetzelfde verschil betekent een verschuiving. Dan kun je oud en nieuw vertalen.', 'With the same difference each week, it is a shift. Then you can translate old and new.')],
+      [L('Verschuiving', 'Shift'), L('Is het steeds hetzelfde verschil, dan kun je oud en nieuw vertalen.', 'Is it the same difference each week? Then you can translate old and new.')],
       [L('Iets anders', 'Something else'), L('Een wisselend verschil betekent dat de regels iets anders meten. Dan is vertalen riskant.', 'With a swinging difference, the rules measure something different. Then translating is risky.')],
-      [L('Lang genoeg', 'Long enough'), L('Meet een paar maanden. Kies pas daarna een nieuw doel, op basis van de nieuwe regel.', 'Measure for a few months. Only then choose a new target, based on the new rule.')],
+      [L('Lang genoeg', 'Long enough'), L('Meet een paar maanden en kies pas daarna een nieuw doel.', 'Measure for a few months, and only then choose a new target.')],
     ],
     work: L('Een sportclub telt voortaan alleen leden die betaald hebben. De penningmeester rekent drie maanden lang beide tellingen uit. Zo ziet hij of het verschil elke week ongeveer even groot is.', 'A sports club now counts only members who have paid. For three months the treasurer works out both counts, to see whether the difference is about the same every week.'),
   },
