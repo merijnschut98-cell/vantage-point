@@ -1536,7 +1536,7 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 /* The question of the phone's back while he speaks: over the cards, which fill the screen; a tap goes through it. */
 .rec-leave { position: fixed; left: 16px; right: 16px; bottom: calc(16px + env(safe-area-inset-bottom)); z-index: 5; margin: 0 auto; max-width: 448px; background: var(--card); pointer-events: none; }
 .rec-leave[hidden] { display: none; }
-.rec-leave.rec-leave-top { bottom: auto; top: calc(8px + env(safe-area-inset-top)); }
+.rec-leave.rec-leave-top { bottom: auto; top: var(--rec-top); } /* under the header: dom.js */
 .sit-ticks, .sit-rubric, .sit-asked { display: flex; flex-direction: column; gap: 8px; }
 .sit-rubric .btn { justify-content: flex-start; width: 100%; text-align: left; white-space: normal; overflow-wrap: anywhere; }
 .sit-rubric .btn:disabled { opacity: 1; }
