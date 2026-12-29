@@ -328,7 +328,7 @@ export default {
             'Because a standard stops operators from changing anything themselves',
           ],
           answer: 'Because otherwise you cannot see whether a change is really an improvement',
-          why: 'An improvement is better than something; without a recorded starting point you cannot compare. The standard is the starting point for kaizen, not a brake on it and not a ranking of people.',
+          why: 'An improvement is better than something; without a recorded starting point you cannot compare. The standard is the starting point for kaizen, not a brake on it and not a ranking of people. Ask three shifts how it should be done and you may well get four answers.',
         },
         {
           q: 'Customers ask for a product every 45 seconds. An operator takes about 50 seconds per product time after time, although they work neatly to the sheet. What do you do?',

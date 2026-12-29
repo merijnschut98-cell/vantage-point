@@ -93,7 +93,7 @@ export default {
           hint: 'Look at what the bank itself writes in its books at the moment of lending.',
           options: ['The bank adds it to the account, which creates new money', 'The central bank prints new banknotes for that loan', 'The bank takes it from another customer’s savings account', 'It comes from the vault, out of the stock of notes and coins'],
           answer: 'The bank adds it to the account, which creates new money',
-          why: 'A bank does not first need to collect someone else’s savings: it records the loan and the balance at once. Savings and buffers are still required.',
+          why: 'A bank does not first need to collect someone else’s savings: it records the loan and the balance at once. Savings and buffers are still required. On the island of Yap large stone discs served as money. Sometimes they simply stayed put: only the agreement about who owned them changed.',
         },
         {
           q: 'At a party someone says: “Coffee is a lot more expensive, so this is inflation.” What is the best reply?',
@@ -1430,7 +1430,7 @@ export default {
           hint: 'Compare how the care for the child is arranged before and after the change.',
           options: ['It rises, because the care is now a paid service', 'Nothing, because the child gets just as much care', 'It falls, because your father now does less work', 'Nothing, because childcare is outside the economy'],
           answer: 'It rises, because the care is now a paid service',
-          why: 'The care itself is no different, but now it goes through the market and gets a price. Your father’s work was not counted.',
+          why: 'The care itself is no different, but now it goes through the market and gets a price. Your father’s work was not counted. The economist Pigou noted back in 1920: marry your cook and national income shrinks.',
         },
         {
           q: 'If you clean your own windows, that does not count in GDP, the figure for a country’s economy. If you pay a window cleaner, it does. Fill in the word.',
