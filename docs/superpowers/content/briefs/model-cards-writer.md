@@ -447,3 +447,26 @@ All text is L(nl, en). Each drawing follows from its data and refuses data that 
 | `losscurve` | `iron`, `copper` (W), `to` (% load), `y`, `x`, `ironName`, `copperName`, `best` |
 | `ageing` | `temps` (4 to 6, steps of 6, with 98), `y`, `x`, `ref` |
 | `offsetwave` | `tau` (ms), `y`, `peak`, `steady`, `shifted`, `shift`, `zero` |
+
+## Data of the shapes in `modelbehaviour.js`
+
+All text is L(nl, en). All drawings are our own; where a study or a maker is named, the card says so in `by`.
+
+| Shape | Picture | Data | Card |
+|---|---|---|---|
+| `behaveday` | The same day twice, the counted part grows | `before`, `after` (shares, rising); `first`, `then`, `counted`, `rest`, `note` | `perf.behaviour.attention.less` |
+| `behavesplit` | Two panels: number and work together, then apart | `panels` (2), `number`, `work` | `perf.behaviour.gaming.goodhart` |
+| `behaveways` | Four ways, each with a small sketch, under one heading | `top`, `ways` (exactly 4: shift, pick, recount, invent; the sketches are fixed) | `perf.behaviour.gaming.forms` |
+| `behavechain` | Three boxes downwards, arrows between | `steps` (3) | `perf.behaviour.campbell.work` |
+| `behavetwouses` | One number, two uses (a lens and people) | `number`; `left`, `right` { `name`, `aim` } | `perf.behaviour.campbell.use` |
+| `behaveguards` | Number with two boxes beside it | `number`, `second`, `shows`, `spot`, `sees` | `perf.behaviour.redesign.beside` |
+| `behavetrial` | Timeline with a stop rule and three choices at the end | `start`, `end`, `stop`, `early`, `choices` (3) | `perf.behaviour.redesign.trial` |
+| `behaveprice` | Two readings: something owed, something bought | `panels` (2 of { `head`, `means` }) | `perf.behaviour.fine.price` |
+| `behaverows` | Rows with a number or a dot | `rows` (3 to 5); `head`, `numbered` may be left out | `perf.behaviour.bonusread.five` |
+| `behavethreshold` | Money against score with one jump | `money`, `score`, `limit`, `far`, `near`, `above` | `perf.behaviour.bonusread.threshold` |
+| `behavepredict` | Two things, each with an arrow to what it predicts | `note`, `pairs` (2 of [from, to]) | `perf.behaviour.recognise.work` |
+| `behavechoice` | Four cases, each with a choice | `rows` (4 of [case, choice]) | `perf.behaviour.recognise.choose` |
+| `behavesides` | Two columns of three | `left`, `right` { `head`, `items` (3) } | `perf.behaviour.payround.yours` |
+| `behavebubbles` | Two questions, each with its answer | `pairs` (2 of { `ask`, `gets` }) | `perf.behaviour.askred.worry` |
+| `behaveroom` | Room to act shrinking from doubt to certainty | `room`, `doubt`, `sure`, `early`, `late` | `perf.behaviour.askred.call` |
+| `behavelevels` | Three people in a column, what goes down | `who` (3), `arrows` (2) | `perf.behaviour.blame.middle` |

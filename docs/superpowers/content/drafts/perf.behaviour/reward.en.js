@@ -40,6 +40,7 @@ export default {
         {
           id: 'price',
           title: 'What a fine tells people',
+          model: { id: 'perf.behaviour.fine.price', after: 1 },
           teach: [
             'The researchers give two possible explanations and do not choose between them. The first: a fine tells you what kind of deal this is. Coming late had been unkind to a teacher. With the fine it looked like an extra service with a price: you pay and it is allowed.\n\nThe second: parents learned that a fine was the worst that could happen. Neither is proven.',
             'So ask of any fine or bonus: what does this say about what we expect of each other?',
@@ -184,6 +185,7 @@ export default {
         {
           id: 'five',
           title: 'Five questions',
+          model: { id: 'perf.behaviour.bonusread.five', after: 1 },
           teach: [
             'A bonus scheme is the agreement on who gets extra money, and for what. Read it with five questions:\n1. What does the scheme pay for?\n2. From which limit?\n3. Over which period?\n4. Can these people do anything about it?\n5. What is not in it?',
             'These five questions are a way of working from practice, not a research finding.\n\nIf a client ties money to OKRs, a way of setting goals, that is in Goals and targets (Linking OKRs to pay).',
@@ -198,6 +200,7 @@ export default {
         {
           id: 'threshold',
           title: 'From which limit?',
+          model: { id: 'perf.behaviour.bonusread.threshold', after: 1 },
           teach: [
             'The payout threshold is the point above which money comes. Often it is all or nothing, for example at 95 percent. Then every extra order counts for a crew just below it. For a crew well above it, it does not.',
             'A crew far below the limit may give up. This follows from the rule itself. What people really do, you have to check on the floor.',
@@ -369,6 +372,7 @@ export default {
         {
           id: 'work',
           title: 'What kind of work is it?',
+          model: { id: 'perf.behaviour.recognise.work', after: 1 },
           teach: [
             'Look at the work first. Is it easy to count, like orders typed in? Or does the value lie in how good it is, like really fixing a fault?',
             'An overview of 183 studies from school, work and sport found a pattern. A reward mostly predicts how much someone does. Enjoying the work mostly predicts how well they do it. The two need not clash.',
@@ -416,6 +420,7 @@ export default {
         {
           id: 'choose',
           title: 'Choosing in four situations',
+          model: { id: 'perf.behaviour.recognise.choose', after: 0 },
           teach: [
             'You have four choices: money, a compliment, fixing something, or nothing. Nothing is sometimes right: ordinary work that goes well asks for no extra. The manager chooses; you advise.',
           ],
@@ -570,6 +575,7 @@ export default {
         {
           id: 'yours',
           title: 'What you do know',
+          model: { id: 'perf.behaviour.payround.yours', after: 0 },
           teach: [
             'You know how the number comes about. Tell them three things:\n• How sound the number is: who fills it in, what is missing and who can affect it.\n• What you expect people to do.\n• What you do not know.\n\nSay it as an expectation, not as a certainty.',
           ],
@@ -580,6 +586,7 @@ export default {
         {
           id: 'existing',
           title: 'A bonus that already exists',
+          model: { id: 'perf.behaviour.payround.existing', after: 1 },
           teach: [
             'You do not simply take away an existing bonus. People count on it. In a factory output fell below the old level after a one-day money bonus. That study says nothing about a bonus that has run for years.',
             'Propose steps, for example: first get the number right, then shift a small part, and look back together on a fixed date. Whether and how the scheme may change is for the employer and HR. The works council can have a say in changing or ending it too.',

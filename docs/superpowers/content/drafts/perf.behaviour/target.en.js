@@ -47,6 +47,7 @@ export default {
         {
           id: 'less',
           title: 'What gets less?',
+          model: { id: 'perf.behaviour.attention.less', after: 1 },
           teach: [
             'A new number does not make the working day longer. Time for the counted work comes from somewhere. Often from work nobody counts: helping a colleague, tidying up, reporting a small fault.\n\nThat is not cheating. People do their jobs and follow what management seems to care about.',
             'So ask one question before the start: “What will get less time because of this?” If you can do without it, no problem. If you cannot, agree how you will keep an eye on it. Sometimes looking on the floor yourself is enough.',
@@ -169,6 +170,7 @@ export default {
         {
           id: 'goodhart',
           title: 'Goodhart’s law',
+          model: { id: 'perf.behaviour.gaming.goodhart', after: 1 },
           teach: [
             'Ordinary attention is different from pressure. Put pressure on a number and people look for the easiest way to move it, even if the work gets no better. That is gaming: playing the number.\n\nAt the American bank Wells Fargo, staff were under heavy sales targets. To hit them and earn a bonus, they opened accounts without customers’ consent. In 2016 a regulator reported about two million accounts and credit card applications where that consent may have been missing.',
             'The economist Charles Goodhart warned in 1975 that a number you start steering by begins to behave differently. The familiar sentence comes from the anthropologist Marilyn Strathern (1997): “When a measure becomes a target, it ceases to be a good measure.” A measure is the number you use to measure something. This is called Goodhart’s law.',
@@ -186,6 +188,7 @@ export default {
         {
           id: 'forms',
           title: 'How it goes, and why',
+          model: { id: 'perf.behaviour.gaming.forms', after: 1 },
           teach: [
             'Gaming often looks like this. Shifting work or faults just outside the measured period. Or cherry-picking, doing the easy jobs to hit a count and leaving the hard ones. Or quietly changing what counts. Sometimes figures are simply made up.\n\nYou can hit a short call time, for instance, by hanging up sooner.',
             'Usually these are not bad people. Say you are judged on a number, you cannot change the work, and Friday is coming. Making the number come out is then an understandable way out.\n\nA perverse incentive is a reward that encourages the opposite of what you wanted. Steve Kerr described this in 1975: rewarding A while hoping for B.',
@@ -348,6 +351,7 @@ export default {
         {
           id: 'work',
           title: 'What Campbell adds',
+          model: { id: 'perf.behaviour.campbell.work', after: 1 },
           teach: [
             'With gaming the number loses its meaning. Something worse can happen: the work itself gets worse. The social scientist Donald T. Campbell described this in a paper published in 1979: the more a number is used for important decisions, the more it is open to corruption pressures, and the more it distorts the very work it was meant to monitor. He wrote about government figures, such as test scores and crime figures. That it works the same way in a company is plausible.',
             'Say a supervisor is judged on the number of jobs closed. Jobs can then be half done and closed quickly. The number rises, and later the machine stops again. This is called Campbell’s law. It is a pattern he argued with examples, not a law of nature.',
@@ -383,6 +387,7 @@ export default {
         {
           id: 'use',
           title: 'Learn or judge',
+          model: { id: 'perf.behaviour.campbell.use', after: 1 },
           teach: [
             'You can use the same number in two ways; Robert Austin (1996) wrote about this. Informational measurement is for getting to know the process and improving it. Motivational measurement is meant to steer what the measured people do, for instance by rewarding or punishing them. If a number does not cover everything that matters and you steer on it anyway, people may start serving the number instead of the work.',
             'So choose before the start which use a number has, and say it out loud: “This is for learning; nobody is judged on it.” Say it only if it is true. If the number turns up in an appraisal later, nobody will believe you next time. Experts disagree on whether one number can serve both uses. If in doubt, keep it for learning.',
@@ -543,6 +548,7 @@ export default {
         {
           id: 'beside',
           title: 'What you put beside it',
+          model: { id: 'perf.behaviour.redesign.beside', after: 1 },
           teach: [
             'From the back doors people name, pick the one or two that do the most harm and set something against them. A second number shows the side effect, such as the number of orders whose promised date was moved.',
             'Not everything fits in a number. So plan a spot check too: every week you look on the floor at a few orders to see whether they match what is recorded. Agree beforehand who does it and tell everyone. It is not a trap.',
@@ -560,6 +566,7 @@ export default {
         {
           id: 'trial',
           title: 'The trial and the stop rule',
+          model: { id: 'perf.behaviour.redesign.trial', after: 1 },
           teach: [
             'Do not introduce a number for ever. Start with a trial in one team, with an end date on which you decide together: keep, change or stop. Then someone can say it does not work without losing face.',
             'Agree a stop rule too: when do you stop early? Make it something you can observe, known beforehand, such as: “If more than one order in ten changes date, we stop and adjust.” Also name who takes that decision.',

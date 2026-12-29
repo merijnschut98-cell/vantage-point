@@ -54,6 +54,10 @@ export default {
     {
      "id": "less",
      "title": "Wat krijgt minder?",
+     "model": {
+      "id": "perf.behaviour.attention.less",
+      "after": 1
+     },
      "teach": [
       "De werkdag wordt niet langer van een nieuw cijfer. Tijd voor het getelde werk komt ergens vandaan. Vaak van werk dat niemand telt: een collega helpen, opruimen, een klein mankement melden.\n\nDat is geen vals spelen. Mensen doen hun werk en volgen wat de leiding belangrijk lijkt te vinden.",
       "Stel daarom vóór de start één vraag: “Wat krijgt hierdoor minder tijd?” Kun je dat missen, prima. Kun je het niet missen, spreek dan af hoe je het in de gaten houdt. Soms is zelf op de vloer kijken genoeg."
@@ -236,6 +240,10 @@ export default {
     {
      "id": "goodhart",
      "title": "De wet van Goodhart",
+     "model": {
+      "id": "perf.behaviour.gaming.goodhart",
+      "after": 1
+     },
      "teach": [
       "Gewone aandacht is wat anders dan druk. Komt er druk op een cijfer, dan gaan mensen zoeken naar de makkelijkste manier om het te laten bewegen, ook als het werk er niet beter van wordt. Dat heet gaming: spelen met het cijfer.\n\nBij de Amerikaanse bank Wells Fargo stonden medewerkers onder zware verkoopdoelen. Om die te halen en een bonus te krijgen openden ze rekeningen zonder toestemming van klanten. Een toezichthouder meldde in 2016 ongeveer twee miljoen rekeningen en creditcardaanvragen waarbij die toestemming mogelijk ontbrak.",
       "Econoom Charles Goodhart waarschuwde in 1975 dat een cijfer waarmee je gaat sturen, zich anders gaat gedragen. De bekende zin komt van antropoloog Marilyn Strathern (1997): “Zodra een maatstaf een doel wordt, is het geen goede maatstaf meer.” Een maatstaf is het cijfer waarmee je iets meet. Dit heet de wet van Goodhart."
@@ -256,6 +264,10 @@ export default {
     {
      "id": "forms",
      "title": "Hoe het gaat, en waarom",
+     "model": {
+      "id": "perf.behaviour.gaming.forms",
+      "after": 1
+     },
      "teach": [
       "Gaming ziet er vaak zo uit. Werk of fouten net buiten de gemeten periode schuiven. Of de krenten uit de pap halen (cherry-picking), de makkelijke klussen doen om een aantal te halen en de lastige laten liggen. Of stilletjes veranderen wat meetelt. Soms worden cijfers gewoon verzonnen.\n\nEen korte gesprekstijd haal je bijvoorbeeld door eerder op te hangen.",
       "Meestal zijn dit geen slechte mensen. Stel: je wordt op een getal afgerekend, je kunt het werk niet veranderen en vrijdag komt eraan. Dan is het getal laten kloppen een begrijpelijke uitweg.\n\nEen verkeerde prikkel (perverse incentive) is een beloning die het tegenovergestelde uitlokt van wat je wilde. Steve Kerr beschreef dat in 1975: A belonen terwijl je op B hoopt."
@@ -496,6 +508,10 @@ export default {
     {
      "id": "work",
      "title": "Wat Campbell toevoegt",
+     "model": {
+      "id": "perf.behaviour.campbell.work",
+      "after": 1
+     },
      "teach": [
       "Bij gaming verliest het cijfer zijn betekenis. Er kan iets ergers gebeuren: het werk zelf wordt slechter. Sociaal wetenschapper Donald T. Campbell beschreef dat in een artikel dat in 1979 verscheen: hoe meer een cijfer wordt gebruikt voor belangrijke besluiten, hoe meer het bloot staat aan druk om het te vervalsen, en hoe meer het juist het werk verstoort dat het moest volgen. Hij schreef over cijfers van de overheid, zoals toetsscores en misdaadcijfers. Dat het in een bedrijf net zo werkt, is aannemelijk.",
       "Stel dat een leidinggevende wordt beoordeeld op het aantal gesloten klussen. Dan kunnen klussen half worden gedaan en snel gesloten. Het getal stijgt, en de machine staat later weer stil. Dit heet de wet van Campbell. Het is een patroon dat hij met voorbeelden onderbouwde, geen natuurwet."
@@ -542,6 +558,10 @@ export default {
     {
      "id": "use",
      "title": "Leren of oordelen",
+     "model": {
+      "id": "perf.behaviour.campbell.use",
+      "after": 1
+     },
      "teach": [
       "Je kunt hetzelfde cijfer op twee manieren gebruiken; Robert Austin (1996) schreef daarover. Informatief meten is om het proces te leren kennen en te verbeteren. Motiverend meten is bedoeld om te sturen wat de gemeten mensen doen, bijvoorbeeld door ze te belonen of te straffen. Dekt een cijfer niet alles wat telt en stuur je er toch op, dan gaan mensen soms het cijfer dienen in plaats van het werk.",
       "Kies dus vóór de start welke toepassing een cijfer heeft, en zeg het hardop: “Dit is om te leren; niemand wordt hierop afgerekend.” Zeg het alleen als het klopt. Komt het cijfer later toch in een beoordeling, dan gelooft niemand je de volgende keer. Deskundigen zijn het er niet over eens of één cijfer beide toepassingen kan dienen. Twijfel je, houd het dan bij leren."
@@ -770,6 +790,10 @@ export default {
     {
      "id": "beside",
      "title": "Wat je ernaast zet",
+     "model": {
+      "id": "perf.behaviour.redesign.beside",
+      "after": 1
+     },
      "teach": [
       "Kies uit de genoemde achterdeuren de een of twee die het meeste schade doen, en zet er iets tegenover. Een tweede cijfer laat de bijwerking zien, zoals het aantal orders waarvan de beloofde datum is verschoven.",
       "Niet alles past in een cijfer. Plan daarom ook een steekproef: elke week kijk je op de vloer bij een paar orders of het klopt met wat er staat. Spreek vooraf af wie dat doet en vertel het aan iedereen. Het is geen val."
@@ -790,6 +814,10 @@ export default {
     {
      "id": "trial",
      "title": "De proef en de stopregel",
+     "model": {
+      "id": "perf.behaviour.redesign.trial",
+      "after": 1
+     },
      "teach": [
       "Voer een cijfer niet in voor altijd. Begin met een proef bij één team, met een einddatum waarop je samen beslist: houden, aanpassen of stoppen. Zo kan iemand zeggen dat het niet werkt zonder gezichtsverlies.",
       "Spreek ook een stopregel af: wanneer stop je eerder? Maak die waarneembaar en vooraf bekend, zoals: “Verschuift meer dan een op de tien orders van datum, dan stoppen we en passen we aan.” Noem ook wie dat besluit neemt."
@@ -1049,6 +1077,10 @@ export default {
     {
      "id": "price",
      "title": "Wat een boete vertelt",
+     "model": {
+      "id": "perf.behaviour.fine.price",
+      "after": 1
+     },
      "teach": [
       "De onderzoekers geven twee mogelijke verklaringen en kiezen er niet tussen. De eerste: een boete vertelt wat voor afspraak dit is. Te laat komen was vervelend tegenover een leidster. Met de boete leek het een extra dienst met een prijs: je betaalt en het mag.\n\nDe tweede: ouders leerden dat een boete het ergste was dat kon gebeuren. Geen van beide is bewezen.",
       "Vraag daarom bij een boete of bonus: wat zegt dit over wat wij van elkaar verwachten?"
@@ -1240,6 +1272,10 @@ export default {
     {
      "id": "five",
      "title": "Vijf vragen",
+     "model": {
+      "id": "perf.behaviour.bonusread.five",
+      "after": 1
+     },
      "teach": [
       "Een bonusregeling is de afspraak wie extra geld krijgt, en waarvoor. Lees hem met vijf vragen:\n1. Waarvoor betaalt de regeling?\n2. Vanaf welke grens?\n3. Over welke periode?\n4. Kunnen deze mensen er iets aan doen?\n5. Wat staat er niet in?",
       "Deze vijf vragen zijn een werkwijze uit de praktijk, geen uitkomst van onderzoek.\n\nHangt een klant geld aan OKR’s, een manier van doelen stellen, dan staat dat in Doelen en targets (OKR’s aan beloning koppelen)."
@@ -1259,6 +1295,10 @@ export default {
     {
      "id": "threshold",
      "title": "Vanaf welke grens?",
+     "model": {
+      "id": "perf.behaviour.bonusread.threshold",
+      "after": 1
+     },
      "teach": [
       "De uitbetaalgrens is het punt waarboven geld komt. Vaak is het alles of niets, bijvoorbeeld bij 95 procent. Dan telt voor een ploeg die er net onder staat elke extra order. Voor een ploeg die er al ruim boven zit niet.",
       "Staat een ploeg ver onder de grens, dan kan ze het opgeven. Dit volgt uit de regel zelf. Wat mensen echt doen, moet je op de vloer nakijken."
@@ -1503,6 +1543,10 @@ export default {
     {
      "id": "work",
      "title": "Wat voor werk is het?",
+     "model": {
+      "id": "perf.behaviour.recognise.work",
+      "after": 1
+     },
      "teach": [
       "Kijk eerst naar het werk. Is het goed te tellen, zoals ingetypte orders? Of zit de waarde in hoe goed het is, zoals een storing echt verhelpen?",
       "Een overzicht van 183 studies uit school, werk en sport vond een patroon. Een beloning voorspelt vooral hoeveel iemand doet. Plezier in het werk voorspelt vooral hoe goed hij het doet. De twee hoeven elkaar niet te bijten."
@@ -1581,6 +1625,10 @@ export default {
     {
      "id": "choose",
      "title": "Kiezen in vier situaties",
+     "model": {
+      "id": "perf.behaviour.recognise.choose",
+      "after": 0
+     },
      "teach": [
       "Je hebt vier keuzes: geld, een compliment, iets oplossen, of niets. Niets is soms goed: gewoon werk dat goed gaat, vraagt geen extraatje. De manager kiest; jij adviseert."
      ],
@@ -1782,6 +1830,10 @@ export default {
     {
      "id": "yours",
      "title": "Wat jij wél weet",
+     "model": {
+      "id": "perf.behaviour.payround.yours",
+      "after": 0
+     },
      "teach": [
       "Jij weet hoe het cijfer tot stand komt. Vertel drie dingen:\n• Hoe sterk het cijfer is: wie het invult, wat er ontbreekt en wie het kan beïnvloeden.\n• Wat je verwacht dat mensen gaan doen.\n• Wat je niet weet.\n\nZeg het als verwachting, niet als zekerheid."
      ],
@@ -1798,6 +1850,10 @@ export default {
     {
      "id": "existing",
      "title": "Een bonus die er al is",
+     "model": {
+      "id": "perf.behaviour.payround.existing",
+      "after": 1
+     },
      "teach": [
       "Een bestaande bonus haal je niet zomaar weg. Mensen rekenen erop. In een fabriek zakte de productie na een geldbonus van één dag onder het oude niveau. Over een bonus die al jaren loopt, zegt die studie niets.",
       "Stel stappen voor, bijvoorbeeld: eerst het cijfer op orde, dan een klein deel verschuiven, en op een vaste datum samen terugkijken. Of en hoe de regeling mag veranderen, is aan de werkgever en HR. Ook bij wijzigen of stoppen kan de ondernemingsraad iets te zeggen hebben."
@@ -2015,6 +2071,10 @@ export default {
     {
      "id": "reasons",
      "title": "Vier gewone redenen",
+     "model": {
+      "id": "perf.behaviour.hidden.reasons",
+      "after": 1
+     },
      "teach": [
       "Rood is een cijfer of status die buiten de afspraak valt. Vertelt iemand dat niet, dan denk je snel: die verbergt iets. Vaak is het gewoner.\n\nVier redenen kom je veel tegen: bang voor de reactie, het gevoel dat melden niets verandert, trouw aan een collega, en hopen het eerst zelf op te lossen.",
       "Deze vier zijn een handige indeling uit de praktijk, geen wet. Iemand kan er twee tegelijk hebben. In een kleine interviewstudie (Milliken en collega’s, 2003, 40 medewerkers) werd het vaakst genoemd: bang om in een slecht daglicht te komen."
@@ -2252,6 +2312,10 @@ export default {
     {
      "id": "worry",
      "title": "Een vraag die iets oplevert",
+     "model": {
+      "id": "perf.behaviour.askred.worry",
+      "after": 1
+     },
      "teach": [
       "Stel een open vraag, heel concreet, en ga ervan uit dat er iets is: “Waar maak je je het meest zorgen over?” of “Wat zou dit kunnen tegenhouden?” Wacht daarna. Stilte hoort erbij.",
       "In experimenten (Minson en collega’s, 2018) gaven mensen vaker een probleem toe als de vraag ervan uitging dat er een was. Dat ging om onderhandelingen en sollicitaties, niet om werkvloeren. Vroeg iemand naar iets zeldzaams, dan vond men de vrager minder prettig."
@@ -2273,6 +2337,10 @@ export default {
     {
      "id": "call",
      "title": "Bellen bij twijfel",
+     "model": {
+      "id": "perf.behaviour.askred.call",
+      "after": 0
+     },
      "teach": [
       "Help de teamleider om vooraf af te spreken wanneer zijn mensen hem bellen: zodra ze twijfelen, niet pas als ze het zeker weten. Hij kan zeggen: “Denk je: dit haal ik misschien niet? Bel me dan.”\n\nHij zegt er ook bij dat een keer voor niets bellen prima is. Anders wachten ze toch tot het zeker misgaat."
      ],
@@ -2799,6 +2867,10 @@ export default {
     {
      "id": "middle",
      "title": "De leidinggevende in het midden",
+     "model": {
+      "id": "perf.behaviour.blame.middle",
+      "after": 0
+     },
      "teach": [
       "Een teamleider kan alleen veiligheid geven die hij zelf krijgt. Krijgt hij van boven een uitbrander bij rood, dan kan hij zijn team niets beloven. Vraag hem: “Wat gebeurt er met jou als je team rood meldt?”\n\nSteun van boven regel jij niet. Vraag hem eerst of je dit mag doorgeven, en zeg eerlijk dat zijn baas kan raden wie het zei. Mag het, vraag dan je eigen projectleider het met de opdrachtgever te bespreken, zonder naam. Mag het niet, geef dan alleen door wat je zelf zag."
      ],

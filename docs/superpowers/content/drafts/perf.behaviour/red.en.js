@@ -19,6 +19,7 @@ export default {
         {
           id: 'reasons',
           title: 'Four ordinary reasons',
+          model: { id: 'perf.behaviour.hidden.reasons', after: 1 },
           teach: [
             'Red is a number or status that falls outside what was agreed. When someone does not tell you about it, you quickly think: he is hiding something. Often it is simpler.\n\nFour reasons come up a lot: fear of the reaction, the feeling that reporting changes nothing, loyalty to a colleague, and hoping to fix it first.',
             'These four are a handy way to sort what you meet in practice, not a law. Someone can have two at once. In a small interview study (Milliken and colleagues, 2003, 40 employees), the reason named most often was fear of being seen in a bad light.',
@@ -187,6 +188,7 @@ export default {
         {
           id: 'worry',
           title: 'A question that gets something',
+          model: { id: 'perf.behaviour.askred.worry', after: 1 },
           teach: [
             'Ask an open question, a concrete one, and assume there is something: “What worries you most?” or “What could stop this?” Then wait. Silence is part of it.',
             'In experiments (Minson and colleagues, 2018), people admitted a problem more often when the question assumed there was one. These were negotiations and job interviews, not shop floors. When someone asked about something rare, the asker was liked less.',
@@ -204,6 +206,7 @@ export default {
         {
           id: 'call',
           title: 'Phone when in doubt',
+          model: { id: 'perf.behaviour.askred.call', after: 0 },
           teach: [
             'Help the team leader agree beforehand when his people phone him: as soon as they have doubts, not only once they are certain. He can say: “If you think you may not make it, phone me.”\n\nHe also says that a call for nothing now and then is no problem. Otherwise they still wait until it has certainly gone wrong.',
           ],
@@ -574,6 +577,7 @@ export default {
         {
           id: 'middle',
           title: 'The leader in the middle',
+          model: { id: 'perf.behaviour.blame.middle', after: 0 },
           teach: [
             'A team leader can only give the safety he gets himself. If he is told off from above at red, he can promise his team nothing. Ask him: “What happens to you if your team reports red?”\n\nSupport from above is not yours to arrange. First ask him whether you may pass this on, and say honestly that his boss may guess who said it. If you may, ask your project lead to raise it with the client, without the name. If not, pass on only what you saw yourself.',
           ],

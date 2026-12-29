@@ -54,6 +54,10 @@ export default {
     {
      "id": "less",
      "title": "What gets less?",
+     "model": {
+      "id": "perf.behaviour.attention.less",
+      "after": 1
+     },
      "teach": [
       "A new number does not make the working day longer. Time for the counted work comes from somewhere. Often from work nobody counts: helping a colleague, tidying up, reporting a small fault.\n\nThat is not cheating. People do their jobs and follow what management seems to care about.",
       "So ask one question before the start: “What will get less time because of this?” If you can do without it, no problem. If you cannot, agree how you will keep an eye on it. Sometimes looking on the floor yourself is enough."
@@ -236,6 +240,10 @@ export default {
     {
      "id": "goodhart",
      "title": "Goodhart’s law",
+     "model": {
+      "id": "perf.behaviour.gaming.goodhart",
+      "after": 1
+     },
      "teach": [
       "Ordinary attention is different from pressure. Put pressure on a number and people look for the easiest way to move it, even if the work gets no better. That is gaming: playing the number.\n\nAt the American bank Wells Fargo, staff were under heavy sales targets. To hit them and earn a bonus, they opened accounts without customers’ consent. In 2016 a regulator reported about two million accounts and credit card applications where that consent may have been missing.",
       "The economist Charles Goodhart warned in 1975 that a number you start steering by begins to behave differently. The familiar sentence comes from the anthropologist Marilyn Strathern (1997): “When a measure becomes a target, it ceases to be a good measure.” A measure is the number you use to measure something. This is called Goodhart’s law."
@@ -256,6 +264,10 @@ export default {
     {
      "id": "forms",
      "title": "How it goes, and why",
+     "model": {
+      "id": "perf.behaviour.gaming.forms",
+      "after": 1
+     },
      "teach": [
       "Gaming often looks like this. Shifting work or faults just outside the measured period. Or cherry-picking, doing the easy jobs to hit a count and leaving the hard ones. Or quietly changing what counts. Sometimes figures are simply made up.\n\nYou can hit a short call time, for instance, by hanging up sooner.",
       "Usually these are not bad people. Say you are judged on a number, you cannot change the work, and Friday is coming. Making the number come out is then an understandable way out.\n\nA perverse incentive is a reward that encourages the opposite of what you wanted. Steve Kerr described this in 1975: rewarding A while hoping for B."
@@ -496,6 +508,10 @@ export default {
     {
      "id": "work",
      "title": "What Campbell adds",
+     "model": {
+      "id": "perf.behaviour.campbell.work",
+      "after": 1
+     },
      "teach": [
       "With gaming the number loses its meaning. Something worse can happen: the work itself gets worse. The social scientist Donald T. Campbell described this in a paper published in 1979: the more a number is used for important decisions, the more it is open to corruption pressures, and the more it distorts the very work it was meant to monitor. He wrote about government figures, such as test scores and crime figures. That it works the same way in a company is plausible.",
       "Say a supervisor is judged on the number of jobs closed. Jobs can then be half done and closed quickly. The number rises, and later the machine stops again. This is called Campbell’s law. It is a pattern he argued with examples, not a law of nature."
@@ -542,6 +558,10 @@ export default {
     {
      "id": "use",
      "title": "Learn or judge",
+     "model": {
+      "id": "perf.behaviour.campbell.use",
+      "after": 1
+     },
      "teach": [
       "You can use the same number in two ways; Robert Austin (1996) wrote about this. Informational measurement is for getting to know the process and improving it. Motivational measurement is meant to steer what the measured people do, for instance by rewarding or punishing them. If a number does not cover everything that matters and you steer on it anyway, people may start serving the number instead of the work.",
       "So choose before the start which use a number has, and say it out loud: “This is for learning; nobody is judged on it.” Say it only if it is true. If the number turns up in an appraisal later, nobody will believe you next time. Experts disagree on whether one number can serve both uses. If in doubt, keep it for learning."
@@ -770,6 +790,10 @@ export default {
     {
      "id": "beside",
      "title": "What you put beside it",
+     "model": {
+      "id": "perf.behaviour.redesign.beside",
+      "after": 1
+     },
      "teach": [
       "From the back doors people name, pick the one or two that do the most harm and set something against them. A second number shows the side effect, such as the number of orders whose promised date was moved.",
       "Not everything fits in a number. So plan a spot check too: every week you look on the floor at a few orders to see whether they match what is recorded. Agree beforehand who does it and tell everyone. It is not a trap."
@@ -790,6 +814,10 @@ export default {
     {
      "id": "trial",
      "title": "The trial and the stop rule",
+     "model": {
+      "id": "perf.behaviour.redesign.trial",
+      "after": 1
+     },
      "teach": [
       "Do not introduce a number for ever. Start with a trial in one team, with an end date on which you decide together: keep, change or stop. Then someone can say it does not work without losing face.",
       "Agree a stop rule too: when do you stop early? Make it something you can observe, known beforehand, such as: “If more than one order in ten changes date, we stop and adjust.” Also name who takes that decision."
@@ -1049,6 +1077,10 @@ export default {
     {
      "id": "price",
      "title": "What a fine tells people",
+     "model": {
+      "id": "perf.behaviour.fine.price",
+      "after": 1
+     },
      "teach": [
       "The researchers give two possible explanations and do not choose between them. The first: a fine tells you what kind of deal this is. Coming late had been unkind to a teacher. With the fine it looked like an extra service with a price: you pay and it is allowed.\n\nThe second: parents learned that a fine was the worst that could happen. Neither is proven.",
       "So ask of any fine or bonus: what does this say about what we expect of each other?"
@@ -1240,6 +1272,10 @@ export default {
     {
      "id": "five",
      "title": "Five questions",
+     "model": {
+      "id": "perf.behaviour.bonusread.five",
+      "after": 1
+     },
      "teach": [
       "A bonus scheme is the agreement on who gets extra money, and for what. Read it with five questions:\n1. What does the scheme pay for?\n2. From which limit?\n3. Over which period?\n4. Can these people do anything about it?\n5. What is not in it?",
       "These five questions are a way of working from practice, not a research finding.\n\nIf a client ties money to OKRs, a way of setting goals, that is in Goals and targets (Linking OKRs to pay)."
@@ -1259,6 +1295,10 @@ export default {
     {
      "id": "threshold",
      "title": "From which limit?",
+     "model": {
+      "id": "perf.behaviour.bonusread.threshold",
+      "after": 1
+     },
      "teach": [
       "The payout threshold is the point above which money comes. Often it is all or nothing, for example at 95 percent. Then every extra order counts for a crew just below it. For a crew well above it, it does not.",
       "A crew far below the limit may give up. This follows from the rule itself. What people really do, you have to check on the floor."
@@ -1503,6 +1543,10 @@ export default {
     {
      "id": "work",
      "title": "What kind of work is it?",
+     "model": {
+      "id": "perf.behaviour.recognise.work",
+      "after": 1
+     },
      "teach": [
       "Look at the work first. Is it easy to count, like orders typed in? Or does the value lie in how good it is, like really fixing a fault?",
       "An overview of 183 studies from school, work and sport found a pattern. A reward mostly predicts how much someone does. Enjoying the work mostly predicts how well they do it. The two need not clash."
@@ -1581,6 +1625,10 @@ export default {
     {
      "id": "choose",
      "title": "Choosing in four situations",
+     "model": {
+      "id": "perf.behaviour.recognise.choose",
+      "after": 0
+     },
      "teach": [
       "You have four choices: money, a compliment, fixing something, or nothing. Nothing is sometimes right: ordinary work that goes well asks for no extra. The manager chooses; you advise."
      ],
@@ -1782,6 +1830,10 @@ export default {
     {
      "id": "yours",
      "title": "What you do know",
+     "model": {
+      "id": "perf.behaviour.payround.yours",
+      "after": 0
+     },
      "teach": [
       "You know how the number comes about. Tell them three things:\n• How sound the number is: who fills it in, what is missing and who can affect it.\n• What you expect people to do.\n• What you do not know.\n\nSay it as an expectation, not as a certainty."
      ],
@@ -1798,6 +1850,10 @@ export default {
     {
      "id": "existing",
      "title": "A bonus that already exists",
+     "model": {
+      "id": "perf.behaviour.payround.existing",
+      "after": 1
+     },
      "teach": [
       "You do not simply take away an existing bonus. People count on it. In a factory output fell below the old level after a one-day money bonus. That study says nothing about a bonus that has run for years.",
       "Propose steps, for example: first get the number right, then shift a small part, and look back together on a fixed date. Whether and how the scheme may change is for the employer and HR. The works council can have a say in changing or ending it too."
@@ -2015,6 +2071,10 @@ export default {
     {
      "id": "reasons",
      "title": "Four ordinary reasons",
+     "model": {
+      "id": "perf.behaviour.hidden.reasons",
+      "after": 1
+     },
      "teach": [
       "Red is a number or status that falls outside what was agreed. When someone does not tell you about it, you quickly think: he is hiding something. Often it is simpler.\n\nFour reasons come up a lot: fear of the reaction, the feeling that reporting changes nothing, loyalty to a colleague, and hoping to fix it first.",
       "These four are a handy way to sort what you meet in practice, not a law. Someone can have two at once. In a small interview study (Milliken and colleagues, 2003, 40 employees), the reason named most often was fear of being seen in a bad light."
@@ -2252,6 +2312,10 @@ export default {
     {
      "id": "worry",
      "title": "A question that gets something",
+     "model": {
+      "id": "perf.behaviour.askred.worry",
+      "after": 1
+     },
      "teach": [
       "Ask an open question, a concrete one, and assume there is something: “What worries you most?” or “What could stop this?” Then wait. Silence is part of it.",
       "In experiments (Minson and colleagues, 2018), people admitted a problem more often when the question assumed there was one. These were negotiations and job interviews, not shop floors. When someone asked about something rare, the asker was liked less."
@@ -2273,6 +2337,10 @@ export default {
     {
      "id": "call",
      "title": "Phone when in doubt",
+     "model": {
+      "id": "perf.behaviour.askred.call",
+      "after": 0
+     },
      "teach": [
       "Help the team leader agree beforehand when his people phone him: as soon as they have doubts, not only once they are certain. He can say: “If you think you may not make it, phone me.”\n\nHe also says that a call for nothing now and then is no problem. Otherwise they still wait until it has certainly gone wrong."
      ],
@@ -2799,6 +2867,10 @@ export default {
     {
      "id": "middle",
      "title": "The leader in the middle",
+     "model": {
+      "id": "perf.behaviour.blame.middle",
+      "after": 0
+     },
      "teach": [
       "A team leader can only give the safety he gets himself. If he is told off from above at red, he can promise his team nothing. Ask him: “What happens to you if your team reports red?”\n\nSupport from above is not yours to arrange. First ask him whether you may pass this on, and say honestly that his boss may guess who said it. If you may, ask your project lead to raise it with the client, without the name. If not, pass on only what you saw yourself."
      ],

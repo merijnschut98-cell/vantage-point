@@ -19,6 +19,7 @@ export default {
         {
           id: 'reasons',
           title: 'Vier gewone redenen',
+          model: { id: 'perf.behaviour.hidden.reasons', after: 1 },
           teach: [
             'Rood is een cijfer of status die buiten de afspraak valt. Vertelt iemand dat niet, dan denk je snel: die verbergt iets. Vaak is het gewoner.\n\nVier redenen kom je veel tegen: bang voor de reactie, het gevoel dat melden niets verandert, trouw aan een collega, en hopen het eerst zelf op te lossen.',
             'Deze vier zijn een handige indeling uit de praktijk, geen wet. Iemand kan er twee tegelijk hebben. In een kleine interviewstudie (Milliken en collega’s, 2003, 40 medewerkers) werd het vaakst genoemd: bang om in een slecht daglicht te komen.',
@@ -187,6 +188,7 @@ export default {
         {
           id: 'worry',
           title: 'Een vraag die iets oplevert',
+          model: { id: 'perf.behaviour.askred.worry', after: 1 },
           teach: [
             'Stel een open vraag, heel concreet, en ga ervan uit dat er iets is: “Waar maak je je het meest zorgen over?” of “Wat zou dit kunnen tegenhouden?” Wacht daarna. Stilte hoort erbij.',
             'In experimenten (Minson en collega’s, 2018) gaven mensen vaker een probleem toe als de vraag ervan uitging dat er een was. Dat ging om onderhandelingen en sollicitaties, niet om werkvloeren. Vroeg iemand naar iets zeldzaams, dan vond men de vrager minder prettig.',
@@ -204,6 +206,7 @@ export default {
         {
           id: 'call',
           title: 'Bellen bij twijfel',
+          model: { id: 'perf.behaviour.askred.call', after: 0 },
           teach: [
             'Help de teamleider om vooraf af te spreken wanneer zijn mensen hem bellen: zodra ze twijfelen, niet pas als ze het zeker weten. Hij kan zeggen: “Denk je: dit haal ik misschien niet? Bel me dan.”\n\nHij zegt er ook bij dat een keer voor niets bellen prima is. Anders wachten ze toch tot het zeker misgaat.',
           ],
@@ -574,6 +577,7 @@ export default {
         {
           id: 'middle',
           title: 'De leidinggevende in het midden',
+          model: { id: 'perf.behaviour.blame.middle', after: 0 },
           teach: [
             'Een teamleider kan alleen veiligheid geven die hij zelf krijgt. Krijgt hij van boven een uitbrander bij rood, dan kan hij zijn team niets beloven. Vraag hem: “Wat gebeurt er met jou als je team rood meldt?”\n\nSteun van boven regel jij niet. Vraag hem eerst of je dit mag doorgeven, en zeg eerlijk dat zijn baas kan raden wie het zei. Mag het, vraag dan je eigen projectleider het met de opdrachtgever te bespreken, zonder naam. Mag het niet, geef dan alleen door wat je zelf zag.',
           ],
