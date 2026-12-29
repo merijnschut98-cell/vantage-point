@@ -220,6 +220,8 @@ export default {
     shape: 'steps',
     name: L('Wijzigingsbeheer (MOC)', 'Management of change (MOC)'),
     // https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119 : paragraph (l), management of change
+    // Emergency changes (opened 29 Dec): CCPS Key Principles for MOC, updated January 2024, principle 4: a detailed review as
+    // soon as possible after implementation. https://www.aiche.org/sites/default/files/html/ccps/3028311/V1/files/downloads/MOC%20final%20Jan%202024.pdf
     source: 'https://www.osha.gov/laws-regs/regulations/standardnumber/1910/1910.119',
     by: L('Procesveiligheid, o.a. OSHA 1910.119 (VS)', 'Process safety, e.g. OSHA 1910.119 (US)'),
     alt: L('Vijf pijlen onder elkaar: aanvraag, beoordeling, test, uitvoering en documentatie, elk met wat er dan gebeurt.', 'Five arrows below each other: request, assessment, test, carry out and documentation, each with what happens then.'),
@@ -236,6 +238,7 @@ export default {
       P('Aanvraag en beoordeling', 'Request and assessment', 'Je schrijft op wat je wilt en waarom. Een bevoegd persoon moet de risico’s wegen, dan akkoord geven.', 'You write down what you want and why. An authorised person must weigh the risks, then approve.'),
       P('Test en uitvoering', 'Test and carry out', 'De programmeur moet de wijziging eerst uitproberen. Ze gaat daarna pas in de machine.', 'The programmer has to try it out first. If it works, the change goes into the machine.'),
       P('Documentatie', 'Documentation', 'Je noteert wie wat wanneer veranderde. Dit is de nieuwe referentieversie, om later mee te vergelijken.', 'You note who changed what and when. This is the new baseline, to compare with later.'),
+      P('Spoed', 'Urgent', 'Spoed mag eerst, met akkoord van een bevoegd persoon. Beoordelen en documenteren volgen zo snel mogelijk.', 'Urgent changes may go first, with an authorised person’s approval. Assessment and documentation follow as soon as possible.'),
     ],
     work: L('Een operator wil de band sneller laten lopen. Jij schrijft de aanvraag op en zoekt wie de risico’s beoordeelt. Pas na akkoord en een test past de monteur het programma aan.', 'An operator wants the belt to run faster. You write the request down and find who assesses the risks. Only after approval and a test does the technician change the program.'),
   },
