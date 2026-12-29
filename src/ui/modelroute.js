@@ -31,24 +31,6 @@ export function tollgates(m, L) {
   return [out, 40 + k * h + 2];
 }
 
-// Left one sheet that holds three phases, right a sheet for each.
-export function sheets(m, L) {
-  const [a, b, c] = m.phases.map(L);
-  const out = [...text(74, 14, L(m.one), { width: 162, cls: B }), ...text(230, 14, L(m.apart), { width: 136, cls: B })];
-  out.push(path('M8 30H116L136 50V246H8Z', 'mc-frame'), path('M116 30V50H136', 'mc-frame'));
-  [a, b, c].forEach((p, i) => {
-    const y = 56 + i * 62;
-    out.push(rect(16, y, 112, 54, i ? 'mc-gap' : 'mc-cell'), ...text(72, y + 18, p, { width: 108, cls: B }), line(28, y + 34, 116, y + 34, 'mc-rule'), line(28, y + 44, 92, y + 44, 'mc-rule'));
-  });
-  [a, b, c].forEach((p, i) => {
-    const y = 30 + i * 74;
-    out.push(rect(164, y, 130, 66, i ? 'mc-ext' : 'mc-cell'), ...text(229, y + 18, p, { width: 122, cls: B }), line(178, y + 38, 280, y + 38, 'mc-rule'));
-    if (!i) out.push(line(178, y + 49, 280, y + 49, 'mc-rule'), line(178, y + 58, 240, y + 58, 'mc-rule'));
-  });
-  out.push(line(150, 30, 150, 246, 'mc-thin'));
-  return [out, 250];
-}
-
 // Four blocks that stay under every project, and on top what a project may add.
 export function groundwork(m, L) {
   need(m.stays.length === 4, 'stays: four');
@@ -144,17 +126,6 @@ export function taskboard(m, L) {
   return [out, 296];
 }
 
-// One card with its title and three fields, each with what is filled in.
-export function taskcard(m, L) {
-  need(m.fields.length === 3, 'fields: three');
-  const out = [rect(2, 2, 296, 262, 'mc-frame', 10), rect(16, 16, 60, 9, 'mc-node-on', 4), ...text(16, 48, L(m.title), { width: 270, anchor: 'start', cls: 'mc-big' })];
-  m.fields.forEach((f, i) => {
-    const y = 76 + i * 60;
-    out.push(line(16, y, 284, y, 'mc-thin'), ...text(16, y + 20, L(f.name), { width: 270, anchor: 'start', cls: 'mc-m mc-s', font: 13 }), ...text(16, y + 42, L(f.value), { width: 270, anchor: 'start', cls: B }));
-  });
-  return [out, 266];
-}
-
 // Requirements down, two options across, ticks and crosses, and the row that decides in colour.
 export function tickgrid(m, L) {
   need(m.rows.every((r) => r.fits.length === 2), 'two options a row');
@@ -195,18 +166,6 @@ export function cutoff(m, L) {
   return [out, 250];
 }
 
-// A tile of a dashboard with one number, and four places to look before you believe it.
-export function reporttile(m, L) {
-  const [page, filter, date, what] = m.asks.map(([k, v]) => `${L(k)}: ${L(v)}`);
-  const out = [rect(2, 2, 296, 320, 'mc-frame', 8), rect(14, 14, 190, 30, 'mc-cell', 4), ...text(22, 29, page, { width: 176, anchor: 'start', cls: B })];
-  out.push(rect(14, 54, 272, 34, 'mc-ext', 17), ...text(150, 71, filter, { width: 260, cls: B }));
-  out.push(...text(150, 122, L(m.title), { width: 260, cls: 'mc-m' }), ...text(150, 160, m.value, { cls: 'mc-big' }));
-  [30, 46, 38, 52, 44, 24].forEach((v, i) => out.push(rect(76 + i * 26, 238 - v, 18, v, i === 5 ? 'mc-node-on' : 'mc-cell', 2)));
-  out.push(line(14, 248, 286, 248, 'mc-thin'), ...text(16, 268, date, { width: 270, anchor: 'start', cls: B }));
-  out.push(...text(16, 298, what, { width: 270, anchor: 'start', cls: B }));
-  return [out, 324];
-}
-
 // A large piece of work, its parts, their needs and a defect; below, the states an item moves through.
 export function itemtree(m, L) {
   const box = (x, y, w, label, cls, t = B) => [rect(x, y, w, 36, cls, 4), ...text(x + w / 2, y + 18, L(label), { width: w - 4, cls: t })];
@@ -233,15 +192,4 @@ export function hourbars(m, L) {
   const [a, b] = [2 + 2.96 * m.done, 2 + 2.96 * m.spent];
   out.push(line(a, 204, a, 236, 'mc-stop'), line(b, 130, b, 236, 'mc-lost'), line(a, 232, b, 232, 'mc-arc'), ...text((a + b) / 2, 252, L(m.gap), { width: 200, cls: B }));
   return [out, 266];
-}
-
-// A week in the calendar of changes: the slots others hold, and yours in a free one.
-export function changecal(m, L) {
-  const out = [rect(2, 2, 296, 276, 'mc-frame', 6), ...text(150, 20, L(m.week), { width: 280, cls: B }), line(2, 38, 298, 38, 'mc-thin')];
-  for (let i = 1; i < 5; i++) out.push(line(2 + i * 59.2, 38, 2 + i * 59.2, 278, 'mc-thin'));
-  for (let i = 0; i < 5; i++) out.push(dot(31.6 + i * 59.2, 52, 4, 'mc-head-m'));
-  out.push(rect(8, 72, 108, 40, 'mc-cell', 4), ...text(62, 92, L(m.release), { width: 102, cls: B }));
-  out.push(rect(126, 126, 108, 40, 'mc-cell', 4), ...text(180, 146, L(m.other), { width: 102, cls: B }));
-  out.push(rect(180, 190, 112, 54, 'mc-cell-on', 4), ...text(236, 217, L(m.yours), { width: 104, cls: 'mc-b mc-on' }));
-  return [out, 280];
 }

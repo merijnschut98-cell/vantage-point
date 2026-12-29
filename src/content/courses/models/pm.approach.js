@@ -107,25 +107,6 @@ export default {
     work: L('Een ziekenhuis verbetert de planning van operaties. Aan het eind van Measure vraagt de stuurgroep: kloppen de cijfers, en gaan we verder?', 'A hospital improves the planning of operations. At the end of Measure the steering group asks: are the figures right, and do we go on?'),
   },
 
-  'pm.approach.tailor.merge': {
-    shape: 'sheets',
-    name: L('Samenvoegen of apart', 'Merged or separate'),
-    own: true,
-    by: L('Eigen tekening van deze les', 'Our own drawing of this lesson'),
-    alt: L('Links een blad met Define, Measure en Analyse onder elkaar. Rechts drie losse bladen: Define groot, Measure en Analyse licht.', 'Left one sheet with Define, Measure and Analyse below each other. Right three separate sheets: Define full, Measure and Analyse light.'),
-    draw: {
-      one: L('klus van twee weken', 'two-week job'),
-      apart: L('opleverproject', 'delivery project'),
-      phases: [L('Define', 'Define'), L('Measure', 'Measure'), L('Analyse', 'Analyse')],
-    },
-    parts: [
-      [L('Klus van twee weken', 'Two-week job'), L('Define, Measure en Analyse delen een pagina: probleem, huidige duur en eerste oorzaak.', 'Define, Measure and Analyse share a page: problem, current duration and first cause.')],
-      [L('Opleverproject', 'Delivery project'), L('Measure en Analyse houden een eigen blad, maar een dun blad.', 'Measure and Analyse keep a sheet of their own, but a thin one.')],
-      [L('Toets', 'Test'), L('Kun je in drie zinnen zeggen wat het probleem was, wie besloot en wat het opleverde?', 'Can you say in three sentences what the problem was, who decided and what it delivered?')],
-    ],
-    work: L('Het magazijn wil de vakken anders nummeren, een klus van tien dagen. Op een blad staan het zoekprobleem, de zoektijd van twintig orders en de eerste oorzaak.', 'The warehouse wants to renumber its shelves, a ten-day job. One sheet holds the search problem, the search time of twenty orders and the first cause.'),
-  },
-
   'pm.approach.tailor.minimum': {
     shape: 'groundwork',
     name: L('De minimale governance', 'Minimum governance'),
@@ -173,7 +154,7 @@ export default {
     alt: L('Drie balken: A3 met een persoon over een paar weken, kaizenevent met een groep over een paar dagen, DMAIC met een projectteam over maanden.', 'Three bars: A3 with one person over a few weeks, kaizen event with a group over a few days, DMAIC with a project team over months.'),
     draw: {
       rows: [
-        { name: L('A3', 'A3'), time: L('een paar weken', 'a few weeks'), long: 100, people: 1, who: L('een eigenaar', 'one owner') },
+        { name: L('A3', 'A3'), time: L('een paar weken', 'a few weeks'), long: 100, people: 1, who: L('één eigenaar', 'one owner') },
         { name: L('Kaizenevent', 'Kaizen event'), time: L('3 tot 5 dagen', '3 to 5 days'), long: 44, people: 5, who: L('de mensen van het gebied', 'the people of the area') },
         { name: L('DMAIC', 'DMAIC'), time: L('enkele maanden', 'several months'), long: 296, people: 3, who: L('projectteam', 'project team') },
       ],
@@ -258,7 +239,7 @@ export default {
     shape: 'taskboard',
     name: L('Een takenbord', 'A task board'),
     own: true,
-    by: L('Naar een bord in de stijl van Planner', 'After a board in the style of Planner'),
+    by: L('Eigen tekening van deze les', 'Our own drawing of this lesson'),
     alt: L('Een bord met drie kolommen: Voorbereiden, Uitvoeren en Wachten op klant, met kaartjes erin; de laatste kolom is het volst.', 'A board with three columns: Prepare, Execute and Waiting for client, with cards in them; the last column is the fullest.'),
     draw: {
       columns: [L('Voorbereiden', 'Prepare'), L('Uitvoeren', 'Execute'), L('Wachten op klant', 'Waiting for client')],
@@ -272,55 +253,33 @@ export default {
     work: L('Een buurthuis organiseert een markt. Na twee weken staan vijf kaartjes in de derde kolom: de gemeente heeft de vergunningen nog niet beantwoord.', 'A community centre organises a market. After two weeks five cards sit in the third column: the council has not yet answered about the permits.'),
   },
 
-  'pm.approach.board.card': {
-    shape: 'taskcard',
-    name: L('Drie dingen op een kaart', 'Three things on a card'),
-    own: true,
-    by: L('Eigen tekening van deze les', 'Our own drawing of this lesson'),
-    alt: L('Een kaart met een titel en drie velden: eigenaar, datum en klaar-criterium.', 'A card with a title and three fields: owner, date and done criterion.'),
-    draw: {
-      title: L('Banner voor de ingang', 'Banner for the entrance'),
-      fields: [
-        { name: L('eigenaar', 'owner'), value: L('Sana', 'Sana') },
-        { name: L('datum', 'date'), value: L('vrijdag 12 maart', 'Friday 12 March') },
-        { name: L('klaar-criterium', 'done criterion'), value: L('hangt en leesbaar', 'hung and readable') },
-      ],
-    },
-    parts: [
-      [L('Eigenaar', 'Owner'), L('Een naam, geen groep.', 'One name, not a group.')],
-      [L('Datum', 'Date'), L('De dag waarop het klaar moet zijn.', 'The day by which it must be done.')],
-      [L('Klaar-criterium', 'Done criterion'), L('Een zin die zegt wat je ziet als het af is.', 'One sentence that says what you see when it is finished.')],
-    ],
-    work: L('Op de kaart “Banner voor de ingang” staat Sana, vrijdag 12 maart, en als klaar-criterium: hangt en leesbaar vanaf de stoep.', 'The card “Banner for the entrance” says Sana, Friday 12 March, and as done criterion: hung and readable from the pavement.'),
-  },
-
   'pm.approach.toolchoice.grid': {
     shape: 'tickgrid',
     name: L('Keuzematrix voor een tool', 'Selection grid for a tool'),
     own: true,
     by: L('Eigen tekening van deze les. Geen optelsom van punten.', 'Our own drawing of this lesson. No adding up of points.'),
-    alt: L('Tabel met vier eisen als rijen en twee tools als kolommen, met vinkjes en kruisjes. De rij dataregels is gemarkeerd als beslissend.', 'Table with four requirements as rows and two tools as columns, with ticks and crosses. The data rules row is marked as deciding.'),
+    alt: L('Tabel met vier eisen als rijen en twee tools als kolommen. Tool A heeft meer vinkjes; de rij dataregels is gemarkeerd en beslist voor tool B.', 'Table with four requirements as rows and two tools as columns. Tool A has more ticks; the data rules row is marked and decides for tool B.'),
     draw: {
       tools: [L('Tool A', 'Tool A'), L('Tool B', 'Tool B')],
       rows: [
         { label: L('afhankelijkheden', 'dependencies'), fits: [true, false] },
         { label: L('externe gasten', 'external guests'), fits: [true, true] },
         { label: L('dataregels', 'data rules'), fits: [false, true], decides: true },
-        { label: L('teamgrootte', 'team size'), fits: [true, true] },
+        { label: L('teamgrootte', 'team size'), fits: [true, false] },
       ],
-      decides: L('deze eis beslist', 'this requirement decides'),
+      decides: L('A heeft meer vinkjes, je kiest B', 'A has more ticks, you pick B'),
     },
     parts: [
       [L('Rijen', 'Rows'), L('Je eisen, zoals afhankelijkheden, gasten, dataregels en teamgrootte.', 'Your requirements, such as dependencies, guests, data rules and team size.')],
       [L('Kolommen', 'Columns'), L('Hier Tool A en Tool B; het kunnen ook drie opties zijn.', 'Here Tool A and Tool B; there can also be three options.')],
-      [L('Beslissende eis', 'Deciding requirement'), L('A wint op de meeste rijen, maar deze eis beslist: A mag de data niet bewaren.', 'A wins on most rows, but this requirement decides: A may not hold the data.')],
+      [L('Beslissende eis', 'Deciding requirement'), L('A heeft meer vinkjes, je kiest B: op deze rij mag A de data niet bewaren.', 'A has more ticks, you pick B: on this row A may not hold the data.')],
     ],
-    work: L('Een zorginstelling kiest een planningstool. De matrix laat de directeur zien waarom de goedkoopste afvalt: cliëntgegevens mogen niet buiten de EU staan.', 'A care provider chooses a scheduling tool. The grid shows the director why the cheapest drops out: client data may not sit outside the EU.'),
+    work: L('Een woningcorporatie kiest een tool voor onderhoud. A kan meer, maar bewaart huurdersgegevens op een plek die de eigen regels verbieden. Het wordt B.', 'A housing association chooses a maintenance tool. A can do more, but stores tenant data where its own rules forbid it. It becomes B.'),
   },
 
   'pm.approach.recordof.home': {
     shape: 'onehome',
-    name: L('Een feit, een thuis', 'One fact, one home'),
+    name: L('Eén feit, één thuis', 'One fact, one home'),
     own: true,
     by: L('Eigen tekening van deze les', 'Our own drawing of this lesson'),
     alt: L('Een huis met het klantsysteem, waar de uren staan. Pijlen naar het teambord en het rapport, die hetzelfde getal alleen tonen.', 'A house with the client system, where the hours are. Arrows to the team board and the report, which only show the same figure.'),
@@ -357,29 +316,9 @@ export default {
     parts: [
       [L('Bron', 'Source'), L('Spreek af welk systeem het getal levert en wie het daar invoert.', 'Agree which system supplies the figure and who enters it there.')],
       [L('Afsluitmoment', 'Cut-off'), L('De datum waarop de cijfers vastliggen. Wat vóór het moment is ingevoerd, telt in deze rapportage.', 'The date the figures are fixed. What is entered before the moment counts in this report.')],
-      [L('Erna', 'After it'), L('Werk de PMO-tool altijd vóór dat moment bij, anders telt het pas volgende maand.', 'Always update the PMO tool before that moment, or it counts only next month.')],
+      [L('Erna', 'After it'), L('Werk de tool van het projectbureau (PMO) vóór dat moment bij, anders telt het pas volgende maand.', 'Update the tool of the project office (PMO) before that moment, or it counts only next month.')],
     ],
     work: L('Het rapport van een aannemer sluit op de eerste van de maand. Jij werkt de uren op de dertigste bij; op de tweede had het een maand verkeerd gestaan.', 'A builder’s report closes on the first of the month. You update the hours on the thirtieth; on the second it would have been wrong for a month.'),
-  },
-
-  'pm.approach.recordof.report': {
-    shape: 'reporttile',
-    name: L('Een rapport lezen', 'Reading a report'),
-    own: true,
-    by: L('Eigen tekening van deze les', 'Our own drawing of this lesson'),
-    alt: L('Een tegel met een groot getal en balkjes. Gemarkeerd: welke pagina, welk filter, de ververstijd en de definitie van het getal.', 'A tile with a large number and bars. Marked: which page, which filter, the refresh time and the definition of the number.'),
-    draw: {
-      asks: [[L('pagina', 'page'), L('storingen', 'faults')], [L('filter', 'filter'), L('locatie Noord', 'site North')], [L('ververst', 'refreshed'), L('ma 06:00', 'Mon 06:00')], [L('telt', 'counts'), L('open storingen', 'open faults')]],
-      title: L('nu open', 'open now'),
-      value: '7',
-    },
-    parts: [
-      [L('Pagina en filter', 'Page and filter'), L('Kijk eerst wat je te zien krijgt: hier de pagina storingen, met het filter op locatie Noord.', 'First see what you are shown: here the page faults, with the filter on site North.')],
-      [L('Ververstijd', 'Refresh time'), L('Ververst op ma 06:00 betekent: wat daarna gebeurde, staat er nog niet in.', 'Refreshed Mon 06:00 means: what happened after that is not in it yet.')],
-      [L('Definitie', 'Definition'), L('Vraag wat als open telt, en welke open storingen meedoen.', 'Ask what counts as open, and which open faults take part.')],
-      [L('Bron', 'Source'), L('Uit welk systeem komt het getal?', 'Which system does the number come from?')],
-    ],
-    work: L('De manager ziet “nu open: 7” en belt ongerust. Jij kijkt: alleen locatie Noord, geladen maandagochtend. Sindsdien zijn er drie gesloten.', 'The manager sees “open now: 7” and phones, worried. You look: site North only, loaded on Monday morning. Three have been closed since.'),
   },
 
   'pm.approach.guest.items': {
@@ -423,25 +362,5 @@ export default {
       [L('Let op', 'Beware'), L('Uren kunnen achterlopen of op een verkeerde code staan.', 'Hours can lag or sit on the wrong code.')],
     ],
     work: L('Een vereniging plant 200 uur voor een nieuwe website. Er staan 150 uur geboekt, terwijl net iets minder dan de helft van de pagina’s af is.', 'A club plans 200 hours for a new website. 150 hours are booked while just under half of the pages are finished.'),
-  },
-
-  'pm.approach.guest.calendar': {
-    shape: 'changecal',
-    name: L('De wijzigingskalender', 'The change calendar'),
-    own: true,
-    by: L('Eigen tekening van deze les', 'Our own drawing of this lesson'),
-    alt: L('Een weekkalender met twee bezette tijdsloten. Jouw wijziging staat op een vrij moment.', 'A week calendar with two taken time slots. Your change sits at a free moment.'),
-    draw: {
-      week: L('wijzigingen deze week', 'changes this week'),
-      release: L('release', 'release'),
-      other: L('ander team', 'other team'),
-      yours: L('jouw wijziging', 'your change'),
-    },
-    parts: [
-      [L('Tijdslot', 'Time slot'), L('Van de wijzigingen deze week staan er al twee vast: een release en die van een ander team.', 'Of the changes this week two are already set: a release and one of another team.')],
-      [L('Vrij moment', 'Free moment'), L('Daar plan je jouw wijziging, via hun proces.', 'That is where you plan your change, through their process.')],
-      [L('Waarom', 'Why'), L('Zo raken niet twee dingen tegelijk de productie.', 'So two things do not hit production at once.')],
-    ],
-    work: L('Jouw nieuwe formulier moet live. Dinsdag is de release en woensdag werkt een ander team aan de database. Je vraagt donderdag aan.', 'Your new form must go live. Tuesday is the release and Wednesday another team works on the database. You ask for Thursday.'),
   },
 };

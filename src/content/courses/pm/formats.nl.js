@@ -328,7 +328,6 @@ export default {
         },
         {
           id: 'preread',
-          model: { id: 'pm.formats.kickoff.preread', after: 0 },
           title: 'Het voorleesstuk',
           teach: [
             'Stuur twee dagen vooraf een voorleesstuk (pre-read) van één pagina: het doel in één zin, de scope, wie er is uitgenodigd en waarom, en de agenda. Wie het leest, hoeft in de zaal niet meer te horen wat er al staat. Zo kun je blokken korter maken: het voorleesstuk vervangt de uitleg, de kick-off is voor afspraken.',
@@ -1101,7 +1100,6 @@ export default {
         },
         {
           id: 'design',
-          model: { id: 'pm.formats.workshop.design', after: 0 },
           title: 'Vier vragen voor het ontwerp',
           teach: [
             'Een sessie ontwerp je met vier vragen. Doel: waarom nu, en wat verandert er door de sessie? Uitkomst: wat ligt er aan het eind? Deelnemers: wie heeft de kennis of moet het straks accepteren? Agenda: blokken met minuten.\n\nBeantwoord ze in die volgorde. Wie met de agenda begint, kiest werkvormen zonder te weten waarvoor.',
@@ -2653,7 +2651,6 @@ export default {
         },
         {
           id: 'crowd',
-          model: { id: 'pm.formats.decide.crowd', after: 1 },
           title: 'Dominante stemmen en besluitnotities',
           teach: [
             'Een dominante stem en hiërarchie in de zaal vragen om een aanpak. Laat eerst stil schrijven en simultaan stemmen, zodat niemand de anderen volgt. Laat de hoogste in rang als laatste spreken. Nodig stille mensen bij naam uit. Anonieme stemmen helpen als mensen afhankelijk zijn van elkaars oordeel.',
@@ -3376,7 +3373,6 @@ export default {
         },
         {
           id: 'guide',
-          model: { id: 'pm.formats.interviews.guide', after: 0 },
           title: 'De interviewleidraad',
           teach: [
             'Maak een interviewleidraad (interview guide) met vijf open vragen. Bijvoorbeeld: Hoe ziet een gewone week eruit? Waar loop je tegenaan? Wat gaat goed en moet blijven? Wat zou je als eerste veranderen? Met wie moet ik nog praten? Duur: 45 minuten. Luister, stel vervolgvragen en stel zelf geen oplossingen voor.',

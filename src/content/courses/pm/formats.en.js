@@ -328,7 +328,6 @@ export default {
         },
         {
           id: 'preread',
-          model: { id: 'pm.formats.kickoff.preread', after: 0 },
           title: 'The pre-read',
           teach: [
             'Send a one-page pre-read two days ahead: the goal in one sentence, the scope, who is invited and why, and the agenda. Whoever reads it does not need to hear in the room what is already there. That lets you shorten blocks: the pre-read replaces the explanation, the kick-off is for agreements.',
@@ -1101,7 +1100,6 @@ export default {
         },
         {
           id: 'design',
-          model: { id: 'pm.formats.workshop.design', after: 0 },
           title: 'Four questions for the design',
           teach: [
             'You design a session with four questions. Purpose: why now, and what changes through the session? Output: what is there at the end? Participants: who has the knowledge or has to accept it later? Agenda: blocks with minutes.\n\nAnswer them in that order. Whoever starts with the agenda picks formats without knowing what for.',
@@ -2653,7 +2651,6 @@ export default {
         },
         {
           id: 'crowd',
-          model: { id: 'pm.formats.decide.crowd', after: 1 },
           title: 'Dominant voices and decision notes',
           teach: [
             'A dominant voice and hierarchy in the room call for an approach. Let people write silently first and vote simultaneously, so nobody follows the others. Let the highest in rank speak last. Invite quiet people by name. Anonymous votes help if people depend on each other’s judgment.',
@@ -3376,7 +3373,6 @@ export default {
         },
         {
           id: 'guide',
-          model: { id: 'pm.formats.interviews.guide', after: 0 },
           title: 'The interview guide',
           teach: [
             'Make an interview guide with five open questions. For example: What does a normal week look like? What do you run into? What goes well and should stay? What would you change first? Whom else should I talk to? Duration: 45 minutes. Listen, ask follow-up questions and do not propose solutions yourself.',

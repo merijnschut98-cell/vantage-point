@@ -481,7 +481,6 @@ export default {
         },
         {
           id: 'merge',
-          model: { id: 'pm.approach.tailor.merge', after: 1 },
           title: 'Merge phases, do not drop them',
           teach: [
             'How much Measure and Analyse a project gets is the biggest choice. For a two-week job you do Define, Measure and Analyse on one page (merging phases): the problem, the current duration in a few numbers and the first cause. If you drop them, you choose a solution for a problem you have not measured.',
@@ -2072,7 +2071,6 @@ export default {
         },
         {
           id: 'card',
-          model: { id: 'pm.approach.board.card', after: 0 },
           title: 'Three things on a card',
           teach: [
             'Each card has three things. An owner: one name, not a group. A date by which it must be done. And a done criterion: how do we see that it is finished? For example: “wiring tested and signed by the electrician”.\n\nTwo minutes per card, during set-up.',
@@ -2989,7 +2987,6 @@ export default {
         },
         {
           id: 'calendar',
-          model: { id: 'pm.approach.guest.calendar', after: 0 },
           title: 'The change calendar',
           teach: [
             'Changes to live systems go through a change calendar at many clients: a place where planned changes and their time slots sit, so two things do not hit production at once. You report your change through their process. A change is a planned adjustment to a system that is in use.\n\nPlan your work around their slots, not the other way round.',
@@ -3191,7 +3188,6 @@ export default {
         },
         {
           id: 'report',
-          model: { id: 'pm.approach.recordof.report', after: 1 },
           title: 'Reading a report',
           teach: [
             'Power BI appears here only as a source you read, not as something you design. Read a report well: which page, which filter, which date? A dashboard shows what someone feeds it.',

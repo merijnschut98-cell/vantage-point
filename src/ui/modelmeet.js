@@ -13,14 +13,9 @@ const person = (x, y, cls = 'mc-head-m') => [dot(x, y, 6, cls), path(`M${x - 9} 
 const SKETCH = {
   one: (x, y, w) => [[rect(x, y + 4, w, 14, 'mc-node-on', 3)], 24],
   lines: (x, y, w) => [rules(x, y + 8, w, 3), 38],
-  split: (x, y, w) => [[path(`M${x} ${y + 9}l4 4l8 -9M${x} ${y + 29}l8 8M${x + 8} ${y + 29}l-8 8`, 'mc-ladder'), line(x + 18, y + 10, x + w, y + 10, 'mc-rule'), line(x + 18, y + 33, x + w * 0.8, y + 33, 'mc-rule')], 42],
+  person: (x, y) => [person(x + 10, y + 10, 'mc-head'), 36],
   people: (x, y, w) => [[0, 1, 2].flatMap((i) => [...person(x + 10 + i * 28, y + 10, i ? 'mc-head-m' : 'mc-head')]), 36],
   beat: (x, y, w) => [[line(x, y + 22, x + w, y + 22, 'mc-axis'), ...[0, 1, 2, 3, 4].map((i) => line(x + 8 + i * ((w - 16) / 4), y + 10, x + 8 + i * ((w - 16) / 4), y + 30, 'mc-spine'))], 36],
-  blocks: (x, y, w) => {
-    const parts = [0.18, 0.25, 0.16, 0.16, 0.25];
-    let at = x;
-    return [parts.map((p, i) => { const r = rect(at, y + 4, p * w - 2, 20, i % 2 ? 'mc-cell' : 'mc-node-on', 2); at += p * w; return r; }), 30];
-  },
   actions: (x, y, w) => [[0, 1, 2].flatMap((i) => [dot(x + 5, y + 10 + i * 20, 4, 'mc-head'), line(x + 16, y + 10 + i * 20, x + w - 110, y + 10 + i * 20, 'mc-rule'), rect(x + w - 100, y + 3 + i * 20, 46, 14, 'mc-ext', 3), rect(x + w - 48, y + 3 + i * 20, 46, 14, 'mc-cell', 3)]), 60],
 };
 

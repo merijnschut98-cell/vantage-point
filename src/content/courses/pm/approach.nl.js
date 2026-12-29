@@ -485,7 +485,6 @@ export default {
         },
         {
           id: 'merge',
-          model: { id: 'pm.approach.tailor.merge', after: 1 },
           title: 'Fasen samenvoegen, niet weglaten',
           teach: [
             'Hoeveel Measure en Analyse een project krijgt, is de grootste keuze. Bij een klus van twee weken doe je Define, Measure en Analyse op één pagina (fasen samenvoegen, merging phases): het probleem, de huidige duur in een paar getallen en de eerste oorzaak. Laat je ze weg, dan kies je een oplossing voor een probleem dat je niet gemeten hebt.',
@@ -2064,7 +2063,6 @@ export default {
         },
         {
           id: 'card',
-          model: { id: 'pm.approach.board.card', after: 0 },
           title: 'Drie dingen op elke kaart',
           teach: [
             'Elke kaart heeft drie dingen. Een eigenaar (owner): één naam, geen groep. Een datum waarop het klaar moet zijn. En een klaar-criterium (done criterion): hoe zien we dat het af is? Bijvoorbeeld: “bedrading getest en handtekening van de elektricien”.\n\nTwee minuten per kaart, tijdens het inrichten.',
@@ -2995,7 +2993,6 @@ export default {
         },
         {
           id: 'calendar',
-          model: { id: 'pm.approach.guest.calendar', after: 0 },
           title: 'De wijzigingskalender',
           teach: [
             'Wijzigingen aan live systemen lopen bij veel klanten via een wijzigingskalender (change calendar): een plek waar geplande wijzigingen en hun tijdsloten staan, zodat niet twee dingen tegelijk de productie raken. Jij meldt je wijziging aan via hun proces. Een wijziging is een geplande aanpassing aan een systeem dat in gebruik is.\n\nPlan je werk om hun sloten heen, niet andersom.',
@@ -3201,7 +3198,6 @@ export default {
         },
         {
           id: 'report',
-          model: { id: 'pm.approach.recordof.report', after: 1 },
           title: 'Een rapport lezen',
           teach: [
             'Power BI komt hier alleen voor als bron die je leest, niet als iets dat je ontwerpt. Een rapport lees je goed: welke pagina, welk filter, welke datum? Een dashboard laat zien wat iemand erin voert.',

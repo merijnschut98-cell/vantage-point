@@ -91,29 +91,6 @@ export default {
     work: L('Een project om de fietsenstalling van een school te vernieuwen zet alle overleggen op één vel en ziet: de stuurgroep van maand 2 valt in de vakantie.', 'A project to renew a school’s bike shed puts all meetings on one page and sees: the steering group of month 2 falls in the holidays.'),
   },
 
-  'pm.formats.kickoff.preread': {
-    shape: 'paperpage',
-    name: L('Het voorleesstuk', 'The pre-read'),
-    own: true,
-    by: L('Eigen tekening van deze les', 'Our own drawing of this lesson'),
-    alt: L('Een pagina met vier vakken: het doel in een zin, de scope met wat wel en niet, wie er komt en waarom, en de agenda als balk.', 'One page with four boxes: the goal in one sentence, the scope with in and out, who comes and why, and the agenda as a bar.'),
-    draw: {
-      title: L('Voorleesstuk', 'Pre-read'),
-      blocks: [
-        { head: L('doel in één zin', 'goal in one sentence'), sketch: 'one' },
-        { head: L('scope', 'scope'), sketch: 'split', half: true },
-        { head: L('wie en waarom', 'who and why'), sketch: 'people', half: true },
-        { head: L('agenda', 'agenda'), sketch: 'blocks' },
-      ],
-    },
-    parts: [
-      [L('Een pagina', 'One page'), L('Kort genoeg om in de trein te lezen.', 'Short enough to read on the train.')],
-      [L('Scope', 'Scope'), L('Wat erbij hoort en wat niet.', 'What belongs to it and what does not.')],
-      [L('Twee dagen vooraf', 'Two days ahead'), L('Stuur het op tijd, dan kan iemand nog vragen stellen.', 'Send it in time, so someone can still ask questions.')],
-    ],
-    work: L('Voor een nieuwe kantineindeling staat erin: doel minder wachten, wel de rijen, niet het menu, de cateraar en twee medewerkers, en 45 minuten agenda.', 'For a new canteen layout it says: goal less waiting, queues yes, menu no, the caterer and two staff, and a 45-minute agenda.'),
-  },
-
   'pm.formats.kickoff.result': {
     shape: 'paperpage',
     name: L('Het verslag van de kick-off', 'The kick-off report'),
@@ -203,29 +180,6 @@ export default {
     work: L('Een kringloopwinkel zet de ochtendstart, het afdelingsoverleg en de vrijdagronde in de tabel. De vrijdagronde heeft niets: jullie zetten hem vier weken stil.', 'A second-hand shop puts the morning start, department meeting and Friday round in the table. The Friday round has nothing: you pause it for four weeks.'),
   },
 
-  'pm.formats.workshop.design': {
-    shape: 'paperpage',
-    name: L('Vier vragen voor een sessie', 'Four questions for a session'),
-    own: true,
-    by: L('Eigen tekening van deze les', 'Our own drawing of this lesson'),
-    alt: L('Een ontwerpblad met vier genummerde vakken onder elkaar: doel, uitkomst, deelnemers en agenda in blokken.', 'A design sheet with four numbered boxes below each other: purpose, output, participants and agenda in blocks.'),
-    draw: {
-      title: L('Ontwerpblad', 'Design sheet'),
-      blocks: [
-        { head: L('doel', 'purpose'), sketch: 'one' },
-        { head: L('uitkomst', 'output'), sketch: 'lines' },
-        { head: L('deelnemers', 'participants'), sketch: 'people' },
-        { head: L('agenda', 'agenda'), sketch: 'blocks' },
-      ],
-    },
-    parts: [
-      [L('Ontwerpblad', 'Design sheet'), L('Vul het van boven naar beneden in; de agenda komt als laatste.', 'Fill it in from top to bottom; the agenda comes last.')],
-      [L('Uitkomst', 'Output'), L('Iets wat je kunt aanwijzen als de sessie klaar is.', 'Something you can point at when the session is over.')],
-      [L('Deelnemers', 'Participants'), L('Wie de kennis heeft of het straks moet accepteren.', 'Who has the knowledge or has to accept it later.')],
-    ],
-    work: L('Een muziekschool wil haar lesrooster herzien. Doel: minder tussenuren. Uitkomst: een rooster op papier. Deelnemers: docenten en de planner. Daarna pas de blokken.', 'A music school wants a new timetable. Purpose: fewer free periods. Output: a timetable on paper. Participants: teachers and the planner. Then the blocks.'),
-  },
-
   'pm.formats.workshop.roles': {
     shape: 'floorroom',
     name: L('Drie rollen in de zaal', 'Three roles in the room'),
@@ -258,7 +212,7 @@ export default {
         { head: L('staat vast', 'fixed'), sketch: 'lines', half: true },
         { head: L('is open', 'open'), sketch: 'lines', half: true },
         { head: L('wat ermee gebeurt', 'what happens to it'), sketch: 'lines' },
-        { head: L('wie beslist', 'who decides'), sketch: 'people' },
+        { head: L('wie beslist', 'who decides'), sketch: 'person' },
       ],
     },
     parts: [
@@ -272,7 +226,7 @@ export default {
   'pm.formats.diverge.blocking': {
     shape: 'onevoice',
     name: L('Productieblokkade', 'Production blocking'),
-    by: L('Michael Diehl en Wolfgang Stroebe, 1987', 'Michael Diehl and Wolfgang Stroebe, 1987'),
+    by: L('Getest door Michael Diehl en Wolfgang Stroebe, 1987', 'Tested by Michael Diehl and Wolfgang Stroebe, 1987'),
     source: 'https://www.uni-muenster.de/imperia/md/content/psyifp/aeechterhoff/wintersemester2011-12/seminarthemenfelderdersozialpsychologie/08_diehl_stoebe_productivityloss-brainstorming_jpsp1987.pdf',
     alt: L('Boven praat een persoon en wachten zes anderen. Onder schrijft iedereen tegelijk op een eigen briefje.', 'On top one person talks and six others wait. Below everyone writes on a note of their own at once.'),
     draw: {
@@ -284,7 +238,7 @@ export default {
     parts: [
       [L('Om de beurt', 'Taking turns'), L('De spreker praat en de rest wacht: er is maar één mond tegelijk.', 'One talks and the rest wait: there is only one mouth at a time.')],
       [L('Wat er misgaat', 'What goes wrong'), L('Ideeën worden vastgehouden, vergeten of niet meer gezegd.', 'Ideas are held on to, forgotten or no longer said.')],
-      [L('Stil schrijven', 'Silent writing'), L('Niemand hoeft te wachten, dus er komt meer op tafel.', 'Nobody has to wait, so more comes onto the table.')],
+      [L('Stil schrijven', 'Silent writing'), L('Niemand hoeft op zijn beurt te wachten, dus er komt vaak meer op tafel.', 'Nobody waits for a turn, so there is often more on the table.')],
     ],
     work: L('Zeven vrijwilligers bedenken in een kwartier ideeën voor een feestweek. Schrijven ze eerst alleen, dan komt ook de stille kok met vier voorstellen.', 'Seven volunteers think up ideas for a festival week in a quarter of an hour. Writing alone first, the quiet cook comes with four.'),
   },
@@ -305,28 +259,6 @@ export default {
       [L('Naam', 'Name'), L('De naam komt pas na het groeperen, niet vooraf.', 'The name comes after the grouping, not before.')],
     ],
     work: L('Een sportschool plakt na een open avond briefjes op de muur. Het team schuift gelijke bij elkaar en noemt de stapels: wachten, zoeken en uitleg.', 'After an open evening a gym sticks notes on the wall. The team slides alike ones together and names the piles: waiting, searching and explaining.'),
-  },
-
-  'pm.formats.decide.crowd': {
-    shape: 'paperpage',
-    name: L('De besluitnotitie', 'The decision note'),
-    own: true,
-    by: L('Eigen tekening van deze les', 'Our own drawing of this lesson'),
-    alt: L('Een korte notitie met drie vakken: wat er is besloten, door wie en waarom.', 'A short note with three boxes: what was decided, by whom and why.'),
-    draw: {
-      title: L('Besluitnotitie', 'Decision note'),
-      blocks: [
-        { head: L('wat er is besloten', 'what was decided'), sketch: 'one' },
-        { head: L('door wie', 'by whom'), sketch: 'people' },
-        { head: L('waarom', 'why'), sketch: 'lines' },
-      ],
-    },
-    parts: [
-      [L('Wat', 'What'), L('Eén zin die je maar op één manier kunt lezen.', 'One sentence that can only be read one way.')],
-      [L('Door wie', 'By whom'), L('Met naam, zodat vragen bij de juiste persoon komen.', 'With a name, so questions reach the right person.')],
-      [L('Waarom', 'Why'), L('Wie later twijfelt, leest de reden en hoeft niet te gissen.', 'Whoever doubts later reads the reason and need not guess.')],
-    ],
-    work: L('“Vanaf mei sluit de kantine om 15 uur. Besloten door Ruben, facilitair. Reden: na drie uur komen er per dag hooguit vier klanten.”', '“From May the canteen closes at 3 pm. Decided by Ruben, facilities. Reason: after three there are at most four customers a day.”'),
   },
 
   'pm.formats.legitimacy.loop': {
@@ -373,30 +305,6 @@ export default {
     work: L('Voor de rij bij een zwembad spreek je kaartverkopers, de ploegleider, de manager en een schoolcoördinator die met groepen komt.', 'For the queue at a pool you speak to ticket sellers, the shift lead, the manager and a school coordinator who brings groups.'),
   },
 
-  'pm.formats.interviews.guide': {
-    shape: 'paperpage',
-    name: L('De interviewleidraad', 'The interview guide'),
-    own: true,
-    by: L('Eigen tekening van het voorbeeld in deze les', 'Our own drawing of the example in this lesson'),
-    alt: L('Een leidraad van een pagina met vijf vakken: een gewone week, knelpunten, wat blijven moet, wat veranderen en wie nog meer.', 'A one-page guide with five boxes: a normal week, snags, what should stay, what to change and whom else.'),
-    draw: {
-      title: L('Interviewleidraad', 'Interview guide'),
-      blocks: [
-        { head: L('gewone week', 'normal week'), sketch: 'lines' },
-        { head: L('knelpunten', 'snags'), sketch: 'lines' },
-        { head: L('behouden', 'keep'), sketch: 'split', half: true },
-        { head: L('veranderen', 'change'), sketch: 'split', half: true },
-        { head: L('wie nog', 'who else'), sketch: 'people' },
-      ],
-    },
-    parts: [
-      [L('Vijf kopjes', 'Five headings'), L('Gewone week, knelpunten, behouden, veranderen en wie nog: de ander vertelt, jij vraagt door.', 'Normal week, snags, keep, change and who else: the other talks, you ask further.')],
-      [L('Volgorde', 'Order'), L('Begin breed met de week, eindig met wie je nog moet spreken.', 'Start wide with the week, end with whom you should still see.')],
-      [L('Geen oplossingen', 'No solutions'), L('Luisteren is het werk; jouw ideeën bewaar je voor later.', 'Listening is the work; keep your ideas for later.')],
-    ],
-    work: L('Een coördinator van een voedselbank houdt de interviewleidraad op schoot en schrijft onder elk kopje de woorden van de ander. Een gesprek duurt 45 minuten.', 'A food bank coordinator keeps the interview guide on their lap and writes the other person’s words under each heading. A talk takes 45 minutes.'),
-  },
-
   'pm.formats.interviews.theme': {
     shape: 'themebars',
     name: L('Thematiseren', 'Theming'),
@@ -407,20 +315,20 @@ export default {
       head: L('thema’s', 'themes'),
       of: 10,
       themes: [
-        { name: L('ruimte', 'room'), count: 8 },
+        { name: L('ruimte', 'space'), count: 8 },
         { name: L('rooster', 'rota'), count: 6 },
         { name: L('uitleg', 'briefing'), count: 5 },
         { name: L('materiaal', 'materials'), count: 3 },
         { name: L('contact', 'contact'), count: 2 },
       ],
-      quote: L('“Ik weet pas om zes uur waar ik sta.”', '“I only know at six where I work.”'),
+      quote: L('“Bij de kassa staan we in de weg.”', '“At the till we get in the way.”'),
     },
     parts: [
       [L('Thema’s', 'Themes'), L('Ongeveer vijf groepen van punten die bij elkaar horen.', 'About five groups of points that belong together.')],
       [L('Aantal', 'Count'), L('Tel mensen, niet briefjes: wie iets drie keer zegt, telt één keer.', 'Count people, not notes: who says something three times counts once.')],
       [L('Citaat', 'Quote'), L('Eén zin per thema, zonder naam.', 'One sentence per theme, without a name.')],
     ],
-    work: L('Bij een bioscoop: ruimte, rooster, uitleg, materiaal en contact. Bij de grootste staat: “Ik weet pas om zes uur waar ik sta.”', 'At a cinema: room, rota, briefing, materials and contact. With the largest stands: “I only know at six where I work.”'),
+    work: L('Een bioscoop sprak tien medewerkers. Acht noemden ruimte, ver voor rooster, uitleg, materiaal en contact. Bij de manager begin je daarmee: “Bij de kassa staan we in de weg.”', 'A cinema spoke to ten staff. Eight named space, well ahead of rota, briefing, materials and contact. With the manager you start there: “At the till we get in the way.”'),
   },
 
   'pm.formats.kaizenevent.follow': {
