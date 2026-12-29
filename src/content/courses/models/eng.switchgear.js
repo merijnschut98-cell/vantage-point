@@ -21,9 +21,9 @@ export default {
       ],
     },
     parts: [
-      P('Wie', 'Who', 'Alleen opgeleide mensen die hun werkgever schriftelijk aanwijst. De regels kennen is niet genoeg.', 'Only trained people whom their employer appoints in writing. Knowing the rules is not enough.'),
-      P('Meten', 'Verify', 'De spanningzoeker wordt voor en na getest. Een kapotte meldt ook niets.', 'The tester itself is tested before and after. A broken one shows no voltage either.'),
-      P('Aarden en kortsluiten', 'Earth and short-circuit', 'De monteur legt alle aders aan elkaar en aan de aarde. Vóór het meten is dat levensgevaarlijk.', 'The technician joins all phases to each other and to earth. Before verifying, that is life-threatening.'),
+      P('Wie', 'Who', 'Alleen opgeleide mensen die hun werkgever schriftelijk aanwijst.', 'Only trained people whom their employer has appointed in writing.'),
+      P('Meten', 'Verify', 'De monteur test ook de spanningzoeker zelf, vooraf en achteraf. Een kapotte geeft namelijk ook geen spanning aan.', 'The technician also tests the tester itself, before and after. A broken one shows no voltage either.'),
+      P('Aarden en kortsluiten', 'Earth and short-circuit', 'Wie alle aders aan elkaar en aan de aarde legt zonder te meten, is in levensgevaar.', 'Joining all phases to each other and to earth without verifying is life-threatening.'),
       P('Jij', 'You', 'Als consultant ben je een leek. Je kijkt en je vraagt, en je raakt niets aan.', 'As a consultant you are a layperson. You look and you ask, and you touch nothing.'),
     ],
     work: L('Je ziet naast een werkplek een open kast zonder afscherming. Blijf op afstand, raak niets aan en meld het direct aan degene die de klus leidt.', 'Beside a work spot you see an open cubicle without a screen. Keep your distance, touch nothing and tell the person in charge of the job at once.'),
