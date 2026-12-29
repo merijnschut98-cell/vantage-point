@@ -450,18 +450,19 @@ All text is L(nl, en). Each drawing follows from its data and refuses data that 
 
 ## Data of the shapes in `modeldash.js`
 
-`L` is a pair `{ nl, en }`. Every label must stand, word for word, in the lesson or on the back. Every bar starts at zero; green and red only say good and bad.
+`L` is a pair `{ nl, en }`. Every label must stand, word for word, in the lesson or on the back. Every bar starts at zero (but for the length row of `dashcues`); green and red only say good and bad.
 
 | Shape | Picture | Data | Card |
 |---|---|---|---|
-| `dashchoose` | Four questions, each with a small chart of the form that answers it (line, bars, table, one number) | `rows` (4 of { `ask`, `form` L }, in that order of forms) | `perf.dashboards.question.number` |
-| `dashcues` | The same two values as position, length, angle and area, easy at the top | `values` (2, rising), `names` (4 L), `easy`, `hard` L | `perf.dashboards.clean.eye` |
-| `dashspark` | Table with a sparkline behind each number | `who`, `value`, `trend`, `note` L; `rows` (3 of { `name` text, `shown` text, `points` }) | `perf.dashboards.dense.spark` |
+| `dashrows` | Rows with a small picture, a name and a line; arrows between them or a bar under them where asked | `rows` (3 or 4 of { `sketch`, `head`, `line` L }); `sketch` is `line`, `bars`, `table`, `lookup`, `number` (with `big` and `beside`), `ask`, `round`, `board`, `action`, `wall`, `screen` (with `big`) or `phone`; with three rows also `flow: true` or `base` { `head`, `line` L } | `perf.dashboards.question.number`, `layers.down`, `board.leaders` |
+| `dashfive` | A finished bar chart with the numbers 1 to 5 where the five choices show, their names below | `question`, `title` L; `bars` (4 of [name text, value], large to small); `names` (5 L) | `perf.dashboards.clean.labels` |
+| `dashcues` | The same two values as position, length, angle and area, easy at the top; the bars of the length row do not share a start | `values` (2, rising), `names` (4 L), `easy`, `hard` L | `perf.dashboards.clean.eye` |
+| `dashspark` | Table with a sparkline behind each number, one scale for all rows | `who`, `value`, `trend`, `note` L; `rows` (3 of { `name` text, `shown` text, `points`: the last one is the number shown }) | `perf.dashboards.dense.spark` |
 | `dashperiod` | One line, and the cuts from its highest and lowest point | `values`, `span` (the cut after the peak must fall, after the low rise); `all`, `peak`, `low`, `falls`, `rises` L | `perf.dashboards.mislead.period` |
-| `dashvary` | Run inside a band, plan dashed, the last month above plan but inside | `values`, `plan`, `from`, `to`; `gap`, `planName`, `spread`, `note` L | `perf.dashboards.variance.show` |
+| `dashvary` | Run inside a band, plan dashed, the last month above plan but inside | `values`, `plan`, `from`, `to`; `gap`, `planName`, `spread`, `time` L | `perf.dashboards.variance.show` |
 | `dashgrey` | Two variances in colour, grey, and grey with sign and word | `amount`, `rows` (3 L), `kinds` (2 of { `name`, `verdict` L }: bad first) | `perf.dashboards.variance.notonly` |
-| `dashhouse` | Report page: house style in the head, calm bars, colour at the variance | `head`, `good`, `bad`, `brand`, `calm`, `colour` L; `rows` (3 of [name, plan, actual], above plan is good) | `perf.dashboards.standard.brand` |
+| `dashhouse` | Report page: house style in the head, calm bars, colour at the variance | `head`, `title`, `good`, `bad`, `calm`, `colour` L; `rows` (3 of [name, plan, actual], above plan is good) | `perf.dashboards.standard.brand` |
 | `dashphone` | A phone with what stays, four dashed boxes with what may go | `keep`, `drop`, `period`, `plan`, `actual`, `verdict` L; `gone` (4 L) | `perf.dashboards.standard.phone` |
-| `dashreact` | Three questions down with an end each, one more check below | `ask` (3 L; the second leaves on no), `end` (4 L), `yes`, `no`, `level` L | `perf.dashboards.board.red` |
+| `dashask` | Two or three statements down, what fits leaves on yes; a last end and a separate check may follow | `ask` (2 or 3 L), `end` (as many L, or one more), `yes`, `no` L; `level` L may be left out | `perf.dashboards.board.red`, `alive.repair` |
 | `dashpage` | One page: message, chart with target, two boxes, and what it cannot carry below | `values` (6), `target`; `title`, `chart`, `change`, `ask`, `limit` L | `perf.dashboards.story.cannot` |
 

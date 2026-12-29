@@ -1269,10 +1269,6 @@ export default {
      "teach": [
       "Bouw een grafiek in vijf keuzes. 1, de vraag. 2, de vorm die erbij past. 3, de as: waar begint hij. 4, de volgorde van de staven. 5, de titel en de labels.\n\nDit is een werkvolgorde uit de praktijk, geen wet. Hetzelfde rijtje gebruik je ook om een bestaande grafiek te verbeteren: loop de vijf na."
      ],
-     "model": {
-      "id": "perf.dashboards.clean.five",
-      "after": 0
-     },
      "why": [
       "Met een vaste rij sla je niets over. Wie met kleuren begint, merkt laat dat de vorm niet past."
      ],
@@ -1307,6 +1303,10 @@ export default {
      "teach": [
       "Zet de naam bij de staaf of de lijn en de waarde er vlakbij. Door een losse legenda moeten de ogen van de lezer heen en weer.\n\nHaal weg wat geen gegevens toont: 3D, schaduwen, plaatjes, zware lijnen. 3D voegt niets toe en kost in proeven een beetje nauwkeurigheid. Meer hierover staat bij “Wat een goed KPI-dashboard is”.\n\nDe titel zegt waar de grafiek over gaat, of wat de boodschap is."
      ],
+     "model": {
+      "id": "perf.dashboards.clean.labels",
+      "after": 0
+     },
      "why": [
       "Elk ding dat niets toevoegt, vraagt toch aandacht. De lezer heeft die voor de cijfers nodig."
      ],

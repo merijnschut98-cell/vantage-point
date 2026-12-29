@@ -1269,10 +1269,6 @@ export default {
      "teach": [
       "Build a chart in five choices. 1, the question. 2, the form that suits it. 3, the axis: where does it start. 4, the order of the bars. 5, the title and the labels.\n\nThis is a working order from practice, not a law. The same list serves to improve an existing chart: walk through the five."
      ],
-     "model": {
-      "id": "perf.dashboards.clean.five",
-      "after": 0
-     },
      "why": [
       "With a fixed list you skip nothing. Start with colours and you find out late that the form does not fit."
      ],
@@ -1307,6 +1303,10 @@ export default {
      "teach": [
       "Put the name by the bar or the line and the value close to it. A separate legend makes the reader look back and forth.\n\nRemove what shows no data: 3D, shadows, pictures, heavy lines. 3D adds nothing and in experiments costs a little accuracy. More on this is in “What makes a good KPI dashboard”.\n\nThe title says what the chart is about, or what the message is."
      ],
+     "model": {
+      "id": "perf.dashboards.clean.labels",
+      "after": 0
+     },
      "why": [
       "Everything that adds nothing still asks for attention. The reader needs that for the figures."
      ],
