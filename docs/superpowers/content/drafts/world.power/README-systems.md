@@ -127,6 +127,8 @@ De `why`- en `simpler`-teksten en de beelden daarin, de verzonnen voorbeelden (d
 
 De vragen die de lezer met S merkte en de opties die hij op formulering raadde zijn herschreven (nl en en). In het Engels is “premier” nu “prime minister”, “band” nu “range” en “margin of uncertainty” nu “margin of error”, ook op de kaarten. Nog niet opnieuw koud gelezen of geraden.
 
+Tweede ronde (29 december 2026): een tweede lezer raadde nog uit de vorm van de opties. De genoemde vragen zijn herschreven, met foute opties die even precies en lang zijn als het antwoord. Een verse lezer heeft die nieuwe opties nog niet geraden.
+
 ## Controles
 
 Scratchscript met een verzonnen index voor dit onderwerp (29 december 2026):
