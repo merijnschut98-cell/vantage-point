@@ -1326,7 +1326,7 @@ await step('a lesson that is not split: one deck of cards with its steps above i
   await openDeck(page);
   const lesson = await lessonOf(page, 'pm', 'perform', id);
   if (lesson.parts) throw new Error(`${id} is split now: take another lesson, or drop this step when none is left`);
-  const now = async (name) => page.locator('.reel-place .place-count', { hasText: name }).waitFor();
+  const now = async (name) => page.locator('.reel-place', { hasText: name }).waitFor(); // no topic, so just the step
   const segs = async () => (await page.locator('.part-bar li').evaluateAll((els) => els.map((e) => e.className.replace('part part-', '')))).join(' ');
   const xp0 = await page.evaluate(() => window.__app.state.xp || 0);
   await now('Raden');
