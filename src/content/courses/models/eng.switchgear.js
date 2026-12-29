@@ -22,7 +22,7 @@ export default {
     },
     parts: [
       P('Wie', 'Who', 'Alleen opgeleide mensen die hun werkgever schriftelijk aanwijst. De regels kennen is niet genoeg.', 'Only trained people whom their employer appoints in writing. Knowing the rules is not enough.'),
-      P('Meten', 'Verify', 'De spanningzoeker wordt ervoor en erna getest. Een kapotte meldt ook geen spanning.', 'The tester itself is tested before and after. A broken one shows no voltage either.'),
+      P('Meten', 'Verify', 'De spanningzoeker wordt voor en na getest. Een kapotte meldt ook niets.', 'The tester itself is tested before and after. A broken one shows no voltage either.'),
       P('Aarden en kortsluiten', 'Earth and short-circuit', 'De monteur legt alle aders aan elkaar en aan de aarde. Vóór het meten is dat levensgevaarlijk.', 'The technician joins all phases to each other and to earth. Before verifying, that is life-threatening.'),
       P('Jij', 'You', 'Als consultant ben je een leek. Je kijkt en je vraagt, en je raakt niets aan.', 'As a consultant you are a layperson. You look and you ask, and you touch nothing.'),
     ],
