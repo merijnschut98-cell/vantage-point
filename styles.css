@@ -1817,7 +1817,7 @@ html.figure-full-open .reel-x .reel-card.deck-top { z-index: 1000; transform: no
 .sheet-module { font-family: var(--font-display); font-weight: 500; font-size: var(--text-base); color: var(--heading); }
 .sheet-count { margin: 0 4px 0 0; font-size: var(--text-sm); color: var(--muted); font-variant-numeric: tabular-nums; white-space: nowrap; }
 .screen.sheet-screen.room { padding-top: 8px; gap: 0; }
-.sheet-screen .sheet-card p, .sheet-screen .sheet-card dl, .sheet-screen .sheet-card dd, .sheet-screen .sheet-card h2 { margin: 0; }
+.sheet-card :where(p, dl, dd, h2) { margin: 0; } /* weak on purpose: the labels below set their own space */
 .sheet-face { gap: 0; }
 .sheet-top { display: flex; align-items: flex-start; gap: 4px; margin: -4px -12px 0 0; }
 .sheet-h { flex: 1; min-width: 0; padding-top: 8px; font-family: var(--font-display); font-weight: 500; font-size: var(--text-lg); line-height: 1.25; color: var(--heading); }
