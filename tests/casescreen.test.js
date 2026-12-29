@@ -358,7 +358,7 @@ for (const m of CASES) for (const lang of ['nl', 'en']) test(`${m.id} (${lang}) 
     assert.deepEqual([rec.plays, app.state.xp], [1, tier === 'best' ? 40 : 30]);
     let cards = 1;
     while (top(root).querySelector('.reel-next')) { next(root); cards += 1; }
-    assert.equal(cards, file.steps.length + 5, 'later, outcome, a card per step, and three to close');
+    assert.equal(cards, file.steps.length + 5 + (file.debrief.roads ? 1 : 0), 'later, outcome, a card per step, the two roads where a case has them, and three to close');
     assert.ok(top(root).querySelector('.case-again'));
     stop();
   }
@@ -377,4 +377,50 @@ for (const m of CASES) for (const lang of ['nl', 'en']) test(`${m.id} (${lang}) 
 test('the case screen and the block never set HTML', async () => {
   const { readFileSync } = await import('node:fs');
   for (const f of ['casescreen.js', 'caseblock.js', 'caseloader.js']) assert.doesNotMatch(readFileSync(new URL(`../src/ui/${f}`, import.meta.url), 'utf8'), /innerHTML|outerHTML|insertAdjacentHTML|trustedSvg/, f);
+});
+
+test('the go-live case has a card with two roads in its review: the front what happened, turned what would have; a case without it none', async () => {
+  const m = CASES.find((x) => x.id === 'pm.case.golive');
+  const file = await loadCase(m.id, 'nl');
+  const state = defaultState();
+  state.courses.pm.lessons = Object.fromEntries(MODULES.find((x) => x.id === m.anchor).lessons.map((id) => [id, { passed: 1 }]));
+  const app = mkApp(state);
+  const root = document.createElement('div');
+  const stop = renderCase(app, { subject: 'pm', caseId: m.id }, root);
+  await tick();
+  next(root);
+  next(root);
+  for (const s of file.steps) {
+    for (const o of s.options.slice(0, s.pick || 1)) [...top(root).querySelectorAll('.case-opt')].find((b) => b.textContent.startsWith(o.text)).click();
+    next(root);
+  }
+  let cards = 0;
+  while (!top(root).classList.contains('case-roads-card') && cards++ < 20) next(root);
+  const card = top(root);
+  const { roads } = file.debrief;
+  const face = (side) => card.querySelector(`.fc-${side}`);
+  const has = (el, road) => [road.title, road.cost, ...roads.when, ...road.then].every((x) => el.textContent.includes(x));
+  assert.ok(has(face('front'), roads.went), 'the front: what happened');
+  assert.ok(face('front').textContent.includes(roads.other.title), 'the front says what the other side holds');
+  assert.ok(!card.textContent.includes(roads.other.cost), 'but does not tell it yet');
+  assert.ok(!face('front').textContent.includes(roads.note), 'what happened is not called a likely course');
+  face('front').querySelector('.answer-turn').click();
+  await tick();
+  assert.ok(has(face('back'), roads.other), 'the back: if she had waited');
+  assert.ok(face('back').textContent.includes(roads.note), 'the back says it is one likely course');
+  face('back').querySelector('.answer-turn').click();
+  await tick();
+  assert.ok(has(face('front'), roads.went), 'and back again');
+  assert.equal(card.querySelector('.btn-primary'), null);
+  next(root);
+  assert.ok(top(root).classList.contains('case-after-card'), 'a swipe goes on to what he could not know');
+  stop();
+});
+
+test('a case without two roads has no such card', async () => {
+  const app = mkApp(opened());
+  const { root, stop } = await open(app);
+  assert.equal(c.debrief.roads, undefined);
+  assert.equal(root.querySelector('.case-roads-card'), null);
+  stop();
 });

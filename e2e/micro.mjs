@@ -1922,7 +1922,8 @@ export const testSection = (width, { scheme = 'light', reduced = false, big = fa
 // half way, the review, and no sideways scroll. A confirmed choice turns the card to what happened; a tap turns it back and
 // forth, and the next gesture goes on. `big`: all text that much larger. `offline`: the last part without a network.
 const CASE_PLAYS = { 'eng.case.pomphuis': { subject: 'eng', anchor: 'eng.quality', steps: 6 }, 'pm.case.omstellen': { subject: 'pm', anchor: 'pm.stuck', steps: 5 },
-  'eng.case.ovenlager': { subject: 'eng', anchor: 'eng.maintenance', steps: 5 }, 'eng.case.modem': { subject: 'eng', anchor: 'eng.ot', steps: 5 }, 'pm.case.aanvoerder': { subject: 'pm', anchor: 'pm.lead', steps: 5 } };
+  'eng.case.ovenlager': { subject: 'eng', anchor: 'eng.maintenance', steps: 5 }, 'eng.case.modem': { subject: 'eng', anchor: 'eng.ot', steps: 5 }, 'pm.case.aanvoerder': { subject: 'pm', anchor: 'pm.lead', steps: 5 },
+  'pm.case.golive': { subject: 'pm', anchor: 'pm.itproject', steps: 5, roads: true } };
 const PILOTS = ['eng.case.pomphuis', 'pm.case.omstellen'];
 const QUALITY = /(Sterk|Verdedigbaar|Riskant|Schadelijk|Leerzame run|ervaren adviseur|Strong|Defensible|Risky|Harmful)/;
 export const caseSection = ({ width, height = width > 400 ? 820 : 740, scheme = 'light', lang = 'nl', big = false, offline = false, ids = PILOTS }) => async ({ browser, server, out }) => {
@@ -1987,7 +1988,7 @@ export const caseSection = ({ width, height = width > 400 ? 820 : 740, scheme = 
   }, ids.map((id) => CASE_PLAYS[id]));
 
   for (const id of ids) {
-    const { subject, steps } = CASE_PLAYS[id];
+    const { subject, steps, roads } = CASE_PLAYS[id];
     const short = id.split('.').pop();
     const recordNow = () => page.evaluate(([s, c]) => window.__app.state.courses[s].cases?.[c], [subject, id]);
     await page.evaluate((s) => window.__app.setSubject(s), subject);
@@ -2092,6 +2093,22 @@ export const caseSection = ({ width, height = width > 400 ? 820 : 740, scheme = 
       await tidy(`review ${k + 1}`);
       if (k === 0 || await card.locator('.case-choice-harm').count()) await shot(`${short}-5-review${k + 1}`);
     }
+    if (roads) { // the two roads: one card, a tap turns it, a swipe goes on
+      await arrow(); await settle(); await tidy('two roads');
+      check(await card.evaluate((e) => e.classList.contains('case-roads-card')), 'no card with the two roads after the steps');
+      const fits = async (side) => { // at normal text size each side fits the card
+        const over = await card.evaluate((e) => e.scrollHeight - e.clientHeight);
+        if (!big) check(over <= 1, `two roads, ${side}: ${over}px longer than the card`);
+      };
+      await fits('front'); await shot(`${short}-5-roads-front`);
+      await card.locator('.fc-front .case-road-cost').click(); await turned('back');
+      await tidy('two roads, turned'); await fits('back'); await shot(`${short}-5-roads-back`);
+      const button = card.locator('.fc-back .answer-turn');
+      await button.scrollIntoViewIfNeeded();
+      check((await button.boundingBox()).height >= 44, 'the turn button is under 44 px');
+      await button.click(); await turned('front');
+      await toEnd();
+    }
     await arrow(); await settle(); await tidy('after'); await shot(`${short}-6-after`);
     await arrow(); await settle(); await tidy('people');
     await arrow(); await settle(); await tidy('takeaways');
@@ -2105,7 +2122,7 @@ export const caseSection = ({ width, height = width > 400 ? 820 : 740, scheme = 
     await card.locator('.case-band').waitFor();
     if (id === ids[0]) {
       const xp = await page.evaluate(() => window.__app.state.xp);
-      for (let k = 0; k < steps + 3; k++) { await arrow(); await page.waitForTimeout(150); }
+      for (let k = 0; k < steps + 3 + (roads ? 1 : 0); k++) { await arrow(); await page.waitForTimeout(150); }
       await settle();
       await card.locator('.case-again').click();
       await card.locator('.case-head').waitFor();
@@ -2318,6 +2335,9 @@ export const microSections = [
   { name: 'hard cases at 360 px with all text at 130 percent', run: caseSection({ width: 360, big: true, ids: ['eng.case.pomphuis'] }) },
   { name: 'hard cases at 360 px, text at 130 percent: the oven bearing and the captain', run: caseSection({ width: 360, big: true, ids: ['eng.case.ovenlager', 'pm.case.aanvoerder'] }) },
   { name: 'hard cases at 412 px, dark, English, offline: the quick little box', run: caseSection({ width: 412, scheme: 'dark', lang: 'en', offline: true, ids: ['eng.case.modem'] }) },
+  { name: 'hard cases at 360 x 740: the go-live, with its two roads', run: caseSection({ width: 360, ids: ['pm.case.golive'] }) },
+  { name: 'hard cases at 412 x 820, dark, English: the go-live, with its two roads', run: caseSection({ width: 412, scheme: 'dark', lang: 'en', ids: ['pm.case.golive'] }) },
+  { name: 'hard cases at 360 x 740, text at 200 percent: the go-live, with its two roads', run: caseSection({ width: 360, big: 2, ids: ['pm.case.golive'] }) },
   { name: 'hard cases at 360 x 740 with all text at 200 percent', run: caseSection({ width: 360, big: 2, ids: ['pm.case.omstellen'] }) },
   { name: 'Wereld nu at 360 x 740: a question card inside the item turns', run: nowSection({ width: 360, height: 740 }) },
   { name: 'Wereld nu at 412 x 820, dark, English, reduced motion', run: nowSection({ width: 412, height: 820, scheme: 'dark', lang: 'en', reduced: true }) },

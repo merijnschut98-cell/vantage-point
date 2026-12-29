@@ -7,6 +7,9 @@ import { W, NS, r1, el, path, line, poly, rect, arrow, wrap, text } from './mode
 import { stones, shrink, streammap, stopbars, melon, rings, stack, iceberg, kata, strip, pipe } from './modelscenes.js';
 import { tiles, lanes, pareto, fork, scatter, sheet } from './modelcharts.js';
 import * as lean from './modellean.js';
+import * as records from './modelrecords.js';
+import * as money from './modelmoney.js';
+import * as trade from './modeltrade.js';
 import * as world from './modelworld.js';
 import * as quality from './modelquality.js';
 import * as project from './modelproject.js';
@@ -33,6 +36,7 @@ import { projection, frame, errorline, fits, causes, bumpstep, damage, namecut }
 import * as secure from './modelsecure.js';
 import * as shop from './modelshop.js';
 import * as voice from './modelvoice.js';
+import * as speak from './modelspeak.js';
 import { targets, verdict, voices, wander, loss, runs, gaugesplit, guard, mixing, cusum, ewma, probplot, ocap } from './modelspc.js';
 
 export { MAX_HEIGHT } from './modeldraw.js';
@@ -249,7 +253,7 @@ function blocks(m, L) {
   return [out, c + 90];
 }
 
-const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet, ...lean, ...world, ...quality, ...project, ...talk, ...plan, ...earth, ...climate, ...resources, ...people, targets, verdict, voices, wander, loss, runs, gaugesplit, guard, mixing, cusum, ewma, probplot, ocap, ...agile, ...run, ...devops, ...it, ...rel, ...portfolio, costpile: cost.costpile, drivers: cost.drivers, doubling: cost.doubling, breakeven: cost.breakeven, twoways: cost.twoways, whale: cost.whale, deathspiral: cost.deathspiral, cashline: cost.cashline, discount: cost.discount, qualitycost: cost.qualitycost, boxscore: cost.boxscore, costbridge: cost.costbridge, pyramid: ot.pyramid, netlayers: ot.netlayers, nested: ot.nested, tasksite: ot.tasksite, twoway: ot.twoway, deadband: ot.deadband, nodetree: ot.nodetree, pubsub: ot.pubsub, spaghetti: ot.spaghetti, itot: ot.itot, ...plant, regimes, moody, pipesizes, duty, affinity, npsh, wirewater, threeways, exchange, ...secure, ...shop, ...voice, panpipe: proc.panpipe, zoomthree: proc.zoomthree, cascade: proc.cascade, squeeze: proc.squeeze, massbox: proc.massbox, recycle: proc.recycle, sankey: proc.sankey, pinchcurves: proc.pinchcurves, cubes: proc.cubes, capprofile: proc.capprofile, water: grid.water, peaks: grid.peaks, link: grid.link, feeder: grid.feeder, duration: grid.duration, hertz: grid.hertz, powertri: grid.powertri, baseline: grid.baseline, dayload: grid.dayload, torque: grid.torque, waves: grid.waves, projection, frame, errorline, fits, causes, bumpstep, damage, namecut, coincidence: station.coincidence, stackline: station.stackline, cablechecks: station.cablechecks, roads: station.roads, tripchain: station.tripchain, duval: station.duval, losscurve: station.losscurve, ageing: station.ageing, offsetwave: station.offsetwave };
+const SHAPES = { loop, quad, curve, stones, fishbone, shrink, columns, steps, funnel, streammap, stairs, blocks, stopbars, melon, rings, stack, iceberg, kata, strip, pipe, tiles, lanes, pareto, fork, scatter, sheet, ...lean, ...world, ...quality, ...project, ...talk, ...plan, ...earth, ...climate, ...resources, ...people, targets, verdict, voices, wander, loss, runs, gaugesplit, guard, mixing, cusum, ewma, probplot, ocap, ...agile, ...run, ...devops, ...it, ...rel, ...portfolio, costpile: cost.costpile, drivers: cost.drivers, doubling: cost.doubling, breakeven: cost.breakeven, twoways: cost.twoways, whale: cost.whale, deathspiral: cost.deathspiral, cashline: cost.cashline, discount: cost.discount, qualitycost: cost.qualitycost, boxscore: cost.boxscore, costbridge: cost.costbridge, pyramid: ot.pyramid, netlayers: ot.netlayers, nested: ot.nested, tasksite: ot.tasksite, twoway: ot.twoway, deadband: ot.deadband, nodetree: ot.nodetree, pubsub: ot.pubsub, spaghetti: ot.spaghetti, itot: ot.itot, ...plant, regimes, moody, pipesizes, duty, affinity, npsh, wirewater, threeways, exchange, ...secure, ...shop, ...speak, panpipe: proc.panpipe, zoomthree: proc.zoomthree, cascade: proc.cascade, squeeze: proc.squeeze, massbox: proc.massbox, recycle: proc.recycle, sankey: proc.sankey, pinchcurves: proc.pinchcurves, cubes: proc.cubes, capprofile: proc.capprofile, water: grid.water, peaks: grid.peaks, link: grid.link, feeder: grid.feeder, duration: grid.duration, hertz: grid.hertz, powertri: grid.powertri, baseline: grid.baseline, dayload: grid.dayload, torque: grid.torque, waves: grid.waves, projection, frame, errorline, fits, causes, bumpstep, damage, namecut, coincidence: station.coincidence, stackline: station.stackline, cablechecks: station.cablechecks, roads: station.roads, tripchain: station.tripchain, duval: station.duval, losscurve: station.losscurve, ageing: station.ageing, offsetwave: station.offsetwave, ...records, ...money, ...trade, ...voice };
 export const SHAPE_NAMES = Object.keys(SHAPES);
 
 // The plain tree of one card: [nodes, height]. The content check reads it without a browser.

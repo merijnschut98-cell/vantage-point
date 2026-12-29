@@ -23,6 +23,7 @@ export default {
         {
           id: 'inside',
           title: 'Van binnen harder dan van buiten',
+          model: { id: 'speak.pressure.visible.inside', after: 0 },
           teach: [
             'Je eerste update voor het MT van een grote wasserij. Je hart bonst, je mond is droog, en je denkt: dit ziet iedereen.\n\nDat valt mee. Jij voelt je hart. Zij zien alleen wat naar buiten komt: een snelle zin, een hand die beweegt. Dat jij denkt dat ze alles zien, heet de transparantie-illusie.\n\nMinder zichtbaar is niet onzichtbaar. Soms ziet iemand het wel. Je nieuws over de lakens blijft daarmee hetzelfde.',
           ],
@@ -45,6 +46,7 @@ export default {
         {
           id: 'them',
           title: 'Van jezelf naar de ander',
+          model: { id: 'speak.pressure.visible.them', after: 0 },
           teach: [
             '“Hoe kom ik over?” Zolang je dat denkt, luister je met een half oor naar jezelf. Geef je hoofd een andere vraag: wat moet de ander nu van mij weten?\n\nDat heet je aandacht verleggen. Kies één persoon en maak je zin voor hem. Theo van de expeditie wil weten hoe laat zijn wagens klaarstaan. Daar heb je een antwoord op.',
           ],
@@ -221,6 +223,7 @@ export default {
         {
           id: 'stand',
           title: 'Eerst staan, dan praten',
+          model: { id: 'speak.pressure.start.stand', after: 0 },
           teach: [
             'Veel mensen beginnen al onderweg: ze praten tegen de kabel van de beamer. Neem liever elke keer dezelfde vaste start:\n\n1. Ga op je plek staan, met je handen leeg.\n2. Adem rustig uit.\n3. Kijk één iemand aan, het liefst iemand die vriendelijk kijkt.\n4. Zeg je eerste zin.\n\nHet duurt een paar tellen. Voor jou voelt dat lang. Voor hen begint er iemand.',
           ],
@@ -447,6 +450,7 @@ export default {
         {
           id: 'choose',
           title: 'Welke past bij deze zaal?',
+          model: { id: 'speak.pressure.blank.choose', after: 0 },
           teach: [
             'Kijk eerst wat je nog hebt, en dan wie er zit.\n\nJe weet je laatste punt nog: terugpakken. Dat kan overal.\nJe weet niets meer, en ze moeten zo iets beslissen: je kernzin.\nHet is al een poos stil en iedereen ziet het: je noodzin. Doen alsof kost dan meer dan één eerlijke zin.\n\nMet drie collega’s kun je ook vragen: “Waar was ik?” In een directiekamer pak je liever eerst je eigen blad.',
           ],
@@ -644,6 +648,7 @@ export default {
         {
           id: 'fixed',
           title: 'Wat ligt vast, wat blijft los?',
+          model: { id: 'speak.pressure.longday.fixed', after: 0 },
           teach: [
             'Drie verhalen woord voor woord leren lukt niet in een uur. Het hoeft ook niet.\n\nSchrijf per moment twee zinnen uit: je eerste, en de zin waarin je om iets vraagt. Daartussen zijn een paar woorden genoeg.\n\nLaat los wat van de ander afhangt. Antwoorden op vragen die nog niemand heeft gesteld, klinken als een band. En een praatje voor je team mag best kraken.',
           ],
@@ -655,6 +660,7 @@ export default {
         {
           id: 'close',
           title: 'Zet er een punt achter',
+          model: { id: 'speak.pressure.longday.close', after: 0 },
           teach: [
             'Het MT is voorbij, maar in je hoofd loopt het nog door. Had ik dat anders moeten zeggen? Straks zit je bij de klant met een half hoofd.\n\nPak een minuut en schrijf een sluitbriefje, drie regels:\n1. Wat moet ik hier nog doen?\n2. Wanneer doe ik dat?\n3. Waar begin ik dan?\n\nVouw het op, stop het weg, en lees de eerste zin van het volgende moment.',
           ],
@@ -666,6 +672,7 @@ export default {
         {
           id: 'repair',
           title: 'Moet dit nu, of vanavond?',
+          model: { id: 'speak.pressure.longday.repair', after: 0 },
           teach: [
             'Een slecht moment vraagt twee dingen, en die haal je makkelijk door elkaar.\n\nIets rechtzetten voor een ander kan haast hebben. Rekent er vandaag iemand met jouw foute getal, dan bel je nu: één zin, het goede getal, klaar.\n\nIets rechtzetten voor jezelf kan wachten: hoe je overkwam, wat je had willen zeggen. Doe dat vanavond of morgen. Hoe, staat in Projecten, in “Jezelf leiden”.',
           ],

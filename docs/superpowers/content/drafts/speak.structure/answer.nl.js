@@ -38,6 +38,7 @@ export default {
         {
           id: 'behind',
           title: 'De vraag achter de vraag',
+          model: { id: 'speak.structure.first.behind', after: 0 },
           teach: [
             '“Heb je het druk?” Dat klinkt als belangstelling. Vaak wil je collega weten of er nog iets bij kan.\n\nHoor je zo’n vraag achter de vraag, geef dan daar antwoord op: “Deze week kan er nog één kleine klus bij.” Twijfel je, zeg dan wat je denkt te horen: “Bedoel je of ik iets kan overnemen?”\n\nGa niet te lang zitten raden. Vraagt iemand ja of nee, zeg dan eerst ja of nee.',
           ],
@@ -198,6 +199,7 @@ export default {
         {
           id: 'steps',
           title: 'Punt, reden, voorbeeld, punt',
+          model: { id: 'speak.structure.prep.steps', after: 0 },
           teach: [
             '“Moeten nieuwe planners eerst een week op de vloer meelopen?” Iedereen kijkt naar jou. Eén zin is nu wat weinig.\n\nPREP geeft je een volgorde: punt, reden, voorbeeld, punt (point, reason, example, point). Je zegt wat je vindt en waarom. Dan iets wat echt gebeurd is. En je eindigt waar je begon.\n\nDe stappen zelf noem je niet. Niemand zegt in een overleg: “En nu mijn reden.”',
           ],
@@ -374,6 +376,7 @@ export default {
         {
           id: 'four',
           title: 'Wat wil de ander weten?',
+          model: { id: 'speak.structure.pick.four', after: 0 },
           teach: [
             'PREP past als iemand vraagt wat je vindt. Vaak wil hij iets anders weten, en dan past een ander raamwerk (frame): een vaste volgorde voor je verhaal.\n\nWat heb je meegemaakt? STAR, uit “Vertel wat jij deed”: situatie, taak, actie, resultaat.\nWat is er aan de hand? Wat, dus wat, wat nu.\nWat stel je voor? Probleem, oplossing, voordeel.\n\nLuister dus eerst naar de vraag. Je favoriete volgorde komt daarna pas.',
           ],
@@ -385,6 +388,7 @@ export default {
         {
           id: 'news',
           title: 'Wat, dus wat, wat nu',
+          model: { id: 'speak.structure.pick.news', after: 0 },
           teach: [
             '“Er stonden vanochtend vier vrachtwagens voor de poort.” En dan? Met nieuws alleen kan niemand iets.\n\nDus wat: wat merkt deze luisteraar ervan? Voor het magazijn is het drukte om half acht. Voor de planner is het een rit die te laat vertrekt. Hier kies je, per persoon.\n\nWat nu: wat ga jij doen, of wat vraag je van hem?',
           ],
@@ -553,6 +557,7 @@ export default {
         {
           id: 'build',
           title: 'Van bekend naar besluit',
+          model: { id: 'speak.structure.mt.build', after: 1 },
           teach: [
             'Voor een collega is wat, dus wat, wat nu genoeg. In het MT moet er ook gekozen worden, en dan helpt SCQA: situatie, complicatie, vraag, antwoord (situation, complication, question, answer).\n\nDe eerste drie zijn van Barbara Minto. Je kent ze uit Projecten, uit “Het voorstel schrijven”. Op papier leg je de situatie uit. Hier krijgt ze één zin, want ze weten het al.',
             '“In mei keurde het lab een partij binnen drie dagen goed. Met de nieuwe sauzen duurt het weer vijf dagen. Wachten we tot het lab eraan gewend is, of helpen we nu? Ik adviseer helpen: vier weken lang twee dagen een extra analist, vanaf maandag.”\n\nDe tweede zin is de complicatie: daardoor valt er vandaag iets te kiezen. In de laatste zin hoor je wie, hoeveel en vanaf wanneer. Daar kunnen ze ja op zeggen.',
@@ -566,6 +571,7 @@ export default {
         {
           id: 'order',
           title: 'Het besluit eerst of laatst?',
+          model: { id: 'speak.structure.mt.order', after: 0 },
           teach: [
             'Met SCQA komt je advies als laatste. In Projecten, in “Voor de directie”, begin je juist met het besluit. Wat doe je?\n\nWeten ze dat er iets te kiezen valt, begin dan met het besluit: “Ik heb vandaag een extra analist nodig, vier weken lang.” Daarna pas waarom.\n\nKomt je vraag uit de lucht vallen, geef dan eerst één zin situatie en één zin complicatie. Bij twijfel gaat het besluit voorop: wie de aanloop mist, vraagt ernaar.',
           ],

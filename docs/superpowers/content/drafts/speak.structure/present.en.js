@@ -49,6 +49,7 @@ export default {
         {
           id: 'close',
           title: 'A close that asks something',
+          model: { id: 'speak.structure.shape.close', after: 0 },
           teach: [
             '“Well, that was about it. Any questions?” That is how a talk drains away. Your close says what happens now, who does something and by when.\n\n“This week, write down where you get stuck. On Tuesday we look at it together.”\n\nWant to collect questions? Do that before your close. Then the last sentence of the afternoon is yours.',
           ],
@@ -214,6 +215,7 @@ export default {
         {
           id: 'why',
           title: 'Let them hear the link',
+          model: { id: 'speak.structure.bridge.why', after: 0 },
           teach: [
             '“And point two” is allowed, but a bridge with a link says more: “So the boxes are sorted. Only: what time do they have to leave?”\n\nThat keeps a thread: every point hangs on the one before or on your opening.\n\nIf you can’t find a link between two points, check whether one of them belongs in this talk at all.',
           ],
@@ -414,6 +416,7 @@ export default {
         {
           id: 'step',
           title: 'Ask for one next step',
+          model: { id: 'speak.structure.pitch.step', after: 0 },
           teach: [
             'Tom says: “Interesting.” And nothing happens, because you asked for nothing.\n\nAsk for one next step, small enough to say yes to now, with what and when: “May I try it on table three for two weeks, from Monday?”\n\nYou know the written version from Projects, from “Writing the proposal”. Here you have two minutes and no paper.',
           ],
@@ -425,6 +428,7 @@ export default {
         {
           id: 'objection',
           title: 'When he objects',
+          model: { id: 'speak.structure.pitch.objection', after: 0 },
           teach: [
             'Tom says: “Another size? Then my people have to choose again.” That isn’t a no yet. It is what he needs to hear about before he says yes.\n\nAgree where he is right, say what you’ll do about it and ask for your step again: “True. That’s why we try one extra size, on one table. All right?”',
           ],
@@ -580,6 +584,7 @@ export default {
         {
           id: 'stays',
           title: 'What stays in',
+          model: { id: 'speak.structure.cut.stays', after: 0 },
           teach: [
             '“We’ve run over: you get three minutes instead of ten.” You had eight slides.\n\nWhat stays: your request, the strongest reason and the one number or example that carries that reason. That is your core version. Make it in advance, on half a card, even when nobody asks.\n\nThe background, the measuring and the second idea don’t come along.',
           ],

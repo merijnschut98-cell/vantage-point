@@ -2470,7 +2470,8 @@ button.order-slot.locked { cursor: default; opacity: 0.75; }
 .case-mine .ico, .case-mark .ico, .case-harm .ico { width: 16px; height: 16px; flex: none; }
 .case-card > .reel-row > .case-hint { flex: 1; align-self: center; margin: 0 4px; padding: 4px 0; text-align: center; color: var(--muted); }
 .reel-card.case-step-card > .reel-row { height: auto; min-height: 40px; }
-.case-how { border-top: 1px solid var(--hairline); padding-top: 12px; }
+.case-how, .case-road-cost { border-top: 1px solid var(--hairline); padding-top: 12px; }
+.case-card .case-road-cost { font-weight: 600; }
 .case-band { font-family: var(--font-display); font-size: var(--text-xl); color: var(--heading); }
 .case-harm { display: flex; align-items: center; gap: 8px; padding: 8px 12px; border: 2px solid var(--bad); border-radius: var(--radius-sm); color: var(--bad); font-weight: 600; }
 .case-marks { list-style: none; padding: 0; }
