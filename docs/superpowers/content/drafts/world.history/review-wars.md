@@ -75,3 +75,12 @@ Not opened: NIOD's own site (429), the OpenLearn pages and Radio Prague (403), t
 - World total and Chinese dead rest on one popular source, History.com; a museum page would be better.
 - No text by a living Serbian historian could be opened.
 - The government's wording on the Armenian genocide was last seen in April 2026; check each spring.
+
+## After the cold reading
+
+Marks: 33 clear, 9 second reading, 0 vague. Repaired:
+
+- **Clear in one reading:** the nine marked questions, and the opening of `weimar`, whose stem gave the order. No question asks for a historian's name any more; `debates#c2` matches what a guest says with what he means.
+- **Runners-up:** weaker in `debates#r6` and `weimar#r5`; `twowars#r0` has no second true option now.
+- **Fairness:** German police control and Dutch officials and police stand together, on the card and in both questions; victims are named in `twowars#r2`; colonial soldiers were volunteers, conscripts and forced men; the war in the Indies did not end on 15 August 1945; Munich says the land was given away without the country having a say; denial is about a proven crime; survivors' diaries count as a source.
+- The new questions were read again by me only.
