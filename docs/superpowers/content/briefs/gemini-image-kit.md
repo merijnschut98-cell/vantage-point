@@ -10,7 +10,7 @@ There are two primers. Use a separate Gemini chat for each.
 
 1. Open a new Gemini chat and paste **primer 1**. You do not need the wolf picture. Optional: attach [one earlier painting](../../specs/look-and-feel/scenes/eng.process.scheduling.jpg), so the style stays the same.
 2. Wait for "Ready".
-3. Send the requests of one set, one at a time. **Next: the 13 subject cards, then the 2 pictures of World knowledge, then world.money, then world.how, then world.earth, then perf.data.**
+3. Send the requests of one set, one at a time. **Next: the 13 subject cards, then the 2 pictures of World knowledge, then world.money, then world.how, then world.earth, then world.power, then perf.data.**
 4. Send me the pictures. The order does not matter.
 
 **Pictures of Ken** (none needed now): use **primer 2** in its own chat, with [wolf-sit.png](../../specs/look-and-feel/wolf-sit.png) attached.
@@ -22,6 +22,7 @@ There are two primers. Use a separate Gemini chat for each.
 | world.money (live now) | 16 |
 | world.how (live now) | 16 |
 | world.earth (coming in the next update) | 16 |
+| world.power (coming soon) | 20 |
 | perf.data | 8 |
 | perf.kpis | 16 |
 | perf.goals | 20 |
@@ -157,6 +158,31 @@ Check the round picture by making it very small: it must still read as a globe.
 | ageing | A quiet Dutch kitchen table by a window in morning light: an old photo frame turned slightly away, a child's small wooden chair beside a worn armchair, two cups. Palette: warm grey, soft green and dull orange. No faces in the frame. |
 | migration | A quiet street of ordinary brick houses in early light. Near the centre two front doors stand open side by side: moving boxes, a rolled-up rug and a potted plant wait on the step of one, an empty hallway shows behind the other. A small moving van is parked between them with its back open. Palette: slate, sand and warm grey. No flags, no fences, no legible text on the van or the boxes. |
 | demography | A builder's table outdoors at the edge of a Dutch town: a rolled-out plan with only faint lines, a wooden model of a few houses, a measuring tape; behind it real houses and one crane. Palette: grey-green, warm grey and brick red. |
+
+### world.power (20 lessons)
+
+| Lesson | Request |
+|---|---|
+| hague | The pond beside the old parliament buildings in The Hague in early morning, a single bicycle leaning on the railing, a few windows already lit, still water. Palette: ochre, slate blue and soft green. No flags. |
+| law | A long quiet corridor with tall wooden doors, one of them ajar with warm light falling across the floor. Palette: umber, cream and grey blue. No flags. |
+| cabinet | A long table late at night turning to first light at the window, empty chairs pushed back, stacks of paper and cold coffee cups. Palette: deep blue, brown and pale gold. No flags. |
+| polder | A flat green polder with a straight ditch and a small wooden footbridge where three paths meet, a windmill far away under a wide sky. Palette: green, grey and soft blue. No flags. |
+| union | A small former border post on a quiet country road, its barrier gone, grass growing through cracks in the tarmac, one lorry passing far off between green fields, soft morning light. Palette: grey-green, slate and warm grey. No flags. |
+| brussels | A wet city square between tall glass office buildings at dusk, a row of bare flagpoles with no flags, one tram crossing, warm light from a few windows. Palette: slate, blue-grey and warm amber. No flags, no recognisable landmark. |
+| rules | A factory hall seen from a raised walkway, one new machine in the foreground with a small blank metal plate on its side, morning light falling through roof windows onto a clean concrete floor. Palette: grey-green, slate and warm brown. |
+| enlarge | A large round wooden table seen from above at an angle, many identical chairs around it, one chair pulled back, papers without writing, a quiet room in afternoon light. Palette: warm brown, slate and grey-green. No flags. |
+| regimes | Three old stone buildings around one quiet cobbled square, each with its own door, joined by a single worn path, soft morning light. Palette: grey-green, slate and warm grey. No flags. |
+| voting | A village hall set up as a polling station in the early morning, a bicycle against the wall, a red pencil on a string in a wooden booth, a closed ballot box. Palette: warm brown, slate and grey-green. No posters, no flags. |
+| backslide | A wide stone courthouse stair in winter light with one lamp still burning beside the door, thin snow on the steps. Palette: slate, blue-grey and warm amber. No flags, no recognisable landmark. |
+| polls | A kitchen table with a folded newspaper, a pencil and two coffee cups, a paper napkin with two overlapping soft bands drawn on it, morning light from the left. Palette: warm brown, cream and slate. |
+| un | The tower of an old brick court palace above bare winter trees and a wet street, a tram far off. Palette: slate, grey-green and warm grey. No flags. |
+| council | A horseshoe-shaped table in an empty hall, small lamps lit, seen from the back row. Palette: slate, grey-green and warm grey. No flags. |
+| war | Two watchtowers on either side of a misty river, one small lamp in each. Palette: slate, grey-green and warm grey. No flags, no weapons. |
+| lenses | Three pairs of old spectacles on a folded newspaper by a window, each catching the light differently; the print is only soft strokes. Palette: slate, grey-green and warm grey. No flags. |
+| wartypes | A closed wooden gate across a country lane at dusk, two empty paths meeting at it, mist over fields beyond. Palette: grey-green, slate and warm grey. No weapons, no flags. |
+| closed | An old stone bridge repaired with visibly newer stones in the middle, a calm river, early morning. Palette: slate, grey-green and warm grey. No flags. |
+| today | A wheat field under a wide sky with one small quadcopter drone far off above a line of poplars. Palette: slate, grey-green and warm grey. No vehicles, no smoke. |
+| warnews | A kitchen table at night with a phone lying face down, a folded newspaper and a cold cup of tea, a dark window behind. Palette: warm brown, slate and dull amber. No screen content. |
 
 ### perf.data (8 left of 16)
 
