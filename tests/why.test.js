@@ -1,6 +1,6 @@
 // The why in a micro lesson (design 2026-12-12-why-design.md): the validator rule checkWhy, the ratchet
 // tests/fixtures/why-pending.json, and the lesson screen (teach text, then the why fold, then help).
-import { test } from 'node:test';
+import { test, afterEach } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';
 import { installFakeDom } from './fixtures/fakedom.js';
@@ -139,11 +139,19 @@ function setup() {
   return app;
 }
 const params = { subject: 'eng', moduleId: 'eng.sample', lessonId: LESSON_ID };
-const primary = (root) => [...root.querySelectorAll('.btn-primary')].at(-1);
-// Plays to the n-th teach screen (0 = first screen of part 1, which opens with the guess).
-async function toTeach(root, n) {
-  for (let i = 0; i < 6 && root.querySelector('.pre-card'); i++) { const o = root.querySelector('.opt'); if (o) o.click(); else primary(root).click(); await tick(); }
-  for (let k = 0; k < n; k++) { primary(root).click(); await tick(); }
+const top = (root) => root.querySelector('.deck-top');
+const key = (k) => document.dispatchEvent('keydown', { key: k });
+const stops = [];
+afterEach(() => { while (stops.length) stops.pop()(); });
+// Opens the lesson at the first read card of the micro lesson after `done` (the first one starts with the guess).
+async function toTeach(app, done = []) {
+  if (done.length) app.state.courses.eng.lessons[LESSON_ID] = { opened: 1, parts: Object.fromEntries(done.map((id, i) => [id, { ts: 100 + i, ok: true }])) };
+  const root = document.createElement('div');
+  stops.push(renderLesson(app, params, root));
+  await tick();
+  root.querySelector('.trail-go').click();
+  if (!done.length) { top(root).querySelector('.opt').click(); key('ArrowRight'); }
+  return top(root);
 }
 
 test('the strings exist in both languages', () => {
@@ -153,12 +161,8 @@ test('the strings exist in both languages', () => {
 });
 
 test('the why fold sits under the teach text and before the help; closed; the gist is bold again', async () => {
-  const root = document.createElement('div');
-  renderLesson(setup(), params, root);
-  await tick();
-  await toTeach(root, 0);
-  const card = root.querySelector('.teach-card');
-  assert.ok(card, 'a teach screen');
+  const card = await toTeach(setup());
+  assert.ok(card.classList.contains('teach-card'), 'a teach screen');
   const why = card.querySelector('.why');
   assert.ok(why);
   const kids = [...card.children].flatMap((c) => (c.className === 'folds' ? [...c.children] : [c])).map((c) => c.className.split(' ')[0]);
@@ -170,26 +174,13 @@ test('the why fold sits under the teach text and before the help; closed; the gi
   const panel = why.querySelector('.why-more');
   assert.equal(panel.hidden, true, 'closed by default');
   assert.ok(panel.textContent.includes(GOOD));
-  assert.equal(root.querySelector('.gist-plain'), null, 'the gist is the bold lead again');
+  assert.equal(card.querySelector('.gist-plain'), null, 'the gist is the bold lead again');
   assert.ok(!card.querySelector('.gist') || card.querySelector('.gist').className === 'gist');
 });
 
 test('the why fold is a real button: aria-expanded, aria-controls, a toggle', async () => {
-  const root = document.createElement('div');
-  renderLesson(setup(), params, root);
-  await tick();
-  await toTeach(root, 1); // part 1 has one block; Verder goes to the questions, so go through the part
-  // finish part 1 quickly: play the quiz
-  const all = [...mod.lessons[0].recall, ...mod.lessons[0].practice, ...mod.lessons[0].pre];
-  for (let i = 0; i < 40 && !root.querySelector('.part-finish'); i++) {
-    if (root.querySelector('.quiz-card')) { const q = all.find((x) => x.q === root.querySelector('.quiz-q').textContent); [...root.querySelectorAll('.opt')].find((o) => o.textContent === q.answer).click(); }
-    else if (root.querySelector('.quiz-review')) root.querySelector('.quiz-review .btn-primary').click();
-    else primary(root).click();
-    await tick();
-  }
-  root.querySelector('.part-next-btn').click();
-  await tick();
-  const card = root.querySelector('.teach-card');
+  const card = await toTeach(setup(), ['push']);
+  assert.ok(card.classList.contains('teach-card'), 'part 2 opens on its first block');
   const btn = card.querySelector('.why-btn');
   assert.ok(btn, 'part 2 block 1 has a why fold');
   assert.equal(btn.tagName.toLowerCase(), 'button');
@@ -211,12 +202,10 @@ test('the why fold is a real button: aria-expanded, aria-controls, a toggle', as
 test('no why element when the part has none, and none on the example screen', async () => {
   const plain = normaliseModule(sampleModule('nl'));
   const app = { ...setup(), openModule: () => Promise.resolve(plain), openModuleTerms: () => Promise.resolve(plain) };
-  const root = document.createElement('div');
-  renderLesson(app, params, root);
-  await tick();
-  await toTeach(root, 0);
-  assert.equal(root.querySelector('.why'), null);
-  assert.ok(root.querySelector('.gist'), 'without a why the gist stays as it was');
+  const card = await toTeach(app);
+  assert.ok(card.classList.contains('teach-card'));
+  assert.equal(card.querySelector('.why'), null);
+  assert.ok(card.querySelector('.gist'), 'without a why the gist stays as it was');
 });
 
 test('why ids are unique per part and block', () => {

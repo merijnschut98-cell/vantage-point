@@ -21,6 +21,7 @@ export default {
           teach: [
             'You tap your card at the till and the shop is happy. Money works because everyone accepts it.\n\nIt does three jobs. You pay with it: means of payment. You compare prices with it, since everything is in euros: unit of account. And you keep it for later: store of value. That last one works less well when prices rise.',
           ],
+          model: { id: 'world.money.money.use', after: 0 },
           why: ['Without money you would have to find someone who wants exactly your goods. Something everyone accepts takes that search away.'],
           simpler: ['Think of the tokens at a festival. Every bar takes them, the signs show what things cost, and what you have left you can spend later in the day.'],
           ask: ['r0'],
@@ -31,6 +32,7 @@ export default {
           teach: [
             'Most money is not a coin or a note but a number on a bank account. This is called bank money.\n\nMuch of it comes into being when a bank lends. Your neighbour gets a car loan and the bank adds the sum to his account. That money is new. When he repays the loan, it disappears again. Banks cannot do this without limit: they must hold buffers.',
           ],
+          model: { id: 'world.money.money.bank', after: 0 },
           why: ['The bank records the loan and the balance at the same moment. So money is added without anyone else having to hand it in first.'],
           simpler: ['Picture an agreement in a notebook. The bank writes that your neighbour has money and also that he must pay it back. Once everything is repaid, both lines are crossed out.'],
           ask: ['r1', 'c0'],
@@ -67,6 +69,7 @@ export default {
           teach: [
             'What you can buy with your pay is your purchasing power. It depends on two things: how much you earn and how expensive everything is.\n\nIf your pay rises by 3 percent while prices rise by 5 percent, you get more euros and can still buy less. So always compare a pay rise with inflation.',
           ],
+          model: { id: 'world.money.money.power', after: 0 },
           why: ['You live on what you can buy, not on the amount itself. So what counts is your pay compared with prices.'],
           simpler: ['Back to the festival. You have a few more tokens in your pocket this year, but the bar asks a lot more of them for each beer. You count more tokens and still drink less. Pay and prices work the same way.'],
           ask: ['r5', 'c1'],
@@ -215,6 +218,7 @@ export default {
             'Prices can rise because of more demand: many people want something and supply cannot keep up. Or because of a supply shock: making or delivering it gets more expensive.\n\nIn 2022 both played a part. In the Netherlands energy stood out, certainly after the Russian invasion of Ukraine. In September of that year inflation was 14.5 percent, and 6.5 without energy and motor fuels.',
             'An energy shock like that does not stay at the pump. Energy sits in nearly everything, from transport to bread. So an expensive litre of diesel turns up later in other prices, sometimes when diesel itself is already cheaper again.',
           ],
+          model: { id: 'world.money.measure.causes', after: 1 },
           why: [
             'With too much demand sellers can ask more without losing customers. When their own costs rise they often have to, even if no extra customer turns up.',
             'Almost every firm uses energy to make or move things. So one expensive input works through into many other prices.',
@@ -231,6 +235,7 @@ export default {
           teach: [
             'Rent, pay and maintenance contracts often rise with inflation every year. Letting an amount rise like that is called indexing.\n\nThe agreement has to name three things: which measure, of which month, and when the new price starts. If one is missing, two people can both calculate honestly and still end up with different amounts.',
           ],
+          model: { id: 'world.money.measure.index', after: 0 },
           why: ['Without an index the seller loses a little every year. With an index you do not have to bargain again each year, only look up the right figure.'],
           simpler: ['You agree with your flatmate that his share of the groceries rises with prices every year. Then also write down which list you use for that, or January starts with an argument.'],
           example: {
@@ -363,6 +368,7 @@ export default {
           teach: [
             'When the rate goes up, loans and mortgages get more expensive and saving pays more. Households and firms buy and invest less, and sellers find it harder to raise their prices. That route is called transmission.\n\nIt also works through expectations: people who believe inflation will return to 2 percent ask for smaller rises in wages and prices. And the exchange rate of the euro often rises, which makes goods from abroad cheaper.',
           ],
+          model: { id: 'world.money.ecb.chain', after: 0 },
           why: ['Prices follow demand. When people buy less, a seller with a high price loses customers sooner.'],
           simpler: ['Think of a busy market. With fewer buyers the stallholder no longer dares to raise his price. A higher rate works like that: less money to spend.'],
           ask: ['r2', 'c1'],
@@ -531,6 +537,7 @@ export default {
             'Economists disagree about 2021 and 2022. One study at the ECB points mainly to supply shocks, energy and food above all. Another, written for a conference of that same ECB, points mainly to unexpectedly strong demand.\n\nIMF researchers looked at something else: where the extra money ended up. Almost half of the price rise in the euro area since early 2022 went to higher profits, the rest mostly to more expensive imports and to wages.',
             'A second-round effect means that the first shock carries on: higher prices lead to higher wage demands, and those again to higher prices. If that keeps going round, it is called a wage-price spiral. Inflation expectations, what people think prices will do, count too. Whether and how fast this happens differs from period to period.',
           ],
+          model: { id: 'world.money.tradeoffs.cause', after: 1 },
           why: [
             'If you see a different cause, you pick a different remedy: rates, a price cap, wage deals or waiting.',
             'If the shock ends up in wages and prices, inflation sticks, even when energy gets cheaper again.',
@@ -679,6 +686,7 @@ export default {
           teach: [
             'Leave the interest in your account and next year you earn interest on that interest too. This is compound interest, a snowball that picks up more snow as it rolls.\n\nAt 5 percent a year an amount doubles in about fourteen years. With a debt you never repay, the same snowball works against you.',
           ],
+          model: { id: 'world.money.loan.compound', after: 0 },
           why: ['Each year the percentage is taken of a bigger amount. So the growth itself grows, and you notice it mostly after a long time.'],
           simpler: ['Leave it all in, and next year you earn interest on a bigger amount, including last year’s interest. So every round adds a bit more than the one before.'],
           ask: ['r1'],
@@ -689,6 +697,7 @@ export default {
           teach: [
             'Paying back is called repaying. With an annuity your monthly sum of interest plus repayment stays the same. At first that is mostly interest, later mostly repayment.\n\nWith a linear loan you repay the same slice every month. The interest then falls with it, so your payment starts higher and keeps getting lower.',
           ],
+          model: { id: 'world.money.loan.repay', after: 0 },
           why: ['Interest is worked out on what is still owed. The sooner the debt shrinks, the less you pay in total.'],
           whyMore: ['Less interest in euros is not automatically the better deal. Inflation makes a debt worth relatively less, and according to the Dutch consumers’ association (Consumentenbond) an annuity can come out slightly ahead when inflation is around 3 percent or higher.'],
           simpler: ['Think of emptying a bucket. Scoop a lot at the start and there is little water in it for most of the time, so it costs less.'],
@@ -834,6 +843,7 @@ export default {
           teach: [
             'Spend more than you receive and there is a deficit. In 2025 it was €18.9 billion. Government debt is something else: everything still owed, €524 billion at the end of 2025.\n\nThink of a bathtub. The deficit is the water coming from the tap this year, the debt is how full the bath is. A surplus lets water drain.',
           ],
+          model: { id: 'world.money.budget.gap', after: 0 },
           why: ['A deficit is measured over a period, a debt at one moment. Mixing them up often makes news sound worse or rosier than it is.'],
           simpler: ['You can spend more than you earn in January: that is January’s deficit. What you still have to pay back afterwards is your debt.'],
           ask: ['r1', 'c0'],
@@ -970,6 +980,7 @@ export default {
           teach: [
             'A state borrows from investors with bonds. The Netherlands calls them state loans. You buy one, receive interest every year, the coupon, and at the end of the term you get your money back.\n\nAgencies that rate such loans give the Netherlands the top score, AAA: they expect it to pay.',
           ],
+          model: { id: 'world.money.bonds.bond', after: 0 },
           why: ['The state would rather borrow in many small pieces from many investors than from one bank. So there is always someone willing to step in.'],
           simpler: ['Say a club borrows a small sum from many people, with a note: a bit of interest every year, and the money back after a few years. That is a bond.'],
           ask: ['r0'],
@@ -980,6 +991,7 @@ export default {
           teach: [
             'You can sell a bond on, like a gift voucher. The price on that market is the bond price.\n\nSay a bond pays back €100 and gives €2 interest. If the market now wants more, the price drops, for example to €95. The buyer still gets €2 plus a €5 gain at the end, so his return, what he earns on it per year, rises. Price down means return up; the news calls that “rates are rising”.',
           ],
+          model: { id: 'world.money.bonds.price', after: 0 },
           why: ['The coupon is fixed. If a new buyer wants a higher return, the only way is to pay less for the same paper.'],
           simpler: ['A €100 gift voucher that you take over for €95 is still worth €100 in the shop. The less you pay for the voucher, the more you gain from it. A bond works the same way.'],
           ask: ['r1'],
@@ -1002,6 +1014,7 @@ export default {
           teach: [
             'In 2011 Italy’s rate rose to 5.4 percent on average, Germany’s was 2.6. In Greece the average for 2012 went above 22.\n\nWhy? Some researchers mainly see a country’s figures, which markets have watched more closely since the crisis. Others, such as De Grauwe and Ji, found that a considerable part of the jump came from panic, and also that investors suddenly started to care about high debts. Where a line in the chart drops below zero, lending to that country cost money.',
           ],
+          model: { id: 'world.money.bonds.panic', after: 0 },
           why: ['If investors ask more out of fear, debt gets dearer and the fear looks justified. A belief can make itself true.'],
           simpler: ['Say people think a bank will fail and all take out their money. Then it can fail, even if it was healthy at first.'],
           example: {
@@ -1035,6 +1048,7 @@ export default {
           teach: [
             'EU countries agreed: the deficit should not exceed 3 percent of GDP and debt not 60. Since 2024 a country gets a multi-year plan for this that limits spending growth, interest excluded. Above 90 percent, debt must fall by a point a year on average.\n\nIn July 2024 the Council, the ministers of all EU countries together, opened a deficit procedure against seven countries, including Italy and France.',
           ],
+          model: { id: 'world.money.bonds.rules', after: 0 },
           why: ['Above all with one currency, trouble in one country touches the others too. The rules try to limit that beforehand.'],
           simpler: ['In a block with a shared roof nobody may let their part rot. That is why there are rules about what everyone must do.'],
           ask: ['r5'],
@@ -1138,6 +1152,7 @@ export default {
           teach: [
             'A state usually pays old loans with new ones: refinancing. The sustainability of a debt is about whether that can go on without it running away. A rule of thumb: put the interest rate next to growth.\n\nIf the economy grows in money faster than the rate, the debt ratio can fall even with a small deficit. If the rate is higher, the snowball rolls the other way. In Greece the debt in euros stayed about level from 2020 to 2025, while the debt ratio fell a lot.',
           ],
+          model: { id: 'world.money.burden.growth', after: 0 },
           why: ['Interest enlarges the top of the fraction, growth the bottom. Which goes faster decides whether the fraction shrinks or grows.'],
           simpler: ['Your student debt weighs less and less if your salary rises faster than the interest on it. A country works in much the same way.'],
           ask: ['r0'],
@@ -1333,6 +1348,7 @@ export default {
           teach: [
             'Gross domestic product, GDP, adds up the goods and services a country makes in a year.\n\nIt counts only what each business adds. That is its added value. A baker sells €100 of bread and bought €40 of flour and energy for it. His share is €60. What the miller added is counted at the mill.',
           ],
+          model: { id: 'world.money.gdp.value', after: 0 },
           why: ['If you added up all sales, the flour would count twice: once at the mill and again inside the price of the bread.'],
           simpler: ['Think of a relay race. You do not count each runner’s distance from the start, only the stretch that runner covered. Added up, that is exactly the track.'],
           ask: ['r0'],
@@ -1368,6 +1384,7 @@ export default {
           teach: [
             'If you cook at home, your work is not counted. If you eat in a restaurant, the cooking is. GDP mainly measures what goes through a market and has a price in money.\n\nThere are exceptions. Police and schools are not sold, but they count at what they cost. And if you own your home, a kind of rent that you pay to yourself is counted.',
           ],
+          model: { id: 'world.money.gdp.outside', after: 0 },
           why: ['The work you do at home has no price and no wage to go by. Counting it would mostly mean guessing.'],
           simpler: ['Say two neighbours start doing each other’s gardens and pay each other for it. GDP goes up, although the gardens look no different from when each did their own.'],
           ask: ['r3', 'r4'],
@@ -1484,6 +1501,7 @@ export default {
           teach: [
             'When the economy shrinks, you soon hear the word recession. A common rule: GDP falls two quarters in a row, each compared with the quarter before.\n\nCBS itself notes that economists disagree about that rule. Its own description is broader: growth is falling off, or drops below what is normal over the long run.',
           ],
+          model: { id: 'world.money.cycle.recession', after: 0 },
           why: ['One bad quarter may be chance. Two in a row points more towards a pattern, though the rule says nothing about how deep the fall is.'],
           simpler: ['Think of your fitness. One slow lap says little. Two slow laps in a row and you start wondering what is going on.'],
           ask: ['r0'],
@@ -1505,6 +1523,7 @@ export default {
           teach: [
             'CBS counts someone as an unemployed person who has no paid work, looked for it recently and can start right away. One hour of paid work a week already counts as work.\n\nThose who are not looking do not count, even when sitting at home. The labour force is everyone who works or is unemployed. In 2025, 3.9 percent of it was unemployed.',
           ],
+          model: { id: 'world.money.cycle.jobless', after: 0 },
           why: ['The figure measures who is available for work now and has not found a place. Not who receives benefits or wants more hours.'],
           simpler: ['Think of the queue at a counter. You count who is in line and can be helped right now, not everyone at home who also wanted to ask something.'],
           ask: ['r2', 'r3'],
@@ -1529,6 +1548,7 @@ export default {
           teach: [
             'An economy grows by working more hours, or by making more per hour.\n\nIn the Netherlands that second dial turns slowly. Between 2013 and 2023, output per hour rose by about 0.3 percent a year on average. In the ten years before that it was still nearly 0.9.',
           ],
+          model: { id: 'world.money.cycle.growth', after: 0 },
           why: ['More hours runs out somewhere, because there are only so many people. Making more per hour can keep raising prosperity.'],
           simpler: ['Two dials in a factory: run an extra shift, or have the same shift work smarter. The first dial soon reaches its end.'],
           ask: ['r5'],
@@ -1678,6 +1698,7 @@ export default {
           teach: [
             'A string quartet still needs four people and as much time for a Beethoven piece as it did back then. Yet musicians earn more now than then.\n\nEmployers fish in the same pond. If pay rises where productivity grows, the rest has to follow or people leave. So haircuts, care and concerts get relatively more expensive. This is called the Baumol effect. How much it explains, mainly in care and education, is disputed.',
           ],
+          model: { id: 'world.money.wages.barber', after: 0 },
           why: ['People can choose where to work. A job in which you do not get any faster still has to pay enough to be worth it.'],
           simpler: ['Say the factory next to the barber’s raises pay. The barber cannot cut faster, but his staff can walk over to the factory. So the price of a haircut goes up.'],
           ask: ['r4'],
@@ -1820,6 +1841,7 @@ export default {
           teach: [
             'That is why Statistics Netherlands (CBS) publishes the Monitor of Well-being, in Dutch “brede welvaart”. Broad prosperity covers what matters for quality of life: health, work, income, social ties, housing, clean air, safety.\n\nIt looks three ways: here and now, later (what we leave for the next generation) and elsewhere (what our way of life means for the rest of the world).',
           ],
+          model: { id: 'world.money.broad.broad', after: 0 },
           why: ['You can do well now by using up something that is needed later or elsewhere. A single view does not show that.'],
           simpler: ['Think of a household. It is not only what comes in this month that counts, also the repairs you put off and the nuisance for the neighbours.'],
           ask: ['r1', 'c0'],
@@ -1841,6 +1863,7 @@ export default {
             'A composite indicator adds several things into one number, like the UN’s Human Development Index: life expectancy, education and income. Such a number draws attention and compares quickly.\n\nA dashboard keeps the parts separate: you see what gets better and worse, although a large one is hard to read. In an open 2021 survey, about half the Dutch economists chose a dashboard, 6 percent one number and 45 percent both.',
             'In 2019 the economist Jeroen van den Bergh called GDP a poor measure of wellbeing, but saw no need for a new total figure: a rich country can better steer on problems such as inequality and the environment.\n\nAgainst that, GDP says a lot about production and jobs. The Stiglitz commission did not want to discard it, but to put more weight on wellbeing.',
           ],
+          model: { id: 'world.money.broad.one', after: 1 },
           why: [
             'Every total figure holds a weighting: how much health is a euro of income worth? That is a choice, not a measurement.',
             'A figure steers behaviour. So the fight is also about which figures go at the top.',
@@ -1994,6 +2017,7 @@ export default {
           teach: [
             'In 1817 David Ricardo showed that swapping pays even when one side is better at everything. It turns on comparative advantage: not who is fastest, but who gives up the least other work to do a task.\n\nPaul Samuelson, a well-known economist, called it an idea that is true and yet not obvious.',
           ],
+          model: { id: 'world.money.swap.compare', after: 0 },
           why: ['You can spend an hour only once. So the real price of a task is what you do not do in that hour.'],
           simpler: ['If you are best at cooking and at washing up, you still cook and your housemate washes up, when your lead with the pan is far bigger than with the brush.'],
           example: {
@@ -2008,6 +2032,7 @@ export default {
           teach: [
             'Who do you trade with most? In 1962 Jan Tinbergen described a pattern that came to be called the gravity model: two countries trade more the larger their economies are, and less the further apart they lie.\n\nThat is why Germany is top for the Netherlands, with more than a fifth of goods exports in 2025. In 1969 this Dutchman shared the first Nobel Prize in economics with a Norwegian, for other work.',
           ],
+          model: { id: 'world.money.swap.near', after: 0 },
           why: ['A large economy has many buyers and much on offer. Distance costs transport and time, and often trouble with language and rules too.'],
           simpler: ['You go more often to the big supermarket round the corner than to a small shop at the other end of the country. Countries do much the same.'],
           ask: ['r3'],
@@ -2125,6 +2150,7 @@ export default {
           teach: [
             'An import duty, or tariff, is a charge on goods that cross the border. The importer pays it to customs.\n\nThen comes the question of who really bears it: the foreign seller who lowers his price, the importer or the buyer in the shop. Research on the American tariffs of 2018 found that it landed largely with American buyers and firms.',
           ],
+          model: { id: 'world.money.tariffs.duty', after: 0 },
           why: ['If the foreign seller does not cut his price, the charge comes on top of the purchase price and someone inside the border carries it.'],
           whyMore: ['Research on shop prices also showed that shops sometimes swallowed part of it by selling with a thinner margin.'],
           simpler: ['Say you pay an extra fee at the door of a party. Your taxi driver does not pay it for you, unless he lowers his fare.'],
@@ -2137,6 +2163,7 @@ export default {
             'The EU has been a customs union since 1968. There are no import duties between member states, and the same tariff applies everywhere at the outer border. A part from China pays the same percentage in Rotterdam and in Hamburg.\n\nOf what customs collects, three quarters go to the EU budget. The country of entry keeps one quarter.',
             'A free trade area is looser: members charge each other nothing, but each sets its own tariff for the rest. So there you must check where a product really comes from.\n\nThe EU single market goes further: rules are aligned too.',
           ],
+          model: { id: 'world.money.tariffs.block', after: 1 },
           why: [
             'With one outer tariff it makes no difference where goods come in. Inside the EU the border then need not check origin.',
             'Without a shared outer tariff everything would enter through the country with the lowest one. Rules of origin have to stop that.',
@@ -2170,6 +2197,7 @@ export default {
           teach: [
             'In 2025, 14.2 million standard containers passed through the port of Rotterdam. Much of that is not meant for the Netherlands.\n\nThanks to its place by sea and river, goods for the rest of Europe arrive here. In transit they stay in foreign hands. In re-export a Dutch company buys them and sells them on almost unchanged.',
           ],
+          model: { id: 'world.money.tariffs.hub', after: 0 },
           why: ['A port country earns from handling, storing and trading, even when the product was not made here.'],
           simpler: ['Think of a wholesaler beside the motorway. The boxes come in, get a new label and go out again, to another address.'],
           ask: ['r3'],
@@ -2306,6 +2334,7 @@ export default {
           teach: [
             'You can cushion a shock with more stock, with a second supplier or by buying closer to home. The last one is called reshoring if it moves back to your own country, nearshoring if it moves nearby and friendshoring if it moves to allies.\n\nEach is a premium: you pay now to suffer less later.',
           ],
+          model: { id: 'world.money.shocks.buffer', after: 0 },
           why: ['Stock buys time, a second supplier buys choice and buying closer buys a shorter road. All three cost money, in a quiet year too.'],
           simpler: ['Like a spare wheel. Most of the time it lies in your boot for nothing, but with a flat tyre you are glad to have it.'],
           ask: ['r1'],
@@ -2316,6 +2345,7 @@ export default {
           teach: [
             'Not every part asks for the same, as the Kraljic matrix shows. In 1983 Peter Kraljic proposed sorting purchases on two axes: how much it means for your profit and how big the supply risk is.\n\nHigh on both: strategic, plan together with the supplier. Only the risk high: bottleneck, make sure of supply. Only the profit high: leverage, negotiate. Both low: routine, keep it simple.',
           ],
+          model: { id: 'world.money.shocks.kraljic', after: 0 },
           why: ['A cheap part with a single supplier can do more damage than an expensive part you can buy anywhere.'],
           simpler: ['Two questions per part: does it matter much for the money, and could I easily lose it? The answer to both sets how much attention it gets.'],
           ask: ['r2', 'c0'],
@@ -2458,6 +2488,7 @@ export default {
           teach: [
             'The most advanced chips need EUV machines, and ASML is the only supplier of them (as of December 2026). Such a link is called a chokepoint: whoever controls it can shut others out.\n\nIn 2019 Henry Farrell and Abraham Newman called this weaponised interdependence. It works in networks where a few hubs are far better connected than the rest.',
           ],
+          model: { id: 'world.money.geo.chokepoint', after: 0 },
           why: ['If there is an alternative, the other side simply goes round. Without one, a delivery condition becomes a means of pressure.'],
           whyMore: ['The two also name a second effect: whoever runs the hub can watch who sends what through it.'],
           simpler: ['Say one lock is the only way to a village. The lock keeper then decides who gets through, without having to build anything.'],
@@ -2490,6 +2521,7 @@ export default {
           teach: [
             'Commission President Von der Leyen said in 2023 that the EU relies on China for 98 percent of its rare earths. A European law aims for no more than 65 percent of the EU’s use of each strategic raw material to come from one country outside the EU by 2030.\n\nThe Commission called its course de-risking: lowering the risk without cutting the ties. Cutting them is called decoupling.',
           ],
+          model: { id: 'world.money.geo.depend', after: 0 },
           why: ['Dependence is a risk when the other side can use it as pressure and you cannot switch quickly. Both have to be true.'],
           simpler: ['You do not swap your only family doctor for none. You make sure there is a second one who knows your file.'],
           ask: ['r3'],

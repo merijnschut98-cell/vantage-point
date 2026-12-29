@@ -13,7 +13,6 @@ import { specOf } from '../src/core/practicetest.js';
 installFakeDom();
 const { celebration, ledByResult } = await import('../src/ui/flairui.js');
 const { testResultCard } = await import('../src/ui/practicetest.js');
-const { partFinish } = await import('../src/ui/partfinish.js');
 const t = translator('nl');
 const tEn = translator('en');
 const TODAY = '2026-12-11';
@@ -126,15 +125,6 @@ test('the goal line sits under the result on lessons too: ledByResult puts the l
   assert.ok(el.children[1].classList.contains('celebrate-head'));
   const retake = celebration(app(), { xp: 0, medals: [], titles: [] }, { mark: mark(), play: () => {} });
   assert.equal(wrap(ledByResult(retake, [lead])).children[0].className, 'done-mark', 'a retake keeps its mark first');
-});
-
-test('micro finish: the sentence comes before the XP, the goal is a quiet line', () => {
-  const el = partFinish({ t, lang: 'nl', state: defaultState(), today: () => TODAY }, { index: 0, total: 4, doneBefore: 0, doneAfter: 1, xp: 4, goalReached: true, next: { title: 'kW en kWh' }, onNext() {}, onLater() {} }, { play: () => {} });
-  const kids = [...el.children];
-  const at = (sel) => kids.findIndex((k) => k.matches?.(sel));
-  assert.ok(at('.part-title') < at('.part-xp'), 'sentence before XP');
-  assert.ok(at('.part-ring') < at('.part-title'));
-  assert.ok(el.querySelector('.part-goal.quiet-line'));
 });
 
 test('copy exists in nl and en, no exclamation marks', () => {

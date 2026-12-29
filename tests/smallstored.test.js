@@ -520,7 +520,7 @@ test('the opener is card 0 of the deck and counts for nothing: the next card is 
   assert.equal(levels(w).length, 1);
 });
 
-test('a lesson without micro lessons: the opener is a deck of one card, and a swipe begins', async () => {
+test('a lesson without micro lessons: the opener is card 0 of its deck, and a swipe begins', async () => {
   const perf = await loadModule('pm', 'pm.perform', 'nl');
   const lesson = perf.lessons.find((l) => placeOf(l.id) && placeOf(l.id).level === 2 && !(l.parts || []).length);
   const p = placeOf(lesson.id);
@@ -537,7 +537,7 @@ test('a lesson without micro lessons: the opener is a deck of one card, and a sw
   assert.equal(listeners, 1);
   assert.equal(all(w.root, '.btn-primary').length, 0);
   key('ArrowRight');
-  assert.equal(listeners, 0, 'the resize listener is gone with the card');
-  assert.ok(!openerShown(w));
+  assert.equal(listeners, 1, 'the same deck goes on');
+  assert.ok(!w.root.querySelector('.deck-top .opener-title'));
   assert.equal((w.app.state.courses.pm.seenLevels || []).includes(`${p.moduleId}/${p.topicId}#${p.level}`), true);
 });

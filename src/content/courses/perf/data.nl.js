@@ -36,7 +36,11 @@ export default {
      "ask": [
       "r0",
       "c0"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.record.rows",
+      "after": 1
+     }
     },
     {
      "id": "one",
@@ -349,7 +353,11 @@ export default {
      "ask": [
       "r4",
       "c2"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.routine.back",
+      "after": 0
+     }
     }
    ],
    "said": "Wat je in projecten hoort: “We hielden dat drie weken bij, en toen is het doodgebloed.”",
@@ -545,7 +553,11 @@ export default {
      "ask": [
       "r0",
       "c0"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.method.ways",
+      "after": 1
+     }
     },
     {
      "id": "sample",
@@ -854,7 +866,11 @@ export default {
      "ask": [
       "r3",
       "c2"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.burden.drop",
+      "after": 1
+     }
     }
    ],
    "said": "Wat je op de vloer hoort: “Weer een formulier. Wie leest dat eigenlijk?”",
@@ -1076,7 +1092,11 @@ export default {
       "r2",
       "r3",
       "c1"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.error.spots",
+      "after": 0
+     }
     }
    ],
    "said": "Wat je hoort op de vloer: “Ik zet er gewoon een kwartiertje neer.”",
@@ -1503,7 +1523,11 @@ export default {
      "ask": [
       "r1",
       "c1"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.goodenough.choices",
+      "after": 0
+     }
     },
     {
      "id": "note",
@@ -1558,7 +1582,11 @@ export default {
      "ask": [
       "r4",
       "c3"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.goodenough.five",
+      "after": 0
+     }
     }
    ],
    "said": "Wat je hoort in projecten: “De cijfers kloppen niet helemaal, maar het is wat we hebben.”",
@@ -2215,7 +2243,11 @@ export default {
      ],
      "ask": [
       "r0"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.extract.ask",
+      "after": 1
+     }
     },
     {
      "id": "total",
@@ -2255,7 +2287,11 @@ export default {
      "ask": [
       "r2",
       "c1"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.extract.edges",
+      "after": 1
+     }
     },
     {
      "id": "original",
@@ -2443,17 +2479,15 @@ export default {
       "ask": "Welke stapel pak je eerst, wat vermoed je en hoe controleer je dat?",
       "reveal": "Begin bij de 22 die alleen in B staan: het zijn er veel en ze hebben iets gemeen. Een vermoeden is dat er ’s nachts geen werkorder wordt gemaakt. Neem er vijf en vraag het de nachtploeg. Daarna komen de 14 met een andere eindtijd. De totalen, 197 tegen 216, hadden je niet verteld waar je moest kijken."
      },
-     "pictures": [
-      {
-       "id": "perf.data.reconcile.piles",
-       "alt": "Tabel met de vier stapels en wat je bij elke stapel doet: in beide en gelijk, in beide maar verschillend, alleen in A, alleen in B."
-      }
-     ],
      "ask": [
       "r1",
       "c0",
       "c2"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.reconcile.piles",
+      "after": 0
+     }
     },
     {
      "id": "leads",
@@ -3113,7 +3147,11 @@ export default {
      "ask": [
       "r0",
       "c0"
-     ]
+     ],
+     "model": {
+      "id": "perf.data.summary.three",
+      "after": 1
+     }
     },
     {
      "id": "open",
