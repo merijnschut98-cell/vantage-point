@@ -15,7 +15,7 @@ export default {
       under: [L('betalen', 'to pay'), L('prijzen vergelijken', 'compare prices'), L('bewaren', 'to keep')],
     },
     parts: [
-      [L('Betaalmiddel', 'Means of payment'), L('Iedereen neemt het aan, dus je kunt betalen.', 'Everyone accepts it, so it is there to pay.')],
+      [L('Betaalmiddel', 'Means of payment'), L('Iedereen neemt het aan, dus je kunt ermee betalen.', 'Everyone accepts it, so you can use it to pay.')],
       [L('Rekeneenheid', 'Unit of account'), L('Alles staat in euro’s, dus je kunt prijzen vergelijken.', 'Everything is in euros, so you can compare prices.')],
       [L('Spaarmiddel', 'Store of value'), L('Iets om te bewaren. Dat gaat minder goed als prijzen stijgen.', 'Something to keep. That works less well when prices rise.')],
     ],
@@ -31,7 +31,7 @@ export default {
     draw: { bank: L('Bank', 'Bank'), account: L('Rekening', 'Account'), lend: L('leent uit', 'lends'), born: L('nieuw geld', 'new money'), repay: L('aflossen', 'repaying'), gone: L('geld verdwijnt', 'money disappears') },
     parts: [
       [L('Lenen', 'Lending'), L('De bank leent uit en schrijft het bedrag bij: nieuw geld.', 'The bank lends and adds the sum: new money.')],
-      [L('Aflossen', 'Repaying'), L('Wat wordt terugbetaald: dat geld verdwijnt weer.', 'What is paid back: that money disappears again.')],
+      [L('Aflossen', 'Repaying'), L('Wat je terugbetaalt: dat geld verdwijnt weer.', 'Pay it back, and that money disappears again.')],
       [L('Niet onbeperkt', 'Not without limit'), L('Banken moeten buffers aanhouden.', 'Banks must hold buffers.')],
     ],
     work: L('Een bakker leent voor een nieuwe oven. Zijn saldo stijgt, hij betaalt de leverancier, en elke maand aflossing laat weer wat verdwijnen.', 'A baker borrows for a new oven. His balance rises, he pays the supplier, and each monthly repayment removes a bit again.'),
@@ -61,15 +61,15 @@ export default {
       price: L('prijs', 'price'), amount: L('hoeveel', 'quantity'),
       panels: [
         { head: L('Meer vraag', 'More demand'), note: L('meer willen kopen', 'more people want it') },
-        { head: L('Minder aanbod', 'Less supply'), note: L('maken wordt duurder', 'making it gets dearer') },
+        { head: L('Schok in het aanbod', 'Supply shock'), note: L('maken wordt duurder', 'making it gets dearer') },
       ],
     },
     parts: [
-      [L('Meer vraag', 'More demand'), L('Meer willen kopen dan er komt: de prijs stijgt, de hoeveelheid ook.', 'More people want it than comes: the price rises, and so does the quantity.')],
-      [L('Minder aanbod', 'Less supply'), L('Maken wordt duurder: de prijs stijgt en er wordt minder verkocht.', 'Less supply, because making it gets dearer: the price rises and less is sold.')],
+      [L('Meer vraag', 'More demand'), L('Als mensen meer willen kopen dan er is, stijgen prijs en hoeveelheid.', 'If more people want it than there is, price and quantity rise.')],
+      [L('Schok in het aanbod', 'Supply shock'), L('Het maken wordt duurder: de prijs stijgt en er wordt minder verkocht.', 'When making it gets dearer, the price rises and less is sold.')],
       [L('Allebei', 'Both'), L('Hoeveel elk speelde, kan verschillen. In 2022 speelden beide mee.', 'How much each played can differ. In 2022 both played a part.')],
     ],
-    work: L('Na een mislukte druivenoogst wordt wijn duurder: aanbod. Wil iedereen ineens een barbecue op een warme dag, dan is het vraag.', 'After a failed grape harvest wine gets dearer: supply. If everyone suddenly wants a barbecue on a hot day, that is demand.'),
+    work: L('Na een brand in een bandenfabriek worden fietsbanden duurder: aanbod. Wil iedereen op een warme dag ineens een ventilator, dan is het vraag.', 'After a fire at a tyre factory bike tyres get dearer: supply. If everyone suddenly wants a fan on a hot day, that is demand.'),
   },
 
   'world.money.measure.index': {
@@ -106,10 +106,10 @@ export default {
       bottom: L('Prijzen stijgen minder hard', 'Prices rise more slowly'),
     },
     parts: [
-      [L('Lenen en sparen', 'Borrowing and saving'), L('Bij rente omhoog: lenen duurder, sparen loont meer, dus minder gekocht.', 'With the rate up: loans dearer, saving pays more, so less bought.')],
-      [L('Verwachtingen', 'Expectations'), L('Wie een lage verwachting heeft, vraagt en rekent kleinere verhogingen.', 'With a low expectation people ask and charge smaller rises.')],
-      [L('Wisselkoers', 'Exchange rate'), L('Een euro vaak sterker maakt invoer goedkoper.', 'With the euro often stronger, imports cheaper.')],
-      [L('Gevolg', 'Result'), L('Prijzen stijgen minder hard, maar traag en onzeker.', 'Prices rise more slowly, but slowly and uncertainly.')],
+      [L('Lenen en sparen', 'Borrowing and saving'), L('Bij een hogere rente is lenen duurder en loont sparen meer. Er wordt minder gekocht.', 'Rate up: that makes loans dearer and saving pays more, so there is less bought.')],
+      [L('Verwachtingen', 'Expectations'), L('Bij een lage verwachting van de inflatie zijn kleinere verhogingen van loon en prijs genoeg.', 'With a low expectation of inflation, smaller rises in pay and prices are enough.')],
+      [L('Wisselkoers', 'Exchange rate'), L('De rente maakt de euro vaak sterker, en dat maakt invoer goedkoper.', 'A higher rate leaves the euro often stronger, and that makes imports cheaper.')],
+      [L('Gevolg', 'Result'), L('Prijzen stijgen minder hard, al duurt dat lang en is het niet zeker.', 'Prices rise more slowly, though it takes long and is not certain.')],
     ],
     work: L('Een gezin stelt een verbouwing uit omdat lenen duurder is. De aannemer krijgt minder werk en durft zijn uurtarief niet te verhogen.', 'A family puts off a rebuild because borrowing is dearer. The builder gets less work and dares not raise his hourly rate.'),
   },
@@ -122,7 +122,7 @@ export default {
     alt: L('Ring van vier: hogere prijzen, hogere looneis, hogere lonen, hogere kosten, en weer hogere prijzen.', 'Ring of four: higher prices, higher wage demand, higher wages, higher costs, and again higher prices.'),
     draw: { steps: [L('Hogere prijzen', 'Higher prices'), L('Hogere looneis', 'Higher wage demand'), L('Hoger loon', 'Higher wages'), L('Hogere kosten', 'Higher costs')] },
     parts: [
-      [L('Tweederonde-effect', 'Second-round effect'), L('Hogere prijzen leiden tot een hogere looneis, die weer tot hogere prijzen.', 'Higher prices lead to a higher wage demand, and that again to higher prices.')],
+      [L('Doorwerken', 'Knock-on'), L('Hogere prijzen leiden tot een hogere looneis, die weer tot hogere prijzen.', 'Higher prices lead to a higher wage demand, and that again to higher prices.')],
       [L('Onderweg', 'On the way'), L('Hoger loon betekent voor bedrijven hogere kosten.', 'Higher wages mean higher costs for firms.')],
       [L('Niet vanzelf', 'Not automatic'), L('Pas als het rond blijft gaan is het een spiraal, en niet in elke periode.', 'Only if it keeps going round is it a spiral, and not in every period.')],
     ],
@@ -141,7 +141,7 @@ export default {
       marks: [{ x: 47.3, y: 45.5, tick: '14', value: '2×' }, { x: 94.7, y: 90.9, tick: '28', value: '4×' }],
     },
     parts: [
-      [L('Sneeuwbal', 'Snowball'), L('Rente over rente: elk jaar komt er meer bij dan het jaar ervoor.', 'Interest on interest: each year adds more than the year before.')],
+      [L('Sneeuwbal', 'Snowball'), L('Je krijgt rente over je inleg en ook over de rente die al is bijgeschreven.', 'You get interest on your money and also on the interest already added.')],
       [L('Vuistregel 72', 'Rule of 72'), L('Deel 72 door het rentepercentage: ongeveer het aantal jaren tot het dubbele.', 'Divide 72 by the rate: roughly the years until it doubles.')],
       [L('Bij schuld', 'With debt'), L('Los je niets af, dan werkt dezelfde bal tegen je.', 'If you repay nothing, the same ball works against you.')],
     ],
@@ -159,7 +159,7 @@ export default {
       [L('Lineair', 'Linear'), L('Elk jaar evenveel aflossen. De rente daalt mee met de schuld.', 'The same repayment each year. Interest falls with the debt.')],
       [L('De tekening', 'The drawing'), L('€100.000, 5 procent, 20 jaar, per jaar gerekend.', '€100,000, 5 percent, 20 years, counted per year.')],
     ],
-    work: L('Een stel dat nu weinig verdient maar verwacht meer te gaan verdienen, kan liever een vast maandbedrag willen dan een hoge start.', 'A couple earning little now but expecting more later may prefer a fixed monthly sum over a high start.'),
+    work: L('Een gezin wil precies weten wat er elk jaar van de rekening gaat. Met een vaste rente past de annuïteit daarbij.', 'A family wants to know exactly what leaves the account each year. With a fixed rate the annuity suits that.'),
   },
 
   'world.money.budget.gap': {
@@ -169,8 +169,8 @@ export default {
     alt: L('Een bad: uit de kraan komt het tekort van dit jaar, het water in het bad is de schuld, een overschot laat water weglopen.', 'A bath: the tap pours this year’s deficit, the water in the bath is the debt, a surplus lets water drain.'),
     draw: { tap: L('Tekort: €18,9 miljard', 'Deficit: €18.9 billion'), level: L('Schuld: €524 miljard', 'Debt: €524 billion'), drain: L('overschot: water loopt weg', 'surplus: water drains') },
     parts: [
-      [L('Tekort', 'Deficit'), L('Tekort: €18,9 miljard. Wat in 2025 meer uitging dan binnenkwam.', 'Deficit: €18.9 billion. What went out more than came in during 2025.')],
-      [L('Schuld', 'Debt'), L('Schuld: €524 miljard. Alles wat er nog openstaat, eind 2025.', 'Debt: €524 billion. Everything still owed, at the end of 2025.')],
+      [L('De kraan', 'The tap'), L('Tekort: €18,9 miljard. Zoveel ging er in 2025 meer uit dan er binnenkwam.', 'Deficit: €18.9 billion. That much more went out than came in during 2025.')],
+      [L('Het water', 'The water'), L('Schuld: €524 miljard. Dat stond er eind 2025 in totaal nog open.', 'Debt: €524 billion. That was the total still owed at the end of 2025.')],
       [L('Overschot', 'Surplus'), L('Bij een overschot: water loopt weg en het bad zakt.', 'With a surplus: water drains and the bath drops.')],
     ],
     work: L('Een vereniging die elk jaar €500 tekortkomt en dat leent, heeft na vier jaar €2.000 schuld, ook al is elk tekort klein.', 'A club that is €500 short every year and borrows it owes €2,000 after four years, though each shortfall is small.'),
@@ -185,8 +185,8 @@ export default {
     draw: { face: 100, coupon: 2, years: 5, paid: L('inleg', 'paid in'), back: L('terug', 'back'), year: L('jaren', 'years'), coupons: L('coupon: elk jaar', 'coupon: every year') },
     parts: [
       [L('Inleg', 'Money paid in'), L('Je leent de staat een bedrag.', 'You lend the state a sum.')],
-      [L('Coupon', 'Coupon'), L('De rente die je krijgt. Coupon: elk jaar.', 'The interest you receive. Coupon: every year.')],
-      [L('Looptijd', 'Term'), L('Na de looptijd in jaren krijg je je inleg terug.', 'At the end of the term in years you get your money back.')],
+      [L('Coupon', 'Coupon'), L('Dit krijg je als coupon: elk jaar een vaste rente.', 'This is what you get as coupon: every year a fixed rate of interest.')],
+      [L('Looptijd', 'Term'), L('Na een afgesproken aantal jaren krijg je je inleg terug.', 'After an agreed number of years you get your money back.')],
     ],
     work: L('Een belegger leent voor drie jaar €1.000 tegen een coupon van 3 procent: drie keer €30, en daarna zijn €1.000.', 'An investor lends €1,000 for three years at a 3 percent coupon: €30 three times, and then his €1,000.'),
   },
@@ -208,12 +208,12 @@ export default {
   'world.money.bonds.panic': {
     shape: 'loop',
     by: L('Zelfvervullende twijfel, beschreven door Paul De Grauwe, 2011', 'Self-fulfilling doubt, described by Paul De Grauwe, 2011'),
-    source: 'https://www.ceps.eu/ceps-publications/governance-fragile-eurozone/',
+    source: 'https://cdn.ceps.eu/wp-content/uploads/2011/05/WD%20346%20De%20Grauwe%20on%20Eurozone%20Governance.pdf',
     name: L('Paniek die zichzelf voedt', 'Panic that feeds itself'),
     alt: L('Ring van vier: twijfel, verkopen, rente omhoog, schuld duurder, en weer meer twijfel.', 'Ring of four: doubt, selling, rate up, debt dearer, and more doubt again.'),
     draw: { steps: [L('Twijfel', 'Doubt'), L('Verkopen', 'Sell-off'), L('Rente omhoog', 'Rate up'), L('Schuld duurder', 'Debt dearer')] },
     parts: [
-      [L('Zonder nieuwe feiten', 'Without new facts'), L('Twijfel alleen is genoeg: beleggers gaan verkopen, de rente omhoog.', 'Doubt alone is enough: investors start a sell-off, the rate up.')],
+      [L('Zonder nieuwe feiten', 'Without new facts'), L('Twijfel alleen kan genoeg zijn om verkopen te starten, met de rente omhoog als gevolg.', 'Doubt alone can be enough to start a sell-off, with the rate up as a result.')],
       [L('Zelfvervullend', 'Self-fulfilling'), L('Door hogere rente is de schuld duurder en wordt de twijfel een beetje waar.', 'A higher rate makes the debt dearer, and the doubt partly comes true.')],
       [L('Niet het hele verhaal', 'Not the whole story'), L('Ook de cijfers van een land tellen mee.', 'A country’s own figures count too.')],
     ],
@@ -223,7 +223,7 @@ export default {
   'world.money.bonds.rules': {
     shape: 'ceilings',
     by: L('Grenzen uit het Verdrag van Maastricht en het Stabiliteitspact', 'Limits from the Maastricht Treaty and the Stability Pact'),
-    source: 'https://en.wikipedia.org/wiki/Stability_and_Growth_Pact',
+    source: 'https://www.europarl.europa.eu/factsheets/en/sheet/89/the-eu-framework-for-fiscal-policies',
     name: L('De 3 en de 60 procent', 'The 3 and the 60 percent'),
     alt: L('Twee balken met een streep als grens: het tekort van Nederland 1,6 procent onder 3, de schuld 44,7 onder 60.', 'Two bars with a limit line: the Dutch deficit of 1.6 percent under 3, debt of 44.7 under 60.'),
     draw: {
@@ -245,7 +245,7 @@ export default {
 
   'world.money.burden.growth': {
     shape: 'ratepaths',
-    by: L('Rente tegenover groei, al bij Evsey Domar, 1944', 'Interest against growth, already in Evsey Domar, 1944'),
+    by: L('Groei maakt een schuld lichter: een idee van Evsey Domar uit de jaren veertig', 'Growth makes a debt lighter: an idea Evsey Domar put forward in the 1940s'),
     source: 'https://en.wikipedia.org/wiki/Evsey_Domar',
     name: L('Rente tegen groei', 'Interest against growth'),
     alt: L('Twee schetsen van de schuldquote. Groei hoger dan rente: de lijn daalt. Rente hoger dan groei: de lijn stijgt.', 'Two sketches of the debt ratio. Growth above the rate: the line falls. Rate above growth: the line rises.'),
@@ -273,8 +273,8 @@ export default {
     },
     parts: [
       [L('Toegevoegde waarde', 'Added value'), L('Verkoop min wat je van een ander kocht, bij boer, molenaar en bakker.', 'Sales minus what you bought from someone else, at the farmer, miller and baker.')],
-      [L('Niet dubbel tellen', 'No double counting'), L('Alle verkopen optellen telt graan en meel dubbel. Samen in het bbp telt één keer.', 'Adding all sales counts grain and flour twice. Together in GDP counts once.')],
-      [L('Van wie het is', 'Whose it is'), L('Elke toegevoegde euro wordt iemands loon, belasting of winst.', 'Every added euro becomes someone’s wage, tax or profit.')],
+      [L('Niet dubbel tellen', 'No double counting'), L('Alle verkopen optellen telt graan en meel dubbel. Samen in het bbp komt elk stuk één keer.', 'Adding all sales counts grain and flour twice. Together in GDP each piece counts once.')],
+      [L('Ieder zijn stuk', 'Each its own piece'), L('Wat de molenaar toevoegde, telt bij de molenaar en niet nog eens bij de bakker.', 'What the miller added counts for the miller and not again for the baker.')],
     ],
     work: L('Een fietsenmaker koopt voor €30 onderdelen en rekent €90 voor de reparatie. Zijn bijdrage aan het bbp is €60.', 'A bike repairer buys €30 of parts and charges €90 for the repair. His share of GDP is €60.'),
   },
@@ -322,11 +322,11 @@ export default {
       force: L('Beroeps­bevolking', 'Labour force'), note: L('samen', 'together'),
     },
     parts: [
-      [L('Werkend', 'Working'), L('Ja op 1 uur betaald werk? Al vanaf één uur per week.', 'Yes to 1 hour of paid work? From one hour a week.')],
-      [L('Werkloos', 'Unemployed'), L('Nee, maar gezocht, kan beginnen? Dan werkloos.', 'No, but looked, can start? Then unemployed.')],
+      [L('Werkend', 'Working'), L('Eerste vraag: 1 uur betaald werk? Zo ja, dan werk je. Eén uur per week is genoeg.', 'First question: 1 hour of paid work? If yes, you are working. One hour a week is enough.')],
+      [L('Werkloos', 'Unemployed'), L('Is het antwoord nee, dan volgt: gezocht, kan beginnen? Zo ja: werkloos.', 'If the answer is no, then: looked, can start? If yes: unemployed.')],
       [L('Beroeps­bevolking', 'Labour force'), L('Werkenden en werklozen samen. De rest telt niet als werkloos.', 'Working and unemployed together. The rest are not unemployed.')],
     ],
-    work: L('Een man die stopt met zoeken en thuis voor de tuin zorgt, verdwijnt uit de telling: de werkloosheid daalt zonder nieuwe baan.', 'A man who stops looking and tends his garden drops out of the count: unemployment falls without a new job.'),
+    work: L('Een student zoekt een baan, maar kan pas over een half jaar beginnen, na haar examens. Zij telt nog niet als werkloos.', 'A student is looking for a job but can only start in six months, after her exams. She does not count as unemployed yet.'),
   },
 
   'world.money.cycle.growth': {
@@ -350,13 +350,13 @@ export default {
     name: L('Het Baumol-effect', 'The Baumol effect'),
     alt: L('Twee grafieken. In de fabriek stijgen loon en productie per uur. Bij de kapper stijgt alleen het loon, dus de knipbeurt wordt duurder.', 'Two graphs. In the factory pay and output per hour both rise. For the barber only pay rises, so the haircut gets dearer.'),
     draw: {
-      wage: L('loon', 'pay'), made: L('per uur gemaakt', 'output per hour'), note: L('dus knippen duurder', 'so haircuts get dearer'),
+      wage: L('loon', 'pay'), made: L('per uur gemaakt', 'output per hour'), note: L('dus wordt knippen duurder', 'so haircuts get dearer'),
       panels: [{ head: L('Fabriek', 'Factory') }, { head: L('Kapper', 'Barber') }],
     },
     parts: [
       [L('Fabriek', 'Factory'), L('Per uur gemaakt stijgt, dus het loon kan mee.', 'Output per hour rises, so pay can follow.')],
       [L('Kapper', 'Barber'), L('Er komt per uur niet meer af, toch moet het loon mee, anders vertrekt men.', 'Output per hour stays, yet pay must follow or people leave.')],
-      [L('Gevolg', 'Result'), L('Dus knippen duurder, net als zorg en concerten.', 'So haircuts get dearer, like care and concerts.')],
+      [L('Gevolg', 'Result'), L('Dus wordt knippen duurder, net als een concert.', 'So haircuts get dearer, like concerts.')],
       [L('Betwist', 'Disputed'), L('Hoeveel dit verklaart in zorg en onderwijs, is niet zeker.', 'How much this explains in care and schools is not certain.')],
     ],
     work: L('Een pianoles duurt nog steeds een uur, maar kost veel meer dan vroeger: de docent kon ook elders gaan werken.', 'A piano lesson still takes an hour but costs much more than it used to: the teacher could have worked elsewhere.'),
@@ -390,10 +390,10 @@ export default {
     draw: {
       note: L('samengesteld', 'composite'), top: L('Eén cijfer', 'One number'),
       points: [L('Leven', 'Life'), L('Onderwijs', 'Education'), L('Inkomen', 'Income')],
-      under: [L('hoe oud', 'life expectancy'), L('schooljaren', 'school years'), L('wat je hebt', 'what you earn')],
+      under: [L('hoe oud', 'how long you live'), L('schooljaren', 'school years'), L('wat je hebt', 'what you earn')],
     },
     parts: [
-      [L('Drie delen', 'Three parts'), L('Levensverwachting (hoe oud), onderwijs (schooljaren) en inkomen (wat je hebt).', 'Life expectancy, education (school years) and income (what you earn).')],
+      [L('Drie delen', 'Three parts'), L('Levensverwachting (hoe oud), onderwijs (schooljaren) en inkomen (wat je hebt).', 'Life expectancy (how long you live), education (school years) and income (what you earn).')],
       [L('Eén cijfer', 'One number'), L('Trekt aandacht en vergelijkt snel, maar de weging is een keuze.', 'Draws attention and compares quickly, but the weighting is a choice.')],
       [L('Dashboard', 'Dashboard'), L('De onderdelen apart: je ziet wat beter en slechter gaat.', 'The parts apart: you see what gets better and worse.')],
     ],
@@ -421,18 +421,18 @@ export default {
   'world.money.swap.near': {
     shape: 'gravity',
     by: L('Zwaartekrachtmodel: Jan Tinbergen, 1962', 'Gravity model: Jan Tinbergen, 1962'),
-    // The 1954 first version (Isard) is on this page; Tinbergen's 1962 form is the lesson's.
-    source: 'https://en.wikipedia.org/wiki/Gravity_model_of_trade',
+    // This abstract credits Tinbergen, 1962; Isard's 1954 version is on en.wikipedia.org/wiki/Gravity_model_of_trade.
+    source: 'https://www.aeaweb.org/articles?id=10.1257/jep.32.2.209',
     name: L('Zwaartekrachtmodel', 'Gravity model'),
     alt: L('Nederland met drie partners als cirkels. Groot en dichtbij heeft de dikste lijn, klein of ver een dunne.', 'The Netherlands with three partners as circles. Big and close has the thickest line, small or far a thin one.'),
     draw: { home: L('NL', 'NL'), big: L('Groot', 'Big'), small: L('Klein', 'Small'), near: L('dichtbij', 'close'), far: L('ver weg', 'far away'), note: L('dikker lijntje, meer handel', 'thicker line, more trade') },
     parts: [
-      [L('Grootte', 'Size'), L('Groot met groot: veel handel. De dikte van het lijntje: dikker lijntje, meer handel.', 'Big with big: much trade. A thicker line, more trade.')],
+      [L('Grootte', 'Size'), L('Groot met groot geeft veel handel. Op de tekening: dikker lijntje, meer handel.', 'Big with big gives much trade. In the drawing: thicker line, more trade.')],
       [L('Afstand', 'Distance'), L('Dichtbij meer, ver weg minder.', 'More when close, less when far away.')],
-      [L('NL', 'NL'), L('Duitsland is voor Nederland groot en dichtbij.', 'For NL (the Netherlands), Germany is big and close.')],
+      [L('NL', 'NL'), L('NL is Nederland. Duitsland is daarvoor groot en dichtbij.', 'NL is the Netherlands. For it, Germany is big and close.')],
       [L('Eerder', 'Earlier'), L('Walter Isard beschreef in 1954 al een vergelijkbaar model.', 'Walter Isard described a similar model already in 1954.')],
     ],
-    work: L('Voor een Groningse bakker ligt een grote markt over de grens voor de hand, een even grote aan de andere kant van de wereld veel minder.', 'For a Groningen baker, a big market across the border is the obvious one; an equally big one far across the world much less.'),
+    work: L('Tussen twee grote steden op een uur rijden gaan veel meer vrachtwagens dan tussen twee dorpen aan weerskanten van een groot land.', 'Far more lorries run between two big cities an hour apart than between two villages at opposite ends of a large country.'),
   },
 
   'world.money.tariffs.duty': {
@@ -460,12 +460,12 @@ export default {
     name: L('Twee soorten muren', 'Two kinds of wall'),
     alt: L('Boven drie landen met elk een eigen muur naar buiten: vrijhandelszone. Onder één muur om alle drie: douane-unie.', 'Above, three countries each with their own outer wall: free trade area. Below, one wall around all three: customs union.'),
     draw: { panels: [
-      { head: L('Vrijhandelszone', 'Free trade area'), note: L('ieder een eigen tarief', 'each sets its own tariff') },
-      { head: L('Douane-unie', 'Customs union'), note: L('één tarief aan de buitengrens', 'one tariff at the outer border') },
+      { head: L('Vrijhandelszone', 'Free trade area'), note: L('elk een eigen muur', 'each its own wall') },
+      { head: L('Douane-unie', 'Customs union'), note: L('één muur samen', 'one shared wall') },
     ] },
     parts: [
-      [L('Vrijhandelszone', 'Free trade area'), L('Onderling niets heffen, maar ieder een eigen tarief voor de rest.', 'Nothing charged among members, but each sets its own tariff for the rest.')],
-      [L('Douane-unie', 'Customs union'), L('Onderling niets heffen en samen één tarief aan de buitengrens.', 'Nothing charged among members and one tariff at the outer border.')],
+      [L('Vrijhandelszone', 'Free trade area'), L('Binnen de groep niets heffen, maar elk een eigen muur: een eigen buitentarief.', 'No charges inside the group, but each its own wall: its own outside tariff.')],
+      [L('Douane-unie', 'Customs union'), L('Binnen de groep niets heffen, en naar buiten één muur samen.', 'No charges inside the group, and toward the outside one shared wall.')],
       [L('Controle', 'Checks'), L('Met eigen muren moet je nagaan waar iets echt vandaan komt.', 'With separate walls you must check where something really comes from.')],
     ],
     work: L('In een zone zou een Koreaanse fiets via het land met de laagste heffing kunnen binnenkomen. Daarom die herkomstcontrole.', 'In a zone a Korean bike could enter through the country with the lowest charge. Hence the origin checks.'),
@@ -497,15 +497,15 @@ export default {
     name: L('Drie verzekeringen', 'Three kinds of insurance'),
     alt: L('Een schok opvangen met voorraad, een tweede leverancier of dichterbij kopen.', 'Cushion a shock with stock, a second supplier or buying closer to home.'),
     draw: {
-      note: L('een schok opvangen', 'cushion a shock'), top: L('Premie', 'Premium'),
+      note: L('drie verzekeringen', 'three kinds of insurance'), top: L('Schok opvangen', 'Cushion a shock'),
       points: [L('Voorraad', 'Stock'), L('Tweede leverancier', 'Second supplier'), L('Dichterbij', 'Closer')],
       under: [L('meer op de plank', 'more on the shelf'), L('nog een adres', 'another source'), L('kortere weg', 'shorter route')],
     },
     parts: [
-      [L('Voorraad', 'Stock'), L('Meer op de plank om een schok opvangen te kunnen.', 'More on the shelf to cushion a shock.')],
+      [L('Voorraad', 'Stock'), L('Meer op de plank: daarmee kun je een schok opvangen.', 'More on the shelf helps to cushion a shock.')],
       [L('Tweede leverancier', 'Second supplier'), L('Nog een adres naast het eerste.', 'Another source next to the first.')],
-      [L('Dichterbij', 'Closer'), L('Kortere weg: reshoring (eigen land), nearshoring (nabij) of friendshoring (bondgenoten).', 'Shorter route: reshoring (home), nearshoring (nearby) or friendshoring (allies).')],
-      [L('Premie', 'Premium'), L('Elk middel kost nu geld om later minder schade te hebben.', 'Each costs money now to suffer less later.')],
+      [L('Dichterbij', 'Closer'), L('Kortere weg: kopen in eigen land, dichtbij of bij bondgenoten.', 'Shorter route: buy at home, nearby or from allies.')],
+      [L('Premie', 'Premium'), L('Dit zijn drie verzekeringen: elk kost nu geld, voor minder schade later.', 'These are three kinds of insurance: each costs money now, for less damage later.')],
     ],
     work: L('Een apotheker legt extra verband op voorraad, zoekt een tweede groothandel en kijkt of een Europese maker het kan leveren.', 'A pharmacist keeps extra bandages, looks for a second wholesaler and checks whether a European maker can supply.'),
   },
@@ -532,14 +532,14 @@ export default {
   'world.money.geo.chokepoint': {
     shape: 'hubnet',
     by: L('Gewapende onderlinge afhankelijkheid: Henry Farrell en Abraham Newman, 2019', 'Weaponised interdependence: Henry Farrell and Abraham Newman, 2019'),
-    source: 'https://en.wikipedia.org/wiki/Weaponized_interdependence',
+    source: 'https://cyberlaw.stanford.edu/publications/weaponized-interdependence-how-global-economic-networks-shape-state-coercion/',
     name: L('De smalle doorgang', 'The chokepoint'),
     alt: L('Een netwerk met één groot knooppunt in het midden. Een lijn is doorgestreept: wie het knooppunt beheert, kan anderen afsluiten.', 'A network with one big hub in the middle. One line is crossed out: whoever controls the hub can cut others off.'),
     draw: { hub: L('Knooppunt', 'Hub'), cut: L('toegang dicht', 'access closed'), note: L('veel wegen lopen door het midden', 'many routes run through the middle') },
     parts: [
       [L('Knooppunt', 'Hub'), L('Veel wegen lopen door het midden: een schakel met veel meer verbindingen.', 'Many routes run through the middle: a link with far more connections.')],
-      [L('Toegang dicht', 'Access closed'), L('Wie het beheerst, kan anderen de toegang ontzeggen: toegang dicht.', 'Whoever controls it can shut others out: access closed.')],
-      [L('Meekijken', 'Watching'), L('Hij kan ook zien wie wat doorstuurt.', 'They can also see who sends what.')],
+      [L('Toegang dicht', 'Access closed'), L('Wie het knooppunt beheert, kan anderen afsluiten: voor hen is de toegang dicht.', 'Whoever controls the hub can cut others off: for them, access closed.')],
+      [L('Meekijken', 'Watching'), L('Wie in het midden zit, kan ook zien wie wat doorstuurt.', 'Whoever sits in the middle can also see who sends what.')],
     ],
     work: L('Eén betaalnetwerk verbindt bijna alle banken. Wie een bank ervan afsluit, raakt haar klanten zonder een schot te lossen.', 'One payment network links nearly all banks. Cutting a bank off hits its customers without a shot fired.'),
   },
@@ -554,9 +554,9 @@ export default {
       panels: [{ head: L('De-risking', 'De-risking'), note: L('band blijft, risico omlaag', 'tie stays, risk down') }, { head: L('Ontkoppeling', 'Decoupling'), note: L('band doorgeknipt', 'tie cut') }],
     },
     parts: [
-      [L('De-risking', 'De-risking'), L('De band blijft, risico omlaag: minder leunen op één land.', 'The tie stays, risk down: lean less on one country.')],
-      [L('Ontkoppeling', 'Decoupling'), L('De band doorgeknipt: geen handel meer met dat land.', 'The tie cut: no more trade with that country.')],
-      [L('EU-doel 2030', 'EU goal 2030'), L('Hooguit 65 procent van elke strategische grondstof uit één land buiten de EU.', 'At most 65 percent of each strategic raw material from one non-EU country.')],
+      [L('De-risking', 'De-risking'), L('Hier geldt: band blijft, risico omlaag. Je leunt minder op één land.', 'Here the tie stays, risk down: you lean less on one country.')],
+      [L('Ontkoppeling', 'Decoupling'), L('Hier is de band doorgeknipt: er is geen handel meer met dat land.', 'With the tie cut, there is no more trade with that country.')],
+      [L('EU-doel 2030', 'EU goal 2030'), L('Hooguit 65 procent van het EU-verbruik van een strategische grondstof uit één land buiten de EU.', 'At most 65 percent of EU use of a strategic raw material from one non-EU country.')],
     ],
     work: L('Een land verbiedt zijn bedrijven nog iets bij een leverancier te kopen, voordat er een ander is. Dat is doorknippen.', 'A country bans its firms from buying from a supplier before there is another one. That is cutting the tie.'),
   },
