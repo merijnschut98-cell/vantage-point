@@ -420,11 +420,11 @@ export default {
         },
         {
           kind: 'best',
-          q: 'A coalition agreement promises a subsidy for efficient furnaces, with no rules yet. With many subsidies you must apply before you order. Your client’s furnace still works. A new one pays off without a subsidy; the quote lasts three months. What is the best advice?',
+          q: 'A coalition agreement promises a subsidy for efficient furnaces, with no rules yet. Often you must apply before you order. Your client’s furnace still works. A new one pays off without a subsidy; the quote lasts three months. What is the best advice?',
           hint: 'What can you still choose later, and what not?',
-          options: ['Order now, and already count the subsidy in what the furnace brings in', 'Order now, because the new furnace pays for itself without a subsidy too', 'Wait with ordering until the rules exist, even if the quote expires first', 'Do not order yet, and decide just before the quote expires, with or without rules'],
-          answer: 'Do not order yet, and decide just before the quote expires, with or without rules',
-          close: 'Order now, because the new furnace pays for itself without a subsidy too',
+          options: ['Order now, and already count on the subsidy', 'Order now, because it pays off without a subsidy too', 'Wait for the rules, even if the quote expires', 'Decide just before the quote expires, with or without rules'],
+          answer: 'Decide just before the quote expires, with or without rules',
+          close: 'Order now, because it pays off without a subsidy too',
           why: 'Waiting costs little here: the quote stays valid and the old furnace works. Ordering now rules out the subsidy under many schemes. If there are still no rules near the end, you decide then. Ordering now is better if the old furnace must be replaced soon.',
         },
         {
@@ -3453,8 +3453,8 @@ export default {
           pairs: [
             ['We were attacked and had provoked nobody', 'The government of Ukraine'],
             ['NATO advanced to our border, and we are protecting the Donbas', 'The government of Russia'],
-            ['Russia started the war, but mainly America caused the crisis', 'John Mearsheimer, American political scientist'],
-            ['It is an old-fashioned war, by leaders who feel they are heirs of an empire', 'Serhii Plokhy, historian at Harvard'],
+            ['Russia started it, but mainly America caused the crisis', 'John Mearsheimer, political scientist'],
+            ['Russian leaders see themselves as heirs of an empire', 'Serhii Plokhy, historian'],
           ],
           why: 'Look for “we” and “our”: that is a government speaking. It is not only Ukraine that calls Russia the attacker: 141 UN countries called the invasion aggression, and NATO called it unprovoked. With each explanation, say who it comes from.',
         },

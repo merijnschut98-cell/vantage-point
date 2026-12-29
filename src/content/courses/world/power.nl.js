@@ -421,11 +421,11 @@ export default {
         },
         {
           kind: 'best',
-          q: 'Een nieuw regeerakkoord belooft subsidie voor zuinige ovens, nog zonder regels. Bij veel subsidies moet je aanvragen vóór je bestelt. De oven van je klant werkt nog. Een nieuwe verdient zich ook zonder subsidie terug; de offerte geldt drie maanden. Wat is het beste advies?',
+          q: 'Een nieuw regeerakkoord belooft subsidie voor zuinige ovens, nog zonder regels. Vaak moet je die aanvragen vóór je bestelt. De oven van je klant werkt nog. Een nieuwe verdient zich ook zonder subsidie terug; de offerte geldt drie maanden. Wat is het beste advies?',
           hint: 'Wat kun je later nog kiezen, en wat niet meer?',
-          options: ['Nu bestellen, en de subsidie alvast meerekenen bij wat de oven oplevert', 'Nu bestellen, omdat de nieuwe oven zich ook zonder subsidie terugverdient', 'Wachten met bestellen tot de regels er zijn, ook als de offerte dan verloopt', 'Nog niet bestellen, en vlak voor de offerte afloopt beslissen, met of zonder regels'],
-          answer: 'Nog niet bestellen, en vlak voor de offerte afloopt beslissen, met of zonder regels',
-          close: 'Nu bestellen, omdat de nieuwe oven zich ook zonder subsidie terugverdient',
+          options: ['Nu bestellen, en de subsidie alvast meerekenen', 'Nu bestellen, omdat het ook zonder subsidie uit kan', 'Wachten op de regels, ook als de offerte verloopt', 'Beslissen vlak voor de offerte afloopt, met of zonder regels'],
+          answer: 'Beslissen vlak voor de offerte afloopt, met of zonder regels',
+          close: 'Nu bestellen, omdat het ook zonder subsidie uit kan',
           why: 'Wachten kost hier weinig: de offerte blijft geldig en de oude oven werkt. Wie nu bestelt, sluit bij veel regelingen de subsidie uit. Zijn er tegen het einde nog geen regels, dan beslis je alsnog. Nu bestellen is beter als de oude oven snel vervangen moet worden.',
         },
         {
@@ -3456,8 +3456,8 @@ export default {
           pairs: [
             ['Wij werden aangevallen en hebben niemand uitgelokt', 'De regering van Oekraïne'],
             ['De NAVO rukte op naar onze grens, en wij beschermen de Donbas', 'De regering van Rusland'],
-            ['Rusland begon de oorlog, maar vooral Amerika veroorzaakte de crisis', 'John Mearsheimer, Amerikaanse politicoloog'],
-            ['Het is een ouderwetse oorlog, van leiders die zich erfgenamen van een rijk voelen', 'Serhii Plokhy, historicus aan Harvard'],
+            ['Rusland begon, maar vooral Amerika veroorzaakte de crisis', 'John Mearsheimer, politicoloog'],
+            ['Russische leiders voelen zich erfgenamen van een rijk', 'Serhii Plokhy, historicus'],
           ],
           why: 'Let op “wij” en “onze”: daar spreekt een regering. Dat Rusland de aanvaller is, zegt niet alleen Oekraïne: 141 VN-landen noemden de inval agressie, en de NAVO noemde hem niet uitgelokt. Zeg bij elke verklaring van wie ze komt.',
         },
