@@ -743,6 +743,7 @@ export default {
         {
           id: 'empire',
           title: 'Colony and empire',
+          model: { id: 'world.history.colony.empire', after: 0 },
           teach: [
             'A colony is an area that another country, or a company from that country, governs from far away. The people who live there do not decide for themselves. An empire is a state with all the areas it controls. Around 1914 the Dutch East Indies was a colony of the Netherlands, and India of Britain.\n\nA trading post is something else: you may buy and sell there, but the ruler of the country decides.',
           ],
@@ -986,6 +987,7 @@ export default {
         {
           id: 'wave',
           title: 'A wave of new states',
+          model: { id: 'world.history.ending.wave', after: 0 },
           teach: [
             'Indonesia was not alone. In 1947 India and Pakistan became independent from Britain. In 1960, 17 countries joined the UN in a single year, most of them from Africa, such as Nigeria and Senegal.\n\nSo those states are young. The peoples, languages and cities in those countries are often much older.',
           ],
@@ -1138,6 +1140,7 @@ export default {
         {
           id: 'date',
           title: 'When did Indonesia begin?',
+          model: { id: 'world.history.reckoning.date', after: 0 },
           teach: [
             'Indonesia celebrates its independence on 17 August 1945. For a long time the Netherlands kept to 27 December 1949, the day of the transfer. In June 2023 the prime minister said that the Netherlands recognises 17 August “fully and without reservation”.\n\nLegally nothing changed, his spokesperson said: contracts from 1945-1949 remain valid.',
             'The Indonesian historian Bonnie Triyana says: I am glad about it, but without legal consequences it is not really different from earlier Dutch statements.\n\nThe RMS, a Moluccan government in exile, says: this is an attack on our right to exist. It proclaimed a state of its own in 1950 and relies on the transfer of 1949.',
@@ -1301,6 +1304,7 @@ export default {
         {
           id: 'sentence',
           title: 'Three questions',
+          model: { id: 'world.history.legacy.sentence', after: 'example' },
           teach: [
             '“That country is poor because of colonisation.” “That country is rich because of good rules.” You can test sentences like these with three questions.\n\nDoes it hold elsewhere too? What else could explain it? And who wrote down what we know about it?',
           ],
@@ -1358,6 +1362,7 @@ export default {
         {
           id: 'doubt',
           title: 'Doubt and reply',
+          model: { id: 'world.history.legacy.doubt', after: 1 },
           teach: [
             'The Nobel jury, too, wrote: that good rules and prosperity go together does not yet mean that one causes the other. So the researchers used old death rates of settlers as extra evidence.\n\nEconomist David Albouy says: those figures are too weak. Of the 64 countries, 36 were given another country’s figure. Correct the data and the link is no longer firm.',
             'The researchers say: our result stands. It even gets stronger if you tone down the most extreme figures. And leaving out almost 60 percent of the data is an arbitrary choice.\n\nThat is how it often goes: a prize is not the end point, and neither is a criticism.',

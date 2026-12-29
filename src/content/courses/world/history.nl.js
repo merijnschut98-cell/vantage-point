@@ -746,6 +746,7 @@ export default {
         {
           id: 'empire',
           title: 'Kolonie en rijk',
+          model: { id: 'world.history.colony.empire', after: 0 },
           teach: [
             'Een kolonie is een gebied dat door een ander land, of door een bedrijf uit dat land, van ver weg wordt bestuurd. De mensen die er wonen, beslissen niet zelf. Een rijk is een staat met alle gebieden die hij beheerst. Rond 1914 was Nederlands-Indië een kolonie van Nederland en India van Groot-Brittannië.\n\nEen handelspost is iets anders: je mag er kopen en verkopen, maar de vorst van het land beslist.',
           ],
@@ -989,6 +990,7 @@ export default {
         {
           id: 'wave',
           title: 'Een golf van nieuwe staten',
+          model: { id: 'world.history.ending.wave', after: 0 },
           teach: [
             'Indonesië stond niet alleen. In 1947 werden India en Pakistan onafhankelijk van Groot-Brittannië. In 1960 kwamen er in één jaar 17 landen bij de VN, de meeste uit Afrika, zoals Nigeria en Senegal.\n\nDie staten zijn dus jong. De volken, talen en steden in die landen zijn vaak veel ouder.',
           ],
@@ -1141,6 +1143,7 @@ export default {
         {
           id: 'date',
           title: 'Wanneer begon Indonesië?',
+          model: { id: 'world.history.reckoning.date', after: 0 },
           teach: [
             'Indonesië viert zijn onafhankelijkheid op 17 augustus 1945. Nederland hield lang 27 december 1949 aan, de dag van de overdracht. In juni 2023 zei de premier dat Nederland 17 augustus “volledig en zonder voorbehoud” erkent.\n\nJuridisch veranderde er niets, zei zijn woordvoerder: contracten uit 1945-1949 blijven gelden.',
             'De Indonesische historicus Bonnie Triyana zegt: ik ben er blij mee, maar zonder juridische gevolgen is het niet echt anders dan eerdere Nederlandse uitspraken.\n\nDe RMS, een Molukse regering in ballingschap, zegt: dit is een aanval op ons bestaansrecht. Zij riep in 1950 een eigen staat uit en beroept zich op de overdracht van 1949.',
@@ -1304,6 +1307,7 @@ export default {
         {
           id: 'sentence',
           title: 'Drie vragen',
+          model: { id: 'world.history.legacy.sentence', after: 'example' },
           teach: [
             '“Dat land is arm door de kolonisatie.” “Dat land is rijk door goede regels.” Zulke zinnen kun je testen met drie vragen.\n\nGeldt het ook ergens anders? Wat zou het ook kunnen verklaren? En wie schreef op wat wij ervan weten?',
           ],
@@ -1361,6 +1365,7 @@ export default {
         {
           id: 'doubt',
           title: 'Twijfel en antwoord',
+          model: { id: 'world.history.legacy.doubt', after: 1 },
           teach: [
             'Ook de Nobeljury schreef: dat goede regels en welvaart samengaan, betekent nog niet dat het een het ander veroorzaakt. De onderzoekers gebruikten daarom oude sterftecijfers van kolonisten als extra bewijs.\n\nEconoom David Albouy zegt: die cijfers zijn te zwak. Van de 64 landen kregen er 36 het cijfer van een ander land. Verbeter je de gegevens, dan is het verband niet meer stevig.',
             'De onderzoekers zeggen: onze uitkomst blijft staan. Ze wordt zelfs sterker als je de meest extreme cijfers afzwakt. En wie bijna 60 procent van de gegevens weglaat, kiest willekeurig.\n\nZo gaat dat vaker: een prijs is geen eindpunt, en een kritiek ook niet.',

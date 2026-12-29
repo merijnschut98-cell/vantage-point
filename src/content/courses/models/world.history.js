@@ -180,4 +180,109 @@ export default {
     ],
     work: L('Hoe snel kan het? Drie lezers leggen de nadruk elders: op wat bleef, op waar het nu verandert, en op de omvang.', 'How fast can it go? Three readers put the emphasis elsewhere: on what stayed, on where change is now, and on the scale.'),
   },
+  // ---- empire
+  'world.history.colony.empire': {
+    shape: 'whroutes',
+    name: L('Wie beslist er?', 'Who decides?'),
+    own: true,
+    alt: L('Twee kolommen: bij de handelspost beslist de vorst van het land, bij de kolonie een land of bedrijf van ver weg.', 'Two columns: at a trading post the ruler of the land decides, in a colony a country or company from far away.'),
+    draw: {
+      verb: L('beslist', 'decides'),
+      ways: [
+        { name: L('Handelspost', 'Trading post'), who: L('de vorst van het land', 'the ruler of the land'), what: L('je mag er kopen en verkopen', 'you may buy and sell there') },
+        { name: L('Kolonie', 'Colony'), who: L('een ander land of bedrijf', 'another country or company'), what: L('de mensen beslissen niet zelf', 'the people do not decide themselves') },
+      ],
+      note: L('rijk: een staat met zijn gebieden', 'empire: a state with its territories'),
+    },
+    parts: [
+      [L('Handelspost', 'Trading post'), L('Je mag er kopen en verkopen, maar de vorst van het land beslist.', 'You may buy and sell there, but the ruler of the land decides.')],
+      [L('Kolonie', 'Colony'), L('Van ver weg bestuurd door een ander land of bedrijf; de mensen beslissen niet zelf.', 'Run from far away by another country or company; the people do not decide themselves.')],
+      [L('Rijk', 'Empire'), L('Rijk: een staat met zijn gebieden, dus alles wat hij beheerst.', 'Empire: a state with its territories, so everything it controls.')],
+    ],
+    work: L('Lees je dat een bedrijf “in India zat”, vraag dan of het daar mocht handelen of er zelf besliste.', 'If you read that a company “was in India”, ask whether it was allowed to trade there or decided things itself.'),
+  },
+  'world.history.ending.wave': {
+    shape: 'whline',
+    name: L('Een golf van nieuwe staten', 'A wave of new states'),
+    own: true,
+    alt: L('Tijdlijn: 1945 Indonesië roept de onafhankelijkheid uit, 1947 India en Pakistan, 1949 de overdracht, 1960 zeventien nieuwe VN-leden.', 'Timeline: 1945 Indonesia declares independence, 1947 India and Pakistan, 1949 the transfer, 1960 seventeen new UN members.'),
+    draw: {
+      items: [
+        { when: L('1945', '1945'), label: L('Indonesië roept zich uit', 'Indonesia declares itself') },
+        { when: L('1947', '1947'), label: L('India en Pakistan', 'India and Pakistan') },
+        { when: L('1949', '1949'), label: L('Nederland draagt over', 'the Netherlands hands over') },
+        { when: L('1960', '1960'), label: L('17 landen bij de VN', '17 countries join the UN'), on: true },
+      ],
+      note: L('de staat is jong, de volken niet', 'the state is young, the peoples are not'),
+    },
+    parts: [
+      [L('1945 en 1949', '1945 and 1949'), L('Indonesië roept zich uit; Nederland draagt over, maar pas vier jaar later.', 'Indonesia declares itself; the Netherlands hands over, but only four years later.')],
+      [L('1947', '1947'), L('India en Pakistan worden onafhankelijk van Groot-Brittannië.', 'India and Pakistan become independent of Britain.')],
+      [L('1960', '1960'), L('In één jaar 17 landen bij de VN, de meeste uit Afrika.', 'In one year 17 countries join the UN, most of them from Africa.')],
+      [L('Jong en oud', 'Young and old'), L('De staat is jong, de volken niet: talen en steden zijn vaak veel ouder.', 'The state is young, the peoples are not: languages and cities are often much older.')],
+    ],
+    work: L('Zet bij een bericht over een oud-kolonie het jaartal van de staat naast de leeftijd van haar steden.', 'With a report about a former colony, set the year of the state beside the age of its cities.'),
+  },
+  'world.history.reckoning.date': {
+    shape: 'whline',
+    name: L('Twee datums voor één begin', 'Two dates for one beginning'),
+    own: true,
+    alt: L('Tijdlijn: 17 augustus 1945 en 27 december 1949 als twee begindatums, en juni 2023 als Nederland de eerste erkent.', 'Timeline: 17 August 1945 and 27 December 1949 as two starting dates, and June 2023 when the Netherlands recognises the first.'),
+    draw: {
+      items: [
+        { when: L('17 augustus 1945', '17 August 1945'), label: L('Indonesië viert dit begin', 'Indonesia celebrates this start'), on: true },
+        { when: L('27 december 1949', '27 December 1949'), label: L('dag van de overdracht', 'day of the transfer') },
+        { when: L('juni 2023', 'June 2023'), label: L('Nederland erkent 17 augustus', 'the Netherlands recognises 17 August') },
+      ],
+      note: L('juridisch veranderde er niets', 'legally nothing changed'),
+    },
+    parts: [
+      [L('17 augustus 1945', '17 August 1945'), L('Indonesië viert dit begin van zijn onafhankelijkheid.', 'Indonesia celebrates this start of its independence.')],
+      [L('27 december 1949', '27 December 1949'), L('De dag van de overdracht; Nederland hield lang deze datum aan.', 'The day of the transfer; the Netherlands long held to this date.')],
+      [L('Juni 2023', 'June 2023'), L('Nederland erkent 17 augustus volledig. Juridisch veranderde er niets, zei de woordvoerder.', 'The Netherlands recognises 17 August fully. Legally nothing changed, said the spokesman.')],
+      [L('Twee reacties', 'Two reactions'), L('Triyana: blij, maar zonder juridische gevolgen niet echt anders. De RMS: een aanval op ons bestaansrecht.', 'Triyana: glad, but without legal effect not really different. The RMS: an attack on our right to exist.')],
+    ],
+    work: L('Bij één begin kunnen twee datums horen. Vraag: wie viert welke dag, en wat hangt er juridisch aan vast?', 'One beginning can have two dates. Ask: who celebrates which day, and what hangs on it legally?'),
+  },
+  'world.history.legacy.sentence': {
+    shape: 'whviews',
+    name: L('Drie proeven voor een verklaring', 'Three tests for an explanation'),
+    own: true,
+    alt: L('Een verklaring in één zin met drie vragen eronder: geldt het ook ergens anders, wat verklaart het ook, wie schreef het op.', 'A one-sentence explanation with three questions below it: does it hold elsewhere, what else explains it, who wrote it down.'),
+    draw: {
+      head: L('Dat land is arm door de kolonisatie', 'That country is poor because of colonisation'),
+      views: [
+        { name: L('Geldt het ook ergens anders?', 'Does it hold elsewhere?'), says: L('zoek een tweede geval', 'look for a second case') },
+        { name: L('Wat zou het ook kunnen verklaren?', 'What else could explain it?'), says: L('iets anders, of andersom', 'something else, or the other way') },
+        { name: L('Wie schreef het op?', 'Who wrote it down?'), says: L('wie kwam niet aan het woord', 'who was not heard') },
+      ],
+    },
+    parts: [
+      [L('Ergens anders', 'Elsewhere'), L('Geldt het ook ergens anders? Zoek een tweede geval met dezelfde oorzaak.', 'Does it hold elsewhere? Look for a second case with the same cause.')],
+      [L('Andere verklaring', 'Other explanation'), L('Wat zou het ook kunnen verklaren? Iets anders, of andersom: het gevolg is de oorzaak.', 'What else could explain it? Something else, or the other way: the effect is the cause.')],
+      [L('Bron', 'Source'), L('Wie schreef het op? Vraag ook wie kwam niet aan het woord.', 'Who wrote it down? Also ask who was not heard.')],
+    ],
+    work: L('Een reclame zegt: “Gebruikers van onze app slapen beter.” Slapen niet-gebruikers ook goed? Kopen vooral goede slapers de app? Wie mat het?', 'An advert says: “Users of our app sleep better.” Do non-users sleep well too? Do mainly good sleepers buy it? Who measured it?'),
+  },
+  'world.history.legacy.doubt': {
+    shape: 'whviews',
+    name: L('Een bevinding met tegenspraak', 'A finding with objections'),
+    own: true,
+    alt: L('Drie even grote vakken over goede regels en welvaart: de Nobeljury, econoom David Albouy en het antwoord van de onderzoekers.', 'Three boxes of equal size on good rules and prosperity: the Nobel jury, economist David Albouy and the researchers’ reply.'),
+    draw: {
+      head: L('Goede regels en welvaart', 'Good rules and prosperity'),
+      views: [
+        { name: L('Nobeljury', 'Nobel jury'), says: L('samengaan is nog geen oorzaak', 'going together is not yet cause') },
+        { name: L('David Albouy', 'David Albouy'), says: L('de cijfers zijn te zwak', 'the figures are too weak') },
+        { name: L('De onderzoekers', 'The researchers'), says: L('de uitkomst blijft staan', 'the result still stands') },
+      ],
+    },
+    parts: [
+      [L('Nobeljury', 'Nobel jury'), L('Samengaan is nog geen oorzaak: daarom zochten de onderzoekers extra bewijs.', 'Going together is not yet cause: that is why the researchers looked for extra evidence.')],
+      [L('David Albouy', 'David Albouy'), L('Econoom: de cijfers zijn te zwak; 36 van de 64 landen kregen het cijfer van een ander.', 'Economist: the figures are too weak; 36 of the 64 countries got another country’s figure.')],
+      [L('De onderzoekers', 'The researchers'), L('Zij zeggen: de uitkomst blijft staan, en wie bijna 60 procent weglaat, kiest willekeurig.', 'They say: the result still stands, and dropping almost 60 percent is arbitrary.')],
+      [L('Zo gaat dat', 'That is how it goes'), L('Een prijs is geen eindpunt, en een kritiek ook niet.', 'A prize is not the end of it, and nor is a criticism.')],
+    ],
+    work: L('Lees je “onderzoek toont aan”, kijk dan of er een antwoord op de kritiek is, en lees dat ook.', 'When you read “research shows”, check whether there is a reply to the criticism, and read that too.'),
+  },
 };
