@@ -8,7 +8,7 @@ export default {
       pre: [
         {
           q: 'Have a guess: in which of these countries do voters not choose the head of state?',
-          hint: 'Mind the difference between a king and a president.',
+          hint: 'For each country, think of how someone becomes head of state there.',
           options: ['The Netherlands', 'France', 'The United States', 'The Netherlands and France'],
           answer: 'The Netherlands',
           why: 'The Dutch head of state is the King, and you become King by birth. The French elect their president directly, Americans through electors.',
@@ -29,10 +29,10 @@ export default {
           id: 'autocracy',
           title: 'Power that stays put',
           teach: [
-            'In an autocracy voters cannot remove those in power.\n\nSometimes there are no elections with several parties. Sometimes there are, but the vote is not free enough: the press is under pressure or rival candidates are blocked. Researchers call that an electoral autocracy: people vote, several parties take part, and still power does not simply change hands.',
+            'In an autocracy voters cannot vote out those in power, or only against very uneven odds.\n\nSometimes there are no elections with several parties. Sometimes there are, but the vote is not free enough: the press is under pressure or rival candidates are blocked. Researchers call that an electoral autocracy: people vote, several parties take part, and still power does not simply change hands.',
           ],
           why: ['A ballot box on its own says little. The question is whether the result can really move power.'],
-          simpler: ['It is like a tender in which three firms may bid while the winner is already chosen. Taking part is not the same as being able to win.'],
+          simpler: ['It is like a match on a sloping pitch. The other side may play and wins once in a while, but it does not get a fair chance.'],
           ask: ['r1', 'c1'],
         },
         {
@@ -51,7 +51,7 @@ export default {
           teach: [
             'The head of state represents the country. The head of government leads the daily running of it.\n\nIn a monarchy the head of state is a king or queen by birth, in a republic usually a president. The Netherlands is a constitutional monarchy: the King’s powers are set out in the constitution and are very limited. The ministers carry the responsibility.',
           ],
-          why: ['Who represents a country is not always who decides. So with a news item it pays to ask which of the two someone is.'],
+          why: ['Who represents a country is not always who decides. So with a news item it helps to ask which of the two someone is.'],
           simpler: ['A club can have an honorary president who cuts ribbons and gives speeches, and next to that a board that decides and does the work.'],
           ask: ['r4', 'c2'],
         },
@@ -59,14 +59,14 @@ export default {
           id: 'president',
           title: 'Three designs',
           teach: [
-            'In the United States the president is not chosen by parliament. He is head of state and also runs the government himself.\n\nIn Germany parliament elects the federal chancellor, who leads the government. The federal president is head of state, with little political power. The United Kingdom has a king without a political role and a prime minister who leads the government.',
+            'In the United States the president is not chosen by parliament. The president is head of state and also runs the government.\n\nIn Germany parliament elects the federal chancellor, who leads the government. The federal president is head of state, with little political power. The United Kingdom has a king without a political role and a prime minister who leads the government.',
             'France mixes the two. Voters elect the president directly, for five years. He appoints the prime minister. That prime minister leads the government, and the government answers to parliament.\n\nThat is why a French president and a Dutch prime minister have very different jobs, even when they sit at the same table.',
           ],
           why: ['The difference lies in whom the head of government depends on: the voters, parliament, or both.', 'A mixed design splits power between two people. Who is stronger then also depends on who holds the majority in parliament.'],
           simpler: ['For any country ask two things: who picks the boss of the daily running, and who can send that person home again?', 'Picture a club with a chair elected by all members and a director who runs the departments. Then two people hold authority.'],
           example: {
             kind: 'worked',
-            text: 'Your housemate asks: “Why does Germany have a president and a chancellor?”\n\nStep 1: who is head of state? The federal president.\nStep 2: who leads the government? The federal chancellor.\nStep 3: whom does the chancellor depend on? Parliament, which elects him.\n\nYou say: “The president represents the country, the chancellor runs it.”',
+            text: 'Your housemate asks: “Why does Germany have a president and a chancellor?”\n\nStep 1: who is head of state? The federal president.\nStep 2: who leads the government? The federal chancellor.\nStep 3: whom does the chancellor depend on? Parliament, which elects the chancellor.\n\nYou say: “The president represents the country, the chancellor runs it.”',
           },
           ask: ['r5', 'c0'],
         },
@@ -82,13 +82,13 @@ export default {
         },
         {
           q: 'In a country people vote every five years, with several parties. The government decides what television says and shuts out its strongest rival. What would you call this country?',
-          hint: 'There are elections. Can they move power?',
-          options: ['A democracy, because several parties take part', 'A democracy, because people vote regularly', 'An autocracy, because the vote cannot move power', 'An autocracy, because the country has no king or president'],
-          answer: 'An autocracy, because the vote cannot move power',
-          why: 'The television and the rival mean the vote is not free. Researchers call this an electoral autocracy. A king or president has nothing to do with it.',
+          hint: 'There are elections. Does the other side get a fair chance?',
+          options: ['A democracy, because several parties take part', 'A democracy, because people vote regularly', 'An autocracy, because the vote is not free', 'An autocracy, because five years is too long'],
+          answer: 'An autocracy, because the vote is not free',
+          why: 'A government that controls television and shuts out its strongest rival does not let voters choose freely. Researchers call that an electoral autocracy: people vote, but against uneven odds. Voting once in five years is normal in itself.',
         },
         {
-          q: 'A judge rules a government decision invalid. The government then wants to replace that judge with a supporter. Which idea of Montesquieu is squeezed here?',
+          q: 'A judge rules a government decision invalid. The government then wants to replace that judge with a supporter. Which idea of Montesquieu is under pressure here?',
           hint: 'Which two powers run into each other here?',
           options: ['That those who make laws are elected by voters', 'That those who govern do not help write laws', 'That those who lead the country must step down in time', 'That those who judge stand apart from those who govern'],
           answer: 'That those who judge stand apart from those who govern',
@@ -156,7 +156,7 @@ export default {
       sayIt: 'Can voters remove them, and who can stop them between two elections?',
       terms: [
         { term: 'Democracy', def: 'Government in which voters can freely vote those in power out.' },
-        { term: 'Autocracy', def: 'Government in which voters cannot vote those in power out.' },
+        { term: 'Autocracy', def: 'Government in which voters cannot freely vote those in power out.' },
         { term: 'Rule of law', def: 'Those in power are bound by the law too.' },
         { term: 'Head of state', def: 'The person who represents the country, such as a king or president.' },
         { term: 'Head of government', def: 'The person who leads the daily running, such as a premier or chancellor.' },

@@ -8,7 +8,7 @@ export default {
       pre: [
         {
           q: 'Raad eens: in welk van deze landen kiezen de kiezers het staatshoofd niet?',
-          hint: 'Let op het verschil tussen een koning en een president.',
+          hint: 'Vraag je per land af hoe iemand daar staatshoofd wordt.',
           options: ['Nederland', 'Frankrijk', 'De Verenigde Staten', 'Nederland en Frankrijk'],
           answer: 'Nederland',
           why: 'Het Nederlandse staatshoofd is de Koning, en dat word je door geboorte. Fransen kiezen hun president rechtstreeks, Amerikanen via kiesmannen.',
@@ -29,10 +29,10 @@ export default {
           id: 'autocracy',
           title: 'Macht die blijft zitten',
           teach: [
-            'In een autocratie kunnen kiezers de machthebbers niet wegstemmen.\n\nSoms zijn er geen verkiezingen met meer partijen. Soms wel, maar de stem is niet vrij genoeg: de media staan onder druk of tegenkandidaten worden gehinderd. Onderzoekers noemen dat een electorale autocratie: er wordt gestemd, met meer partijen, en toch verandert de macht niet zomaar.',
+            'In een autocratie kunnen kiezers de machthebbers niet wegstemmen, of alleen met heel ongelijke kansen.\n\nSoms zijn er geen verkiezingen met meer partijen. Soms wel, maar de stem is niet vrij genoeg: de media staan onder druk of tegenkandidaten worden gehinderd. Onderzoekers noemen dat een electorale autocratie: er wordt gestemd, met meer partijen, en toch verandert de macht niet zomaar.',
           ],
           why: ['Een stembus alleen zegt weinig. De vraag is of de uitslag de macht echt kan verplaatsen.'],
-          simpler: ['Het is als een aanbesteding waarbij drie bedrijven mogen inschrijven, maar de winnaar al vaststaat. Meedoen is iets anders dan kunnen winnen.'],
+          simpler: ['Het is als een wedstrijd op een schuin veld. De ander mag meedoen en wint een enkele keer, maar eerlijke kansen heeft hij niet.'],
           ask: ['r1', 'c1'],
         },
         {
@@ -82,10 +82,10 @@ export default {
         },
         {
           q: 'In een land stemmen mensen elke vijf jaar, met meerdere partijen. De regering bepaalt wat de televisie zegt en sluit haar grootste tegenkandidaat uit. Hoe zou je dit land noemen?',
-          hint: 'Er zijn verkiezingen. Kunnen die de macht verplaatsen?',
-          options: ['Een democratie, want er doen meerdere partijen mee', 'Een democratie, want er wordt geregeld gestemd', 'Een autocratie, want de stem kan de macht niet verplaatsen', 'Een autocratie, want het land heeft geen koning of president'],
-          answer: 'Een autocratie, want de stem kan de macht niet verplaatsen',
-          why: 'De televisie en de tegenkandidaat maken de stem niet vrij. Onderzoekers noemen zoiets een electorale autocratie. Een koning of president zegt hier niets over.',
+          hint: 'Er zijn verkiezingen. Heeft de tegenpartij een eerlijke kans?',
+          options: ['Een democratie, want er doen meerdere partijen mee', 'Een democratie, want er wordt geregeld gestemd', 'Een autocratie, want de stem is er niet vrij', 'Een autocratie, want vijf jaar is te lang'],
+          answer: 'Een autocratie, want de stem is er niet vrij',
+          why: 'Wie de televisie bepaalt en de sterkste tegenkandidaat uitsluit, laat kiezers niet vrij kiezen. Onderzoekers noemen dat een electorale autocratie: er wordt gestemd, maar met ongelijke kansen. Eens in de vijf jaar stemmen is op zich gewoon.',
         },
         {
           q: 'Een rechter verklaart een besluit van de regering ongeldig. Daarop wil de regering die rechter zelf vervangen door een medestander. Welk idee van Montesquieu komt hier in de knel?',
@@ -156,7 +156,7 @@ export default {
       sayIt: 'Kunnen kiezers hen wegsturen, en wie houdt hen tegen tussen twee verkiezingen?',
       terms: [
         { term: 'Democratie', def: 'Een bestuur waarin kiezers de machthebbers vrij kunnen wegstemmen.' },
-        { term: 'Autocratie', def: 'Een bestuur waarin kiezers de machthebbers niet kunnen wegstemmen.' },
+        { term: 'Autocratie', def: 'Een bestuur waarin kiezers de machthebbers niet vrij kunnen wegstemmen.' },
         { term: 'Rechtsstaat', def: 'Een land waar ook machthebbers aan de wet gebonden zijn.' },
         { term: 'Staatshoofd', def: 'Wie het land vertegenwoordigt, bijvoorbeeld een koning of president.' },
         { term: 'Regeringsleider', def: 'Wie het dagelijkse bestuur leidt, bijvoorbeeld een premier of kanselier.' },
