@@ -115,3 +115,26 @@ Written 29 December, one per lesson, in the order of the module; not yet on Meri
 20. `world.power.warnews`
 
 > "Scene - world.power.warnews. Landscape 3:2. A kitchen table at night with a phone lying face down, a folded newspaper and a cold cup of tea, a dark window behind. Opaque gouache, muted warm palette. No people, no legible text, no screen content, no frame."
+
+## Lesson paintings: world.history (Hoe we hier kwamen), 16
+
+Written 29 December, one per lesson, in the order of the module; not yet on Merijn's list in `gemini-image-kit.md`. Format 3:2 landscape (stored 960x640, under 120 kB). Primer for paintings without Ken. Until they arrive the lessons show the mountain painting; nothing waits for them. For every request: no people, no flags, no weapons, no text. The lessons that tell of mass violence have a quiet place or object, and nothing that shows or decorates suffering.
+
+| Lesson | Request |
+|---|---|
+| takeoff | A long, flat country road runs from the foreground to the centre and there climbs a steep green hill, a brick mill chimney at the top under a calm sky. Palette: grey-green, slate and warm grey. |
+| factory | A brick spinning mill beside a still canal near the centre; in the foreground a cottage window with an empty wooden handloom behind the glass. Soft morning light. Palette: brick red, slate and warm grey. |
+| whyeurope | A plain wooden table by a window: four old keys, each a different shape, laid side by side near the centre next to one closed iron lock, a small globe without names behind them. Palette: dull brass, slate and warm grey. |
+| count | A wide flat landscape in soft light: an old coal power station near the centre, and in the same view a row of wind turbines and a field of solar panels. Palette: grey-green, slate and warm grey. |
+| colony | An old sea chart with only coastlines and faint lines lies on a dark wooden table, a brass divider on it and an unlit ship’s lantern beside it, light from one window. Palette: warm ochre, slate and brown. No place names, no ships. |
+| ending | A white office building at dawn with an empty flagpole in front of it, one closed leather suitcase on the steps near the centre, the street quiet. Palette: pale white, dull green and warm grey. |
+| reckoning | A city park in autumn: an empty stone plinth near the centre, bare of any figure or inscription, fallen leaves on the path, a bench beside it. Calm, grey light. Palette: warm grey, dull ochre and slate. |
+| legacy | A dry, open landscape with one straight old wire fence that crosses a winding river and two worn footpaths near the centre, low hills behind. Palette: sand, grey-green and slate. No guard posts. |
+| twowars | A quiet field in early morning mist, a long row of tall poplars beside it, and near the centre a low, overgrown piece of old concrete half hidden in the grass. Palette: grey-green, slate and pale grey. No ruins of houses, no barbed wire. |
+| weimar | A bakery window on a grey morning with a single loaf on the shelf; in front of it on the pavement a wooden wheelbarrow filled with bundles of blank paper notes. Palette: warm grey, dull brown and slate. |
+| debates | A quiet reading room: a long table with two open archive boxes and folders of blank pages near the centre, a green-shaded lamp, one empty chair pulled back. Palette: dull green, umber and warm grey. |
+| analogy | A wooden table by a window: a pair of round spectacles resting on an old folded newspaper with blank grey columns, beside a modern phone with a dark screen. Palette: warm grey, slate and faded cream. |
+| blocs | A city street divided down the middle by a plain concrete wall with a small empty watchtower, the same lamp posts on both sides, thin snow. Palette: slate, white and warm grey. |
+| proxy | A chessboard in the middle of a game on a small table near the centre, two empty chairs facing each other, snow falling outside the window behind. Palette: slate, ivory and dark brown. |
+| nineties | One broken piece of an old concrete wall standing on a wet pavement near the centre, weeds growing through the cracks, a quiet tram passing behind with blank windows. Calm, grey light. Palette: slate, warm grey and muted green. No graffiti. |
+| whoended | A deserted border post on an empty country road, the wooden barrier raised and left open, grass growing through the tarmac, a wide pale sky. Palette: grey-green, slate and warm grey. |
