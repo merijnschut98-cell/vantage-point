@@ -2384,12 +2384,12 @@ export default {
           why: 'A vote against by a permanent member blocks, however large the majority. A vote against by another member does not block. Without nine votes in favour nothing passes.',
         },
         {
-          q: 'A friend asks what NATO’s Article 5 does and does not do. Which sentences are right according to NATO itself? Choose all the right answers.',
+          q: 'According to NATO, which sentences about its Article 5 are right? Choose all the right answers.',
           kind: 'all',
           hint: 'Go through who must, what it may be and how often it has happened.',
-          options: ['A permanent member can stop the help with a veto', 'Each member chooses what action is needed', 'Each member must help the one attacked', 'Each member then has to join the fighting', 'An attack on one member counts as an attack on all', 'The help can also be without weapons'],
-          answers: ['Each member must help the one attacked', 'Each member chooses what action is needed', 'The help can also be without weapons', 'An attack on one member counts as an attack on all'],
-          why: 'The duty is to help, and each country chooses the form. NATO has no veto by that name, and joining the fighting is not required: help may also be something else.',
+          options: ['A veto can stop the help', 'Each member chooses what action is needed', 'Each member must help the one attacked', 'Each member then has to fight too', 'An attack on one is an attack on all', 'The help can also be without weapons'],
+          answers: ['Each member must help the one attacked', 'Each member chooses what action is needed', 'The help can also be without weapons', 'An attack on one is an attack on all'],
+          why: 'Help is a duty, and each country chooses the form: fighting is not required. NATO has no veto by that name.',
         },
         {
           q: 'At the table you hear four sentences about NATO (as of December 2026). Which one is a fixed rule and not a forecast?',
