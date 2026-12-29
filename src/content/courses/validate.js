@@ -1144,6 +1144,7 @@ export async function runAll() {
     const openers = (await import(`./openers.${subject}.js`)).default;
     report(`openers ${subject} (${Object.keys(openers).length} topics)`, checkOpeners(MODULES.filter((m) => m.subject === subject), openers));
   }
+  report('cheat sheets', await (await import('./validatesheet.js')).allSheetProblems());
   const cases = await (await import('./validatecases.js')).caseProblems();
   report('hard cases', cases.errors);
   cases.warnings.forEach((w) => console.log(`  warning: ${w}`));

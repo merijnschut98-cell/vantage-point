@@ -1,6 +1,6 @@
 // Cheat sheet (Spiekkaart) of eng.flow: the worked example of docs/superpowers/specs/2026-12-24-cheat-sheet-design.md.
 // Every line names the lesson text it stands on (src) and carries the stamp of that text (at); terms are copies of the
-// lesson's own terms. Checked by check.mjs in this folder. Build step 1 moves this file to src/content/courses/sheets/.
+// lesson's own terms. Checked by ../validatesheet.js.
 const L = (nl, en) => ({ nl, en });
 
 export default {
