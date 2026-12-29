@@ -270,7 +270,8 @@ export default {
      ],
      "example": {
       "kind": "worked",
-      "text": "This example is made up. A grid operator links a team bonus to the share of outages restored within 4 hours. In one quarter it goes from 88% to 97%. In the same quarter, outages that return at the same address within 30 days go from 6 to 14 per 100.\n\nThe suspicion: the clock is stopped with a temporary fix. Power is back, the real repair is left.\n\nCheck first, do not accuse. You compare the outages with follow-up orders (jobs to finish a repair) and ask the crews what they do to make the 4 hours.\n\nOnly then change the goal: put returning outages beside the 4 hours and propose taking the bonus off that single number. That the work itself can suffer too is in the lesson Measuring to learn or to judge."
+      "text": "This example is made up. A grid operator links a team bonus to the share of outages restored within 4 hours. In one quarter it goes from 88% to 97%. In the same quarter, outages that return at the same address within 30 days go from 6 to 14 per 100.\n\nThe suspicion: the clock is stopped with a temporary fix. Power is back, the real repair is left.\n\nThe grid operator with the team bonus: check first, do not accuse. You compare the outages with follow-up orders (jobs to finish a repair) and ask the crews what they do to make the 4 hours.\n\nOnly then change the goal: put returning outages beside the 4 hours and propose taking the bonus off that single number. That the work itself can suffer too is in the lesson Measuring to learn or to judge.",
+      "split": "The grid operator with the team bonus:"
      },
      "ask": [
       "r3",
@@ -327,18 +328,18 @@ export default {
    "said": "What you hear in projects: “That number got a lot better very fast. What did people have to do to make it green?”",
    "recall": [
     {
-     "q": "What does Goodhart’s law say, in the phrasing most people quote?",
+     "q": "The British economist Goodhart warned about what happens when people are judged on one number. Which example fits his warning?",
      "options": [
-      "What gets measured gets done, so measure everything that really matters",
-      "When a measure becomes a target, it ceases to be a good measure",
-      "Most of the results come from a small number of the causes",
-      "Work expands to fill whatever time is available for doing it"
+      "A team does not measure its mistakes, so nobody works on them",
+      "Salespeople visit just anyone, so that their number of visits rises",
+      "A few machines need most of the repairs in the plant",
+      "A two-day job takes a week, because that much time is available"
      ],
-     "answer": "When a measure becomes a target, it ceases to be a good measure",
-     "why": "Pressure on a number changes behaviour towards the number, and it stops reflecting the thing it was meant to show."
+     "answer": "Salespeople visit just anyone, so that their number of visits rises",
+     "why": "The number of visits was meant to show how well selling goes. Once it is a target it no longer says that: it rises while nothing extra is sold. In the other examples something goes wrong too, but the number still simply shows what is happening."
     },
     {
-     "q": "Which pattern is a warning sign of gaming?",
+     "q": "A team is judged on a figure for which a minimum has been set. Which pattern warns you that people are playing the figure?",
      "options": [
       "Results vary randomly around the average",
       "Results cluster just above the threshold",
@@ -346,18 +347,18 @@ export default {
       "Two paired numbers improve together"
      ],
      "answer": "Results cluster just above the threshold",
-     "why": "Natural results spread out. A pile-up just above the line suggests people are steering on the line itself."
+     "why": "Real results are spread out: sometimes well above the limit, sometimes below. If a striking number of people only just make it, they may be moving work to the next week or rounding up. It is not proof, so first look at how the counting is done."
     },
     {
-     "q": "You suspect a team is gaming a KPI. Which response addresses the cause?",
+     "q": "Technicians get a bonus per completed job. The number of jobs is rising, but the difficult jobs are left longer and longer. What addresses the cause?",
      "options": [
-      "Explain to the team what the number is for and ask them to record honestly",
-      "Redesign the measure and pair it with one that shows the side effect",
-      "Add a second bonus that rewards honest reporting of the number",
-      "Check the number more often and take up any fiddling with the person"
+      "Speaking to the technicians about the jobs that are left",
+      "Letting a difficult job count for more than an easy one",
+      "Raising the bonus, so that more jobs get done",
+      "Having the planner put the difficult jobs first"
      ],
-     "answer": "Redesign the measure and pair it with one that shows the side effect",
-     "why": "Gaming is usually a reasonable response to a badly designed system. Changing the system removes the reason for it."
+     "answer": "Letting a difficult job count for more than an easy one",
+     "why": "The technicians do just what the bonus rewards. Speaking to them or a list helps for a while, but an easy job still brings in more. In Hanoi in 1902 you got money per rat tail, and soon rats without tails were running around. So change what you count, and track what is left behind."
     },
     {
      "q": "Before a bonus was linked to restoration time, 6 of every 100 restored outages came back at the same address within 30 days. After the bonus, 14 of every 100 did. By how many percentage points did this repeat rate rise?",
@@ -454,7 +455,7 @@ export default {
    "terms": [
     {
      "term": "Goodhart’s law",
-     "def": "When a measure becomes a target, it ceases to be a good measure (Goodhart 1975, in Strathern’s 1997 phrasing)."
+     "def": "Once you judge people by a number, that number says less and less about how things really are, because everyone starts to steer on the number."
     },
     {
      "term": "Gaming",
@@ -588,45 +589,45 @@ export default {
    "said": "What you hear in projects: “Since the bonus came in, our safety numbers have never been better. Strange, the floor doesn’t feel any safer.”",
    "recall": [
     {
-     "q": "Goodhart’s law says a number loses its meaning under pressure. What does Campbell’s law add to that?",
+     "q": "A police team is judged on its number of fines. Goodhart already said: then that number says less about how safe the area is. Campbell added a second kind of damage. Which one?",
      "options": [
-      "Numbers should be reported once a year to stay reliable",
-      "Numbers about people can’t be measured well inside a factory",
-      "A number becomes more reliable once it is linked to pay",
-      "The pressure also corrupts the work the number was meant to monitor"
+      "It takes too much time to count the fines",
+      "The numbers of two teams cannot be compared",
+      "The best officers move on to another team",
+      "The police work itself gets worse because of it"
      ],
-     "answer": "The pressure also corrupts the work the number was meant to monitor",
-     "why": "Goodhart: the number loses its meaning. Campbell: the work it watches gets distorted too."
+     "answer": "The police work itself gets worse because of it",
+     "why": "Officers then stand where fines are easy to write, and a burglary has to wait. Then it is not just the number that is less true: the police work itself gets worse. That is worse than a number that says nothing, because the area suffers."
     },
     {
-     "q": "A plant reported 120 near misses last year and 40 this year, with the same people and hours. By what percentage did near-miss reporting fall?",
+     "q": "A plant reported 120 near misses last year and 40 this year, with the same people and hours. By what percentage did the number of reports fall? Round to one decimal place.",
+     "hint": "Divide the drop by last year’s count, not by this year’s.",
      "number": 66.7,
      "tolerance": 0.5,
      "unit": "%",
-     "hint": "A percentage is always a share of something. Which number do you compare with here when you say something has fallen?",
-     "why": "120 − 40 = 80 fewer reports; 80 / 120 = 0.667, a fall of about 66.7%."
+     "why": "120 − 40 = 80 fewer reports, and 80 ÷ 120 = 66.7%. You divide by last year’s number, because that is where you started. Do not cheer too soon: perhaps not less happens, but people no longer dare to report it."
     },
     {
-     "q": "A manager uses a number to learn about the process and improve it, not to reward or punish anyone. Which use of measurement is this, in Austin’s terms?",
+     "q": "The researcher Robert Austin says you can use a number to learn from, or to reward and punish people with. Which manager uses it to learn from?",
      "options": [
-      "Motivational measurement",
-      "Benchmarking measurement",
-      "Informational measurement",
-      "Supervisory measurement"
+      "He links a bonus to the number of breakdowns per shift",
+      "He makes a ranking that shows the number per shift",
+      "He uses the breakdowns to find where the machine jams",
+      "He calls in a shift that has many breakdowns"
      ],
-     "answer": "Informational measurement",
-     "why": "The other use, motivational measurement, rewards or punishes people with the number."
+     "answer": "He uses the breakdowns to find where the machine jams",
+     "why": "He finds out how the work runs, and nobody suffers when the number is bad. Then people stay honest. If a bonus, a ranking or a talk depends on it, they start making the number look better. Austin calls the first informational measurement."
     },
     {
-     "q": "Which number should be kept away from bonuses, so that people keep reporting?",
+     "q": "A company gives teams a bonus on their numbers. With which number is that the most dangerous?",
      "options": [
-      "Units produced per shift by the team",
-      "Near misses reported by the teams",
-      "Energy cost per tonne of product by the team",
-      "Order lines shipped on time by the team"
+      "The number of parts a team makes per shift",
+      "The number of near misses in a team",
+      "The energy cost of a team per tonne of product",
+      "The share of orders a team ships on time"
      ],
-     "answer": "Near misses reported by the teams",
-     "why": "You want more of these reported. Any penalty or bonus on the count teaches people to keep quiet."
+     "answer": "The number of near misses in a team",
+     "why": "You only see a near miss if someone tells you. If that costs the team a bonus, everyone keeps quiet, and you only hear of it when someone really gets hurt. The other three numbers come from measurements, not from what someone reports."
     }
    ],
    "practice": [
