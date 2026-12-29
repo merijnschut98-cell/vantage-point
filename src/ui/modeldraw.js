@@ -36,3 +36,10 @@ export function text(x, y, label, { width = 90, anchor = 'middle', cls = '', fon
   const y0 = from === 'mid' ? y - ((ls.length - 1) * lh) / 2 : y;
   return ls.map((l, i) => ({ tag: 'text', attrs: { class: `mc-t ${cls}`.trim(), x: r1(x), y: r1(y0 + i * lh), 'text-anchor': anchor, 'dominant-baseline': from === 'mid' ? 'central' : 'auto' }, text: l }));
 }
+
+export const dot = (cx, cy, r, cls) => el('circle', { class: cls, cx: r1(cx), cy: r1(cy), r });
+// A person without a face: a head and shoulders.
+export const person = (x, y, cls = 'mc-head-m') => [dot(x, y - 8, 5, cls), path(`M${x - 9} ${y + 10}q0 -13 9 -13t9 13Z`, cls)];
+// A tick as a filled shape, light on a filled seat or block.
+export const tick = (x, y) => path(`M${x - 9} ${y}l3 -3l4 4l9 -10l3 3l-12 13Z`, 'mc-head-bone');
+export const down = (x, y1, y2, cls = 'mc-arc', head = 'mc-head') => [line(x, y1, x, y2 - 7, cls), arrow(x, y2, 0, 1, head, 10)];

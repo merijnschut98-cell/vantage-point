@@ -38,6 +38,7 @@ export default {
         {
           id: 'coalition',
           title: 'Samen regeren',
+          model: { id: 'world.power.hague.coalition', after: 0 },
           teach: [
             'Een kabinet heeft steun in de Kamer nodig. Daarom onderhandelen partijen na de verkiezingen over een coalitie, meestal met een meerderheid: 76 van de 150 zetels.\n\nSinds 1945 is er geen kabinet geweest met ministers uit maar één partij. Een minderheidskabinet kan ook: dat moet per plan steun zoeken. Aan tafel zegt iemand dan: “Zij wonnen, dus zij regeren.” Zo simpel is het niet.',
           ],
@@ -200,6 +201,7 @@ export default {
         {
           id: 'sign',
           title: 'Tekenen en ingaan',
+          model: { id: 'world.power.law.sign', after: 0 },
           teach: [
             'Na beide Kamers tekenen de Koning en de verantwoordelijke minister. Dan verschijnt de wet in het Staatsblad, het officiële blad waarin wetten staan.\n\nAangenomen is nog niet altijd geldig. De ingangsdatum kan in de wet staan, of later in een Koninklijk Besluit. Dat wordt vaak gemist: een wet kan al aangenomen zijn en toch nog wachten op haar startdag.',
           ],
@@ -220,8 +222,9 @@ export default {
         {
           id: 'layers',
           title: 'Meer dan Den Haag',
+          model: { id: 'world.power.law.layers', after: 0 },
           teach: [
-            'Nederland kent het Rijk, 12 provincies, 341 gemeenten (vanaf 1 januari 2027, in 2026 waren het er 342) en 21 waterschappen. Een waterschap zorgt voor dijken, sluizen, het waterpeil en het zuiveren van afvalwater. Het grootste deel van het bestuur wordt gekozen.\n\nRijk, provincie en gemeente heten ook wel het Huis van Thorbecke, naar de minister die in 1848 de basis legde. De waterschappen zijn daarin geen eigen verdieping: zie ze als het gemaal naast het huis.',
+            'Nederland kent het Rijk, 12 provincies, 341 gemeenten (vanaf 1 januari 2027, in 2026 waren het er 342) en 21 waterschappen. Een waterschap zorgt voor dijken, sluizen, het waterpeil en het zuiveren van afvalwater. Het grootste deel van het bestuur wordt gekozen.\n\nRijk, provincie en gemeente heten ook wel het Huis van Thorbecke, naar de staatsman die in 1848 de basis legde. De waterschappen zijn daarin geen eigen verdieping: zie ze als het gemaal naast het huis.',
           ],
           why: ['Elke laag heeft eigen taken. Wie aan het verkeerde loket klopt, verliest tijd, hoe goed de vraag ook is.'],
           simpler: ['Denk aan een groot bedrijf: hoofdkantoor, regio, vestiging en een aparte dienst voor het water. Een klacht over de dijk hoort niet bij de vestigingsmanager.'],
@@ -359,6 +362,7 @@ export default {
         {
           id: 'accord',
           title: 'Het akkoord',
+          model: { id: 'world.power.cabinet.accord', after: 0 },
           teach: [
             'De informateur werkt toe naar een regeerakkoord, ook coalitieakkoord genoemd. Daarin staan de belangrijkste doelen van het nieuwe kabinet. Daarna stelt een formateur, meestal de nieuwe premier, het kabinet samen en verdeelt de posten.\n\nHet akkoord is geen wet. Het bindt de partijen politiek. Een plan moet nog langs ministerie en Kamers. Wat er niet in staat, blijft open.',
           ],
@@ -369,6 +373,7 @@ export default {
         {
           id: 'fall',
           title: 'Vier manieren van eindigen',
+          model: { id: 'world.power.cabinet.fall', after: 0 },
           teach: [
             'Een kabinet kan zelf besluiten te stoppen, zoals in januari 2021 na een rapport over de kinderopvangtoeslag. Of het wordt het onderling niet eens, zoals in juni 2025 over asielmaatregelen.\n\nOf het botst met de Tweede Kamer, zoals in mei 1989 over de reiskostenaftrek. Neemt de Kamer een motie van wantrouwen aan, dan moet een minister of kabinet weg.\n\nOf het botst met de Eerste Kamer, wat maar drie keer gebeurde. In mei 1999 bood een kabinet ontslag aan na een verworpen grondwetswijziging, maar het bleef.',
           ],
@@ -514,6 +519,7 @@ export default {
         {
           id: 'polder',
           title: 'De polder',
+          model: { id: 'world.power.polder.polder', after: 0 },
           teach: [
             'Poldermodel is de naam voor overleg tussen de overheid en de sociale partners: werkgevers en vakbonden. De SER, uit 1950, is zo’n plek: 12 leden van werkgevers, 12 van werknemers en 12 kroonleden (stand december 2026). Elk kroonlid is een onafhankelijke expert, voorgedragen door het kabinet.\n\nVoorstanders zeggen: deze groepen brengen kennis en steun mee en helpen bij de uitvoering. Critici zeggen: het gaat traag, buitenstaanders zien weinig van het overleg, en geen kiezer koos deze groepen.',
           ],
@@ -554,6 +560,7 @@ export default {
         {
           id: 'route',
           title: 'Wanneer en waar?',
+          model: { id: 'world.power.polder.route', after: 0 },
           teach: [
             'Invloed hangt af van de stap. Eerst schrijft het ministerie een tekst. Vaak is er een internetconsultatie: burgers en bedrijven reageren voor de regels definitief zijn. Dan komen de adviezen. Pas daarna ligt het bij de Kamer. Daar kun je een brief sturen aan de commissie, of meepraten in een rondetafelgesprek.\n\nVroeg is goedkoop: de tekst staat nog open. Laat is luid: veel is al vastgelegd.',
           ],
@@ -748,6 +755,7 @@ export default {
         {
           id: 'circles',
           title: 'Welk Europa?',
+          model: { id: 'world.power.union.circles', after: 0 },
           teach: [
             '“Europa” kan dus vier dingen betekenen: het werelddeel, de EU, de eurozone of Schengen.\n\nNoorwegen zit in Schengen en niet in de EU. Zweden zit in de EU en Schengen, zonder euro. Ierland zit in de EU en de eurozone, niet in Schengen.\n\nVraag bij de lunch gerust “welk Europa?”. Je hebt er vier om uit te kiezen.',
           ],
@@ -897,6 +905,7 @@ export default {
         {
           id: 'summit',
           title: 'Drie keer “Raad”',
+          model: { id: 'world.power.brussels.summit', after: 0 },
           teach: [
             'In de Europese Raad zitten de leiders van de landen: premiers en presidenten. Zij zetten de grote lijn uit en nemen geen wetten aan.\n\nDe Raad van Europa is geen onderdeel van de EU, maar een aparte organisatie in Straatsburg met 46 landen (stand december 2026). Drie namen met “Raad”, en aan tafel haalt iemand er vast twee door elkaar. Handig als jij dat niet bent.',
           ],
@@ -907,6 +916,7 @@ export default {
         {
           id: 'route',
           title: 'De weg van een wet',
+          model: { id: 'world.power.brussels.route', after: 0 },
           teach: [
             'Zo komt een EU-wet er meestal. De Commissie doet een voorstel. Het Parlement en de Raad van de EU moeten het daar samen over eens worden. Daarna voeren de landen de wet uit en kijkt de Commissie of dat goed gebeurt.\n\nEen voorstel is dus nog geen wet. Lees je “Brussel wil”, vraag dan: is het voorgesteld of al aangenomen?',
           ],
@@ -1034,6 +1044,7 @@ export default {
         {
           id: 'two',
           title: 'Twee soorten regels',
+          model: { id: 'world.power.rules.two', after: 0 },
           teach: [
             'Op de werkvloer kom je twee soorten EU-regels tegen.\n\nEen verordening is bindend en geldt in haar geheel, rechtstreeks, in elke lidstaat. Een richtlijn legt een doel vast, en elk land schrijft zelf een wet om dat doel te halen. Dat heet omzetten.\n\nVraag dus eerst: welke van de twee is het?',
           ],
@@ -1208,8 +1219,9 @@ export default {
         {
           id: 'majority',
           title: 'Twee drempels',
+          model: { id: 'world.power.enlarge.majority', after: 0 },
           teach: [
-            'In de Raad van de EU geldt voor veel besluiten de gekwalificeerde meerderheid. Minstens 55 procent van de landen moet dan voor zijn, dus 15 van de 27. Samen moeten die minstens 65 procent van de inwoners van de EU hebben (stand december 2026).\n\nVier landen die samen minstens 35 procent van de inwoners hebben, kunnen een besluit tegenhouden.',
+            'In de Raad van de EU geldt voor veel besluiten de gekwalificeerde meerderheid. Minstens 55 procent van de landen moet dan voor zijn, dus 15 van de 27. Samen moeten die minstens 65 procent van de inwoners van de EU hebben (stand december 2026).\n\nVier landen die samen meer dan 35 procent van de inwoners hebben, kunnen een besluit tegenhouden.',
           ],
           why: ['Met twee drempels tellen zowel de landen als de mensen. Een paar grote of veel kleine landen kunnen het niet alleen beslissen.'],
           simpler: ['Je telt twee keer na elkaar: eerst de opgestoken handen van de landen, en daarna hoeveel inwoners er samen achter die opgestoken handen staan.'],
@@ -1228,6 +1240,7 @@ export default {
         {
           id: 'join',
           title: 'Lid worden',
+          model: { id: 'world.power.enlarge.join', after: 0 },
           teach: [
             'Een land vraagt het lidmaatschap aan. Alle lidstaten moeten instemmen voordat het een kandidaat-lidstaat wordt en de onderhandelingen beginnen. Vakgebied na vakgebied neemt het land het EU-recht over. Daarna volgt een verdrag dat het Parlement steunt en elk lidland goedkeurt.\n\nDe eisen heten de Kopenhagen-criteria. Een land moet een stabiele democratie en rechtsstaat hebben, een werkende markteconomie, en de plichten van een lid aankunnen.',
             'In december 2026 waren er negen kandidaten. De onderhandelingen zijn geopend met Turkije (2005, sinds 2018 feitelijk stil), Montenegro (2012), Servië (2014), Albanië en Noord-Macedonië (2022), Moldavië en Oekraïne (2024). Met Bosnië en Herzegovina en met Georgië zijn ze nog niet geopend.\n\nKosovo is een mogelijke kandidaat. De laatste nieuwe lidstaat was Kroatië, in 2013.',
@@ -1403,6 +1416,7 @@ export default {
         {
           id: 'trias',
           title: 'Drie machten',
+          model: { id: 'world.power.regimes.trias', after: 0 },
           teach: [
             'Montesquieu schreef in 1748 dat drie machten elkaar in evenwicht moeten houden: wetten maken, besturen en rechtspreken. Zit alles in één hand, dan voert wie de wet bedenkt die ook uit.\n\nNederland spreidt de macht meer dan dat het haar scheidt: regering en parlement maken samen wetten, en het parlement controleert de regering. Een land waar ook machthebbers aan de wet gebonden zijn, heet een rechtsstaat.',
           ],
@@ -1423,6 +1437,7 @@ export default {
         {
           id: 'president',
           title: 'Drie bouwvormen',
+          model: { id: 'world.power.regimes.president', after: 1 },
           teach: [
             'In de Verenigde Staten is de president niet door het parlement gekozen. Hij is staatshoofd én leidt zelf het bestuur.\n\nIn Duitsland kiest het parlement de bondskanselier, die de regering leidt. De bondspresident is staatshoofd, met weinig politieke macht. Het Verenigd Koninkrijk kent een koning zonder politieke rol en een premier die de regering leidt.',
             'Frankrijk mengt de twee. De kiezers kiezen de president rechtstreeks, voor vijf jaar. Hij benoemt de premier. Die premier leidt de regering, en de regering legt verantwoording af aan het parlement.\n\nVandaar dat een Franse president en een Nederlandse premier heel verschillende banen hebben, ook al zitten ze aan dezelfde tafel.',
@@ -1566,6 +1581,7 @@ export default {
         {
           id: 'threshold',
           title: 'De drempel',
+          model: { id: 'world.power.voting.threshold', after: 0 },
           teach: [
             'Een kiesdrempel houdt kleine partijen buiten het parlement. In Duitsland heeft elke kiezer twee stemmen: één voor een kandidaat in het district, en een tweede die bepaalt hoeveel zetels een partij krijgt.\n\nEen partij met minder dan 5 procent van die tweede stemmen deelt niet mee, tenzij zij in minstens drie districten wint. Zo gold het bij de verkiezing van 2025.',
           ],
@@ -1576,6 +1592,7 @@ export default {
         {
           id: 'college',
           title: 'Kiesmannen',
+          model: { id: 'world.power.voting.college', after: 0 },
           teach: [
             'De Amerikaanse president wordt niet door de meeste stemmen in het hele land gekozen, maar door 538 kiesmannen. Wie er 270 haalt, wint. Een staat heeft er evenveel als leden in het Congres.\n\nIn alle staten behalve Maine en Nebraska krijgt de winnaar van de staat al diens kiesmannen. Daardoor kan de winnaar minder stemmen hebben dan de verliezer, zoals in 2000 en 2016.',
           ],
@@ -1586,6 +1603,7 @@ export default {
         {
           id: 'price',
           title: 'Wat elk stelsel kost',
+          model: { id: 'world.power.voting.price', after: 'example' },
           teach: [
             'Elk stelsel koopt iets en betaalt ervoor.\n\nEvenredig: voorstanders zeggen dat bijna elke stem meetelt en nieuwe ideeën binnenkomen. Tegenstanders zeggen dat je pas na het onderhandelen weet welke regering je krijgt.\n\nDistricten: voorstanders zeggen dat je je eigen lid kent en een regering kunt wegsturen. Tegenstanders zeggen dat stemmen op kleinere partijen vaak niets opleveren.',
             'Voor een drempel geldt hetzelfde.\n\nVoorstanders zeggen dat een parlement met minder partijen makkelijker een meerderheid vormt. Tegenstanders zeggen dat kiezers van kleine partijen dan buiten blijven.\n\nWelke prijs je liever betaalt, is een keuze waar redelijke mensen verschillend over denken.',
@@ -1709,6 +1727,7 @@ export default {
         {
           id: 'slow',
           title: 'Stap voor stap',
+          model: { id: 'world.power.backslide.slow', after: 1 },
           teach: [
             'Sinds de Koude Oorlog komen er minder staatsgrepen voor, schrijft politicoloog Nancy Bermeo (2016). Vaker is er democratische erosie: een democratie verzwakt stap voor stap. Een gekozen regering haalt de controles op zichzelf weg, met stappen die er wettelijk uitzien.\n\nVolgens haar is die nieuwe vorm wel makkelijker terug te draaien dan de oude.',
             'Met vier vragen herken je zulke stappen.\n\nKunnen rechters nog tegen de regering beslissen? Kan de pers nog vrij berichten? Verandert een partij de kiesregels waar zij zelf van wint? Controleert het parlement de regering nog?\n\nEén maatregel zegt weinig. Kijk of ze samenkomen, en of iemand nog nee kan zeggen.',
@@ -1720,6 +1739,7 @@ export default {
         {
           id: 'measure',
           title: 'Hoe men meet',
+          model: { id: 'world.power.backslide.measure', after: 1 },
           teach: [
             'V-Dem, met een instituut aan de universiteit van Göteborg, vraagt ruim 4.200 wetenschappers en landenexperts om scores op meer dan 600 kenmerken. Veel is niet direct te zien. In de wet staat dat een parlement de regering mag onderzoeken; of het dat ook doet, moet een kenner beoordelen (een expertoordeel). Een rekenmodel voegt de scores samen, met een onzekerheid. Elk jaar rekent V-Dem ook oudere jaren opnieuw uit.',
             'Het rapport gebruikt vier hokjes, uit Regimes of the World (2018): gesloten autocratie (geen verkiezingen met meer partijen), electorale autocratie (wel, maar niet vrij genoeg), electorale democratie (vrije verkiezingen) en liberale democratie (ook rechters en parlement houden de regering in toom). 21 landen zitten in een grijze zone: het is onzeker aan welke kant van de lijn ze horen. Freedom House telt anders: punten voor politieke rechten en burgerlijke vrijheden.',
@@ -1903,6 +1923,7 @@ export default {
         {
           id: 'sample',
           title: 'Wie is gevraagd',
+          model: { id: 'world.power.polls.sample', after: 0 },
           teach: [
             'Een peiling vraagt niet iedereen, maar een steekproef. Volgens het CBS is het grondprincipe dat die steekproef door loting tot stand komt, zodat niet alleen mensen meedoen die zich toevallig aanmelden.\n\nEen grotere steekproef geeft een preciezere schatting. Maar een enorme groep vrijwilligers op een website zegt niet vanzelf iets over alle kiezers.',
           ],
@@ -1913,6 +1934,7 @@ export default {
         {
           id: 'band',
           title: 'De band',
+          model: { id: 'world.power.polls.band', after: 0 },
           teach: [
             'Bij elke schatting hoort een onzekerheidsmarge. De Peilingwijzer voegt de peilingen van twee bureaus samen. Op 25 november 2026 gaf hij de grootste partij 27 tot 31 zetels, of 17,1 tot 19,6 procent.\n\nEen stap van 28 naar 29 valt binnen die band. Volgens het CBS kunnen verschillen die kleiner zijn dan de marge door toeval komen. Pas grotere verschillen wijzen op een echte verandering.',
           ],
@@ -1933,6 +1955,7 @@ export default {
         {
           id: 'landscape',
           title: 'Twee of veel partijen',
+          model: { id: 'world.power.polls.landscape', after: 0 },
           teach: [
             'De Franse politicoloog Maurice Duverger schreef in 1951 een vuistregel: in districten met één zetel ontstaan vaak twee grote blokken, bij evenredig tellen eerder meer partijen. Het is een neiging, geen wet: partijen met een sterke eigen regio kunnen haar doorbreken.\n\nIn 2023 kregen in Nederland 15 partijen zetels in de Tweede Kamer. De Verenigde Staten hebben in de praktijk een tweepartijenstelsel: twee grote partijen.',
           ],
@@ -2089,6 +2112,7 @@ export default {
         {
           id: 'organs',
           title: 'Drie organen en een hof',
+          model: { id: 'world.power.un.organs', after: 1 },
           teach: [
             'De VN heeft zes hoofdorganen. Drie hoor je vaak. In de Algemene Vergadering zitten alle leden, elk met één stem. De Veiligheidsraad, met vijftien leden, gaat over vrede en oorlog. Daarover gaat de volgende les. Het Secretariaat doet het dagelijkse werk, onder de secretaris-generaal.',
             'Het vierde om te onthouden is het Internationaal Gerechtshof, in het Vredespaleis in Den Haag. Het beslist juridische geschillen die staten aan het Hof voorleggen en geeft advies aan VN-organen.\n\nVerdachten van oorlogsmisdaden komen daar niet voor de rechter. Dat doet een ander hof, het Internationaal Strafhof, ook in Den Haag.',
@@ -2110,6 +2134,7 @@ export default {
         {
           id: 'differ',
           title: 'Wie zit waar',
+          model: { id: 'world.power.un.differ', after: 0 },
           teach: [
             'Houd drie dingen uit elkaar. Aan de tafel van de VN zit bijna elke staat: daar praten ze en maken ze afspraken. De NAVO is een kleinere groep die elkaar heeft beloofd te verdedigen. De EU maakt wetten voor haar lidstaten, zoals je in de lessen over de EU zag.\n\nDe leden verschillen. Noorwegen is wel lid van de NAVO, niet van de EU. Ierland is wel lid van de EU, niet van de NAVO. Nederland zit in alle drie.',
           ],
@@ -2248,6 +2273,7 @@ export default {
         {
           id: 'nine',
           title: 'Negen en geen nee',
+          model: { id: 'world.power.council.nine', after: 0 },
           teach: [
             'Een resolutie is de tekst van een besluit. Om die aan te nemen, moeten minstens negen leden voorstemmen. Gaat het om meer dan de werkwijze van de Raad, dan mag ook geen permanent lid tegenstemmen. Dat is het veto.\n\nWil een permanent lid niet voor zijn en ook niet blokkeren, dan kan het zich onthouden. Zijn er negen stemmen voor, dan gaat het besluit door.',
           ],
@@ -2410,6 +2436,7 @@ export default {
         {
           id: 'puzzle',
           title: 'Het raadsel',
+          model: { id: 'world.power.war.puzzle', after: 0 },
           teach: [
             'Oorlog kost beide kanten veel. Dan zou er een afspraak moeten zijn die beide liever hebben dan vechten. Waarom vinden ze die niet? Dat is de vraag van politicoloog James Fearon (1995).\n\nZijn antwoorden gaan uit van staten die goed rekenen. Daaraan kun je twijfelen; de volgende les doet dat. En uitleggen waarom een oorlog begon, is hem niet goedpraten.',
           ],
@@ -2441,6 +2468,7 @@ export default {
         {
           id: 'dilemma',
           title: 'Veiliger en onveiliger',
+          model: { id: 'world.power.war.dilemma', after: 0 },
           teach: [
             'Het veiligheidsdilemma: wat de ene staat doet om veiliger te zijn, maakt een andere vaak minder veilig. Robert Jervis beschreef dit in 1978. Doet die ander hetzelfde terug, dan kan er een wapenwedloop ontstaan.\n\nNoordland koopt patrouilleboten om zijn vissers te beschermen. Zuidland ziet boten die ook zijn haven kunnen blokkeren, en koopt er meer. Daarna voelen beide zich minder veilig, ook al wilde geen van beide aanvallen.',
           ],
@@ -2457,6 +2485,7 @@ export default {
         {
           id: 'deter',
           title: 'Afschrikken',
+          model: { id: 'world.power.war.deter', after: 0 },
           teach: [
             'Afschrikking is de ander van een stap afhouden door duidelijk te maken wat die hem kost. Daar zijn drie dingen voor nodig: je moet het kunnen, de ander moet geloven dat je het doet (geloofwaardigheid), en de boodschap moet aankomen. Thomas Schelling (1966) schreef over militaire macht als onderhandelingsmacht.\n\nHet faalt als niemand de dreiging gelooft of niemand weet waar de grens ligt.',
             'Beide rapporten over de Falklandoorlog gaan ook hierover. Franks: de Britten hadden Argentinië gewaarschuwd voor de gevolgen. Hun regering had begin maart 1982 breder kunnen nadenken over een extra afschrikkende stap. Of dat de landing had voorkomen, valt niet te zeggen.\n\nRattenbach: de Argentijnse regering rekende niet op een militair antwoord.\n\nOnze lezing: een waarschuwing schrikt alleen af als de ander haar gelooft.',
@@ -2478,6 +2507,7 @@ export default {
         {
           id: 'end',
           title: 'Hoe het ophoudt',
+          model: { id: 'world.power.war.end', after: 1 },
           teach: [
             'Joakim Kreutz (2010) telde hoe gewapende conflicten van 1946 tot 2005 eindigden. Vaker dan met een overwinning of een vredesakkoord hield het vechten gewoon op. Overwinningen kwamen meer voor bij korte conflicten.',
             'Drie soorten einde. Een overwinning: in de Falklandoorlog gaven de Argentijnse troepen zich op 14 juni 1982 over. Een bestand: Iran en Irak, 20 augustus 1988, zonder dat een van beide zich overgaf. Een vredesakkoord: voor Bosnië, getekend in Parijs op 14 december 1995.\n\nOver die drie gaat de les Drie oorlogen die voorbij zijn.',
@@ -2627,6 +2657,7 @@ export default {
         {
           id: 'construct',
           title: 'Bril drie: beelden',
+          model: { id: 'world.power.lenses.construct', after: 0 },
           teach: [
             'Constructivisme. Wie zo kijkt, zegt: wat een land wil, staat niet vast. Het hangt af van hoe landen zichzelf en elkaar zien, en van normen: wat ze gepast vinden.\n\nDe politicoloog Alexander Wendt vatte dat in 1992 kort samen in de titel van zijn artikel: “Anarchy is what states make of it”. Anarchie heeft volgens die titel dus geen vaste uitkomst: staten maken er zelf iets van.',
           ],
@@ -2795,6 +2826,7 @@ export default {
         {
           id: 'kinds',
           title: 'Drie soorten',
+          model: { id: 'world.power.wartypes.kinds', after: 0 },
           teach: [
             'Drie soorten hoor je het vaakst.\n\nTussen staten: het leger van het ene land tegen dat van het andere. Binnen een staat: de regering tegen een gewapende groep, vaak burgeroorlog genoemd. Binnen een staat met buitenlandse troepen: een andere regering stuurt soldaten om een kant te helpen.\n\nSinds de jaren zestig is binnen een staat de gewoonste soort. De koloniale oorlog, de vierde soort, hoort bij geschiedenis.',
           ],
@@ -2815,6 +2847,7 @@ export default {
         {
           id: 'stop',
           title: 'Als het schieten stopt',
+          model: { id: 'world.power.wartypes.stop', after: 0 },
           teach: [
             'Een bestand, ook wel staakt-het-vuren, is een afspraak om te stoppen met schieten. Het regelt wanneer en waar het schieten stopt, en soms wie erop toeziet. De oorlog is dan nog niet voorbij.\n\nEen vredesakkoord gaat verder. Het maakt een einde aan de oorlog en regelt hoe de partijen daarna met elkaar omgaan.\n\nJe hoort ook wel “wapenstilstand”. In de praktijk lopen die woorden door elkaar, dus kijk altijd wat er is afgesproken.',
           ],
@@ -3327,6 +3360,7 @@ export default {
         {
           id: 'counts',
           title: 'Drie soorten cijfers',
+          model: { id: 'world.power.warnews.counts', after: 1 },
           teach: [
             'Bij doden en gewonden lopen drie soorten door elkaar. Een geverifieerd minimum: een VN-kantoor gaat geval voor geval na. Een schatting van onderzoekers, die bij hun cijfer vaak “minstens” zetten. En een claim van een partij over eigen of andermans verliezen.',
             'De drie kunnen over dezelfde week ver uit elkaar liggen, zonder dat iemand liegt: ze meten niet hetzelfde. Vraag daarom altijd welk soort cijfer je voor je hebt, wie telde, hoe en over welke periode.',
