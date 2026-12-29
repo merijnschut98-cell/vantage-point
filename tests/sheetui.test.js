@@ -5,7 +5,7 @@ import assert from 'node:assert/strict';
 import { readFileSync } from 'node:fs';
 import { installFakeDom } from './fixtures/fakedom.js';
 import { defaultState } from '../src/core/storage.js';
-import { loadSheet, metaOf } from '../src/content/courses/index.js';
+import { loadSheet, loadModels, metaOf } from '../src/content/courses/index.js';
 import { translator, STRINGS } from '../src/i18n.js';
 
 installFakeDom();
@@ -18,10 +18,10 @@ const tick = (ms = 0) => new Promise((r) => setTimeout(r, ms));
 const doneState = (ids) => { const s = defaultState(); return { ...s, courses: { ...s.courses, eng: { ...s.courses.eng, lessons: Object.fromEntries(ids.map((id) => [id, { passed: 5 }])) } } }; };
 const FIRST = meta.topics[0].levels.slice(0, 2);
 
-async function open({ state = doneState(FIRST), lang = 'nl', sheet = real, params = {} } = {}) {
+async function open({ state = doneState(FIRST), lang = 'nl', sheet = real, params = {}, ...extra } = {}) {
   const calls = [];
   const app = {
-    t: translator(lang), lang, state, navSeq: 0, loadSheet: async () => sheet,
+    t: translator(lang), lang, state, navSeq: 0, loadSheet: async () => sheet, ...extra,
     go: (screen, p) => calls.push(['go', screen, p]),
     setState: () => { throw new Error('the sheet writes nothing'); },
     setSubject: (id) => calls.push(['subject', id]),
@@ -170,4 +170,67 @@ test('back while the screen is still loading goes to the module, not home', asyn
 
 test('the words exist in both languages', () => {
   for (const lang of ['en', 'nl']) for (const k of ['sheet', 'sheetCore', 'sheetAsk', 'sheetNum', 'sheetWarn', 'sheetTerms', 'sheetTurn', 'sheetFront', 'sheetLocked', 'sheetAfter', 'sheetToLesson', 'sheetCount']) assert.ok(STRINGS[lang][k], `${lang}: ${k}`);
+});
+
+// The model card (step "Model: ..." of the design): a quiet line on the back, and the card itself on a sheet from below.
+document.body = document.createElement('body');
+const models = await loadModels('eng.flow');
+const dialog = () => document.body.querySelector('[role="dialog"]');
+async function turned(opts = {}) {
+  const s = await open({ params: { topicId: 'takt' }, ...opts });
+  const card = s.cards()[1];
+  card.querySelector('.sheet-turn').click();
+  await tick(800);
+  return { ...s, card, line: card.querySelector('.sheet-model') };
+}
+
+test('the back names the model card; the front and a closed topic do not', async () => {
+  const s = await open({ params: { topicId: 'takt' } });
+  assert.equal(s.root.querySelector('.sheet-model'), null);
+  s.stop();
+  const b = await turned();
+  assert.equal(b.line.textContent, `Model: ${models['eng.flow.takt.lead'].name.nl}`);
+  assert.equal(b.line.tagName, 'BUTTON');
+  assert.equal(b.cards()[2].querySelector('.sheet-model'), null);
+  b.stop();
+});
+
+test('the line opens the model card as a dialog that turns; its cross returns to the same card', async () => {
+  const s = await turned();
+  s.line.click();
+  const d = dialog();
+  assert.equal(d.getAttribute('aria-modal'), 'true');
+  assert.ok(d.querySelector('.mc-front .mc-svg'));
+  d.querySelector('.mc-turn').click();
+  await tick(800);
+  assert.ok(d.querySelector('.mc-back dl'));
+  s.line.click();
+  assert.equal(document.body.querySelectorAll('[role="dialog"]').length, 1, 'once');
+  const cross = d.querySelector('[data-back]');
+  cross.click();
+  assert.equal(dialog(), null);
+  assert.ok(s.card.querySelector('.sheet-back'), 'still on its back');
+  assert.deepEqual(s.calls, []);
+  s.stop();
+});
+
+test('Escape closes the model card and not the sheet; leaving the screen takes it along', async () => {
+  const s = await turned();
+  s.line.click();
+  document.dispatchEvent('keydown', { key: 'Escape' });
+  assert.equal(dialog(), null);
+  assert.deepEqual(s.calls, []);
+  s.line.click();
+  s.stop();
+  assert.equal(dialog(), null);
+});
+
+test('without the model cards, or with an id they do not have, the sheet has no line', async () => {
+  const gone = await turned({ loadModels: async () => { throw new Error('offline'); } });
+  assert.ok(gone.card.querySelector('.sheet-back'));
+  assert.equal(gone.line, null);
+  gone.stop();
+  const none = await turned({ loadModels: async () => ({}) });
+  assert.equal(none.line, null);
+  none.stop();
 });

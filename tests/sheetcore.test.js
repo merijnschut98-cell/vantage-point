@@ -81,3 +81,10 @@ test('stored data of the wrong type never opens a topic or breaks', () => {
     assert.equal(sheetCards(sheet, meta, state, 'nl').length, 5);
   }
 });
+
+test('the model card is named only when the topic is open, and only where the sheet has one', () => {
+  assert.equal(sheetCards(sheet, meta, defaultState(), 'nl')[1].model, null);
+  const open = sheetCards(sheet, meta, withLessons(passed([...takt.levels.slice(0, 2), ...neck.levels.slice(0, 2)])), 'nl');
+  assert.equal(open[1].model, 'eng.flow.takt.lead');
+  assert.equal(open[2].model, null, 'bottleneck has no Basis or Werkkennis model');
+});

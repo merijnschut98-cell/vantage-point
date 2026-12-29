@@ -82,3 +82,13 @@ test('the list and the files agree, and a file carries its own name', async () =
   one(await allSheetProblems({ ids: ['eng.flow', 'pm.intake', 'pm.plan'], files: ['eng.flow', 'pm.intake'] }), /pm\.plan.*no file/);
   one(await allSheetProblems({ ids: ['pm.plan'], files: ['pm.plan'], load: async () => clone(sheet) }), /its id is pm\.intake/);
 });
+
+test('a model card is one that a Basis or Werkkennis micro lesson of this topic shows', () => {
+  assert.equal(scope(sheet).model, 'pm.intake.charter.layout');
+  assert.deepEqual(problems((s) => { delete scope(s).model; }), [], 'may be left out');
+  const re = /scope: model .* is not/;
+  one(problems((s) => { scope(s).model = 'pm.intake.nope'; }), re);
+  one(problems((s) => { scope(s).model = 'pm.intake.sipoc.whatis'; }), re); // Gevorderd
+  one(problems((s) => { scope(s).model = 'pm.intake.ask.layers'; }), re); // another topic
+  one(problems((s) => { scope(s).model = ''; }), re);
+});
