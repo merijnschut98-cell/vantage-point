@@ -79,11 +79,11 @@ export default {
     name: L('De stroppenhoek', 'The sling angle'),
     own: true,
     alt: L('Drie keer dezelfde last aan twee stroppen. Hoe verder de poten uit elkaar staan, hoe groter de kracht in elke poot.', 'The same load on two slings three times. The wider the legs, the larger the force in each leg.'),
-    draw: { angles: [0, 90, 120], per: L('kracht in elke poot, als deel van de last', 'force in each leg, as a share of the load') },
+    draw: { angle: L('hoek tussen de poten', 'angle between the legs'), angles: [0, 90, 120], per: L('kracht in elke poot, als deel van de last', 'force in each leg, as a share of the load') },
     parts: [
-      P('Recht omhoog', 'Straight up', 'Twee poten naast elkaar delen de last eerlijk: ieder de helft.', 'Two legs side by side share the load fairly: half each.'),
-      P('Wijder', 'Wider', 'De poten trekken nu ook naar elkaar toe. Die extra kracht tilt niets op.', 'The legs now also pull towards each other. That extra force lifts nothing.'),
-      P('120 graden', '120 degrees', 'De kracht in elke poot, als deel van de last, is hier alles: de tweede strop helpt niet.', 'The force in each leg, as a share of the load, is everything: two slings stop helping.'),
+      P('Recht omhoog', 'Straight up', 'Twee poten naast elkaar, zoals onder een hijsbalk, delen de last eerlijk: ieder de helft.', 'Two legs side by side, as under a lifting beam, share the load fairly: half each.'),
+      P('Wijder', 'Wider', 'Bij een grotere hoek tussen de poten trekken ze ook naar elkaar toe. Dat tilt niets op.', 'With a larger angle between the legs they also pull towards each other. That lifts nothing.'),
+      P('120 graden', '120 degrees', 'De kracht in elke poot, als deel van de last, is 100%. De tweede strop helpt niet meer.', 'The force in each leg, as a share of the load, is 100%. The second sling adds nothing.'),
     ],
     work: L('Iemand pakt een kortere strop omdat die toevallig klaarligt. De poten komen dan wijder te staan. Vraag of de strop daarvoor gemaakt is.', 'Someone grabs a shorter sling because it is at hand. The legs then spread wider. Ask whether the sling is made for that.'),
   },
@@ -101,7 +101,7 @@ export default {
       P('Neutrale lijn', 'Neutral line', 'In het midden van de hoogte gebeurt bijna niets. Materiaal daar draagt weinig bij.', 'In the middle of the height almost nothing happens. Material there adds little.'),
       P('I-profiel', 'I-beam', 'Hier geldt: materiaal ver van het midden doet het werk. Met dezelfde kilo’s buigt hij minder.', 'Here material far from the middle does the work. With the same kilos it bends less.'),
     ],
-    work: L('Een collega wil een gat in een beugel boren voor een kabel. Stel voor het midden van de hoogte: daar kost een gat veel minder dan aan de rand.', 'A colleague wants to drill a cable hole in a bracket. Suggest the middle of the height: a hole there costs far less than near an edge.'),
+    work: L('Een collega wil een gat in een beugel boren voor een kabel. Vraag de constructeur of het in het midden van de hoogte kan: daar kost een gat veel minder dan aan de rand.', 'A colleague wants to drill a cable hole in a bracket. Ask the designer whether it can go in the middle of the height: a hole there costs far less than near an edge.'),
   },
 
   // A singularity keeps climbing with a finer mesh, a real peak settles.
@@ -114,8 +114,8 @@ export default {
     draw: {
       x: L('fijner mesh', 'finer mesh'), y: L('spanning in de piek', 'stress in the peak'),
       lines: [
-        { name: L('blijft klimmen', 'keeps climbing'), pts: [[6, 24], [24, 38], [44, 52], [64, 66], [82, 79], [96, 92]] },
-        { name: L('stabiliseert', 'settles'), pts: [[6, 14], [24, 34], [44, 45], [64, 49], [82, 50], [96, 50]] },
+        { name: L('blijft klimmen', 'keeps climbing'), pts: [[6, 22], [24, 35], [42, 48.5], [60, 62], [78, 76], [96, 90]] },
+        { name: L('stabiliseert', 'settles'), pts: [[6, 13.2], [12, 25.3], [18, 33.5], [24, 38.9], [32, 43.5], [42, 46.7], [54, 48.5], [68, 49.4], [82, 49.8], [96, 49.9]] },
       ],
     },
     parts: [
@@ -143,28 +143,30 @@ export default {
     parts: [
       P('Verklaring', 'Declaration', 'De maker zegt dat het klopt met de order. Er staan geen uitslagen bij.', 'The maker says it matches the order. There are no results with it.'),
       P('Testrapport', 'Test report', 'Uitslagen van routinecontroles bij de maker, niet per se van wat jij krijgt.', 'Results of routine tests at the maker, not necessarily of what you get.'),
-      P('Certificaat', 'Certificate', 'Uitslagen van de partij zelf. Bij 3.2 tekent ook een tweede keurder mee.', 'Results of the batch itself. With 3.2 a second inspector signs as well.'),
+      P('Certificaat', 'Certificate', 'Uitslagen van de partij zelf. Bij 3.2 tekent ook een tweede keurder: van de koper of onafhankelijk.', 'Results of the batch itself. With 3.2 a second inspector signs too: the buyer’s or an independent one.'),
     ],
     work: L('Een monteur last een leuning en krijgt er een 2.2 bij. Voor een leuning kan dat genoeg zijn; vraag wat de order eist.', 'A fitter welds a handrail and gets a 2.2 with the steel. For a handrail that may be enough; ask what the order requires.'),
   },
 
   // Fatigue fracture faces: beach marks from the start, a final zone that broke at once; ratchet marks between several
   // starts (lesson text). https://en.wikipedia.org/wiki/Fatigue_(material) (beach marks) opened 2026-12-29.
+  // The critical crack size follows from the load and the toughness of the steel: MIT 2.002, lecture 20,
+  // https://www.ocw.mit.edu/courses/2-002-mechanics-and-materials-ii-spring-2004/ opened 2026-12-29.
   'eng.mechanics.fracture.fatigue': {
     shape: 'fracfaces',
     name: L('Twee vermoeiingsbreuken', 'Two fatigue fractures'),
     own: true,
     alt: L('Twee ronde breukvlakken. Links een startpunt met rustlijnen en een kleine restbreuk, rechts trapjes rondom en een grote restbreuk.', 'Two round fracture faces. Left one start with beach marks and a small final zone, right steps all round and a large one.'),
     draw: {
-      left: { name: L('weinig rest', 'little left'), note: L('rustlijnen', 'beach marks') },
-      right: { name: L('veel rest', 'much left'), note: L('ratchetlijnen', 'ratchet marks') },
+      left: { name: L('kleine restbreuk', 'small final zone'), note: L('rustlijnen', 'beach marks') },
+      right: { name: L('grote restbreuk', 'large final zone'), note: L('ratchetlijnen', 'ratchet marks') },
       rest: L('restbreuk', 'final zone'),
     },
     parts: [
       P('Rustlijnen', 'Beach marks', 'Bogen die de scheur achterliet. Ze wijzen als kringen terug naar het startpunt.', 'Arcs the crack left behind. Like ripples they point back to the start.'),
       P('Ratchetlijnen', 'Ratchet marks', 'Trapjes aan de rand, waar twee scheuren die apart begonnen elkaar ontmoeten.', 'Little steps on the rim, where two cracks that started apart meet.'),
-      P('Restbreuk', 'Final zone', 'Het stuk dat het tot het laatst volhield. Hoe groter, hoe zwaarder de as het had.', 'The piece that held out to the end. The larger it is, the harder the shaft had it.'),
-      P('Weinig rest, veel rest', 'Little left, much left', 'De grootte van dat stuk vertelt iets over de belasting, niet over het staal.', 'The size of that piece tells you about the load, not about the steel.'),
+      P('Restbreuk', 'Final zone', 'Het stuk dat het tot het laatst volhield. Dat brak in één keer.', 'The piece that held out to the end. It broke all at once.'),
+      P('Kleine restbreuk, grote restbreuk', 'Small final zone, large final zone', 'Groot wijst op een zware last. Taai staal houdt wel langer vol dan bros staal.', 'Large points to a heavy load. Tough steel does hold out longer than brittle steel.'),
     ],
     work: L('Na een breuk wil iemand de vlakken schoonborstelen voor een mooie foto. Houd hem tegen: de lijnen zijn het bewijs.', 'After a break someone wants to brush the faces clean for a nice photo. Stop him: the lines are the evidence.'),
   },
@@ -177,9 +179,9 @@ export default {
     alt: L('Een golvende lijn rond een middenlijn. De hoogte van top tot dal is de wijdte, de helft daarvan de amplitude.', 'A wave around a middle line. The height from peak to trough is the range, half of that the amplitude.'),
     draw: {
       x: L('tijd', 'time'), y: L('spanning', 'stress'),
-      lines: [{ pts: [[0, 55], [4, 68], [8, 78], [12, 82], [16, 78], [20, 68], [24, 55], [28, 42], [32, 32], [36, 28], [40, 32], [44, 42], [48, 55], [52, 68], [56, 78], [60, 82], [64, 78], [68, 68], [72, 55]] }],
+      lines: [{ pts: [[0, 55], [2, 63.3], [4, 70.9], [6, 76.8], [8, 80.7], [10, 82], [12, 80.7], [14, 76.8], [16, 70.9], [18, 63.3], [20, 55], [22, 46.7], [24, 39.1], [26, 33.2], [28, 29.3], [30, 28], [32, 29.3], [34, 33.2], [36, 39.1], [38, 46.7], [40, 55], [42, 63.3], [44, 70.9], [46, 76.8], [48, 80.7], [50, 82]] }],
       level: { y: 55, label: L('middenspanning', 'mean stress'), right: true, below: true },
-      spans: [{ x: 76, from: 55, to: 82, label: L('amplitude', 'amplitude'), width: 66 }, { x: 36, from: 28, to: 82, label: L('wijdte', 'range'), width: 60, dy: 22 }],
+      spans: [{ x: 74, from: 55, to: 82, label: L('amplitude', 'amplitude'), width: 66 }, { x: 55, from: 28, to: 82, label: L('wijdte', 'range'), width: 50, dy: 48 }],
     },
     parts: [
       P('Wijdte', 'Range', 'Van het laagste tot het hoogste punt van de spanning in de tijd. Voor lassen telt vooral dit.', 'From the lowest to the highest point of the stress over time. For welds this counts most.'),
@@ -234,12 +236,12 @@ export default {
     draw: { x: L('dichtheid', 'density'), y: L('sterkte', 'strength'), guide: L('gelijke sterkte per kg', 'equal strength per kg'), groups: [
       { name: L('kunststof', 'plastics'), at: [72, 188], size: [46, 26] },
       { name: L('composiet', 'composites'), at: [112, 72], size: [48, 28] },
-      { name: L('aluminium', 'aluminium'), at: [178, 120], size: [46, 25] },
-      { name: L('staal', 'steel'), at: [248, 92], size: [36, 34] },
+      { name: L('aluminium', 'aluminium'), at: [172, 122], size: [42, 24] },
+      { name: L('staal', 'steel'), at: [252, 74], size: [34, 40] },
     ] },
     parts: [
       P('Twee assen', 'Two axes', 'Dichtheid en sterkte, allebei op een schaal waar elke stap tien keer zo groot is.', 'Density and strength, both on a scale where each step is ten times larger.'),
-      P('Vlekken', 'Patches', 'Elke familie, zoals kunststof, composiet, aluminium of staal, heeft een eigen gebied.', 'Each family, such as plastics, composites, aluminium or steel, has its own area.'),
+      P('Vlekken', 'Patches', 'Elke familie, zoals kunststof, composiet, aluminium of staal, heeft een eigen gebied. Dit is een schets.', 'Each family, such as plastics, composites, aluminium or steel, has its own area. This is a sketch.'),
       P('Lijn', 'Line', 'De lijn van gelijke sterkte per kg. Wat erboven ligt, doet het beter.', 'The line of equal strength per kg. Whatever lies above it does better.'),
       P('Daarna', 'Then', 'De kaart maakt een korte lijst. Maakbaarheid, levering en prijs komen erna.', 'The chart makes a short list. Making it, supply and price come next.'),
     ],

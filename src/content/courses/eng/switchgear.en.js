@@ -1821,7 +1821,7 @@ export default {
     },
     {
       id: 'eng.switchgear.studies',
-      gist: 'Solar parks and other generators on MV feeders can cause blinding, sympathetic tripping and islanding, so redo the protection study when a large generator connects.',
+      gist: 'Generators on MV feeders can cause sympathetic tripping, islanding and sometimes blinding, so redo the protection study when a large generator connects.',
       title: 'Protection in a grid full of solar parks',
       pre: [
         {
@@ -1837,8 +1837,8 @@ export default {
           title: 'Blinding and sympathetic tripping',
           model: { id: 'eng.switchgear.studies.blinding', after: 0 },
           teach: [
-            'Protection was designed for current flowing one way: from the substation out to the customers. Solar parks, wind turbines and batteries on MV feeders change that. Current can now flow back, and part of a fault current comes from the middle of the feeder.\n\nThat raises three classic problems: protection blinding, sympathetic tripping and islanding. Each is a reason to redo the protection study when a large generator connects.',
-            'Protection blinding: a park between the substation and a fault feeds part of the fault current itself, so the relay in the substation sees less. A fault at the far end may drop below its setting and not trip, or trip late.\n\nSympathetic tripping: a fault on a neighbouring feeder draws current out of the park, backwards through its own feeder. A non-directional relay there trips a healthy feeder. The usual fix is directional overcurrent protection, which only trips for current flowing out to the fault.',
+            'Protection was designed for current flowing one way: from the substation out to the customers. Solar parks, wind turbines and batteries on MV feeders change that. Current can now flow back, and part of a fault current comes from the middle of the feeder.\n\nThat can lead to three things: protection blinding, sympathetic tripping and islanding. They are a reason to redo the protection study when a large generator connects.',
+            'Protection blinding: a park between the substation and a fault feeds part of the fault current itself, so the relay in the substation sees less. A fault at the far end may then trip late or not at all. In Dutch cable grids, with ample fault current, that is rare.\n\nSympathetic tripping: a fault on a neighbouring feeder draws current out of the park, backwards through its own feeder. A non-directional relay there trips a healthy feeder. Usual fix: directional overcurrent protection, which trips only for current into the feeder.',
           ],
           why: [
             'A relay only looks at the current that passes through it. If a source sits halfway along the feeder, part of the fault current bypasses the relay or even flows backwards. That is where the problems come from.',
@@ -1852,7 +1852,7 @@ export default {
             kind: 'faded',
             text: 'At Liander, a 10 kV feeder with a 12 MW solar park has tripped four times in two months without any fault on it. Each time, at the same moment, there was a cable fault on another feeder of the same substation. The relay on the park’s feeder is a non-directional overcurrent relay from 2004.',
             ask: 'What is probably going on, and what do you ask?',
-            reveal: 'Likely sympathetic tripping: during the fault on the other feeder, the park fed current backwards through its own feeder to the busbar and on into the fault, and the non-directional relay tripped. The park and its customers lost supply for a fault elsewhere.\n\nAsk: do the relay records show the current direction and size at those moments? Was a protection study done when the park connected, and did it look at faults on the neighbouring feeders? The usual fix is a directional relay or element on this feeder. And while at it: is the substation relay still blinded for far-end faults?',
+            reveal: 'Likely sympathetic tripping: during the fault on the other feeder, the park fed current backwards through its own feeder to the busbar and on into the fault, and the non-directional relay tripped. The park and its customers lost supply for a fault elsewhere.\n\nAsk: do the relay records show the current direction and size at those moments? Was a protection study done when the park connected, and did it look at faults on the neighbouring feeders? The usual fix is a directional relay or element on this feeder. And while at it: does the substation relay still see the smallest fault at the far end?',
           },
           ask: ['r1', 'r2', 'c0'],
         },

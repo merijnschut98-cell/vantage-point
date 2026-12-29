@@ -6,23 +6,18 @@ const small = (x, y, s, o = {}) => text(x, y, s, { font: 13, ...o, cls: `mc-s ${
 const dot = (x, y, r, cls) => el('circle', { class: cls, cx: r1(x), cy: r1(y), r });
 const trace = (pts, cls) => path(`M${pts.map((p) => p.map(r1).join(' ')).join('L')}`, cls);
 
-// One or two lines over the same axis, points 0 to 100 in both directions. The second line is dashed. level: a named
-// line across; band: a named strip between two heights; marks: a named point; spans: a measured height; zones: names along the foot.
+// One or two lines over the same axis, points 0 to 100 in both directions. The second line is dashed. level and floor: a named
+// line across; marks: a named point; spans: a measured height; zones: names along the foot.
 export function duo(m, L) {
-  const { lines, level, band, marks = [], zones = [] } = m;
+  const { lines, level, marks = [], zones = [] } = m;
   need(lines.length >= 1 && lines.length <= 2 && lines.every((l) => l.pts.length > 1), 'lines: one or two, each of two points or more');
   const [x0, x1, y0, y1] = [10, 292, 222, 30];
   const X = (v) => x0 + ((x1 - x0) * v) / 100;
   const Y = (v) => y0 + ((y1 - y0) * v) / 100;
   const out = [];
-  if (band) {
-    out.push(rect(x0, Y(band.hi), x1 - x0, Y(band.lo) - Y(band.hi), 'mc-zone', 0));
-    out.push(...small(x1, Y(band.hi) - 8, L(band.top), { anchor: 'end', width: 140, cls: 'mc-m' }));
-    out.push(...small(x1, Y(band.lo) + 13, L(band.bottom), { anchor: 'end', width: 140, cls: 'mc-m' }));
-  }
-  if (level) {
-    out.push(line(x0, Y(level.y), x1, Y(level.y), 'mc-stop'));
-    out.push(...small(level.right ? x1 : x0 + 6, Y(level.y) + (level.below ? 13 : -9), L(level.label), { anchor: level.right ? 'end' : 'start', width: 250 }));
+  for (const v of [level, m.floor].filter(Boolean)) {
+    out.push(line(x0, Y(v.y), x1, Y(v.y), 'mc-stop'));
+    out.push(...small(v.right ? x1 : x0 + 6, Y(v.y) + (v.below ? 13 : -9), L(v.label), { anchor: v.right ? 'end' : 'start', width: 250 }));
   }
   out.push(line(x0, y0, x1, y0, 'mc-axis'), line(x0, y0, x0, y1 - 12, 'mc-axis'));
   lines.forEach((l, i) => out.push(trace(l.pts.map(([x, y]) => [X(x), Y(y)]), i ? 'mc-dash' : 'mc-curve')));
@@ -58,8 +53,9 @@ export function queues(m, L) {
     out.push(rect(2, y, 296, 120, i ? 'mc-cell' : 'mc-cell-on', 8));
     const on = i ? '' : 'mc-on';
     out.push(...text(150, y + 20, L(q.name), { width: 280, cls: `mc-b ${on}`.trim() }));
-    for (let k = 0; k < 6; k++) out.push(dot(30 + k * 26, y + 54, 9, 'mc-gap'), path(`M${20 + k * 26} ${y + 76}Q${30 + k * 26} ${y + 57} ${40 + k * 26} ${y + 76}Z`, 'mc-gap'));
-    out.push(line(190, y + 64, 216, y + 64, on ? 'mc-rule' : 'mc-line'), arrow(226, y + 64, 1, 0, on ? 'mc-head-bone' : 'mc-head-m', 10));
+    const who = i ? 'mc-node-on' : 'mc-gap';
+    for (let k = 0; k < 6; k++) out.push(dot(30 + k * 26, y + 54, 9, who), path(`M${20 + k * 26} ${y + 76}Q${30 + k * 26} ${y + 57} ${40 + k * 26} ${y + 76}Z`, who));
+    out.push(on ? rect(190, y + 63, 26, 2, 'mc-head-bone', 0) : line(190, y + 64, 216, y + 64, 'mc-line'), arrow(226, y + 64, 1, 0, on ? 'mc-head-bone' : 'mc-head-m', 10));
     out.push(rect(232, y + 40, 40, 40, 'mc-gap', 3), line(252, y + 44, 252, y + 78, 'mc-rule'));
     out.push(...small(150, y + 100, `${L(m.fix)}: ${L(q.fix)}`, { width: 280, cls: on }));
   });
@@ -71,9 +67,9 @@ export function shift(m, L) {
   const out = [rect(2, 30, 140, 190, 'mc-cell-on', 10), rect(158, 30, 140, 190, 'mc-cell', 10)];
   out.push(...text(72, 16, L(m.inside), { width: 140, cls: 'mc-b' }), ...text(228, 16, L(m.outside), { width: 140, cls: 'mc-b' }));
   const side = (x, dir, s, on) => {
-    out.push(rect(x - 30, 62, 60, 56, 'mc-gap', 4), path(`M${x - 36} 62L${x} 42L${x + 36} 62`, 'mc-frame'));
+    out.push(rect(x - 30, 62, 60, 56, 'mc-gap', 4), path(`M${x - 36} 62L${x} 42L${x + 36} 62Z`, on ? 'mc-gap' : 'mc-frame'));
     out.push(rect(x - 6, 92, 12, 26, 'mc-cell', 1));
-    out.push(line(x, dir < 0 ? 128 : 160, x, dir < 0 ? 152 : 136, on ? 'mc-rule' : 'mc-arc'), arrow(x, dir < 0 ? 162 : 126, 0, -dir, on ? 'mc-head-bone' : 'mc-head', 13));
+    out.push(on ? rect(x - 1.5, 128, 3, 26, 'mc-head-bone', 0) : line(x, 160, x, 136, 'mc-arc'), arrow(x, dir < 0 ? 162 : 126, 0, -dir, on ? 'mc-head-bone' : 'mc-head', 13));
     out.push(...text(x, 192, L(s), { width: 130, cls: on ? 'mc-b mc-on' : 'mc-b' }));
   };
   side(72, -1, m.less, true);
@@ -118,11 +114,10 @@ export function busbar(m, L) {
   return [out, 318];
 }
 
-// A station, a solar park halfway and a short circuit at the far end: who feeds it, and what the station sees.
+// A station, a generator (the G of a one-line diagram) halfway and a short circuit at the far end: who feeds it, and what the station sees.
 export function parkfeed(m, L) {
   const out = [rect(4, 78, 56, 70, 'mc-cell', 6), line(60, 112, 268, 112, 'mc-spine')];
-  out.push(rect(132, 180, 68, 40, 'mc-cell-on', 4), line(166, 180, 166, 112, 'mc-bone'));
-  for (const x of [149, 166, 183]) out.push(line(x, 184, x, 216, 'mc-rule'));
+  out.push(line(166, 178, 166, 112, 'mc-bone'), dot(166, 200, 22, 'mc-node-on'), ...text(166, 201, 'G', { width: 30, cls: 'mc-big mc-on' }));
   out.push(path('M278 90L262 116H276L266 140L296 106H281L290 90Z', 'mc-warn'));
   const flow = (x, y, dx, len) => out.push(line(x, y, x + dx * len, y, 'mc-arc'), arrow(x + dx * (len + 8), y, dx, 0, 'mc-head', 11));
   flow(72, 94, 1, 40);
@@ -144,4 +139,25 @@ export function ownline(m, L) {
   out.push(...small(64, 88, L(m.station), { width: 76 }), ...small(222, 116, L(m.breaker), { width: 140 }), ...small(178, 203, L(m.trafo), { anchor: 'end', width: 74 }));
   out.push(...small(222, 244, L(m.factory), { width: 100 }), ...small(132, 286, L(m.line), { width: 260, cls: 'mc-m' }));
   return [out, 300];
+}
+
+// The voltage at the far end of a street over a year, for three tap settings and for a heavier winter: which reach fits the band?
+export function tapfit(m, L) {
+  const { lo, hi, bars } = m;
+  need(bars.length === 4 && bars.every((b) => b.lo < b.hi), 'bars: exactly four, each from low to high');
+  const [ends, top, foot] = [bars.flatMap((b) => [b.lo, b.hi]), 40, 214];
+  const [min, max] = [Math.min(lo, ...ends), Math.max(hi, ...ends)];
+  const Y = (v) => foot - ((foot - top) * (v - min)) / (max - min);
+  const out = [rect(2, Y(hi), 296, Y(lo) - Y(hi), 'mc-zone', 0), line(2, Y(hi), 298, Y(hi), 'mc-hop'), line(2, Y(lo), 298, Y(lo), 'mc-hop')];
+  out.push(...small(4, Y(hi) - 10, `${hi} V`, { anchor: 'start', width: 50 }), ...small(4, Y(lo) + 12, `${lo} V`, { anchor: 'start', width: 50 }));
+  bars.forEach((b, i) => {
+    const x = 74 + i * 66;
+    const [a, z] = [Math.max(b.lo, lo), Math.min(b.hi, hi)];
+    out.push(rect(x - 14, Y(z), 28, Y(a) - Y(z), 'mc-cell-on', 0));
+    if (b.hi > hi) out.push(rect(x - 14, Y(b.hi), 28, Y(hi) - Y(b.hi), 'mc-warn', 0));
+    if (b.lo < lo) out.push(rect(x - 14, Y(lo), 28, Y(b.lo) - Y(lo), 'mc-warn', 0));
+    out.push(...small(x, foot + 32, L(b.name), { width: 66 }));
+  });
+  out.push(...small(150, 14, `${L(m.top)} ↑`, { width: 280, cls: 'mc-m' }), ...small(150, foot + 70, `${L(m.bottom)} ↓`, { width: 280, cls: 'mc-m' }));
+  return [out, foot + 86];
 }

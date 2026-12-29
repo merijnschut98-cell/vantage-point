@@ -1501,7 +1501,7 @@ export default {
           title: 'The compensation scheme',
           model: { id: 'eng.gridops.control.compensation', after: 0 },
           teach: [
-            'The compensation scheme: for an interruption of 4 to 8 hours a small connection (up to 3 × 25 A) gets € 35, plus € 20 for each further 4 hours. Larger small-consumption connections (3 × 35 to 3 × 80 A) get € 195 plus € 100 per 4 hours. Only full 4-hour periods count. The operator pays within 6 months, unasked; planned work and some exceptional situations are excluded (ACM).\n\nSo the difference between 3 h 50 and 4 h 10 is money too.',
+            'The compensation scheme: a small connection (up to 3 × 25 A) gets € 35 for 4 to 8 hours without power, plus € 20 per further full 4 hours. Larger small-consumption connections (3 × 35 to 3 × 80 A) get € 195 plus € 100 per 4 hours. That starts after 2 hours for an MV fault, 1 hour for HV. The operator pays unasked, within 6 months, not for planned work.\n\nSo the difference between 3 h 50 and 4 h 10 is money too.',
           ],
           why: [
             'The scheme counts in full blocks of four hours, not per hour or minute. An interruption just under the limit falls in a lower block than one just above it, and that difference is money straight away.',

@@ -1826,7 +1826,7 @@ export default {
     },
     {
       id: 'eng.switchgear.studies',
-      gist: 'Zonneparken en andere opwekkers op MS-strengen kunnen verblinding, onterecht afschakelen en eilandbedrijf veroorzaken, dus doe de beveiligingsstudie opnieuw als een grote opwekker aansluit.',
+      gist: 'Zonneparken en andere opwekkers op MS-strengen kunnen onterecht afschakelen, eilandbedrijf en soms verblinding veroorzaken, dus doe de beveiligingsstudie opnieuw als een grote opwekker aansluit.',
       title: 'Beveiliging in een net vol zonneparken',
       pre: [
         {
@@ -1842,8 +1842,8 @@ export default {
           title: 'Verblinding en onterecht afschakelen',
           model: { id: 'eng.switchgear.studies.blinding', after: 0 },
           teach: [
-            'Beveiliging is ontworpen voor stroom die één kant op loopt: van het onderstation naar de klanten. Zonneparken, windturbines en batterijen op MS-strengen veranderen dat. Stroom kan nu terug lopen, en een deel van een foutstroom komt uit het midden van de streng.\n\nDat geeft drie klassieke problemen: verblinding (protection blinding), onterecht afschakelen (sympathetic tripping) en eilandbedrijf (islanding). Elk is een reden om de beveiligingsstudie opnieuw te doen als een grote opwekker aansluit.',
-            'Verblinding: een park tussen het onderstation en een fout levert zelf een deel van de foutstroom, dus het relais in het onderstation ziet minder. Een fout helemaal aan het eind kan onder zijn instelling zakken en niet of te laat afschakelen.\n\nOnterecht afschakelen: een fout op een streng ernaast trekt stroom uit het park, achteruit door zijn eigen streng. Een niet-richtingsgevoelig relais daar schakelt een gezonde streng af. De gebruikelijke oplossing is richtingsgevoelige overstroombeveiliging (directional overcurrent protection), die alleen afschakelt bij stroom die naar de fout wegloopt.',
+            'Beveiliging is ontworpen voor stroom die één kant op loopt: van het onderstation naar de klanten. Zonneparken, windturbines en batterijen op MS-strengen veranderen dat. Stroom kan nu terug lopen, en een deel van een foutstroom komt uit het midden van de streng.\n\nDat kan drie dingen geven: verblinding (protection blinding), onterecht afschakelen (sympathetic tripping) en eilandbedrijf (islanding). Ze zijn een reden om de beveiligingsstudie opnieuw te doen als een grote opwekker aansluit.',
+            'Verblinding: een park tussen het onderstation en een fout levert zelf een deel van de foutstroom, dus het relais in het onderstation ziet minder. Een fout helemaal aan het eind schakelt dan soms niet of te laat af. In Nederlandse kabelnetten, met veel foutstroom, is dat zeldzaam.\n\nOnterecht afschakelen: een fout op een streng ernaast trekt stroom uit het park, achteruit door zijn eigen streng. Een niet-richtingsgevoelig relais daar schakelt een gezonde streng af. Wat meestal helpt: richtingsgevoelige overstroombeveiliging (directional overcurrent protection), die alleen afschakelt bij stroom de streng in.',
           ],
           why: [
             'Een relais kijkt alleen naar de stroom die er zelf doorheen loopt. Staat er een bron halverwege de streng, dan loopt een deel van de foutstroom langs het relais of juist achteruit. Daar komen de problemen vandaan.',
@@ -1857,7 +1857,7 @@ export default {
             kind: 'faded',
             text: 'Bij Liander is een 10 kV-streng met een zonnepark van 12 MW in twee maanden vier keer uitgeschakeld zonder fout op die streng. Elke keer was er op hetzelfde moment een kabelfout op een andere streng van hetzelfde onderstation. Het relais op de streng van het park is een niet-richtingsgevoelig overstroomrelais uit 2004.',
             ask: 'Wat is er waarschijnlijk aan de hand, en wat vraag je?',
-            reveal: 'Waarschijnlijk onterecht afschakelen: tijdens de fout op de andere streng voedde het park stroom achteruit door zijn eigen streng naar de rail en verder de fout in, en het niet-richtingsgevoelige relais schakelde af. Het park en zijn klanten verloren hun voeding door een fout elders.\n\nVraag: laten de relaisregistraties richting en grootte van de stroom op die momenten zien? Is er een beveiligingsstudie gedaan toen het park aansloot, en keek die naar fouten op de strengen ernaast? De gebruikelijke oplossing is een richtingsgevoelig relais of element op deze streng. En meteen: is het relais in het onderstation nog verblind voor fouten aan het eind?',
+            reveal: 'Waarschijnlijk onterecht afschakelen: tijdens de fout op de andere streng voedde het park stroom achteruit door zijn eigen streng naar de rail en verder de fout in, en het niet-richtingsgevoelige relais schakelde af. Het park en zijn klanten verloren hun voeding door een fout elders.\n\nVraag: laten de relaisregistraties richting en grootte van de stroom op die momenten zien? Is er een beveiligingsstudie gedaan toen het park aansloot, en keek die naar fouten op de strengen ernaast? De gebruikelijke oplossing is een richtingsgevoelig relais of element op deze streng. En meteen: ziet het relais in het onderstation ook de kleinste fout aan het eind nog?',
           },
           ask: ['r1', 'r2', 'c0'],
         },

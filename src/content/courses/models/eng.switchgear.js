@@ -78,15 +78,15 @@ export default {
     draw: {
       x: L('tijd', 'time'), y: L('spanning', 'voltage'),
       lines: [
-        { name: L('wat de opening aankan', 'what the gap can take'), pts: [[0, 4], [8, 30], [18, 52], [32, 70], [50, 82], [70, 89], [100, 93]] },
-        { name: L('wederkerende spanning', 'recovery voltage'), pts: [[0, 0], [7, 11], [14, 28], [22, 47], [29, 55], [37, 46], [46, 33], [55, 37], [64, 48], [73, 46], [84, 40], [100, 43]] },
+        { name: L('wat de opening aankan', 'what the gap can take'), pts: [[0, 3], [3, 14.6], [6, 24.7], [10, 36.2], [14, 45.8], [19, 55.6], [25, 64.8], [32, 72.8], [40, 79.2], [50, 84.6], [62, 88.6], [76, 91.1], [100, 93]] },
+        { name: L('wederkerende spanning', 'recovery voltage'), pts: [[0, 0], [4, 7.8], [8, 19.2], [12, 31.2], [16, 41.6], [20, 48.9], [24, 52.6], [29, 52.5], [34, 48.5], [39, 42.9], [45, 36.6], [51, 33], [57, 32.3], [63, 34], [69, 36.6], [75, 38.8], [81, 40], [88, 40], [94, 39.2], [100, 38.2]] },
       ],
     },
     parts: [
-      P('Stroomnul', 'Current zero', 'Het begin van de tijd op de as: de boog heeft even geen energie en gaat uit.', 'The start of the time axis: for a moment the arc has no energy and goes out.'),
+      P('Stroomnul', 'Current zero', 'Links begint de tijd: de boog krijgt even geen energie en gaat uit. De lijnen zijn een schets.', 'Time starts on the left: briefly the arc gets no energy and goes out. This is a sketch.'),
       P('Wat de opening aankan', 'What the gap can take', 'Hoe de ruimte tussen de contacten weer gaat isoleren. Dat kost even tijd.', 'How the space between the contacts starts to insulate again. That takes a moment.'),
       P('Wederkerende spanning', 'Recovery voltage', 'Het net zet direct weer spanning op de open contacten, en snel.', 'The grid puts voltage back on the open contacts at once, and fast.'),
-      P('Als ze kruisen', 'If they cross', 'Komt de stippellijn boven de volle, dan is de poging mislukt.', 'If the dashed line gets above the solid one, the attempt has failed.'),
+      P('Als ze kruisen', 'If they cross', 'Komt de stippellijn boven de volle, dan slaat de boog opnieuw door en loopt de stroom weer.', 'If the dashed line gets above the solid one, the arc strikes again and the current flows on.'),
     ],
     work: L('Uit een test blijkt dat de contacten van een oude schakelaar traag openen. Vraag of de opening dan nog op tijd sterk genoeg is.', 'A test shows that the contacts of an old breaker open slowly. Ask whether the gap is then still strong enough in time.'),
   },
@@ -140,34 +140,37 @@ export default {
     draw: {
       x: L('afstand', 'distance'), y: L('kortsluitstroom', 'fault current'),
       lines: [
-        { name: L('grootste', 'largest'), pts: [[0, 94], [15, 74], [30, 62], [50, 51], [75, 42], [100, 36]] },
-        { name: L('kleinste', 'smallest'), pts: [[0, 68], [15, 53], [30, 44], [50, 35], [75, 28], [100, 23]] },
+        { name: L('grootste', 'largest'), pts: [[0, 94], [5, 87], [10, 80.9], [16, 74.7], [23, 68.6], [31, 62.7], [40, 57.1], [50, 52], [62, 47], [75, 42.5], [88, 38.9], [100, 36]] },
+        { name: L('kleinste', 'smallest'), pts: [[0, 68], [5, 62], [10, 57], [16, 52], [23, 47.1], [31, 42.6], [40, 38.4], [50, 34.7], [62, 31], [75, 27.8], [88, 25.3], [100, 23.3]] },
       ],
       level: { y: 14, label: L('instelling van de beveiliging', 'protection setting'), below: true },
     },
     parts: [
       P('Grootste', 'Largest', 'Alle bronnen aan, vlak bij het station. Op dit zwaarste geval kies je het materiaal.', 'All sources on, close to the station. You choose the equipment for this heaviest case.'),
       P('Kleinste', 'Smallest', 'De zwakste bronnen, de fout op de grootste afstand: het eind van de kabel.', 'The weakest sources, the fault at the greatest distance: the end of the cable.'),
-      P('Instelling van de beveiliging', 'Protection setting', 'Ook de kleinste moet erboven liggen, anders merkt het relais de fout niet.', 'Even the smallest must lie above it, or the relay misses the fault.'),
+      P('Instelling van de beveiliging', 'Protection setting', 'Ook de kleinste moet erboven liggen, anders merkt het relais de fout niet. De lijnen zijn een schets.', 'Even the smallest must lie above it, or the relay misses the fault. The lines are a sketch.'),
     ],
     work: L('Een kabel wordt een stuk verlengd voor een nieuwe loods. Vraag of de kleinste foutstroom aan het nieuwe eind nog boven de instelling ligt.', 'A cable is extended for a new warehouse. Ask whether the smallest fault current at the new end is still above the setting.'),
   },
 
   // Coffele, Booth, Dysko and Burt, "Quantitative analysis of network protection blinding for systems incorporating
-  // distributed generation" (2012). https://strathprints.strath.ac.uk/42922/ opened 2026-12-29: it studies the effect and
-  // finds it unlikely for phase faults in its rural network. The card shows the mechanism of the lesson; picture our own.
+  // distributed generation" (2012). https://strathprints.strath.ac.uk/42922/ opened 2026-12-29: unlikely for
+  // phase faults in its rural network. Mechanism, and "hardly observed for Dutch MV grids", a matter of long feeders and
+  // overhead lines: Xyngi, thesis TU Delft, 2011, https://repository.tudelft.nl/file/File_c264f944-8bc4-4b74-a4e0-c826c4d1cdef
+  // opened 2026-12-29. Picture our own.
   'eng.switchgear.studies.blinding': {
     shape: 'parkfeed',
     name: L('Verblinding van de beveiliging', 'Protection blinding'),
     own: true,
-    alt: L('Een onderstation, halverwege de kabel een windpark, aan het eind een kortsluiting. Station en park voeden de fout samen.', 'A substation, a wind park halfway along the cable, a short circuit at the end. Station and park feed the fault together.'),
-    draw: { station: L('onderstation', 'substation'), park: L('windpark', 'wind park'), fault: L('fout', 'fault'), less: L('minder dan eerst', 'less than before'), both: L('station plus park', 'station plus park'), sees: L('het relais meet alleen zijn eigen deel', 'the relay measures only its own share') },
+    alt: L('Een onderstation, halverwege de kabel een opwekker, aan het eind een kortsluiting. Station en opwekker voeden de fout samen.', 'A substation, a generator halfway along the cable, a short circuit at the end. Station and generator feed the fault together.'),
+    draw: { station: L('onderstation', 'substation'), park: L('opwekker', 'generator'), fault: L('fout', 'fault'), less: L('minder dan eerst', 'less than before'), both: L('station plus opwekker', 'station plus generator'), sees: L('het relais meet alleen zijn eigen deel', 'the relay measures only its own share') },
     parts: [
       P('Onderstation', 'Substation', 'Hier zit het relais. Het voelt alleen de stroom die er zelf doorheen gaat.', 'The relay sits here. It only feels the current that passes through itself.'),
-      P('Windpark', 'Wind park', 'Levert vanaf het midden mee aan de fout.', 'Joins in feeding the fault from halfway.'),
-      P('Fout', 'Fault', 'De fout krijgt station plus park. Het relais meet alleen zijn eigen deel, minder dan eerst.', 'The fault gets station plus park. The relay measures only its own share, less than before.'),
+      P('Opwekker', 'Generator', 'Een windpark of motor halverwege levert mee aan de fout.', 'A wind park or engine halfway joins in feeding the fault.'),
+      P('Fout', 'Fault', 'De fout krijgt station plus opwekker. Het relais meet alleen zijn eigen deel, minder dan eerst.', 'The fault gets station plus generator. The relay measures only its own share, less than before.'),
+      P('Hoe vaak', 'How often', 'Zelden in Nederlandse kabelnetten: daar is de foutstroom ruim. Eerder op lange lijnen in een zwak net.', 'Rarely in Dutch cable grids, where fault current is ample. Sooner on long lines in a weak grid.'),
     ],
-    work: L('Een batterij wordt halverwege een streng aangesloten. Vraag of de beveiligingsstudie voor het verste punt opnieuw is gedaan.', 'A battery is connected halfway along a feeder. Ask whether the protection study for the farthest point was redone.'),
+    work: L('Halverwege een lange streng komt een gasmotor. Vraag hoeveel ruimte er aan het verste punt nog is tussen de kleinste foutstroom en de instelling.', 'A gas engine is added halfway along a long feeder. Ask how much room is left at the farthest point between the smallest fault current and the setting.'),
   },
 
   // Ownership boundary and IV under NEN 3840: lesson text. Our own picture.

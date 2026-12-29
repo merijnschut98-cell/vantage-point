@@ -529,7 +529,7 @@ export default {
           title: 'The band and the voltage rise',
           model: { id: 'eng.transformers.voltage.band', after: 0 },
           teach: [
-            'Customers must get a voltage within the voltage band: 230 V ±10%, so 207 to 253 V (EN 50160). Along an LV cable the voltage changes by current times resistance. On a winter evening, current flows to the homes and the voltage drops towards the end. On a sunny afternoon, inverters push current back and the voltage goes up: voltage rise.\n\nSo distribution transformers are set to send out a bit more than 230 V, often about 240 V at no load.',
+            'The voltage band is 230 V ±10%, so 207 to 253 V. Each week 95% of the ten-minute averages must be inside it, and none may be above 253 V. Along an LV cable the voltage changes by current times resistance. On a winter evening, current flows to the homes and the voltage drops towards the end. On a sunny afternoon, inverters push current back and the voltage goes up: voltage rise.\n\nSo distribution transformers send out a bit more than 230 V, often about 240 V at no load.',
           ],
           why: [
             'A cable has resistance, so current through it makes voltage drop away: when current runs towards the homes, the voltage sags towards the end. When inverters push current back, it rises instead. The station therefore starts a little high.',
@@ -584,6 +584,7 @@ export default {
         {
           id: 'field',
           title: 'Measure before you change a tap',
+          model: { id: 'eng.transformers.voltage.tapfit', after: 'example' },
           teach: [
             'Typical failures: a complaint about tripping inverters answered with a tap change that later causes low voltage in winter; measurements only at the station, not at the far end; one phase full of panels while the others are not.\n\nA sharp question: “What are the highest and lowest voltages at the far end, measured over a whole year, and on which phase?”',
           ],

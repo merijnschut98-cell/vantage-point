@@ -1501,7 +1501,7 @@ export default {
           title: 'De compensatieregeling',
           model: { id: 'eng.gridops.control.compensation', after: 0 },
           teach: [
-            'De compensatieregeling: bij een onderbreking van 4 tot 8 uur krijgt een kleine aansluiting (tot 3 × 25 A) € 35, plus € 20 voor elke volgende 4 uur. Grotere kleinverbruikaansluitingen (3 × 35 tot 3 × 80 A) krijgen € 195 plus € 100 per 4 uur. Alleen volle periodes van 4 uur tellen. De netbeheerder betaalt binnen 6 maanden, ongevraagd; gepland werk en sommige uitzonderlijke situaties tellen niet (ACM).\n\nDaardoor is het verschil tussen 3 uur 50 en 4 uur 10 ook geld.',
+            'De compensatieregeling: een kleine aansluiting (tot 3 × 25 A) krijgt € 35 bij 4 tot 8 uur zonder stroom, plus € 20 per volgende volle 4 uur. Grotere kleinverbruikaansluitingen (3 × 35 tot 3 × 80 A) krijgen € 195 plus € 100 per 4 uur. Bij hen begint het al na 2 uur bij een MS-storing, na 1 uur bij een HS-storing. De netbeheerder betaalt ongevraagd, binnen 6 maanden. Gepland werk telt niet.\n\nDaardoor is het verschil tussen 3 uur 50 en 4 uur 10 ook geld.',
           ],
           why: [
             'De regeling rekent in volle blokken van vier uur, niet per uur of minuut. Een onderbreking net onder de grens valt in een lager blok dan eentje er net boven, en dat verschil is meteen geld.',

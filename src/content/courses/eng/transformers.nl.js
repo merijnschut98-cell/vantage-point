@@ -530,7 +530,7 @@ export default {
           title: 'De band en de spanningsstijging',
           model: { id: 'eng.transformers.voltage.band', after: 0 },
           teach: [
-            'Klanten moeten een spanning krijgen binnen de spanningsband: 230 V ±10%, dus 207 tot 253 V (EN 50160). Langs een LS-kabel verandert de spanning met stroom maal weerstand. Op een winteravond loopt de stroom naar de woningen en daalt de spanning naar het eind toe. Op een zonnige middag duwen omvormers stroom terug en stijgt de spanning: spanningsstijging.\n\nDaarom staan distributietransformatoren zo ingesteld dat ze iets meer dan 230 V uitsturen, vaak zo’n 240 V bij nullast.',
+            'De spanningsband is 230 V ±10%, dus 207 tot 253 V. Van de gemiddelden over tien minuten moet per week 95% daarin liggen, en boven 253 V mag nooit. Langs een LS-kabel verandert de spanning met stroom maal weerstand. Op een winteravond loopt de stroom naar de woningen en daalt de spanning naar het eind toe. Op een zonnige middag duwen omvormers stroom terug en stijgt de spanning: spanningsstijging.\n\nDaarom sturen distributietransformatoren iets meer dan 230 V uit, vaak zo’n 240 V bij nullast.',
           ],
           why: [
             'Een kabel heeft weerstand, dus stroom erdoor laat spanning wegvallen: loopt de stroom naar de woningen, dan zakt de spanning naar het eind. Duwen omvormers stroom terug, dan stijgt die juist. Het station begint daarom wat hoger.',
@@ -585,6 +585,7 @@ export default {
         {
           id: 'field',
           title: 'Meet voordat je een aftakking verzet',
+          model: { id: 'eng.transformers.voltage.tapfit', after: 'example' },
           teach: [
             'Typische fouten: een klacht over uitvallende omvormers beantwoord met een aftakwissel die in de winter te lage spanning geeft; alleen meten in het station, niet aan het verre eind; één fase vol panelen terwijl de andere leeg zijn.\n\nEen scherpe vraag: “Wat zijn de hoogste en laagste spanning aan het verre eind, gemeten over een heel jaar, en op welke fase?”',
           ],

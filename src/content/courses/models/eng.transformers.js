@@ -96,32 +96,33 @@ export default {
     by: L('IEC-kloknotatie', 'IEC clock notation'),
     source: 'https://en.wikipedia.org/wiki/Vector_group',
     alt: L('Een wijzerplaat met een wijzer op twaalf voor de hoogspanningskant en een wijzer op vijf voor de laagspanningskant.', 'A clock face with one hand at twelve for the high-voltage side and one at five for the low-voltage side.'),
-    draw: { digit: 5, high: L('MS-kant: op 12', 'MV side: at 12'), low: L('LS-kant: op 5', 'LV side: at 5'), turn: L('5 × 30° = 150° verschoven', 'shifted 5 × 30° = 150°') },
+    draw: { digit: 5, high: L('MS-kant op 12', 'MV side at 12'), low: L('LS-kant op 5', 'LV side at 5'), turn: L('5 × 30° = 150° achter', '5 × 30° = 150° behind') },
     parts: [
-      P('D', 'D', 'De MS-kant is in driehoek geschakeld. MS-kant: op 12.', 'The MV side is connected in delta. MV side: at 12.'),
+      P('D', 'D', 'De MS-kant is in driehoek geschakeld. Op de klok staat de MS-kant op 12.', 'The MV side is connected in delta. The clock always has the MV side at 12.'),
       P('y en n', 'y and n', 'De LS-kant is in ster geschakeld, en de nul is naar buiten gebracht.', 'The LV side is connected in star, and the neutral is brought out.'),
-      P('5', '5', 'LS-kant: op 5. Elk uur is 30°, dus 5 × 30° = 150° verschoven.', 'LV side: at 5. Each hour is 30°, so shifted 5 × 30° = 150°.'),
+      P('5', '5', 'Hier staat de LS-kant op 5. Een uur is 30°, dus 5 × 30° = 150° achter.', 'Here the LV side at 5. An hour is 30°, so 5 × 30° = 150° behind.'),
     ],
     work: L('Twee transformatoren moeten samen gaan draaien. Leg eerst hun twee codes en verhoudingen naast elkaar voordat je verder praat.', 'Two transformers are to run together. Put their two codes and ratios side by side before talking further.'),
   },
 
-  // Thermal time constant of about three hours: lesson text. Our own picture.
+  // Oil time constant 180 minutes for a distribution transformer, winding 4 to 10 minutes: IS 2026-7 (IEC 60076-7),
+  // https://law.resource.org/pub/in/bis/S05/is.2026.7.2009.pdf opened 2026-12-29. The peak lasts about an hour and a half; the dashed line is that exponential.
   'eng.transformers.ageing.inertia': {
     shape: 'duo',
     name: L('Warmte loopt achter', 'Heat lags behind'),
     own: true,
     alt: L('Een scherpe piek in de belasting en daaronder een gestippelde lijn van de olie, die traag stijgt en veel lager blijft.', 'A sharp load peak with a dashed oil line below it that rises slowly and stays much lower.'),
     draw: {
-      x: L('uren', 'hours'), y: L('belasting', 'load'),
+      x: L('uren', 'hours'), y: L('belasting en warmte', 'load and heat'),
       lines: [
-        { name: L('belasting', 'load'), pts: [[0, 32], [30, 32], [34, 88], [46, 88], [50, 32], [100, 32]] },
-        { name: L('warmte van de olie', 'heat of the oil'), pts: [[0, 32], [30, 32], [36, 39], [42, 45], [50, 50], [56, 47], [66, 41], [80, 36], [100, 33]] },
+        { name: L('belasting', 'load'), pts: [[0, 32], [30, 32], [30, 88], [46, 88], [46, 32], [100, 32]] },
+        { name: L('warmte van de olie', 'heat of the oil'), pts: [[0, 32], [30, 32], [34, 39], [38, 45.1], [42, 50.5], [46, 55.1], [50, 52.3], [56, 48.6], [62, 45.6], [70, 42.4], [80, 39.5], [90, 37.3], [100, 35.8]] },
       ],
     },
     parts: [
-      P('Belasting', 'Load', 'Kan in een paar minuten omhoog en weer omlaag.', 'Can go up and down again within minutes.'),
+      P('Belasting', 'Load', 'Kan in minuten omhoog en omlaag. Belasting en warmte zijn hier een schets.', 'Goes up and down within minutes. Load and heat are a sketch here.'),
       P('Warmte van de olie', 'Heat of the oil', 'Volgt traag. Olie en staal zijn zwaar en slaan warmte op, over uren.', 'Follows slowly. Oil and steel are heavy and store heat, over hours.'),
-      P('Korte piek', 'Short peak', 'Is al voorbij voordat de transformator echt warm is.', 'Is over before the transformer is really warm.'),
+      P('Korte piek', 'Short peak', 'Is voorbij voordat de olie warm is. De wikkeling warmt wel binnen minuten op: de hoogte telt ook.', 'Is over before the oil is really warm. The winding does warm within minutes: height matters too.'),
     ],
     work: L('Een klant vraagt of een uur extra kan. Vraag hoe vaak dat uur per week terugkomt en hoe warm de dagen dan zijn.', 'A customer asks whether one hour of extra load is fine. Ask how often that hour returns each week and how warm those days are.'),
   },
@@ -138,7 +139,7 @@ export default {
       { name: L('XLPE', 'XLPE'), layers: [{ kind: 'jacket', name: L('buitenmantel', 'outer jacket') }, { kind: 'screen', name: L('aardscherm', 'earth screen') }, { kind: 'plastic', name: L('kunststof isolatie', 'plastic insulation') }, { kind: 'core', name: L('geleider', 'conductor') }] },
     ] },
     parts: [
-      P('GPLK', 'GPLK', 'De oude familie: in een stalen pantser en loodmantel, met papier met olie om elke geleider.', 'The old family: inside steel armour and a lead sheath, with oiled paper around each conductor.'),
+      P('GPLK', 'GPLK', 'De oude familie: in een stalen pantser en loodmantel, met om elke geleider papier met olie.', 'The old family: inside steel armour and a lead sheath, with oiled paper around each conductor.'),
       P('XLPE', 'XLPE', 'De nieuwe familie: kunststof isolatie, een aardscherm en een buitenmantel. Droog en lichter.', 'The new family: plastic insulation, an earth screen and an outer jacket. Dry and lighter.'),
       P('Schematisch', 'Schematic', 'Getekend met één geleider. Echte kabels hebben er vaak drie, en nog dunne tussenlagen.', 'Drawn with one conductor. Real cables often have three, and thin extra layers.'),
     ],
@@ -211,7 +212,9 @@ export default {
     work: L('Een lijst zet de oudste transformator bovenaan. Vraag wat erop aangesloten is: een iets jongere bij een zorgcentrum kan vóórgaan.', 'A list puts the oldest transformer on top. Ask what is connected to it: a younger one at a care home may come first.'),
   },
 
-  // 230 V plus and minus 10 percent (EN 50160), rise and fall along an LV cable: lesson text. Our own picture.
+  // Systeemcode elektriciteit 2026, article 8.3 (up to 1 kV): 95 percent of the ten-minute means of a week within 10 percent,
+  // all of them between +10 and -15 percent. https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0052336/
+  // opened 2026-12-29. Rise and fall along an LV cable: lesson text. Our own picture.
   'eng.transformers.voltage.band': {
     shape: 'duo',
     name: L('De spanningsband langs de straat', 'The voltage band along the street'),
@@ -223,14 +226,39 @@ export default {
         { name: L('winteravond', 'winter evening'), pts: [[0, 62], [25, 50], [50, 40], [75, 33], [100, 29]] },
         { name: L('zonnige middag', 'sunny noon'), pts: [[0, 62], [25, 70], [50, 76], [75, 80], [100, 82]] },
       ],
-      band: { lo: 14, hi: 90, top: L('253 V', '253 V'), bottom: L('207 V', '207 V') },
+      level: { y: 90, label: L('253 V', '253 V'), right: true },
+      floor: { y: 14, label: L('207 V', '207 V'), right: true, below: true },
     },
     parts: [
-      P('Spanningsband', 'Voltage band', 'Overal in de straat moet de spanning tussen 207 V en 253 V blijven.', 'Everywhere in the street the voltage has to stay between 207 V and 253 V.'),
+      P('Spanningsband', 'Voltage band', 'Van 207 V tot 253 V, voor gemiddelden van tien minuten. Hoogstens 5% van de week mag eronder.', 'From 207 V to 253 V, for ten-minute averages. At most 5% of the week may be below.'),
       P('Winteravond', 'Winter evening', 'Huizen nemen veel af, en onderweg gaat er spanning verloren.', 'Homes take a lot, and voltage is lost on the way.'),
       P('Zonnige middag', 'Sunny noon', 'Panelen leveren terug, en de lijn loopt de andere kant op.', 'Panels feed back, and the line runs the other way.'),
-      P('Bij de transformator', 'At the transformer', 'Beide lijnen beginnen iets boven de 230 V. Die startwaarde kiest de netbeheerder.', 'Both lines start a little above 230 V. The operator chooses that starting value.'),
+      P('Bij de transformator', 'At the transformer', 'Beide lijnen beginnen iets boven de 230 V. Die startwaarde kiest de netbeheerder. De lijnen zijn een schets.', 'Both lines start a little above 230 V. The operator chooses that value. The lines are a sketch.'),
     ],
     work: L('Een omvormer in de straat valt ’s middags uit. Vraag hoe hoog de spanning daar dan is, en waar het huis in de straat ligt.', 'An inverter in the street trips at noon. Ask how high the voltage is there then, and where along the street the house is.'),
+  },
+
+  // The four reaches are the example of this lesson: 240 V at the station, 20 V fall (later 30 V), 14 V rise, a step of 6 V.
+  'eng.transformers.voltage.tapfit': {
+    shape: 'tapfit',
+    name: L('Past de straat nog in de band?', 'Does the street still fit the band?'),
+    own: true,
+    alt: L('Vier balken van de laagste tot de hoogste spanning aan het eind van een straat. Alleen de tweede past helemaal tussen 207 en 253 volt.', 'Four bars from the lowest to the highest voltage at the end of a street. Only the second fits between 207 and 253 volts.'),
+    draw: {
+      lo: 207, hi: 253, top: L('zonnige middag', 'sunny afternoon'), bottom: L('winteravond', 'winter evening'),
+      bars: [
+        { lo: 220, hi: 254, name: L('nu', 'now') },
+        { lo: 214, hi: 248, name: L('stap lager', 'step lower') },
+        { lo: 204, hi: 248, name: L('later, stap lager', 'later, step lower') },
+        { lo: 210, hi: 254, name: L('later, stap terug', 'later, step up') },
+      ],
+    },
+    parts: [
+      P('Elke balk', 'Each bar', 'Loopt van de laagste tot de hoogste spanning aan het eind: van een winteravond tot een zonnige middag.', 'Runs from the lowest to the highest voltage at the end: a winter evening to a sunny afternoon.'),
+      P('Nu, en een stap lager', 'Now, and a step lower', 'Een stap lager schuift de hele balk omlaag. Vandaag past hij dan.', 'A step lower slides the whole bar down. Today it then fits.'),
+      P('Later, stap lager', 'Later, step lower', 'Met warmtepompen is de balk langer, en steekt hij er aan de onderkant uit.', 'With heat pumps the bar is longer, and it sticks out at the bottom.'),
+      P('Later, stap terug', 'Later, step up', 'Dan steekt hij er boven weer uit. Een vaste stand maakt de balk niet korter.', 'Then it sticks out at the top again. A fixed setting does not make the bar shorter.'),
+    ],
+    work: L('Iemand wil een klacht oplossen met de aftakschakelaar. Vraag hoe lang de balk in deze straat over vijf jaar is, en wat hem korter maakt.', 'Someone wants to solve a complaint with the tap changer. Ask how long the bar in this street will be in five years, and what makes it shorter.'),
   },
 };

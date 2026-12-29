@@ -71,7 +71,8 @@ export default {
   },
 
   // ACM, "vergoeding bij stroomstoring": 35 euro from 4 hours, 20 euro more for every 4 further hours (up to 3x25 A).
-  // Opened 2026-12-29.
+  // Opened 2026-12-29. A large connection starts earlier for a fault higher up: 2 hours (1 to 35 kV), 1 hour (from 35 kV):
+  // Systeemcode elektriciteit 2026, article 8.20, https://repository.officiele-overheidspublicaties.nl/bwb/BWBR0052336/
   'eng.gridops.control.compensation': {
     shape: 'stairs',
     name: L('De trap van de compensatie', 'The compensation staircase'),
@@ -87,7 +88,7 @@ export default {
     parts: [
       P('Drempel', 'Threshold', 'Korter dan 4 uur krijg je niets. Vanaf 4 uur betaalt de netbeheerder.', 'Under 4 hours you get nothing. From 4 hours the operator pays.'),
       P('Treden', 'Steps', 'Alleen volle periodes van 4 uur tellen erbij: vanaf 12 uur € 55, vanaf 16 uur € 75.', 'Only full periods of 4 hours count: from 12 hours € 55, from 16 hours € 75.'),
-      P('Grotere aansluiting', 'Larger connection', 'Van 3 × 35 tot 3 × 80 A begint de trap op € 195, met treden van € 100.', 'From 3 × 35 to 3 × 80 A the staircase starts at € 195, with steps of € 100.'),
+      P('Grotere aansluiting', 'Larger connection', 'Van 3 × 35 tot 3 × 80 A: € 195, treden van € 100. Bij een fout hogerop begint hij eerder.', '3 × 35 to 3 × 80 A: € 195, steps of € 100. For faults higher up it starts sooner.'),
       P('Zonder aanvraag', 'Unasked', 'De netbeheerder betaalt binnen 6 maanden. Gepland werk telt niet mee.', 'The operator pays within 6 months. Planned work does not count.'),
     ],
     work: L('Een bakkerij met 3 × 63 A zit 5 uur zonder stroom door een kabelfout. Ze krijgt € 195, zonder erom te vragen.', 'A bakery with 3 × 63 A is without power for 5 hours after a cable fault. It gets € 195, without asking.'),
@@ -121,8 +122,8 @@ export default {
     alt: L('Twee gebieden. In het volle gebied gaat de vraag omlaag, buiten dat gebied gaat hij evenveel omhoog.', 'Two areas. In the full area demand goes down, outside it goes up by the same amount.'),
     draw: { inside: L('vol gebied', 'full area'), outside: L('erbuiten', 'outside'), less: L('minder', 'less'), more: L('meer', 'more'), sum: L('opgeteld: evenveel als eerst', 'added up: the same as before') },
     parts: [
-      P('Vol gebied', 'Full area', 'Hier zit een kabel of station aan zijn grens. Een partij binnen biedt aan om in te binden.', 'A cable or station here is at its limit. A party inside offers to hold back.'),
-      P('Erbuiten', 'Outside', 'Daar staat de tegengestelde order. Op die plek is wel ruimte in het net.', 'The opposite order is there. The grid does have room in that spot.'),
+      P('Vol gebied', 'Full area', 'Een kabel of station zit aan zijn grens. Een klant binnen biedt aan om minder af te nemen.', 'A cable or station here is at its limit. A customer inside offers to take less.'),
+      P('Erbuiten', 'Outside', 'Daar neemt iemand evenveel meer af. Op die plek heeft het net wel ruimte.', 'Someone there takes the same amount more. The grid does have room in that spot.'),
       P('Opgeteld', 'Added up', 'Opgeteld: evenveel als eerst. Alleen de plek van het verbruik of de productie verandert.', 'Added up: the same as before. Only the place of the demand or production changes.'),
     ],
     work: L('Te veel zon in een gebied: een zonnepark binnen levert even minder, en een centrale erbuiten levert meer.', 'Too much sun in an area: a solar park inside feeds in less for a while, and a plant outside feeds in more.'),
@@ -171,7 +172,7 @@ export default {
       P('Geleverd', 'Delivered', 'Het gat tussen de twee lijnen tijdens de afroep.', 'The gap between the two lines during the call-off.'),
       P('Leveringsgraad', 'Delivery rate', 'Geleverd, afgezet tegen wat er besteld was.', 'Delivered, set against what was ordered.'),
     ],
-    work: L('Een koelhuis verbruikte op de dagen vóór een afroep opvallend veel. Vraag of die dagen in de baseline meetellen.', 'A cold store used remarkably much on the days before a call-off. Ask whether those days count in the baseline.'),
+    work: L('De afroep viel op een feestdag, en de baseline komt van gewone werkdagen. Vraag of je dan wel eerlijk vergelijkt.', 'The call-off fell on a public holiday, and the baseline comes from ordinary working days. Ask whether that is a fair comparison.'),
   },
 
   'eng.gridops.cmvalue.bridge': {
@@ -191,7 +192,7 @@ export default {
     parts: [
       P('Vraag van klanten', 'Demand from customers', 'Alles wat klanten willen afnemen, ook wie nu op de wachtrij staat.', 'Everything customers want to take, including those on the queue now.'),
       P('Ruimte in het net', 'Room in the grid', 'Blijft gelijk tot de verzwaring klaar is, en springt dan omhoog.', 'Stays the same until the reinforcement is ready, then jumps up.'),
-      P('Overbruggingsperiode', 'Bridging period', 'In die jaren vult flexibiliteit het verschil, zodat klanten niet hoeven te wachten.', 'In those years flexibility covers the difference, so customers need not wait.'),
+      P('Overbruggingsperiode', 'Bridging period', 'In die jaren vult flexibiliteit een deel van het verschil. Sommige klanten kunnen dan eerder verder.', 'In those years flexibility covers part of the difference. Some of the customers can then go ahead sooner.'),
       P('Verzwaring klaar', 'Reinforcement ready', 'Vanaf hier is de brug niet meer nodig.', 'From here the bridge is no longer needed.'),
     ],
     work: L('Een woonwijk wacht tot 2031 op een zwaardere kabel. Vraag welk deel van de wijk met flexibiliteit eerder aan kan, en wat dat kost.', 'A housing estate waits until 2031 for a heavier cable. Ask which part can connect earlier with flexibility, and what that costs.'),

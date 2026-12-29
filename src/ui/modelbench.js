@@ -11,20 +11,23 @@ const trace = (pts, cls) => path(`M${pts.map((p) => p.map(r1).join(' ')).join('L
 export const legShare = (angle) => 1 / (2 * Math.cos((angle * Math.PI) / 360));
 export function slings(m, L) {
   need(m.angles.length === 3 && m.angles.every((a) => a >= 0 && a <= 120), 'angles: three, at most 120 degrees');
-  const out = [];
+  const out = [...small(150, 12, L(m.angle), { width: 290, cls: 'mc-m' })];
   m.angles.forEach((a, i) => {
     const cx = 50 + i * 100;
     const half = (a * Math.PI) / 360;
-    const len = 58;
-    const [dx, dy] = [Math.max(7, Math.sin(half) * len * 0.82), Math.max(36, Math.cos(half) * len)];
-    const by = 56 + dy;
-    out.push(dot(cx, 52, 6, 'mc-node'), line(cx, 56, cx - dx, by, 'mc-bone'), line(cx, 56, cx + dx, by, 'mc-bone'));
+    // the drawn angle is the real one; without an angle the legs hang side by side
+    const [dx, dy] = [Math.sin(half) * 48, Math.cos(half) * 48];
+    const gap = a ? 0 : 14;
+    const by = 78 + dy;
+    out.push(dot(cx, 74, 6, 'mc-node'));
+    if (gap) out.push(line(cx - gap, 78, cx + gap, 78, 'mc-spine'));
+    for (const d of [-1, 1]) out.push(line(cx + d * gap, 78, cx + d * (gap + dx), by, 'mc-bone'));
     out.push(rect(cx - 45, by, 90, 24, 'mc-cell-on', 3));
-    out.push(...text(cx, 18, `${a}°`, { width: 80, cls: 'mc-big' }));
-    out.push(...text(cx, 160, `${Math.round(legShare(a) * 100)}%`, { width: 80, cls: 'mc-big' }));
+    out.push(...text(cx, 40, `${a}°`, { width: 80, cls: 'mc-big' }));
+    out.push(...text(cx, 174, `${Math.round(legShare(a) * 100)}%`, { width: 80, cls: 'mc-big' }));
   });
-  out.push(...small(150, 190, L(m.per), { width: 290, cls: 'mc-m' }));
-  return [out, 208];
+  out.push(...small(150, 202, L(m.per), { width: 290, cls: 'mc-m' }));
+  return [out, 218];
 }
 
 // Where bending stresses a section: most at the top and bottom, nothing in the middle. Next to it an I-beam.
@@ -69,7 +72,7 @@ export function fracfaces(m, L) {
 export function weldtoe(m, L) {
   const out = [rect(2, 190, 296, 40, 'mc-cell', 3), rect(126, 44, 36, 146, 'mc-cell', 3)];
   out.push(path('M126 190L80 190Q108 172 126 138Z', 'mc-cell-on'), path('M162 190L208 190Q180 172 162 138Z', 'mc-cell-on'));
-  out.push(path('M80 190L70 198L78 204L66 214', 'mc-spine'), dot(80, 190, 12, 'mc-lost'), dot(208, 190, 6, 'mc-dot-on'));
+  out.push(line(80, 190, 77, 199, 'mc-stop'), line(77, 199, 82, 206, 'mc-stop'), line(82, 206, 78, 216, 'mc-stop'), dot(80, 190, 12, 'mc-lost'), dot(208, 190, 6, 'mc-dot-on'));
   for (const y of [203, 217]) out.push(line(10, y, 52, y, 'mc-line'), arrow(4, y, -1, 0, 'mc-head-m', 8), line(248, y, 290, y, 'mc-line'), arrow(296, y, 1, 0, 'mc-head-m', 8));
   out.push(line(80, 182, 48, 120, 'mc-axis'), line(176, 164, 210, 84, 'mc-axis'));
   out.push(...text(46, 104, L(m.toe), { width: 90, cls: 'mc-b' }), ...text(252, 160, L(m.pull), { width: 90, cls: 'mc-s' }), ...text(228, 70, L(m.weld), { width: 90, cls: 'mc-b' }));
@@ -79,15 +82,16 @@ export function weldtoe(m, L) {
 
 // Two different metals that touch in a film of water: a small battery. The less noble one is eaten.
 export function twometals(m, L) {
-  const out = [path('M10 112Q40 84 90 92Q150 68 210 92Q260 84 290 112Z', 'mc-zone')];
-  out.push(rect(10, 112, 140, 76, 'mc-cell-on', 0), rect(150, 112, 140, 76, 'mc-cell', 0), line(150, 112, 150, 188, 'mc-stop'));
-  out.push(path('M118 112Q126 128 134 118Q140 134 150 122L150 112Z', 'mc-gap'));
-  for (const [x, y] of [[112, 104], [126, 98], [138, 106]]) out.push(dot(x, y, 4, 'mc-dot-on'));
-  out.push(line(106, 58, 190, 58, 'mc-arc'), arrow(198, 58, 1, 0, 'mc-head', 11), line(106, 58, 106, 82, 'mc-arc'), line(206, 58, 206, 82, 'mc-arc'));
-  out.push(...small(152, 40, L(m.current), { width: 280 }), ...small(260, 100, L(m.water), { width: 68 }));
-  out.push(...text(80, 160, L(m.base), { width: 130, cls: 'mc-b mc-on' }), ...text(220, 160, L(m.noble), { width: 130, cls: 'mc-b' }));
-  out.push(...small(80, 208, L(m.eaten), { width: 130 }), ...small(220, 208, L(m.kept), { width: 130 }));
-  return [out, 236];
+  const out = [path('M10 62Q40 34 90 42Q150 14 210 42Q260 34 290 62Z', 'mc-zone')];
+  out.push(rect(10, 62, 140, 100, 'mc-cell-on', 0), rect(150, 62, 140, 100, 'mc-cell', 0), line(150, 62, 150, 162, 'mc-stop'));
+  out.push(path('M112 62Q122 82 131 69Q140 88 149 72L149 62Z', 'mc-gap'));
+  for (const [x, y] of [[108, 52], [124, 44], [138, 52]]) out.push(dot(x, y, 4, 'mc-dot-on'));
+  // the electrons go through the metal, where the two touch
+  out.push(rect(104, 101, 45, 3, 'mc-head-bone', 0), line(151, 102.5, 178, 102.5, 'mc-arc'), arrow(188, 102.5, 1, 0, 'mc-head', 11));
+  out.push(...small(196, 103, L(m.current), { anchor: 'start', width: 92 }), ...small(236, 50, L(m.water), { width: 68 }));
+  out.push(...text(80, 140, L(m.base), { width: 130, cls: 'mc-b mc-on' }), ...text(220, 140, L(m.noble), { width: 130, cls: 'mc-b' }));
+  out.push(...small(80, 180, L(m.eaten), { width: 130 }), ...small(220, 180, L(m.kept), { width: 130 }));
+  return [out, 196];
 }
 
 // Families of material by weight and strength, both on a scale where each step is ten times. Sketched, without numbers.
@@ -135,7 +139,9 @@ export function cablecut(m, L) {
       out.push(dot(cx, cy, r, l.kind === 'core' ? 'mc-node-on' : cls[l.kind]));
       if (l.kind === 'armour') for (const a of span(0, 2 * Math.PI, 20)) out.push(dot(cx + Math.cos(a) * (r - 5), cy + Math.sin(a) * (r - 5), 3, 'mc-dot-on'));
       const ty = y + 44 + j * 27;
-      out.push(line(cx + Math.sqrt(Math.max(0, (r - 5) ** 2 - (cy - ty) ** 2)), ty, 136, ty, 'mc-axis'), ...small(142, ty, L(l.name), { anchor: 'start', width: 156 }));
+      if (l.kind === 'core') out.push(line(cx + 19, cy + 11, 136, ty, 'mc-axis'), dot(cx + 14, cy + 8, 3, 'mc-gap'));
+      else out.push(line(cx + Math.sqrt(Math.max(0, (r - 5) ** 2 - (cy - ty) ** 2)), ty, 136, ty, 'mc-axis'));
+      out.push(...small(142, ty, L(l.name), { anchor: 'start', width: 156 }));
     });
   });
   return [out, 298];
@@ -179,8 +185,8 @@ export function trench(m, L) {
     out.push(line(cx + ux * 30, cy + uy * 30, cx + ux * 68, cy + uy * 68, 'mc-arc'), arrow(cx + ux * 78, cy + uy * 78, ux, uy, 'mc-head', 11));
   }
   out.push(dot(250, 204, 18, 'mc-node'), dot(250, 204, 7, 'mc-cell-on'));
-  out.push(...small(150, 18, L(m.ground), { width: 280, cls: 'mc-m' }), ...small(2, 54, L(m.dry), { anchor: 'start', width: 90 }));
-  out.push(line(52, 72, 82, 122, 'mc-axis'), ...small(248, 64, L(m.heat), { width: 100 }), ...small(248, 160, L(m.neighbour), { width: 96 }));
+  out.push(...small(10, 252, L(m.ground), { anchor: 'start', width: 90, cls: 'mc-m' }), ...small(10, 54, L(m.dry), { anchor: 'start', width: 90 }));
+  out.push(line(52, 72, 82, 122, 'mc-axis'), ...small(206, 112, L(m.heat), { anchor: 'start', width: 90 }), ...small(248, 160, L(m.neighbour), { width: 96 }));
   out.push(line(cx + 22, cy + 10, 186, 250, 'mc-axis'), ...small(190, 250, L(m.cable), { anchor: 'start', width: 100 }));
   return [out, 268];
 }
