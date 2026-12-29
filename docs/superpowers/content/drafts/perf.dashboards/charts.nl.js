@@ -178,7 +178,7 @@ export default {
           id: 'eye',
           title: 'Wat het oog goed kan',
           teach: [
-            'Mensen vergelijken plaatsen en lengtes langs dezelfde lijn beter dan hoeken en oppervlakten. Dat bleek uit proeven van Cleveland en McGill (1986). Een staaf gebruikt lengte, een taartpunt een hoek, een grote en een kleine cirkel een oppervlak.\n\nDaarom zijn staven of punten op een gedeelde as een veilige eerste keuze als iemand kleine verschillen moet zien.',
+            'Mensen vergelijken plaatsen en lengtes langs dezelfde lijn beter dan hoeken en oppervlakten. Dat bleek uit proeven van Cleveland en McGill (1986). Bij staven op één lijn kijk je waar ze eindigen. Bij een taartpunt schat je een hoek, bij cirkels een oppervlak.\n\nDaarom zijn staven of punten op een gedeelde as een veilige eerste keuze als iemand kleine verschillen moet zien.',
           ],
           model: { id: 'perf.dashboards.clean.eye', after: 0 },
           why: ['Kies je een vorm die het oog slecht kan schatten, dan moet de lezer de getallen lezen en helpt de grafiek niet.'],

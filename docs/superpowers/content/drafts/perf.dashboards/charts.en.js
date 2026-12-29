@@ -178,7 +178,7 @@ export default {
           id: 'eye',
           title: 'What the eye does well',
           teach: [
-            'People compare positions and lengths along the same line better than angles and areas. That came out of experiments by Cleveland and McGill (1986). A bar uses length, a pie slice an angle, a large and a small circle an area.\n\nSo bars or points on a shared axis are a safe first choice when someone has to see small differences.',
+            'People compare positions and lengths along the same line better than angles and areas. That came out of experiments by Cleveland and McGill (1986). With bars on one line you look at where they end. With a pie slice you judge an angle, with circles an area.\n\nSo bars or points on a shared axis are a safe first choice when someone has to see small differences.',
           ],
           model: { id: 'perf.dashboards.clean.eye', after: 0 },
           why: ['Pick a form the eye judges badly and the reader has to read the numbers, so the chart does not help.'],
