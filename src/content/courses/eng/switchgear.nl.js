@@ -349,6 +349,7 @@ export default {
         {
           id: 'arc',
           title: 'Boog, nuldoorgang en herstelspanning',
+          model: { id: 'eng.switchgear.interruption.arc', after: 0 },
           teach: [
             'Als de contacten van een vermogensschakelaar onder belasting uit elkaar gaan, blijft de stroom lopen door een boog (arc): een kanaal van heet, geleidend gas of metaaldamp. Die knip je niet zomaar door.\n\nWat hij gebruikt is de stroomnuldoorgang (current zero): wisselstroom gaat twee keer per periode door nul, 100 keer per seconde bij 50 Hz. Op dat moment heeft de boog even geen energie. De taak van de schakelaar: de ruimte tussen de contacten snel genoeg weer laten isoleren, zodat de boog na de nul niet opnieuw ontsteekt.',
             'Vlak na de nul duwt het net een spanning terug over de open contacten: de wederkerende spanning (transient recovery voltage, TRV). Die stijgt in microseconden. Is de ruimte nog niet sterk genoeg, dan slaat hij door en komt de boog terug voor nog een halve periode.\n\nEen vacuümschakelbuis wint die race goed: de boog brandt in metaaldamp die binnen microseconden neerslaat, en de contacten hoeven maar zo’n centimeter te bewegen. SF6-schakelaars blazen in plaats daarvan koud gas door de boog. In MS heeft vacuüm het nu overgenomen.',
@@ -510,6 +511,7 @@ export default {
         {
           id: 'sources',
           title: 'Waarom het kortsluitvermogen stijgt',
+          model: { id: 'eng.switchgear.faultlevel.sources', after: 0 },
           teach: [
             'Kortsluitvermogens stijgen. Een grotere of extra transformator, een gesloten koppeling tussen rails, een gasmotor of een grote motor in de buurt: elk voegt een bron toe die een fout voedt. Omvormers (inverters) van zonneparken en batterijen voegen weinig toe, meestal 1 tot 1,5 keer hun nominale stroom.\n\nDe schakelinstallatie verandert niet mee. Een installatie die 30 jaar geleden voor 16 kA is gekozen, staat nu misschien op een plek van 20 kA. Er gebeurt niets tot de eerste zware fout: dan onderbreekt een schakelaar niet, of scheurt een veld open.',
           ],
@@ -1017,6 +1019,7 @@ export default {
         {
           id: 'couplers',
           title: 'Railkoppeling en schakelstation',
+          model: { id: 'eng.switchgear.substation.couplers', after: 0 },
           teach: [
             'Twee secties zijn verbonden met een railkoppeling (bus coupler): een veld met een schakelaar dat ze verbindt of scheidt. Open heeft elke sectie zijn eigen transformator, wat het kortsluitvermogen laag houdt. Dicht delen beide transformatoren de belasting, en valt er één uit, dan gaat de ander door.\n\nSommige stations hebben een dubbel railsysteem (double busbar): twee parallelle rails, zodat je elk veld kunt omzetten, voor onderhoud zonder stroomonderbreking. Tussen onderstation en ring hebben sommige netbeheerders een schakelstation (switching station): een station met alleen MS en vermogensschakelaars, dat lange strengen opknipt.',
           ],
@@ -1688,6 +1691,7 @@ export default {
         {
           id: 'factor',
           title: 'Maximale en minimale foutstroom',
+          model: { id: 'eng.switchgear.shortcircuit.factor', after: 0 },
           teach: [
             'De spanningsfactor (voltage factor) c dekt dat de spanning vóór een fout hoger of lager kan zijn dan nominaal. Voor MS gebruikt IEC 60909 c = 1,1 voor de maximale foutstroom en c = 1,0 voor de minimale.\n\nDe maximale, met alle bronnen aan en c = 1,1, bepaalt de waarden van installaties en kabels. De minimale kortsluitstroom (minimum fault current), met de zwakste bronnen en de fout helemaal aan het eind, controleert dat de beveiliging nog afschakelt, vaak voor een tweefasige fout: zo’n 87% van de driefasige waarde.',
           ],
@@ -1822,7 +1826,7 @@ export default {
     },
     {
       id: 'eng.switchgear.studies',
-      gist: 'Zonneparken en andere opwekkers op MS-strengen kunnen verblinding, onterecht afschakelen en eilandbedrijf veroorzaken, dus doe de beveiligingsstudie opnieuw als een grote opwekker aansluit.',
+      gist: 'Zonneparken en andere opwekkers op MS-strengen kunnen onterecht afschakelen, eilandbedrijf en soms verblinding veroorzaken, dus doe de beveiligingsstudie opnieuw als een grote opwekker aansluit.',
       title: 'Beveiliging in een net vol zonneparken',
       pre: [
         {
@@ -1836,9 +1840,10 @@ export default {
         {
           id: 'blinding',
           title: 'Verblinding en onterecht afschakelen',
+          model: { id: 'eng.switchgear.studies.blinding', after: 0 },
           teach: [
-            'Beveiliging is ontworpen voor stroom die één kant op loopt: van het onderstation naar de klanten. Zonneparken, windturbines en batterijen op MS-strengen veranderen dat. Stroom kan nu terug lopen, en een deel van een foutstroom komt uit het midden van de streng.\n\nDat geeft drie klassieke problemen: verblinding (protection blinding), onterecht afschakelen (sympathetic tripping) en eilandbedrijf (islanding). Elk is een reden om de beveiligingsstudie opnieuw te doen als een grote opwekker aansluit.',
-            'Verblinding: een park tussen het onderstation en een fout levert zelf een deel van de foutstroom, dus het relais in het onderstation ziet minder. Een fout helemaal aan het eind kan onder zijn instelling zakken en niet of te laat afschakelen.\n\nOnterecht afschakelen: een fout op een streng ernaast trekt stroom uit het park, achteruit door zijn eigen streng. Een niet-richtingsgevoelig relais daar schakelt een gezonde streng af. De gebruikelijke oplossing is richtingsgevoelige overstroombeveiliging (directional overcurrent protection), die alleen afschakelt bij stroom die naar de fout wegloopt.',
+            'Beveiliging is ontworpen voor stroom die één kant op loopt: van het onderstation naar de klanten. Zonneparken, windturbines en batterijen op MS-strengen veranderen dat. Stroom kan nu terug lopen, en een deel van een foutstroom komt uit het midden van de streng.\n\nDat kan drie dingen geven: verblinding (protection blinding), onterecht afschakelen (sympathetic tripping) en eilandbedrijf (islanding). Ze zijn een reden om de beveiligingsstudie opnieuw te doen als een grote opwekker aansluit.',
+            'Verblinding: een park tussen het onderstation en een fout levert zelf een deel van de foutstroom, dus het relais in het onderstation ziet minder. Een fout helemaal aan het eind schakelt dan soms niet of te laat af. In Nederlandse kabelnetten, met veel foutstroom, is dat zeldzaam.\n\nOnterecht afschakelen: een fout op een streng ernaast trekt stroom uit het park, achteruit door zijn eigen streng. Een niet-richtingsgevoelig relais daar schakelt een gezonde streng af. Wat meestal helpt: richtingsgevoelige overstroombeveiliging (directional overcurrent protection), die alleen afschakelt bij stroom de streng in.',
           ],
           why: [
             'Een relais kijkt alleen naar de stroom die er zelf doorheen loopt. Staat er een bron halverwege de streng, dan loopt een deel van de foutstroom langs het relais of juist achteruit. Daar komen de problemen vandaan.',
@@ -1852,7 +1857,7 @@ export default {
             kind: 'faded',
             text: 'Bij Liander is een 10 kV-streng met een zonnepark van 12 MW in twee maanden vier keer uitgeschakeld zonder fout op die streng. Elke keer was er op hetzelfde moment een kabelfout op een andere streng van hetzelfde onderstation. Het relais op de streng van het park is een niet-richtingsgevoelig overstroomrelais uit 2004.',
             ask: 'Wat is er waarschijnlijk aan de hand, en wat vraag je?',
-            reveal: 'Waarschijnlijk onterecht afschakelen: tijdens de fout op de andere streng voedde het park stroom achteruit door zijn eigen streng naar de rail en verder de fout in, en het niet-richtingsgevoelige relais schakelde af. Het park en zijn klanten verloren hun voeding door een fout elders.\n\nVraag: laten de relaisregistraties richting en grootte van de stroom op die momenten zien? Is er een beveiligingsstudie gedaan toen het park aansloot, en keek die naar fouten op de strengen ernaast? De gebruikelijke oplossing is een richtingsgevoelig relais of element op deze streng. En meteen: is het relais in het onderstation nog verblind voor fouten aan het eind?',
+            reveal: 'Waarschijnlijk onterecht afschakelen: tijdens de fout op de andere streng voedde het park stroom achteruit door zijn eigen streng naar de rail en verder de fout in, en het niet-richtingsgevoelige relais schakelde af. Het park en zijn klanten verloren hun voeding door een fout elders.\n\nVraag: laten de relaisregistraties richting en grootte van de stroom op die momenten zien? Is er een beveiligingsstudie gedaan toen het park aansloot, en keek die naar fouten op de strengen ernaast? De gebruikelijke oplossing is een richtingsgevoelig relais of element op deze streng. En meteen: ziet het relais in het onderstation ook de kleinste fout aan het eind nog?',
           },
           ask: ['r1', 'r2', 'c0'],
         },
@@ -2480,6 +2485,7 @@ export default {
         {
           id: 'station',
           title: 'Eigendomsgrens en eigen IV',
+          model: { id: 'eng.switchgear.customer.station', after: 0 },
           teach: [
             'Een grote klant, zoals een fabriek, ziekenhuis of datacenter, heeft vaak een eigen MS-installatie: een klantstation (customer station) met eigen schakelinstallatie, transformatoren en kabels achter de netaansluiting. De eigendomsgrens (ownership boundary), vastgelegd in de aansluitovereenkomst (connection agreement), verdeelt het: aan de ene kant de netbeheerder, aan de andere kant de klant.\n\nAchter die grens is de klant eigenaar en verantwoordelijk. Volgens NEN 3840 betekent dat een IV voor de installatie, vaak een externe IV van een servicebedrijf als het bedrijf zelf geen MS-kennis heeft.',
           ],

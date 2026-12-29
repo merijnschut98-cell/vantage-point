@@ -360,6 +360,7 @@ export default {
         {
           id: 'asbuilt',
           title: 'The as-built loop',
+          model: { id: 'eng.gridops.data.asbuilt', after: 0 },
           teach: [
             'The loop that makes it worse: after each job, the crew hands in as-built drawings, showing what was really laid. If those come late or incomplete, the GIS gets worse with every job, and the as-built backlog becomes a hidden queue.\n\nFix it at the source: make as-built simple, with photos and an app, and close a job only when its drawings are processed. Ask: “How many weeks of as-built work are waiting?”',
           ],
@@ -488,6 +489,7 @@ export default {
         {
           id: 'queues',
           title: 'Two queues',
+          model: { id: 'eng.gridops.promise.queues', after: 0 },
           teach: [
             'At a grid operator, customers wait in two different lines. The queue for transport capacity: those waiting until the grid has room. And the work stock: jobs that are allowed but wait for preparation, crews or materials.\n\nThe first you solve with reinforcement and congestion management, the second with flow. Lump them together and you promise dates that make no sense.',
           ],
@@ -1497,8 +1499,9 @@ export default {
         {
           id: 'compensation',
           title: 'The compensation scheme',
+          model: { id: 'eng.gridops.control.compensation', after: 0 },
           teach: [
-            'The compensation scheme: for an interruption of 4 to 8 hours a small connection (up to 3 × 25 A) gets € 35, plus € 20 for each further 4 hours. Larger small-consumption connections (3 × 35 to 3 × 80 A) get € 195 plus € 100 per 4 hours. Only full 4-hour periods count. The operator pays within 6 months, unasked; planned work and some exceptional situations are excluded (ACM).\n\nSo the difference between 3 h 50 and 4 h 10 is money too.',
+            'The compensation scheme: a small connection (up to 3 × 25 A) gets € 35 for 4 to 8 hours without power, plus € 20 per further full 4 hours. Larger small-consumption connections (3 × 35 to 3 × 80 A) get € 195 plus € 100 per 4 hours. That starts after 2 hours for an MV fault, 1 hour for HV. The operator pays unasked, within 6 months, not for planned work.\n\nSo the difference between 3 h 50 and 4 h 10 is money too.',
           ],
           why: [
             'The scheme counts in full blocks of four hours, not per hour or minute. An interruption just under the limit falls in a lower block than one just above it, and that difference is money straight away.',
@@ -1785,6 +1788,7 @@ export default {
         {
           id: 'pareto',
           title: 'Two Paretos: counts and minutes',
+          model: { id: 'eng.gridops.learn.pareto', after: 0 },
           teach: [
             'Make two Paretos: outages per cause, and customer minutes per cause and per feeder. They often tell different stories. Digging damage, an excavator hitting a cable, is the biggest external cause and is frequent, but usually hits one LV cable. A joint failing in an MV ring costs far more minutes.\n\nYou prevent digging damage together with contractors and municipalities: the KLIC notification is mandatory under the WIBON, the Dutch law on information about cables and pipes, but hand-digging near cables does not always happen.',
           ],
@@ -1946,6 +1950,7 @@ export default {
         {
           id: 'redispatch',
           title: 'Redispatch through GOPACS',
+          model: { id: 'eng.gridops.cmbasics.redispatch', after: 0 },
           teach: [
             'The first tool is redispatch: moving production or demand from inside a congested area to outside it. It runs through GOPACS, the joint platform of TenneT and the regional operators, since 2019.\n\nThe operator puts out a request. A party inside the area offers to take or feed in less, via a trading platform connected to GOPACS, such as ETPA or EPEX SPOT. GOPACS pairs that with an opposite order outside the area, so the national balance stays the same.',
           ],
@@ -2096,6 +2101,7 @@ export default {
         {
           id: 'shortage',
           title: 'Transport scarcity and the study',
+          model: { id: 'eng.gridops.cmstudy.shortage', after: 0 },
           teach: [
             'When demand for transport grows beyond what the grid can carry, the operator first speaks of transport scarcity: the expected peak, including promised capacity and growth, is larger than what the grid can carry.\n\nBefore there is a queue, it runs a congestion study: can congestion management solve the shortfall, and how much room does that free up? It announces the study and asks customers in the area for their flexible capacity.',
           ],
@@ -2285,6 +2291,7 @@ export default {
         {
           id: 'baseline',
           title: 'Baseline and delivery rate',
+          model: { id: 'eng.gridops.cmdesk.baseline', after: 0 },
           teach: [
             'Afterwards the check. The baseline is what the customer would have taken or fed in without the call-off. Delivered is baseline minus measurement; the delivery rate is delivered divided by ordered.\n\nA baseline is an estimate, and that is where the argument lies. A customer who takes extra on the days before a call-off gets a higher baseline and seems to deliver more than it did. Operators therefore use fixed rules and look at patterns.',
           ],
@@ -2419,6 +2426,7 @@ export default {
         {
           id: 'bridge',
           title: 'A bridge until the reinforcement',
+          model: { id: 'eng.gridops.cmvalue.bridge', after: 0 },
           teach: [
             'Congestion management is a bridge, not an end point. The bridging period is the time until the reinforcement is ready; meanwhile flexibility means customers need not wait.\n\nThe gain is released capacity: the capacity the operator can give to customers on the queue thanks to congestion management. A factory that can electrify three years earlier, a housing estate connected sooner. That is what you weigh against the cost.',
           ],

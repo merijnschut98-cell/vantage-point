@@ -240,6 +240,7 @@ export default {
         {
           id: 'vector',
           title: 'Vector group and parallel running',
+          model: { id: 'eng.transformers.station.vector', after: 0 },
           teach: [
             'The vector group, such as Dyn5, says how the windings are connected: D for the MV side in delta, y for the LV side in star, n for the neutral brought out, 5 for a phase shift of 5 × 30° = 150°. The neutral gives every home 230 V between a phase and neutral. Two transformers can only run in parallel if their vector groups and ratios match. Their short-circuit impedances, uk, must also be close, or they share the load unevenly.',
           ],
@@ -526,8 +527,9 @@ export default {
         {
           id: 'band',
           title: 'The band and the voltage rise',
+          model: { id: 'eng.transformers.voltage.band', after: 0 },
           teach: [
-            'Customers must get a voltage within the voltage band: 230 V ±10%, so 207 to 253 V (EN 50160). Along an LV cable the voltage changes by current times resistance. On a winter evening, current flows to the homes and the voltage drops towards the end. On a sunny afternoon, inverters push current back and the voltage goes up: voltage rise.\n\nSo distribution transformers are set to send out a bit more than 230 V, often about 240 V at no load.',
+            'The voltage band is 230 V ±10%, so 207 to 253 V. Each week 95% of the ten-minute averages must be inside it, and none may be above 253 V. Along an LV cable the voltage changes by current times resistance. On a winter evening, current flows to the homes and the voltage drops towards the end. On a sunny afternoon, inverters push current back and the voltage goes up: voltage rise.\n\nSo distribution transformers send out a bit more than 230 V, often about 240 V at no load.',
           ],
           why: [
             'A cable has resistance, so current through it makes voltage drop away: when current runs towards the homes, the voltage sags towards the end. When inverters push current back, it rises instead. The station therefore starts a little high.',
@@ -582,6 +584,7 @@ export default {
         {
           id: 'field',
           title: 'Measure before you change a tap',
+          model: { id: 'eng.transformers.voltage.tapfit', after: 'example' },
           teach: [
             'Typical failures: a complaint about tripping inverters answered with a tap change that later causes low voltage in winter; measurements only at the station, not at the far end; one phase full of panels while the others are not.\n\nA sharp question: “What are the highest and lowest voltages at the far end, measured over a whole year, and on which phase?”',
           ],
@@ -714,6 +717,7 @@ export default {
         {
           id: 'inertia',
           title: 'Thermal inertia and the load profile',
+          model: { id: 'eng.transformers.ageing.inertia', after: 0 },
           teach: [
             'That is why a cool-running transformer can last 40 to 60 years, while one that runs hot for years can lose decades.\n\nThermal inertia helps: the oil and steel heat up slowly, with a time constant of about three hours, so a one-hour evening peak at 120% does little harm, while weeks at 120% do a lot. Engineers therefore look at the load profile, the load hour by hour over a day and a year, not only at the peak.',
           ],
@@ -1205,6 +1209,7 @@ export default {
         {
           id: 'index',
           title: 'What a health index does',
+          model: { id: 'eng.transformers.health.index', after: 0 },
           teach: [
             'For a fleet of thousands of secondary substation transformers, nobody can test every unit. A health index, a score for condition, combines what you do know: age, measured loading and loss of life, type and manufacturer, inspection findings such as leaks and rust, and the failure history of the same type.\n\nIt answers one question: which units are most likely to fail soon? The consequence, how many customers or which hospital, is a separate input; together they give risk.',
           ],
@@ -1377,6 +1382,7 @@ export default {
         {
           id: 'families',
           title: 'PILC and XLPE cables',
+          model: { id: 'eng.transformers.cables.families', after: 0 },
           teach: [
             'In the Netherlands almost all MV and LV power runs through underground cables. Two MV cable families dominate. The older one is PILC: paper-insulated, lead-covered cable, with oil-soaked paper around the conductors, a lead sheath against moisture and steel armour against damage. Much of it has been in the ground for 40 to 60 years and still works well.\n\nSince the 1980s and 1990s, new cables are mostly XLPE: cross-linked polyethylene, a tough plastic insulation that is lighter, dry and easier to work with.',
           ],
@@ -1580,6 +1586,7 @@ export default {
         {
           id: 'locate',
           title: 'Locating the exact spot',
+          model: { id: 'eng.transformers.faults.locate', after: 0 },
           teach: [
             'Then the exact spot. First pre-location: a reflectometer sends a pulse into the cable and times the echo that bounces back from the fault. In a typical MV cable the pulse travels about 160 m per microsecond; the echo time covers the way there and back, so you halve it.\n\nThen pinpointing: a surge generator, nicknamed a “thumper”, sends high-voltage pulses that make the fault flash over, spark across, with a bang. A technician walks the route with a ground microphone to find it.',
           ],
@@ -1752,6 +1759,7 @@ export default {
         {
           id: 'online',
           title: 'Online PD monitoring',
+          model: { id: 'eng.transformers.diagnostics.online', after: 0 },
           teach: [
             'Online PD monitoring listens while the cable is in service. Smart Cable Guard, developed by KEMA (now DNV) and used by Dutch grid operators, puts a sensor at each end of a cable circuit. A discharge sends a pulse both ways; from the difference in arrival time the system calculates where it started.\n\nIf the pulse reaches end A first, by a time difference Δt, the source lies (L − v × Δt) / 2 from end A; L is the cable length, v about 160 m per microsecond.',
           ],
@@ -1928,6 +1936,7 @@ export default {
         {
           id: 'drying',
           title: 'Drying out and derating',
+          model: { id: 'eng.transformers.rating.drying', after: 0 },
           teach: [
             'Hot cables push moisture away from themselves: drying out. The soil around the cable gets drier, conducts heat worse, and the cable gets hotter still. That is why designs assume a worse soil value close to the cable.\n\nIf the soil dominates, the rating scales roughly with the square root of 1 / thermal resistivity: going from 1.0 to 1.5 K·m/W cuts it by about 18%. Each crossing with another cable or a heat pipe, or a stretch laid deeper, gets a derating factor.',
           ],
