@@ -1245,14 +1245,14 @@ export default {
           why: 'Vanaf 1969 hield de regering vol dat het om uitzonderingen ging. In 2016 besloot zij het onderzoek te betalen. In februari 2022 kwam de conclusie, en dezelfde dag bood het kabinet excuses aan.',
         },
         {
-          q: 'De Nederlandse staat bood excuses aan voor onder meer slavernij, geweld in Indonesië en de behandeling van Molukkers. Koppel elke reactie aan wat die persoon vindt.',
+          q: 'De Nederlandse staat bood excuses aan voor onder meer slavernij, geweld in Indonesië en de behandeling van Molukkers. Koppel elke reactie aan wat die vindt.',
           kind: 'match',
           hint: 'Let op: vindt iemand excuses niet nodig, niet genoeg, te laat of te breed?',
           pairs: [
-            ['“Dit is eeuwen geleden, daar kan niemand van nu iets aan doen.”', 'Niet nodig'],
+            ['“Dit is eeuwen geleden, daar kan niemand iets aan doen.”', 'Niet nodig'],
             ['“Woorden zijn mooi, maar er moet ook geld komen.”', 'Niet genoeg'],
-            ['“Mijn ouders hadden dit moeten horen, maar zij leven niet meer.”', 'Hadden eerder moeten komen'],
-            ['“Nu lijkt het of elke soldaat van toen een misdadiger was.”', 'Een hele groep krijgt de schuld'],
+            ['“Mijn ouders hadden dit moeten horen.”', 'Hadden eerder moeten komen'],
+            ['“Nu lijkt het of elke soldaat een misdadiger was.”', 'Een hele groep krijgt de schuld'],
           ],
           why: 'Alle vier praten over excuses, maar over iets anders. Vraag dus eerst wat iemand dwarszit, voor je antwoord geeft.',
         },
@@ -1778,7 +1778,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Tussen 1930 en 1933 veranderde Duitsland van een democratie in een dictatuur. Zet deze stappen in volgorde.',
+          q: 'Tussen 1930 en 1933 werd Duitsland een dictatuur. Zet deze stappen in volgorde.',
           kind: 'order',
           hint: 'Eerst werd het parlement minder belangrijk. Hitler regeerde toen nog niet.',
           items: ['Regeringen besturen met noodbesluiten, buiten het parlement om', 'De partij van Hitler verliest stemmen, maar blijft de grootste', 'De president benoemt Hitler tot regeringsleider', 'Na een brand in het parlementsgebouw worden burgerrechten opgeschort'],

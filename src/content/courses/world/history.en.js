@@ -1246,10 +1246,10 @@ export default {
           kind: 'match',
           hint: 'Does someone find the apologies unnecessary, not enough, too late or too broad?',
           pairs: [
-            ['“This was centuries ago; nobody today can help that.”', 'Not needed'],
+            ['“This was centuries ago; nobody can help that.”', 'Not needed'],
             ['“Words are nice, but there must be money too.”', 'Not enough'],
-            ['“My parents should have heard this, but they are no longer alive.”', 'Should have come sooner'],
-            ['“Now it seems as if every soldier back then was a criminal.”', 'A whole group gets the blame'],
+            ['“My parents should have heard this.”', 'Should have come sooner'],
+            ['“Now it seems as if every soldier was a criminal.”', 'A whole group gets the blame'],
           ],
           why: 'All four are talking about apologies, but about different things. So first ask what is bothering someone, before you answer.',
         },
@@ -1776,7 +1776,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Between 1930 and 1933 Germany changed from a democracy into a dictatorship. Put these steps in order.',
+          q: 'Between 1930 and 1933 Germany became a dictatorship. Put these steps in order.',
           kind: 'order',
           hint: 'First parliament became less important. Hitler was not yet in power then.',
           items: ['Governments rule by emergency decrees, bypassing parliament', 'Hitler’s party loses votes but is still the largest', 'The president appoints Hitler head of government', 'After a fire in the parliament building, civil liberties are suspended'],
