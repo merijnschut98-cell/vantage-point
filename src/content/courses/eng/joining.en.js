@@ -440,6 +440,7 @@ export default {
         {
           id: 'range',
           title: 'What a qualification covers',
+          model: { id: 'eng.joining.wps.range', after: 0 },
           teach: [
             'A WPQR does not cover everything. Every essential variable, such as process, material group, filler, gas, position, thickness and preheat, has a range of qualification around the tested value. Step outside it and you need a new test.\n\nExamples from ISO 15614-1 (2017): a butt test weld in several passes covers up to twice the test thickness; a 12 mm plate covers 3 to 24 mm. With impact requirements, heat input may go up to 25% above the test; with hardness requirements, down to 25% below.',
           ],
@@ -454,8 +455,9 @@ export default {
         {
           id: 'welder',
           title: 'The qualified welder',
+          model: { id: 'eng.joining.wps.welder', after: 0 },
           teach: [
-            'The welder is qualified separately, to ISO 9606-1: per process, material group, plate or pipe, position and thickness range. The certificate stays valid only if he keeps welding within that range: every six months the employer or examiner confirms it, and if he stops for more than six months it lapses. Every two or three years it is revalidated, depending on the route chosen.\n\nWhoever runs a welding robot is a welding operator, qualified to ISO 14732.',
+            'The welder is qualified separately, to ISO 9606-1: per process, material group, plate or pipe, position and thickness range. The certificate stays valid only if he keeps welding within that range: every six months the employer or examiner confirms it, and if he stops for more than six months it lapses. Revalidation: new test (3 years), evidence (2 years) or open-ended, with the same employer and a verified quality system.\n\nWhoever runs a welding robot is a welding operator, qualified to ISO 14732.',
           ],
           why: [
             'A welder has only been proven for the process, material and position of his test. If he stays away from that work for long, the proof is out of date and has to be confirmed again.',
@@ -1898,6 +1900,7 @@ export default {
         {
           id: 'inside',
           title: 'Ultrasonic and X-ray: the inside',
+          model: { id: 'eng.joining.inspection.inside', after: 0 },
           teach: [
             'Ultrasonic testing (UT): a probe on the steel sends sound pulses in and listens for echoes from flaws inside, such as lack of fusion. It needs a trained operator who reads the echo screen.\n\nRadiography (RT) takes an X-ray picture through the weld; good for pores, but slow, and the area must be cleared for radiation safety. Ask which method suits the defect you fear: flat flaws show best on UT, round pores on RT.',
           ],
@@ -2109,6 +2112,7 @@ export default {
         {
           id: 'rt',
           title: 'Radiography and magnetic',
+          model: { id: 'eng.joining.ndt.rt', after: 0 },
           teach: [
             'Radiography (RT) takes an image through the weld, on film or a digital plate. Good for rounded flaws such as pores and slag, and you get a lasting record. But it misses planar flaws that do not lie along the beam, and the area must be cleared; that is why it is often done at night.\n\nMagnetic particle testing (MT) uses a magnet yoke and iron powder in liquid, on magnetic steel only. It finds cracks at and just below the surface, and is quick on fillet welds.',
           ],
@@ -2325,6 +2329,7 @@ export default {
         {
           id: 'overweld',
           title: 'Overwelding: the silent cost',
+          model: { id: 'eng.joining.weldrca.overweld', after: 0 },
           teach: [
             'Overwelding, making a weld bigger than the drawing asks, is the silent cost. The weld metal in a fillet weld grows with the throat squared: a slightly bigger throat therefore costs much more wire and time, and gives more heat and distortion.\n\nThe questions you ask: what is our repair rate per product, what are the three biggest defects, what does one repair cost including gouging and retesting, and how much do we overweld?',
           ],
@@ -2493,6 +2498,7 @@ export default {
         {
           id: 'names',
           title: 'What a bolt’s name says',
+          model: { id: 'eng.joining.bolts.names', after: 0 },
           teach: [
             'A bolted joint has three parts: the bolt with its head and thread, the nut, and usually a washer under the nut. If the bolt goes into a threaded hole in the part itself, it is called a screw.\n\nThe size is in the name. M10 × 1.5 × 40 is a metric thread 10 mm across, with a pitch of 1.5 mm, and 40 mm long. The pitch is the distance between two thread crests: how far the nut moves along per turn.',
           ],
@@ -2527,6 +2533,7 @@ export default {
         {
           id: 'stress',
           title: 'The stress area',
+          model: { id: 'eng.joining.bolts.stress', after: 0 },
           teach: [
             'A bolt does not break across its full cross-section but in the thread, where there is less material. So engineers use the stress area: the cross-section the thread really carries, from a table.\n\nForce is stress times area. An M10 in class 8.8 starts to yield at about 37 kN: the weight of almost four tonnes.',
           ],
@@ -2987,6 +2994,7 @@ export default {
         {
           id: 'why',
           title: 'Why scatter costs a thicker bolt',
+          model: { id: 'eng.joining.tightening.why', after: 0 },
           teach: [
             'Why this matters: the designer needs the lowest preload to keep the joint closed, while the bolt must survive the highest. The highest is the tightening factor times the lowest. A crude method therefore forces a thicker or stronger bolt.\n\nWith torque control, the coefficient of friction µ matters most: how easily thread and head slide. Ask which µ the specification assumes, and whether the bolt coating really gives that value.',
           ],
@@ -3374,6 +3382,7 @@ export default {
         {
           id: 'peel',
           title: 'Shear is strong, peel is weak',
+          model: { id: 'eng.joining.bonding.peel', after: 0 },
           teach: [
             'Glue is strong in shear and weak in peel. Shear: the parts slide along each other and the whole bonded area carries the load. Peel: one edge is pulled open, like peeling a sticker, and the load sits on a thin line.\n\nAnd you cannot see inside a bond. That is what engineers argue about: is it there, is it cured, did it stick? A good question: how do we check every bond in production?',
           ],
@@ -4655,6 +4664,7 @@ export default {
         {
           id: 'factor',
           title: 'The operating factor',
+          model: { id: 'eng.joining.arcon.factor', after: 0 },
           teach: [
             'Arc-on time is the time the arc is really burning. The rest of the day goes to fetching parts, tacking, grinding, changing wire, waiting for the crane and walking. The operating factor is arc-on time divided by paid time.\n\nIn manual welding it is often 10 to 30%. A robot cell in series reaches much more; suppliers quote up to about 90%. Do not confuse it with the duty cycle of a power source: how many minutes in 10 it may weld at a given current before cooling down.',
           ],
@@ -4940,7 +4950,7 @@ export default {
             kind: 'faded',
             text: 'A steel fabricator with 14 welders works in EXC2, with ISO 3834-3 and a welding coordinator at the specific level. A customer asks for a footbridge in EXC3. Every welder certificate to ISO 9606-1 must be confirmed by the coordinator every 6 months.',
             ask: 'What changes in the system, and how many confirmations does the coordinator sign per year?',
-            reveal: 'The system must move to ISO 3834-2, with a new audit by the certification body. The welds generally move to quality level B, with more NDT. For thick or high-strength grades a coordinator at the comprehensive level is needed, an IWE, employed or hired in. Confirmations: 14 welders × 2 per year = 28 signatures, plus renewing the certificates every two or three years. Put that in the quote for the bridge.',
+            reveal: 'The system must move to ISO 3834-2, with a new audit by the certification body. The welds generally move to quality level B, with more NDT. For thick or high-strength grades a coordinator at the comprehensive level is needed, an IWE, employed or hired in. Confirmations: 14 welders × 2 per year = 28 signatures, plus any renewal of certificates that falls due. Put that in the quote for the bridge.',
           },
           ask: ['r5', 'c0'],
         },

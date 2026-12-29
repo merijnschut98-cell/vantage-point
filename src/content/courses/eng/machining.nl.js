@@ -1694,6 +1694,7 @@ export default {
         {
           id: 'tol',
           title: 'Positietolerantie',
+          model: { id: 'eng.machining.holequality.tol', after: 0 },
           teach: [
             'Een gat kan de goede maat hebben en toch op de verkeerde plek zitten. Daarvoor heeft de tekening een positietolerantie volgens ISO 1101, de norm voor vorm- en plaatstoleranties: een kader met het teken ⌖, bijvoorbeeld Ø0,1, en de referentievlakken A, B en C (datums): de vlakken waarvandaan je meet.\n\nDe exacte plek staat er als theoretisch exacte maat: een maat in een rechthoekje, zonder eigen tolerantie. De as van het gat moet binnen een cilinder van Ø0,1 rond die exacte plek liggen.',
           ],
@@ -2499,6 +2500,7 @@ export default {
         {
           id: 'material',
           title: 'HSS, hardmetaal en coating',
+          model: { id: 'eng.machining.toolbasics.material', after: 0 },
           teach: [
             'Snijgereedschap is een harde, scherpe kant die een spaan van een zachter werkstuk afschilt. Die snijkant wordt erg heet, dus het gereedschapsmateriaal moet hard blijven als het heet is.\n\nHSS (snelstaal, high-speed steel) is taai gereedschapsstaal: goedkoop, makkelijk scherp te slijpen, gebruikt voor kleine boren, tappen en speciaal gereedschap. Hardmetaal is piepkleine korrels wolfraamcarbide, gebonden met kobalt: veel harder, en het blijft hard als het heet is, dus het snijdt minstens drie tot vier keer sneller. Maar het is bros.',
             'Het meeste hardmetalen gereedschap heeft een coating: een laagje van een paar duizendste millimeter dat tegen hitte en slijtage kan. Je ziet het als kleur: goud, grijsviolet, zwart.\n\nDunne lagen (PVD, zo’n 1 tot 7 µm) houden de snijkant scherp en passen bij frezen, waar de snede steeds begint en stopt. Dikkere lagen (CVD, zo’n 5 tot 20 µm) kunnen tegen hitte en passen bij doorlopend draaien van staal.',
@@ -3143,6 +3145,7 @@ export default {
         {
           id: 'dof',
           title: 'Zes vrijheidsgraden',
+          model: { id: 'eng.machining.fixtures.dof', after: 0 },
           teach: [
             'Een los werkstuk kan op zes manieren bewegen: schuiven in drie richtingen en draaien om drie assen. Dat zijn de zes vrijheidsgraden.\n\nHet 3-2-1-principe zet ze alle zes vast: drie steunpunten onder het hoofdvlak, twee langs een zijkant, één aan het eind. Goede mallen positioneren op de referentievlakken, de vlakken die de tekening A, B en C noemt, en spannen het werkstuk naar die punten toe, nooit de lucht in.',
           ],
@@ -3185,6 +3188,7 @@ export default {
         {
           id: 'error',
           title: 'Opspanfouten',
+          model: { id: 'eng.machining.fixtures.error', after: 0 },
           teach: [
             'Opspanfouten zijn een grote bron van afkeur: een spaan onder het werkstuk (het kantelt), te veel spankracht, een werkstuk dat niet helemaal tegen de aanslagen (de vaste punten waar het tegenaan hoort te liggen) ligt, versleten bekken.\n\nHerkenbaar aan: een maat die verschilt tussen opspanningen maar niet binnen één, of één malpositie die altijd slechter is dan de andere. Goede vraag: volgt de afkeur de malpositie, de operator of het tijdstip van de dag?',
           ],
@@ -3308,6 +3312,7 @@ export default {
         {
           id: 'ra',
           title: 'Oppervlakteruwheid',
+          model: { id: 'eng.machining.quality.ra', after: 0 },
           teach: [
             'Oppervlakteruwheid geef je aan met Ra: de gemiddelde hoogte van de piepkleine pieken en dalen in het oppervlak, in µm (duizendsten van een millimeter). Voordraaien geeft Ra 3,2 tot 6,3, nadraaien 0,8 tot 1,6, slijpen 0,2 tot 0,8.\n\nAfdichtvlakken (vlakken waar een pakking of afdichting op ligt) en lagerzittingen hebben een lage Ra nodig. Een notitie als “Ra 0,8” op tekening betekent een nabewerkingssnede of slijpen, dus extra kosten.',
           ],
@@ -3484,6 +3489,7 @@ export default {
         {
           id: 'res',
           title: 'Resolutie en onzekerheid',
+          model: { id: 'eng.machining.metrology.res', after: 0 },
           teach: [
             'Elke meting heeft een meetonzekerheid: een bereik rond de aflezing waarin de echte waarde ligt. Die komt van het meetmiddel, de persoon, het werkstuk, de temperatuur en de methode.\n\nDe les over meten gaf de ladder van meetmiddelen en de regel dat een meetmiddel tien keer fijner afleest dan de tolerantie. Die regel gaat over de resolutie: de kleinste stap die het meetmiddel toont. De 10 %-regel: resolutie hooguit een tiende van de tolerantieband. Maar een meter kan 0,001 mm tonen en toch 0,005 spreiden.',
           ],
