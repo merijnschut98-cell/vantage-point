@@ -66,6 +66,7 @@ export default {
         },
         {
           id: 'page',
+          model: { id: 'perf.goals.onepage.page', after: 0 },
           title: 'A filled page',
           teach: [
             'Measures have two sides. The action plan says who does what by when. The dashboard holds numbers that show on the way whether each Strategy is on course. All four parts must fit on one A4.\n\nThe page below is made up, for a plant that makes metal housings.',
@@ -243,6 +244,7 @@ export default {
         },
         {
           id: 'lower',
+          model: { id: 'perf.goals.ogsmrun.lower', after: 0 },
           title: 'One level lower',
           teach: [
             'A department can take a Strategy from the page above as its own Objective and write its own page. This is the idea behind hoshin kanri, taught in full at level 3 of the cascade topic: the means of one level become the objectives of the next.\n\nLet the department answer back, as in catchball, before the page is fixed.',
@@ -392,6 +394,7 @@ export default {
         },
         {
           id: 'which',
+          model: { id: 'perf.goals.ogsmfit.which', after: 0 },
           title: 'Which for which client',
           teach: [
             'Our rule of thumb, not a research finding. A team or unit that must choose a direction for the year: OGSM. A management team that disagrees about what drives what: a strategy map first. One problem with an unknown cause: an A3.\n\nSize alone does not decide. A team of 50 may need one A3, and a business unit an OGSM.',
@@ -586,6 +589,7 @@ export default {
         },
         {
           id: 'proof',
+          model: { id: 'perf.goals.ogsmtest.proof', after: 0 },
           title: 'Honest about the evidence',
           teach: [
             'When a client calls OGSM “proven”, ask which study, and say what you know. The Dutch authors themselves call it proven, but we found no peer-reviewed study of OGSM. Many users make it popular, not proven.\n\nParts of it have better support: research on specific goals with commitment and feedback. That supports those habits, not the page as a whole.',

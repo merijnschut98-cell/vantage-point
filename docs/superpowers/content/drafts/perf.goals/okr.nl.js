@@ -33,6 +33,7 @@ export default {
         },
         {
           id: 'outcome',
+          model: { id: 'perf.goals.okrbasics.outcome', after: 0 },
           title: 'Uitkomst, geen taak',
           teach: [
             'Een kernresultaat beschrijft wat er anders is, niet wat je hebt gedaan. “Alle monteurs trainen” is een taak: je kunt hem afronden zonder dat er iets verandert. “Reparaties in één bezoek klaar van 70% naar 85%” is een uitkomst.\n\nDe taken tellen wel. Ze staan in het actieplan onder het kernresultaat, en je mag ze vervangen als ze niet werken.',
@@ -227,6 +228,7 @@ export default {
         },
         {
           id: 'score',
+          model: { id: 'perf.goals.okrwrite.score', after: 0 },
           title: 'Scoren aan het eind',
           teach: [
             'Aan het eind van het kwartaal geef je elk kernresultaat een score. Google scoort van 0,0 tot 1,0, waarbij 1,0 volledig gehaald is, en de gids zegt dat OKR’s niet hetzelfde zijn als de beoordeling van mensen.\n\nEen eenvoudige manier, van ons: welk deel van de afstand van baseline naar niveau hebben we afgelegd? Praat dan over waarom, en wat naar de volgende set gaat. Het gesprek is meer waard dan de score.',
@@ -350,6 +352,7 @@ export default {
       parts: [
         {
           id: 'kinds',
+          model: { id: 'perf.goals.okrstretch.kinds', after: 1 },
           title: 'Twee soorten kernresultaten',
           teach: [
             'Het draaiboek van Google scheidt twee soorten. Bij een toegezegde OKR (committed) is iedereen het eens dat hij gehaald wordt: verwachte score 1,0, planning en middelen schuiven mee, en een misser vraagt uitleg. Een reikdoel (aspirational) beschrijft een gewenste toestand zonder duidelijke route: het draaiboek verwacht gemiddeld 0,7, met grote spreiding.\n\nGeef elke regel een etiket. Het draaiboek noemt verwarring een valkuil.',
@@ -367,6 +370,7 @@ export default {
         },
         {
           id: 'kpi',
+          model: { id: 'perf.goals.okrstretch.kpi', after: 0 },
           title: 'OKR’s naast KPI’s',
           teach: [
             'Een praktische verdeling, en ons advies: KPI’s bewaken het werk dat moet blijven lopen; een OKR is voor wat je wilt veranderen. Cijfers over leveren, veiligheid en kwaliteit blijven op het bord, of ze nu in een OKR staan of niet.\n\nZakt een KPI weg en is een nieuwe werkwijze nodig, dan kan hij tijdelijk een kernresultaat worden. Houdt de nieuwe werkwijze stand, dan is hij weer KPI. Google waarschuwt voor OKR’s die alleen gewoon werk beschrijven.',
@@ -517,6 +521,7 @@ export default {
       parts: [
         {
           id: 'sandbag',
+          model: { id: 'perf.goals.okrpay.sandbag', after: 1 },
           title: 'Expres laag inzetten',
           teach: [
             'Sandbagging is minder beloven dan je kunt, zodat je het zeker haalt. Volgt de beloning de score, dan loont laag inzetten, en aan het getal duwen als het vaststaat.\n\nDat patroon hoort bij de module Gedrag en prikkels. Goodhart: een cijfer waarop je stuurt, gaat zich anders gedragen. Campbell: hoe meer een cijfer meetelt in besluiten, hoe meer het uitnodigt tot vervorming. Kerr (1975): organisaties belonen vaak het ene en hopen op het andere.',

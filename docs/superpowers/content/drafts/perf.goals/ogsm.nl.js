@@ -66,6 +66,7 @@ export default {
         },
         {
           id: 'page',
+          model: { id: 'perf.goals.onepage.page', after: 0 },
           title: 'Een ingevulde pagina',
           teach: [
             'Measures hebben twee kanten. Het actieplan zegt wie wat doet en wanneer. Het dashboard bevat cijfers die onderweg tonen of elke Strategy op koers ligt. Alle vier de delen moeten op één A4 passen.\n\nDe pagina hieronder is verzonnen, voor een fabriek die metalen behuizingen maakt.',
@@ -243,6 +244,7 @@ export default {
         },
         {
           id: 'lower',
+          model: { id: 'perf.goals.ogsmrun.lower', after: 0 },
           title: 'Een niveau lager',
           teach: [
             'Een afdeling kan een Strategy van de pagina erboven als eigen Objective nemen en een eigen pagina schrijven. Dat is het idee achter hoshin kanri, dat niveau 3 van het onderwerp Doelen door de organisatie volledig behandelt: de middelen van het ene niveau worden de doelen van het volgende.\n\nLaat de afdeling antwoorden, zoals in catchball, voor de pagina vaststaat.',
@@ -392,6 +394,7 @@ export default {
         },
         {
           id: 'which',
+          model: { id: 'perf.goals.ogsmfit.which', after: 0 },
           title: 'Welke bij welke klant',
           teach: [
             'Onze vuistregel, geen onderzoeksresultaat. Een team of unit dat een richting voor het jaar moet kiezen: OGSM. Een managementteam dat het oneens is over wat wat aandrijft: eerst een strategy map. Eén probleem met onbekende oorzaak: een A3.\n\nGrootte alleen beslist niet. Een team van 50 kan één A3 nodig hebben, en een business unit een OGSM.',
@@ -586,6 +589,7 @@ export default {
         },
         {
           id: 'proof',
+          model: { id: 'perf.goals.ogsmtest.proof', after: 0 },
           title: 'Eerlijk over het bewijs',
           teach: [
             'Noemt een klant OGSM “bewezen”, vraag dan welk onderzoek en zeg wat je weet. De Nederlandse auteurs noemen het zelf bewezen, maar wij vonden geen collegiaal getoetst onderzoek naar OGSM. Veel gebruikers maken het populair, niet bewezen.\n\nVoor delen is er betere steun: onderzoek naar specifieke doelen met commitment en terugkoppeling. Dat steunt die gewoontes, niet de pagina als geheel.',

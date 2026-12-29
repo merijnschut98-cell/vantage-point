@@ -17,6 +17,7 @@ export default {
       parts: [
         {
           id: 'what',
+          model: { id: 'perf.goals.smart.what', after: 0 },
           title: 'Wat SMART is',
           teach: [
             'SMART komt uit een kort artikel van George Doran uit 1981 in Management Review. Zijn letters: Specific (specifiek), Measurable (meetbaar), Assignable (toewijsbaar: er is iemand die het gaat doen), Realistic (realistisch) en Time-related (tijdgebonden). Latere versies maken er vaak Achievable (haalbaar) en Relevant van.\n\nEen SMART-doel op de vloer: “Uitval op perslijn 2 van 4% naar 3% van de gemaakte stuks voor 30 juni; eigenaar: de lijnleider.”',
@@ -31,6 +32,7 @@ export default {
         },
         {
           id: 'words',
+          model: { id: 'perf.goals.smart.words', after: 0 },
           title: 'Vier woorden uit elkaar',
           teach: [
             'Vier woorden die door elkaar lopen. Het doel (goal) zegt wat je wilt en waarom: minder klachten, lagere kosten. De KPI is het cijfer dat het laat zien: uitval in %. De streefwaarde (target) is het niveau waar je op mikt: 3%. De deadline is wanneer.\n\nOp een bord in de fabriek betekent “target” meestal de groene lijn in de grafiek. Schrijf alle vier op, anders wordt er gediscussieerd over welke er nou was afgesproken.',
@@ -59,6 +61,7 @@ export default {
         },
         {
           id: 'stronger',
+          model: { id: 'perf.goals.smart.stronger', after: 0 },
           title: 'Sterker maken en wat misgaat',
           teach: [
             'Maak een SMART-doel sterker in drie stappen. Voeg de eerste acties toe: “door de twee grootste defectoorzaken op de pareto aan te pakken” (een grafiek met oorzaken van groot naar klein). Voeg een bewaker toe: een gekoppelde indicator, zoals output per dienst, die niet mag zakken. En zeg wat je níet gaat doen, zodat het doel niet stilletjes alle tijd van het team opslokt.',
@@ -181,6 +184,7 @@ export default {
       parts: [
         {
           id: 'works',
+          model: { id: 'perf.goals.targets.works', after: 1 },
           title: 'Specifiek en moeilijk',
           teach: [
             'De doelzettingstheorie (goal-setting theory) van Edwin Locke en Gary Latham, gebouwd op zo’n 400 studies (samengevat in hun overzicht uit 2002), laat zien dat specifieke, moeilijke doelen tot betere prestaties leiden dan “doe je best”.\n\nDat geldt zolang drie dingen geregeld zijn: doelacceptatie (mensen vinden het doel de moeite waard en haalbaar), de vaardigheden om het te doen, en feedback op de voortgang. Een doel waar niemand in gelooft, is geen doel maar een wens.',
@@ -198,6 +202,7 @@ export default {
         },
         {
           id: 'baseline',
+          model: { id: 'perf.goals.targets.baseline', after: 0 },
           title: 'Vanaf de baseline',
           teach: [
             'Baseer een doel op data, niet op vorig jaar plus tien procent. Begin bij de nulmeting (baseline): het huidige niveau, gemeten over de laatste weken. Kijk dan naar de spreiding: welke weken waren het best, en waarom ging het toen goed?\n\nEen doel dicht bij de beste weken die je echt gehaald hebt, is geloofwaardig. Een doel voorbij alles wat je ooit hebt gezien, vraagt om een andere werkwijze. Zeg dan wat er verandert.',
@@ -217,6 +222,7 @@ export default {
         },
         {
           id: 'range',
+          model: { id: 'perf.goals.targets.range', after: 0 },
           title: 'Bandbreedte en actiegrens',
           teach: [
             'Werk met een bandbreedte, niet met één punt, want resultaten schommelen van week tot week. “Tussen 83 en 87%, mikpunt 85” laat een team een normale week onderscheiden van een echte verandering. Eén punt maakt van elke normale dip een mislukking.\n\nHoud het doel (waar we heen willen) los van de actiegrens (trigger): het niveau waarop we stoppen en een oorzaak zoeken, zoals elke week onder de 80%. Waar zo’n actiegrens volgens de data staat, is een vraag voor de module Spreiding en besluiten.',
@@ -347,6 +353,7 @@ export default {
       parts: [
         {
           id: 'learning',
+          model: { id: 'perf.goals.stretch.learning', after: 1 },
           title: 'Prestatiedoel of leerdoel',
           teach: [
             'Een prestatiedoel noemt de uitkomst: 40 orders per uur. Een leerdoel noemt wat je wilt ontdekken: vind drie manieren om het zoeken in het magazijn te verkorten.\n\nSeijts en Latham (2005) raden een leerdoel aan als de taak nieuw of ingewikkeld is en de aanpak nog onbekend. Een hard uitkomstdoel laat mensen dan haastig van alles proberen.',
@@ -364,6 +371,7 @@ export default {
         },
         {
           id: 'fit',
+          model: { id: 'perf.goals.stretch.fit', after: 1 },
           title: 'Wanneer een stretchdoel past',
           teach: [
             'Een stretchdoel ligt ver voorbij alles wat ooit gehaald is, zoals de doorlooptijd halveren zonder dat iemand weet hoe. Sitkin en collega’s (2011) beschreven een paradox: organisaties met recent succes en reserves in mensen en geld kunnen zo’n doel het best dragen, maar kiezen het het minst. Organisaties die het moeilijk hebben, grijpen er het vaakst naar en lopen het meeste risico.',
@@ -395,6 +403,7 @@ export default {
         },
         {
           id: 'team',
+          model: { id: 'perf.goals.stretch.team', after: 0 },
           title: 'Team of persoon',
           teach: [
             'Hangt het resultaat af van samenwerking, dan past een teamdoel. Persoonlijke doelen kunnen dan betekenen dat iemand zijn eigen cijfer redt ten koste van een collega. In onderzoek naar groepsdoelen (Kleingeld en collega’s, 2011) schaadden persoonlijke doelen gericht op het eigen resultaat het groepsresultaat; persoonlijke doelen gericht op de eigen bijdrage aan de groep hielpen juist.\n\nBij werk dat iemand alleen doet, kan een eigen doel wel. Controleer dan dat het het teamdoel niet tegenwerkt.',
@@ -510,6 +519,7 @@ export default {
       parts: [
         {
           id: 'system',
+          model: { id: 'perf.goals.deming.system', after: 1 },
           title: 'Punt 11 en het systeem',
           teach: [
             'W. Edwards Deming, de statisticus die na de oorlog kwaliteit doceerde in Japan, zette in Out of the Crisis (1986) 14 punten voor management op een rij. Punt 11: schaf quota op de vloer af, en schaf sturen op doelstellingen (management by objective) af, managen met getalsdoelen; zet er leiderschap voor in de plaats.\n\nZijn redenering: in een stabiel proces, waarvan de resultaten alleen rond een vast gemiddelde schommelen, bepaalt het systeem het resultaat. Een doel zonder methode verandert de druk, niet het resultaat. Zijn vraag was: met welke methode?',
@@ -527,6 +537,7 @@ export default {
         },
         {
           id: 'ways',
+          model: { id: 'perf.goals.deming.ways', after: 1 },
           title: 'Drie manieren om te halen',
           teach: [
             'Brian Joiner, die met Deming werkte, noemde drie manieren waarop mensen een doel halen: het systeem verbeteren, het systeem vervormen, of de data vervormen. Alleen de eerste helpt, en die vraagt een methode.',

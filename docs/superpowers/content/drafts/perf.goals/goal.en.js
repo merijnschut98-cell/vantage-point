@@ -17,6 +17,7 @@ export default {
       parts: [
         {
           id: 'what',
+          model: { id: 'perf.goals.smart.what', after: 0 },
           title: 'What SMART is',
           teach: [
             'SMART comes from a short 1981 article by George Doran in Management Review. His letters: Specific, Measurable, Assignable (someone is named to do it), Realistic and Time-related. Later versions often read Achievable and Relevant instead.\n\nA SMART goal on the floor: “Cut scrap on press line 2 from 4% to 3% of parts made by 30 June; owner: the line leader.”',
@@ -31,6 +32,7 @@ export default {
         },
         {
           id: 'words',
+          model: { id: 'perf.goals.smart.words', after: 0 },
           title: 'Four words kept apart',
           teach: [
             'Four words that get mixed up. The goal says what you want and why: fewer customer complaints, lower cost. The KPI is the number that shows it: scrap in %. The target is the level you aim for: 3%. The deadline is when.\n\nOn a plant board, “target” usually means the green line on the chart. Write all four down, or people will argue about which one was agreed.',
@@ -59,6 +61,7 @@ export default {
         },
         {
           id: 'stronger',
+          model: { id: 'perf.goals.smart.stronger', after: 0 },
           title: 'Stronger goals and what goes wrong',
           teach: [
             'Make a SMART goal stronger in three steps. Add the first actions: “by fixing the two biggest defect causes on the Pareto” (a chart of causes ranked from biggest to smallest). Add a guard: a paired indicator, such as output per shift, that must not drop. And say what you won’t do, so the goal doesn’t quietly eat all the team’s time.',
@@ -181,6 +184,7 @@ export default {
       parts: [
         {
           id: 'works',
+          model: { id: 'perf.goals.targets.works', after: 1 },
           title: 'Specific and difficult',
           teach: [
             'Goal-setting theory, built by Edwin Locke and Gary Latham from some 400 studies (summed up in their 2002 review), finds that specific, difficult goals lead to better performance than “do your best”.\n\nThat holds as long as three things are in place: goal acceptance (people agree the goal is worth it and possible), the skills to do it, and feedback on progress. A target nobody believes is not a target, it’s a wish.',
@@ -198,6 +202,7 @@ export default {
         },
         {
           id: 'baseline',
+          model: { id: 'perf.goals.targets.baseline', after: 0 },
           title: 'Start from the baseline',
           teach: [
             'Base a target on data, not on last year plus ten percent. Start from the baseline: the current level, measured over recent weeks. Then look at the spread: which weeks were best, and what made them work?\n\nA target close to the best weeks you have actually achieved is believable. A target beyond anything you’ve ever seen needs a changed method behind it. Say what changes.',
@@ -217,6 +222,7 @@ export default {
         },
         {
           id: 'range',
+          model: { id: 'perf.goals.targets.range', after: 0 },
           title: 'Range and action line',
           teach: [
             'Use a target range, not a single point, because results vary from week to week. “Between 83 and 87%, aiming for 85” lets a team tell a normal week from a real change. A single point turns every normal dip into a failure.\n\nSeparate the target (where we want to be) from the action line (trigger): the level at which we stop and look for a cause, such as any week below 80%. Where the data would put such a trigger is a question for the module Variation and decisions.',
@@ -347,6 +353,7 @@ export default {
       parts: [
         {
           id: 'learning',
+          model: { id: 'perf.goals.stretch.learning', after: 1 },
           title: 'Performance or learning goal',
           teach: [
             'A performance goal names the outcome: 40 orders an hour. A learning goal names what you want to find out: find three ways to shorten the searching in the warehouse.\n\nSeijts and Latham (2005) advise a learning goal when the task is new or complex and the approach is still unknown. A hard outcome goal then makes people try all sorts of things in a hurry.',
@@ -364,6 +371,7 @@ export default {
         },
         {
           id: 'fit',
+          model: { id: 'perf.goals.stretch.fit', after: 1 },
           title: 'When a stretch goal fits',
           teach: [
             'A stretch goal lies far beyond anything ever achieved, such as halving lead time when nobody knows how. Sitkin and colleagues (2011) described a paradox: organisations with recent success and spare people and money can best carry such a goal, yet choose it least. Struggling organisations reach for it most and run the most risk.',
@@ -395,6 +403,7 @@ export default {
         },
         {
           id: 'team',
+          model: { id: 'perf.goals.stretch.team', after: 0 },
           title: 'Team or individual',
           teach: [
             'If the result depends on working together, a team goal fits. Individual goals can then mean someone saves their own number at a colleague’s expense. In research on group goals (Kleingeld and colleagues, 2011), personal goals aimed at one’s own result hurt the group result, while personal goals aimed at one’s contribution to the group helped.\n\nFor work someone does alone, an individual goal is fine. Then check that it does not work against the team goal.',
@@ -510,6 +519,7 @@ export default {
       parts: [
         {
           id: 'system',
+          model: { id: 'perf.goals.deming.system', after: 1 },
           title: 'Point 11 and the system',
           teach: [
             'W. Edwards Deming, the statistician who taught quality in Japan after the war, listed 14 points for management in Out of the Crisis (1986). Point 11: eliminate quotas on the floor, and eliminate management by objective, managing by numerical goals; substitute leadership.\n\nHis reasoning: in a stable process, one whose results vary only around a steady average, the system sets the result. A target without a method changes the pressure, not the result. His question was: by what method?',
@@ -527,6 +537,7 @@ export default {
         },
         {
           id: 'ways',
+          model: { id: 'perf.goals.deming.ways', after: 1 },
           title: 'Three ways to hit it',
           teach: [
             'Brian Joiner, who worked with Deming, named three ways people meet a target: improving the system, distorting the system, or distorting the data. Only the first helps, and it needs a method.',

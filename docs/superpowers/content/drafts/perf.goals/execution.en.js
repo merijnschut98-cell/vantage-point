@@ -63,6 +63,7 @@ export default {
         },
         {
           id: 'board',
+          model: { id: 'perf.goals.wig.board', after: 0 },
           title: 'Board and rhythm',
           teach: [
             'The team keeps a scoreboard that shows the lead and lag measures, so it can see at a glance whether it is winning. At least once a week it meets briefly about the WIG only: each member makes a promise and reports on it the next time.',
@@ -212,6 +213,7 @@ export default {
         },
         {
           id: 'scoreboard',
+          model: { id: 'perf.goals.wigrun.scoreboard', after: 0 },
           title: 'A board for the players',
           teach: [
             'A players’ scoreboard is for the team, not for a report to management. The authors test it with four questions: is it simple, can the team see it easily, does it show lead and lag, and can you tell within about five seconds whether you are winning?\n\nLet the team draw it and name who updates it, and when. A whiteboard is enough.',
@@ -226,6 +228,7 @@ export default {
         },
         {
           id: 'session',
+          model: { id: 'perf.goals.wigrun.session', after: 0 },
           title: 'The weekly session',
           teach: [
             'Hold the WIG session at a fixed time, at least weekly, about the WIG only. The authors keep it to 20 to 30 minutes at most. Three steps: report on last week’s promises, look at the board, and make new ones.\n\nEach person answers: what one or two things can I do this week that will move the board most?',
@@ -346,6 +349,7 @@ export default {
       parts: [
         {
           id: 'fit',
+          model: { id: 'perf.goals.wigfit.fit', after: 0 },
           title: 'Which team, which goal',
           teach: [
             'Our advice: 4DX fits when the gap is known, the team has a good idea which actions drive it, and it controls those actions. The authors ask for at least 80 percent control.\n\nIt fits badly when the cause is unknown (start with an A3), when the method is new (a learning goal first) or when another department holds the levers.',
@@ -394,6 +398,7 @@ export default {
         },
         {
           id: 'count',
+          model: { id: 'perf.goals.wigfit.count', after: 0 },
           title: 'When only the count matters',
           teach: [
             'A lead measure is a bet that this action drives that result. Once it becomes the target, people can raise the count without the effect: rounds ticked off from the desk, checks done in seconds. That is the activity-count trap.\n\nSo read lead and lag side by side, with the delay you expect, and look at the work itself. The lesson Does it really predict? in the module Indicators that steer teaches this check.',

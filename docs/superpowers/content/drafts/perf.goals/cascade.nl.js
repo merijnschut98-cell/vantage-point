@@ -63,6 +63,7 @@ export default {
         },
         {
           id: 'example',
+          model: { id: 'perf.goals.linesight.example', after: 'example' },
           title: 'Van boven naar beneden',
           teach: [
             'Een cascade is goed als je hem in twee richtingen kunt lezen. Omlaag beantwoordt hij “hoe komen we er?”. Omhoog beantwoordt hij “waarom doen we dit?”.\n\nHet voorbeeld hieronder volgt één fabrieksdoel tot aan één assemblageteam.',
@@ -184,6 +185,7 @@ export default {
       parts: [
         {
           id: 'control',
+          model: { id: 'perf.goals.translate.control', after: 0 },
           title: 'Wat dit team in handen heeft',
           teach: [
             'Begin bij het team, niet bij het percentage. Kijk naar grip en invloed: zet op een rij wat het fabriekscijfer veroorzaakt, en markeer dan wat dit team zelf kan veranderen, wat het met hulp kan beïnvloeden en waar het niet bij kan.\n\nHet teamdoel komt op de eerste groep. Neem late leveringen: een inpakteam bepaalt hoe snel het inpakt, beïnvloedt wanneer onderdelen komen en kan niets aan de besteldatum van de klant doen.',
@@ -226,6 +228,7 @@ export default {
         },
         {
           id: 'means',
+          model: { id: 'perf.goals.translate.means', after: 0 },
           title: 'Optellen, en vragen hoe',
           teach: [
             'Op niveau 1 las je een cascade in twee richtingen. Toets hem nu als maker: als alle teamdoelen eronder gehaald zijn, is het doel erboven dan ook gehaald? Tel het op; een tekort betekent dat iets niet gedekt is.\n\nVraag daarna naar de middelen: “Hoe ga je er komen?” Heeft niemand een antwoord, dan heb je een wens. Spreek eerst een eerste stap of een kort onderzoek af, dan pas het getal.',
@@ -350,6 +353,7 @@ export default {
       parts: [
         {
           id: 'breakthrough',
+          model: { id: 'perf.goals.hoshin.breakthrough', after: 1 },
           title: 'Doorbraak of dagelijks werk',
           teach: [
             'Hoshin kanri, Japans voor ruwweg “richting managen” en in het Engels vaak policy deployment genoemd, groeide in de jaren zestig in Japanse bedrijven als onderdeel van total quality control (integrale kwaliteitszorg). Het boek Hoshin Kanri, onder redactie van Yoji Akao (Engelse uitgave 1991), is een standaardwerk.',
@@ -367,6 +371,7 @@ export default {
         },
         {
           id: 'means',
+          model: { id: 'perf.goals.hoshin.means', after: 1 },
           title: 'Een paar, met hun middelen',
           teach: [
             'Houd het bij een paar. Praktijkmensen adviseren vaak zo’n drie tot vijf doorbraakdoelen per fabriek; meer, en de aandacht wordt te dun verdeeld.',
@@ -384,6 +389,7 @@ export default {
         },
         {
           id: 'catchball',
+          model: { id: 'perf.goals.hoshin.catchball', after: 0 },
           title: 'Catchball',
           teach: [
             'Catchball is hoe de doelen reizen. Een concept gaat omlaag; het niveau eronder antwoordt met wat het kan, wat het nodig heeft en waar het aan twijfelt; het concept gaat weer omhoog. Dat duurt weken, vaak in het najaar voor het planjaar.\n\nHet gaat om een plan waar mensen in geloven en dat zij als het hunne zien. Zo bouw je doelacceptatie, uit niveau 2 van het eerste onderwerp, in de planning zelf in. Zie een twijfel als informatie, niet als weerstand.',
@@ -404,6 +410,7 @@ export default {
         },
         {
           id: 'matrix',
+          model: { id: 'perf.goals.hoshin.matrix', after: 1 },
           title: 'Eén pagina en opvolgen',
           teach: [
             'Veel praktijkmensen zetten het resultaat op één pagina, de X-matrix: een raster dat de doorbraakdoelen, de jaardoelen, de verbeterprioriteiten, de maatstaven en de eigenaren met elkaar verbindt, met stippen die laten zien wat bij elkaar hoort.\n\nTel op wat de afdelingen toezeggen, leg dat naast het doel en benoem elk gat. Daarna komt de check: elke maand werkelijk tegen plan per doel, en een nieuw plan waar het afwijkt. Plan, do, check, act.',
@@ -537,6 +544,7 @@ export default {
         },
         {
           id: 'clash',
+          model: { id: 'perf.goals.ownership.clash', after: 0 },
           title: 'Afdelingen die elkaar tegenwerken',
           teach: [
             'Elke afdeling kan een logisch doel krijgen dat een andere tegenwerkt: een doelconflict. Verkoop wordt op volume gestuurd en belooft korte levertijden; de fabriek wordt op lage voorraad gestuurd en kan die niet halen. Inkoop bespaart op prijs en productie krijgt de uitval.\n\nEen cascade die alleen omlaag loopt, laat dit nooit zien. Leg de doelen van buurafdelingen naast elkaar, zoek de botsingen en laat de manager boven beide de volgorde of de ondergrens bepalen.',

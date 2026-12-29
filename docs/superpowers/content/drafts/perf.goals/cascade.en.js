@@ -63,6 +63,7 @@ export default {
         },
         {
           id: 'example',
+          model: { id: 'perf.goals.linesight.example', after: 'example' },
           title: 'From top to bottom',
           teach: [
             'A cascade is good when you can read it in both directions. Downwards it answers “how do we get there?”. Upwards it answers “why are we doing this?”.\n\nThe example below follows one plant goal to one assembly team.',
@@ -184,6 +185,7 @@ export default {
       parts: [
         {
           id: 'control',
+          model: { id: 'perf.goals.translate.control', after: 0 },
           title: 'What this team controls',
           teach: [
             'Start with the team, not with the percentage. Look at control and influence: list what causes the plant figure, then mark what this team can change itself, what it can influence with help, and what it cannot touch.\n\nThe team goal goes on the first group. Take late deliveries: a packing team controls how fast it packs, influences when parts arrive, and cannot touch the customer’s order date.',
@@ -226,6 +228,7 @@ export default {
         },
         {
           id: 'means',
+          model: { id: 'perf.goals.translate.means', after: 0 },
           title: 'Add it up, ask how',
           teach: [
             'Level 1 read a cascade both ways. Now test it as its maker: if every team goal below is met, is the goal above met too? Add it up; a shortfall means something is not covered.\n\nThen ask the means question: “How will you get there?” If nobody has an answer, you have a wish. Agree a first step or a short study before you agree the number.',
@@ -350,6 +353,7 @@ export default {
       parts: [
         {
           id: 'breakthrough',
+          model: { id: 'perf.goals.hoshin.breakthrough', after: 1 },
           title: 'Breakthrough or daily work',
           teach: [
             'Hoshin kanri, Japanese for roughly “direction management” and in English often called policy deployment, grew in Japanese companies in the 1960s as part of total quality control (TQC). The book Hoshin Kanri, edited by Yoji Akao (English edition 1991), is a standard reference.',
@@ -367,6 +371,7 @@ export default {
         },
         {
           id: 'means',
+          model: { id: 'perf.goals.hoshin.means', after: 1 },
           title: 'A few, and their means',
           teach: [
             'Keep it to a few. Practitioners often advise about three to five breakthrough objectives for a plant; more, and attention spreads too thin.',
@@ -384,6 +389,7 @@ export default {
         },
         {
           id: 'catchball',
+          model: { id: 'perf.goals.hoshin.catchball', after: 0 },
           title: 'Catchball',
           teach: [
             'Catchball is how the objectives travel. A draft goes down; the level below answers with what it can do, what it needs and what it doubts; the draft goes back up. It takes weeks, often in the autumn before the plan year.\n\nThe point is a plan people believe and own. It builds goal acceptance, from level 2 of the first topic, into the planning itself. Treat a doubt as information, not as resistance.',
@@ -404,6 +410,7 @@ export default {
         },
         {
           id: 'matrix',
+          model: { id: 'perf.goals.hoshin.matrix', after: 1 },
           title: 'One page and follow-up',
           teach: [
             'Many practitioners put the result on one page, the X-matrix: a grid that links the breakthrough objectives, the annual objectives, the improvement priorities, the measures and the owners, with dots showing which belong together.\n\nAdd up what the departments commit to against the goal, and name any gap. Then comes the check: each month, actual against plan per objective, and a new plan where it is off track. Plan, do, check, act.',
@@ -537,6 +544,7 @@ export default {
         },
         {
           id: 'clash',
+          model: { id: 'perf.goals.ownership.clash', after: 0 },
           title: 'Departments against each other',
           teach: [
             'Each function can get a sensible goal that works against another: a goal conflict. Sales is pushed on volume and offers short delivery times; the plant is pushed on low stock and cannot keep them. Purchasing saves on price and production gets the scrap.\n\nA cascade that only runs downwards never shows this. Lay the goals of neighbouring departments side by side, find the clashes, and have the manager above both decide the order or the floor.',

@@ -20,6 +20,10 @@ export default {
    "parts": [
     {
      "id": "what",
+     "model": {
+      "id": "perf.goals.smart.what",
+      "after": 0
+     },
      "title": "Wat SMART is",
      "teach": [
       "SMART komt uit een kort artikel van George Doran uit 1981 in Management Review. Zijn letters: Specific (specifiek), Measurable (meetbaar), Assignable (toewijsbaar: er is iemand die het gaat doen), Realistic (realistisch) en Time-related (tijdgebonden). Latere versies maken er vaak Achievable (haalbaar) en Relevant van.\n\nEen SMART-doel op de vloer: “Uitval op perslijn 2 van 4% naar 3% van de gemaakte stuks voor 30 juni; eigenaar: de lijnleider.”"
@@ -37,6 +41,10 @@ export default {
     },
     {
      "id": "words",
+     "model": {
+      "id": "perf.goals.smart.words",
+      "after": 0
+     },
      "title": "Vier woorden uit elkaar",
      "teach": [
       "Vier woorden die door elkaar lopen. Het doel (goal) zegt wat je wilt en waarom: minder klachten, lagere kosten. De KPI is het cijfer dat het laat zien: uitval in %. De streefwaarde (target) is het niveau waar je op mikt: 3%. De deadline is wanneer.\n\nOp een bord in de fabriek betekent “target” meestal de groene lijn in de grafiek. Schrijf alle vier op, anders wordt er gediscussieerd over welke er nou was afgesproken."
@@ -70,6 +78,10 @@ export default {
     },
     {
      "id": "stronger",
+     "model": {
+      "id": "perf.goals.smart.stronger",
+      "after": 0
+     },
      "title": "Sterker maken en wat misgaat",
      "teach": [
       "Maak een SMART-doel sterker in drie stappen. Voeg de eerste acties toe: “door de twee grootste defectoorzaken op de pareto aan te pakken” (een grafiek met oorzaken van groot naar klein). Voeg een bewaker toe: een gekoppelde indicator, zoals output per dienst, die niet mag zakken. En zeg wat je níet gaat doen, zodat het doel niet stilletjes alle tijd van het team opslokt.",
@@ -254,6 +266,10 @@ export default {
    "parts": [
     {
      "id": "works",
+     "model": {
+      "id": "perf.goals.targets.works",
+      "after": 1
+     },
      "title": "Specifiek en moeilijk",
      "teach": [
       "De doelzettingstheorie (goal-setting theory) van Edwin Locke en Gary Latham, gebouwd op zo’n 400 studies (samengevat in hun overzicht uit 2002), laat zien dat specifieke, moeilijke doelen tot betere prestaties leiden dan “doe je best”.\n\nDat geldt zolang drie dingen geregeld zijn: doelacceptatie (mensen vinden het doel de moeite waard en haalbaar), de vaardigheden om het te doen, en feedback op de voortgang. Een doel waar niemand in gelooft, is geen doel maar een wens.",
@@ -274,6 +290,10 @@ export default {
     },
     {
      "id": "baseline",
+     "model": {
+      "id": "perf.goals.targets.baseline",
+      "after": 0
+     },
      "title": "Vanaf de baseline",
      "teach": [
       "Baseer een doel op data, niet op vorig jaar plus tien procent. Begin bij de nulmeting (baseline): het huidige niveau, gemeten over de laatste weken. Kijk dan naar de spreiding: welke weken waren het best, en waarom ging het toen goed?\n\nEen doel dicht bij de beste weken die je echt gehaald hebt, is geloofwaardig. Een doel voorbij alles wat je ooit hebt gezien, vraagt om een andere werkwijze. Zeg dan wat er verandert."
@@ -296,6 +316,10 @@ export default {
     },
     {
      "id": "range",
+     "model": {
+      "id": "perf.goals.targets.range",
+      "after": 0
+     },
      "title": "Bandbreedte en actiegrens",
      "teach": [
       "Werk met een bandbreedte, niet met één punt, want resultaten schommelen van week tot week. “Tussen 83 en 87%, mikpunt 85” laat een team een normale week onderscheiden van een echte verandering. Eén punt maakt van elke normale dip een mislukking.\n\nHoud het doel (waar we heen willen) los van de actiegrens (trigger): het niveau waarop we stoppen en een oorzaak zoeken, zoals elke week onder de 80%. Waar zo’n actiegrens volgens de data staat, is een vraag voor de module Spreiding en besluiten."
@@ -493,6 +517,10 @@ export default {
    "parts": [
     {
      "id": "learning",
+     "model": {
+      "id": "perf.goals.stretch.learning",
+      "after": 1
+     },
      "title": "Prestatiedoel of leerdoel",
      "teach": [
       "Een prestatiedoel noemt de uitkomst: 40 orders per uur. Een leerdoel noemt wat je wilt ontdekken: vind drie manieren om het zoeken in het magazijn te verkorten.\n\nSeijts en Latham (2005) raden een leerdoel aan als de taak nieuw of ingewikkeld is en de aanpak nog onbekend. Een hard uitkomstdoel laat mensen dan haastig van alles proberen.",
@@ -513,6 +541,10 @@ export default {
     },
     {
      "id": "fit",
+     "model": {
+      "id": "perf.goals.stretch.fit",
+      "after": 1
+     },
      "title": "Wanneer een stretchdoel past",
      "teach": [
       "Een stretchdoel ligt ver voorbij alles wat ooit gehaald is, zoals de doorlooptijd halveren zonder dat iemand weet hoe. Sitkin en collega’s (2011) beschreven een paradox: organisaties met recent succes en reserves in mensen en geld kunnen zo’n doel het best dragen, maar kiezen het het minst. Organisaties die het moeilijk hebben, grijpen er het vaakst naar en lopen het meeste risico.",
@@ -549,6 +581,10 @@ export default {
     },
     {
      "id": "team",
+     "model": {
+      "id": "perf.goals.stretch.team",
+      "after": 0
+     },
      "title": "Team of persoon",
      "teach": [
       "Hangt het resultaat af van samenwerking, dan past een teamdoel. Persoonlijke doelen kunnen dan betekenen dat iemand zijn eigen cijfer redt ten koste van een collega. In onderzoek naar groepsdoelen (Kleingeld en collega’s, 2011) schaadden persoonlijke doelen gericht op het eigen resultaat het groepsresultaat; persoonlijke doelen gericht op de eigen bijdrage aan de groep hielpen juist.\n\nBij werk dat iemand alleen doet, kan een eigen doel wel. Controleer dan dat het het teamdoel niet tegenwerkt."
@@ -725,6 +761,10 @@ export default {
    "parts": [
     {
      "id": "system",
+     "model": {
+      "id": "perf.goals.deming.system",
+      "after": 1
+     },
      "title": "Punt 11 en het systeem",
      "teach": [
       "W. Edwards Deming, de statisticus die na de oorlog kwaliteit doceerde in Japan, zette in Out of the Crisis (1986) 14 punten voor management op een rij. Punt 11: schaf quota op de vloer af, en schaf sturen op doelstellingen (management by objective) af, managen met getalsdoelen; zet er leiderschap voor in de plaats.\n\nZijn redenering: in een stabiel proces, waarvan de resultaten alleen rond een vast gemiddelde schommelen, bepaalt het systeem het resultaat. Een doel zonder methode verandert de druk, niet het resultaat. Zijn vraag was: met welke methode?",
@@ -745,6 +785,10 @@ export default {
     },
     {
      "id": "ways",
+     "model": {
+      "id": "perf.goals.deming.ways",
+      "after": 1
+     },
      "title": "Drie manieren om te halen",
      "teach": [
       "Brian Joiner, die met Deming werkte, noemde drie manieren waarop mensen een doel halen: het systeem verbeteren, het systeem vervormen, of de data vervormen. Alleen de eerste helpt, en die vraagt een methode.",
@@ -1013,6 +1057,10 @@ export default {
     },
     {
      "id": "example",
+     "model": {
+      "id": "perf.goals.linesight.example",
+      "after": "example"
+     },
      "title": "Van boven naar beneden",
      "teach": [
       "Een cascade is goed als je hem in twee richtingen kunt lezen. Omlaag beantwoordt hij “hoe komen we er?”. Omhoog beantwoordt hij “waarom doen we dit?”.\n\nHet voorbeeld hieronder volgt één fabrieksdoel tot aan één assemblageteam."
@@ -1198,6 +1246,10 @@ export default {
    "parts": [
     {
      "id": "control",
+     "model": {
+      "id": "perf.goals.translate.control",
+      "after": 0
+     },
      "title": "Wat dit team in handen heeft",
      "teach": [
       "Begin bij het team, niet bij het percentage. Kijk naar grip en invloed: zet op een rij wat het fabriekscijfer veroorzaakt, en markeer dan wat dit team zelf kan veranderen, wat het met hulp kan beïnvloeden en waar het niet bij kan.\n\nHet teamdoel komt op de eerste groep. Neem late leveringen: een inpakteam bepaalt hoe snel het inpakt, beïnvloedt wanneer onderdelen komen en kan niets aan de besteldatum van de klant doen."
@@ -1248,6 +1300,10 @@ export default {
     },
     {
      "id": "means",
+     "model": {
+      "id": "perf.goals.translate.means",
+      "after": 0
+     },
      "title": "Optellen, en vragen hoe",
      "teach": [
       "Op niveau 1 las je een cascade in twee richtingen. Toets hem nu als maker: als alle teamdoelen eronder gehaald zijn, is het doel erboven dan ook gehaald? Tel het op; een tekort betekent dat iets niet gedekt is.\n\nVraag daarna naar de middelen: “Hoe ga je er komen?” Heeft niemand een antwoord, dan heb je een wens. Spreek eerst een eerste stap of een kort onderzoek af, dan pas het getal."
@@ -1432,6 +1488,10 @@ export default {
    "parts": [
     {
      "id": "breakthrough",
+     "model": {
+      "id": "perf.goals.hoshin.breakthrough",
+      "after": 1
+     },
      "title": "Doorbraak of dagelijks werk",
      "teach": [
       "Hoshin kanri, Japans voor ruwweg “richting managen” en in het Engels vaak policy deployment genoemd, groeide in de jaren zestig in Japanse bedrijven als onderdeel van total quality control (integrale kwaliteitszorg). Het boek Hoshin Kanri, onder redactie van Yoji Akao (Engelse uitgave 1991), is een standaardwerk.",
@@ -1451,6 +1511,10 @@ export default {
     },
     {
      "id": "means",
+     "model": {
+      "id": "perf.goals.hoshin.means",
+      "after": 1
+     },
      "title": "Een paar, met hun middelen",
      "teach": [
       "Houd het bij een paar. Praktijkmensen adviseren vaak zo’n drie tot vijf doorbraakdoelen per fabriek; meer, en de aandacht wordt te dun verdeeld.",
@@ -1471,6 +1535,10 @@ export default {
     },
     {
      "id": "catchball",
+     "model": {
+      "id": "perf.goals.hoshin.catchball",
+      "after": 0
+     },
      "title": "Catchball",
      "teach": [
       "Catchball is hoe de doelen reizen. Een concept gaat omlaag; het niveau eronder antwoordt met wat het kan, wat het nodig heeft en waar het aan twijfelt; het concept gaat weer omhoog. Dat duurt weken, vaak in het najaar voor het planjaar.\n\nHet gaat om een plan waar mensen in geloven en dat zij als het hunne zien. Zo bouw je doelacceptatie, uit niveau 2 van het eerste onderwerp, in de planning zelf in. Zie een twijfel als informatie, niet als weerstand."
@@ -1494,6 +1562,10 @@ export default {
     },
     {
      "id": "matrix",
+     "model": {
+      "id": "perf.goals.hoshin.matrix",
+      "after": 1
+     },
      "title": "Eén pagina en opvolgen",
      "teach": [
       "Veel praktijkmensen zetten het resultaat op één pagina, de X-matrix: een raster dat de doorbraakdoelen, de jaardoelen, de verbeterprioriteiten, de maatstaven en de eigenaren met elkaar verbindt, met stippen die laten zien wat bij elkaar hoort.\n\nTel op wat de afdelingen toezeggen, leg dat naast het doel en benoem elk gat. Daarna komt de check: elke maand werkelijk tegen plan per doel, en een nieuw plan waar het afwijkt. Plan, do, check, act.",
@@ -1689,6 +1761,10 @@ export default {
     },
     {
      "id": "clash",
+     "model": {
+      "id": "perf.goals.ownership.clash",
+      "after": 0
+     },
      "title": "Afdelingen die elkaar tegenwerken",
      "teach": [
       "Elke afdeling kan een logisch doel krijgen dat een andere tegenwerkt: een doelconflict. Verkoop wordt op volume gestuurd en belooft korte levertijden; de fabriek wordt op lage voorraad gestuurd en kan die niet halen. Inkoop bespaart op prijs en productie krijgt de uitval.\n\nEen cascade die alleen omlaag loopt, laat dit nooit zien. Leg de doelen van buurafdelingen naast elkaar, zoek de botsingen en laat de manager boven beide de volgorde of de ondergrens bepalen."
@@ -1965,6 +2041,10 @@ export default {
     },
     {
      "id": "page",
+     "model": {
+      "id": "perf.goals.onepage.page",
+      "after": 0
+     },
      "title": "Een ingevulde pagina",
      "teach": [
       "Measures hebben twee kanten. Het actieplan zegt wie wat doet en wanneer. Het dashboard bevat cijfers die onderweg tonen of elke Strategy op koers ligt. Alle vier de delen moeten op één A4 passen.\n\nDe pagina hieronder is verzonnen, voor een fabriek die metalen behuizingen maakt."
@@ -2215,6 +2295,10 @@ export default {
     },
     {
      "id": "lower",
+     "model": {
+      "id": "perf.goals.ogsmrun.lower",
+      "after": 0
+     },
      "title": "Een niveau lager",
      "teach": [
       "Een afdeling kan een Strategy van de pagina erboven als eigen Objective nemen en een eigen pagina schrijven. Dat is het idee achter hoshin kanri, dat niveau 3 van het onderwerp Doelen door de organisatie volledig behandelt: de middelen van het ene niveau worden de doelen van het volgende.\n\nLaat de afdeling antwoorden, zoals in catchball, voor de pagina vaststaat."
@@ -2434,6 +2518,10 @@ export default {
     },
     {
      "id": "which",
+     "model": {
+      "id": "perf.goals.ogsmfit.which",
+      "after": 0
+     },
      "title": "Welke bij welke klant",
      "teach": [
       "Onze vuistregel, geen onderzoeksresultaat. Een team of unit dat een richting voor het jaar moet kiezen: OGSM. Een managementteam dat het oneens is over wat wat aandrijft: eerst een strategy map. Eén probleem met onbekende oorzaak: een A3.\n\nGrootte alleen beslist niet. Een team van 50 kan één A3 nodig hebben, en een business unit een OGSM."
@@ -2704,6 +2792,10 @@ export default {
     },
     {
      "id": "proof",
+     "model": {
+      "id": "perf.goals.ogsmtest.proof",
+      "after": 0
+     },
      "title": "Eerlijk over het bewijs",
      "teach": [
       "Noemt een klant OGSM “bewezen”, vraag dan welk onderzoek en zeg wat je weet. De Nederlandse auteurs noemen het zelf bewezen, maar wij vonden geen collegiaal getoetst onderzoek naar OGSM. Veel gebruikers maken het populair, niet bewezen.\n\nVoor delen is er betere steun: onderzoek naar specifieke doelen met commitment en terugkoppeling. Dat steunt die gewoontes, niet de pagina als geheel."
@@ -2935,6 +3027,10 @@ export default {
     },
     {
      "id": "outcome",
+     "model": {
+      "id": "perf.goals.okrbasics.outcome",
+      "after": 0
+     },
      "title": "Uitkomst, geen taak",
      "teach": [
       "Een kernresultaat beschrijft wat er anders is, niet wat je hebt gedaan. “Alle monteurs trainen” is een taak: je kunt hem afronden zonder dat er iets verandert. “Reparaties in één bezoek klaar van 70% naar 85%” is een uitkomst.\n\nDe taken tellen wel. Ze staan in het actieplan onder het kernresultaat, en je mag ze vervangen als ze niet werken."
@@ -3204,6 +3300,10 @@ export default {
     },
     {
      "id": "score",
+     "model": {
+      "id": "perf.goals.okrwrite.score",
+      "after": 0
+     },
      "title": "Scoren aan het eind",
      "teach": [
       "Aan het eind van het kwartaal geef je elk kernresultaat een score. Google scoort van 0,0 tot 1,0, waarbij 1,0 volledig gehaald is, en de gids zegt dat OKR’s niet hetzelfde zijn als de beoordeling van mensen.\n\nEen eenvoudige manier, van ons: welk deel van de afstand van baseline naar niveau hebben we afgelegd? Praat dan over waarom, en wat naar de volgende set gaat. Het gesprek is meer waard dan de score."
@@ -3388,6 +3488,10 @@ export default {
    "parts": [
     {
      "id": "kinds",
+     "model": {
+      "id": "perf.goals.okrstretch.kinds",
+      "after": 1
+     },
      "title": "Twee soorten kernresultaten",
      "teach": [
       "Het draaiboek van Google scheidt twee soorten. Bij een toegezegde OKR (committed) is iedereen het eens dat hij gehaald wordt: verwachte score 1,0, planning en middelen schuiven mee, en een misser vraagt uitleg. Een reikdoel (aspirational) beschrijft een gewenste toestand zonder duidelijke route: het draaiboek verwacht gemiddeld 0,7, met grote spreiding.\n\nGeef elke regel een etiket. Het draaiboek noemt verwarring een valkuil.",
@@ -3408,6 +3512,10 @@ export default {
     },
     {
      "id": "kpi",
+     "model": {
+      "id": "perf.goals.okrstretch.kpi",
+      "after": 0
+     },
      "title": "OKR’s naast KPI’s",
      "teach": [
       "Een praktische verdeling, en ons advies: KPI’s bewaken het werk dat moet blijven lopen; een OKR is voor wat je wilt veranderen. Cijfers over leveren, veiligheid en kwaliteit blijven op het bord, of ze nu in een OKR staan of niet.\n\nZakt een KPI weg en is een nieuwe werkwijze nodig, dan kan hij tijdelijk een kernresultaat worden. Houdt de nieuwe werkwijze stand, dan is hij weer KPI. Google waarschuwt voor OKR’s die alleen gewoon werk beschrijven."
@@ -3624,6 +3732,10 @@ export default {
    "parts": [
     {
      "id": "sandbag",
+     "model": {
+      "id": "perf.goals.okrpay.sandbag",
+      "after": 1
+     },
      "title": "Expres laag inzetten",
      "teach": [
       "Sandbagging is minder beloven dan je kunt, zodat je het zeker haalt. Volgt de beloning de score, dan loont laag inzetten, en aan het getal duwen als het vaststaat.\n\nDat patroon hoort bij de module Gedrag en prikkels. Goodhart: een cijfer waarop je stuurt, gaat zich anders gedragen. Campbell: hoe meer een cijfer meetelt in besluiten, hoe meer het uitnodigt tot vervorming. Kerr (1975): organisaties belonen vaak het ene en hopen op het andere.",
@@ -3943,6 +4055,10 @@ export default {
     },
     {
      "id": "board",
+     "model": {
+      "id": "perf.goals.wig.board",
+      "after": 0
+     },
      "title": "Bord en ritme",
      "teach": [
       "Het team houdt een scorebord bij met de voorlopende en achterlopende cijfers, zodat het in één blik ziet of het wint. Minstens eens per week komt het kort bijeen, alleen over de WIG: ieder doet een toezegging en meldt de volgende keer hoe die uitpakte."
@@ -4162,6 +4278,10 @@ export default {
     },
     {
      "id": "scoreboard",
+     "model": {
+      "id": "perf.goals.wigrun.scoreboard",
+      "after": 0
+     },
      "title": "Een spelersbord",
      "teach": [
       "Een spelersbord is voor het team, niet voor een rapport aan het management. De auteurs toetsen het met vier vragen: is het simpel, ziet het team het makkelijk, staan voorlopend en achterlopend erop, en zie je binnen zo’n vijf seconden of je wint?\n\nLaat het team het tekenen en noem wie het wanneer bijwerkt. Een whiteboard is genoeg."
@@ -4179,6 +4299,10 @@ export default {
     },
     {
      "id": "session",
+     "model": {
+      "id": "perf.goals.wigrun.session",
+      "after": 0
+     },
      "title": "De wekelijkse sessie",
      "teach": [
       "Houd de WIG-sessie op een vaste tijd, minstens wekelijks, alleen over de WIG. De auteurs houden het op hooguit 20 tot 30 minuten. Drie stappen: melden hoe de toezeggingen van vorige week gingen, naar het bord kijken en nieuwe doen.\n\nIeder beantwoordt: welke een of twee dingen kan ik deze week doen die het bord het meest bewegen?"
@@ -4354,6 +4478,10 @@ export default {
    "parts": [
     {
      "id": "fit",
+     "model": {
+      "id": "perf.goals.wigfit.fit",
+      "after": 0
+     },
      "title": "Welk team, welk doel",
      "teach": [
       "Ons advies: 4DX past als het gat bekend is, het team goed weet welke acties het aandrijven, en het die acties beheerst. De auteurs vragen minstens 80 procent zeggenschap.\n\nHet past slecht als de oorzaak onbekend is (begin met een A3), als de werkwijze nieuw is (eerst een leerdoel) of als een andere afdeling aan de knoppen zit."
@@ -4410,6 +4538,10 @@ export default {
     },
     {
      "id": "count",
+     "model": {
+      "id": "perf.goals.wigfit.count",
+      "after": 0
+     },
      "title": "Als alleen de telling telt",
      "teach": [
       "Een voorlopend cijfer is een gok dat deze actie dat resultaat aandrijft. Wordt het zelf de norm, dan kunnen mensen de telling verhogen zonder het effect: rondes afvinken vanachter het bureau, controles van een paar tellen. Dat is de tellerval.\n\nLees voorlopend en achterlopend daarom naast elkaar, met de vertraging die je verwacht, en kijk naar het werk zelf. Deze controle leer je in de les Voorspelt het echt? van de module Indicatoren die sturen."

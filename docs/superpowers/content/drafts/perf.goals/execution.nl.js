@@ -63,6 +63,7 @@ export default {
         },
         {
           id: 'board',
+          model: { id: 'perf.goals.wig.board', after: 0 },
           title: 'Bord en ritme',
           teach: [
             'Het team houdt een scorebord bij met de voorlopende en achterlopende cijfers, zodat het in één blik ziet of het wint. Minstens eens per week komt het kort bijeen, alleen over de WIG: ieder doet een toezegging en meldt de volgende keer hoe die uitpakte.',
@@ -212,6 +213,7 @@ export default {
         },
         {
           id: 'scoreboard',
+          model: { id: 'perf.goals.wigrun.scoreboard', after: 0 },
           title: 'Een spelersbord',
           teach: [
             'Een spelersbord is voor het team, niet voor een rapport aan het management. De auteurs toetsen het met vier vragen: is het simpel, ziet het team het makkelijk, staan voorlopend en achterlopend erop, en zie je binnen zo’n vijf seconden of je wint?\n\nLaat het team het tekenen en noem wie het wanneer bijwerkt. Een whiteboard is genoeg.',
@@ -226,6 +228,7 @@ export default {
         },
         {
           id: 'session',
+          model: { id: 'perf.goals.wigrun.session', after: 0 },
           title: 'De wekelijkse sessie',
           teach: [
             'Houd de WIG-sessie op een vaste tijd, minstens wekelijks, alleen over de WIG. De auteurs houden het op hooguit 20 tot 30 minuten. Drie stappen: melden hoe de toezeggingen van vorige week gingen, naar het bord kijken en nieuwe doen.\n\nIeder beantwoordt: welke een of twee dingen kan ik deze week doen die het bord het meest bewegen?',
@@ -346,6 +349,7 @@ export default {
       parts: [
         {
           id: 'fit',
+          model: { id: 'perf.goals.wigfit.fit', after: 0 },
           title: 'Welk team, welk doel',
           teach: [
             'Ons advies: 4DX past als het gat bekend is, het team goed weet welke acties het aandrijven, en het die acties beheerst. De auteurs vragen minstens 80 procent zeggenschap.\n\nHet past slecht als de oorzaak onbekend is (begin met een A3), als de werkwijze nieuw is (eerst een leerdoel) of als een andere afdeling aan de knoppen zit.',
@@ -394,6 +398,7 @@ export default {
         },
         {
           id: 'count',
+          model: { id: 'perf.goals.wigfit.count', after: 0 },
           title: 'Als alleen de telling telt',
           teach: [
             'Een voorlopend cijfer is een gok dat deze actie dat resultaat aandrijft. Wordt het zelf de norm, dan kunnen mensen de telling verhogen zonder het effect: rondes afvinken vanachter het bureau, controles van een paar tellen. Dat is de tellerval.\n\nLees voorlopend en achterlopend daarom naast elkaar, met de vertraging die je verwacht, en kijk naar het werk zelf. Deze controle leer je in de les Voorspelt het echt? van de module Indicatoren die sturen.',

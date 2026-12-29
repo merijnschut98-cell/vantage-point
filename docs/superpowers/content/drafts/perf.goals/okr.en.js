@@ -33,6 +33,7 @@ export default {
         },
         {
           id: 'outcome',
+          model: { id: 'perf.goals.okrbasics.outcome', after: 0 },
           title: 'Outcome, not task',
           teach: [
             'A key result describes what is different, not what you did. “Train all technicians” is a task: you can finish it and nothing changes. “Repairs finished in one visit from 70% to 85%” is an outcome.\n\nThe tasks still matter. They go in the action plan under the key result, and you may swap them when they do not work.',
@@ -227,6 +228,7 @@ export default {
         },
         {
           id: 'score',
+          model: { id: 'perf.goals.okrwrite.score', after: 0 },
           title: 'Score at the end',
           teach: [
             'At the end of the quarter you score each key result. Google grades from 0.0 to 1.0, where 1.0 means fully achieved, and its guide says OKRs are not the same as performance evaluation.\n\nOne simple way is ours: how much of the distance from baseline to level did we cover? Then talk about why, and what goes into the next set. The talk is worth more than the score.',
@@ -350,6 +352,7 @@ export default {
       parts: [
         {
           id: 'kinds',
+          model: { id: 'perf.goals.okrstretch.kinds', after: 1 },
           title: 'Two kinds of key results',
           teach: [
             'Google’s playbook separates two kinds. A committed OKR is one everyone agrees will be achieved: the expected score is 1.0, resources and plans are moved to get there, and a miss must be explained. An aspirational OKR describes a wished-for state with no clear path yet: the playbook expects 0.7 on average, with large spread.\n\nLabel every line. The playbook names mixing them up as a trap.',
@@ -367,6 +370,7 @@ export default {
         },
         {
           id: 'kpi',
+          model: { id: 'perf.goals.okrstretch.kpi', after: 0 },
           title: 'OKRs next to KPIs',
           teach: [
             'A practical split, and our advice: KPIs keep watch on the work that must keep running; an OKR is for what you want to change. Delivery, safety and quality figures stay on the board whether or not they appear in an OKR.\n\nWhen a KPI drifts and needs a new way of working, it can become a key result for a while. When the new way holds, it goes back to being a KPI. Google’s playbook warns against OKRs that only describe business as usual.',
@@ -517,6 +521,7 @@ export default {
       parts: [
         {
           id: 'sandbag',
+          model: { id: 'perf.goals.okrpay.sandbag', after: 1 },
           title: 'Aiming low on purpose',
           teach: [
             'Sandbagging means promising less than you can do, so that you are sure to beat it. When pay follows the score, it pays to sandbag, and to push the number once it is set.\n\nThat pattern belongs to the module Behaviour and incentives. Goodhart: a figure used for control starts to behave differently. Campbell: the more a figure counts for decisions, the more it invites distortion. Kerr (1975): organisations often reward one thing while hoping for another.',
