@@ -10,7 +10,7 @@ There are two primers. Use a separate Gemini chat for each.
 
 1. Open a new Gemini chat and paste **primer 1**. You do not need the wolf picture. Optional: attach [one earlier painting](../../specs/look-and-feel/scenes/eng.process.scheduling.jpg), so the style stays the same.
 2. Wait for "Ready".
-3. Send the requests of one set, one at a time. **Next: the 13 subject cards, then the 2 pictures of World knowledge, then world.money, then world.how, then world.earth, then world.power, then perf.data.**
+3. Send the requests of one set, one at a time. **Next: the 13 subject cards, then the 2 pictures of World knowledge, then world.money, then world.how, then world.earth, then world.power, then world.history, then perf.data.**
 4. Send me the pictures. The order does not matter.
 
 **Pictures of Ken** (none needed now): use **primer 2** in its own chat, with [wolf-sit.png](../../specs/look-and-feel/wolf-sit.png) attached.
@@ -23,6 +23,7 @@ There are two primers. Use a separate Gemini chat for each.
 | world.how (live now) | 16 |
 | world.earth (coming in the next update) | 16 |
 | world.power (coming soon) | 20 |
+| world.history (coming soon) | 16 |
 | perf.data | 8 |
 | perf.kpis | 16 |
 | perf.goals | 20 |
@@ -183,6 +184,27 @@ Check the round picture by making it very small: it must still read as a globe.
 | closed | An old stone bridge repaired with visibly newer stones in the middle, a calm river, early morning. Palette: slate, grey-green and warm grey. No flags. |
 | today | A wheat field under a wide sky with one small quadcopter drone far off above a line of poplars. Palette: slate, grey-green and warm grey. No vehicles, no smoke. |
 | warnews | A kitchen table at night with a phone lying face down, a folded newspaper and a cold cup of tea, a dark window behind. Palette: warm brown, slate and dull amber. No screen content. |
+
+### world.history (16 lessons)
+
+| Lesson | Request |
+|---|---|
+| takeoff | A long, flat country road runs from the foreground to the centre and there climbs a steep green hill, a brick mill chimney at the top under a calm sky. Palette: grey-green, slate and warm grey. |
+| factory | A brick spinning mill beside a still canal near the centre; in the foreground a cottage window with an empty wooden handloom behind the glass. Soft morning light. Palette: brick red, slate and warm grey. |
+| whyeurope | A plain wooden table by a window: four old keys, each a different shape, laid side by side near the centre next to one closed iron lock, a small globe without names behind them. Palette: dull brass, slate and warm grey. |
+| count | A wide flat landscape in soft light: an old coal power station near the centre, and in the same view a row of wind turbines and a field of solar panels. Palette: grey-green, slate and warm grey. |
+| colony | An old sea chart with only coastlines and faint lines lies on a dark wooden table, a brass divider on it and an unlit ship’s lantern beside it, light from one window. Palette: warm ochre, slate and brown. No place names, no ships. |
+| ending | A white office building at dawn with an empty flagpole in front of it, one closed leather suitcase on the steps near the centre, the street quiet. Palette: pale white, dull green and warm grey. |
+| reckoning | A city park in autumn: an empty stone plinth near the centre, bare of any figure or inscription, fallen leaves on the path, a bench beside it. Calm, grey light. Palette: warm grey, dull ochre and slate. |
+| legacy | A dry, open landscape with one straight old wire fence that crosses a winding river and two worn footpaths near the centre, low hills behind. Palette: sand, grey-green and slate. No guard posts. |
+| twowars | A quiet field in early morning mist, a long row of tall poplars beside it, and near the centre a low, overgrown piece of old concrete half hidden in the grass. Palette: grey-green, slate and pale grey. No ruins of houses, no barbed wire. |
+| weimar | A bakery window on a grey morning with a single loaf on the shelf; in front of it on the pavement a wooden wheelbarrow filled with bundles of blank paper notes. Palette: warm grey, dull brown and slate. |
+| debates | A quiet reading room: a long table with two open archive boxes and folders of blank pages near the centre, a green-shaded lamp, one empty chair pulled back. Palette: dull green, umber and warm grey. |
+| analogy | A wooden table by a window: a pair of round spectacles resting on an old folded newspaper with blank grey columns, beside a modern phone with a dark screen. Palette: warm grey, slate and faded cream. |
+| blocs | A city street divided down the middle by a plain concrete wall with a small empty watchtower, the same lamp posts on both sides, thin snow. Palette: slate, white and warm grey. |
+| proxy | Wide green rice fields between low hills in early light, one raised dirt road running through the centre, a bicycle leaning against a single tree, thin mist over the water. Palette: grey-green, slate and warm grey. No houses, no damage. |
+| nineties | One broken piece of an old concrete wall standing on a wet pavement near the centre, weeds growing through the cracks, a quiet tram passing behind with blank windows. Calm, grey light. Palette: slate, warm grey and muted green. No graffiti. |
+| whoended | The stone steps of an old church at dusk with many small burning candles on them, near the centre, the wide square in front of it wet and empty. Palette: slate, warm grey and soft amber. |
 
 ### perf.data (8 left of 16)
 
