@@ -66,9 +66,9 @@ Titles as in the files. Each level adds: the words (kinds, ceasefire/armistice/t
 | At least 94,700 deaths in battle in 2025, about 62 percent | 19 | uu.se press release on UCDP | 9 Jun 2026 |
 | Ukraine: started alone, not provoked but chosen, larger power against smaller neighbour, self-defence | 20 | A/ES-11/PV.1 | 28 Feb 2022 |
 | Belarus explains voting against, China abstaining (India and South Africa also spoke; left out for length) | 20 | A/ES-11/PV.5 | 2 Mar 2022 |
-| Mearsheimer: American drive for NATO mainly caused the crisis; Russia started the war | 20 | russiamatters.org/node/27906 (full speech) | 16 Jun 2022 |
+| Mearsheimer: American drive for NATO mainly caused the crisis; Russia started the war | 20 | russiamatters.org/node/27906 (full speech; 403 at the review, reopened at juancole.com/2022/06/consequences-ukraine-mearsheimer.html) | 16 Jun 2022 |
 | Plokhy: old-fashioned imperial war (his book, quoted to him in an interview he answers) | 20 | revdem.ceu.edu 2023/06/30 | 30 Jun 2023 |
-| Ukraine: full unconditional ceasefire along the current line of contact, as a first step | 20 | UN transcript of Security Council meeting 10295 (transcripts.un.org); press.un.org/en/2026/sc16539.doc.htm | 14 Dec 2026 |
+| Ukraine: full unconditional ceasefire along the current line of contact, as a first step | 20 | UN transcript of Security Council meeting 10295 (transcripts.un.org) | 14 Dec 2026 |
 | China: keep talking, address the root causes | 20 | same transcript | 14 Dec 2026 |
 | Russia's condition: leave four regions, drop NATO, then ceasefire | 20 | en.kremlin.ru/events/president/news/74285 | 14 Jun 2024 |
 | Russia: no "freeze"; objectives and conditions unchanged | 20 | Xinhua, 10 Nov 2026, quoting Russia's envoy in the Council on 9 Nov; same line in meeting 10295 | 9 Nov 2026 |

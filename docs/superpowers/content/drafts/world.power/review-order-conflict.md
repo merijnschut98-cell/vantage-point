@@ -2,7 +2,7 @@
 
 **Verdict:** both ready for the cold reading, after the changes below. Read as one: the same wars carry the same dates and endings in lessons 15 and 18.
 
-**Guessing test**, Dutch options only, before reading the lessons: `order` 30 of 33 single-answer questions right, `conflict` 27 of 30. The reader knows the subject, so part is knowledge, but it is too high. Weak options were rewritten in 16 questions (all but two in recall). The reviewer cannot score his own options; a fresh reader must.
+**Guessing test**, Dutch options only, before reading the lessons: `order` 30 of 33 single-answer questions right, `conflict` 27 of 30. The reader knows the subject, so part is knowledge, but it is too high. Options were rewritten in 21 questions (all but two in recall). The reviewer cannot score his own options; a fresh reader must.
 
 ## The doubts
 
