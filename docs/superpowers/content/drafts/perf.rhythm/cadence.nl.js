@@ -86,7 +86,7 @@ export default {
           pairs: [
             ['“De lasser is ziek, wie neemt zijn klus over?”', 'Dagoverleg'],
             ['“Waarom is de verf nu drie keer te laat?”', 'Weekoverleg'],
-            ['“Is de afkeur dit halfjaar goed genoeg?”', 'Maandoverleg'],
+            ['“Gaat de afkeur over de maanden heen omlaag?”', 'Maandoverleg'],
             ['“Kopen we een tweede oven?”', 'Kwartaaloverleg'],
           ],
           why: 'Een zieke collega raakt vandaag. Een oorzaak die terugkomt, is voor de week. Een trend bekijk je per maand en een grote aankoop per kwartaal.',
@@ -127,14 +127,14 @@ export default {
           why: 'Een ontbrekende pallet vraagt actie op de dag zelf. Meer tijd of een tweede voorzitter lost niet op dat het te laat komt.',
         },
         {
-          q: 'Een klant belt: de levering van morgen lukt niet. Het is de derde keer deze maand. Wat doe je met die twee dingen?',
+          q: 'Morgen lukt een levering aan een klant niet. Het is de derde keer deze maand dat een levering misgaat. In welk overleg bespreek je wat?',
           options: [
-            'Beide naar de week, want daar is tijd voor de oorzaak',
-            'Beide naar het dagoverleg, want de klant wil niet langer wachten',
-            'De levering van morgen naar de dag, de herhaling naar de week',
-            'Morgen aan de chef melden en de herhaling bewaren voor het kwartaal',
+            'Beide in het weekoverleg, want daar is tijd voor de oorzaak',
+            'Beide in het dagoverleg, want de klant wil niet langer wachten',
+            'De levering van morgen in het dagoverleg, de herhaling in het weekoverleg',
+            'Morgen aan de chef melden en de herhaling bewaren voor het kwartaaloverleg',
           ],
-          answer: 'De levering van morgen naar de dag, de herhaling naar de week',
+          answer: 'De levering van morgen in het dagoverleg, de herhaling in het weekoverleg',
           why: 'Er zijn twee vragen: deze levering redden en uitzoeken waarom het terugkomt. Elk hoort in zijn eigen overleg.',
         },
       ],
@@ -305,7 +305,7 @@ export default {
           kind: 'order',
           q: 'Vier zinnen uit een weekoverleg met een vaste agenda. Zet ze in de volgorde waarin ze vallen.',
           items: [
-            '“De actie van Noor van vorige week is klaar.”',
+            '“De actie van Noor van vorige week is klaar. Nu de cijfers.”',
             '“De doorlooptijd is 12 dagen en het doel is 10.”',
             '“Waarom duurt de eindcontrole dit keer zo lang?”',
             '“Tom kijkt vrijdag naar de planning van de controle.”',
@@ -327,7 +327,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Welke dingen wijzen erop dat een overlegritme aan het stoppen is? Kies alle juiste antwoorden.',
+          q: 'Een team heeft vaste overleggen over cijfers en acties. Je wilt vroeg zien of die aan het doodbloeden zijn. Welke dingen wijzen daarop? Kies alle juiste antwoorden.',
           options: [
             '“Deze week even niet, te druk”, voor de derde week op rij',
             'Dezelfde actie staat al zes weken op het bord',
@@ -497,27 +497,27 @@ export default {
             '“Mooi, maar vergelijk het met een gewone week, niet met die slechtste.”',
           ],
           answer: '“Mooi, maar vergelijk het met een gewone week, niet met die slechtste.”',
-          why: 'Na een uitschieter komt vaak vanzelf herstel. Of de controle iets deed, zie je pas naast wat gewoon was. Weggooien kan ook nog niet, want dat weet je evenmin.',
+          why: 'Na een heel slechte week komt vaak vanzelf herstel. Of de controle iets deed, zie je pas naast wat gewoon was. Weggooien kan ook nog niet, want dat weet je evenmin.',
         },
         {
-          q: 'Op een actielijst staan 43 open regels, waarvan sommige een jaar oud zijn. Waarom is dat een probleem?',
+          q: 'Op een actielijst staan 43 open acties, waarvan sommige een jaar oud zijn. Waarom is dat een probleem?',
           options: [
-            'Niemand ziet meer wat nu eerst moet, dus de lijst stuurt niet',
-            'De oudste regels zijn vanzelf de belangrijkste geworden',
-            'Het aantal regels laat zien hoeveel problemen de afdeling echt heeft',
-            'De eigenaren moeten dan eerst hun oude regels netjes herschrijven',
+            'Niemand ziet meer wat nu eerst moet, dus de lijst helpt niet',
+            'De oudste acties zijn vanzelf de belangrijkste geworden',
+            'Het aantal acties laat zien hoeveel problemen de afdeling echt heeft',
+            'De eigenaren moeten dan eerst hun oude acties netjes herschrijven',
           ],
-          answer: 'Niemand ziet meer wat nu eerst moet, dus de lijst stuurt niet',
+          answer: 'Niemand ziet meer wat nu eerst moet, dus de lijst helpt niet',
           why: 'Een lijst is er om te kiezen wat nu aandacht krijgt. Leeftijd of aantal zegt niet wat belangrijk is, en herschrijven maakt de lijst niet korter.',
         },
         {
           kind: 'match',
-          q: 'Vier open acties op de lijst van een verpakkingsafdeling. Wat doe je met elk?',
+          q: 'Een verpakkingsafdeling loopt vier open acties na. Wat doe je met elk?',
           pairs: [
-            ['Nieuwe slang is besteld en komt volgende week', 'Houden'],
-            ['Extra controle ingevoerd, de fout komt even vaak voor', 'Vernieuwen'],
-            ['Klus voor een inpaklijn die inmiddels is gesloten', 'Schrappen'],
-            ['Magazijn opnieuw indelen, met een verbouwing', 'Overdragen'],
+            ['Nieuwe slang is besteld en komt volgende week', 'Houden: laten staan zoals ze is'],
+            ['Extra controle ingevoerd, de fout komt even vaak voor', 'Vernieuwen: een andere stap bedenken'],
+            ['Klus voor een inpaklijn die inmiddels is gesloten', 'Schrappen: van de lijst halen'],
+            ['Magazijn opnieuw indelen, met een verbouwing', 'Overdragen: als project oppakken'],
           ],
           why: 'Wat loopt en nog nodig is, houd je. Wat niet werkt, krijgt een nieuwe stap. Wat niet meer speelt, gaat eraf. Wat te groot is, wordt een project.',
         },
@@ -583,15 +583,15 @@ export default {
       title: 'Passen in de agenda van het bedrijf',
       pre: [
         {
-          q: 'Over extra diensten voor een maand wordt pas besloten als die maand al loopt. Wat wil je als eerste weten?',
+          q: 'Bij een klant wordt over extra diensten voor een maand pas besloten als die maand al loopt. Je wilt dat eerder krijgen. Wat wil je als eerste weten?',
           options: [
             'Welk overleg in het hele bedrijf op dit moment het langst duurt',
-            'Wanneer het uiterlijk moet vallen en wanneer de cijfers er zijn',
+            'Wanneer er uiterlijk besloten moet zijn en wanneer de cijfers er zijn',
             'Of de manager bij het vorige overleg op tijd binnen was',
             'Hoeveel mensen de vorige extra dienst hebben gedraaid',
           ],
-          answer: 'Wanneer het uiterlijk moet vallen en wanneer de cijfers er zijn',
-          why: 'Met die twee dagen zie je het venster waarin het besluit kan vallen. De rest helpt later, of helemaal niet.',
+          answer: 'Wanneer er uiterlijk besloten moet zijn en wanneer de cijfers er zijn',
+          why: 'Met die twee dagen zie je tussen welke data besloten kan worden. De rest helpt later, of helemaal niet.',
         },
       ],
       parts: [
@@ -686,7 +686,7 @@ export default {
           why: 'Die zin noemt wat, voor wanneer en hoe het nu gaat. Daar kun je een verschuiving op bouwen. De andere drie klagen zonder besluit.',
         },
         {
-          q: 'Het verkoopplan is op de 18e klaar. Uitzendkrachten voor volgende maand bestel je uiterlijk de 24e. Wanneer moet het besluit genomen worden?',
+          q: 'Voor volgende maand moet worden besloten hoeveel uitzendkrachten er komen. Het verkoopplan is op de 18e klaar, en bestellen kan tot uiterlijk de 24e. Wanneer neem je dat besluit?',
           options: [
             'Vóór de 18e, zodat er ruim tijd is tot de uiterste dag',
             'Tussen de 18e en de 24e, in een overleg dat er al is',
@@ -694,18 +694,18 @@ export default {
             'In de eerste week van de volgende maand, bij de review',
           ],
           answer: 'Tussen de 18e en de 24e, in een overleg dat er al is',
-          why: 'Vóór de 18e heb je het plan niet, na de 24e is de bestelling te laat. Daartussen ligt het venster.',
+          why: 'Vóór de 18e heb je het plan niet, na de 24e is de bestelling te laat. Daartussen past het.',
         },
         {
           kind: 'all',
-          q: 'Je kijkt naar de maand van een klant. Welke momenten kan de manager meestal zelf verschuiven? Kies alle juiste antwoorden.',
+          q: 'Een klant neemt een besluit te laat en je bekijkt welke vaste momenten in zijn maand kunnen schuiven. Welke kan de manager meestal zelf verschuiven? Kies alle juiste antwoorden.',
           options: [
-            'Het agendapunt in het wekelijkse planningsoverleg',
+            'Het punt op de agenda van zijn wekelijkse planningsoverleg',
             'De dag van de maandafsluiting bij de boekhouding',
             'De deadline van het groepsrapport aan de groep',
             'De dag waarop hij zelf over extra diensten beslist',
           ],
-          answers: ['Het agendapunt in het wekelijkse planningsoverleg', 'De dag waarop hij zelf over extra diensten beslist'],
+          answers: ['Het punt op de agenda van zijn wekelijkse planningsoverleg', 'De dag waarop hij zelf over extra diensten beslist'],
           why: 'De eigen agenda en het eigen besluitmoment zijn van de manager. De afsluiting en het groepsrapport volgen een schema van anderen.',
         },
         {
@@ -722,7 +722,7 @@ export default {
           why: 'Een proef met een eindpunt is netjes, maar kost elke week extra tijd terwijl er al een overleg op het goede moment is. De maandreview helpt niet: die valt pas als de maand al loopt.',
         },
         {
-          q: 'Je wilt het besluit naar de donderdag in week 3 brengen. Wat doe je voordat je het in een overleg voorstelt?',
+          q: 'Bij een klant valt het besluit over extra diensten te laat. Je wilt het voortaan op donderdag in de derde week van de maand laten vallen. Wat doe je voordat je dat in een overleg voorstelt?',
           options: [
             'Apart praten met de voorzitter, de planner en de manager',
             'De uitnodiging voor donderdag alvast aanpassen voor de hele groep',
@@ -736,13 +736,13 @@ export default {
       practice: [
         {
           kind: 'order',
-          q: 'Een klant vraagt je een besluit te verplaatsen dat steeds te laat valt. Zet je stappen in volgorde.',
+          q: 'Een klant neemt een besluit steeds te laat en vraagt je het naar een beter moment in de maand te verplaatsen. Zet je stappen in volgorde.',
           items: [
             'Zeg in één zin welk besluit het is en wie het neemt',
-            'Teken de maand in weken en zet de twee dagen erbij',
-            'Kijk welke momenten niet kunnen bewegen',
-            'Kies één verandering die binnen die ruimte past',
-            'Praat met wie ja moet zeggen en stel het dan voor',
+            'Teken de maand van dat besluit, met de dag van de cijfers en de uiterste dag',
+            'Kijk in die tekening welke momenten niet kunnen schuiven',
+            'Kies in de ruimte die overblijft één verandering',
+            'Praat over die verandering met wie ja moet zeggen en stel haar dan voor',
           ],
           why: 'Zonder besluit weet je niet wat je tekent, zonder tekening niet wat vaststaat. Pas dan kun je kiezen, en daarna haal je het ja.',
         },

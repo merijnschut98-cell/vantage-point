@@ -84,7 +84,7 @@ export default {
           why: 'The monthly review is for the trend over months and for choices a team cannot make itself. Tidier notes, a report or going through missed days are not its purpose.',
         },
         {
-          q: 'A row of completed jobs: May 23 against a plan of 20, green. Year to date through May: 91 against a plan of 100, red. What do you say?',
+          q: 'The monthly review, the meeting about the figures, turns to completed jobs. May had 23 against a plan of 20 (green). January through May had 91 against a plan of 100 (red). What do you say?',
           options: [
             '“May is green, so what we fell behind earlier this year has been caught up.”',
             '“May was good, but over the year we are nine completions behind.”',
@@ -96,7 +96,7 @@ export default {
         },
         {
           kind: 'match',
-          q: 'Match each piece of a bowling chart to what it tells you.',
+          q: 'A factory uses a table of months in its monthly meeting, the bowling chart. Match each piece of it to what it tells you.',
           pairs: [
             ['A whole row', 'How one goal is doing, month after month'],
             ['Plan for June', 'What we wanted to reach in that month'],
@@ -107,13 +107,13 @@ export default {
         },
         {
           kind: 'all',
-          q: 'The maintenance row continues. May: 45 jobs, plan 40. Through May: 201 done, 200 planned. What is true? Select all that apply.',
+          q: 'The monthly review shows the number of maintenance jobs. March and April were red. In May: 45 done, plan 40. January through May: 201 done, 200 planned. What is true? Select all that apply.',
           options: [
             'March and April have now turned green too',
             'May meets the plan for the month',
             'The year now stays green up to December',
             'Over the year the crew is one job ahead',
-            'The red months no longer need to be on the chart',
+            'The red months no longer need to be on the overview',
           ],
           answers: ['May meets the plan for the month', 'Over the year the crew is one job ahead'],
           why: 'A good May does not turn March and April green afterwards and says nothing about later. The year is now 201 against 200.',
@@ -122,7 +122,7 @@ export default {
       practice: [
         {
           kind: 'best',
-          q: 'In the monthly review someone reads out: “Requests handled, April, red.” What is the best question to complete the row?',
+          q: 'In the monthly review, the meeting about the figures, someone reads out: “Requests handled, April, red.” What is the best question to complete the picture?',
           options: [
             '“Which member of staff handled the fewest requests in April?”',
             '“How many requests were handled in April of last year?”',
@@ -131,7 +131,7 @@ export default {
           ],
           answer: '“What was the plan, and where do we stand since January?”',
           close: '“How many requests were handled in April of last year?”',
-          why: 'Without the plan and the year to date you don’t know how far off it is. Last year can help later but is not part of this row. Looking for a name does not help.',
+          why: 'Without the plan and the year to date you don’t know how far off it is. Last year can help later but is not what you need first. Looking for a name does not help.',
         },
         {
           kind: 'all',
@@ -267,9 +267,9 @@ export default {
           why: 'That way your time goes to the lines you can do something about. Also look at green that seems too good, because someone may count differently or leave something out. If you discuss all twenty lines, you have some two minutes for each and solve nothing.',
         },
         {
-          q: 'A problem appears in the monthly review that no daily or weekly meeting raised all month. What does that suggest?',
-          options: ['The monthly review is doing its job of finding problems', 'The problem was too small for the daily meetings', 'Escalation between the daily meetings isn’t working', 'The plant manager should review this KPI weekly'],
-          answer: 'Escalation between the daily meetings isn’t working',
+          q: 'A problem comes up in the monthly review that no daily or weekly meeting raised all month. What does that suggest?',
+          options: ['The monthly review is doing its job of finding problems', 'The problem was too small for the daily meetings', 'Passing problems up the line isn’t working', 'From now on the plant manager should check this figure weekly'],
+          answer: 'Passing problems up the line isn’t working',
           why: 'A crew that can’t solve something itself should pass it on the same day to someone who can. Passing it on is called escalating. If you hear about it only after a month, someone saw it and didn’t report it, or reported it and heard nothing back. Find out where it got stuck.',
         },
         {
@@ -280,7 +280,7 @@ export default {
           why: 'You know what changes, who does it and when it is finished, so you can check whether fewer parts are thrown away afterwards. Following, discussing again and raising awareness sound active, but nothing on the line changes because of them.',
         },
         {
-          q: 'It is May. On-time delivery was red in April for the first time this year. The owner has four monthly figures and asks what else to bring. What do you say?',
+          q: 'On-time delivery was red in April for the first time this year. Before looking for a cause, the owner of this figure wants to know whether something really changed. He has four monthly figures and asks what else to bring. What do you say?',
           options: [
             '“The cause of April, with an action and a date next to it.”',
             '“The figure for April last year, to compare this one with.”',
@@ -288,17 +288,17 @@ export default {
             '“The weekly figures of the past six months, in time order.”',
           ],
           answer: '“The weekly figures of the past six months, in time order.”',
-          why: 'Four monthly points don’t show whether anything changed; half a year of weeks can. April last year is only one point as well. And you look for a cause only once there is a signal.',
+          why: 'Four monthly points don’t show whether anything changed; half a year of weeks can. April last year is only one point as well. And you look for a cause only once you see that something really changed.',
         },
       ],
       practice: [
         {
           kind: 'best',
-          q: 'The complaints row is suddenly bright green: about 20 a month became 2, and nobody knows why. What is the best thing to do?',
+          q: 'On an overview of monthly figures, complaints are suddenly far into the green: from about 20 a month to 2, and nobody knows why. What is the best thing to do?',
           options: [
             'Compliment the team and spread its way of working to other teams',
             'First check that complaints are still counted the same way and in full',
-            'Skip the row, since you spend no meeting time on a green one',
+            'Skip this figure, since you spend no meeting time on a green one',
             'Lower the target to 2 complaints a month straight away, now it can',
           ],
           answer: 'First check that complaints are still counted the same way and in full',
@@ -306,10 +306,10 @@ export default {
           why: 'A jump like that without an explanation may be a counting fault. Compliments and copying can come later, if the drop proves real. Skipping or lowering the target builds on a number you don’t trust yet.',
         },
         {
-          q: 'The lead time row has been red all year. The weekly chart with limits shows no signal. The owner says: “No signal, so note it and move on.” What do you answer?',
+          q: 'Lead time (how long a job takes from start to finish) has missed the plan all year. The weekly chart with limits shows no signal of change. The owner says: “No signal, so note it and move on.” What do you answer?',
           options: [
             '“Then let’s find out now why the last month in particular was red.”',
-            '“Agreed, without a signal nothing needs to happen with this row.”',
+            '“Agreed, without a signal nothing needs to happen with this figure.”',
             '“True for this month. Who will lead a project to improve the level?”',
             '“Have the limits calculated again, then the signal will show up.”',
           ],
@@ -318,15 +318,15 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A page for a red row says: “Scrap 3.4% against 3.0%. Cause unknown. Action: check the dies. Done by: as soon as possible.” What is missing? Select all that apply.',
+          q: 'A figure that is red in the monthly review comes with a short page: “Scrap 3.4% against a plan of 3.0%. Cause unknown. Action: check the dies. Done by: as soon as possible.” What is missing? Select all that apply.',
           options: ['The gap to the plan in figures', 'An owner who does the action', 'A chart of the days in the month', 'A real date for the action', 'The result you expect from it'],
           answers: ['An owner who does the action', 'A real date for the action', 'The result you expect from it'],
           why: 'The gap is already there: 3.4% against 3.0%. “As soon as possible” is not a date, and nobody is named. A daily chart is not needed on this page.',
         },
         {
           kind: 'order',
-          q: 'Put the steps around a monthly review in the right order.',
-          items: ['The owners fill in their rows and pages', 'Everything goes out two days before the meeting', 'Everyone reads what was sent', 'The decision is taken in the meeting', 'Next month you check those agreements first'],
+          q: 'For the monthly review, the monthly meeting about the figures, people hand in their material. Put the steps in the right order.',
+          items: ['Whoever owns a figure fills it in with a short explanation', 'Those explanations go round two days before the meeting', 'Everyone reads what was sent round', 'After that the meeting takes the decision', 'A month later you first check whether that decision was carried out'],
           why: 'First fill in, then send and read, only then decide. An agreement you don’t see again first disappears.',
         },
       ],
@@ -367,14 +367,14 @@ export default {
       title: 'Correcting halfway through the year',
       pre: [
         {
-          q: 'It is June and a year goal no longer looks within reach. Which response costs the most in the long run?',
+          q: 'It is June and a year goal no longer looks within reach. Which response does the most harm in the long run?',
           options: [
             'Saying openly that you now expect to end below the goal',
             'Trying a second measure next to the first one that falls short',
             'Asking whether people can be lent from other work for a while',
-            'Quietly adjusting the goal so that the chart turns green again',
+            'Quietly adjusting the goal so that the overview turns green again',
           ],
-          answer: 'Quietly adjusting the goal so that the chart turns green again',
+          answer: 'Quietly adjusting the goal so that the overview turns green again',
           why: 'Whoever later finds out that the goal moved unnoticed will not believe the next figures either. The other three are visible choices you can talk about.',
         },
       ],
@@ -444,9 +444,9 @@ export default {
       recall: [
         {
           kind: 'match',
-          q: 'A warehouse is behind on its year goal. Match each sentence to the way someone chooses.',
+          q: 'A warehouse is behind on its year goal. Match each sentence to what the speaker is doing with it.',
           pairs: [
-            ['“From now on we put the fast movers at the front.”', 'Another countermeasure'],
+            ['“From now on we put the best-selling items at the front.”', 'Tackling the work differently'],
             ['“Two people from purchasing help out until October.”', 'Moving people or money'],
             ['“Count on 430, not on the 500 we want.”', 'Openly expecting less'],
             ['“Senior management has now made 500 into 430.”', 'Changing the goal'],
@@ -466,7 +466,7 @@ export default {
         },
         {
           kind: 'best',
-          q: 'A grid operator looks at its year goal in July. In which case is it best defensible to change the goal?',
+          q: 'A grid operator has a goal for how many homes it will put on the power grid this year. In July it checks whether that goal still holds. In which case is it best defensible to change the goal?',
           options: [
             'The first half went much worse than anyone had expected',
             'The substation for 400 connections will be ready a year late',
@@ -479,7 +479,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'You propose putting a maintenance crew on connections for a while. What goes in the proposal? Select all that apply.',
+          q: 'A grid operator is behind on new connections. You propose that a maintenance crew helps make connections for a while. What goes in your proposal? Select all that apply.',
           options: [
             'The certainty that this will get the year goal reached',
             'Which maintenance is left undone because of it, and until when',
@@ -492,14 +492,14 @@ export default {
         },
         {
           kind: 'order',
-          q: 'Put the sentences of a June conversation in the right order.',
+          q: 'In June you discuss a year goal of 120 with the person who set it. Put the sentences of that conversation in the right order.',
           items: ['“Up to June there are 40, at this pace we reach 80.”', '“One extra person and another way of working get us to about 95.”', '“That still leaves us 25 short of 120.”', '“You set the 120: does it stand, with 95 as the forecast?”'],
           why: 'First where you stand and are heading, then what correcting brings, then what remains, and last the choice for whoever set the goal.',
         },
       ],
       practice: [
         {
-          q: 'The monthly page suddenly shows a year goal of 1000 instead of 1200, without explanation. What do you do?',
+          q: 'Every month you make a page of figures for a client. It suddenly shows a year goal of 1000 instead of 1200, without explanation. What do you do?',
           options: [
             'Take over the new number, because the page belongs to the client',
             'Put the old goal back yourself before anyone else sees it',
@@ -507,7 +507,7 @@ export default {
             'With your project lead, ask who chose this, and show both numbers',
           ],
           answer: 'With your project lead, ask who chose this, and show both numbers',
-          why: 'A goal that shifts quietly makes the figures hard to believe. Taking it over or putting it back yourself keeps that going, and waiting for the room turns it into an accusation.',
+          why: 'A goal that shifts quietly makes the figures hard to believe. Taking it over or putting it back yourself keeps that going, and raising it only at the quarterly review, with everyone there, turns it into an accusation.',
         },
         {
           kind: 'match',
@@ -544,14 +544,14 @@ export default {
       title: 'The quarterly review',
       pre: [
         {
-          q: 'The monthly reviews go well. What does a quarterly review mainly add to them?',
+          q: 'The plant manager already looks at the figures every month in a monthly review, and that goes well. What does a quarterly review mainly add to it?',
           options: [
-            'Going through past decisions and choosing what continues and what stops',
+            'Going through earlier decisions and choosing what continues and what stops',
             'Adding up the three months, so senior management reads fewer pages',
             'Having the owners explain the red figures of the quarter once more',
             'Setting and dividing next year’s goals per department in advance',
           ],
-          answer: 'Going through past decisions and choosing what continues and what stops',
+          answer: 'Going through earlier decisions and choosing what continues and what stops',
           why: 'You already follow the figures each month. Three months later you can see whether a decision did what you expected of it, and learn from that.',
         },
       ],
@@ -631,10 +631,10 @@ export default {
       said: 'What you hear in projects: “Knowing what we knew then, would we do it again?”',
       recall: [
         {
-          q: 'The quarter is ending. The plant manager asks what you will prepare. What is most useful?',
+          q: 'The quarter is ending and there will be a quarterly review with the plant manager. He asks what you will prepare for it. What is most useful?',
           options: [
             'The monthly pages of the quarter one after another in one bundle',
-            'For the red rows of the quarter new countermeasures to choose from',
+            'For the red figures of the quarter new measures to choose from',
             'A list of decisions that you yourself advise for the next quarter',
             'Last quarter’s decisions, with what was expected and what came out',
           ],
@@ -643,7 +643,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'You are filling in the row on the decision for a second shift. Which notes belong in it? Select all that apply.',
+          q: 'Senior management decided on an extra shift. For the quarterly review you keep a list of such decisions and how they turn out. Which notes go with this decision? Select all that apply.',
           options: [
             '“Decided on 3 April by the plant manager.”',
             '“Known then: orders above capacity up to and including June.”',
@@ -653,7 +653,7 @@ export default {
             '“I would rather not have had that second shift.”',
           ],
           answers: ['“Decided on 3 April by the plant manager.”', '“Known then: orders above capacity up to and including June.”', '“Expected: backlog gone before 1 June.”', '“So far: backlog halved, as of 30 June.”'],
-          why: 'The row records what was decided, what was known, what was expected and what shows so far. A verdict afterwards or your own preference does not belong in it.',
+          why: 'Such a list records what was decided, what was known, what was expected and what shows so far. A verdict afterwards or your own preference does not belong in it.',
         },
         {
           kind: 'match',
@@ -692,7 +692,7 @@ export default {
       practice: [
         {
           kind: 'match',
-          q: 'Match each note to the box it belongs in.',
+          q: 'A team keeps four boxes for every big decision, so that it can look back later. Match each note to the box it belongs in.',
           pairs: [
             ['“Extra planner on requests, from 1 May”', 'Decision'],
             ['“Requests were waiting three weeks”', 'Known then'],
@@ -702,19 +702,19 @@ export default {
           why: 'What you knew then is separate from what you expected, and what came out is a position with a date.',
         },
         {
-          q: 'In the quarterly review the managers say about a decision: “It’s too early to say.” What do you ask then?',
+          q: 'In the quarterly review the managers go through earlier decisions. About one of them someone says: “It’s too early to say whether that was right.” What do you ask then?',
           options: [
             '“Shall we note it as a good decision until it proves otherwise?”',
             '“On what date do we look again, and what do we want to see then?”',
-            '“Can you still say yes or no, so the row can come off the list?”',
-            '“Shall I take the row off, so the list stays short and readable?”',
+            '“Can you still say yes or no, so the decision can come off the list?”',
+            '“Shall I take it off, so the list stays short and readable?”',
           ],
           answer: '“On what date do we look again, and what do we want to see then?”',
           why: '“Too early to say” is fine, but with a date. Without a date the decision never comes back, and a yes or no without evidence is guessing.',
         },
         {
           kind: 'all',
-          q: 'Which points do you put on the table under “what stops”? Select all that apply.',
+          q: 'In the quarterly review the managers also decide what to stop. What do you put on the table for that? Select all that apply.',
           options: [
             'A measure that after half a year does not bring what was expected',
             'A measure that works, but that the manager has grown tired of',

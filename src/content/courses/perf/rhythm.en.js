@@ -111,7 +111,7 @@ export default {
        "Weekly meeting"
       ],
       [
-       "“Is our reject rate this half year good enough?”",
+       "“Is our reject rate going down over the months?”",
        "Monthly review"
       ],
       [
@@ -161,14 +161,14 @@ export default {
      "why": "A missing pallet asks for action on the day itself. More time or a second chair does not fix that it comes too late."
     },
     {
-     "q": "A customer calls: tomorrow’s delivery will not make it. It is the third time this month. What do you do with those two things?",
+     "q": "A delivery to a customer will not make it tomorrow. It is the third time this month that a delivery goes wrong. What do you discuss in which meeting?",
      "options": [
-      "Both to the week, because there is time for the cause",
-      "Both to the daily meeting, because the customer will not wait longer",
-      "Tomorrow’s delivery to the daily, the repeat to the weekly",
-      "Report tomorrow to the chief and keep the repeat for the quarter"
+      "Both in the weekly meeting, because there is time for the cause",
+      "Both in the daily meeting, because the customer will not wait longer",
+      "Tomorrow’s delivery in the daily meeting, the repeat in the weekly one",
+      "Report tomorrow to the chief and keep the repeat for the quarterly review"
      ],
-     "answer": "Tomorrow’s delivery to the daily, the repeat to the weekly",
+     "answer": "Tomorrow’s delivery in the daily meeting, the repeat in the weekly one",
      "why": "There are two questions: save this delivery and find out why it keeps coming back. Each belongs in its own meeting."
     }
    ],
@@ -402,7 +402,7 @@ export default {
      "kind": "order",
      "q": "Four lines from a weekly meeting with a fixed agenda. Put them in the order in which they are said.",
      "items": [
-      "“Noor’s action from last week is done.”",
+      "“Noor’s action from last week is done. Now the numbers.”",
       "“Lead time is 12 days and the target is 10.”",
       "“Why does the final check take so long this time?”",
       "“Tom looks at the schedule for the check on Friday.”"
@@ -424,7 +424,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Which things suggest that a review rhythm is stopping? Choose all the right answers.",
+     "q": "A team has fixed meetings about figures and actions. You want to see early whether they are petering out. Which things point to that? Select all that apply.",
      "options": [
       "“Not this week, too busy”, for the third week in a row",
       "The same action has been on the board for six weeks",
@@ -646,38 +646,38 @@ export default {
       "“Great, but compare with a normal week, not that worst one.”"
      ],
      "answer": "“Great, but compare with a normal week, not that worst one.”",
-     "why": "After an extreme, recovery often comes by itself. Whether the check did anything you only see next to what was usual. Scrapping it is not possible yet either, because you do not know that either."
+     "why": "A very bad week is often followed by recovery on its own. Whether the check did anything only shows next to what was normal. Dropping it is not right yet either, since you do not know that any more."
     },
     {
-     "q": "An action list has 43 open lines, some of them a year old. Why is that a problem?",
+     "q": "An action list has 43 open actions, some of them a year old. Why is that a problem?",
      "options": [
-      "Nobody can see what comes first now, so the list does not steer",
-      "The oldest lines have by now become the most important ones",
-      "The number of lines shows how many problems the department really has",
-      "The owners then first have to rewrite their old lines neatly"
+      "Nobody can see what comes first now, so the list does not help",
+      "The oldest actions have by now become the most important ones",
+      "The number of actions shows how many problems the department really has",
+      "The owners then first have to rewrite their old actions neatly"
      ],
-     "answer": "Nobody can see what comes first now, so the list does not steer",
+     "answer": "Nobody can see what comes first now, so the list does not help",
      "why": "A list is there to choose what gets attention now. Age or number says nothing about what matters, and rewriting does not shorten the list."
     },
     {
      "kind": "match",
-     "q": "Four open actions on the list of a packing department. What do you do with each?",
+     "q": "A packing department goes through four open actions. What do you do with each?",
      "pairs": [
       [
        "A new hose is ordered and arrives next week",
-       "Keep"
+       "Keep: leave it as it is"
       ],
       [
        "Extra check brought in, the fault happens just as often",
-       "Renew"
+       "Renew: think of a different step"
       ],
       [
        "Job for a packing line that has since closed",
-       "Drop"
+       "Drop: take it off the list"
       ],
       [
        "Lay out the warehouse again, with building work",
-       "Hand over"
+       "Hand over: run it as a project"
       ]
      ],
      "why": "What runs and is still needed, you keep. What does not work gets a new step. What no longer matters goes off. What is too big becomes a project."
@@ -764,15 +764,15 @@ export default {
    "title": "Fitting the company’s calendar",
    "pre": [
     {
-     "q": "Extra shifts for a month are only decided once that month is already running. What do you want to know first?",
+     "q": "At a client, extra shifts for a month are only decided once that month is already running. You want that to happen sooner. What do you want to know first?",
      "options": [
       "Which meeting in the whole company takes the longest time at the moment",
-      "When it has to be made at the latest and when the numbers are there",
+      "When it has to be decided at the latest and when the numbers are there",
       "Whether the manager came on time to the last meeting",
       "How many people worked the previous extra shift"
      ],
-     "answer": "When it has to be made at the latest and when the numbers are there",
-     "why": "With those two days you see the window in which the decision can be made. The rest helps later, or not at all."
+     "answer": "When it has to be decided at the latest and when the numbers are there",
+     "why": "With those two days you see between which dates the decision can be made. The rest helps later, or not at all."
     }
    ],
    "parts": [
@@ -900,7 +900,7 @@ export default {
      "why": "That sentence names what, for when and how it goes now. You can build a move on it. The other three complain without a decision."
     },
     {
-     "q": "The sales plan is ready on the 18th. You order agency staff for next month by the 24th at the latest. When do you let the decision be made?",
+     "q": "You have to decide how many agency staff to take on next month. The sales plan is ready on the 18th, and you can order until the 24th at the latest. When do you make that decision?",
      "options": [
       "Before the 18th, so there is plenty of time left until the last day",
       "Between the 18th and the 24th, in a meeting that already exists",
@@ -908,19 +908,19 @@ export default {
       "In the first week of the next month, at the review"
      ],
      "answer": "Between the 18th and the 24th, in a meeting that already exists",
-     "why": "Before the 18th you do not have the plan, after the 24th the order is too late. The window lies in between."
+     "why": "Before the 18th you do not have the plan, after the 24th the order is too late. It fits in between."
     },
     {
      "kind": "all",
-     "q": "You look at a client’s month. Which moments can the manager usually move himself? Choose all the right answers.",
+     "q": "A client takes a decision too late and you look at which fixed moments in his month can move. Which can the manager usually move himself? Select all that apply.",
      "options": [
-      "The agenda point in the weekly planning meeting",
+      "The item on the agenda of his weekly planning meeting",
       "The day of the month close at bookkeeping",
       "The deadline of the group report to the group",
       "The day on which he himself decides on extra shifts"
      ],
      "answers": [
-      "The agenda point in the weekly planning meeting",
+      "The item on the agenda of his weekly planning meeting",
       "The day on which he himself decides on extra shifts"
      ],
      "why": "His own agenda and his own moment of decision belong to the manager. The close and the group report follow someone else’s schedule."
@@ -939,7 +939,7 @@ export default {
      "why": "A trial with an end point is neat, but costs extra time every week while a meeting at the right moment already exists. The monthly review does not help: it comes when the month is already running."
     },
     {
-     "q": "You want to move the decision to Thursday in week 3. What do you do before you propose it in a meeting?",
+     "q": "At a client the decision on extra shifts comes too late. You want it to be taken on the Thursday of the third week of the month. What do you do before you propose that in a meeting?",
      "options": [
       "Talk separately with the chair, the planner and the manager",
       "Already change the Thursday invitation for the whole group",
@@ -953,13 +953,13 @@ export default {
    "practice": [
     {
      "kind": "order",
-     "q": "A client asks you to move a decision that keeps coming too late. Put your steps in order.",
+     "q": "A client keeps taking a decision too late and asks you to move it to a better moment in the month. Put your steps in order.",
      "items": [
       "Say in one sentence which decision it is and who makes it",
-      "Draw the month in weeks and add the two days",
-      "See which moments cannot move",
-      "Choose one change that fits in that room",
-      "Talk with whoever has to say yes and then propose it"
+      "Draw the month of that decision, with the day of the numbers and the last day",
+      "See in that drawing which moments cannot move",
+      "In the room that is left, choose one change",
+      "Talk about that change with whoever has to say yes, then propose it"
      ],
      "why": "Without a decision you do not know what you are drawing, without a drawing not what is fixed. Only then can you choose, and after that you get the yes."
     },
@@ -1116,7 +1116,7 @@ export default {
    "said": "What you hear on the floor: “Good point, but we will sort that out after this. Who needs help today?”",
    "recall": [
     {
-     "q": "A technician asks: “Why does this have to be at seven? We could do it at lunch.” What is the strongest answer?",
+     "q": "Every morning at seven your team holds a short meeting about the work, the daily start. A technician asks: “Why does this have to be at seven? We could do it at lunch.” What is the strongest answer?",
      "options": [
       "At seven we can still share out today’s work in another way",
       "At seven the figures from yesterday are worked out most accurately",
@@ -1156,30 +1156,30 @@ export default {
      "why": "A near miss, a gap in staffing and missing material affect today. Finding the cause of the shaking comes afterwards, and a summary for the boss is reporting."
     },
     {
-     "q": "At 7:06 an operator starts explaining how he tracked down yesterday’s breakdown step by step. You are on “today”. What fits?",
+     "q": "You lead the daily start, the short morning meeting. At 7:06 an operator starts explaining step by step how he tracked down yesterday’s breakdown. You are already on today’s work. What do you do?",
      "options": [
-      "Ask him to share it after the start with those who can use it",
+      "Ask him to share it afterwards with those who can use it",
       "Let him finish, because his approach teaches the crew a lot",
       "Say that yesterday’s breakdowns may no longer be mentioned",
       "Go through with the crew whether it could have been prevented"
      ],
-     "answer": "Ask him to share it after the start with those who can use it",
+     "answer": "Ask him to share it afterwards with those who can use it",
      "why": "His knowledge is useful, but to a few people. Letting him finish or checking together costs the whole crew time, and a ban stops him telling anything."
     }
    ],
    "practice": [
     {
      "kind": "best",
-     "q": "For days the board has said: “press 2 misses its hourly target”. What is the best thing to do in the daily start itself?",
+     "q": "Every morning your team meets briefly at a board, the daily start. For days it has said: “press 2 misses its hourly target”. What is the best thing to do in that meeting itself?",
      "options": [
-      "Pick one owner who digs in after the start and says when",
+      "Have one person check it afterwards and set a time to report",
       "Note that it is known and move on to the next point",
       "Spend ten minutes with the whole crew hunting for causes",
       "Have the press 2 operator explain himself to the boss"
      ],
-     "answer": "Pick one owner who digs in after the start and says when",
+     "answer": "Have one person check it afterwards and set a time to report",
      "close": "Spend ten minutes with the whole crew hunting for causes",
-     "why": "Only naming it changes nothing. Searching together seems useful but holds everyone for a job two people can do. An owner with a time keeps the start short and the problem moving."
+     "why": "Only naming it changes nothing. Searching together seems useful but holds everyone for a job two people can do. One person and a time keep the meeting short and the problem moving."
     },
     {
      "kind": "match",
@@ -1202,7 +1202,7 @@ export default {
        "Do not discuss at the board"
       ]
      ],
-     "why": "Danger goes first. Long stories and lists for the boss do not belong in the start; a gap tomorrow does."
+     "why": "Danger comes first. Long stories and lists for the boss do not belong in the start, someone who is away tomorrow does."
     },
     {
      "q": "A new team leader wants to open the daily start with the action list, “just like the monthly review”. What do you explain?",
@@ -1260,7 +1260,7 @@ export default {
    "title": "Leading the daily start yourself",
    "pre": [
     {
-     "q": "It is seven, the agreed time. Five of the eight people are at the board. You lead. What do you do?",
+     "q": "It is seven, the agreed time for the daily start that you lead. Five of the eight people are at the board. What do you do?",
      "options": [
       "Wait a moment until everyone is there, so nobody misses anything",
       "Have two of the people go and fetch the others",
@@ -1386,7 +1386,7 @@ export default {
      "why": "Starting on time teaches the group that the time counts. Only his figures come later. Challenging him in the circle pulls attention off the work, and yesterday’s actions you can simply discuss."
     },
     {
-     "q": "You ask: “Who needs help today?” It stays silent, even after a count of five. What do you say?",
+     "q": "In the daily start that you lead, you ask: “Who needs help today?” It stays silent, even after a count of five. What do you say?",
      "options": [
       "“Come on, there must be something you could use a hand with?”",
       "“Okay, nobody then. Let us move quickly on to the next point.”",
@@ -1397,14 +1397,14 @@ export default {
      "why": "Hearing your name with a small question, you usually answer, and others follow. After the nudge comes silence or grumbling. Moving on quickly teaches that silence is enough. The question about the report puts Mila on the spot, and the rest stay quiet."
     },
     {
-     "q": "Rob has been talking for three minutes about a valve that drips now and then. The others look away. He takes a breath. What do you say?",
+     "q": "You lead the daily start, the short morning meeting at the board. Rob has been talking for three minutes about a valve that drips now and then. The others look away. He takes a breath. What do you say?",
      "options": [
       "“Rob, this is taking too long. At the board we keep it to two sentences from now on.”",
       "“Interesting. Tell me, since when has that valve been dripping?”",
       "“Good that you mention it. I will call the supplier myself, then it is sorted.”",
-      "“Good that you mention it. Can you and Isa look at that after the start?”"
+      "“Good that you mention it. Can you and Isa look at that afterwards?”"
      ],
-     "answer": "“Good that you mention it. Can you and Isa look at that after the start?”",
+     "answer": "“Good that you mention it. Can you and Isa look at that afterwards?”",
      "why": "Rob feels heard and knows when it continues. After the reproach he says nothing next time. Asking more lengthens the story. If you call yourself, the problem no longer belongs to the team and Rob waits for you."
     },
     {
@@ -1460,25 +1460,25 @@ export default {
      "why": "A good opening says that you are starting and asks the first question. Hesitating, apologising or opening with the weekend keeps the group waiting."
     },
     {
-     "q": "You asked Rob and Isa to look at the valve after the start. Rob says: “No, it is spraying now. Soon everything stops.” What do you answer?",
+     "q": "In the daily start, the short morning meeting at the board, you asked Rob and Isa to look at a dripping valve afterwards. Rob says: “No, it is spraying now. Soon everything stops.” What do you answer?",
      "options": [
       "“Then the whole crew talks it through now, until we know.”",
       "“I see, but the rule is the rule: at the board we do not solve things.”",
-      "“Then you and Isa go now. We finish the start without you.”",
+      "“Then you and Isa go now. We carry on without you.”",
       "“Leave that valve to me, I will make sure someone comes today.”"
      ],
-     "answer": "“Then you and Isa go now. We finish the start without you.”",
+     "answer": "“Then you and Isa go now. We carry on without you.”",
      "why": "Urgent does not wait, but does not need eight people either. Talking with everyone keeps Rob at the board. Standing on the rule makes him angry. If you take it over, nobody goes to look now."
     },
     {
      "kind": "order",
-     "q": "Someone talks too long. Put what you do in the right order.",
+     "q": "You lead the daily start, your team’s short morning meeting. A colleague talks far too long about something that does matter. Put what you do in the right order.",
      "items": [
       "Wait until he takes a breath",
-      "Say that the point counts",
-      "Name who stays behind",
+      "Say that what he raises does count",
+      "Then give it a place: name who talks it through with him afterwards",
       "Put the next question to the group",
-      "After the start, check that the talk happens"
+      "Afterwards, check that this talk really happens"
      ],
      "why": "First the moment, then acknowledging, then giving the subject a place and moving on. The promise you keep afterwards."
     }
@@ -1523,7 +1523,7 @@ export default {
    "title": "Fix it now, later or higher up?",
    "pre": [
     {
-     "q": "For four weeks nothing has gone from a team’s daily start to the department head. What do you know then?",
+     "q": "A team discusses the day’s problems every morning. For four weeks not one problem has been passed on to the department head. What do you know then?",
      "options": [
       "That the team solves its problems itself and so runs well",
       "That the team leader keeps problems back from his boss",
@@ -1647,15 +1647,15 @@ export default {
    "said": "What you hear on the floor: “We are not solving that here. Who takes it up, and when do we hear something?”",
    "recall": [
     {
-     "q": "A welder says: “Logistics swaps the gas cylinders too late again, third time this week.” Which way fits?",
+     "q": "In the daily start, the morning meeting at the board, a welder says: “Logistics swaps the gas cylinders too late again, third time this week.” What do you do with this problem?",
      "options": [
-      "Fix it now: the welder fetches a full cylinder from the store himself",
-      "Afterwards, with two: two welders find out how to weld more sparingly",
-      "One level up: another department will have to change something here",
+      "Do it yourself now: the welder fetches a full cylinder from the store",
+      "Afterwards: two welders find out how to weld more sparingly",
+      "To management: another department will have to change something",
       "Leave it: swapping a cylinder is part of the job and takes little"
      ],
-     "answer": "One level up: another department will have to change something here",
-     "why": "Fetching a cylinder helps today, but it comes back. The team does not decide how logistics works, so this has to go up."
+     "answer": "To management: another department will have to change something",
+     "why": "Fetching a cylinder helps today, but it comes back. The team does not decide how logistics works, so this has to go to management."
     },
     {
      "kind": "all",
@@ -1675,31 +1675,31 @@ export default {
      "why": "Tape, gloves and a sticking mould the team can handle. Someone else decides about people and suppliers."
     },
     {
-     "q": "The packing line made 380 of the 400 boxes yesterday. It is the first miss in weeks. What do you do at the board?",
+     "q": "You lead the daily start, the morning meeting at the board. The packing line made 380 of the 400 boxes yesterday, the first miss in weeks. What do you do in that meeting?",
      "options": [
       "Start a root cause study, because a miss counts",
-      "Write the reason next to that day and get on with the start",
+      "Write the reason next to that day on the board and carry on",
       "Write nothing down, since one day says nothing about the line",
       "Ask the department head for extra people today"
      ],
-     "answer": "Write the reason next to that day and get on with the start",
+     "answer": "Write the reason next to that day on the board and carry on",
      "why": "Note the reason while people still know it. A study after one day is too much, and noting nothing makes a repeat invisible."
     },
     {
-     "q": "A team brought nothing up for six weeks. You see tape around a hose and a private Excel file next to the stock system. What do you do first?",
+     "q": "For six weeks a team passed not one problem on to management. On the floor you see tape around a hose and a private Excel file next to the stock system. What do you do first?",
      "options": [
       "Ask what they work around and what stops them reporting",
-      "Ask the team leader to report at least one point weekly",
+      "Ask the team leader to report at least one problem weekly",
       "Praise the team leader because his people solve things themselves",
       "Have the boss remove the tape and the Excel file"
      ],
      "answer": "Ask what they work around and what stops them reporting",
-     "why": "The workarounds point to problems that are not reported. A compulsory point yields inventions, praise confirms the silence, and removing them leaves the problem."
+     "why": "Tape and a private file are detours: people manage by themselves and report nothing. A compulsory point yields inventions, praise confirms the silence, and removing them leaves the problem."
     },
     {
-     "q": "On one board almost every point now goes up, down to a broken chair. What do you suggest?",
+     "q": "Teams put problems for their manager on a board. In one team almost everything now goes up, down to a broken chair. What do you suggest?",
      "options": [
-      "Drop the threshold, so that the manager hears more",
+      "Stop setting any threshold, so that the manager hears more",
       "Put on the board what the team may decide itself",
       "Forbid the team to report small things any more",
       "A second daily meeting for the open points"
@@ -1708,7 +1708,7 @@ export default {
      "why": "The team needs room that it knows about. A ban makes it silent, and more meetings or reporting everything keeps the decision upstairs."
     },
     {
-     "q": "On Monday a point went up, with an answer promised for Wednesday. It is Wednesday and there is nothing. What do you say in the daily start?",
+     "q": "On Monday your team took a problem to management, with an answer promised for Wednesday. It is Wednesday and there is nothing. What do you say in the daily start, the morning meeting?",
      "options": [
       "“Nothing heard. I am taking it off the board until there is news.”",
       "“They are working on it upstairs, it will be fine this week.”",
@@ -1722,23 +1722,23 @@ export default {
    "practice": [
     {
      "kind": "match",
-     "q": "Match each problem from a daily start to its way.",
+     "q": "In the daily start, the short morning meeting, four problems come up. Match each to what the team does with it.",
      "pairs": [
       [
        "A cupboard door hangs on one screw",
-       "Fix it now"
+       "Solve it themselves at once"
       ],
       [
        "A printer sometimes gives a vague fault",
-       "Afterwards, with two"
+       "Dig in afterwards with two people"
       ],
       [
        "The contract does not cover this pump",
-       "One level up"
+       "Take it to management"
       ],
       [
        "Someone would rather have a blue marker",
-       "Leave it"
+       "Let it lie"
       ]
      ],
      "why": "Small and known you do at once, digging in you do afterwards, a contract is decided higher up, and the marker is not worth it."
@@ -1769,7 +1769,7 @@ export default {
       "A private list next to the system",
       "A piece of cardboard under a wobbly table"
      ],
-     "why": "A shadow list and a piece of cardboard are workarounds. A booked spare part and names with actions are just good bookkeeping."
+     "why": "A list of one’s own and a piece of cardboard are detours: people manage by themselves instead of reporting. A booked spare part and names on actions are simply good record keeping."
     }
    ],
    "situation": {
@@ -1930,19 +1930,19 @@ export default {
    "said": "What you hear in a project: “First make sure this start does something, then we talk about the next team.”",
    "recall": [
     {
-     "q": "The manager says: “I am busy, the teams will manage. Just roll it out everywhere.” What do you propose?",
+     "q": "One team has recently begun a daily start, a short meeting every morning. The manager says: “I am busy, the teams will manage. Just roll it out everywhere.” What do you propose?",
      "options": [
       "Roll it out at once and mail him monthly about the teams",
-      "That he first comes to this start regularly for four weeks",
+      "That he first comes to this daily start regularly for four weeks",
       "Have the team leaders sign weekly that it was done",
       "Wait until the teams ask for it and agree nothing until then"
      ],
-     "answer": "That he first comes to this start regularly for four weeks",
+     "answer": "That he first comes to this daily start regularly for four weeks",
      "why": "His presence is the condition. A mail or a signature shows that something happens, not whether it helps, and waiting without an agreement lets it lie."
     },
     {
      "kind": "best",
-     "q": "The manager can choose from four teams. Which is the best second team?",
+     "q": "One team’s daily start, a short morning meeting, works well. The manager wants a second team to begin and can choose from four. Which is the best second team?",
      "options": [
       "The team with the most breakdowns, since there is much to gain",
       "The team that starts at the very same minute as the first",
@@ -1951,35 +1951,35 @@ export default {
      ],
      "answer": "The team whose leader wants it and that divides work daily",
      "close": "The team with the most breakdowns, since there is much to gain",
-     "why": "A leader who wants it and work to coordinate give the best chance. At the busiest team the gain tempts, but a failure there hits all the next ones. The other two make visits or meeting hardly worthwhile."
+     "why": "A leader who wants it and work to coordinate give the best chance. A failure at the busiest team hits all the next ones. At the same minute the manager cannot attend both, and without coordinating a meeting has little use."
     },
     {
      "kind": "all",
-     "q": "A second team starts a daily start. What do you keep the same as in the first? Select all that apply.",
+     "q": "A team holds a short meeting at a board every morning, the daily start. Now a second team begins one. What do you keep the same for both teams? Select all that apply.",
      "options": [
       "The order of the subjects",
       "The numbers that are on the board",
       "The person who leads the meeting",
-      "The way to take something up a level",
+      "How a problem reaches management",
       "The length and a fixed start time"
      ],
      "answers": [
       "The order of the subjects",
-      "The way to take something up a level",
+      "How a problem reaches management",
       "The length and a fixed start time"
      ],
-     "why": "Form and way up are the same. The team chooses its numbers and chair itself."
+     "why": "The subjects, the length and the route to management are the same. The team chooses its numbers and chair itself."
     },
     {
-     "q": "The start takes a neat eight minutes, everyone is on time and for two weeks each has said “nothing to report”. What do you say to the manager?",
+     "q": "You sit in on a team’s daily start, its short morning meeting. It takes a neat eight minutes, everyone is on time and for two weeks each has said “nothing to report”. What do you say to the manager?",
      "options": [
-      "“This start runs tight, we can copy it to other teams like this.”",
+      "“This daily start runs tight, we can copy it to other teams like this.”",
       "“The team is not motivated. Can you have a word with them?”",
       "“Two quiet weeks is quite normal. Let us just start the second team.”",
-      "“I see little happening after the start. Shall we find out first?”"
+      "“I see little happening afterwards. Shall we find out first?”"
      ],
-     "answer": "“I see little happening after the start. Shall we find out first?”",
-     "why": "Tight is not the same as useful. Copying multiplies the empty form, blaming the team makes it quieter, and calling two empty weeks normal skips finding out."
+     "answer": "“I see little happening afterwards. Shall we find out first?”",
+     "why": "Tight is not the same as useful. Copying spreads a meeting that does nothing, blaming the team makes it quieter, and calling two empty weeks normal skips finding out."
     },
     {
      "q": "A team says: “Whatever we report, we hear nothing about it.” What is your first step?",
@@ -1996,19 +1996,19 @@ export default {
    "practice": [
     {
      "kind": "order",
-     "q": "Put the steps towards a second team in a logical order.",
+     "q": "One team is starting a daily start, a short meeting every morning. The manager later wants a second team too. Put the steps towards that in a logical order.",
      "items": [
-      "Agree the condition, with a date",
-      "Watch in those weeks whether the first start does something",
-      "Choose together a team whose leader wants it",
-      "Agree what is the same and what the team fills in",
+      "Agree on what condition a second team may start, and on which date you look",
+      "Watch until that date whether the first daily start does something",
+      "If it does, choose together a team whose leader wants it",
+      "Agree with that team what is the same and what it fills in itself",
       "Let the second team start"
      ],
      "why": "First the agreement, then see whether the first is worth it, only then choose, set up and begin."
     },
     {
      "kind": "match",
-     "q": "A second team proposes something. Match each proposal to your judgement.",
+     "q": "One team already holds a daily start, a short meeting every morning. A second team wants one too and proposes something. Match each proposal to your judgement.",
      "pairs": [
       [
        "“We start at half past seven, not at seven.”",
@@ -2020,17 +2020,17 @@ export default {
       ],
       [
        "“We skip safety, we work in an office.”",
-       "No, the order stays"
+       "No, the subjects and their order stay"
       ],
       [
        "“We mail problems to the boss on Friday.”",
-       "No, the way up stays"
+       "No, the route to management stays the same"
       ]
      ],
-     "why": "Time and numbers may differ. The order and the way up are the same for all teams."
+     "why": "Time and numbers may differ. The order of the subjects and the route to management are the same for all teams."
     },
     {
-     "q": "At a client you coach the daily start of the Assembly team, and it no longer does anything. The Packing team leader asks you to start one with his team too. What do you say?",
+     "q": "At a client you coach the Assembly team’s daily start. Nothing comes out of it any more: nobody asks for help and nothing changes. The Packing team leader asks you to start one with his team too. What do you say?",
      "options": [
       "“Gladly. Come and watch on Monday and then take over the Assembly board and agenda.”",
       "“Rather not. I think a daily start does not suit the way you work here.”",
@@ -2038,7 +2038,7 @@ export default {
       "“Fine, if you then take over the Assembly one, because I have no time for two.”"
      ],
      "answer": "“Gladly, but first I will help Assembly get going again. Shall we look in a month?”",
-     "why": "You keep the offer open with a time. Taking it over copies the empty form, refusing judges too fast and swapping solves nothing."
+     "why": "You keep the offer open with a time. Taking it over copies a meeting that does nothing, refusing judges too fast and swapping solves nothing."
     },
     {
      "kind": "all",
@@ -2053,7 +2053,7 @@ export default {
       "No request for help has come for weeks",
       "Nobody works differently after what was said"
      ],
-     "why": "No questions and no consequence point to an empty form. Short is good and a fixed place does not matter."
+     "why": "No questions and no follow-up point to a meeting that no longer does anything. Short is good, and a fixed spot makes no difference."
     }
    ],
    "situation": {
@@ -2206,7 +2206,7 @@ export default {
      "why": "The monthly review is for the trend over months and for choices a team cannot make itself. Tidier notes, a report or going through missed days are not its purpose."
     },
     {
-     "q": "A row of completed jobs: May 23 against a plan of 20, green. Year to date through May: 91 against a plan of 100, red. What do you say?",
+     "q": "The monthly review, the meeting about the figures, turns to completed jobs. May had 23 against a plan of 20 (green). January through May had 91 against a plan of 100 (red). What do you say?",
      "options": [
       "“May is green, so what we fell behind earlier this year has been caught up.”",
       "“May was good, but over the year we are nine completions behind.”",
@@ -2218,7 +2218,7 @@ export default {
     },
     {
      "kind": "match",
-     "q": "Match each piece of a bowling chart to what it tells you.",
+     "q": "A factory uses a table of months in its monthly meeting, the bowling chart. Match each piece of it to what it tells you.",
      "pairs": [
       [
        "A whole row",
@@ -2241,13 +2241,13 @@ export default {
     },
     {
      "kind": "all",
-     "q": "The maintenance row continues. May: 45 jobs, plan 40. Through May: 201 done, 200 planned. What is true? Select all that apply.",
+     "q": "The monthly review shows the number of maintenance jobs. March and April were red. In May: 45 done, plan 40. January through May: 201 done, 200 planned. What is true? Select all that apply.",
      "options": [
       "March and April have now turned green too",
       "May meets the plan for the month",
       "The year now stays green up to December",
       "Over the year the crew is one job ahead",
-      "The red months no longer need to be on the chart"
+      "The red months no longer need to be on the overview"
      ],
      "answers": [
       "May meets the plan for the month",
@@ -2259,7 +2259,7 @@ export default {
    "practice": [
     {
      "kind": "best",
-     "q": "In the monthly review someone reads out: “Requests handled, April, red.” What is the best question to complete the row?",
+     "q": "In the monthly review, the meeting about the figures, someone reads out: “Requests handled, April, red.” What is the best question to complete the picture?",
      "options": [
       "“Which member of staff handled the fewest requests in April?”",
       "“How many requests were handled in April of last year?”",
@@ -2268,7 +2268,7 @@ export default {
      ],
      "answer": "“What was the plan, and where do we stand since January?”",
      "close": "“How many requests were handled in April of last year?”",
-     "why": "Without the plan and the year to date you don’t know how far off it is. Last year can help later but is not part of this row. Looking for a name does not help."
+     "why": "Without the plan and the year to date you don’t know how far off it is. Last year can help later but is not what you need first. Looking for a name does not help."
     },
     {
      "kind": "all",
@@ -2474,14 +2474,14 @@ export default {
      "why": "That way your time goes to the lines you can do something about. Also look at green that seems too good, because someone may count differently or leave something out. If you discuss all twenty lines, you have some two minutes for each and solve nothing."
     },
     {
-     "q": "A problem appears in the monthly review that no daily or weekly meeting raised all month. What does that suggest?",
+     "q": "A problem comes up in the monthly review that no daily or weekly meeting raised all month. What does that suggest?",
      "options": [
       "The monthly review is doing its job of finding problems",
       "The problem was too small for the daily meetings",
-      "Escalation between the daily meetings isn’t working",
-      "The plant manager should review this KPI weekly"
+      "Passing problems up the line isn’t working",
+      "From now on the plant manager should check this figure weekly"
      ],
-     "answer": "Escalation between the daily meetings isn’t working",
+     "answer": "Passing problems up the line isn’t working",
      "why": "A crew that can’t solve something itself should pass it on the same day to someone who can. Passing it on is called escalating. If you hear about it only after a month, someone saw it and didn’t report it, or reported it and heard nothing back. Find out where it got stuck."
     },
     {
@@ -2497,7 +2497,7 @@ export default {
      "why": "You know what changes, who does it and when it is finished, so you can check whether fewer parts are thrown away afterwards. Following, discussing again and raising awareness sound active, but nothing on the line changes because of them."
     },
     {
-     "q": "It is May. On-time delivery was red in April for the first time this year. The owner has four monthly figures and asks what else to bring. What do you say?",
+     "q": "On-time delivery was red in April for the first time this year. Before looking for a cause, the owner of this figure wants to know whether something really changed. He has four monthly figures and asks what else to bring. What do you say?",
      "options": [
       "“The cause of April, with an action and a date next to it.”",
       "“The figure for April last year, to compare this one with.”",
@@ -2505,17 +2505,17 @@ export default {
       "“The weekly figures of the past six months, in time order.”"
      ],
      "answer": "“The weekly figures of the past six months, in time order.”",
-     "why": "Four monthly points don’t show whether anything changed; half a year of weeks can. April last year is only one point as well. And you look for a cause only once there is a signal."
+     "why": "Four monthly points don’t show whether anything changed; half a year of weeks can. April last year is only one point as well. And you look for a cause only once you see that something really changed."
     }
    ],
    "practice": [
     {
      "kind": "best",
-     "q": "The complaints row is suddenly bright green: about 20 a month became 2, and nobody knows why. What is the best thing to do?",
+     "q": "On an overview of monthly figures, complaints are suddenly far into the green: from about 20 a month to 2, and nobody knows why. What is the best thing to do?",
      "options": [
       "Compliment the team and spread its way of working to other teams",
       "First check that complaints are still counted the same way and in full",
-      "Skip the row, since you spend no meeting time on a green one",
+      "Skip this figure, since you spend no meeting time on a green one",
       "Lower the target to 2 complaints a month straight away, now it can"
      ],
      "answer": "First check that complaints are still counted the same way and in full",
@@ -2523,10 +2523,10 @@ export default {
      "why": "A jump like that without an explanation may be a counting fault. Compliments and copying can come later, if the drop proves real. Skipping or lowering the target builds on a number you don’t trust yet."
     },
     {
-     "q": "The lead time row has been red all year. The weekly chart with limits shows no signal. The owner says: “No signal, so note it and move on.” What do you answer?",
+     "q": "Lead time (how long a job takes from start to finish) has missed the plan all year. The weekly chart with limits shows no signal of change. The owner says: “No signal, so note it and move on.” What do you answer?",
      "options": [
       "“Then let’s find out now why the last month in particular was red.”",
-      "“Agreed, without a signal nothing needs to happen with this row.”",
+      "“Agreed, without a signal nothing needs to happen with this figure.”",
       "“True for this month. Who will lead a project to improve the level?”",
       "“Have the limits calculated again, then the signal will show up.”"
      ],
@@ -2535,7 +2535,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "A page for a red row says: “Scrap 3.4% against 3.0%. Cause unknown. Action: check the dies. Done by: as soon as possible.” What is missing? Select all that apply.",
+     "q": "A figure that is red in the monthly review comes with a short page: “Scrap 3.4% against a plan of 3.0%. Cause unknown. Action: check the dies. Done by: as soon as possible.” What is missing? Select all that apply.",
      "options": [
       "The gap to the plan in figures",
       "An owner who does the action",
@@ -2552,13 +2552,13 @@ export default {
     },
     {
      "kind": "order",
-     "q": "Put the steps around a monthly review in the right order.",
+     "q": "For the monthly review, the monthly meeting about the figures, people hand in their material. Put the steps in the right order.",
      "items": [
-      "The owners fill in their rows and pages",
-      "Everything goes out two days before the meeting",
-      "Everyone reads what was sent",
-      "The decision is taken in the meeting",
-      "Next month you check those agreements first"
+      "Whoever owns a figure fills it in with a short explanation",
+      "Those explanations go round two days before the meeting",
+      "Everyone reads what was sent round",
+      "After that the meeting takes the decision",
+      "A month later you first check whether that decision was carried out"
      ],
      "why": "First fill in, then send and read, only then decide. An agreement you don’t see again first disappears."
     }
@@ -2619,14 +2619,14 @@ export default {
    "title": "Correcting halfway through the year",
    "pre": [
     {
-     "q": "It is June and a year goal no longer looks within reach. Which response costs the most in the long run?",
+     "q": "It is June and a year goal no longer looks within reach. Which response does the most harm in the long run?",
      "options": [
       "Saying openly that you now expect to end below the goal",
       "Trying a second measure next to the first one that falls short",
       "Asking whether people can be lent from other work for a while",
-      "Quietly adjusting the goal so that the chart turns green again"
+      "Quietly adjusting the goal so that the overview turns green again"
      ],
-     "answer": "Quietly adjusting the goal so that the chart turns green again",
+     "answer": "Quietly adjusting the goal so that the overview turns green again",
      "why": "Whoever later finds out that the goal moved unnoticed will not believe the next figures either. The other three are visible choices you can talk about."
     }
    ],
@@ -2739,11 +2739,11 @@ export default {
    "recall": [
     {
      "kind": "match",
-     "q": "A warehouse is behind on its year goal. Match each sentence to the way someone chooses.",
+     "q": "A warehouse is behind on its year goal. Match each sentence to what the speaker is doing with it.",
      "pairs": [
       [
-       "“From now on we put the fast movers at the front.”",
-       "Another countermeasure"
+       "“From now on we put the best-selling items at the front.”",
+       "Tackling the work differently"
       ],
       [
        "“Two people from purchasing help out until October.”",
@@ -2773,7 +2773,7 @@ export default {
     },
     {
      "kind": "best",
-     "q": "A grid operator looks at its year goal in July. In which case is it best defensible to change the goal?",
+     "q": "A grid operator has a goal for how many homes it will put on the power grid this year. In July it checks whether that goal still holds. In which case is it best defensible to change the goal?",
      "options": [
       "The first half went much worse than anyone had expected",
       "The substation for 400 connections will be ready a year late",
@@ -2786,7 +2786,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "You propose putting a maintenance crew on connections for a while. What goes in the proposal? Select all that apply.",
+     "q": "A grid operator is behind on new connections. You propose that a maintenance crew helps make connections for a while. What goes in your proposal? Select all that apply.",
      "options": [
       "The certainty that this will get the year goal reached",
       "Which maintenance is left undone because of it, and until when",
@@ -2803,7 +2803,7 @@ export default {
     },
     {
      "kind": "order",
-     "q": "Put the sentences of a June conversation in the right order.",
+     "q": "In June you discuss a year goal of 120 with the person who set it. Put the sentences of that conversation in the right order.",
      "items": [
       "“Up to June there are 40, at this pace we reach 80.”",
       "“One extra person and another way of working get us to about 95.”",
@@ -2815,7 +2815,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "The monthly page suddenly shows a year goal of 1000 instead of 1200, without explanation. What do you do?",
+     "q": "Every month you make a page of figures for a client. It suddenly shows a year goal of 1000 instead of 1200, without explanation. What do you do?",
      "options": [
       "Take over the new number, because the page belongs to the client",
       "Put the old goal back yourself before anyone else sees it",
@@ -2823,7 +2823,7 @@ export default {
       "With your project lead, ask who chose this, and show both numbers"
      ],
      "answer": "With your project lead, ask who chose this, and show both numbers",
-     "why": "A goal that shifts quietly makes the figures hard to believe. Taking it over or putting it back yourself keeps that going, and waiting for the room turns it into an accusation."
+     "why": "A goal that shifts quietly makes the figures hard to believe. Taking it over or putting it back yourself keeps that going, and raising it only at the quarterly review, with everyone there, turns it into an accusation."
     },
     {
      "kind": "match",
@@ -2889,14 +2889,14 @@ export default {
    "title": "The quarterly review",
    "pre": [
     {
-     "q": "The monthly reviews go well. What does a quarterly review mainly add to them?",
+     "q": "The plant manager already looks at the figures every month in a monthly review, and that goes well. What does a quarterly review mainly add to it?",
      "options": [
-      "Going through past decisions and choosing what continues and what stops",
+      "Going through earlier decisions and choosing what continues and what stops",
       "Adding up the three months, so senior management reads fewer pages",
       "Having the owners explain the red figures of the quarter once more",
       "Setting and dividing next year’s goals per department in advance"
      ],
-     "answer": "Going through past decisions and choosing what continues and what stops",
+     "answer": "Going through earlier decisions and choosing what continues and what stops",
      "why": "You already follow the figures each month. Three months later you can see whether a decision did what you expected of it, and learn from that."
     }
    ],
@@ -3006,10 +3006,10 @@ export default {
    "said": "What you hear in projects: “Knowing what we knew then, would we do it again?”",
    "recall": [
     {
-     "q": "The quarter is ending. The plant manager asks what you will prepare. What is most useful?",
+     "q": "The quarter is ending and there will be a quarterly review with the plant manager. He asks what you will prepare for it. What is most useful?",
      "options": [
       "The monthly pages of the quarter one after another in one bundle",
-      "For the red rows of the quarter new countermeasures to choose from",
+      "For the red figures of the quarter new measures to choose from",
       "A list of decisions that you yourself advise for the next quarter",
       "Last quarter’s decisions, with what was expected and what came out"
      ],
@@ -3018,7 +3018,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "You are filling in the row on the decision for a second shift. Which notes belong in it? Select all that apply.",
+     "q": "Senior management decided on an extra shift. For the quarterly review you keep a list of such decisions and how they turn out. Which notes go with this decision? Select all that apply.",
      "options": [
       "“Decided on 3 April by the plant manager.”",
       "“Known then: orders above capacity up to and including June.”",
@@ -3033,7 +3033,7 @@ export default {
       "“Expected: backlog gone before 1 June.”",
       "“So far: backlog halved, as of 30 June.”"
      ],
-     "why": "The row records what was decided, what was known, what was expected and what shows so far. A verdict afterwards or your own preference does not belong in it."
+     "why": "Such a list records what was decided, what was known, what was expected and what shows so far. A verdict afterwards or your own preference does not belong in it."
     },
     {
      "kind": "match",
@@ -3084,7 +3084,7 @@ export default {
    "practice": [
     {
      "kind": "match",
-     "q": "Match each note to the box it belongs in.",
+     "q": "A team keeps four boxes for every big decision, so that it can look back later. Match each note to the box it belongs in.",
      "pairs": [
       [
        "“Extra planner on requests, from 1 May”",
@@ -3106,19 +3106,19 @@ export default {
      "why": "What you knew then is separate from what you expected, and what came out is a position with a date."
     },
     {
-     "q": "In the quarterly review the managers say about a decision: “It’s too early to say.” What do you ask then?",
+     "q": "In the quarterly review the managers go through earlier decisions. About one of them someone says: “It’s too early to say whether that was right.” What do you ask then?",
      "options": [
       "“Shall we note it as a good decision until it proves otherwise?”",
       "“On what date do we look again, and what do we want to see then?”",
-      "“Can you still say yes or no, so the row can come off the list?”",
-      "“Shall I take the row off, so the list stays short and readable?”"
+      "“Can you still say yes or no, so the decision can come off the list?”",
+      "“Shall I take it off, so the list stays short and readable?”"
      ],
      "answer": "“On what date do we look again, and what do we want to see then?”",
      "why": "“Too early to say” is fine, but with a date. Without a date the decision never comes back, and a yes or no without evidence is guessing."
     },
     {
      "kind": "all",
-     "q": "Which points do you put on the table under “what stops”? Select all that apply.",
+     "q": "In the quarterly review the managers also decide what to stop. What do you put on the table for that? Select all that apply.",
      "options": [
       "A measure that after half a year does not bring what was expected",
       "A measure that works, but that the manager has grown tired of",
