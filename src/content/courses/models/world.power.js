@@ -302,7 +302,7 @@ export default {
     parts: [
       [L('Kiesdrempel', 'Threshold'), L('Het minimum om zetels te krijgen. Partij E deelt niet mee, want 3 procent is te weinig.', 'The minimum for getting seats. Party E gets no share, because 3 percent is too little.')],
       [L('Duitsland', 'Germany'), L('Daar is het 5 procent van de tweede stemmen: de stemmen voor een partij.', 'There it is 5 percent of the second votes: the votes for a party.')],
-      [L('Uitzonderingen', 'Exceptions'), L('In 2025 telde een partij ook mee met winst in drie districten, of als nationale minderheid.', 'In 2025 a party also counted with wins in three districts, or if it represented a national minority.')],
+      [L('Uitzonderingen', 'Exceptions'), L('In 2025 telden partijen met winst in drie districten ook mee, en partijen van een nationale minderheid.', 'In 2025 parties with wins in three districts also counted, and parties of a national minority.')],
     ],
     work: L('Bij een wedstrijd voor de beste taart krijgt alleen wie minstens vijf van de honderd stemmen haalt een stukje van de prijzenpot.', 'In a cake contest only those with at least five of the hundred votes get a slice of the prize money.'),
   },
@@ -353,7 +353,7 @@ export default {
   },
   'world.power.backslide.measure': {
     shape: 'stairs',
-    name: L('De vier klassen van V-Dem', 'The four classes of V-Dem'),
+    name: L('Vier soorten bestuur', 'Four kinds of government'),
     by: L('Regimes of the World, van Lührmann, Tannenberg en Lindberg, 2018', 'Regimes of the World, by Lührmann, Tannenberg and Lindberg, 2018'),
     source: 'https://ourworldindata.org/regimes-of-the-world-data',
     alt: L('Trap van vier treden: gesloten autocratie, electorale autocratie, electorale democratie en liberale democratie.', 'Stairs of four steps: closed autocracy, electoral autocracy, electoral democracy and liberal democracy.'),
@@ -384,7 +384,7 @@ export default {
       [L('Loting', 'Lot'), L('Iedereen maakt evenveel kans om gevraagd te worden. Daardoor lijkt de groep meestal op het geheel.', 'Everyone has the same chance of being asked. So the group usually looks like the whole.')],
       [L('Aanmelden', 'Signing up'), L('Zelf aangemeld betekent: alleen wie zin heeft, doet mee. Ook een enorme groep kan zo scheef zijn.', 'Signed up means: only people who feel like it take part. Even a huge group can be skewed.')],
     ],
-    work: L('Vraag op een verjaardag alleen de sportliefhebbers aan tafel wat zij van een nieuw stadion vinden, en je weet niets over de straat.', 'Ask only the sports fans at a party what they think of a new stadium, and you learn nothing about the street.'),
+    work: L('Vraag op een verjaardag alleen de sportliefhebbers wat zij van een nieuw stadion vinden, en je weet nog niet wat de hele kamer vindt.', 'Ask only the sports fans at a party what they think of a new stadium, and you still do not know what the whole room thinks.'),
   },
   'world.power.polls.band': {
     shape: 'pwbands',
@@ -440,7 +440,7 @@ export default {
       [L('Algemene Vergadering', 'General Assembly'), L('Hier zitten alle 193 leden, elk met één stem (stand december 2026).', 'All 193 members sit here, with one vote each (as of December 2026).')],
       [L('Veiligheidsraad', 'Security Council'), L('Vijftien leden, die gaan over vrede en oorlog.', 'Fifteen members, who deal with peace and war.')],
       [L('Secretariaat', 'Secretariat'), L('Doet het dagelijkse werk, onder de secretaris-generaal. De VN heeft nog twee hoofdorganen, die hier niet staan.', 'Does the daily work, under the Secretary-General. The UN has two more main bodies, not drawn here.')],
-      [L('Twee hoven', 'Two courts'), L('Het Gerechtshof beslist geschillen tussen staten. Het Strafhof berecht verdachten en hoort niet bij de VN.', 'One decides disputes between states. The Criminal Court tries suspects and is not part of the UN.')],
+      [L('Twee hoven', 'Two courts'), L('Het Gerechtshof beslist geschillen tussen staten. Het Strafhof berecht verdachten en hoort niet bij de VN.', 'The Court of Justice decides disputes between states. The Criminal Court tries suspects and is outside the UN.')],
     ],
     work: L('Een grote vereniging: iedereen stemt in de ledenvergadering, een klein bestuur beslist over spoed, en iemand doet het dagelijkse werk.', 'A big club: everyone votes at the members’ meeting, a small board handles urgent matters, and someone does the daily work.'),
   },
@@ -498,7 +498,7 @@ export default {
     parts: [
       [L('De balk', 'The bar'), L('Twee verzonnen landen twisten over een meer. De balk toont elke verdeling van het meer.', 'Two invented countries quarrel over a lake. The bar shows every split of the lake.')],
       [L('De stip', 'The dot'), L('Dit is de verdeling die wordt verwacht na vechten. Hier krijgt Zuidland 60 procent.', 'This is the split expected after fighting. Here Southland gets 60 percent.')],
-      [L('De ruimte', 'The room'), L('De kosten van vechten zijn voor beide hoog. Daarom is elke verdeling hier voor beide beter dan vechten.', 'The costs of fighting are high for both. So every split in here is better than fighting for both.')],
+      [L('De ruimte', 'The room'), L('De kosten van vechten zijn voor beide hoog. Daarom is elke verdeling hier voor beide beter dan vechten.', 'The costs of fighting are high. So for both, every split in here is better than fighting.')],
       [L('Het raadsel', 'The puzzle'), L('Waarom vinden ze die afspraak niet? Dat vroeg Fearon, over staten die goed rekenen. Daaraan kun je twijfelen.', 'So why no deal? Fearon asked this about states that calculate well. You can doubt that.')],
     ],
     work: L('Twee buren ruziën over een schutting. Een rechtszaak kost beiden geld, dus er is meestal een verdeling die beiden beter vinden.', 'Two neighbours quarrel about a fence. A lawsuit costs both, so there is usually a split both prefer.'),
@@ -619,7 +619,7 @@ export default {
       low: L('lager', 'lower'), high: L('hoger', 'higher'),
     },
     parts: [
-      [L('Geverifieerd minimum', 'Verified minimum'), L('Een VN-kantoor gaat geval voor geval na. Het echte aantal is dus dit of meer.', 'A UN office goes through case by case. So the real number is this or more.')],
+      [L('Geverifieerd minimum', 'Verified minimum'), L('Een VN-kantoor telt alleen de gevallen die het heeft nagegaan. Het echte aantal is dus dit of meer.', 'A UN office counts only the cases it has checked. So the real number is this or more.')],
       [L('Schatting', 'Estimate'), L('Onderzoekers rekenen uit dat het totaal ongeveer hier ligt, vaak met “minstens” erbij.', 'Researchers work out that the total lies somewhere here, often with “at least” added.')],
       [L('Claim', 'Claim'), L('Een partij zegt: “zoveel”. Dat gaat over haar eigen verliezen of over die van een ander.', 'One side says: “this many”. It is about its own losses or the other side’s.')],
       [L('Niet hetzelfde', 'Not the same'), L('Ze meten niet hetzelfde. Een cijfer kan veel hoger of lager zijn zonder dat er iemand liegt.', 'They do not measure the same thing. One figure can be much higher or lower without anyone lying.')],

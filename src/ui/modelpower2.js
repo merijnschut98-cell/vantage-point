@@ -286,7 +286,7 @@ export function pwkinds(m, L) {
   out.push(...text(150, 14, L(m.heads[0]), { width: 290, cls: 'mc-b' }), ...box(14, 32, 90, 46, `${L(m.state)} A`, 'mc-cell-on', true), ...box(196, 32, 90, 46, `${L(m.state)} B`, 'mc-cell-on', true), ...clash(108, 192, 55));
   out.push(line(2, 96, 298, 96, 'mc-thin'), ...text(150, 116, L(m.heads[1]), { width: 290, cls: 'mc-b' }), rect(30, 132, 240, 62, 'mc-frame', 14), ...gov(40, 143), ...group(182, 143), ...clash(142, 178, 163));
   out.push(line(2, 208, 298, 208, 'mc-thin'), ...text(150, 228, L(m.heads[2]), { width: 290, cls: 'mc-b' }), rect(30, 246, 240, 62, 'mc-frame', 14), ...gov(40, 257), ...group(182, 257), ...clash(142, 178, 277));
-  out.push(...box(50, 330, 200, 32, L(m.other), 'mc-node'), line(89, 328, 89, 307, 'mc-dash'), arrow(89, 299, 0, -1, 'mc-head-on', 10), line(221, 328, 221, 307, 'mc-dash'), arrow(221, 299, 0, -1, 'mc-head-on', 10));
+  out.push(...box(16, 330, 268, 32, L(m.other), 'mc-node'), line(89, 328, 89, 307, 'mc-dash'), arrow(89, 299, 0, -1, 'mc-head-on', 10), line(221, 328, 221, 307, 'mc-dash'), arrow(221, 299, 0, -1, 'mc-head-on', 10));
   return [out, 364];
 }
 

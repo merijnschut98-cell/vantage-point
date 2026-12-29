@@ -129,7 +129,7 @@ export function pwcircles(m, L) {
   const inside = (p, [x, y, r]) => Math.hypot(p[0] - x, p[1] - y) - r;
   const out = [];
   out.push(dot(RINGS.euro[0], RINGS.euro[1], RINGS.euro[2], 'mc-band'), dot(RINGS.eu[0], RINGS.eu[1], RINGS.eu[2], 'mc-frame'), dot(RINGS.schengen[0], RINGS.schengen[1], RINGS.schengen[2], 'mc-arc'));
-  out.push(...text(60, 224, L(m.eu), { width: 60, cls: 'mc-big' }), ...text(86, 80, L(m.euro), { width: 70, cls: 'mc-b' }), ...text(228, 272, L(m.schengen), { width: 90, cls: 'mc-b' }));
+  out.push(...text(60, 224, L(m.eu), { width: 60, cls: 'mc-big' }), ...text(86, 80, L(m.euro), { width: 70, cls: 'mc-b' }), ...text(210, 268, L(m.schengen), { width: 90, cls: 'mc-b' }));
   for (const c of m.countries) {
     const p = c.at;
     for (const ring of ['eu', 'euro', 'schengen']) {
