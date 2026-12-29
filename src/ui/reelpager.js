@@ -28,8 +28,9 @@ export const EAT_MS = 400; // how long after a sideways mouse drag its own click
 // turns the card like anywhere else. A swipe on the header and the edges (surface) turns the card too.
 export const NO_SWIPE = ['video', 'audio', 'input', 'select', 'textarea', '[data-no-swipe]', '.film-stage', '.figure-wrap'];
 // Except for a finger on a text box he is not writing in: nothing to select there yet, so a sideways swipe pages. Held
-// this long first, it is a long press (select, paste) and the box's again.
-export const HOLD_MS = 500;
+// this long first, it is a long press (select, paste) and the box's again. Android's own long press begins at 400 ms, or
+// sooner on a phone set so: then the box has taken the cursor by the first move.
+export const HOLD_MS = 350;
 const TEXT_TYPES = ['', 'text', 'search'];
 export const FOLLOW_PX = 8; // a drag decides between sideways (the card follows) and up-down (the card scrolls)
 
@@ -250,9 +251,11 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, beforePrev, axis 
     const area = t.closest('textarea');
     const box = area || t.closest('input');
     if (!box || (!area && !TEXT_TYPES.includes(box.getAttribute('type') || ''))) return null;
-    if (document.activeElement === box && box.value) return null;
+    if (writing(box)) return null;
     return !area && box.scrollWidth > box.clientWidth + 1 ? null : box;
   };
+  // His cursor is in the box and there is text to select.
+  const writing = (box) => document.activeElement === box && !!box.value;
   const selection = () => { const sel = typeof window !== 'undefined' && typeof window.getSelection === 'function' ? window.getSelection() : null; return sel && !sel.isCollapsed ? sel : null; };
   const begin = (x, y, mouse = false, box = null) => {
     eatUntil = 0;
@@ -269,7 +272,7 @@ export function reelPager(app, { onLeave, onEnter, beforeNext, beforePrev, axis 
     const dx = x - s.x;
     const dy = y - s.y;
     const decided = !!s.lock;
-    if (s.box && !decided && now() - s.time >= HOLD_MS) { cancel(); return; }
+    if (s.box && !decided && (now() - s.time >= HOLD_MS || writing(s.box))) { cancel(); return; }
     if (!s.lock && Math.max(Math.abs(dx), Math.abs(dy)) >= FOLLOW_PX) s.lock = Math.abs(dx) > Math.abs(dy) ? 'x' : 'y';
     if (s.lock !== 'x') return;
     const sel = selection();
