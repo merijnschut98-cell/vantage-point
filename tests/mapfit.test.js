@@ -1,6 +1,5 @@
-// The drawn subject map must stay inside its card. The browser check is
-// e2e/mapfit.mjs (bounding boxes at 320..1280 px); this guards the rule that
-// broke it: a negative margin on the map wrapper bleeds past the card's padding.
+// The drawn subject map must stay inside what holds it. This guards the rule that broke it once: a negative
+// margin on the map wrapper bleeds past the card's padding.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import fs from 'node:fs';

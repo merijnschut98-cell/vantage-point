@@ -59,7 +59,7 @@ Facts and sources (checked 2026-11-08):
 - IEC 60812:2018 FMEA and FMECA. AIAG-VDA FMEA Handbook (2019): Action Priority replaces RPN (as in eng.quality).
 - ISO 281 basic rating life L10 = (C/P)^3 for ball bearings (exponent 10/3 for roller bearings; text says ball bearings).
 - IEC 60076-7 (loading guide for oil-immersed transformers): ageing rate doubles per 6 K hot-spot rise above 98 °C.
-- R. Latino, PROACT RCA: physical, human, latent roots (Reliability Center Inc.).
+- C. J. Latino (Reliability Center), PROACT RCA: physical, human, latent roots (Reliability Center Inc.).
 - Bernard's median-rank approximation (i − 0.3)/(n + 0.4); R. Abernethy, The New Weibull Handbook (rank regression for small samples, MLE with heavy suspensions; small-sample caution). B10 = η(−ln 0.9)^(1/β). Crow-AMSAA (MIL-HDBK-189) for repairable systems.
 - IEC 61508-6 Annex D: beta factor for common-cause failures, roughly 0.5–10% depending on component and measures; taught as "about 1% to 10%".
 - Ofgem DNO Common Network Asset Indices Methodology (CNAIM): health index, probability of failure and monetised risk per asset.

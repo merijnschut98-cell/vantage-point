@@ -12,6 +12,7 @@
 //   lastDay: day of the last attempt, byTopic: { topicId: { correct, total } } of
 //   the last attempt, items: the question ids of the last attempt (not repeated next time).
 import { MODULES, topicsOf, LEVELS, moduleOf, hasBank, banked } from '../content/courses/index.js';
+import { isDone } from './known.js';
 
 export const PASS_PCT = 80; // a test is passed at 80 percent
 export const GOLD_PCT = 90; // the final test gives gold at 90 percent
@@ -36,7 +37,8 @@ export function parseTestId(id) {
 const courseOf = (state, subject) => ((state && state.courses) || {})[subject] || {};
 export const testRecord = (state, subject, id) => (courseOf(state, subject).tests || {})[id] || null;
 const passedLessons = (state, subject) => courseOf(state, subject).lessons || {};
-const isPassed = (lessons, id) => !!(lessons[id] && lessons[id].passed);
+// Done himself or marked known ("Dit ken ik al"): both open the tests.
+const isPassed = (lessons, id) => isDone(lessons[id]);
 
 // One test of a module as a spec, or null when the id names nothing there.
 export function specOf(meta, id) {

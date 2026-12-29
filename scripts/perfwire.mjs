@@ -145,6 +145,7 @@ function moduleText(value, what) {
 }
 
 // Pure: the files of the module and the report, from the loaded drafts.
+// scripts/speakwire.mjs uses it too: a Speaking module has a setPiece, and its bank (null here) comes later.
 export function assemble(id, spec, drafts) {
   const [subject, slug] = id.split('.');
   const topics = spec.topics.map(([topic, en, nl, names]) => {
@@ -168,7 +169,7 @@ export function assemble(id, spec, drafts) {
   }
 
   const files = {};
-  for (const lang of LANGS) files[`src/content/courses/${subject}/${slug}.${lang}.js`] = moduleText({ lessons: byLang[lang] }, `${id} ${lang}`);
+  for (const lang of LANGS) files[`src/content/courses/${subject}/${slug}.${lang}.js`] = moduleText({ lessons: byLang[lang], ...(drafts.setPiece ? { setPiece: drafts.setPiece[lang] } : {}) }, `${id} ${lang}`);
   const pictures = {};
   for (const p of drafts.pictures) {
     if (Object.hasOwn(pictures, p.id)) stop(`picture ${p.id} is used twice (again in ${p.file}.js)`);
@@ -176,7 +177,7 @@ export function assemble(id, spec, drafts) {
     pictures[p.id] = p.value;
   }
   if (Object.keys(pictures).length) files[`src/content/courses/pictures/${id}.js`] = moduleText(pictures, `${id} pictures`);
-  for (const f of [...LANGS, 'blueprint']) files[`src/content/courses/banks/${id}.${f}.js`] = withoutDraftNote(drafts.bank[f]);
+  if (drafts.bank) for (const f of [...LANGS, 'blueprint']) files[`src/content/courses/banks/${id}.${f}.js`] = withoutDraftNote(drafts.bank[f]);
 
   const parts = Object.fromEntries(byLang.nl.filter((l) => l.parts).map((l) => [l.id, l.parts.map((p) => p.id)]));
   const entry = {

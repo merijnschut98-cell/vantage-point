@@ -272,6 +272,30 @@ export default {
     en: ['Choosing and introducing an MES is an IT project with a factory as the client. This module follows it from wishes to real use.',
       'First Requirements and scope: MoSCoW and an MVP. Then Choosing a vendor, SaaS and contracts: what you sign. Next ERP/MES implementation: from migration to hypercare, around the go-live. Last Testing and adoption: from UAT to use.'],
   },
+  'speak.words': {
+    nl: ['Een goed punt kan verdwijnen in een aanloop, een misschien of een verwijt. In deze module oefen je wat je zegt. Elke les legt een klein stuk uit en laat het je daarna hardop doen. Wat je in een les opneemt, blijft op je telefoon. Een paar lessen starten een oefening met spraakherkenning; daar staat bij wat er met je stem gebeurt.',
+      'Je begint met Kort en helder. Dan Assertief zonder hard, over vragen, weigeren en blijven staan. Daarna Woorden die je boodschap verzwakken. Tot slot Oneens zijn en feedback geven.'],
+    en: ['A good point can get lost in a warm-up, a maybe or a reproach. In this module you practise what you say. Each lesson explains one small idea and then has you do it aloud. What you record in a lesson stays on your phone. A few lessons start a drill with speech recognition; it says there what happens to your voice.',
+      'You begin with Short and clear. Then Assertive without being hard, about asking, refusing and standing your ground. Next Words that weaken your message. Last Disagreeing and giving feedback.'],
+  },
+  // speak.structure: scripts/speakwire.mjs
+  'speak.structure': {
+    nl: ['Vaak weet je best wat je wilt zeggen, maar niet waar je moet beginnen. In deze module leer je een paar vaste volgordes, en ook wanneer je ze weglaat. Elke les legt een klein stuk uit en laat het je daarna hardop doen. Wat je in een les opneemt, blijft op je telefoon. Een deel van de lessen start een oefening met spraakherkenning; daar staat bij wat er met je stem gebeurt.', 'Je begint met Antwoord eerst. Dan Uitleggen, aan iemand die je vak niet kent. Daarna Verhalen met een punt. Tot slot Een korte presentatie, ook voor als je tijd ineens krimpt.'],
+    en: ['Often you know what you want to say, but not where to begin. In this module you learn a few fixed orders, and also when to leave them out. Each lesson explains one small idea and then has you do it aloud. What you record in a lesson stays on your phone. Some lessons start a drill with speech recognition; it says there what happens to your voice.', 'You begin with Answer first. Then Explaining, to someone who does not know your field. Next Stories with a point. Last A short talk, also for when your time suddenly shrinks.'],
+  },
+  // end of speak.structure
+  // speak.pressure: scripts/speakwire.mjs
+  'speak.pressure': {
+    nl: ['Je hart bonst, iemand praat door je zin heen, of je weet het antwoord niet. Deze module gaat over wat je op zo’n moment doet. Elke les legt een klein stuk uit en laat het je daarna hardop doen. Wat je in een les opneemt, blijft op je telefoon. Een deel van de lessen start een oefening met spraakherkenning; daar staat bij wat er met je stem gebeurt.', 'Je begint met Zenuwen en kalmte. Dan Snel denken, voor als je nog geen antwoord hebt. Daarna Onderbrekingen en lastige vragen. Tot slot Je standpunt verdedigen, en weten wanneer je beter kunt buigen.'],
+    en: ['Your heart is pounding, someone talks through your sentence, or you don’t know the answer. This module is about what you do at such a moment. Each lesson explains one small idea and then has you do it aloud. What you record in a lesson stays on your phone. Some lessons start a drill with speech recognition; it says there what happens to your voice.', 'You begin with Nerves and calm. Then Thinking fast, for when you have no answer yet. Next Interruptions and hard questions. Last Defending your point, and knowing when it is better to give way.'],
+  },
+  // end of speak.pressure
+  // speak.talk: scripts/speakwire.mjs
+  'speak.talk': {
+    nl: ['In de andere modules gaat het over wat jij zegt. Hier gaat het over wat de ander zegt, en over de ene zin waarmee je antwoordt. Elke les legt een klein stuk uit en laat het je daarna doen, meestal hardop. Vaak hoor je iemand eerst en zie je de tekst pas na je antwoord; met “Lees mee” zie je hem meteen. Wat je in een les opneemt, blijft op je telefoon. Bij een oefening met spraakherkenning staat wat er met je stem gebeurt.', 'Je begint met Actief luisteren. Dan Doorvragen op wat je hoorde. Daarna Contact maken, van het koffieapparaat tot een klant. Tot slot Spanning in een gesprek, ook als twee anderen ruzie hebben.'],
+    en: ['The other modules are about what you say. This one is about what the other person says, and about the one sentence you answer with. Each lesson explains one small idea and then has you do it, usually aloud. Often you hear someone first and see the text only after your answer; with “Read along” you see it at once. What you record in a lesson stays on your phone. A drill with speech recognition says what happens to your voice.', 'You begin with Active listening. Then Asking on about what you heard. Next Making contact, from the coffee machine to a client. Last Tension in a conversation, also when it is two others who are arguing.'],
+  },
+  // end of speak.talk
   'speak.voice': {
     nl: ['Hoe je iets zegt bepaalt mee of mensen je volgen en geloven. Je stem kun je trainen als een instrument: in deze module neem je jezelf op, kijkt en luistert terug en probeert het opnieuw. Je opnames blijven op je telefoon.',
       'Je begint met Tempo en de pauze: rustiger praten, pauzes op de goede plek en stilte durven laten vallen. Daarna volgen Toonhoogte en melodie, Adem, steun en warming-up, en Volume, klank en articulatie.'],
@@ -295,5 +319,41 @@ export default {
       'Je begint met Een doel dat mensen halen. Dan volgt Doelen door de organisatie, van fabriek tot team. Daarna komen OGSM: strategie op één pagina en OKR: objectives and key results. Het laatste onderwerp is 4DX: de vier disciplines.'],
     en: ['Nearly every company sets goals, and many teams are not sure what they can do about them. This module is about goals people find believable and about the road from the goal of a plant to the work of a team. You also learn to fill in well-known methods and to say honestly what has been shown about them.',
       'You start with A goal people reach. Then comes Cascading goals, from plant to team. After that you meet OGSM: strategy on one page and OKR: objectives and key results. The last topic is 4DX: the four disciplines.'],
+  },
+  'world.how': {
+    nl: ['Met vuur, het weer, je eigen lichaam en de telefoon in je zak heb je elke dag te maken. Deze module laat zien hoe ze werken, zodat je het kunt uitleggen en merkt wanneer een verhaal niet klopt.',
+      'Eerst Vuur en energie: wat iets laat branden en waar energie blijft. Dan Weer: waarom het regent en wat een verwachting zegt. Daarna Het lichaam: hoe je energie krijgt en herstelt. Tot slot Chips, internet en AI: wat er gebeurt als je een pagina opent en wanneer je een AI-antwoord nakijkt.'],
+    en: ['Fire, the weather, your own body and the phone in your pocket are part of every day. This module shows how they work, so you can explain them and notice when a story is not right.',
+      'First Fire and energy: what makes something burn and where energy goes. Then Weather: why it rains and what a forecast says. Next The body: how you get energy and recover. Last Chips, the internet and AI: what happens when you open a page and when to check an AI answer.'],
+  },
+  'world.earth': {
+    nl: ['Veel nieuws wordt pas duidelijk als je weet waar iets ligt. Deze module gaat over de kaart, en over wat de plek van een land betekent voor het klimaat, de grondstoffen en de mensen.',
+      'Eerst De kaart: werelddelen, zeeën en de smalle doorgangen. Dan Klimaat: waarom het ergens warm is en wat er verandert. Daarna Grondstoffen en water: waar olie, metalen en voedsel vandaan komen. Tot slot Mensen en steden: hoe bevolkingen groeien, vergrijzen en verhuizen.'],
+    en: ['Much news only makes sense once you know where something is. This module is about the map, and about what a country\'s place on it means for its climate, its resources and its people.',
+      'First The map: continents, seas and the narrow passages. Then Climate: why a place is warm and what is changing. Next Raw materials and water: where oil, metals and food come from. Last People and cities: how populations grow, age and move.'],
+  },
+  'world.money': {
+    nl: ['De rente gaat omhoog, de boodschappen worden duurder en iemand begint over invoerheffingen. Deze module legt uit wat erachter zit, zodat je kunt meepraten en een goede vraag kunt stellen.',
+      'Eerst Geld en inflatie: waarom prijzen stijgen en wie daar iets aan kan doen. Dan Rente, schuld en de staat: lenen door mensen en overheden. Daarna Groei en werk: wat de cijfers over de economie zeggen. Tot slot Handel: waarom landen spullen van elkaar kopen en wat een heffing doet.'],
+    en: ['Interest rates go up, groceries get more expensive and someone brings up tariffs. This module explains what lies behind it, so you can join in and ask a good question.',
+      'First Money and inflation: why prices rise and who can do something about it. Then Interest, debt and the state: borrowing by people and governments. Next Growth and work: what the numbers on the economy say. Last Trade: why countries buy from each other and what a tariff does.'],
+  },
+  'world.power': {
+    nl: ['Een wet, een richtlijn of een veto: iemand beslist, en dat raakt ook het werk van je klant. Deze module laat zien wie dat is en hoe zo\'n besluit tot stand komt, zonder partij te kiezen.',
+      'Eerst Nederland bestuurd: Kamer, kabinet en coalitie. Dan De Europese Unie: wie daar wat doet en hoe een regel de fabriek bereikt. Daarna Staatsvormen en verkiezingen: hoe landen hun leiders kiezen. Vervolgens Internationale orde en conflict: waar de VN en de NAVO voor zijn. Tot slot Oorlog toen en nu: hoe je oorlogsnieuws leest.'],
+    en: ['A law, a directive or a veto: someone decides, and it reaches your client\'s work too. This module shows who that is and how such a decision comes about, without taking sides.',
+      'First Governing the Netherlands: parliament, cabinet and coalition. Then The European Union: who does what there and how a rule reaches the factory. Next Forms of government and elections: how countries choose their leaders. After that World order and conflict: what the UN and NATO are for. Last War then and now: how to read news about war.'],
+  },
+  'world.business': {
+    nl: ['Elke klant moet geld verdienen en heeft eigenaren, leveranciers en concurrenten. Met deze module begrijp je beter waarom een bedrijf doet wat het doet.',
+      'Eerst Hoe een bedrijf verdient: omzet, kosten en marge. Dan Eigendom en de beurs: wie de baas is en waarom een aandeel meer of minder waard wordt. Daarna Ketens en grote spelers: de weg van grondstof tot winkel. Tot slot Markten en prijzen: hoe vraag, aanbod en regels de prijs bepalen.'],
+    en: ['Every client has to make money and has owners, suppliers and competitors. This module helps you understand why a company does what it does.',
+      'First How a company makes money: revenue, costs and margin. Then Ownership and the stock market: who is in charge and why a share price moves. Next Supply chains and big players: from raw material to shop. Last Markets and prices: how demand, supply and rules set a price.'],
+  },
+  'world.history': {
+    nl: ['Iemand zegt dat het de jaren dertig wel lijken, of dat het Westen rijk werd van de kolonies. Deze module vertelt over vier keerpunten in de geschiedenis, zodat je zulke uitspraken begrijpt en een goede vraag kunt stellen.',
+      'Eerst De grote versnelling: hoe mensen na eeuwen opeens rijker werden. Dan Rijken en hun einde: kolonies, slavernij en onafhankelijkheid. Daarna Twee wereldoorlogen: hoe het zover kwam en wat er volgde. Tot slot Koude Oorlog en daarna: twee blokken, en de wereld toen er één wegviel.'],
+    en: ['Someone says it feels like the 1930s again, or that the West got rich from its colonies. This module covers four turning points in history, so you understand such remarks and can ask a good question.',
+      'First The great acceleration: how people suddenly grew richer after centuries. Then Empires and their end: colonies, slavery and independence. Next Two world wars: how it came to that and what followed. Last The Cold War and after: two blocs, and the world once one of them was gone.'],
   },
 };

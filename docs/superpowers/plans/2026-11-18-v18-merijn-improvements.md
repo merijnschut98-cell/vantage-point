@@ -211,3 +211,29 @@ Order (Merijn's):
 6. Save the materials, lighting and camera settings as a reusable style for the other films.
 
 Ask before building when unclear; invent no content. Films live in R2 (Merijn uploads with wrangler).
+
+## Speaking: sharper practice and feedback (Merijn, 28 Dec; chosen, not started)
+
+Source: five screenshots of another speaking app (a random statement, one minute, a strict coach, scores as bars). Merijn chose six additions as multiple choice. Status: in the plan only. Nothing is built before he gives the go; first a short design with the open points below, then his yes, then build and review.
+
+Exercise (extends the drill `debate`):
+
+1. **Sharper statements.** Bold claims beside the 60 questions of today ("Is een tussenjaar een goed idee?"). He defends one side for a full minute, without the switch halfway. Dutch and English.
+2. **The coach hits back.** After the minute comes the strongest counterargument to what he said, and 20 seconds to answer it. `src/core/pushback.js` does this for the situations: look there first.
+3. **Draw your statement.** A shuffled deck: a card turns over with the statement, one swipe gives another. No wheel. Follows "Everything in cards".
+
+Feedback (extends `src/ui/feedback.js` and `src/core/coach.js`):
+
+4. **How strict the coach is:** kind, direct or merciless, his choice. Merciless jokes about the answer, never about the person, and always ends with one thing to improve. The scores do not change with the tone.
+5. **One sentence per score:** why this clarity, structure, fluency and vocabulary. The scale stays 1 to 5; no score out of 100, which looks more exact than it is.
+6. **Bars, with the good range marked.** Merijn: "That pace bar, or a bar for other scores I really liked. However, it should in case of the pace bar, show for example what would be a good pace as well. Two lines in which you should stay in between for example." So: a bar from slow to fast with two lines, and where he is. Also bars for the other scores, and for filler words per minute one line to stay under.
+
+Not chosen: showing the coach's steps while he waits. Left out by us: a score for confidence, because the coach reads the words and does not hear the voice.
+
+Open points for the design:
+
+- **The good range for pace.** `speak.voice` teaches "Er is geen norm waar jij aan moet voldoen. Je vergelijkt jezelf met jezelf". The two lines are therefore a guide for the listener ("prettig te volgen"), with his own usual pace marked beside it, and the lesson gets a sentence that says so. The range needs an opened source for Dutch and one for English: they differ, because Dutch words are longer.
+- **What a pace figure means.** `wpm` counts words over the whole round, pauses included. A round with a long pause looks slow. Decide whether the bar also needs the pace without pauses.
+- **Statements.** Bold, but nothing that asks him to argue against the worth or rights of a group. Topics from work, sport, money and daily life first.
+- **Without the coach** (no key, or offline): sharper statements, the draw and the pace bar still work; the rest says plainly that it needs the coach.
+- **Security and cost.** His transcript is untrusted text inside the prompt, and the reply is shown as text, never as HTML. No new data leaves the phone beyond what the coach gets today. The counterargument is one extra request per round: name the cost in the design.

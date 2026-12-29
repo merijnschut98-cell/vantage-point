@@ -53,14 +53,14 @@ test('statusLine: the due sentence names the count, clear and goal are their own
 
 test('guideLine picks from the pool seeded by day and never repeats the last line', () => {
   const t = translator('nl');
-  const pool = t('guideWrong');
-  const a = guideLine(t, 'guideWrong', '2026-11-02');
+  const pool = t('guideDone');
+  const a = guideLine(t, 'guideDone', '2026-11-02');
   assert.ok(pool.includes(a));
-  assert.equal(guideLine(t, 'guideWrong', '2026-11-02'), a, 'same day, same line');
+  assert.equal(guideLine(t, 'guideDone', '2026-11-02'), a, 'same day, same line');
   for (let i = 0; i < 10; i++) {
     const day = `2026-11-${String(i + 1).padStart(2, '0')}`;
-    const first = guideLine(t, 'guideWrong', day);
-    assert.notEqual(guideLine(t, 'guideWrong', day, first), first);
+    const first = guideLine(t, 'guideDone', day);
+    assert.notEqual(guideLine(t, 'guideDone', day, first), first);
   }
   const days = new Set(Array.from({ length: 12 }, (_, i) => guideLine(t, 'guideDone', `2026-12-${String(i + 1).padStart(2, '0')}`)));
   assert.ok(days.size > 1, 'rotates across days');
@@ -77,54 +77,16 @@ test('guide is not rendered when settings.guide is false', () => {
   assert.equal(el.tagName, 'IMG');
 });
 
-// ---- The guide in the quiz review and on the course home (task 20) ----
-const { renderQuiz } = await import('../src/ui/quiz.js');
+// ---- The guide on the course home (task 20) ----
 const { goalLeftText } = await import('../src/ui/flairui.js');
 const { defaultState } = await import('../src/core/storage.js');
 const tNl = translator('nl');
-const qs = [{ id: 'x#r0', q: 'q0', options: ['a', 'b', 'c', 'd'], answer: 'a', why: 'w' }, { id: 'x#r1', q: 'q1', options: ['a', 'b', 'c', 'd'], answer: 'a', why: 'w' }];
-const quizApp = (settings = {}) => ({ t: tNl, lang: 'nl', today: () => '2026-11-02', state: { ...defaultState(), settings: { ...defaultState().settings, ...settings } } });
-
-test('quiz review: all right shows Ken with no line; a miss shows him with one bubble, once per quiz', () => {
-  const box = document.createElement('div');
-  renderQuiz(quizApp(), { questions: qs, onDone() {} }, box);
-  box.querySelectorAll('.opt')[0].click();
-  box.querySelectorAll('.opt')[0].click();
-  const clean = box.querySelector('.quiz-review img.guide');
-  assert.ok(clean, 'all right: the wolf sits beside the heading');
-  assert.equal(box.querySelector('.quiz-review .bubble'), null, 'right answers need no praise');
-
-  const b2 = document.createElement('div');
-  renderQuiz(quizApp(), { questions: qs, onDone() {} }, b2);
-  b2.querySelectorAll('.opt')[1].click();
-  b2.querySelectorAll('.opt')[1].click();
-  assert.ok(b2.querySelector('.quiz-review img.guide'));
-  const say = b2.querySelectorAll('.quiz-review .bubble');
-  assert.equal(say.length, 1);
-  assert.equal(b2.querySelectorAll('.quiz-review img.guide').length, 1, 'one wolf with the bubble');
-  assert.ok(tNl('guideWrong').includes(say[0].textContent));
-  assert.equal(say[0].getAttribute('aria-live'), null, 'the review already says right and wrong');
-  b2.querySelector('.quiz-review .btn-primary').click(); // second pass: the two misses
-  b2.querySelectorAll('.opt')[1].click();
-  b2.querySelectorAll('.opt')[0].click();
-  assert.ok(b2.querySelector('.quiz-review img.guide'));
-  assert.equal(b2.querySelector('.quiz-review .bubble'), null, 'the line comes once per quiz');
-});
 
 test('goalLeft only after the first lesson of the day and while the goal is open', () => {
   const app = (xpDays) => ({ t: tNl, lang: 'nl', today: () => '2026-11-02', state: { ...defaultState(), xpDays } });
   assert.equal(goalLeftText(app({})), null, 'nothing done today yet');
   assert.equal(goalLeftText(app({ '2026-11-02': 18 })), 'Nog 12 XP tot je dagdoel.');
   assert.equal(goalLeftText(app({ '2026-11-02': 30 })), null, 'goal reached');
-});
-
-test('settings guide off: no guide anywhere, the done card keeps its mark', () => {
-  const box = document.createElement('div');
-  renderQuiz(quizApp({ guide: false }), { questions: qs, onDone() {} }, box);
-  box.querySelectorAll('.opt')[1].click();
-  box.querySelectorAll('.opt')[1].click();
-  assert.equal(box.querySelector('.guide'), null);
-  assert.equal(box.querySelector('.bubble'), null);
 });
 
 // ---- Andon visible (v17 Task 8): the greeting on the homes, the presenter on the module screen ----
@@ -139,33 +101,16 @@ const stOn = () => ({ ...defaultState(), ui: { andonIntro: true } }); // intro a
 const stNew = () => defaultState();
 const stOff = () => ({ ...defaultState(), settings: { ...defaultState().settings, guide: false } });
 
-test('guideGreeting: Ken at 72 px with one line from the day pool; null when the guide is off', () => {
-  const el = guideGreeting(appFor(stOn()), { subject: 'speak' });
+test('guideGreeting: the introduction, Ken small with one line; null after it was said or with the guide off', () => {
+  const el = guideGreeting(appFor(stNew()));
   assert.ok(el.classList.contains('guide-greeting'));
   const a = el.querySelector('.guide');
   assert.equal(a.tagName, 'IMG');
-  assert.ok(a.classList.contains('guide-72'));
-  assert.equal(a.getAttribute('src'), 'brand/ken/sit.webp');
-  const lines = el.querySelectorAll('.guide-say');
-  assert.equal(lines.length, 1, 'at most one line');
-  assert.ok(tNl('guideHome').includes(lines[0].textContent));
-  assert.equal(guideGreeting(appFor(stOff()), { subject: 'speak' }), null);
-  assert.equal(guideGreeting(appFor(stOff()), { subject: 'pm' }), null);
-});
-
-test('guideGreeting: the pool is calm, in both languages, and rotates with the day', () => {
-  for (const t of [tNl, tEn]) {
-    const pool = t('guideHome');
-    assert.ok(pool.length >= 3);
-    for (const line of [...pool, t('guideStep', 'X')]) {
-      assert.doesNotMatch(line, /!/, 'no exclamation marks');
-      assert.doesNotMatch(line, /hieronder|\bbelow\b|\bthe one\b|die onder/i, 'never points down the page: he names the step');
-    }
-  }
-  assert.equal(tNl('guideStep', 'Wie beslist, wie kan het stoppen'), 'Vandaag: één stap. Begin met Wie beslist, wie kan het stoppen.');
-  assert.equal(tEn('guideStep', 'Who decides'), 'Today: one step. Start with Who decides.');
-  const seen = new Set(Array.from({ length: 12 }, (_, i) => guideLine(tNl, 'guideHome', `2026-12-${String(i + 1).padStart(2, '0')}`)));
-  assert.ok(seen.size > 1);
+  assert.ok(a.classList.contains('guide-48'));
+  assert.equal(a.getAttribute('src'), 'brand/ken/walk.webp');
+  assert.equal(el.querySelectorAll('.guide-say').length, 1, 'at most one line');
+  assert.equal(guideGreeting(appFor(stOn())), null, 'not every day');
+  assert.equal(guideGreeting(appFor(stOff())), null);
 });
 
 test('introGuideModel: idle with a line until the intro is seen, then no line; no intro, no Ken', () => {
@@ -206,7 +151,7 @@ test('guideIntro: the heading goes beside him; guideIntroSeen drops the line in 
 });
 
 test('Ken is a picture plus one line: never a button or link, empty alt', () => {
-  for (const el of [guideGreeting(appFor(stOn()), { subject: 'speak' }), guideIntro(appFor(stOn()), withIntro)]) {
+  for (const el of [guideGreeting(appFor(stNew())), guideIntro(appFor(stOn()), withIntro)]) {
     assert.equal(el.querySelectorAll('button, a').length, 0);
     assert.equal(el.querySelector('.guide').getAttribute('alt'), '');
   }
@@ -225,6 +170,8 @@ const homeApp = (subject, state) => ({
   t: tNl, lang: 'nl', today: () => '2026-11-02', state, subject, content: promptsNl, session: null,
   setState(s) { this.state = s; }, go() {}, setSubject() {}, openModule: () => new Promise(() => {}), dueReviews: () => [],
 });
+// These tests are about the Ken card, which serves a module without micro lessons: here no module has them.
+for (const m of MODULES) delete m.parts;
 const renderHomeOf = (subject, state) => { const root = document.createElement('div'); renderHome(homeApp(subject, state), {}, root); return root; };
 const guideCount = (root) => ({
   andons: root.querySelectorAll('.guide').length,
@@ -232,17 +179,14 @@ const guideCount = (root) => ({
 });
 const halfDone = () => ({ ...stOn(), xpDays: { '2026-11-02': 18 } });
 
-test('start screen: Andon greets between the head and the one begin button; gone with the guide off', () => {
-  const main = renderHomeOf('start', stOn()).querySelector('main');
+test('start screen: Andon presents himself once, under the card and the subjects; gone with the guide off', () => {
+  const main = renderHomeOf('start', stNew()).querySelector('main');
   const kids = [...main.children];
   const g = kids.findIndex((e) => e.classList.contains('guide-greeting'));
-  assert.ok(g >= 0, 'a greeting on the start screen');
-  assert.equal(kids[g].getAttribute('data-subject'), 'start');
-  assert.ok(kids[g].querySelector('.guide-72'));
-  assert.ok(kids.findIndex((e) => e.classList.contains('start-head-wrap')) < g, 'under the head');
-  assert.ok(kids.findIndex((e) => e.classList.contains('begin-btn')) > g, 'above the begin button');
-  const off = renderHomeOf('start', stOff());
-  assert.equal(off.querySelector('.guide-greeting'), null);
+  assert.ok(g > kids.findIndex((e) => e.classList.contains('start-subjects')), 'small, under the subjects');
+  assert.ok(kids[g].querySelector('.guide-48'));
+  assert.equal(renderHomeOf('start', stOn()).querySelector('.guide'), null, 'a later day: no Ken line');
+  const off = renderHomeOf('start', { ...stNew(), settings: stOff().settings });
   assert.equal(off.querySelector('.guide'), null);
 });
 
@@ -252,8 +196,9 @@ test('every home shows at most one Andon and one guide line, also with the daily
       const c = guideCount(renderHomeOf(subject, st));
       // Speaking (unslop phase 4): Andon is there only with the goal line, and has no bubble.
       const quiet = subject === 'speak';
-      assert.equal(c.andons, quiet ? (Object.keys(st.xpDays).length ? 1 : 0) : 1, `${subject}: ${c.andons} Andons`);
-      assert.equal(c.lines, quiet ? 0 : 1, `${subject}: ${c.lines} guide lines`);
+      // Subject pages (24 Dec, design D): cards and a strip, no wolf; Speaking keeps the goal line beside him.
+      assert.equal(c.andons, quiet ? (Object.keys(st.xpDays).length ? 1 : 0) : 0, `${subject}: ${c.andons} Andons`);
+      assert.equal(c.lines, 0, `${subject}: ${c.lines} guide lines`);
     }
     const st = halfDone();
     const off = guideCount(renderHomeOf(subject, { ...st, settings: { ...st.settings, guide: false } }));
@@ -262,80 +207,48 @@ test('every home shows at most one Andon and one guide line, also with the daily
   }
 });
 
-// Look Task 6: on a course home Ken sits in the Continue card; on the start screen he still greets.
-const sayEl = (root) => root.querySelector('.guide-greeting .guide-say') || root.querySelector('.course-today .guide-say');
-const sayOf = (root) => sayEl(root).textContent;
-const isDayOrStep = (txt) => tNl('guideHome').includes(txt) || /^Vandaag: één stap\. Begin met /.test(txt) || txt === tNl('courseWhy_done');
+// The strip of a subject page (24 Dec): the reason and the next step in words, no wolf.
+const strip = (root) => root.querySelector('.course-today .today-go').textContent;
 
-test('every home with the goal half done: a separate small goal line (XP today / goal) under the bubble; the bubble is never the XP left', () => {
-  for (const subject of ['start', 'speak', 'pm', 'eng']) {
+test('every subject home with the goal half done: a separate small goal line, and the XP left is nowhere else', () => {
+  for (const subject of ['speak', 'pm', 'eng']) {
     const root = renderHomeOf(subject, halfDone());
-    const line = root.querySelector('.guide-greeting .goal-line') || root.querySelector('.goal-line');
-    if (subject === 'speak') {
-      // Speaking: only the goal line, small beside the tower; no bubble to compare with.
-      assert.ok(line, 'speak: goal line');
-      assert.equal(line.textContent, 'Nog 12 XP tot je dagdoel.');
-      assert.equal(root.querySelector('.guide-say'), null);
-      assert.equal(renderHomeOf(subject, stOn()).querySelector('.goal-line'), null);
-      continue;
-    }
+    const line = root.querySelector('.goal-line');
     assert.ok(line, `${subject}: goal line`);
-    // The clearer wording: what is left to do, not a second "x van y" beside the ring.
     assert.equal(line.textContent, 'Nog 12 XP tot je dagdoel.');
-    assert.equal(line.tagName, 'P');
-    assert.notEqual(line, sayEl(root), 'not Andon\'s sentence');
-    assert.doesNotMatch(sayOf(root), /XP/, `${subject}: the greeting no longer carries the XP left`);
-    assert.ok(subject === 'pm' || subject === 'eng' ? sayOf(root).length > 3 : isDayOrStep(sayOf(root)), `${subject}: ${sayOf(root)}`);
     assert.equal(renderHomeOf(subject, stOn()).querySelector('.goal-line'), null, 'nothing done yet: no goal line');
-    assert.equal(renderHomeOf(subject, { ...stOn(), xpDays: { '2026-11-02': 30 } }).querySelector('.goal-line'), null, 'goal reached: no goal line');
+    assert.equal(root.querySelector('.guide-say'), null);
+    assert.doesNotMatch(strip(root), /XP tot/);
+    if (subject !== 'speak') assert.equal(renderHomeOf(subject, { ...stOn(), xpDays: { '2026-11-02': 30 } }).querySelector('.goal-line'), null, 'goal reached: no goal line');
   }
+  // the start screen shows the goal as the ring only
+  assert.equal(renderHomeOf('start', halfDone()).querySelector('.goal-line'), null);
 });
 
-test('Andon names the step instead of pointing below (Projects and Engineering homes, the start screen)', () => {
+test('the strip names the step (Projects and Engineering)', () => {
   for (const subject of ['pm', 'eng']) {
     const root = renderHomeOf(subject, stOn());
-    // the Continue card's button names the step; Ken's bubble says why and never points below
-    assert.match(root.querySelector('.course-today .today-go').textContent, /Verder met \S/, subject);
-    assert.doesNotMatch(sayOf(root), /hieronder/);
+    assert.match(strip(root), /Volgende les · \S/, subject);
+    assert.doesNotMatch(strip(root), /hieronder/);
   }
-  assert.doesNotMatch(sayOf(renderHomeOf('start', stOn())), /hieronder|below/);
 });
 
-test('stepName: the topic of a lesson step, a due round by its count; nothing when done', () => {
+test('stepName: the topic of a lesson step; nothing without a module', () => {
   const lesson = { reason: 'lesson', moduleId: 'pm.plan', lessonId: MODULES.find((m) => m.id === 'pm.plan').lessons[0] };
   assert.ok(stepName(appFor(stOn()), lesson).length > 3);
-  assert.equal(stepName(appFor(stOn()), { reason: 'due', count: 7 }), '7 vragen om op te halen');
   assert.equal(stepName(appFor(stOn()), { reason: 'done' }), null);
   assert.equal(stepName(appFor(stOn()), null), null);
 });
 
-test('stepName mid-sentence: a kept question starts lower case after "Begin met" / "Start with"', () => {
-  const el = guideGreeting(appFor(stOn()), { subject: 'pm', pick: { reason: 'maintain', questionId: 'pm.plan.x#r0' } });
-  assert.equal(el.querySelector('.guide-say').textContent, 'Vandaag: één stap. Begin met één vraag om scherp te blijven.');
-  const en = guideGreeting(appFor(stOn(), tEn, 'en'), { subject: 'pm', pick: { reason: 'maintain', questionId: 'pm.plan.x#r0' } });
-  assert.equal(en.querySelector('.guide-say').textContent, 'Today: one step. Start with one question to keep it sharp.');
-});
-
-test('Andon\'s step name is final on first paint: no later swap to the lesson title (no reflow under the bubble)', async () => {
+test('the step name is final on first paint: the topic from the index, no module load', () => {
   const plan = MODULES.find((m) => m.id === 'pm.plan');
-  const lessonId = plan.topics[0].levels[0];
   let loads = 0;
-  const app = { ...appFor(stOn()), openModule: () => { loads += 1; return Promise.resolve({ lessons: [{ id: lessonId, title: 'Een heel andere, veel langere lestitel dan het onderwerp' }] }); } };
-  const el = guideGreeting(app, { subject: 'pm', pick: { reason: 'lesson', subject: 'pm', moduleId: 'pm.plan', lessonId } });
-  const first = el.querySelector('.guide-say').textContent;
-  await new Promise((r) => setTimeout(r, 0));
-  assert.equal(el.querySelector('.guide-say').textContent, first);
-  assert.equal(first, `Vandaag: één stap. Begin met ${plan.topics[0].title.nl}.`);
-  assert.equal(loads, 0, 'the greeting loads no module');
+  const app = { ...appFor(stOn()), openModule: () => { loads += 1; return new Promise(() => {}); } };
+  assert.equal(stepName(app, { moduleId: 'pm.plan', lessonId: plan.topics[0].levels[0] }), plan.topics[0].title.nl);
+  assert.equal(loads, 0);
 });
 
-test('everything done: Andon says so with the existing done wording, not a pointer', () => {
-  const el = guideGreeting(appFor(stOn()), { subject: 'pm', pick: { reason: 'done' } });
-  assert.equal(el.querySelector('.guide-say').textContent, tNl('courseWhy_done'));
-  assert.equal(el.getAttribute('data-line'), 'done');
-});
-
-test('everything done on the Projects home: the done sentence is said once (Andon), not again in the card under him', () => {
+test('everything done on the Projects home: the done sentence is said once, and nothing is left to tap', () => {
   const lessons = Object.fromEntries(MODULES.filter((m) => m.subject === 'pm').flatMap((m) => m.lessons)
     .map((id) => [id, { passed: 1, situation: { ts: 1 }, sayIt: 1 }]));
   // v18: with every lesson done the next step is a practice test, one a day; one done today leaves nothing.
@@ -345,8 +258,9 @@ test('everything done on the Projects home: the done sentence is said once (Ando
   const root = renderHomeOf('pm', st);
   assert.equal(root.querySelector('.course-today').getAttribute('data-reason'), 'done');
   assert.equal(count(root), 1);
-  assert.equal(root.querySelectorAll('.map-place.is-next').length, 0, 'the map marks nothing');
-  // with the guide off the card keeps the sentence
+  assert.equal(root.querySelector('.course-today button'), null);
+  assert.equal(root.querySelectorAll('.theme-row.is-next').length, 0, 'no module is marked');
+  // the guide makes no difference here
   assert.equal(count(renderHomeOf('pm', { ...st, settings: { ...st.settings, guide: false } })), 1);
 });
 
@@ -361,65 +275,37 @@ test('statusModel: what is due and whether the goal is done; pure', () => {
   assert.equal(statusModel({ due: 2, goalDone: true }).due, 2);
 });
 
-test('greeting: Ken with one bubble, the status as text for a screen reader, the picture has an empty alt', () => {
-  const el = guideGreeting(appFor(stOn()), { subject: 'start' });
-  assert.equal(el.getAttribute('data-status'), 'ok');
+test('introduction: one bubble, the picture has an empty alt, no name label', () => {
+  const el = guideGreeting(appFor(stNew()));
   assert.equal(el.querySelector('img.guide').getAttribute('alt'), '');
   assert.equal(el.querySelectorAll('.bubble').length, 1);
   assert.equal(el.querySelectorAll('.guide-name').length, 0, 'no name label under the picture');
-  assert.equal(el.querySelector('.sr').textContent, tNl('andonClear'));
-  assert.equal(guideGreeting(appFor(stOn(), tEn, 'en'), { subject: 'start' }).querySelector('.sr').textContent, tEn('andonClear'));
-  const waiting = guideGreeting(appFor(dueState()), { subject: 'eng' });
-  assert.equal(waiting.getAttribute('data-status'), 'due');
-  assert.equal(waiting.querySelector('.sr').textContent, tNl('andonDue', 1));
-  assert.equal(guideGreeting(appFor(dueState()), { subject: 'pm' }).getAttribute('data-status'), 'ok', 'a course home counts its own queue');
-  assert.equal(guideGreeting(appFor(dueState()), { subject: 'start' }).getAttribute('data-status'), 'due', 'the start screen counts all');
-  assert.equal(guideGreeting(appFor({ ...stOn(), xpDays: { '2026-11-02': 30 } }), { subject: 'pm' }).querySelector('.sr').textContent, tNl('andonGoal'));
-});
-
-test('greeting: with questions waiting and no step to name, the bubble says how many', () => {
-  const el = guideGreeting(appFor(dueState()), { subject: 'start' });
-  assert.equal(el.getAttribute('data-line'), 'day');
-  assert.equal(el.querySelector('.bubble').textContent, tNl('andonDue', 1));
 });
 
 test('introduction: once per device, Ken walks in with kenIntro, marked at once (device-only ui flag)', () => {
   const app = appFor(stNew());
   let saved = null;
   app.setState = (s) => { saved = s; app.state = s; };
-  const first = guideGreeting(app, { subject: 'start' });
+  const first = guideGreeting(app);
   assert.equal(first.getAttribute('data-line'), 'intro');
   assert.equal(first.querySelector('.guide-say').textContent, tNl('kenIntro'));
   assert.equal(first.querySelector('.guide').getAttribute('src'), 'brand/ken/walk.webp');
   assert.equal(saved.ui.andonIntro, true);
-  // A redraw of a home in the same visit (sync after boot, subject switch)
-  // keeps the introduction and marks nothing more.
+  // A redraw of home in the same visit (sync after boot) keeps the introduction and marks nothing more.
   let writes = 0;
   app.setState = (s) => { writes += 1; app.state = s; };
-  const again = guideGreeting(app, { subject: 'start', goal: true });
-  assert.equal(again.getAttribute('data-line'), 'intro', 'a redraw does not swallow the introduction');
-  assert.equal(again.querySelector('.guide-say').textContent, tNl('kenIntro'));
+  assert.equal(guideGreeting(app).querySelector('.guide-say').textContent, tNl('kenIntro'), 'a redraw does not swallow it');
   assert.equal(writes, 0, 'marked only once');
-  // Switching subject is a navigation of his own: the next home has its day line.
-  assert.notEqual(guideGreeting(app, { subject: 'eng' }).getAttribute('data-line'), 'intro', 'a subject switch ends it');
-  assert.notEqual(guideGreeting(app, { subject: 'start' }).getAttribute('data-line'), 'intro', 'and it does not come back');
-  // Leaving the homes ends it too.
-  const app2 = appFor(stNew());
-  app2.setState = (s) => { app2.state = s; };
-  guideGreeting(app2, { subject: 'pm' });
-  leaveAndonIntro(app2);
-  assert.notEqual(guideGreeting(app2, { subject: 'pm' }).getAttribute('data-line'), 'intro', 'after leaving home');
-  const second = guideGreeting(app, { subject: 'start' });
-  assert.notEqual(second.getAttribute('data-line'), 'intro');
-  assert.equal(second.querySelector('.guide').getAttribute('src'), 'brand/ken/sit.webp');
-  assert.ok(tNl('guideHome').includes(second.querySelector('.guide-say').textContent));
+  // Leaving the homes ends it.
+  leaveAndonIntro(app);
+  assert.equal(guideGreeting(app), null, 'after leaving home');
   // A fresh visit (new app session) with the flag stored: no introduction.
-  assert.notEqual(guideGreeting(appFor(app.state), { subject: 'start' }).getAttribute('data-line'), 'intro');
-  assert.equal(guideGreeting(appFor(stNew(), tEn, 'en'), { subject: 'start' }).querySelector('.guide-say').textContent, tEn('kenIntro'));
+  assert.equal(guideGreeting(appFor(app.state)), null);
+  assert.equal(guideGreeting(appFor(stNew(), tEn, 'en')).querySelector('.guide-say').textContent, tEn('kenIntro'));
   const off = appFor(stOff());
   let touched = false;
   off.setState = () => { touched = true; };
-  assert.equal(guideGreeting(off, { subject: 'start' }), null);
+  assert.equal(guideGreeting(off), null);
   assert.equal(touched, false, 'guide off: nothing is marked');
   assert.equal(andonIntroSeen(stNew()), false);
   const m = markAndonIntroSeen(stNew());
@@ -427,11 +313,21 @@ test('introduction: once per device, Ken walks in with kenIntro, marked at once 
   assert.equal(markAndonIntroSeen(m), m);
 });
 
-test('introduction: one Andon and one line on a first start, on the start screen and the course homes; the speaking home never introduces him', () => {
-  for (const subject of ['start', 'pm', 'eng']) {
-    assert.deepEqual(guideCount(renderHomeOf(subject, stNew())), { andons: 1, lines: 1 }, subject);
-  }
-  assert.deepEqual(guideCount(renderHomeOf('speak', stNew())), { andons: 0, lines: 0 }, 'speak');
+test('introduction: a visit to a subject ends it', () => {
+  const root = () => document.createElement('div');
+  const app = { ...appFor(stNew()), content: promptsNl, subject: 'start', setState(s) { this.state = s; }, go() {}, setSubject() {}, openModule: () => new Promise(() => {}), dueReviews: () => [] };
+  renderHome(app, {}, root());
+  app.subject = 'pm';
+  renderHome(app, {}, root());
+  app.subject = 'start';
+  const back = root();
+  renderHome(app, {}, back);
+  assert.equal(back.querySelector('.guide'), null);
+});
+
+test('introduction: one Andon and one line on a first start, on the start screen; the subject pages never introduce him', () => {
+  assert.deepEqual(guideCount(renderHomeOf('start', stNew())), { andons: 1, lines: 1 }, 'start');
+  for (const subject of ['speak', 'pm', 'eng']) assert.deepEqual(guideCount(renderHomeOf(subject, stNew())), { andons: 0, lines: 0 }, subject);
 });
 
 test('storage keeps ui.andonIntro only as true; css has the wolf, the bubble and its tail', async () => {
@@ -458,7 +354,7 @@ test('Ken is introduced as the guide and the name is not explained; Andon is not
     assert.match(intro, /Ken/, who);
     assert.doesNotMatch(intro, /!/);
     assert.doesNotMatch(intro, /ken is|betekent|means|beyond my ken/i, `${who}: the meaning waits for the medal`);
-    for (const key of ['guideShow', 'guideHelp', 'guideWrong', 'kenIntro', 'andonDue', 'andonClear', 'andonGoal', 'guideStatusOk', 'guideStatusDue']) {
+    for (const key of ['guideShow', 'guideHelp', 'guideDone', 'kenIntro', 'andonDue', 'andonClear', 'andonGoal', 'guideStatusOk', 'guideStatusDue']) {
       const v = [].concat(t(key, 3)).join(' ');
       assert.doesNotMatch(v, /andon/i, `${who} ${key}`);
     }

@@ -8,6 +8,8 @@ import { STRINGS } from '../src/i18n.js';
 import { defaultState } from '../src/core/storage.js';
 
 installFakeDom();
+// Reduced motion: the card of the part turns at once (ui/voicepart.js).
+window.matchMedia = (q) => ({ matches: /reduce/.test(q) });
 
 const SR = 16000;
 // 5 s: 200 Hz tone bursts of 1.2 s with 0.4 s silence between, plenty of voiced sound.
@@ -148,5 +150,18 @@ test('a take the phone cannot decode: the decoder is closed and the part falls b
   assert.equal(env.ctxOpen, 0);
   assert.ok(btn(vp.el, t('voiceSaidIt')), 'the fallback button shows');
   assert.equal(env.tracksStopped, env.tracks);
+  vp.cleanup();
+});
+
+test('on the deck a swipe cannot end a running take: the box is marked no-swipe while it records, only then', async () => {
+  reset();
+  const vp = voicePart(mkApp(), { lessonId: 'speak.voice.pause', part: part() });
+  assert.equal(vp.el.getAttribute('data-no-swipe'), null);
+  btn(vp.el, t('voiceRecord')).click();
+  await wait(5);
+  assert.equal(vp.el.getAttribute('data-no-swipe'), '');
+  btn(vp.el, t('voiceStop')).click();
+  await wait(60);
+  assert.equal(vp.el.getAttribute('data-no-swipe'), null);
   vp.cleanup();
 });

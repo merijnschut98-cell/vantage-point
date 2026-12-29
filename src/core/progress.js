@@ -96,6 +96,8 @@ export function reconcileStreak(state, today) {
   const { lastDay } = state.streak;
   const freezes = state.freezes || 0;
   const none = { state, usedFreeze: false, broke: false };
+  // A round he spoke is not counted yet (core/round.js): the streak waits for it, or a freeze would go to a day he practised.
+  if (state.ui && state.ui.pendingRound) return none;
   if (!lastDay || state.streak.count === 0) return none;
   const missed = daysBetween(lastDay, today) - 1;
   if (missed <= 0) return none;

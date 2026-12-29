@@ -5,7 +5,7 @@
 // A question may carry `lintOk: 'reason'` to be skipped (testgen strips that field from generated items).
 // Pure.
 
-export const RULES = ['absolute', 'length', 'offtopic', 'duplicate', 'echo', 'definition', 'shortstem', 'nobody'];
+export const RULES = ['absolute', 'length', 'offtopic', 'duplicate', 'echo', 'definition', 'shortstem', 'nobody', 'byplace'];
 
 const ABSOLUTE = {
   nl: ['altijd', 'nooit', 'alle', 'alles', 'alleen', 'precies', 'elke', 'elk', 'steeds', 'uitsluitend', 'enkel', 'verdere', 'geen enkele'],
@@ -21,6 +21,40 @@ const NOBODY = {
   nl: /^((er is )?geen verschil|negeer|negeren|(niets|niks) doen|doe (niets|niks)|aantal (slides|pagina)|hoeveel (slides|pagina))/i,
   en: /^((there is )?no difference|ignore|ignoring|do nothing|number of (slides|pages)|how many (slides|pages))/i,
 };
+// An explanation or hint that names an option by its place ("the first answer", "option B"): the place is not
+// the same every time an option list is shown. Name the option by what it says. Three forms count:
+// 1. "the", an ordinal and "answer" or "option", with at most two of the words in FILL between them ("the last two
+//    options"). Without "the" it is an idiom ("a second option", "as a last option") or somebody's own answer ("his
+//    first answer"); with "of", "that" or "from" after it, it is an answer or option from the story.
+// 2. a letter or a number after "answer" or "option" ("answer C", "option 2").
+// 3. not seen: an ordinal alone ("the third blames"). That is far more often a step, a number or a sentence, so
+//    a reviewer has to catch it.
+// What the question itself calls that ("the second option in the paper", "option B" of a standard) is its own name: see placeNamed.
+const ORD = { nl: 'eerste|tweede|derde|vierde|vijfde|zesde|zevende|achtste|laatste|voorlaatste|middelste|bovenste|onderste|[1-8]e', en: 'first|second|third|fourth|fifth|sixth|seventh|eighth|last|middle|top|bottom|1st|2nd|3rd|[4-8]th' };
+const FILL = { nl: 'twee|drie|vier|andere|juiste|goede|foute|verkeerde', en: 'two|three|four|other|right|correct|wrong' };
+const PLACE = {
+  nl: new RegExp(`\\b(?:de|het)\\s+(?:${ORD.nl})(?:(?:\\s*,\\s*|\\s+(?:en|of)\\s+)(?:(?:de|het)\\s+)?(?:${ORD.nl}))*(?:\\s+(?:${FILL.nl})){0,2}\\s+(?:antwoord(?:en)?|opties?)\\b(?!\\s+(?:die|dat|waar)\\b|\\s+(?:van|uit)\\b(?!\\s+(?:de|het)\\s+(?:lijst|rij|vier|vijf|zes)\\b))`, 'i'),
+  en: new RegExp(`\\bthe\\s+(?:${ORD.en})(?:(?:\\s*,\\s*|\\s+(?:and|or)\\s+)(?:the\\s+)?(?:${ORD.en}))*(?:\\s+(?:${FILL.en})){0,2}\\s+(?:answers?|options?)\\b(?!\\s+(?:that|which|you|they|he|she)\\b|\\s+(?:of|from)\\b(?!\\s+(?:the|these)\\s+(?:list|row|four|five|six)\\b))`, 'i'),
+};
+// the letter is a capital; a number is one digit with no decimals, unit or per cent sign after it
+const UNIT = '[.,]?\\d|\\s*(?:%|(?:procent|per|weken|week|dagen|dag|uur|uren|minuten|maanden|maand|jaar|keer|stuks|punten|mensen|weeks|days?|hours?|minutes|months?|years?|times|pieces|points|people|met(?:er|re)s?|[mck]?m|kg|k?W)\\b)';
+const LABEL = {
+  nl: new RegExp(`\\b(?:[Aa]ntwoord|[Oo]ptie)\\s+(?:[A-H]|[1-8](?!${UNIT}))(?![\\p{L}\\d])`, 'u'),
+  en: new RegExp(`\\b(?:[Aa]nswer|[Oo]ption)\\s+(?:[A-H]|[1-8](?!${UNIT}))(?![\\p{L}\\d])`, 'u'),
+};
+function placeNamed(qn, lang) {
+  const own = [qn.q, qn.text, ...[qn.options, qn.choices, qn.items].flatMap((x) => (Array.isArray(x) ? x : [])), ...(Array.isArray(qn.pairs) ? qn.pairs.flat() : [])].map(String).join(' \n ').toLowerCase();
+  for (const re of [PLACE[lang], LABEL[lang]]) {
+    for (const x of [qn.why, qn.hint]) {
+      const m = re.exec(String(x || '').slice(0, 4000)); // an explanation is short; a runaway one costs no time
+      if (!m || own.includes(m[0].toLowerCase())) continue;
+      const digit = /\s([1-8])$/.exec(m[0]);
+      if (digit && own.split(' \n ').some((o) => o.trim().startsWith(digit[1]))) continue; // "the answer 6": the value itself
+      return m[0];
+    }
+  }
+  return null;
+}
 // "Wat is de eerste stap" is a decision question, not a definition question.
 const DECISION_STEM = /^(wat\s+is\s+(de|het|je|uw)\s+(eerste|beste|juiste|volgende|slimste|verstandigste|belangrijkste|grootste|eerste)\b|what\s+is\s+the\s+(first|best|right|next|smartest|most|biggest|main)\b)/i;
 const NEGATION = /\b(niet|geen|nooit|not|no|never|without|zonder)\b/g;
@@ -42,30 +76,107 @@ export function hasAbsolute(text, lang = 'nl') {
 
 const finding = (rule, detail) => ({ rule, detail });
 
-// qn: a multiple-choice question. ctx: { lang, tier, kind: 'pre'|'recall', topicText }
+const textLen = (o) => String(o).length;
+
+// What a kind offers to pick from, and which of it is right. mc and best have one `answer` (the runner-up
+// `close` of best is a wrong option: picking it is not right); all has `answers`; a gap with a word bank
+// takes the accepted words. A typed gap, order, match and num have nothing to pick a right one from.
+function choiceSet(qn) {
+  const isGap = qn.kind === 'gap';
+  const options = isGap ? qn.choices : qn.options;
+  if (!Array.isArray(options)) return null;
+  const right = isGap ? qn.accept : Array.isArray(qn.answers) ? qn.answers : [qn.answer];
+  const set = new Set(Array.isArray(right) ? right : []);
+  return { options, keys: options.filter((o) => set.has(o)), wrong: options.filter((o) => !set.has(o)) };
+}
+
+// order and match are all right answers: the only thing a list of them can do wrong is say one thing twice,
+// which leaves two places for it. Only the same text counts: steps and pairs are often opposites one short word
+// apart ("before" and "after", "goes up" and "goes down"), which the word comparison of the options drops.
+const sameText = (list) => {
+  // not tokens: "+20 °C" and "−20 °C" differ; spacing and a full stop at the end do not make another text
+  const key = (o) => String(o).trim().replace(/\s+/g, ' ').replace(/[.;]$/, '').toLowerCase();
+  const twice = list.find((o, i) => list.findIndex((p) => key(p) === key(o)) < i);
+  return twice === undefined ? null : finding('duplicate', `"${twice}" twice`);
+};
+function listsOf(qn) {
+  if (Array.isArray(qn.items)) return [qn.items];
+  if (Array.isArray(qn.pairs)) { const pairs = qn.pairs.filter(Array.isArray); return [pairs.map((p) => p[0]), pairs.map((p) => p[1])]; }
+  return [];
+}
+
+// 4. duplicate or near-duplicate options
+function duplicateIn(list) {
+  for (let i = 0; i < list.length; i++) {
+    for (let j = i + 1; j < list.length; j++) {
+      // same words in the same order and the same numbers; reorderings and number variants are legitimate distractors
+      const oa = content(list[i], 3).map(stem);
+      const ob = content(list[j], 3).map(stem);
+      const a = new Set(oa);
+      const b = new Set(ob);
+      const shared = [...a].filter((w) => b.has(w)).length;
+      const union = new Set([...a, ...b]).size;
+      const digits = (o) => [...(String(o).match(/\d+(?:[.,]\d+)?/g) || []), ...(String(o).toLowerCase().match(/\b(één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|twintig|honderd|duizend|half|one|two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|thousand)\b/g) || [])].join(',');
+      const negs = (o) => (norm(o).match(NEGATION) || []).length;
+      // "vóór" and "na" are too short or too common to be content words, yet they turn an option round
+      const moment = (o) => (String(o).normalize('NFC').toLowerCase().match(/(?<!\p{L})(vóór|na|before|after)(?!\p{L})/gu) || []).join();
+      const sameOrder = oa.filter((w) => b.has(w)).join() === ob.filter((w) => a.has(w)).join();
+      if (union >= 3 && shared / union >= 0.8 && sameOrder && digits(list[i]) === digits(list[j]) && negs(list[i]) === negs(list[j]) && moment(list[i]) === moment(list[j])) return finding('duplicate', `"${list[i]}" ~ "${list[j]}"`);
+    }
+  }
+  return null;
+}
+
+// 2. one option far longer or shorter than the rest, or (several right answers) the right set as a whole
+function lengthFinding({ options, keys, wrong }) {
+  const sorted = options.map(textLen).sort((a, b) => b - a);
+  const [first, second] = sorted;
+  const [next, last] = sorted.slice(-2);
+  if (first >= 30 && first > 1.8 * second) return finding('length', `longest option is ${(first / second).toFixed(1)}x the next`);
+  if (sorted.length > 2 && last * 2.5 < next && next >= 20) return finding('length', `shortest option is ${(next / Math.max(1, last)).toFixed(1)}x shorter than the next`);
+  if (keys.length < 2 || !wrong.length) return null;
+  const k = keys.map(textLen);
+  const w = wrong.map(textLen);
+  if (Math.min(...k) >= 30 && Math.min(...k) > 1.8 * Math.max(...w)) return finding('length', `every right option is over 1.8x longer than every wrong one`);
+  if (Math.min(...w) >= 20 && Math.max(...k) * 2.5 < Math.min(...w)) return finding('length', `every right option is over 2.5x shorter than every wrong one`);
+  return null;
+}
+
+// qn: a question of any kind. ctx: { lang, tier, kind: 'pre'|'recall', topicText }
 export function lintQuestion(qn, ctx = {}) {
   const lang = ctx.lang === 'en' ? 'en' : 'nl';
   const out = [];
-  if (!qn || !Array.isArray(qn.options) || 'lintOk' in qn) return out;
-  const opts = qn.options;
-  const wrong = opts.filter((o) => o !== qn.answer);
-  const key = qn.answer;
+  if (!qn) return out;
+  const set = choiceSet(qn);
+  // 9. an option named by its place. Before lintOk: a reason given for another rule does not cover this one.
+  if (set || listsOf(qn).length) {
+    const by = placeNamed(qn, lang);
+    if (by) out.push(finding('byplace', `an option named by its place: "${by}"`));
+  }
+  if ('lintOk' in qn) return out;
+  if (!set) {
+    for (const list of listsOf(qn)) {
+      const dup = sameText(list);
+      if (dup) { out.push(dup); break; }
+    }
+    return out;
+  }
+  const { options: opts, keys, wrong } = set;
+  const stemText = qn.text ? `${qn.q} ${qn.text}` : qn.q;
 
   // 1. absolute words in the distractors only
-  if (!hasAbsolute(key, lang) && wrong.some((o) => hasAbsolute(o, lang))) {
+  if (!keys.some((k) => hasAbsolute(k, lang)) && wrong.some((o) => hasAbsolute(o, lang))) {
     const n = wrong.filter((o) => hasAbsolute(o, lang)).length;
-    out.push(finding('absolute', `${n} wrong option(s) carry an absolute word, the key does not`));
+    out.push(finding('absolute', `${n} wrong option(s) carry an absolute word, no right one does`));
   }
 
-  // 2. one option far longer or shorter than the rest
-  const len = opts.map((o) => String(o).length);
-  const sorted = [...len].sort((a, b) => b - a);
-  if (sorted[0] >= 30 && sorted[0] > 1.8 * sorted[1]) out.push(finding('length', `longest option is ${(sorted[0] / sorted[1]).toFixed(1)}x the next`));
-  else if (sorted[3] * 2.5 < sorted[2] && sorted[2] >= 20) out.push(finding('length', `shortest option is ${(sorted[2] / Math.max(1, sorted[3])).toFixed(1)}x shorter than the next`));
+  const long = lengthFinding(set);
+  if (long) out.push(long);
 
   // 3. an option with no content word that occurs in the lesson topic (likely off-topic)
-  if (ctx.topicText) {
-    const topic = stems(`${ctx.topicText} ${qn.q}`, 3);
+  // not for a word bank: its other words are picked to be wrong words, not ideas from the lesson
+  if (ctx.topicText && qn.kind !== 'gap') {
+    const topic = stems(`${ctx.topicText} ${stemText}`, 3);
     const off = wrong.filter((o) => {
       const cw = content(o, 4);
       return cw.length >= 2 && !cw.some((w) => topic.has(stem(w)));
@@ -73,35 +184,22 @@ export function lintQuestion(qn, ctx = {}) {
     if (off.length) out.push(finding('offtopic', `shares no content word with the topic: "${off[0]}"`));
   }
 
-  // 4. duplicate or near-duplicate options
-  dup: for (let i = 0; i < opts.length; i++) {
-    for (let j = i + 1; j < opts.length; j++) {
-      // same words in the same order and the same numbers; reorderings and number variants are legitimate distractors
-      const oa = content(opts[i], 3).map(stem);
-      const ob = content(opts[j], 3).map(stem);
-      const a = new Set(oa);
-      const b = new Set(ob);
-      const shared = [...a].filter((w) => b.has(w)).length;
-      const union = new Set([...a, ...b]).size;
-      const digits = (o) => [...(String(o).match(/\d+(?:[.,]\d+)?/g) || []), ...(String(o).toLowerCase().match(/\b(één|twee|drie|vier|vijf|zes|zeven|acht|negen|tien|elf|twaalf|twintig|honderd|duizend|half|one|two|three|four|five|six|seven|eight|nine|ten|twenty|hundred|thousand)\b/g) || [])].join(',');
-      const negs = (o) => (norm(o).match(NEGATION) || []).length;
-      const sameOrder = oa.filter((w) => b.has(w)).join() === ob.filter((w) => a.has(w)).join();
-      if (union >= 3 && shared / union >= 0.8 && sameOrder && digits(opts[i]) === digits(opts[j]) && negs(opts[i]) === negs(opts[j])) { out.push(finding('duplicate', `"${opts[i]}" ~ "${opts[j]}"`)); break dup; }
-    }
-  }
+  const dup = duplicateIn(opts);
+  if (dup) out.push(dup);
 
-  // 5. the key repeats distinctive words of the question, the distractors do not
-  const sq = stems(qn.q, 5);
+  // 5. the right options repeat distinctive words of the question, no wrong one does. With several right
+  // answers it takes all of them: then, and only then, "tick what repeats the question" gives the answer.
+  const sq = stems(stemText, 5);
   const overlap = (o) => [...stems(o, 5)].filter((w) => sq.has(w)).length;
-  const longHit = [...stems(key, 5)].some((w) => sq.has(w) && w.length >= 7);
-  if (sq.size && (overlap(key) >= 2 || longHit) && wrong.every((o) => overlap(o) === 0)) out.push(finding('echo', 'only the key repeats words of the question'));
+  const echoes = (o) => overlap(o) >= 2 || [...stems(o, 5)].some((w) => sq.has(w) && w.length >= 7);
+  if (sq.size && keys.length && keys.every(echoes) && wrong.every((o) => overlap(o) === 0)) out.push(finding('echo', keys.length > 1 ? 'only the right options repeat words of the question' : 'only the key repeats words of the question'));
 
   // 6. an option nobody would say
   const nb = wrong.find((o) => NOBODY[lang].test(String(o).trim()));
   if (nb !== undefined) out.push(finding('nobody', `"${nb}"`));
 
   // 7 and 8: level 3-4 recall questions
-  if (ctx.kind === 'recall' && ctx.tier >= 3) {
+  if (ctx.kind === 'recall' && ctx.tier >= 3 && qn.kind !== 'gap') {
     if (DEFINITION[lang].test(String(qn.q).trim()) && !DECISION_STEM.test(String(qn.q).trim())) out.push(finding('definition', 'definition-style question at level 3-4'));
     if (wordCount(qn.q) <= 10) out.push(finding('shortstem', `question text of ${wordCount(qn.q)} words at level 3-4`));
   }
