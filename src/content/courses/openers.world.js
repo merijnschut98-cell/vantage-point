@@ -239,4 +239,60 @@ export default {
       en: 'Weighing war news is what you do at Expert. You learn three kinds of death count, words a court has to establish and the dispute about cause and ending. Afterwards you know what to ask first about a number.',
     },
   },
+  'world.history/accel': {
+    2: {
+      nl: 'Op Werkkennis kijk je waarom machines op de ene plek loonden en op de andere niet, en wat dat met werk deed. Daarna kun je zeggen hoe lang het duurde voor werkenden het merkten.',
+      en: 'At Working knowledge you look at why machines paid in one place and not in another, and what that did to work. Afterwards you can say how long it took before workers noticed.',
+    },
+    3: {
+      nl: 'Met Gevorderd leg je vier verklaringen voor de voorsprong van Europa naast elkaar. Bij elke uitleg leer je een vraag die laat zien wat ze niet verklaart.',
+      en: 'With Advanced you put four explanations of Europe’s head start side by side. For each you learn a question that shows what it does not explain.',
+    },
+    4: {
+      nl: 'Bij Expert kijk je hoe we oude cijfers kennen, hoe je uitstoot op drie manieren telt en wat de cijfers zeggen over het tempo van nieuwe energie. Daarna kun je bij een stellige zin vragen wat er precies is geteld.',
+      en: 'With Expert you look at how old figures are known, how emissions can be counted in three ways and what the figures say about the pace of new energy. Afterwards you can ask what exactly was counted when someone sounds sure.',
+    },
+  },
+  'world.history/empire': {
+    2: {
+      nl: 'Op Werkkennis kijk je wat Nederland aan zijn koloniën verdiende, wie in 1863 geld kreeg en hoe Indonesië vrij werd. Daarna kun je zeggen waarom sommige mensen 1873 aanhouden.',
+      en: 'At Working knowledge you look at what the Netherlands earned from its colonies, who got money in 1863 and how Indonesia became free. Afterwards you can say why some people hold to 1873.',
+    },
+    3: {
+      nl: 'Met Gevorderd kijk je naar het onderzoek en de excuses van de laatste jaren en naar een cijfer dat vaak aan tafel valt. Daarna kun je zeggen waarvan dat cijfer is en waarover nog debat is.',
+      en: 'With Advanced you look at the research and apologies of recent years and at a figure that often comes up at the table. Afterwards you can say what that figure is of and what is still debated.',
+    },
+    4: {
+      nl: 'Bij Expert test je verklaringen in één zin over wat rijken achterlieten. Je leest verslagen die niet hetzelfde tellen en kijkt wie ze opschreef.',
+      en: 'With Expert you test one-sentence explanations of what empires left behind. You read accounts that do not count the same thing and look at who wrote them.',
+    },
+  },
+  'world.history/wars': {
+    2: {
+      nl: 'Op Werkkennis kijk je hoe de eerste Duitse democratie binnen veertien jaar in een dictatuur veranderde. Daarna kun je zeggen welke druk er was en welke keuzes nog open lagen.',
+      en: 'At Working knowledge you look at how the first German democracy turned into a dictatorship within fourteen years. Afterwards you can say which pressures there were and which choices were still open.',
+    },
+    3: {
+      nl: 'Met Gevorderd zie je waarover historici nog twisten, zoals wie 1914 veroorzaakte en waarom zo veel Joden uit Nederland de vervolging niet overleefden. Bij elke uitleg leer je wat vaststaat en wie iets beweert.',
+      en: 'With Advanced you see what historians still argue about, such as who caused 1914 and why so many Jews from the Netherlands did not survive the persecution. For each explanation you learn what is settled and who claims what.',
+    },
+    4: {
+      nl: 'Bij Expert test je een vergelijking met de jaren dertig en zie je hoe we het aantal slachtoffers kennen. Daarna kun je zeggen waar twisten ophoudt en ontkennen begint.',
+      en: 'With Expert you test a comparison with the thirties and see how we know the number of victims. Afterwards you can say where arguing ends and denial begins.',
+    },
+  },
+  'world.history/coldwar': {
+    2: {
+      nl: 'Op Werkkennis kijk je waarom Amerika en de Sovjet-Unie elkaar niet rechtstreeks aanvielen en toch in andere landen vochten. Daarna kun je bij het woord “proxy-oorlog” vragen wie er vocht en waarom.',
+      en: 'At Working knowledge you look at why America and the Soviet Union did not attack each other directly and yet fought in other countries. Afterwards you can ask, at the words “proxy war”, who was fighting and why.',
+    },
+    3: {
+      nl: 'Met Gevorderd leg je naast elkaar wat in 1990 gezegd is, wat getekend is en hoe vier lezers dat uitleggen, en wat er in Srebrenica gebeurde. Daarna kun je bij een stellige zin vragen om welk stuk het gaat.',
+      en: 'With Advanced you lay side by side what was said in 1990, what was signed and how four readers explain it, and what happened at Srebrenica. Afterwards you can ask, at a firm statement, which paper it rests on.',
+    },
+    4: {
+      nl: 'Bij Expert weeg je vier antwoorden op de vraag wie de Koude Oorlog beëindigde en toets je de vergelijking met vandaag. Daarna kun je zeggen wat past en wat niet.',
+      en: 'With Expert you weigh four answers to who ended the Cold War and test the comparison with today. Afterwards you can say what fits and what does not.',
+    },
+  },
 };
