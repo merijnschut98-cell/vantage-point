@@ -354,7 +354,7 @@ export default {
           why: 'If you write down 34 yourself where 40 was planned, you wonder what caused it. You can still do something about it that hour, or ask for help. A screen fills itself in, and then sometimes nobody looks for a whole shift. The machine does usually count more accurately.',
         },
         {
-          q: 'A missed hour on the team board has the note “within normal variation”. The red weekly complaints figure says “it was a busy week”. That figure is not unusual, is not over the agreed action line and is good enough. What do you tell the team?',
+          q: 'On a team board, an hour you missed this morning has the note “normal variation”. The red weekly complaints figure has the note “busy week”. That figure is not unusual, stays under the action line and the level is good enough. What do you tell the team?',
           options: [
             '“Well done, because both misses have a note next to them.”',
             '“Put an action with an owner next to the weekly figure too.”',
@@ -403,7 +403,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'A packing team writes a note next to every red box, a target that was missed. No number crossed the line where action is required. A signal is an outlier or pattern that chance does not explain. Which notes will do? Choose all that are right.',
+          q: 'A packing team writes a note next to every red box, where a target was missed. No number is over the action line. A signal is an outlier or pattern that chance does not explain. Which notes will do? Choose all that are right.',
           options: [
             'Hour 9–10 red: “out of tape, Sam gets new rolls at 10:00”',
             'Tuesday: “we should pay more attention next time”',

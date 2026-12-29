@@ -136,7 +136,7 @@ export default {
           why: 'Afwijking van het plan is werkelijk min plan: 52 en 60 verschillen 8. Vorig jaar is een andere vergelijking en die zeg je apart.',
         },
         {
-          q: 'In jullie rapporten is een staaf gevuld voor werkelijk, omlijnd voor plan, vaag voor vorig jaar en gearceerd voor de verwachting. Pagina 1 tekent werkelijk gevuld en plan omlijnd. Pagina 2 werkelijk gevuld en verwachting gearceerd. Pagina 3 plan omlijnd en verwachting gevuld. Welke pagina moet de maker aanpassen?',
+          q: 'In jullie rapporten is werkelijk een gevulde staaf, plan een omlijnde en de verwachting een gearceerde. Pagina 1 toont werkelijk gevuld en plan omlijnd, pagina 2 werkelijk gevuld en verwachting gearceerd, pagina 3 plan omlijnd en verwachting gevuld. Welke pagina moet de maker aanpassen?',
           options: [
             'Pagina 1, want daar ontbreekt de verwachting',
             'Pagina 2, want daar ontbreekt het plan',
@@ -721,7 +721,7 @@ export default {
           why: 'Een uitzondering is mogelijk, maar vraagt iemand die mag besluiten, een reden en een datum. Zelf goedkeuren of stil invoeren maakt de regel waardeloos.',
         },
         {
-          q: 'Jullie overwegen de rapporten van een afdeling over te zetten op vaste vormen voor plan en werkelijk. Het afdelingshoofd vraagt: “Wat kun je me beloven als we dat doen?” Wat zeg je?',
+          q: 'Jullie overwegen de rapporten van een afdeling in een nieuwe, vaste stijl te gaan tekenen. Het afdelingshoofd vraagt: “Wat kun je me beloven als we dat doen?” Wat zeg je?',
           options: [
             '“Dat uw mensen in ongeveer de helft van de tijd beslissen.”',
             '“Dat er minder fouten worden gemaakt bij het lezen van de cijfers.”',

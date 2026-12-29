@@ -75,7 +75,7 @@ export default {
           why: 'Bij dit scherm is er een lezer, een moment en iets wat hij daarna doet. De andere drie tonen gegevens zonder dat duidelijk is wie er iets mee beslist.',
         },
         {
-          q: 'Voor een nieuw scherm noteer je wie wat beslist, in welk overleg en op welk cijfer. Tot nu toe heb je: “De teamleider onderhoud beslist welke machine eerst een beurt krijgt, op het aantal draaiuren.” Welk overleg het is, weet je niet. Wat doe je?',
+          q: 'Voor een nieuw scherm schrijf je een besluit in één zin op. Tot nu toe heb je: “De teamleider onderhoud beslist welke machine eerst een beurt krijgt, op het aantal draaiuren.” In welk overleg hij dat doet, weet je niet. Wat doe je?',
           options: [
             'Het weekoverleg invullen, want daar zit hij meestal bij',
             'De zin zo laten, want dat blijkt wel als het scherm er is',
@@ -333,7 +333,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Je test een schets van een nieuw scherm en vraagt de lezer wat hij nu zou doen. Hij zegt: “Ik zou eerst even bellen.” Wat doe jij? Kies alle juiste.',
+          q: 'Je test een schets van een nieuw scherm en vraagt de lezer wat hij nu zou doen. Hij zegt: “Ik zou eerst even bellen.” Welke stappen zet je dan? Kies alle juiste.',
           options: [
             'Vragen wie hij zou bellen en wat hij dan wil weten',
             'Uitleggen hoe hij de schets had moeten lezen',

@@ -136,7 +136,7 @@ export default {
           why: 'The variance from plan is actual minus plan: 52 and 60 differ by 8. Last year is a different comparison, and you say that separately.',
         },
         {
-          q: 'In your reports a bar is filled for actual, outlined for plan, faint for last year and hatched for the forecast. Page 1 draws actual filled and plan outlined. Page 2 actual filled and forecast hatched. Page 3 plan outlined and forecast filled. Which page must the maker change?',
+          q: 'In your reports, actual is a filled bar, plan an outlined one and the forecast a hatched one. Page 1 shows actual filled and plan outlined, page 2 actual filled and forecast hatched, page 3 plan outlined and forecast filled. Which page must the maker change?',
           options: [
             'Page 1, because the forecast is missing there',
             'Page 2, because the plan is missing there',
@@ -721,7 +721,7 @@ export default {
           why: 'An exception is possible, but it needs someone who may decide, a reason and a date. Approving it yourself or slipping it in makes the rule worthless.',
         },
         {
-          q: 'You are considering moving a department’s reports to fixed looks for plan and actual. The department head asks: “What can you promise me if we do that?” What do you say?',
+          q: 'You are considering drawing a department’s reports in a new, fixed style. The department head asks: “What can you promise me if we do that?” What do you say?',
           options: [
             '“That your people will take decisions in about half the time.”',
             '“That fewer errors will be made when reading the numbers.”',

@@ -319,9 +319,9 @@ export default {
       q: 'Een klant kiest hoe zijn grafieken eruit gaan zien: volgens een gepubliceerde standaard, een eigen huisregel of de instelling van het programma. Jij helpt. Zet de stappen op volgorde.',
       items: [
         'Vraag wie de rapporten leest, wie ze bijhoudt en wat het programma kan',
-        'Zet op basis daarvan de opties met voor- en nadelen op papier',
-        'Neem dat papier door met je projectleider',
-        'De klant neemt het besluit',
+        'Zet met die antwoorden de opties met voor- en nadelen op papier',
+        'Neem dat overzicht door met je projectleider',
+        'De klant kiest uit de nagekeken opties',
       ],
       why: 'Zonder antwoorden kun je geen voor- en nadelen wegen. Je projectleider kijkt mee voordat de klant kiest, en de keuze is van de klant.',
     }),

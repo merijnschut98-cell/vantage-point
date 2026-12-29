@@ -316,7 +316,7 @@ export default {
         {
           kind: 'order',
           q: 'Je maakt een nieuwe grafiek en moet vier dingen kiezen. In welke volgorde beantwoord je deze vragen?',
-          items: ['Welke vraag moet de grafiek beantwoorden', 'Welke vorm past bij die vraag', 'Waar begint de as bij die vorm', 'Welke titel en labels maken de getekende grafiek af'],
+          items: ['Welke vraag moet de grafiek beantwoorden', 'Welke vorm past bij die vraag', 'Waar begint de as bij die vorm', 'Welke titel en labels maken de grafiek af'],
           why: 'De vraag bepaalt de vorm, de vorm bepaalt hoe de as moet, en de woorden komen als de rest staat.',
         },
         {

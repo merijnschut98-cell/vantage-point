@@ -360,7 +360,7 @@ export default {
           why: 'Schrijf je zelf 34 op waar 40 gepland was, dan vraag je je af waar het aan lag. Je kunt er dat uur nog iets aan doen of hulp vragen. Een scherm vult zichzelf in, en dan kijkt soms de hele dienst niemand. De machine telt meestal wel nauwkeuriger.',
         },
         {
-          q: 'Bij een gemist uur op het teambord staat “binnen de gewone schommeling”. Bij het rode weekcijfer klachten staat “het was een drukke week”. Dat weekcijfer wijkt niet vreemd af, is niet over de afgesproken actiegrens en is goed genoeg. Wat zeg je tegen het team?',
+          q: 'Op een teambord staat bij een uur dat jullie vanochtend misten: “gewone schommeling”. Bij het rode weekcijfer klachten staat: “drukke week”. Dat weekcijfer is niet ongewoon, blijft onder de actiegrens en het niveau is goed genoeg. Wat zeg je tegen het team?',
           options: [
             '“Goed zo, want bij beide missers staat een notitie.”',
             '“Zet bij het weekcijfer ook een actie met een eigenaar.”',
@@ -409,7 +409,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'Een inpakteam schrijft een notitie bij elk rood vak, een doel dat niet is gehaald. Geen cijfer is over de grens waarbij actie moet. Een signaal is een uitschieter of patroon dat niet bij toeval past. Welke notities volstaan? Kies alle juiste antwoorden.',
+          q: 'Een inpakteam schrijft een notitie bij elk rood vak: daar is het doel niet gehaald. Geen cijfer is over de actiegrens. Een signaal is een uitschieter of patroon dat niet bij toeval past. Welke notities volstaan? Kies alle juiste antwoorden.',
           options: [
             'Uur 9–10 rood: “tape op, Sam haalt om 10:00 nieuwe rollen”',
             'Dinsdag: “volgende keer beter opletten met z’n allen”',

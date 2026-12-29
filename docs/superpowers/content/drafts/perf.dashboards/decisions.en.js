@@ -75,7 +75,7 @@ export default {
           why: 'This screen has a reader, a moment and something he does next. The other three show data without it being clear who decides anything.',
         },
         {
-          q: 'For a new screen you note who decides what, in which meeting and on which number. So far you have: “The maintenance team lead decides which machine is serviced first, on its running hours.” You do not know the meeting. What do you do?',
+          q: 'For a new screen you write down a decision in one sentence. So far you have: “The maintenance team lead decides which machine is serviced first, on its running hours.” You do not know in which meeting he does that. What do you do?',
           options: [
             'Fill in the weekly meeting, as he is usually there',
             'Leave the sentence, it will become clear once the screen is up',
@@ -333,7 +333,7 @@ export default {
         },
         {
           kind: 'all',
-          q: 'You are testing a sketch of a new screen and ask the reader what he would do now. He says: “I would ring someone first.” What do you do? Choose all that are right.',
+          q: 'You are testing a sketch of a new screen and ask the reader what he would do now. He says: “I would ring someone first.” Which steps do you then take? Choose all that are right.',
           options: [
             'Ask whom he would ring and what he wants to know',
             'Explain how he should have read the sketch',

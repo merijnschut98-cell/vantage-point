@@ -319,9 +319,9 @@ export default {
       q: 'A client is choosing how their charts will look: by a published standard, a house rule of their own or the tool defaults. You help. Put the steps in order.',
       items: [
         'Ask who reads the reports, who maintains them and what the tool can do',
-        'Using that, put the options on paper with pros and cons',
-        'Go through that paper with your project lead',
-        'The client takes the decision',
+        'With those answers, put the options on paper with pros and cons',
+        'Go through that overview with your project lead',
+        'The client chooses from the reviewed options',
       ],
       why: 'Without answers you cannot weigh pros and cons. Your project lead reviews it before the client chooses, and the choice is the client’s.',
     }),

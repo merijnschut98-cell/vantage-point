@@ -316,7 +316,7 @@ export default {
         {
           kind: 'order',
           q: 'You are making a new chart and have four things to choose. In which order do you answer these questions?',
-          items: ['Which question must the chart answer', 'Which form suits that question', 'Where does the axis start for that form', 'Which title and labels finish the drawn chart'],
+          items: ['Which question must the chart answer', 'Which form suits that question', 'Where does the axis start for that form', 'Which title and labels finish the chart'],
           why: 'The question decides the form, the form decides how the axis works, and the words come when the rest stands.',
         },
         {

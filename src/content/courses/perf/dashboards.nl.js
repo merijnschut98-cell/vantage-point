@@ -95,7 +95,7 @@ export default {
      "why": "Bij dit scherm is er een lezer, een moment en iets wat hij daarna doet. De andere drie tonen gegevens zonder dat duidelijk is wie er iets mee beslist."
     },
     {
-     "q": "Voor een nieuw scherm noteer je wie wat beslist, in welk overleg en op welk cijfer. Tot nu toe heb je: “De teamleider onderhoud beslist welke machine eerst een beurt krijgt, op het aantal draaiuren.” Welk overleg het is, weet je niet. Wat doe je?",
+     "q": "Voor een nieuw scherm schrijf je een besluit in één zin op. Tot nu toe heb je: “De teamleider onderhoud beslist welke machine eerst een beurt krijgt, op het aantal draaiuren.” In welk overleg hij dat doet, weet je niet. Wat doe je?",
      "options": [
       "Het weekoverleg invullen, want daar zit hij meestal bij",
       "De zin zo laten, want dat blijkt wel als het scherm er is",
@@ -429,7 +429,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Je test een schets van een nieuw scherm en vraagt de lezer wat hij nu zou doen. Hij zegt: “Ik zou eerst even bellen.” Wat doe jij? Kies alle juiste.",
+     "q": "Je test een schets van een nieuw scherm en vraagt de lezer wat hij nu zou doen. Hij zegt: “Ik zou eerst even bellen.” Welke stappen zet je dan? Kies alle juiste.",
      "options": [
       "Vragen wie hij zou bellen en wat hij dan wil weten",
       "Uitleggen hoe hij de schets had moeten lezen",
@@ -1432,7 +1432,7 @@ export default {
       "Welke vraag moet de grafiek beantwoorden",
       "Welke vorm past bij die vraag",
       "Waar begint de as bij die vorm",
-      "Welke titel en labels maken de getekende grafiek af"
+      "Welke titel en labels maken de grafiek af"
      ],
      "why": "De vraag bepaalt de vorm, de vorm bepaalt hoe de as moet, en de woorden komen als de rest staat."
     },
@@ -2173,7 +2173,7 @@ export default {
      "why": "Afwijking van het plan is werkelijk min plan: 52 en 60 verschillen 8. Vorig jaar is een andere vergelijking en die zeg je apart."
     },
     {
-     "q": "In jullie rapporten is een staaf gevuld voor werkelijk, omlijnd voor plan, vaag voor vorig jaar en gearceerd voor de verwachting. Pagina 1 tekent werkelijk gevuld en plan omlijnd. Pagina 2 werkelijk gevuld en verwachting gearceerd. Pagina 3 plan omlijnd en verwachting gevuld. Welke pagina moet de maker aanpassen?",
+     "q": "In jullie rapporten is werkelijk een gevulde staaf, plan een omlijnde en de verwachting een gearceerde. Pagina 1 toont werkelijk gevuld en plan omlijnd, pagina 2 werkelijk gevuld en verwachting gearceerd, pagina 3 plan omlijnd en verwachting gevuld. Welke pagina moet de maker aanpassen?",
      "options": [
       "Pagina 1, want daar ontbreekt de verwachting",
       "Pagina 2, want daar ontbreekt het plan",
@@ -2942,7 +2942,7 @@ export default {
      "why": "Een uitzondering is mogelijk, maar vraagt iemand die mag besluiten, een reden en een datum. Zelf goedkeuren of stil invoeren maakt de regel waardeloos."
     },
     {
-     "q": "Jullie overwegen de rapporten van een afdeling over te zetten op vaste vormen voor plan en werkelijk. Het afdelingshoofd vraagt: “Wat kun je me beloven als we dat doen?” Wat zeg je?",
+     "q": "Jullie overwegen de rapporten van een afdeling in een nieuwe, vaste stijl te gaan tekenen. Het afdelingshoofd vraagt: “Wat kun je me beloven als we dat doen?” Wat zeg je?",
      "options": [
       "“Dat uw mensen in ongeveer de helft van de tijd beslissen.”",
       "“Dat er minder fouten worden gemaakt bij het lezen van de cijfers.”",
@@ -3465,7 +3465,7 @@ export default {
      "why": "Schrijf je zelf 34 op waar 40 gepland was, dan vraag je je af waar het aan lag. Je kunt er dat uur nog iets aan doen of hulp vragen. Een scherm vult zichzelf in, en dan kijkt soms de hele dienst niemand. De machine telt meestal wel nauwkeuriger."
     },
     {
-     "q": "Bij een gemist uur op het teambord staat “binnen de gewone schommeling”. Bij het rode weekcijfer klachten staat “het was een drukke week”. Dat weekcijfer wijkt niet vreemd af, is niet over de afgesproken actiegrens en is goed genoeg. Wat zeg je tegen het team?",
+     "q": "Op een teambord staat bij een uur dat jullie vanochtend misten: “gewone schommeling”. Bij het rode weekcijfer klachten staat: “drukke week”. Dat weekcijfer is niet ongewoon, blijft onder de actiegrens en het niveau is goed genoeg. Wat zeg je tegen het team?",
      "options": [
       "“Goed zo, want bij beide missers staat een notitie.”",
       "“Zet bij het weekcijfer ook een actie met een eigenaar.”",
@@ -3514,7 +3514,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "Een inpakteam schrijft een notitie bij elk rood vak, een doel dat niet is gehaald. Geen cijfer is over de grens waarbij actie moet. Een signaal is een uitschieter of patroon dat niet bij toeval past. Welke notities volstaan? Kies alle juiste antwoorden.",
+     "q": "Een inpakteam schrijft een notitie bij elk rood vak: daar is het doel niet gehaald. Geen cijfer is over de actiegrens. Een signaal is een uitschieter of patroon dat niet bij toeval past. Welke notities volstaan? Kies alle juiste antwoorden.",
      "options": [
       "Uur 9–10 rood: “tape op, Sam haalt om 10:00 nieuwe rollen”",
       "Dinsdag: “volgende keer beter opletten met z’n allen”",

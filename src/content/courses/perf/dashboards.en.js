@@ -95,7 +95,7 @@ export default {
      "why": "This screen has a reader, a moment and something he does next. The other three show data without it being clear who decides anything."
     },
     {
-     "q": "For a new screen you note who decides what, in which meeting and on which number. So far you have: “The maintenance team lead decides which machine is serviced first, on its running hours.” You do not know the meeting. What do you do?",
+     "q": "For a new screen you write down a decision in one sentence. So far you have: “The maintenance team lead decides which machine is serviced first, on its running hours.” You do not know in which meeting he does that. What do you do?",
      "options": [
       "Fill in the weekly meeting, as he is usually there",
       "Leave the sentence, it will become clear once the screen is up",
@@ -429,7 +429,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "You are testing a sketch of a new screen and ask the reader what he would do now. He says: “I would ring someone first.” What do you do? Choose all that are right.",
+     "q": "You are testing a sketch of a new screen and ask the reader what he would do now. He says: “I would ring someone first.” Which steps do you then take? Choose all that are right.",
      "options": [
       "Ask whom he would ring and what he wants to know",
       "Explain how he should have read the sketch",
@@ -1432,7 +1432,7 @@ export default {
       "Which question must the chart answer",
       "Which form suits that question",
       "Where does the axis start for that form",
-      "Which title and labels finish the drawn chart"
+      "Which title and labels finish the chart"
      ],
      "why": "The question decides the form, the form decides how the axis works, and the words come when the rest stands."
     },
@@ -2173,7 +2173,7 @@ export default {
      "why": "The variance from plan is actual minus plan: 52 and 60 differ by 8. Last year is a different comparison, and you say that separately."
     },
     {
-     "q": "In your reports a bar is filled for actual, outlined for plan, faint for last year and hatched for the forecast. Page 1 draws actual filled and plan outlined. Page 2 actual filled and forecast hatched. Page 3 plan outlined and forecast filled. Which page must the maker change?",
+     "q": "In your reports, actual is a filled bar, plan an outlined one and the forecast a hatched one. Page 1 shows actual filled and plan outlined, page 2 actual filled and forecast hatched, page 3 plan outlined and forecast filled. Which page must the maker change?",
      "options": [
       "Page 1, because the forecast is missing there",
       "Page 2, because the plan is missing there",
@@ -2942,7 +2942,7 @@ export default {
      "why": "An exception is possible, but it needs someone who may decide, a reason and a date. Approving it yourself or slipping it in makes the rule worthless."
     },
     {
-     "q": "You are considering moving a department’s reports to fixed looks for plan and actual. The department head asks: “What can you promise me if we do that?” What do you say?",
+     "q": "You are considering drawing a department’s reports in a new, fixed style. The department head asks: “What can you promise me if we do that?” What do you say?",
      "options": [
       "“That your people will take decisions in about half the time.”",
       "“That fewer errors will be made when reading the numbers.”",
@@ -3465,7 +3465,7 @@ export default {
      "why": "If you write down 34 yourself where 40 was planned, you wonder what caused it. You can still do something about it that hour, or ask for help. A screen fills itself in, and then sometimes nobody looks for a whole shift. The machine does usually count more accurately."
     },
     {
-     "q": "A missed hour on the team board has the note “within normal variation”. The red weekly complaints figure says “it was a busy week”. That figure is not unusual, is not over the agreed action line and is good enough. What do you tell the team?",
+     "q": "On a team board, an hour you missed this morning has the note “normal variation”. The red weekly complaints figure has the note “busy week”. That figure is not unusual, stays under the action line and the level is good enough. What do you tell the team?",
      "options": [
       "“Well done, because both misses have a note next to them.”",
       "“Put an action with an owner next to the weekly figure too.”",
@@ -3514,7 +3514,7 @@ export default {
     },
     {
      "kind": "all",
-     "q": "A packing team writes a note next to every red box, a target that was missed. No number crossed the line where action is required. A signal is an outlier or pattern that chance does not explain. Which notes will do? Choose all that are right.",
+     "q": "A packing team writes a note next to every red box, where a target was missed. No number is over the action line. A signal is an outlier or pattern that chance does not explain. Which notes will do? Choose all that are right.",
      "options": [
       "Hour 9–10 red: “out of tape, Sam gets new rolls at 10:00”",
       "Tuesday: “we should pay more attention next time”",
