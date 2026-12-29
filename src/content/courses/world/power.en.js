@@ -38,6 +38,7 @@ export default {
         {
           id: 'coalition',
           title: 'Governing together',
+          model: { id: 'world.power.hague.coalition', after: 0 },
           teach: [
             'A cabinet needs support in the house. So after an election, parties negotiate a coalition, usually with a majority: 76 of the 150 seats.\n\nSince 1945 no cabinet has been made up of one party only. There can also be a minority cabinet, which has to win support plan by plan. At the table someone says: “They won, so they govern.” It is not that simple.',
           ],
@@ -200,6 +201,7 @@ export default {
         {
           id: 'sign',
           title: 'Signing and starting',
+          model: { id: 'world.power.law.sign', after: 0 },
           teach: [
             'After both houses, the King and the responsible minister sign. Then the law appears in the Staatsblad, the official gazette.\n\nPassed is not always the same as in force. The start date may be written into the law, or set later by royal decree. This is often missed: a law can be passed and still be waiting for its first day.',
           ],
@@ -220,6 +222,7 @@ export default {
         {
           id: 'layers',
           title: 'More than The Hague',
+          model: { id: 'world.power.law.layers', after: 0 },
           teach: [
             'The Netherlands has the national government, 12 provinces, 341 municipalities (from 1 January 2027; in 2026 there were 342) and 21 water boards. A water board looks after dykes, sluices, water levels and treating waste water. Most of its board is elected.\n\nState, provinces and municipalities are also called the House of Thorbecke, after the minister who laid its base in 1848. Water boards are not a floor of that house: see them as the pumping station beside it.',
           ],
@@ -358,6 +361,7 @@ export default {
         {
           id: 'accord',
           title: 'The agreement',
+          model: { id: 'world.power.cabinet.accord', after: 0 },
           teach: [
             'The informateur works towards a coalition agreement, also called a government agreement. It holds the main goals of the new cabinet. Then a formateur, usually the new prime minister, puts the cabinet together and shares out the posts.\n\nThe agreement is not a law. It binds the parties politically. A plan still has to pass a ministry and both houses. What is not in it stays open.',
           ],
@@ -368,6 +372,7 @@ export default {
         {
           id: 'fall',
           title: 'Four ways to end',
+          model: { id: 'world.power.cabinet.fall', after: 0 },
           teach: [
             'A cabinet can decide to stop by itself, as in January 2021 after a report on childcare benefits. Or its members cannot agree, as in June 2025 over asylum measures.\n\nOr it clashes with the lower house, as in May 1989 over the travel-cost deduction. If it passes a motion of no confidence, a minister or cabinet must go.\n\nOr it clashes with the Senate, which happened only three times. In May 1999 a cabinet offered to resign after a change to the constitution was rejected, but it stayed.',
           ],
@@ -513,6 +518,7 @@ export default {
         {
           id: 'polder',
           title: 'The polder',
+          model: { id: 'world.power.polder.polder', after: 0 },
           teach: [
             'The polder model is the name for talks between government and the social partners: employers and trade unions. The SER, from 1950, is one such place: 12 members from employers, 12 from employees and 12 Crown members (as of December 2026). Crown members are independent experts, put forward by the cabinet.\n\nSupporters say: these groups bring knowledge and support, and help carry things out. Critics say: it is slow, outsiders see little of the talks, and no voter chose these groups.',
           ],
@@ -553,6 +559,7 @@ export default {
         {
           id: 'route',
           title: 'When and where?',
+          model: { id: 'world.power.polder.route', after: 0 },
           teach: [
             'Influence depends on the step. First a ministry writes a text. Often there is an internet consultation: people and firms respond before the rules are final. Then comes the advice. Only then does it reach parliament, where you can write to the committee or join a round table.\n\nEarly is cheap: the text is still open. Late is loud: much is already fixed.',
           ],
@@ -748,6 +755,7 @@ export default {
         {
           id: 'circles',
           title: 'Which Europe?',
+          model: { id: 'world.power.union.circles', after: 0 },
           teach: [
             'So “Europe” can mean four things: the continent, the EU, the euro area or Schengen.\n\nNorway is in Schengen and not in the EU. Sweden is in the EU and Schengen, without the euro. Ireland is in the EU and the euro area, not in Schengen.\n\nAt lunch, feel free to ask “which Europe?”. You have four to choose from.',
           ],
@@ -897,6 +905,7 @@ export default {
         {
           id: 'summit',
           title: 'Three times “Council”',
+          model: { id: 'world.power.brussels.summit', after: 0 },
           teach: [
             'The European Council is made up of the leaders of the countries: prime ministers and presidents. They set the general direction and do not adopt laws.\n\nThe Council of Europe is not part of the EU but a separate organisation in Strasbourg with 46 countries (as of December 2026). Three names with “Council”, and at any table someone is bound to mix up two of them. Handy if that is not you.',
           ],
@@ -907,6 +916,7 @@ export default {
         {
           id: 'route',
           title: 'The road of a law',
+          model: { id: 'world.power.brussels.route', after: 0 },
           teach: [
             'This is how most EU laws are made. The Commission makes a proposal. The Parliament and the Council of the EU have to agree on it together. Then the countries carry out the law and the Commission checks that this goes well.\n\nSo a proposal is not yet a law. If you read “Brussels wants”, ask: has it been proposed or already adopted?',
           ],
@@ -1034,6 +1044,7 @@ export default {
         {
           id: 'two',
           title: 'Two kinds of rule',
+          model: { id: 'world.power.rules.two', after: 0 },
           teach: [
             'On the shop floor you meet two kinds of EU rule.\n\nA regulation is binding and applies in its entirety, directly, in every member state. A directive sets a goal, and each country writes its own law to reach that goal. That is called transposing: each country has to transpose the directive.\n\nSo ask first: which of the two is it?',
           ],
@@ -1207,6 +1218,7 @@ export default {
         {
           id: 'majority',
           title: 'Two thresholds',
+          model: { id: 'world.power.enlarge.majority', after: 0 },
           teach: [
             'In the Council of the EU many decisions use the qualified majority. At least 55 percent of the countries must then be in favour, so 15 of the 27. Together they must have at least 65 percent of the EU’s population (as of December 2026).\n\nFour countries that together have at least 35 percent of the population can block a decision.',
           ],
@@ -1227,6 +1239,7 @@ export default {
         {
           id: 'join',
           title: 'Becoming a member',
+          model: { id: 'world.power.enlarge.join', after: 0 },
           teach: [
             'A country applies for membership. All member states must agree before it becomes a candidate country and before talks start. Policy area by policy area the country takes over EU law. Then follows a treaty that the Parliament supports and every member state approves.\n\nThe requirements are called the Copenhagen criteria. A country needs a stable democracy and rule of law, a working market economy, and the ability to carry the duties of a member.',
             'In December 2026 there were nine candidates. Talks have been opened with Turkey (2005, effectively at a standstill since 2018), Montenegro (2012), Serbia (2014), Albania and North Macedonia (2022), Moldova and Ukraine (2024). They have not yet been opened with Bosnia and Herzegovina and with Georgia.\n\nKosovo is a potential candidate. The latest new member state was Croatia, in 2013.',
@@ -1402,6 +1415,7 @@ export default {
         {
           id: 'trias',
           title: 'Three powers',
+          model: { id: 'world.power.regimes.trias', after: 0 },
           teach: [
             'Montesquieu wrote in 1748 that three powers should keep each other in balance: making laws, governing and judging. If one hand holds all three, whoever writes a law also carries it out.\n\nThe Netherlands spreads power more than it separates it: government and parliament make laws together, and parliament checks the government. A country where rulers are bound by the law too is called a state under the rule of law.',
           ],
@@ -1422,6 +1436,7 @@ export default {
         {
           id: 'president',
           title: 'Three designs',
+          model: { id: 'world.power.regimes.president', after: 1 },
           teach: [
             'In the United States the president is not chosen by parliament. The president is head of state and also runs the government.\n\nIn Germany parliament elects the federal chancellor, who leads the government. The federal president is head of state, with little political power. The United Kingdom has a king without a political role and a prime minister who leads the government.',
             'France mixes the two. Voters elect the president directly, for five years. He appoints the prime minister. That prime minister leads the government, and the government answers to parliament.\n\nThat is why a French president and a Dutch prime minister have very different jobs, even when they sit at the same table.',
@@ -1564,6 +1579,7 @@ export default {
         {
           id: 'threshold',
           title: 'The threshold',
+          model: { id: 'world.power.voting.threshold', after: 0 },
           teach: [
             'A threshold keeps small parties out of parliament. In Germany each voter has two votes: one for a candidate in the district, and a second that decides how many seats a party gets.\n\nA party with under 5 percent of those second votes gets no share, unless it wins in at least three districts. That was the rule at the election of 2025.',
           ],
@@ -1574,6 +1590,7 @@ export default {
         {
           id: 'college',
           title: 'Electors',
+          model: { id: 'world.power.voting.college', after: 0 },
           teach: [
             'The American president is not chosen by the most votes across the country, but by 538 electors. Whoever reaches 270 wins. A state has as many as it has members of Congress.\n\nIn all states except Maine and Nebraska the winner in the state takes all its electors. So the winner can have fewer votes than the loser, as in 2000 and 2016.',
           ],
@@ -1584,6 +1601,7 @@ export default {
         {
           id: 'price',
           title: 'What each system costs',
+          model: { id: 'world.power.voting.price', after: 'example' },
           teach: [
             'Each system buys something and pays for it.\n\nProportional: supporters say almost every vote counts and new ideas get in. Opponents say you only learn after the talks which government you get.\n\nDistricts: supporters say you know your own member and can vote a government out. Opponents say votes for smaller parties often bring nothing.',
             'The same goes for a threshold.\n\nSupporters say a parliament with fewer parties forms a majority more easily. Opponents say voters of small parties are then left outside.\n\nWhich price you would rather pay is a choice on which reasonable people differ.',
@@ -1707,6 +1725,7 @@ export default {
         {
           id: 'slow',
           title: 'Step by step',
+          model: { id: 'world.power.backslide.slow', after: 1 },
           teach: [
             'Since the Cold War coups have become rarer, writes the political scientist Nancy Bermeo (2016). More often there is democratic backsliding: a democracy weakens step by step. An elected government removes the checks on itself, through moves that look legal.\n\nIn her view this newer form is easier to reverse than the old one.',
             'Four questions help you spot such steps.\n\nCan judges still rule against the government? Can the press still report freely? Is a party changing election rules in its own favour? Does parliament still check the government?\n\nOne measure says little. See whether they come together, and whether anyone can still say no.',
@@ -1718,6 +1737,7 @@ export default {
         {
           id: 'measure',
           title: 'How it is measured',
+          model: { id: 'world.power.backslide.measure', after: 1 },
           teach: [
             'V-Dem, with an institute at the University of Gothenburg, asks over 4,200 scholars and country experts to score more than 600 features. Much cannot be seen directly. The law may let parliament investigate the government; whether it really does so, someone who knows the country has to judge (an expert judgement). A model combines the scores and gives an uncertainty. Each year V-Dem also recalculates earlier years.',
             'The report uses four boxes, from Regimes of the World (2018): closed autocracy (no elections with several parties), electoral autocracy (there are, but not free enough), electoral democracy (free elections) and liberal democracy (judges and parliament also rein in the government). 21 countries are in a grey zone: it is uncertain which side of the line they are on. Freedom House counts differently: points for political rights and civil liberties.',
@@ -1901,6 +1921,7 @@ export default {
         {
           id: 'sample',
           title: 'Who was asked',
+          model: { id: 'world.power.polls.sample', after: 0 },
           teach: [
             'A poll does not ask everyone, it asks a sample. According to Statistics Netherlands (CBS) the basic principle is that the sample is drawn by lot, so that not only people who happen to sign up take part.\n\nA larger sample gives a sharper estimate. But a huge group of volunteers on a website does not by itself say anything about all voters.',
           ],
@@ -1911,6 +1932,7 @@ export default {
         {
           id: 'band',
           title: 'The range',
+          model: { id: 'world.power.polls.band', after: 0 },
           teach: [
             'Each estimate comes with a margin of error. The Dutch Peilingwijzer combines the polls of two firms. On 25 November 2026 it gave the largest party 27 to 31 seats, or 17.1 to 19.6 percent.\n\nA step from 28 to 29 falls inside that range. According to CBS, gaps smaller than the margin can be chance. Only larger gaps point to a real change.',
           ],
@@ -1931,6 +1953,7 @@ export default {
         {
           id: 'landscape',
           title: 'Two or many parties',
+          model: { id: 'world.power.polls.landscape', after: 0 },
           teach: [
             'The French political scientist Maurice Duverger wrote a rule of thumb in 1951: in one-seat districts two large blocs often form, while proportional counting tends to give more parties. It is a tendency, not a law: parties with a strong home region can break it.\n\nIn 2023, 15 parties won seats in the Dutch lower house. The United States has in practice a two-party system: two large parties.',
           ],
@@ -2087,6 +2110,7 @@ export default {
         {
           id: 'organs',
           title: 'Three bodies and a court',
+          model: { id: 'world.power.un.organs', after: 1 },
           teach: [
             'The UN has six main bodies. You often hear about three. In the General Assembly sit all members, each with one vote. The Security Council, with fifteen members, deals with peace and war. The next lesson is about it. The Secretariat does the daily work, under the Secretary-General.',
             'The fourth one to remember is the International Court of Justice, in the Peace Palace in The Hague. It decides legal disputes that states bring to it and gives advice to UN bodies.\n\nPeople suspected of war crimes are not tried there. That is the job of another court, the International Criminal Court, also in The Hague.',
@@ -2108,6 +2132,7 @@ export default {
         {
           id: 'differ',
           title: 'Who sits where',
+          model: { id: 'world.power.un.differ', after: 0 },
           teach: [
             'Keep three things apart. At the UN table sits almost every state: they talk there and make agreements. NATO is a smaller group that has promised to defend each other. The EU makes laws for its member states, as you saw in the lessons on the EU.\n\nThe members differ. Norway is in NATO, not in the EU. Ireland is in the EU, not in NATO. The Netherlands is in all three.',
           ],
@@ -2246,6 +2271,7 @@ export default {
         {
           id: 'nine',
           title: 'Nine and no no',
+          model: { id: 'world.power.council.nine', after: 0 },
           teach: [
             'A resolution is the text of a decision. To pass one, at least nine members must vote in favour. On anything more than the Council’s own way of working, no permanent member may vote against either. That is the veto.\n\nA permanent member that does not want to vote for it, and does not want to block it, can abstain. If there are nine votes in favour, the decision passes.',
           ],
@@ -2407,6 +2433,7 @@ export default {
         {
           id: 'puzzle',
           title: 'The puzzle',
+          model: { id: 'world.power.war.puzzle', after: 0 },
           teach: [
             'War costs both sides a lot. So there should be a deal that both would rather have than fighting. Why do they not find it? That is the question of political scientist James Fearon (1995).\n\nHis answers assume states that calculate well. You can doubt that; the next lesson does. And explaining why a war began is not excusing it.',
           ],
@@ -2438,6 +2465,7 @@ export default {
         {
           id: 'dilemma',
           title: 'Safer and less safe',
+          model: { id: 'world.power.war.dilemma', after: 0 },
           teach: [
             'The security dilemma: what one state does to be safer often makes another less safe. Robert Jervis described this in 1978. If the other does the same in return, an arms race can follow.\n\nNorthland buys patrol boats to protect its fishers. Southland sees boats that could also block its harbour, and buys more. After that both feel less safe, although neither wanted to attack.',
           ],
@@ -2454,6 +2482,7 @@ export default {
         {
           id: 'deter',
           title: 'Deterrence',
+          model: { id: 'world.power.war.deter', after: 0 },
           teach: [
             'Deterrence is keeping the other from a step by making clear what it would cost. That takes three things: you must be able to do it, the other must believe you will (credibility), and the message must arrive. Thomas Schelling (1966) wrote about military power as bargaining power.\n\nIt fails when nobody believes the threat or nobody knows where the line is.',
             'Both reports on the Falklands war deal with this too. Franks: the British had warned Argentina of the consequences. Their government could have thought more widely in early March 1982 about an extra deterrent step. Whether that would have prevented the landing cannot be said.\n\nRattenbach: the Argentine government did not expect a military answer.\n\nOur reading: a warning deters only if the other believes it.',
@@ -2475,6 +2504,7 @@ export default {
         {
           id: 'end',
           title: 'How it stops',
+          model: { id: 'world.power.war.end', after: 1 },
           teach: [
             'Joakim Kreutz (2010) counted how armed conflicts from 1946 to 2005 ended. More often than with a victory or a peace agreement, the fighting simply stopped. Victories were more common in short conflicts.',
             'Three kinds of ending. A victory: in the Falklands war the Argentine forces surrendered on 14 June 1982. A ceasefire: Iran and Iraq, 20 August 1988, without either of them surrendering. A peace agreement: for Bosnia, signed in Paris on 14 December 1995.\n\nThose three are told in the lesson Three wars that are over.',
@@ -2624,6 +2654,7 @@ export default {
         {
           id: 'construct',
           title: 'Lens three: images',
+          model: { id: 'world.power.lenses.construct', after: 0 },
           teach: [
             'Constructivism. Seen this way: what a country wants is not fixed. It depends on how countries see themselves and each other, and on norms: what they find fitting.\n\nThe political scientist Alexander Wendt summed this up in 1992 in the title of his article: “Anarchy is what states make of it”. Going by that title, anarchy has no fixed outcome: states make something of it themselves.',
           ],
@@ -2791,6 +2822,7 @@ export default {
         {
           id: 'kinds',
           title: 'Three kinds',
+          model: { id: 'world.power.wartypes.kinds', after: 0 },
           teach: [
             'You will hear about three kinds most often.\n\nBetween states: one country’s army against another’s. Inside a state: the government against an armed group, often called a civil war. Inside a state with foreign troops: another government sends soldiers to help one side.\n\nSince the 1960s, inside a state has been the most common kind. A fourth kind, colonial war, belongs to history.',
           ],
@@ -2811,6 +2843,7 @@ export default {
         {
           id: 'stop',
           title: 'When the shooting stops',
+          model: { id: 'world.power.wartypes.stop', after: 0 },
           teach: [
             'A ceasefire, also called a truce, is a deal to stop shooting. It settles when and where the shooting stops, and sometimes who watches over it. The war is not over yet.\n\nA peace agreement goes further. It puts an end to the war and settles how the sides get on with each other afterwards.\n\nYou will also hear “armistice”. In practice the words get mixed, so always look at what was agreed.',
           ],
@@ -3320,6 +3353,7 @@ export default {
         {
           id: 'counts',
           title: 'Three kinds of figure',
+          model: { id: 'world.power.warnews.counts', after: 1 },
           teach: [
             'With dead and wounded, three kinds get mixed up. A verified minimum: a UN office goes through case by case. An estimate by researchers, who often put “at least” next to it. And a claim by one side about its own losses or the other\'s.',
             'The three can be far apart for the same week without anyone lying: they do not measure the same thing. So always ask which kind of figure you are looking at, who counted, how, and over which period.',
