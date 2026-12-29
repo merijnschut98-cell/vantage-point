@@ -370,7 +370,7 @@ export default {
           id: 'verdict',
           title: 'Oordelen over 1914',
           teach: [
-            'In 1919 hield het vredesverdrag Duitsland en zijn bondgenoten verantwoordelijk voor de oorlog. Daarna kwam het beeld op dat de landen er samen in waren “gegleden”: de oorlog was een soort ongeluk.\n\nBegin jaren dertig was dat volgens de Britse historica Annika Mombauer het gangbare oordeel. De Duitse regering betaalde onderzoek om de schuldclausule te weerleggen.',
+            'In 1919 hield het vredesverdrag Duitsland en zijn bondgenoten verantwoordelijk voor de oorlog. Daarna kwam het beeld op dat de landen er samen in waren “gegleden”: de oorlog was een soort ongeluk.\n\nBegin jaren dertig was dat volgens de historica Annika Mombauer (Open University) het gangbare oordeel. De Duitse regering betaalde onderzoek om de schuldclausule te weerleggen.',
           ],
           why: ['Een verdrag en een regering hebben belangen. Dat maakt hun oordeel nog niet onwaar, maar je weet dan waar je op moet letten.'],
           simpler: ['Eerst zei men: Duitsland is schuldig. Later zei men: niemand wilde het echt, het is zo gelopen. Elk oordeel hoort bij zijn tijd.'],

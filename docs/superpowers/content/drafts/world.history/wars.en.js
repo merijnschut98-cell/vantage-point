@@ -370,7 +370,7 @@ export default {
           id: 'verdict',
           title: 'Verdicts on 1914',
           teach: [
-            'In 1919 the peace treaty held Germany and its allies responsible for the war. Then the picture grew that the countries had “slid” into it together: the war was a kind of accident.\n\nBy the early 1930s, according to the British historian Annika Mombauer, that was the usual verdict. The German government paid for research to disprove the war guilt clause.',
+            'In 1919 the peace treaty held Germany and its allies responsible for the war. Then the picture grew that the countries had “slid” into it together: the war was a kind of accident.\n\nBy the early 1930s, according to the historian Annika Mombauer (Open University), that was the usual verdict. The German government paid for research to disprove the war guilt clause.',
           ],
           why: ['A treaty and a government have interests. That does not make their verdict false, but you know what to watch for.'],
           simpler: ['First people said: Germany is guilty. Later they said: nobody really wanted it, it just happened. Each verdict belongs to its own time.'],
