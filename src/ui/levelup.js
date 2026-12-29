@@ -111,12 +111,17 @@ export function levelUpStep(app, { meta, subject, moduleId, params = {}, lesson 
   };
 }
 
+// The module whose level-up came from a sober lesson (core/micro.js isSober) in this visit to the app: left by its
+// cross, the moment on home stays calm too. Kept in memory only; nothing is stored for it.
+let soberModule = null;
+export const noteSoberLevel = (moduleId) => { soberModule = moduleId; };
+
 // Home: a level-up left pending shows once, in place of the home; its Verder draws the home. True when shown.
 export function levelUpAtHome(app, root) {
   const moduleId = pendingLevelUp(app.state);
   if (!moduleId) return false;
   const meta = metaOf(moduleId);
-  const view = levelUpFor(app, { meta, subject: meta.subject, moduleId, onNext: () => app.go('home') });
+  const view = levelUpFor(app, { meta, subject: meta.subject, moduleId, sober: soberModule === moduleId, onNext: () => app.go('home') });
   root.append(h('main', { class: 'screen levelup-home' }, view));
   focusView(view);
   return true;

@@ -66,11 +66,6 @@ export function pendingAgain(rec) {
 
 // ---- The content shape ----
 
-// A lesson with `parts` also gets the fields old readers expect (design 1.4):
-// teach = every part's blocks in order, example = the one part's example,
-// pictures with `after` set to the global block index (or 'example'), and
-// partOfBlock[i] = the part index of block i. A lesson without parts is returned
-// as it is. Pure and idempotent: it always derives from `parts`.
 // A sober lesson (sober: true): mass violence, war, the dead. No Ken and no cheer anywhere in it, and the same for
 // its cards in a review or a test. Whatever brings one by itself asks here. id: a lesson id or a question id.
 export const isSober = (lessons, id) => {
@@ -78,6 +73,11 @@ export const isSober = (lessons, id) => {
   return (lessons || []).some((l) => !!l && l.sober === true && l.id === at);
 };
 
+// A lesson with `parts` also gets the fields old readers expect (design 1.4):
+// teach = every part's blocks in order, example = the one part's example,
+// pictures with `after` set to the global block index (or 'example'), and
+// partOfBlock[i] = the part index of block i. A lesson without parts is returned
+// as it is. Pure and idempotent: it always derives from `parts`.
 export function flatLesson(lesson) {
   if (!lesson || !Array.isArray(lesson.parts)) return lesson;
   const teach = [];

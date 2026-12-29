@@ -229,6 +229,7 @@ export function renderTest(app, params, root) {
       if (seq !== app.navSeq || deck !== own) return; // he left, or an extra test took its place
       asked = questions;
       lessons = mod.lessons;
+      if (asked.some((q) => isSober(lessons, q.id))) { const ken = own.cards.intro.querySelector('.guide-says'); if (ken) ken.remove(); }
       const kept = readKept(storage(), testId, questions);
       was = !!kept;
       own.open({

@@ -6,7 +6,7 @@ import { h } from './dom.js';
 import { ico } from './icons.js';
 import { cardRun } from './cardrun.js';
 import { celebration } from './flairui.js';
-import { levelUpStep, levelUpPending, noteLevelReached } from './levelup.js';
+import { levelUpStep, levelUpPending, noteLevelReached, noteSoberLevel } from './levelup.js';
 import { MODULES, loadPictures } from '../content/courses/index.js';
 import { hasChart, withCharts } from '../core/chart.js';
 import { FROM_MODULE } from '../core/moduleexit.js';
@@ -144,6 +144,7 @@ export function renderLevelCheck(app, params, root) {
     outcome = applyCheck(before, { subject: meta.subject, meta, level, questions, results, sure, lang: app.lang, day }, app.today(), Date.now());
     if (outcome) app.setState(noteLevelReached(before, outcome.state, meta));
     outcome = outcome && { ...outcome, reached: !levelUpPending(before, meta.id) && levelUpPending(app.state, meta.id) };
+    if (outcome && outcome.reached && questions.some((q) => isSober(mod.lessons, q.id))) noteSoberLevel(meta.id);
   }
 
   // ---- the result

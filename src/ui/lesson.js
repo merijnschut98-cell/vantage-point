@@ -20,7 +20,7 @@ import { figureFrame } from './figure.js';
 import { filmStep, filmButton, closeFilms } from './film.js';
 import { reelCards, wholePart, firstCardOf, gated, isLastRead, onlyModels } from '../core/reel.js';
 import { reelPager, roomHeader, showPanel } from './reelpager.js';
-import { levelUpStep, noteLevelUp } from './levelup.js';
+import { levelUpStep, noteLevelUp, noteSoberLevel } from './levelup.js';
 import { trailModel, lessonTrail } from './lessontrail.js';
 import { sceneFor, FALLBACK_SCENE } from '../core/scenes.js';
 import { guide, swipeSeen, markSwipeSeen, turnSeen, markTurnSeen } from './guide.js';
@@ -244,7 +244,7 @@ export function renderLesson(app, params, root) {
     let reached = false;
     const saveResult = (before, after) => {
       const s = noteLevelUp(before, after, { meta, moduleId, lessonId: lesson.id });
-      if (s !== after) reached = true;
+      if (s !== after) { reached = true; if (lesson.sober === true) noteSoberLevel(moduleId); }
       app.setState(s);
     };
     const guesses = []; // his first guesses; going back shows them, never changes them
