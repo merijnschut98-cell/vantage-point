@@ -269,7 +269,7 @@ export default {
           hint: 'De zon komt in het oosten eerder op dan in het westen. Wat doet de klok?',
           options: ['Heel China gebruikt officieel dezelfde kloktijd', 'China zet de klok in de winter een uur vooruit', 'In het westen komt de zon eerder op dan in Peking', 'Het westen ligt zo noordelijk dat de zon amper opkomt'],
           answer: 'Heel China gebruikt officieel dezelfde kloktijd',
-          why: 'De officiële tijd is die van Peking. Ver in het westen komt de zon uren later op dan in het oosten, maar de klok zegt overal hetzelfde. Daarom is het er om 9.00 uur in de winter nog donker. Sommige inwoners houden een eigen tijd aan, twee uur vroeger. Vraag bij een afspraak dus even: welke tien uur?',
+          why: 'De officiële tijd is die van Peking. Ver in het westen komt de zon uren later op dan in het oosten, maar de klok zegt overal hetzelfde. Daarom is het er om 9.00 uur in de winter nog donker.',
         },
         {
           q: 'De kaarsrechte grenzen in Afrika liggen vooral in woestijnen zoals de Sahara. Wat is daar de belangrijkste reden voor?',

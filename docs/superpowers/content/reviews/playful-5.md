@@ -34,3 +34,7 @@
 3. world.money.gdp: Pigou's example is a man and his housekeeper or cook; written without the man.
 4. eng.reliability.spares: the cheese compares turning a shelf item with turning a motor shaft.
 5. pm.scaled.piplanning and pm.analyse.hypothesis: wry remarks about meeting behaviour, no fact behind them.
+
+## Review by the integrator, 29 December
+
+21 of 22 kept as written. Cut: `world.earth.projection` (own time in Xinjiang). True, but that habit is loaded for the people who keep it; not a place for a light remark.
