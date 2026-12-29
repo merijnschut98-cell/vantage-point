@@ -6,7 +6,7 @@ const B = 'mc-b';
 const S = { cls: 'mc-s', font: 13 };
 const diamond = (x, y, r, cls) => path(`M${x} ${y - r}L${x + r} ${y}L${x} ${y + r}L${x - r} ${y}Z`, cls);
 const tick = (x, y) => path(`M${x - 7} ${y}l5 5l9 -10`, 'mc-ladder');
-const cross = (x, y) => path(`M${x - 5} ${y - 5}l10 10M${x + 5} ${y - 5}l-10 10`, 'mc-lost');
+const cross = (x, y) => path(`M${x - 5} ${y - 5}l10 10M${x + 5} ${y - 5}l-10 10`, 'mc-axis');
 const dot = (x, y, r, cls) => el('circle', { class: cls, cx: x, cy: y, r });
 const ring = (x, y) => dot(x, y, 7, 'mc-ext-solid');
 
@@ -22,10 +22,10 @@ export function tollgates(m, L) {
     out.push(diamond(62, y + 49, 11, 'mc-node-on'));
     if (i < k - 1) out.push(line(62, y + 36, 62, y + 40, 'mc-line'), line(62, y + 58, 62, y + h, 'mc-line'));
   });
-  m.stages.forEach(([a, b]) => {
+  m.stages.forEach(([a, b], n) => {
     const [y0, y1] = [40 + a * h + 3, 40 + b * h + 33];
     out.push(path(`M150 ${y0}H162V${y1}H150`, 'mc-arc'), line(162, (y0 + y1) / 2, 180, (y0 + y1) / 2, 'mc-line'));
-    out.push(rect(182, (y0 + y1) / 2 - 17, 108, 34, 'mc-ext'));
+    out.push(rect(182, (y0 + y1) / 2 - 17, 108, 34, 'mc-ext'), ...text(236, (y0 + y1) / 2, String(n + 1), { cls: B }));
   });
   out.push(line(75, 40 + 49, 126, 40 + 49, 'mc-thin'), ...text(130, 40 + 49, L(m.gate), { width: 100, anchor: 'start', ...S }));
   return [out, 40 + k * h + 2];
@@ -93,23 +93,23 @@ export function sizes(m, L) {
 // Five sliders, each with its own two ends in its name and a knob where this project stands.
 export function fiveknobs(m, L) {
   need(m.rows.length === 5, 'rows: five');
-  const out = [];
+  const out = [...text(2, 14, L(m.low), { width: 140, anchor: 'start', cls: 'mc-m' }), ...text(298, 14, L(m.high), { width: 140, anchor: 'end', cls: 'mc-m' })];
   m.rows.forEach((r, i) => {
     need(r.at >= 0 && r.at <= 100, 'a knob outside its line');
-    const y = 2 + i * 60;
+    const y = 26 + i * 60;
     out.push(...text(2, y + 12, L(r.label), { width: 296, anchor: 'start', cls: B }));
     out.push(line(14, y + 38, 286, y + 38, 'mc-axis'), line(14, y + 31, 14, y + 45, 'mc-axis'), line(286, y + 31, 286, y + 45, 'mc-axis'), dot(14 + r.at * 2.72, y + 38, 9, 'mc-dot-on'));
   });
-  return [out, 302];
+  return [out, 326];
 }
 
 // One line with two deliveries for the part that is planned, loops for the part that is made in rounds, a border between.
 export function mixed(m, L) {
-  const out = [...text(2, 14, L(m.fixed), { width: 290, anchor: 'start', cls: B })];
+  const out = [...text(2, 14, `${L(m.hard)}: ${L(m.fixed)}`, { width: 290, anchor: 'start', cls: B })];
   out.push(line(8, 66, 282, 66, 'mc-spine'), arrow(294, 66, 1, 0), diamond(112, 66, 12, 'mc-node-on'), diamond(232, 66, 12, 'mc-node-on'));
   out.push(...text(112, 94, L(m.delivery), { width: 110, ...S }), ...text(232, 94, L(m.delivery), { width: 110, ...S }));
   out.push(line(2, 130, 298, 130, 'mc-dash'), ...text(298, 118, L(m.border), { width: 100, anchor: 'end', cls: 'mc-m mc-s', font: 13 }));
-  out.push(...text(2, 154, L(m.rounds), { width: 290, anchor: 'start', cls: B }));
+  out.push(...text(2, 154, `${L(m.soft)}: ${L(m.rounds)}`, { width: 290, anchor: 'start', cls: B }));
   for (let i = 0; i < 4; i++) {
     const x = 40 + i * 72;
     out.push(path(`M${x + 24} ${204}A24 24 0 1 1 ${x + 12} ${183}`, 'mc-curve'), arrow(x + 22, 189, 1, 0.6));
@@ -167,19 +167,19 @@ export function tickgrid(m, L) {
   const end = 36 + m.rows.length * 54;
   const at = m.rows.findIndex((r) => r.decides);
   need(at >= 0, 'one row decides');
-  out.push(...text(10, end + 18, L(m.decides), { width: 280, anchor: 'start', cls: B }), path(`M5 ${end + 8}V${36 + at * 54 + 48}`, 'mc-arc'));
+  out.push(...text(10, end + 18, L(m.decides), { width: 280, anchor: 'start', cls: B }));
   return [out, end + 34];
 }
 
 // One system holds the fact, two others show it.
 export function onehome(m, L) {
   const out = [path('M80 66L150 14L220 66', 'mc-ladder'), rect(88, 66, 124, 82, 'mc-cell-on'), ...text(150, 48, L(m.home), { width: 100, cls: B })];
-  out.push(...text(150, 92, L(m.system), { width: 116, cls: 'mc-b mc-on' }), ...text(150, 126, L(m.fact), { width: 116, cls: 'mc-on' }));
+  out.push(...text(150, 92, L(m.system), { width: 116, cls: 'mc-b mc-on' }), ...text(150, 126, `${L(m.fact)}: 40`, { width: 116, cls: 'mc-on' }));
   m.screens.forEach((s, i) => {
     const x = i ? 176 : 8;
     const cx = x + 58;
     out.push(path(`M150 148V168H${cx}V204`, 'mc-arc'), arrow(cx, 212, 0, 1));
-    out.push(rect(x, 214, 116, 72, 'mc-frame'), ...text(cx, 238, L(s.name), { width: 108, cls: B }), ...text(cx, 266, L(m.fact), { width: 108, cls: 'mc-m mc-s', font: 13 }), line(cx - 20, 298, cx + 20, 298, 'mc-axis'), line(cx, 286, cx, 298, 'mc-axis'));
+    out.push(rect(x, 214, 116, 72, 'mc-frame'), ...text(cx, 238, L(s.name), { width: 108, cls: B }), ...text(cx, 266, `${L(m.fact)}: 40`, { width: 108, cls: 'mc-m mc-s', font: 13 }), line(cx - 20, 298, cx + 20, 298, 'mc-axis'), line(cx, 286, cx, 298, 'mc-axis'));
     out.push(...text(i ? 294 : 6, 180, L(s.how), { width: 80, anchor: i ? 'end' : 'start', cls: 'mc-m mc-s', font: 13 }));
   });
   return [out, 302];
@@ -197,13 +197,13 @@ export function cutoff(m, L) {
 
 // A tile of a dashboard with one number, and four places to look before you believe it.
 export function reporttile(m, L) {
-  const [page, filter, date, what] = m.asks;
-  const out = [rect(2, 2, 296, 320, 'mc-frame', 8), rect(14, 14, 190, 30, 'mc-cell', 4), ...text(22, 29, L(page), { width: 176, anchor: 'start', cls: B })];
-  out.push(rect(14, 54, 272, 34, 'mc-ext', 17), ...text(150, 71, L(filter), { width: 260, cls: B }));
+  const [page, filter, date, what] = m.asks.map(([k, v]) => `${L(k)}: ${L(v)}`);
+  const out = [rect(2, 2, 296, 320, 'mc-frame', 8), rect(14, 14, 190, 30, 'mc-cell', 4), ...text(22, 29, page, { width: 176, anchor: 'start', cls: B })];
+  out.push(rect(14, 54, 272, 34, 'mc-ext', 17), ...text(150, 71, filter, { width: 260, cls: B }));
   out.push(...text(150, 122, L(m.title), { width: 260, cls: 'mc-m' }), ...text(150, 160, m.value, { cls: 'mc-big' }));
   [30, 46, 38, 52, 44, 24].forEach((v, i) => out.push(rect(76 + i * 26, 238 - v, 18, v, i === 5 ? 'mc-node-on' : 'mc-cell', 2)));
-  out.push(line(14, 248, 286, 248, 'mc-thin'), ...text(16, 268, L(date), { width: 270, anchor: 'start', cls: B }));
-  out.push(...text(16, 298, L(what), { width: 270, anchor: 'start', cls: B }));
+  out.push(line(14, 248, 286, 248, 'mc-thin'), ...text(16, 268, date, { width: 270, anchor: 'start', cls: B }));
+  out.push(...text(16, 298, what, { width: 270, anchor: 'start', cls: B }));
   return [out, 324];
 }
 

@@ -85,10 +85,10 @@ export default {
     },
     parts: [
       [L('Kolommen', 'Columns'), L('De maanden 1 tot 6. Zo zie je wanneer het druk wordt.', 'Months 1 to 6. So you see when it gets busy.')],
-      [L('Rijen', 'Rows'), L('Elk overleg met zijn opbrengst erachter. Lukt dat niet, schrap het dan.', 'Each meeting with its output after it. If you cannot name one, drop it.')],
+      [L('Rijen', 'Rows'), L('Eén rij per overleg. Kun je er geen opbrengst bij noemen, dan hoort het er niet op.', 'One row per meeting. If you cannot name an output for it, it does not belong there.')],
       [L('Streep en ruit', 'Stroke and diamond'), L('Streepjes keren vaak terug; ruiten zijn de weinige grote momenten.', 'Strokes come back often; diamonds are the few big moments.')],
     ],
-    work: L('Een project om de fietsenstalling van een school te vernieuwen zet alle overleggen op één vel en ziet: in maand 3 vallen er zeven in één week.', 'A project to renew a school’s bike shed puts all meetings on one page and sees: in month 3 seven of them fall in one week.'),
+    work: L('Een project om de fietsenstalling van een school te vernieuwen zet alle overleggen op één vel en ziet: de stuurgroep van maand 2 valt in de vakantie.', 'A project to renew a school’s bike shed puts all meetings on one page and sees: the steering group of month 2 falls in the holidays.'),
   },
 
   'pm.formats.kickoff.preread': {
@@ -121,7 +121,7 @@ export default {
     by: L('Eigen tekening van deze les', 'Our own drawing of this lesson'),
     alt: L('Een pagina: een doelzin, rollen en ritme naast elkaar, werkafspraken als regels en drie acties met een naam en een datum.', 'One page: a goal sentence, roles and rhythm side by side, working agreements as lines and three actions with a name and a date.'),
     draw: {
-      title: L('Verslag kick-off', 'Kick-off report'),
+      title: L('Verslag', 'Report'),
       blocks: [
         { head: L('doelzin', 'goal sentence'), sketch: 'one' },
         { head: L('rollen', 'roles'), sketch: 'people', half: true },
@@ -135,7 +135,7 @@ export default {
       [L('Eerste acties', 'First actions'), L('Elk met een eigenaar en een datum, in de twee vakjes.', 'Each with an owner and a date, in the two small boxes.')],
       [L('Binnen 24 uur', 'Within 24 hours'), L('Zo snel verstuurd onthoudt niemand het anders.', 'Sent that fast, nobody remembers it differently.')],
     ],
-    work: L('Na de start van een zwemgala krijgt iedereen dezelfde avond het verslag kick-off. Bij de actie “zwembad boeken” staan Noor en 3 februari.', 'After the start of a swimming gala everyone gets the kick-off report that evening. The action “book the pool” shows Noor and 3 February.'),
+    work: L('Na de start van een zwemgala krijgt iedereen dezelfde avond het verslag. Bij de actie “zwembad boeken” staan Noor en 3 februari.', 'After the start of a swimming gala everyone gets the report that evening. The action “book the pool” shows Noor and 3 February.'),
   },
 
   'pm.formats.system.cadence': {
@@ -257,14 +257,14 @@ export default {
       blocks: [
         { head: L('staat vast', 'fixed'), sketch: 'lines', half: true },
         { head: L('is open', 'open'), sketch: 'lines', half: true },
-        { head: L('de uitkomst gaat naar', 'the output goes to'), sketch: 'lines' },
+        { head: L('wat ermee gebeurt', 'what happens to it'), sketch: 'lines' },
         { head: L('wie beslist', 'who decides'), sketch: 'people' },
       ],
     },
     parts: [
       [L('Sessiecontract', 'Session contract'), L('Vul dit voor de sessie met de sponsor in, niet alleen.', 'Fill this session contract in with the sponsor before the session, not on your own.')],
       [L('Staat vast en is open', 'Fixed and open'), L('Alles vast? Dan is het een presentatie en noem je het zo.', 'Everything fixed? Then it is a presentation and you call it that.')],
-      [L('Uitkomst en beslisser', 'Output and decider'), L('Vul in waar de uitkomst gaat naar en wie beslist. Dan weet de groep waar haar ideeën blijven.', 'Fill in where the output goes to and who decides, so the group knows what happens to it.')],
+      [L('Uitkomst en beslisser', 'Output and decider'), L('Vul in wat ermee gebeurt en wie beslist, zodat de groep dat vooraf weet.', 'Fill in what happens to it and who decides, so the group knows that beforehand.')],
     ],
     work: L('Voor een sessie over nieuwe openingstijden van een buurtwinkel staat vast: zondag dicht. Open: de avonden. De eigenaar beslist en meldt het in maart.', 'For a session on a corner shop’s opening hours, Sunday closed is fixed. The evenings are open. The owner decides and reports in March.'),
   },
@@ -322,7 +322,7 @@ export default {
       ],
     },
     parts: [
-      [L('Wat', 'What'), L('Eén zin die niemand anders kan lezen.', 'One sentence that cannot be read two ways.')],
+      [L('Wat', 'What'), L('Eén zin die je maar op één manier kunt lezen.', 'One sentence that can only be read one way.')],
       [L('Door wie', 'By whom'), L('Met naam, zodat vragen bij de juiste persoon komen.', 'With a name, so questions reach the right person.')],
       [L('Waarom', 'Why'), L('Wie later twijfelt, leest de reden en hoeft niet te gissen.', 'Whoever doubts later reads the reason and need not guess.')],
     ],
@@ -380,7 +380,7 @@ export default {
     by: L('Eigen tekening van het voorbeeld in deze les', 'Our own drawing of the example in this lesson'),
     alt: L('Een leidraad van een pagina met vijf vakken: een gewone week, knelpunten, wat blijven moet, wat veranderen en wie nog meer.', 'A one-page guide with five boxes: a normal week, snags, what should stay, what to change and whom else.'),
     draw: {
-      title: L('Leidraad, 45 minuten', 'Guide, 45 minutes'),
+      title: L('Interviewleidraad', 'Interview guide'),
       blocks: [
         { head: L('gewone week', 'normal week'), sketch: 'lines' },
         { head: L('knelpunten', 'snags'), sketch: 'lines' },
@@ -394,7 +394,7 @@ export default {
       [L('Volgorde', 'Order'), L('Begin breed met de week, eindig met wie je nog moet spreken.', 'Start wide with the week, end with whom you should still see.')],
       [L('Geen oplossingen', 'No solutions'), L('Luisteren is het werk; jouw ideeën bewaar je voor later.', 'Listening is the work; keep your ideas for later.')],
     ],
-    work: L('Een vrijwilligerscoördinator van een voedselbank houdt de leidraad, 45 minuten per gesprek, op schoot en schrijft onder elk kopje de woorden van de ander.', 'A food bank volunteer coordinator keeps the guide, 45 minutes per talk, on their lap and writes the other person’s words under each heading.'),
+    work: L('Een coördinator van een voedselbank houdt de interviewleidraad op schoot en schrijft onder elk kopje de woorden van de ander. Een gesprek duurt 45 minuten.', 'A food bank coordinator keeps the interview guide on their lap and writes the other person’s words under each heading. A talk takes 45 minutes.'),
   },
 
   'pm.formats.interviews.theme': {

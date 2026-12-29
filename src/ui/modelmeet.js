@@ -61,7 +61,7 @@ export function logsheet(m, L) {
     r.marks.forEach((c, i) => {
       const cx = xs[i + 1] + m.widths[i + 1] / 2;
       if (c === true) out.push(path(`M${cx - 7} ${y + 23}l5 5l9 -10`, 'mc-ladder'));
-      else if (c === false) out.push(path(`M${cx - 5} ${y + 18}l10 10M${cx + 5} ${y + 18}l-10 10`, 'mc-lost'));
+      else if (c === false) out.push(path(`M${cx - 5} ${y + 18}l10 10M${cx + 5} ${y + 18}l-10 10`, 'mc-axis'));
       else if (c === '') out.push(line(cx - 16, y + 30, cx + 16, y + 30, 'mc-lost'));
       else out.push(...text(cx, y + 23, String(c), { width: m.widths[i + 1], cls: B }));
     });
