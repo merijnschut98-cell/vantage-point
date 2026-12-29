@@ -79,7 +79,7 @@ export default {
       x: L('tijd', 'time'), y: L('spanning', 'voltage'),
       lines: [
         { name: L('wat de opening aankan', 'what the gap can take'), pts: [[0, 4], [8, 30], [18, 52], [32, 70], [50, 82], [70, 89], [100, 93]] },
-        { name: L('wederkerende spanning', 'recovery voltage'), pts: [[0, 0], [7, 16], [14, 42], [22, 62], [29, 66], [37, 55], [46, 40], [55, 44], [64, 56], [73, 54], [84, 47], [100, 51]] },
+        { name: L('wederkerende spanning', 'recovery voltage'), pts: [[0, 0], [7, 11], [14, 28], [22, 47], [29, 55], [37, 46], [46, 33], [55, 37], [64, 48], [73, 46], [84, 40], [100, 43]] },
       ],
     },
     parts: [
@@ -143,7 +143,7 @@ export default {
         { name: L('grootste', 'largest'), pts: [[0, 94], [15, 74], [30, 62], [50, 51], [75, 42], [100, 36]] },
         { name: L('kleinste', 'smallest'), pts: [[0, 68], [15, 53], [30, 44], [50, 35], [75, 28], [100, 23]] },
       ],
-      level: { y: 14, label: L('instelling van de beveiliging', 'protection setting') },
+      level: { y: 14, label: L('instelling van de beveiliging', 'protection setting'), below: true },
     },
     parts: [
       P('Grootste', 'Largest', 'Alle bronnen aan, vlak bij het station. Op dit zwaarste geval kies je het materiaal.', 'All sources on, close to the station. You choose the equipment for this heaviest case.'),
@@ -177,7 +177,7 @@ export default {
     alt: L('Links het onderstation van de netbeheerder, rechts het klantstation, de transformator en de fabriek. Een stippellijn scheidt de twee.', 'On the left the grid operator’s station, on the right the customer station, transformer and factory. A dashed line separates them.'),
     draw: { grid: L('netbeheerder', 'grid operator'), customer: L('klant', 'customer'), station: L('station', 'station'), breaker: L('klantstation', 'customer station'), trafo: L('trafo', 'transformer'), factory: L('fabriek', 'factory'), line: L('eigendomsgrens', 'ownership boundary') },
     parts: [
-      P('Netbeheerder', 'Grid operator', 'Het station en de kabel tot aan de grens zijn van hem.', 'The station and the cable up to the line are theirs.'),
+      P('Netbeheerder', 'Grid operator', 'Het station en de kabel tot aan de grens zijn van de netbeheerder.', 'The station and the cable up to the line are theirs.'),
       P('Eigendomsgrens', 'Ownership boundary', 'De aansluitovereenkomst zegt waar de lijn loopt. Dat kan per aansluiting anders zijn.', 'The connection agreement says where the line runs. It can differ per connection.'),
       P('Klant', 'Customer', 'Het klantstation, de trafo en alles daarachter in de fabriek zijn van de klant, met de plichten erbij.', 'The customer station, the transformer and all behind it in the factory are the customer’s, duties included.'),
     ],

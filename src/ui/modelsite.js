@@ -22,7 +22,7 @@ export function duo(m, L) {
   }
   if (level) {
     out.push(line(x0, Y(level.y), x1, Y(level.y), 'mc-stop'));
-    out.push(...small(level.right ? x1 : x0 + 6, Y(level.y) + (level.below ? 13 : -9), L(level.label), { anchor: level.right ? 'end' : 'start', width: 200 }));
+    out.push(...small(level.right ? x1 : x0 + 6, Y(level.y) + (level.below ? 13 : -9), L(level.label), { anchor: level.right ? 'end' : 'start', width: 250 }));
   }
   out.push(line(x0, y0, x1, y0, 'mc-axis'), line(x0, y0, x0, y1 - 12, 'mc-axis'));
   lines.forEach((l, i) => out.push(trace(l.pts.map(([x, y]) => [X(x), Y(y)]), i ? 'mc-dash' : 'mc-curve')));
@@ -73,7 +73,7 @@ export function shift(m, L) {
   const side = (x, dir, s, on) => {
     out.push(rect(x - 30, 62, 60, 56, 'mc-gap', 4), path(`M${x - 36} 62L${x} 42L${x + 36} 62`, 'mc-frame'));
     out.push(rect(x - 6, 92, 12, 26, 'mc-cell', 1));
-    out.push(line(x, dir < 0 ? 128 : 160, x, dir < 0 ? 152 : 136, 'mc-arc'), arrow(x, dir < 0 ? 162 : 126, 0, -dir, 'mc-head', 13));
+    out.push(line(x, dir < 0 ? 128 : 160, x, dir < 0 ? 152 : 136, on ? 'mc-rule' : 'mc-arc'), arrow(x, dir < 0 ? 162 : 126, 0, -dir, on ? 'mc-head-bone' : 'mc-head', 13));
     out.push(...text(x, 192, L(s), { width: 130, cls: on ? 'mc-b mc-on' : 'mc-b' }));
   };
   side(72, -1, m.less, true);

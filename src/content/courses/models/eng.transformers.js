@@ -142,7 +142,7 @@ export default {
       P('XLPE', 'XLPE', 'De nieuwe familie: kunststof isolatie, een aardscherm en een buitenmantel. Droog en lichter.', 'The new family: plastic insulation, an earth screen and an outer jacket. Dry and lighter.'),
       P('Schematisch', 'Schematic', 'Getekend met één geleider. Echte kabels hebben er vaak drie, en nog dunne tussenlagen.', 'Drawn with one conductor. Real cables often have three, and thin extra layers.'),
     ],
-    work: L('Bij graafwerk komt een kabel bloot met een loden mantel. Vraag welk jaar hij ongeveer is en of de moffen in de buurt bekend zijn.', 'Digging exposes a cable with a lead sheath. Ask roughly what year it dates from and whether the joints nearby are known.'),
+    work: L('Op een tekening staat een kabel van vijftig jaar oud met een loden mantel. Vraag of de moffen op dat tracé bekend zijn.', 'A drawing shows a fifty-year-old cable with a lead sheath. Ask whether the joints on that route are known.'),
   },
 
   // Pulse echo location: the echo time covers the distance twice (lesson text).

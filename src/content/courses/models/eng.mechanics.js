@@ -83,7 +83,7 @@ export default {
     parts: [
       P('Recht omhoog', 'Straight up', 'Twee poten naast elkaar delen de last eerlijk: ieder de helft.', 'Two legs side by side share the load fairly: half each.'),
       P('Wijder', 'Wider', 'De poten trekken nu ook naar elkaar toe. Die extra kracht tilt niets op.', 'The legs now also pull towards each other. That extra force lifts nothing.'),
-      P('120 graden', '120 degrees', 'De kracht in elke poot, als deel van de last, is hier alles: twee stroppen helpen niet meer.', 'The force in each leg, as a share of the load, is everything: two slings stop helping.'),
+      P('120 graden', '120 degrees', 'De kracht in elke poot, als deel van de last, is hier alles: de tweede strop helpt niet.', 'The force in each leg, as a share of the load, is everything: two slings stop helping.'),
     ],
     work: L('Iemand pakt een kortere strop omdat die toevallig klaarligt. De poten komen dan wijder te staan. Vraag of de strop daarvoor gemaakt is.', 'Someone grabs a shorter sling because it is at hand. The legs then spread wider. Ask whether the sling is made for that.'),
   },
@@ -178,7 +178,7 @@ export default {
     draw: {
       x: L('tijd', 'time'), y: L('spanning', 'stress'),
       lines: [{ pts: [[0, 55], [4, 68], [8, 78], [12, 82], [16, 78], [20, 68], [24, 55], [28, 42], [32, 32], [36, 28], [40, 32], [44, 42], [48, 55], [52, 68], [56, 78], [60, 82], [64, 78], [68, 68], [72, 55]] }],
-      level: { y: 55, label: L('middenspanning', 'mean stress'), right: true },
+      level: { y: 55, label: L('middenspanning', 'mean stress'), right: true, below: true },
       spans: [{ x: 76, from: 55, to: 82, label: L('amplitude', 'amplitude'), width: 66 }, { x: 36, from: 28, to: 82, label: L('wijdte', 'range'), width: 60, dy: 22 }],
     },
     parts: [

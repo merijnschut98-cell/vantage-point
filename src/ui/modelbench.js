@@ -71,8 +71,8 @@ export function weldtoe(m, L) {
   out.push(path('M126 190L80 190Q108 172 126 138Z', 'mc-cell-on'), path('M162 190L208 190Q180 172 162 138Z', 'mc-cell-on'));
   out.push(path('M80 190L70 198L78 204L66 214', 'mc-spine'), dot(80, 190, 12, 'mc-lost'), dot(208, 190, 6, 'mc-dot-on'));
   for (const y of [203, 217]) out.push(line(10, y, 52, y, 'mc-line'), arrow(4, y, -1, 0, 'mc-head-m', 8), line(248, y, 290, y, 'mc-line'), arrow(296, y, 1, 0, 'mc-head-m', 8));
-  out.push(line(80, 182, 48, 120, 'mc-axis'), line(206, 184, 236, 132, 'mc-axis'), line(176, 164, 210, 84, 'mc-axis'));
-  out.push(...text(46, 104, L(m.toe), { width: 90, cls: 'mc-b' }), ...text(240, 118, L(m.pull), { width: 100, cls: 'mc-s' }), ...text(228, 70, L(m.weld), { width: 90, cls: 'mc-b' }));
+  out.push(line(80, 182, 48, 120, 'mc-axis'), line(176, 164, 210, 84, 'mc-axis'));
+  out.push(...text(46, 104, L(m.toe), { width: 90, cls: 'mc-b' }), ...text(252, 160, L(m.pull), { width: 90, cls: 'mc-s' }), ...text(228, 70, L(m.weld), { width: 90, cls: 'mc-b' }));
   out.push(...small(70, 248, L(m.crack), { width: 130 }), ...small(230, 248, L(m.plate), { width: 110, cls: 'mc-m' }));
   return [out, 266];
 }
@@ -124,7 +124,7 @@ export function clockface(m, L) {
 export function cablecut(m, L) {
   need(m.cables.length === 2 && m.cables.every((c) => c.layers.length >= 3 && c.layers.length <= 4), 'cables: two, three or four layers each');
   const out = [];
-  const cls = { jacket: 'mc-node', armour: 'mc-lost', lead: 'mc-cell-on', paper: 'mc-zone', plastic: 'mc-zone', screen: 'mc-cell', core: 'mc-stripe' };
+  const cls = { jacket: 'mc-node', armour: 'mc-lost', lead: 'mc-cell-on', paper: 'mc-gap', plastic: 'mc-gap', screen: 'mc-cell-on', core: 'mc-stripe' };
   m.cables.forEach((c, i) => {
     const y = 4 + i * 150;
     out.push(...text(150, y + 12, L(c.name), { width: 290, cls: 'mc-b' }));
