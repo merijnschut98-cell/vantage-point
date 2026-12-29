@@ -79,7 +79,7 @@ const tapCard = async (page) => { await page.locator('.sheet-card.deck-top .shee
 const shot = async (page, name) => { if (SHOTS) await page.screenshot({ path: `${SHOTS}/${name}.png` }); };
 
 try {
-  for (const [width, height, k] of [[412, 915, 1], [360, 740, 1], [360, 740, 1.3]]) for (const scheme of ['light', 'dark']) for (const lang of ['nl', 'en']) {
+  for (const [width, height, k] of [[412, 915, 1], [360, 740, 1], [360, 740, 1.3], [360, 740, 2]]) for (const scheme of ['light', 'dark']) for (const lang of ['nl', 'en']) {
     const { ctx, page, seen } = await open({ width, height, scheme, lang });
     await scale(page, k);
     const pictures = (width === 412 && scheme === 'light' && lang === 'nl') || (width === 360 && k === 1 && scheme === 'dark' && lang === 'nl');
@@ -89,6 +89,7 @@ try {
       await toModule(page, id);
       if (pictures) await shot(page, `${name}-module`);
       await toSheet(page);
+      check(await page.evaluate(() => document.activeElement === document.querySelector('.sheet-names')), `${tag}: the focus is on the name of the screen`);
       const n = 1 + metaOf(id).topics.length;
       for (let i = 0; i < n; i += 1) {
         const sides = i ? ['front', 'back'] : ['front'];
