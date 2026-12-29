@@ -73,7 +73,7 @@ export function xmr(m, L) {
   out.push(...muted(150, 166, L(m.natural)));
   out.push(...bold(8, 194, L(m.jumps), { anchor: 'start' }));
   out.push(flat(R(url), 'mc-dash'), line(8, R(mr), 292, R(mr), 'mc-frame'), line(8, R(0), 292, R(0), 'mc-thin'));
-  jumps.forEach((j, i) => out.push(rect(X(i + 1) - 5, R(j), 10, R(0) - R(j), j > url ? 'mc-node-on' : 'mc-cell', 1)));
+  jumps.forEach((j, i) => out.push(rect(X(i + 1) - 5, R(j), 10, R(0) - R(j), j > url ? 'mc-head' : 'mc-head-m', 1)));
   out.push(...muted(150, 316, L(m.upper)));
   return [out, 326];
 }
@@ -174,7 +174,7 @@ export function noted(m, L) {
 // A pair of scales: what waiting costs against what a wrong choice costs.
 export function costscales(m, L) {
   need(m.wait.length === 3 && m.wrong.length >= 2 && m.wrong.length <= 3, 'three costs of waiting, two or three of a wrong choice');
-  const out = [line(150, 40, 150, 92, 'mc-spine'), line(62, 48, 238, 48, 'mc-spine'), dot(150, 48, 8, 'mc-head'), arrow(150, 108, 0, -1, 'mc-head', 20), ...bold(150, 14, L(m.weigh))];
+  const out = [line(150, 40, 150, 92, 'mc-spine'), line(62, 48, 238, 48, 'mc-spine'), dot(150, 48, 8, 'mc-head'), line(124, 94, 176, 94, 'mc-spine'), ...bold(150, 14, L(m.weigh))];
   [[2, 74, m.waitName, m.wait], [154, 226, m.wrongName, m.wrong]].forEach(([x, cx, name, list]) => {
     out.push(line(cx, 48, cx - 56, 112, 'mc-thin'), line(cx, 48, cx + 56, 112, 'mc-thin'));
     out.push(rect(x, 112, 144, 46, 'mc-cell-on'), ...bold(x + 72, 135, L(name), { width: 140, cls: 'mc-on' }));

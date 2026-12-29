@@ -59,11 +59,10 @@ export default {
     parts: [
       P('X', 'X', 'Elke waarde op volgorde. De grenzen zijn het gemiddelde plus en min 2,66 keer het gemiddelde bewegend bereik.', 'Every value in order. The limits are the average plus and minus 2.66 times the average moving range.'),
       P('mR', 'mR', 'Het verschil tussen een waarde en de waarde ervoor, zonder op het teken te letten.', 'The difference between a value and the one before, ignoring the sign.'),
-      P('Signaal', 'Signal', 'Een punt buiten de grenzen, een lange reeks, of een sprong boven de bovengrens van het bereik.', 'A point outside the limits, a long run, or a jump above the upper range limit.'),
-      P('Niet de klant', 'Not the customer', 'De grenzen zeggen wat het proces uit zichzelf doet, niet wat de klant wil.', 'The limits say what the process does by itself, not what the customer wants.'),
+      P('Signaal', 'Signal', 'Een punt buiten de grenzen, een lange reeks of een te grote sprong.', 'A point outside the limits, a long run or too big a jump.'),
     ],
     work: L('Een apotheek telt per week rond de 43 recepten voor een nieuw middel. In één week springt het van 38 naar 55. Eerst de telling controleren.', 'A pharmacy counts about 43 prescriptions a week for a new medicine. In one week it jumps from 38 to 55. First check the count.'),
-    by: L('Walter Shewhart bedacht de kaart; de waarden zijn van ons.', 'Walter Shewhart devised the chart; the values are ours.'),
+    by: L('Walter Shewhart; waarden van ons.', 'Walter Shewhart; values ours.'),
     source: 'https://en.wikipedia.org/wiki/Shewhart_individuals_control_chart',
   },
 
@@ -77,16 +76,16 @@ export default {
       asks: [L('Ernstig geval', 'Serious case'), L('Actiegrens', 'Action line'), L('Signaal', 'Signal')],
       does: [L('Altijd uitzoeken', 'Always look into it'), L('Doen wat is afgesproken', 'Do what was agreed'), L('Telling controleren, dan de oorzaak', 'Check the count, then the cause')],
       yes: L('ja', 'yes'), no: L('nee', 'no'),
-      end: L('Noteren: geen actie', 'Note it: no action'),
+      end: L('Noteren, geen actie', 'Note it, no action'),
     },
     parts: [
-      P('Ernstig geval', 'Serious case', 'Altijd uitzoeken, rood of niet. Kan er nu iemand gewond raken, ga dan direct naar de vloer.', 'Always look into it, red or not. If someone could get hurt now, go straight to the floor.'),
+      P('Ernstig geval', 'Serious case', 'Altijd uitzoeken, rood of niet. Direct gevaar? Meteen naar de vloer.', 'Always look into it, red or not. Danger now? Straight to the floor.'),
       P('Actiegrens', 'Action line', 'Is hij overschreden: doen wat is afgesproken.', 'If it is crossed: do what was agreed.'),
-      P('Signaal', 'Signal', 'Ja: telling controleren, dan de oorzaak zoeken. Nee: noteren: geen actie.', 'Yes: check the count, then the cause. No: note it: no action.'),
-      P('Tijdens de dienst', 'During the shift', 'Schrijf bij een gemist uur of een gemiste dag meteen de reden op.', 'For a missed hour or day, write the reason down right away.'),
-      P('Niet goed genoeg', 'Not good enough', 'Een te laag niveau, met of zonder signaal, hoort in een verbeterproject.', 'A level that is too low, with or without a signal, goes to an improvement project.'),
+      P('Signaal', 'Signal', 'Ja: telling controleren, dan de oorzaak zoeken. Nee: noteren, geen actie.', 'Yes: check the count, then the cause. No: note it, no action.'),
+      P('Tijdens de dienst', 'During the shift', 'Schrijf bij een gemist uur meteen de reden op.', 'For a missed hour, write the reason down at once.'),
+      P('Niet goed genoeg', 'Not good enough', 'Te laag niveau? Een verbeterproject, ook zonder signaal.', 'Level too low? An improvement project, even without a signal.'),
     ],
-    work: L('In een schoolkantine is de verspilling deze week rood. Niets ernstigs, geen grens over, geen signaal: je noteert het en verandert niets.', 'In a school canteen the food waste is red this week. Nothing serious, no line crossed, no signal: you note it and change nothing.'),
+    work: L('Een schoolkantine verspilt deze week te veel. Niets ernstigs, geen grens over, geen signaal: noteren.', 'A school canteen wastes too much this week. Nothing serious, no line crossed, no signal: note it.'),
   },
 
   'perf.variation.signals.redraw': {
@@ -247,7 +246,7 @@ export default {
     alt: L('Vier regels onder “Zeg vier dingen”: wat je ziet, dat je niets verandert, wanneer je weer kijkt en wat reden tot uitzoeken is.', 'Four lines under “Say four things”: what you see, no change, when you look again and what would make you look.'),
     draw: {
       head: L('Zeg vier dingen', 'Say four things'),
-      rows: [L('Wat je ziet', 'What you see'), L('Dat je niets verandert', 'That you are changing nothing'), L('Wanneer je weer kijkt', 'When you will look again'), L('Wat voor jou reden is', 'What would still make you look into it')],
+      rows: [L('Wat je ziet', 'What you see'), L('Dat je niets verandert', 'That you are changing nothing'), L('Wanneer je weer kijkt', 'When you will look again'), L('Wat voor jou reden is om het toch uit te zoeken', 'What would still make you look into it')],
     },
     parts: [
       P('Hardop', 'Aloud', 'Een uitgesproken keuze kan iemand tegenspreken of aanvullen.', 'A choice said aloud can be challenged or added to.'),
@@ -267,12 +266,12 @@ export default {
       waitName: L('Wachten', 'Waiting'),
       wrongName: L('Fout kiezen', 'Choosing wrong'),
       wait: [L('te late orders', 'late orders'), L('aanbod dat vervalt', 'an offer that lapses'), L('het werk voor het cijfer', 'the work of making the number')],
-      wrong: [L('wat het kost', 'what it costs'), L('terug te draaien', 'easy to undo')],
+      wrong: [L('wat het kost', 'what it costs'), L('lastig terug te draaien', 'hard to undo')],
       note: L('Is de keuze klein en makkelijk terug te draaien, dan is nu beslissen vaak beter.', 'If the choice is small and easy to undo, deciding now is often better.'),
     },
     parts: [
       P('Wachten', 'Waiting', 'Is niet gratis: intussen loopt er iets door, en het cijfer kost werk.', 'Is not free: something goes on meanwhile, and the number takes work.'),
-      P('Fout kiezen', 'Choosing wrong', 'Wat het kost als de keuze verkeerd uitvalt, en of je die terug kunt draaien.', 'What it costs if the choice turns out wrong, and whether it can be undone.'),
+      P('Fout kiezen', 'Choosing wrong', 'Wat het kost als de keuze verkeerd uitvalt, zeker als die lastig terug te draaien is.', 'What it costs if the choice turns out wrong, above all if it is hard to undo.'),
       P('Besluit', 'Decide', 'Zet ze naast elkaar. Kost wachten minder dan fout kiezen, vraag dan het cijfer.', 'Put them side by side. If waiting costs less than choosing wrong, ask for the number.'),
     ],
     work: L('Welke bekers koopt een kantine? Klein en terug te draaien: nu kiezen en na een maand kijken.', 'Which cups should a canteen buy? Small and easy to undo: choose now and look again after a month.'),
@@ -285,12 +284,12 @@ export default {
     alt: L('Vier regels onder “Als-danregel”: wat eruit komt, wie levert, ertussenin en te laat.', 'Four lines under “If-then rule”: what comes out, who delivers, in between and late.'),
     draw: {
       head: L('Als-danregel', 'If-then rule'),
-      rows: [L('Komt er dit uit', 'If this comes out'), L('Wie het cijfer levert', 'Who delivers the number'), L('Als het er tussenin valt', 'If it falls in between'), L('Niet op tijd', 'Is late')],
+      rows: [L('Komt er dit uit, dan doen we dat', 'If this comes out, we do that'), L('Wie het cijfer levert, wanneer', 'Who delivers the number, when'), L('Wat je doet als het er tussenin valt', 'What you do if it falls in between'), L('En als het niet op tijd is', 'And if it is late')],
     },
     parts: [
       P('Vooraf', 'Beforehand', 'Schrijf de regel op voor het cijfer er is, als niemand nog iets te verdedigen heeft.', 'Write the rule before the number arrives, while nobody has anything to defend yet.'),
       P('Als en dan', 'If and then', 'De uitkomst wijst de keuze aan.', 'The answer points to the choice.'),
-      P('Noodplan', 'Fallback', 'Zeg wat je doet als het cijfer ertussenin valt of niet op tijd komt.', 'Say what you do if the number falls in between or does not arrive in time.'),
+      P('Noodplan', 'Fallback', 'En als het niet op tijd is? Spreek ook dat vooraf af.', 'And if it is late? Agree that beforehand too.'),
     ],
     work: L('“Gaat de wasmachine dit kwartaal drie keer of vaker stuk, dan een nieuwe.” Fleur telt en meldt het op 1 april.', '“If the washing machine breaks down three times or more this quarter, we buy a new one.” Fleur counts and reports on 1 April.'),
   },
@@ -318,12 +317,12 @@ export default {
     name: L('Eerlijk terugkijken', 'Looking back fairly'),
     alt: L('Drie stappen omlaag: eerst wat toen bekend was, dan pas de afloop, dan de afspraak voor de volgende keer.', 'Three steps down: first what was known then, only then the outcome, then the agreement for next time.'),
     draw: { steps: [
-      { label: L('Toen', 'Then'), ask: L('Wat wist men toen, wat was er afgesproken en welke keuzes waren er?', 'What was known then, what had been agreed and which choices were there?') },
+      { label: L('Toen', 'Then'), ask: L('Wat wist men toen, wat was er afgesproken?', 'What was known then, what had been agreed?') },
       { label: L('Afloop', 'Outcome'), ask: L('Pas daarna de afloop', 'Only then the outcome') },
       { label: L('Volgende keer', 'Next time'), ask: L('Moet de lijn of de afspraak anders voor de volgende keer?', 'Should the line or the agreement change for next time?') },
     ] },
     parts: [
-      P('Toen', 'Then', 'Pak de notitie van toen. Uit het geheugen lijkt het of je het had kunnen zien.', 'Take the note from then. From memory it seems you could have seen it coming.'),
+      P('Toen', 'Then', 'Wat wist men toen, wat was er afgesproken? Pak daarvoor de notitie van toen.', 'What was known then, what had been agreed? Take the note from then.'),
       P('Afloop', 'Outcome', 'Die komt pas daarna, zodat hij niet herschrijft wat redelijk was.', 'It comes only afterwards, so it cannot rewrite what was reasonable.'),
       P('Volgende keer', 'Next time', 'Pas de lijn of de afspraak aan als daar reden voor is.', 'Change the line or the agreement if there is reason to.'),
     ],
