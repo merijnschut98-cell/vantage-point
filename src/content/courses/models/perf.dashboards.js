@@ -106,12 +106,12 @@ export default {
       names: [L('plaats', 'position'), L('lengte', 'length'), L('hoek', 'angle'), L('oppervlak', 'area')],
     },
     parts: [
-      P('Plaats is het makkelijkst', 'Position is easiest', 'Punten op één as en staven vanaf dezelfde lijn vergelijk je het nauwkeurigst.', 'Points on one axis and bars from the same line are what you compare most accurately.'),
-      P('Lengte', 'Length', 'Beginnen staven niet op dezelfde lijn, dan moet je hun lengte schatten. Dat is lastiger.', 'If bars do not start on the same line, you have to judge their length. That is harder.'),
-      P('Hoek en oppervlak', 'Angle and area', 'Taartpunten vergelijk je nog minder goed. Cirkels van verschillende grootte zijn het lastigst.', 'You compare pie slices less well still. Circles of different sizes are the hardest.'),
-      P('De proef', 'The experiment', 'Mensen schatten hoeveel procent de ene vorm was van de andere. Andere taken zijn hier niet getest.', 'People judged what percentage one shape was of another. Other tasks were not tested here.'),
+      P('Plaats is het makkelijkst', 'Position is easiest', 'Punten op één as en staven vanaf dezelfde lijn vergelijk je het nauwkeurigst.', 'You compare points on one axis and bars from the same line most accurately.'),
+      P('Lengte', 'Length', 'Beginnen staven niet op dezelfde lijn, dan schat je hun lengte. Dat is lastiger.', 'If bars do not start on the same line, you judge their length. That is harder.'),
+      P('Hoek en oppervlak', 'Angle and area', 'Taartpunten zijn nog lastiger. Cirkels van verschillende grootte zijn het lastigst.', 'Pie slices are harder still. Circles of different sizes are the hardest.'),
+      P('De proef', 'The experiment', 'Mensen schatten hoeveel procent de ene vorm was van de andere.', 'People judged what percentage one shape was of another.'),
     ],
-    work: L('Een tuincentrum stapelt per maand planten en potten in één kolom. De planten onderaan vergelijk je makkelijk. De potten niet, want die beginnen elke maand op een andere hoogte.', 'A garden centre stacks plants and pots in one column per month. The plants at the bottom are easy to compare. The pots are not, as they start at a different height every month.'),
+    work: L('Een tuincentrum stapelt planten en potten in één kolom per maand. De planten onderaan vergelijk je makkelijk. De potten beginnen steeds op een andere hoogte.', 'A garden centre stacks plants and pots in one column per month. The plants at the bottom are easy to compare. The pots start at a different height each time.'),
   },
 
   'perf.dashboards.clean.labels': {
@@ -167,7 +167,7 @@ export default {
     draw: {
       values: [50, 53, 48, 52, 68, 62, 57, 49, 44, 33, 40, 46, 51, 49, 52], span: 4,
       all: L('de hele periode', 'the whole period'), peak: L('start op een piek', 'start at a peak'), low: L('start in een dal', 'start in a dip'),
-      falls: L('dan zie je een daling', 'you see a fall'), rises: L('dan zie je groei', 'you see growth'),
+      falls: L('een daling', 'a fall'), rises: L('groei', 'growth'),
     },
     parts: [
       P('De hele periode', 'The whole period', 'Het cijfer gaat op en neer en eindigt ongeveer waar het begon.', 'The number goes up and down and ends roughly where it began.'),
@@ -346,12 +346,12 @@ export default {
       limit: L('wat je grafiek niet kan dragen', 'what your chart cannot carry'),
     },
     parts: [
-      P('De boodschap als titel', 'The message as the title', 'Zet erboven wat de directie moet onthouden.', 'Put on top what senior management should remember.'),
-      P('Grafiek', 'Chart', 'Eén grafiek laat die boodschap zien, met periode, eenheid en doel erbij.', 'One chart shows that message, with its period, unit and target.'),
+      P('De boodschap als titel', 'The message as the title', 'Zet erboven wat de directie moet onthouden.', 'Put on top what they should remember.'),
+      P('Grafiek', 'Chart', 'Eén grafiek, met periode, eenheid en doel.', 'One chart, with period, unit and target.'),
       P('Wat het beeld verandert', 'What changes the picture', 'Laat je iets belangrijks weg, noem het dan in één zin.', 'If you leave out something important, mention it in one sentence.'),
       P('Je vraag', 'Your question', 'Zeg of je een besluit wilt, hulp, of alleen dat de directie het weet.', 'Say whether you want a decision, help or only that they know.'),
-      P('Wat de grafiek niet kan', 'What the chart cannot do', 'Zeg dat zelf, voordat een directeur er te veel in leest.', 'Say that yourself, before a director reads too much into it.'),
+      P('Wat de grafiek niet kan', 'What the chart cannot do', 'Zeg dat zelf, dan leest niemand er te veel in.', 'Say so yourself, so nobody reads too much into it.'),
     ],
-    work: L('Een gemeente schrijft: “Wachttijd aan de balie van 12 naar 8 minuten”. Daaronder staan de lijn, een zin over de drukke maandagen en de vraag om een extra loket.', 'A town hall writes: “Waiting time at the desk from 12 to 8 minutes”. Below it are the line, a sentence on busy Mondays and the request for an extra desk.'),
+    work: L('Een gemeente schrijft: “Wachttijd aan de balie van 12 naar 8 minuten”. Daaronder staan de lijn, een zin over drukke maandagen en de vraag om een extra loket.', 'A town hall writes: “Waiting time from 12 to 8 minutes”. Below it are the line, a sentence on busy Mondays and the request for an extra desk.'),
   },
 };
