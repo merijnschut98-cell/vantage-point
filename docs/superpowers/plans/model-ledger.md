@@ -1622,3 +1622,10 @@ Outcome: accepted (merged as delivered), sent back N times, redone.
 | 2026-12-29 | Review of model cards batch 32 | opus | ? | ? | ? | voltage band, blinding, compensation corrected in lessons too |
 | 2026-12-29 | Review of model cards batch 33 (world.power, 34) | opus | 112 | 33 min | 188k | all stay; EU blocking, Thorbecke, thresholds corrected |
 | 2026-12-29 | Review of model cards batch 34 | sonnet | ? | ? | ? | 26 stay, 8 cut |
+| 2026-12-29 | Strength film: 3.1 certificate sentence | sonnet | 39 | 26 min | 190k | rendered nl+en; waits for his upload |
+| 2026-12-29 | Model cards batch 35 (world.history, 27) | sonnet | 97 | 80 min | 136k | built |
+| 2026-12-29 | History round 2: sober lessons, shorter cards, test wired | sonnet | 131 | 132 min | 298k | done |
+| 2026-12-29 | Twelve small faults | sonnet | 110 | 95 min | 338k | 8 repaired, 4 already right or no source |
+| 2026-12-29 | Review of model cards batch 35 (world.history) | opus | ? | 35 min | ? | 25 of 27 stay, 18 changed |
+| 2026-12-29 | Final review of History in the app | opus | 64 | 78 min | 186k | can go live; two gaps in the sober setting closed, 3 safety lessons marked |
+| 2026-12-29 | Fresh reading of 36 changed questions | sonnet | 5 | 2 min | 117k | every answer matches the key; 31 clear, 5 second reading, repaired |

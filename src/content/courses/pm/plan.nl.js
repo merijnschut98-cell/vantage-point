@@ -3579,27 +3579,15 @@ export default {
           why: 'Responsible is wie het werk doet: Kim maakt de planning. Accountable is wie eigenaar is van het resultaat en zegt dat het af is, en dat is één persoon: Bas. Jan denkt vooraf mee in een gesprek, Els krijgt het achteraf te horen.',
         },
         {
-          q: 'In het rollenoverzicht van een project (RACI) krijgt elke persoon per resultaat een letter. Koppel elke letter aan wat die persoon doet.',
+          q: 'Het magazijn krijgt een nieuwe indeling. In het rollenoverzicht (RACI) krijgt ieder een letter. Welke letter past bij welke persoon?',
           kind: 'match',
           pairs: [
-            [
-              'R',
-              'Doet het werk',
-            ],
-            [
-              'A',
-              'Is eigenaar en zegt “dit is af”',
-            ],
-            [
-              'C',
-              'Geeft vooraf input, in gesprek',
-            ],
-            [
-              'I',
-              'Hoort het achteraf',
-            ],
+            ['R', 'Sofie tekent de nieuwe plek van elk schap'],
+            ['A', 'Henk, de chef, verklaart de indeling klaar of stuurt haar terug'],
+            ['C', 'Ali, op de heftruck, zegt voor de keuze waar het krap wordt'],
+            ['I', 'Noor van inkoop krijgt na het besluit de tekening'],
           ],
-          why: 'De letters komen uit het Engels: Responsible, Accountable, Consulted en Informed. Let vooral op de A. Dat is één persoon die mag beslissen dat het af is. Staan er twee, dan wacht iedereen op de ander.',
+          why: 'Sofie maakt de tekening, dus zij is Responsible. Henk is eigenaar van het resultaat: Accountable, en dat is er precies één. Ali praat mee voor het besluit valt: Consulted. Noor hoort alleen wat er besloten is: Informed.',
         },
         {
           q: 'In je overzicht van rollen staan bij één resultaat negen mensen die vooraf mogen meedenken. Wat is het waarschijnlijke gevolg?',

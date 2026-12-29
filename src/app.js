@@ -166,7 +166,7 @@ export const app = {
       if (subject === 'speak' && startSayItDrill(this, l)) return true; // the drill of the lesson, not its sayIt text
       this.session = null;
       this.go('round', {
-        prompt: { id: `course:${lessonId}`, drill: 'explain', body: l.sayIt, extra: { course: { subject, lessonId, terms: l.terms.map((x) => x.term) } }, seenIds: [] },
+        prompt: { id: `course:${lessonId}`, drill: 'explain', body: l.sayIt, extra: { course: { subject, lessonId, terms: l.terms.map((x) => x.term), ...(l.sober === true ? { sober: true } : {}) } }, seenIds: [] },
         modifier: null,
       });
       return true;

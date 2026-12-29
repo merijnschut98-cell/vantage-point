@@ -130,7 +130,7 @@ export default {
     },
     parts: [
       P('Aanloopkoppel', 'Starting torque', 'Dit is het koppel uit stilstand. Vraagt de machine meer, dan komt de motor niet op gang.', 'This is the torque from standstill. If the machine asks more, the motor does not get going.'),
-      P('Maximaal koppel', 'Maximum torque', 'Hier 2,7 keer het nominale koppel. Vraagt de machine meer, dan valt de motor stil.', 'Here 2.7 times the rated torque. If the machine asks more, the motor stalls.'),
+      P('Maximaal koppel', 'Maximum torque', 'Het hoogste koppel van de motor, hier 2,7 keer nominaal. Vraagt de machine meer, dan valt hij stil.', 'The most torque the motor gives, here 2.7 times rated. If the machine asks more, it stalls.'),
       P('Werkpunt', 'Working point', 'Hier geeft de motor precies wat de ventilator vraagt. Het verschil met 1.500 toeren is de slip.', 'Here the motor gives exactly what the fan asks. The difference with 1,500 rpm is the slip.'),
     ],
     work: L('Een monteur zegt dat een volle molen niet aanloopt. Jij vraagt of die molen bij stilstand meer koppel vraagt dan het aanloopkoppel van de motor.', 'A technician says a full mill will not start. You ask whether the mill needs more torque at standstill than the starting torque of the motor.'),

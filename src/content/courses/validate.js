@@ -147,6 +147,8 @@ export function checkLesson(l, meta, lang, errs, tier = meta.level) {
   if (ex.kind === 'faded' && !(str(ex.ask) && str(ex.reveal))) errs.push(`${at}: faded example needs ask and reveal`);
   if ('split' in ex) checkSplit(ex, at, errs);
   if (!str(l.said)) errs.push(`${at}: said missing`);
+  // a sober lesson (no Ken, no cheer: core/micro.js isSober) says so with true, else nothing
+  if ('sober' in l && l.sober !== true) errs.push(`${at}: sober must be true or left out`);
   // the kernzin (17 Nov): optional during the rollout (tests/gist.test.js), one sentence of at most 25 words
   if ('gist' in l && !(str(l.gist) && words(l.gist) <= 25 && /[.!?]$/.test(l.gist.trim()))) errs.push(`${at}: gist must be one sentence of at most 25 words`);
   const recall = l.recall || [];
@@ -894,6 +896,7 @@ export function validateModule(en, nl, meta, opts = {}) {
     const b = ((nl && nl.lessons) || []).find((l) => l.id === id);
     if (!a || !b) continue;
     checkSplitParity(a, b, errs);
+    if (!!a.sober !== !!b.sober) errs.push(`${id}: sober differs between en and nl`);
     if ((a.recall || []).length !== (b.recall || []).length) errs.push(`${id}: recall counts differ between en and nl`);
     if ((a.pre || []).length !== (b.pre || []).length) errs.push(`${id}: pre counts differ between en and nl`);
     if ((a.practice || []).length !== (b.practice || []).length) errs.push(`${id}: practice counts differ between en and nl`);

@@ -3579,27 +3579,15 @@ export default {
           why: 'Responsible is who does the work: Kim makes the plan. Accountable is who owns the result and says that it is finished, and that is one person: Bas. Jan thinks along beforehand in a talk, Els is told afterwards.',
         },
         {
-          q: 'In the overview of roles of a project (RACI), each person gets a letter per result. Match each letter to what that person does.',
+          q: 'The warehouse gets a new layout. In the overview of roles (RACI) everyone gets a letter. Which letter fits which person?',
           kind: 'match',
           pairs: [
-            [
-              'R',
-              'Does the work',
-            ],
-            [
-              'A',
-              'Owns the result and says “this is done”',
-            ],
-            [
-              'C',
-              'Gives input beforehand, in conversation',
-            ],
-            [
-              'I',
-              'Hears about it afterwards',
-            ],
+            ['R', 'Sofie draws where every rack will stand'],
+            ['A', 'Henk, the manager, declares the layout finished or sends it back'],
+            ['C', 'Ali, on the forklift, says before the decision where space will be tight'],
+            ['I', 'Noor in purchasing gets the drawing after the decision'],
           ],
-          why: 'The letters stand for Responsible, Accountable, Consulted and Informed. Watch the A in particular. That is one person who may decide that it is done. If there are two, everyone waits for the other.',
+          why: 'Sofie makes the drawing, so she is Responsible. Henk owns the result: Accountable, and there is exactly one. Ali has a say before the decision: Consulted. Noor only hears what was decided: Informed.',
         },
         {
           q: 'In your overview of roles, one result has nine people who may be consulted beforehand. What is the likely consequence?',

@@ -2531,6 +2531,7 @@ export default {
         {
           "id": "star",
           "title": "Het sterschema",
+          "model": { "id": "eng.itbasics.datamodel.star", "after": 0 },
           "teach": [
             "Voor rapportage bouwen analisten vaak een sterschema (star schema): in het midden een feitentabel met de gebeurtenissen en getallen, zoals elke stilstand met de minuten, en daaromheen voor elke soort beschrijving een dimensietabel: machine, artikel, datum, dienst.\n\nDat maakt rapporten snel en voorkomt fan-out, mits elke dimensie per sleutel maar één rij heeft. Power BI (een rapportageprogramma) en de meeste rapportagetools werken het best met zo’n model."
           ],

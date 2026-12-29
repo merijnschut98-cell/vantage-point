@@ -2417,6 +2417,7 @@ export default {
     },
     {
       id: 'world.power.war',
+      sober: true,
       gist: 'War costs both sides dearly, so ask what each does not know, does not trust or does out of fear.',
       title: 'Why wars start and end',
       pre: [
@@ -2797,6 +2798,7 @@ export default {
     },
     {
       id: 'world.power.wartypes',
+      sober: true,
       gist: 'Conflict, war, ceasefire and peace are four different things, and it matters who picks the word.',
       title: 'What we call a war',
       pre: [
@@ -2962,6 +2964,7 @@ export default {
     },
     {
       id: 'world.power.closed',
+      sober: true,
       gist: 'A war stops through victory, a ceasefire or an agreement, or the fighting just fades out, and the question behind it usually stays open.',
       title: 'Three wars that are over',
       pre: [
@@ -3136,6 +3139,7 @@ export default {
     },
     {
       id: 'world.power.today',
+      sober: true,
       gist: 'With a war of today, look at what differs from before and what stayed the same, before saying everything is new.',
       title: 'The wars of today',
       pre: [
@@ -3328,6 +3332,7 @@ export default {
     },
     {
       id: 'world.power.warnews',
+      sober: true,
       gist: 'With every figure and every cause in war news, you can ask who says it, how they know, and which word they use.',
       title: 'Reading war news',
       pre: [
