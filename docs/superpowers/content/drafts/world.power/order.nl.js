@@ -337,7 +337,7 @@ export default {
       title: 'Waarom oorlogen beginnen en eindigen',
       pre: [
         {
-          q: 'Raad eens: onderzoekers telden hoe gewapende conflicten tussen 1946 en 2005 eindigden. Wat kwam het vaakst voor?',
+          q: 'Raad eens: een onderzoeker telde hoe gewapende conflicten tussen 1946 en 2005 eindigden. Wat kwam het vaakst voor?',
           hint: 'Denk aan conflicten die nooit groot in het nieuws waren.',
           options: ['Een van de partijen won het gevecht', 'De partijen tekenden een vredesakkoord', 'Het vechten hield op zonder een van beide', 'Een buitenlands leger maakte er een einde aan'],
           answer: 'Het vechten hield op zonder een van beide',
@@ -360,9 +360,9 @@ export default {
           title: 'Wat je niet weet',
           teach: [
             'Stel: de verzonnen landen Noordland en Zuidland twisten over de visgronden in een groot meer. Noordland weet hoe sterk zijn boten zijn en hoe ver het wil gaan. Zuidland weet dat niet.\n\nZelf zeggen helpt weinig: Noordland heeft reden om een verkeerd beeld te geven, bijvoorbeeld door zich sterker voor te doen. Zo biedt Zuidland te weinig, en ontstaat er toch strijd.',
-            'Een Britse onderzoekscommissie onder lord Franks (1983) leest de Falklandoorlog van 1982 om de Falklandeilanden (in Argentinië: Islas Malvinas) zo: de Britse regering was niet gewaarschuwd voor het Argentijnse besluit om te landen, en kon het ook niet eerder weten.\n\nHet rapport noemt geen theorie; wij leggen het naast Fearons eerste antwoord. De commissie keek vooral naar wat Londen wist.',
+            'De Falklandoorlog van 1982 (in Argentinië: om de Islas Malvinas) is aan beide kanten onderzocht.\n\nHet Argentijnse rapport-Rattenbach (1983): de militaire regering nam als zeker aan dat de Britten alleen met diplomatie zouden reageren. Dat was een fout.\n\nHet Britse rapport-Franks (1983): Londen was niet gewaarschuwd voor het Argentijnse besluit om te landen, en kon dat ook niet zijn.\n\nGeen van beide noemt een theorie. Wij leggen ze naast Fearons eerste antwoord.',
           ],
-          why: ['Wat de ander niet weet, kun je niet zomaar geloven, want hij heeft er belang bij wat hij zegt.', 'Zo zie je dat informatie bij het begin van een oorlog een rol kan spelen.'],
+          why: ['Een eerlijk bod en bluf klinken hetzelfde. Zolang je het niet kunt nagaan, weet je niet welke van de twee je hoort.', 'Beide hoofdsteden misten iets over de ander. Zo zie je dat informatie bij het begin van een oorlog een rol kan spelen.'],
           simpler: ['Bij onderhandelen zegt iedereen dat hij ook elders terecht kan. Omdat iedereen dat zegt, weet je niet wie het echt kan.', 'Wie na afloop alle papieren leest, ziet meer dan wie midden in die week, met weinig berichten, moest kiezen wat te doen.'],
           ask: ['r1', 'c1'],
         },
@@ -380,7 +380,7 @@ export default {
           id: 'dilemma',
           title: 'Veiliger en onveiliger',
           teach: [
-            'Het veiligheidsdilemma: wat de ene staat doet om veiliger te zijn, maakt een andere vaak minder veilig. Die doet dan hetzelfde terug. Robert Jervis beschreef dit in 1978.\n\nNoordland koopt patrouilleboten om zijn vissers te beschermen. Zuidland ziet boten die ook zijn haven kunnen blokkeren, en koopt er meer. Daarna voelen beide zich minder veilig, ook al wilde geen van beide aanvallen.',
+            'Het veiligheidsdilemma: wat de ene staat doet om veiliger te zijn, maakt een andere vaak minder veilig. Robert Jervis beschreef dit in 1978. Doet die ander hetzelfde terug, dan kan er een wapenwedloop ontstaan.\n\nNoordland koopt patrouilleboten om zijn vissers te beschermen. Zuidland ziet boten die ook zijn haven kunnen blokkeren, en koopt er meer. Daarna voelen beide zich minder veilig, ook al wilde geen van beide aanvallen.',
           ],
           why: ['Kwade bedoelingen zijn niet nodig om samen harder te bewapenen. Dat verandert wat je aan de ander vraagt.'],
           simpler: ['Twee buren zetten om beurten een hogere schutting en een felle lamp neer. Ieder wil zich beschermen, en de ander voelt zich bedreigd.'],
@@ -397,7 +397,7 @@ export default {
           title: 'Afschrikken',
           teach: [
             'Afschrikking is de ander van een stap afhouden door duidelijk te maken wat die hem kost. Daarvoor moet je het kunnen, de ander moet geloven dat je het doet, en de boodschap moet aankomen. Thomas Schelling (1966) schreef over militaire macht als onderhandelingsmacht.\n\nHet faalt als niemand de dreiging gelooft of niemand weet waar de grens ligt.',
-            'Het rapport-Franks leest de Falklandoorlog ook zo: de Britten hadden Argentinië wel gewaarschuwd. Het had beter begin maart breder over een extra afschrikkende stap kunnen nadenken. Of anders handelen de landing had voorkomen, valt volgens het rapport niet te zeggen.',
+            'Beide rapporten over de Falklandoorlog gaan ook hierover. Franks: de Britten hadden Argentinië gewaarschuwd voor de gevolgen. Hun regering had begin maart 1982 breder kunnen nadenken over een extra afschrikkende stap. Of dat de landing had voorkomen, valt niet te zeggen.\n\nRattenbach: de Argentijnse regering rekende niet op een militair antwoord.\n\nOnze lezing: een waarschuwing schrikt alleen af als de ander haar gelooft.',
           ],
           why: ['Afschrikking draait om wat de ander gelooft, niet alleen om wat je bezit.', 'Een onderzoek achteraf kan zeggen wat er anders had kunnen gaan, en toch niet weten of het had geholpen.'],
           simpler: ['Een bord “hier wordt gecontroleerd” werkt alleen als er soms echt wordt gecontroleerd, mensen dat weten en het bord ook zien.', 'Achteraf kun je zeggen dat iets ook anders had gekund, zonder te weten of het dan ook werkelijk anders was afgelopen.'],
@@ -418,7 +418,7 @@ export default {
           title: 'Hoe het ophoudt',
           teach: [
             'Joakim Kreutz (2010) telde hoe gewapende conflicten van 1946 tot 2005 eindigden. Vaker dan met een overwinning of een vredesakkoord hield het vechten gewoon op. Overwinningen kwamen meer voor bij korte conflicten.',
-            'Drie soorten einde. Een overwinning: in de Falklandoorlog gaven de Argentijnse troepen zich op 14 juni 1982 over. Een wapenstilstand zonder winnaar: Iran en Irak, 20 augustus 1988. Een vredesakkoord: voor Bosnië, getekend in Parijs op 14 december 1995.\n\nOver die drie gaat de les Drie oorlogen die voorbij zijn. Een oorlog zonder vredesverdrag komt ook terug in de module Hoe we hier kwamen.',
+            'Drie soorten einde. Een overwinning: in de Falklandoorlog gaven de Argentijnse troepen zich op 14 juni 1982 over. Een bestand zonder winnaar: Iran en Irak, 20 augustus 1988. Een vredesakkoord: voor Bosnië, getekend in Parijs op 14 december 1995.\n\nOver die drie gaat de les Drie oorlogen die voorbij zijn. Een oorlog zonder vredesverdrag komt ook terug in de module Hoe we hier kwamen.',
           ],
           why: ['Wie alleen “winnen of verliezen” ziet, mist de meest voorkomende manier waarop het stopt.', 'Elk soort einde laat iets anders open. Vraag dus niet alleen of het ophield, maar hoe.'],
           simpler: ['Ruzies op het werk eindigen ook niet altijd met een winnaar of een afspraak. Vaak dooft het gewoon uit, en kan het terugkomen.', 'Stel je drie deuren voor: de een wint, beide stoppen met schieten zonder dat iemand wint, of ze tekenen samen een afspraak.'],
@@ -438,14 +438,14 @@ export default {
         },
         {
           q: 'Noordland en Zuidland (verzonnen) twisten over visgronden. Noordland zegt dat het honderd boten kan inzetten, maar Zuidland kan dat niet controleren. Wat maakt een afspraak nu moeilijk?',
-          hint: 'Wat kan de ene partij over de andere niet controleren?',
+          hint: 'Ga na of het probleem nu speelt of pas later.',
           options: ['Zuidland kan Noordland later niet tot nakomen dwingen', 'Zuidland weet niet wat waar is, en Noordland kan overdrijven', 'Zuidland vindt de visgronden minder belangrijk dan Noordland', 'Noordland wordt over tien jaar veel zwakker dan nu'],
           answer: 'Zuidland weet niet wat waar is, en Noordland kan overdrijven',
           why: 'Zuidland kent de echte kracht niet en Noordland heeft reden om er een verkeerd beeld van te geven. Dat iemand later niet te dwingen is, is een ander probleem: dat van de belofte.',
         },
         {
           q: 'Noordland zal over een paar jaar veel sterker zijn dan Zuidland. Nu biedt het een eerlijke verdeling van het meer aan. Waarom kan Zuidland toch weigeren?',
-          hint: 'Kijk vooruit: wat gebeurt met het bod als de krachten veranderen?',
+          hint: 'Kijk naar de jaren na het tekenen.',
           options: ['Zuidland weet niet hoe sterk Noordland vandaag is', 'Zuidland kan zijn eigen eis later niet meer verlagen', 'Noordland kan het akkoord later zonder gevolg verbreken', 'Noordland mag volgens het Handvest nu niets tekenen'],
           answer: 'Noordland kan het akkoord later zonder gevolg verbreken',
           why: 'Zuidland weet dat de belofte later niemand kan afdwingen. Dat is het probleem van de belofte. Dat de huidige kracht onbekend is, speelt hier niet: die staat in het verhaal niet ter discussie.',
@@ -460,7 +460,7 @@ export default {
         {
           kind: 'best',
           q: 'Noordland wil dat Zuidland zijn vissers niet meer wegjaagt. Het heeft genoeg boten om dat te beletten, maar heeft nooit gezegd wat het dan doet. Wat is de beste volgende stap om Zuidland af te schrikken?',
-          hint: 'Wat ontbreekt er nog: de middelen, of dat de ander het weet?',
+          hint: 'Ga na wat Noordland al heeft en wat er nog ontbreekt.',
           options: ['Extra boten kopen, zodat de kracht beter zichtbaar wordt', 'Duidelijk zeggen wat er volgt als Zuidland het weer doet', 'Een rechter laten beslissen wie in het meer mag vissen', 'Niets zeggen, zodat Zuidland in het ongewisse blijft'],
           answer: 'Duidelijk zeggen wat er volgt als Zuidland het weer doet',
           close: 'Extra boten kopen, zodat de kracht beter zichtbaar wordt',
@@ -468,7 +468,7 @@ export default {
         },
         {
           q: 'Twee landen hebben een grensconflict. Ze willen dat iemand beslist wie juridisch gelijk heeft, zonder druk via handel en zonder wapens. Welk middel past daarbij?',
-          hint: 'Let op wat de landen wel willen: een oordeel over recht.',
+          hint: 'Ga per middel na wie er dan beslist.',
           options: ['Met sancties de handel van de ander stilleggen', 'Wapens leveren aan een derde land dat vlakbij ligt', 'Samen gesprekken houden zonder dat een ander beslist', 'De zaak samen voorleggen aan een internationale rechter'],
           answer: 'De zaak samen voorleggen aan een internationale rechter',
           why: 'Alleen een rechter beslist wie juridisch gelijk heeft. Praten kan ook tot een afspraak leiden, maar dan beslissen de landen zelf, niet een ander.',
@@ -497,7 +497,7 @@ export default {
         {
           q: 'Een vriend wil weten wat het Britse rapport-Franks (1983) over de Falklandoorlog zegt. Welke zin geeft dat goed weer?',
           hint: 'Denk aan wat Londen volgens het rapport niet wist.',
-          options: ['De Britse regering kon het besluit om te landen niet eerder weten', 'De Britse regering wist het, maar dacht dat Argentinië blufte', 'Argentinië viel aan omdat Londen niet had gewaarschuwd', 'Een eerdere vloot had de landing zeker tegengehouden'],
+          options: ['De Britse regering kon het besluit om te landen niet eerder weten', 'De Britse regering wist het, maar dacht dat Argentinië blufte', 'Argentinië viel aan omdat Londen niet had gewaarschuwd', 'Een eerdere vloot had de landing volgens de commissie voorkomen'],
           answer: 'De Britse regering kon het besluit om te landen niet eerder weten',
           why: 'Het rapport zegt dat de regering niet gewaarschuwd was, en ook niet kon zijn. Het zegt ook dat er wel waarschuwingen aan Argentinië gingen, en dat niet te zeggen is of anders handelen had geholpen.',
         },
@@ -507,10 +507,10 @@ export default {
           hint: 'Begin met de oorlog waarin één leger zich overgaf.',
           pairs: [
             ['Falklandoorlog (1982)', 'Overwinning: het ene leger gaf zich over'],
-            ['Iran en Irak (1980 tot 1988)', 'Wapenstilstand zonder winnaar'],
+            ['Iran en Irak (1980 tot 1988)', 'Bestand zonder winnaar'],
             ['Bosnië (1992 tot 1995)', 'Een getekend vredesakkoord'],
           ],
-          why: 'Drie soorten einde: winst, stilstand en akkoord. Meer over hoe die oorlogen verliepen, lees je in de les Drie oorlogen die voorbij zijn.',
+          why: 'Drie soorten einde: winst, bestand en akkoord. Meer over hoe die oorlogen verliepen, lees je in de les Drie oorlogen die voorbij zijn.',
         },
       ],
       situation: {

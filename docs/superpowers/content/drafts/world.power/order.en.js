@@ -337,7 +337,7 @@ export default {
       title: 'Why wars start and end',
       pre: [
         {
-          q: 'Take a guess: researchers counted how armed conflicts between 1946 and 2005 ended. What happened most often?',
+          q: 'Take a guess: one researcher counted how armed conflicts between 1946 and 2005 ended. What happened most often?',
           hint: 'Think of conflicts that never made big news.',
           options: ['One of the sides won the fight', 'The sides signed a peace agreement', 'The fighting stopped without either', 'A foreign army put an end to it'],
           answer: 'The fighting stopped without either',
@@ -360,10 +360,10 @@ export default {
           title: 'What you do not know',
           teach: [
             'Say the invented countries Northland and Southland quarrel over fishing grounds in a large lake. Northland knows how strong its boats are and how far it is willing to go. Southland does not.\n\nJust saying so helps little: Northland has reason to give a false picture, for instance by looking stronger than it is. So Southland offers too little, and a fight starts anyway.',
-            'A British inquiry under Lord Franks (1983) reads the 1982 war over the Falkland Islands (in Argentina: Islas Malvinas) like this: the British government had no warning of Argentina’s decision to land, and could not have had it earlier.\n\nThe report names no theory; we place it next to Fearon’s first answer. The inquiry looked mainly at what London knew.',
+            'The Falklands war of 1982 (in Argentina: over the Islas Malvinas) was investigated on both sides.\n\nThe Argentine Rattenbach report (1983): the military government took it as certain that the British would respond with diplomacy only. That was a mistake.\n\nThe British Franks report (1983): London had no warning of Argentina’s decision to land, and could not have had it.\n\nNeither names a theory. We place them next to Fearon’s first answer.',
           ],
-          why: ['You cannot simply believe what the other does not know about, because the speaker has a stake in what he says.', 'It shows that information can play a part at the start of a war.'],
-          simpler: ['In a negotiation each side says it can go elsewhere. Because all say so, you do not know who really can.', 'Someone who knows everything afterwards sees it differently from someone who had to choose in the middle of that week.'],
+          why: ['A fair offer and a bluff sound the same. As long as you cannot check, you do not know which of the two you are hearing.', 'Both capitals missed something about the other. It shows that information can play a part at the start of a war.'],
+          simpler: ['In a negotiation each side says it can go elsewhere. Because all say so, you do not know who really can.', 'Someone who reads all the papers afterwards sees more than someone who, with few messages, had to choose in the middle of that week.'],
           ask: ['r1', 'c1'],
         },
         {
@@ -380,7 +380,7 @@ export default {
           id: 'dilemma',
           title: 'Safer and less safe',
           teach: [
-            'The security dilemma: what one state does to be safer often makes another less safe. That one then does the same in return. Robert Jervis described this in 1978.\n\nNorthland buys patrol boats to protect its fishers. Southland sees boats that could also block its harbour, and buys more. After that both feel less safe, although neither wanted to attack.',
+            'The security dilemma: what one state does to be safer often makes another less safe. Robert Jervis described this in 1978. If the other does the same in return, an arms race can follow.\n\nNorthland buys patrol boats to protect its fishers. Southland sees boats that could also block its harbour, and buys more. After that both feel less safe, although neither wanted to attack.',
           ],
           why: ['No bad intentions are needed for two sides to arm more and more. That changes what you ask of the other.'],
           simpler: ['Two neighbours take turns putting up a higher fence and a brighter lamp. Each wants protection, and the other feels threatened.'],
@@ -397,7 +397,7 @@ export default {
           title: 'Deterrence',
           teach: [
             'Deterrence is keeping the other from a step by making clear what it would cost. For that you must be able to do it, the other must believe you will, and the message must arrive. Thomas Schelling (1966) wrote about military power as bargaining power.\n\nIt fails when nobody believes the threat or nobody knows where the line is.',
-            'The Franks report also reads the Falklands war like this: the British had warned Argentina. It would have been better to think more widely in early March about an extra deterrent step. Whether acting differently would have prevented the landing cannot be said, according to the report.',
+            'Both reports on the Falklands war deal with this too. Franks: the British had warned Argentina of the consequences. Their government could have thought more widely in early March 1982 about an extra deterrent step. Whether that would have prevented the landing cannot be said.\n\nRattenbach: the Argentine government did not expect a military answer.\n\nOur reading: a warning deters only if the other believes it.',
           ],
           why: ['Deterrence turns on what the other believes, not only on what you own.', 'An inquiry afterwards can say what could have gone differently and still not know whether it would have helped.'],
           simpler: ['A sign saying “checks carried out here” only works if checks sometimes really happen, people know it and they see the sign.', 'Afterwards you can say something could have been done differently without knowing whether it really would have ended any differently.'],
@@ -421,7 +421,7 @@ export default {
             'Three kinds of ending. A victory: in the Falklands war the Argentine forces surrendered on 14 June 1982. A ceasefire with no winner: Iran and Iraq, 20 August 1988. A peace agreement: for Bosnia, signed in Paris on 14 December 1995.\n\nThose three are told in the lesson Three wars that are over. A war without a peace treaty also returns in the module How we got here.',
           ],
           why: ['If you only see “win or lose”, you miss the most common way fighting stops.', 'Each kind of ending leaves something else open. So ask not only whether it stopped, but how.'],
-          simpler: ['Quarrels at work do not always end with a winner or a deal either. Often they just die down, and can come back.', 'Picture three doors: one side wins, both stop shooting without anyone winning, or they sign an agreement together and keep to it.'],
+          simpler: ['Quarrels at work do not always end with a winner or a deal either. Often they just die down, and can come back.', 'Picture three doors: one side wins, both stop shooting without anyone winning, or they sign an agreement together.'],
           ask: ['r6', 'c2'],
         },
       ],
@@ -438,14 +438,14 @@ export default {
         },
         {
           q: 'Northland and Southland (invented) quarrel over fishing grounds. Northland says it can send a hundred boats, but Southland cannot check that. What makes a deal hard now?',
-          hint: 'What can one side not check about the other?',
+          hint: 'Check whether the problem is there now or only later.',
           options: ['Southland cannot later force Northland to keep its word', 'Southland does not know what is true, and Northland can exaggerate', 'Southland cares less about the fishing grounds than Northland does', 'Northland will be much weaker in ten years than now'],
           answer: 'Southland does not know what is true, and Northland can exaggerate',
           why: 'Southland does not know the real strength, and Northland has reason to give a false picture of it. That someone cannot be forced later is a different problem: the one of the promise.',
         },
         {
           q: 'In a few years Northland will be far stronger than Southland. Now it offers a fair split of the lake. Why might Southland still refuse?',
-          hint: 'Look ahead: what happens to the offer when strength changes?',
+          hint: 'Look at the years after the signing.',
           options: ['Southland does not know how strong Northland is today', 'Southland can no longer lower its own demand later', 'Northland can break the deal later without any consequence', 'Northland is not allowed to sign anything now under the Charter'],
           answer: 'Northland can break the deal later without any consequence',
           why: 'Southland knows nobody will enforce the promise later. That is the problem of the promise. Unknown strength today does not play a part here: the story does not question it.',
@@ -460,7 +460,7 @@ export default {
         {
           kind: 'best',
           q: 'Northland wants Southland to stop chasing away its fishers. It has enough boats to prevent it, but has never said what it would then do. What is the best next step to deter Southland?',
-          hint: 'What is still missing: the means, or that the other knows?',
+          hint: 'Check what Northland already has and what is still missing.',
           options: ['Buy more boats, so that the strength shows more clearly', 'Say clearly what follows if Southland does it again', 'Have a court decide who may fish in the lake', 'Say nothing, so that Southland stays unsure'],
           answer: 'Say clearly what follows if Southland does it again',
           close: 'Buy more boats, so that the strength shows more clearly',
@@ -468,7 +468,7 @@ export default {
         },
         {
           q: 'Two countries have a border conflict. They want someone to decide who is legally right, without trade pressure and without weapons. Which tool fits?',
-          hint: 'Watch what the countries do want: a judgement on law.',
+          hint: 'For each tool, check who gets to decide.',
           options: ['Stop the other’s trade with sanctions', 'Supply arms to a third country that lies nearby', 'Hold talks together without anyone else deciding', 'Bring the case together to an international court'],
           answer: 'Bring the case together to an international court',
           why: 'Only a court decides who is legally right. Talks can also lead to a deal, but then the countries decide themselves, not someone else.',
@@ -497,7 +497,7 @@ export default {
         {
           q: 'A friend wants to know what the British Franks report (1983) says about the Falklands war. Which sentence gets it right?',
           hint: 'Think of what, according to the report, London did not know.',
-          options: ['London could not have known earlier of the decision to land', 'London knew of it, but thought that Argentina was bluffing', 'Argentina attacked because London had not warned it beforehand', 'An earlier fleet would surely have stopped the landing'],
+          options: ['London could not have known earlier of the decision to land', 'London knew of it, but thought that Argentina was bluffing', 'Argentina attacked because London had not warned it beforehand', 'An earlier fleet would have prevented the landing, it says'],
           answer: 'London could not have known earlier of the decision to land',
           why: 'The report says the government had no warning, and could not have had it. It also says warnings did reach Argentina, and that it cannot be said whether acting differently would have helped.',
         },
