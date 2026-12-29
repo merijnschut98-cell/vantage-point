@@ -62,6 +62,10 @@ export function sheetProblems(sheet, meta, lessonsBy, { stamps = null } = {}) {
       }
     };
     line('core', true); line('ask', true); line('num', false); line('warn', true);
+    // The model card the back names: one that a Basis or Werkkennis micro lesson of this topic shows (that it is in the
+    // card file, validatemodels.js checks).
+    const shows = (l) => lessonsBy[l].some((x) => early.includes(x.id) && (x.parts || []).some((p) => p.model && p.model.id === topic.model));
+    if ('model' in topic && !LANGS.every(shows)) bad(`${topic.id}: model ${topic.model} is not a card of a Basis or Werkkennis micro lesson of this topic`);
     const terms = topic.terms || [];
     if (terms.length < TERMS[0] || terms.length > TERMS[1]) bad(`${topic.id}: ${terms.length} terms, ${TERMS[0]} to ${TERMS[1]} wanted`);
     for (const term of terms) {

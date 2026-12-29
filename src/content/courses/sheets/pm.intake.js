@@ -1,6 +1,6 @@
 // Cheat sheet (Spiekkaart) of pm.intake: the worked example of docs/superpowers/specs/2026-12-24-cheat-sheet-design.md.
 // Every line names the lesson text it stands on (src) and carries the stamp of that text (at); terms are copies of the
-// lesson's own terms. Checked by ../validatesheet.js.
+// lesson's own terms; model (may be left out) is the id of a model card of the topic. Checked by ../validatesheet.js.
 const L = (nl, en) => ({ nl, en });
 
 export default {
@@ -8,6 +8,7 @@ export default {
   topics: [
     {
       id: 'problem',
+      model: 'pm.intake.ask.layers',
       core: { src: 'pm.intake.ask', at: '56653614', t: L('Klanten komen met een oplossing of een symptoom: zoek eerst de oorzaak eronder.', 'Clients arrive with a solution or a symptom: look first for the cause underneath.') },
       ask: { src: 'pm.intake.ask#cost', at: 'ad5343c3', t: L('“Wat gebeurt er als er een jaar niks verandert?”', '“What happens if nothing changes for a year?”') },
       num: { src: 'pm.intake.firsttalk#talk', at: '0f8b34d1', t: L('Mik op 70 tot 80% spreektijd voor de klant in het eerste gesprek.', 'In a first meeting, aim for 70 to 80% talking time for the client.') },
@@ -20,6 +21,7 @@ export default {
     },
     {
       id: 'people',
+      model: 'pm.intake.stakeholders.map',
       core: { src: 'pm.intake.stakeholders', at: '8e3fb017', t: L('Wie je project kan laten stranden, zie je zelden op het organogram.', 'The org chart rarely shows who can make your project fail.') },
       ask: { src: 'pm.intake.stakeholders#ask', at: '3c844973', t: L('“Wie kan het tegenhouden, ook zonder het hardop te zeggen?”', '“Who can hold it back, even without saying so out loud?”') },
       num: { src: 'pm.intake.start#twotracks', at: 'c7a13c54', t: L('Grofweg één of twee quick wins per week in de eerste vier projectweken.', 'Roughly one or two quick wins a week in the project’s first four weeks.') },
@@ -32,6 +34,7 @@ export default {
     },
     {
       id: 'scope',
+      model: 'pm.intake.charter.layout',
       core: { src: 'pm.intake.done#goal', at: '5dca6b8f', t: L('Schrijf het doel in één zin: van X naar Y, voor wanneer, gemeten hoe.', 'Write the goal in one sentence: from X to Y, by when, measured how.') },
       ask: { src: 'pm.intake.done#creep', at: 'd051ef29', t: L('Als iemand werk toevoegt: “Wat laten we vallen om ruimte te maken?”', 'When someone adds work: “What do we drop to make room?”') },
       num: { src: 'pm.intake.done#accept', at: 'c9a343a8', t: L('Laat aftekenen op het gemiddelde van bijvoorbeeld vier weken, niet op één goede week.', 'Base sign-off on the average of, say, four weeks, not on one good week.') },
@@ -44,6 +47,7 @@ export default {
     },
     {
       id: 'case',
+      model: 'pm.intake.value.payback',
       core: { src: 'pm.intake.value', at: '565365a4', t: L('Terugverdientijd is eenmalige kosten gedeeld door de netto baten per maand.', 'Payback time is the one-off cost divided by net benefit per month.') },
       ask: { src: 'pm.intake.value#trap', at: '70a315fe', t: L('“Op welke regel in de resultatenrekening zie ik dit terug?”', '“On which line of the income statement will I see this?”') },
       num: { src: 'pm.intake.proposal#what', at: 'd562e1d3', t: L('Een goed voorstel is kort: vaak drie tot vijf pagina’s.', 'A good proposal is short: often three to five pages.') },

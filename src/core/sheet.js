@@ -29,6 +29,7 @@ export function sheetCards(sheet, meta, state, lang) {
       ask: s.ask.t[l],
       num: shut(() => (s.num ? s.num.t[l] : null)),
       warn: shut(() => s.warn.t[l]),
+      model: shut(() => s.model || null), // a model card id (src/content/courses/models/)
       // In Dutch the English word beside it, as the glossary does: he hears both at work.
       terms: shut(() => s.terms.map((x) => ({ term: x.t[l], en: l === 'nl' && x.t.en.toLowerCase() !== x.t.nl.toLowerCase() ? x.t.en : null, def: x.d[l] }))),
     };

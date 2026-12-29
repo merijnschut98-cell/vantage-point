@@ -1,12 +1,12 @@
 // The cheat sheet on screen (design docs/superpowers/specs/2026-12-24-cheat-sheet-design.md): a short stack of cards,
 // the core of the module first and then one card per topic. A swipe goes to the next or previous card, a tap turns a
-// topic card. It only reads: nothing is stored, answered or counted. Every string goes in as text.
+// topic card. A back may name a model card, which opens on a sheet from below. It only reads: nothing is stored, answered or counted. Every string goes in as text.
 import { h } from './dom.js';
 import { ico } from './icons.js';
 import { reelPager } from './reelpager.js';
 import { flipTo, FLIP_MS } from './flashcard.js';
 import { swipeSeen } from './guide.js';
-import { metaOf, loadSheet } from '../content/courses/index.js';
+import { metaOf, loadSheet, loadModels } from '../content/courses/index.js';
 import { sheetCards } from '../core/sheet.js';
 import { FROM_MODULE } from '../core/moduleexit.js';
 
@@ -20,13 +20,16 @@ export function renderSheet(app, { subject, moduleId, topicId } = {}, root) {
   const meta = metaOf(moduleId);
   let pager = null;
   let dead = false;
+  let models = null; // { cards, ui }: the model cards and the code that draws them, when a card names one
+  let modal = null; // the open model card: { el, close }
   let shownHint = false; // he has swiped here: the hint is not repeated (nothing is stored)
   const leave = () => app.go('module', { subject: meta.subject, moduleId: meta.id });
-  const onKey = (e) => { if (e.key === 'Escape' && !e.defaultPrevented) leave(); };
+  const onKey = (e) => { if (e.key !== 'Escape' || e.defaultPrevented) return; if (modal) modal.close(); else leave(); };
   const stop = () => {
     dead = true;
     if (typeof window.removeEventListener === 'function') window.removeEventListener('resize', measure);
     document.removeEventListener('keydown', onKey);
+    if (modal) modal.close();
     if (pager) pager.destroy();
     pager = null;
   };
@@ -56,10 +59,14 @@ export function renderSheet(app, { subject, moduleId, topicId } = {}, root) {
     main.append(h('p', { class: 'note' }, t('loadError')), h('button', { type: 'button', class: 'btn btn-primary', onclick: () => app.go('sheet', { subject, moduleId, topicId }) }, t('retry')));
   };
 
-  stop.ready = Promise.resolve().then(() => (app.loadSheet || loadSheet)(meta.id, tries)).then((sheet) => {
+  stop.ready = Promise.resolve().then(() => (app.loadSheet || loadSheet)(meta.id, tries)).then(async (sheet) => {
     if (dead) return;
     if (!sheet) { leave(); return; } // no sheet for this module: an old or made-up link
     const cards = sheetCards(sheet, meta, app.state, app.lang);
+    models = cards.some((c) => c.model) ? await modelCards() : null;
+    if (dead) return;
+    // A card this version cannot draw is not named; without the card files the sheet stands without the line.
+    for (const c of cards) if (c.model && !(models && models.ui.canDraw(models.cards[c.model]))) c.model = null;
     const n = cards.length;
     const showCount = (i) => { see.textContent = `${i + 1} / ${n}`; said.textContent = t('sheetCount', i + 1, n); };
     main.className = 'screen lesson reel-on room sheet-screen';
@@ -84,6 +91,44 @@ export function renderSheet(app, { subject, moduleId, topicId } = {}, root) {
     if (!dead) failed();
   });
   return stop;
+
+  async function modelCards() {
+    try {
+      const [cards, ui] = await Promise.all([(app.loadModels || loadModels)(meta.id), import('./modelcard.js')]);
+      return { cards, ui };
+    } catch { return null; }
+  }
+
+  // The model card on a sheet from below (design of the model cards, "a later lesson that uses the model"). It is a
+  // modal: the phone's back presses its cross, and he is on the same card again. It lies outside the screen, so no
+  // swipe or key on it reaches the stack behind.
+  function openModel(modelId, opener) {
+    if (modal) return;
+    const close = () => {
+      modal.el.remove();
+      modal = null;
+      if (!dead && typeof opener.focus === 'function') opener.focus({ preventScroll: true });
+    };
+    const cross = h('button', { type: 'button', class: 'icon-btn sheet-model-close', 'data-back': '', 'aria-label': t('close'), onclick: () => close() }, ico('x'));
+    const box = h('div', { class: 'badge-sheet sheet-model-box', role: 'dialog', 'aria-modal': 'true', tabindex: '-1', 'aria-label': models.cards[modelId].name[app.lang] }, cross);
+    box.append(models.ui.modelCard(app, models.cards[modelId], { surface: box, subject: meta.subject, onTurn: () => { box.scrollTop = 0; } }));
+    const overlay = h('div', {
+      class: 'badge-sheet-overlay',
+      onclick: (e) => { if (e.target === e.currentTarget) close(); },
+      onkeydown: (e) => {
+        e.stopPropagation?.(); // the arrow keys would page the stack behind
+        if (e.key === 'Escape') { e.preventDefault(); close(); } else if (e.key === 'Tab') {
+          e.preventDefault();
+          const stops = [...box.querySelectorAll('button')];
+          stops[(stops.indexOf(document.activeElement) + (e.shiftKey ? stops.length - 1 : 1) + stops.length) % stops.length]?.focus();
+        }
+      },
+    }, box);
+    modal = { el: overlay, close };
+    document.body.append(overlay);
+    const title = box.querySelector('.fc-title');
+    if (title && typeof title.focus === 'function') title.focus({ preventScroll: true });
+  }
 
   // The row of the lesson cards: two small arrows; swiping is the main way.
   function arrows(i, n) {
@@ -121,7 +166,8 @@ export function renderSheet(app, { subject, moduleId, topicId } = {}, root) {
           label(t('sheetTerms')),
           h('dl', { class: 'sheet-terms' }, c.terms.map((x) => h('div', {},
             h('dt', {}, x.term, x.en ? [' ', h('span', { class: 'sheet-en', lang: 'en' }, `· ${x.en}`)] : null),
-            h('dd', {}, x.def))))];
+            h('dd', {}, x.def)))),
+          c.model ? h('button', { type: 'button', class: 'sheet-model', onclick: (e) => openModel(c.model, e.currentTarget) }, t('sheetModel', models.cards[c.model].name[app.lang])) : null];
       }
       return h('div', { class: `fc-face sheet-face sheet-${side}` }, head, body);
     };
