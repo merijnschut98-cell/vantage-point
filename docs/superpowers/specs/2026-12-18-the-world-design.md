@@ -66,7 +66,7 @@ Changes from the first proposal, with reasons:
 - **"Hoe we hier kwamen" (turning points of history) is not in v1.** It is the hardest to keep neutral and the furthest from his daily conversations. Each module already teaches the history its topics need (why the EU exists, why the euro came). It can come later as a sixth module (`world.history`, a `coming` place on the map). D2.
 - **Overlap with Engineering is avoided on purpose.** "Hoe dingen werken" teaches everyday phenomena (fire, weather, the body, chips), not plant technology. Energy markets, grid and cost engineering stay in Engineering and are cross-linked, not repeated.
 
-Each module has four topics, so 16 lessons each, 80 in total, plus a bank per module.
+Each module has four topics, so 16 lessons each, 80 in total, plus a bank per module. (29 December: `world.power` got a fifth topic, war then and now, so 20 lessons and 60 test items.)
 
 ### 2.3 The topics per module (the level proposal)
 
@@ -109,6 +109,7 @@ Calculations: at most two simple one-step items per bank (a percentage, a compar
 | De Europese Unie | What the EU is, its members, the euro | Commission, Parliament, Council: who does what | How an EU law reaches a factory: directive versus regulation (links to NIS2 and the Machinery Regulation in Engineering) | Majority versus unanimity, enlargement, and the tension between national and European power |
 | Staatsvormen en verkiezingen | Democracy, autocracy, monarchy; president versus prime minister | Electoral systems: proportional, first past the post, the US electoral college | How democracies weaken or recover, and how indices such as V-Dem measure it (with their critics) | Reading polls and results; why each system produces its own party landscape |
 | Internationale orde en conflict | The UN, NATO and what they are for | The Security Council and the veto; NATO Article 5 | Why wars start and end: deterrence, the security dilemma, sanctions | Three lenses (realism, liberalism, constructivism) to read the same news in more than one way |
+| Oorlog toen en nu (added 29 December) | What we call a war: conflict, war, ceasefire, peace, and the two rules | Three wars that are over, and three ways the fighting stopped | The wars of today (Ukraine, Sudan) and how they differ from the past | Reading war news: death counts, legal terms, disputed causes and ends, each with its holders |
 
 Lasting lessons name institutions and rules, never current office holders or current poll numbers (section 4).
 
