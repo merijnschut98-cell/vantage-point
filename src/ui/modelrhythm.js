@@ -350,11 +350,11 @@ export function rhythmshift(m, L) {
 
 // Judging an earlier decision: the question goes back to what was known then, not to how it turned out.
 export function rhythmback(m, L) {
-  need(m.line.length === 3 && m.answers.length === 4, 'three moments and four answers');
+  need(m.line.length === 3 && m.ends.length === 4, 'three moments and four answers');
   const out = [];
   m.line.forEach((t, i) => out.push(...box(2 + i * 104, 2, 88, 50, L(t), { on: i === 0, words: { width: 86, cls: i ? 'mc-b mc-s' : 'mc-b mc-s mc-on', font: 13 } }), ...(i ? [arrow(2 + i * 104 - 2, 27, 1, 0, 'mc-head-m', 11)] : [])));
   out.push(line(46, 100, 46, 70, 'mc-arc'), arrow(46, 56, 0, -1, 'mc-head', 13), line(254, 100, 254, 56, 'mc-lost'), rect(242, 68, 24, 22, 'mc-gap', 0), no(254, 79));
   out.push(...box(2, 102, 296, 56, L(m.ask), { on: true }), ...down(150, 160, 184));
-  m.answers.forEach((a, i) => out.push(...box(2 + (i % 2) * 150, 188 + (i > 1 ? 50 : 0), 146, 44, L(a))));
+  m.ends.forEach((a, i) => out.push(...box(2 + (i % 2) * 150, 188 + (i > 1 ? 50 : 0), 146, 44, L(a))));
   return [out, 284];
 }

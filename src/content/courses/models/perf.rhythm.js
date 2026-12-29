@@ -443,7 +443,7 @@ export default {
     draw: {
       line: [L('Toen bekend', 'Known then'), L('Besluit', 'Decision'), L('Tot nu toe', 'So far')],
       ask: L('Zouden we dit weer zo besluiten?', 'Would we decide this again like this?'),
-      answers: [L('Ja', 'Yes'), L('Nee', 'No'), L('Ja, maar anders', 'Yes, but differently'), L('Nog niet te zeggen', 'Too early to say')],
+      ends: [L('Ja', 'Yes'), L('Nee', 'No'), L('Ja, maar anders', 'Yes, but differently'), L('Nog niet te zeggen', 'Too early to say')],
     },
     parts: [
       P('Toen bekend', 'Known then', '“Zouden we dit weer zo besluiten?” Kijk naar wat jullie op die dag wisten.', '“Would we decide this again like this?” Look at what you knew on the day itself.'),

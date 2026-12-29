@@ -475,4 +475,4 @@ The pictures of the meeting rhythm (perf.rhythm). All text is L(nl, en).
 | `rhythmways` | goal line and pace line, with what each of four ways moves | `goal`, `pace`, `now`, `ways` (4: 1 and 2 lift the pace, 3 names the end point, 4 lowers the goal) | adjust.ways |
 | `rhythmrevise` | the goal line steps; the old one runs on dashed | `oldName`, `was`, `newName`, `now` (1 to 60, now lower, 8 or more apart), `why`, `x` | adjust.change |
 | `rhythmshift` | two people move; what is undone here, what it brings there | `from`, `to`, `lies`, `until`, `gain` | adjust.shift |
-| `rhythmback` | the question looks back to what was known then | `line` (3), `ask`, `answers` (4) | quarter.again |
+| `rhythmback` | the question looks back to what was known then | `line` (3), `ask`, `ends` (4 possible answers) | quarter.again |

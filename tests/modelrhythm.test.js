@@ -55,7 +55,7 @@ test('wrong data is refused, so that no card draws something untrue', () => {
   refused('rhythmways', { ways: [] }, /four ways/);
   refused('rhythmrevise', { now: 48 }, /at least 8 lower/);
   refused('rhythmshift', { gain: undefined });
-  refused('rhythmback', { answers: [] }, /four answers/);
+  refused('rhythmback', { ends: [] }, /four answers/);
 });
 
 test('what is drawn follows from the numbers', () => {
