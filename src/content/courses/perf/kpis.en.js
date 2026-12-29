@@ -94,7 +94,7 @@ export default {
      },
      "teach": [
       "A company can score well on one point and fall behind on another. So in 1992 Robert Kaplan and David Norton published the balanced scorecard: a small set of numbers that views a business unit from four views, as a pilot needs several dials.\n\nEach view is a question. Customer: how do customers see us? Internal processes: what must we excel at? Learning and growth: can we keep improving and create value? Financial: how do shareholders see us? In 1992 learning and growth was still called innovation and learning.",
-      "An example for a parts manufacturer with the goal of delivering reliably. Financial: margin per order. Customer: delivery reliability against the requested date. Internal processes: scrap on the press line, so parts that are thrown away. Learning and growth: the share of operators who can change over on their own, so make the press ready for another product.\n\nThe numbers are not new. The new thing is the question: is there something under every view? A view is a way of looking, not a department: internal processes is not “production”."
+      "An example for a parts manufacturer with the goal of delivering reliably. Financial: margin per order. Customer: on-time delivery against the requested date. Internal processes: scrap on the press line, so parts that are thrown away. Learning and growth: the share of operators who can change over on their own, so make the press ready for another product.\n\nThe numbers are not new. The new thing is the question: is there something under every view? A view is a way of looking, not a department: internal processes is not “production”."
      ],
      "why": [
       "One kind of number shows one side. Four questions force you to look at the side that moves slowly, such as skills.",
@@ -185,7 +185,7 @@ export default {
      "why": "Outages and customer minutes lost count what has already happened. The other three move earlier and show where the crew can do something this week."
     },
     {
-     "q": "A service desk team lead wants a nineteenth number on the team board because a customer asked about it. Nobody in the team knows what they would do differently if it fell. What do you advise?",
+     "q": "A service desk team leader wants a nineteenth number on the team board because a customer asked about it. Nobody in the team knows what they would do differently if it fell. What do you advise?",
      "options": [
       "Put it on the board with a target, so the team sees when it is red",
       "Stop measuring it, since the team will not act on it anyway",
@@ -239,7 +239,7 @@ export default {
     }
    ],
    "situation": {
-    "scene": "The regional director of a grid operator asks you to build “one dashboard with all our KPIs”. You count 32 indicators across the monthly reports. His team leads say the monthly meeting is three hours of reading out numbers.",
+    "scene": "The regional director of a grid operator asks you to build “one dashboard with all our KPIs”. You count 32 indicators across the monthly reports. His team leaders say the monthly meeting is three hours of reading out numbers.",
     "ask": "What do you propose to him?",
     "model": "I’d keep the 32 in the monthly report, since some are required, but propose a separate weekly team board with five numbers: two results, like customer minutes lost, and three leading numbers the teams can move, like jobs started on the planned day. Each with a written definition and one owner. Let’s test it in one team for six weeks and see if meetings get shorter and actions clearer.",
     "rubric": [
@@ -250,7 +250,7 @@ export default {
     "pushback": {
      "lines": [
       "All 32 are in our agreements with senior management and the regulator. I can’t just drop numbers.",
-      "And my team leads like to see everything. Why would less information be better?"
+      "And my team leaders like to see everything. Why would less information be better?"
      ],
      "model": "You’re right, nothing gets dropped: the reported numbers stay in the monthly report. What I’m proposing is a separate weekly board with five numbers the team can act on, so the meeting is about actions, not reading. The full report stays one click away. Can we try it in one team for six weeks and compare meeting length and actions closed?",
      "rubric": [
@@ -260,7 +260,7 @@ export default {
      ]
     }
    },
-   "sayIt": "Explain to a team lead in 60 seconds the difference between a leading and a lagging indicator, with one example from his work.",
+   "sayIt": "Explain to a team leader in 60 seconds the difference between a leading and a lagging indicator, with one example from his work.",
    "terms": [
     {
      "term": "KPI",
@@ -290,7 +290,7 @@ export default {
    "title": "Choosing and retiring numbers",
    "pre": [
     {
-     "q": "A team that runs a press in a plant has twelve numbers on its board and the team lead wants to keep five. Which question helps most in choosing?",
+     "q": "A team that runs a press in a plant has twelve numbers on its board and the team leader wants to keep five. Which question helps most in choosing?",
      "options": [
       "Which number does management mention most often in meetings?",
       "Which number is the easiest to pull from the systems and show?",
@@ -340,7 +340,7 @@ export default {
      ],
      "example": {
       "kind": "worked",
-      "text": "The press team of a parts manufacturer has twelve numbers on its board. Each week a quarter of an hour of the meeting goes on reading them out.\n\nSteer, five numbers: unplanned downtime in minutes per day, first-time-right in percent, the share of jobs that start with material and tooling ready, adherence to the press schedule and changeover time per tool change. The team can move them this week, they change a decision and a shift lead owns each one.\n\nReport, four of the twelve numbers: delivery reliability to the customer, energy use, complaints per quarter and revenue. Planning, facilities and sales steer by these. The team sees them in the report.\n\nDrop, three numbers: total run hours, number of meetings and average hall temperature. Nobody does anything differently when they move.\n\nFive steering numbers sit within the rule of thumb, and the weekly meeting now covers what there is to do.",
+      "text": "The press team of a parts manufacturer has twelve numbers on its board. Each week a quarter of an hour of the meeting goes on reading them out.\n\nSteer, five numbers: unplanned downtime in minutes per day, first-time-right in percent, the share of jobs that start with material and tooling ready, adherence to the press schedule and changeover time per tool change. The team can move them this week, they change a decision and a shift lead owns each one.\n\nReport, four of the twelve numbers: on-time delivery to the customer, energy use, complaints per quarter and revenue. Planning, facilities and sales steer by these. The team sees them in the report.\n\nDrop, three numbers: total run hours, number of meetings and average hall temperature. Nobody does anything differently when they move.\n\nFive steering numbers sit within the rule of thumb, and the weekly meeting now covers what there is to do.",
       "split": "Report, four of"
      },
      "ask": [
@@ -392,7 +392,7 @@ export default {
    "said": "What you hear in the plant: “Somebody once asked for every number on that board. So which one do you want to remove?”",
    "recall": [
     {
-     "q": "A team that runs a press in a plant is given the number “delivery reliability to the customer, % per month”. The planning and transport departments determine most of it. What do you do with this number for the team board?",
+     "q": "A team that runs a press in a plant is given the number “on-time delivery to the customer, % per month”. The planning and transport departments determine most of it. What do you do with this number for the team board?",
      "options": [
       "Keep it on the board, because it directly affects the customer",
       "Move it to the report, because the team cannot move it",
@@ -504,9 +504,9 @@ export default {
     }
    ],
    "situation": {
-    "scene": "You are at a grid operator, helping the team that plans new connections. The board has fourteen numbers, from number of requests to customer satisfaction per year. The team lead says half of the weekly meeting goes on reading them out.",
+    "scene": "You are at a grid operator, helping the team that plans new connections. The board has fourteen numbers, from number of requests to customer satisfaction per year. The team leader says half of the weekly meeting goes on reading them out.",
     "ask": "How do you get the team to a shorter board?",
-    "model": "I go through the fourteen numbers with the team lead using three questions: can the team move it this week, does a decision change and is there a name next to it? What passes stays on the board, I expect five or six. What someone else steers or what is required goes to the report. The rest we remove, with a list of what left and why. First I talk to the owners, then comes the meeting.",
+    "model": "I go through the fourteen numbers with the team leader using three questions: can the team move it this week, does a decision change and is there a name next to it? What passes stays on the board, I expect five or six. What someone else steers or what is required goes to the report. The rest we remove, with a list of what left and why. First I talk to the owners, then comes the meeting.",
     "rubric": [
      "Uses the three tests to sort into steer, report and drop",
      "Keeps a small number of steering numbers, each with a name next to it",
@@ -667,7 +667,7 @@ export default {
    "said": "What you hear in the meeting: “One set for all teams, then I can lay them side by side.”",
    "recall": [
     {
-     "q": "The planning team of a grid operator steers by “jobs done per week” and the team lead wants that number even higher. You want to see whether that comes at a cost. Which second number do you put beside it?",
+     "q": "The planning team of a grid operator steers by “jobs done per week” and the team leader wants that number even higher. You want to see whether that comes at a cost. Which second number do you put beside it?",
      "options": [
       "The number of jobs scheduled for next week",
       "The average travel time of the technicians per job",
@@ -1401,7 +1401,7 @@ export default {
      "id": "write",
      "title": "Writing down a leading number",
      "teach": [
-      "Write the chosen number down in four lines: what it leads, what counts, over which period and who owns it. Example: for delivery reliability, the share of orders released with the material present, per week, owner the planner.",
+      "Write the chosen number down in four lines: what it leads, what counts, over which period and who owns it. Example: for on-time delivery, the share of orders released with the material present, per week, owner the planner.",
       "Only then do you ask: what do we do when it drops? The number should come with an action, such as chasing the material. Without an action it is just a number. The KPI card comes later in this module."
      ],
      "why": [
@@ -1414,7 +1414,7 @@ export default {
      ],
      "example": {
       "kind": "worked",
-      "text": "You are a junior Lean consultant at a parts manufacturer. Delivery reliability is 88%, target 95%. With the planner you work back: late orders often had material that arrived late.\n\nCandidate: the share of orders released with the material present. You write down: what it leads, delivery reliability. What counts, per week, orders released with the material present divided by all released orders. Owner: the planner. Action on a drop: reorder the material and call the supplier.\n\nThe team can see this already this week."
+      "text": "You are a junior Lean consultant at a parts manufacturer. On-time delivery is 88%, target 95%. With the planner you work back: late orders often had material that arrived late.\n\nCandidate: the share of orders released with the material present. You write down: what it leads, on-time delivery. What counts, per week, orders released with the material present divided by all released orders. Owner: the planner. Action on a drop: reorder the material and call the supplier.\n\nThe team can see this already this week."
      },
      "ask": [
       "r4",
@@ -1425,7 +1425,7 @@ export default {
    "said": "What you hear in projects: “We already measure the outcome every month. What can we see earlier?”",
    "recall": [
     {
-     "q": "A plant delivers late when the press stops. The maintenance manager calls “press breakdown hours per month” leading for delivery reliability and wants the crew to steer by it. What do you say?",
+     "q": "A plant delivers late when the press stops. The maintenance manager calls “press breakdown hours per month” leading for on-time delivery and wants the crew to steer by it. What do you say?",
      "options": [
       "No, breakdown hours are a result of the press and so not leading",
       "Yes, and because it leads, it is straight away a good steering number",
@@ -1439,7 +1439,7 @@ export default {
      "q": "Late deliveries are your result. Which question helps first to find a leading number?",
      "options": [
       "Who delivered the most orders late last month?",
-      "How can we measure delivery reliability more often than monthly?",
+      "How can we measure on-time delivery more often than monthly?",
       "Which number is highest on the director’s dashboard?",
       "What must go right earlier before an order is ready on time?"
      ],
@@ -1500,7 +1500,7 @@ export default {
        "Maintenance rounds done on time"
       ],
       [
-       "Delivery reliability",
+       "On-time delivery",
        "Orders released with the material present"
       ],
       [
@@ -1587,14 +1587,14 @@ export default {
    "title": "Does it really predict?",
    "pre": [
     {
-     "q": "A planner proposes the number of planning meetings held as a leading number for delivery reliability. The crew fully controls that number. What is the biggest risk?",
+     "q": "A planner proposes the number of planning meetings held as a leading number for on-time delivery. The crew fully controls that number. What is the biggest risk?",
      "options": [
-      "The count can go up while delivery reliability does not move at all",
+      "The count can go up while on-time delivery does not move at all",
       "The meetings cost the crew more time than the number gives back",
       "The number is hard to count, because meetings are often not recorded",
       "The number measures the result too late to still adjust on it"
      ],
-     "answer": "The count can go up while delivery reliability does not move at all",
+     "answer": "The count can go up while on-time delivery does not move at all",
      "why": "What a team can easily move often predicts little. Holding meetings is an activity that can rise without any effect on delivery. Time and recording can be fixed; a number that predicts nothing cannot."
     }
    ],
@@ -1608,7 +1608,7 @@ export default {
      },
      "teach": [
       "A leading number must meet two requirements. It is in the team’s hands: they can move it this week. And it is predictive: if it rises, the result follows later. Miss one, and you are left with a board number.",
-      "The two requirements pull against each other. What a team can easily move, such as the number of meetings held, often predicts little. What predicts a lot, such as a supplier’s delivery reliability, is not in the team’s hands. So choose the number that sits as close to the result as possible while the team can still move it itself."
+      "The two requirements pull against each other. What a team can easily move, such as the number of meetings held, often predicts little. What predicts a lot, such as a supplier’s on-time delivery, is not in the team’s hands. So choose the number that sits as close to the result as possible while the team can still move it itself."
      ],
      "why": [
       "A number the team cannot move gives no action. A number that does not move the result gives actions that do nothing.",
@@ -1700,7 +1700,7 @@ export default {
    "recall": [
     {
      "kind": "best",
-     "q": "A crew looks for a leading number for delivery reliability. Candidate one: the number of meetings held, which the crew controls itself. Candidate two: the share of orders released with material present, steered by planner and purchasing together. Which is the best choice?",
+     "q": "A crew looks for a leading number for on-time delivery. Candidate one: the number of meetings held, which the crew controls itself. Candidate two: the share of orders released with material present, steered by planner and purchasing together. Which is the best choice?",
      "options": [
       "The number of meetings held, because the crew has it fully in its own hands",
       "Both in one combined number, so the crew does not have to miss an angle",
@@ -1712,7 +1712,7 @@ export default {
      "why": "The material number really moves delivery, and steering together can be arranged. The meetings number is easy, but can rise without effect; it wins only if it is proven that meetings improve delivery."
     },
     {
-     "q": "A weekly chart over twelve weeks shows the leading number and delivery reliability rising together. The team leader says: “So it works.” What do you say?",
+     "q": "A weekly chart over twelve weeks shows the leading number and on-time delivery rising together. The team leader says: “So it works.” What do you say?",
      "options": [
       "It is proven, because both lines have been rising together for twelve weeks",
       "It is a pointer, not proof; I ask why it would work and wait for more weeks",
@@ -1735,7 +1735,7 @@ export default {
     },
     {
      "kind": "best",
-     "q": "The leading number has been rising for twenty weeks, delivery reliability stays at 95%, the target. The director asks whether the number can go. What is the best answer?",
+     "q": "The leading number has been rising for twenty weeks, on-time delivery stays at 95%, the target. The director asks whether the number can go. What is the best answer?",
      "options": [
       "Drop it, because the result is already on target and the number costs attention",
       "First check whether a buffer, such as stock, keeps the result green",
@@ -1794,7 +1794,7 @@ export default {
      "why": "Without weekly numbers there is nothing to draw, only in the chart do you see whether they move together, and then you ask for the explanation. That turns a pointer into something you can test."
     },
     {
-     "q": "You put a leading number, one that should move before the result does, in one chart with delivery reliability. You expect delivery to follow about two weeks later. What belongs to a fair test? Select all that apply.",
+     "q": "You put a leading number, one that should move before the result does, in one chart with on-time delivery. You expect delivery to follow about two weeks later. What belongs to a fair test? Select all that apply.",
      "kind": "all",
      "options": [
       "You first estimate the delay from how the work runs",
@@ -1812,7 +1812,7 @@ export default {
     }
    ],
    "situation": {
-    "scene": "You are at a parts manufacturer. For eight weeks the team has followed the share of orders released with all the material. Delivery reliability has stayed the same. The plant manager says: “This number does nothing.”",
+    "scene": "You are at a parts manufacturer. For eight weeks the team has followed the share of orders released with all the material. On-time delivery has stayed the same. The plant manager says: “This number does nothing.”",
     "ask": "What do you say, and what do you propose?",
     "model": "First I ask which delay we expect: orders take about four weeks to run through, so eight weeks is enough to see a first movement. I put the two lines one under the other per week and look whether one follows the other. If it does not, I look for a second cause, such as a supplier. Only then do I decide whether the number stays.",
     "rubric": [
@@ -2259,7 +2259,7 @@ export default {
        "Travel time of the outage engineer"
       ],
       [
-       "Delivery reliability",
+       "On-time delivery",
        "Material in stock when the order starts"
       ]
      ],
@@ -3191,7 +3191,7 @@ export default {
       "after": 1
      },
      "teach": [
-      "Many companies measure delivery reliability: the share of orders that arrive on time. “On time” has three possible answers. Against the date the customer asked for? Against the date you first confirmed? Or against the latest new promise, after you had already pushed the order back?\n\nAll three are defensible. But they give very different numbers, and they tell a different story about the customer.",
+      "Many companies measure on-time delivery: the share of orders that arrive on time. “On time” has three possible answers. Against the date the customer asked for? Against the date you first confirmed? Or against the latest new promise, after you had already pushed the order back?\n\nAll three are defensible. But they give very different numbers, and they tell a different story about the customer.",
       "A good choice starts with the decision the number supports. Does senior management want to know whether customers get their parts when they asked for them? Then measure against the requested date. Does planning want to know whether the company keeps its own promise? Then against the first confirmed date. The new promise is mostly a planning figure."
      ],
      "why": [
@@ -3239,7 +3239,7 @@ export default {
      "why": "The definition fixes how the number comes about. Target, owner and limit belong on the KPI card, but they do not make two people arrive at the same number."
     },
     {
-     "q": "A manufacturer reports 95% delivery reliability, but customers complain about late orders. Which question do you ask first?",
+     "q": "A manufacturer reports 95% on-time delivery, but customers complain about late orders. Which question do you ask first?",
      "options": [
       "How many customers complained about late orders last month?",
       "Is the number reported weekly or monthly to the whole management team?",
@@ -3317,7 +3317,7 @@ export default {
     }
    ],
    "situation": {
-    "scene": "You are at a parts manufacturer. In the monthly meeting the plant manager reports 95% delivery reliability. The sales lead says customers are complaining more often about late orders. Both look at you.",
+    "scene": "You are at a parts manufacturer. In the monthly meeting the plant manager reports 95% on-time delivery. The sales lead says customers are complaining more often about late orders. Both look at you.",
     "ask": "What do you say?",
     "model": "I do not take a side, because both numbers can be right. I ask how “on time” is defined and put three numbers side by side: against the requested date, the first confirmed date and the latest promise. Then I propose writing down one rule with the four questions, and holding it for a month.",
     "rubric": [
@@ -3559,7 +3559,7 @@ export default {
     }
    ],
    "situation": {
-    "scene": "The team lead of a service desk wants a new number on the board tomorrow: “tickets solved on time, target 90%”. You look at the system with him. “On time” is not described anywhere. A ticket that comes back gets a new number and then counts as a new ticket. And although a ticket is solved in two days on average, some customers wait three weeks.",
+    "scene": "The team leader of a service desk wants a new number on the board tomorrow: “tickets solved on time, target 90%”. You look at the system with him. “On time” is not described anywhere. A ticket that comes back gets a new number and then counts as a new ticket. And although a ticket is solved in two days on average, some customers wait three weeks.",
     "ask": "What do you propose to him before the number goes on the board?",
     "model": "I’d say it is a useful number and that we first fill in the KPI card together. What do you use it for? What is on time, for example within two working days? Does a ticket that comes back count as not yet solved? Who owns it, and below which level do we look for a cause? Next to the average I’d put the 90th percentile, so you see the long waits. As a test, two colleagues work out last week separately. If they get the same number, it can go on the board.",
     "rubric": [
@@ -3689,7 +3689,7 @@ export default {
      "id": "plants",
      "title": "Comparing plants",
      "teach": [
-      "A group compares three plants on delivery reliability. Plant A measures against the requested date, plant B against the latest promise. Whoever puts the numbers side by side compares two rules, not two plants.\n\nSo first ask each plant the four questions. If the answers are the same, you can compare. If they differ, comparing is a choice with a price.",
+      "A group compares the on-time delivery of three plants. Plant A measures against the requested date, plant B against the latest promise. Whoever puts the numbers side by side compares two rules, not two plants.\n\nSo first ask each plant the four questions. If the answers are the same, you can compare. If they differ, comparing is a choice with a price.",
       "You have three ways. One rule for everyone: comparable, but the series breaks in at least one plant. Each plant keeps its rule and compares only its own trend: close to the work, but no league table. Or you convert every plant to one rule for the group report, provided the raw data exists, and the plant’s own rule stays for the team."
      ],
      "why": [
@@ -3766,7 +3766,7 @@ export default {
      "why": "With the raw times you can restate the history honestly and keep the trend readable. A new series is right if that data is missing, but here it costs the trend. One continuous line mixes two rules and makes the jump read as different work."
     },
     {
-     "q": "Plant A measures delivery reliability against the requested date and plant B against the latest promise. The group wants a league table. What is the first step?",
+     "q": "Plant A measures on-time delivery against the requested date and plant B against the latest promise. The group wants a league table. What is the first step?",
      "options": [
       "Make the league table and footnote the difference in rules",
       "Recalculate both plants under one rule from the raw order data",
@@ -3841,7 +3841,7 @@ export default {
     }
    ],
    "situation": {
-    "scene": "You are at a parts manufacturer with three plants. The director of plant 2 wants to define delivery reliability differently: no longer against the requested date, but against the first confirmed one. The number then goes from 78% to 90%. The director wants that in the quarterly report.",
+    "scene": "You are at a parts manufacturer with three plants. The director of plant 2 wants to define on-time delivery differently: no longer against the requested date, but against the first confirmed one. The number then goes from 78% to 90%. The director wants that in the quarterly report.",
     "ask": "What do you say?",
     "model": "I first ask which decision goes wrong now because of the current rule. If there is none, I keep the current rule. If there is, I propose showing both numbers for two quarters, restating the history from the order data and setting the target again. The 90% is then no gain, but a different measure.",
     "rubric": [
@@ -3884,7 +3884,7 @@ export default {
    "title": "Who owns the definition?",
    "pre": [
     {
-     "q": "Three plants of a group each report “delivery reliability”, each with a rule of its own. The group wants one dictionary of definitions. Which question do you ask first?",
+     "q": "Three plants of a group each report “on-time delivery”, each with a rule of its own. The group wants one dictionary of definitions. Which question do you ask first?",
      "options": [
       "Which software package will hold and maintain the dictionary",
       "How many numbers should the first dictionary hold",
@@ -3904,7 +3904,7 @@ export default {
       "after": 1
      },
      "teach": [
-      "As soon as a company has several plants, reports and dashboards, the same name gets several meanings. “Delivery reliability” in the report of plant 1 is not that of plant 2, and the monthly management report calculates it in yet another way. A KPI dictionary is one place where every number that goes beyond one team is written down, with its definition.",
+      "As soon as a company has several plants, reports and dashboards, the same name gets several meanings. “On-time delivery” in the report of plant 1 is not that of plant 2, and the monthly management report calculates it in yet another way. A KPI dictionary is one place where every number that goes beyond one team is written down, with its definition.",
       "An entry in the dictionary is the KPI card (name, formula, what counts, source, owner, target and action line) with three things added: a version number, the date from which it applies, and what changed since the previous version. So the dictionary is the card with a history.\n\nPut in the numbers that are used beyond one team: in the management report, in a comparison between plants or in a target. A dictionary with all four hundred numbers does not get maintained, and an outdated dictionary is worse than none."
      ],
      "why": [
@@ -3948,7 +3948,7 @@ export default {
      "title": "Group or local",
      "teach": [
       "You know the trade-off between one rule for everyone and a rule per plant from “Comparing plants” in the lesson on changing a definition. Here the question is who decides it and how it is written in the dictionary. The group definition applies to what is compared, added up or shown to senior management. A local variant may exist if a plant needs something different to steer itself.",
-      "Three agreements make that workable. One: the same name means the same definition. A plant that counts differently gives its number a name of its own, such as “delivery reliability, confirmed date”, with an entry of its own and a reference to the group number. Two: the group manages the group rule and the plant manages its variant. Three: a variant gets a date on which someone decides whether it may stay."
+      "Three agreements make that workable. One: the same name means the same definition. A plant that counts differently gives its number a name of its own, such as “on-time delivery, confirmed date”, with an entry of its own and a reference to the group number. Two: the group manages the group rule and the plant manages its variant. Three: a variant gets a date on which someone decides whether it may stay."
      ],
      "why": [
       "A plant does not have to give up its own steering, as long as the group number does not run through it under the same name.",
@@ -3971,7 +3971,7 @@ export default {
       "after": 0
      },
      "teach": [
-      "An example from Power BI. If every report holds its own calculation of delivery reliability, every plant with its own report has its own number. Better is to put the calculation once as a measure in the semantic model, the layer under the reports. Every report that connects to that model uses the same measure, and a change carries through to them. A change to that measure goes through the owner of the definition.\n\nThe point is the principle, not the package."
+      "An example from Power BI. If every report holds its own calculation of on-time delivery, every plant with its own report has its own number. Better is to put the calculation once as a measure in the semantic model, the layer under the reports. Every report that connects to that model uses the same measure, and a change carries through to them. A change to that measure goes through the owner of the definition.\n\nThe point is the principle, not the package."
      ],
      "why": [
       "A calculation that sits in one place does not have to be maintained in every report. That stops reports drifting apart unnoticed."
@@ -4000,7 +4000,7 @@ export default {
      ],
      "example": {
       "kind": "faded",
-      "text": "A group with three plants sends senior management a delivery reliability of 94%. It is the average of the three plants. Plant 2 measures against the first confirmed date, the other two against the requested date. Plant 3 moved to a new planning system last month and has not been checked. The paper goes to senior management tomorrow. You can let it go or look at it first.",
+      "text": "A group with three plants sends senior management an on-time delivery figure of 94%. It is the average of the three plants. Plant 2 measures against the first confirmed date, the other two against the requested date. Plant 3 moved to a new planning system last month and has not been checked. The paper goes to senior management tomorrow. You can let it go or look at it first.",
       "ask": "What do you check first, and what do you put in the paper?",
       "reveal": "Go through the five points. Definition: there are two rules under one name, so 94% is not a number that exists. Convert plant 2 to the requested date, or show its number separately under a name of its own. Version and source: ask for plant 3 whether the system changed the rule and over which weeks you can lay them side by side. Owner: name who answers questions.\n\nThen put one sentence under the number, such as: “This is an average of three plants; plant 2 still measures differently, so it is not on the same line.” If there is no time to find out, add that sentence and call the number provisional."
      },
@@ -4037,7 +4037,7 @@ export default {
     },
     {
      "kind": "best",
-     "q": "Of the three plants, plant 2 measures delivery reliability against the first confirmed date and wants to keep it that way. The group reports against the date the customer asked for. What is your best advice?",
+     "q": "Of the three plants, plant 2 measures on-time delivery against the first confirmed date and wants to keep it that way. The group reports against the date the customer asked for. What is your best advice?",
      "options": [
       "Give the plant’s number a name of its own and refer to the group number in the dictionary",
       "Let the plant’s number keep the same name, with a footnote in the group report about its other rule",
@@ -4123,7 +4123,7 @@ export default {
     }
    ],
    "situation": {
-    "scene": "You are at a group with three plants. The finance director wants one delivery reliability for senior management every quarter. The plant manager of plant 2 has her own rule and her own Power BI report and says: “My number does not change, it steers my work.”",
+    "scene": "You are at a group with three plants. The finance director wants one on-time delivery figure for senior management every quarter. The plant manager of plant 2 has her own rule and her own Power BI report and says: “My number does not change, it steers my work.”",
     "ask": "What do you propose?",
     "model": "I put the group definition in the dictionary and give plant 2’s number a name of its own, with a reference to the group number, so her board stays as it is. We put the group calculation once in the shared model, so all the reports use the same one. Anyone who wants to change the group definition makes a proposal and gets a new version with a date.",
     "rubric": [
