@@ -308,7 +308,7 @@ export default {
             'Hij haalde vooraf een keer extra diep adem',
           ],
           answer: 'Hij was stil vlak voor en vlak na die dag',
-          why: 'Door de stilte eromheen valt “vrijdag” op, en hebben ze even tijd om het te onthouden. Praat hij overal harder, dan springt er niets uit. Hij pauzeerde even vaak, dus het gaat om de plek van de pauzes.',
+          why: 'Door de stilte eromheen valt “vrijdag” op, en hebben ze even tijd om het te onthouden. Praat hij overal harder, dan springt er niets uit. Hij pauzeerde even vaak, dus het gaat om de plek van de pauzes. En stilte kun je nooit verkeerd uitspreken.',
         },
       ],
       practice: [
@@ -772,7 +772,7 @@ export default {
             ['Melodie', 'Hoe je toon tijdens het praten omhoog en omlaag beweegt'],
             ['Wat je luisteraar uit de melodie haalt', 'Wat nieuw of belangrijk is en of je zin af is'],
           ],
-          why: 'Toonhoogte is hoe hoog je op één moment klinkt, melodie is hoe dat verandert terwijl je praat. Gaat je stem op een woord omhoog, dan valt dat woord op. Daalt hij aan het eind, dan klinkt je zin af.',
+          why: 'Toonhoogte is hoe hoog je op één moment klinkt, melodie is hoe dat verandert terwijl je praat. Gaat je stem op een woord omhoog, dan valt dat woord op. Daalt hij aan het eind, dan klinkt je zin af. Klinkt je stem op een opname vreemd? Normaal hoor je jezelf deels door je eigen schedel.',
         },
         {
           q: 'Een stemcoach vraagt je een oefening te beginnen op je comfortabele toonhoogte. Welke toon bedoelt hij?',

@@ -523,7 +523,7 @@ export default {
             '“Daardoor weten we niet welke pallets al geladen zijn.”',
             '“Vandaag schrijft de chauffeur ze op papier, IT komt om twee uur.”',
           ],
-          why: 'Eerst wat er is, dan wat het betekent, dan wat er nu gebeurt. Begin je bij de oplossing, dan weet hij niet welk probleem die oplost.',
+          why: 'Eerst wat er is, dan wat het betekent, dan wat er nu gebeurt. Begin je bij de oplossing, dan weet hij niet welk probleem die oplost. “En dat zeg ik al weken” is geen vierde zin.',
         },
       ],
       practice: [

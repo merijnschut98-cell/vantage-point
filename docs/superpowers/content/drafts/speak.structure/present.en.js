@@ -109,7 +109,7 @@ export default {
             'That earplugs go in inside the hall',
             'Where to gather if the alarm sounds',
           ],
-          why: 'Route, earplugs and meeting point are needed inside. Numbers, busy times and systems are nice to tell along the way, at the machine itself.',
+          why: 'Route, earplugs and meeting point are needed inside. Numbers, busy times and systems are nice to tell along the way, at the machine itself. The year the sorting machine was built can wait too. A long time.',
         },
         {
           q: 'You have told fitters your three points about the digital job sheet. Which close can they act on this week?',

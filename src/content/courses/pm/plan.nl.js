@@ -200,7 +200,7 @@ export default {
             'Die toestemming buiten de boom houden, want de ondernemingsraad hoort niet bij het project',
           ],
           answer: 'Die toestemming als werk onder een resultaat in de boom zetten, anders doet niemand het',
-          why: 'De takken moeten samen al het werk dekken. Wat gebeuren moet en niet in de boom staat, heeft geen eigenaar en geen uren. De planning komt pas na de boom.',
+          why: 'De takken moeten samen al het werk dekken. Wat gebeuren moet en niet in de boom staat, heeft geen eigenaar en geen uren. De planning komt pas na de boom. Werk buiten de boom verdwijnt niet. Het wacht netjes tot de laatste week.',
         },
         {
           q: 'Je wilt al het werk van een project in een boom zetten, zodat niets wordt vergeten. Zet de stappen in de goede volgorde.',
@@ -1184,7 +1184,7 @@ export default {
             '“Analysefase van het project”',
           ],
           answer: '“Go/no-go voor de uitrol besloten”',
-          why: 'Op één dag kun je zeggen: het besluit is genomen, ja of nee. “De pilot loopt” kan weken waar zijn, en een overleg is er elke week. Daaraan zie je niet of je op schema ligt.',
+          why: 'Op één dag kun je zeggen: het besluit is genomen, ja of nee. “De pilot loopt” kan weken waar zijn, en een overleg is er elke week. Daaraan zie je niet of je op schema ligt. “Bijna klaar” is nog nooit een mijlpaal geweest.',
         },
         {
           q: 'Je project moet twee weken eerder klaar zijn. In de planning lopen twee ketens van taken naast elkaar. De ene is de langste. De andere kan drie weken uitlopen zonder dat het eind verschuift. Waar zoek je eerst winst?',

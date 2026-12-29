@@ -1711,7 +1711,7 @@ export default {
           hint: 'Vergelijk de twee momenten. Wat is er voor jou als spreker anders?',
           options: ['Terwijl je praat heb je je aandacht nodig voor je punt', 'Bij het terugluisteren hoor je hoe de ander het opvatte', 'Pas na een week opnames valt er genoeg te tellen', 'Zo tel je minder woorden, en dat motiveert je'],
           answer: 'Terwijl je praat heb je je aandacht nodig voor je punt',
-          why: 'Praten, denken en turven tegelijk lukt slecht. Achteraf kun je rustig horen wat je deed.',
+          why: 'Praten, denken en turven tegelijk lukt slecht. Achteraf kun je rustig horen wat je deed. Waarschuwing: daarna hoor je ze ook bij iedereen om je heen.',
         },
         {
           q: 'Je wilt duidelijker praten en hoort jezelf deze vier zinnen zeggen. Wat doe je voortaan met elk ervan?',

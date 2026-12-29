@@ -200,7 +200,7 @@ export default {
             'Keep that consent out of the tree, because the works council is not part of the project',
           ],
           answer: 'Put that consent in the tree as work under a result, otherwise nobody does it',
-          why: 'The branches must together cover all the work. What has to happen and is not in the tree has no owner and no hours. The schedule only comes after the tree.',
+          why: 'The branches must together cover all the work. What has to happen and is not in the tree has no owner and no hours. The schedule only comes after the tree. Work left off the tree does not vanish. It waits politely for the last week.',
         },
         {
           q: 'You want to put all the work of a project in a tree, so that nothing gets forgotten. Put the steps in the right order.',
@@ -1184,7 +1184,7 @@ export default {
             '“Analysis phase of the project”',
           ],
           answer: '“Go/no-go on the roll-out decided”',
-          why: 'On one day you can say: the decision has been taken, yes or no. “The pilot is running” can be true for weeks, and a meeting happens every week. They don’t show you whether you are on schedule.',
+          why: 'On one day you can say: the decision has been taken, yes or no. “The pilot is running” can be true for weeks, and a meeting happens every week. They don’t show you whether you are on schedule. “Nearly done” has never made a milestone.',
         },
         {
           q: 'Your project has to finish two weeks earlier. The schedule shows two chains of tasks side by side. One is the longest. The other can slip three weeks without moving the end. Where do you look for gains first?',
