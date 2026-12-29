@@ -254,9 +254,9 @@ export default {
     own: true,
     name: L('Drie datums voor “op tijd”', 'Three dates for “on time”'),
     alt: L('Een tijdlijn met de gevraagde en de eerst bevestigde datum, dan de aankomst, dan de nieuwe toezegging. Alleen tegen de laatste is de order op tijd.', 'A timeline with the asked and first confirmed date, then arrival, then the new promise. Only against the last one is the order on time.'),
-    draw: { dates: [L('gevraagde datum', 'asked date'), L('eerst bevestigd', 'first confirmed'), L('nieuwe toezegging', 'new promise')], arrives: L('de order komt aan', 'the order arrives'), late: L('te laat', 'late'), ontime: L('op tijd', 'on time') },
+    draw: { dates: [L('gevraagde datum', 'requested date'), L('eerst bevestigd', 'first confirmed'), L('nieuwe toezegging', 'new promise')], arrives: L('de order komt aan', 'the order arrives'), late: L('te laat', 'late'), ontime: L('op tijd', 'on time') },
     parts: [
-      [L('Gevraagde datum', 'Asked date'), L('Op deze dag wilde de klant de order hebben.', 'This is the day the customer wanted the order.')],
+      [L('Gevraagde datum', 'Requested date'), L('Op deze dag wilde de klant de order hebben.', 'This is the day the customer wanted the order.')],
       [L('Eerst bevestigd', 'First confirmed'), L('Deze dag beloofde het bedrijf als eerste.', 'This is the day the company promised first.')],
       [L('Nieuwe toezegging', 'New promise'), L('Deze dag beloofde het bedrijf na uitstel. Het cijfer wordt er mooier van, de levering niet.', 'The company promised this day after pushing the order back. That flatters the number, not the delivery.')],
       [L('Dezelfde order', 'The same order'), L('De order komt aan na twee datums. Je keuze bepaalt of dat te laat of op tijd is.', 'The order arrives after two dates. Your choice decides whether that is late or on time.')],

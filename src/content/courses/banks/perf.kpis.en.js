@@ -707,7 +707,7 @@ export default {
       q: 'A call centre fills in the KPI card for “calls answered within 30 seconds”. Which choices change the number itself? Select all that apply.',
       options: [
         'Whether callers who hang up before an answer still count',
-        'Whether the action trigger sits at 80% or at 85% of calls',
+        'Whether the action limit sits at 80% or at 85% of calls',
         'Whether next year’s target is set at 90% or at 95%',
         'Whether the 30 seconds start at the ring or after the menu',
         'Whether the times come to the second or rounded to whole minutes',
@@ -719,7 +719,7 @@ export default {
         'Whether the times come to the second or rounded to whole minutes',
         'Whether a transferred call counts as answered',
       ],
-      why: 'Who counts, when the clock starts, what counts as answered and how exactly the source records the times change the result. Target and trigger are on the card too, but they change what you make of the number, not the number.',
+      why: 'Who counts, when the clock starts, what counts as answered and how exactly the source records the times change the result. Target and action limit are on the card too, but they change what you make of the number, not the number.',
     },
     {
       id: 'b37',
@@ -727,17 +727,17 @@ export default {
       level: 2,
       source: {
         lesson: 'perf.kpis.kpicard',
-        quote: 'The target is where you want to get to. The trigger is the level at which you stop and look for a cause.',
+        quote: 'The target is where you want to get to. The action limit is the level at which you stop and look for a cause.',
       },
-      q: 'On a removal firm’s card: moves without damage, higher is better, target 95%, action trigger 88%. This month it is 91%. What follows from the card?',
+      q: 'On a removal firm’s card: moves without damage, higher is better, target 95%, action limit 88%. This month it is 91%. What follows from the card?',
       options: [
         'Look for a cause, as the 95% target was not met this month',
-        'Move the trigger to 95%, so that a miss does not go unnoticed',
-        'Report the target as met, since 91% is above the trigger',
+        'Move the action limit to 95%, so that a miss does not go unnoticed',
+        'Report the target as met, since 91% is above the action limit',
         'No cause search yet, but do report that the target was not met',
       ],
       answer: 'No cause search yet, but do report that the target was not met',
-      why: 'Target and trigger do different jobs. 91% misses the target but is above the level at which the card says: stop and look for a cause.',
+      why: 'Target and action limit do different jobs. 91% misses the target but is above the level at which the card says: stop and look for a cause.',
     },
     {
       id: 'b43',

@@ -2849,7 +2849,7 @@ export default {
   },
   {
    "id": "perf.kpis.strategymap",
-   "gist": "A strategy map turns the four perspectives into a chain of cause-and-effect hypotheses; test the arrows, because an arrow is a guess.",
+   "gist": "A strategy map turns the four views into a chain of cause-and-effect hypotheses; test the arrows, because an arrow is a guess.",
    "title": "Strategy maps and testing the links",
    "pre": [
     {
@@ -3105,7 +3105,7 @@ export default {
    "terms": [
     {
      "term": "Strategy map",
-     "def": "Kaplan and Norton’s one-page chain of objectives across the four perspectives, from learning and growth to financial results."
+     "def": "Kaplan and Norton’s one-page chain of objectives across the four views, from learning and growth to financial results."
     },
     {
      "term": "Cause-and-effect hypothesis",
@@ -3192,7 +3192,7 @@ export default {
      },
      "teach": [
       "Many companies measure delivery reliability: the share of orders that arrive on time. “On time” has three possible answers. Against the date the customer asked for? Against the date you first confirmed? Or against the latest new promise, after you had already pushed the order back?\n\nAll three are defensible. But they give very different numbers, and they tell a different story about the customer.",
-      "A good choice starts with the decision the number supports. Does senior management want to know whether customers get their parts when they asked for them? Then measure against the asked date. Does planning want to know whether the company keeps its own promise? Then against the first confirmed date. The new promise is mostly a planning figure."
+      "A good choice starts with the decision the number supports. Does senior management want to know whether customers get their parts when they asked for them? Then measure against the requested date. Does planning want to know whether the company keeps its own promise? Then against the first confirmed date. The new promise is mostly a planning figure."
      ],
      "why": [
       "Each of the three answers protects something different: the customer’s wish, the company’s promise or today’s planning. That is why not every company chooses the same one.",
@@ -3260,7 +3260,7 @@ export default {
      ],
      "answer": "The date the customer asked for when ordering",
      "close": "The date we first confirmed to the customer",
-     "why": "The question is about what the customer wanted, so the asked date counts. The first confirmed date would win if the director wanted to know whether the company keeps its own promise."
+     "why": "The question is about what the customer wanted, so the requested date counts. The first confirmed date would win if the director wanted to know whether the company keeps its own promise."
     }
    ],
    "practice": [
@@ -3319,7 +3319,7 @@ export default {
    "situation": {
     "scene": "You are at a parts manufacturer. In the monthly meeting the plant manager reports 95% delivery reliability. The sales lead says customers are complaining more often about late orders. Both look at you.",
     "ask": "What do you say?",
-    "model": "I do not take a side, because both numbers can be right. I ask how “on time” is defined and put three numbers side by side: against the asked date, the first confirmed date and the latest promise. Then I propose writing down one rule with the four questions, and holding it for a month.",
+    "model": "I do not take a side, because both numbers can be right. I ask how “on time” is defined and put three numbers side by side: against the requested date, the first confirmed date and the latest promise. Then I propose writing down one rule with the four questions, and holding it for a month.",
     "rubric": [
      "Takes no side and first asks about the definition",
      "Shows different numbers for the same week",
@@ -3345,7 +3345,7 @@ export default {
      "def": "A definition so precise that two people measuring the same week arrive at the same number: what counts, how, when and from which source."
     },
     {
-     "term": "Asked date",
+     "term": "Requested date",
      "def": "The date on which the customer wanted the order."
     },
     {
@@ -3380,8 +3380,8 @@ export default {
      "id": "card",
      "title": "The card, field by field",
      "teach": [
-      "An operational definition fixes what counts, how, when and from which source, so that two people get the same number. You put it on a KPI card: one page per KPI.\n\nThe fields: name and decision (what you decide with the number), formula, what is included and excluded, source, frequency, owner, target and trigger, and direction: is higher or lower better?",
-      "A rule of thumb from practice: if you can’t fill in the card, the number isn’t ready for the board. The target is where you want to get to. The trigger is the level at which you stop and look for a cause.\n\nThe test: “If I give this card to two people, do they get the same number from the same week?”"
+      "An operational definition fixes what counts, how, when and from which source, so that two people get the same number. You put it on a KPI card: one page per KPI.\n\nThe fields: name and decision (what you decide with the number), formula, what is included and excluded, source, frequency, owner, target and action limit, and direction: is higher or lower better?",
+      "A rule of thumb from practice: if you can’t fill in the card, the number isn’t ready for the board. The target is where you want to get to. The action limit is the level at which you stop and look for a cause.\n\nThe test: “If I give this card to two people, do they get the same number from the same week?”"
      ],
      "why": [
       "One page forces you to write down every choice that would otherwise stay in someone’s head or in a query.",
@@ -3393,7 +3393,7 @@ export default {
      ],
      "example": {
       "kind": "worked",
-      "text": "A parts manufacturer reports 96% on-time delivery, but customers complain about late orders. You read the query behind the number, the instruction the system uses to work it out. Order lines are measured against the last re-promised date, so the date after the delay. And they count as on time as soon as the first part has shipped. With sales and planning you fill in the KPI card for on-time delivery. Each field shows what was filled in.\n\nName and decision: on-time delivery: must planning step in?\nFormula: order lines complete and on time, divided by all order lines that were due\nIncluded: customer order lines, against the first confirmed date\nExcluded: internal orders\nSource: the ERP system\nFrequency: every week\nOwner: the planning lead\nTarget and trigger: target 92%; below 85% we look for the cause\nDirection: higher is better\n\nRecompute last quarter this way and the number will probably come out much lower. That is the honest starting point.",
+      "text": "A parts manufacturer reports 96% on-time delivery, but customers complain about late orders. You read the query behind the number, the instruction the system uses to work it out. Order lines are measured against the last re-promised date, so the date after the delay. And they count as on time as soon as the first part has shipped. With sales and planning you fill in the KPI card for on-time delivery. Each field shows what was filled in.\n\nName and decision: on-time delivery: must planning step in?\nFormula: order lines complete and on time, divided by all order lines that were due\nIncluded: customer order lines, against the first confirmed date\nExcluded: internal orders\nSource: the ERP system\nFrequency: every week\nOwner: the planning lead\nTarget and action limit: target 92%; below 85% we look for the cause\nDirection: higher is better\n\nRecompute last quarter this way and the number will probably come out much lower. That is the honest starting point.",
       "split": "With sales and planning you"
      },
      "pictures": [
@@ -3519,16 +3519,16 @@ export default {
      "options": [
       "The decision the number serves",
       "The chart of the past year",
-      "The trigger: the level at which you step in",
+      "The action limit: the level at which you step in",
       "The list of people who read the number",
       "Whether higher or lower is better"
      ],
      "answers": [
       "The decision the number serves",
-      "The trigger: the level at which you step in",
+      "The action limit: the level at which you step in",
       "Whether higher or lower is better"
      ],
-     "why": "Without decision, trigger and direction nobody knows what the number is for, when to step in and which way is good. A chart and a list of readers are not fields of the card."
+     "why": "Without decision, action limit and direction nobody knows what the number is for, when to step in and which way is good. A chart and a list of readers are not fields of the card."
     },
     {
      "q": "A maintenance crew measures the share of work orders finished on time. Which choices change the denominator of that number? Choose all that apply.",
@@ -3563,7 +3563,7 @@ export default {
     "ask": "What do you propose to him before the number goes on the board?",
     "model": "I’d say it is a useful number and that we first fill in the KPI card together. What do you use it for? What is on time, for example within two working days? Does a ticket that comes back count as not yet solved? Who owns it, and below which level do we look for a cause? Next to the average I’d put the 90th percentile, so you see the long waits. As a test, two colleagues work out last week separately. If they get the same number, it can go on the board.",
     "rubric": [
-     "Fills in the open fields of the card, such as decision, on time, owner and trigger",
+     "Fills in the open fields of the card, such as decision, on time, owner and action limit",
      "Asks for a choice about tickets that come back",
      "Tests the definition with two people and the same week"
     ],
@@ -3689,7 +3689,7 @@ export default {
      "id": "plants",
      "title": "Comparing plants",
      "teach": [
-      "A group compares three plants on delivery reliability. Plant A measures against the asked date, plant B against the latest promise. Whoever puts the numbers side by side compares two rules, not two plants.\n\nSo first ask each plant the four questions. If the answers are the same, you can compare. If they differ, comparing is a choice with a price.",
+      "A group compares three plants on delivery reliability. Plant A measures against the requested date, plant B against the latest promise. Whoever puts the numbers side by side compares two rules, not two plants.\n\nSo first ask each plant the four questions. If the answers are the same, you can compare. If they differ, comparing is a choice with a price.",
       "You have three ways. One rule for everyone: comparable, but the series breaks in at least one plant. Each plant keeps its rule and compares only its own trend: close to the work, but no league table. Or you convert every plant to one rule for the group report, provided the raw data exists, and the plant’s own rule stays for the team."
      ],
      "why": [
@@ -3766,7 +3766,7 @@ export default {
      "why": "With the raw times you can restate the history honestly and keep the trend readable. A new series is right if that data is missing, but here it costs the trend. One continuous line mixes two rules and makes the jump read as different work."
     },
     {
-     "q": "Plant A measures delivery reliability against the asked date and plant B against the latest promise. The group wants a league table. What is the first step?",
+     "q": "Plant A measures delivery reliability against the requested date and plant B against the latest promise. The group wants a league table. What is the first step?",
      "options": [
       "Make the league table and footnote the difference in rules",
       "Recalculate both plants under one rule from the raw order data",
@@ -3841,7 +3841,7 @@ export default {
     }
    ],
    "situation": {
-    "scene": "You are at a parts manufacturer with three plants. The director of plant 2 wants to define delivery reliability differently: no longer against the asked date, but against the first confirmed one. The number then goes from 78% to 90%. The director wants that in the quarterly report.",
+    "scene": "You are at a parts manufacturer with three plants. The director of plant 2 wants to define delivery reliability differently: no longer against the requested date, but against the first confirmed one. The number then goes from 78% to 90%. The director wants that in the quarterly report.",
     "ask": "What do you say?",
     "model": "I first ask which decision goes wrong now because of the current rule. If there is none, I keep the current rule. If there is, I propose showing both numbers for two quarters, restating the history from the order data and setting the target again. The 90% is then no gain, but a different measure.",
     "rubric": [

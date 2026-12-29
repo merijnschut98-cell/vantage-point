@@ -1162,7 +1162,7 @@ export default {
       "Een zwakke schakel laat het cijfer ervoor goed zien en het cijfer erna slecht. De overgang daartussen is de plek waar je het werk gaat bekijken."
      ],
      "simpler": [
-      "Denk aan een waterleiding die thuis droog blijft. Je loopt langs de leiding en kijkt waar het water nog wel is en waar niet meer. Net voor de plek waar het stopt, zit de lek."
+      "Denk aan een waterleiding die thuis droog blijft. Je loopt langs de leiding en kijkt waar het water nog wel is en waar niet meer. Net voor de plek waar het stopt, zit het lek."
      ],
      "example": {
       "kind": "worked",
