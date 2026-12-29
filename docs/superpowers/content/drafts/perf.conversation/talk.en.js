@@ -101,7 +101,7 @@ export default {
           why: 'A fact can be looked up. “Because of the sheet material” is an explanation nobody has checked yet, and “does not take the orders seriously enough” is a judgement. State those as facts and the other person will fight them.',
         },
         {
-          q: 'Every morning you ask how it stands and give a verdict after each answer. What will probably happen to the answers?',
+          q: 'Every morning you ask a colleague how his work stands, and after each answer you say what you think of it. What will probably happen to his answers?',
           options: ['They get shorter and more honest, since people know what matters to you', 'They stay the same, as long as your verdict sounds calm', 'They become more careful, and you only hear bad news much later', 'They get longer and more honest, since people notice that you listen well'],
           answer: 'They become more careful, and you only hear bad news much later',
           why: 'Someone who gets a verdict after his answer starts covering himself. A friendly verdict is still a verdict.',
@@ -126,7 +126,7 @@ export default {
           why: 'A status is a short question, improving looks for what held it up, judging is a verdict on the person, and learning starts from his own approach.',
         },
         {
-          q: 'Ron says: “Just say it: do you think I plan badly?” What do you say?',
+          q: 'You and planner Ron look at the ten jobs he scheduled for last week. He asks: “Just say it: do you think I plan badly?” What do you say?',
           options: ['“I don’t know. I saw 7 of 10 on time and want to understand the rest.”', '“No no, you are doing fine, it was simply a tricky week for everyone.”', '“A bit, yes, but with a better schedule we can solve that.”', '“I don’t want to discuss your planning now, let us move on.”'],
           answer: '“I don’t know. I saw 7 of 10 on time and want to understand the rest.”',
           why: 'With “you are doing fine” Ron thinks there is nothing to discuss. With “a bit, yes” he starts defending his planning. Say you don’t want to discuss it now and he suspects you do have a verdict and are holding it back. The honest answer brings him back to the work.',
@@ -299,13 +299,13 @@ export default {
           why: '6 of the 10 missed jobs: 6 / 10 = 60%.',
         },
         {
-          q: 'You suspect that the cause lies with the planning. The crew lead looks at you, waiting. What do you say?',
+          q: 'You are discussing with a crew lead why jobs don’t start on the planned day. You suspect the planning. He looks at you, waiting. What do you say?',
           options: ['“I think it is in the planning. Do you recognise that, or am I wrong?”', '“You see the work up close. Where did the jobs get stuck last week?”', '“Shall I check the planning this week, so you don’t have to do that?”', '“It was a heavy week, I get that. Next week will surely go better.”'],
           answer: '“You see the work up close. Where did the jobs get stuck last week?”',
           why: 'Name the planning and he reacts to your idea. Check it yourself and it becomes your problem, and he thinks he is done. Comfort him and he assumes nothing needs to happen.',
         },
         {
-          q: 'The weekly number is red: 81%, target 85%. The average is 84%, the limits are about 76 and 92% and there is no long run. The plant manager wants an explanation. What do you say?',
+          q: '81% of jobs started on time, under the 85% target. The average is 84%, normal weeks fall between about 76 and 92% and there is no long decline. The plant manager wants an explanation. What do you say?',
           options: ['“The team lead will find out what went differently this week than in other weeks.”', '“Let’s simply wait until next week, the number will surely be green again by then.”', '“This is a normal week. On average we’re just under the 85%: who’ll take that on?”', '“We’ll put an extra check on the jobs, then it will surely sort itself out again.”'],
           answer: '“This is a normal week. On average we’re just under the 85%: who’ll take that on?”',
           why: 'Ask him to find what was different and the team lead will make something up. Wait for green and the manager thinks you are waving it away. An extra check costs the team work for something that is chance.',
@@ -313,33 +313,33 @@ export default {
       ],
       practice: [
         {
-          q: 'You ask Mark about the cause. He says: “No idea, it just didn’t work out.” What do you say?',
+          q: 'Jobs often don’t start on the planned day. You ask crew lead Mark for the cause. He says: “No idea, it just didn’t work out.” What do you say?',
           options: ['“Then I suggest we check the planning together in the mornings from now on.”', '“No worries, we’ll see how it goes next week.”', '“As the owner of this number you really ought to know that, surely.”', '“I get that. Take the job that was stuck longest: what happened there?”'],
           answer: '“I get that. Take the job that was stuck longest: what happened there?”',
           why: 'With a morning round you take over and he waits for you. With “no worries” he thinks it is finished. Tell him he ought to know and he starts defending himself. One job is small enough to talk about.',
         },
         {
-          q: 'Mark answers: “The one on Dorpsstraat? We were there without a cable.” What do you say now?',
+          q: 'You ask crew lead Mark about the job that was stuck longest. He answers: “The one on Dorpsstraat? We were there without a cable.” What do you say now?',
           options: ['“Where should that cable have come from, and when did you know it was missing?”', '“So it is the warehouse’s fault. I’ll give them a quick call this afternoon.”', '“Right, clear. Then we know enough about that job and can move on to the next one.”', '“Couldn’t you have checked that cable with the warehouse the day before?”'],
           answer: '“Where should that cable have come from, and when did you know it was missing?”',
           why: 'Blame the warehouse and call them yourself, and Mark does nothing more. Stop now, and the cable fails to arrive again next week. With “couldn’t you have checked” he starts to defend himself instead of telling.',
         },
         {
-          q: 'A team lead says: “I’m red this week. Do I have to explain now what went wrong?” The number is inside the limits. What do you say?',
+          q: 'A team lead says: “I’m red this week, under target. Do I have to explain now what went wrong?” On the chart the number is within the limits of normal variation. What do you say?',
           options: ['“No, this fits what you normally do. We are not looking for a cause this week.”', '“Yes, briefly name what was going on this week, then at least it is written down by the number.”', '“No, a red box says nothing, so we can just as well take that colour off the board.”', '“Just make it an action, so they see you are working on it.”'],
           answer: '“No, this fits what you normally do. We are not looking for a cause this week.”',
           why: 'Ask for a cause anyway and he learns to make one up. Take red off the board and he thinks the target no longer matters. An action for show costs time and teaches him that acting pays.',
         },
         {
-          q: 'Match what you see to what you do.',
+          q: 'You are discussing a number on a chart with a team. Match what you see to what you do.',
           kind: 'match',
           pairs: [
-            ['No signal, level good enough', 'Say it is normal and stop'],
-            ['No signal, level too low', 'Agree who takes it up as an improvement'],
-            ['Too few weeks for limits', 'Agree who arranges the chart'],
-            ['One safety incident', 'Discuss it, also without a signal'],
+            ['No real change, and the number is usually high enough', 'Say it is a normal week and stop'],
+            ['No real change, but the number is usually too low', 'Agree who takes it up as an improvement'],
+            ['Too few weeks for a chart with limits', 'Agree who makes the chart'],
+            ['One safety incident', 'Discuss it, even if it happens only once'],
           ],
-          why: 'Every red gets an action or a note. Which one depends on what the chart says and how serious the case is.',
+          why: 'Red always calls for an action or a short note. Which one depends on what the chart says and how serious the case is.',
         },
         {
           q: 'Which commitments can you check next week? Choose all that apply.',
@@ -387,7 +387,7 @@ export default {
       title: 'When the conversation gets stuck',
       pre: [
         {
-          q: 'Halfway through a talk about a number, the team lead says for the third time: “I really don’t know.” What is sensible now?',
+          q: 'You are discussing with a team lead why his weekly number fell. For the third time he says: “I really don’t know.” What is sensible now?',
           options: ['Keep asking until he names a cause, or the talk was a waste of time', 'Name the likeliest cause yourself and ask him to put an action on it', 'Suggest going to the workplace together to see where the work gets stuck', 'Close the talk and simply put the number on the agenda of the meeting again next week'],
           answer: 'Suggest going to the workplace together to see where the work gets stuck',
           why: 'Someone who does not know can only guess at the table. Pushing or filling it in yourself gives a guess, and closing without an agreement changes nothing.',
@@ -513,7 +513,7 @@ export default {
           why: 'With counter-evidence he defends harder. Leave it and he knows that holding out long enough works. Chase the orders yourself and he hears that you do not trust him.',
         },
         {
-          q: 'Ingrid shouts in the meeting: “Kees, this is unacceptable!” Kees is silent. What do you say first?',
+          q: 'Ingrid is team lead Kees’s boss. In the meeting she shouts: “Kees, this is unacceptable!” Kees is silent. What do you say first?',
           options: ['“Ingrid, that is no way to talk to your people. It gets nobody anywhere.”', '“Kees, can you explain what went wrong this week?”', '“We’ll come back to this some other time, let’s go to the next point on the list now.”', '“Can we first look at what happened? Then we get to what we’ll do.”'],
           answer: '“Can we first look at what happened? Then we get to what we’ll do.”',
           why: 'Tell Ingrid off in front of the team and she braces herself. Ask Kees to explain and you are on her side. Push it on without a time and Kees thinks the attack had the last word.',
@@ -521,14 +521,14 @@ export default {
       ],
       practice: [
         {
-          q: 'Which sentences say out loud what you choose and why? Choose all that apply.',
+          q: 'A talk about late orders gets stuck. You are changing course and want to say out loud what you will do and why. Which sentences do that? Choose all that apply.',
           kind: 'all',
           options: ['“We’re getting nowhere at the table. Let’s go and look together.”', '“Okay, then the next point on the agenda.”', '“We’ll see how the orders go.”', '“We are now talking about who is right. I’ll stop here: tomorrow at ten.”', '“This needs purchasing, so I want to discuss it with them present.”'],
           answers: ['“We’re getting nowhere at the table. Let’s go and look together.”', '“We are now talking about who is right. I’ll stop here: tomorrow at ten.”', '“This needs purchasing, so I want to discuss it with them present.”'],
-          why: 'The right sentences name the choice and the reason. With “next point” and “we’ll see” the other person does not know whether the subject is dead, and nobody comes back to it.',
+          why: 'The right sentences say what you will do and why. “Next point” and “we’ll see” do not say whether the subject is dropped, and nobody comes back to it.',
         },
         {
-          q: 'Kees gives an example: a part arrived two weeks after the agreed day. Purchasing has to change something. What do you do?',
+          q: 'You and team lead Kees discuss late parts. His example: a part arrived two weeks after the agreed day. Only the purchasing department can change that. What do you do?',
           options: ['Put an action for purchasing on the board now', 'Keep asking until Kees has thought of a fix for the delivery time himself', 'Stop and plan a talk with purchasing present, which Kees arranges', 'Send the point to the management team, which can force purchasing to act'],
           answer: 'Stop and plan a talk with purchasing present, which Kees arranges',
           why: 'An action for purchasing without purchasing feels like an order from outside. Making Kees fix a delivery time that is not his frustrates him. Going straight to management turns a question into an accusation.',
@@ -540,15 +540,15 @@ export default {
           why: 'Say he is imagining it and you confirm that you are against him. Changing the subject shows that it was too dangerous. Tell him it will sort itself out and his worry does not go away.',
         },
         {
-          q: 'Match each situation to what you then do.',
+          q: 'A talk with a team lead about his number gets stuck. Match what happens to what you then do.',
           kind: 'match',
           pairs: [
             ['Nobody knows the cause', 'Go and look at the workplace together'],
-            ['Another department has to change', 'Stop and plan a talk with them'],
+            ['Only another department can change it', 'Stop and plan a talk with that department'],
             ['He objects to every point', 'Name the shared goal out loud'],
-            ['His boss attacks him', 'First ask about what happened'],
+            ['His boss attacks him', 'First look together at what happened'],
           ],
-          why: 'Getting stuck looks different four times, so it asks for something different four times.',
+          why: 'Not knowing calls for looking, another department calls for a talk with them, defending calls for a shared goal, and an attack from his boss calls for the facts first.',
         },
       ],
       situation: {
@@ -693,14 +693,14 @@ export default {
           why: 'As long as the circumstances differ, you are comparing the work and not the man. His years of service, his attitude or a coach say nothing about that and already mark him as the problem.',
         },
         {
-          q: 'Which sentences can Sandra ask Hans without filling in the answer or a verdict? Choose all that apply.',
+          q: 'Mechanic Hans makes fewer pieces than his colleague. His manager Sandra is going to talk to him. Which questions can she ask without filling in the answer or a verdict? Choose all that apply.',
           kind: 'all',
           options: ['“Shall I give you some training at the machine, so it goes faster?”', '“Do you know how this step should go?”', '“Is it your pace that leaves the small batches waiting?”', '“What do you need to manage it?”', '“What is in the way with this order?”'],
           answers: ['“Do you know how this step should go?”', '“What do you need to manage it?”', '“What is in the way with this order?”'],
           why: 'The open questions let Hans tell. The training already decides that he cannot do it, and in “your pace” he hears a verdict. Then he says yes to be rid of it, or he defends himself.',
         },
         {
-          q: 'Sandra asks: “Will you keep track this month of when Hans starts late?” What is the best answer?',
+          q: 'You work on maintenance as a consultant. Sandra, mechanic Hans’s manager, asks: “Will you keep track this month of when Hans starts late?” What is the best answer?',
           kind: 'best',
           options: ['“Fine, but I will keep his numbers in my own notes and not share them.”', '“I can measure the whole team, so that Hans stands out less.”', '“I won’t keep track of that. If it worries you, take it up with HR.”', '“Good, then you will soon have hard numbers on Hans for your talk.”'],
           answer: '“I won’t keep track of that. If it worries you, take it up with HR.”',
@@ -708,13 +708,13 @@ export default {
           why: 'Your own notes are a file too. Measuring the whole team to follow Hans is measuring with a hidden purpose: if it comes out, nobody trusts you any more. Delivering hard numbers makes you part of the case.',
         },
         {
-          q: 'Over coffee Hans says: “To be honest, I’m not doing so well. I’m being treated in hospital.” What do you say?',
+          q: 'As a consultant you are looking at mechanic Hans’s night shift; Sandra is his manager. Over coffee he says: “To be honest, I’m not doing so well. I’m being treated in hospital.” What do you say?',
           options: ['“I’m sorry to hear that. What do the doctors say, and are you actually allowed to be at work?”', '“That’s a lot to deal with. I won’t write it down, and whether Sandra hears is up to you.”', '“That’s rough. I’ll have a quick word with Sandra, so she can take it into account.”', '“That’s not for me. Shall we get back to talking about the night shift?”'],
           answer: '“That’s a lot to deal with. I won’t write it down, and whether Sandra hears is up to you.”',
           why: 'Ask about the doctors and he has to talk about his illness when he may not want to. Pass it on and he will never tell you anything again. Cut it off and he feels brushed aside just when he shared something.',
         },
         {
-          q: 'HR agrees that your table about the night shift can be sent along. Which sentence do you add?',
+          q: 'Your table shows how many pieces the day shift and mechanic Hans’s night shift make. HR agrees that the table can be sent along. Which sentence do you add?',
           options: ['“The numbers show that Hans is clearly lagging behind his colleague.”', '“There are more breakdowns at night, so it cannot be down to Hans.”', '“The night shift made fewer pieces, but the table does not say why that is.”', '“Hans does his best on the night shift, I do want to add that as the consultant.”'],
           answer: '“The night shift made fewer pieces, but the table does not say why that is.”',
           why: 'Write that Hans lags behind and HR reads your opinion as proof. “More breakdowns” is an explanation that is not in the table, so HR draws a conclusion nobody has checked. Vouching for him is a verdict too, and one you cannot back up.',
@@ -722,27 +722,27 @@ export default {
       ],
       practice: [
         {
-          q: 'Sandra says: “You have watched him work. Does he actually know how to do it?” What do you say?',
+          q: 'Mechanic Hans makes fewer pieces than his colleague. His manager Sandra asks you: “You have watched him work. Does he actually know how to do it?” What do you say?',
           options: ['“Ask him yourself. Then you hear what he needs and what is in the way.”', '“I think he does not entirely know how yet. Some training would surely do him good.”', '“I think he does know how it is done, so do not worry about it.”', '“That depends. I will keep an eye on it for you this week.”'],
           answer: '“Ask him yourself. Then you hear what he needs and what is in the way.”',
           why: 'After “not entirely” Sandra arranges training on your guess. With “do not worry about it” she feels she is not taken seriously. Say you will keep an eye on it and she waits for your file.',
         },
         {
-          q: 'Sandra presses: “Come on, you’re the expert. Is it down to him, yes or no?” What do you say?',
+          q: 'Mechanic Hans makes fewer pieces. His manager Sandra presses you, the consultant: “Come on, you’re the expert. Is it down to him, yes or no?” What do you say?',
           options: ['“Well, since you ask: I do have some doubts about his approach.”', '“That’s not for me to judge. I can show what the numbers do and don’t say.”', '“I would rather not comment on how he works, good luck.”', '“Let’s measure it: I’ll follow Hans for three days and then give you an answer.”'],
           answer: '“That’s not for me to judge. I can show what the numbers do and don’t say.”',
           why: 'Voicing doubts gives her a quote from an expert. With “good luck” she is on her own and starts guessing. Following him for three days makes you the inspector, and Hans notices.',
         },
         {
-          q: 'Hans then says about his illness: “You tell Sandra, I don’t dare.” What do you say?',
+          q: 'Mechanic Hans told you he is being treated in hospital. Then he says: “You tell Sandra, my manager. I don’t dare.” What do you say?',
           options: ['“Fine, I will tell Sandra your story this afternoon, so you don’t have to.”', '“Then we’ll leave it, you don’t have to talk to anyone about it.”', '“Okay, I’ll say that you are having a hard time, without the details.”', '“It’s better coming from you. Shall I ask if she has time for you today?”'],
           answer: '“It’s better coming from you. Shall I ask if she has time for you today?”',
-          why: 'If you tell it, he loses control over what she hears. Tell him he need not talk to anyone and he is left holding it. Saying that he is having a hard time is passing it on too, and Sandra starts guessing.',
+          why: 'If you tell it, he no longer decides what she hears. Tell him he need not talk to anyone and he is left holding it. Even just saying he is having a hard time passes it on, and Sandra starts guessing.',
         },
         {
-          q: 'Put the steps in the right order for when a manager says that someone is the problem.',
+          q: 'A manager tells you, the consultant: “The problem is mechanic Hans.” Put what you do in the right order.',
           kind: 'order',
-          items: ['See whether others doing the same work do manage it', 'Give the manager the three questions for the employee', 'Say what your data show and what they do not', 'Hand over and carry on with the process'],
+          items: ['See whether others doing the same work do manage it', 'Give the manager questions for Hans, such as: what is in the way?', 'Tell the manager what your numbers do and don’t show about such questions', 'Leave the talk with Hans to the manager and carry on with the process'],
           why: 'First the work, then his side, then the limit of your data, and then you step back. Start with the handover and it is a personnel matter before anyone has looked at the work.',
         },
       ],

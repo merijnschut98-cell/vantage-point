@@ -80,7 +80,7 @@ export default {
       topic: 'talk',
       level: 2,
       source: { lesson: 'perf.conversation.dialogue', quote: 'Separate a one-off, a cause that won’t come back, like a storm, from a pattern' },
-      q: 'Over eight weeks a caterer delivered eleven lunch orders late. Which cause should the weekly review make a commitment on?',
+      q: 'Over eight weeks a caterer delivered eleven lunch orders late. In the weekly review you pick one cause to agree an action on. Which one?',
       options: [
         'A road closure that made five deliveries late on a single morning',
         'Waiting at one customer’s gate, in three separate weeks',
@@ -110,7 +110,7 @@ export default {
       topic: 'talk',
       level: 3,
       source: { lesson: 'perf.conversation.stuck', quote: 'If that is not possible now, stop and set a moment' },
-      q: 'Team lead Lotte does not know why there is more paint damage, and the chart shows a signal. You suggest going to look. She says: “The spray booth only runs early in the morning.” What do you say?',
+      q: 'Team lead Lotte does not know why there is more paint damage, and the chart shows that something has really changed. You suggest going to look. She says: “The spray booth only runs early in the morning.” What do you say?',
       options: [
         '“Shall I ask the early shift to email us what they think is going on?”',
         '“Then let’s keep talking here until we have a cause we can work with.”',
@@ -118,7 +118,7 @@ export default {
         '“Then let’s leave it and see next month whether the damage has gone down.”',
       ],
       answer: '“Then let’s stop here. Can you meet me at the booth on Thursday at seven?”',
-      why: 'If you cannot look now, you stop and set a time and a place; that keeps the subject open. An email brings opinions, not what you see yourself. Talking on invites a made-up cause, and with a signal, waiting a month is too soft.',
+      why: 'If you cannot look now, you stop and set a time and a place; that keeps the subject open. An email brings opinions, not what you see yourself. Talking on invites a made-up cause, and now that something has changed, waiting a month is too soft.',
     },
     {
       id: 'b9',
@@ -155,7 +155,7 @@ export default {
       topic: 'talk',
       level: 4,
       source: { lesson: 'perf.conversation.person', quote: 'If something is left that seems to lie with Hans, that is a talk between Hans and his manager.' },
-      q: 'At a laundry Fatima does a bit less than her colleagues in each of twelve weeks, on the same press with the same linen. Her manager says: “That small? Then it isn’t down to her, is it?” What do you say?',
+      q: 'At a laundry Fatima presses a few sheets fewer than her colleagues in each of twelve weeks, on the same press with the same linen. Her manager says: “That small? Then it isn’t down to her, is it?” What do you say?',
       options: [
         '“Right, a gap that small is normal variation, you needn’t do anything.”',
         '“No, so it is down to her. I’ll add that the amount is small.”',
@@ -249,7 +249,7 @@ export default {
       topic: 'feedback',
       level: 2,
       source: { lesson: 'perf.conversation.teamnumbers', quote: 'Compare the crew with itself first: these weeks next to the weeks before.' },
-      q: 'Just before the talk, team lead Dennis says: “Put the late shift’s numbers next to theirs. That’ll wake them up.” What do you say?',
+      q: 'Just before you show a crew their weekly numbers, team lead Dennis says: “Put the late shift’s numbers next to theirs. That’ll wake them up.” What do you say?',
       options: [
         '“Okay, but I’ll take the names off the charts, that helps a lot.”',
         '“I’d rather start with their own weeks. Then it isn’t a contest.”',
@@ -343,7 +343,7 @@ export default {
       topic: 'feedback',
       level: 4,
       source: { lesson: 'perf.conversation.coach', quote: 'Edmondson disagrees: she pairs high safety with high standards.' },
-      q: 'A managing director thanks everyone who reports red. The same three rows have been red for half a year and nothing happens. He says: “People dare to say it, so I’m happy.” What do you say?',
+      q: 'A managing director thanks everyone who reports a red number, meaning under target. The same three numbers have been red for half a year and nothing happens. He says: “People dare to say it, so I’m happy.” What do you say?',
       options: [
         '“Speaking up is a gain, keep it. Now give what’s been red for months an owner and a date.”',
         '“Lower those three targets to something reachable, then people will stay positive.”',
@@ -351,7 +351,7 @@ export default {
         '“Hold on to this. Daring to report was the aim, the rest will follow when they’re ready.”',
       ],
       answer: '“Speaking up is a gain, keep it. Now give what’s been red for months an owner and a date.”',
-      why: 'Safety and high standards go together: reporting stays safe, the targets stay, and what has been red for half a year gets an owner and a date. That is about lasting red, not one bad week. Lowering targets or going back to fear throws one of the two away, and just waiting changes nothing.',
+      why: 'Daring to report and high demands go together: reporting stays safe, the targets stay, and what has been red for half a year gets an owner and a date. That is about lasting red, not one bad week. Lowering targets or bringing back fear throws one of the two away, and just waiting changes nothing.',
     },
     {
       id: 'b24',
@@ -360,13 +360,13 @@ export default {
       source: { lesson: 'perf.conversation.coach', quote: 'A serious case or a crossed action line is still discussed.' },
       q: 'You coach a plant manager. He sums up what you agreed: “So from now on, at red I say: normal variation, no action, next.” What do you say?',
       options: [
-        '“Only when there’s no signal. If it’s serious or past the line, do talk about it.”',
+        '“Only if nothing has changed. Anything serious or past the agreed line, you do discuss.”',
         '“Yes, then nobody feels attacked and they’ll keep on reporting their problems.”',
         '“Rather not: at red, still ask what the cause was, so you come across as involved.”',
         '“Just say nothing at red and ask the owner about it separately after the review.”',
       ],
-      answer: '“Only when there’s no signal. If it’s serious or past the line, do talk about it.”',
-      why: '“No action” is the note when there is no signal. A serious case or a crossed action line does need a talk. Asking for a cause every time is just what a normal week does not need, and staying silent at red lets the serious case slip by.',
+      answer: '“Only if nothing has changed. Anything serious or past the agreed line, you do discuss.”',
+      why: '“No action” only fits when the number has not really changed. A serious case or a crossed action line does need a talk. Asking for a cause every time is just what a normal week does not need, and staying silent at red lets the serious case slip by.',
     },
     {
       id: 'b25',
@@ -381,7 +381,7 @@ export default {
         '“Fine, we’ll hear from Samira next week how it went, then.”',
       ],
       answer: '“It’s fine for Samira to do it. Could you check where it is and let us know?”',
-      why: 'Anouk may have someone else do the work, but she is still the one who knows where it stands; so you ask her to find out. Putting Samira on the board moves the ownership away, asking yourself takes it over, and waiting leaves nobody looking.',
+      why: 'Anouk may have someone else do the work, but she remains the one who knows where it stands, so you ask her to check. Putting Samira on the board takes the task away from Anouk, asking yourself takes it over, and waiting means nobody looks.',
     },
     {
       id: 'b26',
@@ -420,7 +420,7 @@ export default {
       topic: 'hold',
       level: 1,
       source: { lesson: 'perf.conversation.owner', quote: 'Everyone can think someone else will do it.' },
-      q: 'After the meeting team lead Priya says: “You keep asking for a name. We’re a close team, we don’t need that.” What do you say?',
+      q: 'After the meeting team lead Priya says: “You ask for a name with every action. We’re a close team, we don’t need that.” What do you say?',
       options: [
         '“True, your team knows itself well. From now on I’ll just ask you afterwards.”',
         '“Without names nothing happens, I’ve seen it in the teams I visit.”',
@@ -525,7 +525,7 @@ export default {
       topic: 'hold',
       level: 4,
       source: { lesson: 'perf.conversation.peers', quote: 'Something will be left lying once. Let the team see and solve it.' },
-      q: 'Three weeks ago you stopped reminding. Now a label order was left lying; the customer did not notice. Team lead Daniël says: “See? Start again.” What do you say?',
+      q: 'Three weeks ago you stopped reminding the crew of its actions. Now a label order was left lying; the customer did not notice. Team lead Daniël says: “See? Start again.” What do you say?',
       options: [
         '“All right, from Monday I’ll send the messages again and we’ll be back on track.”',
         '“I told you this would happen. It’s yours now, I’m not involved any more.”',
@@ -533,7 +533,7 @@ export default {
         '“Will you name someone for each action, then? I’ll check on them on Thursdays.”',
       ],
       answer: '“One slip was always going to happen. Will you ask the crew how they’ll fix it?”',
-      why: 'Something being left lying once was to be expected; the team can see it and solve it, with the team lead asking the question. Sending messages again makes you the engine once more. Washing your hands of it leaves him alone, and checking on Thursdays is guarding by another name.',
+      why: 'Something being left lying once was to be expected; the team can see it and solve it, with the team lead asking the question. Sending messages again means you keep it going once more. Washing your hands of it leaves him alone, and checking on Thursdays is guarding by another name.',
     },
     {
       id: 'b36',
@@ -541,7 +541,7 @@ export default {
       level: 4,
       source: { lesson: 'perf.conversation.peers', quote: 'Danger means that someone can get hurt. If the client risks serious harm, tell the team lead.' },
       kind: 'match',
-      q: 'You have stopped reminding people. Match what you see to what you do.',
+      q: 'You have stopped reminding the crew of its actions. Match what you then see to what you do.',
       pairs: [
         ['There is oil on the walkway and people are walking straight through it', 'Fetch the supervisor on the floor at once'],
         ['A large customer order is about to go out wrong', 'Tell the team lead about it'],

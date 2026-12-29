@@ -250,24 +250,24 @@
  ],
  "sizes": {
   "src/content/courses/perf/conversation.nl.js": {
-   "raw": 185089,
-   "gzip": 52722
+   "raw": 190376,
+   "gzip": 54192
   },
   "src/content/courses/perf/conversation.en.js": {
-   "raw": 181406,
-   "gzip": 50343
+   "raw": 186256,
+   "gzip": 51619
   },
   "src/content/courses/pictures/perf.conversation.js": {
    "raw": 3706,
    "gzip": 1210
   },
   "src/content/courses/banks/perf.conversation.nl.js": {
-   "raw": 41565,
-   "gzip": 12079
+   "raw": 41809,
+   "gzip": 12128
   },
   "src/content/courses/banks/perf.conversation.en.js": {
-   "raw": 40830,
-   "gzip": 11675
+   "raw": 41043,
+   "gzip": 11722
   },
   "src/content/courses/banks/perf.conversation.blueprint.js": {
    "raw": 7346,
@@ -275,7 +275,7 @@
   }
  },
  "total": {
-  "raw": 459942,
-  "gzip": 131172
+  "raw": 470536,
+  "gzip": 134014
  }
 }

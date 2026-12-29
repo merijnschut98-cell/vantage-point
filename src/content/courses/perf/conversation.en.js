@@ -127,7 +127,7 @@ export default {
      "why": "A fact can be looked up. “Because of the sheet material” is an explanation nobody has checked yet, and “does not take the orders seriously enough” is a judgement. State those as facts and the other person will fight them."
     },
     {
-     "q": "Every morning you ask how it stands and give a verdict after each answer. What will probably happen to the answers?",
+     "q": "Every morning you ask a colleague how his work stands, and after each answer you say what you think of it. What will probably happen to his answers?",
      "options": [
       "They get shorter and more honest, since people know what matters to you",
       "They stay the same, as long as your verdict sounds calm",
@@ -174,7 +174,7 @@ export default {
      "why": "A status is a short question, improving looks for what held it up, judging is a verdict on the person, and learning starts from his own approach."
     },
     {
-     "q": "Ron says: “Just say it: do you think I plan badly?” What do you say?",
+     "q": "You and planner Ron look at the ten jobs he scheduled for last week. He asks: “Just say it: do you think I plan badly?” What do you say?",
      "options": [
       "“I don’t know. I saw 7 of 10 on time and want to understand the rest.”",
       "“No no, you are doing fine, it was simply a tricky week for everyone.”",
@@ -397,7 +397,7 @@ export default {
      "why": "6 of the 10 missed jobs: 6 / 10 = 60%."
     },
     {
-     "q": "You suspect that the cause lies with the planning. The crew lead looks at you, waiting. What do you say?",
+     "q": "You are discussing with a crew lead why jobs don’t start on the planned day. You suspect the planning. He looks at you, waiting. What do you say?",
      "options": [
       "“I think it is in the planning. Do you recognise that, or am I wrong?”",
       "“You see the work up close. Where did the jobs get stuck last week?”",
@@ -408,7 +408,7 @@ export default {
      "why": "Name the planning and he reacts to your idea. Check it yourself and it becomes your problem, and he thinks he is done. Comfort him and he assumes nothing needs to happen."
     },
     {
-     "q": "The weekly number is red: 81%, target 85%. The average is 84%, the limits are about 76 and 92% and there is no long run. The plant manager wants an explanation. What do you say?",
+     "q": "81% of jobs started on time, under the 85% target. The average is 84%, normal weeks fall between about 76 and 92% and there is no long decline. The plant manager wants an explanation. What do you say?",
      "options": [
       "“The team lead will find out what went differently this week than in other weeks.”",
       "“Let’s simply wait until next week, the number will surely be green again by then.”",
@@ -421,7 +421,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "You ask Mark about the cause. He says: “No idea, it just didn’t work out.” What do you say?",
+     "q": "Jobs often don’t start on the planned day. You ask crew lead Mark for the cause. He says: “No idea, it just didn’t work out.” What do you say?",
      "options": [
       "“Then I suggest we check the planning together in the mornings from now on.”",
       "“No worries, we’ll see how it goes next week.”",
@@ -432,7 +432,7 @@ export default {
      "why": "With a morning round you take over and he waits for you. With “no worries” he thinks it is finished. Tell him he ought to know and he starts defending himself. One job is small enough to talk about."
     },
     {
-     "q": "Mark answers: “The one on Dorpsstraat? We were there without a cable.” What do you say now?",
+     "q": "You ask crew lead Mark about the job that was stuck longest. He answers: “The one on Dorpsstraat? We were there without a cable.” What do you say now?",
      "options": [
       "“Where should that cable have come from, and when did you know it was missing?”",
       "“So it is the warehouse’s fault. I’ll give them a quick call this afternoon.”",
@@ -443,7 +443,7 @@ export default {
      "why": "Blame the warehouse and call them yourself, and Mark does nothing more. Stop now, and the cable fails to arrive again next week. With “couldn’t you have checked” he starts to defend himself instead of telling."
     },
     {
-     "q": "A team lead says: “I’m red this week. Do I have to explain now what went wrong?” The number is inside the limits. What do you say?",
+     "q": "A team lead says: “I’m red this week, under target. Do I have to explain now what went wrong?” On the chart the number is within the limits of normal variation. What do you say?",
      "options": [
       "“No, this fits what you normally do. We are not looking for a cause this week.”",
       "“Yes, briefly name what was going on this week, then at least it is written down by the number.”",
@@ -454,27 +454,27 @@ export default {
      "why": "Ask for a cause anyway and he learns to make one up. Take red off the board and he thinks the target no longer matters. An action for show costs time and teaches him that acting pays."
     },
     {
-     "q": "Match what you see to what you do.",
+     "q": "You are discussing a number on a chart with a team. Match what you see to what you do.",
      "kind": "match",
      "pairs": [
       [
-       "No signal, level good enough",
-       "Say it is normal and stop"
+       "No real change, and the number is usually high enough",
+       "Say it is a normal week and stop"
       ],
       [
-       "No signal, level too low",
+       "No real change, but the number is usually too low",
        "Agree who takes it up as an improvement"
       ],
       [
-       "Too few weeks for limits",
-       "Agree who arranges the chart"
+       "Too few weeks for a chart with limits",
+       "Agree who makes the chart"
       ],
       [
        "One safety incident",
-       "Discuss it, also without a signal"
+       "Discuss it, even if it happens only once"
       ]
      ],
-     "why": "Every red gets an action or a note. Which one depends on what the chart says and how serious the case is."
+     "why": "Red always calls for an action or a short note. Which one depends on what the chart says and how serious the case is."
     },
     {
      "q": "Which commitments can you check next week? Choose all that apply.",
@@ -549,7 +549,7 @@ export default {
    "title": "When the conversation gets stuck",
    "pre": [
     {
-     "q": "Halfway through a talk about a number, the team lead says for the third time: “I really don’t know.” What is sensible now?",
+     "q": "You are discussing with a team lead why his weekly number fell. For the third time he says: “I really don’t know.” What is sensible now?",
      "options": [
       "Keep asking until he names a cause, or the talk was a waste of time",
       "Name the likeliest cause yourself and ask him to put an action on it",
@@ -714,7 +714,7 @@ export default {
      "why": "With counter-evidence he defends harder. Leave it and he knows that holding out long enough works. Chase the orders yourself and he hears that you do not trust him."
     },
     {
-     "q": "Ingrid shouts in the meeting: “Kees, this is unacceptable!” Kees is silent. What do you say first?",
+     "q": "Ingrid is team lead Kees’s boss. In the meeting she shouts: “Kees, this is unacceptable!” Kees is silent. What do you say first?",
      "options": [
       "“Ingrid, that is no way to talk to your people. It gets nobody anywhere.”",
       "“Kees, can you explain what went wrong this week?”",
@@ -727,7 +727,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Which sentences say out loud what you choose and why? Choose all that apply.",
+     "q": "A talk about late orders gets stuck. You are changing course and want to say out loud what you will do and why. Which sentences do that? Choose all that apply.",
      "kind": "all",
      "options": [
       "“We’re getting nowhere at the table. Let’s go and look together.”",
@@ -741,10 +741,10 @@ export default {
       "“We are now talking about who is right. I’ll stop here: tomorrow at ten.”",
       "“This needs purchasing, so I want to discuss it with them present.”"
      ],
-     "why": "The right sentences name the choice and the reason. With “next point” and “we’ll see” the other person does not know whether the subject is dead, and nobody comes back to it."
+     "why": "The right sentences say what you will do and why. “Next point” and “we’ll see” do not say whether the subject is dropped, and nobody comes back to it."
     },
     {
-     "q": "Kees gives an example: a part arrived two weeks after the agreed day. Purchasing has to change something. What do you do?",
+     "q": "You and team lead Kees discuss late parts. His example: a part arrived two weeks after the agreed day. Only the purchasing department can change that. What do you do?",
      "options": [
       "Put an action for purchasing on the board now",
       "Keep asking until Kees has thought of a fix for the delivery time himself",
@@ -766,7 +766,7 @@ export default {
      "why": "Say he is imagining it and you confirm that you are against him. Changing the subject shows that it was too dangerous. Tell him it will sort itself out and his worry does not go away."
     },
     {
-     "q": "Match each situation to what you then do.",
+     "q": "A talk with a team lead about his number gets stuck. Match what happens to what you then do.",
      "kind": "match",
      "pairs": [
       [
@@ -774,8 +774,8 @@ export default {
        "Go and look at the workplace together"
       ],
       [
-       "Another department has to change",
-       "Stop and plan a talk with them"
+       "Only another department can change it",
+       "Stop and plan a talk with that department"
       ],
       [
        "He objects to every point",
@@ -783,10 +783,10 @@ export default {
       ],
       [
        "His boss attacks him",
-       "First ask about what happened"
+       "First look together at what happened"
       ]
      ],
-     "why": "Getting stuck looks different four times, so it asks for something different four times."
+     "why": "Not knowing calls for looking, another department calls for a talk with them, defending calls for a shared goal, and an attack from his boss calls for the facts first."
     }
    ],
    "situation": {
@@ -961,7 +961,7 @@ export default {
      "why": "As long as the circumstances differ, you are comparing the work and not the man. His years of service, his attitude or a coach say nothing about that and already mark him as the problem."
     },
     {
-     "q": "Which sentences can Sandra ask Hans without filling in the answer or a verdict? Choose all that apply.",
+     "q": "Mechanic Hans makes fewer pieces than his colleague. His manager Sandra is going to talk to him. Which questions can she ask without filling in the answer or a verdict? Choose all that apply.",
      "kind": "all",
      "options": [
       "“Shall I give you some training at the machine, so it goes faster?”",
@@ -978,7 +978,7 @@ export default {
      "why": "The open questions let Hans tell. The training already decides that he cannot do it, and in “your pace” he hears a verdict. Then he says yes to be rid of it, or he defends himself."
     },
     {
-     "q": "Sandra asks: “Will you keep track this month of when Hans starts late?” What is the best answer?",
+     "q": "You work on maintenance as a consultant. Sandra, mechanic Hans’s manager, asks: “Will you keep track this month of when Hans starts late?” What is the best answer?",
      "kind": "best",
      "options": [
       "“Fine, but I will keep his numbers in my own notes and not share them.”",
@@ -991,7 +991,7 @@ export default {
      "why": "Your own notes are a file too. Measuring the whole team to follow Hans is measuring with a hidden purpose: if it comes out, nobody trusts you any more. Delivering hard numbers makes you part of the case."
     },
     {
-     "q": "Over coffee Hans says: “To be honest, I’m not doing so well. I’m being treated in hospital.” What do you say?",
+     "q": "As a consultant you are looking at mechanic Hans’s night shift; Sandra is his manager. Over coffee he says: “To be honest, I’m not doing so well. I’m being treated in hospital.” What do you say?",
      "options": [
       "“I’m sorry to hear that. What do the doctors say, and are you actually allowed to be at work?”",
       "“That’s a lot to deal with. I won’t write it down, and whether Sandra hears is up to you.”",
@@ -1002,7 +1002,7 @@ export default {
      "why": "Ask about the doctors and he has to talk about his illness when he may not want to. Pass it on and he will never tell you anything again. Cut it off and he feels brushed aside just when he shared something."
     },
     {
-     "q": "HR agrees that your table about the night shift can be sent along. Which sentence do you add?",
+     "q": "Your table shows how many pieces the day shift and mechanic Hans’s night shift make. HR agrees that the table can be sent along. Which sentence do you add?",
      "options": [
       "“The numbers show that Hans is clearly lagging behind his colleague.”",
       "“There are more breakdowns at night, so it cannot be down to Hans.”",
@@ -1015,7 +1015,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Sandra says: “You have watched him work. Does he actually know how to do it?” What do you say?",
+     "q": "Mechanic Hans makes fewer pieces than his colleague. His manager Sandra asks you: “You have watched him work. Does he actually know how to do it?” What do you say?",
      "options": [
       "“Ask him yourself. Then you hear what he needs and what is in the way.”",
       "“I think he does not entirely know how yet. Some training would surely do him good.”",
@@ -1026,7 +1026,7 @@ export default {
      "why": "After “not entirely” Sandra arranges training on your guess. With “do not worry about it” she feels she is not taken seriously. Say you will keep an eye on it and she waits for your file."
     },
     {
-     "q": "Sandra presses: “Come on, you’re the expert. Is it down to him, yes or no?” What do you say?",
+     "q": "Mechanic Hans makes fewer pieces. His manager Sandra presses you, the consultant: “Come on, you’re the expert. Is it down to him, yes or no?” What do you say?",
      "options": [
       "“Well, since you ask: I do have some doubts about his approach.”",
       "“That’s not for me to judge. I can show what the numbers do and don’t say.”",
@@ -1037,7 +1037,7 @@ export default {
      "why": "Voicing doubts gives her a quote from an expert. With “good luck” she is on her own and starts guessing. Following him for three days makes you the inspector, and Hans notices."
     },
     {
-     "q": "Hans then says about his illness: “You tell Sandra, I don’t dare.” What do you say?",
+     "q": "Mechanic Hans told you he is being treated in hospital. Then he says: “You tell Sandra, my manager. I don’t dare.” What do you say?",
      "options": [
       "“Fine, I will tell Sandra your story this afternoon, so you don’t have to.”",
       "“Then we’ll leave it, you don’t have to talk to anyone about it.”",
@@ -1045,16 +1045,16 @@ export default {
       "“It’s better coming from you. Shall I ask if she has time for you today?”"
      ],
      "answer": "“It’s better coming from you. Shall I ask if she has time for you today?”",
-     "why": "If you tell it, he loses control over what she hears. Tell him he need not talk to anyone and he is left holding it. Saying that he is having a hard time is passing it on too, and Sandra starts guessing."
+     "why": "If you tell it, he no longer decides what she hears. Tell him he need not talk to anyone and he is left holding it. Even just saying he is having a hard time passes it on, and Sandra starts guessing."
     },
     {
-     "q": "Put the steps in the right order for when a manager says that someone is the problem.",
+     "q": "A manager tells you, the consultant: “The problem is mechanic Hans.” Put what you do in the right order.",
      "kind": "order",
      "items": [
       "See whether others doing the same work do manage it",
-      "Give the manager the three questions for the employee",
-      "Say what your data show and what they do not",
-      "Hand over and carry on with the process"
+      "Give the manager questions for Hans, such as: what is in the way?",
+      "Tell the manager what your numbers do and don’t show about such questions",
+      "Leave the talk with Hans to the manager and carry on with the process"
      ],
      "why": "First the work, then his side, then the limit of your data, and then you step back. Start with the handover and it is a personnel matter before anyone has looked at the work."
     }
@@ -1238,7 +1238,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Match each sentence about the person to the sentence about the work.",
+     "q": "You want to give someone feedback about his work, not about what sort of person he is. Match each sentence about the person to the sentence about what happened.",
      "kind": "match",
      "pairs": [
       [
@@ -1459,7 +1459,7 @@ export default {
      "why": "Ask for an explanation anyway and someone makes one up. A comparison with Mark or a demand for action turns the chart into something to fight."
     },
     {
-     "q": "You have put the chart on the table. Nobody says anything. What do you say?",
+     "q": "You put a crew’s chart of their own weeks in front of them. Nobody says anything. What do you say?",
      "options": [
       "“Let me explain: from week 7 it is clearly going better.”",
       "“Come on, someone must have a view on these weeks, surely?”",
@@ -1470,7 +1470,7 @@ export default {
      "why": "Explain it and they nod. Pressing feels like a quiz, and pinning it up says it does not count. An open question and a short wait give them the first word."
     },
     {
-     "q": "Ahmed says: “That 70 in week 4 is wrong, we were a man short then.” What do you say?",
+     "q": "You are looking with a crew at a chart of the share of jobs on time per week. Mechanic Ahmed says: “That 70% in week 4 is wrong, we were a man short then.” What do you say?",
      "options": [
       "“Shall we go through the jobs of week 4 together, to see what was counted?”",
       "“The system counts this automatically, so the number really cannot be the problem here.”",
@@ -1481,7 +1481,7 @@ export default {
      "why": "Being a man short does not make the number wrong, but he only sees that once you look. Defend the system or drop the week and nobody trusts the chart."
     },
     {
-     "q": "At the end the crew says: “You tell us what to do.” What do you say?",
+     "q": "You look at a crew’s chart of their own weeks with them. At the end the crew says: “You tell us what to do.” What do you say?",
      "options": [
       "“Fine. From tomorrow, load the van the evening before and report at seven.”",
       "“You know the work. Which one thing would help your mornings most?”",
@@ -1494,7 +1494,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "Sara says at the chart: “Nice, those last weeks. That’s the evening loading.” What do you say?",
+     "q": "You are looking with a crew at their chart of loads that left on time. Sara says: “Nice, those last weeks. That’s the evening loading.” What do you say?",
      "options": [
       "“That makes sense. What exactly do you do differently when you load?”",
       "“You can’t know that for sure, those weeks may just as well be chance.”",
@@ -1505,7 +1505,7 @@ export default {
      "why": "Wave her off or put your own cause against hers and she keeps what she knows to herself. Close it and nobody knows what to hold on to."
     },
     {
-     "q": "Sara answers: “We set the kit out per job, with the slip on it.” What do you say now?",
+     "q": "A crew’s chart has improved. You asked Sara what they do differently now. She answers: “We set the kit out per job, with the slip on it.” What do you say now?",
      "options": [
       "“Great. Then I’ll write down that you have to do that from now on.”",
       "“Good to hear. I will pass that on to the other crews for you.”",
@@ -1527,18 +1527,18 @@ export default {
      "why": "He will not believe reassurance, and the other two confirm his fear. The question gives him a say in how the chart is used."
     },
     {
-     "q": "Put the ten minutes in the right order.",
+     "q": "You have ten minutes to look at a crew’s chart of their own weeks with them. Put the steps in the right order.",
      "kind": "order",
      "items": [
       "Put the chart down and say what it shows",
       "Ask what they see in it",
-      "Let them tell, then say what you see",
-      "Ask what they want to try"
+      "Let them finish, then say what you see",
+      "Ask what they want to try after this talk"
      ],
      "why": "Without knowing what it shows they cannot look. Their view comes before yours, and the thing to try grows out of that talk."
     },
     {
-     "q": "Which of these sentences let the crew speak without filling in the answer? Choose all that apply.",
+     "q": "You are looking at a crew’s chart of their own weeks with them. Which sentences let them talk, without you filling in the answer? Choose all that apply.",
      "kind": "all",
      "options": [
       "“Can you see too that it has been better since the summer?”",
@@ -1597,11 +1597,11 @@ export default {
      "q": "For months a crew has seen its lead time every week, and nothing changes. What do you do first?",
      "options": [
       "Show the numbers more often to the crew, so that they sink in better",
-      "Find out whether they can do something about it and know what",
+      "Find out whether they can do something about it, and know what",
       "Make the chart bigger and hang it where the crew sits",
       "Offer a reward to the crew that improves the fastest"
      ],
-     "answer": "Find out whether they can do something about it and know what",
+     "answer": "Find out whether they can do something about it, and know what",
      "why": "More of the same changes nothing if the problem is not about seeing. First you ask what sits between the number and the work."
     }
    ],
@@ -1716,12 +1716,12 @@ export default {
     {
      "q": "On the twentieth of the month a crew gets the numbers for the month before. Nobody remembers the weeks. What do you propose?",
      "options": [
-      "Discuss the numbers sooner and closer to what happened",
+      "Discuss the numbers sooner, soon after the work they are about",
       "Put the numbers in a thicker report with more notes",
       "Ask the crew to remember better what was going on then",
       "Print the numbers larger and hang them by the coffee machine"
      ],
-     "answer": "Discuss the numbers sooner and closer to what happened",
+     "answer": "Discuss the numbers sooner, soon after the work they are about",
      "why": "If nobody knows any more what happened, nobody can learn from it. More notes or a bigger sheet do not make the weeks fresher."
     },
     {
@@ -1747,20 +1747,20 @@ export default {
      "why": "With unequal work, a place in the table says little. A quiet table leaks out, and your own correction makes you the referee."
     },
     {
-     "q": "After five months it turns out the crew cannot change the number at all. What is the best step?",
+     "q": "After five months it turns out that nothing the crew does in its own work changes the number on its board. What is the best step?",
      "options": [
       "Keep the number on the board, because removing it looks like giving up",
       "Propose that the crew comes up with a weekly action regardless",
-      "Propose stopping here, with the reason, and changing the work",
+      "Propose dropping the number, with the reason, and changing the work",
       "Give the number another colour, so that it hurts less"
      ],
-     "answer": "Propose stopping here, with the reason, and changing the work",
+     "answer": "Propose dropping the number, with the reason, and changing the work",
      "why": "Made-up actions cost time and teach that acting pays. What the crew cannot reach belongs with those who can change it."
     }
    ],
    "practice": [
     {
-     "q": "Kees says: “That chart again. There’s nothing we can do about it.” What do you say?",
+     "q": "You show a crew the chart of late orders. Kees says: “That chart again. There’s nothing we can do about it.” What do you say?",
      "options": [
       "“If you want to, you can surely change something about it.”",
       "“I hear that a lot, but we will just carry on discussing it anyway.”",
@@ -1782,7 +1782,7 @@ export default {
      "why": "Going along or softening it keeps the names on the list. He can wave off “people will get upset”. Naming HR and asking about the aim keeps the talk open."
     },
     {
-     "q": "Which reasons can explain why feedback changes nothing? Choose all that apply.",
+     "q": "A crew sees its numbers every week but does not work any differently. Which reasons can explain that? Choose all that apply.",
      "kind": "all",
      "options": [
       "The cause is out of the crew’s reach",
@@ -1799,15 +1799,15 @@ export default {
      "why": "A reward or a bigger sheet does not change what someone can do, knows or still remembers. The other three do."
     },
     {
-     "q": "Match each reason to the step that fits it.",
+     "q": "A crew sees its number but nothing changes. Match each reason to what you then do.",
      "kind": "match",
      "pairs": [
       [
-       "They cannot reach it",
+       "They cannot change it",
        "Discuss it with whoever does control it"
       ],
       [
-       "It comes too late",
+       "The number comes too late",
        "Discuss it closer to the work"
       ],
       [
@@ -1953,7 +1953,7 @@ export default {
    "said": "What you hear in projects: “My door is always open. Nobody ever comes in with problems, so things must be going fine.”",
    "recall": [
     {
-     "q": "In 30 minutes of a plant manager’s review you tally 42 statements and 6 questions from him. What share of his contributions were questions, in %?",
+     "q": "You coach a plant manager and tally 30 minutes of his review: 42 statements and 6 questions from him. Together that is all he said. What share were questions, in %?",
      "number": 12.5,
      "tolerance": 0.5,
      "unit": "%",
@@ -1972,7 +1972,7 @@ export default {
      "why": "Naming your own mistake takes courage, and you only do it if it is not held against you. A good mood or quick agreement may mean that nobody dares to say anything difficult. Forgiving a mistake is kind, but if you move on at once, you learn nothing from it. Safe is not the same as easy."
     },
     {
-     "q": "A plant manager cut off a team leader three times. After that nobody said anything, while he wants people to report problems. An hour later you talk to him in private. How do you begin?",
+     "q": "Three times a plant manager did not let team lead Jan finish his sentence. After that nobody said anything, although he wants people to report problems. An hour later you speak to him privately. How do you begin?",
      "options": [
       "“You cut Jan off three times. After that it went quiet.”",
       "“Your meeting did not feel safe for people today.”",
@@ -1996,7 +1996,7 @@ export default {
    ],
    "practice": [
     {
-     "q": "After the review the plant manager asks: “Good meeting, right?” You counted many statements and few questions. What do you say first?",
+     "q": "You coach a plant manager. In his review you counted many statements and few questions from him. Afterwards he asks: “Good meeting, right?” What do you say first?",
      "options": [
       "“Oh yes, a fine meeting, a lot got covered in half an hour.”",
       "“How did you see it? After that I’d like to say what I noticed.”",
@@ -2007,7 +2007,7 @@ export default {
      "why": "With a yes he thinks it should stay this way. A bare no puts him on the defensive, and dodging makes you useless as a coach."
     },
     {
-     "q": "He says: “I saw a tight meeting.” You saw that after his question about the shift nobody added anything. What do you say?",
+     "q": "After his review the plant manager you coach says: “I saw a tight meeting.” You saw that after he asked who was on shift, nobody added anything. What do you say?",
      "options": [
       "“After you asked who was on shift, nothing new came up. What did you want to happen?”",
       "“Tight it was, though for my part it could be a bit more cosy.”",
@@ -2018,30 +2018,30 @@ export default {
      "why": "“More cosy” does not say what to do, and “afraid” is a verdict he will fight. Backing off leaves everything as it was."
     },
     {
-     "q": "The plant manager says: “Just give me five things to improve, I can take it.” What do you say?",
+     "q": "You coach a plant manager on how he runs his review. He says: “Just give me five things to improve, I can take it.” What do you say?",
      "options": [
       "“Great, then I’ll mail you my list of five points this evening.”",
       "“Let’s do three, so you can still manage them in the meeting and miss nothing.”",
-      "“One is enough: your first question at red. Shall we try that for two weeks?”",
+      "“One is enough: your first question at a red number. Shall we try that for two weeks?”",
       "“Ask your department heads, they know better what is needed.”"
      ],
-     "answer": "“One is enough: your first question at red. Shall we try that for two weeks?”",
+     "answer": "“One is enough: your first question at a red number. Shall we try that for two weeks?”",
      "why": "A list of five or three points disappears in the rush. Sending him to his people puts them in an awkward spot."
     },
     {
-     "q": "Put the steps of coaching in the right order.",
+     "q": "You are going to coach a plant manager on how he runs his review. Put the steps in the right order.",
      "kind": "order",
      "items": [
-      "Watch a whole review and tally",
-      "Ask how he saw it himself",
-      "Say what he did and what happened next",
-      "Agree one behaviour to try",
-      "Look back together after two weeks"
+      "Sit in on a whole review and tally what he does",
+      "Ask him afterwards how he saw it",
+      "Set beside his view what he did and what happened next",
+      "From that talk, agree one behaviour to try",
+      "Look back together at that behaviour after two weeks"
      ],
      "why": "Without watching you have nothing to say. His view comes before yours, and you can only look back once something has been tried."
     },
     {
-     "q": "Match what you saw in his review to the sentence you give him back afterwards.",
+     "q": "You sat in on a plant manager’s review. Match what you saw him do to the sentence you give him back afterwards.",
      "kind": "match",
      "pairs": [
       [
@@ -2057,8 +2057,8 @@ export default {
        "“I counted far more statements than questions.”"
       ],
       [
-       "He brings up someone’s job",
-       "“After that word, the team leader said no more.”"
+       "He tells a team lead: “We need to talk about your position.”",
+       "“After that sentence, the team lead said no more.”"
       ]
      ],
      "why": "Each sentence names something he did and what happened next. He can work with that, with the good moment too."
@@ -2108,7 +2108,7 @@ export default {
    "title": "Whose action is this?",
    "pre": [
     {
-     "q": "At the end of a meeting someone says: “We’ll look into it.” What will probably happen?",
+     "q": "At the end of a meeting about a leaking tap someone says: “We’ll look into it.” What will probably happen to the leak?",
      "options": [
       "Nobody does it, because each thinks someone else will",
       "The team lead picks it up, he was there",
@@ -2210,10 +2210,10 @@ export default {
       "“Good point. Next week we can have another look at it together in the meeting.”"
      ],
      "answer": "“Good point. Whose name goes down next to that action?”",
-     "why": "A list entry gives no owner yet. Taking it yourself means the consultant does the crew’s work. Postponing leaves it lying."
+     "why": "Putting it on the list does not yet say who will do it. Take it yourself and the consultant does the crew’s work. Putting it off leaves it lying."
     },
     {
-     "q": "The board says: “Sara and Mark: check pumps, this week.” Which line is better?",
+     "q": "The action board says: “Sara and Mark: check pumps, this week.” Next week you want to be able to see whether it was done. Which line is best to write for that?",
      "options": [
       "“Sara and Mark: look at the pumps together, done by Friday.”",
       "“Crew: check pumps, Friday, result on the board.”",
@@ -2224,7 +2224,7 @@ export default {
      "why": "With two names or with “crew” each can wait for another. “As soon as it is quiet” does not say when you look."
     },
     {
-     "q": "Kees says: “I can’t own it, I can’t fix that pump myself.” What do you say?",
+     "q": "A broken pump is on the action board. You ask Kees to own that action. He says: “I can’t own it, I can’t fix that pump myself.” What do you say?",
      "options": [
       "“Then we’ll find someone in the crew who can fix that pump himself.”",
       "“You needn’t fix it. Can you make sure it happens and know where it stands?”",
@@ -2232,10 +2232,10 @@ export default {
       "“Come on, with a bit of effort you can surely fix it yourself, and then the action is done too.”"
      ],
      "answer": "“You needn’t fix it. Can you make sure it happens and know where it stands?”",
-     "why": "An owner arranges and knows the status. Your name takes it out of the crew, and pushing turns a question into a reproach."
+     "why": "Owning is not the same as repairing it yourself: an owner makes sure it happens and knows where it stands. Put your name on it and it is no longer the crew’s, and pushing turns a question into a reproach."
     },
     {
-     "q": "Which lines are clear enough to check? Choose all that apply.",
+     "q": "There are five lines with agreements on the action board. For which ones can you check later whether it really happened? Choose all that apply.",
      "kind": "all",
      "options": [
       "“Kees counts the filters, Wednesday, number on the board.”",
@@ -2264,7 +2264,7 @@ export default {
      "why": "A sharp tone puts Sara on the defensive, and assuming it works out leaves the action nameless. Looking away does not help the team lead."
     },
     {
-     "q": "Mark answers: “Me, but I don’t know when I’ll manage.” What do you say now?",
+     "q": "In the meeting you ask who will take on an action. Mark says: “Me, but I don’t know when I’ll manage.” What do you say now?",
      "options": [
       "“Pick a day when you can show something, even if it isn’t finished.”",
       "“No problem, just do it whenever you have time for it, we’ll see how it goes.”",
@@ -2272,18 +2272,18 @@ export default {
       "“Then someone else had better take the action, someone who does know a day.”"
      ],
      "answer": "“Pick a day when you can show something, even if it isn’t finished.”",
-     "why": "Without a day nothing comes. Imposing a day or changing owner takes the choice from Mark, who knows his own week."
+     "why": "Without a day nothing comes. Impose a day or find someone else and you take the choice away from Mark, who knows his own week."
     },
     {
-     "q": "Match each vague line with what it lacks.",
+     "q": "After a meeting four vague lines are on the board. Match each line with what it lacks.",
      "kind": "match",
      "pairs": [
       [
-       "“We’ll arrange a new cart.”",
+       "“There will be a new cart on Friday.”",
        "A name"
       ],
       [
-       "“Kees calls the supplier.”",
+       "“Kees emails the supplier a photo of the damage.”",
        "A day"
       ],
       [
@@ -2291,14 +2291,14 @@ export default {
        "Something to see"
       ],
       [
-       "“Tidy up as soon as possible.”",
+       "“We’ll look at it as soon as possible.”",
        "All three"
       ]
      ],
      "why": "Every action needs a name, a day and something visible. What is missing, you ask out loud."
     },
     {
-     "q": "The team lead says: “You saw it, just put your name on it.” It is work for his crew. What do you say?",
+     "q": "You spot something broken that a team lead’s crew has to sort out. He says: “You saw it, just put your name on it on the action board.” What do you say?",
      "options": [
       "“Fine, I’ll arrange it myself, I know about this work anyway.”",
       "“I won’t, that work belongs to your crew and not to me.”",
@@ -2306,7 +2306,7 @@ export default {
       "“Put both our names down and we’ll see who does the action and when it happens.”"
      ],
      "answer": "“Happy to think along. Who in your crew will make sure of it?”",
-     "why": "With your name on it the crew stops watching. A flat no costs goodwill, and with two names nobody owns it."
+     "why": "With your name on it the crew stops watching. A flat no costs goodwill, and with two names nobody really feels responsible."
     }
    ],
    "situation": {
@@ -2480,7 +2480,7 @@ export default {
      "why": "Nobody feels asked by “someone”. A vague request gets a vague yes, and saying you count on it is an order without a question."
     },
     {
-     "q": "Ahmed says yes. Which questions help you find out whether that yes is workable? Choose all that apply.",
+     "q": "You ask Ahmed to count something before Tuesday. He says yes. Which questions show you whether he can really manage it? Choose all that apply.",
      "kind": "all",
      "options": [
       "“Does this fit your week?”",
@@ -2494,10 +2494,10 @@ export default {
       "“Do you know how the count is done?”",
       "“Does your team lead need to approve this?”"
      ],
-     "why": "Time, ability and permission are about the task. “Do you find the count important enough” and “you really will” ask for loyalty, not for a fact."
+     "why": "Time, knowing how and permission are about the task itself. “Important enough” and “you really will” ask for a promise, not for a fact."
     },
     {
-     "q": "Kees says: “Tuesday’s no good, I have three breakdowns waiting.” What do you say?",
+     "q": "You ask Kees to spend half an hour with you on Tuesday. He says: “Tuesday’s no good, I have three breakdowns waiting.” What do you say?",
      "options": [
       "“Come on, it’s just half an hour, that’ll fit your week.”",
       "“Shame. Then I’ll ask someone else in the crew.”",
@@ -2508,7 +2508,7 @@ export default {
      "why": "Pushing gets a yes that will not hold. Going to someone else at once teaches that no is risky, and planning it anyway makes the date false."
     },
     {
-     "q": "Mark is to pull data from the system on Friday. It is sometimes down. What do you ask to agree an if-then?",
+     "q": "On Friday Mark will pull figures for you from a system that is sometimes down. You want to agree an if-then now: what he does if that happens. What do you ask?",
      "options": [
       "“Say the system is down on Friday, what will you do then?”",
       "“You’ll let me know if it goes wrong on Friday, won’t you?”",
@@ -2530,7 +2530,7 @@ export default {
      "why": "“Whether you were listening” sounds like a test. “That’s clear” gets a nod, and a later email comes too late to spot a misunderstanding."
     },
     {
-     "q": "Sara says: “Yes, if my team lead is fine with it.” The team lead is not there. What do you do?",
+     "q": "You ask Sara to make a list of spare parts before Friday. She says: “Yes, if my team lead is fine with it.” The team lead is not there. What do you do?",
      "options": [
       "Ask the team lead for approval and then agree the day",
       "Put it on the board, Sara said yes",
@@ -2554,7 +2554,7 @@ export default {
      "why": "A bare “yes” says little. Pressing for “sure” or adding an exclamation mark puts on pressure without telling you anything."
     },
     {
-     "q": "Ahmed: “Honestly, I don’t know how to do that count.” What do you say now?",
+     "q": "Ahmed agreed to count something before Tuesday. Now he says: “Honestly, I don’t know how to do that count.” What do you say?",
      "options": [
       "“Then I’ll ask Mark. He is sure to know how that count is done.”",
       "“You could have said so sooner, we had already agreed on Tuesday for it.”",
@@ -2565,32 +2565,32 @@ export default {
      "why": "He dares to say what he cannot do. Punish that or pass it on, and next time you get a false yes."
     },
     {
-     "q": "Match each reaction with the problem behind it.",
+     "q": "You ask three people for a task and get three different answers. Where is the problem in each answer?",
      "kind": "match",
      "pairs": [
       [
        "“I’m full this week.”",
-       "Time"
+       "He has no time for it"
       ],
       [
        "“I’ve never done that.”",
-       "Ability"
+       "He does not know how to do it"
       ],
       [
        "“My team lead has to approve that.”",
-       "Permission"
+       "He cannot decide it himself"
       ]
      ],
      "why": "Each problem needs another step: another day, doing it together, or bringing in the team lead."
     },
     {
-     "q": "Put the steps of an agreement in the right order.",
+     "q": "You ask a colleague to do something and want the agreement to work out. Put the steps in the right order.",
      "kind": "order",
      "items": [
-      "Ask by name and with a day",
-      "Check time, ability and permission",
-      "Think up an if-then for setbacks",
-      "Have him say the agreement back"
+      "Ask him by name and give a day",
+      "Check the request is workable: time, ability and permission",
+      "If it is workable, have him plan for that day going wrong",
+      "Have him say back the whole agreement, plan included"
      ],
      "why": "First there is a question, then a workable yes, then the plan for setbacks. Saying it back comes last, because by then everything is in it."
     }
@@ -2635,14 +2635,14 @@ export default {
    "title": "When an agreement was not kept",
    "pre": [
     {
-     "q": "A colleague promised to send figures on Thursday. On Friday they are not there. What is a good start?",
+     "q": "A colleague promised to send you figures on Thursday. It is Friday and you have nothing. What is a good start?",
      "options": [
       "Wait until next week, the figures may turn up by themselves",
-      "Say it plainly and ask what happened",
+      "Say they are not there and ask what happened",
       "Email his team lead at once",
       "Mention in the meeting that his figures are late again"
      ],
-     "answer": "Say it plainly and ask what happened",
+     "answer": "Say they are not there and ask what happened",
      "why": "A late action is not yet a person who fails. First you hear what got in the way, then you decide what fits."
     }
    ],
@@ -2793,7 +2793,7 @@ export default {
      "why": "With “again” he starts defending himself. “Whenever it suits” removes the agreement, and telling the lead at once skips the question."
     },
     {
-     "q": "The first time, Kees says: “I simply forgot.” What do you do?",
+     "q": "Kees promised to deliver figures and did not. It is the first time. He says: “I simply forgot.” What do you do?",
      "options": [
       "Agree a reminder or fixed spot and a new day",
       "Explain why agreements matter so much for the project",
@@ -2804,7 +2804,7 @@ export default {
      "why": "Forgetting once needs help, not a lecture or a boss. Do it yourself, and Kees learns that you will always catch it."
     },
     {
-     "q": "The day has passed for the second time. Which steps fit? Choose all that apply.",
+     "q": "Kees promised you something and misses the agreed day for the second time. Which steps fit now? Choose all that apply.",
      "kind": "all",
      "options": [
       "Say he obviously doesn’t find the agreement important",
@@ -2821,7 +2821,7 @@ export default {
      "why": "You name the pattern as a fact and look for the cause. A verdict on his effort or bringing in the director is a leap."
     },
     {
-     "q": "For the third time Kees delivers nothing. What do you say to him?",
+     "q": "Kees promised some readings. Now he has failed to deliver them for the third time, even after a new day. What do you say to him?",
      "options": [
       "“I’ll drop it, but your team lead hears it from me this afternoon.”",
       "“Like this you are holding up the project and you know it.”",
@@ -2843,7 +2843,7 @@ export default {
      "why": "In front of the group he saves face. An email to all is public, and saying nothing makes the agreement worthless."
     },
     {
-     "q": "The mechanic who did not deliver is twenty years older and knows the machine better. What do you say?",
+     "q": "On Tuesday you agreed that a mechanic would check something on a machine. He did not. He is twenty years older than you and knows the machine better. What do you say?",
      "options": [
       "“Sorry to mention it, it’s probably me, but I’m waiting for the action.”",
       "“With your experience I honestly expected better.”",
@@ -2867,7 +2867,7 @@ export default {
      "why": "The open question makes it easy to say what is going on. A reproach or taking over shuts that talk down."
     },
     {
-     "q": "Ahmed: “The export hasn’t worked since the update.” What do you say now?",
+     "q": "Ahmed promised you a list from the system. It is not there. He says: “The export hasn’t worked since the update.” What do you say now?",
      "options": [
       "“We agreed Monday, you could have told me that then.”",
       "“Then let’s sort it out together. By which day can you have the list?”",
@@ -2875,39 +2875,39 @@ export default {
       "“Then I’ll sort the export with IT and you needn’t do a thing, I’ll give you the list.”"
      ],
      "answer": "“Then let’s sort it out together. By which day can you have the list?”",
-     "why": "The obstacle is now on the table. A reproach or repeating the demand does not help, and taking over everything removes the agreement from him."
+     "why": "What holds him up is now on the table. A reproach or just repeating the demand does not help, and taking over everything removes the agreement from him."
     },
     {
-     "q": "Match each time with the fitting step.",
+     "q": "Someone does not deliver what he promised you. Match the first, second and third time to the step that fits.",
      "kind": "match",
      "pairs": [
       [
        "First time",
-       "Ask and help"
+       "Ask what happened and help"
       ],
       [
        "Second time",
-       "Name the pattern and agree something smaller"
+       "Say it keeps happening and agree something smaller"
       ],
       [
        "Third time",
-       "To whoever decides, after telling him"
+       "Go to his team lead, after telling him"
       ]
      ],
      "why": "The step gets heavier as it repeats. At every step you stick to the facts."
     },
     {
-     "q": "Put the steps of the third time in the right order.",
+     "q": "A colleague fails to deliver for the third time, and you are taking it to his team lead. Put the steps in the right order.",
      "kind": "order",
      "items": [
-      "Tell him you will discuss it with the team lead",
-      "Give the team lead the facts",
-      "Let the team lead choose what happens"
+      "Tell the colleague you are going to his team lead",
+      "Give the team lead the facts, and say the colleague knows",
+      "Let the team lead decide, on those facts, what happens"
      ],
      "why": "He hears it first. Only then the facts go to the team lead, and he decides on time and effort."
     },
     {
-     "q": "You see a mechanic working on a machine without its guard. An action about it is not late yet. What do you do?",
+     "q": "You see a mechanic working on a running machine without its guard. There is already an action about that guard on the board, and its day has not passed. What do you do?",
      "options": [
       "Bring in the supervisor on the floor at once",
       "Wait until the day of the action about the guard has passed",
@@ -3079,42 +3079,42 @@ export default {
    "said": "What you hear in projects: “As long as you’re here it happens. After that, I don’t know.”",
    "recall": [
     {
-     "q": "You notice that every action moves only after your message. What is the best first step?",
+     "q": "You notice that a team picks up its actions only after you send a message. What is the best first step?",
      "options": [
       "Send a message more often, so that the pace holds",
       "Send a stricter message with the team lead in copy",
       "Take over the actions yourself, then they are surely on time",
-      "Discuss with the team lead how the team can watch itself"
+      "Discuss with the team lead how the team can track this itself"
      ],
-     "answer": "Discuss with the team lead how the team can watch itself",
-     "why": "More or sharper messages make you a bigger engine. Taking over removes the work from the team altogether."
+     "answer": "Discuss with the team lead how the team can track this itself",
+     "why": "More or sharper messages make you even more the one who keeps it all going. Taking over the actions removes the work from the team altogether."
     },
     {
-     "q": "Which things help the team hold each other to it? Choose all that apply.",
+     "q": "You want the people in a team to hold each other to their agreements. Which things help? Choose all that apply.",
      "kind": "all",
      "options": [
       "The consultant phones whoever is behind",
       "The team chooses the agreements itself",
       "A fine for anyone whose agreement is late",
-      "The pieces have visible names next to them",
+      "Each action has a visible name next to it",
       "The consultant dictates the actions"
      ],
      "answers": [
       "The team chooses the agreements itself",
-      "The pieces have visible names next to them"
+      "Each action has a visible name next to it"
      ],
-     "why": "Phoning and dictating keep it with you. A fine turns holding to it into punishing, and people hide mistakes."
+     "why": "If you phone or dictate the actions, it stays with you. A fine turns holding each other to it into punishing, and then people hide their mistakes."
     },
     {
-     "q": "Planning and the warehouse each say the other must raise the call-off. What do you do?",
+     "q": "Planning and the warehouse each say the other must call off the material under the contract, meaning order a delivery. Nothing happens. What do you do?",
      "options": [
-      "Pick the warehouse for the call-off yourself, to move on",
-      "Ask the two team leads together whose piece it is",
-      "Email the call-off rules around",
-      "Wait until one of the two departments picks up the call-off"
+      "Decide yourself that the warehouse calls it off, to move on",
+      "Ask the two team leads together whose job this is",
+      "Email the call-off rules to the people involved",
+      "Wait until one of the two departments takes up the call-off"
      ],
-     "answer": "Ask the two team leads together whose piece it is",
-     "why": "If you choose, it is your rule. An email to many is nobody’s own, and waiting leaves the call-off lying."
+     "answer": "Ask the two team leads together whose job this is",
+     "why": "If you choose, it is your rule. An email to many is nobody’s own, and if you wait, nothing gets delivered."
     },
     {
      "q": "You promised the analysis for Friday and do not have it. What do you say in the meeting?",
@@ -3128,7 +3128,7 @@ export default {
      "why": "Vagueness or blaming the data sounds like an excuse. Playing it down teaches the team that a missed day does not count."
     },
     {
-     "q": "The next week the team lead forgets to ask the question. What do you do?",
+     "q": "You and a team lead agreed that he would ask in his weekly meeting how the actions stand. A week later he forgets. What do you do?",
      "options": [
       "Ask the question yourself so the actions still move",
       "Say in the meeting that he is forgetting the question again",
@@ -3136,23 +3136,23 @@ export default {
       "Leave the question, since it is his meeting now"
      ],
      "answer": "Talk with him after the meeting about what got in the way",
-     "why": "Step in and you are the engine again. Pointing it out in the meeting costs him face, and saying nothing leaves him alone with it."
+     "why": "Step in and everyone leans on you again. Pointing it out in the meeting costs him face, and saying nothing leaves him alone with it."
     }
    ],
    "practice": [
     {
-     "q": "The team lead asks: “You’ll remind them again, won’t you?” What do you say?",
+     "q": "You are nearly done at this client. Until now you sent the team a reminder about the actions every week. The team lead asks: “You’ll remind them again, won’t you?” What do you say?",
      "options": [
       "“Yes, I’ll do that, then the whole team can count on my weekly reminder.”",
-      "“I want to stop doing that. Will you ask that question in your meeting?”",
+      "“I want to stop doing that. Will you ask about the actions in your meeting?”",
       "“No, that really isn’t my job now, you should have known.”",
       "“Maybe, if I have time for the actions that week.”"
      ],
-     "answer": "“I want to stop doing that. Will you ask that question in your meeting?”",
-     "why": "Saying yes keeps you the engine. A blunt no costs goodwill, and “maybe” leaves him not knowing where he stands."
+     "answer": "“I want to stop doing that. Will you ask about the actions in your meeting?”",
+     "why": "Say yes and it stays with you, even once you are gone. A blunt no costs goodwill, and with “maybe” nobody knows where they stand."
     },
     {
-     "q": "He says: “And if something then goes wrong?” What do you say now?",
+     "q": "You are stopping your reminders: the team tracks its actions on a board itself. The team lead asks, worried: “And if something then goes wrong?” What do you say?",
      "options": [
       "“That’s for the department then, I’ll be gone by that time.”",
       "“Then I’ll take over the actions again, don’t you worry.”",
@@ -3163,16 +3163,16 @@ export default {
      "why": "Waving it off or promising everything does not ease his worry. Say what he can see and when you would still step in."
     },
     {
-     "q": "Match what you see with what you do.",
+     "q": "You work with a team as a consultant and are slowly stepping back. Match what happens to what you do.",
      "kind": "match",
      "pairs": [
       [
        "Actions move only after your message",
-       "Hand the question to the team with the team lead"
+       "Have the team lead ask about the actions himself from now on"
       ],
       [
-       "Two teams point at each other",
-       "Let the team leads choose together"
+       "Two crews point at each other over who does something",
+       "Have the two team leads choose together who does it"
       ],
       [
        "You miss an agreement yourself",
@@ -3182,7 +3182,7 @@ export default {
      "why": "Each case asks for something else, but every time ownership becomes visible again."
     },
     {
-     "q": "In the meeting one mechanic says to another: “That was yours, wasn’t it?” What do you do?",
+     "q": "You want a crew to hold each other to their agreements. In the meeting one mechanic says to another, about an action left undone: “That was yours, wasn’t it?” What do you do?",
      "options": [
       "Step in and explain how to ask about an agreement politely",
       "Take over the question yourself",
@@ -3190,7 +3190,7 @@ export default {
       "Do nothing for a moment and let the other answer"
      ],
      "answer": "Do nothing for a moment and let the other answer",
-     "why": "This is what holding each other to it looks like. Cut in or forbid it, and the team stops, leaving you as referee again."
+     "why": "This is what it sounds like when colleagues hold each other to it. Cut in or forbid it, and they stop, leaving you as referee again."
     }
    ],
    "situation": {

@@ -80,7 +80,7 @@ export default {
       topic: 'talk',
       level: 2,
       source: { lesson: 'perf.conversation.dialogue', quote: 'Houd een eenmalige oorzaak, die niet terugkomt, zoals een storm, apart van een patroon' },
-      q: 'Een cateraar leverde in acht weken elf lunchbestellingen te laat. Voor welke oorzaak maakt het weekoverleg een afspraak?',
+      q: 'Een cateraar leverde in acht weken elf lunchbestellingen te laat. In het weekoverleg kies je één oorzaak om een actie op af te spreken. Welke?',
       options: [
         'Wegwerkzaamheden die op één ochtend vijf leveringen te laat maakten',
         'Wachten bij de poort van één klant, in drie verschillende weken',
@@ -110,7 +110,7 @@ export default {
       topic: 'talk',
       level: 3,
       source: { lesson: 'perf.conversation.stuck', quote: 'Kan dat nu niet, stop dan en prik een moment' },
-      q: 'Teamleider Lotte weet niet waarom er meer lakschade is, en de grafiek geeft een signaal. Jij stelt voor te gaan kijken. Zij zegt: “De spuitcabine draait alleen vroeg in de ochtend.” Wat zeg je?',
+      q: 'Teamleider Lotte weet niet waarom er meer lakschade is, en de grafiek laat zien dat er echt iets veranderd is. Jij stelt voor te gaan kijken. Zij zegt: “De spuitcabine draait alleen vroeg in de ochtend.” Wat zeg je?',
       options: [
         '“Zal ik de vroege dienst vragen om te mailen wat er volgens hen aan de hand is?”',
         '“Dan praten we hier door tot we een oorzaak hebben waar we iets mee kunnen.”',
@@ -118,7 +118,7 @@ export default {
         '“Dan laten we het rusten en zien we volgende maand of de schade al minder is.”',
       ],
       answer: '“Dan stoppen we nu. Kun je donderdag om zeven uur met mij bij de cabine staan?”',
-      why: 'Kun je nu niet kijken, dan stop je en prik je een moment en een plek; zo blijft het onderwerp open. Een mailtje brengt meningen, niet wat je zelf ziet. Doorpraten lokt een verzonnen oorzaak uit, en bij een signaal is een maand afwachten te zacht.',
+      why: 'Kun je nu niet kijken, dan stop je en prik je een moment en een plek; zo blijft het onderwerp open. Een mailtje brengt meningen, niet wat je zelf ziet. Doorpraten lokt een verzonnen oorzaak uit, en nu er echt iets veranderd is, is een maand afwachten te zacht.',
     },
     {
       id: 'b9',
@@ -155,7 +155,7 @@ export default {
       topic: 'talk',
       level: 4,
       source: { lesson: 'perf.conversation.person', quote: 'Blijft er iets over dat bij Hans lijkt te liggen, dan is dat een gesprek tussen Hans en zijn leidinggevende.' },
-      q: 'In een wasserij haalt Fatima twaalf weken lang elke week iets minder dan haar collega’s, op dezelfde pers met hetzelfde wasgoed. Haar chef zegt: “Zo klein? Dan ligt het niet aan haar, toch?” Wat zeg je?',
+      q: 'In een wasserij strijkt Fatima twaalf weken lang elke week iets minder lakens dan haar collega’s, op dezelfde pers met hetzelfde wasgoed. Haar chef zegt: “Zo klein? Dan ligt het niet aan haar, toch?” Wat zeg je?',
       options: [
         '“Klopt, zo’n klein verschil is gewone schommeling, daar hoef je niets mee.”',
         '“Nee, het ligt dus wel aan haar. Ik zet erbij dat het om weinig gaat.”',
@@ -249,7 +249,7 @@ export default {
       topic: 'feedback',
       level: 2,
       source: { lesson: 'perf.conversation.teamnumbers', quote: 'Vergelijk de ploeg eerst met zichzelf: deze weken naast de weken ervoor.' },
-      q: 'Teamleider Dennis zegt vlak voor het praatje: “Zet de cijfers van de late ploeg ernaast. Dan worden ze wakker.” Wat zeg je?',
+      q: 'Vlak voor je een ploeg hun weekcijfers laat zien, zegt teamleider Dennis: “Zet de cijfers van de late ploeg ernaast. Dan worden ze wakker.” Wat zeg je?',
       options: [
         '“Goed, maar dan haal ik de namen boven de grafieken weg, dat scheelt al.”',
         '“Ik begin liever bij hun eigen weken. Dan wordt het geen wedstrijd.”',
@@ -343,7 +343,7 @@ export default {
       topic: 'feedback',
       level: 4,
       source: { lesson: 'perf.conversation.coach', quote: 'Edmondson is het daar niet mee eens: zij combineert veel veiligheid met hoge normen.' },
-      q: 'Een algemeen directeur bedankt iedereen die rood meldt. Dezelfde drie regels zijn al een half jaar rood en er gebeurt niets. Hij zegt: “Mensen durven het te zeggen, dus ik ben tevreden.” Wat zeg je?',
+      q: 'Een algemeen directeur bedankt iedereen die een rood cijfer meldt, dus onder het doel. Dezelfde drie cijfers zijn al een half jaar rood en er gebeurt niets. Hij zegt: “Mensen durven het te zeggen, dus ik ben tevreden.” Wat zeg je?',
       options: [
         '“Dat ze het melden is winst. Geef wat al maanden rood is nu een eigenaar en een datum.”',
         '“Verlaag die drie doelen tot iets haalbaars, dan houden mensen er ook plezier in.”',
@@ -351,7 +351,7 @@ export default {
         '“Houd dit vast. Durven melden was het doel, de rest volgt vanzelf als ze eraan toe zijn.”',
       ],
       answer: '“Dat ze het melden is winst. Geef wat al maanden rood is nu een eigenaar en een datum.”',
-      why: 'Veiligheid en hoge normen gaan samen: het melden blijft veilig, de doelen blijven staan en wat een half jaar rood is, krijgt een eigenaar en een datum. Dat gaat over blijvend rood, niet over één slechte week. Doelen verlagen of terug naar angst gooit een van de twee weg, en alleen wachten verandert niets.',
+      why: 'Durven melden en hoge eisen gaan samen: het melden blijft veilig, de doelen blijven staan en wat een half jaar rood is, krijgt een eigenaar en een datum. Dat gaat over blijvend rood, niet over één slechte week. Doelen verlagen of weer bang maken gooit een van de twee weg, en alleen wachten verandert niets.',
     },
     {
       id: 'b24',
@@ -360,13 +360,13 @@ export default {
       source: { lesson: 'perf.conversation.coach', quote: 'Een ernstig geval of een overschreden afgesproken grens bespreek je wel.' },
       q: 'Je coacht een plantmanager. Hij vat jullie afspraak zo samen: “Dus bij rood zeg ik voortaan: gewone schommeling, geen actie, volgende.” Wat zeg je?',
       options: [
-        '“Alleen als er geen signaal is. Is het ernstig of over de grens, praat er dan wel over.”',
+        '“Alleen als er niets is veranderd. Bij iets ernstigs of over de afgesproken grens praat je wel.”',
         '“Ja, dan voelt niemand zich aangevallen en blijven ze hun problemen gewoon melden.”',
         '“Liever niet: vraag bij rood toch even wat de oorzaak was, dan lijk je betrokken.”',
         '“Zeg bij rood maar niets meer en vraag er na het overleg apart naar bij de eigenaar.”',
       ],
-      answer: '“Alleen als er geen signaal is. Is het ernstig of over de grens, praat er dan wel over.”',
-      why: '“Geen actie” is de notitie als er geen signaal is. Een ernstig geval of een overschreden afgesproken grens vraagt wel een gesprek. Altijd naar een oorzaak vragen is precies wat bij een gewone week niet moet, en zwijgen bij rood laat juist het ernstige geval liggen.',
+      answer: '“Alleen als er niets is veranderd. Bij iets ernstigs of over de afgesproken grens praat je wel.”',
+      why: '“Geen actie” past alleen als het cijfer niet echt veranderd is. Een ernstig geval of een overschreden afgesproken grens vraagt wel een gesprek. Altijd naar een oorzaak vragen is precies wat bij een gewone week niet moet, en zwijgen bij rood laat juist het ernstige geval liggen.',
     },
     {
       id: 'b25',
@@ -381,7 +381,7 @@ export default {
         '“Prima, dan horen we volgende week wel van Samira hoe het gelopen is.”',
       ],
       answer: '“Prima dat Samira het doet. Wil jij bij haar nagaan hoe het staat en het ons zeggen?”',
-      why: 'Anouk mag het werk door een ander laten doen, maar zij blijft degene die weet hoe het staat; dus vraag je haar dat na te gaan. Samira op het bord zetten schuift het eigenaarschap weg, zelf navragen neemt het over, en afwachten laat niemand kijken.',
+      why: 'Anouk mag het werk door een ander laten doen, maar zij blijft degene die weet hoe het staat; dus vraag je haar dat na te gaan. Samira op het bord zetten haalt de taak bij Anouk weg, zelf navragen neemt het over, en afwachten laat niemand kijken.',
     },
     {
       id: 'b26',
@@ -420,7 +420,7 @@ export default {
       topic: 'hold',
       level: 1,
       source: { lesson: 'perf.conversation.owner', quote: 'Ieder kan denken dat een ander het doet.' },
-      q: 'Na het overleg zegt teamleider Priya: “Jij vraagt steeds om een naam. Wij zijn een hecht team, dat hoeft niet.” Wat zeg je?',
+      q: 'Na het overleg zegt teamleider Priya: “Jij vraagt bij elke actie om een naam. Wij zijn een hecht team, dat hoeft niet.” Wat zeg je?',
       options: [
         '“Dat is waar, jullie kennen elkaar goed. Dan vraag ik het voortaan na afloop aan jou.”',
         '“Zonder namen gebeurt er niets, dat zie ik bij de teams waar ik kom.”',
@@ -525,7 +525,7 @@ export default {
       topic: 'hold',
       level: 4,
       source: { lesson: 'perf.conversation.peers', quote: 'Er zal een keer iets blijven liggen. Laat het team dat zelf zien en oplossen.' },
-      q: 'Drie weken geleden stopte je met herinneren. Nu bleef een bestelling van etiketten liggen; de klant merkte er niets van. Teamleider Daniël zegt: “Zie je, begin maar weer.” Wat zeg je?',
+      q: 'Drie weken geleden stopte je ermee de ploeg aan haar acties te herinneren. Nu bleef een bestelling van etiketten liggen; de klant merkte er niets van. Teamleider Daniël zegt: “Zie je, begin maar weer.” Wat zeg je?',
       options: [
         '“Goed, vanaf maandag stuur ik de berichtjes weer, dan zitten we zo op het oude niveau.”',
         '“Dit had ik je voorspeld. De acties zijn nu van de ploeg, ik ga er niet meer over.”',
@@ -533,7 +533,7 @@ export default {
         '“Wijs jij dan per actie iemand aan? Dan loop ik ze donderdags nog even na.”',
       ],
       answer: '“Dat het een keer misgaat hoort erbij. Wil jij de ploeg vragen hoe ze dit oplossen?”',
-      why: 'Dat er een keer iets blijft liggen, was te verwachten; het team mag het zelf zien en oplossen, met de vraag van de teamleider. Weer berichtjes sturen maakt jou opnieuw de motor. Je handen ervan aftrekken laat hem alleen, en donderdags nalopen is bewaken onder een andere naam.',
+      why: 'Dat er een keer iets blijft liggen, was te verwachten; het team mag het zelf zien en oplossen, met de vraag van de teamleider. Weer berichtjes sturen betekent dat jij het weer draaiende houdt. Je handen ervan aftrekken laat hem alleen, en donderdags nalopen is bewaken onder een andere naam.',
     },
     {
       id: 'b36',
@@ -541,7 +541,7 @@ export default {
       level: 4,
       source: { lesson: 'perf.conversation.peers', quote: 'Gevaar betekent dat iemand gewond kan raken. Dreigt er grote schade voor de klant, meld dat dan aan de teamleider.' },
       kind: 'match',
-      q: 'Je bent gestopt met herinneren. Koppel wat je ziet aan wat jij doet.',
+      q: 'Je bent ermee gestopt de ploeg aan haar acties te herinneren. Koppel wat je dan ziet aan wat jij doet.',
       pairs: [
         ['Op de looproute ligt olie en mensen lopen er gewoon doorheen', 'Meteen de leidinggevende op de vloer halen'],
         ['Een grote klantorder dreigt fout de deur uit te gaan', 'Het melden bij de teamleider'],

@@ -107,7 +107,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Koppel elke zin over de persoon aan de zin over het werk.',
+          q: 'Je wilt iemand iets teruggeven over zijn werk, niet over wat voor mens hij is. Koppel elke zin over de persoon aan de zin over wat er gebeurde.',
           kind: 'match',
           pairs: [
             ['“Je bent traag.”', '“De order stond twee uur langer open.”'],
@@ -270,19 +270,19 @@ export default {
           why: 'Vraag je toch om een uitleg, dan verzint iemand er een. Een vergelijking met Mark of een eis om actie maakt de grafiek iets om tegen te vechten.',
         },
         {
-          q: 'Je hebt de grafiek op tafel gelegd. Niemand zegt iets. Wat zeg je?',
+          q: 'Je legt een ploeg de grafiek van hun eigen weken voor. Niemand zegt iets. Wat zeg je?',
           options: ['“Ik leg het even uit: vanaf week 7 gaat het duidelijk beter.”', '“Kom op, iemand moet toch iets van deze weken vinden?”', '“Geen vragen? Dan hang ik de grafiek nu gewoon op.”', '“Neem even de tijd. Wat zien jullie in deze weken gebeuren?”'],
           answer: '“Neem even de tijd. Wat zien jullie in deze weken gebeuren?”',
           why: 'Leg je het uit, dan knikken ze. Aandringen voelt als een overhoring en ophangen zegt dat het niet telt. Een open vraag en even wachten geeft hun de eerste zin.',
         },
         {
-          q: 'Ahmed zegt: “Die 70 in week 4 klopt niet, toen waren we met een man minder.” Wat zeg je?',
+          q: 'Je bekijkt met een ploeg een grafiek van het percentage klussen op tijd per week. Monteur Ahmed zegt: “Die 70% in week 4 klopt niet, toen waren we met een man minder.” Wat zeg je?',
           options: ['“Zullen we de klussen van week 4 samen nalopen, om te zien wat er geteld is?”', '“Het systeem telt dit automatisch, dus aan het cijfer zelf kan het eigenlijk niet liggen.”', '“Een man minder is geen excuus, de klussen stonden gewoon gepland.”', '“Oké, dan halen we week 4 uit de grafiek en zijn we klaar.”'],
           answer: '“Zullen we de klussen van week 4 samen nalopen, om te zien wat er geteld is?”',
           why: 'Een man minder maakt het cijfer niet fout, maar dat hoort hij pas als jullie kijken. Verdedig je het systeem of schrap je de week, dan gelooft niemand de grafiek nog.',
         },
         {
-          q: 'Aan het eind zegt de ploeg: “Zeg jij maar wat we moeten doen.” Wat zeg je?',
+          q: 'Je bekijkt met een ploeg de grafiek van hun eigen weken. Aan het eind zegt de ploeg: “Zeg jij maar wat we moeten doen.” Wat zeg je?',
           options: ['“Prima. Laad vanaf morgen de bus de avond ervoor en meld je om zeven uur.”', '“Jullie kennen het werk. Welk ding zou de ochtend het meest schelen?”', '“Dan maak ik een actielijst en die bespreken we volgende week samen.”', '“Als jullie niets weten, laten we de grafiek voorlopig maar zitten.”'],
           answer: '“Jullie kennen het werk. Welk ding zou de ochtend het meest schelen?”',
           why: 'Noem jij de actie, dan is het jouw plan. Een lijst van jou wacht op jou, en opgeven zegt dat hun kennis er niet toe deed.',
@@ -290,13 +290,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Sara zegt bij de grafiek: “Mooi, die laatste weken. Dat komt door het avondladen.” Wat zeg je?',
+          q: 'Je bekijkt met een ploeg hun grafiek van vrachten die op tijd vertrokken. Sara zegt: “Mooi, die laatste weken. Dat komt door het avondladen.” Wat zeg je?',
           options: ['“Dat klinkt logisch. Wat doen jullie bij het avondladen precies anders?”', '“Dat weet je niet zeker, die weken kunnen net zo goed toeval zijn geweest.”', '“Klasse, jullie zijn er, dit hoeven we niet meer te bespreken.”', '“Volgens mij komt het door het magazijn, dat heb ik zelf gezien.”'],
           answer: '“Dat klinkt logisch. Wat doen jullie bij het avondladen precies anders?”',
           why: 'Wuif je haar weg of zet je jouw oorzaak ertegenover, dan houdt ze haar kennis voor zich. Sluit je af, dan weet niemand wat ze moeten vasthouden.',
         },
         {
-          q: 'Sara antwoordt: “We zetten de spullen per klus klaar, met de bon erop.” Wat zeg je nu?',
+          q: 'De grafiek van een ploeg is beter geworden. Je vroeg Sara wat ze nu anders doen. Ze antwoordt: “We zetten de spullen per klus klaar, met de bon erop.” Wat zeg je nu?',
           options: ['“Mooi. Dan schrijf ik op dat jullie dat vanaf nu moeten doen.”', '“Goed om te horen. Ik zal het tegen de andere ploegen doorvertellen.”', '“Wat willen jullie ervan vasthouden, en wanneer kijken we weer?”', '“Prima. Dan is dit punt klaar en kan ik de grafiek weghalen.”'],
           answer: '“Wat willen jullie ervan vasthouden, en wanneer kijken we weer?”',
           why: 'Maak je er een opdracht van, dan is het niet meer van hen. Vertel je het rond zonder te vragen, dan voelen ze zich gebruikt als voorbeeld.',
@@ -308,13 +308,13 @@ export default {
           why: 'Geruststellen gelooft hij niet, en de andere twee bevestigen zijn angst. De vraag geeft hem iets te zeggen over hoe de grafiek gebruikt wordt.',
         },
         {
-          q: 'Zet de tien minuten in de juiste volgorde.',
+          q: 'Je hebt tien minuten om met een ploeg de grafiek van hun eigen weken te bekijken. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['De grafiek neerleggen en zeggen wat erop staat', 'Vragen wat zij erin zien', 'Hen laten vertellen en zeggen wat jij ziet', 'Vragen wat ze willen proberen'],
+          items: ['De grafiek neerleggen en zeggen wat erop staat', 'Vragen wat zij erin zien', 'Hen laten uitpraten en dan zeggen wat jij ziet', 'Vragen wat ze na dit gesprek willen proberen'],
           why: 'Zonder te weten wat erop staat kunnen ze niet kijken. Hun kijk komt voor die van jou, en het proberen komt uit dat gesprek voort.',
         },
         {
-          q: 'Welke van deze zinnen laten de ploeg zelf aan het woord zonder het antwoord in te vullen? Kies alles wat klopt.',
+          q: 'Je bekijkt met een ploeg de grafiek van hun eigen weken. Welke zinnen laten hen zelf praten, zonder dat jij het antwoord al invult? Kies alles wat klopt.',
           kind: 'all',
           options: ['“Zien jullie ook dat het na de zomer beter gaat?”', '“Wat zien jullie over al deze weken heen?”', '“Het komt door het nieuwe rooster van de ploeg, toch?”', '“Wat valt jullie op als je deze weken naast het voorjaar legt?”', '“Zal ik eerst uitleggen wat de grafiek betekent?”'],
           answers: ['“Wat zien jullie over al deze weken heen?”', '“Wat valt jullie op als je deze weken naast het voorjaar legt?”'],
@@ -356,8 +356,8 @@ export default {
       pre: [
         {
           q: 'Een ploeg ziet al maanden elke week zijn levertijd, en er verandert niets. Wat doe je eerst?',
-          options: ['De cijfers vaker laten zien, zodat het beter doordringt', 'Uitzoeken of ze er iets aan kunnen doen en weten wat', 'De grafiek groter maken en bij de ploeg ophangen', 'Een beloning uitloven voor de ploeg die het snelst verbetert'],
-          answer: 'Uitzoeken of ze er iets aan kunnen doen en weten wat',
+          options: ['De cijfers vaker laten zien, zodat het beter doordringt', 'Uitzoeken of ze er iets aan kunnen doen, en of ze weten wat', 'De grafiek groter maken en bij de ploeg ophangen', 'Een beloning uitloven voor de ploeg die het snelst verbetert'],
+          answer: 'Uitzoeken of ze er iets aan kunnen doen, en of ze weten wat',
           why: 'Meer van hetzelfde verandert niets als de oorzaak niet bij het zien ligt. Eerst vraag je wat er tussen het cijfer en het werk in zit.',
         },
       ],
@@ -452,8 +452,8 @@ export default {
         },
         {
           q: 'Een ploeg krijgt op de twintigste van de maand de cijfers over de maand ervoor. Niemand herinnert zich de weken. Wat stel je voor?',
-          options: ['De cijfers eerder en korter op de gebeurtenis bespreken', 'De cijfers in een dikker rapport zetten met meer toelichting', 'De ploeg vragen om beter te onthouden wat er toen speelde', 'De cijfers groter afdrukken en bij de koffie ophangen'],
-          answer: 'De cijfers eerder en korter op de gebeurtenis bespreken',
+          options: ['De cijfers eerder bespreken, kort na het werk waar ze over gaan', 'De cijfers in een dikker rapport zetten met meer toelichting', 'De ploeg vragen om beter te onthouden wat er toen speelde', 'De cijfers groter afdrukken en bij de koffie ophangen'],
+          answer: 'De cijfers eerder bespreken, kort na het werk waar ze over gaan',
           why: 'Als niemand nog weet wat er gebeurde, kan niemand er iets van leren. Toelichting of een groter vel maakt de weken niet verser.',
         },
         {
@@ -469,15 +469,15 @@ export default {
           why: 'Bij ongelijk werk zegt een plek op de lijst weinig. Een stille lijst lekt uit, en een eigen correctie maakt van jou de scheidsrechter.',
         },
         {
-          q: 'Na vijf maanden blijkt: de ploeg kan niets aan het cijfer veranderen. Wat is de beste stap?',
-          options: ['Het cijfer op het bord houden, want weghalen lijkt op opgeven bij de ploeg', 'Voorstellen dat de ploeg wekelijks toch een actie verzint', 'Voorstellen hier te stoppen, met de reden, en het werk te veranderen', 'Het cijfer een andere kleur geven, zodat het minder pijn doet'],
-          answer: 'Voorstellen hier te stoppen, met de reden, en het werk te veranderen',
+          q: 'Na vijf maanden blijkt: de ploeg kan met haar eigen werk niets veranderen aan het cijfer op haar bord. Wat is de beste stap?',
+          options: ['Het cijfer op het bord houden, want weghalen lijkt op opgeven bij de ploeg', 'Voorstellen dat de ploeg wekelijks toch een actie verzint', 'Voorstellen met het cijfer te stoppen, met de reden, en het werk te veranderen', 'Het cijfer een andere kleur geven, zodat het minder pijn doet'],
+          answer: 'Voorstellen met het cijfer te stoppen, met de reden, en het werk te veranderen',
           why: 'Verzonnen acties kosten tijd en leren dat toneel loont. Wat de ploeg niet raakt, hoort bij wie het wel kan veranderen.',
         },
       ],
       practice: [
         {
-          q: 'Kees zegt: “Weer die grafiek. Wij kunnen er toch niks aan doen.” Wat zeg je?',
+          q: 'Je laat een ploeg de grafiek van te late orders zien. Kees zegt: “Weer die grafiek. Wij kunnen er toch niks aan doen.” Wat zeg je?',
           options: ['“Als jullie willen, kun je er vast wel iets aan veranderen.”', '“Dat hoor ik vaker, maar we bespreken hem toch gewoon door.”', '“Oké, dan hoef je niet meer bij dit overleg over de cijfers te zitten.”', '“Wat maakt dat jullie er niet bij kunnen? Wijs me een late order aan.”'],
           answer: '“Wat maakt dat jullie er niet bij kunnen? Wijs me een late order aan.”',
           why: 'Zeg je dat het met willen te maken heeft, dan haakt hij af. Doorpraten of wegsturen leert hem dat zijn punt er niet toe doet.',
@@ -489,19 +489,19 @@ export default {
           why: 'Meewerken of verzachten houdt de namen op de lijst. “Mensen worden daar volgens mij verdrietig van” wuift hij weg. HR noemen en naar het doel vragen houdt het gesprek open.',
         },
         {
-          q: 'Welke redenen kunnen verklaren dat feedback niets verandert? Kies alles wat klopt.',
+          q: 'Een ploeg ziet elke week haar cijfers, maar werkt niet anders. Welke redenen kunnen dat verklaren? Kies alles wat klopt.',
           kind: 'all',
           options: ['De oorzaak ligt buiten het bereik van de ploeg', 'Er staat nog geen beloning tegenover', 'De cijfers komen weken na het werk', 'Niemand weet wat hij anders zou moeten doen', 'De grafiek van de ploeg hangt te klein aan de muur'],
           answers: ['De oorzaak ligt buiten het bereik van de ploeg', 'De cijfers komen weken na het werk', 'Niemand weet wat hij anders zou moeten doen'],
           why: 'Een beloning of een groter vel verandert niet wat iemand kan, weet of nog herinnert. De andere drie wel.',
         },
         {
-          q: 'Koppel elke reden aan de stap die erbij past.',
+          q: 'Een ploeg ziet haar cijfer, maar er verandert niets. Koppel elke reden aan wat je dan doet.',
           kind: 'match',
           pairs: [
-            ['Ze kunnen er niet bij', 'Bespreken met wie er wel over gaat'],
-            ['Het komt te laat', 'Korter na het werk bespreken'],
-            ['Ze weten niet wat te doen', 'Samen op de werkplek een aanpak zoeken'],
+            ['Ze kunnen er niets aan veranderen', 'Bespreken met wie er wel over gaat'],
+            ['Het cijfer komt te laat', 'Korter na het werk bespreken'],
+            ['Ze weten niet wat ze moeten doen', 'Samen op de werkplek een aanpak zoeken'],
             ['Het voelt als een ranglijst', 'Vergelijken met hun eigen verleden'],
           ],
           why: 'Elke reden heeft zijn eigen stap. Een stap bij de verkeerde reden kost tijd zonder dat er iets schuift.',
@@ -614,7 +614,7 @@ export default {
       said: 'Wat je hoort in projecten: “Mijn deur staat altijd open. Er komt nooit iemand met problemen, dus het gaat kennelijk goed.”',
       recall: [
         {
-          q: 'In 30 minuten van het overleg van een plantmanager turf je 42 uitspraken en 6 vragen van hem. Welk deel van zijn bijdragen waren vragen, in %?',
+          q: 'Je coacht een plantmanager en turft 30 minuten mee in zijn overleg: 42 uitspraken en 6 vragen van hem. Samen is dat alles wat hij zei. Welk deel waren vragen, in %?',
           number: 12.5,
           tolerance: 0.5,
           unit: '%',
@@ -628,7 +628,7 @@ export default {
           why: 'Een eigen fout noemen kost moed, en doe je alleen als het je niet wordt nagedragen. Een goede sfeer of snel eens zijn kan juist betekenen dat niemand iets lastigs durft te zeggen. Een fout vergeven is mooi, maar wie meteen doorgaat, leert er niets van. Veilig is iets anders dan makkelijk.',
         },
         {
-          q: 'Een plantmanager viel een teamleider drie keer in de rede. Daarna zei niemand meer iets, terwijl hij juist wil dat mensen problemen melden. Een uur later spreek je hem onder vier ogen. Hoe begin je?',
+          q: 'Een plantmanager liet teamleider Jan tot drie keer toe zijn zin niet afmaken. Daarna zei niemand meer iets, terwijl hij juist wil dat mensen problemen melden. Een uur later spreek je hem onder vier ogen. Hoe begin je?',
           options: ['“Je viel Jan drie keer in de rede. Daarna werd het stil.”', '“Je overleg voelde vandaag niet veilig voor de mensen.”', '“Een paar teamleiders vinden dat je slecht luistert.”', '“Laat je mensen de volgende keer eerst uitpraten.”'],
           answer: '“Je viel Jan drie keer in de rede. Daarna werd het stil.”',
           why: 'Dit is wat je zag en wat er daarna gebeurde, en daar valt niet over te twisten. Vraag dan wat hij met het overleg wilde bereiken. Een tip geven kan daarna: komt die eerst, dan weet hij niet waarom. Bij een oordeel, of wat anderen vinden, gaat hij zich verdedigen.',
@@ -642,37 +642,37 @@ export default {
       ],
       practice: [
         {
-          q: 'Na het overleg vraagt de plantmanager: “Goed overleg, toch?” Je telde veel uitspraken en weinig vragen. Wat zeg je eerst?',
+          q: 'Je coacht een plantmanager. In zijn overleg telde je veel uitspraken en weinig vragen van hem. Na afloop vraagt hij: “Goed overleg, toch?” Wat zeg je eerst?',
           options: ['“Ja hoor, prima overleg, er kwam veel langs in een half uur.”', '“Hoe zag jij het zelf? Daarna vertel ik graag wat mij opviel.”', '“Eerlijk gezegd niet, je was bijna de enige die aan het woord was.”', '“Dat laat ik in het midden, daar zijn jouw mensen beter in.”'],
           answer: '“Hoe zag jij het zelf? Daarna vertel ik graag wat mij opviel.”',
           why: 'Met een ja denkt hij dat het zo moet blijven. Een kaal nee zet hem in de verdediging, en ontwijken maakt jou nutteloos als coach.',
         },
         {
-          q: 'Hij zegt: “Ik zag een strak overleg.” Jij zag dat na zijn vraag naar de dienst niemand meer iets inbracht. Wat zeg je?',
+          q: 'Na zijn overleg zegt de plantmanager die jij coacht: “Ik zag een strak overleg.” Jij zag dat na zijn vraag wie er dienst had niemand meer iets inbracht. Wat zeg je?',
           options: ['“Na je vraag wie er in de dienst zat, kwam er niets nieuws. Wat wilde je bereiken?”', '“Strak was het, al zou het wat mij betreft wat gezelliger mogen.”', '“Ik denk dat je mensen een beetje bang voor je zijn, dat zag ik het hele overleg aan hun gezichten.”', '“Laat maar, als het voor jou goed ging, is het ook goed.”'],
           answer: '“Na je vraag wie er in de dienst zat, kwam er niets nieuws. Wat wilde je bereiken?”',
           why: '“Gezelliger” zegt niet wat hij moet doen en “bang” is een oordeel dat hij zal bestrijden. Terugtrekken laat alles zoals het was.',
         },
         {
-          q: 'De plantmanager zegt: “Geef me maar vijf dingen om te verbeteren, ik kan wel wat hebben.” Wat zeg je?',
-          options: ['“Mooi, dan mail ik je vanavond mijn lijstje van vijf punten.”', '“Laten we er drie doen, dan blijft het voor jou goed te overzien en mis je niets.”', '“Eén is genoeg: je eerste vraag bij rood. Zullen we dat twee weken proberen?”', '“Vraag het je afdelingshoofden, zij weten beter wat er nodig is.”'],
-          answer: '“Eén is genoeg: je eerste vraag bij rood. Zullen we dat twee weken proberen?”',
+          q: 'Je coacht een plantmanager op hoe hij zijn overleg leidt. Hij zegt: “Geef me maar vijf dingen om te verbeteren, ik kan wel wat hebben.” Wat zeg je?',
+          options: ['“Mooi, dan mail ik je vanavond mijn lijstje van vijf punten.”', '“Laten we er drie doen, dan blijft het voor jou goed te overzien en mis je niets.”', '“Eén is genoeg: je eerste vraag bij een rood cijfer. Zullen we dat twee weken proberen?”', '“Vraag het je afdelingshoofden, zij weten beter wat er nodig is.”'],
+          answer: '“Eén is genoeg: je eerste vraag bij een rood cijfer. Zullen we dat twee weken proberen?”',
           why: 'Een lijst van vijf of drie punten verdwijnt in de drukte. Hem naar zijn mensen sturen zet hen in een lastige positie.',
         },
         {
-          q: 'Zet de stappen van het coachen in de juiste volgorde.',
+          q: 'Je gaat een plantmanager coachen op hoe hij zijn overleg leidt. Zet de stappen in de goede volgorde.',
           kind: 'order',
-          items: ['Een heel overleg kijken en turven', 'Vragen hoe hij het zelf zag', 'Zeggen wat hij deed en wat er daarna gebeurde', 'Eén gedrag afspreken om te proberen', 'Na twee weken samen terugkijken'],
+          items: ['Een heel overleg meekijken en turven wat hij doet', 'Na afloop vragen hoe hij het zelf zag', 'Naast zijn beeld leggen wat hij deed en wat er daarna gebeurde', 'Uit dat gesprek één gedrag afspreken om te proberen', 'Na twee weken samen op dat gedrag terugkijken'],
           why: 'Zonder kijken heb je niets te zeggen. Zijn kijk komt voor die van jou, en terugkijken kan pas als er iets geprobeerd is.',
         },
         {
-          q: 'Koppel wat je in zijn overleg zag aan de zin die je hem daarna teruggeeft.',
+          q: 'Je keek mee in het overleg van een plantmanager. Koppel wat je hem zag doen aan de zin die je hem daarna teruggeeft.',
           kind: 'match',
           pairs: [
-            ['Hij vraagt door bij een hoofd', '“Je vroeg door bij Peter, en toen kwam er meer.”'],
+            ['Hij vraagt door bij een afdelingshoofd', '“Je vroeg door bij Peter, en toen kwam er meer.”'],
             ['Zijn eerste vraag is wie er dienst had', '“Na je vraag naar de dienst werd het stil.”'],
             ['Hij is zelf het meest aan het woord', '“Ik telde veel meer uitspraken dan vragen.”'],
-            ['Hij noemt iemands functie', '“Na dat woord zei de teamleider niets meer.”'],
+            ['Hij zegt tegen een teamleider: “We moeten het over je functie hebben.”', '“Na die zin zei de teamleider niets meer.”'],
           ],
           why: 'Elke zin noemt iets wat hij deed en wat er daarna gebeurde. Daar kan hij mee aan de slag, ook bij het goede moment.',
         },

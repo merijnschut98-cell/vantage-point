@@ -107,7 +107,7 @@ export default {
       ],
       practice: [
         {
-          q: 'Match each sentence about the person to the sentence about the work.',
+          q: 'You want to give someone feedback about his work, not about what sort of person he is. Match each sentence about the person to the sentence about what happened.',
           kind: 'match',
           pairs: [
             ['“You’re slow.”', '“The order stayed open two hours longer.”'],
@@ -270,19 +270,19 @@ export default {
           why: 'Ask for an explanation anyway and someone makes one up. A comparison with Mark or a demand for action turns the chart into something to fight.',
         },
         {
-          q: 'You have put the chart on the table. Nobody says anything. What do you say?',
+          q: 'You put a crew’s chart of their own weeks in front of them. Nobody says anything. What do you say?',
           options: ['“Let me explain: from week 7 it is clearly going better.”', '“Come on, someone must have a view on these weeks, surely?”', '“No questions? Then I’ll just pin the chart up.”', '“Take a moment. What do you see happening here?”'],
           answer: '“Take a moment. What do you see happening here?”',
           why: 'Explain it and they nod. Pressing feels like a quiz, and pinning it up says it does not count. An open question and a short wait give them the first word.',
         },
         {
-          q: 'Ahmed says: “That 70 in week 4 is wrong, we were a man short then.” What do you say?',
+          q: 'You are looking with a crew at a chart of the share of jobs on time per week. Mechanic Ahmed says: “That 70% in week 4 is wrong, we were a man short then.” What do you say?',
           options: ['“Shall we go through the jobs of week 4 together, to see what was counted?”', '“The system counts this automatically, so the number really cannot be the problem here.”', '“A man short is no excuse, the jobs were simply planned for that day.”', '“Okay, then we take week 4 out of the chart and we are done.”'],
           answer: '“Shall we go through the jobs of week 4 together, to see what was counted?”',
           why: 'Being a man short does not make the number wrong, but he only sees that once you look. Defend the system or drop the week and nobody trusts the chart.',
         },
         {
-          q: 'At the end the crew says: “You tell us what to do.” What do you say?',
+          q: 'You look at a crew’s chart of their own weeks with them. At the end the crew says: “You tell us what to do.” What do you say?',
           options: ['“Fine. From tomorrow, load the van the evening before and report at seven.”', '“You know the work. Which one thing would help your mornings most?”', '“Then I’ll draw up an action list and we’ll go through it next week.”', '“If you have no ideas, we will leave the chart alone for now.”'],
           answer: '“You know the work. Which one thing would help your mornings most?”',
           why: 'Name the action and it is your plan. A list from you waits for you, and giving up says their knowledge did not matter.',
@@ -290,13 +290,13 @@ export default {
       ],
       practice: [
         {
-          q: 'Sara says at the chart: “Nice, those last weeks. That’s the evening loading.” What do you say?',
+          q: 'You are looking with a crew at their chart of loads that left on time. Sara says: “Nice, those last weeks. That’s the evening loading.” What do you say?',
           options: ['“That makes sense. What exactly do you do differently when you load?”', '“You can’t know that for sure, those weeks may just as well be chance.”', '“Superb, you have cracked it, we need not discuss this any further.”', '“I think it is down to the stores, I have seen that for myself.”'],
           answer: '“That makes sense. What exactly do you do differently when you load?”',
           why: 'Wave her off or put your own cause against hers and she keeps what she knows to herself. Close it and nobody knows what to hold on to.',
         },
         {
-          q: 'Sara answers: “We set the kit out per job, with the slip on it.” What do you say now?',
+          q: 'A crew’s chart has improved. You asked Sara what they do differently now. She answers: “We set the kit out per job, with the slip on it.” What do you say now?',
           options: ['“Great. Then I’ll write down that you have to do that from now on.”', '“Good to hear. I will pass that on to the other crews for you.”', '“What do you want to keep of that, and when do we look again?”', '“Fine. Then this point is done and I can take the chart away.”'],
           answer: '“What do you want to keep of that, and when do we look again?”',
           why: 'Turn it into an order and it is no longer theirs. Spread it around without asking and they feel used as an example.',
@@ -308,13 +308,13 @@ export default {
           why: 'He will not believe reassurance, and the other two confirm his fear. The question gives him a say in how the chart is used.',
         },
         {
-          q: 'Put the ten minutes in the right order.',
+          q: 'You have ten minutes to look at a crew’s chart of their own weeks with them. Put the steps in the right order.',
           kind: 'order',
-          items: ['Put the chart down and say what it shows', 'Ask what they see in it', 'Let them tell, then say what you see', 'Ask what they want to try'],
+          items: ['Put the chart down and say what it shows', 'Ask what they see in it', 'Let them finish, then say what you see', 'Ask what they want to try after this talk'],
           why: 'Without knowing what it shows they cannot look. Their view comes before yours, and the thing to try grows out of that talk.',
         },
         {
-          q: 'Which of these sentences let the crew speak without filling in the answer? Choose all that apply.',
+          q: 'You are looking at a crew’s chart of their own weeks with them. Which sentences let them talk, without you filling in the answer? Choose all that apply.',
           kind: 'all',
           options: ['“Can you see too that it has been better since the summer?”', '“What do you see across these weeks as a whole?”', '“That must be down to the new rota, surely?”', '“What strikes you when you put these weeks next to spring?”', '“Shall I first explain what the chart means?”'],
           answers: ['“What do you see across these weeks as a whole?”', '“What strikes you when you put these weeks next to spring?”'],
@@ -356,8 +356,8 @@ export default {
       pre: [
         {
           q: 'For months a crew has seen its lead time every week, and nothing changes. What do you do first?',
-          options: ['Show the numbers more often to the crew, so that they sink in better', 'Find out whether they can do something about it and know what', 'Make the chart bigger and hang it where the crew sits', 'Offer a reward to the crew that improves the fastest'],
-          answer: 'Find out whether they can do something about it and know what',
+          options: ['Show the numbers more often to the crew, so that they sink in better', 'Find out whether they can do something about it, and know what', 'Make the chart bigger and hang it where the crew sits', 'Offer a reward to the crew that improves the fastest'],
+          answer: 'Find out whether they can do something about it, and know what',
           why: 'More of the same changes nothing if the problem is not about seeing. First you ask what sits between the number and the work.',
         },
       ],
@@ -452,8 +452,8 @@ export default {
         },
         {
           q: 'On the twentieth of the month a crew gets the numbers for the month before. Nobody remembers the weeks. What do you propose?',
-          options: ['Discuss the numbers sooner and closer to what happened', 'Put the numbers in a thicker report with more notes', 'Ask the crew to remember better what was going on then', 'Print the numbers larger and hang them by the coffee machine'],
-          answer: 'Discuss the numbers sooner and closer to what happened',
+          options: ['Discuss the numbers sooner, soon after the work they are about', 'Put the numbers in a thicker report with more notes', 'Ask the crew to remember better what was going on then', 'Print the numbers larger and hang them by the coffee machine'],
+          answer: 'Discuss the numbers sooner, soon after the work they are about',
           why: 'If nobody knows any more what happened, nobody can learn from it. More notes or a bigger sheet do not make the weeks fresher.',
         },
         {
@@ -469,15 +469,15 @@ export default {
           why: 'With unequal work, a place in the table says little. A quiet table leaks out, and your own correction makes you the referee.',
         },
         {
-          q: 'After five months it turns out the crew cannot change the number at all. What is the best step?',
-          options: ['Keep the number on the board, because removing it looks like giving up', 'Propose that the crew comes up with a weekly action regardless', 'Propose stopping here, with the reason, and changing the work', 'Give the number another colour, so that it hurts less'],
-          answer: 'Propose stopping here, with the reason, and changing the work',
+          q: 'After five months it turns out that nothing the crew does in its own work changes the number on its board. What is the best step?',
+          options: ['Keep the number on the board, because removing it looks like giving up', 'Propose that the crew comes up with a weekly action regardless', 'Propose dropping the number, with the reason, and changing the work', 'Give the number another colour, so that it hurts less'],
+          answer: 'Propose dropping the number, with the reason, and changing the work',
           why: 'Made-up actions cost time and teach that acting pays. What the crew cannot reach belongs with those who can change it.',
         },
       ],
       practice: [
         {
-          q: 'Kees says: “That chart again. There’s nothing we can do about it.” What do you say?',
+          q: 'You show a crew the chart of late orders. Kees says: “That chart again. There’s nothing we can do about it.” What do you say?',
           options: ['“If you want to, you can surely change something about it.”', '“I hear that a lot, but we will just carry on discussing it anyway.”', '“Okay, then you need not sit in on these numbers from now on.”', '“What keeps it out of your reach? Show me one of the late orders.”'],
           answer: '“What keeps it out of your reach? Show me one of the late orders.”',
           why: 'Say it is a matter of wanting and he drops out. Talking on or sending him away teaches him that his point does not matter.',
@@ -489,18 +489,18 @@ export default {
           why: 'Going along or softening it keeps the names on the list. He can wave off “people will get upset”. Naming HR and asking about the aim keeps the talk open.',
         },
         {
-          q: 'Which reasons can explain why feedback changes nothing? Choose all that apply.',
+          q: 'A crew sees its numbers every week but does not work any differently. Which reasons can explain that? Choose all that apply.',
           kind: 'all',
           options: ['The cause is out of the crew’s reach', 'There is no reward for the crew yet', 'The numbers arrive weeks after the work', 'Nobody knows what to do differently', 'The crew’s chart on the wall is too small'],
           answers: ['The cause is out of the crew’s reach', 'The numbers arrive weeks after the work', 'Nobody knows what to do differently'],
           why: 'A reward or a bigger sheet does not change what someone can do, knows or still remembers. The other three do.',
         },
         {
-          q: 'Match each reason to the step that fits it.',
+          q: 'A crew sees its number but nothing changes. Match each reason to what you then do.',
           kind: 'match',
           pairs: [
-            ['They cannot reach it', 'Discuss it with whoever does control it'],
-            ['It comes too late', 'Discuss it closer to the work'],
+            ['They cannot change it', 'Discuss it with whoever does control it'],
+            ['The number comes too late', 'Discuss it closer to the work'],
             ['They don’t know what to do', 'Look for an approach together on the floor'],
             ['It feels like a league table', 'Compare with their own past'],
           ],
@@ -614,7 +614,7 @@ export default {
       said: 'What you hear in projects: “My door is always open. Nobody ever comes in with problems, so things must be going fine.”',
       recall: [
         {
-          q: 'In 30 minutes of a plant manager’s review you tally 42 statements and 6 questions from him. What share of his contributions were questions, in %?',
+          q: 'You coach a plant manager and tally 30 minutes of his review: 42 statements and 6 questions from him. Together that is all he said. What share were questions, in %?',
           number: 12.5,
           tolerance: 0.5,
           unit: '%',
@@ -628,7 +628,7 @@ export default {
           why: 'Naming your own mistake takes courage, and you only do it if it is not held against you. A good mood or quick agreement may mean that nobody dares to say anything difficult. Forgiving a mistake is kind, but if you move on at once, you learn nothing from it. Safe is not the same as easy.',
         },
         {
-          q: 'A plant manager cut off a team leader three times. After that nobody said anything, while he wants people to report problems. An hour later you talk to him in private. How do you begin?',
+          q: 'Three times a plant manager did not let team lead Jan finish his sentence. After that nobody said anything, although he wants people to report problems. An hour later you speak to him privately. How do you begin?',
           options: ['“You cut Jan off three times. After that it went quiet.”', '“Your meeting did not feel safe for people today.”', '“A few team leaders think you are a poor listener.”', '“Next time, let your people finish what they are saying.”'],
           answer: '“You cut Jan off three times. After that it went quiet.”',
           why: 'This is what you saw and what happened next, and there is no arguing about that. Then ask what he wanted to achieve with the meeting. A tip can come after that: if it comes first, he does not know why. With a judgement, or what others think, he starts to defend himself.',
@@ -642,37 +642,37 @@ export default {
       ],
       practice: [
         {
-          q: 'After the review the plant manager asks: “Good meeting, right?” You counted many statements and few questions. What do you say first?',
+          q: 'You coach a plant manager. In his review you counted many statements and few questions from him. Afterwards he asks: “Good meeting, right?” What do you say first?',
           options: ['“Oh yes, a fine meeting, a lot got covered in half an hour.”', '“How did you see it? After that I’d like to say what I noticed.”', '“To be honest, no, you did nearly the talking for the whole room.”', '“I’ll leave that open, your people are a better judge of it.”'],
           answer: '“How did you see it? After that I’d like to say what I noticed.”',
           why: 'With a yes he thinks it should stay this way. A bare no puts him on the defensive, and dodging makes you useless as a coach.',
         },
         {
-          q: 'He says: “I saw a tight meeting.” You saw that after his question about the shift nobody added anything. What do you say?',
+          q: 'After his review the plant manager you coach says: “I saw a tight meeting.” You saw that after he asked who was on shift, nobody added anything. What do you say?',
           options: ['“After you asked who was on shift, nothing new came up. What did you want to happen?”', '“Tight it was, though for my part it could be a bit more cosy.”', '“I think your people are a bit afraid of you, I saw it on their faces the whole meeting.”', '“Leave it then, if it went well for you, then that is fine too.”'],
           answer: '“After you asked who was on shift, nothing new came up. What did you want to happen?”',
           why: '“More cosy” does not say what to do, and “afraid” is a verdict he will fight. Backing off leaves everything as it was.',
         },
         {
-          q: 'The plant manager says: “Just give me five things to improve, I can take it.” What do you say?',
-          options: ['“Great, then I’ll mail you my list of five points this evening.”', '“Let’s do three, so you can still manage them in the meeting and miss nothing.”', '“One is enough: your first question at red. Shall we try that for two weeks?”', '“Ask your department heads, they know better what is needed.”'],
-          answer: '“One is enough: your first question at red. Shall we try that for two weeks?”',
+          q: 'You coach a plant manager on how he runs his review. He says: “Just give me five things to improve, I can take it.” What do you say?',
+          options: ['“Great, then I’ll mail you my list of five points this evening.”', '“Let’s do three, so you can still manage them in the meeting and miss nothing.”', '“One is enough: your first question at a red number. Shall we try that for two weeks?”', '“Ask your department heads, they know better what is needed.”'],
+          answer: '“One is enough: your first question at a red number. Shall we try that for two weeks?”',
           why: 'A list of five or three points disappears in the rush. Sending him to his people puts them in an awkward spot.',
         },
         {
-          q: 'Put the steps of coaching in the right order.',
+          q: 'You are going to coach a plant manager on how he runs his review. Put the steps in the right order.',
           kind: 'order',
-          items: ['Watch a whole review and tally', 'Ask how he saw it himself', 'Say what he did and what happened next', 'Agree one behaviour to try', 'Look back together after two weeks'],
+          items: ['Sit in on a whole review and tally what he does', 'Ask him afterwards how he saw it', 'Set beside his view what he did and what happened next', 'From that talk, agree one behaviour to try', 'Look back together at that behaviour after two weeks'],
           why: 'Without watching you have nothing to say. His view comes before yours, and you can only look back once something has been tried.',
         },
         {
-          q: 'Match what you saw in his review to the sentence you give him back afterwards.',
+          q: 'You sat in on a plant manager’s review. Match what you saw him do to the sentence you give him back afterwards.',
           kind: 'match',
           pairs: [
             ['He asks a department head to say more', '“You asked Peter for more, and then more came.”'],
             ['His first question is who was on shift', '“After your question about the shift, it went quiet.”'],
             ['He does most of the talking himself', '“I counted far more statements than questions.”'],
-            ['He brings up someone’s job', '“After that word, the team leader said no more.”'],
+            ['He tells a team lead: “We need to talk about your position.”', '“After that sentence, the team lead said no more.”'],
           ],
           why: 'Each sentence names something he did and what happened next. He can work with that, with the good moment too.',
         },
