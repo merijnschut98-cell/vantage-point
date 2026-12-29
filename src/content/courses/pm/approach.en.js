@@ -67,6 +67,7 @@ export default {
         },
         {
           id: 'gates',
+          model: { id: 'pm.approach.route.gates', after: 0 },
           title: 'Who decides at the hand-over',
           teach: [
             'At the end of each phase someone decides whether the project continues. That is the governance layer: who decides when. In Lean Six Sigma such a decision point is called a tollgate review; in stage-gate, a method with fixed gates, it is a gate; in PRINCE2, a widely used project method, a stage boundary. In this app it is the steering group: the managers who steer the project.\n\nPRINCE2 divides a project into management stages. They follow the DMAIC phases or group them, often Measure and Analyse together.',
@@ -497,6 +498,7 @@ export default {
         },
         {
           id: 'minimum',
+          model: { id: 'pm.approach.tailor.minimum', after: 0 },
           title: 'The four things that stay',
           teach: [
             'Some things you never drop, however small the project. That is the minimum governance: a named decision-maker, a written goal, a fixed rhythm of meetings and a closing. Together they cost a few hours. Everything above that is a choice you justify per project, not a tick box. A client may also have a PMO (project management office), the department that supports and checks projects. It may ask for more, and then you weigh the extra against the size of the project.',
@@ -711,6 +713,7 @@ export default {
         },
         {
           id: 'change',
+          model: { id: 'pm.approach.clientroute.change', after: 0 },
           title: 'The change alongside',
           teach: [
             'Many clients work alongside the project phases with an approach to the human side of change (change management). Prosci, a well-known approach for it, has three phases: prepare the approach, manage the change and sustain the outcomes. See that as the counterpart of your project phases, not a replacement. You only need to know here that many clients have this alongside.',
@@ -1198,6 +1201,7 @@ export default {
         },
         {
           id: 'size',
+          model: { id: 'pm.approach.dmaic.size', after: 0 },
           title: 'Which improvement route fits',
           teach: [
             'Which improvement route fits which size? As a rule of thumb: an A3 (an improvement report on one sheet) for one owner who tackles one problem in a few weeks. A kaizen event for one area in a few days, often three to five, with the people who do the work. DMAIC for an improvement project with a fixed structure over several months, with or without Six Sigma statistics.',
@@ -1358,6 +1362,7 @@ export default {
       parts: [
         {
           id: 'five',
+          model: { id: 'pm.approach.choose.five', after: 1 },
           title: 'Five questions first',
           teach: [
             'A grid operator wants an app for planning fitters. The users do not know exactly what they need, the team is fixed and the contract is a framework agreement without a fixed scope. Which approach fits? Five questions decide that, the selection criteria. How clear is the solution? How clear are the requirements? Is there data about the problem? Is the team fixed or borrowed, so partly available? What does the contract fix, such as scope and price?',
@@ -1398,6 +1403,7 @@ export default {
         },
         {
           id: 'hybrid',
+          model: { id: 'pm.approach.choose.hybrid', after: 0 },
           title: 'Hybrid, not a compromise',
           teach: [
             'Often the answer is a hybrid form. Say a manufacturer builds hardware with fixed deliveries from suppliers, but the software around it is not yet thought out. For the hardware you plan up front, for the software you work in short rounds. Another example is a DMAIC project with a kaizen event in the Improve phase.\n\nHybrid is not a half-hearted compromise. You give each part the approach that fits that part, and you make clear where the boundary runs.',
@@ -1618,6 +1624,7 @@ export default {
         },
         {
           id: 'theatre',
+          model: { id: 'pm.approach.translate.theatre', after: 1 },
           title: 'Spotting method theatre',
           teach: [
             'Watch for method theatre: templates are filled in, gates are passed, but no decisions are made. Signs: the status report never changes, every gate is approved without discussion, nobody reads the risk list, and the real decisions are made outside the meeting.',
@@ -2049,6 +2056,7 @@ export default {
       parts: [
         {
           id: 'buckets',
+          model: { id: 'pm.approach.board.buckets', after: 0 },
           title: 'Buckets follow the work',
           teach: [
             'Say your team of five has 24 tasks and you make a column per colleague. If someone is away for two weeks, their work sits in a column nobody looks at. Better is a board in the style of Planner with cards in buckets, the columns. A card is one piece of work. A bucket follows the work, not the people: Prepare, Execute, Waiting for client.\n\nA bucket such as Waiting for client shows where the project is stuck.',
@@ -2300,6 +2308,7 @@ export default {
         },
         {
           id: 'grid',
+          model: { id: 'pm.approach.toolchoice.grid', after: 0 },
           title: 'A selection grid',
           teach: [
             'A selection grid makes the choice explainable: rows with your requirements, such as dependencies, external guests, data rules and team size; columns with two or three options. Fill in what fits and what does not.\n\nIt is not about a total score but about which requirement decides the choice. That lets you show a sponsor or the client’s IT why you choose as you do.',
@@ -2934,6 +2943,7 @@ export default {
         },
         {
           id: 'items',
+          model: { id: 'pm.approach.guest.items', after: 0 },
           title: 'Kinds of work items',
           teach: [
             'A backlog board contains work items of different kinds: an epic is a large piece of work, a feature part of that, a story a small need of a user and a bug a defect. Say “Faster work preparation” is the epic, with features and stories hanging under it.\n\nEach item has a work item state, such as To do, In progress, Blocked and Done; the names differ per team.',
@@ -2962,6 +2972,7 @@ export default {
         },
         {
           id: 'hours',
+          model: { id: 'pm.approach.guest.hours', after: 0 },
           title: 'Booked hours against progress',
           teach: [
             'From the ERP you take the booked hours: what people have written down on your project. Put them next to the planned hours and next to how much work is done. If 78% of the hours are booked at 40% done, the budget runs ahead of progress.\n\nNote: booked hours sometimes lag, because people fill them in later, or sit on the wrong code.',
@@ -3144,6 +3155,7 @@ export default {
       parts: [
         {
           id: 'home',
+          model: { id: 'pm.approach.recordof.home', after: 0 },
           title: 'One home for every fact',
           teach: [
             'Your board says 18 of 20 tasks are done, the client’s system counts differently. Distinguish your working tool from the system of record. The board is for the team’s daily work; the client’s system keeps the official figures, such as hours, costs and portfolio status.\n\nOne rule: a fact has one home. The other system shows it, receives it through a link or export, or is updated according to an agreement.',
@@ -3158,6 +3170,7 @@ export default {
         },
         {
           id: 'double',
+          model: { id: 'pm.approach.recordof.double', after: 1 },
           title: 'Preventing double entry',
           teach: [
             'Prevent double entry: typing the same figure twice. It costs hours and gives differences. Establish which system is the source, who feeds it and what the cut-off is: the date on which the figures for reporting are fixed. The PMO is the project management office, the client department that tracks all projects.\n\nAlways update the PMO tool before that moment, not after, otherwise your project is wrong for a month.',

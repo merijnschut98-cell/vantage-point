@@ -67,6 +67,7 @@ export default {
         },
         {
           id: 'gates',
+          model: { id: 'pm.approach.route.gates', after: 0 },
           title: 'Wie beslist bij de overgang',
           teach: [
             'Aan het eind van elke fase besluit iemand of het project doorgaat. Dat is de governance-laag (governance layer): wie besluit wanneer. Zo’n besluitmoment heet in Lean Six Sigma een fasepoort (tollgate review), bij stage-gate, een methode met vaste poorten, een gate en bij PRINCE2, een veelgebruikte projectmethode, een fasegrens (stage boundary). In deze app is dat de stuurgroep: de managers die het project sturen.\n\nPRINCE2 deelt een project in beheersfasen. Die volgen de DMAIC-fasen of groeperen ze, vaak Measure en Analyse samen.',
@@ -501,6 +502,7 @@ export default {
         },
         {
           id: 'minimum',
+          model: { id: 'pm.approach.tailor.minimum', after: 0 },
           title: 'De vier dingen die blijven',
           teach: [
             'Sommige dingen laat je nooit vallen, hoe klein het project ook is. Dat is de minimale governance (minimum governance): een benoemde beslisser, een opgeschreven doel, een vast ritme van overleg en een afsluiting. Samen kosten ze een paar uur. Alles daarboven is een keuze die je per project onderbouwt, niet een vinkje. Een klant kan ook een PMO (project management office) hebben, de afdeling die projecten ondersteunt en controleert. Die kan om meer vragen, en dan weeg je het extra af tegen de omvang van het project.',
@@ -715,6 +717,7 @@ export default {
         },
         {
           id: 'change',
+          model: { id: 'pm.approach.clientroute.change', after: 0 },
           title: 'De verandering ernaast',
           teach: [
             'Veel klanten werken naast de projectfasen met een aanpak voor de menselijke kant van de verandering (change management). Prosci, een bekende aanpak daarvoor, kent drie fasen: de aanpak voorbereiden, de verandering managen en de uitkomsten borgen. Zie dat als de tegenhanger van jouw projectfasen, niet als vervanging. Je hoeft hier alleen te weten dat veel klanten dit ernaast hebben.',
@@ -1202,6 +1205,7 @@ export default {
         },
         {
           id: 'size',
+          model: { id: 'pm.approach.dmaic.size', after: 0 },
           title: 'Welke verbeterweg past',
           teach: [
             'Welke verbeterweg past bij welke maat? Als vuistregel: een A3 (een verbeterrapport op één blad) voor één eigenaar die in een paar weken één probleem aanpakt. Een kaizenevent voor één gebied in een paar dagen, vaak drie tot vijf, met de mensen die het werk doen. DMAIC voor een verbeterproject met een vaste structuur over enkele maanden, met of zonder Six Sigma-statistiek.',
@@ -1353,6 +1357,7 @@ export default {
       parts: [
         {
           id: 'five',
+          model: { id: 'pm.approach.choose.five', after: 1 },
           title: 'Vijf vragen vooraf',
           teach: [
             'Een netbeheerder wil een app voor de planning van monteurs. De gebruikers weten niet precies wat ze nodig hebben, het team is vast en het contract is een raamovereenkomst zonder vaste scope. Welke aanpak past? Dat bepalen vijf vragen, de keuzecriteria (selection criteria). Hoe duidelijk is de oplossing? Hoe duidelijk zijn de eisen? Bestaat er data over het probleem? Is het team vast of geleend, dus deels beschikbaar? Wat legt het contract vast, zoals scope en prijs?',
@@ -1393,6 +1398,7 @@ export default {
         },
         {
           id: 'hybrid',
+          model: { id: 'pm.approach.choose.hybrid', after: 0 },
           title: 'Hybride, geen compromis',
           teach: [
             'Vaak is het antwoord een hybride vorm (hybrid form). Stel: een fabrikant bouwt hardware met vaste leveringen van leveranciers, maar de software eromheen is nog niet uitgedacht. Voor de hardware plan je vooraf, voor de software werk je in korte rondes. Een ander voorbeeld is een DMAIC-project met een kaizenevent in de fase Verbeteren.\n\nHybride is geen halfslachtig compromis. Je geeft elk deel de aanpak die bij dat deel past, en je maakt duidelijk waar de grens loopt.',
@@ -1613,6 +1619,7 @@ export default {
         },
         {
           id: 'theatre',
+          model: { id: 'pm.approach.translate.theatre', after: 1 },
           title: 'Methodetheater ontmaskeren',
           teach: [
             'Let op methodetheater (method theatre): sjablonen zijn ingevuld, gates zijn gehaald, maar er worden geen besluiten genomen. Signalen: het statusrapport verandert nooit, elke gate wordt zonder discussie goedgekeurd, niemand leest de risicolijst, en de echte besluiten vallen buiten de vergadering.',
@@ -2041,6 +2048,7 @@ export default {
       parts: [
         {
           id: 'buckets',
+          model: { id: 'pm.approach.board.buckets', after: 0 },
           title: 'Buckets volgen het werk',
           teach: [
             'Stel: je team van vijf heeft 24 taken en je maakt een kolom per collega. Is er dan iemand twee weken weg, dan staat zijn werk in een kolom waar niemand naar kijkt. Beter is een bord in de stijl van Planner met kaarten (cards) in buckets, de kolommen. Een kaart is één stuk werk. Een bucket volgt het werk, niet de mensen: Voorbereiden, Uitvoeren, Wachten op klant.\n\nEen bucket als Wachten op klant laat zien waar het project vastzit.',
@@ -2287,6 +2295,7 @@ export default {
         },
         {
           id: 'grid',
+          model: { id: 'pm.approach.toolchoice.grid', after: 0 },
           title: 'Een keuzematrix',
           teach: [
             'Een keuzematrix (selection grid) maakt de keuze uitlegbaar: rijen met je eisen, zoals afhankelijkheden, externe gasten, dataregels en teamgrootte; kolommen met twee of drie opties. Vul in wat past en wat niet.\n\nHet gaat niet om een totaalscore maar om de vraag welke eis de keuze beslist. Zo kun je een sponsor of de IT van de klant laten zien waarom je kiest zoals je kiest.',
@@ -2940,6 +2949,7 @@ export default {
         },
         {
           id: 'items',
+          model: { id: 'pm.approach.guest.items', after: 0 },
           title: 'Soorten werkitems',
           teach: [
             'Een backlogbord bevat werkitems (work items) van verschillende soorten: een epic is een groot stuk werk, een feature een deel daarvan, een story een kleine behoefte van een gebruiker en een bug een fout. Stel: “Snellere werkvoorbereiding” is de epic, daaronder hangen features en stories.\n\nElk item heeft een status van een werkitem (work item state), zoals To do, In progress, Blocked en Done; de namen verschillen per team.',
@@ -2968,6 +2978,7 @@ export default {
         },
         {
           id: 'hours',
+          model: { id: 'pm.approach.guest.hours', after: 0 },
           title: 'Geboekte uren naast voortgang',
           teach: [
             'Uit het ERP haal je de geboekte uren (booked hours): wat mensen op jouw project hebben geschreven. Zet ze naast de geplande uren en naast hoeveel werk klaar is. Als 78% van de uren is geboekt bij 40% klaar werk, loopt het budget voor op de voortgang.\n\nLet op: geboekte uren lopen soms achter, omdat mensen ze later invullen, of staan op de verkeerde code.',
@@ -3154,6 +3165,7 @@ export default {
       parts: [
         {
           id: 'home',
+          model: { id: 'pm.approach.recordof.home', after: 0 },
           title: 'Eén thuis voor elk feit',
           teach: [
             'Je bord zegt dat 18 van 20 taken klaar zijn, het systeem van de klant telt anders. Maak onderscheid tussen je werktool (working tool) en het systeem van vastlegging. Het bord is voor het dagelijkse werk van het team; het systeem van de klant bewaart de officiële cijfers, zoals uren, kosten en de portfoliostatus.\n\nEén regel: een feit heeft één thuis. Het andere systeem toont het, krijgt het via een koppeling of export, of wordt volgens een afspraak bijgewerkt.',
@@ -3168,6 +3180,7 @@ export default {
         },
         {
           id: 'double',
+          model: { id: 'pm.approach.recordof.double', after: 1 },
           title: 'Dubbele invoer voorkomen',
           teach: [
             'Voorkom dubbele invoer (double entry): hetzelfde getal twee keer typen. Het kost uren en geeft verschillen. Stel vast welk systeem de bron is, wie het voedt en wat het afsluitmoment (cut-off) is: de datum waarop de cijfers voor de rapportage vastliggen. Het PMO is het project management office, de afdeling van de klant die alle projecten volgt.\n\nWerk de PMO-tool altijd bij vóór dat moment, niet erna, anders staat je project een maand verkeerd.',
