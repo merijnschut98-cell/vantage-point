@@ -22,6 +22,7 @@ export default {
         {
           id: 'layers',
           title: 'Vraag en echte behoefte',
+          model: { id: 'pm.intake.ask.layers', after: 1 },
           teach: [
             'Een plantmanager (de baas van de hele fabriek) zegt: “We hebben een nieuwe planningstool nodig.” Dat klinkt als een probleem, maar het is een oplossing die hij al gekozen heeft. Klanten komen zelden met een probleem. Ze komen met een oplossing (“een dashboard”, een scherm vol cijfers) of een symptoom (“orders zijn te laat”).',
             'Haal daarom drie lagen uit elkaar. Het symptoom is wat ze zien: orders zijn te laat. Het probleem is de oorzaak eronder, waar een project echt iets aan kan doen. Het doel is wat er meetbaar anders moet zijn als het opgelost is.\n\nEen project op het symptoom lost niks op. Een project op zijn gekozen oplossing lost misschien het verkeerde op.',
@@ -258,6 +259,7 @@ export default {
         {
           id: 'shape',
           title: 'Een uur, vier stappen',
+          model: { id: 'pm.intake.firsttalk.shape', after: 0 },
           teach: [
             'Een eerste gesprek van een uur heeft vier stappen. Openen (5 minuten): waarom je er zit en waarmee je weg wilt. Verkennen (35): hun verhaal, het probleem, de mensen. Checken (10): samenvatten en vragen wat er mist. Afsluiten (10): de volgende stap met een datum.',
             'Vertel die opbouw aan het begin: “Ik wil vandaag vooral luisteren en eindigen met een concrete volgende stap. Is dat goed?” Dat geeft rust. De klant weet wat er komt en dat jij niets komt verkopen.',
@@ -275,6 +277,7 @@ export default {
         {
           id: 'morepies',
           title: 'Luisteren met MORE PIES',
+          model: { id: 'pm.intake.firsttalk.morepies', after: 1 },
           teach: [
             'MORE PIES is een luisterchecklist: een geheugensteun van acht letters. Mood: lees de sfeer. Open vragen: vragen waar je geen ja of nee op kunt zeggen, zoals “Hoe gaat een gewone maandag?”. Reflecteren: het gevoel benoemen dat je hoort, “Dat klinkt frustrerend.”',
             'Empathie: laat merken dat je het begrijpt. Parafraseren: de kern in je eigen woorden teruggeven, “Dus het grootste probleem is…”. Inquiry: doorvragen op één ding. Experience: deel kort je eigen ervaring, alleen voor vertrouwen. Silence: wacht drie tellen na een antwoord.',
@@ -330,6 +333,7 @@ export default {
         {
           id: 'leave',
           title: 'Waarmee je weggaat',
+          model: { id: 'pm.intake.firsttalk.leave', after: 1 },
           teach: [
             'Ga weg met vijf dingen: het probleem in hun woorden, drie namen van mensen om te spreken, welke data je mag zien, wat succes is voor de sponsor (de manager die betaalt en beslist), en een datum voor de volgende stap.',
             'Stuur binnen 24 uur een intakesamenvatting: één A4 met die vijf dingen. Wat je nog niet weet, zet je erin als open vraag, niet als aanname. Een scherpe slotvraag: “Wanneer zeg jij over een half jaar: dit was het waard?”',
@@ -501,6 +505,7 @@ export default {
         {
           id: 'strict',
           title: 'Zonder oorzaak, oplossing of schuldige',
+          model: { id: 'pm.intake.problemstatement.strict', after: 0 },
           teach: [
             'Waarom zo streng? Zodra er een oorzaak in de zin staat, gaat iedereen die oorzaak bewijzen en kijkt niemand meer naar andere. Zet je er een oplossing in, dan wordt het project “de tool invoeren” in plaats van “het plan halen”.',
             'Lean is de verbeteraanpak die uit het productiesysteem van Toyota komt. Daar staat de probleemstelling bovenaan het A3-rapport (A3 report): één blad waarop het probleem, de oorzaken en het plan staan. Eerst het probleem helder, dan pas de oorzaken.',
@@ -729,6 +734,7 @@ export default {
         {
           id: 'tree',
           title: 'Een vragenboom zonder overlap',
+          model: { id: 'pm.intake.issuetree.tree', after: 1 },
           teach: [
             'Een vragenboom (issue tree) breekt de hoofdvraag op in deelvragen. “Waarom haalt lijn 3 maar 58% OEE?” (het deel van de geplande tijd dat de machine op volle snelheid goede producten maakt) splitst in beschikbaarheid, snelheid en kwaliteit. Elk daarvan splitst weer, bijvoorbeeld beschikbaarheid in storingen, omstellen en wachten.',
             'De takken moeten MECE zijn (mutually exclusive, collectively exhaustive): geen overlap tussen takken, en samen dekken ze alles. Storingen en machineproblemen overlappen, dus dat is een slechte splitsing. Het begrip komt van Barbara Minto, een McKinsey-adviseur.',
@@ -766,6 +772,7 @@ export default {
         {
           id: 'request',
           title: 'Een datavraag die werkt',
+          model: { id: 'pm.intake.issuetree.request', after: 0 },
           teach: [
             'Per hypothese schrijf je een datavraag (data request): welke data, van wie, over welke periode, en wat de uitkomst zou zijn als je vermoeden niet klopt. “Stoplog lijn 3, 8 weken, van de teamleider; als wachten op materiaal onder 15% van de stilstand zit, laten we deze tak vallen.” Een stoplog is de lijst waarin staat wanneer en waarom een machine stilstond.',
             'Werk in het tempo van de klant. Een datavraag op dag één, met een naam en een datum erbij, scheelt een week: IT heeft vaak een paar dagen nodig om een export te maken. Laat de boom ook aan de proceseigenaar zien: “Mis ik een tak?” Mensen van de vloer zien vaak meteen wat ontbreekt.',
@@ -933,6 +940,7 @@ export default {
         {
           id: 'roles',
           title: 'Vier rollen in een project',
+          model: { id: 'pm.intake.stakeholders.roles', after: 1 },
           teach: [
             'Stel, een netbeheerder wil aansluitingen sneller maken. Wie telt mee? Een stakeholder is iedereen die invloed heeft op het project, of er last of baat van heeft. Vier rollen tellen het meest.',
             'Sponsor: eigenaar van budget en resultaat, en kan beslissen. Proceseigenaar: de manager die het proces runt en met de verandering moet leven. Gebruikers: de operators, planners of monteurs van wie het werk verandert. Blokkeerders: iedereen wiens belang, macht of tijd geraakt wordt, vaak IT, de OR (ondernemingsraad, works council) of een ploegleider met twintig dienstjaren. Eén persoon kan twee rollen hebben.',
@@ -1163,6 +1171,7 @@ export default {
         {
           id: 'twotracks',
           title: 'Quick wins en fundament',
+          model: { id: 'pm.intake.start.twotracks', after: 0 },
           teach: [
             'Begin met twee sporen tegelijk. Een quick win is een kleine, zichtbare verbetering die van de mensen zelf komt: een ontbrekend gereedschap, een printer die elke dienst vastloopt. Het fundament is het langzamere grondwerk: het dataverzamelplan voor de nulmeting (de nulmeting zelf meet je in de fase Measure), duidelijke rollen, een vast overlegritme.',
             'Alleen quick wins wordt een show: zonder nulmeting, het startgetal waar je later tegen vergelijkt, blijft er niets staan en kun je niet laten zien dat het werkte. Alleen fundament, en mensen zien zes weken niks en haken af. Grove verhouding: één of twee quick wins in elk van de eerste vier weken.',
@@ -1403,6 +1412,7 @@ export default {
         {
           id: 'wants',
           title: 'Wensen en aanbod',
+          model: { id: 'pm.intake.contracting.wants', after: 1 },
           teach: [
             'De kern is wensen en aanbod (wants and offers). Jij zegt wat je van de klant nodig hebt: “Twee operators vier uur per week, toegang tot de stopdata, en een uur per twee weken met jou.” En wat je biedt: “Een diagnose in vier weken, en elke vrijdag een update van een halve pagina.”',
             'Daarna vraag je de sponsor hetzelfde: “Wat wil jij van mij? Hoe wil je dat ik met je samenwerk?” Zo wordt het geen bestelling maar een afspraak. Maak je wensen concreet in uren van de klant: mensen keer uren per week keer weken, plus losse bijeenkomsten.',
@@ -1621,6 +1631,7 @@ export default {
         {
           id: 'core',
           title: 'Een sponsor is niet genoeg',
+          model: { id: 'pm.intake.coalition.core', after: 1 },
           teach: [
             'Een sponsor alleen is te weinig voor een verandering die meerdere afdelingen raakt. John Kotter (Leading Change, 1996) maakt het vormen van een coalitie (guiding coalition) de tweede van zijn acht stappen: een kleine groep met genoeg positie, kennis en geloofwaardigheid om de verandering te dragen.',
             'In een fabriek is dat bijvoorbeeld de plantmanager, de manager TD (technische dienst), een gerespecteerde ploegleider en iemand van planning. Samen dekken ze macht, vakkennis en de vloer.',
@@ -1638,6 +1649,7 @@ export default {
         {
           id: 'informal',
           title: 'Het informele netwerk',
+          model: { id: 'pm.intake.coalition.informal', after: 1 },
           teach: [
             'Kijk verder dan het organogram. Er is ook een informeel netwerk (informal network): wie bij wie om raad gaat, wie elkaar vertrouwt en wiens mening de ploeg volgt. Vraag op de vloer: “Bij wie ga je langs als iets echt niet werkt?” Dezelfde twee of drie namen komen steeds terug.',
             'Die mensen haal je er vroeg bij. Een operator met twintig dienstjaren die meedenkt, overtuigt zijn collega’s sneller dan elke presentatie van de directie.',
@@ -1844,6 +1856,7 @@ export default {
         {
           id: 'goal',
           title: 'Het doel in één zin',
+          model: { id: 'pm.intake.done.goal', after: 0 },
           teach: [
             'Stel, je wilt later weten of het project geslaagd is. Dan moet je het doel kunnen narekenen. Schrijf een doel in één zin: van X naar Y voor wanneer, gemeten hoe. “Ongeplande stilstand op lijn 3 terugbrengen van 14 naar 8 uur per week voor 1 april, gemeten in het stoplog van het MES.” (MES: manufacturing execution system, de software op de vloer die elke stilstand vastlegt.)',
             'Krijg je die zin niet op papier, dan heb je nog geen project maar een wens. Schrijf hem samen met de klant, in hun woorden, en lees hem hardop terug.',
@@ -1878,6 +1891,7 @@ export default {
         {
           id: 'scope',
           title: 'Wat erbinnen en erbuiten valt',
+          model: { id: 'pm.intake.done.scope', after: 1 },
           teach: [
             'Scope is wat het project omvat. Schrijf op wat erbinnen en wat buiten scope valt. Buiten is belangrijker: “Alleen lijn 3, niet lijn 1 en 2. Proces en planning, geen nieuw ERP-systeem (de bedrijfsbrede software voor orders, voorraad en financiën). Niet aan de ploegendiensten komen.”',
             'Zet erbij wat mensen waarschijnlijk gaan inbrengen. Komt het later op tafel, dan wijs je naar de lijst in plaats van de discussie opnieuw te voeren.',
@@ -1912,6 +1926,7 @@ export default {
         {
           id: 'accept',
           title: 'Afspreken wanneer het af is',
+          model: { id: 'pm.intake.done.accept', after: 0 },
           teach: [
             'Acceptatiecriteria: wie tekent af, op basis van welk bewijs, en wanneer. “De plantmanager accepteert als het gemiddelde over vier weken achter elkaar 8 uur of minder is.” Vier weken beschermt tegen één toevallig goede week. Spreek dit aan het begin af: aan het eind herinnert iedereen zich de belofte anders.',
             'Over stretch targets (een extra ambitieus doel) verschillen experts: een ambitieus getal motiveert sommige teams, maar een target waar niemand in gelooft, wordt stilletjes genegeerd. De projectopdracht, het document dat het project officieel start, is het product van Define; een fasepoort (tollgate) is het moment waarop de sponsor die goedkeurt.',
@@ -2081,6 +2096,7 @@ export default {
         {
           id: 'layout',
           title: 'De indeling en de kosten',
+          model: { id: 'pm.intake.charter.layout', after: 1 },
           teach: [
             'Een goede indeling: aanleiding (waarom nu), doel (van X naar Y voor wanneer), scope (erin en eruit), deliverables (wat je oplevert, bijvoorbeeld een nulmeting, een nieuwe werkwijze, een training), mijlpalen, rollen, en aannames en risico’s.',
             'Een mijlpaal is een moment in de planning waarop iets af moet zijn: “week 2: nulmeting klaar”, “week 6: pilot op lijn 3 gestart”. Mijlpalen maken voortgang zichtbaar zonder dat je elke taak hoeft te plannen. Planning voor Measure: procesmap, dataplan, nulmeting, elk met datum en eigenaar. Reken ook de kosten uit: weken keer dagen per week keer het dagtarief.',
@@ -2092,12 +2108,6 @@ export default {
           simpler: [
             'Denk aan een uitnodiging voor een feest: waar, wanneer, wie komt, wat neem je mee. Staat een van die vragen er niet op, dan krijg je een stroom berichten. Zo beantwoordt elk onderdeel van de projectopdracht een vraag.',
             'Denk aan een treinreis met drie overstappen. Je plant niet elke stap tot op de minuut, maar je weet: om tien uur in Utrecht, om elf in Zwolle. Haal je een mijlpaal, dan weet je dat je op koers ligt.',
-          ],
-          pictures: [
-            {
-              id: 'pm.intake.charter.layout',
-              alt: 'Tabel met de onderdelen van de projectopdracht ingevuld met het voorbeeld van de kantbanken: aanleiding, doel, scope, deliverables, mijlpalen en aannames.',
-            },
           ],
           example: {
             kind: 'worked',
@@ -2583,6 +2593,7 @@ export default {
         {
           id: 'change',
           title: 'Het wijzigingsverzoek',
+          model: { id: 'pm.intake.phasing.change', after: 1 },
           teach: [
             'Een wijzigingsverzoek (change request) is een vastgelegd verzoek om scope, tijd of budget te veranderen. Iemand vraagt “ook lijn 2 erbij?”: je schrijft op wat het is, wat het kost aan tijd en geld, wat het oplevert, en wat het met de rest doet.',
             'De sponsor beslist. Zo wordt scope creep (de scope die ongemerkt groeit, verzoekje voor verzoekje) zichtbaar en een keuze. Klein en snel kan: een halve pagina, besproken in de wekelijkse check.',
@@ -3031,6 +3042,7 @@ export default {
         {
           id: 'scq',
           title: 'De opening in drie zinnen',
+          model: { id: 'pm.intake.proposal.scq', after: 0 },
           teach: [
             'Een goed voorstel begint niet met jezelf maar met het probleem van de klant. Daarvoor gebruik je SCQ: situatie, complicatie, vraag (situation, complication, question); daarna volgt jouw antwoord. Barbara Minto beschrijft die opbouw in The Pyramid Principle. Situatie: “Jullie leveren 92% van de orders op tijd.” Complicatie: “Klanten eisen 98%, en twee grote klanten dreigen te vertrekken.” Vraag: “Hoe halen jullie binnen een jaar 98%?”',
             'Gebruik de woorden die de klant in de intake gebruikte. Dan herkent hij zijn eigen verhaal en weet hij dat je geluisterd hebt.',
@@ -3286,6 +3298,7 @@ export default {
         {
           id: 'pushback',
           title: 'Tegengas in drie stappen',
+          model: { id: 'pm.intake.no.pushback', after: 0 },
           teach: [
             'Zo geef je tegengas: begin bij hun doel, benoem het risico, bied dan een optie. “Jullie willen voor de zomer kortere doorlooptijden. Zonder iemand van planning erbij verwacht ik dat we een rapport opleveren, geen kortere doorlooptijden. Dat is jullie geld niet waard. Wat ik wel voorstel is…”',
             'Zeg nooit “dat kan niet” zonder alternatief. Of een junior ooit alleen mag weigeren, daarover verschillen experts; de meeste bureaus willen er een partner (de hoogste adviseur van het bureau) of manager bij.',
@@ -3452,6 +3465,7 @@ export default {
         {
           id: 'sens',
           title: 'Wat als het tegenvalt',
+          model: { id: 'pm.intake.sensitivity.sens', after: 1 },
           teach: [
             'Stel, een businesscase zegt: baten €20.000 per jaar, terugverdientijd precies 3 jaar, de grens van het bedrijf. Wat als de baten tegenvallen? Een gevoeligheidsanalyse (sensitivity analysis) laat zien hoe de uitkomst verandert als een aanname anders uitvalt. Wat als de baten 25% lager zijn? Wat als het project twee maanden later start?',
             'Kies de twee of drie aannames waar het meest van afhangt en reken ze door. Vaak blijkt één aanname bepalend, bijvoorbeeld of de extra capaciteit verkocht kan worden. Daar hoort je diagnose zich op te richten. In DMAIC reken je hem bij de fasepoort van Analyse opnieuw door, nu de oorzaak bekend is.',
