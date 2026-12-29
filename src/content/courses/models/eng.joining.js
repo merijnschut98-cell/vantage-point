@@ -76,7 +76,7 @@ export default {
       P('Bevestigen', 'Confirming', 'Om de zes maanden bevestigd door werkgever of examinator, mits de lasser binnen het bereik blijft lassen.', 'Confirmed every six months by employer or examiner, as long as the welder stays within range.'),
       P('Verlengen', 'Renewal', 'Na twee of drie jaar volgt verlengen. Niet gelast langer dan zes maanden: het certificaat vervalt.', 'Renewal after two or three years. No welding for over six months: the certificate lapses.'),
     ],
-    work: L('Een lasser komt terug na een lang project elders. Vraag wanneer hij voor het laatst in dit proces laste, vóór hij aan de naad begint.', 'A welder returns after a long project elsewhere. Ask when they last welded this process before they start the seam.'),
+    work: L('Een planner zet een lasser op een nieuwe klus. Vraag of zijn certificaat dit proces, deze positie en deze dikte dekt.', 'A planner puts a welder on a new job. Ask whether their certificate covers this process, position and thickness.'),
   },
 
   'eng.joining.inspection.inside': {
@@ -87,7 +87,7 @@ export default {
     draw: { surface: L('VT, PT', 'VT, PT'), near: L('MT', 'MT'), inside: L('UT, RT', 'UT, RT') },
     parts: [
       P('Oppervlak', 'Surface', 'Kijken (VT) en penetrant (PT) vinden alleen wat open is aan de buitenkant.', 'Looking (VT) and penetrant (PT) find only what is open on the outside.'),
-      P('Net eronder', 'Just below', 'Magnetisch onderzoek (MT) werkt op magnetisch staal en vindt scheuren net onder het oppervlak.', 'Magnetic testing (MT) works on magnetic steel and finds cracks just below the surface.'),
+      P('Net eronder', 'Just below', 'Magnetisch onderzoek (MT) werkt op magnetisch staal en vindt scheuren aan en net onder het oppervlak.', 'Magnetic testing (MT) works on magnetic steel and finds cracks at and just below the surface.'),
       P('Binnenin', 'Inside', 'Ultrasoon (UT) en röntgen (RT) kijken in de las: UT voor platte fouten, RT voor ronde.', 'Ultrasonic (UT) and radiography (RT) look inside: UT for flat flaws, RT for round ones.'),
     ],
     work: L('Een collega meldt “las gekeurd, visueel goed”. Vraag welke fout je vreest en of die aan het oppervlak of binnenin zit.', 'A colleague reports “weld passed, looks good”. Ask which flaw you fear, and whether it sits at the surface or inside.'),
@@ -140,11 +140,11 @@ export default {
     name: L('De spanningsdoorsnede', 'The stress area'),
     own: true,
     alt: L('Twee cirkels op schaal: de volle bout van 10 mm en het kleinere deel dat in de schroefdraad de last draagt.', 'Two circles to scale: the full 10 mm bolt and the smaller part that carries the load in the thread.'),
-    draw: { full: 78.5, thread: 58, fullName: L('volle bout: 79 mm²', 'full bolt: 79 mm²'), threadName: L('in de draad: 58 mm²', 'in the thread: 58 mm²'), yield: L('M10 8.8 vloeit bij zo’n 37 kN', 'M10 8.8 yields at about 37 kN') },
+    draw: { full: 78.5, thread: 58, fullName: L('volle bout: 79 mm²', 'full bolt: 79 mm²'), threadName: L('draad: 58 mm²', 'thread: 58 mm²'), yield: L('M10 8.8 vloeit bij zo’n 37 kN', 'M10 8.8 yields at about 37 kN') },
     parts: [
       P('De steel', 'The shank', 'Volle bout: 79 mm², gemeten over de ronde steel van 10 mm.', 'Full bolt: 79 mm², measured over the round 10 mm shank.'),
       P('De schroefdraad', 'The thread', 'In de draad: 58 mm². Daar zit minder materiaal; het getal komt uit een tabel.', 'In the thread: 58 mm². There is less material; the figure comes from a table.'),
-      P('Gevolg', 'Result', 'Daarom breekt een bout in de draad, en een M10 8.8 vloeit bij zo’n 37 kN.', 'That is why a bolt breaks in the thread, and an M10 8.8 yields at about 37 kN.'),
+      P('Sterkte', 'Strength', 'Draadmaat en klasse samen bepalen de last: een M10 8.8 vloeit bij zo’n 37 kN.', 'Thread size and class together set the load: an M10 8.8 yields at about 37 kN.'),
     ],
     work: L('Iemand rekent een bout op zijn volle doorsnede. Vraag of hij de spanningsdoorsnede uit de tabel heeft genomen.', 'Someone sizes a bolt on its full area. Ask whether they took the stress area from the table.'),
   },

@@ -64,4 +64,5 @@ test('refusals: data that would draw something false', () => {
   refused('certline', { confirms: 9 }, /confirms/);
   refused('profile', { fine: 1 }, /fine/);
   refused('repeats', { values: [0, 1] }, /at least 8/);
+  refused('repeats', { values: [0, 1, 2, 9, 0, 1, 2, 1] }, /within 3/);
 });

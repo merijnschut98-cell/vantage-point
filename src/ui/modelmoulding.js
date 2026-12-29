@@ -14,8 +14,8 @@ export function presspace(m, L) {
   const unit = (top, gap) => {
     const bars = [top + 12, top + 112];
     for (const y of bars) out.push(line(20, y, 280, y, 'mc-bone'));
-    out.push(rect(24, top + 2, 20, 120, 'mc-cell', 3), rect(44, top + 24, 36, 76, 'mc-node', 3));
-    out.push(rect(80 + gap, top + 24, 36, 76, 'mc-node', 3), rect(116 + gap, top + 2, 20, 120, 'mc-cell', 3));
+    out.push(rect(24, top + 2, 20, 120, 'mc-cell', 3), rect(44, top + 24, 36, 76, 'mc-frame', 3));
+    out.push(rect(80 + gap, top + 24, 36, 76, 'mc-frame', 3), rect(116 + gap, top + 2, 20, 120, 'mc-cell', 3));
   };
   unit(20, 0);
   out.push(...across(44, 116, 14), ...text(124, 14, L(m.height), { width: 170, anchor: 'start', cls: 'mc-b' }));
@@ -34,7 +34,7 @@ export function turntable(m, L) {
   const handle = (x, soft) => {
     out.push(rect(x - 16, 112, 32, 96, 'mc-gap', 14));
     out.push(rect(x - 8, 120, 16, 80, 'mc-cell-on', 8));
-    if (soft) out.push(rect(x - 14, 154, 28, 46, 'mc-dash', 10));
+    if (soft) out.push(rect(x - 16, 152, 32, 56, 'mc-zone', 12), rect(x - 16, 152, 32, 56, 'mc-dash', 12));
   };
   handle(92, false);
   handle(208, true);

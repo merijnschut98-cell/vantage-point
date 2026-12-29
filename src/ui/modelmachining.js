@@ -38,21 +38,21 @@ export function profile(m, L) {
 
 // The same piece measured again and again: fine steps on the display, wide spread between readings.
 export function repeats(m, L) {
-  need(m.values.length >= 8 && m.values.every((v) => Math.abs(v) <= 3), 'values: at least 8, within 3 steps either side');
+  need(m.values.length >= 8 && m.values.every((v) => Number.isInteger(v) && Math.abs(v) <= 3), 'values: at least 8 whole steps, within 3 either side');
   const X = (v) => 150 + v * 40;
   const out = [...text(150, 14, L(m.title), { width: 280, cls: 'mc-b' })];
   const seen = {};
   for (const v of m.values) {
     seen[v] = (seen[v] || 0) + 1;
-    out.push(circle(X(v), 170 - seen[v] * 16, 7, 'mc-dot-on'));
+    out.push(circle(X(v), 130 - seen[v] * 17, 7, 'mc-dot-on'));
   }
-  out.push(line(14, 172, 286, 172, 'mc-axis'));
-  for (let i = -6; i <= 6; i += 1) out.push(line(X(i / 2), 172, X(i / 2), i % 2 ? 176 : 182, 'mc-axis'));
+  out.push(line(14, 130, 286, 130, 'mc-axis'));
+  for (let i = -3; i <= 3; i += 1) out.push(line(X(i), 130, X(i), 140, 'mc-axis'));
   const [lo, hi] = [Math.min(...m.values), Math.max(...m.values)];
-  out.push(line(X(lo), 200, X(hi), 200, 'mc-arc'), arrow(X(lo), 200, -1, 0), arrow(X(hi), 200, 1, 0));
-  out.push(...text(150, 220, L(m.spread), { width: 280, cls: 'mc-b' }));
-  out.push(line(X(2), 186, X(2.5), 186, 'mc-stop'), ...text(150, 248, L(m.step), { width: 280, cls: 'mc-m' }));
-  return [out, 270];
+  out.push(line(X(lo), 168, X(hi), 168, 'mc-arc'), arrow(X(lo), 168, -1, 0), arrow(X(hi), 168, 1, 0));
+  out.push(...text(X((lo + hi) / 2), 190, L(m.spread), { width: 250, cls: 'mc-b' }));
+  out.push(line(X(-3), 148, X(-2), 148, 'mc-stop'), ...text(X(-3), 222, L(m.step), { width: 110, anchor: 'start', cls: 'mc-m' }), line(X(-2.5), 150, X(-2.5), 210, 'mc-thin'));
+  return [out, 236];
 }
 
 // A chip under one end: the cutter cuts level, and the part comes out askew.

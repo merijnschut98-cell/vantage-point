@@ -37,7 +37,7 @@ export default {
       P('Openingsslag', 'Opening stroke', 'Hoe ver de bewegende plaat opengaat, zodat het product eruit valt of een robot erbij kan.', 'How far the moving platen opens, so the part drops out or a robot can reach in.'),
       P('Geleidekolommen', 'Tie bars', 'De vier kolommen van de sluitunit. De matrijs moet tussen de kolommen door passen.', 'The four bars of the clamping unit. The mould has to fit between the tie bars.'),
     ],
-    work: L('Een planner zet een diepe emmer op een vrije pers met genoeg ton. Vraag ook naar de slag: kan de emmer eruit als de pers open is?', 'A planner puts a deep bucket on a free press with enough tonnage. Ask about the stroke too: can the bucket get out when the press opens?'),
+    work: L('Een planner wil een dikke matrijs op een kleine pers zetten, en de tonnage klopt. Vraag naar inbouwhoogte en kolomafstand.', 'A planner wants a thick mould on a small press, and the tonnage fits. Ask about mould height and tie bar spacing.'),
   },
 
   'eng.moulding.electric.multi': {
@@ -63,7 +63,7 @@ export default {
     parts: [
       P('Aanspuiting en afkeur', 'Sprue and rejects', 'Kunststof die niet in een goed product zit, maar wel opnieuw gesmolten kan worden.', 'Plastic that is not in a good part, but can be melted again.'),
       P('Maalmolen', 'Grinder', 'Vermaalt die kunststof tot maalgoed, dat met nieuwe korrels in de trechter gaat.', 'Grinds that plastic into regrind, which goes back into the hopper with new pellets.'),
-      P('Elke ronde', 'Each round', 'Door de hete cilinder worden de lange moleculen wat korter en de kunststof zwakker.', 'In the hot barrel the long molecules get a little shorter and the plastic weaker.'),
+      P('Grens', 'Limit', 'Bij elke keer opsmelten knappen de lange moleculen wat af. Daarom begrenzen klanten het aandeel.', 'Every remelt snaps the long molecules a little. That is why customers cap the share.'),
     ],
     work: L('Een productieleider wil meer maalgoed bijmengen. Vraag welk maximum de klant toestaat en hoe iemand de mengverhouding vastlegt en controleert.', 'A production manager wants to blend in more regrind. Ask what maximum the customer allows and how someone records and checks the ratio.'),
   },
@@ -118,7 +118,7 @@ export default {
     draw: { x: L('vulsnelheid', 'fill speed'), y: L('viscositeit', 'viscosity'), line: [[2, 96], [10, 66], [20, 44], [32, 30], [48, 22], [66, 18], [84, 16], [100, 15]], zones: [{ to: 38, label: L('steil', 'steep') }, { to: 100, label: L('vlak', 'flat') }] },
     parts: [
       P('Steil deel', 'Steep part', 'Bij lage snelheid verandert de viscositeit sterk. Een klein verschil in vullen telt zwaar.', 'At low speed viscosity changes a lot. A small difference in filling weighs heavily.'),
-      P('Vlak deel', 'Flat part', 'De viscositeit verandert hier nauwelijks. Schommelingen in het materiaal doen weinig.', 'Viscosity hardly changes here. Variations in the material do little.'),
+      P('Vlak deel', 'Flat part', 'De viscositeit blijft hier bijna gelijk. Een iets andere partij korrels vult dan hetzelfde.', 'Viscosity stays about the same here. A slightly different batch of pellets then fills alike.'),
       P('Vulsnelheid', 'Fill speed', 'Kies er een op het vlakke deel en leg hem vast.', 'Pick one on the flat part and fix it.'),
     ],
     work: L('Een nieuwe partij korrels vult anders. Vraag op welk deel van de curve de snelheid staat: steil of vlak?', 'A new batch of pellets fills differently. Ask where on the curve the speed sits: steep or flat?'),

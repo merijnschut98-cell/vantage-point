@@ -87,7 +87,7 @@ export default {
     name: L('Fijn aflezen, breed spreiden', 'Fine reading, wide spread'),
     own: true,
     alt: L('Acht metingen van hetzelfde stuk als stippen: de uitlezing heeft fijne stappen, maar de stippen liggen ver uiteen.', 'Eight readings of the same piece as dots: the display has fine steps, but the dots lie far apart.'),
-    draw: { values: [-2, -1, -1, 0, 0, 1, 1, 2], title: L('zelfde stuk, 8 keer gemeten', 'same piece, measured 8 times'), spread: L('tot 0,005 mm', 'up to 0.005 mm'), step: L('0,001 mm', '0.001 mm') },
+    draw: { values: [-2, -1, -1, 0, 1, 1, 2, 3], title: L('zelfde stuk, 8 keer gemeten', 'same piece, measured 8 times'), spread: L('tot 0,005 mm', 'up to 0.005 mm'), step: L('0,001 mm', '0.001 mm') },
     parts: [
       P('De stippen', 'The dots', 'Elke stip is een meting van hetzelfde stuk, zelfde stuk, 8 keer gemeten.', 'Each dot is a reading of the same piece, measured 8 times.'),
       P('Resolutie', 'Resolution', 'De stap van de uitlezing is 0,001 mm: zo klein is het kleinste verschil dat de meter toont.', 'The display step is 0.001 mm: the smallest difference the gauge shows.'),
