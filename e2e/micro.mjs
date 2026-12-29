@@ -1236,6 +1236,18 @@ const endExtrasSection = (width) => async ({ browser, server, out }) => {
   return runs.flat();
 };
 
+// From the trail over the guess and the reading to the card with the reply.
+async function toReply(page) {
+  await page.locator('.trail-go').click();
+  for (let i = 0; i < 8; i++) {
+    await cardStill(page);
+    if (await page.locator('.deck-top .voice-reply').count()) return;
+    if (await page.locator('.deck-top.pre-card .opt').count()) await page.locator('.deck-top .opt').first().click();
+    await page.locator('.deck-top .reel-next').click();
+  }
+  throw new Error('no card with the reply');
+}
+
 // Reply (speaking): the lesson of tests/fixtures/reply-sample.js, with Chromium's fake microphone and a stand-in
 // for the phone's voice. Checks: the first line before the start, the microphone muted while a line is read
 // and for the echo tail after it, the next line in a live region, the two sides apart, one take with numbers
@@ -1275,11 +1287,7 @@ const replySection = (width, { scheme = 'light', reduced = false, big = false, d
       window.__app.openModule = () => Promise.resolve(mod);
       window.__app.go('lesson', { subject: 'speak', moduleId: 'speak.voice', lessonId: 'eng.sample.grid' });
     }, facts);
-    await page.locator('.screen.lesson .card').first().waitFor();
-    for (let i = 0; i < 8 && !(await page.locator('.voice-reply').count()); i++) {
-      await page.evaluate(() => (document.querySelector('.screen.lesson .opt:not([disabled])') || [...document.querySelectorAll('.screen.lesson .btn-primary:not([disabled])')].at(-1))?.click());
-      await page.waitForTimeout(150);
-    }
+    await toReply(page);
     const enlarge = async () => {
       if (!big) return;
       await page.evaluate((by) => {
@@ -1398,11 +1406,7 @@ const replyExtraSection = (which, { scheme = 'light', width = 412 } = {}) => asy
       window.__app.go('lesson', { subject: 'speak', moduleId: 'speak.voice', lessonId: 'eng.sample.grid' });
       return part.voice.lines;
     }, which === 'ear');
-    await page.locator('.screen.lesson .card').first().waitFor();
-    for (let i = 0; i < 8 && !(await page.locator('.voice-reply').count()); i++) {
-      await page.evaluate(() => (document.querySelector('.screen.lesson .opt:not([disabled])') || [...document.querySelectorAll('.screen.lesson .btn-primary:not([disabled])')].at(-1))?.click());
-      await page.waitForTimeout(150);
-    }
+    await toReply(page);
     const btn = (name) => page.locator('.voice-reply').getByRole('button', { name, exact: true });
     const shot = async (name) => { await noOverflow(page, name, check); await page.waitForTimeout(150); await page.screenshot({ path: `${out}/reply-${which}-${width}-${name}${scheme === 'dark' ? '-dark' : ''}.png` }); };
     const shown = () => page.locator('.reply-text').allTextContents();
