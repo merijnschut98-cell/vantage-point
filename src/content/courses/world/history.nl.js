@@ -5,7 +5,6 @@ export default {
       id: 'world.history.takeoff',
       gist: 'Eeuwenlang werd een gewoon mens nauwelijks rijker, tot de lijn omboog, eerst in Groot-Brittannië en later elders.',
       title: 'De knik in de lijn',
-      noModel: 'De lijn zelf laat de knik zien; een aparte kaart met een model voegt niets toe.',
       pre: [
         {
           q: 'Raad eens: een tijdmachine zet je in de veertiende eeuw neer. Je mag een dorp kiezen in Engeland, China of India. Hoeveel maakt die keuze uit voor hoe rijk je leeft?',
@@ -732,7 +731,6 @@ export default {
       sober: true,
       gist: 'Nederland handelde en bestuurde overzee, in Azië en rond de Atlantische Oceaan, en hield daar mensen in slavernij.',
       title: 'Wat een koloniaal rijk was',
-      noModel: 'Twee wereldkaarten als plaatje volstaan; er is geen model of kader voor een aparte kaart.',
       pre: [
         {
           q: 'In de zeventiende eeuw had Nederland forten en kolonies, gebieden die het zelf bestuurde, op veel plekken in de wereld. Op één van deze vier plekken waren Nederlanders alleen te gast: ze mochten er handelen, maar hadden er niets te zeggen. Welke plek?',
@@ -919,7 +917,7 @@ export default {
       sober: true,
       gist: 'Nederland verdiende aan zijn koloniën, betaalde in 1863 de slavenhouders en droeg na een oorlog (1945-1949) de macht in Indonesië over.',
       title: 'Hoe het werkte en hoe het eindigde',
-      noModel: 'Een tijdlijn van 1945 tot 1949 als plaatje volstaat; er is geen model of kader voor een aparte kaart.',
+      noModel: 'Een rij jaartallen voegt niets toe, en slavernij en oorlog worden hier geen schema.',
       pre: [
         {
           q: 'Op pakken koffie en chocola staat soms het keurmerk Max Havelaar. Waar komt die naam vandaan?',
@@ -990,7 +988,6 @@ export default {
         {
           id: 'wave',
           title: 'Een golf van nieuwe staten',
-          model: { id: 'world.history.ending.wave', after: 0 },
           teach: [
             'Indonesië stond niet alleen. In 1947 werden India en Pakistan onafhankelijk van Groot-Brittannië. In 1960 kwamen er in één jaar 17 landen bij de VN, de meeste uit Afrika, zoals Nigeria en Senegal.\n\nDie staten zijn dus jong. De volken, talen en steden in die landen zijn vaak veel ouder.',
           ],
@@ -1098,7 +1095,6 @@ export default {
       sober: true,
       gist: 'De staat bood excuses aan voor geweld in Indonesië, voor slavernij en aan Molukkers; of dat genoeg is, blijft een debat.',
       title: 'Nederland kijkt terug',
-      noModel: 'Een staafje met 5,2 procent als plaatje volstaat; er is geen model of kader voor een aparte kaart.',
       pre: [
         {
           q: 'Je bedrijf meldt trots: “Maar 5 procent van de klanten klaagde.” Welke vraag helpt je het meest om dat cijfer te begrijpen?',
@@ -1496,7 +1492,6 @@ export default {
       sober: true,
       gist: 'Er waren twee wereldoorlogen: in de eerste bleef Nederland neutraal, in de tweede was het bezet, en daarin viel de Holocaust.',
       title: 'Twee oorlogen in grote lijnen',
-      noModel: 'Twee tijdlijnen als plaatje volstaan; er is geen model of kader om op een aparte kaart te zetten.',
       pre: [
         {
           q: 'Raad eens: je krijgt vier verzonnen krantenkoppen uit 1916, midden in de Eerste Wereldoorlog. Nederland is dan neutraal. Welke kop kan niet uit dat jaar komen?',
@@ -1722,7 +1717,7 @@ export default {
         {
           id: 'decree',
           title: 'Regeren met noodbesluiten',
-          model: { id: 'world.history.weimar.decree', after: 0 },
+          model: { id: 'world.history.weimar.decree', after: 1 },
           teach: [
             'Artikel 48 van de grondwet liet de president in nood een noodbesluit nemen: een regel zonder het parlement vooraf. Vanaf 1930 regeerden rijkskanseliers daarmee, in plaats van met een meerderheid.\n\nIn november 1932 zakte de partij van Hitler van 37 naar 33 procent. Zij bleef de grootste, maar had geen meerderheid. Op 30 januari 1933 benoemde president Hindenburg hem toch tot rijkskanselier, op aandringen van conservatieve politici die dachten hem te kunnen sturen.',
             'Een maand later brandde het parlementsgebouw. Hitler haalde de president over tot een noodbesluit dat burgerrechten voor onbepaalde tijd opschortte. Met diezelfde regel voor noodgevallen bouwde hij de dictatuur op.',
@@ -2080,7 +2075,6 @@ export default {
         {
           id: 'know',
           title: 'Hoe weten we het?',
-          model: { id: 'world.history.analogy.know', after: 0 },
           teach: [
             'Over de Holocaust is veel bewaard: documenten van de daders zelf, vonnissen van rechtbanken, en verklaringen van overlevenden en daders. De aanklagers in Neurenberg legden duizenden Duitse documenten voor, naast foto’s, films en getuigen.\n\nVolgens het US Holocaust Memorial Museum is het de best gedocumenteerde genocide.',
           ],
@@ -2222,7 +2216,6 @@ export default {
       id: 'world.history.blocs',
       gist: 'Na 1945 stonden twee blokken tegenover elkaar, zonder dat de twee leiders rechtstreeks vochten, tot het tussen 1989 en 1991 snel eindigde.',
       title: 'Twee blokken',
-      noModel: 'Het gaat om een volgorde en een kaart van Europa; een model voegt niets toe.',
       pre: [
         {
           q: 'Raad eens: in oktober 1945, kort na de eerste atoombommen, schrijft de Britse schrijver George Orwell al over een “koude oorlog”. Waar is hij bang voor?',

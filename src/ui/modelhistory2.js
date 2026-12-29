@@ -116,24 +116,6 @@ export function whcols(m, L) {
   return [out, y + nh + 10];
 }
 
-// Several kinds of source, each with its own line, into one finding.
-export function whsources(m, L) {
-  need(m.sources.length === 4, 'sources: four');
-  const out = [];
-  let y = 2;
-  for (let i = 0; i < 4; i += 2) {
-    const [nodes, h] = row(y, [0, 1].map((k) => [2 + k * 152, 144, [[L(m.sources[i + k]), 'mc-b']], 'mc-node']));
-    out.push(...nodes);
-    y += h + 12;
-  }
-  out.push(line(150, y - 8, 150, y + 24, 'mc-arc'), arrow(150, y + 30, 0, 1, 'mc-head', 11));
-  const [end, eh] = card(30, y + 34, 240, [[L(m.to), 'mc-b']], 'mc-cell-on', true);
-  out.push(...end);
-  const [note, nh] = block(150, y + 34 + eh + 8, L(m.note), { width: 290, anchor: 'middle', cls: 'mc-m' });
-  out.push(...note);
-  return [out, y + 34 + eh + nh + 14];
-}
-
 // Two great powers that do not fight each other, and below them two sides in a third country that do.
 export function whproxy(m, L) {
   const out = [];

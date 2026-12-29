@@ -91,6 +91,7 @@ export function whshare(m, L) {
     out.push(...text(x + 36, 290, L(m.when[i]), { width: 90, cls: 'mc-m' }));
   });
   out.push(...text(150, 318, L(m.share), { width: 290, cls: 'mc-b' }), ...text(150, 342, L(m.amount), { width: 290, cls: 'mc-b' }));
+  if (m.note) out.push(...text(96, 16, L(m.note), { width: 190, cls: 'mc-m' }));
   return [out, 356];
 }
 

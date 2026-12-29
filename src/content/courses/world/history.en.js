@@ -5,7 +5,6 @@ export default {
       id: 'world.history.takeoff',
       gist: 'For centuries an ordinary person barely got richer, until the line bent upward, first in Britain and later elsewhere.',
       title: 'The bend in the line',
-      noModel: 'The line itself shows the bend; a separate model card adds nothing.',
       pre: [
         {
           q: 'Take a guess: a time machine drops you in the fourteenth century. You may pick a village in England, China or India. How much does that choice matter for how well off you will be?',
@@ -729,7 +728,6 @@ export default {
       sober: true,
       gist: 'The Netherlands traded and governed overseas, in Asia and around the Atlantic, and held people in slavery there.',
       title: 'What a colonial empire was',
-      noModel: 'Two world maps as a picture are enough; there is no model or framework for a separate card.',
       pre: [
         {
           q: 'In the seventeenth century the Netherlands had forts and colonies, areas it governed itself, in many places. In one of these four places the Dutch were only guests: they could trade there, but had no say. Which place?',
@@ -916,7 +914,7 @@ export default {
       sober: true,
       gist: 'The Netherlands made money from its colonies, paid the slaveholders in 1863 and, after a war (1945-1949), handed over power in Indonesia.',
       title: 'How it worked and how it ended',
-      noModel: 'A timeline from 1945 to 1949 as a picture is enough; there is no model or framework for a separate card.',
+      noModel: 'A row of years adds nothing, and slavery and war are not turned into a diagram here.',
       pre: [
         {
           q: 'In the Netherlands, coffee and chocolate often carry a fair trade label called Max Havelaar. Where does that name come from?',
@@ -987,7 +985,6 @@ export default {
         {
           id: 'wave',
           title: 'A wave of new states',
-          model: { id: 'world.history.ending.wave', after: 0 },
           teach: [
             'Indonesia was not alone. In 1947 India and Pakistan became independent from Britain. In 1960, 17 countries joined the UN in a single year, most of them from Africa, such as Nigeria and Senegal.\n\nSo those states are young. The peoples, languages and cities in those countries are often much older.',
           ],
@@ -1095,7 +1092,6 @@ export default {
       sober: true,
       gist: 'The state apologised for violence in Indonesia, for slavery and to Moluccans; whether that is enough is still debated.',
       title: 'The Netherlands looks back',
-      noModel: 'A bar showing 5.2 percent is enough as a picture; there is no model or framework for a separate card.',
       pre: [
         {
           q: 'Your company proudly reports: “Only 5 percent of customers complained.” Which question helps you most to understand that figure?',
@@ -1494,7 +1490,6 @@ export default {
       sober: true,
       gist: 'There were two world wars: the Netherlands stayed neutral in the first and was occupied in the second, the war of the Holocaust.',
       title: 'Two wars in outline',
-      noModel: 'Two timelines in a picture are enough; there is no model or framework to put on a separate card.',
       pre: [
         {
           q: 'Take a guess: here are four made-up newspaper headlines from 1916, in the middle of the First World War. The Netherlands is neutral. Which headline cannot come from that year?',
@@ -1720,7 +1715,7 @@ export default {
         {
           id: 'decree',
           title: 'Ruling by decree',
-          model: { id: 'world.history.weimar.decree', after: 0 },
+          model: { id: 'world.history.weimar.decree', after: 1 },
           teach: [
             'Article 48 of the constitution let the president issue an emergency decree: a rule without asking parliament first. From 1930 chancellors governed that way, instead of with a majority.\n\nIn November 1932 Hitler’s party fell from 37 to 33 percent. It was still the largest, but had no majority. On 30 January 1933 President Hindenburg appointed him chancellor all the same, urged on by conservative politicians who thought they could steer him.',
             'A month later the parliament building burned. Hitler talked the president into an emergency decree that suspended civil liberties indefinitely. With that same rule for emergencies he built his dictatorship.',
@@ -2080,7 +2075,6 @@ export default {
         {
           id: 'know',
           title: 'How do we know?',
-          model: { id: 'world.history.analogy.know', after: 0 },
           teach: [
             'Much about the Holocaust has been kept: documents by the perpetrators themselves, court judgments, and statements by survivors and perpetrators. The prosecutors at Nuremberg presented thousands of German documents, along with photographs, films and witnesses.\n\nAccording to the US Holocaust Memorial Museum it is the best documented genocide.',
           ],
@@ -2222,7 +2216,6 @@ export default {
       id: 'world.history.blocs',
       gist: 'After 1945 two blocs faced each other, without the two leaders fighting directly, until it ended quickly between 1989 and 1991.',
       title: 'Two blocs',
-      noModel: 'This is about an order of events and a map of Europe; a model adds nothing.',
       pre: [
         {
           q: 'Take a guess: in October 1945, soon after the first atomic bombs, the British writer George Orwell already writes about a “cold war”. What is he afraid of?',
