@@ -191,7 +191,7 @@ export default {
     },
     parts: [
       [L('In beide, gelijk', 'In both, equal'), L('Klaar. Hier hoef je niets mee.', 'Done. Nothing to do here.')],
-      [L('In beide, anders', 'In both, different'), L('Zelfde nummer, andere inhoud, bijvoorbeeld een andere einddatum.', 'Same number, other content, for example another end date.')],
+      [L('In beide, anders', 'In both, different'), L('Zelfde nummer, andere inhoud, zoals een andere einddatum. Zoek de oorzaak.', 'Same number, other content, such as another end date. Find the cause.')],
       [L('Alleen in A of B', 'Only in A or B'), L('Neem een paar regels uit lijst A of lijst B en zoek de oorzaak.', 'Take a few records from list A or list B and find the cause.')],
       [L('De sleutel', 'The key'), L('Gekoppeld op één sleutel, zoals het ordernummer. Daarna tellen per oorzaak.', 'Matched on one key, such as the order number. Then count per cause.')],
     ],
